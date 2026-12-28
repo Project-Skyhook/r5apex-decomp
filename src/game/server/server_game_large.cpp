@@ -1,0 +1,22 @@
+#include "decomp_types.h"
+#include <utility>
+
+struct ServerSlot
+{
+    u8 active;
+    u8 remaining[0x283];
+};
+
+extern ServerSlot g_serverSlots[100]; // 0x16952b2e0
+
+template<size_t... I>
+static DECOMP_FORCEINLINE void ClearSlots(std::index_sequence<I...>)
+{
+    int unused[] = { (g_serverSlots[I].active = 0, 0)... };
+}
+
+// @decomp va=0x140d57320 symbol=CServerGameDLL_vfunc_49 status=matched name=CServerGameDLL::vfunc_49
+extern "C" void CServerGameDLL_vfunc_49(void*)
+{
+    ClearSlots(std::make_index_sequence<100>{});
+}

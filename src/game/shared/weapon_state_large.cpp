@@ -1,4 +1,4 @@
-#include "decomp_types.h"
+#include "tier0/platform.h"
 #include <utility>
 
 struct WeaponSource
@@ -22,8 +22,8 @@ static DECOMP_FORCEINLINE void CopyElements(volatile T* dst, const volatile T* s
     int unused[] = { (dst[I] = src[I], 0)... };
 }
 
-// @decomp va=0x140a3b740 symbol=WeaponState_CopyValues status=matched
-extern "C" void WeaponState_CopyValues(WeaponState* dst)
+// @decomp va=0x140a3b740 symbol=WeaponState_CopyValues status=matched name=WeaponState_CopyValues subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void WeaponState_CopyValues(WeaponState* dst)
 {
     CopyElements(dst->values, dst->source->values, std::make_index_sequence<45>{});
 }
@@ -43,8 +43,8 @@ struct WeaponRecord
     u32 valueB8;
 };
 
-// @decomp va=0x140aac9c0 symbol=WeaponRecord_Assign status=matched
-extern "C" WeaponRecord* WeaponRecord_Assign(WeaponRecord* dst, const WeaponRecord* src)
+// @decomp va=0x140aac9c0 symbol=WeaponRecord_Assign status=matched name=WeaponRecord_Assign subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE WeaponRecord* WeaponRecord_Assign(WeaponRecord* dst, const WeaponRecord* src)
 {
     dst->first = src->first;
     dst->flag = src->flag;

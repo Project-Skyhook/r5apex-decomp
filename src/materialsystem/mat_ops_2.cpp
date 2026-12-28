@@ -1188,7 +1188,7 @@ extern "C"
 // Confirmed exact matches (20 functions, 2,061 bytes)
 // ============================================================================
 
-// @decomp va=0x1404015d0 symbol=ShaderObj_CopyCtor_M2 status=matched subsys=rendering
+// @decomp va=0x1404015d0 symbol=ShaderObj_CopyCtor_M2 status=matched name=ShaderObj_CopyCtor_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void* ShaderObj_CopyCtor_M2(u8* pThis, u8* pSrc)
 {
     *(void**)pThis = &g_pMatObjVtable_M2;
@@ -1199,7 +1199,7 @@ extern "C" DECOMP_NOINLINE void* ShaderObj_CopyCtor_M2(u8* pThis, u8* pSrc)
     return pThis;
 }
 
-// @decomp va=0x140401890 symbol=ShaderObjDerived_CopyCtor_M2 status=matched subsys=rendering
+// @decomp va=0x140401890 symbol=ShaderObjDerived_CopyCtor_M2 status=matched name=ShaderObjDerived_CopyCtor_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void* ShaderObjDerived_CopyCtor_M2(u8* pThis, u8* pSrc)
 {
     *(void**)pThis = &g_pMatObjVtable_M2;
@@ -1211,7 +1211,7 @@ extern "C" DECOMP_NOINLINE void* ShaderObjDerived_CopyCtor_M2(u8* pThis, u8* pSr
     return pThis;
 }
 
-// @decomp va=0x1404035c0 symbol=ShaderObjDerived2_CopyCtor_M2 status=matched subsys=rendering
+// @decomp va=0x1404035c0 symbol=ShaderObjDerived2_CopyCtor_M2 status=matched name=ShaderObjDerived2_CopyCtor_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void* ShaderObjDerived2_CopyCtor_M2(u8* pThis, u8* pSrc)
 {
     *(void**)pThis = &g_pMatObjVtable_M2;
@@ -1258,7 +1258,7 @@ extern "C" DECOMP_NOINLINE void CMatRenderContext_GetCamVecs_M2(void* pThis, f32
     *pScale = flScale;
 }
 
-// @decomp va=0x1403f8a80 symbol=Shader_CopyAndBindStateD8_M2 status=matched subsys=rendering
+// @decomp va=0x1403f8a80 symbol=Shader_CopyAndBindStateD8_M2 status=matched name=Shader_CopyAndBindStateD8_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void Shader_CopyAndBindStateD8_M2(ShaderStateBlockD8M2* pDst, const ShaderStateBlockD8M2* pSrc)
 {
     *pDst = *pSrc;
@@ -1267,7 +1267,7 @@ extern "C" DECOMP_NOINLINE void Shader_CopyAndBindStateD8_M2(ShaderStateBlockD8M
     *(void**)(g_pGlobalStateD8Ptr_M2 + 0x60) = pDst;
 }
 
-// @decomp va=0x140413d40 symbol=Shader_ClearRenderTargets_M2 status=matched subsys=rendering
+// @decomp va=0x140413d40 symbol=Shader_ClearRenderTargets_M2 status=matched name=Shader_ClearRenderTargets_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void Shader_ClearRenderTargets_M2(bool bClearDepth)
 {
     ShaderStateBlockD0M2 state = g_CurrentRTState_M2;
@@ -1289,7 +1289,7 @@ extern "C" DECOMP_NOINLINE void Shader_ClearRenderTargets_M2(bool bClearDepth)
     Shader_ApplyRTState_M2(&state);
 }
 
-// @decomp va=0x140402410 symbol=ShaderDevice_Shutdown_M2 status=matched subsys=rendering
+// @decomp va=0x140402410 symbol=ShaderDevice_Shutdown_M2 status=matched name=ShaderDevice_Shutdown_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void ShaderDevice_Shutdown_M2()
 {
     if (g_pSwapChain_M2)
@@ -1337,7 +1337,7 @@ extern "C" DECOMP_NOINLINE void CMatRenderContext_SetClipMask_M2(void* pThis, u3
     }
 }
 
-// @decomp va=0x1403ea1a0 symbol=SlotTable_ReleaseCurrent_M2 status=matched subsys=rendering
+// @decomp va=0x1403ea1a0 symbol=SlotTable_ReleaseCurrent_M2 status=matched name=SlotTable_ReleaseCurrent_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void SlotTable_ReleaseCurrent_M2(void* pUnused, bool bReset)
 {
     (void)pUnused;
@@ -1358,7 +1358,7 @@ extern "C" DECOMP_NOINLINE void SlotTable_ReleaseCurrent_M2(void* pUnused, bool 
     pFound->m_nTag10 = nTag;
 }
 
-// @decomp va=0x140400c70 symbol=Shader_SanitizeBlendState_M2 status=matched subsys=rendering
+// @decomp va=0x140400c70 symbol=Shader_SanitizeBlendState_M2 status=matched name=Shader_SanitizeBlendState_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void Shader_SanitizeBlendState_M2(ShaderPassStateOutM2* pState)
 {
     for (int i = 0; i < 8; ++i)
@@ -1398,7 +1398,7 @@ extern "C" DECOMP_NOINLINE void CMaterialSystem_ResetAllRings_M2()
     }
 }
 
-// @decomp va=0x14043c220 symbol=FixedPool_AllocElem_M2 status=matched subsys=rendering
+// @decomp va=0x14043c220 symbol=FixedPool_AllocElem_M2 status=matched name=FixedPool_AllocElem_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE u8* FixedPool_AllocElem_M2(FixedPoolAllocM2* pPool, u64 nStride)
 {
     u32 nSlot = RFixedArray_FindSlot_M2(pPool->m_Pool10);
@@ -1423,7 +1423,7 @@ extern "C" DECOMP_NOINLINE void Sky_InitParams_M2(void* pThis, u8* pMat, u8* pFl
     }
 }
 
-// @decomp va=0x1404370a0 symbol=UTF8_Vsnprintf_M2 status=matched subsys=rendering
+// @decomp va=0x1404370a0 symbol=UTF8_Vsnprintf_M2 status=matched name=UTF8_Vsnprintf_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE u64 UTF8_Vsnprintf_M2(char* pDst, u64 nSize, const char* pFmt, void* pArgs)
 {
     if (!nSize)
@@ -1436,7 +1436,7 @@ extern "C" DECOMP_NOINLINE u64 UTF8_Vsnprintf_M2(char* pDst, u64 nSize, const ch
     return UTF8_Truncate_M2(pDst, nLast);
 }
 
-// @decomp va=0x14040d700 symbol=ShaderAPI_UploadPerFrameCB_M2 status=matched subsys=rendering
+// @decomp va=0x14040d700 symbol=ShaderAPI_UploadPerFrameCB_M2 status=matched name=ShaderAPI_UploadPerFrameCB_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void ShaderAPI_UploadPerFrameCB_M2()
 {
     u32 nFlags = g_nPerFrameCBFlags_M2;
@@ -1463,7 +1463,7 @@ extern "C" DECOMP_NOINLINE void Black_BindState_M2(void* pThis, void* pParams, S
     g_pD3D11Context_M2->Unmap(pOut->m_pCB10, 0);
 }
 
-// @decomp va=0x1404437f0 symbol=RSON_ReadUnquotedStr_M2 status=matched subsys=rendering
+// @decomp va=0x1404437f0 symbol=RSON_ReadUnquotedStr_M2 status=matched name=RSON_ReadUnquotedStr_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE bool RSON_ReadUnquotedStr_M2(RSONLexerM2* pLex, RSONTokenM2* pTok, const char* pCur)
 {
     while ((u8)*pCur > 0x20)
@@ -1904,7 +1904,7 @@ extern "C" DECOMP_NOINLINE void Bik_BindState_M2(void* pThis, u8* __restrict pPa
     pOut->m_hTex78[3] = (*(ITextureDimsM2**)(pParams + 0x50))->GetHandle(*(s32*)(pParams + 0x18));
 }
 
-// @decomp va=0x14042ffb0 symbol=AngleNormalize_M2 status=matched subsys=rendering
+// @decomp va=0x14042ffb0 symbol=AngleNormalize_M2 status=matched name=AngleNormalize_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE f32 AngleNormalize_M2(f32 flAngle)
 {
     flAngle = fmodf_M2(flAngle, 360.0f);
@@ -1915,7 +1915,7 @@ extern "C" DECOMP_NOINLINE f32 AngleNormalize_M2(f32 flAngle)
     return flAngle;
 }
 
-// @decomp va=0x1403f8990 symbol=DebugDraw_AddEntry_M2 status=matched subsys=rendering
+// @decomp va=0x1403f8990 symbol=DebugDraw_AddEntry_M2 status=matched name=DebugDraw_AddEntry_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void DebugDraw_AddEntry_M2(const __m128* pMat, u32 nFlags, const u32* pPos, void* pTag, const void* pExtra, u32 nExtraSize)
 {
     if (*(s32*)(g_pDebugDrawCVar_M2 + 0x6C) == 0)
@@ -1936,7 +1936,7 @@ extern "C" DECOMP_NOINLINE void DebugDraw_AddEntry_M2(const __m128* pMat, u32 nF
     pMgr->m_nCount1CA38++;
 }
 
-// @decomp va=0x1404117c0 symbol=Tex_ReleaseArray_M2 status=matched subsys=rendering
+// @decomp va=0x1404117c0 symbol=Tex_ReleaseArray_M2 status=matched name=Tex_ReleaseArray_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void Tex_ReleaseArray_M2(const s16* pHandles, u32 nCount)
 {
     g_nTexPurgeCounter_M2++;
@@ -2049,7 +2049,7 @@ extern "C"
 }
 
 // B8-15. 0x14042f970 (183B)
-// @decomp va=0x14042f970 symbol=CalcLineParam_Impl_M2 status=matched subsys=rendering
+// @decomp va=0x14042f970 symbol=CalcLineParam_Impl_M2 status=matched name=CalcLineParam_Impl_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE f32 CalcLineParam_Impl_M2(const Vector* pPt, const Vector* pA, const Vector* pB, Vector* pDir)
 {
     f32 dx = pB->x - pA->x;
@@ -2067,7 +2067,7 @@ extern "C" DECOMP_NOINLINE f32 CalcLineParam_Impl_M2(const Vector* pPt, const Ve
 }
 
 // B8-19. 0x14042fe50 (220B)
-// @decomp va=0x14042fe50 symbol=ApproachAngle_M2 status=matched subsys=rendering
+// @decomp va=0x14042fe50 symbol=ApproachAngle_M2 status=matched name=ApproachAngle_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE f32 ApproachAngle_M2(f32 target, f32 value, f32 speed)
 {
     target = (target / 360.0f - floorf_M2(target / 360.0f)) * 360.0f;
@@ -2454,7 +2454,7 @@ extern "C"
 }
 
 // B9-39. 0x1404414c0 (88B)
-// @decomp va=0x1404414c0 symbol=AsyncIO_IsTimedOut_M2 status=matched subsys=rendering
+// @decomp va=0x1404414c0 symbol=AsyncIO_IsTimedOut_M2 status=matched name=AsyncIO_IsTimedOut_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE bool AsyncIO_IsTimedOut_M2(u64 nStart)
 {
     u64 nNow;
@@ -2542,7 +2542,7 @@ extern "C"
 // ============================================================================
 
 // B10-5. 0x1403f5ee0 (94B)
-// @decomp va=0x1403f5ee0 symbol=Shader_BindLightCB_M2 status=matched subsys=rendering
+// @decomp va=0x1403f5ee0 symbol=Shader_BindLightCB_M2 status=matched name=Shader_BindLightCB_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void Shader_BindLightCB_M2(const void* pSrc, u64 nUnused1, u64 nUnused2, u64 nUnused3, u16 wArg)
 {
     (void)nUnused1; (void)nUnused2; (void)nUnused3;
@@ -2553,7 +2553,7 @@ extern "C" DECOMP_NOINLINE void Shader_BindLightCB_M2(const void* pSrc, u64 nUnu
 }
 
 // B10-7. 0x1403fdbf0 (123B)
-// @decomp va=0x1403fdbf0 symbol=ShaderAPI_ClearCSState_M2 status=matched subsys=rendering
+// @decomp va=0x1403fdbf0 symbol=ShaderAPI_ClearCSState_M2 status=matched name=ShaderAPI_ClearCSState_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void ShaderAPI_ClearCSState_M2()
 {
     void* pSRVs[128];
@@ -2566,7 +2566,7 @@ extern "C" DECOMP_NOINLINE void ShaderAPI_ClearCSState_M2()
 }
 
 // B10-14. 0x1403f8a40 (36B)
-// @decomp va=0x1403f8a40 symbol=ShaderObj_InitCB10_M2 status=matched subsys=rendering
+// @decomp va=0x1403f8a40 symbol=ShaderObj_InitCB10_M2 status=matched name=ShaderObj_InitCB10_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void ShaderObj_InitCB10_M2(ShaderStateBlockD8M2* pObj)
 {
     pObj->m_pConstBufD0 = Shader_AllocCB_M2(0x10, 0, 2);
@@ -2644,7 +2644,7 @@ extern "C" DECOMP_NOINLINE u32 Black_DrawPass_M2(void* pThis, void* pA, void* pB
 }
 
 // B10-27. 0x1403f8bc0 (61B)
-// @decomp va=0x1403f8bc0 symbol=CmdQueue_EnqueueZeroArgA_M2 status=matched subsys=rendering
+// @decomp va=0x1403f8bc0 symbol=CmdQueue_EnqueueZeroArgA_M2 status=matched name=CmdQueue_EnqueueZeroArgA_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void CmdQueue_EnqueueZeroArgA_M2()
 {
     CmdQueueRingM2* pRing = g_pfnCmdAllocInd_M2(g_CmdTag_M2, 8, 7);
@@ -2653,7 +2653,7 @@ extern "C" DECOMP_NOINLINE void CmdQueue_EnqueueZeroArgA_M2()
 }
 
 // B10-28. 0x1403fec00 (61B)
-// @decomp va=0x1403fec00 symbol=CmdQueue_EnqueueZeroArgB_M2 status=matched subsys=rendering
+// @decomp va=0x1403fec00 symbol=CmdQueue_EnqueueZeroArgB_M2 status=matched name=CmdQueue_EnqueueZeroArgB_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void CmdQueue_EnqueueZeroArgB_M2()
 {
     CmdQueueRingM2* pRing = g_pfnCmdAllocInd_M2(g_CmdTag_M2, 8, 7);
@@ -3620,7 +3620,7 @@ extern "C"
 
 #pragma optimize("", off)
 // 0x14042f3d0 (232B)
-// @decomp va=0x14042f3d0 symbol=Math_SplineSegmentHelper_M2 status=matched subsys=rendering
+// @decomp va=0x14042f3d0 symbol=Math_SplineSegmentHelper_M2 status=matched name=Hermite_Spline subsys=rendering
 extern "C" DECOMP_NOINLINE s32 Math_SplineSegmentHelper_M2(const Vec3B14M2* pA, const Vec3B14M2* pB, const Vec3B14M2* pC, float fVal, void* pOut)
 {
     Vec3B14M2 vBA;
@@ -3644,7 +3644,7 @@ extern "C"
 }
 
 // 0x140414f40 (133B)
-// @decomp va=0x140414f40 symbol=KDTree_BuildSplit_M2 status=matched subsys=rendering
+// @decomp va=0x140414f40 symbol=KDTree_BuildSplit_M2 status=matched name=KDTree_BuildSplit_M2 subsys=rendering
 extern "C" DECOMP_NOINLINE void KDTree_BuildSplit_M2(u64* pItems, u32 nCount, u32 nAxis)
 {
     while (nCount > 1u)

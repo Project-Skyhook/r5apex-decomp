@@ -583,8 +583,8 @@ extern "C" DECOMP_NOINLINE u64 C_INIT_VelocityFromCP_GetControlPointMask(C_INIT_
     return mask;
 }
 
-// @decomp va=0x140abae50 symbol=C_INIT_InitialRepulsionVelocity_GetControlPointMask status=cleaned name=C_INIT_InitialRepulsionVelocity::vfunc_12 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE u64 C_INIT_InitialRepulsionVelocity_GetControlPointMask(C_INIT_InitialRepulsionVelocity* self)
+// @decomp va=0x140abae50 symbol=C_INIT_InitialRepulsionVelocity_GetControlPointMask_140ABAE50 status=cleaned name=C_INIT_InitialRepulsionVelocity::vfunc_12 subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE u64 C_INIT_InitialRepulsionVelocity_GetControlPointMask_140ABAE50(C_INIT_InitialRepulsionVelocity* self)
 {
     if (!self->m_bUseFlagA && self->m_bUseFlagB)
     {

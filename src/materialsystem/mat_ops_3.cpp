@@ -79,7 +79,7 @@ extern "C"
     extern s32 V_vsnprintf_M3(char* pDst, u64 nSize, const char* pFmt, va_list args);
 }
 
-// @decomp va=0x140401680 symbol=StdFacet_Ctor_M3 status=matched subsys=rendering
+// @decomp va=0x140401680 symbol=StdFacet_Ctor_M3 status=matched name=StdFacet_Ctor_M3 subsys=rendering
 extern "C" DECOMP_NOINLINE void* StdFacet_Ctor_M3(u8* pThis, void* pArg)
 {
     struct LocInfoWrap
@@ -117,7 +117,7 @@ extern "C" DECOMP_NOINLINE void* CMatRenderContext_GetActiveBufData_M3(void* pTh
     return DynBuf_GetData_M3(nOff, pDesc);
 }
 
-// @decomp va=0x140408f30 symbol=DynBuf_GetActiveData_M3 status=matched subsys=rendering
+// @decomp va=0x140408f30 symbol=DynBuf_GetActiveData_M3 status=matched name=DynBuf_GetActiveData_M3 subsys=rendering
 extern "C" DECOMP_NOINLINE void* DynBuf_GetActiveData_M3(void* pDesc)
 {
     s32 nSlot = s_ActiveStackSlots_M3[g_nActiveStackDepth_M3];

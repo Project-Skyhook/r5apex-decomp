@@ -159,7 +159,7 @@ extern "C" DECOMP_NOINLINE void* MoveDeflectEnum_ScalarDtor_AT(void** pThis, u32
     return pThis;
 }
 
-// @decomp va=0x140edd8c0 symbol=CAI_HasSquadMembers_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140edd8c0 symbol=CAI_HasSquadMembers_AT status=matched name=CAI_HasSquadMembers_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_HasSquadMembers_AT(u8* pThis)
 {
     if ((pThis[0x5BFC] & 0x10) == 0)
@@ -174,7 +174,7 @@ extern "C" DECOMP_NOINLINE bool CAI_IsStateMatching_AT(u8* pThis)
     return *(s32*)(pThis + 0xD04) != 0 && pThis[0xCF4] != 0 && *(s32*)(pThis + 0xFE0) == *(s32*)(pThis + 0x5AB4);
 }
 
-// @decomp va=0x140ec36b0 symbol=CAI_CanFlyerMove_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140ec36b0 symbol=CAI_CanFlyerMove_AT status=matched name=CAI_CanFlyerMove_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_CanFlyerMove_AT(u8* pThis)
 {
     u8* pNav = *(u8**)(pThis + 0x5C28);
@@ -182,7 +182,7 @@ extern "C" DECOMP_NOINLINE bool CAI_CanFlyerMove_AT(u8* pThis)
     return *(s32*)(pPath + 0xF8) != 0 && *(s32*)(pNav + 0x7C) == 0 && pThis[0xDC0] == 0;
 }
 
-// @decomp va=0x140ec8e30 symbol=CAI_IsSquadAttackReady_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140ec8e30 symbol=CAI_IsSquadAttackReady_AT status=matched name=CAI_IsSquadAttackReady_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_IsSquadAttackReady_AT(u8* pThis)
 {
     if (!((CAI_ActorVTable_AT*)pThis)->GetEnemy())
@@ -220,55 +220,55 @@ extern "C" DECOMP_NOINLINE s32 sym(SQVM_AT* vm) \
     return SQ_CheckErr_AT(vm, 1); \
 }
 
-// @decomp va=0x140f39460 symbol=SQBind_AI_Str0_f39460 status=matched subsys=ai_and_nav
+// @decomp va=0x140f39460 symbol=SQBind_AI_Str0_f39460 status=matched name=SQBind_AI_Str0_f39460 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f39460)
 
-// @decomp va=0x140f394f0 symbol=SQBind_AI_Str0_f394f0 status=matched subsys=ai_and_nav
+// @decomp va=0x140f394f0 symbol=SQBind_AI_Str0_f394f0 status=matched name=SQBind_AI_Str0_f394f0 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f394f0)
 
-// @decomp va=0x140f39580 symbol=SQBind_AI_Str0_f39580 status=matched subsys=ai_and_nav
+// @decomp va=0x140f39580 symbol=SQBind_AI_Str0_f39580 status=matched name=SQBind_AI_Str0_f39580 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f39580)
 
-// @decomp va=0x140f39610 symbol=SQBind_AI_Str0_f39610 status=matched subsys=ai_and_nav
+// @decomp va=0x140f39610 symbol=SQBind_AI_Str0_f39610 status=matched name=SQBind_AI_Str0_f39610 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f39610)
 
-// @decomp va=0x140f396a0 symbol=SQBind_AI_Str0_f396a0 status=matched subsys=ai_and_nav
+// @decomp va=0x140f396a0 symbol=SQBind_AI_Str0_f396a0 status=matched name=SQBind_AI_Str0_f396a0 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f396a0)
 
-// @decomp va=0x140f39730 symbol=SQBind_AI_Str0_f39730 status=matched subsys=ai_and_nav
+// @decomp va=0x140f39730 symbol=SQBind_AI_Str0_f39730 status=matched name=SQBind_AI_Str0_f39730 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f39730)
 
-// @decomp va=0x140f397c0 symbol=SQBind_AI_Str0_f397c0 status=matched subsys=ai_and_nav
+// @decomp va=0x140f397c0 symbol=SQBind_AI_Str0_f397c0 status=matched name=SQBind_AI_Str0_f397c0 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f397c0)
 
-// @decomp va=0x140f3a860 symbol=SQBind_AI_Str0_f3a860 status=matched subsys=ai_and_nav
+// @decomp va=0x140f3a860 symbol=SQBind_AI_Str0_f3a860 status=matched name=SQBind_AI_Str0_f3a860 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3a860)
 
-// @decomp va=0x140f3a8f0 symbol=SQBind_AI_Str0_f3a8f0 status=matched subsys=ai_and_nav
+// @decomp va=0x140f3a8f0 symbol=SQBind_AI_Str0_f3a8f0 status=matched name=SQBind_AI_Str0_f3a8f0 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3a8f0)
 
-// @decomp va=0x140f3b370 symbol=SQBind_AI_Str0_f3b370 status=matched subsys=ai_and_nav
+// @decomp va=0x140f3b370 symbol=SQBind_AI_Str0_f3b370 status=matched name=SQBind_AI_Str0_f3b370 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3b370)
 
-// @decomp va=0x140f3b400 symbol=SQBind_AI_Str0_f3b400 status=matched subsys=ai_and_nav
+// @decomp va=0x140f3b400 symbol=SQBind_AI_Str0_f3b400 status=matched name=SQBind_AI_Str0_f3b400 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3b400)
 
-// @decomp va=0x140f3c830 symbol=SQBind_AI_Str0_f3c830 status=matched subsys=ai_and_nav
+// @decomp va=0x140f3c830 symbol=SQBind_AI_Str0_f3c830 status=matched name=SQBind_AI_Str0_f3c830 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3c830)
 
-// @decomp va=0x140f3d620 symbol=SQBind_AI_Str0_f3d620 status=matched subsys=ai_and_nav
+// @decomp va=0x140f3d620 symbol=SQBind_AI_Str0_f3d620 status=matched name=SQBind_AI_Str0_f3d620 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3d620)
 
-// @decomp va=0x140f3d800 symbol=SQBind_AI_Str0_f3d800 status=matched subsys=ai_and_nav
+// @decomp va=0x140f3d800 symbol=SQBind_AI_Str0_f3d800 status=matched name=SQBind_AI_Str0_f3d800 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3d800)
 
-// @decomp va=0x140f3d890 symbol=SQBind_AI_Str0_f3d890 status=matched subsys=ai_and_nav
+// @decomp va=0x140f3d890 symbol=SQBind_AI_Str0_f3d890 status=matched name=SQBind_AI_Str0_f3d890 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3d890)
 
-// @decomp va=0x140f3db50 symbol=SQBind_AI_Str0_f3db50 status=matched subsys=ai_and_nav
+// @decomp va=0x140f3db50 symbol=SQBind_AI_Str0_f3db50 status=matched name=SQBind_AI_Str0_f3db50 subsys=ai_and_nav
 DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3db50)
 
-// @decomp va=0x140f383e0 symbol=SQBind_AI_GetWordStrB24_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140f383e0 symbol=SQBind_AI_GetWordStrB24_AT status=matched name=SQBind_AI_GetWordStrB24_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 SQBind_AI_GetWordStrB24_AT(SQVM_AT* vm)
 {
     void* pEnt;
@@ -278,7 +278,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_AI_GetWordStrB24_AT(SQVM_AT* vm)
     return SQ_CheckErr_AT(vm, 1);
 }
 
-// @decomp va=0x140f386b0 symbol=SQBind_AI_QueryAssetByStr_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140f386b0 symbol=SQBind_AI_QueryAssetByStr_AT status=matched name=SQBind_AI_QueryAssetByStr_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 SQBind_AI_QueryAssetByStr_AT(SQVM_AT* vm)
 {
     void* pEnt;
@@ -290,7 +290,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_AI_QueryAssetByStr_AT(SQVM_AT* vm)
     return SQ_CheckErr_AT(vm, 1);
 }
 
-// @decomp va=0x140f3d6b0 symbol=SQBind_AI_QueryAsset0_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140f3d6b0 symbol=SQBind_AI_QueryAsset0_AT status=matched name=SQBind_AI_QueryAsset0_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 SQBind_AI_QueryAsset0_AT(SQVM_AT* vm)
 {
     void* pEnt;
@@ -302,7 +302,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_AI_QueryAsset0_AT(SQVM_AT* vm)
     return SQ_CheckErr_AT(vm, 1);
 }
 
-// @decomp va=0x140f39160 symbol=SQBind_AI_MethodStrBoolFloat_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140f39160 symbol=SQBind_AI_MethodStrBoolFloat_AT status=matched name=SQBind_AI_MethodStrBoolFloat_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodStrBoolFloat_AT(SQVM_AT* vm)
 {
     void* pEnt;
@@ -316,7 +316,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodStrBoolFloat_AT(SQVM_AT* vm)
     return SQ_CheckErr_AT(vm, 0);
 }
 
-// @decomp va=0x140f3a980 symbol=SQBind_AI_MethodOptObj_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140f3a980 symbol=SQBind_AI_MethodOptObj_AT status=matched name=SQBind_AI_MethodOptObj_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodOptObj_AT(SQVM_AT* vm)
 {
     void* pEnt;
@@ -327,7 +327,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodOptObj_AT(SQVM_AT* vm)
     return SQ_CheckErr_AT(vm, 0);
 }
 
-// @decomp va=0x140f3c570 symbol=SQBind_AI_MethodVecFltIntFltFltBool_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140f3c570 symbol=SQBind_AI_MethodVecFltIntFltFltBool_AT status=matched name=SQBind_AI_MethodVecFltIntFltFltBool_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodVecFltIntFltFltBool_AT(SQVM_AT* vm)
 {
     void* pEnt;
@@ -344,7 +344,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodVecFltIntFltFltBool_AT(SQVM_AT* v
     return SQ_CheckErr_AT(vm, 1);
 }
 
-// @decomp va=0x140f3c650 symbol=SQBind_AI_MethodIntFltFltBool_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140f3c650 symbol=SQBind_AI_MethodIntFltFltBool_AT status=matched name=SQBind_AI_MethodIntFltFltBool_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodIntFltFltBool_AT(SQVM_AT* vm)
 {
     void* pEnt;
@@ -611,7 +611,7 @@ static FORCEINLINE void AI_NotifyEdictChanged_AT(u8* pEnt)
     }
 }
 
-// @decomp va=0x140f03070 symbol=CAI_LookupMapVec4C_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140f03070 symbol=CAI_LookupMapVec4C_AT status=matched name=CAI_LookupMapVec4C_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* CAI_LookupMapVec4C_AT(u8* pThis, void* pKey)
 {
     void* pLookup = (pKey == (void*)1) ? 0 : pKey;
@@ -637,7 +637,7 @@ extern "C" DECOMP_NOINLINE Vector* CAI_LookupMapVec4C_AT(u8* pThis, void* pKey)
     return (Vector*)(pThis + 0x4C);
 }
 
-// @decomp va=0x140f03110 symbol=CAI_LookupMapVec58_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140f03110 symbol=CAI_LookupMapVec58_AT status=matched name=CAI_LookupMapVec58_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* CAI_LookupMapVec58_AT(u8* pThis, void* pKey)
 {
     void* pLookup = (pKey == (void*)1) ? 0 : pKey;
@@ -878,7 +878,7 @@ static FORCEINLINE void AI_MoveProbeVec_Push_AT(AI_MoveProbeVec_AT* pVec, s32 nV
     pVec->m_pData00[nIdx] = nVal;
 }
 
-// @decomp va=0x140eb8850 symbol=CAI_TestHull_OnDestroy_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140eb8850 symbol=CAI_TestHull_OnDestroy_AT status=matched name=CAI_TestHull::vfunc_134 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_TestHull_OnDestroy_AT(AI_ActorExtVTable_AT* pThis)
 {
     u8* pRaw = (u8*)pThis;
@@ -897,7 +897,7 @@ extern "C" DECOMP_NOINLINE void CAI_TestHull_OnDestroy_AT(AI_ActorExtVTable_AT* 
     }
 }
 
-// @decomp va=0x140ede380 symbol=CAI_DispatchBehaviorEvent_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140ede380 symbol=CAI_DispatchBehaviorEvent_AT status=matched name=CAI_DispatchBehaviorEvent_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 CAI_DispatchBehaviorEvent_AT(u8* pThis, s32 a, s32 b, void* c)
 {
     AI_BehavChainObj_AT* pBeh = *(AI_BehavChainObj_AT**)(pThis + 0x5A08);
@@ -1071,7 +1071,7 @@ extern "C"
     extern void AI_BaseHintDestroy_AT(void* pHint);
 }
 
-// @decomp va=0x140ea4910 symbol=CAI_GetWeaponHullFloat44_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140ea4910 symbol=CAI_GetWeaponHullFloat44_AT status=matched name=CAI_GetWeaponHullFloat44_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE f32 CAI_GetWeaponHullFloat44_AT(AI_ActorSweetVTable_AT* pThis)
 {
     void* pKey = pThis->GetActiveWeapon3F0();
@@ -1087,7 +1087,7 @@ extern "C" DECOMP_NOINLINE f32 CAI_GetWeaponHullFloat44_AT(AI_ActorSweetVTable_A
     return *(f32*)(pData + 0x44);
 }
 
-// @decomp va=0x140ec36e0 symbol=CAI_CanUseBehaviorMove_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140ec36e0 symbol=CAI_CanUseBehaviorMove_AT status=matched name=CAI_CanUseBehaviorMove_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_CanUseBehaviorMove_AT(u8* pThis)
 {
     if ((*(u8*)(pThis + 0x5BFC) & 1) == 0)
@@ -1188,7 +1188,7 @@ extern "C"
     extern void AI_ApplySelectedAct_AT(void* pThis, s32 nAct);
 }
 
-// @decomp va=0x140e811d0 symbol=CAI_SetTargetEntIndex_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140e811d0 symbol=CAI_SetTargetEntIndex_AT status=matched name=CAI_SetTargetEntIndex_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_SetTargetEntIndex_AT(u8* pThis, u8* pEnt)
 {
     if (pEnt && pEnt == g_pWorldEntRef_AT)
@@ -1313,7 +1313,7 @@ extern "C"
     extern void AI_QueryHullCheck_AT(void* pThis, void* pArg1, const Vector* pBounds);
 }
 
-// @decomp va=0x140eba590 symbol=CAI_GetMoveDestPos_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140eba590 symbol=CAI_GetMoveDestPos_AT status=matched name=CAI_GetMoveDestPos_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* CAI_GetMoveDestPos_AT(AI_ActorBatch5VTable_AT* pThis, Vector* pOut)
 {
     u8* pRaw = (u8*)pThis;
@@ -1333,7 +1333,7 @@ extern "C" DECOMP_NOINLINE Vector* CAI_GetMoveDestPos_AT(AI_ActorBatch5VTable_AT
     return pOut;
 }
 
-// @decomp va=0x140ec7660 symbol=CAI_TryInterruptTask79_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140ec7660 symbol=CAI_TryInterruptTask79_AT status=matched name=CAI_TryInterruptTask79_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_TryInterruptTask79_AT(AI_ActorBatch5VTable_AT* pThis)
 {
     u8* pRaw = (u8*)pThis;
@@ -1353,7 +1353,7 @@ extern "C" DECOMP_NOINLINE bool CAI_TryInterruptTask79_AT(AI_ActorBatch5VTable_A
     return false;
 }
 
-// @decomp va=0x140ec5810 symbol=CAI_GetTurnMoveActivity_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140ec5810 symbol=CAI_GetTurnMoveActivity_AT status=matched name=CAI_GetTurnMoveActivity_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 CAI_GetTurnMoveActivity_AT(u8* pThis)
 {
     u8* pNav = *(u8**)(pThis + 0x5C28);
@@ -1420,7 +1420,7 @@ extern "C"
     extern s32 AI_FindBehavByName_AT(const char* pszName);
 }
 
-// @decomp va=0x140ebf350 symbol=CAI_SetSquadName_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140ebf350 symbol=CAI_SetSquadName_AT status=matched name=CAI_SetSquadName_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_SetSquadName_AT(u8* pThis, const char* pszName)
 {
     if ((*(u32*)(pThis + 0x5BF8) & 0x40000u) == 0)
@@ -1472,7 +1472,7 @@ extern "C"
     extern AI_GlobalRngVTable_AT* g_pGlobalRngVtbl_AT;
 }
 
-// @decomp va=0x140e80fa0 symbol=CAI_RandTimerReset_AT status=matched subsys=ai_and_nav
+// @decomp va=0x140e80fa0 symbol=CAI_RandTimerReset_AT status=matched name=CAI_RandTimerReset_AT subsys=ai_and_nav
 #pragma float_control(precise, on, push)
 extern "C" DECOMP_NOINLINE void CAI_RandTimerReset_AT(u8* pThis)
 {

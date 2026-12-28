@@ -1171,8 +1171,8 @@ extern "C" DECOMP_NOINLINE void RichTextThreadSafe_SetFgColor(vgui::RichTextThre
 // vgui::RichTextCommon
 // =========================================================================
 
-// @decomp va=0x1404ddb30 symbol=RichTextCommon_OnCursorEntered status=cleaned name=vgui::RichTextCommon::OnCursorEntered subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void RichTextCommon_OnCursorEntered(vgui::RichTextThreadSafeLayout* self)
+// @decomp va=0x1404ddb30 symbol=RichTextCommon_OnCursorEntered_1404DDB30 status=cleaned name=vgui::RichTextCommon::OnCursorEntered subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void RichTextCommon_OnCursorEntered_1404DDB30(vgui::RichTextThreadSafeLayout* self)
 {
     if (self->m_bMouseSelection)
         self->m_bMouseDragSelection = true;

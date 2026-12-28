@@ -421,7 +421,7 @@ static DECOMP_FORCEINLINE void OriginSSO5_DtorImpl(u8* s)
 // Squirrel VM & Origin SDK helpers
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x14109cfa0 symbol=SQVM_IsEqual status=matched subsys=squirrel_vm
+// @decomp va=0x14109cfa0 symbol=SQVM_IsEqual status=matched name=SQVM_IsEqual subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool SQVM_IsEqual(void* self, const SQObj* o1, const SQObj* o2)
 {
     (void)self;
@@ -446,7 +446,7 @@ extern "C" DECOMP_NOINLINE bool SQVM_IsEqual(void* self, const SQObj* o1, const 
     return false;
 }
 
-// @decomp va=0x1410a7b00 symbol=Origin_SSOField8_Dtor status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7b00 symbol=Origin_SSOField8_Dtor status=matched name=Origin_SSOField8_Dtor subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSOField8_Dtor(OriginSSOField8* self)
 {
     if (self->_str._cap >= 16)
@@ -462,16 +462,16 @@ extern "C" DECOMP_NOINLINE void Origin_SSOField8_Dtor(OriginSSOField8* self)
 // Origin range destructors (4 x 61B)
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1410b3a90 symbol=Origin_DestroyRange_18_b3a90 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b3a90 symbol=Origin_DestroyRange_18_b3a90 status=matched name=Origin_DestroyRange_18_b3a90 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_DestroyRange_18_b3a90(u8* first, u8* last) { OriginDestroyRange18Impl(first, last); }
 
-// @decomp va=0x1410b3c30 symbol=Origin_DestroyRange_18_b3c30 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b3c30 symbol=Origin_DestroyRange_18_b3c30 status=matched name=Origin_DestroyRange_18_b3c30 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_DestroyRange_18_b3c30(u8* first, u8* last) { OriginDestroyRange18Impl(first, last); }
 
-// @decomp va=0x1410b3f80 symbol=Origin_DestroyRange_18_b3f80 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b3f80 symbol=Origin_DestroyRange_18_b3f80 status=matched name=Origin_DestroyRange_18_b3f80 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_DestroyRange_18_b3f80(u8* first, u8* last) { OriginDestroyRange18Impl(first, last); }
 
-// @decomp va=0x1410b4040 symbol=Origin_DestroyRange_18_b4040 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b4040 symbol=Origin_DestroyRange_18_b4040 status=matched name=Origin_DestroyRange_18_b4040 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_DestroyRange_18_b4040(u8* first, u8* last) { OriginDestroyRange18Impl(first, last); }
 
 // ---------------------------------------------------------------------------
@@ -609,16 +609,16 @@ extern "C" DECOMP_NOINLINE void* Origin_EventEnum_vfunc0_bc9e0(void** s, u32 f) 
 // Origin EventHandler HasEvents checks (5 x 126B)
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1410bd5a0 symbol=Origin_EventHandler_HasEvents_18 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bd5a0 symbol=Origin_EventHandler_HasEvents_18 status=matched name=Origin_EventHandler_HasEvents_18 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Origin_EventHandler_HasEvents_18(OriginEventHandlerRaw* s) { return EventHandler_HasEventsImpl<0x18>(s); }
 
-// @decomp va=0x1410bd700 symbol=Origin_EventHandler_HasEvents_68 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bd700 symbol=Origin_EventHandler_HasEvents_68 status=matched name=Origin_EventHandler_HasEvents_68 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Origin_EventHandler_HasEvents_68(OriginEventHandlerRaw* s) { return EventHandler_HasEventsImpl<0x68>(s); }
 
-// @decomp va=0x1410bd7f0 symbol=Origin_EventHandler_HasEvents_110 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bd7f0 symbol=Origin_EventHandler_HasEvents_110 status=matched name=Origin_EventHandler_HasEvents_110 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Origin_EventHandler_HasEvents_110(OriginEventHandlerRaw* s) { return EventHandler_HasEventsImpl<0x110>(s); }
 
-// @decomp va=0x1410bd8e0 symbol=Origin_EventHandler_HasEvents_50 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bd8e0 symbol=Origin_EventHandler_HasEvents_50 status=matched name=Origin_EventHandler_HasEvents_50 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Origin_EventHandler_HasEvents_50(OriginEventHandlerRaw* s) { return EventHandler_HasEventsImpl<0x50>(s); }
 
 // @decomp va=0x1410bd9d0 symbol=Origin_EventHandler_HasEvents_90 status=matched name=EventHandler::vfunc_1 subsys=squirrel_vm
@@ -628,202 +628,202 @@ extern "C" DECOMP_NOINLINE bool Origin_EventHandler_HasEvents_90(OriginEventHand
 // Origin EventHandler destructors - variant A (16 x 180B)
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1410b9310 symbol=Origin_EventHandler_DtorA_b9310 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9310 symbol=Origin_EventHandler_DtorA_b9310 status=matched name=Origin_EventHandler_DtorA_b9310 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_b9310(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410b9570 symbol=Origin_EventHandler_DtorA_b9570 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9570 symbol=Origin_EventHandler_DtorA_b9570 status=matched name=Origin_EventHandler_DtorA_b9570 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_b9570(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410b9700 symbol=Origin_EventHandler_DtorA_b9700 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9700 symbol=Origin_EventHandler_DtorA_b9700 status=matched name=Origin_EventHandler_DtorA_b9700 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_b9700(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410b97c0 symbol=Origin_EventHandler_DtorA_b97c0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b97c0 symbol=Origin_EventHandler_DtorA_b97c0 status=matched name=Origin_EventHandler_DtorA_b97c0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_b97c0(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410b9880 symbol=Origin_EventHandler_DtorA_b9880 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9880 symbol=Origin_EventHandler_DtorA_b9880 status=matched name=Origin_EventHandler_DtorA_b9880 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_b9880(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410b9940 symbol=Origin_EventHandler_DtorA_b9940 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9940 symbol=Origin_EventHandler_DtorA_b9940 status=matched name=Origin_EventHandler_DtorA_b9940 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_b9940(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410b9a00 symbol=Origin_EventHandler_DtorA_b9a00 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9a00 symbol=Origin_EventHandler_DtorA_b9a00 status=matched name=Origin_EventHandler_DtorA_b9a00 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_b9a00(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410b9ac0 symbol=Origin_EventHandler_DtorA_b9ac0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9ac0 symbol=Origin_EventHandler_DtorA_b9ac0 status=matched name=Origin_EventHandler_DtorA_b9ac0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_b9ac0(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410b9b80 symbol=Origin_EventHandler_DtorA_b9b80 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9b80 symbol=Origin_EventHandler_DtorA_b9b80 status=matched name=Origin_EventHandler_DtorA_b9b80 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_b9b80(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410b9c40 symbol=Origin_EventHandler_DtorA_b9c40 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9c40 symbol=Origin_EventHandler_DtorA_b9c40 status=matched name=Origin_EventHandler_DtorA_b9c40 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_b9c40(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410b9d00 symbol=Origin_EventHandler_DtorA_b9d00 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9d00 symbol=Origin_EventHandler_DtorA_b9d00 status=matched name=Origin_EventHandler_DtorA_b9d00 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_b9d00(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410ba100 symbol=Origin_EventHandler_DtorA_ba100 status=matched subsys=squirrel_vm
+// @decomp va=0x1410ba100 symbol=Origin_EventHandler_DtorA_ba100 status=matched name=Origin_EventHandler_DtorA_ba100 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_ba100(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410ba1c0 symbol=Origin_EventHandler_DtorA_ba1c0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410ba1c0 symbol=Origin_EventHandler_DtorA_ba1c0 status=matched name=Origin_EventHandler_DtorA_ba1c0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_ba1c0(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410ba4f0 symbol=Origin_EventHandler_DtorA_ba4f0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410ba4f0 symbol=Origin_EventHandler_DtorA_ba4f0 status=matched name=Origin_EventHandler_DtorA_ba4f0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_ba4f0(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410ba5b0 symbol=Origin_EventHandler_DtorA_ba5b0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410ba5b0 symbol=Origin_EventHandler_DtorA_ba5b0 status=matched name=Origin_EventHandler_DtorA_ba5b0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_ba5b0(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
-// @decomp va=0x1410ba670 symbol=Origin_EventHandler_DtorA_ba670 status=matched subsys=squirrel_vm
+// @decomp va=0x1410ba670 symbol=Origin_EventHandler_DtorA_ba670 status=matched name=Origin_EventHandler_DtorA_ba670 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorA_ba670(OriginEventHandlerRaw* s) { EventHandler_DtorAImpl(s); }
 
 // ---------------------------------------------------------------------------
 // Origin EventHandler destructors - variant B (13 x 206B)
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1410b93d0 symbol=Origin_EventHandler_DtorB_b93d0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b93d0 symbol=Origin_EventHandler_DtorB_b93d0 status=matched name=Origin_EventHandler_DtorB_b93d0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorB_b93d0(OriginEventHandlerRaw* s) { EventHandler_DtorBImpl(s); }
 
-// @decomp va=0x1410b94a0 symbol=Origin_EventHandler_DtorB_b94a0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b94a0 symbol=Origin_EventHandler_DtorB_b94a0 status=matched name=Origin_EventHandler_DtorB_b94a0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorB_b94a0(OriginEventHandlerRaw* s) { EventHandler_DtorBImpl(s); }
 
-// @decomp va=0x1410b9630 symbol=Origin_EventHandler_DtorB_b9630 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9630 symbol=Origin_EventHandler_DtorB_b9630 status=matched name=Origin_EventHandler_DtorB_b9630 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorB_b9630(OriginEventHandlerRaw* s) { EventHandler_DtorBImpl(s); }
 
-// @decomp va=0x1410b9dc0 symbol=Origin_EventHandler_DtorB_b9dc0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9dc0 symbol=Origin_EventHandler_DtorB_b9dc0 status=matched name=Origin_EventHandler_DtorB_b9dc0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorB_b9dc0(OriginEventHandlerRaw* s) { EventHandler_DtorBImpl(s); }
 
-// @decomp va=0x1410b9e90 symbol=Origin_EventHandler_DtorB_b9e90 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9e90 symbol=Origin_EventHandler_DtorB_b9e90 status=matched name=Origin_EventHandler_DtorB_b9e90 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorB_b9e90(OriginEventHandlerRaw* s) { EventHandler_DtorBImpl(s); }
 
-// @decomp va=0x1410b9f60 symbol=Origin_EventHandler_DtorB_b9f60 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9f60 symbol=Origin_EventHandler_DtorB_b9f60 status=matched name=Origin_EventHandler_DtorB_b9f60 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorB_b9f60(OriginEventHandlerRaw* s) { EventHandler_DtorBImpl(s); }
 
-// @decomp va=0x1410ba030 symbol=Origin_EventHandler_DtorB_ba030 status=matched subsys=squirrel_vm
+// @decomp va=0x1410ba030 symbol=Origin_EventHandler_DtorB_ba030 status=matched name=Origin_EventHandler_DtorB_ba030 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorB_ba030(OriginEventHandlerRaw* s) { EventHandler_DtorBImpl(s); }
 
-// @decomp va=0x1410ba280 symbol=Origin_EventHandler_DtorB_ba280 status=matched subsys=squirrel_vm
+// @decomp va=0x1410ba280 symbol=Origin_EventHandler_DtorB_ba280 status=matched name=Origin_EventHandler_DtorB_ba280 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorB_ba280(OriginEventHandlerRaw* s) { EventHandler_DtorBImpl(s); }
 
-// @decomp va=0x1410ba350 symbol=Origin_EventHandler_DtorB_ba350 status=matched subsys=squirrel_vm
+// @decomp va=0x1410ba350 symbol=Origin_EventHandler_DtorB_ba350 status=matched name=Origin_EventHandler_DtorB_ba350 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorB_ba350(OriginEventHandlerRaw* s) { EventHandler_DtorBImpl(s); }
 
-// @decomp va=0x1410ba420 symbol=Origin_EventHandler_DtorB_ba420 status=matched subsys=squirrel_vm
+// @decomp va=0x1410ba420 symbol=Origin_EventHandler_DtorB_ba420 status=matched name=Origin_EventHandler_DtorB_ba420 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorB_ba420(OriginEventHandlerRaw* s) { EventHandler_DtorBImpl(s); }
 
-// @decomp va=0x1410ba730 symbol=Origin_EventHandler_DtorB_ba730 status=matched subsys=squirrel_vm
+// @decomp va=0x1410ba730 symbol=Origin_EventHandler_DtorB_ba730 status=matched name=Origin_EventHandler_DtorB_ba730 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorB_ba730(OriginEventHandlerRaw* s) { EventHandler_DtorBImpl(s); }
 
-// @decomp va=0x1410ba800 symbol=Origin_EventHandler_DtorB_ba800 status=matched subsys=squirrel_vm
+// @decomp va=0x1410ba800 symbol=Origin_EventHandler_DtorB_ba800 status=matched name=Origin_EventHandler_DtorB_ba800 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorB_ba800(OriginEventHandlerRaw* s) { EventHandler_DtorBImpl(s); }
 
-// @decomp va=0x1410ba8d0 symbol=Origin_EventHandler_DtorB_ba8d0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410ba8d0 symbol=Origin_EventHandler_DtorB_ba8d0 status=matched name=Origin_EventHandler_DtorB_ba8d0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_EventHandler_DtorB_ba8d0(OriginEventHandlerRaw* s) { EventHandler_DtorBImpl(s); }
 
 // ---------------------------------------------------------------------------
 // Origin vector destructors (9 x 107B + 2 x 110B)
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1410bb900 symbol=Origin_VecDtor_18_bb900 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bb900 symbol=Origin_VecDtor_18_bb900 status=matched name=Origin_VecDtor_18_bb900 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_VecDtor_18_bb900(OriginVecRaw* s) { OriginVec_DtorImpl<0x18>(s); }
 
-// @decomp va=0x1410bb9b0 symbol=Origin_VecDtor_68_bb9b0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bb9b0 symbol=Origin_VecDtor_68_bb9b0 status=matched name=Origin_VecDtor_68_bb9b0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_VecDtor_68_bb9b0(OriginVecRaw* s) { OriginVec_DtorImpl<0x68>(s); }
 
-// @decomp va=0x1410bba20 symbol=Origin_VecDtor_68_bba20 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bba20 symbol=Origin_VecDtor_68_bba20 status=matched name=Origin_VecDtor_68_bba20 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_VecDtor_68_bba20(OriginVecRaw* s) { OriginVec_DtorImpl<0x68>(s); }
 
-// @decomp va=0x1410bba90 symbol=Origin_VecDtor_18_bba90 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bba90 symbol=Origin_VecDtor_18_bba90 status=matched name=Origin_VecDtor_18_bba90 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_VecDtor_18_bba90(OriginVecRaw* s) { OriginVec_DtorImpl<0x18>(s); }
 
-// @decomp va=0x1410bbb00 symbol=Origin_VecDtor_110_bbb00 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bbb00 symbol=Origin_VecDtor_110_bbb00 status=matched name=Origin_VecDtor_110_bbb00 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_VecDtor_110_bbb00(OriginVecRaw* s) { OriginVec_DtorImpl<0x110>(s); }
 
-// @decomp va=0x1410bbb70 symbol=Origin_VecDtor_40_bbb70 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bbb70 symbol=Origin_VecDtor_40_bbb70 status=matched name=Origin_VecDtor_40_bbb70 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_VecDtor_40_bbb70(OriginVecRaw* s) { OriginVec_DtorImpl<0x40>(s); }
 
-// @decomp va=0x1410bbbe0 symbol=Origin_VecDtor_50_bbbe0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bbbe0 symbol=Origin_VecDtor_50_bbbe0 status=matched name=Origin_VecDtor_50_bbbe0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_VecDtor_50_bbbe0(OriginVecRaw* s) { OriginVec_DtorImpl<0x50>(s); }
 
-// @decomp va=0x1410bbc50 symbol=Origin_VecDtor_18_bbc50 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bbc50 symbol=Origin_VecDtor_18_bbc50 status=matched name=Origin_VecDtor_18_bbc50 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_VecDtor_18_bbc50(OriginVecRaw* s) { OriginVec_DtorImpl<0x18>(s); }
 
-// @decomp va=0x1410bbcc0 symbol=Origin_VecDtor_68_bbcc0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bbcc0 symbol=Origin_VecDtor_68_bbcc0 status=matched name=Origin_VecDtor_68_bbcc0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_VecDtor_68_bbcc0(OriginVecRaw* s) { OriginVec_DtorImpl<0x68>(s); }
 
-// @decomp va=0x1410bbd30 symbol=Origin_VecDtor_90_bbd30 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bbd30 symbol=Origin_VecDtor_90_bbd30 status=matched name=Origin_VecDtor_90_bbd30 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_VecDtor_90_bbd30(OriginVecRaw* s) { OriginVec_DtorImpl<0x90>(s); }
 
-// @decomp va=0x1410bbda0 symbol=Origin_VecDtor_18_bbda0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bbda0 symbol=Origin_VecDtor_18_bbda0 status=matched name=Origin_VecDtor_18_bbda0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_VecDtor_18_bbda0(OriginVecRaw* s) { OriginVec_DtorImpl<0x18>(s); }
 
 // ---------------------------------------------------------------------------
 // Origin SSO-string struct destructors (22 functions)
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1410a7610 symbol=Origin_SSO1_Dtor_a7610 status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7610 symbol=Origin_SSO1_Dtor_a7610 status=matched name=Origin_SSO1_Dtor_a7610 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO1_Dtor_a7610(u8* s) { OriginSSO_DtorAt(s, 0x00); }
 
-// @decomp va=0x1410a78f0 symbol=Origin_SSO1_Dtor_a78f0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410a78f0 symbol=Origin_SSO1_Dtor_a78f0 status=matched name=Origin_SSO1_Dtor_a78f0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO1_Dtor_a78f0(u8* s) { OriginSSO_DtorAt(s, 0x00); }
 
-// @decomp va=0x1410a7a70 symbol=Origin_SSO3_Dtor_a7a70 status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7a70 symbol=Origin_SSO3_Dtor_a7a70 status=matched name=Origin_SSO3_Dtor_a7a70 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_Dtor_a7a70(u8* s) { OriginSSO3_DtorImpl<0x40, 0x20, 0x00>(s); }
 
-// @decomp va=0x1410a7380 symbol=Origin_SSO3_Dtor_a7380 status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7380 symbol=Origin_SSO3_Dtor_a7380 status=matched name=Origin_SSO3_Dtor_a7380 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_Dtor_a7380(u8* s) { OriginSSO3_DtorImpl<0x48, 0x28, 0x08>(s); }
 
-// @decomp va=0x1410baaf0 symbol=Origin_SSO3_Dtor_baaf0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410baaf0 symbol=Origin_SSO3_Dtor_baaf0 status=matched name=Origin_SSO3_Dtor_baaf0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_Dtor_baaf0(u8* s) { OriginSSO3_DtorImpl<0x50, 0x30, 0x10>(s); }
 
-// @decomp va=0x1410a6ff0 symbol=Origin_SSO4_Dtor_a6ff0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410a6ff0 symbol=Origin_SSO4_Dtor_a6ff0 status=matched name=Origin_SSO4_Dtor_a6ff0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO4_Dtor_a6ff0(u8* s) { OriginSSO4_DtorImpl<0x60, 0x40, 0x20, 0x00>(s); }
 
-// @decomp va=0x1410a7210 symbol=Origin_SSO4_Dtor_a7210 status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7210 symbol=Origin_SSO4_Dtor_a7210 status=matched name=Origin_SSO4_Dtor_a7210 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO4_Dtor_a7210(u8* s) { OriginSSO4_DtorImpl<0x68, 0x48, 0x28, 0x08>(s); }
 
-// @decomp va=0x1410a7b40 symbol=Origin_SSO5_Dtor_a7b40 status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7b40 symbol=Origin_SSO5_Dtor_a7b40 status=matched name=Origin_SSO5_Dtor_a7b40 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO5_Dtor_a7b40(u8* s) { OriginSSO5_DtorImpl<0xC0, 0xA0, 0x80, 0x60, 0x08>(s); }
 
-// @decomp va=0x1410a70a0 symbol=Origin_SSO3_TailDtor_a70a0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410a70a0 symbol=Origin_SSO3_TailDtor_a70a0 status=matched name=Origin_SSO3_TailDtor_a70a0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_TailDtor_a70a0(u8* s) { OriginSSO3_TailDtorImpl<0x120, 0x100, 0xE0>(s); }
 
-// @decomp va=0x1410a7160 symbol=Origin_SSO3_TailDtor_a7160 status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7160 symbol=Origin_SSO3_TailDtor_a7160 status=matched name=Origin_SSO3_TailDtor_a7160 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_TailDtor_a7160(u8* s) { OriginSSO3_TailDtorImpl<0xA0, 0x80, 0x60>(s); }
 
-// @decomp va=0x1410a72c0 symbol=Origin_SSO3_TailDtor_a72c0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410a72c0 symbol=Origin_SSO3_TailDtor_a72c0 status=matched name=Origin_SSO3_TailDtor_a72c0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_TailDtor_a72c0(u8* s) { OriginSSO3_TailDtorImpl<0x128, 0x108, 0xE8>(s); }
 
-// @decomp va=0x1410a7410 symbol=Origin_SSO3_TailDtor_a7410 status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7410 symbol=Origin_SSO3_TailDtor_a7410 status=matched name=Origin_SSO3_TailDtor_a7410 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_TailDtor_a7410(u8* s) { OriginSSO3_TailDtorImpl<0x80, 0x60, 0x40>(s); }
 
-// @decomp va=0x1410baa30 symbol=Origin_SSO3_TailDtor_baa30 status=matched subsys=squirrel_vm
+// @decomp va=0x1410baa30 symbol=Origin_SSO3_TailDtor_baa30 status=matched name=Origin_SSO3_TailDtor_baa30 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_TailDtor_baa30(u8* s) { OriginSSO3_TailDtorImpl<0xA8, 0x88, 0x68>(s); }
 
-// @decomp va=0x1410bab80 symbol=Origin_SSO3_TailDtor_bab80 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bab80 symbol=Origin_SSO3_TailDtor_bab80 status=matched name=Origin_SSO3_TailDtor_bab80 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_TailDtor_bab80(u8* s) { OriginSSO3_TailDtorImpl<0xA8, 0x88, 0x68>(s); }
 
-// @decomp va=0x1410bacd0 symbol=Origin_SSO3_TailDtor_bacd0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bacd0 symbol=Origin_SSO3_TailDtor_bacd0 status=matched name=Origin_SSO3_TailDtor_bacd0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_TailDtor_bacd0(u8* s) { OriginSSO3_TailDtorImpl<0x150, 0x130, 0x110>(s); }
 
-// @decomp va=0x1410bad90 symbol=Origin_SSO3_TailDtor_bad90 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bad90 symbol=Origin_SSO3_TailDtor_bad90 status=matched name=Origin_SSO3_TailDtor_bad90 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_TailDtor_bad90(u8* s) { OriginSSO3_TailDtorImpl<0x90, 0x70, 0x50>(s); }
 
-// @decomp va=0x1410baed0 symbol=Origin_SSO3_TailDtor_baed0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410baed0 symbol=Origin_SSO3_TailDtor_baed0 status=matched name=Origin_SSO3_TailDtor_baed0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_TailDtor_baed0(u8* s) { OriginSSO3_TailDtorImpl<0xA8, 0x88, 0x68>(s); }
 
-// @decomp va=0x1410baf90 symbol=Origin_SSO3_TailDtor_baf90 status=matched subsys=squirrel_vm
+// @decomp va=0x1410baf90 symbol=Origin_SSO3_TailDtor_baf90 status=matched name=Origin_SSO3_TailDtor_baf90 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_TailDtor_baf90(u8* s) { OriginSSO3_TailDtorImpl<0xD0, 0xB0, 0x90>(s); }
 
-// @decomp va=0x1410ba9a0 symbol=Origin_SSO3_CallDtor_ba9a0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410ba9a0 symbol=Origin_SSO3_CallDtor_ba9a0 status=matched name=Origin_SSO3_CallDtor_ba9a0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_CallDtor_ba9a0(u8* s) { OriginSSO3_CallDtorImpl<0x58, 0x38, 0x18>(s); }
 
-// @decomp va=0x1410bac40 symbol=Origin_SSO3_CallDtor_bac40 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bac40 symbol=Origin_SSO3_CallDtor_bac40 status=matched name=Origin_SSO3_CallDtor_bac40 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_CallDtor_bac40(u8* s) { OriginSSO3_CallDtorImpl<0x58, 0x38, 0x18>(s); }
 
-// @decomp va=0x1410bae40 symbol=Origin_SSO3_CallDtor_bae40 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bae40 symbol=Origin_SSO3_CallDtor_bae40 status=matched name=Origin_SSO3_CallDtor_bae40 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_CallDtor_bae40(u8* s) { OriginSSO3_CallDtorImpl<0x58, 0x38, 0x18>(s); }
 
-// @decomp va=0x1410bb050 symbol=Origin_SSO3_CallDtor_bb050 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bb050 symbol=Origin_SSO3_CallDtor_bb050 status=matched name=Origin_SSO3_CallDtor_bb050 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3_CallDtor_bb050(u8* s) { OriginSSO3_CallDtorImpl<0x58, 0x38, 0x18>(s); }
 
 // ---------------------------------------------------------------------------
@@ -899,19 +899,19 @@ struct OriginMtxScopeCleanup
     }
 };
 
-// @decomp va=0x1410a6fc0 symbol=Origin_PtrVFunc2_Dtor status=matched subsys=squirrel_vm
+// @decomp va=0x1410a6fc0 symbol=Origin_PtrVFunc2_Dtor status=matched name=Origin_PtrVFunc2_Dtor subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_PtrVFunc2_Dtor(IOriginVFunc2** self)
 {
     OriginVFunc2Guard g{ *self };
 }
 
-// @decomp va=0x1410a7760 symbol=Origin_LockGuard_Dtor status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7760 symbol=Origin_LockGuard_Dtor status=matched name=Origin_LockGuard_Dtor subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_LockGuard_Dtor(void** self)
 {
     Origin_UnlockWithCheck(*self);
 }
 
-// @decomp va=0x1410a7810 symbol=Origin_UniqueLock_Dtor status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7810 symbol=Origin_UniqueLock_Dtor status=matched name=Origin_UniqueLock_Dtor subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_UniqueLock_Dtor(OriginLockFlag* self)
 {
     if (self->_locked)
@@ -920,7 +920,7 @@ extern "C" DECOMP_NOINLINE void Origin_UniqueLock_Dtor(OriginLockFlag* self)
     }
 }
 
-// @decomp va=0x1410a7650 symbol=Origin_Tree_Dtor status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7650 symbol=Origin_Tree_Dtor status=matched name=Origin_Tree_Dtor subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_Tree_Dtor(void** self)
 {
     { OriginCallGuard g{ Origin_ClearTree, self }; }
@@ -928,7 +928,7 @@ extern "C" DECOMP_NOINLINE void Origin_Tree_Dtor(void** self)
     *self = nullptr;
 }
 
-// @decomp va=0x1410a7790 symbol=Origin_List_Dtor_a7790 status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7790 symbol=Origin_List_Dtor_a7790 status=matched name=Origin_List_Dtor_a7790 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_List_Dtor_a7790(void*** self)
 {
     void* tmp;
@@ -936,7 +936,7 @@ extern "C" DECOMP_NOINLINE void Origin_List_Dtor_a7790(void*** self)
     { OriginCallGuard g{ Origin_FreeMem, *self }; }
 }
 
-// @decomp va=0x1410a77d0 symbol=Origin_List_Dtor_a77d0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410a77d0 symbol=Origin_List_Dtor_a77d0 status=matched name=Origin_List_Dtor_a77d0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_List_Dtor_a77d0(void*** self)
 {
     void* tmp;
@@ -944,7 +944,7 @@ extern "C" DECOMP_NOINLINE void Origin_List_Dtor_a77d0(void*** self)
     { OriginCallGuard g{ Origin_FreeMem, *self }; }
 }
 
-// @decomp va=0x1410bb970 symbol=Origin_PodVec_Dtor status=matched subsys=squirrel_vm
+// @decomp va=0x1410bb970 symbol=Origin_PodVec_Dtor status=matched name=Origin_PodVec_Dtor subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_PodVec_Dtor(OriginVecRaw* self)
 {
     if (self->_first)
@@ -956,7 +956,7 @@ extern "C" DECOMP_NOINLINE void Origin_PodVec_Dtor(OriginVecRaw* self)
     }
 }
 
-// @decomp va=0x1410bc220 symbol=Origin_BasePodVec_Dtor status=matched subsys=squirrel_vm
+// @decomp va=0x1410bc220 symbol=Origin_BasePodVec_Dtor status=matched name=Origin_BasePodVec_Dtor subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_BasePodVec_Dtor(OriginEventHandlerRaw* self)
 {
     self->_vft0 = &g_OriginVft_Base0;
@@ -969,21 +969,21 @@ extern "C" DECOMP_NOINLINE void Origin_BasePodVec_Dtor(OriginEventHandlerRaw* se
     }
 }
 
-// @decomp va=0x1410a7c40 symbol=Origin_SSO2_Dtor_a7c40 status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7c40 symbol=Origin_SSO2_Dtor_a7c40 status=matched name=Origin_SSO2_Dtor_a7c40 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO2_Dtor_a7c40(u8* s)
 {
     OriginSSO_DtorAt(s, 0x20);
     OriginSSO_DtorAt(s, 0x00);
 }
 
-// @decomp va=0x1410bbe30 symbol=Origin_SSO2_Dtor_bbe30 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bbe30 symbol=Origin_SSO2_Dtor_bbe30 status=matched name=Origin_SSO2_Dtor_bbe30 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO2_Dtor_bbe30(u8* s)
 {
     OriginSSO_DtorAt(s, 0x28);
     OriginSSO_DtorAt(s, 0x08);
 }
 
-// @decomp va=0x1410a75a0 symbol=Origin_CondMtxWrap_Dtor status=matched subsys=squirrel_vm
+// @decomp va=0x1410a75a0 symbol=Origin_CondMtxWrap_Dtor status=matched name=Origin_CondMtxWrap_Dtor subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_CondMtxWrap_Dtor(OriginCondMtxWrap* self)
 {
     if (self->_ptr20)
@@ -998,7 +998,7 @@ extern "C" DECOMP_NOINLINE void Origin_CondMtxWrap_Dtor(OriginCondMtxWrap* self)
     { OriginCallGuard g{ Origin_CondDestroyRaw, cond }; }
 }
 
-// @decomp va=0x1410bc500 symbol=Origin_EventEnumPod_vfunc0 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bc500 symbol=Origin_EventEnumPod_vfunc0 status=matched name=Origin_EventEnumPod_vfunc0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void* Origin_EventEnumPod_vfunc0(OriginEnumPodRaw* self, u32 flags)
 {
     if (self->_vec18._first)
@@ -1021,7 +1021,7 @@ extern "C" DECOMP_NOINLINE void* Origin_EventEnumPod_vfunc0(OriginEnumPodRaw* se
     return self;
 }
 
-// @decomp va=0x1410a7860 symbol=Origin_SSOVec_Dtor status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7860 symbol=Origin_SSOVec_Dtor status=matched name=Origin_SSOVec_Dtor subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSOVec_Dtor(OriginVecRaw* self)
 {
     u8* cur = self->_first;
@@ -1044,7 +1044,7 @@ extern "C" DECOMP_NOINLINE void Origin_SSOVec_Dtor(OriginVecRaw* self)
     }
 }
 
-// @decomp va=0x1410bc260 symbol=Origin_SSO4_Dtor_bc260 status=matched subsys=squirrel_vm
+// @decomp va=0x1410bc260 symbol=Origin_SSO4_Dtor_bc260 status=matched name=Origin_SSO4_Dtor_bc260 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO4_Dtor_bc260(u8* s) { OriginSSO4_DtorImpl<0x70, 0x40, 0x20, 0x00>(s); }
 
 // --- Pass 2 Cluster Prototypes ---
@@ -1087,16 +1087,16 @@ extern "C" DECOMP_NOINLINE OriginRBHeadNode* SYM(OriginRBHeadNode** self) \
     return p; \
 }
 
-// @decomp va=0x1410b0fd0 symbol=Origin_RBHeadAlloc_40 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b0fd0 symbol=Origin_RBHeadAlloc_40 status=matched name=Origin_RBHeadAlloc_40 subsys=squirrel_vm
 DEFINE_RB_HEAD_ALLOC(Origin_RBHeadAlloc_40, 0x40)
 
-// @decomp va=0x1410b1010 symbol=Origin_RBHeadAlloc_30 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b1010 symbol=Origin_RBHeadAlloc_30 status=matched name=Origin_RBHeadAlloc_30 subsys=squirrel_vm
 DEFINE_RB_HEAD_ALLOC(Origin_RBHeadAlloc_30, 0x30)
 
-// @decomp va=0x1410b1050 symbol=Origin_RBNodeAlloc_40 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b1050 symbol=Origin_RBNodeAlloc_40 status=matched name=Origin_RBNodeAlloc_40 subsys=squirrel_vm
 DEFINE_RB_NODE_ALLOC(Origin_RBNodeAlloc_40, 0x40)
 
-// @decomp va=0x1410b1090 symbol=Origin_RBNodeAlloc_30 status=matched subsys=squirrel_vm
+// @decomp va=0x1410b1090 symbol=Origin_RBNodeAlloc_30 status=matched name=Origin_RBNodeAlloc_30 subsys=squirrel_vm
 DEFINE_RB_NODE_ALLOC(Origin_RBNodeAlloc_30, 0x30)
 
 // ---------------------------------------------------------------------------
@@ -1265,7 +1265,7 @@ extern "C" {
     void SQTable_NewSlotRaw(void* tbl, const void* key, const SQObjSlot* val);
 }
 
-// @decomp va=0x141098c90 symbol=SQObj_ClearToNull40000 status=matched subsys=squirrel_vm
+// @decomp va=0x141098c90 symbol=SQObj_ClearToNull40000 status=matched name=SQObj_ClearToNull40000 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void SQObj_ClearToNull40000(SQObjSlot* obj)
 {
     u32 oldType = obj->_type;
@@ -1350,7 +1350,7 @@ struct OriginClearListFnGuard
     }
 };
 
-// @decomp va=0x1410b1220 symbol=Origin_RBNodeV2_Free status=matched subsys=squirrel_vm
+// @decomp va=0x1410b1220 symbol=Origin_RBNodeV2_Free status=matched name=Origin_RBNodeV2_Free subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_RBNodeV2_Free(void* unused, u8* node)
 {
     (void)unused;
@@ -1381,7 +1381,7 @@ struct OriginStruct4SSO_b92a0
     DECOMP_NOINLINE OriginStruct4SSO_b92a0(const OriginStruct4SSO_b92a0& o);
 };
 
-// @decomp va=0x1410b92a0 symbol=??0OriginStruct4SSO_b92a0@@QEAA@AEBU0@@Z status=matched subsys=squirrel_vm
+// @decomp va=0x1410b92a0 symbol=??0OriginStruct4SSO_b92a0@@QEAA@AEBU0@@Z status=matched name=OriginStruct4SSO_b92a0::OriginStruct4SSO_b92a0 subsys=squirrel_vm
 DECOMP_NOINLINE OriginStruct4SSO_b92a0::OriginStruct4SSO_b92a0(const OriginStruct4SSO_b92a0& o)
     : _s00(o._s00)
     , _s20(o._s20)
@@ -1408,7 +1408,7 @@ struct OriginStruct2SSO_b9160
     DECOMP_NOINLINE OriginStruct2SSO_b9160(const OriginStruct2SSO_b9160& o);
 };
 
-// @decomp va=0x1410b9160 symbol=??0OriginStruct2SSO_b9160@@QEAA@AEBU0@@Z status=matched subsys=squirrel_vm
+// @decomp va=0x1410b9160 symbol=??0OriginStruct2SSO_b9160@@QEAA@AEBU0@@Z status=matched name=OriginStruct2SSO_b9160::OriginStruct2SSO_b9160 subsys=squirrel_vm
 DECOMP_NOINLINE OriginStruct2SSO_b9160::OriginStruct2SSO_b9160(const OriginStruct2SSO_b9160& o)
     : _f00(o._f00)
     , _s08(o._s08)
@@ -1438,7 +1438,7 @@ struct OriginStruct8SSO_b91e0
     DECOMP_NOINLINE OriginStruct8SSO_b91e0(const OriginStruct8SSO_b91e0& o);
 };
 
-// @decomp va=0x1410b91e0 symbol=??0OriginStruct8SSO_b91e0@@QEAA@AEBU0@@Z status=matched subsys=squirrel_vm
+// @decomp va=0x1410b91e0 symbol=??0OriginStruct8SSO_b91e0@@QEAA@AEBU0@@Z status=matched name=OriginStruct8SSO_b91e0::OriginStruct8SSO_b91e0 subsys=squirrel_vm
 DECOMP_NOINLINE OriginStruct8SSO_b91e0::OriginStruct8SSO_b91e0(const OriginStruct8SSO_b91e0& o)
     : _f00(o._f00)
     , _f08(o._f08)
@@ -1453,7 +1453,7 @@ DECOMP_NOINLINE OriginStruct8SSO_b91e0::OriginStruct8SSO_b91e0(const OriginStruc
 {
 }
 
-// @decomp va=0x1410a5550 symbol=Origin_AllocDestroySSO status=matched subsys=squirrel_vm
+// @decomp va=0x1410a5550 symbol=Origin_AllocDestroySSO status=matched name=Origin_AllocDestroySSO subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_AllocDestroySSO(void* unused, OriginSSOString* s) noexcept
 {
     (void)unused;
@@ -1466,7 +1466,7 @@ extern "C" DECOMP_NOINLINE void Origin_AllocDestroySSO(void* unused, OriginSSOSt
     s->_buf[0] = '\0';
 }
 
-// @decomp va=0x1410a7ca0 symbol=Origin_SSOVec28_Dtor status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7ca0 symbol=Origin_SSOVec28_Dtor status=matched name=Origin_SSOVec28_Dtor subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSOVec28_Dtor(OriginVecRaw* self)
 {
     u8* cur = self->_first;
@@ -1515,7 +1515,7 @@ extern "C" DECOMP_NOINLINE u8* Origin_LSXEvent_vfunc0(u8* self, u32 flags)
     return self;
 }
 
-// @decomp va=0x1410a74b0 symbol=Origin_SSO3Vec28_Dtor status=matched subsys=squirrel_vm
+// @decomp va=0x1410a74b0 symbol=Origin_SSO3Vec28_Dtor status=matched name=Origin_SSO3Vec28_Dtor subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO3Vec28_Dtor(u8* self)
 {
     OriginSSO_DtorAt(self, 0x58);
@@ -1542,7 +1542,7 @@ extern "C" DECOMP_NOINLINE void Origin_SSO3Vec28_Dtor(u8* self)
     }
 }
 
-// @decomp va=0x1410a7930 symbol=Origin_SSO7_Dtor status=matched subsys=squirrel_vm
+// @decomp va=0x1410a7930 symbol=Origin_SSO7_Dtor status=matched name=Origin_SSO7_Dtor subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO7_Dtor(u8* self)
 {
     OriginSSO_DtorAt(self, 0xC0);
@@ -1554,7 +1554,7 @@ extern "C" DECOMP_NOINLINE void Origin_SSO7_Dtor(u8* self)
     OriginSSO_DtorAt(self, 0x00);
 }
 
-// @decomp va=0x1410bbec0 symbol=Origin_SSO8_Dtor status=matched subsys=squirrel_vm
+// @decomp va=0x1410bbec0 symbol=Origin_SSO8_Dtor status=matched name=Origin_SSO8_Dtor subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO8_Dtor(u8* self)
 {
     OriginSSO_DtorAt(self, 0xF0);
@@ -1567,7 +1567,7 @@ extern "C" DECOMP_NOINLINE void Origin_SSO8_Dtor(u8* self)
     OriginSSO_DtorAt(self, 0x10);
 }
 
-// @decomp va=0x1410bc040 symbol=Origin_SSO9_Dtor status=matched subsys=squirrel_vm
+// @decomp va=0x1410bc040 symbol=Origin_SSO9_Dtor status=matched name=Origin_SSO9_Dtor subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_SSO9_Dtor(u8* self)
 {
     OriginSSO_DtorAt(self, 0x118);
@@ -1612,7 +1612,7 @@ struct OriginMtxLockGuardNoexcept
     }
 };
 
-// @decomp va=0x1410b0d70 symbol=?Origin_SDK_Reconnect_Cpp@@YAHPEAE@Z status=matched subsys=squirrel_vm
+// @decomp va=0x1410b0d70 symbol=?Origin_SDK_Reconnect_Cpp@@YAHPEAE@Z status=matched name=Origin_SDK_Reconnect_Cpp subsys=squirrel_vm
 DECOMP_NOINLINE s32 Origin_SDK_Reconnect_Cpp(u8* self)
 {
     {
@@ -1729,7 +1729,7 @@ struct OriginStruct88 : OriginUnwindBase
     OriginSSOPlain s68;
 };
 
-// @decomp va=0x1410b4400 symbol=?UninitCopy_Struct88@@YAPEAUOriginStruct88@@PEAU1@00PEAX@Z status=matched subsys=squirrel_vm
+// @decomp va=0x1410b4400 symbol=?UninitCopy_Struct88@@YAPEAUOriginStruct88@@PEAU1@00PEAX@Z status=matched name=UninitCopy_Struct88 subsys=squirrel_vm
 DECOMP_NOINLINE OriginStruct88* UninitCopy_Struct88(OriginStruct88* first, OriginStruct88* last, OriginStruct88* dest, void* al)
 {
     OriginStruct88* orig = dest;
@@ -1751,7 +1751,7 @@ DECOMP_NOINLINE OriginStruct88* UninitCopy_Struct88(OriginStruct88* first, Origi
 void Origin_AllocConstruct50(void* al, void* dst, const void* src);
 struct OriginStruct50 { u8 _data[0x50]; };
 
-// @decomp va=0x1410b47c0 symbol=?UninitCopy_Struct50_Al@@YAPEAUOriginStruct50@@PEAU1@00PEAX@Z status=matched subsys=squirrel_vm
+// @decomp va=0x1410b47c0 symbol=?UninitCopy_Struct50_Al@@YAPEAUOriginStruct50@@PEAU1@00PEAX@Z status=matched name=UninitCopy_Struct50_Al subsys=squirrel_vm
 DECOMP_NOINLINE OriginStruct50* UninitCopy_Struct50_Al(OriginStruct50* first, OriginStruct50* last, OriginStruct50* dest, void* al)
 {
     OriginStruct50* orig = dest;
@@ -1770,7 +1770,7 @@ DECOMP_NOINLINE OriginStruct50* UninitCopy_Struct50_Al(OriginStruct50* first, Or
     return dest;
 }
 
-// @decomp va=0x1410a54f0 symbol=?UninitDefaultFillN_SSO@@YAPEAUOriginSSOVal@@PEAU1@_KPEAX@Z status=matched subsys=squirrel_vm
+// @decomp va=0x1410a54f0 symbol=?UninitDefaultFillN_SSO@@YAPEAUOriginSSOVal@@PEAU1@_KPEAX@Z status=matched name=UninitDefaultFillN_SSO subsys=squirrel_vm
 DECOMP_NOINLINE OriginSSOVal* UninitDefaultFillN_SSO(OriginSSOVal* first, u64 count, void* al)
 {
     OriginSSOVal* orig = first;
@@ -1807,7 +1807,7 @@ struct OriginRBNode40
 
 void Origin_RBDeallocNode(void* tree, void* node);
 
-// @decomp va=0x1410a4340 symbol=?Origin_RBTree_Buynode40@@YAPEAUOriginRBNode40@@PEAX0PEAPEA_KPEAU1@@Z status=matched subsys=squirrel_vm
+// @decomp va=0x1410a4340 symbol=?Origin_RBTree_Buynode40@@YAPEAUOriginRBNode40@@PEAX0PEAPEA_KPEAU1@@Z status=matched name=Origin_RBTree_Buynode40 subsys=squirrel_vm
 DECOMP_NOINLINE OriginRBNode40* Origin_RBTree_Buynode40(void* tree, void* unused1, u64** keyPtr, OriginRBNode40* node)
 {
     (void)unused1;
@@ -1842,7 +1842,7 @@ struct OriginRBNode30
     u64 _val;
 };
 
-// @decomp va=0x1410a4390 symbol=?Origin_RBTree_Buynode30@@YAPEAUOriginRBNode30@@PEAX0PEAPEA_KPEAU1@@Z status=matched subsys=squirrel_vm
+// @decomp va=0x1410a4390 symbol=?Origin_RBTree_Buynode30@@YAPEAUOriginRBNode30@@PEAX0PEAPEA_KPEAU1@@Z status=matched name=Origin_RBTree_Buynode30 subsys=squirrel_vm
 DECOMP_NOINLINE OriginRBNode30* Origin_RBTree_Buynode30(void* tree, void* unused1, u64** keyPtr, OriginRBNode30* node)
 {
     (void)unused1;
@@ -1862,7 +1862,7 @@ DECOMP_NOINLINE OriginRBNode30* Origin_RBTree_Buynode30(void* tree, void* unused
     return node;
 }
 
-// @decomp va=0x1410b4500 symbol=?UninitCopy_Empty@@YAPEAEPEAE00PEAX@Z status=matched subsys=squirrel_vm
+// @decomp va=0x1410b4500 symbol=?UninitCopy_Empty@@YAPEAEPEAE00PEAX@Z status=matched name=UninitCopy_Empty subsys=squirrel_vm
 DECOMP_NOINLINE u8* UninitCopy_Empty(u8* first, u8* last, u8* dest, void* al)
 {
     (void)al;
@@ -1881,7 +1881,7 @@ DECOMP_NOINLINE u8* UninitCopy_Empty(u8* first, u8* last, u8* dest, void* al)
 
 struct OriginPod16 { u64 a; u64 b; };
 
-// @decomp va=0x1410b4570 symbol=?UninitCopy_Pod16@@YAPEAUOriginPod16@@PEAU1@00PEAX@Z status=matched subsys=squirrel_vm
+// @decomp va=0x1410b4570 symbol=?UninitCopy_Pod16@@YAPEAUOriginPod16@@PEAU1@00PEAX@Z status=matched name=UninitCopy_Pod16 subsys=squirrel_vm
 DECOMP_NOINLINE OriginPod16* UninitCopy_Pod16(OriginPod16* first, OriginPod16* last, OriginPod16* dest, void* al)
 {
     (void)al;
@@ -2002,7 +2002,7 @@ struct OriginFreeGuardCpp
     }
 };
 
-// @decomp va=0x1410b1260 symbol=?Origin_RBTree_EraseSubtree_POD@@YAXPEAXPEAUOriginRBNodePtr@@@Z status=matched subsys=squirrel_vm
+// @decomp va=0x1410b1260 symbol=?Origin_RBTree_EraseSubtree_POD@@YAXPEAXPEAUOriginRBNodePtr@@@Z status=matched name=Origin_RBTree_EraseSubtree_POD subsys=squirrel_vm
 DECOMP_NOINLINE void Origin_RBTree_EraseSubtree_POD(void* tree, OriginRBNodePtr* root)
 {
     OriginRBNodePtr* prev = root;
@@ -2024,7 +2024,7 @@ struct OriginReleaseGuardCpp
     }
 };
 
-// @decomp va=0x1410b12d0 symbol=?Origin_RBTree_EraseSubtree_Ref@@YAXPEAXPEAUOriginRBNodePtr@@@Z status=matched subsys=squirrel_vm
+// @decomp va=0x1410b12d0 symbol=?Origin_RBTree_EraseSubtree_Ref@@YAXPEAXPEAUOriginRBNodePtr@@@Z status=matched name=Origin_RBTree_EraseSubtree_Ref subsys=squirrel_vm
 DECOMP_NOINLINE void Origin_RBTree_EraseSubtree_Ref(void* tree, OriginRBNodePtr* root)
 {
     OriginRBNodePtr* prev = root;

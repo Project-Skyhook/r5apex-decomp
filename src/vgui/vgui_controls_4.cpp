@@ -900,7 +900,7 @@ void Button_CheckDefaultFocus(ButtonPanel4* self)
     }
 }
 
-// @decomp va=0x1404b6fd0 symbol=UtlLinkedListInt_Unlink status=matched subsys=vgui_and_input
+// @decomp va=0x1404b6fd0 symbol=UtlLinkedListInt_Unlink status=matched name=UtlLinkedListInt_Unlink subsys=vgui_and_input
 void UtlLinkedListInt_Unlink(UtlLinkedListInt4* self, int elem)
 {
     if ((u32)elem < (u32)self->m_nAlloc && elem <= self->m_NumAlloced)
@@ -967,7 +967,7 @@ void CBuildModeNavCombo_OnMenuHide(FramePanel4* self)
     self->m_pNavBtn778->SetDepressed8c8(false);
 }
 
-// @decomp va=0x14049db10 symbol=VGui_InitInterfacesList status=matched subsys=vgui_and_input
+// @decomp va=0x14049db10 symbol=VGui_InitInterfacesList status=matched name=VGui_InitInterfacesList subsys=vgui_and_input
 bool VGui_InitInterfacesList(const char* pszModuleName)
 {
     V_strncpy4(g_szModuleName4, pszModuleName, 0x100);

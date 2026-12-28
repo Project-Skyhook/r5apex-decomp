@@ -1,4 +1,4 @@
-#include "decomp_types.h"
+#include "tier0/platform.h"
 #include <utility>
 
 #include <emmintrin.h>
@@ -17,8 +17,8 @@ static DECOMP_FORCEINLINE void CopyWords(volatile u32* dst, const volatile u32* 
     int unused[] = { (dst[I] = src[I], 0)... };
 }
 
-// @decomp va=0x1403cb1d0 symbol=RenderRecord_Assign status=matched
-extern "C" RenderRecord* RenderRecord_Assign(RenderRecord* dst, const RenderRecord* src)
+// @decomp va=0x1403cb1d0 symbol=RenderRecord_Assign status=matched name=RenderRecord_Assign subsys=rendering
+extern "C" DECOMP_NOINLINE RenderRecord* RenderRecord_Assign(RenderRecord* dst, const RenderRecord* src)
 {
     CopyWords(dst->header, src->header, std::make_index_sequence<3>{});
     dst->flag = src->flag;
@@ -50,8 +50,8 @@ static DECOMP_FORCEINLINE void CopyBlock(RenderBlock& dst, const RenderBlock& sr
     dst.high = src.high;
 }
 
-// @decomp va=0x1403caf40 symbol=RenderBlockRecord_Assign status=matched
-extern "C" RenderBlockRecord* RenderBlockRecord_Assign(RenderBlockRecord* dst, const RenderBlockRecord* src)
+// @decomp va=0x1403caf40 symbol=RenderBlockRecord_Assign status=matched name=RenderBlockRecord_Assign subsys=rendering
+extern "C" DECOMP_NOINLINE RenderBlockRecord* RenderBlockRecord_Assign(RenderBlockRecord* dst, const RenderBlockRecord* src)
 {
     _mm_store_sd(&dst->value, _mm_load_sd(&src->value));
     dst->field = src->field;

@@ -1,4 +1,4 @@
-#include "decomp_types.h"
+#include "tier0/platform.h"
 
 #pragma pack(push, 1)
 struct PackedOption
@@ -47,8 +47,8 @@ static DECOMP_FORCEINLINE void CopyGroup(ParticleParamGroup& dst, const Particle
     dst.values[6] = src.values[6];
 }
 
-// @decomp va=0x140ae8450 symbol=CParticleOperatorDefinition_vfunc_2 status=matched name=CParticleOperatorDefinition::vfunc_2
-extern "C" void CParticleOperatorDefinition_vfunc_2(void*, ParticleOperator* op, const ParticleParams* src)
+// @decomp va=0x140ae8450 symbol=CParticleOperatorDefinition_vfunc_2 status=matched name=CParticleOperatorDefinition::vfunc_2 subsys=particles
+extern "C" DECOMP_NOINLINE void CParticleOperatorDefinition_vfunc_2(void*, ParticleOperator* op, const ParticleParams* src)
 {
     ParticleParams& dst = op->params;
     CopyGroup(dst.groups[0], src->groups[0]);

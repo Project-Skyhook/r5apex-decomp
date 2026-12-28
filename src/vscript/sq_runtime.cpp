@@ -79,7 +79,7 @@ extern "C"
     extern void SQ_ResizeNodeVec_S5(void* pVec, s32 nNewCap, const SQNodeEntry68_S5* pDefault);
 }
 
-// @decomp va=0x141098ce0 symbol=SQ_GrowNodeTable_S5 status=matched subsys=squirrel_vm
+// @decomp va=0x141098ce0 symbol=SQ_GrowNodeTable_S5 status=matched name=SQ_GrowNodeTable_S5 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void SQ_GrowNodeTable_S5(SQNodeTable_S5* pTable)
 {
     s32 nNewCap = pTable->m_nCapC0 * 2;

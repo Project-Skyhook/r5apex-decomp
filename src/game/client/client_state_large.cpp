@@ -1,4 +1,4 @@
-#include "decomp_types.h"
+#include "tier0/platform.h"
 #include <utility>
 
 struct ClientGlobals
@@ -42,8 +42,8 @@ static DECOMP_FORCEINLINE void CopySides(ClientState* dst, const ClientState* sr
     int unused[] = { (dst->left[I] = src->left[I], dst->right[I] = src->right[I], 0)... };
 }
 
-// @decomp va=0x140611990 symbol=ClientState_CopyFields status=matched
-extern "C" void ClientState_CopyFields(ClientState* dst, const ClientState* src)
+// @decomp va=0x140611990 symbol=ClientState_CopyFields status=matched name=ClientState_CopyFields subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClientState_CopyFields(ClientState* dst, const ClientState* src)
 {
     CopyWords(dst->values, src->values, std::make_index_sequence<48>{});
     CopySides(dst, src, std::make_index_sequence<8>{});

@@ -265,8 +265,8 @@ extern "C" DECOMP_NOINLINE void SQFuncState_ResetInstructionBase(SQFuncState* se
     self->_bFlag = false;
 }
 
-// @decomp va=0x141098cc0 symbol=SQInstruction_Init status=cleaned name=SQInstruction::SQInstruction subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE SQInstructionInit* SQInstruction_Init(SQInstructionInit* self, s32 arg0, u32 op, void* arg1, s32 arg2)
+// @decomp va=0x141098cc0 symbol=SQInstruction_Init_141098CC0 status=cleaned name=SQInstruction::SQInstruction subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE SQInstructionInit* SQInstruction_Init_141098CC0(SQInstructionInit* self, s32 arg0, u32 op, void* arg1, s32 arg2)
 {
     self->_arg2 = arg2;
     self->_arg0 = arg0;

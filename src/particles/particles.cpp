@@ -185,15 +185,15 @@ extern "C" void SQTable_ClearNodes(SQTable* self);
 extern "C" s32 (__stdcall *__imp_send)(u64 s, const char* buf, s32 len, s32 flags);
 extern "C" s32 (__stdcall *__imp_WSAGetLastError)();
 
-// @decomp va=0x140be1dd0 symbol=C_Player_EyePosition status=cleaned name=C_Player::EyePosition subsys=particles
-extern "C" DECOMP_NOINLINE Vector* C_Player_EyePosition(C_Player* self, Vector* pOut)
+// @decomp va=0x140be1dd0 symbol=C_Player_EyePosition_140BE1DD0 status=cleaned name=C_Player::EyePosition subsys=particles
+extern "C" DECOMP_NOINLINE Vector* C_Player_EyePosition_140BE1DD0(C_Player* self, Vector* pOut)
 {
     C_Player_EyePositionInternal(self, pOut, true);
     return pOut;
 }
 
-// @decomp va=0x140b59030 symbol=C_BaseCombatCharacter_Script_CanUseSharedEnergy status=cleaned name=C_BaseCombatCharacter::Script_CanUseSharedEnergy subsys=particles
-extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_CanUseSharedEnergy(
+// @decomp va=0x140b59030 symbol=C_BaseCombatCharacter_Script_CanUseSharedEnergy_140B59030 status=cleaned name=C_BaseCombatCharacter::Script_CanUseSharedEnergy subsys=particles
+extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_CanUseSharedEnergy_140B59030(
     C_BaseCombatCharacter* self, s32 nEnergy)
 {
     if (nEnergy < 0)
@@ -204,8 +204,8 @@ extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_CanUseSharedEnergy(
     return C_BaseCombatCharacter_CanUseSharedEnergy(self, nEnergy);
 }
 
-// @decomp va=0x140b53210 symbol=C_BaseCombatCharacter_Script_Weapon_IsUsingOffhand status=cleaned name=C_BaseCombatCharacter::Script_Weapon_IsUsingOffhand subsys=particles
-extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_Weapon_IsUsingOffhand(
+// @decomp va=0x140b53210 symbol=C_BaseCombatCharacter_Script_Weapon_IsUsingOffhand_140B53210 status=cleaned name=C_BaseCombatCharacter::Script_Weapon_IsUsingOffhand subsys=particles
+extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_Weapon_IsUsingOffhand_140B53210(
     C_BaseCombatCharacter* self, u32 nSlot)
 {
     if (nSlot >= 3U)
@@ -228,8 +228,8 @@ extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_Weapon_IsSlotDisabl
     return C_BaseCombatCharacter_Weapon_IsSlotDisabled(self, (s32)nSlot);
 }
 
-// @decomp va=0x140b4f4f0 symbol=C_BaseAnimating_ScriptFindBodygroup status=cleaned name=C_BaseAnimating::ScriptFindBodygroup subsys=particles
-extern "C" DECOMP_NOINLINE s32 C_BaseAnimating_ScriptFindBodygroup(
+// @decomp va=0x140b4f4f0 symbol=C_BaseAnimating_ScriptFindBodygroup_140B4F4F0 status=cleaned name=C_BaseAnimating::ScriptFindBodygroup subsys=particles
+extern "C" DECOMP_NOINLINE s32 C_BaseAnimating_ScriptFindBodygroup_140B4F4F0(
     C_BaseAnimating* self, const char* pszName)
 {
     if (pszName && pszName[0] != '\0')

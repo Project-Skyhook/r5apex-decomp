@@ -390,8 +390,8 @@ extern "C" DECOMP_NOINLINE void ResourcePrecacher_Cache_VguiScreen(IResourcePrec
     precacher->Cache(3, "vgui_screen", bPrecache, NULL);
 }
 
-// @decomp va=0x140c41360 symbol=C_TraceFilterSimple_ShouldHitEntity status=cleaned name=C_TraceFilterSimple::ShouldHitEntity subsys=server_and_world
-extern "C" DECOMP_NOINLINE bool C_TraceFilterSimple_ShouldHitEntity(
+// @decomp va=0x140c41360 symbol=C_TraceFilterSimple_ShouldHitEntity_140C41360 status=cleaned name=C_TraceFilterSimple::ShouldHitEntity subsys=server_and_world
+extern "C" DECOMP_NOINLINE bool C_TraceFilterSimple_ShouldHitEntity_140C41360(
     C_TraceFilterSimple* self,
     void* pHandleEntity,
     s32 contentsMask)

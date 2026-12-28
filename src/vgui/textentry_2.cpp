@@ -269,54 +269,54 @@ int Vgui_MaxIntExt(int a, int b);
 
 extern "C" {
 
-// @decomp va=0x1404ef270 symbol=TextEntry_CreateFactory status=matched subsys=vgui_and_input
+// @decomp va=0x1404ef270 symbol=TextEntry_CreateFactory status=matched name=TextEntry_CreateFactory subsys=vgui_and_input
 vgui::TextEntry* TextEntry_CreateFactory() {
     void* mem = Vgui_Alloc(0x768);
     return mem ? TextEntry_CtorExt(mem, nullptr, nullptr) : nullptr;
 }
 
-// @decomp va=0x1404fca50 symbol=TextEntry_IsCursorVisible status=matched subsys=vgui_and_input
+// @decomp va=0x1404fca50 symbol=TextEntry_IsCursorVisible status=matched name=TextEntry_IsCursorVisible subsys=vgui_and_input
 bool TextEntry_IsCursorVisible(vgui::TextEntry* self, void* unused) {
     return !self->IsCursorNone();
 }
 
-// @decomp va=0x1404fdde0 symbol=TextEntry_SetWrapAndMaxChars status=matched subsys=vgui_and_input
+// @decomp va=0x1404fdde0 symbol=TextEntry_SetWrapAndMaxChars status=matched name=TextEntry_SetWrapAndMaxChars subsys=vgui_and_input
 void TextEntry_SetWrapAndMaxChars(vgui::TextEntry* self, bool bWrap, int maxChars) {
     self->m_bWrap = bWrap;
     self->m_iMaxCharCount = maxChars;
 }
 
-// @decomp va=0x1404f09b0 symbol=TextEntry_ResetCursorBlink status=matched subsys=vgui_and_input
+// @decomp va=0x1404f09b0 symbol=TextEntry_ResetCursorBlink status=matched name=TextEntry_ResetCursorBlink subsys=vgui_and_input
 void TextEntry_ResetCursorBlink(vgui::TextEntry* self) {
     self->m_bBlink = false;
     self->m_iBlinkTime = Vgui_System()->GetTimeMillis() + self->m_iBlinkRate;
 }
 
-// @decomp va=0x1404fcc10 symbol=TextEntry_SetCompositionString status=matched subsys=vgui_and_input
+// @decomp va=0x1404fcc10 symbol=TextEntry_SetCompositionString status=matched name=TextEntry_SetCompositionString subsys=vgui_and_input
 void TextEntry_SetCompositionString(vgui::TextEntry* self, const wchar_t* src) {
     wcsncpy(self->m_szComposition, src, 255);
     self->m_szComposition[255] = 0;
 }
 
-// @decomp va=0x1404fe3a0 symbol=UtlVecWchar_Remove status=matched subsys=vgui_and_input
+// @decomp va=0x1404fe3a0 symbol=UtlVecWchar_Remove status=matched name=UtlVecWchar_Remove subsys=vgui_and_input
 void UtlVecWchar_Remove(vgui::UtlVecWchar* self, int elem) {
     UtlVecWchar_DestructExt(UtlVecWchar_ElementExt(self, elem));
     UtlVecWchar_ShiftLeftExt(self, elem, 1);
     --self->m_Size;
 }
 
-// @decomp va=0x1404f5ee0 symbol=TextEntry_CanEdit status=matched subsys=vgui_and_input
+// @decomp va=0x1404f5ee0 symbol=TextEntry_CanEdit status=matched name=TextEntry_CanEdit subsys=vgui_and_input
 bool TextEntry_CanEdit(vgui::TextEntry* self) {
     return self->m_bEditable && self->IsEditable();
 }
 
-// @decomp va=0x1404f46e0 symbol=TextEntry_GetTextPos status=matched subsys=vgui_and_input
+// @decomp va=0x1404f46e0 symbol=TextEntry_GetTextPos status=matched name=TextEntry_GetTextPos subsys=vgui_and_input
 void TextEntry_GetTextPos(vgui::TextEntry* self, int* x, int* y) {
     *x = self->m_iStartX + 3;
     *y += Vgui_Surface()->GetFontTall(self->m_hFont);
 }
 
-// @decomp va=0x1404f7d10 symbol=TextEntry_IsLineBreak status=matched subsys=vgui_and_input
+// @decomp va=0x1404f7d10 symbol=TextEntry_IsLineBreak status=matched name=TextEntry_IsLineBreak subsys=vgui_and_input
 bool TextEntry_IsLineBreak(vgui::TextEntry* self, int index) {
     for (int i = 0; i < UtlVecInt_CountExt(&self->m_LineBreaks); ++i) {
         if (index == *UtlVecInt_ElementExt(&self->m_LineBreaks, i)) {
@@ -326,7 +326,7 @@ bool TextEntry_IsLineBreak(vgui::TextEntry* self, int index) {
     return false;
 }
 
-// @decomp va=0x1404fdd70 symbol=TextEntry_IsAllSelected status=matched subsys=vgui_and_input
+// @decomp va=0x1404fdd70 symbol=TextEntry_IsAllSelected status=matched name=TextEntry_IsAllSelected subsys=vgui_and_input
 bool TextEntry_IsAllSelected(vgui::TextEntry* self) {
     if (self->m_iSelect[0] != 0) {
         return false;
@@ -337,7 +337,7 @@ bool TextEntry_IsAllSelected(vgui::TextEntry* self) {
     return true;
 }
 
-// @decomp va=0x1404f8720 symbol=TextEntry_IsCursorOffRight status=matched subsys=vgui_and_input
+// @decomp va=0x1404f8720 symbol=TextEntry_IsCursorOffRight status=matched name=TextEntry_IsCursorOffRight subsys=vgui_and_input
 bool TextEntry_IsCursorOffRight(vgui::TextEntry* self, int cursorPos) {
     int cx, cy;
     self->CursorToPixelSpace(cursorPos, cx, cy);
@@ -348,7 +348,7 @@ bool TextEntry_IsCursorOffRight(vgui::TextEntry* self, int cursorPos) {
     return cx >= w;
 }
 
-// @decomp va=0x1404f8250 symbol=TextEntry_GetStartDrawY status=matched subsys=vgui_and_input
+// @decomp va=0x1404f8250 symbol=TextEntry_GetStartDrawY status=matched name=TextEntry_GetStartDrawY subsys=vgui_and_input
 int TextEntry_GetStartDrawY(vgui::TextEntry* self) {
     if (self->m_bMultiline) {
         return 1;
@@ -358,7 +358,7 @@ int TextEntry_GetStartDrawY(vgui::TextEntry* self) {
     return halfTall - fontTall / 2;
 }
 
-// @decomp va=0x1404f0b00 symbol=TextEntry_GetLineStartIndex status=matched subsys=vgui_and_input
+// @decomp va=0x1404f0b00 symbol=TextEntry_GetLineStartIndex status=matched name=TextEntry_GetLineStartIndex subsys=vgui_and_input
 int TextEntry_GetLineStartIndex(vgui::TextEntry* self, int cursorPos) {
     if (!self->m_bMultiline) {
         return 0;
@@ -372,7 +372,7 @@ int TextEntry_GetLineStartIndex(vgui::TextEntry* self, int cursorPos) {
     return lastBreak;
 }
 
-// @decomp va=0x1404ee080 symbol=TextEntry_InitMessageMap status=matched subsys=vgui_and_input
+// @decomp va=0x1404ee080 symbol=TextEntry_InitMessageMap status=matched name=TextEntry_InitMessageMap subsys=vgui_and_input
 void TextEntry_InitMessageMap() {
     static bool s_bInit = false;
     if (s_bInit) {
@@ -386,7 +386,7 @@ void TextEntry_InitMessageMap() {
     }
 }
 
-// @decomp va=0x1404ee170 symbol=TextEntry_InitDataMap status=matched subsys=vgui_and_input
+// @decomp va=0x1404ee170 symbol=TextEntry_InitDataMap status=matched name=TextEntry_InitDataMap subsys=vgui_and_input
 void TextEntry_InitDataMap() {
     static bool s_bInit = false;
     if (s_bInit) {
@@ -400,7 +400,7 @@ void TextEntry_InitDataMap() {
     }
 }
 
-// @decomp va=0x1404ee210 symbol=TextEntry_InitKeyBindMap status=matched subsys=vgui_and_input
+// @decomp va=0x1404ee210 symbol=TextEntry_InitKeyBindMap status=matched name=TextEntry_InitKeyBindMap subsys=vgui_and_input
 void TextEntry_InitKeyBindMap() {
     static bool s_bInit = false;
     if (s_bInit) {
@@ -414,7 +414,7 @@ void TextEntry_InitKeyBindMap() {
     }
 }
 
-// @decomp va=0x1404f8d40 symbol=TextEntry_GetCurrentLineEnd status=matched subsys=vgui_and_input
+// @decomp va=0x1404f8d40 symbol=TextEntry_GetCurrentLineEnd status=matched name=TextEntry_GetCurrentLineEnd subsys=vgui_and_input
 int TextEntry_GetCurrentLineEnd(vgui::TextEntry* self) {
     for (int i = 0; i < UtlVecInt_CountExt(&self->m_LineBreaks) - 1; ++i) {
         if (self->m_iCursorPos <= *UtlVecInt_ElementExt(&self->m_LineBreaks, i)) {
@@ -424,7 +424,7 @@ int TextEntry_GetCurrentLineEnd(vgui::TextEntry* self) {
     return UtlVecWchar_CountExt(&self->m_TextStream);
 }
 
-// @decomp va=0x1404fd8b0 symbol=TextEntry_IsDroppable status=matched subsys=vgui_and_input
+// @decomp va=0x1404fd8b0 symbol=TextEntry_IsDroppable status=matched name=TextEntry_IsDroppable subsys=vgui_and_input
 bool TextEntry_IsDroppable(vgui::TextEntry* self, vgui::UtlVecPtr* msglist) {
     if (UtlVecPtr_CountExt(msglist) != 1) {
         return false;
@@ -440,7 +440,7 @@ bool TextEntry_IsDroppable(vgui::TextEntry* self, vgui::UtlVecPtr* msglist) {
     return true;
 }
 
-// @decomp va=0x1404f9fb0 symbol=TextEntry_GetSelectedRange status=matched subsys=vgui_and_input
+// @decomp va=0x1404f9fb0 symbol=TextEntry_GetSelectedRange status=matched name=TextEntry_GetSelectedRange subsys=vgui_and_input
 bool TextEntry_GetSelectedRange(vgui::TextEntry* self, int* cx0, int* cx1) {
     if (self->m_iSelect[0] == -1) {
         return false;
@@ -455,7 +455,7 @@ bool TextEntry_GetSelectedRange(vgui::TextEntry* self, int* cx0, int* cx1) {
     return true;
 }
 
-// @decomp va=0x1404f7f80 symbol=TextEntry_GetCursorLine status=matched subsys=vgui_and_input
+// @decomp va=0x1404f7f80 symbol=TextEntry_GetCursorLine status=matched name=TextEntry_GetCursorLine subsys=vgui_and_input
 int TextEntry_GetCursorLine(vgui::TextEntry* self) {
     int line;
     for (line = 0; line < UtlVecInt_CountExt(&self->m_LineBreaks); ++line) {
@@ -469,7 +469,7 @@ int TextEntry_GetCursorLine(vgui::TextEntry* self) {
     return line;
 }
 
-// @decomp va=0x1404fc680 symbol=TextEntry_SelectAllText status=matched subsys=vgui_and_input
+// @decomp va=0x1404fc680 symbol=TextEntry_SelectAllText status=matched name=TextEntry_SelectAllText subsys=vgui_and_input
 void TextEntry_SelectAllText(vgui::TextEntry* self, bool bResetCursor) {
     if (UtlVecWchar_CountExt(&self->m_TextStream) == 0) {
         self->m_iSelect[0] = -1;
@@ -482,7 +482,7 @@ void TextEntry_SelectAllText(vgui::TextEntry* self, bool bResetCursor) {
     }
 }
 
-// @decomp va=0x1404f8bf0 symbol=TextEntry_GetCurrentLineStart status=matched subsys=vgui_and_input
+// @decomp va=0x1404f8bf0 symbol=TextEntry_GetCurrentLineStart status=matched name=TextEntry_GetCurrentLineStart subsys=vgui_and_input
 int TextEntry_GetCurrentLineStart(vgui::TextEntry* self) {
     if (!self->m_bMultiline) {
         return self->m_iCurrentStartIndex;
@@ -499,7 +499,7 @@ int TextEntry_GetCurrentLineStart(vgui::TextEntry* self) {
     return 0;
 }
 
-// @decomp va=0x1404f0a40 symbol=TextEntry_GetCharWidth status=matched subsys=vgui_and_input
+// @decomp va=0x1404f0a40 symbol=TextEntry_GetCharWidth status=matched name=TextEntry_GetCharWidth subsys=vgui_and_input
 int TextEntry_GetCharWidth(int font, wchar_t ch, wchar_t ruiFont, int fontSize) {
     int w, h;
     char utf8[8];
@@ -511,7 +511,7 @@ int TextEntry_GetCharWidth(int font, wchar_t ch, wchar_t ruiFont, int fontSize) 
     return w;
 }
 
-// @decomp va=0x1404f9800 symbol=TextEntry_RecalculateStartLine status=matched subsys=vgui_and_input
+// @decomp va=0x1404f9800 symbol=TextEntry_RecalculateStartLine status=matched name=TextEntry_RecalculateStartLine subsys=vgui_and_input
 void TextEntry_RecalculateStartLine(vgui::TextEntry* self) {
     if (self->m_iCursorPos == UtlVecWchar_CountExt(&self->m_TextStream)) {
         self->m_iCurrentStartLine = UtlVecInt_CountExt(&self->m_LineBreaks) - 2;
@@ -524,7 +524,7 @@ void TextEntry_RecalculateStartLine(vgui::TextEntry* self) {
     }
 }
 
-// @decomp va=0x1404f8de0 symbol=TextEntry_IsCharAllowed status=matched subsys=vgui_and_input
+// @decomp va=0x1404f8de0 symbol=TextEntry_IsCharAllowed status=matched name=TextEntry_IsCharAllowed subsys=vgui_and_input
 bool TextEntry_IsCharAllowed(vgui::TextEntry* self, wchar_t ch) {
     int i = 0;
     while (self->m_szDenyChars[i]) {
@@ -546,7 +546,7 @@ bool TextEntry_IsCharAllowed(vgui::TextEntry* self, wchar_t ch) {
     return false;
 }
 
-// @decomp va=0x1404f2c30 symbol=TextEntry_CheckLineWidth status=matched subsys=vgui_and_input
+// @decomp va=0x1404f2c30 symbol=TextEntry_CheckLineWidth status=matched name=TextEntry_CheckLineWidth subsys=vgui_and_input
 bool TextEntry_CheckLineWidth(vgui::TextEntry* self, int font, int* outIdx) {
     *outIdx = -1;
     int width = 3;
@@ -564,7 +564,7 @@ bool TextEntry_CheckLineWidth(vgui::TextEntry* self, int font, int* outIdx) {
     return false;
 }
 
-// @decomp va=0x1404fd7e0 symbol=TextEntry_GetDropContextMenu status=matched subsys=vgui_and_input
+// @decomp va=0x1404fd7e0 symbol=TextEntry_GetDropContextMenu status=matched name=vgui::TextEntry::GetDropContextMenu subsys=vgui_and_input
 bool TextEntry_GetDropContextMenu(vgui::TextEntry* self, vgui::IMenuOd* menu, void* msglist) {
     menu->AddMenuItem("replace", "#TextEntry_ReplaceText", "replace", self, nullptr);
     menu->AddMenuItem("append", "#TextEntry_AppendText", "append", self, nullptr);
@@ -572,7 +572,7 @@ bool TextEntry_GetDropContextMenu(vgui::TextEntry* self, vgui::IMenuOd* menu, vo
     return true;
 }
 
-// @decomp va=0x1404fb370 symbol=TextEntry_GetTextW status=matched subsys=vgui_and_input
+// @decomp va=0x1404fb370 symbol=TextEntry_GetTextW status=matched name=TextEntry_GetTextW subsys=vgui_and_input
 void TextEntry_GetTextW(vgui::TextEntry* self, wchar_t* buf, s64 bufLenInBytes) {
     s64 count = UtlVecWchar_CountExt(&self->m_TextStream);
     if (UtlVecWchar_CountExt(&self->m_TextStream)) {
@@ -584,7 +584,7 @@ void TextEntry_GetTextW(vgui::TextEntry* self, wchar_t* buf, s64 bufLenInBytes) 
     }
 }
 
-// @decomp va=0x1404f7860 symbol=TextEntry_CanStartDragging status=matched subsys=vgui_and_input
+// @decomp va=0x1404f7860 symbol=TextEntry_CanStartDragging status=matched name=TextEntry_CanStartDragging subsys=vgui_and_input
 int TextEntry_CanStartDragging(vgui::TextEntry* self) {
     if (Vgui_Input()->IsMouseDown(0x6c)) {
         int x, y;
@@ -601,7 +601,7 @@ int TextEntry_CanStartDragging(vgui::TextEntry* self) {
     return Panel_CanStartDraggingExt(self);
 }
 
-// @decomp va=0x1404fb980 symbol=TextEntry_RequestInfo status=matched subsys=vgui_and_input
+// @decomp va=0x1404fb980 symbol=TextEntry_RequestInfo status=matched name=TextEntry_RequestInfo subsys=vgui_and_input
 bool TextEntry_RequestInfo(vgui::TextEntry* self, void* outputData) {
     if (!Vgui_StricmpExt(KeyValues_GetNameExt(outputData), "GetText")) {
         wchar_t wbuf[256];
@@ -617,7 +617,7 @@ bool TextEntry_RequestInfo(vgui::TextEntry* self, void* outputData) {
     return Panel_RequestInfoExt(self, outputData);
 }
 
-// @decomp va=0x1404f2b20 symbol=TextEntry_DrawCursor status=matched subsys=vgui_and_input
+// @decomp va=0x1404f2b20 symbol=TextEntry_DrawCursor status=matched name=TextEntry_DrawCursor subsys=vgui_and_input
 bool TextEntry_DrawCursor(vgui::TextEntry* self) {
     if (!self->m_bBlink) {
         int cx, cy;
@@ -630,7 +630,7 @@ bool TextEntry_DrawCursor(vgui::TextEntry* self) {
     return false;
 }
 
-// @decomp va=0x1404f25e0 symbol=TextEntry_InsertRangeNode status=matched subsys=vgui_and_input
+// @decomp va=0x1404f25e0 symbol=TextEntry_InsertRangeNode status=matched name=TextEntry_InsertRangeNode subsys=vgui_and_input
 void TextEntry_InsertRangeNode(
     int minPos, int maxPos, int pos, int tag,
     int idx, vgui::TextRangeNodeOd* nodes, vgui::TextRangeNodeOd** pHead) {
@@ -659,7 +659,7 @@ void TextEntry_InsertRangeNode(
     }
 }
 
-// @decomp va=0x1404fb450 symbol=TextEntry_GetTextRangeW status=matched subsys=vgui_and_input
+// @decomp va=0x1404fb450 symbol=TextEntry_GetTextRangeW status=matched name=TextEntry_GetTextRangeW subsys=vgui_and_input
 void TextEntry_GetTextRangeW(vgui::TextEntry* self, wchar_t* buf, int start, int count) {
     int len = UtlVecWchar_CountExt(&self->m_TextStream);
     int copyCount = TE_CLAMP_ZERO(count, len - start);
@@ -667,7 +667,7 @@ void TextEntry_GetTextRangeW(vgui::TextEntry* self, wchar_t* buf, int start, int
     buf[copyCount] = 0;
 }
 
-// @decomp va=0x1404fb5a0 symbol=TextEntry_GetTextRangeA status=matched subsys=vgui_and_input
+// @decomp va=0x1404fb5a0 symbol=TextEntry_GetTextRangeA status=matched name=TextEntry_GetTextRangeA subsys=vgui_and_input
 void TextEntry_GetTextRangeA(vgui::TextEntry* self, char* buf, int start, int count) {
     int len = UtlVecWchar_CountExt(&self->m_TextStream);
     int copyCount = TE_CLAMP_ZERO(count, len - start);

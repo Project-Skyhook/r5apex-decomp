@@ -259,7 +259,7 @@ extern void TextureRegen_CopySubRect(IRegenMat* pRegen, RectMat* pDstRect, const
 
 extern "C" {
 
-// @decomp va=0x140533970 symbol=FT_InitMemoryCallbacks status=matched subsys=vgui_and_input
+// @decomp va=0x140533970 symbol=FT_InitMemoryCallbacks status=matched name=FT_InitMemoryCallbacks subsys=vgui_and_input
 MemAllocCallbacksMat* FT_InitMemoryCallbacks()
 {
     g_FTMemCallbacks.m_pUser = nullptr;
@@ -269,7 +269,7 @@ MemAllocCallbacksMat* FT_InitMemoryCallbacks()
     return &g_FTMemCallbacks;
 }
 
-// @decomp va=0x14053e6b0 symbol=MatSurface_DispatchInputEvent status=matched subsys=vgui_and_input
+// @decomp va=0x14053e6b0 symbol=MatSurface_DispatchInputEvent status=matched name=MatSurface_DispatchInputEvent subsys=vgui_and_input
 bool MatSurface_DispatchInputEvent(void* pEvent)
 {
     u8 flags = g_bSurfaceEventFlags;
@@ -290,8 +290,8 @@ void CMatSystemSurface_GetTextSizeANSI(void* self, u16 hFont, const char* pszTex
     MatSurface_GetTextSizeW(self, hFont, wbuf, nLen, bFlag, pWide, pTall);
 }
 
-// @decomp va=0x14053a3f0 symbol=CTextureDictionary_GetTextureSize status=matched name=CTextureDictionary::vfunc_9 subsys=vgui_and_input
-void CTextureDictionary_GetTextureSize(CTextureDictionaryState* self, int id, int& wide, int& tall, float& s, float& t)
+// @decomp va=0x14053a3f0 symbol=CTextureDictionary_GetTextureSize_14053A3F0 status=matched name=CTextureDictionary::vfunc_9 subsys=vgui_and_input
+void CTextureDictionary_GetTextureSize_14053A3F0(CTextureDictionaryState* self, int id, int& wide, int& tall, float& s, float& t)
 {
     if (!self->IsValidId(id))
     {
@@ -308,7 +308,7 @@ void CTextureDictionary_GetTextureSize(CTextureDictionaryState* self, int id, in
     t = self->m_Textures.m_pMemory[idx].m_flT;
 }
 
-// @decomp va=0x140539980 symbol=TextureDictElem_SetSubTextureRGBA status=matched subsys=vgui_and_input
+// @decomp va=0x140539980 symbol=TextureDictElem_SetSubTextureRGBA status=matched name=TextureDictElem_SetSubTextureRGBA subsys=vgui_and_input
 void TextureDictElem_SetSubTextureRGBA(TextureDictElem* self, int x, int y, const void* rgba, int wide, int tall, int nFormat)
 {
     if (!self->m_pMat)
@@ -334,7 +334,7 @@ void TextureDictElem_SetSubTextureRGBA(TextureDictElem* self, int x, int y, cons
     pTex->DownloadSubRect(&dstRect, 0, 0);
 }
 
-// @decomp va=0x14053fd00 symbol=MatSurface_SetDrawConfig status=matched subsys=vgui_and_input
+// @decomp va=0x14053fd00 symbol=MatSurface_SetDrawConfig status=matched name=MatSurface_SetDrawConfig subsys=vgui_and_input
 void MatSurface_SetDrawConfig(const MatSurfaceDrawConfig* pConfig)
 {
     g_MatSurfaceDrawConfig = *pConfig;

@@ -1265,7 +1265,7 @@ extern "C" {
 // KeyValues Event Posters (4 x 88B)
 // ===========================================================================
 
-// @decomp va=0x1404c7250 symbol=Panel_OnMouseWheeledVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404c7250 symbol=Panel_OnMouseWheeledVgui status=matched name=Panel_OnMouseWheeledVgui subsys=vgui_and_input
 void Panel_OnMouseWheeledVgui(void* self, int delta)
 {
     void* pMem = ((IKeyValuesSysVgui*)g_KeyValuesSysBytesVgui)->AllocKeyValuesMemory(0x50);
@@ -1273,7 +1273,7 @@ void Panel_OnMouseWheeledVgui(void* self, int delta)
     Panel_PostMessageVgui(self, pKV);
 }
 
-// @decomp va=0x1404c7880 symbol=Panel_OnKeyCodeReleasedVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404c7880 symbol=Panel_OnKeyCodeReleasedVgui status=matched name=Panel_OnKeyCodeReleasedVgui subsys=vgui_and_input
 void Panel_OnKeyCodeReleasedVgui(void* self, int code)
 {
     void* pMem = ((IKeyValuesSysVgui*)g_KeyValuesSysBytesVgui)->AllocKeyValuesMemory(0x50);
@@ -1281,7 +1281,7 @@ void Panel_OnKeyCodeReleasedVgui(void* self, int code)
     Panel_PostMessageVgui(self, pKV);
 }
 
-// @decomp va=0x140504660 symbol=TreeView_OnMousePressedVgui status=matched subsys=vgui_and_input
+// @decomp va=0x140504660 symbol=TreeView_OnMousePressedVgui status=matched name=vgui::TreeNodeImage::vfunc_110 subsys=vgui_and_input
 void TreeView_OnMousePressedVgui(void* self, int code)
 {
     void* pMem = ((IKeyValuesSysVgui*)g_KeyValuesSysBytesVgui)->AllocKeyValuesMemory(0x50);
@@ -1289,7 +1289,7 @@ void TreeView_OnMousePressedVgui(void* self, int code)
     Panel_PostMessageVgui(self, pKV);
 }
 
-// @decomp va=0x1405046c0 symbol=TreeView_OnMouseDoublePressedVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1405046c0 symbol=TreeView_OnMouseDoublePressedVgui status=matched name=vgui::TreeNodeImage::vfunc_111 subsys=vgui_and_input
 void TreeView_OnMouseDoublePressedVgui(void* self, int code)
 {
     void* pMem = ((IKeyValuesSysVgui*)g_KeyValuesSysBytesVgui)->AllocKeyValuesMemory(0x50);
@@ -1337,7 +1337,7 @@ struct IVPanelWrapperHostVgui
     // up to +0x2b0
 };
 
-// @decomp va=0x1404ab5d0 symbol=Label_HasHotkeyVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404ab5d0 symbol=Label_HasHotkeyVgui status=matched name=Label_HasHotkeyVgui subsys=vgui_and_input
 void* Label_HasHotkeyVgui(u8* self, wchar_t key)
 {
     if (Vgui_iswalpha(key))
@@ -1349,7 +1349,7 @@ void* Label_HasHotkeyVgui(u8* self, wchar_t key)
     return nullptr;
 }
 
-// @decomp va=0x140517180 symbol=Win32Surface_EnableWindowVgui status=matched subsys=vgui_and_input
+// @decomp va=0x140517180 symbol=Win32Surface_EnableWindowVgui status=matched name=CWin32Surface::vfunc_61 subsys=vgui_and_input
 void Win32Surface_EnableWindowVgui(void* self, IPlatWrapperVgui* pPanel, bool bEnable)
 {
     (void)self;
@@ -1359,7 +1359,7 @@ void Win32Surface_EnableWindowVgui(void* self, IPlatWrapperVgui* pPanel, bool bE
     }
 }
 
-// @decomp va=0x1404ae190 symbol=Label_SizeToContentsHelperVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404ae190 symbol=Label_SizeToContentsHelperVgui status=matched name=Label_SizeToContentsHelperVgui subsys=vgui_and_input
 void Label_SizeToContentsHelperVgui(IVGuiPanelBase* self)
 {
     self->PerformLayout();
@@ -1371,7 +1371,7 @@ void Label_SizeToContentsHelperVgui(IVGuiPanelBase* self)
     TextImage_Layout5010a0(*(void**)(pBytes + 0x288));
 }
 
-// @decomp va=0x14049c570 symbol=BuildModeNavCombo_OnKillFocusVgui status=matched subsys=vgui_and_input
+// @decomp va=0x14049c570 symbol=BuildModeNavCombo_OnKillFocusVgui status=matched name=CBuildModeNavCombo::vfunc_109 subsys=vgui_and_input
 void BuildModeNavCombo_OnKillFocusVgui(u8* self)
 {
     if (!(*(IVGuiPanelBase**)(self + 0x770))->IsVisible())
@@ -1381,14 +1381,14 @@ void BuildModeNavCombo_OnKillFocusVgui(u8* self)
     }
 }
 
-// @decomp va=0x140501d90 symbol=ToggleButton_ApplySchemeSettingsVgui status=matched subsys=vgui_and_input
+// @decomp va=0x140501d90 symbol=ToggleButton_ApplySchemeSettingsVgui status=matched name=vgui::ToggleButton::vfunc_94 subsys=vgui_and_input
 void ToggleButton_ApplySchemeSettingsVgui(IVGuiPanelBase* self, void* pScheme)
 {
     Button_BaseApplySchemeSettings(self, pScheme);
     *(ColorVgui*)((u8*)self + 0x46b) = self->GetSchemeColor("ToggleButton.SelectedTextColor", pScheme);
 }
 
-// @decomp va=0x14049c040 symbol=BuildModeNavCombo_OnKeyCodePressedVgui status=matched subsys=vgui_and_input
+// @decomp va=0x14049c040 symbol=BuildModeNavCombo_OnKeyCodePressedVgui status=matched name=CBuildModeNavCombo::vfunc_111 subsys=vgui_and_input
 void BuildModeNavCombo_OnKeyCodePressedVgui(IVGuiPanelBase* self, int code)
 {
     if (self->IsMenuOpen8f0())
@@ -1401,7 +1401,7 @@ void BuildModeNavCombo_OnKeyCodePressedVgui(IVGuiPanelBase* self, int code)
     }
 }
 
-// @decomp va=0x14049c090 symbol=BuildModeNavCombo_OnCommandVgui status=matched subsys=vgui_and_input
+// @decomp va=0x14049c090 symbol=BuildModeNavCombo_OnCommandVgui status=matched name=CBuildModeNavCombo::vfunc_101 subsys=vgui_and_input
 void BuildModeNavCombo_OnCommandVgui(IVGuiPanelBase* self, const char* cmd)
 {
     if (Vgui_stricmp(cmd, "ButtonClicked") == 0)
@@ -1411,7 +1411,7 @@ void BuildModeNavCombo_OnCommandVgui(IVGuiPanelBase* self, const char* cmd)
     BuildModeNavCombo_BaseCommand(self, cmd);
 }
 
-// @decomp va=0x1404ac9f0 symbol=Label_EnsureTextImagesVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404ac9f0 symbol=Label_EnsureTextImagesVgui status=matched name=Label_EnsureTextImagesVgui subsys=vgui_and_input
 void Label_EnsureTextImagesVgui(IVGuiPanelBase* self, int idx)
 {
     while (*(int*)((u8*)self + 0x2a8) <= idx)
@@ -1420,7 +1420,7 @@ void Label_EnsureTextImagesVgui(IVGuiPanelBase* self, int idx)
     }
 }
 
-// @decomp va=0x140519300 symbol=Win32Surface_OnMouseMoveVgui status=matched subsys=vgui_and_input
+// @decomp va=0x140519300 symbol=Win32Surface_OnMouseMoveVgui status=matched name=Win32Surface_OnMouseMoveVgui subsys=vgui_and_input
 void Win32Surface_OnMouseMoveVgui(void* hWnd, u64 lParam)
 {
     PointVgui pt;
@@ -1430,7 +1430,7 @@ void Win32Surface_OnMouseMoveVgui(void* hWnd, u64 lParam)
     ((IWin32SurfaceVgui*)g_Win32SurfaceInstBytesVgui)->OnMouseMove270(pt.x, pt.y, 0);
 }
 
-// @decomp va=0x14049c210 symbol=BuildModeNavCombo_HideMenuVgui status=matched subsys=vgui_and_input
+// @decomp va=0x14049c210 symbol=BuildModeNavCombo_HideMenuVgui status=matched name=CBuildModeNavCombo::vfunc_348 subsys=vgui_and_input
 void BuildModeNavCombo_HideMenuVgui(IVGuiPanelBase* self)
 {
     IVGuiPanelBase* pMenu = *(IVGuiPanelBase**)((u8*)self + 0x770);
@@ -1442,7 +1442,7 @@ void BuildModeNavCombo_HideMenuVgui(IVGuiPanelBase* self)
     }
 }
 
-// @decomp va=0x1404a7580 symbol=Frame_CloseVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404a7580 symbol=Frame_CloseVgui status=matched name=Frame_CloseVgui subsys=vgui_and_input
 void Frame_CloseVgui(IVGuiPanelBase* self)
 {
     self->SetVisible(false);
@@ -1455,7 +1455,7 @@ void Frame_CloseVgui(IVGuiPanelBase* self)
     }
 }
 
-// @decomp va=0x1404b63f0 symbol=RBTree_FirstInorder4b63f0 status=matched subsys=vgui_and_input
+// @decomp va=0x1404b63f0 symbol=RBTree_FirstInorder4b63f0 status=matched name=RBTree_FirstInorder4b63f0 subsys=vgui_and_input
 int RBTree_FirstInorder4b63f0(u8* self)
 {
     int i = *(int*)(self + 0x20);
@@ -1466,7 +1466,7 @@ int RBTree_FirstInorder4b63f0(u8* self)
     return i;
 }
 
-// @decomp va=0x1404bd4a0 symbol=MenuButton_ShowMenuVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404bd4a0 symbol=MenuButton_ShowMenuVgui status=matched name=MenuButton_ShowMenuVgui subsys=vgui_and_input
 void MenuButton_ShowMenuVgui(IVGuiPanelBase* self)
 {
     IVGuiPanelBase* pMenu = *(IVGuiPanelBase**)((u8*)self + 0x470);
@@ -1478,7 +1478,7 @@ void MenuButton_ShowMenuVgui(IVGuiPanelBase* self)
     }
 }
 
-// @decomp va=0x140491100 symbol=BuildModeDialog_OnCloseVgui status=matched subsys=vgui_and_input
+// @decomp va=0x140491100 symbol=BuildModeDialog_OnCloseVgui status=matched name=vgui::BuildModeDialog::vfunc_263 subsys=vgui_and_input
 void BuildModeDialog_OnCloseVgui(IVGuiPanelBase* self)
 {
     IBuildModeSubVgui* pSub = *(IBuildModeSubVgui**)((u8*)self + 0x3d0);
@@ -1493,7 +1493,7 @@ void BuildModeDialog_OnCloseVgui(IVGuiPanelBase* self)
     }
 }
 
-// @decomp va=0x1404a7520 symbol=Frame_SetMenuButtonVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404a7520 symbol=Frame_SetMenuButtonVgui status=matched name=Frame_SetMenuButtonVgui subsys=vgui_and_input
 void Frame_SetMenuButtonVgui(u8* self, IVGuiPanelBase* pBtn)
 {
     IVGuiPanelBase* pOld = *(IVGuiPanelBase**)(self + 0x370);
@@ -1505,7 +1505,7 @@ void Frame_SetMenuButtonVgui(u8* self, IVGuiPanelBase* pBtn)
     }
 }
 
-// @decomp va=0x1404b6510 symbol=RBTree_LastInorder4b6510 status=matched subsys=vgui_and_input
+// @decomp va=0x1404b6510 symbol=RBTree_LastInorder4b6510 status=matched name=RBTree_LastInorder4b6510 subsys=vgui_and_input
 int RBTree_LastInorder4b6510(u8* self)
 {
     int i = *(int*)(self + 0x20);
@@ -1516,7 +1516,7 @@ int RBTree_LastInorder4b6510(u8* self)
     return i;
 }
 
-// @decomp va=0x14049bd00 symbol=BuildModeNavCombo_SetMenuVgui status=matched subsys=vgui_and_input
+// @decomp va=0x14049bd00 symbol=BuildModeNavCombo_SetMenuVgui status=matched name=CBuildModeNavCombo::vfunc_345 subsys=vgui_and_input
 void BuildModeNavCombo_SetMenuVgui(u8* self, IVGuiPanelBase* pMenu)
 {
     IVGuiPanelBase* pOld = *(IVGuiPanelBase**)(self + 0x770);
@@ -1531,7 +1531,7 @@ void BuildModeNavCombo_SetMenuVgui(u8* self, IVGuiPanelBase* pMenu)
     }
 }
 
-// @decomp va=0x1404c4960 symbol=Panel_SetParentVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404c4960 symbol=Panel_SetParentVgui status=matched name=Panel_SetParentVgui subsys=vgui_and_input
 void Panel_SetParentVgui(IVGuiPanelBase* self, IVGuiPanelBase* pParent)
 {
     if (pParent)
@@ -1551,7 +1551,7 @@ struct FloatPropDescVgui
     float* (*m_pfnGetPtr)(void* obj); // +0x28
 };
 
-// @decomp va=0x140484370 symbol=AnimatingImagePanel_GetSettingsVgui status=matched subsys=vgui_and_input
+// @decomp va=0x140484370 symbol=AnimatingImagePanel_GetSettingsVgui status=matched name=vgui::AnimatingImagePanel::vfunc_96 subsys=vgui_and_input
 void AnimatingImagePanel_GetSettingsVgui(u8* self, void* kv)
 {
     AnimatingImage_BaseGetSettingsVgui(self, kv);
@@ -1566,7 +1566,7 @@ void AnimatingImagePanel_GetSettingsVgui(u8* self, void* kv)
     }
 }
 
-// @decomp va=0x140499a90 symbol=Button_GetDescriptionVgui status=matched subsys=vgui_and_input
+// @decomp va=0x140499a90 symbol=Button_GetDescriptionVgui status=matched name=Button_GetDescriptionVgui subsys=vgui_and_input
 const char* Button_GetDescriptionVgui()
 {
     Vgui_snprintf(g_ButtonDescBuf1Vgui, 1024, g_ButtonDescFmt1Vgui, g_ButtonDescArg1Vgui);
@@ -1574,7 +1574,7 @@ const char* Button_GetDescriptionVgui()
     return g_ButtonDescBuf2Vgui;
 }
 
-// @decomp va=0x14050bbf0 symbol=URLLabel_GetSettingsVgui status=matched subsys=vgui_and_input
+// @decomp va=0x14050bbf0 symbol=URLLabel_GetSettingsVgui status=matched name=vgui::URLLabel::vfunc_96 subsys=vgui_and_input
 void URLLabel_GetSettingsVgui(u8* self, void* kv)
 {
     URLLabel_BaseGetSettingsVgui(self, kv);
@@ -1589,7 +1589,7 @@ void URLLabel_GetSettingsVgui(u8* self, void* kv)
     }
 }
 
-// @decomp va=0x1404a0650 symbol=EditablePanel_SetDialogVariableFloatVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404a0650 symbol=EditablePanel_SetDialogVariableFloatVgui status=matched name=EditablePanel_SetDialogVariableFloatVgui subsys=vgui_and_input
 void EditablePanel_SetDialogVariableFloatVgui(void* self, const char* varName, float value)
 {
     void* pVars = EditablePanel_GetDialogVarsVgui(self);
@@ -1602,7 +1602,7 @@ void EditablePanel_SetDialogVariableFloatVgui(void* self, const char* varName, f
     EditablePanel_UpdateVarsVgui(self);
 }
 
-// @decomp va=0x14050aab0 symbol=TreeViewListControl_SetTreeViewVgui status=matched subsys=vgui_and_input
+// @decomp va=0x14050aab0 symbol=TreeViewListControl_SetTreeViewVgui status=matched name=vgui::CTreeViewListControl::vfunc_239 subsys=vgui_and_input
 void TreeViewListControl_SetTreeViewVgui(IVGuiPanelBase* self, IVGuiPanelBase* pTree)
 {
     *(IVGuiPanelBase**)((u8*)self + 0x280) = pTree;
@@ -1614,7 +1614,7 @@ void TreeViewListControl_SetTreeViewVgui(IVGuiPanelBase* self, IVGuiPanelBase* p
     self->InvalidateLayout(false, false);
 }
 
-// @decomp va=0x1404b7de0 symbol=ListPanel_DefaultSortFuncVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404b7de0 symbol=ListPanel_DefaultSortFuncVgui status=matched name=ListPanel_DefaultSortFuncVgui subsys=vgui_and_input
 bool ListPanel_DefaultSortFuncVgui(void* pItem1, void* pItem2)
 {
     const char* s1 = KeyValues_GetStringVgui(pItem1, "text", "");
@@ -1623,7 +1623,7 @@ bool ListPanel_DefaultSortFuncVgui(void* pItem1, void* pItem2)
 }
 
 #pragma float_control(precise, on, push)
-// @decomp va=0x140483960 symbol=AnalogBar_ApplySettingsVgui status=matched subsys=vgui_and_input
+// @decomp va=0x140483960 symbol=AnalogBar_ApplySettingsVgui status=matched name=AnalogBar_ApplySettingsVgui subsys=vgui_and_input
 void AnalogBar_ApplySettingsVgui(IListHeaderVgui* self, void* kv)
 {
     const char* pVar = *(const char**)((u8*)self + 0x298);
@@ -1638,7 +1638,7 @@ void AnalogBar_ApplySettingsVgui(IListHeaderVgui* self, void* kv)
 }
 #pragma float_control(pop)
 
-// @decomp va=0x140518af0 symbol=Win32Surface_PlaySoundVgui status=matched subsys=vgui_and_input
+// @decomp va=0x140518af0 symbol=Win32Surface_PlaySoundVgui status=matched name=CWin32Surface::vfunc_103 subsys=vgui_and_input
 void Win32Surface_PlaySoundVgui(void* self, const char* fileName)
 {
     (void)self;
@@ -1650,7 +1650,7 @@ void Win32Surface_PlaySoundVgui(void* self, const char* fileName)
     }
 }
 
-// @decomp va=0x14049df90 symbol=CvarToggleCheckButton_OnThinkVgui status=matched subsys=vgui_and_input
+// @decomp va=0x14049df90 symbol=CvarToggleCheckButton_OnThinkVgui status=matched name=CvarToggleCheckButton::vfunc_135 subsys=vgui_and_input
 void CvarToggleCheckButton_OnThinkVgui(u8* self)
 {
     if (*(IConVarVgui**)(self + 0x498) != (IConVarVgui*)g_DummyConVarBytesVgui)
@@ -1670,7 +1670,7 @@ void CvarToggleCheckButton_OnThinkVgui(u8* self)
 // Wave 4 Batch 2: Medium & Large Clean VGUI Controls (43B-106B)
 // ===========================================================================
 
-// @decomp va=0x1404ac400 symbol=Label_SetColorAndRepaintVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404ac400 symbol=Label_SetColorAndRepaintVgui status=matched name=Label_SetColorAndRepaintVgui subsys=vgui_and_input
 void Label_SetColorAndRepaintVgui(IVGuiPanelBase* self, int col)
 {
     if (*(int*)((u8*)self + 0xe0) != col)
@@ -1681,7 +1681,7 @@ void Label_SetColorAndRepaintVgui(IVGuiPanelBase* self, int col)
     }
 }
 
-// @decomp va=0x1404aca40 symbol=Label_SetImagePreOffsetVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404aca40 symbol=Label_SetImagePreOffsetVgui status=matched name=Label_SetImagePreOffsetVgui subsys=vgui_and_input
 void Label_SetImagePreOffsetVgui(IVGuiPanelBase* self, int idx, int offset)
 {
     if (idx >= 0 && idx < *(int*)((u8*)self + 0x2a8))
@@ -1706,7 +1706,7 @@ void BuildModeNavCombo_HideAndClickVgui(IVGuiPanelBase* self)
     }
 }
 
-// @decomp va=0x1404ac2f0 symbol=Label_CreateDefaultFontVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404ac2f0 symbol=Label_CreateDefaultFontVgui status=matched name=Label_CreateDefaultFontVgui subsys=vgui_and_input
 bool Label_CreateDefaultFontVgui(u8* self)
 {
     u16 hFont = g_pSurfaceVgui->CreateFont500();
@@ -1715,7 +1715,7 @@ bool Label_CreateDefaultFontVgui(u8* self)
     return true;
 }
 
-// @decomp va=0x1404c93c0 symbol=Panel_UpdateCursorLocalVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404c93c0 symbol=Panel_UpdateCursorLocalVgui status=matched name=Panel_UpdateCursorLocalVgui subsys=vgui_and_input
 void Panel_UpdateCursorLocalVgui(void* self)
 {
     int x, y;
@@ -1731,7 +1731,7 @@ void CaptionGripPanel_OnMouseReleasedVgui(u8* self)
     (*(IVGuiPanelBase**)(self + 0x278))->OnGripEnd948();
 }
 
-// @decomp va=0x1404ec290 symbol=UtlPtrVec_FindVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404ec290 symbol=UtlPtrVec_FindVgui status=matched name=UtlPtrVec_FindVgui subsys=vgui_and_input
 int UtlPtrVec_FindVgui(UtlPtrVecVgui* self, void* const* pVal)
 {
     int count = self->m_Size;
@@ -1743,7 +1743,7 @@ int UtlPtrVec_FindVgui(UtlPtrVecVgui* self, void* const* pVal)
     return -1;
 }
 
-// @decomp va=0x1404ac870 symbol=Label_ResetTextImageVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404ac870 symbol=Label_ResetTextImageVgui status=matched name=Label_ResetTextImageVgui subsys=vgui_and_input
 void Label_ResetTextImageVgui(ILabelImgMgrVgui* self)
 {
     self->ClearImages848();
@@ -1759,7 +1759,7 @@ void TreeNodeText_ApplySchemeSettingsVgui(IVGuiPanelBase* self, void* pScheme)
 }
 
 #pragma float_control(precise, on, push)
-// @decomp va=0x1404e1cc0 symbol=Vgui_ApproachFloatVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404e1cc0 symbol=Vgui_ApproachFloatVgui status=matched name=Vgui_ApproachFloatVgui subsys=vgui_and_input
 float Vgui_ApproachFloatVgui(float target, float value, float speed)
 {
     float delta = target - value;
@@ -1771,14 +1771,14 @@ float Vgui_ApproachFloatVgui(float target, float value, float speed)
 }
 #pragma float_control(pop)
 
-// @decomp va=0x140510470 symbol=Menu_DynamicCastParentVgui status=matched subsys=vgui_and_input
+// @decomp va=0x140510470 symbol=Menu_DynamicCastParentVgui status=matched name=Menu_DynamicCastParentVgui subsys=vgui_and_input
 void Menu_DynamicCastParentVgui(IVGuiPanelBase* self)
 {
     Vgui_Helper14119fa5c(self->GetParent(), 0, g_MenuGlobal1Vgui, g_MenuGlobal2Vgui, 0);
 }
 
 #pragma float_control(precise, on, push)
-// @decomp va=0x140483760 symbol=AnalogBar_SetProgressVgui status=matched subsys=vgui_and_input
+// @decomp va=0x140483760 symbol=AnalogBar_SetProgressVgui status=matched name=AnalogBar_SetProgressVgui subsys=vgui_and_input
 void AnalogBar_SetProgressVgui(IVGuiPanelBase* self, float progress)
 {
     if (progress != *(float*)((u8*)self + 0x284))
@@ -1797,14 +1797,14 @@ const char* AnimatingImagePanel_GetDescriptionVgui()
     return g_AnimImgDescBufVgui;
 }
 
-// @decomp va=0x1404a6f40 symbol=Frame_GetDescriptionVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404a6f40 symbol=Frame_GetDescriptionVgui status=matched name=Frame_GetDescriptionVgui subsys=vgui_and_input
 const char* Frame_GetDescriptionVgui()
 {
     Vgui_snprintf(g_FrameDescBufVgui, 0x200, "%s, string title", g_ButtonDescArg1Vgui);
     return g_FrameDescBufVgui;
 }
 
-// @decomp va=0x1404adfe0 symbol=Label_GetDescriptionVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404adfe0 symbol=Label_GetDescriptionVgui status=matched name=Label_GetDescriptionVgui subsys=vgui_and_input
 const char* Label_GetDescriptionVgui()
 {
     Vgui_snprintf(g_LabelDescBufVgui, 0x400, g_LabelDescFmtVgui, g_ButtonDescArg1Vgui);
@@ -1818,7 +1818,7 @@ void GuiMessageBox_SetTextVgui(IVGuiPanelBase* self, const char* text)
     self->InvalidateLayout(false, false);
 }
 
-// @decomp va=0x1404cf670 symbol=BitmapImage_GetTextureSizeVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404cf670 symbol=BitmapImage_GetTextureSizeVgui status=matched name=BitmapImage_GetTextureSizeVgui subsys=vgui_and_input
 void BitmapImage_GetTextureSizeVgui(u8* self, int* wide, int* tall)
 {
     int id = *(int*)(self + 0x214);
@@ -1831,7 +1831,7 @@ void BitmapImage_GetTextureSizeVgui(u8* self, int* wide, int* tall)
     g_pSurfaceVgui->DrawGetTextureSize160(id, wide, tall);
 }
 
-// @decomp va=0x1404ac3b0 symbol=Label_InvalidateLayoutTwiceVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404ac3b0 symbol=Label_InvalidateLayoutTwiceVgui status=matched name=Label_InvalidateLayoutTwiceVgui subsys=vgui_and_input
 void Label_InvalidateLayoutTwiceVgui(IVGuiPanelBase* self)
 {
     self->InvalidateLayout(false, false);
@@ -1848,7 +1848,7 @@ void Dragger_OnMouseReleasedVgui(u8* self)
     }
 }
 
-// @decomp va=0x1404c67f0 symbol=Panel_OnCursorExitedCheckVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404c67f0 symbol=Panel_OnCursorExitedCheckVgui status=matched name=Panel_OnCursorExitedCheckVgui subsys=vgui_and_input
 void Panel_OnCursorExitedCheckVgui(IVGuiPanelBase* self)
 {
     if (!self->IsBuildModeActive298())
@@ -1875,7 +1875,7 @@ void SectionedListPanel_SetSectionPropVgui(u8* self, int sectionID, int val)
     }
 }
 
-// @decomp va=0x140497d20 symbol=Button_SetForceDepressedVgui status=matched subsys=vgui_and_input
+// @decomp va=0x140497d20 symbol=Button_SetForceDepressedVgui status=matched name=Button_SetForceDepressedVgui subsys=vgui_and_input
 void Button_SetForceDepressedVgui(u8* self, bool bState)
 {
     u16 f = *(u16*)(self + 0x320);
@@ -1918,7 +1918,7 @@ void* RadioImage_ScalarDtorVgui(void** self, u8 flags)
     return self;
 }
 
-// @decomp va=0x140511b20 symbol=VguiBase_ScalarDtor511b20Vgui status=matched subsys=vgui_and_input
+// @decomp va=0x140511b20 symbol=VguiBase_ScalarDtor511b20Vgui status=matched name=VguiBase_ScalarDtor511b20Vgui subsys=vgui_and_input
 void* VguiBase_ScalarDtor511b20Vgui(void** self, u8 flags)
 {
     *self = g_VtblShared511b20Vgui;
@@ -1949,7 +1949,7 @@ void ListPanel_SetFontVgui(u8* self, int font)
     }
 }
 
-// @decomp va=0x1404c56e0 symbol=Panel_InternalCursorEnteredVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404c56e0 symbol=Panel_InternalCursorEnteredVgui status=matched name=Panel_InternalCursorEnteredVgui subsys=vgui_and_input
 void Panel_InternalCursorEnteredVgui(IVGuiPanelBase* self)
 {
     if (!self->IsBuildModeEditable2a0() && self->IsMouseInputEnabled480() && !self->IsBuildModeActive298())
@@ -1976,7 +1976,7 @@ void BuildModeDialog_ReloadSettingsVgui(IVGuiPanelBase* self)
     *(void**)((u8*)self + 0x438) = self->CreateSettings9a8();
 }
 
-// @decomp va=0x140498e80 symbol=Button_SetCommandStrVgui status=matched subsys=vgui_and_input
+// @decomp va=0x140498e80 symbol=Button_SetCommandStrVgui status=matched name=Button_SetCommandStrVgui subsys=vgui_and_input
 void Button_SetCommandStrVgui(IVGuiPanelBase* self, const char* command)
 {
     void* pMem = ((IKeyValuesSysVgui*)g_KeyValuesSysBytesVgui)->AllocKeyValuesMemory(0x50);
@@ -1984,7 +1984,7 @@ void Button_SetCommandStrVgui(IVGuiPanelBase* self, const char* command)
     self->SetCommandKV9d8(pKV);
 }
 
-// @decomp va=0x1404a7de0 symbol=Frame_SetTitleBarVisibleVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404a7de0 symbol=Frame_SetTitleBarVisibleVgui status=matched name=Frame_SetTitleBarVisibleVgui subsys=vgui_and_input
 void Frame_SetTitleBarVisibleVgui(IVGuiPanelBase* self, bool bState)
 {
     u8* p = (u8*)self;
@@ -2066,7 +2066,7 @@ void TreeNodeText_OnMouseWheeledVgui(u8* self, int delta)
     Panel_PostMessageVgui(self, pKV);
 }
 
-// @decomp va=0x14049ae90 symbol=CheckButton_GetButtonFgColorVgui status=matched subsys=vgui_and_input
+// @decomp va=0x14049ae90 symbol=CheckButton_GetButtonFgColorVgui status=matched name=CheckButton_GetButtonFgColorVgui subsys=vgui_and_input
 ColorVgui* CheckButton_GetButtonFgColorVgui(IVGuiPanelV2* self, ColorVgui* pOut)
 {
     if (self->IsDisabled8d0())
@@ -2083,7 +2083,7 @@ ColorVgui* CheckButton_GetButtonFgColorVgui(IVGuiPanelV2* self, ColorVgui* pOut)
     return pOut;
 }
 
-// @decomp va=0x1404be130 symbol=GuiMessageBox_DtorVgui status=matched subsys=vgui_and_input
+// @decomp va=0x1404be130 symbol=GuiMessageBox_DtorVgui status=matched name=GuiMessageBox_DtorVgui subsys=vgui_and_input
 void GuiMessageBox_DtorVgui(u8* self)
 {
     *(void**)self = g_VtblGuiMessageBoxVgui;

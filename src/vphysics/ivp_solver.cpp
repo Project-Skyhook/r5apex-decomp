@@ -454,7 +454,7 @@ extern "C"
     extern PhysHashTableBase g_PhysHashTable;
 }
 
-// @decomp va=0x14059f1e0 symbol=CProcess_ReadPipe status=matched subsys=physics
+// @decomp va=0x14059f1e0 symbol=CProcess_ReadPipe status=matched name=CProcess::WriteStdin subsys=physics
 extern "C" DECOMP_NOINLINE u32 CProcess_ReadPipe(PipeProcessObj* pThis, void* pBuf, u32 nBytes)
 {
     void* hPipe = pThis->m_hReadPipe10;
@@ -914,7 +914,7 @@ extern "C"
     extern u64 Phys_DispatchOther_P4(void* pObj);
 }
 
-// @decomp va=0x1405a9370 symbol=Phys_SetDirtyBit12_P4 status=matched subsys=physics
+// @decomp va=0x1405a9370 symbol=Phys_SetDirtyBit12_P4 status=matched name=Phys_SetDirtyBit12_P4 subsys=physics
 extern "C" DECOMP_NOINLINE void Phys_SetDirtyBit12_P4(IPhysEntVTable550_P4* pEnt)
 {
     u32 nFlags = *(u32*)((u8*)pEnt + 0x3EC);
@@ -924,7 +924,7 @@ extern "C" DECOMP_NOINLINE void Phys_SetDirtyBit12_P4(IPhysEntVTable550_P4* pEnt
     pEnt->OnDirtyFlag550();
 }
 
-// @decomp va=0x1405a93a0 symbol=Phys_SetDirtyBit13_P4 status=matched subsys=physics
+// @decomp va=0x1405a93a0 symbol=Phys_SetDirtyBit13_P4 status=matched name=Phys_SetDirtyBit13_P4 subsys=physics
 extern "C" DECOMP_NOINLINE void Phys_SetDirtyBit13_P4(IPhysEntVTable550_P4* pEnt)
 {
     u32 nFlags = *(u32*)((u8*)pEnt + 0x3EC);
@@ -1077,19 +1077,19 @@ extern "C" DECOMP_NOINLINE void CHLClient_Fwd34_P5() { g_pPhysClientSub_P5->V50(
 // @decomp va=0x140549e50 symbol=CMatSystemSurface_Fwd188_P5 status=matched name=CMatSystemSurface::vfunc_188 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_Fwd188_P5() { g_pPhysSurfaceSub_P5->V68(); }
 
-// @decomp va=0x1405aa090 symbol=Phys_IsSystemReady_P5 status=matched subsys=physics
+// @decomp va=0x1405aa090 symbol=Phys_IsSystemReady_P5 status=matched name=Phys_IsSystemReady_P5 subsys=physics
 extern "C" DECOMP_NOINLINE bool Phys_IsSystemReady_P5()
 {
     return Phys_CheckActive66D190_P5() != 0;
 }
 
-// @decomp va=0x1405b9520 symbol=Phys_SyncCvarFlag_P5 status=matched subsys=physics
+// @decomp va=0x1405b9520 symbol=Phys_SyncCvarFlag_P5 status=matched name=Phys_SyncCvarFlag_P5 subsys=physics
 extern "C" DECOMP_NOINLINE void Phys_SyncCvarFlag_P5()
 {
     g_bPhysFlagOut_P5 = (g_pPhysFlagCvarA_P5->m_nInt6C != 0);
 }
 
-// @decomp va=0x1405aa320 symbol=Phys_ReadDynamicByte_P5 status=matched subsys=physics
+// @decomp va=0x1405aa320 symbol=Phys_ReadDynamicByte_P5 status=matched name=Phys_ReadDynamicByte_P5 subsys=physics
 extern "C" DECOMP_NOINLINE u8 Phys_ReadDynamicByte_P5(u8* pObj)
 {
     return (*(u8**)(pObj + 0x2240))[g_nPhysDataOff_P5];
@@ -1120,7 +1120,7 @@ extern "C" DECOMP_NOINLINE void IVP_BetterDebugmanager_Log0_P5(void* pThis, void
     Phys_DebugLog1E0860_P5("%s", pMsg);
 }
 
-// @decomp va=0x140595ac0 symbol=Phys_InitInlineBuf600_P5 status=matched subsys=physics
+// @decomp va=0x140595ac0 symbol=Phys_InitInlineBuf600_P5 status=matched name=Phys_InitInlineBuf600_P5 subsys=physics
 extern "C" DECOMP_NOINLINE void Phys_InitInlineBuf600_P5(u8* pObj)
 {
     *(void**)(pObj + 0x618) = pObj + 0x600;
@@ -1214,7 +1214,7 @@ extern "C" DECOMP_NOINLINE void CVPhysicsParse_Reset8_P5(IPhysParseObj_P5* pThis
     pThis->Call38(0, 0);
 }
 
-// @decomp va=0x14059cde0 symbol=Phys_CompareKey8_P5 status=matched subsys=physics
+// @decomp va=0x14059cde0 symbol=Phys_CompareKey8_P5 status=matched name=Phys_CompareKey8_P5 subsys=physics
 extern "C" DECOMP_NOINLINE bool Phys_CompareKey8_P5(u8* pA, u8* pB)
 {
     return *(u64*)(pA + 8) < *(u64*)(pB + 8);
@@ -1232,7 +1232,7 @@ extern "C" DECOMP_NOINLINE bool Phys_HasFlag1A0C_Bit5_P5(u8* pObj)
     return (*(u32*)(pObj + 0x1A0C) >> 5) & 1u;
 }
 
-// @decomp va=0x1405acd20 symbol=Phys_HasFlag1A0C_Bit7_P5 status=matched subsys=physics
+// @decomp va=0x1405acd20 symbol=Phys_HasFlag1A0C_Bit7_P5 status=matched name=Phys_HasFlag1A0C_Bit7_P5 subsys=physics
 extern "C" DECOMP_NOINLINE bool Phys_HasFlag1A0C_Bit7_P5(u8* pObj)
 {
     return (*(u32*)(pObj + 0x1A0C) >> 7) & 1u;
@@ -1786,7 +1786,7 @@ extern "C"
     extern u8 g_PhysSurfPostRaw_P8[];
 }
 
-// @decomp va=0x1405b8f00 symbol=C_PhysEntity_Ctor_P8 status=matched subsys=physics
+// @decomp va=0x1405b8f00 symbol=C_PhysEntity_Ctor_P8 status=matched name=C_PhysEntity_Ctor_P8 subsys=physics
 extern "C" DECOMP_NOINLINE u8* C_PhysEntity_Ctor_P8(u8* pThis)
 {
     Phys_BaseClientEntCtor_P8(pThis);
@@ -2019,7 +2019,7 @@ extern "C" DECOMP_NOINLINE u32* Phys_GetEntHandleOrInvalid_P9(u8* pEnt, u32* pOu
     return pOut;
 }
 
-// @decomp va=0x1405aa300 symbol=Phys_IsBelowSpeedThresh_P9 status=matched subsys=physics
+// @decomp va=0x1405aa300 symbol=Phys_IsBelowSpeedThresh_P9 status=matched name=C_Player::IsInAirSlowMo subsys=physics
 extern "C" DECOMP_NOINLINE bool Phys_IsBelowSpeedThresh_P9(void* pEnt)
 {
     return g_flPhysSpeedThresh_P9 > Phys_GetCurSpeed_P9(pEnt);

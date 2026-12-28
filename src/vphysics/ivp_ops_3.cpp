@@ -258,13 +258,13 @@ DECOMP_NOINLINE Vector PhysCompactSurfP3::GetDefaultVec()
     return g_vecPhysDefault_P3;
 }
 
-// @decomp va=0x1405a9520 symbol=PhysEnt_GetHandle3DC_P3 status=matched subsys=physics
+// @decomp va=0x1405a9520 symbol=PhysEnt_GetHandle3DC_P3 status=matched name=PhysEnt_GetHandle3DC_P3 subsys=physics
 extern "C" DECOMP_NOINLINE void* PhysEnt_GetHandle3DC_P3(PhysEntHandle3DCP3* pThis)
 {
     return Phys_ResolveHandle_P3(pThis->m_hEnt3DC);
 }
 
-// @decomp va=0x1405aa180 symbol=PhysEnt_GetHandle1C0C_P3 status=matched subsys=physics
+// @decomp va=0x1405aa180 symbol=PhysEnt_GetHandle1C0C_P3 status=matched name=PhysEnt_GetHandle1C0C_P3 subsys=physics
 extern "C" DECOMP_NOINLINE void* PhysEnt_GetHandle1C0C_P3(PhysEntHandle1C0CP3* pThis)
 {
     return Phys_ResolveHandle_P3(pThis->m_hEnt1C0C);
@@ -282,7 +282,7 @@ extern "C" DECOMP_NOINLINE void* C_TitanSoul_GetHandleA00_P3(PhysEntHandleA00P3*
     return Phys_ResolveHandle_P3(pThis->m_hEntA00);
 }
 
-// @decomp va=0x1405a8050 symbol=Phys_VectorLerp_P3 status=matched subsys=physics
+// @decomp va=0x1405a8050 symbol=Phys_VectorLerp_P3 status=matched name=Phys_VectorLerp_P3 subsys=physics
 extern "C" DECOMP_NOINLINE Vector* Phys_VectorLerp_P3(Vector* __restrict pOut, const Vector* __restrict pA, const Vector* __restrict pB, f32 flT)
 {
     f32 dx = pB->x - pA->x;

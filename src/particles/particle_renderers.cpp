@@ -646,8 +646,8 @@ extern "C" DECOMP_NOINLINE bool CPlayer_CheckState380(CPlayerEnt* self)
     return true;
 }
 
-// @decomp va=0x140bfea10 symbol=CPlayer_HasFlagByName status=cleaned name=CPlayer::HasFlagByName subsys=particles
-extern "C" DECOMP_NOINLINE bool CPlayer_HasFlagByName(const CPlayerEnt* self, const char* pszFlagName)
+// @decomp va=0x140bfea10 symbol=CPlayer_HasFlagByName_140BFEA10 status=cleaned name=CPlayer::HasFlagByName subsys=particles
+extern "C" DECOMP_NOINLINE bool CPlayer_HasFlagByName_140BFEA10(const CPlayerEnt* self, const char* pszFlagName)
 {
     u64 nBit = CPlayer_LookupFlagBit(pszFlagName);
     if (!nBit)

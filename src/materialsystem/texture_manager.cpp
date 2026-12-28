@@ -239,8 +239,8 @@ extern "C" DECOMP_NOINLINE void RenderList_PushFrontLocked(void* pKey, LinkedLis
     g_pfnLeaveCriticalSection(g_ListCriticalSection);
 }
 
-// @decomp va=0x140439820 symbol=FS_CheckAsyncSlot status=cleaned name=sub_140439820 subsys=rendering
-extern "C" DECOMP_NOINLINE s32 FS_CheckAsyncSlot(u32 nSlot, void* pA, void* pB)
+// @decomp va=0x140439820 symbol=FS_CheckAsyncSlot_140439820 status=cleaned name=sub_140439820 subsys=rendering
+extern "C" DECOMP_NOINLINE s32 FS_CheckAsyncSlot_140439820(u32 nSlot, void* pA, void* pB)
 {
     FS_PreCheckAsync(nSlot, pA, pB);
     return FS_CheckAsyncRequest(&g_FSAsyncSlots[static_cast<u8>(nSlot)], pA, pB);

@@ -448,7 +448,7 @@ static inline void SQ_PopOne_M(SQVM_M* pVM)
     }
 }
 
-// @decomp va=0x141058820 symbol=SQ_HasValidInstanceUserData_M status=matched subsys=audio_and_miles
+// @decomp va=0x141058820 symbol=SQ_HasValidInstanceUserData_M status=matched name=SQ_HasValidInstanceUserData_M subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE s32 SQ_HasValidInstanceUserData_M(SQVM_M* v)
 {
     void* pUserData;
@@ -468,7 +468,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_HasValidInstanceUserData_M(SQVM_M* v)
     return 1;
 }
 
-// @decomp va=0x1410576d0 symbol=SQ_PushActiveContext_M status=matched subsys=audio_and_miles
+// @decomp va=0x1410576d0 symbol=SQ_PushActiveContext_M status=matched name=SQ_PushActiveContext_M subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void SQ_PushActiveContext_M(SQScriptContext_M* pCtx)
 {
     s32 nSlot;
@@ -491,7 +491,7 @@ extern "C" DECOMP_NOINLINE void SQ_PushActiveContext_M(SQScriptContext_M* pCtx)
     *pCounter = nSlot + 1;
 }
 
-// @decomp va=0x1410799d0 symbol=SQ_FoldAstRecursive_M status=matched subsys=audio_and_miles
+// @decomp va=0x1410799d0 symbol=SQ_FoldAstRecursive_M status=matched name=SQ_FoldAstRecursive_M subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE SQAstNode_M* SQ_FoldAstRecursive_M(void* pCtx, SQAstNode_M* pNode, SQAstNode_M* pParent)
 {
     if (pNode->m_nKind00 == 0x25)
@@ -508,7 +508,7 @@ extern "C" DECOMP_NOINLINE SQAstNode_M* SQ_FoldAstRecursive_M(void* pCtx, SQAstN
     return SQ_FoldAstNode_M(pCtx, pNode, pParent);
 }
 
-// @decomp va=0x141070a10 symbol=SQ_EmitCompareOp_M status=matched subsys=audio_and_miles
+// @decomp va=0x141070a10 symbol=SQ_EmitCompareOp_M status=matched name=SQ_EmitCompareOp_M subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void SQ_EmitCompareOp_M(SQCompiler_M* pComp, s32 nTok, s32 nFlags)
 {
     u32 nOp;
@@ -531,7 +531,7 @@ extern "C" DECOMP_NOINLINE void SQ_EmitCompareOp_M(SQCompiler_M* pComp, s32 nTok
     SQ_AddInstruction_M(pComp->m_pFuncState08, &instr);
 }
 
-// @decomp va=0x14106d890 symbol=SQ_ParseTypeExpr_M status=matched subsys=audio_and_miles
+// @decomp va=0x14106d890 symbol=SQ_ParseTypeExpr_M status=matched name=SQ_ParseTypeExpr_M subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void* SQ_ParseTypeExpr_M(SQTypeCompiler_M* pComp, u8 bA, u8 bB, u8 bC)
 {
     u8 buf[0x400];
@@ -883,7 +883,7 @@ extern "C"
     extern void SQ_PushBool_M7(SQVMErr_M7* pVM, u32 bVal);
 }
 
-// @decomp va=0x14105fd80 symbol=SQ_BuiltinFormatStr_M7 status=matched subsys=audio_and_miles
+// @decomp va=0x14105fd80 symbol=SQ_BuiltinFormatStr_M7 status=matched name=SQ_BuiltinFormatStr_M7 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE s32 SQ_BuiltinFormatStr_M7(SQVMErr_M7* pVM, s32 nArg)
 {
     s32 nIdx = nArg;
@@ -925,7 +925,7 @@ extern "C"
     extern void Miles_FreeNode32_M8(void* pMem, u64 nSize);
 }
 
-// @decomp va=0x141048a30 symbol=Miles_InitChannelBank_M8 status=matched subsys=audio_and_miles
+// @decomp va=0x141048a30 symbol=Miles_InitChannelBank_M8 status=matched name=Miles_InitChannelBank_M8 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE u8* Miles_InitChannelBank_M8(u8* pBank, u32 nMode)
 {
     *(volatile u32*)(pBank + 0x20) = nMode;
@@ -981,7 +981,7 @@ extern "C" DECOMP_NOINLINE u8* Miles_InitChannelBank_M8(u8* pBank, u32 nMode)
     return pBank;
 }
 
-// @decomp va=0x141052900 symbol=Miles_FreeListNode_M8 status=matched subsys=audio_and_miles
+// @decomp va=0x141052900 symbol=Miles_FreeListNode_M8 status=matched name=Miles_FreeListNode_M8 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_FreeListNode_M8(void* pUnused, void* pNode)
 {
     (void)pUnused;

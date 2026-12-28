@@ -219,14 +219,14 @@ void MatSurf_Free3(void* p, u64 sz);
 
 extern "C" {
 
-// @decomp va=0x140536130 symbol=FontCharKey_Less status=matched subsys=vgui_and_input
+// @decomp va=0x140536130 symbol=FontCharKey_Less status=matched name=FontCharKey_Less subsys=vgui_and_input
 bool FontCharKey_Less(const matsurf3::FontCharKey* a, const matsurf3::FontCharKey* b) {
     u64 ka = ((u64)a->m_nFont << 32) | a->m_wChar;
     u64 kb = ((u64)b->m_nFont << 32) | b->m_wChar;
     return ka < kb;
 }
 
-// @decomp va=0x14053cd60 symbol=CMatEmbeddedPanel_IsWithinTraverse status=matched subsys=vgui_and_input
+// @decomp va=0x14053cd60 symbol=CMatEmbeddedPanel_IsWithinTraverse status=matched name=CMatEmbeddedPanel::vfunc_7 subsys=vgui_and_input
 void* CMatEmbeddedPanel_IsWithinTraverse(
     matsurf3::IPanelEmbedded3* self, int x, int y, bool traversePopups) {
     void* res = Panel_IsWithinTraverse3(self, x, y, traversePopups);
@@ -236,7 +236,7 @@ void* CMatEmbeddedPanel_IsWithinTraverse(
     return res;
 }
 
-// @decomp va=0x140543750 symbol=CMatSystemSurface_GetRuiTextSize status=matched subsys=vgui_and_input
+// @decomp va=0x140543750 symbol=CMatSystemSurface_GetRuiTextSize status=matched name=CMatSystemSurface::vfunc_95 subsys=vgui_and_input
 void CMatSystemSurface_GetRuiTextSize(
     void* self, u16 ruiFont, const u16* text, int fontSize, bool proportional, int* outW, int* outH) {
     if (!ruiFont) {

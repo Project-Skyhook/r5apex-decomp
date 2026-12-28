@@ -351,8 +351,8 @@ extern "C" __declspec(noinline) void Particle_ThrowVectorTooLong() {
     XlengthError("vector<T> too long");
 }
 
-// @decomp va=0x140ae9300 symbol=CParticleOperatorDefinition_vfunc_2 status=cleaned name=CParticleOperatorDefinition_vfunc_2 subsys=particles
-extern "C" __declspec(noinline) void CParticleOperatorDefinition_vfunc_2(void* pSelf, u8* pDst, const Vec4x2* pSrc) {
+// @decomp va=0x140ae9300 symbol=CParticleOperatorDefinition_vfunc_2_140AE9300 status=cleaned name=CParticleOperatorDefinition_vfunc_2 subsys=particles
+extern "C" __declspec(noinline) void CParticleOperatorDefinition_vfunc_2_140AE9300(void* pSelf, u8* pDst, const Vec4x2* pSrc) {
     (void)pSelf;
     *(Vec4x2*)(pDst + 0x70) = *pSrc;
 }

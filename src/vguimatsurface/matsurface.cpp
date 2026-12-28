@@ -476,8 +476,8 @@ extern "C" DECOMP_NOINLINE void CFont_GetKernedCharWidth(vgui::CFont* self, wcha
     abcC = (float)c;
 }
 
-// @decomp va=0x140547900 symbol=CMatSystemSurface_DrawColoredText status=cleaned name=CMatSystemSurface__DrawColoredText subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE int CMatSystemSurface_DrawColoredText(void* self, vgui::HFont font, int x, int y, int r, int g, int b, int a, int unk, const char* fmt, ...)
+// @decomp va=0x140547900 symbol=CMatSystemSurface_DrawColoredText_140547900 status=cleaned name=CMatSystemSurface__DrawColoredText subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE int CMatSystemSurface_DrawColoredText_140547900(void* self, vgui::HFont font, int x, int y, int r, int g, int b, int a, int unk, const char* fmt, ...)
 {
     va_list args;
     va_start(args, fmt);

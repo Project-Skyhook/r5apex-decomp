@@ -1,4 +1,4 @@
-#include "decomp_types.h"
+#include "tier0/platform.h"
 
 extern void* g_clientScriptVM; // 0x14d4d9700
 extern void* g_serverScriptVM; // 0x14d4ea680
@@ -71,14 +71,14 @@ static DECOMP_FORCEINLINE void RegisterConstants(void* vm)
     RegisterScriptConstant(vm, "WEAPON_DISABLE_FLAGS_ALL", 3);
 }
 
-// @decomp va=0x1408d3cb0 symbol=Client_RegisterScriptConstants status=matched
-extern "C" void Client_RegisterScriptConstants()
+// @decomp va=0x1408d3cb0 symbol=Client_RegisterScriptConstants status=matched name=Client_RegisterScriptConstants subsys=client_entities
+extern "C" DECOMP_NOINLINE void Client_RegisterScriptConstants()
 {
     RegisterConstants(g_clientScriptVM);
 }
 
-// @decomp va=0x140c671c0 symbol=Server_RegisterScriptConstants status=matched
-extern "C" void Server_RegisterScriptConstants()
+// @decomp va=0x140c671c0 symbol=Server_RegisterScriptConstants status=matched name=Server_RegisterScriptConstants subsys=server_and_world
+extern "C" DECOMP_NOINLINE void Server_RegisterScriptConstants()
 {
     RegisterConstants(g_serverScriptVM);
 }

@@ -243,7 +243,7 @@ bool CVGui_Connect()
     return true;
 }
 
-// @decomp va=0x140527040 symbol=CScheme_LookupColorName status=matched subsys=vgui_and_input
+// @decomp va=0x140527040 symbol=CScheme_LookupColorName status=matched name=CScheme_LookupColorName subsys=vgui_and_input
 const char* CScheme_LookupColorName(CSchemeState* self, const char* pszColorName)
 {
     int r, g, b, a = 0;

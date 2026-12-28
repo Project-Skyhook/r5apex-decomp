@@ -1,1 +1,5348 @@
-{}
+{
+  "0x1401dbd00": {
+    "name": "sprintf"
+  },
+  "0x1401e3130": {
+    "name": "CDefaultCvarQuery::`scalar deleting destructor'"
+  },
+  "0x1401e3730": {
+    "name": "CStudioVCollide::`vector deleting destructor'"
+  },
+  "0x1401e3790": {
+    "name": "CStudioPhysicsGeoms::`vector deleting destructor'"
+  },
+  "0x1401e8c20": {
+    "name": "LODStreaming_LoadHardwareData"
+  },
+  "0x1401f1770": {
+    "name": "RpcConnection::Read"
+  },
+  "0x1401f3d90": {
+    "name": "JsonWriteRichPresenceObj"
+  },
+  "0x1401f5690": {
+    "name": "JsonWriteJoinReply"
+  },
+  "0x1401f7240": {
+    "name": "CTier1AppSystem<IPhysics,0>::Init"
+  },
+  "0x1401f72c0": {
+    "name": "CEngineAPI::QueryInterface"
+  },
+  "0x1401f90c0": {
+    "name": "ExpandBoundsToCylinder"
+  },
+  "0x1401f9970": {
+    "name": "IEntityEnumerator::`scalar deleting destructor'"
+  },
+  "0x1401f99a0": {
+    "name": "CTraceListData::`vector deleting destructor'"
+  },
+  "0x1401fb0d0": {
+    "name": "ClientModeShared::GetViewport"
+  },
+  "0x1401fb0f0": {
+    "name": "CEngineSingleUserFilter::IsReliable"
+  },
+  "0x1401fb100": {
+    "name": "CEngineSingleUserFilter::GetRecipientIndex"
+  },
+  "0x1401fb560": {
+    "name": "IRecipientFilter::`vector deleting destructor'"
+  },
+  "0x1401fb590": {
+    "name": "CEngineRecipientFilter::IsReliable"
+  },
+  "0x1401fb5a0": {
+    "name": "CEngineRecipientFilter::IsInitMessage"
+  },
+  "0x1401fd920": {
+    "name": "CEngineRecipientFilter::GetRecipientDistance"
+  },
+  "0x1401fe1a0": {
+    "name": "CEngineClient::OnScriptError"
+  },
+  "0x1401fe1e0": {
+    "name": "CEngineClient::LocalizeToUTF8"
+  },
+  "0x1401ff1b0": {
+    "name": "Origin_UnlockAchievementByID"
+  },
+  "0x1401ff240": {
+    "name": "CMoveHelperClient::GetName"
+  },
+  "0x1402009d0": {
+    "name": "Community_ResetActiveChatroomLastModified"
+  },
+  "0x140200bc0": {
+    "name": "CEngineClient::GetFriendListDetailsAndPresence"
+  },
+  "0x140201540": {
+    "name": "NotifyAllLevelAssetsLoaded"
+  },
+  "0x140204340": {
+    "name": "CGameUIFuncs::GetBindingForButtonCode"
+  },
+  "0x1402059c0": {
+    "name": "InitExtraClientCmdCanExecuteVars"
+  },
+  "0x1402093e0": {
+    "name": "CIVDebugOverlay::AddLineOverlayAlpha"
+  },
+  "0x140211960": {
+    "name": "CCvarQuery::Connect"
+  },
+  "0x1402119a0": {
+    "name": "CCvarQuery::Init"
+  },
+  "0x1402119d0": {
+    "name": "CCvarQuery::Shutdown"
+  },
+  "0x140211a00": {
+    "name": "CCvarQuery::QueryInterface"
+  },
+  "0x140211a30": {
+    "name": "CCvarQuery::AreConVarsLinkable"
+  },
+  "0x140211b80": {
+    "name": "CCvarQuery::`vector deleting destructor'"
+  },
+  "0x140214740": {
+    "name": "CSendTablePrecalc::`vector deleting destructor'"
+  },
+  "0x140214840": {
+    "name": "CSendTablePrecalc::SetupFlatPropertyArray"
+  },
+  "0x14021bcd0": {
+    "name": "Net_ReadNetworkDeltaIntoPackedFields"
+  },
+  "0x14021dbe0": {
+    "name": "CEngineRecipientFilter::`vector deleting destructor'"
+  },
+  "0x14021dc20": {
+    "name": "CEngineRecipientFilter::MakeReliable"
+  },
+  "0x14021dc30": {
+    "name": "CEngineRecipientFilter::GetRecipientCount"
+  },
+  "0x14021dc40": {
+    "name": "CEngineRecipientFilter::GetRecipientIndex"
+  },
+  "0x14021dc60": {
+    "name": "CEngineRecipientFilter::IsRecipientSuppressed"
+  },
+  "0x14021dd70": {
+    "name": "CEngineTrace::ResetTraceListData"
+  },
+  "0x14021de40": {
+    "name": "CEngineTrace::FreeTraceListData"
+  },
+  "0x14021de80": {
+    "name": "CEngineTraceClient::GetCollideable"
+  },
+  "0x14021dec0": {
+    "name": "CEngineTraceClient::SpatialAccel"
+  },
+  "0x14021dee0": {
+    "name": "CEngineTraceClientDecals::SpatialPartitionMask"
+  },
+  "0x14021df00": {
+    "name": "CEngineTraceClient::SpatialPartitionTriggerMask"
+  },
+  "0x14021df10": {
+    "name": "CEngineTrace::PhysicsCollisionQuery"
+  },
+  "0x14021fab0": {
+    "name": "CEngineTraceClient::SetTraceEntity"
+  },
+  "0x14021fb40": {
+    "name": "CEngineTrace::ClipRayToCollideable"
+  },
+  "0x140220ae0": {
+    "name": "CEngineTrace::ClipRayToEntity"
+  },
+  "0x140220ba0": {
+    "name": "CEntityListAlongRay::EnumEntity"
+  },
+  "0x140220bc0": {
+    "name": "CEntityListAlongRay::`vector deleting destructor'"
+  },
+  "0x140220d20": {
+    "name": "CEngineTraceClient::HandleEntityToCollideable"
+  },
+  "0x140220d40": {
+    "name": "CEngineTraceClient::GetDebugName"
+  },
+  "0x140220db0": {
+    "name": "CEngineTraceClient::GetWorldCollideable"
+  },
+  "0x140220ec0": {
+    "name": "CTraceListData::EnumEntity"
+  },
+  "0x140220f80": {
+    "name": "CEngineTrace::SetupLeafAndEntityListRay"
+  },
+  "0x140220fb0": {
+    "name": "CEngineTrace::SetupLeafAndEntityListBox"
+  },
+  "0x140221200": {
+    "name": "CEngineTrace::TraceRayAgainstLeafAndEntityList"
+  },
+  "0x1402214f0": {
+    "name": "CEngineTrace::TraceRay"
+  },
+  "0x140221590": {
+    "name": "CEngineTrace::RunQuery"
+  },
+  "0x1402217c0": {
+    "name": "CEngineTrace::SweepCollideable"
+  },
+  "0x1402219d0": {
+    "name": "CEngineTrace::TraceRayWorldAndStatic"
+  },
+  "0x140221ab0": {
+    "name": "CEngineTrace::EnumerateEntitiesInTraceData"
+  },
+  "0x140221ce0": {
+    "name": "CEngineTrace::TraceRayAgainstModelBoneCollision"
+  },
+  "0x140221e20": {
+    "name": "CEngineTrace::GetModelBoneBrushBounds"
+  },
+  "0x140222100": {
+    "name": "C_RecipientFilter::MakeReliable"
+  },
+  "0x1402222b0": {
+    "name": "CDiscardableArray<char,16>::ExtractCollision"
+  },
+  "0x140229880": {
+    "name": "INetworkStringTableContainer::`vector deleting destructor'"
+  },
+  "0x140229a50": {
+    "name": "INetworkStringDict::`vector deleting destructor'"
+  },
+  "0x14022eae0": {
+    "name": "CBrushSurface::ComputeTextureCoordinate"
+  },
+  "0x14022eb40": {
+    "name": "CBrushSurface::ComputeLightmapCoordinate"
+  },
+  "0x14022eba0": {
+    "name": "CBrushSurface::GetMaterial"
+  },
+  "0x14022f030": {
+    "name": "CNetConsoleMgr::OnSocketAccepted"
+  },
+  "0x14022f0b0": {
+    "name": "CNetConsoleMgr::OnSocketClosed"
+  },
+  "0x14022f0d0": {
+    "name": "CNetConsoleMgr::`scalar deleting destructor'"
+  },
+  "0x14022f750": {
+    "name": "SV_FlushMemoryIfMarked"
+  },
+  "0x140241900": {
+    "name": "Key_CodeForBinding"
+  },
+  "0x140247d60": {
+    "name": "FillInMatchmakingPlayerInfoWithClient"
+  },
+  "0x140259820": {
+    "name": "CTouchLinks_Client::EnumEntity"
+  },
+  "0x140259a60": {
+    "name": "CTouchLinks_Client::`scalar deleting destructor'"
+  },
+  "0x14025a090": {
+    "name": "CTriggerMoved_ClientSide::EnumEntity"
+  },
+  "0x14025a510": {
+    "name": "CTriggerMoved_ClientSide::`vector deleting destructor'"
+  },
+  "0x14025a760": {
+    "name": "CNetConsoleMgr::CNetConsoleMgr"
+  },
+  "0x14025ba40": {
+    "name": "CNetworkU64Table::ReadStringTable"
+  },
+  "0x14025bbe0": {
+    "name": "CNetworkStringDict::Count"
+  },
+  "0x14025bbf0": {
+    "name": "CNetworkStringDict::Purge"
+  },
+  "0x14025bc00": {
+    "name": "CNetworkStringDict::String"
+  },
+  "0x14025bc30": {
+    "name": "CNetworkStringDict::IsValidIndex"
+  },
+  "0x14025bc70": {
+    "name": "CNetworkStringDict::Insert"
+  },
+  "0x14025bdf0": {
+    "name": "CNetworkStringDict::Find"
+  },
+  "0x14025c010": {
+    "name": "CNetworkStringDict::Element"
+  },
+  "0x14025c030": {
+    "name": "CNetworkStringDict::UpdateDictionary"
+  },
+  "0x14025c140": {
+    "name": "CNetworkStringDict::`scalar deleting destructor'"
+  },
+  "0x14025d540": {
+    "name": "CNetworkStringTable::ReadStringTable"
+  },
+  "0x14025e0f0": {
+    "name": "CNetworkStringTableContainer::`vector deleting destructor'"
+  },
+  "0x14025e260": {
+    "name": "CNetworkStringTableContainer::SetAllowClientSideAddString"
+  },
+  "0x14025e2d0": {
+    "name": "CNetworkStringTableContainer::CreateStringTable"
+  },
+  "0x14025e550": {
+    "name": "CNetworkStringTableContainer::FindTable"
+  },
+  "0x14025e670": {
+    "name": "CNetworkStringTableContainer::GetTable"
+  },
+  "0x14025e690": {
+    "name": "CNetworkStringTableContainer::GetNumTables"
+  },
+  "0x14025ee00": {
+    "name": "CNetworkStringTableContainer::RemoveAllTables"
+  },
+  "0x14025f350": {
+    "name": "CNetChan::CNetChan"
+  },
+  "0x14025f5d0": {
+    "name": "CNetChan::~CNetChan"
+  },
+  "0x140268350": {
+    "name": "CQueuedPacketSender::`scalar deleting destructor'"
+  },
+  "0x140268490": {
+    "name": "CQueuedPacketSender::Start"
+  },
+  "0x140268880": {
+    "name": "CQueuedPacketSender::Run"
+  },
+  "0x14026aa50": {
+    "name": "__RT_MT_IssueQueuedCall_Global<void,void (__cdecl*)(void)>"
+  },
+  "0x1402730d0": {
+    "name": "Pin_CreateSessionHeader"
+  },
+  "0x1402772a0": {
+    "name": "Playlist_FileParse"
+  },
+  "0x14027aa20": {
+    "name": "CEngineUniformRandomStream::SetSeed"
+  },
+  "0x14027aa40": {
+    "name": "CEngineUniformRandomStream::GetSeed"
+  },
+  "0x14027aa60": {
+    "name": "CEngineUniformRandomStream::RandomFloat"
+  },
+  "0x14027aa80": {
+    "name": "CEngineUniformRandomStream::RandomFloatExp"
+  },
+  "0x14027aaa0": {
+    "name": "CEngineUniformRandomStream::RandomInt"
+  },
+  "0x14027aac0": {
+    "name": "CEngineUniformRandomStream::RandomIntZeroMax"
+  },
+  "0x14027b2b0": {
+    "name": "RuiUtil_GetTextSize"
+  },
+  "0x14027e730": {
+    "name": "CVEfx::`vector deleting destructor'"
+  },
+  "0x14027e760": {
+    "name": "CVEfx::DecalShootBrushModel_WithMaterial"
+  },
+  "0x14027e930": {
+    "name": "CVEfx::DecalShoot_AsyncBegin"
+  },
+  "0x14027e9f0": {
+    "name": "CVEfx::CL_AllocDlight"
+  },
+  "0x14027ea00": {
+    "name": "CVEfx::CL_FreeDlight"
+  },
+  "0x14027ea80": {
+    "name": "CSaveRestoreFileSystemPassthrough::FileExists"
+  },
+  "0x14027eaa0": {
+    "name": "CSaveRestoreFileSystemPassthrough::RemoveFile"
+  },
+  "0x14027eac0": {
+    "name": "CSaveRestoreFileSystemPassthrough::RenameFile"
+  },
+  "0x14027eae0": {
+    "name": "CSaveRestoreFileSystemPassthrough::Open"
+  },
+  "0x14027eb10": {
+    "name": "CSaveRestoreFileSystemPassthrough::Close"
+  },
+  "0x14027eb30": {
+    "name": "CSaveRestoreFileSystemPassthrough::Read"
+  },
+  "0x14027eb50": {
+    "name": "CSaveRestoreFileSystemPassthrough::Write"
+  },
+  "0x14027eb70": {
+    "name": "CSaveRestoreFileSystemPassthrough::Seek"
+  },
+  "0x14027eb90": {
+    "name": "CSaveRestoreFileSystemPassthrough::Tell"
+  },
+  "0x14027ebb0": {
+    "name": "CSaveRestoreFileSystemPassthrough::Size"
+  },
+  "0x14027ebd0": {
+    "name": "CSaveRestoreFileSystemPassthrough::Size"
+  },
+  "0x14027ebf0": {
+    "name": "CSaveRestoreFileSystemPassthrough::CreateDirHierarchy"
+  },
+  "0x14027fe40": {
+    "name": "DevNet::DevNetJPEGImageCompressor::_EmptyOutputBufferCallback"
+  },
+  "0x1402820e0": {
+    "name": "CEngineVGui::IsDevErrorScreenShowing"
+  },
+  "0x140282110": {
+    "name": "CEngineVGui::IsLoadingProgressScreenShowing"
+  },
+  "0x140282140": {
+    "name": "CEngineVGui::IsDevErrorScreenInLockout"
+  },
+  "0x140282170": {
+    "name": "CEngineVGui::IsGenericConfirmationScreenShowing"
+  },
+  "0x1402823d0": {
+    "name": "CEngineVGui::Init"
+  },
+  "0x1402830a0": {
+    "name": "CEngineVGui::IsLoadscreenVisible"
+  },
+  "0x140285d10": {
+    "name": "CVRenderView::DrawBrushModelEx"
+  },
+  "0x14028c8e0": {
+    "name": "CClientState::ProcessDatatableChecksum"
+  },
+  "0x14028e820": {
+    "name": "CClientState::ProcessCrosshairAngle"
+  },
+  "0x14028fb80": {
+    "name": "CStaticPropMgr::Init"
+  },
+  "0x1402958d0": {
+    "name": "Sys_InitGame"
+  },
+  "0x140296680": {
+    "name": "Sys_CreateFileAssociations"
+  },
+  "0x140297960": {
+    "name": "CHudElement::SetHiddenBits"
+  },
+  "0x140297d30": {
+    "name": "Assets_Startup"
+  },
+  "0x14029a3b0": {
+    "name": "CVoiceServer::`scalar deleting destructor'"
+  },
+  "0x14029a3e0": {
+    "name": "CVoiceServer::GetClientListening"
+  },
+  "0x14029a460": {
+    "name": "CVoiceServer::SetClientListening"
+  },
+  "0x1402a1120": {
+    "name": "__RT_MT_IssueQueuedCall_Global<void,void (__cdecl*)(int,int,bool,bool),int,int,bool,bool>"
+  },
+  "0x1402a17a0": {
+    "name": "CPrecacheSystem::`scalar deleting destructor'"
+  },
+  "0x1402a17d0": {
+    "name": "CPrecacheSystem::PrecacheSystem_Cache"
+  },
+  "0x1402a18c0": {
+    "name": "CPrecacheSystem::PrecacheSystem_UncacheAll"
+  },
+  "0x1402a1930": {
+    "name": "CPrecacheSystem::PrecacheSystem_Register"
+  },
+  "0x1402a1970": {
+    "name": "CTier1AppSystem<IPhysics,0>::Shutdown"
+  },
+  "0x1402a19b0": {
+    "name": "CTier1AppSystem<IPhysics,0>::Connect"
+  },
+  "0x1402a3770": {
+    "name": "IMixerControls::`vector deleting destructor'"
+  },
+  "0x1402a37a0": {
+    "name": "CMixerControls::`scalar deleting destructor'"
+  },
+  "0x1402a3d50": {
+    "name": "CMixerControls::GetValue_Float"
+  },
+  "0x1402a3dd0": {
+    "name": "CMixerControls::SetValue_Float"
+  },
+  "0x1402a3f20": {
+    "name": "CMixerControls::SelectMicrophoneForWaveInput"
+  },
+  "0x1402a4030": {
+    "name": "CMixerControls::SetControlOption_Bool"
+  },
+  "0x1402a4090": {
+    "name": "CMixerControls::FindMicSelectControl"
+  },
+  "0x1402a44a0": {
+    "name": "IVoiceRecord::`vector deleting destructor'"
+  },
+  "0x1402a44e0": {
+    "name": "MonitorDeviceChanges::Release"
+  },
+  "0x1402a4510": {
+    "name": "MonitorDeviceChanges::QueryInterface"
+  },
+  "0x1402a4610": {
+    "name": "VoiceRecord_DSound::`scalar deleting destructor'"
+  },
+  "0x1402a4660": {
+    "name": "CCheckerboardTexture::Release"
+  },
+  "0x1402a4680": {
+    "name": "VoiceRecord_DSound::RecordStart"
+  },
+  "0x1402a4690": {
+    "name": "VoiceRecord_DSound::Init"
+  },
+  "0x1402a49d0": {
+    "name": "VoiceRecord_DSound::Idle"
+  },
+  "0x1402a4cc0": {
+    "name": "VoiceRecord_DSound::GetRecordedData"
+  },
+  "0x1402a4e10": {
+    "name": "VoiceRecord_DSound::ClearQueuedData"
+  },
+  "0x1402a5130": {
+    "name": "WriteWaveFile"
+  },
+  "0x1402a57b0": {
+    "name": "CClientSound::GetServerSoundsToPlay"
+  },
+  "0x1402a93f0": {
+    "name": "ITextureRegenerator::`vector deleting destructor'"
+  },
+  "0x1402aa7b0": {
+    "name": "CAVIMaterial::`vector deleting destructor'"
+  },
+  "0x1402ab120": {
+    "name": "CAVIMaterial::RegenerateTextureBits"
+  },
+  "0x1402abc20": {
+    "name": "CAvi::`scalar deleting destructor'"
+  },
+  "0x1402abc60": {
+    "name": "CAvi::Connect"
+  },
+  "0x1402abcd0": {
+    "name": "CAvi::QueryInterface"
+  },
+  "0x1402abd10": {
+    "name": "CAvi::Init"
+  },
+  "0x1402abd50": {
+    "name": "CAvi::Shutdown"
+  },
+  "0x1402abda0": {
+    "name": "CAvi::SetMainWindow"
+  },
+  "0x1402abdb0": {
+    "name": "CAvi::StartAVI"
+  },
+  "0x1402abe90": {
+    "name": "CAvi::FinishAVI"
+  },
+  "0x1402abf80": {
+    "name": "CAvi::AppendMovieSound"
+  },
+  "0x1402ac210": {
+    "name": "CAvi::AppendMovieFrame"
+  },
+  "0x1402ac240": {
+    "name": "CAvi::CreateAVIMaterial"
+  },
+  "0x1402ac380": {
+    "name": "CAvi::DestroyAVIMaterial"
+  },
+  "0x1402ac4e0": {
+    "name": "CAvi::SetTime"
+  },
+  "0x1402ac540": {
+    "name": "CAvi::GetMaterial"
+  },
+  "0x1402ac560": {
+    "name": "CAvi::GetTexCoordRange"
+  },
+  "0x1402ac650": {
+    "name": "CAvi::GetFrameSize"
+  },
+  "0x1402ac690": {
+    "name": "CAvi::GetFrameRate"
+  },
+  "0x1402ac6c0": {
+    "name": "CAvi::GetFrameCount"
+  },
+  "0x1402ac6f0": {
+    "name": "CAvi::SetFrame"
+  },
+  "0x1402ad3f0": {
+    "name": "CCheckerboardTexture::`vector deleting destructor'"
+  },
+  "0x1402ad7a0": {
+    "name": "CBIKMaterial::SetTracks"
+  },
+  "0x1402b75d0": {
+    "name": "RegisterChromaScriptFunctions"
+  },
+  "0x1402b8b30": {
+    "name": "Chroma_Init"
+  },
+  "0x1402bcff0": {
+    "name": "CL_TransitionEntityToSnapshot"
+  },
+  "0x1402c2ca0": {
+    "name": "CL_ParseEventDelta"
+  },
+  "0x1402c3290": {
+    "name": "CSplitScreen::Init"
+  },
+  "0x1402c32d0": {
+    "name": "CSplitScreen::AddBaseUser"
+  },
+  "0x1402c32f0": {
+    "name": "CSplitScreen::GetNumSplitScreenPlayers"
+  },
+  "0x1402c3300": {
+    "name": "CSplitScreen::GetSplitScreenPlayerEntity"
+  },
+  "0x1402c3330": {
+    "name": "CSplitScreen::GetSplitScreenPlayerNetChan"
+  },
+  "0x1402c3360": {
+    "name": "CSplitScreen::IsValidSplitScreenSlot"
+  },
+  "0x1402c3380": {
+    "name": "CSplitScreen::NextValidSplitScreenSlot"
+  },
+  "0x1402c33c0": {
+    "name": "CSplitScreen::IsDisconnecting"
+  },
+  "0x1402c33f0": {
+    "name": "CSplitScreen::SetDisconnecting"
+  },
+  "0x1402c3420": {
+    "name": "CSplitScreen::SetLocalPlayerIsResolvable"
+  },
+  "0x1402d05e0": {
+    "name": "IConnectionlessPacketHandler::`scalar deleting destructor'"
+  },
+  "0x1402d0880": {
+    "name": "CInput::ExecuteAbilityBinding"
+  },
+  "0x1402d0bc0": {
+    "name": "CInput::GetAbilityBindingMaxLen"
+  },
+  "0x1402d14e0": {
+    "name": "CClientSnapshotManager::`vector deleting destructor'"
+  },
+  "0x1402d68c0": {
+    "name": "Plat_GetPagedPoolInfo"
+  },
+  "0x1402f3430": {
+    "name": "UiFontNameHash"
+  },
+  "0x1402fb900": {
+    "name": "CLocalize::LocalizeNumber"
+  },
+  "0x1402fc000": {
+    "name": "UI_ImageToIconString"
+  },
+  "0x140302870": {
+    "name": "CEngineSingleUserFilter::MakeReliable"
+  },
+  "0x140302880": {
+    "name": "CEngineSingleUserFilter::`vector deleting destructor'"
+  },
+  "0x140307ad0": {
+    "name": "CClient::UpdateUserSettings"
+  },
+  "0x14030c620": {
+    "name": "CServer::`scalar deleting destructor'"
+  },
+  "0x140313dd0": {
+    "name": "CVEngineServer::PrecacheModel"
+  },
+  "0x140315020": {
+    "name": "CSystem::GetCurrentTime"
+  },
+  "0x1403166c0": {
+    "name": "CVEngineServer::OnScriptError"
+  },
+  "0x140323730": {
+    "name": "Community_ParsePartyData"
+  },
+  "0x140327dc0": {
+    "name": "RSON_TxtNextValue"
+  },
+  "0x14032a310": {
+    "name": "CMetricManagerNet::ClassifyUrl"
+  },
+  "0x14032ad10": {
+    "name": "HTTPThread_StartRequest"
+  },
+  "0x14032f4f0": {
+    "name": "RefreshServerTokenComplete"
+  },
+  "0x14032f5a0": {
+    "name": "Origin_RefreshServerToken"
+  },
+  "0x140330e60": {
+    "name": "CL_PrivacyCvarChanged"
+  },
+  "0x140332070": {
+    "name": "Party_UpdatePartyPlaylist"
+  },
+  "0x140333e20": {
+    "name": "Party_LeaveParty"
+  },
+  "0x1403347e0": {
+    "name": "Community_PartyCreated"
+  },
+  "0x140336200": {
+    "name": "IRegistry::`vector deleting destructor'"
+  },
+  "0x140336230": {
+    "name": "CRegistry::ReadInt"
+  },
+  "0x1403362f0": {
+    "name": "CRegistry::WriteInt"
+  },
+  "0x1403363b0": {
+    "name": "CRegistry::ReadString"
+  },
+  "0x140336470": {
+    "name": "CRegistry::WriteString"
+  },
+  "0x140336530": {
+    "name": "CRegistry::`scalar deleting destructor'"
+  },
+  "0x140336560": {
+    "name": "CRegistry::ReadInt"
+  },
+  "0x1403365c0": {
+    "name": "CRegistry::WriteInt"
+  },
+  "0x140336600": {
+    "name": "CRegistry::ReadString"
+  },
+  "0x140336670": {
+    "name": "CRegistry::WriteString"
+  },
+  "0x1403366b0": {
+    "name": "CRegistry::DirectInit"
+  },
+  "0x140336740": {
+    "name": "CRegistry::Init"
+  },
+  "0x140336780": {
+    "name": "CRegistry::Shutdown"
+  },
+  "0x14033bfb0": {
+    "name": "SpeechToText_ResponseParser"
+  },
+  "0x140342330": {
+    "name": "CModAppSystemGroup::`scalar deleting destructor'"
+  },
+  "0x140342380": {
+    "name": "CEngineConsoleLoggingListener::Log"
+  },
+  "0x140342500": {
+    "name": "CEngineConsoleLoggingListener::`scalar deleting destructor'"
+  },
+  "0x1403429d0": {
+    "name": "CEngineAPI::`vector deleting destructor'"
+  },
+  "0x140342b50": {
+    "name": "IEngineAPI::`vector deleting destructor'"
+  },
+  "0x140342d80": {
+    "name": "CEngineAPI::Disconnect"
+  },
+  "0x1403431d0": {
+    "name": "CEngineAPI::PostConsoleCommand"
+  },
+  "0x140343220": {
+    "name": "CEngineAPI::IsRunningSimulation"
+  },
+  "0x140343240": {
+    "name": "CEngineAPI::SetMap"
+  },
+  "0x1403432a0": {
+    "name": "CEngineAPI::ActivateSimulation"
+  },
+  "0x1403447c0": {
+    "name": "CEngineAPI::Run"
+  },
+  "0x1403453c0": {
+    "name": "CGameUIFuncs::IsKeyDown"
+  },
+  "0x1403453e0": {
+    "name": "CGameUIFuncs::GetButtonCodeForBind"
+  },
+  "0x140345450": {
+    "name": "CGameUIFuncs::GetDesktopResolution"
+  },
+  "0x1403456e0": {
+    "name": "sprintf_s<256>"
+  },
+  "0x14034f550": {
+    "name": "vsprintf"
+  },
+  "0x14034f6e0": {
+    "name": "SendProxy_QAngles"
+  },
+  "0x14034f860": {
+    "name": "SendPropFloat"
+  },
+  "0x140351970": {
+    "name": "CLC_Move::ToString"
+  },
+  "0x1403522b0": {
+    "name": "CLC_LoadingProgress::ToString"
+  },
+  "0x1403539c0": {
+    "name": "SVC_DatatableChecksum::ToString"
+  },
+  "0x140354e80": {
+    "name": "SVC_ServerInfo::ToString"
+  },
+  "0x140355200": {
+    "name": "SVC_UseCachedPersistenceDefFile::ReadFromBuffer"
+  },
+  "0x140355220": {
+    "name": "SVC_UseCachedPersistenceDefFile::ToString"
+  },
+  "0x140355310": {
+    "name": "SVC_PlaylistChange::WriteToBuffer"
+  },
+  "0x140356a90": {
+    "name": "NET_SignonState::ToString"
+  },
+  "0x140356e90": {
+    "name": "SVC_FixAngle::ToString"
+  },
+  "0x140357050": {
+    "name": "SVC_CrosshairAngle::ToString"
+  },
+  "0x140357f50": {
+    "name": "CLC_ClientTick::ToString"
+  },
+  "0x140358120": {
+    "name": "CLC_PlayerTAG::WriteToBuffer"
+  },
+  "0x140359380": {
+    "name": "NET_SetConVar::ToString"
+  },
+  "0x1403598e0": {
+    "name": "SVC_UpdateStringTable::ToString"
+  },
+  "0x14035a210": {
+    "name": "SVC_CreateStringTable::ToString"
+  },
+  "0x14035a590": {
+    "name": "SVC_Sounds::ToString"
+  },
+  "0x14035a9e0": {
+    "name": "SVC_TempEntities::ToString"
+  },
+  "0x14035b0d0": {
+    "name": "SVC_ClassInfo::ToString"
+  },
+  "0x14035c1f0": {
+    "name": "SVC_Snapshot::ToString"
+  },
+  "0x14035c770": {
+    "name": "SVC_Menu::ToString"
+  },
+  "0x140360420": {
+    "name": "PDefBlob_Get"
+  },
+  "0x140360c90": {
+    "name": "PersistenceProcessDefSourceMsg"
+  },
+  "0x140361300": {
+    "name": "PersistenceRecieveBaseline"
+  },
+  "0x140364150": {
+    "name": "IVoiceCodec::`scalar deleting destructor'"
+  },
+  "0x140364180": {
+    "name": "VoiceCodec_Frame::Init"
+  },
+  "0x140364200": {
+    "name": "VoiceCodec_Frame::Compress"
+  },
+  "0x1403643a0": {
+    "name": "VoiceCodec_Frame::Decompress"
+  },
+  "0x140364450": {
+    "name": "VoiceCodec_Frame::FlushCompressionBuffer"
+  },
+  "0x140364460": {
+    "name": "VoiceCodec_Frame::ResetState"
+  },
+  "0x140364480": {
+    "name": "VoiceCodec_Frame::`scalar deleting destructor'"
+  },
+  "0x1403644e0": {
+    "name": "IFrameEncoder::`vector deleting destructor'"
+  },
+  "0x140367a70": {
+    "name": "PerformSystemConfiguration"
+  },
+  "0x140367d00": {
+    "name": "SetConvarsAndRendererConfigFromLevels"
+  },
+  "0x140387a70": {
+    "name": "CBaseFileSystem::Read"
+  },
+  "0x14038cd60": {
+    "name": "CFileHandle::`scalar deleting destructor'"
+  },
+  "0x14038db80": {
+    "name": "CStdFilesystemFile::`scalar deleting destructor'"
+  },
+  "0x14038dbb0": {
+    "name": "CStdioFile::`vector deleting destructor'"
+  },
+  "0x14038dbe0": {
+    "name": "CWin32ReadOnlyFile::FS_setmode"
+  },
+  "0x14038dc00": {
+    "name": "CWin32ReadOnlyFile::FS_GetSectorSize"
+  },
+  "0x14038dc10": {
+    "name": "CWin32ReadOnlyFile::`scalar deleting destructor'"
+  },
+  "0x14038e0f0": {
+    "name": "CFileSystem_Stdio::FS_fclose"
+  },
+  "0x14038e380": {
+    "name": "CFileSystem_Stdio::FS_stat"
+  },
+  "0x14038e3b0": {
+    "name": "CFileSystem_Stdio::FS_FindFirstFile"
+  },
+  "0x14038e3e0": {
+    "name": "CFileSystem_Stdio::FS_FindNextFile"
+  },
+  "0x14038e440": {
+    "name": "CStdioFile::FS_setbufsize"
+  },
+  "0x14038e470": {
+    "name": "CStdioFile::FS_fclose"
+  },
+  "0x14038e480": {
+    "name": "CStdioFile::FS_fseek"
+  },
+  "0x14038e490": {
+    "name": "CStdioFile::FS_ftell"
+  },
+  "0x14038e4a0": {
+    "name": "CStdioFile::FS_feof"
+  },
+  "0x14038e4b0": {
+    "name": "CStdioFile::FS_fread"
+  },
+  "0x14038e4d0": {
+    "name": "CStdioFile::FS_fwrite"
+  },
+  "0x14038e570": {
+    "name": "CStdioFile::FS_setmode"
+  },
+  "0x14038e5b0": {
+    "name": "CStdioFile::FS_vfprintf"
+  },
+  "0x14038e600": {
+    "name": "CStdioFile::FS_ferror"
+  },
+  "0x14038e610": {
+    "name": "CStdioFile::FS_fflush"
+  },
+  "0x14038e620": {
+    "name": "CStdioFile::FS_fgets"
+  },
+  "0x14038eb20": {
+    "name": "CWin32ReadOnlyFile::FS_fclose"
+  },
+  "0x14038eb60": {
+    "name": "CWin32ReadOnlyFile::FS_fseek"
+  },
+  "0x14038eb90": {
+    "name": "CWin32ReadOnlyFile::FS_ftell"
+  },
+  "0x14038eba0": {
+    "name": "CWin32ReadOnlyFile::FS_feof"
+  },
+  "0x14038ebb0": {
+    "name": "CWin32ReadOnlyFile::FS_fread"
+  },
+  "0x14038efc0": {
+    "name": "CWin32ReadOnlyFile::FS_fgets"
+  },
+  "0x14038f3a0": {
+    "name": "CBufferStream::Put"
+  },
+  "0x14038f3b0": {
+    "name": "CBufferStream::Tell"
+  },
+  "0x14038f3c0": {
+    "name": "CFileStream::Put"
+  },
+  "0x14038f410": {
+    "name": "CFileStream::Tell"
+  },
+  "0x1403925d0": {
+    "name": "CZip::SaveToBuffer"
+  },
+  "0x140392600": {
+    "name": "CZip::SaveToDisk"
+  },
+  "0x140392640": {
+    "name": "CZip::SaveToDisk"
+  },
+  "0x140392680": {
+    "name": "CZip::ParseFromBuffer"
+  },
+  "0x1403926c0": {
+    "name": "CZip::ParseFromDisk"
+  },
+  "0x14039bd10": {
+    "name": "ImeEditSession::AddRef"
+  },
+  "0x14039bd20": {
+    "name": "ImeEditSession::Release"
+  },
+  "0x14039bd50": {
+    "name": "ImeEditSession::QueryInterface"
+  },
+  "0x14039c530": {
+    "name": "Ime_EditCmd_ClearAll"
+  },
+  "0x14039c610": {
+    "name": "ImeEditSession::DoEditSession"
+  },
+  "0x14039d2e0": {
+    "name": "ImeTextStore::OnChange"
+  },
+  "0x14039d440": {
+    "name": "ImeTextStore::OnCleanupContext"
+  },
+  "0x14039d8a0": {
+    "name": "ImeTextStore::Deinit"
+  },
+  "0x14039daf0": {
+    "name": "ImeTextStore::EnableIme"
+  },
+  "0x14039db50": {
+    "name": "ImeTextStore::DisableIme"
+  },
+  "0x14039e9b0": {
+    "name": "CInputSystem::Init"
+  },
+  "0x1403a01a0": {
+    "name": "CInputSystem::PostUserEvent"
+  },
+  "0x1403a6230": {
+    "name": "CLocalize::ConvertANSIToUCS2"
+  },
+  "0x1403a6280": {
+    "name": "CLocalize::ConvertUCS2ToANSI"
+  },
+  "0x1403a78a0": {
+    "name": "CColorCorrectionRegen::RegenerateTextureBits"
+  },
+  "0x1403a7f00": {
+    "name": "CColorCorrectionRegen::`vector deleting destructor'"
+  },
+  "0x1403a8110": {
+    "name": "CColorCorrectionSystem::Init"
+  },
+  "0x1403a8150": {
+    "name": "CColorCorrectionSystem::Shutdown"
+  },
+  "0x1403a8410": {
+    "name": "CColorCorrectionSystem::EnableColorCorrection"
+  },
+  "0x1403a8420": {
+    "name": "CColorCorrectionSystem::LockLookup"
+  },
+  "0x1403a84e0": {
+    "name": "CColorCorrectionSystem::SetLookup"
+  },
+  "0x1403a85e0": {
+    "name": "CColorCorrectionSystem::UnlockLookup"
+  },
+  "0x1403a86a0": {
+    "name": "CColorCorrectionSystem::GetLookup"
+  },
+  "0x1403a87c0": {
+    "name": "CColorCorrectionSystem::LoadLookup"
+  },
+  "0x1403a8830": {
+    "name": "CColorCorrectionSystem::CopyLookup"
+  },
+  "0x1403a88f0": {
+    "name": "CColorCorrectionSystem::ResetLookup"
+  },
+  "0x1403a8ac0": {
+    "name": "CColorCorrectionSystem::CreateHandleAndAddLookup"
+  },
+  "0x1403a8dc0": {
+    "name": "CColorCorrectionSystem::RemoveLookup"
+  },
+  "0x1403a8e50": {
+    "name": "CColorCorrectionSystem::SetLookupWeight"
+  },
+  "0x1403a8eb0": {
+    "name": "CColorCorrectionSystem::GetLookupWeight"
+  },
+  "0x1403a8f00": {
+    "name": "CColorCorrectionSystem::GetLookupWeightByOrderedIndex"
+  },
+  "0x1403a8f20": {
+    "name": "CColorCorrectionSystem::SetColorCorrectionDesaturation"
+  },
+  "0x1403a8f30": {
+    "name": "CColorCorrectionSystem::SetColorCorrectionDesaturationExclusionEnabled"
+  },
+  "0x1403a8f60": {
+    "name": "CColorCorrectionSystem::SetColorCorrectionDesaturationExclusionDisabled"
+  },
+  "0x1403a8f70": {
+    "name": "CColorCorrectionSystem::LockLookup"
+  },
+  "0x1403a8fb0": {
+    "name": "CColorCorrectionSystem::SetLookup"
+  },
+  "0x1403a9060": {
+    "name": "CColorCorrectionSystem::GetLookup"
+  },
+  "0x1403a9120": {
+    "name": "CColorCorrectionSystem::UnlockLookup"
+  },
+  "0x1403a91a0": {
+    "name": "CColorCorrectionSystem::LoadLookup"
+  },
+  "0x1403a9990": {
+    "name": "CColorCorrectionSystem::CopyLookup"
+  },
+  "0x1403a9a10": {
+    "name": "CColorCorrectionSystem::ResetLookup"
+  },
+  "0x1403aa000": {
+    "name": "CColorCorrectionSystem::ResetLookupWeights"
+  },
+  "0x1403aa050": {
+    "name": "CColorCorrectionSystem::ConvertToColor24"
+  },
+  "0x1403aa0a0": {
+    "name": "CColorCorrectionSystem::ReleaseTextures"
+  },
+  "0x1403aa160": {
+    "name": "CColorCorrectionSystem::RestoreTextures"
+  },
+  "0x1403aa3e0": {
+    "name": "CColorCorrectionSystem::GetNumLookups"
+  },
+  "0x1403aa420": {
+    "name": "CColorCorrectionSystem::SetResetable"
+  },
+  "0x1403aa480": {
+    "name": "CColorCorrectionSystem::GetCurrentColorCorrection"
+  },
+  "0x1403ab1e0": {
+    "name": "__RT_MT_IssueQueuedCall_Global<void,void (__cdecl*)(float),float>"
+  },
+  "0x1403b1de0": {
+    "name": "__RT_MT_IssueQueuedCall_Global<void,void (__cdecl*)(TextureAsset * __ptr64,float),TextureAsset * __ptr64,float>"
+  },
+  "0x1403b4180": {
+    "name": "CHudElement::GetName"
+  },
+  "0x1403b4630": {
+    "name": "ClientModeShared::GetColorCorrectionScale"
+  },
+  "0x1403b4850": {
+    "name": "CThread::Run"
+  },
+  "0x1403b9d20": {
+    "name": "C_GameMovement::GameMovement_DiffPrint"
+  },
+  "0x1403baa20": {
+    "name": "CMaterialSystem::CMaterialSystem"
+  },
+  "0x1403bca30": {
+    "name": "TempCreateInterface"
+  },
+  "0x1403bcec0": {
+    "name": "SQTable::Finalize"
+  },
+  "0x1403c60b0": {
+    "name": "BlankImage::GetContentSize"
+  },
+  "0x1403cb950": {
+    "name": "__RT_MT_IssueQueuedCall_Member<CStudioRender * __ptr64,void,void (__cdecl CStudioRender::*)(int,bool) __ptr64,int,bool>"
+  },
+  "0x1403cba80": {
+    "name": "__RT_MT_IssueQueuedCall_Global<void,void (__cdecl*)(bool,float,float),bool,float,float>"
+  },
+  "0x1403cbaf0": {
+    "name": "__RT_MT_IssueQueuedCall_Global<void,void (__cdecl*)(float,float,float),float,float,float>"
+  },
+  "0x1403d2060": {
+    "name": "CMatRenderContext::DrawInstancesUsingMeshes"
+  },
+  "0x1403d2220": {
+    "name": "ImageBorder::GetBackgroundType"
+  },
+  "0x1403d3770": {
+    "name": "CMatRenderContext::SetRenderTargetAndViewport"
+  },
+  "0x1403d37a0": {
+    "name": "CMatRenderContext::SetRenderTargetAndViewport"
+  },
+  "0x1403d5290": {
+    "name": "sscanf_s"
+  },
+  "0x1403d5590": {
+    "name": "vgui::Image::GetTall"
+  },
+  "0x1403dad20": {
+    "name": "__RT_MT_IssueQueuedCall_Global<void,void (__cdecl*)(float,float,float,float),float,float,float,float>"
+  },
+  "0x1403e1710": {
+    "name": "CNumberTexture::RegenerateTextureBits"
+  },
+  "0x1403e1ea0": {
+    "name": "CCheckerboardTexture::RegenerateTextureBits"
+  },
+  "0x1403e2710": {
+    "name": "CSolidTexture::RegenerateTextureBits"
+  },
+  "0x1403e37f0": {
+    "name": "TexMgr_AllocateStandardRenderTargets"
+  },
+  "0x1403e4b80": {
+    "name": "TexMgr_AllocateFrameBufferMRTs"
+  },
+  "0x1403ee5c0": {
+    "name": "Gfx_InitAssets"
+  },
+  "0x1403f0b90": {
+    "name": "ExposureAdaptation_LoadAssets"
+  },
+  "0x1403f58f0": {
+    "name": "__RT_MT_IssueQueuedCall_Global<void,void (__cdecl*)(unsigned int,unsigned int),unsigned int,unsigned int>"
+  },
+  "0x1403ffaf0": {
+    "name": "__RT_MT_IssueQueuedCall_Global<void,void (__cdecl*)(int,int,float,float),int,int,float,float>"
+  },
+  "0x1403ffb20": {
+    "name": "__RT_MT_IssueQueuedCall_Global<void,void (__cdecl*)(int,int,int,int),int,int,int,int>"
+  },
+  "0x140406fa0": {
+    "name": "Gfx_InitDevice"
+  },
+  "0x140407db0": {
+    "name": "CQ_Exec<void (__cdecl*)(unsigned int,unsigned int),unsigned int,unsigned int,CqVoid,CqVoid,CqVoid,CqVoid,CqVoid,CqVoid>"
+  },
+  "0x140420c90": {
+    "name": "CQ_Exec<void (__cdecl*)(void),CqVoid,CqVoid,CqVoid,CqVoid,CqVoid,CqVoid,CqVoid,CqVoid>"
+  },
+  "0x14042a280": {
+    "name": "IceKey::scheduleBuild"
+  },
+  "0x14042f3d0": {
+    "name": "Hermite_Spline"
+  },
+  "0x140431ec0": {
+    "name": "MatrixInverseTR"
+  },
+  "0x1404329b0": {
+    "name": "MatrixMultiply"
+  },
+  "0x140432e10": {
+    "name": "Vector3DMultiplyPositionProjective"
+  },
+  "0x1404330c0": {
+    "name": "MatrixBuildOrthoForwardZ"
+  },
+  "0x14043c860": {
+    "name": "Sys_VirtualSimple_Alloc"
+  },
+  "0x1404449e0": {
+    "name": "RSON_DescribeType"
+  },
+  "0x140444af0": {
+    "name": "RSON_ReportErrorLocation"
+  },
+  "0x140444df0": {
+    "name": "RSON_ReportErrorLocationFromPointer"
+  },
+  "0x140448fe0": {
+    "name": "LoadGameInfoFile"
+  },
+  "0x14044b6d0": {
+    "name": "CSourceAppSystemGroup::Main"
+  },
+  "0x14044b6e0": {
+    "name": "CSourceAppSystemGroup::PostShutdown"
+  },
+  "0x14044b850": {
+    "name": "CSourceAppSystemGroup::Destroy"
+  },
+  "0x14044d270": {
+    "name": "CSourceAppSystemGroup::`scalar deleting destructor'"
+  },
+  "0x14044e090": {
+    "name": "CResListGenerator::Init"
+  },
+  "0x14044e220": {
+    "name": "CResListGenerator::IsActive"
+  },
+  "0x14044e350": {
+    "name": "CResListGenerator::TickAndFixupCommandLine"
+  },
+  "0x14044e730": {
+    "name": "CResListGenerator::ShouldContinue"
+  },
+  "0x14045c3b0": {
+    "name": "JT_Init"
+  },
+  "0x14045de70": {
+    "name": "CCommandLine::AddArgument"
+  },
+  "0x140461690": {
+    "name": "CStdMemAlloc::ReportPrivateMemoryInfo"
+  },
+  "0x140462ca0": {
+    "name": "CThread::`scalar deleting destructor'"
+  },
+  "0x140463310": {
+    "name": "CThread::Start"
+  },
+  "0x140463cb0": {
+    "name": "ICpuTopology::`vector deleting destructor'"
+  },
+  "0x140466450": {
+    "name": "Sys_VirtualSpan_Commit"
+  },
+  "0x1404669c0": {
+    "name": "PME::Init"
+  },
+  "0x14046f280": {
+    "name": "CDefaultAccessor::RegisterConCommandBase"
+  },
+  "0x14046f360": {
+    "name": "ConCommandBase::`scalar deleting destructor'"
+  },
+  "0x14046f3e0": {
+    "name": "ConCommandBase::GetDLLIdentifier"
+  },
+  "0x14046f3f0": {
+    "name": "ConCommandBase::CreateSimple"
+  },
+  "0x14046f470": {
+    "name": "ConCommandBase::Init"
+  },
+  "0x14046f490": {
+    "name": "ConCommandBase::IsFlagSet"
+  },
+  "0x14046f4a0": {
+    "name": "ConCommandBase::AddFlags"
+  },
+  "0x14046f4b0": {
+    "name": "ConCommandBase::RemoveFlags"
+  },
+  "0x14046f4c0": {
+    "name": "vgui::TextImage::GetUnlocalizedTextSymbol"
+  },
+  "0x14046f4d0": {
+    "name": "ConCommandBase::GetHelpText"
+  },
+  "0x14046f4e0": {
+    "name": "CMoveHelperClient::GetHost"
+  },
+  "0x14046f4f0": {
+    "name": "ConCommandBase::SetOverrideSchema"
+  },
+  "0x14046f560": {
+    "name": "ConCommandBase::IsRegistered"
+  },
+  "0x14046f7d0": {
+    "name": "ConCommand::`vector deleting destructor'"
+  },
+  "0x14046f850": {
+    "name": "ConCommand::Dispatch"
+  },
+  "0x14046f8c0": {
+    "name": "ConCommand::AutoCompleteSuggest"
+  },
+  "0x14046fa70": {
+    "name": "ConCommand::CanAutoComplete"
+  },
+  "0x140470db0": {
+    "name": "CDataManagerBase::`vector deleting destructor'"
+  },
+  "0x140471e20": {
+    "name": "CExpressionEvaluator::FreeTree"
+  },
+  "0x140471e70": {
+    "name": "CExpressionEvaluator::MakeFactor"
+  },
+  "0x140473b50": {
+    "name": "KeyValues::InternalWrite"
+  },
+  "0x1404750c0": {
+    "name": "KeyValues::SetString"
+  },
+  "0x140475dc0": {
+    "name": "KeyValues::LoadFromBuffer"
+  },
+  "0x1404796e0": {
+    "name": "CMemoryStack::CMemoryStack"
+  },
+  "0x14047bfd0": {
+    "name": "CCountedStringPool::`vector deleting destructor'"
+  },
+  "0x14047d9d0": {
+    "name": "CUtlNoEscConversion::FindConversion"
+  },
+  "0x14047d9e0": {
+    "name": "CUtlCStringConversion::FindConversion"
+  },
+  "0x14047da00": {
+    "name": "CUtlCharConversion::FindConversion"
+  },
+  "0x14047f570": {
+    "name": "CSOAContainer::PurgeData"
+  },
+  "0x14047fac0": {
+    "name": "CUtlString::CUtlString"
+  },
+  "0x140483930": {
+    "name": "vgui::AnalogBar::GetDescription"
+  },
+  "0x140484e00": {
+    "name": "CBaseViewport::Start"
+  },
+  "0x140489af0": {
+    "name": "CHudNumericDisplay::CHudNumericDisplay"
+  },
+  "0x140489ec0": {
+    "name": "ImguiDevMenu_Rm"
+  },
+  "0x14048c110": {
+    "name": "vgui::Image::SetBkColor"
+  },
+  "0x1404902e0": {
+    "name": "vgui::BuildModeDialog::BuildModeDialog"
+  },
+  "0x140491960": {
+    "name": "vgui::BuildModeDialog::CreateControls"
+  },
+  "0x140497820": {
+    "name": "vgui::Button::Init"
+  },
+  "0x1404986d0": {
+    "name": "vgui::Button::ApplySchemeSettings"
+  },
+  "0x140499450": {
+    "name": "vgui::Button::ApplySettings"
+  },
+  "0x14049a340": {
+    "name": "CheckImage::Paint"
+  },
+  "0x14049a6b0": {
+    "name": "CheckImage::`scalar deleting destructor'"
+  },
+  "0x14049aac0": {
+    "name": "vgui::CheckButton::ApplySchemeSettings"
+  },
+  "0x14049b0f0": {
+    "name": "vgui::ComboBoxButton::ApplySchemeSettings"
+  },
+  "0x1404a3260": {
+    "name": "vgui::FrameButton::ApplySchemeSettings"
+  },
+  "0x1404a3650": {
+    "name": "vgui::FrameSystemButton::ApplySchemeSettings"
+  },
+  "0x1404a3b70": {
+    "name": "vgui::Frame::Frame"
+  },
+  "0x1404a6860": {
+    "name": "vgui::Frame::ApplySchemeSettings"
+  },
+  "0x1404a8a40": {
+    "name": "vgui::GraphPanel::ApplySchemeSettings"
+  },
+  "0x1404a8ae0": {
+    "name": "BlankImage::`scalar deleting destructor'"
+  },
+  "0x1404a8b40": {
+    "name": "vgui::Image::SetPos"
+  },
+  "0x1404a8b50": {
+    "name": "vgui::Image::GetPos"
+  },
+  "0x1404a8b60": {
+    "name": "vgui::Image::GetSize"
+  },
+  "0x1404a8b70": {
+    "name": "vgui::Image::GetContentSize"
+  },
+  "0x1404a8b80": {
+    "name": "vgui::Image::SetSize"
+  },
+  "0x1404a8b90": {
+    "name": "vgui::Image::DrawSetColor"
+  },
+  "0x1404a8bd0": {
+    "name": "vgui::Image::DrawSetColor"
+  },
+  "0x1404a8be0": {
+    "name": "vgui::Image::DrawFilledRect"
+  },
+  "0x1404a8c30": {
+    "name": "vgui::Image::DrawOutlinedRect"
+  },
+  "0x1404a8c80": {
+    "name": "vgui::Image::DrawLine"
+  },
+  "0x1404a8cd0": {
+    "name": "vgui::Image::DrawPolyLine"
+  },
+  "0x1404a8d30": {
+    "name": "vgui::Image::DrawSetTextFont"
+  },
+  "0x1404a8d50": {
+    "name": "vgui::Image::DrawGetTextFont"
+  },
+  "0x1404a8d70": {
+    "name": "vgui::Image::DrawSetTextColor"
+  },
+  "0x1404a8db0": {
+    "name": "vgui::Image::DrawSetTextColor"
+  },
+  "0x1404a8dd0": {
+    "name": "vgui::Image::DrawSetTextPos"
+  },
+  "0x1404a8df0": {
+    "name": "vgui::Image::DrawPrintText"
+  },
+  "0x1404a8e10": {
+    "name": "vgui::Image::DrawPrintText"
+  },
+  "0x1404a8e60": {
+    "name": "vgui::Image::DrawPrintChar"
+  },
+  "0x1404a8e80": {
+    "name": "vgui::Image::DrawPrintChar"
+  },
+  "0x1404a8ec0": {
+    "name": "vgui::Image::DrawSetTexture"
+  },
+  "0x1404a8ee0": {
+    "name": "vgui::Image::DrawTexturedRect"
+  },
+  "0x1404a8f00": {
+    "name": "vgui::Image::SetColor"
+  },
+  "0x1404a8f10": {
+    "name": "vgui::Image::GetColor"
+  },
+  "0x1404a8f20": {
+    "name": "vgui::Image::GetWide"
+  },
+  "0x1404a9110": {
+    "name": "vgui::ImagePanel::ImagePanel"
+  },
+  "0x1404aa3c0": {
+    "name": "vgui::ImagePanel::GetDescription"
+  },
+  "0x1404ab2c0": {
+    "name": "vgui::Label::Init"
+  },
+  "0x1404ab570": {
+    "name": "vgui::Label::CalculateHotkey"
+  },
+  "0x1404ac190": {
+    "name": "vgui::Label::DrawDashedLine"
+  },
+  "0x1404acc20": {
+    "name": "vgui::Label::ApplySchemeSettings"
+  },
+  "0x1404b40a0": {
+    "name": "vgui::ListPanel::OnKeyCodePressed"
+  },
+  "0x1404b47e0": {
+    "name": "vgui::ListPanel::ApplySchemeSettings"
+  },
+  "0x1404b7ab0": {
+    "name": "vgui::ListViewItem::ApplySchemeSettings"
+  },
+  "0x1404b9150": {
+    "name": "vgui::ListViewPanel::AddSelectedItem"
+  },
+  "0x1404bc410": {
+    "name": "MenuItemCheckImage::Paint"
+  },
+  "0x1404bc530": {
+    "name": "MenuItemCheckImage::`vector deleting destructor'"
+  },
+  "0x1404bd4f0": {
+    "name": "vgui::MenuItem::ApplySchemeSettings"
+  },
+  "0x1404bdfa0": {
+    "name": "vgui::GuiMessageBox::Init"
+  },
+  "0x1404c2d50": {
+    "name": "vgui::Panel::Init"
+  },
+  "0x1404ca510": {
+    "name": "vgui::Panel::ApplySettings_V2"
+  },
+  "0x1404cc530": {
+    "name": "vgui::Panel::GetSchemeColor"
+  },
+  "0x1404cc560": {
+    "name": "vgui::Panel::GetSchemeColor"
+  },
+  "0x1404ce2c0": {
+    "name": "CFloatProperty::GetData"
+  },
+  "0x1404ce310": {
+    "name": "CFloatProperty::SetData"
+  },
+  "0x1404ce360": {
+    "name": "CFloatProperty::InitFromDefault"
+  },
+  "0x1404ce3a0": {
+    "name": "CProportionalFloatProperty::GetData"
+  },
+  "0x1404ce440": {
+    "name": "CProportionalFloatProperty::SetData"
+  },
+  "0x1404ce4d0": {
+    "name": "CProportionalFloatProperty::InitFromDefault"
+  },
+  "0x1404ce560": {
+    "name": "CIntProperty::GetData"
+  },
+  "0x1404ce5b0": {
+    "name": "CIntProperty::SetData"
+  },
+  "0x1404ce5f0": {
+    "name": "CIntProperty::InitFromDefault"
+  },
+  "0x1404ce620": {
+    "name": "CProportionalIntProperty::GetData"
+  },
+  "0x1404ce6b0": {
+    "name": "CProportionalIntProperty::SetData"
+  },
+  "0x1404ce730": {
+    "name": "CProportionalIntProperty::InitFromDefault"
+  },
+  "0x1404ce860": {
+    "name": "CProportionalXPosProperty::SetData"
+  },
+  "0x1404ce910": {
+    "name": "CProportionalXPosProperty::InitFromDefault"
+  },
+  "0x1404ce9b0": {
+    "name": "CProportionalYPosProperty::SetData"
+  },
+  "0x1404cea60": {
+    "name": "CProportionalYPosProperty::InitFromDefault"
+  },
+  "0x1404ceb00": {
+    "name": "CColorProperty::GetData"
+  },
+  "0x1404ceb70": {
+    "name": "CColorProperty::SetData"
+  },
+  "0x1404cec30": {
+    "name": "CColorProperty::InitFromDefault"
+  },
+  "0x1404cecc0": {
+    "name": "CBoolProperty::GetData"
+  },
+  "0x1404ced10": {
+    "name": "CBoolProperty::SetData"
+  },
+  "0x1404ced60": {
+    "name": "CBoolProperty::InitFromDefault"
+  },
+  "0x1404cedc0": {
+    "name": "CStringProperty::GetData"
+  },
+  "0x1404cee10": {
+    "name": "CStringProperty::SetData"
+  },
+  "0x1404cee70": {
+    "name": "CStringProperty::InitFromDefault"
+  },
+  "0x1404ceeb0": {
+    "name": "CHFontProperty::GetData"
+  },
+  "0x1404cef50": {
+    "name": "CHFontProperty::SetData"
+  },
+  "0x1404cf000": {
+    "name": "CHFontProperty::InitFromDefault"
+  },
+  "0x1404cf090": {
+    "name": "CTextureIdProperty::GetData"
+  },
+  "0x1404cf120": {
+    "name": "CTextureIdProperty::SetData"
+  },
+  "0x1404cf1e0": {
+    "name": "CTextureIdProperty::InitFromDefault"
+  },
+  "0x1404d4350": {
+    "name": "CPanelKeyBindingMapDictionary::CPanelKeyBindingMapDictionary"
+  },
+  "0x1404d47e0": {
+    "name": "ImguiDevMenu_Rm"
+  },
+  "0x1404d4860": {
+    "name": "ImguiDevMenu_Rm"
+  },
+  "0x1404d6400": {
+    "name": "vgui::PanelListPanel::PanelListPanel"
+  },
+  "0x1404d7460": {
+    "name": "vgui::PanelListPanel::ApplySettings"
+  },
+  "0x1404d75c0": {
+    "name": "vgui::PanelListPanel::GetSettings"
+  },
+  "0x1404d7680": {
+    "name": "vgui::PanelListPanel::GetDescription"
+  },
+  "0x1404d8380": {
+    "name": "vgui::ProgressBar::GetDescription"
+  },
+  "0x1404d8bd0": {
+    "name": "RadioImage::ApplySchemeSettings"
+  },
+  "0x1404d8ce0": {
+    "name": "RadioImage::Paint"
+  },
+  "0x1404d8dd0": {
+    "name": "RadioImage::`scalar deleting destructor'"
+  },
+  "0x1404d91b0": {
+    "name": "vgui::RadioButton::ApplySchemeSettings"
+  },
+  "0x1404d9850": {
+    "name": "vgui::RadioButton::GetDescription"
+  },
+  "0x1404dac80": {
+    "name": "vgui::RichTextCommon::ApplySchemeSettings"
+  },
+  "0x1404e2070": {
+    "name": "vgui::RotatingProgressBar::ApplySettings"
+  },
+  "0x1404e3450": {
+    "name": "vgui::ScalableImagePanel::GetDescription"
+  },
+  "0x1404e39a0": {
+    "name": "vgui::ScrollBar::ScrollBar"
+  },
+  "0x1404e4860": {
+    "name": "vgui::ScrollBar::SetButton"
+  },
+  "0x1404e5890": {
+    "name": "vgui::ScrollBarSlider::ApplySchemeSettings"
+  },
+  "0x1404e62b0": {
+    "name": "vgui::CSectionHeader::ApplySchemeSettings"
+  },
+  "0x1404e7270": {
+    "name": "vgui::CItemButton::ApplySchemeSettings"
+  },
+  "0x1404ece20": {
+    "name": "vgui::Slider::ApplySchemeSettings"
+  },
+  "0x1404ed160": {
+    "name": "vgui::Slider::GetDescription"
+  },
+  "0x1404ef2c0": {
+    "name": "vgui::TextEntry::TextEntry"
+  },
+  "0x1404efaf0": {
+    "name": "vgui::TextEntry::ApplySchemeSettings"
+  },
+  "0x1404f5280": {
+    "name": "vgui::TextEntry::CreateEditMenu"
+  },
+  "0x1404fbca0": {
+    "name": "vgui::TextEntry::ApplySettings"
+  },
+  "0x1404fc560": {
+    "name": "vgui::TextEntry::GetDescription"
+  },
+  "0x1404fd7e0": {
+    "name": "vgui::TextEntry::GetDropContextMenu"
+  },
+  "0x1404ff150": {
+    "name": "vgui::TextImage::GetText"
+  },
+  "0x1404ff1c0": {
+    "name": "vgui::TextImage::GetText"
+  },
+  "0x1404ff220": {
+    "name": "vgui::TextImage::GetUnlocalizedText"
+  },
+  "0x1404ff2a0": {
+    "name": "vgui::TextImage::SetFont"
+  },
+  "0x1404ff2e0": {
+    "name": "vgui::TextImage::GetFont"
+  },
+  "0x1404ff360": {
+    "name": "vgui::TextImage::SetSize"
+  },
+  "0x140500540": {
+    "name": "vgui::TextImage::GetTextSize"
+  },
+  "0x1405009d0": {
+    "name": "vgui::TextImage::GetContentSize"
+  },
+  "0x140509680": {
+    "name": "vgui::TreeView::ClearSelection"
+  },
+  "0x140509c90": {
+    "name": "vgui::TreeView::RemoveSelectedItem"
+  },
+  "0x14050bc40": {
+    "name": "vgui::URLLabel::GetDescription"
+  },
+  "0x14050c0d0": {
+    "name": "vgui::MenuSeparator::ApplySchemeSettings"
+  },
+  "0x140511b20": {
+    "name": "CGameClientExports::`scalar deleting destructor'"
+  },
+  "0x140511b60": {
+    "name": "CSystem::`vector deleting destructor'"
+  },
+  "0x140511b90": {
+    "name": "CSystem::Shutdown"
+  },
+  "0x140511be0": {
+    "name": "CSystem::RunFrame"
+  },
+  "0x140511c60": {
+    "name": "CSystem::GetFrameTime"
+  },
+  "0x140511c70": {
+    "name": "CSystem::GetTimeMillis"
+  },
+  "0x140511c90": {
+    "name": "CSystem::ShellExecute"
+  },
+  "0x140511cc0": {
+    "name": "CSystem::ShellExecuteExA"
+  },
+  "0x140511cf0": {
+    "name": "CSystem::SetClipboardText"
+  },
+  "0x140511dc0": {
+    "name": "CSystem::SetClipboardText"
+  },
+  "0x140511e90": {
+    "name": "CSystem::GetClipboardTextCount"
+  },
+  "0x140511ee0": {
+    "name": "CSystem::GetClipboardText"
+  },
+  "0x140511fa0": {
+    "name": "CSystem::GetClipboardText"
+  },
+  "0x140512170": {
+    "name": "CSystem::SetRegistryString"
+  },
+  "0x1405122c0": {
+    "name": "CSystem::GetRegistryString"
+  },
+  "0x1405123f0": {
+    "name": "CSystem::SetRegistryInteger"
+  },
+  "0x140512530": {
+    "name": "CSystem::GetRegistryInteger"
+  },
+  "0x140512650": {
+    "name": "CSystem::SetWatchForComputerUse"
+  },
+  "0x140512660": {
+    "name": "CSystem::GetTimeSinceLastUse"
+  },
+  "0x1405126a0": {
+    "name": "CSystem::GetAvailableDrives"
+  },
+  "0x1405126b0": {
+    "name": "CSystem::GetFreeDiskSpace"
+  },
+  "0x140512740": {
+    "name": "CSystem::GetUserConfigFileData"
+  },
+  "0x1405127a0": {
+    "name": "CSystem::SetUserConfigFile"
+  },
+  "0x1405128d0": {
+    "name": "CSystem::SaveUserConfigFile"
+  },
+  "0x140512960": {
+    "name": "CSystem::CommandLineParamExists"
+  },
+  "0x140512990": {
+    "name": "CSystem::GetCommandLineParamValue"
+  },
+  "0x140512a20": {
+    "name": "CSystem::GetFullCommandLine"
+  },
+  "0x140512a30": {
+    "name": "CSystem::KeyCode_VirtualKeyToVGUI"
+  },
+  "0x140512a50": {
+    "name": "CSystem::GetCurrentTimeAndDate"
+  },
+  "0x140512af0": {
+    "name": "CSystem::CreateShortcut"
+  },
+  "0x140512c90": {
+    "name": "CSystem::GetShortcutTarget"
+  },
+  "0x140512de0": {
+    "name": "CSystem::ModifyShortcutTarget"
+  },
+  "0x140512f40": {
+    "name": "CSystem::GetDesktopFolderPath"
+  },
+  "0x1405130f0": {
+    "name": "CSurfaceDragDropTarget::QueryInterface"
+  },
+  "0x140513120": {
+    "name": "CSurfaceDragDropTarget::AddRef"
+  },
+  "0x140513130": {
+    "name": "CSurfaceDragDropTarget::Release"
+  },
+  "0x140513140": {
+    "name": "CSurfaceDragDropTarget::DragEnter"
+  },
+  "0x1405131d0": {
+    "name": "CSurfaceDragDropTarget::DragOver"
+  },
+  "0x140513240": {
+    "name": "CSurfaceDragDropTarget::Drop"
+  },
+  "0x140513310": {
+    "name": "CSurfaceDragDropTarget::calculateData"
+  },
+  "0x140515560": {
+    "name": "CWin32Surface::DrawSetColor"
+  },
+  "0x140515750": {
+    "name": "CWin32Surface::DrawOutlinedRect"
+  },
+  "0x140515990": {
+    "name": "CWin32Surface::DrawSetTextColor"
+  },
+  "0x140516350": {
+    "name": "CWin32Surface::DrawGetTextureSize"
+  },
+  "0x1405187b0": {
+    "name": "CWin32Surface::GetGlyphSpacingRui"
+  },
+  "0x140518a20": {
+    "name": "CWin32Surface::GetPrimaryMonitorBounds"
+  },
+  "0x140518d40": {
+    "name": "CIconImage::Paint"
+  },
+  "0x140518db0": {
+    "name": "CIconImage::GetContentSize"
+  },
+  "0x140518dc0": {
+    "name": "CIconImage::GetSize"
+  },
+  "0x140518dd0": {
+    "name": "CIconImage::`vector deleting destructor'"
+  },
+  "0x14051a360": {
+    "name": "ImageBorder::SetInset"
+  },
+  "0x14051a380": {
+    "name": "ImageBorder::GetInset"
+  },
+  "0x14051a3a0": {
+    "name": "ImageBorder::Paint"
+  },
+  "0x14051aac0": {
+    "name": "ImageBorder::GetName"
+  },
+  "0x14051aae0": {
+    "name": "ImageBorder::SetName"
+  },
+  "0x14051aba0": {
+    "name": "ImageBorder::PaintFirst"
+  },
+  "0x14051abb0": {
+    "name": "ImageBorder::`vector deleting destructor'"
+  },
+  "0x14051ac70": {
+    "name": "ImageBorder::Paint"
+  },
+  "0x14051aea0": {
+    "name": "ImageBorder::Paint"
+  },
+  "0x14051af00": {
+    "name": "ImageBorder::ApplySchemeSettings"
+  },
+  "0x14051b180": {
+    "name": "CInputWin32::CInputWin32"
+  },
+  "0x14051e940": {
+    "name": "CInputWin32::InternalMousePressed"
+  },
+  "0x140520170": {
+    "name": "CInputWin32::OnChangeIMEByHandle"
+  },
+  "0x1405201a0": {
+    "name": "CInputWin32::GetIMELanguageName"
+  },
+  "0x140521750": {
+    "name": "CInputWin32::GetShouldInvertCompositionString"
+  },
+  "0x140522400": {
+    "name": "ScalableImageBorder::PaintFirst"
+  },
+  "0x140522410": {
+    "name": "ScalableImageBorder::`vector deleting destructor'"
+  },
+  "0x1405224c0": {
+    "name": "ScalableImageBorder::Paint"
+  },
+  "0x140522750": {
+    "name": "ScalableImageBorder::ApplySchemeSettings"
+  },
+  "0x140522be0": {
+    "name": "CScheme::GetName"
+  },
+  "0x140522c00": {
+    "name": "CScheme::GetFileName"
+  },
+  "0x140522c70": {
+    "name": "CSchemeManager::`vector deleting destructor'"
+  },
+  "0x140522e00": {
+    "name": "CSchemeManager::ReloadSchemes"
+  },
+  "0x140522e90": {
+    "name": "CSchemeManager::ReloadFonts"
+  },
+  "0x140522ef0": {
+    "name": "CSchemeManager::GetIScheme"
+  },
+  "0x140522f10": {
+    "name": "CSchemeManager::Shutdown"
+  },
+  "0x140523250": {
+    "name": "CSchemeManager::LoadSchemeFromFileEx"
+  },
+  "0x1405234e0": {
+    "name": "CSchemeManager::LoadSchemeFromFile"
+  },
+  "0x1405234f0": {
+    "name": "CSchemeManager::IsDefaultSchemeLoaded"
+  },
+  "0x140523600": {
+    "name": "CSchemeManager::GetProportionalScaledValue"
+  },
+  "0x140523620": {
+    "name": "CSchemeManager::GetProportionalNormalizedValue"
+  },
+  "0x1405236d0": {
+    "name": "CSchemeManager::GetProportionalScaledValueFloat"
+  },
+  "0x140523830": {
+    "name": "CSchemeManager::GetProportionalScaledValueEx"
+  },
+  "0x140523880": {
+    "name": "CSchemeManager::GetProportionalNormalizedValueEx"
+  },
+  "0x140523940": {
+    "name": "CSchemeManager::GetScheme"
+  },
+  "0x140523a00": {
+    "name": "CSchemeManager::GetImage"
+  },
+  "0x140523dc0": {
+    "name": "CSchemeManager::GetImageID"
+  },
+  "0x140523de0": {
+    "name": "CSchemeManager::DeleteImage"
+  },
+  "0x140523f80": {
+    "name": "CSchemeManager::GetSurface"
+  },
+  "0x140523f90": {
+    "name": "CSchemeManager::SetLanguage"
+  },
+  "0x140523fc0": {
+    "name": "CSchemeManager::GetLanguage"
+  },
+  "0x1405240c0": {
+    "name": "CScheme::`vector deleting destructor'"
+  },
+  "0x140524500": {
+    "name": "CScheme::GetResourceString"
+  },
+  "0x140524510": {
+    "name": "CScheme::LoadFromFile"
+  },
+  "0x140525390": {
+    "name": "CScheme::ReloadFontGlyphs"
+  },
+  "0x140526cd0": {
+    "name": "CScheme::GetBorder"
+  },
+  "0x140526d40": {
+    "name": "CScheme::GetFontName"
+  },
+  "0x140526dd0": {
+    "name": "CScheme::GetFont"
+  },
+  "0x140526f20": {
+    "name": "CScheme::GetMungedFontName"
+  },
+  "0x140526fa0": {
+    "name": "CScheme::GetColor"
+  },
+  "0x140527310": {
+    "name": "CScheme::AddCriticalFont"
+  },
+  "0x1405277f0": {
+    "name": "CScheme::GetInheritableProperties"
+  },
+  "0x140527810": {
+    "name": "CScheme::GetButtonChildGroup"
+  },
+  "0x140527860": {
+    "name": "CVGui::Start"
+  },
+  "0x140527870": {
+    "name": "CVGui::Stop"
+  },
+  "0x140527880": {
+    "name": "CVGui::IsRunning"
+  },
+  "0x140527890": {
+    "name": "CVGui::SetSleep"
+  },
+  "0x1405278a0": {
+    "name": "CVGui::GetShouldVGuiControlSleep"
+  },
+  "0x1405278b0": {
+    "name": "CVGui::SetCurrentMenuPanel"
+  },
+  "0x1405278c0": {
+    "name": "CVGui::GetCurrentMenuPanel"
+  },
+  "0x140527aa0": {
+    "name": "CVGui::`scalar deleting destructor'"
+  },
+  "0x140527fc0": {
+    "name": "CVGui::CreateContext"
+  },
+  "0x140528060": {
+    "name": "CVGui::DestroyContext"
+  },
+  "0x140528100": {
+    "name": "CVGui::AssociatePanelWithContext"
+  },
+  "0x140528140": {
+    "name": "CVGui::ActivateContext"
+  },
+  "0x1405281d0": {
+    "name": "CVGui::ResetContext"
+  },
+  "0x140528210": {
+    "name": "CVGui::RunFrame"
+  },
+  "0x1405283b0": {
+    "name": "CVGui::AddPanelToPreThinkList"
+  },
+  "0x140528450": {
+    "name": "CVGui::RemovePanelFromPreThinkList"
+  },
+  "0x1405284f0": {
+    "name": "CVGui::SetFocusChangedCallback"
+  },
+  "0x140528500": {
+    "name": "CVGui::AllocPanel"
+  },
+  "0x140528690": {
+    "name": "CVGui::FreePanel"
+  },
+  "0x1405287e0": {
+    "name": "CVGui::PanelToHandle"
+  },
+  "0x140528800": {
+    "name": "CVGui::HandleToPanel"
+  },
+  "0x140528860": {
+    "name": "CVGui::AddTickSignal"
+  },
+  "0x140528a90": {
+    "name": "CVGui::RemoveTickSignal"
+  },
+  "0x140528b30": {
+    "name": "CVGui::ConsiderDispatchMessages"
+  },
+  "0x140528b40": {
+    "name": "CVGui::DispatchMessages"
+  },
+  "0x140529230": {
+    "name": "CVGui::MarkPanelForDeletion"
+  },
+  "0x140529310": {
+    "name": "CVGui::PostMessage"
+  },
+  "0x140529550": {
+    "name": "CVGui::ShutdownMessage"
+  },
+  "0x140529990": {
+    "name": "CVGui::DPrintf"
+  },
+  "0x1405299f0": {
+    "name": "CVGui::DPrintf2"
+  },
+  "0x140529a80": {
+    "name": "CVGui::GetDependencies"
+  },
+  "0x140529a90": {
+    "name": "CVGui::Connect"
+  },
+  "0x140529b00": {
+    "name": "CVGui::Init"
+  },
+  "0x140529bf0": {
+    "name": "CVGui::Shutdown"
+  },
+  "0x140529e00": {
+    "name": "BitmapImage::SetPos"
+  },
+  "0x14052af90": {
+    "name": "vgui::VPanel::SetPoly"
+  },
+  "0x14052c5a0": {
+    "name": "VPanelWrapper::GetClipRect"
+  },
+  "0x140531530": {
+    "name": "CFont::GetKernedCharWidth"
+  },
+  "0x1405317a0": {
+    "name": "ApplyDropShadowToTexture"
+  },
+  "0x140532610": {
+    "name": "ApplyOutlineToTexture"
+  },
+  "0x1405346f0": {
+    "name": "CFont::`scalar deleting destructor'"
+  },
+  "0x140534890": {
+    "name": "CFont::Create"
+  },
+  "0x140534d70": {
+    "name": "CFont::GetCharRGBA"
+  },
+  "0x1405351e0": {
+    "name": "CFont::IsEqualTo"
+  },
+  "0x140535340": {
+    "name": "CFont::IsValid"
+  },
+  "0x140535350": {
+    "name": "CFont::GetCharABCWidths"
+  },
+  "0x1405356f0": {
+    "name": "CFont::GetHeight"
+  },
+  "0x140535700": {
+    "name": "CFont::GetRequestedHeight"
+  },
+  "0x140535710": {
+    "name": "CFont::GetAscent"
+  },
+  "0x140535720": {
+    "name": "CFont::GetMaxCharWidth"
+  },
+  "0x140535730": {
+    "name": "CFont::GetFlags"
+  },
+  "0x140538ec0": {
+    "name": "CFontTextureRegen::RegenerateTextureBits"
+  },
+  "0x140539550": {
+    "name": "CFontTextureRegen::Release"
+  },
+  "0x1405395a0": {
+    "name": "CFontTextureRegen::`scalar deleting destructor'"
+  },
+  "0x140544580": {
+    "name": "CMatSystemSurface::SanitizeRuiStr"
+  },
+  "0x140544630": {
+    "name": "CMatSystemSurface::SanitizeRuiStr"
+  },
+  "0x140544b30": {
+    "name": "CMatSystemSurface::DrawSetTextColor"
+  },
+  "0x140545fb0": {
+    "name": "CMatSystemSurface::ShouldPaintChildPanel"
+  },
+  "0x140547540": {
+    "name": "CMatSystemSurface::DrawColoredText"
+  },
+  "0x140547890": {
+    "name": "CMatSystemSurface::DrawColoredTextRui"
+  },
+  "0x140588810": {
+    "name": "IVP_Collision_Filter::`scalar deleting destructor'"
+  },
+  "0x140588840": {
+    "name": "IVP_CFEP_Hash::compare"
+  },
+  "0x140588940": {
+    "name": "IVP_CFEP_Hash::`vector deleting destructor'"
+  },
+  "0x140588bb0": {
+    "name": "IVP_Collision_Filter_Exclusive_Pair::check_objects_for_collision_detection"
+  },
+  "0x140588bf0": {
+    "name": "CVoidPairHash::`vector deleting destructor'"
+  },
+  "0x14058a3c0": {
+    "name": "IVP_VHash::`scalar deleting destructor'"
+  },
+  "0x14058a570": {
+    "name": "IVP_VHash::add_elem"
+  },
+  "0x14058a7b0": {
+    "name": "IVP_VHash::find_elem"
+  },
+  "0x14058ab90": {
+    "name": "IVP_VHash_Store::remove_elem"
+  },
+  "0x14058d560": {
+    "name": "IPhysicsObjectPairHash::`scalar deleting destructor'"
+  },
+  "0x14058dcd0": {
+    "name": "CObjectPairHash::AddObjectPair"
+  },
+  "0x14058dd30": {
+    "name": "CObjectPairHash::RemoveObjectPair"
+  },
+  "0x14058dea0": {
+    "name": "CObjectPairHash::IsObjectPairInHash"
+  },
+  "0x14058dec0": {
+    "name": "CObjectPairHash::RemoveAllPairsForObject"
+  },
+  "0x14058e220": {
+    "name": "CObjectPairHash::GetPairCountForObject"
+  },
+  "0x14058e3f0": {
+    "name": "CObjectPairHash::GetPairListForObject"
+  },
+  "0x14058e5e0": {
+    "name": "CObjectPairHash::IsObjectInHash"
+  },
+  "0x14058e730": {
+    "name": "CObjectPairHash::`vector deleting destructor'"
+  },
+  "0x14058ef60": {
+    "name": "IPhysicsCollisionSet::`scalar deleting destructor'"
+  },
+  "0x14058ef90": {
+    "name": "CPhysicsCollisionSet::EnableCollisions"
+  },
+  "0x14058efc0": {
+    "name": "CPhysicsCollisionSet::DisableCollisions"
+  },
+  "0x14058eff0": {
+    "name": "CPhysicsCollisionSet::ShouldCollide"
+  },
+  "0x14058f000": {
+    "name": "CPhysicsCollisionSet::`scalar deleting destructor'"
+  },
+  "0x14058f030": {
+    "name": "CPhysicsInterface::`vector deleting destructor'"
+  },
+  "0x14058f160": {
+    "name": "CPhysicsInterface::CreateObjectPairHash"
+  },
+  "0x14058f2c0": {
+    "name": "CPhysicsInterface::FindOrCreateCollisionSet"
+  },
+  "0x14058f4b0": {
+    "name": "CPhysicsInterface::FindCollisionSet"
+  },
+  "0x14058f600": {
+    "name": "CPhysicsInterface::DestroyAllCollisionSets"
+  },
+  "0x14058ffb0": {
+    "name": "CPhysicsSurfaceProps::GetString"
+  },
+  "0x140595ad0": {
+    "name": "collision_rules_t::ParseKeyValue"
+  },
+  "0x140597c10": {
+    "name": "CCvar::FactoryInternalIterator"
+  },
+  "0x140597e80": {
+    "name": "CCvar::`scalar deleting destructor'"
+  },
+  "0x140597f10": {
+    "name": "CCvar::Disconnect"
+  },
+  "0x140597f60": {
+    "name": "CCvar::Init"
+  },
+  "0x140597f80": {
+    "name": "CCvar::QueryInterface"
+  },
+  "0x140597fb0": {
+    "name": "CCvar::InstallCVarQuery"
+  },
+  "0x140597fd0": {
+    "name": "CCvar::AllocateDLLIdentifier"
+  },
+  "0x140597fe0": {
+    "name": "CCvar::RegisterConCommand"
+  },
+  "0x1405981f0": {
+    "name": "CCvar::UnregisterConCommand"
+  },
+  "0x140598300": {
+    "name": "CCvar::UnregisterConCommands"
+  },
+  "0x1405983a0": {
+    "name": "CCvar::FindCommandBase"
+  },
+  "0x1405983b0": {
+    "name": "CCvar::FindVar"
+  },
+  "0x1405983f0": {
+    "name": "CCvar::FindCommand"
+  },
+  "0x140598430": {
+    "name": "CCvar::GetCommandLineValue"
+  },
+  "0x1405984c0": {
+    "name": "CCvar::InstallGlobalChangeCallback"
+  },
+  "0x140598600": {
+    "name": "CCvar::RemoveGlobalChangeCallback"
+  },
+  "0x140598680": {
+    "name": "CCvar::CallGlobalChangeCallbacks"
+  },
+  "0x140598730": {
+    "name": "CCvar::RevertFlaggedConVars"
+  },
+  "0x1405988b0": {
+    "name": "CCvar::IsMaterialThreadSetAllowed"
+  },
+  "0x1405988c0": {
+    "name": "CCvar::QueueMaterialThreadSetValue"
+  },
+  "0x140598940": {
+    "name": "CCvar::QueueMaterialThreadSetValue"
+  },
+  "0x1405989a0": {
+    "name": "CCvar::QueueMaterialThreadSetValue"
+  },
+  "0x140598a00": {
+    "name": "CCvar::HasQueuedMaterialThreadConVarSets"
+  },
+  "0x140598a10": {
+    "name": "CCvar::ProcessQueuedMaterialThreadConVarSets"
+  },
+  "0x140598e10": {
+    "name": "CCvar::InstallConsoleDisplayFunc"
+  },
+  "0x140598f50": {
+    "name": "CCvar::RemoveConsoleDisplayFunc"
+  },
+  "0x140598fd0": {
+    "name": "CCvar::GetConsoleDisplayFuncCount"
+  },
+  "0x140598fe0": {
+    "name": "CCvar::GetConsoleText"
+  },
+  "0x140599000": {
+    "name": "CCvar::ConsoleColorPrintf"
+  },
+  "0x1405992a0": {
+    "name": "CCvar::ConsolePrintf"
+  },
+  "0x140599470": {
+    "name": "CCvar::ConsoleDPrintf"
+  },
+  "0x140599640": {
+    "name": "CCvar::PrintMatching"
+  },
+  "0x140599ba0": {
+    "name": "CCvar::ResetMatching"
+  },
+  "0x14059a050": {
+    "name": "CCvar::SetMaxSplitScreenSlots"
+  },
+  "0x14059a060": {
+    "name": "CCvar::GetMaxSplitScreenSlots"
+  },
+  "0x14059d0e0": {
+    "name": "CKeyValuesSystem::RegisterSizeofKeyValues"
+  },
+  "0x14059d0f0": {
+    "name": "CKeyValuesSystem::AllocKeyValuesMemory"
+  },
+  "0x14059d160": {
+    "name": "CKeyValuesSystem::FreeKeyValuesMemory"
+  },
+  "0x14059d1d0": {
+    "name": "CKeyValuesSystem::GetSymbolForString"
+  },
+  "0x14059d3b0": {
+    "name": "CKeyValuesSystem::GetSymbolForStringCaseSensitive"
+  },
+  "0x14059d760": {
+    "name": "CKeyValuesSystem::GetStringForSymbol"
+  },
+  "0x14059d780": {
+    "name": "CKeyValuesSystem::GetMemoryUsed"
+  },
+  "0x14059d790": {
+    "name": "CKeyValuesSystem::SetKeyValuesExpressionSymbol"
+  },
+  "0x14059d920": {
+    "name": "CKeyValuesSystem::GetKeyValuesExpressionSymbol"
+  },
+  "0x14059e560": {
+    "name": "CProcessUtils::`scalar deleting destructor'"
+  },
+  "0x14059e780": {
+    "name": "CProcessPipeRead::GetNumBytesAvailable"
+  },
+  "0x14059e7e0": {
+    "name": "CProcessPipeRead::ReadAvailable"
+  },
+  "0x14059e880": {
+    "name": "CProcessPipeRead::ReadAvailable"
+  },
+  "0x14059e8e0": {
+    "name": "CProcessPipeRead::Read"
+  },
+  "0x14059ea00": {
+    "name": "CProcessPipeRead::ReadLine"
+  },
+  "0x14059ee70": {
+    "name": "CProcess::Release"
+  },
+  "0x14059eff0": {
+    "name": "CProcess::Abort"
+  },
+  "0x14059f020": {
+    "name": "CProcess::IsComplete"
+  },
+  "0x14059f040": {
+    "name": "CProcess::WaitUntilComplete"
+  },
+  "0x14059f1e0": {
+    "name": "CProcess::WriteStdin"
+  },
+  "0x14059f230": {
+    "name": "CProcess::GetStdout"
+  },
+  "0x14059f240": {
+    "name": "CProcess::GetStderr"
+  },
+  "0x14059f250": {
+    "name": "CProcess::GetExitCode"
+  },
+  "0x14059f280": {
+    "name": "CProcessUtils::Init"
+  },
+  "0x14059f2c0": {
+    "name": "CProcessUtils::Shutdown"
+  },
+  "0x14059f630": {
+    "name": "CProcessUtils::StartProcess"
+  },
+  "0x14059f870": {
+    "name": "CProcessUtils::StartProcess"
+  },
+  "0x14059faa0": {
+    "name": "CProcessUtils::SimpleRunProcess"
+  },
+  "0x14059ff40": {
+    "name": "CUniformRandomStream::`vector deleting destructor'"
+  },
+  "0x14059ff90": {
+    "name": "CUniformRandomStream::SetSeed"
+  },
+  "0x1405a0060": {
+    "name": "CUniformRandomStream::RandomFloat"
+  },
+  "0x1405a00c0": {
+    "name": "CUniformRandomStream::RandomFloatExp"
+  },
+  "0x1405a0140": {
+    "name": "CUniformRandomStream::RandomInt"
+  },
+  "0x1405a0230": {
+    "name": "CUniformRandomStream::RandomIntZeroMax"
+  },
+  "0x1405a0620": {
+    "name": "V_UTF8_strncpy"
+  },
+  "0x1405a3570": {
+    "name": "CVTFTexture::ComputeTotalSize"
+  },
+  "0x1405a3690": {
+    "name": "CTexture::ComputeMipLevelSubRect"
+  },
+  "0x1405a7290": {
+    "name": "CBeamSegDraw::NextSeg"
+  },
+  "0x1405a8020": {
+    "name": "IClassMap::`vector deleting destructor'"
+  },
+  "0x1405a82b0": {
+    "name": "IHandleEntity::SetRefEHandle"
+  },
+  "0x1405a82c0": {
+    "name": "IHandleEntity::`scalar deleting destructor'"
+  },
+  "0x1405a82f0": {
+    "name": "IClientRenderable::GetSortDistance"
+  },
+  "0x1405a83a0": {
+    "name": "IClientModelRenderable::`vector deleting destructor'"
+  },
+  "0x1405a8400": {
+    "name": "IClientThinkable::`vector deleting destructor'"
+  },
+  "0x1405a9a40": {
+    "name": "CColorCorrectionMgr::Name"
+  },
+  "0x1405a9a50": {
+    "name": "IClientMode::`vector deleting destructor'"
+  },
+  "0x1405a9c90": {
+    "name": "CLoadingDisc::Create"
+  },
+  "0x1405a9f30": {
+    "name": "C_PlayerState::`scalar deleting destructor'"
+  },
+  "0x1405aa300": {
+    "name": "C_Player::IsInAirSlowMo"
+  },
+  "0x1405aa3c0": {
+    "name": "C_Player::IsThirdPersonObserver"
+  },
+  "0x1405aa6a0": {
+    "name": "CColorCorrectionMgr::`scalar deleting destructor'"
+  },
+  "0x1405aa6e0": {
+    "name": "CViewportClientSystem::`vector deleting destructor'"
+  },
+  "0x1405aa720": {
+    "name": "CColorCorrectionMgr::LevelInitPreEntity"
+  },
+  "0x1405aa790": {
+    "name": "CColorCorrectionMgr::LevelShutdownPostEntity"
+  },
+  "0x1405ac130": {
+    "name": "RegisterColorCorrectFunctions"
+  },
+  "0x1405ad620": {
+    "name": "CPickupList::LevelShutdownPostEntity"
+  },
+  "0x1405ad740": {
+    "name": "CAimAssistTargets::OnEntityDeleted"
+  },
+  "0x1405b49d0": {
+    "name": "CCascadeLightManager::Name"
+  },
+  "0x1405b49e0": {
+    "name": "CBaseClientRenderTargets::InitClientRenderTargets"
+  },
+  "0x1405b4a30": {
+    "name": "CBaseClientRenderTargets::ShutdownClientRenderTargets"
+  },
+  "0x1405b8e20": {
+    "name": "CBaseResourcePrecacher::ResourcePrecacher_Cache"
+  },
+  "0x1405b91d0": {
+    "name": "ClientModeShared::GetMessageMap"
+  },
+  "0x1405b9240": {
+    "name": "ClientModeShared::GetAnimMap"
+  },
+  "0x1405b9260": {
+    "name": "ClientModeShared::GetKBMap"
+  },
+  "0x1405b92e0": {
+    "name": "ClientModeShared::GetBlurFade"
+  },
+  "0x1405b92f0": {
+    "name": "ClientModeShared::GetViewportAnimationController"
+  },
+  "0x1405b9330": {
+    "name": "C_BaseEntityClassList::`scalar deleting destructor'"
+  },
+  "0x1405b9360": {
+    "name": "CGameClientExports::IsPlayerGameVoiceMuted"
+  },
+  "0x1405b9380": {
+    "name": "CGameClientExports::MutePlayerGameVoice"
+  },
+  "0x1405b9390": {
+    "name": "CGameClientExports::ClientWantsBlurEffect"
+  },
+  "0x1405b9bb0": {
+    "name": "GetLCDScreenEffect"
+  },
+  "0x1405b9c50": {
+    "name": "GetRUIAsset"
+  },
+  "0x1405ba010": {
+    "name": "GameCursor_Init"
+  },
+  "0x1405bb280": {
+    "name": "CHLClient::GetPlayerView"
+  },
+  "0x1405bd2d0": {
+    "name": "CHLClient::GrantClientSidePickup"
+  },
+  "0x1405c0c60": {
+    "name": "CHLClient::HLClient_RenderView"
+  },
+  "0x1405c0ec0": {
+    "name": "VGui_OnScreenSizeChanged"
+  },
+  "0x1405c1070": {
+    "name": "CKeyBindingListenerMgr::AddListenerForCode"
+  },
+  "0x1405c10f0": {
+    "name": "CKeyBindingListenerMgr::AddListenerForBinding"
+  },
+  "0x1405c1350": {
+    "name": "CKeyBindingListenerMgr::RemoveListener"
+  },
+  "0x1405c1a10": {
+    "name": "CGameUI::IsPlayingFullScreenVideo"
+  },
+  "0x1405c2270": {
+    "name": "CHLClient::GetPlayerNetWorth"
+  },
+  "0x1405c2b20": {
+    "name": "EmitSoundForLocalPlayerWithoutFalloff"
+  },
+  "0x1405c37e0": {
+    "name": "C_WeaponX::SetWeaponName"
+  },
+  "0x1405c4ca0": {
+    "name": "ClipScreenPositionToBox"
+  },
+  "0x1405c4ed0": {
+    "name": "CClassMap::`vector deleting destructor'"
+  },
+  "0x1405c4f10": {
+    "name": "CClassMap::Add"
+  },
+  "0x1405c5200": {
+    "name": "CClassMap::Lookup"
+  },
+  "0x1405c5320": {
+    "name": "CClassMap::CreateEntity"
+  },
+  "0x1405c53b0": {
+    "name": "CClassMap::GetClassSize"
+  },
+  "0x1405c6670": {
+    "name": "CClientLeafSystem::Init"
+  },
+  "0x1405c6810": {
+    "name": "CUtlMemoryPool::CUtlMemoryPool"
+  },
+  "0x1405ccc60": {
+    "name": "ClientModeShared::`scalar deleting destructor'"
+  },
+  "0x1405ccc90": {
+    "name": "ClientModeShared::ReloadScheme"
+  },
+  "0x1405cccc0": {
+    "name": "ClientModeShared::ReloadSchemeWithRoot"
+  },
+  "0x1405ccd20": {
+    "name": "ClientModeShared::Init"
+  },
+  "0x1405ccdb0": {
+    "name": "ClientModeShared::VGui_Shutdown"
+  },
+  "0x1405ccde0": {
+    "name": "ClientModeShared::ClientMode_CreateMove"
+  },
+  "0x1405cce40": {
+    "name": "ClientModeShared::ShouldDrawLocalPlayer"
+  },
+  "0x1405cce80": {
+    "name": "ClientModeShared::PostRender"
+  },
+  "0x1405ccef0": {
+    "name": "ClientModeShared::Update"
+  },
+  "0x1405cd0b0": {
+    "name": "ClientModeShared::OnColorCorrectionWeightsReset"
+  },
+  "0x1405cd1f0": {
+    "name": "ClientModeShared::KeyInput"
+  },
+  "0x1405cd210": {
+    "name": "ClientModeShared::ExecuteBinding"
+  },
+  "0x1405cd470": {
+    "name": "ClientModeShared::HandleSpectatorKeyInput"
+  },
+  "0x1405cd640": {
+    "name": "ClientModeShared::SetHudInputEnabled"
+  },
+  "0x1405cd660": {
+    "name": "ClientModeShared::ForceHudInputEnabled"
+  },
+  "0x1405cd670": {
+    "name": "ClientModeShared::IsGamepadEnabled"
+  },
+  "0x1405cd6b0": {
+    "name": "ClientModeShared::HudElementKeyInput"
+  },
+  "0x1405cd7d0": {
+    "name": "ClientModeShared::ViewInput"
+  },
+  "0x1405cd890": {
+    "name": "ClientModeShared::MoveInput"
+  },
+  "0x1405cd950": {
+    "name": "ClientModeShared::LevelInit"
+  },
+  "0x1405cd9b0": {
+    "name": "ClientModeShared::LevelShutdown"
+  },
+  "0x1405cda40": {
+    "name": "ClientModeShared::Enable"
+  },
+  "0x1405cda70": {
+    "name": "ClientModeShared::EnableWithRootPanel"
+  },
+  "0x1405cdb00": {
+    "name": "ClientModeShared::Disable"
+  },
+  "0x1405cdb40": {
+    "name": "ClientModeShared::Layout"
+  },
+  "0x1405cdc20": {
+    "name": "ClientModeShared::GetPanelFromViewport"
+  },
+  "0x1405cdeb0": {
+    "name": "ClientModeShared::ActivateInGameVGuiContext"
+  },
+  "0x1405cdf00": {
+    "name": "ClientModeShared::DeactivateInGameVGuiContext"
+  },
+  "0x1405cdf20": {
+    "name": "ClientModeShared::DoPostScreenSpaceEffects"
+  },
+  "0x1405ce070": {
+    "name": "ClientModeShared::GetDeathMessageStartHeight"
+  },
+  "0x1405ce200": {
+    "name": "ClientModeFullscreen::GetMessageMap"
+  },
+  "0x1405ce270": {
+    "name": "ClientModeFullscreen::GetAnimMap"
+  },
+  "0x1405ce290": {
+    "name": "ClientModeFullscreen::GetKBMap"
+  },
+  "0x1405ce310": {
+    "name": "ClientModeFullscreen::InitViewport"
+  },
+  "0x1405ce4d0": {
+    "name": "ClientModeFullscreen::`scalar deleting destructor'"
+  },
+  "0x1405d3830": {
+    "name": "GPUTextureStream_LoadShaders"
+  },
+  "0x1405e19e0": {
+    "name": "SoundEmitter_ParseCommonMapKey"
+  },
+  "0x1405e3020": {
+    "name": "InitC_AmbientGenericScriptDesc"
+  },
+  "0x1405e3c40": {
+    "name": "C_AnimationLayer::GetPredDescMap"
+  },
+  "0x1405e4c70": {
+    "name": "PredictedAnimEventData_Client::GetPredDescMap"
+  },
+  "0x1405eb530": {
+    "name": "C_BaseAnimatingGameSystem::Name"
+  },
+  "0x1405eb540": {
+    "name": "C_BaseAnimatingGameSystem::LevelShutdownPostEntity"
+  },
+  "0x1405eb560": {
+    "name": "CPixelVisibilitySystem::`vector deleting destructor'"
+  },
+  "0x1405f84a0": {
+    "name": "C_BaseAnimating::ScriptGetAttachmentOrigin_ViewModelNoFOVAdjust"
+  },
+  "0x1405fccc0": {
+    "name": "C_BaseAnimating::FakeRelease"
+  },
+  "0x1405ffdd0": {
+    "name": "PredMapInit<C_BaseAnimatingOverlay>"
+  },
+  "0x140602b00": {
+    "name": "ClientClassInit<DT_BaseCombatCharacter::ignored>"
+  },
+  "0x140604850": {
+    "name": "WeaponInventory_Client::GetPredDescMap"
+  },
+  "0x140604870": {
+    "name": "PredMapInit<C_BaseCombatCharacter>"
+  },
+  "0x140614c70": {
+    "name": "PredMapInit<C_BaseEntity>"
+  },
+  "0x14061a5d0": {
+    "name": "C_BaseEntity::GetAttachment_IndexOriginAngles"
+  },
+  "0x14061a690": {
+    "name": "C_BaseEntity::GetAttachment_IndexOrigin"
+  },
+  "0x14061d3d0": {
+    "name": "C_BaseEntity::GetAimEntOrigin"
+  },
+  "0x140621d00": {
+    "name": "C_BaseEntity::ChangeTeam_Script"
+  },
+  "0x140621d70": {
+    "name": "ClientSoundMiles_EntityDestroyed"
+  },
+  "0x140624910": {
+    "name": "C_BaseEntity::ScriptClearParent"
+  },
+  "0x140624dd0": {
+    "name": "C_BaseEntity::ScriptDestroy"
+  },
+  "0x1406253d0": {
+    "name": "C_BaseEntity::SetAlive"
+  },
+  "0x14062e8c0": {
+    "name": "RegisterDoFClientScriptFunctions"
+  },
+  "0x14062f820": {
+    "name": "InitC_DynamicLightScriptDesc"
+  },
+  "0x140630a20": {
+    "name": "ScriptCreateClientSideDynamicLight"
+  },
+  "0x140631cc0": {
+    "name": "C_EntityDissolve::OnDataChanged"
+  },
+  "0x140632d10": {
+    "name": "InitC_CascadeLightScriptDesc"
+  },
+  "0x140633930": {
+    "name": "CCascadeLightManager::`vector deleting destructor'"
+  },
+  "0x140633a30": {
+    "name": "CCascadeLightManager::LevelInitPostEntity"
+  },
+  "0x140633a80": {
+    "name": "CCascadeLightManager::LevelShutdownPreEntity"
+  },
+  "0x1406408c0": {
+    "name": "ClientPakRequest_Register"
+  },
+  "0x140645470": {
+    "name": "Scrub_OpenFile"
+  },
+  "0x140648610": {
+    "name": "CInput::SetSidearmQuickSelectPressTime"
+  },
+  "0x14064a420": {
+    "name": "CPixelVisibilitySystem::Name"
+  },
+  "0x14064a430": {
+    "name": "CPixelVisibilitySystem::LevelInitPreEntity"
+  },
+  "0x14064a550": {
+    "name": "CPixelVisibilitySystem::LevelShutdownPostEntity"
+  },
+  "0x140656820": {
+    "name": "C_PlayerState::GetPredDescMap"
+  },
+  "0x140656830": {
+    "name": "PlayerZiplineData_Client::GetPredDescMap"
+  },
+  "0x1406570b0": {
+    "name": "Player_ViewOffsetEntityData_Client::GetPredDescMap"
+  },
+  "0x140657440": {
+    "name": "StatusEffectTimedData_Client::GetPredDescMap"
+  },
+  "0x140657710": {
+    "name": "StatusEffectEndlessData_Client::GetPredDescMap"
+  },
+  "0x14066e5c0": {
+    "name": "C_Player::PostDataUpdate"
+  },
+  "0x14067adc0": {
+    "name": "C_Player::SniperCam_GetParams"
+  },
+  "0x14067e5a0": {
+    "name": "C_Player::SetSafeHealthFrac"
+  },
+  "0x14068f710": {
+    "name": "C_PointCamera::ScriptSetActive"
+  },
+  "0x14068f750": {
+    "name": "C_PointCamera::ScriptSetFOV"
+  },
+  "0x14068f790": {
+    "name": "C_PointCamera::ScriptSetFogEnable"
+  },
+  "0x14068f7d0": {
+    "name": "C_PointCamera::ScriptSetMonitorId"
+  },
+  "0x14068f8e0": {
+    "name": "C_PointCamera::ScriptQueueMonitorSnapshot"
+  },
+  "0x14068fa00": {
+    "name": "C_PointCamera::ScriptDequeueMonitorSnapshot"
+  },
+  "0x1406b2850": {
+    "name": "CColorCorrectionMgr::ScriptRegisterPhaseShift"
+  },
+  "0x1406b2d90": {
+    "name": "CVarBitVec::~CVarBitVec"
+  },
+  "0x1406bda20": {
+    "name": "C_AutoGameSystem::Name"
+  },
+  "0x1406bdad0": {
+    "name": "C_BroadcastRecipientFilter::`vector deleting destructor'"
+  },
+  "0x1406bdb10": {
+    "name": "IPredictionSystem_Client::`scalar deleting destructor'"
+  },
+  "0x1406bdb40": {
+    "name": "C_RecipientFilter::GetRecipientDistance"
+  },
+  "0x1406bdcc0": {
+    "name": "C_RecipientFilter::GetRecipientIndex"
+  },
+  "0x1406bddd0": {
+    "name": "IInput::`vector deleting destructor'"
+  },
+  "0x1406be7e0": {
+    "name": "CRopeInitializer::Init"
+  },
+  "0x1406be830": {
+    "name": "CRopeInitializer::`vector deleting destructor'"
+  },
+  "0x1406c35b0": {
+    "name": "C_RopeKeyframe::CreateFromKeyValues"
+  },
+  "0x1406c3980": {
+    "name": "C_RopeKeyframe::OnDataChanged"
+  },
+  "0x1406c5530": {
+    "name": "C_RopeKeyframe::CalculateEndPointAttachment"
+  },
+  "0x1406c88b0": {
+    "name": "C_TriggerSoundscape::KeyValue"
+  },
+  "0x1406d2370": {
+    "name": "CRagdollExplosionEnumerator::`vector deleting destructor'"
+  },
+  "0x1406d23b0": {
+    "name": "CRagdollExplosionEnumerator::EnumEntity"
+  },
+  "0x1406d9980": {
+    "name": "C_TriggerMultipleClientSide::Script_IsTouching"
+  },
+  "0x1406da7b0": {
+    "name": "LightProbeVolume_Parse"
+  },
+  "0x1406e4630": {
+    "name": "CVGuiScreenEnumerator::EnumEntity"
+  },
+  "0x1406e4d80": {
+    "name": "CVGuiScreenEnumerator::`scalar deleting destructor'"
+  },
+  "0x1406e4e00": {
+    "name": "CVGuiScreenPanel::Init"
+  },
+  "0x1406e5050": {
+    "name": "CVGuiScreenPanel::CreateControlByName"
+  },
+  "0x1406e7140": {
+    "name": "MapSettingsReseter::Name"
+  },
+  "0x1406e7150": {
+    "name": "MapSettingsReseter::LevelInitPreEntity"
+  },
+  "0x1406e7f80": {
+    "name": "CRagdollEnumerator::EnumEntity"
+  },
+  "0x1406e8040": {
+    "name": "CRagdollEnumerator::`vector deleting destructor'"
+  },
+  "0x1406f03d0": {
+    "name": "Script_GameCursor_SetTooltipRui"
+  },
+  "0x1406f0b00": {
+    "name": "CHudElement::`scalar deleting destructor'"
+  },
+  "0x1406f0d20": {
+    "name": "CHudElement::SetHud"
+  },
+  "0x1406f0d30": {
+    "name": "CHudElement::SetActive"
+  },
+  "0x1406f0d40": {
+    "name": "CHudElement::ShouldDraw"
+  },
+  "0x1406f2a90": {
+    "name": "CBaseHudChat::CBaseHudChat"
+  },
+  "0x1406f3280": {
+    "name": "CBaseHudChat::ApplySettings"
+  },
+  "0x1406f3900": {
+    "name": "CBaseHudChat::ApplySchemeSettings"
+  },
+  "0x1406f5980": {
+    "name": "CHudCloseCaption::CHudCloseCaption"
+  },
+  "0x1406f8310": {
+    "name": "CHudCloseCaption::CreateFonts"
+  },
+  "0x1406f9cc0": {
+    "name": "CHudCloseCaption::TryLoadSubtitlesPak"
+  },
+  "0x1406fae10": {
+    "name": "CInput::CAM_SetCameraShoulderCollisionLerp"
+  },
+  "0x1406fae20": {
+    "name": "CInput::CAM_IsThirdPersonShoulderView1PSoundRules"
+  },
+  "0x1406fc060": {
+    "name": "CInput::CAM_CameraThirdThink"
+  },
+  "0x1406fc090": {
+    "name": "CInput::SetAbilityBinding"
+  },
+  "0x1406fcbf0": {
+    "name": "CInput::CAM_ToFirstPerson"
+  },
+  "0x1406fccb0": {
+    "name": "CInput::CAM_StartMouseMove"
+  },
+  "0x1406fccf0": {
+    "name": "CInput::CAM_EndMouseMove"
+  },
+  "0x1406fcd70": {
+    "name": "CInput::CAM_StartDistance"
+  },
+  "0x1406fcd80": {
+    "name": "CInput::CAM_EndDistance"
+  },
+  "0x1406fce10": {
+    "name": "CInput::CAM_InterceptingMouse"
+  },
+  "0x1406fce30": {
+    "name": "CInput::CAM_GetCameraOffset"
+  },
+  "0x1406fce60": {
+    "name": "CInput::CAM_SetCameraOffset"
+  },
+  "0x1406fce80": {
+    "name": "CInput::CAM_ToThirdPerson"
+  },
+  "0x1406fcea0": {
+    "name": "CInput::CAM_GetCameraShoulderCollisionLerp"
+  },
+  "0x1406fceb0": {
+    "name": "CInput::AddIKGroundContactInfo"
+  },
+  "0x1406fcec0": {
+    "name": "CInput::CAM_Command"
+  },
+  "0x1406fd060": {
+    "name": "CInput::Joystick_SetSampleTime"
+  },
+  "0x1406fd070": {
+    "name": "CInput::ControllerModeActive"
+  },
+  "0x1406fd0b0": {
+    "name": "CInput::GetUIInputDeviceType"
+  },
+  "0x1406fe470": {
+    "name": "CInput::FindKey"
+  },
+  "0x1406fe560": {
+    "name": "CInput::`vector deleting destructor'"
+  },
+  "0x1407013a0": {
+    "name": "CInput::SetLatestSidearmSwapTime"
+  },
+  "0x1407013b0": {
+    "name": "CInput::GetLatestOrdnanceSwapTime"
+  },
+  "0x1407013c0": {
+    "name": "CInput::SetLatestOrdnanceSwapTime"
+  },
+  "0x1407013d0": {
+    "name": "CInput::GetSidearmQuickSelectPressTime"
+  },
+  "0x1407013e0": {
+    "name": "CInput::GetOffhandQuickSelectPressTime"
+  },
+  "0x1407013f0": {
+    "name": "CInput::SetOffhandQuickSelectPressTime"
+  },
+  "0x140701400": {
+    "name": "CInput::SetButtonPairLink"
+  },
+  "0x140701410": {
+    "name": "CInput::SetWeaponModInput"
+  },
+  "0x140701720": {
+    "name": "CInput::SetAkimboToggleInput"
+  },
+  "0x140701830": {
+    "name": "CInput::SetOffhandWeaponActivatedInput"
+  },
+  "0x1407018e0": {
+    "name": "CInput::SetBigMapZoomScale"
+  },
+  "0x1407018f0": {
+    "name": "CInput::GetBigMapZoomScale"
+  },
+  "0x140701900": {
+    "name": "CInput::SetBigMapZoomAnchor"
+  },
+  "0x140701920": {
+    "name": "CInput::GetBigMapZoomAnchor"
+  },
+  "0x140701c40": {
+    "name": "CInput::GetAbilityDownBinding"
+  },
+  "0x140701d60": {
+    "name": "CInput::GetAbilityUpBinding"
+  },
+  "0x140701d90": {
+    "name": "CInput::GetAbilityBindingCount"
+  },
+  "0x140701dc0": {
+    "name": "CInput::SetLookStickDebounce"
+  },
+  "0x140701e50": {
+    "name": "CInput::ClearLookStickDebounce"
+  },
+  "0x140701e90": {
+    "name": "CInput::GetLatestSidearmSwapTime"
+  },
+  "0x140701ec0": {
+    "name": "CInput::PreKeyEvent"
+  },
+  "0x140701f50": {
+    "name": "CInput::KeyEvent"
+  },
+  "0x140702000": {
+    "name": "CInput::BindingEvent"
+  },
+  "0x140702020": {
+    "name": "CInput::KeyState"
+  },
+  "0x140702080": {
+    "name": "CInput::IN_SetSampleTime"
+  },
+  "0x140702960": {
+    "name": "CInput::MakeWeaponSelection"
+  },
+  "0x140702970": {
+    "name": "CInput::UpdateCycleWeapon"
+  },
+  "0x140702980": {
+    "name": "CInput::SetOffhandQuickSelect"
+  },
+  "0x140702990": {
+    "name": "CInput::Input_DemoFreeCamUpdate"
+  },
+  "0x140702d30": {
+    "name": "RegisterClientInputScriptFunctions"
+  },
+  "0x140703a70": {
+    "name": "CInput::Input_CreateMove"
+  },
+  "0x1407049e0": {
+    "name": "CInput::ResetMouse"
+  },
+  "0x140704e90": {
+    "name": "CInput::EncodeUserCmdToBuffer"
+  },
+  "0x140705030": {
+    "name": "CInput::DecodeUserCmdFromBuffer"
+  },
+  "0x140705330": {
+    "name": "CInput::WriteUsercmdDeltaToBuffer"
+  },
+  "0x1407054b0": {
+    "name": "CInput::GetUserCmd"
+  },
+  "0x140705500": {
+    "name": "CInput::GetButtonBits"
+  },
+  "0x140705e80": {
+    "name": "CInput::CAM_SetCameraThirdData"
+  },
+  "0x140705ea0": {
+    "name": "CInput::ClearScriptedInput"
+  },
+  "0x140705eb0": {
+    "name": "CInput::CAM_IsThirdPersonShoulderView"
+  },
+  "0x140705ec0": {
+    "name": "CInput::Init_All"
+  },
+  "0x140706020": {
+    "name": "CInput::Shutdown_All"
+  },
+  "0x1407060e0": {
+    "name": "CInput::ClearInputButton"
+  },
+  "0x140706210": {
+    "name": "CInput::SetControllerMode"
+  },
+  "0x140706330": {
+    "name": "CInput::DeactivateMouse"
+  },
+  "0x140706430": {
+    "name": "CInput::ClearStates"
+  },
+  "0x1407064c0": {
+    "name": "CInput::CAM_IsThirdPerson"
+  },
+  "0x140706e20": {
+    "name": "CInput::GetLastForwardMove"
+  },
+  "0x140706fc0": {
+    "name": "CInput::CAM_Think"
+  },
+  "0x140706fe0": {
+    "name": "CInput::GetLookSpring"
+  },
+  "0x1407165e0": {
+    "name": "IPrediction::`vector deleting destructor'"
+  },
+  "0x140716610": {
+    "name": "CPrediction::GetTraceListData"
+  },
+  "0x140716620": {
+    "name": "CPrediction::GetNonWorldTimeEntityHandles"
+  },
+  "0x1407166d0": {
+    "name": "CPrediction::`vector deleting destructor'"
+  },
+  "0x140716880": {
+    "name": "CPrediction::Init"
+  },
+  "0x1407168a0": {
+    "name": "CPrediction::CheckError"
+  },
+  "0x140716d60": {
+    "name": "CPrediction::OnReceivedUncompressedPacket"
+  },
+  "0x140716d80": {
+    "name": "CPrediction::Prediction_ResetPredictedEntities"
+  },
+  "0x140716fa0": {
+    "name": "CPrediction::ClearNonWorldTimeEntities"
+  },
+  "0x140716fb0": {
+    "name": "CPrediction::FindNonWorldTimeEntitiesForEntity"
+  },
+  "0x140717020": {
+    "name": "CPrediction::FindNonWorldTimeEntities"
+  },
+  "0x1407170c0": {
+    "name": "CPrediction::Prediction_PostEntityPacketReceived"
+  },
+  "0x140717670": {
+    "name": "CPrediction::Prediction_PostNetworkDataReceived"
+  },
+  "0x140717a80": {
+    "name": "CPrediction::SetupMove"
+  },
+  "0x140717aa0": {
+    "name": "CPrediction::FinishMove"
+  },
+  "0x140717b40": {
+    "name": "CPrediction::PredictedServerEventHandler"
+  },
+  "0x140718b90": {
+    "name": "CPrediction::SetIdealPitch"
+  },
+  "0x1407191a0": {
+    "name": "CPrediction::UpdateReplayPrediction"
+  },
+  "0x14071afd0": {
+    "name": "CPrediction::UpdatePrediction"
+  },
+  "0x14071b120": {
+    "name": "CPrediction::Update_SplitScreen"
+  },
+  "0x14071b570": {
+    "name": "CPrediction::GetPredictedEntityHandles"
+  },
+  "0x14071b650": {
+    "name": "CPrediction::IsNonWorldTimeEntity"
+  },
+  "0x14071b6a0": {
+    "name": "CPrediction::IsEntityPredicted"
+  },
+  "0x14071b700": {
+    "name": "CPrediction::GetViewOrigin"
+  },
+  "0x14071b770": {
+    "name": "CPrediction::SetViewOrigin"
+  },
+  "0x14071b800": {
+    "name": "CPrediction::GetWorldViewAngles"
+  },
+  "0x14071b8d0": {
+    "name": "CPrediction::SetWorldViewAngles"
+  },
+  "0x14071b950": {
+    "name": "CPrediction::GetLocalViewAngles"
+  },
+  "0x14071b9c0": {
+    "name": "CPrediction::SetLocalViewAngles"
+  },
+  "0x14071ba20": {
+    "name": "CPrediction::PredictionPreSnapshotTransition"
+  },
+  "0x14071bb10": {
+    "name": "CPrediction::GetIncomingPacketNumber"
+  },
+  "0x140720ea0": {
+    "name": "RuiCl_LoadAsset"
+  },
+  "0x1407240a0": {
+    "name": "CHudMenu::CHudMenu"
+  },
+  "0x1407250b0": {
+    "name": "CHudMenu::MsgFunc_ShowMenu"
+  },
+  "0x140725d20": {
+    "name": "CHudMessage::VidInit"
+  },
+  "0x14072b220": {
+    "name": "CMoveHelperClient::SetHost"
+  },
+  "0x14072b230": {
+    "name": "CMoveHelperClient::ResetTouchList"
+  },
+  "0x14072b240": {
+    "name": "CMoveHelperClient::AddToTouched"
+  },
+  "0x14072b400": {
+    "name": "CMoveHelperClient::ProcessImpacts"
+  },
+  "0x14072b560": {
+    "name": "CMoveHelperClient::GetSurfaceProps"
+  },
+  "0x14072b570": {
+    "name": "CMoveHelperClient::Con_NPrintf"
+  },
+  "0x14072b610": {
+    "name": "CMoveHelperClient::IsWorldEntity"
+  },
+  "0x14072b640": {
+    "name": "IPanelMetaClassMgr::`vector deleting destructor'"
+  },
+  "0x14072b7a0": {
+    "name": "CPanelMetaClassMgrImp::`vector deleting destructor'"
+  },
+  "0x14072b930": {
+    "name": "CPanelMetaClassMgrImp::InstallPanelType"
+  },
+  "0x14072bd70": {
+    "name": "CPanelMetaClassMgrImp::LoadMetaClassDefinitionFile"
+  },
+  "0x14072c2c0": {
+    "name": "CPanelMetaClassMgrImp::CreatePanelMetaClass"
+  },
+  "0x14072c420": {
+    "name": "CPanelMetaClassMgrImp::DestroyPanelMetaClass"
+  },
+  "0x14072e450": {
+    "name": "CParticleMgr::`vector deleting destructor'"
+  },
+  "0x14072e7e0": {
+    "name": "CParticleMgr::Init"
+  },
+  "0x140737f00": {
+    "name": "CClientCollisionEvent::PostCollision"
+  },
+  "0x1407449e0": {
+    "name": "CScreenSpaceEffectManager::InitScreenSpaceEffects"
+  },
+  "0x140744a90": {
+    "name": "CScreenSpaceEffectManager::ShutdownScreenSpaceEffects"
+  },
+  "0x140744ac0": {
+    "name": "CScreenSpaceEffectManager::GetScreenSpaceEffect"
+  },
+  "0x140744bb0": {
+    "name": "CScreenSpaceEffectManager::SetScreenSpaceEffectParams"
+  },
+  "0x140744bf0": {
+    "name": "CScreenSpaceEffectManager::SetScreenSpaceEffectParams"
+  },
+  "0x140744c10": {
+    "name": "CScreenSpaceEffectManager::EnableScreenSpaceEffect"
+  },
+  "0x140744c40": {
+    "name": "CScreenSpaceEffectManager::EnableScreenSpaceEffect"
+  },
+  "0x140744c60": {
+    "name": "CScreenSpaceEffectManager::DisableScreenSpaceEffect"
+  },
+  "0x140744c90": {
+    "name": "CScreenSpaceEffectManager::DisableScreenSpaceEffect"
+  },
+  "0x140744cb0": {
+    "name": "CScreenSpaceEffectManager::DisableAllScreenSpaceEffects"
+  },
+  "0x140744cf0": {
+    "name": "CScreenSpaceEffectManager::RenderEffects"
+  },
+  "0x140744d70": {
+    "name": "CExampleEffect::Init"
+  },
+  "0x140744d80": {
+    "name": "CExampleEffect::Shutdown"
+  },
+  "0x140744dc0": {
+    "name": "CExampleEffect::SetParameters"
+  },
+  "0x140744de0": {
+    "name": "CExampleEffect::Render"
+  },
+  "0x140746590": {
+    "name": "CCaptionSequencer::GetElapsedTime"
+  },
+  "0x1407465e0": {
+    "name": "CSubtitlePanel::CSubtitlePanel"
+  },
+  "0x140747660": {
+    "name": "CHudTextMessage::LocaliseTextString"
+  },
+  "0x1407477a0": {
+    "name": "CHudTextMessage::BufferedLocaliseTextString"
+  },
+  "0x1407477c0": {
+    "name": "CHudTextMessage::LookupString"
+  },
+  "0x140748100": {
+    "name": "CBitmapButton::ApplySettings"
+  },
+  "0x1407482b0": {
+    "name": "BitmapImage::`vector deleting destructor'"
+  },
+  "0x1407483c0": {
+    "name": "BitmapImage::Init"
+  },
+  "0x1407488e0": {
+    "name": "BitmapImage::Paint"
+  },
+  "0x140748900": {
+    "name": "BitmapImage::SetColor"
+  },
+  "0x140748910": {
+    "name": "BitmapImage::GetColor"
+  },
+  "0x140748920": {
+    "name": "BitmapImage::GetSize"
+  },
+  "0x140749400": {
+    "name": "CCenterPrint::SetTextColor"
+  },
+  "0x140749420": {
+    "name": "CCenterPrint::Print"
+  },
+  "0x140749460": {
+    "name": "CCenterPrint::Print"
+  },
+  "0x1407494a0": {
+    "name": "CCenterPrint::ColorPrint"
+  },
+  "0x1407494c0": {
+    "name": "CCenterPrint::ColorPrint"
+  },
+  "0x1407494e0": {
+    "name": "CCenterPrint::Clear"
+  },
+  "0x140749500": {
+    "name": "CCenterPrint::Create"
+  },
+  "0x140749580": {
+    "name": "CCenterPrint::Destroy"
+  },
+  "0x140749730": {
+    "name": "CDebugOverlayPanel::Create"
+  },
+  "0x140749910": {
+    "name": "CDebugOverlayPanel::Destroy"
+  },
+  "0x14074bf40": {
+    "name": "CFPS::Create"
+  },
+  "0x14074bfb0": {
+    "name": "CViewportClientSystem::Name"
+  },
+  "0x14074bfc0": {
+    "name": "CViewportClientSystem::Init"
+  },
+  "0x14074c0e0": {
+    "name": "CHudTextureHandleProperty::GetData"
+  },
+  "0x14074c140": {
+    "name": "CHudTextureHandleProperty::SetData"
+  },
+  "0x14074c1c0": {
+    "name": "CHudTextureHandleProperty::InitFromDefault"
+  },
+  "0x14074c220": {
+    "name": "CSplitScreenLetterBox::Init"
+  },
+  "0x14074dc60": {
+    "name": "CLoadingDiscPanel::CLoadingDiscPanel"
+  },
+  "0x14074df60": {
+    "name": "CLoadingDisc::Destroy"
+  },
+  "0x14074dfd0": {
+    "name": "CLoadingDisc::SetLoadingVisible"
+  },
+  "0x14074e0b0": {
+    "name": "CLoadingDisc::SetPausedVisible"
+  },
+  "0x14074e1a0": {
+    "name": "CLoadingDisc::UpdateProgressBar"
+  },
+  "0x14074e240": {
+    "name": "CLoadingDisc::GetLoadingVPANEL"
+  },
+  "0x140755d40": {
+    "name": "TSAA_ApplyJitter"
+  },
+  "0x140759020": {
+    "name": "DataMapInit<C_ExposureController>"
+  },
+  "0x14075fab0": {
+    "name": "RegisterFxDrawJobs"
+  },
+  "0x140766ae0": {
+    "name": "CViewRender::ViewRender_RenderView"
+  },
+  "0x14076f980": {
+    "name": "CViewEffects::Init"
+  },
+  "0x14076f9d0": {
+    "name": "CViewEffects::LevelInit"
+  },
+  "0x14076fb40": {
+    "name": "CViewEffects::CalcShake"
+  },
+  "0x1407702d0": {
+    "name": "CViewEffects::ApplyShake"
+  },
+  "0x140770340": {
+    "name": "CViewEffects::ClearAllShakes"
+  },
+  "0x140770390": {
+    "name": "CViewEffects::ExecuteShakeCommand"
+  },
+  "0x140770800": {
+    "name": "CViewEffects::Fade"
+  },
+  "0x140770b40": {
+    "name": "CViewEffects::ClearPermanentFades"
+  },
+  "0x140770bc0": {
+    "name": "CViewEffects::ClearAllFades"
+  },
+  "0x140770c20": {
+    "name": "CViewEffects::GetFadeParams"
+  },
+  "0x140771450": {
+    "name": "ScriptCreateClientSideVGuiScreen"
+  },
+  "0x1407718c0": {
+    "name": "ClientScreenShake"
+  },
+  "0x1407744a0": {
+    "name": "Script_Rui_CondenseText"
+  },
+  "0x140774a00": {
+    "name": "Client_RegisterSharedClientAndUIScriptFunctions"
+  },
+  "0x14077fa50": {
+    "name": "Client_RegisterSharedClientAndUIScriptFunctions"
+  },
+  "0x140780cc0": {
+    "name": "RegisterMinimapScriptFunctions"
+  },
+  "0x140781e70": {
+    "name": "VScriptClientDelayedInit"
+  },
+  "0x1407840a0": {
+    "name": "RegisterInputCallback_Internal"
+  },
+  "0x140784ed0": {
+    "name": "VScriptRegisterInputScriptFunctions"
+  },
+  "0x140787130": {
+    "name": "Script_GetElementsByClassname"
+  },
+  "0x140791b80": {
+    "name": "UI_RegisterSharedClientAndUIScriptFunctions"
+  },
+  "0x1407a0b90": {
+    "name": "VScriptUITerm"
+  },
+  "0x1407ba110": {
+    "name": "IForEachEnt_Client::`scalar deleting destructor'"
+  },
+  "0x1407c17a0": {
+    "name": "C_BaseAnimating::ScriptSetDoFaceAnimations"
+  },
+  "0x1407c3aa0": {
+    "name": "C_BaseAnimating::Anim_SetInitialTime"
+  },
+  "0x1407ca9f0": {
+    "name": "C_ArsenalProp::OverrideClientSideBodyGroupModelByIndex"
+  },
+  "0x1407cac30": {
+    "name": "C_BaseAnimating::ScriptFindBodygroup"
+  },
+  "0x1407cf640": {
+    "name": "C_BaseCombatCharacter::Script_Weapon_IsUsingOffhand"
+  },
+  "0x1407d0b10": {
+    "name": "C_BaseCombatCharacter::Weapon_DisableWithSlowHolster_Script"
+  },
+  "0x1407d0bf0": {
+    "name": "C_BaseCombatCharacter::Weapon_EnableWithSlowDeploy_Script"
+  },
+  "0x1407d0c60": {
+    "name": "C_BaseCombatCharacter::Weapon_DelayEnableWithSlowDeploy_Script"
+  },
+  "0x1407d1350": {
+    "name": "C_BaseCombatCharacter::Script_Weapon_IsUsingOffhand"
+  },
+  "0x1407d4710": {
+    "name": "C_BaseCombatCharacter::Script_CanUseSharedEnergy"
+  },
+  "0x1407d9b20": {
+    "name": "C_BaseEntity::ScriptSetAbsVelocity"
+  },
+  "0x1407ecc90": {
+    "name": "CPickupList::`vector deleting destructor'"
+  },
+  "0x1407ee370": {
+    "name": "C_DirtySpatialPartitionEntityList::Init"
+  },
+  "0x1407ee480": {
+    "name": "C_DirtySpatialPartitionEntityList::LevelShutdownPostEntity"
+  },
+  "0x1407f0130": {
+    "name": "C_CollisionProperty::WorldSpaceTriggerBounds"
+  },
+  "0x1407f01c0": {
+    "name": "C_CollisionProperty::WorldSpaceTriggerBounds"
+  },
+  "0x1407f0260": {
+    "name": "C_CollisionProperty::RandomPointInBounds"
+  },
+  "0x1407f0350": {
+    "name": "C_CollisionProperty::CalcNearestPoint"
+  },
+  "0x1407f03d0": {
+    "name": "C_CollisionProperty::CalcDistanceFromPoint"
+  },
+  "0x1407f04a0": {
+    "name": "C_CollisionProperty::CalcSqrDistanceFromPoint"
+  },
+  "0x1407f13d0": {
+    "name": "C_CollisionProperty::WorldSpaceSurroundingBounds"
+  },
+  "0x1407f5710": {
+    "name": "DoorTraceEnumerator_Client::EnumEntity"
+  },
+  "0x1407f5c80": {
+    "name": "DoorTraceEnumerator_Client::`vector deleting destructor'"
+  },
+  "0x1407fdbc0": {
+    "name": "Client_RegisterEffectsScriptFunctions"
+  },
+  "0x140801ca0": {
+    "name": "C_BaseEntityList::`scalar deleting destructor'"
+  },
+  "0x140802140": {
+    "name": "C_EnvWindShared::`scalar deleting destructor'"
+  },
+  "0x1408026d0": {
+    "name": "C_EnvWindShared::GetDataDescMap"
+  },
+  "0x1408048f0": {
+    "name": "IGameMovement_Client::`scalar deleting destructor'"
+  },
+  "0x140804920": {
+    "name": "C_GameMovement::SetTraceListData"
+  },
+  "0x140804930": {
+    "name": "C_GameMovement::GetTraceListData"
+  },
+  "0x140804940": {
+    "name": "C_PushAwayEnumerator::EnumEntity"
+  },
+  "0x1408049b0": {
+    "name": "C_PushAwayEnumerator::`scalar deleting destructor'"
+  },
+  "0x1408052e0": {
+    "name": "TitanAdder_Client::`scalar deleting destructor'"
+  },
+  "0x140805670": {
+    "name": "C_GameMovement::`vector deleting destructor'"
+  },
+  "0x1408056d0": {
+    "name": "C_GameMovement::GetPlayerViewOffset"
+  },
+  "0x140805e10": {
+    "name": "C_GameMovement::GameMovement_SetupMovementBounds"
+  },
+  "0x140805e30": {
+    "name": "C_GameMovement::SetupPlayer"
+  },
+  "0x140805ee0": {
+    "name": "C_GameMovement::ProcessMovement"
+  },
+  "0x140806050": {
+    "name": "C_GameMovement::LevelInit"
+  },
+  "0x1408060a0": {
+    "name": "C_GameMovement::Reset"
+  },
+  "0x1408060b0": {
+    "name": "C_GameMovement::StartTrackPredictionErrors"
+  },
+  "0x14081e620": {
+    "name": "C_GameMovement::PlayerMoveTrace"
+  },
+  "0x14081eb70": {
+    "name": "C_GameMovement::IsMovingPlayerStuck"
+  },
+  "0x14081eba0": {
+    "name": "C_GameMovement::GetMovingPlayer"
+  },
+  "0x1408205b0": {
+    "name": "C_GameMovement::CategorizePosition_External"
+  },
+  "0x140830850": {
+    "name": "RegisterClientMatchmakingScriptFunctions"
+  },
+  "0x1408310c0": {
+    "name": "RegisterDurangoClientScriptFunctions"
+  },
+  "0x140833ea0": {
+    "name": "RegisterClientPartySystemScriptFunctions"
+  },
+  "0x140834fe0": {
+    "name": "C_GameRules::RegisterScriptFunctions"
+  },
+  "0x1408392d0": {
+    "name": "C_GameStringPool::Name"
+  },
+  "0x1408392e0": {
+    "name": "C_GameStringPool::LevelShutdownPostEntity"
+  },
+  "0x140839550": {
+    "name": "C_GameStringPool::`scalar deleting destructor'"
+  },
+  "0x14084be10": {
+    "name": "IEntityDataInstantiator_Client::`vector deleting destructor'"
+  },
+  "0x14084c260": {
+    "name": "C_DataObjectAccessSystem::Name"
+  },
+  "0x14084c470": {
+    "name": "C_DataObjectAccessSystem::Shutdown"
+  },
+  "0x14084c4c0": {
+    "name": "C_DataObjectAccessSystem::`vector deleting destructor'"
+  },
+  "0x14084f120": {
+    "name": "C_SimplePushableEntityEnum::EnumEntity"
+  },
+  "0x14084f230": {
+    "name": "C_SimplePushableEntityEnum::`vector deleting destructor'"
+  },
+  "0x140853d80": {
+    "name": "C_PropData::Name"
+  },
+  "0x140853da0": {
+    "name": "C_PrecacheRegister::Name"
+  },
+  "0x140853dc0": {
+    "name": "C_KnockBack::GetPredDescMap"
+  },
+  "0x140858d50": {
+    "name": "C_Player::EyePosition"
+  },
+  "0x14085c3d0": {
+    "name": "FindUseCandidates_PartitionEnumerator_Client::EnumEntity"
+  },
+  "0x14085d8d0": {
+    "name": "FindUseCandidates_PartitionEnumerator_Client::`vector deleting destructor'"
+  },
+  "0x140861560": {
+    "name": "C_Player::GetFOV"
+  },
+  "0x140869d10": {
+    "name": "C_Player::Script_Weapon_ClearOffhand"
+  },
+  "0x14086d730": {
+    "name": "C_PlayerShared::GetPredDescMap"
+  },
+  "0x14086dbf0": {
+    "name": "TitanAdder_Client::ForEachEnt"
+  },
+  "0x14087a9b0": {
+    "name": "C_PlayerWaypoint::WaypointFocusTracking_TrackPos"
+  },
+  "0x14087feb0": {
+    "name": "Client_RegisterPlayerWaypointScript"
+  },
+  "0x140880370": {
+    "name": "C_PrecacheRegister::LevelInitPreEntity"
+  },
+  "0x1408803b0": {
+    "name": "C_PrecacheRegister::LevelShutdownPostEntity"
+  },
+  "0x1408803d0": {
+    "name": "C_PrecacheHandler::CacheResource"
+  },
+  "0x140880db0": {
+    "name": "C_PropData::`scalar deleting destructor'"
+  },
+  "0x140880df0": {
+    "name": "C_PropData::LevelInitPreEntity"
+  },
+  "0x140880e90": {
+    "name": "C_PropData::LevelShutdownPostEntity"
+  },
+  "0x140883a40": {
+    "name": "C_PropSurvival::SetWeaponName"
+  },
+  "0x140883ca0": {
+    "name": "C_PropSurvivalList::LevelShutdownPostEntity"
+  },
+  "0x140883cb0": {
+    "name": "C_PropSurvivalList::`vector deleting destructor'"
+  },
+  "0x14088b690": {
+    "name": "Client_RegisterScriptNetDataFunctions"
+  },
+  "0x140895a70": {
+    "name": "InitScriptMoverLightweight_ClientScriptDesc"
+  },
+  "0x140897870": {
+    "name": "InitC_ScriptMoverTrainNodeScriptDesc"
+  },
+  "0x1408985c0": {
+    "name": "C_SequenceTransitionerLayer::GetPredDescMap"
+  },
+  "0x140898b00": {
+    "name": "C_SequenceTransitioner::GetPredDescMap"
+  },
+  "0x14089ec20": {
+    "name": "Client_RegisterStatusEffectScriptFunctions"
+  },
+  "0x1408a2ba0": {
+    "name": "RegisterDamageInfoVars_Client"
+  },
+  "0x1408a36d0": {
+    "name": "DamageDef_RegisterScriptFunctions_Client"
+  },
+  "0x1408ae090": {
+    "name": "C_TraceFilterSimple::ShouldHitEntity"
+  },
+  "0x1408aefd0": {
+    "name": "UTIL_TraceEntity_Filter_Client"
+  },
+  "0x1408af370": {
+    "name": "C_FlaggedEntitiesEnum::`vector deleting destructor'"
+  },
+  "0x1408af3a0": {
+    "name": "C_FlaggedEntitiesEnum::EnumEntity"
+  },
+  "0x1408b84e0": {
+    "name": "VisibleEntsInCone_PartitionEnumerator_Client::EnumEntity"
+  },
+  "0x1408b86d0": {
+    "name": "VisibleEntsInCone_PartitionEnumerator_Client::`scalar deleting destructor'"
+  },
+  "0x1408cef60": {
+    "name": "VScriptRegisterClientServerScriptFunctions_Client"
+  },
+  "0x1408d6640": {
+    "name": "VScriptRegisterGlobalScriptFunctions_Client"
+  },
+  "0x1408e09b0": {
+    "name": "LoadWeaponViewkickPatterns_Client"
+  },
+  "0x140903b50": {
+    "name": "GetBinaryEnemyTeam"
+  },
+  "0x140903ba0": {
+    "name": "CParticleProperty::GetDataDescMap"
+  },
+  "0x140903bb0": {
+    "name": "CParticleProperty::GetPredDescMap"
+  },
+  "0x140903bc0": {
+    "name": "CParticleProperty::`vector deleting destructor'"
+  },
+  "0x140907c00": {
+    "name": "CPredictionCopy::DescribeField<short>"
+  },
+  "0x140907e70": {
+    "name": "CPredictionCopy::DescribeField<bool>"
+  },
+  "0x140907f30": {
+    "name": "CPredictionCopy::DescribeField<float>"
+  },
+  "0x140908320": {
+    "name": "CPredictionCopy::DescribeField<CHandle<C_BaseEntity> >"
+  },
+  "0x1409085d0": {
+    "name": "CPredictionCopy::DescribeField<unsigned char>"
+  },
+  "0x14090c2e0": {
+    "name": "CVoiceStatus::`vector deleting destructor'"
+  },
+  "0x140910840": {
+    "name": "CPoseDebuggerImpl::StartBlending"
+  },
+  "0x140910ca0": {
+    "name": "CPoseDebuggerImpl::AccumulatePose"
+  },
+  "0x14091a230": {
+    "name": "InitPvs"
+  },
+  "0x1409231d0": {
+    "name": "IGameUI::`scalar deleting destructor'"
+  },
+  "0x140923200": {
+    "name": "CGameUI::OnDisconnectFromServer_OLD"
+  },
+  "0x140923350": {
+    "name": "CGameUI::ShowingLoadScreen"
+  },
+  "0x140923a10": {
+    "name": "CGameUI::`scalar deleting destructor'"
+  },
+  "0x140923ac0": {
+    "name": "CGameUI::Initialize"
+  },
+  "0x140923d20": {
+    "name": "CGameUI::PostInit"
+  },
+  "0x140923d40": {
+    "name": "CGameUI::SetLoadingBackgroundDialog"
+  },
+  "0x140923d50": {
+    "name": "CGameUI::Connect"
+  },
+  "0x140923d70": {
+    "name": "CGameUI::Start"
+  },
+  "0x140923db0": {
+    "name": "CGameUI::Shutdown"
+  },
+  "0x140923e20": {
+    "name": "CGameUI::OnGameUIActivated"
+  },
+  "0x140923e70": {
+    "name": "CGameUI::OnGameUIHidden"
+  },
+  "0x140924020": {
+    "name": "CGameUI::RunFrame"
+  },
+  "0x1409240a0": {
+    "name": "CGameUI::OnDisconnectFromServer"
+  },
+  "0x1409241f0": {
+    "name": "CGameUI::OnLevelLoadingStarted"
+  },
+  "0x1409245a0": {
+    "name": "CGameUI::OnLevelLoadingFinished"
+  },
+  "0x1409246d0": {
+    "name": "CGameUI::UpdateProgressBar"
+  },
+  "0x1409247f0": {
+    "name": "CGameUI::SetProgressLevelName"
+  },
+  "0x140924b40": {
+    "name": "CGameUI::ReinitializeLoadingProgress"
+  },
+  "0x140924bc0": {
+    "name": "CGameUI::SetLoadingProgressFadeoutEnabled"
+  },
+  "0x140924bd0": {
+    "name": "CGameUI::SetLoadingProgressBackground"
+  },
+  "0x140924be0": {
+    "name": "CGameUI::SetLoadingProgressDetente"
+  },
+  "0x140924c30": {
+    "name": "CGameUI::ClearLoadingProgressDetente"
+  },
+  "0x140924c40": {
+    "name": "CGameUI::SetLoadingProgressSpText"
+  },
+  "0x140924cb0": {
+    "name": "CGameUI::ClearLoadingProgressSpText"
+  },
+  "0x140924cc0": {
+    "name": "CGameUI::TransitionToMainMenuFromLoadingProgress"
+  },
+  "0x140924d30": {
+    "name": "CGameUI::OnLevelLoadingFinished"
+  },
+  "0x140924f20": {
+    "name": "CGameUI::SetProgressOnStart"
+  },
+  "0x140924f30": {
+    "name": "CGameUI::LoadingProgressWantsIsolatedRender"
+  },
+  "0x140924ff0": {
+    "name": "CGameUI::IsLoadingProgressScreenShowing"
+  },
+  "0x140925020": {
+    "name": "CGameUI::IsGenericConfirmationScreenShowing"
+  },
+  "0x140927140": {
+    "name": "BaseModUI::CBaseModFrame::CBaseModFrame"
+  },
+  "0x140928a40": {
+    "name": "BaseModUI::CBaseModFrame::ApplySchemeSettings"
+  },
+  "0x14092a3a0": {
+    "name": "BaseModUI::CBaseModPanel::CBaseModPanel"
+  },
+  "0x14092c640": {
+    "name": "BaseModUI::CBaseModPanel::ApplySchemeSettings"
+  },
+  "0x14092de00": {
+    "name": "CDatacenterListPanel::ApplySettings"
+  },
+  "0x14092f140": {
+    "name": "RuiButton::ApplySchemeSettings"
+  },
+  "0x14092f7e0": {
+    "name": "GridButtonListPanel::ApplySettings_V2"
+  },
+  "0x14092fcb0": {
+    "name": "GridButtonListPanel::ApplySchemeSettings"
+  },
+  "0x140931240": {
+    "name": "PlayerListItem::Refresh"
+  },
+  "0x140932140": {
+    "name": "PlayerListItem::ApplySettings"
+  },
+  "0x140933a30": {
+    "name": "CPlayerList::ApplySettings"
+  },
+  "0x140933b70": {
+    "name": "CHorizontalCommunityChatRoomList::CHorizontalCommunityChatRoomList"
+  },
+  "0x140933ea0": {
+    "name": "CHorizontalCommunityChatRoomList::ApplySettings"
+  },
+  "0x14093b810": {
+    "name": "BaseModUI::FlyoutMenu::PaintBackground"
+  },
+  "0x14093c360": {
+    "name": "BaseModUI::FlyoutMenu::LoadControlSettings"
+  },
+  "0x14093dc50": {
+    "name": "CFooterBitmapButton::ApplySchemeSettings"
+  },
+  "0x14093e600": {
+    "name": "BaseModUI::CBaseModFooterPanel::ApplySchemeSettings"
+  },
+  "0x14093fcb0": {
+    "name": "BaseModUI::GenericConfirmation::ApplySchemeSettings"
+  },
+  "0x140941b10": {
+    "name": "BaseModUI::GenericPanelList::SelectPanelItem"
+  },
+  "0x140942f00": {
+    "name": "BaseModUI::GenericPanelList::ApplySchemeSettings"
+  },
+  "0x140944160": {
+    "name": "BaseModUI::GenericPanelList::OnSliderMoved"
+  },
+  "0x1409447e0": {
+    "name": "Demo_DisableButton"
+  },
+  "0x140948300": {
+    "name": "BaseModUI::BaseModHybridButton::OnCommand"
+  },
+  "0x140949af0": {
+    "name": "BaseModUI::LoadingProgress::LoadingProgress"
+  },
+  "0x14094a830": {
+    "name": "BaseModUI::LoadingProgress::ApplySchemeSettings"
+  },
+  "0x14094b930": {
+    "name": "BaseModUI::LoadingProgress::UpdateLevelNameAndRefreshTips"
+  },
+  "0x14094cda0": {
+    "name": "BaseModUI::LoadingProgress::SetupBackgroundImages"
+  },
+  "0x14094ee50": {
+    "name": "BaseModUI::SliderControl::ApplySchemeSettings"
+  },
+  "0x14096fc90": {
+    "name": "HudAutoText_CountdownTime::`vector deleting destructor'"
+  },
+  "0x14096fcd0": {
+    "name": "HudAutoText_Uptime::Update"
+  },
+  "0x14096fe00": {
+    "name": "HudAutoText_CountdownTime::Update"
+  },
+  "0x14096ff30": {
+    "name": "HudAutoText_EnemyTeamName::`vector deleting destructor'"
+  },
+  "0x14096ffc0": {
+    "name": "HudAutoText_FriendlyTeamName::Update"
+  },
+  "0x140970160": {
+    "name": "HudAutoText_EnemyTeamName::Update"
+  },
+  "0x140970320": {
+    "name": "HudAutoText_ActiveWeaponClipAmmo::`vector deleting destructor'"
+  },
+  "0x140970360": {
+    "name": "HudAutoText_FriendlyTeamScore::Update"
+  },
+  "0x140970560": {
+    "name": "HudAutoText_EnemyTeamScore::Update"
+  },
+  "0x140970730": {
+    "name": "HudAutoText_FriendlyVsEnemyTeamScore::Update"
+  },
+  "0x140970b40": {
+    "name": "HudAutoText_TopCompetitorName::Update"
+  },
+  "0x140970c70": {
+    "name": "HudAutoText_TopCompetitorScore::Update"
+  },
+  "0x140970e00": {
+    "name": "HudAutoText_ActiveWeaponName::`vector deleting destructor'"
+  },
+  "0x140970e90": {
+    "name": "HudAutoText_ActiveWeaponName::Update"
+  },
+  "0x1409710d0": {
+    "name": "HudAutoText_ActiveWeaponShortName::Update"
+  },
+  "0x140971310": {
+    "name": "HudAutoText_ActiveWeaponClipAmmo::Update"
+  },
+  "0x140971490": {
+    "name": "HudAutoText_ActiveWeaponMaxAmmo::Update"
+  },
+  "0x140971610": {
+    "name": "HudAutoText_ActiveWeaponMagazineCount::Update"
+  },
+  "0x1409717a0": {
+    "name": "HudAutoText_OffhandWeaponName0::Update"
+  },
+  "0x140971950": {
+    "name": "HudAutoText_OffhandWeaponName1::Update"
+  },
+  "0x140971b00": {
+    "name": "HudAutoText_OffhandWeaponAmmo0::Update"
+  },
+  "0x140971cc0": {
+    "name": "HudAutoText_OffhandWeaponAmmo1::Update"
+  },
+  "0x140971fb0": {
+    "name": "HudAutoText_LocalizedCountdown::`scalar deleting destructor'"
+  },
+  "0x1409720c0": {
+    "name": "HudAutoText_LocalizedCountdown::Update"
+  },
+  "0x140972910": {
+    "name": "HudAutoText_LocalizedCountTo::`scalar deleting destructor'"
+  },
+  "0x1409729a0": {
+    "name": "HudAutoText_LocalizedCountTo::Update"
+  },
+  "0x140972b80": {
+    "name": "HudAutoText_MatchmakingEmptyServerSearchError::`vector deleting destructor'"
+  },
+  "0x140972bc0": {
+    "name": "HudAutoText_MatchmakingEmptyServerSearchState::Update"
+  },
+  "0x140972e00": {
+    "name": "HudAutoText_MatchmakingEmptyServerSearchError::Update"
+  },
+  "0x140973000": {
+    "name": "HudAutoText_LocalizedDistanceToVector::`scalar deleting destructor'"
+  },
+  "0x140973090": {
+    "name": "HudAutoText_LocalizedDistanceToVector::Update"
+  },
+  "0x140973320": {
+    "name": "HudAutoText_LocalizedDistanceToEntity::`scalar deleting destructor'"
+  },
+  "0x1409733b0": {
+    "name": "HudAutoText_LocalizedDistanceToEntity::Update"
+  },
+  "0x140973630": {
+    "name": "HudAutoText_Base::`scalar deleting destructor'"
+  },
+  "0x1409736d0": {
+    "name": "HudAutoText_SetAutoText"
+  },
+  "0x140974ea0": {
+    "name": "CHudDamageIndicator::CHudDamageIndicator"
+  },
+  "0x140976810": {
+    "name": "RegisterDamageIndicatorScriptFunctions"
+  },
+  "0x140976e70": {
+    "name": "vgui::CHudProgressBar::CHudProgressBar"
+  },
+  "0x140978dd0": {
+    "name": "vgui::CHudProgressBar::ApplySettings"
+  },
+  "0x1409798f0": {
+    "name": "CNestedPanel::GetDescription"
+  },
+  "0x140979de0": {
+    "name": "CHudScriptElements::CHudScriptElements"
+  },
+  "0x14097d7a0": {
+    "name": "CClientScriptHudElement::`vector deleting destructor'"
+  },
+  "0x14097da80": {
+    "name": "CClientScriptHudElement::Destroy"
+  },
+  "0x14097e170": {
+    "name": "CClientScriptHudElement::Script_SetAutoText"
+  },
+  "0x140981580": {
+    "name": "CClientScriptHudElement::SetPos"
+  },
+  "0x140982420": {
+    "name": "CClientScriptHudElement::ReadColor"
+  },
+  "0x140983cb0": {
+    "name": "CClientScriptHudElement::Script_SetEntity"
+  },
+  "0x140983d40": {
+    "name": "CClientScriptHudElement::Script_SetEntityOverhead"
+  },
+  "0x140984920": {
+    "name": "CClientScriptHudElement::GetListItem"
+  },
+  "0x140985030": {
+    "name": "CClientScriptHudElement::SetScaleY"
+  },
+  "0x140985b30": {
+    "name": "CClientScriptHudElement::ReturnToBaseScaleOverTime"
+  },
+  "0x140986990": {
+    "name": "CClientScriptHudElement::SetLabelImage"
+  },
+  "0x140986ad0": {
+    "name": "CClientScriptHudElement::HandleCommand"
+  },
+  "0x140986e20": {
+    "name": "CClientScriptHudElement::RemoveEventHandler"
+  },
+  "0x140986f40": {
+    "name": "CClientScriptHudElement::AddKeyPressHandler"
+  },
+  "0x140987290": {
+    "name": "CClientScriptHudElement::HandleEvent"
+  },
+  "0x140987470": {
+    "name": "CClientScriptHudElement::KeyPressScriptHandler"
+  },
+  "0x140987ce0": {
+    "name": "CClientScriptHudElement::InitGridButtonsDetailed"
+  },
+  "0x14098dc90": {
+    "name": "CClientScriptHud::CreateHudElementWithinPanelByName"
+  },
+  "0x140990670": {
+    "name": "sq_getstackfunctionname"
+  },
+  "0x1409908b0": {
+    "name": "RegisterHUDScriptFunctions"
+  },
+  "0x14099e100": {
+    "name": "InitUsePrompts"
+  },
+  "0x14099f3a0": {
+    "name": "KeyboardBindingsPanel::KeyboardBindingsPanel"
+  },
+  "0x14099fbf0": {
+    "name": "KeyboardBindingsPanel::OnCommand"
+  },
+  "0x1409a2a70": {
+    "name": "MixedFontMessage::AddSymbolSubStr"
+  },
+  "0x1409a3390": {
+    "name": "MixedFontMessage_GetButtonBackgroundTexture"
+  },
+  "0x1409a61e0": {
+    "name": "Rumble_RegisterScriptFunctions"
+  },
+  "0x1409a7600": {
+    "name": "EmitSoundOnEntityForLocalPlayerWithSeek"
+  },
+  "0x1409a7700": {
+    "name": "FadeOutSoundOnEntityForLocalPlayer"
+  },
+  "0x1409a83a0": {
+    "name": "RegisterClientSoundFunctions"
+  },
+  "0x1409a9420": {
+    "name": "RegisterUISoundFunctions"
+  },
+  "0x1409a9d30": {
+    "name": "VideoOptionsPanel::VideoOptionsPanel"
+  },
+  "0x1409ac350": {
+    "name": "VideoOptionsPanel::SetButtonStatesFromAdaptiveRes"
+  },
+  "0x1409cd1a0": {
+    "name": "Client_Script_GetWindowHint"
+  },
+  "0x1409d0350": {
+    "name": "GrappleData_Client::GetPredDescMap"
+  },
+  "0x1409d5070": {
+    "name": "GrappleAllowedEnumerator_Client::EnumEntity"
+  },
+  "0x1409d8da0": {
+    "name": "Client_GrappleAutoAim_RegisterScriptFunctions"
+  },
+  "0x1409dcc00": {
+    "name": "PlayerMelee_ConeTraceValidEntCheck_Client::IsValidEnt"
+  },
+  "0x1409deaf0": {
+    "name": "PlayerMelee_PlayerData_Client::GetPredDescMap"
+  },
+  "0x1409e5ae0": {
+    "name": "StopSoundAtPositionForLocalPlayer"
+  },
+  "0x1409fb960": {
+    "name": "C_VortexSphere::KeyValue"
+  },
+  "0x140a05310": {
+    "name": "C_Missile::IgniteThink"
+  },
+  "0x140a09240": {
+    "name": "C_ZiplinePhysicsNode::GetPredDescMap"
+  },
+  "0x140a09250": {
+    "name": "C_ZiplinePhysicsAttachedEntity::GetPredDescMap"
+  },
+  "0x140a09520": {
+    "name": "C_ZiplinePhysics::GetPredDescMap"
+  },
+  "0x140a0c460": {
+    "name": "PredMapInit<C_Zipline>"
+  },
+  "0x140a0f7c0": {
+    "name": "AllZiplineEntitiesEnumerator_Client::EnumEntity"
+  },
+  "0x140a0f820": {
+    "name": "AllZiplineEntitiesEnumerator_Client::`vector deleting destructor'"
+  },
+  "0x140a241a0": {
+    "name": "ScriptMenu::ApplySettings"
+  },
+  "0x140a28340": {
+    "name": "WeaponPlayerData_Client::GetPredDescMap"
+  },
+  "0x140a50d70": {
+    "name": "C_WeaponX::GetWeaponInfoFileKeyFieldAsset"
+  },
+  "0x140a51cd0": {
+    "name": "C_WeaponX::ProjectileScriptErrorChecks"
+  },
+  "0x140a5c7e0": {
+    "name": "C_WeaponX::Script_SetScriptTime0"
+  },
+  "0x140a5c830": {
+    "name": "C_WeaponX::Script_SetScriptFlags0"
+  },
+  "0x140a6d3f0": {
+    "name": "CBaseViewport::LoadHudLayout"
+  },
+  "0x140a6f040": {
+    "name": "IPhysicsMotionController::`vector deleting destructor'"
+  },
+  "0x140a6fcf0": {
+    "name": "dMULTIPLY0_333"
+  },
+  "0x140a70050": {
+    "name": "dxGeomPlaceholder_Client::`scalar deleting destructor'"
+  },
+  "0x140a70500": {
+    "name": "computeEdges"
+  },
+  "0x140a81760": {
+    "name": "dxSpace_Client::`scalar deleting destructor'"
+  },
+  "0x140a81890": {
+    "name": "dxSpace_Client::computeAABB"
+  },
+  "0x140a819a0": {
+    "name": "dxSpace_Client::getGeom"
+  },
+  "0x140a81a00": {
+    "name": "dxSpace_Client::add"
+  },
+  "0x140a81a50": {
+    "name": "dxSpace_Client::remove"
+  },
+  "0x140a81b30": {
+    "name": "dxPlane_Client::`vector deleting destructor'"
+  },
+  "0x140a81ba0": {
+    "name": "dxPlane_Client::computeAABB"
+  },
+  "0x140a84040": {
+    "name": "C_Physics::init"
+  },
+  "0x140a896a0": {
+    "name": "C_PhysicsMotionController::`vector deleting destructor'"
+  },
+  "0x140a89800": {
+    "name": "C_PhysicsMotionController::AttachObject"
+  },
+  "0x140a898b0": {
+    "name": "C_PhysicsMotionController::DetachObject"
+  },
+  "0x140a899c0": {
+    "name": "C_PhysicsMotionController::ClearObjects"
+  },
+  "0x140a89a70": {
+    "name": "C_PhysicsMotionController::WakeObjects"
+  },
+  "0x140a8ada0": {
+    "name": "PhysicsDummyCollide_PartitionEnumerator_Client::EnumEntity"
+  },
+  "0x140a8f250": {
+    "name": "dxConvex_Client::`vector deleting destructor'"
+  },
+  "0x140a90110": {
+    "name": "dxConvex_Client::computeAABB"
+  },
+  "0x140aa4360": {
+    "name": "dxSweepSpace_Client::`vector deleting destructor'"
+  },
+  "0x140aa43a0": {
+    "name": "dxSweepSpace_Client::add"
+  },
+  "0x140aa4400": {
+    "name": "dxSweepSpace_Client::remove"
+  },
+  "0x140aa4470": {
+    "name": "dxSweepSpace_Client::cleanGeoms"
+  },
+  "0x140aa4a10": {
+    "name": "dxSweepSpace_Client::getSizeInBytes"
+  },
+  "0x140aa6740": {
+    "name": "Client_BodyUnlock"
+  },
+  "0x140ac8b90": {
+    "name": "C_OP_InstantaneousEmitter::StartEmission"
+  },
+  "0x140b1d150": {
+    "name": "SQRefCounted::`vector deleting destructor'"
+  },
+  "0x140b1d550": {
+    "name": "SQArray::Describe"
+  },
+  "0x140b1d680": {
+    "name": "SQArray::Finalize"
+  },
+  "0x140b1d9c0": {
+    "name": "SQArray::Release"
+  },
+  "0x140b1da20": {
+    "name": "SQArray::`scalar deleting destructor'"
+  },
+  "0x140b24120": {
+    "name": "sq_getweakrefval"
+  },
+  "0x140b25200": {
+    "name": "SQDbgServer::BlockingSend"
+  },
+  "0x140b259d0": {
+    "name": "SQDbgServer::EvaluateBreakpointCondition"
+  },
+  "0x140b260d0": {
+    "name": "SQDbgServer::InitWatch"
+  },
+  "0x140b28090": {
+    "name": "SQDbgServer::RemoveWatch"
+  },
+  "0x140b2b810": {
+    "name": "SQWeakRef::`vector deleting destructor'"
+  },
+  "0x140b2bb10": {
+    "name": "SQClosure::Release"
+  },
+  "0x140b2bce0": {
+    "name": "SQClosure::Finalize"
+  },
+  "0x140b2bd10": {
+    "name": "SQClosure::`vector deleting destructor'"
+  },
+  "0x140b2bd50": {
+    "name": "IdType2Name"
+  },
+  "0x140b2bee0": {
+    "name": "DescribeSQObject"
+  },
+  "0x140b2d530": {
+    "name": "SQString::Release"
+  },
+  "0x140b2d6c0": {
+    "name": "SQWeakRef::Release"
+  },
+  "0x140b2d730": {
+    "name": "SQDelegable::GetMetaMethod"
+  },
+  "0x140b2dbd0": {
+    "name": "SQVM::Mark"
+  },
+  "0x140b2de80": {
+    "name": "SQArray::Mark"
+  },
+  "0x140b2df50": {
+    "name": "SQTable::Mark"
+  },
+  "0x140b2e040": {
+    "name": "SQClass::Mark"
+  },
+  "0x140b2e2f0": {
+    "name": "SQInstance::Mark"
+  },
+  "0x140b2e3c0": {
+    "name": "SQClosure::Mark"
+  },
+  "0x140b2e480": {
+    "name": "SQNativeClosure::Mark"
+  },
+  "0x140b2e5c0": {
+    "name": "SQFunctionProto::Mark"
+  },
+  "0x140b2e870": {
+    "name": "SQStructDef::Mark"
+  },
+  "0x140b2e940": {
+    "name": "SQStructInstance::Mark"
+  },
+  "0x140b2ea00": {
+    "name": "SQClosure::Describe"
+  },
+  "0x140b2ea30": {
+    "name": "SQNativeClosure::Describe"
+  },
+  "0x140b2ea70": {
+    "name": "SQStructDef::Describe"
+  },
+  "0x140b2ed90": {
+    "name": "SQNativeClosure::Release"
+  },
+  "0x140b2edf0": {
+    "name": "SQNativeClosure::`scalar deleting destructor'"
+  },
+  "0x140b2ee30": {
+    "name": "SQString::`vector deleting destructor'"
+  },
+  "0x140b30070": {
+    "name": "SQSharedState::Init"
+  },
+  "0x140b35c50": {
+    "name": "SQStructDef::Release"
+  },
+  "0x140b35eb0": {
+    "name": "SQStructDef::`scalar deleting destructor'"
+  },
+  "0x140b35f70": {
+    "name": "SQStructInstance::Release"
+  },
+  "0x140b36020": {
+    "name": "SQStructInstance::Describe"
+  },
+  "0x140b36130": {
+    "name": "SQStructInstance::`vector deleting destructor'"
+  },
+  "0x140b36650": {
+    "name": "SQStructDef::Finalize"
+  },
+  "0x140b36690": {
+    "name": "SQStructInstance::Finalize"
+  },
+  "0x140b368b0": {
+    "name": "SQTable::Describe"
+  },
+  "0x140b36ac0": {
+    "name": "SQTable::Release"
+  },
+  "0x140b36b20": {
+    "name": "SQTable::`vector deleting destructor'"
+  },
+  "0x140b37c00": {
+    "name": "SQTable::Finalize"
+  },
+  "0x140b43ea0": {
+    "name": "C_BaseAnimatingOverlay::Spawn"
+  },
+  "0x140b4f4f0": {
+    "name": "C_BaseAnimating::ScriptFindBodygroup"
+  },
+  "0x140b53210": {
+    "name": "C_BaseCombatCharacter::Script_Weapon_IsUsingOffhand"
+  },
+  "0x140b550c0": {
+    "name": "C_BaseCombatCharacter::Script_Weapon_IsUsingOffhand"
+  },
+  "0x140b59030": {
+    "name": "C_BaseCombatCharacter::Script_CanUseSharedEnergy"
+  },
+  "0x140b66650": {
+    "name": "C_BaseGrenade::GrenadeDetonate"
+  },
+  "0x140b73710": {
+    "name": "C_CollisionProperty::WorldSpaceTriggerBounds"
+  },
+  "0x140b737a0": {
+    "name": "C_CollisionProperty::WorldSpaceTriggerBounds"
+  },
+  "0x140b73990": {
+    "name": "C_CollisionProperty::IsPointInBounds"
+  },
+  "0x140b73a00": {
+    "name": "C_CollisionProperty::CalcNearestPoint"
+  },
+  "0x140b73a80": {
+    "name": "C_CollisionProperty::CalcSqrDistanceFromPoint"
+  },
+  "0x140b76c60": {
+    "name": "NDebugOverlay_Client::Cross3D"
+  },
+  "0x140bb3920": {
+    "name": "C_ScriptDamageInfo::SetDeathPackage"
+  },
+  "0x140bd5e30": {
+    "name": "CSolidSetDefaults::SetDefaults"
+  },
+  "0x140be1dd0": {
+    "name": "C_Player::EyePosition"
+  },
+  "0x140c06c20": {
+    "name": "RegisterPlayerWaypointEnums"
+  },
+  "0x140c0c640": {
+    "name": "ResourcePrecacher_Cache_PrecacheLocatorTarget"
+  },
+  "0x140c0c6a0": {
+    "name": "ResourcePrecacher_Cache_FX_Splash"
+  },
+  "0x140c0c720": {
+    "name": "ResourcePrecacher_Cache_PrecacheLocatorTarget"
+  },
+  "0x140c0c750": {
+    "name": "ResourcePrecacher_Cache_PhysFrictionEffect"
+  },
+  "0x140c0df20": {
+    "name": "CBreakParser::ParseKeyValue"
+  },
+  "0x140c0e250": {
+    "name": "CBreakParser::SetDefaults"
+  },
+  "0x140c40fc0": {
+    "name": "SharedSeedFileLineHash"
+  },
+  "0x140c41360": {
+    "name": "C_TraceFilterSimple::ShouldHitEntity"
+  },
+  "0x140c44ce0": {
+    "name": "DataTypeToString"
+  },
+  "0x140c47410": {
+    "name": "GetSettingsBlockFromScript"
+  },
+  "0x140c474d0": {
+    "name": "GetSettingsArrayFromScript"
+  },
+  "0x140c5bd80": {
+    "name": "Graph"
+  },
+  "0x140c617e0": {
+    "name": "Script_SetXPForLevel"
+  },
+  "0x140c61e50": {
+    "name": "VScriptRegisterClientServerScriptFunctions_Client"
+  },
+  "0x140c73cb0": {
+    "name": "RegisterWeaponEnums"
+  },
+  "0x140c95670": {
+    "name": "CP4File::`vector deleting destructor'"
+  },
+  "0x140c95750": {
+    "name": "CP4File::Edit"
+  },
+  "0x140c95780": {
+    "name": "CP4File::Add"
+  },
+  "0x140c957b0": {
+    "name": "CP4File::IsFileInPerforce"
+  },
+  "0x140cdfc20": {
+    "name": "C_BaseCombatCharacter::Script_GetTetherHealth"
+  },
+  "0x140d2d290": {
+    "name": "MilesInternalRegisterWav"
+  },
+  "0x140d88e90": {
+    "name": "C_Player::GetAimDirection"
+  },
+  "0x140e10200": {
+    "name": "ClientClassInit<DT_BaseToggle::ignored>"
+  },
+  "0x140e47e30": {
+    "name": "sq_deserializesimplestruct"
+  },
+  "0x140e496c0": {
+    "name": "VScriptRegisterClientServerScriptFunctions_Client"
+  },
+  "0x140f59d80": {
+    "name": "SCollisionBox::containsPoint"
+  },
+  "0x140f5b5a0": {
+    "name": "clipTri"
+  },
+  "0x140f70530": {
+    "name": "LineClosestApproach"
+  },
+  "0x140f733e0": {
+    "name": "dxJointLimitMotor::testRotationalLimit"
+  },
+  "0x140f797a0": {
+    "name": "dQtoR"
+  },
+  "0x140f95de0": {
+    "name": "Client_Script_GetWindowHint"
+  },
+  "0x140fb2d00": {
+    "name": "SettingsFieldLookup<10>::SettingsFieldLookupInit"
+  },
+  "0x140fb3ed0": {
+    "name": "GetSettingsArrayInfo"
+  },
+  "0x140fbf790": {
+    "name": "C_VortexSphere::KeyValue"
+  },
+  "0x141012350": {
+    "name": "C_WeaponX::FireWeaponBullet_Script"
+  },
+  "0x141053d30": {
+    "name": "CScriptVM::InitializeVM"
+  },
+  "0x141058ac0": {
+    "name": "GetEntityDebugString"
+  },
+  "0x1410592e0": {
+    "name": "CScriptVM::RegisterScriptClass"
+  },
+  "0x1410615d0": {
+    "name": "sq_aux_invalidtype"
+  },
+  "0x141062510": {
+    "name": "sq_setnativeclosuredevonly"
+  },
+  "0x141063470": {
+    "name": "sq_bindenv"
+  },
+  "0x1410636b0": {
+    "name": "sq_clear"
+  },
+  "0x141064ac0": {
+    "name": "sq_rawget"
+  },
+  "0x1410653b0": {
+    "name": "sq_wakeupvm"
+  },
+  "0x141065c20": {
+    "name": "sq_weakref"
+  },
+  "0x141067740": {
+    "name": "SQClass::Release"
+  },
+  "0x1410677c0": {
+    "name": "SQClass::Describe"
+  },
+  "0x141067800": {
+    "name": "SQClass::`scalar deleting destructor'"
+  },
+  "0x1410679f0": {
+    "name": "SQInstance::Release"
+  },
+  "0x141067a90": {
+    "name": "SQInstance::Describe"
+  },
+  "0x141067bd0": {
+    "name": "SQInstance::`scalar deleting destructor'"
+  },
+  "0x141067c10": {
+    "name": "SQClass::Finalize"
+  },
+  "0x1410685f0": {
+    "name": "SQInstance::Finalize"
+  },
+  "0x1410687f0": {
+    "name": "SQInstance::GetMetaMethod"
+  },
+  "0x141068b20": {
+    "name": "SQFunctionProtoUnimplemented::Release"
+  },
+  "0x141068b80": {
+    "name": "SQFunctionProtoUnimplemented::`vector deleting destructor'"
+  },
+  "0x141068fb0": {
+    "name": "SQCompiler::Error"
+  },
+  "0x141068fd0": {
+    "name": "SQCompiler::Error"
+  },
+  "0x141069010": {
+    "name": "SQCompiler::Error"
+  },
+  "0x141069280": {
+    "name": "SQCompiler::ExpectIdentifier"
+  },
+  "0x141069310": {
+    "name": "SQCompiler::SkipIdentifier"
+  },
+  "0x141069520": {
+    "name": "SQCompiler::Compile"
+  },
+  "0x14106a050": {
+    "name": "SQCompiler::Preparse"
+  },
+  "0x14106a890": {
+    "name": "SQCompiler::PreparseFunctionConstOrGlobalVar"
+  },
+  "0x14106acb0": {
+    "name": "SQCompiler::CheckForFunctionWithName"
+  },
+  "0x14106b3c0": {
+    "name": "SQCompiler::UnknownTypeExpressionExplanation"
+  },
+  "0x14106c9a0": {
+    "name": "SQCompiler::ParseType_r"
+  },
+  "0x14106d6e0": {
+    "name": "SQCompiler::ParseStaticArrayType"
+  },
+  "0x14106ec30": {
+    "name": "SQCompiler::HandleStructToken"
+  },
+  "0x14106ecb0": {
+    "name": "SQCompiler::ParseStruct"
+  },
+  "0x14106fa90": {
+    "name": "SQCompiler::Statements"
+  },
+  "0x14106fc50": {
+    "name": "SQCompiler::Statement"
+  },
+  "0x141071920": {
+    "name": "SQCompiler::PrefixedExpr"
+  },
+  "0x141072130": {
+    "name": "SQCompiler::Factor"
+  },
+  "0x141074450": {
+    "name": "SQCompiler::ParseTableOrClass"
+  },
+  "0x1410764b0": {
+    "name": "SQCompiler::EnsureConditionalExpressionNodeCanEverBeFalse"
+  },
+  "0x141077710": {
+    "name": "SQCompiler::FunctionExp"
+  },
+  "0x141077be0": {
+    "name": "SQCompiler::ThreadExpr_Internal"
+  },
+  "0x141077d40": {
+    "name": "SQCompiler::CreateFunction"
+  },
+  "0x1410791a0": {
+    "name": "SQCompiler::HandlePreprocToken"
+  },
+  "0x141079940": {
+    "name": "SQCompiler::GetExpNodeObjectAsFloat"
+  },
+  "0x141079ad0": {
+    "name": "SQCompiler::EnforceType_Flexible"
+  },
+  "0x141079bb0": {
+    "name": "SQCompiler::CollapseAssociativeOpNode"
+  },
+  "0x141079e10": {
+    "name": "SQCompiler::PostOptimizeArithNode_r"
+  },
+  "0x14107a640": {
+    "name": "SQCompiler::SimplifyExpNode_NotRecursive"
+  },
+  "0x14107e9d0": {
+    "name": "SQCompiler::CompileExpNodeAsBooleanCondition"
+  },
+  "0x14107ed60": {
+    "name": "SQCompiler::CompileExpNode"
+  },
+  "0x141083c70": {
+    "name": "SQFunctionProto::Release"
+  },
+  "0x141083fc0": {
+    "name": "SQFunctionProto::Describe"
+  },
+  "0x141083fe0": {
+    "name": "SQFunctionProto::Finalize"
+  },
+  "0x141084160": {
+    "name": "SQFunctionProto::`vector deleting destructor'"
+  },
+  "0x141087610": {
+    "name": "SQFuncState::AllocExpNode"
+  },
+  "0x141088610": {
+    "name": "SQLexer::Init"
+  },
+  "0x14108b7b0": {
+    "name": "SQLexer::Lex"
+  },
+  "0x14108d780": {
+    "name": "SQLexer::ReadPreprocessorKeyword"
+  },
+  "0x14108dcc0": {
+    "name": "SQVM::Describe"
+  },
+  "0x14108dce0": {
+    "name": "SQVM::Release"
+  },
+  "0x14108dd40": {
+    "name": "SQVM::`scalar deleting destructor'"
+  },
+  "0x141098df0": {
+    "name": "SQVM::BW_OP"
+  },
+  "0x141099d10": {
+    "name": "SQVM::Call_Op"
+  },
+  "0x14109a420": {
+    "name": "SQVM::Finalize"
+  },
+  "0x14109a9f0": {
+    "name": "SQVM::NEG_OP"
+  },
+  "0x14109aae0": {
+    "name": "SQVM::Raise_CompareError"
+  },
+  "0x14109b8c0": {
+    "name": "SQVM::StartCall"
+  },
+  "0x14109cb20": {
+    "name": "SQVM::DELEGATE_OP"
+  },
+  "0x14109cda0": {
+    "name": "SQVM::GETVARGV_OP"
+  },
+  "0x1410a1160": {
+    "name": "SQVM::CallNativeParamCountCheck"
+  },
+  "0x1410a11f0": {
+    "name": "SQVM::CallNative"
+  },
+  "0x1410a21c0": {
+    "name": "SQVM::NewSlot"
+  },
+  "0x1410a2380": {
+    "name": "SQVM::DeleteSlot"
+  },
+  "0x1410a2a20": {
+    "name": "OriginAcceptInviteSync"
+  },
+  "0x1410a2ac0": {
+    "name": "OriginAddRecentPlayersSync"
+  },
+  "0x1410a2be0": {
+    "name": "OriginDestroyHandle"
+  },
+  "0x1410a2c60": {
+    "name": "OriginGetAllGameInfoSync"
+  },
+  "0x1410a2cf0": {
+    "name": "OriginGetDefaultPersona"
+  },
+  "0x1410a2d30": {
+    "name": "OriginGetDefaultUser"
+  },
+  "0x1410a2d70": {
+    "name": "OriginGetErrorDescription"
+  },
+  "0x1410a2da0": {
+    "name": "OriginGetGameInfo"
+  },
+  "0x1410a2e40": {
+    "name": "OriginGetProfile"
+  },
+  "0x1410a2ee0": {
+    "name": "OriginGetSetting"
+  },
+  "0x1410a2f80": {
+    "name": "OriginGetSettingSync"
+  },
+  "0x1410a3020": {
+    "name": "OriginGetVoipStatus"
+  },
+  "0x1410a30c0": {
+    "name": "OriginGrantAchievement"
+  },
+  "0x1410a31a0": {
+    "name": "OriginIsProgressiveInstallationAvailableSync"
+  },
+  "0x1410a3240": {
+    "name": "OriginQueryBlockedUsers"
+  },
+  "0x1410a32f0": {
+    "name": "OriginQueryChunkStatusSync"
+  },
+  "0x1410a3390": {
+    "name": "OriginQueryEntitlements"
+  },
+  "0x1410a34a0": {
+    "name": "OriginQueryFriends"
+  },
+  "0x1410a3550": {
+    "name": "OriginQueryOffers"
+  },
+  "0x1410a3640": {
+    "name": "OriginQueryPresence"
+  },
+  "0x1410a3700": {
+    "name": "OriginReadEnumeration"
+  },
+  "0x1410a37c0": {
+    "name": "OriginReadEnumerationSync"
+  },
+  "0x1410a3880": {
+    "name": "OriginRegisterEventCallback"
+  },
+  "0x1410a3920": {
+    "name": "OriginRequestAuthCode"
+  },
+  "0x1410a39d0": {
+    "name": "OriginRequestFriend"
+  },
+  "0x1410a3a80": {
+    "name": "OriginSendInviteSync"
+  },
+  "0x1410a3b30": {
+    "name": "OriginSetDownloadUtilizationSync"
+  },
+  "0x1410a3bc0": {
+    "name": "OriginSetPresence"
+  },
+  "0x1410a3c70": {
+    "name": "OriginSetPresenceVisibility"
+  },
+  "0x1410a3d00": {
+    "name": "OriginShowBrowserUI"
+  },
+  "0x1410a3db0": {
+    "name": "OriginShowCheckoutUI"
+  },
+  "0x1410a3e60": {
+    "name": "OriginShowFriendsProfileUISync"
+  },
+  "0x1410a3ef0": {
+    "name": "OriginShowInviteUISync"
+  },
+  "0x1410a4220": {
+    "name": "OriginSubscribePresence"
+  },
+  "0x1410a42c0": {
+    "name": "OriginUpdate"
+  },
+  "0x1410a8f80": {
+    "name": "Origin::OriginSDK::CheckOnline"
+  },
+  "0x1410a9340": {
+    "name": "Origin::OriginSDK::DestroyHandle"
+  },
+  "0x1410a98f0": {
+    "name": "Origin::OriginSDK::DispatchIncomingMessages"
+  },
+  "0x1410a9e30": {
+    "name": "Origin::LSXEvent<lsx::ChallengeT>::DoCallback"
+  },
+  "0x1410abf90": {
+    "name": "Origin::OriginSDK::GetAllGameInfoSync"
+  },
+  "0x1410ac240": {
+    "name": "Origin::OriginSDK::GetGameInfo"
+  },
+  "0x1410ac540": {
+    "name": "Origin::OriginSDK::GetGameInfoSync"
+  },
+  "0x1410ac7d0": {
+    "name": "Origin::LSXEvent<lsx::ChallengeT>::GetPacketIdHash"
+  },
+  "0x1410ac8a0": {
+    "name": "Origin::OriginSDK::GetSetting"
+  },
+  "0x1410acb40": {
+    "name": "Origin::OriginSDK::GetSettingConvertData"
+  },
+  "0x1410acba0": {
+    "name": "Origin::OriginSDK::GetSettingSync"
+  },
+  "0x1410acd80": {
+    "name": "Origin::LSXEvent<lsx::ChallengeT>::HandleMessage"
+  },
+  "0x1410ae650": {
+    "name": "Origin::OriginSDK::Initialize"
+  },
+  "0x1410aef00": {
+    "name": "Origin::LSXEvent<lsx::ChallengeT>::IsTimedOut"
+  },
+  "0x1410aeff0": {
+    "name": "Origin::LSXEnumeration<lsx::QueryContentT,lsx::QueryContentResponseT,OriginContentT>::IsTimedOut"
+  },
+  "0x1410af040": {
+    "name": "Origin::LSXEnumeration<lsx::QueryFriendsT,lsx::QueryFriendsResponseT,OriginFriendT>::IsTimedOut"
+  },
+  "0x1410af590": {
+    "name": "Origin::OriginSDK::Release"
+  },
+  "0x1410af6b0": {
+    "name": "Origin::OriginSDK::RequestAuthCode"
+  },
+  "0x1410af9a0": {
+    "name": "Origin::OriginSDK::RequestAuthCodeConvertData"
+  },
+  "0x1410affa0": {
+    "name": "Origin::OriginSDK::Shutdown"
+  },
+  "0x1410b0d70": {
+    "name": "Origin::OriginSDK::Update"
+  }
+}

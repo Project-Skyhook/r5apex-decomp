@@ -18,10 +18,10 @@ Compiler discovery order:
 from __future__ import annotations
 
 import argparse
-import glob
+import concurrent.futures
+import hashlib
 import json
 import os
-import re
 import struct
 import subprocess
 import sys
@@ -64,14 +64,12 @@ def find_msvc_cl(explicit_cl: str | None = None) -> tuple[Path | None, Path | No
     if env_cl and Path(env_cl).exists():
         return Path(env_cl), None, env_cl
 
-    # 1. Local exact toolchain under decomp/toolchain/
     local_hits = sorted(ROOT.glob("toolchain/**/Hostx64/x64/cl.exe")) + sorted(
         ROOT.glob("toolchain/**/x64/cl.exe")
     )
     if local_hits:
         return local_hits[0], None, f"local ({local_hits[0].parent.parent.parent.name})"
 
-    # 2. Installed Visual Studio toolsets (prefer 14.13 / 14.1x)
     candidates: list[tuple[int, str, Path, Path | None]] = []
     search_roots = [
         Path(r"C:\Program Files\Microsoft Visual Studio"),
@@ -81,7 +79,7 @@ def find_msvc_cl(explicit_cl: str | None = None) -> tuple[Path | None, Path | No
         if not base.exists():
             continue
         for cl in base.glob("*/*/VC/Tools/MSVC/*/bin/Hostx64/x64/cl.exe"):
-            ver = cl.parents[3].name  # e.g. 14.13.26128 or 14.44.35207
+            ver = cl.parents[3].name
             vcvars = cl.parents[6] / "Auxiliary" / "Build" / "vcvars64.bat"
             if ver.startswith("14.13"):
                 prio = 0
@@ -96,6 +94,27 @@ def find_msvc_cl(explicit_cl: str | None = None) -> tuple[Path | None, Path | No
     candidates.sort(key=lambda c: (c[0], c[1]))
     _prio, ver, cl, vcvars = candidates[0]
     return cl, vcvars, f"MSVC {ver}"
+
+
+def capture_vcvars_env(vcvars_path: Path | None) -> dict[str, str]:
+    """Run vcvars64.bat once and capture its environment dictionary for fast parallel cl.exe calls."""
+    env = os.environ.copy()
+    if not vcvars_path or not vcvars_path.exists():
+        return env
+    proc = subprocess.run(
+        f'call "{vcvars_path}" >nul && set',
+        shell=True,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        return env
+    captured = {}
+    for line in proc.stdout.splitlines():
+        if "=" in line:
+            k, v = line.split("=", 1)
+            captured[k] = v
+    return captured if captured else env
 
 
 def parse_directives(cpp_path: Path) -> tuple[list[str], list[dict]]:
@@ -136,7 +155,6 @@ def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
             return data[strtab_off + off : end].decode("latin1", errors="ignore")
         return raw8.rstrip(b"\x00").decode("latin1", errors="ignore")
 
-    # Sections (1-based index in COFF symbols)
     sec_off = 20 + opt_sz
     sections = []
     for i in range(num_sections):
@@ -146,7 +164,13 @@ def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
         sec_bytes = data[raw_ptr : raw_ptr + raw_sz] if raw_ptr and raw_sz else b""
         relocs = []
         if rel_ptr and num_rel:
-            for r in range(num_rel):
+            # Handle extended relocations (IMAGE_SCN_LNK_NRELOC_OVFL)
+            actual_num_rel = num_rel
+            start_r = 0
+            if (s_chars & 0x01000000) and num_rel == 0xFFFF:
+                actual_num_rel = struct.unpack_from("<I", data, rel_ptr)[0]
+                start_r = 1
+            for r in range(start_r, actual_num_rel):
                 r_vaddr, r_symidx, r_type = struct.unpack_from("<IIH", data, rel_ptr + r * 10)
                 relocs.append((r_vaddr, r_symidx, r_type))
         sections.append({
@@ -156,8 +180,8 @@ def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
             "chars": s_chars,
         })
 
-    # Symbols
     sym_names: dict[int, str] = {}
+    sym_data: dict[int, tuple[int, int]] = {}  # sym_idx -> (sec_num, val)
     symbols_by_sec: dict[int, list[tuple[int, str, int]]] = {}
     i = 0
     while i < num_syms:
@@ -165,7 +189,7 @@ def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
         name = read_name(data[off : off + 8])
         val, sec_num, sym_type, storage_cls, num_aux = struct.unpack_from("<IhHBB", data, off + 8)
         sym_names[i] = name
-        # Function symbols (storage class EXTERNAL=2 or STATIC=3, sec_num > 0)
+        sym_data[i] = (sec_num, val)
         if sec_num > 0 and storage_cls in (2, 3):
             is_code = (sections[sec_num - 1]["chars"] & 0x00000020) != 0
             if is_code and not name.startswith((".", "$")):
@@ -180,7 +204,6 @@ def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
         for idx, (val, name, _st) in enumerate(syms):
             end = syms[idx + 1][0] if idx + 1 < len(syms) else len(sec_bytes)
             fn_bytes = sec_bytes[val:end]
-            # Strip trailing int3/nop alignment padding only at end of section if needed
             mask = bytearray(len(fn_bytes))
             fn_relocs = []
             for r_vaddr, r_symidx, r_type in sec["relocs"]:
@@ -189,11 +212,18 @@ def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
                     r_sz = AMD64_REL_SIZES.get(r_type, 4)
                     for b_i in range(rel_off, min(rel_off + r_sz, len(mask))):
                         mask[b_i] = 1
+                    t_sec, t_val = sym_data.get(r_symidx, (0, 0))
+                    const_bytes = None
+                    if t_sec > 0 and (sections[t_sec - 1]["chars"] & 0x00000040):
+                        # Initialized data (.rdata constant like __real@...)
+                        sb = sections[t_sec - 1]["bytes"]
+                        const_bytes = sb[t_val : t_val + 16]
                     fn_relocs.append({
                         "offset": rel_off,
                         "size": r_sz,
                         "type": r_type,
                         "target": sym_names.get(r_symidx, f"sym#{r_symidx}"),
+                        "const_bytes": const_bytes,
                     })
             result[name] = {
                 "bytes": fn_bytes,
@@ -211,24 +241,34 @@ def compile_unit(
     obj_path: Path,
     flags: list[str],
     include_dirs: list[Path],
+    env: dict[str, str] | None = None,
 ) -> tuple[bool, str]:
     obj_path.parent.mkdir(parents=True, exist_ok=True)
-    inc_args = [f'/I"{d}"' for d in include_dirs]
-    cl_cmd = f'"{cl_path}" ' + " ".join(flags) + " " + " ".join(inc_args) + f' /Fo"{obj_path}" "{cpp_path}"'
-    if vcvars_path and vcvars_path.exists():
-        # Run via cmd with vcvars64 to set INCLUDE/LIB for Windows/CRT headers
-        full_cmd = f'call "{vcvars_path}" >nul && {cl_cmd}'
-        proc = subprocess.run(full_cmd, shell=True, capture_output=True, text=True)
-    else:
-        proc = subprocess.run(cl_cmd, shell=True, capture_output=True, text=True)
+    if env is None:
+        env = capture_vcvars_env(vcvars_path)
+    cmd = (
+        [str(cl_path)]
+        + flags
+        + [f"/I{d}" for d in include_dirs]
+        + [f"/Fo{obj_path}", str(cpp_path)]
+    )
+    proc = subprocess.run(cmd, env=env, capture_output=True, text=True)
     out = (proc.stdout + "\n" + proc.stderr).strip()
     return proc.returncode == 0, out
 
 
-def compare_bytes(target: bytes, compiled: bytes, reloc_mask: bytes) -> dict:
-    # Trim trailing 0xCC/0x90 padding from compiled if target is shorter and extra bytes are padding
+def compare_bytes(
+    target: bytes,
+    compiled: bytes,
+    reloc_mask: bytes,
+    relocs: list[dict] | None = None,
+    rva: int | None = None,
+    raw_exe: bytes | None = None,
+    secs: dict | None = None,
+) -> dict:
     c_bytes = compiled
     c_mask = reloc_mask
+    # Trim trailing 0xCC/0x90 alignment padding if compiled section is padded past target
     if len(c_bytes) > len(target) and all(b in (0xCC, 0x90) for b in c_bytes[len(target):]):
         c_bytes = c_bytes[: len(target)]
         c_mask = c_mask[: len(target)]
@@ -243,15 +283,38 @@ def compare_bytes(target: bytes, compiled: bytes, reloc_mask: bytes) -> dict:
         else:
             mismatches.append((i, target[i], c_bytes[i]))
 
-    exact = (len(target) == len(c_bytes)) and (len(mismatches) == 0)
+    # Verify float/xmm .rdata constants referenced via REL32 relocations match target binary's constant values
+    const_mismatches = []
+    if relocs and rva is not None and raw_exe is not None and secs is not None and len(mismatches) == 0 and len(target) == len(c_bytes):
+        s_rdata = secs.get(".rdata")
+        if s_rdata:
+            for rel in relocs:
+                tname = rel["target"]
+                cb = rel.get("const_bytes")
+                if cb and (tname.startswith("__real@") or tname.startswith("__xmm@")):
+                    ro = rel["offset"]
+                    if ro + 4 <= len(target):
+                        disp = struct.unpack_from("<i", target, ro)[0]
+                        # REL32_N adjusts RIP end by N bytes
+                        adj = max(0, rel["type"] - 0x0004)
+                        tgt_rva = rva + ro + 4 + adj + disp
+                        if s_rdata.VirtualAddress <= tgt_rva < s_rdata.VirtualAddress + s_rdata.SizeOfRawData:
+                            off = s_rdata.PointerToRawData + (tgt_rva - s_rdata.VirtualAddress)
+                            check_len = 16 if tname.startswith("__xmm@") else (8 if len(tname) > 15 else 4)
+                            exe_val = raw_exe[off : off + check_len]
+                            if exe_val != cb[:check_len]:
+                                const_mismatches.append((tname, exe_val.hex(), cb[:check_len].hex()))
+
+    exact = (len(target) == len(c_bytes)) and (len(mismatches) == 0) and (len(const_mismatches) == 0)
     pct = round((matched_bytes / max_n) * 100.0, 2)
     return {
         "exact": exact,
-        "match_pct": 100.0 if exact else pct,
+        "match_pct": 100.0 if exact else (min(pct, 99.9) if const_mismatches else pct),
         "target_size": len(target),
         "compiled_size": len(c_bytes),
-        "mismatch_count": len(mismatches) + abs(len(target) - len(c_bytes)),
+        "mismatch_count": len(mismatches) + abs(len(target) - len(c_bytes)) + len(const_mismatches),
         "first_mismatches": mismatches[:8],
+        "const_mismatches": const_mismatches,
     }
 
 
@@ -262,22 +325,26 @@ def format_asm_diff(va: int, target: bytes, compiled: bytes) -> str:
     lines = ["  Target (r5apex.exe)                          | Compiled (.obj)"]
     lines.append("  " + "-" * 44 + " + " + "-" * 44)
     rows = max(len(t_ins), len(c_ins))
-    for i in range(min(rows, 40)):
+    for i in range(min(rows, 50)):
         left = f"+{t_ins[i].address - va:03x} {t_ins[i].mnemonic:8s} {t_ins[i].op_str}" if i < len(t_ins) else ""
         right = f"+{c_ins[i].address - va:03x} {c_ins[i].mnemonic:8s} {c_ins[i].op_str}" if i < len(c_ins) else ""
         mark = " " if (i < len(t_ins) and i < len(c_ins) and t_ins[i].mnemonic == c_ins[i].mnemonic and t_ins[i].op_str == c_ins[i].op_str) else "!"
         lines.append(f"{mark} {left:44s} | {right}")
-    if rows > 40:
-        lines.append(f"  ... ({rows - 40} more instructions)")
+    if rows > 50:
+        lines.append(f"  ... ({rows - 50} more instructions)")
     return "\n".join(lines)
 
 
 def main():
+    t0 = time.time()
     parser = argparse.ArgumentParser(description="Compile and verify r5apex.exe matching C++ units.")
     parser.add_argument("units", nargs="*", help="Specific .cpp files to verify (default: all under src/)")
     parser.add_argument("--cl", default=None, help="Explicit path to MSVC x64 cl.exe")
     parser.add_argument("--verbose", "-v", action="store_true", help="Show ASM diff for non-matching functions")
+    parser.add_argument("--quiet", "-q", action="store_true", help="Only print failures and summary")
     parser.add_argument("--no-export", action="store_true", help="Skip refreshing dashboard/data/progress.json")
+    parser.add_argument("--check-only", action="store_true", help="Verify specified units without writing match_results.json or progress.json")
+    parser.add_argument("--jobs", "-j", type=int, default=max(2, (os.cpu_count() or 4)), help="Parallel compile jobs")
     args = parser.parse_args()
 
     cfg = load_config()
@@ -291,18 +358,13 @@ def main():
         print("[verify] ERROR: No MSVC x64 cl.exe found. Install VS Build Tools or pass --cl.")
         sys.exit(1)
 
-    print(f"[verify] Compiler: {cl_label} ({cl_path})")
-    if "14.13" not in cl_label:
-        print(
-            "[verify] NOTE: Target binary was built with MSVC 14.13 (VS 2017 15.6). "
-            "Using a newer MSVC works for setup & simple functions, but exact 14.13 is "
-            "recommended for strict byte-for-byte codegen parity (see decomp/README.md)."
-        )
+    print(f"[verify] Compiler: {cl_label}")
+    msvc_env = capture_vcvars_env(vcvars_path)
 
-    # Load binary .text and function catalog
     pe = pefile.PE(str(exe_path), fast_load=True)
     img_base = pe.OPTIONAL_HEADER.ImageBase
-    s_text = next(s for s in pe.sections if s.Name.startswith(b".text"))
+    secs = {s.Name.rstrip(b"\x00").decode("latin1"): s for s in pe.sections}
+    s_text = secs[".text"]
     raw = exe_path.read_bytes()
     text_va = s_text.VirtualAddress
     text_bytes = raw[s_text.PointerToRawData : s_text.PointerToRawData + s_text.SizeOfRawData]
@@ -313,27 +375,44 @@ def main():
         for f in db["functions"]:
             func_by_va[int(f["va"], 16)] = f
 
-    # Collect .cpp files
     if args.units:
         cpp_files = [Path(u).resolve() for u in args.units]
     else:
         cpp_files = sorted(src_dir.rglob("*.cpp"))
 
     default_flags = list(cfg["expected_compiler"]["default_flags"])
-    include_dirs = [src_dir, src_dir / "common"]
+    include_dirs = [src_dir, src_dir / "common", src_dir / "public"]
 
-    results_map: dict[str, dict] = {}
-    total_checked = 0
-    total_exact = 0
-    compile_errors = 0
-
+    work_items = []
     for cpp in cpp_files:
         extra_flags, directives = parse_directives(cpp)
         if not directives:
             continue
-        rel_cpp = str(cpp.relative_to(ROOT)).replace("\\", "/")
         obj_path = build_dir / "obj" / cpp.relative_to(src_dir).with_suffix(".obj")
-        ok, out = compile_unit(cl_path, vcvars_path, cpp, obj_path, default_flags + extra_flags, include_dirs)
+        work_items.append((cpp, obj_path, default_flags + extra_flags, directives))
+
+    def _compile_task(item):
+        cpp, obj_path, flags, directives = item
+        ok, out = compile_unit(cl_path, None, cpp, obj_path, flags, include_dirs, env=msvc_env)
+        return cpp, obj_path, directives, ok, out
+
+    compiled_results = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(args.jobs, max(1, len(work_items)))) as ex:
+        for res in ex.map(_compile_task, work_items):
+            compiled_results.append(res)
+
+    # Preserve previously verified results when running on a subset of units
+    res_path = build_dir / "match_results.json"
+    results_map: dict[str, dict] = {}
+    if args.units and res_path.exists():
+        results_map = json.loads(res_path.read_text(encoding="utf-8")).get("functions", {})
+
+    total_checked = 0
+    total_exact = 0
+    compile_errors = 0
+
+    for cpp, obj_path, directives, ok, out in compiled_results:
+        rel_cpp = str(cpp.relative_to(ROOT)).replace("\\", "/")
         if not ok:
             compile_errors += 1
             print(f"[verify] COMPILE FAILED: {rel_cpp}\n{out}")
@@ -355,15 +434,20 @@ def main():
 
             fn_meta = func_by_va.get(va)
             rva = va - img_base
-            if fn_meta:
-                target_sz = fn_meta["size"]
-            else:
-                target_sz = len(obj_syms[sym]["bytes"])
+            target_sz = fn_meta["size"] if fn_meta else len(obj_syms[sym]["bytes"])
 
             t_off = rva - text_va
             target_bytes = text_bytes[t_off : t_off + target_sz]
             comp = obj_syms[sym]
-            cmp_res = compare_bytes(target_bytes, comp["bytes"], comp["reloc_mask"])
+            cmp_res = compare_bytes(
+                target_bytes,
+                comp["bytes"],
+                comp["reloc_mask"],
+                relocs=comp["relocs"],
+                rva=rva,
+                raw_exe=raw,
+                secs=secs,
+            )
 
             if cmp_res["exact"]:
                 total_exact += 1
@@ -371,10 +455,13 @@ def main():
             else:
                 tag = f"DIFF ({cmp_res['match_pct']:.1f}%)"
 
-            print(
-                f"  [{tag:13s}] {va_hex} {sym} "
-                f"(target={cmp_res['target_size']}B, compiled={cmp_res['compiled_size']}B, relocs={len(comp['relocs'])})"
-            )
+            if not args.quiet or not cmp_res["exact"]:
+                print(
+                    f"  [{tag:13s}] {va_hex} {sym} "
+                    f"(target={cmp_res['target_size']}B, compiled={cmp_res['compiled_size']}B, relocs={len(comp['relocs'])})"
+                )
+                if cmp_res["const_mismatches"]:
+                    print(f"    const mismatches: {cmp_res['const_mismatches']}")
             if not cmp_res["exact"] and args.verbose:
                 print(format_asm_diff(va, target_bytes, comp["bytes"]))
 
@@ -394,23 +481,34 @@ def main():
                 "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             }
 
-    build_dir.mkdir(parents=True, exist_ok=True)
-    out_results = {
-        "compiler": cl_label,
-        "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "total_checked": total_checked,
-        "total_exact": total_exact,
-        "compile_errors": compile_errors,
-        "functions": results_map,
-    }
-    res_path = build_dir / "match_results.json"
-    res_path.write_text(json.dumps(out_results, indent=2), encoding="utf-8")
-    print(f"[verify] Summary: {total_exact}/{total_checked} exact byte matches ({compile_errors} compile errors).")
+    if not args.check_only:
+        build_dir.mkdir(parents=True, exist_ok=True)
+        exact_all = sum(1 for v in results_map.values() if v.get("exact"))
+        out_results = {
+            "compiler": cl_label,
+            "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "total_checked": len(results_map),
+            "total_exact": exact_all,
+            "compile_errors": compile_errors,
+            "functions": results_map,
+        }
+        res_path.write_text(json.dumps(out_results, indent=2), encoding="utf-8")
+        print(
+            f"[verify] Summary: {total_exact}/{total_checked} exact byte matches in this run "
+            f"({exact_all} total exact, {compile_errors} compile errors) in {time.time() - t0:.2f}s."
+        )
 
-    if not args.no_export:
-        export_script = ROOT / "tools" / "export_dashboard_data.py"
-        if export_script.exists():
-            subprocess.run([sys.executable, str(export_script)], check=False)
+        if not args.no_export:
+            export_script = ROOT / "tools" / "export_dashboard_data.py"
+            if export_script.exists():
+                subprocess.run([sys.executable, str(export_script)], check=False)
+    else:
+        print(
+            f"[verify] Check-only: {total_exact}/{total_checked} exact byte matches "
+            f"({compile_errors} compile errors) in {time.time() - t0:.2f}s."
+        )
+        if compile_errors > 0 or total_exact < total_checked:
+            sys.exit(1)
 
 
 if __name__ == "__main__":

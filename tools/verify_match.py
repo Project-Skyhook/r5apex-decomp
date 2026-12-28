@@ -119,15 +119,20 @@ def capture_vcvars_env(vcvars_path: Path | None) -> dict[str, str]:
     return captured if captured else env
 
 
-def parse_directives(cpp_path: Path) -> tuple[list[str], list[dict]]:
-    """Parse // @decomp-flags and // @decomp directives from a .cpp file."""
+def parse_directives(cpp_path: Path) -> tuple[list[str], list[str], list[dict]]:
+    """Parse // @decomp-flags, // @decomp-remove-flag(s), and // @decomp directives from a .cpp file."""
     txt = cpp_path.read_text(encoding="utf-8", errors="ignore")
     extra_flags: list[str] = []
+    remove_flags: list[str] = []
     funcs: list[dict] = []
 
     for line in txt.splitlines():
         s = line.strip()
-        if s.startswith("// @decomp-flags"):
+        if s.startswith("// @decomp-remove-flags"):
+            remove_flags.extend(s[len("// @decomp-remove-flags"):].strip().split())
+        elif s.startswith("// @decomp-remove-flag"):
+            remove_flags.extend(s[len("// @decomp-remove-flag"):].strip().split())
+        elif s.startswith("// @decomp-flags"):
             extra_flags.extend(s[len("// @decomp-flags"):].strip().split())
         elif s.startswith("// @decomp "):
             kv_str = s[len("// @decomp "):].strip()
@@ -138,7 +143,7 @@ def parse_directives(cpp_path: Path) -> tuple[list[str], list[dict]]:
                     entry[k.strip()] = v.strip()
             if "va" in entry and "symbol" in entry:
                 funcs.append(entry)
-    return extra_flags, funcs
+    return extra_flags, remove_flags, funcs
 
 
 def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
@@ -409,11 +414,13 @@ def main():
 
     work_items = []
     for cpp in cpp_files:
-        extra_flags, directives = parse_directives(cpp)
+        extra_flags, remove_flags, directives = parse_directives(cpp)
         if not directives:
             continue
+        remove_set = set(remove_flags)
+        unit_flags = [f for f in default_flags if f not in remove_set] + extra_flags
         obj_path = build_dir / "obj" / cpp.relative_to(src_dir).with_suffix(".obj")
-        work_items.append((cpp, obj_path, default_flags + extra_flags, directives))
+        work_items.append((cpp, obj_path, unit_flags, directives))
 
     def _compile_task(item):
         cpp, obj_path, flags, directives = item

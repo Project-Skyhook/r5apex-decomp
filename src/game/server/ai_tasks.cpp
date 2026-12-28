@@ -1,0 +1,168 @@
+#include "tier0/platform.h"
+
+namespace AITasks
+{
+extern "C" void** g_TaskMap_165DB08B8;
+extern "C" const char* g_TaskNames_165DB08C0[153];
+extern "C" void InsertTask_1401B4CB0(void*, const char*, const int&);
+
+template<int id>
+static FORCEINLINE void RegisterTask(const char* name)
+{
+    void* map = *g_TaskMap_165DB08B8;
+    InsertTask_1401B4CB0(map, name, id);
+    g_TaskNames_165DB08C0[id] = name;
+}
+}
+
+// @decomp va=0x140caabc0 symbol=RegisterAITasks status=matched name=sub_140caabc0 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void RegisterAITasks()
+{
+    AITasks::RegisterTask<0>("TASK_INVALID");
+    AITasks::RegisterTask<3>("TASK_ANNOUNCE_ATTACK");
+    AITasks::RegisterTask<1>("TASK_RESET_ACTIVITY");
+    AITasks::RegisterTask<2>("TASK_WAIT");
+    AITasks::RegisterTask<4>("TASK_WAIT_WHILE_FACING_ENEMY");
+    AITasks::RegisterTask<5>("TASK_WAIT_PVS");
+    AITasks::RegisterTask<6>("TASK_NOTIFY_ENEMY_ELUDED");
+    AITasks::RegisterTask<7>("TASK_MOVE_AWAY_PATH");
+    AITasks::RegisterTask<8>("TASK_SET_PATH_CLUSTER_EXCLUDE");
+    AITasks::RegisterTask<9>("TASK_GET_PATH_AWAY_FROM_BEST_SOUND");
+    AITasks::RegisterTask<10>("TASK_GET_PATH_TO_ENEMY");
+    AITasks::RegisterTask<11>("TASK_GET_PATH_TO_ENEMY_LKP");
+    AITasks::RegisterTask<12>("TASK_GET_PATH_TO_ENEMY_LKP_LOS");
+    AITasks::RegisterTask<16>("TASK_GET_PATH_TO_RANGE_ENEMY_LKP_LOS");
+    AITasks::RegisterTask<13>("TASK_GET_PATH_TO_ENEMY_CORPSE");
+    AITasks::RegisterTask<14>("TASK_GET_PATH_TO_SQUAD_LEADER_GOAL");
+    AITasks::RegisterTask<15>("TASK_GET_PATH_TO_SQUAD_ASSIGNED_NODE");
+    AITasks::RegisterTask<17>("TASK_GET_PATH_OFF_OF_NPC");
+    AITasks::RegisterTask<18>("TASK_GET_PATH_TO_HINTNODE");
+    AITasks::RegisterTask<19>("TASK_GET_PATH_TO_NEXT_SEARCH_POINT");
+    AITasks::RegisterTask<20>("TASK_GET_PATH_TO_INITIATE_SYNCED_MELEE");
+    AITasks::RegisterTask<21>("TASK_GET_RUNAWAY_PATH_FROM_ENEMY");
+    AITasks::RegisterTask<22>("TASK_RESERVE_NEXT_SEARCH_POINT");
+    AITasks::RegisterTask<23>("TASK_INIT_SEARCH_PATH");
+    AITasks::RegisterTask<24>("TASK_STORE_POSITION_IN_SAVEPOSITION");
+    AITasks::RegisterTask<25>("TASK_STORE_BESTSOUND_IN_SAVEPOSITION");
+    AITasks::RegisterTask<26>("TASK_STORE_BESTSOUND_REACTORIGIN_IN_SAVEPOSITION");
+    AITasks::RegisterTask<27>("TASK_STORE_ENEMY_POSITION_IN_SAVEPOSITION");
+    AITasks::RegisterTask<28>("TASK_STORE_CORPSE_POSITION_IN_SAVEPOSITION");
+    AITasks::RegisterTask<32>("TASK_GET_PATH_TO_SAVEPOSITION");
+    AITasks::RegisterTask<33>("TASK_GET_PATH_TO_SAVEPOSITION_LOS");
+    AITasks::RegisterTask<35>("TASK_GET_PATH_TO_BESTSOUND");
+    AITasks::RegisterTask<34>("TASK_GET_PATH_TO_RANDOM_NODE");
+    AITasks::RegisterTask<36>("TASK_MOVE_PATH");
+    AITasks::RegisterTask<37>("TASK_SPRINT_PATH");
+    AITasks::RegisterTask<38>("TASK_SPRINT_RUNAWAY_PATH");
+    AITasks::RegisterTask<39>("TASK_RUN_PATH");
+    AITasks::RegisterTask<40>("TASK_WALK_PATH");
+    AITasks::RegisterTask<41>("TASK_SPRINT_PATH_TIMED");
+    AITasks::RegisterTask<42>("TASK_STRAFE_PATH");
+    AITasks::RegisterTask<43>("TASK_CLEAR_MOVE_WAIT");
+    AITasks::RegisterTask<44>("TASK_DISABLE_ARRIVAL_ONCE");
+    AITasks::RegisterTask<45>("TASK_BIG_FLINCH");
+    AITasks::RegisterTask<46>("TASK_FACE_IDEAL");
+    AITasks::RegisterTask<47>("TASK_FACE_REASONABLE");
+    AITasks::RegisterTask<48>("TASK_FACE_PLAYER");
+    AITasks::RegisterTask<49>("TASK_FACE_ENEMY");
+    AITasks::RegisterTask<50>("TASK_FACE_ENEMY_STRICT");
+    AITasks::RegisterTask<51>("TASK_FACE_ENEMY_IF_HAS_LOS");
+    AITasks::RegisterTask<52>("TASK_SET_WEAPON_BLOCKED_TIMER");
+    AITasks::RegisterTask<53>("TASK_AIM_AT_ENEMY");
+    AITasks::RegisterTask<54>("TASK_FACE_HINTNODE");
+    AITasks::RegisterTask<55>("TASK_PLAY_HINT_ACTIVITY");
+    AITasks::RegisterTask<56>("TASK_FACE_SAVEPOSITION");
+    AITasks::RegisterTask<57>("TASK_LOOKAT_ENEMY");
+    AITasks::RegisterTask<58>("TASK_LOOKAT_SAVEPOSITION");
+    AITasks::RegisterTask<59>("TASK_SET_IDEAL_YAW_TO_CURRENT");
+    AITasks::RegisterTask<60>("TASK_RANGE_ATTACK1");
+    AITasks::RegisterTask<61>("TASK_RANGE_ATTACK2");
+    AITasks::RegisterTask<62>("TASK_MELEE_ATTACK1");
+    AITasks::RegisterTask<63>("TASK_MELEE_CHARGE");
+    AITasks::RegisterTask<64>("TASK_MELEE_DIRECTIONAL_ATTACK");
+    AITasks::RegisterTask<65>("TASK_SPECIAL_ATTACK");
+    AITasks::RegisterTask<66>("TASK_MELEE_RAM");
+    AITasks::RegisterTask<67>("TASK_WAIT_BETWEEN_BURSTS");
+    AITasks::RegisterTask<68>("TASK_WAIT_UNTIL_ATTACK_READY");
+    AITasks::RegisterTask<69>("TASK_RANGE_ATTACK1_EVASIVE");
+    AITasks::RegisterTask<70>("TASK_RELOAD");
+    AITasks::RegisterTask<71>("TASK_SET_RUNNING_FROM_ENEMY");
+    AITasks::RegisterTask<72>("TASK_CLEAR_HINTNODE");
+    AITasks::RegisterTask<73>("TASK_LOCK_HINTNODE");
+    AITasks::RegisterTask<74>("TASK_SET_ACTIVITY");
+    AITasks::RegisterTask<75>("TASK_WAIT_FOR_ACTIVITY_TO_FINISH");
+    AITasks::RegisterTask<76>("TASK_SET_IDLE_ACTIVITY");
+    AITasks::RegisterTask<77>("TASK_RANDOMIZE_FRAMERATE");
+    AITasks::RegisterTask<78>("TASK_SET_SCHEDULE");
+    AITasks::RegisterTask<79>("TASK_SET_FAIL_SCHEDULE");
+    AITasks::RegisterTask<80>("TASK_SET_TOLERANCE_DISTANCE");
+    AITasks::RegisterTask<81>("TASK_SET_STOP_AT_GOAL");
+    AITasks::RegisterTask<82>("TASK_SET_ROUTE_SEARCH_TIME");
+    AITasks::RegisterTask<83>("TASK_CLEAR_FAIL_SCHEDULE");
+    AITasks::RegisterTask<84>("TASK_PLAY_SEQUENCE");
+    AITasks::RegisterTask<85>("TASK_PLAY_SEQUENCE_FACE_ENEMY");
+    AITasks::RegisterTask<86>("TASK_PLAY_REACTION_SEQUENCE");
+    AITasks::RegisterTask<87>("TASK_FIND_COVER_FROM_BEST_SOUND");
+    AITasks::RegisterTask<88>("TASK_FIND_COVER_FROM_ENEMY");
+    AITasks::RegisterTask<89>("TASK_FIND_COVER_FROM_ENEMY_WITHIN_RADIUS");
+    AITasks::RegisterTask<90>("TASK_FIND_COVER_FROM_ENEMY_LIMITLESS");
+    AITasks::RegisterTask<91>("TASK_FIND_LATERAL_COVER_FROM_ENEMY");
+    AITasks::RegisterTask<92>("TASK_FIND_BACKAWAY_FROM_SAVEPOSITION");
+    AITasks::RegisterTask<93>("TASK_FIND_SAFE_HINT_FROM_ENEMY");
+    AITasks::RegisterTask<94>("TASK_FIND_HIGH_GROUND_NODE_FROM_ORIGIN");
+    AITasks::RegisterTask<95>("TASK_DIE");
+    AITasks::RegisterTask<96>("TASK_WAIT_FOR_SCRIPT_ANIM_END");
+    AITasks::RegisterTask<97>("TASK_WAIT_FOR_SYNCED_MELEE_ANIM_END");
+    AITasks::RegisterTask<99>("TASK_WAIT_RANDOM");
+    AITasks::RegisterTask<100>("TASK_WAIT_INDEFINITE");
+    AITasks::RegisterTask<101>("TASK_STOP_MOVING");
+    AITasks::RegisterTask<102>("TASK_REMEMBER");
+    AITasks::RegisterTask<103>("TASK_FORGET");
+    AITasks::RegisterTask<104>("TASK_ARRIVAL_ANIMATION");
+    AITasks::RegisterTask<105>("TASK_SET_ADJUST_MOVE_SPEED_TO_SQUAD");
+    AITasks::RegisterTask<106>("TASK_WAIT_FOR_MOVEMENT");
+    AITasks::RegisterTask<107>("TASK_WAIT_FOR_MOVEMENT_CHASE");
+    AITasks::RegisterTask<108>("TASK_WAIT_FOR_MOVEMENT_STEP");
+    AITasks::RegisterTask<109>("TASK_WAIT_FOR_MOVEMENT_FACE_TARGET_AT_END");
+    AITasks::RegisterTask<110>("TASK_FALL_TO_GROUND");
+    AITasks::RegisterTask<111>("TASK_WANDER");
+    AITasks::RegisterTask<112>("TASK_GATHER_CONDITIONS");
+    AITasks::RegisterTask<113>("TASK_ADD_HEALTH");
+    AITasks::RegisterTask<116>("TASK_PRE_SCRIPT");
+    AITasks::RegisterTask<118>("TASK_DODGE");
+    AITasks::RegisterTask<117>("TASK_DISPLACE_FROM_DANGEROUS_AREA");
+    AITasks::RegisterTask<119>("TASK_DODGE_PATH");
+    AITasks::RegisterTask<120>("TASK_STRAFE_DODGE");
+    AITasks::RegisterTask<121>("TASK_STRAFE_SLIDE");
+    AITasks::RegisterTask<122>("TASK_CIRCLE_STRAFE_PATH");
+    AITasks::RegisterTask<123>("TASK_ATTACK_RUN_PATH");
+    AITasks::RegisterTask<124>("TASK_REFRESH_REACT_TO_SOUND");
+    AITasks::RegisterTask<125>("TASK_SCRIPTED_DIALOGUE");
+    AITasks::RegisterTask<126>("TASK_SET_NPC_FLAG");
+    AITasks::RegisterTask<127>("TASK_CLEAR_NPC_FLAG");
+    AITasks::RegisterTask<128>("TASK_GET_PATH_TO_THROWABLE_OBJECT");
+    AITasks::RegisterTask<129>("TASK_GET_PATH_TO_SHOOTING_COVER");
+    AITasks::RegisterTask<130>("TASK_ALIGN_WITH_SHOOTING_COVER_IDEAL_YAW");
+    AITasks::RegisterTask<131>("TASK_SET_SHOOTING_COVER_ACTIVITY");
+    AITasks::RegisterTask<132>("TASK_SET_ADVANCE_FROM_SHOOTING_COVER_ACTIVITY");
+    AITasks::RegisterTask<133>("TASK_SET_RETREAT_TO_SHOOTING_COVER_ACTIVITY");
+    AITasks::RegisterTask<134>("TASK_BEGIN_SHOOTING_COVER_BURST_FIRE");
+    AITasks::RegisterTask<135>("TASK_GET_PATH_TO_BATTLE_LOCATION");
+    AITasks::RegisterTask<136>("TASK_FACE_BLOCKING_PHYS_ENT");
+    AITasks::RegisterTask<137>("TASK_KNOCK_AWAY_PHYS_ENTS");
+    AITasks::RegisterTask<138>("TASK_BLOCK_DAMAGE");
+    AITasks::RegisterTask<139>("TASK_WAIT_FOR_BLOCK");
+    AITasks::RegisterTask<140>("TASK_CANT_FOLLOW");
+    AITasks::RegisterTask<141>("TASK_FACE_FOLLOW_TARGET");
+    AITasks::RegisterTask<142>("TASK_MOVE_TO_FOLLOW_POSITION");
+    AITasks::RegisterTask<143>("TASK_GET_PATH_TO_FOLLOW_POSITION");
+    AITasks::RegisterTask<144>("TASK_SET_FOLLOW_TARGET_MARK");
+    AITasks::RegisterTask<145>("TASK_FOLLOWER_FACE_TACTICAL");
+    AITasks::RegisterTask<146>("TASK_SET_FOLLOW_DELAY");
+    AITasks::RegisterTask<147>("TASK_GET_PATH_TO_FOLLOW_POINT");
+    AITasks::RegisterTask<148>("TASK_ARRIVE_AT_FOLLOW_POINT");
+    AITasks::RegisterTask<149>("TASK_SET_FOLLOW_POINT_STAND_SCHEDULE");
+    AITasks::RegisterTask<150>("TASK_BEGIN_STAND_AT_WAIT_POINT");
+    AITasks::RegisterTask<151>("TASK_GET_PATH_TO_ASSAULT_POINT");
+    AITasks::RegisterTask<152>("TASK_FACE_ASSAULT_POINT");
+}

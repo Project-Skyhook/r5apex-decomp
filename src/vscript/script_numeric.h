@@ -247,4 +247,54 @@ static FORCEINLINE int TestInstance(VM* vm, const void* type, Method method)
     SQ_HandleError_141055B50(shared->errorHandler, vm);
     return -1;
 }
+
+// At these call sites the VM is still in RCX when we check the instance.
+extern "C" void* SQ_CheckInstance_141056980(VM*, Value*, const void*);
+extern "C" void SQ_ReportError_1408DDB70(const char*);
+
+static FORCEINLINE int ReadIntField(VM* vm, const void* type, const char* error,
+                                     u32 dataOffset, u32 fieldOffset)
+{
+    Value arg = vm->args[1];
+    void* instance;
+    int value;
+    if (arg.type != 0x1000001 && (instance = SQ_CheckInstance_141056980(vm, &arg, type)))
+    {
+        auto data = static_cast<u8**>(instance)[dataOffset / sizeof(void*)];
+        value = *reinterpret_cast<int*>(data + fieldOffset);
+    }
+    else
+    {
+        SQ_ReportError_1408DDB70(error);
+        value = 0;
+    }
+    Value& result = arg;
+    result.object = nullptr;
+    result.tag = 0x05000002;
+    result.integer = value;
+    return Push(vm, result);
+}
+
+static FORCEINLINE int ReadFloatField(VM* vm, const void* type, const char* error,
+                                     u32 dataOffset, u32 fieldOffset)
+{
+    Value arg = vm->args[1];
+    void* instance;
+    float value;
+    if (arg.type != 0x1000001 && (instance = SQ_CheckInstance_141056980(vm, &arg, type)))
+    {
+        auto data = static_cast<u8**>(instance)[dataOffset / sizeof(void*)];
+        value = *reinterpret_cast<float*>(data + fieldOffset);
+    }
+    else
+    {
+        SQ_ReportError_1408DDB70(error);
+        value = 0;
+    }
+    Value& result = arg;
+    std::memset(&result.object, 0, sizeof(result.object));
+    result.tag = 0x05000004;
+    result.number = value;
+    return Push(vm, result);
+}
 }

@@ -1,19 +1,10 @@
 // @decomp-flags /fp:precise
 // Particle operator attribute queries, parameter initialization, and SIMD simulation operators.
 
-#include <stdint.h>
+#include "tier0/platform.h"
 #include <stddef.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
-
-typedef uint8_t u8;
-typedef uint16_t u16;
-typedef uint32_t u32;
-typedef uint64_t u64;
-typedef int32_t s32;
-typedef int64_t s64;
-typedef float f32;
-typedef double f64;
 
 struct Vector3 {
     f32 x, y, z;
@@ -422,22 +413,33 @@ extern "C" void C_OP_SetControlPointToCenter_vfunc_14(u8* self, u8* pParticles) 
     CParticleCollection_SetControlPoint(pParticles, *(s32*)(self + 0x70), &center);
 }
 
-// @decomp va=0x140af7180 symbol=C_OP_RenderRope_vfunc_1 status=cleaned name=C_OP_RenderRope::vfunc_1 subsys=particles
-extern "C" void C_OP_RenderRope_vfunc_1(u8* self) {
-    s32 nSubdiv = *(s32*)(self + 0xb0);
-    if (nSubdiv <= 0) {
-        nSubdiv = 1;
-        *(s32*)(self + 0xb0) = 1;
-    }
-    if (*(f32*)(self + 0xb8) <= 0.0f) {
-        *(f32*)(self + 0xb8) = 1.0f;
-    }
-    *(f32*)(self + 0xec) = (f32)(1.0 / (f64)nSubdiv);
-    if ((self[0xcc] || self[0xcd] || self[0xce]) && *(s32*)(self + 0xc4) > -1 && *(s32*)(self + 0xc8) > -1) {
-        self[0xf0] = 1;
-    } else {
-        self[0xf0] = 0;
-    }
+struct RopeRenderParams
+{
+    u8 reserved[0xb0];
+    int subdivisions;
+    int padding;
+    float texelSizeInUnits;
+    u8 reservedBC[8];
+    int scaleCP1, scaleCP2;
+    bool scaleByDistance, scaleScrollByDistance, scaleOffsetByDistance;
+    u8 reservedCF[0x1d];
+    float tStep;
+    bool usesCPScaling;
+};
+
+// @decomp va=0x140af7180 symbol=C_OP_RenderRope_InitParams status=cleaned name=C_OP_RenderRope::vfunc_1 subsys=particles
+extern "C" DECOMP_NOINLINE void C_OP_RenderRope_InitParams(RopeRenderParams* self, void*)
+{
+    if (self->subdivisions <= 0)
+        self->subdivisions = 1;
+    if (self->texelSizeInUnits <= 0)
+        self->texelSizeInUnits = 1.0f;
+    self->tStep = float(1.0 / self->subdivisions);
+    if ((self->scaleByDistance || self->scaleScrollByDistance || self->scaleOffsetByDistance)
+        && self->scaleCP1 > -1 && self->scaleCP2 > -1)
+        self->usesCPScaling = true;
+    else
+        self->usesCPScaling = false;
 }
 
 // @decomp va=0x140bc0e70 symbol=CParticleSystemQuery_vfunc_24 status=cleaned name=CParticleSystemQuery::vfunc_24 subsys=particles
@@ -665,7 +667,7 @@ extern "C" s32 CAnimState_RemapAct2C(u8* self, s32 nAct) {
     u8* pEnt = *(u8**)(self + 0x1c0);
     if (pEnt && CPlayer_GetActiveWeaponAttr(pEnt)) {
         if (((nAct - 0x2c) & ~2) == 0) {
-            return 0xf0;
+            nAct = 0xf0;
         }
     }
     return nAct;

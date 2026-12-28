@@ -1,4 +1,4 @@
-// @decomp-flags /fp:precise /d2ssa-sdsu-trees-
+// @decomp-flags /fp:precise
 #include "mathlib/vector.h"
 
 namespace ServerEntityVariants
@@ -73,26 +73,22 @@ extern "C" DECOMP_NOINLINE void ServerCombatChar_SetSelectedOffhand(
         RaiseError_1408DDB70("SetSelectedOffhand(): Invalid weapon slot specified: %d", nSlot);
         return;
     }
-    if (!pEnt)
+    OffhandWeapon* pWep;
+    if (pEnt && (pWep = pEnt->methods->GetWeapon(pEnt)) != nullptr)
     {
-        RaiseError_1408DDB70("SetSelectedOffhand(): Entity was not a weapon or null.");
+        if ((u32)(pWep->mode - 1) > 4u)
+        {
+            u16 weaponIndex = pWep->weaponIndex;
+            if (weaponIndex == InvalidWeaponIndex_140C73030())
+                RaiseError_1408DDB70("SetSelectedOffhand(): Weapon %s is not an offhand.", "");
+            else
+                RaiseError_1408DDB70("SetSelectedOffhand(): Weapon %s is not an offhand.", pWep->info->name);
+            return;
+        }
+        SelectOffhand_140B534A0(pThis, (s32)nSlot, pWep, 0);
         return;
     }
-    OffhandWeapon* pWep = pEnt->methods->GetWeapon(pEnt);
-    if (!pWep)
-    {
-        RaiseError_1408DDB70("SetSelectedOffhand(): Entity was not a weapon or null.");
-        return;
-    }
-    if ((u32)(pWep->mode - 1) > 4u)
-    {
-        if (pWep->weaponIndex == InvalidWeaponIndex_140C73030())
-            RaiseError_1408DDB70("SetSelectedOffhand(): Weapon %s is not an offhand.", "");
-        else
-            RaiseError_1408DDB70("SetSelectedOffhand(): Weapon %s is not an offhand.", pWep->info->name);
-        return;
-    }
-    SelectOffhand_140B534A0(pThis, (s32)nSlot, pWep, 0);
+    RaiseError_1408DDB70("SetSelectedOffhand(): Entity was not a weapon or null.");
 }
 
 // @decomp va=0x140b5eeb0 symbol=ServerEntity_NormalizeLocalAngles status=cleaned name=sub_140b5eeb0 subsys=particles

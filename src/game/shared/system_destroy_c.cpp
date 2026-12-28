@@ -1,4 +1,3 @@
-// @decomp-flags /d2scheduler-
 #include "tier0/platform.h"
 #include <intrin.h>
 

@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "tier1/utl_tree_free_values.h"
 
 namespace
@@ -14,13 +13,12 @@ static FORCEINLINE void FreeGlobalValues()
     constexpr Index invalid = Index(-1);
     u64 rootAndCount = *reinterpret_cast<volatile u64*>(&tree.m_Root);
     Index i = int(rootAndCount);
-    _addcarry_u64(0, rootAndCount, 0, &rootAndCount);
     while (Links(&tree, i)->m_Left != invalid)
         i = Links(&tree, i)->m_Left;
 
     while (i != invalid)
     {
-        Index next;
+        struct Cursor { Index index; } next;
         IMemAlloc* alloc = g_pMemAlloc;
         if (!alloc)
         {
@@ -32,9 +30,9 @@ static FORCEINLINE void FreeGlobalValues()
         Node* current = Links(&tree, i);
         if (right != invalid)
         {
-            next = current->m_Right;
-            while (Links(&tree, next)->m_Left != invalid)
-                next = Links(&tree, next)->m_Left;
+            next.index = current->m_Right;
+            while (Links(&tree, next.index)->m_Left != invalid)
+                next.index = Links(&tree, next.index)->m_Left;
         }
         else
         {
@@ -46,11 +44,9 @@ static FORCEINLINE void FreeGlobalValues()
                     break;
                 parent = Links(&tree, i)->m_Parent;
             }
-            next = parent;
+            next.index = parent;
         }
-        u32 successor;
-        _addcarry_u32(0, next, 0, &successor);
-        i = static_cast<int>(successor);
+        i = next.index;
     }
     Clear();
 }

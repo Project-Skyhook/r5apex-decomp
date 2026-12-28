@@ -1,4 +1,5 @@
-// @decomp-flags /fp:precise /d2SSAOptimizer-
+// @decomp-flags /fp:precise
+#include <intrin.h>
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -9,6 +10,12 @@ struct NetworkChangeListener
 {
     virtual void NetworkStateChanged(void* field) = 0;
 };
+
+template<typename T>
+static FORCEINLINE T* KeepReceiver(T* p)
+{
+    return reinterpret_cast<T*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(p))));
+}
 
 template<size_t ListenerOffset, size_t FieldOffset>
 static FORCEINLINE int SetNetworkFloat(VM* vm)
@@ -28,7 +35,7 @@ static FORCEINLINE int SetNetworkFloat(VM* vm)
     if (entity->field != value)
     {
         auto* listener = reinterpret_cast<NetworkChangeListener*>(entity->reserved + ListenerOffset);
-        listener->NetworkStateChanged(&entity->field);
+        listener->NetworkStateChanged(&KeepReceiver(entity)->field);
         entity->field = value;
     }
 

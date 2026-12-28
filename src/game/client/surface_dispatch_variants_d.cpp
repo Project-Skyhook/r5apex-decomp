@@ -1,4 +1,4 @@
-// @decomp-flags /d2ssa-sdsu-trees- /d2scheduler-
+#include <intrin.h>
 #include "tier0/platform.h"
 
 namespace
@@ -12,7 +12,10 @@ template<class Result, class... Args>
 static FORCEINLINE Result Invoke(Interface* obj, size_t slot, Args... args)
 {
     using Method = Result (*)(Interface*, Args...);
-    return reinterpret_cast<Method>(obj->methods[slot])(obj, args...);
+    u64 address;
+    _addcarry_u64(0, reinterpret_cast<u64>(obj), 0, &address);
+    _ReadWriteBarrier();
+    return reinterpret_cast<Method>(obj->methods[slot])(reinterpret_cast<Interface*>(address), args...);
 }
 }
 

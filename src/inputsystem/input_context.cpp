@@ -601,7 +601,7 @@ extern "C" DECOMP_NOINLINE bool CInputWin32_GetShouldInvertCompositionString(vgu
 // @decomp va=0x14051e080 symbol=CInputWin32_ResetKeyRepeat status=cleaned name=CInputWin32::ResetKeyRepeat subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void CInputWin32_ResetKeyRepeat(vgui::CInputWin32Layout* self)
 {
-    vgui::InputContext_t* ctx = vgui::GetCurrentInputContext(self);
+    volatile vgui::InputContext_t* ctx = vgui::GetCurrentInputContext(self);
     ctx->m_KeyRepeater.m_bAliasDown[0] = 0;
     ctx->m_KeyRepeater.m_bAliasDown[1] = 0;
     ctx->m_KeyRepeater.m_bAliasDown[2] = 0;

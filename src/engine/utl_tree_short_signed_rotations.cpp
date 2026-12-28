@@ -1,4 +1,4 @@
-// @decomp-flags /d2ssaopt-local-copy-prop-
+#include <intrin.h>
 #include "tier1/utl_tree_short.h"
 
 using namespace UtlTree;
@@ -16,7 +16,6 @@ extern "C" DECOMP_NOINLINE void RotateLeft_1401EF1E0(Tree* self, s16 elem)
     if (TreeLinks_1401EEC70(self, child)->m_Left != -1)
     {
         self->m_pElements[TreeLinks_1401EEC70(self, child)->m_Left].m_Parent = elem;
-        child = RecolorIndex(child);
     }
 
     s64 pivot;
@@ -58,8 +57,8 @@ extern "C" DECOMP_NOINLINE void RotateRight_1401EF320(Tree* self, s16 elem)
     self->m_pElements[elem].m_Left = inside;
     if (TreeLinks_1401EEC70(self, child)->m_Right != -1)
     {
-        self->m_pElements[TreeLinks_1401EEC70(self, child)->m_Right].m_Parent = elem;
-        child = RecolorIndex(child);
+        s16 childIndex = TreeLinks_1401EEC70(self, child)->m_Right;
+        self->m_pElements[childIndex].m_Parent = elem;
     }
 
     s64 pivot;

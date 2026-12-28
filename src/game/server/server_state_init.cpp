@@ -43,7 +43,7 @@ struct ServerState
 #pragma pack(pop)
 
 template<size_t... I>
-static FORCEINLINE void InitEntries(volatile Entry* entries, const u8* methods, std::index_sequence<I...>)
+static FORCEINLINE void InitEntries(volatile Entry* entries, const u8* methods, std::index_sequence<I...>*)
 {
     int initialized[] = { (entries[I].Init(methods), 0)... };
     (void)initialized;
@@ -58,8 +58,8 @@ extern "C" DECOMP_NOINLINE ServerState* ServerState_Init_140D61B70(ServerState* 
     s.table = g_serverTable_14152A970;
     s.handles = ~u64(0);
     s.handle = ~u32(0);
-    InitEntries(s.entries, g_entryTable_1414DA970, std::make_index_sequence<40>{});
-    InitEntries(s.extra, g_extraTable_141526F10, std::make_index_sequence<3>{});
+    InitEntries(s.entries, g_entryTable_1414DA970, static_cast<std::make_index_sequence<40>*>(nullptr));
+    InitEntries(s.extra, g_extraTable_141526F10, static_cast<std::make_index_sequence<3>*>(nullptr));
     s.index = -1;
     return state;
 }

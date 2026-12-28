@@ -1,4 +1,4 @@
-// @decomp-flags /fp:precise /d2ssa-cfg-merge- /d2ssa-cfg-question- /d2build-cmov-
+// @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
 namespace {

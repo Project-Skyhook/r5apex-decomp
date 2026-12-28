@@ -1,7 +1,6 @@
-// @decomp-flags /volatile:iso
+// @decomp-flags /volatile:iso /std:c++17 /d2Loop0
 #include "tier0/platform.h"
 #include <utility>
-#include <intrin.h>
 
 namespace
 {
@@ -61,10 +60,9 @@ struct Pool { int count, reserved; Slot slots[64]; };
 static_assert(sizeof(Slot) == 0xb0, "Slot stride");
 
 template<size_t... I>
-static FORCEINLINE void ResetBatch(Slot* slots, std::index_sequence<I...>)
+static FORCEINLINE void ResetBatch(Slot* slots, std::index_sequence<I...>*)
 {
-    int reset[] = { (slots[I].Reset(I == 0), 0)... };
-    (void)reset;
+    (slots[I].Reset(I == 0), ...);
 }
 }
 
@@ -78,9 +76,9 @@ extern "C" DECOMP_NOINLINE Pool* WeaponPool_Init_140A1A810()
     u64 slots = reinterpret_cast<u64>(g_weaponPool_16570D750.slots) + 0x1c;
     do
     {
-        ResetBatch(reinterpret_cast<Slot*>(slots - 0x1c), std::make_index_sequence<8>{});
-        _addcarry_u64(0, slots, 8 * sizeof(Slot), &slots);
-        _subborrow_u64(0, left, 8, &left);
+        ResetBatch(reinterpret_cast<Slot*>(slots - 0x1c), static_cast<std::make_index_sequence<8>*>(nullptr));
+        slots += 8 * sizeof(Slot);
+        left -= 8;
     } while (left);
     g_weaponPool_16570D750.count = 0;
     return &g_weaponPool_16570D750;

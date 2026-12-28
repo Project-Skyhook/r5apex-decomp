@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "tier0/platform.h"
 struct Session { void* methods; void* store; int action; };
 extern int (*g_actions_141306FE8[])(void*, int);

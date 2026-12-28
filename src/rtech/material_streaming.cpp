@@ -539,13 +539,10 @@ extern "C" DECOMP_NOINLINE int16 CMaterial_vfunc103(CMaterialCore* self, int32 t
 {
     uint64 count = self->m_nParamCount50;
     uint64 i = (uint64)(int64)((int32)prevIdx + 1);
-    if (i >= count)
-        return -1;
-    MatParamSlot6* params = self->m_pParams38;
-    int64 row = (int64)type * 10;
+
     for (; i < count; ++i)
     {
-        if (g_ParamTypeCompatTable[row + params[i].m_nType] != 0)
+        if (g_ParamTypeCompatTable[(int64)type * 10 + self->m_pParams38[i].m_nType] != 0)
             return (int16)i;
     }
     return -1;
@@ -607,15 +604,8 @@ extern "C" DECOMP_NOINLINE void CMaterial_vfunc137(CMaterialCore* self)
 // @decomp va=0x14039bc10 symbol=ImeCandidate_Copy status=matched name=sub_14039bc10 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ImeCandidate_Copy(ImeCandidateRaw* dst, const ImeCandidateRaw* src)
 {
-    int64 diff = reinterpret_cast<uint8*>(dst) - reinterpret_cast<const uint8*>(src);
-    const uint16* s = src->m_wszName;
-    uint16 ch;
-    do
-    {
-        ch = *s;
-        *reinterpret_cast<uint16*>(reinterpret_cast<uint8*>(const_cast<uint16*>(s)) + diff) = ch;
-        ++s;
-    } while (ch);
+    wcscpy(reinterpret_cast<wchar_t*>(dst->m_wszName),
+        reinterpret_cast<const wchar_t*>(src->m_wszName));
     dst->m_nVal80 = src->m_nVal80;
     dst->m_nVal8C = src->m_nVal8C;
     dst->m_nVal84 = src->m_nVal84;
@@ -638,21 +628,20 @@ extern "C" DECOMP_NOINLINE void Ime_ActivateDocument(void* doc)
 // @decomp va=0x140387e40 symbol=CBaseFileSystem_IsOk status=matched name=CBaseFileSystem::vfunc_26 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool CBaseFileSystem_IsOk(void* self, FileHandleRaw* fh)
 {
-    if (!fh)
-        return false;
-    if (fh->m_nPackIdx18 != -1)
-        return true;
-    if (fh->m_pStdFile78)
+    if (fh)
     {
-        if (fh->m_nMagic88 != 0x43464861)
-            return false;
-        if (fh->m_pOwner80->CheckError3B0(fh->m_pStdFile78) == 0)
+        if (fh->m_nPackIdx18 != -1)
             return true;
-        return false;
+        if (fh->m_pStdFile78)
+        {
+            if (fh->m_nMagic88 == 0x43464861 &&
+                fh->m_pOwner80->CheckError3B0(fh->m_pStdFile78) == 0)
+                return true;
+        }
+        else if (fh->m_pPackFile10)
+            return fh->m_nMagic88 == 0x43464861;
     }
-    if (!fh->m_pPackFile10)
-        return false;
-    return fh->m_nMagic88 == 0x43464861;
+    return false;
 }
 
 // @decomp va=0x14038f6e0 symbol=CFileSystem_SymLess status=matched name=sub_14038f6e0 subsys=files_and_rpak
@@ -664,7 +653,7 @@ extern "C" DECOMP_NOINLINE bool CFileSystem_SymLess(const uint16* lhs, const uin
     tmp = *lhs;
     FileSym_Lock();
     const char* strL = FileSym_GetString(g_pFileSymTable, &tmp);
-    return crt_stricmp(strL, strR) < 0;
+    return (u32(crt_stricmp(strL, strR)) >> 31) != 0;
 }
 
 // @decomp va=0x1403ba0b0 symbol=CMaterialSystem_GetDisplayAspect status=matched name=CMaterialSystem::vfunc_59 subsys=files_and_rpak

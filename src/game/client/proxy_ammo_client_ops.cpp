@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "tier0/platform.h"
 
 extern "C" void GetAmmoCounts_14073D360(int*, int*, int*, int*);

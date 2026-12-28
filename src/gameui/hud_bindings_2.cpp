@@ -1,3 +1,4 @@
+#include <intrin.h>
 #include "tier0/platform.h"
 
 // ---------------------------------------------------------------------------
@@ -707,7 +708,8 @@ int SoundRing_FindFreeSlot(void* unused, int nTick)
 // @decomp va=0x14096b750 symbol=C_Titan_Cockpit_GetElapsedTime status=matched name=C_Titan_Cockpit_GetElapsedTime subsys=hud_and_rui
 float C_Titan_Cockpit_GetElapsedTime(TitanCockpit2* self)
 {
-    u32 h = self->m_hOwnerEnt;
+    u32 h;
+    _addcarry_u32(0, self->m_hOwnerEnt, 0, &h);
     if (h != 0xffffffffu)
     {
         EntHandleEntryHud2* pEntry = &g_EntHandleListHud2[(u16)h];

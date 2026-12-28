@@ -1,4 +1,4 @@
-// @decomp-flags /Os
+#include <intrin.h>
 #include "tier0/platform.h"
 
 namespace EntityHandles
@@ -15,8 +15,10 @@ extern Entry<32> client[65536]; // 0x141f33f58
 extern Entry<48> server[65536]; // 0x14241f1a8
 
 template<size_t Stride>
-static FORCEINLINE void* Resolve(u32 handle, Entry<Stride>* list)
+static FORCEINLINE void* Resolve(u32 raw, Entry<Stride>* list)
 {
+    u32 handle;
+    _addcarry_u32(0, raw, 0, &handle);
     if (handle != 0xffffffffu)
     {
         const auto& slot = list[static_cast<u16>(handle)];

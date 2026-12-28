@@ -704,8 +704,9 @@ extern "C" DECOMP_NOINLINE void ImeTextStore_vfunc_3(ImeTextStore* self, void* p
     *pOutFlag = 1;
     self->m_nActiveCount++;
     uint8 idx = self->m_nCurrentCompIdx;
-    self->m_CompSlots[idx].m_szComp[0] = 0;
-    self->m_CompSlots[idx].m_nCompLen = 0;
+    ImeContextSlot& slot = self->m_CompSlots[idx];
+    slot.m_szComp[0] = 0;
+    slot.m_nCompLen = 0;
 }
 
 // @decomp va=0x1403a15e0 symbol=CInputSystem_vfunc_38 status=cleaned name=CInputSystem::vfunc_38 subsys=files_and_rpak

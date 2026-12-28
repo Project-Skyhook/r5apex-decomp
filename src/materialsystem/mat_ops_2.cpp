@@ -1299,9 +1299,16 @@ extern "C" DECOMP_NOINLINE void ShaderDevice_Shutdown_M2()
     Shader_ClearSwapTargets_M2();
     s16 hTex = (s16)(g_wSpecialTexBase_M2 + 0x20);
     u32 nRel = (u32)((s32)hTex - (s32)g_nTexHandleBase_M2);
-    u32 nIdx = nRel & 0x7F;
-    u64 nPage = nRel >> 7;
-    ShaderTexSlot88M2* pSlot = &g_ppTexSlotPages_M2[nPage][nIdx];
+    u32 idx = nRel & 0x7F;
+    u64 nPage;
+    _addcarry_u64(0, nRel >> 7, 0, &nPage);
+    u64 offset;
+    _addcarry_u64(0, idx * sizeof(ShaderTexSlot88M2), 0, &offset);
+
+    u64 addr;
+    _addcarry_u64(0, (u64)g_ppTexSlotPages_M2[nPage], 0, &addr);
+    auto* page = (ShaderTexSlot88M2*)addr;
+    ShaderTexSlot88M2* pSlot = reinterpret_cast<ShaderTexSlot88M2*>(offset + reinterpret_cast<u8*>(page));
     pSlot->m_pRTV38 = 0;
     pSlot->m_pSRV18 = 0;
     pSlot->m_pUAV20 = 0;
@@ -2562,7 +2569,7 @@ extern "C" DECOMP_NOINLINE void ShaderAPI_ClearCSState_M2()
     memset(pCBs, 0, sizeof(pCBs));
     g_pD3D11CtxFull_M2->CSSetShaderResources(0, 128, pSRVs);
     g_pD3D11CtxFull_M2->CSSetConstantBuffers(0, 16, pCBs);
-    g_nCSStateDirty_M2 = 0;
+    static_cast<volatile u32&>(g_nCSStateDirty_M2) = 0;
 }
 
 // B10-14. 0x1403f8a40 (36B)

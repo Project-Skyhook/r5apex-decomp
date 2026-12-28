@@ -599,7 +599,7 @@ extern "C" DECOMP_NOINLINE const uint16* CLocalize_Find(CLocalizeRaw* self, cons
 // @decomp va=0x14037bcb0 symbol=FS_AllocWideBufWithHeader status=matched name=sub_14037bcb0 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE uint8* FS_AllocWideBufWithHeader(uint32 count)
 {
-    uint32 n = count ? count : 1;
+    size_t n = count ? count : 1;
     uint8* mem = reinterpret_cast<uint8*>(FS_AllocAligned((size_t)n * 2 + 16, 0));
     if (!mem)
         return NULL;
@@ -701,7 +701,7 @@ extern "C" DECOMP_NOINLINE bool Localize_SymLess(const LocalizeSymCmp* a, const 
 {
     const char* sA = (a->m_nOffset0C == -1) ? a->m_pszDirect : (g_pszLocalizePool + a->m_nOffset0C);
     const char* sB = (b->m_nOffset0C == -1) ? b->m_pszDirect : (g_pszLocalizePool + b->m_nOffset0C);
-    return crt_stricmp(sA, sB) < 0;
+    return (u32(crt_stricmp(sA, sB)) >> 31) != 0;
 }
 
 // @decomp va=0x14037dc20 symbol=FS_AlignReadSize status=matched name=sub_14037dc20 subsys=files_and_rpak

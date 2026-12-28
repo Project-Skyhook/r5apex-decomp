@@ -1,3 +1,4 @@
+#include <string.h>
 // Source Engine: MDLCache, Studio Physics, DataCache, SendTable & EngineClient Helpers
 
 #include "tier0/platform.h"
@@ -584,11 +585,7 @@ extern "C" DECOMP_NOINLINE bool ParentLinkObj_GetFlagBit1(const ParentLinkObj_t*
 // @decomp va=0x1401fe450 symbol=CEngineClient_ValidateNonEmptyStr status=cleaned name=CEngineClient::vfunc_83 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool CEngineClient_ValidateNonEmptyStr(void* /*self*/, const char* pStr)
 {
-    s64 len = -1;
-    do
-    {
-        ++len;
-    } while (pStr[len] != '\0');
+    size_t len = strlen(pStr);
     if ((u64)len < 1)
         return false;
     return Engine_CheckStringValid(pStr);

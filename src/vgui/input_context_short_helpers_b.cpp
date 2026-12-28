@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-cfg-hoist-
 #include <intrin.h>
 #include "tier0/platform.h"
 

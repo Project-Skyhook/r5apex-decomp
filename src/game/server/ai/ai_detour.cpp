@@ -1,3 +1,4 @@
+#include <intrin.h>
 // Server AI Navigation, Navigator, Motor, Flyer & Network Helpers
 // Source Engine server AI module (r5apex.exe)
 // @decomp-flags /fp:precise
@@ -449,12 +450,12 @@ extern "C" DECOMP_NOINLINE void CAI_Navigator_ResetMoveState(CAI_NavigatorEx* se
 extern "C" DECOMP_NOINLINE CAI_NavNodeEx* CAI_NavNetwork_GetNodeByIndex(const CAI_NavActor* self)
 {
     s32 nIdx = self->m_nNodeIdxB28;
-    if (nIdx == -1 || nIdx < 0)
+    if (nIdx == -1 || _mm_cvtsi128_si32(_mm_cvtsi32_si128(nIdx)) < 0)
         return nullptr;
     CAI_NavNetworkEx* pNet = g_pAINavNetwork;
     if (nIdx >= pNet->m_nNumNodes)
         return nullptr;
-    return pNet->m_ppNodes[nIdx];
+    return pNet->m_ppNodes[_mm_cvtsi128_si32(_mm_cvtsi32_si128(nIdx))];
 }
 
 // @decomp va=0x140efec40 symbol=CAI_Hull_GetHalfExtents status=cleaned name=sub_140efec40 subsys=ai_and_nav

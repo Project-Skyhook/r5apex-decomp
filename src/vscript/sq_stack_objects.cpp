@@ -36,7 +36,14 @@ extern "C" DECOMP_NOINLINE void SQ_NewTable(VM* vm)
     Value value;
     static_cast<volatile Value&>(value).tag = 0x0a000020;
     value.object = SQ_CreateTable_140B1D370(vm->shared, 0, *reinterpret_cast<int*>(vm->shared->reserved));
-    PushObject(vm, value);
+    RefCounted* table = value.object;
+    ++table->refs;
+    const u32 index = _mm_cvtsi128_si32(_mm_cvtsi32_si128(vm->top));
+    vm->top = index + 1;
+    Value& slot = vm->stack[index];
+    ++table->refs;
+    ReplaceSlot(slot, value);
+    ReleaseObject(table);
 }
 
 // @decomp va=0x141062040 symbol=SQ_NewArray status=matched name=sq_newarray subsys=squirrel_vm

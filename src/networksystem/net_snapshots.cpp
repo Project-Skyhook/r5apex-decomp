@@ -8,15 +8,6 @@
 #pragma function(memcpy)
 #pragma intrinsic(strlen)
 
-static __forceinline size_t NetInlineStrlen(const char* s)
-{
-    size_t n = static_cast<size_t>(-1);
-    do
-    {
-        ++n;
-    } while (s[n] != '\0');
-    return n;
-}
 
 static __forceinline int32 NetInlineStrcmp(const char* a, const char* b)
 {
@@ -971,7 +962,7 @@ extern "C" DECOMP_NOINLINE void Net_StartMovieCapture(const char* path)
     g_szBatchG_MoviePath[0] = '\0';
     int32 flags = g_nBatchG_MovieFlags & 0x1000;
     const char* s = flags ? "default" : (g_pBatchG_MovieCvar->m_pszVal ? g_pBatchG_MovieCvar->m_pszVal : "");
-    if (static_cast<int64>(NetInlineStrlen(s)) > 0)
+    if (static_cast<int64>(strlen(s)) > 0)
     {
         const char* s2 = flags ? "default" : (g_pBatchG_MovieCvar->m_pszVal ? g_pBatchG_MovieCvar->m_pszVal : "");
         BatchG_Snprintf(g_szBatchG_MoviePath, 0x104, "%s/", s2);

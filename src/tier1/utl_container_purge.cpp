@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees- /d2scheduler-
 #include "tier1/utl_buffer_purge.h"
 
 extern "C" void ClearTree_1402264B0(ContainerPurge::Tree<u32>* tree);

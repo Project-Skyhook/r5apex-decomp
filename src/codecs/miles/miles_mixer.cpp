@@ -379,19 +379,22 @@ extern "C" DECOMP_NOINLINE void* SQUserData_CastType(void* pUnused, const SQObje
     void* pUserPtr = pInst->m_pUserPointer;
     if (!pUserPtr)
         return nullptr;
-    if (!pTargetType)
-        return pUserPtr;
-    SQTypeTag* pTag = pInst->m_pClass->m_pTypeTag;
-    if (pTag == pTargetType)
-        return pUserPtr;
-    if (((u64)pTag & 0xFFFFFFFF00000000ULL) == 0xFFF7FFF700000000ULL)
-        return nullptr;
-    for (SQTypeTag* pBase = pTag->m_pBase; pBase; pBase = pBase->m_pBase)
+    if (pTargetType)
     {
-        if (pBase == pTargetType)
-            return pUserPtr;
+        SQTypeTag* pTag = pInst->m_pClass->m_pTypeTag;
+        if (pTag == pTargetType)
+            goto success;
+        if (((u64)pTag & 0xFFFFFFFF00000000ULL) == 0xFFF7FFF700000000ULL)
+            return nullptr;
+        for (SQTypeTag* pBase = pTag->m_pBase; pBase; pBase = pBase->m_pBase)
+        {
+            if (pBase == pTargetType)
+                goto success;
+        }
+        return nullptr;
     }
-    return nullptr;
+success:
+    return pUserPtr;
 }
 
 // @decomp va=0x1410559f0 symbol=CSquirrelVM_CallVoidFunction status=cleaned name=sub_1410559f0 subsys=audio_and_miles

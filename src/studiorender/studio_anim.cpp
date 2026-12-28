@@ -562,7 +562,7 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_SetSkinIndex(C_BaseAnimatingEnt* p
     if (nSkin < 0)
     {
         AnimScript_RaiseError("Skin index cannot be negative");
-        pThis->m_nSkinIndex = 0;
+        static_cast<volatile s32&>(pThis->m_nSkinIndex) = 0;
         return;
     }
     pThis->m_nSkinIndex = nSkin;
@@ -661,7 +661,7 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_ForwardAnimEvent(void* /*pThis*/, 
 extern "C" DECOMP_NOINLINE void BaseAnimating_SetAnimLayerState(CAnimLayerOwner* pThis, s32 nSlot, s32 nState)
 {
     CAnimLayerSlot* pSlot = &pThis->m_Layers[nSlot];
-    s32 nIdx = pSlot->m_nLayerIndex;
+    s64 nIdx = pSlot->m_nLayerIndex;
     CAnimLayerOwner* pOwner = pSlot->m_pOwner;
     s32 nPrev = pOwner->m_nLayerStates[nIdx];
     if (nPrev != nState)

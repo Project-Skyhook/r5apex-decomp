@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees- /std:c++20
 #include "tier0/platform.h"
 
 namespace NetClient
@@ -58,15 +57,14 @@ extern "C" DECOMP_NOINLINE bool Client_HandleMessage18_306C20(Client* client, Me
 // @decomp va=0x140306c50 symbol=Client_HandleMessage14_306C50 status=cleaned name=CClient::vfunc_14 subsys=network
 extern "C" DECOMP_NOINLINE bool Client_HandleMessage14_306C50(Client*, Message14* msg)
 {
-    if (g_state_16073AE08 >= 2) [[unlikely]]
-    {
-        if (g_enabled_16073AE14 && g_active_1666ED406)
-        {
-            SubmitPair_140276600(msg->first, msg->second);
-            return true;
-        }
-    }
-    return false;
+    if (g_state_16073AE08 < 2)
+        return false;
+    if (!g_enabled_16073AE14)
+        return false;
+    if (!g_active_1666ED406)
+        return false;
+    SubmitPair_140276600(msg->first, msg->second);
+    return true;
 }
 
 // @decomp va=0x140326900 symbol=Net_ApplyCommandId_326900 status=cleaned name=sub_140326900 subsys=network
@@ -96,16 +94,13 @@ extern "C" DECOMP_NOINLINE void Net_ApplyCommandId_326BF0(Command* cmd)
 // @decomp va=0x140334130 symbol=Net_ProcessPending_334130 status=cleaned name=sub_140334130 subsys=network
 extern "C" DECOMP_NOINLINE bool Net_ProcessPending_334130()
 {
-    if (g_pending_1418604C0.state) [[unlikely]]
-    {
-        if (g_pending_1418604C0.active)
-        {
-            ProcessPending_140333E20(&g_pending_1418604C0, 0);
-            g_pending_1418604C0.field = 0;
-            return true;
-        }
-    }
-    return false;
+    if (!g_pending_1418604C0.state)
+        return false;
+    if (!g_pending_1418604C0.active)
+        return false;
+    ProcessPending_140333E20(&g_pending_1418604C0, 0);
+    g_pending_1418604C0.field = 0;
+    return true;
 }
 
 namespace NetClient

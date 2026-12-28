@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "game/shared/entity_release.h"
 
 static FORCEINLINE void ReleaseParticleObject(void* self, unsigned flags, size_t size)

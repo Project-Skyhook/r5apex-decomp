@@ -1,3 +1,4 @@
+#include <string.h>
 #include "tier0/platform.h"
 
 #include <malloc.h>
@@ -415,11 +416,7 @@ extern "C" DECOMP_NOINLINE void CRegistry_WriteString(CRegistry* self, const cha
 {
     if (!self->m_bValid)
         return;
-    intptr_t len = -1;
-    do
-    {
-        ++len;
-    } while (value[len] != '\0');
+    size_t len = strlen(value);
     RegSetValueExA(self->m_hKey, key, 0, 1, value, (uint32)len + 1);
 }
 
@@ -540,10 +537,8 @@ extern "C" DECOMP_NOINLINE void CEngineClient_ClientCmd(void* self, const char* 
 // @decomp va=0x140336230 symbol=CRegistry_ReadIntSubKey status=cleaned name=CRegistry::ReadInt subsys=network
 extern "C" DECOMP_NOINLINE int CRegistry_ReadIntSubKey(CRegistry* self, const char* subKey, const char* key, int defaultValue)
 {
-    size_t len1 = (size_t)-1;
-    do { ++len1; } while (subKey[len1] != '\0');
-    size_t len2 = (size_t)-1;
-    do { ++len2; } while (key[len2] != '\0');
+    size_t len1 = strlen(subKey);
+    size_t len2 = strlen(key);
     size_t total = len1 + len2 + 2;
     char* fullKey = (char*)_alloca(total);
     Q_snprintf(fullKey, total, "%s\\%s", subKey, key);
@@ -553,10 +548,8 @@ extern "C" DECOMP_NOINLINE int CRegistry_ReadIntSubKey(CRegistry* self, const ch
 // @decomp va=0x1403362f0 symbol=CRegistry_WriteIntSubKey status=cleaned name=CRegistry::WriteInt subsys=network
 extern "C" DECOMP_NOINLINE void CRegistry_WriteIntSubKey(CRegistry* self, const char* subKey, const char* key, int value)
 {
-    size_t len1 = (size_t)-1;
-    do { ++len1; } while (subKey[len1] != '\0');
-    size_t len2 = (size_t)-1;
-    do { ++len2; } while (key[len2] != '\0');
+    size_t len1 = strlen(subKey);
+    size_t len2 = strlen(key);
     size_t total = len1 + len2 + 2;
     char* fullKey = (char*)_alloca(total);
     Q_snprintf(fullKey, total, "%s\\%s", subKey, key);
@@ -566,10 +559,8 @@ extern "C" DECOMP_NOINLINE void CRegistry_WriteIntSubKey(CRegistry* self, const 
 // @decomp va=0x1403363b0 symbol=CRegistry_ReadStringSubKey status=cleaned name=CRegistry::ReadString subsys=network
 extern "C" DECOMP_NOINLINE const char* CRegistry_ReadStringSubKey(CRegistry* self, const char* subKey, const char* key, const char* defaultValue)
 {
-    size_t len1 = (size_t)-1;
-    do { ++len1; } while (subKey[len1] != '\0');
-    size_t len2 = (size_t)-1;
-    do { ++len2; } while (key[len2] != '\0');
+    size_t len1 = strlen(subKey);
+    size_t len2 = strlen(key);
     size_t total = len1 + len2 + 2;
     char* fullKey = (char*)_alloca(total);
     Q_snprintf(fullKey, total, "%s\\%s", subKey, key);
@@ -579,10 +570,8 @@ extern "C" DECOMP_NOINLINE const char* CRegistry_ReadStringSubKey(CRegistry* sel
 // @decomp va=0x140336470 symbol=CRegistry_WriteStringSubKey status=cleaned name=CRegistry::WriteString subsys=network
 extern "C" DECOMP_NOINLINE void CRegistry_WriteStringSubKey(CRegistry* self, const char* subKey, const char* key, const char* value)
 {
-    size_t len1 = (size_t)-1;
-    do { ++len1; } while (subKey[len1] != '\0');
-    size_t len2 = (size_t)-1;
-    do { ++len2; } while (key[len2] != '\0');
+    size_t len1 = strlen(subKey);
+    size_t len2 = strlen(key);
     size_t total = len1 + len2 + 2;
     char* fullKey = (char*)_alloca(total);
     Q_snprintf(fullKey, total, "%s\\%s", subKey, key);

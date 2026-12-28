@@ -438,9 +438,15 @@ extern "C" DECOMP_NOINLINE void CMatRenderContext_vfunc_71(void* /*pThis*/, bool
 // @decomp va=0x140413260 symbol=ShaderAPI_BindTextureHandleSRV status=cleaned name=sub_140413260 subsys=rendering
 extern "C" DECOMP_NOINLINE void ShaderAPI_BindTextureHandleSRV(u32 nSlot, s16 hTex)
 {
-    u32 nIdx = static_cast<u32>(static_cast<s32>(hTex) - static_cast<s32>(g_nTexSlotBaseHandle));
-    TextureSlotBlockEntry* pEntry = &g_ppTexSlotBlocks[nIdx >> 7][nIdx & 0x7Fu];
-    void* pSRV = pEntry->m_bIsIndirect ? *pEntry->m_pSRVOrNested : reinterpret_cast<void*>(pEntry->m_pSRVOrNested);
+    u64 nRel = static_cast<u32>(static_cast<s32>(hTex) - static_cast<s32>(g_nTexSlotBaseHandle));
+    u32 idx = nRel & 0x7F;
+    u64 nPage = nRel >> 7;
+    u64 offset = idx * sizeof(TextureSlotBlockEntry);
+    auto* page = static_cast<TextureSlotBlockEntry* volatile&>(g_ppTexSlotBlocks[nPage]);
+    void** resource = reinterpret_cast<void**>(reinterpret_cast<u8*>(&page->m_pSRVOrNested) + offset);
+    if (*reinterpret_cast<u16*>(reinterpret_cast<u8*>(&page->m_bIsIndirect) + offset))
+        resource = static_cast<void**>(*resource);
+    void* pSRV = *resource;
     g_pShaderD3DContext->PSSetShaderResources(nSlot, 1u, &pSRV);
 }
 

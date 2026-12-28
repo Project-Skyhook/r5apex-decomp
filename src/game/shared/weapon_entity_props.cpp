@@ -5,6 +5,7 @@
 #include "mathlib/vector.h"
 #include <string.h>
 #include <math.h>
+#include <float.h>
 #include <xmmintrin.h>
 
 #define VTABLE_PAD_16_WEP(p) \
@@ -798,7 +799,7 @@ extern "C" f32 Weapon_GetSpreadDecay_Sv_14101a210(u8* self);
 template <u32 PatOff, u32 StepOff, u32 ShotOff, u32 PitchScaleOff, u32 YawScaleOff, u32 AltFlagOff, u32 BitFlagOff, f32 (*DecayFn)(u8*)>
 static DECOMP_FORCEINLINE f32 Weapon_GetRecoilAxis_W2(u8* self, s32 axis)
 {
-    s64 patIdx = *(s32*)(self + PatOff);
+    s32 patIdx = *(s32*)(self + PatOff);
     if (patIdx == -1)
     {
         if (axis == 1)
@@ -810,7 +811,7 @@ static DECOMP_FORCEINLINE f32 Weapon_GetRecoilAxis_W2(u8* self, s32 axis)
         return *(f32*)(self + PitchScaleOff);
     }
 
-    u8* pat = (patIdx >= 0 && (s32)patIdx < g_nRecoilPatternCount_W2) ? (g_RecoilPatterns_W2 + patIdx * 0x42c) : nullptr;
+    u8* pat = (patIdx >= 0 && patIdx < g_nRecoilPatternCount_W2) ? (g_RecoilPatterns_W2 + patIdx * 0x42c) : nullptr;
     f32 step = *(f32*)(self + StepOff);
     s32 shotIdx;
     if (step > 0.0f)
@@ -932,7 +933,7 @@ static DECOMP_FORCEINLINE f32 CrossbowBolt_GetNextThinkDelta_W2(u8* self, Global
     u8* info = *(u8**)(self + InfoOff);
     f32 best = *(f32*)(info + InfoFieldOff);
     if (best <= 0.0f)
-        best = 3.40282347e+38f;
+        best = FLT_MAX;
 
     if (*(u8*)(self + ActiveOff))
     {
@@ -1193,13 +1194,13 @@ extern "C" DECOMP_NOINLINE void Weapon_StepRecoilPattern_Cl_140a49d30(u8* self)
     f32 mult = *(f32*)(self + 0x167c);
     f32* pX = (f32*)(self + 0x2a5c);
     f32* pY = (f32*)(self + 0x2a60);
-    s64 patIdx = *(s32*)(self + 0x1e28);
+    s32 patIdx = *(s32*)(self + 0x1e28);
     f32 sy = mult * *pY;
     f32 sx = mult * *pX;
     *(f32*)(self + 0x38d4) = sy;
     *(f32*)(self + 0x38d0) = sx;
 
-    u8* pat = (patIdx >= 0 && (s32)patIdx < g_nPatternCount_W3) ? (g_PatternArray_W3 + patIdx * 0x124) : nullptr;
+    u8* pat = (patIdx >= 0 && patIdx < g_nPatternCount_W3) ? (g_PatternArray_W3 + s64(patIdx) * 0x124) : nullptr;
     if (pat)
     {
         Pattern_Eval_a49c20_W3(pat, *(f32*)(self + 0x1b48), *(s8*)(self + 0x2a64), *(u8*)(self + 0x1681), pX, pY);
@@ -1238,10 +1239,10 @@ extern "C" s32 dBoxBox2_f5c970_W3(void* pos1, void* rot1, void* side1, void* pos
 // @decomp va=0x14100d650 symbol=Weapon_StepRecoilPattern_Sv_14100d650 status=cleaned name=sub_14100d650 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_StepRecoilPattern_Sv_14100d650(u8* self)
 {
-    s64 patIdx = *(s32*)(self + 0x1d98);
+    s32 patIdx = *(s32*)(self + 0x1d98);
     f32* pY = (f32*)(self + 0x29d0);
     f32* pX = (f32*)(self + 0x29cc);
-    u8* pat = (patIdx >= 0 && (s32)patIdx < g_nPatternCount_W3) ? (g_PatternArray_W3 + patIdx * 0x124) : nullptr;
+    u8* pat = (patIdx >= 0 && patIdx < g_nPatternCount_W3) ? (g_PatternArray_W3 + s64(patIdx) * 0x124) : nullptr;
     if (pat)
     {
         Pattern_Eval_a49c20_W3(pat, *(f32*)(self + 0x1ab8), *(s8*)(self + 0x29d4), *(u8*)(self + 0x1571), pX, pY);
@@ -2401,7 +2402,7 @@ struct RecoilEntry_B7P { f32 x, y, z, w; };
 template <u32 PatIdxOff, u32 StepTimeOff, u32 ShotIdxOff, u32 ScaleYOff, u32 ScaleXOff, u32 FlipCfgOff, u32 FlipBitOff>
 static __forceinline f32 Weapon_GetRecoilKick_Impl_B7P(u8* wpn, s32 axis)
 {
-    s64 patIdx = *(s32*)(wpn + PatIdxOff);
+    s32 patIdx = *(s32*)(wpn + PatIdxOff);
     if (patIdx == -1)
     {
         if (axis == 1)

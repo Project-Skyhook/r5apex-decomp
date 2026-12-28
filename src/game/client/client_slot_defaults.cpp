@@ -67,7 +67,7 @@ static FORCEINLINE void InitSlot(volatile ClientSlot& slot)
 }
 
 template<size_t... I>
-static FORCEINLINE void InitSlots(volatile ClientSlot* slots, std::index_sequence<I...>)
+static FORCEINLINE void InitSlots(volatile ClientSlot* slots, std::index_sequence<I...>*)
 {
     int unused[] = { (InitSlot(slots[I]), 0)... };
     (void)unused;
@@ -127,7 +127,7 @@ extern "C" DECOMP_NOINLINE ClientSlotList* ClientSlotList_Init(ClientSlotList* s
     s.type = 10;
     s.table = g_clientTable_1414589D0;
     s.data = 0;
-    InitSlots(s.slots, std::make_index_sequence<7>{});
+    InitSlots(s.slots, static_cast<std::make_index_sequence<7>*>(nullptr));
     s.mask = 15;
     s.storage = 0;
     s.count = 0;

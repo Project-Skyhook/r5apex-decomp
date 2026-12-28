@@ -1,4 +1,3 @@
-// @decomp-flags /d2optimize-enterloads-
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;

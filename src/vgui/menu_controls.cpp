@@ -595,7 +595,11 @@ static __forceinline bool Menu_IsValidItemID(MenuV2* self, int itemID) {
     if (itemID > self->m_MenuItemsMaxIndex)
         return false;
     UtlLinkedListElem* elems = self->m_MenuItemsMemory;
-    return elems[itemID].m_Previous != itemID || elems[itemID].m_Next == itemID;
+    // The second eight-byte slot in each entry holds the two list links.
+    struct Links { int previous, next; };
+    static_assert(sizeof(*elems) == 2 * sizeof(Links), "Invalid entry stride");
+    auto& link = reinterpret_cast<const Links*>(elems)[static_cast<ptrdiff_t>(itemID) * 2 + 1];
+    return link.previous != itemID || link.next == itemID;
 }
 
 extern "C" {

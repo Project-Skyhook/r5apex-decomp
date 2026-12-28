@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "tier1/utl_buffer_purge.h"
 
 extern BufferCleanup::Buffer g_buffer_141F2F590;

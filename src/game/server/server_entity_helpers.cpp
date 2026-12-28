@@ -552,68 +552,83 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetSlotEnt_0x140d20ee0(SQVM_SEH* vm)
 extern "C" DECOMP_NOINLINE s32 CServerGameDLL_GetPlayerField_0x140d56cb0(void* self, s16 edictIdx)
 {
     (void)self;
-    if (edictIdx == -1)
-        return -1;
-    CPlayerCheck_SEH* pEnt = (CPlayerCheck_SEH*)g_pGlobals_SEH->m_pTable->m_pEnts[edictIdx];
-    if (!pEnt)
-        return -1;
-    if (!pEnt->IsPlayer())
-        return -2;
-    return *(s32*)((u8*)pEnt + 0x6350);
+    if (edictIdx != -1)
+    {
+        CPlayerCheck_SEH* pEnt = (CPlayerCheck_SEH*)g_pGlobals_SEH->m_pTable->m_pEnts[edictIdx];
+        if (pEnt)
+        {
+            if (!pEnt->IsPlayer())
+                return -2;
+            return *(s32*)((u8*)pEnt + 0x6350);
+        }
+    }
+    return -1;
 }
 
 // @decomp va=0x140d56d70 symbol=CServerGameDLL_GetPlayerField_0x140d56d70 status=cleaned name=CServerGameDLL::vfunc_33 subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 CServerGameDLL_GetPlayerField_0x140d56d70(void* self, s16 edictIdx)
 {
     (void)self;
-    if (edictIdx == -1)
-        return -1;
-    CPlayerCheck_SEH* pEnt = (CPlayerCheck_SEH*)g_pGlobals_SEH->m_pTable->m_pEnts[edictIdx];
-    if (!pEnt)
-        return -1;
-    if (!pEnt->IsPlayer())
-        return -2;
-    return *(s32*)((u8*)pEnt + 0x634c);
+    if (edictIdx != -1)
+    {
+        CPlayerCheck_SEH* pEnt = (CPlayerCheck_SEH*)g_pGlobals_SEH->m_pTable->m_pEnts[edictIdx];
+        if (pEnt)
+        {
+            if (!pEnt->IsPlayer())
+                return -2;
+            return *(s32*)((u8*)pEnt + 0x634c);
+        }
+    }
+    return -1;
 }
 
 // @decomp va=0x140d56ee0 symbol=CServerGameDLL_GetPlayerField_0x140d56ee0 status=cleaned name=CServerGameDLL::vfunc_35 subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 CServerGameDLL_GetPlayerField_0x140d56ee0(void* self, s16 edictIdx)
 {
     (void)self;
-    if (edictIdx == -1)
-        return -1;
-    CPlayerCheck_SEH* pEnt = (CPlayerCheck_SEH*)g_pGlobals_SEH->m_pTable->m_pEnts[edictIdx];
-    if (!pEnt)
-        return -1;
-    if (!pEnt->IsPlayer())
-        return -2;
-    return *(s32*)((u8*)pEnt + 0x6324);
+    if (edictIdx != -1)
+    {
+        CPlayerCheck_SEH* pEnt = (CPlayerCheck_SEH*)g_pGlobals_SEH->m_pTable->m_pEnts[edictIdx];
+        if (pEnt)
+        {
+            if (!pEnt->IsPlayer())
+                return -2;
+            return *(s32*)((u8*)pEnt + 0x6324);
+        }
+    }
+    return -1;
 }
 
 // @decomp va=0x140d56f40 symbol=CServerGameDLL_GetPlayerField_0x140d56f40 status=cleaned name=CServerGameDLL::vfunc_36 subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 CServerGameDLL_GetPlayerField_0x140d56f40(void* self, s16 edictIdx)
 {
     (void)self;
-    if (edictIdx == -1)
-        return -1;
-    CPlayerCheck_SEH* pEnt = (CPlayerCheck_SEH*)g_pGlobals_SEH->m_pTable->m_pEnts[edictIdx];
-    if (!pEnt)
-        return -1;
-    if (!pEnt->IsPlayer())
-        return -2;
-    return *(s32*)((u8*)pEnt + 0x630c);
+    if (edictIdx != -1)
+    {
+        CPlayerCheck_SEH* pEnt = (CPlayerCheck_SEH*)g_pGlobals_SEH->m_pTable->m_pEnts[edictIdx];
+        if (pEnt)
+        {
+            if (!pEnt->IsPlayer())
+                return -2;
+            return *(s32*)((u8*)pEnt + 0x630c);
+        }
+    }
+    return -1;
 }
 
 // @decomp va=0x140d56fa0 symbol=CServerGameDLL_GetPlayerField_0x140d56fa0 status=cleaned name=CServerGameDLL::vfunc_37 subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 CServerGameDLL_GetPlayerField_0x140d56fa0(void* self, s16 edictIdx)
 {
     (void)self;
-    if (edictIdx == -1)
-        return -1;
-    CPlayerCheck_SEH* pEnt = (CPlayerCheck_SEH*)g_pGlobals_SEH->m_pTable->m_pEnts[edictIdx];
-    if (!pEnt)
-        return -1;
-    if (!pEnt->IsPlayer())
-        return -2;
-    return *(s32*)((u8*)pEnt + 0x6310);
+    if (edictIdx != -1)
+    {
+        CPlayerCheck_SEH* pEnt = (CPlayerCheck_SEH*)g_pGlobals_SEH->m_pTable->m_pEnts[edictIdx];
+        if (pEnt)
+        {
+            if (!pEnt->IsPlayer())
+                return -2;
+            return *(s32*)((u8*)pEnt + 0x6310);
+        }
+    }
+    return -1;
 }

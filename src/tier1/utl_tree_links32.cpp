@@ -1,16 +1,13 @@
-// @decomp-flags /GA /std:c++20
+// @decomp-flags /GA
 #include "tier0/platform.h"
 #include <intrin.h>
-
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void _Init_thread_header(int*);
-extern "C" void _Init_thread_footer(int*);
 
 namespace
 {
 struct TreeLinks32
 {
     int left, right, parent, color;
+    TreeLinks32() { _mm_storeu_si128(reinterpret_cast<__m128i*>(this), _mm_setr_epi32(-1, -1, -1, 1)); }
 };
 
 struct Tree32
@@ -23,19 +20,7 @@ struct Tree32
 template<u64 Id>
 static FORCEINLINE TreeLinks32* TreeSentinel()
 {
-    static int guard;
     static TreeLinks32 sentinel;
-    u32 raw;
-    _addcarry_u32(0, static_cast<volatile int&>(_Init_thread_epoch), 0, &raw);
-    if (guard > static_cast<int>(raw)) [[unlikely]]
-    {
-        _Init_thread_header(&guard);
-        if (guard == -1)
-        {
-            _mm_storeu_si128(reinterpret_cast<__m128i*>(&sentinel), _mm_setr_epi32(-1, -1, -1, 1));
-            _Init_thread_footer(&guard);
-        }
-    }
     return &sentinel;
 }
 }

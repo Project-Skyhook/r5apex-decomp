@@ -1,3 +1,4 @@
+#include <intrin.h>
 // Scripted Audio / VScript VM & Compiler Helpers
 // Source Engine codecs/miles module (r5apex.exe)
 // @decomp-flags /fp:precise
@@ -184,7 +185,8 @@ extern "C" DECOMP_NOINLINE const char* SQCompiler_CurrentTokenName(SQCompilerAud
     {
         const char* pszStr = self->m_pszTokenStr;
         s64 nLen = -1;
-        do { ++nLen; } while (pszStr[nLen] != '\0');
+        const char* text = reinterpret_cast<const char*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(pszStr))));
+        do { ++nLen; } while (text[nLen]);
         const char* pszFmt = ((u64)nLen >= 0x14) ? "string \"%.16s...\"" : "string \"%s\"";
         SQ_SnprintfAudio(pBuf, 0x80, pszFmt, pszStr);
         return pBuf;

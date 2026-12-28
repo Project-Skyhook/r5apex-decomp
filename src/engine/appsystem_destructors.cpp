@@ -1,4 +1,4 @@
-// @decomp-flags /EHa /d2FH4- /fp:precise
+// @decomp-flags /EHa /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -34,7 +34,7 @@ static FORCEINLINE void* Destroy(T* self, u32 flags)
     if (flags & 1)
     {
         SizedDelete_14117FCF0(self, sizeof(T));
-        _ReadWriteBarrier();
+        __nop();
     }
     return self;
 }
@@ -107,11 +107,11 @@ extern "C" DECOMP_NOINLINE void ModAppGroup_Destroy(CModAppSystemGroup* self)
 extern "C" DECOMP_NOINLINE void* ModAppGroup_ReleaseStorage(CModAppSystemGroup* self, u32 flags)
 {
     self->~CModAppSystemGroup();
-    _ReadWriteBarrier();
+    __nop();
     if (flags & 1)
     {
         SizedDelete_14117FCF0(self, sizeof(CModAppSystemGroup));
-        _ReadWriteBarrier();
+        __nop();
     }
     return self;
 }

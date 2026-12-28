@@ -528,18 +528,17 @@ extern "C" DECOMP_NOINLINE void CEngineVGui_OnLevelLoadingStarted(CEngineVGui* s
 }
 
 // @decomp va=0x140283190 symbol=CEngineVGui_OnLevelLoadingFinished status=cleaned name=CEngineVGui::vfunc_30 subsys=engine_core
-extern "C" DECOMP_NOINLINE void CEngineVGui_OnLevelLoadingFinished(CEngineVGui* self)
+extern "C" DECOMP_NOINLINE void CEngineVGui_OnLevelLoadingFinished(CEngineVGui* __restrict self)
 {
     if (!g_pGameUI)
         return;
 
     g_pGameUI->OnLevelLoadingFinished(g_bLoadError, g_szLoadFailReason, g_szLoadExtReason);
-    bool bRestore = (g_nSavedSyncOpens > 1);
     self->m_nLoadState = 0;
     g_bLoadError = false;
     g_szLoadFailReason[0] = '\0';
     g_szLoadExtReason[0] = '\0';
-    if (bRestore)
+    if (g_nSavedSyncOpens > 1)
     {
         ConVar_t* pVar = g_pCVar->FindVar("fs_report_sync_opens");
         if (pVar)
@@ -569,17 +568,16 @@ extern "C" DECOMP_NOINLINE void CEngineVGui_FinishLoadingProgress(CEngineVGui* /
 }
 
 // @decomp va=0x140282000 symbol=CEngineVGui_StopLoadingScreen status=cleaned name=CEngineVGui::vfunc_36 subsys=engine_core
-extern "C" DECOMP_NOINLINE void CEngineVGui_StopLoadingScreen(CEngineVGui* self)
+extern "C" DECOMP_NOINLINE void CEngineVGui_StopLoadingScreen(CEngineVGui* __restrict self)
 {
     if (g_bVGuiLoadingActive && g_pGameUI)
     {
         g_pGameUI->OnLevelLoadingFinished(g_bLoadError, g_szLoadFailReason, g_szLoadExtReason);
-        bool bRestore = (g_nSavedSyncOpens > 1);
         self->m_nLoadState = 0;
         g_bLoadError = false;
         g_szLoadFailReason[0] = '\0';
         g_szLoadExtReason[0] = '\0';
-        if (bRestore)
+        if (g_nSavedSyncOpens > 1)
         {
             ConVar_t* pVar = g_pCVar->FindVar("fs_report_sync_opens");
             if (pVar)

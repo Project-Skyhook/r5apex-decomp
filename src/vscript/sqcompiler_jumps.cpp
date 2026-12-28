@@ -1,4 +1,4 @@
-// @decomp-flags /d2ssa-sdsu-trees- /d2ssa-pre- /volatile:iso
+// @decomp-flags /volatile:iso
 #include "vscript/script_numeric.h"
 
 namespace SQJump
@@ -45,7 +45,7 @@ extern "C" DECOMP_NOINLINE void SQ_PatchJumps_14107E960(Compiler* self, Jumps* j
     for (int i = 0, n = jumps->n; i < n; ++i)
     {
         u32 idx = jumps->indexes[i];
-        self->state->instructions[idx].delta = dest - idx;
+        self->state->instructions[idx].delta = dest - static_cast<u64>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(idx)));
     }
     State* state = self->state;
     state->jumpTarget = state->count;

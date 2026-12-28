@@ -851,15 +851,17 @@ void* CHLClient_vfunc_63(void* self, int index)
     else
     {
         if (idx < 0)
-            return nullptr;
+            goto fail;
         pUnk = (IClientUnknownEnt*)g_ClientEntTable.m_Slots[index + 1].m_pEntity;
     }
     if (!pUnk)
-        return nullptr;
+        goto fail;
     CPlayerEnt* pEnt = pUnk->GetBaseEntity();
     if (!pEnt)
-        return nullptr;
+        goto fail;
     return pEnt->m_pPlayerData2220;
+fail:
+    return nullptr;
 }
 
 // @decomp va=0x1405c0c60 symbol=CHLClient_RenderView status=cleaned name=CHLClient::HLClient_RenderView subsys=client_entities

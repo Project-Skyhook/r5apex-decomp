@@ -1,10 +1,10 @@
-// @decomp-flags /Od /d2EnsureCallScopeForDebugging- /fp:precise
+// @decomp-flags /Od /fp:precise
 #include "tier0/platform.h"
 #include <cstdarg>
 
 namespace
 {
-struct TextBuffer { u8 storage[0x18]; int count; };
+struct TextBuffer { u8 self[0x18]; int count; };
 struct Entry;
 // Preserve inherited panel slots preceding the two ScrollBar methods.
 template<int N> struct PanelSlots : PanelSlots<N - 1>
@@ -136,7 +136,6 @@ extern "C" void SetState_1404FC680(Entry*, bool);
 extern "C" void Clear_1401E9D60(TextBuffer*);
 extern "C" void AddMultiple_1403A6AF0(TextBuffer*, int);
 extern "C" wchar_t& At_1403A6AE0(TextBuffer*, int);
-extern "C" void NoOp_1401B3280();
 extern "C" void Destroy_1401B3280(wchar_t*);
 extern "C" int Length_1401E9530(TextBuffer*);
 extern "C" size_t Format_1404370A0(char*, size_t, const char*, va_list);
@@ -328,7 +327,6 @@ extern "C" DECOMP_NOINLINE void TextEntry_CopyBuffer(TextBuffer* buffer, const w
 // @decomp va=0x1404fe3f0 symbol=TextEntry_Format16 status=matched name=sub_1404fe3f0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE size_t TextEntry_Format16(char* output, const char* format, ...)
 {
-    NoOp_1401B3280();
     va_list args;
     va_start(args, format);
     size_t result = Format_1404370A0(output, 16, format, args);

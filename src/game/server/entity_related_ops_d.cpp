@@ -113,5 +113,5 @@ extern "C" DECOMP_NOINLINE bool Server_StringLess_140E0C0C0(const StringRef* a, 
 {
     const char* sb = b->m_nLen == 0 ? "" : b->m_pStr;
     const char* sa = a->m_nLen == 0 ? "" : a->m_pStr;
-    return CompareStrings_140466D30(sa, sb) < 0;
+    return static_cast<u32>(CompareStrings_140466D30(sa, sb)) >> 31;
 }

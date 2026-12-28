@@ -34,6 +34,7 @@ extern "C" void* ZipSub_Open38F110(void* sub78, char** pPath);
 // @decomp va=0x14038f670 symbol=CZipTemp_Reset status=matched name=sub_14038f670 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CZipTemp_Reset(ZipTempObjSub* self)
 {
+    auto* pathPtr = &self->m_pszPath58;
     ZipSub_Clear3928F0(self->m_Sub10);
     if (self->m_hFile50 != (void*)(intptr_t)-1)
     {
@@ -45,7 +46,7 @@ extern "C" DECOMP_NOINLINE void CZipTemp_Reset(ZipTempObjSub* self)
         self->m_hFile50 = (void*)(intptr_t)-1;
     }
     if (self->m_bReopen48)
-        self->m_hFile50 = ZipSub_Open38F110(self->m_Sub78, &self->m_pszPath58);
+        self->m_hFile50 = ZipSub_Open38F110(self->m_Sub78, pathPtr);
 }
 
 // ============================================================================

@@ -737,8 +737,7 @@ extern "C" DECOMP_NOINLINE bool StreamTransfer_CopyChunk(ShaderStreamTransferCtx
     u64 nDstAvail = pThis->m_nDstAvail;
     u64 nSrcAvail = pThis->m_nSrcAvail;
     u64 nMin = (nDstAvail < nReq) ? nDstAvail : nReq;
-    if (nMin < nSrcAvail)
-        nSrcAvail = nMin;
+    nSrcAvail = nMin < nSrcAvail ? nMin : nSrcAvail;
     Shader_MemCpy(pThis->m_pDstPtr, pThis->m_pSrcPtr, nSrcAvail);
     pThis->m_pSrcPtr += nSrcAvail;
     nReq -= nSrcAvail;

@@ -1,3 +1,4 @@
+#include <intrin.h>
 // Squirrel VM object truthiness, handle lookup, and runtime helper routines
 
 #include "tier0/platform.h"
@@ -46,11 +47,13 @@ extern "C" DECOMP_NOINLINE u64 SQVM_LookupPtrHandle(u64 ptr)
         return 0;
     u64 base = ptr >> 4;
     u32 step = 0;
-    u32 idx = static_cast<u32>(base) & 0x1FFF;
-    while (g_SQPtrToHandleTable[idx].val != ptr)
+    s32 probe = _mm_cvtsi128_si32(_mm_cvtsi32_si128(static_cast<u32>(base))) & 0x1fff;
+    u32 idx = static_cast<u64>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(probe)));
+    while (g_SQPtrToHandleTable[probe].val != ptr)
     {
-        step++;
-        idx = static_cast<u32>(base + step) & 0x1FFF;
+        ++step;
+        probe = static_cast<u32>(base + step) & 0x1fff;
+        _addcarry_u32(0, probe, 0, &idx);
     }
     return g_SQPtrToHandleTable[idx].key;
 }

@@ -882,11 +882,12 @@ extern "C" DECOMP_NOINLINE void ImageLoader_RGBA8888ToRGB565(const u8* pSrc, u16
 // @decomp va=0x1401b9b10 symbol=ImageLoader_RGBA8888ToRGB555 status=cleaned name=sub_1401b9b10 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ImageLoader_RGBA8888ToRGB555(const u8* pSrc, u16* pDst, s32 nPixels)
 {
+    u16* out = pDst;
     const u8* pEnd = pSrc + nPixels * 4;
-    for (; pSrc < pEnd; pSrc += 4, ++pDst)
+    for (; pSrc < pEnd; pSrc += 4, ++out)
     {
         u16 val = static_cast<u16>(((pSrc[0] & 0xFFF8) << 5) | pSrc[1]);
-        *pDst = static_cast<u16>(((val & 0xFFF8) << 2) | (pSrc[2] >> 3));
+        *out = static_cast<u16>(((val & 0xFFF8) << 2) | (pSrc[2] >> 3));
     }
 }
 

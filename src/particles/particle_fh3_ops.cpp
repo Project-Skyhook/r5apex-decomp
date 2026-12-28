@@ -1,4 +1,4 @@
-// @decomp-flags /EHsc /d2FH4- /fp:precise
+// @decomp-flags /EHsc /fp:precise
 // Particle system RB-tree node & head-node allocators (FH3 unwind)
 
 #include "tier0/platform.h"
@@ -23,7 +23,7 @@ void Particle_CopyKey78(void* pDst, const void* pSrc);
 }
 
 #define DEFINE_PARTICLE_RB_HEAD_ALLOC(SYM, SZ) \
-extern "C" DECOMP_NOINLINE ParticleRBNode* SYM(ParticleRBNode* pSelf) \
+extern "C" DECOMP_NOINLINE ParticleRBNode* SYM(ParticleRBNode* volatile pSelf) \
 { \
     ParticleRBNode* p = static_cast<ParticleRBNode*>(Particle_AllocMem(SZ)); \
     pSelf = p; \

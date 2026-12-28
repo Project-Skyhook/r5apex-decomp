@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "game/shared/script_class_registration.h"
 
 using namespace ScriptClasses;

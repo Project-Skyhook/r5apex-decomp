@@ -487,10 +487,8 @@ void URLButton_SetSelected(CURLButton* self, bool state)
 {
     if ((bool)(self->m_nButtonFlags & 1) != state)
     {
-        if (state)
-            self->m_nButtonFlags |= 1;
-        else
-            self->m_nButtonFlags &= 0xfffe;
+        u16& flags = self->m_nButtonFlags;
+        static_cast<volatile u16&>(flags) = state ? flags | 1 : flags & 0xfffe;
         self->RecalculateDepressedState();
         self->InvalidateLayout(false, false);
     }

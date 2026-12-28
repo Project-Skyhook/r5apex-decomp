@@ -881,12 +881,14 @@ extern "C" DECOMP_NOINLINE const char* CEngineClient_vfunc_95(void* /*self*/)
 // @decomp va=0x1401fe7a0 symbol=CEngineClient_vfunc_101 status=cleaned name=CEngineClient::vfunc_101 subsys=engine_core
 extern "C" DECOMP_NOINLINE void* CEngineClient_vfunc_101(void* /*self*/)
 {
-    if (!g_pActiveItemRef)
-        return nullptr;
-    EngineItemRef* p = Engine_GetItemRefB(g_pActiveItemRef);
-    if (!p)
-        return nullptr;
-    return g_EngineMgr.AsIface()->LookupByPackedId(((u32)p->m_wHigh << 8) | p->m_bLow);
+    if (g_pActiveItemRef)
+    {
+        EngineItemRef* p = Engine_GetItemRefB(g_pActiveItemRef);
+        if (!p)
+            return nullptr;
+        return g_EngineMgr.AsIface()->LookupByPackedId(((u32)p->m_wHigh << 8) | p->m_bLow);
+    }
+    return nullptr;
 }
 
 // @decomp va=0x1401ff0e0 symbol=CEngineClient_vfunc_125 status=cleaned name=CEngineClient::vfunc_125 subsys=engine_core
@@ -1099,19 +1101,9 @@ extern "C" DECOMP_NOINLINE void CEngineClient_vfunc_271(void* /*self*/, const ch
 // @decomp va=0x1401fed30 symbol=CEngineClient_vfunc_119 status=cleaned name=CEngineClient::vfunc_119 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool CEngineClient_vfunc_119(void* /*self*/)
 {
-    if (!EnsureOriginInitialized())
-        return false;
-    if (g_nOriginDisabled)
-        return false;
-    if (!g_bOriginReady)
-        return false;
-    if (!g_pOriginClient)
-        return false;
-    if (!g_bOriginOnline)
-        return false;
-    if (g_nOriginMode == 1)
-        return g_bOriginFriendReady && g_bOriginOverlayReady;
-    return true;
+    return EnsureOriginInitialized() && !g_nOriginDisabled && g_bOriginReady &&
+        g_pOriginClient && g_bOriginOnline &&
+        (g_nOriginMode != 1 || (g_bOriginFriendReady && g_bOriginOverlayReady));
 }
 
 // @decomp va=0x140283490 symbol=CEngineVGui_vfunc_32 status=cleaned name=CEngineVGui::vfunc_32 subsys=engine_core

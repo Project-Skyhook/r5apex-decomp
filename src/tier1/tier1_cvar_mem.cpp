@@ -306,25 +306,24 @@ extern u32               g_nJTThreadCount;
 extern JTThreadMaskEntry g_JTThreadMasks[];
 
 // @decomp va=0x14045cd70 symbol=JT_SetJobTypeAffinity status=cleaned name=JT_SetJobTypeAffinity subsys=engine_core
-extern "C" void JT_SetJobTypeAffinity(u8 jobType, u32 helpThreadMask, u32 sleepThreadMask)
+extern "C" DECOMP_NOINLINE void JT_SetJobTypeAffinity(u8 jobType, u32 helpThreadMask, u32 sleepThreadMask)
 {
     s64 bit = 1LL << jobType;
     u64 i = 0;
     if (g_nJTThreadCount > 0)
     {
-        s64 invBit = ~bit;
         do
         {
             u32 tbit = 1U << i;
             if (helpThreadMask & tbit)
                 _InterlockedOr64(reinterpret_cast<volatile s64*>(&g_JTThreadMasks[i].m_nHelpMask), bit);
             else
-                _InterlockedAnd64(reinterpret_cast<volatile s64*>(&g_JTThreadMasks[i].m_nHelpMask), invBit);
+                _InterlockedAnd64(reinterpret_cast<volatile s64*>(&g_JTThreadMasks[i].m_nHelpMask), ~bit);
 
             if (sleepThreadMask & tbit)
                 _InterlockedOr64(reinterpret_cast<volatile s64*>(&g_JTThreadMasks[i].m_nSleepMask), bit);
             else
-                _InterlockedAnd64(reinterpret_cast<volatile s64*>(&g_JTThreadMasks[i].m_nSleepMask), invBit);
+                _InterlockedAnd64(reinterpret_cast<volatile s64*>(&g_JTThreadMasks[i].m_nSleepMask), ~bit);
 
             ++i;
         } while (i < g_nJTThreadCount);

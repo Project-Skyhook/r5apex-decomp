@@ -1,3 +1,4 @@
+#include <intrin.h>
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
@@ -71,9 +72,10 @@ extern "C" DECOMP_NOINLINE int PhysicsSurface_Index(Properties* self, Surface* s
 // @decomp va=0x14058fe10 symbol=PhysicsSurface_GetParameters status=matched name=CPhysicsSurfaceProps::vfunc_4 subsys=physics
 extern "C" DECOMP_NOINLINE void PhysicsSurface_GetParameters(Properties* self, int index, float* density, float* thickness, float* friction, float* elasticity)
 {
-    Surface* surface = Lookup(self, index);
-    if (!surface)
-        surface = Lookup(self, 0);
+    u64 address = reinterpret_cast<u64>(Lookup(self, index));
+    if (!address)
+        _addcarry_u64(0, reinterpret_cast<u64>(Lookup(self, 0)), 0, &address);
+    auto* surface = reinterpret_cast<Surface*>(address);
     if (!surface)
         return;
     if (friction)

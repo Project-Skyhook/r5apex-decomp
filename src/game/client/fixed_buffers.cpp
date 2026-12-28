@@ -27,7 +27,7 @@ struct FixedBuffer
 };
 
 template<size_t... I>
-static FORCEINLINE void InitBuffers(volatile FixedBuffer* buffers, std::index_sequence<I...>)
+static FORCEINLINE void InitBuffers(volatile FixedBuffer* buffers, std::index_sequence<I...>*)
 {
     int reset[] = { (buffers[I].Init(I == 0), 0)... };
     (void)reset;
@@ -37,6 +37,6 @@ static FORCEINLINE void InitBuffers(volatile FixedBuffer* buffers, std::index_se
 // @decomp va=0x14075c4e0 symbol=ClientBuffers_Init_14075C4E0 status=matched name=sub_14075c4e0 subsys=client_entities
 extern "C" DECOMP_NOINLINE FixedBuffer* ClientBuffers_Init_14075C4E0(FixedBuffer* buffers)
 {
-    InitBuffers(buffers, std::make_index_sequence<8>{});
+    InitBuffers(buffers, static_cast<std::make_index_sequence<8>*>(nullptr));
     return buffers;
 }

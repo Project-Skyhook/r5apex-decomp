@@ -1,3 +1,4 @@
+// @decomp-flags /d2SSAOptimizer-
 // Source Engine: EngineVGui, Host, Net, RuiUtil, VGui Panels,
 // MixerControls, VoiceRecord & RenderState Helpers
 

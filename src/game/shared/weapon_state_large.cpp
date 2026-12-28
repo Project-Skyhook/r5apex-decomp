@@ -1,3 +1,4 @@
+// @decomp-flags /std:c++17
 #include "tier0/platform.h"
 #include <utility>
 
@@ -16,16 +17,22 @@ struct WeaponState
 };
 
 // Preserve scalar access order instead of letting MSVC form a vectorized copy.
-template<class T, size_t... I>
-static DECOMP_FORCEINLINE void CopyElements(volatile T* dst, const volatile T* src, std::index_sequence<I...>)
+template<size_t... I>
+static DECOMP_FORCEINLINE void CopyValues(volatile WeaponState* dst, const volatile WeaponSource* src, std::index_sequence<I...>*)
 {
-    int unused[] = { (dst[I] = src[I], 0)... };
+    ((dst->values[I] = src->values[I]), ...);
+}
+
+template<class T, size_t... I>
+static DECOMP_FORCEINLINE void CopyElements(volatile T* dst, const volatile T* src, std::index_sequence<I...>*)
+{
+    ((dst[I] = src[I]), ...);
 }
 
 // @decomp va=0x140a3b740 symbol=WeaponState_CopyValues status=matched name=WeaponState_CopyValues subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void WeaponState_CopyValues(WeaponState* dst)
 {
-    CopyElements(dst->values, dst->source->values, std::make_index_sequence<45>{});
+    CopyValues(dst, dst->source, static_cast<std::make_index_sequence<45>*>(nullptr));
 }
 
 struct WeaponRecord
@@ -52,8 +59,8 @@ extern "C" DECOMP_NOINLINE WeaponRecord* WeaponRecord_Assign(WeaponRecord* dst, 
     dst->pair[1] = src->pair[1];
     dst->secondFlag = src->secondFlag;
     dst->value = src->value;
-    CopyElements(dst->bytes, src->bytes, std::make_index_sequence<129>{});
-    CopyElements(dst->tail, src->tail, std::make_index_sequence<4>{});
+    CopyElements(dst->bytes, src->bytes, static_cast<std::make_index_sequence<129>*>(nullptr));
+    CopyElements(dst->tail, src->tail, static_cast<std::make_index_sequence<4>*>(nullptr));
     dst->flagAC = src->flagAC;
     dst->valueB0 = src->valueB0;
     dst->flagB4 = src->flagB4;

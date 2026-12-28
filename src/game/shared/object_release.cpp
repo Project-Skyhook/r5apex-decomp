@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "entity_release.h"
 
 static FORCEINLINE void FreeAligned(void* self, unsigned flags, size_t size)

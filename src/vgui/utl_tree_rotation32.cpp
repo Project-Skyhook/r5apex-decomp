@@ -1,4 +1,4 @@
-// @decomp-flags /d2ssa-cfg-hoist-
+// @decomp-flags /d2SSAOptimizer-
 #include "tier1/utl_tree_rotation32.h"
 
 using namespace UtlTree;

@@ -644,7 +644,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EntityCheckB7E360(SQVMPart* v)
     CScriptEntityPart* pEnt;
     if (!sq_getentity(v, &pEnt))
         return -1;
-    sq_pushbool(v, Script_FuncB7E360(pEnt) ? 1u : 0u);
+    sq_pushbool(v, Script_FuncB7E360(pEnt));
     if (!v->m_pShared->m_bHasError)
         return 1;
     SQ_ReportError(v->m_pShared->m_pErrHandler, v);
@@ -657,7 +657,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EntityCheckB7E870(SQVMPart* v)
     CScriptEntityPart* pEnt;
     if (!sq_getentity(v, &pEnt))
         return -1;
-    sq_pushbool(v, Script_FuncB7E870(pEnt) ? 1u : 0u);
+    sq_pushbool(v, Script_FuncB7E870(pEnt));
     if (!v->m_pShared->m_bHasError)
         return 1;
     SQ_ReportError(v->m_pShared->m_pErrHandler, v);

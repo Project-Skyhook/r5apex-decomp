@@ -17,7 +17,7 @@ struct ArrayStorage
 
 static FORCEINLINE void ReleaseValue(RefCounted* old)
 {
-    _addcarry_u32(0, old->refs, 0xffffffffu, &old->refs);
+    --old->refs;
     if (!old->refs)
         old->Release();
 }

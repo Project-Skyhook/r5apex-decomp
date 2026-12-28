@@ -1,4 +1,4 @@
-// @decomp-flags /d2ssa-cfg-hoist- /d2ssaopt-local-copy-prop-
+// @decomp-flags /d2SSAOptimizer-
 #include "tier1/utl_tree_ops.h"
 
 using namespace UtlTree;
@@ -50,7 +50,10 @@ extern "C" DECOMP_NOINLINE void RotateRight_14048B4C0(TreeType* tree, u32 elem)
     u32 child = TreeLinks_14048AC60(tree, left)->m_Right;
     tree->m_pElements[elem].m_Left = child;
     if (TreeLinks_14048AC60(tree, left)->m_Right != static_cast<u32>(-1))
-        tree->m_pElements[TreeLinks_14048AC60(tree, left)->m_Right].m_Parent = elem;
+    {
+        u32 childIndex = TreeLinks_14048AC60(tree, left)->m_Right;
+        tree->m_pElements[childIndex].m_Parent = elem;
+    }
 
     s64 promoted;
     if (left != static_cast<u32>(-1))

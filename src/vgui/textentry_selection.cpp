@@ -1,4 +1,4 @@
-// @decomp-flags /Od /d2EnsureCallScopeForDebugging- /fp:precise
+// @decomp-flags /Od /fp:precise
 #include "tier0/platform.h"
 #include <malloc.h>
 
@@ -473,8 +473,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_ReleasePopup(Entry* self)
 {
     if (self->popup)
         self->popup->setVisible(false);
-    Popup* popup = self->popup;
-    delete popup;
+    delete self->popup;
     self->popup = nullptr;
 }
 

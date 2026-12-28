@@ -1,4 +1,4 @@
-// @decomp-flags /Os /d2ssa-sdsu-trees-
+#include <intrin.h>
 #include "tier0/platform.h"
 
 namespace HandleQueries
@@ -32,7 +32,9 @@ using namespace HandleQueries;
 // @decomp va=0x1405fad40 symbol=BoneFollower_QueryLinkedEntity status=matched name=C_BoneFollower::vfunc_209 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool BoneFollower_QueryLinkedEntity(const u8* self)
 {
-    auto* entity = Resolve(*reinterpret_cast<const u32*>(self + 0x43c), client);
+    u32 handle;
+    _addcarry_u32(0, *reinterpret_cast<const u32*>(self + 0x43c), 0, &handle);
+    auto* entity = Resolve(handle, client);
     if (!entity)
         return false;
     using Query = bool (*)(void*);
@@ -42,7 +44,9 @@ extern "C" DECOMP_NOINLINE bool BoneFollower_QueryLinkedEntity(const u8* self)
 // @decomp va=0x140628e70 symbol=ViewModel_QueryLinkedEntity status=matched name=C_BaseViewModel::vfunc_125 subsys=client_entities
 extern "C" DECOMP_NOINLINE int ViewModel_QueryLinkedEntity(const u8* self)
 {
-    auto* entity = Resolve(*reinterpret_cast<const u32*>(self + 0x16d8), client);
+    u32 handle;
+    _addcarry_u32(0, *reinterpret_cast<const u32*>(self + 0x16d8), 0, &handle);
+    auto* entity = Resolve(handle, client);
     if (!entity)
         return 0;
     using Query = int (*)(void*);
@@ -60,7 +64,16 @@ extern "C" DECOMP_NOINLINE void* Server_GetPrimaryHandleEntity(const u8* self, i
 {
     if (static_cast<unsigned>(index) >= 9)
         return nullptr;
-    return Resolve(reinterpret_cast<const u32*>(self + 8)[index], server);
+    u32 handle;
+    _addcarry_u32(0, reinterpret_cast<const u32*>(self + 8)[index], 0, &handle);
+    if (handle == ~0u)
+        return nullptr;
+    u32 serial = handle >> 16;
+    u32 indexBits = u16(handle);
+    auto* entry = server + indexBits;
+    if (entry->serial == serial)
+        return entry->entity;
+    return nullptr;
 }
 
 // @decomp va=0x140b53400 symbol=Server_GetSecondaryHandleEntity status=matched name=Server_GetSecondaryHandleEntity subsys=particles
@@ -68,7 +81,16 @@ extern "C" DECOMP_NOINLINE void* Server_GetSecondaryHandleEntity(const u8* self,
 {
     if (static_cast<unsigned>(index) >= 6)
         return nullptr;
-    return Resolve(reinterpret_cast<const u32*>(self + 0x2c)[index], server);
+    u32 handle;
+    _addcarry_u32(0, reinterpret_cast<const u32*>(self + 0x2c)[index], 0, &handle);
+    if (handle == ~0u)
+        return nullptr;
+    u32 serial = handle >> 16;
+    u32 indexBits = u16(handle);
+    auto* entry = server + indexBits;
+    if (entry->serial == serial)
+        return entry->entity;
+    return nullptr;
 }
 
 // @decomp va=0x140ca4370 symbol=Server_GetFirstHandleEntity status=matched name=Server_GetFirstHandleEntity subsys=server_and_world
@@ -97,12 +119,13 @@ extern "C" DECOMP_NOINLINE void* AI_GetSecondaryLinkedEntity(const u8* self)
     return Resolve(*reinterpret_cast<const u32*>(links + 0x18), server);
 }
 
-#pragma optimize("t", on)
-
 // @decomp va=0x1408b0c70 symbol=Client_IsLinkedEntity status=matched name=Client_IsLinkedEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE bool Client_IsLinkedEntity(const u8* self, void* other)
 {
-    return other == Resolve(*reinterpret_cast<const u32*>(self + 0x1304), client);
+    void* entity = Resolve(*reinterpret_cast<const u32*>(self + 0x1304), client);
+    u64 address;
+    _addcarry_u64(0, reinterpret_cast<u64>(entity), 0, &address);
+    return other == reinterpret_cast<void*>(address);
 }
 
 // @decomp va=0x140b78ec0 symbol=PropDoor_IsLinkedEntity status=matched name=CPropDoor::vfunc_122 subsys=particles

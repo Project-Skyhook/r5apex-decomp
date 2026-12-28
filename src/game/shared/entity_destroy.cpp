@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "entity_release.h"
 
 extern "C" const u8 VTable_1413C9F98[];

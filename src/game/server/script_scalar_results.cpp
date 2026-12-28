@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -23,11 +22,10 @@ struct ScriptTarget
 extern "C" DECOMP_NOINLINE int ServerScript_Query_C83580(VM* vm)
 {
     Value result;
-    const char* a = vm->args[1].stringObject + 0x40;
-    const char* b = vm->args[2].stringObject + 0x40;
-    std::memset(&result.object, 0, sizeof(result.object));
     result.tag = 0x05000004;
-    result.number = Read_140C7D420(a, b, 0.0f);
+    Value* args = vm->args;
+    std::memset(&result.object, 0, sizeof(result.object));
+    result.number = Read_140C7D420(args[1].stringObject + 0x40, args[2].stringObject + 0x40, 0.0f);
     return Push(vm, result);
 }
 
@@ -35,11 +33,10 @@ extern "C" DECOMP_NOINLINE int ServerScript_Query_C83580(VM* vm)
 extern "C" DECOMP_NOINLINE int ServerScript_Query_C83630(VM* vm)
 {
     Value result;
-    const char* a = vm->args[1].stringObject + 0x40;
-    const char* b = vm->args[2].stringObject + 0x40;
-    std::memset(&result.object, 0, sizeof(result.object));
     result.tag = 0x05000002;
-    result.integer = Read_140C7D260(a, b);
+    Value* args = vm->args;
+    std::memset(&result.object, 0, sizeof(result.object));
+    result.integer = Read_140C7D260(args[1].stringObject + 0x40, args[2].stringObject + 0x40);
     return Push(vm, result);
 }
 

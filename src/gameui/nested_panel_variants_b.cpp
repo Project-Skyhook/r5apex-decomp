@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "tier0/platform.h"
 
 struct CNestedPanelRui2;

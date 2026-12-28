@@ -1,10 +1,16 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "tier0/platform.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
 
 namespace QueuedRender
 {
+static FORCEINLINE u64 CaptureOffset(u64 address)
+{
+    u64 value;
+    _addcarry_u64(0, address, 0, &value);
+    return value;
+}
+
 struct CommandBuffer;
 
 // Playback reads the cursor immediately after the producer write offset.
@@ -162,8 +168,10 @@ extern "C" DECOMP_NOINLINE void Play_1403CB5C0(CommandBuffer* buffer)
 
     auto* reader = reinterpret_cast<ReadView*>(buffer);
     u64 address = reader->Current();
-    u64 padding = -address & (alignof(Command) - 1);
-    auto* cmd = reinterpret_cast<Command*>(address + padding);
+    u64 padding = CaptureOffset(-address & (alignof(Command) - 1));
+    u64 base;
+    _addcarry_u64(0, address, 0, &base);
+    auto* cmd = reinterpret_cast<Command*>(base + padding);
     cmd->execute(cmd->arg1, cmd->arg2, cmd->arg3, cmd->arg4);
     reader->readOffset += static_cast<u32>(padding + sizeof(Command));
 }
@@ -182,8 +190,10 @@ extern "C" DECOMP_NOINLINE void Play_1403CB620(CommandBuffer* buffer)
 
     auto* reader = reinterpret_cast<ReadView*>(buffer);
     u64 address = reader->Current();
-    u64 padding = -address & (alignof(Command) - 1);
-    auto* cmd = reinterpret_cast<Command*>(address + padding);
+    u64 padding = CaptureOffset(-address & (alignof(Command) - 1));
+    u64 base;
+    _addcarry_u64(0, address, 0, &base);
+    auto* cmd = reinterpret_cast<Command*>(base + padding);
     cmd->execute(cmd->arg1, cmd->arg2, cmd->arg3);
     reader->readOffset += static_cast<u32>(padding + sizeof(Command));
 }
@@ -202,8 +212,10 @@ extern "C" DECOMP_NOINLINE void Play_1403CB670(CommandBuffer* buffer)
 
     auto* reader = reinterpret_cast<ReadView*>(buffer);
     u64 address = reader->Current();
-    u64 padding = -address & (alignof(Command) - 1);
-    auto* cmd = reinterpret_cast<Command*>(address + padding);
+    u64 padding = CaptureOffset(-address & (alignof(Command) - 1));
+    u64 base;
+    _addcarry_u64(0, address, 0, &base);
+    auto* cmd = reinterpret_cast<Command*>(base + padding);
     cmd->execute(cmd->arg1, cmd->arg2, cmd->arg3);
     reader->readOffset += static_cast<u32>(padding + sizeof(Command));
 }
@@ -623,8 +635,10 @@ extern "C" DECOMP_NOINLINE void Play_1403CFE70(CommandBuffer* buffer)
 
     auto* reader = reinterpret_cast<ReadView*>(buffer);
     u64 address = reader->Current();
-    u64 padding = -address & (alignof(Command) - 1);
-    auto* cmd = reinterpret_cast<Command*>(address + padding);
+    u64 padding = CaptureOffset(-address & (alignof(Command) - 1));
+    u64 base;
+    _addcarry_u64(0, address, 0, &base);
+    auto* cmd = reinterpret_cast<Command*>(base + padding);
     cmd->execute(cmd->arg1, cmd->arg2);
     reader->readOffset += static_cast<u32>(padding + sizeof(Command));
 }
@@ -1210,8 +1224,10 @@ extern "C" DECOMP_NOINLINE void Play_1403F10E0(CommandBuffer* buffer)
 
     auto* reader = reinterpret_cast<ReadView*>(buffer);
     u64 address = reader->Current();
-    u64 padding = -address & (alignof(Command) - 1);
-    auto* cmd = reinterpret_cast<Command*>(address + padding);
+    u64 padding = CaptureOffset(-address & (alignof(Command) - 1));
+    u64 base;
+    _addcarry_u64(0, address, 0, &base);
+    auto* cmd = reinterpret_cast<Command*>(base + padding);
     cmd->execute(cmd->arg1, cmd->arg2, cmd->arg3, cmd->arg4, cmd->arg5, cmd->arg6);
     reader->readOffset += static_cast<u32>(padding + sizeof(Command));
 }

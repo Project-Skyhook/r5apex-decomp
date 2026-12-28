@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-patterns-vect- /d2ssa-sdsu-trees-
 #include "game/shared/utl_vector_data_ops.h"
 
 using namespace VectorDataOps;

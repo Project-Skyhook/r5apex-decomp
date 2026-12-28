@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees- /d2ssaopt-local-copy-prop-
 #include "game/shared/script_class_registration.h"
 
 using namespace ScriptClasses;

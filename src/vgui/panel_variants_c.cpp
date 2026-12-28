@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +26,11 @@ static FORCEINLINE bool IsValidTreeItem(TreeView* self, int id)
     if (id > self->lastIndex)
         return false;
     TreeNode* nodes = self->nodes;
-    return nodes[id].previous != id || nodes[id].next == id;
+    // The second eight-byte slot in each entry holds the two list links.
+    struct Links { int previous, next; };
+    static_assert(sizeof(*nodes) == 2 * sizeof(Links), "Invalid entry stride");
+    auto& link = reinterpret_cast<const Links*>(nodes)[static_cast<ptrdiff_t>(id) * 2 + 1];
+    return link.previous != id || link.next == id;
 }
 
 // @decomp va=0x140508a10 symbol=CVGuiTree_IsValidItem status=matched name=CVGuiTree::vfunc_269 subsys=vgui_and_input

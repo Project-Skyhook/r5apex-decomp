@@ -292,8 +292,7 @@ extern "C" DECOMP_NOINLINE void CLocalize_NotifyListeners(LocalizeListenerObj* s
 extern "C" DECOMP_NOINLINE void ImeTextStore_SwapBuffer(uint8* self)
 {
     uint8 oldIdx = self[0x17E9];
-    uint8 newIdx = oldIdx ^ 1;
-    self[0x17E9] = newIdx;
+    uint8 newIdx = (self[0x17E9] ^= 1);
     uint8* src = self + 0x2C8 + (uint64)oldIdx * 0x8B8;
     uint8* dst = self + 0x2C8 + (uint64)newIdx * 0x8B8;
     uint32 count = *reinterpret_cast<uint32*>(src + 0x00);

@@ -1619,7 +1619,7 @@ bool ListPanel_DefaultSortFuncVgui(void* pItem1, void* pItem2)
 {
     const char* s1 = KeyValues_GetStringVgui(pItem1, "text", "");
     const char* s2 = KeyValues_GetStringVgui(pItem2, "text", "");
-    return Vgui_stricmp(s1, s2) < 0;
+    return static_cast<unsigned>(Vgui_stricmp(s1, s2)) >> 31;
 }
 
 #pragma float_control(precise, on, push)
@@ -1879,7 +1879,9 @@ void SectionedListPanel_SetSectionPropVgui(u8* self, int sectionID, int val)
 void Button_SetForceDepressedVgui(u8* self, bool bState)
 {
     u16 f = *(u16*)(self + 0x320);
-    *(u16*)(self + 0x320) = bState ? (f | 0x10) : (f & 0xffef);
+    u16 released = f & 0xffef;
+    u16 pressed = f | 0x10;
+    *(u16*)(self + 0x320) = !bState ? released : pressed;
 }
 
 // @decomp va=0x1404a1170 symbol=FocusNavGroup_ScalarDtorVgui status=matched name=vgui::FocusNavGroup::vfunc_0 subsys=vgui_and_input

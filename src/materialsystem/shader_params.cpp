@@ -652,7 +652,8 @@ extern "C" DECOMP_NOINLINE void CMatRenderContext_SetSlotMatrix32(void* pThis, s
 {
     (void)pThis;
     Shader_SetSlotMatrix_R3(&g_ShaderSlotDataTable_R3[nSlot + 0x20], pMat, 1);
-    u32 nHigh = (u32)(nSlot + 0x21);
+    u32 nHigh;
+    _addcarry_u32(0, nSlot + 0x21, 0, &nHigh);
     u32 nCur = g_nShaderSlotHighWater;
     g_nShaderSlotHighWater = (nCur <= nHigh) ? nHigh : nCur;
 }

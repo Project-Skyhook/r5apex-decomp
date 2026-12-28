@@ -379,13 +379,21 @@ extern "C" DECOMP_NOINLINE s32 FS_CheckAsyncSlot(u8 nSlot)
 // @decomp va=0x1403d0ab0 symbol=CMatRenderContext_vfunc_96 status=cleaned name=CMatRenderContext::vfunc_96 subsys=rendering
 extern "C" DECOMP_NOINLINE void CMatRenderContext_vfunc_96(void* /*pThis*/, void* pA, void* pB)
 {
-    QMat_DrawCall96(pA, pB, -1, 0u);
+    u32 last;
+    _addcarry_u32(0, 0, 0, &last);
+    u32 mask;
+    _addcarry_u32(0, 0xffffffffu, 0, &mask);
+    QMat_DrawCall96(pA, pB, mask, last);
 }
 
 // @decomp va=0x1403d0bb0 symbol=CMatRenderContext_vfunc_100 status=cleaned name=CMatRenderContext::vfunc_100 subsys=rendering
 extern "C" DECOMP_NOINLINE void CMatRenderContext_vfunc_100(void* /*pThis*/, void* pA, void* pB)
 {
-    QMat_DrawCall100(pA, pB, -1, 0u);
+    u32 last;
+    _addcarry_u32(0, 0, 0, &last);
+    u32 mask;
+    _addcarry_u32(0, 0xffffffffu, 0, &mask);
+    QMat_DrawCall100(pA, pB, mask, last);
 }
 
 // @decomp va=0x1403d4b60 symbol=CMatRenderContext_vfunc_120 status=cleaned name=CMatRenderContext::vfunc_120 subsys=rendering

@@ -193,21 +193,15 @@ extern "C" DECOMP_NOINLINE void C_INIT_RandomAlpha_InitializeParams(C_INIT_Rando
 // @decomp va=0x140abe730 symbol=C_INIT_CreateFromPlaneCache_InitializeParams status=cleaned name=C_INIT_CreateFromPlaneCache::vfunc_1 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void C_INIT_CreateFromPlaneCache_InitializeParams(C_INIT_CreateFromPlaneCache_PM* self)
 {
-    if (g_vecZeroDefault_PM.x == self->m_vOffsetMin.x &&
+    if ((g_vecZeroDefault_PM.x == self->m_vOffsetMin.x &&
         g_vecZeroDefault_PM.y == self->m_vOffsetMin.y &&
-        g_vecZeroDefault_PM.z == self->m_vOffsetMin.z)
-    {
-        self->m_bUseOffset = 0;
-        return;
-    }
-    if (g_vecZeroDefault_PM.x == self->m_vOffsetMax.x &&
+        g_vecZeroDefault_PM.z == self->m_vOffsetMin.z) ||
+        (g_vecZeroDefault_PM.x == self->m_vOffsetMax.x &&
         g_vecZeroDefault_PM.y == self->m_vOffsetMax.y &&
-        g_vecZeroDefault_PM.z == self->m_vOffsetMax.z)
-    {
+        g_vecZeroDefault_PM.z == self->m_vOffsetMax.z))
         self->m_bUseOffset = 0;
-        return;
-    }
-    self->m_bUseOffset = 1;
+    else
+        self->m_bUseOffset = 1;
 }
 #pragma float_control(precise, off)
 
@@ -275,10 +269,10 @@ extern "C" DECOMP_NOINLINE u64 C_INIT_CreateWithinSphere_GetControlPointMask(C_I
     u64 bit = 1ull << self->m_nControlPoint;
     u64 mask = bit;
     if (self->m_nScaleCP != -1)
-        mask |= (1ull << self->m_nScaleCP);
+        mask |= 1ull << self->m_nScaleCP;
     if (!self->m_bUseAllCPs)
         return mask;
-    return ~(bit - 1ull);
+    return ~((1ull << self->m_nControlPoint) - 1ull);
 }
 
 // @decomp va=0x140aba8b0 symbol=C_INIT_CreateSequentialPath_InitSeed status=cleaned name=C_INIT_CreateSequentialPath::vfunc_27 subsys=weapons_and_combat

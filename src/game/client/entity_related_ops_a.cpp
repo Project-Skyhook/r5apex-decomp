@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "tier0/platform.h"
 
 extern "C" void ClientEntity_Update_1405FA4F0(void*);

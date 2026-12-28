@@ -1,5 +1,5 @@
-// @decomp-flags /d2ssa-cfg-question- /d2build-cmov- /d2ssa-sdsu-trees-
 #include "tier0/platform.h"
+#include <intrin.h>
 
 namespace {
 struct ParticleSystem { u8 pad[0x1a0]; void*** query; };
@@ -19,7 +19,10 @@ static FORCEINLINE int ClampControlPoint(int point)
     if (point <= 63)
     {
         if (point < 0)
+        {
+            _ReadWriteBarrier();
             return 0;
+        }
         return point;
     }
     return 63;
@@ -58,7 +61,16 @@ extern "C" DECOMP_NOINLINE void CreateSequentialPath_Init_ABA8F0(u8* op)
 {
     int* points = reinterpret_cast<int*>(op + 0x78);
     int start = points[0] = ClampControlPoint(points[0]);
-    int end = points[1] = ClampControlPoint(points[1]);
+    const int point = static_cast<volatile int*>(points)[1];
+    int end = 0;
+    if (point <= 63)
+    {
+        if (point >= 0)
+            end = point;
+    }
+    else
+        end = 63;
+    points[1] = end;
     if (op[0x96] && start > end)
     {
         points[0] = end;

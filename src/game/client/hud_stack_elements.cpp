@@ -1,4 +1,3 @@
-// @decomp-flags /d2scheduler-
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -20,7 +19,6 @@ struct Element
 extern "C" int Hud_GetIndexed_140984920(Element*, int);
 extern "C" const SQTypeTag g_hudElementType_142337A70;
 extern "C" const char g_invalidHudElement_141499160[];
-extern "C" void SQ_ReportError_1408DDB70(const char*, ...);
 
 static FORCEINLINE Element* Lookup(Value* obj)
 {

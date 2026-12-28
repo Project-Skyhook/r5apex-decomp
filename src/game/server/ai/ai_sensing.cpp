@@ -1061,12 +1061,10 @@ extern "C" DECOMP_NOINLINE bool CAI_TryChangeSchedule(AI_ActorCommon* pActor, s3
 // @decomp va=0x140eda750 symbol=CAI_GetSquadGoalIfUnassigned status=matched name=CAI_GetSquadGoalIfUnassigned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 CAI_GetSquadGoalIfUnassigned(AI_ActorCommon* pActor)
 {
-    if (!(pActor->m_nFlags5BFC & 0x2000000u))
-        return 0;
     s32 nGoal;
-    if (!AI_QuerySquadGoal(pActor, &nGoal))
-        return 0;
-    return (pActor->m_pSquadSlot5F30 != 0) ? 0 : nGoal;
+    if ((pActor->m_nFlags5BFC & 0x2000000u) && AI_QuerySquadGoal(pActor, &nGoal))
+        return (pActor->m_pSquadSlot5F30 != 0) ? 0 : nGoal;
+    return 0;
 }
 
 // @decomp va=0x140ed58e0 symbol=CAI_BeginMoveState status=matched name=shared_vfunc_ed58e0 subsys=ai_and_nav
@@ -3054,7 +3052,8 @@ extern "C" DECOMP_NOINLINE s32 CAI_BaseNPC_GiveWeaponByName_B6(u8* pActor, const
 {
     if (!*(void**)(pActor + 0xFD8))
     {
-        if (g_pAIModelInfo_B6->GetModel08((s32)*(s16*)(pActor + 0xDE)))
+        const s32 modelIndex = *(s16*)(pActor + 0xDE);
+        if (g_pAIModelInfo_B6->GetModel08(modelIndex))
             AI_LoadStudioHdrB4F170_B6(pActor);
     }
     u8* pHdr = *(u8**)(pActor + 0xFD8);
@@ -3350,7 +3349,8 @@ extern "C" DECOMP_NOINLINE f32 CAI_BaseNPC_GetRemainingSeqTime_B7(u8* pActor, co
     f32 flRem = g_flAIUnityOne_B7 - *(f32*)(pActor + 0xFE4);
     if (!*(void**)(pActor + 0xFD8))
     {
-        if (g_pAIModelInfo_B6->GetModel08((s32)*(s16*)(pActor + 0xDE)))
+        const s32 modelIndex = *(s16*)(pActor + 0xDE);
+        if (g_pAIModelInfo_B6->GetModel08(modelIndex))
             AI_LoadStudioHdrB4F170_B6(pActor);
     }
     u8* pHdr = *(u8**)(pActor + 0xFD8);
@@ -4405,7 +4405,8 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_RefreshModelAnim_B15(u8* pActor)
 {
     if (!*(void**)(pActor + 0xFD8))
     {
-        if (g_pAIModelInfo_B6->GetModel08((s32)*(s16*)(pActor + 0xDE)))
+        const s32 modelIndex = *(s16*)(pActor + 0xDE);
+        if (g_pAIModelInfo_B6->GetModel08(modelIndex))
             AI_LoadStudioHdrB4F170_B6(pActor);
     }
     u8* pHdr = *(u8**)(pActor + 0xFD8);
@@ -4455,7 +4456,8 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_PlayNamedSeq_B15(u8* pActor, const c
 {
     if (!*(void**)(pActor + 0xFD8))
     {
-        if (g_pAIModelInfo_B6->GetModel08((s32)*(s16*)(pActor + 0xDE)))
+        const s32 modelIndex = *(s16*)(pActor + 0xDE);
+        if (g_pAIModelInfo_B6->GetModel08(modelIndex))
             AI_LoadStudioHdrB4F170_B6(pActor);
     }
     u8* pHdr = *(u8**)(pActor + 0xFD8);

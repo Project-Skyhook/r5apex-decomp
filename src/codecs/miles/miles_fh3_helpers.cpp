@@ -1,4 +1,4 @@
-// @decomp-flags /EHa /d2FH4- /fp:precise
+// @decomp-flags /EHa /fp:precise
 #include "tier0/platform.h"
 
 // @decomp va=0x141052830 symbol=Miles_FillValues status=cleaned name=Miles_FillValues subsys=audio_and_miles

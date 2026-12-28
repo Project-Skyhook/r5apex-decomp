@@ -1078,7 +1078,7 @@ extern "C" DECOMP_NOINLINE bool ScriptMenu_StrLess_140a23d60(const StrWrap_P1* a
 {
     const char* sb = b->m_nLen == 0 ? "" : b->m_pStr;
     const char* sa = a->m_nLen == 0 ? "" : a->m_pStr;
-    return StrCmp_466d30_P1(sa, sb) < 0;
+    return (u32(StrCmp_466d30_P1(sa, sb)) >> 31) != 0;
 }
 
 // --- 0x1409ca9d0 (46B): clear dword + sub-call + tail vcall ---

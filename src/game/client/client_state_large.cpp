@@ -31,13 +31,13 @@ struct ClientState
 
 // Preserve scalar access order instead of letting MSVC form a vectorized copy.
 template<size_t... I>
-static DECOMP_FORCEINLINE void CopyWords(volatile u32* dst, const volatile u32* src, std::index_sequence<I...>)
+static DECOMP_FORCEINLINE void CopyWords(volatile u32* dst, const volatile u32* src, std::index_sequence<I...>*)
 {
     int unused[] = { (dst[I] = src[I], 0)... };
 }
 
 template<size_t... I>
-static DECOMP_FORCEINLINE void CopySides(ClientState* dst, const ClientState* src, std::index_sequence<I...>)
+static DECOMP_FORCEINLINE void CopySides(ClientState* dst, const ClientState* src, std::index_sequence<I...>*)
 {
     int unused[] = { (dst->left[I] = src->left[I], dst->right[I] = src->right[I], 0)... };
 }
@@ -45,8 +45,8 @@ static DECOMP_FORCEINLINE void CopySides(ClientState* dst, const ClientState* sr
 // @decomp va=0x140611990 symbol=ClientState_CopyFields status=matched name=ClientState_CopyFields subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClientState_CopyFields(ClientState* dst, const ClientState* src)
 {
-    CopyWords(dst->values, src->values, std::make_index_sequence<48>{});
-    CopySides(dst, src, std::make_index_sequence<8>{});
+    CopyWords(dst->values, src->values, static_cast<std::make_index_sequence<48>*>(nullptr));
+    CopySides(dst, src, static_cast<std::make_index_sequence<8>*>(nullptr));
     dst->pairs[0].first = src->pairs[0].first;
     dst->pairs[1].first = src->pairs[1].first;
     dst->pairs[2].first = src->pairs[2].first;
@@ -63,8 +63,8 @@ extern "C" DECOMP_NOINLINE void ClientState_CopyFields(ClientState* dst, const C
     dst->extra.second = src->extra.second;
     dst->field2E8 = src->field2E8;
     dst->field2EC = g_clientGlobals->field10;
-    CopyWords(dst->fields, src->fields, std::make_index_sequence<4>{});
-    CopyWords(dst->tail, src->tail, std::make_index_sequence<7>{});
+    CopyWords(dst->fields, src->fields, static_cast<std::make_index_sequence<4>*>(nullptr));
+    CopyWords(dst->tail, src->tail, static_cast<std::make_index_sequence<7>*>(nullptr));
     dst->flag = src->flag;
     dst->last[0] = src->last[0];
     dst->last[1] = src->last[1];

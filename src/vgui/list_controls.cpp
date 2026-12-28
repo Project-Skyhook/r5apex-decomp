@@ -487,7 +487,11 @@ static __forceinline bool ListPanel_IsValidID(ListPanel* self, int id) {
     if (id > self->m_DataItemsMaxIndex)
         return false;
     UtlLinkedListElemLP* elems = self->m_DataItemsMem;
-    return elems[id].m_Previous != id || elems[id].m_Next == id;
+    // The second eight-byte slot in each entry holds the two list links.
+    struct Links { int previous, next; };
+    static_assert(sizeof(*elems) == 2 * sizeof(Links), "Invalid entry stride");
+    auto& link = reinterpret_cast<const Links*>(elems)[static_cast<ptrdiff_t>(id) * 2 + 1];
+    return link.previous != id || link.next == id;
 }
 
 static __forceinline bool ListView_IsValidID(ListViewPanel* self, int id) {
@@ -496,7 +500,11 @@ static __forceinline bool ListView_IsValidID(ListViewPanel* self, int id) {
     if (id > self->m_DataItemsMaxIndex)
         return false;
     UtlLinkedListElemLV* elems = self->m_DataItemsMem;
-    return elems[id].m_Previous != id || elems[id].m_Next == id;
+    // The second eight-byte slot in each entry holds the two list links.
+    struct Links { int previous, next; };
+    static_assert(sizeof(*elems) == 2 * sizeof(Links), "Invalid entry stride");
+    auto& link = reinterpret_cast<const Links*>(elems)[static_cast<ptrdiff_t>(id) * 2 + 1];
+    return link.previous != id || link.next == id;
 }
 
 static __forceinline bool SectionedList_IsValidID(SectionedListPanel* self, int id) {
@@ -505,7 +513,11 @@ static __forceinline bool SectionedList_IsValidID(SectionedListPanel* self, int 
     if (id > self->m_ItemsMaxIndex)
         return false;
     UtlLinkedListElemSL* elems = self->m_ItemsMem;
-    return elems[id].m_Previous != id || elems[id].m_Next == id;
+    // The second eight-byte slot in each entry holds the two list links.
+    struct Links { int previous, next; };
+    static_assert(sizeof(*elems) == 2 * sizeof(Links), "Invalid entry stride");
+    auto& link = reinterpret_cast<const Links*>(elems)[static_cast<ptrdiff_t>(id) * 2 + 1];
+    return link.previous != id || link.next == id;
 }
 
 static __forceinline int SectionedList_FindSectionIndexByID(SectionedListPanel* self, int sectionID) {

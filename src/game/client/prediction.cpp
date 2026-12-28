@@ -239,20 +239,22 @@ extern "C" DECOMP_NOINLINE bool CPrediction_IsEntityPredicted(CPrediction* self,
     {
         if (entnum < 0)
         {
-            return false;
+            goto fail;
         }
         pEnt = g_EntityList.m_EntPtrArray[entnum].m_pEntity;
     }
     if (!pEnt)
     {
-        return false;
+        goto fail;
     }
     C_BaseEntity* pBase = pEnt->GetBaseEntity();
     if (!pBase)
     {
-        return false;
+        goto fail;
     }
     return pBase->m_bPredictable;
+fail:
+    return false;
 }
 
 // @decomp va=0x14072b230 symbol=CMoveHelperClient_ResetTouchList status=cleaned name=CMoveHelperClient::ResetTouchList subsys=client_entities
@@ -330,17 +332,18 @@ extern "C" DECOMP_NOINLINE bool C_GameMovement_IsMovingPlayerStuck(C_GameMovemen
 {
     if (!self->m_bProcessingMovement || self->m_bIsStuckCheckSuppressed)
     {
-        return false;
+        goto fail;
     }
     C_BaseEntity* pPlayer = self->m_pPlayer;
     if (!pPlayer)
     {
-        return false;
+        goto fail;
     }
     if (pPlayer->m_nStuckLast > 0)
     {
         return true;
     }
+fail:
     return false;
 }
 

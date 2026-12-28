@@ -727,12 +727,14 @@ extern "C" DECOMP_NOINLINE bool CTextureListPanel_vfunc_307(void* self)
 // @decomp va=0x1402f50e0 symbol=NetTable_LookupSlot status=cleaned name=sub_1402f50e0 subsys=network
 extern "C" DECOMP_NOINLINE void* NetTable_LookupSlot(uint16 idx)
 {
-    if (idx < 0x20)
-        return NULL;
-    void** entry = g_NetSlotTable[idx];
-    if (!entry)
-        return NULL;
-    return *entry;
+    if (idx >= 0x20)
+    {
+        void** entry = g_NetSlotTable[idx];
+        if (!entry)
+            return NULL;
+        return *entry;
+    }
+    return NULL;
 }
 
 // ============================================================================

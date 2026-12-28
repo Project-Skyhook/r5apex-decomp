@@ -20,8 +20,8 @@ struct AIActorMotion
 DECOMP_NOINLINE EntityVector EntityMotion::GetVectorSum()
 {
     auto* self = reinterpret_cast<u8*>(this);
-    auto* base = reinterpret_cast<EntityVector*>(self + 0xb8);
-    volatile auto* offset = reinterpret_cast<EntityVector*>(self + 0x3bc);
+    volatile auto* base = reinterpret_cast<EntityVector*>(self + 0xb8);
+    auto* offset = reinterpret_cast<EntityVector*>(self + 0x3bc);
     EntityVector sum;
     sum.x = base->x + offset->x;
     sum.y = base->y + offset->y;

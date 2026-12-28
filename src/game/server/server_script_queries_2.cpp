@@ -839,9 +839,10 @@ extern "C" DECOMP_NOINLINE s32 SQ_PlayerCheckDataKey_0x140e754b0(SQVM_SSQ2* vm)
     u8* ent;
     if (!sq_getentity_SSQ2(vm, (void**)&ent))
         return -1;
-    void* store = *(void**)(ent + 0x5f08);
     void** tbl = *(void***)(ent + 0x5f10);
-    bool r = SQPlayer_CheckDataKey_SSQ2(store, *tbl, vm->m_pStackBase[1].m_pStr->m_szVal);
+    auto* args = vm->m_pStackBase;
+    void* store = *(void**)(ent + 0x5f08);
+    bool r = SQPlayer_CheckDataKey_SSQ2(store, *tbl, args[1].m_pStr->m_szVal);
     sq_pushbool_SSQ2(vm, r);
     return SQCheckError_SSQ2(vm, 1);
 }

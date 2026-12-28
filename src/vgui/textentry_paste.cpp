@@ -1,4 +1,4 @@
-// @decomp-flags /Od /d2EnsureCallScopeForDebugging- /fp:precise
+// @decomp-flags /Od /fp:precise
 #include "tier0/platform.h"
 
 

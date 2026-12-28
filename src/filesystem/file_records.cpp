@@ -1,6 +1,5 @@
-// @decomp-flags /d2SSAOptimizer-
+// @decomp-flags /std:c++17
 #include "tier0/platform.h"
-#include <utility>
 
 namespace
 {
@@ -29,11 +28,12 @@ struct FileRecord
 #pragma pack(pop)
 static_assert(sizeof(FileRecord) == 0x620, "File record stride");
 
-template<size_t... I>
-static FORCEINLINE void ResetBatch(volatile FileRecord* records, std::index_sequence<I...>)
+template<size_t Count>
+static FORCEINLINE void ResetBatch(volatile FileRecord* records)
 {
-    int reset[] = { (records[I].Reset(), 0)... };
-    (void)reset;
+    if constexpr (Count > 1)
+        ResetBatch<Count - 1>(records);
+    records[Count - 1].Reset();
 }
 }
 
@@ -47,7 +47,7 @@ extern "C" DECOMP_NOINLINE void FileRecords_Reset_140362100()
     auto current = base;
     do
     {
-        ResetBatch(reinterpret_cast<FileRecord*>(current - 0x634), std::make_index_sequence<16>{});
+        ResetBatch<16>(reinterpret_cast<FileRecord*>(current - 0x634));
         current += 16 * sizeof(FileRecord);
     } while (current < base + 32 * int(sizeof(FileRecord)));
 }

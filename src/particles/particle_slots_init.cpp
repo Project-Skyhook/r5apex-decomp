@@ -23,7 +23,7 @@ struct SlotOwner
 };
 
 template<size_t... I>
-static FORCEINLINE void InitializeSlots(volatile Slot* slots, std::index_sequence<I...>)
+static FORCEINLINE void InitializeSlots(volatile Slot* slots, std::index_sequence<I...>*)
 {
     int unused[] = { (slots[I].table = g_slotTable_1414D89C0, slots[I].handle = -1, 0)... };
 }
@@ -34,6 +34,6 @@ extern "C" DECOMP_NOINLINE SlotOwner* ParticleSlotOwner_Init(SlotOwner* self)
 {
     InitSlotOwnerBase_140CE3770(self, 0);
     self->table = g_slotOwnerTable_1414D9E88;
-    InitializeSlots(self->slots, std::make_index_sequence<128>{});
+    InitializeSlots(self->slots, static_cast<std::make_index_sequence<128>*>(nullptr));
     return self;
 }

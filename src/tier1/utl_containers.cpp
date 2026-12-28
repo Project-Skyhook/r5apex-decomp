@@ -487,7 +487,7 @@ extern "C" DECOMP_NOINLINE bool KeyValues_GetBool(void* self, void* keyName, u8 
 // @decomp va=0x14047bc90 symbol=UtlString_CompareLess_14047BC90 status=cleaned name=UtlString_CompareLess subsys=engine_core
 extern "C" DECOMP_NOINLINE bool UtlString_CompareLess_14047BC90(const char* const* a, const char* const* b)
 {
-    return V_stricmp_T1(*a, *b) < 0;
+    return static_cast<u32>(V_stricmp_T1(*a, *b)) >> 31;
 }
 
 // @decomp va=0x1401e11b0 symbol=StdString_MoveAssign status=cleaned name=StdString_MoveAssign subsys=engine_core

@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -142,11 +141,12 @@ extern "C" float NativeQuery_1408ED100(const char*, const char*, float);
 // @decomp va=0x1408f6130 symbol=SQ_ClientReadFloat_8F6130 status=matched name=sub_1408f6130 subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientReadFloat_8F6130(VM* vm)
 {
-    const char* str2 = vm->args[2].stringObject + 0x40;
-    const char* str1 = vm->args[1].stringObject + 0x40;
     Value result;
-    std::memset(&result.object, 0, sizeof(result.object));
+    auto* args = vm->args;
     result.tag = 0x05000004;
+    std::memset(&result.object, 0, sizeof(result.object));
+    const char* str2 = args[2].stringObject + 0x40;
+    const char* str1 = args[1].stringObject + 0x40;
     result.number = NativeQuery_1408ED100(str1, str2, 0.0f);
     return Push(vm, result);
 }
@@ -156,11 +156,12 @@ extern "C" int NativeQuery_1408ECF40(const char*, const char*);
 // @decomp va=0x1408f61e0 symbol=SQ_ClientReadInt_8F61E0 status=matched name=sub_1408f61e0 subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientReadInt_8F61E0(VM* vm)
 {
-    const char* str2 = vm->args[2].stringObject + 0x40;
-    const char* str1 = vm->args[1].stringObject + 0x40;
     Value result;
-    std::memset(&result.object, 0, sizeof(result.object));
+    auto* args = vm->args;
     result.tag = 0x05000002;
+    std::memset(&result.object, 0, sizeof(result.object));
+    const char* str2 = args[2].stringObject + 0x40;
+    const char* str1 = args[1].stringObject + 0x40;
     result.integer = NativeQuery_1408ECF40(str1, str2);
     return Push(vm, result);
 }

@@ -1,4 +1,4 @@
-// @decomp-flags /EHa /d2FH4- /fp:precise /d2ssa-sdsu-trees- /d2scheduler-
+// @decomp-flags /EHa /fp:precise
 #include "tier0/platform.h"
 
 #include <intrin.h>
@@ -87,7 +87,7 @@ struct Queue : QueueData
         _addcarry_u32(0, 0, 0, &bytes);
         bytes += static_cast<u32>(sizeof(Proxy));
         proxy = static_cast<Proxy*>(OriginAlloc_1410E8660(bytes));
-        *proxy = {};
+        _mm_storeu_ps(reinterpret_cast<float*>(proxy), _mm_setzero_ps());
         proxy->owner = this;
     }
 };

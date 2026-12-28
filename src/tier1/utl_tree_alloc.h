@@ -56,7 +56,8 @@ static FORCEINLINE void UnlinkNode(TreeT* self, IdxT elem)
         reinterpret_cast<NodeT*>(address)->m_Parent = oldParent;
 
         IdxT oldRight = LinksFn(self, elem)->m_Right;
-        self->m_pElements[removed].m_Right = oldRight;
+        NodeT* rightNode = static_cast<volatile TreeT*>(self)->m_pElements;
+        rightNode[removed].m_Right = oldRight;
         IdxT oldLeft = LinksFn(self, elem)->m_Left;
         self->m_pElements[removed].m_Left = oldLeft;
 
@@ -77,7 +78,8 @@ static FORCEINLINE void UnlinkNode(TreeT* self, IdxT elem)
         if (LinksFn(self, removed)->m_Right != invalid)
             static_cast<volatile TreeT*>(self)->m_pElements[LinksFn(self, removed)->m_Right].m_Parent = removed;
         IdxT oldColor = LinksFn(self, elem)->m_Tag;
-        self->m_pElements[removed].m_Tag = oldColor;
+        NodeT* colorNode = static_cast<volatile TreeT*>(self)->m_pElements;
+        colorNode[removed].m_Tag = oldColor;
     }
 
     if (child != invalid && oldTag == 1)

@@ -1,4 +1,4 @@
-// @decomp-flags /EHsc /d2FH4- /fp:precise /d2ssaopt-beforevect-
+// @decomp-flags /EHsc /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -32,10 +32,10 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB0E0(EventDeque* self) no
     {
         const size_t last = self->first + count - 1;
         const size_t mask = static_cast<volatile EventDeque*>(self)->capacity - 1;
-        u64 slot;
-        _addcarry_u64(0, last & mask, 0, &slot);
-        void* item = self->blocks[slot];
-        [&]() noexcept { Destroy_1410D1DE0(item); }();
+        const size_t slot = last & mask;
+        u64 address = _mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(static_cast<volatile EventDeque*>(self)->blocks)));
+        void* item = reinterpret_cast<void**>(address)[slot];
+        [=]() noexcept { Destroy_1410D1DE0(item); }();
         if (--self->count == 0)
             self->first = 0;
     }
@@ -43,13 +43,13 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB0E0(EventDeque* self) no
     {
         void* block = self->blocks[--i];
         if (block)
-            [&]() noexcept { OriginFree_1410E8670(block); }();
+            [=]() noexcept { OriginFree_1410E8670(block); }();
     }
     if (self->blocks)
-        [&]() noexcept { OriginFree_1410E8670(self->blocks); }();
+        [=]() noexcept { OriginFree_1410E8670(self->blocks); }();
     self->capacity = 0;
     self->blocks = nullptr;
-    [&]() noexcept { OriginFree_1410E8670(self->proxy); }();
+    [=]() noexcept { OriginFree_1410E8670(self->proxy); }();
     self->proxy = nullptr;
 }
 
@@ -60,10 +60,10 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB240(EventDeque* self) no
     {
         const size_t last = self->first + count - 1;
         const size_t mask = static_cast<volatile EventDeque*>(self)->capacity - 1;
-        u64 slot;
-        _addcarry_u64(0, last & mask, 0, &slot);
-        void* item = self->blocks[slot];
-        [&]() noexcept { Destroy_1410A7380(item); }();
+        const size_t slot = last & mask;
+        u64 address = _mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(static_cast<volatile EventDeque*>(self)->blocks)));
+        void* item = reinterpret_cast<void**>(address)[slot];
+        [=]() noexcept { Destroy_1410A7380(item); }();
         if (--self->count == 0)
             self->first = 0;
     }
@@ -71,13 +71,13 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB240(EventDeque* self) no
     {
         void* block = self->blocks[--i];
         if (block)
-            [&]() noexcept { OriginFree_1410E8670(block); }();
+            [=]() noexcept { OriginFree_1410E8670(block); }();
     }
     if (self->blocks)
-        [&]() noexcept { OriginFree_1410E8670(self->blocks); }();
+        [=]() noexcept { OriginFree_1410E8670(self->blocks); }();
     self->capacity = 0;
     self->blocks = nullptr;
-    [&]() noexcept { OriginFree_1410E8670(self->proxy); }();
+    [=]() noexcept { OriginFree_1410E8670(self->proxy); }();
     self->proxy = nullptr;
 }
 
@@ -88,10 +88,10 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB300(EventDeque* self) no
     {
         const size_t last = self->first + count - 1;
         const size_t mask = static_cast<volatile EventDeque*>(self)->capacity - 1;
-        u64 slot;
-        _addcarry_u64(0, last & mask, 0, &slot);
-        void* item = self->blocks[slot];
-        [&]() noexcept { Destroy_1410BBE30(item); }();
+        const size_t slot = last & mask;
+        u64 address = _mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(static_cast<volatile EventDeque*>(self)->blocks)));
+        void* item = reinterpret_cast<void**>(address)[slot];
+        [=]() noexcept { Destroy_1410BBE30(item); }();
         if (--self->count == 0)
             self->first = 0;
     }
@@ -99,13 +99,13 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB300(EventDeque* self) no
     {
         void* block = self->blocks[--i];
         if (block)
-            [&]() noexcept { OriginFree_1410E8670(block); }();
+            [=]() noexcept { OriginFree_1410E8670(block); }();
     }
     if (self->blocks)
-        [&]() noexcept { OriginFree_1410E8670(self->blocks); }();
+        [=]() noexcept { OriginFree_1410E8670(self->blocks); }();
     self->capacity = 0;
     self->blocks = nullptr;
-    [&]() noexcept { OriginFree_1410E8670(self->proxy); }();
+    [=]() noexcept { OriginFree_1410E8670(self->proxy); }();
     self->proxy = nullptr;
 }
 
@@ -116,10 +116,10 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB3C0(EventDeque* self) no
     {
         const size_t last = self->first + count - 1;
         const size_t mask = static_cast<volatile EventDeque*>(self)->capacity - 1;
-        u64 slot;
-        _addcarry_u64(0, last & mask, 0, &slot);
-        void* item = self->blocks[slot];
-        [&]() noexcept { Destroy_1410D21A0(item); }();
+        const size_t slot = last & mask;
+        u64 address = _mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(static_cast<volatile EventDeque*>(self)->blocks)));
+        void* item = reinterpret_cast<void**>(address)[slot];
+        [=]() noexcept { Destroy_1410D21A0(item); }();
         if (--self->count == 0)
             self->first = 0;
     }
@@ -127,13 +127,13 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB3C0(EventDeque* self) no
     {
         void* block = self->blocks[--i];
         if (block)
-            [&]() noexcept { OriginFree_1410E8670(block); }();
+            [=]() noexcept { OriginFree_1410E8670(block); }();
     }
     if (self->blocks)
-        [&]() noexcept { OriginFree_1410E8670(self->blocks); }();
+        [=]() noexcept { OriginFree_1410E8670(self->blocks); }();
     self->capacity = 0;
     self->blocks = nullptr;
-    [&]() noexcept { OriginFree_1410E8670(self->proxy); }();
+    [=]() noexcept { OriginFree_1410E8670(self->proxy); }();
     self->proxy = nullptr;
 }
 
@@ -144,10 +144,10 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB480(EventDeque* self) no
     {
         const size_t last = self->first + count - 1;
         const size_t mask = static_cast<volatile EventDeque*>(self)->capacity - 1;
-        u64 slot;
-        _addcarry_u64(0, last & mask, 0, &slot);
-        void* item = self->blocks[slot];
-        [&]() noexcept { Destroy_1410BBEC0(item); }();
+        const size_t slot = last & mask;
+        u64 address = _mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(static_cast<volatile EventDeque*>(self)->blocks)));
+        void* item = reinterpret_cast<void**>(address)[slot];
+        [=]() noexcept { Destroy_1410BBEC0(item); }();
         if (--self->count == 0)
             self->first = 0;
     }
@@ -155,13 +155,13 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB480(EventDeque* self) no
     {
         void* block = self->blocks[--i];
         if (block)
-            [&]() noexcept { OriginFree_1410E8670(block); }();
+            [=]() noexcept { OriginFree_1410E8670(block); }();
     }
     if (self->blocks)
-        [&]() noexcept { OriginFree_1410E8670(self->blocks); }();
+        [=]() noexcept { OriginFree_1410E8670(self->blocks); }();
     self->capacity = 0;
     self->blocks = nullptr;
-    [&]() noexcept { OriginFree_1410E8670(self->proxy); }();
+    [=]() noexcept { OriginFree_1410E8670(self->proxy); }();
     self->proxy = nullptr;
 }
 
@@ -172,10 +172,10 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB540(EventDeque* self) no
     {
         const size_t last = self->first + count - 1;
         const size_t mask = static_cast<volatile EventDeque*>(self)->capacity - 1;
-        u64 slot;
-        _addcarry_u64(0, last & mask, 0, &slot);
-        void* item = self->blocks[slot];
-        [&]() noexcept { Destroy_1410A7C40(item); }();
+        const size_t slot = last & mask;
+        u64 address = _mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(static_cast<volatile EventDeque*>(self)->blocks)));
+        void* item = reinterpret_cast<void**>(address)[slot];
+        [=]() noexcept { Destroy_1410A7C40(item); }();
         if (--self->count == 0)
             self->first = 0;
     }
@@ -183,13 +183,13 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB540(EventDeque* self) no
     {
         void* block = self->blocks[--i];
         if (block)
-            [&]() noexcept { OriginFree_1410E8670(block); }();
+            [=]() noexcept { OriginFree_1410E8670(block); }();
     }
     if (self->blocks)
-        [&]() noexcept { OriginFree_1410E8670(self->blocks); }();
+        [=]() noexcept { OriginFree_1410E8670(self->blocks); }();
     self->capacity = 0;
     self->blocks = nullptr;
-    [&]() noexcept { OriginFree_1410E8670(self->proxy); }();
+    [=]() noexcept { OriginFree_1410E8670(self->proxy); }();
     self->proxy = nullptr;
 }
 
@@ -200,10 +200,10 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB600(EventDeque* self) no
     {
         const size_t last = self->first + count - 1;
         const size_t mask = static_cast<volatile EventDeque*>(self)->capacity - 1;
-        u64 slot;
-        _addcarry_u64(0, last & mask, 0, &slot);
-        void* item = self->blocks[slot];
-        [&]() noexcept { Destroy_1410D2140(item); }();
+        const size_t slot = last & mask;
+        u64 address = _mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(static_cast<volatile EventDeque*>(self)->blocks)));
+        void* item = reinterpret_cast<void**>(address)[slot];
+        [=]() noexcept { Destroy_1410D2140(item); }();
         if (--self->count == 0)
             self->first = 0;
     }
@@ -211,13 +211,13 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB600(EventDeque* self) no
     {
         void* block = self->blocks[--i];
         if (block)
-            [&]() noexcept { OriginFree_1410E8670(block); }();
+            [=]() noexcept { OriginFree_1410E8670(block); }();
     }
     if (self->blocks)
-        [&]() noexcept { OriginFree_1410E8670(self->blocks); }();
+        [=]() noexcept { OriginFree_1410E8670(self->blocks); }();
     self->capacity = 0;
     self->blocks = nullptr;
-    [&]() noexcept { OriginFree_1410E8670(self->proxy); }();
+    [=]() noexcept { OriginFree_1410E8670(self->proxy); }();
     self->proxy = nullptr;
 }
 
@@ -228,10 +228,10 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB6C0(EventDeque* self) no
     {
         const size_t last = self->first + count - 1;
         const size_t mask = static_cast<volatile EventDeque*>(self)->capacity - 1;
-        u64 slot;
-        _addcarry_u64(0, last & mask, 0, &slot);
-        void* item = self->blocks[slot];
-        [&]() noexcept { Destroy_1410A7A70(item); }();
+        const size_t slot = last & mask;
+        u64 address = _mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(static_cast<volatile EventDeque*>(self)->blocks)));
+        void* item = reinterpret_cast<void**>(address)[slot];
+        [=]() noexcept { Destroy_1410A7A70(item); }();
         if (--self->count == 0)
             self->first = 0;
     }
@@ -239,13 +239,13 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB6C0(EventDeque* self) no
     {
         void* block = self->blocks[--i];
         if (block)
-            [&]() noexcept { OriginFree_1410E8670(block); }();
+            [=]() noexcept { OriginFree_1410E8670(block); }();
     }
     if (self->blocks)
-        [&]() noexcept { OriginFree_1410E8670(self->blocks); }();
+        [=]() noexcept { OriginFree_1410E8670(self->blocks); }();
     self->capacity = 0;
     self->blocks = nullptr;
-    [&]() noexcept { OriginFree_1410E8670(self->proxy); }();
+    [=]() noexcept { OriginFree_1410E8670(self->proxy); }();
     self->proxy = nullptr;
 }
 
@@ -256,10 +256,10 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB780(EventDeque* self) no
     {
         const size_t last = self->first + count - 1;
         const size_t mask = static_cast<volatile EventDeque*>(self)->capacity - 1;
-        u64 slot;
-        _addcarry_u64(0, last & mask, 0, &slot);
-        void* item = self->blocks[slot];
-        [&]() noexcept { Destroy_1410BC260(item); }();
+        const size_t slot = last & mask;
+        u64 address = _mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(static_cast<volatile EventDeque*>(self)->blocks)));
+        void* item = reinterpret_cast<void**>(address)[slot];
+        [=]() noexcept { Destroy_1410BC260(item); }();
         if (--self->count == 0)
             self->first = 0;
     }
@@ -267,13 +267,13 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB780(EventDeque* self) no
     {
         void* block = self->blocks[--i];
         if (block)
-            [&]() noexcept { OriginFree_1410E8670(block); }();
+            [=]() noexcept { OriginFree_1410E8670(block); }();
     }
     if (self->blocks)
-        [&]() noexcept { OriginFree_1410E8670(self->blocks); }();
+        [=]() noexcept { OriginFree_1410E8670(self->blocks); }();
     self->capacity = 0;
     self->blocks = nullptr;
-    [&]() noexcept { OriginFree_1410E8670(self->proxy); }();
+    [=]() noexcept { OriginFree_1410E8670(self->proxy); }();
     self->proxy = nullptr;
 }
 
@@ -284,10 +284,10 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB840(EventDeque* self) no
     {
         const size_t last = self->first + count - 1;
         const size_t mask = static_cast<volatile EventDeque*>(self)->capacity - 1;
-        u64 slot;
-        _addcarry_u64(0, last & mask, 0, &slot);
-        void* item = self->blocks[slot];
-        [&]() noexcept { Destroy_1410D1FD0(item); }();
+        const size_t slot = last & mask;
+        u64 address = _mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(static_cast<volatile EventDeque*>(self)->blocks)));
+        void* item = reinterpret_cast<void**>(address)[slot];
+        [=]() noexcept { Destroy_1410D1FD0(item); }();
         if (--self->count == 0)
             self->first = 0;
     }
@@ -295,13 +295,13 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB840(EventDeque* self) no
     {
         void* block = self->blocks[--i];
         if (block)
-            [&]() noexcept { OriginFree_1410E8670(block); }();
+            [=]() noexcept { OriginFree_1410E8670(block); }();
     }
     if (self->blocks)
-        [&]() noexcept { OriginFree_1410E8670(self->blocks); }();
+        [=]() noexcept { OriginFree_1410E8670(self->blocks); }();
     self->capacity = 0;
     self->blocks = nullptr;
-    [&]() noexcept { OriginFree_1410E8670(self->proxy); }();
+    [=]() noexcept { OriginFree_1410E8670(self->proxy); }();
     self->proxy = nullptr;
 }
 
@@ -314,12 +314,12 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB1A0(EventDeque* self) no
     {
         do
         {
-            _subborrow_u64(0, count, 1, &count);
+            --count;
             static_cast<volatile EventDeque*>(self)->count = count;
             if (count == 0)
                 self->first = 0;
             // Preserve the separate count test at the end of each pop.
-            _addcarry_u64(0, count, 0, &count);
+            count = _mm_cvtsi128_si64(_mm_cvtsi64_si128(count));
         } while (count);
     }
 
@@ -327,12 +327,12 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB1A0(EventDeque* self) no
     {
         void* block = self->blocks[--i];
         if (block)
-            [&]() noexcept { OriginFree_1410E8670(block); }();
+            [=]() noexcept { OriginFree_1410E8670(block); }();
     }
     if (self->blocks)
-        [&]() noexcept { OriginFree_1410E8670(self->blocks); }();
+        [=]() noexcept { OriginFree_1410E8670(self->blocks); }();
     self->capacity = 0;
     self->blocks = nullptr;
-    [&]() noexcept { OriginFree_1410E8670(self->proxy); }();
+    [=]() noexcept { OriginFree_1410E8670(self->proxy); }();
     self->proxy = nullptr;
 }

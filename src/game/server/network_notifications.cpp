@@ -1,4 +1,4 @@
-// @decomp-flags /fp:precise /d2SSAOptimizer-
+// @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>

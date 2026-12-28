@@ -51,7 +51,8 @@ static DECOMP_FORCEINLINE void RemoveRebalance(TreeT* self, IdxT elem)
                 IdxT color = LinksFn(self, parent)->m_Tag;
                 self->m_pElements[sibling].m_Tag = color;
                 self->m_pElements[parent].m_Tag = 1;
-                self->m_pElements[LinksFn(self, sibling)->m_Right].m_Tag = 1;
+                IdxT outer = LinksFn(self, sibling)->m_Right;
+                self->m_pElements[outer].m_Tag = 1;
                 RotL(self, parent);
                 elem = static_cast<volatile TreeT*>(self)->m_Root;
             }

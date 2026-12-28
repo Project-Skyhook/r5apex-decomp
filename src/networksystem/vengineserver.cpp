@@ -598,9 +598,14 @@ extern "C" DECOMP_NOINLINE const char* Net_FindFileExtension(const char* path)
 // @decomp va=0x1402d45f0 symbol=SplitScreen_DispatchActiveSlotAction status=cleaned name=sub_1402d45f0 subsys=network
 extern "C" DECOMP_NOINLINE void SplitScreen_DispatchActiveSlotAction()
 {
-    int slot = g_SplitScreenMgr.AsInterface()->GetActiveSplitScreenPlayerSlot();
+    u64 address;
+    _addcarry_u64(0, reinterpret_cast<u64>(&g_SplitScreenMgr), 0, &address);
+    auto* mgr = reinterpret_cast<SplitScreenMgrRaw*>(address);
+    using GetSlot = int (*)(SplitScreenMgrRaw*);
+    auto slots = *reinterpret_cast<GetSlot**>(&g_SplitScreenMgr);
+    int slot = slots[5](mgr);
     ISplitScreenSubObj* obj = reinterpret_cast<ISplitScreenSubObj*>(
-        reinterpret_cast<uint8*>(&g_SplitScreenMgr) + 0x18768 + (intptr_t)slot * 0x34A28);
+        reinterpret_cast<uint8*>(mgr) + 0x18768 + (intptr_t)slot * 0x34A28);
     obj->OnAction();
 }
 

@@ -196,11 +196,12 @@ extern "C" DECOMP_NOINLINE bool CNetChan_CanPacket(CNetChan* self)
     if (self->m_Socket == 1 && net_queued_packet_thread->m_nValue == 0)
         return true;
 
-    if (NetChan_ShouldThrottle(self, self))
-        return false;
+    if (!NetChan_ShouldThrottle(self, self))
+    {
+        if (self->m_nChokedPackets > 0)
+            return false;
 
-    if (self->m_nChokedPackets > 0)
-        return false;
-
-    return (net_time + (double)0.016f) > self->m_flNextPacketTime;
+        return (net_time + (double)0.016f) > self->m_flNextPacketTime;
+    }
+    return false;
 }

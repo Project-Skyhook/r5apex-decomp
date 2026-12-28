@@ -32,7 +32,7 @@ struct Input
     u64 position;
     u32 flags;
     u8 reserved[10];
-    u16 buttons;
+    u8 buttons[2];
     int index;
     u8 mode;
 };
@@ -42,7 +42,8 @@ struct Input
 // @decomp va=0x1407049e0 symbol=CInput_ResetMouse_1407049E0 status=matched name=CInput::ResetMouse subsys=client_entities
 extern "C" DECOMP_NOINLINE void CInput_ResetMouse_1407049E0(Input* input)
 {
-    input->buttons = 0xff00;
+    input->buttons[0] = 0;
+    input->buttons[1] = 0xff;
     input->index = -1;
     input->mode = 6;
     input->data = 0;

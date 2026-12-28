@@ -1,4 +1,4 @@
-// @decomp-flags /d2ssa-sdsu-trees- /volatile:iso
+// @decomp-flags /volatile:iso
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -51,6 +51,12 @@ static FORCEINLINE Entity* AsEntity(void* storage)
     u64 address;
     _addcarry_u64(0, reinterpret_cast<u64>(storage), 0, &address);
     return reinterpret_cast<Entity*>(address);
+}
+
+// Keep the entity base in a register for the derived field stores.
+static FORCEINLINE u8* RegisterBase(Entity* entity)
+{
+    return reinterpret_cast<u8*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(entity))));
 }
 
 template<class T>
@@ -249,12 +255,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140614B10(int index, int se
     void* storage = Allocate(0xa00);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406161B0(entity);
         InstallTables(entity, &g_table_1413E7868, &g_table_1413D8350,
                       &g_table_1413D6170, &g_table_1413DB1F0, &g_table_1413D73B8);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -265,12 +271,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140626030(int index, int se
     void* storage = Allocate(0xa80);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1405B8F00(entity);
         InstallTables(entity, &g_table_1413D9C98, &g_table_1413EA4B0,
                       &g_table_1413D6F98, &g_table_1413CB090, &g_table_1413CC260);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -281,12 +287,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14062F320(int index, int se
     void* storage = Allocate(0xa40);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406161B0(entity);
         InstallTables(entity, &g_table_1413E5A70, &g_table_1413EA2E8,
                       &g_table_1413CC198, &g_table_1413C9F60, &g_table_1413D8D68);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -297,13 +303,13 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406310A0(int index, int se
     void* storage = Allocate(0xb80);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406161B0(entity);
         InstallTables(entity, &g_table_1413D4028, &g_table_1413D04D8,
                       &g_table_1413E5170, &g_table_1413D7A68, &g_table_1413DBD68);
         InitMember_140801F70(reinterpret_cast<u8*>(entity) + 0xa00);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -314,12 +320,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14063AFC0(int index, int se
     void* storage = Allocate(0xa80);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_14063B7B0(entity);
         InstallTables(entity, &g_table_1413D8648, &g_table_1413CB460,
                       &g_table_1413D7408, &g_table_1413E7618, &g_table_1413CB780);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -330,12 +336,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14063BEC0(int index, int se
     void* storage = Allocate(0xa40);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1405B8F00(entity);
         InstallTables(entity, &g_table_1413EA628, &g_table_1413D3E08,
                       &g_table_1413D6298, &g_table_1413DDFB8, &g_table_1413E4CA8);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -346,12 +352,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14063D570(int index, int se
     void* storage = Allocate(0xb80);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406161B0(entity);
         InstallTables(entity, &g_table_1413E2C10, &g_table_1413DAE98,
                       &g_table_1413E2B48, &g_table_1413D3FB8, &g_table_1413D6280);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -362,12 +368,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140647C90(int index, int se
     void* storage = Allocate(0xa40);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406161B0(entity);
         InstallTables(entity, &g_table_1413E91E8, &g_table_1413DAB80,
                       &g_table_1413EAD48, &g_table_1413CAAC0, &g_table_1413D7938);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -378,7 +384,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406486F0(int index, int se
     void* storage = Allocate(0x13c0);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406483A0(entity);
         volatile Entity* view = entity;
         view->methods = &g_table_1413E61A8;
@@ -389,7 +395,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406486F0(int index, int se
         Field<void*>(entity, 0x1300) = &g_table_1413DD5B8;
         Field<s32>(entity, 0x1380) = -1;
         view->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -400,12 +406,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140691180(int index, int se
     void* storage = Allocate(0x1340);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406928A0(entity);
         InstallTables(entity, &g_table_1413D47C8, &g_table_1413E7F88,
                       &g_table_1413C9F98, &g_table_1413D84F8, &g_table_1413E6AD8);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -416,12 +422,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140696490(int index, int se
     void* storage = Allocate(0x1380);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406928A0(entity);
         InstallTables(entity, &g_table_1413E40A0, &g_table_1413DC830,
                       &g_table_1413DE9D0, &g_table_1413EA0D0, &g_table_1413DB3A0);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -432,13 +438,13 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406967E0(int index, int se
     void* storage = Allocate(0x1380);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406928A0(entity);
         *reinterpret_cast<u8*>(reinterpret_cast<u8*>(entity) + 0x1340) = 0;
         InstallTables(entity, &g_table_1413E81E0, &g_table_1413CDE48,
                       &g_table_1413CCB78, &g_table_1413E0C90, &g_table_1413E21F0);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -449,13 +455,13 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406CAFC0(int index, int se
     void* storage = Allocate(0xa40);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406161B0(entity);
         *reinterpret_cast<float*>(reinterpret_cast<u8*>(entity) + 0xa00) = 100.0f;
         InstallTables(entity, &g_table_1413EFD28, &g_table_1413F3C50,
                       &g_table_1413F6E58, &g_table_1413FE7A8, &g_table_1413F2A00);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -466,12 +472,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406D6EE0(int index, int se
     void* storage = Allocate(0xa80);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1405B8F00(entity);
         InstallTables(entity, &g_table_1413EDAF8, &g_table_1413FBF00,
                       &g_table_1413F0C68, &g_table_1413FC2A8, &g_table_1413FB670);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -482,12 +488,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406D8B50(int index, int se
     void* storage = Allocate(0xa40);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406161B0(entity);
         InstallTables(entity, &g_table_1413F5A60, &g_table_1413F9FE8,
                       &g_table_1413FF5B8, &g_table_1413F29C8, &g_table_1413F6310);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -498,12 +504,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406D8C90(int index, int se
     void* storage = Allocate(0xa80);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1405B8F00(entity);
         InstallTables(entity, &g_table_1413F21E0, &g_table_1413FD620,
                       &g_table_1413FA400, &g_table_1413F2CD8, &g_table_1413EE280);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -514,12 +520,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406E5390(int index, int se
     void* storage = Allocate(0xa40);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406161B0(entity);
         InstallTables(entity, &g_table_1413F18D0, &g_table_1413FE7E0,
                       &g_table_1413F8980, &g_table_1413F9E20, &g_table_1413EE268);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -530,12 +536,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1407E8CA0(int index, int se
     void* storage = Allocate(0xa00);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1407E8970(entity);
         InstallTables(entity, &g_table_141449BB8, &g_table_1414459B8,
                       &g_table_14144A7F8, &g_table_14144C780, &g_table_14144C018);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -546,12 +552,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408019F0(int index, int se
     void* storage = Allocate(0xa00);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406161B0(entity);
         InstallTables(entity, &g_table_14144B7B0, &g_table_141447D70,
                       &g_table_1414451C8, &g_table_141445C40, &g_table_141445C78);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -577,7 +583,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408871B0(int index, int se
     void* storage = Allocate(0xd00);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_140888AA0(entity, 1);
         volatile Entity* view = entity;
         view->methods = &g_table_14144FFB0;
@@ -588,7 +594,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408871B0(int index, int se
         Field<s64>(entity, 0xcd8) = -1;
         Field<s64>(entity, 0xce0) = -1;
         view->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -599,7 +605,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408877A0(int index, int se
     void* storage = Allocate(0xd00);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_140888AA0(entity, 2);
         volatile Entity* view = entity;
         view->methods = &g_table_14144EE60;
@@ -612,7 +618,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408877A0(int index, int se
         Field<s64>(entity, 0xce0) = -1;
         Field<s64>(entity, 0xce8) = -1;
         view->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -623,7 +629,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140887E40(int index, int se
     void* storage = Allocate(0xcc0);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_140888AA0(entity, 3);
         volatile Entity* view = entity;
         view->methods = &g_table_141458210;
@@ -634,7 +640,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140887E40(int index, int se
         Field<s64>(entity, 0xc90) = -1;
         Field<s64>(entity, 0xc98) = -1;
         view->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -645,7 +651,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408884D0(int index, int se
     void* storage = Allocate(0xc80);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_140888AA0(entity, 4);
         volatile Entity* view = entity;
         view->methods = &g_table_141450900;
@@ -655,7 +661,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408884D0(int index, int se
         view->model = &g_table_14144D4B8;
         Field<s32>(entity, 0xc6c) = -1;
         view->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -666,12 +672,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140895AE0(int index, int se
     void* storage = Allocate(0x1580);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_14088ECE0(entity);
         InstallTables(entity, &g_table_14144D828, &g_table_141451D80,
                       &g_table_141455E00, &g_table_141458D78, &g_table_141454260);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -682,12 +688,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140897170(int index, int se
     void* storage = Allocate(0x1040);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406161B0(entity);
         InstallTables(entity, &g_table_141451478, &g_table_1414571E8,
                       &g_table_14144D010, &g_table_141451D48, &g_table_1414790E8);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -713,7 +719,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408A3CF0(int index, int se
     void* storage = Allocate(0xb00);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1405B8F00(entity);
         volatile Entity* view = entity;
         view->methods = &g_table_1413F5100;
@@ -724,11 +730,11 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408A3CF0(int index, int se
         Field<s64>(entity, 0xabc) = -1;
         Field<u64>(entity, 0xaf0) = 0;
         Field<u32>(entity, 0xae8) = 0x1000001;
-        *reinterpret_cast<u32*>(reinterpret_cast<u8*>(entity) + 0x58) |= 0x40000;
+        *reinterpret_cast<u32*>(RegisterBase(entity) + 0x58) |= 0x40000;
         Field<s32>(entity, 0xadc) = -1;
         Field<u8>(entity, 0xae0) = 0;
         view->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -739,14 +745,18 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408A5580(int index, int se
     void* storage = Allocate(0xac0);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1405B8F00(entity);
-        InstallTables(entity, &g_table_1413FB700, &g_table_1413EAE48,
-                      &g_table_1413FFAF0, &g_table_1414006D8, &g_table_1413F4CD0);
-        *reinterpret_cast<Entity**>(reinterpret_cast<u8*>(entity) + 0xa80) = g_clientList_1696DDA58;
+        entity->methods = &g_table_1413FB700;
+        entity->renderable = &g_table_1413EAE48;
+        entity->networkable = &g_table_1413FFAF0;
+        entity->thinkable = &g_table_1414006D8;
+        static_cast<volatile Entity*>(entity)->model = &g_table_1413F4CD0;
+        Entity* next = static_cast<Entity* volatile&>(g_clientList_1696DDA58);
+        *reinterpret_cast<Entity**>(RegisterBase(entity) + 0xa80) = next;
         g_clientList_1696DDA58 = entity;
-        entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        static_cast<volatile Entity*>(entity)->methods->Init(entity, index, serial, true);
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -757,12 +767,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14091D280(int index, int se
     void* storage = Allocate(0x1300);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1405EB5A0(entity);
         InstallTables(entity, &g_table_14147AED0, &g_table_14147AD08,
                       &g_table_14147AC40, &g_table_14147AE98, &g_table_14147AE80);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -773,7 +783,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140951150(int index, int se
     void* storage = Allocate(0xa40);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406161B0(entity);
         reinterpret_cast<u8*>(entity)[0xa14] = 0;
         reinterpret_cast<u8*>(entity)[0xa15] = 0;
@@ -782,7 +792,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140951150(int index, int se
         InstallTables(entity, &g_table_14148E7C8, &g_table_14148EEE8,
                       &g_table_14148E700, &g_table_14148E6C8, &g_table_14148F060);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -793,12 +803,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140951870(int index, int se
     void* storage = Allocate(0xa40);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1406161B0(entity);
         InstallTables(entity, &g_table_14148F328, &g_table_14148F0D0,
                       &g_table_14148F260, &g_table_14148FA48, &g_table_14148F248);
         entity->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -809,7 +819,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1409D63B0(int index, int se
     void* storage = Allocate(0x1340);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1405EB5A0(entity);
         volatile Entity* view = entity;
         view->methods = &g_table_1414AC5A0;
@@ -819,7 +829,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1409D63B0(int index, int se
         view->model = &g_table_1414B0B40;
         Field<s32>(entity, 0x1300) = -1;
         view->methods->Init(entity, index, serial, true);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }
@@ -843,12 +853,12 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1409FEC10(int index, int se
     void* storage = Allocate(0x2840);
     if (storage)
     {
-        Entity* entity = AsEntity(storage);
+        Entity* entity = static_cast<Entity*>(storage);
         ConstructClient_1409E3B30(entity);
         InstallTables(entity, &g_table_1414AE450, &g_table_1414B0C60,
                       &g_table_1414A9720, &g_table_1414AD200, &g_table_1414AFE00);
         entity->methods->Init(entity, index, serial, false);
-        return entity ? &entity->networkable : nullptr;
+        return !AsEntity(entity) ? nullptr : &entity->networkable;
     }
     return nullptr;
 }

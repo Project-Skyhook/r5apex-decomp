@@ -501,19 +501,19 @@ extern "C" DECOMP_NOINLINE void CParticleCollection_GetControlPointOrientation4(
     pOut[2] = _mm_set1_ps(vPos.z);
 
     s32 idx1 = P_CLAMP_CP(nCP, pThis->m_nMaxCPs);
-    PartCPOp7* pCP1 = &pThis->m_pCPs[idx1];
+    PartCPOp7* pCP1 = &static_cast<volatile PartCollectionOp7*>(pThis)->m_pCPs[idx1];
     pOut[3] = _mm_set1_ps(pCP1->fwd.x);
     pOut[4] = _mm_set1_ps(pCP1->fwd.y);
     pOut[5] = _mm_set1_ps(pCP1->fwd.z);
 
     s32 idx2 = P_CLAMP_CP(nCP, pThis->m_nMaxCPs);
-    PartCPOp7* pCP2 = &pThis->m_pCPs[idx2];
+    PartCPOp7* pCP2 = &static_cast<volatile PartCollectionOp7*>(pThis)->m_pCPs[idx2];
     pOut[6] = _mm_set1_ps(pCP2->up.x);
     pOut[7] = _mm_set1_ps(pCP2->up.y);
     pOut[8] = _mm_set1_ps(pCP2->up.z);
 
     s32 idx3 = P_CLAMP_CP(nCP, pThis->m_nMaxCPs);
-    PartCPOp7* pCP3 = &pThis->m_pCPs[idx3];
+    PartCPOp7* pCP3 = &static_cast<volatile PartCollectionOp7*>(pThis)->m_pCPs[idx3];
     pOut[9]  = _mm_set1_ps(pCP3->right.x);
     pOut[10] = _mm_set1_ps(pCP3->right.y);
     pOut[11] = _mm_set1_ps(pCP3->right.z);

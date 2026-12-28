@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees- /d2ssa-pre-
 #include "tier0/platform.h"
 
 namespace TooltipControl

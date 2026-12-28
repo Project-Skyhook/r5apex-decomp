@@ -1,4 +1,4 @@
-// @decomp-flags /Os /d2ssa-sdsu-trees-
+// @decomp-flags /Os
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>

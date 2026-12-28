@@ -1003,7 +1003,7 @@ extern "C" DECOMP_NOINLINE void InitMaterialSystem()
     g_pMaterialSystem->AddReleaseFunc((void*)&MatSystem_ReleaseFunc);
     g_pMaterialSystem->AddRestoreFunc((void*)&MatSystem_RestoreFunc);
 
-    bool bForced = g_pStudioRender->IsForcedMaterialOverride();
+    int bForced = g_pStudioRender->IsForcedMaterialOverride();
     g_pMatForceOverrideCvar->SetValue(bForced);
 
     UpdateMaterialSystemConfig();

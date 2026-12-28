@@ -6,7 +6,7 @@
 namespace RecordCopy
 {
 template<typename T, size_t... I>
-static FORCEINLINE void Copy(volatile u8* dest, const volatile u8* src, size_t offset, std::index_sequence<I...>)
+static FORCEINLINE void Copy(volatile u8* dest, const volatile u8* src, size_t offset, std::index_sequence<I...>*)
 {
     auto d = reinterpret_cast<volatile T*>(dest + offset);
     auto s = reinterpret_cast<const volatile T*>(src + offset);
@@ -17,7 +17,7 @@ static FORCEINLINE void Copy(volatile u8* dest, const volatile u8* src, size_t o
 template<typename T, size_t count = 1>
 static FORCEINLINE void Copy(volatile u8* dest, const volatile u8* src, size_t offset)
 {
-    Copy<T>(dest, src, offset, std::make_index_sequence<count>{});
+    Copy<T>(dest, src, offset, static_cast<std::make_index_sequence<count>*>(nullptr));
 }
 
 static FORCEINLINE void CopyPair(u8* dest, const u8* src, size_t offset)

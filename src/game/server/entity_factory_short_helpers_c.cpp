@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-cfg-question- /d2build-cmov-
 #include "tier0/platform.h"
 
 extern "C" u8* CreateEntity_140C81A00();

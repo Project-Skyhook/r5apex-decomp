@@ -1,4 +1,4 @@
-// @decomp-flags /d2ssaopt-local-copy-prop- /d2SSAOptimizer- /d2ssa-sdsu-trees-
+// @decomp-flags /d2SSAOptimizer-
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -12,7 +12,7 @@ struct Entry
     u32 serial;
     u8 reserved[20];
 };
-static_assert(sizeof(Entry) == 0x20);
+static_assert(sizeof(Entry) == 0x20, "Unexpected client entity list stride");
 struct Handle
 {
     union { u32 raw; struct { u16 index, serial; }; };

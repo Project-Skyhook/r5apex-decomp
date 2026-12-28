@@ -17,9 +17,19 @@ extern u8 g_GlobalMemAllocStorage[256];
 extern IMemAlloc* InitGlobalMemAllocStorage(void*);
 }
 
+static FORCEINLINE bool TryLock(long& expected)
+{
+    long old = _InterlockedCompareExchange(&g_nMemAllocLock, 1, expected);
+    if (old == expected)
+        return true;
+    expected = old;
+    return false;
+}
+
 static FORCEINLINE IMemAlloc* Bootstrap()
 {
-    if (_InterlockedCompareExchange(&g_nMemAllocLock, 1, 0) != 0)
+    long expected = 0;
+    if (!TryLock(expected))
     {
         IMemAlloc* pAlloc = g_pGlobalMemAllocInstance;
         while (!pAlloc)

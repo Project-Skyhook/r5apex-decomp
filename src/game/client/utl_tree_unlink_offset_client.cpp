@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssaopt-local-copy-prop-
 #include "tier1/utl_tree_unlink_offset.h"
 
 using namespace UtlTree;

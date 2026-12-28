@@ -302,18 +302,16 @@ extern "C" void CParticleCollection_ForEachChild(u8* self, void (*pfn)(u8*, void
 // @decomp va=0x140bb5c10 symbol=Playlist_GetOverrideBool status=cleaned name=sub_140bb5c10 subsys=particles
 extern "C" u8 Playlist_GetOverrideBool(const char* pszPlaylist, const char* pszKey, u8 bDefault) {
     const char* pszVal = g_pPlaylistSim->GetPlaylistOverride(pszPlaylist, pszKey);
-    if (!pszVal) {
-        return bDefault;
-    }
-    u8 c = (u8)*pszVal;
-    if (c == '1') {
-        return 1;
-    }
-    if (c == '0') {
-        return 0;
-    }
-    if (g_pConVarPlaylistSim->m_nIntValue) {
-        DevWarning_Sim(g_szPlaylistBoolFmtSim, g_szPlaylistBoolTag2Sim, pszPlaylist, pszKey, bDefault ? g_szTrueStrSim : g_szFalseStrSim, pszVal);
+    _ReadWriteBarrier();
+    if (pszVal) {
+        const u8 c = (u8)*pszVal;
+        if (c == '1')
+            return 1;
+        if (c == '0')
+            return 0;
+        if (g_pConVarPlaylistSim->m_nIntValue) {
+            DevWarning_Sim(g_szPlaylistBoolFmtSim, g_szPlaylistBoolTag2Sim, pszPlaylist, pszKey, bDefault ? g_szTrueStrSim : g_szFalseStrSim, pszVal);
+        }
     }
     return bDefault;
 }
@@ -321,7 +319,8 @@ extern "C" u8 Playlist_GetOverrideBool(const char* pszPlaylist, const char* pszK
 // @decomp va=0x140b4c6f0 symbol=CBaseAnimating_SelectWeightedSeq status=cleaned name=sub_140b4c6f0 subsys=particles
 extern "C" s32 CBaseAnimating_SelectWeightedSeq(u8* self, s32 nAct, void* pMods, s32 nMods) {
     if (!*(void**)(self + 0xfd8)) {
-        if (g_pModelInfoSim->GetModel(*(s16*)(self + 0xde))) {
+        const int modelIndex = *(s16*)(self + 0xde);
+        if (g_pModelInfoSim->GetModel(modelIndex)) {
             CBaseAnimating_LockStudioHdr(self);
         }
     }
@@ -335,7 +334,8 @@ extern "C" s32 CBaseAnimating_SelectWeightedSeq(u8* self, s32 nAct, void* pMods,
 // @decomp va=0x140b4f470 symbol=CBaseAnimating_LookupAttachmentChecked status=cleaned name=sub_140b4f470 subsys=particles
 extern "C" s32 CBaseAnimating_LookupAttachmentChecked(u8* self, const char* pszName) {
     if (!*(void**)(self + 0xfd8)) {
-        if (g_pModelInfoSim->GetModel(*(s16*)(self + 0xde))) {
+        const int modelIndex = *(s16*)(self + 0xde);
+        if (g_pModelInfoSim->GetModel(modelIndex)) {
             CBaseAnimating_LockStudioHdr(self);
         }
     }
@@ -386,7 +386,8 @@ extern "C" void CCollisionProperty_UpdatePartition(u8* self, void* a2, void* a3)
 // @decomp va=0x140b4cc70 symbol=CBaseAnimating_GetPoseParamRange status=cleaned name=sub_140b4cc70 subsys=particles
 extern "C" void CBaseAnimating_GetPoseParamRange(u8* self, s32 nParam, void* pOut) {
     if (!*(void**)(self + 0xfd8)) {
-        if (g_pModelInfoSim->GetModel(*(s16*)(self + 0xde))) {
+        const int modelIndex = *(s16*)(self + 0xde);
+        if (g_pModelInfoSim->GetModel(modelIndex)) {
             CBaseAnimating_LockStudioHdr(self);
         }
     }
@@ -932,7 +933,8 @@ extern "C" void Playlist_InitOnce() {
 // @decomp va=0x140b4cda0 symbol=CBaseAnimating_GetCurSeqName status=cleaned name=sub_140b4cda0 subsys=particles
 extern "C" const char* CBaseAnimating_GetCurSeqName(u8* self) {
     if (!*(void**)(self + 0xfd8)) {
-        if (g_pModelInfoSim2->GetModel(*(s16*)(self + 0xde))) {
+        const int modelIndex = *(s16*)(self + 0xde);
+        if (g_pModelInfoSim2->GetModel(modelIndex)) {
             CBaseAnimating_LockStudioHdrSim2(self);
         }
     }

@@ -1,3 +1,4 @@
+#include <intrin.h>
 #include "tier0/platform.h"
 
 // ============================================================================
@@ -276,7 +277,11 @@ extern "C" DECOMP_NOINLINE void* CMaterial_vfunc_28(CMaterialRaw* self, uint32 f
 // @decomp va=0x1403bcf50 symbol=MatSystem_ClearState status=cleaned name=sub_1403bcf50 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void MatSystem_ClearState(void* ctx)
 {
-    MatSystem_ResetRenderState(ctx, 0, -1, 0);
+    u32 last;
+    _addcarry_u32(0, 0, 0, &last);
+    u32 mask;
+    _addcarry_u32(0, 0xffffffffu, 0, &mask);
+    MatSystem_ResetRenderState(ctx, 0, mask, last);
 }
 
 // @decomp va=0x1403b79d0 symbol=CMatQueuedRenderContext_vfunc_34 status=cleaned name=CMatQueuedRenderContext::vfunc_34 subsys=files_and_rpak

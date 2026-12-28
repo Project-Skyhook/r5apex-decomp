@@ -1,4 +1,4 @@
-// @decomp-flags /Od /d2EnsureCallScopeForDebugging-
+// @decomp-flags /Od
 #include "tier0/platform.h"
 
 namespace TextControl
@@ -228,10 +228,8 @@ extern "C" void DestroyObject_1404C3050(void*);
 extern "C" DECOMP_NOINLINE void DestroyObject_1404EF9C0(TextEntry* self)
 {
     self->methods = &VTable_14138E728;
-    Panel* menu = self->menu;
-    delete menu;
-    Panel* candidates = self->candidates;
-    delete candidates;
+    delete self->menu;
+    delete self->candidates;
     if (self->listener)
         RemoveCallback_14046FE00(self->listener, Callback_1404FBB00, self);
     Purge_1401E93D0(self->breaks);

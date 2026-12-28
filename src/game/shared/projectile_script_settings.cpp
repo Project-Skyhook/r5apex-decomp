@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-cfg-hoist-
 #include "tier0/platform.h"
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;

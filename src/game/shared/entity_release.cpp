@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "entity_release.h"
 
 extern "C" void Destroy_1405DD520(void*);

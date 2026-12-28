@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import functools
 import hashlib
 import json
 import os
@@ -68,7 +69,8 @@ def find_msvc_cl(explicit_cl: str | None = None) -> tuple[Path | None, Path | No
         ROOT.glob("toolchain/**/x64/cl.exe")
     )
     if local_hits:
-        return local_hits[0], None, f"local ({local_hits[0].parent.parent.parent.name})"
+        cl = next((p for p in local_hits if p.parents[3].name.startswith("14.13.")), local_hits[0])
+        return cl, None, f"MSVC {cl.parents[3].name} (local)"
 
     candidates: list[tuple[int, str, Path, Path | None]] = []
     search_roots = [
@@ -234,6 +236,25 @@ def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
     return result
 
 
+@functools.lru_cache(maxsize=None)
+def portable_include(cl: Path) -> str | None:
+    """Resolve the portable v141 headers and newest complete Windows 10 SDK."""
+    cl = cl.resolve()
+    if ROOT / "toolchain" not in cl.parents or not cl.parents[3].name.startswith("14.13."):
+        return None
+    headers = cl.parents[3] / "include"
+    if not headers.is_dir():
+        raise FileNotFoundError(f"Missing portable MSVC headers at {headers}")
+    kits = Path(os.environ.get("WindowsSdkDir", r"C:\Program Files (x86)\Windows Kits\10")) / "Include"
+    parts = ("ucrt", "shared", "um")
+    versions = [p for p in kits.glob("10.*") if all(x.isdigit() for x in p.name.split("."))
+                and all((p / part).is_dir() for part in parts)]
+    if not versions:
+        raise FileNotFoundError(f"Missing Windows SDK ucrt/shared/um headers under {kits}")
+    sdk = max(versions, key=lambda p: tuple(map(int, p.name.split("."))))
+    return os.pathsep.join(str(p) for p in [headers, *(sdk / part for part in parts)])
+
+
 def compile_unit(
     cl_path: Path,
     vcvars_path: Path | None,
@@ -246,6 +267,9 @@ def compile_unit(
     obj_path.parent.mkdir(parents=True, exist_ok=True)
     if env is None:
         env = capture_vcvars_env(vcvars_path)
+    include = portable_include(cl_path)
+    if include:
+        env = {**env, "INCLUDE": include}
     cmd = (
         [str(cl_path)]
         + flags

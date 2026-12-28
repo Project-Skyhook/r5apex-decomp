@@ -873,22 +873,18 @@ extern "C" u8 CheckFilterSub_Sv_SCT(void* ent, void* sub);
 extern "C" DECOMP_NOINLINE bool CTraceFilterGrenadeArc_Cl_ShouldHit_1409e9040(TraceFilterGrenade_SCT* self, TraceEntCheck_SCT* ent)
 {
     void* owner = ent->m_pOwner;
-    if (!owner || owner == g_pWorldEnt_Cl_SCT)
-        return false;
-    if (!CheckFilterSub_Cl_SCT(ent, self->m_FilterSub))
-        return false;
-    return true;
+    if (owner && owner != g_pWorldEnt_Cl_SCT && CheckFilterSub_Cl_SCT(ent, self->m_FilterSub))
+        return true;
+    return false;
 }
 
 // @decomp va=0x140faf090 symbol=CTraceFilterGrenadeArc_Sv_ShouldHit_140faf090 status=cleaned name=CTraceFilterGrenadeArc::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool CTraceFilterGrenadeArc_Sv_ShouldHit_140faf090(TraceFilterGrenade_SCT* self, TraceEntCheck_SCT* ent)
 {
     void* owner = ent->m_pOwner;
-    if (!owner || owner == g_pWorldEnt_Sv_SCT)
-        return false;
-    if (!CheckFilterSub_Sv_SCT(ent, self->m_FilterSub))
-        return false;
-    return true;
+    if (owner && owner != g_pWorldEnt_Sv_SCT && CheckFilterSub_Sv_SCT(ent, self->m_FilterSub))
+        return true;
+    return false;
 }
 
 // ============================================================================
@@ -4515,7 +4511,9 @@ extern "C" DECOMP_NOINLINE f32 Weapon_GetCustomActivityDur_Sv_141000b10(u8* self
     s32 seq = *(s32*)(self + 0x1248);
     if (!*(void**)(self + 0xfd8))
     {
-        if (g_pModelInfoSv_B9T->GetModel(*(s16*)(self + 0xde)))
+        s16 modelIndex = *(s16*)(self + 0xde);
+        _ReadBarrier();
+        if (g_pModelInfoSv_B9T->GetModel(modelIndex))
             Ent_LockStudioHdr_Sv_B9T(self);
     }
     u8* hdr = *(u8**)(self + 0xfd8);

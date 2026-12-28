@@ -58,16 +58,15 @@ static FORCEINLINE int SetNetworkFlag(VM* vm)
     if (!SQ_GetNetEntity_1410586E0(vm, &entity))
         return -1;
 
+    const int enabled = vm->args[1].integer;
+
     // Keep a single receiver address for the field update and network notification.
-    u64 address;
-    _addcarry_u64(0, reinterpret_cast<u64>(entity), 0, &address);
+    u64 address = reinterpret_cast<u64>(entity);
     u32& field = *reinterpret_cast<u32*>(address + Offset);
-    const bool enabled = vm->args[1].integer != 0;
-    const u32 previous = static_cast<volatile u32&>(field);
-    u32 value = previous;
     if (enabled)
     {
-        value = Inverted ? value & ~Mask : value | Mask;
+        const u32 previous = field;
+        const u32 value = Inverted ? previous & ~Mask : previous | Mask;
         if (previous != value)
         {
             NetworkStateChanged(reinterpret_cast<u8*>(address));
@@ -76,7 +75,8 @@ static FORCEINLINE int SetNetworkFlag(VM* vm)
     }
     else
     {
-        value = Inverted ? value | Mask : value & ~Mask;
+        const u32 previous = field;
+        const u32 value = Inverted ? previous | Mask : previous & ~Mask;
         if (previous != value)
         {
             NetworkStateChanged(reinterpret_cast<u8*>(address));

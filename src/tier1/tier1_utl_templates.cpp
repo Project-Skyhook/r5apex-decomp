@@ -1468,7 +1468,8 @@ static __forceinline size_t InlineStrlen_U1(const char* s)
     do
     {
         ++n;
-    } while (s[n] != 0);
+    } while (reinterpret_cast<const char*>(
+        _mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(s))))[n] != 0);
     return n;
 }
 
@@ -1517,7 +1518,7 @@ extern "C" DECOMP_NOINLINE u8 Playlists_GetMinMaxPlayers(const char* pszPlaylist
     if (!pPL)
         return 2;
     s32 nMin = 0x80;
-    u8 nCount = Playlists_GetGamemodeCount_Call_U1(pPL);
+    u32 nCount = Playlists_GetGamemodeCount_Call_U1(pPL);
     for (u32 i = 0; i < (u32)nCount; ++i)
     {
         const char* pszVal = Playlists_GetPlaylistGMVar_Call_U1(pszPlaylist, (u8)i, "max_players");
@@ -1538,7 +1539,7 @@ extern "C" DECOMP_NOINLINE u8 Playlists_GetMinMaxTeams(const char* pszPlaylist)
     if (!pPL)
         return 2;
     s32 nMin = 0x80;
-    u8 nCount = Playlists_GetGamemodeCount_Call_U1(pPL);
+    u32 nCount = Playlists_GetGamemodeCount_Call_U1(pPL);
     for (u32 i = 0; i < (u32)nCount; ++i)
     {
         const char* pszVal = Playlists_GetPlaylistGMVar_Call_U1(pszPlaylist, (u8)i, "max_teams");

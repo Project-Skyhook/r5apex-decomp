@@ -1449,14 +1449,15 @@ DECOMP_NOINLINE Vector AnimCollisionProp::GetCollisionAngles()
 // @decomp va=0x1407d5030 symbol=?GetHighlightColor@AnimBaseEntity@@QEAA?AUVector@@II@Z status=matched name=sub_1407d5030 subsys=animation
 DECOMP_NOINLINE Vector AnimBaseEntity::GetHighlightColor(u32 nCtx, u32 nSlot)
 {
+    Vector result;
     if (nCtx <= 7u)
-        return m_HighlightColors1B8[nCtx * 2u + nSlot];
-    Anim_ScriptError("Highlight index out of range", 8);
-    Vector zero;
-    zero.x = 0.0f;
-    zero.y = 0.0f;
-    zero.z = 0.0f;
-    return zero;
+        result = m_HighlightColors1B8[nCtx * 2u + nSlot];
+    else
+    {
+        Anim_ScriptError("Highlight index out of range", 8);
+        memset(&result, 0, sizeof(result));
+    }
+    return result;
 }
 
 // @decomp va=0x1407c3a50 symbol=BaseAnimating_SetParentedFlag status=matched name=sub_1407c3a50 subsys=animation
@@ -1873,12 +1874,7 @@ extern "C" DECOMP_NOINLINE void CombatChar_SetSelectedOffhand(
         Anim_ScriptError("SetSelectedOffhand(): Invalid weapon slot specified: %d", nSlot);
         return;
     }
-    if (!pEnt)
-    {
-        Anim_ScriptError("SetSelectedOffhand(): Entity was not a weapon or null.");
-        return;
-    }
-    AnimWeaponOffhandCheckView* pWep = (AnimWeaponOffhandCheckView*)((IAnimEntityVTable*)pEnt)->GetModData608();
+    AnimWeaponOffhandCheckView* pWep = pEnt ? (AnimWeaponOffhandCheckView*)((IAnimEntityVTable*)pEnt)->GetModData608() : nullptr;
     if (!pWep)
     {
         Anim_ScriptError("SetSelectedOffhand(): Entity was not a weapon or null.");
@@ -1886,7 +1882,8 @@ extern "C" DECOMP_NOINLINE void CombatChar_SetSelectedOffhand(
     }
     if ((u32)(pWep->m_nMode27E0 - 1) > 4u)
     {
-        if (pWep->m_wWeaponIdx29D8 == Anim_GetInvalidWepIdxC73030())
+        const u16 index = pWep->m_wWeaponIdx29D8;
+        if (index == Anim_GetInvalidWepIdxC73030())
             Anim_ScriptError("SetSelectedOffhand(): Weapon %s is not an offhand.", "");
         else
             Anim_ScriptError("SetSelectedOffhand(): Weapon %s is not an offhand.", pWep->m_pInfo16B8->m_szName06);

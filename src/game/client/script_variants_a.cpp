@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;

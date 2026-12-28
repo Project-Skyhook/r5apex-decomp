@@ -1,6 +1,5 @@
 #include "tier0/platform.h"
 #include <cstring>
-#include <intrin.h>
 
 namespace ParticleRanges
 {
@@ -22,7 +21,7 @@ struct Range
 
     FORCEINLINE void ResetState(Source* source)
     {
-        scale = 1.0f;
+        static_cast<volatile float&>(scale) = 1.0f;
         current = source->end;
         start = source->start;
         end = source->end;
@@ -33,17 +32,17 @@ struct Range
 
     FORCEINLINE void InitFirst(Source* source, float infinity)
     {
-        offset = size = 0;
         minimum = -infinity;
-        maximum = infinity;
+        static_cast<volatile float&>(maximum) = infinity;
+        *reinterpret_cast<volatile u64*>(&offset) = 0;
         ResetState(source);
     }
 
     FORCEINLINE void InitComponent(Source* source, float infinity)
     {
         offset = size = 0;
-        _mm_store_ss(&minimum, _mm_set_ss(-infinity));
-        _mm_store_ss(&maximum, _mm_set_ss(infinity));
+        static_cast<volatile float&>(minimum) = -infinity;
+        maximum = infinity;
         ResetState(source);
     }
 

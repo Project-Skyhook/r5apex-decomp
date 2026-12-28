@@ -198,25 +198,25 @@ extern "C"
 // @decomp va=0x1407c3d70 symbol=BaseAnimating_GetSequenceFadeOutCycle status=cleaned name=sub_1407c3d70 subsys=animation
 extern "C" DECOMP_NOINLINE f32 BaseAnimating_GetSequenceFadeOutCycle(CBoneEntity* pThis, CBoneStudioHdrWrap* pHdr, s32 nSeq)
 {
-    if (!pHdr)
-        return 1.0f;
-    if ((Bone_IsSequenceLooping(pHdr, nSeq) & 1u) != 0)
-        return 1.0f;
-    CBoneStudioSeqDesc* pDesc;
-    CBoneVirtualModel* pVirt = pHdr->m_pVirtualModel;
-    if (!pVirt)
+    if (pHdr && (Bone_IsSequenceLooping(pHdr, nSeq) & 1u) == 0)
     {
-        CBoneStudioHdrData* pData = pHdr->m_pStudioHdr;
-        s32 nClamped = (static_cast<u32>(nSeq) < static_cast<u32>(pData->m_nNumLocalSeq)) ? nSeq : 0;
-        pDesc = reinterpret_cast<CBoneStudioSeqDesc*>(reinterpret_cast<u8*>(pData) + pData->m_nLocalSeqIndex) + nClamped;
+        CBoneStudioSeqDesc* pDesc;
+        CBoneVirtualModel* pVirt = pHdr->m_pVirtualModel;
+        if (!pVirt)
+        {
+            CBoneStudioHdrData* pData = pHdr->m_pStudioHdr;
+            s32 nClamped = (static_cast<u32>(nSeq) < static_cast<u32>(pData->m_nNumLocalSeq)) ? nSeq : 0;
+            pDesc = reinterpret_cast<CBoneStudioSeqDesc*>(reinterpret_cast<u8*>(pData) + pData->m_nLocalSeqIndex) + nClamped;
+        }
+        else
+        {
+            pDesc = pVirt->m_pSeqTable[nSeq].m_pSeqDesc;
+        }
+        f32 flPlayback = pThis->m_flPlaybackRateF20;
+        f32 flRate = Bone_GetSequenceCycleRate(pThis, nSeq);
+        return 1.0f - flRate * pDesc->m_flFadeOutTime * flPlayback;
     }
-    else
-    {
-        pDesc = pVirt->m_pSeqTable[nSeq].m_pSeqDesc;
-    }
-    f32 flPlayback = pThis->m_flPlaybackRateF20;
-    f32 flRate = Bone_GetSequenceCycleRate(pThis, nSeq);
-    return 1.0f - flRate * pDesc->m_flFadeOutTime * flPlayback;
+    return 1.0f;
 }
 
 // @decomp va=0x1407e2c40 symbol=C_BaseViewModel_vfunc_24 status=cleaned name=C_BaseViewModel::vfunc_24 subsys=animation
@@ -333,12 +333,19 @@ extern "C" DECOMP_NOINLINE u32 Particle_StartAttached(CBoneEntity* pEnt, s32 nSy
 extern "C" DECOMP_NOINLINE void BaseAnimating_ClearAttachments(CBoneEntity* pThis)
 {
     Bone_ClearBase7CD800(pThis);
-    for (s32 i = pThis->m_nAttachCount11D0 - 1; i >= 0; --i)
+    s64 i = pThis->m_nAttachCount11D0 - 1;
+    if (i >= 0)
     {
-        Bone_FreePoolItem(pThis->m_pAttachSlots1150[i], 0x31C);
-        s32 nLast = --pThis->m_nAttachCount11D0;
-        pThis->m_pAttachSlots1150[i] = pThis->m_pAttachSlots1150[nLast];
-        pThis->m_pAttachSlots1150[pThis->m_nAttachCount11D0] = nullptr;
+        auto address = reinterpret_cast<uintptr_t>(&pThis->m_pAttachSlots1150[i]);
+        do
+        {
+            auto* attachment = reinterpret_cast<void**>(address);
+            Bone_FreePoolItem(*attachment, 0x31C);
+            s32 nLast = --pThis->m_nAttachCount11D0;
+            *attachment = pThis->m_pAttachSlots1150[nLast];
+            pThis->m_pAttachSlots1150[pThis->m_nAttachCount11D0] = nullptr;
+            address -= sizeof(void*);
+        } while (--i >= 0);
     }
     for (s32 j = 0; j < pThis->m_nChildCount1148; ++j)
     {
@@ -350,12 +357,19 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_ClearAttachments(CBoneEntity* pThi
 extern "C" DECOMP_NOINLINE void C_BaseViewModel_vfunc_258(CBoneEntity* pThis)
 {
     Bone_ClearBase7CD800(pThis);
-    for (s32 i = pThis->m_nAttachCount11D0 - 1; i >= 0; --i)
+    s64 i = pThis->m_nAttachCount11D0 - 1;
+    if (i >= 0)
     {
-        Bone_FreePoolItem(pThis->m_pAttachSlots1150[i], 0x31C);
-        s32 nLast = --pThis->m_nAttachCount11D0;
-        pThis->m_pAttachSlots1150[i] = pThis->m_pAttachSlots1150[nLast];
-        pThis->m_pAttachSlots1150[pThis->m_nAttachCount11D0] = nullptr;
+        auto address = reinterpret_cast<uintptr_t>(&pThis->m_pAttachSlots1150[i]);
+        do
+        {
+            auto* attachment = reinterpret_cast<void**>(address);
+            Bone_FreePoolItem(*attachment, 0x31C);
+            s32 nLast = --pThis->m_nAttachCount11D0;
+            *attachment = pThis->m_pAttachSlots1150[nLast];
+            pThis->m_pAttachSlots1150[pThis->m_nAttachCount11D0] = nullptr;
+            address -= sizeof(void*);
+        } while (--i >= 0);
     }
     for (s32 j = 0; j < pThis->m_nChildCount1148; ++j)
     {

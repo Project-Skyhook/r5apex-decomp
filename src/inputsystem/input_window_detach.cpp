@@ -1,4 +1,4 @@
-// @decomp-flags /d2ssa-sdsu-trees- /d2ssa-pre- /Os
+// @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>

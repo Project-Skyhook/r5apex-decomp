@@ -1091,12 +1091,13 @@ extern "C" DECOMP_NOINLINE void* CEntityFactoryDictionary_Create_SEO2(IEntFactor
 // @decomp va=0x140d5abb0 symbol=Server_LookupStringTableIndex_SEO2 status=cleaned name=sub_140d5abb0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 Server_LookupStringTableIndex_SEO2(const char* name)
 {
-    if (!name || name[0] == '\0')
-        return 0;
-    s32 idx = g_pStringTable_SEO2->FindStringIndex(name);
-    if (idx == 0xffff)
-        return 0;
-    return idx;
+    if (name && *name)
+    {
+        s32 idx = g_pStringTable_SEO2->FindStringIndex(name);
+        if (idx != 0xffff)
+            return idx;
+    }
+    return 0;
 }
 
 // @decomp va=0x140dddbc0 symbol=Player_SetLabel6DEC_SEO2 status=cleaned name=sub_140dddbc0 subsys=server_and_world
@@ -1224,12 +1225,13 @@ extern "C" DECOMP_NOINLINE void Ent_EnsureInitAndNotify_SEO2(EntBigObj_SEO2* sel
 // @decomp va=0x140ce81a0 symbol=Ent_NameMatchesD0_SEO2 status=cleaned name=shared_vfunc_ce81a0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool Ent_NameMatchesD0_SEO2(u8* self, const char* name)
 {
-    if (!name)
-        return false;
-    const char* cur = *(const char**)(self + 0xd0);
-    if (!cur)
-        return false;
-    return HelperInt2Str_SEO2(name, cur) == 0;
+    if (name)
+    {
+        const char* cur = *(const char**)(self + 0xd0);
+        if (cur)
+            return HelperInt2Str_SEO2(name, cur) == 0;
+    }
+    return false;
 }
 
 // @decomp va=0x140e2bf40 symbol=Trigger_SetFilterName_SEO2 status=cleaned name=sub_140e2bf40 subsys=server_and_world

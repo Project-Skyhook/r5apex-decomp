@@ -354,7 +354,8 @@ extern "C" DECOMP_NOINLINE u32* CEntityHandle_CopyFromRef(u32* pOut, const CEnti
 extern "C" DECOMP_NOINLINE void* CCollisionProperty_GetModel(const CCollisionProp* self)
 {
     CCollisionOuter* pOuter = self->m_pOuter;
-    return g_pModelInfo->GetModel((s32)pOuter->m_nModelIndex);
+    const int modelIndex = pOuter->m_nModelIndex;
+    return g_pModelInfo->GetModel(modelIndex);
 }
 
 // @decomp va=0x140bf26a0 symbol=CPlayer_CallStateHelper status=cleaned name=sub_140bf26a0 subsys=particles

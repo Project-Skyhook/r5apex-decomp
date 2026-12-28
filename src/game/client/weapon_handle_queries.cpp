@@ -1,4 +1,4 @@
-// @decomp-flags /fp:precise /d2ssaopt-local-copy-prop- /d2SSAOptimizer- /d2ssa-sdsu-trees-
+// @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
 

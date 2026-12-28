@@ -628,14 +628,17 @@ extern ModelRenderGlobals_EC* g_pModelRenderGlobals_EC;
 // @decomp va=0x140229920 symbol=ButtonCode_GetJoystickForCode status=cleaned name=sub_140229920 subsys=engine_core
 extern "C" DECOMP_NOINLINE s32 ButtonCode_GetJoystickForCode(s32 code)
 {
-    if ((u32)(code - 0x73) > 0xC1)
+    const s32 offset0 = code - 0x73;
+    if ((u32)offset0 > 0xC1)
         return 0;
-    if ((u32)(code - 0x73) <= 0x7F)
-        return (code - 0x73) / 32;
-    if ((u32)(code - 0xF3) <= 0x0F)
-        return (code - 0xF3) / 4;
-    if ((u32)(code - 0x103) <= 0x2F)
-        return (code - 0x103) / 12;
+    if ((u32)offset0 <= 0x7F)
+        return offset0 / 32;
+    const s32 offset1 = code - 0xF3;
+    if ((u32)offset1 <= 0x0F)
+        return offset1 / 4;
+    const s32 offset2 = code - 0x103;
+    if ((u32)offset2 <= 0x2F)
+        return offset2 / 12;
     return 0;
 }
 

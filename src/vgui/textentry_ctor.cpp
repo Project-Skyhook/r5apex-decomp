@@ -1,4 +1,4 @@
-// @decomp-flags /Od /d2EnsureCallScopeForDebugging-
+// @decomp-flags /Od
 #include "tier0/platform.h"
 
 namespace TextEntryCtor
@@ -67,7 +67,7 @@ struct Entry
     int value760;
     bool flag764;
 };
-static_assert(offsetof(Entry, text) == 0x428 && offsetof(Entry, flag764) == 0x764);
+static_assert(offsetof(Entry, text) == 0x428 && offsetof(Entry, flag764) == 0x764, "Unexpected TextEntry layout");
 
 struct Input;
 struct InputMethods { void* pad[29]; int (*getMode)(Input*); };

@@ -740,24 +740,26 @@ extern "C" DECOMP_NOINLINE void CModelRender_vfunc_6(CModelRenderObj* self, u32 
 extern "C" DECOMP_NOINLINE int CModelInfoClient_vfunc_30(IModelInfoSelf* self, int modelIndex)
 {
     EngineModelObj* pModel = (EngineModelObj*)self->GetModel(modelIndex);
-    if (!pModel)
-        return 0;
-    switch (pModel->m_nType)
+    if (pModel)
     {
-    case 1:
-    {
-        u8* entry = g_pBrushModelTable + (s64)modelIndex * 0x48;
-        IBrushMaterialInfo* info = *(IBrushMaterialInfo**)(entry - 0x48);
-        if (!info)
+        switch (pModel->m_nType)
+        {
+        case 1:
+        {
+            u8* entry = g_pBrushModelTable + (s64)modelIndex * 0x48;
+            IBrushMaterialInfo* info = *(IBrushMaterialInfo**)(entry - 0x48);
+            if (!info)
+                return 0;
+            int* table = *(int**)(entry - 0x28);
+            return table[info->m_nSlot];
+        }
+        case 3:
+            return 1;
+        default:
             return 0;
-        int* table = *(int**)(entry - 0x28);
-        return table[info->m_nSlot];
+        }
     }
-    case 3:
-        return 1;
-    default:
-        return 0;
-    }
+    return 0;
 }
 
 // @decomp va=0x140243760 symbol=CModelRender_vfunc_12 status=cleaned name=CModelRender::vfunc_12 subsys=engine_core

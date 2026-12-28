@@ -1336,7 +1336,7 @@ extern "C" bool UtlString_CompareLess(const UtlStrViewSys* pA, const UtlStrViewS
         return false;
     if (!b)
         return true;
-    return V_stricmp_Sys(a, b) < 0;
+    return (u32(V_stricmp_Sys(a, b)) >> 31) != 0;
 }
 
 // @decomp va=0x1401e0bd0 symbol=CCmdLibFileLoggingListener_vfunc_1 status=cleaned name=CCmdLibFileLoggingListener::vfunc_1 subsys=engine_core

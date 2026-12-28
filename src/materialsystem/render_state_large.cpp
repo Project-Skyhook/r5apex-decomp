@@ -1,5 +1,5 @@
+// @decomp-flags /std:c++17
 #include "tier0/platform.h"
-#include <utility>
 
 #include <emmintrin.h>
 
@@ -11,18 +11,20 @@ struct RenderRecord
 };
 
 // Preserve scalar access order instead of letting MSVC form a vectorized copy.
-template<size_t... I>
-static DECOMP_FORCEINLINE void CopyWords(volatile u32* dst, const volatile u32* src, std::index_sequence<I...>)
+template<size_t Count>
+static FORCEINLINE void CopyWords(volatile u32* dst, const volatile u32* src)
 {
-    int unused[] = { (dst[I] = src[I], 0)... };
+    if constexpr (Count > 1)
+        CopyWords<Count - 1>(dst, src);
+    dst[Count - 1] = src[Count - 1];
 }
 
 // @decomp va=0x1403cb1d0 symbol=RenderRecord_Assign status=matched name=RenderRecord_Assign subsys=rendering
 extern "C" DECOMP_NOINLINE RenderRecord* RenderRecord_Assign(RenderRecord* dst, const RenderRecord* src)
 {
-    CopyWords(dst->header, src->header, std::make_index_sequence<3>{});
+    CopyWords<3>(dst->header, src->header);
     dst->flag = src->flag;
-    CopyWords(dst->values, src->values, std::make_index_sequence<68>{});
+    CopyWords<68>(dst->values, src->values);
     return dst;
 }
 
@@ -59,10 +61,10 @@ extern "C" DECOMP_NOINLINE RenderBlockRecord* RenderBlockRecord_Assign(RenderBlo
     CopyBlock(dst->first[0], src->first[0]);
     CopyBlock(dst->first[1], src->first[1]);
     CopyBlock(dst->first[2], src->first[2]);
-    CopyWords(dst->middle, src->middle, std::make_index_sequence<32>{});
+    CopyWords<32>(dst->middle, src->middle);
     CopyBlock(dst->last[0], src->last[0]);
     CopyBlock(dst->last[1], src->last[1]);
     CopyBlock(dst->last[2], src->last[2]);
-    CopyWords(dst->tail, src->tail, std::make_index_sequence<12>{});
+    CopyWords<12>(dst->tail, src->tail);
     return dst;
 }

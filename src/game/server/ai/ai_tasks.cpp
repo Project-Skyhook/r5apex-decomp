@@ -185,14 +185,18 @@ extern "C" DECOMP_NOINLINE bool CAI_CanFlyerMove_AT(u8* pThis)
 // @decomp va=0x140ec8e30 symbol=CAI_IsSquadAttackReady_AT status=matched name=CAI_IsSquadAttackReady_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_IsSquadAttackReady_AT(u8* pThis)
 {
-    if (!((CAI_ActorVTable_AT*)pThis)->GetEnemy())
-        return false;
-    u8* pSquad = *(u8**)(pThis + 0x5DD0);
-    if (!pSquad || *(s32*)(pSquad + 0x50) <= 2)
-        return false;
-    if (*(s32*)(pThis + 0x5DE4) != 3)
-        return false;
-    return true;
+    {
+        if (!((CAI_ActorVTable_AT*)pThis)->GetEnemy())
+            goto failed;
+        u8* pSquad = *(u8**)(pThis + 0x5DD0);
+        if (!pSquad || *(s32*)(pSquad + 0x50) <= 2)
+            goto failed;
+        if (*(s32*)(pThis + 0x5DE4) != 3)
+            goto failed;
+        return true;
+    }
+failed:
+    return false;
 }
 
 // @decomp va=0x140ede510 symbol=CAI_ThinkAllBehaviors_AT status=matched name=shared_vfunc_ede510 subsys=ai_and_nav
@@ -1078,34 +1082,39 @@ extern "C" DECOMP_NOINLINE f32 CAI_GetWeaponHullFloat44_AT(AI_ActorSweetVTable_A
     u8* pTable = *(u8**)((u8*)pThis + 0x5CD0);
     void* pLookup = (pKey == (void*)1) ? 0 : pKey;
     u8 nIdx = AI_MapFindKey_AT(pTable + 0x18, &pLookup);
-    if (nIdx == 0xFF)
-        return 0.0f;
-    AI_MapNode_AT* pNodes = *(AI_MapNode_AT**)(pTable + 0x20);
-    u8* pData = (u8*)pNodes[nIdx].m_pData;
-    if (!pData)
-        return 0.0f;
-    return *(f32*)(pData + 0x44);
+    if (nIdx != 0xff)
+    {
+        AI_MapNode_AT* pNodes = *(AI_MapNode_AT**)(pTable + 0x20);
+        u8* pData = (u8*)pNodes[nIdx].m_pData;
+        if (pData)
+            return *(f32*)(pData + 0x44);
+    }
+    return 0.0f;
 }
 
 // @decomp va=0x140ec36e0 symbol=CAI_CanUseBehaviorMove_AT status=matched name=CAI_CanUseBehaviorMove_AT subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_CanUseBehaviorMove_AT(u8* pThis)
 {
-    if ((*(u8*)(pThis + 0x5BFC) & 1) == 0)
-        return false;
-    u8* pBeh = *(u8**)(pThis + 0x5A08);
-    if (pBeh && *(s32*)(pBeh + 0x4C) == 2)
-        return false;
-    void* pData;
-    if (!AI_FindDataBlock_AT(pThis, &pData))
+    {
+        if ((*(u8*)(pThis + 0x5BFC) & 1) == 0)
+            goto failed;
+        u8* pBeh = *(u8**)(pThis + 0x5A08);
+        if (pBeh && *(s32*)(pBeh + 0x4C) == 2)
+            goto failed;
+        void* pData;
+        if (!AI_FindDataBlock_AT(pThis, &pData))
+            return true;
+        u8* pRawData = (u8*)pData;
+        if (!*(u8*)(pRawData + 0x49) || !*(u8*)(pRawData + 0xB3) || !*(u8*)(pRawData + 0xB2))
+            return true;
+        s64 nIdx = *(s32*)(pThis + 0x5B40);
+        f32 flMin = *(f32*)((u8*)&g_pAISettingsTable_AT[nIdx] + 0x193C);
+        if (*(f32*)(pRawData + 0xA4) <= flMin)
+            goto failed;
         return true;
-    u8* pRawData = (u8*)pData;
-    if (!*(u8*)(pRawData + 0x49) || !*(u8*)(pRawData + 0xB3) || !*(u8*)(pRawData + 0xB2))
-        return true;
-    s64 nIdx = *(s32*)(pThis + 0x5B40);
-    f32 flMin = *(f32*)((u8*)&g_pAISettingsTable_AT[nIdx] + 0x193C);
-    if (*(f32*)(pRawData + 0xA4) <= flMin)
-        return false;
-    return true;
+    }
+failed:
+    return false;
 }
 
 

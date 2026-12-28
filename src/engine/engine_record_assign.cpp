@@ -1,6 +1,5 @@
-// @decomp-flags /volatile:iso /d2SSAOptimizer-
+// @decomp-flags /std:c++17 /volatile:iso /d2SSAOptimizer-
 #include "tier0/platform.h"
-#include <utility>
 
 namespace
 {
@@ -18,17 +17,19 @@ struct EngineRecord
     u64 values[64];
 };
 
-template<typename T, size_t... I>
-static FORCEINLINE void CopyFields(volatile T* dst, const volatile T* src, std::index_sequence<I...>)
+template<size_t Count, typename T>
+static FORCEINLINE void CopyFields(volatile T* dst, const volatile T* src)
 {
-    int unused[] = { (dst[I] = src[I], 0)... };
+    if constexpr (Count > 1)
+        CopyFields<Count - 1>(dst, src);
+    dst[Count - 1] = src[Count - 1];
 }
 }
 
 // @decomp va=0x140244650 symbol=EngineRecord_Assign status=matched name=sub_140244650 subsys=engine_core
 extern "C" DECOMP_NOINLINE EngineRecord* EngineRecord_Assign(EngineRecord* dst, const EngineRecord* src)
 {
-    CopyFields(dst->header, src->header, std::make_index_sequence<7>{});
+    CopyFields<7>(dst->header, src->header);
     dst->tag = src->tag;
     FixedList& target = dst->list;
     const FixedList& source = src->list;
@@ -41,6 +42,6 @@ extern "C" DECOMP_NOINLINE EngineRecord* EngineRecord_Assign(EngineRecord* dst, 
         for (s64 i = 0; i < count; ++i)
             target.entries[i] = source.entries[i];
     }
-    CopyFields(dst->values, src->values, std::make_index_sequence<64>{});
+    CopyFields<64>(dst->values, src->values);
     return dst;
 }

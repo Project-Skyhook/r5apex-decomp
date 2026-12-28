@@ -1,12 +1,15 @@
-// @decomp-flags /d2ssa-cfg-question- /d2build-cmov-
 #include "tier0/platform.h"
+#include <intrin.h>
 
 static FORCEINLINE int ClampControlPoint(int point)
 {
     if (point <= 63)
     {
         if (point < 0)
+        {
+            _ReadWriteBarrier();
             return 0;
+        }
         return point;
     }
     return 63;

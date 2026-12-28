@@ -744,7 +744,8 @@ extern "C" void RBTree_RotateLeftPtr(u8** self, u8* pX) {
 // @decomp va=0x140b48740 symbol=CBaseAnimating_LookupSeqChecked status=cleaned name=sub_140b48740 subsys=particles
 extern "C" s32 CBaseAnimating_LookupSeqChecked(u8* self, const char* pszName) {
     if (!*(void**)(self + 0xfd8)) {
-        if (g_pModelInfoShared->GetModel(*(s16*)(self + 0xde))) {
+        const int modelIndex = *(s16*)(self + 0xde);
+        if (g_pModelInfoShared->GetModel(modelIndex)) {
             CBaseAnimating_LockStudioHdrShared(self);
         }
     }
@@ -950,14 +951,6 @@ extern "C" bool Vec2D_DotConeCheck(const f32* pA, const f32* pB) {
 
 // --- Wave 5 Batch B: Medium Zero-Float & Entry-Block MemAlloc Functions ---
 
-struct UtlVecIntSh4 {
-    s32* pData;
-    s64 nAlloc;
-    s64 nGrow;
-    s32 nCount;
-    s32 pad;
-};
-
 struct IParticleRenderSh4 {
     VPAD64(a) VPAD16(b) // 80 slots = 0x280? Wait: 0x190 / 8 = 50 slots!
 };
@@ -1078,8 +1071,6 @@ struct SweepQueueSh4 {
 };
 
 extern "C" {
-void UtlVec_EnsureCapSh4(UtlVecIntSh4* v, s32 nCap);
-void UtlVec_GrowSh4(UtlVecIntSh4* v, s64 nDelta);
 void SweepSpace_InsertBatchSh4(void* pSpace, void** ppGeoms, s32 nCount);
 u16 PhysMap_FindSh4(void* pMap, void** ppKey);
 void PhysObj_DestroySh4(void* pObj);
@@ -1114,68 +1105,6 @@ extern u64 g_arrSQMemStatsSh4[];
 extern u64 g_nSQTotalMemSh4;
 extern void* g_vtable_SQNativeClosureSh4;
 extern void* g_vtable_dxSweepSpaceSh4;
-}
-
-static __forceinline void UtlVecInt_PushBackSh4(UtlVecIntSh4* v, s32 val) {
-    s64 idx = v->nCount;
-    s64 delta = (s64)(s32)(idx + 1) - v->nAlloc;
-    s32 cur = (s32)idx;
-    if (delta > 0) {
-        UtlVec_GrowSh4(v, delta);
-        cur = v->nCount;
-    }
-    v->nCount = cur + 1;
-    v->pData[idx] = val;
-}
-
-// @decomp va=0x140bc39a0 symbol=ScriptSig_Init1_23 status=cleaned name=sub_140bc39a0 subsys=particles
-extern "C" void ScriptSig_Init1_23(u8* self) {
-    UtlVecIntSh4* v = (UtlVecIntSh4*)(self + 0x40);
-    *(s32*)(self + 0x3c) = 0xd;
-    *(s64*)(self + 0x50) = 1;
-    UtlVec_EnsureCapSh4(v, 1);
-    UtlVecInt_PushBackSh4(v, 0x23);
-}
-
-// @decomp va=0x140bc3710 symbol=ScriptSig_Init2_5_5 status=cleaned name=sub_140bc3710 subsys=particles
-extern "C" void ScriptSig_Init2_5_5(u8* self) {
-    UtlVecIntSh4* v = (UtlVecIntSh4*)(self + 0x40);
-    *(s32*)(self + 0x3c) = 5;
-    *(s64*)(self + 0x50) = 1;
-    UtlVec_EnsureCapSh4(v, 2);
-    UtlVecInt_PushBackSh4(v, 5);
-    UtlVecInt_PushBackSh4(v, 5);
-}
-
-// @decomp va=0x140bc3860 symbol=ScriptSig_Init2_22_D status=cleaned name=sub_140bc3860 subsys=particles
-extern "C" void ScriptSig_Init2_22_D(u8* self) {
-    UtlVecIntSh4* v = (UtlVecIntSh4*)(self + 0x40);
-    *(s32*)(self + 0x3c) = 0;
-    *(s64*)(self + 0x50) = 1;
-    UtlVec_EnsureCapSh4(v, 2);
-    UtlVecInt_PushBackSh4(v, 0x22);
-    UtlVecInt_PushBackSh4(v, 0xd);
-}
-
-// @decomp va=0x140bc3900 symbol=ScriptSig_Init2_D_D status=cleaned name=sub_140bc3900 subsys=particles
-extern "C" void ScriptSig_Init2_D_D(u8* self) {
-    UtlVecIntSh4* v = (UtlVecIntSh4*)(self + 0x40);
-    *(s32*)(self + 0x3c) = 0;
-    *(s64*)(self + 0x50) = 1;
-    UtlVec_EnsureCapSh4(v, 2);
-    UtlVecInt_PushBackSh4(v, 0xd);
-    UtlVecInt_PushBackSh4(v, 0xd);
-}
-
-// @decomp va=0x140bc3a10 symbol=ScriptSig_Init3_23_1_3 status=cleaned name=sub_140bc3a10 subsys=particles
-extern "C" void ScriptSig_Init3_23_1_3(u8* self) {
-    UtlVecIntSh4* v = (UtlVecIntSh4*)(self + 0x40);
-    *(s32*)(self + 0x3c) = 0;
-    *(s64*)(self + 0x50) = 1;
-    UtlVec_EnsureCapSh4(v, 3);
-    UtlVecInt_PushBackSh4(v, 0x23);
-    UtlVecInt_PushBackSh4(v, 1);
-    UtlVecInt_PushBackSh4(v, 3);
 }
 
 // @decomp va=0x140b86d90 symbol=CBaseEntityList_DtorImpl status=cleaned name=sub_140b86d90 subsys=particles

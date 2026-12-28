@@ -1,4 +1,4 @@
-// @decomp-flags /d2ssa-sdsu-trees- /d2SSAOptimizer-
+// @decomp-flags /d2SSAOptimizer-
 #include "tier1/utl_buffer_purge.h"
 
 extern "C" void ClearTree_14026B600();

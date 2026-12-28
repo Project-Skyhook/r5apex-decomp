@@ -1,3 +1,4 @@
+#include <intrin.h>
 #include "tier0/platform.h"
 
 #include <cstdarg>
@@ -397,9 +398,11 @@ extern "C" DECOMP_NOINLINE bool CBaseFileSystem_LoadFromCache(void* self, const 
         char* dst = cleanPath;
         while (*path && *path != '\\' && *path != '/' && (dst - cleanPath) < 259)
         {
-            *dst++ = *path++;
+            *dst++ = *path;
+            ++path;
         }
-        *dst = '\0';
+        _ReadWriteBarrier();
+        *dst = 0;
         if (*path)
             path++;
     }

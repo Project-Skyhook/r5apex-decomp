@@ -1,4 +1,4 @@
-// @decomp-flags /EHsc /d2FH4- /fp:precise
+// @decomp-flags /EHsc /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
 

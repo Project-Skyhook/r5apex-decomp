@@ -62,7 +62,7 @@ struct Pool { Slot slots[32]; };
 static_assert(sizeof(Slot) == 0xa8, "Slot stride");
 
 template<size_t... I>
-static FORCEINLINE void ResetBatch(Slot* slots, std::index_sequence<I...>)
+static FORCEINLINE void ResetBatch(Slot* slots, std::index_sequence<I...>*)
 {
     int reset[] = { (slots[I].Reset(I == 0), 0)... };
     (void)reset;
@@ -81,9 +81,10 @@ extern "C" DECOMP_NOINLINE Pool* ClientPool_Init_140644470()
     u64 slots = reinterpret_cast<u64>(g_clientPool_16432AAC0.slots) + 0x1c;
     do
     {
-        ResetBatch(reinterpret_cast<Slot*>(slots - 0x1c), std::make_index_sequence<8>{});
-        _addcarry_u64(0, slots, 8 * sizeof(Slot), &slots);
-        _subborrow_u64(0, left, 8, &left);
+        ResetBatch(reinterpret_cast<Slot*>(slots - 0x1c), static_cast<std::make_index_sequence<8>*>(nullptr));
+        // Keep the byte address and slot counter independent in the unrolled loop.
+        slots = _mm_cvtsi128_si64(_mm_cvtsi64_si128(slots + 8 * sizeof(Slot)));
+        left = _mm_cvtsi128_si64(_mm_cvtsi64_si128(left)) - 8;
     } while (left);
     ClearBuffer_1412969B8(g_clientBuffer_16432BFC8, 4000);
     auto& head = g_clientPool_16432AAC0.slots[0];

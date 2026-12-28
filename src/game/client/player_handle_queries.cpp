@@ -1,4 +1,4 @@
-// @decomp-flags /d2ssaopt-local-copy-prop- /d2SSAOptimizer- /d2ssa-sdsu-trees-
+// @decomp-flags /d2SSAOptimizer-
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;

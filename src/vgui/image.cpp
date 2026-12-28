@@ -1,4 +1,6 @@
 #include "tier0/platform.h"
+#include <string.h>
+#include <wchar.h>
 
 namespace vgui
 {
@@ -375,11 +377,7 @@ extern "C" DECOMP_NOINLINE void TextImage_GetTextW(vgui::TextImage* self, wchar_
     wcsncpy(buffer, self->m_utext, (size_t)bufferLen >> 1);
     if (self->m_flags & 0x20)
     {
-        size_t len = (size_t)-1;
-        do
-        {
-            len++;
-        } while (buffer[len] != 0);
+        size_t len = wcslen(buffer);
         for (int i = (int)len - 1; i >= 0; i--)
         {
             buffer[i] = towupper(buffer[i]);
@@ -393,11 +391,7 @@ extern "C" DECOMP_NOINLINE void TextImage_GetTextA(vgui::TextImage* self, char* 
     g_pVGuiLocalize->ConvertUnicodeToANSI(self->m_utext, buffer, bufferLen);
     if (self->m_flags & 0x20)
     {
-        size_t len = (size_t)-1;
-        do
-        {
-            len++;
-        } while (buffer[len] != 0);
+        size_t len = strlen(buffer);
         for (int i = (int)len; i >= 0; i--)
         {
             buffer[i] = (char)toupper(buffer[i]);

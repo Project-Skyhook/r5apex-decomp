@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssaopt-local-copy-prop-
 #include "tier0/platform.h"
 #include <intrin.h>
 

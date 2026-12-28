@@ -1476,6 +1476,13 @@ struct AutoKVEff6 {
     }
 };
 
+// Keep the local array address and the null check visible to the optimizer.
+template<class T>
+static __forceinline T* LayerPointer(T* ptr)
+{
+    return reinterpret_cast<T*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<s64>(ptr))));
+}
+
 // @decomp va=0x140bfb820 symbol=CPlayer_vfunc_333 status=cleaned name=CPlayer::vfunc_333 subsys=particles
 extern "C" void CPlayer_vfunc_333(u8* self, u8* pWep, s32 nAct, f32 flA, f32 flB, u8 bFlag) {
     u8* pState = *(u8**)(self + 0x7238);
@@ -1484,14 +1491,14 @@ extern "C" void CPlayer_vfunc_333(u8* self, u8* pWep, s32 nAct, f32 flA, f32 flB
     arrMods[2] = -1;
     u64 nNumMods = Wep_CollectModsEff6(pWep, arrMods);
     u32 nSavedCount = *(u32*)(pState + 0x12c);
-    memcpy(pState + 0xe2 + (u64)nSavedCount * 2, arrMods, nNumMods * 2);
+    memcpy(pState + 0xe2 + (u64)nSavedCount * 2, LayerPointer(arrMods), nNumMods * 2);
     *(u32*)(pState + 0x12c) += (u32)nNumMods;
     s32 nSlot = *(s32*)(pWep + 0x2930);
     if (!(AnimState_CheckLayerEff6(pState, nSlot + 1, nAct) && 0.0f >= *(f32*)(self + (s64)nSlot * 4 + 0x61d8))) {
         Player_ResetLayerEff6(self, nSlot + 1);
         Player_StartLayerEff6(self, nSlot + 1, nAct, flA, flB, g_flPlayerActDefDurEff6, bFlag);
     }
-    if (pState) {
+    if (LayerPointer(pState)) {
         *(u32*)(pState + 0x12c) = nSavedCount;
     }
 }
@@ -1499,7 +1506,8 @@ extern "C" void CPlayer_vfunc_333(u8* self, u8* pWep, s32 nAct, f32 flA, f32 flB
 // @decomp va=0x140b47550 symbol=CBaseAnimating_GetAttachDuration status=cleaned name=sub_140b47550 subsys=particles
 extern "C" f32 CBaseAnimating_GetAttachDuration(u8* self, const char* pszName) {
     if (!*(void**)(self + 0xfd8)) {
-        if (g_pModelInfoEff6->GetModel(*(s16*)(self + 0xde))) {
+        const int modelIndex = *(s16*)(self + 0xde);
+        if (g_pModelInfoEff6->GetModel(modelIndex)) {
             CBaseAnim_LockStudioHdrEff6(self);
         }
     }

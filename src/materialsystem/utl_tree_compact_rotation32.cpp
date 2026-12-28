@@ -1,4 +1,4 @@
-// @decomp-flags /d2ssa-cfg-hoist- /d2ssaopt-local-copy-prop-
+// @decomp-flags /d2SSAOptimizer-
 #include "tier1/utl_tree_rotation32.h"
 
 using namespace UtlTree;
@@ -11,8 +11,8 @@ extern "C" DECOMP_NOINLINE void RotateLeft_1403CBFD0(CUtlRBTree<int, 20>* tree, 
     using Tree = CUtlRBTree<int, 20>;
     using Node = RBNode<int, 20>;
     int right = TreeLinks_1403B3190(tree, elem)->m_Right;
-    const size_t offset = elem * sizeof(Node);
     int child = TreeLinks_1403B3190(tree, right)->m_Left;
+    const size_t offset = elem * sizeof(Node);
     reinterpret_cast<Node*>(offset +
         reinterpret_cast<u8*>(static_cast<volatile Tree*>(tree)->m_pElements))->m_Right = child;
     if (TreeLinks_1403B3190(tree, right)->m_Left != -1)

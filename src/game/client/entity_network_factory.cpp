@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees- /d2pattern-opt-lowered-pre-color- /d2pattern-opt-lowered-post-color-
 #include "tier0/platform.h"
 
 namespace ClientEntityFactory

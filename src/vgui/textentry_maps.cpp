@@ -1,4 +1,4 @@
-// @decomp-flags /Od /d2EnsureCallScopeForDebugging- /GA
+// @decomp-flags /Od /GA
 #include "tier0/platform.h"
 
 extern "C" const char TextEntry_14136E218[];

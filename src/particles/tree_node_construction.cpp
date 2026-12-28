@@ -1,5 +1,6 @@
-// @decomp-flags /EHa /d2FH4- /fp:precise
+// @decomp-flags /EHa /fp:precise
 #include "tier0/platform.h"
+#include <intrin.h>
 
 namespace ParticleTree
 {
@@ -59,16 +60,24 @@ extern "C" DECOMP_NOINLINE PairNode* CreatePairNode_140B2B5E0(void* tree, const 
     return node;
 }
 
+static FORCEINLINE void CopyPair(StringPair* dest, const StringPair* source)
+{
+    CopyString_1401E1200(&dest->key, &source->key);
+    CopyString_1401E1200(&dest->value, &source->value);
+}
+
 // @decomp va=0x140b2b6b0 symbol=CreateStringNode_140B2B6B0 status=cleaned name=sub_140b2b6b0 subsys=particles
 extern "C" DECOMP_NOINLINE StringNode* CreateStringNode_140B2B6B0(void* tree, const StringPair* item)
 {
+    // Preserve the source pointer across the allocation call.
+    auto* source = reinterpret_cast<const StringPair*>(
+        _mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<s64>(item))));
     StringNode* node = Allocate_140B2B790(tree);
     node->color = 0;
     node->nil = 0;
     try
     {
-        CopyString_1401E1200(&node->item.key, &item->key);
-        CopyString_1401E1200(&node->item.value, &item->value);
+        CopyPair(&node->item, source);
     }
     catch (...)
     {

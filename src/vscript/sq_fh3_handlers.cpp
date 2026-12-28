@@ -1,4 +1,4 @@
-// @decomp-flags /EHsc /d2FH4- /fp:precise
+// @decomp-flags /EHsc /fp:precise
 // Origin SDK event enumerator, event handler factory, deque cleanup, and FH3 container helpers
 
 #include "tier0/platform.h"

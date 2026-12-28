@@ -1,7 +1,6 @@
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;
 
-extern "C" void SQ_PushBool_141061CD0(VM*, int);
 extern "C" void SQ_PushHandle_1405A8FB0(VM*, void*);
 
 static FORCEINLINE int Finish(VM* vm, int count)

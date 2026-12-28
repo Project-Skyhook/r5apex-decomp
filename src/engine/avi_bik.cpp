@@ -542,10 +542,11 @@ extern "C" DECOMP_NOINLINE void CBik_UpdateVolume(CBik* self, u16 hMaterial)
 // @decomp va=0x1402b2980 symbol=CBik_HasAlphaOrLoop status=cleaned name=CBik::vfunc_70 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool CBik_HasAlphaOrLoop(CBik* self, u16 hMaterial)
 {
-    if (hMaterial == 0xFFFF)
-        return false;
-    CBikMaterial* pMat = self->m_BIKMaterials.m_pElements[hMaterial].m_Element;
-    if (!pMat->m_pBink)
-        return false;
-    return (pMat->m_nBinkFlags & 0x04002000) != 0;
+    if (hMaterial != 0xFFFF)
+    {
+        CBikMaterial* pMat = self->m_BIKMaterials.m_pElements[hMaterial].m_Element;
+        if (pMat->m_pBink)
+            return (pMat->m_nBinkFlags & 0x04002000) != 0;
+    }
+    return false;
 }

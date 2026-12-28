@@ -1,4 +1,3 @@
-// @decomp-flags /d2scheduler-
 #include "tier0/platform.h"
 
 extern void SizedDelete(void* ptr, size_t size); // 0x14117fcf0

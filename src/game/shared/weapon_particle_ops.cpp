@@ -205,7 +205,7 @@ extern "C" DECOMP_NOINLINE void C_INIT_VelocityRandom_InitParams_140ab40a0(C_INI
         g_vecZero_WPO.y != self->m_LocalCoordinateSystemSpeedMax.y ||
         g_vecZero_WPO.z != self->m_LocalCoordinateSystemSpeedMax.z
     ) ? 1 : 0;
-    if (self->m_fSpeedMin > self->m_fSpeedMax)
+    if (self->m_fSpeedMax < self->m_fSpeedMin)
     {
         f32 tmp = self->m_fSpeedMin;
         self->m_fSpeedMin = self->m_fSpeedMax;
@@ -333,9 +333,9 @@ extern "C" DECOMP_NOINLINE void C_INIT_SequenceLifeTime_Init_140ab98b0(u8* self,
             --count;
             f32* lifeBase = *(f32**)(parts + 0x230);
             s64 block = (s64)(start / 4);
-            s64 lane = (s64)(start & 3);
+            s32 lane = start & 3;
             s64 seqOff = block * *(s64*)(parts + 0x338) + lane;
-            s64 lifeOff = block * *(s64*)(parts + 0x2f8) + lane;
+            s64 lifeOff = s64(start / 4) * *(s64*)(parts + 0x2f8) + lane;
             s32 seqIdx = (s32)(*(f32**)(parts + 0x270))[seqOff];
             f32 frames = *(f32*)(seqArr + (s64)seqIdx * 12 + 4);
             f32 lt = (frames == 0.0f) ? 1.0f : (frames / *(f32*)(self + 0x78));
@@ -353,8 +353,8 @@ extern "C" DECOMP_NOINLINE void C_INIT_SequenceLifeTime_Init_140ab98b0(u8* self,
             --count;
             f32* lifeBase = *(f32**)(parts + 0x230);
             s64 block = (s64)(start / 4);
-            s64 lane = (s64)(start & 3);
-            s64 lifeOff = block * *(s64*)(parts + 0x2f8) + lane;
+            s32 lane = start & 3;
+            s64 lifeOff = s64(start / 4) * *(s64*)(parts + 0x2f8) + lane;
             s64 seqOff = block * *(s64*)(parts + 0x338) + lane;
             s32 seqIdx = (s32)(*(f32**)(parts + 0x270))[seqOff];
             f32 frames = *(f32*)(seqArr + (s64)seqIdx * 16 + 0xc);

@@ -1,3 +1,4 @@
+#include <intrin.h>
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include "mathlib/vector.h"
@@ -597,6 +598,7 @@ extern "C" DECOMP_NOINLINE bool BaseAnimating_HasSequenceName(C_BaseAnimatingStu
 extern "C" DECOMP_NOINLINE C_AnimStringTriple* AnimStringTriple_Construct(C_AnimStringTriple* pThis)
 {
     pThis->m_nId = 0;
+    _ReadWriteBarrier();
     pThis->m_szA[0] = '\0';
     Anim_MemSetZero(&pThis->m_szA[1], 0, 0xFFu);
     pThis->m_szB[0] = '\0';

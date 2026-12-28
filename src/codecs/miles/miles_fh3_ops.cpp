@@ -1,4 +1,4 @@
-// @decomp-flags /EHsc /d2FH4- /fp:precise
+// @decomp-flags /EHsc /fp:precise
 // Miles audio container allocator & vector/list helper routines (FH3 unwind)
 
 #include "tier0/platform.h"
@@ -29,7 +29,7 @@ struct MilesVecU64
 };
 
 // @decomp va=0x1410528b0 symbol=Miles_ListBuyNode0 status=cleaned name=Miles_ListBuyNode0 subsys=audio_and_miles
-extern "C" DECOMP_NOINLINE MilesListNode* Miles_ListBuyNode0(MilesListNode* pSelf, MilesListNode* pNext, MilesListNode* pPrev)
+extern "C" DECOMP_NOINLINE MilesListNode* Miles_ListBuyNode0(MilesListNode* volatile pSelf, MilesListNode* pNext, MilesListNode* pPrev)
 {
     MilesListNode* pNode = static_cast<MilesListNode*>(Miles_AllocMem(0x20));
     pSelf = pNode;

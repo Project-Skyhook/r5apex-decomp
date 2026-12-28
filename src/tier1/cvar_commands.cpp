@@ -1,4 +1,4 @@
-// @decomp-flags /d2ssa-sdsu-trees- /d2SSAOptimizer-
+// @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
 namespace

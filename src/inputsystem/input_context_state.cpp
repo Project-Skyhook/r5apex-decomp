@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees- /d2ssa-pre-
 #include "tier1/utl_buffer_purge.h"
 
 namespace InputContexts
@@ -77,9 +76,8 @@ extern "C" DECOMP_NOINLINE void InputWin32_GetCursorPosition(Input* self, int* x
 {
     auto context = self->Get(self->current);
     *x = context->x;
-    int cy = context->y;
+    *y = context->y;
     auto surface = surface_14D40B320;
-    *y = cy;
     Call<147, void>(surface, x, y);
 }
 

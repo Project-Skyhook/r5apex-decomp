@@ -364,17 +364,17 @@ extern "C" DECOMP_NOINLINE void SQFunctionProto_LinkPointers(SQFunctionProto* se
 {
     SQObjectPtr* literals = reinterpret_cast<SQObjectPtr*>(&self->_instructions[self->_ninstructions]);
     self->_literals = literals;
-    SQObjectPtr* params = literals + self->_nliterals;
+    SQObjectPtr* params = self->_literals + self->_nliterals;
     self->_parameters = params;
-    SQObjectPtr* funcs = params + self->_nparameters;
+    SQObjectPtr* funcs = self->_parameters + self->_nparameters;
     self->_functions = funcs;
-    u64* outerrefs = reinterpret_cast<u64*>(funcs + self->_nfunctions);
+    u64* outerrefs = reinterpret_cast<u64*>(self->_functions + self->_nfunctions);
     self->_outerrefs = outerrefs;
-    SQOuterVar* outervals = reinterpret_cast<SQOuterVar*>(outerrefs + self->_nouterrefs);
+    SQOuterVar* outervals = reinterpret_cast<SQOuterVar*>(self->_outerrefs + self->_nouterrefs);
     self->_outervalues = outervals;
-    SQLineInfo* lineinfos = reinterpret_cast<SQLineInfo*>(outervals + self->_noutervalues);
+    SQLineInfo* lineinfos = reinterpret_cast<SQLineInfo*>(self->_outervalues + self->_noutervalues);
     self->_lineinfos = lineinfos;
-    SQLocalVarInfo* localvars = reinterpret_cast<SQLocalVarInfo*>(lineinfos + self->_nlineinfos);
+    SQLocalVarInfo* localvars = reinterpret_cast<SQLocalVarInfo*>(self->_lineinfos + self->_nlineinfos);
     self->_localvarinfos = localvars;
     SQObjectPtr* defparams = reinterpret_cast<SQObjectPtr*>(localvars + self->_nlocalvarinfos);
     self->_defaultparams = defparams;

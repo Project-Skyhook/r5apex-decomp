@@ -47,7 +47,10 @@ static FORCEINLINE void RotateRight32(Tree* tree, int elem)
     int child = Links(tree, left)->m_Right;
     tree->m_pElements[elem].m_Left = child;
     if (Links(tree, left)->m_Right != -1)
-        tree->m_pElements[Links(tree, left)->m_Right].m_Parent = elem;
+    {
+        int childIndex = Links(tree, left)->m_Right;
+        tree->m_pElements[childIndex].m_Parent = elem;
+    }
 
     s64 promoted;
     if (left != -1)

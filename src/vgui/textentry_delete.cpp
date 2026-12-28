@@ -1,4 +1,4 @@
-// @decomp-flags /Od /d2EnsureCallScopeForDebugging-
+// @decomp-flags /Od
 #include "tier0/platform.h"
 
 extern void SizedDelete(void* ptr, size_t size);

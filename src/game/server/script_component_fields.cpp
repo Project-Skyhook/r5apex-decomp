@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees-
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -32,7 +31,7 @@ static FORCEINLINE void SetField(u8* entity, T value)
 static FORCEINLINE void ClearMode(void* receiver, int mode)
 {
     auto* entity = static_cast<u8*>(receiver);
-    if (*reinterpret_cast<int*>(BaseAddress(entity) + 0x5aac) == mode)
+    if (*reinterpret_cast<int*>(entity + 0x5aac) == mode)
     {
         auto* component = reinterpret_cast<Notifier*>(entity + 0x5a90);
         component->methods[0](component, BaseAddress(entity) + 0x5aac);

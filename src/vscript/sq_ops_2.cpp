@@ -1,4 +1,4 @@
-// @decomp-flags /EHsc /d2FH4- /fp:precise
+// @decomp-flags /EHsc /fp:precise
 // Squirrel VM equality helper and Origin SDK event/request lifecycle operations
 
 #include "tier0/platform.h"
@@ -932,7 +932,8 @@ extern "C" DECOMP_NOINLINE void Origin_Tree_Dtor(void** self)
 extern "C" DECOMP_NOINLINE void Origin_List_Dtor_a7790(void*** self)
 {
     void* tmp;
-    { OriginClearListGuard g{ self, &tmp, **self, *self }; }
+    void** node = *self;
+    { OriginClearListGuard g{ self, &tmp, *node, node }; }
     { OriginCallGuard g{ Origin_FreeMem, *self }; }
 }
 
@@ -940,7 +941,8 @@ extern "C" DECOMP_NOINLINE void Origin_List_Dtor_a7790(void*** self)
 extern "C" DECOMP_NOINLINE void Origin_List_Dtor_a77d0(void*** self)
 {
     void* tmp;
-    { OriginClearListGuard g{ self, &tmp, **self, *self }; }
+    void** node = *self;
+    { OriginClearListGuard g{ self, &tmp, *node, node }; }
     { OriginCallGuard g{ Origin_FreeMem, *self }; }
 }
 
@@ -1283,7 +1285,6 @@ extern "C" DECOMP_NOINLINE void SQObj_ClearToNull40000(SQObjSlot* obj)
 // Origin SDK FH3 destructors, copy constructors, and RB-tree/deque helpers
 // ---------------------------------------------------------------------------
 
-void* Origin_SSO_CopyHelper(void* dst, const void* src);
 void* Origin_RBNodeAlloc30_Ext(void* tree);
 void* Origin_RBNodeAlloc40_Ext(void* tree);
 void Origin_CancelEventTimer(void* mgr, void** outRef, u64 handle);
@@ -1365,7 +1366,8 @@ extern "C" DECOMP_NOINLINE void Origin_RBNodeV2_Free(void* unused, u8* node)
 struct OriginSSOFieldWrap
 {
     OriginSSOString _s;
-    FORCEINLINE OriginSSOFieldWrap(const OriginSSOFieldWrap& o) { Origin_SSO_CopyHelper(this, &o); }
+    // External string copy constructor at 0x1410A6C40.
+    OriginSSOFieldWrap(const OriginSSOFieldWrap& o);
     FORCEINLINE ~OriginSSOFieldWrap() noexcept { OriginSSO_DtorAt(reinterpret_cast<u8*>(this), 0); }
 };
 
@@ -1453,10 +1455,8 @@ DECOMP_NOINLINE OriginStruct8SSO_b91e0::OriginStruct8SSO_b91e0(const OriginStruc
 {
 }
 
-// @decomp va=0x1410a5550 symbol=Origin_AllocDestroySSO status=matched name=Origin_AllocDestroySSO subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void Origin_AllocDestroySSO(void* unused, OriginSSOString* s) noexcept
+static FORCEINLINE void DestroyOriginString(OriginSSOString* s) noexcept
 {
-    (void)unused;
     if (s->_cap >= 0x10)
     {
         Origin_FreeMem(s->_ptr);
@@ -1464,6 +1464,13 @@ extern "C" DECOMP_NOINLINE void Origin_AllocDestroySSO(void* unused, OriginSSOSt
     s->_size = 0;
     s->_cap = 0xF;
     s->_buf[0] = '\0';
+}
+
+// @decomp va=0x1410a5550 symbol=Origin_AllocDestroySSO status=matched name=Origin_AllocDestroySSO subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE void Origin_AllocDestroySSO(void* unused, OriginSSOString* s)
+{
+    (void)unused;
+    DestroyOriginString(s);
 }
 
 // @decomp va=0x1410a7ca0 symbol=Origin_SSOVec28_Dtor status=matched name=Origin_SSOVec28_Dtor subsys=squirrel_vm
@@ -1705,10 +1712,7 @@ struct OriginSDKObj : OriginSDKInner
 struct OriginSSOPlain
 {
     u8 _data[0x20];
-    FORCEINLINE OriginSSOPlain(const OriginSSOPlain& o)
-    {
-        Origin_SSOCopyFn(this, &o);
-    }
+    OriginSSOPlain(const OriginSSOPlain& o);
     FORCEINLINE ~OriginSSOPlain() noexcept
     {
         if (*reinterpret_cast<u64*>(_data + 0x18) >= 0x10)
@@ -1729,6 +1733,7 @@ struct OriginStruct88 : OriginUnwindBase
     OriginSSOPlain s68;
 };
 
+#pragma optimize("s", on)
 // @decomp va=0x1410b4400 symbol=?UninitCopy_Struct88@@YAPEAUOriginStruct88@@PEAU1@00PEAX@Z status=matched name=UninitCopy_Struct88 subsys=squirrel_vm
 DECOMP_NOINLINE OriginStruct88* UninitCopy_Struct88(OriginStruct88* first, OriginStruct88* last, OriginStruct88* dest, void* al)
 {
@@ -1747,6 +1752,8 @@ DECOMP_NOINLINE OriginStruct88* UninitCopy_Struct88(OriginStruct88* first, Origi
     }
     return dest;
 }
+
+#pragma optimize("", on)
 
 void Origin_AllocConstruct50(void* al, void* dst, const void* src);
 struct OriginStruct50 { u8 _data[0x50]; };
@@ -1916,7 +1923,7 @@ struct OriginLSXEventObj
     u8 _pad08[0x08];
     u8 _payload[0x180];
     void* _cbCtx;
-    s32 (*volatile _pfnCb)(void* ctx, void* payload);
+    s32 (*_pfnCb)(void* ctx, void* payload);
 };
 
 extern "C" {

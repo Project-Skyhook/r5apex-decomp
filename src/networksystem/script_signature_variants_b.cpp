@@ -1,3 +1,4 @@
+// @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
 namespace

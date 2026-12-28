@@ -1,3 +1,4 @@
+#include <intrin.h>
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -85,8 +86,12 @@ extern "C" DECOMP_NOINLINE void Client_UpdateStance_140869B80(Player* self)
 extern "C" DECOMP_NOINLINE LightweightMover* ScriptMoverLightweight_Client_Ctor_14088E6E0(LightweightMover* self)
 {
     ConstructMover_14088ECE0(self);
+    u64 primary;
+    _addcarry_u64(0, reinterpret_cast<u64>(MoverMethods_14144F5D8), 0, &primary);
+    _ReadWriteBarrier();
     self->active = true;
-    self->primary = MoverMethods_14144F5D8;
+    _ReadWriteBarrier();
+    self->primary = reinterpret_cast<const void*>(primary);
     self->interfaces[0] = MoverMethods_141451078;
     self->interfaces[1] = MoverMethods_1414594E8;
     self->interfaces[2] = MoverMethods_141451D10;

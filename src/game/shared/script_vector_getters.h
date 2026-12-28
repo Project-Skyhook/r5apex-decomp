@@ -19,17 +19,12 @@ using namespace ScriptNumeric;
 
 static FORCEINLINE int PushVectorResult(VM* vm, const Position* value)
 {
-    // Copy the first two lanes together and preserve the third as raw bits.
-    Position copy;
-    *reinterpret_cast<double*>(&copy) = *reinterpret_cast<const double*>(value);
-    *reinterpret_cast<volatile u32*>(&copy.z) = *reinterpret_cast<const u32*>(&value->z);
-    const __m128 xy = _mm_castpd_ps(_mm_load_sd(reinterpret_cast<const double*>(&copy)));
-
+    Position copy = *value;
     VectorValue result;
     result.type = 0x40000;
+    result.x = copy.x;
     result.y = copy.y;
-    result.x = _mm_cvtss_f32(xy);
-    static_cast<volatile VectorValue&>(result).z = copy.z;
+    result.z = copy.z;
     const Value& raw = reinterpret_cast<const Value&>(result);
     return Push(vm, raw);
 }

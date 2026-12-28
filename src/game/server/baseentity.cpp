@@ -613,7 +613,8 @@ extern "C" DECOMP_NOINLINE Vector* CPhysBox_GetCenter(CPhysBox* self, Vector* ou
 extern "C" DECOMP_NOINLINE void CPrefDataOps_Restore(void* self, u32** ppField, IRestoreStream* stream)
 {
     (void)self;
-    **ppField = stream->ReadInt();
+    u32* field = *ppField;
+    *field = stream->ReadInt();
 }
 
 // @decomp va=0x140e293a0 symbol=CTriggerHurt_EnableThink status=cleaned name=CTriggerHurt::vfunc_130 subsys=server_and_world

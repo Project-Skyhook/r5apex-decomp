@@ -1,4 +1,4 @@
-// @decomp-flags /volatile:iso
+// @decomp-flags /volatile:iso /std:c++17
 #include "tier0/platform.h"
 #include <cfloat>
 #include <utility>
@@ -44,10 +44,9 @@ struct WeaponLimits
 static_assert(sizeof(WeaponLimits) == 0x1A0, "Weapon limits size");
 
 template<size_t... I>
-static FORCEINLINE void ClearHistory(volatile WeaponLimits* state, std::index_sequence<I...>)
+static FORCEINLINE void ClearHistory(volatile WeaponLimits* state, std::index_sequence<I...>*)
 {
-    int writes[] = { (state->history[I] = 0, 0)... };
-    (void)writes;
+    ((state->history[I] = 0), ...);
 }
 }
 
@@ -65,7 +64,7 @@ extern "C" DECOMP_NOINLINE WeaponLimits* WeaponLimits_Init_140FCBA60(WeaponLimit
     state->interval = 0.1f;
     state->duration = kDuration02;
     state->defaultScale = kScale12;
-    ClearHistory(state, std::make_index_sequence<29>{});
+    ClearHistory(state, static_cast<std::make_index_sequence<29>*>(nullptr));
     state->cursor = 0;
     state->active = false;
     return self;

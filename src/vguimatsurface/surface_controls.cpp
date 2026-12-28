@@ -562,9 +562,9 @@ bool MatSystemSurface_AddCustomFontFile(CMatSystemSurface* self, const char* fon
     if (CustomFont_Find(fontFileName) == -1) {
         int idx = CustomFont_Alloc(fontFileName);
         if (idx != -1) {
-            if (CustomFont_Load(&g_CustomFontObjs[idx])) {
-                g_nCustomFonts++;
-            }
+            if (!CustomFont_Load(&g_CustomFontObjs[idx]))
+                return true;
+            ++g_nCustomFonts;
             return true;
         }
     }

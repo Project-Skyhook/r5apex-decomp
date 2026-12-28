@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssa-sdsu-trees- /d2ssa-pre- /d2ssa-rse-
 #include "tier0/platform.h"
 
 namespace TreeItems

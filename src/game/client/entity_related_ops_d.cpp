@@ -117,7 +117,7 @@ extern "C" DECOMP_NOINLINE s32 ClientAnimState_RemapActivity_14091FD40(u8* self,
     u8* pEnt = *(u8**)(self + 0x1c0);
     if (pEnt && GetActiveWeapon_1407D0870(pEnt)) {
         if (((nAct - 0x2c) & ~2) == 0) {
-            return 0xf0;
+            nAct = 0xf0;
         }
     }
     return nAct;

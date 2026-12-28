@@ -617,12 +617,12 @@ extern "C" DECOMP_NOINLINE void* CCVarIteratorInternal_ScalarDtor(void** self, u
 // @decomp va=0x140597bd0 symbol=CCVarIteratorInternal_IsValid status=cleaned name=CCvar::CCVarIteratorInternal::vfunc_2 subsys=physics
 extern "C" DECOMP_NOINLINE bool CCVarIteratorInternal_IsValid(CCVarIteratorInternal* self)
 {
-    if (self->m_nBucket < 0)
+    CVarIterNode* pNode;
+    if (self->m_nBucket < 0 || !(pNode = self->m_pNode))
         return false;
-    CVarIterNode* pNode = self->m_pNode;
-    if (!pNode)
-        return false;
-    return pNode->pNext != pNode || pNode->pPrev == pNode;
+    if (pNode->pNext != pNode || pNode->pPrev == pNode)
+        return true;
+    return false;
 }
 
 // @decomp va=0x140598940 symbol=CCvar_QueueMaterialThreadSetValueInt status=cleaned name=CCvar::QueueMaterialThreadSetValue_Int subsys=physics

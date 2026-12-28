@@ -352,7 +352,8 @@ extern "C" DECOMP_NOINLINE s32 SQEnt_HasKeyValue_SSN4(SQVM_SSN4* vm)
     if (!sq_getentity_SSN4(vm, (void**)&ent))
         return -1;
     SQObject_SSN4* arg = &vm->m_pStackBase[1];
-    u8 res = ent->v0e0(arg->m_pStr->m_szVal, g_EventCtx_SSN4, 1);
+    const char* name = arg->m_pStr->m_szVal;
+    u8 res = ent->v0e0(name, g_EventCtx_SSN4, 1);
     sq_pushbool_SSN4(vm, res);
     return SQCheckError_SSN4(vm, 1);
 }
@@ -390,7 +391,9 @@ extern "C" DECOMP_NOINLINE s32 SQWorld_GetServerStr4E8_SSN4(SQVM_SSN4* vm)
 // @decomp va=0x140e61950 symbol=SQWorld_EngineCheckStr40_SSN4 status=cleaned name=sub_140e61950 subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 SQWorld_EngineCheckStr40_SSN4(SQVM_SSN4* vm)
 {
-    u8 res = g_pEngineServer_SSN4->CheckStr40(vm->m_pStackBase[1].m_pStr->m_szVal);
+    SQObject_SSN4* arg = &vm->m_pStackBase[1];
+    const char* name = arg->m_pStr->m_szVal;
+    u8 res = g_pEngineServer_SSN4->CheckStr40(name);
     sq_pushbool_SSN4(vm, res);
     return SQCheckError_SSN4(vm, 1);
 }

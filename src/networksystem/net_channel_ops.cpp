@@ -1000,14 +1000,18 @@ extern "C" DECOMP_NOINLINE ModelDataEntry20* ModelData_ResolveEntry(ModelDataOwn
         uint8* base = reinterpret_cast<uint8*>(self->m_pHdr08) + self->m_pHdr08->m_nEntryOffset138;
         return reinterpret_cast<ModelDataEntry20*>(base) + idx;
     }
-    const ModelDataMapItem8& item = self->m_pMap10->m_pItems48[idx];
+    const intptr_t offset = (intptr_t)idx * 8;
+    u64 address;
+    _addcarry_u64(0, reinterpret_cast<u64>(self->m_pMap10->m_pItems48), 0, &address);
+    const auto* items = reinterpret_cast<const ModelDataMapItem8*>(address);
+    const ModelDataMapItem8& item = *reinterpret_cast<const ModelDataMapItem8*>(reinterpret_cast<const u8*>(items) + offset);
     if (item.m_nExtFlag00 == 0)
     {
         uint8* base = reinterpret_cast<uint8*>(self->m_pHdr08) + self->m_pHdr08->m_nEntryOffset138;
         return reinterpret_cast<ModelDataEntry20*>(base) + item.m_nIndex04;
     }
     ModelDataHdr138* extHdr = reinterpret_cast<ModelDataHdr138*>(ModelData_FetchExternal33DAC0(self, item.m_nExtFlag00));
-    int32 mappedIdx = self->m_pMap10->m_pItems48[idx].m_nIndex04;
+    int32 mappedIdx = reinterpret_cast<const ModelDataMapItem8*>(reinterpret_cast<const u8*>(self->m_pMap10->m_pItems48) + offset)->m_nIndex04;
     uint8* base = reinterpret_cast<uint8*>(extHdr) + extHdr->m_nEntryOffset138;
     return reinterpret_cast<ModelDataEntry20*>(base) + mappedIdx;
 }

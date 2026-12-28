@@ -5,11 +5,13 @@
 // The 3x4 routines rotate directions, so the translation column is unused.
 
 // @decomp va=0x140a6eda0 symbol=CrossProduct_140A6EDA0 status=cleaned name=sub_140a6eda0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE float* CrossProduct_140A6EDA0(const float* a, float* __restrict out, const Vector* b)
+extern "C" DECOMP_NOINLINE float* CrossProduct_140A6EDA0(const float* a, float* __restrict out, const float* b)
 {
-    out[0] = a[1] * b->z - a[2] * b->y;
-    out[1] = a[2] * b->x - a[0] * b->z;
-    out[2] = a[0] * b->y - a[1] * b->x;
+    const float by = b[1];
+    const float bz = b[2];
+    out[0] = a[1] * bz - a[2] * by;
+    out[1] = a[2] * b[0] - a[0] * bz;
+    out[2] = a[0] * by - a[1] * b[0];
     return out;
 }
 

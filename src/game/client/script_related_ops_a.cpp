@@ -2,7 +2,6 @@
 
 using namespace ScriptNumeric;
 
-extern "C" void SQ_PushBool_141061CD0(VM*, int);
 extern "C" void SQ_PushString(VM*, const char*, int);
 extern "C" void SQ_PushClientEntity_1405A90B0(VM*, void*);
 

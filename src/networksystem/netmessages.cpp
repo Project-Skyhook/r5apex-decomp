@@ -151,8 +151,9 @@ extern "C" DECOMP_NOINLINE void* CEngineSingleUserFilter_VectorDeletingDtor(VTab
 // @decomp va=0x140359380 symbol=NET_SetConVar_ToString status=cleaned name=NET_SetConVar::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* NET_SetConVar_ToString(NET_SetConVar* self)
 {
+    const int count = self->m_nCount;
     Q_snprintf(g_netMsgText, sizeof(g_netMsgText), "%s: %i cvars, \"%s\"=\"%s\"",
-        self->GetName(), self->m_nCount, self->m_pConVars[0].m_szName, self->m_pConVars[0].m_szValue);
+        self->GetName(), count, self->m_pConVars[0].m_szName, self->m_pConVars[0].m_szValue);
     return g_netMsgText;
 }
 

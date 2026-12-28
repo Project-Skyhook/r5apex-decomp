@@ -14,7 +14,7 @@ struct Entity
     Slot slots[129];
 };
 template<size_t... I>
-FORCEINLINE void ClearHandles(Entity* self, std::index_sequence<I...>)
+FORCEINLINE void ClearHandles(Entity* self, std::index_sequence<I...>*)
 {
     ((self->slots[I].handle = -1), ...);
 }
@@ -36,6 +36,6 @@ extern "C" DECOMP_NOINLINE Entity* ClientSlotEntity_Init(Entity* self)
     self->interfaces[1] = Table_14144AD60;
     self->interfaces[2] = Table_14144ABB0;
     self->interfaces[3] = Table_14144CC48;
-    ClearHandles(self, std::make_index_sequence<129>{});
+    ClearHandles(self, static_cast<std::make_index_sequence<129>*>(nullptr));
     return self;
 }

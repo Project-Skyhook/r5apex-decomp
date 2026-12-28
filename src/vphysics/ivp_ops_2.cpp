@@ -2549,14 +2549,18 @@ extern "C" DECOMP_NOINLINE void Phys2_NormalizePlane54e940(PlaneObj54e940* pThis
 {
     PhysVec4* pPl = &pThis->m_vecPlane120;
     Phys2_CrossPlane589bf0(pPl, pThis->m_pA40, *pThis->m_ppC58, *pThis->m_ppB50);
-    f32 y = pPl->y;
-    f32 x = pPl->x;
-    f32 z = pPl->z;
-    f32 invLen = 1.0f / Phys2_Sqrtf(x * x + y * y + z * z);
-    pPl->x = x * invLen;
-    pPl->y = y * invLen;
-    pPl->z = z * invLen;
-    pPl->w = invLen * pPl->w;
+    PhysVec4 normal;
+    normal.y = pPl->y;
+    normal.x = pPl->x;
+    normal.z = pPl->z;
+    float inv = 1.0f / Phys2_Sqrtf(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z);
+    normal.x *= inv;
+    normal.y *= inv;
+    normal.z *= inv;
+    pPl->x = normal.x;
+    pPl->y = normal.y;
+    pPl->w *= inv;
+    pPl->z = normal.z;
 }
 #pragma float_control(pop)
 
@@ -4283,7 +4287,7 @@ struct B13_CvarObj38
 
 extern "C" {
 s32 B13_UtlVecAddToTail(B13_CvarCbVec* pVec);
-void B13_UtlStrSet(void* pStr, const char* psz, s32 nLen);
+void B13_UtlStrSet(void* pStr, const char* psz, s64 nLen);
 }
 
 // @decomp va=0x1405988c0 symbol=CCvar_vfunc38 status=matched name=CCvar::vfunc_38 subsys=physics
@@ -4293,14 +4297,10 @@ extern "C" DECOMP_NOINLINE void CCvar_vfunc38(B13_CvarObj38* pThis, void* pCb, c
     pThis->m_Vec130.m_pData00[nIdx].m_pCb00 = pCb;
     pThis->m_Vec130.m_pData00[nIdx].m_n08 = 0;
     void* pDst = pThis->m_Vec130.m_pData00[nIdx].m_Str18;
-    u64 nLen = 0;
+    s64 nLen = 0;
     if (pszName)
-    {
-        nLen = (u64)-1;
-        do { ++nLen; } while (pszName[nLen] != 0);
-        ++nLen;
-    }
-    B13_UtlStrSet(pDst, pszName, (s32)nLen);
+        nLen = s64(strlen(pszName) + 1);
+    B13_UtlStrSet(pDst, pszName, nLen);
 }
 
 
@@ -4326,8 +4326,7 @@ void* B14_Memcpy(void* dst, const void* src, u64 n);
 extern "C" DECOMP_NOINLINE void CCvar_vfunc12(void* pThis, const char* pszName)
 {
     (void)pThis;
-    u64 nLen = (u64)-1;
-    do { ++nLen; } while (pszName[nLen] != 0);
+    u64 nLen = strlen(pszName);
     char* pBuf = (char*)_alloca(((nLen + 2) + 15) & ~(u64)15);
     pBuf[0] = '+';
     B14_Memcpy(pBuf + 1, pszName, nLen + 1);

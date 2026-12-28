@@ -316,13 +316,14 @@ extern "C" DECOMP_NOINLINE SQExpNode* SQCompiler_UnwrapCastExpr(
     {
         if (pNode->m_nOp != 0x14)
         {
-            return nullptr;
+            goto failed;
         }
         pParent = pNode;
         pNode = pNode->m_pChildren[0];
     }
     if (pNode->m_pType->m_nKind == 3)
     {
+    failed:
         return nullptr;
     }
     pParent->m_pChildren[0] = pNode->m_pChildren[0];

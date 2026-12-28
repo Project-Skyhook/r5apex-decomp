@@ -31,7 +31,12 @@ struct Message
     {
         return *reinterpret_cast<const T*>(reinterpret_cast<const u8*>(this) + offset);
     }
-    FORCEINLINE int Bytes(int offset) const { return (Read<int>(offset) + 7) >> 3; }
+    FORCEINLINE int Bytes(int offset) const
+    {
+        u32 bytes;
+        _addcarry_u32(0, (Read<int>(offset) + 7) >> 3, 0, &bytes);
+        return static_cast<int>(bytes);
+    }
 };
 
 struct KeyValuesSystem
@@ -139,7 +144,7 @@ extern "C" DECOMP_NOINLINE const char* NET_StringCmd_ToString_140353E30(const Me
 // @decomp va=0x140354e80 symbol=SVC_ServerInfo_ToString_140354E80 status=matched name=SVC_ServerInfo::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_ServerInfo_ToString_140354E80(const Message* msg)
 {
-    auto mode = msg->Read<int>(0x2c) == 3 ? "SP" : "MP";
+    auto mode = Message::KeepString(msg->Read<int>(0x2c) == 3 ? "SP" : "MP");
     const char* name = msg->FormatName();
     Format_14047CBE0(description, sizeof(description), "%s: game \"%s\", map \"%s\", type \"%s\", max %i",
         name, msg->Read<const char*>(0x48), msg->Read<const char*>(0x50), mode, msg->Read<int>(0x38));
@@ -200,9 +205,12 @@ extern "C" DECOMP_NOINLINE const char* NET_SignonState_ToString_140356A90(const 
 // @decomp va=0x140356e90 symbol=SVC_FixAngle_ToString_140356E90 status=matched name=SVC_FixAngle::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_FixAngle_ToString_140356E90(const Message* msg)
 {
-    double roll = msg->Read<float>(0x2c);
-    double yaw = msg->Read<float>(0x28);
-    double pitch = msg->Read<float>(0x24);
+    float rollValue = msg->Read<float>(0x2c);
+    float yawValue = msg->Read<float>(0x28);
+    float pitchValue = msg->Read<float>(0x24);
+    double roll = rollValue;
+    double yaw = yawValue;
+    double pitch = pitchValue;
     const char* mode = Message::KeepString(msg->Read<bool>(0x20) ? "relative" : "absolute");
     const char* name = msg->FormatName();
     Format_14047CBE0(description, sizeof(description), "%s: %s %.1f %.1f %.1f tick %d",

@@ -1,4 +1,4 @@
-// @decomp-flags /Od /d2EnsureCallScopeForDebugging-
+// @decomp-flags /Od
 #include "tier0/platform.h"
 
 namespace TextEntryScheme
@@ -49,7 +49,7 @@ struct SchemeMethods
 struct Scheme { SchemeMethods* methods; };
 struct SurfaceMethods { void* reserved[160]; u16 (*fontId)(Surface*, const char*); };
 struct Surface { SurfaceMethods* methods; };
-static_assert(offsetof(Entry, languageBg) == 0x744);
+static_assert(offsetof(Entry, languageBg) == 0x744, "Unexpected TextEntry layout");
 extern "C" void PanelApplyScheme_1404C98C0(Entry*, Scheme*);
 extern "C" void CopyColor_1401E0850(Color*, const Color*);
 extern "C" Color* GetTextColor_1404C91D0(Entry*, Color*);

@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssaopt-local-copy-prop- /d2ssa-sdsu-trees-
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -26,11 +25,10 @@ extern "C" int ContextMode_14171A9B4;
 template<typename T, size_t Offset>
 static FORCEINLINE T& Local()
 {
-    u64 offset;
-    _addcarry_u64(0, Offset, 0, &offset);
     auto* slots = reinterpret_cast<u64*>(__readgsqword(0x58));
+    u64 offset = _mm_cvtsi128_si64(_mm_cvtsi64_si128(Offset));
     const u64 block = slots[0];
-    return *reinterpret_cast<T*>(block + offset);
+    return *reinterpret_cast<T*>(offset + block);
 }
 
 static FORCEINLINE Context*& ThreadContext()
@@ -73,7 +71,9 @@ extern "C" DECOMP_NOINLINE Context* MaterialSystem_vfunc_126(void*)
 {
     if (ContextMode_14171A9B4 >= 2)
         return nullptr;
-    auto& context = ThreadContext();
+    auto* slots = reinterpret_cast<u64*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(__readgsqword(0x58))));
+    u64 offset = _mm_cvtsi128_si64(_mm_cvtsi64_si128(0x18));
+    auto& context = *reinterpret_cast<Context**>(slots[0] + offset);
     context->methods->addRef(context);
     return context;
 }

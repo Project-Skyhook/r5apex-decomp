@@ -1,4 +1,3 @@
-// @decomp-flags /d2ssaopt-local-copy-prop-
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstddef>
@@ -33,11 +32,10 @@ extern "C" void Prepare_1403AD7E0(Material*, void*, int, int);
 
 static FORCEINLINE Context* Current(Material* self)
 {
-    u64 offset;
-    _addcarry_u64(0, offsetof(MaterialThreadState, contextIndex), 0, &offset);
     auto* slots = reinterpret_cast<u64*>(__readgsqword(0x58));
+    u64 offset = _mm_cvtsi128_si64(_mm_cvtsi64_si128(offsetof(MaterialThreadState, contextIndex)));
     u64 table = slots[0];
-    int index = *reinterpret_cast<int*>(table + offset);
+    int index = *reinterpret_cast<int*>(offset + table);
     return static_cast<volatile Material*>(self)->contexts[index];
 }
 

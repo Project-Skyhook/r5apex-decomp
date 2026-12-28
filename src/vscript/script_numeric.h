@@ -14,10 +14,11 @@ struct RefCounted
 
 struct Value
 {
-    union { u64 tag; u32 type; };
+    union { u64 tag; u32 type; float tagLane; };
     union
     {
         RefCounted* object;
+        const char* stringObject;
         s32 integer;
         f32 number;
     };
@@ -33,7 +34,8 @@ struct SharedState
 
 struct VM
 {
-    u8 pad[0x60];
+    u8 pad[0x58];
+    Value* args;
     SharedState* shared;
     u8 reserved[0x10];
     u32 top;
@@ -101,5 +103,148 @@ static FORCEINLINE int GetInt(VM* vm, Getter read)
     result.tag = 0x05000002;
     result.integer = read(entity);
     return Push(vm, result);
+}
+
+template<class Getter>
+static FORCEINLINE int ReadIndexedEntity(VM* vm, Getter read)
+{
+    void* entity;
+    if (!SQ_GetReceiver_1410586E0(vm, &entity))
+        return -1;
+    const Value& arg = vm->args[1];
+    int value = arg.type == 0x05000002 ? arg.integer : int(arg.number);
+    Value result;
+    std::memset(&result.object, 0, sizeof(result.object));
+    result.tag = 0x05000002;
+    result.integer = read(entity, value);
+    return Push(vm, result);
+}
+
+template<class Getter>
+static FORCEINLINE int ReadIndexedFloat(VM* vm, Getter read)
+{
+    void* entity;
+    if (!SQ_GetReceiver_1410586E0(vm, &entity))
+        return -1;
+    const Value& arg = vm->args[1];
+    int value = arg.type == 0x05000002 ? arg.integer : int(arg.number);
+    Value result;
+    std::memset(&result.object, 0, sizeof(result.object));
+    result.tag = 0x05000004;
+    result.number = read(entity, value);
+    return Push(vm, result);
+}
+
+template<class Getter>
+static FORCEINLINE int ReadIndexed(VM* vm, Getter read)
+{
+    const Value& arg = vm->args[1];
+    int value = arg.type == 0x05000002 ? arg.integer : int(arg.number);
+    Value result;
+    std::memset(&result.object, 0, sizeof(result.object));
+    result.tag = 0x05000002;
+    result.integer = read(value);
+    return Push(vm, result);
+}
+
+template<class Getter>
+static FORCEINLINE int ReadGlobal(VM* vm, Getter read)
+{
+    Value result;
+    std::memset(&result.object, 0, sizeof(result.object));
+    result.tag = 0x05000002;
+    result.integer = read();
+    return Push(vm, result);
+}
+
+template<class Getter>
+static FORCEINLINE int ReadString(VM* vm, Getter read)
+{
+    void* entity;
+    if (!SQ_GetReceiver_1410586E0(vm, &entity))
+        return -1;
+    const Value& arg = static_cast<volatile VM*>(vm)->args[1];
+    const char* value = arg.stringObject + 0x40;
+    Value result;
+    std::memset(&result.object, 0, sizeof(result.object));
+    result.tag = 0x05000002;
+    result.integer = read(entity, value);
+    return Push(vm, result);
+}
+
+template<class Getter>
+static FORCEINLINE int ReadStringFloat(VM* vm, Getter read)
+{
+    void* entity;
+    if (!SQ_GetReceiver_1410586E0(vm, &entity))
+        return -1;
+    const Value& arg = static_cast<volatile VM*>(vm)->args[1];
+    const char* value = arg.stringObject + 0x40;
+    Value result;
+    std::memset(&result.object, 0, sizeof(result.object));
+    result.tag = 0x05000004;
+    result.number = read(entity, value);
+    return Push(vm, result);
+}
+
+template<class Getter>
+static FORCEINLINE int ReadOptional(VM* vm, Getter read)
+{
+    Value arg = vm->args[1];
+    Value result;
+    result.tag = 0x05000002;
+    result.object = nullptr;
+    result.integer = read(arg.type == 0x1000001 ? nullptr : &arg);
+    return Push(vm, result);
+}
+
+template<class Getter>
+static FORCEINLINE int ReadOptionalFloat(VM* vm, Getter read)
+{
+    Value arg = vm->args[1];
+    Value result;
+    result.tag = 0x05000004;
+    result.object = nullptr;
+    result.number = read(arg.type == 0x1000001 ? nullptr : &arg);
+    return Push(vm, result);
+}
+
+// The native instance lookup reads only RDX and R8. Use the tag lane
+// already in XMM0 for the unused first argument slot.
+extern "C" void* SQ_GetInstance_141056980(float, Value*, const void*);
+extern "C" void SQ_PushBool_141061CD0(VM*, int);
+
+template<class Method>
+static FORCEINLINE int ApplyInstance(VM* vm, const void* type, Method method)
+{
+    void* entity;
+    if (!SQ_GetReceiver_1410586E0(vm, &entity))
+        return -1;
+
+    Value arg = vm->args[1];
+    void* instance = SQ_GetInstance_141056980(arg.tagLane, &arg, type);
+    method(entity, instance);
+    SharedState* shared = vm->shared;
+    if (!shared->hasError)
+        return 0;
+    SQ_HandleError_141055B50(shared->errorHandler, vm);
+    return -1;
+}
+
+template<class Method>
+static FORCEINLINE int TestInstance(VM* vm, const void* type, Method method)
+{
+    void* entity;
+    if (!SQ_GetReceiver_1410586E0(vm, &entity))
+        return -1;
+
+    Value arg = vm->args[1];
+    void* instance = SQ_GetInstance_141056980(arg.tagLane, &arg, type);
+    SQ_PushBool_141061CD0(vm, method(entity, instance));
+    SharedState* shared = vm->shared;
+    if (!shared->hasError)
+        return 1;
+    SQ_HandleError_141055B50(shared->errorHandler, vm);
+    return -1;
 }
 }

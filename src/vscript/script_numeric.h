@@ -48,14 +48,8 @@ extern "C" void SQ_HandleError_141055B50(void*, VM*);
 
 static_assert(sizeof(Value) == 16, "Squirrel stack slot size");
 
-// Replace the stack slot before releasing its old reference. Release may
-// re-enter the VM, so it must see the updated value and stack top.
-static FORCEINLINE int Push(VM* vm, const Value& result)
+static FORCEINLINE void ReplaceSlot(Value& slot, const Value& result)
 {
-    const u32 index = vm->top++;
-    u64 address;
-    _addcarry_u64(0, u64(index) * sizeof(Value), reinterpret_cast<u64>(vm->stack), &address);
-    Value& slot = *reinterpret_cast<Value*>(address);
     if (slot.type & 0x08000000)
     {
         RefCounted* old = slot.object;
@@ -69,7 +63,22 @@ static FORCEINLINE int Push(VM* vm, const Value& result)
     {
         slot = result;
     }
+}
 
+// Replace the stack slot before releasing its old reference. Release may
+// re-enter the VM, so it must see the updated value and stack top.
+static FORCEINLINE void PushValue(VM* vm, const Value& result)
+{
+    const u32 index = vm->top++;
+    u64 address;
+    _addcarry_u64(0, u64(index) * sizeof(Value), reinterpret_cast<u64>(vm->stack), &address);
+    Value& slot = *reinterpret_cast<Value*>(address);
+    ReplaceSlot(slot, result);
+}
+
+static FORCEINLINE int Push(VM* vm, const Value& result)
+{
+    PushValue(vm, result);
     SharedState* shared = vm->shared;
     if (!shared->hasError)
         return 1;

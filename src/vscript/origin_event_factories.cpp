@@ -257,3 +257,17 @@ extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B3750(void* request, void*
     using Apply = void (*)(Event*, void*);
     reinterpret_cast<const Apply*>(event->base.table)[4](event, request);
 }
+
+namespace OriginEvents
+{
+extern const char vtable_1412ADD70[], vtable_1412ADDE8[], vtable_1412ADE48[], vtable_1412ADEC0[];
+}
+
+// @decomp va=0x1410b38a0 symbol=CreateOriginEvent_1410B38A0 status=matched name=sub_1410b38a0 subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B38A0(void* request, void* owner, Event** output)
+{
+    Event* event = new Event(15, owner, vtable_1412ADD70, vtable_1412ADDE8, vtable_1412ADE48, vtable_1412ADEC0);
+    output[15] = event;
+    using Apply = void (*)(Event*, void*);
+    reinterpret_cast<const Apply*>(event->base.table)[4](event, request);
+}

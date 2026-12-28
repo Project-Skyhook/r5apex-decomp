@@ -304,3 +304,35 @@ extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB840(EventDeque* self) no
     [&]() noexcept { OriginFree_1410E8670(self->proxy); }();
     self->proxy = nullptr;
 }
+
+// Trivial event payloads only require the deque bookkeeping and block release.
+// @decomp va=0x1410bb1a0 symbol=DestroyEventDeque_1410BB1A0 status=cleaned name=sub_1410bb1a0 subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE void DestroyEventDeque_1410BB1A0(EventDeque* self) noexcept
+{
+    size_t count = self->count;
+    if (count)
+    {
+        do
+        {
+            _subborrow_u64(0, count, 1, &count);
+            static_cast<volatile EventDeque*>(self)->count = count;
+            if (count == 0)
+                self->first = 0;
+            // Preserve the separate count test at the end of each pop.
+            _addcarry_u64(0, count, 0, &count);
+        } while (count);
+    }
+
+    for (size_t i = self->capacity; i; )
+    {
+        void* block = self->blocks[--i];
+        if (block)
+            [&]() noexcept { OriginFree_1410E8670(block); }();
+    }
+    if (self->blocks)
+        [&]() noexcept { OriginFree_1410E8670(self->blocks); }();
+    self->capacity = 0;
+    self->blocks = nullptr;
+    [&]() noexcept { OriginFree_1410E8670(self->proxy); }();
+    self->proxy = nullptr;
+}

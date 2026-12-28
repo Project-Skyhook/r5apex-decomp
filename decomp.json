@@ -1,0 +1,44 @@
+{
+  "project_name": "r5apex-decomp",
+  "display_name": "r5apex.exe Decomp",
+  "binary_path": "../game/r5apex.exe",
+  "binary_name": "r5apex.exe",
+  "build_label": "Apex Legends Season 3 (r5launch)",
+  "image_base": "0x140000000",
+  "expected_compiler": {
+    "name": "MSVC 14.13 (VS 2017 15.6, build 26131)",
+    "toolset": "v141",
+    "linker": "14.13",
+    "arch": "x64",
+    "default_flags": [
+      "/nologo",
+      "/c",
+      "/O2",
+      "/Ob2",
+      "/Oi",
+      "/Ot",
+      "/Oy-",
+      "/GT",
+      "/GS-",
+      "/Gy",
+      "/fp:fast",
+      "/EHs-c-",
+      "/GR-",
+      "/Zc:inline",
+      "/Zc:forScope",
+      "/Zc:wchar_t",
+      "/std:c++14",
+      "/D_HAS_EXCEPTIONS=0",
+      "/DNDEBUG"
+    ]
+  },
+  "skyhook_sdk_src": "../skyhook-sdk/src",
+  "paths": {
+    "subsystems_config": "config/subsystems.json",
+    "functions_db": "config/functions.json",
+    "overrides_db": "config/overrides.json",
+    "src_dir": "src",
+    "build_dir": "build",
+    "dashboard_data": "dashboard/data/progress.json"
+  }
+}

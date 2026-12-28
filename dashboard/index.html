@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>r5apex.exe Decomp — Progress Map</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="mode-switch" role="tablist" aria-label="View mode">
+        <button class="mode-btn" data-mode="symbols" role="tab" aria-selected="false">Symbols map</button>
+        <button class="mode-btn active" data-mode="matched" role="tab" aria-selected="true">Matched C++</button>
+      </div>
+
+      <div class="control-group">
+        <label for="filter-select" class="control-label">Show only</label>
+        <select id="filter-select" class="select-input">
+          <option value="all">everything</option>
+          <option value="game">game code only</option>
+          <option value="unmatched">not matched yet</option>
+          <option value="matched">still to clean up</option>
+          <option value="cleaned">cleaned up</option>
+          <option value="named">named / SDK / RTTI</option>
+          <option value="library">library and filler</option>
+          <option value="sdk">SDK or linker</option>
+        </select>
+      </div>
+
+      <div class="control-group zoom-group">
+        <label for="zoom-slider" class="control-label">Zoom</label>
+        <input id="zoom-slider" type="range" min="100" max="600" step="10" value="100" />
+        <button id="fit-btn" class="text-btn" title="Reset zoom and pan">Fit to screen</button>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Find an address (140462930) or a name"
+        />
+        <div id="search-results" class="search-dropdown hidden"></div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="verify-btn" class="pill-btn" title="Compile src/**/*.cpp and verify byte-for-byte matches">Verify</button>
+      <button id="back-btn" class="text-btn" disabled title="Return to full binary overview (Esc)">Take Me Back</button>
+      <button id="refresh-btn" class="icon-btn" title="Reload progress.json">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path>
+          <path d="M21 3v5h-5"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="card-header">
+          <span class="card-title" id="sidebar-mode-title">Matched C++</span>
+          <span class="card-updated" id="updated-label">Updated —</span>
+        </div>
+
+        <div class="headline-stat">
+          <span class="big-pct" id="headline-code-pct">0%</span>
+          <span class="sub-pct" id="headline-code-all-pct">(0.00%)</span>
+        </div>
+        <div class="headline-caption" id="headline-code-caption">
+          of the game's code matches byte for byte
+        </div>
+
+        <div class="secondary-stat">
+          <span class="med-pct" id="headline-func-pct">0%</span>
+          <span class="sub-pct-sm" id="headline-func-all-pct">(0.00%)</span>
+          <span class="secondary-caption" id="headline-func-caption">of its functions · 0 of 0</span>
+        </div>
+
+        <div class="explainer" id="sidebar-explainer">
+          <p>
+            <strong>Matched</strong> = our C++ for that function builds to exactly
+            <code>r5apex.exe</code>'s x86-64 instructions (MSVC 14.13). Not counted:
+            SDK/CRT and library/filler functions, which have no game C++ to write.
+            In parentheses: the share with them counted as not matched.
+          </p>
+          <p>
+            <strong>Cleaned up</strong> = its file was turned into code that is easy
+            to read, and it still builds to exactly the game's instructions.
+            <strong>Library and filler</strong> = static third-party libs (FreeType,
+            libcurl, OpenSSL, Speex), startup <code>.CRT$XCU</code> initializers,
+            atexit destructors, and empty stubs.
+          </p>
+        </div>
+
+        <div class="progress-bar" id="stacked-bar" aria-label="Code status distribution"></div>
+
+        <div class="legend" id="legend-list"></div>
+
+        <div class="sidebar-meta">
+          <div class="meta-row">
+            <span class="meta-k">Binary</span>
+            <span class="meta-v" id="meta-binary">r5apex.exe</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-k">Target compiler</span>
+            <span class="meta-v" id="meta-expected-cc">MSVC 14.13</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-k">Last verify</span>
+            <span class="meta-v" id="meta-active-cc">—</span>
+          </div>
+        </div>
+
+        <button id="help-btn" class="help-link">
+          <span class="help-q">?</span> Reading the map
+        </button>
+      </div>
+    </aside>
+
+    <main class="map-stage" id="map-stage">
+      <div id="focus-banner" class="focus-banner hidden">
+        <span id="focus-banner-title"></span>
+        <span id="focus-banner-stats" class="focus-banner-stats"></span>
+        <button id="focus-back-btn" class="pill-btn small">Back to all subsystems</button>
+      </div>
+      <div class="canvas-viewport" id="canvas-viewport">
+        <canvas id="treemap-canvas"></canvas>
+      </div>
+      <div id="loading-overlay" class="loading-overlay">Loading r5apex.exe function map…</div>
+    </main>
+  </div>
+
+  <!-- Floating Hover Tooltip -->
+  <div id="tooltip" class="tooltip hidden"></div>
+
+  <!-- Slide-over Function Inspector Drawer -->
+  <aside id="inspector" class="inspector hidden" aria-label="Function inspector">
+    <div class="inspector-header">
+      <div>
+        <div class="inspector-title" id="insp-name">—</div>
+        <div class="inspector-sub" id="insp-addr">—</div>
+      </div>
+      <button id="insp-close" class="icon-btn" title="Close (Esc)">✕</button>
+    </div>
+
+    <div class="inspector-body">
+      <div class="insp-pills" id="insp-pills"></div>
+
+      <div class="insp-section">
+        <div class="insp-section-header">
+          <span>@decomp C++ Stub</span>
+          <button id="copy-stub-btn" class="text-btn">Copy</button>
+        </div>
+        <pre class="code-box" id="insp-stub"></pre>
+      </div>
+
+      <div class="insp-section">
+        <div class="insp-section-header">
+          <span>Override / Classify</span>
+        </div>
+        <form id="override-form" class="override-form">
+          <input type="text" id="ov-name" placeholder="Function name" />
+          <div class="override-row">
+            <select id="ov-subsys"></select>
+            <select id="ov-status">
+              <option value="unmatched">Not matched yet</option>
+              <option value="matched">Still to clean up</option>
+              <option value="cleaned">Cleaned up</option>
+              <option value="library">Library and filler</option>
+              <option value="sdk">SDK or linker</option>
+            </select>
+          </div>
+          <div class="override-actions">
+            <button type="submit" class="pill-btn primary">Save override</button>
+            <span id="ov-msg" class="ov-msg"></span>
+          </div>
+        </form>
+      </div>
+
+      <div class="insp-section" id="insp-strings-wrap">
+        <div class="insp-section-header">
+          <span>Referenced Strings</span>
+        </div>
+        <div id="insp-strings" class="strings-list"></div>
+      </div>
+
+      <div class="insp-section">
+        <div class="insp-section-header">
+          <span>Disassembly (x86-64)</span>
+          <span id="insp-disasm-count" class="muted"></span>
+        </div>
+        <pre class="disasm-box" id="insp-disasm">Loading…</pre>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Reading the Map Modal -->
+  <div id="help-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Reading the r5apex.exe Decomp Map</h2>
+        <button id="help-close" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Every colored rectangle represents a single function inside <code>game/r5apex.exe</code>
+          (extracted from <code>.pdata</code> unwind tables with chained fragments merged, plus leaf
+          functions recovered from gaps). The area of each rectangle is proportional to the function's
+          size in bytes.
+        </p>
+        <ul>
+          <li><strong>Subsystems:</strong> Functions are grouped into 19 subsystems derived from link-order layout, RTTI vtables, and <code>skyhook-sdk</code> signatures. Click any subsystem header (<code>↗</code>) to zoom into it.</li>
+          <li><strong>Colors (Matched C++):</strong> Green = cleaned up &amp; byte-matched; Blue = byte-matched raw C++; Purple = library &amp; startup filler; Orange = Origin SDK / CRT / linker; Gray = not matched yet.</li>
+          <li><strong>Symbols map tab:</strong> Switch to <em>Symbols map</em> at top-left to highlight all 23,000+ pre-identified functions (PE exports, <code>skyhook-sdk</code> signatures, RTTI virtual methods, CRT initializers).</li>
+          <li><strong>Inspect &amp; Verify:</strong> Click any function tile to view live Capstone disassembly, copy its <code>// @decomp</code> directive, or save a rename/reclassification. Click <strong>Verify</strong> to run <code>tools/verify_match.py</code> and refresh the map.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

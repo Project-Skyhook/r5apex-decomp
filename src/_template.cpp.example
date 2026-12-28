@@ -1,0 +1,20 @@
+// Example template for a matching C++ decompilation unit.
+// Copy into src/<subsystem>/<unit_name>.cpp when you are ready to match functions.
+//
+// Run `python tools/verify_match.py` to compile all src/**/*.cpp units with MSVC x64,
+// diff every annotated function byte-for-byte against game/r5apex.exe, and update
+// the interactive treemap dashboard.
+
+#include "decomp_types.h"
+
+// Optional per-file compiler flag overrides:
+// @decomp-flags /O2
+
+// Annotate each function with its target VA in r5apex.exe, its COFF symbol name,
+// and status ("matched" for raw matching C++, "cleaned" for clean readable matching C++):
+//
+// // @decomp va=0x140xxxxxx symbol=ExampleFunc status=matched name=ExampleFunc subsys=engine_core
+// extern "C" DECOMP_NOINLINE u32 ExampleFunc(const u32* ptr)
+// {
+//     return *ptr;
+// }

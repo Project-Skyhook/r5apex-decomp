@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "description": "Subsystem classification rules for r5apex.exe (link-order ranges, RTTI class prefixes, skyhook-sdk directory mapping, and string hints).",
+  "subsystems": [
+    {
+      "id": "engine_core",
+      "name": "engine core",
+      "description": "Host loop, command system, launcher, ConVars, memory allocator, tier0/tier1 utilities",
+      "priority": "high",
+      "rva_ranges": [
+        ["0x1b8000", "0x2b8000"],
+        ["0x448000", "0x480000"]
+      ],
+      "sdk_dirs": ["engine", "tier0", "tier1", "tier2", "launcher", "core", "common", "vstdlib", "mathlib"]
+    },
+    {
+      "id": "network",
+      "name": "network",
+      "description": "NetChan, client/server state, snapshots, datablocks, bitbuf, signon & packet parsing",
+      "priority": "high",
+      "rva_ranges": [
+        ["0x2b8000", "0x360000"]
+      ],
+      "sdk_dirs": ["networksystem", "engine/client", "engine/server", "engine/shared", "netconsole"]
+    },
+    {
+      "id": "files_and_rpak",
+      "name": "files and rpak",
+      "description": "FileSystem, VPK archives, RTech PakFile streaming, asset loading, compression",
+      "priority": "high",
+      "rva_ranges": [
+        ["0x360000", "0x3c0000"]
+      ],
+      "sdk_dirs": ["filesystem", "rtech", "vpklib", "revpk"]
+    },
+    {
+      "id": "rendering",
+      "name": "rendering",
+      "description": "MaterialSystem, D3D11/DXGI shader API, render targets, studiorender, view render",
+      "priority": "high",
+      "rva_ranges": [
+        ["0x3c0000", "0x448000"]
+      ],
+      "sdk_dirs": ["materialsystem", "studiorender", "geforce", "radeon"]
+    },
+    {
+      "id": "vgui_and_input",
+      "name": "vgui and input",
+      "description": "VGUI panels, MatSurface, input system, localization, windowing",
+      "priority": "normal",
+      "rva_ranges": [
+        ["0x480000", "0x544000"]
+      ],
+      "sdk_dirs": ["vgui", "vguimatsurface", "inputsystem", "localize", "gameui", "windows"]
+    },
+    {
+      "id": "physics",
+      "name": "physics",
+      "description": "VPhysics, IVP solver, collision detection, qhull, ragdolls & constraints",
+      "priority": "normal",
+      "rva_ranges": [
+        ["0x544000", "0x5c0000"]
+      ],
+      "sdk_dirs": ["vphysics"]
+    },
+    {
+      "id": "client_entities",
+      "name": "client entities",
+      "description": "Client-side entity hierarchy, prediction, interpolation, viewmodels, client events",
+      "priority": "high",
+      "rva_ranges": [
+        ["0x5c0000", "0x7c0000"],
+        ["0x800000", "0x940000"]
+      ],
+      "sdk_dirs": ["game/client"]
+    },
+    {
+      "id": "animation",
+      "name": "animation",
+      "description": "Studio skeletal animation, IK solvers, bone setup, sequences, animation overlays",
+      "priority": "normal",
+      "rva_ranges": [
+        ["0x7c0000", "0x800000"]
+      ],
+      "sdk_dirs": []
+    },
+    {
+      "id": "hud_and_rui",
+      "name": "HUD and RUI",
+      "description": "Respawn UI (RUI) runtime, HUD elements, menus, rich text & layouts",
+      "priority": "normal",
+      "rva_ranges": [
+        ["0x940000", "0x9c0000"]
+      ],
+      "sdk_dirs": ["uisdk"]
+    },
+    {
+      "id": "weapons_and_combat",
+      "name": "weapons and combat",
+      "description": "CWeaponX, projectiles, missiles, ballistics, mods, melee, vortex & damage",
+      "priority": "high",
+      "rva_ranges": [
+        ["0x9c0000", "0xac0000"],
+        ["0xf80000", "0x1040000"]
+      ],
+      "sdk_dirs": ["game/shared"]
+    },
+    {
+      "id": "particles",
+      "name": "particles",
+      "description": "Particle system simulation, operators, renderers, client/server effects",
+      "priority": "normal",
+      "rva_ranges": [
+        ["0xac0000", "0xc00000"],
+        ["0xf40000", "0xf80000"]
+      ],
+      "sdk_dirs": ["particles"]
+    },
+    {
+      "id": "server_and_world",
+      "name": "server and world",
+      "description": "Server entities, game rules, player movement/freefall, scripting bindings, world state",
+      "priority": "high",
+      "rva_ranges": [
+        ["0xc00000", "0xe80000"]
+      ],
+      "sdk_dirs": ["game/server"]
+    },
+    {
+      "id": "ai_and_nav",
+      "name": "AI and navigation",
+      "description": "CAI_BaseActor, NPCs, Recast/Detour navmesh pathfinding & steering",
+      "priority": "normal",
+      "rva_ranges": [
+        ["0xe80000", "0xf40000"]
+      ],
+      "sdk_dirs": ["naveditor"]
+    },
+    {
+      "id": "audio_and_miles",
+      "name": "audio and Miles",
+      "description": "Miles Sound System integration, soundscapes, voice, scripted audio triggers",
+      "priority": "normal",
+      "rva_ranges": [
+        ["0x1040000", "0x1080000"]
+      ],
+      "sdk_dirs": ["codecs/miles", "codecs/bink"]
+    },
+    {
+      "id": "squirrel_vm",
+      "name": "Squirrel VM",
+      "description": "VScript Squirrel compiler, VM execution, bytecode, closures & native bindings",
+      "priority": "high",
+      "rva_ranges": [
+        ["0x1080000", "0x10c0000"]
+      ],
+      "sdk_dirs": ["vscript"]
+    },
+    {
+      "id": "origin_sdk",
+      "name": "Origin SDK",
+      "description": "EA Origin 10.6.2.7 LSX client SDK (third-party SDK, no game C++ to write)",
+      "priority": "low",
+      "default_status": "sdk",
+      "rva_ranges": [
+        ["0x10c0000", "0x1100000"]
+      ],
+      "sdk_dirs": ["origin"]
+    },
+    {
+      "id": "thirdparty_libs",
+      "name": "third-party libs",
+      "description": "Statically linked libraries: FreeType, libcurl, OpenSSL/crypto, Speex, zlib/lzham",
+      "priority": "low",
+      "default_status": "library",
+      "rva_ranges": [
+        ["0x1000", "0x40000"],
+        ["0x1100000", "0x117f000"],
+        ["0x11c0000", "0x1200000"]
+      ],
+      "sdk_dirs": ["thirdparty"]
+    },
+    {
+      "id": "crt_and_runtime",
+      "name": "CRT and runtime",
+      "description": "MSVC 14.13 CRT, libm math routines, RTTI/EH runtime, IAT thunks & security cookies",
+      "priority": "low",
+      "default_status": "sdk",
+      "rva_ranges": [
+        ["0x117f000", "0x11c0000"],
+        ["0x1200000", "0x1244000"]
+      ],
+      "sdk_dirs": []
+    },
+    {
+      "id": "startup_and_filler",
+      "name": "startup and filler",
+      "description": "CRT dynamic initializers (.CRT$XCU), atexit destructors, EH funclets & empty stubs",
+      "priority": "low",
+      "default_status": "library",
+      "rva_ranges": [
+        ["0x40000", "0x1b8000"],
+        ["0x1244000", "0x1295200"]
+      ],
+      "sdk_dirs": []
+    }
+  ]
+}

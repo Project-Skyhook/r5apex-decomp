@@ -1,0 +1,25 @@
+# Build outputs & compiled object files
+build/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Never commit game binaries or MSVC toolchains
+toolchain/
+*.exe
+*.dll
+*.rpak
+*.vpk
+
+# Python caches
+**/__pycache__/
+*.py[cod]
+.venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vs/
+*.user

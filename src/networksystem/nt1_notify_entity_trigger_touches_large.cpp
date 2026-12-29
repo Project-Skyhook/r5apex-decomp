@@ -72,6 +72,9 @@ struct TriggerQuery
     int count;
 };
 
+static_assert(offsetof(CollisionObjects, extent) == 0x60, "collision bounds layout");
+static_assert(offsetof(TriggerQuery, count) == 0x28, "trigger hit count layout");
+
 struct Allocator
 {
     struct Methods
@@ -142,9 +145,3 @@ extern "C" DECOMP_NOINLINE void NotifyEntityTriggerTouches_140316480(void*, shor
         g_Triggers_14B37DE78->methods->touch(g_Triggers_14B37DE78, query.hits[i], query.trigger);
     DestroyVectorOwner_140259FE0(reinterpret_cast<byte*>(&query));
 }
-
-
-
-
-
-

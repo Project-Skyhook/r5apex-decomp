@@ -63,13 +63,13 @@ extern "C" DECOMP_NOINLINE void RSON_TxtNextValue(const RsonValue* value)
         case 64: text = FormatTemporary_140437C30("%lli", value->signedInteger); break;
         case 256: text = FormatTemporary_140437C30("%lf", value->number); break;
         case 0x1001: text = FormatTemporary_140437C30("(null array)"); break;
-        case 0x1002: text = FormatTemporary_140437C30("(string array)"); break;
         case 0x1004: text = FormatTemporary_140437C30("(value array)"); break;
+        case 0x1002: text = FormatTemporary_140437C30("(string array)"); break;
         case 0x1008: text = FormatTemporary_140437C30("(object array)"); break;
         case 0x1010: text = FormatTemporary_140437C30("(bool array)"); break;
+        case 0x1080: text = FormatTemporary_140437C30("(u64 array)"); break;
         case 0x1020: text = FormatTemporary_140437C30("(int array)"); break;
         case 0x1040: text = FormatTemporary_140437C30("(i64 array)"); break;
-        case 0x1080: text = FormatTemporary_140437C30("(u64 array)"); break;
         case 0x1100: text = FormatTemporary_140437C30("(float array)"); break;
         default: text = FormatTemporary_140437C30("(!!!ERROR!!!)"); break;
         }
@@ -81,4 +81,3 @@ extern "C" DECOMP_NOINLINE void RSON_TxtNextValue(const RsonValue* value)
         }
     }
 }
-

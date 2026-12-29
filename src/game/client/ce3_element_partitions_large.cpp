@@ -47,4 +47,10 @@ auto g_KeepElementAPartition = &std::_Partition_by_median_guess_unchecked<Elemen
 
 // @decomp va=0x1406b86c0 symbol=??$_Partition_by_median_guess_unchecked@PEAUElementB@ClientElementPartitions@@ULessB@2@@std@@YA?AU?$pair@PEAUElementB@ClientElementPartitions@@PEAU12@@0@PEAUElementB@ClientElementPartitions@@0ULessB@3@@Z status=matched name=sub_1406b86c0 subsys=client_entities
 auto g_KeepElementBPartition = &std::_Partition_by_median_guess_unchecked<ElementB*, LessB>;
+
+// @decomp va=0x1406b3990 symbol=??$_Sort_unchecked@PEAUElementA@ClientElementPartitions@@ULessA@2@@std@@YAXPEAUElementA@ClientElementPartitions@@0_JULessA@2@@Z status=matched name=sub_1406b3990 subsys=client_entities
+auto g_KeepElementASort = &std::_Sort_unchecked<ElementA*, LessA>;
+
+// @decomp va=0x1406b3bf0 symbol=??$_Sort_unchecked@PEAUElementB@ClientElementPartitions@@ULessB@2@@std@@YAXPEAUElementB@ClientElementPartitions@@0_JULessB@2@@Z status=matched name=sub_1406b3bf0 subsys=client_entities
+auto g_KeepElementBSort = &std::_Sort_unchecked<ElementB*, LessB>;
 }

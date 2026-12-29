@@ -25,7 +25,7 @@ struct EngineClient
 };
 
 extern "C" void GetViewPosition_1405D6590(Vector3*, Vector3*);
-extern "C" int FormatCommand_14047CBE0(char*, int, const char*, ...);
+extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 extern "C" EngineClient* g_Engine_14D415040;
 }
 
@@ -38,7 +38,7 @@ extern "C" DECOMP_NOINLINE void BindCurrentView_1405D6700(const CommandArgs* arg
     if (args->count > 1)
         key = args->key;
     char command[256];
-    FormatCommand_14047CBE0(command, sizeof(command), "bind %s \"setpos %f %f %f;setang %f %f %f\"\n",
+    Format_14047CBE0(command, sizeof(command), "bind %s \"setpos %f %f %f;setang %f %f %f\"\n",
         key, position.x, position.y, position.z, angles.x, angles.y, angles.z);
     g_Engine_14D415040->methods->Execute(g_Engine_14D415040, command);
 }

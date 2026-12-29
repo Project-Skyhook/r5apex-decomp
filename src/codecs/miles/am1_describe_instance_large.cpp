@@ -22,7 +22,7 @@ struct Instance
     Value values[1];
 };
 
-extern "C" ptrdiff_t Format_14047CBE0(char*, ptrdiff_t, const char*, ...);
+extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 extern "C" int DescribeValue_140B2BEE0(SharedState*, Value*, char*, int, int, int);
 }
 

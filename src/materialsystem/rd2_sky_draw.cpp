@@ -22,7 +22,7 @@ struct HandleNode
     byte padding2[15];
 };
 
-struct SkyShaderRecord
+struct ShaderRecord
 {
     u16 handle;
     u16 variants[23];
@@ -44,7 +44,7 @@ struct Context
 };
 
 extern "C" s16 g_ActiveShaderRecord_163FE9008;
-extern "C" SkyShaderRecord g_SkyShaderRecords_163F18FCE[];
+extern "C" ShaderRecord g_ShaderRecords_163F18FCE[];
 extern "C" HandleNode** g_ShaderPages_163F15228;
 extern "C" u64 g_ShaderPageMeta_163F15234;
 extern "C" void* g_CurrentVsShader_163F151D8;
@@ -52,14 +52,14 @@ extern "C" void* g_CurrentPsShader_163F151D0;
 extern "C" u8 g_ShaderVariant_14171A08A;
 extern "C" u64 g_ShaderVariantMask_14171AE78;
 extern "C" Context* g_Context_14D3F7F10;
-extern "C" bool Shader_SelectPS_1404189A0(int, int, int);
+extern "C" bool Shader_SelectPS_1404189A0(int, int, u8*);
 extern "C" void Shader_BindTextures_1404132D0(const u16*, size_t);
 }
 
 // @decomp va=0x140423de0 symbol=DrawSkyShader_140423DE0 status=matched name=Sky::CShader::vfunc_4 subsys=rendering
 extern "C" DECOMP_NOINLINE u32 DrawSkyShader_140423DE0(void*, void*, void*, DrawState* state)
 {
-    const u16 handle = g_SkyShaderRecords_163F18FCE[g_ActiveShaderRecord_163FE9008].handle;
+    const u16 handle = g_ShaderRecords_163F18FCE[g_ActiveShaderRecord_163FE9008].handle;
     u8 variant = 0xff;
     void* shader;
     if (handle == 0xffff)
@@ -90,7 +90,7 @@ extern "C" DECOMP_NOINLINE u32 DrawSkyShader_140423DE0(void*, void*, void*, Draw
         g_ShaderVariant_14171A08A = variant;
         g_ShaderVariantMask_14171AE78 = ~0ull;
     }
-    if (Shader_SelectPS_1404189A0(0, 0, 0))
+    if (Shader_SelectPS_1404189A0(0, 0, nullptr))
         g_Context_14D3F7F10->methods->SetPsShader(g_Context_14D3F7F10, g_CurrentPsShader_163F151D0, nullptr, 0);
     Shader_BindTextures_1404132D0(&state->textureHandle, 1);
     g_Context_14D3F7F10->methods->SetVsConstants(g_Context_14D3F7F10, 0, 1, &state->constantBuffer);

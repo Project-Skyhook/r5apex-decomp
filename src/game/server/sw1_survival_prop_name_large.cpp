@@ -35,7 +35,7 @@ struct WeaponNames
     }* methods;
 };
 
-extern "C" void Initialize_140C11040();
+extern "C" void Initialize_140C11040(u8*);
 extern "C" const u16* WeaponInfo_140C72F60(const char*);
 extern "C" WeaponNames* g_Names_14D4EC3A0;
 extern "C" bool g_Precaching_14D4E6F1B;
@@ -52,7 +52,7 @@ extern "C" DECOMP_NOINLINE void SetSurvivalPropName_140C0FC70(u8* prop, const ch
         return;
     }
 
-    Initialize_140C11040();
+    Initialize_140C11040(prop);
     int index = g_Names_14D4EC3A0->methods->Find(g_Names_14D4EC3A0, name);
     if (index == 0xffff)
     {

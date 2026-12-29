@@ -1,0 +1,45 @@
+#include "tier0/platform.h"
+#include <intrin.h>
+
+namespace
+{
+struct Input
+{
+    struct Methods
+    {
+        void* reserved[2];
+        void (*SetMouseCapture)(Input*, void*);
+    }* methods;
+};
+
+struct RichText
+{
+    struct Methods
+    {
+        void* reserved[287];
+        bool (*GetSelection)(RichText*, int*, int*);
+    }* methods;
+    byte panel[0x2f8];
+    bool dragging;
+    int selectionAnchor;
+};
+
+}
+
+extern "C" Input* g_Input_14D40B3A8;
+
+// @decomp va=0x1404ddd50 symbol=EndRichSelectionDrag_1404DDD50 status=matched name=vgui::RichTextCommon::vfunc_112 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void EndRichSelectionDrag_1404DDD50(RichText* text)
+{
+    text->dragging = false;
+    g_Input_14D40B3A8->methods->SetMouseCapture(g_Input_14D40B3A8, nullptr);
+    alignas(16) int start;
+    alignas(16) int end;
+    if (text->methods->GetSelection(text, &start, &end))
+    {
+        const int last = end;
+        _ReadBarrier();
+        if (last == start)
+            text->selectionAnchor = -1;
+    }
+}

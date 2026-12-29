@@ -42,12 +42,20 @@ struct PanelSurface
         void* reserved[11];
         void (*SetSize)(PanelSurface*, void*, int, int);
         void (*GetSize)(PanelSurface*, void*, int*, int*);
-        void* pad[2];
-        int (*Scale)(PanelSurface*, int, int);
+    }* methods;
+};
+
+struct SchemeManager
+{
+    struct Methods
+    {
+        void* reserved[15];
+        int (*Scale)(SchemeManager*, int, int);
     }* methods;
 };
 
 extern "C" PanelSurface* g_PanelSurface_14D40B358;
+extern "C" SchemeManager* g_SchemeManager_14D40B3A8;
 extern "C" void Panel_ApplySchemeSettings_1404C98C0(ScrollBar*, Scheme*);
 extern "C" int ParseInt_1411ADD80(const char*);
 extern "C" int W13P_Panel_GetTall(ScrollBar*);
@@ -64,9 +72,9 @@ extern "C" DECOMP_NOINLINE void RuiScrollBar_ApplySchemeSettings(ScrollBar* bar,
     int thickness = ParseInt_1411ADD80(text);
     if (bar->methods->IsProportional(bar))
     {
-        PanelSurface* surface = g_PanelSurface_14D40B358;
-        auto* methods = surface->methods;
-        thickness = methods->Scale(surface, bar->methods->GetScheme(bar), thickness);
+        SchemeManager* manager = g_SchemeManager_14D40B3A8;
+        auto* methods = manager->methods;
+        thickness = methods->Scale(manager, bar->methods->GetScheme(bar), thickness);
     }
 
     if (bar->control == nullptr || !bar->control->methods->IsVertical(bar->control))

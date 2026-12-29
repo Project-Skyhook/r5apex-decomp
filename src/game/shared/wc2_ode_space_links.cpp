@@ -6,7 +6,9 @@ struct GeometrySpace;
 
 struct GeometryLink
 {
-    u8 prefix[0x20];
+    u8 prefix[0x14];
+    s32 sweepIndex;
+    u8 pad_18[8];
     GeometryLink* next;
     GeometryLink** previousLink;
     GeometrySpace* space;
@@ -25,8 +27,7 @@ struct GeometrySpace
 
 extern "C" void InvalidateGeometrySpace_140A816D0(GeometrySpace* space);
 
-// @decomp va=0x140a81a50 symbol=RemoveGeometry_140A81A50 status=matched name=dxSpace_Client::remove subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void RemoveGeometry_140A81A50(GeometrySpace* space, GeometryLink* geom)
+static FORCEINLINE void UnlinkGeometry(GeometrySpace* space, GeometryLink* geom)
 {
     if (geom->next)
         geom->next->previousLink = geom->previousLink;
@@ -37,6 +38,12 @@ extern "C" DECOMP_NOINLINE void RemoveGeometry_140A81A50(GeometrySpace* space, G
     geom->previousLink = nullptr;
     geom->space = nullptr;
     space->cachedGeometry = nullptr;
+}
+
+// @decomp va=0x140a81a50 symbol=RemoveGeometry_140A81A50 status=matched name=dxSpace_Client::remove subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void RemoveGeometry_140A81A50(GeometrySpace* space, GeometryLink* geom)
+{
+    UnlinkGeometry(space, geom);
     InvalidateGeometrySpace_140A816D0(space);
 }
 
@@ -62,4 +69,17 @@ extern "C" DECOMP_NOINLINE GeometryLink* FindGeometry_140A819A0(GeometrySpace* s
     space->cachedIndex = index;
     space->cachedGeometry = geometry;
     return geometry;
+}
+
+
+extern "C" void SweepSpace_RemoveIdx_aa3070_P6(u8* space, s32* index);
+
+// @decomp va=0x140aa4400 symbol=RemoveSweepGeometry_140AA4400 status=matched name=dxSweepSpace_Client::remove subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void RemoveSweepGeometry_140AA4400(GeometrySpace* space, GeometryLink* geom)
+{
+    if (geom->sweepIndex != -1)
+        SweepSpace_RemoveIdx_aa3070_P6(reinterpret_cast<u8*>(space), &geom->sweepIndex);
+
+    UnlinkGeometry(space, geom);
+    InvalidateGeometrySpace_140A816D0(space);
 }

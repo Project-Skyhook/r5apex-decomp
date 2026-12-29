@@ -50,7 +50,7 @@ struct SQVM
 };
 
 extern "C" SQString* SQString_Create_140B34C60(void* pStringTable, const char* pszStr, s32 nLen);
-extern "C" void SQ_NewSlot_141064250(SQVM* v, s32 idx);
+extern "C" int SQ_NewSlot_141064250(SQVM* v, s32 idx);
 
 FORCEINLINE void AssignObj(SQObject& dst, const SQObject& src)
 {

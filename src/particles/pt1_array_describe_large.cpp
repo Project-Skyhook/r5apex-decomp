@@ -11,7 +11,7 @@ struct SQArray
     Value* values;
     u32 count;
 };
-extern "C" ptrdiff_t Format_14047CBE0(char*, ptrdiff_t, const char*, ...);
+extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 extern "C" int DescribeValue_140B2BEE0(SharedState*, const Value*, char*, int, int, int);
 }
 
@@ -21,7 +21,7 @@ extern "C" DECOMP_NOINLINE int SQArray_Describe_140B1D550(SQArray* array, char* 
 {
     char* start = output;
     char* end = output + size;
-    output += Format_14047CBE0(output, end - output, "[");
+    output += Format_14047CBE0(output, static_cast<size_t>(size), "[");
     const int nextDepth = depth + 1;
     if (nextDepth >= maxDepth && array->count)
         output += Format_14047CBE0(output, end - output, " ... /*%i*/]", array->count);

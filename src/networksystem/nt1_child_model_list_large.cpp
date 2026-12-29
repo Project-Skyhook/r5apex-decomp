@@ -3,7 +3,7 @@
 
 namespace
 {
-struct Model;
+struct Model { byte reserved[0x14c]; int entryOffset; };
 struct ChildModel
 {
     u16 handle;
@@ -16,6 +16,8 @@ struct Group
     const ChildModel* children;
     byte pad[0x10];
     int count;
+    byte entryPadding[0x44];
+    struct Entry { int child; int index; }* entries;
 };
 
 struct ChildCache
@@ -96,3 +98,17 @@ extern "C" DECOMP_NOINLINE Model* GetChildModel_14033DAC0(ModelList* list, int i
 }
 
 
+
+// @decomp va=0x14033e180 symbol=GetModelGroupEntry_14033E180 status=matched name=sub_14033e180 subsys=network
+extern "C" DECOMP_NOINLINE byte* GetModelGroupEntry_14033E180(ModelList* list, int index)
+{
+    if (!list->group)
+    {
+        auto* model = list->fallback;
+        return reinterpret_cast<byte*>(model) + model->entryOffset + static_cast<ptrdiff_t>(index) * 16;
+    }
+    auto* model = GetChildModel_14033DAC0(list, list->group->entries[index].child);
+    const int entryOffset = model->entryOffset;
+    const int entryIndex = list->group->entries[index].index;
+    return reinterpret_cast<byte*>(model) + static_cast<ptrdiff_t>(entryIndex) * 16 + entryOffset;
+}

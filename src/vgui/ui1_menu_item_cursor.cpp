@@ -53,6 +53,19 @@ struct KeyValues
     }
 };
 
+struct ToggleButton
+{
+    struct Methods
+    {
+        void* slots0[56];
+        void (*PostAction)(ToggleButton*, KeyValues*);
+        void* slots1[230];
+        bool (*IsSelected)(ToggleButton*);
+    }* methods;
+    byte reserved[0x4a0];
+    bool originalValue;
+};
+
 struct ListPanel
 {
     struct Methods
@@ -163,4 +176,12 @@ extern "C" DECOMP_NOINLINE void Frame_DispatchHotkey_1404A7CF0(Frame* frame, u16
         auto message = new KeyValues("Hotkey");
         frame->methods->PostMessage(frame, target, message, 0.0f);
     }
+}
+
+
+// @decomp va=0x14049e100 symbol=CvarToggleCheckButton_NotifyModified_14049E100 status=matched name=CvarToggleCheckButton::vfunc_326 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void CvarToggleCheckButton_NotifyModified_14049E100(ToggleButton* button)
+{
+    if (button->methods->IsSelected(button) != button->originalValue)
+        button->methods->PostAction(button, new KeyValues("ControlModified"));
 }

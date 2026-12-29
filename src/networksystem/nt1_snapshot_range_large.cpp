@@ -73,3 +73,22 @@ extern "C" DECOMP_NOINLINE void UpdateSnapshotRange_1402D7F90(int start)
         }
     }
 }
+
+// @decomp va=0x1402d7ed0 symbol=UpdateSnapshotEntity_1402D7ED0 status=matched name=sub_1402d7ed0 subsys=network
+extern "C" DECOMP_NOINLINE void UpdateSnapshotEntity_1402D7ED0(void* snapshot, int index, int tick)
+{
+    auto* list = g_Entities_14B37BCA8;
+    auto* entity = list->methods->GetEntity(list, index);
+    if (!entity)
+        return;
+
+    const int id = entity->methods->GetClass(entity)->id;
+    const int serial = entity->methods->GetHandle(entity)->serial;
+    if (UpdateSnapshot_1402BCE20(snapshot, index, id, serial, !g_Seen_1670AA780[index]))
+    {
+        g_Seen_1670AA780[index] = true;
+        if (!g_State_14B393750[index])
+            g_State_14B393750[index] = 2;
+        g_LastTick_14B3B3760[index] = tick;
+    }
+}

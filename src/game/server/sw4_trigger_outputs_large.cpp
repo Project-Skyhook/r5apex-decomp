@@ -36,28 +36,29 @@ struct TriggerSignals::Entity
 {
     char pad[0xb90];
     bool disabled;
-    char reserved[0x2f];
+    char reserved[7];
     Output startTouch;
     Output startTouchAll;
     Output endTouch;
+    Output endTouchAll;
     Output touching;
     Output notTouching;
     char data[0x18];
     int touchCount;
 };
 
-// @decomp va=0x140e27550 symbol=FireStartTouch_140E27550 status=matched name=shared_vfunc_e27550 subsys=server_and_world
-extern "C" DECOMP_NOINLINE void FireStartTouch_140E27550(Entity* self, Entity* other)
+// @decomp va=0x140e27550 symbol=FireStartTouchAll_140E27550 status=matched name=shared_vfunc_e27550 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void FireStartTouchAll_140E27550(Entity* self, Entity* other)
 {
     Variant value;
-    Fire_140D0D140(&self->startTouch, value, other, self, 0.0f);
+    Fire_140D0D140(&self->startTouchAll, value, other, self, 0.0f);
 }
 
-// @decomp va=0x140e275b0 symbol=FireEndTouch_140E275B0 status=matched name=shared_vfunc_e275b0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE void FireEndTouch_140E275B0(Entity* self, Entity* other)
+// @decomp va=0x140e275b0 symbol=FireEndTouchAll_140E275B0 status=matched name=shared_vfunc_e275b0 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void FireEndTouchAll_140E275B0(Entity* self, Entity* other)
 {
     Variant value;
-    Fire_140D0D140(&self->endTouch, value, other, self, 0.0f);
+    Fire_140D0D140(&self->endTouchAll, value, other, self, 0.0f);
 }
 
 // @decomp va=0x140e29860 symbol=FireTriggerOutput_140E29860 status=matched name=shared_vfunc_e29860 subsys=server_and_world

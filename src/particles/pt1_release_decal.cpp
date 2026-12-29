@@ -23,11 +23,25 @@ struct RenderDecal
     byte cachedGeometry[0x88];
     DecalMaterialRef materials[4];
     DecalMaterialRef fallbackMaterials[4];
+    int materialCount;
 };
 
 extern "C" const void* g_MaterialSystem_14D40B378;
 extern "C" const byte RenderBaseMethods_1414BE6F0;
 extern "C" void PurgeDecalGeometry_140AFCC90(void* geometry);
+
+extern "C" void LoadDecalMaterials_140AFA990(RenderDecal*);
+
+FORCEINLINE void ReleaseMaterial(DecalMaterialRef& item)
+{
+    DecalMaterial* material = item.material;
+    if (material && g_MaterialSystem_14D40B378)
+    {
+        if (!item.borrowed)
+            material->methods->Release(material);
+        item.material = nullptr;
+    }
+}
 
 FORCEINLINE void ReleaseMaterials(DecalMaterialRef (&items)[4])
 {
@@ -35,14 +49,9 @@ FORCEINLINE void ReleaseMaterials(DecalMaterialRef (&items)[4])
     size_t remaining = 4;
     do
     {
-        DecalMaterial* material = (--end)->material;
+        --end;
         --remaining;
-        if (material && g_MaterialSystem_14D40B378)
-        {
-            if (!end->borrowed)
-                material->methods->Release(material);
-            end->material = nullptr;
-        }
+        ReleaseMaterial(*end);
     } while (remaining);
 }
 }
@@ -55,4 +64,16 @@ extern "C" DECOMP_NOINLINE void Destroy_140AFCB40(void* object)
     ReleaseMaterials(op->materials);
     PurgeDecalGeometry_140AFCC90(op->cachedGeometry);
     op->methods = &RenderBaseMethods_1414BE6F0;
+}
+
+
+// @decomp va=0x140afac40 symbol=ReloadDecalMaterials_140AFAC40 status=matched name=C_OP_RenderDecal::vfunc_45 subsys=particles
+extern "C" DECOMP_NOINLINE void ReloadDecalMaterials_140AFAC40(RenderDecal* op)
+{
+    for (int i = 0; i != op->materialCount; ++i)
+    {
+        ReleaseMaterial(op->materials[i]);
+        ReleaseMaterial(op->fallbackMaterials[i]);
+    }
+    LoadDecalMaterials_140AFA990(op);
 }

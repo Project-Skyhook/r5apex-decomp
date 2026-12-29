@@ -52,7 +52,7 @@ extern "C" DECOMP_NOINLINE bool PrecacheWeapon_1405C37E0(const char* name)
     Weapon* weapon = entity->methods->GetWeapon(entity);
     weapon->nameIndex = g_Names_14D415010->methods->Find(g_Names_14D415010, name);
     if (weapon->nameIndex == 0xffff)
-        Warning_1408DDB70("Client script tried to precache weapon %s, which was not precached on the server", name);
+        Warning_1408DDB70("Client script tried to precache weapon %s, which was not precached on the server. Make sure it is precached (PrecacheWeapon()) on the server.", name);
     entity->methods->Precache(entity);
     Remove_1406207F0(entity);
     return true;

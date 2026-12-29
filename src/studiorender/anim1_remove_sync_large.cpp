@@ -34,7 +34,7 @@ struct List
     long removed;
     Entity* entries[1];
 };
-extern "C" List g_List_167F60940;
+extern "C" byte g_EntityUpdateLists_167F60940[];
 extern "C" void Free_14117FCF0(void*, size_t);
 }
 
@@ -46,8 +46,9 @@ extern "C" DECOMP_NOINLINE void RemovePropAnimSync_1407CE100(Entity* self, int i
     self->sync[self->syncCount] = nullptr;
     if (self->syncCount <= 0 && self->eventCount <= 0 && self->index != 0xffff)
     {
-        g_List_167F60940.entries[self->index] = nullptr;
-        _InterlockedIncrement(&g_List_167F60940.removed);
+        auto& lists = *reinterpret_cast<List*>(g_EntityUpdateLists_167F60940);
+        lists.entries[self->index] = nullptr;
+        _InterlockedIncrement(&lists.removed);
         self->index = 0xffff;
     }
 }

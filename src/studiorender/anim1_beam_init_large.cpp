@@ -28,7 +28,7 @@ struct BeamList
     long count;
     Beam* beams[1];
 };
-extern "C" BeamList g_Beams_167F60940;
+extern "C" byte g_EntityUpdateLists_167F60940[];
 extern "C" void InitBase_1406161B0(Beam*);
 extern "C" byte vtable_141445290[], vtable_14144A8C0[], vtable_14144C8B8[], vtable_14144A550[], vtable_14144A588[];
 }
@@ -49,8 +49,9 @@ extern "C" DECOMP_NOINLINE Beam* InitBeam_1407EB130(Beam* self)
     self->flags = 0;
     if (self->index == 0xffff)
     {
-        int index = _InterlockedExchangeAdd(&g_Beams_167F60940.count, 1);
-        g_Beams_167F60940.beams[_mm_cvtsi128_si32(_mm_cvtsi32_si128(index))] = self;
+        auto& lists = *reinterpret_cast<BeamList*>(g_EntityUpdateLists_167F60940);
+        int index = _InterlockedExchangeAdd(&lists.count, 1);
+        lists.beams[_mm_cvtsi128_si32(_mm_cvtsi32_si128(index))] = self;
         self->index = u16(index);
     }
     return self;

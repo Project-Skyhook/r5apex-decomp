@@ -1,0 +1,40 @@
+#include "tier0/platform.h"
+
+namespace
+{
+using Handle = void*;
+struct TriggerQuery
+{
+    byte reserved[0x1c70];
+    byte bounds[0x1a50];
+    Handle trigger;
+    byte pad[12];
+    unsigned count;
+    Handle hits[5000];
+};
+
+struct TriggerSystem
+{
+    struct Methods
+    {
+        void* reserved[81];
+        void (*touch)(TriggerSystem*, Handle, Handle);
+    }* methods;
+};
+
+extern "C" TriggerSystem* g_Triggers_14B37C3C0;
+extern "C" byte g_Partition_14C01BAA0[];
+extern "C" void InitQuery_140259670(TriggerQuery*, Handle);
+extern "C" void Enumerate_1402F1900(void*, unsigned short, void*, int, TriggerQuery*);
+}
+
+// @decomp va=0x14025a6b0 symbol=NotifyClientTriggerMove_14025A6B0 status=matched name=sub_14025a6b0 subsys=engine_core
+extern "C" DECOMP_NOINLINE void NotifyClientTriggerMove_14025A6B0(Handle trigger, void* bounds)
+{
+    TriggerQuery query;
+    InitQuery_140259670(&query, trigger);
+    bounds = query.bounds;
+    Enumerate_1402F1900(g_Partition_14C01BAA0, 2, &bounds, 1, &query);
+    for (unsigned i = 0; i < query.count; ++i)
+        g_Triggers_14B37C3C0->methods->touch(g_Triggers_14B37C3C0, query.hits[i], query.trigger);
+}

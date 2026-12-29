@@ -1,0 +1,241 @@
+// @decomp-flags /fp:precise
+// @decomp-remove-flags /fp:fast
+#include "tier0/platform.h"
+#include <string.h>
+
+namespace W13Exact
+{
+
+struct GlobalVars
+{
+    u8  pad00[0x10];
+    s32 m_nTick;             // +0x10
+};
+
+struct ClassFlagTable
+{
+    u8  pad00[0x40];
+    u32 m_flags[1024];       // +0x40
+};
+
+struct RenderFlagsEnt
+{
+    void* m_pVtbl;           // +0x00
+    u8    pad08[0x3E4];
+    u32   m_fEffects;        // +0x3EC
+    u8    pad3F0[0xE8];
+    s32   m_nClassIdx;       // +0x4D8
+    u8    pad4DC[0x2D0];
+    s32   m_nTick;           // +0x7AC
+};
+
+struct BodyModelEntry
+{
+    u8  pad00[0x40];
+    s32 m_nNameOff;          // +0x40
+    u8  pad44[0x44];
+};
+static_assert(sizeof(BodyModelEntry) == 0x88, "BodyModelEntry");
+
+struct BodyGroupInfo
+{
+    s32 m_nNameOff;          // +0x00
+    s32 m_nNumModels;        // +0x04
+    s32 m_nBase;             // +0x08
+    s32 m_nModelIdxOff;      // +0x0C
+};
+
+struct StudioHdrBG
+{
+    u8  pad00[0xEC];
+    s32 m_nNumBodyParts;     // +0xEC
+    s32 m_nBodyPartIndex;    // +0xF0
+};
+
+struct ModelWrapBG
+{
+    u8           pad00[0x08];
+    StudioHdrBG* m_pStudio;  // +0x08
+};
+
+struct BodyGroupEnt
+{
+    u8           pad000[0x10];
+    u8           m_iface10[0xE40];
+    s32          m_nBody;    // +0xE50
+    u8           padE54[0x28C];
+    ModelWrapBG* m_pWrap;    // +0x10E0
+};
+
+struct BitMaskEntity
+{
+    u8  pad000[0x2EC];
+    s32 m_nTick;             // +0x2EC
+    u8  pad2F0[0x24];
+    u32 m_nMask;             // +0x314
+};
+
+struct CastEntity
+{
+    u8    pad000[0xAA0];
+    void* m_pAA0;            // +0xAA0
+};
+
+struct SlotEntry101
+{
+    u8   m_bUsed;            // +0x00
+    char m_szA[0x80];        // +0x01
+    char m_szB[0x80];        // +0x81
+};
+static_assert(sizeof(SlotEntry101) == 0x101, "SlotEntry101");
+
+extern "C"
+{
+    extern GlobalVars* g_pGlobals_14171F448;
+    extern ClassFlagTable* g_pClassFlags_141720698;
+    extern void Warning_1408DDB70(const char* fmt, ...);
+    extern void ClearSlotA_1407C0BE0(void* self, s32 i);
+    extern void ClearSlotB_1407C1360(void* self, s32 i);
+    extern void InitModel_1407CA870(void* self);
+    extern const char g_szEmpty_141324120[];
+
+    extern void* g_RttiSrc_142888A58;
+    extern void* g_RttiDst_142888D08;
+    extern void* g_szDefault_141324120;
+    extern void* DynamicCast_14119FA5C(void* p, s32 vfdelta, void* srcType, void* dstType, s32 isRef);
+
+    extern SlotEntry101 g_SlotTable_16859B610[];
+    extern void* g_pFS_14D413E20;
+    extern void* g_pPrecache_14D414768;
+    extern void SafeStrncpy_1401F9C10(char* dst, const char* src, s64 size);
+
+    extern s32 Strcmp_1411C3A50(const char* a, const char* b);
+    extern char g_KeyValBuf_16A2D5050[0x100];
+    extern const char* GetEntClassname_1407DC230(void* self);
+}
+
+} // namespace W13Exact
+
+// @decomp va=0x1407fa250 symbol=W13_GetCastName status=matched name=sub_1407fa250 subsys=animation
+extern "C" void* W13_GetCastName(void* pObj)
+{
+    using namespace W13Exact;
+    CastEntity* ent = static_cast<CastEntity*>(
+        DynamicCast_14119FA5C(pObj, 0, &g_RttiSrc_142888A58, &g_RttiDst_142888D08, 0));
+    if (!ent)
+    {
+        Warning_1408DDB70("Invalid entity cast");
+        return &g_szDefault_141324120;
+    }
+    if (ent->m_pAA0)
+        return ent->m_pAA0;
+    return &g_szDefault_141324120;
+}
+
+// @decomp va=0x1407d5720 symbol=W13_ClearMaskBit status=matched name=sub_1407d5720 subsys=animation
+extern "C" void W13_ClearMaskBit(W13Exact::BitMaskEntity* self, s32 bit)
+{
+    using namespace W13Exact;
+    if (static_cast<u32>(bit) <= 0x80u)
+    {
+        self->m_nMask &= ~(1 << bit);
+        self->m_nTick = g_pGlobals_14171F448->m_nTick;
+        return;
+    }
+    Warning_1408DDB70("Bit out of range", 0x80);
+}
+
+// @decomp va=0x1407d56e0 symbol=W13_SetMaskBit status=matched name=sub_1407d56e0 subsys=animation
+extern "C" void W13_SetMaskBit(W13Exact::BitMaskEntity* self, s32 bit)
+{
+    using namespace W13Exact;
+    if (static_cast<u32>(bit) <= 0x80u)
+    {
+        self->m_nMask |= (1 << bit);
+        self->m_nTick = g_pGlobals_14171F448->m_nTick;
+        return;
+    }
+    Warning_1408DDB70("Bit out of range", 0x80);
+}
+
+// @decomp va=0x1407caa50 symbol=W13_GetBodyGroupCount status=matched name=sub_1407caa50 subsys=animation
+extern "C" s32 W13_GetBodyGroupCount(W13Exact::BodyGroupEnt* self, s32 group)
+{
+    using namespace W13Exact;
+    if (!self->m_pWrap)
+    {
+        using GetMdlFn = void* (*)(void*);
+        void* pIface = &self->m_iface10;
+        if ((*reinterpret_cast<GetMdlFn**>(pIface))[0x58 / 8](pIface))
+            InitModel_1407CA870(self);
+    }
+    ModelWrapBG* wrap = self->m_pWrap;
+    if (group >= 0 && group < wrap->m_pStudio->m_nNumBodyParts)
+    {
+        BodyGroupInfo* part = reinterpret_cast<BodyGroupInfo*>(
+            reinterpret_cast<u8*>(wrap->m_pStudio) + wrap->m_pStudio->m_nBodyPartIndex) + group;
+        return part->m_nNumModels;
+    }
+    Warning_1408DDB70("Body group index must be in [0, %i)", wrap->m_pStudio->m_nNumBodyParts);
+    return -1;
+}
+
+// @decomp va=0x1407ecb90 symbol=W13_RegisterSlotEntry status=matched name=sub_1407ecb90 subsys=animation
+extern "C" void W13_RegisterSlotEntry(s32 idx, const char* szA, const char* szB)
+{
+    using namespace W13Exact;
+    if (static_cast<u32>(idx) <= 0x1Fu)
+    {
+        SlotEntry101* entry = &g_SlotTable_16859B610[idx];
+        if (entry->m_bUsed)
+        {
+            Warning_1408DDB70("Slot already in use", idx);
+            return;
+        }
+        if (szA[0])
+        {
+            using CheckFn = s32 (*)(void*, const char*);
+            if (!(*reinterpret_cast<CheckFn**>(g_pFS_14D413E20))[0x10 / 8](g_pFS_14D413E20, szA))
+            {
+                Warning_1408DDB70("Missing file", szA);
+                return;
+            }
+            SafeStrncpy_1401F9C10(entry->m_szA, szA, 0x80);
+        }
+        if (szB[0])
+        {
+            using LoadFn = void (*)(void*, s32, const char*, s32, void*);
+            (*reinterpret_cast<LoadFn**>(g_pPrecache_14D414768))[0x40 / 8](g_pPrecache_14D414768, 0, szB, -1, nullptr);
+            SafeStrncpy_1401F9C10(entry->m_szB, szB, 0x80);
+        }
+        entry->m_bUsed = 1;
+        return;
+    }
+    Warning_1408DDB70("Invalid slot index");
+}
+
+// @decomp va=0x1407d6410 symbol=W13_GetEntKeyValueString status=matched name=sub_1407d6410 subsys=animation
+extern "C" const char* W13_GetEntKeyValueString(void* self, const char* key)
+{
+    using namespace W13Exact;
+    if (strcmp(key, "model") == 0)
+    {
+        Warning_1408DDB70("Cannot read model");
+        return g_szEmpty_141324120;
+    }
+    if (strcmp(key, "texture") == 0)
+    {
+        Warning_1408DDB70("Cannot read texture");
+        return g_szEmpty_141324120;
+    }
+    if (Strcmp_1411C3A50(key, "effect_name") == 0)
+    {
+        Warning_1408DDB70("Cannot read effect_name");
+        return g_szEmpty_141324120;
+    }
+    using GetKVFn = bool (*)(void*, const char*, char*, s32);
+    if ((*reinterpret_cast<GetKVFn**>(self))[0xF0 / 8](self, key, g_KeyValBuf_16A2D5050, 0x100))
+        return g_KeyValBuf_16A2D5050;
+    Warning_1408DDB70("Missing key", GetEntClassname_1407DC230(self), key);
+    return g_szEmpty_141324120;
+}

@@ -151,25 +151,57 @@ def parse_directives(cpp_path: Path) -> tuple[list[str], list[str], bool, list[d
 
 
 def _make_stub_coff(syms: list[str], out_path: Path) -> None:
-    """Write a minimal native AMD64 COFF .obj defining external stub symbols for LTCG linking."""
-    sec_data = b"\xC3" * (16 * max(1, len(syms)))
+    """Write a minimal native AMD64 COFF .obj with .text (code) and .data (data) stubs for LTCG."""
+    code_syms: list[str] = []
+    data_syms: list[str] = []
+    for s in syms:
+        if s in ("_fltused", "_tls_index") or s.startswith("g_") or "@@3" in s:
+            data_syms.append(s)
+        else:
+            code_syms.append(s)
+
+    text_data = b"\xC3" * (16 * max(1, len(code_syms)))
+    data_bytes = b"\x00" * (16 * max(1, len(data_syms)))
     strtab = bytearray(4)
     sym_recs = bytearray()
-    for idx, s in enumerate(syms):
-        sb = s.encode("latin1")
+
+    def _add_sym(name: str, val: int, sec_num: int) -> None:
+        sb = name.encode("latin1")
         if len(sb) <= 8:
             name_field = sb.ljust(8, b"\x00")
         else:
             off = len(strtab)
             strtab.extend(sb + b"\x00")
             name_field = struct.pack("<II", 0, off)
-        sym_recs.extend(name_field + struct.pack("<IhHBB", idx * 16, 1, 0, 2, 0))
+        sym_recs.extend(name_field + struct.pack("<IhHBB", val, sec_num, 0, 2, 0))
+
+    for idx, s in enumerate(code_syms):
+        _add_sym(s, idx * 16, 1)
+    for idx, s in enumerate(data_syms):
+        _add_sym(s, idx * 16, 2)
+
     struct.pack_into("<I", strtab, 0, len(strtab))
-    raw_ptr = 20 + 40
-    sym_ptr = raw_ptr + len(sec_data)
-    hdr = struct.pack("<HHIIIHH", 0x8664, 1, 0, sym_ptr, len(syms), 0, 0)
-    sec_hdr = b".text\x00\x00\x00" + struct.pack("<IIIIIIHHI", 0, 0, len(sec_data), raw_ptr, 0, 0, 0, 0, 0x60000020)
-    out_path.write_bytes(hdr + sec_hdr + sec_data + sym_recs + strtab)
+    raw_ptr_text = 20 + 2 * 40
+    raw_ptr_data = raw_ptr_text + len(text_data)
+    sym_ptr = raw_ptr_data + len(data_bytes)
+    total_syms = len(code_syms) + len(data_syms)
+
+    hdr = struct.pack("<HHIIIHH", 0x8664, 2, 0, sym_ptr, total_syms, 0, 0)
+    sec_text = b".text\x00\x00\x00" + struct.pack("<IIIIIIHHI", 0, 0, len(text_data), raw_ptr_text, 0, 0, 0, 0, 0x60000020)
+    sec_data = b".data\x00\x00\x00" + struct.pack("<IIIIIIHHI", 0, 0, len(data_bytes), raw_ptr_data, 0, 0, 0, 0, 0xC0000040)
+    out_path.write_bytes(hdr + sec_text + sec_data + text_data + data_bytes + sym_recs + strtab)
+
+
+def _extract_unresolved_symbols(link_out: str) -> list[str]:
+    """Parse LNK2001/LNK2019 unresolved external symbol names from MSVC link.exe output."""
+    found: list[str] = []
+    seen: set[str] = set()
+    for m in re.finditer(r'unresolved external symbol (?:"[^"]+" \(([^)]+)\)|(\S+))', link_out):
+        sym = (m.group(1) or m.group(2)).rstrip(".,;:")
+        if sym and sym not in seen:
+            seen.add(sym)
+            found.append(sym)
+    return found
 
 
 def compile_ltcg_unit(
@@ -181,7 +213,7 @@ def compile_ltcg_unit(
     directives: list[dict],
     env: dict[str, str] | None = None,
 ) -> tuple[bool, str, Path, Path]:
-    """Compile with /GL and link via link.exe /LTCG into a temp DLL with auto-stubbed externals."""
+    """Compile with /GL and link via link.exe /LTCG with iterative unresolved-symbol stubbing."""
     ltcg_flags = list(flags) + ([] if "/GL" in flags else ["/GL"])
     ok, out = compile_unit(cl_path, None, cpp_path, obj_path, ltcg_flags, include_dirs, env=env)
     dll_path = obj_path.with_suffix(".ltcg.dll")
@@ -196,31 +228,38 @@ def compile_ltcg_unit(
         "/OPT:REF", "/OPT:NOICF", f"/MAP:{map_path}", f"/OUT:{dll_path}",
     ] + exports + [str(obj_path)]
 
-    proc = subprocess.run(base_cmd, env=env, capture_output=True, text=True)
-    link_out = (proc.stdout + "\n" + proc.stderr).strip()
-    if proc.returncode == 0:
-        return True, link_out, dll_path, map_path
-
-    # Parse unresolved external symbols and supply a native non-/GL stub COFF .obj
+    stub_path = obj_path.with_suffix(".ltcg_stubs.obj")
     unresolved: list[str] = []
     seen: set[str] = set()
-    for m in re.finditer(r'unresolved external symbol (?:"[^"]+" \(([^)]+)\)|(\S+))', link_out):
-        sym = (m.group(1) or m.group(2)).rstrip(".,;:")
-        if sym and sym not in seen:
-            seen.add(sym)
-            unresolved.append(sym)
-    if not unresolved:
-        return False, link_out, dll_path, map_path
+    last_out = ""
 
-    stub_path = obj_path.with_suffix(".ltcg_stubs.obj")
-    _make_stub_coff(unresolved, stub_path)
-    proc2 = subprocess.run(base_cmd + [str(stub_path)], env=env, capture_output=True, text=True)
-    link_out2 = (proc2.stdout + "\n" + proc2.stderr).strip()
-    return proc2.returncode == 0, link_out2, dll_path, map_path
+    for _attempt in range(6):
+        cmd = base_cmd + ([str(stub_path)] if unresolved else [])
+        proc = subprocess.run(cmd, env=env, capture_output=True, text=True)
+        last_out = (proc.stdout + "\n" + proc.stderr).strip()
+        if proc.returncode == 0:
+            return True, last_out, dll_path, map_path
+
+        newly_found = [s for s in _extract_unresolved_symbols(last_out) if s not in seen]
+        if not newly_found:
+            rem = _extract_unresolved_symbols(last_out)
+            if rem:
+                last_out += f"\n[ltcg] remaining unresolved symbols: {rem}"
+            return False, last_out, dll_path, map_path
+
+        for s in newly_found:
+            seen.add(s)
+            unresolved.append(s)
+        _make_stub_coff(unresolved, stub_path)
+
+    rem = _extract_unresolved_symbols(last_out)
+    if rem:
+        last_out += f"\n[ltcg] max stub iterations reached; remaining unresolved symbols: {rem}"
+    return False, last_out, dll_path, map_path
 
 
 def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
-    """Extract exported functions, reloc masks, and .rdata constants from an LTCG-linked DLL."""
+    """Extract exported functions (following chained unwind fragments), reloc masks, and .rdata constants."""
     import capstone
     from capstone.x86 import X86_OP_MEM, X86_REG_RIP
 
@@ -228,31 +267,93 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     md.detail = True
 
-    pdata_ranges: dict[int, int] = {}
+    # Parse all .pdata RUNTIME_FUNCTION entries and resolve UNW_FLAG_CHAININFO chains
+    pdata_entries: list[tuple[int, int, int]] = []
+    pdata_by_begin: dict[int, tuple[int, int, int]] = {}
     for sec in pe.sections:
         if sec.Name.rstrip(b"\x00") == b".pdata":
             pb = sec.get_data()
             for off in range(0, len(pb) - 11, 12):
-                b, e, _u = struct.unpack_from("<III", pb, off)
+                b, e, u = struct.unpack_from("<III", pb, off)
                 if b == 0 and e == 0:
                     break
-                pdata_ranges[b] = e
+                pdata_entries.append((b, e, u))
+                pdata_by_begin[b] = (b, e, u)
+    pdata_entries.sort(key=lambda x: x[0])
 
-    # Fallback sorted symbol RVAs from .map for leaf functions without .pdata
-    map_rvas: list[int] = []
+    root_cache: dict[int, int] = {}
+
+    def _resolve_root(begin_rva: int) -> int:
+        if begin_rva in root_cache:
+            return root_cache[begin_rva]
+        cur = begin_rva
+        visited: set[int] = set()
+        while cur in pdata_by_begin and cur not in visited:
+            visited.add(cur)
+            _b, _e, u_rva = pdata_by_begin[cur]
+            try:
+                hdr = pe.get_data(u_rva, 4)
+            except Exception:
+                break
+            if len(hdr) < 4:
+                break
+            flags = (hdr[0] >> 3) & 0x1F
+            if (flags & 0x04) == 0:  # UNW_FLAG_CHAININFO not set -> this is root
+                break
+            code_cnt = hdr[2]
+            chain_off = 4 + ((code_cnt + 1) & ~1) * 2
+            try:
+                chain_rf = pe.get_data(u_rva + chain_off, 12)
+            except Exception:
+                break
+            if len(chain_rf) < 12:
+                break
+            chain_b, _chain_e, _chain_u = struct.unpack_from("<III", chain_rf, 0)
+            if chain_b == 0 or chain_b == cur:
+                break
+            cur = chain_b
+        root_cache[begin_rva] = cur
+        return cur
+
+    # Parse linker .map for both code symbol boundaries and .rdata constant symbol names
+    map_code_rvas: list[int] = []
+    map_sym_by_rva: dict[int, str] = {}
     if map_path.exists():
         img_base = pe.OPTIONAL_HEADER.ImageBase
         for line in map_path.read_text(encoding="utf-8", errors="ignore").splitlines():
-            m = re.match(r"^\s*0001:[0-9a-fA-F]+\s+\S+\s+([0-9a-fA-F]{8,16})\s+", line)
+            m = re.match(r"^\s*([0-9a-fA-F]{4}):[0-9a-fA-F]+\s+(\S+)\s+([0-9a-fA-F]{8,16})\s+", line)
             if m:
-                rva = int(m.group(1), 16) - img_base
+                sec_idx = int(m.group(1), 16)
+                sym_name = m.group(2)
+                addr = int(m.group(3), 16)
+                rva = addr - img_base
                 if rva > 0:
-                    map_rvas.append(rva)
-        map_rvas = sorted(set(map_rvas))
+                    map_sym_by_rva[rva] = sym_name
+                    if sec_idx == 1:
+                        map_code_rvas.append(rva)
+        map_code_rvas = sorted(set(map_code_rvas))
 
     text_sec = next((s for s in pe.sections if s.Name.rstrip(b"\x00").startswith(b".text")), None)
     text_end = (text_sec.VirtualAddress + text_sec.Misc_VirtualSize) if text_sec else 0
-    data_secs = [s for s in pe.sections if (s.Characteristics & 0x00000040) != 0]
+    rdata_secs = [
+        s for s in pe.sections
+        if (s.Characteristics & 0x00000040) != 0 and (s.Characteristics & 0x80000000) == 0
+    ]
+    all_init_data_secs = [s for s in pe.sections if (s.Characteristics & 0x00000040) != 0]
+
+    # FP/SIMD instruction prefixes that reference scalar/vector constants in .rdata
+    _FP_SIMD_PREFIXES = (
+        "movss", "movsd", "movaps", "movups", "movapd", "movupd", "movdqa", "movdqu", "movd", "movq",
+        "lddqu", "vbroadcast", "vmov", "addss", "addsd", "addps", "addpd", "subss", "subsd", "subps", "subpd",
+        "mulss", "mulsd", "mulps", "mulpd", "divss", "divsd", "divps", "divpd",
+        "minss", "minsd", "minps", "minpd", "maxss", "maxsd", "maxps", "maxpd",
+        "sqrtss", "sqrtsd", "sqrtps", "sqrtpd", "rsqrt", "rcp",
+        "comiss", "comisd", "ucomiss", "ucomisd", "cmpss", "cmpsd", "cmpps", "cmppd",
+        "andps", "andpd", "andnps", "andnpd", "orps", "orpd", "xorps", "xorpd",
+        "pand", "por", "pxor", "padd", "psub", "pmul", "pcmp", "pshuf", "shufps", "shufpd",
+        "cvtss", "cvtsd", "cvtps", "cvtpd", "cvtsi", "cvtdq", "roundss", "roundsd", "roundps", "roundpd",
+        "unpck", "punpck", "pack", "blend",
+    )
 
     result: dict[str, dict] = {}
     if not hasattr(pe, "DIRECTORY_ENTRY_EXPORT"):
@@ -263,11 +364,27 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
             continue
         name = exp.name.decode("latin1")
         b = exp.address
-        if b in pdata_ranges:
-            e = pdata_ranges[b]
+        frag_count = 1
+
+        if b in pdata_by_begin:
+            cur_end = pdata_by_begin[b][1]
+            # Follow contiguous chained/sibling unwind fragments belonging to root `b`
+            for fb, fe, _fu in pdata_entries:
+                if fb < cur_end:
+                    continue
+                if _resolve_root(fb) != b:
+                    break
+                if fb > cur_end:
+                    gap = pe.get_data(cur_end, fb - cur_end)
+                    if not all(byte in (0xCC, 0x90) for byte in gap):
+                        break
+                cur_end = max(cur_end, fe)
+                frag_count += 1
+            e = min(cur_end, text_end) if text_end else cur_end
         else:
-            nxt = [r for r in map_rvas if r > b]
-            e = nxt[0] if nxt else text_end
+            nxt = [r for r in map_code_rvas if r > b]
+            e = min(nxt[0], text_end) if (nxt and text_end) else (nxt[0] if nxt else text_end)
+
         if e <= b:
             continue
 
@@ -277,26 +394,58 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
 
         for ins in md.disasm(fn_bytes, b):
             ins_off = ins.address - b
-            # Mask RIP-relative memory displacements and capture .rdata constants
-            if ins.disp_size == 4 and ins.disp_offset > 0:
-                has_rip = any(op.type == X86_OP_MEM and op.mem.base == X86_REG_RIP for op in ins.operands)
-                if has_rip:
-                    rel_off = ins_off + ins.disp_offset
-                    for bi in range(rel_off, min(rel_off + 4, len(mask))):
-                        mask[bi] = 1
-                    target_rva = (ins.address + ins.size + ins.disp) & 0xFFFFFFFF
-                    const_bytes = None
-                    for ds in data_secs:
-                        if ds.VirtualAddress <= target_rva < ds.VirtualAddress + ds.Misc_VirtualSize:
-                            const_bytes = pe.get_data(target_rva, 16)
-                            break
-                    fn_relocs.append({
-                        "offset": rel_off,
-                        "size": 4,
-                        "type": 4,
-                        "target": f"rva_{target_rva:x}",
-                        "const_bytes": const_bytes,
-                    })
+            # Check for RIP-relative memory operand (always disp32 in x64, even if Capstone reports disp_size==2)
+            rip_op = next(
+                (op for op in ins.operands if op.type == X86_OP_MEM and op.mem.base == X86_REG_RIP),
+                None,
+            )
+            if rip_op is not None and ins.disp_offset > 0 and ins.disp_offset + 4 <= ins.size:
+                rel_off = ins_off + ins.disp_offset
+                for bi in range(rel_off, min(rel_off + 4, len(mask))):
+                    mask[bi] = 1
+                disp = struct.unpack_from("<i", ins.bytes, ins.disp_offset)[0]
+                target_rva = (ins.address + ins.size + disp) & 0xFFFFFFFF
+                rip_adj = ins.size - (ins.disp_offset + 4)
+
+                sym_name = map_sym_by_rva.get(target_rva, f"rva_{target_rva:x}")
+                const_bytes = None
+                in_rdata = any(
+                    ds.VirtualAddress <= target_rva < ds.VirtualAddress + ds.Misc_VirtualSize
+                    for ds in rdata_secs
+                )
+                in_init_data = in_rdata or any(
+                    ds.VirtualAddress <= target_rva < ds.VirtualAddress + ds.Misc_VirtualSize
+                    for ds in all_init_data_secs
+                )
+                if in_init_data:
+                    const_bytes = pe.get_data(target_rva, 16)
+
+                is_fp_const = in_rdata and (
+                    sym_name.startswith(("__real@", "__xmm@", "__ymm@"))
+                    or (
+                        ins.mnemonic.startswith(_FP_SIMD_PREFIXES)
+                        and rip_op.size in (4, 8, 16)
+                    )
+                )
+                check_len = None
+                if is_fp_const:
+                    if sym_name.startswith("__xmm@") or rip_op.size == 16:
+                        check_len = 16
+                    elif sym_name.startswith("__real@"):
+                        check_len = 8 if len(sym_name) > 15 else 4
+                    else:
+                        check_len = rip_op.size
+
+                fn_relocs.append({
+                    "offset": rel_off,
+                    "size": 4,
+                    "type": 4 + rip_adj,
+                    "target": sym_name,
+                    "const_bytes": const_bytes,
+                    "verify_const": is_fp_const,
+                    "check_len": check_len,
+                })
+
             # Mask external CALL / JMP rel32 displacements
             if ins.size == 5 and ins.bytes[0] in (0xE8, 0xE9):
                 disp = struct.unpack_from("<i", ins.bytes, 1)[0]
@@ -309,7 +458,7 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
                         "offset": rel_off,
                         "size": 4,
                         "type": 4,
-                        "target": f"call_{target_rva:x}",
+                        "target": map_sym_by_rva.get(target_rva, f"call_{target_rva:x}"),
                         "const_bytes": None,
                     })
 
@@ -318,6 +467,7 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
             "reloc_mask": bytes(mask),
             "relocs": fn_relocs,
             "section": ".text",
+            "frag_count": frag_count,
         }
     return result
 
@@ -490,13 +640,15 @@ def compare_bytes(
 
     # Verify float/xmm .rdata constants referenced via REL32 relocations match target binary's constant values
     const_mismatches = []
+    verified_consts = 0
     if relocs and rva is not None and raw_exe is not None and secs is not None and len(mismatches) == 0 and len(target) == len(c_bytes):
         s_rdata = secs.get(".rdata")
         if s_rdata:
             for rel in relocs:
                 tname = rel["target"]
                 cb = rel.get("const_bytes")
-                if cb and (tname.startswith("__real@") or tname.startswith("__xmm@")):
+                should_check = rel.get("verify_const") or tname.startswith("__real@") or tname.startswith("__xmm@")
+                if cb and should_check:
                     ro = rel["offset"]
                     if ro + 4 <= len(target):
                         disp = struct.unpack_from("<i", target, ro)[0]
@@ -505,8 +657,9 @@ def compare_bytes(
                         tgt_rva = rva + ro + 4 + adj + disp
                         if s_rdata.VirtualAddress <= tgt_rva < s_rdata.VirtualAddress + s_rdata.SizeOfRawData:
                             off = s_rdata.PointerToRawData + (tgt_rva - s_rdata.VirtualAddress)
-                            check_len = 16 if tname.startswith("__xmm@") else (8 if len(tname) > 15 else 4)
+                            check_len = rel.get("check_len") or (16 if tname.startswith("__xmm@") else (8 if len(tname) > 15 else 4))
                             exe_val = raw_exe[off : off + check_len]
+                            verified_consts += 1
                             if exe_val != cb[:check_len]:
                                 const_mismatches.append((tname, exe_val.hex(), cb[:check_len].hex()))
 
@@ -520,6 +673,7 @@ def compare_bytes(
         "mismatch_count": len(mismatches) + abs(len(target) - len(c_bytes)) + len(const_mismatches),
         "first_mismatches": mismatches[:8],
         "const_mismatches": const_mismatches,
+        "verified_consts": verified_consts,
     }
 
 
@@ -595,7 +749,11 @@ def main():
             continue
         remove_set = set(remove_flags)
         unit_flags = [f for f in default_flags if f not in remove_set] + extra_flags
-        obj_path = build_dir / "obj" / cpp.relative_to(src_dir).with_suffix(".obj")
+        try:
+            rel_obj = cpp.relative_to(src_dir).with_suffix(".obj")
+        except ValueError:
+            rel_obj = Path("_wip") / cpp.with_suffix(".obj").name
+        obj_path = build_dir / "obj" / rel_obj
         work_items.append((cpp, obj_path, unit_flags, use_ltcg, directives))
 
     def _compile_task(item):
@@ -668,10 +826,26 @@ def main():
                 tag = f"DIFF ({cmp_res['match_pct']:.1f}%)"
 
             if not args.quiet or not cmp_res["exact"]:
+                extra_diag = ""
+                if use_ltcg:
+                    extra_diag = f", frags={comp.get('frag_count', 1)}, consts={cmp_res['verified_consts']}"
+                elif cmp_res["verified_consts"]:
+                    extra_diag = f", consts={cmp_res['verified_consts']}"
                 print(
                     f"  [{tag:13s}] {va_hex} {sym} "
-                    f"(target={cmp_res['target_size']}B, compiled={cmp_res['compiled_size']}B, relocs={len(comp['relocs'])})"
+                    f"(target={cmp_res['target_size']}B, compiled={cmp_res['compiled_size']}B, relocs={len(comp['relocs'])}{extra_diag})"
                 )
+                if not cmp_res["exact"] and cmp_res["first_mismatches"]:
+                    md_diag = Cs(CS_ARCH_X86, CS_MODE_64)
+                    t_ins_offs = [ins.address for ins in md_diag.disasm(target_bytes, 0)]
+                    mis_ins_offs = []
+                    seen_mo = set()
+                    for bo, _tb, _cb in cmp_res["first_mismatches"]:
+                        io = max((a for a in t_ins_offs if a <= bo), default=bo)
+                        if io not in seen_mo:
+                            seen_mo.add(io)
+                            mis_ins_offs.append(f"+0x{io:x}")
+                    print(f"    first mismatching insns: {', '.join(mis_ins_offs[:6])}")
                 if cmp_res["const_mismatches"]:
                     print(f"    const mismatches: {cmp_res['const_mismatches']}")
             if not cmp_res["exact"] and args.verbose:

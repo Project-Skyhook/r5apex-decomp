@@ -1,3 +1,4 @@
+// Client UI: script binding that sets a float2 argument on an RUI panel.
 // @decomp-ltcg
 extern "C" __declspec(selectany) int _fltused = 0x9875;
 #include "vscript/script_numeric.h"
@@ -41,7 +42,7 @@ static FORCEINLINE bool Invalid(const float& value)
     return (*reinterpret_cast<const u32*>(&value) & 0x7f800000) == 0x7f800000;
 }
 
-// @decomp va=0x1407a4df0 symbol=RuiSetFloat2_1407A4DF0 status=matched name=sub_1407a4df0 subsys=client_entities
+// @decomp va=0x1407a4df0 symbol=RuiSetFloat2_1407A4DF0 status=cleaned name=RuiSetFloat2 subsys=client_entities
 extern "C" DECOMP_NOINLINE int RuiSetFloat2_1407A4DF0(VM* vm)
 {
     unsigned handle = GetPanelHandle_140720A20(vm, 0);

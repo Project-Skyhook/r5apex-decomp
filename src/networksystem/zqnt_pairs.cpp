@@ -1,3 +1,4 @@
+// Network: deserializes key/value pair entries from a network bitstream.
 // @decomp-ltcg
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -197,7 +198,7 @@ struct Pair { char key[260], value[260]; };
 struct Pairs { byte header[32]; Entries<Pair> entries; };
 }
 
-// @decomp va=0x140359050 symbol=ReadPairs_140359050 status=matched name=sub_140359050 subsys=network
+// @decomp va=0x140359050 symbol=ReadPairs_140359050 status=cleaned name=ReadPairs subsys=network
 extern "C" DECOMP_NOINLINE bool ReadPairs_140359050(Pairs* msg, MessageReader* reader)
 {
     msg = reinterpret_cast<Pairs*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128((u64)msg)));

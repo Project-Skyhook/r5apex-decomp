@@ -58,7 +58,7 @@ static FORCEINLINE int ReadInt(KeyValues* value)
 
 
 
-// @decomp va=0x14051a740 symbol=Border_ApplyScheme_14051A740 status=matched name=vgui::Border::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x14051a740 symbol=Border_ApplyScheme_14051A740 status=cleaned name=vgui::Border::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Border_ApplyScheme_14051A740(Border* self, Scheme* scheme, KeyValues* settings)
 {
     const char* inset = GetString_140474AE0(settings, "inset", "0 0 0 0");

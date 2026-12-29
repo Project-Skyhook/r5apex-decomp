@@ -1,3 +1,4 @@
+// Particles: clears lookup trees and destroys a particle registry.
 #include "tier0/platform.h"
 #include <stddef.h>
 
@@ -85,7 +86,7 @@ struct Registry
 };
 }
 
-// @decomp va=0x140bd56b0 symbol=DestroyRegistry_140BD56B0 status=matched name=sub_140bd56b0 subsys=particles
+// @decomp va=0x140bd56b0 symbol=DestroyRegistry_140BD56B0 status=cleaned name=DestroyRegistry subsys=particles
 extern "C" DECOMP_NOINLINE void DestroyRegistry_140BD56B0(Registry* self)
 {
     DeleteCriticalSection(self->mutex);

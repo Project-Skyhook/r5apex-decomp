@@ -1,3 +1,4 @@
+// Physics (QHull): qh_createsimplex — initializes the starting simplex facets from seed vertices.
 #include "tier0/platform.h"
 
 namespace
@@ -104,7 +105,7 @@ __forceinline void Truncate(Set* set, int size)
 }
 }
 
-// @decomp va=0x140580150 symbol=qh_createsimplex status=matched name=qh_createsimplex subsys=physics
+// @decomp va=0x140580150 symbol=qh_createsimplex status=cleaned name=qh_createsimplex subsys=physics
 extern "C" DECOMP_NOINLINE void qh_createsimplex(Set* vertices)
 {
     int top = 1;

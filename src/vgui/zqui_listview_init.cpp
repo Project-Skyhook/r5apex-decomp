@@ -1,3 +1,4 @@
+// VGUI: constructs a vgui::ListViewPanel control and registers its default handlers.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -132,7 +133,7 @@ static bool g_Moved_1696CC869;
 extern "C" void Moved_1404BA758();
 }
 
-// @decomp va=0x1404b7e90 symbol=ListViewPanel_Init_1404B7E90 status=matched name=ListViewPanel::ListViewPanel subsys=vgui_and_input
+// @decomp va=0x1404b7e90 symbol=ListViewPanel_Init_1404B7E90 status=cleaned name=ListViewPanel::ListViewPanel subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE ListViewPanel* ListViewPanel_Init_1404B7E90(ListViewPanel* self)
 {
     Panel_Init_1404C1920(self, nullptr, nullptr);

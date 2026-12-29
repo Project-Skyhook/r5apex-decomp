@@ -1,3 +1,4 @@
+// Client entities: allocates and initializes a linked-list node, growing backing memory when needed.
 #include <intrin.h>
 
 namespace
@@ -110,7 +111,7 @@ static __forceinline void Grow(List& list)
 extern "C" int g_FailedGrowth_1696D2100;
 extern "C" int g_InvalidNode_1696CDE30;
 
-// @decomp va=0x1406b5fa0 symbol=NewListNode_1406B5FA0 status=matched name=sub_1406b5fa0 subsys=client_entities
+// @decomp va=0x1406b5fa0 symbol=NewListNode_1406B5FA0 status=cleaned name=NewListNode subsys=client_entities
 extern "C" Index NewListNode_1406B5FA0(List* list)
 {
     Index index;

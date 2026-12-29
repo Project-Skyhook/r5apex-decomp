@@ -1,3 +1,4 @@
+// VGUI: constructs a vgui::ScrollBarSlider control and registers its default handlers.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -81,7 +82,7 @@ static bool g_AnimationsRegistered_1696CCB29;
 static bool g_VariablesRegistered_1696CCB30;
 }
 
-// @decomp va=0x1404e50e0 symbol=ScrollBarSlider_Init_1404E50E0 status=matched name=ScrollBarSlider::ScrollBarSlider subsys=vgui_and_input
+// @decomp va=0x1404e50e0 symbol=ScrollBarSlider_Init_1404E50E0 status=cleaned name=ScrollBarSlider::ScrollBarSlider subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE ScrollBarSlider* ScrollBarSlider_Init_1404E50E0(ScrollBarSlider* self, ParentOrSize owner, const char* name, bool vertical)
 {
     Panel_Init_1404C1920(self, nullptr, name);

@@ -120,7 +120,7 @@ static FORCEINLINE void Purge(Array<Entry>& array)
 }
 }
 
-// @decomp va=0x14109a5f0 symbol=DestroyVM_14109A5F0 status=matched name=SQVM_Destroy subsys=squirrel_vm
+// @decomp va=0x14109a5f0 symbol=DestroyVM_14109A5F0 status=cleaned name=SQVM_Destroy subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void DestroyVM_14109A5F0(VMState* self)
 {
     self->methods = VMMethods_1415BA308;

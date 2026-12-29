@@ -1,3 +1,4 @@
+// Material system: inserts a material entry into the material lookup tree.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -69,7 +70,7 @@ static FORCEINLINE u16 Intern(const char* name)
 }
 }
 
-// @decomp va=0x1403b20e0 symbol=RegisterMaterial_1403B20E0 status=matched subsys=files_and_rpak
+// @decomp va=0x1403b20e0 symbol=RegisterMaterial_1403B20E0 status=cleaned name=RegisterMaterial subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void RegisterMaterial_1403B20E0(MaterialTree* tree, Material* material)
 {
     struct Guard

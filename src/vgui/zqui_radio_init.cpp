@@ -1,3 +1,4 @@
+// VGUI: constructs a vgui::RadioButton control and registers its default handlers.
 #include "tier0/platform.h"
 
 namespace
@@ -160,7 +161,7 @@ extern "C" void Checked_140496C00();
 static bool g_Checked_1696CCA78;
 }
 
-// @decomp va=0x1404d8e50 symbol=RadioButton_Init_1404D8E50 status=matched name=RadioButton::RadioButton subsys=vgui_and_input
+// @decomp va=0x1404d8e50 symbol=RadioButton_Init_1404D8E50 status=cleaned name=RadioButton::RadioButton subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Toggle* RadioButton_Init_1404D8E50(Toggle* self, void* parent, const char* name, const char* text)
 {
     ToggleButton_Init_140501920(self, parent, name, text);

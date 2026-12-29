@@ -1,3 +1,4 @@
+// Engine networking: applies baseline delta-encoded properties from a message reader.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -96,7 +97,7 @@ struct IndexReader
 extern "C" int NextIndex_140214680(IndexReader*);
 extern "C" void Error_140464C60(const char*, ...);
 
-// @decomp va=0x14021c400 symbol=ApplyBaselineDeltas_14021C400 status=matched name=sub_14021c400 subsys=engine_core
+// @decomp va=0x14021c400 symbol=ApplyBaselineDeltas_14021C400 status=cleaned name=ApplyBaselineDeltas subsys=engine_core
 extern "C" int ApplyBaselineDeltas_14021C400(RecvTable* table, MessageReader* base, MessageReader* updates, Writer* writer)
 {
     if (!table || !updates || !writer)

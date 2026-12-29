@@ -1,3 +1,4 @@
+// Network: allocates and initializes per-client network storage.
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -31,7 +32,7 @@ __forceinline T& Field(byte* storage, size_t offset)
 }
 }
 
-// @decomp va=0x14030c660 symbol=InitializeClientStorage_14030C660 status=matched name=sub_14030c660 subsys=network
+// @decomp va=0x14030c660 symbol=InitializeClientStorage_14030C660 status=cleaned name=InitializeClientStorage subsys=network
 extern "C" DECOMP_NOINLINE void* InitializeClientStorage_14030C660(byte* client)
 {
     Field<const void*>(client, 0) = g_ClientVtable_141349808;

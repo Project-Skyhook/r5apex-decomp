@@ -1,3 +1,4 @@
+// Network: loads Huffman coding tables from net_prophuff.dat.
 #include <malloc.h>
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -66,7 +67,7 @@ static FORCEINLINE void Release(void* memory)
 }
 }
 
-// @decomp va=0x140350a70 symbol=LoadPropHuffman_140350A70 status=matched name=sub_140350a70 subsys=network
+// @decomp va=0x140350a70 symbol=LoadPropHuffman_140350A70 status=cleaned name=LoadPropHuffman subsys=network
 extern "C" DECOMP_NOINLINE void LoadPropHuffman_140350A70()
 {
     u64 counts[2048] = {};

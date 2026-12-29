@@ -41,7 +41,7 @@ struct MemPool64_Render64
 extern "C" MemPool64_Render64 g_RenderPool_1635A70B0;
 
 // Allocates a new 64-byte-block memory slab rounded up to the pool growth step and appends it to the blob chain.
-// @decomp va=0x1403de210 symbol=MemPool64_AddBlob_3de210 status=matched name=sub_1403de210 subsys=rendering
+// @decomp va=0x1403de210 symbol=MemPool64_AddBlob_3de210 status=cleaned name=MemPool64_AddBlob subsys=rendering
 extern "C" DECOMP_NOINLINE void MemPool64_AddBlob_3de210(s64 numBlocks)
 {
     s64 b = g_RenderPool_1635A70B0.m_BlocksPerBlob;

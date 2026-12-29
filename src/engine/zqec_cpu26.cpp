@@ -1,3 +1,4 @@
+// Engine core: detects CPU vendor string (Intel/AMD) and populates processor feature flags.
 #include <intrin.h>
 #include <cstring>
 #include "tier0/platform.h"
@@ -61,7 +62,7 @@ static FORCEINLINE unsigned ExtendedMax()
     return ext[0];
 }
 
-// @decomp va=0x140466500 symbol=InitCpuInfo_140466500 status=matched name=sub_140466500 subsys=engine_core
+// @decomp va=0x140466500 symbol=InitCpuInfo_140466500 status=cleaned name=InitCpuInfo subsys=engine_core
 extern "C" CpuInfo* InitCpuInfo_140466500(CpuInfo* cpu)
 {
     cpu->vendor.Init();

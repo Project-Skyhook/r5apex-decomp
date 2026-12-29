@@ -1,3 +1,4 @@
+// Filesystem: initializes thread-safe filesystem logging state.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -55,7 +56,7 @@ __forceinline const char* GetOption(const char* name)
 }
 }
 
-// @decomp va=0x14037ed60 symbol=InitializeFileSystemLog status=matched subsys=files_and_rpak
+// @decomp va=0x14037ed60 symbol=InitializeFileSystemLog status=cleaned name=InitializeFileSystemLog subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int InitializeFileSystemLog(FileSystem* self)
 {
     if (g_CVar_14D40B348)

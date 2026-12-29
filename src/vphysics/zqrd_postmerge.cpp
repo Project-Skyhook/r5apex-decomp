@@ -1,3 +1,4 @@
+// Physics (QHull): qh_postmerge — merges non-convex facets after main hull construction.
 #include <emmintrin.h>
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -47,7 +48,7 @@ extern "C" void FindMerges_1405754F0(Facet*);
 extern "C" void MergeAll_1405730C0(int, int);
 }
 
-// @decomp va=0x140572e60 symbol=qh_postmerge status=matched name=qh_postmerge subsys=physics
+// @decomp va=0x140572e60 symbol=qh_postmerge status=cleaned name=qh_postmerge subsys=physics
 extern "C" DECOMP_NOINLINE void qh_postmerge(const char* reason, double centrum, double cosine, int test)
 {
     volatile int merged = 0;

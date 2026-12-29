@@ -126,7 +126,7 @@ struct CUtlVectorSized
 }
 using namespace PhysicsRecords;
 
-// @decomp va=0x140aa6dd0 symbol=AppendPhysicsRecord_140AA6DD0 status=matched name=sub_140aa6dd0 subsys=weapons_and_combat
+// @decomp va=0x140aa6dd0 symbol=AppendPhysicsRecord_140AA6DD0 status=cleaned name=AppendPhysicsRecord subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE s32 AppendPhysicsRecord_140AA6DD0(CUtlVectorSized<32, true>* self, const PhysicsRecord* src) { return self->AddToTailRecord(src); }
 
 

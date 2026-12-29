@@ -1,3 +1,4 @@
+// Material system: allocates a color-lookup table slot and registers its pixel data.
 #include "tier0/platform.h"
 
 namespace
@@ -55,7 +56,7 @@ __forceinline short ReserveTexture()
 }
 }
 
-// @decomp va=0x1403aa890 symbol=AllocateColorLookup status=matched subsys=files_and_rpak
+// @decomp va=0x1403aa890 symbol=AllocateColorLookup status=cleaned name=AllocateColorLookup subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void AllocateColorLookup(int id, const char* name, Pixels* pixels)
 {
     u64 slot = 0;

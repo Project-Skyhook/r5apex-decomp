@@ -1,3 +1,4 @@
+// Server world: parses OpticAppearances KeyValues definitions.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -56,7 +57,7 @@ extern "C" void Warning_1408DDB70(const char*, ...);
 }
 using namespace OpticAppearances;
 
-// @decomp va=0x140c77b90 symbol=ParseOpticAppearances_140C77B90 status=matched name=ParseOpticAppearances subsys=server_and_world
+// @decomp va=0x140c77b90 symbol=ParseOpticAppearances_140C77B90 status=cleaned name=ParseOpticAppearances subsys=server_and_world
 extern "C" void ParseOpticAppearances_140C77B90(Weapon* weapon, Key* root)
 {
     Key* section = FindKey_1404744E0(root, "OpticAppearances", false);

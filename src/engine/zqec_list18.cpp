@@ -1,3 +1,4 @@
+// Engine core: allocates and initializes a linked-list node, growing backing memory when needed.
 #include <intrin.h>
 
 namespace
@@ -113,7 +114,7 @@ static __forceinline void Grow(List& list)
 extern "C" int g_FailedGrowth_1696A9C74;
 extern "C" int g_InvalidNode_1696A9C78;
 
-// @decomp va=0x14026b730 symbol=NewListNode_14026B730 status=matched name=sub_14026b730 subsys=engine_core
+// @decomp va=0x14026b730 symbol=NewListNode_14026B730 status=cleaned name=NewListNode subsys=engine_core
 extern "C" Index NewListNode_14026B730(List* list)
 {
     Index index;

@@ -1,3 +1,4 @@
+// Physics (QHull): qh_mergecycle_all — merges all cycle facets detected during hull construction.
 #include "tier0/platform.h"
 
 namespace
@@ -41,7 +42,7 @@ extern "C" void MergeFacet_140577B50(Facet*, Facet*, void*, void*, int);
 extern "C" void MergeCycle_140576830(Facet*, Facet*);
 }
 
-// @decomp va=0x140576bf0 symbol=qh_mergecycle_all status=matched name=qh_mergecycle_all subsys=physics
+// @decomp va=0x140576bf0 symbol=qh_mergecycle_all status=cleaned name=qh_mergecycle_all subsys=physics
 extern "C" DECOMP_NOINLINE void qh_mergecycle_all(Facet* list, int* merged)
 {
     int cycles = 0, total = 0;

@@ -1,3 +1,4 @@
+// Engine networking: decodes a delta-packed integer value from a bitstream.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -85,7 +86,7 @@ struct Property
     unsigned flags;
 };
 
-// @decomp va=0x140216960 symbol=DecodeInt_140216960 status=matched name=sub_140216960 subsys=engine_core
+// @decomp va=0x140216960 symbol=DecodeInt_140216960 status=cleaned name=DecodeInt subsys=engine_core
 extern "C" void DecodeInt_140216960(void*, Property* prop, MessageReader* reader, int* out)
 {
     int bits = prop->bits;

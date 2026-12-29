@@ -1,3 +1,4 @@
+// Network: looks up peer metadata in the net-relay table by peer ID.
 #include "tier0/platform.h"
 
 struct RelayPeer
@@ -14,7 +15,7 @@ extern "C" void *g_NetRelayLock_14C063640;
 extern "C" int g_nNetRelayPeerCount_14C18A008;
 extern "C" RelayPeer *g_pNetRelayPeers_14C18A018[2048];
 
-// @decomp va=0x14034c100 symbol=NetRelay_FindPeerInfo status=matched name=sub_14034c100 subsys=network
+// @decomp va=0x14034c100 symbol=NetRelay_FindPeerInfo status=cleaned name=NetRelay_FindPeerInfo subsys=network
 extern "C" DECOMP_NOINLINE bool NetRelay_FindPeerInfo(u64 id, RelayPeer *out)
 {
     AcquireSRWLockExclusive(&g_NetRelayLock_14C063640);

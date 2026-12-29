@@ -1,3 +1,4 @@
+// Rendering: drains and executes queued render-thread callbacks.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -22,7 +23,7 @@ extern "C" u8 g_RenderCallbackCount_14D3F143E;
 extern "C" void (*g_CbListA_1671fc7e0[])();
 }
 
-// @decomp va=0x1404036c0 symbol=RunRenderCallbacks_1404036C0 status=matched name=sub_1404036c0 subsys=rendering
+// @decomp va=0x1404036c0 symbol=RunRenderCallbacks_1404036C0 status=cleaned name=RunRenderCallbacks subsys=rendering
 extern "C" DECOMP_NOINLINE void RunRenderCallbacks_1404036C0()
 {
     auto slots = reinterpret_cast<u64*>(__readgsqword(0x58));

@@ -1,3 +1,4 @@
+// Client UI: constructs and initializes a URL button control.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -101,7 +102,7 @@ static bool g_AnimationsRegistered_1696E97A2;
 static bool g_VariablesRegistered_1696E97A0;
 }
 
-// @decomp va=0x140925400 symbol=URLButton_Init_140925400 status=matched name=sub_140925400 subsys=client_entities
+// @decomp va=0x140925400 symbol=URLButton_Init_140925400 status=cleaned name=URLButton_Init subsys=client_entities
 extern "C" DECOMP_NOINLINE Button* URLButton_Init_140925400(Button* self, void* parent = nullptr,
     const char* name = nullptr, const char* text = "URLButton", void* target = nullptr, const char* command = nullptr)
 {

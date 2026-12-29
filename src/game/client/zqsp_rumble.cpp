@@ -1,3 +1,4 @@
+// Client entities: initializes the table of controller rumble waveform patterns.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -63,7 +64,7 @@ extern "C" void FadeChannels_1406C5CE0(Pattern*);
 }
 using namespace ClientRumble;
 
-// @decomp va=0x1406c65a0 symbol=InitRumblePatterns status=matched name=sub_1406c65a0 subsys=client_entities
+// @decomp va=0x1406c65a0 symbol=InitRumblePatterns status=cleaned name=InitRumblePatterns subsys=client_entities
 extern "C" DECOMP_NOINLINE void InitRumblePatterns()
 {
     Initialized_16447CA04 = true;

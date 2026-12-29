@@ -1,3 +1,4 @@
+// Particles: unlinks and frees a particle object instance.
 // @decomp-ltcg
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -149,7 +150,7 @@ static FORCEINLINE void Detach(ParticleObject* self)
     }
 }
 
-// @decomp va=0x140b87360 symbol=DestroyParticleObject_140B87360 status=matched name=sub_140b87360 subsys=particles
+// @decomp va=0x140b87360 symbol=DestroyParticleObject_140B87360 status=cleaned name=DestroyParticleObject subsys=particles
 extern "C" DECOMP_NOINLINE void DestroyParticleObject_140B87360(ParticleObject* self)
 {
     self->methods = g_ObjectTable_1414DB380;

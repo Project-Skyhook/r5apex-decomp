@@ -1,3 +1,4 @@
+// Network: handles a persistence version response transaction.
 #include "tier0/platform.h"
 
 namespace
@@ -62,7 +63,7 @@ static FORCEINLINE bool StartsWith(const char *text, const char *prefix, ptrdiff
 }
 }
 
-// @decomp va=0x14035ccf0 symbol=HandleVersionResponse_14035CCF0 status=matched name=sub_14035ccf0 subsys=network
+// @decomp va=0x14035ccf0 symbol=HandleVersionResponse_14035CCF0 status=cleaned name=HandleVersionResponse subsys=network
 extern "C" DECOMP_NOINLINE bool HandleVersionResponse_14035CCF0(Transaction *transaction, int query)
 {
     const char *operation = query ? "query" : "upload";

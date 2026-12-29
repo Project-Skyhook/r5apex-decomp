@@ -177,7 +177,7 @@ static DECOMP_NOINLINE void AngleVectors_14042C3A0(const Vector* a, Vector* forw
 
 extern "C" void MissilePositionThink_140A06790(byte*);
 
-// @decomp va=0x140a07c30 symbol=ScheduleMissilePosition_140A07C30 status=matched name=sub_140a07c30 subsys=weapons_and_combat
+// @decomp va=0x140a07c30 symbol=ScheduleMissilePosition_140A07C30 status=cleaned name=ScheduleMissilePosition subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ScheduleMissilePosition_140A07C30(byte* self, const Vector* pos, const Vector* dir, int mode, bool flag, bool fixed)
 {
     Field<bool>(self, 0x288e) = true;

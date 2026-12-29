@@ -1,3 +1,4 @@
+// VGUI: constructs a vgui::MenuButton control and registers its default handlers.
 #include "tier0/platform.h"
 
 
@@ -117,7 +118,7 @@ static bool g_MenuClose_1696CC8C9;
 static bool g_KillFocus_1696CC8D0;
 }
 
-// @decomp va=0x1404bb600 symbol=MenuButton_Init_1404BB600 status=matched name=MenuButton::MenuButton subsys=vgui_and_input
+// @decomp va=0x1404bb600 symbol=MenuButton_Init_1404BB600 status=cleaned name=MenuButton::MenuButton subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE MenuButton* MenuButton_Init_1404BB600(MenuButton* self, void* parent, const char* name, const char* text)
 {
     Button_Init_140496FF0(self, parent, name, text, nullptr, nullptr);

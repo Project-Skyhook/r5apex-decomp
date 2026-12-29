@@ -1,3 +1,4 @@
+// Origin SDK: shuts down the OriginSDK session and cleans up resources.
 // @decomp-flags /EHsc /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -54,7 +55,7 @@ namespace OriginShutdown
             line, "Origin::OriginSDK::Shutdown");
     }
 
-    // @decomp va=0x1410affa0 symbol=OriginShutdownSDK status=matched name=Origin::OriginSDK::Shutdown subsys=squirrel_vm
+    // @decomp va=0x1410affa0 symbol=OriginShutdownSDK status=cleaned name=Origin::OriginSDK::Shutdown subsys=squirrel_vm
     extern "C" int OriginShutdownSDK(SDK* sdk)
     {
         if (Notify_1410D99E0(sdk, true))

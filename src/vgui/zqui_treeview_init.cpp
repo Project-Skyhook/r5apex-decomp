@@ -1,3 +1,4 @@
+// VGUI: constructs a vgui::TreeView control and registers its default handlers.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -157,7 +158,7 @@ static bool g_Moved_1696CCC1C;
 extern "C" void Moved_14050A648();
 }
 
-// @decomp va=0x140507610 symbol=TreeView_Init_140507610 status=matched name=TreeView::TreeView subsys=vgui_and_input
+// @decomp va=0x140507610 symbol=TreeView_Init_140507610 status=cleaned name=TreeView::TreeView subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE TreeView* TreeView_Init_140507610(TreeView* self, void* parent, const char* name)
 {
     Panel_Init_1404C1920(self, parent, name);

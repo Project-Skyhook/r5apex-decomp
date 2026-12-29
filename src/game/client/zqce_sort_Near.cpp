@@ -1,3 +1,4 @@
+// Client entities: std:: algorithm sort instantiation for client near.
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -35,4 +36,4 @@ struct Compare
 auto g_KeepSort = &std::_Sort_unchecked<Item*, Compare>;
 }
 
-// @decomp va=0x140900970 symbol=??$_Sort_unchecked@PEAUItem@ClientNear@@UCompare@2@@std@@YAXPEAUItem@ClientNear@@0_JUCompare@2@@Z status=matched name=Sort_unchecked subsys=client_entities
+// @decomp va=0x140900970 symbol=??$_Sort_unchecked@PEAUItem@ClientNear@@UCompare@2@@std@@YAXPEAUItem@ClientNear@@0_JUCompare@2@@Z status=cleaned name=Sort_unchecked subsys=client_entities

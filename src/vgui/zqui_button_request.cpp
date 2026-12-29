@@ -1,3 +1,4 @@
+// VGUI: responds to RequestInfo queries such as CanBeDefaultButton for vgui::Button.
 #include "tier0/platform.h"
 
 namespace
@@ -53,7 +54,7 @@ static FORCEINLINE void SetInt(KeyValues* kv, const char* name, int n)
 }
 }
 
-// @decomp va=0x140499190 symbol=Button_RequestInfo_140499190 status=matched name=shared_vfunc_499190 subsys=vgui_and_input
+// @decomp va=0x140499190 symbol=Button_RequestInfo_140499190 status=cleaned name=Button_RequestInfo subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool Button_RequestInfo_140499190(Button* self, KeyValues* kv)
 {
     if (!Compare_140466D30(Name(kv), "CanBeDefaultButton"))

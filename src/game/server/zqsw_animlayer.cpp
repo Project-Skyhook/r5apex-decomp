@@ -1,3 +1,4 @@
+// Server world: reads animation layer sequence data from an entity studio header.
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -126,7 +127,7 @@ static FORCEINLINE T LayerValue(Entity* entity, ptrdiff_t offset, int index)
     return *reinterpret_cast<T*>(reinterpret_cast<byte*>(entity) + offset + ptrdiff_t(index) * sizeof(T));
 }
 
-// @decomp va=0x140de4610 symbol=ReadAnimation_140DE4610 status=matched name=sub_140de4610 subsys=server_and_world
+// @decomp va=0x140de4610 symbol=ReadAnimation_140DE4610 status=cleaned name=ReadAnimation subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ReadAnimation_140DE4610(Entity* entity, int index, Animation* out)
 {
     s64 layerIndex = index != -1 ? index : 0;

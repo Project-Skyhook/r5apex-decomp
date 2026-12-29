@@ -1,3 +1,4 @@
+// Server world: sends a controller rumble user message to a player.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -169,7 +170,7 @@ static FORCEINLINE void SendByte(byte value)
     WriteCheckedBits_1401F9620((Writer*)message_14D4ECAF0, value, 8);
 }
 
-// @decomp va=0x140dc7f40 symbol=SendRumble_140DC7F40 status=matched name=sub_140dc7f40 subsys=server_and_world
+// @decomp va=0x140dc7f40 symbol=SendRumble_140DC7F40 status=cleaned name=SendRumble subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SendRumble_140DC7F40(u8* player, byte index, byte amount, byte flags)
 {
     if (player[0x499])

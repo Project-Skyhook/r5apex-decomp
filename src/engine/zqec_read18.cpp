@@ -1,3 +1,4 @@
+// Engine networking: reads historical snapshot entries from a message reader.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -97,7 +98,7 @@ struct History
     unsigned mask;
 };
 
-// @decomp va=0x14025ba40 symbol=ReadHistory_14025BA40 status=matched name=sub_14025ba40 subsys=engine_core
+// @decomp va=0x14025ba40 symbol=ReadHistory_14025BA40 status=cleaned name=ReadHistory subsys=engine_core
 extern "C" bool ReadHistory_14025BA40(History* history, MessageReader* reader)
 {
     history->count = 0;

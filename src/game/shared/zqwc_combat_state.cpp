@@ -89,7 +89,7 @@ static FORCEINLINE T& Field(CombatEntity* self, int offset)
     return *reinterpret_cast<T*>(reinterpret_cast<byte*>(self) + offset);
 }
 
-// @decomp va=0x140a0e5a0 symbol=InitCombatEntity_140A0E5A0 status=matched name=sub_140a0e5a0 subsys=weapons_and_combat
+// @decomp va=0x140a0e5a0 symbol=InitCombatEntity_140A0E5A0 status=cleaned name=InitCombatEntity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE CombatEntity* InitCombatEntity_140A0E5A0(CombatEntity* self)
 {
     InitBase_1406161B0(self);

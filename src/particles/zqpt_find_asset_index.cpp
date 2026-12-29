@@ -1,3 +1,4 @@
+// Particles: script binding that resolves an asset name to its index.
 #include "tier0/platform.h"
 
 namespace
@@ -92,7 +93,7 @@ static FORCEINLINE bool GetString(VM* vm, int index, const char** output)
 
 }
 
-// @decomp va=0x140b21cc0 symbol=FindAssetIndex_140B21CC0 status=matched name=sub_140b21cc0 subsys=particles
+// @decomp va=0x140b21cc0 symbol=FindAssetIndex_140B21CC0 status=cleaned name=FindAssetIndex subsys=particles
 extern "C" DECOMP_NOINLINE int FindAssetIndex_140B21CC0(VM* vm)
 {
     int start = 0;

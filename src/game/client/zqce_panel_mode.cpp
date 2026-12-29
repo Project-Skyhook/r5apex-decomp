@@ -1,3 +1,4 @@
+// Client UI: updates the active BaseModPanel mode by panel name.
 #include "tier0/platform.h"
 
 namespace ClientPanelMode
@@ -57,7 +58,7 @@ static FORCEINLINE Panel* FindChild(Panel* panel, const char* name)
 }
 
 
-// @decomp va=0x14092c540 symbol=UpdatePanelMode_14092C540 status=matched name=BaseModUI::CBaseModPanel::vfunc_190 subsys=client_entities
+// @decomp va=0x14092c540 symbol=UpdatePanelMode_14092C540 status=cleaned name=BaseModUI::CBaseModPanel::vfunc_190 subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdatePanelMode_14092C540(Panel* self, const char* name)
 {
     Panel* child = FindChild(self, name);

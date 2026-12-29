@@ -1,3 +1,4 @@
+// Server world: broadcasts a text print message to eligible recipients.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <cstring>
@@ -112,7 +113,7 @@ static FORCEINLINE void AddRecipient(Filter* filter, u8* entity, Recipient& play
 extern "C" void* all_1414DB6A0[];
 extern "C" void Print_140E38850(Filter*, int, const char*);
 
-// @decomp va=0x140e389f0 symbol=PrintAll_140E389F0 status=matched name=sub_140e389f0 subsys=server_and_world
+// @decomp va=0x140e389f0 symbol=PrintAll_140E389F0 status=cleaned name=PrintAll subsys=server_and_world
 extern "C" DECOMP_NOINLINE void PrintAll_140E389F0(int, const char* message, const char*, Recipient recipient)
 {
     struct PrintContext

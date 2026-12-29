@@ -1,3 +1,4 @@
+// Particles: allocates a particle object and registers it in the tracking vector.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -120,7 +121,7 @@ struct Object
     }
 };
 
-// @decomp va=0x140f63990 symbol=CreateParticleObject_140F63990 status=matched name=sub_140f63990 subsys=particles
+// @decomp va=0x140f63990 symbol=CreateParticleObject_140F63990 status=cleaned name=CreateParticleObject subsys=particles
 extern "C" DECOMP_NOINLINE Object* CreateParticleObject_140F63990(void* owner)
 {
     if (!owner)

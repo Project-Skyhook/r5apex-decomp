@@ -1,3 +1,4 @@
+// Debug overlay: draws a 3D cross marker bounded by mins and maxs.
 #include "tier0/platform.h"
 
 namespace
@@ -21,7 +22,7 @@ static FORCEINLINE void Line(const Vector& start, const Vector& end, int r, int 
 }
 }
 
-// @decomp va=0x140b76c60 symbol=Cross3D_140B76C60 status=matched name=NDebugOverlay_Client::Cross3D subsys=particles
+// @decomp va=0x140b76c60 symbol=Cross3D_140B76C60 status=cleaned name=NDebugOverlay_Client::Cross3D subsys=particles
 extern "C" DECOMP_NOINLINE void Cross3D_140B76C60(const Vector& origin, const Vector& mins, const Vector& maxs,
     int r, int g, int b, bool noDepthTest, float duration)
 {

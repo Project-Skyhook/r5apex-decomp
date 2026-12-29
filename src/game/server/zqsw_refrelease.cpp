@@ -1,3 +1,4 @@
+// Server world: releases a single script reference entry in the VM.
 #include "tier0/platform.h"
 
 namespace ScriptRefs
@@ -17,7 +18,7 @@ static FORCEINLINE byte* RefTable(VM* vm)
 }
 using namespace ScriptRefs;
 
-// @decomp va=0x140ccf4c0 symbol=ReleaseScriptRef_140CCF4C0 status=matched name=ReleaseScriptRef_140CCF4C0 subsys=server_and_world
+// @decomp va=0x140ccf4c0 symbol=ReleaseScriptRef_140CCF4C0 status=cleaned name=ReleaseScriptRef subsys=server_and_world
 extern "C" void ReleaseScriptRef_140CCF4C0(byte* self)
 {
     int& type = *reinterpret_cast<int*>(self);

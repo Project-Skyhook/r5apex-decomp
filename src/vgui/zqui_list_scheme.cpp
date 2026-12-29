@@ -83,7 +83,7 @@ extern "C" double ParseDouble_1411B2F0C(const char*);
 extern "C" int ParseInteger_1411ADD80(const char*);
 }
 
-// @decomp va=0x1404b47e0 symbol=ListPanel_ApplyScheme_1404B47E0 status=matched name=vgui::ListPanel::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x1404b47e0 symbol=ListPanel_ApplyScheme_1404B47E0 status=cleaned name=vgui::ListPanel::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ListPanel_ApplyScheme_1404B47E0(Panel* self, Scheme* scheme)
 {
     self->child->methods->InvalidateLayout(self->child, true, false);

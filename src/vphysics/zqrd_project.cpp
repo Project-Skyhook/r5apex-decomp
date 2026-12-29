@@ -1,3 +1,4 @@
+// Physics (QHull): prints ridges belonging to a hull facet.
 #include <emmintrin.h>
 #include "tier0/platform.h"
 
@@ -46,7 +47,7 @@ extern "C" void PrintRidge_14056F600(void*, Facet*, Facet*, Set*, double*);
 extern "C" void qh_memfree(void*, int);
 }
 
-// @decomp va=0x14056dc90 symbol=PrintFacetRidges_14056DC90 status=matched name=PrintFacetRidges subsys=physics
+// @decomp va=0x14056dc90 symbol=PrintFacetRidges_14056DC90 status=cleaned name=PrintFacetRidges subsys=physics
 extern "C" DECOMP_NOINLINE void PrintFacetRidges_14056DC90(void* fp, Facet* f, double* color)
 {
     f->visit = qh_visit_id;

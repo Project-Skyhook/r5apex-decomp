@@ -1,3 +1,4 @@
+// VGUI: constructs a vgui::SectionedListPanel control and registers its default handlers.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -194,7 +195,7 @@ static FORCEINLINE void InitStorage(SectionedListPanel* self)
     self->editing = -1;
 }
 
-// @decomp va=0x1404e8150 symbol=SectionedListPanel_Init_1404E8150 status=matched name=SectionedListPanel::SectionedListPanel subsys=vgui_and_input
+// @decomp va=0x1404e8150 symbol=SectionedListPanel_Init_1404E8150 status=cleaned name=SectionedListPanel::SectionedListPanel subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE SectionedListPanel* SectionedListPanel_Init_1404E8150(SectionedListPanel* self, void* parent, const char* name)
 {
     Panel_Init_1404C1920(self, parent, name);

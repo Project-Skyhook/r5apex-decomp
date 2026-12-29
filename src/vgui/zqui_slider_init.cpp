@@ -1,3 +1,4 @@
+// VGUI: constructs a vgui::Slider control and registers its default handlers.
 #include "tier0/platform.h"
 
 
@@ -78,7 +79,7 @@ static bool g_AnimationsRegistered_1696CCB94;
 static bool g_VariablesRegistered_1696CCB95;
 }
 
-// @decomp va=0x1404ec620 symbol=Slider_Init_1404EC620 status=matched name=Slider::Slider subsys=vgui_and_input
+// @decomp va=0x1404ec620 symbol=Slider_Init_1404EC620 status=cleaned name=Slider::Slider subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Slider* Slider_Init_1404EC620(Slider* self, void* parent, const char* name)
 {
     Panel_Init_1404C1920(self, parent, name);

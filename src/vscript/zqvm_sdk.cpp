@@ -1,3 +1,4 @@
+// Origin SDK: constructs a vgui::OriginSDK control and registers its default handlers.
 // @decomp-flags /EHsc /GS /fp:precise
 #include "tier0/platform.h"
 #include <string.h>
@@ -114,7 +115,7 @@ namespace OriginInit
         SDK();
     };
 
-    // @decomp va=0x1410a6cd0 symbol=??0SDK@OriginInit@@QEAA@XZ status=matched name=OriginSDK::OriginSDK subsys=squirrel_vm
+    // @decomp va=0x1410a6cd0 symbol=??0SDK@OriginInit@@QEAA@XZ status=cleaned name=OriginSDK::OriginSDK subsys=squirrel_vm
     SDK::SDK()
     {
         memset(data, 0, sizeof(data));

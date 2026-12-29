@@ -1,3 +1,4 @@
+// Physics (QHull): qh_printpointid — prints point IDs from a QHull point set.
 #include "tier0/platform.h"
 
 namespace
@@ -43,7 +44,7 @@ static FORCEINLINE int PointId(double* point)
 }
 }
 
-// @decomp va=0x140560220 symbol=qh_printpointid status=matched name=sub_140560220 subsys=physics
+// @decomp va=0x140560220 symbol=qh_printpointid status=cleaned name=qh_printpointid subsys=physics
 extern "C" DECOMP_NOINLINE void qh_printpointid(void* file, const char* label, PointSet* set)
 {
     if (label)

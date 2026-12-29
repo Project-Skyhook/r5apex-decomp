@@ -1,3 +1,4 @@
+// Particles: dispatches rope rendering operator setup for C_OP_RenderRope.
 #include "tier0/platform.h"
 
 namespace
@@ -91,7 +92,7 @@ extern "C" void RenderRope_140B053A0(Entry*, u8*, bool, float, Context*, Accesso
 extern "C" void RenderRope_140B05F00(Entry*, u8*, bool, float, Context*, Accessor);
 }
 
-// @decomp va=0x140af76e0 symbol=RenderRope_Dispatch_140AF76E0 status=matched name=C_OP_RenderRope::vfunc_51 subsys=particles
+// @decomp va=0x140af76e0 symbol=RenderRope_Dispatch_140AF76E0 status=cleaned name=C_OP_RenderRope::vfunc_51 subsys=particles
 extern "C" DECOMP_NOINLINE void RenderRope_Dispatch_140AF76E0(RenderRope* self, Entry* entry)
 {
     Collection* source = entry->particles;

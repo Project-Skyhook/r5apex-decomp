@@ -1,3 +1,4 @@
+// Server world: registers the CSpawner entity script class description.
 #include <intrin.h>
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
@@ -210,7 +211,7 @@ extern "C" void Method_140E68220();
 }
 using namespace ServerClass_CSpawner;
 
-// @decomp va=0x140e0b1a0 symbol=Register_CSpawner_140E0B1A0 status=matched name=sub_140e0b1a0 subsys=server_and_world
+// @decomp va=0x140e0b1a0 symbol=Register_CSpawner_140E0B1A0 status=cleaned name=Register_CSpawner subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Register_CSpawner_140E0B1A0()
 {
     bool& initialized = g_Registered_16A335FB4;

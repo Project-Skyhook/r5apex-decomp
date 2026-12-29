@@ -71,7 +71,7 @@ extern "C" void ApplyButtonScheme_1404986D0(CheckButton*, Scheme*);
 }
 
 
-// @decomp va=0x14049aac0 symbol=CheckButton_ApplyScheme_14049AAC0 status=matched name=vgui::CheckButton::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x14049aac0 symbol=CheckButton_ApplyScheme_14049AAC0 status=cleaned name=vgui::CheckButton::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void CheckButton_ApplyScheme_14049AAC0(CheckButton* button, Scheme* scheme)
 {
     ApplyButtonScheme_1404986D0(button, scheme);

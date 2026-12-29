@@ -1,3 +1,4 @@
+// Physics (QHull): qh_printhashtable — prints entries in the QHull ridge/facet hash table.
 #include <emmintrin.h>
 #include "tier0/platform.h"
 
@@ -32,7 +33,7 @@ extern "C" int SetSize_1405845C0(Set*);
 extern "C" Set* qh_hash_table;
 }
 
-// @decomp va=0x140583490 symbol=qh_printhashtable status=matched name=qh_printhashtable subsys=physics
+// @decomp va=0x140583490 symbol=qh_printhashtable status=cleaned name=qh_printhashtable subsys=physics
 extern "C" DECOMP_NOINLINE void qh_printhashtable(void* fp)
 {
     int j = 0, count = 0;

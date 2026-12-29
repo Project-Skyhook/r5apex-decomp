@@ -1,3 +1,4 @@
+// VGUI: updates selection state and broadcasts RadioButtonChecked for vgui::RadioButton.
 #include "tier0/platform.h"
 
 namespace
@@ -105,7 +106,7 @@ extern "C" KeyValues* CopyAction_140475760(KeyValues*);
 extern "C" void Button_SetSelected_140497B30(Button*, bool);
 }
 
-// @decomp va=0x1404d9330 symbol=RadioButton_SetSelected_1404D9330 status=matched name=vgui::RadioButton::SetSelected subsys=vgui_and_input
+// @decomp va=0x1404d9330 symbol=RadioButton_SetSelected_1404D9330 status=cleaned name=vgui::RadioButton::SetSelected subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void RadioButton_SetSelected_1404D9330(Button* self, bool selected)
 {
     if (selected == true)

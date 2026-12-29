@@ -1,3 +1,4 @@
+// VGUI: updates the active mouse cursor shape for vgui::Panel.
 #include "tier0/platform.h"
 
 namespace
@@ -116,7 +117,7 @@ static FORCEINLINE Group* Resolve(unsigned id)
 }
 }
 
-// @decomp va=0x1404c68c0 symbol=Panel_UpdateCursor_1404C68C0 status=matched name=vgui::Panel::UpdateCursor subsys=vgui_and_input
+// @decomp va=0x1404c68c0 symbol=Panel_UpdateCursor_1404C68C0 status=cleaned name=vgui::Panel::UpdateCursor subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_UpdateCursor_1404C68C0(Panel* self)
 {
     bool visible = self->methods->Visible(self);

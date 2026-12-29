@@ -1,3 +1,4 @@
+// Client entities: allocates and initializes a red-black tree node, growing pool storage when empty.
 #include <intrin.h>
 
 namespace
@@ -112,7 +113,7 @@ static __forceinline bool Grow(Tree& list)
 
 extern "C" Tree g_Tree_142323380;
 
-// @decomp va=0x140901170 symbol=NewTreeNode_140901170 status=matched name=sub_140901170 subsys=client_entities
+// @decomp va=0x140901170 symbol=NewTreeNode_140901170 status=cleaned name=NewTreeNode subsys=client_entities
 extern "C" Index NewTreeNode_140901170()
 {
     Tree* tree = &g_Tree_142323380;

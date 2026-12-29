@@ -1,3 +1,4 @@
+// VGUI: draws tick marks along a vgui::Slider track.
 #include "tier0/platform.h"
 
 namespace
@@ -40,7 +41,7 @@ static FORCEINLINE void DrawTicks(Slider* self, int& top, float spacing, float s
 }
 }
 
-// @decomp va=0x1404ed350 symbol=Slider_DrawTicks_1404ED350 status=matched name=vgui::Slider::DrawTicks subsys=vgui_and_input
+// @decomp va=0x1404ed350 symbol=Slider_DrawTicks_1404ED350 status=cleaned name=vgui::Slider::DrawTicks subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Slider_DrawTicks_1404ED350(Slider* self)
 {
     int x, y, width, height;

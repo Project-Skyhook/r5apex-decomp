@@ -1,3 +1,4 @@
+// VGUI: paints the background rectangle for vgui::Panel.
 #include "tier0/platform.h"
 
 namespace
@@ -72,7 +73,7 @@ static FORCEINLINE Panel* Resolve(s64 sibling)
 }
 }
 
-// @decomp va=0x1404c4590 symbol=Panel_PaintBackground_1404C4590 status=matched name=vgui::Panel::PaintBackground subsys=vgui_and_input
+// @decomp va=0x1404c4590 symbol=Panel_PaintBackground_1404C4590 status=cleaned name=vgui::Panel::PaintBackground subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_PaintBackground_1404C4590(Panel* self)
 {
     int width, height;

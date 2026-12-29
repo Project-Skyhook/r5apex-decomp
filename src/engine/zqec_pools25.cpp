@@ -1,3 +1,4 @@
+// Engine core: initializes fixed-size engine memory pools from configured limits.
 #include <intrin.h>
 #include <cstring>
 #include "tier0/platform.h"
@@ -80,7 +81,7 @@ static FORCEINLINE void InitPool(Pool& pool, byte*& buffer, Setting*& setting)
     *reinterpret_cast<unsigned*>(p) = count;
 }
 
-// @decomp va=0x140202960 symbol=InitPools_140202960 status=matched name=sub_140202960 subsys=engine_core
+// @decomp va=0x140202960 symbol=InitPools_140202960 status=cleaned name=InitPools subsys=engine_core
 extern "C" void InitPools_140202960()
 {
     InitPool<0x1A0>(g_Pool_1662EC5B8, g_Buffer_1660AD138, g_Limit_1417309E8);

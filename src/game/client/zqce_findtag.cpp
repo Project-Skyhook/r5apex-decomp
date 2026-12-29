@@ -1,3 +1,4 @@
+// Client entities: script query that locates an entity by name and tag.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -85,7 +86,7 @@ static FORCEINLINE Entity* Next(Entity* entity)
 }
 }
 
-// @decomp va=0x1408b3120 symbol=ScriptFindByNameAndTag_1408B3120 status=matched name=ScriptFindByNameAndTag subsys=client_entities
+// @decomp va=0x1408b3120 symbol=ScriptFindByNameAndTag_1408B3120 status=cleaned name=ScriptFindByNameAndTag subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptFindByNameAndTag_1408B3120(VM* vm)
 {
     if (vm->top - *reinterpret_cast<u32*>(vm->pad + 0x54) != 3)

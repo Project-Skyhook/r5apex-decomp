@@ -1,3 +1,4 @@
+// Material system: loads default video resolution and settings from config KeyValues.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -111,7 +112,7 @@ static FORCEINLINE int ReadInt(Key* value)
     }
 }
 
-// @decomp va=0x1403ba850 symbol=LoadVideoDefaults_1403BA850 status=matched subsys=files_and_rpak
+// @decomp va=0x1403ba850 symbol=LoadVideoDefaults_1403BA850 status=cleaned name=LoadVideoDefaults subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void LoadVideoDefaults_1403BA850()
 {
     Key* config = NewKey("config");

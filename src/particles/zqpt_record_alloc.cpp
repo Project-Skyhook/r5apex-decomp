@@ -1,3 +1,4 @@
+// Particles: allocates and initializes a index tree slot, growing pool storage when empty.
 #include "tier0/platform.h"
 
 namespace ParticleRecordTree
@@ -106,7 +107,7 @@ extern NodeTree<Node> g_Tree_1427BF0D0;
 }
 using namespace ParticleRecordTree;
 
-// @decomp va=0x140f40360 symbol=AllocTreeNode_140F40360 status=matched name=sub_140f40360 subsys=particles
+// @decomp va=0x140f40360 symbol=AllocTreeNode_140F40360 status=cleaned name=AllocTreeNode subsys=particles
 extern "C" DECOMP_NOINLINE u16 AllocTreeNode_140F40360()
 {
     auto self = &g_Tree_1427BF0D0;

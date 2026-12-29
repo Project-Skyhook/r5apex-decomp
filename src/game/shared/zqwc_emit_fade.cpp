@@ -158,7 +158,7 @@ struct PlayerMethods
     bool (*IsPlayer)(u8*);
 };
 
-// @decomp va=0x14103fdc0 symbol=EmitSoundToPlayerWithFadeIn_14103FDC0 status=matched name=sub_14103fdc0 subsys=weapons_and_combat
+// @decomp va=0x14103fdc0 symbol=EmitSoundToPlayerWithFadeIn_14103FDC0 status=cleaned name=EmitSoundToPlayerWithFadeIn subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float EmitSoundToPlayerWithFadeIn_14103FDC0(u8* self, u8* player, const char* name, float fadeTime)
 {
     if (!player || !(*reinterpret_cast<PlayerMethods**>(player))->IsPlayer(player))

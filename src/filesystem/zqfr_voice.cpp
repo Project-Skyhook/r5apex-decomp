@@ -1,3 +1,4 @@
+// Voice codec: implements DestroyVoiceCodec, DecodeVoicePacket.
 #include "tier0/platform.h"
 
 namespace
@@ -60,7 +61,7 @@ __forceinline void ResetFilter(Filter* filter)
 }
 }
 
-// @decomp va=0x140364510 symbol=DestroyVoiceCodec status=matched subsys=files_and_rpak
+// @decomp va=0x140364510 symbol=DestroyVoiceCodec status=cleaned name=DestroyVoiceCodec subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE Codec* DestroyVoiceCodec(Codec* self, unsigned flags)
 {
     self->methods = g_VoiceMethods_141354410;
@@ -95,7 +96,7 @@ extern "C" DECOMP_NOINLINE Codec* DestroyVoiceCodec(Codec* self, unsigned flags)
     return self;
 }
 
-// @decomp va=0x140364da0 symbol=DecodeVoicePacket status=matched subsys=files_and_rpak
+// @decomp va=0x140364da0 symbol=DecodeVoicePacket status=cleaned name=DecodeVoicePacket subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void DecodeVoicePacket(Codec* self, const u8* input, short* output)
 {
     auto& bits = self->bits;

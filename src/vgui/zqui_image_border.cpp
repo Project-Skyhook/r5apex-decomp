@@ -84,7 +84,7 @@ static FORCEINLINE int ReadInt(KeyValues* value)
 }
 
 
-// @decomp va=0x14051af00 symbol=ImageBorder_ApplyScheme_14051AF00 status=matched name=ImageBorder::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x14051af00 symbol=ImageBorder_ApplyScheme_14051AF00 status=cleaned name=ImageBorder::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ImageBorder_ApplyScheme_14051AF00(ImageBorder* self, void*, KeyValues* settings)
 {
     KeyValues* value = FindKey_1404744E0(settings, "backgroundtype", false);

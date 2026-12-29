@@ -1,3 +1,4 @@
+// Client entities: script query that locates an entity by target name.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -83,7 +84,7 @@ static FORCEINLINE Entity* Next(Entity* entity)
 }
 }
 
-// @decomp va=0x1408b2f50 symbol=ScriptFindByName_1408B2F50 status=matched name=ScriptFindByName subsys=client_entities
+// @decomp va=0x1408b2f50 symbol=ScriptFindByName_1408B2F50 status=cleaned name=ScriptFindByName subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptFindByName_1408B2F50(VM* vm)
 {
     if (vm->top - *reinterpret_cast<u32*>(vm->pad + 0x54) != 2)

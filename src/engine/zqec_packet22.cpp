@@ -1,3 +1,4 @@
+// Engine networking: validates and processes an incoming network packet against timing thresholds.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 #include <string.h>
@@ -93,7 +94,7 @@ static FORCEINLINE bool IsSet(const Address& addr)
     return _mm_cvtsi128_si64(_mm_cvtsi64_si128(diff)) != 0;
 }
 
-// @decomp va=0x1402630c0 symbol=ProcessPacket_1402630C0 status=matched name=sub_1402630c0 subsys=engine_core
+// @decomp va=0x1402630c0 symbol=ProcessPacket_1402630C0 status=cleaned name=ProcessPacket subsys=engine_core
 extern "C" void ProcessPacket_1402630C0(Channel* channel, Packet* packet)
 {
     MessageReader& reader = packet->reader;

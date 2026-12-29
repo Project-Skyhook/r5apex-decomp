@@ -166,7 +166,7 @@ struct EventSystem
 extern "C" EventSystem* g_events_14D4EC4C0;
 extern "C" u8* g_state_1427D6EE8;
 
-// @decomp va=0x141041930 symbol=EmitPositionSoundForPlayer_141041930 status=matched subsys=audio_and_miles
+// @decomp va=0x141041930 symbol=EmitPositionSoundForPlayer_141041930 status=cleaned name=EmitPositionSoundForPlayer subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE float EmitPositionSoundForPlayer_141041930(int phase, const Vector* origin, u8* player, const char* name)
 {
     _ReadWriteBarrier();

@@ -1,3 +1,4 @@
+// Server world: broadcasts a sound mix-layer trigger factor update.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -128,7 +129,7 @@ extern "C" void WriteBits_14046D130(void*, const void*, int);
 }
 using namespace MixLayer;
 
-// @decomp va=0x140c46f90 symbol=SetMixLayerTriggerFactor_140C46F90 status=matched name=sub_140c46f90 subsys=server_and_world
+// @decomp va=0x140c46f90 symbol=SetMixLayerTriggerFactor_140C46F90 status=cleaned name=SetMixLayerTriggerFactor subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetMixLayerTriggerFactor_140C46F90(const char* layer, const char* trigger, float factor)
 {
     Filter filter;

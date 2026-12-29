@@ -1,3 +1,4 @@
+// Engine core: opens and initializes a map resource by name.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <string.h>
@@ -53,7 +54,7 @@ FORCEINLINE void CloseMap()
 }
 }
 
-// @decomp va=0x14024c250 symbol=OpenMap_14024C250 status=matched name=sub_14024c250 subsys=engine_core
+// @decomp va=0x14024c250 symbol=OpenMap_14024C250 status=cleaned name=OpenMap subsys=engine_core
 extern "C" DECOMP_NOINLINE void OpenMap_14024C250(Map* map, const char* name)
 {
     if (++g_RefCount_14B37C510 > 1)

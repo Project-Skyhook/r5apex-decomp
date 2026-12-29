@@ -1,3 +1,4 @@
+// Voice codec: compresses PCM audio frames into an encoded output buffer.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -25,7 +26,7 @@ struct Encoder
 #define Minimum(a, b) ((a) < (b) ? (a) : (b))
 }
 
-// @decomp va=0x140364200 symbol=EncodeAudioFrames_140364200 status=matched name=VoiceCodec_Frame::Compress subsys=files_and_rpak
+// @decomp va=0x140364200 symbol=EncodeAudioFrames_140364200 status=cleaned name=VoiceCodec_Frame::Compress subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int EncodeAudioFrames_140364200(Encoder* encoder, const short* input, int count, byte* output, int capacity)
 {
     if (!encoder->codec)

@@ -1,3 +1,4 @@
+// Particles: clears lists and tears down the global particle manager.
 #include "tier0/platform.h"
 
 namespace
@@ -74,7 +75,7 @@ static FORCEINLINE void ClearArray(Vector (&lists)[N])
 }
 }
 
-// @decomp va=0x140b19e40 symbol=DestroyParticleManager_140B19E40 status=matched name=sub_140b19e40 subsys=particles
+// @decomp va=0x140b19e40 symbol=DestroyParticleManager_140B19E40 status=cleaned name=DestroyParticleManager subsys=particles
 extern "C" DECOMP_NOINLINE void DestroyParticleManager_140B19E40()
 {
     ShutdownParticleManager_140B1A260();

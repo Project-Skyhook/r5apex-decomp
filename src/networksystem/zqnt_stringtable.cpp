@@ -1,3 +1,4 @@
+// Network: deserializes an SVC_CreateStringTable message from a bitstream reader.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -124,7 +125,7 @@ struct CreateStringTable
     char storage[256];
 };
 
-// @decomp va=0x140359af0 symbol=CreateStringTable_Read_140359AF0 status=matched name=SVC_CreateStringTable::ReadFromBuffer subsys=network
+// @decomp va=0x140359af0 symbol=CreateStringTable_Read_140359AF0 status=cleaned name=SVC_CreateStringTable::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CreateStringTable_Read_140359AF0(CreateStringTable* msg, MessageReader* reader)
 {
     msg->name = msg->storage;

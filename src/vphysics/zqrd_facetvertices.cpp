@@ -1,3 +1,4 @@
+// Physics (QHull): qh_facetvertices — collects the unique vertices referenced by a facet set.
 #include "tier0/platform.h"
 
 namespace
@@ -64,7 +65,7 @@ __forceinline void Collect(Set*& result, Facet* f, int all)
 }
 }
 
-// @decomp va=0x140568ed0 symbol=FacetVertices_140568ED0 status=matched name=qh_facetvertices subsys=physics
+// @decomp va=0x140568ed0 symbol=FacetVertices_140568ED0 status=cleaned name=qh_facetvertices subsys=physics
 extern "C" DECOMP_NOINLINE Set* FacetVertices_140568ED0(Facet* list, Set* facets, int all)
 {
     ++qh_vertex_visit_14D4115CC;

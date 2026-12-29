@@ -1,3 +1,4 @@
+// Material system: copies material parameter KeyValues between definitions.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -61,7 +62,7 @@ static FORCEINLINE Key* FindValue(Key* key)
     return key;
 }
 
-// @decomp va=0x1403af800 symbol=CopyMaterialValues_1403AF800 status=matched subsys=files_and_rpak
+// @decomp va=0x1403af800 symbol=CopyMaterialValues_1403AF800 status=cleaned name=CopyMaterialValues subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CopyMaterialValues_1403AF800(Key* source, Key* dest)
 {
     for (Key* key = FindValue(source ? source->child : nullptr); key; key = FindValue(Key::Next(key)))

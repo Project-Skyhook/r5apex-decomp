@@ -1,3 +1,4 @@
+// Client entities: std:: algorithm median-guess partition instantiation for client distance partition.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
@@ -33,5 +34,5 @@ struct Compare
 auto g_KeepSort = &std::_Sort_unchecked<Item*, Compare>;
 }
 
-// @decomp va=0x1409000d0 symbol=??$_Partition_by_median_guess_unchecked@PEAUItem@ClientDistancePartition@@UCompare@2@@std@@YA?AU?$pair@PEAUItem@ClientDistancePartition@@PEAU12@@0@PEAUItem@ClientDistancePartition@@0UCompare@3@@Z status=matched name=Partition_by_median_guess_unchecked subsys=client_entities
+// @decomp va=0x1409000d0 symbol=??$_Partition_by_median_guess_unchecked@PEAUItem@ClientDistancePartition@@UCompare@2@@std@@YA?AU?$pair@PEAUItem@ClientDistancePartition@@PEAU12@@0@PEAUItem@ClientDistancePartition@@0UCompare@3@@Z status=cleaned name=Partition_by_median_guess_unchecked subsys=client_entities
 

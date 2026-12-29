@@ -1,3 +1,4 @@
+// Particles: script binding that resolves a string name to its index.
 #include "tier0/platform.h"
 
 namespace
@@ -92,7 +93,7 @@ static FORCEINLINE bool GetString(VM* vm, int index, const char** output)
 
 }
 
-// @decomp va=0x140b21920 symbol=FindStringIndex_140B21920 status=matched name=sub_140b21920 subsys=particles
+// @decomp va=0x140b21920 symbol=FindStringIndex_140B21920 status=cleaned name=FindStringIndex subsys=particles
 extern "C" DECOMP_NOINLINE int FindStringIndex_140B21920(VM* vm)
 {
     int start = 0;

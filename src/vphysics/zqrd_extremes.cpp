@@ -1,3 +1,4 @@
+// Physics (QHull): qh_printextremes_2d — prints extreme vertices of a 2D convex hull.
 #include "tier0/platform.h"
 
 namespace
@@ -71,7 +72,7 @@ __forceinline void PrintExtreme(void* fp, Vertex* v)
 }
 }
 
-// @decomp va=0x14056c760 symbol=qh_printextremes_2d status=matched name=qh_printextremes_2d subsys=physics
+// @decomp va=0x14056c760 symbol=qh_printextremes_2d status=cleaned name=qh_printextremes_2d subsys=physics
 extern "C" DECOMP_NOINLINE void qh_printextremes_2d(void* fp, Facet* list, Set* facets, int all)
 {
     if (!fp)

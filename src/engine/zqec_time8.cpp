@@ -1,3 +1,4 @@
+// Engine core: resets timed accumulator state fields to defaults.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -51,7 +52,7 @@ FORCEINLINE s64 Milliseconds()
 }
 }
 
-// @decomp va=0x14020cea0 symbol=ResetTimedState_14020CEA0 status=matched name=sub_14020cea0 subsys=engine_core
+// @decomp va=0x14020cea0 symbol=ResetTimedState_14020CEA0 status=cleaned name=ResetTimedState subsys=engine_core
 extern "C" DECOMP_NOINLINE void ResetTimedState_14020CEA0(State* __restrict state)
 {
     state->ticks = 0;

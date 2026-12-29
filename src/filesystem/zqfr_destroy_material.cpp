@@ -1,3 +1,4 @@
+// Material system: tears down a material object and optionally frees its storage.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -96,7 +97,7 @@ static FORCEINLINE void Purge(Material* mat)
 }
 }
 
-// @decomp va=0x1403ab7d0 symbol=DestroyMaterial_1403AB7D0 status=matched subsys=files_and_rpak
+// @decomp va=0x1403ab7d0 symbol=DestroyMaterial_1403AB7D0 status=cleaned name=DestroyMaterial subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE Material* DestroyMaterial_1403AB7D0(Material* mat, unsigned flags)
 {
     mat->vtable = g_MaterialVtable_1413585D8;

@@ -1,3 +1,4 @@
+// Client entities: initializes client entity state fields and links the owner entity.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -66,7 +67,7 @@ extern "C" void SetEntryCount_140600780(ClientEntity*, int);
 extern "C" void ResetClientEntry_14091E100(ClientState*, int);
 }
 
-// @decomp va=0x14091d680 symbol=ClientState_Init_14091D680 status=matched name=ClientState_Init subsys=client_entities
+// @decomp va=0x14091d680 symbol=ClientState_Init_14091D680 status=cleaned name=ClientState_Init subsys=client_entities
 extern "C" DECOMP_NOINLINE ClientState* ClientState_Init_14091D680(ClientState* state, ClientEntity* entity)
 {
     memset(state->handles, -1, sizeof(state->handles) - 2);

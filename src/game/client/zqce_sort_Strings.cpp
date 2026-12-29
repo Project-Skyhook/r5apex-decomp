@@ -1,3 +1,4 @@
+// Client entities: case-insensitive introsort for client string records.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
@@ -66,7 +67,7 @@ namespace ClientStrings
 {
 auto g_KeepItemPopHeap = &std::_Pop_heap_hole_by_index<Item*, Item, Compare>;
 
-// @decomp va=0x140900d30 symbol=SortClientStrings_140900D30 status=matched name=SortClientStrings subsys=client_entities
+// @decomp va=0x140900d30 symbol=SortClientStrings_140900D30 status=cleaned name=SortClientStrings subsys=client_entities
 extern "C" DECOMP_NOINLINE void SortClientStrings_140900D30(Item* first, Item* last, ptrdiff_t ideal, Compare pred)
 {
     ptrdiff_t count;

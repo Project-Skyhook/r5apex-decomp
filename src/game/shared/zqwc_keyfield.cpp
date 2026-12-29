@@ -1,3 +1,4 @@
+// Weapons and combat: client and server implementations for weapon info key field.
 #include <intrin.h>
 #include <cstring>
 #include "tier0/platform.h"
@@ -107,7 +108,7 @@ static FORCEINLINE Value ReadField(Value& result, WeaponInfo* info, const char* 
 }
 }
 
-// @decomp va=0x140fe2ea0 symbol=WeaponInfo_KeyField_140FE2EA0 status=matched name=sub_140fe2ea0 subsys=weapons_and_combat
+// @decomp va=0x140fe2ea0 symbol=WeaponInfo_KeyField_140FE2EA0 status=cleaned name=WeaponInfo_KeyField subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int WeaponInfo_KeyField_140FE2EA0(VM* vm)
 {
     void* receiver;
@@ -119,7 +120,7 @@ extern "C" DECOMP_NOINLINE int WeaponInfo_KeyField_140FE2EA0(VM* vm)
     return PushResult(vm, ReadField(output, info, key));
 }
 
-// @decomp va=0x1410263b0 symbol=WeaponInfo_KeyField_1410263B0 status=matched name=sub_1410263b0 subsys=weapons_and_combat
+// @decomp va=0x1410263b0 symbol=WeaponInfo_KeyField_1410263B0 status=cleaned name=WeaponInfo_KeyField subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int WeaponInfo_KeyField_1410263B0(VM* vm)
 {
     void* receiver;

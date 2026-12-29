@@ -1,3 +1,4 @@
+// Network: parses a boolean token (true/false) from a text parser.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -75,7 +76,7 @@ static FORCEINLINE bool AtEnd(Parser *p)
 }
 }
 
-// @decomp va=0x140301a40 symbol=ParseBoolean_140301A40 status=matched name=sub_140301a40 subsys=network
+// @decomp va=0x140301a40 symbol=ParseBoolean_140301A40 status=cleaned name=ParseBoolean subsys=network
 extern "C" DECOMP_NOINLINE bool ParseBoolean_140301A40(Parser *p)
 {
     Token value;

@@ -1,3 +1,4 @@
+// Material system: merges insert and replace KeyValues patch sections into a material.
 #include "tier0/platform.h"
 
 namespace KeyValueTree
@@ -93,7 +94,7 @@ static FORCEINLINE Key* EnsurePatchSection(Key* parent, const char* name)
     return node;
 }
 
-// @decomp va=0x1403afa40 symbol=MergeMaterialPatchSections status=matched subsys=files_and_rpak
+// @decomp va=0x1403afa40 symbol=MergeMaterialPatchSections status=cleaned name=MergeMaterialPatchSections subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void MergeMaterialPatchSections(Key* source, Key* dest)
 {
     Key* insert = EnsurePatchSection(dest, "insert");

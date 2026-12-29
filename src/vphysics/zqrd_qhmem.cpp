@@ -1,3 +1,4 @@
+// Physics (QHull): qh_memalloc — allocates a block from the QHull quick-memory pool or heap.
 #include "tier0/platform.h"
 
 namespace
@@ -51,7 +52,7 @@ static FORCEINLINE byte* Allocate(size_t size)
 }
 }
 
-// @decomp va=0x140572950 symbol=qh_memalloc status=matched name=qh_memalloc subsys=physics
+// @decomp va=0x140572950 symbol=qh_memalloc status=cleaned name=qh_memalloc subsys=physics
 extern "C" DECOMP_NOINLINE void* qh_memalloc(int size)
 {
     if (static_cast<unsigned>(size) <= static_cast<unsigned>(qhmem_LASTsize))

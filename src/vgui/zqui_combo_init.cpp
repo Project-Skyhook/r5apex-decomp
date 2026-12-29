@@ -1,3 +1,4 @@
+// VGUI: constructs a vgui::ComboBox control and registers its default handlers.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -149,7 +150,7 @@ static bool g_SetText_1696CC70B;
 extern "C" void SetText_140496BE8();
 }
 
-// @decomp va=0x14049b3c0 symbol=ComboBox_Init_14049B3C0 status=matched name=ComboBox::ComboBox subsys=vgui_and_input
+// @decomp va=0x14049b3c0 symbol=ComboBox_Init_14049B3C0 status=cleaned name=ComboBox::ComboBox subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE ComboBox* ComboBox_Init_14049B3C0(ComboBox* self, void* parent, const char* name, int lines, bool editable)
 {
     TextEntry_Init_1404EF2C0(self, parent, name);

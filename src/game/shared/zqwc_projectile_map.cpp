@@ -82,7 +82,7 @@ extern "C" void Input_140C94D20();
 extern "C" void Input_140FAEF60();
 extern "C" void Input_140FAD340();
 
-// @decomp va=0x140fa8980 symbol=GetProjectileDataMap status=matched name=GetProjectileDataMap subsys=weapons_and_combat
+// @decomp va=0x140fa8980 symbol=GetProjectileDataMap status=cleaned name=GetProjectileDataMap subsys=weapons_and_combat
 extern "C" Map* GetProjectileDataMap(char* storage)
 {
     static Names names = { "CProjectile", 11, nullptr, 0, 0, 0 };

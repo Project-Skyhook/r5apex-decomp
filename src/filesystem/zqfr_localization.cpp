@@ -1,3 +1,4 @@
+// Localization: loads a list of localization string files from the GAME search path.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ __forceinline char* NextToken(char*& text, const char* separators)
 }
 }
 
-// @decomp va=0x1403a3ac0 symbol=LoadLocalizationList status=matched subsys=files_and_rpak
+// @decomp va=0x1403a3ac0 symbol=LoadLocalizationList status=cleaned name=LoadLocalizationList subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void LoadLocalizationList(void* self, const char* path)
 {
     auto*& fs = g_FileSystem_14D40B390;

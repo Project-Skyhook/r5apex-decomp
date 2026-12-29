@@ -1,3 +1,4 @@
+// Physics: appends a weighted entry to a dynamic vector.
 #include <intrin.h>
 // CUtlMemory / CUtlVector growth and insertion helpers.
 
@@ -104,7 +105,7 @@ extern "C" TailVector<16> g_WeightedEntries_141F12240;
 extern "C" float g_ActiveWeight_141F121DC;
 }
 
-// @decomp va=0x1405ab1c0 symbol=AddWeightedEntry_1405AB1C0 status=matched name=sub_1405ab1c0 subsys=physics
+// @decomp va=0x1405ab1c0 symbol=AddWeightedEntry_1405AB1C0 status=cleaned name=AddWeightedEntry subsys=physics
 extern "C" DECOMP_NOINLINE void AddWeightedEntry_1405AB1C0(void* item, float weight, bool active)
 {
     WeightedEntry value = { item, weight, active };

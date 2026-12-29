@@ -1,3 +1,4 @@
+// RUI: script binding that creates an RUI instance from an asset name.
 #include "tier0/platform.h"
 
 namespace
@@ -58,7 +59,7 @@ static FORCEINLINE const char* AssetArgument(VM* vm)
 }
 }
 
-// @decomp va=0x140721340 symbol=ScriptCreateRui status=matched subsys=files_and_rpak
+// @decomp va=0x140721340 symbol=ScriptCreateRui status=cleaned name=ScriptCreateRui subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int ScriptCreateRui(VM* vm)
 {
     const char* name = AssetArgument(vm);

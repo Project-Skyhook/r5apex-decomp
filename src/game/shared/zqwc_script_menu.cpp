@@ -1,3 +1,4 @@
+// Weapons and combat: constructs and initializes a ScriptMenu panel.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -139,7 +140,7 @@ static bool g_AnimationsRegistered_1696F11D0;
 static bool g_VariablesRegistered_1696F11D2;
 }
 
-// @decomp va=0x140a23da0 symbol=ScriptMenu_Init_140A23DA0 status=matched name=ScriptMenu_Init subsys=weapons_and_combat
+// @decomp va=0x140a23da0 symbol=ScriptMenu_Init_140A23DA0 status=cleaned name=ScriptMenu_Init subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE ScriptMenu* ScriptMenu_Init_140A23DA0(ScriptMenu* self, void* parent, const char* name)
 {
     Frame_Init_1404A3B70(self, parent, name, true, false);

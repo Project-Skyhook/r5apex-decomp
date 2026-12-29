@@ -123,7 +123,7 @@ struct Selection
     RecordVector<8> candidates;
 };
 
-// @decomp va=0x140b3d4d0 symbol=SelectForUpdate_140B3D4D0 status=matched name=sub_140b3d4d0 subsys=particles
+// @decomp va=0x140b3d4d0 symbol=SelectForUpdate_140B3D4D0 status=cleaned name=SelectForUpdate subsys=particles
 extern "C" DECOMP_NOINLINE void SelectForUpdate_140B3D4D0(Selection* __restrict self)
 {
     self->active.m_Size = 0;

@@ -1,3 +1,4 @@
+// Server world: replaces a script reference slot while releasing the prior entry.
 // @decomp-flags /Os
 #include "tier0/platform.h"
 
@@ -18,7 +19,7 @@ static FORCEINLINE byte* RefTable(VM* vm)
 }
 using namespace ScriptRefs;
 
-// @decomp va=0x140e0cd20 symbol=SetScriptRef_140E0CD20 status=matched name=SetScriptRef_140E0CD20 subsys=server_and_world
+// @decomp va=0x140e0cd20 symbol=SetScriptRef_140E0CD20 status=cleaned name=SetScriptRef subsys=server_and_world
 extern "C" void SetScriptRef_140E0CD20(byte* self, Entry* ref)
 {
     Entry*& slot = *reinterpret_cast<Entry**>(self + 0xb18);

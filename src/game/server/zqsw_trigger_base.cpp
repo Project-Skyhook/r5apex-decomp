@@ -1,3 +1,4 @@
+// Server world: destroys a CBaseTrigger instance, its outputs, and base entity state.
 #include "tier0/platform.h"
 
 // ---------------------------------------------------------------------------
@@ -84,7 +85,7 @@ extern "C" byte methods_141537FF0[];
 extern "C" byte* vm_14D4EA680;
 extern "C" void Release_140B34440(byte*, void*);
 
-// @decomp va=0x140e26bd0 symbol=DestroyBase_140E26BD0 status=matched name=CBaseTrigger::Destructor subsys=server_and_world
+// @decomp va=0x140e26bd0 symbol=DestroyBase_140E26BD0 status=cleaned name=CBaseTrigger::Destructor subsys=server_and_world
 extern "C" void DestroyBase_140E26BD0(BaseTrigger* self)
 {
     self->vtable = methods_141537FF0;

@@ -121,7 +121,7 @@ static FORCEINLINE void Set(CombatEntity* self, int offset, T value)
     }
 }
 
-// @decomp va=0x140fd18c0 symbol=InitCombatEntity_140FD18C0 status=matched name=sub_140fd18c0 subsys=weapons_and_combat
+// @decomp va=0x140fd18c0 symbol=InitCombatEntity_140FD18C0 status=cleaned name=InitCombatEntity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE CombatEntity* InitCombatEntity_140FD18C0(CombatEntity* self)
 {
     InitBase_140CE3770(self, 0);

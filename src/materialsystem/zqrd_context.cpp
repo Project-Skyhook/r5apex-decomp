@@ -1,3 +1,4 @@
+// Rendering: copies render context state and backing arrays.
 // @decomp-ltcg
 #include <string.h>
 
@@ -75,7 +76,7 @@ extern "C" int PushState_1403D4C30(Stack<State>*, const State*);
 extern "C" int PushPlane_1403D4DC0(Stack<Plane>*, const Plane*);
 }
 
-// @decomp va=0x1403d2590 symbol=CopyContext_1403D2590 status=matched name=sub_1403d2590 subsys=rendering
+// @decomp va=0x1403d2590 symbol=CopyContext_1403D2590 status=cleaned name=CopyContext subsys=rendering
 extern "C" DECOMP_NOINLINE void CopyContext_1403D2590(Context* dst, const Context* src)
 {
     dst->target = src->target;

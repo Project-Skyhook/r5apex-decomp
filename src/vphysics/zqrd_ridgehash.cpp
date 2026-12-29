@@ -1,3 +1,4 @@
+// Physics (QHull): finds a matching ridge entry in the ridge hash table.
 #include "tier0/platform.h"
 
 namespace
@@ -50,7 +51,7 @@ static FORCEINLINE bool MatchVertices(Set* first, Set* second, void* skip, void*
 }
 }
 
-// @decomp va=0x1405756a0 symbol=FindMatchingRidge_1405756A0 status=matched name=FindMatchingRidge subsys=physics
+// @decomp va=0x1405756a0 symbol=FindMatchingRidge_1405756A0 status=cleaned name=FindMatchingRidge subsys=physics
 extern "C" DECOMP_NOINLINE Ridge* FindMatchingRidge_1405756A0(Set* table, int size, Ridge* ridge, void* skip, void* other, int* __restrict slot)
 {
     ++qh_lookup_14D4119A8;

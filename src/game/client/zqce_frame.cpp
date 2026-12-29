@@ -71,7 +71,7 @@ extern "C" void CloseFlyout_14093BD40(Flyout*, Panel*);
 extern "C" int GetMode_14092B210(void*);
 extern "C" void Panel_OnClose_1404A7610(Panel*, int);
 
-// @decomp va=0x140927da0 symbol=BaseModFrame_OnClose_140927DA0 status=matched name=BaseModUI::CBaseModFrame::vfunc_110 subsys=client_entities
+// @decomp va=0x140927da0 symbol=BaseModFrame_OnClose_140927DA0 status=cleaned name=BaseModUI::CBaseModFrame::vfunc_110 subsys=client_entities
 extern "C" void BaseModFrame_OnClose_140927DA0(Panel* panel, int reason) {
     g_InputContext_1422D0710.methods->SetCapture(&g_InputContext_1422D0710, nullptr);
     if (panel->footerText) {

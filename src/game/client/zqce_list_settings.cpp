@@ -1,3 +1,4 @@
+// Client UI: applies KeyValues settings to a PlayerListItem panel.
 #include "tier0/platform.h"
 
 namespace ClientListSettings
@@ -67,7 +68,7 @@ static FORCEINLINE Panel* FindControl(Panel* panel, const char* name, const void
     return DynamicCast_14119FA5C(FindChild(panel, name), 0, &g_PanelType_1428825B0, type, 0);
 }
 
-// @decomp va=0x140932140 symbol=PlayerListItem_ApplySettings status=matched name=PlayerListItem::ApplySettings subsys=client_entities
+// @decomp va=0x140932140 symbol=PlayerListItem_ApplySettings status=cleaned name=PlayerListItem::ApplySettings subsys=client_entities
 extern "C" DECOMP_NOINLINE void PlayerListItem_ApplySettings(Panel* self, void* settings)
 {
     BaseApplySettings_140946BF0(self, settings);

@@ -1,3 +1,4 @@
+// Physics (QHull): prints summary statistics for a hull run.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <float.h>
@@ -24,7 +25,7 @@ static FORCEINLINE void FinishDeviation(double* moments, int samples)
     moments[1] = Sqrt_1411CE2F8(moments[1] / samples - mean * mean);
 }
 
-// @decomp va=0x140587980 symbol=PrintStats_140587980 status=matched name=PrintStats subsys=physics
+// @decomp va=0x140587980 symbol=PrintStats_140587980 status=cleaned name=PrintStats subsys=physics
 extern "C" DECOMP_NOINLINE void PrintStats_140587980(void* fp, const char* message)
 {
     if (!fp)

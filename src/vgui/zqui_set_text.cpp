@@ -1,3 +1,4 @@
+// VGUI: sets narrow or localized text content on vgui::TextEntry.
 // @decomp-flags /Od /fp:precise
 #include "tier0/platform.h"
 #include <string.h>
@@ -38,7 +39,7 @@ extern "C" Allocator* CreateGlobalMemAlloc();
 extern "C" wchar_t* Alloc_1401B31C0(size_t);
 }
 
-// @decomp va=0x1404f0410 symbol=TextEntry_SetText_1404F0410 status=matched name=shared_vfunc_4f0410 subsys=vgui_and_input
+// @decomp va=0x1404f0410 symbol=TextEntry_SetText_1404F0410 status=cleaned name=TextEntry_SetText subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_SetText_1404F0410(TextEntry* self, const char* text)
 {
     if (!text)

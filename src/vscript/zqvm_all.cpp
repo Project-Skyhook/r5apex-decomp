@@ -1,3 +1,4 @@
+// Origin SDK: synchronously queries all game info entries.
 // @decomp-flags /EHsc /fp:precise
 #include "tier0/platform.h"
 #include <string.h>
@@ -93,7 +94,7 @@ namespace OriginAll
     extern u64 Register_1410AF430(SDK*, int, Vector*);
     extern void Append_1410A56B0(Vector*, const Text*);
 
-    // @decomp va=0x1410abf90 symbol=OriginGetAllGameInfoSync status=matched name=OriginSDK::GetAllGameInfoSync subsys=squirrel_vm
+    // @decomp va=0x1410abf90 symbol=OriginGetAllGameInfoSync status=cleaned name=OriginSDK::GetAllGameInfoSync subsys=squirrel_vm
     extern "C" int OriginGetAllGameInfoSync(SDK* sdk, GameInfo* output, u64* handle)
     {
         constexpr auto method = "Origin::OriginSDK::GetAllGameInfoSync";

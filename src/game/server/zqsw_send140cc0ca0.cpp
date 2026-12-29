@@ -1,3 +1,4 @@
+// Server world: registers DT_BaseAnimating network send-table properties.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -194,7 +195,7 @@ extern "C" Table SendTable_1423A44F0;
 }
 using namespace Send_DT_BaseAnimating;
 
-// @decomp va=0x140cc0ca0 symbol=SendInit_DT_BaseAnimating status=matched name=sub_140cc0ca0 subsys=server_and_world
+// @decomp va=0x140cc0ca0 symbol=SendInit_DT_BaseAnimating status=cleaned name=SendInit_DT_BaseAnimating subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_BaseAnimating()
 {
     static Property props[] = {

@@ -1,3 +1,4 @@
+// Origin SDK: synchronously reads an enumeration response.
 #include "tier0/platform.h"
 
 namespace
@@ -29,7 +30,7 @@ constexpr const char* source = R"(c:\depot\r5dev\thirdparty\origin-10.6.2.7\src\
 constexpr const char* method = "Origin::OriginSDK::ReadEnumerationSync";
 }
 
-// @decomp va=0x1410b2610 symbol=OriginReadEnumerationSync status=matched name=OriginReadEnumerationSync subsys=squirrel_vm
+// @decomp va=0x1410b2610 symbol=OriginReadEnumerationSync status=cleaned name=OriginReadEnumerationSync subsys=squirrel_vm
 extern "C" int OriginReadEnumerationSync(void* sdk, Handle* h, void* buffer, size_t size, size_t start, size_t count, size_t* result)
 {
     if (!OriginValidate_1410AEE50(sdk, h))

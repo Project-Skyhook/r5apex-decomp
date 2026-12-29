@@ -1,3 +1,4 @@
+// Particles: checks whether one entity lies within another entity facing range.
 // @decomp-remove-flags /GT /fp:fast
 // @decomp-flags /fp:precise /GA
 #include "tier0/platform.h"
@@ -67,7 +68,7 @@ struct Entity
 extern "C" void CalcAbsPosition_140D00790(Entity*);
 }
 
-// @decomp va=0x140f512a0 symbol=CheckFacingRange_140F512A0 status=matched name=CheckFacingRange subsys=particles
+// @decomp va=0x140f512a0 symbol=CheckFacingRange_140F512A0 status=cleaned name=CheckFacingRange subsys=particles
 extern "C" DECOMP_NOINLINE bool CheckFacingRange_140F512A0(Entity* self, Entity* other)
 {
     static float opposite = _mm_cvtss_f32(FastSinCos(3.14159265f));

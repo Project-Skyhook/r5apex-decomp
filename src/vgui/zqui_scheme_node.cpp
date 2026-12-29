@@ -1,3 +1,4 @@
+// VGUI: allocates and initializes a red-black tree record, growing pool storage when empty.
 // @decomp-ltcg
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -102,7 +103,7 @@ struct Tree
 };
 }
 
-// @decomp va=0x14052ea30 symbol=AllocateTreeRecord_14052EA30 status=matched name=sub_14052ea30 subsys=vgui_and_input
+// @decomp va=0x14052ea30 symbol=AllocateTreeRecord_14052EA30 status=cleaned name=AllocateTreeRecord subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE u16 AllocateTreeRecord_14052EA30(Tree* tree)
 {
     u16 index;

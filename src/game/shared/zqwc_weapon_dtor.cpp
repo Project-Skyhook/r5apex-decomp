@@ -1,3 +1,4 @@
+// Weapons and combat: unlinks a weapon from tracking lists, resets effects, and destroys base state.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -82,7 +83,7 @@ static FORCEINLINE void Unlink(TurretList& list, u16 index)
 }
 }
 
-// @decomp va=0x140ffad20 symbol=WeaponDtor_140FFAD20 status=matched name=sub_140ffad20 subsys=weapons_and_combat
+// @decomp va=0x140ffad20 symbol=WeaponDtor_140FFAD20 status=cleaned name=WeaponDtor subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void WeaponDtor_140FFAD20(Weapon* weapon)
 {
     weapon->methods = g_Methods_1415AA678;

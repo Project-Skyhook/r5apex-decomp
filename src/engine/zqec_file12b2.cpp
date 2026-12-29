@@ -1,3 +1,4 @@
+// Engine core: formats a launch command line string for a given file name.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -81,7 +82,7 @@ extern "C"
 }
 }
 
-// @decomp va=0x14044baa0 symbol=CommandForFile_14044BAA0 status=matched name=sub_14044baa0 subsys=engine_core
+// @decomp va=0x14044baa0 symbol=CommandForFile_14044BAA0 status=cleaned name=CommandForFile subsys=engine_core
 extern "C" DECOMP_NOINLINE const char* CommandForFile_14044BAA0(const char* name)
 {
     const char* result = nullptr;

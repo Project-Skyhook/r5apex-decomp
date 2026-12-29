@@ -1,3 +1,4 @@
+// Physics (QHull): prints facet ridge listings and counts.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -39,7 +40,7 @@ extern "C" int SkipFacet_1405726D0(Facet*);
 
 }
 
-// @decomp va=0x14056c250 symbol=PrintRidges_14056C250 status=matched name=PrintRidges subsys=physics
+// @decomp va=0x14056c250 symbol=PrintRidges_14056C250 status=cleaned name=PrintRidges subsys=physics
 extern "C" DECOMP_NOINLINE void PrintRidges_14056C250(void* fp, Facet* f, int* out, int all, int count)
 {
     if ((!all && SkipFacet_1405726D0(f)) || qh_skip_14D410BE0 ||

@@ -1,3 +1,4 @@
+// Server world: parses KeyValues properties (such as color/color2) for CGameText.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -61,7 +62,7 @@ static DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right
 }
 extern "C" bool BaseKey_140B5B2E0(byte*, const char*, const char*);
 
-// @decomp va=0x140d69690 symbol=GameTextKey_140D69690 status=matched name=CGameText::vfunc_27 subsys=server_and_world
+// @decomp va=0x140d69690 symbol=GameTextKey_140D69690 status=cleaned name=CGameText::vfunc_27 subsys=server_and_world
 extern "C" bool GameTextKey_140D69690(byte* self, const char* key, const char* value)
 {
     int rgba[4];

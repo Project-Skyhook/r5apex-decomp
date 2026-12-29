@@ -115,7 +115,7 @@ extern "C" void FnvTable_LookupReq_14103e2f0(const char*, u64*, float*);
 extern "C" void Apply_14103DA70(u64, void*, float, void*);
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 
-// @decomp va=0x1410401b0 symbol=FadeOutEntitySound_1410401B0 status=matched subsys=audio_and_miles
+// @decomp va=0x1410401b0 symbol=FadeOutEntitySound_1410401B0 status=cleaned name=FadeOutEntitySound subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void FadeOutEntitySound_1410401B0(void* self, const char* name, float fadeTime)
 {
     if (!self)

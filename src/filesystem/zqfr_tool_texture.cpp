@@ -1,3 +1,4 @@
+// Material system: resolves the tool texture name for a material.
 #include <intrin.h>
 #include <cstring>
 #include "tier0/platform.h"
@@ -70,7 +71,7 @@ static FORCEINLINE u16 Find(Material* self)
 }
 }
 
-// @decomp va=0x1403ae080 symbol=Material_ToolTexture_1403AE080 status=matched subsys=files_and_rpak
+// @decomp va=0x1403ae080 symbol=Material_ToolTexture_1403AE080 status=cleaned name=Material_ToolTexture subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE const char* Material_ToolTexture_1403AE080(Material* self)
 {
     Prepare(self);

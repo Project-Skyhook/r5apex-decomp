@@ -1,3 +1,4 @@
+// VGUI: paints a vgui::Bitmap via the surface interface.
 #include "tier0/platform.h"
 
 namespace
@@ -43,7 +44,7 @@ extern "C" Surface* g_Surface_14D410958;
 extern "C" void Load_14052A150(Bitmap*);
 }
 
-// @decomp va=0x140529e30 symbol=Bitmap_Paint_140529E30 status=matched name=vgui::Bitmap::vfunc_0 subsys=vgui_and_input
+// @decomp va=0x140529e30 symbol=Bitmap_Paint_140529E30 status=cleaned name=vgui::Bitmap::vfunc_0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Bitmap_Paint_140529E30(Bitmap* self)
 {
     if (!self->visible)

@@ -1,3 +1,4 @@
+// Engine core: updates a running CRC-32 checksum over an input byte buffer.
 #include "tier0/platform.h"
 
 extern "C" const u32 g_CrcTable_141314540[256];
@@ -7,7 +8,7 @@ static FORCEINLINE u32 UpdateByte(u32 crc, u8 value)
     return g_CrcTable_141314540[size_t(value) ^ u8(crc)] ^ (crc >> 8);
 }
 
-// @decomp va=0x14046dee0 symbol=CRC32_ProcessBuffer_14046DEE0 status=matched name=sub_14046dee0 subsys=engine_core
+// @decomp va=0x14046dee0 symbol=CRC32_ProcessBuffer_14046DEE0 status=cleaned name=CRC32_ProcessBuffer subsys=engine_core
 extern "C" DECOMP_NOINLINE void CRC32_ProcessBuffer_14046DEE0(u32* state, const void* buffer, size_t length)
 {
     u32 crc = *state;

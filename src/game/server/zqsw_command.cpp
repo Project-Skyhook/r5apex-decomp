@@ -1,3 +1,4 @@
+// Server world: copies a ServerCommandRecord value.
 #include "tier0/platform.h"
 
 namespace ServerCommandAssign {
@@ -18,7 +19,7 @@ struct ServerCommandRecord {
     u32 m_1bc,m_1c0,m_1c4,m_1c8,m_1cc,m_1d0,m_1d4,m_1d8;
     ServerCommandRecord* Assign(const ServerCommandRecord& rhs);
 };
-// @decomp va=0x140c3be20 symbol=?Assign@ServerCommandRecord@ServerCommandAssign@@QEAAPEAU12@AEBU12@@Z status=matched name=ServerCommandRecord::Assign subsys=server_and_world
+// @decomp va=0x140c3be20 symbol=?Assign@ServerCommandRecord@ServerCommandAssign@@QEAAPEAU12@AEBU12@@Z status=cleaned name=ServerCommandRecord::Assign subsys=server_and_world
 DECOMP_NOINLINE ServerCommandRecord* ServerCommandRecord::Assign(const ServerCommandRecord& rhs) {
     if (this != &rhs) {
         m_00 = rhs.m_00; m_04 = rhs.m_04; m_08 = rhs.m_08; m_0c = rhs.m_0c;

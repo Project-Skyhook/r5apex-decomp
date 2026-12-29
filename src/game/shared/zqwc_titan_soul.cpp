@@ -1,3 +1,4 @@
+// Titan NPC: constructs and initializes a TitanSoul entity and its vtable.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -122,7 +123,7 @@ static FORCEINLINE void Changed(TitanSoul* self)
         _InterlockedOr16(&g_ChangeLists_14D4EC368[15]->flags[index], 0x200);
 }
 
-// @decomp va=0x141035990 symbol=InitTitanSoul_141035990 status=matched name=sub_141035990 subsys=weapons_and_combat
+// @decomp va=0x141035990 symbol=InitTitanSoul_141035990 status=cleaned name=InitTitanSoul subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE TitanSoul* InitTitanSoul_141035990(TitanSoul* self)
 {
     InitBase_140CE3770(self, 0);

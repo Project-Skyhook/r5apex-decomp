@@ -1,3 +1,4 @@
+// Client entities: allocates and initializes a registered client entity instance.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -83,7 +84,7 @@ static FORCEINLINE void Grow(RegisteredEntityList& list, s64 extra)
 
 extern "C" RegisteredEntityList g_Entities_16447CAC8;
 
-// @decomp va=0x1408a4630 symbol=CreateRegisteredEntity_1408A4630 status=matched name=CreateRegisteredEntity subsys=client_entities
+// @decomp va=0x1408a4630 symbol=CreateRegisteredEntity_1408A4630 status=cleaned name=CreateRegisteredEntity subsys=client_entities
 extern "C" void* CreateRegisteredEntity_1408A4630(int indexIn, int serial)
 {
     auto* self = static_cast<RegisteredEntity*>(Memory()->Alloc(sizeof(RegisteredEntity)));

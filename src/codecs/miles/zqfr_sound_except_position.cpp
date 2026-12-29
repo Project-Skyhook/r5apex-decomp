@@ -174,7 +174,7 @@ struct EventSystem
 extern "C" EventSystem* g_events_14D4EC4C0;
 extern "C" u8* g_state_1427D6EE8;
 
-// @decomp va=0x141041bf0 symbol=EmitPositionSoundExceptPlayer_141041BF0 status=matched subsys=audio_and_miles
+// @decomp va=0x141041bf0 symbol=EmitPositionSoundExceptPlayer_141041BF0 status=cleaned name=EmitPositionSoundExceptPlayer subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE float EmitPositionSoundExceptPlayer_141041BF0(int channel, const Vector* origin, u8* excluded, const char* name)
 {
     if (!excluded || !(*reinterpret_cast<PlayerMethods**>(excluded))->IsPlayer(excluded))

@@ -1,3 +1,4 @@
+// Client entities: configures split-screen viewport state.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
@@ -37,7 +38,7 @@ Allocator* GetAllocator_140462930();
 void UtlMem4_Grow(Slots*, s64);
 }
 
-// @decomp va=0x14074cae0 symbol=Client_SetSplitScreen status=matched name=Client_SetSplitScreen subsys=client_entities
+// @decomp va=0x14074cae0 symbol=Client_SetSplitScreen status=cleaned name=Client_SetSplitScreen subsys=client_entities
 extern "C" void Client_SetSplitScreen(void*, int, int, int width, int height)
 {
     int players = g_PlayerCount_14171FDAC;

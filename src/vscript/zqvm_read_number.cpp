@@ -1,3 +1,4 @@
+// Squirrel VM: lexes numeric literals in SQLexer::ReadNumber.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 #include <new>
@@ -133,7 +134,7 @@ struct Lexer
 enum Format { Decimal = 1, Float, Hex, Scientific, Octal };
 }
 
-// @decomp va=0x14108cee0 symbol=ReadNumber_14108CEE0 status=matched name=SQLexer::ReadNumber subsys=squirrel_vm
+// @decomp va=0x14108cee0 symbol=ReadNumber_14108CEE0 status=cleaned name=SQLexer::ReadNumber subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE int ReadNumber_14108CEE0(Lexer* lexer, int first)
 {
     Format format;

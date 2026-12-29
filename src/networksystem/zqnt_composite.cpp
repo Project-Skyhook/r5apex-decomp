@@ -1,3 +1,4 @@
+// Network: destroys a composite network server object.
 #include "tier0/platform.h"
 
 namespace {
@@ -106,7 +107,7 @@ void NetCompositeObj_Dtor(Slot*);
 }
 }
 
-// @decomp va=0x14030ca70 symbol=DestroyServer_14030CA70 status=matched name=sub_14030ca70 subsys=network
+// @decomp va=0x14030ca70 symbol=DestroyServer_14030CA70 status=cleaned name=DestroyServer subsys=network
 extern "C" DECOMP_NOINLINE void DestroyServer_14030CA70(Server* self)
 {
     self->vtable = g_ServerTable_141348E40;

@@ -1,3 +1,4 @@
+// Debug overlay: draws a 3D cross marker at an origin.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -22,7 +23,7 @@ static FORCEINLINE void Line(const Vector& start, const Vector& end, int r, int 
 }
 }
 
-// @decomp va=0x140b76e70 symbol=Cross3D_140B76E70 status=matched name=NDebugOverlay_Client::Cross3D subsys=particles
+// @decomp va=0x140b76e70 symbol=Cross3D_140B76E70 status=cleaned name=NDebugOverlay_Client::Cross3D subsys=particles
 extern "C" DECOMP_NOINLINE void Cross3D_140B76E70(const Vector& origin, float size,
     int r, int g, int b, bool noDepthTest, float duration)
 {

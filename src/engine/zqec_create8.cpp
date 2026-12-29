@@ -1,3 +1,4 @@
+// Engine core: creates and connects core application systems during startup.
 #include "tier0/platform.h"
 
 namespace
@@ -94,7 +95,7 @@ extern "C"
 }
 }
 
-// @decomp va=0x14044afa0 symbol=CreateAppSystems_14044AFA0 status=matched name=CSourceAppSystemGroup__Create subsys=engine_core
+// @decomp va=0x14044afa0 symbol=CreateAppSystems_14044AFA0 status=cleaned name=CSourceAppSystemGroup__Create subsys=engine_core
 extern "C" DECOMP_NOINLINE bool CreateAppSystems_14044AFA0(Group* group)
 {
     PrepareSystems_140466C00();

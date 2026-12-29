@@ -1,3 +1,4 @@
+// Weapons and combat: allocates and initializes a bounds tree node, growing pool storage when empty.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -114,7 +115,7 @@ struct Tree
 };
 }
 
-// @decomp va=0x1409c5290 symbol=AllocateBoundsNode_1409C5290 status=matched name=sub_1409c5290 subsys=weapons_and_combat
+// @decomp va=0x1409c5290 symbol=AllocateBoundsNode_1409C5290 status=cleaned name=AllocateBoundsNode subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE u16 AllocateBoundsNode_1409C5290(Tree* tree)
 {
     u16 index;

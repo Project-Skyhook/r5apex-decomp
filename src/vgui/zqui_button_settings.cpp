@@ -84,7 +84,7 @@ static FORCEINLINE int ReadInt(KeyValues* value)
 
 
 
-// @decomp va=0x140499450 symbol=Button_ApplySettings_140499450 status=matched name=vgui::Button::ApplySettings subsys=vgui_and_input
+// @decomp va=0x140499450 symbol=Button_ApplySettings_140499450 status=cleaned name=vgui::Button::ApplySettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Button_ApplySettings_140499450(Button* self, KeyValues* settings)
 {
     LabelApplySettings_1404AD440(self, settings);

@@ -1,3 +1,4 @@
+// Filesystem: flushes and shuts down filesystem logging state.
 #include "tier0/platform.h"
 
 namespace
@@ -21,7 +22,7 @@ extern "C" int CloseStream_1411B2AE4(void*);
 extern "C" void CleanupFileSystem_14037FB50(FileSystem*);
 }
 
-// @decomp va=0x14037ef80 symbol=ShutdownFileSystemLog status=matched subsys=files_and_rpak
+// @decomp va=0x14037ef80 symbol=ShutdownFileSystemLog status=cleaned name=ShutdownFileSystemLog subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ShutdownFileSystemLog(FileSystem* self)
 {
     reinterpret_cast<void(*)(FileSystem*, int)>(self->methods[83])(self, 0);

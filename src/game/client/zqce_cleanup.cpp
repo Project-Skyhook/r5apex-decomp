@@ -1,3 +1,4 @@
+// Client entities: unlinks a client object from its list and frees its storage.
 // @decomp-ltcg
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -138,7 +139,7 @@ static FORCEINLINE void Detach(ClientObject* self)
     }
 }
 
-// @decomp va=0x140802180 symbol=DestroyClientObject_140802180 status=matched name=sub_140802180 subsys=client_entities
+// @decomp va=0x140802180 symbol=DestroyClientObject_140802180 status=cleaned name=DestroyClientObject subsys=client_entities
 extern "C" DECOMP_NOINLINE void DestroyClientObject_140802180(ClientObject* self)
 {
     self->methods = g_ObjectTable_141445B48;

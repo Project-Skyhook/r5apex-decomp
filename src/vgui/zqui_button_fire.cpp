@@ -1,3 +1,4 @@
+// VGUI: fires action signals and handles URL commands for vgui::Button.
 #include "tier0/platform.h"
 
 namespace
@@ -73,7 +74,7 @@ static FORCEINLINE bool UrlPrefix(const char* text)
 }
 }
 
-// @decomp va=0x140498f70 symbol=Button_FireActionSignal_140498F70 status=matched name=vgui::Button::FireActionSignal subsys=vgui_and_input
+// @decomp va=0x140498f70 symbol=Button_FireActionSignal_140498F70 status=cleaned name=vgui::Button::FireActionSignal subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Button_FireActionSignal_140498F70(Button* self)
 {
     auto kv = self->command;

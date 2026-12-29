@@ -103,7 +103,7 @@ struct CUtlVectorSized
 }
 using namespace WeaponPhysics;
 
-// @decomp va=0x140aa6ba0 symbol=AppendPhysicsPointer_140AA6BA0 status=matched name=sub_140aa6ba0 subsys=weapons_and_combat
+// @decomp va=0x140aa6ba0 symbol=AppendPhysicsPointer_140AA6BA0 status=cleaned name=AppendPhysicsPointer subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE s32 AppendPhysicsPointer_140AA6BA0(CUtlVectorSized<8, true>* self, void* const* __restrict src) { return self->AddToTailPtrRef(src); }
 
 

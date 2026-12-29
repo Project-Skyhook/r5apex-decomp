@@ -1,3 +1,4 @@
+// Network: binds a send/recv property tree to an object instance.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ struct Binding
 };
 }
 
-// @decomp va=0x140339490 symbol=BindPropertyTree_140339490 status=matched name=sub_140339490 subsys=network
+// @decomp va=0x140339490 symbol=BindPropertyTree_140339490 status=cleaned name=BindPropertyTree subsys=network
 extern "C" DECOMP_NOINLINE void BindPropertyTree_140339490(Binding *bindings, int client, Table *table, byte *object, int id)
 {
     int index = table->index;

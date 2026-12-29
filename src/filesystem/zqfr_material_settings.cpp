@@ -1,3 +1,4 @@
+// Material system: refreshes material LOD settings and queues render-thread updates.
 // @decomp-ltcg
 #include "tier0/platform.h"
 #include <cstring>
@@ -106,7 +107,7 @@ FORCEINLINE u16 NextTexture(TextureTree* tree, u16 index)
 }
 }
 
-// @decomp va=0x1403be010 symbol=RefreshMaterialSettings_1403BE010 status=matched subsys=files_and_rpak
+// @decomp va=0x1403be010 symbol=RefreshMaterialSettings_1403BE010 status=cleaned name=RefreshMaterialSettings subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void RefreshMaterialSettings_1403BE010(MaterialSystem* self)
 {
     auto* tree = &self->textures;

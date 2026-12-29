@@ -1,3 +1,4 @@
+// VGUI: applies scheme colors and dimensions to vgui::ScrollBar.
 #include "tier0/platform.h"
 
 namespace
@@ -81,7 +82,7 @@ static FORCEINLINE int Scaled(ScrollBar* self, const char* value)
 }
 }
 
-// @decomp va=0x1404e4140 symbol=ScrollBar_ApplyScheme_1404E4140 status=matched name=vgui::ScrollBar::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x1404e4140 symbol=ScrollBar_ApplyScheme_1404E4140 status=cleaned name=vgui::ScrollBar::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ScrollBar_ApplyScheme_1404E4140(ScrollBar* self, Scheme* scheme)
 {
     ApplyPanel_1404C98C0(self, scheme);

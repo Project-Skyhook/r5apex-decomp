@@ -1,3 +1,4 @@
+// Network: closes buffers and frees resources for a network state object.
 #include "tier0/platform.h"
 
 namespace
@@ -66,7 +67,7 @@ struct State
 static_assert(sizeof(State) == 0x110c80, "State size");
 }
 
-// @decomp va=0x140339ce0 symbol=ShutdownState_140339CE0 status=matched name=sub_140339ce0 subsys=network
+// @decomp va=0x140339ce0 symbol=ShutdownState_140339CE0 status=cleaned name=ShutdownState subsys=network
 extern "C" DECOMP_NOINLINE void ShutdownState_140339CE0(State* state)
 {
     CloseBuffer_14030AA40(state->buffers[1]);

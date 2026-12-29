@@ -1,3 +1,4 @@
+// HUD and RUI: resets global GameUI HUD state to defaults.
 #include "tier0/platform.h"
 
 #include <new>
@@ -52,7 +53,7 @@ static_assert(offsetof(State, owner) == 0x7130, "HUD state layout");
 }
 using namespace HudState;
 
-// @decomp va=0x140965b30 symbol=ResetHudState status=matched name=sub_140965b30 subsys=hud_and_rui
+// @decomp va=0x140965b30 symbol=ResetHudState status=cleaned name=ResetHudState subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE State* ResetHudState()
 {
     auto& state = State_16A2EC8E0;

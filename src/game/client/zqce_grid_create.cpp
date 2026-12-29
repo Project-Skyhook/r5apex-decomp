@@ -1,3 +1,4 @@
+// Client UI: constructs and initializes a GridButton panel control.
 #include "tier0/platform.h"
 
 namespace
@@ -106,7 +107,7 @@ extern "C" bool g_SetFocusRegistered_1696E9B29;
 extern "C" bool g_ButtonSelectedRegistered_1696E98A3;
 }
 
-// @decomp va=0x14092ea00 symbol=GridButton_Create status=matched name=sub_14092ea00 subsys=client_entities
+// @decomp va=0x14092ea00 symbol=GridButton_Create status=cleaned name=GridButton_Create subsys=client_entities
 extern "C" DECOMP_NOINLINE GridButton* GridButton_Create(GridButton* button, void* parent, const char* name, int index, bool placeholder) {
     RuiButton_Create_140938BD0(button, parent, name, g_EmptyString_141324120);
     button->methods = g_GridButtonMethods_141484800;

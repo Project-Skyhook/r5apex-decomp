@@ -1,3 +1,4 @@
+// Debug overlay: draws coordinate axes oriented by Euler angles.
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ static FORCEINLINE void Line(const Vector& start, const Vector& end, int r, int 
 
 extern "C" void AngleVectors_14042C3A0(const Vector&, Vector*, Vector*, Vector*);
 
-// @decomp va=0x140b77bc0 symbol=DrawAxis_140B77BC0 status=matched name=NDebugOverlay_Client::Axis subsys=particles
+// @decomp va=0x140b77bc0 symbol=DrawAxis_140B77BC0 status=cleaned name=NDebugOverlay_Client::Axis subsys=particles
 extern "C" DECOMP_NOINLINE void DrawAxis_140B77BC0(const Vector& origin, const Vector& angles, float size,
     bool noDepthTest, float duration)
 {

@@ -1,10 +1,11 @@
+// Physics (QHull): prints 3D coordinates of a hull point.
 #include "tier0/platform.h"
 
 extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" int qh_hull_dim, qh_DROPdim;
 extern "C" int PointId_14057D980(double*);
 
-// @decomp va=0x140570350 symbol=PrintPoint3D_140570350 status=matched name=PrintPoint3D subsys=physics
+// @decomp va=0x140570350 symbol=PrintPoint3D_140570350 status=cleaned name=PrintPoint3D subsys=physics
 extern "C" DECOMP_NOINLINE void PrintPoint3D_140570350(void* fp, double* point)
 {
     double coords[4];

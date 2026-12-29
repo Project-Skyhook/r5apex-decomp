@@ -1,3 +1,4 @@
+// Client entities: introsort for client distance-key records ordered by float distance.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
@@ -38,7 +39,7 @@ static DECOMP_NOINLINE std::pair<Item*, Item*> Partition(Item* first, Item* last
     return std::_Partition_by_median_guess_unchecked(first, last, pred);
 }
 
-// @decomp va=0x1407b5e20 symbol=SortClientDistanceKeys_1407B5E20 status=matched name=SortClientDistanceKeys subsys=client_entities
+// @decomp va=0x1407b5e20 symbol=SortClientDistanceKeys_1407B5E20 status=cleaned name=SortClientDistanceKeys subsys=client_entities
 extern "C" DECOMP_NOINLINE void SortClientDistanceKeys_1407B5E20(Item* first, Item* last, ptrdiff_t ideal, Compare pred)
 {
     ptrdiff_t count;

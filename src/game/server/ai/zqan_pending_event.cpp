@@ -1,3 +1,4 @@
+// AI and nav: selects the ReactCloak schedule when an NPC has a pending cloak event.
 // @decomp-ltcg
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -32,7 +33,7 @@ struct FrameState
 }
 extern FrameState* g_eventFrameState;
 
-// @decomp va=0x140edc3b0 symbol=SelectSchedule_ReactCloak_140EDC3B0 status=matched name=sub_140EDC3B0 subsys=ai_and_nav
+// @decomp va=0x140edc3b0 symbol=SelectSchedule_ReactCloak_140EDC3B0 status=cleaned name=SelectSchedule_ReactCloak subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectSchedule_ReactCloak_140EDC3B0(NPC* self)
 {
     const uint32 events = self->pendingEvents;

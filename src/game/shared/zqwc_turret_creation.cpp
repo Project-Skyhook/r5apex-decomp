@@ -1,3 +1,4 @@
+// Turret: registers script callback bindings for turret creation.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -49,7 +50,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 
 extern "C" void* g_VM_14D4EA680;
 
-// @decomp va=0x140fbd4f0 symbol=RegisterTurretCreationFunctions status=matched name=sub_140fbd4f0 subsys=weapons_and_combat
+// @decomp va=0x140fbd4f0 symbol=RegisterTurretCreationFunctions status=cleaned name=RegisterTurretCreationFunctions subsys=weapons_and_combat
 extern "C" void RegisterTurretCreationFunctions()
 {
     using namespace TurretCreationScript;

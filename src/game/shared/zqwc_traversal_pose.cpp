@@ -1,3 +1,4 @@
+// Weapons and combat: updates traversal pose parameters from the loaded model header.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -46,7 +47,7 @@ static DECOMP_NOINLINE int FindPose_140CC6DD0(byte*, byte* header, const char* n
     return -1;
 }
 
-// @decomp va=0x140f93500 symbol=UpdateTraversalPose_140F93500 status=matched name=sub_140f93500 subsys=weapons_and_combat
+// @decomp va=0x140f93500 symbol=UpdateTraversalPose_140F93500 status=cleaned name=UpdateTraversalPose subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void UpdateTraversalPose_140F93500(byte* self)
 {
     OnModelChanged_140CC9790(self);

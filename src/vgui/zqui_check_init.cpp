@@ -1,3 +1,4 @@
+// VGUI: constructs a vgui::CheckButton control and registers its default handlers.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -156,7 +157,7 @@ extern "C" void Checked_140496C60();
 static bool g_Checked_1696CC6F8;
 }
 
-// @decomp va=0x14049a740 symbol=CheckButton_Init_14049A740 status=matched name=CheckButton::CheckButton subsys=vgui_and_input
+// @decomp va=0x14049a740 symbol=CheckButton_Init_14049A740 status=cleaned name=CheckButton::CheckButton subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Toggle* CheckButton_Init_14049A740(Toggle* self, void* parent, const char* name, const char* text)
 {
     ToggleButton_Init_140501920(self, parent, name, text);

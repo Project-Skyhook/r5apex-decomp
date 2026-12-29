@@ -1,3 +1,4 @@
+// Server world: precaches model and asset fields referenced by settings.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -41,7 +42,7 @@ extern "C" void RegisterResource_140C79C60(Settings*, Resource*);
 }
 using namespace ScriptPrecache;
 
-// @decomp va=0x140c79df0 symbol=PrecacheSettings_140C79DF0 status=matched name=sub_140c79df0 subsys=server_and_world
+// @decomp va=0x140c79df0 symbol=PrecacheSettings_140C79DF0 status=cleaned name=PrecacheSettings subsys=server_and_world
 extern "C" DECOMP_NOINLINE void PrecacheSettings_140C79DF0(Settings* self)
 {
     if (self->cached)

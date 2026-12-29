@@ -1,3 +1,4 @@
+// Client UI: activates a modal dialog and updates input capture state.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ extern "C" void ResetDialog_14094AFE0(Dialog*);
 extern "C" void RefreshDialog_140949A90();
 }
 
-// @decomp va=0x14094ac10 symbol=ActivateDialog_14094AC10 status=matched name=sub_14094ac10 subsys=hud_and_rui
+// @decomp va=0x14094ac10 symbol=ActivateDialog_14094AC10 status=cleaned name=ActivateDialog subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void ActivateDialog_14094AC10(Dialog* __restrict self)
 {
     auto surface = g_Surface_14D40B3B0;

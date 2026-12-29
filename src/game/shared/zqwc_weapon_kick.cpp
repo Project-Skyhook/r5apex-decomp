@@ -1,3 +1,4 @@
+// Weapons and combat: applies randomized view/weapon kick impulse to the owning player.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -42,7 +43,7 @@ static FORCEINLINE float Kick(Random& random, const Axis& axis, int flipKey, int
     return offset + axis.base;
 }
 
-// @decomp va=0x141019b90 symbol=ApplyWeaponKick_141019B90 status=matched name=sub_141019b90 subsys=weapons_and_combat
+// @decomp va=0x141019b90 symbol=ApplyWeaponKick_141019B90 status=cleaned name=ApplyWeaponKick subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ApplyWeaponKick_141019B90(byte* weapon, float amount)
 {
     byte* player = GetPlayer_1410193E0(weapon);

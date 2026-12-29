@@ -1,3 +1,4 @@
+// Engine core: processes queued work items synchronously or in parallel.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -53,7 +54,7 @@ FORCEINLINE void ResetCounters()
 }
 }
 
-// @decomp va=0x140467d50 symbol=ProcessItems_140467D50 status=matched name=sub_140467d50 subsys=engine_core
+// @decomp va=0x140467d50 symbol=ProcessItems_140467D50 status=cleaned name=ProcessItems subsys=engine_core
 extern "C" DECOMP_NOINLINE void ProcessItems_140467D50(bool parallel)
 {
     ResetCounters();

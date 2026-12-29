@@ -1,3 +1,4 @@
+// Server world: destroys and frees a CGameGibManager entity.
 #include "tier0/platform.h"
 
 // ---------------------------------------------------------------------------
@@ -61,7 +62,7 @@ extern "C" void ClearGibs_140C8DB80(void*);
 extern "C" byte methods_1414F0D70[];
 extern "C" byte* g_GibManager_14D4EA688;
 
-// @decomp va=0x140c0e2d0 symbol=DeleteGibManager_140C0E2D0 status=matched name=CGameGibManager::vfunc_1 subsys=server_and_world
+// @decomp va=0x140c0e2d0 symbol=DeleteGibManager_140C0E2D0 status=cleaned name=CGameGibManager::vfunc_1 subsys=server_and_world
 extern "C" void* DeleteGibManager_140C0E2D0(byte* self, u32 flags)
 {
     *reinterpret_cast<void**>(self) = methods_1414F0D70;

@@ -1,3 +1,4 @@
+// Server world: registers DT_Player network send-table properties.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -238,7 +239,7 @@ extern "C" Table SendTable_1427A0ED0;
 }
 using namespace Send_DT_Player;
 
-// @decomp va=0x140dcfba0 symbol=SendInit_DT_Player status=matched name=sub_140dcfba0 subsys=server_and_world
+// @decomp va=0x140dcfba0 symbol=SendInit_DT_Player status=cleaned name=SendInit_DT_Player subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_Player()
 {
     // Array elements are passed by value through an aligned copy on the stack.

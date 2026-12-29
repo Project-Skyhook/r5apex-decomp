@@ -1,3 +1,4 @@
+// Engine core: updates active datacenter search entries and dispatches callbacks.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -68,7 +69,7 @@ extern "C" void Submit_14032A5E0(u32*, const char*, byte*, byte*, void*, int, in
 
 }
 
-// @decomp va=0x1402485f0 symbol=UpdateSearches_1402485F0 status=matched name=sub_1402485f0 subsys=engine_core
+// @decomp va=0x1402485f0 symbol=UpdateSearches_1402485F0 status=cleaned name=UpdateSearches subsys=engine_core
 extern "C" DECOMP_NOINLINE void UpdateSearches_1402485F0()
 {
     for (s64 i = 0, left = 130; left; --left, ++i)

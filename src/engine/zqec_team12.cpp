@@ -1,3 +1,4 @@
+// Engine core: computes the maximum allowed team size from playlist settings.
 #include "tier0/platform.h"
 #include <stdlib.h>
 
@@ -39,7 +40,7 @@ static FORCEINLINE T PlaylistInt(const char* key, T fallback)
     return value ? T(atoi(value)) : fallback;
 }
 
-// @decomp va=0x140249d40 symbol=MaxTeamSize_140249D40 status=matched name=sub_140249d40 subsys=engine_core
+// @decomp va=0x140249d40 symbol=MaxTeamSize_140249D40 status=cleaned name=MaxTeamSize subsys=engine_core
 extern "C" DECOMP_NOINLINE s64 MaxTeamSize_140249D40()
 {
     if (g_FixedSize_14B37C52E)

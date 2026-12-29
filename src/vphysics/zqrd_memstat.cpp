@@ -1,3 +1,4 @@
+// Physics (QHull): qh_memstatistics — prints QHull pool allocator usage statistics.
 #include "tier0/platform.h"
 
 namespace
@@ -22,7 +23,7 @@ static FORCEINLINE int ListLength(void* node)
 }
 }
 
-// @decomp va=0x140572c80 symbol=qh_memstatistics status=matched name=qh_memstatistics subsys=physics
+// @decomp va=0x140572c80 symbol=qh_memstatistics status=cleaned name=qh_memstatistics subsys=physics
 extern "C" DECOMP_NOINLINE void qh_memstatistics(void* fp)
 {
     if (!fp)

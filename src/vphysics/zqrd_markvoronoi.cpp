@@ -1,3 +1,4 @@
+// Physics (QHull): qh_markvoronoi — marks Voronoi vertices and ridge centers across hull facets.
 #include "tier0/platform.h"
 
 namespace
@@ -33,7 +34,7 @@ extern "C" Set* PointVertices_140583380();
 extern "C" int SkipFacet_1405726D0(Facet*);
 }
 
-// @decomp va=0x140569540 symbol=qh_markvoronoi status=matched name=qh_markvoronoi subsys=physics
+// @decomp va=0x140569540 symbol=qh_markvoronoi status=cleaned name=qh_markvoronoi subsys=physics
 extern "C" DECOMP_NOINLINE Set* qh_markvoronoi(Facet* list, Set* facets, int all, int* __restrict isLower, int* __restrict centers)
 {
     ++qh_mark_14D4115B0;

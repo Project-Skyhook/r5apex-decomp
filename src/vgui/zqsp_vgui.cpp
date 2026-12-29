@@ -1,3 +1,4 @@
+// VGUI: constructs and initializes the global VGUI system state.
 #include "tier0/platform.h"
 #include <string.h>
 #include <emmintrin.h>
@@ -114,7 +115,7 @@ extern "C" void AssignText_14047FA30(char**, const char*, size_t);
 }
 using namespace VGuiState;
 
-// @decomp va=0x14053cda0 symbol=ConstructVGuiSystem status=matched name=sub_14053cda0 subsys=vgui_and_input
+// @decomp va=0x14053cda0 symbol=ConstructVGuiSystem status=cleaned name=ConstructVGuiSystem subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE System* ConstructVGuiSystem()
 {
     auto& s = System_1641EE770;

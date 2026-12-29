@@ -1,3 +1,4 @@
+// Server world: registers DT_AnimRelativeData network send-table properties.
 // @decomp-ltcg
 // @decomp-remove-flag /GT
 // @decomp-flags /GA
@@ -180,7 +181,7 @@ extern "C" Table SendTable_1423A19E0;
 }
 using namespace Send_DT_AnimRelativeData;
 
-// @decomp va=0x140cc0030 symbol=SendInit_DT_AnimRelativeData status=matched name=sub_140cc0030 subsys=server_and_world
+// @decomp va=0x140cc0030 symbol=SendInit_DT_AnimRelativeData status=cleaned name=SendInit_DT_AnimRelativeData subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_AnimRelativeData()
 {
     static Property props[] = {

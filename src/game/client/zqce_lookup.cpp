@@ -1,3 +1,4 @@
+// Client UI: refreshes registered GameUI panel instances.
 #include "tier0/platform.h"
 namespace ClientPanelLookup
 {
@@ -55,7 +56,7 @@ static FORCEINLINE Panel* Lookup(s64 handle)
     return nullptr;
 }
 
-// @decomp va=0x140939b40 symbol=RefreshPanels_140939B40 status=matched subsys=client_entities
+// @decomp va=0x140939b40 symbol=RefreshPanels_140939B40 status=cleaned name=RefreshPanels subsys=client_entities
 extern "C" DECOMP_NOINLINE void RefreshPanels_140939B40(void* self)
 {
     Prepare_140939A50(self);

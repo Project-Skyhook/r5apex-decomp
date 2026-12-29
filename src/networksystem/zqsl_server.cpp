@@ -1,3 +1,4 @@
+// Network: serializes an SVC_ServerInfo message to a bit writer.
 #include <intrin.h>
 // @decomp-ltcg
 #include "tier0/platform.h"
@@ -100,7 +101,7 @@ struct Setting
 extern "C" Setting* g_TestPayload_141875678;
 }
 
-// @decomp va=0x140353e70 symbol=ServerInfo_Write_140353E70 status=matched name=SVC_ServerInfo::WriteToBuffer subsys=network
+// @decomp va=0x140353e70 symbol=ServerInfo_Write_140353E70 status=cleaned name=SVC_ServerInfo::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool ServerInfo_Write_140353E70(ServerInfo* msg, Writer* writer)
 {
     WriteSigned_14046D090(writer, msg->protocol, 16);

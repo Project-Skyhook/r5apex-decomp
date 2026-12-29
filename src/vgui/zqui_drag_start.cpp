@@ -1,3 +1,4 @@
+// VGUI: initiates panel drag tracking in vgui::Panel.
 #include "tier0/platform.h"
 
 namespace
@@ -60,7 +61,7 @@ static FORCEINLINE Panel* Current()
 }
 }
 
-// @decomp va=0x1404d2db0 symbol=Panel_StartDrag_1404D2DB0 status=matched name=vgui::Panel::StartDrag subsys=vgui_and_input
+// @decomp va=0x1404d2db0 symbol=Panel_StartDrag_1404D2DB0 status=cleaned name=vgui::Panel::StartDrag subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_StartDrag_1404D2DB0(Panel* self)
 {
     if (Current())

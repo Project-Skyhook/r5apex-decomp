@@ -1,3 +1,4 @@
+// Material system: allocates and loads a color-correction lookup texture.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -74,7 +75,7 @@ FORCEINLINE void* operator new(size_t size, Allocation) noexcept
     return reinterpret_cast<Generator* (*)(Allocator*, size_t)>(alloc->methods[1])(alloc, size);
 }
 
-// @decomp va=0x1403a7f30 symbol=CreateColorCorrectionTexture_1403A7F30 status=matched subsys=files_and_rpak
+// @decomp va=0x1403a7f30 symbol=CreateColorCorrectionTexture_1403A7F30 status=cleaned name=CreateColorCorrectionTexture subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CreateColorCorrectionTexture_1403A7F30(ColorCorrection* self)
 {
     char path[260];

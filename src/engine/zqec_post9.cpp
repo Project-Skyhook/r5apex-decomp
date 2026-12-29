@@ -1,3 +1,4 @@
+// Engine core: performs post-shutdown cleanup and resource list output.
 #include "tier0/platform.h"
 
 namespace
@@ -67,7 +68,7 @@ extern "C"
 }
 }
 
-// @decomp va=0x14044b6e0 symbol=PostShutdown_14044B6E0 status=matched name=CSourceAppSystemGroup::PostShutdown subsys=engine_core
+// @decomp va=0x14044b6e0 symbol=PostShutdown_14044B6E0 status=cleaned name=CSourceAppSystemGroup::PostShutdown subsys=engine_core
 extern "C" DECOMP_NOINLINE void PostShutdown_14044B6E0(void*)
 {
     Shutdown_1402BAEC0();

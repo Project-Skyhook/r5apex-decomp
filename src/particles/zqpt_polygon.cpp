@@ -1,3 +1,4 @@
+// Particles: tests whether a point lies inside a 2D polygon.
 // @decomp-remove-flags /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -10,7 +11,7 @@ struct Vector
 };
 }
 
-// @decomp va=0x140f435f0 symbol=PointInPolygon_140F435F0 status=matched name=PointInPolygon subsys=particles
+// @decomp va=0x140f435f0 symbol=PointInPolygon_140F435F0 status=cleaned name=PointInPolygon subsys=particles
 extern "C" DECOMP_NOINLINE bool PointInPolygon_140F435F0(const Vector& point, const Vector* vertices, int count)
 {
     bool inside = false;

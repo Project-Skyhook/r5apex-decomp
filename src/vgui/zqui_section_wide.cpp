@@ -1,3 +1,4 @@
+// VGUI: adds a section with a wide-string title to vgui::SectionedListPanel.
 #include "tier0/platform.h"
 
 
@@ -106,7 +107,7 @@ static bool g_AnimationsRegistered_1696CCB69;
 static bool g_VariablesRegistered_1696CCB80;
 }
 
-// @decomp va=0x1404e9760 symbol=SectionedList_AddSection_1404E9760 status=matched name=vgui::SectionedListPanel::AddSection subsys=vgui_and_input
+// @decomp va=0x1404e9760 symbol=SectionedList_AddSection_1404E9760 status=cleaned name=vgui::SectionedListPanel::AddSection subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void SectionedList_AddSection_1404E9760(void* owner, int id, const wchar_t* name, void* sort)
 {
     auto self = static_cast<CSectionHeader*>(Memory()->Allocate(sizeof(CSectionHeader)));

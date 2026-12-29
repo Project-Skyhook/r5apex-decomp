@@ -1,3 +1,4 @@
+// Client entities: implements ScriptPlayers, ScriptPlayersFiltered.
 #include "tier0/platform.h"
 
 namespace
@@ -115,13 +116,13 @@ static FORCEINLINE int Players(VM* vm)
 }
 }
 
-// @decomp va=0x1408ef5e0 symbol=ScriptPlayers_1408EF5E0 status=matched name=ScriptPlayers subsys=client_entities
+// @decomp va=0x1408ef5e0 symbol=ScriptPlayers_1408EF5E0 status=cleaned name=ScriptPlayers subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptPlayers_1408EF5E0(VM* vm)
 {
     return Players<false>(vm);
 }
 
-// @decomp va=0x1408ef930 symbol=ScriptPlayers_1408EF930 status=matched name=ScriptPlayersFiltered subsys=client_entities
+// @decomp va=0x1408ef930 symbol=ScriptPlayers_1408EF930 status=cleaned name=ScriptPlayersFiltered subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptPlayers_1408EF930(VM* vm)
 {
     return Players<true>(vm);

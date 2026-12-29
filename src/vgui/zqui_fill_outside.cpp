@@ -1,3 +1,4 @@
+// VGUI: fills the region outside a child rectangle for vgui::Panel.
 #include "tier0/platform.h"
 
 namespace
@@ -44,7 +45,7 @@ static FORCEINLINE void Fill(int x, int y, int right, int bottom)
 }
 }
 
-// @decomp va=0x1404d3070 symbol=Panel_FillOutside_1404D3070 status=matched name=vgui::Panel::FillOutside subsys=vgui_and_input
+// @decomp va=0x1404d3070 symbol=Panel_FillOutside_1404D3070 status=cleaned name=vgui::Panel::FillOutside subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_FillOutside_1404D3070(Panel* self, Color color, int x, int y, int wide, int tall, Panel* child)
 {
     int width, height;

@@ -1,3 +1,4 @@
+// Rendering: evaluates a bytecode integer expression program.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -24,7 +25,7 @@ extern "C" IntOp g_IntOps_141312D40[];
 extern "C" FloatOp g_FloatOps_141312AB0[];
 }
 
-// @decomp va=0x1404384b0 symbol=EvaluateExpression_1404384B0 status=matched name=EvaluateExpression subsys=rendering
+// @decomp va=0x1404384b0 symbol=EvaluateExpression_1404384B0 status=cleaned name=EvaluateExpression subsys=rendering
 extern "C" DECOMP_NOINLINE int EvaluateExpression_1404384B0(const byte* code)
 {
     __declspec(align(64)) State state;

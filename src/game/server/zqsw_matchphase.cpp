@@ -1,3 +1,4 @@
+// Server world: sets the active match phase and validates team round counts.
 #include "tier0/platform.h"
 
 struct MatchHost
@@ -11,7 +12,7 @@ struct MatchHost
 extern "C" MatchHost* g_Host_14D4EC388;
 extern "C" void Warning_1408DDB70(const char*, ...);
 
-// @decomp va=0x140e48070 symbol=SetMatchPhase_140E48070 status=matched name=SetMatchPhase subsys=server_and_world
+// @decomp va=0x140e48070 symbol=SetMatchPhase_140E48070 status=cleaned name=SetMatchPhase subsys=server_and_world
 extern "C" void SetMatchPhase_140E48070(int index, int phase, int imc, int militia, int a, int b, int c, int d, int e)
 {
     if ((unsigned)index <= 4)

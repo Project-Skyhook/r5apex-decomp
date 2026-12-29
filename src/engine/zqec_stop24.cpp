@@ -1,3 +1,4 @@
+// Engine core: stops a worker thread and releases its associated resources.
 #include "tier0/platform.h"
 
 struct IMemAlloc
@@ -79,7 +80,7 @@ extern "C" __declspec(dllimport) unsigned GetLastError();
 extern "C" void Delete_14117FCF0(void*, size_t);
 extern "C" void Pop_14026A220(CUtlVectorRaw*);
 
-// @decomp va=0x140268650 symbol=StopWorker_140268650 status=matched name=sub_140268650 subsys=engine_core
+// @decomp va=0x140268650 symbol=StopWorker_140268650 status=cleaned name=StopWorker subsys=engine_core
 extern "C" void StopWorker_140268650(Worker* worker)
 {
     unsigned status;

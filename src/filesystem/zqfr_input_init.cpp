@@ -1,3 +1,4 @@
+// Input system: initializes input subsystem state from CVars and command-line flags.
 #include "tier0/platform.h"
 
 namespace
@@ -54,7 +55,7 @@ struct InputSystem
 };
 }
 
-// @decomp va=0x14039e9b0 symbol=InitInputSystem status=matched subsys=files_and_rpak
+// @decomp va=0x14039e9b0 symbol=InitInputSystem status=cleaned name=InitInputSystem subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int InitInputSystem(InputSystem* __restrict self)
 {
     self->initialized = false;

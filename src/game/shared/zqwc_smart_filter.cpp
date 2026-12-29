@@ -51,7 +51,7 @@ extern "C" bool BaseFilter_1408AE210(Entity*, Entity*, int);
 extern "C" bool SpecialTarget_1407BE620(Entity*);
 extern "C" int Compare_1411C3A50(const char*, const char*);
 
-// @decomp va=0x1409f5340 symbol=SmartAmmoTraceFilter_1409F5340 status=matched name=sub_1409f5340 subsys=weapons_and_combat
+// @decomp va=0x1409f5340 symbol=SmartAmmoTraceFilter_1409F5340 status=cleaned name=SmartAmmoTraceFilter subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool SmartAmmoTraceFilter_1409F5340(Entity* self, Entity* handle, int mask)
 {
     if (!BaseFilter_1408AE210(self, handle, mask))

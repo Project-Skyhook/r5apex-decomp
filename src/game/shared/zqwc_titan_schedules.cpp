@@ -1,3 +1,4 @@
+// Titan NPC: registers Titan AI schedule selectors and class metadata.
 // @decomp-ltcg
 #include <intrin.h>
 
@@ -123,7 +124,7 @@ static FORCEINLINE void Register(ClassInfo& info, const char* name, Schedule met
 }
 }
 
-// @decomp va=0x14102de50 symbol=RegisterTitanSchedules_14102DE50 status=matched name=sub_14102de50 subsys=weapons_and_combat
+// @decomp va=0x14102de50 symbol=RegisterTitanSchedules_14102DE50 status=cleaned name=RegisterTitanSchedules subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void RegisterTitanSchedules_14102DE50()
 {
     g_Selectors_165E58200.count = 0;

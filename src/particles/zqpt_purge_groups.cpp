@@ -1,3 +1,4 @@
+// Particles: purges all particle group lists and releases allocated storage.
 #include "tier0/platform.h"
 
 namespace
@@ -56,7 +57,7 @@ static FORCEINLINE void Purge(Storage& memory)
 }
 }
 
-// @decomp va=0x140b0d140 symbol=PurgeGroups_140B0D140 status=matched name=sub_140b0d140 subsys=particles
+// @decomp va=0x140b0d140 symbol=PurgeGroups_140B0D140 status=cleaned name=PurgeGroups subsys=particles
 extern "C" DECOMP_NOINLINE void PurgeGroups_140B0D140()
 {
     for (int i = g_Groups_142348AE0.count - 1; i >= 0; --i)

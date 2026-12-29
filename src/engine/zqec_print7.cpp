@@ -1,3 +1,4 @@
+// Engine core: formats and prints a message to the active command client.
 // @decomp-flags /d2SSAOptimizer-
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -11,7 +12,7 @@ extern "C" Client* g_CommandClient_14B37D070;
 extern "C" void PrintClientMessage_1403029E0(Client*, int, const char*, ...);
 }
 
-// @decomp va=0x14023b950 symbol=PrintCommandClient_14023B950 status=matched name=sub_14023b950 subsys=engine_core
+// @decomp va=0x14023b950 symbol=PrintCommandClient_14023B950 status=cleaned name=PrintCommandClient subsys=engine_core
 extern "C" DECOMP_NOINLINE void PrintCommandClient_14023B950(const char* format, ...)
 {
     char message[1024];

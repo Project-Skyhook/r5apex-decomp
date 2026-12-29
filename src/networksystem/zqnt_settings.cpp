@@ -1,3 +1,4 @@
+// Network: updates client rate and userinfo settings clamped to server limits.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -143,7 +144,7 @@ static FORCEINLINE const char *GetDatacenter(Client *client, const char *key)
 }
 }
 
-// @decomp va=0x140307ad0 symbol=Client_UpdateUserSettings_140307AD0 status=matched name=CClient::UpdateUserSettings subsys=network
+// @decomp va=0x140307ad0 symbol=Client_UpdateUserSettings_140307AD0 status=cleaned name=CClient::UpdateUserSettings subsys=network
 extern "C" DECOMP_NOINLINE void Client_UpdateUserSettings_140307AD0(Client *client)
 {
     client->loopback = GetInt(client->settings, "voice_loopback", 0) != 0;

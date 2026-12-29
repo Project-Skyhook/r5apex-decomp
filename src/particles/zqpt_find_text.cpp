@@ -1,3 +1,4 @@
+// Particles: implements FindString, FindAsset.
 #include "tier0/platform.h"
 
 namespace
@@ -92,7 +93,7 @@ static FORCEINLINE bool GetString(VM* vm, int index, const char** output)
 
 }
 
-// @decomp va=0x140b21af0 symbol=FindString_140B21AF0 status=matched name=sub_140b21af0 subsys=particles
+// @decomp va=0x140b21af0 symbol=FindString_140B21AF0 status=cleaned name=FindString subsys=particles
 extern "C" DECOMP_NOINLINE int FindString_140B21AF0(VM* vm)
 {
     int start = 0;
@@ -116,7 +117,7 @@ extern "C" DECOMP_NOINLINE int FindString_140B21AF0(VM* vm)
     return 0;
 }
 
-// @decomp va=0x140b21e90 symbol=FindAsset_140B21E90 status=matched name=sub_140b21e90 subsys=particles
+// @decomp va=0x140b21e90 symbol=FindAsset_140B21E90 status=cleaned name=FindAsset subsys=particles
 extern "C" DECOMP_NOINLINE int FindAsset_140B21E90(VM* vm)
 {
     int start = 0;

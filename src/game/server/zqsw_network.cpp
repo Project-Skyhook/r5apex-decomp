@@ -1,3 +1,4 @@
+// Server world: initializes networked entity table state.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <float.h>
@@ -68,7 +69,7 @@ static FORCEINLINE void InitBlock(byte* self)
 }
 using namespace NetworkState;
 
-// @decomp va=0x140de1bb0 symbol=InitializeNetworkState_140DE1BB0 status=matched name=sub_140de1bb0 subsys=server_and_world
+// @decomp va=0x140de1bb0 symbol=InitializeNetworkState_140DE1BB0 status=cleaned name=InitializeNetworkState subsys=server_and_world
 extern "C" byte* InitializeNetworkState_140DE1BB0(byte* self)
 {
     Field<void*>(self, 0) = methods_14155DB80;

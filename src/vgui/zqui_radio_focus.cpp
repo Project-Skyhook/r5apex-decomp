@@ -1,3 +1,4 @@
+// VGUI: moves focus to the next or previous sibling vgui::RadioButton.
 #include "tier0/platform.h"
 
 namespace
@@ -54,7 +55,7 @@ static FORCEINLINE int ChildCount(Button* parent)
 }
 }
 
-// @decomp va=0x1404d9a60 symbol=RadioButton_MoveFocus_1404D9A60 status=matched name=vgui::RadioButton::MoveFocus subsys=vgui_and_input
+// @decomp va=0x1404d9a60 symbol=RadioButton_MoveFocus_1404D9A60 status=cleaned name=vgui::RadioButton::MoveFocus subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Button* RadioButton_MoveFocus_1404D9A60(Button* self, int direction)
 {
     Button* next = nullptr;

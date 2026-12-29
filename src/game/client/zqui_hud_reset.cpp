@@ -1,3 +1,4 @@
+// Client UI: clears all HUD entry slots and resets global HUD state.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -33,7 +34,7 @@ FORCEINLINE void HudEntries::Reset()
 }
 }
 
-// @decomp va=0x14099e3b0 symbol=ResetHudEntries_14099E3B0 status=matched name=sub_14099e3b0 subsys=hud_and_rui
+// @decomp va=0x14099e3b0 symbol=ResetHudEntries_14099E3B0 status=cleaned name=ResetHudEntries subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void ResetHudEntries_14099E3B0()
 {
     g_Entries_1655B7EC0[0].Reset();

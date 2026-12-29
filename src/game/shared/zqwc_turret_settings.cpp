@@ -1,3 +1,4 @@
+// Turret: client and server implementations for read turret settings.
 #include "tier0/platform.h"
 
 namespace TurretKeyValues
@@ -90,7 +91,7 @@ static FORCEINLINE void Load(Settings* settings, KeyValues* root)
     Read(root, "camera_autoExposureCompensation", settings->camera_autoExposureCompensation);
 }
 
-// @decomp va=0x1409fa0d0 symbol=ReadClientTurretSettings_1409FA0D0 status=matched name=sub_1409fa0d0 subsys=weapons_and_combat
+// @decomp va=0x1409fa0d0 symbol=ReadClientTurretSettings_1409FA0D0 status=cleaned name=ReadClientTurretSettings subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ReadClientTurretSettings_1409FA0D0(Settings* settings, KeyValues* root)
 {
     Load(settings, root);
@@ -103,7 +104,7 @@ extern "C" DECOMP_NOINLINE void ReadClientTurretSettings_1409FA0D0(Settings* set
     Read(root, "camera_lcdStartupTime", settings->camera_lcdStartupTime);
 }
 
-// @decomp va=0x140fbd980 symbol=ReadServerTurretSettings_140FBD980 status=matched name=sub_140fbd980 subsys=weapons_and_combat
+// @decomp va=0x140fbd980 symbol=ReadServerTurretSettings_140FBD980 status=cleaned name=ReadServerTurretSettings subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ReadServerTurretSettings_140FBD980(Settings* settings, KeyValues* root)
 {
     Load(settings, root);

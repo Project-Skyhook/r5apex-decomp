@@ -1,3 +1,4 @@
+// Miles audio: resizes the script VM stack and initializes newly allocated slots to empty.
 // @decomp-flags /d2SSAOptimizer-
 #include "vscript/script_numeric.h"
 
@@ -8,7 +9,7 @@ extern "C" Value EmptyValue_142348B20;
 extern "C" void SQPopMany(VM*, int);
 }
 
-// @decomp va=0x1410641b0 symbol=Miles_SetStackSize_1410641B0 status=matched name=sub_1410641b0 subsys=audio_and_miles
+// @decomp va=0x1410641b0 symbol=Miles_SetStackSize_1410641B0 status=cleaned name=Miles_SetStackSize subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_SetStackSize_1410641B0(VM* vm, int size)
 {
     const int base = *reinterpret_cast<int*>(reinterpret_cast<u8*>(vm) + 0x54);

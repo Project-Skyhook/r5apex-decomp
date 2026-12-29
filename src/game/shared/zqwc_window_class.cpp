@@ -1,3 +1,4 @@
+// Weapons and combat: registers the CWindowHint entity class description.
 #include <intrin.h>
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
@@ -207,7 +208,7 @@ extern "C" void Method_140FE39C0();
 
 using namespace CombatClassBindings;
 
-// @decomp va=0x140f939b0 symbol=Register_CWindowHint_140F939B0 status=matched name=sub_140f939b0 subsys=weapons_and_combat
+// @decomp va=0x140f939b0 symbol=Register_CWindowHint_140F939B0 status=cleaned name=Register_CWindowHint subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Register_CWindowHint_140F939B0()
 {
     if (g_Registered_16A3578F4)

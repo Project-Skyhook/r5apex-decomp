@@ -1,3 +1,4 @@
+// Physics (QHull): initializes QHull quick-memory pool sizes and allocators.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -34,7 +35,7 @@ static FORCEINLINE void* Allocate(unsigned size)
 }
 }
 
-// @decomp va=0x140566770 symbol=InitQHullMemory_140566770 status=matched name=InitQHullMemory subsys=physics
+// @decomp va=0x140566770 symbol=InitQHullMemory_140566770 status=cleaned name=InitQHullMemory subsys=physics
 extern "C" DECOMP_NOINLINE void InitQHullMemory_140566770()
 {
     qhmem_trace = qh_IStracing;

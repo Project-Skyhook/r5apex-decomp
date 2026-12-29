@@ -1,3 +1,4 @@
+// Rendering: evaluates a gain curve using precomputed bias power tables.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -17,7 +18,7 @@ static FORCEINLINE u32 BiasIndex(float bias, __m128 unit, float half)
 }
 }
 
-// @decomp va=0x14042d710 symbol=EvaluateGainCurve_14042D710 status=matched name=sub_14042d710 subsys=rendering
+// @decomp va=0x14042d710 symbol=EvaluateGainCurve_14042D710 status=cleaned name=EvaluateGainCurve subsys=rendering
 extern "C" DECOMP_NOINLINE float EvaluateGainCurve_14042D710(float value, float gain)
 {
     const float unit = 1.0f;

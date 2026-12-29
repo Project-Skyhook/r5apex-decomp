@@ -1,3 +1,4 @@
+// Client UI: applies scheme colors and styling to BaseModUI::SliderControl.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -76,7 +77,7 @@ extern "C" void Panel_ApplySchemeSettings_1404C98C0(SliderControl*, Scheme*);
 extern "C" int ParseInteger_1411ADD80(const char*);
 }
 
-// @decomp va=0x14094ee50 symbol=SliderControl_ApplySchemeSettings_14094EE50 status=matched name=BaseModUI::SliderControl::ApplySchemeSettings subsys=hud_and_rui
+// @decomp va=0x14094ee50 symbol=SliderControl_ApplySchemeSettings_14094EE50 status=cleaned name=BaseModUI::SliderControl::ApplySchemeSettings subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void SliderControl_ApplySchemeSettings_14094EE50(SliderControl* slider, Scheme* scheme)
 {
     Panel_ApplySchemeSettings_1404C98C0(slider, scheme);

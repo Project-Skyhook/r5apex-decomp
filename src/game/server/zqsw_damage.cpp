@@ -1,3 +1,4 @@
+// Server world: sends a damage-dealt notification message to an attacker player.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -126,7 +127,7 @@ static FORCEINLINE void WriteFloat(float value)
     WriteBits_14046D130(message_14D4ECAF0, &copy, 32);
 }
 
-// @decomp va=0x140dc5490 symbol=NotifyDidDamage_140DC5490 status=matched name=sub_140dc5490 subsys=server_and_world
+// @decomp va=0x140dc5490 symbol=NotifyDidDamage_140DC5490 status=cleaned name=NotifyDidDamage subsys=server_and_world
 extern "C" DECOMP_NOINLINE void NotifyDidDamage_140DC5490(byte* player, byte* victim, int damage, const float* position, int flags, float amount, short hit, int source, byte* attacker, float time)
 {
     if (!victim)

@@ -1,3 +1,4 @@
+// Rendering: computes a 64-bit CRC over a byte buffer.
 #include "tier0/platform.h"
 
 extern "C" u64 g_CrcTable_14130e9c0[];
@@ -17,7 +18,7 @@ static FORCEINLINE u64 CrcStep(u64 crc)
            t[crc & 255];
 }
 
-// @decomp va=0x1403ef520 symbol=Crc64_1403EF520 status=matched name=Crc64 subsys=rendering
+// @decomp va=0x1403ef520 symbol=Crc64_1403EF520 status=cleaned name=Crc64 subsys=rendering
 extern "C" DECOMP_NOINLINE u64 Crc64_1403EF520(const u8* src, size_t count)
 {
     size_t len = count;

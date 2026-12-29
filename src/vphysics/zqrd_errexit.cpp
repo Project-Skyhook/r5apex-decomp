@@ -1,3 +1,4 @@
+// Physics (QHull): qh_errexit — reports hull error diagnostics and aborts QHull execution.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <float.h>
@@ -27,7 +28,7 @@ extern "C"
     __declspec(noreturn) void LongJump_14119E7D0(void*, int);
 }
 
-// @decomp va=0x140588280 symbol=QHullError_140588280 status=matched name=qh_errexit subsys=physics
+// @decomp va=0x140588280 symbol=QHullError_140588280 status=cleaned name=qh_errexit subsys=physics
 extern "C" DECOMP_NOINLINE __declspec(noreturn) void QHullError_140588280(int code, void* facet, void* ridge)
 {
     if (qh_ferr)

@@ -1,3 +1,4 @@
+// Origin SDK: implements GetGameInfoSync, GetSettingSync.
 // @decomp-flags /EHsc /fp:precise
 #include "tier0/platform.h"
 #include <string.h>
@@ -58,7 +59,7 @@ namespace OriginQuery
     extern Request<0>* Init_1410A6500(void*, const char*, SDK*);
     extern int SetInfo_1410AC480(SDK*, void*, int);
 
-    // @decomp va=0x1410ac540 symbol=OriginGetGameInfoSync status=matched name=OriginSDK::GetGameInfoSync subsys=squirrel_vm
+    // @decomp va=0x1410ac540 symbol=OriginGetGameInfoSync status=cleaned name=OriginSDK::GetGameInfoSync subsys=squirrel_vm
     extern "C" int OriginGetGameInfoSync(SDK* sdk, int key, char* buffer, size_t* size)
     {
         constexpr auto method = "Origin::OriginSDK::GetGameInfoSync";
@@ -103,7 +104,7 @@ namespace OriginQuery
     extern Request<1>* Init_1410A6A70(void*, const char*, SDK*);
     extern int SetSetting_1410ACAE0(SDK*, void*, int);
 
-    // @decomp va=0x1410acba0 symbol=OriginGetSettingSync status=matched name=OriginSDK::GetSettingSync subsys=squirrel_vm
+    // @decomp va=0x1410acba0 symbol=OriginGetSettingSync status=cleaned name=OriginSDK::GetSettingSync subsys=squirrel_vm
     extern "C" int OriginGetSettingSync(SDK* sdk, int key, char* buffer, size_t* size)
     {
         constexpr auto method = "Origin::OriginSDK::GetSettingSync";

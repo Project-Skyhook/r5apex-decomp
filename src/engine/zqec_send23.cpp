@@ -1,3 +1,4 @@
+// Engine networking: serializes send-table property definitions to a bit writer.
 // @decomp-ltcg
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -81,7 +82,7 @@ static FORCEINLINE void WriteFloat(BitWriter* writer, float value)
 }
 }
 
-// @decomp va=0x14021c5f0 symbol=WriteSendTable_14021C5F0 status=matched name=sub_14021c5f0 subsys=engine_core
+// @decomp va=0x14021c5f0 symbol=WriteSendTable_14021C5F0 status=cleaned name=WriteSendTable subsys=engine_core
 extern "C" bool WriteSendTable_14021C5F0(SendTable* table, BitWriter* writer)
 {
     WriteString_14046DE30(writer, table->name);

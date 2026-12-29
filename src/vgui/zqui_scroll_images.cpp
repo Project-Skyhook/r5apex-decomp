@@ -1,3 +1,4 @@
+// VGUI: updates button image assignments for vgui::ScrollBar.
 #include "tier0/platform.h"
 
 namespace
@@ -66,7 +67,7 @@ extern "C" Panels* g_Panels_14D40B358;
 extern "C" void SetBounds_1404C3930(Image*, int, int, int, int);
 }
 
-// @decomp va=0x1404e4db0 symbol=ScrollBar_UpdateImages_1404E4DB0 status=matched name=vgui::ScrollBar::UpdateImages subsys=vgui_and_input
+// @decomp va=0x1404e4db0 symbol=ScrollBar_UpdateImages_1404E4DB0 status=cleaned name=vgui::ScrollBar::UpdateImages subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ScrollBar_UpdateImages_1404E4DB0(ScrollBar* self)
 {
     if (self->up && self->down)

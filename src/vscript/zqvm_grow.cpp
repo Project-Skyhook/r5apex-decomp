@@ -1,3 +1,4 @@
+// Origin SDK: implements OriginGrowQueue, OriginGrowTextQueue.
 // @decomp-remove-flags /EHs-c- /D_HAS_EXCEPTIONS=0 /D_ITERATOR_DEBUG_LEVEL=0
 // @decomp-flags /EHsc /GS /sdl /D_ITERATOR_DEBUG_LEVEL=1
 #include "tier0/platform.h"
@@ -21,7 +22,7 @@ namespace OriginGrow
     };
 
     using Queue = std::deque<u64, Alloc<u64>>;
-    // @decomp va=0x1410b1890 symbol=?_Growmap@?$deque@_KU?$Alloc@_K@OriginGrow@@@std@@IEAAX_K@Z status=matched name=OriginGrowQueue subsys=squirrel_vm
+    // @decomp va=0x1410b1890 symbol=?_Growmap@?$deque@_KU?$Alloc@_K@OriginGrow@@@std@@IEAAX_K@Z status=cleaned name=OriginGrowQueue subsys=squirrel_vm
     extern "C" void OriginQueuePush(Queue* queue, u64 value)
     {
         queue->push_back(value);
@@ -33,7 +34,7 @@ namespace OriginGrow
         size_t length, capacity;
     };
     using TextQueue = std::deque<Text, Alloc<Text>>;
-    // @decomp va=0x1410b1a50 symbol=?_Growmap@?$deque@UText@OriginGrow@@U?$Alloc@UText@OriginGrow@@@2@@std@@IEAAX_K@Z status=matched name=OriginGrowTextQueue subsys=squirrel_vm
+    // @decomp va=0x1410b1a50 symbol=?_Growmap@?$deque@UText@OriginGrow@@U?$Alloc@UText@OriginGrow@@@2@@std@@IEAAX_K@Z status=cleaned name=OriginGrowTextQueue subsys=squirrel_vm
     extern "C" void OriginTextPush(TextQueue* queue, const Text& value)
     {
         queue->push_back(value);

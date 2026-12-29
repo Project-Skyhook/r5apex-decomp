@@ -1,3 +1,4 @@
+// Particles: computes the world-space axis-aligned bounds of an oriented box.
 #include "tier0/platform.h"
 // @decomp-flags /fp:precise
 
@@ -48,7 +49,7 @@ static DECOMP_NOINLINE void AddPointToBoundsLB2(float* bounds, const float* pt)
     if (pt[2] > bounds[5]) bounds[5] = pt[2];
 }
  
-// @decomp va=0x140f592f0 symbol=OrientedBox_GetBounds_140F592F0 status=matched name=sub_140f592f0 subsys=particles
+// @decomp va=0x140f592f0 symbol=OrientedBox_GetBounds_140F592F0 status=cleaned name=OrientedBox_GetBounds subsys=particles
 extern "C" DECOMP_NOINLINE void OrientedBox_GetBounds_140F592F0(const float box[15], float bounds[6])
 {
     bounds[0] = bounds[1] = bounds[2] = 1.e37f;

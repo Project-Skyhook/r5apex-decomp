@@ -1,3 +1,4 @@
+// Material system: queries whether a material has a given property flag set.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -33,7 +34,7 @@ __forceinline unsigned* PreparedMaterialFlags(u8* self)
 }
 }
 
-// @decomp va=0x1403ae240 symbol=CheckMaterialProperty status=matched subsys=files_and_rpak
+// @decomp va=0x1403ae240 symbol=CheckMaterialProperty status=cleaned name=CheckMaterialProperty subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool CheckMaterialProperty(u8* self, int property)
 {
     PrepareIfNeeded(self);

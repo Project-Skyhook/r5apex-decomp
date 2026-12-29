@@ -1,3 +1,4 @@
+// Physics (QHull): prints boundary vertices for facets in a hull set.
 #include "tier0/platform.h"
 
 namespace
@@ -59,7 +60,7 @@ static FORCEINLINE void FreeTemp(Set* set)
 }
 }
 
-// @decomp va=0x14056ca00 symbol=PrintBoundaryVertices_14056CA00 status=matched name=PrintBoundaryVertices subsys=physics
+// @decomp va=0x14056ca00 symbol=PrintBoundaryVertices_14056CA00 status=cleaned name=PrintBoundaryVertices subsys=physics
 extern "C" DECOMP_NOINLINE void PrintBoundaryVertices_14056CA00(void* fp, Facet* list, Set* facets, int all)
 {
     int count = 0;

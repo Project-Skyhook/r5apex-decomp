@@ -1,3 +1,4 @@
+// VGUI: updates sibling pin constraints for vgui::Panel.
 #include "tier0/platform.h"
 
 namespace
@@ -50,7 +51,7 @@ static FORCEINLINE Panel* Resolve(s64 sibling)
 }
 }
 
-// @decomp va=0x1404c9710 symbol=Panel_UpdateSibling_1404C9710 status=matched name=vgui::Panel::UpdateSiblingPin subsys=vgui_and_input
+// @decomp va=0x1404c9710 symbol=Panel_UpdateSibling_1404C9710 status=cleaned name=vgui::Panel::UpdateSiblingPin subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_UpdateSibling_1404C9710(Panel* self)
 {
     if (!self->siblingName)

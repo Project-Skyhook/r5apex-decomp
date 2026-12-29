@@ -1,3 +1,4 @@
+// Network: deserializes a NET_SignonState message from a bitstream reader.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -119,7 +120,7 @@ struct NET_SignonState
     char mode[32];
 };
 
-// @decomp va=0x140356810 symbol=NET_SignonState_Read status=matched name=NET_SignonState::vfunc_4 subsys=network
+// @decomp va=0x140356810 symbol=NET_SignonState_Read status=cleaned name=NET_SignonState::vfunc_4 subsys=network
 extern "C" DECOMP_NOINLINE bool NET_SignonState_Read(NET_SignonState* msg, MessageReader* reader)
 {
     msg->state = byte(reader->Read(8));

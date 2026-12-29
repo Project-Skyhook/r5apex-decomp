@@ -1,3 +1,4 @@
+// Material system: applies KeyValues parameters from a source material definition to a destination.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -81,7 +82,7 @@ static FORCEINLINE Key* FindSection(Key* key)
     return key;
 }
 
-// @decomp va=0x1403af490 symbol=ApplyMaterialValues_1403AF490 status=matched subsys=files_and_rpak
+// @decomp va=0x1403af490 symbol=ApplyMaterialValues_1403AF490 status=cleaned name=ApplyMaterialValues subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ApplyMaterialValues_1403AF490(Key* dest, Key* source, bool replace)
 {
     for (Key* key = source ? source->child : nullptr; key; key = Key::Next(key))

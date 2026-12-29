@@ -29,7 +29,7 @@ struct StudioVector
 
 extern "C" void Execute_1404505F0(void *, int, u16, void *, const StudioVector&, const StudioVector&, const StudioVector&, void *, float, int);
 
-// @decomp va=0x140458590 symbol=QueueStudioCommand_140458590 status=matched name=CStudioRenderContext::vfunc_33 subsys=engine_core
+// @decomp va=0x140458590 symbol=QueueStudioCommand_140458590 status=cleaned name=CStudioRenderContext::vfunc_33 subsys=engine_core
 extern "C" NOINLINE void QueueStudioCommand_140458590(void *, int index, u16 handle, void *object,
     const StudioVector& a, const StudioVector& b, const StudioVector& c, void *data, float scale, int flags)
 {

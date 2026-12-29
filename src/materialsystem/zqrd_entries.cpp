@@ -97,7 +97,7 @@ extern "C" TailVector<8> g_RenderEntries_163F0F330;
 
 }
 
-// @decomp va=0x1403c97a0 symbol=AddRenderEntry_1403C97A0 status=matched name=sub_1403c97a0 subsys=rendering
+// @decomp va=0x1403c97a0 symbol=AddRenderEntry_1403C97A0 status=cleaned name=AddRenderEntry subsys=rendering
 extern "C" DECOMP_NOINLINE void AddRenderEntry_1403C97A0(void*, void* value)
 {
     int index = g_RenderEntries_163F0F330.m_Size;

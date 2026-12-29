@@ -1,3 +1,4 @@
+// Weapons and combat: initializes client-side checksum descriptor entries.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -76,7 +77,7 @@ struct Record
 extern "C" Record g_Records_141723E90[45];
 extern "C" int g_Current_142346838;
 
-// @decomp va=0x140a36140 symbol=InitializeChecksums_140A36140 status=matched name=sub_140a36140 subsys=weapons_and_combat
+// @decomp va=0x140a36140 symbol=InitializeChecksums_140A36140 status=cleaned name=InitializeChecksums subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void InitializeChecksums_140A36140()
 {
     g_Current_142346838 = 0;

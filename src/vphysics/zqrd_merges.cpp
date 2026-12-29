@@ -115,7 +115,7 @@ extern "C"
     s32 qh_test_appendmerge(qh_facetT* f1, qh_facetT* f2);
 }
 
-// @decomp va=0x140575310 symbol=qh_getmergeset status=matched name=qh_getmergeset subsys=physics
+// @decomp va=0x140575310 symbol=qh_getmergeset status=cleaned name=qh_getmergeset subsys=physics
 extern "C" DECOMP_NOINLINE void qh_getmergeset(qh_facetT* facetlist)
 {
     qh_setsize(qh_facet_mergeset);

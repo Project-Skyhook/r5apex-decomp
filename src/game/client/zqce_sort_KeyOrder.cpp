@@ -1,3 +1,4 @@
+// Client entities: introsort for (index, priority) records ordered by priority then index.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
@@ -40,7 +41,7 @@ static DECOMP_NOINLINE std::pair<Item*, Item*> Partition(Item* first, Item* last
     return std::_Partition_by_median_guess_unchecked(first, last, pred);
 }
 
-// @decomp va=0x14084b4c0 symbol=SortClientKeyOrder_14084B4C0 status=matched name=SortClientKeyOrder subsys=client_entities
+// @decomp va=0x14084b4c0 symbol=SortClientKeyOrder_14084B4C0 status=cleaned name=SortClientKeyOrder subsys=client_entities
 extern "C" DECOMP_NOINLINE void SortClientKeyOrder_14084B4C0(Item* first, Item* last, ptrdiff_t ideal, Compare pred)
 {
     ptrdiff_t count;

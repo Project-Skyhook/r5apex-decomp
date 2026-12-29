@@ -1,3 +1,4 @@
+// Weapons and combat: computes the aim delta vector between source and target entities.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -19,7 +20,7 @@ static FORCEINLINE bool Check(byte* entity, int offset)
     return (*reinterpret_cast<Test**>(entity))[offset / 8](entity);
 }
 
-// @decomp va=0x140f9efc0 symbol=ComputeAimDelta_140F9EFC0 status=matched name=sub_140f9efc0 subsys=weapons_and_combat
+// @decomp va=0x140f9efc0 symbol=ComputeAimDelta_140F9EFC0 status=cleaned name=ComputeAimDelta subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Vector* ComputeAimDelta_140F9EFC0(Vector* result, byte* source, byte* target, bool adjust)
 {
     Vector point, origin;

@@ -1,3 +1,4 @@
+// Particles: updates motion controller state.
 #include "tier0/platform.h"
 
 namespace
@@ -37,7 +38,7 @@ FORCEINLINE void CopyVector(Vector& dest, const Vector& src)
 }
 }
 
-// @decomp va=0x140ba3a90 symbol=UpdateMotion_140BA3A90 status=matched name=sub_140ba3a90 subsys=particles
+// @decomp va=0x140ba3a90 symbol=UpdateMotion_140BA3A90 status=cleaned name=UpdateMotion subsys=particles
 extern "C" DECOMP_NOINLINE void UpdateMotion_140BA3A90(Controller* self, void* context)
 {
     Vector origin = self->motion->origin;

@@ -1,3 +1,4 @@
+// Engine networking: parses a string-table update message from a bitstream.
 #include <intrin.h>
 // @decomp-ltcg
 #include <string.h>
@@ -143,7 +144,7 @@ extern "C" bool SetData_14025EE70(Entry*, int, int, const void*);
 extern "C" void Changed_14025D1E0(Table*, int, Entry*);
 extern "C" int AddString_14025CF30(Table*, bool, const char*, int, const void*);
 
-// @decomp va=0x14025c8e0 symbol=ParseUpdate_14025C8E0 status=matched name=sub_14025c8e0 subsys=engine_core
+// @decomp va=0x14025c8e0 symbol=ParseUpdate_14025C8E0 status=cleaned name=ParseUpdate subsys=engine_core
 extern "C" void ParseUpdate_14025C8E0(Table* table, MessageReader* reader, int count)
 {
     reader->vtable = g_MessageReaderTable_1413329A0;

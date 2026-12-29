@@ -1,3 +1,4 @@
+// Weapons and combat: allocates and initializes a vector tree node, growing pool storage when empty.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -127,7 +128,7 @@ struct Tree
 };
 }
 
-// @decomp va=0x1409c4fa0 symbol=AllocateVectorNode_1409C4FA0 status=matched name=sub_1409c4fa0 subsys=weapons_and_combat
+// @decomp va=0x1409c4fa0 symbol=AllocateVectorNode_1409C4FA0 status=cleaned name=AllocateVectorNode subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE u16 AllocateVectorNode_1409C4FA0(Tree* tree)
 {
     u16 index;

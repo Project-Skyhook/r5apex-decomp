@@ -1,3 +1,4 @@
+// Particles: client and server implementations for submit string.
 #include "tier0/platform.h"
 
 namespace
@@ -56,7 +57,7 @@ static FORCEINLINE const char* StringArgument(VM* vm)
 }
 }
 
-// @decomp va=0x140b24440 symbol=SubmitString_140B24440 status=matched name=sub_140b24440 subsys=particles
+// @decomp va=0x140b24440 symbol=SubmitString_140B24440 status=cleaned name=SubmitString subsys=particles
 extern "C" DECOMP_NOINLINE int SubmitString_140B24440(VM* vm)
 {
     void* target = vm->shared->target;
@@ -64,7 +65,7 @@ extern "C" DECOMP_NOINLINE int SubmitString_140B24440(VM* vm)
     return 0;
 }
 
-// @decomp va=0x140b24500 symbol=SubmitString_140B24500 status=matched name=sub_140b24500 subsys=particles
+// @decomp va=0x140b24500 symbol=SubmitString_140B24500 status=cleaned name=SubmitString subsys=particles
 extern "C" DECOMP_NOINLINE int SubmitString_140B24500(VM* vm)
 {
     void* target = vm->shared->target;

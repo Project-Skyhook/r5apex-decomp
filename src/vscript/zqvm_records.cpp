@@ -1,3 +1,4 @@
+// Origin SDK: implements OriginDestroyLargeRecords, OriginDestroySmallRecords.
 // @decomp-flags /EHsc
 #include "tier0/platform.h"
 
@@ -34,14 +35,14 @@ struct SmallRecord
 };
 }
 
-// @decomp va=0x1410b3ad0 symbol=OriginDestroyLargeRecords status=matched name=OriginDestroyLargeRecords subsys=squirrel_vm
+// @decomp va=0x1410b3ad0 symbol=OriginDestroyLargeRecords status=cleaned name=OriginDestroyLargeRecords subsys=squirrel_vm
 extern "C" void OriginDestroyLargeRecords(LargeRecord* first, LargeRecord* last)
 {
     for (; first != last; ++first)
         first->~LargeRecord();
 }
 
-// @decomp va=0x1410b3e60 symbol=OriginDestroySmallRecords status=matched name=OriginDestroySmallRecords subsys=squirrel_vm
+// @decomp va=0x1410b3e60 symbol=OriginDestroySmallRecords status=cleaned name=OriginDestroySmallRecords subsys=squirrel_vm
 extern "C" void OriginDestroySmallRecords(SmallRecord* first, SmallRecord* last)
 {
     for (; first != last; ++first)

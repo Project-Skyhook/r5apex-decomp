@@ -1,3 +1,4 @@
+// Persistence: sets a named persistence field value for a client from string arguments.
 // @decomp-ltcg
 #include "tier0/platform.h"
 #include <cstring>
@@ -91,7 +92,7 @@ void Persist_SendBoolVar_140360FA0(Client*, size_t, int);
 }
 }
 
-// @decomp va=0x1403626a0 symbol=SetPersistenceField_1403626A0 status=matched subsys=files_and_rpak
+// @decomp va=0x1403626a0 symbol=SetPersistenceField_1403626A0 status=cleaned name=SetPersistenceField subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void SetPersistenceField_1403626A0(int clientIndex, const char** args, int argc)
 {
     auto client = &g_Clients_16073B200[clientIndex];

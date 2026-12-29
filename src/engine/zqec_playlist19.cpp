@@ -1,3 +1,4 @@
+// Engine core: parses playlist override entries and marks the playlist state dirty.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -93,7 +94,7 @@ extern "C" size_t g_OverrideCount_14B383398;
 extern "C" void Error_140464C60(const char*, ...);
 extern "C" void ReadBits_14047A470(MessageReader*, void*, int);
 
-// @decomp va=0x140276910 symbol=ReadPlaylistOverrides_140276910 status=matched name=sub_140276910 subsys=engine_core
+// @decomp va=0x140276910 symbol=ReadPlaylistOverrides_140276910 status=cleaned name=ReadPlaylistOverrides subsys=engine_core
 extern "C" void ReadPlaylistOverrides_140276910(PlaylistMessage* message)
 {
     MessageReader& reader = message->reader;

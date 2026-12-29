@@ -1,3 +1,4 @@
+// Client UI: applies KeyValues settings to a GridButtonListPanel.
 // @decomp-ltcg
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -89,7 +90,7 @@ static FORCEINLINE int ReadScaled(KeyValues* settings, const char* name)
 }
 }
 
-// @decomp va=0x14092f7e0 symbol=GridListApplySettings_14092F7E0 status=matched name=GridButtonListPanel::ApplySettings subsys=client_entities
+// @decomp va=0x14092f7e0 symbol=GridListApplySettings_14092F7E0 status=cleaned name=GridButtonListPanel::ApplySettings subsys=client_entities
 extern "C" DECOMP_NOINLINE void GridListApplySettings_14092F7E0(Grid* self, KeyValues* settings)
 {
     ApplyBase_1404CA510(self, settings);

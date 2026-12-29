@@ -1,3 +1,4 @@
+// Engine core: selects the best datacenter index based on latency and selection state.
 #include "tier0/platform.h"
 
 namespace
@@ -30,7 +31,7 @@ extern "C" float PacketLoss_1402461E0(int);
 extern "C" void Append_140269CF0(char*, size_t*, const char*, ...);
 }
 
-// @decomp va=0x140246260 symbol=SelectBestDatacenter_140246260 status=matched name=sub_140246260 subsys=engine_core
+// @decomp va=0x140246260 symbol=SelectBestDatacenter_140246260 status=cleaned name=SelectBestDatacenter subsys=engine_core
 extern "C" DECOMP_NOINLINE int SelectBestDatacenter_140246260(int first, int second, int)
 {
     if (first == second)

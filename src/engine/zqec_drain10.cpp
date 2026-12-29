@@ -1,3 +1,4 @@
+// Engine core: drains pending work items from the job queue.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -50,7 +51,7 @@ FORCEINLINE void ResetCounters()
 }
 }
 
-// @decomp va=0x140467c50 symbol=DrainItems_140467C50 status=matched name=sub_140467c50 subsys=engine_core
+// @decomp va=0x140467c50 symbol=DrainItems_140467C50 status=cleaned name=DrainItems subsys=engine_core
 extern "C" DECOMP_NOINLINE void DrainItems_140467C50(bool parallel)
 {
     ResetCounters();

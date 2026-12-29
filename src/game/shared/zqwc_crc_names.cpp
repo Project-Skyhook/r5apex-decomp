@@ -1,3 +1,4 @@
+// Weapons and combat: initializes named checksum descriptor entries.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -76,7 +77,7 @@ struct Record
 extern "C" Record g_Records_14172C930[45];
 extern "C" int g_Current_1427D4838;
 
-// @decomp va=0x140ff95b0 symbol=InitializeChecksums_140FF95B0 status=matched name=sub_140ff95b0 subsys=weapons_and_combat
+// @decomp va=0x140ff95b0 symbol=InitializeChecksums_140FF95B0 status=cleaned name=InitializeChecksums subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void InitializeChecksums_140FF95B0()
 {
     g_Current_1427D4838 = 0;

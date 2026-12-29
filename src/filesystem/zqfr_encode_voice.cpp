@@ -1,3 +1,4 @@
+// Voice codec: runs optional preprocessing/filtering and encodes a voice packet.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -47,7 +48,7 @@ extern "C" int g_SilentFrames_1696A9EE0;
 extern "C" void FinishBits_1411DCAD0(Bits*);
 }
 
-// @decomp va=0x140364a40 symbol=EncodeVoicePacket status=matched subsys=files_and_rpak
+// @decomp va=0x140364a40 symbol=EncodeVoicePacket status=cleaned name=EncodeVoicePacket subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool EncodeVoicePacket(Codec* self, short* input, u8* output)
 {
     if (g_FilterEnabled_141875E98[27])

@@ -1,3 +1,4 @@
+// Physics (QHull): prints the computed center coordinates of a facet.
 #include "tier0/platform.h"
 
 namespace
@@ -21,7 +22,7 @@ extern "C" double* FacetCenter_14055ED80(void*);
 extern "C" double* Centrum_14055CA80(Facet*);
 }
 
-// @decomp va=0x14056ba40 symbol=PrintCenter_14056BA40 status=matched name=PrintCenter subsys=physics
+// @decomp va=0x14056ba40 symbol=PrintCenter_14056BA40 status=cleaned name=PrintCenter subsys=physics
 extern "C" DECOMP_NOINLINE void PrintCenter_14056BA40(void* fp, int format, const char* prefix, Facet* facet)
 {
     if (!fp || (qh_center_type != 1 && qh_center_type != 2))

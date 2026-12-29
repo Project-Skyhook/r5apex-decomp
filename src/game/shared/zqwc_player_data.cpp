@@ -1,3 +1,4 @@
+// Weapons and combat: registers DT_WeaponPlayerData network send-table properties.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -181,7 +182,7 @@ extern "C" Table SendTable_1427D4100;
 }
 using namespace Send_DT_WeaponPlayerData;
 
-// @decomp va=0x140fed870 symbol=SendInit_DT_WeaponPlayerData status=matched name=sub_140fed870 subsys=weapons_and_combat
+// @decomp va=0x140fed870 symbol=SendInit_DT_WeaponPlayerData status=cleaned name=SendInit_DT_WeaponPlayerData subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_WeaponPlayerData()
 {
     static Property props[] = {

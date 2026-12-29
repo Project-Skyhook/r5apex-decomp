@@ -1,3 +1,4 @@
+// Engine core: normalizes and processes entity angle updates.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -120,7 +121,7 @@ struct View
 extern "C" View g_View_1417304E8;
 }
 
-// @decomp va=0x14028e600 symbol=ProcessAngles_14028E600 status=matched name=sub_14028e600 subsys=engine_core
+// @decomp va=0x14028e600 symbol=ProcessAngles_14028E600 status=cleaned name=ProcessAngles subsys=engine_core
 extern "C" bool ProcessAngles_14028E600(Client* __restrict client, Message* msg)
 {
     for (int i = 0; i < 3; ++i)

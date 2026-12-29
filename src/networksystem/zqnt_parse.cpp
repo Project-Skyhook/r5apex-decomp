@@ -1,3 +1,4 @@
+// Network: implements ParseInteger, ParseFloat.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -79,7 +80,7 @@ static FORCEINLINE bool AtEnd(Parser *p)
 }
 }
 
-// @decomp va=0x140301c90 symbol=ParseInteger_140301C90 status=matched name=sub_140301c90 subsys=network
+// @decomp va=0x140301c90 symbol=ParseInteger_140301C90 status=cleaned name=ParseInteger subsys=network
 extern "C" DECOMP_NOINLINE bool ParseInteger_140301C90(Parser *p)
 {
     Token value;
@@ -98,7 +99,7 @@ extern "C" DECOMP_NOINLINE bool ParseInteger_140301C90(Parser *p)
     return true;
 }
 
-// @decomp va=0x140301e50 symbol=ParseFloat_140301E50 status=matched name=sub_140301e50 subsys=network
+// @decomp va=0x140301e50 symbol=ParseFloat_140301E50 status=cleaned name=ParseFloat subsys=network
 extern "C" DECOMP_NOINLINE bool ParseFloat_140301E50(Parser *p)
 {
     Token value;

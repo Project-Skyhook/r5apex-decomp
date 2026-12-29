@@ -1,3 +1,4 @@
+// Persistence: advances a persistence schema iterator to the next field.
 #include "tier0/platform.h"
 
 namespace
@@ -43,7 +44,7 @@ struct Iterator
 };
 }
 
-// @decomp va=0x140361d50 symbol=AdvanceSchemaIterator status=matched subsys=files_and_rpak
+// @decomp va=0x140361d50 symbol=AdvanceSchemaIterator status=cleaned name=AdvanceSchemaIterator subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void AdvanceSchemaIterator(Iterator* self)
 {
     if (!self->active || ++self->current >= self->total)

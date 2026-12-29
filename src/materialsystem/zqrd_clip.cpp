@@ -99,7 +99,7 @@ extern "C" void UpdateClip_1403D2FF0(u8*);
 
 }
 
-// @decomp va=0x1403d2e80 symbol=PushClip_1403D2E80 status=matched name=sub_1403d2e80 subsys=rendering
+// @decomp va=0x1403d2e80 symbol=PushClip_1403D2E80 status=cleaned name=PushClip subsys=rendering
 extern "C" DECOMP_NOINLINE void PushClip_1403D2E80(u8* __restrict self, const ClipPlane* plane)
 {
     auto* vector = reinterpret_cast<TailVector<16>*>(self + 0x100);

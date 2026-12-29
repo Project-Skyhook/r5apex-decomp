@@ -1,3 +1,4 @@
+// Engine core: loads map lump data records into the active map structure.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -76,7 +77,7 @@ struct MapData
 };
 }
 
-// @decomp va=0x140250d00 symbol=LoadMapData_140250D00 status=matched name=sub_140250d00 subsys=engine_core
+// @decomp va=0x140250d00 symbol=LoadMapData_140250D00 status=cleaned name=LoadMapData subsys=engine_core
 extern "C" DECOMP_NOINLINE void LoadMapData_140250D00(MapData* data)
 {
     Lump records;

@@ -1,3 +1,4 @@
+// VGUI: handles dropped text payloads in vgui::TextEntry.
 // @decomp-flags /Od /fp:precise
 #include "tier0/platform.h"
 #include <wchar.h>
@@ -29,7 +30,7 @@ extern "C" wchar_t* Copy_1411BC214(wchar_t*, const wchar_t*, size_t);
 extern "C" wchar_t* Append_1411C32D4(wchar_t*, const wchar_t*, size_t);
 }
 
-// @decomp va=0x1404fd950 symbol=TextEntry_DropText_1404FD950 status=matched name=shared_vfunc_4fd950 subsys=vgui_and_input
+// @decomp va=0x1404fd950 symbol=TextEntry_DropText_1404FD950 status=cleaned name=TextEntry_DropText subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_DropText_1404FD950(TextEntry* self, void* messages)
 {
     if (Length_1401E9530(messages) != 1)

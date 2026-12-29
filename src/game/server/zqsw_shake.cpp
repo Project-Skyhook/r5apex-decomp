@@ -1,3 +1,4 @@
+// Server world: sends a screen-shake user message to a player.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -182,7 +183,7 @@ static FORCEINLINE void WriteFloat(float value)
     WriteBits_14046D130(message_14D4ECAF0, &copy, 32);
 }
 
-// @decomp va=0x140e377b0 symbol=ShakePlayer_140E377B0 status=matched name=sub_140e377b0 subsys=server_and_world
+// @decomp va=0x140e377b0 symbol=ShakePlayer_140E377B0 status=cleaned name=ShakePlayer subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ShakePlayer_140E377B0(u8* player, float amplitude, float frequency, float duration, int command)
 {
     if (command == 1)

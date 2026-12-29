@@ -1,3 +1,4 @@
+// Physics (QHull): qh_produce_output — runs requested QHull output formatting passes.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <float.h>
@@ -33,7 +34,7 @@ extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" void QHullError_140588280(int, void*, void*);
 }
 
-// @decomp va=0x140567370 symbol=qh_produce_output status=matched name=qh_produce_output subsys=physics
+// @decomp va=0x140567370 symbol=qh_produce_output status=cleaned name=qh_produce_output subsys=physics
 extern "C" DECOMP_NOINLINE void qh_produce_output()
 {
     int depth = SetSize_1405845C0(qhmem_tempstack);

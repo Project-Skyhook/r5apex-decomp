@@ -139,7 +139,7 @@ extern "C" Category* g_Categories_14D4E6D68;
 extern "C" int Compare_140466D30(const char*, const char*);
 extern "C" void SummarizeParticleOperators_140B115A0(void*, int, const RecordVector<8>*);
 
-// @decomp va=0x140b11360 symbol=CreateParticleOperators_140B11360 status=matched name=CreateParticleOperators subsys=particles
+// @decomp va=0x140b11360 symbol=CreateParticleOperators_140B11360 status=cleaned name=CreateParticleOperators subsys=particles
 extern "C" DECOMP_NOINLINE void CreateParticleOperators_140B11360(void* summary, int category,
     StringTable* strings, DescriptionList* list, RecordVector<8>* output)
 {

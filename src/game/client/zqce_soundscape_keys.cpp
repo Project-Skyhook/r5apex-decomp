@@ -1,3 +1,4 @@
+// Client entities: parses KeyValues properties for C_TriggerSoundscape.
 // @decomp-flags /std:c++17
 
 #include "tier0/platform.h"
@@ -85,7 +86,7 @@ static DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right
 }
 }
 
-// @decomp va=0x1406c88b0 symbol=SetSoundscapeTriggerKeyValue_1406C88B0 status=matched name=C_TriggerSoundscape::KeyValue subsys=client_entities
+// @decomp va=0x1406c88b0 symbol=SetSoundscapeTriggerKeyValue_1406C88B0 status=cleaned name=C_TriggerSoundscape::KeyValue subsys=client_entities
 extern "C" bool SetSoundscapeTriggerKeyValue_1406C88B0(SoundscapeTrigger* trigger, const char* key, const char* value)
 {
     if (Compare_140466D30("model", key) == 0) {

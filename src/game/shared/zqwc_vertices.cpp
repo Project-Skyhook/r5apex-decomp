@@ -1,3 +1,4 @@
+// Weapons and combat: client and server implementations for vertex key value.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -76,7 +77,7 @@ static FORCEINLINE bool ReadVertices(Vertices& vertices, const char* value)
 }
 using namespace CombatVertices;
 
-// @decomp va=0x1409ced70 symbol=ClientVertexKeyValue_1409CED70 status=matched name=sub_1409ced70 subsys=weapons_and_combat
+// @decomp va=0x1409ced70 symbol=ClientVertexKeyValue_1409CED70 status=cleaned name=ClientVertexKeyValue subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ClientVertexKeyValue_1409CED70(byte* self, const char* key, const char* value)
 {
     if (IsVertices(key))
@@ -84,7 +85,7 @@ extern "C" DECOMP_NOINLINE bool ClientVertexKeyValue_1409CED70(byte* self, const
     return ClientKeyValue_1407D59C0(self, key, value);
 }
 
-// @decomp va=0x140f96350 symbol=ServerVertexKeyValue_140F96350 status=matched name=sub_140f96350 subsys=weapons_and_combat
+// @decomp va=0x140f96350 symbol=ServerVertexKeyValue_140F96350 status=cleaned name=ServerVertexKeyValue subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ServerVertexKeyValue_140F96350(byte* self, const char* key, const char* value)
 {
     if (IsVertices(key))

@@ -1,3 +1,4 @@
+// Network: serializes server class descriptors to a bit writer.
 // @decomp-ltcg
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -154,7 +155,7 @@ extern "C" char* Strncpy_1411BD6D0(char*, const char*, size_t);
 extern "C" void DestroyClasses_1402BD570(Message*);
 }
 
-// @decomp va=0x14030bed0 symbol=WriteServerClasses_14030BED0 status=matched name=sub_14030bed0 subsys=network
+// @decomp va=0x14030bed0 symbol=WriteServerClasses_14030BED0 status=cleaned name=WriteServerClasses subsys=network
 extern "C" DECOMP_NOINLINE void WriteServerClasses_14030BED0(ServerClass* item, Writer* writer)
 {
     __declspec(align(16)) Message msg;

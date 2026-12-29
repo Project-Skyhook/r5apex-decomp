@@ -1,3 +1,4 @@
+// Localization: reads character frequency data for a language from the filesystem.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -80,7 +81,7 @@ FORCEINLINE void PutShort(Buffer* b, u16 value)
 }
 }
 
-// @decomp va=0x1403a67a0 symbol=Localize_Frequency_1403A67A0 status=matched subsys=files_and_rpak
+// @decomp va=0x1403a67a0 symbol=Localize_Frequency_1403A67A0 status=cleaned name=Localize_Frequency subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE wchar_t* Localize_Frequency_1403A67A0(Localize* self, const char* language)
 {
     if (!self->loaded)

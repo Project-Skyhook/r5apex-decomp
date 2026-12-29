@@ -1,3 +1,4 @@
+// Titan NPC: stops active behavior and resets CNPC_Titan animation/activity state.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -83,7 +84,7 @@ static FORCEINLINE byte* WeaponAt(byte* self, int offset, size_t slot)
     return weapon && unsigned(Field<int>(weapon, 0x2750) - 1) <= 4 ? weapon : nullptr;
 }
 
-// @decomp va=0x141031780 symbol=TitanReset_141031780 status=matched name=CNPC_Titan::vfunc_387 subsys=weapons_and_combat
+// @decomp va=0x141031780 symbol=TitanReset_141031780 status=cleaned name=CNPC_Titan::vfunc_387 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void TitanReset_141031780(byte* self)
 {
     if (Field<float>(self, 0x6aa4) > 0.f)

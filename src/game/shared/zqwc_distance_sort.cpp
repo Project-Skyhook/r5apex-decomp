@@ -1,3 +1,4 @@
+// Weapons and combat: sorts records by distance using a bounded introsort.
 #include "tier0/platform.h"
 
 namespace WeaponDistanceSort
@@ -39,7 +40,7 @@ static FORCEINLINE void HeapSort(Iterator first, Iterator end, Order order)
         PopHeap(first, end, order);
 }
 
-// @decomp va=0x140fe4120 symbol=SortByDistance_140FE4120 status=matched name=SortByDistance subsys=weapons_and_combat
+// @decomp va=0x140fe4120 symbol=SortByDistance_140FE4120 status=cleaned name=SortByDistance subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SortByDistance_140FE4120(Iterator first, Iterator end, s64 budget, Order order)
 {
     s64 count;

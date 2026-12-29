@@ -1,3 +1,4 @@
+// Client entities: clears all active ModelFX tree nodes and groups.
 // @decomp-ltcg
 // @decomp-remove-flag /GT
 // @decomp-flags /GA
@@ -103,7 +104,7 @@ static FORCEINLINE int NextModel(int index)
 }
 }
 
-// @decomp va=0x1406eab70 symbol=ModelFX_Clear_1406EAB70 status=matched name=ModelFX_Clear subsys=client_entities
+// @decomp va=0x1406eab70 symbol=ModelFX_Clear_1406EAB70 status=cleaned name=ModelFX_Clear subsys=client_entities
 extern "C" DECOMP_NOINLINE void ModelFX_Clear_1406EAB70()
 {
     for (int i = FirstModel(); i != -1; i = NextModel(i))

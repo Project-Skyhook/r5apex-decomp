@@ -1,3 +1,4 @@
+// Client UI: clears and optionally unbinds entries in KeyboardBindingsPanel.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -82,7 +83,7 @@ static FORCEINLINE void Escape(char* buffer, const char* key)
 }
 }
 
-// @decomp va=0x1409a0d50 symbol=ClearBindings_1409A0D50 status=matched name=KeyboardBindingsPanel::ClearBindings subsys=hud_and_rui
+// @decomp va=0x1409a0d50 symbol=ClearBindings_1409A0D50 status=cleaned name=KeyboardBindingsPanel::ClearBindings subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void ClearBindings_1409A0D50(Bindings* self, bool unbind)
 {
     char command[256];

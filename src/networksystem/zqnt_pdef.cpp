@@ -1,3 +1,4 @@
+// Network: receives and stores a persistence definition transaction.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -77,7 +78,7 @@ static FORCEINLINE void FormatVersion(char *text, u64 version)
 }
 }
 
-// @decomp va=0x14035c900 symbol=ReceiveDefinition_14035C900 status=matched name=sub_14035c900 subsys=network
+// @decomp va=0x14035c900 symbol=ReceiveDefinition_14035C900 status=cleaned name=ReceiveDefinition subsys=network
 extern "C" DECOMP_NOINLINE bool ReceiveDefinition_14035C900(Transaction *transaction, int index)
 {
     Definition *item = &g_Definitions_1634F44D0[index];

@@ -1,3 +1,4 @@
+// Particles: updates the key on a timed particle object.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -77,7 +78,7 @@ struct TimedObject
 };
 }
 
-// @decomp va=0x140bf9060 symbol=SetTimedKey_140BF9060 status=matched name=sub_140bf9060 subsys=particles
+// @decomp va=0x140bf9060 symbol=SetTimedKey_140BF9060 status=cleaned name=SetTimedKey subsys=particles
 extern "C" DECOMP_NOINLINE void SetTimedKey_140BF9060(TimedObject* self, u64 key)
 {
     self->key = key;

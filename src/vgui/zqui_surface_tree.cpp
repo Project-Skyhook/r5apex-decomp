@@ -1,3 +1,4 @@
+// VGUI: allocates and initializes a index tree slot, growing pool storage when empty.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -120,7 +121,7 @@ static __forceinline void Tree_Grow(SurfaceTree<Elem>* self, int& limit, int& la
 
 extern SurfaceTree<SurfaceNode> g_Tree_141F0B0D0;
 
-// @decomp va=0x14053c050 symbol=AllocTreeNode_14053C050 status=matched name=sub_14053c050 subsys=vgui_and_input
+// @decomp va=0x14053c050 symbol=AllocTreeNode_14053C050 status=cleaned name=AllocTreeNode subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int AllocTreeNode_14053C050()
 {
     auto self = &g_Tree_141F0B0D0;

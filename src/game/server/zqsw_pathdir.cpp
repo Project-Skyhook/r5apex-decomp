@@ -1,3 +1,4 @@
+// Server world: computes the normalized direction vector between path nodes.
 // @decomp-remove-flags /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -43,7 +44,7 @@ static FORCEINLINE void Update(Entity* self)
 }
 }
 
-// @decomp va=0x140caf760 symbol=PathDirection_140CAF760 status=matched name=sub_140caf760 subsys=server_and_world
+// @decomp va=0x140caf760 symbol=PathDirection_140CAF760 status=cleaned name=PathDirection subsys=server_and_world
 extern "C" DECOMP_NOINLINE void PathDirection_140CAF760(void*, Entity* node, Vector* out)
 {
     if (node->Previous())

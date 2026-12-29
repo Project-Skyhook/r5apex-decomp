@@ -1,3 +1,4 @@
+// Weapons and combat: trace filter callback that rejects entities by team affiliation.
 #include "tier0/platform.h"
 
 namespace
@@ -50,7 +51,7 @@ static FORCEINLINE bool Check(byte* entity, int offset)
     return Field<Test*>(entity, 0)[offset / 8](entity);
 }
 
-// @decomp va=0x1409d0f40 symbol=TeamTraceFilter_1409D0F40 status=matched name=sub_1409d0f40 subsys=weapons_and_combat
+// @decomp va=0x1409d0f40 symbol=TeamTraceFilter_1409D0F40 status=cleaned name=TeamTraceFilter subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool TeamTraceFilter_1409D0F40(Filter* self, byte* handle, int mask)
 {
     if (!StandardFilter_1408ADFF0(handle, self->context, self->owner, mask, self->group))

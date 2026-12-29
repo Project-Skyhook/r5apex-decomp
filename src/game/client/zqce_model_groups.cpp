@@ -1,3 +1,4 @@
+// Client entities: clears ModelFX group entries and resets the group tree.
 #include "tier1/utl_tree_free_values.h"
 
 namespace
@@ -44,7 +45,7 @@ struct GroupPayload
 };
 }
 
-// @decomp va=0x14070a5b0 symbol=ClearGroups_14070A5B0 status=matched name=ModelFX_ClearGroups subsys=client_entities
+// @decomp va=0x14070a5b0 symbol=ClearGroups_14070A5B0 status=cleaned name=ModelFX_ClearGroups subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClearGroups_14070A5B0(TreeType* tree)
 {
     using namespace TreeValueCleanup;

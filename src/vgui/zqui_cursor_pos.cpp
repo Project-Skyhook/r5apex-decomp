@@ -1,3 +1,4 @@
+// VGUI: computes pixel coordinates for a cursor index in vgui::TextEntry.
 // @decomp-flags /Od /fp:precise /Ob2
 #include "tier0/platform.h"
 #include <xmmintrin.h>
@@ -83,7 +84,7 @@ extern "C" int Max_1401F8FA0(int, int);
 }
 
 
-// @decomp va=0x1404f1150 symbol=TextEntry_CursorPos_1404F1150 status=matched name=shared_vfunc_4f1150 subsys=vgui_and_input
+// @decomp va=0x1404f1150 symbol=TextEntry_CursorPos_1404F1150 status=cleaned name=TextEntry_CursorPos subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_CursorPos_1404F1150(TextEntry* self, int cursor, int* outX, int* outY)
 {
     int x, y;

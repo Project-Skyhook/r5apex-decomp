@@ -109,7 +109,7 @@ struct RecordVector
     }
 };
 
-// @decomp va=0x140f41c80 symbol=InsertRecords_140F41C80 status=matched name=sub_140f41c80 subsys=particles
+// @decomp va=0x140f41c80 symbol=InsertRecords_140F41C80 status=cleaned name=InsertRecords subsys=particles
 extern "C" DECOMP_NOINLINE int InsertRecords_140F41C80(RecordVector<24>* __restrict self, int index, int n)
 {
     if (!n)

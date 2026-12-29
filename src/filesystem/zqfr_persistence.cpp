@@ -1,3 +1,4 @@
+// Persistence: reads and parses a versioned persistence schema definition.
 // @decomp-ltcg
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -362,7 +363,7 @@ extern "C" DECOMP_NOINLINE __declspec(dllexport) bool ParsePersistenceSource(cha
     return Parse_14035F1B0(text, length, nullptr, schema, version);
 }
 
-// @decomp va=0x140360c90 symbol=ReadPersistenceDefinition_140360C90 status=matched subsys=files_and_rpak
+// @decomp va=0x140360c90 symbol=ReadPersistenceDefinition_140360C90 status=cleaned name=ReadPersistenceDefinition subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool ReadPersistenceDefinition_140360C90(Reader* reader, size_t length, u64 version)
 {
     reader->table = g_ReaderTable_141353F18;

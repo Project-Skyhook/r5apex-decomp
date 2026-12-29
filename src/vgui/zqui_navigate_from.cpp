@@ -1,3 +1,4 @@
+// VGUI: posts an OnNavigateFrom message for focus navigation in vgui::Panel.
 #include "tier0/platform.h"
 
 namespace
@@ -110,7 +111,7 @@ static FORCEINLINE int ChildCount(Panel* parent)
 }
 }
 
-// @decomp va=0x1404d34d0 symbol=Panel_NavigateFrom_1404D34D0 status=matched name=vgui::Panel::NavigateFrom subsys=vgui_and_input
+// @decomp va=0x1404d34d0 symbol=Panel_NavigateFrom_1404D34D0 status=cleaned name=vgui::Panel::NavigateFrom subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_NavigateFrom_1404D34D0(Panel* self)
 {
     for (int i = 0; i < ChildCount(self); ++i)

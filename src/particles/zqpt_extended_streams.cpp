@@ -56,7 +56,7 @@ static DECOMP_NOINLINE void ParticleStreams_Init(State* self, Collection* source
     self->index = 0;
 }
 
-// @decomp va=0x140af5a20 symbol=ExtendedStreams_Init_140AF5A20 status=matched name=sub_140af5a20 subsys=particles
+// @decomp va=0x140af5a20 symbol=ExtendedStreams_Init_140AF5A20 status=cleaned name=ExtendedStreams_Init subsys=particles
 extern "C" DECOMP_NOINLINE void ExtendedStreams_Init_140AF5A20(State* self, Collection* source,
     int index, float x, void* first, void* second, bool includeLast)
 {

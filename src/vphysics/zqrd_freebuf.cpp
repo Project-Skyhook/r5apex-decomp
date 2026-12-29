@@ -1,3 +1,4 @@
+// Physics (QHull): qh_freebuffers — releases QHull temporary heap buffers.
 #include "tier0/platform.h"
 
 namespace
@@ -77,7 +78,7 @@ static FORCEINLINE void FreeBuffer(void*& buffer)
 }
 }
 
-// @decomp va=0x140561aa0 symbol=qh_freebuffers status=matched name=qh_freebuffers subsys=physics
+// @decomp va=0x140561aa0 symbol=qh_freebuffers status=cleaned name=qh_freebuffers subsys=physics
 extern "C" DECOMP_NOINLINE void qh_freebuffers()
 {
     if (qh_IStracing >= 5)

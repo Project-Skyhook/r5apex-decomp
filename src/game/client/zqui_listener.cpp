@@ -1,3 +1,4 @@
+// Client UI: computes listener basis vectors and updates Miles 3D audio listener state.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
@@ -58,7 +59,7 @@ extern "C" void* g_Miles_1655B96F8;
 extern "C" __declspec(dllimport) void MilesQueueListener3DPosition(void*, int, float, float, float);
 extern "C" __declspec(dllimport) void MilesQueueListener3DOrientation(void*, int, float, float, float, float, float, float);
 
-// @decomp va=0x140956720 symbol=UpdateListener_140956720 status=matched name=sub_140956720 subsys=hud_and_rui
+// @decomp va=0x140956720 symbol=UpdateListener_140956720 status=cleaned name=UpdateListener subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void UpdateListener_140956720(const Vector* position, const Vector* angles)
 {
     int disabled = g_ListenerConfig_142334AA8->disabled;

@@ -1,3 +1,4 @@
+// Rendering: implements HashRenderDescription, HashPipelineKey.
 #include "tier0/platform.h"
 
 extern "C" const u32 g_CrcTable_141314540[256];
@@ -60,13 +61,13 @@ static FORCEINLINE u32 HashKey(const void* buffer)
     }
 }
 
-// @decomp va=0x140400d30 symbol=HashRenderDescription_140400D30 status=matched name=HashRenderDescription subsys=rendering
+// @decomp va=0x140400d30 symbol=HashRenderDescription_140400D30 status=cleaned name=HashRenderDescription subsys=rendering
 extern "C" DECOMP_NOINLINE u32 HashRenderDescription_140400D30(const void* buffer)
 {
     return HashKey(buffer);
 }
 
-// @decomp va=0x140401140 symbol=HashPipelineKey_140401140 status=matched name=HashPipelineKey subsys=rendering
+// @decomp va=0x140401140 symbol=HashPipelineKey_140401140 status=cleaned name=HashPipelineKey subsys=rendering
 extern "C" DECOMP_NOINLINE u32 HashPipelineKey_140401140(const void* buffer)
 {
     return HashKey(buffer);

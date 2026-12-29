@@ -1,3 +1,4 @@
+// Client UI: implements HasVisibleWindow, GetPriority, vfunc_128, vfunc_129.
 #include "tier0/platform.h"
 namespace ClientFooterEvents
 {
@@ -57,7 +58,7 @@ static FORCEINLINE Panel* Lookup(s64 handle)
 }
 
 
-// @decomp va=0x14092b170 symbol=HasVisibleWindow_14092B170 status=matched subsys=client_entities
+// @decomp va=0x14092b170 symbol=HasVisibleWindow_14092B170 status=cleaned name=HasVisibleWindow subsys=client_entities
 extern "C" DECOMP_NOINLINE bool HasVisibleWindow_14092B170(GameUI* ui)
 {
     for (s64 i = 0; i < 4; ++i)
@@ -69,7 +70,7 @@ extern "C" DECOMP_NOINLINE bool HasVisibleWindow_14092B170(GameUI* ui)
     return false;
 }
 
-// @decomp va=0x14092b2d0 symbol=GetPriority_14092B2D0 status=matched subsys=client_entities
+// @decomp va=0x14092b2d0 symbol=GetPriority_14092B2D0 status=cleaned name=GetPriority subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetPriority_14092B2D0(GameUI* ui)
 {
     const int* priorities = ui->priorities + 7;
@@ -87,7 +88,7 @@ extern "C" DECOMP_NOINLINE int GetPriority_14092B2D0(GameUI* ui)
     return 0;
 }
 
-// @decomp va=0x14093f9f0 symbol=FooterPressed_14093F9F0 status=matched name=BaseModUI::CBaseModFooterPanel::vfunc_128 subsys=client_entities
+// @decomp va=0x14093f9f0 symbol=FooterPressed_14093F9F0 status=cleaned name=BaseModUI::CBaseModFooterPanel::vfunc_128 subsys=client_entities
 extern "C" DECOMP_NOINLINE void FooterPressed_14093F9F0(Panel* self, int key)
 {
     if (self->mode == 1)
@@ -98,7 +99,7 @@ extern "C" DECOMP_NOINLINE void FooterPressed_14093F9F0(Panel* self, int key)
     }
 }
 
-// @decomp va=0x14093fa80 symbol=FooterReleased_14093FA80 status=matched name=BaseModUI::CBaseModFooterPanel::vfunc_129 subsys=client_entities
+// @decomp va=0x14093fa80 symbol=FooterReleased_14093FA80 status=cleaned name=BaseModUI::CBaseModFooterPanel::vfunc_129 subsys=client_entities
 extern "C" DECOMP_NOINLINE void FooterReleased_14093FA80(Panel*, int key)
 {
     int index = GetMode_14092B210(g_pGameUI_14D4DCFE8);

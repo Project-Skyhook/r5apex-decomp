@@ -1,3 +1,4 @@
+// Material system: interns a name in the material registry table.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -57,7 +58,7 @@ static FORCEINLINE u16 Intern(const char* name)
 }
 }
 
-// @decomp va=0x1403b6d30 symbol=RegisterName_1403B6D30 status=matched subsys=files_and_rpak
+// @decomp va=0x1403b6d30 symbol=RegisterName_1403B6D30 status=cleaned name=RegisterName subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool RegisterName_1403B6D30(Registry* self, const char* name)
 {
     u16 item = 0xffff;

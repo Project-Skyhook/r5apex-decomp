@@ -1,3 +1,4 @@
+// Physics (QHull): tests whether a facet should be skipped based on thresholds.
 // @decomp-flags /fp:precise
 #include <float.h>
 #include "tier0/platform.h"
@@ -29,7 +30,7 @@ extern "C" double* qh_lower_threshold;
 extern "C" double* qh_upper_threshold;
 }
 
-// @decomp va=0x1405726d0 symbol=SkipFacet_1405726D0 status=matched name=SkipFacet subsys=physics
+// @decomp va=0x1405726d0 symbol=SkipFacet_1405726D0 status=cleaned name=SkipFacet subsys=physics
 extern "C" DECOMP_NOINLINE int SkipFacet_1405726D0(Facet* f)
 {
     if (qh_PRINTneighbors)

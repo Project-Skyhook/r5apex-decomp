@@ -1,3 +1,4 @@
+// Weapons and combat: begins remote script function registration and resets checksum state.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -70,7 +71,7 @@ static FORCEINLINE u32 HashKey(const void* buffer)
 
 }
 
-// @decomp va=0x14098f980 symbol=Remote_Begin_14098F980 status=matched name=Script_Remote_BeginRegisteringFunctions subsys=weapons_and_combat
+// @decomp va=0x14098f980 symbol=Remote_Begin_14098F980 status=cleaned name=Script_Remote_BeginRegisteringFunctions subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Remote_Begin_14098F980()
 {
     if (g_Registration_1656057D8)

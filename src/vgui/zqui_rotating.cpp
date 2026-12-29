@@ -1,3 +1,4 @@
+// VGUI: applies KeyValues image settings to vgui::RotatingProgressBar.
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 #include <string.h>
@@ -49,7 +50,7 @@ extern "C" int Format_14047CBE0(char*, size_t, const char*, ...);
 extern "C" void ApplyPanelSettings_1404CA510(RotatingProgressBar*, KeyValues*);
 }
 
-// @decomp va=0x1404e2070 symbol=RotatingProgressBar_ApplySettings_1404E2070 status=matched name=vgui::RotatingProgressBar::ApplySettings subsys=vgui_and_input
+// @decomp va=0x1404e2070 symbol=RotatingProgressBar_ApplySettings_1404E2070 status=cleaned name=vgui::RotatingProgressBar::ApplySettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void RotatingProgressBar_ApplySettings_1404E2070(RotatingProgressBar* self, KeyValues* settings)
 {
     const char* image = GetString_140474AE0(settings, "image", "");

@@ -178,7 +178,7 @@ static FORCEINLINE u8* Resolve(const u32& handle)
     return entry.serial == (handle >> 16) ? entry.entity : nullptr;
 }
 
-// @decomp va=0x141040420 symbol=EmitSoundOnEntity_141040420 status=matched subsys=audio_and_miles
+// @decomp va=0x141040420 symbol=EmitSoundOnEntity_141040420 status=cleaned name=EmitSoundOnEntity subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE float EmitSoundOnEntity_141040420(u8* self, const char* name)
 {
     if (!self)

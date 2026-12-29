@@ -1,3 +1,4 @@
+// Engine core: parses datacenter endpoint entries from KeyValues configuration.
 #include "tier0/platform.h"
 #include <string.h>
 #include <stdlib.h>
@@ -60,7 +61,7 @@ static FORCEINLINE void CopyField(char* dst, KeyValues* field)
 }
 }
 
-// @decomp va=0x1402470e0 symbol=LoadEndpoints_1402470E0 status=matched name=sub_1402470e0 subsys=engine_core
+// @decomp va=0x1402470e0 symbol=LoadEndpoints_1402470E0 status=cleaned name=LoadEndpoints subsys=engine_core
 extern "C" DECOMP_NOINLINE bool LoadEndpoints_1402470E0(KeyValues* root)
 {
     Directory& dir = g_Directory_16068CCC0;

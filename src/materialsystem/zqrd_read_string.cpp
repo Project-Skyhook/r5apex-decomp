@@ -1,3 +1,4 @@
+// Rendering: parses and allocates an owned string from a span.
 #include "tier0/platform.h"
 
 #include <intrin.h>
@@ -35,7 +36,7 @@ struct TextHeader
 extern "C" bool ReadStringSpan_140445D10(Parser*, const Span*, char*);
 }
 
-// @decomp va=0x140446060 symbol=ReadOwnedString_140446060 status=matched name=sub_140446060 subsys=rendering
+// @decomp va=0x140446060 symbol=ReadOwnedString_140446060 status=cleaned name=ReadOwnedString subsys=rendering
 extern "C" DECOMP_NOINLINE char** ReadOwnedString_140446060(char** out, Parser* parser, const Span* span)
 {
     const size_t length = static_cast<u32>(span->end - span->begin);

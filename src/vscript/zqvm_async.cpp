@@ -1,3 +1,4 @@
+// Origin SDK: dispatches an asynchronous enumeration read request.
 #include "tier0/platform.h"
 
 namespace
@@ -47,7 +48,7 @@ static FORCEINLINE int ReadSync(void* sdk, Handle* h, void* buffer, size_t size,
 }
 
 
-// @decomp va=0x1410b2470 symbol=OriginReadEnumeration status=matched name=OriginReadEnumeration subsys=squirrel_vm
+// @decomp va=0x1410b2470 symbol=OriginReadEnumeration status=cleaned name=OriginReadEnumeration subsys=squirrel_vm
 extern "C" int OriginReadEnumeration(void* sdk, Handle* h, void* buffer, size_t size, size_t start, size_t count, size_t* result)
 {
     if (!OriginValidate_1410AEE50(sdk, h))

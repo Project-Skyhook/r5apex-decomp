@@ -1,3 +1,4 @@
+// Physics (QHull): counts facets and simple facets across a hull facet set.
 #include <emmintrin.h>
 #include "tier0/platform.h"
 
@@ -44,7 +45,7 @@ __forceinline void CountFacet(Facet* f, int all, int& count, int& simple, int& r
 }
 }
 
-// @decomp va=0x140567660 symbol=CountFacets_140567660 status=matched name=CountFacets subsys=physics
+// @decomp va=0x140567660 symbol=CountFacets_140567660 status=cleaned name=CountFacets subsys=physics
 extern "C" DECOMP_NOINLINE void CountFacets_140567660(Facet* list, Set* facets, int all, int* volatile outCount, int* volatile outSimple, int* outNeighbors, int* outRidges, int* outCoplanar)
 {
     int count = 0, simple = 0, ridges = 0, neighbors = 0, coplanar = 0;

@@ -1,3 +1,4 @@
+// Engine networking: advances a message reader past an encoded float value.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -106,7 +107,7 @@ struct Property
     unsigned flags;
 };
 
-// @decomp va=0x140216d80 symbol=SkipFloat_140216D80 status=matched name=sub_140216d80 subsys=engine_core
+// @decomp va=0x140216d80 symbol=SkipFloat_140216D80 status=cleaned name=SkipFloat subsys=engine_core
 extern "C" void SkipFloat_140216D80(Property* prop, MessageReader* reader)
 {
     unsigned flags = prop->flags;

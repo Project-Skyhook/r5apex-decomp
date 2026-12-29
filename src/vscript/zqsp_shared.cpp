@@ -1,3 +1,4 @@
+// Squirrel VM: constructs shared script VM state and initializes memory tracking.
 #include "tier0/platform.h"
 
 namespace ScriptState
@@ -131,7 +132,7 @@ extern "C" void* InitRoot_140B354A0(Shared*, byte*, int, int, int, bool);
 }
 using namespace ScriptState;
 
-// @decomp va=0x140b2eed0 symbol=ConstructSharedState status=matched name=sub_140b2eed0 subsys=particles
+// @decomp va=0x140b2eed0 symbol=ConstructSharedState status=cleaned name=ConstructSharedState subsys=particles
 extern "C" DECOMP_NOINLINE Shared* ConstructSharedState(Shared* self, int context)
 {
     self->initial.Reset();

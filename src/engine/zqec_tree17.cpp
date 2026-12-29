@@ -104,7 +104,7 @@ static __forceinline void Grow(Tree& list)
     }
 }
 
-// @decomp va=0x140225440 symbol=NewTreeNode_140225440 status=matched name=NewTreeNode subsys=engine_core
+// @decomp va=0x140225440 symbol=NewTreeNode_140225440 status=cleaned name=NewTreeNode subsys=engine_core
 extern "C" Index NewTreeNode_140225440(Tree* tree)
 {
     Index index;

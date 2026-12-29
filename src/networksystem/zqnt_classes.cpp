@@ -1,3 +1,4 @@
+// Network: deserializes an SVC_ClassInfo message from a bitstream reader.
 // @decomp-ltcg
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -195,7 +196,7 @@ struct ClassInfo { int index; char table[256], name[256]; };
 struct Classes { byte header[32]; bool local; Entries<ClassInfo> entries; int total; };
 }
 
-// @decomp va=0x14035ac00 symbol=ReadClasses_14035AC00 status=matched name=SVC_ClassInfo::ReadFromBuffer subsys=network
+// @decomp va=0x14035ac00 symbol=ReadClasses_14035AC00 status=cleaned name=SVC_ClassInfo::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool ReadClasses_14035AC00(Classes* msg, MessageReader* reader)
 {
     msg->entries.count = 0;

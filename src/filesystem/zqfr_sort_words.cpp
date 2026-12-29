@@ -1,3 +1,4 @@
+// Filesystem: sorts word/entry pairs into an output buffer.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -17,7 +18,7 @@ static FORCEINLINE void CountKey(u32* counts, u32 key)
 }
 }
 
-// @decomp va=0x14037a750 symbol=SortPairs_14037A750 status=matched subsys=files_and_rpak
+// @decomp va=0x14037a750 symbol=SortPairs_14037A750 status=cleaned name=SortPairs subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE SortEntry* SortPairs_14037A750(u32 count, SortEntry* input, SortEntry* output)
 {
     u32 counts[512];

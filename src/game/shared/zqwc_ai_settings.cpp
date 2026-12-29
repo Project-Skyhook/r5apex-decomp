@@ -1,3 +1,4 @@
+// Weapons and combat: loads AI KeyValues settings from disk.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -142,7 +143,7 @@ extern "C" void* Clear_14119FFD0(void*, int, size_t);
 extern "C" void InitDefaults_1409C6E00(Record*);
 extern "C" void ReadSettings_1409C7580(KeyValues*, const char*);
 
-// @decomp va=0x1409c79e0 symbol=InitAISettings_1409C79E0 status=matched name=InitAISettings subsys=weapons_and_combat
+// @decomp va=0x1409c79e0 symbol=InitAISettings_1409C79E0 status=cleaned name=InitAISettings subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void InitAISettings_1409C79E0()
 {
     RecordArray& records = g_Settings_16570C5C0;

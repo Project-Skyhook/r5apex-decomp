@@ -153,7 +153,7 @@ static FORCEINLINE u8* Lookup(const unsigned& handle)
     return nullptr;
 }
 
-// @decomp va=0x140b81ac0 symbol=DispatchAttachment_140B81AC0 status=matched name=DispatchAttachment subsys=particles
+// @decomp va=0x140b81ac0 symbol=DispatchAttachment_140B81AC0 status=cleaned name=DispatchAttachment subsys=particles
 extern "C" DECOMP_NOINLINE void DispatchAttachment_140B81AC0(u8* self, int index, int type, int attachment,
     int mode, int option)
 {

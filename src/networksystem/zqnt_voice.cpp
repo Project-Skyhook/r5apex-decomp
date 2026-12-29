@@ -1,3 +1,4 @@
+// Network: implements WriteNetMessage, WriteToBuffer, WriteToBuffer.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -82,7 +83,7 @@ static FORCEINLINE bool WriteBytes(Writer* writer, const void* data, s64 count)
 }
 }
 
-// @decomp va=0x140350f50 symbol=WriteNetMessage_140350F50 status=matched name=sub_140350f50 subsys=network
+// @decomp va=0x140350f50 symbol=WriteNetMessage_140350F50 status=cleaned name=WriteNetMessage subsys=network
 extern "C" DECOMP_NOINLINE bool WriteNetMessage_140350F50(Message* msg, Writer* writer)
 {
     msg->methods->GetName(msg);
@@ -94,7 +95,7 @@ extern "C" DECOMP_NOINLINE bool WriteNetMessage_140350F50(Message* msg, Writer* 
     return true;
 }
 
-// @decomp va=0x1403579c0 symbol=ServerConsoleVoice_Write_1403579C0 status=matched name=SVC_DurangoVoiceData::WriteToBuffer subsys=network
+// @decomp va=0x1403579c0 symbol=ServerConsoleVoice_Write_1403579C0 status=cleaned name=SVC_DurangoVoiceData::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool ServerConsoleVoice_Write_1403579C0(ConsoleVoice* msg, Writer* writer)
 {
     WriteCheckedBits_1401F9620(writer, msg->type, 8);
@@ -104,7 +105,7 @@ extern "C" DECOMP_NOINLINE bool ServerConsoleVoice_Write_1403579C0(ConsoleVoice*
     return WriteBytes(writer, msg->data, msg->length);
 }
 
-// @decomp va=0x140357640 symbol=SVC_VoiceData_Write_357640 status=matched name=SVC_VoiceData::WriteToBuffer subsys=network
+// @decomp va=0x140357640 symbol=SVC_VoiceData_Write_357640 status=cleaned name=SVC_VoiceData::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_VoiceData_Write_357640(Block* msg, Writer* writer)
 {
     WriteCheckedBits_1401F9620(writer, msg->type, 8);

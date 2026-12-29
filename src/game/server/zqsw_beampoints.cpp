@@ -1,3 +1,4 @@
+// Server world: broadcasts a beam-points temporary effect to recipients.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -133,7 +134,7 @@ struct Beam
     int frame;
 };
 
-// @decomp va=0x140d41af0 symbol=BeamPoints_140D41AF0 status=matched name=sub_140d41af0 subsys=server_and_world
+// @decomp va=0x140d41af0 symbol=BeamPoints_140D41AF0 status=cleaned name=BeamPoints subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BeamPoints_140D41AF0(Beam* beam, const Vector* start, const Vector* end)
 {
     Filter filter;

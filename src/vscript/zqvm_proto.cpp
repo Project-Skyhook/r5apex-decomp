@@ -1,3 +1,4 @@
+// Squirrel VM: restores serialized function prototype metadata and native bindings.
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -118,7 +119,7 @@ static FORCEINLINE u64 ResolveNative(u64 id)
 }
 }
 
-// @decomp va=0x141094a00 symbol=RestoreProto_141094A00 status=matched name=sub_141094a00 subsys=squirrel_vm
+// @decomp va=0x141094a00 symbol=RestoreProto_141094A00 status=cleaned name=RestoreProto subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void RestoreProto_141094A00(Proto* proto, Proto* source, const Object** cursor, int context)
 {
     RestoreBase_141094030(proto, source, cursor, context);

@@ -1,3 +1,4 @@
+// Client entities: std:: algorithm sort instantiation for client depth order.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
@@ -50,5 +51,5 @@ struct Closer
 auto g_KeepSort = &std::_Sort_unchecked<Item*, std::_Ref_fn<Closer>>;
 }
 
-// @decomp va=0x14070d8a0 symbol=??$_Sort_unchecked@PEAUItem@ClientDepthOrder@@U?$_Ref_fn@UCloser@ClientDepthOrder@@@std@@@std@@YAXPEAUItem@ClientDepthOrder@@0_JU?$_Ref_fn@UCloser@ClientDepthOrder@@@0@@Z status=matched name=Sort_unchecked subsys=client_entities
+// @decomp va=0x14070d8a0 symbol=??$_Sort_unchecked@PEAUItem@ClientDepthOrder@@U?$_Ref_fn@UCloser@ClientDepthOrder@@@std@@@std@@YAXPEAUItem@ClientDepthOrder@@0_JU?$_Ref_fn@UCloser@ClientDepthOrder@@@0@@Z status=cleaned name=Sort_unchecked subsys=client_entities
 

@@ -1,3 +1,4 @@
+// Persistence: formats the current persistence schema iterator path as a string.
 #include "tier0/platform.h"
 
 namespace
@@ -89,7 +90,7 @@ __forceinline void AppendPath(char* path, const char* name)
 }
 }
 
-// @decomp va=0x140361f10 symbol=SchemaIteratorPath status=matched subsys=files_and_rpak
+// @decomp va=0x140361f10 symbol=SchemaIteratorPath status=cleaned name=SchemaIteratorPath subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE const char* SchemaIteratorPath(Iterator* self)
 {
     if (!self->active)

@@ -1,3 +1,4 @@
+// Particles: creates and attaches a physics body to an entity.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -102,7 +103,7 @@ static FORCEINLINE void LinkBody(Body* body)
 }
 }
 
-// @decomp va=0x140b5d9a0 symbol=InitPhysicsBody_140B5D9A0 status=matched name=sub_140b5d9a0 subsys=particles
+// @decomp va=0x140b5d9a0 symbol=InitPhysicsBody_140B5D9A0 status=cleaned name=InitPhysicsBody subsys=particles
 extern "C" DECOMP_NOINLINE PhysicsObject* InitPhysicsBody_140B5D9A0(Entity* self, const void* params)
 {
     if (self->index == -1 || (self->flags & 1))

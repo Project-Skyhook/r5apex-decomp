@@ -1,3 +1,4 @@
+// Client entities: std:: algorithm sort instantiation for client scores.
 #include "tier0/platform.h"
 #include <algorithm>
 
@@ -16,6 +17,6 @@ struct Compare
     }
 };
 
-// @decomp va=0x14091c6a0 symbol=??$_Sort_unchecked@PEAUItem@ClientScores@@UCompare@2@@std@@YAXPEAUItem@ClientScores@@0_JUCompare@2@@Z status=matched name=ClientScores::Sort subsys=client_entities
+// @decomp va=0x14091c6a0 symbol=??$_Sort_unchecked@PEAUItem@ClientScores@@UCompare@2@@std@@YAXPEAUItem@ClientScores@@0_JUCompare@2@@Z status=cleaned name=ClientScores::Sort subsys=client_entities
 auto g_KeepSort = &std::_Sort_unchecked<Item*, Compare>;
 }

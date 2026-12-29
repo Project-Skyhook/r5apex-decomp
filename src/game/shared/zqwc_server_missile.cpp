@@ -1,3 +1,4 @@
+// Weapons and combat: registers the CMissile server entity class description.
 #include <intrin.h>
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
@@ -238,7 +239,7 @@ extern "C" void Method_140FE08B0();
 
 using namespace ServerMissileBindings;
 
-// @decomp va=0x140fc6410 symbol=Register_CMissile_140FC6410 status=matched name=sub_140fc6410 subsys=weapons_and_combat
+// @decomp va=0x140fc6410 symbol=Register_CMissile_140FC6410 status=cleaned name=Register_CMissile subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Register_CMissile_140FC6410()
 {
     if (g_Registered_16A351C8C)

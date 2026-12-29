@@ -1,3 +1,4 @@
+// Filesystem: logs a file copy path relative to the current working directory.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -39,7 +40,7 @@ static FORCEINLINE bool SamePrefix(const char* a, const char* b, size_t count)
 }
 }
 
-// @decomp va=0x140386180 symbol=LogFileCopy_140386180 status=matched subsys=files_and_rpak
+// @decomp va=0x140386180 symbol=LogFileCopy_140386180 status=cleaned name=LogFileCopy subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void LogFileCopy_140386180(FileSystem* self, const char* path)
 {
     if (!self->log)

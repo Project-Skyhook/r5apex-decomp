@@ -1,3 +1,4 @@
+// Particles: std:: algorithm median-guess partition instantiation for particle points by X descending.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
@@ -54,5 +55,5 @@ template<> __forceinline void _Guess_median_unchecked(ParticlePoints::Item* firs
 }
 }
 
-// @decomp va=0x140f40810 symbol=??$_Partition_by_median_guess_unchecked@PEAUParticlePoint@@UGreaterX@@@std@@YA?AU?$pair@PEAUParticlePoint@@PEAU1@@0@PEAUParticlePoint@@0UGreaterX@@@Z status=matched name=PartitionPoints subsys=particles
+// @decomp va=0x140f40810 symbol=??$_Partition_by_median_guess_unchecked@PEAUParticlePoint@@UGreaterX@@@std@@YA?AU?$pair@PEAUParticlePoint@@PEAU1@@0@PEAUParticlePoint@@0UGreaterX@@@Z status=cleaned name=PartitionPoints subsys=particles
 auto g_KeepPartitionPoints = &std::_Partition_by_median_guess_unchecked<ParticlePoint*, GreaterX>;

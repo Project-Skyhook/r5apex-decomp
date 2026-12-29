@@ -1,3 +1,4 @@
+// Engine core: allocates and initializes a red-black tree node, growing pool storage when empty.
 #include <intrin.h>
 
 namespace
@@ -110,7 +111,7 @@ static __forceinline void Grow(Tree& list)
     }
 }
 
-// @decomp va=0x1402a0cc0 symbol=NewTreeNode_1402A0CC0 status=matched name=sub_1402a0cc0 subsys=engine_core
+// @decomp va=0x1402a0cc0 symbol=NewTreeNode_1402A0CC0 status=cleaned name=NewTreeNode subsys=engine_core
 extern "C" Index NewTreeNode_1402A0CC0(Tree* tree)
 {
     Index index;

@@ -158,7 +158,7 @@ struct PlayerMethods
     bool (*IsPlayer)(u8*);
 };
 
-// @decomp va=0x1410408d0 symbol=EmitSoundToPlayerWithSeek_1410408D0 status=matched subsys=audio_and_miles
+// @decomp va=0x1410408d0 symbol=EmitSoundToPlayerWithSeek_1410408D0 status=cleaned name=EmitSoundToPlayerWithSeek subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE float EmitSoundToPlayerWithSeek_1410408D0(u8* self, u8* player, const char* name, float seek)
 {
     if (!player || !(*reinterpret_cast<PlayerMethods**>(player))->IsPlayer(player))

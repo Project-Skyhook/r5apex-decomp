@@ -1,3 +1,4 @@
+// Particles: computes a world-space transform matrix for an entity attachment point.
 #include <string.h>
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -27,7 +28,7 @@ static FORCEINLINE __m128 MultiplyRow(__m128 row, __m128 a, __m128 b, __m128 c, 
 }
 }
 
-// @decomp va=0x140b45760 symbol=BuildAttachmentTransform_140B45760 status=matched name=sub_140b45760 subsys=particles
+// @decomp va=0x140b45760 symbol=BuildAttachmentTransform_140B45760 status=cleaned name=BuildAttachmentTransform subsys=particles
 extern "C" DECOMP_NOINLINE void BuildAttachmentTransform_140B45760(Entity* self, int index, Vector* origin, Vector* angles, Matrix* output)
 {
     using Check = bool (*)(Entity*);

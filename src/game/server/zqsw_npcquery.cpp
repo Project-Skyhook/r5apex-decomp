@@ -53,7 +53,7 @@ static FORCEINLINE float ReadFloat(const Value& arg)
 }
 using namespace NpcQuery;
 
-// @decomp va=0x140c5d3e0 symbol=NpcQuery_140C5D3E0 status=matched name=sub_140c5d3e0 subsys=server_and_world
+// @decomp va=0x140c5d3e0 symbol=NpcQuery_140C5D3E0 status=cleaned name=NpcQuery subsys=server_and_world
 extern "C" DECOMP_NOINLINE int NpcQuery_140C5D3E0(VM* vm)
 {
     const char* name = nullptr;

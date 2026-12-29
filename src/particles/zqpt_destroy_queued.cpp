@@ -1,3 +1,4 @@
+// Particles: releases owned entries and clears the queued particle manager.
 #include "tier0/platform.h"
 
 namespace
@@ -100,7 +101,7 @@ static FORCEINLINE void ClearArray(Vector (&lists)[N])
 }
 }
 
-// @decomp va=0x140f4ecf0 symbol=DestroyParticleManager_140F4ECF0 status=matched name=sub_140f4ecf0 subsys=particles
+// @decomp va=0x140f4ecf0 symbol=DestroyParticleManager_140F4ECF0 status=cleaned name=DestroyParticleManager subsys=particles
 extern "C" DECOMP_NOINLINE void DestroyParticleManager_140F4ECF0()
 {
     g_Manager_14D4ECFE0 = nullptr;

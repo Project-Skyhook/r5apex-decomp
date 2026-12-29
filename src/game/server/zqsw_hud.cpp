@@ -1,3 +1,4 @@
+// Server world: serializes and sends a HUD message to recipients.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -191,7 +192,7 @@ struct HudParams
     byte channel;
 };
 
-// @decomp va=0x140e382e0 symbol=HudMsg_140E382E0 status=matched name=sub_140e382e0 subsys=server_and_world
+// @decomp va=0x140e382e0 symbol=HudMsg_140E382E0 status=cleaned name=HudMsg subsys=server_and_world
 extern "C" DECOMP_NOINLINE void HudMsg_140E382E0(byte* recipient, const HudParams* params, const char* message)
 {
     Filter filter;

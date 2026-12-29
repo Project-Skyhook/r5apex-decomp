@@ -1,3 +1,4 @@
+// Origin SDK: explicit std::_Tree::_Insert_nohint instantiation for handle map.
 // @decomp-remove-flags /EHs-c- /D_HAS_EXCEPTIONS=0
 // @decomp-flags /EHsc /O2 /Ob2
 #include "tier0/platform.h"
@@ -17,7 +18,7 @@ namespace OriginIndex
         size_t max_size() const { return 0xffffffffu; }
     };
     using Map = std::map<s64, void*, std::less<s64>, Alloc<std::pair<const s64, void*>>>;
-    // @decomp va=0x1410a4e40 symbol=??$_Insert_nohint@AEAU?$pair@$$CB_JPEAX@std@@PEAU?$_Tree_node@U?$pair@$$CB_JPEAX@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@_JPEAXU?$less@_J@std@@U?$Alloc@U?$pair@$$CB_JPEAX@std@@@OriginIndex@@$0A@@std@@@std@@IEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_JPEAX@std@@@std@@@std@@@std@@_N@1@_NAEAU?$pair@$$CB_JPEAX@1@PEAU?$_Tree_node@U?$pair@$$CB_JPEAX@std@@PEAX@1@@Z status=matched name=OriginInsert subsys=squirrel_vm
+    // @decomp va=0x1410a4e40 symbol=??$_Insert_nohint@AEAU?$pair@$$CB_JPEAX@std@@PEAU?$_Tree_node@U?$pair@$$CB_JPEAX@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@_JPEAXU?$less@_J@std@@U?$Alloc@U?$pair@$$CB_JPEAX@std@@@OriginIndex@@$0A@@std@@@std@@IEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_JPEAX@std@@@std@@@std@@@std@@_N@1@_NAEAU?$pair@$$CB_JPEAX@1@PEAU?$_Tree_node@U?$pair@$$CB_JPEAX@std@@PEAX@1@@Z status=cleaned name=OriginInsert subsys=squirrel_vm
     extern "C" void OriginEmplace(Map* map, Map::const_iterator pos, s64 key, void* item)
     {
         map->emplace_hint(pos, key, item);

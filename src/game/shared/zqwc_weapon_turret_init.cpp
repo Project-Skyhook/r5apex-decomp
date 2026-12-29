@@ -1,3 +1,4 @@
+// Turret: initializes a server turret entity and inserts it into the turret list.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include <float.h>
@@ -70,7 +71,7 @@ static FORCEINLINE T& Field(byte* self, int offset)
     return *reinterpret_cast<T*>(self + offset);
 }
 
-// @decomp va=0x140fbc8a0 symbol=TurretInit_140FBC8A0 status=matched name=sub_140fbc8a0 subsys=weapons_and_combat
+// @decomp va=0x140fbc8a0 symbol=TurretInit_140FBC8A0 status=cleaned name=TurretInit subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE byte* TurretInit_140FBC8A0(byte* self)
 {
     BaseInit_140CD4970(self);

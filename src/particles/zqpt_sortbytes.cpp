@@ -1,3 +1,4 @@
+// Particles: sorts raw particle byte records using a bounded introsort.
 #include "tier0/platform.h"
 #include <algorithm>
 
@@ -9,7 +10,7 @@ struct Less
 };
 extern "C" void ByteInsertionSort(u8*, u8*);
 
-// @decomp va=0x140f41260 symbol=SortParticleBytes_140F41260 status=matched name=SortParticleBytes subsys=particles
+// @decomp va=0x140f41260 symbol=SortParticleBytes_140F41260 status=cleaned name=SortParticleBytes subsys=particles
 extern "C" DECOMP_NOINLINE void SortParticleBytes_140F41260(u8* begin, u8* end, ptrdiff_t budget, Less less)
 {
     ptrdiff_t size;

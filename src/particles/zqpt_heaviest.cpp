@@ -79,7 +79,7 @@ extern "C" int GetSequenceCount_1401D1F60(StudioHdr*);
 extern "C" void SetActivity_140B40390(StudioHdr*, int);
 extern "C" void IndexEvents_140B401B0(Sequence*);
 
-// @decomp va=0x140b41100 symbol=SelectHeaviestSequence_140B41100 status=matched name=SelectHeaviestSequence subsys=particles
+// @decomp va=0x140b41100 symbol=SelectHeaviestSequence_140B41100 status=cleaned name=SelectHeaviestSequence subsys=particles
 extern "C" DECOMP_NOINLINE int SelectHeaviestSequence_140B41100(StudioHdr* hdr, int activity)
 {
     if (!hdr)

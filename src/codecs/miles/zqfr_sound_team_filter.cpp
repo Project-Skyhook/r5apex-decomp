@@ -174,7 +174,7 @@ static FORCEINLINE int Team(u8* entity)
     return *reinterpret_cast<int*>(entity + 0x594);
 }
 
-// @decomp va=0x141041160 symbol=EmitSoundToTeam_141041160 status=matched subsys=audio_and_miles
+// @decomp va=0x141041160 symbol=EmitSoundToTeam_141041160 status=cleaned name=EmitSoundToTeamFiltered subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE float EmitSoundToTeam_141041160(u8* self, const char* name, int team)
 {
     if (!self)

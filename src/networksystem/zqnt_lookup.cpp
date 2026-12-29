@@ -1,3 +1,4 @@
+// Network: looks up an object index inside a network hash map.
 #include "tier0/platform.h"
 
 namespace
@@ -24,7 +25,7 @@ static_assert(sizeof(Map) == 0x38, "Map layout");
 extern "C" MapNode *GetNode_140363290(Map *, int);
 }
 
-// @decomp va=0x14035d930 symbol=LookupObjectIndex_14035D930 status=matched name=sub_14035d930 subsys=network
+// @decomp va=0x14035d930 symbol=LookupObjectIndex_14035D930 status=cleaned name=LookupObjectIndex subsys=network
 extern "C" DECOMP_NOINLINE bool LookupObjectIndex_14035D930(Map *maps, size_t *table, void *object, size_t *out)
 {
     Map *map = &maps[table[1] + 0x2da8];

@@ -1,3 +1,4 @@
+// VGUI: computes character bounding box coordinates for a cursor index in vgui::TextEntry.
 // @decomp-flags /Od /fp:precise /Ob2
 #include "tier0/platform.h"
 #include <xmmintrin.h>
@@ -50,7 +51,7 @@ extern "C" wchar_t* Copy_1411BC214(wchar_t*, const wchar_t*, size_t);
 extern "C" int Max_1401F8FA0(int, int);
 }
 
-// @decomp va=0x1404f0d60 symbol=TextEntry_AdjustBounds_1404F0D60 status=matched name=shared_vfunc_4f0d60 subsys=vgui_and_input
+// @decomp va=0x1404f0d60 symbol=TextEntry_AdjustBounds_1404F0D60 status=cleaned name=TextEntry_AdjustBounds subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_AdjustBounds_1404F0D60(TextEntry* self, int cursor, int* left, int* top, int* right, int* bottom)
 {
     if (!Data_1404E1990(self->text))

@@ -89,7 +89,7 @@ static FORCEINLINE void FreeStorage(void* data, u32 bytes, int context)
 
 }
 
-// @decomp va=0x140b36710 symbol=DestroyTable_140B36710 status=matched name=DestroyTable subsys=particles
+// @decomp va=0x140b36710 symbol=DestroyTable_140B36710 status=cleaned name=DestroyTable subsys=particles
 extern "C" DECOMP_NOINLINE void DestroyTable_140B36710(Table* self)
 {
     self->methods = TableMethods_1414D6248;

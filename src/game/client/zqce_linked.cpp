@@ -1,3 +1,4 @@
+// Client entities: client and server implementations for update linked entities.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -89,13 +90,13 @@ static FORCEINLINE void UpdateGroup(EntityList<MatchOffset>& list, int group, En
 }
 }
 
-// @decomp va=0x1405e2870 symbol=UpdateLinkedEntities_1405E2870 status=matched subsys=client_entities
+// @decomp va=0x1405e2870 symbol=UpdateLinkedEntities_1405E2870 status=cleaned name=UpdateLinkedEntities subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdateLinkedEntities_1405E2870(int group, Entity* parent)
 {
     UpdateGroup(g_Entities_16434DBD8, group, parent);
 }
 
-// @decomp va=0x1406ca360 symbol=UpdateLinkedEntities_1406CA360 status=matched subsys=client_entities
+// @decomp va=0x1406ca360 symbol=UpdateLinkedEntities_1406CA360 status=cleaned name=UpdateLinkedEntities subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdateLinkedEntities_1406CA360(int group, Entity* parent)
 {
     UpdateGroup(g_Entities_16447CB48, group, parent);

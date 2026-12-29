@@ -1,3 +1,4 @@
+// Input system: implements ReleaseInputEntries, UpdateLookupWeight.
 #include "tier0/platform.h"
 
 extern "C" void FreeInputEntry_14117FCF0(void*, u64);
@@ -14,7 +15,7 @@ struct InputEntries
 extern "C" int g_LookupIds_14C199FC8[];
 extern "C" float g_LookupValues_14C19A048[][11];
 
-// @decomp va=0x14039e490 symbol=ReleaseInputEntries status=matched subsys=files_and_rpak
+// @decomp va=0x14039e490 symbol=ReleaseInputEntries status=cleaned name=ReleaseInputEntries subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ReleaseInputEntries(InputEntries* self)
 {
     while (self->count)
@@ -31,7 +32,7 @@ extern "C" DECOMP_NOINLINE void ReleaseInputEntries(InputEntries* self)
     }
 }
 
-// @decomp va=0x1403aaad0 symbol=UpdateLookupWeight status=matched subsys=files_and_rpak
+// @decomp va=0x1403aaad0 symbol=UpdateLookupWeight status=cleaned name=UpdateLookupWeight subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void UpdateLookupWeight(int id, float weight)
 {
     for (u64 i = 0; i != 32; ++i)

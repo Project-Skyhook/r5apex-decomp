@@ -1,3 +1,4 @@
+// Particles: initializes a particle object and unlinks prior list state.
 // @decomp-ltcg
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -145,7 +146,7 @@ static FORCEINLINE void Attach(ParticleObject* self)
     list.nodes[index].object = self;
 }
 
-// @decomp va=0x140b87100 symbol=InitParticleObject_140B87100 status=matched name=sub_140b87100 subsys=particles
+// @decomp va=0x140b87100 symbol=InitParticleObject_140B87100 status=cleaned name=InitParticleObject subsys=particles
 extern "C" DECOMP_NOINLINE ParticleObject* InitParticleObject_140B87100(ParticleObject* self)
 {
     self->flags = 0;

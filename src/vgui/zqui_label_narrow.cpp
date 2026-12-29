@@ -1,3 +1,4 @@
+// VGUI: constructs a vgui::Label control and registers its default handlers (narrow-string text).
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -156,7 +157,7 @@ extern "C" void Hotkey_1404AE3D0();
 extern "C" void Vars_1404AE3DC();
 }
 
-// @decomp va=0x1404aaa00 symbol=Label_Init_1404AAA00 status=matched name=Label::Label subsys=vgui_and_input
+// @decomp va=0x1404aaa00 symbol=Label_Init_1404AAA00 status=cleaned name=Label::Label subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Label* Label_Init_1404AAA00(Label* self, void* parent, const char* name, const char* text)
 {
     Panel_Init_1404C1920(self, parent, name);

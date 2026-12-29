@@ -1,3 +1,4 @@
+// Server world: sends a VGUI menu user message to a player or recipient filter.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -170,7 +171,7 @@ static FORCEINLINE void SendByte(byte value)
     WriteCheckedBits_1401F9620((Writer*)message_14D4ECAF0, value, 8);
 }
 
-// @decomp va=0x140dbb8e0 symbol=SendMenu_140DBB8E0 status=matched name=sub_140dbb8e0 subsys=server_and_world
+// @decomp va=0x140dbb8e0 symbol=SendMenu_140DBB8E0 status=cleaned name=SendMenu subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SendMenu_140DBB8E0(u8* player, const char* menu, void*, Recipient recipient)
 {
     Filter filter;

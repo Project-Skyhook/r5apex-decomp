@@ -1,3 +1,4 @@
+// Debug overlay: draws oriented coordinate axes from an angle matrix.
 #include <intrin.h>
 #include <new>
 #include "tier0/platform.h"
@@ -73,7 +74,7 @@ extern "C" void DrawAxes_140B78690(const Vector*, const Vector*, const Vector*, 
     int, int, int, int, bool, float);
 }
 
-// @decomp va=0x140b785b0 symbol=DrawOrientedAxes_140B785B0 status=matched name=sub_140b785b0 subsys=particles
+// @decomp va=0x140b785b0 symbol=DrawOrientedAxes_140B785B0 status=cleaned name=DrawOrientedAxes subsys=particles
 extern "C" DECOMP_NOINLINE void DrawOrientedAxes_140B785B0(const Vector* origin, const Vector* angles,
     float radius, int red, int green, int blue, int alpha, bool, float duration)
 {

@@ -1,3 +1,4 @@
+// VGUI: performs recursive hit-testing across child panels and popups.
 #include "tier0/platform.h"
 
 namespace
@@ -57,7 +58,7 @@ static FORCEINLINE void* Hit(Children* children, int last, int x, int y, bool po
 }
 }
 
-// @decomp va=0x1404c7fd0 symbol=Panel_IsWithinTraverse_1404C7FD0 status=matched name=vgui::Panel::IsWithinTraverse subsys=vgui_and_input
+// @decomp va=0x1404c7fd0 symbol=Panel_IsWithinTraverse_1404C7FD0 status=cleaned name=vgui::Panel::IsWithinTraverse subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* Panel_IsWithinTraverse_1404C7FD0(Panel* self, int x, int y, bool popups)
 {
     if (!self->methods->Visible(self) || !self->methods->MouseEnabled(self))

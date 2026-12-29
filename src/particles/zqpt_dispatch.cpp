@@ -154,7 +154,7 @@ struct ParticleTable
 extern "C" ParticleTable* g_ParticleTable_14D4EC378;
 extern "C" u8 g_ParticleEvent_14236F3A0[];
 
-// @decomp va=0x140b80e30 symbol=DispatchParticle_140B80E30 status=matched name=DispatchParticle subsys=particles
+// @decomp va=0x140b80e30 symbol=DispatchParticle_140B80E30 status=cleaned name=DispatchParticle subsys=particles
 extern "C" DECOMP_NOINLINE void DispatchParticle_140B80E30(int index, const Vector& origin, const Vector& angles)
 {
     if (index < 0 || index > g_ParticleTable_14D4EC378->methods->Count(g_ParticleTable_14D4EC378))
@@ -186,7 +186,7 @@ extern "C" DECOMP_NOINLINE void DispatchParticle_140B80E30(int index, const Vect
     }
 }
 
-// @decomp va=0x140b81190 symbol=DispatchParticleAtPoint_140B81190 status=matched name=DispatchParticleAtPoint subsys=particles
+// @decomp va=0x140b81190 symbol=DispatchParticleAtPoint_140B81190 status=cleaned name=DispatchParticleAtPoint subsys=particles
 extern "C" DECOMP_NOINLINE void DispatchParticleAtPoint_140B81190(int index, const Vector& origin, const Vector& angles, const Vector& point)
 {
     if (index < 0 || index > g_ParticleTable_14D4EC378->methods->Count(g_ParticleTable_14D4EC378))

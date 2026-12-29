@@ -1,3 +1,4 @@
+// Physics (QHull): qh_printend — prints the closing trailer for a QHull output format.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ static FORCEINLINE int PrintRidgeList(void* fp, Facet* first, FacetSet* set, int
 }
 }
 
-// @decomp va=0x14056c090 symbol=qh_printend status=matched name=qh_printend subsys=physics
+// @decomp va=0x14056c090 symbol=qh_printend status=cleaned name=qh_printend subsys=physics
 extern "C" DECOMP_NOINLINE void qh_printend(void* fp, int format, Facet* first, FacetSet* set, int all)
 {
     if (!fp)

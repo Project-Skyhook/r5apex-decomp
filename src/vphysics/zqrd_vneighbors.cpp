@@ -1,3 +1,4 @@
+// Physics (QHull): qh_test_vneighbors — validates vertex neighbor lists across the convex hull.
 #include <emmintrin.h>
 #include "tier0/platform.h"
 
@@ -36,7 +37,7 @@ extern "C" void VertexNeighbors_140583970();
 extern "C" int TestMerge_14057AAF0(Facet*, Facet*);
 }
 
-// @decomp va=0x14057afc0 symbol=qh_test_vneighbors status=matched name=qh_test_vneighbors subsys=physics
+// @decomp va=0x14057afc0 symbol=qh_test_vneighbors status=cleaned name=qh_test_vneighbors subsys=physics
 extern "C" DECOMP_NOINLINE int qh_test_vneighbors()
 {
     int count = 0;

@@ -1,3 +1,4 @@
+// Particles: transforms a world-space point into entity-local coordinates.
 // @decomp-remove-flags /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -27,7 +28,7 @@ static FORCEINLINE void Update(Entity* self)
 }
 }
 
-// @decomp va=0x140b38680 symbol=WorldToLocal_140B38680 status=matched name=sub_140b38680 subsys=particles
+// @decomp va=0x140b38680 symbol=WorldToLocal_140B38680 status=cleaned name=WorldToLocal subsys=particles
 extern "C" DECOMP_NOINLINE void WorldToLocal_140B38680(Entity* self, const Vector* in, Vector* out)
 {
     Update(self);

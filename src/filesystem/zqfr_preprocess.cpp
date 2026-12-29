@@ -1,3 +1,4 @@
+// Voice codec: updates voice preprocessor gain and noise-suppression settings.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -44,7 +45,7 @@ extern "C" double Exp_1411CDF00(double);
 extern "C" int abs(int);
 }
 
-// @decomp va=0x140364690 symbol=UpdateVoicePreprocessor status=matched subsys=files_and_rpak
+// @decomp va=0x140364690 symbol=UpdateVoicePreprocessor status=cleaned name=UpdateVoicePreprocessor subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int UpdateVoicePreprocessor(Preprocessor* self)
 {
     PrintStream_1401DBCB0(GetStdStream_1411AC5A8(2), "warning: %s\n", "The VAD has been replaced by a hack pending a complete rewrite");

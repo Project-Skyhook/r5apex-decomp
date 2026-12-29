@@ -1,3 +1,4 @@
+// Particles: clears and resets submodel entries on a viewmodel/entity.
 #include "tier0/platform.h"
 namespace
 {
@@ -26,7 +27,7 @@ struct SubModels
 };
 }
 
-// @decomp va=0x140b51730 symbol=ResetSubModels_140B51730 status=matched name=sub_140b51730 subsys=particles
+// @decomp va=0x140b51730 symbol=ResetSubModels_140B51730 status=cleaned name=ResetSubModels subsys=particles
 extern "C" DECOMP_NOINLINE void ResetSubModels_140B51730(SubModels* pVM, bool bClearFirst)
 {
     if (bClearFirst)

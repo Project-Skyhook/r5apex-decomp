@@ -1,3 +1,4 @@
+// Client UI: releases a script handle stored in HUD state.
 #include "tier0/platform.h"
 
 namespace
@@ -32,7 +33,7 @@ extern "C" void* T13_7D9330(ClientEntity*);
 extern "C" void CallScript_141055BF0(void*, void*, ScriptArgument*, int, void*, void*);
 }
 
-// @decomp va=0x14099e310 symbol=ReleaseHandle_14099E310 status=matched name=sub_14099e310 subsys=hud_and_rui
+// @decomp va=0x14099e310 symbol=ReleaseHandle_14099E310 status=cleaned name=ReleaseHandle subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void ReleaseHandle_14099E310(HudState* state)
 {
     unsigned handle = state->handle;

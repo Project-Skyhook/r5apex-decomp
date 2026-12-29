@@ -1,3 +1,4 @@
+// Server world: clears and releases all stored script references in a slot array.
 #include "tier0/platform.h"
 
 namespace ScriptRefs
@@ -17,7 +18,7 @@ static FORCEINLINE byte* RefTable(VM* vm)
 }
 using namespace ScriptRefs;
 
-// @decomp va=0x140c6fe00 symbol=ClearScriptRefs_140C6FE00 status=matched name=ClearScriptRefs_140C6FE00 subsys=server_and_world
+// @decomp va=0x140c6fe00 symbol=ClearScriptRefs_140C6FE00 status=cleaned name=ClearScriptRefs subsys=server_and_world
 extern "C" void ClearScriptRefs_140C6FE00(void*, Slot* slots, int count)
 {
     VM* vm = vm_14D4EA680;

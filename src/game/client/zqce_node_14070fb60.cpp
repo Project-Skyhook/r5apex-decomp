@@ -1,3 +1,4 @@
+// Client entities: allocates and initializes a red-black tree node, growing pool storage when empty.
 // @decomp-ltcg
 #include <intrin.h>
 
@@ -110,7 +111,7 @@ static __forceinline void Grow(Tree& list)
     }
 }
 
-// @decomp va=0x14070fb60 symbol=NewTreeNode_14070FB60 status=matched name=sub_14070fb60 subsys=client_entities
+// @decomp va=0x14070fb60 symbol=NewTreeNode_14070FB60 status=cleaned name=NewTreeNode subsys=client_entities
 extern "C" Index NewTreeNode_14070FB60(Tree* tree)
 {
     Index index;

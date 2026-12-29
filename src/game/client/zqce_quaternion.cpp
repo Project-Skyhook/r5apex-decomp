@@ -1,3 +1,4 @@
+// Client entities: formats a descriptive representation of a quaternion value.
 #include "tier0/platform.h"
 
 namespace ClientQuaternion
@@ -6,7 +7,7 @@ struct Quaternion { float x, y, z, w; };
 extern "C" void LogDiff_140907930(void*, void*, const void*, const char*, ...);
 extern "C" void LogVal_140908670(void*, void*, const void*, int, const char*, ...);
 
-// @decomp va=0x140908150 symbol=DescribeQuaternion status=matched name=DescribeQuaternion subsys=client_entities
+// @decomp va=0x140908150 symbol=DescribeQuaternion status=cleaned name=DescribeQuaternion subsys=client_entities
 extern "C" void DescribeQuaternion(void* copy, void* map, const void* field, int same,
                                    const Quaternion* predicted, const Quaternion* networked)
 {

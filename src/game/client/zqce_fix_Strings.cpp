@@ -1,3 +1,4 @@
+// Client entities: std:: algorithm median-guess partition instantiation for client strings match.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
@@ -52,4 +53,4 @@ struct Compare
 auto g_KeepSort = &std::_Sort_unchecked<Item*, Compare>;
 }
 
-// @decomp va=0x140902450 symbol=??$_Partition_by_median_guess_unchecked@PEAPEBDUCompare@ClientStringsMatch@@@std@@YA?AU?$pair@PEAPEBDPEAPEBD@0@PEAPEBD0UCompare@ClientStringsMatch@@@Z status=matched name=Partition_by_median_guess_unchecked subsys=client_entities
+// @decomp va=0x140902450 symbol=??$_Partition_by_median_guess_unchecked@PEAPEBDUCompare@ClientStringsMatch@@@std@@YA?AU?$pair@PEAPEBDPEAPEBD@0@PEAPEBD0UCompare@ClientStringsMatch@@@Z status=cleaned name=Partition_by_median_guess_unchecked subsys=client_entities

@@ -1,3 +1,4 @@
+// Engine networking: updates historical snapshot entries from a message reader.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -114,7 +115,7 @@ struct History
 
 extern "C" void Host_Error_14022FAB0(const char* fmt, ...);
 
-// @decomp va=0x14025b790 symbol=UpdateHistory_14025B790 status=matched name=sub_14025b790 subsys=engine_core
+// @decomp va=0x14025b790 symbol=UpdateHistory_14025B790 status=cleaned name=UpdateHistory subsys=engine_core
 extern "C" void UpdateHistory_14025B790(History* history, MessageReader* reader, int count)
 {
     reader->vtable = g_MessageReaderTable_141332668;

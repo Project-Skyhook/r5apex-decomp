@@ -1,3 +1,4 @@
+// Material system: releases all nodes and backing storage in a material/texture tree.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -70,7 +71,7 @@ FORCEINLINE u16 NextTexture(TextureTree* tree, u16 index)
 }
 }
 
-// @decomp va=0x1403b2460 symbol=ReleaseMaterialTree_1403B2460 status=matched subsys=files_and_rpak
+// @decomp va=0x1403b2460 symbol=ReleaseMaterialTree_1403B2460 status=cleaned name=ReleaseMaterialTree subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ReleaseMaterialTree_1403B2460(TextureTree* tree)
 {
     for (u16 index = Leftmost(tree, tree->root); index != 0xffff;)

@@ -1,3 +1,4 @@
+// Particles: initializes the server particle attribute manager.
 #include "tier0/platform.h"
 #include <new>
 
@@ -58,7 +59,7 @@ extern "C" void* Clear_14119FFD0(void*, int, size_t);
 }
 using namespace ParticleAttributes;
 
-// @decomp va=0x140f4e990 symbol=InitParticleAttributes status=matched name=sub_140f4e990 subsys=particles
+// @decomp va=0x140f4e990 symbol=InitParticleAttributes status=cleaned name=InitParticleAttributes subsys=particles
 extern "C" DECOMP_NOINLINE Manager* InitParticleAttributes(void*, int growSize)
 {
     auto& manager = Manager_165DB1940;

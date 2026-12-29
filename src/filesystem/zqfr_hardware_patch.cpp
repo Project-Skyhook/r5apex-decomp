@@ -1,3 +1,4 @@
+// Material system: looks up a GPU-level hardware patch KeyValues section for a material.
 #include "tier0/platform.h"
 
 namespace
@@ -24,7 +25,7 @@ __forceinline int FeatureLevel()
 }
 }
 
-// @decomp va=0x1403ac000 symbol=FindMaterialHardwarePatch status=matched subsys=files_and_rpak
+// @decomp va=0x1403ac000 symbol=FindMaterialHardwarePatch status=cleaned name=FindMaterialHardwarePatch subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void* FindMaterialHardwarePatch(const char* prefix, void* kv)
 {
     int gpu = g_GpuLevel_1418845D8[27];

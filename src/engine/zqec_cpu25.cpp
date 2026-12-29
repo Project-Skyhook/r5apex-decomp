@@ -1,3 +1,4 @@
+// Engine core: queries and caches CPU descriptor information via CPUID.
 #include <intrin.h>
 #include <cstring>
 #include "tier0/platform.h"
@@ -41,7 +42,7 @@ static FORCEINLINE void Scan(byte* found, int value)
     }
 }
 
-// @decomp va=0x140466790 symbol=CacheDescriptors_140466790 status=matched name=sub_140466790 subsys=engine_core
+// @decomp va=0x140466790 symbol=CacheDescriptors_140466790 status=cleaned name=CacheDescriptors subsys=engine_core
 extern "C" void CacheDescriptors_140466790(CpuInfo* cpu, byte times)
 {
     byte found[256];

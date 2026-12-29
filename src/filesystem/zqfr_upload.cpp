@@ -1,3 +1,4 @@
+// Material system: uploads material constant parameters to the render context.
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 
@@ -53,7 +54,7 @@ __forceinline Data* MapMaterialConstants()
 }
 }
 
-// @decomp va=0x1403b37f0 symbol=UploadMaterialConstants status=matched subsys=files_and_rpak
+// @decomp va=0x1403b37f0 symbol=UploadMaterialConstants status=cleaned name=UploadMaterialConstants subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void UploadMaterialConstants(const Params* params)
 {
     auto* data = MapMaterialConstants();

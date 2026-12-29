@@ -1,3 +1,4 @@
+// Network: parses a vector token sequence from a text parser.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -114,7 +115,7 @@ static FORCEINLINE bool Require(Parser *p, int kind)
 }
 }
 
-// @decomp va=0x140302030 symbol=ParseVector_140302030 status=matched name=sub_140302030 subsys=network
+// @decomp va=0x140302030 symbol=ParseVector_140302030 status=cleaned name=ParseVector subsys=network
 extern "C" DECOMP_NOINLINE bool ParseVector_140302030(Parser *p)
 {
     unsigned count = *p->type - 4;

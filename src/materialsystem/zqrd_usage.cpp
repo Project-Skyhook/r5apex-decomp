@@ -1,3 +1,4 @@
+// Rendering: clears shader handle usage flags across the global table.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ extern "C" ShaderHandleTable g_ShaderHandles_163F152A0;
 extern "C" ShaderHandleTable g_ShaderHandles_163F152C8;
 }
 
-// @decomp va=0x1404180c0 symbol=ClearShaderHandleUsage_1404180C0 status=matched name=sub_1404180c0 subsys=rendering
+// @decomp va=0x1404180c0 symbol=ClearShaderHandleUsage_1404180C0 status=cleaned name=ClearShaderHandleUsage subsys=rendering
 extern "C" DECOMP_NOINLINE void ClearShaderHandleUsage_1404180C0()
 {
     g_ShaderHandles_163F15200.ClearUsage();

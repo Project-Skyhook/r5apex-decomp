@@ -1,3 +1,4 @@
+// Origin SDK: waits on an LSXEvent synchronization primitive with a timeout.
 // @decomp-remove-flags /EHs-c- /D_HAS_EXCEPTIONS=0
 // @decomp-flags /EHsc /GS /sdl
 #include "tier0/platform.h"
@@ -28,7 +29,7 @@ namespace OriginEvent
     static_assert(offsetof(Event, mutex) == 0xe8, "mutex offset");
     static_assert(offsetof(Event, deadline) == 0x188, "deadline offset");
 
-    // @decomp va=0x1410b0e30 symbol=?wait@Event@OriginEvent@@QEAA_NI@Z status=matched name=LSXEvent::Wait subsys=squirrel_vm
+    // @decomp va=0x1410b0e30 symbol=?wait@Event@OriginEvent@@QEAA_NI@Z status=cleaned name=LSXEvent::Wait subsys=squirrel_vm
     bool Event::wait(u32 timeout)
     {
         deadline = timeout == 0xffffffffu ? Clock::time_point::max() : Clock::now() + std::chrono::milliseconds(timeout);

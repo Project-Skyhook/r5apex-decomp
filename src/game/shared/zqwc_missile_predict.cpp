@@ -1,3 +1,4 @@
+// Weapons and combat: predicts server CMissile velocity over a future time delta.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -21,7 +22,7 @@ static FORCEINLINE Vector Velocity(byte* self)
     return *reinterpret_cast<Vector*>(self + 0x3dc);
 }
 
-// @decomp va=0x140fc99e0 symbol=PredictMissileVelocity_140FC99E0 status=matched name=CMissile::vfunc_310 subsys=weapons_and_combat
+// @decomp va=0x140fc99e0 symbol=PredictMissileVelocity_140FC99E0 status=cleaned name=CMissile::vfunc_310 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Vector* PredictMissileVelocity_140FC99E0(byte* self, Vector* result, float time, float delta)
 {
     Vector saved, tmp[2];

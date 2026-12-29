@@ -86,7 +86,7 @@ extern "C" byte g_Stream_14241D000[];
 extern "C" void* g_DefaultStream_14D415020;
 extern "C" int SelectWeighted_140B40B50(void*, int, void*, void*, StudioHdr*, int, bool, const void*, int, int);
 
-// @decomp va=0x140b405d0 symbol=SelectWeightedSequence_140B405D0 status=matched name=SelectWeightedSequence subsys=particles
+// @decomp va=0x140b405d0 symbol=SelectWeightedSequence_140B405D0 status=cleaned name=SelectWeightedSequence subsys=particles
 extern "C" DECOMP_NOINLINE int SelectWeightedSequence_140B405D0(int seed, void* context, StudioHdr* hdr,
     int activity, bool option, const void* modifiers, int count, int current)
 {

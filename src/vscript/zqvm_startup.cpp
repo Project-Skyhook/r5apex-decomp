@@ -1,3 +1,4 @@
+// Origin SDK: initializes and tears down the Origin SDK runtime.
 // @decomp-flags /GS /fp:precise
 #include "tier0/platform.h"
 #include <stdlib.h>
@@ -38,7 +39,7 @@ namespace OriginStub
             OriginReport_1410E8560(0xa0010000, OriginErrorText_1410E8530(0xa0010000), source, Line_14171001C + 7, "OriginShutdown");
     }
 
-    // @decomp va=0x1410a4020 symbol=OriginStartup status=matched name=OriginStartup subsys=squirrel_vm
+    // @decomp va=0x1410a4020 symbol=OriginStartup status=cleaned name=OriginStartup subsys=squirrel_vm
     extern "C" int OriginStartup(u32 flags, u16 port, const Options* input, Output* output)
     {
         Log_1410E8500(0x3000000, "OriginStartup entered");

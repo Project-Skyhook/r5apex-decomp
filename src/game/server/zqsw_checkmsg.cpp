@@ -1,3 +1,4 @@
+// Server world: sends a client checksum validation message to recipients.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -132,7 +133,7 @@ extern "C" int checksum_1427B692C;
 extern "C" void WriteLong_14046D090(void*, int, int);
 extern "C" void* singleMethods_1414DB620[];
 
-// @decomp va=0x140e43750 symbol=SendClientChecksum_140E43750 status=matched name=sub_140e43750 subsys=server_and_world
+// @decomp va=0x140e43750 symbol=SendClientChecksum_140E43750 status=cleaned name=SendClientChecksum subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SendClientChecksum_140E43750(Recipient recipient, u8* player)
 {
     if (player[0x6e38])

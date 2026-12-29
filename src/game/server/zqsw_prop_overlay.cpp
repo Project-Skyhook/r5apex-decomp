@@ -1,3 +1,4 @@
+// Server world: draws debug overlay text for CPhysicsProp state.
 // @decomp-remove-flags /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -59,7 +60,7 @@ static FORCEINLINE const char* GetMassLabel(float mass)
 }
 using namespace PhysicsOverlay;
 
-// @decomp va=0x140e00330 symbol=PhysicsPropOverlay_140E00330 status=matched name=CPhysicsProp::vfunc_35 subsys=server_and_world
+// @decomp va=0x140e00330 symbol=PhysicsPropOverlay_140E00330 status=cleaned name=CPhysicsProp::vfunc_35 subsys=server_and_world
 extern "C" int PhysicsPropOverlay_140E00330(Prop* self)
 {
     int line = BaseOverlay_140CCA830(self);

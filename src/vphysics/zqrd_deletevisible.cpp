@@ -1,3 +1,4 @@
+// Physics (QHull): qh_deletevisible — deletes visible facets and returns their storage to QHull pools.
 #include "tier0/platform.h"
 
 namespace
@@ -46,7 +47,7 @@ extern "C" void SetPrint_140584480(void*, const char*, Set*);
 extern "C" void DeleteFacet_14057BC90(Facet*);
 }
 
-// @decomp va=0x14057bdf0 symbol=qh_deletevisible status=matched name=qh_deletevisible subsys=physics
+// @decomp va=0x14057bdf0 symbol=qh_deletevisible status=cleaned name=qh_deletevisible subsys=physics
 extern "C" DECOMP_NOINLINE void qh_deletevisible()
 {
     int count = 0;

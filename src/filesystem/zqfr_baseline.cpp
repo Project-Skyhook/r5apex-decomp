@@ -1,3 +1,4 @@
+// Persistence: reads persistence baseline data fields from a network bit reader.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -136,7 +137,7 @@ extern "C" byte g_ReaderTable_141354010[];
 extern "C" void Error_140464C60(const char*, ...);
 }
 
-// @decomp va=0x140361300 symbol=ReceivePersistenceBaseline_140361300 status=matched subsys=files_and_rpak
+// @decomp va=0x140361300 symbol=ReceivePersistenceBaseline_140361300 status=cleaned name=ReceivePersistenceBaseline subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool ReceivePersistenceBaseline_140361300(PersistenceBitReader* reader, byte* data)
 {
     reader->vtable = g_ReaderTable_141354010;

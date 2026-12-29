@@ -1,3 +1,4 @@
+// Server world: dispatches an effect message to eligible recipients.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <cstring>
@@ -171,7 +172,7 @@ static FORCEINLINE u8* Resolve(u32 handle)
 
 extern "C" void Effect_14103F550(void*, float, void*, Filter*);
 
-// @decomp va=0x140e3dd30 symbol=Dispatch_140E3DD30 status=matched name=sub_140e3dd30 subsys=server_and_world
+// @decomp va=0x140e3dd30 symbol=Dispatch_140E3DD30 status=cleaned name=Dispatch subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Dispatch_140E3DD30(Owner* owner, void* effect, void* params)
 {
     Filter filter;

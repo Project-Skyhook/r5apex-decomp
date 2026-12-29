@@ -1,3 +1,4 @@
+// Engine core: grows a record vector and inserts uninitialized elements at an index.
 #include <cstring>
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -102,7 +103,7 @@ struct TailVector
 static TailVector<sizeof(Record)> g_Records_160676E70;
 }
 
-// @decomp va=0x14026c650 symbol=InsertRecords_14026C650 status=matched name=sub_14026c650 subsys=engine_core
+// @decomp va=0x14026c650 symbol=InsertRecords_14026C650 status=cleaned name=InsertRecords subsys=engine_core
 extern "C" int InsertRecords_14026C650(void*, int index, int n)
 {
     auto* list = &g_Records_160676E70;

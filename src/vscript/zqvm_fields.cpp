@@ -1,3 +1,4 @@
+// Origin SDK: destroys Origin record field arrays.
 // @decomp-flags /EHsc
 #include "tier0/platform.h"
 
@@ -31,7 +32,7 @@ struct Record
 };
 }
 
-// @decomp va=0x1410b39f0 symbol=OriginDestroyRecords status=matched name=OriginDestroyRecords subsys=squirrel_vm
+// @decomp va=0x1410b39f0 symbol=OriginDestroyRecords status=cleaned name=OriginDestroyRecords subsys=squirrel_vm
 extern "C" void OriginDestroyRecords(Record* first, Record* end)
 {
     for (; first != end; ++first)

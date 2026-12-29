@@ -1,3 +1,4 @@
+// Server world: computes forward, right, and up basis vectors for a server entity.
 #include "tier0/platform.h"
 
 // @decomp-flags /fp:precise
@@ -28,7 +29,7 @@ FORCEINLINE void GetColumn(const ServerEntity* entity, Vector3* out, int column)
 }
 }
 
-// @decomp va=0x140cfc630 symbol=GetEntityAxes_140CFC630 status=matched name=GetEntityAxes subsys=server_and_world
+// @decomp va=0x140cfc630 symbol=GetEntityAxes_140CFC630 status=cleaned name=GetEntityAxes subsys=server_and_world
 extern "C" DECOMP_NOINLINE void GetEntityAxes_140CFC630(ServerEntity* entity, Vector3* forward, Vector3* right, Vector3* up)
 {
     if (u8(entity->flags >> 11) & 1)

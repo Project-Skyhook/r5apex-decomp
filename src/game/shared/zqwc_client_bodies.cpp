@@ -1,3 +1,4 @@
+// Weapons and combat: collects dirty physics bodies into a global tracking vector.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -122,7 +123,7 @@ extern "C" u64 g_Dirty_165710480[256];
 extern "C" EntityList g_List_141F33F50;
 extern "C" void UpdateEntity_1407D7A90(Entity*);
 
-// @decomp va=0x140a86df0 symbol=CollectDirtyBodies_140A86DF0 status=matched name=sub_140a86df0 subsys=weapons_and_combat
+// @decomp va=0x140a86df0 symbol=CollectDirtyBodies_140A86DF0 status=cleaned name=CollectDirtyBodies subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CollectDirtyBodies_140A86DF0()
 {
     g_Objects_165710C80.m_Size = 0;

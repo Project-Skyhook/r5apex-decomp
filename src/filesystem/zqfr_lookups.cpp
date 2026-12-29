@@ -1,3 +1,4 @@
+// Filesystem: implements DispatchQueuedBoolCall, GetMaterialEntryValues, CreateRegisteredMaterial.
 #include "tier0/platform.h"
 
 struct CallbackEntry
@@ -26,7 +27,7 @@ extern "C" void*** CreateMaterial_1403AB4E0(const char*, bool, int, void*);
 extern "C" void RegisterMaterial_1403B20E0(void*, void*);
 
 
-// @decomp va=0x1403b1d90 symbol=DispatchQueuedBoolCall status=matched subsys=files_and_rpak
+// @decomp va=0x1403b1d90 symbol=DispatchQueuedBoolCall status=cleaned name=DispatchQueuedBoolCall subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void DispatchQueuedBoolCall(CallbackQueue* queue)
 {
     auto* entry = reinterpret_cast<CallbackEntry*>(queue->data + queue->cursor);
@@ -36,7 +37,7 @@ extern "C" DECOMP_NOINLINE void DispatchQueuedBoolCall(CallbackQueue* queue)
     *out = result;
 }
 
-// @decomp va=0x1403bd6a0 symbol=GetMaterialEntryValues status=matched subsys=files_and_rpak
+// @decomp va=0x1403bd6a0 symbol=GetMaterialEntryValues status=cleaned name=GetMaterialEntryValues subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void GetMaterialEntryValues(void*, int bucket, unsigned key, unsigned index, unsigned* out)
 {
     for (auto* entry = g_MaterialEntries_163F0EA50[bucket]; entry; entry = entry->next)
@@ -54,7 +55,7 @@ extern "C" DECOMP_NOINLINE void GetMaterialEntryValues(void*, int bucket, unsign
     }
 }
 
-// @decomp va=0x1403bf040 symbol=CreateRegisteredMaterial status=matched subsys=files_and_rpak
+// @decomp va=0x1403bf040 symbol=CreateRegisteredMaterial status=cleaned name=CreateRegisteredMaterial subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void* CreateRegisteredMaterial(u8* self, const char* name, bool procedural, void* data)
 {
     auto material = CreateMaterial_1403AB4E0(name, procedural, 10, data);

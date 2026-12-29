@@ -1,3 +1,4 @@
+// Client entities: parses OpticAppearances KeyValues definitions.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -56,7 +57,7 @@ extern "C" void Warning_1408DDB70(const char*, ...);
 }
 using namespace ClientOpticAppearances;
 
-// @decomp va=0x1408e7300 symbol=ParseOpticAppearances_1408E7300 status=matched name=ParseOpticAppearances subsys=client_entities
+// @decomp va=0x1408e7300 symbol=ParseOpticAppearances_1408E7300 status=cleaned name=ParseOpticAppearances subsys=client_entities
 extern "C" void ParseOpticAppearances_1408E7300(Weapon* weapon, Key* root)
 {
     Key* section = FindKey_1404744E0(root, "OpticAppearances", false);

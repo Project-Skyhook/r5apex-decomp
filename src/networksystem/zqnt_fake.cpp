@@ -1,3 +1,4 @@
+// Network: creates and initializes a fake (bot) client slot.
 // @decomp-ltcg
 // @decomp-flags /GA /fp:precise
 // @decomp-remove-flags /GT /fp:fast
@@ -105,7 +106,7 @@ static FORCEINLINE void Set(KeyValues *keys, const char *name, const char *value
 }
 }
 
-// @decomp va=0x140311e10 symbol=CreateFakeClient_140311E10 status=matched name=sub_140311e10 subsys=network
+// @decomp va=0x140311e10 symbol=CreateFakeClient_140311E10 status=cleaned name=CreateFakeClient subsys=network
 extern "C" DECOMP_NOINLINE Client *CreateFakeClient_140311E10(void *, const char *name, int slot)
 {
     Client *client = GetClient_140310B20(&g_Server_16073AE00, 0);

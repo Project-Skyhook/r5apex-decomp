@@ -1,3 +1,4 @@
+// Turret: constructs a client turret entity and allocates its tracking slot.
 #include "tier0/platform.h"
 #include <float.h>
 
@@ -70,7 +71,7 @@ static FORCEINLINE T& Field(byte* self, size_t offset)
 }
 }
 
-// @decomp va=0x1409f9750 symbol=TurretCtor_1409F9750 status=matched name=sub_1409f9750 subsys=weapons_and_combat
+// @decomp va=0x1409f9750 symbol=TurretCtor_1409F9750 status=cleaned name=TurretCtor subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE byte* TurretCtor_1409F9750(byte* self)
 {
     BaseCtor_140602440(self);

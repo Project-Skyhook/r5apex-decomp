@@ -1,3 +1,4 @@
+// Client entities: resets a client timer record with a new key.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -71,7 +72,7 @@ struct ClientTimer
     u64 key;
 };
 
-// @decomp va=0x14086d740 symbol=ResetClientTimer_14086D740 status=matched name=ResetClientTimer subsys=client_entities
+// @decomp va=0x14086d740 symbol=ResetClientTimer_14086D740 status=cleaned name=ResetClientTimer subsys=client_entities
 extern "C" DECOMP_NOINLINE void ResetClientTimer_14086D740(ClientTimer* timer, u64 key)
 {
     timer->key = key;

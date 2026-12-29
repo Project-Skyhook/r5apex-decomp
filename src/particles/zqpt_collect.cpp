@@ -1,3 +1,4 @@
+// Particles: collects dirty physics bodies into a tracking vector.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -113,7 +114,7 @@ extern "C" u64 g_Dirty_165DB1D00[256];
 extern "C" EntitySlot g_Slots_14241F1A8[];
 extern "C" void UpdateEntity_140B5DBE0(Entity*);
 
-// @decomp va=0x140f61a30 symbol=CollectDirtyBodies_140F61A30 status=matched name=CollectDirtyBodies subsys=particles
+// @decomp va=0x140f61a30 symbol=CollectDirtyBodies_140F61A30 status=cleaned name=CollectDirtyBodies subsys=particles
 extern "C" DECOMP_NOINLINE void CollectDirtyBodies_140F61A30()
 {
     g_Objects_165DB2500.m_Size = 0;

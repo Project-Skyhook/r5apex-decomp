@@ -1,3 +1,4 @@
+// Network: implements ReadMessageFields, ReadVariant.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -117,7 +118,7 @@ struct MessageFields
     char text[256];
 };
 
-// @decomp va=0x140351eb0 symbol=ReadMessageFields_140351EB0 status=matched name=sub_140351eb0 subsys=network
+// @decomp va=0x140351eb0 symbol=ReadMessageFields_140351EB0 status=cleaned name=ReadMessageFields subsys=network
 extern "C" DECOMP_NOINLINE bool ReadMessageFields_140351EB0(MessageFields* msg, MessageReader* reader)
 {
     msg->fields[2] = reader->Read(32);
@@ -144,7 +145,7 @@ struct VariantMessage
     char text[256];
 };
 
-// @decomp va=0x140355c50 symbol=ReadVariant_140355C50 status=matched name=sub_140355c50 subsys=network
+// @decomp va=0x140355c50 symbol=ReadVariant_140355C50 status=cleaned name=ReadVariant subsys=network
 extern "C" DECOMP_NOINLINE bool ReadVariant_140355C50(VariantMessage* msg, MessageReader* reader)
 {
     msg->index = short(reader->Read(16));

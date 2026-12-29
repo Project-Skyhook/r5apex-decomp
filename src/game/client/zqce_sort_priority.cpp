@@ -1,3 +1,4 @@
+// Client entities: std:: algorithm median-guess partition instantiation for client priorities.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
@@ -68,4 +69,4 @@ namespace ClientPriorities
 auto g_KeepSort = &std::_Sort_unchecked<Item*, Compare>;
 }
 
-// @decomp va=0x140710ff0 symbol=??$_Partition_by_median_guess_unchecked@PEAPEAUSortItem@ClientPriorities@@ULessSortItem@2@@std@@YA?AU?$pair@PEAPEAUSortItem@ClientPriorities@@PEAPEAU12@@0@PEAPEAUSortItem@ClientPriorities@@0ULessSortItem@3@@Z status=matched name=Partition_by_median_guess_unchecked subsys=client_entities
+// @decomp va=0x140710ff0 symbol=??$_Partition_by_median_guess_unchecked@PEAPEAUSortItem@ClientPriorities@@ULessSortItem@2@@std@@YA?AU?$pair@PEAPEAUSortItem@ClientPriorities@@PEAPEAU12@@0@PEAPEAUSortItem@ClientPriorities@@0ULessSortItem@3@@Z status=cleaned name=Partition_by_median_guess_unchecked subsys=client_entities

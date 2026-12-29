@@ -1,3 +1,4 @@
+// Particles: updates collision flags and allocates a tracking slot if needed.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include <intrin.h>
@@ -131,7 +132,7 @@ static FORCEINLINE void Refresh(Collision* collision)
 
 
 
-// @decomp va=0x140b72a90 symbol=SetCollisionFlags_140B72A90 status=matched name=sub_140b72a90 subsys=particles
+// @decomp va=0x140b72a90 symbol=SetCollisionFlags_140B72A90 status=cleaned name=SetCollisionFlags subsys=particles
 extern "C" DECOMP_NOINLINE void SetCollisionFlags_140B72A90(Collision* self, unsigned flags)
 {
     unsigned old = self->flags;

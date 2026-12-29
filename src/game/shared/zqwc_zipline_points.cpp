@@ -1,3 +1,4 @@
+// Weapons and combat: retrieves zipline control points, segment lengths, and point count.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -36,7 +37,7 @@ struct Zipline
 };
 }
 
-// @decomp va=0x140fd8a90 symbol=GetZiplinePoints_140FD8A90 status=matched name=sub_140fd8a90 subsys=weapons_and_combat
+// @decomp va=0x140fd8a90 symbol=GetZiplinePoints_140FD8A90 status=cleaned name=GetZiplinePoints subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void GetZiplinePoints_140FD8A90(Zipline* self, Vector* points, float* lengths, int* count)
 {
     if (self->methods->IsZipline(self))

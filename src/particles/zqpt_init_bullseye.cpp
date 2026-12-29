@@ -153,7 +153,7 @@ struct Bullseye
 extern "C" void InitBase_140EB7120(Bullseye*);
 extern "C" void AI_InitIndices_E86BB0(Bullseye*, int);
 
-// @decomp va=0x140f503f0 symbol=InitBullseye_140F503F0 status=matched name=sub_140f503f0 subsys=particles
+// @decomp va=0x140f503f0 symbol=InitBullseye_140F503F0 status=cleaned name=InitBullseye subsys=particles
 extern "C" DECOMP_NOINLINE Bullseye* InitBullseye_140F503F0(Bullseye* self)
 {
     InitBase_140EB7120(self);

@@ -1,3 +1,4 @@
+// Engine networking: serializes a string table payload to a bit writer.
 // @decomp-ltcg
 #include <cstring>
 #include "tier0/platform.h"
@@ -106,7 +107,7 @@ __declspec(dllexport) DECOMP_NOINLINE void WriteTableBits(BitWriter* writer, uns
     WriteCheckedBits_1401F9620(writer, value, bits);
 }
 
-// @decomp va=0x14025d260 symbol=WriteTable_14025D260 status=matched name=sub_14025d260 subsys=engine_core
+// @decomp va=0x14025d260 symbol=WriteTable_14025D260 status=cleaned name=WriteTable subsys=engine_core
 extern "C" void WriteTable_14025D260(Table* table, BitWriter* writer)
 {
     int count = table->server->Count();

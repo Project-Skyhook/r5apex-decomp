@@ -1,3 +1,4 @@
+// Engine networking: serializes a store offer purchase user message.
 // @decomp-ltcg
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -77,7 +78,7 @@ extern "C" void Error_140464C60(const char*, ...);
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(void*);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(void*);
 
-// @decomp va=0x1402a7c70 symbol=SendOffer_1402A7C70 status=matched name=sub_1402a7c70 subsys=engine_core
+// @decomp va=0x1402a7c70 symbol=SendOffer_1402A7C70 status=cleaned name=SendOffer subsys=engine_core
 extern "C" void SendOffer_1402A7C70(int id, byte option, byte quantity, u64 count, u16* items, u16* extra)
 {
     Message msg;

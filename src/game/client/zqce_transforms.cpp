@@ -1,3 +1,4 @@
+// Client entities: updates transform hierarchy state on a controller.
 #include "tier0/platform.h"
 namespace ClientTransformUpdate
 {
@@ -27,7 +28,7 @@ struct Controller
     State* state;
 };
 extern "C" Globals* g_GlobalVars_14171F448;
-// @decomp va=0x14081e6a0 symbol=UpdateTransforms_14081E6A0 status=matched subsys=client_entities
+// @decomp va=0x14081e6a0 symbol=UpdateTransforms_14081E6A0 status=cleaned name=UpdateTransforms subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdateTransforms_14081E6A0(Controller* self, void* context)
 {
     Vector first = self->state->first;

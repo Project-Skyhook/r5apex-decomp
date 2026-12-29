@@ -1,3 +1,4 @@
+// Client entities: creates and configures a C_RopeKeyframe entity from KeyValues.
 #include "tier0/platform.h"
 
 
@@ -88,7 +89,7 @@ extern "C" float GetFloat_140474A20(KeyValues*, const char*, float);
 extern "C" Rope* CreateRope_1406C3470(Entity*, Entity*, int, int, float, const char*, int, int);
 }
 
-// @decomp va=0x1406c35b0 symbol=CreateRopeFromSettings_1406C35B0 status=matched name=C_RopeKeyframe::CreateFromKeyValues subsys=client_entities
+// @decomp va=0x1406c35b0 symbol=CreateRopeFromSettings_1406C35B0 status=cleaned name=C_RopeKeyframe::CreateFromKeyValues subsys=client_entities
 extern "C" DECOMP_NOINLINE Rope* CreateRopeFromSettings_1406C35B0(Entity* owner, KeyValues* settings)
 {
     KeyValues* value = FindKey_1404744E0(settings, "NumSegments", false);

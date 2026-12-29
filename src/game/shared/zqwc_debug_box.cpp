@@ -1,3 +1,4 @@
+// Weapons and combat: renders a debug box range overlay.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -23,7 +24,7 @@ extern "C" void AngleMatrix_14042CFC0(const Vector*, Matrix*);
 extern "C" void DrawBox_1403371E0(const Matrix*, const Vector*, const Vector*, Color, bool);
 }
 
-// @decomp va=0x140ab34c0 symbol=DrawBoxRange_140AB34C0 status=matched name=sub_140ab34c0 subsys=weapons_and_combat
+// @decomp va=0x140ab34c0 symbol=DrawBoxRange_140AB34C0 status=cleaned name=DrawBoxRange subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void DrawBoxRange_140AB34C0(const BoxRange* range, Context* context)
 {
     Matrix transform;

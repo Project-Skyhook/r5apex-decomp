@@ -1,3 +1,4 @@
+// Client UI: draws loading progress pips with optional partial fill.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -41,7 +42,7 @@ extern "C" Variable* g_AllowPartial_1423328C8;
 extern "C" Surface* g_Surface_14D40B3B0;
 }
 
-// @decomp va=0x14094cfc0 symbol=DrawProgress_14094CFC0 status=matched name=DrawProgress subsys=hud_and_rui
+// @decomp va=0x14094cfc0 symbol=DrawProgress_14094CFC0 status=cleaned name=DrawProgress subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void DrawProgress_14094CFC0(LoadingProgress* self)
 {
     float value = self->fraction;

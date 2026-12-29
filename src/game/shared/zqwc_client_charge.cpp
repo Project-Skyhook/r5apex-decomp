@@ -45,7 +45,7 @@ static DECOMP_NOINLINE bool GraceWindow_140A25F50(byte* self)
     return false;
 }
 
-// @decomp va=0x140a41620 symbol=UpdateCharge_140A41620 status=matched name=sub_140a41620 subsys=weapons_and_combat
+// @decomp va=0x140a41620 symbol=UpdateCharge_140A41620 status=cleaned name=UpdateCharge subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void UpdateCharge_140A41620(byte* self)
 {
     if (UpdateAmmoRegen_140A5A520(self) == -1 && Field<float>(self, 0x1658) > -1.f)

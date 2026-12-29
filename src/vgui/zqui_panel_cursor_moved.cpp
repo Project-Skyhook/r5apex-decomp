@@ -1,3 +1,4 @@
+// VGUI: dispatches internal cursor-moved events for vgui::Panel.
 #include "tier0/platform.h"
 
 namespace
@@ -123,7 +124,7 @@ static FORCEINLINE Group* Resolve(unsigned id)
 }
 }
 
-// @decomp va=0x1404c5290 symbol=Panel_CursorMoved_1404C5290 status=matched name=vgui::Panel::InternalCursorMoved subsys=vgui_and_input
+// @decomp va=0x1404c5290 symbol=Panel_CursorMoved_1404C5290 status=cleaned name=vgui::Panel::InternalCursorMoved subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_CursorMoved_1404C5290(Panel* self, int x, int y)
 {
     if (Current())

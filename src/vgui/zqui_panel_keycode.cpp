@@ -1,3 +1,4 @@
+// VGUI: posts a KeyCodeTyped message for internal key input on vgui::Panel.
 #include "tier0/platform.h"
 
 namespace
@@ -97,7 +98,7 @@ static FORCEINLINE Group* Resolve(unsigned id)
 }
 }
 
-// @decomp va=0x1404c6350 symbol=Panel_KeyCodeTyped_1404C6350 status=matched name=vgui::Panel::InternalKeyCodeTyped subsys=vgui_and_input
+// @decomp va=0x1404c6350 symbol=Panel_KeyCodeTyped_1404C6350 status=cleaned name=vgui::Panel::InternalKeyCodeTyped subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_KeyCodeTyped_1404C6350(Panel* self, int code)
 {
     if (!CheckPanel_1404C5740(self->methods->Handle(self)))

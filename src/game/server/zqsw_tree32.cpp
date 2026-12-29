@@ -1,3 +1,4 @@
+// Server world: allocates and initializes a index tree slot, growing pool storage when empty.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -120,7 +121,7 @@ static __forceinline void Tree_Grow(ServerTree<Elem>* self, int& limit, int& las
 
 extern ServerTree<Node> g_Tree_14238CDD0;
 
-// @decomp va=0x140c91150 symbol=AllocTreeNode_140C91150 status=matched name=sub_140c91150 subsys=server_and_world
+// @decomp va=0x140c91150 symbol=AllocTreeNode_140C91150 status=cleaned name=AllocTreeNode subsys=server_and_world
 extern "C" DECOMP_NOINLINE int AllocTreeNode_140C91150()
 {
     auto self = &g_Tree_14238CDD0;

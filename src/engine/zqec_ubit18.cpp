@@ -1,3 +1,4 @@
+// Engine networking: decodes a variable-length unsigned integer (UBitVar) from a bitstream.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -77,7 +78,7 @@ struct MessageReader
 };
 
 
-// @decomp va=0x140214240 symbol=ReadUBitVar_140214240 status=matched name=sub_140214240 subsys=engine_core
+// @decomp va=0x140214240 symbol=ReadUBitVar_140214240 status=cleaned name=ReadUBitVar subsys=engine_core
 extern "C" u32 ReadUBitVar_140214240(MessageReader* reader)
 {
     u32 value = reader->Read(6);

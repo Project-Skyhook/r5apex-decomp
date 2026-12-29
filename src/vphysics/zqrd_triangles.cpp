@@ -1,3 +1,4 @@
+// Physics (QHull): prints simplicial ridge triangles for a facet.
 #include <emmintrin.h>
 #include "tier0/platform.h"
 
@@ -39,7 +40,7 @@ extern "C" void** qhmem_freelists;
 extern "C" void qh_memfree(void*, int);
 }
 
-// @decomp va=0x14056dee0 symbol=PrintSimplicialRidges_14056DEE0 status=matched name=PrintSimplicialRidges subsys=physics
+// @decomp va=0x14056dee0 symbol=PrintSimplicialRidges_14056DEE0 status=cleaned name=PrintSimplicialRidges subsys=physics
 extern "C" DECOMP_NOINLINE void PrintSimplicialRidges_14056DEE0(void* fp, Facet* f, double* color)
 {
     f->visit = qh_visit_id;

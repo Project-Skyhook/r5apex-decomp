@@ -1,3 +1,4 @@
+// Origin SDK: constructs an OriginEventMessage payload with type and name strings.
 // @decomp-remove-flags /EHs-c- /D_HAS_EXCEPTIONS=0
 // @decomp-flags /EHsc /GS /sdl
 #include "tier0/platform.h"
@@ -33,7 +34,7 @@ namespace OriginEventMessage
         Message(const char*, const char*);
     };
 
-    // @decomp va=0x1410b6210 symbol=??0Message@OriginEventMessage@@QEAA@PEBD0@Z status=matched name=sub_1410b6210 subsys=squirrel_vm
+    // @decomp va=0x1410b6210 symbol=??0Message@OriginEventMessage@@QEAA@PEBD0@Z status=cleaned name=OriginEventMessage::Message subsys=squirrel_vm
     Message::Message(const char* typeName, const char* msgName) : flags(0)
     {
         type = typeName;

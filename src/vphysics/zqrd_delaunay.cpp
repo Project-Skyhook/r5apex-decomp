@@ -1,3 +1,4 @@
+// Physics (QHull): qh_setdelaunay — projects input points onto a paraboloid for Delaunay triangulation.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <math.h>
@@ -50,7 +51,7 @@ invalid:
     }
 }
 
-// @decomp va=0x140560f00 symbol=qh_setdelaunay status=matched name=qh_setdelaunay subsys=physics
+// @decomp va=0x140560f00 symbol=qh_setdelaunay status=cleaned name=qh_setdelaunay subsys=physics
 extern "C" DECOMP_NOINLINE void qh_setdelaunay(int dim, int count, double* points)
 {
     if (qh_IStracing)

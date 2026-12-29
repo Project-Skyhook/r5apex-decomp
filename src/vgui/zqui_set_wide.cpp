@@ -1,3 +1,4 @@
+// VGUI: replaces the wide-string buffer content on vgui::TextEntry.
 // @decomp-flags /Od /fp:precise
 #include "tier0/platform.h"
 #include <wchar.h>
@@ -36,7 +37,7 @@ extern "C" void AppendChar_1404E19A0(Buffer*, const wchar_t*);
 extern "C" void AddBreak_1401E9540(Buffer*, const int*);
 }
 
-// @decomp va=0x1404f0680 symbol=TextEntry_SetWide_1404F0680 status=matched name=shared_vfunc_4f0680 subsys=vgui_and_input
+// @decomp va=0x1404f0680 symbol=TextEntry_SetWide_1404F0680 status=cleaned name=TextEntry_SetWide subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_SetWide_1404F0680(TextEntry* self, const wchar_t* text)
 {
     if (!text)

@@ -1,3 +1,4 @@
+// Weapons and combat: updates missile flight state and flags during think.
 #include <intrin.h>
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
@@ -22,7 +23,7 @@ static FORCEINLINE T& Field(byte* self, int offset)
     return *reinterpret_cast<T*>(self + offset);
 }
 
-// @decomp va=0x140fc9be0 symbol=MissileFlightThink_140FC9BE0 status=matched name=sub_140fc9be0 subsys=weapons_and_combat
+// @decomp va=0x140fc9be0 symbol=MissileFlightThink_140FC9BE0 status=cleaned name=MissileFlightThink subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void MissileFlightThink_140FC9BE0(byte* self)
 {
     float& expire = Field<float>(self, 0x24ec);

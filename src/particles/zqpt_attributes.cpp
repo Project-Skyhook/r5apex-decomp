@@ -1,3 +1,4 @@
+// Particles: copies particle attribute slots between indices.
 #include "tier0/platform.h"
 
 namespace
@@ -9,7 +10,7 @@ struct AttributeSet
 };
 }
 
-// @decomp va=0x140f4e6c0 symbol=CopyParticleAttributes_140F4E6C0 status=matched name=CopyParticleAttributes subsys=particles
+// @decomp va=0x140f4e6c0 symbol=CopyParticleAttributes_140F4E6C0 status=cleaned name=CopyParticleAttributes subsys=particles
 extern "C" DECOMP_NOINLINE void CopyParticleAttributes_140F4E6C0(AttributeSet* self, int from, int to)
 {
     for (unsigned i = 0; i < 25; ++i)

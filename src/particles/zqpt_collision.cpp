@@ -1,3 +1,4 @@
+// Particles: finalizes a deferred collision update and updates tree slots.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include <intrin.h>
@@ -113,7 +114,7 @@ static FORCEINLINE void Refresh(Collision* collision)
 }
 
 
-// @decomp va=0x140b75120 symbol=EndDeferredCollision_140B75120 status=matched name=sub_140b75120 subsys=particles
+// @decomp va=0x140b75120 symbol=EndDeferredCollision_140B75120 status=cleaned name=EndDeferredCollision subsys=particles
 extern "C" DECOMP_NOINLINE void EndDeferredCollision_140B75120(Collision* self)
 {
     if (--self->deferred)

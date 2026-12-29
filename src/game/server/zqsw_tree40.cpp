@@ -102,7 +102,7 @@ struct Tree
 };
 }
 
-// @decomp va=0x140d287b0 symbol=AllocateTreeRecord_140D287B0 status=matched name=AllocateTreeRecord subsys=server_and_world
+// @decomp va=0x140d287b0 symbol=AllocateTreeRecord_140D287B0 status=cleaned name=AllocateTreeRecord subsys=server_and_world
 extern "C" DECOMP_NOINLINE u16 AllocateTreeRecord_140D287B0(Tree* tree)
 {
     u16 index;

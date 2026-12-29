@@ -1,3 +1,4 @@
+// VGUI: measures rendered line width for a cursor position in vgui::TextEntry.
 // @decomp-flags /Od /fp:precise /Ob2
 #include "tier0/platform.h"
 #include <xmmintrin.h>
@@ -39,7 +40,7 @@ extern "C" Surface* Surface_1401FD8E0();
 extern "C" int Max_1401F8FA0(int, int);
 }
 
-// @decomp va=0x1404f0b80 symbol=TextEntry_LineWidth_1404F0B80 status=matched name=shared_vfunc_4f0b80 subsys=vgui_and_input
+// @decomp va=0x1404f0b80 symbol=TextEntry_LineWidth_1404F0B80 status=cleaned name=TextEntry_LineWidth subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int TextEntry_LineWidth_1404F0B80(TextEntry* self, int cursor, void*)
 {
     int start = self->methods->LineStart(self, cursor);

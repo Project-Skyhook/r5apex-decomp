@@ -1,3 +1,4 @@
+// Material system: processes a snapshot list of material/texture entries.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -91,7 +92,7 @@ FORCEINLINE void* operator new[](size_t bytes, MaterialSnapshotAllocation) noexc
     return reinterpret_cast<void* (*)(Allocator*, size_t)>(allocator->methods[1])(allocator, bytes);
 }
 
-// @decomp va=0x1403ac890 symbol=ProcessMaterialSnapshot_1403AC890 status=matched subsys=files_and_rpak
+// @decomp va=0x1403ac890 symbol=ProcessMaterialSnapshot_1403AC890 status=cleaned name=ProcessMaterialSnapshot subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ProcessMaterialSnapshot_1403AC890(Texture** materials, u32 count)
 {
     bool skip = ContextMode_14171A9B4 >= 2;

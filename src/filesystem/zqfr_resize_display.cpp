@@ -1,3 +1,4 @@
+// Material system: updates display surface dimensions on resize.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -42,7 +43,7 @@ __declspec(dllimport) void ReleaseSRWLockExclusive(void*);
 }
 }
 
-// @decomp va=0x1403b9ed0 symbol=HandleDisplayResize_1403B9ED0 status=matched subsys=files_and_rpak
+// @decomp va=0x1403b9ed0 symbol=HandleDisplayResize_1403B9ED0 status=cleaned name=HandleDisplayResize subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void HandleDisplayResize_1403B9ED0(void*, u32 width, u32 height)
 {
     if (!g_Device_1671FC598)

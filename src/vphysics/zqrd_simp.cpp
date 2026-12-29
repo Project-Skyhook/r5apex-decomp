@@ -1,3 +1,4 @@
+// Physics (QHull): qh_makenew_simplicial — creates simplicial replacement facets from horizon ridges.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ extern "C" void* qh_ferr;
 extern "C" int qh_fprintf(void*, const char*, ...);
 }
 
-// @decomp va=0x14057c820 symbol=qh_makenew_simplicial status=matched name=qh_makenew_simplicial subsys=physics
+// @decomp va=0x14057c820 symbol=qh_makenew_simplicial status=cleaned name=qh_makenew_simplicial subsys=physics
 extern "C" DECOMP_NOINLINE Facet* qh_makenew_simplicial(Facet* visible, Vertex* apex, int* count)
 {
     Facet* result = nullptr;

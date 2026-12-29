@@ -1,3 +1,4 @@
+// VGUI: constructs a vgui::MenuItem control and registers its default handlers (wide-string text).
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -194,7 +195,7 @@ extern "C" void KeyModeSet_140496BF4();
 static bool g_KeyModeSet_1696CC8E8;
 }
 
-// @decomp va=0x1404bc9f0 symbol=MenuItem_Wide_1404BC9F0 status=matched name=MenuItem::MenuItem subsys=vgui_and_input
+// @decomp va=0x1404bc9f0 symbol=MenuItem_Wide_1404BC9F0 status=cleaned name=MenuItem::MenuItem subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE MenuItem* MenuItem_Wide_1404BC9F0(MenuItem* self, void* parent, const char* name, const wchar_t* text, void* subMenu, bool checkable)
 {
     Button_Wide_140497440(self, parent, name, text, nullptr, nullptr);

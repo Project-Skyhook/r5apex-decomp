@@ -1,3 +1,4 @@
+// VGUI: constructs a vgui::MenuItem control and registers its default handlers.
 #include "tier0/platform.h"
 
 
@@ -108,7 +109,7 @@ extern "C" void KeyModeSet_140496BF4();
 static bool g_KeyModeSet_1696CC8E8;
 }
 
-// @decomp va=0x1404bc5d0 symbol=MenuItem_Init_1404BC5D0 status=matched name=MenuItem::MenuItem subsys=vgui_and_input
+// @decomp va=0x1404bc5d0 symbol=MenuItem_Init_1404BC5D0 status=cleaned name=MenuItem::MenuItem subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE MenuItem* MenuItem_Init_1404BC5D0(MenuItem* self, void* parent, const char* name, const char* text, void* subMenu, bool checkable)
 {
     Button_Init_140496FF0(self, parent, name, text, nullptr, nullptr);

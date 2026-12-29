@@ -1,3 +1,4 @@
+// Server world: releases script references and tears down an entity output record.
 #include "tier0/platform.h"
 
 struct OutputAction
@@ -20,7 +21,7 @@ extern "C" void Release_140B34440(byte*, void*);
 extern "C" int g_Used_1423A43FC;
 extern "C" OutputAction* g_Free_1423A4410;
 
-// @decomp va=0x140d0d0c0 symbol=DestroyOutput_140D0D0C0 status=matched name=DestroyOutput_140D0D0C0 subsys=server_and_world
+// @decomp va=0x140d0d0c0 symbol=DestroyOutput_140D0D0C0 status=cleaned name=DestroyOutput subsys=server_and_world
 extern "C" void DestroyOutput_140D0D0C0(EntityOutput* self)
 {
     self->methods = methods_1414DB3D0;

@@ -117,7 +117,7 @@ static FORCEINLINE int ReadInt(KeyValues* value)
 }
 
 
-// @decomp va=0x140522750 symbol=ScalableImageBorder_ApplyScheme_140522750 status=matched name=ScalableImageBorder::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x140522750 symbol=ScalableImageBorder_ApplyScheme_140522750 status=cleaned name=ScalableImageBorder::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ScalableImageBorder_ApplyScheme_140522750(ScalableImageBorder* self, Scheme* scheme, KeyValues* settings)
 {
     KeyValues* value = FindKey_1404744E0(settings, "backgroundtype", false);

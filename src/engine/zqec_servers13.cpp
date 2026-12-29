@@ -1,3 +1,4 @@
+// Engine core: populates the server list from KeyValues configuration.
 #include "tier0/platform.h"
 #include <string.h>
 #include <stdlib.h>
@@ -72,7 +73,7 @@ static FORCEINLINE KeyValues* Section(KeyValues* key)
 
 }
 
-// @decomp va=0x140247ec0 symbol=ReadServerList_140247EC0 status=matched name=sub_140247ec0 subsys=engine_core
+// @decomp va=0x140247ec0 symbol=ReadServerList_140247EC0 status=cleaned name=ReadServerList subsys=engine_core
 extern "C" DECOMP_NOINLINE void ReadServerList_140247EC0(List* self, KeyValues* root)
 {
     if (self->busy)

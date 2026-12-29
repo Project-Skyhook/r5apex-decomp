@@ -1,3 +1,4 @@
+// Physics (QHull): qh_determinate — computes a matrix determinant via Gaussian elimination and flags near-zero results.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -8,7 +9,7 @@ extern "C" void QHullError_140588280(int, void*, void*);
 extern "C" void GaussianElimination_14055C4F0(double**, int, int, int*, int*);
 extern "C" void* qh_buffer_14D411200;
 
-// @decomp va=0x14055e140 symbol=qh_determinate status=matched name=qh_determinate subsys=physics
+// @decomp va=0x14055e140 symbol=qh_determinate status=cleaned name=qh_determinate subsys=physics
 extern "C" DECOMP_NOINLINE double qh_determinate(double** rows, int dim, int* nearZero)
 {
     int sign = 0;

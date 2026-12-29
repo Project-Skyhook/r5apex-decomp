@@ -87,7 +87,7 @@ static __forceinline void* SaveOps(void* ops)
     return ops;
 }
 
-// @decomp va=0x140f4fe00 symbol=GetBullseyeDataMap_140F4FE00 status=matched name=sub_140f4fe00 subsys=particles
+// @decomp va=0x140f4fe00 symbol=GetBullseyeDataMap_140F4FE00 status=cleaned name=GetBullseyeDataMap subsys=particles
 extern "C" Map* GetBullseyeDataMap_140F4FE00(char* storage)
 {
     static Names names = { "CNPC_Bullseye", 13, nullptr, 0, 0, 0 };

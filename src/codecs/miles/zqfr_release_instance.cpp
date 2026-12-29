@@ -1,3 +1,4 @@
+// Miles audio: decrements script instance refcount, invokes release hook, and frees storage at zero.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -45,7 +46,7 @@ struct Instance : Object
 };
 }
 
-// @decomp va=0x1410679f0 symbol=Miles_ReleaseInstance_1410679F0 status=matched name=SQInstance::Release subsys=audio_and_miles
+// @decomp va=0x1410679f0 symbol=Miles_ReleaseInstance_1410679F0 status=cleaned name=SQInstance::Release subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_ReleaseInstance_1410679F0(Instance* self)
 {
     ++self->refs;

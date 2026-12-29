@@ -1,3 +1,4 @@
+// Physics (QHull): qh_projectpoints — projects input points onto a lower-dimensional coordinate subspace.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -7,7 +8,7 @@ extern "C" __declspec(noreturn) void QHullError_140588280(int, void*, void*);
 extern "C" int qh_IStracing;
 extern "C" void* qh_ferr;
 
-// @decomp va=0x1405607f0 symbol=qh_projectpoints status=matched name=qh_projectpoints subsys=physics
+// @decomp va=0x1405607f0 symbol=qh_projectpoints status=cleaned name=qh_projectpoints subsys=physics
 extern "C" DECOMP_NOINLINE void qh_projectpoints(signed char* project, int n, double* points, int count, int dim, double* output, int newDim)
 {
     int expected = dim;

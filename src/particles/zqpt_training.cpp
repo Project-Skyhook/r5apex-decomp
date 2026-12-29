@@ -1,3 +1,4 @@
+// Particles: registers training/matchmaking script helper functions.
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
 
@@ -85,7 +86,7 @@ ScriptFuncBinding::ScriptFuncBinding()
     m_nParamCount = 0;
 }
 
-// @decomp va=0x140bb9b40 symbol=RegisterTrainingFunctions status=matched name=sub_140bb9b40 subsys=particles
+// @decomp va=0x140bb9b40 symbol=RegisterTrainingFunctions status=cleaned name=RegisterTrainingFunctions subsys=particles
 extern "C" DECOMP_NOINLINE void RegisterTrainingFunctions()
 {
     CSquirrelVM* pVM = g_pScriptVM_14D4EA680;

@@ -1,3 +1,4 @@
+// Engine core: allocates and initializes a linked-list node, growing backing memory when needed.
 #include <intrin.h>
 
 namespace
@@ -112,7 +113,7 @@ extern "C" int g_InvalidNode_1696A9BF0;
 
 extern "C" List g_List_141732650;
 
-// @decomp va=0x140224fc0 symbol=NewListNode_140224FC0 status=matched name=sub_140224fc0 subsys=engine_core
+// @decomp va=0x140224fc0 symbol=NewListNode_140224FC0 status=cleaned name=NewListNode subsys=engine_core
 extern "C" Index NewListNode_140224FC0(void)
 {
     List* list = &g_List_141732650;

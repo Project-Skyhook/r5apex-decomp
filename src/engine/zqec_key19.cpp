@@ -1,3 +1,4 @@
+// Engine networking: reads a KeyValues payload from a network message reader.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -194,7 +195,7 @@ struct KeyMessage
     KeyValues* data;
 };
 
-// @decomp va=0x140353430 symbol=ReadKeyMessage_140353430 status=matched name=sub_140353430 subsys=engine_core
+// @decomp va=0x140353430 symbol=ReadKeyMessage_140353430 status=cleaned name=ReadKeyMessage subsys=engine_core
 extern "C" bool ReadKeyMessage_140353430(KeyMessage* msg, MessageReader* reader)
 {
     KeyValues* key = msg->data;

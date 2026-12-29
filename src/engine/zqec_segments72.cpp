@@ -57,7 +57,7 @@ extern "C" __declspec(noinline) int ReleaseMemory_1404662A0(Heap*, char* base, s
     return 0;
 }
 
-// @decomp va=0x14046a5f0 symbol=ReleaseSegments_14046A5F0 status=matched name=sub_14046a5f0 subsys=engine_core
+// @decomp va=0x14046a5f0 symbol=ReleaseSegments_14046A5F0 status=cleaned name=sub_14046a5f0 subsys=engine_core
 extern "C" size_t ReleaseSegments_14046A5F0(Heap* heap)
 {
     size_t released = 0;

@@ -55,7 +55,7 @@ extern "C"
 }
 }
 
-// @decomp va=0x1406c3ae0 symbol=InitRopeMaterial_1406C3AE0 status=matched name=InitRopeMaterial subsys=client_entities
+// @decomp va=0x1406c3ae0 symbol=InitRopeMaterial_1406C3AE0 status=cleaned name=InitRopeMaterial subsys=client_entities
 extern "C" void InitRopeMaterial_1406C3AE0(Rope* self,const char* name)
 {
     auto* materials = g_Materials_14D40B378;

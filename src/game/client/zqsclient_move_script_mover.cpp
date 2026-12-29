@@ -69,7 +69,7 @@ static FORCEINLINE void Copy(Vec& dest,const Vec& source)
 }
 }
 
-// @decomp va=0x140890140 symbol=MoveScriptMover_140890140 status=matched name=MoveScriptMover subsys=client_entities
+// @decomp va=0x140890140 symbol=MoveScriptMover_140890140 status=cleaned name=MoveScriptMover subsys=client_entities
 extern "C" void MoveScriptMover_140890140(Mover* self,const Vec* destination,float duration,float lead,float tail)
 {
     if (self->physicsMovement)

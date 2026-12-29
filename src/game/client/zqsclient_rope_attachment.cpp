@@ -55,7 +55,7 @@ static FORCEINLINE Entity* Resolve(unsigned handle)
 }
 }
 
-// @decomp va=0x1406c5530 symbol=CalculateEndPointAttachment_1406C5530 status=matched name=C_RopeKeyframe::CalculateEndPointAttachment subsys=client_entities
+// @decomp va=0x1406c5530 symbol=CalculateEndPointAttachment_1406C5530 status=cleaned name=C_RopeKeyframe::CalculateEndPointAttachment subsys=client_entities
 extern "C" bool CalculateEndPointAttachment_1406C5530(Rope* rope,Entity* entity,int index,Vec* out,Vec* angles)
 {
     if (entity == nullptr)

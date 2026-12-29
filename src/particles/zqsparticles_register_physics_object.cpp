@@ -22,7 +22,7 @@ extern "C" void Tree_InsertRebalanceShort_140C90F00(Tree*, u16);
 constexpr u16 Invalid = 0xffff;
 }
 
-// @decomp va=0x140bd5020 symbol=RegisterPhysicsObject_140BD5020 status=matched name=CPhysSaveRestoreBlockHandler::vfunc_1 subsys=particles
+// @decomp va=0x140bd5020 symbol=RegisterPhysicsObject_140BD5020 status=cleaned name=CPhysSaveRestoreBlockHandler::vfunc_1 subsys=particles
 extern "C" DECOMP_NOINLINE void RegisterPhysicsObject_140BD5020(Handler* self, const Vector* first, const Vector* second, void* object)
 {
     if (!object)

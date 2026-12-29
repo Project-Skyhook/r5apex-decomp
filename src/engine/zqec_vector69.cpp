@@ -62,7 +62,7 @@ struct Vector
     float x, y, z;
 };
 
-// @decomp va=0x14046d9f0 symbol=WriteVector_14046D9F0 status=matched name=sub_14046d9f0 subsys=engine_core
+// @decomp va=0x14046d9f0 symbol=WriteVector_14046D9F0 status=cleaned name=sub_14046d9f0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void WriteVector_14046D9F0(void*, const Vector* vector)
 {
     Writer* writer = g_Writer_14D4ECAF0;

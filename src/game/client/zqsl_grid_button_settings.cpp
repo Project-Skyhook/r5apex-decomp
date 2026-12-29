@@ -83,7 +83,7 @@ static FORCEINLINE int GetInt(Key* settings, const char* name, int fallback = 0)
 }
 }
 
-// @decomp va=0x140938ee0 symbol=GridButton_ApplySettings status=matched name=GridButton::vfunc_95 subsys=client_entities
+// @decomp va=0x140938ee0 symbol=GridButton_ApplySettings status=cleaned name=GridButton::vfunc_95 subsys=client_entities
 extern "C" DECOMP_NOINLINE void GridButton_ApplySettings(Button* button, Key* settings)
 {
     Surface* panelSurface = g_PanelSurface_14D40B358;

@@ -25,7 +25,7 @@ static FORCEINLINE Chunk* Offset(Chunk* p, size_t bytes)
     return reinterpret_cast<Chunk*>(reinterpret_cast<char*>(p) + bytes);
 }
 
-// @decomp va=0x14046afb0 symbol=TreeSmall_14046AFB0 status=matched name=sub_14046afb0 subsys=engine_core
+// @decomp va=0x14046afb0 symbol=TreeSmall_14046AFB0 status=cleaned name=sub_14046afb0 subsys=engine_core
 extern "C" void* TreeSmall_14046AFB0(Heap* heap, size_t size)
 {
     unsigned long index;

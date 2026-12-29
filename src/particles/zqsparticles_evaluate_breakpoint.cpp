@@ -109,7 +109,7 @@ static FORCEINLINE void Pop(VM* vm)
 }
 }
 
-// @decomp va=0x140b259d0 symbol=EvaluateBreakpointCondition_140B259D0 status=matched name=SQDbgServer::EvaluateBreakpointCondition subsys=particles
+// @decomp va=0x140b259d0 symbol=EvaluateBreakpointCondition_140B259D0 status=cleaned name=SQDbgServer::EvaluateBreakpointCondition subsys=particles
 extern "C" DECOMP_NOINLINE bool EvaluateBreakpointCondition_140B259D0(Debugger* debugger, VM* vm, const char* condition)
 {
     Value previous;

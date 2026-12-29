@@ -350,13 +350,13 @@ bad:
     Fatal_1411BEAF0();
 }
 
-// @decomp va=0x14046b8b0 symbol=FreeBlock_14046B8B0 status=matched name=sub_14046b8b0 subsys=engine_core
+// @decomp va=0x14046b8b0 symbol=FreeBlock_14046B8B0 status=cleaned name=sub_14046b8b0 subsys=engine_core
 extern "C" void FreeBlock_14046B8B0(void* memory)
 {
     FreeBlock(memory);
 }
 
-// @decomp va=0x14046c4c0 symbol=SpaceFree_14046C4C0 status=matched name=sub_14046c4c0 subsys=engine_core
+// @decomp va=0x14046c4c0 symbol=SpaceFree_14046C4C0 status=cleaned name=sub_14046c4c0 subsys=engine_core
 extern "C" void SpaceFree_14046C4C0(Heap*, void* memory)
 {
     FreeBlock(memory);

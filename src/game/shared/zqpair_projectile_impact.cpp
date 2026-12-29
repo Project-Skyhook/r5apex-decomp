@@ -61,7 +61,7 @@ extern "C" void MissileTrace_140A04D40(byte*, void*);
 extern "C" void Finish_140FC8890(byte*, void*);
 } // namespace
 
-// @decomp va=0x1409e4950 symbol=OnImpact_1409E4950 status=matched name=ProjectileImpactClient subsys=weapons_and_combat
+// @decomp va=0x1409e4950 symbol=OnImpact_1409E4950 status=cleaned name=ProjectileImpactClient subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void OnImpact_1409E4950(byte* self, const Vector* pos, const Vector* normal,
                                                    byte* hit, int part, void* trace)
 {
@@ -99,7 +99,7 @@ extern "C" DECOMP_NOINLINE void OnImpact_1409E4950(byte* self, const Vector* pos
     }
 }
 
-// @decomp va=0x140fab2c0 symbol=OnImpact_140FAB2C0 status=matched name=ProjectileImpactServer subsys=weapons_and_combat
+// @decomp va=0x140fab2c0 symbol=OnImpact_140FAB2C0 status=cleaned name=ProjectileImpactServer subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void OnImpact_140FAB2C0(byte* self, const Vector* pos, const Vector* normal,
                                                    byte* hit, int part, void* trace)
 {

@@ -58,7 +58,7 @@ static FORCEINLINE float CycleRate(Animating* entity,int seq)
 }
 }
 
-// @decomp va=0x1405f3520 symbol=CalculateAnimationDelta_1405F3520 status=matched name=CalculateAnimationDelta subsys=client_entities
+// @decomp va=0x1405f3520 symbol=CalculateAnimationDelta_1405F3520 status=cleaned name=CalculateAnimationDelta subsys=client_entities
 extern "C" float CalculateAnimationDelta_1405F3520(Animating* self,const float* previous,const int* layer)
 {
     if (!previous || !layer || !g_Enabled_1422C0998->value)

@@ -121,7 +121,7 @@ const char* Clean_140230190(const char*);
 void Broadcast_140312470(Server*, Message*, bool, bool);
 }
 
-// @decomp va=0x140211730 symbol=VariableChanged_140211730 status=matched name=sub_140211730 subsys=engine_core
+// @decomp va=0x140211730 symbol=VariableChanged_140211730 status=cleaned name=sub_140211730 subsys=engine_core
 extern "C" void VariableChanged_140211730(Variable* variable, const char* oldText, float oldValue)
 {
     Variable* var = variable == nullptr ? &g_Default_141F0A3A0 : variable;

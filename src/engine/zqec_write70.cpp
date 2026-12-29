@@ -39,7 +39,7 @@ static DECOMP_NOINLINE void WriteCheckedBits_1401F9620(Writer* writer, unsigned 
 
 #include <cstring>
 
-// @decomp va=0x14046d130 symbol=WriteBits_14046D130 status=matched name=sub_14046d130 subsys=engine_core
+// @decomp va=0x14046d130 symbol=WriteBits_14046D130 status=cleaned name=sub_14046d130 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool WriteBits_14046D130(Writer* writer, const void* data, s64 bitCount)
 {
     if (writer->pos + bitCount > writer->bits)

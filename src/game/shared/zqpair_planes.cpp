@@ -39,7 +39,7 @@ extern "C" Vector g_Origin_167215060;
 extern "C" byte *g_Margin_14233A598, *g_Margin_1427C8B18;
 } // namespace
 
-// @decomp va=0x1409dc900 symbol=InsidePlanes_1409DC900 status=matched name=InsidePlanesClient subsys=weapons_and_combat
+// @decomp va=0x1409dc900 symbol=InsidePlanes_1409DC900 status=cleaned name=InsidePlanesClient subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool InsidePlanes_1409DC900(const Vector* origin, const Vector* center,
                                                        const Vector* padding, const Vector* point,
                                                        const Vector* volatile extentArg,
@@ -74,7 +74,7 @@ extern "C" DECOMP_NOINLINE bool InsidePlanes_1409DC900(const Vector* origin, con
     }
     return true;
 }
-// @decomp va=0x140fa4b90 symbol=InsidePlanes_140FA4B90 status=matched name=InsidePlanesServer subsys=weapons_and_combat
+// @decomp va=0x140fa4b90 symbol=InsidePlanes_140FA4B90 status=cleaned name=InsidePlanesServer subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool InsidePlanes_140FA4B90(const Vector* origin, const Vector* center,
                                                        const Vector* padding, const Vector* point,
                                                        const Vector* volatile extentArg,

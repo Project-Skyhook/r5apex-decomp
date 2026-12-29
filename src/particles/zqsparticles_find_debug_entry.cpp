@@ -75,7 +75,7 @@ static DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right
 
 }
 
-// @decomp va=0x140b25830 symbol=FindDebugEntry_140B25830 status=matched name=FindDebugEntry subsys=particles
+// @decomp va=0x140b25830 symbol=FindDebugEntry_140B25830 status=cleaned name=FindDebugEntry subsys=particles
 extern "C" DECOMP_NOINLINE bool FindDebugEntry_140B25830(Debugger* debugger, void* vm, int id, const char* name)
 {
     Key key;

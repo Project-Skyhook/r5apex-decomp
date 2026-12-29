@@ -72,7 +72,7 @@ static FORCEINLINE Entity* Resolve(unsigned handle)
 }
 }
 
-// @decomp va=0x140de84d0 symbol=TransferEntity_140DE84D0 status=matched subsys=server_and_world
+// @decomp va=0x140de84d0 symbol=TransferEntity_140DE84D0 status=cleaned subsys=server_and_world
 extern "C" void TransferEntity_140DE84D0(EntityTransfer::Transfer* transfer,
     EntityTransfer::Entity* entity, EntityTransfer::Data* data, EntityTransfer::Entity* root,
     int pass, void* context, int options)

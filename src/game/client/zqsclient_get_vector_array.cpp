@@ -46,7 +46,7 @@ static FORCEINLINE void Pop(VM* vm)
 }
 }
 
-// @decomp va=0x1408b6a20 symbol=GetVectorArray_1408B6A20 status=matched name=GetVectorArray subsys=client_entities
+// @decomp va=0x1408b6a20 symbol=GetVectorArray_1408B6A20 status=cleaned name=GetVectorArray subsys=client_entities
 extern "C" void GetVectorArray_1408B6A20(VM* vm,int index,VectorList* out)
 {
     out->count = 0;

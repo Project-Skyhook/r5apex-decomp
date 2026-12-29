@@ -70,7 +70,7 @@ static FORCEINLINE void Release(Reference* ref)
 
 }
 
-// @decomp va=0x140b26820 symbol=CheckBreakpoint_140B26820 status=matched name=CheckBreakpoint subsys=particles
+// @decomp va=0x140b26820 symbol=CheckBreakpoint_140B26820 status=cleaned name=CheckBreakpoint subsys=particles
 extern "C" DECOMP_NOINLINE void CheckBreakpoint_140B26820(Server* self, VM* vm, int line, const char* function, const char* file, unsigned frame)
 {
     if (!self->points.count)

@@ -67,7 +67,7 @@ static FORCEINLINE void Grow(Heap* heap, size_t length)
         heap->peak = total;
 }
 
-// @decomp va=0x14046a2b0 symbol=SystemAlloc_14046A2B0 status=matched name=sub_14046a2b0 subsys=engine_core
+// @decomp va=0x14046a2b0 symbol=SystemAlloc_14046A2B0 status=cleaned name=sub_14046a2b0 subsys=engine_core
 extern "C" void* SystemAlloc_14046A2B0(Heap* heap, size_t size)
 {
     Init_1404696E0();

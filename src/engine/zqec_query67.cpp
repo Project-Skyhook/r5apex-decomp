@@ -118,7 +118,7 @@ __declspec(dllexport) int SendQueryPacket(void* channel, int socket, Server* ser
     return SendPacket_140266CE0(channel, socket, server, data, size, nullptr, compress, 0, encrypt);
 }
 
-// @decomp va=0x140246590 symbol=QueryServer_140246590 status=matched name=sub_140246590 subsys=engine_core
+// @decomp va=0x140246590 symbol=QueryServer_140246590 status=cleaned name=sub_140246590 subsys=engine_core
 extern "C" void QueryServer_140246590(int index)
 {
     BitWriter writer;

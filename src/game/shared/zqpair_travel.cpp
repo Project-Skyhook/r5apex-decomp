@@ -124,7 +124,7 @@ static FORCEINLINE Vector Velocity(Vector direction, bool reverse, float speed)
     return direction;
 }
 
-// @decomp va=0x140a0d980 symbol=Travel_140A0D980 status=matched name=ZiplineTravelServer subsys=weapons_and_combat
+// @decomp va=0x140a0d980 symbol=Travel_140A0D980 status=cleaned name=ZiplineTravelServer subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Travel_140A0D980(bool reverse, bool shortStop, float acceleration,
                                                  float maxSpeed, const Vector* points, const float* lengths,
                                                  int count, float fraction, const Vector* velocity,
@@ -149,7 +149,7 @@ extern "C" DECOMP_NOINLINE void Travel_140A0D980(bool reverse, bool shortStop, f
     *velocityOut = Velocity(points[second] - points[first], reverse, speed);
     *fractionOut = next;
 }
-// @decomp va=0x140fd0bc0 symbol=Travel_140FD0BC0 status=matched name=ZiplineTravelClient subsys=weapons_and_combat
+// @decomp va=0x140fd0bc0 symbol=Travel_140FD0BC0 status=cleaned name=ZiplineTravelClient subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Travel_140FD0BC0(bool reverse, bool shortStop, float acceleration,
                                                  float maxSpeed, const Vector* points, const float* lengths,
                                                  int count, float fraction, const Vector* velocity,

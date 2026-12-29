@@ -39,7 +39,7 @@ static FORCEINLINE Chunk* Offset(Chunk* p, size_t bytes)
     return reinterpret_cast<Chunk*>(reinterpret_cast<char*>(p) + bytes);
 }
 
-// @decomp va=0x14046aac0 symbol=TreeLarge_14046AAC0 status=matched name=sub_14046aac0 subsys=engine_core
+// @decomp va=0x14046aac0 symbol=TreeLarge_14046AAC0 status=cleaned name=sub_14046aac0 subsys=engine_core
 extern "C" void* TreeLarge_14046AAC0(Heap* heap, size_t size)
 {
     Chunk* best = nullptr;

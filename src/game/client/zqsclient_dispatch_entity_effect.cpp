@@ -80,7 +80,7 @@ extern "C"
 }
 }
 
-// @decomp va=0x1406d50c0 symbol=DispatchEntityEffect_1406D50C0 status=matched name=DispatchEntityEffect subsys=client_entities
+// @decomp va=0x1406d50c0 symbol=DispatchEntityEffect_1406D50C0 status=cleaned name=DispatchEntityEffect subsys=client_entities
 extern "C" void DispatchEntityEffect_1406D50C0(void* context,Entity* entity,int index)
 {
     const auto* origin = entity->table->Origin(entity);

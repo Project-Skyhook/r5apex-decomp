@@ -57,7 +57,7 @@ static FORCEINLINE void GetSize(Panel* panel, int* width, int* height) {
 }
 }
 
-// @decomp va=0x140928e40 symbol=Dialog_PositionChildren status=matched name=shared_vfunc_928e40 subsys=client_entities
+// @decomp va=0x140928e40 symbol=Dialog_PositionChildren status=cleaned name=shared_vfunc_928e40 subsys=client_entities
 extern "C" void Dialog_PositionChildren(Panel* parent) {
     BaseFrame_Layout_1404A5900(parent);
     if (parent->style && parent->mode && !parent->childrenPositioned) {

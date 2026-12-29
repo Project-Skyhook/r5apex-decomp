@@ -106,7 +106,7 @@ struct MessageReader
 };
 
 
-// @decomp va=0x14046d400 symbol=CopyBits_14046D400 status=matched name=sub_14046d400 subsys=engine_core
+// @decomp va=0x14046d400 symbol=CopyBits_14046D400 status=cleaned name=sub_14046d400 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool CopyBits_14046D400(Writer* writer, MessageReader* reader, s64 bits)
 {
     while (bits > 32)

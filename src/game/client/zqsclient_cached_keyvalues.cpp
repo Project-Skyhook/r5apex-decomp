@@ -79,7 +79,7 @@ extern "C" __declspec(dllexport) void BalanceKeyValuesRegistry(int index)
     BalanceTree_140712EE0(nullptr, index);
 }
 
-// @decomp va=0x1406e1330 symbol=LoadCachedKeyValues_1406E1330 status=matched name=sub_1406e1330 subsys=client_entities
+// @decomp va=0x1406e1330 symbol=LoadCachedKeyValues_1406E1330 status=cleaned name=sub_1406e1330 subsys=client_entities
 extern "C" KeyValues* LoadCachedKeyValues_1406E1330(const char* filename)
 {
     constexpr int invalid = -1;

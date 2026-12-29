@@ -44,7 +44,7 @@ static FORCEINLINE Chunk* Align(char* base)
     return reinterpret_cast<Chunk*>(base + (low == 0 ? 0 : (-low & 15)));
 }
 
-// @decomp va=0x140469bb0 symbol=PrependAlloc_140469BB0 status=matched name=sub_140469bb0 subsys=engine_core
+// @decomp va=0x140469bb0 symbol=PrependAlloc_140469BB0 status=cleaned name=sub_140469bb0 subsys=engine_core
 extern "C" void* PrependAlloc_140469BB0(Heap* heap, char* base, char* previous, size_t size)
 {
     Chunk* result = Align(base);

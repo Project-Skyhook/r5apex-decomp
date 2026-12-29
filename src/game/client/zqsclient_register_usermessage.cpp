@@ -63,7 +63,7 @@ extern "C" __declspec(dllexport) void RebalanceMessages(int node)
     Rebalance_1409028C0(nullptr,node);
 }
 
-// @decomp va=0x1408ac810 symbol=RegisterUserMessage_1408AC810 status=matched name=CUserMessages::Register subsys=client_entities
+// @decomp va=0x1408ac810 symbol=RegisterUserMessage_1408AC810 status=cleaned name=CUserMessages::Register subsys=client_entities
 extern "C" void RegisterUserMessage_1408AC810(void*,const char* name,int size)
 {
     constexpr int invalid = -1;

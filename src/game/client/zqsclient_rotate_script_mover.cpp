@@ -41,7 +41,7 @@ static FORCEINLINE bool Finite(float value)
 }
 }
 
-// @decomp va=0x1408904c0 symbol=RotateScriptMover_1408904C0 status=matched name=RotateScriptMover subsys=client_entities
+// @decomp va=0x1408904c0 symbol=RotateScriptMover_1408904C0 status=cleaned name=RotateScriptMover subsys=client_entities
 extern "C" void RotateScriptMover_1408904C0(Mover* self,const Vec* angles,float duration,float lead,float tail)
 {
     if (self->physicsMovement)

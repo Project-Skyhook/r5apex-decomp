@@ -160,7 +160,7 @@ static FORCEINLINE void Write(Server* self, const char (&text)[N])
 }
 }
 
-// @decomp va=0x140b25520 symbol=ReportWatchError_140B25520 status=matched name=ReportWatchError subsys=particles
+// @decomp va=0x140b25520 symbol=ReportWatchError_140B25520 status=cleaned name=ReportWatchError subsys=particles
 extern "C" DECOMP_NOINLINE void ReportWatchError_140B25520(Server* self, VM* vm, const int* id, const char* type)
 {
     vm->Push(vm->lastError);

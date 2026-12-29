@@ -48,7 +48,7 @@ static FORCEINLINE void* Read(u16 handle)
 }
 }
 
-// @decomp va=0x1403fe1c0 symbol=DispatchPass_1403FE1C0 status=matched name=DispatchPass subsys=rendering
+// @decomp va=0x1403fe1c0 symbol=DispatchPass_1403FE1C0 status=cleaned name=DispatchPass subsys=rendering
 extern "C" DECOMP_NOINLINE void DispatchPass_1403FE1C0(u32 x,u32 y,u16 texture)
 {
     u16 input=g_Pass_14D3F7D88->input;

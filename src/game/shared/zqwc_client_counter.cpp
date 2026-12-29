@@ -65,7 +65,7 @@ static FORCEINLINE float Scale(Weapon* self, byte* player, int axis)
     return self->Field<float>(0x2020 + axis);
 }
 
-// @decomp va=0x140a59090 symbol=StartCounter_140A59090 status=matched name=StartCounter subsys=weapons_and_combat
+// @decomp va=0x140a59090 symbol=StartCounter_140A59090 status=cleaned name=StartCounter subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void StartCounter_140A59090(Weapon* self)
 {
     int& count = self->Field<int>(0x1674);

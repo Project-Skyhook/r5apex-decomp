@@ -89,7 +89,7 @@ __declspec(dllexport) u32 Profile_SubmitJob(byte queue, u32 parent, void (*data)
 }
 }
 
-// @decomp va=0x14022fcb0 symbol=SaveProfile_14022FCB0 status=matched name=sub_14022fcb0 subsys=engine_core
+// @decomp va=0x14022fcb0 symbol=SaveProfile_14022FCB0 status=cleaned name=sub_14022fcb0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void SaveProfile_14022FCB0(int mode)
 {
     char path[1024], directory[512];

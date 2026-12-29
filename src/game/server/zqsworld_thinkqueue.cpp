@@ -36,7 +36,7 @@ extern "C" float NextThinkTime_140D64490(Entity*);
 }
 using namespace EntityThinkQueue;
 
-// @decomp va=0x140d646b0 symbol=UpdateThinkQueue_140D646B0 status=matched subsys=server_and_world
+// @decomp va=0x140d646b0 symbol=UpdateThinkQueue_140D646B0 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE void UpdateThinkQueue_140D646B0(Entity* entity)
 {
     auto* globals = globals_14D4EC368;

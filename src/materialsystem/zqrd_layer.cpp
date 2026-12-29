@@ -71,7 +71,7 @@ static FORCEINLINE void BindInput(u16 handle)
 }
 
 
-// @decomp va=0x14041cf00 symbol=BindLayer_14041CF00 status=matched name=BindLayer subsys=rendering
+// @decomp va=0x14041cf00 symbol=BindLayer_14041CF00 status=cleaned name=BindLayer subsys=rendering
 extern "C" DECOMP_NOINLINE int BindLayer_14041CF00(void*,Settings** settings,Command* cmd)
 {
     Settings* s=*settings;

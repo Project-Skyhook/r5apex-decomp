@@ -50,7 +50,7 @@ extern "C" void* CopyBytes_14119E100(void*, const void*, size_t);
 extern "C" void InsertString_140B34A60(StringTable*, String*, u64, unsigned);
 }
 
-// @decomp va=0x140b34c60 symbol=InternScriptString_140B34C60 status=matched name=InternScriptString subsys=particles
+// @decomp va=0x140b34c60 symbol=InternScriptString_140B34C60 status=cleaned name=InternScriptString subsys=particles
 extern "C" DECOMP_NOINLINE String* InternScriptString_140B34C60(StringTable* table, const char* text, int length)
 {
     if (length < 0)

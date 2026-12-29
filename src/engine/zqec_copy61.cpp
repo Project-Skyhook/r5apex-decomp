@@ -36,7 +36,7 @@ static FORCEINLINE bool Valid(int i)
 }
 }
 
-// @decomp va=0x14023e020 symbol=CopyMaps_14023E020 status=matched name=sub_14023e020 subsys=engine_core
+// @decomp va=0x14023e020 symbol=CopyMaps_14023E020 status=cleaned name=sub_14023e020 subsys=engine_core
 extern "C" DECOMP_NOINLINE int CopyMaps_14023E020(const char* filter, bool twice, bool verbose, int max, int size, char (*out)[128])
 {
     size_t len = 0;

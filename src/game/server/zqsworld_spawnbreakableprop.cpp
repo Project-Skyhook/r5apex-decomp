@@ -67,7 +67,7 @@ static FORCEINLINE void Assign(Prop* prop, T& field, T value)
 }
 using namespace SpawnBreakable;
 
-// @decomp va=0x140df1e70 symbol=SpawnBreakableProp_140DF1E70 status=matched name=CBreakableProp::vfunc_23 subsys=server_and_world
+// @decomp va=0x140df1e70 symbol=SpawnBreakableProp_140DF1E70 status=cleaned name=CBreakableProp::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SpawnBreakableProp_140DF1E70(Prop* prop)
 {
     prop->red = 1.0f;

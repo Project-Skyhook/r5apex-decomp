@@ -234,7 +234,7 @@ static FORCEINLINE void CreateTable(VM* vm, Object& out)
 }
 }
 
-// @decomp va=0x14104d480 symbol=InitializeSignals_14104D480 status=matched name=CSquirrelVM::InitializeSignals subsys=squirrel_vm
+// @decomp va=0x14104d480 symbol=InitializeSignals_14104D480 status=cleaned name=CSquirrelVM::InitializeSignals subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void InitializeSignals_14104D480(Script* script, VM* vm, float interval)
 {
     u32 top = vm->top++;

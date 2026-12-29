@@ -144,7 +144,7 @@ static DECOMP_NOINLINE void Open_140267610(int index, int port, int fallback, in
 }
 }
 
-// @decomp va=0x140267b80 symbol=Refresh_140267B80 status=matched name=sub_140267b80 subsys=engine_core
+// @decomp va=0x140267b80 symbol=Refresh_140267B80 status=cleaned name=sub_140267b80 subsys=engine_core
 extern "C" DECOMP_NOINLINE void Refresh_140267B80()
 {
     Reset_1402672A0();

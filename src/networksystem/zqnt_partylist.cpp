@@ -80,7 +80,7 @@ const char* CurrentName_140245D50();
 void Refresh_1402014C0(const char*, bool);
 }
 
-// @decomp va=0x140332070 symbol=UpdatePartyPlaylist_140332070 status=matched name=UpdatePartyPlaylist subsys=network
+// @decomp va=0x140332070 symbol=UpdatePartyPlaylist_140332070 status=cleaned name=UpdatePartyPlaylist subsys=network
 extern "C" DECOMP_NOINLINE void UpdatePartyPlaylist_140332070(const char* playlist)
 {
     if (g_Status_1418510E8 > 0)

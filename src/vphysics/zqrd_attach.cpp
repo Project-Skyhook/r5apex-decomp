@@ -98,7 +98,7 @@ static FORCEINLINE bool Match(Set* a, Set* b, int index)
 }
 }
 
-// @decomp va=0x14057b870 symbol=qh_attachnewfacets status=matched name=qh_attachnewfacets subsys=physics
+// @decomp va=0x14057b870 symbol=qh_attachnewfacets status=cleaned name=qh_attachnewfacets subsys=physics
 extern "C" DECOMP_NOINLINE void qh_attachnewfacets()
 {
     qh_post_14D411588 = 1;

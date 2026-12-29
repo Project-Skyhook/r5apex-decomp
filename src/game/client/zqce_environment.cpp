@@ -164,7 +164,7 @@ static FORCEINLINE bool GetKey(const char* text, const char* key, char* value)
 }
 }
 
-// @decomp va=0x1406dad50 symbol=SpawnEnvironmentVolume_1406DAD50 status=matched name=SpawnEnvironmentVolume subsys=client_entities
+// @decomp va=0x1406dad50 symbol=SpawnEnvironmentVolume_1406DAD50 status=cleaned name=SpawnEnvironmentVolume subsys=client_entities
 extern "C" DECOMP_NOINLINE const char* SpawnEnvironmentVolume_1406DAD50(Data* data)
 {
     ++g_Creating_14D4138EC;

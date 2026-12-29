@@ -82,7 +82,7 @@ static FORCEINLINE bool GetKey(const char* text, const char* key, char* value)
 }
 }
 
-// @decomp va=0x1406dbf00 symbol=SpawnTweakLight_1406DBF00 status=matched name=SpawnTweakLight subsys=client_entities
+// @decomp va=0x1406dbf00 symbol=SpawnTweakLight_1406DBF00 status=cleaned name=SpawnTweakLight subsys=client_entities
 extern "C" DECOMP_NOINLINE const char* SpawnTweakLight_1406DBF00(Data* data)
 {
     char value[2048];

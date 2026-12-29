@@ -97,7 +97,7 @@ static FORCEINLINE void Register(Weapon* self)
     }
 }
 
-// @decomp va=0x140a3fa80 symbol=QueueState_140A3FA80 status=matched name=QueueState subsys=weapons_and_combat
+// @decomp va=0x140a3fa80 symbol=QueueState_140A3FA80 status=cleaned name=QueueState subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void QueueState_140A3FA80(Weapon* self, const PackedWeaponState* state)
 {
     if (state->sequence)

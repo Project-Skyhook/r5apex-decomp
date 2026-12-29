@@ -66,7 +66,7 @@ void SetRegion_14032FAC0(const char*);
 void Disconnect_140334430();
 }
 
-// @decomp va=0x1403345b0 symbol=SetPartySub_1403345B0 status=matched name=SetPartySub subsys=network
+// @decomp va=0x1403345b0 symbol=SetPartySub_1403345B0 status=cleaned name=SetPartySub subsys=network
 extern "C" DECOMP_NOINLINE void SetPartySub_1403345B0(const char* room)
 {
     if (g_Tracking_141871068->enabled)

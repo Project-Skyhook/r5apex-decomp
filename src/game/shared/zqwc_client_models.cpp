@@ -89,7 +89,7 @@ static FORCEINLINE bool HasPlayer(Weapon* self)
     return owner && (*reinterpret_cast<Check**>(owner))[0x4b8 / 8](owner);
 }
 
-// @decomp va=0x140a584f0 symbol=ClientModels_140A584F0 status=matched name=ClientModels subsys=weapons_and_combat
+// @decomp va=0x140a584f0 symbol=ClientModels_140A584F0 status=cleaned name=ClientModels subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClientModels_140A584F0(Weapon* self)
 {
     const char* key = self->Field<const char*>(0x2820);

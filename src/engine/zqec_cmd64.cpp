@@ -139,7 +139,7 @@ template<size_t N> static FORCEINLINE void Append(char (&out)[N], const char* te
 }
 }
 
-// @decomp va=0x14020f060 symbol=ForwardCommand_14020F060 status=matched name=sub_14020f060 subsys=engine_core
+// @decomp va=0x14020f060 symbol=ForwardCommand_14020F060 status=cleaned name=sub_14020f060 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ForwardCommand_14020F060(Command* cmd)
 {
     char text[1024];

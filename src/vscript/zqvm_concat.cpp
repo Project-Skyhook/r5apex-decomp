@@ -78,7 +78,7 @@ extern "C" char* SQ_Realloc(char*, int, int, u32);
 extern "C" String* InternScriptString_140B34C60(void*, const char*, int);
 }
 
-// @decomp va=0x14109b490 symbol=Concat_14109B490 status=matched name=SQVM::StringCat subsys=squirrel_vm
+// @decomp va=0x14109b490 symbol=Concat_14109B490 status=cleaned name=SQVM::StringCat subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Concat_14109B490(VM* vm, const Object& a, const Object& b, ObjectPtr& result)
 {
     ObjectPtr left, right;

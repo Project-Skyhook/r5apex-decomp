@@ -66,7 +66,7 @@ static FORCEINLINE void BindInputs()
     g_Context_14D3F7F10->methods->Resources(g_Context_14D3F7F10,0,5,views);
 }
 
-// @decomp va=0x1403fdf70 symbol=SecondPass_1403FDF70 status=matched name=SecondPass subsys=rendering
+// @decomp va=0x1403fdf70 symbol=SecondPass_1403FDF70 status=cleaned name=SecondPass subsys=rendering
 extern "C" DECOMP_NOINLINE void SecondPass_1403FDF70(int x, int y)
 {
     FlushState_14040D520();

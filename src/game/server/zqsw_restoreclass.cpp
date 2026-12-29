@@ -67,7 +67,7 @@ template<typename T> static FORCEINLINE T* Ptr(T* p)
 }
 using namespace RestoreClass;
 
-// @decomp va=0x140d5e800 symbol=RestoreClass_140D5E800 status=matched name=CServerGameEnts::vfunc_21 subsys=server_and_world
+// @decomp va=0x140d5e800 symbol=RestoreClass_140D5E800 status=cleaned name=CServerGameEnts::vfunc_21 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int RestoreClass_140D5E800(void*, const char* name)
 {
     if (!strcmp(name, "CPlayer"))

@@ -55,7 +55,7 @@ static FORCEINLINE byte* Owner(const unsigned& handle)
     return entry.serial == _mm_cvtsi128_si32(_mm_cvtsi32_si128(handle >> 16)) ? entry.entity : nullptr;
 }
 
-// @decomp va=0x140a440a0 symbol=ClientSelect_140A440A0 status=matched name=ClientSelect subsys=weapons_and_combat
+// @decomp va=0x140a440a0 symbol=ClientSelect_140A440A0 status=cleaned name=ClientSelect subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ClientSelect_140A440A0(Weapon* self, bool alternate)
 {
     if (!Owner(self->Field<unsigned>(0x1300)))

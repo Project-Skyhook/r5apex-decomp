@@ -61,7 +61,7 @@ extern int g_ServerType_141860190, g_ServerFlags_1418601C4, g_UpdateCount_14185F
 char* CopyText_1411BD6D0(char*, const char*, size_t);
 }
 
-// @decomp va=0x1403326e0 symbol=UpdatePartyServerInfo_1403326E0 status=matched name=UpdatePartyServerInfo subsys=network
+// @decomp va=0x1403326e0 symbol=UpdatePartyServerInfo_1403326E0 status=cleaned name=UpdatePartyServerInfo subsys=network
 extern "C" DECOMP_NOINLINE void UpdatePartyServerInfo_1403326E0(const char* name, unsigned short port, const char* address, int type, int flags)
 {
     if (g_Status_1418510E8 <= 0)

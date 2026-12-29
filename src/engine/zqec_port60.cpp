@@ -113,7 +113,7 @@ static FORCEINLINE int ReadPort(const char* value)
 }
 }
 
-// @decomp va=0x14025a760 symbol=NetConsole_14025A760 status=matched name=sub_14025a760 subsys=engine_core
+// @decomp va=0x14025a760 symbol=NetConsole_14025A760 status=cleaned name=sub_14025a760 subsys=engine_core
 extern "C" DECOMP_NOINLINE Console* NetConsole_14025A760(Console* c)
 {
     c->vtable = g_Methods_14132C008;

@@ -18,7 +18,7 @@ struct Greater
 };
 }
 
-// @decomp va=0x140454440 symbol=SortResourceKeys_140454440 status=matched name=sub_140454440 subsys=engine_core
+// @decomp va=0x140454440 symbol=SortResourceKeys_140454440 status=cleaned name=sub_140454440 subsys=engine_core
 extern "C" void SortResourceKeys_140454440(void*, void*, Record* first, int count)
 {
     std::make_heap(first, first + count, Greater());

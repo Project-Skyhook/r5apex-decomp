@@ -48,7 +48,7 @@ extern "C" void Error_1408DDB70(const char*, ...);
 extern "C" int Update_140A5C3C0(Weapon*, byte*);
 extern "C" const char* Name_1407DC230(byte*);
 
-// @decomp va=0x140a502b0 symbol=SetClip_140A502B0 status=matched name=SetClip subsys=weapons_and_combat
+// @decomp va=0x140a502b0 symbol=SetClip_140A502B0 status=cleaned name=SetClip subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetClip_140A502B0(Weapon* self, int count, bool check, bool reset)
 {
     using Check = bool (*)(byte*);

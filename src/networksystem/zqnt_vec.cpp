@@ -70,7 +70,7 @@ static FORCEINLINE u32 Quantize(float value)
     return code > 1023 ? 1023 : code;
 }
 
-// @decomp va=0x140338ef0 symbol=EncodeSnapshotVector_140338EF0 status=matched name=EncodeSnapshotVector subsys=network
+// @decomp va=0x140338ef0 symbol=EncodeSnapshotVector_140338EF0 status=cleaned name=EncodeSnapshotVector subsys=network
 extern "C" DECOMP_NOINLINE void EncodeSnapshotVector_140338EF0(
     void*, const float* vector, const Encoding* encoding, SnapshotWords* output, void*, int* isZero)
 {

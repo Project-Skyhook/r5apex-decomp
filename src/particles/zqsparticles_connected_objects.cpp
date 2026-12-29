@@ -42,7 +42,7 @@ static FORCEINLINE T& At(ActiveObjects* active, size_t offset)
 }
 }
 
-// @decomp va=0x140f6b370 symbol=DispatchConnectedObjects_140F6B370 status=matched name=DispatchConnectedObjects subsys=particles
+// @decomp va=0x140f6b370 symbol=DispatchConnectedObjects_140F6B370 status=cleaned name=DispatchConnectedObjects subsys=particles
 extern "C" DECOMP_NOINLINE void DispatchConnectedObjects_140F6B370(void*, int first)
 {
     auto* active = g_ActiveObjects_14172BFB0;

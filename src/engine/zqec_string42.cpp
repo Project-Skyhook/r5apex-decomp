@@ -139,7 +139,7 @@ static FORCEINLINE void ParseContents(Reader* reader, Stream& stream)
     }
 }
 
-// @decomp va=0x1401f20f0 symbol=ParseString_1401F20F0 status=matched name=sub_1401f20f0 subsys=engine_core
+// @decomp va=0x1401f20f0 symbol=ParseString_1401F20F0 status=cleaned name=sub_1401f20f0 subsys=engine_core
 extern "C" void ParseString_1401F20F0(Reader* reader, Stream* src, Document* doc, bool key)
 {
     Local local = {*src, *src};

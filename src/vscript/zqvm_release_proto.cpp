@@ -124,7 +124,7 @@ extern "C" size_t g_ContextBytes_14D4F3900[];
 extern "C" size_t g_TotalBytes_14D4F38F8;
 }
 
-// @decomp va=0x141083c70 symbol=ReleaseProto_141083C70 status=matched name=SQFunctionProto::Release subsys=squirrel_vm
+// @decomp va=0x141083c70 symbol=ReleaseProto_141083C70 status=cleaned name=SQFunctionProto::Release subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void ReleaseProto_141083C70(Proto* __restrict p)
 {
     for (int i = 0; i < p->literalCount; ++i)

@@ -74,7 +74,7 @@ static DECOMP_NOINLINE void AbortSearch_14032A670(u32 handle)
 }
 }
 
-// @decomp va=0x1402495c0 symbol=RestartSearch_1402495C0 status=matched name=sub_1402495c0 subsys=engine_core
+// @decomp va=0x1402495c0 symbol=RestartSearch_1402495C0 status=cleaned name=sub_1402495c0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void RestartSearch_1402495C0()
 {
     if (g_Mode_14180A128 >= 2)

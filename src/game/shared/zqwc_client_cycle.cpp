@@ -62,7 +62,7 @@ static FORCEINLINE bool Play(Weapon* self, int activity)
     return (selected != activity && Play_140A35C70(self, selected)) || Play_140A35C70(self, activity);
 }
 
-// @decomp va=0x140a45100 symbol=ClientCycle_140A45100 status=matched name=ClientCycle subsys=weapons_and_combat
+// @decomp va=0x140a45100 symbol=ClientCycle_140A45100 status=cleaned name=ClientCycle subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ClientCycle_140A45100(Weapon* self)
 {
     byte* owner = Resolve(self->Field<unsigned>(0x1300));

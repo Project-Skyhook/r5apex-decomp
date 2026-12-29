@@ -59,7 +59,7 @@ static FORCEINLINE bool TryFire(Weapon* self, bool forced)
     return Fire_140A45380(self);
 }
 
-// @decomp va=0x140a42730 symbol=ClientTrigger_140A42730 status=matched name=ClientTrigger subsys=weapons_and_combat
+// @decomp va=0x140a42730 symbol=ClientTrigger_140A42730 status=cleaned name=ClientTrigger subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClientTrigger_140A42730(Weapon* self, bool forced)
 {
     using Get = Weapon* (*)(Weapon*);

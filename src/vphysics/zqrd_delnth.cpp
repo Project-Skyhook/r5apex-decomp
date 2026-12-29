@@ -62,7 +62,7 @@ __forceinline void CopyEntries(void**& src, void**& dst, int count)
 }
 }
 
-// @decomp va=0x140584280 symbol=qh_setnew_delnthsorted status=matched name=qh_setnew_delnthsorted subsys=physics
+// @decomp va=0x140584280 symbol=qh_setnew_delnthsorted status=cleaned name=qh_setnew_delnthsorted subsys=physics
 extern "C" DECOMP_NOINLINE Set* qh_setnew_delnthsorted(Set* set, int size, int nth, int extra)
 {
     int tail = size - nth - 1;

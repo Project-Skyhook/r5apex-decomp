@@ -26,7 +26,7 @@ static FORCEINLINE void SkipSpace(Stream& src)
         ++copy.cursor;
 }
 
-// @decomp va=0x1401f2620 symbol=ParseArray_1401F2620 status=matched name=sub_1401f2620 subsys=engine_core
+// @decomp va=0x1401f2620 symbol=ParseArray_1401F2620 status=cleaned name=sub_1401f2620 subsys=engine_core
 extern "C" void ParseArray_1401F2620(Reader* reader, Stream* src, Document* doc)
 {
     ++src->cursor;

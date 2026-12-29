@@ -58,7 +58,7 @@ extern "C" void SaveTags_14086FEA0(byte*, SavedTags*, Weapon*);
 extern "C" void Trigger_1406814B0(byte*, int, int);
 extern "C" void PlayEvent_140A3FC40(Weapon*, Event*);
 
-// @decomp va=0x140a5e110 symbol=ClientEvents_140A5E110 status=matched name=ClientEvents subsys=weapons_and_combat
+// @decomp va=0x140a5e110 symbol=ClientEvents_140A5E110 status=cleaned name=ClientEvents subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClientEvents_140A5E110(Weapon* self)
 {
     if (self->Field<byte>(0x3204) && Now_140466C00() > self->Field<double>(0x3208) + double(0.1f))

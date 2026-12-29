@@ -71,7 +71,7 @@ static FORCEINLINE Allocator* InitializeAllocator()
 }
 }
 
-// @decomp va=0x140b34a60 symbol=InsertScriptString_140B34A60 status=matched name=InsertScriptString subsys=particles
+// @decomp va=0x140b34a60 symbol=InsertScriptString_140B34A60 status=cleaned name=InsertScriptString subsys=particles
 extern "C" DECOMP_NOINLINE void InsertScriptString_140B34A60(StringTable* table, String* string, u64 hash, int bucket)
 {
     const int capacity = table->capacity;

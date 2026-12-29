@@ -48,7 +48,7 @@ static FORCEINLINE void RecordRun()
     strncat(qh_options_14D410F5C, buffer, left);
 }
 
-// @decomp va=0x1405587c0 symbol=qh_build_withrestart status=matched name=qh_build_withrestart subsys=physics
+// @decomp va=0x1405587c0 symbol=qh_build_withrestart status=cleaned name=qh_build_withrestart subsys=physics
 extern "C" DECOMP_NOINLINE void qh_build_withrestart()
 {
     qh_allow_14D411548 = 1;

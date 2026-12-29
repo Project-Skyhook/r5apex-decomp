@@ -58,7 +58,7 @@ static FORCEINLINE void Copy(Vec& dest, const Vec& source)
     dest.z = source.z;
 }
 
-// @decomp va=0x140a52ed0 symbol=ClientLaunch_140A52ED0 status=matched name=ClientLaunch subsys=weapons_and_combat
+// @decomp va=0x140a52ed0 symbol=ClientLaunch_140A52ED0 status=cleaned name=ClientLaunch subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClientLaunch_140A52ED0(Weapon* self, Weapon* weapon)
 {
     Weapon* owner = GetOwner_1407DBCC0(weapon);

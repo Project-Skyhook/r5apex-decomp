@@ -161,7 +161,7 @@ extern "C" void WriteBase_14108E0B0(void*, char*, char**, int);
 extern "C" void WriteTable_14108E650(TableRecord*, char*, char**, int);
 }
 
-// @decomp va=0x14108e380 symbol=WriteContainer_14108E380 status=matched name=WriteContainer subsys=squirrel_vm
+// @decomp va=0x14108e380 symbol=WriteContainer_14108E380 status=cleaned name=WriteContainer subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void WriteContainer_14108E380(Container* source, char* image, char** output, int flags)
 {
     WriteBase_14108E0B0(source, image, output, flags);

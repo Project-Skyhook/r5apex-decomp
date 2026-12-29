@@ -44,7 +44,7 @@ inline void SetFlag(u8* selected, int offset)
 }
 }
 
-// @decomp va=0x140b53af0 symbol=SwitchOffhand_140B53AF0 status=matched name=SwitchOffhand subsys=particles
+// @decomp va=0x140b53af0 symbol=SwitchOffhand_140B53AF0 status=cleaned name=SwitchOffhand subsys=particles
 extern "C" DECOMP_NOINLINE void SwitchOffhand_140B53AF0(u8* self,int slot)
 {
     s64 index = slot;

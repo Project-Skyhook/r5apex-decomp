@@ -41,7 +41,7 @@ static FORCEINLINE Heap* Allocator()
 }
 using namespace DynamicBitVector;
 
-// @decomp va=0x140d0fff0 symbol=ResizeBitVector_140D0FFF0 status=matched subsys=server_and_world
+// @decomp va=0x140d0fff0 symbol=ResizeBitVector_140D0FFF0 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ResizeBitVector_140D0FFF0(Bits* self, int count)
 {
     int words = (count + 31) / 32;

@@ -36,7 +36,7 @@ extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" __declspec(noreturn) void QHullError_140588280(int, void*, void*);
 }
 
-// @decomp va=0x14055c140 symbol=qh_findbestnew status=matched name=qh_findbestnew subsys=physics
+// @decomp va=0x14055c140 symbol=qh_findbestnew status=cleaned name=qh_findbestnew subsys=physics
 extern "C" DECOMP_NOINLINE Facet* qh_findbestnew(double* point, Facet* start, double* __restrict dist, int* outside, int* checks)
 {
     Facet *best = nullptr, *upper = nullptr;

@@ -71,7 +71,7 @@ static FORCEINLINE const char* Text(ConVar* var, int flags)
 }
 }
 
-// @decomp va=0x1403338c0 symbol=RequestMember_1403338C0 status=matched name=RequestMember subsys=network
+// @decomp va=0x1403338c0 symbol=RequestMember_1403338C0 status=cleaned name=RequestMember subsys=network
 extern "C" DECOMP_NOINLINE void RequestMember_1403338C0(const char* name, byte mode, const char* a, const char* b)
 {
     g_Clear_141872B18->methods->SetInt(g_Clear_141872B18, 0);

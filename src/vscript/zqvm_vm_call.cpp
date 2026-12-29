@@ -40,7 +40,7 @@ extern "C" bool SQVM_CallNativeParamCountCheck(VM*, RefCounted*, int);
 extern "C" bool CallNative_1410A11F0(VM*, RefCounted*, int, int, ObjectPtr&, bool& __restrict, bool, int);
 }
 
-// @decomp va=0x1410a2540 symbol=Call_1410A2540 status=matched name=SQVM::Call subsys=squirrel_vm
+// @decomp va=0x1410a2540 symbol=Call_1410A2540 status=cleaned name=SQVM::Call subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Call_1410A2540(VM* vm, Object& callable, int count, u32 base, ObjectPtr& result, int raise, int type)
 {
     bool suspended;

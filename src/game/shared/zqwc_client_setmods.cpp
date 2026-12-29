@@ -51,7 +51,7 @@ static FORCEINLINE unsigned Limit(unsigned count, unsigned max)
     return count < max ? count : max;
 }
 
-// @decomp va=0x140a5b480 symbol=SetMods_140A5B480 status=matched name=SetMods subsys=weapons_and_combat
+// @decomp va=0x140a5b480 symbol=SetMods_140A5B480 status=cleaned name=SetMods subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SetMods_140A5B480(Weapon* self, byte* vm)
 {
     if (*reinterpret_cast<int*>(*reinterpret_cast<byte**>(vm + 0x58) + 0x10) != 0x8000040)

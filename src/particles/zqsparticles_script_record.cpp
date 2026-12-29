@@ -86,7 +86,7 @@ static FORCEINLINE void InitRecordFields(Record* record, int context)
 
 }
 
-// @decomp va=0x140b34ff0 symbol=FinalizeScriptRecord_140B34FF0 status=matched name=FinalizeScriptRecord subsys=particles
+// @decomp va=0x140b34ff0 symbol=FinalizeScriptRecord_140B34FF0 status=cleaned name=FinalizeScriptRecord subsys=particles
 extern "C" DECOMP_NOINLINE void FinalizeScriptRecord_140B34FF0(State* self)
 {
     if (self->busy)

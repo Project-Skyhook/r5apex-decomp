@@ -53,7 +53,7 @@ static FORCEINLINE Weapon* InSlot(Weapon* inventory, unsigned slot, int offset =
     return entry.serial == (handle >> 16) ? reinterpret_cast<Weapon*>(entry.entity) : nullptr;
 }
 
-// @decomp va=0x140a3af50 symbol=ClientVisible_140A3AF50 status=matched name=ClientVisible subsys=weapons_and_combat
+// @decomp va=0x140a3af50 symbol=ClientVisible_140A3AF50 status=cleaned name=ClientVisible subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ClientVisible_140A3AF50(Weapon* self)
 {
     int model;

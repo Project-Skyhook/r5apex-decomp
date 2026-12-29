@@ -109,7 +109,7 @@ static FORCEINLINE void *Resolve(unsigned value)
     return entry.serial == value >> 16 ? entry.entity : nullptr;
 }
 
-// @decomp va=0x14062e610 symbol=UpdateWeaponPoses_14062E610 status=matched name=UpdateWeaponPoses subsys=client_entities
+// @decomp va=0x14062e610 symbol=UpdateWeaponPoses_14062E610 status=cleaned name=UpdateWeaponPoses subsys=client_entities
 extern "C" void UpdateWeaponPoses_14062E610(ViewModel *self)
 {
     Studio *studio = self->GetStudio();

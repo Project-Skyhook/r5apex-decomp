@@ -115,13 +115,13 @@ static FORCEINLINE bool RemovePages(Bucket* bucket, byte** pages, int count, boo
 }
 }
 
-// @decomp va=0x140460a40 symbol=RemovePages_140460A40 status=matched name=sub_140460a40 subsys=engine_core
+// @decomp va=0x140460a40 symbol=RemovePages_140460A40 status=cleaned name=sub_140460a40 subsys=engine_core
 extern "C" bool RemovePages_140460A40(Bucket* bucket, byte** pages, int count, bool sort)
 {
     return RemovePages<16384>(bucket, pages, count, sort, GetPool_14045F0E0, Compare_140461120);
 }
 
-// @decomp va=0x140460db0 symbol=RemovePages_140460DB0 status=matched name=sub_140460db0 subsys=engine_core
+// @decomp va=0x140460db0 symbol=RemovePages_140460DB0 status=cleaned name=sub_140460db0 subsys=engine_core
 extern "C" bool RemovePages_140460DB0(Bucket* bucket, byte** pages, int count, bool sort)
 {
     return RemovePages<65536>(bucket, pages, count, sort, GetPool_14045F1B0, Compare_140461180);

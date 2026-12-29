@@ -87,7 +87,7 @@ static FORCEINLINE void FreeString(String& key)
 }
 }
 
-// @decomp va=0x14044acb0 symbol=LogName_14044ACB0 status=matched name=sub_14044acb0 subsys=engine_core
+// @decomp va=0x14044acb0 symbol=LogName_14044ACB0 status=cleaned name=sub_14044acb0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void LogName_14044ACB0(const char* path)
 {
     if (!g_Enabled_141F06E30)

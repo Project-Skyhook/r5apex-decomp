@@ -53,7 +53,7 @@ extern "C" void* g_Filter_141478F30;
 extern "C" byte* g_Debug_14232E468;
 extern "C" void DrawTrace_1405A9CA0(Trace*, const Vec*);
 
-// @decomp va=0x140a51ab0 symbol=TraceOrigin_140A51AB0 status=matched name=TraceOrigin subsys=weapons_and_combat
+// @decomp va=0x140a51ab0 symbol=TraceOrigin_140A51AB0 status=cleaned name=TraceOrigin subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Vec* TraceOrigin_140A51AB0(Weapon* self, Vec* result, byte* owner, const Vec* end)
 {
     if (self->Field<byte*>(0x16b8)[0x281])

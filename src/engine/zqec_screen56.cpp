@@ -65,7 +65,7 @@ static DECOMP_NOINLINE void Encode_14027FEA0(Unused, Buffer* buffer, int quality
 }
 }
 
-// @decomp va=0x1402801c0 symbol=Screenshot_1402801C0 status=matched name=sub_1402801c0 subsys=engine_core
+// @decomp va=0x1402801c0 symbol=Screenshot_1402801C0 status=cleaned name=sub_1402801c0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void Screenshot_1402801C0(u64 width, const char* filename, int height)
 {
     alignas(16) Buffer buffer;

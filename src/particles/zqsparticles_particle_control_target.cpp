@@ -97,7 +97,7 @@ static DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right
 }
 }
 
-// @decomp va=0x140b82bf0 symbol=SetParticleControlTarget_140B82BF0 status=matched name=SetParticleControlTarget subsys=particles
+// @decomp va=0x140b82bf0 symbol=SetParticleControlTarget_140B82BF0 status=cleaned name=SetParticleControlTarget subsys=particles
 extern "C" DECOMP_NOINLINE void SetParticleControlTarget_140B82BF0(ParticleSystem* self, int slot, Target* target)
 {
     if (!self || Compare_140466D30(self->classname ? self->classname : "", "info_particle_system"))

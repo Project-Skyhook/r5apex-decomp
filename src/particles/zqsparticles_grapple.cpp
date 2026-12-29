@@ -55,7 +55,7 @@ extern "C" __declspec(dllexport) bool GrappleDispatchImpact(Trace* trace, int ef
     return DispatchTraceImpact_140E38F20(trace, {}, effect, source, context);
 }
 
-// @decomp va=0x140bf7a50 symbol=RefreshGrapple_140BF7A50 status=matched name=RefreshGrapple subsys=particles
+// @decomp va=0x140bf7a50 symbol=RefreshGrapple_140BF7A50 status=cleaned name=RefreshGrapple subsys=particles
 extern "C" DECOMP_NOINLINE void RefreshGrapple_140BF7A50(Player* self)
 {
     auto* player = reinterpret_cast<byte*>(self);

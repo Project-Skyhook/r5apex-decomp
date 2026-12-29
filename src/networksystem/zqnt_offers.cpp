@@ -45,7 +45,7 @@ void Refresh_14034D450();
 }
 }
 
-// @decomp va=0x140330000 symbol=RefreshOffers_140330000 status=matched name=RefreshOffers subsys=network
+// @decomp va=0x140330000 symbol=RefreshOffers_140330000 status=cleaned name=RefreshOffers subsys=network
 extern "C" DECOMP_NOINLINE bool RefreshOffers_140330000()
 {
     if (g_ErrorLevel_1634F16A8)

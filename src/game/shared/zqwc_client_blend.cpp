@@ -23,7 +23,7 @@ static FORCEINLINE float Sample(Weapon* self, int frame, int i)
     return values[2 + i];
 }
 
-// @decomp va=0x140a5b900 symbol=ClientBlend_140A5B900 status=matched name=ClientBlend subsys=weapons_and_combat
+// @decomp va=0x140a5b900 symbol=ClientBlend_140A5B900 status=cleaned name=ClientBlend subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ClientBlend_140A5B900(Weapon* self, float time, float previous, float end)
 {
     int result = BaseBlend_1405F4D40(self, time, previous, end);

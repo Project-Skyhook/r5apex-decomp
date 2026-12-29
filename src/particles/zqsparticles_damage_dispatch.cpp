@@ -58,7 +58,7 @@ extern "C" void ReleaseDamageScriptValue_1410567B0(ScriptContext*, void*);
 extern "C" void RunDamageOutput_141059C00(ScriptContext*, void*, int, void*, const ScriptArg*, void*, int);
 }
 
-// @decomp va=0x140bb4c90 symbol=DispatchScriptDamage_140BB4C90 status=matched name=DispatchScriptDamage subsys=particles
+// @decomp va=0x140bb4c90 symbol=DispatchScriptDamage_140BB4C90 status=cleaned name=DispatchScriptDamage subsys=particles
 extern "C" DECOMP_NOINLINE void DispatchScriptDamage_140BB4C90(void*, Entity* entity, Damage* damage)
 {
     alignas(16) struct

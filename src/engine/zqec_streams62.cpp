@@ -58,7 +58,7 @@ void Error_140464C60(const char*, ...);
 }
 }
 
-// @decomp va=0x14024b4b0 symbol=CreateStreams_14024B4B0 status=matched name=sub_14024b4b0 subsys=engine_core
+// @decomp va=0x14024b4b0 symbol=CreateStreams_14024B4B0 status=cleaned name=sub_14024b4b0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CreateStreams_14024B4B0()
 {
     g_State_141717BBC = 1;

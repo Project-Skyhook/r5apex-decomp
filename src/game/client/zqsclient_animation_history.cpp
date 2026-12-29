@@ -173,7 +173,7 @@ extern "C" __declspec(dllexport) void TrimAnimationSamples(Entity* entity, int l
     PopOldSamples_1406220D0(entity, limit);
 }
 
-// @decomp va=0x1406202f0 symbol=InitializeAnimationHistory_1406202F0 status=matched name=InitializeAnimationHistory subsys=client_entities
+// @decomp va=0x1406202f0 symbol=InitializeAnimationHistory_1406202F0 status=cleaned name=InitializeAnimationHistory subsys=client_entities
 extern "C" DECOMP_NOINLINE void InitializeAnimationHistory_1406202F0(Entity* entity, Owner* owner)
 {
     if (!entity->initialized)

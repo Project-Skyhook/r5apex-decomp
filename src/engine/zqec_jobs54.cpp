@@ -61,7 +61,7 @@ static FORCEINLINE u32 Create()
 }
 }
 
-// @decomp va=0x14022d290 symbol=TraceJobs_14022D290 status=matched name=sub_14022d290 subsys=engine_core
+// @decomp va=0x14022d290 symbol=TraceJobs_14022D290 status=cleaned name=sub_14022d290 subsys=engine_core
 extern "C" DECOMP_NOINLINE void TraceJobs_14022D290(void* data, bool done)
 {
     bool first = !g_State_1666ED434;

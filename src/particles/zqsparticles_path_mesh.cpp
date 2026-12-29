@@ -89,7 +89,7 @@ static FORCEINLINE unsigned Log2(unsigned value)
 }
 }
 
-// @decomp va=0x140f445a0 symbol=InitPathMesh_140F445A0 status=matched name=InitPathMesh subsys=particles
+// @decomp va=0x140f445a0 symbol=InitPathMesh_140F445A0 status=cleaned name=InitPathMesh subsys=particles
 extern "C" DECOMP_NOINLINE unsigned InitPathMesh_140F445A0(Mesh* mesh, const PathParameters* params)
 {
     mesh->params = *params;

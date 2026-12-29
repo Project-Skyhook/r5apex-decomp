@@ -40,7 +40,7 @@ static FORCEINLINE unsigned DecodeNormal(unsigned packed)
 }
 }
 
-// @decomp va=0x140455c30 symbol=Unpack_140455C30 status=matched name=sub_140455c30 subsys=engine_core
+// @decomp va=0x140455c30 symbol=Unpack_140455C30 status=cleaned name=sub_140455c30 subsys=engine_core
 extern "C" void Unpack_140455C30(Vertex* __restrict dst, size_t count, size_t stride, const byte* positions, const byte* normals)
 {
     for (size_t i = 0; i < count; ++i, ++dst, positions += stride, normals += stride)

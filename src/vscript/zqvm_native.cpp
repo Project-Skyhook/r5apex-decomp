@@ -191,7 +191,7 @@ static FORCEINLINE bool CheckArgs(VM* vm, Native* fn, int count, int base)
 }
 }
 
-// @decomp va=0x1410a11f0 symbol=CallNative_1410A11F0 status=matched name=SQVM::CallNative subsys=squirrel_vm
+// @decomp va=0x1410a11f0 symbol=CallNative_1410A11F0 status=cleaned name=SQVM::CallNative subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool CallNative_1410A11F0(VM* vm, Native* fn, int count, int base,
     ObjectPtr& result, bool& __restrict suspended, bool check, int mode)
 {

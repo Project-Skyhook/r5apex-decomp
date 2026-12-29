@@ -35,7 +35,7 @@ extern "C" void UpdateTransform_140D00790(Entity*);
 }
 using namespace FindNearestMarker;
 
-// @decomp va=0x140ca2ed0 symbol=RefreshNearestMarker_140CA2ED0 status=matched subsys=server_and_world
+// @decomp va=0x140ca2ed0 symbol=RefreshNearestMarker_140CA2ED0 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RefreshNearestMarker_140CA2ED0(Task* task, float distance)
 {
     Entity* entity = task->entity;

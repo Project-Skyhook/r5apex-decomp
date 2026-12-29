@@ -77,7 +77,7 @@ template <class T> static FORCEINLINE void Free(T*& data)
 }
 }
 
-// @decomp va=0x14044d550 symbol=LoadNames_14044D550 status=matched name=sub_14044d550 subsys=engine_core
+// @decomp va=0x14044d550 symbol=LoadNames_14044D550 status=cleaned name=sub_14044d550 subsys=engine_core
 extern "C" DECOMP_NOINLINE void LoadNames_14044D550(Tree* self, const char* path)
 {
     alignas(16) Buffer buffer;

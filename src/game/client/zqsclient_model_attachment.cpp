@@ -158,7 +158,7 @@ static DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right
 using namespace ClientAttachmentLookup;
 
 
-// @decomp va=0x1408e5a90 symbol=ResolveClientAttachment_1408E5A90 status=matched name=ResolveClientAttachment subsys=client_entities
+// @decomp va=0x1408e5a90 symbol=ResolveClientAttachment_1408E5A90 status=cleaned name=ResolveClientAttachment subsys=client_entities
 extern "C" DECOMP_NOINLINE bool ResolveClientAttachment_1408E5A90(int index, const char* name, int* result)
 {
     void* model = g_models_14D413E20->methods->Find(g_models_14D413E20, index);

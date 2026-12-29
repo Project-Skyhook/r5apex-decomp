@@ -90,7 +90,7 @@ static FORCEINLINE unsigned Capacity(Weapon* self)
     return count <= 0 ? 0 : count;
 }
 
-// @decomp va=0x140a59c40 symbol=AmmoRegen_140A59C40 status=matched name=AmmoRegen subsys=weapons_and_combat
+// @decomp va=0x140a59c40 symbol=AmmoRegen_140A59C40 status=cleaned name=AmmoRegen subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int AmmoRegen_140A59C40(Weapon* self)
 {
     if (!CanRegen_140A59AC0(self))

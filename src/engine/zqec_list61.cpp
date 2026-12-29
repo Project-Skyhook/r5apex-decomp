@@ -44,7 +44,7 @@ static FORCEINLINE bool Valid(int i)
 }
 }
 
-// @decomp va=0x14023e490 symbol=ListMaps_14023E490 status=matched name=sub_14023e490 subsys=engine_core
+// @decomp va=0x14023e490 symbol=ListMaps_14023E490 status=cleaned name=sub_14023e490 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ListMaps_14023E490(Cmd* cmd)
 {
     const char* filter = nullptr;

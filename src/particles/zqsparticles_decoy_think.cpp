@@ -120,7 +120,7 @@ static FORCEINLINE void Notify(Entity* self, const char* name, int state)
 }
 }
 
-// @decomp va=0x140bda560 symbol=DecoyThink_140BDA560 status=matched name=DecoyThink subsys=particles
+// @decomp va=0x140bda560 symbol=DecoyThink_140BDA560 status=cleaned name=DecoyThink subsys=particles
 extern "C" DECOMP_NOINLINE void DecoyThink_140BDA560(Entity* self)
 {
     int index = self->modelIndex;

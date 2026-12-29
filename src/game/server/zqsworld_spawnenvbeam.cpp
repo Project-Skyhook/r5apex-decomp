@@ -81,7 +81,7 @@ static DECOMP_NOINLINE void EndWidth_140B6CBD0(Beam* beam, float width)
 }
 using namespace SpawnBeam;
 
-// @decomp va=0x140d408e0 symbol=SpawnEnvBeam_140D408E0 status=matched name=CEnvBeam::vfunc_23 subsys=server_and_world
+// @decomp va=0x140d408e0 symbol=SpawnEnvBeam_140D408E0 status=cleaned name=CEnvBeam::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SpawnEnvBeam_140D408E0(Beam* beam)
 {
     if (!beam->endpoints)

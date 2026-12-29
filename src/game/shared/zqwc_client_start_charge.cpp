@@ -118,7 +118,7 @@ static FORCEINLINE bool Invoke(Weapon* self)
 }
 
 
-// @decomp va=0x140a4c010 symbol=StartCharge_140A4C010 status=matched name=StartCharge subsys=weapons_and_combat
+// @decomp va=0x140a4c010 symbol=StartCharge_140A4C010 status=cleaned name=StartCharge subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void StartCharge_140A4C010(Weapon* self)
 {
     if ((!g_Active_1423312E8 || g_Enabled_1423312F8) && self->Field<byte>(0x3968))

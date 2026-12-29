@@ -67,7 +67,7 @@ extern "C" bool LoadParameters_140BD5E70(Parameters*, void*, Model*, int);
 extern "C" Object* PhysicsCreateObject_140F63D30(Shape*, int, int, const void*, const void*, void*);
 }
 
-// @decomp va=0x140bd60b0 symbol=CreatePhysics_140BD60B0 status=matched name=CreatePhysics subsys=particles
+// @decomp va=0x140bd60b0 symbol=CreatePhysics_140BD60B0 status=cleaned name=CreatePhysics subsys=particles
 extern "C" DECOMP_NOINLINE Object* CreatePhysics_140BD60B0(void* entity, int modelIndex, const void* origin, const void* angles, Parameters* parameters)
 {
     Model* model = g_ModelInfo_14D4EC360->methods->GetCollisionModel(g_ModelInfo_14D4EC360, modelIndex);

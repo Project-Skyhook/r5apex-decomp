@@ -99,7 +99,7 @@ static FORCEINLINE void SubmitStats(int result)
     reinterpret_cast<Engine::Methods*>(address)->Finish(engine, result, methods);
 }
 
-// @decomp va=0x140bc6500 symbol=SubmitClientStats_140BC6500 status=matched name=sub_140bc6500 subsys=particles
+// @decomp va=0x140bc6500 symbol=SubmitClientStats_140BC6500 status=cleaned name=sub_140bc6500 subsys=particles
 extern "C" DECOMP_NOINLINE int SubmitClientStats_140BC6500(VM* vm)
 {
     SubmitStats(vm->args[1].AsInt());

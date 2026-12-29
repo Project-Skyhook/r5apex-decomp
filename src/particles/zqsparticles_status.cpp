@@ -58,7 +58,7 @@ static FORCEINLINE void* ResolveHandle(u32 handle)
 }
 }
 
-// @decomp va=0x140bf6880 symbol=CheckPlayerStatus_140BF6880 status=matched name=CheckPlayerStatus subsys=particles
+// @decomp va=0x140bf6880 symbol=CheckPlayerStatus_140BF6880 status=cleaned name=CheckPlayerStatus subsys=particles
 extern "C" DECOMP_NOINLINE bool CheckPlayerStatus_140BF6880(Entity* self)
 {
     if (self->forced)

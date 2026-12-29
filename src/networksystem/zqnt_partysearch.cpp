@@ -80,7 +80,7 @@ char* CopyText_1411BD6D0(char*, const char*, size_t);
 void ClearSearch_1401FE8E0();
 }
 
-// @decomp va=0x140332360 symbol=UpdatePartySearchStatus_140332360 status=matched name=UpdatePartySearchStatus subsys=network
+// @decomp va=0x140332360 symbol=UpdatePartySearchStatus_140332360 status=cleaned name=UpdatePartySearchStatus subsys=network
 extern "C" DECOMP_NOINLINE void UpdatePartySearchStatus_140332360(const Search* search)
 {
     if (g_Status_1418510E8 <= 0)

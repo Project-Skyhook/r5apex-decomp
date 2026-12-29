@@ -34,7 +34,7 @@ static FORCEINLINE float Distance(const Position& origin, const Position& point)
 }
 using namespace ClosestLinkedNode;
 
-// @decomp va=0x140ca5420 symbol=ClosestLinkedNode_140CA5420 status=matched subsys=server_and_world
+// @decomp va=0x140ca5420 symbol=ClosestLinkedNode_140CA5420 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE Node* ClosestLinkedNode_140CA5420(const Position* position, Node* initial)
 {
     Node* closest = initial;

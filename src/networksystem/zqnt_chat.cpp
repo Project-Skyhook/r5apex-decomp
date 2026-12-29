@@ -119,7 +119,7 @@ static FORCEINLINE const char* Host(ConVar* var, int flags)
 }
 }
 
-// @decomp va=0x140331570 symbol=ReadChatroomSubs_140331570 status=matched name=ReadChatroomSubs subsys=network
+// @decomp va=0x140331570 symbol=ReadChatroomSubs_140331570 status=cleaned name=ReadChatroomSubs subsys=network
 extern "C" DECOMP_NOINLINE void ReadChatroomSubs_140331570()
 {
     byte playing = g_State_14180A128 >= 2 && g_Mode_141809DDC == 1;

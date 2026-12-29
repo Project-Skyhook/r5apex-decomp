@@ -54,7 +54,7 @@ void SendTracking_140327BC0(Buffer*);
 }
 }
 
-// @decomp va=0x1403347e0 symbol=PartyCreated_1403347E0 status=matched name=PartyCreated subsys=network
+// @decomp va=0x1403347e0 symbol=PartyCreated_1403347E0 status=cleaned name=PartyCreated subsys=network
 extern "C" DECOMP_NOINLINE void PartyCreated_1403347E0(s64 value)
 {
     if (value == 1)

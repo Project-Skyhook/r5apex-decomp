@@ -39,7 +39,7 @@ extern "C" byte* g_Client_14D415040;
 extern "C" const char* Name_1407DC230(Weapon*);
 extern "C" void Error_1408DDB70(const char*, ...);
 
-// @decomp va=0x140a55060 symbol=StoreSmartTargets_140A55060 status=matched name=StoreSmartTargets subsys=weapons_and_combat
+// @decomp va=0x140a55060 symbol=StoreSmartTargets_140A55060 status=cleaned name=StoreSmartTargets subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void StoreSmartTargets_140A55060(Weapon* self)
 {
     if (!self->Field<byte>(0x1448))

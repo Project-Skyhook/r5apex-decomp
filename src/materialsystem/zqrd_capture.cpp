@@ -66,7 +66,7 @@ extern "C" Context* g_Context_14D3F7F10;
 extern "C" u32 MapSrgbFormat_140410C70(s32, u32);
 }
 
-// @decomp va=0x140404470 symbol=CaptureRT_140404470 status=matched name=CaptureRT subsys=rendering
+// @decomp va=0x140404470 symbol=CaptureRT_140404470 status=cleaned name=CaptureRT subsys=rendering
 extern "C" DECOMP_NOINLINE void* CaptureRT_140404470(u32 x, u32 y, u32 w, u32 h, u8 flag)
 {
     Resource* result = nullptr;

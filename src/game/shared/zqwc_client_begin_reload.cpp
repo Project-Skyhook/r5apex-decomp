@@ -78,7 +78,7 @@ extern "C" bool Ready_140A57D60(Weapon*);
 extern "C" bool Start_140A4B9E0(Weapon*, bool, byte, int);
 extern "C" void ClientReload_140A4BD40(Weapon*, bool);
 
-// @decomp va=0x140a4bab0 symbol=BeginReload_140A4BAB0 status=matched name=BeginReload subsys=weapons_and_combat
+// @decomp va=0x140a4bab0 symbol=BeginReload_140A4BAB0 status=cleaned name=BeginReload subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool BeginReload_140A4BAB0(Weapon* self)
 {
     self->Field<byte>(0x13a7) = 0;

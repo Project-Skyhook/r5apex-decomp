@@ -87,7 +87,7 @@ template <class T> static FORCEINLINE void Free(T*& data)
 }
 }
 
-// @decomp va=0x140299ba0 symbol=Videos_140299BA0 status=matched name=sub_140299ba0 subsys=engine_core
+// @decomp va=0x140299ba0 symbol=Videos_140299BA0 status=cleaned name=sub_140299ba0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void Videos_140299BA0()
 {
     if (g_Skip_14D40BAD6)

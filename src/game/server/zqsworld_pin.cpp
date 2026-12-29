@@ -120,7 +120,7 @@ static FORCEINLINE char* Text(Buffer& data)
 }
 using namespace PinEvent;
 
-// @decomp va=0x140c687a0 symbol=AddEvent_140C687A0 status=matched name=sub_140c687a0 subsys=server_and_world
+// @decomp va=0x140c687a0 symbol=AddEvent_140C687A0 status=cleaned name=sub_140c687a0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int AddEvent_140C687A0(VM* __restrict vm, void*, void*)
 {
     if (!created_169509718)

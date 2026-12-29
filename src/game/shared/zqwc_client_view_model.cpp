@@ -51,7 +51,7 @@ static FORCEINLINE bool HasOwner(const unsigned& handle)
     return entry.serial == (handle >> 16) && entry.entity;
 }
 
-// @decomp va=0x140a3a3e0 symbol=ViewModelUpdate_140A3A3E0 status=matched name=ViewModelUpdate subsys=weapons_and_combat
+// @decomp va=0x140a3a3e0 symbol=ViewModelUpdate_140A3A3E0 status=cleaned name=ViewModelUpdate subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ViewModelUpdate_140A3A3E0(Weapon* view, int update)
 {
     BaseUpdate_1405F81D0(view, update);

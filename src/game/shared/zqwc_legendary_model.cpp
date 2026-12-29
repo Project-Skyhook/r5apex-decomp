@@ -75,7 +75,7 @@ static FORCEINLINE int ModelIndex(const char* name)
     return model;
 }
 
-// @decomp va=0x140a3cf80 symbol=SetLegendaryModel_140A3CF80 status=matched name=SetLegendaryModel subsys=weapons_and_combat
+// @decomp va=0x140a3cf80 symbol=SetLegendaryModel_140A3CF80 status=cleaned name=SetLegendaryModel subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetLegendaryModel_140A3CF80(Weapon* self, int index)
 {
     if (index >= 8)

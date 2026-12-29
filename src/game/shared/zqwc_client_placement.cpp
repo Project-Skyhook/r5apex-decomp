@@ -20,7 +20,7 @@ extern "C" void* Owner_1407DBCC0(Weapon*);
 extern "C" void Matrix_140A4FEA0(Weapon*, void*, Mat*);
 extern "C" byte Test_140A16FA0(void*, void*, Mat*, byte*, void*, byte*, Mat*, void*, void*, void*, void*, void*, void*, void*, void*, void*);
 
-// @decomp va=0x140a4f6d0 symbol=ClientPlacement_140A4F6D0 status=matched name=ClientPlacement subsys=weapons_and_combat
+// @decomp va=0x140a4f6d0 symbol=ClientPlacement_140A4F6D0 status=cleaned name=ClientPlacement subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ClientPlacement_140A4F6D0(Weapon** context, byte* trace, byte* out)
 {
     Weapon* self = *context;

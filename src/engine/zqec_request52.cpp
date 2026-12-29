@@ -93,7 +93,7 @@ static FORCEINLINE const char* Text(ConVar* var, int flags)
 }
 }
 
-// @decomp va=0x140248320 symbol=SearchRequest_140248320 status=matched name=sub_140248320 subsys=engine_core
+// @decomp va=0x140248320 symbol=SearchRequest_140248320 status=cleaned name=sub_140248320 subsys=engine_core
 extern "C" DECOMP_NOINLINE void SearchRequest_140248320(Search* search)
 {
     char region[64];

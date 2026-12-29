@@ -73,7 +73,7 @@ struct Trace
 extern "C" void DispatchTempEffect_1406D1C20(const char*, const Effect*);
 extern "C" bool IsSpecial_1409C8040(Weapon*, Weapon*, int, int, int);
 
-// @decomp va=0x140a54400 symbol=MissileImpact_140A54400 status=matched name=MissileImpact subsys=weapons_and_combat
+// @decomp va=0x140a54400 symbol=MissileImpact_140A54400 status=cleaned name=MissileImpact subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void MissileImpact_140A54400(const Trace& trace, const Vector& offset, int effect, Weapon* source, unsigned flags)
 {
     Effect data;

@@ -77,7 +77,7 @@ static FORCEINLINE int Bone(Player* player, Model*& model, const char* name)
 }
 using namespace PlayerModelAttachments;
 
-// @decomp va=0x140dbc080 symbol=RefreshPlayerModelAttachments_140DBC080 status=matched name=CPlayer::vfunc_9 subsys=server_and_world
+// @decomp va=0x140dbc080 symbol=RefreshPlayerModelAttachments_140DBC080 status=cleaned name=CPlayer::vfunc_9 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RefreshPlayerModelAttachments_140DBC080(Player* player)
 {
     ResetModel_140CC9790(player);

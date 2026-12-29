@@ -20,7 +20,7 @@ static FORCEINLINE unsigned Noise(unsigned key)
     return (hash ^ (hash >> 16)) & 1023;
 }
 
-// @decomp va=0x1402b49c0 symbol=ChromaRadialNoise_1402B49C0 status=matched name=sub_1402b49c0 subsys=engine_core
+// @decomp va=0x1402b49c0 symbol=ChromaRadialNoise_1402B49C0 status=cleaned name=sub_1402b49c0 subsys=engine_core
 extern "C" float ChromaRadialNoise_1402B49C0(const float* point, float time)
 {
     float x = point[0] - 10.0f;

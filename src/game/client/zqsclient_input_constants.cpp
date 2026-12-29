@@ -38,7 +38,7 @@ static FORCEINLINE void AddInputCode(VM* vm, Value& number, const char* name, in
 }
 }
 
-// @decomp va=0x140783060 symbol=RegisterInputCodeConstants_140783060 status=matched name=RegisterInputCodeConstants subsys=client_entities
+// @decomp va=0x140783060 symbol=RegisterInputCodeConstants_140783060 status=cleaned name=RegisterInputCodeConstants subsys=client_entities
 extern "C" DECOMP_NOINLINE int RegisterInputCodeConstants_140783060(ScriptContext* script)
 {
     auto* vm = script->vm;

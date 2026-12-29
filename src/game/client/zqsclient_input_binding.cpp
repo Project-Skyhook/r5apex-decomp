@@ -41,7 +41,7 @@ static FORCEINLINE void PushCopy(VM* vm, const Value& value)
 }
 }
 
-// @decomp va=0x14071f040 symbol=AppendInputBinding_14071F040 status=matched name=AppendInputBinding subsys=client_entities
+// @decomp va=0x14071f040 symbol=AppendInputBinding_14071F040 status=cleaned name=AppendInputBinding subsys=client_entities
 extern "C" DECOMP_NOINLINE void AppendInputBinding_14071F040(InputArrays* arrays, InputBinding* binding, bool alternate)
 {
     if (!*arrays->initialized)

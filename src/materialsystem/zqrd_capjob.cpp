@@ -68,7 +68,7 @@ static FORCEINLINE u32 Submit(u32 height, void (*callback)())
 }
 }
 
-// @decomp va=0x140405470 symbol=ComplexRender_140405470 status=matched name=QueueScreenCapture subsys=rendering
+// @decomp va=0x140405470 symbol=ComplexRender_140405470 status=cleaned name=QueueScreenCapture subsys=rendering
 extern "C" DECOMP_NOINLINE void ComplexRender_140405470(Rect* source, Rect* dest, void* output)
 {
     void* texture = g_CaptureTexture_14D3FC4B8;

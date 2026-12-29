@@ -96,7 +96,7 @@ static DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right
 }
 }
 
-// @decomp va=0x140be4610 symbol=AllowInventoryWeapon_140BE4610 status=matched name=AllowInventoryWeapon subsys=particles
+// @decomp va=0x140be4610 symbol=AllowInventoryWeapon_140BE4610 status=cleaned name=AllowInventoryWeapon subsys=particles
 extern "C" DECOMP_NOINLINE bool AllowInventoryWeapon_140BE4610(Weapon* weapon, Player* player)
 {
     if (!(Field<u64>(player, 0xae8) & Field<u64>(weapon, 0xae8)) || Field<int>(weapon, 0x3a0) != -1 || Field<byte>(player, 0x6ecc))

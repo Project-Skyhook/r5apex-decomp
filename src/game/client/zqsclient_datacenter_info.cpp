@@ -45,7 +45,7 @@ static FORCEINLINE void PushInt(VM* vm, int integer)
 }
 }
 
-// @decomp va=0x140787660 symbol=WriteDatacenterInfo_140787660 status=matched name=WriteDatacenterInfo subsys=client_entities
+// @decomp va=0x140787660 symbol=WriteDatacenterInfo_140787660 status=cleaned name=WriteDatacenterInfo subsys=client_entities
 extern "C" DECOMP_NOINLINE void WriteDatacenterInfo_140787660(VM* vm, const DatacenterInfo* region)
 {
     CreateScriptObject_141063280(vm, g_DatacenterClass_1422DCBC8);

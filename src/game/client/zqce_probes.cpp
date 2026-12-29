@@ -224,7 +224,7 @@ static FORCEINLINE void ParseName(ClientTarget *self, const char *text)
 
 }
 
-// @decomp va=0x1406da7b0 symbol=SpawnLightProbe_1406DA7B0 status=matched name=SpawnLightProbe subsys=client_entities
+// @decomp va=0x1406da7b0 symbol=SpawnLightProbe_1406DA7B0 status=cleaned name=SpawnLightProbe subsys=client_entities
 extern "C" DECOMP_NOINLINE const char* SpawnLightProbe_1406DA7B0(Data* data)
 {
     ++g_Creating_14D4138EC;

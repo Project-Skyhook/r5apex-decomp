@@ -50,7 +50,7 @@ static FORCEINLINE void Set(ConVar* var, const char* value)
 }
 }
 
-// @decomp va=0x14032e9c0 symbol=ApplyProfile_14032E9C0 status=matched name=ApplyProfile subsys=network
+// @decomp va=0x14032e9c0 symbol=ApplyProfile_14032E9C0 status=cleaned name=ApplyProfile subsys=network
 extern "C" DECOMP_NOINLINE int ApplyProfile_14032E9C0(void*, const Profile* profile)
 {
     g_Loading_1634F1694 = false;

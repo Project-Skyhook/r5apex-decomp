@@ -90,7 +90,7 @@ static FORCEINLINE const char* MakeId(Entity* self, const char* empty)
 }
 using namespace EntityScript;
 
-// @decomp va=0x140b5eb70 symbol=GetScriptInstance_140B5EB70 status=matched name=CBaseEntity__GetScriptInstance subsys=server_and_world
+// @decomp va=0x140b5eb70 symbol=GetScriptInstance_140B5EB70 status=cleaned name=CBaseEntity__GetScriptInstance subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* GetScriptInstance_140B5EB70(Entity* self)
 {
     const char* empty = Ptr("");

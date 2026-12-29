@@ -84,7 +84,7 @@ extern "C" byte g_Active_1423312E8;
 extern "C" byte g_Enabled_1423312F8;
 extern "C" void* g_Notify_1417234D8;
 
-// @decomp va=0x140a3cc30 symbol=ClientNotify_140A3CC30 status=matched name=ClientNotify subsys=weapons_and_combat
+// @decomp va=0x140a3cc30 symbol=ClientNotify_140A3CC30 status=cleaned name=ClientNotify subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClientNotify_140A3CC30(Weapon* self)
 {
     self->Field<byte>(0x1695) = 0;

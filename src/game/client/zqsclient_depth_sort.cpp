@@ -43,7 +43,7 @@ static FORCEINLINE void Exchange(Record& first, Record& second)
 }
 }
 
-// @decomp va=0x1409035e0 symbol=SortThreeDepthRecords_1409035E0 status=matched name=SortThreeDepthRecords subsys=client_entities
+// @decomp va=0x1409035e0 symbol=SortThreeDepthRecords_1409035E0 status=cleaned name=SortThreeDepthRecords subsys=client_entities
 extern "C" DECOMP_NOINLINE void SortThreeDepthRecords_1409035E0(Record* a, Record* b, Record* c)
 {
     if (a->depth > b->depth)

@@ -43,7 +43,7 @@ extern "C" void* qh_ferr;
 extern "C" int qh_fprintf(void*, const char*, ...);
 }
 
-// @decomp va=0x14055a6c0 symbol=qh_partitionvisible status=matched name=qh_partitionvisible subsys=physics
+// @decomp va=0x14055a6c0 symbol=qh_partitionvisible status=cleaned name=qh_partitionvisible subsys=physics
 extern "C" DECOMP_NOINLINE void qh_partitionvisible(int, int* __restrict outside)
 {
     int coplanar = 0;

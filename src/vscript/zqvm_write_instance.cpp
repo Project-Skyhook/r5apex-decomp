@@ -173,7 +173,7 @@ extern "C" int g_NextIndex_169925000;
 extern "C" u64 SQVM_LookupPtrHandle(u64);
 }
 
-// @decomp va=0x14108fae0 symbol=WriteInstance_14108FAE0 status=matched name=WriteInstance subsys=squirrel_vm
+// @decomp va=0x14108fae0 symbol=WriteInstance_14108FAE0 status=cleaned name=WriteInstance subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void WriteInstance_14108FAE0(Instance* src, char* image, char** output, int flags)
 {
     WriteContainer_14108E380(src, image, output, flags);

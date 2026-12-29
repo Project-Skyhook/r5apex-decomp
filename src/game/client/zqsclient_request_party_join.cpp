@@ -64,7 +64,7 @@ static FORCEINLINE const char* Text(int flags, ConVar** value, const char* missi
 }
 }
 
-// @decomp va=0x14078dea0 symbol=RequestPartyJoin_14078DEA0 status=matched name=RequestPartyJoin subsys=client_entities
+// @decomp va=0x14078dea0 symbol=RequestPartyJoin_14078DEA0 status=cleaned name=RequestPartyJoin subsys=client_entities
 extern "C" DECOMP_NOINLINE bool RequestPartyJoin_14078DEA0(const char* hardware, const char* userId, bool requestedMode)
 {
     if (!hardware || !*hardware)

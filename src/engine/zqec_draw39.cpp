@@ -68,7 +68,7 @@ static FORCEINLINE int DrawBatch(Model* model, Context* ctx, Batch* batch, void*
     return triangles;
 }
 
-// @decomp va=0x140452690 symbol=DrawGroup_140452690 status=matched name=sub_140452690 subsys=engine_core
+// @decomp va=0x140452690 symbol=DrawGroup_140452690 status=cleaned name=sub_140452690 subsys=engine_core
 extern "C" int DrawGroup_140452690(Model* model, Context* ctx, void* data, Group* group, Material* material, u16 id, bool flag)
 {
     void* drawData = data;

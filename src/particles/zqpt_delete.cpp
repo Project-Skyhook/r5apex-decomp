@@ -60,7 +60,7 @@ static FORCEINLINE void CopyIdentifier(char* output, const char* name)
 }
 }
 
-// @decomp va=0x140b506b0 symbol=QueuePropDeletion_140B506B0 status=matched name=QueuePropDeletion subsys=particles
+// @decomp va=0x140b506b0 symbol=QueuePropDeletion_140B506B0 status=cleaned name=QueuePropDeletion subsys=particles
 extern "C" DECOMP_NOINLINE void QueuePropDeletion_140B506B0(Entity* self,const char* options,bool append)
 {
     if (!options || !strcmp(options,""))

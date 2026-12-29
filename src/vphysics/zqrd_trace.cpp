@@ -36,7 +36,7 @@ extern "C" void DistPlane_14055B4F0(double*, Facet*, double*);
 extern "C" int PointId_14057D980(double*);
 }
 
-// @decomp va=0x140558dc0 symbol=qh_buildtracing status=matched name=qh_buildtracing subsys=physics
+// @decomp va=0x140558dc0 symbol=qh_buildtracing status=cleaned name=qh_buildtracing subsys=physics
 extern "C" DECOMP_NOINLINE void qh_buildtracing(double* point, Facet* f)
 {
     __int64 now;

@@ -52,7 +52,7 @@ extern "C" size_t GetTags_140A25FB0(Weapon*, short*);
 extern "C" void* Copy_14119E100(void*, const void*, size_t);
 extern "C" void Trigger_1406814B0(byte*, int, int);
 
-// @decomp va=0x140a4bd40 symbol=ClientReload_140A4BD40 status=matched name=ClientReload subsys=weapons_and_combat
+// @decomp va=0x140a4bd40 symbol=ClientReload_140A4BD40 status=cleaned name=ClientReload subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClientReload_140A4BD40(Weapon* self, bool notify)
 {
     byte* owner = Resolve(self->Field<unsigned>(0x1300));

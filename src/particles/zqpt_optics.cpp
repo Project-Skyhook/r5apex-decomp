@@ -44,7 +44,7 @@ struct Methods
 };
 }
 
-// @decomp va=0x140b69a90 symbol=Update_140B69A90 status=matched name=UpdateOpticAppearance subsys=particles
+// @decomp va=0x140b69a90 symbol=Update_140B69A90 status=cleaned name=UpdateOpticAppearance subsys=particles
 extern "C" DECOMP_NOINLINE void Update_140B69A90(byte* view, byte* self, Settings* base, byte* data)
 {
     const char* name = Field<const char*>(data, 0xed8);

@@ -51,7 +51,7 @@ static FORCEINLINE void CopyVec(Vec& dest, const Vec& src)
 }
 }
 
-// @decomp va=0x140890770 symbol=SetScriptMoverVelocity_140890770 status=matched name=SetScriptMoverVelocity subsys=client_entities
+// @decomp va=0x140890770 symbol=SetScriptMoverVelocity_140890770 status=cleaned name=SetScriptMoverVelocity subsys=client_entities
 extern "C" void SetScriptMoverVelocity_140890770(Mover* self, const Vec* velocity, float duration)
 {
     if (self->physicsMovement)

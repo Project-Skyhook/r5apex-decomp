@@ -78,7 +78,7 @@ static FORCEINLINE void DefaultExtension(char *path)
 }
 }
 
-// @decomp va=0x1402aa850 symbol=OpenMovie_1402AA850 status=matched name=sub_1402aa850 subsys=engine_core
+// @decomp va=0x1402aa850 symbol=OpenMovie_1402AA850 status=cleaned name=sub_1402aa850 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool OpenMovie_1402AA850(Movie* movie, const char* material, const char* file, const char* path)
 {
     char relative[512], full[512];

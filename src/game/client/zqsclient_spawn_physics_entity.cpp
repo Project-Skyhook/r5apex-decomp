@@ -88,7 +88,7 @@ extern "C"
 }
 }
 
-// @decomp va=0x1406245a0 symbol=SpawnClientPhysicsEntity_1406245A0 status=matched name=SpawnClientPhysicsEntity subsys=client_entities
+// @decomp va=0x1406245a0 symbol=SpawnClientPhysicsEntity_1406245A0 status=cleaned name=SpawnClientPhysicsEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE void SpawnClientPhysicsEntity_1406245A0(SpawnData* source)
 {
     auto* entity = CreateEntity_1407388A0(source);

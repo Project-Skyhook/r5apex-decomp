@@ -40,7 +40,7 @@ extern "C" int g_SystemCount_165C56478;
 extern "C" void RunPrecacheCallback_141055BF0(VM*, void*, void*, int, void*, void*);
 }
 
-// @decomp va=0x140bb3b90 symbol=PrecacheEffectDispatch_140BB3B90 status=matched name=PrecacheEffectDispatch subsys=particles
+// @decomp va=0x140bb3b90 symbol=PrecacheEffectDispatch_140BB3B90 status=cleaned name=PrecacheEffectDispatch subsys=particles
 extern "C" DECOMP_NOINLINE void PrecacheEffectDispatch_140BB3B90()
 {
     g_EffectDispatch_14D4ECBF8->AddString("ParticleEffect");

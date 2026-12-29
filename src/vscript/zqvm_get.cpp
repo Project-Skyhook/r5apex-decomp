@@ -111,7 +111,7 @@ static FORCEINLINE bool GetArray(RefCounted* array, int i, ObjectPtr& value)
 }
 }
 
-// @decomp va=0x1410a1780 symbol=Get_1410A1780 status=matched name=SQVM::Get subsys=squirrel_vm
+// @decomp va=0x1410a1780 symbol=Get_1410A1780 status=cleaned name=SQVM::Get subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Get_1410A1780(VM* vm, const Object& self, const Object& key, ObjectPtr& value, bool raw, bool fallback)
 {
     const u32 type = self.type;

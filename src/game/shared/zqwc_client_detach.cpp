@@ -69,7 +69,7 @@ extern "C" void Switch_1408700B0(byte*, int);
 extern "C" void ClientNotify_140A3CC30(Weapon*);
 extern "C" void Release_1406207F0(byte*);
 
-// @decomp va=0x140a3ca50 symbol=ClientDetach_140A3CA50 status=matched name=ClientDetach subsys=weapons_and_combat
+// @decomp va=0x140a3ca50 symbol=ClientDetach_140A3CA50 status=cleaned name=ClientDetach subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClientDetach_140A3CA50(Weapon* self)
 {
     if (g_Active_1423312E8)

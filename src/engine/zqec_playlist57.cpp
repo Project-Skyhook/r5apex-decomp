@@ -55,7 +55,7 @@ void SetExternal_140480C50(Buffer*, byte*, size_t);
 }
 }
 
-// @decomp va=0x140277a20 symbol=LoadPlaylist_140277A20 status=matched name=LoadPlaylist subsys=engine_core
+// @decomp va=0x140277a20 symbol=LoadPlaylist_140277A20 status=cleaned name=LoadPlaylist subsys=engine_core
 extern "C" DECOMP_NOINLINE bool LoadPlaylist_140277A20()
 {
     const char* argument = nullptr;

@@ -34,7 +34,7 @@ static DECOMP_NOINLINE void SkipSpace_1401F1E70(Reader*, Stream* src)
     SkipSpace(*src);
 }
 
-// @decomp va=0x1401f2390 symbol=ParseObject_1401F2390 status=matched name=sub_1401f2390 subsys=engine_core
+// @decomp va=0x1401f2390 symbol=ParseObject_1401F2390 status=cleaned name=sub_1401f2390 subsys=engine_core
 extern "C" void ParseObject_1401F2390(Reader* reader, Stream* src, Document* doc)
 {
     ++src->cursor;

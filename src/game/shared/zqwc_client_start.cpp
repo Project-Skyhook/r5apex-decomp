@@ -50,7 +50,7 @@ extern "C" bool Loaded_140A5AC80(Weapon*);
 extern "C" bool Available_140A5ABB0(Weapon*);
 extern "C" bool ClientEnd_140A44520(Weapon*, bool, bool);
 
-// @decomp va=0x140a43b60 symbol=ClientStart_140A43B60 status=matched name=ClientStart subsys=weapons_and_combat
+// @decomp va=0x140a43b60 symbol=ClientStart_140A43B60 status=cleaned name=ClientStart subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ClientStart_140A43B60(Weapon* self, bool immediate)
 {
     byte* owner = Resolve(self->Field<unsigned>(0x1300));

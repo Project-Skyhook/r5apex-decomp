@@ -87,7 +87,7 @@ static FORCEINLINE void ReadOrigin(Entity* self, double& x, double& y, double& z
 }
 using namespace Spotlight;
 
-// @decomp va=0x140deb410 symbol=SpawnPointSpotlight_140DEB410 status=matched name=CPointSpotlight::vfunc_23 subsys=server_and_world
+// @decomp va=0x140deb410 symbol=SpawnPointSpotlight_140DEB410 status=cleaned name=CPointSpotlight::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SpawnPointSpotlight_140DEB410(Entity* spotlight)
 {
     spotlight->glow = GetModel("sprites/light_glow03.vmt");

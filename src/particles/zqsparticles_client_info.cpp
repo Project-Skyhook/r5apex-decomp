@@ -65,7 +65,7 @@ static FORCEINLINE void SetFlag(Player* player, bool& field, bool value)
 }
 }
 
-// @decomp va=0x140bb47a0 symbol=UpdateClientInfo_140BB47A0 status=matched name=UpdateClientInfo subsys=particles
+// @decomp va=0x140bb47a0 symbol=UpdateClientInfo_140BB47A0 status=cleaned name=UpdateClientInfo subsys=particles
 extern "C" DECOMP_NOINLINE void UpdateClientInfo_140BB47A0(void*, Player* player)
 {
     char* buffer = reinterpret_cast<char*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<s64>(player->name))));

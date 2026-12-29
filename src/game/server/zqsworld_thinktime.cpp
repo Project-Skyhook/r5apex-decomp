@@ -62,7 +62,7 @@ static FORCEINLINE float Min(float left, float right)
 }
 using namespace ThinkTime;
 
-// @decomp va=0x140d64490 symbol=NextThinkTime_140D64490 status=matched subsys=server_and_world
+// @decomp va=0x140d64490 symbol=NextThinkTime_140D64490 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE float NextThinkTime_140D64490(Entity* entity)
 {
     float threshold;

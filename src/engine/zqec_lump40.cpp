@@ -68,7 +68,7 @@ static FORCEINLINE u16 Append(void*)
     return index;
 }
 
-// @decomp va=0x1401dbf40 symbol=LoadGameLumps_1401DBF40 status=matched name=sub_1401dbf40 subsys=engine_core
+// @decomp va=0x1401dbf40 symbol=LoadGameLumps_1401DBF40 status=cleaned name=sub_1401dbf40 subsys=engine_core
 extern "C" void LoadGameLumps_1401DBF40(void*, void* data)
 {
     void* saved = data;

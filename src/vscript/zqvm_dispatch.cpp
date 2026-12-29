@@ -128,7 +128,7 @@ extern "C" byte StartCall_14109B8C0(VM*, RefCounted*, int, int, int, bool);
 extern "C" void SQVM_RaiseError(VM*, const char*, ...);
 }
 
-// @decomp va=0x141099d10 symbol=CallOp_141099D10 status=matched name=SQVM::Call_Op subsys=squirrel_vm
+// @decomp va=0x141099d10 symbol=CallOp_141099D10 status=cleaned name=SQVM::Call_Op subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool CallOp_141099D10(VM* vm, Instruction* op, ObjectPtr& result, int* traps, bool tail)
 {
     ObjectPtr& fn = vm->temporary;

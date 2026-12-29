@@ -50,7 +50,7 @@ static FORCEINLINE const Value& Get(VM* vm, int index)
 }
 }
 
-// @decomp va=0x14105f950 symbol=Format_14105F950 status=matched name=sqstd_format subsys=squirrel_vm
+// @decomp va=0x14105f950 symbol=Format_14105F950 status=cleaned name=sqstd_format subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE int Format_14105F950(VM* vm, int size, int newline, int* length, char** result)
 {
     const char* text = vm->frame[1].string + 0x40;

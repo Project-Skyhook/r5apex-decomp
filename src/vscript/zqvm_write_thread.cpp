@@ -231,7 +231,7 @@ static FORCEINLINE void WriteRef(T*& data, char* image, char** output, int flags
 }
 }
 
-// @decomp va=0x141091ef0 symbol=WriteThread_141091EF0 status=matched name=WriteThread subsys=squirrel_vm
+// @decomp va=0x141091ef0 symbol=WriteThread_141091EF0 status=cleaned name=WriteThread subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void WriteThread_141091EF0(Thread* src, char* image, char** output, int flags)
 {
     WriteBase_14108E0B0(src, image, output, flags);

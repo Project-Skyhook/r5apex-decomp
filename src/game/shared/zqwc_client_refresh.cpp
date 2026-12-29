@@ -81,7 +81,7 @@ static FORCEINLINE void Callback(Weapon* self, int index, int& seedKey, ScriptAr
     }
 }
 
-// @decomp va=0x140a5e3a0 symbol=ClientRefresh_140A5E3A0 status=matched name=ClientRefresh subsys=weapons_and_combat
+// @decomp va=0x140a5e3a0 symbol=ClientRefresh_140A5E3A0 status=cleaned name=ClientRefresh subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClientRefresh_140A5E3A0(Weapon* self)
 {
     if (self->Field<int>(0x1344) == 7 && self->Field<float>(0x1678) >= *reinterpret_cast<float*>(g_ClientGlobals_14171F448 + 0x28))

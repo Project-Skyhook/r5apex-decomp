@@ -66,7 +66,7 @@ static FORCEINLINE float Duration(Weapon* self, int sequence)
     return 0.1f;
 }
 
-// @decomp va=0x140a46bb0 symbol=ClientRelease_140A46BB0 status=matched name=ClientRelease subsys=weapons_and_combat
+// @decomp va=0x140a46bb0 symbol=ClientRelease_140A46BB0 status=cleaned name=ClientRelease subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClientRelease_140A46BB0(Weapon* self)
 {
     if (!g_Predict_1423312E8 || g_First_1423312F8)

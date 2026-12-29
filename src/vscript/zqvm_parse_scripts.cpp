@@ -71,7 +71,7 @@ extern "C" void (*g_Release_14171C188)(void*, void*);
 extern "C" void Error_140464C60(const char*, ...);
 }
 
-// @decomp va=0x140c958e0 symbol=ParseScriptList_140C958E0 status=matched name=Script_ParseScriptList subsys=squirrel_vm
+// @decomp va=0x140c958e0 symbol=ParseScriptList_140C958E0 status=cleaned name=Script_ParseScriptList subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool ParseScriptList_140C958E0(int context, const char* file, const List* list,
     const char** scripts, int* __restrict count, const char** previous, int previousCount)
 {

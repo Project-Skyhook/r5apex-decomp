@@ -91,7 +91,7 @@ template<size_t N> static FORCEINLINE void Append(char (&out)[N], const char* te
 }
 }
 
-// @decomp va=0x140470890 symbol=PrintConVarDescription_140470890 status=matched name=sub_140470890 subsys=engine_core
+// @decomp va=0x140470890 symbol=PrintConVarDescription_140470890 status=cleaned name=sub_140470890 subsys=engine_core
 extern "C" DECOMP_NOINLINE void PrintConVarDescription_140470890(Var* var)
 {
     struct Buffers

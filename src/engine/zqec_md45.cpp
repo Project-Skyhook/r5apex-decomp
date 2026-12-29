@@ -7,7 +7,7 @@
 #define I(x,y,z) ((y) ^ ((x) | ~(z)))
 #define STEP(f,a,b,c,d,x,t,s) a += f(b,c,d) + x + t; a = ((a << (s)) | (a >> (32 - (s)))) + b
 
-// @decomp va=0x14046e150 symbol=MD5Transform_14046E150 status=matched name=MD5Transform subsys=engine_core
+// @decomp va=0x14046e150 symbol=MD5Transform_14046E150 status=cleaned name=MD5Transform subsys=engine_core
 extern "C" void MD5Transform_14046E150(u32* state, const u32* block)
 {
     u32 a = state[0], b = state[1], c = state[2], d = state[3];

@@ -48,7 +48,7 @@ struct Seed
 };
 extern "C" Seed g_CallbackSeeds_141723EA4[];
 
-// @decomp va=0x140a3b9c0 symbol=ClientIndexed_140A3B9C0 status=matched name=ClientIndexed subsys=weapons_and_combat
+// @decomp va=0x140a3b9c0 symbol=ClientIndexed_140A3B9C0 status=cleaned name=ClientIndexed subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ClientIndexed_140A3B9C0(Weapon* self, int index, void*, ScriptArg* result, const ScriptArg* extra, bool stacked)
 {
     void*& callback = self->callbacks[index];

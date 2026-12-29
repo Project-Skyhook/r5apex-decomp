@@ -85,7 +85,7 @@ static FORCEINLINE unsigned CacheIndexCount(int capacity)
 }
 }
 
-// @decomp va=0x140f452f0 symbol=PreparePathBuffers_140F452F0 status=matched name=PreparePathBuffers subsys=particles
+// @decomp va=0x140f452f0 symbol=PreparePathBuffers_140F452F0 status=cleaned name=PreparePathBuffers subsys=particles
 extern "C" DECOMP_NOINLINE unsigned PreparePathBuffers_140F452F0(Context* self, int capacity)
 {
     auto* large = self->large;

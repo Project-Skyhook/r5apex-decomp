@@ -41,7 +41,7 @@ FORCEINLINE float* Attribute(const ParticleCollection* particles, int field, int
 }
 }
 
-// @decomp va=0x140ad1c80 symbol=LerpEndCapVector_140AD1C80 status=matched name=C_OP_LerpEndCapVector::vfunc_14 subsys=particles
+// @decomp va=0x140ad1c80 symbol=LerpEndCapVector_140AD1C80 status=cleaned name=C_OP_LerpEndCapVector::vfunc_14 subsys=particles
 extern "C" DECOMP_NOINLINE void LerpEndCapVector_140AD1C80(const LerpEndCapVector* op, ParticleCollection* particles,
     float strength, float* context)
 {

@@ -66,7 +66,7 @@ static FORCEINLINE void Decay(Weapon* self, int offset)
     }
 }
 
-// @decomp va=0x140a3dfb0 symbol=WeaponUpdate_140A3DFB0 status=matched name=WeaponUpdate subsys=weapons_and_combat
+// @decomp va=0x140a3dfb0 symbol=WeaponUpdate_140A3DFB0 status=cleaned name=WeaponUpdate subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void WeaponUpdate_140A3DFB0(Weapon* self)
 {
     using Get = Weapon* (*)(Weapon*);

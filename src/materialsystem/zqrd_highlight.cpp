@@ -66,7 +66,7 @@ static FORCEINLINE Allocator* Memory()
 
 }
 
-// @decomp va=0x1403f63c0 symbol=InitHighlight_1403F63C0 status=matched name=InitHighlight subsys=rendering
+// @decomp va=0x1403f63c0 symbol=InitHighlight_1403F63C0 status=cleaned name=InitHighlight subsys=rendering
 extern "C" DECOMP_NOINLINE void InitHighlight_1403F63C0(Highlight* out, bool doubleSize)
 {
     u32 w = _mm_cvtsi128_si32(_mm_cvtsi32_si128(g_Width_14D3F7F50)) * (1 + doubleSize), h = _mm_cvtsi128_si32(_mm_cvtsi32_si128(g_Height_14D3F7F54)) * (1 + doubleSize);

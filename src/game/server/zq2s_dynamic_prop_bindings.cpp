@@ -252,7 +252,7 @@ extern "C" DECOMP_NOINLINE void Register_CDynamicProp_140DF3EF0()
     }
 
     {
-        ScriptFuncBinding& b = desc.m_Functions.m_pMemory[desc.m_Functions.AddToTail<false>()];
+        ScriptFuncBinding& b = desc.m_ManualFunctions.m_pMemory[desc.m_ManualFunctions.AddToTail<false>()];
         b.m_pszDescription = "Gets an array of all of this prop's bone followers";
         b.m_pszReturnType = "array< entity >";
         b.m_pszArgTypes = "";

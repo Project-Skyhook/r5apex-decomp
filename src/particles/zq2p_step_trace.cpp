@@ -98,9 +98,9 @@ extern "C" DECOMP_NOINLINE void TraceMoveWithStep_140BA3DB0(Movement* self, cons
     Vector stepped;
     const Vector* pos = &self->move->origin;
     Vector start;
-    const double xy = *reinterpret_cast<const double*>(pos);
+    const __m128d xy = _mm_load_sd(reinterpret_cast<const double*>(pos));
     std::memcpy(&start.z, &pos->z, sizeof(float));
-    *reinterpret_cast<double*>(&start) = xy;
+    _mm_store_sd(reinterpret_cast<double*>(&start), xy);
     Player* player = self->player;
     StepTrace_140BB1C00(&query, &start, &end, player->stepSize, false, &stepped);
     const float z = stepped.z;

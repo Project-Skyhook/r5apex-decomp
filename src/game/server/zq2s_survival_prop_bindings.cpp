@@ -219,8 +219,9 @@ static FORCEINLINE void AddMethod(const char* methodName, const char* nativeName
                                   const char* ret, const char* params, Method callback)
 {
     ScriptClassDesc& desc = g_Class_1427A6D60;
-    ScriptFuncBinding& b = Inline ? *desc.m_Functions.AppendBinding<!UseAlternate>(Indexed)
-                                  : desc.m_Functions.m_pMemory[Append_140697E40(&desc.m_Functions)];
+    auto& functions = type == 33 ? desc.m_ManualFunctions : desc.m_Functions;
+    ScriptFuncBinding& b = Inline ? *functions.AppendBinding<!UseAlternate>(Indexed)
+                                  : functions.m_pMemory[Append_140697E40(&functions)];
     b.m_pszDescription = help;
     if (!ret)
     {

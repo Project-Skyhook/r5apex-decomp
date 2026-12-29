@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include <intrin.h>
 
 namespace
 {
@@ -24,27 +25,63 @@ struct TextureTree
     void* less;
     Node* nodes;
     u8 reserved[16];
-    volatile u64 rootStorage;
+    union
+    {
+        volatile u64 rootStorage;
+        struct
+        {
+            u16 root;
+            u16 size;
+            u16 firstFree;
+            u16 last;
+        };
+    };
+    u8 pendingPadding[0x248];
+    Texture* deferredRelease[256];
+    volatile long deferredCount;
 };
 
+struct MaterialSystem
+{
+    void** methods;
+};
+struct RenderContext
+{
+    void** methods;
+};
+
+extern "C" MaterialSystem g_MaterialSystem_1635A6540;
+extern "C" int ContextMode_14171A9B4;
 extern "C" TextureTree g_MaterialTree_141986B60;
 extern "C" Links* LookupEntry_1403E7710(TextureTree*, u16);
-
-FORCEINLINE u16 Leftmost(u16 index)
+struct Allocator
 {
-    auto* tree = &g_MaterialTree_141986B60;
+    void** methods;
+};
+
+extern "C" Allocator* g_pMemAlloc_14D40B538;
+extern "C" Allocator* CreateGlobalMemAlloc_140462930();
+extern "C" void UnlinkTextureNode_1403E7140(TextureTree*, u16);
+struct ConsoleVar
+{
+    u8 reserved[0x6c];
+    int enabled;
+};
+extern "C" ConsoleVar* g_DeferRelease_141986B08;
+
+FORCEINLINE u16 Leftmost(TextureTree* tree, u16 index)
+{
     while (LookupEntry_1403E7710(tree, index)->left != 0xffff)
         index = LookupEntry_1403E7710(tree, index)->left;
     return index;
 }
 
-FORCEINLINE u16 NextTexture(u16 index)
+FORCEINLINE u16 NextTexture(TextureTree* tree, u16 index)
 {
-    auto* tree = &g_MaterialTree_141986B60;
     const u16 right = LookupEntry_1403E7710(tree, index)->right;
     const auto* links = LookupEntry_1403E7710(tree, index);
     if (right != 0xffff)
-        return Leftmost(links->right);
+        return Leftmost(tree, links->right);
 
     u16 parent = links->parent;
     while (LookupEntry_1403E7710(tree, LookupEntry_1403E7710(tree, index)->parent)->right == index)
@@ -55,6 +92,19 @@ FORCEINLINE u16 NextTexture(u16 index)
         parent = LookupEntry_1403E7710(tree, index)->parent;
     }
     return parent;
+}
+}
+
+namespace
+{
+FORCEINLINE u16 Leftmost(u16 index)
+{
+    return Leftmost(&g_MaterialTree_141986B60, index);
+}
+
+FORCEINLINE u16 NextTexture(u16 index)
+{
+    return NextTexture(&g_MaterialTree_141986B60, index);
 }
 }
 
@@ -70,6 +120,149 @@ extern "C" DECOMP_NOINLINE void RefreshRegisteredTextures_1403E5690()
             texture = g_MaterialTree_141986B60.nodes[index].texture;
             reinterpret_cast<void (*)(Texture*, int, int, int)>(texture->methods[0x88 / 8])(texture, 0, 0, 0);
         }
+    }
+}
+
+
+// @decomp va=0x1403e50d0 symbol=DiscardRegisteredTextureData_1403E50D0 status=matched name=sub_1403e5690 subsys=rendering
+extern "C" DECOMP_NOINLINE void DiscardRegisteredTextureData_1403E50D0()
+{
+    if (ContextMode_14171A9B4 < 2)
+    {
+        auto& materials = g_MaterialSystem_1635A6540;
+        auto* context = reinterpret_cast<RenderContext* (*)(MaterialSystem*)>(materials.methods[0x3f0 / 8])(&materials);
+        reinterpret_cast<void (*)(RenderContext*, u32, u32)>(context->methods[2])(context, 0, 0xffff);
+    }
+    for (u32 cursor = Leftmost(static_cast<u16>(g_MaterialTree_141986B60.rootStorage)); cursor != 0xffff; cursor = NextTexture(static_cast<u16>(cursor)))
+    {
+        const u16 index = static_cast<u16>(cursor);
+        auto* texture = g_MaterialTree_141986B60.nodes[index].texture;
+        if (reinterpret_cast<bool (*)(Texture*)>(texture->methods[0xc0 / 8])(texture))
+        {
+            texture = g_MaterialTree_141986B60.nodes[index].texture;
+            reinterpret_cast<void (*)(Texture*)>(texture->methods[0x128 / 8])(texture);
+        }
+    }
+}
+
+// @decomp va=0x1403e54b0 symbol=ReloadRegisteredTargetData_1403E54B0 status=matched name=sub_1403e54b0 subsys=rendering
+extern "C" DECOMP_NOINLINE void ReloadRegisteredTargetData_1403E54B0()
+{
+    auto& materials = g_MaterialSystem_1635A6540;
+    auto* context = reinterpret_cast<RenderContext* (*)(MaterialSystem*)>(materials.methods[0x3f0 / 8])(&materials);
+    reinterpret_cast<void (*)(RenderContext*, u32, u32)>(context->methods[2])(context, 0, 0xffff);
+
+    for (u32 cursor = Leftmost(static_cast<u16>(g_MaterialTree_141986B60.rootStorage)); cursor != 0xffff; cursor = NextTexture(static_cast<u16>(cursor)))
+    {
+        const u16 index = static_cast<u16>(cursor);
+        auto* texture = g_MaterialTree_141986B60.nodes[index].texture;
+        if (reinterpret_cast<bool (*)(Texture*)>(texture->methods[0xc0 / 8])(texture))
+        {
+            texture = g_MaterialTree_141986B60.nodes[index].texture;
+            reinterpret_cast<void (*)(Texture*)>(texture->methods[0x130 / 8])(texture);
+            reinterpret_cast<void (*)(Texture*, int, int, int)>(texture->methods[0x88 / 8])(texture, 0, 0, 0);
+        }
+    }
+}
+
+// @decomp va=0x1403e52a0 symbol=ReloadRegisteredTextureContents_1403E52A0 status=matched name=sub_1403e52a0 subsys=rendering
+extern "C" DECOMP_NOINLINE void ReloadRegisteredTextureContents_1403E52A0(int mode, void (*flush)())
+{
+    for (u32 cursor = Leftmost(static_cast<u16>(g_MaterialTree_141986B60.rootStorage)); cursor != 0xffff; cursor = NextTexture(static_cast<u16>(cursor)))
+    {
+        const u16 index = static_cast<u16>(cursor);
+        auto* texture = g_MaterialTree_141986B60.nodes[index].texture;
+        if (!reinterpret_cast<bool (*)(Texture*)>(texture->methods[0xc0 / 8])(texture))
+        {
+            if (mode == 0)
+            {
+                const bool loaded = reinterpret_cast<bool (*)(Texture*)>(texture->methods[0x68 / 8])(texture);
+                auto** methods = texture->methods;
+                if (!loaded)
+                    reinterpret_cast<void (*)(Texture*)>(methods[0x130 / 8])(texture);
+                else
+                {
+                    reinterpret_cast<void (*)(Texture*)>(methods[0x60 / 8])(texture);
+                    continue;
+                }
+            }
+            else
+            {
+                if (mode != 1 || !reinterpret_cast<bool (*)(Texture*)>(texture->methods[0x58 / 8])(texture))
+                    continue;
+                if (flush)
+                    flush();
+                reinterpret_cast<void (*)(Texture*)>(texture->methods[0x130 / 8])(texture);
+            }
+            reinterpret_cast<void (*)(Texture*, int, int, int)>(texture->methods[0x88 / 8])(texture, 0, 0, 0);
+        }
+    }
+}
+
+// @decomp va=0x1403e63f0 symbol=RefreshRenderTargets_1403E63F0 status=matched name=sub_1403e63f0 subsys=rendering
+extern "C" DECOMP_NOINLINE void RefreshRenderTargets_1403E63F0()
+{
+    constexpr u16 invalid = 0xffff;
+    auto& tree = g_MaterialTree_141986B60;
+    for (u32 cursor = Leftmost(tree.root); cursor != invalid;)
+    {
+        const u16 index = static_cast<u16>(cursor);
+        cursor = NextTexture(index);
+        auto* texture = tree.nodes[index].texture;
+        if (reinterpret_cast<int (*)(Texture*)>(texture->methods[0x120 / 8])(texture) > 0)
+            continue;
+        texture = tree.nodes[index].texture;
+        if (texture)
+            reinterpret_cast<void (*)(Texture*, u32)>(texture->methods[0x168 / 8])(texture, 1);
+        auto* allocator = g_pMemAlloc_14D40B538;
+        if (!allocator)
+            g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc_140462930();
+        reinterpret_cast<void (*)(Allocator*, void*)>(allocator->methods[5])(allocator, tree.nodes[index].key);
+        if (index != invalid)
+        {
+            UnlinkTextureNode_1403E7140(&tree, index);
+            tree.nodes[index].links.left = index;
+            tree.nodes[index].links.right = tree.firstFree;
+            --tree.size;
+            tree.firstFree = index;
+        }
+    }
+}
+
+// @decomp va=0x1403e6620 symbol=RemoveRegisteredTexture_1403E6620 status=matched name=sub_1403e6620 subsys=rendering
+extern "C" DECOMP_NOINLINE void RemoveRegisteredTexture_1403E6620(Texture* target)
+{
+    auto* tree = &g_MaterialTree_141986B60;
+    constexpr u16 invalid = 0xffff;
+    for (u32 cursor = Leftmost(tree, tree->root); cursor != invalid; cursor = NextTexture(tree, static_cast<u16>(cursor)))
+    {
+        const u64 index = static_cast<u16>(cursor);
+        if (tree->nodes[index].texture != target)
+            continue;
+
+        u32 slot;
+        if (g_DeferRelease_141986B08->enabled && (slot = _InterlockedExchangeAdd(&tree->deferredCount, 1)) < 256)
+            tree->deferredRelease[static_cast<long>(slot)] = tree->nodes[index].texture;
+        else
+        {
+            auto* texture = tree->nodes[index].texture;
+            if (texture)
+                reinterpret_cast<void (*)(Texture*, u32)>(texture->methods[0x168 / 8])(texture, 1);
+        }
+
+        auto* allocator = g_pMemAlloc_14D40B538;
+        if (!allocator)
+            g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc_140462930();
+        reinterpret_cast<void (*)(Allocator*, void*)>(allocator->methods[5])(allocator, tree->nodes[index].key);
+        if (static_cast<u16>(index) != invalid)
+        {
+            UnlinkTextureNode_1403E7140(tree, index);
+            tree->nodes[index].links.left = index;
+            tree->nodes[index].links.right = tree->firstFree;
+            --tree->size;
+            tree->firstFree = index;
+        }
+        return;
     }
 }
 

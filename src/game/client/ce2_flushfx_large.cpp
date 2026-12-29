@@ -78,7 +78,7 @@ extern "C" void FlushPendingEffects_140644F10()
     for (int i = 0; i < g_RefreshCount_14233FE70; ++i)
         if (auto entity = Resolve(g_Refresh_14233FE74[i]))
             Refresh_1409E66E0(entity, true);
-    g_RequestCount_16432AAC0 = 0;
     g_RefreshCount_14233FE70 = 0;
+    g_RequestCount_16432AAC0 = 0;
 }
 }

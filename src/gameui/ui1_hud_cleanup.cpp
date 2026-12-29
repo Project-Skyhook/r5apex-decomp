@@ -30,13 +30,103 @@ struct LoadingProgress
     bool imagesLoaded;
     byte reserved4[0x56];
 };
+struct Panel
+{
+    struct Methods
+    {
+        void* (*Handle)(Panel*);
+        void* slots[47];
+        void (*SetParent)(Panel*, void*);
+    } const* methods;
+    byte reserved[0xfc];
+    int scheme;
+    byte reserved2[0x1e0];
+};
+
 struct ScriptElements
 {
     const void* methods;
-    byte reserved[0x48];
-    const void* panelMethods;
-    byte panel[0x2e0];
+    byte enabled;
+    byte reserved[3];
+    int flags;
+    int handle;
+    const char* name;
+    u16 state;
+    void* data[3];
+    int count;
+    void* owner;
+    Panel panel;
 };
+static_assert(offsetof(ScriptElements, panel) == 0x50, "Script panel offset");
+static_assert(sizeof(ScriptElements) == 0x338, "Script elements size");
+
+using Factory = void* (*)();
+struct MessageMap
+{
+    byte reserved[0x28];
+    MessageMap* base;
+    Factory factory;
+};
+struct AnimationMap
+{
+    byte reserved[0x20];
+    AnimationMap* base;
+    Factory factory;
+};
+struct VariableMap
+{
+    byte reserved[0x28];
+    VariableMap* base;
+    byte reserved2[0x40];
+    Factory factory;
+};
+struct AnimationVariable
+{
+    const char* name;
+    const char* member;
+    const char* type;
+    const char* initialValue;
+    bool isArray;
+    void (*accessor)();
+};
+
+struct ClientMode
+{
+    struct Methods
+    {
+        void* slots[9];
+        Panel* (*GetViewport)(ClientMode*);
+    }* methods;
+};
+struct SchemeManager
+{
+    struct Methods
+    {
+        void* slots[14];
+        int (*LoadScheme)(SchemeManager*, void*, const char*, const char*);
+    }* methods;
+};
+
+extern "C" char g_HudElementMethods_1413FEDD0[];
+extern "C" char g_ScriptElementsMethods_141493860[];
+extern "C" char g_ScriptElementsPanelMethods_141491300[];
+static ScriptElements* volatile g_ScriptElements_1693C2A98;
+extern "C" ClientMode* g_ClientMode_167F508D8;
+extern "C" SchemeManager* g_SchemeManager_14D40B3A8;
+extern "C" void EditablePanel_Init_14049E5B0(Panel*, void*, const char*);
+extern "C" void* CreateScriptElements_14095BDF0();
+extern "C" void GetDeltaLifetime_14095BE00();
+extern "C" void* GetMessages_1404D4770();
+extern "C" MessageMap* FindMessages_1404D4190(void*, const char*);
+extern "C" void* GetAnimations_140489E10();
+extern "C" AnimationMap* FindAnimations_140489AF0(void*, const char*);
+extern "C" void* GetVariables_1404D4800();
+extern "C" VariableMap* FindVariables_1404D4540(void*, const char*);
+extern "C" void AddAnimationVariable_1404A8040(AnimationMap*, const AnimationVariable&);
+static bool messagesRegistered;
+static bool animationsRegistered;
+static bool variablesRegistered;
+static bool lifetimeRegistered;
 struct CockpitMaterial
 {
     struct Methods
@@ -64,9 +154,6 @@ struct CockpitMaterialProxy
 extern "C" char g_CockpitProxyMethods_141492FC8[];
 extern "C" char g_BaseProxyMethods_1413E7598[];
 extern "C" char g_LoadingProgressMethods_14148A740[];
-extern "C" char g_ScriptElementsMethods_141493860[];
-extern "C" char g_ScriptElementsPanelMethods_141491300[];
-static ScriptElements* volatile g_ScriptElements_1693C2A98;
 struct Surface
 {
     struct Methods
@@ -142,8 +229,8 @@ extern "C" DECOMP_NOINLINE ScriptElements* DeleteHudScriptElements_14097A010(Scr
     const void* methods = g_ScriptElementsMethods_141493860;
     g_ScriptElements_1693C2A98 = nullptr;
     element->methods = methods;
-    element->panelMethods = g_ScriptElementsPanelMethods_141491300;
-    DestroyEditablePanel_14049E930(&element->panelMethods);
+    element->panel.methods = reinterpret_cast<const Panel::Methods*>(g_ScriptElementsPanelMethods_141491300);
+    DestroyEditablePanel_14049E930(&element->panel);
     DestroyHudElement_1406F0B70(element);
     if (flags & 1)
     {
@@ -188,4 +275,72 @@ extern "C" DECOMP_NOINLINE CockpitMaterialProxy* DeleteCockpitMaterialProxy_1409
         Delete_14117FCF0(proxy, sizeof(*proxy));
     return proxy;
 }
+
+// @decomp va=0x140979de0 symbol=HudScriptElements_Init_140979DE0 status=matched name=CHudScriptElements::CHudScriptElements subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE ScriptElements* HudScriptElements_Init_140979DE0(ScriptElements* elements)
+{
+    const char* name = "CHudScriptElements";
+    elements->methods = g_HudElementMethods_1413FEDD0;
+    elements->data[0] = nullptr;
+    elements->data[1] = nullptr;
+    elements->data[2] = nullptr;
+    elements->count = 0;
+    elements->owner = nullptr;
+    elements->enabled = false;
+    elements->flags = 0;
+    elements->name = name;
+    elements->handle = -1;
+    elements->state = 0;
+    EditablePanel_Init_14049E5B0(&elements->panel, nullptr, name);
+    elements->methods = g_ScriptElementsMethods_141493860;
+    elements->panel.methods = reinterpret_cast<const Panel::Methods*>(g_ScriptElementsPanelMethods_141491300);
+    if (!messagesRegistered)
+    {
+        messagesRegistered = true;
+        auto entry = FindMessages_1404D4190(GetMessages_1404D4770(), name);
+        entry->factory = CreateScriptElements_14095BDF0;
+        entry->base = FindMessages_1404D4190(GetMessages_1404D4770(), "EditablePanel");
+    }
+    if (!animationsRegistered)
+    {
+        animationsRegistered = true;
+        auto entry = FindAnimations_140489AF0(GetAnimations_140489E10(), name);
+        entry->factory = CreateScriptElements_14095BDF0;
+        entry->base = FindAnimations_140489AF0(GetAnimations_140489E10(), "EditablePanel");
+    }
+    if (!variablesRegistered)
+    {
+        variablesRegistered = true;
+        auto entry = FindVariables_1404D4540(GetVariables_1404D4800(), name);
+        entry->factory = CreateScriptElements_14095BDF0;
+        entry->base = FindVariables_1404D4540(GetVariables_1404D4800(), "EditablePanel");
+    }
+    if (!lifetimeRegistered)
+    {
+        lifetimeRegistered = true;
+        auto entry = FindAnimations_140489AF0(GetAnimations_140489E10(), name);
+        AnimationVariable lifetime = { "delta_lifetime", "m_flDeltaLifetime", "float", "2.0", false, GetDeltaLifetime_14095BE00 };
+        AddAnimationVariable_1404A8040(entry, lifetime);
+    }
+    auto mode = g_ClientMode_167F508D8;
+    auto viewport = mode->methods->GetViewport(mode);
+    auto methods = elements->panel.methods;
+    if (viewport)
+        methods->SetParent(&elements->panel, viewport->methods->Handle(viewport));
+    else
+        methods->SetParent(&elements->panel, nullptr);
+    auto manager = g_SchemeManager_14D40B3A8;
+    elements->flags = 0;
+    g_ScriptElements_1693C2A98 = elements;
+    const int scheme = manager->methods->LoadScheme(manager, nullptr, "resource/HudScriptedScheme.res", "HudScriptedScheme");
+    if (scheme != elements->panel.scheme)
+        elements->panel.scheme = scheme;
+    return elements;
+}
+
+
+
+
+
+
 

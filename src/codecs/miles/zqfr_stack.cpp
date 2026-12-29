@@ -29,7 +29,7 @@ static FORCEINLINE void PushObject(VM* vm, const Value& value)
 
 extern "C" RefCounted* SQAlloc_B364(SharedState*, int);
 
-// @decomp va=0x141063280 symbol=Miles_PushStruct_141063280 status=matched subsys=audio_and_miles
+// @decomp va=0x141063280 symbol=Miles_PushStruct_141063280 status=cleaned subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_PushStruct_141063280(VM* vm, int count)
 {
     Value value;

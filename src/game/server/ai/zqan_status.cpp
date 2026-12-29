@@ -1,3 +1,4 @@
+// Server AI: SendTable initialization for DT_AI_BaseNPC_StatusEffects.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -153,7 +154,7 @@ extern "C" Table SendTable_1427BFB70;
 }
 using namespace Send_DT_AI_BaseNPC_StatusEffects;
 
-// @decomp va=0x140eb56b0 symbol=SendInit_DT_AI_BaseNPC_StatusEffects status=matched name=sub_140eb56b0 subsys=ai_and_nav
+// @decomp va=0x140eb56b0 symbol=SendInit_DT_AI_BaseNPC_StatusEffects status=cleaned name=SendInit_DT_AI_BaseNPC_StatusEffects subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SendInit_DT_AI_BaseNPC_StatusEffects()
 {
     static Property props[] = {

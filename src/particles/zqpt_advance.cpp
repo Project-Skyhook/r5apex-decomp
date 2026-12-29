@@ -1,3 +1,4 @@
+// Particles: advances particle collection simulation time.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include <intrin.h>
@@ -55,7 +56,7 @@ extern "C" void SaveControlPointPositions_140B15570(ParticleCollection*);
 extern "C" void StartParticleSimulation_140B15A30(ParticleCollection*);
 }
 
-// @decomp va=0x140b158f0 symbol=AdvanceParticleTime_140B158F0 status=matched name=sub_140b158f0 subsys=particles
+// @decomp va=0x140b158f0 symbol=AdvanceParticleTime_140B158F0 status=cleaned name=AdvanceParticleTime subsys=particles
 extern "C" DECOMP_NOINLINE void AdvanceParticleTime_140B158F0(ParticleCollection* collection, float time)
 {
     const float previous = collection->time;

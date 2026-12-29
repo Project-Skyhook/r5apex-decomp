@@ -1,3 +1,4 @@
+// VPhysics: inserts an entry into a physics cache vector.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -102,7 +103,7 @@ struct Entry
     void* surface;
 };
 
-// @decomp va=0x14058d410 symbol=CacheInsert_14058D410 status=matched name=sub_14058d410 subsys=physics
+// @decomp va=0x14058d410 symbol=CacheInsert_14058D410 status=cleaned name=CacheInsert subsys=physics
 extern "C" DECOMP_NOINLINE int CacheInsert_14058D410(UtlVecBlock<16>* __restrict self, int, const Entry* entry)
 {
     self->Shift(0, 1);

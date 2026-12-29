@@ -1,3 +1,4 @@
+// Animation: retrieves a body group value with bounds checking.
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -57,7 +58,7 @@ static FORCEINLINE ModelWrapBG* EnsureModel(BodyGroupEnt* self)
 
 }
 
-// @decomp va=0x1407cafb0 symbol=Anim_GetBodyGroup_1407CAFB0 status=matched subsys=animation
+// @decomp va=0x1407cafb0 symbol=Anim_GetBodyGroup_1407CAFB0 status=cleaned subsys=animation
 extern "C" DECOMP_NOINLINE int Anim_GetBodyGroup_1407CAFB0(BodyGroupEnt* self, int group)
 {
     ModelWrapBG* wrap = EnsureModel(self);

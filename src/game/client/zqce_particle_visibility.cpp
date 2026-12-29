@@ -1,3 +1,4 @@
+// Client particles: queries pixel visibility for a particle system.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -13,7 +14,7 @@ struct Visibility
 };
 extern "C" float PixelVisibility_14064A2B0(void*, const Visibility*, void*);
 
-// @decomp va=0x14083fd90 symbol=QueryPixelVisibility_14083FD90 status=matched name=C_ParticleSystemQuery::vfunc_36 subsys=client_entities
+// @decomp va=0x14083fd90 symbol=QueryPixelVisibility_14083FD90 status=cleaned name=C_ParticleSystemQuery::QueryPixelVisibility subsys=client_entities
 extern "C" DECOMP_NOINLINE float QueryPixelVisibility_14083FD90(void*, void* handle, void* query, const Vector& position,
                                                               float size, bool screenSpace, bool depth)
 {

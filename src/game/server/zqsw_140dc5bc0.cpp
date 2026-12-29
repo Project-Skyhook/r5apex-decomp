@@ -1,3 +1,4 @@
+// Server: validates entity handles and attaches an existing weapon.
 #include "tier0/platform.h"
 namespace {
 struct Player { byte base[0x1688]; byte inventory[1]; };
@@ -11,7 +12,7 @@ extern "C" void Attach_140CD9BD0(void*, void*, u8, void*, u8);
 extern "C" void Equip_140FFD5C0(void*, void*);
 }
 
-// @decomp va=0x140dc5bc0 symbol=GiveExistingWeapon_140DC5BC0 status=matched name=sub_140dc5bc0 subsys=server_and_world
+// @decomp va=0x140dc5bc0 symbol=GiveExistingWeapon_140DC5BC0 status=cleaned name=GiveExistingWeapon subsys=server_and_world
 extern "C" DECOMP_NOINLINE void GiveExistingWeapon_140DC5BC0(Player* pActor, WeaponEntity* pEnt)
 {
     if (!pEnt)

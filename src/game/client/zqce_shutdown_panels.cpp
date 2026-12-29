@@ -1,3 +1,4 @@
+// Client UI: tears down the root, active, and viewport VGui panels on shutdown.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -64,7 +65,7 @@ extern "C" bool CallScript_141055BF0(void*, void*, const void*, int, void*, void
 extern "C" void NotifyRootPanel_14092B8C0(Panel*);
 }
 
-// @decomp va=0x1405c2890 symbol=ShutdownClientPanels_1405C2890 status=matched name=CHLClient::vfunc_127 subsys=client_entities
+// @decomp va=0x1405c2890 symbol=ShutdownClientPanels_1405C2890 status=cleaned name=CHLClient::ShutdownClientPanels subsys=client_entities
 extern "C" DECOMP_NOINLINE void ShutdownClientPanels_1405C2890(void*)
 {
     Viewport* viewport = g_Viewport_14D4DCFE8;

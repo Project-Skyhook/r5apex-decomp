@@ -1,3 +1,4 @@
+// Animation: tears down an animation object and releases its allocation.
 #include "tier0/platform.h"
 
 namespace
@@ -60,7 +61,7 @@ static FORCEINLINE void Unlink(AnimObjectList& list, u16 index)
 }
 }
 
-// @decomp va=0x1407ecd50 symbol=DestroyAnimObject_1407ECD50 status=matched subsys=animation
+// @decomp va=0x1407ecd50 symbol=DestroyAnimObject_1407ECD50 status=cleaned subsys=animation
 extern "C" DECOMP_NOINLINE byte* DestroyAnimObject_1407ECD50(byte* self, int flags)
 {
     *reinterpret_cast<void***>(self) = g_AnimObjectTable_1414487B8;

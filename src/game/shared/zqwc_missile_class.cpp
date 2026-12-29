@@ -1,3 +1,4 @@
+// Shared weapons: registers the missile Squirrel script class descriptor.
 #include <intrin.h>
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
@@ -229,7 +230,7 @@ extern "C" void Adapter_140A1BAC0();
 
 using namespace MissileBindings;
 
-// @decomp va=0x140a012f0 symbol=Missile_RegisterClass_140A012F0 status=matched name=sub_140a012f0 subsys=weapons_and_combat
+// @decomp va=0x140a012f0 symbol=Missile_RegisterClass_140A012F0 status=cleaned name=Missile_RegisterClass subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Missile_RegisterClass_140A012F0()
 {
     if (g_registered_16A2FB4E8)

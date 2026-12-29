@@ -1,3 +1,4 @@
+// Color correction: copies color lookup entries.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
@@ -35,7 +36,7 @@ struct CorrectionSystem
 
 extern "C" void* MoveBytes_14119E100(void*, const void*, size_t);
 
-// @decomp va=0x1403a9990 symbol=CopyLookupColors status=matched subsys=files_and_rpak
+// @decomp va=0x1403a9990 symbol=CopyLookupColors status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CopyLookupColors(CorrectionSystem* self, int handle, const void* colors)
 {
     ColorLookup* item = self->Find(handle);

@@ -1,3 +1,4 @@
+// Particles: initializes a particle collection and tracks live byte usage.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -21,7 +22,7 @@ FORCEINLINE T __unaligned& Field(ParticleCollection* collection, size_t offset)
 }
 }
 
-// @decomp va=0x140b12350 symbol=ConstructParticleCollection_140B12350 status=matched name=sub_140b12350 subsys=particles
+// @decomp va=0x140b12350 symbol=ConstructParticleCollection_140B12350 status=cleaned name=ConstructParticleCollection subsys=particles
 extern "C" DECOMP_NOINLINE ParticleCollection* ConstructParticleCollection_140B12350(ParticleCollection* collection, s64 bytes)
 {
     static_cast<volatile ParticleCollection*>(collection)->methods = &ParticleCollectionMethods_1414D5338;

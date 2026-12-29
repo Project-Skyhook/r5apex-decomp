@@ -1,3 +1,4 @@
+// Client entities: removes a C_EntityDissolve instance from the active effects list.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
@@ -36,7 +37,7 @@ extern "C" void* Move_14119E100(void*, const void*, size_t);
 extern "C" void BaseRemove_140621D70(Dissolve*);
 }
 
-// @decomp va=0x140631fd0 symbol=EntityDissolve_Remove status=matched name=C_EntityDissolve::vfunc_122 subsys=client_entities
+// @decomp va=0x140631fd0 symbol=EntityDissolve_Remove status=cleaned name=C_EntityDissolve::Remove subsys=client_entities
 extern "C" void EntityDissolve_Remove(Dissolve* self)
 {
     auto effect = self->effect;

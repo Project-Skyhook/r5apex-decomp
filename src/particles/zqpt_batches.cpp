@@ -1,3 +1,4 @@
+// Particles: appends a batch record with CUtlVector growth.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -104,7 +105,7 @@ static FORCEINLINE void InitEntry(volatile ParticleBatch* entries, int index)
     entries[index].length = 0;
 }
 
-// @decomp va=0x140b1c9c0 symbol=AddParticleBatch_140B1C9C0 status=matched name=sub_140b1c9c0 subsys=particles
+// @decomp va=0x140b1c9c0 symbol=AddParticleBatch_140B1C9C0 status=cleaned name=AddParticleBatch subsys=particles
 extern "C" DECOMP_NOINLINE int AddParticleBatch_140B1C9C0(UtlVecBlock<56>* __restrict self)
 {
     const int index = self->m_Size;

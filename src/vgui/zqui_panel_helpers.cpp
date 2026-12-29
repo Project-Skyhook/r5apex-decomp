@@ -1,3 +1,4 @@
+// VGui: compact panel pair, lookup, child count, scroll, forward, and vector helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -79,38 +80,38 @@ struct Vector
 extern "C" void UtlMem4_Grow(Vector*, s64);
 }
 
-// @decomp va=0x140496e30 symbol=Panel_UpdatePair_140496E30 status=matched name=Panel_UpdatePair_140496E30 subsys=vgui_and_input
+// @decomp va=0x140496e30 symbol=Panel_UpdatePair_140496E30 status=cleaned name=Panel_UpdatePair subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_UpdatePair_140496E30(byte* self, int value)
 {
     UpdatePair(self, value);
 }
 
-// @decomp va=0x1404c9500 symbol=Panel_EnablePair_1404C9500 status=matched name=Panel_EnablePair_1404C9500 subsys=vgui_and_input
+// @decomp va=0x1404c9500 symbol=Panel_EnablePair_1404C9500 status=cleaned name=Panel_EnablePair subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_EnablePair_1404C9500(byte* self)
 {
     UpdatePair(self, 1);
 }
 
-// @decomp va=0x1404cdea0 symbol=Panel_Lookup_1404CDEA0 status=matched name=Panel_Lookup_1404CDEA0 subsys=vgui_and_input
+// @decomp va=0x1404cdea0 symbol=Panel_Lookup_1404CDEA0 status=cleaned name=Panel_Lookup subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* Panel_Lookup_1404CDEA0(s64* handle)
 {
     return Lookup(*handle);
 }
 
-// @decomp va=0x1404ebab0 symbol=List_HasPanel_1404EBAB0 status=matched name=List_HasPanel_1404EBAB0 subsys=vgui_and_input
+// @decomp va=0x1404ebab0 symbol=List_HasPanel_1404EBAB0 status=cleaned name=List_HasPanel subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool List_HasPanel_1404EBAB0(byte* self)
 {
     return Lookup(*reinterpret_cast<s64*>(self + 0x348)) != nullptr;
 }
 
-// @decomp va=0x1404c8430 symbol=Panel_ChildCount_1404C8430 status=matched name=Panel_ChildCount_1404C8430 subsys=vgui_and_input
+// @decomp va=0x1404c8430 symbol=Panel_ChildCount_1404C8430 status=cleaned name=Panel_ChildCount subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int Panel_ChildCount_1404C8430(Panel* panel)
 {
     auto manager = g_PanelManager_14D40B358;
     return manager ? manager->methods->ChildCount(manager, panel->methods->Handle(panel)) : 0;
 }
 
-// @decomp va=0x1404b9320 symbol=ListView_Scroll_1404B9320 status=matched name=ListView_Scroll_1404B9320 subsys=vgui_and_input
+// @decomp va=0x1404b9320 symbol=ListView_Scroll_1404B9320 status=cleaned name=ListView_Scroll subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ListView_Scroll_1404B9320(ListView* view, int delta)
 {
     auto scroll = view->scroll;
@@ -118,14 +119,14 @@ extern "C" DECOMP_NOINLINE void ListView_Scroll_1404B9320(ListView* view, int de
     view->scroll->methods->SetValue(view->scroll, value);
 }
 
-// @decomp va=0x1404c85b0 symbol=Panel_Forward_1404C85B0 status=matched name=Panel_Forward_1404C85B0 subsys=vgui_and_input
+// @decomp va=0x1404c85b0 symbol=Panel_Forward_1404C85B0 status=cleaned name=Panel_Forward subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_Forward_1404C85B0(Panel* self, void* a, void* b)
 {
     if (auto target = self->methods->Target(self))
         target->methods->Dispatch(target, a, b);
 }
 
-// @decomp va=0x140490020 symbol=Vector_Append_140490020 status=matched name=Vector_Append_140490020 subsys=vgui_and_input
+// @decomp va=0x140490020 symbol=Vector_Append_140490020 status=cleaned name=Vector_Append subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int Vector_Append_140490020(Vector* list)
 {
     int index = list->size;

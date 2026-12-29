@@ -1,3 +1,4 @@
+// Client trace: executes a line trace through the engine trace interface.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "vscript/script_instance.h"
@@ -109,7 +110,7 @@ struct Filter
 extern "C" void* g_FilterTable_141478F30;
 }
  
-// @decomp va=0x1408aeae0 symbol=TraceLine_1408AEAE0 status=matched name=sub_1408aeae0 subsys=client_entities
+// @decomp va=0x1408aeae0 symbol=TraceLine_1408AEAE0 status=cleaned name=TraceLine subsys=client_entities
 extern "C" DECOMP_NOINLINE void TraceLine_1408AEAE0(Vector* start, Vector* end, int mask,
     void* ignore, int group, int flags, int type, Trace* trace, void* second)
 {

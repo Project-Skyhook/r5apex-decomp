@@ -1,3 +1,4 @@
+// Engine studio render context: queues commands onto the render command buffer.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -17,7 +18,7 @@ extern "C" void Execute_1401B3280(void *, int);
 extern "C" void Execute_140450BE0(void *, void *, int, void *, int);
 extern "C" byte g_Context_1641E4330[];
 
-// @decomp va=0x140458520 symbol=QueueStudioCommand_140458520 status=matched name=CStudioRenderContext::vfunc_32 subsys=engine_core
+// @decomp va=0x140458520 symbol=QueueStudioCommand_140458520 status=cleaned name=CStudioRenderContext::vfunc_32 subsys=engine_core
 extern "C" NOINLINE void QueueStudioCommand_140458520(void *, int index)
 {
     if (IsQueued_14C1DF2F8())
@@ -38,7 +39,7 @@ extern "C" NOINLINE void QueueStudioCommand_140458520(void *, int index)
     }
 }
 
-// @decomp va=0x140458430 symbol=QueueStudioCommand_140458430 status=matched name=CStudioRenderContext::vfunc_26 subsys=engine_core
+// @decomp va=0x140458430 symbol=QueueStudioCommand_140458430 status=cleaned name=CStudioRenderContext::vfunc_26 subsys=engine_core
 extern "C" NOINLINE void QueueStudioCommand_140458430(void *, void *a, int i, void *b, int j)
 {
     struct Command
@@ -65,7 +66,7 @@ extern "C" NOINLINE void QueueStudioCommand_140458430(void *, void *a, int i, vo
 extern "C" void ExecuteObjectCommand_140458C70(CommandBuffer *);
 extern "C" void Execute_1404510A0(void *, int, void *, void *, void *, int, int);
 
-// @decomp va=0x140458780 symbol=QueueStudioCommand_140458780 status=matched name=CStudioRenderContext::vfunc_34 subsys=engine_core
+// @decomp va=0x140458780 symbol=QueueStudioCommand_140458780 status=cleaned name=CStudioRenderContext::vfunc_34 subsys=engine_core
 extern "C" NOINLINE void QueueStudioCommand_140458780(void *, int index, void *a, void *b, void *c, int first, int count)
 {
     if (!IsQueued_14C1DF2F8())
@@ -99,7 +100,7 @@ extern "C" NOINLINE void QueueStudioCommand_140458780(void *, int index, void *a
 extern "C" void ReadCommand_1402A0370(CommandBuffer *);
 extern "C" void Execute_14044FC50(void *);
 
-// @decomp va=0x1404584c0 symbol=QueueStudioCommand_1404584C0 status=matched name=CStudioRenderContext::vfunc_31 subsys=engine_core
+// @decomp va=0x1404584c0 symbol=QueueStudioCommand_1404584C0 status=cleaned name=CStudioRenderContext::vfunc_31 subsys=engine_core
 extern "C" NOINLINE void QueueStudioCommand_1404584C0(void *)
 {
     if (!IsQueued_14C1DF2F8())

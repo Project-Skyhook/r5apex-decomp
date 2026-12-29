@@ -1,3 +1,4 @@
+// Engine core: searches an indexed red-black tree for a matching node.
 #include "tier0/platform.h"
 
 namespace EngineIndexLookup {
@@ -16,7 +17,7 @@ extern "C" Node* RBTree_Links32_14026B570(Tree*, int);
 }
 using namespace EngineIndexLookup;
 
-// @decomp va=0x140269990 symbol=FindIndexNode_140269990 status=matched name=FindIndexNode subsys=engine_core
+// @decomp va=0x140269990 symbol=FindIndexNode_140269990 status=cleaned name=FindIndexNode subsys=engine_core
 extern "C" DECOMP_NOINLINE int FindIndexNode_140269990(Tree* tree, const Key* key)
 {
     int index = tree->root;

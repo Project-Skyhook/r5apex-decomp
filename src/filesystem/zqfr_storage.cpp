@@ -1,3 +1,4 @@
+// Filesystem: vector initialization, aligned release, and TLS depth pop helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ extern "C" __declspec(dllimport) int __stdcall TlsSetValue(u32, void*);
 extern "C" u32 g_FileDepthSlot_1635A3F8C;
 }
 
-// @decomp va=0x1403a6a70 symbol=FileVector_Init16 status=matched subsys=files_and_rpak
+// @decomp va=0x1403a6a70 symbol=FileVector_Init16 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE Vector* FileVector_Init16(Vector* self, int grow, int capacity)
 {
     self->data = nullptr;
@@ -44,7 +45,7 @@ extern "C" DECOMP_NOINLINE Vector* FileVector_Init16(Vector* self, int grow, int
     return self;
 }
 
-// @decomp va=0x140368c10 symbol=File_ReleaseAligned status=matched subsys=files_and_rpak
+// @decomp va=0x140368c10 symbol=File_ReleaseAligned status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void File_ReleaseAligned(void** self)
 {
     void* data = self[0];
@@ -61,7 +62,7 @@ extern "C" DECOMP_NOINLINE void File_ReleaseAligned(void** self)
     }
 }
 
-// @decomp va=0x14039a300 symbol=File_PopThreadDepth status=matched subsys=files_and_rpak
+// @decomp va=0x14039a300 symbol=File_PopThreadDepth status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int File_PopThreadDepth(void* slot)
 {
     int depth = g_FileDepthSlot_1635A3F8C != ~0u ? int(reinterpret_cast<s64>(TlsGetValue(g_FileDepthSlot_1635A3F8C))) : 0;

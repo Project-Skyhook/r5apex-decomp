@@ -1,3 +1,4 @@
+// Engine core: inserts an entry into a 16-bit indexed engine tree.
 #include "tier0/platform.h"
 
 namespace EngineIndexTree
@@ -30,7 +31,7 @@ extern void Balance_1402260B0(Tree*, u16);
 }
 using namespace EngineIndexTree;
 
-// @decomp va=0x1402229d0 symbol=InsertEngineIndex_1402229D0 status=matched name=sub_1402229d0 subsys=engine_core
+// @decomp va=0x1402229d0 symbol=InsertEngineIndex_1402229D0 status=cleaned name=InsertEngineIndex subsys=engine_core
 extern "C" DECOMP_NOINLINE u16 InsertEngineIndex_1402229D0(Tree* self, const Key& key)
 {
     u16 parent = 0xffff;

@@ -1,3 +1,4 @@
+// Engine core: enqueues a flagged callback onto the queued render command buffer.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -13,7 +14,7 @@ extern "C" CommandBuffer *(*BeginCommand_14C1DF318)(void (*)(CommandBuffer *), u
 extern "C" void (*EndCommand_14C1DF328)(u32);
 extern "C" void ReadCommand_14029FC30(CommandBuffer *);
 
-// @decomp va=0x14029a890 symbol=QueueCallback_14029A890 status=matched name=QueueCallbackWithFlag subsys=engine_core
+// @decomp va=0x14029a890 symbol=QueueCallback_14029A890 status=cleaned name=QueueCallbackWithFlag subsys=engine_core
 extern "C" NOINLINE void QueueCallback_14029A890(void (*callback)(byte, void *, int), byte flag, void *data, int index)
 {
     struct Command

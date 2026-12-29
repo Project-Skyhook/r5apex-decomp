@@ -1,3 +1,4 @@
+// Shared weapons: RecvProxy for networked weapon text fields.
 #include "tier0/platform.h"
 
 namespace
@@ -66,7 +67,7 @@ FORCEINLINE void ProcessText(const char* text, char* output)
 }
 }
 
-// @decomp va=0x1409f9160 symbol=RecvProxy_WeaponText status=matched name=sub_1409f9160 subsys=weapons_and_combat
+// @decomp va=0x1409f9160 symbol=RecvProxy_WeaponText status=cleaned name=RecvProxy_WeaponText subsys=weapons_and_combat
 extern "C" void RecvProxy_WeaponText(const TextProxyData* data, void*, char* output)
 {
     auto entity = g_EntityList_1421B3FA8.vtable->get(&g_EntityList_1421B3FA8, data->object);

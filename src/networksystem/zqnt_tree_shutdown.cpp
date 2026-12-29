@@ -1,3 +1,4 @@
+// Network: purges and shuts down cached network trees.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -51,7 +52,7 @@ static FORCEINLINE void DestroyTrees(TreeEntry (&entries)[N])
 }
 }
 
-// @decomp va=0x14035fde0 symbol=ShutdownTreeCache_14035FDE0 status=matched name=sub_14035fde0 subsys=network
+// @decomp va=0x14035fde0 symbol=ShutdownTreeCache_14035FDE0 status=cleaned name=ShutdownTreeCache subsys=network
 extern "C" DECOMP_NOINLINE void ShutdownTreeCache_14035FDE0()
 {
     auto& cache = g_TreeCache_1635942F0;

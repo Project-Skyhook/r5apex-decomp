@@ -98,7 +98,7 @@ static FORCEINLINE void QueueExtended(void (*dispatch)(), Playback play, Context
 extern "C" void Dispatch_1403CDE30();
 extern "C" void Play_1403D01B0(CommandBuffer*);
 
-// @decomp va=0x1403ce620 symbol=MatQueueRect_96 status=matched name=CMatQueuedRenderContext::vfunc_96 subsys=rendering
+// @decomp va=0x1403ce620 symbol=MatQueueRect_96 status=cleaned name=CMatQueuedRenderContext::QueueRect subsys=rendering
 extern "C" DECOMP_NOINLINE void MatQueueRect_96(Context* self, const Data* input, const Rect* rect)
 {
     QueueExtended(Dispatch_1403CDE30, Play_1403D01B0, self, input, rect, -1, 0);

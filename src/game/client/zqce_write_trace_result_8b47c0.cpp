@@ -1,3 +1,4 @@
+// Client trace: populates a Squirrel trace result struct with surface and entity data.
 #include "vscript/script_numeric.h"
 
 namespace TraceResults
@@ -69,7 +70,7 @@ static FORCEINLINE void PushFloat(VM* vm, float n)
 }
 using namespace TraceResults;
 
-// @decomp va=0x1408b47c0 symbol=WriteTraceResult_1408B47C0 status=matched name=sub_1408b47c0 subsys=client_entities
+// @decomp va=0x1408b47c0 symbol=WriteTraceResult_1408B47C0 status=cleaned name=WriteTraceResult subsys=client_entities
 extern "C" DECOMP_NOINLINE void WriteTraceResult_1408B47C0(VM* vm, const Trace* trace)
 {
     bool sky = (trace->flags & 4) != 0;

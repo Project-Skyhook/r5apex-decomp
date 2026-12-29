@@ -1,3 +1,4 @@
+// Shared weapons: registers SmartAmmo script functions.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -51,7 +52,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x1409f6a30 symbol=RegisterSmartAmmoFunctions_1409F6A30 status=matched name=sub_1409f6a30 subsys=weapons_and_combat
+// @decomp va=0x1409f6a30 symbol=RegisterSmartAmmoFunctions_1409F6A30 status=cleaned name=RegisterSmartAmmoFunctions subsys=weapons_and_combat
 extern "C" void RegisterSmartAmmoFunctions_1409F6A30(void* vm)
 {
     using namespace ClientSmartAmmoScript;

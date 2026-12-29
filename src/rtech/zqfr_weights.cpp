@@ -1,7 +1,8 @@
+// Color correction: sets lookup weight values.
 // @decomp-flags /d2SSAOptimizer- /fp:precise
 #include "tier0/platform.h"
 
-// @decomp va=0x1403a8f30 symbol=SetColorLookupWeights status=matched subsys=files_and_rpak
+// @decomp va=0x1403a8f30 symbol=SetColorLookupWeights status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void SetColorLookupWeights(u8* self, float base, float a, float b, float c, float d)
 {
     self[0x34] = 1;

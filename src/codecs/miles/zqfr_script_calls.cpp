@@ -1,3 +1,4 @@
+// Squirrel script bindings for custom smart-ammo fraction sources and named float values.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -8,7 +9,7 @@ extern "C" void Miles_RemoveEntityPairs_141045910(void*, void*);
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 extern "C" void EntityMethod_1410401B0(void*, const char*, float);
 
-// @decomp va=0x1410473f0 symbol=SQ_SetCustomFractionSource status=matched subsys=audio_and_miles
+// @decomp va=0x1410473f0 symbol=SQ_SetCustomFractionSource status=cleaned subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_SetCustomFractionSource(VM* vm)
 {
     const Value& time = vm->args[3];
@@ -21,7 +22,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetCustomFractionSource(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x141044c70 symbol=SQ_ApplyNamedFloat status=matched subsys=audio_and_miles
+// @decomp va=0x141044c70 symbol=SQ_ApplyNamedFloat status=cleaned subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_ApplyNamedFloat(VM* vm)
 {
     const Value& param = vm->args[3];
@@ -33,7 +34,7 @@ extern "C" DECOMP_NOINLINE int SQ_ApplyNamedFloat(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x141047320 symbol=SQ_ClearCustomFractionSource status=matched subsys=audio_and_miles
+// @decomp va=0x141047320 symbol=SQ_ClearCustomFractionSource status=cleaned subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_ClearCustomFractionSource(VM* vm)
 {
     Value arg = vm->args[2];

@@ -1,3 +1,4 @@
+// Client weapons: registers ammo enum tables in the Squirrel VM.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -156,7 +157,7 @@ FORCEINLINE void Pop(SQVM* v)
 }
 using namespace AmmoEnums;
 
-// @decomp va=0x1408e35c0 symbol=RegisterAmmoTables_1408E35C0 status=matched name=sub_1408e35c0 subsys=client_entities
+// @decomp va=0x1408e35c0 symbol=RegisterAmmoTables_1408E35C0 status=cleaned name=RegisterAmmoTables subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterAmmoTables_1408E35C0(ScriptVM* script)
 {
     InitWeaponTables_1408E3340(script);

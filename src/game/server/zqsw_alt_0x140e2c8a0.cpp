@@ -1,3 +1,4 @@
+// Server: ends an active CTriggerCamera view sequence.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -67,7 +68,7 @@ using namespace TriggerCamera;
 
 
 
-// @decomp va=0x140e2c8a0 symbol=EndCamera_140E2C8A0 status=matched name=CTriggerCamera::vfunc_276 subsys=server_and_world
+// @decomp va=0x140e2c8a0 symbol=EndCamera_140E2C8A0 status=cleaned name=CTriggerCamera::EndCamera subsys=server_and_world
 extern "C" DECOMP_NOINLINE void EndCamera_140E2C8A0(byte* self)
 {
     Handle& owner = *reinterpret_cast<Handle*>(self + 0xb10);

@@ -1,8 +1,9 @@
+// Network: UTF-8 encoding helper.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
 
-// @decomp va=0x1402f3360 symbol=EncodeUtf8_1402F3360 status=matched name=sub_1402f3360 subsys=network
+// @decomp va=0x1402f3360 symbol=EncodeUtf8_1402F3360 status=cleaned name=EncodeUtf8 subsys=network
 extern "C" DECOMP_NOINLINE int EncodeUtf8_1402F3360(unsigned codePoint, byte* output)
 {
     if (codePoint <= 0x7f)

@@ -1,3 +1,4 @@
+// Server AI navigation: runs pathfinding and records failure callbacks.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
@@ -42,7 +43,7 @@ static FORCEINLINE void TaskComplete(NPC* owner)
 }
 }
 
-// @decomp va=0x140f172e0 symbol=FindPath_140F172E0 status=matched name=sub_140f172e0 subsys=ai_and_nav
+// @decomp va=0x140f172e0 symbol=FindPath_140F172E0 status=cleaned name=FindPath subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool FindPath_140F172E0(Navigator* nav, bool signal)
 {
     bool retrying = (nav->owner->memory & 0x20) && nav->rebuildMax != 0;

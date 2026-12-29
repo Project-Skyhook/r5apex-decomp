@@ -48,13 +48,13 @@ static FORCEINLINE void Assign(u8* self, Entity* value)
 }
 }
 
-// @decomp va=0x141038200 symbol=SetCombatHandle_141038200 status=matched name=sub_141038200 subsys=weapons_and_combat
+// @decomp va=0x141038200 symbol=SetCombatHandle_141038200 status=cleaned name=SetCombatHandle_1038200 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetCombatHandle_141038200(u8* self, Entity* value)
 {
     Assign<0x6664>(self, value);
 }
 
-// @decomp va=0x14101f280 symbol=SetCombatHandle_14101F280 status=matched name=sub_14101f280 subsys=weapons_and_combat
+// @decomp va=0x14101f280 symbol=SetCombatHandle_14101F280 status=cleaned name=SetCombatHandle_101F280 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetCombatHandle_14101F280(u8* self, Entity* value)
 {
     Assign<0x1588>(self, value);

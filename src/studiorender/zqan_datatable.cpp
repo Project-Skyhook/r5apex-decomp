@@ -1,3 +1,4 @@
+// Animation: resolves a datatable asset key under the datatable/ prefix.
 #include "decomp_types.h"
 
 extern "C" void* FindAlignedAssetKey_14046CD60(const char*);
@@ -28,7 +29,7 @@ static DECOMP_FORCEINLINE bool HasTablePrefix(const char* a)
     return true;
 }
 
-// @decomp va=0x1407f1ee0 symbol=FindDataTable_1407F1EE0 status=matched subsys=animation
+// @decomp va=0x1407f1ee0 symbol=FindDataTable_1407F1EE0 status=cleaned subsys=animation
 extern "C" DECOMP_NOINLINE void* FindDataTable_1407F1EE0(const char* name)
 {
     if (HasTablePrefix(name))

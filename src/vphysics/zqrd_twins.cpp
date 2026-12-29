@@ -46,7 +46,7 @@ extern "C" void* g_LockMethods_1413AA328[];
 extern "C" void (*DeleteCriticalSection_1412969A0)(void*);
 extern "C" void SizedDelete_14117FCF0(void*, size_t);
 
-// @decomp va=0x14059ff40 symbol=DeleteLock_14059FF40 status=matched name=sub_14059ff40 subsys=physics
+// @decomp va=0x14059ff40 symbol=DeleteLock_14059FF40 status=cleaned name=DeleteLock subsys=physics
 extern "C" DECOMP_NOINLINE void* DeleteLock_14059FF40(u64* self, u32 flags)
 {
     self[0] = reinterpret_cast<u64>(g_LockMethods_1413AA328);

@@ -1,3 +1,4 @@
+// Engine client: decodes packed lighting vectors.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -5,7 +6,7 @@ extern "C" unsigned FindLightingIndex_140256720(const void *, int *, u16 *);
 extern "C" void DecodePackedVectors_140256B70(unsigned, float, float *);
 extern "C" void ApplyLighting_140201630(const void *, float *);
 
-// @decomp va=0x140201870 symbol=ClientGetLighting_140201870 status=matched name=CEngineClient::vfunc_1 subsys=engine_core
+// @decomp va=0x140201870 symbol=ClientGetLighting_140201870 status=cleaned name=CEngineClient::GetLighting subsys=engine_core
 extern "C" NOINLINE void ClientGetLighting_140201870(void *, const void *model, float scale, float *out)
 {
     {

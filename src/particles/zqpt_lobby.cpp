@@ -1,3 +1,4 @@
+// Particles/game: queries match_teamsDisplayAsBalanced and sv_lobbyType ConVars.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 
@@ -58,7 +59,7 @@ static __forceinline bool EngineQuery(unsigned offset)
 }
 }
 
-// @decomp va=0x140bb6250 symbol=DisplayBalancedTeams_140BB6250 status=matched name=sub_140bb6250 subsys=particles
+// @decomp va=0x140bb6250 symbol=DisplayBalancedTeams_140BB6250 status=cleaned name=DisplayBalancedTeams subsys=particles
 extern "C" __declspec(noinline) bool DisplayBalancedTeams_140BB6250()
 {
     if (EngineQuery(0x380))
@@ -67,7 +68,7 @@ extern "C" __declspec(noinline) bool DisplayBalancedTeams_140BB6250()
     return balanced.variable->value != 0;
 }
 
-// @decomp va=0x140bb6660 symbol=GetLobbyType_140BB6660 status=matched name=sub_140bb6660 subsys=particles
+// @decomp va=0x140bb6660 symbol=GetLobbyType_140BB6660 status=cleaned name=GetLobbyType subsys=particles
 extern "C" __declspec(noinline) const char* GetLobbyType_140BB6660()
 {
     static ConVarRef lobby("sv_lobbyType");

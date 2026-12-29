@@ -1,3 +1,4 @@
+// Server: allocates a script networked variable slot with category limit checks.
 #include "tier0/platform.h"
 
 struct NetworkCategory
@@ -10,7 +11,7 @@ extern "C" NetworkCategory g_Categories_1695091F0[];
 extern "C" const char* g_Names_14131B428[];
 extern "C" void Error_1408DDB70(const char*, ...);
 
-// @decomp va=0x140c18360 symbol=AllocateNetVar_140C18360 status=matched name=sub_140c18360 subsys=server_and_world
+// @decomp va=0x140c18360 symbol=AllocateNetVar_140C18360 status=cleaned name=AllocateNetVar subsys=server_and_world
 extern "C" DECOMP_NOINLINE int AllocateNetVar_140C18360(NetworkCategory* category, int slot, const char* name)
 {
     int current = category->used[slot];

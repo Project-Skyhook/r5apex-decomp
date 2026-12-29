@@ -1,3 +1,4 @@
+// Squirrel VM: appends integer and entry items.
 #include "tier0/platform.h"
 
 extern "C" void* SQ_Realloc(void*, u32, u32, s32);
@@ -29,13 +30,13 @@ struct SQVector
 struct Entry { void* fields[3]; };
 }
 
-// @decomp va=0x141083240 symbol=SQAppendInt status=matched name=SQAppendInt subsys=squirrel_vm
+// @decomp va=0x141083240 symbol=SQAppendInt status=cleaned name=SQAppendInt subsys=squirrel_vm
 extern "C" int* SQAppendInt(SQVector<int>* list, const int& value)
 {
     return list->append(value);
 }
 
-// @decomp va=0x1410a2990 symbol=SQAppendEntry status=matched name=SQAppendEntry subsys=squirrel_vm
+// @decomp va=0x1410a2990 symbol=SQAppendEntry status=cleaned name=SQAppendEntry subsys=squirrel_vm
 extern "C" Entry* SQAppendEntry(SQVector<Entry>* list, const Entry& value)
 {
     return list->append(value);

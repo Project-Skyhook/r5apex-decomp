@@ -1,3 +1,4 @@
+// Squirrel VM: SQLexer initialization and keyword table registration.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -118,7 +119,7 @@ static FORCEINLINE void Add(Lexer* __restrict lexer, SharedState* shared, const 
 }
 }
 
-// @decomp va=0x141088610 symbol=InitLexer_141088610 status=matched name=SQLexer::Init subsys=squirrel_vm
+// @decomp va=0x141088610 symbol=InitLexer_141088610 status=cleaned name=SQLexer::Init subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void InitLexer_141088610(Lexer* lexer, SharedState* shared, void*, void*, void*, void* user)
 {
     lexer->shared = shared;

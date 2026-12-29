@@ -1,3 +1,4 @@
+// Client weapons: resolves and reads a named weapon setting field.
 #include "tier0/platform.h"
 
 namespace WeaponSettings
@@ -31,7 +32,7 @@ static FORCEINLINE void ReadEnum(KeyValues* data, Field* field, u8* dest)
 }
 using namespace WeaponSettings;
 
-// @decomp va=0x1408e44a0 symbol=ReadWeaponSetting_1408E44A0 status=matched name=sub_1408e44a0 subsys=client_entities
+// @decomp va=0x1408e44a0 symbol=ReadWeaponSetting_1408E44A0 status=cleaned name=ReadWeaponSetting subsys=client_entities
 extern "C" DECOMP_NOINLINE void ReadWeaponSetting_1408E44A0(
     u16 id, KeyValues* data, Field* field, u8* dest, const char* weapon)
 {

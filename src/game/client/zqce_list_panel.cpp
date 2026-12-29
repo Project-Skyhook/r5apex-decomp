@@ -1,3 +1,4 @@
+// Client UI: allocates and initializes the community list panel.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -92,7 +93,7 @@ static FORCEINLINE void Customize(Panel* __restrict self)
 }
 }
 
-// @decomp va=0x140930eb0 symbol=CommunityList_Create_140930EB0 status=matched name=sub_140930eb0 subsys=client_entities
+// @decomp va=0x140930eb0 symbol=CommunityList_Create_140930EB0 status=cleaned name=CommunityList_Create subsys=client_entities
 extern "C" DECOMP_NOINLINE Panel* CommunityList_Create_140930EB0()
 {
     if (!g_Allocator_14D40B538)

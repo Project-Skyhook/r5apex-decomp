@@ -1,3 +1,4 @@
+// Material system: reads raw and 2/3/4-component material parameter values.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -39,13 +40,13 @@ static FORCEINLINE u8* Value(Material* self, short index)
 }
 }
 
-// @decomp va=0x1403b0720 symbol=Material_ParameterData status=matched subsys=files_and_rpak
+// @decomp va=0x1403b0720 symbol=Material_ParameterData status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE u8* Material_ParameterData(Material* self, short index)
 {
     return Value(self, index);
 }
 
-// @decomp va=0x1403b0780 symbol=Material_Parameter2 status=matched subsys=files_and_rpak
+// @decomp va=0x1403b0780 symbol=Material_Parameter2 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Material_Parameter2(Material* self, short index, float* dest)
 {
     auto values = reinterpret_cast<float*>(Value(self, index));
@@ -53,7 +54,7 @@ extern "C" DECOMP_NOINLINE void Material_Parameter2(Material* self, short index,
     dest[1] = values[1];
 }
 
-// @decomp va=0x1403b0800 symbol=Material_Parameter3 status=matched subsys=files_and_rpak
+// @decomp va=0x1403b0800 symbol=Material_Parameter3 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Material_Parameter3(Material* self, short index, float* dest)
 {
     auto values = reinterpret_cast<float*>(Value(self, index));
@@ -62,7 +63,7 @@ extern "C" DECOMP_NOINLINE void Material_Parameter3(Material* self, short index,
     dest[2] = values[2];
 }
 
-// @decomp va=0x1403b0880 symbol=Material_Parameter4 status=matched subsys=files_and_rpak
+// @decomp va=0x1403b0880 symbol=Material_Parameter4 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Material_Parameter4(Material* self, short index, float* dest)
 {
     auto values = reinterpret_cast<float*>(Value(self, index));

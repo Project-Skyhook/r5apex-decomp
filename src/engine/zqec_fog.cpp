@@ -1,3 +1,4 @@
+// Engine renderer: updates fog volume rendering state and bottom material lookup.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -69,7 +70,7 @@ extern "C" FogMaterialSystem *g_pFogMaterials_14D40B378;
 extern "C" FogSetting *g_pDrawFog_14173EC08;
 extern "C" FogWorld *g_pFogWorld_141740D58;
 
-// @decomp va=0x140286870 symbol=CVRenderView_SetFogVolumeState_140286870 status=matched name=CVRenderView::vfunc_19 subsys=engine_core
+// @decomp va=0x140286870 symbol=CVRenderView_SetFogVolumeState_140286870 status=cleaned name=CVRenderView::SetFogVolumeState subsys=engine_core
 extern "C" DECOMP_NOINLINE void CVRenderView_SetFogVolumeState_140286870(void *, int volume, bool useHeightFog)
 {
     auto *context = reinterpret_cast<FogContext*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(intptr_t(g_pFogMaterials_14D40B378->vt->GetContext(g_pFogMaterials_14D40B378)))));

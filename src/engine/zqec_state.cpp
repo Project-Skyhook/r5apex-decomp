@@ -282,7 +282,7 @@ static FORCEINLINE void SaveState(const char *map)
 }
 }
 
-// @decomp va=0x1402338b0 symbol=SaveMapState_1402338B0 status=matched name=SaveMapState subsys=engine_core
+// @decomp va=0x1402338b0 symbol=SaveMapState_1402338B0 status=cleaned name=SaveMapState subsys=engine_core
 extern "C" DECOMP_NOINLINE void SaveMapState_1402338B0(const char *map, bool running)
 {
     bool flag = *(&running);

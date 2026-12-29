@@ -1,3 +1,4 @@
+// Client entities: appends a damage record with CUtlVector growth.
 #include <intrin.h>
 
 namespace
@@ -83,7 +84,7 @@ static __forceinline void Grow(DamageList& list, long long amount)
 }
 
 
-// @decomp va=0x1408ecaa0 symbol=AppendDamageRecord_1408ECAA0 status=matched name=sub_1408ecaa0 subsys=client_entities
+// @decomp va=0x1408ecaa0 symbol=AppendDamageRecord_1408ECAA0 status=cleaned name=AppendDamageRecord subsys=client_entities
 extern "C" int AppendDamageRecord_1408ECAA0()
 {
     DamageList& list = g_DamageList_164C68CE0;

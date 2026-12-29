@@ -1,3 +1,4 @@
+// Animation: retrieves an actor's offhand entry.
 #include "decomp_types.h"
 
 namespace
@@ -11,7 +12,7 @@ struct Entry
 extern "C" Entry g_Entries_141F33F58[];
 }
 
-// @decomp va=0x1407cf7c0 symbol=Anim_GetOffhand_1407CF7C0 status=matched subsys=animation
+// @decomp va=0x1407cf7c0 symbol=Anim_GetOffhand_1407CF7C0 status=cleaned subsys=animation
 extern "C" DECOMP_NOINLINE void* Anim_GetOffhand_1407CF7C0(u8* self, u32 index)
 {
     const s8 slot = reinterpret_cast<s8*>(self + 0x1716)[index];

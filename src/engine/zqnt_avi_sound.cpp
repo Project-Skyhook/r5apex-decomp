@@ -1,3 +1,4 @@
+// Engine AVI: appends movie audio streams and maps AVI error codes.
 #include "tier0/platform.h"
 #include <string.h>
 struct AviClip
@@ -18,7 +19,7 @@ struct AviSystem
 
 extern "C" __declspec(dllimport) long AVIStreamWrite(void *, long, long, void *, long, unsigned long, long *, long *);
 
-// @decomp va=0x1402abf80 symbol=CAvi_AppendMovieSound_1402ABF80 status=matched name=CAvi::AppendMovieSound subsys=engine_core
+// @decomp va=0x1402abf80 symbol=CAvi_AppendMovieSound_1402ABF80 status=cleaned name=CAvi::AppendMovieSound subsys=engine_core
 extern "C" DECOMP_NOINLINE void CAvi_AppendMovieSound_1402ABF80(AviSystem *self, u16 index, void *data, size_t size)
 {
     if (index == 0xffff)

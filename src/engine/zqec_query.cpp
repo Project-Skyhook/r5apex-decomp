@@ -1,3 +1,4 @@
+// Engine client: queries client interface state.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -30,7 +31,7 @@ struct System
 
 extern "C" System *g_MaterialSystem_14D40B378;
 
-// @decomp va=0x140201c80 symbol=ClientQuery_140201C80 status=matched name=CEngineClient::vfunc_17 subsys=engine_core
+// @decomp va=0x140201c80 symbol=ClientQuery_140201C80 status=cleaned name=CEngineClient::Query subsys=engine_core
 extern "C" NOINLINE int ClientQuery_140201C80(void *)
 {
     Context *ctx = g_MaterialSystem_14D40B378->methods->GetContext(g_MaterialSystem_14D40B378);

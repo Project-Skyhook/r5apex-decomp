@@ -1,3 +1,4 @@
+// Color correction: lookup weight, enable/disable, and default lookup helpers.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
@@ -51,28 +52,28 @@ struct CorrectionSystem
 };
 }
 
-// @decomp va=0x1403a8eb0 symbol=GetLookupWeight status=matched subsys=files_and_rpak
+// @decomp va=0x1403a8eb0 symbol=GetLookupWeight status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE float GetLookupWeight(CorrectionSystem* list, int id)
 {
     ColorLookup* item = list->Find(id);
     return item ? item->weight : 0.0f;
 }
 
-// @decomp va=0x1403a8f70 symbol=ActivateColorLookup status=matched subsys=files_and_rpak
+// @decomp va=0x1403a8f70 symbol=ActivateColorLookup status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ActivateColorLookup(CorrectionSystem* list, int id)
 {
     if (ColorLookup* item = list->Find(id))
         item->active = true;
 }
 
-// @decomp va=0x1403aa420 symbol=SetColorLookupEnabled status=matched subsys=files_and_rpak
+// @decomp va=0x1403aa420 symbol=SetColorLookupEnabled status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void SetColorLookupEnabled(CorrectionSystem* list, int id, bool enabled)
 {
     if (ColorLookup* item = list->Find(id))
         item->enabled = enabled;
 }
 
-// @decomp va=0x1403a9120 symbol=DeactivateColorLookup status=matched subsys=files_and_rpak
+// @decomp va=0x1403a9120 symbol=DeactivateColorLookup status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void DeactivateColorLookup(CorrectionSystem* list, int id, bool reset)
 {
     if (ColorLookup* item = list->Find(id))
@@ -90,7 +91,7 @@ extern "C" void RefreshColorLookups_1403a8990(CorrectionSystem*);
 extern "C" void ResetLookup_1403A9A10(CorrectionSystem*, int);
 extern "C" void LoadLookup_1403A91A0(CorrectionSystem*, int, const char*);
 
-// @decomp va=0x1403a8e50 symbol=RaiseLookupWeight status=matched subsys=files_and_rpak
+// @decomp va=0x1403a8e50 symbol=RaiseLookupWeight status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void RaiseLookupWeight(CorrectionSystem* list, int id, float weight)
 {
     ColorLookup* item = list->FindByHandle(id);
@@ -99,14 +100,14 @@ extern "C" DECOMP_NOINLINE void RaiseLookupWeight(CorrectionSystem* list, int id
     RefreshColorLookups_1403a8990(list);
 }
 
-// @decomp va=0x1403a88f0 symbol=ResetDefaultLookup status=matched subsys=files_and_rpak
+// @decomp va=0x1403a88f0 symbol=ResetDefaultLookup status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ResetDefaultLookup(CorrectionSystem* list)
 {
     if (list->FindByHandle(list->defaultHandle))
         ResetLookup_1403A9A10(list, list->defaultHandle);
 }
 
-// @decomp va=0x1403a87c0 symbol=LoadDefaultLookup status=matched subsys=files_and_rpak
+// @decomp va=0x1403a87c0 symbol=LoadDefaultLookup status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void LoadDefaultLookup(CorrectionSystem* list, const char* name)
 {
     if (list->FindByHandle(list->defaultHandle))

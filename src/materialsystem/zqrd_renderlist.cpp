@@ -1,3 +1,4 @@
+// Rendering: clears and deletes a render list object.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -21,7 +22,7 @@ extern "C" void ClearList_1403D5BC0(RenderList*);
 extern "C" void SizedDelete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x1403d5920 symbol=DeleteRenderList_1403D5920 status=matched name=sub_1403d5920 subsys=rendering
+// @decomp va=0x1403d5920 symbol=DeleteRenderList_1403D5920 status=cleaned name=DeleteRenderList subsys=rendering
 extern "C" DECOMP_NOINLINE RenderList* DeleteRenderList_1403D5920(RenderList* list, unsigned flags)
 {
     list->methods = g_RenderListMethods_14135C9A0;

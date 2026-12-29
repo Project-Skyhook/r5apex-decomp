@@ -1,3 +1,4 @@
+// Server script binding: returns an entity's normalized health fraction.
 // @decomp-flags /fp:precise
 #include "vscript/script_instance.h"
 
@@ -5,7 +6,7 @@ using namespace ScriptBinding;
 extern "C" SQTypeTag g_entityClass_1423A29D0;
 extern "C" void Error_1408DDB70(const char*, ...);
 
-// @decomp va=0x140c84580 symbol=ScriptGetHealthFrac_140C84580 status=matched name=sub_140c84580 subsys=server_and_world
+// @decomp va=0x140c84580 symbol=ScriptGetHealthFrac_140C84580 status=cleaned name=ScriptGetHealthFrac subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptGetHealthFrac_140C84580(VM* vm)
 {
     Value arg = vm->args[1];

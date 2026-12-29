@@ -1,3 +1,4 @@
+// Particles/physics: initializes joint motor range entries.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -73,7 +74,7 @@ struct Joint
 }
 using namespace JointMotors;
 
-// @decomp va=0x140f74c10 symbol=InitJointMotors_140F74C10 status=matched name=sub_140f74c10 subsys=particles
+// @decomp va=0x140f74c10 symbol=InitJointMotors_140F74C10 status=cleaned name=InitJointMotors subsys=particles
 extern "C" DECOMP_NOINLINE void InitJointMotors_140F74C10(Joint* self)
 {
     const float infinity = Infinity_14172C0E8;

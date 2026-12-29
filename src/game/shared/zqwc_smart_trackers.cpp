@@ -1,3 +1,4 @@
+// Shared weapons: SmartAmmo_GetNumTrackersOnEntity script binding.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -46,7 +47,7 @@ extern "C" Globals* g_Globals_14171F448;
 extern "C" void Warning_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x1409f8bd0 symbol=SmartAmmo_GetNumTrackersOnEntity_1409F8BD0 status=matched name=sub_1409f8bd0 subsys=weapons_and_combat
+// @decomp va=0x1409f8bd0 symbol=SmartAmmo_GetNumTrackersOnEntity_1409F8BD0 status=cleaned name=SmartAmmo_GetNumTrackersOnEntity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SmartAmmo_GetNumTrackersOnEntity_1409F8BD0(Weapon* weapon, Entity* entity)
 {
     if (!weapon)

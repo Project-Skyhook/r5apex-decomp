@@ -1,3 +1,4 @@
+// Animation: pushes entity attachment entries into a Squirrel array.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -114,7 +115,7 @@ struct State
 };
 }
 
-// @decomp va=0x1407d03e0 symbol=GetAttachments_1407D03E0 status=matched name=sub_1407d03e0 subsys=animation
+// @decomp va=0x1407d03e0 symbol=GetAttachments_1407D03E0 status=cleaned name=GetAttachments_7D03E0 subsys=animation
 extern "C" DECOMP_NOINLINE int GetAttachments_1407D03E0(State* self, SQVM* vm)
 {
     NewArray_141062040(vm, 0);
@@ -135,7 +136,7 @@ extern "C" DECOMP_NOINLINE int GetAttachments_1407D03E0(State* self, SQVM* vm)
     return 1;
 }
 
-// @decomp va=0x1407d0590 symbol=GetAttachments_1407D0590 status=matched name=sub_1407d0590 subsys=animation
+// @decomp va=0x1407d0590 symbol=GetAttachments_1407D0590 status=cleaned name=GetAttachments_7D0590 subsys=animation
 extern "C" DECOMP_NOINLINE int GetAttachments_1407D0590(State* self, SQVM* vm)
 {
     NewArray_141062040(vm, 0);

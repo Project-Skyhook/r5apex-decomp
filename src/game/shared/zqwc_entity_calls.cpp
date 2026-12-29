@@ -1,3 +1,4 @@
+// Shared weapons: script bindings applying a float parameter to an entity.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -5,7 +6,7 @@ extern "C" SQTypeTag g_entityClass_141F30CF0;
 extern "C" void ApplyEntity_140A54FA0(void*, void*, float);
 extern "C" void ApplyEntity_140A55800(void*, void*, float);
 
-// @decomp va=0x140a65ab0 symbol=ScriptApplyEntity_140A65AB0 status=matched name=sub_140a65ab0 subsys=weapons_and_combat
+// @decomp va=0x140a65ab0 symbol=ScriptApplyEntity_140A65AB0 status=cleaned name=ScriptApplyEntity_A65AB0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptApplyEntity_140A65AB0(VM* vm)
 {
     void* receiver;
@@ -19,7 +20,7 @@ extern "C" DECOMP_NOINLINE int ScriptApplyEntity_140A65AB0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140a65780 symbol=ScriptApplyEntity_140A65780 status=matched name=sub_140a65780 subsys=weapons_and_combat
+// @decomp va=0x140a65780 symbol=ScriptApplyEntity_140A65780 status=cleaned name=ScriptApplyEntity_A65780 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptApplyEntity_140A65780(VM* vm)
 {
     void* receiver;

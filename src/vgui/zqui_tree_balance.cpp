@@ -1,3 +1,4 @@
+// VGui: red-black tree rebalance helper after node insertion.
 // @decomp-ltcg
 // @decomp-remove-flag /GT
 // @decomp-flags /GA
@@ -70,7 +71,7 @@ static DECOMP_NOINLINE void RotateRight_14053C5B0(Context, IdxT x)
 }
 }
 
-// @decomp va=0x14053c2a0 symbol=BalanceTree_14053C2A0 status=matched name=sub_14053c2a0 subsys=vgui_and_input
+// @decomp va=0x14053c2a0 symbol=BalanceTree_14053C2A0 status=cleaned name=BalanceTree subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void BalanceTree_14053C2A0(void*, IdxT elem)
 {
     Context self;

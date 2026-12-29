@@ -1,3 +1,4 @@
+// VGui: panel sibling navigation, width/height setters, and EditablePanel traversal.
 #include "tier0/platform.h"
 
 namespace
@@ -49,7 +50,7 @@ extern "C" PanelManager* g_PanelManager_14D40B358;
 }
 
 
-// @decomp va=0x1404C8480 symbol=Panel_Next_1404C8480 status=matched name=Panel_Next_1404C8480 subsys=vgui_and_input
+// @decomp va=0x1404C8480 symbol=Panel_Next_1404C8480 status=cleaned name=Panel_Next subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* Panel_Next_1404C8480(Panel* panel)
 {
     auto parent = panel->methods->Parent(panel);
@@ -61,7 +62,7 @@ extern "C" DECOMP_NOINLINE void* Panel_Next_1404C8480(Panel* panel)
     return parent;
 }
 
-// @decomp va=0x1404C8500 symbol=Panel_Previous_1404C8500 status=matched name=Panel_Previous_1404C8500 subsys=vgui_and_input
+// @decomp va=0x1404C8500 symbol=Panel_Previous_1404C8500 status=cleaned name=Panel_Previous subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* Panel_Previous_1404C8500(Panel* panel)
 {
     auto parent = panel->methods->Parent(panel);
@@ -73,7 +74,7 @@ extern "C" DECOMP_NOINLINE void* Panel_Previous_1404C8500(Panel* panel)
     return parent;
 }
 
-// @decomp va=0x1404C8CD0 symbol=Panel_SetWide_1404C8CD0 status=matched name=Panel_SetWide_1404C8CD0 subsys=vgui_and_input
+// @decomp va=0x1404C8CD0 symbol=Panel_SetWide_1404C8CD0 status=cleaned name=Panel_SetWide subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_SetWide_1404C8CD0(Panel* panel, int value)
 {
     int wide, tall;
@@ -83,7 +84,7 @@ extern "C" DECOMP_NOINLINE void Panel_SetWide_1404C8CD0(Panel* panel, int value)
     manager->methods->SetSize(manager, panel->methods->Handle(panel), value, original);
 }
 
-// @decomp va=0x1404C8D80 symbol=Panel_SetTall_1404C8D80 status=matched name=Panel_SetTall_1404C8D80 subsys=vgui_and_input
+// @decomp va=0x1404C8D80 symbol=Panel_SetTall_1404C8D80 status=cleaned name=Panel_SetTall subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_SetTall_1404C8D80(Panel* panel, int value)
 {
     int wide, tall;
@@ -93,7 +94,7 @@ extern "C" DECOMP_NOINLINE void Panel_SetTall_1404C8D80(Panel* panel, int value)
     manager->methods->SetSize(manager, panel->methods->Handle(panel), original, value);
 }
 
-// @decomp va=0x14049F770 symbol=EditablePanel_Previous_14049F770 status=matched name=EditablePanel_Previous_14049F770 subsys=vgui_and_input
+// @decomp va=0x14049F770 symbol=EditablePanel_Previous_14049F770 status=cleaned name=EditablePanel_Previous subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool EditablePanel_Previous_14049F770(Panel* panel, void* handle)
 {
     bool result = panel->group.methods->Previous(&panel->group, handle);
@@ -106,7 +107,7 @@ extern "C" DECOMP_NOINLINE bool EditablePanel_Previous_14049F770(Panel* panel, v
     return result;
 }
 
-// @decomp va=0x14049F810 symbol=EditablePanel_Next_14049F810 status=matched name=EditablePanel_Next_14049F810 subsys=vgui_and_input
+// @decomp va=0x14049F810 symbol=EditablePanel_Next_14049F810 status=cleaned name=EditablePanel_Next subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool EditablePanel_Next_14049F810(Panel* panel, void* handle)
 {
     bool result = panel->group.methods->Next(&panel->group, handle);

@@ -1,3 +1,4 @@
+// Filesystem: destroys element arrays in search/container records.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -59,7 +60,7 @@ struct Vector
 extern "C" void FreeStorage_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x14038d200 symbol=DestroyElements_14038D200 status=matched subsys=files_and_rpak
+// @decomp va=0x14038d200 symbol=DestroyElements_14038D200 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void DestroyElements_14038D200(Vector* list)
 {
     for (int i = 0; i < list->count; ++i)

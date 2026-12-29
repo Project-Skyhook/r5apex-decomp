@@ -1,3 +1,4 @@
+// VGui: panel string, notification, setting, caption grip, parent, and menu bar helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -77,7 +78,7 @@ struct Editable : Panel
 };
 }
 
-// @decomp va=0x1404c3750 symbol=Panel_GetString_1404C3750 status=matched name=Panel_GetString_1404C3750 subsys=vgui_and_input
+// @decomp va=0x1404c3750 symbol=Panel_GetString_1404C3750 status=cleaned name=Panel_GetString subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE char* Panel_GetString_1404C3750(byte* panel)
 {
     auto text = reinterpret_cast<StringBuffer*>(panel + 0x70);
@@ -97,7 +98,7 @@ extern "C" DECOMP_NOINLINE char* Panel_GetString_1404C3750(byte* panel)
     return text->data;
 }
 
-// @decomp va=0x1404cc640 symbol=Panel_NotifyPair_1404CC640 status=matched name=Panel_NotifyPair_1404CC640 subsys=vgui_and_input
+// @decomp va=0x1404cc640 symbol=Panel_NotifyPair_1404CC640 status=cleaned name=Panel_NotifyPair subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_NotifyPair_1404CC640(byte* self, void* event)
 {
     auto current = reinterpret_cast<Panel**>(self + 0x150);
@@ -106,7 +107,7 @@ extern "C" DECOMP_NOINLINE void Panel_NotifyPair_1404CC640(byte* self, void* eve
             (*current)->methods->Notify(*current, event);
 }
 
-// @decomp va=0x14049f320 symbol=Panel_ApplySetting_14049F320 status=matched name=Panel_ApplySetting_14049F320 subsys=vgui_and_input
+// @decomp va=0x14049f320 symbol=Panel_ApplySetting_14049F320 status=cleaned name=Panel_ApplySetting subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_ApplySetting_14049F320(Editable* panel)
 {
     if (panel->key)
@@ -117,7 +118,7 @@ extern "C" DECOMP_NOINLINE void Panel_ApplySetting_14049F320(Editable* panel)
     }
 }
 
-// @decomp va=0x1404a2920 symbol=CaptionGrip_Release_1404A2920 status=matched name=CaptionGrip_Release_1404A2920 subsys=vgui_and_input
+// @decomp va=0x1404a2920 symbol=CaptionGrip_Release_1404A2920 status=cleaned name=CaptionGrip_Release subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void CaptionGrip_Release_1404A2920(CaptionGrip* grip)
 {
     if (grip->tooltip)
@@ -131,7 +132,7 @@ extern "C" DECOMP_NOINLINE void CaptionGrip_Release_1404A2920(CaptionGrip* grip)
     grip->parent->methods->Release(grip->parent);
 }
 
-// @decomp va=0x1404c4cd0 symbol=Panel_HasParent_1404C4CD0 status=matched name=Panel_HasParent_1404C4CD0 subsys=vgui_and_input
+// @decomp va=0x1404c4cd0 symbol=Panel_HasParent_1404C4CD0 status=cleaned name=Panel_HasParent subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool Panel_HasParent_1404C4CD0(Panel* panel, void* parent)
 {
     if (!parent)
@@ -140,7 +141,7 @@ extern "C" DECOMP_NOINLINE bool Panel_HasParent_1404C4CD0(Panel* panel, void* pa
     return manager->methods->HasParent(manager, panel->methods->Handle(panel), parent);
 }
 
-// @decomp va=0x1404bb310 symbol=MenuBar_GetContentSize_1404BB310 status=matched name=MenuBar_GetContentSize_1404BB310 subsys=vgui_and_input
+// @decomp va=0x1404bb310 symbol=MenuBar_GetContentSize_1404BB310 status=cleaned name=MenuBar_GetContentSize subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void MenuBar_GetContentSize_1404BB310(MenuBar* bar, int& __restrict width, int& height)
 {
     int w, h;

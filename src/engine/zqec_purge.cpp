@@ -1,3 +1,4 @@
+// Engine core: purges all nodes and releases backing storage of an engine tree.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include <intrin.h>
@@ -98,7 +99,7 @@ inline void RemoveAllNodes(Tree* tree)
 }
 using namespace EngineTreeStorage;
 
-// @decomp va=0x14026a4f0 symbol=EnginePurgeTree_14026A4F0 status=matched name=EnginePurgeTree subsys=engine_core
+// @decomp va=0x14026a4f0 symbol=EnginePurgeTree_14026A4F0 status=cleaned name=EnginePurgeTree subsys=engine_core
 extern "C" __declspec(noinline) void EnginePurgeTree_14026A4F0(Tree* tree)
 {
     RemoveAllNodes(tree);

@@ -1,3 +1,4 @@
+// Client entities: per-frame C_Player update helper.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -73,7 +74,7 @@ static FORCEINLINE void *Resolve(const unsigned &handle)
     return entry.serial == handle >> 16 ? entry.entity : nullptr;
 }
 
-// @decomp va=0x140670770 symbol=UpdatePlayer_140670770 status=matched name=C_Player::vfunc_6 subsys=client_entities
+// @decomp va=0x140670770 symbol=UpdatePlayer_140670770 status=cleaned name=C_Player::UpdatePlayer subsys=client_entities
 extern "C" void UpdatePlayer_140670770(Networkable *self,int type)
 {
     Player *player = reinterpret_cast<Player*>(reinterpret_cast<byte*>(self) - 24);

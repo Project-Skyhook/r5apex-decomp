@@ -1,3 +1,4 @@
+// Particles/game: registers a game system in frame and update vectors.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -83,7 +84,7 @@ static FORCEINLINE void Append(SystemVector& list, GameSystem* system)
     list.entries[index] = system;
 }
 
-// @decomp va=0x140bbf1b0 symbol=AddGameSystem_140BBF1B0 status=matched name=sub_140bbf1b0 subsys=particles
+// @decomp va=0x140bbf1b0 symbol=AddGameSystem_140BBF1B0 status=cleaned name=AddGameSystem subsys=particles
 extern "C" DECOMP_NOINLINE void AddGameSystem_140BBF1B0(GameSystem* system)
 {
     Append(g_Systems_142371A98, system);

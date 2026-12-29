@@ -1,3 +1,4 @@
+// HUD panels: updates a fraction value with panel index validation.
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 extern "C" void Warning_1408DDB70(const char*, ...);
@@ -25,13 +26,13 @@ FORCEINLINE void SetFraction(byte* self, int index, float value)
 }
 }
 
-// @decomp va=0x14096c040 symbol=Hud_SetFraction_14096C040 status=matched name=Hud_SetFraction_14096C040 subsys=hud_and_rui
+// @decomp va=0x14096c040 symbol=Hud_SetFraction_14096C040 status=cleaned name=Hud_SetFraction_96C040 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void Hud_SetFraction_14096C040(byte* self, int index, float value)
 {
     SetFraction<0x14a4>(self, index, value);
 }
 
-// @decomp va=0x14096c0a0 symbol=Hud_SetFraction_14096C0A0 status=matched name=Hud_SetFraction_14096C0A0 subsys=hud_and_rui
+// @decomp va=0x14096c0a0 symbol=Hud_SetFraction_14096C0A0 status=cleaned name=Hud_SetFraction_96C0A0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void Hud_SetFraction_14096C0A0(byte* self, int index, float value)
 {
     SetFraction<0x14c0>(self, index, value);

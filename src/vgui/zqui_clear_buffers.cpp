@@ -1,3 +1,4 @@
+// VGui: clears panel backing buffers.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -30,7 +31,7 @@ struct PanelBuffers
 };
 }
 
-// @decomp va=0x140489ff0 symbol=ClearPanelBuffers_140489ff0 status=matched name=sub_140489ff0 subsys=vgui_and_input
+// @decomp va=0x140489ff0 symbol=ClearPanelBuffers_140489ff0 status=cleaned name=ClearPanelBuffers subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ClearPanelBuffers_140489ff0(PanelBuffers* buffers)
 {
     for (int index = buffers->count - 1; index >= 0; --index)

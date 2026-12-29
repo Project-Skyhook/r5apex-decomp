@@ -1,3 +1,4 @@
+// Server AI: dispatches a schedule selector callback and logs non-silent selections.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -38,7 +39,7 @@ static FORCEINLINE void PushSelection(NPC* self, uint64 const* selection)
     self->selections[index] = *selection;
 }
 
-// @decomp va=0x140edd0b0 symbol=RunScheduleSelector status=matched name=shared_vfunc_edd0b0 subsys=ai_and_nav
+// @decomp va=0x140edd0b0 symbol=RunScheduleSelector status=cleaned name=RunScheduleSelector subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int RunScheduleSelector(NPC* self, const ScheduleSelector* selector)
 {
     const Callback callback = g_scheduleCallbacks[selector->index];

@@ -3,7 +3,7 @@
 
 extern "C" bool UsesAlternateActivities_140A57D60(void* weapon);
 
-// @decomp va=0x140a57dc0 symbol=TranslateWeaponActivity_140A57DC0 status=matched name=sub_140a57dc0 subsys=weapons_and_combat
+// @decomp va=0x140a57dc0 symbol=TranslateWeaponActivity_140A57DC0 status=cleaned name=TranslateWeaponActivity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int TranslateWeaponActivity_140A57DC0(void* weapon, int activity)
 {
     if (UsesAlternateActivities_140A57D60(weapon))

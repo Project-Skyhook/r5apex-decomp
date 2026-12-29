@@ -1,3 +1,4 @@
+// VGui: resolves panel navigation targets.
 #include <emmintrin.h>
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -100,7 +101,7 @@ static FORCEINLINE Panel* Resolve(Panel* self, Handle& handle)
 }
 }
 
-// @decomp va=0x1404d3bf0 symbol=GetNavTarget_1404D3BF0 status=matched name=sub_1404d3bf0 subsys=vgui_and_input
+// @decomp va=0x1404d3bf0 symbol=GetNavTarget_1404D3BF0 status=cleaned name=GetNavTarget_4D3BF0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* GetNavTarget_1404D3BF0(Panel* self, int depth)
 {
     Handle& handle = self->links[2].target;
@@ -110,7 +111,7 @@ extern "C" DECOMP_NOINLINE Panel* GetNavTarget_1404D3BF0(Panel* self, int depth)
     return next;
 }
 
-// @decomp va=0x1404d3e40 symbol=GetNavTarget_1404D3E40 status=matched name=sub_1404d3e40 subsys=vgui_and_input
+// @decomp va=0x1404d3e40 symbol=GetNavTarget_1404D3E40 status=cleaned name=GetNavTarget_4D3E40 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* GetNavTarget_1404D3E40(Panel* self, int depth)
 {
     Handle& handle = self->links[3].target;

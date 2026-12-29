@@ -1,3 +1,4 @@
+// Squirrel VM bindings for querying entity pairs, positions, and named values.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -22,7 +23,7 @@ static FORCEINLINE int QueryPair(VM* vm, Method method)
 
 extern "C" float EntityMethod_14103FDC0(void*, void*, const char*, float);
 
-// @decomp va=0x141044a90 symbol=SQ_QueryPair_141044A90 status=matched subsys=audio_and_miles
+// @decomp va=0x141044a90 symbol=SQ_QueryPair_141044A90 status=cleaned subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_QueryPair_141044A90(VM* vm)
 {
     return QueryPair(vm, EntityMethod_14103FDC0);
@@ -30,7 +31,7 @@ extern "C" DECOMP_NOINLINE int SQ_QueryPair_141044A90(VM* vm)
 
 extern "C" float EntityMethod_141040B80(void*, void*, const char*, float);
 
-// @decomp va=0x1410451a0 symbol=SQ_QueryPair_1410451A0 status=matched subsys=audio_and_miles
+// @decomp va=0x1410451a0 symbol=SQ_QueryPair_1410451A0 status=cleaned subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_QueryPair_1410451A0(VM* vm)
 {
     return QueryPair(vm, EntityMethod_141040B80);
@@ -38,7 +39,7 @@ extern "C" DECOMP_NOINLINE int SQ_QueryPair_1410451A0(VM* vm)
 
 extern "C" float EntityMethod_1410408D0(void*, void*, const char*, float);
 
-// @decomp va=0x1410452a0 symbol=SQ_QueryPair_1410452A0 status=matched subsys=audio_and_miles
+// @decomp va=0x1410452a0 symbol=SQ_QueryPair_1410452A0 status=cleaned subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_QueryPair_1410452A0(VM* vm)
 {
     return QueryPair(vm, EntityMethod_1410408D0);
@@ -60,7 +61,7 @@ static FORCEINLINE int QueryIndexed(VM* vm, Method method)
 
 extern "C" float EntityMethod_141041160(void*, const char*, int);
 
-// @decomp va=0x141044fe0 symbol=SQ_QueryIndexed_141044FE0 status=matched subsys=audio_and_miles
+// @decomp va=0x141044fe0 symbol=SQ_QueryIndexed_141044FE0 status=cleaned subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_QueryIndexed_141044FE0(VM* vm)
 {
     return QueryIndexed(vm, EntityMethod_141041160);
@@ -68,7 +69,7 @@ extern "C" DECOMP_NOINLINE int SQ_QueryIndexed_141044FE0(VM* vm)
 
 extern "C" float EntityMethod_141040DC0(void*, const char*, int);
 
-// @decomp va=0x1410450c0 symbol=SQ_QueryIndexed_1410450C0 status=matched subsys=audio_and_miles
+// @decomp va=0x1410450c0 symbol=SQ_QueryIndexed_1410450C0 status=cleaned subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_QueryIndexed_1410450C0(VM* vm)
 {
     return QueryIndexed(vm, EntityMethod_141040DC0);
@@ -90,7 +91,7 @@ static FORCEINLINE int QueryScaled(VM* vm, Method method)
 
 extern "C" float EntityMethod_141040660(void*, const char*, float);
 
-// @decomp va=0x1410453a0 symbol=SQ_QueryScaled_1410453A0 status=matched subsys=audio_and_miles
+// @decomp va=0x1410453a0 symbol=SQ_QueryScaled_1410453A0 status=cleaned subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_QueryScaled_1410453A0(VM* vm)
 {
     return QueryScaled(vm, EntityMethod_141040660);
@@ -111,7 +112,7 @@ static FORCEINLINE int QueryNamed(VM* vm, Method method)
 
 extern "C" float EntityMethod_141040420(void*, const char*);
 
-// @decomp va=0x141045480 symbol=SQ_QueryNamed_141045480 status=matched subsys=audio_and_miles
+// @decomp va=0x141045480 symbol=SQ_QueryNamed_141045480 status=cleaned subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_QueryNamed_141045480(VM* vm)
 {
     return QueryNamed(vm, EntityMethod_141040420);
@@ -133,7 +134,7 @@ static FORCEINLINE int QueryPosition(VM* vm, Method method)
 
 extern "C" float EntityMethod_141041BF0(int, const void*, void*, const char*);
 
-// @decomp va=0x141044e20 symbol=SQ_QueryPosition_141044E20 status=matched subsys=audio_and_miles
+// @decomp va=0x141044e20 symbol=SQ_QueryPosition_141044E20 status=cleaned subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_QueryPosition_141044E20(VM* vm)
 {
     return QueryPosition(vm, EntityMethod_141041BF0);
@@ -141,7 +142,7 @@ extern "C" DECOMP_NOINLINE int SQ_QueryPosition_141044E20(VM* vm)
 
 extern "C" float EntityMethod_141041930(int, const void*, void*, const char*);
 
-// @decomp va=0x141044f00 symbol=SQ_QueryPosition_141044F00 status=matched subsys=audio_and_miles
+// @decomp va=0x141044f00 symbol=SQ_QueryPosition_141044F00 status=cleaned subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_QueryPosition_141044F00(VM* vm)
 {
     return QueryPosition(vm, EntityMethod_141041930);

@@ -1,3 +1,4 @@
+// Client entities: constructs and wires vtables for a client overlay object.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ FORCEINLINE void InitializeLayer(AnimationLayer& layer)
 }
 }
 
-// @decomp va=0x1405fcd60 symbol=InitOverlay_1405FCD60 status=matched name=sub_1405fcd60 subsys=client_entities
+// @decomp va=0x1405fcd60 symbol=InitOverlay_1405FCD60 status=cleaned name=InitOverlay subsys=client_entities
 extern "C" DECOMP_NOINLINE void* InitOverlay_1405FCD60(void* __restrict storage)
 {
     auto* entity = static_cast<OverlayEntity*>(storage);

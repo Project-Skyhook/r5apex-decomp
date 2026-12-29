@@ -1,3 +1,4 @@
+// Engine movie playback: initializes stream metadata fields.
 #include "tier0/platform.h"
 
 struct StreamInfo
@@ -11,7 +12,7 @@ struct StreamInfo
     int count;
 };
 
-// @decomp va=0x1402b34d0 symbol=InitStreamInfo_1402B34D0 status=matched name=InitStreamInfo subsys=engine_core
+// @decomp va=0x1402b34d0 symbol=InitStreamInfo_1402B34D0 status=cleaned name=InitStreamInfo subsys=engine_core
 extern "C" NOINLINE StreamInfo *InitStreamInfo_1402B34D0(StreamInfo *info)
 {
     info->reserved[0] = 0;

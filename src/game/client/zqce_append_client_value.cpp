@@ -95,7 +95,7 @@ struct TailVector
 
 extern "C" void* g_ClientValue_1693BCEA8;
 
-// @decomp va=0x14091d550 symbol=AppendClientValue_14091D550 status=matched subsys=client_entities
+// @decomp va=0x14091d550 symbol=AppendClientValue_14091D550 status=cleaned subsys=client_entities
 extern "C" void AppendClientValue_14091D550(TailVector<8>* __restrict self)
 {
     void* value = g_ClientValue_1693BCEA8;

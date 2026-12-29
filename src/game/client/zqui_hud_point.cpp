@@ -1,3 +1,4 @@
+// HUD entities: updates a point push state from globals.
 #include "tier0/platform.h"
 namespace
 {
@@ -18,7 +19,7 @@ extern "C" Globals* g_Globals_14171F448;
 extern "C" void BaseUpdate_14061DE50(byte*, int);
 }
 
-// @decomp va=0x140951c90 symbol=PointPush_Update_140951C90 status=matched name=PointPush_Update_140951C90 subsys=hud_and_rui
+// @decomp va=0x140951c90 symbol=PointPush_Update_140951C90 status=cleaned name=PointPush_Update subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void PointPush_Update_140951C90(byte* networkable, int type)
 {
     BaseUpdate_14061DE50(networkable, type);

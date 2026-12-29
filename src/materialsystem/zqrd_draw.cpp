@@ -1,3 +1,4 @@
+// Rendering: dispatches four-texture and downsample draw passes.
 #include "tier0/platform.h"
 
 namespace
@@ -94,7 +95,7 @@ static FORCEINLINE void BindShaderPair()
         g_Context_14D3F7F10->methods->SetPsShader(g_Context_14D3F7F10, g_CurrentPsShader_163F151D0, nullptr, 0);
 }
 
-// @decomp va=0x14041eba0 symbol=DrawDownsample4x4_14041EBA0 status=matched name=sub_14041eba0 subsys=rendering
+// @decomp va=0x14041eba0 symbol=DrawDownsample4x4_14041EBA0 status=cleaned name=DrawDownsample4x4 subsys=rendering
 extern "C" DECOMP_NOINLINE u32 DrawDownsample4x4_14041EBA0(void*, void*, void*, DrawState* state)
 {
     BindShaderPair();
@@ -102,7 +103,7 @@ extern "C" DECOMP_NOINLINE u32 DrawDownsample4x4_14041EBA0(void*, void*, void*, 
     return static_cast<u32>(state->combo);
 }
 
-// @decomp va=0x14041c3c0 symbol=DrawFourTextures_14041C3C0 status=matched name=sub_14041c3c0 subsys=rendering
+// @decomp va=0x14041c3c0 symbol=DrawFourTextures_14041C3C0 status=cleaned name=DrawFourTextures subsys=rendering
 extern "C" DECOMP_NOINLINE u32 DrawFourTextures_14041C3C0(void*, void*, void*, DrawState* state)
 {
     Shader_BindTextures_1404132D0(state->textureHandles, 4);
@@ -110,7 +111,7 @@ extern "C" DECOMP_NOINLINE u32 DrawFourTextures_14041C3C0(void*, void*, void*, D
     return static_cast<u32>(state->combo);
 }
 
-// @decomp va=0x14041f200 symbol=DrawDownsample_14041F200 status=matched name=sub_14041f200 subsys=rendering
+// @decomp va=0x14041f200 symbol=DrawDownsample_14041F200 status=cleaned name=DrawDownsample subsys=rendering
 extern "C" DECOMP_NOINLINE u64 DrawDownsample_14041F200(void*, void*, void*, DrawState* state)
 {
     BindShaderPair();

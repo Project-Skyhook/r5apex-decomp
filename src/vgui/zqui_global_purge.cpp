@@ -1,3 +1,4 @@
+// VGui: purges nodes from the global VGui CUtlRBTree.
 // @decomp-ltcg
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
@@ -71,7 +72,7 @@ static DECOMP_NOINLINE Node* TreeLinks_1404A10D0(TreeType*, Index index)
 
 }
 
-// @decomp va=0x1404a0d80 symbol=PurgeTree_1404A0D80 status=matched name=sub_1404a0d80 subsys=vgui_and_input
+// @decomp va=0x1404a0d80 symbol=PurgeTree_1404A0D80 status=cleaned name=PurgeTree subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void PurgeTree_1404A0D80()
 {
     FreeGlobalValues<g_Tree_141F0A500, TreeClear_1404A0F90>();

@@ -1,3 +1,4 @@
+// Particles/script: registers the landing mode script binding.
 #include <intrin.h>
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
@@ -51,7 +52,7 @@ static FORCEINLINE void* Append(Arguments& args, int value)
 }
 
 
-// @decomp va=0x140BFEAB0 symbol=RegisterLandingMode_140BFEAB0 status=matched name=sub_140BFEAB0 subsys=particles
+// @decomp va=0x140BFEAB0 symbol=RegisterLandingMode_140BFEAB0 status=cleaned name=RegisterLandingMode subsys=particles
 extern "C" DECOMP_NOINLINE void RegisterLandingMode_140BFEAB0()
 {
     using namespace ServerFreefallScript;

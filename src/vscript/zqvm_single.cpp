@@ -154,6 +154,6 @@ namespace OriginSingle
     extern void Ctor_1410eae40(void*);
 
     extern const char vtbl_1412a78c0[];
-    // @decomp va=0x1410a6500 symbol=??0?$ReqObj1@$1?vtbl_1412a78c0@OriginSingle@@3QBDB$07$1?Ctor_1401f8f90@2@YAXPEAX@Z$0CA@$1?Ctor_1410ea730@2@YAX0@Z@OriginSingle@@QEAA@PEBDPEAX@Z status=matched name=Origin::LSXRequest::Ctor_a6500 subsys=squirrel_vm
+    // @decomp va=0x1410a6500 symbol=??0?$ReqObj1@$1?vtbl_1412a78c0@OriginSingle@@3QBDB$07$1?Ctor_1401f8f90@2@YAXPEAX@Z$0CA@$1?Ctor_1410ea730@2@YAX0@Z@OriginSingle@@QEAA@PEBDPEAX@Z status=cleaned name=Origin::LSXRequest::Ctor_a6500 subsys=squirrel_vm
     template ReqObj1<vtbl_1412a78c0, 0x8, Ctor_1401f8f90, 0x20, Ctor_1410ea730>::ReqObj1(const char*, void*);
 }

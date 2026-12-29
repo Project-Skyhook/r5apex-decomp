@@ -1,3 +1,4 @@
+// Server AI navigation: records a timestamped NPC position history entry.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -40,7 +41,7 @@ extern "C" Globals* __restrict gpGlobals_14D4EC368;
 extern "C" Setting* g_setting_1427BCF38;
 }
 
-// @decomp va=0x140f1ce90 symbol=RecordPosition_140F1CE90 status=matched name=sub_140f1ce90 subsys=ai_and_nav
+// @decomp va=0x140f1ce90 symbol=RecordPosition_140F1CE90 status=cleaned name=RecordPosition subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void RecordPosition_140F1CE90(History* history, const Vector& point, int type, int id)
 {
     if (g_setting_1427BCF38->value)

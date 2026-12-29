@@ -95,7 +95,7 @@ struct TailVector
 
 extern "C" void FlushMessages_140598B00(u8*);
 
-// @decomp va=0x140598e10 symbol=AppendListener_140598E10 status=matched name=sub_140598e10 subsys=physics
+// @decomp va=0x140598e10 symbol=AppendListener_140598E10 status=cleaned name=AppendListener subsys=physics
 extern "C" DECOMP_NOINLINE void AppendListener_140598E10(u8* __restrict self, void* value)
 {
     auto* vector = reinterpret_cast<TailVector<8>*>(self + 0x28);

@@ -1,3 +1,4 @@
+// Engine core: destructors for heap-allocated owner objects.
 #include "tier0/platform.h"
 
 namespace
@@ -31,7 +32,7 @@ static FORCEINLINE void Free(void *ptr)
 }
 }
 
-// @decomp va=0x14045d340 symbol=DeleteOwner_14045D340 status=matched name=DeleteOwner_14045D340 subsys=engine_core
+// @decomp va=0x14045d340 symbol=DeleteOwner_14045D340 status=cleaned name=DeleteOwner_45D340 subsys=engine_core
 extern "C" NOINLINE Owner *DeleteOwner_14045D340(Owner *self, u32 flags)
 {
     self->vtable = g_Vtable_141369C78;
@@ -42,7 +43,7 @@ extern "C" NOINLINE Owner *DeleteOwner_14045D340(Owner *self, u32 flags)
     return self;
 }
 
-// @decomp va=0x140464110 symbol=DeleteOwner_140464110 status=matched name=DeleteOwner_140464110 subsys=engine_core
+// @decomp va=0x140464110 symbol=DeleteOwner_140464110 status=cleaned name=DeleteOwner_464110 subsys=engine_core
 extern "C" NOINLINE Owner *DeleteOwner_140464110(Owner *self, u32 flags)
 {
     self->vtable = g_Vtable_14136B480;

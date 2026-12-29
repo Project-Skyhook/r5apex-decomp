@@ -1,3 +1,4 @@
+// Squirrel VM: appends source line info records during compilation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -22,7 +23,7 @@ struct FuncState
 extern "C" void* SQ_Realloc(void*, unsigned, unsigned, int);
 }
 
-// @decomp va=0x141086570 symbol=AddLineInfo_141086570 status=matched name=sub_141086570 subsys=squirrel_vm
+// @decomp va=0x141086570 symbol=AddLineInfo_141086570 status=cleaned name=AddLineInfo subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void AddLineInfo_141086570(FuncState* state, int line, bool force)
 {
     if (state->lastLine != line || force)

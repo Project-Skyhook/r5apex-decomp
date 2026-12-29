@@ -1,3 +1,4 @@
+// Network: finalizes and dispatches the active filtered user message.
 // @decomp-ltcg
 #include "tier0/platform.h"
 #include <string.h>
@@ -51,7 +52,7 @@ extern "C" byte g_Server_16073AE00[];
 extern "C" void SendFiltered_140312760(int, UserMessage*, Filter*);
 extern "C" void SendAll_140312470(void*, UserMessage*, bool, bool);
 
-// @decomp va=0x140314760 symbol=MessageEnd_140314760 status=matched name=MessageEnd subsys=network
+// @decomp va=0x140314760 symbol=MessageEnd_140314760 status=cleaned name=MessageEnd subsys=network
 extern "C" DECOMP_NOINLINE void MessageEnd_140314760(void*)
 {
     auto& state = g_State_141843660;

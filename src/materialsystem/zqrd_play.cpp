@@ -26,7 +26,7 @@ struct ReadView
 
 using namespace QueuedRender;
 
-// @decomp va=0x14054c4d0 symbol=Play_14054C4D0 status=matched name=sub_14054c4d0 subsys=physics
+// @decomp va=0x14054c4d0 symbol=Play_14054C4D0 status=cleaned name=Play subsys=physics
 extern "C" DECOMP_NOINLINE void Play_14054C4D0(CommandBuffer* buffer)
 {
     struct Command
@@ -45,7 +45,7 @@ extern "C" DECOMP_NOINLINE void Play_14054C4D0(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x140548f50 symbol=SetFraction_140548F50 status=matched name=sub_140548f50 subsys=physics
+// @decomp va=0x140548f50 symbol=SetFraction_140548F50 status=cleaned name=SetFraction subsys=physics
 extern "C" DECOMP_NOINLINE void SetFraction_140548F50(float* self, float value)
 {
     __m128 x = _mm_set_ss(value);

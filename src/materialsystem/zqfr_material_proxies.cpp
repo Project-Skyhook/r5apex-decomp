@@ -1,3 +1,4 @@
+// Material system: checks material proxy entries.
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ static FORCEINLINE void Prepare(Material* self)
 }
 }
 
-// @decomp va=0x1403aecc0 symbol=Material_CheckProxies status=matched subsys=files_and_rpak
+// @decomp va=0x1403aecc0 symbol=Material_CheckProxies status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_CheckProxies(Material* self)
 {
     Prepare(self);

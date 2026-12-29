@@ -1,3 +1,4 @@
+// Rendering: looks up and binds a cached vertex input layout.
 #define NOMINMAX
 #include "tier0/platform.h"
 
@@ -26,7 +27,7 @@ extern "C" DeviceContext* g_pD3D11Ctx_14d3f7f10;
 extern "C" void* CreateInputLayout_1404184D0(ptrdiff_t, void*, void*);
 }
 
-// @decomp va=0x140418ae0 symbol=BindCachedInputLayout_140418AE0 status=matched name=sub_140418ae0 subsys=rendering
+// @decomp va=0x140418ae0 symbol=BindCachedInputLayout_140418AE0 status=cleaned name=BindCachedInputLayout subsys=rendering
 extern "C" DECOMP_NOINLINE void BindCachedInputLayout_140418AE0(void* shader)
 {
     const size_t format = g_ShaderLayout_14171A08A;

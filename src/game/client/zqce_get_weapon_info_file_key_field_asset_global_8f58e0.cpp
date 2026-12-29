@@ -1,3 +1,4 @@
+// Client weapons: reads an asset field from a weapon info key table with type checking.
 // @decomp-flags /d2SSAOptimizer-
 #include "vscript/script_instance.h"
 
@@ -17,7 +18,7 @@ extern "C" void Warn_1408DDB70(const char*, ...);
 extern "C" void PushAsset_141061B50(VM*, const char*, int);
 }
 
-// @decomp va=0x1408f58e0 symbol=GetWeaponInfoFileKeyFieldAsset_Global_1408F58E0 status=matched name=sub_1408f58e0 subsys=client_entities
+// @decomp va=0x1408f58e0 symbol=GetWeaponInfoFileKeyFieldAsset_Global_1408F58E0 status=cleaned name=GetWeaponInfoFileKeyFieldAsset_Global subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetWeaponInfoFileKeyFieldAsset_Global_1408F58E0(VM* vm)
 {
     const char* key = vm->args[2].stringObject;

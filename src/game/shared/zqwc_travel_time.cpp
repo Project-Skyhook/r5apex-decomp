@@ -1,3 +1,4 @@
+// Shared weapons: computes missile travel time along its trajectory.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -45,7 +46,7 @@ extern "C" byte* g_MissileScale_142339ED8;
 
 }
 
-// @decomp va=0x140a064e0 symbol=MissileTravelTime_140A064E0 status=matched name=sub_140a064e0 subsys=weapons_and_combat
+// @decomp va=0x140a064e0 symbol=MissileTravelTime_140A064E0 status=cleaned name=MissileTravelTime subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float MissileTravelTime_140A064E0(byte* self)
 {
     byte* data = *reinterpret_cast<byte**>(self + 0x1330);

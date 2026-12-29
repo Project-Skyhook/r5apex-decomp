@@ -1,10 +1,11 @@
+// Server: computes distance relative to a reference radius.
 #include "tier0/platform.h"
 #include <intrin.h>
 extern "C" u8* g_Reference_14D4ECEF8;
 extern "C" u8* g_Globals_14D4EC368;
 extern "C" float GetRadius_140C42E60(float);
 
-// @decomp va=0x140c42ef0 symbol=DistanceFromRadius_140C42EF0 status=matched name=sub_140c42ef0 subsys=server_and_world
+// @decomp va=0x140c42ef0 symbol=DistanceFromRadius_140C42EF0 status=cleaned name=DistanceFromRadius subsys=server_and_world
 extern "C" DECOMP_NOINLINE float DistanceFromRadius_140C42EF0(const float* pos)
 {
     u8* p = g_Reference_14D4ECEF8;

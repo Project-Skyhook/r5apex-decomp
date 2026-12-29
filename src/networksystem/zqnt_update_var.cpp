@@ -1,3 +1,4 @@
+// Network: CLC_AntiCheat::ReadFromBuffer deserializer.
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -85,7 +86,7 @@ struct CLC_AntiCheat
     byte data[1];
 };
 
-// @decomp va=0x140353a70 symbol=CLC_AntiCheat_Read status=matched name=CLC_AntiCheat::ReadFromBuffer subsys=network
+// @decomp va=0x140353a70 symbol=CLC_AntiCheat_Read status=cleaned name=CLC_AntiCheat::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_AntiCheat_Read(CLC_AntiCheat* msg, MessageReader* reader)
 {
     msg->payload = msg->data;

@@ -1,3 +1,4 @@
+// Particles: allocates model render data for C_OP_RenderModels.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -39,7 +40,7 @@ extern "C" ParticleManager* g_ParticleManager_14D4E6D68;
 extern "C" RendererEntry::InstanceData* (*g_AllocParticleData_14C1DF350)(u32, byte);
 }
 
-// @decomp va=0x140af9550 symbol=AllocateModelRenderData_140AF9550 status=matched name=C_OP_RenderModels::vfunc_49 subsys=particles
+// @decomp va=0x140af9550 symbol=AllocateModelRenderData_140AF9550 status=cleaned name=C_OP_RenderModels::AllocateModelRenderData subsys=particles
 extern "C" DECOMP_NOINLINE bool AllocateModelRenderData_140AF9550(const void*, RendererEntry* entry,
     const void*, const ParticleCollection* collection, u32 flags)
 {

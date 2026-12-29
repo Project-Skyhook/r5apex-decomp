@@ -1,3 +1,4 @@
+// VPhysics: compact flag, invoke, register, stream print, and range peek helpers.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <stdarg.h>
@@ -45,7 +46,7 @@ extern "C" Registry* g_Registry_14D414768;
 extern "C" u64* COM_GetPrintMessageBuffer();
 extern "C" int Vfprintf_1411ABD60(u64, void*, const char*, void*, va_list);
 
-// @decomp va=0x1405b8e40 symbol=AddFlags_1405B8E40 status=matched name=sub_1405b8e40 subsys=physics
+// @decomp va=0x1405b8e40 symbol=AddFlags_1405B8E40 status=cleaned name=AddFlags subsys=physics
 extern "C" DECOMP_NOINLINE u16 AddFlags_1405B8E40(FlagTable** self, u16 flags)
 {
     u16 result = (*self)->Get(self) | flags;
@@ -53,20 +54,20 @@ extern "C" DECOMP_NOINLINE u16 AddFlags_1405B8E40(FlagTable** self, u16 flags)
     return result;
 }
 
-// @decomp va=0x1405b8e20 symbol=Invoke_1405B8E20 status=matched name=sub_1405b8e20 subsys=physics
+// @decomp va=0x1405b8e20 symbol=Invoke_1405B8E20 status=cleaned name=Invoke subsys=physics
 extern "C" DECOMP_NOINLINE void Invoke_1405B8E20(Handler* self, void* target, byte value)
 {
     self->Invoke(target, value);
 }
 
-// @decomp va=0x1405b94a0 symbol=Register_1405B94A0 status=matched name=sub_1405b94a0 subsys=physics
+// @decomp va=0x1405b94a0 symbol=Register_1405B94A0 status=cleaned name=Register subsys=physics
 extern "C" DECOMP_NOINLINE void Register_1405B94A0(void* value)
 {
     Registry* registry = g_Registry_14D414768;
     registry->vtable->Register(registry, 0, value, -1, nullptr);
 }
 
-// @decomp va=0x1401dbcb0 symbol=PrintStream_1401DBCB0 status=matched name=sub_1401dbcb0 subsys=physics
+// @decomp va=0x1401dbcb0 symbol=PrintStream_1401DBCB0 status=cleaned name=PrintStream subsys=physics
 extern "C" DECOMP_NOINLINE int PrintStream_1401DBCB0(void* stream, const char* format, ...)
 {
     va_list args;
@@ -79,7 +80,7 @@ extern "C" DECOMP_NOINLINE int PrintStream_1401DBCB0(void* stream, const char* f
     return result;
 }
 
-// @decomp va=0x140549a80 symbol=PeekRange_140549A80 status=matched name=sub_140549a80 subsys=physics
+// @decomp va=0x140549a80 symbol=PeekRange_140549A80 status=cleaned name=PeekRange subsys=physics
 extern "C" DECOMP_NOINLINE void PeekRange_140549A80(RangeStack* self, int* left, int* right, int* top, int* bottom)
 {
     if (self->count)

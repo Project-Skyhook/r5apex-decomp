@@ -1,3 +1,4 @@
+// Client entities: destroys an entity data instantiator and clears its nested vector.
 #include "tier0/platform.h"
 
 struct IMemAlloc_EntityData
@@ -58,7 +59,7 @@ extern "C" void OuterVec_ClearPurge_1401D1990(UtlVec32_EntityData*);
 extern "C" void Delete_14117FCF0(void*, size_t);
 extern "C" void* g_table_141450728;
 
-// @decomp va=0x1408eb350 symbol=DestroyEntityDataInstantiator_1408EB350 status=matched name=sub_1408eb350 subsys=client_entities
+// @decomp va=0x1408eb350 symbol=DestroyEntityDataInstantiator_1408EB350 status=cleaned name=DestroyEntityDataInstantiator subsys=client_entities
 extern "C" DECOMP_NOINLINE EntityDataInstantiator* DestroyEntityDataInstantiator_1408EB350(
     EntityDataInstantiator* inst, unsigned flags)
 {

@@ -1,3 +1,4 @@
+// Engine core: queued render command buffer dispatchers.
 #include "tier0/platform.h"
 
 namespace
@@ -51,7 +52,7 @@ struct ObjectCommand
 };
 }
 
-// @decomp va=0x140458b70 symbol=ExecuteDataCommand_140458B70 status=matched name=ExecuteDataCommand subsys=engine_core
+// @decomp va=0x140458b70 symbol=ExecuteDataCommand_140458B70 status=cleaned name=ExecuteDataCommand subsys=engine_core
 extern "C" NOINLINE void ExecuteDataCommand_140458B70(CommandStream *stream)
 {
     DataCommand *cmd = reinterpret_cast<DataCommand *>(stream->data + stream->readPosition);
@@ -59,7 +60,7 @@ extern "C" NOINLINE void ExecuteDataCommand_140458B70(CommandStream *stream)
     stream->readPosition += sizeof(*cmd);
 }
 
-// @decomp va=0x140458c00 symbol=ExecuteVectorCommand_140458C00 status=matched name=ExecuteVectorCommand subsys=engine_core
+// @decomp va=0x140458c00 symbol=ExecuteVectorCommand_140458C00 status=cleaned name=ExecuteVectorCommand subsys=engine_core
 extern "C" NOINLINE void ExecuteVectorCommand_140458C00(CommandStream *stream)
 {
     VectorCommand *cmd = reinterpret_cast<VectorCommand *>(stream->data + stream->readPosition);
@@ -68,7 +69,7 @@ extern "C" NOINLINE void ExecuteVectorCommand_140458C00(CommandStream *stream)
     stream->readPosition += sizeof(*cmd);
 }
 
-// @decomp va=0x140458c70 symbol=ExecuteObjectCommand_140458C70 status=matched name=ExecuteObjectCommand subsys=engine_core
+// @decomp va=0x140458c70 symbol=ExecuteObjectCommand_140458C70 status=cleaned name=ExecuteObjectCommand subsys=engine_core
 extern "C" NOINLINE void ExecuteObjectCommand_140458C70(CommandStream *stream)
 {
     ObjectCommand *cmd = reinterpret_cast<ObjectCommand *>(stream->data + stream->readPosition);
@@ -76,7 +77,7 @@ extern "C" NOINLINE void ExecuteObjectCommand_140458C70(CommandStream *stream)
     stream->readPosition += sizeof(*cmd);
 }
 
-// @decomp va=0x140458b10 symbol=ExecuteAlignedCommand_140458B10 status=matched name=ExecuteAlignedCommand subsys=engine_core
+// @decomp va=0x140458b10 symbol=ExecuteAlignedCommand_140458B10 status=cleaned name=ExecuteAlignedCommand subsys=engine_core
 extern "C" NOINLINE void ExecuteAlignedCommand_140458B10(CommandStream *stream)
 {
     byte *data = stream->data + stream->readPosition;

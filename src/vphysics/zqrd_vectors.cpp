@@ -1,3 +1,4 @@
+// VPhysics: inserts 16-byte blocks and nested vector entries with CUtlVector growth.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -96,7 +97,7 @@ struct UtlVecBlock
     }
 };
 
-// @decomp va=0x14059dd20 symbol=InsertBlock16_14059DD20 status=matched name=sub_14059dd20 subsys=physics
+// @decomp va=0x14059dd20 symbol=InsertBlock16_14059DD20 status=cleaned name=InsertBlock16 subsys=physics
 extern "C" DECOMP_NOINLINE int InsertBlock16_14059DD20(UtlVecBlock<16>* __restrict self, int index)
 {
     self->Shift(index, 0x7ff);
@@ -118,7 +119,7 @@ static FORCEINLINE void InitEntry(volatile NestedEntry* entries, int index)
     entries[index].length = 0;
 }
 
-// @decomp va=0x14059a680 symbol=AddNestedEntry_14059A680 status=matched name=sub_14059a680 subsys=physics
+// @decomp va=0x14059a680 symbol=AddNestedEntry_14059A680 status=cleaned name=AddNestedEntry subsys=physics
 extern "C" DECOMP_NOINLINE int AddNestedEntry_14059A680(UtlVecBlock<56>* __restrict self)
 {
     const int index = self->m_Size;

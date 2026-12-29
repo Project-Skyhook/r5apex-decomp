@@ -1,3 +1,4 @@
+// Particles: registers and indexes shared event names.
 #include "tier0/platform.h"
 
 namespace ServerAnimationEvents
@@ -67,7 +68,7 @@ static FORCEINLINE Event* AddEvent(const char* name, int id, int type, bool isPr
     return event;
 }
 
-// @decomp va=0x140b880e0 symbol=RegisterSharedEvent_140B880E0 status=matched name=sub_140b880e0 subsys=particles
+// @decomp va=0x140b880e0 symbol=RegisterSharedEvent_140B880E0 status=cleaned name=RegisterSharedEvent subsys=particles
 extern "C" DECOMP_NOINLINE bool RegisterSharedEvent_140B880E0(const char* name, int id, int type)
 {
     if (FindByName(name) || FindById(id))
@@ -83,7 +84,7 @@ static FORCEINLINE int RegisterPrivateEvent(const char* name)
     return AddEvent(name, g_HighestEvent_14D4E6F44 + 1, 1, true)->id;
 }
 
-// @decomp va=0x140b401b0 symbol=IndexEvents_140B401B0 status=matched name=sub_140b401b0 subsys=particles
+// @decomp va=0x140b401b0 symbol=IndexEvents_140B401B0 status=cleaned name=IndexEvents subsys=particles
 extern "C" DECOMP_NOINLINE void IndexEvents_140B401B0(Sequence* desc)
 {
     if (!desc->count)

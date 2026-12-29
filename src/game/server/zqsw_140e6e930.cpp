@@ -1,9 +1,10 @@
+// Server: script scalar conversion/query helper.
 #include "tier0/platform.h"
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;
 extern "C" int Convert_140C61770(int);
 
-// @decomp va=0x140e6e930 symbol=ScriptScalar_140E6E930 status=matched name=sub_140e6e930 subsys=server_and_world
+// @decomp va=0x140e6e930 symbol=ScriptScalar_140E6E930 status=cleaned name=ScriptScalar subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptScalar_140E6E930(VM* vm)
 {
     void* receiver;

@@ -1,3 +1,4 @@
+// Network: WriteToBuffer serializers for SVC_CrosshairAngle and SVC_UpdateStringTable.
 // @decomp-flags /fp:precise
 // @decomp-ltcg
 #include "tier0/platform.h"
@@ -63,7 +64,7 @@ static FORCEINLINE void WriteAngle(Writer* writer, float value)
 }
 }
 
-// @decomp va=0x140356f50 symbol=CrosshairAngle_Write_140356F50 status=matched name=SVC_CrosshairAngle::WriteToBuffer subsys=network
+// @decomp va=0x140356f50 symbol=CrosshairAngle_Write_140356F50 status=cleaned name=SVC_CrosshairAngle::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CrosshairAngle_Write_140356F50(Crosshair* msg, Writer* writer)
 {
     WriteAngle(writer, msg->angles[0]);
@@ -111,7 +112,7 @@ struct UpdateTable
 
 }
 
-// @decomp va=0x1403593f0 symbol=UpdateStringTable_Write_1403593F0 status=matched name=SVC_UpdateStringTable::WriteToBuffer subsys=network
+// @decomp va=0x1403593f0 symbol=UpdateStringTable_Write_1403593F0 status=cleaned name=SVC_UpdateStringTable::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool UpdateStringTable_Write_1403593F0(UpdateTable* msg, Writer* writer)
 {
     msg->length = msg->position;

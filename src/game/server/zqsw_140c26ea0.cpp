@@ -1,9 +1,10 @@
+// Server: advances a scalar value toward a target by a bounded step.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <math.h>
 extern "C" float Approach_1404E1CC0(float, float, float);
 
-// @decomp va=0x140c26ea0 symbol=Approach_140C26EA0 status=matched name=sub_140c26ea0 subsys=server_and_world
+// @decomp va=0x140c26ea0 symbol=Approach_140C26EA0 status=cleaned name=Approach subsys=server_and_world
 extern "C" DECOMP_NOINLINE float Approach_140C26EA0(u8* self, float curTime)
 {
     float endTime = *(float*)(self + 0x1528);

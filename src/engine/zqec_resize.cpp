@@ -1,3 +1,4 @@
+// Engine viewport: handles viewport resize updates across surface and materials.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -59,7 +60,7 @@ extern "C" ViewportSurface *g_pViewportSurface_14D40B3B0;
 extern "C" ViewportClient *g_pViewportClient_14B37C3C0;
 extern "C" void AdjustGameWindow_140299FB0(int, int, bool, bool);
 
-// @decomp va=0x1402803a0 symbol=OnViewportSizeChanged_1402803A0 status=matched name=sub_1402803a0 subsys=engine_core
+// @decomp va=0x1402803a0 symbol=OnViewportSizeChanged_1402803A0 status=cleaned name=OnViewportSizeChanged subsys=engine_core
 extern "C" DECOMP_NOINLINE void OnViewportSizeChanged_1402803A0(int oldWidth, int oldHeight, int width, int height, int windowWidth, int windowHeight)
 {
     auto *state = g_pViewportState_14B383388;

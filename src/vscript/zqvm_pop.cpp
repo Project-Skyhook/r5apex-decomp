@@ -24,7 +24,7 @@ static FORCEINLINE void PopOne(VM* vm)
         slot.object = reinterpret_cast<RefCounted*>(zero);
 }
 
-// @decomp va=0x1410a2700 symbol=sq_endconsttable status=matched name=sq_endconsttable subsys=squirrel_vm
+// @decomp va=0x1410a2700 symbol=sq_endconsttable status=cleaned name=sq_endconsttable subsys=squirrel_vm
 extern "C" void sq_endconsttable(VM* vm)
 {
     PopOne(vm);

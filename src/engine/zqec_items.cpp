@@ -1,3 +1,4 @@
+// Engine client: advances or retreats to the next/previous enabled item slot.
 #include "tier0/platform.h"
 
 namespace
@@ -12,7 +13,7 @@ extern "C" u64 g_ItemCount_167105C90;
 extern "C" Item *g_Items_167105CA0[];
 }
 
-// @decomp va=0x140201330 symbol=NextEnabled_140201330 status=matched name=NextEnabled subsys=engine_core
+// @decomp va=0x140201330 symbol=NextEnabled_140201330 status=cleaned name=NextEnabled subsys=engine_core
 extern "C" NOINLINE int NextEnabled_140201330(void *, int index)
 {
     u64 count = g_ItemCount_167105C90;
@@ -32,7 +33,7 @@ extern "C" NOINLINE int NextEnabled_140201330(void *, int index)
     return -1;
 }
 
-// @decomp va=0x140201370 symbol=PreviousEnabled_140201370 status=matched name=PreviousEnabled subsys=engine_core
+// @decomp va=0x140201370 symbol=PreviousEnabled_140201370 status=cleaned name=PreviousEnabled subsys=engine_core
 extern "C" NOINLINE int PreviousEnabled_140201370(void *, int index)
 {
     int previous = -1;

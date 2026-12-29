@@ -1,3 +1,4 @@
+// Network: CVEngineServer::ServerCommand buffer append under critical section.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -8,7 +9,7 @@ extern "C" byte g_CommandBuffer_15FA851A8[];
 extern "C" void Warning_140295820(const char*, ...);
 extern "C" void InsertText_14046EDF0(void*, const char*, int, int);
 
-// @decomp va=0x140314290 symbol=ServerCommand_140314290 status=matched name=CVEngineServer::ServerCommand subsys=network
+// @decomp va=0x140314290 symbol=ServerCommand_140314290 status=cleaned name=CVEngineServer::ServerCommand subsys=network
 extern "C" DECOMP_NOINLINE void ServerCommand_140314290(void*, const char* text)
 {
     if (!text)

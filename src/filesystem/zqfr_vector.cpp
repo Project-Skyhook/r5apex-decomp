@@ -97,7 +97,7 @@ struct CUtlVectorSized
 
 };
 
-// @decomp va=0x1403a6e30 symbol=FileVector_Append16 status=matched subsys=files_and_rpak
+// @decomp va=0x1403a6e30 symbol=FileVector_Append16 status=cleaned subsys=files_and_rpak
 extern "C" void FileVector_Append16(CUtlVectorSized<2, 16>* self, s32 count)
 {
     self->AddMultipleToTail(count);

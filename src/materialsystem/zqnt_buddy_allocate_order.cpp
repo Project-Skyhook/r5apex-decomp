@@ -1,3 +1,4 @@
+// Rendering allocator: allocates a block of a given order from a buddy pool.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -17,7 +18,7 @@ struct FreeBlock
 };
 }
 
-// @decomp va=0x14043c290 symbol=BuddyPool_AllocateOrder_14043C290 status=matched name=sub_14043c290 subsys=rendering
+// @decomp va=0x14043c290 symbol=BuddyPool_AllocateOrder_14043C290 status=cleaned name=BuddyPool_AllocateOrder subsys=rendering
 extern "C" DECOMP_NOINLINE FreeBlock* BuddyPool_AllocateOrder_14043C290(BuddyPool* pool, u32 order)
 {
     auto* base = reinterpret_cast<byte*>(pool);

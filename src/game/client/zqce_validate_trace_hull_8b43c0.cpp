@@ -1,3 +1,4 @@
+// Client trace: validates trace hull height bounds via ConVar check.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 
@@ -59,7 +60,7 @@ extern "C" const char* Format_140437B60(const char*, ...);
 extern "C" void Append_140437D00(const char*, ...);
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 
-// @decomp va=0x1408b43c0 symbol=ValidateTraceHull_1408B43C0 status=matched name=sub_1408b43c0 subsys=client_entities
+// @decomp va=0x1408b43c0 symbol=ValidateTraceHull_1408B43C0 status=cleaned name=ValidateTraceHull subsys=client_entities
 extern "C" DECOMP_NOINLINE bool ValidateTraceHull_1408B43C0(const Vector& mins, const Vector& maxs)
 {
     static ConVarRef check("tracehull_height_error_check");

@@ -1,3 +1,4 @@
+// Particles/physics: processes convex geometry data.
 #include "tier0/platform.h"
 #include "mathlib/vector.h"
 #include <cstring>
@@ -68,7 +69,7 @@ struct GeometryOperation
 extern "C" void ProcessConvexViews_140F534B0(
     GeometryOperation* operation, ConvexPolyView* current, ConvexScratch* input);
 
-// @decomp va=0x140f68350 symbol=ProcessConvexGeometry_140F68350 status=matched name=sub_140f68350 subsys=particles
+// @decomp va=0x140f68350 symbol=ProcessConvexGeometry_140F68350 status=cleaned name=ProcessConvexGeometry subsys=particles
 extern "C" DECOMP_NOINLINE void ProcessConvexGeometry_140F68350(
     GeometryOperation* operation, const volatile ConvexGeometryData* geometry)
 {

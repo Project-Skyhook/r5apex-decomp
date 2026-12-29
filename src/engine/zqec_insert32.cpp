@@ -1,3 +1,4 @@
+// Engine core: inserts an entry into a 32-bit indexed engine tree.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -28,7 +29,7 @@ extern "C" int NewNode_1402262F0(Tree*);
 extern "C" void Rebalance_140227E80(Tree*, int);
 }
 
-// @decomp va=0x140223970 symbol=EngineInsertEntry_140223970 status=matched name=EngineInsertEntry subsys=engine_core
+// @decomp va=0x140223970 symbol=EngineInsertEntry_140223970 status=cleaned name=EngineInsertEntry subsys=engine_core
 extern "C" DECOMP_NOINLINE int EngineInsertEntry_140223970(Tree* tree, const Entry* entry)
 {
     int parent = -1;

@@ -1,3 +1,4 @@
+// Engine movie playback: reads a CBik state value.
 #include "tier0/platform.h"
 #include <windows.h>
 
@@ -31,7 +32,7 @@ struct MovieSystem
 };
 }
 
-// @decomp va=0x1402b21b0 symbol=CBik_GetValue_1402B21B0 status=matched name=CBik::vfunc_53 subsys=engine_core
+// @decomp va=0x1402b21b0 symbol=CBik_GetValue_1402B21B0 status=cleaned name=CBik::GetValue subsys=engine_core
 extern "C" NOINLINE int CBik_GetValue_1402B21B0(MovieSystem *self, u16 index)
 {
     if (index != 0xffff)

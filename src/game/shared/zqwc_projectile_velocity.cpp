@@ -1,3 +1,4 @@
+// Shared weapons: computes projectile velocity with gravity adjustments.
 #include <new>
 #include "tier0/platform.h"
 
@@ -45,7 +46,7 @@ extern "C" Vector* GetVelocity_140FAB9A0(Projectile*, Vector*, float, float);
 extern "C" void ComputeMotion_14084D0C0(const Vector&, float, float, float, Vector*, Vector*);
 }
 
-// @decomp va=0x140fab530 symbol=ProjectileVelocity_140FAB530 status=matched name=sub_140fab530 subsys=weapons_and_combat
+// @decomp va=0x140fab530 symbol=ProjectileVelocity_140FAB530 status=cleaned name=ProjectileVelocity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Vector* ProjectileVelocity_140FAB530(Projectile* self, Vector* __restrict result, float time, float dt)
 {
     if (byte(self->flags >> 12) & 1)

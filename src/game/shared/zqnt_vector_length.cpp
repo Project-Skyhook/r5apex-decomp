@@ -1,3 +1,4 @@
+// Shared math: rescales a 3D vector to a target length.
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 
@@ -14,7 +15,7 @@ static FORCEINLINE f32 LengthSquared(const Vector3& value)
 }
 }
 
-// @decomp va=0x140a6eea0 symbol=SetVectorLength_140A6EEA0 status=matched name=sub_140a6eea0 subsys=weapons_and_combat
+// @decomp va=0x140a6eea0 symbol=SetVectorLength_140A6EEA0 status=cleaned name=SetVectorLength subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetVectorLength_140A6EEA0(Vector3* vector, f32 targetLength)
 {
     Vector3& result = *vector;

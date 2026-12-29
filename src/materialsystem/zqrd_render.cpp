@@ -1,3 +1,4 @@
+// Rendering: index range allocation, string scan, and value assignment helpers.
 #include <stdio.h>
 #include "tier0/platform.h"
 #include <stdarg.h>
@@ -25,7 +26,7 @@ struct DynamicMesh
 
 extern "C" void* AllocDynamicIndex_1403CD7F0(void*, int);
 
-// @decomp va=0x1403cdb40 symbol=AllocateIndices_1403CDB40 status=matched name=sub_1403cdb40 subsys=rendering
+// @decomp va=0x1403cdb40 symbol=AllocateIndices_1403CDB40 status=cleaned name=AllocateIndices subsys=rendering
 extern "C" DECOMP_NOINLINE void* AllocateIndices_1403CDB40(DynamicMesh* __restrict mesh, u32 count, IndexRange* __restrict range)
 {
     void* data = AllocDynamicIndex_1403CD7F0(&mesh->allocation, count * 2);
@@ -36,7 +37,7 @@ extern "C" DECOMP_NOINLINE void* AllocateIndices_1403CDB40(DynamicMesh* __restri
     return data;
 }
 
-// @decomp va=0x1403cdbb0 symbol=AllocateFullIndexRange_1403CDBB0 status=matched name=sub_1403cdbb0 subsys=rendering
+// @decomp va=0x1403cdbb0 symbol=AllocateFullIndexRange_1403CDBB0 status=cleaned name=AllocateFullIndexRange subsys=rendering
 extern "C" DECOMP_NOINLINE void* AllocateFullIndexRange_1403CDBB0(DynamicMesh* __restrict mesh, IndexRange* __restrict range)
 {
     void* data = AllocDynamicIndex_1403CD7F0(&mesh->allocation, 0x80000);
@@ -47,7 +48,7 @@ extern "C" DECOMP_NOINLINE void* AllocateFullIndexRange_1403CDBB0(DynamicMesh* _
     return data;
 }
 
-// @decomp va=0x1403d5290 symbol=ScanString_1403D5290 status=matched name=sub_1403d5290 subsys=rendering
+// @decomp va=0x1403d5290 symbol=ScanString_1403D5290 status=cleaned name=ScanString subsys=rendering
 extern "C" DECOMP_NOINLINE int ScanString_1403D5290(const char* text, const char* format, ...)
 {
     va_list args;
@@ -57,7 +58,7 @@ extern "C" DECOMP_NOINLINE int ScanString_1403D5290(const char* text, const char
     return result;
 }
 
-// @decomp va=0x140402970 symbol=AssignRenderValue_140402970 status=matched name=sub_140402970 subsys=rendering
+// @decomp va=0x140402970 symbol=AssignRenderValue_140402970 status=cleaned name=AssignRenderValue subsys=rendering
 extern "C" DECOMP_NOINLINE int AssignRenderValue_140402970(void*, const u16* state, u64 value, void*, u64* output)
 {
     *output = value;

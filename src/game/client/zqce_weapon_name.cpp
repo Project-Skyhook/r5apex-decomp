@@ -1,3 +1,4 @@
+// Client entities: sets the weapon name index on a C_PropSurvival prop.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -26,7 +27,7 @@ extern "C" const u16* FindWeapon_1408E3B70(const char*);
 extern "C" void ClientScriptError_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x140883a40 symbol=SurvivalProp_SetWeaponName status=matched name=C_PropSurvival::SetWeaponName subsys=client_entities
+// @decomp va=0x140883a40 symbol=SurvivalProp_SetWeaponName status=cleaned name=C_PropSurvival::SetWeaponName subsys=client_entities
 extern "C" DECOMP_NOINLINE void SurvivalProp_SetWeaponName(SurvivalProp* prop, const char* name)
 {
     if (!name || !*name)

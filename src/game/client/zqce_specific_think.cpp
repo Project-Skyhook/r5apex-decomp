@@ -1,3 +1,4 @@
+// Client entities: invokes a specific physics think callback with timing checks.
 // @decomp-ltcg
 extern "C" __declspec(selectany) int _fltused = 0x9875;
 // @decomp-flags /d2SSAOptimizer- /fp:precise
@@ -75,7 +76,7 @@ static FORCEINLINE void CallThink(Entity* self, const ThinkFn& function)
         PlatTime_140466C00();
 }
 
-// @decomp va=0x14084ece0 symbol=PhysicsRunSpecificThink_14084ECE0 status=matched name=sub_14084ece0 subsys=client_entities
+// @decomp va=0x14084ece0 symbol=PhysicsRunSpecificThink_14084ECE0 status=cleaned name=PhysicsRunSpecificThink subsys=client_entities
 extern "C" DECOMP_NOINLINE bool PhysicsRunSpecificThink_14084ECE0(Entity* self, int index, ThinkFn think)
 {
     int next = index < 0 ? self->next : self->contexts[index].next;

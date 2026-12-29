@@ -60,7 +60,7 @@ extern "C" void* Cast_141056980(void*, const SQObjectHE2*, const SQTypeTagHE2*);
 extern "C" SQTypeTagHE2 g_ElementTag_142337A70;
 }
 
-// @decomp va=0x140987d80 symbol=HudGrid_SetIndex_140987D80 status=matched name=HudGrid_SetIndex_140987D80 subsys=hud_and_rui
+// @decomp va=0x140987d80 symbol=HudGrid_SetIndex_140987D80 status=cleaned name=HudGrid_SetIndex subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudGrid_SetIndex_140987D80(SQObjectHE2* object, int index)
 {
     if (object)

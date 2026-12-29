@@ -1,10 +1,11 @@
+// Engine core: formats text according to active option flags.
 #include "tier0/platform.h"
 #include <stdarg.h>
 
 extern "C" u64 *GetOptions_1401B5A00();
 extern "C" int Vsnprintf_1411ABF48(u64, char *, size_t, const char *, void *, va_list);
 
-// @decomp va=0x1401dbd00 symbol=FormatText_1401DBD00 status=matched name=FormatText subsys=engine_core
+// @decomp va=0x1401dbd00 symbol=FormatText_1401DBD00 status=cleaned name=FormatText subsys=engine_core
 extern "C" NOINLINE int FormatText_1401DBD00(char *buffer, const char *format, ...)
 {
     const char *message = format;

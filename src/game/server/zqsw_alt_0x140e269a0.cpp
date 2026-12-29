@@ -1,3 +1,4 @@
+// Server: constructs a trigger entity and sets its initial flags.
 // @decomp-flags /d2SSAOptimizer-
 // @decomp-flags /volatile:ms /fp:precise
 // @decomp-remove-flags /fp:fast
@@ -66,7 +67,7 @@ extern void Construct_140CE3770(Trigger*, int);
 }
 using namespace TriggerInit;
 
-// @decomp va=0x140e269a0 symbol=ConstructTrigger_140E269A0 status=matched name=sub_140e269a0 subsys=server_and_world
+// @decomp va=0x140e269a0 symbol=ConstructTrigger_140E269A0 status=cleaned name=ConstructTrigger subsys=server_and_world
 extern "C" DECOMP_NOINLINE Trigger* ConstructTrigger_140E269A0(Trigger* trigger)
 {
     Construct_140CE3770(trigger, 0);

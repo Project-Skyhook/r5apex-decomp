@@ -1,3 +1,4 @@
+// Client UI: updates menu focus state through input and panel manager interfaces.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
@@ -54,7 +55,7 @@ extern "C" PanelManager* g_PanelManager_14D40B358;
 extern "C" PanelRegistry* g_PanelRegistry_14D40B3C0;
 }
 
-// @decomp va=0x140786680 symbol=UpdateMenu_140786680 status=matched name=sub_140786680 subsys=client_entities
+// @decomp va=0x140786680 symbol=UpdateMenu_140786680 status=cleaned name=UpdateMenu subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdateMenu_140786680(Panel* menu)
 {
     auto* manager = g_PanelManager_14D40B358;

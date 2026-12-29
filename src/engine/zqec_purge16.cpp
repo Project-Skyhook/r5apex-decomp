@@ -1,3 +1,4 @@
+// Engine core: purges a 16-bit indexed engine tree.
 #include "tier1/utl_tree_clear.h"
 
 namespace
@@ -17,7 +18,7 @@ using namespace UtlTree;
 extern "C" RBNode<u16, 16>* Links_1402244B0(CUtlRBTree<u16, 16>*, u16);
 }
 
-// @decomp va=0x140223880 symbol=PurgeTree_140223880 status=matched name=sub_140223880 subsys=engine_core
+// @decomp va=0x140223880 symbol=PurgeTree_140223880 status=cleaned name=PurgeEngineTree16 subsys=engine_core
 extern "C" DECOMP_NOINLINE void PurgeTree_140223880(CUtlRBTree<u16, 16>* tree)
 {
     RemoveAll<u16, u16, 16, Links_1402244B0>(tree);

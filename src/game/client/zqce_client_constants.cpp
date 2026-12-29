@@ -117,7 +117,7 @@ extern "C" void SQ_PushInteger_141061C70(SQVM*, int);
 
 extern "C" void SQ_PushFloat_141061DA0(SQVM*, float);
 
-// @decomp va=0x14077d310 symbol=RegisterClientConstants_14077D310 status=matched name=RegisterClientConstants subsys=client_entities
+// @decomp va=0x14077d310 symbol=RegisterClientConstants_14077D310 status=cleaned name=RegisterClientConstants subsys=client_entities
 extern "C" DECOMP_NOINLINE int RegisterClientConstants_14077D310(SQVM* vm)
 {
     PushObj(vm, vm->m_pSharedState->m_Consts);

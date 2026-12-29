@@ -1,7 +1,8 @@
+// Filesystem/material: accessors for parameter vectors, buffer sizes, and callbacks.
 // @decomp-flags /d2SSAOptimizer- /fp:precise
 #include "tier0/platform.h"
 
-// @decomp va=0x1403b96e0 symbol=GetFileParameterVectors status=matched subsys=files_and_rpak
+// @decomp va=0x1403b96e0 symbol=GetFileParameterVectors status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void GetFileParameterVectors(const unsigned* self, unsigned* a, unsigned* b, unsigned* __restrict c, unsigned* flags)
 {
     a[0] = self[52];
@@ -18,7 +19,7 @@ extern "C" DECOMP_NOINLINE void GetFileParameterVectors(const unsigned* self, un
     *flags = options;
 }
 
-// @decomp va=0x1403bd370 symbol=GetFileBufferSizes status=matched subsys=files_and_rpak
+// @decomp va=0x1403bd370 symbol=GetFileBufferSizes status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void GetFileBufferSizes(void*, unsigned* total, unsigned* stride, const u8* info)
 {
     const auto& size = *reinterpret_cast<const unsigned*>(info + 0x24);
@@ -33,7 +34,7 @@ extern "C" DECOMP_NOINLINE void GetFileBufferSizes(void*, unsigned* total, unsig
     *total = *stride * channels;
 }
 
-// @decomp va=0x1403bdd80 symbol=InvokeFileCallbacks status=matched subsys=files_and_rpak
+// @decomp va=0x1403bdd80 symbol=InvokeFileCallbacks status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void InvokeFileCallbacks(u8* self)
 {
     struct Callback

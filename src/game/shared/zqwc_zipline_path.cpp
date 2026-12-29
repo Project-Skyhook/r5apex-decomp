@@ -1,3 +1,4 @@
+// Shared movement: selects whether a zipline uses its primary path.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -28,7 +29,7 @@ static FORCEINLINE bool SamePoint(const Vector& a, const Vector& b)
 }
 }
 
-// @decomp va=0x140fd2ee0 symbol=UsePrimaryPath_140FD2EE0 status=matched name=sub_140fd2ee0 subsys=weapons_and_combat
+// @decomp va=0x140fd2ee0 symbol=UsePrimaryPath_140FD2EE0 status=cleaned name=UsePrimaryPath subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool UsePrimaryPath_140FD2EE0(Zipline* line)
 {
     if (!line->count)

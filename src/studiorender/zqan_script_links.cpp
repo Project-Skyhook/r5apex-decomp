@@ -1,3 +1,4 @@
+// Animation: builds Squirrel arrays of linked script entities.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -84,7 +85,7 @@ static FORCEINLINE void AddLinks(u32 link, Variant* out)
 }
 }
 
-// @decomp va=0x1407db6e0 symbol=GetLinks_1407DB6E0 status=matched name=sub_1407db6e0 subsys=animation
+// @decomp va=0x1407db6e0 symbol=GetLinks_1407DB6E0 status=cleaned name=GetLinks_7DB6E0 subsys=animation
 extern "C" DECOMP_NOINLINE Variant* GetLinks_1407DB6E0(Entity* self, Variant* out)
 {
     void* vm = g_ScriptVM_14D4D9700;
@@ -97,7 +98,7 @@ extern "C" DECOMP_NOINLINE Variant* GetLinks_1407DB6E0(Entity* self, Variant* ou
     return out;
 }
 
-// @decomp va=0x1407db830 symbol=GetLinks_1407DB830 status=matched name=sub_1407db830 subsys=animation
+// @decomp va=0x1407db830 symbol=GetLinks_1407DB830 status=cleaned name=GetLinks_7DB830 subsys=animation
 extern "C" DECOMP_NOINLINE Variant* GetLinks_1407DB830(Entity* self, Variant* out)
 {
     void* vm = g_ScriptVM_14D4D9700;

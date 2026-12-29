@@ -1,3 +1,4 @@
+// Shared melee: PlayerMelee_LungeConeTrace script binding.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -28,7 +29,7 @@ extern "C" void Warning_1408DDB70(const char*, ...);
 extern "C" Entity* TraceCone_1409DAF10(Entity*, float, float, int);
 }
 
-// @decomp va=0x1409db3c0 symbol=PlayerMelee_LungeConeTrace_1409DB3C0 status=matched name=sub_1409db3c0 subsys=weapons_and_combat
+// @decomp va=0x1409db3c0 symbol=PlayerMelee_LungeConeTrace_1409DB3C0 status=cleaned name=PlayerMelee_LungeConeTrace subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Entity* PlayerMelee_LungeConeTrace_1409DB3C0(Entity* first, Entity* entity, int callback)
 {
     Entity* player = first ? first->methods->GetPlayer(first) : nullptr;

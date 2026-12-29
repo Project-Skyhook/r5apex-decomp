@@ -1,3 +1,4 @@
+// Server: services queued entity events from the pool.
 // @decomp-ltcg
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "tier0/platform.h"
@@ -70,7 +71,7 @@ extern "C" void DispatchEvent_140D0E600(float, Event*);
 extern "C" void DestroyEvent_140CCF4C0(Event*);
 }
 
-// @decomp va=0x140d0eb40 symbol=ServiceEvents_140D0EB40 status=matched name=sub_140d0eb40 subsys=server_and_world
+// @decomp va=0x140d0eb40 symbol=ServiceEvents_140D0EB40 status=cleaned name=ServiceEvents subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ServiceEvents_140D0EB40()
 {
     if (g_StepMode_14D4EBF19 && g_Steps_1417255D8 <= 0)

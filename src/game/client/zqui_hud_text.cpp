@@ -1,3 +1,4 @@
+// HUD panels: updates text buffers with CUtlMemory growth.
 #include "tier0/platform.h"
 
 extern "C" size_t strlen(const char*);
@@ -51,13 +52,13 @@ FORCEINLINE void ResetText(StringBuffer* text, const char* value)
 }
 }
 
-// @decomp va=0x140948cb0 symbol=Hud_SetText_140948CB0 status=matched name=Hud_SetText_140948CB0 subsys=hud_and_rui
+// @decomp va=0x140948cb0 symbol=Hud_SetText_140948CB0 status=cleaned name=Hud_SetText_948CB0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void Hud_SetText_140948CB0(byte* __restrict self, const char* value)
 {
     ResetText(reinterpret_cast<StringBuffer*>(self + 0x520), value);
 }
 
-// @decomp va=0x14094dff0 symbol=Hud_SetText_14094DFF0 status=matched name=Hud_SetText_14094DFF0 subsys=hud_and_rui
+// @decomp va=0x14094dff0 symbol=Hud_SetText_14094DFF0 status=cleaned name=Hud_SetText_94DFF0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void Hud_SetText_14094DFF0(byte* __restrict self, const char* value)
 {
     ResetText(reinterpret_cast<StringBuffer*>(self + 0x340), value);

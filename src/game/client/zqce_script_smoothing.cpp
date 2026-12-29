@@ -1,3 +1,4 @@
+// Client script bindings: vector and float smoothing helpers.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -71,7 +72,7 @@ using namespace ClientQueryObject;
 extern "C" Variant* SmoothVector_1408CCA90(Variant*, const void*, const void*, const void*, float, float);
 extern "C" Variant* SmoothFloat_1408CC720(Variant*, float, float, float, float, float);
 
-// @decomp va=0x1408f6620 symbol=ScriptSmoothVector_1408F6620 status=matched name=sub_1408f6620 subsys=client_entities
+// @decomp va=0x1408f6620 symbol=ScriptSmoothVector_1408F6620 status=cleaned name=ScriptSmoothVector subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptSmoothVector_1408F6620(VM* vm)
 {
     Variant result;
@@ -79,7 +80,7 @@ extern "C" DECOMP_NOINLINE int ScriptSmoothVector_1408F6620(VM* vm)
                             &vm->args[3].component, vm->args[4].Float(), vm->args[5].Float()));
 }
 
-// @decomp va=0x1408f6720 symbol=ScriptSmoothFloat_1408F6720 status=matched name=sub_1408f6720 subsys=client_entities
+// @decomp va=0x1408f6720 symbol=ScriptSmoothFloat_1408F6720 status=cleaned name=ScriptSmoothFloat subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptSmoothFloat_1408F6720(VM* vm)
 {
     Variant result;

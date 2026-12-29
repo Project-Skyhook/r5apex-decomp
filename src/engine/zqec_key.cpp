@@ -1,3 +1,4 @@
+// Engine client: resolves the selected name into a KeyValues entry.
 #include "tier0/platform.h"
 
 namespace
@@ -48,7 +49,7 @@ extern "C" KeyValues *g_Playlists_166EEDFB8;
 extern "C" KeyValues *SelectKey_140279730(KeyValues *, bool, bool);
 }
 
-// @decomp va=0x1401fe7f0 symbol=GetSelectedName_1401FE7F0 status=matched name=GetSelectedName subsys=engine_core
+// @decomp va=0x1401fe7f0 symbol=GetSelectedName_1401FE7F0 status=cleaned name=GetSelectedName subsys=engine_core
 extern "C" NOINLINE const char *GetSelectedName_1401FE7F0(void *, const char *name, bool a, bool b)
 {
     if (!name || !*name)

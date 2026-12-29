@@ -1,4 +1,4 @@
-// Server AI CAI_NetworkManager datamap field registration.
+// CPlayerDecoy entity datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -80,7 +80,7 @@ extern "C" void SurfaceTouch_140BDC480();
 }
 using namespace EntityFields_140BD9360;
 
-// @decomp va=0x140bd9360 symbol=GetPlayerDecoyDataMap_140BD9360 status=matched name=sub_140bd9360 subsys=particles
+// @decomp va=0x140bd9360 symbol=GetPlayerDecoyDataMap_140BD9360 status=cleaned name=GetPlayerDecoyDataMap subsys=particles
 extern "C" DECOMP_NOINLINE Map* GetPlayerDecoyDataMap_140BD9360(char* storage)
 {
     static Names names = { "CPlayerDecoy", 12, nullptr, 0, 0, 0 };

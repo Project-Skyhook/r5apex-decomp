@@ -1,3 +1,4 @@
+// Client script binding: reads and pushes a queried entity value.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -66,7 +67,7 @@ extern "C" Variant* ReadEntity_14089DF90(Variant*, void*);
 extern "C" void* GetEntity_141056980(VM*, Argument*, void*);
 extern "C" byte g_EntityClass_141F30CF0;
 
-// @decomp va=0x1408fae20 symbol=ScriptEntityQuery_1408FAE20 status=matched name=sub_1408fae20 subsys=client_entities
+// @decomp va=0x1408fae20 symbol=ScriptEntityQuery_1408FAE20 status=cleaned name=ScriptEntityQuery subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptEntityQuery_1408FAE20(VM* vm)
 {
     Variant result;

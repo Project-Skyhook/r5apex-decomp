@@ -1,3 +1,4 @@
+// Shared weapons: looks up a weapon model and updates a value field.
 #include "tier0/platform.h"
 
 namespace
@@ -16,7 +17,7 @@ extern "C" byte* FindWeaponModel_140678300(byte*, byte*);
 extern "C" void SetModelValue_14062B350(byte*, int);
 }
 
-// @decomp va=0x140a5c4c0 symbol=WeaponSetModelValue_140A5C4C0 status=matched name=sub_140a5c4c0 subsys=weapons_and_combat
+// @decomp va=0x140a5c4c0 symbol=WeaponSetModelValue_140A5C4C0 status=cleaned name=WeaponSetModelValue subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void WeaponSetModelValue_140A5C4C0(byte* weapon, int value)
 {
     int& setting = *reinterpret_cast<int*>(weapon + 0x2ab0);

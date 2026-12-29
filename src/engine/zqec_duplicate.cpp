@@ -1,3 +1,4 @@
+// Engine core: duplicates a null-terminated string via the global allocator.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -24,7 +25,7 @@ FORCEINLINE Allocator* GetAllocator()
 }
 }
 
-// @decomp va=0x140210bd0 symbol=DuplicateEngineString_140210BD0 status=matched name=sub_140210bd0 subsys=engine_core
+// @decomp va=0x140210bd0 symbol=DuplicateEngineString_140210BD0 status=cleaned name=DuplicateEngineString subsys=engine_core
 extern "C" DECOMP_NOINLINE char* DuplicateEngineString_140210BD0(const char* source)
 {
     const int length = int(strlen(source));

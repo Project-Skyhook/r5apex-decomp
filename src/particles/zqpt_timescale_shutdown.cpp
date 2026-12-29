@@ -1,3 +1,4 @@
+// Particles/game: disconnects and destroys a timescale subscription object.
 #include "tier0/platform.h"
 
 namespace ServerTimescale
@@ -53,7 +54,7 @@ extern "C" void Disconnect_140BBF470(Timescale*);
 extern "C" void Clear_14047BEE0(SubscriptionMap*);
 extern "C" void RemoveAll_1404810A0(SubscriptionMap*);
 
-// @decomp va=0x140BBEAE0 symbol=DestroyTimescale_140BBEAE0 status=matched name=sub_140BBEAE0 subsys=particles
+// @decomp va=0x140BBEAE0 symbol=DestroyTimescale_140BBEAE0 status=cleaned name=DestroyTimescale subsys=particles
 extern "C" DECOMP_NOINLINE void DestroyTimescale_140BBEAE0(Timescale* self)
 {
     self->methods = g_Methods_1414DA8A8;

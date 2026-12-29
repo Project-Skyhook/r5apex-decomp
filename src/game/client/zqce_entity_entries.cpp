@@ -1,3 +1,4 @@
+// Client entities: walks the linked entity list and invokes each entity update.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
@@ -48,13 +49,13 @@ FORCEINLINE void UpdateEntries()
 }
 }
 
-// @decomp va=0x140617c30 symbol=UpdateEntityEntries_140617C30 status=matched name=sub_140617c30 subsys=client_entities
+// @decomp va=0x140617c30 symbol=UpdateEntityEntries_140617C30 status=cleaned name=UpdateEntityEntries_617C30 subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdateEntityEntries_140617C30()
 {
     UpdateEntries();
 }
 
-// @decomp va=0x140617c80 symbol=UpdateEntityEntries_140617C80 status=matched name=sub_140617c80 subsys=client_entities
+// @decomp va=0x140617c80 symbol=UpdateEntityEntries_140617C80 status=cleaned name=UpdateEntityEntries_617C80 subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdateEntityEntries_140617C80()
 {
     UpdateEntries();

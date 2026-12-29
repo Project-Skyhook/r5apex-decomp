@@ -1,4 +1,4 @@
-// Server AI CAI_NetworkManager datamap field registration.
+// CBaseGrenade entity datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -82,7 +82,7 @@ extern "C" void GrenadeThink_140B66F90();
 }
 using namespace EntityFields_140B62F30;
 
-// @decomp va=0x140b62f30 symbol=GetBaseGrenadeDataMap_140B62F30 status=matched name=sub_140b62f30 subsys=particles
+// @decomp va=0x140b62f30 symbol=GetBaseGrenadeDataMap_140B62F30 status=cleaned name=GetBaseGrenadeDataMap subsys=particles
 extern "C" DECOMP_NOINLINE Map* GetBaseGrenadeDataMap_140B62F30(char* storage)
 {
     static Names names = { "CBaseGrenade", 12, nullptr, 0, 0, 0 };

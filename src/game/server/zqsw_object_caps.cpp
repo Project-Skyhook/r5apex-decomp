@@ -60,19 +60,19 @@ static __forceinline unsigned ObjectCaps(Entity* self)
 }
 using namespace ServerObjectCaps;
 
-// @decomp va=0x140cf87f0 symbol=ObjectCaps_140CF87F0 status=matched name=sub_140cf87f0 subsys=server_and_world
+// @decomp va=0x140cf87f0 symbol=ObjectCaps_140CF87F0 status=cleaned name=ObjectCaps_CF87F0 subsys=server_and_world
 extern "C" __declspec(noinline) unsigned ObjectCaps_140CF87F0(Entity* self)
 {
     return ObjectCaps(self);
 }
 
-// @decomp va=0x140d2abe0 symbol=ObjectCaps_140D2ABE0 status=matched name=sub_140d2abe0 subsys=server_and_world
+// @decomp va=0x140d2abe0 symbol=ObjectCaps_140D2ABE0 status=cleaned name=ObjectCaps_D2ABE0 subsys=server_and_world
 extern "C" __declspec(noinline) unsigned ObjectCaps_140D2ABE0(Entity* self)
 {
     return (ObjectCaps(self) & ~0x80u) | 0x80000001u;
 }
 
-// @decomp va=0x140d8d630 symbol=ObjectCaps_140D8D630 status=matched name=sub_140d8d630 subsys=server_and_world
+// @decomp va=0x140d8d630 symbol=ObjectCaps_140D8D630 status=cleaned name=ObjectCaps_D8D630 subsys=server_and_world
 extern "C" __declspec(noinline) unsigned ObjectCaps_140D8D630(Entity* self)
 {
     unsigned caps = ObjectCaps(self) | 0x40000000u;
@@ -81,7 +81,7 @@ extern "C" __declspec(noinline) unsigned ObjectCaps_140D8D630(Entity* self)
     return caps;
 }
 
-// @decomp va=0x140d8b650 symbol=ObjectCaps_140D8B650 status=matched name=sub_140d8b650 subsys=server_and_world
+// @decomp va=0x140d8b650 symbol=ObjectCaps_140D8B650 status=cleaned name=ObjectCaps_D8B650 subsys=server_and_world
 extern "C" __declspec(noinline) unsigned ObjectCaps_140D8B650(Entity* self)
 {
     unsigned caps = ObjectCaps(self) | 0x40000000u;

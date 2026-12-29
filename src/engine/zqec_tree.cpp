@@ -1,3 +1,4 @@
+// Engine core: unlinks a node from an engine tree.
 #include "tier0/platform.h"
 
 struct TreeNode
@@ -13,7 +14,7 @@ struct NodeTree
     u16 root;
 };
 
-// @decomp va=0x1401c7c70 symbol=UnlinkNode_1401C7C70 status=matched name=UnlinkNode subsys=engine_core
+// @decomp va=0x1401c7c70 symbol=UnlinkNode_1401C7C70 status=cleaned name=UnlinkNode subsys=engine_core
 extern "C" NOINLINE void UnlinkNode_1401C7C70(NodeTree *tree, u16 index)
 {
     const u16 invalid = 0xffff;

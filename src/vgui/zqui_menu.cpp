@@ -1,3 +1,4 @@
+// VGui: tree item update, menu activation, and panel key dispatch helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -65,7 +66,7 @@ extern "C" void TreeItem_Update_140505A20(Panel*, bool);
 extern "C" bool CheckPanel_1404C5740(void*);
 }
 
-// @decomp va=0x140508a60 symbol=Tree_UpdateItem_140508A60 status=matched name=Tree_UpdateItem_140508A60 subsys=vgui_and_input
+// @decomp va=0x140508a60 symbol=Tree_UpdateItem_140508A60 status=cleaned name=Tree_UpdateItem subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Tree_UpdateItem_140508A60(Tree* tree, int index, bool state)
 {
     if (tree->items.Valid(index))
@@ -75,7 +76,7 @@ extern "C" DECOMP_NOINLINE void Tree_UpdateItem_140508A60(Tree* tree, int index,
     }
 }
 
-// @decomp va=0x140511100 symbol=Menu_Activate_140511100 status=matched name=Menu_Activate_140511100 subsys=vgui_and_input
+// @decomp va=0x140511100 symbol=Menu_Activate_140511100 status=cleaned name=Menu_Activate subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Menu_Activate_140511100(Menu* menu, void* handle)
 {
     if (!menu->mode)
@@ -86,7 +87,7 @@ extern "C" DECOMP_NOINLINE void Menu_Activate_140511100(Menu* menu, void* handle
     }
 }
 
-// @decomp va=0x1404c5d10 symbol=Panel_DispatchKey_1404C5D10 status=matched name=Panel_DispatchKey_1404C5D10 subsys=vgui_and_input
+// @decomp va=0x1404c5d10 symbol=Panel_DispatchKey_1404C5D10 status=cleaned name=Panel_DispatchKey subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_DispatchKey_1404C5D10(Panel* panel, int key)
 {
     if (!panel->methods->IsBlocked(panel) && panel->methods->IsActive(panel)

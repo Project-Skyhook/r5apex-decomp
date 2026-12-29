@@ -1,3 +1,4 @@
+// Engine core: allocates and initializes a 72-byte red-black tree record.
 // @decomp-ltcg
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -104,7 +105,7 @@ struct Tree
 };
 }
 
-// @decomp va=0x14026bd70 symbol=AllocateTreeRecord_14026BD70 status=matched name=sub_14026bd70 subsys=engine_core
+// @decomp va=0x14026bd70 symbol=AllocateTreeRecord_14026BD70 status=cleaned name=AllocateTreeRecord subsys=engine_core
 extern "C" DECOMP_NOINLINE u16 AllocateTreeRecord_14026BD70(Tree* tree)
 {
     u16 index;

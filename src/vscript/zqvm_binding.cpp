@@ -1,3 +1,4 @@
+// Squirrel VM: writes binding metadata using the key table.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -167,7 +168,7 @@ struct Native
 extern "C" Native g_NativeByPointer_169669A60[];
 }
 
-// @decomp va=0x141090150 symbol=WriteBinding_141090150 status=matched name=sub_141090150 subsys=squirrel_vm
+// @decomp va=0x141090150 symbol=WriteBinding_141090150 status=cleaned name=WriteBinding subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void WriteBinding_141090150(Binding* src, char* image, char** output, int flags)
 {
     WriteObject_1410925B0(&src->name, image, output, flags);

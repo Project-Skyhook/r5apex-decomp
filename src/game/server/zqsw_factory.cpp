@@ -1,3 +1,4 @@
+// Server: allocates and constructs a server entity instance.
 // @decomp-flags /volatile:ms /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -51,7 +52,7 @@ extern Entity::Methods methods_1415521F8;
 }
 using namespace EntityFactory_140E5A540;
 
-// @decomp va=0x140e5a540 symbol=CreateServerEntity_140E5A540 status=matched name=sub_140e5a540 subsys=server_and_world
+// @decomp va=0x140e5a540 symbol=CreateServerEntity_140E5A540 status=cleaned name=CreateServerEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CreateServerEntity_140E5A540(void*, const char* name)
 {
     if (!allocator_14D40B538)

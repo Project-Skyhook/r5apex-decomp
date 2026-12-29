@@ -1,3 +1,4 @@
+// Miles audio: purges nodes and frees storage for a CUtlRBTree.
 #include "tier1/utl_tree_clear.h"
 
 namespace
@@ -16,7 +17,7 @@ extern "C" Allocator* CreateGlobalMemAlloc();
 using namespace UtlTree;
 extern "C" RBNode<u16, 24>* TreeLinks_14105B150(CUtlRBTree<u16, 24>*, u16);
 }
-// @decomp va=0x14105aeb0 symbol=Miles_PurgeTree_14105AEB0 status=matched name=sub_14105aeb0 subsys=audio_and_miles
+// @decomp va=0x14105aeb0 symbol=Miles_PurgeTree_14105AEB0 status=cleaned name=Miles_PurgeTree subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_PurgeTree_14105AEB0(CUtlRBTree<u16, 24>* tree)
 {
     RemoveAll<u16, u16, 24, TreeLinks_14105B150>(tree);

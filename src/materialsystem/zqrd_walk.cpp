@@ -1,3 +1,4 @@
+// Rendering: traverses the material texture tree.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -94,7 +95,7 @@ FORCEINLINE u16 NextTexture(u16 index)
 }
 }
 
-// @decomp va=0x1403e68d0 symbol=WalkMaterialTree_1403E68D0 status=matched name=sub_1403e68d0 subsys=rendering
+// @decomp va=0x1403e68d0 symbol=WalkMaterialTree_1403E68D0 status=cleaned name=WalkMaterialTree subsys=rendering
 extern "C" DECOMP_NOINLINE void WalkMaterialTree_1403E68D0()
 {
     for (u32 cursor = Leftmost(static_cast<u16>(g_MaterialTree_141986B60.rootStorage)); cursor != 0xffff; cursor = NextTexture(static_cast<u16>(cursor)))

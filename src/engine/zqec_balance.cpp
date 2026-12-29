@@ -1,3 +1,4 @@
+// Engine core: red-black tree rebalance helper after node insertion.
 // @decomp-ltcg
 // @decomp-remove-flag /GT
 // @decomp-flags /GA
@@ -70,7 +71,7 @@ static DECOMP_NOINLINE void RotateRight_14026FFB0(Context, IdxT x)
 }
 }
 
-// @decomp va=0x14026f560 symbol=BalanceTree_14026F560 status=matched name=sub_14026f560 subsys=engine_core
+// @decomp va=0x14026f560 symbol=BalanceTree_14026F560 status=cleaned name=BalanceEngineTree subsys=engine_core
 extern "C" DECOMP_NOINLINE void BalanceTree_14026F560(void*, IdxT elem)
 {
     Context self;

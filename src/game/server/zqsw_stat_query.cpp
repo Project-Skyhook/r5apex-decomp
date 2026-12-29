@@ -1,9 +1,10 @@
+// Server: validates stat index and returns the queried stat value.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 
-// @decomp va=0x140e7a9b0 symbol=GetStat_140E7A9B0 status=matched name=sub_140e7a9b0 subsys=server_and_world
+// @decomp va=0x140e7a9b0 symbol=GetStat_140E7A9B0 status=cleaned name=GetStat subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetStat_140E7A9B0(VM* vm)
 {
     void* entity;

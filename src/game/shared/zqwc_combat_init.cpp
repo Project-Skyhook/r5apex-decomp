@@ -1,3 +1,4 @@
+// Shared combat: initializes a combat entity and registers it in global lists.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -91,7 +92,7 @@ static FORCEINLINE int Find(const CombatEntityVector& list, CombatEntity* entity
     return -1;
 }
 
-// @decomp va=0x1409c8d90 symbol=InitCombatEntity_1409C8D90 status=matched name=sub_1409c8d90 subsys=weapons_and_combat
+// @decomp va=0x1409c8d90 symbol=InitCombatEntity_1409C8D90 status=cleaned name=InitCombatEntity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE CombatEntity* InitCombatEntity_1409C8D90(CombatEntity* self)
 {
     InitBase_1405EB5A0(self);

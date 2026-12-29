@@ -1,3 +1,4 @@
+// Rendering: updates shader constants and active texture handles.
 #include "tier0/platform.h"
 
 namespace
@@ -67,7 +68,7 @@ extern "C" u16 g_FullFrameHandleBase_141322DF8;
 extern "C" TextureEntry** g_TexturePages_167200588;
 }
 
-// @decomp va=0x14041ed80 symbol=UpdateShaderConstants_14041ED80 status=matched name=sub_14041ed80 subsys=rendering
+// @decomp va=0x14041ed80 symbol=UpdateShaderConstants_14041ED80 status=cleaned name=UpdateShaderConstants subsys=rendering
 extern "C" DECOMP_NOINLINE void UpdateShaderConstants_14041ED80(void*, const Parameters* params, DrawState* __restrict state)
 {
     const u64 relative = static_cast<u32>(g_CurTex_14D3F7F30 - g_TexBase_141322F68);

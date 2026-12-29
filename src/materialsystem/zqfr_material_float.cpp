@@ -1,3 +1,4 @@
+// Material system: reads a float material parameter value.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -32,7 +33,7 @@ static FORCEINLINE void Prepare(Material* self)
 extern __declspec(thread) int g_MaterialMode;
 }
 
-// @decomp va=0x1403b06a0 symbol=Material_ParameterFloat status=matched subsys=files_and_rpak
+// @decomp va=0x1403b06a0 symbol=Material_ParameterFloat status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE float Material_ParameterFloat(Material* self, short index)
 {
     Prepare(self);

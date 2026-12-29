@@ -121,7 +121,7 @@ struct ClientRecord
 };
 static_assert(sizeof(ClientRecord) == 40, "Client record size");
 
-// @decomp va=0x14090d0c0 symbol=AddClientRecord_14090D0C0 status=matched subsys=client_entities
+// @decomp va=0x14090d0c0 symbol=AddClientRecord_14090D0C0 status=cleaned subsys=client_entities
 extern "C" s32 AddClientRecord_14090D0C0(CUtlVector<ClientRecord, 1>* self)
 {
     s32 index = self->AddToTailNoInit();

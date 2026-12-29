@@ -1,3 +1,4 @@
+// Shared weapons: evaluates missile airburst trigger conditions.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -37,7 +38,7 @@ struct alignas(16) EffectData
 extern "C" void DispatchTempEffect_1406D1C20(const char*, const EffectData*);
 }
 
-// @decomp va=0x140a54770 symbol=MissileAirBurst_140A54770 status=matched name=sub_140a54770 subsys=weapons_and_combat
+// @decomp va=0x140a54770 symbol=MissileAirBurst_140A54770 status=cleaned name=MissileAirBurst subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void MissileAirBurst_140A54770(const byte* entity, const Vector& origin, const Vector& direction, int effect, u64)
 {
     EffectData data;

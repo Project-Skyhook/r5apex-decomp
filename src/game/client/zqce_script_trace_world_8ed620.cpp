@@ -1,3 +1,4 @@
+// Client script binding: runs a world-only trace and returns a result struct.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "vscript/script_instance.h"
@@ -102,7 +103,7 @@ extern "C" void NewStruct_141063280(VM*, int);
 extern "C" void PushTrace_1408B47C0(VM*, Trace*);
 }
 
-// @decomp va=0x1408ed620 symbol=Script_TraceWorld_1408ED620 status=matched name=sub_1408ed620 subsys=client_entities
+// @decomp va=0x1408ed620 symbol=Script_TraceWorld_1408ED620 status=cleaned name=Script_TraceWorld subsys=client_entities
 extern "C" DECOMP_NOINLINE int Script_TraceWorld_1408ED620(VM* vm)
 {
     Vector* start = VectorArg(vm->args[1]);

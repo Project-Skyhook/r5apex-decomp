@@ -1,3 +1,4 @@
+// Animation: formats and initializes a string record entry.
 #include "decomp_types.h"
 #include <new>
 
@@ -17,7 +18,7 @@ struct AnimStringRecord_7CB980
     }
 };
 
-// @decomp va=0x1407cb980 symbol=Anim_InitStringRecord_7CB980 status=matched subsys=animation
+// @decomp va=0x1407cb980 symbol=Anim_InitStringRecord_7CB980 status=cleaned subsys=animation
 extern "C" DECOMP_NOINLINE AnimStringRecord_7CB980* Anim_InitStringRecord_7CB980(AnimStringRecord_7CB980* record)
 {
     return new (record) AnimStringRecord_7CB980;

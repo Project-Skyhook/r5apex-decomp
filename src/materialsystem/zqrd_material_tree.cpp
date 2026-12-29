@@ -1,3 +1,4 @@
+// Rendering: inserts a named entry into the material tree.
 #include "tier0/platform.h"
 
 
@@ -19,7 +20,7 @@ extern "C" char* CopyString_1401B3310(const char*);
 extern "C" void Tree_InsertRebalanceShort_1403E8290(Tree*, u16);
 }
 
-// @decomp va=0x1403e6a30 symbol=InsertTreeEntry_1403E6A30 status=matched name=sub_1403e6a30 subsys=rendering
+// @decomp va=0x1403e6a30 symbol=InsertTreeEntry_1403E6A30 status=cleaned name=InsertTreeEntry subsys=rendering
 extern "C" DECOMP_NOINLINE u16 InsertTreeEntry_1403E6A30(Tree* tree, const char* key, void* const* value)
 {
     constexpr u16 invalid = 0xffff;

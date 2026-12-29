@@ -1,3 +1,4 @@
+// Squirrel VM: loads a string constant onto the VM stack.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -10,7 +11,7 @@ struct StringRef : RefCounted
 extern "C" const char* SQ_IdType2NameS1(int);
 extern "C" StringRef* SQIntern_140B34C60(void*, const char*, int);
 
-// @decomp va=0x14109b630 symbol=SQLoadString status=matched name=SQLoadString subsys=squirrel_vm
+// @decomp va=0x14109b630 symbol=SQLoadString status=cleaned name=SQLoadString subsys=squirrel_vm
 extern "C" void SQLoadString(VM* vm, int* index, Value* dst)
 {
     SharedState* shared = vm->shared;

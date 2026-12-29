@@ -1,3 +1,4 @@
+// Particles: red-black tree rebalance helper after node insertion.
 // @decomp-ltcg
 // @decomp-remove-flag /GT
 // @decomp-flags /GA
@@ -70,7 +71,7 @@ static DECOMP_NOINLINE void RotateRight_140F42B00(Context, IdxT x)
 }
 }
 
-// @decomp va=0x140f41f30 symbol=BalanceTree_140F41F30 status=matched name=sub_140f41f30 subsys=particles
+// @decomp va=0x140f41f30 symbol=BalanceTree_140F41F30 status=cleaned name=BalanceTree subsys=particles
 extern "C" DECOMP_NOINLINE void BalanceTree_140F41F30(void*, IdxT elem)
 {
     Context self;

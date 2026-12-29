@@ -1,3 +1,4 @@
+// Engine trace client: returns a debug label for a client entity.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ struct ClientEntity
 };
 }
 
-// @decomp va=0x140220d40 symbol=TraceClientDebugName_140220D40 status=matched name=CEngineTraceClient::GetDebugName subsys=engine_core
+// @decomp va=0x140220d40 symbol=TraceClientDebugName_140220D40 status=cleaned name=CEngineTraceClient::GetDebugName subsys=engine_core
 extern "C" NOINLINE const char *TraceClientDebugName_140220D40(void *, ClientEntity *entity)
 {
     if (!entity)

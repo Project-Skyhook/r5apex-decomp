@@ -1,3 +1,4 @@
+// Particles/world: performs a downward ground trace.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <cmath>
@@ -31,7 +32,7 @@ static FORCEINLINE float Dot(const Vector& a, const Vector& b)
     return a.x*b.x + a.y*b.y + a.z*b.z;
 }
 
-// @decomp va=0x140bb0450 symbol=TraceGround_140BB0450 status=matched name=sub_140bb0450 subsys=particles
+// @decomp va=0x140bb0450 symbol=TraceGround_140BB0450 status=cleaned name=TraceGround subsys=particles
 extern "C" DECOMP_NOINLINE bool TraceGround_140BB0450(Query* query, Trace* tr, const Vector& origin, float length)
 {
     Vector start = origin;

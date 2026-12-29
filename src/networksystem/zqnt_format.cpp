@@ -1,3 +1,4 @@
+// Network: V_vsnprintf-based text formatting helpers.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <cstdarg>
@@ -17,7 +18,7 @@ static __forceinline size_t FormatNetworkText(char* buffer, const char* format, 
     return count;
 }
 
-// @decomp va=0x140330e00 symbol=FormatNetworkText_140330E00 status=matched name=sub_140330e00 subsys=network
+// @decomp va=0x140330e00 symbol=FormatNetworkText_140330E00 status=cleaned name=FormatNetworkText_330E00 subsys=network
 extern "C" DECOMP_NOINLINE size_t FormatNetworkText_140330E00(char* buffer, const char* format, ...)
 {
     va_list args;
@@ -27,7 +28,7 @@ extern "C" DECOMP_NOINLINE size_t FormatNetworkText_140330E00(char* buffer, cons
     return length;
 }
 
-// @decomp va=0x14035d3e0 symbol=FormatNetworkText_14035D3E0 status=matched name=sub_14035d3e0 subsys=network
+// @decomp va=0x14035d3e0 symbol=FormatNetworkText_14035D3E0 status=cleaned name=FormatNetworkText_35D3E0 subsys=network
 extern "C" DECOMP_NOINLINE size_t FormatNetworkText_14035D3E0(char* buffer, const char* format, ...)
 {
     va_list args;

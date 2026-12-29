@@ -1,3 +1,4 @@
+// Filesystem: removes a callback entry from the file table.
 #include "tier0/platform.h"
 
 namespace
@@ -38,7 +39,7 @@ static FORCEINLINE void Remove(CallbackList& list, void* callback)
 }
 
 
-// @decomp va=0x1403a3f60 symbol=FileTable_RemoveCallback status=matched subsys=files_and_rpak
+// @decomp va=0x1403a3f60 symbol=FileTable_RemoveCallback status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void FileTable_RemoveCallback(Table* self, void* callback)
 {
     Remove(self->displays, callback);

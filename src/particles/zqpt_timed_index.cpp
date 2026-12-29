@@ -1,3 +1,4 @@
+// Particles: advances a timed index entry.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -7,7 +8,7 @@ namespace
 extern "C" const float g_One_1415BB7F4;
 }
 
-// @decomp va=0x140b51ef0 symbol=AdvanceTimedIndex_140B51EF0 status=matched name=sub_140b51ef0 subsys=particles
+// @decomp va=0x140b51ef0 symbol=AdvanceTimedIndex_140B51EF0 status=cleaned name=AdvanceTimedIndex subsys=particles
 extern "C" DECOMP_NOINLINE int AdvanceTimedIndex_140B51EF0(float rate, int current, int end, float now, float* lastUpdate)
 {
     const int direction = current < end ? 1 : -1;

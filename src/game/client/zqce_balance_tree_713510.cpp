@@ -1,3 +1,4 @@
+// Client entities: red-black tree rebalance helper after node insertion.
 // @decomp-ltcg
 // @decomp-remove-flag /GT
 // @decomp-flags /GA
@@ -70,7 +71,7 @@ static DECOMP_NOINLINE void RotateRight_140714F60(Context, IdxT x)
 }
 }
 
-// @decomp va=0x140713510 symbol=BalanceTree_140713510 status=matched name=sub_140713510 subsys=client_entities
+// @decomp va=0x140713510 symbol=BalanceTree_140713510 status=cleaned name=BalanceTree subsys=client_entities
 extern "C" DECOMP_NOINLINE void BalanceTree_140713510(void*, IdxT elem)
 {
     Context self;

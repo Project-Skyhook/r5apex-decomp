@@ -1,3 +1,4 @@
+// Network: server client limit, flags, and connected client accessors.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ extern "C" int g_MaxClients_16073B1BC;
 extern "C" Client g_Clients_16073B200[];
 }
 
-// @decomp va=0x140314060 symbol=ClientLimit_140314060 status=matched name=sub_140314060 subsys=network
+// @decomp va=0x140314060 symbol=ClientLimit_140314060 status=cleaned name=ClientLimit subsys=network
 extern "C" DECOMP_NOINLINE int ClientLimit_140314060(void*, int index)
 {
     if (index < 1 || index > g_MaxClients_16073B1BC)
@@ -34,19 +35,19 @@ extern "C" DECOMP_NOINLINE int ClientLimit_140314060(void*, int index)
     return 64;
 }
 
-// @decomp va=0x140314fa0 symbol=ClientFlag389_140314FA0 status=matched name=sub_140314fa0 subsys=network
+// @decomp va=0x140314fa0 symbol=ClientFlag389_140314FA0 status=cleaned name=ClientFlag389 subsys=network
 extern "C" DECOMP_NOINLINE bool ClientFlag389_140314FA0(void*, int index)
 {
     return g_Clients_16073B200[static_cast<ptrdiff_t>(index) - 1].flag389;
 }
 
-// @decomp va=0x140314fe0 symbol=ClientFlag37C_140314FE0 status=matched name=sub_140314fe0 subsys=network
+// @decomp va=0x140314fe0 symbol=ClientFlag37C_140314FE0 status=cleaned name=ClientFlag37C subsys=network
 extern "C" DECOMP_NOINLINE bool ClientFlag37C_140314FE0(void*, int index)
 {
     return g_Clients_16073B200[static_cast<ptrdiff_t>(index) - 1].flag37C;
 }
 
-// @decomp va=0x140315c60 symbol=ConnectedClientValue_140315C60 status=matched name=sub_140315c60 subsys=network
+// @decomp va=0x140315c60 symbol=ConnectedClientValue_140315C60 status=cleaned name=ConnectedClientValue subsys=network
 extern "C" DECOMP_NOINLINE int ConnectedClientValue_140315C60(void*, int slot)
 {
     const Client& client = g_Server_16073AE00.clients[slot];

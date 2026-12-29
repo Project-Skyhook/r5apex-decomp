@@ -1,3 +1,4 @@
+// Engine client: reports whether the Origin client interface is ready.
 #include "tier0/platform.h"
 
 namespace
@@ -35,7 +36,7 @@ static FORCEINLINE bool OriginEnabled()
 }
 }
 
-// @decomp va=0x1401fedd0 symbol=OriginClientReady_1401FEDD0 status=matched name=CEngineClient::vfunc_120 subsys=engine_core
+// @decomp va=0x1401fedd0 symbol=OriginClientReady_1401FEDD0 status=cleaned name=CEngineClient::OriginClientReady subsys=engine_core
 extern "C" NOINLINE bool OriginClientReady_1401FEDD0(void *)
 {
     return OriginEnabled() && !g_OriginDisabled_1634F16A8 && g_OriginReady_1634F1690 &&

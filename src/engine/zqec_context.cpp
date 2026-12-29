@@ -1,3 +1,4 @@
+// Engine core: studio lighting state setters and engine client apply helper.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -30,7 +31,7 @@ struct System
 extern "C" System *g_StudioSystem_14D40B320;
 extern "C" System *g_MaterialSystem_14D40B378;
 
-// @decomp va=0x140457b10 symbol=StudioSetLighting_140457B10 status=matched name=CStudioRenderContext::vfunc_15 subsys=engine_core
+// @decomp va=0x140457b10 symbol=StudioSetLighting_140457B10 status=cleaned name=CStudioRenderContext::SetLighting subsys=engine_core
 extern "C" NOINLINE void StudioSetLighting_140457B10(void *, void *data)
 {
     Context *ctx = g_StudioSystem_14D40B320->methods->GetContext(g_StudioSystem_14D40B320);
@@ -39,7 +40,7 @@ extern "C" NOINLINE void StudioSetLighting_140457B10(void *, void *data)
     ctx->methods->Release(ctx);
 }
 
-// @decomp va=0x140457b60 symbol=StudioResetLighting_140457B60 status=matched name=StudioResetLighting subsys=engine_core
+// @decomp va=0x140457b60 symbol=StudioResetLighting_140457B60 status=cleaned name=StudioResetLighting subsys=engine_core
 extern "C" NOINLINE void StudioResetLighting_140457B60(void *)
 {
     Context *ctx = g_StudioSystem_14D40B320->methods->GetContext(g_StudioSystem_14D40B320);
@@ -48,7 +49,7 @@ extern "C" NOINLINE void StudioResetLighting_140457B60(void *)
     ctx->methods->Release(ctx);
 }
 
-// @decomp va=0x140201c20 symbol=ClientApply_140201C20 status=matched name=CEngineClient::vfunc_16 subsys=engine_core
+// @decomp va=0x140201c20 symbol=ClientApply_140201C20 status=cleaned name=CEngineClient::Apply subsys=engine_core
 extern "C" NOINLINE void ClientApply_140201C20(void *, void *a, void *b)
 {
     Context *ctx = g_MaterialSystem_14D40B378->methods->GetContext(g_MaterialSystem_14D40B378);

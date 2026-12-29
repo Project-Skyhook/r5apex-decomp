@@ -1,3 +1,4 @@
+// Shared weapons: server and client recoil axis calculation helpers.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -36,13 +37,13 @@ static FORCEINLINE float Recoil(byte* self, int axis)
 }
 }
 
-// @decomp va=0x14101a180 symbol=ServerRecoilAxis_14101A180 status=matched name=sub_14101a180 subsys=weapons_and_combat
+// @decomp va=0x14101a180 symbol=ServerRecoilAxis_14101A180 status=cleaned name=ServerRecoilAxis subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float ServerRecoilAxis_14101A180(byte* self, int axis)
 {
     return Recoil<g_Server_14D4EC368, 0x127c, 0x1814, 0x2750, 0x1961, 0x29bc, 0x1200, 0x11f4, 0x1e94, 0x1e98>(self, axis);
 }
 
-// @decomp va=0x140a573f0 symbol=ClientRecoilAxis_140A573F0 status=matched name=sub_140a573f0 subsys=weapons_and_combat
+// @decomp va=0x140a573f0 symbol=ClientRecoilAxis_140A573F0 status=cleaned name=ClientRecoilAxis subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float ClientRecoilAxis_140A573F0(byte* self, int axis)
 {
     return Recoil<g_Client_14171F448, 0x138c, 0x18a4, 0x27e0, 0x19f1, 0x2a4c, 0x1310, 0x1304, 0x1f24, 0x1f28>(self, axis);

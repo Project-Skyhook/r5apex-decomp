@@ -1,3 +1,4 @@
+// Server AI: checks whether a navigation hint node is unavailable.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
@@ -42,7 +43,7 @@ FORCEINLINE void* ResolveHintUser(unsigned user)
 }
 }
 
-// @decomp va=0x140efd860 symbol=IsHintUnavailable_140EFD860 status=matched subsys=ai_and_nav
+// @decomp va=0x140efd860 symbol=IsHintUnavailable_140EFD860 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool IsHintUnavailable_140EFD860(const Hint* hint)
 {
     if (hint->disabled)

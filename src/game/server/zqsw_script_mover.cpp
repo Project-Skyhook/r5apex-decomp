@@ -1,3 +1,4 @@
+// Server script mover: sets 3D and 2D physics movement parameters.
 #include "tier0/platform.h"
 
 namespace ScriptMoverState
@@ -29,13 +30,13 @@ static FORCEINLINE void SetMovement(Mover* self, const unsigned* value)
 }
 using namespace ScriptMoverState;
 
-// @decomp va=0x140c1f9e0 symbol=SetMovement3D_140C1F9E0 status=matched name=sub_140c1f9e0 subsys=server_and_world
+// @decomp va=0x140c1f9e0 symbol=SetMovement3D_140C1F9E0 status=cleaned name=SetMovement3D subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetMovement3D_140C1F9E0(Mover* self, const unsigned* value)
 {
     SetMovement<2>(self, value);
 }
 
-// @decomp va=0x140c1fa60 symbol=SetMovement2D_140C1FA60 status=matched name=sub_140c1fa60 subsys=server_and_world
+// @decomp va=0x140c1fa60 symbol=SetMovement2D_140C1FA60 status=cleaned name=SetMovement2D subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetMovement2D_140C1FA60(Mover* self, const unsigned* value)
 {
     SetMovement<3>(self, value);

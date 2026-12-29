@@ -1,3 +1,4 @@
+// Client network: RecvTable initialization for DT_PortalPointPush and DT_InfoPlacementHelper.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -114,7 +115,7 @@ struct RecvProp
 using namespace HudRecv;
 
 
-// @decomp va=0x140951950 symbol=Init_DT_PortalPointPush status=matched name=ClientClassInit<DT_PortalPointPush> subsys=hud_and_rui
+// @decomp va=0x140951950 symbol=Init_DT_PortalPointPush status=cleaned name=ClientClassInit<DT_PortalPointPush> subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int Init_DT_PortalPointPush()
 {
     Recv_142334260.m_nClassSize = 0xa40;
@@ -131,7 +132,7 @@ extern "C" DECOMP_NOINLINE int Init_DT_PortalPointPush()
     return 1;
 }
 
-// @decomp va=0x140951260 symbol=Init_DT_InfoPlacementHelper status=matched name=ClientClassInit<DT_InfoPlacementHelper> subsys=hud_and_rui
+// @decomp va=0x140951260 symbol=Init_DT_InfoPlacementHelper status=cleaned name=ClientClassInit<DT_InfoPlacementHelper> subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int Init_DT_InfoPlacementHelper()
 {
     Recv_142333D40.m_nClassSize = 0xa40;

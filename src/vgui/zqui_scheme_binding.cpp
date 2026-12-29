@@ -104,7 +104,7 @@ struct SchemeBinding
 static_assert(sizeof(SchemeBinding) == 80, "SchemeBinding size");
 }
 
-// @decomp va=0x14052D170 symbol=AppendSchemeBinding_14052D170 status=matched name=AppendSchemeBinding_14052D170 subsys=vgui_and_input
+// @decomp va=0x14052D170 symbol=AppendSchemeBinding_14052D170 status=cleaned name=AppendSchemeBinding subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int AppendSchemeBinding_14052D170(CUtlVector<SchemeBinding>* self)
 {
     int index = self->AddToTailNoInit();

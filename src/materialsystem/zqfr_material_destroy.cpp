@@ -1,3 +1,4 @@
+// Material system: tears down material system contexts and owned objects.
 #include "tier0/platform.h"
 
 namespace
@@ -78,7 +79,7 @@ struct MaterialSystem
 };
 }
 
-// @decomp va=0x1403bb520 symbol=MaterialSystem_Destroy_1403BB520 status=matched subsys=files_and_rpak
+// @decomp va=0x1403bb520 symbol=MaterialSystem_Destroy_1403BB520 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void MaterialSystem_Destroy_1403BB520(MaterialSystem* self)
 {
     self->methods = g_MaterialTable_14135A338;

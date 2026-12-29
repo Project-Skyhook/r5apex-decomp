@@ -1,3 +1,4 @@
+// Particles: restarts a particle collection and runs its emitters.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -90,7 +91,7 @@ FORCEINLINE void QueueRestart(ParticleCollection* particles)
 }
 }
 
-// @decomp va=0x140b146c0 symbol=RestartParticleCollection_140B146C0 status=matched name=sub_140b146c0 subsys=particles
+// @decomp va=0x140b146c0 symbol=RestartParticleCollection_140B146C0 status=cleaned name=RestartParticleCollection subsys=particles
 extern "C" DECOMP_NOINLINE void RestartParticleCollection_140B146C0(ParticleCollection* particles, int mode, bool clearParticles)
 {
     particles->frame = 0;

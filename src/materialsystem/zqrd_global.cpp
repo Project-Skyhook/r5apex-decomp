@@ -1,3 +1,4 @@
+// Rendering: removes a global display entry.
 #include "tier0/platform.h"
 
 namespace
@@ -33,7 +34,7 @@ static FORCEINLINE void Remove(CallbackList& list, void* callback)
 
 extern "C" CallbackList g_Displays_163F0F330;
 
-// @decomp va=0x1403c9900 symbol=RemoveGlobalDisplay_1403C9900 status=matched name=sub_1403c9900 subsys=rendering
+// @decomp va=0x1403c9900 symbol=RemoveGlobalDisplay_1403C9900 status=cleaned name=RemoveGlobalDisplay subsys=rendering
 extern "C" DECOMP_NOINLINE void RemoveGlobalDisplay_1403C9900(void*, void* display)
 {
     Remove(g_Displays_163F0F330, display);

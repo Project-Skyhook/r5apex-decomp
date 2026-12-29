@@ -1,3 +1,4 @@
+// Shared weapons: resolves viewmodel and worldmodel attachment indices.
 #include <emmintrin.h>
 #include "tier0/platform.h"
 
@@ -139,7 +140,7 @@ static FORCEINLINE int Lookup(const char* model, const char* attachment)
 }
 using namespace ClientWeaponAttachmentLookup;
 
-// @decomp va=0x140a39f60 symbol=LookupViewAttachment_140A39F60 status=matched name=sub_140a39f60 subsys=weapons_and_combat
+// @decomp va=0x140a39f60 symbol=LookupViewAttachment_140A39F60 status=cleaned name=LookupViewAttachment subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int LookupViewAttachment_140A39F60(byte* weapon, const char* attachment)
 {
     int slot = *reinterpret_cast<int*>(weapon + 0x1434);
@@ -150,7 +151,7 @@ extern "C" DECOMP_NOINLINE int LookupViewAttachment_140A39F60(byte* weapon, cons
     return Lookup(model, attachment);
 }
 
-// @decomp va=0x140a3a140 symbol=LookupWorldAttachment_140A3A140 status=matched name=sub_140a3a140 subsys=weapons_and_combat
+// @decomp va=0x140a3a140 symbol=LookupWorldAttachment_140A3A140 status=cleaned name=LookupWorldAttachment subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int LookupWorldAttachment_140A3A140(byte* weapon, const char* attachment)
 {
     const char* data = *reinterpret_cast<const char**>(weapon + 0x16b8);

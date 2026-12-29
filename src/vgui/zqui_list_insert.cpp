@@ -1,3 +1,4 @@
+// VGui: inserts an entry before a target node in a list.
 #include "tier0/platform.h"
 
 namespace
@@ -66,7 +67,7 @@ static FORCEINLINE void LinkBefore(List* list, u16 before, u16 index)
 }
 }
 
-// @decomp va=0x140481bf0 symbol=InsertBefore_140481BF0 status=matched name=sub_140481bf0 subsys=vgui_and_input
+// @decomp va=0x140481bf0 symbol=InsertBefore_140481BF0 status=cleaned name=InsertBefore subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE u16 InsertBefore_140481BF0(List* list, u16 before)
 {
     u16 index = LinkedList10_AllocNode_1404820F0(list);

@@ -103,7 +103,7 @@ struct HudRecord
 static_assert(sizeof(HudRecord) == 72, "HudRecord size");
 }
 
-// @decomp va=0x140950310 symbol=AppendHudRecord_140950310 status=matched name=AppendHudRecord_140950310 subsys=hud_and_rui
+// @decomp va=0x140950310 symbol=AppendHudRecord_140950310 status=cleaned name=AppendHudRecord subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int AppendHudRecord_140950310(CUtlVector<HudRecord>* self)
 {
     int index = self->AddToTailNoInit();

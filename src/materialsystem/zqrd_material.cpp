@@ -1,3 +1,4 @@
+// Rendering: updates a material record.
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ struct Context
 extern "C" Material* g_Material_141989BE0;
 }
 
-// @decomp va=0x1403d3c90 symbol=UpdateMaterial_1403D3C90 status=matched name=sub_1403d3c90 subsys=rendering
+// @decomp va=0x1403d3c90 symbol=UpdateMaterial_1403D3C90 status=cleaned name=UpdateMaterial subsys=rendering
 extern "C" DECOMP_NOINLINE void UpdateMaterial_1403D3C90(Context* self, void* selection)
 {
     if (self->selection != selection)

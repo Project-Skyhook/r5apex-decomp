@@ -1,3 +1,4 @@
+// Client script binding: performs a trace and returns the hit fraction.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "vscript/script_instance.h"
@@ -112,7 +113,7 @@ extern "C" void Warn_1408DDB70(const char*, ...);
 extern "C" void PushFloat_141061DA0(VM*, float);
 }
 
-// @decomp va=0x1408ed780 symbol=Script_TraceFraction_1408ED780 status=matched name=sub_1408ed780 subsys=client_entities
+// @decomp va=0x1408ed780 symbol=Script_TraceFraction_1408ED780 status=cleaned name=Script_TraceFraction subsys=client_entities
 extern "C" DECOMP_NOINLINE int Script_TraceFraction_1408ED780(VM* vm)
 {
     int count = Count(vm);

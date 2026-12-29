@@ -1,3 +1,4 @@
+// Server AI: selects a target-dependent schedule for an NPC.
 #include "decomp_types.h"
 
 namespace
@@ -25,7 +26,7 @@ struct Actor
 };
 }
 
-// @decomp va=0x140ed9770 symbol=AI_SelectTargetSchedule_ED9770 status=matched subsys=ai_and_nav
+// @decomp va=0x140ed9770 symbol=AI_SelectTargetSchedule_ED9770 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int AI_SelectTargetSchedule_ED9770(Actor* self)
 {
     if (self->primaryBehavior)

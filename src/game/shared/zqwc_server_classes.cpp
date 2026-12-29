@@ -1,3 +1,4 @@
+// Shared/server: registers CNPC_SentryTurret, CNPC_Titan, and CScriptTraceVolume script classes.
 #include <intrin.h>
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
@@ -221,7 +222,7 @@ extern "C" void Method_140FE2090();
 
 using namespace CombatClassBindings;
 
-// @decomp va=0x1410390c0 symbol=Register_CNPC_SentryTurret_1410390C0 status=matched name=sub_1410390c0 subsys=weapons_and_combat
+// @decomp va=0x1410390c0 symbol=Register_CNPC_SentryTurret_1410390C0 status=cleaned name=Register_CNPC_SentryTurret subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Register_CNPC_SentryTurret_1410390C0()
 {
     if (g_Registered_16A35EC3C)
@@ -362,7 +363,7 @@ extern "C" DECOMP_NOINLINE void Register_CNPC_SentryTurret_1410390C0()
     }
 }
 
-// @decomp va=0x141031a30 symbol=Register_CNPC_Titan_141031A30 status=matched name=sub_141031a30 subsys=weapons_and_combat
+// @decomp va=0x141031a30 symbol=Register_CNPC_Titan_141031A30 status=cleaned name=Register_CNPC_Titan subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Register_CNPC_Titan_141031A30()
 {
     if (g_Registered_16A35DD20)
@@ -431,7 +432,7 @@ extern "C" DECOMP_NOINLINE void Register_CNPC_Titan_141031A30()
     }
 }
 
-// @decomp va=0x140fb2290 symbol=Register_CScriptTraceVolume_140FB2290 status=matched name=sub_140fb2290 subsys=weapons_and_combat
+// @decomp va=0x140fb2290 symbol=Register_CScriptTraceVolume_140FB2290 status=cleaned name=Register_CScriptTraceVolume subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Register_CScriptTraceVolume_140FB2290()
 {
     if (g_Registered_16A357289)

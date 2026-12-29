@@ -1,3 +1,4 @@
+// Animation: returns the active model from the actor's active weapon.
 #include "decomp_types.h"
 
 namespace
@@ -18,7 +19,7 @@ extern "C" Actor* GetActiveWeapon_1407D0870(Actor*);
 extern "C" int GetWeaponModel_140A357D0(Actor*);
 }
 
-// @decomp va=0x1407d4390 symbol=GetActiveModel_1407D4390 status=matched subsys=animation
+// @decomp va=0x1407d4390 symbol=GetActiveModel_1407D4390 status=cleaned subsys=animation
 extern "C" DECOMP_NOINLINE int GetActiveModel_1407D4390(Actor* self)
 {
     auto* weapon = GetActiveWeapon_1407D0870(self);

@@ -92,7 +92,7 @@ struct TailVector
 
 };
 
-// @decomp va=0x140e97990 symbol=AppendAIRecord_140E97990 status=matched name=sub_140e97990 subsys=ai_and_nav
+// @decomp va=0x140e97990 symbol=AppendAIRecord_140E97990 status=cleaned name=AppendAIRecord subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AppendAIRecord_140E97990(byte* self, void* a, void* b, void* c)
 {
     auto& list = *reinterpret_cast<TailVector<24>*>(self + 0x63c8);

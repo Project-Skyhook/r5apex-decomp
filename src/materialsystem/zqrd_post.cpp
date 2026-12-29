@@ -1,3 +1,4 @@
+// Rendering: releases post-processing state and frees its allocation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -32,7 +33,7 @@ struct State
 };
 }
 
-// @decomp va=0x1403cabd0 symbol=ReleaseState_1403CABD0 status=matched name=sub_1403cabd0 subsys=rendering
+// @decomp va=0x1403cabd0 symbol=ReleaseState_1403CABD0 status=cleaned name=ReleaseState subsys=rendering
 extern "C" DECOMP_NOINLINE void ReleaseState_1403CABD0(void** __restrict self)
 {
     self[13] = g_Methods_14135B710;

@@ -1,3 +1,4 @@
+// Client trace: processes a batch of line traces for a trace job.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "vscript/script_instance.h"
@@ -116,7 +117,7 @@ extern "C" int g_Group_164C68D44;
 extern "C" void* g_Ignore_164C68D48;
 }
 
-// @decomp va=0x1408b6c40 symbol=TraceLinesJob_1408B6C40 status=matched name=sub_1408b6c40 subsys=client_entities
+// @decomp va=0x1408b6c40 symbol=TraceLinesJob_1408B6C40 status=cleaned name=TraceLinesJob subsys=client_entities
 extern "C" DECOMP_NOINLINE void TraceLinesJob_1408B6C40(void* context)
 {
     int chunk = g_Count_164C68D18 / 2;

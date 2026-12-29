@@ -1,3 +1,4 @@
+// Particles/animation: resolves an activity index against StudioHdr sequences.
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -114,7 +115,7 @@ extern "C" void SetActivity_140B40390(StudioHdr*, int);
 extern "C" void IndexEvents_140B401B0(Sequence*);
 extern "C" void* GetMapping_14033EC70(StudioHdr*);
 
-// @decomp va=0x140b41320 symbol=LookupActivity_140B41320 status=matched name=sub_140b41320 subsys=particles
+// @decomp va=0x140b41320 symbol=LookupActivity_140B41320 status=cleaned name=LookupActivity subsys=particles
 extern "C" DECOMP_NOINLINE int LookupActivity_140B41320(StudioHdr* hdr, const char* name)
 {
     if (GetVersion_14033DF50(hdr) < g_ActivityVersion_141724334 && SequencesAvailable_14033D9C0(hdr))

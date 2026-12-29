@@ -1,3 +1,4 @@
+// Network: WriteToBuffer serializers for voice, move, persistence def, and convar messages.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -104,7 +105,7 @@ static FORCEINLINE void WriteId(Writer* writer, u64 id)
 }
 }
 
-// @decomp va=0x140351120 symbol=ClientVoice_Write_140351120 status=matched name=CLC_VoiceData::WriteToBuffer subsys=network
+// @decomp va=0x140351120 symbol=ClientVoice_Write_140351120 status=cleaned name=CLC_VoiceData::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool ClientVoice_Write_140351120(Voice* msg, Writer* writer)
 {
     msg->length = msg->position;
@@ -114,7 +115,7 @@ extern "C" DECOMP_NOINLINE bool ClientVoice_Write_140351120(Voice* msg, Writer* 
     return WriteBits_14046D130(writer, msg->data, bytes * 8);
 }
 
-// @decomp va=0x140351360 symbol=ClientDurangoVoice_Write_140351360 status=matched name=CLC_DurangoVoiceData::WriteToBuffer subsys=network
+// @decomp va=0x140351360 symbol=ClientDurangoVoice_Write_140351360 status=cleaned name=CLC_DurangoVoiceData::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool ClientDurangoVoice_Write_140351360(Voice* msg, Writer* writer)
 {
     msg->length = msg->position;
@@ -127,7 +128,7 @@ extern "C" DECOMP_NOINLINE bool ClientDurangoVoice_Write_140351360(Voice* msg, W
     return WriteBits_14046D130(writer, msg->data, bytes * 8);
 }
 
-// @decomp va=0x1403519d0 symbol=ClientMove_Write_1403519D0 status=matched name=CLC_Move::WriteToBuffer subsys=network
+// @decomp va=0x1403519d0 symbol=ClientMove_Write_1403519D0 status=cleaned name=CLC_Move::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool ClientMove_Write_1403519D0(Move* msg, Writer* writer)
 {
     msg->length = msg->position;
@@ -137,7 +138,7 @@ extern "C" DECOMP_NOINLINE bool ClientMove_Write_1403519D0(Move* msg, Writer* wr
     return WriteBits_14046D130(writer, msg->data, msg->length);
 }
 
-// @decomp va=0x140354f00 symbol=PersistenceDef_Write_140354F00 status=matched name=SVC_PersistenceDefFile::WriteToBuffer subsys=network
+// @decomp va=0x140354f00 symbol=PersistenceDef_Write_140354F00 status=cleaned name=SVC_PersistenceDefFile::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool PersistenceDef_Write_140354F00(Definition* msg, Writer* writer)
 {
     WriteId(writer, msg->id);
@@ -146,7 +147,7 @@ extern "C" DECOMP_NOINLINE bool PersistenceDef_Write_140354F00(Definition* msg, 
     return true;
 }
 
-// @decomp va=0x140358fc0 symbol=ConVars_Write_140358FC0 status=matched name=NET_SetConVar::WriteToBuffer subsys=network
+// @decomp va=0x140358fc0 symbol=ConVars_Write_140358FC0 status=cleaned name=NET_SetConVar::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool ConVars_Write_140358FC0(ConVars* msg, Writer* writer)
 {
     int count = msg->count;

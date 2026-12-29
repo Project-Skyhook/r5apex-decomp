@@ -1,3 +1,4 @@
+// Engine model render: applies scaled indexed lighting state.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -64,7 +65,7 @@ static FORCEINLINE void UnpackLighting(const PackedLighting* packed, LightingSta
 }
 }
 
-// @decomp va=0x140243800 symbol=SetIndexedLightingState_140243800 status=matched name=CModelRender::vfunc_14 subsys=engine_core
+// @decomp va=0x140243800 symbol=SetIndexedLightingState_140243800 status=cleaned name=CModelRender::SetIndexedLightingState subsys=engine_core
 extern "C" DECOMP_NOINLINE void SetIndexedLightingState_140243800(void*, const LightingIndex* lighting)
 {
     LightingState state;

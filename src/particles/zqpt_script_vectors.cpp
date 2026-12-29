@@ -1,3 +1,4 @@
+// Particles/script: ScriptDamageInfo vector scaling, copy, damage bits, and service toggle.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -18,14 +19,14 @@ struct ScriptService
 };
 extern "C" ScriptService* g_Service_14234A768;
 
-// @decomp va=0x140bc6180 symbol=EnableService_bc6180 status=matched name=sub_140bc6180 subsys=particles
+// @decomp va=0x140bc6180 symbol=EnableService_bc6180 status=cleaned name=EnableService subsys=particles
 extern "C" DECOMP_NOINLINE int EnableService_bc6180(VM* vm)
 {
     g_Service_14234A768->methods->Enable(g_Service_14234A768, vm->args[1].integer != 0);
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140bc4610 symbol=ScaleDamageVector_bc4610 status=matched name=sub_140bc4610 subsys=particles
+// @decomp va=0x140bc4610 symbol=ScaleDamageVector_bc4610 status=cleaned name=ScaleDamageVector subsys=particles
 extern "C" DECOMP_NOINLINE int ScaleDamageVector_bc4610(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -38,7 +39,7 @@ extern "C" DECOMP_NOINLINE int ScaleDamageVector_bc4610(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140bc46a0 symbol=CopyDamageVector_bc46a0 status=matched name=sub_140bc46a0 subsys=particles
+// @decomp va=0x140bc46a0 symbol=CopyDamageVector_bc46a0 status=cleaned name=CopyDamageVector subsys=particles
 extern "C" DECOMP_NOINLINE int CopyDamageVector_bc46a0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -55,7 +56,7 @@ extern "C" DECOMP_NOINLINE int CopyDamageVector_bc46a0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140bc44e0 symbol=AddDamageBits_bc44e0 status=matched name=sub_140bc44e0 subsys=particles
+// @decomp va=0x140bc44e0 symbol=AddDamageBits_bc44e0 status=cleaned name=AddDamageBits subsys=particles
 extern "C" DECOMP_NOINLINE int AddDamageBits_bc44e0(VM* vm)
 {
     const Value* __restrict args = vm->args;

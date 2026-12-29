@@ -1,3 +1,4 @@
+// Filesystem: tears down a directory find iterator and frees its lists.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -79,7 +80,7 @@ extern "C" void TreeFreeValues_140224560(Tree*);
 extern "C" void PurgeTree_140224700(Tree*);
 }
 
-// @decomp va=0x14038a090 symbol=DestroyFindIterator_14038A090 status=matched name=sub_14038a090 subsys=files_and_rpak
+// @decomp va=0x14038a090 symbol=DestroyFindIterator_14038A090 status=cleaned name=DestroyFindIterator subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void DestroyFindIterator_14038A090(FindIterator* state)
 {
     DestroyElements_14038D200(&state->loaded);

@@ -1,3 +1,4 @@
+// Network: inserts a 72-byte node into the model red-black tree.
 #include "tier0/platform.h"
 
 namespace
@@ -58,7 +59,7 @@ __forceinline void Exchange(volatile T& a, volatile T& b)
 }
 }
 
-// @decomp va=0x1402cdbb0 symbol=InsertModelTreeNode_1402CDBB0 status=matched name=sub_1402cdbb0 subsys=network
+// @decomp va=0x1402cdbb0 symbol=InsertModelTreeNode_1402CDBB0 status=cleaned name=InsertModelTreeNode subsys=network
 extern "C" DECOMP_NOINLINE u16 InsertModelTreeNode_1402CDBB0(ModelTree* tree, TreeNodeData* data)
 {
     constexpr u16 invalid = 0xffff;

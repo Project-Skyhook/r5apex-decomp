@@ -1,3 +1,4 @@
+// Server: small allocation helper.
 #include "tier0/platform.h"
 namespace {
 struct Allocator
@@ -22,7 +23,7 @@ static FORCEINLINE Allocator* GetAllocator()
 }
 }
 
-// @decomp va=0x140d27390 symbol=AllocateSmall_140D27390 status=matched name=sub_140d27390 subsys=server_and_world
+// @decomp va=0x140d27390 symbol=AllocateSmall_140D27390 status=cleaned name=AllocateSmall subsys=server_and_world
 extern "C" DECOMP_NOINLINE void AllocateSmall_140D27390(Buffer* pThis, s32 nCount)
 {
     if (nCount == 0)

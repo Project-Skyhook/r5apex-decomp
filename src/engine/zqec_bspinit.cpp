@@ -1,3 +1,4 @@
+// Engine core: initializes CBSPPack CPU checks, gamma/noise tables, and pack commands.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
@@ -19,7 +20,7 @@ extern "C" byte* g_BSPPackServices_14D40B390;
 extern "C" byte* g_BSPPackServiceInterface_14B35CC68;
 }
 
-// @decomp va=0x1401e06a0 symbol=BSPPackInit_1401E06A0 status=matched name=CBSPPack::vfunc_0 subsys=engine_core
+// @decomp va=0x1401e06a0 symbol=BSPPackInit_1401E06A0 status=cleaned name=CBSPPack::Init subsys=engine_core
 extern "C" DECOMP_NOINLINE void BSPPackInit_1401E06A0(void*, byte* services, void* context)
 {
     if (!g_BSPPackInitialized_14D403A2A)

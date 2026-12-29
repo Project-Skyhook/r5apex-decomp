@@ -1,3 +1,4 @@
+// Animation: parses map token data.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -58,7 +59,7 @@ static FORCEINLINE bool ReadPair(Data* data, char* key, char* value)
 }
 }
 
-// @decomp va=0x1407d57a0 symbol=ParseMapData_1407D57A0 status=matched name=sub_1407d57a0 subsys=animation
+// @decomp va=0x1407d57a0 symbol=ParseMapData_1407D57A0 status=cleaned name=ParseMapData subsys=animation
 extern "C" DECOMP_NOINLINE void ParseMapData_1407D57A0(Entity* self, Data* data)
 {
     char key[2048], value[2048];

@@ -1,3 +1,4 @@
+// Shared weapons: draws debug spheres across a position range.
 #include "tier0/platform.h"
 
 namespace
@@ -20,7 +21,7 @@ extern "C" void GetPosition_140B17CA0(Context*, int, float, Vector*);
 extern "C" void DrawSphere_140336AB0(const Vector*, float, int, int, Color, bool);
 }
 
-// @decomp va=0x140ab31c0 symbol=DrawSphereRange_140AB31C0 status=matched name=sub_140ab31c0 subsys=weapons_and_combat
+// @decomp va=0x140ab31c0 symbol=DrawSphereRange_140AB31C0 status=cleaned name=DrawSphereRange subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void DrawSphereRange_140AB31C0(const SphereRange* range, Context* context)
 {
     Vector position;

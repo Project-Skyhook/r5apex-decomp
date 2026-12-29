@@ -1,3 +1,4 @@
+// Animation: stores an animation sample value.
 #include "decomp_types.h"
 
 struct AnimSample_7D4970
@@ -7,7 +8,7 @@ struct AnimSample_7D4970
     float fraction;
 };
 
-// @decomp va=0x1407d4970 symbol=Anim_StoreSample_7D4970 status=matched subsys=animation
+// @decomp va=0x1407d4970 symbol=Anim_StoreSample_7D4970 status=cleaned subsys=animation
 extern "C" DECOMP_NOINLINE void Anim_StoreSample_7D4970(u8* self, const AnimSample_7D4970* sample)
 {
     auto& result = *reinterpret_cast<AnimSample_7D4970*>(self + 0x3BC);

@@ -1,3 +1,4 @@
+// Network: WriteToBuffer serializers for pickup, signon state, and set-team messages.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -73,7 +74,7 @@ extern "C" void WritePosition_14046D870(Writer*, const float*);
 extern "C" void WriteString_14046DE30(Writer*, const char*);
 }
 
-// @decomp va=0x140352690 symbol=ClaimPickup_Write status=matched name=CLC_ClaimClientSidePickup::WriteToBuffer subsys=network
+// @decomp va=0x140352690 symbol=ClaimPickup_Write status=cleaned name=CLC_ClaimClientSidePickup::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool ClaimPickup_Write(const Claim* msg, Writer* writer)
 {
     WriteCheckedBits_1401F9620(writer, msg->item, 10);
@@ -83,7 +84,7 @@ extern "C" DECOMP_NOINLINE bool ClaimPickup_Write(const Claim* msg, Writer* writ
     return !writer->overflow;
 }
 
-// @decomp va=0x1403570d0 symbol=GrantPickup_Write status=matched name=SVC_GrantClientSidePickup::WriteToBuffer subsys=network
+// @decomp va=0x1403570d0 symbol=GrantPickup_Write status=cleaned name=SVC_GrantClientSidePickup::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool GrantPickup_Write(const Grant* msg, Writer* writer)
 {
     WriteCheckedBits_1401F9620(writer, msg->item, 10);
@@ -95,7 +96,7 @@ extern "C" DECOMP_NOINLINE bool GrantPickup_Write(const Grant* msg, Writer* writ
     return !writer->overflow;
 }
 
-// @decomp va=0x140356770 symbol=SignonState_Write status=matched name=NET_SignonState::WriteToBuffer subsys=network
+// @decomp va=0x140356770 symbol=SignonState_Write status=cleaned name=NET_SignonState::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SignonState_Write(const Signon* msg, Writer* writer)
 {
     WriteCheckedBits_1401F9620(writer, msg->state, 8);
@@ -110,7 +111,7 @@ extern "C" DECOMP_NOINLINE bool SignonState_Write(const Signon* msg, Writer* wri
     return !writer->overflow;
 }
 
-// @decomp va=0x1403556c0 symbol=SetTeam_Write status=matched name=SVC_SetTeam::WriteToBuffer subsys=network
+// @decomp va=0x1403556c0 symbol=SetTeam_Write status=cleaned name=SVC_SetTeam::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SetTeam_Write(const SetTeam* msg, Writer* writer)
 {
     WriteCheckedBits_1401F9620(writer, msg->team, 7);

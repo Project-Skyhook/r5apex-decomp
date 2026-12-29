@@ -1,3 +1,4 @@
+// Engine core: clears and releases entries from a lump list.
 #include "tier0/platform.h"
 
 namespace
@@ -25,7 +26,7 @@ struct LumpList
 extern "C" LumpList g_Lumps_1417314F0;
 }
 
-// @decomp va=0x1402236b0 symbol=ClearLumpList_1402236B0 status=matched name=ClearLumpList subsys=engine_core
+// @decomp va=0x1402236b0 symbol=ClearLumpList_1402236B0 status=cleaned name=ClearLumpList subsys=engine_core
 extern "C" DECOMP_NOINLINE void ClearLumpList_1402236B0()
 {
     if (g_Lumps_1417314F0.last == 0xffff)

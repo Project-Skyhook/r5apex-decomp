@@ -1,3 +1,4 @@
+// VGui: inserts an entry into a 32-bit indexed panel red-black tree.
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ extern "C" int NewNode_1401F88A0(Tree*);
 extern "C" void UtlTree_InsertRebalance_140496760(Tree*, int);
 }
 
-// @decomp va=0x1404964a0 symbol=InsertPanelTreeEntry_1404964A0 status=matched name=sub_1404964a0 subsys=vgui_and_input
+// @decomp va=0x1404964a0 symbol=InsertPanelTreeEntry_1404964A0 status=cleaned name=InsertPanelTreeEntry subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int InsertPanelTreeEntry_1404964A0(Tree* tree, const Entry* entry)
 {
     int parent = -1;

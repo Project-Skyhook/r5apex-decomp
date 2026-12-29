@@ -1,3 +1,4 @@
+// Shared weapons: checks whether weapon ammo should regenerate.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -11,7 +12,7 @@ static FORCEINLINE T& Field(byte* self, size_t offset)
     return *reinterpret_cast<T*>(self + offset);
 }
 
-// @decomp va=0x140a59ac0 symbol=ShouldRegenAmmo_140A59AC0 status=matched name=sub_140a59ac0 subsys=weapons_and_combat
+// @decomp va=0x140a59ac0 symbol=ShouldRegenAmmo_140A59AC0 status=cleaned name=ShouldRegenAmmo subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ShouldRegenAmmo_140A59AC0(byte* self)
 {
     if (Field<float>(self, 0x1ba0) <= 0.f || Field<float>(self, 0x1304) == 0.f)

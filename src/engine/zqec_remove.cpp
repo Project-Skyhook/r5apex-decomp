@@ -1,3 +1,4 @@
+// Engine core: removes an element from an integer CUtlVector.
 #include "tier0/platform.h"
 
 namespace
@@ -13,7 +14,7 @@ struct IntVector
 extern "C" void MoveMemory_14119E100(void*, const void*, size_t);
 }
 
-// @decomp va=0x140222970 symbol=IntVector_Remove_140222970 status=matched name=IntVector_Remove subsys=engine_core
+// @decomp va=0x140222970 symbol=IntVector_Remove_140222970 status=cleaned name=IntVector_Remove subsys=engine_core
 extern "C" DECOMP_NOINLINE void IntVector_Remove_140222970(IntVector* vector, int index)
 {
     const ptrdiff_t item = index;

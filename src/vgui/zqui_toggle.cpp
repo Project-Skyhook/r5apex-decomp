@@ -1,3 +1,4 @@
+// VGui: initializes a CvarToggleCheckButton control.
 #include "tier0/platform.h"
 
 
@@ -113,7 +114,7 @@ static bool g_AnimationsRegistered_1696CC72E;
 static bool g_VariablesRegistered_1696CC72D;
 }
 
-// @decomp va=0x14049DD20 symbol=CvarToggleCheckButton_Init_14049DD20 status=matched name=CvarToggleCheckButton_Init subsys=vgui_and_input
+// @decomp va=0x14049DD20 symbol=CvarToggleCheckButton_Init_14049DD20 status=cleaned name=CvarToggleCheckButton_Init subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE ToggleButton* CvarToggleCheckButton_Init_14049DD20(ToggleButton* self, void*, const char*, const char*, const char*, bool)
 {
     CheckButton_Init_14049A740(self, nullptr, nullptr, "");

@@ -1,3 +1,4 @@
+// Client entities: purges all nodes from a client CUtlRBTree.
 // @decomp-ltcg
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
@@ -71,7 +72,7 @@ static DECOMP_NOINLINE Node* TreeLinks_1409015C0(TreeType*, Index index)
 
 }
 
-// @decomp va=0x1408fea10 symbol=PurgeTree_1408FEA10 status=matched name=sub_1408fea10 subsys=client_entities
+// @decomp va=0x1408fea10 symbol=PurgeTree_1408FEA10 status=cleaned name=PurgeTree subsys=client_entities
 extern "C" DECOMP_NOINLINE void PurgeTree_1408FEA10()
 {
     FreeGlobalValues<g_Tree_142327DE0, TreeClear_140900000>();

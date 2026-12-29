@@ -1,3 +1,4 @@
+// Server: blends a local transform toward global origin and angles.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -33,7 +34,7 @@ extern "C" Vector g_Angles_167215070;
 extern "C" void SetLocalTransform_140D02400(Entity*, const Vector*, const Vector*);
 }
 
-// @decomp va=0x140cfc130 symbol=BlendLocalTransform_140CFC130 status=matched name=sub_140cfc130 subsys=server_and_world
+// @decomp va=0x140cfc130 symbol=BlendLocalTransform_140CFC130 status=cleaned name=BlendLocalTransform subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BlendLocalTransform_140CFC130(Entity* self)
 {
     if (self->end > self->start)

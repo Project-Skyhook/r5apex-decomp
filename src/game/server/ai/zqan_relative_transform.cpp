@@ -1,3 +1,4 @@
+// Server AI: computes an NPC transform relative to its ground entity.
 #include "tier0/platform.h"
 
 namespace
@@ -50,7 +51,7 @@ __forceinline Platform* Ground(unsigned handle)
 }
 }
 
-// @decomp va=0x140e8ffc0 symbol=GroundRelativeTransform_140E8FFC0 status=matched name=sub_140e8ffc0 subsys=ai_and_nav
+// @decomp va=0x140e8ffc0 symbol=GroundRelativeTransform_140E8FFC0 status=cleaned name=GroundRelativeTransform subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void GroundRelativeTransform_140E8FFC0(NPC* npc, const Vector& pos, const Vector& angles,
     Vector& localPos, Vector& localAngles)
 {

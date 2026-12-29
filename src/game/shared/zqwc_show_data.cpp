@@ -1,3 +1,4 @@
+// Shared UI: FullscreenViewport panel display helper with KeyValues data.
 // @decomp-flags /d2SSAOptimizer-
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -39,7 +40,7 @@ extern "C" Viewport* g_Viewport_1693EF480;
 extern "C" void DestroyKey_140473210(Key*);
 }
 
-// @decomp va=0x140a6c6e0 symbol=ShowPanelWithData_140A6C6E0 status=matched name=FullscreenViewport::vfunc_3 subsys=weapons_and_combat
+// @decomp va=0x140a6c6e0 symbol=ShowPanelWithData_140A6C6E0 status=cleaned name=FullscreenViewport::ShowPanelWithData subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ShowPanelWithData_140A6C6E0(Viewport* self, const char* name, bool show, Key* data, bool release)
 {
     if (!data)

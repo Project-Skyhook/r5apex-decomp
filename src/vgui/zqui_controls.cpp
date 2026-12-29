@@ -1,3 +1,4 @@
+// VGui: mouse press handlers and AnalogBar/ProgressBar KeyValues settings readers.
 #include "tier0/platform.h"
 
 namespace
@@ -78,25 +79,25 @@ FORCEINLINE void GetBarSettings(Bar* bar, KeyValues* settings, const char* name)
 }
 }
 
-// @decomp va=0x1404a3470 symbol=MousePressed_1404A3470 status=matched name=MousePressed_1404A3470 subsys=vgui_and_input
+// @decomp va=0x1404a3470 symbol=MousePressed_1404A3470 status=cleaned name=MousePressed_4A3470 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void MousePressed_1404A3470(Button* button, int code)
 {
     MousePressed(button, code);
 }
 
-// @decomp va=0x1404e3800 symbol=MousePressed_1404E3800 status=matched name=MousePressed_1404E3800 subsys=vgui_and_input
+// @decomp va=0x1404e3800 symbol=MousePressed_1404E3800 status=cleaned name=MousePressed_4E3800 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void MousePressed_1404E3800(Button* button, int code)
 {
     MousePressed(button, code);
 }
 
-// @decomp va=0x1404838b0 symbol=AnalogBar_GetSettings_1404838B0 status=matched name=AnalogBar_GetSettings subsys=vgui_and_input
+// @decomp va=0x1404838b0 symbol=AnalogBar_GetSettings_1404838B0 status=cleaned name=AnalogBar_GetSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void AnalogBar_GetSettings_1404838B0(Bar* bar, KeyValues* settings)
 {
     GetBarSettings(bar, settings, "analogValue");
 }
 
-// @decomp va=0x1404d8300 symbol=ProgressBar_GetSettings_1404D8300 status=matched name=ProgressBar_GetSettings subsys=vgui_and_input
+// @decomp va=0x1404d8300 symbol=ProgressBar_GetSettings_1404D8300 status=cleaned name=ProgressBar_GetSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ProgressBar_GetSettings_1404D8300(Bar* bar, KeyValues* settings)
 {
     GetBarSettings(bar, settings, "progress");

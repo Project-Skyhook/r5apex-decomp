@@ -1,3 +1,4 @@
+// Filesystem/material: checks presence and resets parameter data entries.
 #include "tier0/platform.h"
 
 namespace
@@ -20,7 +21,7 @@ struct ParameterSet
 extern "C" void ResetEntry_1403DDBD0(Entry**, int, int);
 }
 
-// @decomp va=0x1403b6700 symbol=HasParameterData status=matched subsys=files_and_rpak
+// @decomp va=0x1403b6700 symbol=HasParameterData status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool HasParameterData(ParameterSet* set, short index)
 {
     if (index < 1000)
@@ -37,7 +38,7 @@ extern "C" DECOMP_NOINLINE bool HasParameterData(ParameterSet* set, short index)
     return true;
 }
 
-// @decomp va=0x1403b69d0 symbol=ResetParameter status=matched subsys=files_and_rpak
+// @decomp va=0x1403b69d0 symbol=ResetParameter status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ResetParameter(ParameterSet* set, short index)
 {
     int slot = index - 1000;

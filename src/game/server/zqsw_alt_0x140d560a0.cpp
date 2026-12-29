@@ -1,3 +1,4 @@
+// Server: executes the server update tick helper.
 // @decomp-ltcg
 namespace ServerUpdate
 {
@@ -8,7 +9,7 @@ extern void Update_140CFDCC0();
 }
 using namespace ServerUpdate;
 
-// @decomp va=0x140d560a0 symbol=RunServerUpdate status=matched name=sub_140d560a0 subsys=server_and_world
+// @decomp va=0x140d560a0 symbol=RunServerUpdate status=cleaned name=RunServerUpdate subsys=server_and_world
 extern "C" void RunServerUpdate()
 {
     State* state = g_State_1634F13D8;

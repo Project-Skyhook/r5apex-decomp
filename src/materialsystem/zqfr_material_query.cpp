@@ -1,3 +1,4 @@
+// Material system: material flag, filter mode, indexed, and color query helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstddef>
@@ -50,7 +51,7 @@ static FORCEINLINE Context* Prepared(Material* self)
 
 using namespace MaterialLookup;
 
-// @decomp va=0x1403ad0a0 symbol=Material_Query_1403AD0A0 status=matched subsys=files_and_rpak
+// @decomp va=0x1403ad0a0 symbol=Material_Query_1403AD0A0 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_Query_1403AD0A0(Material* self)
 {
     Context* context = Prepared(self);
@@ -58,7 +59,7 @@ extern "C" DECOMP_NOINLINE bool Material_Query_1403AD0A0(Material* self)
     return (flags >> 4) & 1;
 }
 
-// @decomp va=0x1403ae630 symbol=Material_Query_1403AE630 status=matched subsys=files_and_rpak
+// @decomp va=0x1403ae630 symbol=Material_Query_1403AE630 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_Query_1403AE630(Material* self)
 {
     Context* context = Prepared(self);
@@ -66,7 +67,7 @@ extern "C" DECOMP_NOINLINE bool Material_Query_1403AE630(Material* self)
     return flags & 1;
 }
 
-// @decomp va=0x1403ae680 symbol=Material_Query_1403AE680 status=matched subsys=files_and_rpak
+// @decomp va=0x1403ae680 symbol=Material_Query_1403AE680 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_Query_1403AE680(Material* self)
 {
     Context* context = Prepared(self);
@@ -74,7 +75,7 @@ extern "C" DECOMP_NOINLINE bool Material_Query_1403AE680(Material* self)
     return (flags >> 16) & 1;
 }
 
-// @decomp va=0x1403ae950 symbol=Material_Query_1403AE950 status=matched subsys=files_and_rpak
+// @decomp va=0x1403ae950 symbol=Material_Query_1403AE950 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_Query_1403AE950(Material* self)
 {
     Context* context = Prepared(self);
@@ -82,7 +83,7 @@ extern "C" DECOMP_NOINLINE bool Material_Query_1403AE950(Material* self)
     return (flags & 10) != 0;
 }
 
-// @decomp va=0x1403aea10 symbol=Material_Query_1403AEA10 status=matched subsys=files_and_rpak
+// @decomp va=0x1403aea10 symbol=Material_Query_1403AEA10 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_Query_1403AEA10(Material* self)
 {
     Context* context = Prepared(self);
@@ -90,7 +91,7 @@ extern "C" DECOMP_NOINLINE bool Material_Query_1403AEA10(Material* self)
     return (flags >> 2) & 1;
 }
 
-// @decomp va=0x1403aeac0 symbol=Material_Query_1403AEAC0 status=matched subsys=files_and_rpak
+// @decomp va=0x1403aeac0 symbol=Material_Query_1403AEAC0 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_Query_1403AEAC0(Material* self)
 {
     Context* context = Prepared(self);
@@ -98,7 +99,7 @@ extern "C" DECOMP_NOINLINE bool Material_Query_1403AEAC0(Material* self)
     return !(flags & 0x40000);
 }
 
-// @decomp va=0x1403aeb20 symbol=Material_Query_1403AEB20 status=matched subsys=files_and_rpak
+// @decomp va=0x1403aeb20 symbol=Material_Query_1403AEB20 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_Query_1403AEB20(Material* self)
 {
     Context* context = Prepared(self);
@@ -106,7 +107,7 @@ extern "C" DECOMP_NOINLINE bool Material_Query_1403AEB20(Material* self)
     return (flags >> 1) & 1;
 }
 
-// @decomp va=0x1403ae910 symbol=Material_Query_1403AE910 status=matched subsys=files_and_rpak
+// @decomp va=0x1403ae910 symbol=Material_Query_1403AE910 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_Query_1403AE910(Material* self)
 {
     Context* context = Current(self);
@@ -114,7 +115,7 @@ extern "C" DECOMP_NOINLINE bool Material_Query_1403AE910(Material* self)
     return !(flags & 0x8000000);
 }
 
-// @decomp va=0x1403ad2a0 symbol=Material_Query_1403AD2A0 status=matched subsys=files_and_rpak
+// @decomp va=0x1403ad2a0 symbol=Material_Query_1403AD2A0 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_Query_1403AD2A0(Material* self, unsigned mask)
 {
     Context* context = Current(self);
@@ -122,7 +123,7 @@ extern "C" DECOMP_NOINLINE bool Material_Query_1403AD2A0(Material* self, unsigne
     return (flags & mask) != 0;
 }
 
-// @decomp va=0x1403ae9b0 symbol=Material_QueryIndexed status=matched subsys=files_and_rpak
+// @decomp va=0x1403ae9b0 symbol=Material_QueryIndexed status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_QueryIndexed(Material* self, int index)
 {
     if (!(self->state & 0x18))
@@ -132,7 +133,7 @@ extern "C" DECOMP_NOINLINE bool Material_QueryIndexed(Material* self, int index)
     return (flags & 10) != 0;
 }
 
-// @decomp va=0x1403aea70 symbol=Material_FilterMode status=matched subsys=files_and_rpak
+// @decomp va=0x1403aea70 symbol=Material_FilterMode status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE unsigned Material_FilterMode(Material* self, unsigned mask)
 {
     if (!(self->state & 0x18))
@@ -142,7 +143,7 @@ extern "C" DECOMP_NOINLINE unsigned Material_FilterMode(Material* self, unsigned
     return (1u << (flags & 15)) & mask;
 }
 
-// @decomp va=0x1403ad6d0 symbol=Material_ReadColor status=matched subsys=files_and_rpak
+// @decomp va=0x1403ad6d0 symbol=Material_ReadColor status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Material_ReadColor(Material* self, float* result)
 {
     Context* context = Prepared(self);
@@ -151,7 +152,7 @@ extern "C" DECOMP_NOINLINE void Material_ReadColor(Material* self, float* result
     result[2] = context->color[2];
 }
 
-// @decomp va=0x1403ad730 symbol=Material_ReadTintedColor status=matched subsys=files_and_rpak
+// @decomp va=0x1403ad730 symbol=Material_ReadTintedColor status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Material_ReadTintedColor(Material* self, float* result)
 {
     Context* context = Prepared(self);

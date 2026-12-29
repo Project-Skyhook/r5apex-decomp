@@ -1,3 +1,4 @@
+// Server AI: updates tracked range state across squad members.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
@@ -32,7 +33,7 @@ extern "C" SquadMember* g_squadMembers_165E4B850;
 extern "C" Squad g_squads_165DAD810[];
 }
 
-// @decomp va=0x140f2f960 symbol=UpdateSquadRange_140F2F960 status=matched subsys=ai_and_nav
+// @decomp va=0x140f2f960 symbol=UpdateSquadRange_140F2F960 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void UpdateSquadRange_140F2F960(Navigation* navigation, bool primary)
 {
     int squad = g_squadMembers_165E4B850[navigation->owner->slot].squad;

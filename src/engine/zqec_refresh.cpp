@@ -1,3 +1,4 @@
+// Engine model loader: refreshes brush and model sources against the cache.
 #include <intrin.h>
 // @decomp-ltcg
 #include "tier0/platform.h"
@@ -81,7 +82,7 @@ extern "C" void UnloadBrushModel_140255FC0(ModelLoader*, Model*);
 extern "C" void UnloadModel_140256480(ModelLoader*, Model*);
 }
 
-// @decomp va=0x1402544c0 symbol=RefreshModelSources_1402544C0 status=matched name=CModelLoader::vfunc_13 subsys=engine_core
+// @decomp va=0x1402544c0 symbol=RefreshModelSources_1402544C0 status=cleaned name=CModelLoader::RefreshModelSources subsys=engine_core
 extern "C" DECOMP_NOINLINE void RefreshModelSources_1402544C0(ModelLoader* loader, bool force)
 {
     u16 count = loader->count;

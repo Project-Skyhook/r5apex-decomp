@@ -1,3 +1,4 @@
+// Server: small entity/subsystem initialization helpers.
 #include "tier0/platform.h"
 
 namespace ServerInit
@@ -65,7 +66,7 @@ struct Object_140DB7D70
 }
 using namespace ServerInit;
 
-// @decomp va=0x140db7cd0 symbol=Init_140DB7CD0 status=matched name=sub_140db7cd0 subsys=server_and_world
+// @decomp va=0x140db7cd0 symbol=Init_140DB7CD0 status=cleaned name=Init_DB7CD0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE Object_140DB7CD0* Init_140DB7CD0(Object_140DB7CD0* self)
 {
     self->vtable = g_vtable_1415653B0;
@@ -83,7 +84,7 @@ extern "C" DECOMP_NOINLINE Object_140DB7CD0* Init_140DB7CD0(Object_140DB7CD0* se
     return self;
 }
 
-// @decomp va=0x140db7bf0 symbol=Init_140DB7BF0 status=matched name=sub_140db7bf0 subsys=server_and_world
+// @decomp va=0x140db7bf0 symbol=Init_140DB7BF0 status=cleaned name=Init_DB7BF0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE Object_140DB7BF0* Init_140DB7BF0(Object_140DB7BF0* self)
 {
     self->vtable = g_vtable_141547B70;
@@ -101,7 +102,7 @@ extern "C" DECOMP_NOINLINE Object_140DB7BF0* Init_140DB7BF0(Object_140DB7BF0* se
     return self;
 }
 
-// @decomp va=0x140db7c30 symbol=Init_140DB7C30 status=matched name=sub_140db7c30 subsys=server_and_world
+// @decomp va=0x140db7c30 symbol=Init_140DB7C30 status=cleaned name=Init_DB7C30 subsys=server_and_world
 extern "C" DECOMP_NOINLINE volatile Object_140DB7C30* Init_140DB7C30(volatile Object_140DB7C30* self)
 {
     self->vtable = g_vtable_14153CE50;
@@ -116,7 +117,7 @@ extern "C" DECOMP_NOINLINE volatile Object_140DB7C30* Init_140DB7C30(volatile Ob
     return self;
 }
 
-// @decomp va=0x140db7d70 symbol=Init_140DB7D70 status=matched name=sub_140db7d70 subsys=server_and_world
+// @decomp va=0x140db7d70 symbol=Init_140DB7D70 status=cleaned name=Init_DB7D70 subsys=server_and_world
 extern "C" DECOMP_NOINLINE volatile Object_140DB7D70* Init_140DB7D70(volatile Object_140DB7D70* self)
 {
     self->vtable = g_vtable_141540168;

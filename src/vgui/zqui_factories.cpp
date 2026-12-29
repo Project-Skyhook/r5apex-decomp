@@ -1,3 +1,4 @@
+// VGui: factory constructors for MenuItem and ComboBox controls plus memory init.
 #include "tier0/platform.h"
 
 namespace
@@ -27,21 +28,21 @@ struct Memory
 };
 }
 
-// @decomp va=0x1404bc570 symbol=CreateMenuItem_1404BC570 status=matched name=CreateMenuItem_1404BC570 subsys=vgui_and_input
+// @decomp va=0x1404bc570 symbol=CreateMenuItem_1404BC570 status=cleaned name=CreateMenuItem subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* CreateMenuItem_1404BC570()
 {
     void* storage = Allocate(0x4a8);
     return storage ? InitMenuItem_1404BC5D0(storage, nullptr, nullptr, "MenuItem", nullptr, false) : nullptr;
 }
 
-// @decomp va=0x14049b360 symbol=CreateCombo_14049B360 status=matched name=CreateCombo_14049B360 subsys=vgui_and_input
+// @decomp va=0x14049b360 symbol=CreateCombo_14049B360 status=cleaned name=CreateCombo subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* CreateCombo_14049B360()
 {
     void* storage = Allocate(0x790);
     return storage ? InitCombo_14049B3C0(storage, nullptr, nullptr, 5, true) : nullptr;
 }
 
-// @decomp va=0x140480bf0 symbol=InitMemory_140480BF0 status=matched name=InitMemory_140480BF0 subsys=vgui_and_input
+// @decomp va=0x140480bf0 symbol=InitMemory_140480BF0 status=cleaned name=InitMemory subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Memory* InitMemory_140480BF0(Memory* buffer, int, size_t capacity)
 {
     buffer->data = nullptr;

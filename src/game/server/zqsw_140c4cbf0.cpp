@@ -1,3 +1,4 @@
+// Server: validates an entity and checks its pass-through direction.
 #include "tier0/platform.h"
 namespace {
 struct Vector { float x,y,z; };
@@ -15,7 +16,7 @@ extern "C" bool Check_140BCB8C0(void*);
 extern "C" void Error_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x140c4cbf0 symbol=CheckPassThrough_140C4CBF0 status=matched name=sub_140c4cbf0 subsys=server_and_world
+// @decomp va=0x140c4cbf0 symbol=CheckPassThrough_140C4CBF0 status=cleaned name=CheckPassThrough subsys=server_and_world
 extern "C" bool CheckPassThrough_140C4CBF0(void *ent, const Vector *end, const Vector *start)
 {
     if (!ent)

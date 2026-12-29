@@ -1,9 +1,10 @@
+// Filesystem: dispatches file events and attaches material references.
 #include "tier0/platform.h"
 
 extern "C" void Dispatch_14039F520(void*, int, int, int, int, int, int);
 extern "C" void Dispatch_14039F470(void*, int, int, int, int, int);
 
-// @decomp va=0x1403a01a0 symbol=File_DispatchEvent status=matched subsys=files_and_rpak
+// @decomp va=0x1403a01a0 symbol=File_DispatchEvent status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void File_DispatchEvent(void* self, const int* event)
 {
     int code = event[0];
@@ -18,7 +19,7 @@ extern "C" DECOMP_NOINLINE void File_DispatchEvent(void* self, const int* event)
         Dispatch_14039F470(self, code, a, b, c, d);
 }
 
-// @decomp va=0x1403b40c0 symbol=Material_AttachReferences status=matched subsys=files_and_rpak
+// @decomp va=0x1403b40c0 symbol=Material_AttachReferences status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Material_AttachReferences(void*** entries, void* object)
 {
     using AddRef = void(*)(void*);

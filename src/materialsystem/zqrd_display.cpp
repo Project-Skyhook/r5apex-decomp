@@ -1,3 +1,4 @@
+// Rendering: removes a display entry.
 #include "tier0/platform.h"
 
 namespace
@@ -37,7 +38,7 @@ static FORCEINLINE void Remove(CallbackList& list, void* callback)
 }
 }
 
-// @decomp va=0x1403c9a80 symbol=RemoveDisplay_1403C9A80 status=matched name=sub_1403c9a80 subsys=rendering
+// @decomp va=0x1403c9a80 symbol=RemoveDisplay_1403C9A80 status=cleaned name=RemoveDisplay subsys=rendering
 extern "C" DECOMP_NOINLINE void RemoveDisplay_1403C9A80(RenderState* self, void* display)
 {
     Remove(self->displays, display);

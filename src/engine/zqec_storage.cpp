@@ -1,3 +1,4 @@
+// Engine core: entry, owner, and table teardown helpers.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -66,7 +67,7 @@ extern "C" void OpDelete_14117FCF0(void *, size_t);
 }
 using namespace EngineTreeStorage;
 
-// @decomp va=0x1402b00d0 symbol=DestroyEntry_1402B00D0 status=matched name=DestroyEntry subsys=engine_core
+// @decomp va=0x1402b00d0 symbol=DestroyEntry_1402B00D0 status=cleaned name=DestroyEntry subsys=engine_core
 extern "C" NOINLINE void DestroyEntry_1402B00D0(Entry *entry)
 {
     ReleaseData_1404800A0(entry->data);
@@ -75,7 +76,7 @@ extern "C" NOINLINE void DestroyEntry_1402B00D0(Entry *entry)
     entry->storage.Purge();
 }
 
-// @decomp va=0x14022fc30 symbol=DeleteOwner_14022FC30 status=matched name=DeleteOwner subsys=engine_core
+// @decomp va=0x14022fc30 symbol=DeleteOwner_14022FC30 status=cleaned name=DeleteOwner subsys=engine_core
 extern "C" NOINLINE Owner *DeleteOwner_14022FC30(Owner *owner)
 {
     owner->storage.Purge();
@@ -83,7 +84,7 @@ extern "C" NOINLINE Owner *DeleteOwner_14022FC30(Owner *owner)
     return owner;
 }
 
-// @decomp va=0x140269150 symbol=DestroyTable_140269150 status=matched name=DestroyTable subsys=engine_core
+// @decomp va=0x140269150 symbol=DestroyTable_140269150 status=cleaned name=DestroyTable subsys=engine_core
 extern "C" NOINLINE void DestroyTable_140269150(Table *table)
 {
     if (void *extra = table->extra)

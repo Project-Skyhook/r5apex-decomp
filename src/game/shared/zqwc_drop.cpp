@@ -1,3 +1,4 @@
+// Server weapons: initializes a dropped weapon entity with fallback model and solid state.
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -69,7 +70,7 @@ static FORCEINLINE bool InitPhysics(byte* self)
     return false;
 }
 
-// @decomp va=0x140ffdef0 symbol=InitDroppedWeapon_140FFDEF0 status=matched name=sub_140FFDEF0 subsys=weapons_and_combat
+// @decomp va=0x140ffdef0 symbol=InitDroppedWeapon_140FFDEF0 status=cleaned name=InitDroppedWeapon subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void InitDroppedWeapon_140FFDEF0(byte* self, bool simulate)
 {
     const char* model = g_FallbackModel_141324120;

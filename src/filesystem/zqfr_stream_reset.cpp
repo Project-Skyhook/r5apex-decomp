@@ -1,3 +1,4 @@
+// Filesystem: resets a stream object and frees its allocated buffers.
 // @decomp-flags /d2SSAOptimizer- /Os
 #include "tier0/platform.h"
 
@@ -72,7 +73,7 @@ static FORCEINLINE void Clear(Block& block)
     }
 }
 
-// @decomp va=0x14037c2d0 symbol=ResetStream_14037C2D0 status=matched name=sub_14037c2d0 subsys=files_and_rpak
+// @decomp va=0x14037c2d0 symbol=ResetStream_14037C2D0 status=cleaned name=ResetStream subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ResetStream_14037C2D0(Stream* stream)
 {
     Clear(stream->buffers[1]);

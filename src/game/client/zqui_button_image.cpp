@@ -1,3 +1,4 @@
+// HUD script bindings: button selection/decoration flags and ImagePanel image setter.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
@@ -40,7 +41,7 @@ static FORCEINLINE void SetButtonDecoration(HudElement* element, bool enabled)
 }
 }
 
-// @decomp va=0x140984620 symbol=HudElem_Impl_140984620 status=matched name=sub_140984620 subsys=hud_and_rui
+// @decomp va=0x140984620 symbol=HudElem_Impl_140984620 status=cleaned name=HudElem_SetButtonSelected subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Impl_140984620(HudElement* element, bool enabled)
 {
     bool isButton = element->panel->methods->IsButton(element->panel);
@@ -51,19 +52,19 @@ extern "C" DECOMP_NOINLINE void HudElem_Impl_140984620(HudElement* element, bool
         panel->methods->SetSelected(panel, enabled);
 }
 
-// @decomp va=0x1409846d0 symbol=HudElem_Impl_1409846d0 status=matched name=sub_1409846d0 subsys=hud_and_rui
+// @decomp va=0x1409846d0 symbol=HudElem_Impl_1409846d0 status=cleaned name=HudElem_SetButtonDecoration6 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Impl_1409846d0(HudElement* element, bool enabled)
 {
     SetButtonDecoration<6>(element, enabled);
 }
 
-// @decomp va=0x140984790 symbol=HudElem_Impl_140984790 status=matched name=sub_140984790 subsys=hud_and_rui
+// @decomp va=0x140984790 symbol=HudElem_Impl_140984790 status=cleaned name=HudElem_SetButtonDecoration5 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Impl_140984790(HudElement* element, bool enabled)
 {
     SetButtonDecoration<5>(element, enabled);
 }
 
-// @decomp va=0x140981270 symbol=HudElem_Impl_140981270 status=matched name=sub_140981270 subsys=hud_and_rui
+// @decomp va=0x140981270 symbol=HudElem_Impl_140981270 status=cleaned name=HudElem_SetImage subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Impl_140981270(HudElement* element, void* image)
 {
     bool isImage = element->panel->methods->IsImage(element->panel);

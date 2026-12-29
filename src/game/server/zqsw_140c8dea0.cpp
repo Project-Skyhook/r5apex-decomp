@@ -1,3 +1,4 @@
+// Server: clears and destroys a server map container.
 #include "tier0/platform.h"
 namespace {
 struct Allocator
@@ -37,7 +38,7 @@ extern "C" void Clear_140C8FAD0();
 extern "C" byte g_Map_142391238[];
 }
 
-// @decomp va=0x140c8dea0 symbol=DestroyMap_140C8DEA0 status=matched name=sub_140c8dea0 subsys=server_and_world
+// @decomp va=0x140c8dea0 symbol=DestroyMap_140C8DEA0 status=cleaned name=DestroyMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyMap_140C8DEA0(void)
 {
     Clear_140C8FAD0();

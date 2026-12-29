@@ -1,3 +1,4 @@
+// Shared weapons: evaluates whether SmartAmmo can lock onto a target.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -46,7 +47,7 @@ extern "C" bool SameTeam_14082D9C0(int, int);
 
 }
 
-// @decomp va=0x1409f4e60 symbol=SmartAmmoCanTarget_1409F4E60 status=matched name=sub_1409f4e60 subsys=weapons_and_combat
+// @decomp va=0x1409f4e60 symbol=SmartAmmoCanTarget_1409F4E60 status=cleaned name=SmartAmmoCanTarget subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool SmartAmmoCanTarget_1409F4E60(Entity* self, Entity* entity)
 {
     Entity* target = Call<Entity*>(entity, 0x3b8);

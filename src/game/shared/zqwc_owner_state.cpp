@@ -1,3 +1,4 @@
+// Shared weapons: queries weapon state through the owning entity.
 #include "tier0/platform.h"
 
 namespace
@@ -30,7 +31,7 @@ extern "C" Entry g_Entities_14241F1A8[];
 extern "C" bool QueryEntityState_140B5A030(Weapon*, bool);
 }
 
-// @decomp va=0x140f93930 symbol=QueryWeaponState_140F93930 status=matched name=sub_140f93930 subsys=weapons_and_combat
+// @decomp va=0x140f93930 symbol=QueryWeaponState_140F93930 status=cleaned name=QueryWeaponState subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool QueryWeaponState_140F93930(Weapon* model, bool allowLead)
 {
     if (byte(model->flags >> 11) & 1)

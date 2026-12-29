@@ -1,3 +1,4 @@
+// Shared weapons: script binding testing entity instances with a float argument.
 #include "vscript/script_instance.h"
 
 namespace
@@ -12,7 +13,7 @@ FORCEINLINE float ReadFloat(const Value& value)
 }
 }
 
-// @decomp va=0x140fe3290 symbol=ScriptTestInstancesWithFloat_140FE3290 status=matched name=sub_140fe3290 subsys=weapons_and_combat
+// @decomp va=0x140fe3290 symbol=ScriptTestInstancesWithFloat_140FE3290 status=cleaned name=ScriptTestInstancesWithFloat subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptTestInstancesWithFloat_140FE3290(VM* vm)
 {
     float value = ReadFloat(vm->args[3]);

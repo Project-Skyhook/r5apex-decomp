@@ -1,3 +1,4 @@
+// Client weapons: applies weapon appearance and studio model settings to an entity.
 #include "vscript/script_numeric.h"
 
 using ScriptNumeric::VM;
@@ -64,7 +65,7 @@ extern "C" void ApplyWeaponAppearance_1407E2D90(void*, Animating*, WeaponInfo*, 
 extern "C" void AppearanceChanged_14061A4D0(Animating*);
 }
 
-// @decomp va=0x1408b3b60 symbol=ApplyEntityWeaponAppearance status=matched name=sub_1408b3b60 subsys=client_entities
+// @decomp va=0x1408b3b60 symbol=ApplyEntityWeaponAppearance status=cleaned name=ApplyEntityWeaponAppearance subsys=client_entities
 extern "C" void ApplyEntityWeaponAppearance(Entity* entity, const char* classname, const void* modList) {
     Animating* animating = entity->methods->GetAnimating(entity);
     if (!animating) {

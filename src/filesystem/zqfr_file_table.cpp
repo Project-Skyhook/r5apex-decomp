@@ -1,3 +1,4 @@
+// Filesystem: destroys a file table and releases its tree entries.
 #include "tier0/platform.h"
 
 namespace
@@ -81,7 +82,7 @@ extern "C" void TreeRemoveAll_1403A6B50(Tree*);
 extern "C" void TreePurge_1403A6990(Tree*);
 }
 
-// @decomp va=0x1403a3580 symbol=FileTable_Destroy status=matched subsys=files_and_rpak
+// @decomp va=0x1403a3580 symbol=FileTable_Destroy status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void FileTable_Destroy(FileTable* self)
 {
     self->methods = g_FileTable_141357E60;

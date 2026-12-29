@@ -1,7 +1,8 @@
+// Server: filters entities by collision/filter group.
 #include "tier0/platform.h"
 extern "C" byte* g_GroupTable_141724338;
 
-// @decomp va=0x140c41260 symbol=FilterGroup_140C41260 status=matched name=sub_140c41260 subsys=server_and_world
+// @decomp va=0x140c41260 symbol=FilterGroup_140C41260 status=cleaned name=FilterGroup subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool FilterGroup_140C41260(u8* self, u8* other, u32 unused, int group)
 {
     if (!self)

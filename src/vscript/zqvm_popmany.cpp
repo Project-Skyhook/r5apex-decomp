@@ -1,3 +1,4 @@
+// Squirrel VM: pops multiple slots from the VM stack.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -21,7 +22,7 @@ static FORCEINLINE void PopOne(VM* vm)
         slot.object = nullptr;
 }
 
-// @decomp va=0x1410a2750 symbol=SQPopMany status=matched name=SQPopMany subsys=squirrel_vm
+// @decomp va=0x1410a2750 symbol=SQPopMany status=cleaned name=SQPopMany subsys=squirrel_vm
 extern "C" void SQPopMany(VM* vm, int count)
 {
     u32 n;

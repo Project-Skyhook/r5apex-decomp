@@ -1,3 +1,4 @@
+// VPhysics: formats and dispatches indented physics diagnostic messages and warnings.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -83,7 +84,7 @@ static FORCEINLINE void WriteMessage(Buffer* __restrict b, const char* text)
 }
 }
 
-// @decomp va=0x1405992a0 symbol=DispatchMessage_1405992A0 status=matched name=sub_1405992a0 subsys=physics
+// @decomp va=0x1405992a0 symbol=DispatchMessage_1405992A0 status=cleaned name=DispatchMessage subsys=physics
 extern "C" DECOMP_NOINLINE void DispatchMessage_1405992A0(MessageQueue* self, const char* format, ...)
 {
     va_list args;
@@ -106,7 +107,7 @@ extern "C" DECOMP_NOINLINE void DispatchMessage_1405992A0(MessageQueue* self, co
             self->listeners[j]->Message(buffer);
 }
 
-// @decomp va=0x140599470 symbol=DispatchWarning_140599470 status=matched name=sub_140599470 subsys=physics
+// @decomp va=0x140599470 symbol=DispatchWarning_140599470 status=cleaned name=DispatchWarning subsys=physics
 extern "C" DECOMP_NOINLINE void DispatchWarning_140599470(MessageQueue* self, const char* format, ...)
 {
     va_list args;

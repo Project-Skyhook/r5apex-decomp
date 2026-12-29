@@ -1,3 +1,4 @@
+// Client rendering: executes screen-space post-processing effects.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -59,7 +60,7 @@ static FORCEINLINE Context* GetContext()
 }
 }
 
-// @decomp va=0x1405cdf20 symbol=DoPostScreenSpaceEffects_1405CDF20 status=matched name=ClientModeShared::DoPostScreenSpaceEffects subsys=client_entities
+// @decomp va=0x1405cdf20 symbol=DoPostScreenSpaceEffects_1405CDF20 status=cleaned name=ClientModeShared::DoPostScreenSpaceEffects subsys=client_entities
 extern "C" DECOMP_NOINLINE void DoPostScreenSpaceEffects_1405CDF20(ClientMode* mode, const void* view)
 {
     if (g_DisableEffects_1417322D8->value)

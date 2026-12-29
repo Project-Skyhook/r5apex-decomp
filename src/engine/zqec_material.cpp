@@ -1,3 +1,4 @@
+// Engine client: dispatches material system commands for the active material.
 #include "tier0/platform.h"
 
 namespace
@@ -22,7 +23,7 @@ struct MaterialSystem
 extern "C" Material *FindMaterial_14020B4A0();
 extern "C" MaterialSystem *g_MaterialSystem_14D40B378;
 
-// @decomp va=0x14020b400 symbol=MaterialCommand_14020B400 status=matched name=MaterialCommand_14020B400 subsys=engine_core
+// @decomp va=0x14020b400 symbol=MaterialCommand_14020B400 status=cleaned name=MaterialCommand_20B400 subsys=engine_core
 extern "C" NOINLINE void MaterialCommand_14020B400()
 {
     Material *material = FindMaterial_14020B4A0();
@@ -30,7 +31,7 @@ extern "C" NOINLINE void MaterialCommand_14020B400()
         g_MaterialSystem_14D40B378->methods->command100(g_MaterialSystem_14D40B378, material->GetName());
 }
 
-// @decomp va=0x14020b450 symbol=MaterialCommand_14020B450 status=matched name=MaterialCommand_14020B450 subsys=engine_core
+// @decomp va=0x14020b450 symbol=MaterialCommand_14020B450 status=cleaned name=MaterialCommand_20B450 subsys=engine_core
 extern "C" NOINLINE void MaterialCommand_14020B450()
 {
     Material *material = FindMaterial_14020B4A0();

@@ -1,3 +1,4 @@
+// Shared weapons: sorts entries in a combat record table.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -46,7 +47,7 @@ FORCEINLINE int Compare(const Record& first, const Record& second)
 }
 }
 
-// @decomp va=0x140a1b280 symbol=SortRecordTable_140A1B280 status=matched name=sub_140a1b280 subsys=weapons_and_combat
+// @decomp va=0x140a1b280 symbol=SortRecordTable_140A1B280 status=cleaned name=SortRecordTable subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SortRecordTable_140A1B280(Table* table)
 {
     if (table->data)

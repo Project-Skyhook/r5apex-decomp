@@ -1,3 +1,4 @@
+// Server: writes a cached 3D vector field.
 #include "tier0/platform.h"
 
 namespace
@@ -19,7 +20,7 @@ struct CachedVector
 #pragma pack(pop)
 }
 
-// @decomp va=0x140c96870 symbol=SetVector_140C96870 status=matched name=sub_140c96870 subsys=server_and_world
+// @decomp va=0x140c96870 symbol=SetVector_140C96870 status=cleaned name=SetVector subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetVector_140C96870(CachedVector* self, const unsigned* value, bool reset)
 {
     self->value[0] = value[0];

@@ -1,3 +1,4 @@
+// VPhysics: inserts an entry into a 32-bit indexed physics listener red-black tree.
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ extern "C" int NewNode_1401F88A0(Tree*);
 extern "C" void Phys2_RB24InsertRebalance(Tree*, int);
 }
 
-// @decomp va=0x14059a880 symbol=InsertPhysicsTreeEntry_14059A880 status=matched name=sub_14059a880 subsys=physics
+// @decomp va=0x14059a880 symbol=InsertPhysicsTreeEntry_14059A880 status=cleaned name=InsertPhysicsTreeEntry subsys=physics
 extern "C" DECOMP_NOINLINE int InsertPhysicsTreeEntry_14059A880(Tree* tree, const Entry* entry)
 {
     int parent = -1;

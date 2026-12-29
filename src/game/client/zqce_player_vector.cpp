@@ -1,3 +1,4 @@
+// Client entities: computes and returns a player vector.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
@@ -25,7 +26,7 @@ static FORCEINLINE byte* GetState(byte* player)
     return player + 0x2cc0;
 }
 
-// @decomp va=0x14085ef20 symbol=GetPlayerVector_14085EF20 status=matched name=sub_14085ef20 subsys=client_entities
+// @decomp va=0x14085ef20 symbol=GetPlayerVector_14085EF20 status=cleaned name=GetPlayerVector subsys=client_entities
 extern "C" DECOMP_NOINLINE Vector* GetPlayerVector_14085EF20(byte* player)
 {
     byte* state = GetState(player);

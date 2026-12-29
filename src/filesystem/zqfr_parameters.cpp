@@ -1,3 +1,4 @@
+// Filesystem/material: reads 2-, 3-, and 4-component parameter values.
 #include "tier0/platform.h"
 
 namespace
@@ -36,19 +37,19 @@ __forceinline void ReadParameter(ParameterSet* set, short index, unsigned* resul
 }
 }
 
-// @decomp va=0x1403b68a0 symbol=ReadParameter2 status=matched subsys=files_and_rpak
+// @decomp va=0x1403b68a0 symbol=ReadParameter2 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ReadParameter2(ParameterSet* set, short index, unsigned* result)
 {
     ReadParameter<2, 110>(set, index, result);
 }
 
-// @decomp va=0x1403b68e0 symbol=ReadParameter3 status=matched subsys=files_and_rpak
+// @decomp va=0x1403b68e0 symbol=ReadParameter3 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ReadParameter3(ParameterSet* set, short index, unsigned* result)
 {
     ReadParameter<3, 111>(set, index, result);
 }
 
-// @decomp va=0x1403b6930 symbol=ReadParameter4 status=matched subsys=files_and_rpak
+// @decomp va=0x1403b6930 symbol=ReadParameter4 status=cleaned subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ReadParameter4(ParameterSet* set, short index, unsigned* result)
 {
     ReadParameter<4, 112>(set, index, result);

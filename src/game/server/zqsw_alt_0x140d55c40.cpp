@@ -1,3 +1,4 @@
+// Server: CServerGameDLL game initialization (executes game.cfg).
 // @decomp-ltcg
 namespace GameInit
 {
@@ -11,7 +12,7 @@ extern float g_Elapsed_14D4ECC30;
 }
 using namespace GameInit;
 
-// @decomp va=0x140d55c40 symbol=ServerGameInit status=matched name=CServerGameDLL__GameInit subsys=server_and_world
+// @decomp va=0x140d55c40 symbol=ServerGameInit status=cleaned name=CServerGameDLL::GameInit subsys=server_and_world
 extern "C" bool ServerGameInit(void*)
 {
     using Command = void (*)(Engine*, const char*);

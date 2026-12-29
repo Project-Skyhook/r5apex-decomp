@@ -1,3 +1,4 @@
+// Engine core: reads a table index entry.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -10,7 +11,7 @@ struct IndexTable
 
 extern "C" void LockRead_1404631F0(volatile long *);
 
-// @decomp va=0x1402b2de0 symbol=ReadTableIndex_1402B2DE0 status=matched name=ReadTableIndex subsys=engine_core
+// @decomp va=0x1402b2de0 symbol=ReadTableIndex_1402B2DE0 status=cleaned name=ReadTableIndex subsys=engine_core
 extern "C" NOINLINE u16 ReadTableIndex_1402B2DE0(IndexTable *table, u16 index)
 {
     long current;

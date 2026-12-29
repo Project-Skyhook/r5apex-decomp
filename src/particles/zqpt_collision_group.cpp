@@ -1,3 +1,4 @@
+// Particles/physics: resolves a collision group entry.
 #include "tier0/platform.h"
 
 namespace CollisionGroups
@@ -47,7 +48,7 @@ struct CollisionGroup
 };
 extern "C" const CollisionGroup g_CollisionGroups_141725AF0[4];
 
-// @decomp va=0x140bc0ef0 symbol=GetCollisionGroup_140BC0EF0 status=matched name=sub_140bc0ef0 subsys=particles
+// @decomp va=0x140bc0ef0 symbol=GetCollisionGroup_140BC0EF0 status=cleaned name=GetCollisionGroup subsys=particles
 extern "C" DECOMP_NOINLINE int GetCollisionGroup_140BC0EF0(void*, const char* name)
 {
     for (unsigned i = 0; i < 4; ++i)

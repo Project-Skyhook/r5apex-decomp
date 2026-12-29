@@ -1,3 +1,4 @@
+// Network: WriteToBuffer serializers for fixed-width CLC_ and SVC_ message blocks.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -85,28 +86,28 @@ struct Value
 };
 }
 
-// @decomp va=0x1403522f0 symbol=CLC_LoadingProgress_Write_3522F0 status=matched name=CLC_LoadingProgress::WriteToBuffer subsys=network
+// @decomp va=0x1403522f0 symbol=CLC_LoadingProgress_Write_3522F0 status=cleaned name=CLC_LoadingProgress::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_LoadingProgress_Write_3522F0(Value<int>* msg, Writer* writer)
 {
     WriteCheckedBits_1401F9620(writer, msg->value, 8);
     return !writer->overflow;
 }
 
-// @decomp va=0x140353c00 symbol=CLC_GamepadMsg_Write_353C00 status=matched name=CLC_GamepadMsg::WriteToBuffer subsys=network
+// @decomp va=0x140353c00 symbol=CLC_GamepadMsg_Write_353C00 status=cleaned name=CLC_GamepadMsg::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_GamepadMsg_Write_353C00(Value<byte>* msg, Writer* writer)
 {
     WriteCheckedBits_1401F9620(writer, msg->value, 8);
     return !writer->overflow;
 }
 
-// @decomp va=0x1403562d0 symbol=SVC_PersistenceNotifySaved_Write_3562D0 status=matched name=SVC_PersistenceNotifySaved::WriteToBuffer subsys=network
+// @decomp va=0x1403562d0 symbol=SVC_PersistenceNotifySaved_Write_3562D0 status=cleaned name=SVC_PersistenceNotifySaved::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_PersistenceNotifySaved_Write_3562D0(Value<int>* msg, Writer* writer)
 {
     WriteCheckedBits_1401F9620(writer, msg->value, 16);
     return true;
 }
 
-// @decomp va=0x140353910 symbol=SVC_DatatableChecksum_Write_353910 status=matched name=SVC_DatatableChecksum::WriteToBuffer subsys=network
+// @decomp va=0x140353910 symbol=SVC_DatatableChecksum_Write_353910 status=cleaned name=SVC_DatatableChecksum::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_DatatableChecksum_Write_353910(Checksum* msg, Writer* writer)
 {
     u64 value = msg->value;
@@ -116,7 +117,7 @@ extern "C" DECOMP_NOINLINE bool SVC_DatatableChecksum_Write_353910(Checksum* msg
     return WriteString_14046DE30(writer, msg->name);
 }
 
-// @decomp va=0x1403551c0 symbol=SVC_UseCachedPersistenceDefFile_Write_3551C0 status=matched name=SVC_UseCachedPersistenceDefFile::WriteToBuffer subsys=network
+// @decomp va=0x1403551c0 symbol=SVC_UseCachedPersistenceDefFile_Write_3551C0 status=cleaned name=SVC_UseCachedPersistenceDefFile::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_UseCachedPersistenceDefFile_Write_3551C0(Value<u64>* msg, Writer* writer)
 {
     u64 value = msg->value;
@@ -126,7 +127,7 @@ extern "C" DECOMP_NOINLINE bool SVC_UseCachedPersistenceDefFile_Write_3551C0(Val
     return true;
 }
 
-// @decomp va=0x1403524e0 symbol=CLC_PersistenceClientToken_Write_3524E0 status=matched name=CLC_PersistenceClientToken::WriteToBuffer subsys=network
+// @decomp va=0x1403524e0 symbol=CLC_PersistenceClientToken_Write_3524E0 status=cleaned name=CLC_PersistenceClientToken::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_PersistenceClientToken_Write_3524E0(Token* msg, Writer* writer)
 {
     WriteCheckedBits_1401F9620(writer, msg->size, 16);
@@ -134,7 +135,7 @@ extern "C" DECOMP_NOINLINE bool CLC_PersistenceClientToken_Write_3524E0(Token* m
     return !writer->overflow;
 }
 
-// @decomp va=0x140358810 symbol=SVC_UserMessage_Write_358810 status=matched name=SVC_UserMessage::WriteToBuffer subsys=network
+// @decomp va=0x140358810 symbol=SVC_UserMessage_Write_358810 status=cleaned name=SVC_UserMessage::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_UserMessage_Write_358810(Block* msg, Writer* writer)
 {
     msg->length = msg->position;
@@ -143,7 +144,7 @@ extern "C" DECOMP_NOINLINE bool SVC_UserMessage_Write_358810(Block* msg, Writer*
     return WriteBits_14046D130(writer, msg->data, msg->length);
 }
 
-// @decomp va=0x14035a280 symbol=SVC_Sounds_Write_35A280 status=matched name=SVC_Sounds::WriteToBuffer subsys=network
+// @decomp va=0x14035a280 symbol=SVC_Sounds_Write_35A280 status=cleaned name=SVC_Sounds::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_Sounds_Write_35A280(Sounds* msg, Writer* writer)
 {
     msg->length = msg->position;

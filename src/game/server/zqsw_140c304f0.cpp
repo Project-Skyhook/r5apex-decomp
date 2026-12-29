@@ -1,3 +1,4 @@
+// Server: activates an entity using the server globals context.
 #include "tier0/platform.h"
 #include <intrin.h>
 namespace {
@@ -7,7 +8,7 @@ extern "C" void Activate_140CFAA40(void*);
 extern "C" void Finish_140D649B0(void*);
 }
 
-// @decomp va=0x140c304f0 symbol=Activate_140C304F0 status=matched name=sub_140c304f0 subsys=server_and_world
+// @decomp va=0x140c304f0 symbol=Activate_140C304F0 status=cleaned name=Activate subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Activate_140C304F0(byte* entity)
 {
     Activate_140CFAA40(entity);

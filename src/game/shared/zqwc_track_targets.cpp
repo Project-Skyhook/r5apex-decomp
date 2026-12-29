@@ -1,3 +1,4 @@
+// Shared weapons: SmartAmmo script bindings for setting and tracking targets.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -7,7 +8,7 @@ extern "C" void ApplyEntity_140FBB260(void*, void*, float);
 
 extern "C" void Error_1408DDB70(const char*, ...);
 
-// @decomp va=0x141025be0 symbol=ScriptSetTarget_141025BE0 status=matched name=sub_141025be0 subsys=weapons_and_combat
+// @decomp va=0x141025be0 symbol=ScriptSetTarget_141025BE0 status=cleaned name=ScriptSetTarget subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptSetTarget_141025BE0(VM* vm)
 {
     void* receiver;
@@ -24,7 +25,7 @@ extern "C" DECOMP_NOINLINE int ScriptSetTarget_141025BE0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x141025890 symbol=ScriptTrackEntity_141025890 status=matched name=sub_141025890 subsys=weapons_and_combat
+// @decomp va=0x141025890 symbol=ScriptTrackEntity_141025890 status=cleaned name=ScriptTrackEntity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptTrackEntity_141025890(VM* vm)
 {
     void* receiver;

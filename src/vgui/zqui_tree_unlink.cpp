@@ -1,3 +1,4 @@
+// VGui: unlinks a node from a 32-bit indexed VGui red-black tree.
 #include "tier1/utl_tree_ops.h"
 
 namespace
@@ -21,7 +22,7 @@ static FORCEINLINE void Replace(Tree* tree, int node, int replacement)
 }
 }
 
-// @decomp va=0x1404b66b0 symbol=VGuiTree_Unlink_1404B66B0 status=matched name=sub_1404b66b0 subsys=vgui_and_input
+// @decomp va=0x1404b66b0 symbol=VGuiTree_Unlink_1404B66B0 status=cleaned name=VGuiTree_Unlink subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiTree_Unlink_1404B66B0(Tree* tree, int node)
 {
     if (node == -1)

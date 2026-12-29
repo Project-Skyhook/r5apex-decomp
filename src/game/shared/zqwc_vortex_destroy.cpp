@@ -1,3 +1,4 @@
+// Server weapons: destroys a CVortexSphere instance.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -31,7 +32,7 @@ extern void SizedDelete_1401B3280(void*, size_t);
 }
 using namespace VortexSphere;
 
-// @decomp va=0x140fbf6c0 symbol=DestroyVortexSphere_140FBF6C0 status=matched name=CVortexSphere::vfunc_1 subsys=weapons_and_combat
+// @decomp va=0x140fbf6c0 symbol=DestroyVortexSphere_140FBF6C0 status=cleaned name=CVortexSphere::Destroy subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Sphere* DestroyVortexSphere_140FBF6C0(Sphere* self, unsigned flags)
 {
     Sphere* head = head_14D4EDC08;

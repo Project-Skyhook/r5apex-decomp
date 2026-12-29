@@ -1,3 +1,4 @@
+// Engine core: view data setter, vector validity check, and motion state reset.
 #include "tier0/platform.h"
 
 struct Vec3
@@ -21,7 +22,7 @@ struct ViewData
     int index;
 };
 
-// @decomp va=0x140457a60 symbol=SetViewData_140457A60 status=matched name=SetViewData subsys=engine_core
+// @decomp va=0x140457a60 symbol=SetViewData_140457A60 status=cleaned name=SetViewData subsys=engine_core
 extern "C" NOINLINE void SetViewData_140457A60(ViewData *view, int index,
     const Vec3 &origin, const Vec3 &forward, const Vec3 &right, const Vec3 &up,
     float nearPlane, float farPlane)
@@ -40,7 +41,7 @@ static FORCEINLINE bool IsFiniteComponent(float value)
     return (*reinterpret_cast<u32 *>(&value) & 0x7f800000) != 0x7f800000;
 }
 
-// @decomp va=0x1401f9060 symbol=VectorIsValid_1401F9060 status=matched name=VectorIsValid subsys=engine_core
+// @decomp va=0x1401f9060 symbol=VectorIsValid_1401F9060 status=cleaned name=VectorIsValid subsys=engine_core
 extern "C" NOINLINE bool VectorIsValid_1401F9060(const Vec3 &v)
 {
     return IsFiniteComponent(v.x) && IsFiniteComponent(v.y) && IsFiniteComponent(v.z);
@@ -71,7 +72,7 @@ struct MotionState
     float time;
 };
 
-// @decomp va=0x1401ceb90 symbol=ResetMotionState_1401CEB90 status=matched name=ResetMotionState subsys=engine_core
+// @decomp va=0x1401ceb90 symbol=ResetMotionState_1401CEB90 status=cleaned name=ResetMotionState subsys=engine_core
 extern "C" NOINLINE void ResetMotionState_1401CEB90(MotionState *state, float time)
 {
     state->deltas[0] = 0;

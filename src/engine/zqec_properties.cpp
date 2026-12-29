@@ -1,3 +1,4 @@
+// Engine client: typed slot property accessors and slot enable query.
 // @decomp-flags /Os
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -36,28 +37,28 @@ struct Property
 };
 extern "C" Property g_Properties_1635172F0[];
 
-// @decomp va=0x1401ff840 symbol=ReadProperty_1401FF840 status=matched name=ReadProperty_1401FF840 subsys=engine_core
+// @decomp va=0x1401ff840 symbol=ReadProperty_1401FF840 status=cleaned name=ReadPropertyBool subsys=engine_core
 extern "C" NOINLINE bool ReadProperty_1401FF840(void *, int index, size_t property)
 {
     auto *base = reinterpret_cast<byte *>(&GetSlot(index));
     return *reinterpret_cast<byte *>(base + g_Properties_1635172F0[property].offset + 0x358) != 0;
 }
 
-// @decomp va=0x1401ff8a0 symbol=ReadProperty_1401FF8A0 status=matched name=ReadProperty_1401FF8A0 subsys=engine_core
+// @decomp va=0x1401ff8a0 symbol=ReadProperty_1401FF8A0 status=cleaned name=ReadPropertyInt subsys=engine_core
 extern "C" NOINLINE int ReadProperty_1401FF8A0(void *, int index, size_t property)
 {
     auto *base = reinterpret_cast<byte *>(&GetSlot(index));
     return *reinterpret_cast<int *>(base + g_Properties_1635172F0[property].offset + 0x358);
 }
 
-// @decomp va=0x1401ff900 symbol=ReadProperty_1401FF900 status=matched name=ReadProperty_1401FF900 subsys=engine_core
+// @decomp va=0x1401ff900 symbol=ReadProperty_1401FF900 status=cleaned name=ReadPropertyFloat subsys=engine_core
 extern "C" NOINLINE float ReadProperty_1401FF900(void *, int index, size_t property)
 {
     auto *base = reinterpret_cast<byte *>(&GetSlot(index));
     return *reinterpret_cast<float *>(base + g_Properties_1635172F0[property].offset + 0x358);
 }
 
-// @decomp va=0x1401ff780 symbol=SlotEnabled_1401FF780 status=matched name=SlotEnabled subsys=engine_core
+// @decomp va=0x1401ff780 symbol=SlotEnabled_1401FF780 status=cleaned name=SlotEnabled subsys=engine_core
 extern "C" NOINLINE bool SlotEnabled_1401FF780(void *, int index)
 {
     return *(reinterpret_cast<byte *>(&GetSlot(index)) + 0x18358) != 0;

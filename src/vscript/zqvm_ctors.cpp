@@ -154,22 +154,22 @@ namespace OriginSingle
     extern void Ctor_1410eae40(void*);
 
     extern const char vtbl_1412a7758[];
-    // @decomp va=0x1410a6a70 symbol=??0?$ReqObj1@$1?vtbl_1412a7758@OriginSingle@@3QBDB$07$1?Ctor_1401f8f90@2@YAXPEAX@Z$0CA@$1?Ctor_1410ea730@2@YAX0@Z@OriginSingle@@QEAA@PEBDPEAX@Z status=matched name=Origin::LSXRequest::Ctor_a6a70 subsys=squirrel_vm
+    // @decomp va=0x1410a6a70 symbol=??0?$ReqObj1@$1?vtbl_1412a7758@OriginSingle@@3QBDB$07$1?Ctor_1401f8f90@2@YAXPEAX@Z$0CA@$1?Ctor_1410ea730@2@YAX0@Z@OriginSingle@@QEAA@PEBDPEAX@Z status=cleaned name=Origin::LSXRequest::Ctor_a6a70 subsys=squirrel_vm
     template ReqObj1<vtbl_1412a7758, 0x8, Ctor_1401f8f90, 0x20, Ctor_1410ea730>::ReqObj1(const char*, void*);
 
     extern const char vtbl_1412a7978[];
-    // @decomp va=0x1410a5d90 symbol=??0?$ReqObj1@$1?vtbl_1412a7978@OriginSingle@@3QBDB$07$1?Ctor_1401f8f80@2@YAXPEAX@Z$0OI@$1?Ctor_1410ead20@2@YAX0@Z@OriginSingle@@QEAA@PEBDPEAX@Z status=matched name=Origin::LSXRequest::Ctor_a5d90 subsys=squirrel_vm
+    // @decomp va=0x1410a5d90 symbol=??0?$ReqObj1@$1?vtbl_1412a7978@OriginSingle@@3QBDB$07$1?Ctor_1401f8f80@2@YAXPEAX@Z$0OI@$1?Ctor_1410ead20@2@YAX0@Z@OriginSingle@@QEAA@PEBDPEAX@Z status=cleaned name=Origin::LSXRequest::Ctor_a5d90 subsys=squirrel_vm
     template ReqObj1<vtbl_1412a7978, 0x8, Ctor_1401f8f80, 0xe8, Ctor_1410ead20>::ReqObj1(const char*, void*);
 
     extern const char vtbl_1412a7558[];
-    // @decomp va=0x1410a6160 symbol=??0?$ReqObj1@$1?vtbl_1412a7558@OriginSingle@@3QBDB$07$1?Ctor_1401f8f80@2@YAXPEAX@Z$0BI@$1?Ctor_1410eae40@2@YAX0@Z@OriginSingle@@QEAA@PEBDPEAX@Z status=matched name=Origin::LSXRequest::Ctor_a6160 subsys=squirrel_vm
+    // @decomp va=0x1410a6160 symbol=??0?$ReqObj1@$1?vtbl_1412a7558@OriginSingle@@3QBDB$07$1?Ctor_1401f8f80@2@YAXPEAX@Z$0BI@$1?Ctor_1410eae40@2@YAX0@Z@OriginSingle@@QEAA@PEBDPEAX@Z status=cleaned name=Origin::LSXRequest::Ctor_a6160 subsys=squirrel_vm
     template ReqObj1<vtbl_1412a7558, 0x8, Ctor_1401f8f80, 0x18, Ctor_1410eae40>::ReqObj1(const char*, void*);
 
     extern const char vtbl_1412a7a00[];
-    // @decomp va=0x1410a66d0 symbol=??0?$ReqObj1@$1?vtbl_1412a7a00@OriginSingle@@3QBDB$07$1?Ctor_1401f8f80@2@YAXPEAX@Z$07$1?Ctor_1401f8f90@2@YAX0@Z@OriginSingle@@QEAA@PEBDPEAX@Z status=matched name=Origin::LSXRequest::Ctor_a66d0 subsys=squirrel_vm
+    // @decomp va=0x1410a66d0 symbol=??0?$ReqObj1@$1?vtbl_1412a7a00@OriginSingle@@3QBDB$07$1?Ctor_1401f8f80@2@YAXPEAX@Z$07$1?Ctor_1401f8f90@2@YAX0@Z@OriginSingle@@QEAA@PEBDPEAX@Z status=cleaned name=Origin::LSXRequest::Ctor_a66d0 subsys=squirrel_vm
     template ReqObj1<vtbl_1412a7a00, 0x8, Ctor_1401f8f80, 0x8, Ctor_1401f8f90>::ReqObj1(const char*, void*);
 
     extern const char vtbl_1412a7470[];
-    // @decomp va=0x1410a5ba0 symbol=??0?$ReqObj1@$1?vtbl_1412a7470@OriginSingle@@3QBDB$0OA@$1?Ctor_1410ea790@2@YAXPEAX@Z$0CA@$1?Ctor_1410ea730@2@YAX0@Z@OriginSingle@@QEAA@PEBDPEAX@Z status=matched name=Origin::LSXRequest::Ctor_a5ba0 subsys=squirrel_vm
+    // @decomp va=0x1410a5ba0 symbol=??0?$ReqObj1@$1?vtbl_1412a7470@OriginSingle@@3QBDB$0OA@$1?Ctor_1410ea790@2@YAXPEAX@Z$0CA@$1?Ctor_1410ea730@2@YAX0@Z@OriginSingle@@QEAA@PEBDPEAX@Z status=cleaned name=Origin::LSXRequest::Ctor_a5ba0 subsys=squirrel_vm
     template ReqObj1<vtbl_1412a7470, 0xe0, Ctor_1410ea790, 0x20, Ctor_1410ea730>::ReqObj1(const char*, void*);
 }

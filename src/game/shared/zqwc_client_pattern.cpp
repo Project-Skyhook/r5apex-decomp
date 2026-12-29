@@ -1,3 +1,4 @@
+// Shared weapons: looks up a weapon recoil/spread pattern entry.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
@@ -63,7 +64,7 @@ static DECOMP_NOINLINE float Blend_140A57850(byte* self)
     return value < 0.f ? 0.f : value > 1.f ? 1.f : value;
 }
 
-// @decomp va=0x140a57130 symbol=GetWeaponPattern_140A57130 status=matched name=sub_140a57130 subsys=weapons_and_combat
+// @decomp va=0x140a57130 symbol=GetWeaponPattern_140A57130 status=cleaned name=GetWeaponPattern subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool GetWeaponPattern_140A57130(byte* self, float* out)
 {
     byte* owner = Resolve(Field<u32>(self, 0x1300));

@@ -1,10 +1,11 @@
+// Server save/restore: restores entity pointers inside a CUtlVector.
 #include "game/shared/utl_vector_restore.h"
 
 using namespace VectorDataOps;
 
 extern "C" void Grow_1406B65D0(DynamicVector*, s64);
 
-// @decomp va=0x140e6a040 symbol=RestoreEntityPointers_140E6A040 status=matched name=CUtlVectorDataOps::vfunc_1 subsys=server_and_world
+// @decomp va=0x140e6a040 symbol=RestoreEntityPointers_140E6A040 status=cleaned name=CUtlVectorDataOps::RestoreEntityPointers subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RestoreEntityPointers_140E6A040(void*, DynamicVector** info, Restore* restore)
 {
     DynamicVector* v = *info;

@@ -1,3 +1,4 @@
+// Server AI navigation: sorts candidate navigation scores.
 #include "tier0/platform.h"
 #include <utility>
 
@@ -24,7 +25,7 @@ extern "C" int CompareNavigationScores_140EFE870(const void*, const void*);
 extern "C" void SortRecords_1411BBEE0(void*, size_t, size_t, int (*)(const void*, const void*));
 }
 
-// @decomp va=0x140f36610 symbol=SortNavigationScores_140F36610 status=matched subsys=ai_and_nav
+// @decomp va=0x140f36610 symbol=SortNavigationScores_140F36610 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SortNavigationScores_140F36610(Vector* vector)
 {
     int size = vector->size;

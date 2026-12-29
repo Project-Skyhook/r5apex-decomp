@@ -42,6 +42,7 @@ extern "C" {
     void* g_pVGuiInput_w5f_h;
     VirtualObj* g_pVGuiPanel_w5f_h;
     VirtualObj* g_pEngine_w5f_h;
+    u8 g_hudElemType_w5f;
 
     void Cockpit_Base101_617dc0_w5f(u8* self);
     void Cockpit_SetFlag_impl_5c8440_w5f(u16 idx, bool flag);
@@ -53,6 +54,8 @@ extern "C" {
     void Base_ApplyScheme_4c98c0_w5f_h(u8* self, void* scheme);
     void Panel_SetBounds_4c3930_w5f_h(u8* self, s32 x, s32 y, s32 w, s32 h);
     void HudElem_Reset_98d980_w5f_h(u8* elem);
+    u8* Sq_GetUserData_impl_1056980_w5f(void* obj, void* tag);
+    void HudLog_8ddb70_w5f(const char* fmt, ...);
 }
 
 static FORCEINLINE void** VT(void* p) {
@@ -63,8 +66,13 @@ static DECOMP_NOINLINE void Cockpit_SetFlag_5c8440_w5f(void* /*unused*/, u16 idx
     Cockpit_SetFlag_impl_5c8440_w5f(idx, flag);
 }
 
-extern "C" __declspec(dllexport) void _keep_ag_w5f_hud_ltcg(void* p) {
+static DECOMP_NOINLINE u8* Sq_GetUserData_1056980_w5f(void* /*vm*/, void* obj, void* tag) {
+    return Sq_GetUserData_impl_1056980_w5f(obj, tag);
+}
+
+extern "C" __declspec(dllexport) void _keep_ag_w5f_hud_ltcg(void* p, void* obj, void* tag) {
     Cockpit_SetFlag_5c8440_w5f(p, 0, false);
+    Sq_GetUserData_1056980_w5f(nullptr, obj, tag);
 }
 
 static FORCEINLINE void PushAndReleaseVal(SqVM* vm, SqVal val) {
@@ -156,4 +164,53 @@ extern "C" DECOMP_NOINLINE void CHudScriptElements__vfunc_94_w5f(u8* self, void*
     reinterpret_cast<void (*)(u8*, const char*, void*, s32, void*)>(VT(self)[0x778 / 8])(self, "resource/UI/HudScripted_mp.res", nullptr, 0, nullptr);
     u8* list2 = *reinterpret_cast<u8**>(self + 0x2E0);
     if (list2) HudElem_Reset_98d980_w5f_h(list2);
+}
+
+// @decomp va=0x140987e10 size=339 status=cleaned symbol=HudGridButtonList_SelectButton_987e10_w5f
+extern "C" DECOMP_NOINLINE void HudGridButtonList_SelectButton_987e10_w5f(void* gridObj, void* btnObj) {
+    u8* gridElem;
+    if (gridObj && (gridElem = Sq_GetUserData_1056980_w5f(nullptr, gridObj, &g_hudElemType_w5f)) != nullptr) {
+        VirtualObj* gridPanel = *reinterpret_cast<VirtualObj**>(gridElem + 0x28);
+        if (!reinterpret_cast<bool (*)(VirtualObj*)>(gridPanel->vtbl[0x660 / 8])(gridPanel)) {
+            VirtualObj* gp = *reinterpret_cast<VirtualObj**>(gridElem + 0x28);
+            const char* name = reinterpret_cast<const char* (*)(VirtualObj*)>(gp->vtbl[0xC0 / 8])(gp);
+            HudLog_8ddb70_w5f("No GridButtonListPanel element with name '%s'.", name);
+            return;
+        }
+        u8* btnElem;
+        if (btnObj && (btnElem = Sq_GetUserData_1056980_w5f(nullptr, btnObj, &g_hudElemType_w5f)) != nullptr) {
+            VirtualObj* btnPanel = *reinterpret_cast<VirtualObj**>(btnElem + 0x28);
+            if (!reinterpret_cast<bool (*)(VirtualObj*)>(btnPanel->vtbl[0x610 / 8])(btnPanel)) {
+                VirtualObj* bp = *reinterpret_cast<VirtualObj**>(btnElem + 0x28);
+                const char* name = reinterpret_cast<const char* (*)(VirtualObj*)>(bp->vtbl[0xC0 / 8])(bp);
+                HudLog_8ddb70_w5f("No Button element with name '%s'.\n", name);
+                return;
+            }
+            struct UtlVec {
+                void** m_pData;
+                u8 pad08[0x10];
+                s32 m_nCount;
+            };
+            struct GridPanel {
+                void** vtbl;
+                u8 pad08[0x2D0];
+                UtlVec m_buttons;
+            };
+            GridPanel* gp = *reinterpret_cast<GridPanel**>(gridElem + 0x28);
+            void* bp = *reinterpret_cast<void**>(btnElem + 0x28);
+            s32 i = 0;
+            for (; i < gp->m_buttons.m_nCount; ++i) {
+                if (gp->m_buttons.m_pData[i] == bp) break;
+            }
+            if (i == gp->m_buttons.m_nCount) {
+                HudLog_8ddb70_w5f("Button not found to scroll to\n");
+                return;
+            }
+            reinterpret_cast<void (*)(GridPanel*, s32)>(gp->vtbl[0x848 / 8])(gp, i);
+        } else {
+            HudLog_8ddb70_w5f("Second parameter is not a hud element\n");
+        }
+    } else {
+        HudLog_8ddb70_w5f("First parameter is not a hud element");
+    }
 }

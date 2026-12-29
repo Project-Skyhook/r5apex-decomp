@@ -44,17 +44,19 @@ extern "C" __declspec(selectany) unsigned long _tls_index = 0;
 extern "C" {
 #pragma comment(linker, "/include:g_RendTlsPrefix_w3f")
 #pragma section(".tlsdata", long, read, write)
-#pragma section(".tlsdata$ZZZ", long, read, write)
+#pragma section(".tlsdata$ZZA", long, read, write)
+#pragma section(".tlsdata$ZZB", long, read, write)
+#pragma section(".tlsdata$ZZC", long, read, write)
 __declspec(selectany) __declspec(allocate(".tlsdata")) u8 g_RendTlsPrefix_w3f[0x10] = {};
-#pragma comment(linker, "/include:g_Tls_00_FlagSlot")
-#pragma comment(linker, "/alternatename:g_TlsFlag_w3f=g_Tls_00_FlagSlot")
-__declspec(selectany) __declspec(allocate(".tlsdata$ZZZ")) s32 g_Tls_00_FlagSlot = 0;
-#pragma comment(linker, "/alternatename:g_TlsMode_w3f=g_Tls_04_ModeSlot")
-__declspec(selectany) __declspec(allocate(".tlsdata$ZZZ")) s32 g_Tls_04_ModeSlot = 0;
-#pragma comment(linker, "/alternatename:g_TlsCtx_w3f=g_Tls_08_CtxSlot")
-__declspec(selectany) __declspec(allocate(".tlsdata$ZZZ")) void* g_Tls_08_CtxSlot = nullptr;
+#pragma comment(linker, "/include:g_TlsModeSlot_w3f")
+#pragma comment(linker, "/alternatename:g_TlsMode_w3f=g_TlsModeSlot_w3f")
+__declspec(selectany) __declspec(allocate(".tlsdata$ZZA")) s32 g_TlsModeSlot_w3f = 0;
+#pragma comment(linker, "/include:g_TlsFlagSlot_w3f")
+__declspec(selectany) __declspec(allocate(".tlsdata$ZZB")) s32 g_TlsFlagSlot_w3f = 0;
+#pragma comment(linker, "/include:g_TlsCtxSlot_w3f")
+#pragma comment(linker, "/alternatename:g_TlsCtx_w3f=g_TlsCtxSlot_w3f")
+__declspec(selectany) __declspec(allocate(".tlsdata$ZZC")) void* g_TlsCtxSlot_w3f = nullptr;
 
-extern __declspec(thread) s32 g_TlsFlag_w3f;
 extern __declspec(thread) s32 g_TlsMode_w3f;
 extern __declspec(thread) void* g_TlsCtx_w3f;
 

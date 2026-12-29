@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 
-extern "C" int Format_14047CBE0(char*, size_t, const char*, ...);
+extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 
 // @decomp va=0x140fb40f0 symbol=FormatWeaponField_140FB40F0 status=matched name=sub_140fb40f0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void FormatWeaponField_140FB40F0(const byte* data, void*, void*, void*, u16 type, unsigned offset)

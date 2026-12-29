@@ -206,3 +206,65 @@ extern "C" DECOMP_NOINLINE WorldJointLink* CreatePhysicsJoint_140AA6780(
         type->initialize(joint);
     return joint;
 }
+
+
+namespace
+{
+struct GeometryEntry
+{
+    u8 pad_00[0x10];
+    void* points;
+    s32 ownsData;
+    void* indices;
+    u8 pad_28[0x18];
+};
+
+struct GeometryBucket
+{
+    GeometryEntry* entries;
+    s32 count;
+    u8 pad_0c[0x84];
+};
+
+struct GeometryStorage
+{
+    GeometryBucket* buckets;
+    s32 count;
+    u8 pad_0c[0x0c];
+    s32 releaseDirectly;
+};
+
+static FORCEINLINE void FreeGeometryStorage(void* memory)
+{
+    if (!g_physicsAllocator)
+        g_physicsAllocator = CreateGlobalMemAlloc();
+    g_physicsAllocator->Free(memory);
+}
+}
+
+// @decomp va=0x140a8cbf0 symbol=ReleaseGeometryStorage_140A8CBF0 status=matched name=sub_140a8cbf0 subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void ReleaseGeometryStorage_140A8CBF0(GeometryStorage* storage)
+{
+    if (storage->releaseDirectly)
+    {
+        FreeGeometryStorage(storage);
+        return;
+    }
+
+    for (s32 i = 0; i < storage->count; ++i)
+    {
+        GeometryBucket* bucket = &storage->buckets[i];
+        for (s32 j = 0; j < bucket->count; ++j)
+        {
+            GeometryEntry* entries = bucket->entries;
+            if (entries[j].ownsData)
+            {
+                FreeGeometryStorage(entries[j].points);
+                FreeGeometryStorage(entries[j].indices);
+            }
+        }
+        FreeGeometryStorage(bucket->entries);
+    }
+    FreeGeometryStorage(storage->buckets);
+    FreeWithSize_14117FCF0(storage, 0x20);
+}

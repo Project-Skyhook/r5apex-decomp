@@ -1,0 +1,86 @@
+#include "tier0/platform.h"
+
+namespace TriggerSignals
+{
+struct Variant
+{
+    union
+    {
+        float scalar;
+        struct { int x, y, z; } position;
+        int integer;
+        const char* string;
+    };
+    unsigned handle;
+    int type;
+
+    Variant() : integer(0), handle(~0u), type(0) {}
+
+    Variant(const Variant& __restrict rhs)
+    {
+        position = rhs.position;
+        integer = rhs.integer;
+        handle = rhs.handle;
+        type = rhs.type;
+    }
+};
+struct Output { void* methods; Variant value; void* connections; };
+struct Entity;
+struct Input { Entity* activator; Entity* caller; };
+extern void Fire_140D0D140(Output*, Variant, Entity*, Entity*, float);
+}
+using namespace TriggerSignals;
+
+
+struct TriggerSignals::Entity
+{
+    char pad[0xb90];
+    bool disabled;
+    char reserved[0x2f];
+    Output startTouch;
+    Output startTouchAll;
+    Output endTouch;
+    Output touching;
+    Output notTouching;
+    char data[0x18];
+    int touchCount;
+};
+
+// @decomp va=0x140e27550 symbol=FireStartTouch_140E27550 status=matched name=shared_vfunc_e27550 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void FireStartTouch_140E27550(Entity* self, Entity* other)
+{
+    Variant value;
+    Fire_140D0D140(&self->startTouch, value, other, self, 0.0f);
+}
+
+// @decomp va=0x140e275b0 symbol=FireEndTouch_140E275B0 status=matched name=shared_vfunc_e275b0 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void FireEndTouch_140E275B0(Entity* self, Entity* other)
+{
+    Variant value;
+    Fire_140D0D140(&self->endTouch, value, other, self, 0.0f);
+}
+
+// @decomp va=0x140e29860 symbol=FireTriggerOutput_140E29860 status=matched name=shared_vfunc_e29860 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void FireTriggerOutput_140E29860(Entity* self, Input* input)
+{
+    Variant value;
+    auto output = reinterpret_cast<Output*>(reinterpret_cast<char*>(self) + 0xce0);
+    Fire_140D0D140(output, value, input->activator, self, 0.0f);
+}
+
+// @decomp va=0x140e26d50 symbol=TestTriggerTouch_140E26D50 status=matched name=shared_vfunc_e26d50 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void TestTriggerTouch_140E26D50(Entity* self)
+{
+    if (self->disabled)
+        return;
+    if (self->touchCount)
+    {
+        Variant value;
+        Fire_140D0D140(&self->touching, value, self, self, 0.0f);
+    }
+    else
+    {
+        Variant value;
+        Fire_140D0D140(&self->notTouching, value, self, self, 0.0f);
+    }
+}

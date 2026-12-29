@@ -3,40 +3,40 @@
 
 namespace
 {
-struct Token
+struct Atom
 {
-    int type;
-    int position;
-    int identifier;
-    int data;
+    int kind;
+    int first;
+    int last;
+    int next;
 };
-struct TokenStream
+struct Pattern
 {
     u8 reserved[0x20];
-    Token* tokens;
+    Atom* atoms;
     int capacity;
     int count;
-    int nextIdentifier;
+    int captureCount;
 };
-extern "C" Token* Grow_14108D990(Token*, int, int, int);
+extern "C" Atom* Grow_14108D990(Atom*, u32, u32, int);
 }
 
-// @decomp va=0x14105dfd0 symbol=Miles_AppendToken_14105DFD0 status=matched name=sub_14105dfd0 subsys=audio_and_miles
-extern "C" DECOMP_NOINLINE int Miles_AppendToken_14105DFD0(TokenStream* stream, int type, int context)
+// @decomp va=0x14105dfd0 symbol=Append_14105DFD0 status=matched name=Regex_AppendAtom subsys=audio_and_miles
+extern "C" DECOMP_NOINLINE int Append_14105DFD0(Pattern* pattern, int kind, int context)
 {
-    Token token;
-    token.type = type;
-    std::memset(reinterpret_cast<u8*>(&token) + sizeof(token.type), 0xff, sizeof(Token) - sizeof(token.type));
-    if (type == 0x102)
-        token.identifier = stream->nextIdentifier++;
+    Atom atom;
+    atom.kind = kind;
+    std::memset(reinterpret_cast<u8*>(&atom) + sizeof(atom.kind), 0xff, sizeof(Atom) - sizeof(atom.kind));
+    if (kind == 0x102)
+        atom.last = pattern->captureCount++;
 
-    if (stream->capacity < stream->count + 1)
+    if (pattern->capacity < pattern->count + 1)
     {
-        const int capacity = stream->capacity;
-        stream->capacity = 2 * capacity;
-        stream->tokens = Grow_14108D990(stream->tokens, capacity * sizeof(Token), stream->capacity * sizeof(Token), context);
+        const int capacity = pattern->capacity;
+        pattern->capacity = 2 * capacity;
+        pattern->atoms = Grow_14108D990(pattern->atoms, capacity * sizeof(Atom), pattern->capacity * sizeof(Atom), context);
     }
 
-    stream->tokens[stream->count] = token;
-    return stream->count++;
+    pattern->atoms[pattern->count] = atom;
+    return pattern->count++;
 }

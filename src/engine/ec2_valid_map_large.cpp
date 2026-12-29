@@ -40,7 +40,7 @@ extern "C" FileSystem* g_FileSystem_14171A598;
 extern "C" CommandLine g_CommandLine_141F07600;
 extern "C" bool g_CommandLineReady_167208B0D;
 extern "C" char g_ValidMapName_16992CF08[32];
-extern "C" void Format_14047CBE0(char*, int, const char*, ...);
+extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 extern "C" void AppendCommand_14020D370(int, const char*, int);
 extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
 }
@@ -73,3 +73,4 @@ extern "C" DECOMP_NOINLINE bool MapIsValid_1402562F0(void*, const char* map)
         AppendCommand_14020D370(0, "quit\n", 0);
     return false;
 }
+

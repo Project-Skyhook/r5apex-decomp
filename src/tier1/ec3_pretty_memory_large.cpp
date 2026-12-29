@@ -4,7 +4,7 @@
 #include <math.h>
 #include <string.h>
 
-extern "C" int V_snprintf_14047CBE0(char*, size_t, const char*, ...);
+extern "C" ptrdiff_t V_snprintf_14047CBE0(char*, size_t, const char*, ...);
 extern "C" size_t g_MemBufferIndex_16A289BB0;
 extern "C" char g_MemBuffers_16A289FC0[8][64];
 

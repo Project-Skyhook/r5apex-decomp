@@ -13,10 +13,14 @@ struct BitmapButton
     struct Methods
     {
         uintptr_t (*GetPanel)(BitmapButton*);
+        void* slots[55];
+        void (*PostActionSignal)(BitmapButton*, KeyValues*);
     }* methods;
     byte reserved[0x460];
     ImageSlot images[4];
     bool loaded[4];
+    byte pad[4];
+    KeyValues* action;
 };
 
 struct Color
@@ -50,6 +54,8 @@ extern "C" BitmapPanel::Methods g_BitmapPanelMethods_141426278;
 extern "C" void Panel_Destroy_1404C3050(BitmapPanel*);
 extern "C" void SizedDelete_14117FCF0(void*, size_t);
 extern "C" void Bitmap_Paint_140748860(Bitmap*, uintptr_t, float, float);
+extern "C" void Button_FireActionSignal_140499CE0(BitmapButton*);
+extern "C" KeyValues* KeyValues_MakeCopy_140475760(KeyValues*);
 extern "C" void Button_ApplySettings_140499450(BitmapButton*, KeyValues*);
 extern "C" KeyValues* KeyValues_FindKey_1404744E0(KeyValues*, const char*, bool);
 extern "C" bool ImageSlot_Load_140748430(ImageSlot*, uintptr_t, KeyValues*);
@@ -130,3 +136,11 @@ extern "C" DECOMP_NOINLINE BitmapPanel* BitmapPanel_Destroy_140748940(BitmapPane
     return panel;
 }
 
+// @decomp va=0x140748270 symbol=BitmapButton_FireActionSignal_140748270 status=matched name=CBitmapButton::vfunc_111 subsys=client_entities
+extern "C" DECOMP_NOINLINE void BitmapButton_FireActionSignal_140748270(BitmapButton* button)
+{
+    Button_FireActionSignal_140499CE0(button);
+    KeyValues* action = button->action;
+    if (action)
+        button->methods->PostActionSignal(button, KeyValues_MakeCopy_140475760(action));
+}

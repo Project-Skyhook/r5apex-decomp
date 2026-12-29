@@ -98,7 +98,7 @@ struct SQVM
 extern "C" SQString* SQString_Create_140B34C60(void* pStringTable, const char* pszStr, s32 nLen);
 extern "C" void SQ_PushString_141061A50(SQVM* v, const char* pszStr, s32 nLen);
 extern "C" void SQ_PushInteger_141061C70(SQVM* v, s32 nVal);
-extern "C" void SQ_NewSlot_141064250(SQVM* v, s32 idx);
+extern "C" int SQ_NewSlot_141064250(SQVM* v, s32 idx);
 extern "C" void Pop_1410A2750(SQVM* v, int count);
 
 FORCEINLINE void AssignObj(SQObject& dst, const SQObject& src)

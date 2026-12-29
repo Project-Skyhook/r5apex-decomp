@@ -8,7 +8,7 @@ extern "C" char g_LoadscreenOverride_14D475233[];
 extern "C" char g_LoadedLoadscreen_1666ECF20[];
 extern "C" int g_LoadscreenPak_141717BB8;
 extern "C" byte g_PakAlloc_14171C180[];
-extern "C" void FormatPath_1401DBD00(char*, const char*, ...);
+extern "C" int FormatPath_1401DBD00(char*, const char*, ...);
 extern "C" void ClearLevelLoadscreen_14023BDD0();
 extern "C" void UnloadPak_1404418A0(int);
 extern "C" int LoadPak_140441C60(const char*, void*, int, bool);
@@ -35,3 +35,4 @@ extern "C" DECOMP_NOINLINE void LoadLoadscreenPakForLevel_14023BE30(const char* 
         g_LoadscreenPak_141717BB8 = pak;
     }
 }
+

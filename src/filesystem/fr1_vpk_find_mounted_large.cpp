@@ -33,7 +33,7 @@ struct FileSystem
 };
 extern "C" FileSystem* g_FileSystem_14D40B390;
 extern "C" void SplitPath_1403950C0(const char*, char*, char*, char*);
-extern "C" int Format_14047CBE0(char*, size_t, const char*, ...);
+extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 extern "C" Record* FindArchiveRecord_140399B40(Pack*, const char*);
 }
 

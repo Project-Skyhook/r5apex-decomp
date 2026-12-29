@@ -12,7 +12,7 @@ struct ConCommandBase
     virtual void Slot5() = 0;
     virtual const char* GetName() const = 0;
 };
-extern "C" int Format_14047CBE0(char*, size_t, const char*, ...);
+extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 }
 
 // @decomp va=0x140211a30 symbol=AreConVarsLinkable_140211A30 status=matched name=CCvarQuery::AreConVarsLinkable subsys=engine_core
@@ -52,3 +52,4 @@ extern "C" DECOMP_NOINLINE bool AreConVarsLinkable_140211A30(void*, const ConCom
     }
     return true;
 }
+

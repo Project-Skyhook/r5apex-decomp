@@ -22,11 +22,13 @@ struct ImagePanel
 {
     struct Methods
     {
-        void* slots[240];
+        void* slots0[72];
+        void (*InvalidateLayout)(ImagePanel*, bool, bool);
+        void* slots1[167];
         void (*SetImage)(ImagePanel*, Image*);
     }* methods;
     byte reserved[0x280];
-    const char* imageName;
+    char* imageName;
     byte reserved2[0x10];
     bool hardwareFilter;
 };
@@ -38,7 +40,21 @@ struct SchemeManager
         Image* (*GetImage)(SchemeManager*, const char*, bool);
     }* methods;
 };
+struct MemAlloc
+{
+    struct Methods
+    {
+        void* slot;
+        void* (*Allocate)(MemAlloc*, size_t);
+        void* slots[3];
+        void (*Free)(MemAlloc*, void*);
+    }* methods;
+};
 extern "C" SchemeManager* g_SchemeManager_14D40B3A8;
+extern "C" MemAlloc* g_MemAlloc_14D40B538;
+extern "C" MemAlloc* GetMemAlloc_140462930();
+extern "C" int Compare_140466D30(const char*, const char*);
+extern "C" char* Strncpy_1411BD6D0(char*, const char*, size_t);
 extern "C" void UtlVecAddU64_1401e97e0(void*, const void*);
 extern "C" void W13P_Panel_SetSize(void*, int, int);
 extern "C" void ApplyPanelScheme_1404C98C0(ImagePanel*, void*);
@@ -72,3 +88,32 @@ extern "C" DECOMP_NOINLINE void ImagePanel_ApplySchemeSettings_1404AA350(ImagePa
 }
 
 
+
+
+// @decomp va=0x1404a93e0 symbol=ImagePanel_SetImageName_1404A93E0 status=matched name=vgui::ImagePanel::vfunc_239 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void ImagePanel_SetImageName_1404A93E0(ImagePanel* panel, const char* name)
+{
+    if (name && panel->imageName && !Compare_140466D30(name, panel->imageName))
+        return;
+    ptrdiff_t size = strlen(name) + 1;
+    auto allocator = g_MemAlloc_14D40B538;
+    auto oldName = panel->imageName;
+    if (!allocator)
+    {
+        allocator = GetMemAlloc_140462930();
+        g_MemAlloc_14D40B538 = allocator;
+    }
+    allocator->methods->Free(allocator, oldName);
+    allocator = g_MemAlloc_14D40B538;
+    if (!allocator)
+    {
+        allocator = GetMemAlloc_140462930();
+        g_MemAlloc_14D40B538 = allocator;
+    }
+    auto newName = static_cast<char*>(allocator->methods->Allocate(allocator, size));
+    panel->imageName = newName;
+    Strncpy_1411BD6D0(newName, name, size);
+    if (size > 0)
+        newName[size - 1] = 0;
+    panel->methods->InvalidateLayout(panel, false, true);
+}

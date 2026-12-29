@@ -79,7 +79,7 @@ struct Message
 };
 extern "C" void OnSiblingOpened_140496C54();
 extern "C" void RegisterMessage_1402227B0(Messages*, const Message&);
-extern "C" void Button_Init_140496FF0(Panel*, Panel*, const char*, const char*, Panel*, const char*);
+extern "C" void* Button_Init_140496FF0(Panel*, Panel*, const char*, const char*, Panel*, const char*);
 extern "C" void Configure_140944B10(Panel*);
 static bool g_SiblingRegistered_1696E9B08;
 
@@ -198,4 +198,5 @@ extern "C" DECOMP_NOINLINE HybridButton* BaseModHybridButton_Init_140944860(Hybr
     Configure_140944B10(self);
     return self;
 }
+
 

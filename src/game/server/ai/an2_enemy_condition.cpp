@@ -13,12 +13,17 @@ struct Entity
 };
 struct NPC
 {
-    byte base[0x5a38];
+    byte base[0x5a34];
+    unsigned reactionConditions;
     unsigned conditions;
     byte state[0x5b40 - 0x5a3c];
     int settings;
     byte pad[0x5bf8 - 0x5b44];
     byte flags;
+    byte reactionState[0x5cd8 - 0x5bf9];
+    byte reactionFlags;
+    byte damageState[0x5cf0 - 0x5cd9];
+    int damageReset;
 };
 struct Settings
 {
@@ -57,4 +62,19 @@ extern "C" DECOMP_NOINLINE int SelectEnemyConditionSchedule(NPC* self)
         return 84;
     }
     return 0;
+}
+
+
+// @decomp va=0x140ed8c00 symbol=SelectSchedule_StrafeDodge_140ED8C00 status=matched subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE int SelectSchedule_StrafeDodge_140ED8C00(NPC* self)
+{
+    const bool canDodge = (static_cast<byte>(self->reactionConditions >> 18) & 1) && CheckEnemySchedule_140E91650(self);
+    if (!(static_cast<byte>(self->conditions >> 22) & 1) && !canDodge)
+        return 0;
+
+    const bool waiting = (self->reactionFlags & 2) != 0;
+    self->damageReset = 0;
+    if (waiting)
+        return 0;
+    return (self->flags & 4) && g_AI_EnemySettings[self->settings].range > 0.0f ? 85 : 84;
 }

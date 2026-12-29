@@ -1,5 +1,6 @@
 #include "tier0/platform.h"
 #include "mathlib/vector.h"
+#include <cstring>
 
 namespace
 {
@@ -124,4 +125,73 @@ extern "C" DECOMP_NOINLINE void SetGeometryWorkspaceStorage_140A7FE70(
     workspace->capacity = capacity;
     workspace->storage = storage;
     workspace->used = 0;
+}
+
+
+namespace
+{
+struct ConvexScratch
+{
+    ConvexPolyView view;
+    u8 workspace[0x1400];
+};
+
+struct GeometryOperation
+{
+    u8 pad_00[4];
+    s32 kind;
+    u8 pad_08[0x18];
+    ConvexPolyView current;
+};
+}
+
+extern "C" void ProcessConvexViews_140A77FA0(
+    GeometryOperation* operation, ConvexPolyView* current, ConvexScratch* input);
+
+// @decomp va=0x140a912a0 symbol=ProcessConvexGeometry_140A912A0 status=matched name=sub_140a912a0 subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void ProcessConvexGeometry_140A912A0(
+    GeometryOperation* operation, const volatile ConvexGeometryData* geometry)
+{
+    const void* vertices = geometry->vertices;
+    const u32 vertexCount = geometry->vertexCount;
+    const void* polygons = geometry->polygons;
+    const u32 polygonCount = geometry->polygonCount;
+    const void* edges = geometry->edges;
+    const u32 edgeCount = geometry->edgeCount;
+    const f32 x = geometry->origin.x;
+    const f32 y = geometry->origin.y;
+    const f32 z = geometry->origin.z;
+
+    if (vertices && vertexCount && polygons && polygonCount && edges && edgeCount)
+    {
+        ConvexScratch input;
+        std::memset(&input, 0, sizeof(input));
+
+        input.view.origin.x = x;
+        input.view.origin.y = y;
+        input.view.origin.z = z;
+        input.view.vertexCount = vertexCount;
+        input.view.polygonCount = polygonCount;
+        input.view.edgeCount = edgeCount;
+        input.view.polygons = polygons;
+        input.view.edges = edges;
+        input.view.vertices = vertices;
+        input.view.flags[0] = 0;
+        input.view.flags[1] = 0;
+
+        u8 ownsVertices = 0;
+        if (operation->kind == 23)
+        {
+            ProcessConvexViews_140A77FA0(operation, &operation->current, &input);
+            ownsVertices = input.view.flags[0];
+            vertices = input.view.vertices;
+        }
+        if (vertices && ownsVertices)
+        {
+            if (!g_geometryAllocator)
+                g_geometryAllocator = CreateGlobalMemAlloc();
+
+            g_geometryAllocator->Free(vertices);
+        }
+    }
 }

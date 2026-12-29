@@ -3,7 +3,10 @@
 namespace
 {
 struct KeyValues;
-struct HudTexture;
+struct HudTexture
+{
+    char name[64];
+};
 struct HudTextureList;
 struct PropertyMap
 {
@@ -34,6 +37,8 @@ struct Allocator
 extern "C" HudTextureList g_HudTextureList_1422CD610;
 extern "C" HudTexture* HudTextureList_Find_1406F1B50(HudTextureList*, const char*);
 extern "C" const char* KeyValues_GetString_140474AE0(KeyValues*, const char*, const char*);
+extern "C" KeyValues* KeyValues_FindKey_1404744E0(KeyValues*, const char*, bool);
+extern "C" void KeyValues_SetStringValue_140474FD0(KeyValues*, const char*);
 extern "C" const char g_EmptyString_141324120[];
 static Allocator* g_Allocator_14D40B538;
 extern "C" Allocator* CreateAllocator_140462930();
@@ -68,3 +73,19 @@ extern "C" DECOMP_NOINLINE void CenterPrint_Create_140749500(CenterPrint* center
         center->panel = nullptr;
 }
 
+// @decomp va=0x14074c0e0 symbol=HudTextureHandleProperty_GetData_14074C0E0 status=matched name=CHudTextureHandleProperty::GetData subsys=client_entities
+extern "C" DECOMP_NOINLINE void HudTextureHandleProperty_GetData_14074C0E0(void*, void* panel, KeyValues* settings, PropertyMap* map)
+{
+    HudTexture* texture = *map->access(panel);
+    KeyValues* value = KeyValues_FindKey_1404744E0(settings, map->name, true);
+    if (texture)
+    {
+        if (value)
+            KeyValues_SetStringValue_140474FD0(value, texture->name);
+    }
+    else
+    {
+        if (value)
+            KeyValues_SetStringValue_140474FD0(value, g_EmptyString_141324120);
+    }
+}

@@ -12,11 +12,19 @@ struct Vector3
 
 struct ClientEntity
 {
-    byte reserved[0x158];
+    struct Methods
+    {
+        void* reserved[101];
+        void (*Update)(ClientEntity*);
+    }* methods;
+    byte reserved08[0x150];
     Vector3 origin;
     Vector3 angles;
-    byte reserved170[0x41c - 0x170];
-    Vector3 offset;
+    byte reserved170[0x3ec - 0x170];
+    unsigned flags;
+    byte reserved3F0[0x41c - 0x3f0];
+    Vector3 velocity;
+    Vector3 networkAngles;
 };
 
 extern "C" void InvalidatePhysics_1407D7E40(ClientEntity*, int);
@@ -47,9 +55,40 @@ extern "C" DECOMP_NOINLINE void SetAngles_14061F2E0(ClientEntity* entity, const 
     SetVector<&ClientEntity::angles, 2>(entity, value);
 }
 
-// @decomp va=0x14061f3e0 symbol=SetOffset_14061F3E0 status=matched name=sub_14061f3e0 subsys=client_entities
-extern "C" DECOMP_NOINLINE void SetOffset_14061F3E0(ClientEntity* entity, const Vector3& value)
+// @decomp va=0x14061f3e0 symbol=SetVelocity_14061F3E0 status=matched name=sub_14061f3e0 subsys=client_entities
+extern "C" DECOMP_NOINLINE void SetVelocity_14061F3E0(ClientEntity* entity, const Vector3& value)
 {
-    SetVector<&ClientEntity::offset, 4>(entity, value);
+    SetVector<&ClientEntity::velocity, 4>(entity, value);
+}
+
+
+
+// @decomp va=0x14061f450 symbol=SetTransforms_14061F450 status=matched name=shared_vfunc_61f450 subsys=client_entities
+extern "C" DECOMP_NOINLINE void SetTransforms_14061F450(ClientEntity* entity, const Vector3* origin,
+    const Vector3* networkAngles, const Vector3* velocity)
+{
+    unsigned flags = entity->flags;
+    if (origin)
+    {
+        SetOrigin_14061F270(entity, *origin);
+        flags |= 8;
+    }
+    if (networkAngles)
+    {
+        flags |= 8;
+        entity->networkAngles.x = networkAngles->x;
+        entity->networkAngles.y = networkAngles->y;
+        entity->networkAngles.z = networkAngles->z;
+    }
+    if (velocity)
+    {
+        SetVelocity_14061F3E0(entity, *velocity);
+        flags |= 8;
+    }
+    if (flags != entity->flags)
+    {
+        entity->flags = flags;
+        entity->methods->Update(entity);
+    }
 }
 

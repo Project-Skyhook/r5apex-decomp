@@ -20,7 +20,7 @@ struct SystemInfo
 
 extern "C" __declspec(dllimport) void GetSystemInfo(SystemInfo*);
 extern "C" __declspec(dllimport) void* VirtualAlloc(void*, size_t, u32, u32);
-extern "C" void FormatPath_1401DBD00(char*, const char*, const char*, u32, u32);
+extern "C" int Sprintf_1401DBD00(char*, const char*, ...);
 extern "C" void ReportAllocationFailure_14045EA30(size_t, const char*);
 extern "C" volatile s64 g_ZeroSizeAllocations_167F4F4B0;
 extern "C" size_t g_SystemPageSize_167EDD928;
@@ -54,7 +54,9 @@ extern "C" DECOMP_NOINLINE void* Sys_VirtualSimple_Alloc(void*, size_t size)
     if (!memory)
     {
         char message[512];
-        FormatPath_1401DBD00(message, "%s failed for size %zu, type %u.", "Sys_VirtualSimple_Alloc", static_cast<u32>(size), 0);
+        const u32 reportedSize = static_cast<u32>(size);
+        const u32 allocationType = static_cast<u32>(reinterpret_cast<size_t>(memory));
+        Sprintf_1401DBD00(message, "%s failed for size %zu, type %u.", "Sys_VirtualSimple_Alloc", reportedSize, allocationType);
         if (g_AllocationFailureMarker_167EDD920 == memory)
             ReportAllocationFailure_14045EA30(size, message);
     }

@@ -128,7 +128,7 @@ extern "C" void Put_14047EC90(Buffer*, const char*, ptrdiff_t);
 extern "C" void WriteName_140473A50(KeyValues*, void*, void*, Buffer*, const char*);
 extern "C" void SaveKeys_140473D60(KeyValues*, void*, void*, Buffer*, int);
 extern "C" bool LocalPath_140C93CA0(char*, size_t, const char*, const char*, const char*);
-extern "C" int Format_14047CBE0(char*, size_t, const char*, ...);
+extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 
 static FORCEINLINE bool CheckFNF()
 {
@@ -212,4 +212,5 @@ extern "C" DECOMP_NOINLINE void EndGameState_140234190()
 {
     SaveState(false);
 }
+
 

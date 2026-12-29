@@ -8,7 +8,7 @@ struct Zip
     byte data[0xA0];
 };
 extern "C" const void* g_ZipVTable_141356BE0[];
-extern "C" void Clear_14119FFD0(void*, int, size_t);
+extern "C" void* Clear_14119FFD0(void*, int, size_t);
 extern "C" void DestroyZipStorage_14038F530(void*);
 extern "C" void FreeStorage_14117FCF0(void*, size_t);
 }

@@ -333,7 +333,8 @@ inline void PanelBase::GetSizeV(int& w, int& h)
     pV->GetSize(GetVPanel(), w, h);
 }
 
-// @decomp va=0x14050ce40 symbol=W8_Menu_AddItemHelper status=matched name=sub_14050ce40 subsys=vgui_and_input
+// Configures a menu item's name, command, keyvalues, and key binding before adding it to the menu.
+// @decomp va=0x14050ce40 symbol=W8_Menu_AddItemHelper status=cleaned name=vgui::Menu::AddMenuItemInternal subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_Menu_AddItemHelper(MenuHolder* self, PanelBase* item, const char* name, const char* cmd, void* kv)
 {
     item->SetItemName(name);
@@ -344,7 +345,7 @@ extern "C" DECOMP_NOINLINE void W8_Menu_AddItemHelper(MenuHolder* self, PanelBas
     self->AddMenuItem(item);
 }
 
-// @decomp va=0x14050c050 symbol=W8_MenuSeparator_Paint status=matched name=vgui::MenuSeparator::vfunc_135 subsys=vgui_and_input
+// @decomp va=0x14050c050 symbol=W8_MenuSeparator_Paint status=cleaned name=vgui::MenuSeparator::Paint subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_MenuSeparator_Paint(ColorPanel* self)
 {
     int w, h;
@@ -353,7 +354,7 @@ extern "C" DECOMP_NOINLINE void W8_MenuSeparator_Paint(ColorPanel* self)
     g_pSurface_w8j1->DrawFilledRect(4, 1, w - 1, 2);
 }
 
-// @decomp va=0x1404ce6b0 symbol=W8_PropInt_SetData status=matched name=CProportionalIntProperty::SetData subsys=vgui_and_input
+// @decomp va=0x1404ce6b0 symbol=W8_PropInt_SetData status=cleaned name=CProportionalIntProperty::SetData subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_PropInt_SetData(void* self, PanelBase* pPanel, void* kv, PropertyDesc* desc)
 {
     int* pOut = reinterpret_cast<int*>(desc->GetDataPtr(pPanel));
@@ -362,7 +363,7 @@ extern "C" DECOMP_NOINLINE void W8_PropInt_SetData(void* self, PanelBase* pPanel
     *pOut = pSM->GetProportionalScaledValueEx(pPanel->GetScheme(), v);
 }
 
-// @decomp va=0x1404ce3a0 symbol=W8_PropFloat_GetData status=matched name=CProportionalFloatProperty::GetData subsys=vgui_and_input
+// @decomp va=0x1404ce3a0 symbol=W8_PropFloat_GetData status=cleaned name=CProportionalFloatProperty::GetData subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_PropFloat_GetData(void* self, PanelBase* pPanel, void* kv, PropertyDesc* desc)
 {
     float* pIn = reinterpret_cast<float*>(desc->GetDataPtr(pPanel));
@@ -376,7 +377,7 @@ extern "C" DECOMP_NOINLINE void W8_PropFloat_GetData(void* self, PanelBase* pPan
     }
 }
 
-// @decomp va=0x1404cef50 symbol=W8_HFont_SetData status=matched name=CHFontProperty::SetData subsys=vgui_and_input
+// @decomp va=0x1404cef50 symbol=W8_HFont_SetData status=cleaned name=CHFontProperty::SetData subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_HFont_SetData(void* self, PanelBase* pPanel, void* kv, PropertyDesc* desc)
 {
     ISchemeManager* pSM = g_pSchemeMgr_w8j1;
@@ -388,7 +389,7 @@ extern "C" DECOMP_NOINLINE void W8_HFont_SetData(void* self, PanelBase* pPanel, 
     *pOut = pScheme->GetFont(name, pPanel->IsProportional());
 }
 
-// @decomp va=0x1404d7ee0 symbol=W8_ContinuousProgressBar_PaintBg status=matched name=vgui::ContinuousProgressBar::vfunc_134 subsys=vgui_and_input
+// @decomp va=0x1404d7ee0 symbol=W8_ContinuousProgressBar_PaintBg status=cleaned name=vgui::ContinuousProgressBar::PaintBackground subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_ContinuousProgressBar_PaintBg(ColorPanel* self)
 {
     int w, h;
@@ -397,7 +398,7 @@ extern "C" DECOMP_NOINLINE void W8_ContinuousProgressBar_PaintBg(ColorPanel* sel
     g_pSurface_w8j1->DrawFilledRect(0, 0, w, h);
 }
 
-// @decomp va=0x1404a33a0 symbol=W8_FrameButton_SetActive status=matched name=vgui::FrameButton::vfunc_321 subsys=vgui_and_input
+// @decomp va=0x1404a33a0 symbol=W8_FrameButton_SetActive status=cleaned name=vgui::FrameButton::SetActive subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_FrameButton_SetActive(FrameButtonObj* self, bool bActive)
 {
     self->m_bActive = bActive ? 1 : 0;
@@ -415,7 +416,7 @@ extern "C" DECOMP_NOINLINE void W8_FrameButton_SetActive(FrameButtonObj* self, b
     }
 }
 
-// @decomp va=0x140523620 symbol=W8_CSchemeMgr_GetPropNormValue status=matched name=CSchemeManager::GetProportionalNormalizedValue subsys=vgui_and_input
+// @decomp va=0x140523620 symbol=W8_CSchemeMgr_GetPropNormValue status=cleaned name=CSchemeManager::GetProportionalNormalizedValue subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int W8_CSchemeMgr_GetPropNormValue(ISchemeManager* self, int scaledValue)
 {
     int baseW, baseH, screenW, screenH;
@@ -428,7 +429,7 @@ extern "C" DECOMP_NOINLINE int W8_CSchemeMgr_GetPropNormValue(ISchemeManager* se
     return static_cast<int>((static_cast<float>(screenH) / static_cast<float>(denom)) * static_cast<float>(scaledValue));
 }
 
-// @decomp va=0x1405236d0 symbol=W8_CSchemeMgr_GetPropScaledFloat status=matched name=CSchemeManager::GetProportionalScaledValueFloat subsys=vgui_and_input
+// @decomp va=0x1405236d0 symbol=W8_CSchemeMgr_GetPropScaledFloat status=cleaned name=CSchemeManager::GetProportionalScaledValueFloat subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE float W8_CSchemeMgr_GetPropScaledFloat(ISchemeManager* self, float value)
 {
     int baseW, baseH, screenW, screenH;
@@ -441,7 +442,7 @@ extern "C" DECOMP_NOINLINE float W8_CSchemeMgr_GetPropScaledFloat(ISchemeManager
     return (static_cast<float>(numer) / static_cast<float>(screenH)) * value;
 }
 
-// @decomp va=0x1404ba480 symbol=W8_ListViewPanel_GetRowsPerPage status=matched name=vgui::ListViewPanel::vfunc_259 subsys=vgui_and_input
+// @decomp va=0x1404ba480 symbol=W8_ListViewPanel_GetRowsPerPage status=cleaned name=vgui::ListViewPanel::GetRowsPerPage subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int W8_ListViewPanel_GetRowsPerPage(ListViewObj* self)
 {
     int w, h;

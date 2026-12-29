@@ -28,7 +28,7 @@ struct ShaderTables
 };
 
 extern "C" Allocator* g_pMemAlloc_14D40B538;
-extern "C" Allocator* CreateGlobalMemAlloc_140462930();
+extern "C" Allocator* CreateGlobalMemAlloc();
 
 FORCEINLINE void Purge(ArrayStorage& storage)
 {
@@ -39,7 +39,7 @@ FORCEINLINE void Purge(ArrayStorage& storage)
             Allocator* allocator = g_pMemAlloc_14D40B538;
             if (!allocator)
             {
-                allocator = CreateGlobalMemAlloc_140462930();
+                allocator = CreateGlobalMemAlloc();
                 memory = storage.allocation;
                 _ReadWriteBarrier();
                 g_pMemAlloc_14D40B538 = allocator;

@@ -176,7 +176,8 @@ static FORCEINLINE Entity* ResolveEnt(u32 h)
 } // namespace W8AnimationI
 using namespace W8AnimationI;
 
-// @decomp va=0x1407eb6b0 symbol=Beam_vfunc_219 status=matched name=C_Beam::vfunc_219 subsys=animation
+// Calls base C_Beam::vfunc_219 and propagates flags58 bit 0 from the dynamic-cast target entity.
+// @decomp va=0x1407eb6b0 symbol=Beam_vfunc_219 status=cleaned name=C_Beam::vfunc_219 subsys=animation
 extern "C" DECOMP_NOINLINE bool Beam_vfunc_219(Entity* self, void* a, void* b)
 {
     BaseBeamVf219_140621930(self, a, b);

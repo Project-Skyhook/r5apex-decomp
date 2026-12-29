@@ -202,7 +202,8 @@ extern "C" ConVarPtr* g_pCvC_142302c88;
 } // namespace W8AnimationE
 using namespace W8AnimationE;
 
-// @decomp va=0x1407d0800 symbol=FindHandleIn16B8_7d0800 status=matched name=sub_1407d0800 subsys=animation
+// Finds target in the 9-element entity handle array at offset +0x16B8; returns index or -1.
+// @decomp va=0x1407d0800 symbol=FindHandleIn16B8_7d0800 status=cleaned name=FindEntityHandleInBank subsys=animation
 extern "C" DECOMP_NOINLINE int FindHandleIn16B8_7d0800(EntCommon* self, void* target)
 {
     if (!target)
@@ -216,7 +217,8 @@ extern "C" DECOMP_NOINLINE int FindHandleIn16B8_7d0800(EntCommon* self, void* ta
     return -1;
 }
 
-// @decomp va=0x1407c3310 symbol=CheckEntityFlagsA28_7c3310 status=matched name=sub_1407c3310 subsys=animation
+// Checks enabledA2E and flagsA28 (0x408 bits) with parent entity fallback at +0x118.
+// @decomp va=0x1407c3310 symbol=CheckEntityFlagsA28_7c3310 status=cleaned name=CheckEntityVisibilityFlags subsys=animation
 extern "C" DECOMP_NOINLINE bool CheckEntityFlagsA28_7c3310(EntCommon* self)
 {
     if (!self->enabledA2E)
@@ -232,7 +234,8 @@ extern "C" DECOMP_NOINLINE bool CheckEntityFlagsA28_7c3310(EntCommon* self)
     return ((f >> 3) & 1u) != 0;
 }
 
-// @decomp va=0x1407c65c0 symbol=CanShowAnimDesc_7c65c0 status=matched name=sub_1407c65c0 subsys=animation
+// Returns true if anim desc is active, flag bit 2 is clear, and both gating ConVars are non-zero.
+// @decomp va=0x1407c65c0 symbol=CanShowAnimDesc_7c65c0 status=cleaned name=CanShowAnimDesc subsys=animation
 extern "C" DECOMP_NOINLINE bool CanShowAnimDesc_7c65c0(FlagObj* self, AnimDesc* desc)
 {
     if (!desc)

@@ -4,7 +4,7 @@
 #include <math.h>
 #include <string.h>
 
-extern "C" ptrdiff_t V_snprintf_14047CBE0(char*, size_t, const char*, ...);
+extern "C" ptrdiff_t Format_14047CBE0(char*, ptrdiff_t, const char*, ...);
 extern "C" size_t g_MemBufferIndex_16A289BB0;
 extern "C" char g_MemBuffers_16A289FC0[8][64];
 
@@ -44,12 +44,12 @@ extern "C" DECOMP_NOINLINE char* V_pretifymem(float value, int decimals, bool bi
 
     char text[64];
     if (float(fabs(double(value - int(value)))) < 0.00001)
-        V_snprintf_14047CBE0(text, sizeof(text), "%i %s", int(value), unit);
+        Format_14047CBE0(text, sizeof(text), "%i %s", int(value), unit);
     else
     {
         char fmt[32];
-        V_snprintf_14047CBE0(fmt, sizeof(fmt), "%%.%if %s", decimals > 0 ? decimals : 0, unit);
-        V_snprintf_14047CBE0(text, sizeof(text), fmt, value);
+        Format_14047CBE0(fmt, sizeof(fmt), "%%.%if %s", decimals > 0 ? decimals : 0, unit);
+        Format_14047CBE0(text, sizeof(text), fmt, value);
     }
 
     char* src = text;

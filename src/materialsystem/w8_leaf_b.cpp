@@ -129,7 +129,8 @@ extern "C" GlobalTable g_Table_16723fb30;
 } // namespace W8LeafB
 using namespace W8LeafB;
 
-// @decomp va=0x140437a00 symbol=GuessMedian_140437a00 status=matched name=sub_140437a00 subsys=rendering
+// Ninther (for count > 40) or median-of-three pivot selection for u64 arrays.
+// @decomp va=0x140437a00 symbol=GuessMedian_140437a00 status=cleaned name=GuessMedianU64 subsys=rendering
 extern "C" DECOMP_NOINLINE void GuessMedian_140437a00(u64* first, u64* mid, u64* last)
 {
     s64 count = last - first;

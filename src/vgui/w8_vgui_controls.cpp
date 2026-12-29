@@ -518,7 +518,8 @@ static __forceinline int w8v_kv_get_int(KVLayout* pKV, const char* name, int def
     return defaultVal;
 }
 
-// @decomp va=0x1404bdcd0 symbol=W8_MessageBox_Factory status=matched name=sub_1404bdcd0 subsys=vgui_and_input
+// Factory allocating and constructing a vgui::GuiMessageBox instance (0x3f8 bytes).
+// @decomp va=0x1404bdcd0 symbol=W8_MessageBox_Factory status=cleaned name=CreateGuiMessageBox subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* W8_MessageBox_Factory()
 {
     void* pMem = w8v_memalloc()->Alloc(0x3f8);
@@ -527,7 +528,7 @@ extern "C" DECOMP_NOINLINE void* W8_MessageBox_Factory()
     return nullptr;
 }
 
-// @decomp va=0x140497820 symbol=W8_Button_Init status=matched name=vgui::Button::Init subsys=vgui_and_input
+// @decomp va=0x140497820 symbol=W8_Button_Init status=cleaned name=vgui::Button::Init subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_Button_Init(ButtonPanel* self)
 {
     self->m_flags |= 0x18;
@@ -557,7 +558,7 @@ extern "C" DECOMP_NOINLINE void W8_Button_Init(ButtonPanel* self)
     self->SetButtonBorderEnabled(false, true);
 }
 
-// @decomp va=0x1404bdfa0 symbol=W8_GuiMessageBox_Init status=matched name=vgui::GuiMessageBox::Init subsys=vgui_and_input
+// @decomp va=0x1404bdfa0 symbol=W8_GuiMessageBox_Init status=cleaned name=vgui::GuiMessageBox::Init subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_GuiMessageBox_Init(MsgBoxPanel* self)
 {
     self->SetCloseButtonVisible(true);

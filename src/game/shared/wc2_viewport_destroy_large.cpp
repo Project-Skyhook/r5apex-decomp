@@ -76,7 +76,7 @@ struct Viewport
 extern "C" void* g_Methods_1414BC6E0[];
 extern "C" void* g_ViewportMethods_1414BBCF8[];
 extern "C" void RemovePanels_140A6C9E0(Viewport*);
-extern "C" void ClearTree_140A6D5C0(Tree*);
+extern "C" void TreeFreeValues_140A6D5C0(Tree*);
 extern "C" void PurgeTree_140A6D7F0(Tree*);
 extern "C" void DestroyBase_14049E930(Viewport*);
 }
@@ -98,7 +98,7 @@ extern "C" DECOMP_NOINLINE void BaseViewport_Destroy_140A6CC10(Viewport* self)
     u64 address;
     _addcarry_u64(0, uintptr_t(self), offsetof(Viewport, tree), &address);
     Tree* tree = reinterpret_cast<Tree*>(address);
-    ClearTree_140A6D5C0(tree);
+    TreeFreeValues_140A6D5C0(tree);
     PurgeTree_140A6D7F0(tree);
     PurgeTree_140A6D7F0(tree);
     tree->memory.Purge();

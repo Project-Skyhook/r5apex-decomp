@@ -245,7 +245,8 @@ extern u32 (__fastcall* g_GetModuleFileNameA_1412968f0)(void* mod, char* buf, u3
 extern void __fastcall NormalizeExeDir_140436280();
 }
 
-// @decomp va=0x1403dce40 symbol=sub_1403dce40 status=matched name=sub_1403dce40 subsys=rendering
+// Releases a shader parameter slot: frees string memory if high flag bit is set, otherwise decrements COM ref.
+// @decomp va=0x1403dce40 symbol=sub_1403dce40 status=cleaned name=ReleaseShaderParamSlot subsys=rendering
 extern "C" DECOMP_NOINLINE void __fastcall sub_1403dce40(u8* desc, void** slot)
 {
     void* p = *slot;
@@ -270,7 +271,8 @@ extern "C" DECOMP_NOINLINE void __fastcall sub_1403dce40(u8* desc, void** slot)
     *slot = nullptr;
 }
 
-// @decomp va=0x1403cd5c0 symbol=sub_1403cd5c0 status=matched name=sub_1403cd5c0 subsys=rendering
+// Locks the ring buffer, copies src->stride * src->count bytes from dst->base + src->offset, and updates tail.
+// @decomp va=0x1403cd5c0 symbol=sub_1403cd5c0 status=cleaned name=RingBuffer_CopyFromSrc subsys=rendering
 extern "C" DECOMP_NOINLINE void __fastcall sub_1403cd5c0(CopyDstJ* dst, const CopySrcJ* src)
 {
     u32 bytes = src->stride * src->count;
@@ -292,7 +294,8 @@ extern "C" DECOMP_NOINLINE void __fastcall sub_1403cd5c0(CopyDstJ* dst, const Co
     dst->tail = nextTail;
 }
 
-// @decomp va=0x140436340 symbol=sub_140436340 status=matched name=sub_140436340 subsys=rendering
+// Lazily caches and normalizes the executable directory via GetModuleFileNameA.
+// @decomp va=0x140436340 symbol=sub_140436340 status=cleaned name=GetExecutableDir subsys=rendering
 extern "C" DECOMP_NOINLINE char* __fastcall sub_140436340()
 {
     if (!g_ExeDir_16e184820[0])
@@ -314,7 +317,8 @@ extern "C" DECOMP_NOINLINE char* __fastcall sub_140436340()
     return g_ExeDir_16e184820;
 }
 
-// @decomp va=0x140407f00 symbol=sub_140407f00 status=matched name=sub_140407f00 subsys=rendering
+// Creates a raw R32_TYPELESS/FLOAT SRV (view dim 1) if the buffer has bind flag 0x20.
+// @decomp va=0x140407f00 symbol=sub_140407f00 status=cleaned name=CreateBufferSRV_R32 subsys=rendering
 extern "C" DECOMP_NOINLINE void __fastcall sub_140407f00(ComObjJ* buf, void* outView)
 {
     u32 desc[6] = {};
@@ -332,7 +336,8 @@ extern "C" DECOMP_NOINLINE void __fastcall sub_140407f00(ComObjJ* buf, void* out
     }
 }
 
-// @decomp va=0x140407f90 symbol=sub_140407f90 status=matched name=sub_140407f90 subsys=rendering
+// Creates a raw R32_TYPELESS/FLOAT UAV (view dim 0x0B) if the buffer has bind flag 0x20.
+// @decomp va=0x140407f90 symbol=sub_140407f90 status=cleaned name=CreateBufferUAV_R32 subsys=rendering
 extern "C" DECOMP_NOINLINE void __fastcall sub_140407f90(ComObjJ* buf, void* outView)
 {
     u32 desc[6] = {};

@@ -4,7 +4,7 @@
 #include <string.h>
 #include "tier0/platform.h"
 
-namespace PredMaps_W10ClientA
+namespace ClientEnvPredMaps
 {
 struct FieldBinding { u64 first, second; int index; };
 static FORCEINLINE FieldBinding MakeBinding(bool initial = false)
@@ -57,9 +57,9 @@ extern "C" DataMap g_DataMap_14171FBB0;
 extern "C" DataMap g_DataMap_141721B10;
 extern "C" DataMap g_DataMap_141721B50;
 extern "C" DataMap g_DataMap_141721BB0;
-} using namespace PredMaps_W10ClientA;
+} using namespace ClientEnvPredMaps;
 
-// @decomp va=0x1406347b0 symbol=PredMapInit_1406347B0 status=matched name=sub_1406347b0 subsys=client_entities
+// @decomp va=0x1406347b0 symbol=PredMapInit_1406347B0 status=cleaned name=PredMapInit<fogparams_t> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1406347B0()
 {
     static StaticDtor<Dtor_14121F820> s_guard;
@@ -95,7 +95,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1406347B0()
     return &g_DataMap_14171FA20;
 }
 
-// @decomp va=0x1405e7610 symbol=PredMapInit_1405E7610 status=matched name=sub_1405e7610 subsys=client_entities
+// @decomp va=0x1405e7610 symbol=PredMapInit_1405E7610 status=cleaned name=PredMapInit<C_ClientRagdoll> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1405E7610()
 {
     static StaticDtor<Dtor_14121DF90> s_guard;
@@ -130,7 +130,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1405E7610()
     return &g_DataMap_14171FBB0;
 }
 
-// @decomp va=0x14076e5a0 symbol=PredMapInit_14076E5A0 status=matched name=sub_14076e5a0 subsys=client_entities
+// @decomp va=0x14076e5a0 symbol=PredMapInit_14076E5A0 status=cleaned name=PredMapInit<ScreenShake_t> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_14076E5A0()
 {
     static StaticDtor<Dtor_141227D50> s_guard;
@@ -154,7 +154,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_14076E5A0()
     return &g_DataMap_141721B50;
 }
 
-// @decomp va=0x14076ded0 symbol=PredMapInit_14076DED0 status=matched name=sub_14076ded0 subsys=client_entities
+// @decomp va=0x14076ded0 symbol=PredMapInit_14076DED0 status=cleaned name=PredMapInit<ScreenFade_t> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_14076DED0()
 {
     static StaticDtor<Dtor_141227D40> s_guard;
@@ -177,7 +177,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_14076DED0()
     return &g_DataMap_141721B10;
 }
 
-// @decomp va=0x140642290 symbol=PredMapInit_140642290 status=matched name=sub_140642290 subsys=client_entities
+// @decomp va=0x140642290 symbol=PredMapInit_140642290 status=cleaned name=PredMapInit<C_InfoParticleSystem> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140642290()
 {
     static StaticDtor<Dtor_14121FAC0> s_guard;
@@ -198,7 +198,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140642290()
     return &g_DataMap_14171F8E0;
 }
 
-// @decomp va=0x1406231b0 symbol=PredMapInit_1406231B0 status=matched name=sub_1406231b0 subsys=client_entities
+// @decomp va=0x1406231b0 symbol=PredMapInit_1406231B0 status=cleaned name=PredMapInit_1406231B0 subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1406231B0()
 {
     static StaticDtor<Dtor_14121EA20> s_guard;
@@ -219,7 +219,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1406231B0()
     return &g_DataMap_14171FAE0;
 }
 
-// @decomp va=0x140635750 symbol=PredMapInit_140635750 status=matched name=sub_140635750 subsys=client_entities
+// @decomp va=0x140635750 symbol=PredMapInit_140635750 status=cleaned name=PredMapInit<fogplayerparams_t> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140635750()
 {
     static StaticDtor<Dtor_14121F830> s_guard;
@@ -239,7 +239,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140635750()
     return &g_DataMap_14171F450;
 }
 
-// @decomp va=0x140635fc0 symbol=PredMapInit_140635FC0 status=matched name=sub_140635fc0 subsys=client_entities
+// @decomp va=0x140635fc0 symbol=PredMapInit_140635FC0 status=cleaned name=PredMapInit<C_FogVolume> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140635FC0()
 {
     static StaticDtor<Dtor_14121F850> s_guard;
@@ -257,7 +257,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140635FC0()
     return &g_DataMap_14171F9E0;
 }
 
-// @decomp va=0x140635c70 symbol=PredMapInit_140635C70 status=matched name=sub_140635c70 subsys=client_entities
+// @decomp va=0x140635c70 symbol=PredMapInit_140635C70 status=cleaned name=PredMapInit<C_FogController> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140635C70()
 {
     static StaticDtor<Dtor_14121F840> s_guard;

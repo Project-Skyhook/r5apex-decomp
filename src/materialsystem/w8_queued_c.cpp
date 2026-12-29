@@ -186,7 +186,8 @@ static FORCEINLINE void ReleaseTexHandle(u16 handle)
     FreeTexHandle_140410f80(handle, true);
 }
 
-// @decomp va=0x1403f68f0 symbol=ReleaseShadowState_1403f68f0 status=matched name=sub_1403f68f0 subsys=rendering
+// Clears RT slot 0x25, frees all 5 shadow texture handles, shuts down the target, and releases all 7 sub-objects.
+// @decomp va=0x1403f68f0 symbol=ReleaseShadowState_1403f68f0 status=cleaned name=ReleaseShadowState subsys=rendering
 extern "C" DECOMP_NOINLINE void ReleaseShadowState_1403f68f0()
 {
     ShadowState* st = g_pShadowState_14d3f7d38;

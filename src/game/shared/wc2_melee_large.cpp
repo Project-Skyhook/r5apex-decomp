@@ -31,7 +31,7 @@ struct Entry
 };
 
 extern "C" void Constant_1410572A0(void*, const char*, int);
-extern "C" void Reserve_140317430(Arguments*, int);
+extern "C" void Reserve_140317430(Arguments*, s64);
 extern "C" void Grow_1401E9C50(Arguments*, s64);
 extern "C" void Callback_140FE3340();
 extern "C" void Callback_140FDFBC0();
@@ -39,7 +39,7 @@ extern "C" void Callback_140FDFC00();
 extern "C" void Callback_140FE3290();
 extern "C" void Callback_140FE3200();
 extern "C" void Callback_140FE3170();
-extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
+extern "C" void Register_141058EA0(void*, Entry*, const void*, bool, bool);
 
 static FORCEINLINE void Append(Arguments& args, int value)
 {

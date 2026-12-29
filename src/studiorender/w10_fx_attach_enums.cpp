@@ -129,7 +129,9 @@ FORCEINLINE void RegEnumOutline(SQVM* v, const char* name, s32 val)
 
 using namespace W10FxAttach;
 
-// @decomp va=0x1407fbdf0 symbol=RegisterFXAttachEnums status=matched name=RegisterFXAttachEnums subsys=animation
+// Registers the FX_PATTACH_* particle attachment enum constants into Squirrel's const table.
+// Three push helpers reflect the compiler's inline/mixed/outline emission across entries 0..55.
+// @decomp va=0x1407fbdf0 symbol=RegisterFXAttachEnums status=cleaned name=RegisterFXAttachEnums subsys=animation
 extern "C" DECOMP_NOINLINE void RegisterFXAttachEnums(SQVM* v)
 {
     PushObj(v, v->m_pSharedState->m_Consts);

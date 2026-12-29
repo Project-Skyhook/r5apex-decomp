@@ -10,11 +10,11 @@ struct Methods
     void* pad[19];
     void (*SetOwner)(Entity*, Entity*);
     void* gap[50];
-    bool (*IsPlayer)(Entity*);
-    void* gap2[22];
     bool (*IsNPC)(Entity*);
+    void* gap2[22];
+    bool (*IsPlayer)(Entity*);
     void* gap3;
-    bool (*IsTitan)(Entity*);
+    bool (*HasInlineEffects)(Entity*);
 };
 struct Entity
 {
@@ -97,8 +97,8 @@ static DECOMP_NOINLINE void RegisterEntity_140D37B30(void*, Entity* entity)
 
 static FORCEINLINE bool EnsurePlugin(Entity* entity)
 {
-    if (entity->methods->IsNPC(entity) || entity->methods->IsPlayer(entity) ||
-        entity->methods->IsTitan(entity) || entity->plugin)
+    if (entity->methods->IsPlayer(entity) || entity->methods->IsNPC(entity) ||
+        entity->methods->HasInlineEffects(entity) || entity->plugin)
         return true;
     if (entity == g_world_14D4ECEF8)
         return false;

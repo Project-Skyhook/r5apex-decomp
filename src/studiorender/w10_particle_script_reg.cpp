@@ -147,7 +147,9 @@ static __forceinline void w10pr_add_param(Vec& v, u32 val)
     v.m_pMemory[index] = val;
 }
 
-// @decomp va=0x1407fdbc0 symbol=RegisterParticleScriptFunctions status=matched name=RegisterParticleScriptFunctions subsys=animation
+// Registers client particle system script functions (PrecacheParticleSystem, StartParticleEffect*, etc.)
+// and invokes RegisterFXAttachEnums (w10pr_reg_fx_enums) to populate FX_PATTACH_* constants.
+// @decomp va=0x1407fdbc0 symbol=RegisterParticleScriptFunctions status=cleaned name=RegisterParticleScriptFunctions subsys=animation
 extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
 {
     {

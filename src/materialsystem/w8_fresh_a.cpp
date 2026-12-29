@@ -355,7 +355,8 @@ extern void* __fastcall memset_14119ffd0(void* dst, s32 val, size_t len);
 extern size_t (__fastcall* g_Win32VirtualQuery_1412965e0)(void* addr, void* info, size_t len);
 }
 
-// @decomp va=0x1403df620 symbol=sub_1403df620 status=matched name=sub_1403df620 subsys=rendering
+// Removes item from the 2-element active list and clears g_ActiveListCur.
+// @decomp va=0x1403df620 symbol=sub_1403df620 status=cleaned name=ActiveList_Remove subsys=rendering
 extern "C" DECOMP_NOINLINE void __fastcall sub_1403df620(void* item)
 {
     void** arr = reinterpret_cast<void**>(g_ActiveListBase_1635a7280 + 0x20);
@@ -371,7 +372,8 @@ extern "C" DECOMP_NOINLINE void __fastcall sub_1403df620(void* item)
     g_ActiveListCur_1635a72b0 = nullptr;
 }
 
-// @decomp va=0x1403f5870 symbol=sub_1403f5870 status=matched name=sub_1403f5870 subsys=rendering
+// Allocates aligned memory from the global heap with a 0x18-byte NodeLink header and inserts it into pool's list.
+// @decomp va=0x1403f5870 symbol=sub_1403f5870 status=cleaned name=PoolOwner_AllocAligned subsys=rendering
 extern "C" DECOMP_NOINLINE u8* __fastcall sub_1403f5870(PoolOwner* pool, size_t size, size_t align)
 {
     if (align < 8)
@@ -399,7 +401,8 @@ static __forceinline void CreateSingleQuery(void** outSlot)
     *outSlot = q;
 }
 
-// @decomp va=0x1403e6860 symbol=sub_1403e6860 status=matched name=sub_1403e6860 subsys=rendering
+// Flushes all pending render objects via vtable slot 0x168 and resets g_PendingObjCount.
+// @decomp va=0x1403e6860 symbol=sub_1403e6860 status=cleaned name=FlushPendingRenderObjects subsys=rendering
 extern "C" DECOMP_NOINLINE void __fastcall sub_1403e6860()
 {
     for (s32 i = 0; i < g_PendingObjCount_1419875d0; ++i)
@@ -414,7 +417,8 @@ extern "C" DECOMP_NOINLINE void __fastcall sub_1403e6860()
     g_PendingObjCount_1419875d0 = 0;
 }
 
-// @decomp va=0x1403f1150 symbol=sub_1403f1150 status=matched name=sub_1403f1150 subsys=rendering
+// Clears 8 shader texture slots via SetTextures220 and resets g_BoundTexCount.
+// @decomp va=0x1403f1150 symbol=sub_1403f1150 status=cleaned name=ClearBoundTextures8 subsys=rendering
 extern "C" DECOMP_NOINLINE void __fastcall sub_1403f1150()
 {
     void* ptrs[8] = {};
@@ -422,14 +426,16 @@ extern "C" DECOMP_NOINLINE void __fastcall sub_1403f1150()
     g_BoundTexCount_14d40321c = 0;
 }
 
-// @decomp va=0x1403ee1a0 symbol=sub_1403ee1a0 status=matched name=sub_1403ee1a0 subsys=rendering
+// Dispatches shader API call 0x180 with count = obj->total / obj->divisor.
+// @decomp va=0x1403ee1a0 symbol=sub_1403ee1a0 status=cleaned name=DispatchDividedCount subsys=rendering
 extern "C" DECOMP_NOINLINE void __fastcall sub_1403ee1a0(DrawObjEE* obj, void* arg)
 {
     u32 val = obj->total / obj->divisor;
     g_pShaderAPI_14d3f7f10->vtbl->Dispatch180(g_pShaderAPI_14d3f7f10, obj->res160, 0, 0, arg, val, 0);
 }
 
-// @decomp va=0x140402db0 symbol=sub_140402db0 status=matched name=sub_140402db0 subsys=rendering
+// Frees *slot through g_pMemAlloc (creating it lazily if needed) and nulls *slot.
+// @decomp va=0x140402db0 symbol=sub_140402db0 status=cleaned name=MemAlloc_FreeAndNull subsys=rendering
 extern "C" DECOMP_NOINLINE void __fastcall sub_140402db0(void** slot)
 {
     void* p = *slot;
@@ -446,7 +452,8 @@ extern "C" DECOMP_NOINLINE void __fastcall sub_140402db0(void** slot)
     *slot = nullptr;
 }
 
-// @decomp va=0x14043d050 symbol=sub_14043d050 status=matched name=sub_14043d050 subsys=rendering
+// Unlinks node from the critical-section-protected singly linked list owned by key.
+// @decomp va=0x14043d050 symbol=sub_14043d050 status=cleaned name=ListOwner_RemoveNode subsys=rendering
 extern "C" DECOMP_NOINLINE void __fastcall sub_14043d050(void* key, ListNode10* node)
 {
     u8* owner = static_cast<u8*>(FindListOwner_14043cf10(key));
@@ -458,7 +465,7 @@ extern "C" DECOMP_NOINLINE void __fastcall sub_14043d050(void* key, ListNode10* 
     g_LeaveCS_141296968(g_ListCritSec_167ed8508);
 }
 
-// @decomp va=0x1404168a0 symbol=HardwareConfigDX11_vfunc40_1404168a0 status=matched name=HardwareConfigDX11::vfunc_40 subsys=rendering
+// @decomp va=0x1404168a0 symbol=HardwareConfigDX11_vfunc40_1404168a0 status=cleaned name=HardwareConfigDX11::vfunc_40 subsys=rendering
 extern "C" DECOMP_NOINLINE s32 __fastcall HardwareConfigDX11_vfunc40_1404168a0(RenderObj168* self, s32 mode)
 {
     CapsObj* caps = g_pConfigHost_14d40b378->vtbl->GetCaps(g_pConfigHost_14d40b378);
@@ -471,7 +478,8 @@ extern "C" DECOMP_NOINLINE s32 __fastcall HardwareConfigDX11_vfunc40_1404168a0(R
     return 0;
 }
 
-// @decomp va=0x1403ee350 symbol=sub_1403ee350 status=matched name=sub_1403ee350 subsys=rendering
+// Returns vtable(0x90) / vtable(0x28) for the default shader texture (or 0 if missing).
+// @decomp va=0x1403ee350 symbol=sub_1403ee350 status=cleaned name=GetDefaultTexAspectRatio subsys=rendering
 extern "C" DECOMP_NOINLINE s32 __fastcall sub_1403ee350()
 {
     TexRef22* t = static_cast<TexRef22*>(FindShader_1403e5990(g_DefaultTexName_14135db48));
@@ -483,7 +491,8 @@ extern "C" DECOMP_NOINLINE s32 __fastcall sub_1403ee350()
     return num / den;
 }
 
-// @decomp va=0x1403ee230 symbol=sub_1403ee230 status=matched name=sub_1403ee230 subsys=rendering
+// Returns vtable(0x90) / vtable(0x28) for texture slot idx.
+// @decomp va=0x1403ee230 symbol=sub_1403ee230 status=cleaned name=GetTexAspectRatioByIndex subsys=rendering
 extern "C" DECOMP_NOINLINE s32 __fastcall sub_1403ee230(s32 idx)
 {
     TexRef22* t = static_cast<TexRef22*>(GetTexByIdx_1403e5cd0(idx));

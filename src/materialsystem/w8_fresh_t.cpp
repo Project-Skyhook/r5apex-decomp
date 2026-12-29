@@ -219,7 +219,8 @@ using namespace W8FreshT;
 extern "C" __declspec(thread) u8 g_TlsPad_0[0x10] = { 1 };
 extern "C" __declspec(thread) s32 g_TlsQueueMode_10 = 0;
 
-// @decomp va=0x1407ef950 symbol=GetEntityXform_1407EF950 status=matched name=sub_1407ef950 subsys=animation
+// Returns the entity-to-world 3x4 transform, updating cached entity matrix or building a translation-only matrix.
+// @decomp va=0x1407ef950 symbol=GetEntityXform_1407EF950 status=cleaned name=CCollisionProperty::GetEntityTransform subsys=animation
 extern "C" DECOMP_NOINLINE const Mat3x4* GetEntityXform_1407EF950(const CollProp* self, Mat3x4* out)
 {
     if (IsAttached_1407F16F0(self))

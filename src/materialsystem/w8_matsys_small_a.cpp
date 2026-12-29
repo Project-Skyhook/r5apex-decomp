@@ -131,14 +131,15 @@ struct RenderCtx
 } // namespace W8MatSysSmallA
 using namespace W8MatSysSmallA;
 
-// @decomp va=0x1403c6700 symbol=MatSys_vfunc_176 status=matched name=CMaterialSystem::vfunc_176 subsys=rendering
+// @decomp va=0x1403c6700 symbol=MatSys_vfunc_176 status=cleaned name=CMaterialSystem::vfunc_176 subsys=rendering
 extern "C" DECOMP_NOINLINE void MatSys_vfunc_176(void* self, u32 a, u32 b, u64 c)
 {
     (void)self;
     Call3f0640_1403f0640(a, b, c, 0, 0x10);
 }
 
-// @decomp va=0x1403d16a0 symbol=RenderCtx_vfunc_42 status=matched name=CMatRenderContext::vfunc_42 subsys=rendering
+// Clears 8 resource view slots starting at index 0x47 via D3D11 context vtable slot 0x40.
+// @decomp va=0x1403d16a0 symbol=RenderCtx_vfunc_42 status=cleaned name=CMatRenderContext::vfunc_42 subsys=rendering
 extern "C" DECOMP_NOINLINE void RenderCtx_vfunc_42(void* self)
 {
     (void)self;
@@ -147,7 +148,8 @@ extern "C" DECOMP_NOINLINE void RenderCtx_vfunc_42(void* self)
     reinterpret_cast<Fn>(g_pD3D11Ctx_14d3f7f10->vtbl[0x40 / 8])(g_pD3D11Ctx_14d3f7f10, 0x47, 1, nulls);
 }
 
-// @decomp va=0x140401630 symbol=StdExDtor_140401630 status=matched name=shared_vfunc_401630 subsys=rendering
+// Scalar deleting destructor for std::exception-derived string object (size 0x18).
+// @decomp va=0x140401630 symbol=StdExDtor_140401630 status=cleaned name=StdException_ScalarDeletingDtor subsys=rendering
 extern "C" DECOMP_NOINLINE void* StdExDtor_140401630(u64* self, u32 flags)
 {
     self[0] = reinterpret_cast<u64>(&g_Vtbl_1412c0290);
@@ -157,7 +159,8 @@ extern "C" DECOMP_NOINLINE void* StdExDtor_140401630(u64* self, u32 flags)
     return self;
 }
 
-// @decomp va=0x140401930 symbol=FacetHolder_Dtor status=matched name=sub_140401930 subsys=rendering
+// Releases the locale facet pointer at +0x08 via vtable DecRef (+0x10) and deletes it if returned non-null.
+// @decomp va=0x140401930 symbol=FacetHolder_Dtor status=cleaned name=LocaleFacetHolder_Dtor subsys=rendering
 extern "C" DECOMP_NOINLINE void FacetHolder_Dtor(u8* self)
 {
     IVtblObj* p = *reinterpret_cast<IVtblObj**>(self + 8);
@@ -172,7 +175,8 @@ extern "C" DECOMP_NOINLINE void FacetHolder_Dtor(u8* self)
     }
 }
 
-// @decomp va=0x140406220 symbol=PresentHide_140406220 status=matched name=sub_140406220 subsys=rendering
+// Calls IDXGISwapChain::Present(0, 0) and minimizes the window (SW_MINIMIZE) if visible/active check returns 0.
+// @decomp va=0x140406220 symbol=PresentHide_140406220 status=cleaned name=PresentAndMinimizeWindow subsys=rendering
 extern "C" DECOMP_NOINLINE void PresentHide_140406220()
 {
     typedef void (*Fn)(IVtblObj*, u32, u32);

@@ -160,14 +160,15 @@ struct FixedArray
 } // namespace W8RenderingA
 using namespace W8RenderingA;
 
-// @decomp va=0x1403c9d80 symbol=CMaterialSystem_vfunc_31 status=matched name=CMaterialSystem::vfunc_31 subsys=rendering
+// @decomp va=0x1403c9d80 symbol=CMaterialSystem_vfunc_31 status=cleaned name=CMaterialSystem::vfunc_31 subsys=rendering
 extern "C" DECOMP_NOINLINE int CMaterialSystem_vfunc_31(CMatSysObj* self)
 {
     BigBlock548 copy = g_MatSysBlocks_163f0ea70[self->activeIdx];
     return *reinterpret_cast<int*>(&copy.data[0x200]);
 }
 
-// @decomp va=0x140411680 symbol=CopyRTSlot status=matched name=sub_140411680 subsys=rendering
+// Copies the 0x50-byte RT payload from srcHandle into dstSlot (or zeroes dstSlot if srcHandle == 0).
+// @decomp va=0x140411680 symbol=CopyRTSlot status=cleaned name=CopyRenderTargetSlot subsys=rendering
 extern "C" DECOMP_NOINLINE void CopyRTSlot(u16 dstSlot, u16 srcHandle)
 {
     if (!g_RTEnabled_167200564)

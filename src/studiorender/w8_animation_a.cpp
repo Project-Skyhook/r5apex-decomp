@@ -145,7 +145,8 @@ struct AnimEventData
 } // namespace W8AnimationA
 using namespace W8AnimationA;
 
-// @decomp va=0x1407cf710 symbol=GetWeaponInSlot_7cf710 status=matched name=sub_1407cf710 subsys=animation
+// Returns the entity handle resolved from weaponSlotMap[slot] via vtable slot 0x850 handle bank.
+// @decomp va=0x1407cf710 symbol=GetWeaponInSlot_7cf710 status=cleaned name=GetWeaponInSlot subsys=animation
 extern "C" DECOMP_NOINLINE void* GetWeaponInSlot_7cf710(AnimEntity* self, u32 slot)
 {
     if (slot >= 2)
@@ -165,7 +166,8 @@ extern "C" DECOMP_NOINLINE void* GetWeaponInSlot_7cf710(AnimEntity* self, u32 sl
 
 #pragma float_control(pop)
 
-// @decomp va=0x1407d6bb0 symbol=DispatchAnimEvent_7d6bb0 status=matched name=sub_1407d6bb0 subsys=animation
+// Forwards an AnimEventData record to vtable slot 0x430.
+// @decomp va=0x1407d6bb0 symbol=DispatchAnimEvent_7d6bb0 status=cleaned name=DispatchAnimEvent subsys=animation
 extern "C" DECOMP_NOINLINE void DispatchAnimEvent_7d6bb0(AnimEntity* self, AnimEventData* data, int a3, int a4, void* a5, void* a6)
 {
     typedef void (*DispatchFn)(AnimEntity*, u64, AnimEventData*, void*, void*, u16, u32, int, int, void*, void*);

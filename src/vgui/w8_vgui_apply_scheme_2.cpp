@@ -235,7 +235,7 @@ extern "C"
     double w8a2_atof(const char* s);
 }
 
-// @decomp va=0x1404b97d0 symbol=W8_ListViewPanel_ApplyScheme status=matched name=vgui::ListViewPanel::vfunc_94 subsys=vgui_and_input
+// @decomp va=0x1404b97d0 symbol=W8_ListViewPanel_ApplyScheme status=cleaned name=vgui::ListViewPanel::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_ListViewPanel_ApplyScheme(ListViewPanelObj* self, IScheme* pScheme)
 {
     w8a2_panel_apply_scheme(self, pScheme);
@@ -248,7 +248,7 @@ extern "C" DECOMP_NOINLINE void W8_ListViewPanel_ApplyScheme(ListViewPanelObj* s
     self->SetListFont(font);
 }
 
-// @decomp va=0x1404d7390 symbol=W8_PanelListPanel_ApplyScheme status=matched name=vgui::PanelListPanel::vfunc_94 subsys=vgui_and_input
+// @decomp va=0x1404d7390 symbol=W8_PanelListPanel_ApplyScheme status=cleaned name=vgui::PanelListPanel::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_PanelListPanel_ApplyScheme(PanelListPanelObj* self, IScheme* pScheme)
 {
     w8a2_panel_apply_scheme(self, pScheme);
@@ -256,7 +256,7 @@ extern "C" DECOMP_NOINLINE void W8_PanelListPanel_ApplyScheme(PanelListPanelObj*
     self->SetBgColor(self->GetSchemeColorDef("ListPanel.BgColor", self->m_bgColor, pScheme));
 }
 
-// @decomp va=0x14050bc90 symbol=W8_URLLabel_ApplyScheme status=matched name=vgui::URLLabel::vfunc_94 subsys=vgui_and_input
+// @decomp va=0x14050bc90 symbol=W8_URLLabel_ApplyScheme status=cleaned name=vgui::URLLabel::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_URLLabel_ApplyScheme(PanelBase* self, IScheme* pScheme)
 {
     self->SetFont(pScheme->GetFont("DefaultUnderline", self->IsProportional()));
@@ -264,7 +264,7 @@ extern "C" DECOMP_NOINLINE void W8_URLLabel_ApplyScheme(PanelBase* self, IScheme
     self->SetCursor(14);
 }
 
-// @decomp va=0x1404ae500 symbol=W8_ColumnButton_ApplyScheme status=matched name=ColumnButton::vfunc_94 subsys=vgui_and_input
+// @decomp va=0x1404ae500 symbol=W8_ColumnButton_ApplyScheme status=cleaned name=vgui::ColumnButton::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_ColumnButton_ApplyScheme(PanelBase* self, IScheme* pScheme)
 {
     w8a2_button_apply_scheme(self, pScheme);
@@ -272,7 +272,7 @@ extern "C" DECOMP_NOINLINE void W8_ColumnButton_ApplyScheme(PanelBase* self, ISc
     self->SetFont(pScheme->GetFont("DefaultSmall", self->IsProportional()));
 }
 
-// @decomp va=0x1404ece20 symbol=W8_Slider_ApplyScheme status=matched name=vgui::Slider::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x1404ece20 symbol=W8_Slider_ApplyScheme status=cleaned name=vgui::Slider::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_Slider_ApplyScheme(SliderObj* self, IScheme* pScheme)
 {
     w8a2_panel_apply_scheme(self, pScheme);

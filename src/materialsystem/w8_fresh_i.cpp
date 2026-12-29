@@ -243,7 +243,8 @@ extern u64 g_BufSubMask_1671fd000[];
 extern u32 g_BufTotalBytes_14d3fc4c8;
 }
 
-// @decomp va=0x1403c9e30 symbol=CMaterialSystem_vfunc115_1403c9e30 status=matched name=CMaterialSystem::vfunc_115 subsys=rendering
+// Maps mode (1..4) to internal buffer type, creates a material buffer, and adds a reference.
+// @decomp va=0x1403c9e30 symbol=CMaterialSystem_vfunc115_1403c9e30 status=cleaned name=CMaterialSystem::vfunc_115 subsys=rendering
 extern "C" DECOMP_NOINLINE ComObjI* __fastcall CMaterialSystem_vfunc115_1403c9e30(
     void* self, void* ctx, s32 a, s32 b, s32 c, s32 d, s32 mode, s32 e, s32 f)
 {
@@ -263,7 +264,8 @@ extern "C" DECOMP_NOINLINE ComObjI* __fastcall CMaterialSystem_vfunc115_1403c9e3
     return buf;
 }
 
-// @decomp va=0x140430ea0 symbol=sub_140430ea0 status=matched name=sub_140430ea0 subsys=rendering
+// Spin-acquires one of 32 atomic flag slots, yielding/sleeping between retries.
+// @decomp va=0x140430ea0 symbol=sub_140430ea0 status=cleaned name=AcquireAtomicSlot32 subsys=rendering
 extern "C" DECOMP_NOINLINE s32 __fastcall sub_140430ea0()
 {
     for (;;)
@@ -285,7 +287,8 @@ extern "C" DECOMP_NOINLINE s32 __fastcall sub_140430ea0()
     }
 }
 
-// @decomp va=0x1403f2140 symbol=sub_1403f2140 status=matched name=sub_1403f2140 subsys=rendering
+// Frees the target item and releases 3x3 COM interface pointers, then zeroes the 0x50-byte block.
+// @decomp va=0x1403f2140 symbol=sub_1403f2140 status=cleaned name=FreeBufferSet3x3 subsys=rendering
 extern "C" DECOMP_NOINLINE void __fastcall sub_1403f2140(ComObjI** self)
 {
     FreeItem_1403efa10(self[0]);

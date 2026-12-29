@@ -139,7 +139,8 @@ extern "C" void Exec_140408020();
 } // namespace W8QueuedA
 using namespace W8QueuedA;
 
-// @decomp va=0x1403cef30 symbol=CMatQueuedRenderContext_vfunc_77 status=matched name=CMatQueuedRenderContext::vfunc_77 subsys=rendering
+// Queues a synchronous draw/command callback (Exec_140408020) and flushes the command buffer to read back a u8 result.
+// @decomp va=0x1403cef30 symbol=CMatQueuedRenderContext_vfunc_77 status=cleaned name=CMatQueuedRenderContext::vfunc_77 subsys=rendering
 extern "C" DECOMP_NOINLINE u8 CMatQueuedRenderContext_vfunc_77(void* self, int a, int b, int c, void* d, void* e, u32 f, void* g)
 {
     (void)self;

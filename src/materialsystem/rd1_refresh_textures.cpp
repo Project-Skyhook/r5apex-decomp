@@ -60,8 +60,32 @@ struct Allocator
 };
 
 extern "C" Allocator* g_pMemAlloc_14D40B538;
-extern "C" Allocator* CreateGlobalMemAlloc_140462930();
-extern "C" void UnlinkTextureNode_1403E7140(TextureTree*, u16);
+extern "C" Allocator* CreateGlobalMemAlloc();
+extern "C" void Tree_Unlink_1403E7140(TextureTree*, u16);
+extern "C" Links* LookupEntry_1403E7B80(TextureTree*, u16);
+extern "C" TextureTree g_RenderTextureNameTree_141986B90;
+extern "C" void TreeFreeValues_1403E6B60(TextureTree*);
+extern "C" void TreeFreeValues_1403E6D20(TextureTree*);
+extern "C" void W7Q_ShutdownMRTs();
+extern "C" void sub_1403e6860();
+extern "C" Texture* g_SpecialTarget_141986BD0;
+extern "C" Texture* g_SpecialTarget_141986BC8;
+extern "C" Texture* g_SpecialTarget_141986BD8;
+extern "C" Texture* g_SpecialTarget_141986BE0;
+extern "C" Texture* g_SpecialTarget_14C1DF3A8;
+extern "C" Texture* g_SpecialTarget_141986BE8;
+extern "C" Texture* g_SpecialTarget_141986BF0;
+extern "C" Texture* g_SpecialTarget_141986BF8;
+extern "C" Texture* g_ShadowBuffer_141986DC8;
+
+FORCEINLINE void ReleaseTarget(Texture*& target)
+{
+    if (target)
+    {
+        reinterpret_cast<void (*)(Texture*, int)>(target->methods[0x78 / 8])(target, -1);
+        target = nullptr;
+    }
+}
 struct ConsoleVar
 {
     u8 reserved[0x6c];
@@ -69,27 +93,29 @@ struct ConsoleVar
 };
 extern "C" ConsoleVar* g_DeferRelease_141986B08;
 
+template<Links* (*Lookup)(TextureTree*, u16)>
 FORCEINLINE u16 Leftmost(TextureTree* tree, u16 index)
 {
-    while (LookupEntry_1403E7710(tree, index)->left != 0xffff)
-        index = LookupEntry_1403E7710(tree, index)->left;
+    while (Lookup(tree, index)->left != 0xffff)
+        index = Lookup(tree, index)->left;
     return index;
 }
 
+template<Links* (*Lookup)(TextureTree*, u16)>
 FORCEINLINE u16 NextTexture(TextureTree* tree, u16 index)
 {
-    const u16 right = LookupEntry_1403E7710(tree, index)->right;
-    const auto* links = LookupEntry_1403E7710(tree, index);
+    const u16 right = Lookup(tree, index)->right;
+    const auto* links = Lookup(tree, index);
     if (right != 0xffff)
-        return Leftmost(tree, links->right);
+        return Leftmost<Lookup>(tree, links->right);
 
     u16 parent = links->parent;
-    while (LookupEntry_1403E7710(tree, LookupEntry_1403E7710(tree, index)->parent)->right == index)
+    while (Lookup(tree, Lookup(tree, index)->parent)->right == index)
     {
         index = parent;
         if (index == 0xffff)
             break;
-        parent = LookupEntry_1403E7710(tree, index)->parent;
+        parent = Lookup(tree, index)->parent;
     }
     return parent;
 }
@@ -97,6 +123,16 @@ FORCEINLINE u16 NextTexture(TextureTree* tree, u16 index)
 
 namespace
 {
+FORCEINLINE u16 Leftmost(TextureTree* tree, u16 index)
+{
+    return Leftmost<LookupEntry_1403E7710>(tree, index);
+}
+
+FORCEINLINE u16 NextTexture(TextureTree* tree, u16 index)
+{
+    return NextTexture<LookupEntry_1403E7710>(tree, index);
+}
+
 FORCEINLINE u16 Leftmost(u16 index)
 {
     return Leftmost(&g_MaterialTree_141986B60, index);
@@ -216,11 +252,11 @@ extern "C" DECOMP_NOINLINE void RefreshRenderTargets_1403E63F0()
             reinterpret_cast<void (*)(Texture*, u32)>(texture->methods[0x168 / 8])(texture, 1);
         auto* allocator = g_pMemAlloc_14D40B538;
         if (!allocator)
-            g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc_140462930();
+            g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc();
         reinterpret_cast<void (*)(Allocator*, void*)>(allocator->methods[5])(allocator, tree.nodes[index].key);
         if (index != invalid)
         {
-            UnlinkTextureNode_1403E7140(&tree, index);
+            Tree_Unlink_1403E7140(&tree, index);
             tree.nodes[index].links.left = index;
             tree.nodes[index].links.right = tree.firstFree;
             --tree.size;
@@ -252,11 +288,11 @@ extern "C" DECOMP_NOINLINE void RemoveRegisteredTexture_1403E6620(Texture* targe
 
         auto* allocator = g_pMemAlloc_14D40B538;
         if (!allocator)
-            g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc_140462930();
+            g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc();
         reinterpret_cast<void (*)(Allocator*, void*)>(allocator->methods[5])(allocator, tree->nodes[index].key);
         if (static_cast<u16>(index) != invalid)
         {
-            UnlinkTextureNode_1403E7140(tree, index);
+            Tree_Unlink_1403E7140(tree, index);
             tree->nodes[index].links.left = index;
             tree->nodes[index].links.right = tree->firstFree;
             --tree->size;
@@ -265,4 +301,50 @@ extern "C" DECOMP_NOINLINE void RemoveRegisteredTexture_1403E6620(Texture* targe
         return;
     }
 }
+
+// @decomp va=0x1403e33b0 symbol=DestroyRegisteredRenderTargets_1403E33B0 status=matched name=sub_1403e33b0 subsys=rendering
+extern "C" DECOMP_NOINLINE void DestroyRegisteredRenderTargets_1403E33B0()
+{
+    W7Q_ShutdownMRTs();
+    ReleaseTarget(g_SpecialTarget_141986BD0);
+    ReleaseTarget(g_SpecialTarget_141986BC8);
+    ReleaseTarget(g_SpecialTarget_141986BD8);
+    ReleaseTarget(g_SpecialTarget_141986BE0);
+    ReleaseTarget(g_SpecialTarget_14C1DF3A8);
+    ReleaseTarget(g_SpecialTarget_141986BE8);
+    ReleaseTarget(g_SpecialTarget_141986BF0);
+    ReleaseTarget(g_SpecialTarget_141986BF8);
+    DiscardRegisteredTextureData_1403E50D0();
+    if (g_ShadowBuffer_141986DC8)
+    {
+        reinterpret_cast<void (*)(Texture*)>(g_ShadowBuffer_141986DC8->methods[2])(g_ShadowBuffer_141986DC8);
+        g_ShadowBuffer_141986DC8 = nullptr;
+    }
+    sub_1403e6860();
+
+    auto* tree = &g_MaterialTree_141986B60;
+    for (u32 cursor = Leftmost<LookupEntry_1403E7710>(tree, static_cast<u16>(tree->rootStorage));
+        cursor != 0xffff; cursor = NextTexture<LookupEntry_1403E7710>(tree, static_cast<u16>(cursor)))
+    {
+        const u16 index = static_cast<u16>(cursor);
+        auto* texture = tree->nodes[index].texture;
+        if (texture)
+            reinterpret_cast<void (*)(Texture*, u32)>(texture->methods[0x168 / 8])(texture, 1);
+    }
+    TreeFreeValues_1403E6B60(tree);
+
+    auto* names = &g_RenderTextureNameTree_141986B90;
+    for (u32 cursor = Leftmost<LookupEntry_1403E7B80>(names, static_cast<u16>(names->rootStorage));
+        cursor != 0xffff; cursor = NextTexture<LookupEntry_1403E7B80>(names, static_cast<u16>(cursor)))
+    {
+        const u16 index = static_cast<u16>(cursor);
+        void* value = names->nodes[index].texture;
+        auto* allocator = g_pMemAlloc_14D40B538;
+        if (!allocator)
+            g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc();
+        reinterpret_cast<void (*)(Allocator*, void*)>(allocator->methods[5])(allocator, value);
+    }
+    TreeFreeValues_1403E6D20(names);
+}
+
 

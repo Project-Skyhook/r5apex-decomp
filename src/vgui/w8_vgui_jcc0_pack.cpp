@@ -410,21 +410,21 @@ inline void PanelBase::SetSizeV(int w, int h)
     pV->SetSize(GetVPanel(), w, h);
 }
 
-// @decomp va=0x1404c3930 symbol=W8_Panel_SetBounds status=matched name=sub_1404c3930 subsys=vgui_and_input
+// @decomp va=0x1404c3930 symbol=W8_Panel_SetBounds status=cleaned name=vgui::Panel::SetBounds subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_Panel_SetBounds(PanelBase* self, int x, int y, int w, int h)
 {
     self->SetPosV(x, y);
     self->SetSizeV(w, h);
 }
 
-// @decomp va=0x1404c39b0 symbol=W8_Panel_GetBounds status=matched name=sub_1404c39b0 subsys=vgui_and_input
+// @decomp va=0x1404c39b0 symbol=W8_Panel_GetBounds status=cleaned name=vgui::Panel::GetBounds subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_Panel_GetBounds(PanelBase* self, int& x, int& y, int& w, int& h)
 {
     self->GetPosV(x, y);
     self->GetSizeV(w, h);
 }
 
-// @decomp va=0x14049a060 symbol=W8_Border_DrawFrame status=matched name=shared_vfunc_49a060 subsys=vgui_and_input
+// @decomp va=0x14049a060 symbol=W8_Border_DrawFrame status=cleaned name=vgui::Border::DrawFrame subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_Border_DrawFrame(BorderPanel* self, int x0, int y0, int x1, int y1)
 {
     g_pSurface_w8j0->DrawSetColorInt(self->m_nColor);
@@ -434,7 +434,7 @@ extern "C" DECOMP_NOINLINE void W8_Border_DrawFrame(BorderPanel* self, int x0, i
     self->DrawBox(x1 - 1, y0, x1, y1, 1, 1);
 }
 
-// @decomp va=0x1404c4830 symbol=W8_Panel_PaintFocusRect status=matched name=shared_vfunc_4c4830 subsys=vgui_and_input
+// @decomp va=0x1404c4830 symbol=W8_Panel_PaintFocusRect status=cleaned name=vgui::Panel::PaintFocusRect subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_Panel_PaintFocusRect(PanelBase* self)
 {
     int w, h;
@@ -446,7 +446,7 @@ extern "C" DECOMP_NOINLINE void W8_Panel_PaintFocusRect(PanelBase* self)
     g_pSurface_w8j0->DrawFilledRect(w - 2, 2, w, h - 2);
 }
 
-// @decomp va=0x1404aa6b0 symbol=W8_InlineEditPanel_Paint status=matched name=CInlineEditPanel::vfunc_135 subsys=vgui_and_input
+// @decomp va=0x1404aa6b0 symbol=W8_InlineEditPanel_Paint status=cleaned name=CInlineEditPanel::Paint subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_InlineEditPanel_Paint(PanelBase* self)
 {
     int w, h;
@@ -457,7 +457,7 @@ extern "C" DECOMP_NOINLINE void W8_InlineEditPanel_Paint(PanelBase* self)
     g_pSurface_w8j0->DrawOutlinedRect(0, 0, w, h);
 }
 
-// @decomp va=0x1404ce860 symbol=W8_PropXPos_SetData status=matched name=CProportionalXPosProperty::SetData subsys=vgui_and_input
+// @decomp va=0x1404ce860 symbol=W8_PropXPos_SetData status=cleaned name=CProportionalXPosProperty::SetData subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_PropXPos_SetData(void* self, PanelBase* pPanel, void* kv, PropertyDesc* desc)
 {
     int w, h;
@@ -469,7 +469,7 @@ extern "C" DECOMP_NOINLINE void W8_PropXPos_SetData(void* self, PanelBase* pPane
     *pOut = w8j0_parse_prop_coord(w8j0_atoi(s), s, w, prop, scheme);
 }
 
-// @decomp va=0x1404ce9b0 symbol=W8_PropYPos_SetData status=matched name=CProportionalYPosProperty::SetData subsys=vgui_and_input
+// @decomp va=0x1404ce9b0 symbol=W8_PropYPos_SetData status=cleaned name=CProportionalYPosProperty::SetData subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_PropYPos_SetData(void* self, PanelBase* pPanel, void* kv, PropertyDesc* desc)
 {
     int w, h;
@@ -481,7 +481,7 @@ extern "C" DECOMP_NOINLINE void W8_PropYPos_SetData(void* self, PanelBase* pPane
     *pOut = w8j0_parse_prop_coord(w8j0_atoi(s), s, h, prop, scheme);
 }
 
-// @decomp va=0x1404ce910 symbol=W8_PropXPos_InitFromDefault status=matched name=CProportionalXPosProperty::InitFromDefault subsys=vgui_and_input
+// @decomp va=0x1404ce910 symbol=W8_PropXPos_InitFromDefault status=cleaned name=CProportionalXPosProperty::InitFromDefault subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_PropXPos_InitFromDefault(void* self, PanelBase* pPanel, PropertyDesc* desc)
 {
     int w, h;
@@ -493,7 +493,7 @@ extern "C" DECOMP_NOINLINE void W8_PropXPos_InitFromDefault(void* self, PanelBas
     *pOut = w8j0_parse_prop_coord(w8j0_atoi(s), s, w, prop, scheme);
 }
 
-// @decomp va=0x1404cea60 symbol=W8_PropYPos_InitFromDefault status=matched name=CProportionalYPosProperty::InitFromDefault subsys=vgui_and_input
+// @decomp va=0x1404cea60 symbol=W8_PropYPos_InitFromDefault status=cleaned name=CProportionalYPosProperty::InitFromDefault subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_PropYPos_InitFromDefault(void* self, PanelBase* pPanel, PropertyDesc* desc)
 {
     int w, h;
@@ -505,7 +505,7 @@ extern "C" DECOMP_NOINLINE void W8_PropYPos_InitFromDefault(void* self, PanelBas
     *pOut = w8j0_parse_prop_coord(w8j0_atoi(s), s, h, prop, scheme);
 }
 
-// @decomp va=0x1404ce440 symbol=W8_PropFloat_SetData status=matched name=CProportionalFloatProperty::SetData subsys=vgui_and_input
+// @decomp va=0x1404ce440 symbol=W8_PropFloat_SetData status=cleaned name=CProportionalFloatProperty::SetData subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_PropFloat_SetData(void* self, PanelBase* pPanel, void* kv, PropertyDesc* desc)
 {
     float* pOut = reinterpret_cast<float*>(desc->GetDataPtr(pPanel));
@@ -514,7 +514,7 @@ extern "C" DECOMP_NOINLINE void W8_PropFloat_SetData(void* self, PanelBase* pPan
     *pOut = static_cast<float>(pSM->GetProportionalScaledValueEx(pPanel->GetScheme(), v));
 }
 
-// @decomp va=0x1404ce4d0 symbol=W8_PropFloat_InitFromDefault status=matched name=CProportionalFloatProperty::InitFromDefault subsys=vgui_and_input
+// @decomp va=0x1404ce4d0 symbol=W8_PropFloat_InitFromDefault status=cleaned name=CProportionalFloatProperty::InitFromDefault subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_PropFloat_InitFromDefault(void* self, PanelBase* pPanel, PropertyDesc* desc)
 {
     float* pOut = reinterpret_cast<float*>(desc->GetDataPtr(pPanel));

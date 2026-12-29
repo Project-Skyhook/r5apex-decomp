@@ -213,7 +213,8 @@ extern "C" void TlsRingGrow_1403DE3F0(s32 idx, u32 sz);
 }
 using namespace W8FreshM;
 
-// @decomp va=0x140439d90 symbol=InitAsyncSystem_140439D90 status=matched name=sub_140439d90 subsys=rendering
+// Initializes async I/O free-lists (0x400 x 0x10B, 0x100 x 0x40B), critical sections, semaphore, event, and worker thread.
+// @decomp va=0x140439d90 symbol=InitAsyncSystem_140439D90 status=cleaned name=InitAsyncIOSystem subsys=rendering
 extern "C" DECOMP_NOINLINE void InitAsyncSystem_140439D90()
 {
     g_InitCS_141296990(g_Cs1_16721D220);
@@ -275,7 +276,8 @@ extern "C" DECOMP_NOINLINE void InitAsyncSystem_140439D90()
     g_ByteB_16721DA69 = 1;
 }
 
-// @decomp va=0x140410bb0 symbol=ClearAllSRVs_140410BB0 status=matched name=sub_140410bb0 subsys=rendering
+// Unbinds all 16 SRV slots across VS/PS/CS/GS/DS/HS stages and clears g_DirtySrvs.
+// @decomp va=0x140410bb0 symbol=ClearAllSRVs_140410BB0 status=cleaned name=ClearAllSRVs subsys=rendering
 extern "C" DECOMP_NOINLINE void ClearAllSRVs_140410BB0()
 {
     g_Ctx_14D3F7F08->vtbl->SetSRV40(g_Ctx_14D3F7F08, 0, 16, g_NullSrvsA_14D403140);
@@ -287,7 +289,8 @@ extern "C" DECOMP_NOINLINE void ClearAllSRVs_140410BB0()
     g_DirtySrvs_14D403268 = 0;
 }
 
-// @decomp va=0x1403d98a0 symbol=LoadTexFromImg_1403D98A0 status=matched name=sub_1403d98a0 subsys=rendering
+// Initializes texture allocation/dimensions from an image object, binds it, and marks it loaded.
+// @decomp va=0x1403d98a0 symbol=LoadTexFromImg_1403D98A0 status=cleaned name=LoadTextureFromImage subsys=rendering
 extern "C" DECOMP_NOINLINE ImgObj* LoadTexFromImg_1403D98A0(TexObj* tex, ImgObj* img)
 {
     img->vtbl->fn10(img, 0x20, 0x20, 1, 0xc, tex->flags, 1, ~0u);
@@ -308,7 +311,8 @@ extern "C" DECOMP_NOINLINE ImgObj* LoadTexFromImg_1403D98A0(TexObj* tex, ImgObj*
     return img;
 }
 
-// @decomp va=0x140404640 symbol=ReadbackCapture_140404640 status=matched name=sub_140404640 subsys=rendering
+// Captures a render-target rect, maps it, converts pixels into outBuf, and releases the temporary resource.
+// @decomp va=0x140404640 symbol=ReadbackCapture_140404640 status=cleaned name=ReadbackRenderTargetCapture subsys=rendering
 extern "C" DECOMP_NOINLINE void ReadbackCapture_140404640(u32 x, u32 y, u32 w, u32 h, void* outBuf, u32 outFmt, u32 dstPitch, u8 flag)
 {
     ResObj* res = (ResObj*)CaptureRT_140404470(x, y, w, h, flag);
@@ -322,7 +326,8 @@ extern "C" DECOMP_NOINLINE void ReadbackCapture_140404640(u32 x, u32 y, u32 w, u
     }
 }
 
-// @decomp va=0x1403fbba0 symbol=QueueDoubleCmd_1403FBBA0 status=matched name=sub_1403fbba0 subsys=rendering
+// Flushes pending work and enqueues the paired CmdCbA/CmdCbB callbacks when command submission is enabled.
+// @decomp va=0x1403fbba0 symbol=QueueDoubleCmd_1403FBBA0 status=cleaned name=QueueDoubleRenderCommand subsys=rendering
 extern "C" DECOMP_NOINLINE void QueueDoubleCmd_1403FBBA0()
 {
     PreCmd_1403DF090();

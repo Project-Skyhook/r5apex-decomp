@@ -3,7 +3,7 @@
 #include <string.h>
 #include "tier0/platform.h"
 
-namespace PredMaps2_W9ClientA
+namespace ClientPredMapsExt
 {
 struct FieldBinding
 {
@@ -81,11 +81,11 @@ extern "C" DataMap g_DataMap_141722E60;
 extern "C" DataMap g_DataMap_141723560;
 extern "C" DataMap g_DataMap_141723D90;
 extern "C" DataMap g_DataMap_141723DD0;
-} // namespace PredMaps2_W9ClientA
+} // namespace ClientPredMapsExt
 
-using namespace PredMaps2_W9ClientA;
+using namespace ClientPredMapsExt;
 
-// @decomp va=0x140657730 symbol=PredMapInit_140657730 status=matched name=sub_140657730 subsys=client_entities
+// @decomp va=0x140657730 symbol=PredMapInit_140657730 status=cleaned name=PredMapInit<C_Player> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140657730()
 {
     static TypeDesc fields[] = {
@@ -316,7 +316,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140657730()
     return &g_DataMap_14171F9A0;
 }
 
-// @decomp va=0x140689670 symbol=PredMapInit_140689670 status=matched name=sub_140689670 subsys=client_entities
+// @decomp va=0x140689670 symbol=PredMapInit_140689670 status=cleaned name=PredMapInit<CPlayerLocalData> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140689670()
 {
     static TypeDesc fields[] = {
@@ -395,7 +395,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140689670()
     return &g_DataMap_14171FBF0;
 }
 
-// @decomp va=0x1405e6680 symbol=PredMapInit_1405E6680 status=matched name=sub_1405e6680 subsys=client_entities
+// @decomp va=0x1405e6680 symbol=PredMapInit_1405E6680 status=cleaned name=PredMapInit<C_BaseAnimating> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1405E6680()
 {
     static TypeDesc fields[] = {
@@ -429,7 +429,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1405E6680()
     return &g_DataMap_14171F550;
 }
 
-// @decomp va=0x140656840 symbol=PredMapInit_140656840 status=matched name=sub_140656840 subsys=client_entities
+// @decomp va=0x140656840 symbol=PredMapInit_140656840 status=cleaned name=PredMapInit<C_PlayerZipline> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140656840()
 {
     static TypeDesc fields[] = {
@@ -452,7 +452,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140656840()
     return &g_DataMap_14171F960;
 }
 
-// @decomp va=0x1405e4c80 symbol=PredMapInit_1405E4C80 status=matched name=sub_1405e4c80 subsys=client_entities
+// @decomp va=0x1405e4c80 symbol=PredMapInit_1405E4C80 status=cleaned name=PredMapInit<PredictedAnimEventData> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1405E4C80()
 {
     static TypeDesc fields[] = {
@@ -470,7 +470,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1405E4C80()
     return &g_DataMap_14171FAA0;
 }
 
-// @decomp va=0x1406cd870 symbol=PredMapInit_1406CD870 status=matched name=sub_1406cd870 subsys=client_entities
+// @decomp va=0x1406cd870 symbol=PredMapInit_1406CD870 status=cleaned name=PredMapInit<C_Team> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1406CD870()
 {
     static TypeDesc fields[] = {
@@ -488,7 +488,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1406CD870()
     return &g_DataMap_14171FD00;
 }
 
-// @decomp va=0x14068ccf0 symbol=PredMapInit_14068CCF0 status=matched name=sub_14068ccf0 subsys=client_entities
+// @decomp va=0x14068ccf0 symbol=PredMapInit_14068CCF0 status=cleaned name=PredMapInit<C_PlayerResource> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_14068CCF0()
 {
     static TypeDesc fields[] = {
@@ -505,7 +505,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_14068CCF0()
     return &g_DataMap_14171F670;
 }
 
-// @decomp va=0x1406e0620 symbol=PredMapInit_1406E0620 status=matched name=sub_1406e0620 subsys=client_entities
+// @decomp va=0x1406e0620 symbol=PredMapInit_1406E0620 status=cleaned name=PredMapInit<C_PlayerVehicle> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1406E0620()
 {
     static TypeDesc fields[] = {
@@ -522,7 +522,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1406E0620()
     return &g_DataMap_14171FDB0;
 }
 
-// @decomp va=0x1406570c0 symbol=PredMapInit_1406570C0 status=matched name=sub_1406570c0 subsys=client_entities
+// @decomp va=0x1406570c0 symbol=PredMapInit_1406570C0 status=cleaned name=PredMapInit<ViewOffsetEntityData> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1406570C0()
 {
     static TypeDesc fields[] = {
@@ -537,7 +537,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1406570C0()
     return &g_DataMap_14171F4D0;
 }
 
-// @decomp va=0x140657450 symbol=PredMapInit_140657450 status=matched name=sub_140657450 subsys=client_entities
+// @decomp va=0x140657450 symbol=PredMapInit_140657450 status=cleaned name=PredMapInit<StatusEffectData> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140657450()
 {
     static TypeDesc fields[] = {

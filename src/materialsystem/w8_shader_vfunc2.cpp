@@ -52,7 +52,8 @@ using namespace W8ShaderVfunc2;
         return &tbl[idx - 8]; \
     }
 
-// @decomp va=0x14041c120 symbol=BasicForceWireframe_vfunc_2_14041c120 status=matched name=Basic::BasicForceWireframe::CShader::vfunc_2 subsys=rendering
+// Returns shader parameter metadata across base (0..7), Basic (8..24), and BasicForceWireframe (25+) tables.
+// @decomp va=0x14041c120 symbol=BasicForceWireframe_vfunc_2_14041c120 status=cleaned name=Basic::BasicForceWireframe::CShader::vfunc_2 subsys=rendering
 extern "C" DECOMP_NOINLINE ParamInfo28* BasicForceWireframe_vfunc_2_14041c120(void* self, int idx)
 {
     (void)self;

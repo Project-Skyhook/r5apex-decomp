@@ -104,7 +104,8 @@ using namespace W8MatSysSmallB;
 
 // --- HardwareConfigDX11 & misc ---
 
-// @decomp va=0x14043c3a0 symbol=BuddyAllocWrap_14043c3a0 status=matched name=sub_14043c3a0 subsys=rendering
+// Computes the buddy-allocator order from size - 1 via BSR64, clamped to maxOrder14, and delegates to BuddyAlloc.
+// @decomp va=0x14043c3a0 symbol=BuddyAllocWrap_14043c3a0 status=cleaned name=BuddyAllocator_AllocBySize subsys=rendering
 extern "C" DECOMP_NOINLINE void* BuddyAllocWrap_14043c3a0(BuddyHdr* self, u64 size)
 {
     unsigned long idx;

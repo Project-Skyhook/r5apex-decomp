@@ -119,7 +119,8 @@ static FORCEINLINE u32 CipherRound(u32 x, u32 k0, u32 k1, u32 mask)
 } // namespace W8BigIntA
 using namespace W8BigIntA;
 
-// @decomp va=0x140416c50 symbol=HashLookup64_140416c50 status=matched name=sub_140416c50 subsys=rendering
+// Open-addressed 1024-slot hash lookup mapping a 64-bit key to an index in g_HashKeys (or 0xFF if absent).
+// @decomp va=0x140416c50 symbol=HashLookup64_140416c50 status=cleaned name=HashLookup64 subsys=rendering
 extern "C" DECOMP_NOINLINE u8 HashLookup64_140416c50(u64 key, u64* outSlot)
 {
     u64 h = HashStep16((key >> 48) ^ 0x9FCAu);

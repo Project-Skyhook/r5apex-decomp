@@ -1,7 +1,7 @@
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
-namespace W10ClientBConsts
+namespace ClientScriptConstants
 {
 struct CSquirrelVM
 {
@@ -17,9 +17,9 @@ struct UtlStrVec
     u8           m_pad08[0x10];
     s32          m_Size;    // +0x18
 };
-} // namespace W10ClientBConsts
+} // namespace ClientScriptConstants
 
-using namespace W10ClientBConsts;
+using namespace ClientScriptConstants;
 
 extern "C"
 {
@@ -48,7 +48,7 @@ static FORCEINLINE void RegConst(void* hVM, const char* name, int val)
     sq_newslot_141064250(hVM, -3, 0);
 }
 
-// @decomp va=0x1408bd7c0 symbol=RegisterScriptConstants_1408BD7C0 status=matched name=sub_1408bd7c0 subsys=client_entities
+// @decomp va=0x1408bd7c0 symbol=RegisterScriptConstants_1408BD7C0 status=cleaned name=Client_RegisterScriptConstants subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterScriptConstants_1408BD7C0(CSquirrelVM* vm)
 {
     void* hVM = vm->m_hVM;

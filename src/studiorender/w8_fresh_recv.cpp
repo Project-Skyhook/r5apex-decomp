@@ -3,16 +3,16 @@
 
 namespace W8FreshRecv
 {
-struct Table
+struct RecvTable
 {
     byte pad[0x4bc];
-    int size;
+    int m_nClassSize;
 };
 
-using Proxy = void (*)();
+using RecvVarProxyFn = void (*)();
 
 extern "C" void* Clear_14119FFD0(void*, int, size_t);
-extern "C" void InitTable_1405A7AA0(Table*, struct Prop*, int, const char*);
+extern "C" void InitRecvTable_1405A7AA0(RecvTable*, struct RecvProp*, int, const char*);
 
 extern "C" void Proxy_1405A7B90();
 extern "C" void Proxy_1405A7E00();
@@ -31,36 +31,36 @@ extern "C" void Proxy_1407EF2C0();
 extern "C" void Proxy_1407EF2E0();
 extern "C" void Proxy_1407EF330();
 
-extern "C" Table Recv_1422E5E00; // DT_InfoTarget
-extern "C" Table Recv_1422E77A0; // DT_TEScriptParticleSystem
-extern "C" Table Recv_142315CB0; // DT_TEScriptParticleSystemOnEntity
-extern "C" Table Recv_1423177C0; // DT_BaseGrenade
-extern "C" Table Recv_14231A670; // DT_CPropDoor
-extern "C" Table Recv_14231EE70; // DT_CollisionProperty
+extern "C" RecvTable Recv_1422E5E00; // DT_InfoTarget
+extern "C" RecvTable Recv_1422E77A0; // DT_TEScriptParticleSystem
+extern "C" RecvTable Recv_142315CB0; // DT_TEScriptParticleSystemOnEntity
+extern "C" RecvTable Recv_1423177C0; // DT_BaseGrenade
+extern "C" RecvTable Recv_14231A670; // DT_CPropDoor
+extern "C" RecvTable Recv_14231EE70; // DT_CollisionProperty
 
-extern "C" Table Base_141F1EAB0; // DT_BaseTempEntity
-extern "C" Table Base_141F22920; // HighlightSettings
-extern "C" Table Base_14233A7F0; // DT_Projectile
+extern "C" RecvTable Base_141F1EAB0; // DT_BaseTempEntity
+extern "C" RecvTable Base_141F22920; // HighlightSettings
+extern "C" RecvTable Base_14233A7F0; // DT_Projectile
 
-struct Prop
+struct RecvProp
 {
     int type, offset, flags, size, extra, bits;
     int length, pad;
-    Table* table;
+    RecvTable* table;
     const char* name;
     byte reserved[24];
-    Proxy proxy, tableProxy;
+    RecvVarProxyFn proxy, tableProxy;
     int stride, count;
     void* owner;
 
     FORCEINLINE void Reset()
     {
-        Clear_14119FFD0(this, 0, sizeof(Prop));
+        Clear_14119FFD0(this, 0, sizeof(RecvProp));
         count = 1;
         stride = -1;
     }
 
-    FORCEINLINE Prop(const char* label, int kind, int at, int width, Proxy fn = nullptr, int options = 0)
+    FORCEINLINE RecvProp(const char* label, int kind, int at, int width, RecvVarProxyFn fn = nullptr, int options = 0)
     {
         Reset();
         if (kind == 4)
@@ -108,7 +108,7 @@ struct Prop
         proxy = fn;
     }
 
-    FORCEINLINE Prop(const char* label, Table* base, int at, bool isBase = false, Proxy fn = Proxy_1405A8010)
+    FORCEINLINE RecvProp(const char* label, RecvTable* base, int at, bool isBase = false, RecvVarProxyFn fn = Proxy_1405A8010)
     {
         Reset();
         if (!isBase)
@@ -134,11 +134,11 @@ struct Prop
 }
 using namespace W8FreshRecv;
 
-// @decomp va=0x1407fd2f0 symbol=Init_DT_TEScriptParticleSystem status=matched name=sub_1407fd2f0 subsys=animation
+// @decomp va=0x1407fd2f0 symbol=Init_DT_TEScriptParticleSystem status=cleaned name=ClientClassInit<DT_TEScriptParticleSystem> subsys=animation
 extern "C" DECOMP_NOINLINE int Init_DT_TEScriptParticleSystem()
 {
-    Recv_1422E77A0.size = 0x50;
-    static Prop props[] = {
+    Recv_1422E77A0.m_nClassSize = 0x50;
+    static RecvProp props[] = {
         { "should_never_see_this", 0, 0x0, 4 },
         { "DT_TEScriptParticleSystem", &Base_141F1EAB0, 0x0, true },
         { "m_effectIndex", 0, 0x28, 4 },
@@ -146,15 +146,15 @@ extern "C" DECOMP_NOINLINE int Init_DT_TEScriptParticleSystem()
         { "m_controlPoint1", 2, 0x44, 12 },
         { "m_angles", 2, 0x38, 12 },
     };
-    InitTable_1405A7AA0(&Recv_1422E77A0, props + 1, 5, "DT_TEScriptParticleSystem");
+    InitRecvTable_1405A7AA0(&Recv_1422E77A0, props + 1, 5, "DT_TEScriptParticleSystem");
     return 1;
 }
 
-// @decomp va=0x1407fd650 symbol=Init_DT_TEScriptParticleSystemOnEntity status=matched name=sub_1407fd650 subsys=animation
+// @decomp va=0x1407fd650 symbol=Init_DT_TEScriptParticleSystemOnEntity status=cleaned name=ClientClassInit<DT_TEScriptParticleSystemOnEntity> subsys=animation
 extern "C" DECOMP_NOINLINE int Init_DT_TEScriptParticleSystemOnEntity()
 {
-    Recv_142315CB0.size = 0x40;
-    static Prop props[] = {
+    Recv_142315CB0.m_nClassSize = 0x40;
+    static RecvProp props[] = {
         { "should_never_see_this", 0, 0x0, 4 },
         { "DT_TEScriptParticleSystemOnEntity", &Base_141F1EAB0, 0x0, true },
         { "m_effectIndex", 0, 0x28, 4 },
@@ -164,15 +164,15 @@ extern "C" DECOMP_NOINLINE int Init_DT_TEScriptParticleSystemOnEntity()
         { "m_attachmentIndex", 0, 0x34, 4 },
         { "m_attachmentIndex2", 0, 0x3c, 4 },
     };
-    InitTable_1405A7AA0(&Recv_142315CB0, props + 1, 7, "DT_TEScriptParticleSystemOnEntity");
+    InitRecvTable_1405A7AA0(&Recv_142315CB0, props + 1, 7, "DT_TEScriptParticleSystemOnEntity");
     return 1;
 }
 
-// @decomp va=0x1407ef350 symbol=Init_DT_CollisionProperty status=matched name=sub_1407ef350 subsys=animation
+// @decomp va=0x1407ef350 symbol=Init_DT_CollisionProperty status=cleaned name=ClientClassInit<DT_CollisionProperty> subsys=animation
 extern "C" DECOMP_NOINLINE int Init_DT_CollisionProperty()
 {
-    Recv_14231EE70.size = 0x80;
-    static Prop props[] = {
+    Recv_14231EE70.m_nClassSize = 0x80;
+    static RecvProp props[] = {
         { "should_never_see_this", 0, 0x0, 4 },
         { "m_vecMins", 2, 0x10, 12, Proxy_1407EF2A0 },
         { "m_vecMaxs", 2, 0x1c, 12, Proxy_1407EF2C0 },
@@ -184,15 +184,15 @@ extern "C" DECOMP_NOINLINE int Init_DT_CollisionProperty()
         { "m_vecSpecifiedSurroundingMins", 2, 0x48, 12, Proxy_1407EF2E0 },
         { "m_vecSpecifiedSurroundingMaxs", 2, 0x54, 12, Proxy_1407EF2E0 },
     };
-    InitTable_1405A7AA0(&Recv_14231EE70, props + 1, 9, "DT_CollisionProperty");
+    InitRecvTable_1405A7AA0(&Recv_14231EE70, props + 1, 9, "DT_CollisionProperty");
     return 1;
 }
 
-// @decomp va=0x1407dd190 symbol=Init_DT_BaseGrenade status=matched name=sub_1407dd190 subsys=animation
+// @decomp va=0x1407dd190 symbol=Init_DT_BaseGrenade status=cleaned name=ClientClassInit<DT_BaseGrenade> subsys=animation
 extern "C" DECOMP_NOINLINE int Init_DT_BaseGrenade()
 {
-    Recv_1423177C0.size = 0x28c0;
-    static Prop props[] = {
+    Recv_1423177C0.m_nClassSize = 0x28c0;
+    static RecvProp props[] = {
         { "should_never_see_this", 0, 0x0, 4 },
         { "DT_BaseGrenade", &Base_14233A7F0, 0x0, true },
         { "m_DmgRadius", 1, 0x2804, 4 },
@@ -212,15 +212,15 @@ extern "C" DECOMP_NOINLINE int Init_DT_BaseGrenade()
         { "m_cloakFlickerEndTime", 9, 0x1b0, 4, Proxy_1405A7B90, 8 },
         { "m_ziplineGrenadeExpectedEndPosition", 2, 0x2890, 12 },
     };
-    InitTable_1405A7AA0(&Recv_1423177C0, props + 1, 17, "DT_BaseGrenade");
+    InitRecvTable_1405A7AA0(&Recv_1423177C0, props + 1, 17, "DT_BaseGrenade");
     return 1;
 }
 
-// @decomp va=0x1407ec110 symbol=Init_DT_InfoTarget status=matched name=sub_1407ec110 subsys=animation
+// @decomp va=0x1407ec110 symbol=Init_DT_InfoTarget status=cleaned name=ClientClassInit<DT_InfoTarget> subsys=animation
 extern "C" DECOMP_NOINLINE int Init_DT_InfoTarget()
 {
-    Recv_1422E5E00.size = 0xa00;
-    static Prop props[] = {
+    Recv_1422E5E00.m_nClassSize = 0xa00;
+    static RecvProp props[] = {
         { "should_never_see_this", 0, 0x0, 4 },
         { "m_cellX", 0, 0x48, 4, nullptr, 16 },
         { "m_cellY", 0, 0x4c, 4, nullptr, 16 },
@@ -241,7 +241,7 @@ extern "C" DECOMP_NOINLINE int Init_DT_InfoTarget()
         { "m_firstChildEntityLink", 0, 0x9e0, 4 },
         { "m_firstParentEntityLink", 0, 0x9e4, 4 },
     };
-    InitTable_1405A7AA0(&Recv_1422E5E00, props + 1, 18, "DT_InfoTarget");
+    InitRecvTable_1405A7AA0(&Recv_1422E5E00, props + 1, 18, "DT_InfoTarget");
     return 1;
 }
 

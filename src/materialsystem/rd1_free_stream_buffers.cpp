@@ -27,8 +27,8 @@ extern "C" void* g_StreamMetadata_1635A7840;
 extern "C" StreamBuffer g_StreamBuffers_1635A7858[4];
 extern "C" int g_StreamFile_1635A7698;
 extern "C" Allocator* g_pMemAlloc_14D40B538;
-extern "C" Allocator* CreateGlobalMemAlloc_140462930();
-extern "C" void FS_CloseAsyncFile_140439400(int);
+extern "C" Allocator* CreateGlobalMemAlloc();
+extern "C" void ReleaseFile_140439400(int);
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(uintptr_t*);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(uintptr_t*);
 
@@ -36,7 +36,7 @@ FORCEINLINE void FreeStreamMemory(void* memory)
 {
     auto* allocator = g_pMemAlloc_14D40B538;
     if (!allocator)
-        g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc_140462930();
+        g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc();
     reinterpret_cast<void (*)(Allocator*, void*)>(allocator->methods[5])(allocator, memory);
 }
 }
@@ -67,7 +67,7 @@ extern "C" DECOMP_NOINLINE void FreeTextureStreamingBuffers_1403E9720()
         } while (--count);
         if (g_StreamFile_1635A7698 != -1)
         {
-            FS_CloseAsyncFile_140439400(g_StreamFile_1635A7698);
+            ReleaseFile_140439400(g_StreamFile_1635A7698);
             g_StreamFile_1635A7698 = -1;
         }
         g_StreamingFlags_1635A7590.active = 0;

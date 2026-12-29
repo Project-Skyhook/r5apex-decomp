@@ -99,7 +99,8 @@ extern "C" void g_TexVtbl_14135c9a0();
 } // namespace W8LeafE
 using namespace W8LeafE;
 
-// @decomp va=0x140410cb0 symbol=MapFormatBase_140410cb0 status=matched name=sub_140410cb0 subsys=rendering
+// Maps a typed DXGI_FORMAT enum value to its typeless base format ID (or 0 if unsupported).
+// @decomp va=0x140410cb0 symbol=MapFormatBase_140410cb0 status=cleaned name=MapFormatToTypelessBase subsys=rendering
 extern "C" DECOMP_NOINLINE int MapFormatBase_140410cb0(int fmt)
 {
     if (static_cast<u32>(fmt - 1) <= 3u) return 1;

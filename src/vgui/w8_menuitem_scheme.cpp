@@ -212,7 +212,7 @@ extern "C"
     void w8mi_menu_invalidate(MenuPanel* menu);
 }
 
-// @decomp va=0x1404bd4f0 symbol=W8_MenuItem_ApplySchemeSettings status=matched name=vgui::MenuItem::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x1404bd4f0 symbol=W8_MenuItem_ApplySchemeSettings status=cleaned name=vgui::MenuItem::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_MenuItem_ApplySchemeSettings(MenuItemObj* self, IScheme* pScheme)
 {
     w8mi_button_apply_scheme(self, pScheme);

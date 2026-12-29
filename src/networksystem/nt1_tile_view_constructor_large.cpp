@@ -74,7 +74,7 @@ static bool g_MessageMapRegistered_1696A9E0B;
 static bool g_AnimationMapRegistered_1696A9E19;
 static bool g_VariableMapRegistered_1696A9E1B;
 static bool g_ScrollMessageRegistered_1696A9E0A;
-static Allocator* g_Allocator_14D40B538;
+extern "C" Allocator* g_Allocator_14D40B538;
 extern "C" Panel::Methods g_TileViewPanelVTable_1413403B8;
 extern "C" void Panel_Init_1404C1920(Panel*, Panel*, const char*);
 extern "C" Panel* ScrollBar_Init_1404E39A0(Panel*, Panel*, const char*, bool);
@@ -140,7 +140,10 @@ extern "C" DECOMP_NOINLINE Panel* TileViewPanelEx_Construct_1402C3580(Panel* sel
     self->scrollBar = nullptr;
     self->selection = 0;
     if (!allocator)
-        allocator = g_Allocator_14D40B538 = GetAllocator_140462930();
+    {
+        allocator = GetAllocator_140462930();
+        g_Allocator_14D40B538 = allocator;
+    }
     auto* storage = allocator->methods->Allocate(allocator, 0x2c8);
     auto* scrollBar = storage ? ScrollBar_Init_1404E39A0(storage, self, "VerticalScrollBar", true) : nullptr;
     self->scrollBar = scrollBar;
@@ -149,3 +152,4 @@ extern "C" DECOMP_NOINLINE Panel* TileViewPanelEx_Construct_1402C3580(Panel* sel
     scrollBar->methods->SetVisible(scrollBar, true);
     return self;
 }
+

@@ -12,11 +12,11 @@ struct Methods
     void* pad[19];
     void (*SetOwner)(Entity*, Entity*);
     void* gap[50];
-    bool (*IsPlayer)(Entity*);
-    void* gap2[22];
     bool (*IsNPC)(Entity*);
+    void* gap2[22];
+    bool (*IsPlayer)(Entity*);
     void* gap3;
-    bool (*IsTitan)(Entity*);
+    bool (*HasInlineEffects)(Entity*);
 };
 struct Entity
 {
@@ -79,8 +79,8 @@ struct Timed
     virtual void Changed(float*) = 0;
     u32 id;
     NetVar<float, 12, Timed> end;
-    float severity;
-    NetVar<float, 20, Timed> start;
+    float easeOut;
+    NetVar<float, 20, Timed> remaining;
 };
 struct Entry
 {
@@ -158,21 +158,21 @@ struct Effects
 
     FORCEINLINE bool Get(Entity* entity)
     {
-        if (entity->methods->IsNPC(entity))
+        if (entity->methods->IsPlayer(entity))
         {
             timed = reinterpret_cast<Timed*>(reinterpret_cast<u8*>(entity) + 0x7310);
             endless = reinterpret_cast<Effect*>(reinterpret_cast<u8*>(entity) + 0x7400);
             timedCount = 10;
             endlessCount = 10;
         }
-        else if (entity->methods->IsPlayer(entity))
+        else if (entity->methods->IsNPC(entity))
         {
             timed = reinterpret_cast<Timed*>(reinterpret_cast<u8*>(entity) + 0x64b8);
             endless = reinterpret_cast<Effect*>(reinterpret_cast<u8*>(entity) + 0x6500);
             timedCount = 3;
             endlessCount = 6;
         }
-        else if (entity->methods->IsTitan(entity))
+        else if (entity->methods->HasInlineEffects(entity))
         {
             timed = reinterpret_cast<Timed*>(reinterpret_cast<u8*>(entity) + 0xb70);
             endless = reinterpret_cast<Effect*>(reinterpret_cast<u8*>(entity) + 0xc60);
@@ -220,10 +220,10 @@ extern "C" DECOMP_NOINLINE bool StatusEffect_Stop_140C33EC0(Entity* entity, u32 
         for (size_t i = 0; i < list.timedCount; ++i)
         {
             Timed& timed = list.timed[i];
-            if ((!(now > timed.end.data) || timed.start.data > 0) && id == timed.id)
+            if ((!(now > timed.end.data) || timed.remaining.data > 0) && id == timed.id)
             {
                 list.timed[int(i)].end.Clear();
-                list.timed[int(i)].start.Clear();
+                list.timed[int(i)].remaining.Clear();
                 OnStatusChanged_140C33110(entity);
                 return true;
             }

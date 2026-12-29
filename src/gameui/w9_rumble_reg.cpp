@@ -6,7 +6,7 @@
 // Rumble_RegisterScriptFunctions script function registrations
 // ---------------------------------------------------------------------------
 
-namespace W9Rumble
+namespace RumbleScriptReg
 {
 
 struct ParamVec
@@ -38,29 +38,29 @@ struct ScriptFuncBinding
     ~ScriptFuncBinding();
 };
 
-} // namespace W9Rumble
+} // namespace RumbleScriptReg
 
-using namespace W9Rumble;
+using namespace RumbleScriptReg;
 
 extern "C"
 {
-    extern void* g_pVM_w9rmb;
-    void w9rmb_reg_guts(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
-    void w9rmb_ad_1409b4e60();
-    void w9rmb_ad_1409b4ea0();
-    void w9rmb_ad_1409b4ee0();
-    void w9rmb_ad_1409b4f20();
-    void w9rmb_ad_1409b4f60();
-    void w9rmb_ad_1409b4fa0();
-    void w9rmb_ad_1409b4fe0();
-    void w9rmb_ad_1409b5020();
-    void w9rmb_ad_1409b5060();
+    extern void* g_pClientScriptVM;
+    void ScriptVM_RegisterBinding(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
+    void ScriptAdapter_1409b4e60();
+    void ScriptAdapter_1409b4ea0();
+    void ScriptAdapter_1409b4ee0();
+    void ScriptAdapter_1409b4f20();
+    void ScriptAdapter_1409b4f60();
+    void ScriptAdapter_1409b4fa0();
+    void ScriptAdapter_1409b4fe0();
+    void ScriptAdapter_1409b5020();
+    void ScriptAdapter_1409b5060();
 }
 
-// @decomp va=0x1409a61e0 symbol=Rumble_RegisterScriptFunctions status=matched name=Rumble_RegisterScriptFunctions subsys=hud_and_rui
+// @decomp va=0x1409a61e0 symbol=Rumble_RegisterScriptFunctions status=cleaned name=Rumble_RegisterScriptFunctions subsys=hud_and_rui
 extern "C" void Rumble_RegisterScriptFunctions()
 {
-    void* vm = g_pVM_w9rmb;
+    void* vm = g_pClientScriptVM;
     {
         static ScriptFuncBinding s_b_0;
         s_b_0.m_b28 = 0;
@@ -70,8 +70,8 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_0.m_pszReturnType = "void";
         s_b_0.m_nFlags = 0;
         s_b_0.m_pszArgTypes = "string graphName, array<vector> leftMotor, array<vector> rightMotor";
-        s_b_0.m_pAdapter = (void*)&w9rmb_ad_1409b4e60;
-        w9rmb_reg_guts(vm, &s_b_0, 0, true, false);
+        s_b_0.m_pAdapter = (void*)&ScriptAdapter_1409b4e60;
+        ScriptVM_RegisterBinding(vm, &s_b_0, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_1;
@@ -82,8 +82,8 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_1.m_pszArgTypes = "string rumbleName, table params";
         s_b_1.m_b28 = 0;
         s_b_1.m_nFlags = 0;
-        s_b_1.m_pAdapter = (void*)&w9rmb_ad_1409b4ea0;
-        w9rmb_reg_guts(vm, &s_b_1, 0, true, false);
+        s_b_1.m_pAdapter = (void*)&ScriptAdapter_1409b4ea0;
+        ScriptVM_RegisterBinding(vm, &s_b_1, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_2;
@@ -94,8 +94,8 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_2.m_pszArgTypes = "string graphName, array<vector> leftMotor, array<vector> rightMotor";
         s_b_2.m_b28 = 0;
         s_b_2.m_nFlags = 0;
-        s_b_2.m_pAdapter = (void*)&w9rmb_ad_1409b4ee0;
-        w9rmb_reg_guts(vm, &s_b_2, 0, true, false);
+        s_b_2.m_pAdapter = (void*)&ScriptAdapter_1409b4ee0;
+        ScriptVM_RegisterBinding(vm, &s_b_2, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_3;
@@ -106,8 +106,8 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_3.m_pszArgTypes = "string rumbleName, table params";
         s_b_3.m_b28 = 0;
         s_b_3.m_nFlags = 0;
-        s_b_3.m_pAdapter = (void*)&w9rmb_ad_1409b4f20;
-        w9rmb_reg_guts(vm, &s_b_3, 0, true, false);
+        s_b_3.m_pAdapter = (void*)&ScriptAdapter_1409b4f20;
+        ScriptVM_RegisterBinding(vm, &s_b_3, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_4;
@@ -118,8 +118,8 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_4.m_pszArgTypes = "string graphName, array<vector> leftMotor, array<vector> rightMotor";
         s_b_4.m_b28 = 0;
         s_b_4.m_nFlags = 0;
-        s_b_4.m_pAdapter = (void*)&w9rmb_ad_1409b4f60;
-        w9rmb_reg_guts(vm, &s_b_4, 0, true, false);
+        s_b_4.m_pAdapter = (void*)&ScriptAdapter_1409b4f60;
+        ScriptVM_RegisterBinding(vm, &s_b_4, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_5;
@@ -130,8 +130,8 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_5.m_pszArgTypes = "string rumbleName, table params";
         s_b_5.m_b28 = 0;
         s_b_5.m_nFlags = 0;
-        s_b_5.m_pAdapter = (void*)&w9rmb_ad_1409b4fa0;
-        w9rmb_reg_guts(vm, &s_b_5, 0, true, false);
+        s_b_5.m_pAdapter = (void*)&ScriptAdapter_1409b4fa0;
+        ScriptVM_RegisterBinding(vm, &s_b_5, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_6;
@@ -142,8 +142,8 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_6.m_b28 = 0;
         s_b_6.m_pszFunction = "Rumble_Script_CreateGraphXB1";
         s_b_6.m_nFlags = 0;
-        s_b_6.m_pAdapter = (void*)&w9rmb_ad_1409b4fe0;
-        w9rmb_reg_guts(vm, &s_b_6, 0, true, false);
+        s_b_6.m_pAdapter = (void*)&ScriptAdapter_1409b4fe0;
+        ScriptVM_RegisterBinding(vm, &s_b_6, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_7;
@@ -154,8 +154,8 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_7.m_pszArgTypes = "string rumbleName, table params";
         s_b_7.m_b28 = 0;
         s_b_7.m_nFlags = 0;
-        s_b_7.m_pAdapter = (void*)&w9rmb_ad_1409b5020;
-        w9rmb_reg_guts(vm, &s_b_7, 0, true, false);
+        s_b_7.m_pAdapter = (void*)&ScriptAdapter_1409b5020;
+        ScriptVM_RegisterBinding(vm, &s_b_7, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_8;
@@ -170,7 +170,7 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_8.m_nReturnType = 33;
         s_b_8.m_pszFunction = "Rumble_Script_Play";
         s_b_8.m_nFlags = 0;
-        s_b_8.m_pAdapter = (void*)&w9rmb_ad_1409b5060;
-        w9rmb_reg_guts(vm, &s_b_8, 0, true, false);
+        s_b_8.m_pAdapter = (void*)&ScriptAdapter_1409b5060;
+        ScriptVM_RegisterBinding(vm, &s_b_8, 0, true, false);
     }
 }

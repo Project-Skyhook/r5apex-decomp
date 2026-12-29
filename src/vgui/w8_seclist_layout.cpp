@@ -168,7 +168,7 @@ inline void PanelBase::SetSizeViaVGui(int w, int h)
     pVGui->SetSize(GetVPanel(), w, h);
 }
 
-// @decomp va=0x1404e8920 symbol=W8_SectionedListPanel_PerformLayout status=matched name=vgui::SectionedListPanel::vfunc_139 subsys=vgui_and_input
+// @decomp va=0x1404e8920 symbol=W8_SectionedListPanel_PerformLayout status=cleaned name=vgui::SectionedListPanel::PerformLayout subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_SectionedListPanel_PerformLayout(SectionedListObj* self)
 {
     if (self->m_bNeedsRebuild)

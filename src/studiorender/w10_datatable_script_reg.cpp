@@ -61,7 +61,8 @@ extern "C"
     void w10dt_ad_140842c80();
 }
 
-// @decomp va=0x1407f1f80 symbol=RegisterDataTableScriptFunctions status=matched name=RegisterDataTableScriptFunctions subsys=animation
+// Registers the 19 shared DataTable query helpers (GetDataTable*, GetDataTableRow*) with the script VM.
+// @decomp va=0x1407f1f80 symbol=RegisterDataTableScriptFunctions status=cleaned name=RegisterDataTableScriptFunctions subsys=animation
 extern "C" void RegisterDataTableScriptFunctions(void* vm)
 {
     {

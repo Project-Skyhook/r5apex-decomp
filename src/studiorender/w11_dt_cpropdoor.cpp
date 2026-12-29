@@ -172,7 +172,9 @@ extern "C" s32 g_ClassSize_14231AB2C;
 } // namespace W11PropDoor
 using namespace W11PropDoor;
 
-// @decomp va=0x1407f3780 symbol=ClientClassInit_DT_CPropDoor status=matched name=ClientClassInit<DT_CPropDoor> subsys=animation
+// Initializes the DT_CPropDoor RecvTable (class size 0x1400, 21 networked props including HighlightSettings).
+// Tag-dispatch RecvProp constructors preserve the exact field initialization order in the binary.
+// @decomp va=0x1407f3780 symbol=ClientClassInit_DT_CPropDoor status=cleaned name=ClientClassInit<DT_CPropDoor> subsys=animation
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_DT_CPropDoor()
 {
     g_ClassSize_14231AB2C = 0x1400;

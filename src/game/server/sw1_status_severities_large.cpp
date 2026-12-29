@@ -12,11 +12,11 @@ struct Methods
     void* pad[19];
     void (*SetOwner)(Entity*, Entity*);
     void* gap[50];
-    bool (*IsPlayer)(Entity*);
-    void* gap2[22];
     bool (*IsNPC)(Entity*);
+    void* gap2[22];
+    bool (*IsPlayer)(Entity*);
     void* gap3;
-    bool (*IsTitan)(Entity*);
+    bool (*HasInlineEffects)(Entity*);
     void* gap4[48];
     Entity* (*Next)(Entity*);
 };
@@ -160,21 +160,21 @@ struct Effects
 
     FORCEINLINE bool Get(Entity* entity)
     {
-        if (entity->methods->IsNPC(entity))
+        if (entity->methods->IsPlayer(entity))
         {
             timed = reinterpret_cast<Timed*>(reinterpret_cast<u8*>(entity) + 0x7310);
             endless = reinterpret_cast<Effect*>(reinterpret_cast<u8*>(entity) + 0x7400);
             timedCount = 10;
             endlessCount = 10;
         }
-        else if (entity->methods->IsPlayer(entity))
+        else if (entity->methods->IsNPC(entity))
         {
             timed = reinterpret_cast<Timed*>(reinterpret_cast<u8*>(entity) + 0x64b8);
             endless = reinterpret_cast<Effect*>(reinterpret_cast<u8*>(entity) + 0x6500);
             timedCount = 3;
             endlessCount = 6;
         }
-        else if (entity->methods->IsTitan(entity))
+        else if (entity->methods->HasInlineEffects(entity))
         {
             timed = reinterpret_cast<Timed*>(reinterpret_cast<u8*>(entity) + 0xb70);
             endless = reinterpret_cast<Effect*>(reinterpret_cast<u8*>(entity) + 0xc60);

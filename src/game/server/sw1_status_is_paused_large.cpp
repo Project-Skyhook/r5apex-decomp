@@ -13,11 +13,11 @@ struct Methods
     void* pad[19];
     void (*SetOwner)(Entity*, Entity*);
     void* gap[50];
-    bool (*IsPlayer)(Entity*);
-    void* gap2[22];
     bool (*IsNPC)(Entity*);
+    void* gap2[22];
+    bool (*IsPlayer)(Entity*);
     void* gap3;
-    bool (*IsTitan)(Entity*);
+    bool (*HasInlineEffects)(Entity*);
 };
 struct Entity
 {
@@ -80,7 +80,7 @@ struct Timed
     virtual void Changed(float*) = 0;
     u32 id;
     NetVar<float, 12, Timed> end;
-    float severity;
+    float easeOut;
     NetVar<float, 20, Timed> remaining;
 };
 struct Entry
@@ -158,17 +158,17 @@ struct Effects
 
     FORCEINLINE bool Get(Entity* entity)
     {
-        if (entity->methods->IsNPC(entity))
+        if (entity->methods->IsPlayer(entity))
         {
             timedCount = 10;
             timed = reinterpret_cast<Timed*>(reinterpret_cast<u8*>(entity) + 0x7310);
         }
-        else if (entity->methods->IsPlayer(entity))
+        else if (entity->methods->IsNPC(entity))
         {
             timedCount = 3;
             timed = reinterpret_cast<Timed*>(reinterpret_cast<u8*>(entity) + 0x64b8);
         }
-        else if (entity->methods->IsTitan(entity))
+        else if (entity->methods->HasInlineEffects(entity))
         {
             timedCount = 10;
             timed = reinterpret_cast<Timed*>(reinterpret_cast<u8*>(entity) + 0xb70);

@@ -1,7 +1,7 @@
 // @decomp-flags /GA
 #include "tier0/platform.h"
 extern "C" void* Clear_14119FFD0(void*, int, size_t);
-namespace Recv4Ord_W10 {
+namespace ClientEntityRecvTables {
 struct RecvTable;
 using RecvVarProxyFn = void (*)();
 struct RecvProp {
@@ -97,8 +97,8 @@ extern "C" s32 g_ClassSize_1422C334C;
 extern "C" s32 g_ClassSize_1422C74FC;
 extern "C" s32 g_ClassSize_1422C81AC;
 extern "C" s32 g_ClassSize_1422CF62C;
-} using namespace Recv4Ord_W10;
-// @decomp va=0x1406868b0 symbol=ClientClassInit_1406868B0 status=matched name=ClientClassInit<DT_Local> subsys=client_entities
+} using namespace ClientEntityRecvTables;
+// @decomp va=0x1406868b0 symbol=ClientClassInit_1406868B0 status=cleaned name=ClientClassInit<DT_Local> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406868B0() {
     g_ClassSize_1422B779C = 0x2e8;
     static RecvProp props[] = {
@@ -220,7 +220,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406868B0() {
     };
     InitRecvTable_1405A7AA0(&g_RecvTable_1422B72E0, props + 1, 114, "DT_Local");
     return 1; }
-// @decomp va=0x14064a790 symbol=ClientClassInit_14064A790 status=matched name=ClientClassInit<DT_ThirdPersonView> subsys=client_entities
+// @decomp va=0x14064a790 symbol=ClientClassInit_14064A790 status=cleaned name=ClientClassInit<DT_ThirdPersonView> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_14064A790() {
     g_ClassSize_141F16C7C = 0x68;
     static RecvProp props[] = {
@@ -255,7 +255,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_14064A790() {
     };
     InitRecvTable_1405A7AA0(&g_RecvTable_141F167C0, props + 1, 27, "DT_ThirdPersonView");
     return 1; }
-// @decomp va=0x1405dfc60 symbol=ClientClassInit_1405DFC60 status=matched name=ClientClassInit<DT_TitanSoul> subsys=client_entities
+// @decomp va=0x1405dfc60 symbol=ClientClassInit_1405DFC60 status=cleaned name=ClientClassInit<DT_TitanSoul> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1405DFC60() {
     g_ClassSize_141F2C2CC = 0xd80;
     static RecvProp props[] = {
@@ -283,7 +283,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1405DFC60() {
     };
     InitRecvTable_1405A7AA0(&g_RecvTable_141F2BE10, props + 1, 20, "DT_TitanSoul");
     return 1; }
-// @decomp va=0x1406df210 symbol=ClientClassInit_1406DF210 status=matched name=ClientClassInit<DT_PlayerVehicle> subsys=client_entities
+// @decomp va=0x1406df210 symbol=ClientClassInit_1406DF210 status=cleaned name=ClientClassInit<DT_PlayerVehicle> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406DF210() {
     g_ClassSize_1422C74FC = 0x13c0;
     static RecvProp props[] = {
@@ -311,7 +311,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406DF210() {
     };
     InitRecvTable_1405A7AA0(&g_RecvTable_1422C7040, props + 1, 20, "DT_PlayerVehicle");
     return 1; }
-// @decomp va=0x140631430 symbol=ClientClassInit_140631430 status=matched name=ClientClassInit<DT_EntityDissolve> subsys=client_entities
+// @decomp va=0x140631430 symbol=ClientClassInit_140631430 status=cleaned name=ClientClassInit<DT_EntityDissolve> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_140631430() {
     g_ClassSize_141F1937C = 0xa80;
     static RecvProp props[] = {
@@ -334,7 +334,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_140631430() {
     };
     InitRecvTable_1405A7AA0(&g_RecvTable_141F18EC0, props + 1, 15, "DT_EntityDissolve");
     return 1; }
-// @decomp va=0x1405e3c80 symbol=ClientClassInit_1405E3C80 status=matched name=ClientClassInit<DT_AnimRelativeData> subsys=client_entities
+// @decomp va=0x1405e3c80 symbol=ClientClassInit_1405E3C80 status=cleaned name=ClientClassInit<DT_AnimRelativeData> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1405E3C80() {
     g_ClassSize_141F2241C = 0x78;
     static RecvProp props[] = {
@@ -355,7 +355,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1405E3C80() {
     };
     InitRecvTable_1405A7AA0(&g_RecvTable_141F21F60, props + 1, 13, "DT_AnimRelativeData");
     return 1; }
-// @decomp va=0x140693e90 symbol=ClientClassInit_140693E90 status=matched name=ClientClassInit<DT_ScriptProp> subsys=client_entities
+// @decomp va=0x140693e90 symbol=ClientClassInit_140693E90 status=cleaned name=ClientClassInit<DT_ScriptProp> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_140693E90() {
     g_ClassSize_141F189BC = 0x1400;
     static RecvProp props[] = {
@@ -376,7 +376,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_140693E90() {
     };
     InitRecvTable_1405A7AA0(&g_RecvTable_141F18500, props + 1, 13, "DT_ScriptProp");
     return 1; }
-// @decomp va=0x14064b2f0 symbol=ClientClassInit_14064B2F0 status=matched name=ClientClassInit<DT_PlayerZipline> subsys=client_entities
+// @decomp va=0x14064b2f0 symbol=ClientClassInit_14064B2F0 status=cleaned name=ClientClassInit<DT_PlayerZipline> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_14064B2F0() {
     g_ClassSize_141F2B74C = 0x70;
     static RecvProp props[] = {
@@ -396,7 +396,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_14064B2F0() {
     };
     InitRecvTable_1405A7AA0(&g_RecvTable_141F2B290, props + 1, 12, "DT_PlayerZipline");
     return 1; }
-// @decomp va=0x140632890 symbol=ClientClassInit_140632890 status=matched name=ClientClassInit<DT_CascadeLight> subsys=client_entities
+// @decomp va=0x140632890 symbol=ClientClassInit_140632890 status=cleaned name=ClientClassInit<DT_CascadeLight> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_140632890() {
     g_ClassSize_141F291EC = 0xb80;
     static RecvProp props[] = {
@@ -413,7 +413,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_140632890() {
     };
     InitRecvTable_1405A7AA0(&g_RecvTable_141F28D30, props + 1, 9, "DT_CascadeLight");
     return 1; }
-// @decomp va=0x1406ca6e0 symbol=ClientClassInit_1406CA6E0 status=matched name=ClientClassInit<DT_ImportantOnEntSound> subsys=client_entities
+// @decomp va=0x1406ca6e0 symbol=ClientClassInit_1406CA6E0 status=cleaned name=ClientClassInit<DT_ImportantOnEntSound> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406CA6E0() {
     g_ClassSize_1422C81AC = 0xa40;
     static RecvProp props[] = {
@@ -427,7 +427,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406CA6E0() {
     };
     InitRecvTable_1405A7AA0(&g_RecvTable_1422C7CF0, props + 1, 6, "DT_ImportantOnEntSound");
     return 1; }
-// @decomp va=0x1406cffd0 symbol=ClientClassInit_1406CFFD0 status=matched name=ClientClassInit<DT_BaseBeam> subsys=client_entities
+// @decomp va=0x1406cffd0 symbol=ClientClassInit_1406CFFD0 status=cleaned name=ClientClassInit<DT_BaseBeam> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406CFFD0() {
     g_ClassSize_1422CF62C = 0x68;
     static RecvProp props[] = {

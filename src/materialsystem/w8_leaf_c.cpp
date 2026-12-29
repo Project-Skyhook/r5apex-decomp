@@ -139,7 +139,8 @@ static FORCEINLINE bool SortLess(const SortItem* a, const SortItem* b, const Sor
 } // namespace W8LeafC
 using namespace W8LeafC;
 
-// @decomp va=0x1404436d0 symbol=SortMed3_1404436d0 status=matched name=sub_1404436d0 subsys=rendering
+// Median-of-three ordering helper for wrap-around SortItem pointer arrays.
+// @decomp va=0x1404436d0 symbol=SortMed3_1404436d0 status=cleaned name=SortMedianOfThree subsys=rendering
 extern "C" DECOMP_NOINLINE void SortMed3_1404436d0(SortItem** first, SortItem** mid, SortItem** last, const SortCtx* ctx)
 {
     if (SortLess(*mid, *first, ctx))

@@ -293,7 +293,7 @@ extern "C"
     void w8j1b_check_set_selected(CheckBtnObj* self, bool b);
 }
 
-// @decomp va=0x1404ed950 symbol=W8_Slider_PaintBg status=matched name=vgui::Slider::vfunc_134 subsys=vgui_and_input
+// @decomp va=0x1404ed950 symbol=W8_Slider_PaintBg status=cleaned name=vgui::Slider::PaintBackground subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_Slider_PaintBg(SliderObj* self)
 {
     w8j1b_panel_paint_bg(self);
@@ -305,7 +305,7 @@ extern "C" DECOMP_NOINLINE void W8_Slider_PaintBg(SliderObj* self)
         self->m_pBorder->Paint(x, y, x + w, y + h);
 }
 
-// @decomp va=0x140498500 symbol=W8_Button_ClearArmed status=matched name=shared_vfunc_498500 subsys=vgui_and_input
+// @decomp va=0x140498500 symbol=W8_Button_ClearArmed status=cleaned name=vgui::Button::ClearArmed subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_Button_ClearArmed(PanelBase* self)
 {
     self->SetArmed(false);
@@ -325,7 +325,7 @@ extern "C" DECOMP_NOINLINE void W8_Button_ClearArmed(PanelBase* self)
     }
 }
 
-// @decomp va=0x1404daf90 symbol=W8_RichText_InvalidateText status=matched name=vgui::RichTextCommon::vfunc_11 subsys=vgui_and_input
+// @decomp va=0x1404daf90 symbol=W8_RichText_InvalidateText status=cleaned name=vgui::RichTextCommon::InvalidateText subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_RichText_InvalidateText(RichTextObj* self)
 {
     self->Repaint(0, 0);
@@ -341,7 +341,7 @@ extern "C" DECOMP_NOINLINE void W8_RichText_InvalidateText(RichTextObj* self)
     }
 }
 
-// @decomp va=0x1404d01f0 symbol=W8_ImageIcon_Paint status=matched name=shared_vfunc_4d01f0 subsys=vgui_and_input
+// @decomp va=0x1404d01f0 symbol=W8_ImageIcon_Paint status=cleaned name=vgui::ImageIcon::Paint subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_ImageIcon_Paint(ImageIconObj* self, int x, int y, int w, int h, u32 color, float alphaScale)
 {
     if (self->m_nTextureId == -1)

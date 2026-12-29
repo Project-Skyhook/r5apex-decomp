@@ -2,7 +2,7 @@
 // @decomp-remove-flag /GT
 #include "tier0/platform.h"
 
-namespace W10UIScriptReg
+namespace UIScriptRegistration
 {
 struct ParamVec
 {
@@ -30,9 +30,9 @@ struct ScriptFuncBinding
     ScriptFuncBinding();
     ~ScriptFuncBinding();
 };
-} // namespace W10UIScriptReg
+} // namespace UIScriptRegistration
 
-using namespace W10UIScriptReg;
+using namespace UIScriptRegistration;
 
 extern "C"
 {
@@ -442,7 +442,7 @@ ScriptFuncBinding::ScriptFuncBinding() { ui_binding_ctor_1402B34D0(this); }
 ScriptFuncBinding::~ScriptFuncBinding() { ui_binding_dtor_14123F0D0(this); }
 void ParamVec::Clear() { ui_vec_clear_1401E9D60(this); }
 
-// @decomp va=0x140791b80 symbol=RegisterUIScriptFuncs_140791B80 status=matched name=sub_140791b80 subsys=client_entities
+// @decomp va=0x140791b80 symbol=RegisterUIScriptFuncs_140791B80 status=cleaned name=Client_RegisterUIScriptFunctions subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
 {
     void* vm = g_pUIScriptVM_14D4151F0;

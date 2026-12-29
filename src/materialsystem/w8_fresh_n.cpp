@@ -226,7 +226,8 @@ static FORCEINLINE void CreateBufWithStaging(u32 byteWidth, u32 stride, const vo
     }
 }
 
-// @decomp va=0x1403f1a10 symbol=InitTbl_1403F1A10 status=matched name=sub_1403f1a10 subsys=rendering
+// Creates a D3D11 structured buffer with optional initial data, staging buffer, SRV, and UAV.
+// @decomp va=0x1403f1a10 symbol=InitTbl_1403F1A10 status=cleaned name=CreateD3D11StructuredBuffer subsys=rendering
 extern "C" DECOMP_NOINLINE void InitTbl_1403F1A10(u32 count, u32 stride, u32 unused, const void* initData, void** outBuf, void** outStaging, void** outSrv, void** outUav)
 {
     BufferDesc bd;

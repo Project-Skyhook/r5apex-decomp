@@ -15,7 +15,7 @@ using AssetKeyFn = void* (*)(const char*);
 
 extern "C" CommandBuffer* (*g_pfnReserve_14C1DF318)(Playback, u32, u32);
 extern "C" void (*g_pfnCommit_14C1DF328)(u32);
-extern "C" void Play_14026AA50(CommandBuffer*);
+extern "C" void IssueQueuedCall_14026AA50(CommandBuffer*);
 extern "C" void* FindAlignedAssetKey_14046CD60(const char*);
 extern "C" void* FindUnalignedAssetKey_14046CD70(const char*);
 extern "C" void* Pak_HashTableLookup(void*);
@@ -53,7 +53,7 @@ extern "C" DECOMP_NOINLINE void ResolveGaussianBlurShaders_1403EC530()
 {
     if (IsRenderQueueActive())
     {
-        auto* buffer = g_pfnReserve_14C1DF318(Play_14026AA50, sizeof(Work), sizeof(Work) - 1);
+        auto* buffer = g_pfnReserve_14C1DF318(IssueQueuedCall_14026AA50, sizeof(Work), sizeof(Work) - 1);
         *reinterpret_cast<Work*>(buffer->data + buffer->writeOffset) = ResolveGaussianBlurShaders_1403EC530;
         return g_pfnCommit_14C1DF328(sizeof(Work));
     }

@@ -3,7 +3,7 @@
 #include <string.h>
 #include "tier0/platform.h"
 
-namespace PredMaps_W9ClientA
+namespace ClientPredMaps
 {
 struct FieldBinding
 {
@@ -71,11 +71,11 @@ extern "C" DataMap g_DataMap_14171F740;
 extern "C" DataMap g_DataMap_14171FC70;
 extern "C" DataMap g_DataMap_14171FA60;
 extern "C" DataMap g_DataMap_1417229C0;
-} // namespace PredMaps_W9ClientA
+} // namespace ClientPredMaps
 
-using namespace PredMaps_W9ClientA;
+using namespace ClientPredMaps;
 
-// @decomp va=0x1405ffdd0 symbol=PredMapInit_BaseAnimatingOverlay status=matched name=PredMapInit<C_BaseAnimatingOverlay> subsys=client_entities
+// @decomp va=0x1405ffdd0 symbol=PredMapInit_BaseAnimatingOverlay status=cleaned name=PredMapInit<C_BaseAnimatingOverlay> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_BaseAnimatingOverlay()
 {
     static TypeDesc fields[] = {
@@ -100,7 +100,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_BaseAnimatingOverlay()
     return &g_DataMap_14171F6F0;
 }
 
-// @decomp va=0x140604870 symbol=PredMapInit_BaseCombatCharacter status=matched name=PredMapInit<C_BaseCombatCharacter> subsys=client_entities
+// @decomp va=0x140604870 symbol=PredMapInit_BaseCombatCharacter status=cleaned name=PredMapInit<C_BaseCombatCharacter> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_BaseCombatCharacter()
 {
     static TypeDesc fields[] = {
@@ -143,7 +143,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_BaseCombatCharacter()
     return &g_DataMap_14171F740;
 }
 
-// @decomp va=0x140614c70 symbol=PredMapInit_BaseEntity status=matched name=PredMapInit<C_BaseEntity> subsys=client_entities
+// @decomp va=0x140614c70 symbol=PredMapInit_BaseEntity status=cleaned name=PredMapInit<C_BaseEntity> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_BaseEntity()
 {
     static TypeDesc fields[] = {

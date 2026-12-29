@@ -67,7 +67,8 @@ FORCEINLINE void FlushBucketToRing(PerfBucket& b, PerfRing& r)
 
 using namespace W10PerfStats;
 
-// @decomp va=0x1403c6850 symbol=UpdatePerfHistory_1403C6850 status=matched name=sub_1403c6850 subsys=rendering
+// Updates peak values, 4 windowed max-value PerfBuckets, and 1024-sample PerfRing history buffers.
+// @decomp va=0x1403c6850 symbol=UpdatePerfHistory_1403C6850 status=cleaned name=UpdatePerfHistory subsys=rendering
 extern "C" DECOMP_NOINLINE void UpdatePerfHistory_1403C6850()
 {
     double valA = (double)g_flSampleA_14C1DB0AC;

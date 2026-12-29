@@ -3,7 +3,7 @@
 
 extern "C" void* Clear_14119FFD0(void*, int, size_t);
 
-namespace RecvBatch_W9ClientA
+namespace ClientRecvTables
 {
 struct RecvTable;
 using RecvVarProxyFn = void (*)();
@@ -214,12 +214,12 @@ extern "C" s32 g_ClassSize_1422CFB8C;
 extern "C" s32 g_ClassSize_1422D2D6C;
 extern "C" s32 g_ClassSize_1422D3B0C;
 extern "C" s32 g_ClassSize_1422D7ADC;
-} // namespace RecvBatch_W9ClientA
+} // namespace ClientRecvTables
 
-using namespace RecvBatch_W9ClientA;
+using namespace ClientRecvTables;
 
 
-// @decomp va=0x140691b90 symbol=ClientClassInit_140691B90 status=matched name=ClientClassInit<DT_PropSurvival> subsys=client_entities
+// @decomp va=0x140691b90 symbol=ClientClassInit_140691B90 status=cleaned name=ClientClassInit<DT_PropSurvival> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_140691B90()
 {
     g_ClassSize_141F19D3C = 0x1340;
@@ -265,7 +265,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_140691B90()
 
 
 
-// @decomp va=0x140691260 symbol=ClientClassInit_140691260 status=matched name=ClientClassInit<DT_DynamicPropLightweight> subsys=client_entities
+// @decomp va=0x140691260 symbol=ClientClassInit_140691260 status=cleaned name=ClientClassInit<DT_DynamicPropLightweight> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_140691260()
 {
     g_ClassSize_141F29F5C = 0x1340;
@@ -294,7 +294,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_140691260()
     return 1;
 }
 
-// @decomp va=0x1405db100 symbol=ClientClassInit_1405DB100 status=matched name=ClientClassInit<DT_AI_BaseNPC> subsys=client_entities
+// @decomp va=0x1405db100 symbol=ClientClassInit_1405DB100 status=cleaned name=ClientClassInit<DT_AI_BaseNPC> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1405DB100()
 {
     g_ClassSize_1422B7C7C = 0x1a40;
@@ -322,7 +322,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1405DB100()
 }
 
 
-// @decomp va=0x14063d650 symbol=ClientClassInit_14063D650 status=matched name=ClientClassInit<DT_MovieDisplay> subsys=client_entities
+// @decomp va=0x14063d650 symbol=ClientClassInit_14063D650 status=cleaned name=ClientClassInit<DT_MovieDisplay> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_14063D650()
 {
     g_ClassSize_141F2AFDC = 0xb80;
@@ -348,7 +348,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_14063D650()
     return 1;
 }
 
-// @decomp va=0x14063b110 symbol=ClientClassInit_14063B110 status=matched name=ClientClassInit<DT_FuncBrushLightweight> subsys=client_entities
+// @decomp va=0x14063b110 symbol=ClientClassInit_14063B110 status=cleaned name=ClientClassInit<DT_FuncBrushLightweight> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_14063B110()
 {
     g_ClassSize_141F1E02C = 0xa80;
@@ -374,7 +374,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_14063B110()
     return 1;
 }
 
-// @decomp va=0x14062ba50 symbol=ClientClassInit_14062BA50 status=matched name=ClientClassInit<DT_ColorCorrection> subsys=client_entities
+// @decomp va=0x14062ba50 symbol=ClientClassInit_14062BA50 status=cleaned name=ClientClassInit<DT_ColorCorrection> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_14062BA50()
 {
     g_ClassSize_141F1985C = 0xb80;
@@ -399,7 +399,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_14062BA50()
     return 1;
 }
 
-// @decomp va=0x1406cf310 symbol=ClientClassInit_1406CF310 status=matched name=ClientClassInit<DT_HardPointEntity> subsys=client_entities
+// @decomp va=0x1406cf310 symbol=ClientClassInit_1406CF310 status=cleaned name=ClientClassInit<DT_HardPointEntity> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406CF310()
 {
     g_ClassSize_1422CFB8C = 0xa40;
@@ -426,7 +426,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406CF310()
 
 
 
-// @decomp va=0x1406d2a10 symbol=ClientClassInit_1406D2A10 status=matched name=ClientClassInit<DT_TEExplosion> subsys=client_entities
+// @decomp va=0x1406d2a10 symbol=ClientClassInit_1406D2A10 status=cleaned name=ClientClassInit<DT_TEExplosion> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406D2A10()
 {
     g_ClassSize_1422C5A4C = 0x88;
@@ -451,7 +451,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406D2A10()
 }
 
 
-// @decomp va=0x1406d1290 symbol=ClientClassInit_1406D1290 status=matched name=ClientClassInit<DT_TEBreakModel> subsys=client_entities
+// @decomp va=0x1406d1290 symbol=ClientClassInit_1406D1290 status=cleaned name=ClientClassInit<DT_TEBreakModel> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406D1290()
 {
     g_ClassSize_1422D2D6C = 0x70;
@@ -474,7 +474,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406D1290()
     return 1;
 }
 
-// @decomp va=0x1405faec0 symbol=ClientClassInit_1405FAEC0 status=matched name=ClientClassInit<DT_BoneFollower> subsys=client_entities
+// @decomp va=0x1405faec0 symbol=ClientClassInit_1405FAEC0 status=cleaned name=ClientClassInit<DT_BoneFollower> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1405FAEC0()
 {
     g_ClassSize_141F13BBC = 0xa40;
@@ -497,7 +497,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1405FAEC0()
     return 1;
 }
 
-// @decomp va=0x140630b20 symbol=ClientClassInit_140630B20 status=matched name=ClientClassInit<DT_EnvWindShared> subsys=client_entities
+// @decomp va=0x140630b20 symbol=ClientClassInit_140630B20 status=cleaned name=ClientClassInit<DT_EnvWindShared> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_140630B20()
 {
     g_ClassSize_141F1FD6C = 0x178;
@@ -520,7 +520,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_140630B20()
     return 1;
 }
 
-// @decomp va=0x140647ee0 symbol=ClientClassInit_140647EE0 status=matched name=ClientClassInit<DT_PhysicsProp> subsys=client_entities
+// @decomp va=0x140647ee0 symbol=ClientClassInit_140647EE0 status=cleaned name=ClientClassInit<DT_PhysicsProp> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_140647EE0()
 {
     g_ClassSize_141F2750C = 0x1380;
@@ -541,7 +541,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_140647EE0()
     return 1;
 }
 
-// @decomp va=0x1406d6830 symbol=ClientClassInit_1406D6830 status=matched name=ClientClassInit<DT_TEPhysicsProp> subsys=client_entities
+// @decomp va=0x1406d6830 symbol=ClientClassInit_1406D6830 status=cleaned name=ClientClassInit<DT_TEPhysicsProp> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406D6830()
 {
     g_ClassSize_1422C508C = 0x60;
@@ -563,7 +563,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406D6830()
 }
 
 
-// @decomp va=0x1406d3210 symbol=ClientClassInit_1406D3210 status=matched name=ClientClassInit<DT_TEShatterSurface> subsys=client_entities
+// @decomp va=0x1406d3210 symbol=ClientClassInit_1406D3210 status=cleaned name=ClientClassInit<DT_TEShatterSurface> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406D3210()
 {
     g_ClassSize_1422D7ADC = 0x78;
@@ -583,7 +583,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406D3210()
     return 1;
 }
 
-// @decomp va=0x14062f400 symbol=ClientClassInit_14062F400 status=matched name=ClientClassInit<DT_DynamicLight> subsys=client_entities
+// @decomp va=0x14062f400 symbol=ClientClassInit_14062F400 status=cleaned name=ClientClassInit<DT_DynamicLight> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_14062F400()
 {
     g_ClassSize_141F1AFFC = 0xa40;
@@ -602,7 +602,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_14062F400()
     return 1;
 }
 
-// @decomp va=0x1406e1780 symbol=ClientClassInit_1406E1780 status=matched name=ClientClassInit<DT_VGuiScreen> subsys=client_entities
+// @decomp va=0x1406e1780 symbol=ClientClassInit_1406E1780 status=cleaned name=ClientClassInit<DT_VGuiScreen> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406E1780()
 {
     g_ClassSize_1422D3B0C = 0xb00;
@@ -621,7 +621,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406E1780()
     return 1;
 }
 
-// @decomp va=0x140652320 symbol=ClientClassInit_140652320 status=matched name=ClientClassInit<DT_PortalNonLocalPlayerExclusive> subsys=client_entities
+// @decomp va=0x140652320 symbol=ClientClassInit_140652320 status=cleaned name=ClientClassInit<DT_PortalNonLocalPlayerExclusive> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_140652320()
 {
     g_ClassSize_141F2578C = 0x41c0;
@@ -640,7 +640,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_140652320()
 }
 
 
-// @decomp va=0x1405e0ec0 symbol=ClientClassInit_1405E0EC0 status=matched name=ClientClassInit<DT_AmbientGeneric> subsys=client_entities
+// @decomp va=0x1405e0ec0 symbol=ClientClassInit_1405E0EC0 status=cleaned name=ClientClassInit<DT_AmbientGeneric> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1405E0EC0()
 {
     g_ClassSize_141F131FC = 0xa80;
@@ -657,7 +657,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1405E0EC0()
     return 1;
 }
 
-// @decomp va=0x1406487f0 symbol=ClientClassInit_1406487F0 status=matched name=ClientClassInit<DT_StatueProp> subsys=client_entities
+// @decomp va=0x1406487f0 symbol=ClientClassInit_1406487F0 status=cleaned name=ClientClassInit<DT_StatueProp> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406487F0()
 {
     g_ClassSize_141F162BC = 0x13c0;
@@ -674,7 +674,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406487F0()
     return 1;
 }
 
-// @decomp va=0x140690e30 symbol=ClientClassInit_140690E30 status=matched name=ClientClassInit<DT_DynamicProp> subsys=client_entities
+// @decomp va=0x140690e30 symbol=ClientClassInit_140690E30 status=cleaned name=ClientClassInit<DT_DynamicProp> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_140690E30()
 {
     g_ClassSize_141F33E0C = 0x1340;
@@ -691,7 +691,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_140690E30()
     return 1;
 }
 
-// @decomp va=0x14063fdf0 symbol=ClientClassInit_14063FDF0 status=matched name=ClientClassInit<DT_NPC_SentryTurret> subsys=client_entities
+// @decomp va=0x14063fdf0 symbol=ClientClassInit_14063FDF0 status=cleaned name=ClientClassInit<DT_NPC_SentryTurret> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_14063FDF0()
 {
     g_ClassSize_141F1DAAC = 0x1a80;
@@ -709,7 +709,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_14063FDF0()
 }
 
 
-// @decomp va=0x1406def30 symbol=ClientClassInit_1406DEF30 status=matched name=ClientClassInit<DT_VehicleNonDriverExclusive> subsys=client_entities
+// @decomp va=0x1406def30 symbol=ClientClassInit_1406DEF30 status=cleaned name=ClientClassInit<DT_VehicleNonDriverExclusive> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406DEF30()
 {
     g_ClassSize_1422CD5EC = 0x13c0;
@@ -725,7 +725,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406DEF30()
     return 1;
 }
 
-// @decomp va=0x1406d07d0 symbol=ClientClassInit_1406D07D0 status=matched name=ClientClassInit<DT_TEBeamEntPoint> subsys=client_entities
+// @decomp va=0x1406d07d0 symbol=ClientClassInit_1406D07D0 status=cleaned name=ClientClassInit<DT_TEBeamEntPoint> subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406D07D0()
 {
     g_ClassSize_1422C382C = 0x88;

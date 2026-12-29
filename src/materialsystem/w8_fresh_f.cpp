@@ -213,7 +213,8 @@ extern u8 g_ScratchView_141f06d10[];
 extern u16* __fastcall sub_140407e70(void* ib, u32 off, bool flag);
 }
 
-// @decomp va=0x1403f7e00 symbol=sub_1403f7e00 status=matched name=sub_1403f7e00 subsys=rendering
+// Maps obj->owner->resD0 with WRITE_DISCARD, writes {val, frame+1, w4E, h50}, and unmaps.
+// @decomp va=0x1403f7e00 symbol=sub_1403f7e00 status=cleaned name=WriteFrameConstantBuffer4 subsys=rendering
 extern "C" DECOMP_NOINLINE void __fastcall sub_1403f7e00(ObjF7E* obj, u32 frame, u32 val)
 {
     void* res = obj->owner->resD0;
@@ -229,7 +230,8 @@ extern "C" DECOMP_NOINLINE void __fastcall sub_1403f7e00(ObjF7E* obj, u32 frame,
     g_pShaderAPI_14d3f7f10->vtbl->UnlockBuf78(g_pShaderAPI_14d3f7f10, obj->owner->resD0, 0);
 }
 
-// @decomp va=0x140408ea0 symbol=sub_140408ea0 status=matched name=sub_140408ea0 subsys=rendering
+// Reserves count (rounded up to even) 16-bit indices from the dynamic index buffer.
+// @decomp va=0x140408ea0 symbol=sub_140408ea0 status=cleaned name=DynamicIB_Lock subsys=rendering
 extern "C" DECOMP_NOINLINE u16* __fastcall sub_140408ea0(u32 count, IbRange* out)
 {
     s32 slot = g_IbMap_1671fcfb8[g_IbIdx_1671fcff8];
@@ -247,7 +249,8 @@ extern "C" DECOMP_NOINLINE u16* __fastcall sub_140408ea0(u32 count, IbRange* out
     return ptr;
 }
 
-// @decomp va=0x140408f60 symbol=sub_140408f60 status=matched name=sub_140408f60 subsys=rendering
+// Unlocks the dynamic index buffer and advances offset/remaining by (count + 1) & ~1.
+// @decomp va=0x140408f60 symbol=sub_140408f60 status=cleaned name=DynamicIB_Unlock subsys=rendering
 extern "C" DECOMP_NOINLINE void __fastcall sub_140408f60(u32 count)
 {
     u32 aligned = (count + 1) & ~1u;
@@ -258,7 +261,8 @@ extern "C" DECOMP_NOINLINE void __fastcall sub_140408f60(u32 count)
     g_IbRemaining_14d3fc4d8[slot] -= aligned;
 }
 
-// @decomp va=0x140433b70 symbol=sub_140433b70 status=matched name=sub_140433b70 subsys=rendering
+// Appends *val to a CUtlVector<int>, growing by 1 if full, and returns the new index.
+// @decomp va=0x140433b70 symbol=sub_140433b70 status=cleaned name=CUtlVectorInt_AddToTail subsys=rendering
 extern "C" DECOMP_NOINLINE s32 __fastcall sub_140433b70(UtlVecInt* vec, const s32* val)
 {
     if (static_cast<s64>(vec->count) >= vec->cap)

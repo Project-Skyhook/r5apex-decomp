@@ -2,7 +2,7 @@
 // @decomp-remove-flag /GT
 #include "tier0/platform.h"
 
-namespace W10ClientInit
+namespace ClientScriptRegistration
 {
 struct ParamVec
 {
@@ -32,208 +32,208 @@ struct ScriptFuncBinding
 };
 } // namespace
 
-using namespace W10ClientInit;
+using namespace ClientScriptRegistration;
 
 extern "C"
 {
-    void W10ClientInit_ctor(ScriptFuncBinding* b);
-    void W10ClientInit_dtor(void* p);
-    void W10ClientInit_clear(void* v);
-    void W10ClientInit_reg(void* vm, ScriptFuncBinding* b, bool bFlag);
-    void W10ClientInit_const(void* vm, const char* name, int val);
+    void ScriptFuncBinding_Ctor(ScriptFuncBinding* b);
+    void ScriptFuncBinding_Dtor(void* p);
+    void ScriptParamVec_Clear(void* v);
+    void ScriptVM_RegisterFunction(void* vm, ScriptFuncBinding* b, bool bFlag);
+    void ScriptVM_RegisterConstant(void* vm, const char* name, int val);
     extern void* g_VM_14D4D9700;
-    void W10ClientInit_sub_1408D6640(void* vm);
-    void W10ClientInit_sub_140702D30(void* vm);
-    void W10ClientInit_sub_1408BA710(void* vm);
-    void W10ClientInit_sub_1407FDBC0(void* vm);
-    void W10ClientInit_sub_140893C30(void* vm);
-    void W10ClientInit_sub_1409D9910(void* vm);
-    void W10ClientInit_sub_1409DD1A0(void* vm);
-    void W10ClientInit_sub_1409F6A30(void* vm);
-    void W10ClientInit_sub_14089EC20(void* vm);
-    void W10ClientInit_sub_14088B690(void* vm, bool flag);
-    void W10ClientInit_sub_1409D8DA0(void* vm);
-    void W10ClientInit_sub_1408A2BA0(void* hVM);
-    void W10ClientInit_sub_1408BC230(void* hVM);
-    void W10ClientInit_extra_140874880(void* vm);
-    void W10ClientInit_bind_1406981B0(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_140698220(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_140698D50(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_140698E30(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_140699850(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_140699C20(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_14069B800(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_14070AFD0(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1407A30F0(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1407A3AD0(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1408ECA00(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1408EDDA0(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1408EDE70(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1408EDF70(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1408EE120(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1408EE2A0(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1408EE450(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1408EE550(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1408EE730(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1408EE7E0(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1408EE900(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1408EEB40(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1408F0560(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_bind_1408F0710(ScriptFuncBinding* b, void* fn);
-    void W10ClientInit_fn_140674AB0();
-    void W10ClientInit_fn_1408AF9E0();
-    void W10ClientInit_fn_1408AFA70();
-    void W10ClientInit_fn_1408B19F0();
-    void W10ClientInit_fn_1408B26A0();
-    void W10ClientInit_fn_1408B26F0();
-    void W10ClientInit_fn_1408B2750();
-    void W10ClientInit_fn_1408B27A0();
-    void W10ClientInit_fn_1408B27D0();
-    void W10ClientInit_fn_1408B2890();
-    void W10ClientInit_fn_1408B29C0();
-    void W10ClientInit_fn_1408B29F0();
-    void W10ClientInit_fn_1408B2A40();
-    void W10ClientInit_fn_1408B2E10();
-    void W10ClientInit_fn_1408CB500();
-    void W10ClientInit_fn_1408CBFE0();
-    void W10ClientInit_fn_1408CC0D0();
-    void W10ClientInit_fn_1408CE600();
-    void W10ClientInit_fn_1408CE710();
-    void W10ClientInit_fn_1408CEBD0();
-    void W10ClientInit_fn_1408CEC30();
-    void W10ClientInit_fn_1408CECF0();
-    void W10ClientInit_fn_1408CED10();
-    void W10ClientInit_fn_1408CED60();
-    void W10ClientInit_fn_1408CEDB0();
-    void W10ClientInit_fn_1408CEDC0();
-    void W10ClientInit_fn_1408CEE50();
-    void W10ClientInit_fn_1408CEEF0();
-    void W10ClientInit_fn_1408DE750();
-    void W10ClientInit_fn_1408DF180();
-    void W10ClientInit_fn_1408DF310();
-    void W10ClientInit_fn_1408DF680();
-    void W10ClientInit_fn_1409CD1A0();
-    void W10ClientInit_fn_1409D5460();
-    void W10ClientInit_fn_140B76950();
-    void W10ClientInit_fn_140B769C0();
-    void W10ClientInit_ad_0();
-    void W10ClientInit_ad_1();
-    void W10ClientInit_ad_2();
-    void W10ClientInit_ad_3();
-    void W10ClientInit_ad_4();
-    void W10ClientInit_ad_5();
-    void W10ClientInit_ad_6();
-    void W10ClientInit_ad_7();
-    void W10ClientInit_ad_8();
-    void W10ClientInit_ad_9();
-    void W10ClientInit_ad_10();
-    void W10ClientInit_ad_11();
-    void W10ClientInit_ad_12();
-    void W10ClientInit_ad_13();
-    void W10ClientInit_ad_14();
-    void W10ClientInit_ad_15();
-    void W10ClientInit_ad_16();
-    void W10ClientInit_ad_17();
-    void W10ClientInit_ad_18();
-    void W10ClientInit_ad_19();
-    void W10ClientInit_ad_20();
-    void W10ClientInit_ad_21();
-    void W10ClientInit_ad_22();
-    void W10ClientInit_ad_23();
-    void W10ClientInit_ad_24();
-    void W10ClientInit_ad_25();
-    void W10ClientInit_ad_26();
-    void W10ClientInit_ad_27();
-    void W10ClientInit_ad_28();
-    void W10ClientInit_ad_29();
-    void W10ClientInit_ad_30();
-    void W10ClientInit_ad_31();
-    void W10ClientInit_ad_32();
-    void W10ClientInit_ad_33();
-    void W10ClientInit_ad_35();
-    void W10ClientInit_ad_36();
-    void W10ClientInit_ad_37();
-    void W10ClientInit_ad_38();
-    void W10ClientInit_ad_43();
-    void W10ClientInit_ad_44();
-    void W10ClientInit_ad_45();
-    void W10ClientInit_ad_46();
-    void W10ClientInit_ad_47();
-    void W10ClientInit_ad_48();
-    void W10ClientInit_ad_49();
-    void W10ClientInit_ad_50();
-    void W10ClientInit_ad_51();
-    void W10ClientInit_ad_52();
-    void W10ClientInit_ad_53();
-    void W10ClientInit_ad_54();
-    void W10ClientInit_ad_55();
-    void W10ClientInit_ad_56();
-    void W10ClientInit_ad_57();
-    void W10ClientInit_ad_58();
-    void W10ClientInit_ad_59();
-    void W10ClientInit_ad_60();
-    void W10ClientInit_ad_61();
-    void W10ClientInit_ad_62();
-    void W10ClientInit_ad_63();
-    void W10ClientInit_ad_64();
-    void W10ClientInit_ad_65();
-    void W10ClientInit_ad_66();
-    void W10ClientInit_ad_67();
-    void W10ClientInit_ad_68();
-    void W10ClientInit_ad_69();
-    void W10ClientInit_ad_70();
-    void W10ClientInit_ad_71();
-    void W10ClientInit_ad_72();
-    void W10ClientInit_ad_73();
-    void W10ClientInit_ad_74();
-    void W10ClientInit_ad_75();
-    void W10ClientInit_ad_76();
-    void W10ClientInit_ad_77();
-    void W10ClientInit_ad_78();
-    void W10ClientInit_ad_79();
-    void W10ClientInit_ad_80();
-    void W10ClientInit_ad_81();
-    void W10ClientInit_ad_82();
-    void W10ClientInit_ad_83();
-    void W10ClientInit_ad_84();
-    void W10ClientInit_ad_85();
-    void W10ClientInit_ad_86();
-    void W10ClientInit_ad_87();
-    void W10ClientInit_ad_88();
-    void W10ClientInit_ad_89();
-    void W10ClientInit_ad_90();
-    void W10ClientInit_ad_91();
-    void W10ClientInit_ad_92();
-    void W10ClientInit_ad_93();
-    void W10ClientInit_ad_94();
-    void W10ClientInit_ad_95();
-    void W10ClientInit_ad_103();
-    void W10ClientInit_ad_104();
-    void W10ClientInit_ad_105();
+    void ClientScript_sub_1408D6640(void* vm);
+    void ClientScript_sub_140702D30(void* vm);
+    void ClientScript_sub_1408BA710(void* vm);
+    void ClientScript_sub_1407FDBC0(void* vm);
+    void ClientScript_sub_140893C30(void* vm);
+    void ClientScript_sub_1409D9910(void* vm);
+    void ClientScript_sub_1409DD1A0(void* vm);
+    void ClientScript_sub_1409F6A30(void* vm);
+    void ClientScript_sub_14089EC20(void* vm);
+    void ClientScript_sub_14088B690(void* vm, bool flag);
+    void ClientScript_sub_1409D8DA0(void* vm);
+    void ClientScript_sub_1408A2BA0(void* hVM);
+    void ClientScript_sub_1408BC230(void* hVM);
+    void ClientScript_extra_140874880(void* vm);
+    void ClientScript_bind_1406981B0(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_140698220(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_140698D50(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_140698E30(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_140699850(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_140699C20(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_14069B800(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_14070AFD0(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1407A30F0(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1407A3AD0(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1408ECA00(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1408EDDA0(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1408EDE70(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1408EDF70(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1408EE120(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1408EE2A0(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1408EE450(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1408EE550(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1408EE730(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1408EE7E0(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1408EE900(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1408EEB40(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1408F0560(ScriptFuncBinding* b, void* fn);
+    void ClientScript_bind_1408F0710(ScriptFuncBinding* b, void* fn);
+    void ClientScript_fn_140674AB0();
+    void ClientScript_fn_1408AF9E0();
+    void ClientScript_fn_1408AFA70();
+    void ClientScript_fn_1408B19F0();
+    void ClientScript_fn_1408B26A0();
+    void ClientScript_fn_1408B26F0();
+    void ClientScript_fn_1408B2750();
+    void ClientScript_fn_1408B27A0();
+    void ClientScript_fn_1408B27D0();
+    void ClientScript_fn_1408B2890();
+    void ClientScript_fn_1408B29C0();
+    void ClientScript_fn_1408B29F0();
+    void ClientScript_fn_1408B2A40();
+    void ClientScript_fn_1408B2E10();
+    void ClientScript_fn_1408CB500();
+    void ClientScript_fn_1408CBFE0();
+    void ClientScript_fn_1408CC0D0();
+    void ClientScript_fn_1408CE600();
+    void ClientScript_fn_1408CE710();
+    void ClientScript_fn_1408CEBD0();
+    void ClientScript_fn_1408CEC30();
+    void ClientScript_fn_1408CECF0();
+    void ClientScript_fn_1408CED10();
+    void ClientScript_fn_1408CED60();
+    void ClientScript_fn_1408CEDB0();
+    void ClientScript_fn_1408CEDC0();
+    void ClientScript_fn_1408CEE50();
+    void ClientScript_fn_1408CEEF0();
+    void ClientScript_fn_1408DE750();
+    void ClientScript_fn_1408DF180();
+    void ClientScript_fn_1408DF310();
+    void ClientScript_fn_1408DF680();
+    void ClientScript_fn_1409CD1A0();
+    void ClientScript_fn_1409D5460();
+    void ClientScript_fn_140B76950();
+    void ClientScript_fn_140B769C0();
+    void ScriptAdapter_0();
+    void ScriptAdapter_1();
+    void ScriptAdapter_2();
+    void ScriptAdapter_3();
+    void ScriptAdapter_4();
+    void ScriptAdapter_5();
+    void ScriptAdapter_6();
+    void ScriptAdapter_7();
+    void ScriptAdapter_8();
+    void ScriptAdapter_9();
+    void ScriptAdapter_10();
+    void ScriptAdapter_11();
+    void ScriptAdapter_12();
+    void ScriptAdapter_13();
+    void ScriptAdapter_14();
+    void ScriptAdapter_15();
+    void ScriptAdapter_16();
+    void ScriptAdapter_17();
+    void ScriptAdapter_18();
+    void ScriptAdapter_19();
+    void ScriptAdapter_20();
+    void ScriptAdapter_21();
+    void ScriptAdapter_22();
+    void ScriptAdapter_23();
+    void ScriptAdapter_24();
+    void ScriptAdapter_25();
+    void ScriptAdapter_26();
+    void ScriptAdapter_27();
+    void ScriptAdapter_28();
+    void ScriptAdapter_29();
+    void ScriptAdapter_30();
+    void ScriptAdapter_31();
+    void ScriptAdapter_32();
+    void ScriptAdapter_33();
+    void ScriptAdapter_35();
+    void ScriptAdapter_36();
+    void ScriptAdapter_37();
+    void ScriptAdapter_38();
+    void ScriptAdapter_43();
+    void ScriptAdapter_44();
+    void ScriptAdapter_45();
+    void ScriptAdapter_46();
+    void ScriptAdapter_47();
+    void ScriptAdapter_48();
+    void ScriptAdapter_49();
+    void ScriptAdapter_50();
+    void ScriptAdapter_51();
+    void ScriptAdapter_52();
+    void ScriptAdapter_53();
+    void ScriptAdapter_54();
+    void ScriptAdapter_55();
+    void ScriptAdapter_56();
+    void ScriptAdapter_57();
+    void ScriptAdapter_58();
+    void ScriptAdapter_59();
+    void ScriptAdapter_60();
+    void ScriptAdapter_61();
+    void ScriptAdapter_62();
+    void ScriptAdapter_63();
+    void ScriptAdapter_64();
+    void ScriptAdapter_65();
+    void ScriptAdapter_66();
+    void ScriptAdapter_67();
+    void ScriptAdapter_68();
+    void ScriptAdapter_69();
+    void ScriptAdapter_70();
+    void ScriptAdapter_71();
+    void ScriptAdapter_72();
+    void ScriptAdapter_73();
+    void ScriptAdapter_74();
+    void ScriptAdapter_75();
+    void ScriptAdapter_76();
+    void ScriptAdapter_77();
+    void ScriptAdapter_78();
+    void ScriptAdapter_79();
+    void ScriptAdapter_80();
+    void ScriptAdapter_81();
+    void ScriptAdapter_82();
+    void ScriptAdapter_83();
+    void ScriptAdapter_84();
+    void ScriptAdapter_85();
+    void ScriptAdapter_86();
+    void ScriptAdapter_87();
+    void ScriptAdapter_88();
+    void ScriptAdapter_89();
+    void ScriptAdapter_90();
+    void ScriptAdapter_91();
+    void ScriptAdapter_92();
+    void ScriptAdapter_93();
+    void ScriptAdapter_94();
+    void ScriptAdapter_95();
+    void ScriptAdapter_103();
+    void ScriptAdapter_104();
+    void ScriptAdapter_105();
 }
 
-ScriptFuncBinding::ScriptFuncBinding() { W10ClientInit_ctor(this); }
-ScriptFuncBinding::~ScriptFuncBinding() { W10ClientInit_dtor(this); }
-void ParamVec::Clear() { W10ClientInit_clear(this); }
+ScriptFuncBinding::ScriptFuncBinding() { ScriptFuncBinding_Ctor(this); }
+ScriptFuncBinding::~ScriptFuncBinding() { ScriptFuncBinding_Dtor(this); }
+void ParamVec::Clear() { ScriptParamVec_Clear(this); }
 
-// @decomp va=0x1408cef60 symbol=RegisterClientScriptFuncs_1408CEF60 status=matched name=sub_1408cef60 subsys=client_entities
+// @decomp va=0x1408cef60 symbol=RegisterClientScriptFuncs_1408CEF60 status=cleaned name=Client_RegisterClientScriptFunctions subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
 {
     void* vm = g_VM_14D4D9700;
-    W10ClientInit_sub_1408D6640(vm);
-    W10ClientInit_sub_140702D30(vm);
-    W10ClientInit_sub_1408BA710(vm);
-    W10ClientInit_sub_1407FDBC0(vm);
-    W10ClientInit_sub_140893C30(vm);
-    W10ClientInit_sub_1409D9910(vm);
-    W10ClientInit_sub_1409DD1A0(vm);
-    W10ClientInit_sub_1409F6A30(vm);
-    W10ClientInit_sub_14089EC20(vm);
-    W10ClientInit_sub_14088B690(vm, false);
-    W10ClientInit_sub_1409D8DA0(vm);
+    ClientScript_sub_1408D6640(vm);
+    ClientScript_sub_140702D30(vm);
+    ClientScript_sub_1408BA710(vm);
+    ClientScript_sub_1407FDBC0(vm);
+    ClientScript_sub_140893C30(vm);
+    ClientScript_sub_1409D9910(vm);
+    ClientScript_sub_1409DD1A0(vm);
+    ClientScript_sub_1409F6A30(vm);
+    ClientScript_sub_14089EC20(vm);
+    ClientScript_sub_14088B690(vm, false);
+    ClientScript_sub_1409D8DA0(vm);
     void* hVM = *(void**)((u8*)vm + 0x08);
-    W10ClientInit_sub_1408A2BA0(hVM);
-    W10ClientInit_sub_1408BC230(hVM);
+    ClientScript_sub_1408A2BA0(hVM);
+    ClientScript_sub_1408BC230(hVM);
     {
         static ScriptFuncBinding b;
         b.m_pszDescription = "Returns true if currently in prediction mode";
@@ -244,11 +244,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "Client_InPrediction";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_0;
+        b.m_pAdapter = (void*)&ScriptAdapter_0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -259,12 +259,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "Client_IsFirstTimePredicted";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_1;
+        b.m_pAdapter = (void*)&ScriptAdapter_1;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -275,12 +275,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "Client_Script_GetMapName_ScriptCmd";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_2;
+        b.m_pAdapter = (void*)&ScriptAdapter_2;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -291,12 +291,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "Client_Time";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_3;
+        b.m_pAdapter = (void*)&ScriptAdapter_3;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 1;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -307,12 +307,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "Client_FrameTime";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_4;
+        b.m_pAdapter = (void*)&ScriptAdapter_4;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 1;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -323,12 +323,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "Client_IntervalPerTick";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_5;
+        b.m_pAdapter = (void*)&ScriptAdapter_5;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 1;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -338,13 +338,13 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszScriptName = "PlatformTime";
         b.m_pszFunction = "PlatformTime";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_6;
+        b.m_pAdapter = (void*)&ScriptAdapter_6;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 1;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -354,13 +354,13 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszScriptName = "FrameCount";
         b.m_pszFunction = "FrameCount";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_7;
+        b.m_pAdapter = (void*)&ScriptAdapter_7;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = "int";
         b.m_pszArgTypes = "";
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -374,9 +374,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszFunction = "Client_PrecacheWeapon";
         b.m_pszReturnType = "void";
         b.m_nFlags = 0;
-        W10ClientInit_bind_140698E30(&b, (void*)&W10ClientInit_fn_1408B26A0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_8;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_140698E30(&b, (void*)&ClientScript_fn_1408B26A0);
+        b.m_pAdapter = (void*)&ScriptAdapter_8;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -390,9 +390,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszFunction = "Client_ScriptPrecacheModel";
         b.m_pszReturnType = "void";
         b.m_nFlags = 0;
-        W10ClientInit_bind_140698E30(&b, (void*)&W10ClientInit_fn_1408B26F0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_9;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_140698E30(&b, (void*)&ClientScript_fn_1408B26F0);
+        b.m_pAdapter = (void*)&ScriptAdapter_9;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -406,9 +406,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "void";
         b.m_pszArgTypes = "asset";
         b.m_nFlags = 0;
-        W10ClientInit_bind_140698E30(&b, (void*)&W10ClientInit_fn_1408B2750);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_10;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_140698E30(&b, (void*)&ClientScript_fn_1408B2750);
+        b.m_pAdapter = (void*)&ScriptAdapter_10;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -422,9 +422,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_1406981B0(&b, (void*)&W10ClientInit_fn_1408B27A0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_11;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1406981B0(&b, (void*)&ClientScript_fn_1408B27A0);
+        b.m_pAdapter = (void*)&ScriptAdapter_11;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -435,12 +435,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "ScriptShouldSendDevStats";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_12;
+        b.m_pAdapter = (void*)&ScriptAdapter_12;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -454,9 +454,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszFunction = "Client_ScriptPrecacheImpactEffectTable";
         b.m_pszReturnType = "int";
         b.m_nFlags = 0;
-        W10ClientInit_bind_1406981B0(&b, (void*)&W10ClientInit_fn_1408B27D0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_13;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1406981B0(&b, (void*)&ClientScript_fn_1408B27D0);
+        b.m_pAdapter = (void*)&ScriptAdapter_13;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -470,9 +470,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszFunction = "Client_Script_DebugScreenText";
         b.m_pszReturnType = "void";
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408EDDA0(&b, (void*)&W10ClientInit_fn_1408CEBD0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_14;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408EDDA0(&b, (void*)&ClientScript_fn_1408CEBD0);
+        b.m_pAdapter = (void*)&ScriptAdapter_14;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -486,9 +486,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszFunction = "Client_Script_DebugScreenTextWithColor";
         b.m_pszReturnType = "void";
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408EDE70(&b, (void*)&W10ClientInit_fn_1408CEC30);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_15;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408EDE70(&b, (void*)&ClientScript_fn_1408CEC30);
+        b.m_pAdapter = (void*)&ScriptAdapter_15;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -499,12 +499,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "ScriptGetLocalViewPlayer";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_16;
+        b.m_pAdapter = (void*)&ScriptAdapter_16;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 13;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -515,12 +515,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "ScriptGetLocalClientPlayer";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_17;
+        b.m_pAdapter = (void*)&ScriptAdapter_17;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 13;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -531,12 +531,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "ScriptCanGetLocalPlayer";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_18;
+        b.m_pAdapter = (void*)&ScriptAdapter_18;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -550,9 +550,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408EDF70(&b, (void*)&W10ClientInit_fn_1408CED10);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_19;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408EDF70(&b, (void*)&ClientScript_fn_1408CED10);
+        b.m_pAdapter = (void*)&ScriptAdapter_19;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -566,9 +566,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408EE120(&b, (void*)&W10ClientInit_fn_1408CED60);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_20;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408EE120(&b, (void*)&ClientScript_fn_1408CED60);
+        b.m_pAdapter = (void*)&ScriptAdapter_20;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -582,9 +582,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408EE2A0(&b, (void*)&W10ClientInit_fn_140B76950);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_21;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408EE2A0(&b, (void*)&ClientScript_fn_140B76950);
+        b.m_pAdapter = (void*)&ScriptAdapter_21;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -598,9 +598,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408EE450(&b, (void*)&W10ClientInit_fn_140B769C0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_22;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408EE450(&b, (void*)&ClientScript_fn_140B769C0);
+        b.m_pAdapter = (void*)&ScriptAdapter_22;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -614,9 +614,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408EE550(&b, (void*)&W10ClientInit_fn_1408CEDB0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_23;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408EE550(&b, (void*)&ClientScript_fn_1408CEDB0);
+        b.m_pAdapter = (void*)&ScriptAdapter_23;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -630,9 +630,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408ECA00(&b, (void*)&W10ClientInit_fn_1408CEDC0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_24;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408ECA00(&b, (void*)&ClientScript_fn_1408CEDC0);
+        b.m_pAdapter = (void*)&ScriptAdapter_24;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -646,9 +646,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_140699C20(&b, (void*)&W10ClientInit_fn_1408CEE50);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_25;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_140699C20(&b, (void*)&ClientScript_fn_1408CEE50);
+        b.m_pAdapter = (void*)&ScriptAdapter_25;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -659,8 +659,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_b28 = 0;
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetKeyValueAsAsset )";
         b.m_nFlags = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_26;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_26;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -671,12 +671,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "Client_DeathField_IsActive";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_27;
+        b.m_pAdapter = (void*)&ScriptAdapter_27;
         b.m_pszReturnType = "bool";
         b.m_pszArgTypes = "";
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -690,9 +690,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszFunction = "Client_DeathField_GetRadiusForTime";
         b.m_pszReturnType = "float";
         b.m_nFlags = 0;
-        W10ClientInit_bind_14069B800(&b, (void*)&W10ClientInit_fn_1408AF9E0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_28;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_14069B800(&b, (void*)&ClientScript_fn_1408AF9E0);
+        b.m_pAdapter = (void*)&ScriptAdapter_28;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -703,12 +703,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "Client_DeathField_GetRadiusForNow";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_29;
+        b.m_pAdapter = (void*)&ScriptAdapter_29;
         b.m_pszReturnType = "float";
         b.m_pszArgTypes = "";
         b.m_nFlags = 0;
         b.m_nReturnType = 1;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -722,9 +722,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszFunction = "Client_DeathField_PointDistanceFromFrontier";
         b.m_pszReturnType = "float";
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408EE730(&b, (void*)&W10ClientInit_fn_1408AFA70);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_30;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408EE730(&b, (void*)&ClientScript_fn_1408AFA70);
+        b.m_pAdapter = (void*)&ScriptAdapter_30;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -738,9 +738,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszScriptName = "GetEntityFromEncodedEHandle";
         b.m_pszFunction = "Client_Script_GetEntityFromEncodedEHandle";
         b.m_nFlags = 0;
-        W10ClientInit_bind_140699850(&b, (void*)&W10ClientInit_fn_1408B2890);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_31;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_140699850(&b, (void*)&ClientScript_fn_1408B2890);
+        b.m_pAdapter = (void*)&ScriptAdapter_31;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -751,8 +751,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nFlags = 0;
         b.m_pszScriptName = "Zipline_FindZiplineStationSpotsForProjectile";
         b.m_pszFunction = "SHARED_SCRIPT( Zipline_FindZiplineStationSpotsForProjectile_Script )";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_32;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_32;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -766,11 +766,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_140699C20(&b, (void*)&W10ClientInit_fn_1408CEEF0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_33;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_140699C20(&b, (void*)&ClientScript_fn_1408CEEF0);
+        b.m_pAdapter = (void*)&ScriptAdapter_33;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
-    W10ClientInit_extra_140874880(vm);
+    ClientScript_extra_140874880(vm);
     {
         static ScriptFuncBinding b;
         b.m_pszDescription = "Tries to put an entity into a position not in solid, given a desired 'end' position. Returns true if successful. If you don't have a safeStartingLocationForEntity, just set it the same as the end position. PutEntityInSafeSpot( entity, referenceEnt, movingGroundEnt, safeStartingLocationForEntity, positionAtEndOfAnimationForEntity )";
@@ -783,9 +783,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408EE7E0(&b, (void*)&W10ClientInit_fn_1408DE750);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_35;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408EE7E0(&b, (void*)&ClientScript_fn_1408DE750);
+        b.m_pAdapter = (void*)&ScriptAdapter_35;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -799,9 +799,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_bIsStatic = 0;
         b.m_pszReturnType = "bool";
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408EE900(&b, (void*)&W10ClientInit_fn_1408DF180);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_36;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408EE900(&b, (void*)&ClientScript_fn_1408DF180);
+        b.m_pAdapter = (void*)&ScriptAdapter_36;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -815,9 +815,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408EE7E0(&b, (void*)&W10ClientInit_fn_1408DF680);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_37;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408EE7E0(&b, (void*)&ClientScript_fn_1408DF680);
+        b.m_pAdapter = (void*)&ScriptAdapter_37;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -831,14 +831,14 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszFunction = "PutPlayerVehicleInSafeSpot_Script";
         b.m_pszReturnType = "bool";
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408EE7E0(&b, (void*)&W10ClientInit_fn_1408DF310);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_38;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408EE7E0(&b, (void*)&ClientScript_fn_1408DF310);
+        b.m_pAdapter = (void*)&ScriptAdapter_38;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
-    W10ClientInit_const(vm, "BS_NOT_BLEEDING_OUT", 0);
-    W10ClientInit_const(vm, "BS_ENTERING_BLEEDOUT", 1);
-    W10ClientInit_const(vm, "BS_BLEEDING_OUT", 2);
-    W10ClientInit_const(vm, "BS_EXITING_BLEEDOUT", 3);
+    ScriptVM_RegisterConstant(vm, "BS_NOT_BLEEDING_OUT", 0);
+    ScriptVM_RegisterConstant(vm, "BS_ENTERING_BLEEDOUT", 1);
+    ScriptVM_RegisterConstant(vm, "BS_BLEEDING_OUT", 2);
+    ScriptVM_RegisterConstant(vm, "BS_EXITING_BLEEDOUT", 3);
     {
         static ScriptFuncBinding b;
         b.m_pszDescription = "Returns whether or not the last load had a detente.";
@@ -847,13 +847,13 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszScriptName = "GetLastLoadHadDetente";
         b.m_pszFunction = "GetLastLoadHadDetente";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_43;
+        b.m_pAdapter = (void*)&ScriptAdapter_43;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -864,12 +864,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_GetViewEntity";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_44;
+        b.m_pAdapter = (void*)&ScriptAdapter_44;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 13;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -883,9 +883,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_140699C20(&b, (void*)&W10ClientInit_fn_140674AB0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_45;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_140699C20(&b, (void*)&ClientScript_fn_140674AB0);
+        b.m_pAdapter = (void*)&ScriptAdapter_45;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -899,9 +899,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_140699C20(&b, (void*)&W10ClientInit_fn_1408B29C0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_46;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_140699C20(&b, (void*)&ClientScript_fn_1408B29C0);
+        b.m_pAdapter = (void*)&ScriptAdapter_46;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -915,9 +915,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_140699850(&b, (void*)&W10ClientInit_fn_1408B29F0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_47;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_140699850(&b, (void*)&ClientScript_fn_1408B29F0);
+        b.m_pAdapter = (void*)&ScriptAdapter_47;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -931,9 +931,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_140698220(&b, (void*)&W10ClientInit_fn_1408B2A40);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_48;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_140698220(&b, (void*)&ClientScript_fn_1408B2A40);
+        b.m_pAdapter = (void*)&ScriptAdapter_48;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -944,8 +944,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nFlags = 0;
         b.m_pszScriptName = "GetEntsAlongRay";
         b.m_pszFunction = "ScriptGetEntsAlongRay";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_49;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_49;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -959,9 +959,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_1407A30F0(&b, (void*)&W10ClientInit_fn_1408B2E10);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_50;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1407A30F0(&b, (void*)&ClientScript_fn_1408B2E10);
+        b.m_pAdapter = (void*)&ScriptAdapter_50;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -972,8 +972,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nFlags = 0;
         b.m_pszScriptName = "GetClientEntArrayBySignifier";
         b.m_pszFunction = "ScriptGetClientEntArrayBySignifier";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_51;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_51;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -984,8 +984,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nFlags = 0;
         b.m_pszScriptName = "GetEntArrayByClassAndTargetname";
         b.m_pszFunction = "ScriptGetClientEntArrayClassAndTargetname";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_52;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_52;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -995,13 +995,13 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszScriptName = "GetFreecamPos";
         b.m_pszFunction = "GetFreecamPos";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_53;
+        b.m_pAdapter = (void*)&ScriptAdapter_53;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 3;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1011,13 +1011,13 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszScriptName = "GetFreecamAngles";
         b.m_pszFunction = "GetFreecamAngles";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_54;
+        b.m_pAdapter = (void*)&ScriptAdapter_54;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 3;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1029,11 +1029,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nReturnType = 0;
         b.m_pszFunction = "ReloadClientScriptCallbacks";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_55;
+        b.m_pAdapter = (void*)&ScriptAdapter_55;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1047,9 +1047,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszFunction = "Client_Script_IsBTLoadoutUnlocked";
         b.m_pszReturnType = "bool";
         b.m_nFlags = 0;
-        W10ClientInit_bind_140698220(&b, (void*)&W10ClientInit_fn_1408CECF0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_56;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_140698220(&b, (void*)&ClientScript_fn_1408CECF0);
+        b.m_pAdapter = (void*)&ScriptAdapter_56;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1060,12 +1060,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "Client_Script_Replay_IsEnabled";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_57;
+        b.m_pAdapter = (void*)&ScriptAdapter_57;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1079,9 +1079,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408EEB40(&b, (void*)&W10ClientInit_fn_1408CB500);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_58;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408EEB40(&b, (void*)&ClientScript_fn_1408CB500);
+        b.m_pAdapter = (void*)&ScriptAdapter_58;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1092,8 +1092,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_b28 = 0;
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetPlayerArray )";
         b.m_nFlags = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_59;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_59;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1102,10 +1102,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetPlayerArrayOfTeam )";
         b.m_pszArgTypes = "int team";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_60;
+        b.m_pAdapter = (void*)&ScriptAdapter_60;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1114,10 +1114,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetPlayerArrayOfEnemies )";
         b.m_pszArgTypes = "int team";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_61;
+        b.m_pAdapter = (void*)&ScriptAdapter_61;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1126,10 +1126,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetPlayerArray_Alive )";
         b.m_pszArgTypes = "";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_62;
+        b.m_pAdapter = (void*)&ScriptAdapter_62;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1138,10 +1138,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetPlayerArrayOfTeam_Alive )";
         b.m_pszArgTypes = "int team";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_63;
+        b.m_pAdapter = (void*)&ScriptAdapter_63;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1150,10 +1150,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetPlayerArrayOfEnemies_Alive )";
         b.m_pszArgTypes = "int team";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_64;
+        b.m_pAdapter = (void*)&ScriptAdapter_64;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1162,10 +1162,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetPlayerArray_Pilots )";
         b.m_pszArgTypes = "";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_65;
+        b.m_pAdapter = (void*)&ScriptAdapter_65;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1174,10 +1174,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetPlayerArrayOfTeam_Pilots )";
         b.m_pszArgTypes = "int team";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_66;
+        b.m_pAdapter = (void*)&ScriptAdapter_66;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1186,10 +1186,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetPlayerArrayOfEnemies_Pilots )";
         b.m_pszArgTypes = "int team";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_67;
+        b.m_pAdapter = (void*)&ScriptAdapter_67;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1198,10 +1198,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetPlayerArray_AlivePilots )";
         b.m_pszArgTypes = "";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_68;
+        b.m_pAdapter = (void*)&ScriptAdapter_68;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1210,10 +1210,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetPlayerArrayOfTeam_AlivePilots )";
         b.m_pszArgTypes = "int team";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_69;
+        b.m_pAdapter = (void*)&ScriptAdapter_69;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1222,10 +1222,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetPlayerArrayOfEnemies_AlivePilots )";
         b.m_pszArgTypes = "int team";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_70;
+        b.m_pAdapter = (void*)&ScriptAdapter_70;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1234,10 +1234,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetPlayerDecoyArray )";
         b.m_pszArgTypes = "";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_71;
+        b.m_pAdapter = (void*)&ScriptAdapter_71;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1248,8 +1248,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_b28 = 0;
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetSurvivalLootNearbyPos )";
         b.m_nFlags = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_72;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_72;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1260,8 +1260,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_b28 = 0;
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetSurvivalLootNearbyPlayer )";
         b.m_nFlags = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_73;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_73;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1272,8 +1272,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_b28 = 0;
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetTitanArray )";
         b.m_nFlags = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_74;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_74;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1282,10 +1282,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetTitanArrayOfTeam )";
         b.m_pszArgTypes = "int team";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_75;
+        b.m_pAdapter = (void*)&ScriptAdapter_75;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1294,10 +1294,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetTitanArrayOfEnemies )";
         b.m_pszArgTypes = "int team";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_76;
+        b.m_pAdapter = (void*)&ScriptAdapter_76;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1308,8 +1308,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_b28 = 0;
         b.m_pszFunction = "SHARED_SCRIPT( ScriptGetTitanSoulArray )";
         b.m_nFlags = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_77;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_77;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1323,9 +1323,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "int";
         b.m_pszArgTypes = "int team";
         b.m_nFlags = 0;
-        W10ClientInit_bind_140698D50(&b, (void*)&W10ClientInit_fn_1408CBFE0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_78;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_140698D50(&b, (void*)&ClientScript_fn_1408CBFE0);
+        b.m_pAdapter = (void*)&ScriptAdapter_78;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1336,8 +1336,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_b28 = 0;
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetPlayerArrayEx )";
         b.m_nFlags = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_79;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_79;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1348,12 +1348,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "Client_Script_GetMaxTeamPlayers";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_80;
+        b.m_pAdapter = (void*)&ScriptAdapter_80;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1367,9 +1367,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_140698D50(&b, (void*)&W10ClientInit_fn_1408CC0D0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_81;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_140698D50(&b, (void*)&ClientScript_fn_1408CC0D0);
+        b.m_pAdapter = (void*)&ScriptAdapter_81;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1383,9 +1383,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszFunction = "Client_GetSurfacePropForEntity";
         b.m_pszReturnType = "int";
         b.m_nFlags = 0;
-        W10ClientInit_bind_1407A3AD0(&b, (void*)&W10ClientInit_fn_1408CE710);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_82;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1407A3AD0(&b, (void*)&ClientScript_fn_1408CE710);
+        b.m_pAdapter = (void*)&ScriptAdapter_82;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1399,9 +1399,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_140699850(&b, (void*)&W10ClientInit_fn_1408B19F0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_83;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_140699850(&b, (void*)&ClientScript_fn_1408B19F0);
+        b.m_pAdapter = (void*)&ScriptAdapter_83;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1412,8 +1412,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_b28 = 0;
         b.m_pszFunction = "SHARED_SCRIPT( ScriptGetNPCArray )";
         b.m_nFlags = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_84;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_84;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1422,10 +1422,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( ScriptGetNPCArrayOfTeam )";
         b.m_pszArgTypes = "int team";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_85;
+        b.m_pAdapter = (void*)&ScriptAdapter_85;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1434,10 +1434,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = "array< entity >";
         b.m_pszFunction = "SHARED_SCRIPT( ScriptGetNPCArrayOfEnemies )";
         b.m_pszArgTypes = "int team";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_86;
+        b.m_pAdapter = (void*)&ScriptAdapter_86;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        W10ClientInit_reg(vm, &b, true);
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1448,8 +1448,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_b28 = 0;
         b.m_pszFunction = "SHARED_SCRIPT( ScriptGetNPCArrayEx )";
         b.m_nFlags = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_87;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_87;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1460,8 +1460,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nFlags = 0;
         b.m_pszScriptName = "GetNPCArrayWithSubclassEx";
         b.m_pszFunction = "SHARED_SCRIPT( ScriptGetNPCArrayWithSubclassEx )";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_88;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_88;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1472,8 +1472,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nFlags = 0;
         b.m_pszScriptName = "GetNPCArrayByClass";
         b.m_pszFunction = "SHARED_SCRIPT( ScriptGetNPCArrayByClass )";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_89;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_89;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1484,8 +1484,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nFlags = 0;
         b.m_pszScriptName = "GetNPCArrayByClassAndSubclass";
         b.m_pszFunction = "SHARED_SCRIPT( ScriptGetNPCArrayByClassAndSubclass )";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_90;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_90;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1496,8 +1496,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_b28 = 0;
         b.m_pszFunction = "SHARED_SCRIPT( ScriptGetProjectileArray )";
         b.m_nFlags = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_91;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_91;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1508,8 +1508,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_b28 = 0;
         b.m_pszFunction = "SHARED_SCRIPT( ScriptGetProjectileArrayEx )";
         b.m_nFlags = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_92;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_92;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1523,9 +1523,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408F0560(&b, (void*)&W10ClientInit_fn_1409CD1A0);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_93;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408F0560(&b, (void*)&ClientScript_fn_1409CD1A0);
+        b.m_pAdapter = (void*)&ScriptAdapter_93;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1536,12 +1536,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "Client_Script_BuildingCubeMaps";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_94;
+        b.m_pAdapter = (void*)&ScriptAdapter_94;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1552,20 +1552,20 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nParamCount = 0;
         b.m_pszFunction = "Client_Script_IsTestMap";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10ClientInit_ad_95;
+        b.m_pAdapter = (void*)&ScriptAdapter_95;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10ClientInit_reg(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
-    W10ClientInit_const(vm, "FFADE_IN", 1);
-    W10ClientInit_const(vm, "FFADE_OUT", 2);
-    W10ClientInit_const(vm, "FFADE_INOUT", 3);
-    W10ClientInit_const(vm, "FFADE_MODULATE", 4);
-    W10ClientInit_const(vm, "FFADE_STAYOUT", 8);
-    W10ClientInit_const(vm, "FFADE_PURGE", 16);
-    W10ClientInit_const(vm, "FFADE_NOT_IN_REPLAY", 32);
+    ScriptVM_RegisterConstant(vm, "FFADE_IN", 1);
+    ScriptVM_RegisterConstant(vm, "FFADE_OUT", 2);
+    ScriptVM_RegisterConstant(vm, "FFADE_INOUT", 3);
+    ScriptVM_RegisterConstant(vm, "FFADE_MODULATE", 4);
+    ScriptVM_RegisterConstant(vm, "FFADE_STAYOUT", 8);
+    ScriptVM_RegisterConstant(vm, "FFADE_PURGE", 16);
+    ScriptVM_RegisterConstant(vm, "FFADE_NOT_IN_REPLAY", 32);
     {
         static ScriptFuncBinding b;
         b.m_pszDescription = "Given (player, r, g, b, a, fadeTime, fadeHold, FFADE_ flags), fade the player's screen.";
@@ -1578,9 +1578,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_1408F0710(&b, (void*)&W10ClientInit_fn_1408CE600);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_103;
-        W10ClientInit_reg(vm, &b, false);
+        ClientScript_bind_1408F0710(&b, (void*)&ClientScript_fn_1408CE600);
+        b.m_pAdapter = (void*)&ScriptAdapter_103;
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1591,8 +1591,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_nFlags = 0;
         b.m_pszScriptName = "GetModelViewerList";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetModelViewerList )";
-        b.m_pAdapter = (void*)&W10ClientInit_ad_104;
-        W10ClientInit_reg(vm, &b, true);
+        b.m_pAdapter = (void*)&ScriptAdapter_104;
+        ScriptVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1606,8 +1606,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408CEF60()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10ClientInit_bind_14070AFD0(&b, (void*)&W10ClientInit_fn_1409D5460);
-        b.m_pAdapter = (void*)&W10ClientInit_ad_105;
-        W10ClientInit_reg(g_VM_14D4D9700, &b, false);
+        ClientScript_bind_14070AFD0(&b, (void*)&ClientScript_fn_1409D5460);
+        b.m_pAdapter = (void*)&ScriptAdapter_105;
+        ScriptVM_RegisterFunction(g_VM_14D4D9700, &b, false);
     }
 }

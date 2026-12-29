@@ -4,7 +4,7 @@
 #include <string.h>
 #include "tier0/platform.h"
 
-namespace PredMaps_W10ClientB
+namespace ClientSharedPredMaps
 {
 struct FieldBinding
 {
@@ -82,11 +82,11 @@ extern "C" DataMap g_DataMap_1417227B0;
 extern "C" DataMap g_DataMap_141722A00;
 extern "C" DataMap g_DataMap_141722B60;
 extern "C" DataMap g_DataMap_141722C00;
-} // namespace PredMaps_W10ClientB
+} // namespace ClientSharedPredMaps
 
-using namespace PredMaps_W10ClientB;
+using namespace ClientSharedPredMaps;
 
-// @decomp va=0x1408026e0 symbol=PredMapInit_1408026E0 status=matched name=sub_1408026e0 subsys=client_entities
+// @decomp va=0x1408026e0 symbol=PredMapInit_1408026E0 status=cleaned name=PredMapInit<CEnvWindShared> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1408026E0()
 {
     static InitGuard guard;
@@ -131,7 +131,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1408026E0()
     return &g_DataMap_1417227B0;
 }
 
-// @decomp va=0x1408a1030 symbol=PredMapInit_1408A1030 status=matched name=sub_1408a1030 subsys=client_entities
+// @decomp va=0x1408a1030 symbol=PredMapInit_1408A1030 status=cleaned name=PredMapInit<CTakeDamageInfo> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1408A1030()
 {
     static InitGuard guard;
@@ -169,7 +169,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1408A1030()
     return &g_DataMap_141722B60;
 }
 
-// @decomp va=0x140899d90 symbol=PredMapInit_140899D90 status=matched name=sub_140899d90 subsys=client_entities
+// @decomp va=0x140899d90 symbol=PredMapInit_140899D90 status=cleaned name=PredMapInit<C_Sprite> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140899D90()
 {
     static TypeDesc fields[] = {
@@ -191,7 +191,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140899D90()
     return &g_DataMap_141722A00;
 }
 
-// @decomp va=0x1408985d0 symbol=PredMapInit_1408985D0 status=matched name=sub_1408985d0 subsys=client_entities
+// @decomp va=0x1408985d0 symbol=PredMapInit_1408985D0 status=cleaned name=PredMapInit<SequenceTransitionerLayer> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1408985D0()
 {
     static TypeDesc fields[] = {

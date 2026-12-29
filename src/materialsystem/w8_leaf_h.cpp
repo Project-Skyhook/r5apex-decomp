@@ -100,7 +100,8 @@ extern "C" u16 g_RTBase_141322df8;
 } // namespace W8LeafH
 using namespace W8LeafH;
 
-// @decomp va=0x1403d7770 symbol=CTexture_vfunc_35 status=matched name=CTexture::vfunc_35 subsys=rendering
+// Binds texture handle slot 0 when texture rendering is initialized.
+// @decomp va=0x1403d7770 symbol=CTexture_vfunc_35 status=cleaned name=CTexture::vfunc_35 subsys=rendering
 extern "C" DECOMP_NOINLINE void CTexture_vfunc_35(TextureObj* self, int arg)
 {
     if (g_TexReady_14d3f143c)

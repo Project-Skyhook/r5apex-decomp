@@ -216,7 +216,8 @@ static FORCEINLINE void MFree(void* p)
     a->vtbl->Free(a, p);
 }
 
-// @decomp va=0x140405070 symbol=CopyConvertRT_140405070 status=matched name=sub_140405070 subsys=rendering
+// Copies/scales and pixel-converts a render-target rectangle into outBuf using the specified destination format.
+// @decomp va=0x140405070 symbol=CopyConvertRT_140405070 status=cleaned name=CopyAndConvertRenderTarget subsys=rendering
 extern "C" DECOMP_NOINLINE void CopyConvertRT_140405070(const RectBox* src, const RectBox* dst, u8* outBuf, s32 fmt, u32 dstPitch)
 {
     if (src->w == dst->w && src->h == dst->h)
@@ -253,7 +254,8 @@ extern "C" DECOMP_NOINLINE void CopyConvertRT_140405070(const RectBox* src, cons
     ((void (__fastcall*)(void*))tex->vtbl[2])(tex);
 }
 
-// @decomp va=0x1403dee90 symbol=SyncFrame_1403DEE90 status=matched name=sub_1403dee90 subsys=rendering
+// Flushes the render ring buffer, increments frame generation, and synchronizes according to sync mode (0..3).
+// @decomp va=0x1403dee90 symbol=SyncFrame_1403DEE90 status=cleaned name=SyncRenderFrame subsys=rendering
 extern "C" DECOMP_NOINLINE void SyncFrame_1403DEE90()
 {
     FlushRing_1403DEB90(g_SyncState_1635A7300);

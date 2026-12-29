@@ -6,7 +6,7 @@
 // Damage and grenade indicator script function registrations
 // ---------------------------------------------------------------------------
 
-namespace W10DmgInd
+namespace DamageIndicatorScriptReg
 {
 
 struct ParamVec
@@ -38,39 +38,39 @@ struct ScriptFuncBinding
     ~ScriptFuncBinding();
 };
 
-} // namespace W10DmgInd
+} // namespace DamageIndicatorScriptReg
 
-using namespace W10DmgInd;
+using namespace DamageIndicatorScriptReg;
 
 extern "C"
 {
-    extern void* g_pClientVM_w10dmg;
-    void w10dmg_vec_ensure(ParamVec* v, s32 count);
-    void w10dmg_vec_grow(ParamVec* v, s64 delta);
-    void w10dmg_reg_guts(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
-    void w10dmg_ad_1409c3e40();
-    void w10dmg_ad_1409c3d90();
-    void w10dmg_ad_1409c3c70();
+    extern void* g_pClientScriptVM;
+    void ScriptParamVec_EnsureCapacity(ParamVec* v, s32 count);
+    void ScriptParamVec_Grow(ParamVec* v, s64 delta);
+    void ScriptVM_RegisterBinding(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
+    void ScriptAdapter_1409c3e40();
+    void ScriptAdapter_1409c3d90();
+    void ScriptAdapter_1409c3c70();
 }
 
-static __forceinline void w10dmg_add_param(ParamVec& v, u32 val)
+static __forceinline void ScriptParamVec_AddParam(ParamVec& v, u32 val)
 {
     int index = v.m_nSize;
     s64 required = s64(index + 1) - v.m_nCapacity;
     int current = index;
     if (required > 0)
     {
-        w10dmg_vec_grow(&v, required);
+        ScriptParamVec_Grow(&v, required);
         current = v.m_nSize;
     }
     v.m_nSize = current + 1;
     v.m_pMemory[index] = val;
 }
 
-// @decomp va=0x140976810 symbol=RegisterDamageIndicatorScriptFunctions status=matched name=RegisterDamageIndicatorScriptFunctions subsys=hud_and_rui
+// @decomp va=0x140976810 symbol=RegisterDamageIndicatorScriptFunctions status=cleaned name=RegisterDamageIndicatorScriptFunctions subsys=hud_and_rui
 extern "C" void RegisterDamageIndicatorScriptFunctions()
 {
-    void* vm = g_pClientVM_w10dmg;
+    void* vm = g_pClientScriptVM;
     {
         static ScriptFuncBinding s_dmg_0;
         s_dmg_0.m_ParamVec.m_nCountAndGrow = 1;
@@ -85,11 +85,11 @@ extern "C" void RegisterDamageIndicatorScriptFunctions()
         s_dmg_0.m_pszReturnType = nullptr;
         s_dmg_0.m_pszArgTypes = nullptr;
         s_dmg_0.m_nFlags = 0;
-        w10dmg_vec_ensure(&s_dmg_0.m_ParamVec, 2);
-        w10dmg_add_param(s_dmg_0.m_ParamVec, 3);
-        w10dmg_add_param(s_dmg_0.m_ParamVec, 1);
-        s_dmg_0.m_pAdapter = (void*)&w10dmg_ad_1409c3e40;
-        w10dmg_reg_guts(vm, &s_dmg_0, 0, false, false);
+        ScriptParamVec_EnsureCapacity(&s_dmg_0.m_ParamVec, 2);
+        ScriptParamVec_AddParam(s_dmg_0.m_ParamVec, 3);
+        ScriptParamVec_AddParam(s_dmg_0.m_ParamVec, 1);
+        s_dmg_0.m_pAdapter = (void*)&ScriptAdapter_1409c3e40;
+        ScriptVM_RegisterBinding(vm, &s_dmg_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_dmg_1;
@@ -105,13 +105,13 @@ extern "C" void RegisterDamageIndicatorScriptFunctions()
         s_dmg_1.m_pszArgTypes = nullptr;
         s_dmg_1.m_nFlags = 0;
         s_dmg_1.m_ParamVec.m_nCountAndGrow = 1;
-        w10dmg_vec_ensure(&s_dmg_1.m_ParamVec, 4);
-        w10dmg_add_param(s_dmg_1.m_ParamVec, 0xd);
-        w10dmg_add_param(s_dmg_1.m_ParamVec, 1);
-        w10dmg_add_param(s_dmg_1.m_ParamVec, 1);
-        w10dmg_add_param(s_dmg_1.m_ParamVec, 6);
-        s_dmg_1.m_pAdapter = (void*)&w10dmg_ad_1409c3d90;
-        w10dmg_reg_guts(vm, &s_dmg_1, 0, false, false);
+        ScriptParamVec_EnsureCapacity(&s_dmg_1.m_ParamVec, 4);
+        ScriptParamVec_AddParam(s_dmg_1.m_ParamVec, 0xd);
+        ScriptParamVec_AddParam(s_dmg_1.m_ParamVec, 1);
+        ScriptParamVec_AddParam(s_dmg_1.m_ParamVec, 1);
+        ScriptParamVec_AddParam(s_dmg_1.m_ParamVec, 6);
+        s_dmg_1.m_pAdapter = (void*)&ScriptAdapter_1409c3d90;
+        ScriptVM_RegisterBinding(vm, &s_dmg_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_dmg_2;
@@ -127,9 +127,9 @@ extern "C" void RegisterDamageIndicatorScriptFunctions()
         s_dmg_2.m_pszArgTypes = nullptr;
         s_dmg_2.m_nFlags = 0;
         s_dmg_2.m_ParamVec.m_nCountAndGrow = 1;
-        w10dmg_vec_ensure(&s_dmg_2.m_ParamVec, 1);
-        w10dmg_add_param(s_dmg_2.m_ParamVec, 0xd);
-        s_dmg_2.m_pAdapter = (void*)&w10dmg_ad_1409c3c70;
-        w10dmg_reg_guts(vm, &s_dmg_2, 0, false, false);
+        ScriptParamVec_EnsureCapacity(&s_dmg_2.m_ParamVec, 1);
+        ScriptParamVec_AddParam(s_dmg_2.m_ParamVec, 0xd);
+        s_dmg_2.m_pAdapter = (void*)&ScriptAdapter_1409c3c70;
+        ScriptVM_RegisterBinding(vm, &s_dmg_2, 0, false, false);
     }
 }

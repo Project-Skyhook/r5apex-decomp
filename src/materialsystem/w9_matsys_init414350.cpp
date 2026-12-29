@@ -37,7 +37,8 @@ extern "C" void AllocTex_140412D40(u16* outHandles, s32 count);
 }
 using namespace W9Matsys5;
 
-// @decomp va=0x140414350 symbol=InitTexPages_140414350 status=matched name=sub_140414350 subsys=rendering
+// Allocates the 0x410-entry texture page table, caches ConVar settings, and reserves 42 built-in texture slots.
+// @decomp va=0x140414350 symbol=InitTexPages_140414350 status=cleaned name=InitTexturePages subsys=rendering
 extern "C" DECOMP_NOINLINE void InitTexPages_140414350()
 {
     if (!g_Flag1_14D403230)

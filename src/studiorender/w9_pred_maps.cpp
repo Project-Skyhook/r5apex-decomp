@@ -67,7 +67,7 @@ extern "C" DataMap g_DataMap_1417229C0;
 
 using namespace PredMaps_W9Anim;
 
-// @decomp va=0x1407e68d0 symbol=PredMapInit_1407E68D0 status=matched name=sub_1407e68d0 subsys=animation
+// @decomp va=0x1407e68d0 symbol=PredMapInit_1407E68D0 status=cleaned name=CBaseViewModel_InitPredMap subsys=animation
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1407E68D0()
 {
     static TypeDesc fields[] = {
@@ -116,7 +116,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1407E68D0()
     return &g_DataMap_141722870;
 }
 
-// @decomp va=0x1407ea3a0 symbol=PredMapInit_1407EA3A0 status=matched name=sub_1407ea3a0 subsys=animation
+// @decomp va=0x1407ea3a0 symbol=PredMapInit_1407EA3A0 status=cleaned name=CBeam_InitPredMap subsys=animation
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1407EA3A0()
 {
     static TypeDesc fields[] = {
@@ -147,7 +147,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1407EA3A0()
     return &g_DataMap_141722940;
 }
 
-// @decomp va=0x1407f2d80 symbol=PredMapInit_1407F2D80 status=matched name=sub_1407f2d80 subsys=animation
+// @decomp va=0x1407f2d80 symbol=PredMapInit_1407F2D80 status=cleaned name=CPropDoor_InitPredMap subsys=animation
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1407F2D80()
 {
     static TypeDesc fields[] = {
@@ -171,7 +171,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1407F2D80()
     return &g_DataMap_141722770;
 }
 
-// @decomp va=0x1407dd9a0 symbol=PredMapInit_1407DD9A0 status=matched name=sub_1407dd9a0 subsys=animation
+// @decomp va=0x1407dd9a0 symbol=PredMapInit_1407DD9A0 status=cleaned name=CBaseGrenade_InitPredMap subsys=animation
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1407DD9A0()
 {
     static TypeDesc fields[] = {
@@ -189,7 +189,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1407DD9A0()
     return &g_DataMap_1417227F0;
 }
 
-// @decomp va=0x1407eede0 symbol=PredMapInit_1407EEDE0 status=matched name=sub_1407eede0 subsys=animation
+// @decomp va=0x1407eede0 symbol=PredMapInit_1407EEDE0 status=cleaned name=CCollisionProperty_InitPredMap subsys=animation
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1407EEDE0()
 {
     static TypeDesc fields[] = {

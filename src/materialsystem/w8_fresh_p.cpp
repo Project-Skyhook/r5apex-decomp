@@ -308,7 +308,8 @@ static FORCEINLINE void* GetTexUAV(u16 handle)
     return p;
 }
 
-// @decomp va=0x1403f1eb0 symbol=InitBufSet3_1403F1EB0 status=matched name=sub_1403f1eb0 subsys=rendering
+// Allocates a header buffer and three structured buffers with SRV/UAV views for BufSet3f1.
+// @decomp va=0x1403f1eb0 symbol=InitBufSet3_1403F1EB0 status=cleaned name=InitStructuredBufferSet3 subsys=rendering
 extern "C" DECOMP_NOINLINE void InitBufSet3_1403F1EB0(BufSet3f1* out, const SrcDesc3f1* src)
 {
     out->hdr = AllocHlBuf_1403EF6E0(0x10, 0, 2);
@@ -317,7 +318,8 @@ extern "C" DECOMP_NOINLINE void InitBufSet3_1403F1EB0(BufSet3f1* out, const SrcD
     CreateStructBuf(src->count, (u32)src->strideC << 2, nullptr, &out->buf18, nullptr, &out->srv30, &out->uav48);
 }
 
-// @decomp va=0x1403f21e0 symbol=UpdateHolder_1403F21E0 status=matched name=sub_1403f21e0 subsys=rendering
+// Uploads dirty source data, rebuilds BufSet3f1 when generation advances, and updates GPU descriptor subresources.
+// @decomp va=0x1403f21e0 symbol=UpdateHolder_1403F21E0 status=cleaned name=UpdateStructuredBufferHolder subsys=rendering
 extern "C" DECOMP_NOINLINE void UpdateHolder_1403F21E0(void* unused, Holder3f2* h, u16 slotIdx)
 {
     void* glob = g_GlobalSys_1421DF470;
@@ -364,7 +366,8 @@ extern "C" DECOMP_NOINLINE void UpdateHolder_1403F21E0(void* unused, Holder3f2* 
     }
 }
 
-// @decomp va=0x140404ed0 symbol=CaptureGdiScreen_140404ED0 status=matched name=sub_140404ed0 subsys=rendering
+// Captures the game window via GDI StretchBlt + GetDIBits into g_CapDstBuf as 24-bit RGB.
+// @decomp va=0x140404ed0 symbol=CaptureGdiScreen_140404ED0 status=cleaned name=CaptureGdiScreen subsys=rendering
 extern "C" DECOMP_NOINLINE void CaptureGdiScreen_140404ED0()
 {
     void* hdc = g_GetDC_141296DB0(g_Hwnd_1671FC5B0);

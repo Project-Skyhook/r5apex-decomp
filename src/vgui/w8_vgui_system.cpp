@@ -89,7 +89,7 @@ extern "C"
     void w8sys_kv_save_to_file(KeyValues* kv, IFileSystem* pFS, void* hFile, int a, int b);
 }
 
-// @decomp va=0x1405128d0 symbol=W8_CSystem_SaveUserConfigFile status=matched name=CSystem::SaveUserConfigFile subsys=vgui_and_input
+// @decomp va=0x1405128d0 symbol=W8_CSystem_SaveUserConfigFile status=cleaned name=CSystem::SaveUserConfigFile subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_CSystem_SaveUserConfigFile(CSystem* self)
 {
     KeyValues* kv = self->m_pUserConfigData;
@@ -103,7 +103,7 @@ extern "C" DECOMP_NOINLINE void W8_CSystem_SaveUserConfigFile(CSystem* self)
     pFS->Close(f);
 }
 
-// @decomp va=0x140511fa0 symbol=W8_CSystem_GetClipboardTextW status=matched name=CSystem::GetClipboardText subsys=vgui_and_input
+// @decomp va=0x140511fa0 symbol=W8_CSystem_GetClipboardTextW status=cleaned name=CSystem::GetClipboardText subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE s64 W8_CSystem_GetClipboardTextW(CSystem* self, s64 offset, wchar_t* buf, s64 bufLen)
 {
     s64 count = 0;

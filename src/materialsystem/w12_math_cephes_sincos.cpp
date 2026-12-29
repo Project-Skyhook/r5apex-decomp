@@ -68,7 +68,7 @@ static __forceinline float FastSinf(float x)
     return _mm_cvtss_f32(_mm_castsi128_ps(_mm_shuffle_epi32(_mm_castps_si128(sc), 0x55)));
 }
 
-// @decomp va=0x14042e810 symbol=QuatFromAxisAngleDeg_14042E810 status=matched name=sub_14042e810 subsys=rendering
+// @decomp va=0x14042e810 symbol=QuatFromAxisAngleDeg_14042E810 status=cleaned name=QuatFromAxisAngleDeg subsys=rendering
 extern "C" void QuatFromAxisAngleDeg_14042E810(const float* axis, float angleDeg, float* outQuat)
 {
     float s, c;
@@ -79,7 +79,7 @@ extern "C" void QuatFromAxisAngleDeg_14042E810(const float* axis, float angleDeg
     outQuat[3] = c;
 }
 
-// @decomp va=0x14042d5b0 symbol=RotateVecZDeg_14042D5B0 status=matched name=sub_14042d5b0 subsys=rendering
+// @decomp va=0x14042d5b0 symbol=RotateVecZDeg_14042D5B0 status=cleaned name=RotateVecZDeg subsys=rendering
 extern "C" void RotateVecZDeg_14042D5B0(const Vec3W12* pIn, float angleDeg, Vec3W12* pOut)
 {
     if (pIn == pOut)
@@ -98,7 +98,7 @@ extern "C" void RotateVecZDeg_14042D5B0(const Vec3W12* pIn, float angleDeg, Vec3
     pOut->z = pIn->z;
 }
 
-// @decomp va=0x140430a30 symbol=RandomPointInUnitDisk_140430A30 status=matched name=sub_140430a30 subsys=rendering
+// @decomp va=0x140430a30 symbol=RandomPointInUnitDisk_140430A30 status=cleaned name=RandomPointInUnitDisk subsys=rendering
 extern "C" float RandomPointInUnitDisk_140430A30(Vec2W12* pOut, IUniformRandomStreamW12* pStream)
 {
     float r = powf(pStream->RandomFloat(0.0f, 1.0f), 0.5f);
@@ -110,7 +110,7 @@ extern "C" float RandomPointInUnitDisk_140430A30(Vec2W12* pOut, IUniformRandomSt
     return r;
 }
 
-// @decomp va=0x14042e120 symbol=QuaternionScaleAngle_14042E120 status=matched name=sub_14042e120 subsys=rendering
+// @decomp va=0x14042e120 symbol=QuaternionScaleAngle_14042E120 status=cleaned name=QuaternionScaleAngle subsys=rendering
 extern "C" void QuaternionScaleAngle_14042E120(const QuatW12* pIn, float flScale, QuatW12* pOut)
 {
     float x = pIn->x, y = pIn->y, z = pIn->z;

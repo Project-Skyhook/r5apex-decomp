@@ -42,7 +42,7 @@ extern "C" CriticalSection g_BufferLock_163F0F380;
 extern "C" u64 g_BufferSlots_1671FD000[313];
 extern "C" u64 g_FullSlotGroups_1671FD9C8[5];
 extern "C" u32 RenderImpl_140409230(u64);
-extern "C" void CreateBufferView_140407F90(void*, void**);
+extern "C" void sub_140407f90(void*, void**);
 extern "C" __declspec(dllimport) void EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(CriticalSection*);
 
@@ -109,7 +109,7 @@ extern "C" DECOMP_NOINLINE bool CreateRenderBuffer_140408020(
     void* buffer = result >= 0 ? input : nullptr;
     if (buffer)
     {
-        CreateBufferView_140407F90(buffer, &state->view);
+        sub_140407f90(buffer, &state->view);
         state->flags = flags;
         state->count = count;
         state->stride = static_cast<u16>(stride);

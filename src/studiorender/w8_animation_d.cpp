@@ -138,7 +138,8 @@ struct ParentNode
 } // namespace W8AnimationD
 using namespace W8AnimationD;
 
-// @decomp va=0x1407ce580 symbol=HasEntityInLists_7ce580 status=matched name=sub_1407ce580 subsys=animation
+// Returns true if target matches any resolved entity handle in listA[9] or listB[6].
+// @decomp va=0x1407ce580 symbol=HasEntityInLists_7ce580 status=cleaned name=HasEntityInHandleLists subsys=animation
 extern "C" DECOMP_NOINLINE bool HasEntityInLists_7ce580(HandleList15* self, void* target)
 {
     if (!target)
@@ -159,7 +160,8 @@ extern "C" DECOMP_NOINLINE bool HasEntityInLists_7ce580(HandleList15* self, void
     return false;
 }
 
-// @decomp va=0x1407d6f10 symbol=FindNameIndex_7d6f10 status=matched name=sub_1407d6f10 subsys=animation
+// Linear search over NameTable entries comparing up to 32 bytes; returns index or -1.
+// @decomp va=0x1407d6f10 symbol=FindNameIndex_7d6f10 status=cleaned name=FindNameIndex32 subsys=animation
 extern "C" DECOMP_NOINLINE int FindNameIndex_7d6f10(NameTable* self, const char* target)
 {
     int count = self->count;

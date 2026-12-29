@@ -1,6 +1,7 @@
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
+#include <new>
 
 namespace
 {
@@ -27,6 +28,7 @@ struct TextureTree
     Node* nodes;
     u8 reserved[16];
     u16 root;
+    u16 size;
 };
 
 struct MaterialSystem
@@ -51,10 +53,37 @@ extern "C" CommandBuffer* (*g_pfnReserve_14C1DF318)(void (*)(CommandBuffer*), u3
 extern "C" void (*g_pfnCommit_14C1DF328)(u32);
 extern "C" CommandBuffer* Reserve_1403DE660(void (*)(CommandBuffer*), u32, u32);
 extern "C" void Commit_1403DF1B0(u32);
-extern "C" void Play_14026AA50(CommandBuffer*);
+extern "C" void IssueQueuedCall_14026AA50(CommandBuffer*);
 extern "C" void Play_1403AB240(CommandBuffer*);
 extern "C" void ResetDrawState_14041AAF0();
 extern "C" void SetMaterialMode_1401B3280(u8);
+
+extern "C" void ResetMaterialPipeline_1403C0480();
+extern "C" void ResetShaderState_140418420();
+extern "C" void ProcessMaterialSnapshot_1403AC890(Texture**, u32);
+struct Allocator
+{
+    void** methods;
+};
+struct MaterialSnapshotAllocation {};
+extern "C" Allocator* g_pMemAlloc_14D40B538;
+extern "C" Allocator* CreateGlobalMemAlloc();
+
+FORCEINLINE Allocator* GetAllocator()
+{
+    auto* allocator = g_pMemAlloc_14D40B538;
+    if (!allocator)
+        g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc();
+    return allocator;
+}
+
+FORCEINLINE void QueueTask(void (*task)())
+{
+    auto* buffer = g_pfnReserve_14C1DF318(IssueQueuedCall_14026AA50, sizeof(task), sizeof(task) - 1);
+    *reinterpret_cast<void (**)()>(buffer->data + buffer->offset) = task;
+    g_pfnCommit_14C1DF328(sizeof(task));
+}
+
 
 struct Context
 {
@@ -99,7 +128,7 @@ FORCEINLINE u16 NextTexture(TextureTree* tree, u16 index)
 // @decomp va=0x1403c00d0 symbol=ReloadMaterialRenderState_1403C00D0 status=matched name=CMaterialSystem::vfunc_94 subsys=rendering
 extern "C" DECOMP_NOINLINE void ReloadMaterialRenderState_1403C00D0(MaterialSystem* self)
 {
-    auto* reset = g_pfnReserve_14C1DF318(Play_14026AA50, sizeof(&ResetDrawState_14041AAF0), sizeof(&ResetDrawState_14041AAF0) - 1);
+    auto* reset = g_pfnReserve_14C1DF318(IssueQueuedCall_14026AA50, sizeof(&ResetDrawState_14041AAF0), sizeof(&ResetDrawState_14041AAF0) - 1);
     *reinterpret_cast<void (**)()>(reset->data + reset->offset) = ResetDrawState_14041AAF0;
     g_pfnCommit_14C1DF328(sizeof(&ResetDrawState_14041AAF0));
 
@@ -142,3 +171,76 @@ extern "C" DECOMP_NOINLINE void ReleaseMaterialRenderState_1403C02A0(MaterialSys
     }
     RefreshRenderTargets_1403E63F0();
 }
+
+// @decomp va=0x1403c09f0 symbol=ReloadResidentMaterials_1403C09F0 status=matched name=CMaterialSystem::vfunc_98 subsys=rendering
+extern "C" DECOMP_NOINLINE void ReloadResidentMaterials_1403C09F0(MaterialSystem* self, void (*prepare)())
+{
+    auto* tree = &self->textures;
+    for (u16 index = Leftmost(tree, tree->root); index != 0xffff; index = NextTexture(tree, index))
+    {
+        auto* material = self->textures.nodes[index].texture;
+        if (reinterpret_cast<int (*)(Texture*)>(material->methods[0x420 / 8])(material) > 0 &&
+            !reinterpret_cast<bool (*)(Texture*)>(material->methods[0x458 / 8])(material))
+            goto reload;
+    }
+    return;
+
+reload:
+    for (u16 index = Leftmost(tree, tree->root); index != 0xffff; index = NextTexture(tree, index))
+    {
+        auto* material = self->textures.nodes[index].texture;
+        if (reinterpret_cast<int (*)(Texture*)>(material->methods[0x420 / 8])(material) > 0)
+        {
+            if (prepare)
+                prepare();
+            reinterpret_cast<void (*)(Texture*)>(material->methods[0x298 / 8])(material);
+        }
+    }
+}
+
+FORCEINLINE void* operator new[](size_t bytes, MaterialSnapshotAllocation) noexcept
+{
+    auto* allocator = GetAllocator();
+    return reinterpret_cast<void* (*)(Allocator*, size_t)>(allocator->methods[1])(allocator, bytes);
+}
+
+// @decomp va=0x1403c04c0 symbol=PurgeUnusedMaterials_1403C04C0 status=matched name=CMaterialSystem::vfunc_96 subsys=rendering
+extern "C" DECOMP_NOINLINE void PurgeUnusedMaterials_1403C04C0(MaterialSystem* self)
+{
+    auto* tree = &self->textures;
+    bool anyPurged = false;
+    bool purged;
+    do
+    {
+        purged = false;
+        for (u16 index = Leftmost(tree, tree->root); index != 0xffff;)
+        {
+            auto* material = self->textures.nodes[index].texture;
+            index = NextTexture(tree, index);
+            if (!reinterpret_cast<int (*)(Texture*)>(material->methods[0x418 / 8])(material))
+            {
+                anyPurged = true;
+                purged = true;
+                reinterpret_cast<void (*)(Texture*)>(material->methods[0x2d8 / 8])(material);
+            }
+        }
+    } while (purged);
+
+    if (ContextMode_14171A9B4 < 2 && anyPurged)
+    {
+        QueueTask(ResetMaterialPipeline_1403C0480);
+        if (self->textures.size)
+        {
+            u32 count = 0;
+            auto** materials = new (MaterialSnapshotAllocation{}) Texture*[self->textures.size];
+            for (u16 index = Leftmost(tree, tree->root); index != 0xffff; index = NextTexture(tree, index))
+                materials[count++] = self->textures.nodes[index].texture;
+            ProcessMaterialSnapshot_1403AC890(materials, count);
+            auto* allocator = GetAllocator();
+            reinterpret_cast<void (*)(Allocator*, void*)>(allocator->methods[5])(allocator, materials);
+        }
+        QueueTask(ResetShaderState_140418420);
+    }
+    RefreshRenderTargets_1403E63F0();
+}
+

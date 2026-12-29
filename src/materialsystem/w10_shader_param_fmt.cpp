@@ -23,7 +23,9 @@ extern "C" int  V_snprintf_14047CBE0(char* pDest, size_t maxLen, const char* pFo
 
 using namespace W10ShaderParamFmt;
 
-// @decomp va=0x1403dd040 symbol=FormatShaderParamValue_1403DD040 status=matched name=sub_1403dd040 subsys=rendering
+// Formats a shader parameter value (int, float, vec2/3/4, 2x3, 4x4 matrix, or named resource/string)
+// into a static 1024-byte formatting buffer.
+// @decomp va=0x1403dd040 symbol=FormatShaderParamValue_1403DD040 status=cleaned name=FormatShaderParamValue subsys=rendering
 extern "C" DECOMP_NOINLINE const char* FormatShaderParamValue_1403DD040(const ShaderParamInfo* pInfo, const void* pValue)
 {
     switch (pInfo->m_nType)

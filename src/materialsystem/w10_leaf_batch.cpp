@@ -10,7 +10,8 @@ extern "C" u64 g_FormatMasks_1413626D0[];
 
 using namespace W10LeafBatch;
 
-// @decomp va=0x14041b460 symbol=ResolveFormatMask_14041B460 status=matched name=sub_14041b460 subsys=rendering
+// Resolves supported DXGI format capability mask bits for fmtIdx and optionally writes the mode (0..3).
+// @decomp va=0x14041b460 symbol=ResolveFormatMask_14041B460 status=cleaned name=ResolveFormatMask subsys=rendering
 extern "C" DECOMP_NOINLINE u64 ResolveFormatMask_14041B460(u8 fmtIdx, u32 flags, u32* pOutMode)
 {
     u64 mask = 3ULL;

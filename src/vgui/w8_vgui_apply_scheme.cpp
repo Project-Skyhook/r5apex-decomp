@@ -180,7 +180,7 @@ extern "C"
     void w8as_listview_item_update(ListViewItemObj* self);
 }
 
-// @decomp va=0x14049b0f0 symbol=W8_ComboBoxButton_ApplyScheme status=matched name=vgui::ComboBoxButton::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x14049b0f0 symbol=W8_ComboBoxButton_ApplyScheme status=cleaned name=vgui::ComboBoxButton::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_ComboBoxButton_ApplyScheme(ComboBoxButtonObj* self, IScheme* pScheme)
 {
     w8as_button_apply_scheme(self, pScheme);
@@ -203,7 +203,7 @@ extern "C" DECOMP_NOINLINE void W8_ComboBoxButton_ApplyScheme(ComboBoxButtonObj*
     self->m_disabledBg = self->GetSchemeColor("ComboBoxButton.DisabledBgColor", pScheme);
 }
 
-// @decomp va=0x1404e3660 symbol=W8_ScrollBarButton_ApplyScheme status=matched name=ScrollBarButton::vfunc_94 subsys=vgui_and_input
+// @decomp va=0x1404e3660 symbol=W8_ScrollBarButton_ApplyScheme status=cleaned name=vgui::ScrollBarButton::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_ScrollBarButton_ApplyScheme(PanelBase* self, IScheme* pScheme)
 {
     w8as_button_apply_scheme(self, pScheme);
@@ -225,7 +225,7 @@ extern "C" DECOMP_NOINLINE void W8_ScrollBarButton_ApplyScheme(PanelBase* self, 
         self->GetSchemeColor("ScrollBarButton.DepressedBgColor", pScheme));
 }
 
-// @decomp va=0x1404b7ab0 symbol=W8_ListViewItem_ApplyScheme status=matched name=vgui::ListViewItem::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x1404b7ab0 symbol=W8_ListViewItem_ApplyScheme status=cleaned name=vgui::ListViewItem::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_ListViewItem_ApplyScheme(ListViewItemObj* self, IScheme* pScheme)
 {
     w8as_label_apply_scheme(self, pScheme);
@@ -241,7 +241,7 @@ extern "C" DECOMP_NOINLINE void W8_ListViewItem_ApplyScheme(ListViewItemObj* sel
     w8as_listview_item_update(self);
 }
 
-// @decomp va=0x140493180 symbol=W8_BuildModeDialog_ApplyScheme status=matched name=vgui::BuildModeDialog::vfunc_94 subsys=vgui_and_input
+// @decomp va=0x140493180 symbol=W8_BuildModeDialog_ApplyScheme status=cleaned name=vgui::BuildModeDialog::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_BuildModeDialog_ApplyScheme(BuildModeDialogObj* self, IScheme* pScheme)
 {
     w8as_frame_apply_scheme(self, pScheme);

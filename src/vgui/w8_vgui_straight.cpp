@@ -170,7 +170,7 @@ extern "C"
     void w8vs_anim_submit(void* anim, void* panel, int type, AnimCmdColor* cmd);
 }
 
-// @decomp va=0x1404a3260 symbol=W8_FrameButton_ApplyScheme status=matched name=vgui::FrameButton::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x1404a3260 symbol=W8_FrameButton_ApplyScheme status=cleaned name=vgui::FrameButton::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_FrameButton_ApplyScheme(FrameButtonObj* self, IScheme* pScheme)
 {
     w8vs_button_apply_scheme(self, pScheme);
@@ -184,7 +184,7 @@ extern "C" DECOMP_NOINLINE void W8_FrameButton_ApplyScheme(FrameButtonObj* self,
     self->SetDepressed(self->m_bEnabled);
 }
 
-// @decomp va=0x1404d8bd0 symbol=W8_RadioImage_ApplyScheme status=matched name=RadioImage::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x1404d8bd0 symbol=W8_RadioImage_ApplyScheme status=cleaned name=vgui::RadioImage::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void W8_RadioImage_ApplyScheme(RadioImageObj* self, IScheme* pScheme, bool bProp)
 {
     self->m_bgCol = self->m_pParent->GetSchemeColorDef("CheckButton.BgColor", Color32(150, 150, 150, 0), pScheme);

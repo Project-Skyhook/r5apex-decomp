@@ -139,7 +139,8 @@ extern "C" void NotifyFlag_1405C8440(EntSubObj* sub, u16 idx, u8 flag);
 }
 using namespace W8FreshU;
 
-// @decomp va=0x1407caf10 symbol=LookupSeqChecked_1407CAF10 status=matched name=sub_1407caf10 subsys=animation
+// Lazily initializes studio header, validates sequence index bounds, and forwards to LookupSeq.
+// @decomp va=0x1407caf10 symbol=LookupSeqChecked_1407CAF10 status=cleaned name=LookupSequenceChecked subsys=animation
 extern "C" DECOMP_NOINLINE s32 LookupSeqChecked_1407CAF10(ModelEnt* self, s32 idx, void* out)
 {
     if (!self->hdr10e0 && self->inner10.vtbl->Get58(&self->inner10))

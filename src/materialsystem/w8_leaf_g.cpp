@@ -190,7 +190,8 @@ extern "C" int g_Mode_14171a9b4;
 } // namespace W8LeafG
 using namespace W8LeafG;
 
-// @decomp va=0x1403ca510 symbol=CMaterialSystem_vfunc_147 status=matched name=CMaterialSystem::vfunc_147 subsys=rendering
+// Subtracts the active scissor/view ref value from *out when both ref dimensions are positive.
+// @decomp va=0x1403ca510 symbol=CMaterialSystem_vfunc_147 status=cleaned name=CMaterialSystem::vfunc_147 subsys=rendering
 extern "C" DECOMP_NOINLINE void CMaterialSystem_vfunc_147(void* self, int a, int* out)
 {
     (void)self;
@@ -199,7 +200,8 @@ extern "C" DECOMP_NOINLINE void CMaterialSystem_vfunc_147(void* self, int a, int
     *out -= valid ? static_cast<int>(g_RefVal_1671fc5bc) : 0;
 }
 
-// @decomp va=0x1403cf270 symbol=CMatQueuedRenderContext_vfunc_136 status=matched name=CMatQueuedRenderContext::vfunc_136 subsys=rendering
+// Returns the active ref value when both ref dimensions are positive, otherwise 0.
+// @decomp va=0x1403cf270 symbol=CMatQueuedRenderContext_vfunc_136 status=cleaned name=CMatQueuedRenderContext::vfunc_136 subsys=rendering
 extern "C" DECOMP_NOINLINE u32 CMatQueuedRenderContext_vfunc_136(void* self)
 {
     (void)self;
@@ -207,7 +209,8 @@ extern "C" DECOMP_NOINLINE u32 CMatQueuedRenderContext_vfunc_136(void* self)
     return valid ? g_RefVal_1671fc5bc : 0;
 }
 
-// @decomp va=0x1403f08b0 symbol=UpdateResSlot_1403f08b0 status=matched name=sub_1403f08b0 subsys=rendering
+// Dispatches D3D11 context vtable slot 0x78 on the masked resource slot (idx & 0x7FF).
+// @decomp va=0x1403f08b0 symbol=UpdateResSlot_1403f08b0 status=cleaned name=UpdateResourceSlot subsys=rendering
 extern "C" DECOMP_NOINLINE void UpdateResSlot_1403f08b0(u32 idx)
 {
     typedef void (*Fn)(IObj*, void*, u32);
@@ -215,7 +218,8 @@ extern "C" DECOMP_NOINLINE void UpdateResSlot_1403f08b0(u32 idx)
         g_pD3D11Ctx_14d3f7f10, g_ResSlots_167198980[idx & 0x7FFu].ptr, 0);
 }
 
-// @decomp va=0x1403da760 symbol=CTexture_vfunc_44 status=matched name=CTexture::vfunc_44 subsys=rendering
+// Returns the last texture handle via vtable slot 0x158 when flag 0x10000 is set and handleCount >= 1.
+// @decomp va=0x1403da760 symbol=CTexture_vfunc_44 status=cleaned name=CTexture::vfunc_44 subsys=rendering
 extern "C" DECOMP_NOINLINE u16 CTexture_vfunc_44(TextureObj* self)
 {
     if (!(self->flags14 & 0x10000u))
@@ -227,7 +231,8 @@ extern "C" DECOMP_NOINLINE u16 CTexture_vfunc_44(TextureObj* self)
     return reinterpret_cast<Fn>(self->vtbl[0x158 / 8])(self, static_cast<int>(n) - 1);
 }
 
-// @decomp va=0x1403df250 symbol=CommitInline_1403df250 status=matched name=sub_1403df250 subsys=rendering
+// Advances the inline command-buffer head by bytes and atomically adds the delta to the tail counter.
+// @decomp va=0x1403df250 symbol=CommitInline_1403df250 status=cleaned name=CommitInlineCommandBytes subsys=rendering
 extern "C" DECOMP_NOINLINE void CommitInline_1403df250(int bytes)
 {
     int head = g_CommitHead_1635a7310;
@@ -238,7 +243,8 @@ extern "C" DECOMP_NOINLINE void CommitInline_1403df250(int bytes)
     _InterlockedExchangeAdd64(&g_CommitTail_1635a7318, delta);
 }
 
-// @decomp va=0x1403d7820 symbol=CTexture_vfunc_14 status=matched name=CTexture::vfunc_14 subsys=rendering
+// Atomically increments texture refcount and optionally sets the usage-bit counter at +0x20.
+// @decomp va=0x1403d7820 symbol=CTexture_vfunc_14 status=cleaned name=CTexture::vfunc_14 subsys=rendering
 extern "C" DECOMP_NOINLINE void CTexture_vfunc_14(TextureObj* self, int bit)
 {
     if (bit != -1)
@@ -246,7 +252,8 @@ extern "C" DECOMP_NOINLINE void CTexture_vfunc_14(TextureObj* self, int bit)
     _InterlockedIncrement(&self->refCount1C);
 }
 
-// @decomp va=0x1403d7850 symbol=CTexture_vfunc_15 status=matched name=CTexture::vfunc_15 subsys=rendering
+// Atomically decrements texture refcount and optionally decrements the usage-bit counter at +0x20.
+// @decomp va=0x1403d7850 symbol=CTexture_vfunc_15 status=cleaned name=CTexture::vfunc_15 subsys=rendering
 extern "C" DECOMP_NOINLINE void CTexture_vfunc_15(TextureObj* self, int bit)
 {
     if (bit != -1)
@@ -254,7 +261,8 @@ extern "C" DECOMP_NOINLINE void CTexture_vfunc_15(TextureObj* self, int bit)
     _InterlockedDecrement(&self->refCount1C);
 }
 
-// @decomp va=0x1403d7790 symbol=CTexture_vfunc_34 status=matched name=CTexture::vfunc_34 subsys=rendering
+// Binds texture handle at index idx when texture rendering is initialized.
+// @decomp va=0x1403d7790 symbol=CTexture_vfunc_34 status=cleaned name=CTexture::vfunc_34 subsys=rendering
 extern "C" DECOMP_NOINLINE void CTexture_vfunc_34(TextureObj* self, int arg, int idx)
 {
     if (g_TexReady_14d3f143c)

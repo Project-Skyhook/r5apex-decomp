@@ -155,7 +155,7 @@ static FORCEINLINE PairF MakePair(float a, float b)
 } // namespace W8ShaderVfunc11A
 using namespace W8ShaderVfunc11A;
 
-// @decomp va=0x140424a70 symbol=TSAA_vfunc_11 status=matched name=TSAA::CShader::vfunc_11 subsys=rendering
+// @decomp va=0x140424a70 symbol=TSAA_vfunc_11 status=cleaned name=TSAA::CShader::vfunc_11 subsys=rendering
 extern "C" DECOMP_NOINLINE void TSAA_vfunc_11(void* self, ShaderParams* p, DrawCtxPtr* ctx)
 {
     (void)self;

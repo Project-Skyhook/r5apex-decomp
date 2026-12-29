@@ -202,7 +202,8 @@ static FORCEINLINE TlsBufState* GetTlsBuf()
 }
 using namespace W8FreshL;
 
-// @decomp va=0x140447f60 symbol=DumpRegContext_140447F60 status=matched name=sub_140447f60 subsys=rendering
+// Dumps all x64 GPRs, RIP, and XMM0..XMM15 from an exception/register context.
+// @decomp va=0x140447f60 symbol=DumpRegContext_140447F60 status=cleaned name=DumpRegisterContext subsys=rendering
 extern "C" DECOMP_NOINLINE void DumpRegContext_140447F60(void* out, const RegDumpCtx* ctx)
 {
     DumpU64_140447DC0(out, "rax", ctx->rax);

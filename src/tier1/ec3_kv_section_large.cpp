@@ -5,15 +5,23 @@ namespace
 {
 struct FileSystem
 {
-    virtual int Read(void*, int, void*) = 0;
-    virtual int Write(const void*, int, void*) = 0;
+    virtual int Read(void*, size_t, void*) = 0;
+    virtual int Write(const void*, size_t, void*) = 0;
 };
 struct KeyValues
 {
     byte pad[3];
     byte nameLow;
-    byte fields[38];
+    byte pad2[4];
+    const char* text;
+    const wchar_t* wide;
+    union { int integer; float number; };
+    byte pad3[12];
+    signed char type;
+    byte flags;
     u16 nameHigh;
+    KeyValues* peer;
+    KeyValues* child;
 };
 struct Buffer;
 struct Symbols
@@ -21,7 +29,7 @@ struct Symbols
     void** vtable;
 };
 extern "C" Symbols g_Symbols_141F105C0;
-extern "C" void Put_14047EC90(Buffer*, const void*, int);
+extern "C" void Put_14047EC90(Buffer*, const void*, size_t);
 extern "C" void WriteEscaped_140473A50(KeyValues*, FileSystem*, void*, Buffer*, const char*);
 extern "C" void WriteChildren_140473D60(KeyValues*, FileSystem*, void*, Buffer*, int);
 
@@ -40,6 +48,7 @@ static DECOMP_NOINLINE void WriteIndent(KeyValues*, FileSystem* fs, void* file, 
         Write(fs, file, buffer, "\t");
 }
 }
+
 
 // @decomp va=0x140473ba0 symbol=KeyValues_WriteSection status=matched name=sub_140473ba0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void KeyValues_WriteSection(KeyValues* self, FileSystem* fs, void* file, Buffer* buffer, int level)

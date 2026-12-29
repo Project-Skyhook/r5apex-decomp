@@ -201,7 +201,8 @@ extern "C" void SetDiv_140408d00(u32, void*);
 } // namespace W8LeafF
 using namespace W8LeafF;
 
-// @decomp va=0x140443900 symbol=ScanTokenIdent_140443900 status=matched name=sub_140443900 subsys=rendering
+// Scans a single '%' token or an ASCII alphanumeric identifier into out->text and returns its length.
+// @decomp va=0x140443900 symbol=ScanTokenIdent_140443900 status=cleaned name=ScanTokenIdent subsys=rendering
 extern "C" DECOMP_NOINLINE int ScanTokenIdent_140443900(TokenBuf* out, const char* src)
 {
     int n = 0;

@@ -6,7 +6,7 @@
 // RegisterUISoundFunctions script function registrations
 // ---------------------------------------------------------------------------
 
-namespace W9UISound
+namespace UISoundScriptReg
 {
 
 struct ParamVec
@@ -38,44 +38,44 @@ struct ScriptFuncBinding
     ~ScriptFuncBinding();
 };
 
-} // namespace W9UISound
+} // namespace UISoundScriptReg
 
-using namespace W9UISound;
+using namespace UISoundScriptReg;
 
 extern "C"
 {
-    extern void* g_pVM_w9uis;
-    void w9uis_vec_ensure(ParamVec* v, s32 count);
-    void w9uis_vec_grow(ParamVec* v, s64 delta);
-    void w9uis_reg_guts(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
-    void w9uis_ad_1409b61e0();
-    void w9uis_ad_1409b6530();
-    void w9uis_ad_1409b6690();
-    void w9uis_ad_1409b67c0();
-    void w9uis_ad_1409b6800();
-    void w9uis_ad_1409b68f0();
-    void w9uis_ad_1409b6a20();
-    void w9uis_ad_1409b6c10();
+    extern void* g_pUIScriptVM;
+    void ScriptParamVec_EnsureCapacity(ParamVec* v, s32 count);
+    void ScriptParamVec_Grow(ParamVec* v, s64 delta);
+    void ScriptVM_RegisterBinding(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
+    void ScriptAdapter_1409b61e0();
+    void ScriptAdapter_1409b6530();
+    void ScriptAdapter_1409b6690();
+    void ScriptAdapter_1409b67c0();
+    void ScriptAdapter_1409b6800();
+    void ScriptAdapter_1409b68f0();
+    void ScriptAdapter_1409b6a20();
+    void ScriptAdapter_1409b6c10();
 }
 
-static __forceinline void w9uis_add_param(ParamVec& v, u32 val)
+static __forceinline void ScriptParamVec_AddParam(ParamVec& v, u32 val)
 {
     int index = v.m_nSize;
     s64 required = s64(index + 1) - v.m_nCapacity;
     int current = index;
     if (required > 0)
     {
-        w9uis_vec_grow(&v, required);
+        ScriptParamVec_Grow(&v, required);
         current = v.m_nSize;
     }
     v.m_nSize = current + 1;
     v.m_pMemory[index] = val;
 }
 
-// @decomp va=0x1409a9420 symbol=RegisterUISoundFunctions status=matched name=RegisterUISoundFunctions subsys=hud_and_rui
+// @decomp va=0x1409a9420 symbol=RegisterUISoundFunctions status=cleaned name=RegisterUISoundFunctions subsys=hud_and_rui
 extern "C" void RegisterUISoundFunctions()
 {
-    void* vm = g_pVM_w9uis;
+    void* vm = g_pUIScriptVM;
     {
         static ScriptFuncBinding s_b_0;
         s_b_0.m_nReturnType = 1;
@@ -90,10 +90,10 @@ extern "C" void RegisterUISoundFunctions()
         s_b_0.m_pszArgTypes = nullptr;
         s_b_0.m_nFlags = 0;
         s_b_0.m_ParamVec.m_nCountAndGrow = 1;
-        w9uis_vec_ensure(&s_b_0.m_ParamVec, 1);
-        w9uis_add_param(s_b_0.m_ParamVec, 0x22);
-        s_b_0.m_pAdapter = (void*)&w9uis_ad_1409b6c10;
-        w9uis_reg_guts(vm, &s_b_0, 0, false, false);
+        ScriptParamVec_EnsureCapacity(&s_b_0.m_ParamVec, 1);
+        ScriptParamVec_AddParam(s_b_0.m_ParamVec, 0x22);
+        s_b_0.m_pAdapter = (void*)&ScriptAdapter_1409b6c10;
+        ScriptVM_RegisterBinding(vm, &s_b_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_b_1;
@@ -104,8 +104,8 @@ extern "C" void RegisterUISoundFunctions()
         s_b_1.m_pszArgTypes = "string soundName";
         s_b_1.m_pszFunction = "ScriptSound_EmitUISound";
         s_b_1.m_nFlags = 0;
-        s_b_1.m_pAdapter = (void*)&w9uis_ad_1409b6530;
-        w9uis_reg_guts(vm, &s_b_1, 0, true, false);
+        s_b_1.m_pAdapter = (void*)&ScriptAdapter_1409b6530;
+        ScriptVM_RegisterBinding(vm, &s_b_1, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_2;
@@ -115,9 +115,9 @@ extern "C" void RegisterUISoundFunctions()
         s_b_2.m_pszScriptName = "StopUISoundByName";
         s_b_2.m_pszFunction = "ScriptSound_StopUISoundByName";
         s_b_2.m_b28 = 0;
-        s_b_2.m_pAdapter = (void*)&w9uis_ad_1409b6690;
+        s_b_2.m_pAdapter = (void*)&ScriptAdapter_1409b6690;
         s_b_2.m_nFlags = 0;
-        w9uis_reg_guts(vm, &s_b_2, 0, true, false);
+        ScriptVM_RegisterBinding(vm, &s_b_2, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_3;
@@ -127,9 +127,9 @@ extern "C" void RegisterUISoundFunctions()
         s_b_3.m_pszScriptName = "StopUISound";
         s_b_3.m_pszFunction = "ScriptSound_StopUISoundByName";
         s_b_3.m_b28 = 0;
-        s_b_3.m_pAdapter = (void*)&w9uis_ad_1409b6690;
+        s_b_3.m_pAdapter = (void*)&ScriptAdapter_1409b6690;
         s_b_3.m_nFlags = 0;
-        w9uis_reg_guts(vm, &s_b_3, 0, true, false);
+        ScriptVM_RegisterBinding(vm, &s_b_3, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_4;
@@ -140,8 +140,8 @@ extern "C" void RegisterUISoundFunctions()
         s_b_4.m_b28 = 0;
         s_b_4.m_pszFunction = "ScriptSound_PlayUIMusic";
         s_b_4.m_nFlags = 0;
-        s_b_4.m_pAdapter = (void*)&w9uis_ad_1409b67c0;
-        w9uis_reg_guts(vm, &s_b_4, 0, true, false);
+        s_b_4.m_pAdapter = (void*)&ScriptAdapter_1409b67c0;
+        ScriptVM_RegisterBinding(vm, &s_b_4, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_5;
@@ -152,8 +152,8 @@ extern "C" void RegisterUISoundFunctions()
         s_b_5.m_nFlags = 0;
         s_b_5.m_pszScriptName = "StopUIMusic";
         s_b_5.m_pszFunction = "ScriptSound_StopUIMusic";
-        s_b_5.m_pAdapter = (void*)&w9uis_ad_1409b6800;
-        w9uis_reg_guts(vm, &s_b_5, 0, true, false);
+        s_b_5.m_pAdapter = (void*)&ScriptAdapter_1409b6800;
+        ScriptVM_RegisterBinding(vm, &s_b_5, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_6;
@@ -164,8 +164,8 @@ extern "C" void RegisterUISoundFunctions()
         s_b_6.m_b28 = 0;
         s_b_6.m_pszFunction = "ScriptSound_PauseUISoundByName";
         s_b_6.m_nFlags = 0;
-        s_b_6.m_pAdapter = (void*)&w9uis_ad_1409b68f0;
-        w9uis_reg_guts(vm, &s_b_6, 0, true, false);
+        s_b_6.m_pAdapter = (void*)&ScriptAdapter_1409b68f0;
+        ScriptVM_RegisterBinding(vm, &s_b_6, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_7;
@@ -176,8 +176,8 @@ extern "C" void RegisterUISoundFunctions()
         s_b_7.m_b28 = 0;
         s_b_7.m_pszFunction = "ScriptSound_ResumeUISoundByName";
         s_b_7.m_nFlags = 0;
-        s_b_7.m_pAdapter = (void*)&w9uis_ad_1409b6a20;
-        w9uis_reg_guts(vm, &s_b_7, 0, true, false);
+        s_b_7.m_pAdapter = (void*)&ScriptAdapter_1409b6a20;
+        ScriptVM_RegisterBinding(vm, &s_b_7, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_8;
@@ -188,7 +188,7 @@ extern "C" void RegisterUISoundFunctions()
         s_b_8.m_pszArgTypes = "var soundSignalingHandle";
         s_b_8.m_pszScriptName = "IsUISoundStillPlaying";
         s_b_8.m_pszFunction = "ScriptSound_IsSoundStillPlaying";
-        s_b_8.m_pAdapter = (void*)&w9uis_ad_1409b61e0;
-        w9uis_reg_guts(vm, &s_b_8, 0, true, false);
+        s_b_8.m_pAdapter = (void*)&ScriptAdapter_1409b61e0;
+        ScriptVM_RegisterBinding(vm, &s_b_8, 0, true, false);
     }
 }

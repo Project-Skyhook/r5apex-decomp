@@ -158,7 +158,8 @@ static FORCEINLINE void CommitInline(u32 bytes)
 } // namespace W8QueuedB
 using namespace W8QueuedB;
 
-// @decomp va=0x1403e4fe0 symbol=SwapSharedTexHandles_1403e4fe0 status=matched name=sub_1403e4fe0 subsys=rendering
+// Swaps shared texture handles A and B either via queued command buffer or directly depending on TLS flag.
+// @decomp va=0x1403e4fe0 symbol=SwapSharedTexHandles_1403e4fe0 status=cleaned name=SwapSharedTexHandles subsys=rendering
 extern "C" DECOMP_NOINLINE void SwapSharedTexHandles_1403e4fe0()
 {
     if (g_ShaderMode_1671fc5a8 <= 1)
@@ -197,7 +198,8 @@ extern "C" DECOMP_NOINLINE void SwapSharedTexHandles_1403e4fe0()
     }
 }
 
-// @decomp va=0x1403c2d60 symbol=CMaterialSystem_vfunc_85 status=matched name=CMaterialSystem::vfunc_85 subsys=rendering
+// Matches name against 6 known extension strings, queues Exec_140417b30, and flushes synchronously.
+// @decomp va=0x1403c2d60 symbol=CMaterialSystem_vfunc_85 status=cleaned name=CMaterialSystem::vfunc_85 subsys=rendering
 extern "C" DECOMP_NOINLINE void CMaterialSystem_vfunc_85(void* self, const char* name, int arg)
 {
     (void)self;

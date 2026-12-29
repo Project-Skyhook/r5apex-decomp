@@ -2,7 +2,7 @@
 // @decomp-remove-flag /GT
 #include "tier0/platform.h"
 
-namespace W10Ps4Reg
+namespace PlatformScriptRegistration
 {
 struct ParamVec
 {
@@ -34,90 +34,90 @@ struct ScriptFuncBinding
     ScriptFuncBinding();
     ~ScriptFuncBinding();
 };
-} // namespace W10Ps4Reg
+} // namespace PlatformScriptRegistration
 
-using namespace W10Ps4Reg;
+using namespace PlatformScriptRegistration;
 
 extern "C"
 {
-    void W10Ps4Reg_ctor(ScriptFuncBinding* b);
-    void W10Ps4Reg_dtor(void* p);
-    void W10Ps4Reg_clear(void* v);
-    void W10Ps4Reg_reg3(void* vm, ScriptFuncBinding* b, bool bFlag);
-    void W10Ps4Reg_reg5(void* vm, ScriptFuncBinding* b, bool bFlag, s32 nFlag, bool bStack);
-    void W10Ps4Reg_const(void* vm, const char* name, int val);
-    void W10Ps4Reg_tail_140830D20(void* vm);
-    void W10Ps4Reg_bind_140698290(ScriptFuncBinding* b, void* fn);
-    void W10Ps4Reg_bind_140698F10(ScriptFuncBinding* b, void* fn);
-    void W10Ps4Reg_bind_1406993D0(ScriptFuncBinding* b, void* fn);
-    void W10Ps4Reg_bind_1408432C0(ScriptFuncBinding* b, void* fn);
-    void W10Ps4Reg_fn_14082D590();
-    void W10Ps4Reg_fn_14082D790();
-    void W10Ps4Reg_fn_14082D7B0();
-    void W10Ps4Reg_fn_14082D7F0();
-    void W10Ps4Reg_fn_14082D830();
-    void W10Ps4Reg_fn_14082D870();
-    void W10Ps4Reg_ad_0();
-    void W10Ps4Reg_ad_1();
-    void W10Ps4Reg_ad_2();
-    void W10Ps4Reg_ad_3();
-    void W10Ps4Reg_ad_4();
-    void W10Ps4Reg_ad_5();
-    void W10Ps4Reg_ad_6();
-    void W10Ps4Reg_ad_7();
-    void W10Ps4Reg_ad_8();
-    void W10Ps4Reg_ad_9();
-    void W10Ps4Reg_ad_10();
-    void W10Ps4Reg_ad_11();
-    void W10Ps4Reg_ad_12();
-    void W10Ps4Reg_ad_13();
-    void W10Ps4Reg_ad_14();
-    void W10Ps4Reg_ad_15();
-    void W10Ps4Reg_ad_16();
-    void W10Ps4Reg_ad_17();
-    void W10Ps4Reg_ad_18();
-    void W10Ps4Reg_ad_19();
-    void W10Ps4Reg_ad_20();
-    void W10Ps4Reg_ad_21();
-    void W10Ps4Reg_ad_22();
-    void W10Ps4Reg_ad_23();
-    void W10Ps4Reg_ad_29();
-    void W10Ps4Reg_ad_30();
-    void W10Ps4Reg_ad_31();
-    void W10Ps4Reg_ad_32();
-    void W10Ps4Reg_ad_33();
-    void W10Ps4Reg_ad_34();
-    void W10Ps4Reg_ad_35();
-    void W10Ps4Reg_ad_36();
-    void W10Ps4Reg_ad_37();
-    void W10Ps4Reg_ad_38();
-    void W10Ps4Reg_ad_39();
-    void W10Ps4Reg_ad_40();
-    void W10Ps4Reg_ad_41();
-    void W10Ps4Reg_ad_42();
-    void W10Ps4Reg_ad_43();
-    void W10Ps4Reg_ad_44();
-    void W10Ps4Reg_ad_45();
-    void W10Ps4Reg_ad_46();
-    void W10Ps4Reg_ad_47();
-    void W10Ps4Reg_ad_48();
-    void W10Ps4Reg_ad_49();
-    void W10Ps4Reg_ad_50();
-    void W10Ps4Reg_ad_51();
-    void W10Ps4Reg_ad_52();
-    void W10Ps4Reg_ad_53();
-    void W10Ps4Reg_ad_54();
-    void W10Ps4Reg_ad_55();
-    void W10Ps4Reg_ad_56();
-    void W10Ps4Reg_ad_57();
-    void W10Ps4Reg_ad_58();
+    void ScriptFuncBinding_Ctor(ScriptFuncBinding* b);
+    void ScriptFuncBinding_Dtor(void* p);
+    void ScriptParamVec_Clear(void* v);
+    void ScriptVM_RegisterFunction(void* vm, ScriptFuncBinding* b, bool bFlag);
+    void ScriptVM_RegisterFunctionEx(void* vm, ScriptFuncBinding* b, bool bFlag, s32 nFlag, bool bStack);
+    void ScriptVM_RegisterConstant(void* vm, const char* name, int val);
+    void PlatformScript_tail_140830D20(void* vm);
+    void PlatformScript_bind_140698290(ScriptFuncBinding* b, void* fn);
+    void PlatformScript_bind_140698F10(ScriptFuncBinding* b, void* fn);
+    void PlatformScript_bind_1406993D0(ScriptFuncBinding* b, void* fn);
+    void PlatformScript_bind_1408432C0(ScriptFuncBinding* b, void* fn);
+    void PlatformScript_fn_14082D590();
+    void PlatformScript_fn_14082D790();
+    void PlatformScript_fn_14082D7B0();
+    void PlatformScript_fn_14082D7F0();
+    void PlatformScript_fn_14082D830();
+    void PlatformScript_fn_14082D870();
+    void ScriptAdapter_0();
+    void ScriptAdapter_1();
+    void ScriptAdapter_2();
+    void ScriptAdapter_3();
+    void ScriptAdapter_4();
+    void ScriptAdapter_5();
+    void ScriptAdapter_6();
+    void ScriptAdapter_7();
+    void ScriptAdapter_8();
+    void ScriptAdapter_9();
+    void ScriptAdapter_10();
+    void ScriptAdapter_11();
+    void ScriptAdapter_12();
+    void ScriptAdapter_13();
+    void ScriptAdapter_14();
+    void ScriptAdapter_15();
+    void ScriptAdapter_16();
+    void ScriptAdapter_17();
+    void ScriptAdapter_18();
+    void ScriptAdapter_19();
+    void ScriptAdapter_20();
+    void ScriptAdapter_21();
+    void ScriptAdapter_22();
+    void ScriptAdapter_23();
+    void ScriptAdapter_29();
+    void ScriptAdapter_30();
+    void ScriptAdapter_31();
+    void ScriptAdapter_32();
+    void ScriptAdapter_33();
+    void ScriptAdapter_34();
+    void ScriptAdapter_35();
+    void ScriptAdapter_36();
+    void ScriptAdapter_37();
+    void ScriptAdapter_38();
+    void ScriptAdapter_39();
+    void ScriptAdapter_40();
+    void ScriptAdapter_41();
+    void ScriptAdapter_42();
+    void ScriptAdapter_43();
+    void ScriptAdapter_44();
+    void ScriptAdapter_45();
+    void ScriptAdapter_46();
+    void ScriptAdapter_47();
+    void ScriptAdapter_48();
+    void ScriptAdapter_49();
+    void ScriptAdapter_50();
+    void ScriptAdapter_51();
+    void ScriptAdapter_52();
+    void ScriptAdapter_53();
+    void ScriptAdapter_54();
+    void ScriptAdapter_55();
+    void ScriptAdapter_56();
+    void ScriptAdapter_57();
+    void ScriptAdapter_58();
 }
 
-ScriptFuncBinding::ScriptFuncBinding() { W10Ps4Reg_ctor(this); }
-ScriptFuncBinding::~ScriptFuncBinding() { W10Ps4Reg_dtor(this); }
-void ParamVec::Clear() { W10Ps4Reg_clear(this); }
+ScriptFuncBinding::ScriptFuncBinding() { ScriptFuncBinding_Ctor(this); }
+ScriptFuncBinding::~ScriptFuncBinding() { ScriptFuncBinding_Dtor(this); }
+void ParamVec::Clear() { ScriptParamVec_Clear(this); }
 
-// @decomp va=0x1408310c0 symbol=RegisterPlatformScriptFuncs_1408310C0 status=matched name=sub_1408310c0 subsys=client_entities
+// @decomp va=0x1408310c0 symbol=RegisterPlatformScriptFuncs_1408310C0 status=cleaned name=Client_RegisterPlatformScriptFunctions subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
 {
     {
@@ -129,12 +129,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_IsPs4";
         b.m_pszFunction = "Ps4_IsPs4";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_0;
+        b.m_pAdapter = (void*)&ScriptAdapter_0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -144,13 +144,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_CheckPlus_Schedule";
         b.m_pszFunction = "Ps4_CheckPlus_Schedule";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_1;
+        b.m_pAdapter = (void*)&ScriptAdapter_1;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -160,13 +160,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_CheckPlus_Running";
         b.m_pszFunction = "Ps4_CheckPlus_Running";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_2;
+        b.m_pAdapter = (void*)&ScriptAdapter_2;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -176,13 +176,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_CheckPlus_Allowed";
         b.m_pszFunction = "Ps4_CheckPlus_Allowed";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_3;
+        b.m_pAdapter = (void*)&ScriptAdapter_3;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -192,13 +192,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_CheckPlus_GetLastRequestResults";
         b.m_pszFunction = "Ps4_CheckPlus_GetLastRequestResults";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_4;
+        b.m_pAdapter = (void*)&ScriptAdapter_4;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -209,12 +209,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszFunction = "Plat_ShowChatRestrictionNotice";
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_5;
+        b.m_pAdapter = (void*)&ScriptAdapter_5;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -225,12 +225,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszFunction = "Plat_ShowUGCRestrictionNotice";
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_6;
+        b.m_pAdapter = (void*)&ScriptAdapter_6;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -240,13 +240,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Plat_IsSystemMessageDialogOpen";
         b.m_pszFunction = "Plat_IsSystemMessageDialogOpen";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_7;
+        b.m_pAdapter = (void*)&ScriptAdapter_7;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -260,9 +260,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_bind_140698290(&b, (void*)&W10Ps4Reg_fn_14082D590);
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_8;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        PlatformScript_bind_140698290(&b, (void*)&PlatformScript_fn_14082D590);
+        b.m_pAdapter = (void*)&ScriptAdapter_8;
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -272,13 +272,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_ScreenPlusDialog_Schedule";
         b.m_pszFunction = "Ps4_ScreenPlusDialog_Schedule";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_9;
+        b.m_pAdapter = (void*)&ScriptAdapter_9;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -288,13 +288,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_ScreenPlusDialog_Running";
         b.m_pszFunction = "Ps4_ScreenPlusDialog_Running";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_10;
+        b.m_pAdapter = (void*)&ScriptAdapter_10;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -304,13 +304,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_ScreenPlusDialog_Allowed";
         b.m_pszFunction = "Ps4_ScreenPlusDialog_Allowed";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_11;
+        b.m_pAdapter = (void*)&ScriptAdapter_11;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -320,13 +320,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_LoginDialog_Schedule";
         b.m_pszFunction = "Ps4_LoginDialog_Schedule";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_12;
+        b.m_pAdapter = (void*)&ScriptAdapter_12;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -336,13 +336,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_LoginDialog_Running";
         b.m_pszFunction = "Ps4_LoginDialog_Running";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_13;
+        b.m_pAdapter = (void*)&ScriptAdapter_13;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -352,13 +352,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_PSN_Is_Loggedin";
         b.m_pszFunction = "Ps4_PSN_Is_Loggedin";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_14;
+        b.m_pAdapter = (void*)&ScriptAdapter_14;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -368,13 +368,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_isUserNetworkingResolved";
         b.m_pszFunction = "PS4_isUserNetworkingResolved";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_15;
+        b.m_pAdapter = (void*)&ScriptAdapter_15;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -384,13 +384,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_isUserNetworkingEnabled";
         b.m_pszFunction = "PS4_isUserNetworkingEnabled";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_16;
+        b.m_pAdapter = (void*)&ScriptAdapter_16;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -400,13 +400,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_getUserNetworkingResolution";
         b.m_pszFunction = "PS4_getUserNetworkingResolution";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_17;
+        b.m_pAdapter = (void*)&ScriptAdapter_17;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -417,12 +417,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszFunction = "PS4_ScheduleUserNetworkingEnabledTest";
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_18;
+        b.m_pAdapter = (void*)&ScriptAdapter_18;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -432,13 +432,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_getUserNetworkingErrorStatus";
         b.m_pszFunction = "PS4_getUserNetworkingErrorStatus";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_19;
+        b.m_pAdapter = (void*)&ScriptAdapter_19;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -448,13 +448,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_isNetworkingDown";
         b.m_pszFunction = "PS4_isNetworkingDown";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_20;
+        b.m_pAdapter = (void*)&ScriptAdapter_20;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -462,7 +462,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_canInviteFriends";
         b.m_pszFunction = "PS4_canInviteFriends";
         b.m_pszDescription = "Returns true if you are in a state where you can invite friends.";
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_21;
+        b.m_pAdapter = (void*)&ScriptAdapter_21;
         b.m_pParamTypes = nullptr;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
@@ -470,7 +470,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -480,13 +480,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_is_NetworkStatusAgeRestriction";
         b.m_pszFunction = "PS4_is_NetworkStatusAgeRestriction";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_22;
+        b.m_pAdapter = (void*)&ScriptAdapter_22;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -496,19 +496,19 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_is_NetworkStatusAgeRestrictionOther";
         b.m_pszFunction = "PS4_is_NetworkStatusAgeRestrictionOther";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_23;
+        b.m_pAdapter = (void*)&ScriptAdapter_23;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
-    W10Ps4Reg_const(vm, "PS4_NETWORK_STATUS_UNKNOWN", 0);
-    W10Ps4Reg_const(vm, "PS4_NETWORK_STATUS_OK", 1);
-    W10Ps4Reg_const(vm, "PS4_NETWORK_STATUS_NOT_LOGGED_IN", 2);
-    W10Ps4Reg_const(vm, "PS4_NETWORK_STATUS_IN_ERROR", 3);
-    W10Ps4Reg_const(vm, "PS4_NETWORK_STATUS_AGE_RESTRICTION", 4);
+    ScriptVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_UNKNOWN", 0);
+    ScriptVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_OK", 1);
+    ScriptVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_NOT_LOGGED_IN", 2);
+    ScriptVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_IN_ERROR", 3);
+    ScriptVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_AGE_RESTRICTION", 4);
     {
         static ScriptFuncBinding b;
         b.m_ParamVec.m_nSize = 0;
@@ -518,12 +518,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_IsDurango";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_29;
+        b.m_pAdapter = (void*)&ScriptAdapter_29;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -534,12 +534,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_InErrorScreen";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_30;
+        b.m_pAdapter = (void*)&ScriptAdapter_30;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -550,12 +550,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_GetErrorString";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_31;
+        b.m_pAdapter = (void*)&ScriptAdapter_31;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -567,11 +567,11 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nReturnType = 0;
         b.m_pszFunction = "Script_Durango_ShowAccountPicker";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_32;
+        b.m_pAdapter = (void*)&ScriptAdapter_32;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -583,11 +583,11 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nReturnType = 0;
         b.m_pszFunction = "Script_Durango_GoToSplashScreen";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_33;
+        b.m_pAdapter = (void*)&ScriptAdapter_33;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -598,12 +598,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_InSplashScreen";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_34;
+        b.m_pAdapter = (void*)&ScriptAdapter_34;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -614,12 +614,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_IsSigningIn";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_35;
+        b.m_pAdapter = (void*)&ScriptAdapter_35;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -630,12 +630,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Console_IsSignedIn";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_36;
+        b.m_pAdapter = (void*)&ScriptAdapter_36;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -646,12 +646,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_GetGameDisplayName";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_37;
+        b.m_pAdapter = (void*)&ScriptAdapter_37;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -662,12 +662,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Console_SkippedSignIn";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_38;
+        b.m_pAdapter = (void*)&ScriptAdapter_38;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -678,12 +678,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_GetNumPartyMembers";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_39;
+        b.m_pAdapter = (void*)&ScriptAdapter_39;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -695,11 +695,11 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nReturnType = 0;
         b.m_pszFunction = "Script_Durango_CreatePartyOfOneIfRequired";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_40;
+        b.m_pAdapter = (void*)&ScriptAdapter_40;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -708,14 +708,14 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_ParamVec.m_nSize = 0;
         b.m_pszFunction = "Script_Durango_CanInviteFriends";
         b.m_pParamTypes = nullptr;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_41;
+        b.m_pAdapter = (void*)&ScriptAdapter_41;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -726,12 +726,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_InviteFriends";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_42;
+        b.m_pAdapter = (void*)&ScriptAdapter_42;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -743,11 +743,11 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nReturnType = 0;
         b.m_pszFunction = "Script_Durango_LeaveParty";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_43;
+        b.m_pAdapter = (void*)&ScriptAdapter_43;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -758,12 +758,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_IsControllerDisconnected";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_44;
+        b.m_pAdapter = (void*)&ScriptAdapter_44;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -774,12 +774,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_IsSuspended";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_45;
+        b.m_pAdapter = (void*)&ScriptAdapter_45;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -790,12 +790,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Console_IsOnline";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_46;
+        b.m_pAdapter = (void*)&ScriptAdapter_46;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -807,11 +807,11 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nReturnType = 0;
         b.m_pszFunction = "Script_Durango_VerifyMultiplayerPermissions";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_47;
+        b.m_pAdapter = (void*)&ScriptAdapter_47;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -822,12 +822,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Console_HasPermissionToPlayMultiplayer";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_48;
+        b.m_pAdapter = (void*)&ScriptAdapter_48;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -838,12 +838,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_IsGuest";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_49;
+        b.m_pAdapter = (void*)&ScriptAdapter_49;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -857,9 +857,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_bind_140698F10(&b, (void*)&W10Ps4Reg_fn_14082D790);
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_50;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        PlatformScript_bind_140698F10(&b, (void*)&PlatformScript_fn_14082D790);
+        b.m_pAdapter = (void*)&ScriptAdapter_50;
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -873,9 +873,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_bind_1408432C0(&b, (void*)&W10Ps4Reg_fn_14082D7B0);
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_51;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        PlatformScript_bind_1408432C0(&b, (void*)&PlatformScript_fn_14082D7B0);
+        b.m_pAdapter = (void*)&ScriptAdapter_51;
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -889,9 +889,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_bind_1406993D0(&b, (void*)&W10Ps4Reg_fn_14082D7F0);
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_52;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        PlatformScript_bind_1406993D0(&b, (void*)&PlatformScript_fn_14082D7F0);
+        b.m_pAdapter = (void*)&ScriptAdapter_52;
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -905,9 +905,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_bind_1406993D0(&b, (void*)&W10Ps4Reg_fn_14082D830);
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_53;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        PlatformScript_bind_1406993D0(&b, (void*)&PlatformScript_fn_14082D830);
+        b.m_pAdapter = (void*)&ScriptAdapter_53;
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -921,9 +921,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_bind_140698290(&b, (void*)&W10Ps4Reg_fn_14082D870);
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_54;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        PlatformScript_bind_140698290(&b, (void*)&PlatformScript_fn_14082D870);
+        b.m_pAdapter = (void*)&ScriptAdapter_54;
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -934,12 +934,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_GetXUID";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_55;
+        b.m_pAdapter = (void*)&ScriptAdapter_55;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -950,12 +950,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_ShowHelpWindow";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_56;
+        b.m_pAdapter = (void*)&ScriptAdapter_56;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg5(vm, &b, false, 0x0, false);
+        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
     {
         static ScriptFuncBinding b;
@@ -966,12 +966,12 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_IsJoinable";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_57;
+        b.m_pAdapter = (void*)&ScriptAdapter_57;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        W10Ps4Reg_reg3(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -983,11 +983,11 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nReturnType = 0;
         b.m_pszFunction = "Script_Durango_OpenPartyApp";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&W10Ps4Reg_ad_58;
+        b.m_pAdapter = (void*)&ScriptAdapter_58;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        W10Ps4Reg_reg3(vm, &b, false);
+        ScriptVM_RegisterFunction(vm, &b, false);
     }
-    W10Ps4Reg_tail_140830D20(vm);
+    PlatformScript_tail_140830D20(vm);
 }

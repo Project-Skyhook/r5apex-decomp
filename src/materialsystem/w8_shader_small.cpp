@@ -124,7 +124,7 @@ using namespace W8ShaderSmall;
 
 // === CShader::vfunc_6 ===
 
-// @decomp va=0x140425ef0 symbol=Water_vfunc_6 status=matched name=Water::CShader::vfunc_6 subsys=rendering
+// @decomp va=0x140425ef0 symbol=Water_vfunc_6 status=cleaned name=Water::CShader::vfunc_6 subsys=rendering
 extern "C" DECOMP_NOINLINE void Water_vfunc_6(void* self, ShaderInitCtx* ctx, ShaderStateFlags* flags)
 {
     (void)self;

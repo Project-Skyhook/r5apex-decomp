@@ -93,7 +93,8 @@ static FORCEINLINE TexRecord* GetTexRecord(s16 handle)
 } // namespace W8ShaderHelpers
 using namespace W8ShaderHelpers;
 
-// @decomp va=0x14041d320 symbol=LoadCubeMap_14041d320 status=matched name=sub_14041d320 subsys=rendering
+// Resolves a deferred cubemap texture string parameter (flag 0x80), adds a ref, and frees the temporary string.
+// @decomp va=0x14041d320 symbol=LoadCubeMap_14041d320 status=cleaned name=LoadCubeMapParam subsys=rendering
 extern "C" DECOMP_NOINLINE void LoadCubeMap_14041d320(ShaderInitCtx* ctx, int paramIdx)
 {
     ShaderDesc* desc = ctx->desc;

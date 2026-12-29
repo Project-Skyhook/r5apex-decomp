@@ -52,7 +52,8 @@ extern "C" void* Clear_14119ffd0(void*, int, size_t);
 } // namespace W8LeafD
 using namespace W8LeafD;
 
-// @decomp va=0x140436180 symbol=HashTail_140436180 status=matched name=sub_140436180 subsys=rendering
+// Slicing-by-8 CRC64 tail processing for the remaining 0..7 bytes (4, 2, 1 chunks).
+// @decomp va=0x140436180 symbol=HashTail_140436180 status=cleaned name=Crc64HashTail subsys=rendering
 extern "C" DECOMP_NOINLINE u64 HashTail_140436180(const u8* data, size_t len, u64 crc)
 {
     u64* t = g_CrcTable_14130e9c0;

@@ -16,14 +16,14 @@ struct Format
 };
 
 extern "C" Allocator* g_pMemAlloc_14D40B538;
-extern "C" Allocator* CreateGlobalMemAlloc_140462930();
+extern "C" Allocator* CreateGlobalMemAlloc();
 extern "C" ptrdiff_t Format_14047CBE0(char*, ptrdiff_t, const char*, ...);
 
 FORCEINLINE Allocator* GetAllocator()
 {
     auto* allocator = g_pMemAlloc_14D40B538;
     if (!allocator)
-        g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc_140462930();
+        g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc();
     return allocator;
 }
 }

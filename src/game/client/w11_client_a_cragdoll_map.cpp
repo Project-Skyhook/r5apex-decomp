@@ -4,7 +4,7 @@
 #include <string.h>
 #include "tier0/platform.h"
 
-namespace CRagdollMap_W11ClientA
+namespace CRagdollPredMap
 {
 struct FieldBinding { u64 first, second; int index; };
 static FORCEINLINE FieldBinding MakeBinding(bool initial = false)
@@ -39,9 +39,9 @@ struct DataMap { TypeDesc* dataDesc; s32 dataNumFields; u8 pad[0x1c]; DataMap* b
 extern "C" void* InitRagdollDesc_1405A8190(void* dst, const char* name);
 struct RagdollDesc { u8 data[0x30]; RagdollDesc(const char* name) { InitRagdollDesc_1405A8190(this, name); } ~RagdollDesc(); };
 extern "C" DataMap g_DataMap_141721BB0;
-} using namespace CRagdollMap_W11ClientA;
+} using namespace CRagdollPredMap;
 
-// @decomp va=0x14073de30 symbol=PredMapInit_14073DE30 status=matched name=sub_14073de30 subsys=client_entities
+// @decomp va=0x14073de30 symbol=PredMapInit_14073DE30 status=cleaned name=PredMapInit<CRagdoll> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_14073DE30()
 {
     static RagdollDesc s_desc("CRagdoll");

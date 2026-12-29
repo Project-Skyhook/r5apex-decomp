@@ -18,7 +18,7 @@ extern "C" byte g_ITextureInternalType_142885868[];
 extern "C" byte g_CTextureType_142885890[];
 extern "C" Texture* FindTex_1403E5990(const char*);
 extern "C" Texture* ConstructTexture_1403D5890(void*);
-extern "C" Allocator* CreateGlobalMemAlloc_140462930();
+extern "C" Allocator* CreateGlobalMemAlloc();
 extern "C" Texture* DynamicCast_14119FA5C(Texture*, int, const void*, const void*, int);
 extern "C" void InitRenderTarget_1403D6180(Texture*, const char*, int, int, int, u32, u32, u32, u32);
 extern "C" void InsertTex_1403E6A30(MaterialTree*, const char*, Texture**);
@@ -53,7 +53,7 @@ extern "C" DECOMP_NOINLINE Texture* CreateRT_1403E6240(
     }
     auto* allocator = g_pMemAlloc_14D40B538;
     if (!allocator)
-        g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc_140462930();
+        g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc();
     void* memory = reinterpret_cast<void* (*)(Allocator*, size_t)>(allocator->methods[1])(allocator, 0x90);
     Texture* created = memory ? ConstructTexture_1403D5890(memory) : nullptr;
     InitRenderTarget_1403D6180(created, name, width, height, sizeMode, format, depth, flags, mip);

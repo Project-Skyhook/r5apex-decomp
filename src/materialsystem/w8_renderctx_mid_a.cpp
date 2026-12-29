@@ -289,7 +289,8 @@ extern void* __fastcall AllocTlsObj_1405a0d00();
 extern u32 __fastcall ComputeTexSize_1401bfcd0(u32 w, u32 h, u32 d, u32 mips, u32 fmt, void* extra);
 }
 
-// @decomp va=0x1403d3d00 symbol=CMatRenderContext_vfunc145_1403d3d00 status=matched name=CMatRenderContext::vfunc_145 subsys=rendering
+// Copies texture handle idx from src to dst via CopyTexHandles_140411260.
+// @decomp va=0x1403d3d00 symbol=CMatRenderContext_vfunc145_1403d3d00 status=cleaned name=CMatRenderContext::vfunc_145 subsys=rendering
 extern "C" DECOMP_NOINLINE void __fastcall CMatRenderContext_vfunc145_1403d3d00(
     void* self, ITextureObj* dst, ITextureObj* src, s32 idx)
 {

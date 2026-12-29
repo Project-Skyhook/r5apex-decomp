@@ -77,7 +77,7 @@ struct MessageReader
 
 extern "C" void ReadBits_14047A470(MessageReader*, void*, int);
 
-struct SVC_PersistenceUpdateVar
+struct CLC_AntiCheat
 {
     byte header[32];
     byte* payload;
@@ -85,12 +85,11 @@ struct SVC_PersistenceUpdateVar
     byte data[1];
 };
 
-// @decomp va=0x140353a70 symbol=SVC_PersistenceUpdateVar_Read status=matched name=SVC_PersistenceUpdateVar::ReadFromBuffer subsys=network
-extern "C" DECOMP_NOINLINE bool SVC_PersistenceUpdateVar_Read(SVC_PersistenceUpdateVar* msg, MessageReader* reader)
+// @decomp va=0x140353a70 symbol=CLC_AntiCheat_Read status=matched name=CLC_AntiCheat::ReadFromBuffer subsys=network
+extern "C" DECOMP_NOINLINE bool CLC_AntiCheat_Read(CLC_AntiCheat* msg, MessageReader* reader)
 {
     msg->payload = msg->data;
     msg->length = static_cast<s16>(reader->Read(16));
     ReadBits_14047A470(reader, msg->data, msg->length * 8);
     return !reader->overflow;
 }
-

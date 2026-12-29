@@ -19,6 +19,12 @@ struct StrRef {
     long long m_off;   // 0x08
 };
 
+struct ClientListEntry {
+    u8 m_active;       // 0x00
+    u8 pad01[0x03];
+    s32 m_id;          // 0x04
+};
+
 extern "C" {
     extern void (__fastcall* EnterCriticalSection_imp)(void* cs); // 0x1412969c0
     extern void (__fastcall* LeaveCriticalSection_imp)(void* cs); // 0x1412969b0
@@ -30,9 +36,14 @@ extern "C" {
     extern const char g_empty_141324120[]; // 0x141324120
     extern u8 g_csLog_15fa75eb8[];         // 0x15fa75eb8
     extern u8 g_logBuf_15fa82b10[];        // 0x15fa82b10
+    extern u8 g_csClient_14c063640[];             // 0x14c063640
+    extern s32 g_clientCount_167105c90;           // 0x167105c90
+    extern ClientListEntry* g_clients_167105ca0[];// 0x167105ca0
+    extern long long g_maxClient_167105c80;       // 0x167105c80
 
     void* __fastcall sub_140471500(void* bucket, void* arg);               // 0x140471500
     void __fastcall sub_14046edf0(void* buf, const char* s, s32 a, s32 b); // 0x14046edf0
+    void __fastcall sub_14031d460(s32 two, s32 id);                        // 0x14031d460
 }
 
 struct CAutoLock {
@@ -59,6 +70,27 @@ void __fastcall sub_140212a20(StrRef* self) {
         : g_empty_141324120;
     CAutoLock lock(g_csLog_15fa75eb8);
     sub_14046edf0(g_logBuf_15fa82b10, s, 0, -1);
+}
+
+// @decomp va=0x1402013b0 size=126 status=cleaned symbol=CEngineClient_vfunc457
+void __fastcall CEngineClient_vfunc457(void* /*self*/, s32 id) {
+    {
+        CAutoLock lock(g_csClient_14c063640);
+        long long n = g_clientCount_167105c90;
+        if (n > 0) {
+            long long i = 0;
+            ClientListEntry** p = g_clients_167105ca0;
+            for (; i < n; ++i, ++p) {
+                ClientListEntry* e = *p;
+                if (e->m_active && e->m_id == id) {
+                    if (g_maxClient_167105c80 < (long long)id)
+                        g_maxClient_167105c80 = (long long)id;
+                    break;
+                }
+            }
+        }
+    }
+    sub_14031d460(2, id);
 }
 
 } // extern "C"

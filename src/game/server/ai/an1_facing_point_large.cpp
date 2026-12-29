@@ -11,12 +11,12 @@ struct Actor
     struct Methods
     {
         void* slots[314];
-        Vector* (*BodyDirection)(Actor*, Vector*);
+        Vector* (*HeadDirection)(Actor*, Vector*);
     }* methods;
     byte pad[0x665c - 8];
     Vector eyePosition;
 };
-extern "C" void UpdateEyePosition_140E830F0(Actor*);
+extern "C" void UpdateLatchedValues_140E830F0(Actor*);
 extern "C" float g_MinLength_163FEA524;
 }
 
@@ -24,8 +24,8 @@ extern "C" float g_MinLength_163FEA524;
 extern "C" DECOMP_NOINLINE bool FacingPoint_140E83380(Actor* actor, const Vector& point)
 {
     Vector forward;
-    actor->methods->BodyDirection(actor, &forward);
-    UpdateEyePosition_140E830F0(actor);
+    actor->methods->HeadDirection(actor, &forward);
+    UpdateLatchedValues_140E830F0(actor);
     Vector eye = actor->eyePosition;
     float x = point.x - eye.x;
     float y = point.y - eye.y;

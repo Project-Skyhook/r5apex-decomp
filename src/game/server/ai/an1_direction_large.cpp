@@ -13,9 +13,9 @@ struct NPC
     struct Methods
     {
         void* slots[314];
-        Vector* (*BodyDirection)(NPC*, Vector*);
-        void* reserved;
         Vector* (*HeadDirection)(NPC*, Vector*);
+        void* reserved;
+        Vector* (*EyeDirection)(NPC*, Vector*);
     }* methods;
 };
 
@@ -29,16 +29,16 @@ __forceinline Vector* Flatten(Vector* v)
 }
 }
 
-// @decomp va=0x140e83e20 symbol=HeadDirection2D_140E83E20 status=matched name=shared_vfunc_e83e20 subsys=ai_and_nav
-extern "C" DECOMP_NOINLINE Vector* HeadDirection2D_140E83E20(NPC* npc, Vector* out)
+// @decomp va=0x140e83e20 symbol=EyeDirection2D_140E83E20 status=matched name=shared_vfunc_e83e20 subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE Vector* EyeDirection2D_140E83E20(NPC* npc, Vector* out)
 {
-    npc->methods->HeadDirection(npc, out);
+    npc->methods->EyeDirection(npc, out);
     return Flatten(out);
 }
 
-// @decomp va=0x140e84070 symbol=BodyDirection2D_140E84070 status=matched name=shared_vfunc_e84070 subsys=ai_and_nav
-extern "C" DECOMP_NOINLINE Vector* BodyDirection2D_140E84070(NPC* npc, Vector* out)
+// @decomp va=0x140e84070 symbol=HeadDirection2D_140E84070 status=matched name=shared_vfunc_e84070 subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE Vector* HeadDirection2D_140E84070(NPC* npc, Vector* out)
 {
-    npc->methods->BodyDirection(npc, out);
+    npc->methods->HeadDirection(npc, out);
     return Flatten(out);
 }

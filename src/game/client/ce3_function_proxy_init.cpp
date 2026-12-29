@@ -55,3 +55,9 @@ extern "C" DECOMP_NOINLINE bool InitFunctionProxy_1406E7D10(FunctionProxy* proxy
 
     return true;
 }
+
+// @decomp va=0x1407072d0 symbol=InitBinaryFunctionProxy status=matched name=shared_vfunc_7072d0 subsys=client_entities
+extern "C" DECOMP_NOINLINE bool InitBinaryFunctionProxy(FunctionProxy* proxy, Material* material, KeyValues* config)
+{
+    return InitFunctionProxy_1406E7D10(proxy, material, config) && proxy->source2 != -1;
+}

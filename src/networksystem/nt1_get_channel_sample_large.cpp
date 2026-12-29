@@ -4,46 +4,46 @@
 
 namespace
 {
-struct Frame
+struct Glyph
 {
-    float base;
+    float advance;
     u16 first;
     byte reserved[0x1a];
 };
 
-struct Sample
+struct KerningPair
 {
-    int channel;
+    u32 previousCodePoint;
     float delta;
 };
 
-struct SampleTrack
+struct FontAdvanceTable
 {
     byte reserved[0x50];
-    const Frame* frames;
-    const Sample* samples;
+    const Glyph* glyphs;
+    const KerningPair* kerning;
 };
 
-extern "C" SampleTrack* g_SampleTracks[];
-extern "C" u32 FindSampleFrame_1402F4BC0(const SampleTrack*, float);
+extern "C" FontAdvanceTable* g_Fonts[];
+extern "C" u32 FindFontGlyph_1402F4BC0(const void*, u32);
 
-FORCEINLINE float ChannelDelta(const SampleTrack* track, const Frame* frame, int channel)
+FORCEINLINE float FindKerningAdjustment(const FontAdvanceTable* font, const Glyph* glyph, u32 previousCodePoint)
 {
-    const u16 last = frame[1].first;
-    for (u16 i = frame->first; i < last; ++i)
+    const u16 last = glyph[1].first;
+    for (u16 i = glyph->first; i < last; ++i)
     {
-        if (track->samples[i].channel == channel)
-            return track->samples[i].delta;
+        if (font->kerning[i].previousCodePoint == previousCodePoint)
+            return font->kerning[i].delta;
     }
     return 0.0f;
 }
 }
 
-// @decomp va=0x1402f5060 symbol=GetChannelSample_1402F5060 status=matched name=sub_1402f5060 subsys=network
-extern "C" DECOMP_NOINLINE float GetChannelSample_1402F5060(int channel, float time, u16 trackIndex)
+// @decomp va=0x1402f5060 symbol=GetGlyphAdvance_1402F5060 status=matched name=sub_1402f5060 subsys=network
+extern "C" DECOMP_NOINLINE float GetGlyphAdvance_1402F5060(u32 previousCodePoint, u32 codePoint, u16 fontIndex)
 {
-    const auto* track = g_SampleTracks[trackIndex];
-    const u32 frameIndex = FindSampleFrame_1402F4BC0(track, time);
-    const auto* frame = track->frames + frameIndex;
-    return ChannelDelta(track, frame, channel) + frame->base;
+    const auto* font = g_Fonts[fontIndex];
+    const u32 glyphIndex = FindFontGlyph_1402F4BC0(font, codePoint);
+    const auto* glyph = font->glyphs + glyphIndex;
+    return FindKerningAdjustment(font, glyph, previousCodePoint) + glyph->advance;
 }

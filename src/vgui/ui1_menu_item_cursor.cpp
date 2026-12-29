@@ -53,6 +53,40 @@ struct KeyValues
     }
 };
 
+struct ListPanel
+{
+    struct Methods
+    {
+        void* slots[56];
+        void (*PostAction)(ListPanel*, KeyValues*);
+    }* methods;
+    byte reserved1[0x378];
+    int focusRow;
+    byte reserved2[0x24];
+    int selectionCount;
+    byte reserved3[4];
+    int lastSelected;
+};
+
+struct HotkeyMap
+{
+    struct Methods
+    {
+        void* slots[5];
+        void* (*FindTarget)(HotkeyMap*, u16);
+    }* methods;
+};
+struct Frame
+{
+    struct Methods
+    {
+        void* slots0[43];
+        void (*PostMessage)(Frame*, void*, KeyValues*, float);
+        void* slots1[215];
+        HotkeyMap* (*GetHotkeyMap)(Frame*);
+    }* methods;
+};
+
 struct MenuItem
 {
     struct Methods
@@ -105,4 +139,28 @@ extern "C" DECOMP_NOINLINE void MenuItem_PostKeyModeSet_1404BD810(MenuItem* item
     auto sender = item->methods->Handle(item);
     auto parent = item->methods->Parent(item);
     methods->PostMessage(vgui, parent, message, sender, 0.0f);
+}
+
+// @decomp va=0x1404b1ab0 symbol=ListPanel_ClearSelection_1404B1AB0 status=matched name=vgui::ListPanel::vfunc_287 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void ListPanel_ClearSelection_1404B1AB0(ListPanel* panel)
+{
+    int previousCount = panel->selectionCount;
+    panel->selectionCount = 0;
+    if (previousCount > 0)
+        panel->methods->PostAction(panel, new KeyValues("ItemDeselected"));
+    panel->lastSelected = -1;
+    panel->focusRow = -1;
+}
+
+
+
+// @decomp va=0x1404a7cf0 symbol=Frame_DispatchHotkey_1404A7CF0 status=matched name=shared_vfunc_4a7cf0 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void Frame_DispatchHotkey_1404A7CF0(Frame* frame, u16 hotkey)
+{
+    auto map = frame->methods->GetHotkeyMap(frame);
+    if (auto target = map->methods->FindTarget(map, hotkey))
+    {
+        auto message = new KeyValues("Hotkey");
+        frame->methods->PostMessage(frame, target, message, 0.0f);
+    }
 }

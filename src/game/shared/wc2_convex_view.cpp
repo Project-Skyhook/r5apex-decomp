@@ -59,3 +59,69 @@ extern "C" DECOMP_NOINLINE void ConvexPolyCopyFromGeom_140A7E170(
         output->origin.z = z;
     }
 }
+
+namespace
+{
+struct GeometryAllocator
+{
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+    virtual void Slot3() = 0;
+    virtual void Slot4() = 0;
+    virtual void Free(const void*) = 0;
+};
+
+static GeometryAllocator* g_geometryAllocator;
+}
+
+extern "C" GeometryAllocator* CreateGlobalMemAlloc();
+
+// @decomp va=0x140a7ef50 symbol=ConvexPolyReleaseVertices_140A7EF50 status=matched name=sub_140a7ef50 subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void ConvexPolyReleaseVertices_140A7EF50(ConvexPolyView* view)
+{
+    if (const void* vertices = view->vertices)
+    {
+        if (view->flags[0])
+        {
+            if (!g_geometryAllocator)
+                g_geometryAllocator = CreateGlobalMemAlloc();
+
+            g_geometryAllocator->Free(vertices);
+            view->vertices = nullptr;
+            return;
+        }
+    }
+    view->vertices = nullptr;
+}
+
+namespace
+{
+struct GeometryWorkspace
+{
+    u8 pad_00[0x1480];
+    const void* storage;
+    s32 used;
+    s32 capacity;
+    u8 pad_1490[0x10];
+    bool ownsStorage;
+};
+}
+
+// @decomp va=0x140a7fe70 symbol=SetGeometryWorkspaceStorage_140A7FE70 status=matched name=sub_140a7fe70 subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void SetGeometryWorkspaceStorage_140A7FE70(
+    GeometryWorkspace* workspace, const void* storage, void*, s32 capacity)
+{
+    const void* previous = workspace->storage;
+    if (previous != storage && workspace->ownsStorage)
+    {
+        if (!g_geometryAllocator)
+            g_geometryAllocator = CreateGlobalMemAlloc();
+
+        g_geometryAllocator->Free(previous);
+        workspace->ownsStorage = false;
+    }
+    workspace->capacity = capacity;
+    workspace->storage = storage;
+    workspace->used = 0;
+}

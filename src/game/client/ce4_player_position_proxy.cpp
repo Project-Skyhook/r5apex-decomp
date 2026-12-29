@@ -1,3 +1,6 @@
+// @decomp-flags /fp:precise
+// @decomp-remove-flag /fp:fast
+#include <intrin.h>
 #include "tier0/platform.h"
 
 namespace
@@ -14,6 +17,8 @@ struct Player
         void* slots[78];
         const Vector* (*GetPosition)(Player*, Vector*);
     }* methods;
+    byte padding[0x414];
+    Vector velocity;
 };
 
 struct EntitySlot
@@ -53,6 +58,7 @@ struct Proxy
 
 extern "C" volatile PlayerHandle g_LocalPlayer_14172E9CC;
 extern "C" EntitySlot g_ClientEntitySlots_141F33F58[];
+extern "C" void MaterialProxy_SetFloat_1406E7A50(Proxy*, float);
 
 static FORCEINLINE Player* GetLocalPlayer()
 {
@@ -65,6 +71,25 @@ static FORCEINLINE Player* GetLocalPlayer()
     }
     return nullptr;
 }
+}
+
+// @decomp va=0x14073ae70 symbol=PlayerSpeedProxy_Bind_14073AE70 status=matched name=CPlayerSpeedProxy::vfunc_1 subsys=client_entities
+extern "C" DECOMP_NOINLINE void PlayerSpeedProxy_Bind_14073AE70(Proxy* proxy)
+{
+    Player* player = GetLocalPlayer();
+    if (player)
+    {
+        const Vector& velocity = player->velocity;
+        float y = velocity.y;
+        float x = velocity.x;
+        float z = velocity.z;
+        y = y * y;
+        x = x * x;
+        z = z * z;
+        const float sum = x + y + z;
+        float speed = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));
+        MaterialProxy_SetFloat_1406E7A50(proxy, speed * proxy->scale);
+    }
 }
 
 // @decomp va=0x14073afa0 symbol=PlayerPositionProxy_Bind_14073AFA0 status=matched name=CPlayerPositionProxy::vfunc_1 subsys=client_entities

@@ -11,6 +11,7 @@ struct PhysicsServices
     }* methods;
 };
 extern "C" PhysicsServices* g_PhysicsServices_14D40B338;
+extern "C" PhysicsServices* g_HardwareServices_14D40B330;
 extern "C" void ReleaseGeometries_140A8CBF0(void*);
 extern "C" void SizedDelete_14117FCF0(void*, size_t);
 extern "C" void* g_CollideMethods_141324AD8[];
@@ -64,9 +65,10 @@ extern "C" DECOMP_NOINLINE void* DestroyStudioGeometries_1401E3790(StudioGeometr
 extern "C" DECOMP_NOINLINE void* DestroyStudioHardwareRef_1401E3930(StudioHardwareRef* object, unsigned flags)
 {
     object->methods = g_StudioHardwareMethods_141324A60;
-    g_PhysicsServices_14D40B338->methods->release(g_PhysicsServices_14D40B338, object->storage);
+    g_HardwareServices_14D40B330->methods->release(g_HardwareServices_14D40B330, object->storage);
     object->methods = g_StudioResourceMethods_141324D00;
     if (flags & 1)
         SizedDelete_14117FCF0(object, sizeof(*object));
     return object;
 }
+

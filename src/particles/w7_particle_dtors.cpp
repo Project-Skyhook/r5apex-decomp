@@ -63,7 +63,8 @@ extern "C" void* g_pVTable_CGameRules_Sub;
 extern "C" void* g_pVTable_CGameRules_Base;
 extern "C" void CAutoGameSystem_Dtor(void* self);
 
-// @decomp va=0x140bb3f60 symbol=CGameRules_ScalarDtor status=matched name=CGameRules::vfunc_10 subsys=particles
+// Scalar deleting destructor for CGameRules; restores vtables, unregisters, and frees memory (sized delete 0x80A8 if flag 4 set).
+// @decomp va=0x140bb3f60 symbol=CGameRules_ScalarDtor status=cleaned name=CGameRules::ScalarDeletingDtor subsys=particles
 extern "C" DECOMP_NOINLINE void* CGameRules_ScalarDtor(void* self, u32 flags)
 {
     *(void**)self = &g_pVTable_CGameRules_Sub;

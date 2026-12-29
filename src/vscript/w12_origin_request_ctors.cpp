@@ -142,8 +142,8 @@ namespace OriginReqCtors
     extern const char vtbl_1412a7840[];
     extern const char vtbl_1412a76d8[];
 
-    // @decomp va=0x1410a6320 symbol=??0?$ReqObj4@$1?vtbl_1412a7840@OriginReqCtors@@3QBDB$07$1?Ctor_1401f8f90@2@YAXPEAX@Z$0CA@$1?Ctor_1410ea730@2@YAX0@Z@OriginReqCtors@@QEAA@PEBDPEAX111@Z status=matched name=ReqObj_1410a6320 subsys=squirrel_vm
+    // @decomp va=0x1410a6320 symbol=??0?$ReqObj4@$1?vtbl_1412a7840@OriginReqCtors@@3QBDB$07$1?Ctor_1401f8f90@2@YAXPEAX@Z$0CA@$1?Ctor_1410ea730@2@YAX0@Z@OriginReqCtors@@QEAA@PEBDPEAX111@Z status=cleaned name=Origin::LSXRequest::Ctor_a6320 subsys=squirrel_vm
     template ReqObj4<vtbl_1412a7840, 0x08, Ctor_1401f8f90, 0x20, Ctor_1410ea730>::ReqObj4(const char*, void*, void*, void*, void*);
-    // @decomp va=0x1410a6890 symbol=??0?$ReqObj4@$1?vtbl_1412a76d8@OriginReqCtors@@3QBDB$07$1?Ctor_1401f8f90@2@YAXPEAX@Z$0CA@$1?Ctor_1410ea730@2@YAX0@Z@OriginReqCtors@@QEAA@PEBDPEAX111@Z status=matched name=ReqObj_1410a6890 subsys=squirrel_vm
+    // @decomp va=0x1410a6890 symbol=??0?$ReqObj4@$1?vtbl_1412a76d8@OriginReqCtors@@3QBDB$07$1?Ctor_1401f8f90@2@YAXPEAX@Z$0CA@$1?Ctor_1410ea730@2@YAX0@Z@OriginReqCtors@@QEAA@PEBDPEAX111@Z status=cleaned name=Origin::LSXRequest::Ctor_a6890 subsys=squirrel_vm
     template ReqObj4<vtbl_1412a76d8, 0x08, Ctor_1401f8f90, 0x20, Ctor_1410ea730>::ReqObj4(const char*, void*, void*, void*, void*);
 }

@@ -1,6 +1,12 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
+struct AN2FrameState
+{
+    byte base[0x10];
+    float time;
+};
+
 namespace
 {
 struct Position { float x, y, z; };
@@ -49,22 +55,18 @@ struct Behavior
     byte beforeActive[0xb2 - 0xa8];
     bool active;
 };
-struct Clock
-{
-    byte prefix[0x10];
-    float time;
-};
 }
 
-extern "C" Clock* g_assaultClock;
+extern AN2FrameState* g_navigationGroupFrame;
 extern "C" void* g_assaultNavigation;
 extern "C" void UpdateEntityPosition_140D00790(Actor*);
 extern "C" int FindNavigationKey_140CDE7F0(Actor*, int);
 extern "C" int GetNavigationKey_140CDE3D0(Actor*);
-extern "C" const Position& GetPosition_140B38600(Actor*);
-extern "C" bool CheckPositionKey_140EF9B70(Actor*, const Position&, int);
+extern "C" const Position* GetPosition_140B38600(Actor*);
+extern "C" bool CheckPositionKey_140EF9B70(Actor*, const Position*, int);
 extern "C" bool CheckNavigationConnection_140F1D4C0(void*, int, int, Actor*);
-extern "C" float GetNavigationUpdateTime_140EA4860(Actor*);
+struct AI_ActorRangeVTable;
+extern "C" float CAI_BaseNPC_GetWeaponRange28(AI_ActorRangeVTable*);
 
 // @decomp va=0x140ee10f0 symbol=CheckAssaultNavigationWindow status=matched name=sub_140EE10F0 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CheckAssaultNavigationWindow(Behavior* behavior)
@@ -110,6 +112,6 @@ extern "C" DECOMP_NOINLINE bool CheckAssaultNavigationWindow(Behavior* behavior)
             }
         }
     }
-    const float lastUpdate = GetNavigationUpdateTime_140EA4860(behavior->owner);
-    return g_assaultClock->time - lastUpdate < 8.0f;
+    const float weaponRange = CAI_BaseNPC_GetWeaponRange28(reinterpret_cast<AI_ActorRangeVTable*>(behavior->owner));
+    return g_navigationGroupFrame->time - weaponRange < 8.0f;
 }

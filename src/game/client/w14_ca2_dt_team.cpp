@@ -3,7 +3,7 @@
 
 extern "C" void* Clear_14119FFD0(void*, int, size_t);
 
-namespace RecvTeam_W14CA2
+namespace RecvTeamTable
 {
 struct RecvTable;
 using RecvVarProxyFn = void (*)();
@@ -111,12 +111,12 @@ extern "C" void Proxy_1406CD1C0();
 extern "C" void LenProxy_1406CD1E0();
 extern "C" RecvTable g_RecvTable_1422C2E90;
 extern "C" s32 g_ClassSize_1422C334C;
-} // namespace RecvTeam_W14CA2
+} // namespace RecvTeamTable
 
-using namespace RecvTeam_W14CA2;
+using namespace RecvTeamTable;
 
-// @decomp va=0x1406cd310 symbol=ClientClassInit_1406CD310 status=matched name=ClientClassInit<DT_Team> subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406CD310()
+// @decomp va=0x1406cd310 symbol=ClientClassInit_Team status=cleaned name=ClientClassInit<DT_Team> subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 ClientClassInit_Team()
 {
     g_ClassSize_1422C334C = 0xb80;
     static RecvProp props[] = {

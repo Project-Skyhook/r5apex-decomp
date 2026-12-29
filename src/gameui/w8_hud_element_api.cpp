@@ -5,7 +5,7 @@
 // Script HUD element panel accessors and control helpers
 // ---------------------------------------------------------------------------
 
-namespace W8HudApi
+namespace HudElementApi
 {
 
 struct Color32
@@ -194,83 +194,75 @@ struct HudElement
     Color32       m_color;  // +0x134
 };
 
-} // namespace W8HudApi
+} // namespace HudElementApi
 
-using namespace W8HudApi;
+using namespace HudElementApi;
 
 extern "C"
 {
-    extern VPanelInterface* g_pVGuiPanel_w8h;
-    extern u8 g_HudTag_w8h[];
-    extern const char g_szEmpty_w8h[];
+    extern VPanelInterface* g_pVGuiPanel_he;
+    extern u8 g_HudElemTypeTag_he[];
+    extern const char g_szEmpty_he[];
 
-    HudElement* w8h_cast(void* pUnused, void* pObj, void* pTag);
-    void w8h_warn(const char* fmt, ...);
-    AnimSystem* w8h_get_anim_sys();
-    void w8h_anim_dispatch(AnimSystem* pSys, HudPanelBase* pPanel, u16 sym, u16 flags);
-    void w8h_pin_a(HudPanelBase* a, HudPanelBase* b);
-    void w8h_pin_b(HudPanelBase* a, HudPanelBase* b);
-    void w8h_pin_c(HudPanelBase* a, HudPanelBase* b);
-    void w8h_pin_d(HudPanelBase* a, HudPanelBase* b);
-    void w8h_sq_create_array(void* pMgr, SQArrayHandle* pOut, bool bFlag);
-    void w8h_sq_array_append(void* pMgr, void* pArr, SQVal* pVal);
-    void w8h_sincos(float rad, float* pSin, float* pCos);
-    void w8h_dialog_list_op(HudPanelBase* pPanel, void* a, void* b);
+    HudElement* CastHudElement_he(void* pUnused, void* pObj, void* pTag);
+    void ScriptWarn_he(const char* fmt, ...);
+    AnimSystem* GetHudAnimSystem_he();
+    void CancelHudAnim_he(AnimSystem* pSys, HudPanelBase* pPanel, u16 sym, u16 flags);
+    void DialogListOp_he(HudPanelBase* pPanel, void* a, void* b);
 }
 
-// @decomp va=0x140981ce0 symbol=W8_Hud_SetVisible status=matched name=sub_140981ce0 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W8_Hud_SetVisible(void* pObj, int bVisible)
+// @decomp va=0x140981ce0 symbol=HudElement_SetVisible status=cleaned name=HudElement_SetVisible subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void HudElement_SetVisible(void* pObj, int bVisible)
 {
-    HudElement* pElem = pObj ? w8h_cast(pObj, pObj, g_HudTag_w8h) : nullptr;
+    HudElement* pElem = pObj ? CastHudElement_he(pObj, pObj, g_HudElemTypeTag_he) : nullptr;
     if (!pElem)
     {
-        w8h_warn("First parameter is not a hud element");
+        ScriptWarn_he("First parameter is not a hud element");
         return;
     }
-    VPanelInterface* pVGui = g_pVGuiPanel_w8h;
+    VPanelInterface* pVGui = g_pVGuiPanel_he;
     pVGui->SetVisible(pElem->m_pPanel->GetVPanel(), bVisible);
 }
 
-// @decomp va=0x140981db0 symbol=W8_Hud_IsVisible status=matched name=sub_140981db0 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE int W8_Hud_IsVisible(void* pObj)
+// @decomp va=0x140981db0 symbol=HudElement_IsVisible status=cleaned name=HudElement_IsVisible subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE int HudElement_IsVisible(void* pObj)
 {
-    HudElement* pElem = pObj ? w8h_cast(pObj, pObj, g_HudTag_w8h) : nullptr;
+    HudElement* pElem = pObj ? CastHudElement_he(pObj, pObj, g_HudElemTypeTag_he) : nullptr;
     if (!pElem)
     {
-        w8h_warn("First parameter is not a hud element");
+        ScriptWarn_he("First parameter is not a hud element");
         return 0;
     }
-    VPanelInterface* pVGui = g_pVGuiPanel_w8h;
+    VPanelInterface* pVGui = g_pVGuiPanel_he;
     return pVGui->IsVisible(pElem->m_pPanel->GetVPanel());
 }
 
-// @decomp va=0x140982da0 symbol=W8_Hud_SetSize status=matched name=sub_140982da0 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W8_Hud_SetSize(HudElement* self, int w, int h)
+// @decomp va=0x140982da0 symbol=HudElement_SetSize status=cleaned name=HudElement_SetSize subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void HudElement_SetSize(HudElement* self, int w, int h)
 {
-    VPanelInterface* pVGui = g_pVGuiPanel_w8h;
+    VPanelInterface* pVGui = g_pVGuiPanel_he;
     pVGui->SetSize(self->m_pPanel->GetVPanel(), w, h);
     HudPanelBase* pPanel1 = self->m_pPanel;
-    AnimSystem* pAnim1 = w8h_get_anim_sys();
-    w8h_anim_dispatch(pAnim1, pPanel1, pAnim1->symWide, 0xffff);
+    AnimSystem* pAnim1 = GetHudAnimSystem_he();
+    CancelHudAnim_he(pAnim1, pPanel1, pAnim1->symWide, 0xffff);
     HudPanelBase* pPanel2 = self->m_pPanel;
-    AnimSystem* pAnim2 = w8h_get_anim_sys();
-    w8h_anim_dispatch(pAnim2, pPanel2, pAnim2->symTall, 0xffff);
+    AnimSystem* pAnim2 = GetHudAnimSystem_he();
+    CancelHudAnim_he(pAnim2, pPanel2, pAnim2->symTall, 0xffff);
 }
 
-// @decomp va=0x1409832d0 symbol=W8_Hud_DialogListOp status=matched name=sub_1409832d0 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W8_Hud_DialogListOp(void* pObj, void* a, void* b)
+// @decomp va=0x1409832d0 symbol=HudElement_DialogListOp status=cleaned name=HudElement_DialogListOp subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void HudElement_DialogListOp(void* pObj, void* a, void* b)
 {
-    HudElement* pElem = pObj ? w8h_cast(pObj, pObj, g_HudTag_w8h) : nullptr;
+    HudElement* pElem = pObj ? CastHudElement_he(pObj, pObj, g_HudElemTypeTag_he) : nullptr;
     if (!pElem)
     {
-        w8h_warn("First parameter is not a hud element");
+        ScriptWarn_he("First parameter is not a hud element");
         return;
     }
     if (!pElem->m_pPanel->IsDialogListButton())
     {
-        w8h_warn("No DialogListButton element with name '%s'.", pElem->m_pPanel->GetName());
+        ScriptWarn_he("No DialogListButton element with name '%s'.", pElem->m_pPanel->GetName());
         return;
     }
-    w8h_dialog_list_op(pElem->m_pPanel, a, b);
+    DialogListOp_he(pElem->m_pPanel, a, b);
 }
-

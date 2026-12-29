@@ -4,7 +4,7 @@
 #include <string.h>
 #include "tier0/platform.h"
 
-namespace PredMaps_W11ClientB
+namespace ClientPredMaps
 {
 struct FieldBinding
 {
@@ -75,12 +75,12 @@ extern "C" DataMap g_DataMap_141722A40;
 extern "C" DataMap g_DataMap_141722AC0;
 extern "C" DataMap g_DataMap_141722B60;
 extern "C" DataMap g_DataMap_141723560;
-} // namespace PredMaps_W11ClientB
+} // namespace ClientPredMaps
 
-using namespace PredMaps_W11ClientB;
+using namespace ClientPredMaps;
 
-// @decomp va=0x1408525d0 symbol=PredMapInit_1408525D0 status=matched name=PredMapInit_1408525D0 subsys=client_entities
-extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1408525D0()
+// @decomp va=0x1408525d0 symbol=PredMapInit_PropSpawnData status=cleaned name=PredMapInit<PropSpawnData> subsys=client_entities
+extern "C" DECOMP_NOINLINE DataMap* PredMapInit_PropSpawnData()
 {
     static StaticDtor<Dtor_14124B610> s_guard;
     (void)&s_guard;
@@ -100,8 +100,8 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1408525D0()
     return &g_DataMap_141722AC0;
 }
 
-// @decomp va=0x1408a2230 symbol=PredMapInit_1408A2230 status=matched name=PredMapInit_1408A2230 subsys=client_entities
-extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1408A2230()
+// @decomp va=0x1408a2230 symbol=PredMapInit_ReflectDamage status=cleaned name=PredMapInit<ReflectDamage> subsys=client_entities
+extern "C" DECOMP_NOINLINE DataMap* PredMapInit_ReflectDamage()
 {
     static StaticDtor<Dtor_14124DDE0> s_guard;
     (void)&s_guard;
@@ -117,8 +117,8 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1408A2230()
     return &g_DataMap_141722A40;
 }
 
-// @decomp va=0x140853dd0 symbol=PredMapInit_140853DD0 status=matched name=PredMapInit_140853DD0 subsys=client_entities
-extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140853DD0()
+// @decomp va=0x140853dd0 symbol=PredMapInit_VelocityWindow status=cleaned name=PredMapInit<VelocityWindow> subsys=client_entities
+extern "C" DECOMP_NOINLINE DataMap* PredMapInit_VelocityWindow()
 {
     static TypeDesc fields[] = {
         {},

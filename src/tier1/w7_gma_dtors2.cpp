@@ -1,8 +1,8 @@
-// Source Engine/Network: Entitlements teardown, container destructors, and aligned buffer cleanup
+// Source Engine/Network: Entitlements teardown, BIK vector cleanup, and aligned SOA buffer purge
 
 #include "tier0/platform.h"
 
-struct IMemAlloc_GD2
+struct IMemAlloc
 {
     virtual void  v0() = 0;
     virtual void* Alloc(size_t sz) = 0;            // +0x08
@@ -12,17 +12,17 @@ struct IMemAlloc_GD2
     virtual void  Free(void* p) = 0;               // +0x28
 };
 
-static IMemAlloc_GD2* g_pMemAlloc;
-extern "C" IMemAlloc_GD2* CreateGlobalMemAlloc();
+static IMemAlloc* g_pMemAlloc;
+extern "C" IMemAlloc* CreateGlobalMemAlloc();
 
-static FORCEINLINE IMemAlloc_GD2* GetMemAlloc_GD2()
+static FORCEINLINE IMemAlloc* GetMemAlloc()
 {
     if (!g_pMemAlloc)
         g_pMemAlloc = CreateGlobalMemAlloc();
     return g_pMemAlloc;
 }
 
-struct UtlMem_GD2
+struct CUtlMemoryRaw
 {
     void* m_pMemory;          // +0x00
     s64   m_nAllocationCount; // +0x08
@@ -34,7 +34,7 @@ struct UtlMem_GD2
         {
             if (m_pMemory)
             {
-                GetMemAlloc_GD2()->Free(m_pMemory);
+                GetMemAlloc()->Free(m_pMemory);
                 m_pMemory = nullptr;
             }
             m_nAllocationCount = 0;
@@ -42,11 +42,11 @@ struct UtlMem_GD2
     }
 };
 
-struct UtlVec32_GD2
+struct CUtlVectorRaw
 {
-    UtlMem_GD2 m_Memory; // +0x00
-    s32        m_Size;   // +0x18
-    u32        m_pad1C;  // +0x1C
+    CUtlMemoryRaw m_Memory; // +0x00
+    s32           m_Size;   // +0x18
+    u32           m_pad1C;  // +0x1C
 
     FORCEINLINE void ClearAndPurge()
     {
@@ -56,80 +56,65 @@ struct UtlVec32_GD2
     }
 };
 
-struct Obj46fbf0_GD2
+struct BikEntry
 {
-    void*        m_pVtable00; // +0x00
-    u8           m_pad08[0x28];
-    void*        m_p30;       // +0x30
-    u8           m_pad38[0x08];
-    void*        m_pVtable40; // +0x40
-    u8           m_pad48[0x10];
-    void*        m_p58;       // +0x58
-    u8           m_pad60[0x20];
-    UtlVec32_GD2 m_Vec80;     // +0x80
+    CUtlMemoryRaw m_Mem00;  // +0x00
+    u64           m_q18;    // +0x18
+    CUtlMemoryRaw m_Mem20;  // +0x20
+    u8            m_pad38[0x40];
+};
+static_assert(sizeof(BikEntry) == 0x78, "BikEntry");
+
+struct CBik
+{
+    u8        m_pad00[0x68];
+    BikEntry* m_pElems; // +0x68
+    s64       m_nAlloc; // +0x70
+    s64       m_nGrow;  // +0x78
+    s32       m_Size;   // +0x80
 };
 
-struct BikElem78_GD2
-{
-    UtlMem_GD2 m_Mem00;  // +0x00
-    u64        m_q18;    // +0x18
-    UtlMem_GD2 m_Mem20;  // +0x20
-    u8         m_pad38[0x40];
-};
-static_assert(sizeof(BikElem78_GD2) == 0x78, "BikElem78_GD2");
-
-struct CBik_GD2
-{
-    u8             m_pad00[0x68];
-    BikElem78_GD2* m_pElems; // +0x68
-    s64            m_nAlloc; // +0x70
-    s64            m_nGrow;  // +0x78
-    s32            m_Size;   // +0x80
-};
-
-struct CSOAContainer_GD2
+struct CSOAContainer
 {
     u8    m_pad00[0x18];
-    void* m_p18;          // +0x18
+    void* m_pData18;         // +0x18
     u8    m_pad20[0x488];
-    void* m_p4A8;         // +0x4A8
-    void* m_pArr4B0[32];  // +0x4B0
+    void* m_pData4A8;        // +0x4A8
+    void* m_pStreams[32];    // +0x4B0
 };
 
 extern "C" {
-extern void __declspec(dllimport) __stdcall AcquireLock_1412969a0(void* pLock);
-extern u8           g_Lock_160697b30[0x28];
-extern UtlVec32_GD2 g_EntVec_160697b00;
-extern UtlVec32_GD2 g_EntVec_160697ae0;
-extern UtlVec32_GD2 g_EntVec_160697ac0;
-extern UtlVec32_GD2 g_EntVec_160697aa0;
-extern UtlVec32_GD2 g_EntVec_160697a80;
-extern UtlVec32_GD2 g_EntVec_160697a50;
-extern UtlVec32_GD2 g_EntVec_160697a30;
+extern void __declspec(dllimport) __stdcall DeleteCriticalSection_Ent(void* pLock);
+extern u8            g_EntitlementsLock[0x28];
+extern CUtlVectorRaw g_EntVec1;
+extern CUtlVectorRaw g_EntVec2;
+extern CUtlVectorRaw g_EntVec3;
+extern CUtlVectorRaw g_EntVec4;
+extern CUtlVectorRaw g_EntVec5;
+extern CUtlVectorRaw g_EntVec6;
+extern CUtlVectorRaw g_EntVec7;
 
-extern void* g_vtable_14136be00;
-extern void* g_vtable_14136bbb0;
-extern void* g_vtable_14136bb38;
-
-// @decomp va=0x14022f210 symbol=Entitlements_Destroy status=matched name=Entitlements_Destroy subsys=network
+// Destroys the entitlements lock and purges all 7 entitlement tracking vectors.
+// @decomp va=0x14022f210 symbol=Entitlements_Destroy status=cleaned name=Entitlements_Destroy subsys=network
 void Entitlements_Destroy()
 {
-    AcquireLock_1412969a0(g_Lock_160697b30);
-    g_EntVec_160697b00.ClearAndPurge();
-    g_EntVec_160697ae0.ClearAndPurge();
-    g_EntVec_160697ac0.ClearAndPurge();
-    g_EntVec_160697aa0.ClearAndPurge();
-    g_EntVec_160697a80.ClearAndPurge();
-    g_EntVec_160697a50.ClearAndPurge();
-    g_EntVec_160697a30.ClearAndPurge();
+    DeleteCriticalSection_Ent(g_EntitlementsLock);
+    g_EntVec1.ClearAndPurge();
+    g_EntVec2.ClearAndPurge();
+    g_EntVec3.ClearAndPurge();
+    g_EntVec4.ClearAndPurge();
+    g_EntVec5.ClearAndPurge();
+    g_EntVec6.ClearAndPurge();
+    g_EntVec7.ClearAndPurge();
 }
 
-// @decomp va=0x1402b2820 symbol=CBik_vfunc_68 status=matched name=CBik::vfunc_68 subsys=engine_core
-void CBik_vfunc_68(CBik_GD2* self)
+// Purges each BikEntry's embedded buffers in reverse order, then frees the backing array.
+// @decomp va=0x1402b2820 symbol=CBik_PurgeEntries status=cleaned name=CBik::PurgeEntries subsys=engine_core
+void CBik_PurgeEntries(CBik* self)
 {
     for (s32 i = self->m_Size - 1; i >= 0; --i)
     {
-        BikElem78_GD2& e = self->m_pElems[i];
+        BikEntry& e = self->m_pElems[i];
         e.m_Mem20.Purge();
         e.m_q18 = 0;
         e.m_Mem00.Purge();
@@ -139,31 +124,32 @@ void CBik_vfunc_68(CBik_GD2* self)
     {
         if (self->m_pElems)
         {
-            GetMemAlloc_GD2()->Free(self->m_pElems);
+            GetMemAlloc()->Free(self->m_pElems);
             self->m_pElems = nullptr;
         }
         self->m_nAlloc = 0;
     }
 }
 
-static FORCEINLINE void AlignedFree_GD2(void*& ptr)
+static FORCEINLINE void AlignedFree(void*& ptr)
 {
     if (ptr)
     {
         uintptr_t base = (uintptr_t)ptr & ~7ULL;
         void* pRaw = ((void**)base)[-1];
-        GetMemAlloc_GD2()->Free(pRaw);
+        GetMemAlloc()->Free(pRaw);
         ptr = nullptr;
     }
 }
 
-// @decomp va=0x14047f570 symbol=CSOAContainer_PurgeData status=matched name=CSOAContainer::PurgeData subsys=engine_core
-void CSOAContainer_PurgeData(CSOAContainer_GD2* self)
+// Frees the aligned header/metadata buffers and all 32 stream buffers in a CSOAContainer.
+// @decomp va=0x14047f570 symbol=CSOAContainer_PurgeData status=cleaned name=CSOAContainer::PurgeData subsys=engine_core
+void CSOAContainer_PurgeData(CSOAContainer* self)
 {
-    AlignedFree_GD2(self->m_p4A8);
-    AlignedFree_GD2(self->m_p18);
+    AlignedFree(self->m_pData4A8);
+    AlignedFree(self->m_pData18);
     for (s32 i = 0; i < 32; ++i)
-        AlignedFree_GD2(self->m_pArr4B0[i]);
+        AlignedFree(self->m_pStreams[i]);
 }
 
 } // extern "C"

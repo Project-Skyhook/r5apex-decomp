@@ -2,10 +2,10 @@
 #include "tier0/platform.h"
 
 // ---------------------------------------------------------------------------
-// HUD element animation helpers, progress bar setters, and audio event queues
+// HUD element animation helpers (position/property/scale interpolation)
 // ---------------------------------------------------------------------------
 
-namespace W8HudJ01
+namespace HudAnimApi
 {
 
 struct IVGuiPanel
@@ -121,23 +121,10 @@ struct PanelBase
     inline void SetSizeV(int w, int h);
 };
 
-struct HudElem
+struct HudElement
 {
     u8         pad_00[0x28];
     PanelBase* m_pPanel; // +0x28
-};
-
-struct HudCtx
-{
-    u8    pad_00[0xfa20];
-    void* m_pScriptMgr; // +0xfa20
-};
-
-struct SQArrayHandle
-{
-    void* pObj;
-    u32   pad0;
-    u32   flags;
 };
 
 struct AnimSystem
@@ -149,130 +136,108 @@ struct AnimSystem
     u16 symTall;  // +0x2ee
 };
 
-struct Vec3 { float x, y, z; };
-
 struct Color32 { u8 r, g, b, a; };
 
-struct AudioEventState
-{
-    u8    pad_00[0x44];
-    int   m_nEventType; // +0x44
-    int   m_nSoundId;   // +0x48
-    u8    pad_4c[0x18];
-    Vec3  m_vPos;       // +0x64
-    Vec3  m_vDir;       // +0x70
-    float m_flScale;    // +0x7c
-};
+} // namespace HudAnimApi
 
-} // namespace W8HudJ01
-
-using namespace W8HudJ01;
+using namespace HudAnimApi;
 
 extern "C"
 {
-    extern IVGuiPanel* g_pVGuiPanel_w8h1;
-    extern ISchemeManager* g_pSchemeMgr_w8h1;
-    extern AudioEventState g_AudioEvent_w8h1;
+    extern IVGuiPanel* g_pVGuiPanel_ha;
 
-    void w8h1_anim_pos(HudElem* self, int x, int y, float duration, u32 interp);
-    void w8h1_clip_screen(int* x, int* y, int minX, int minY, int maxX, int maxY);
-    void w8h1_sq_create_array(void* mgr, SQArrayHandle* out, bool flag);
-    void w8h1_sq_push_int_pair(void* mgr, SQArrayHandle* arr, int a, int b);
-    AnimSystem* w8h1_get_anim_sys();
-    void w8h1_anim_cancel(AnimSystem* sys, PanelBase* panel, u16 sym, u16 flags);
-    void w8h1_anim_start_float(AnimSystem* sys, PanelBase* panel, const char* prop, float target, float delay, float duration, u32 interp, float accel);
-    void w8h1_anim_start_color(AnimSystem* sys, PanelBase* panel, const char* prop, Color32 target, float delay, float duration, u32 interp, float accel);
-    void w8h1_warn(const char* fmt, ...);
-    void w8h1_queue_audio_event(const char* name);
-    int w8h1_lookup_sound(int entIdx);
-    u64 w8h1_emit_audio(int count);
+    void AnimHudElementPos_ha(HudElement* self, int x, int y, float duration, u32 interp);
+    AnimSystem* GetHudAnimSystem_ha();
+    void CancelHudAnim_ha(AnimSystem* sys, PanelBase* panel, u16 sym, u16 flags);
+    void StartHudAnimFloat_ha(AnimSystem* sys, PanelBase* panel, const char* prop, float target, float delay, float duration, u32 interp, float accel);
+    void ScriptWarn_ha(const char* fmt, ...);
 }
 
 inline void PanelBase::GetPosV(int& x, int& y)
 {
-    IVGuiPanel* pV = g_pVGuiPanel_w8h1;
+    IVGuiPanel* pV = g_pVGuiPanel_ha;
     pV->GetPos(GetVPanel(), x, y);
 }
 
 inline void PanelBase::SetSizeV(int w, int h)
 {
-    IVGuiPanel* pV = g_pVGuiPanel_w8h1;
+    IVGuiPanel* pV = g_pVGuiPanel_ha;
     pV->SetSize(GetVPanel(), w, h);
 }
 
-// @decomp va=0x1409855d0 symbol=W8_Hud_AnimOffsetXY status=matched name=sub_1409855d0 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W8_Hud_AnimOffsetXY(HudElem* self, int dx, int dy, float duration, u32 interp)
+// @decomp va=0x1409855d0 symbol=HudElement_AnimOffsetXY status=cleaned name=HudElement_AnimOffsetXY subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void HudElement_AnimOffsetXY(HudElement* self, int dx, int dy, float duration, u32 interp)
 {
     int x, y;
     self->m_pPanel->GetPosV(x, y);
-    w8h1_anim_pos(self, x + dx, y + dy, duration, interp);
+    AnimHudElementPos_ha(self, x + dx, y + dy, duration, interp);
 }
 
-// @decomp va=0x140985700 symbol=W8_Hud_AnimSetXKeepY status=matched name=sub_140985700 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W8_Hud_AnimSetXKeepY(HudElem* self, int newX, float duration, u32 interp)
+// @decomp va=0x140985700 symbol=HudElement_AnimSetXKeepY status=cleaned name=HudElement_AnimSetXKeepY subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void HudElement_AnimSetXKeepY(HudElement* self, int newX, float duration, u32 interp)
 {
     int x, y;
     self->m_pPanel->GetPosV(x, y);
-    w8h1_anim_pos(self, newX, y, duration, interp);
+    AnimHudElementPos_ha(self, newX, y, duration, interp);
 }
 
-// @decomp va=0x140985820 symbol=W8_Hud_AnimSetYKeepX status=matched name=sub_140985820 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W8_Hud_AnimSetYKeepX(HudElem* self, int newY, float duration, u32 interp)
+// @decomp va=0x140985820 symbol=HudElement_AnimSetYKeepX status=cleaned name=HudElement_AnimSetYKeepX subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void HudElement_AnimSetYKeepX(HudElement* self, int newY, float duration, u32 interp)
 {
     int x, y;
     self->m_pPanel->GetPosV(x, y);
-    w8h1_anim_pos(self, x, newY, duration, interp);
+    AnimHudElementPos_ha(self, x, newY, duration, interp);
 }
 
-// @decomp va=0x140985940 symbol=W8_Hud_AnimOffsetXKeepY status=matched name=sub_140985940 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W8_Hud_AnimOffsetXKeepY(HudElem* self, int dx, float duration, u32 interp)
+// @decomp va=0x140985940 symbol=HudElement_AnimOffsetXKeepY status=cleaned name=HudElement_AnimOffsetXKeepY subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void HudElement_AnimOffsetXKeepY(HudElement* self, int dx, float duration, u32 interp)
 {
     int x, y;
     self->m_pPanel->GetPosV(x, y);
-    w8h1_anim_pos(self, x + dx, y, duration, interp);
+    AnimHudElementPos_ha(self, x + dx, y, duration, interp);
 }
 
-// @decomp va=0x140985a60 symbol=W8_Hud_AnimOffsetYKeepX status=matched name=sub_140985a60 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W8_Hud_AnimOffsetYKeepX(HudElem* self, int dy, float duration, u32 interp)
+// @decomp va=0x140985a60 symbol=HudElement_AnimOffsetYKeepX status=cleaned name=HudElement_AnimOffsetYKeepX subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void HudElement_AnimOffsetYKeepX(HudElement* self, int dy, float duration, u32 interp)
 {
     int x, y;
     self->m_pPanel->GetPosV(x, y);
-    w8h1_anim_pos(self, x, y + dy, duration, interp);
+    AnimHudElementPos_ha(self, x, y + dy, duration, interp);
 }
 
-// @decomp va=0x1409867d0 symbol=W8_Hud_AnimProperty status=matched name=sub_1409867d0 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W8_Hud_AnimProperty(HudElem* self, const char* prop, float target, float duration, float delay, u32 interp, float accel)
+// @decomp va=0x1409867d0 symbol=HudElement_AnimProperty status=cleaned name=HudElement_AnimProperty subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void HudElement_AnimProperty(HudElement* self, const char* prop, float target, float duration, float delay, u32 interp, float accel)
 {
     if (interp <= 6)
     {
-        w8h1_anim_start_float(w8h1_get_anim_sys(), self->m_pPanel, prop, target, duration, delay, interp, accel);
+        StartHudAnimFloat_ha(GetHudAnimSystem_ha(), self->m_pPanel, prop, target, duration, delay, interp, accel);
     }
     else
     {
-        w8h1_warn("Invalid animation interpolator (%d).", interp);
+        ScriptWarn_ha("Invalid animation interpolator (%d).", interp);
     }
 }
 
-// @decomp va=0x140985cb0 symbol=W8_Hud_AnimScaleXY status=matched name=sub_140985cb0 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W8_Hud_AnimScaleXY(HudElem* self, float sx, float sy, float duration, u32 interp)
+// @decomp va=0x140985cb0 symbol=HudElement_AnimScaleXY status=cleaned name=HudElement_AnimScaleXY subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void HudElement_AnimScaleXY(HudElement* self, float sx, float sy, float duration, u32 interp)
 {
     if (interp <= 6)
     {
         PanelBase* p1 = self->m_pPanel;
-        AnimSystem* s1 = w8h1_get_anim_sys();
-        w8h1_anim_cancel(s1, p1, s1->symWide, 0xffff);
+        AnimSystem* s1 = GetHudAnimSystem_ha();
+        CancelHudAnim_ha(s1, p1, s1->symWide, 0xffff);
         PanelBase* p2 = self->m_pPanel;
-        AnimSystem* s2 = w8h1_get_anim_sys();
-        w8h1_anim_cancel(s2, p2, s2->symTall, 0xffff);
+        AnimSystem* s2 = GetHudAnimSystem_ha();
+        CancelHudAnim_ha(s2, p2, s2->symTall, 0xffff);
         PanelBase* p3 = self->m_pPanel;
         float tw = static_cast<float>(p3->m_nBaseWide) * sx;
-        w8h1_anim_start_float(w8h1_get_anim_sys(), p3, "wide", tw, 0.0f, duration, interp, 1.0f);
+        StartHudAnimFloat_ha(GetHudAnimSystem_ha(), p3, "wide", tw, 0.0f, duration, interp, 1.0f);
         PanelBase* p4 = self->m_pPanel;
         float th = static_cast<float>(p4->m_nBaseTall) * sy;
-        w8h1_anim_start_float(w8h1_get_anim_sys(), p4, "tall", th, 0.0f, duration, interp, 1.0f);
+        StartHudAnimFloat_ha(GetHudAnimSystem_ha(), p4, "tall", th, 0.0f, duration, interp, 1.0f);
     }
     else
     {
-        w8h1_warn("Invalid animation interpolator (%d).", interp);
+        ScriptWarn_ha("Invalid animation interpolator (%d).", interp);
     }
 }

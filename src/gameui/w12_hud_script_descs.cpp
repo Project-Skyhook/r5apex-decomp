@@ -3,10 +3,10 @@
 #include "tier0/platform.h"
 
 // ---------------------------------------------------------------------------
-// HUD script class descriptor registrations
+// CCockpitLightsMaterialProxy script class descriptor registration
 // ---------------------------------------------------------------------------
 
-namespace W12ScriptDesc
+namespace CockpitLightsScriptDesc
 {
 
 struct IMemAlloc
@@ -26,9 +26,6 @@ struct UtlVectorInt
     s64  m_nGrowSize;        // +0x10
     int  m_Size;             // +0x18
     int  m_pad1c;            // +0x1c
-
-    FORCEINLINE void EnsureCapacity(int num);
-    FORCEINLINE void AddToTail(int val);
 };
 
 struct ScriptFuncBinding
@@ -61,28 +58,28 @@ struct ScriptFuncVec
 
 struct ScriptClassDesc
 {
-    const char*   m_pszScriptName;  // +0x00
-    const char*   m_pszClassname;   // +0x08
-    const char*   m_pszDescription; // +0x10
-    void*         m_pBaseDesc;      // +0x18
+    const char*   m_pszScriptName;    // +0x00
+    const char*   m_pszClassname;     // +0x08
+    const char*   m_pszDescription;   // +0x10
+    void*         m_pBaseDesc;        // +0x18
     ScriptFuncVec m_FunctionBindings; // +0x20
-    u8            pad_40[0x30];     // +0x40
-    void*         m_pNext;          // +0x70
+    u8            pad_40[0x30];       // +0x40
+    void*         m_pNext;            // +0x70
 };
 
-} // namespace W12ScriptDesc
+} // namespace CockpitLightsScriptDesc
 
-using namespace W12ScriptDesc;
+using namespace CockpitLightsScriptDesc;
 
 extern "C"
 {
-    extern IMemAlloc* g_pMemAlloc_W12S;
-    IMemAlloc* CreateGlobalMemAlloc_W12S(void);
-    void w12s_EnsureCapacity(UtlVectorInt* vec, s64 num);
-    void w12s_GrowVectorInt(UtlVectorInt* vec, s64 delta);
-    void w12s_adapter_SetScreenLightColor(void);
-    void w12s_adapter_SetScreenLightPosition(void);
-    void w12s_adapter_SetCockpitSelfIllumScale(void);
+    extern IMemAlloc* g_pMemAlloc_cl;
+    IMemAlloc* CreateGlobalMemAlloc_cl(void);
+    void UtlVectorInt_EnsureCapacity_cl(UtlVectorInt* vec, s64 num);
+    void UtlVectorInt_Grow_cl(UtlVectorInt* vec, s64 delta);
+    void Adapter_SetScreenLightColor(void);
+    void Adapter_SetScreenLightPosition(void);
+    void Adapter_SetCockpitSelfIllumScale(void);
     static ScriptClassDesc g_desc_CockpitLights;
 }
 
@@ -104,6 +101,7 @@ static FORCEINLINE s64 CalcNewAlloc(s64 nAlloc, s64 nGrowSize, s64 needed)
     }
     return nNewAlloc;
 }
+
 static FORCEINLINE void GrowFuncVec(ScriptFuncVec* vec, int num)
 {
     s64 needed = (s64)num;
@@ -127,17 +125,17 @@ static FORCEINLINE void GrowFuncVec(ScriptFuncVec* vec, int num)
     vec->m_nAllocationCount = nNewAlloc;
     if (vec->m_pMemory)
     {
-        if (!g_pMemAlloc_W12S)
-            g_pMemAlloc_W12S = CreateGlobalMemAlloc_W12S();
-        vec->m_pMemory = (ScriptFuncBinding*)g_pMemAlloc_W12S->Realloc(
+        if (!g_pMemAlloc_cl)
+            g_pMemAlloc_cl = CreateGlobalMemAlloc_cl();
+        vec->m_pMemory = (ScriptFuncBinding*)g_pMemAlloc_cl->Realloc(
             vec->m_pMemory, (size_t)vec->m_nAllocationCount * sizeof(ScriptFuncBinding));
     }
     else
     {
         size_t bytes = (size_t)nNewAlloc * sizeof(ScriptFuncBinding);
-        if (!g_pMemAlloc_W12S)
-            g_pMemAlloc_W12S = CreateGlobalMemAlloc_W12S();
-        vec->m_pMemory = (ScriptFuncBinding*)g_pMemAlloc_W12S->Alloc(bytes);
+        if (!g_pMemAlloc_cl)
+            g_pMemAlloc_cl = CreateGlobalMemAlloc_cl();
+        vec->m_pMemory = (ScriptFuncBinding*)g_pMemAlloc_cl->Alloc(bytes);
     }
 }
 
@@ -168,12 +166,13 @@ static FORCEINLINE void AddParam(UtlVectorInt* vec, int paramType)
     int idx = vec->m_Size;
     s64 diff = (s64)(idx + 1) - vec->m_nAllocationCount;
     if (diff > 0)
-        w12s_GrowVectorInt(vec, diff);
+        UtlVectorInt_Grow_cl(vec, diff);
     vec->m_Size = vec->m_Size + 1;
     vec->m_pMemory[idx] = paramType;
 }
 
-// @decomp va=0x140968d90 symbol=GetScriptDesc_CockpitLightsMaterialProxy status=matched name=sub_140968d90 subsys=hud_and_rui
+// Lazily initializes the Squirrel script class descriptor for CCockpitLightsMaterialProxy.
+// @decomp va=0x140968d90 symbol=GetScriptDesc_CockpitLightsMaterialProxy status=cleaned name=GetScriptDesc_CockpitLightsMaterialProxy subsys=hud_and_rui
 extern "C" void GetScriptDesc_CockpitLightsMaterialProxy()
 {
     static bool s_bInitialized = false;
@@ -200,12 +199,12 @@ extern "C" void GetScriptDesc_CockpitLightsMaterialProxy()
             b->m_pszArgTypes = 0;
             b->m_nFlags = 0;
             b->m_Params.m_nGrowSize = 1;
-            w12s_EnsureCapacity(&b->m_Params, 4);
+            UtlVectorInt_EnsureCapacity_cl(&b->m_Params, 4);
             AddParam(&b->m_Params, 5);
             AddParam(&b->m_Params, 1);
             AddParam(&b->m_Params, 1);
             AddParam(&b->m_Params, 1);
-            b->m_pAdapter = (void*)&w12s_adapter_SetScreenLightColor;
+            b->m_pAdapter = (void*)&Adapter_SetScreenLightColor;
         }
         {
             int i = AddFuncBindingIdx(&g_desc_CockpitLights.m_FunctionBindings);
@@ -221,11 +220,11 @@ extern "C" void GetScriptDesc_CockpitLightsMaterialProxy()
             b->m_pszArgTypes = 0;
             b->m_nFlags = 0;
             b->m_Params.m_nGrowSize = 1;
-            w12s_EnsureCapacity(&b->m_Params, 3);
+            UtlVectorInt_EnsureCapacity_cl(&b->m_Params, 3);
             AddParam(&b->m_Params, 5);
             AddParam(&b->m_Params, 1);
             AddParam(&b->m_Params, 1);
-            b->m_pAdapter = (void*)&w12s_adapter_SetScreenLightPosition;
+            b->m_pAdapter = (void*)&Adapter_SetScreenLightPosition;
         }
         {
             int i = AddFuncBindingIdx(&g_desc_CockpitLights.m_FunctionBindings);
@@ -241,9 +240,9 @@ extern "C" void GetScriptDesc_CockpitLightsMaterialProxy()
             b->m_pszArgTypes = 0;
             b->m_nFlags = 0;
             b->m_Params.m_nGrowSize = 1;
-            w12s_EnsureCapacity(&b->m_Params, 1);
+            UtlVectorInt_EnsureCapacity_cl(&b->m_Params, 1);
             AddParam(&b->m_Params, 1);
-            b->m_pAdapter = (void*)&w12s_adapter_SetCockpitSelfIllumScale;
+            b->m_pAdapter = (void*)&Adapter_SetCockpitSelfIllumScale;
         }
     }
 }

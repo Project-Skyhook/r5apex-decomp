@@ -1,7 +1,7 @@
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
-namespace W12SqPopConsts
+namespace DamageFlagConstReg
 {
 
 struct SQRefCounted
@@ -147,11 +147,11 @@ FORCEINLINE void SQPopInline(SQVM* v)
     }
 }
 
-} // namespace W12SqPopConsts
+} // namespace DamageFlagConstReg
 
-using namespace W12SqPopConsts;
+using namespace DamageFlagConstReg;
 
-// @decomp va=0x1408a2ba0 symbol=RegisterDamageFlagConstants_1408A2BA0 status=matched name=sub_1408a2ba0 subsys=client_entities
+// @decomp va=0x1408a2ba0 symbol=RegisterDamageFlagConstants_1408A2BA0 status=cleaned name=RegisterDamageFlagConstants subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterDamageFlagConstants_1408A2BA0(SQVM* v)
 {
     PushObj(v, v->m_pSharedState->m_Consts);

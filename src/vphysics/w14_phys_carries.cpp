@@ -3,7 +3,7 @@
 
 #include "tier0/platform.h"
 
-namespace PhysCarriesW14
+namespace PhysCompactImpl
 {
     struct IMemAlloc
     {
@@ -57,10 +57,10 @@ namespace PhysCarriesW14
     };
 }
 
-using namespace PhysCarriesW14;
+using namespace PhysCompactImpl;
 
-// @decomp va=0x14058b370 symbol=CompactCollide_CreateWrapper_58b370 status=matched name=CPhysCollideCompactSurface::vfunc_1 subsys=physics
-extern "C" DECOMP_NOINLINE CompactWrapper* CompactCollide_CreateWrapper_58b370(CompactHolder* self, u16* outFlag, float radius)
+// @decomp va=0x14058b370 symbol=CPhysCollideCompactSurface_CreateWrapper status=cleaned name=CPhysCollideCompactSurface::CreateWrapper subsys=physics
+extern "C" DECOMP_NOINLINE CompactWrapper* CPhysCollideCompactSurface_CreateWrapper(CompactHolder* self, u16* outFlag, float radius)
 {
     CompactWrapper* ret = nullptr;
     *outFlag = 0;
@@ -76,8 +76,8 @@ extern "C" DECOMP_NOINLINE CompactWrapper* CompactCollide_CreateWrapper_58b370(C
     return ret;
 }
 
-// @decomp va=0x14054d8c0 symbol=SmallBuf_Reset_54d8c0 status=matched name=sub_14054d8c0 subsys=physics
-extern "C" DECOMP_NOINLINE void SmallBuf_Reset_54d8c0(SmallBuf* self)
+// @decomp va=0x14054d8c0 symbol=SmallBuf_Reset status=cleaned name=SmallBuf::Reset subsys=physics
+extern "C" DECOMP_NOINLINE void SmallBuf_Reset(SmallBuf* self)
 {
     void* p = self->pData;
     if (p != self->inlineBuf)

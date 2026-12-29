@@ -2,7 +2,7 @@
 // Material system surface and VTF texture post-process helpers
 #include "tier0/platform.h"
 
-namespace W8MatVtf
+namespace PhysMatVtfImpl
 {
     struct IMaterialFull
     {
@@ -52,10 +52,10 @@ namespace W8MatVtf
     };
 }
 
-using namespace W8MatVtf;
+using namespace PhysMatVtfImpl;
 
-// @decomp va=0x1405499e0 symbol=CMatSystemSurface_vfunc177_w8 status=matched name=CMatSystemSurface::vfunc_177 subsys=physics
-extern "C" DECOMP_NOINLINE void CMatSystemSurface_vfunc177_w8(
+// @decomp va=0x1405499e0 symbol=CMatSystemSurface_SetMaterialFrame status=cleaned name=CMatSystemSurface::SetMaterialFrame subsys=physics
+extern "C" DECOMP_NOINLINE void CMatSystemSurface_SetMaterialFrame(
     void* /*self*/, s32 id, s32 frame, u32* token)
 {
     IMaterialFull* mat = g_pMatSystem_141f0b080.GetMaterial(id);
@@ -70,8 +70,8 @@ extern "C" DECOMP_NOINLINE void CMatSystemSurface_vfunc177_w8(
     mat->SetFrame(static_cast<u16>(idx), frame % numFrames);
 }
 
-// @decomp va=0x1405a5810 symbol=CVTFTexture_vfunc54_w8 status=matched name=CVTFTexture::vfunc_54 subsys=physics
-extern "C" DECOMP_NOINLINE void CVTFTexture_vfunc54_w8(
+// @decomp va=0x1405a5810 symbol=CVTFTexture_PostProcess status=cleaned name=CVTFTexture::PostProcess subsys=physics
+extern "C" DECOMP_NOINLINE void CVTFTexture_PostProcess(
     CVTFTexture* self, bool b1, s32 n, bool b2, bool b3)
 {
     if (self->CallBool(0xF8))

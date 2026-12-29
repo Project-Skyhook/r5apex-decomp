@@ -2,22 +2,23 @@
 
 #include "tier0/platform.h"
 
-struct SQSharedPrintW13
+struct SQSharedPrintState
 {
     u8 _pad00[0x4388];
-    void (__cdecl *m_pPrintFn)(struct SQVMW13* pVM, const char* pFmt, ...); // +0x4388
+    void (__cdecl *m_pPrintFn)(struct SQVMPrintCtx* pVM, const char* pFmt, ...); // +0x4388
 };
 
-struct SQVMW13
+struct SQVMPrintCtx
 {
     u8 _pad00[0x60];
-    SQSharedPrintW13* m_pSS; // +0x60
+    SQSharedPrintState* m_pSS; // +0x60
 };
 
 extern "C" s32 sqstd_format(void* pVM, s32 nArg, s32 nFlags, s32* pOutLen, const char** pOutStr);
 
-// @decomp va=0x140b1e4c0 symbol=SQBase_FormatPrint_140b1e4c0 status=matched name=sub_140b1e4c0 subsys=particles
-extern "C" DECOMP_NOINLINE s32 SQBase_FormatPrint_140b1e4c0(SQVMW13* pVM, s32 nLen)
+// Formats Squirrel arguments with sqstd_format and forwards the resulting string to the VM print callback.
+// @decomp va=0x140b1e4c0 symbol=SQBase_FormatPrint_140b1e4c0 status=cleaned name=SQBase_FormatPrint subsys=particles
+extern "C" DECOMP_NOINLINE s32 SQBase_FormatPrint_140b1e4c0(SQVMPrintCtx* pVM, s32 nLen)
 {
     const char* pStr = nullptr;
     s32 nArg = nLen;

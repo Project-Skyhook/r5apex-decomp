@@ -6,7 +6,7 @@
 
 extern "C" const __m128 g_FourTwos_14130c860; // {2.0f, ...}
 
-struct InterpRadiusW14
+struct InterpRadiusOp
 {
     u8 _pad00[0x70];
     f32 m_flStartTime;  // +0x70
@@ -18,8 +18,9 @@ struct InterpRadiusW14
     f32 m_flTimeInv;    // +0xa0
 };
 
-// @decomp va=0x140ad5070 symbol=C_OP_InterpolateRadius_Init_140ad5070 status=matched name=sub_140ad5070 subsys=particles
-extern "C" DECOMP_NOINLINE void C_OP_InterpolateRadius_Init_140ad5070(InterpRadiusW14* pOp)
+// Clamps bias (defaulting 0.0 to 0.5, range [0.01, 0.99]), computes reciprocal bias terms, and computes 1/(end-start).
+// @decomp va=0x140ad5070 symbol=C_OP_InterpolateRadius_Init_140ad5070 status=cleaned name=C_OP_InterpolateRadius::Init subsys=particles
+extern "C" DECOMP_NOINLINE void C_OP_InterpolateRadius_Init_140ad5070(InterpRadiusOp* pOp)
 {
     f32 flBias = pOp->m_flBias;
     if (flBias == 0.0f)

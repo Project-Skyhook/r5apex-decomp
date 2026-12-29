@@ -1,5 +1,16 @@
 #include "tier0/platform.h"
 
+struct AN2ScheduleDefinition
+{
+    int name;
+    byte state[0xb8 - 4];
+};
+struct AN2ScheduleNames
+{
+    void* pool;
+    const char* entries[1];
+};
+
 namespace
 {
 struct Schedule
@@ -8,16 +19,6 @@ struct Schedule
     byte header[0x14 - 4];
     int taskCount;
     uint64 tasks[1];
-};
-struct ScheduleDefinition
-{
-    int name;
-    byte state[0xb8 - 4];
-};
-struct ScheduleNames
-{
-    void* reserved;
-    const char* entries[1];
 };
 struct Entry
 {
@@ -58,8 +59,8 @@ struct Writer
 };
 }
 
-extern "C" ScheduleNames g_scheduleNames;
-extern "C" ScheduleDefinition g_scheduleDefinitions[];
+extern "C" AN2ScheduleNames g_scheduleNames;
+extern "C" AN2ScheduleDefinition g_scheduleDefinitions[];
 extern "C" const byte g_scheduleRecordFields[];
 extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
 extern "C" void ScheduleTaskChecksum_14046DEE0(unsigned*, const void*, size_t);
@@ -73,7 +74,7 @@ static FORCEINLINE void WriteScheduleDefinition(int index, char (&out)[128])
 {
     if (static_cast<unsigned>(index) + 1 > 1)
     {
-        const auto* definition = reinterpret_cast<const ScheduleDefinition*>(reinterpret_cast<uintptr_t>(g_scheduleDefinitions) + static_cast<int64>(index) * sizeof(ScheduleDefinition));
+        const auto* definition = reinterpret_cast<const AN2ScheduleDefinition*>(reinterpret_cast<uintptr_t>(g_scheduleDefinitions) + static_cast<int64>(index) * sizeof(AN2ScheduleDefinition));
         if (definition)
         {
             CopyText_1411BD6D0(out, GetStoredScheduleName(definition->name), sizeof(out));

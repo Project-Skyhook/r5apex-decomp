@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 
-namespace W7PhysEasy
+namespace PhysEasyHelpersImpl
 {
 
 extern void* g_Cl0; extern void* g_Cl1; extern void* g_Cl2; extern void* g_Cl3; extern void* g_Cl4;
@@ -105,7 +105,7 @@ struct BlockPair
     u8 hi;
 };
 
-// @decomp va=0x1405a0c40 symbol=GetBlockPixel status=matched name=sub_1405a0c40 subsys=physics
+// @decomp va=0x1405a0c40 symbol=GetBlockPixel status=cleaned name=VTF::GetBlockPixel subsys=physics
 extern "C" BlockPair GetBlockPixel(u8* buf, int fmt, int stride, int x, int y)
 {
     int blkBytes = (fmt == 0x0D || fmt == 0x23) ? 8 : 16;
@@ -144,7 +144,7 @@ struct AnimGlobals
 
 extern AnimGlobals g_AnimGlob;
 
-// @decomp va=0x1405a9fb0 symbol=Anim_GetPtr status=matched name=sub_1405a9fb0 subsys=physics
+// @decomp va=0x1405a9fb0 symbol=Anim_GetPtr status=cleaned name=AnimDesc::GetLanePtr subsys=physics
 extern "C" u8** Anim_GetPtr(AnimDesc* self, u8** out)
 {
     int lane = (self->count <= 0) ? 2 : ((self->flags98 >> 1) & 1);
@@ -204,4 +204,4 @@ extern const char g_szFlagStr[];
 extern const char g_szEmpty[];
 extern void (*g_fnSetStr)(char*, const char*);
 
-} // namespace W7PhysEasy
+} // namespace PhysEasyHelpersImpl

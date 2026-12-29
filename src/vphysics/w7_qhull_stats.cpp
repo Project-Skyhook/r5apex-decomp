@@ -29,8 +29,8 @@ extern "C" QhStat g_qhstat_14d411710;
 #define ZZINC_(i) \
     g_qhstat_14d411710.id[g_qhstat_14d411710.next++] = (i);
 
-// @decomp va=0x1405852b0 symbol=W7_QhInit_1405852B0 status=matched name=qh_initstat_1405852b0 subsys=physics
-extern "C" DECOMP_NOINLINE void W7_QhInit_1405852B0()
+// @decomp va=0x1405852b0 symbol=qh_initstat_build status=cleaned name=qh_initstat_build subsys=physics
+extern "C" DECOMP_NOINLINE void qh_initstat_build()
 {
     ZDEF_(0, 0x40, "build hull statistics", -1)
     ZDEF_(1, 0x97, "points processed", -1)
@@ -66,8 +66,8 @@ extern "C" DECOMP_NOINLINE void W7_QhInit_1405852B0()
     ZDEF_(1, 0x12, "  ave. distance tests per check", 174)
 }
 
-// @decomp va=0x140585980 symbol=W7_QhInit_140585980 status=matched name=qh_initstat_140585980 subsys=physics
-extern "C" DECOMP_NOINLINE void W7_QhInit_140585980()
+// @decomp va=0x140585980 symbol=qh_initstat_partition status=cleaned name=qh_initstat_partition subsys=physics
+extern "C" DECOMP_NOINLINE void qh_initstat_partition()
 {
     ZDEF_(0, 0x3b, "partitioning statistics", -1)
     ZDEF_(1, 0x8e, "inside points", -1)
@@ -88,8 +88,8 @@ extern "C" DECOMP_NOINLINE void W7_QhInit_140585980()
     ZDEF_(1, 0x13, "distance tests for computing furthest", -1)
 }
 
-// @decomp va=0x140585d10 symbol=W7_QhInit_140585D10 status=matched name=qh_initstat_140585d10 subsys=physics
-extern "C" DECOMP_NOINLINE void W7_QhInit_140585D10()
+// @decomp va=0x140585d10 symbol=qh_initstat_merge_prep status=cleaned name=qh_initstat_merge_prep subsys=physics
+extern "C" DECOMP_NOINLINE void qh_initstat_merge_prep()
 {
     ZDEF_(0, 0x3c, "statistics for matching ridges", -1)
     ZDEF_(1, 0x52, "total lookups for matching ridges of new facets", -1)
@@ -109,8 +109,8 @@ extern "C" DECOMP_NOINLINE void W7_QhInit_140585D10()
     ZDEF_(1, 0x18, "concave ridges in getmergeset", -1)
 }
 
-// @decomp va=0x140586080 symbol=W7_QhInit_140586080 status=matched name=qh_initstat_140586080 subsys=physics
-extern "C" DECOMP_NOINLINE void W7_QhInit_140586080()
+// @decomp va=0x140586080 symbol=qh_initstat_merging status=cleaned name=qh_initstat_merging subsys=physics
+extern "C" DECOMP_NOINLINE void qh_initstat_merging()
 {
     ZDEF_(0, 0x3e, "statistics for merging", -1)
     ZDEF_(1, 0x96, "merge iterations", -1)
@@ -141,8 +141,8 @@ extern "C" DECOMP_NOINLINE void W7_QhInit_140586080()
     ZDEF_(2, 0xad, "non-convex vertex neighbors", -1)
 }
 
-// @decomp va=0x140586650 symbol=W7_QhInit_140586650 status=matched name=qh_initstat_140586650 subsys=physics
-extern "C" DECOMP_NOINLINE void W7_QhInit_140586650()
+// @decomp va=0x140586650 symbol=qh_initstat_merge_reasons status=cleaned name=qh_initstat_merge_reasons subsys=physics
+extern "C" DECOMP_NOINLINE void qh_initstat_merge_reasons()
 {
     ZDEF_(1, 0x0, "merges due to angle coplanar facets", -1)
     ZDEF_(6, 0x2, "  average merge distance", 0)
@@ -167,8 +167,8 @@ extern "C" DECOMP_NOINLINE void W7_QhInit_140586650()
     ZDEF_(7, 0x47, "  maximum merge distance", -1)
 }
 
-// @decomp va=0x140586fd0 symbol=W7_QhInit_140586FD0 status=matched name=qh_initstat_140586fd0 subsys=physics
-extern "C" DECOMP_NOINLINE void W7_QhInit_140586FD0()
+// @decomp va=0x140586fd0 symbol=qh_initstat_voronoi status=cleaned name=qh_initstat_voronoi subsys=physics
+extern "C" DECOMP_NOINLINE void qh_initstat_voronoi()
 {
     g_qhstat_14d411710.voff = g_qhstat_14d411710.next;
     ZDEF_(0, 0x42, "Voronoi ridge statistics", -1)

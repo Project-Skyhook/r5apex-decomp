@@ -10,12 +10,12 @@ extern "C"
     extern float g_vecOrigin_167215060[3];
 }
 
-namespace W14CB2_Leaf1
+namespace ClientRadiusAndMatrix
 {
 
 struct Vec3 { float x, y, z; };
 
-// @decomp va=0x1408afa70 symbol=?DistFromRadius@W14CB2_Leaf1@@YAMPEBM@Z status=matched name=sub_1408afa70 subsys=client_entities
+// @decomp va=0x1408afa70 symbol=?DistFromRadius@ClientRadiusAndMatrix@@YAMPEBM@Z status=cleaned name=DistFromRadius subsys=client_entities
 DECOMP_NOINLINE float DistFromRadius(const float* pos)
 {
     u8* p = g_pLocalRef_168160A78;
@@ -38,7 +38,7 @@ struct HasOrigin
     virtual const float* GetAbsOrigin() = 0;
 };
 
-// @decomp va=0x140905f90 symbol=?EntDistFromRadius@W14CB2_Leaf1@@YAMPEAUHasOrigin@1@@Z status=matched name=sub_140905f90 subsys=client_entities
+// @decomp va=0x140905f90 symbol=?EntDistFromRadius@ClientRadiusAndMatrix@@YAMPEAUHasOrigin@1@@Z status=cleaned name=EntDistFromRadius subsys=client_entities
 DECOMP_NOINLINE float EntDistFromRadius(HasOrigin* ent)
 {
     const float* pos = ent->GetAbsOrigin();
@@ -61,7 +61,7 @@ struct MatrixObj
     MatrixObj();
 };
 
-// @decomp va=0x14090d4f0 symbol=??0MatrixObj@W14CB2_Leaf1@@QEAA@XZ status=matched name=sub_14090d4f0 subsys=client_entities
+// @decomp va=0x14090d4f0 symbol=??0MatrixObj@ClientRadiusAndMatrix@@QEAA@XZ status=cleaned name=MatrixObj::MatrixObj subsys=client_entities
 DECOMP_NOINLINE MatrixObj::MatrixObj()
 {
     m_n48 = -1;
@@ -82,4 +82,4 @@ DECOMP_NOINLINE MatrixObj::MatrixObj()
     }
 }
 
-} // namespace W14CB2_Leaf1
+} // namespace ClientRadiusAndMatrix

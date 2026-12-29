@@ -3,7 +3,7 @@
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
-namespace W11RegStaticC
+namespace ClientStaticScriptRegC
 {
 struct ParamVec
 {
@@ -61,28 +61,28 @@ struct alignas(16) ScriptFuncBindingDyn : ScriptFuncBinding
     ~ScriptFuncBindingDyn();
 };
 
-} // namespace W11RegStaticC
+} // namespace ClientStaticScriptRegC
 
-using namespace W11RegStaticC;
+using namespace ClientStaticScriptRegC;
 
 extern "C"
 {
     extern void* g_W11RegStaticC_VM_14D4D9700;
-    void W11RegStaticC_utlmem_init(ParamVec* v, int nGrow, s64 nInit);
-    void W11RegStaticC_vec_reserve(ParamVec* v, int n);
-    void W11RegStaticC_vec_grow(ParamVec* v, s64 num);
-    void W11RegStaticC_reg_func(void* vm, void* b, u32 r8, bool r9, bool bFlag);
-    void W11RegStaticC_ad_1407AD660();
-    void W11RegStaticC_ad_1408FB7F0();
-    void W11RegStaticC_ad_1408FE670();
+    void UtlMem_Init(ParamVec* v, int nGrow, s64 nInit);
+    void ScriptVec_Reserve(ParamVec* v, int n);
+    void ScriptVec_Grow(ParamVec* v, s64 num);
+    void Script_RegisterFunc(void* vm, void* b, u32 r8, bool r9, bool bFlag);
+    void Adapter_ScriptMover_UseNewTrain();
+    void Adapter_CreateClientsideScriptMover();
+    void ClientAdapter_Unused_1408FE670();
 }
 
-void ParamVec::Reserve(int n) { W11RegStaticC_vec_reserve(this, n); }
-void ParamVec::Grow(s64 num) { W11RegStaticC_vec_grow(this, num); }
+void ParamVec::Reserve(int n) { ScriptVec_Reserve(this, n); }
+void ParamVec::Grow(s64 num) { ScriptVec_Grow(this, num); }
 
 ScriptFuncBindingDyn::ScriptFuncBindingDyn()
 {
-    W11RegStaticC_utlmem_init(&m_ParamVec, 0, 0);
+    UtlMem_Init(&m_ParamVec, 0, 0);
     m_ParamVec.m_Size = 0;
     _mm_store_si128(reinterpret_cast<__m128i*>(&m_pszDescription), _mm_setzero_si128());
     m_pszFunction = nullptr;
@@ -94,7 +94,7 @@ ScriptFuncBindingDyn::ScriptFuncBindingDyn()
     m_nParamCount = 0;
 }
 
-// @decomp va=0x140893c30 symbol=RegisterClientScriptFuncs_140893C30 status=matched name=sub_140893c30 subsys=client_entities
+// @decomp va=0x140893c30 symbol=RegisterClientScriptFuncs_140893C30 status=cleaned name=RegisterClientScriptFuncs_893C30 subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140893C30(void* vm)
 {
     {
@@ -110,8 +110,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140893C30(void* vm)
         s_bind_0.m_pszReturnType = nullptr;
         s_bind_0.m_pszArgTypes = nullptr;
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_pAdapter = (void*)&W11RegStaticC_ad_1407AD660;
-        W11RegStaticC_reg_func(vm, &s_bind_0, 0, false, false);
+        s_bind_0.m_pAdapter = (void*)&Adapter_ScriptMover_UseNewTrain;
+        Script_RegisterFunc(vm, &s_bind_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -130,8 +130,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140893C30(void* vm)
         s_bind_1.m_ParamVec.AddToTail(34);
         s_bind_1.m_ParamVec.AddToTail(3);
         s_bind_1.m_ParamVec.AddToTail(3);
-        s_bind_1.m_pAdapter = (void*)&W11RegStaticC_ad_1408FB7F0;
-        W11RegStaticC_reg_func(vm, &s_bind_1, 0, false, false);
+        s_bind_1.m_pAdapter = (void*)&Adapter_CreateClientsideScriptMover;
+        Script_RegisterFunc(vm, &s_bind_1, 0, false, false);
     }
 }
 

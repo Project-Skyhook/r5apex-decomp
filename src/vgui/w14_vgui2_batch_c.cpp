@@ -1,4 +1,4 @@
-// W14 VGUI2 panel visibility/flag helper.
+// VGUI2 panel visibility/flag helper.
 
 #include <stdint.h>
 
@@ -22,7 +22,7 @@ struct PanelFlagObjBC
     }
 };
 
-// @decomp va=0x1404d02a0 symbol=Panel_SetFlag4d02a0 status=matched name=shared_vfunc_4d02a0 subsys=vgui_and_input
+// @decomp va=0x1404d02a0 symbol=Panel_SetFlag4d02a0 status=cleaned name=shared_vfunc_4d02a0 subsys=vgui_and_input
 extern "C" void Panel_SetFlag4d02a0(PanelFlagObjBC* self, bool bVal)
 {
     if (!bVal && self->m_pFlags->m_b02)

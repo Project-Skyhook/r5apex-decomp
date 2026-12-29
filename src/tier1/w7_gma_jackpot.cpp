@@ -1,8 +1,8 @@
-// Source Engine Core: Composite container purge, append, and graph traversal helpers
+// Source Engine Core: Composite vector purge and AddToTail helpers
 
 #include "tier0/platform.h"
 
-struct IMemAlloc_GJ
+struct IMemAlloc
 {
     virtual void  v0() = 0;
     virtual void* Alloc(size_t sz) = 0;            // +0x08
@@ -12,10 +12,10 @@ struct IMemAlloc_GJ
     virtual void  Free(void* p) = 0;               // +0x28
 };
 
-static IMemAlloc_GJ* g_pMemAlloc;
-extern "C" IMemAlloc_GJ* CreateGlobalMemAlloc();
+static IMemAlloc* g_pMemAlloc;
+extern "C" IMemAlloc* CreateGlobalMemAlloc();
 
-static FORCEINLINE IMemAlloc_GJ* GetMemAlloc_GJ()
+static FORCEINLINE IMemAlloc* GetMemAlloc()
 {
     if (!g_pMemAlloc)
         g_pMemAlloc = CreateGlobalMemAlloc();
@@ -23,7 +23,7 @@ static FORCEINLINE IMemAlloc_GJ* GetMemAlloc_GJ()
 }
 
 template <typename T, s64 InitCount = (31 + (s64)sizeof(T)) / (s64)sizeof(T)>
-struct UtlMem_GJ
+struct CUtlMemory
 {
     T*  m_pMemory;          // +0x00
     s64 m_nAllocationCount; // +0x08
@@ -62,12 +62,12 @@ struct UtlMem_GJ
         m_nAllocationCount = nNew;
         if (m_pMemory)
         {
-            m_pMemory = (T*)GetMemAlloc_GJ()->Realloc(m_pMemory, m_nAllocationCount * sizeof(T));
+            m_pMemory = (T*)GetMemAlloc()->Realloc(m_pMemory, m_nAllocationCount * sizeof(T));
         }
         else
         {
             size_t nBytes = m_nAllocationCount * sizeof(T);
-            m_pMemory = (T*)GetMemAlloc_GJ()->Alloc(nBytes);
+            m_pMemory = (T*)GetMemAlloc()->Alloc(nBytes);
         }
     }
 
@@ -77,7 +77,7 @@ struct UtlMem_GJ
         {
             if (m_pMemory)
             {
-                GetMemAlloc_GJ()->Free(m_pMemory);
+                GetMemAlloc()->Free(m_pMemory);
                 m_pMemory = nullptr;
             }
             m_nAllocationCount = 0;
@@ -86,11 +86,11 @@ struct UtlMem_GJ
 };
 
 template <typename T, s64 InitCount = (31 + (s64)sizeof(T)) / (s64)sizeof(T)>
-struct UtlVec_GJ
+struct CUtlVector
 {
-    UtlMem_GJ<T, InitCount> m_Memory; // +0x00
-    s32                     m_Size;   // +0x18
-    u32                     m_pad1C;  // +0x1C
+    CUtlMemory<T, InitCount> m_Memory; // +0x00
+    s32                      m_Size;   // +0x18
+    u32                      m_pad1C;  // +0x1C
 
     FORCEINLINE void ClearAndPurge()
     {
@@ -108,110 +108,36 @@ struct UtlVec_GJ
         m_Size++;
         return elem;
     }
-
-    FORCEINLINE void AddToTailVal(const T& val)
-    {
-        s32 elem = m_Size;
-        s64 need = (s64)(elem + 1) - m_Memory.m_nAllocationCount;
-        if (need > 0)
-            m_Memory.EnsureCapacity((s64)(elem + 1));
-        m_Size++;
-        m_Memory.m_pMemory[elem] = val;
-    }
 };
-static_assert(sizeof(UtlVec_GJ<u64, 4>) == 0x20, "UtlVec_GJ");
+static_assert(sizeof(CUtlVector<u64, 4>) == 0x20, "CUtlVector");
 
-struct Obj1ea550_GJ
+struct SevenVecRecord
 {
     u64                 m_q00;
     u64                 m_q08;
-    UtlVec_GJ<u64, 4>   m_Vecs[7]; // +0x10..+0xEF
+    CUtlVector<u64, 4>  m_Vecs[7]; // +0x10..+0xEF
 };
-static_assert(sizeof(Obj1ea550_GJ) == 0xF0, "Obj1ea550_GJ");
+static_assert(sizeof(SevenVecRecord) == 0xF0, "SevenVecRecord");
 
-struct Obj223440_GJ
+struct TailThreeVecOwner
 {
-    u8                m_pad00[0x10];
-    u8                m_Sub10[0x4070];
-    UtlVec_GJ<u64, 4> m_Vecs[3]; // +0x4080, +0x40A0, +0x40C0
+    u8                 m_pad00[0x10];
+    u8                 m_Sub10[0x4070];
+    CUtlVector<u64, 4> m_Vecs[3]; // +0x4080, +0x40A0, +0x40C0
 };
 
-struct Obj2a9260_GJ
+struct ThreeVecGroup
 {
-    UtlVec_GJ<u64, 4> m_Vecs[3]; // +0x00, +0x20, +0x40
+    CUtlVector<u64, 4> m_Vecs[3]; // +0x00, +0x20, +0x40
 };
 
-extern "C" void Func_1401b3420();
-extern "C" void SubDtor_140214780(void* p);
-
-struct Sub48_GJ
-{
-    void (*m_fn00)(); // +0x00
-    u64    m_q08;     // +0x08
-    u64    m_q10;     // +0x10
-    u64    m_q18;     // +0x18
-    s32    m_d20;     // +0x20
-    s32    m_d24;     // +0x24
-    u64    m_q28;     // +0x28
-
-    FORCEINLINE void Init()
-    {
-        m_fn00 = nullptr;
-        m_q08 = 0;
-        m_q10 = 0;
-        m_q18 = 0;
-        m_d20 = 0xFFFF;
-        m_d24 = -1;
-        m_q28 = 0;
-        if (!m_fn00)
-            m_fn00 = &Func_1401b3420;
-    }
-};
-static_assert(sizeof(Sub48_GJ) == 0x30, "Sub48_GJ");
-
-struct Elem96_GJ
-{
-    Sub48_GJ m_A;
-    Sub48_GJ m_B;
-};
-static_assert(sizeof(Elem96_GJ) == 0x60, "Elem96_GJ");
-
-struct GraphEdge_GJ
-{
-    u16 m_w00;
-    u16 m_w02;
-    u8  m_pad04[0x0C];
-    u16 m_NextA; // +0x10
-    u16 m_NextB; // +0x12
-    u32 m_pad14;
-};
-static_assert(sizeof(GraphEdge_GJ) == 0x18, "GraphEdge_GJ");
-
-struct GraphNode_GJ
-{
-    u16 m_FirstB; // +0x00
-    u16 m_FirstA; // +0x02
-    u16 m_pad04[3];
-};
-static_assert(sizeof(GraphNode_GJ) == 0x0A, "GraphNode_GJ");
-
-struct Graph_GJ
-{
-    u8            m_pad00[0x18];
-    GraphEdge_GJ* m_pEdges; // +0x18
-    u8            m_pad20[0x10];
-    GraphNode_GJ* m_pNodes; // +0x30
-    u8            m_pad38[0x40];
-    u16           m_IdxA;   // +0x78
-    u16           m_IdxB;   // +0x7A
-};
-
-extern "C" UtlVec_GJ<Elem96_GJ, 1> g_Vec_15fa44c00;
+extern "C" void TailSubObj_Dtor(void* p);
 
 extern "C" {
 
-// @decomp va=0x1401ea550 symbol=Obj_Purge7_1401ea550 status=matched name=sub_1401ea550 subsys=engine_core
-void Obj_Purge7_1401ea550(Obj1ea550_GJ* self)
+// Purges all 7 vectors of a SevenVecRecord in reverse order.
+// @decomp va=0x1401ea550 symbol=SevenVecRecord_Purge status=cleaned name=SevenVecRecord::Purge subsys=engine_core
+void SevenVecRecord_Purge(SevenVecRecord* self)
 {
     self->m_Vecs[6].ClearAndPurge();
     self->m_Vecs[5].ClearAndPurge();
@@ -222,28 +148,31 @@ void Obj_Purge7_1401ea550(Obj1ea550_GJ* self)
     self->m_Vecs[0].ClearAndPurge();
 }
 
-// @decomp va=0x140223440 symbol=Obj_Purge3Tail_140223440 status=matched name=sub_140223440 subsys=engine_core
-void Obj_Purge3Tail_140223440(Obj223440_GJ* self)
+// Purges the 3 trailing vectors in reverse order and destroys the embedded sub-object.
+// @decomp va=0x140223440 symbol=TailThreeVecOwner_Dtor status=cleaned name=TailThreeVecOwner::~TailThreeVecOwner subsys=engine_core
+void TailThreeVecOwner_Dtor(TailThreeVecOwner* self)
 {
     self->m_Vecs[2].ClearAndPurge();
     self->m_Vecs[1].ClearAndPurge();
     self->m_Vecs[0].ClearAndPurge();
-    SubDtor_140214780(self->m_Sub10);
+    TailSubObj_Dtor(self->m_Sub10);
 }
 
-// @decomp va=0x1402a9260 symbol=Obj_Purge3_1402a9260 status=matched name=sub_1402a9260 subsys=engine_core
-void Obj_Purge3_1402a9260(Obj2a9260_GJ* self)
+// Purges all 3 vectors of a ThreeVecGroup in reverse order.
+// @decomp va=0x1402a9260 symbol=ThreeVecGroup_Purge status=cleaned name=ThreeVecGroup::Purge subsys=engine_core
+void ThreeVecGroup_Purge(ThreeVecGroup* self)
 {
     self->m_Vecs[2].ClearAndPurge();
     self->m_Vecs[1].ClearAndPurge();
     self->m_Vecs[0].ClearAndPurge();
 }
 
-// @decomp va=0x1401e95a0 symbol=UtlVec_AddObjF0_1401e95a0 status=matched name=sub_1401e95a0 subsys=engine_core
-s32 UtlVec_AddObjF0_1401e95a0(UtlVec_GJ<Obj1ea550_GJ, 1>* self)
+// Appends a zero-initialized SevenVecRecord to the vector and returns its index.
+// @decomp va=0x1401e95a0 symbol=SevenVecRecord_AddToTail status=cleaned name=CUtlVector<SevenVecRecord>::AddToTail subsys=engine_core
+s32 SevenVecRecord_AddToTail(CUtlVector<SevenVecRecord, 1>* self)
 {
     s32 elem = self->AddToTailNoInit();
-    Obj1ea550_GJ& e = self->m_Memory.m_pMemory[elem];
+    SevenVecRecord& e = self->m_Memory.m_pMemory[elem];
     for (s32 i = 0; i < 7; ++i)
     {
         e.m_Vecs[i].m_Memory.m_pMemory = nullptr;

@@ -2,7 +2,7 @@
 #include <intrin.h>
 #include "tier0/platform.h"
 
-namespace Jcc0Tiny_W13CA1
+namespace ClientEntVfuncsA
 {
 
 struct Vector3 { f32 x, y, z; };
@@ -50,12 +50,12 @@ extern "C" void* g_pChainHead_14D414758;
 extern "C" const char* g_table_141319D50[];
 extern "C" u8* g_pGlobals_14171F448;
 
-} // namespace Jcc0Tiny_W13CA1
+} // namespace ClientEntVfuncsA
 
-using namespace Jcc0Tiny_W13CA1;
+using namespace ClientEntVfuncsA;
 
-// @decomp va=0x1405c0d30 symbol=CHLClient_vfunc_35_1405C0D30 status=matched name=CHLClient::vfunc_35 subsys=client_entities
-extern "C" DECOMP_NOINLINE void CHLClient_vfunc_35_1405C0D30()
+// @decomp va=0x1405c0d30 symbol=CHLClient_AllocateRenderJob status=cleaned name=CHLClient::AllocateRenderJob subsys=client_entities
+extern "C" DECOMP_NOINLINE void CHLClient_AllocateRenderJob()
 {
     u32 idx = JT_AllocateJob_14045CDF0();
     JobDesc& j = g_jobs_167EE3E00[idx];
@@ -70,8 +70,8 @@ extern "C" DECOMP_NOINLINE void CHLClient_vfunc_35_1405C0D30()
     g_nJobHandle_14D41473C = gen | idx | 0x3000u;
 }
 
-// @decomp va=0x14061a710 symbol=shared_vfunc_61a710_14061A710 status=matched name=shared_vfunc_61a710 subsys=client_entities
-extern "C" DECOMP_NOINLINE bool shared_vfunc_61a710_14061A710(u8* pThis, void* pArg, s32* pOutVec, u64* pOutZero)
+// @decomp va=0x14061a710 symbol=ClientEnt_UpdateAndGetOrigin status=cleaned name=ClientEnt::UpdateAndGetOrigin subsys=client_entities
+extern "C" DECOMP_NOINLINE bool ClientEnt_UpdateAndGetOrigin(u8* pThis, void* pArg, s32* pOutVec, u64* pOutZero)
 {
     SubUpdate_140620060(pThis, pArg);
     pOutVec[0] = *(s32*)(pThis + 0x140);
@@ -82,8 +82,8 @@ extern "C" DECOMP_NOINLINE bool shared_vfunc_61a710_14061A710(u8* pThis, void* p
     return true;
 }
 
-// @decomp va=0x1405dd770 symbol=shared_vfunc_5dd770_1405DD770 status=matched name=shared_vfunc_5dd770 subsys=client_entities
-extern "C" DECOMP_NOINLINE void shared_vfunc_5dd770_1405DD770(u8* pThis)
+// @decomp va=0x1405dd770 symbol=ClientEnt_TeardownAndBase status=cleaned name=ClientEnt::TeardownAndBase subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClientEnt_TeardownAndBase(u8* pThis)
 {
     u8* pEnt = pThis - 0x18;
     SubCall1_14089E300(pEnt, 0, true);
@@ -92,8 +92,8 @@ extern "C" DECOMP_NOINLINE void shared_vfunc_5dd770_1405DD770(u8* pThis)
     SubBase_14061E720(pThis);
 }
 
-// @decomp va=0x1405ccc90 symbol=ClientModeShared_ReloadScheme_1405CCC90 status=matched name=ClientModeShared::ReloadScheme subsys=client_entities
-extern "C" DECOMP_NOINLINE void ClientModeShared_ReloadScheme_1405CCC90(void* pThis)
+// @decomp va=0x1405ccc90 symbol=ClientModeShared_ReloadScheme status=cleaned name=ClientModeShared::ReloadScheme subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClientModeShared_ReloadScheme(void* pThis)
 {
     typedef void* (*FnGet)(void*);
     typedef void (*FnCall)(void*, void*);
@@ -101,8 +101,8 @@ extern "C" DECOMP_NOINLINE void ClientModeShared_ReloadScheme_1405CCC90(void* pT
     ((FnCall)(*(void***)pThis)[0x148 / 8])(pThis, pScheme);
 }
 
-// @decomp va=0x1405cda40 symbol=ClientModeShared_Enable_1405CDA40 status=matched name=ClientModeShared::Enable subsys=client_entities
-extern "C" DECOMP_NOINLINE void ClientModeShared_Enable_1405CDA40(void* pThis)
+// @decomp va=0x1405cda40 symbol=ClientModeShared_Enable status=cleaned name=ClientModeShared::Enable subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClientModeShared_Enable(void* pThis)
 {
     typedef void* (*FnGet)(void*);
     typedef void (*FnCall)(void*, void*);
@@ -110,15 +110,15 @@ extern "C" DECOMP_NOINLINE void ClientModeShared_Enable_1405CDA40(void* pThis)
     ((FnCall)(*(void***)pThis)[0x30 / 8])(pThis, pScheme);
 }
 
-// @decomp va=0x1405dd750 symbol=shared_vfunc_5dd750_1405DD750 status=matched name=shared_vfunc_5dd750 subsys=client_entities
-extern "C" DECOMP_NOINLINE void shared_vfunc_5dd750_1405DD750(void* pThis)
+// @decomp va=0x1405dd750 symbol=ClientEnt_ReleaseAndDestroy status=cleaned name=ClientEnt::ReleaseAndDestroy subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClientEnt_ReleaseAndDestroy(void* pThis)
 {
     SubCall1_14089E300(pThis, 0, true);
     SubDestroy_140621D70(pThis);
 }
 
-// @decomp va=0x1405f14f0 symbol=shared_vfunc_5f14f0_1405F14F0 status=matched name=shared_vfunc_5f14f0 subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 shared_vfunc_5f14f0_1405F14F0(u8* pThis)
+// @decomp va=0x1405f14f0 symbol=ClientEnt_NotifySub18 status=cleaned name=ClientEnt::NotifySub18 subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 ClientEnt_NotifySub18(u8* pThis)
 {
     typedef void (*Fn)(void*);
     u8* pEnt = pThis - 0x18;
@@ -126,45 +126,45 @@ extern "C" DECOMP_NOINLINE s32 shared_vfunc_5f14f0_1405F14F0(u8* pThis)
     return 0;
 }
 
-// @decomp va=0x1405d66e0 symbol=CallLocal_1405D66E0 status=matched name=sub_1405d66e0 subsys=client_entities
-extern "C" DECOMP_NOINLINE void CallLocal_1405D66E0()
+// @decomp va=0x1405d66e0 symbol=ClientEnt_CallLocalPair status=cleaned name=ClientEnt::CallLocalPair subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClientEnt_CallLocalPair()
 {
     u8 a[16], b[16];
     SubLocal_1405D6590(a, b);
 }
 
-// @decomp va=0x1405f9f20 symbol=SetBitfield_1405F9F20 status=matched name=sub_1405f9f20 subsys=client_entities
-extern "C" DECOMP_NOINLINE void SetBitfield_1405F9F20(u8* pThis, u8 bVal, s32 nVal)
+// @decomp va=0x1405f9f20 symbol=ClientEnt_SetBitfieldAndValue status=cleaned name=ClientEnt::SetBitfieldAndValue subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClientEnt_SetBitfieldAndValue(u8* pThis, u8 bVal, s32 nVal)
 {
     *(u8*)(pThis + 0x1042) = (*(u8*)(pThis + 0x1042) & 0xef) | (u8)(bVal << 4);
     *(s32*)(pThis + 0x1044) = nVal;
 }
 
-// @decomp va=0x1405fb4a0 symbol=C_BoneFollower_vfunc_2_1405FB4A0 status=matched name=C_BoneFollower::vfunc_2 subsys=client_entities
-extern "C" DECOMP_NOINLINE void C_BoneFollower_vfunc_2_1405FB4A0(u8* pThis)
+// @decomp va=0x1405fb4a0 symbol=C_BoneFollower_ScheduleThink status=cleaned name=C_BoneFollower::ScheduleThink subsys=client_entities
+extern "C" DECOMP_NOINLINE void C_BoneFollower_ScheduleThink(u8* pThis)
 {
     typedef void (*Fn)(void*, f32);
     u8* pEnt = pThis - 0x20;
     ((Fn)(*(void***)pEnt)[0x3a0 / 8])(pEnt, g_flt_1415BC4B8);
 }
 
-// @decomp va=0x1406243e0 symbol=shared_vfunc_6243e0_1406243E0 status=matched name=shared_vfunc_6243e0 subsys=client_entities
-extern "C" DECOMP_NOINLINE bool shared_vfunc_6243e0_1406243E0(void* pThis)
+// @decomp va=0x1406243e0 symbol=ClientEnt_InvertVf598 status=cleaned name=ClientEnt::InvertVf598 subsys=client_entities
+extern "C" DECOMP_NOINLINE bool ClientEnt_InvertVf598(void* pThis)
 {
     typedef bool (*Fn)(void*);
     return !((Fn)(*(void***)pThis)[0x598 / 8])(pThis);
 }
 
-// @decomp va=0x140625e00 symbol=shared_vfunc_625e00_140625E00 status=matched name=shared_vfunc_625e00 subsys=client_entities
-extern "C" DECOMP_NOINLINE bool shared_vfunc_625e00_140625E00(u8* pThis)
+// @decomp va=0x140625e00 symbol=ClientEnt_PushChainNode status=cleaned name=ClientEnt::PushChainNode subsys=client_entities
+extern "C" DECOMP_NOINLINE bool ClientEnt_PushChainNode(u8* pThis)
 {
     *(void**)(pThis + 0x20) = g_pChainHead_14D414758;
     g_pChainHead_14D414758 = pThis;
     return true;
 }
 
-// @decomp va=0x140617a80 symbol=shared_vfunc_617a80_140617A80 status=matched name=shared_vfunc_617a80 subsys=client_entities
-extern "C" DECOMP_NOINLINE void shared_vfunc_617a80_140617A80(u8* pThis)
+// @decomp va=0x140617a80 symbol=ClientEnt_ClearFlagAndResetSub18 status=cleaned name=ClientEnt::ClearFlagAndResetSub18 subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClientEnt_ClearFlagAndResetSub18(u8* pThis)
 {
     typedef void (*Fn)(void*);
     void** vtbl = *(void***)(pThis + 0x18);
@@ -172,28 +172,28 @@ extern "C" DECOMP_NOINLINE void shared_vfunc_617a80_140617A80(u8* pThis)
     ((Fn)vtbl[0x10 / 8])(pThis + 0x18);
 }
 
-// @decomp va=0x14066d650 symbol=GetTableName_14066D650 status=matched name=sub_14066d650 subsys=client_entities
-extern "C" DECOMP_NOINLINE const char* GetTableName_14066D650(u8* pThis)
+// @decomp va=0x14066d650 symbol=ClientEnt_GetTableNameByIndex status=cleaned name=ClientEnt::GetTableNameByIndex subsys=client_entities
+extern "C" DECOMP_NOINLINE const char* ClientEnt_GetTableNameByIndex(u8* pThis)
 {
     return g_table_141319D50[*(u8*)(pThis + 0x2219)];
 }
 
-// @decomp va=0x140618650 symbol=shared_vfunc_618650_140618650 status=matched name=shared_vfunc_618650 subsys=client_entities
-extern "C" DECOMP_NOINLINE void shared_vfunc_618650_140618650(u8* pThis)
+// @decomp va=0x140618650 symbol=ClientEnt_ClearSub10State status=cleaned name=ClientEnt::ClearSub10State subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClientEnt_ClearSub10State(u8* pThis)
 {
     typedef void (*Fn)(void*, s32);
     u8* pEnt = pThis - 0x10;
     ((Fn)(*(void***)pEnt)[0x6a0 / 8])(pEnt, 0);
 }
 
-// @decomp va=0x14067e5f0 symbol=StampGlobalTime_14067E5F0 status=matched name=sub_14067e5f0 subsys=client_entities
-extern "C" DECOMP_NOINLINE void StampGlobalTime_14067E5F0(u8* pThis)
+// @decomp va=0x14067e5f0 symbol=ClientEnt_StampCurTime status=cleaned name=ClientEnt::StampCurTime subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClientEnt_StampCurTime(u8* pThis)
 {
     *(s32*)(pThis + 0x3bf0) = *(s32*)(g_pGlobals_14171F448 + 0x10);
 }
 
-// @decomp va=0x140616790 symbol=SetFlagAndNotify_140616790 status=matched name=sub_140616790 subsys=client_entities
-extern "C" DECOMP_NOINLINE void SetFlagAndNotify_140616790(u8* pThis, u8 bVal)
+// @decomp va=0x140616790 symbol=ClientEnt_SetFlagAndNotify status=cleaned name=ClientEnt::SetFlagAndNotify subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClientEnt_SetFlagAndNotify(u8* pThis, u8 bVal)
 {
     typedef void (*Fn)(void*);
     *(u8*)(pThis + 0x194) = bVal;

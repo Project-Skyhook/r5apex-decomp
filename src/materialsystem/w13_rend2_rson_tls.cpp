@@ -1,7 +1,7 @@
 #include "tier0/platform.h"
 #include <string.h>
 
-namespace W13Rend2RsonTls
+namespace RsonProcessUtils
 {
 
 struct MemoryBasicInfo
@@ -19,7 +19,8 @@ struct MemoryBasicInfo
 
 extern "C" __declspec(dllimport) size_t __stdcall VirtualQuery(const void* lpAddress, MemoryBasicInfo* lpBuffer, size_t dwLength);
 
-// @decomp va=0x140447820 symbol=IsReadableCommittedPtr_140447820 status=matched name=sub_140447820 subsys=rendering
+// Uses VirtualQuery to check if ptr lies in a committed, non-guard readable memory page.
+// @decomp va=0x140447820 symbol=IsReadableCommittedPtr_140447820 status=cleaned name=IsReadableCommittedPtr subsys=rendering
 extern "C" bool IsReadableCommittedPtr_140447820(const void* ptr)
 {
     MemoryBasicInfo mbi = {};
@@ -53,7 +54,8 @@ extern "C" __declspec(dllimport) int __stdcall CreateProcessA(
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 extern "C" u8 g_ProcessSpawnedOnce_14D40B2A7;
 
-// @decomp va=0x140447590 symbol=SpawnProcessOnce_140447590 status=matched name=sub_140447590 subsys=rendering
+// Spawns cmdLine once as a CREATE_NO_WINDOW child process and immediately closes the returned handles.
+// @decomp va=0x140447590 symbol=SpawnProcessOnce_140447590 status=cleaned name=SpawnProcessOnce subsys=rendering
 extern "C" void SpawnProcessOnce_140447590(char* cmdLine)
 {
     if (g_ProcessSpawnedOnce_14D40B2A7)
@@ -71,4 +73,4 @@ extern "C" void SpawnProcessOnce_140447590(char* cmdLine)
     }
 }
 
-} // namespace W13Rend2RsonTls
+} // namespace RsonProcessUtils

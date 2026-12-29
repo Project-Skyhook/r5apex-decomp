@@ -2,7 +2,7 @@
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
 
-namespace W14HelpersA
+namespace OffhandWeaponAccess
 {
 
 struct HandleEntry
@@ -34,12 +34,13 @@ static FORCEINLINE void* ResolveEnt(u32 h)
     return e->m_pEnt;
 }
 
-} // namespace W14HelpersA
+} // namespace OffhandWeaponAccess
 
-// @decomp va=0x1407d0510 symbol=W14_GetOffhandWeapon status=matched name=sub_1407d0510 subsys=animation
-extern "C" void* W14_GetOffhandWeapon(W14HelpersA::GadgetEnt* self, s32 idx)
+// Resolves and returns the entity pointer for an offhand weapon slot in [0, 5], or nullptr if invalid.
+// @decomp va=0x1407d0510 symbol=C_BaseEntity_GetOffhandWeapon status=cleaned name=C_BaseEntity::GetOffhandWeapon subsys=animation
+extern "C" void* C_BaseEntity_GetOffhandWeapon(OffhandWeaponAccess::GadgetEnt* self, s32 idx)
 {
-    using namespace W14HelpersA;
+    using namespace OffhandWeaponAccess;
     if (idx >= 0 && idx <= 5)
     {
         if (static_cast<u32>(idx) < 6u)

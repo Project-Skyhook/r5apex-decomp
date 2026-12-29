@@ -5,7 +5,7 @@ extern "C"
     extern void* g_pKeyValuesSystem_141F105C0;
 }
 
-namespace W14CB2_KVDesc
+namespace ClientCvarControls
 {
 
 struct IKeyValuesSystem
@@ -80,7 +80,7 @@ struct CCvarSlider
 };
 
 #pragma float_control(precise, on, push)
-// @decomp va=0x140922fd0 symbol=?UpdateValue@CCvarSlider@W14CB2_KVDesc@@QEAAXXZ status=matched name=CCvarSlider::vfunc_268 subsys=client_entities
+// @decomp va=0x140922fd0 symbol=?UpdateValue@CCvarSlider@ClientCvarControls@@QEAAXXZ status=cleaned name=CCvarSlider::UpdateValue subsys=client_entities
 DECOMP_NOINLINE void CCvarSlider::UpdateValue()
 {
     typedef s32 (*GetValFn)(CCvarSlider*);
@@ -111,7 +111,7 @@ struct CCvarToggleCheckButton
     void OnCheckModified();
 };
 
-// @decomp va=0x140923800 symbol=?OnCheckModified@CCvarToggleCheckButton@W14CB2_KVDesc@@QEAAXXZ status=matched name=CCvarToggleCheckButton::vfunc_325 subsys=client_entities
+// @decomp va=0x140923800 symbol=?OnCheckModified@CCvarToggleCheckButton@ClientCvarControls@@QEAAXXZ status=cleaned name=CCvarToggleCheckButton::OnCheckModified subsys=client_entities
 DECOMP_NOINLINE void CCvarToggleCheckButton::OnCheckModified()
 {
     typedef u8 (*IsSelectedFn)(CCvarToggleCheckButton*);
@@ -123,4 +123,4 @@ DECOMP_NOINLINE void CCvarToggleCheckButton::OnCheckModified()
     }
 }
 
-} // namespace W14CB2_KVDesc
+} // namespace ClientCvarControls

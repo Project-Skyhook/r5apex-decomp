@@ -4,7 +4,7 @@
 // Small single-branch VGUI control helpers (InlineEdit, Combo, Dragger, MenuItem)
 // ---------------------------------------------------------------------------
 
-namespace W14SmallCtrl
+namespace VguiSmallControlsImpl
 {
 
 struct Color32
@@ -406,34 +406,34 @@ struct MenuItemObj
     MenuCheckImg* m_pCheckImg498; // +0x498
 };
 
-} // namespace W14SmallCtrl
+} // namespace VguiSmallControlsImpl
 
-using namespace W14SmallCtrl;
+using namespace VguiSmallControlsImpl;
 
 extern "C"
 {
-    extern void* g_pComboBoxVtbl_w14sc;
-    extern u8 g_NullConVar_w14sc[];
-    extern IInput* g_pVGuiInput_w14sc;
-    extern ISystem* g_pVGuiSystem_w14sc;
+    extern void* g_pComboBoxVtbl;
+    extern u8 g_NullConVar[];
+    extern IInput* g_pVGuiInput;
+    extern ISystem* g_pVGuiSystem;
 
-    void w14sc_TextEntry_Dtor(ComboBoxObj* self);
-    void w14sc_Free(void* p, size_t sz);
-    int w14sc_stricmp(const char* a, const char* b);
-    void w14sc_BuildMode_ApplyProperty(BuildModeDialogObj* self, const char* prop, int x, int y);
-    void w14sc_Button_PaintBg(MenuItemObj* self);
-    void w14sc_Button_GetContentSize(MenuItemObj* self, int& wide, int& tall);
+    void vsc_TextEntry_Dtor(ComboBoxObj* self);
+    void vsc_Free(void* p, size_t sz);
+    int vsc_stricmp(const char* a, const char* b);
+    void vsc_BuildMode_ApplyProperty(BuildModeDialogObj* self, const char* prop, int x, int y);
+    void vsc_Button_PaintBg(MenuItemObj* self);
+    void vsc_Button_GetContentSize(MenuItemObj* self, int& wide, int& tall);
 }
 
-// @decomp va=0x1404aa770 symbol=W14SC_InlineEdit_OnKeyCodeTyped status=matched name=CInlineEditPanel::vfunc_129 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14SC_InlineEdit_OnKeyCodeTyped(PanelWithParent* self, int code)
+// @decomp va=0x1404aa770 symbol=CInlineEditPanel_OnKeyCodeTyped status=cleaned name=CInlineEditPanel::OnKeyCodeTyped subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void CInlineEditPanel_OnKeyCodeTyped(PanelWithParent* self, int code)
 {
     if (self->GetParent())
         self->GetParent()->OnKeyCodeTyped(code);
 }
 
-// @decomp va=0x1404aa810 symbol=W14SC_InlineEdit_OnMousePressed status=matched name=CInlineEditPanel::vfunc_110 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14SC_InlineEdit_OnMousePressed(PanelWithParent* self, int code)
+// @decomp va=0x1404aa810 symbol=CInlineEditPanel_OnMousePressed status=cleaned name=CInlineEditPanel::OnMousePressed subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void CInlineEditPanel_OnMousePressed(PanelWithParent* self, int code)
 {
     if (self->GetParent())
         self->GetParent()->OnMousePressed(code);
@@ -442,39 +442,39 @@ extern "C" DECOMP_NOINLINE void W14SC_InlineEdit_OnMousePressed(PanelWithParent*
 template <size_t ObjSize>
 static __forceinline ComboBoxObj* ComboBox_ScalarDtor(ComboBoxObj* self, u32 flags)
 {
-    self->vtbl = &g_pComboBoxVtbl_w14sc;
+    self->vtbl = &g_pComboBoxVtbl;
     self->m_pChild770->Destroy();
     self->m_pChild778->Destroy();
-    w14sc_TextEntry_Dtor(self);
+    vsc_TextEntry_Dtor(self);
     if (flags & 1)
-        w14sc_Free(self, ObjSize);
+        vsc_Free(self, ObjSize);
     return self;
 }
 
-// @decomp va=0x1404918f0 symbol=W14SC_BuildModeNavCombo_Dtor status=matched name=CBuildModeNavCombo::vfunc_37 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE ComboBoxObj* W14SC_BuildModeNavCombo_Dtor(ComboBoxObj* self, u32 flags)
+// @decomp va=0x1404918f0 symbol=CBuildModeNavCombo_ScalarDtor status=cleaned name=CBuildModeNavCombo::ScalarDeletingDtor subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE ComboBoxObj* CBuildModeNavCombo_ScalarDtor(ComboBoxObj* self, u32 flags)
 {
     return ComboBox_ScalarDtor<0x7a0>(self, flags);
 }
 
-// @decomp va=0x14049b840 symbol=W14SC_ComboBox_Dtor status=matched name=vgui::ComboBox::vfunc_37 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE ComboBoxObj* W14SC_ComboBox_Dtor(ComboBoxObj* self, u32 flags)
+// @decomp va=0x14049b840 symbol=ComboBox_ScalarDtor status=cleaned name=vgui::ComboBox::ScalarDeletingDtor subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE ComboBoxObj* ComboBox_ScalarDtor(ComboBoxObj* self, u32 flags)
 {
     return ComboBox_ScalarDtor<0x790>(self, flags);
 }
 
-// @decomp va=0x1404bceb0 symbol=W14SC_MenuItem_PaintBg status=matched name=vgui::MenuItem::vfunc_139 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14SC_MenuItem_PaintBg(MenuItemObj* self)
+// @decomp va=0x1404bceb0 symbol=MenuItem_PaintBackground status=cleaned name=vgui::MenuItem::PaintBackground subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void MenuItem_PaintBackground(MenuItemObj* self)
 {
-    w14sc_Button_PaintBg(self);
+    vsc_Button_PaintBg(self);
     if (self->m_pCheckImg480)
         self->m_pCheckImg480->SetColor(self->GetButtonFgColor());
 }
 
-// @decomp va=0x1404bdaf0 symbol=W14SC_MenuItem_GetContentSize status=matched name=vgui::MenuItem::vfunc_241 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14SC_MenuItem_GetContentSize(MenuItemObj* self, int& wide, int& tall)
+// @decomp va=0x1404bdaf0 symbol=MenuItem_GetContentSize status=cleaned name=vgui::MenuItem::GetContentSize subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void MenuItem_GetContentSize(MenuItemObj* self, int& wide, int& tall)
 {
-    w14sc_Button_GetContentSize(self, wide, tall);
+    vsc_Button_GetContentSize(self, wide, tall);
     if (self->m_pCheckImg498)
     {
         int w, h;

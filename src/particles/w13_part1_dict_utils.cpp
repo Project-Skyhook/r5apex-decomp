@@ -3,7 +3,7 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
-struct DictMemAllocW13
+struct DictMemAlloc
 {
     virtual void v0() = 0;
     virtual void* Alloc(size_t sz) = 0;            // +0x08
@@ -13,28 +13,28 @@ struct DictMemAllocW13
     virtual void Free(void* p) = 0;                // +0x28
 };
 
-static DictMemAllocW13* g_pMemAlloc;
-extern "C" DictMemAllocW13* CreateGlobalMemAlloc();
+static DictMemAlloc* g_pMemAlloc;
+extern "C" DictMemAlloc* CreateGlobalMemAlloc();
 
-static FORCEINLINE DictMemAllocW13* DictAllocW13()
+static FORCEINLINE DictMemAlloc* GetDictMemAlloc()
 {
     if (!g_pMemAlloc)
         g_pMemAlloc = CreateGlobalMemAlloc();
     return g_pMemAlloc;
 }
 
-struct DeletableObjW13
+struct DeletableObj
 {
     void* m_pVtbl;
-    virtual ~DeletableObjW13() = 0;
+    virtual ~DeletableObj() = 0;
 };
 
-struct IDeletableAt178W13
+struct IDeletableAt178
 {
     void* vtbl[0x178 / 8];
 };
 
-struct DictMemW13
+struct DictUtlMemory
 {
     void** m_pMemory;        // +0x00
     s64 m_nCap;              // +0x08
@@ -46,7 +46,7 @@ struct DictMemW13
         {
             if (m_pMemory)
             {
-                DictAllocW13()->Free(m_pMemory);
+                GetDictMemAlloc()->Free(m_pMemory);
                 m_pMemory = nullptr;
             }
             m_nCap = 0;
@@ -54,15 +54,16 @@ struct DictMemW13
     }
 };
 
-struct DictVecW13
+struct DictUtlVector
 {
-    DictMemW13 m_Memory;     // +0x00
+    DictUtlMemory m_Memory;     // +0x00
     s32 m_Size;              // +0x18
     s32 _pad1c;              // +0x1c
 };
 
-// @decomp va=0x140b1cdc0 symbol=UtlVec_PurgeAndDelete_140b1cdc0 status=matched name=sub_140b1cdc0 subsys=particles
-extern "C" DECOMP_NOINLINE void UtlVec_PurgeAndDelete_140b1cdc0(DictVecW13* pVec)
+// Calls scalar deleting destructor (vtable +0x178) on every non-null element and frees the backing array.
+// @decomp va=0x140b1cdc0 symbol=UtlVec_PurgeAndDelete_140b1cdc0 status=cleaned name=CUtlVector::PurgeAndDeleteElements subsys=particles
+extern "C" DECOMP_NOINLINE void UtlVec_PurgeAndDelete_140b1cdc0(DictUtlVector* pVec)
 {
     for (s32 i = 0; i < pVec->m_Size; ++i)
     {
@@ -78,7 +79,7 @@ extern "C" DECOMP_NOINLINE void UtlVec_PurgeAndDelete_140b1cdc0(DictVecW13* pVec
     pVec->m_Memory.Purge();
 }
 
-struct RwLockW13
+struct SpinRwLock
 {
     volatile long m_nState;  // +0x00
     u32 m_nWriterThread;     // +0x04
@@ -109,8 +110,8 @@ struct RwLockW13
 };
 
 extern "C" {
-extern void sub_1404631f0(RwLockW13* pLock);
-extern void sub_1404630a0(RwLockW13* pLock);
+extern void sub_1404631f0(SpinRwLock* pLock);
+extern void sub_1404630a0(SpinRwLock* pLock);
 extern u32 (__stdcall *__imp_GetCurrentThreadId_141296978)(void);
 extern u16* sub_140480190(void* pSymTable, u16* pOut, const char* pName);
 extern void sub_140480280(void* pSymTable, u16* pOut, const char* pName);
@@ -120,18 +121,19 @@ extern void sub_14117fcf0(void* pMem, size_t nSize);
 extern void sub_140b14b20(void* pBegin, void* pEnd, void* pCtx);
 }
 
-struct CParticleDictW13
+struct CParticleSystemDict
 {
     void** m_pItems;         // +0x00
     u8 _pad08[0x10];
     s32 m_nSize;             // +0x18
     u8 _pad1c[0x04];
     u8 m_SymTable[0x60];     // +0x20..+0x80
-    RwLockW13 m_Lock;        // +0x80
+    SpinRwLock m_Lock;        // +0x80
 };
 
-// @decomp va=0x140b1c830 symbol=ParticleDict_IsValid_140b1c830 status=matched name=sub_140b1c830 subsys=particles
-extern "C" DECOMP_NOINLINE bool ParticleDict_IsValid_140b1c830(CParticleDictW13* pDict, u16 nIdx)
+// Returns true if nIdx is not 0xFFFF and falls within the dictionary's current size (under read lock).
+// @decomp va=0x140b1c830 symbol=ParticleDict_IsValid_140b1c830 status=cleaned name=CParticleSystemDict::IsValidIndex subsys=particles
+extern "C" DECOMP_NOINLINE bool ParticleDict_IsValid_140b1c830(CParticleSystemDict* pDict, u16 nIdx)
 {
     if (nIdx == 0xffff)
         return false;
@@ -149,8 +151,9 @@ extern "C" DECOMP_NOINLINE bool ParticleDict_IsValid_140b1c830(CParticleDictW13*
     return static_cast<s32>(nIdx) < nSize;
 }
 
-// @decomp va=0x140b1c8a0 symbol=ParticleDict_Get_140b1c8a0 status=matched name=sub_140b1c8a0 subsys=particles
-extern "C" DECOMP_NOINLINE void* ParticleDict_Get_140b1c8a0(CParticleDictW13* pDict, u16 nIdx)
+// Reads and returns the dictionary item pointer at nIdx under a read lock.
+// @decomp va=0x140b1c8a0 symbol=ParticleDict_Get_140b1c8a0 status=cleaned name=CParticleSystemDict::Element subsys=particles
+extern "C" DECOMP_NOINLINE void* ParticleDict_Get_140b1c8a0(CParticleSystemDict* pDict, u16 nIdx)
 {
     long cur;
     if (!((pDict->m_Lock.m_nState & 0x10000) != 0) &&
@@ -166,10 +169,11 @@ extern "C" DECOMP_NOINLINE void* ParticleDict_Get_140b1c8a0(CParticleDictW13* pD
     return pRet;
 }
 
-// @decomp va=0x140b1c900 symbol=ParticleDict_Find_140b1c900 status=matched name=sub_140b1c900 subsys=particles
-extern "C" DECOMP_NOINLINE u16 ParticleDict_Find_140b1c900(CParticleDictW13* pDict, const char* pName)
+// Looks up a particle system name in the symbol table under a write lock and returns its handle.
+// @decomp va=0x140b1c900 symbol=ParticleDict_Find_140b1c900 status=cleaned name=CParticleSystemDict::Find subsys=particles
+extern "C" DECOMP_NOINLINE u16 ParticleDict_Find_140b1c900(CParticleSystemDict* pDict, const char* pName)
 {
-    RwLockW13* pLock = &pDict->m_Lock;
+    SpinRwLock* pLock = &pDict->m_Lock;
     if (!(pLock->m_nState & 0x10000) && _InterlockedCompareExchange(&pLock->m_nState, 0x10000, 0) == 0)
     {
         pLock->m_nWriterThread = __imp_GetCurrentThreadId_141296978();
@@ -186,8 +190,9 @@ extern "C" DECOMP_NOINLINE u16 ParticleDict_Find_140b1c900(CParticleDictW13* pDi
     return ret;
 }
 
-// @decomp va=0x140b1c970 symbol=ParticleDict_FindOrAdd_140b1c970 status=matched name=sub_140b1c970 subsys=particles
-extern "C" DECOMP_NOINLINE u16 ParticleDict_FindOrAdd_140b1c970(CParticleDictW13* pDict, const char* pName)
+// Finds or inserts a particle system name in the symbol table and grows the item vector if needed.
+// @decomp va=0x140b1c970 symbol=ParticleDict_FindOrAdd_140b1c970 status=cleaned name=CParticleSystemDict::FindOrAdd subsys=particles
+extern "C" DECOMP_NOINLINE u16 ParticleDict_FindOrAdd_140b1c970(CParticleSystemDict* pDict, const char* pName)
 {
     u16 nSym;
     sub_140480280(pDict->m_SymTable, &nSym, pName);
@@ -202,7 +207,7 @@ extern "C" DECOMP_NOINLINE u16 ParticleDict_FindOrAdd_140b1c970(CParticleDictW13
     return ret;
 }
 
-struct PoolEntryW13
+struct ParticlePoolEntry
 {
     void* m_pData;   // +0x00
     u8 _pad08;
@@ -210,52 +215,53 @@ struct PoolEntryW13
     u8 _pad0a[6];
 }; // 0x10
 
-struct PoolListNodeW13
+struct ParticlePoolListNode
 {
-    PoolListNodeW13* m_pNext; // +0x00
+    ParticlePoolListNode* m_pNext; // +0x00
     void* m_pPrev;            // +0x08
     void* m_ppHead;           // +0x10
 };
 
-struct PoolItemW13
+struct ParticlePoolItem
 {
-    PoolListNodeW13* m_pList; // +0x00
-    PoolEntryW13* m_pEntries; // +0x08
+    ParticlePoolListNode* m_pList; // +0x00
+    ParticlePoolEntry* m_pEntries; // +0x08
     s64 m_nCap;               // +0x10
     s64 m_nGrow;              // +0x18
     s32 m_nCount;             // +0x20
     s32 _pad24;
 }; // 0x28
 
-struct PoolVecW13
+struct ParticlePoolVector
 {
-    PoolItemW13** m_pItems;   // +0x00
+    ParticlePoolItem** m_pItems;   // +0x00
     s64 m_nCap;               // +0x08
     s64 m_nGrow;              // +0x10
     s32 m_nSize;              // +0x18
     s32 _pad1c;
 };
 
-// @decomp va=0x140b1cbf0 symbol=ParticlePoolVec_Purge_140b1cbf0 status=matched name=sub_140b1cbf0 subsys=particles
-extern "C" DECOMP_NOINLINE void ParticlePoolVec_Purge_140b1cbf0(PoolVecW13* pVec)
+// Frees non-borrowed pool entries, clears intrusive lists, deletes each pool item, and frees the vector.
+// @decomp va=0x140b1cbf0 symbol=ParticlePoolVec_Purge_140b1cbf0 status=cleaned name=CParticlePoolVector::Purge subsys=particles
+extern "C" DECOMP_NOINLINE void ParticlePoolVec_Purge_140b1cbf0(ParticlePoolVector* pVec)
 {
     for (s32 i = 0; i < pVec->m_nSize; ++i)
     {
-        PoolItemW13* pItem = pVec->m_pItems[i];
+        ParticlePoolItem* pItem = pVec->m_pItems[i];
         if (pItem)
         {
             for (s32 j = 0; j < pItem->m_nCount; ++j)
             {
                 void* pData = pItem->m_pEntries[j].m_pData;
                 if (pData && !pItem->m_pEntries[j].m_bBorrowed)
-                    DictAllocW13()->Free(pData);
+                    GetDictMemAlloc()->Free(pData);
             }
             pItem->m_nCount = 0;
             if (pItem->m_nGrow >= 0)
             {
                 if (pItem->m_pEntries)
                 {
-                    DictAllocW13()->Free(pItem->m_pEntries);
+                    GetDictMemAlloc()->Free(pItem->m_pEntries);
                     pItem->m_pEntries = nullptr;
                 }
                 pItem->m_nCap = 0;
@@ -264,15 +270,15 @@ extern "C" DECOMP_NOINLINE void ParticlePoolVec_Purge_140b1cbf0(PoolVecW13* pVec
             {
                 if (pItem->m_pEntries)
                 {
-                    DictAllocW13()->Free(pItem->m_pEntries);
+                    GetDictMemAlloc()->Free(pItem->m_pEntries);
                     pItem->m_pEntries = nullptr;
                 }
                 pItem->m_nCap = 0;
             }
-            PoolListNodeW13* pCur = pItem->m_pList;
+            ParticlePoolListNode* pCur = pItem->m_pList;
             while (pCur)
             {
-                PoolListNodeW13* pNext = pCur->m_pNext;
+                ParticlePoolListNode* pNext = pCur->m_pNext;
                 pCur->m_pNext = nullptr;
                 pCur->m_pPrev = nullptr;
                 pCur->m_ppHead = nullptr;
@@ -287,7 +293,7 @@ extern "C" DECOMP_NOINLINE void ParticlePoolVec_Purge_140b1cbf0(PoolVecW13* pVec
     {
         if (pVec->m_pItems)
         {
-            DictAllocW13()->Free(pVec->m_pItems);
+            GetDictMemAlloc()->Free(pVec->m_pItems);
             pVec->m_pItems = nullptr;
         }
         pVec->m_nCap = 0;

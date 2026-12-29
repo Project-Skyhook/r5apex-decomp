@@ -1,7 +1,7 @@
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
-namespace W12BRenderVol
+namespace VolumetricConfig
 {
 
 struct ConVarInt
@@ -45,11 +45,12 @@ extern void (*g_EndCmd_14C1DF328)(u32 size);
 void SyncRender_1403DF090();
 }
 
-} // namespace W12BRenderVol
+} // namespace VolumetricConfig
 
-using namespace W12BRenderVol;
+using namespace VolumetricConfig;
 
-// @decomp va=0x140400a80 symbol=UpdateVolumetricQuality_140400A80 status=matched name=sub_140400a80 subsys=rendering
+// Synchronizes rendering, clamps volumetric quality ConVar to [0, 2], updates material system caps, and queues volumetric init if needed.
+// @decomp va=0x140400a80 symbol=UpdateVolumetricQuality_140400A80 status=cleaned name=UpdateVolumetricQuality subsys=rendering
 extern "C" DECOMP_NOINLINE void UpdateVolumetricQuality_140400A80()
 {
     SyncRender_1403DF090();

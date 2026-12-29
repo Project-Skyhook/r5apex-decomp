@@ -1,9 +1,8 @@
-// Server-side CUtlVector growth and insertion helpers.
+// Server-side CUtlVector<Pair16> append-and-construct helper.
 
 #include "tier0/platform.h"
-#include <string.h>
 
-struct IMemAlloc_SUG2
+struct IMemAlloc
 {
     virtual void v0() = 0;
     virtual void* Alloc(size_t sz) = 0;
@@ -13,12 +12,11 @@ struct IMemAlloc_SUG2
     virtual void Free(void* p) = 0;
 };
 
-extern "C" IMemAlloc_SUG2* g_pMemAlloc;
-extern "C" IMemAlloc_SUG2* CreateGlobalMemAlloc();
-extern "C" void ConstructPair_140c95fa0(void* p);
-extern "C" void SyncEntity_140d00790(void* ent);
+extern "C" IMemAlloc* g_pMemAlloc;
+extern "C" IMemAlloc* CreateGlobalMemAlloc();
+extern "C" void ConstructPairItem(void* p);
 
-static FORCEINLINE IMemAlloc_SUG2* GetMemAlloc_SUG2()
+static FORCEINLINE IMemAlloc* GetMemAlloc()
 {
     if (!g_pMemAlloc)
         g_pMemAlloc = CreateGlobalMemAlloc();
@@ -26,7 +24,7 @@ static FORCEINLINE IMemAlloc_SUG2* GetMemAlloc_SUG2()
 }
 
 template <size_t ElemSize>
-struct UtlMem64_SUG2
+struct CUtlMemorySized
 {
     u8* m_pMemory;
     s64 m_nAllocationCount;
@@ -66,45 +64,33 @@ struct UtlMem64_SUG2
         m_nAllocationCount = nNew;
         if (m_pMemory)
         {
-            m_pMemory = (u8*)GetMemAlloc_SUG2()->Realloc(m_pMemory, m_nAllocationCount * ElemSize);
+            m_pMemory = (u8*)GetMemAlloc()->Realloc(m_pMemory, m_nAllocationCount * ElemSize);
         }
         else
         {
             size_t nBytes = m_nAllocationCount * ElemSize;
-            m_pMemory = (u8*)GetMemAlloc_SUG2()->Alloc(nBytes);
+            m_pMemory = (u8*)GetMemAlloc()->Alloc(nBytes);
         }
     }
 };
 
-struct UtlVec16_SUG2
+struct CUtlVectorPair16
 {
-    UtlMem64_SUG2<16> m_Memory;
+    CUtlMemorySized<16> m_Memory;
     s32 m_Size;
 };
 
-extern "C" UtlVec16_SUG2 g_GlobalVec_d855a0;
+extern "C" CUtlVectorPair16 g_GlobalPair16Vec;
 
-// @decomp va=0x140d855a0 symbol=GlobalVec16_AddToTail_d855a0 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 GlobalVec16_AddToTail_d855a0()
+// Appends a 16-byte entry to g_GlobalPair16Vec, initializes the member at +0x8, and returns its index.
+// @decomp va=0x140d855a0 symbol=GlobalPair16Vec_AddToTail status=cleaned name=CUtlVector<Pair16>::AddToTail_Global subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 GlobalPair16Vec_AddToTail()
 {
-    s32 elem = g_GlobalVec_d855a0.m_Size;
-    s64 need = (s64)(elem + 1) - g_GlobalVec_d855a0.m_Memory.m_nAllocationCount;
+    s32 elem = g_GlobalPair16Vec.m_Size;
+    s64 need = (s64)(elem + 1) - g_GlobalPair16Vec.m_Memory.m_nAllocationCount;
     if (need > 0)
-        g_GlobalVec_d855a0.m_Memory.EnsureCapacity((s64)(elem + 1));
-    g_GlobalVec_d855a0.m_Size++;
-    ConstructPair_140c95fa0(g_GlobalVec_d855a0.m_Memory.m_pMemory + (s64)elem * 16 + 8);
+        g_GlobalPair16Vec.m_Memory.EnsureCapacity((s64)(elem + 1));
+    g_GlobalPair16Vec.m_Size++;
+    ConstructPairItem(g_GlobalPair16Vec.m_Memory.m_pMemory + (s64)elem * 16 + 8);
     return elem;
 }
-
-struct UtlVec40_SUG2
-{
-    UtlMem64_SUG2<0x28> m_Memory;
-    s32 m_Size;
-};
-
-struct Owner_d7dd30
-{
-    u8 pad00[0x28];
-    UtlMem64_SUG2<0x1b0> m_Memory; // +0x28
-    s32 m_Size;                    // +0x40
-};

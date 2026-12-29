@@ -1,8 +1,8 @@
-// AI/Nav CUtlVector AddToTail helpers.
+// AI/Nav CUtlVector<Vector4D> AddToTail helpers.
 
 #include "tier0/platform.h"
 
-struct IMemAllocW7AV
+struct IMemAlloc
 {
     virtual void v0() = 0;
     virtual void* Alloc(size_t sz) = 0;
@@ -12,17 +12,17 @@ struct IMemAllocW7AV
     virtual void Free(void* p) = 0;
 };
 
-extern "C" IMemAllocW7AV* g_pMemAlloc;
-extern "C" IMemAllocW7AV* CreateGlobalMemAlloc();
+extern "C" IMemAlloc* g_pMemAlloc;
+extern "C" IMemAlloc* CreateGlobalMemAlloc();
 
-static FORCEINLINE IMemAllocW7AV* GetMemAlloc_AV()
+static FORCEINLINE IMemAlloc* GetMemAlloc()
 {
     if (!g_pMemAlloc)
         g_pMemAlloc = CreateGlobalMemAlloc();
     return g_pMemAlloc;
 }
 
-static FORCEINLINE s64 CalcNewAlloc_AV(s64 nAllocationCount, s64 nGrowSize, s64 nNewSize, s64 nBytesItem)
+static FORCEINLINE s64 CalcNewAllocationCount(s64 nAllocationCount, s64 nGrowSize, s64 nNewSize, s64 nBytesItem)
 {
     if (nGrowSize)
         nAllocationCount = (1 + ((nNewSize - 1) / nGrowSize)) * nGrowSize;
@@ -37,7 +37,7 @@ static FORCEINLINE s64 CalcNewAlloc_AV(s64 nAllocationCount, s64 nGrowSize, s64 
 }
 
 template <typename T>
-struct CUtlMem_AV
+struct CUtlMemory
 {
     T* m_pMemory;
     s64 m_nAllocationCount;
@@ -47,7 +47,7 @@ struct CUtlMem_AV
     {
         if (m_nGrowSize < 0)
             return;
-        s64 nNew = CalcNewAlloc_AV(m_nAllocationCount, m_nGrowSize, num, sizeof(T));
+        s64 nNew = CalcNewAllocationCount(m_nAllocationCount, m_nGrowSize, num, sizeof(T));
         if (nNew < num)
         {
             if (nNew == 0 && num < 0) nNew = -1;
@@ -56,20 +56,20 @@ struct CUtlMem_AV
         m_nAllocationCount = nNew;
         if (m_pMemory)
         {
-            m_pMemory = (T*)GetMemAlloc_AV()->Realloc(m_pMemory, m_nAllocationCount * sizeof(T));
+            m_pMemory = (T*)GetMemAlloc()->Realloc(m_pMemory, m_nAllocationCount * sizeof(T));
         }
         else
         {
             size_t nBytes = m_nAllocationCount * sizeof(T);
-            m_pMemory = (T*)GetMemAlloc_AV()->Alloc(nBytes);
+            m_pMemory = (T*)GetMemAlloc()->Alloc(nBytes);
         }
     }
 };
 
 template <typename T>
-struct CUtlVec_AV
+struct CUtlVector
 {
-    CUtlMem_AV<T> m_Memory;
+    CUtlMemory<T> m_Memory;
     s32 m_Size;
 
     FORCEINLINE s32 AddToTail(const T& src)
@@ -82,32 +82,23 @@ struct CUtlVec_AV
         m_Memory.m_pMemory[elem] = src;
         return elem;
     }
-
-    FORCEINLINE s32 AddToTailNoInit()
-    {
-        s32 elem = m_Size;
-        s64 need = (s64)(elem + 1) - m_Memory.m_nAllocationCount;
-        if (need > 0)
-            m_Memory.Grow((s64)(elem + 1));
-        m_Size++;
-        return elem;
-    }
 };
 
-struct Elem72_AV { u8 d[72]; };
-struct Elem16_AV { f32 x, y, z, w; };
+struct NavVec4 { f32 x, y, z, w; };
 
-extern "C" CUtlVec_AV<Elem16_AV> g_Vec_f36260;
-extern "C" CUtlVec_AV<Elem16_AV> g_Vec_f36e20;
+extern "C" CUtlVector<NavVec4> g_NavVecListA;
+extern "C" CUtlVector<NavVec4> g_NavVecListB;
 
-// @decomp va=0x140f36260 symbol=Vec16_AddToTail_f36260 status=matched subsys=ai_and_nav
-extern "C" DECOMP_NOINLINE s32 Vec16_AddToTail_f36260(void* unused, const Elem16_AV* src)
+// Appends a 16-byte vector entry to global AI navigation vector list A.
+// @decomp va=0x140f36260 symbol=NavVecListA_AddToTail status=cleaned name=CUtlVector<Vector4D>::AddToTail_A subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE s32 NavVecListA_AddToTail(void* unused, const NavVec4* src)
 {
-    return g_Vec_f36260.AddToTail(*src);
+    return g_NavVecListA.AddToTail(*src);
 }
 
-// @decomp va=0x140f36e20 symbol=Vec16_AddToTail_f36e20 status=matched subsys=ai_and_nav
-extern "C" DECOMP_NOINLINE s32 Vec16_AddToTail_f36e20(void* unused, const Elem16_AV* src)
+// Appends a 16-byte vector entry to global AI navigation vector list B.
+// @decomp va=0x140f36e20 symbol=NavVecListB_AddToTail status=cleaned name=CUtlVector<Vector4D>::AddToTail_B subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE s32 NavVecListB_AddToTail(void* unused, const NavVec4* src)
 {
-    return g_Vec_f36e20.AddToTail(*src);
+    return g_NavVecListB.AddToTail(*src);
 }

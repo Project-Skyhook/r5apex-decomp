@@ -2,7 +2,7 @@
 // Small vphysics surface-props and IVP memory helpers
 #include "tier0/platform.h"
 
-namespace W8PhysSmall
+namespace PhysSurfPropsImpl
 {
     struct IMemAlloc
     {
@@ -55,10 +55,10 @@ namespace W8PhysSmall
     extern const char* LookupStringSymbol(void* tbl, u16* sym);
 }
 
-using namespace W8PhysSmall;
+using namespace PhysSurfPropsImpl;
 
-// @decomp va=0x140589ce0 symbol=IVP_Calloc_w8 status=matched name=IVP_Calloc subsys=physics
-extern "C" DECOMP_NOINLINE void* IVP_Calloc_w8(s32 count, s32 elemSize)
+// @decomp va=0x140589ce0 symbol=IVP_Calloc status=cleaned name=IVP_Calloc subsys=physics
+extern "C" DECOMP_NOINLINE void* IVP_Calloc(s32 count, s32 elemSize)
 {
     s32 bytes = count * elemSize;
     if (!g_pMemAlloc)
@@ -68,8 +68,8 @@ extern "C" DECOMP_NOINLINE void* IVP_Calloc_w8(s32 count, s32 elemSize)
     return p;
 }
 
-// @decomp va=0x140589d40 symbol=IVP_AllocAligned16_w8 status=matched name=IVP_AllocAligned16 subsys=physics
-extern "C" DECOMP_NOINLINE void* IVP_AllocAligned16_w8(s32 size)
+// @decomp va=0x140589d40 symbol=IVP_AllocAligned16 status=cleaned name=IVP_AllocAligned16 subsys=physics
+extern "C" DECOMP_NOINLINE void* IVP_AllocAligned16(s32 size)
 {
     s32 total = size + 0x20;
     if (!g_pMemAlloc)
@@ -81,8 +81,8 @@ extern "C" DECOMP_NOINLINE void* IVP_AllocAligned16_w8(s32 size)
     return reinterpret_cast<void*>(aligned);
 }
 
-// @decomp va=0x14058fea0 symbol=CPhysicsSurfaceProps_vfunc10_w8 status=matched name=CPhysicsSurfaceProps::vfunc_10 subsys=physics
-extern "C" DECOMP_NOINLINE void CPhysicsSurfaceProps_vfunc10_w8(CPhysicsSurfaceProps* self, s32 idx, SurfaceData14* out)
+// @decomp va=0x14058fea0 symbol=CPhysicsSurfaceProps_GetSurfaceData status=cleaned name=CPhysicsSurfaceProps::GetSurfaceData subsys=physics
+extern "C" DECOMP_NOINLINE void CPhysicsSurfaceProps_GetSurfaceData(CPhysicsSurfaceProps* self, s32 idx, SurfaceData14* out)
 {
     if (!out)
         return;
@@ -92,16 +92,16 @@ extern "C" DECOMP_NOINLINE void CPhysicsSurfaceProps_vfunc10_w8(CPhysicsSurfaceP
     *out = *reinterpret_cast<SurfaceData14*>(e->data);
 }
 
-// @decomp va=0x14058fef0 symbol=CPhysicsSurfaceProps_vfunc5_w8 status=matched name=CPhysicsSurfaceProps::vfunc_5 subsys=physics
-extern "C" DECOMP_NOINLINE bool CPhysicsSurfaceProps_vfunc5_w8(CPhysicsSurfaceProps* self, s32 idx)
+// @decomp va=0x14058fef0 symbol=CPhysicsSurfaceProps_IsValidIndex status=cleaned name=CPhysicsSurfaceProps::IsValidIndex subsys=physics
+extern "C" DECOMP_NOINLINE bool CPhysicsSurfaceProps_IsValidIndex(CPhysicsSurfaceProps* self, s32 idx)
 {
     if (!self->GetEntry(idx))
         return false;
     return self->entries[idx].nameIndex != 0xFFFF;
 }
 
-// @decomp va=0x14058ff50 symbol=CPhysicsSurfaceProps_vfunc6_w8 status=matched name=CPhysicsSurfaceProps::vfunc_6 subsys=physics
-extern "C" DECOMP_NOINLINE void* CPhysicsSurfaceProps_vfunc6_w8(CPhysicsSurfaceProps* self, s32 idx)
+// @decomp va=0x14058ff50 symbol=CPhysicsSurfaceProps_GetSurfaceDataPtr status=cleaned name=CPhysicsSurfaceProps::GetSurfaceDataPtr subsys=physics
+extern "C" DECOMP_NOINLINE void* CPhysicsSurfaceProps_GetSurfaceDataPtr(CPhysicsSurfaceProps* self, s32 idx)
 {
     SurfacePropEntry* e = self->GetEntry(idx);
     if (!e)
@@ -114,8 +114,8 @@ extern "C" DECOMP_NOINLINE void* CPhysicsSurfaceProps_vfunc6_w8(CPhysicsSurfaceP
     return e->data;
 }
 
-// @decomp va=0x14058fdb0 symbol=CPhysicsSurfaceProps_vfunc8_w8 status=matched name=CPhysicsSurfaceProps::vfunc_8 subsys=physics
-extern "C" DECOMP_NOINLINE const char* CPhysicsSurfaceProps_vfunc8_w8(CPhysicsSurfaceProps* self, s32 idx)
+// @decomp va=0x14058fdb0 symbol=CPhysicsSurfaceProps_GetSurfaceName status=cleaned name=CPhysicsSurfaceProps::GetSurfaceName subsys=physics
+extern "C" DECOMP_NOINLINE const char* CPhysicsSurfaceProps_GetSurfaceName(CPhysicsSurfaceProps* self, s32 idx)
 {
     SurfacePropEntry* e = self->GetEntry(idx);
     if (!e)

@@ -1,7 +1,7 @@
 // Global CUtlVector<Elem64>::AddToTail and vector accessor helper.
 #include "tier0/platform.h"
 
-namespace VecGet_W13CA2
+namespace ClientUtlVec64
 {
 
 struct IMemAlloc
@@ -105,13 +105,13 @@ extern "C" const char g_szFmt_141411068[];
 extern "C" Vec3 g_vecOrigin_167215080;
 extern "C" void Warn_1408DDB70(const char* fmt, s32 idx);
 
-} // namespace VecGet_W13CA2
-using namespace VecGet_W13CA2;
+} // namespace ClientUtlVec64
+using namespace ClientUtlVec64;
 
 extern "C" {
 
-// @decomp va=0x14069aee0 symbol=UtlVec64_AddToTail_14069AEE0 status=matched name=sub_14069aee0 subsys=client_entities
-DECOMP_NOINLINE s32 UtlVec64_AddToTail_14069AEE0(void*, const Elem64* pSrc)
+// @decomp va=0x14069aee0 symbol=UtlVec64_AddToTail status=cleaned name=CUtlVector<Elem64>::AddToTail subsys=client_entities
+DECOMP_NOINLINE s32 UtlVec64_AddToTail(void*, const Elem64* pSrc)
 {
     s32 elem = g_Vec64_164323510.m_Size;
     s64 nNewSize = static_cast<s64>(elem + 1);

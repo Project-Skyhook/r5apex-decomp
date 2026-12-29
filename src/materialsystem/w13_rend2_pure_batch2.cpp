@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 
-namespace W13Rend2PureBatch2
+namespace AsyncFileOpen
 {
 
 extern "C" __declspec(dllimport) void* __stdcall CreateFileA(
@@ -21,7 +21,8 @@ extern "C" u8 g_FileArrayCS_16721D220[40];
 extern "C" u8 g_FileArray_16721D200[32];
 extern "C" AsyncFileEntry g_FileEntries_167215200[];
 
-// @decomp va=0x140439300 symbol=FS_OpenAsyncHandle_140439300 status=matched name=sub_140439300 subsys=rendering
+// Opens a file for overlapped reads, reserves a slot under CS, optionally queries its size, and stores the handle.
+// @decomp va=0x140439300 symbol=FS_OpenAsyncHandle_140439300 status=cleaned name=FS_OpenAsyncHandle subsys=rendering
 extern "C" u32 FS_OpenAsyncHandle_140439300(const char* path, int unusedFlags, s64* outSize)
 {
     (void)unusedFlags;
@@ -49,4 +50,4 @@ extern "C" u32 FS_OpenAsyncHandle_140439300(const char* path, int unusedFlags, s
     return slot;
 }
 
-} // namespace W13Rend2PureBatch2
+} // namespace AsyncFileOpen

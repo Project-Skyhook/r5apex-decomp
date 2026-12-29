@@ -188,13 +188,13 @@ namespace OriginReq
 
 using namespace OriginReq;
 
-// @decomp va=0x1410ad260 symbol=?OnResponse@?$LSXReqExact@$0IA@$0BII@$0BPA@$0BOI@$0CKA@$1?ReadResp_ABBE0@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=matched name=LSXReq_OnResp_AD260 subsys=squirrel_vm
+// @decomp va=0x1410ad260 symbol=?OnResponse@?$LSXReqExact@$0IA@$0BII@$0BPA@$0BOI@$0CKA@$1?ReadResp_ABBE0@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AD260 subsys=squirrel_vm
 template s32 LSXReqExact<0x80, 0x188, 0x1F0, 0x1E8, 0x2A0, ReadResp_ABBE0>::OnResponse(void*);
-// @decomp va=0x1410ad490 symbol=?OnResponse@?$LSXReqExact@$0LI@$0PI@$0BGA@$0BFI@$0CBA@$1?ReadResp_AB980@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=matched name=LSXReq_OnResp_AD490 subsys=squirrel_vm
+// @decomp va=0x1410ad490 symbol=?OnResponse@?$LSXReqExact@$0LI@$0PI@$0BGA@$0BFI@$0CBA@$1?ReadResp_AB980@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AD490 subsys=squirrel_vm
 template s32 LSXReqExact<0xB8, 0xF8, 0x160, 0x158, 0x210, ReadResp_AB980>::OnResponse(void*);
-// @decomp va=0x1410ad9f0 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABD20@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=matched name=LSXReq_OnResp_AD9F0 subsys=squirrel_vm
+// @decomp va=0x1410ad9f0 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABD20@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AD9F0 subsys=squirrel_vm
 template s32 LSXReqExact<0x80, 0xC0, 0x128, 0x120, 0x1D8, ReadResp_ABD20>::OnResponse(void*);
-// @decomp va=0x1410adc20 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABD20@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=matched name=LSXReq_OnResp_ADC20 subsys=squirrel_vm
-// @decomp va=0x1410ae180 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABE50@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=matched name=LSXReq_OnResp_AE180 subsys=squirrel_vm
+// @decomp va=0x1410adc20 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABD20@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_ADC20 subsys=squirrel_vm
+// @decomp va=0x1410ae180 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABE50@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AE180 subsys=squirrel_vm
 template s32 LSXReqExact<0x80, 0xC0, 0x128, 0x120, 0x1D8, ReadResp_ABE50>::OnResponse(void*);
-// @decomp va=0x1410ae3b0 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABE50@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=matched name=LSXReq_OnResp_AE3B0 subsys=squirrel_vm
+// @decomp va=0x1410ae3b0 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABE50@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AE3B0 subsys=squirrel_vm

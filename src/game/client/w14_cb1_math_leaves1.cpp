@@ -2,7 +2,7 @@
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
 
-namespace W14CB1MathLeaves1
+namespace GameMovementLeaves
 {
 
 struct Vec3
@@ -36,8 +36,8 @@ static FORCEINLINE f32 MinF(f32 a, f32 b)
     return (a < b) ? a : b;
 }
 
-// @decomp va=0x1408161e0 symbol=SubtractGroundNormal_1408161E0 status=matched name=sub_1408161e0 subsys=client_entities
-extern "C" DECOMP_NOINLINE void SubtractGroundNormal_1408161E0(GameMovement* self, const Vec3* dir)
+// @decomp va=0x1408161e0 symbol=GameMovement_SubtractGroundNormal status=cleaned name=GameMovement::SubtractGroundNormal subsys=client_entities
+extern "C" DECOMP_NOINLINE void GameMovement_SubtractGroundNormal(GameMovement* self, const Vec3* dir)
 {
     PlayerState* p = self->m_pPlayer;
     f32 d = Dot(p->m_vecGroundNormal_266C, *dir);
@@ -48,4 +48,4 @@ extern "C" DECOMP_NOINLINE void SubtractGroundNormal_1408161E0(GameMovement* sel
     p->m_vecAccum_2098.z -= n.z * amt;
 }
 
-} // namespace W14CB1MathLeaves1
+} // namespace GameMovementLeaves

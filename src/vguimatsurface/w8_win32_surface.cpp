@@ -4,7 +4,7 @@
 // Win32 surface interface query, drawing primitives, and message pump
 // ---------------------------------------------------------------------------
 
-namespace W8Win32Surf
+namespace Win32SurfaceImpl
 {
 
 struct Color32
@@ -79,26 +79,26 @@ struct CWin32Surface
     }
 };
 
-} // namespace W8Win32Surf
+} // namespace Win32SurfaceImpl
 
-using namespace W8Win32Surf;
+using namespace Win32SurfaceImpl;
 
 extern "C"
 {
-    extern IVGuiSystem g_VGuiSystem_w8ws;
+    extern IVGuiSystem g_VGuiSystem;
 
-    void w8ws_set_color_helper(CWin32Surface* self, Color32 c);
-    __declspec(dllimport) void w8ws_SetTextColor(void* hdc, u32 colorref);
-    __declspec(dllimport) int w8ws_EnumDisplayMonitors(void* hdc, void* clip, void* callback, RECT* out);
-    void w8ws_monitor_cb();
-    u16 w8ws_font_lookup(void* table, FontLookupKey* key);
-    __declspec(dllimport) int w8ws_PeekMessageW(MSG* msg, void* hWnd, u32 minF, u32 maxF, u32 remove);
-    __declspec(dllimport) int w8ws_GetMessageW(MSG* msg, void* hWnd, u32 minF, u32 maxF);
-    __declspec(dllimport) int w8ws_TranslateMessage(MSG* msg);
-    __declspec(dllimport) s64 w8ws_DispatchMessageW(MSG* msg);
+    void ws_set_color_helper(CWin32Surface* self, Color32 c);
+    __declspec(dllimport) void ws_SetTextColor(void* hdc, u32 colorref);
+    __declspec(dllimport) int ws_EnumDisplayMonitors(void* hdc, void* clip, void* callback, RECT* out);
+    void ws_monitor_cb();
+    u16 ws_font_lookup(void* table, FontLookupKey* key);
+    __declspec(dllimport) int ws_PeekMessageW(MSG* msg, void* hWnd, u32 minF, u32 maxF, u32 remove);
+    __declspec(dllimport) int ws_GetMessageW(MSG* msg, void* hWnd, u32 minF, u32 maxF);
+    __declspec(dllimport) int ws_TranslateMessage(MSG* msg);
+    __declspec(dllimport) s64 ws_DispatchMessageW(MSG* msg);
 }
 
-static __forceinline int w8ws_strncmp(const char* s1, const char* s2, int maxLen)
+static __forceinline int ws_strncmp(const char* s1, const char* s2, int maxLen)
 {
     int n = maxLen;
     while (n > 0)
@@ -116,8 +116,8 @@ static __forceinline int w8ws_strncmp(const char* s1, const char* s2, int maxLen
     return 0;
 }
 
-// @decomp va=0x140515750 symbol=W8_Win32Surface_DrawOutlinedRect status=matched name=CWin32Surface::DrawOutlinedRect subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W8_Win32Surface_DrawOutlinedRect(CWin32Surface* self, int x0, int y0, int x1, int y1)
+// @decomp va=0x140515750 symbol=CWin32Surface_DrawOutlinedRect status=cleaned name=CWin32Surface::DrawOutlinedRect subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void CWin32Surface_DrawOutlinedRect(CWin32Surface* self, int x0, int y0, int x1, int y1)
 {
     self->DrawFilledRect(x0, y0, x1, y0 + 1);
     self->DrawFilledRect(x0, y1 - 1, x1, y1);
@@ -125,14 +125,14 @@ extern "C" DECOMP_NOINLINE void W8_Win32Surface_DrawOutlinedRect(CWin32Surface* 
     self->DrawFilledRect(x1 - 1, y0 + 1, x1, y1 - 1);
 }
 
-// @decomp va=0x140518cc0 symbol=W8_Win32Surface_GetFontPos status=matched name=CWin32Surface::vfunc_171 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W8_Win32Surface_GetFontPos(CWin32Surface* self, u32 font, int& outX, int& outY)
+// @decomp va=0x140518cc0 symbol=CWin32Surface_GetFontPos status=cleaned name=CWin32Surface::GetFontPos subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void CWin32Surface_GetFontPos(CWin32Surface* self, u32 font, int& outX, int& outY)
 {
     FontLookupKey key;
     key.a = font;
     key.b = 0;
     key.c = 0;
-    u32 idx = w8ws_font_lookup(self->m_FontTable, &key);
+    u32 idx = ws_font_lookup(self->m_FontTable, &key);
     if (idx == 0xffffu)
     {
         outY = 0;

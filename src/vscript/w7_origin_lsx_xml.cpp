@@ -108,15 +108,15 @@ namespace OriginXml
 
 using namespace OriginXml;
 
-// @decomp va=0x1410b0470 symbol=?Serialize@?$LSXSerializer0@$1?WriteBody_F79D0@OriginXml@@YAXPEAUXmlWriter@2@PEBX@Z@OriginXml@@QEBA?AUString@2@_K@Z status=matched name=SerializeLSXMessage_F79D0 subsys=squirrel_vm
+// @decomp va=0x1410b0470 symbol=?Serialize@?$LSXSerializer0@$1?WriteBody_F79D0@OriginXml@@YAXPEAUXmlWriter@2@PEBX@Z@OriginXml@@QEBA?AUString@2@_K@Z status=cleaned name=SerializeLSXMessage_F79D0 subsys=squirrel_vm
 template String LSXSerializer0<WriteBody_F79D0>::Serialize(u64) const;
-// @decomp va=0x1410b05f0 symbol=?Serialize@?$LSXSerializer@$1?WriteBody_F7A00@OriginXml@@YAXPEAUXmlWriter@2@PEBX@Z$0DI@@OriginXml@@QEBA?AUString@2@_K@Z status=matched name=SerializeLSXMessage_F7A00 subsys=squirrel_vm
+// @decomp va=0x1410b05f0 symbol=?Serialize@?$LSXSerializer@$1?WriteBody_F7A00@OriginXml@@YAXPEAUXmlWriter@2@PEBX@Z$0DI@@OriginXml@@QEBA?AUString@2@_K@Z status=cleaned name=SerializeLSXMessage_F7A00 subsys=squirrel_vm
 template String LSXSerializer<WriteBody_F7A00, 0x38>::Serialize(u64) const;
-// @decomp va=0x1410b0770 symbol=?Serialize@?$LSXSerializer0@$1?WriteBody_F7A90@OriginXml@@YAXPEAUXmlWriter@2@PEBX@Z@OriginXml@@QEBA?AUString@2@_K@Z status=matched name=SerializeLSXMessage_F7A90 subsys=squirrel_vm
+// @decomp va=0x1410b0770 symbol=?Serialize@?$LSXSerializer0@$1?WriteBody_F7A90@OriginXml@@YAXPEAUXmlWriter@2@PEBX@Z@OriginXml@@QEBA?AUString@2@_K@Z status=cleaned name=SerializeLSXMessage_F7A90 subsys=squirrel_vm
 template String LSXSerializer0<WriteBody_F7A90>::Serialize(u64) const;
-// @decomp va=0x1410b08f0 symbol=?Serialize@?$LSXSerializer0@$1?WriteBody_F7AC0@OriginXml@@YAXPEAUXmlWriter@2@PEBX@Z@OriginXml@@QEBA?AUString@2@_K@Z status=matched name=SerializeLSXMessage_F7AC0 subsys=squirrel_vm
+// @decomp va=0x1410b08f0 symbol=?Serialize@?$LSXSerializer0@$1?WriteBody_F7AC0@OriginXml@@YAXPEAUXmlWriter@2@PEBX@Z@OriginXml@@QEBA?AUString@2@_K@Z status=cleaned name=SerializeLSXMessage_F7AC0 subsys=squirrel_vm
 template String LSXSerializer0<WriteBody_F7AC0>::Serialize(u64) const;
-// @decomp va=0x1410b0a70 symbol=?Serialize@?$LSXSerializer0@$1?WriteBody_F7B20@OriginXml@@YAXPEAUXmlWriter@2@PEBX@Z@OriginXml@@QEBA?AUString@2@_K@Z status=matched name=SerializeLSXMessage_F7B20 subsys=squirrel_vm
+// @decomp va=0x1410b0a70 symbol=?Serialize@?$LSXSerializer0@$1?WriteBody_F7B20@OriginXml@@YAXPEAUXmlWriter@2@PEBX@Z@OriginXml@@QEBA?AUString@2@_K@Z status=cleaned name=SerializeLSXMessage_F7B20 subsys=squirrel_vm
 template String LSXSerializer0<WriteBody_F7B20>::Serialize(u64) const;
-// @decomp va=0x1410b0bf0 symbol=?Serialize@?$LSXSerializer0@$1?WriteBody_F7BA0@OriginXml@@YAXPEAUXmlWriter@2@PEBX@Z@OriginXml@@QEBA?AUString@2@_K@Z status=matched name=SerializeLSXMessage_F7BA0 subsys=squirrel_vm
+// @decomp va=0x1410b0bf0 symbol=?Serialize@?$LSXSerializer0@$1?WriteBody_F7BA0@OriginXml@@YAXPEAUXmlWriter@2@PEBX@Z@OriginXml@@QEBA?AUString@2@_K@Z status=cleaned name=SerializeLSXMessage_F7BA0 subsys=squirrel_vm
 template String LSXSerializer0<WriteBody_F7BA0>::Serialize(u64) const;

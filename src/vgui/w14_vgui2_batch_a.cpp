@@ -1,4 +1,4 @@
-// W14 VGUI2 control helpers: Bitmap, SectionedListPanel, and Menu.
+// VGUI2 control helpers: Bitmap, SectionedListPanel, and Menu.
 
 #include <stdint.h>
 
@@ -46,16 +46,16 @@ struct BitmapBA
     uint8_t m_data[4];      // +0x34
 };
 
-// @decomp va=0x14052a210 symbol=Bitmap_vfunc_8 status=matched name=vgui::Bitmap::vfunc_8 subsys=vgui_and_input
-extern "C" int Bitmap_vfunc_8(BitmapBA* self)
+// @decomp va=0x14052a210 symbol=Bitmap_IsUploadedGetSize status=cleaned name=vgui::Bitmap::vfunc_8 subsys=vgui_and_input
+extern "C" int Bitmap_IsUploadedGetSize(BitmapBA* self)
 {
     if (!self->m_bUploaded)
         return 0;
     return g_pSurfaceGlobalBA->GetTextureSize(self->m_iId);
 }
 
-// @decomp va=0x14052a230 symbol=Bitmap_vfunc_9 status=matched name=vgui::Bitmap::vfunc_9 subsys=vgui_and_input
-extern "C" void Bitmap_vfunc_9(BitmapBA* self, int a)
+// @decomp va=0x14052a230 symbol=Bitmap_GetTextureSize status=cleaned name=vgui::Bitmap::vfunc_9 subsys=vgui_and_input
+extern "C" void Bitmap_GetTextureSize(BitmapBA* self, int a)
 {
     if (self->m_bUploaded)
     {
@@ -81,15 +81,15 @@ struct SectionedListPanelBA
     }
 };
 
-// @decomp va=0x1404ea900 symbol=SectionedListPanel_vfunc_110 status=matched name=vgui::SectionedListPanel::vfunc_110 subsys=vgui_and_input
-extern "C" void SectionedListPanel_vfunc_110(SectionedListPanelBA* self)
+// @decomp va=0x1404ea900 symbol=SectionedListPanel_SortIfDirty status=cleaned name=vgui::SectionedListPanel::vfunc_110 subsys=vgui_and_input
+extern "C" void SectionedListPanel_SortIfDirty(SectionedListPanelBA* self)
 {
     if (self->m_bFlag373)
         self->SortList();
 }
 
-// @decomp va=0x1404e9c60 symbol=SectionedListPanel_vfunc_246 status=matched name=vgui::SectionedListPanel::vfunc_246 subsys=vgui_and_input
-extern "C" void SectionedListPanel_vfunc_246(SectionedListPanelBA* self, int itemID, void* data, const char* text, int a, int b, int c)
+// @decomp va=0x1404e9c60 symbol=SectionedListPanel_SetItemTextANSI status=cleaned name=vgui::SectionedListPanel::SetItemTextANSI subsys=vgui_and_input
+extern "C" void SectionedListPanel_SetItemTextANSI(SectionedListPanelBA* self, int itemID, void* data, const char* text, int a, int b, int c)
 {
     wchar_t unicode[64];
     const wchar_t* pwsz = g_pLocalizeBA2->Find(text);
@@ -120,7 +120,7 @@ struct MenuBA
     MenuSlotBA* m_pSlots;   // +0x298
 };
 
-// @decomp va=0x1405113a0 symbol=Menu_SetItemChecked status=matched name=sub_1405113a0 subsys=vgui_and_input
+// @decomp va=0x1405113a0 symbol=Menu_SetItemChecked status=cleaned name=vgui::Menu::SetItemChecked subsys=vgui_and_input
 extern "C" void Menu_SetItemChecked(MenuBA* self, int idx, bool bChecked)
 {
     MenuItemBA* item = self->m_pSlots[idx].m_pItem;

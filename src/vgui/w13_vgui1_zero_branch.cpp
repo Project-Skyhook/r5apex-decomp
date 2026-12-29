@@ -4,7 +4,7 @@
 // Zero-branch vgui panel, property, and image forwarding helpers
 // ---------------------------------------------------------------------------
 
-namespace W13ZB
+namespace VguiZeroBranchImpl
 {
 
 struct IPanelVGui
@@ -276,96 +276,96 @@ struct ImagePosObj
     int m_nY;
 };
 
-} // namespace W13ZB
+} // namespace VguiZeroBranchImpl
 
-using namespace W13ZB;
+using namespace VguiZeroBranchImpl;
 
 extern "C"
 {
-    extern IPanelVGui* g_pVGuiPanel_w13zb;
-    extern ISurfaceDraw* g_pVGuiSurface_w13zb;
-    extern char g_szSharedTextBuf_w13zb[512];
+    extern IPanelVGui* g_pVGuiPanel;
+    extern ISurfaceDraw* g_pVGuiSurface;
+    extern char g_szSharedTextBuf[512];
 
-    int  w13zb_kv_get_int(void* kv, const char* key, int defVal);
-    int  w13zb_atoi(const char* s);
-    void w13zb_base_9f1e0(PanelWithChild* self);
-    void w13zb_base_9c990(PanelWithChild* self, int count);
-    void w13zb_base_9f980(PanelWithChild* self, void* a);
+    int  zb_kv_get_int(void* kv, const char* key, int defVal);
+    int  zb_atoi(const char* s);
+    void zb_base_9f1e0(PanelWithChild* self);
+    void zb_base_9c990(PanelWithChild* self, int count);
+    void zb_base_9f980(PanelWithChild* self, void* a);
 }
 
-// @decomp va=0x1404c82d0 symbol=W13ZB_Panel_MakePopupEx status=matched name=sub_1404c82d0 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13ZB_Panel_MakePopupEx(PanelBase* self, bool showInTaskbar, bool disabled)
+// @decomp va=0x1404c82d0 symbol=VGuiPanel_MakePopupEx status=cleaned name=vgui::Panel::MakePopupEx subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_MakePopupEx(PanelBase* self, bool showInTaskbar, bool disabled)
 {
-    IPanelVGui* p = g_pVGuiPanel_w13zb;
+    IPanelVGui* p = g_pVGuiPanel;
     p->MakePopup(self->GetVPanel(), false, showInTaskbar, disabled, true, true);
 }
 
-// @decomp va=0x1404c37e0 symbol=W13ZB_Panel_SetPos status=matched name=sub_1404c37e0 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13ZB_Panel_SetPos(PanelBase* self, int x, int y)
+// @decomp va=0x1404c37e0 symbol=VGuiPanel_SetPos status=cleaned name=vgui::Panel::SetPos subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_SetPos(PanelBase* self, int x, int y)
 {
-    IPanelVGui* p = g_pVGuiPanel_w13zb;
+    IPanelVGui* p = g_pVGuiPanel;
     p->SetPos(self->GetVPanel(), x, y);
 }
 
-// @decomp va=0x1404a7870 symbol=W13ZB_Frame_Hide status=matched name=shared_vfunc_4a7870 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13ZB_Frame_Hide(PanelWithChild* self)
+// @decomp va=0x1404a7870 symbol=VGuiFrame_Hide status=cleaned name=vgui::Frame::Hide subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiFrame_Hide(PanelWithChild* self)
 {
-    IPanelVGui* p = g_pVGuiPanel_w13zb;
+    IPanelVGui* p = g_pVGuiPanel;
     p->SetVisible(self->GetVPanel(), false);
     self->m_flags39c &= 0xf7;
 }
 
-// @decomp va=0x14049f1e0 symbol=W13ZB_Panel_UpdateAndLayout status=matched name=shared_vfunc_49f1e0 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13ZB_Panel_UpdateAndLayout(PanelWithChild* self, void* a, void* b, void* c, void* d)
+// @decomp va=0x14049f1e0 symbol=VGuiPanel_UpdateAndLayout status=cleaned name=vgui::Panel::UpdateAndLayout subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_UpdateAndLayout(PanelWithChild* self, void* a, void* b, void* c, void* d)
 {
     self->m_p280->Vf020(a, b, c, d);
-    w13zb_base_9f1e0(self);
+    zb_base_9f1e0(self);
     self->InvalidateLayout(false, false);
 }
 
-// @decomp va=0x1404ce5b0 symbol=W13ZB_IntProp_SetData status=matched name=CIntProperty::SetData subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13ZB_IntProp_SetData(void* self, void* obj, void* kv, PropDesc* desc)
+// @decomp va=0x1404ce5b0 symbol=IntProperty_SetData status=cleaned name=CIntProperty::SetData subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void IntProperty_SetData(void* self, void* obj, void* kv, PropDesc* desc)
 {
     int* pVal = reinterpret_cast<int*>(desc->m_pfnGetPtr(obj));
-    *pVal = w13zb_kv_get_int(kv, desc->m_pszName, 0);
+    *pVal = zb_kv_get_int(kv, desc->m_pszName, 0);
 }
 
-// @decomp va=0x14049c990 symbol=W13ZB_NavCombo_Vf279 status=matched name=CBuildModeNavCombo::vfunc_279 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13ZB_NavCombo_Vf279(PanelWithChild* self, int count)
+// @decomp va=0x14049c990 symbol=CBuildModeNavCombo_SetItemCount status=cleaned name=CBuildModeNavCombo::SetItemCount subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void CBuildModeNavCombo_SetItemCount(PanelWithChild* self, int count)
 {
-    w13zb_base_9c990(self, count);
+    zb_base_9c990(self, count);
     self->m_p770->SetItemCount(count);
 }
 
-// @decomp va=0x14049f980 symbol=W13ZB_Panel_ForwardVf030 status=matched name=shared_vfunc_49f980 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13ZB_Panel_ForwardVf030(PanelWithChild* self, void* a)
+// @decomp va=0x14049f980 symbol=VGuiPanel_ForwardVf030 status=cleaned name=shared_vfunc_49f980 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_ForwardVf030(PanelWithChild* self, void* a)
 {
-    w13zb_base_9f980(self, a);
+    zb_base_9f980(self, a);
     self->m_p280->Vf030(a);
 }
 
-// @decomp va=0x1404c8580 symbol=W13ZB_Panel_Vf6a0Zero status=matched name=shared_vfunc_4c8580 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13ZB_Panel_Vf6a0Zero(PanelBase* self)
+// @decomp va=0x1404c8580 symbol=VGuiPanel_Vf6a0Zero status=cleaned name=shared_vfunc_4c8580 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_Vf6a0Zero(PanelBase* self)
 {
     self->Vf6a0(self->GetVPanel(), 0);
 }
 
-// @decomp va=0x1404ce5f0 symbol=W13ZB_IntProp_InitFromDefault status=matched name=CIntProperty::InitFromDefault subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13ZB_IntProp_InitFromDefault(void* self, void* obj, PropDesc* desc)
+// @decomp va=0x1404ce5f0 symbol=IntProperty_InitFromDefault status=cleaned name=CIntProperty::InitFromDefault subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void IntProperty_InitFromDefault(void* self, void* obj, PropDesc* desc)
 {
     int* pVal = reinterpret_cast<int*>(desc->m_pfnGetPtr(obj));
-    *pVal = w13zb_atoi(desc->m_pszDefault);
+    *pVal = zb_atoi(desc->m_pszDefault);
 }
 
-// @decomp va=0x1404a0340 symbol=W13ZB_Panel_GetSharedText status=matched name=shared_vfunc_4a0340 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE const char* W13ZB_Panel_GetSharedText(PanelBase* self, int a, void* d)
+// @decomp va=0x1404a0340 symbol=VGuiPanel_GetSharedText status=cleaned name=vgui::Panel::GetSharedText subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE const char* VGuiPanel_GetSharedText(PanelBase* self, int a, void* d)
 {
-    self->GetText(a, g_szSharedTextBuf_w13zb, 511, d);
-    return g_szSharedTextBuf_w13zb;
+    self->GetText(a, g_szSharedTextBuf, 511, d);
+    return g_szSharedTextBuf;
 }
 
-// @decomp va=0x1404a8dd0 symbol=W13ZB_Image_DrawSetTextPos status=matched name=vgui::Image::DrawSetTextPos subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13ZB_Image_DrawSetTextPos(ImagePosObj* self, int x, int y)
+// @decomp va=0x1404a8dd0 symbol=VGuiImage_DrawSetTextPos status=cleaned name=vgui::Image::DrawSetTextPos subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiImage_DrawSetTextPos(ImagePosObj* self, int x, int y)
 {
-    g_pVGuiSurface_w13zb->DrawSetTextPos(x + self->m_nX, y + self->m_nY);
+    g_pVGuiSurface->DrawSetTextPos(x + self->m_nX, y + self->m_nY);
 }

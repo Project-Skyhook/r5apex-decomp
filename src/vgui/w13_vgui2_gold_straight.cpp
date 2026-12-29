@@ -160,8 +160,8 @@ struct RichTextFontG
     }
 };
 
-// @decomp va=0x1404dede0 symbol=RichTextCommon_vfunc_243 status=matched name=vgui::RichTextCommon::vfunc_243 subsys=vgui_and_input
-extern "C" void RichTextCommon_vfunc_243(RichTextFontG* self, int font)
+// @decomp va=0x1404dede0 symbol=RichTextCommon_SetFont status=cleaned name=vgui::RichTextCommon::SetFont subsys=vgui_and_input
+extern "C" void RichTextCommon_SetFont(RichTextFontG* self, int font)
 {
     self->m_hFont = font;
     self->InvalidateLayout(0, 0);

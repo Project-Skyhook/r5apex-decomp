@@ -1,132 +1,98 @@
-// Source Network System: Leaf lookup, handle, string, and math functions
+// Source Network System: Persistence check and matchmaking search handle helpers
 
 #include "tier0/platform.h"
 #include <cmath>
 #include <cstdlib>
 #include <intrin.h>
 
-struct HashEntry36_LN
-{
-    u32 m_nKey;
-    u8  m_data[32];
-};
-static_assert(sizeof(HashEntry36_LN) == 36, "HashEntry36_LN");
-
-struct HashTable_LN
-{
-    u8             m_bInit00;
-    u8             m_pad01[7];
-    u32            m_nBuckets08;
-    u8             m_pad0C[0x14];
-    HashEntry36_LN* m_pEntries20;
-};
-
-struct ServerClient_LN
+struct ServerClient
 {
     u8   m_pad00[0x3B0];
-    s32  m_nSignonState3B0;
+    s32  m_nSignonState;   // +0x3B0
     u8   m_pad3B4[0x208];
-    s32  m_nPersistence5BC;
+    s32  m_nPersistence;   // +0x5BC
     u8   m_pad5C0[0x56];
-    char m_szData616[0x4A4C0 - 0x616];
+    char m_szData[0x4A4C0 - 0x616]; // +0x616
 };
-static_assert(sizeof(ServerClient_LN) == 0x4A4C0, "ServerClient_LN");
+static_assert(sizeof(ServerClient) == 0x4A4C0, "ServerClient");
 
-struct HandleSlot_LN
+struct MatchHandleSlot
 {
     u8  m_pad00[0x14];
-    u32 m_nHandle14;
+    u32 m_nHandle; // +0x14
     u8  m_pad18[0x560];
 };
-static_assert(sizeof(HandleSlot_LN) == 0x578, "HandleSlot_LN");
+static_assert(sizeof(MatchHandleSlot) == 0x578, "MatchHandleSlot");
 
-struct HandleEntry_LN
+struct MatchHandleEntry
 {
-    void* m_pObj00;
-    s32*  m_pState08;
+    void* m_pObj;   // +0x00
+    s32*  m_pState; // +0x08
 };
 
-struct SearchObj_LN
+struct MatchSearchObj
 {
-    s32 m_nState00;
-    u32 m_nToken04;
+    s32 m_nState;  // +0x00
+    u32 m_nToken;  // +0x04
     u8  m_pad08[0x490];
-    s32 m_nFlags498;
-};
-
-struct RangeRec_LN
-{
-    u8  m_pad00[0x2C];
-    s32 m_nMin2C;
-    s32 m_nMax30;
-};
-
-struct CvarInt_LN
-{
-    u8  m_pad00[0x6C];
-    s32 m_nVal6C;
-};
-
-struct NormObj_LN
-{
-    u8  m_pad00[0x10];
-    f32 m_a[3];
-    u8  m_pad1C[0x14];
-    f32 m_b[3];
-    u8  m_pad3C[0x20];
-    u8  m_bFlat5C;
+    s32 m_nFlags;  // +0x498
 };
 
 extern "C" {
-extern s32             g_nMaxClients_LN;
-extern ServerClient_LN g_Clients_LN[];
-extern HandleSlot_LN   g_HandleSlots_LN[];
-extern HandleEntry_LN  g_HandleEntries_LN[];
-extern volatile long   g_nSearchSeq_LN;
-extern CvarInt_LN*     g_pRangeTol_LN;
+extern s32              g_nMaxClients;
+extern ServerClient     g_ServerClients[];
+extern MatchHandleSlot  g_MatchHandleSlots[];
+extern MatchHandleEntry g_MatchHandleEntries[];
+extern volatile long    g_nMatchSearchSeq;
 
-// @decomp va=0x140315cf0 symbol=CVEngineServer_PersistenceAvailable status=matched name=CVEngineServer__PersistenceAvailable subsys=network
+// Returns true when the given client slot is connected (signon >= 2) and has
+// reached persistence readiness state (>= 5).
+// @decomp va=0x140315cf0 symbol=CVEngineServer_PersistenceAvailable status=cleaned name=CVEngineServer::PersistenceAvailable subsys=network
 bool CVEngineServer_PersistenceAvailable(void*, s32 iClient)
 {
-    if (iClient < g_nMaxClients_LN)
+    if (iClient < g_nMaxClients)
     {
-        ServerClient_LN* pCl = &g_Clients_LN[iClient];
-        if (pCl && pCl->m_nSignonState3B0 >= 2 && pCl->m_nPersistence5BC >= 5 && pCl->m_szData616)
+        ServerClient* pCl = &g_ServerClients[iClient];
+        if (pCl && pCl->m_nSignonState >= 2 && pCl->m_nPersistence >= 5 && pCl->m_szData)
             return true;
     }
     return false;
 }
 
-// @decomp va=0x1403287d0 symbol=Matchmaking_IsState2 status=matched name=sub_1403287d0 subsys=network
-bool Matchmaking_IsState2(u32 h)
+// Validates a matchmaking handle and returns whether its state equals 2
+// (or true if the handle is invalid/stale).
+// @decomp va=0x1403287d0 symbol=Matchmaking_IsHandleStateComplete status=cleaned name=Matchmaking::IsHandleStateComplete subsys=network
+bool Matchmaking_IsHandleStateComplete(u32 h)
 {
     u32 idx = h & 0xFFFF;
-    if (idx <= 0x200 && g_HandleSlots_LN[idx].m_nHandle14 == h)
+    if (idx <= 0x200 && g_MatchHandleSlots[idx].m_nHandle == h)
     {
-        HandleEntry_LN* pEnt = &g_HandleEntries_LN[idx];
+        MatchHandleEntry* pEnt = &g_MatchHandleEntries[idx];
         if (pEnt)
-            return (*pEnt->m_pState08 == 2);
+            return (*pEnt->m_pState == 2);
     }
     return true;
 }
 
-// @decomp va=0x14032a670 symbol=Matchmaking_AbortSearchHandle status=matched name=Matchmaking_AbortSearchHandle subsys=network
+// Aborts an active matchmaking search referenced by handle: bumps the upper
+// 16 bits of its token sequence, clears flags, and transitions state to 3.
+// @decomp va=0x14032a670 symbol=Matchmaking_AbortSearchHandle status=cleaned name=Matchmaking::AbortSearchHandle subsys=network
 void Matchmaking_AbortSearchHandle(u32 h)
 {
     u32 idx = h & 0xFFFF;
-    if (idx <= 0x200 && g_HandleSlots_LN[idx].m_nHandle14 == h)
+    if (idx <= 0x200 && g_MatchHandleSlots[idx].m_nHandle == h)
     {
-        HandleEntry_LN* pEnt = &g_HandleEntries_LN[idx];
+        MatchHandleEntry* pEnt = &g_MatchHandleEntries[idx];
         if (pEnt)
         {
-            SearchObj_LN* pObj = (SearchObj_LN*)pEnt->m_pObj00;
-            if (pObj->m_nState00 != 3 && pObj->m_nState00 != 0)
+            MatchSearchObj* pObj = (MatchSearchObj*)pEnt->m_pObj;
+            if (pObj->m_nState != 3 && pObj->m_nState != 0)
             {
-                u16 low = (u16)pObj->m_nToken04;
-                u32 seq = (u32)_InterlockedIncrement(&g_nSearchSeq_LN);
-                ((SearchObj_LN*)pEnt->m_pObj00)->m_nToken04 = (seq << 16) | low;
-                ((SearchObj_LN*)pEnt->m_pObj00)->m_nFlags498 = 0;
-                ((SearchObj_LN*)pEnt->m_pObj00)->m_nState00 = 3;
+                u16 low = (u16)pObj->m_nToken;
+                u32 seq = (u32)_InterlockedIncrement(&g_nMatchSearchSeq);
+                ((MatchSearchObj*)pEnt->m_pObj)->m_nToken = (seq << 16) | low;
+                ((MatchSearchObj*)pEnt->m_pObj)->m_nFlags = 0;
+                ((MatchSearchObj*)pEnt->m_pObj)->m_nState = 3;
             }
         }
     }

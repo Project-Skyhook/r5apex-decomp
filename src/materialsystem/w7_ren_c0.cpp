@@ -2,7 +2,7 @@
 #include <cstring>
 #include <intrin.h>
 
-namespace W7RenC0
+namespace RenderIceDecrypt
 {
 
 struct InterfaceSlotTable
@@ -85,8 +85,8 @@ struct IceKey
 
 extern "C" u32 g_IceSBox_167210bf0[4][1024];
 
-} // namespace W7RenC0
-using namespace W7RenC0;
+} // namespace RenderIceDecrypt
+using namespace RenderIceDecrypt;
 
 static FORCEINLINE u32 IceRoundF(u32 p, const IceSubkey* sk)
 {
@@ -103,8 +103,9 @@ static FORCEINLINE u32 IceRoundF(u32 p, const IceSubkey* sk)
          | g_IceSBox_167210bf0[3][ar & 0x3FFu];
 }
 
-// @decomp va=0x14042a080 symbol=W7_IceDecrypt status=matched name=sub_14042a080 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7_IceDecrypt(const IceKey* key, const u8* ctext, u8* ptext)
+// Decrypts a single 64-bit block using the ICE Feistel cipher in reverse round order.
+// @decomp va=0x14042a080 symbol=IceKey_Decrypt status=cleaned name=IceKey::decrypt subsys=rendering
+extern "C" DECOMP_NOINLINE void IceKey_Decrypt(const IceKey* key, const u8* ctext, u8* ptext)
 {
     u32 l = (static_cast<u32>(ctext[0]) << 24)
           | (static_cast<u32>(ctext[1]) << 16)

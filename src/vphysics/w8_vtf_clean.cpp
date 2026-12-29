@@ -3,7 +3,7 @@
 
 #include "tier0/platform.h"
 
-namespace VtfCleanW8
+namespace VtfMipAlphaImpl
 {
     struct CVTFTexture
     {
@@ -58,7 +58,7 @@ namespace VtfCleanW8
         DECOMP_NOINLINE void SetAlphaToMipLevel();
     };
 
-    // @decomp va=0x1405a50f0 symbol=?SetAlphaToMipLevel@CVTFTexture@VtfCleanW8@@QEAAXXZ status=matched name=CVTFTexture::vfunc_49 subsys=physics
+    // @decomp va=0x1405a50f0 symbol=?SetAlphaToMipLevel@CVTFTexture@VtfMipAlphaImpl@@QEAAXXZ status=cleaned name=CVTFTexture::SetAlphaToMipLevel subsys=physics
     void CVTFTexture::SetAlphaToMipLevel()
     {
         for (s32 mip = 0; mip < m_nMipCount; mip++)

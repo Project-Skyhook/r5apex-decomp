@@ -3,7 +3,7 @@
 #include "tier0/platform.h"
 #include <malloc.h>
 
-namespace PhysVecW8
+namespace MatSurfTextImpl
 {
     struct MatSurfaceStub
     {
@@ -15,8 +15,8 @@ namespace PhysVecW8
     extern "C" void MatSurf_End();
     extern "C" void MatSurf_DrawGlyphs(s32 unused, s32 font, s32 flags, const u16* text, void* buf1, void* buf2, s32 len);
 
-    // @decomp va=0x140544370 symbol=MatSurf_DrawText_w8 status=matched name=CMatSystemSurface::vfunc_156 subsys=physics
-    extern "C" DECOMP_NOINLINE void MatSurf_DrawText_w8(MatSurfaceStub* self, s32 font, const u16* text)
+    // @decomp va=0x140544370 symbol=CMatSystemSurface_DrawUnicodeText status=cleaned name=CMatSystemSurface::DrawUnicodeText subsys=physics
+    extern "C" DECOMP_NOINLINE void CMatSystemSurface_DrawUnicodeText(MatSurfaceStub* self, s32 font, const u16* text)
     {
         if (!text || text[0] == 0)
             return;

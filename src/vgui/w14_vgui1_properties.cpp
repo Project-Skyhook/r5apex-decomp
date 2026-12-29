@@ -4,7 +4,7 @@
 // VGUI BuildGroup property descriptors (Float, Int, Color, Bool, String, HFont, TextureId)
 // ---------------------------------------------------------------------------
 
-namespace W14Props
+namespace VguiPropertiesImpl
 {
 
 struct Color32
@@ -90,31 +90,31 @@ struct PanelBase
     virtual bool IsProportional() = 0;                                         // +0xd8
 };
 
-} // namespace W14Props
+} // namespace VguiPropertiesImpl
 
-using namespace W14Props;
+using namespace VguiPropertiesImpl;
 
 extern "C"
 {
-    extern ISchemeManager* g_pSchemeManager_w14pr;
-    extern ISurfaceTex* g_pSurface_w14pr;
+    extern ISchemeManager* g_pSchemeManager;
+    extern ISurfaceTex* g_pSurface;
 
-    KeyValuesNode* w14pr_KV_FindKey(void* kv, const char* key, bool create);
-    float w14pr_KV_GetFloat(void* kv, const char* key, float defaultVal);
-    const char* w14pr_KV_GetString(void* kv, const char* key, const char* defaultVal);
-    Color32 w14pr_KV_GetColor(void* kv, const char* key, const Color32& defaultVal);
-    void w14pr_KV_SetString(KeyValuesNode* kv, const char* val);
-    int w14pr_stricmp(const char* a, const char* b);
-    int w14pr_atoi(const char* s);
-    double w14pr_atof(const char* s);
+    KeyValuesNode* pr_KV_FindKey(void* kv, const char* key, bool create);
+    float pr_KV_GetFloat(void* kv, const char* key, float defaultVal);
+    const char* pr_KV_GetString(void* kv, const char* key, const char* defaultVal);
+    Color32 pr_KV_GetColor(void* kv, const char* key, const Color32& defaultVal);
+    void pr_KV_SetString(KeyValuesNode* kv, const char* val);
+    int pr_stricmp(const char* a, const char* b);
+    int pr_atoi(const char* s);
+    double pr_atof(const char* s);
 }
 
-// @decomp va=0x1404ce2c0 symbol=W14PR_Float_GetData status=matched name=CFloatProperty::GetData subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14PR_Float_GetData(void* self, void* obj, void* kv, PropDesc* prop)
+// @decomp va=0x1404ce2c0 symbol=FloatProperty_GetData status=cleaned name=CFloatProperty::GetData subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void FloatProperty_GetData(void* self, void* obj, void* kv, PropDesc* prop)
 {
     (void)self;
     float val = *reinterpret_cast<float*>(prop->GetTarget(obj));
-    KeyValuesNode* k = w14pr_KV_FindKey(kv, prop->name, true);
+    KeyValuesNode* k = pr_KV_FindKey(kv, prop->name, true);
     if (k)
     {
         k->m_flValue = val;
@@ -122,28 +122,28 @@ extern "C" DECOMP_NOINLINE void W14PR_Float_GetData(void* self, void* obj, void*
     }
 }
 
-// @decomp va=0x1404ce310 symbol=W14PR_Float_SetData status=matched name=CFloatProperty::SetData subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14PR_Float_SetData(void* self, void* obj, void* kv, PropDesc* prop)
+// @decomp va=0x1404ce310 symbol=FloatProperty_SetData status=cleaned name=CFloatProperty::SetData subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void FloatProperty_SetData(void* self, void* obj, void* kv, PropDesc* prop)
 {
     (void)self;
     float* pVal = reinterpret_cast<float*>(prop->GetTarget(obj));
-    *pVal = w14pr_KV_GetFloat(kv, prop->name, 0.0f);
+    *pVal = pr_KV_GetFloat(kv, prop->name, 0.0f);
 }
 
-// @decomp va=0x1404ce360 symbol=W14PR_Float_InitFromDefault status=matched name=CFloatProperty::InitFromDefault subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14PR_Float_InitFromDefault(void* self, void* obj, PropDesc* prop)
+// @decomp va=0x1404ce360 symbol=FloatProperty_InitFromDefault status=cleaned name=CFloatProperty::InitFromDefault subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void FloatProperty_InitFromDefault(void* self, void* obj, PropDesc* prop)
 {
     (void)self;
     float* pVal = reinterpret_cast<float*>(prop->GetTarget(obj));
-    *pVal = (float)w14pr_atof(prop->defaultVal);
+    *pVal = (float)pr_atof(prop->defaultVal);
 }
 
-// @decomp va=0x1404ce560 symbol=W14PR_Int_GetData status=matched name=CIntProperty::GetData subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14PR_Int_GetData(void* self, void* obj, void* kv, PropDesc* prop)
+// @decomp va=0x1404ce560 symbol=IntProperty_GetData status=cleaned name=CIntProperty::GetData subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void IntProperty_GetData(void* self, void* obj, void* kv, PropDesc* prop)
 {
     (void)self;
     int val = *reinterpret_cast<int*>(prop->GetTarget(obj));
-    KeyValuesNode* k = w14pr_KV_FindKey(kv, prop->name, true);
+    KeyValuesNode* k = pr_KV_FindKey(kv, prop->name, true);
     if (k)
     {
         k->m_iValue = val;
@@ -151,14 +151,14 @@ extern "C" DECOMP_NOINLINE void W14PR_Int_GetData(void* self, void* obj, void* k
     }
 }
 
-// @decomp va=0x1404ce620 symbol=W14PR_PropInt_GetData status=matched name=CProportionalIntProperty::GetData subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14PR_PropInt_GetData(void* self, PanelBase* obj, void* kv, PropDesc* prop)
+// @decomp va=0x1404ce620 symbol=ProportionalIntProperty_GetData status=cleaned name=CProportionalIntProperty::GetData subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void ProportionalIntProperty_GetData(void* self, PanelBase* obj, void* kv, PropDesc* prop)
 {
     (void)self;
     int val = *reinterpret_cast<int*>(prop->GetTarget(obj));
-    ISchemeManager* sm = g_pSchemeManager_w14pr;
+    ISchemeManager* sm = g_pSchemeManager;
     int scaled = sm->GetProportionalNormalizedValueEx(obj->GetScheme(), val);
-    KeyValuesNode* k = w14pr_KV_FindKey(kv, prop->name, true);
+    KeyValuesNode* k = pr_KV_FindKey(kv, prop->name, true);
     if (k)
     {
         k->m_iValue = scaled;
@@ -166,11 +166,11 @@ extern "C" DECOMP_NOINLINE void W14PR_PropInt_GetData(void* self, PanelBase* obj
     }
 }
 
-// @decomp va=0x1404cec30 symbol=W14PR_Color_InitFromDefault status=matched name=CColorProperty::InitFromDefault subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14PR_Color_InitFromDefault(void* self, PanelBase* obj, PropDesc* prop)
+// @decomp va=0x1404cec30 symbol=ColorProperty_InitFromDefault status=cleaned name=CColorProperty::InitFromDefault subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void ColorProperty_InitFromDefault(void* self, PanelBase* obj, PropDesc* prop)
 {
     (void)self;
-    ISchemeManager* sm = g_pSchemeManager_w14pr;
+    ISchemeManager* sm = g_pSchemeManager;
     IScheme* pScheme = sm->GetIScheme(obj->GetScheme());
     if (!pScheme)
         return;
@@ -179,12 +179,12 @@ extern "C" DECOMP_NOINLINE void W14PR_Color_InitFromDefault(void* self, PanelBas
     *pCol = pScheme->GetColor(prop->defaultVal, Color32(0, 0, 0, 0));
 }
 
-// @decomp va=0x1404cecc0 symbol=W14PR_Bool_GetData status=matched name=CBoolProperty::GetData subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14PR_Bool_GetData(void* self, void* obj, void* kv, PropDesc* prop)
+// @decomp va=0x1404cecc0 symbol=BoolProperty_GetData status=cleaned name=CBoolProperty::GetData subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void BoolProperty_GetData(void* self, void* obj, void* kv, PropDesc* prop)
 {
     (void)self;
     int val = *reinterpret_cast<bool*>(prop->GetTarget(obj)) ? 1 : 0;
-    KeyValuesNode* k = w14pr_KV_FindKey(kv, prop->name, true);
+    KeyValuesNode* k = pr_KV_FindKey(kv, prop->name, true);
     if (k)
     {
         k->m_iValue = val;
@@ -192,18 +192,18 @@ extern "C" DECOMP_NOINLINE void W14PR_Bool_GetData(void* self, void* obj, void* 
     }
 }
 
-// @decomp va=0x1404cedc0 symbol=W14PR_String_GetData status=matched name=CStringProperty::GetData subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14PR_String_GetData(void* self, void* obj, void* kv, PropDesc* prop)
+// @decomp va=0x1404cedc0 symbol=StringProperty_GetData status=cleaned name=CStringProperty::GetData subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void StringProperty_GetData(void* self, void* obj, void* kv, PropDesc* prop)
 {
     (void)self;
     const char* s = reinterpret_cast<const char*>(prop->GetTarget(obj));
-    KeyValuesNode* k = w14pr_KV_FindKey(kv, prop->name, true);
+    KeyValuesNode* k = pr_KV_FindKey(kv, prop->name, true);
     if (k)
-        w14pr_KV_SetString(k, s);
+        pr_KV_SetString(k, s);
 }
 
-// @decomp va=0x1404cee70 symbol=W14PR_String_InitFromDefault status=matched name=CStringProperty::InitFromDefault subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14PR_String_InitFromDefault(void* self, void* obj, PropDesc* prop)
+// @decomp va=0x1404cee70 symbol=StringProperty_InitFromDefault status=cleaned name=CStringProperty::InitFromDefault subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void StringProperty_InitFromDefault(void* self, void* obj, PropDesc* prop)
 {
     (void)self;
     char* dst = reinterpret_cast<char*>(prop->GetTarget(obj));
@@ -216,11 +216,11 @@ extern "C" DECOMP_NOINLINE void W14PR_String_InitFromDefault(void* self, void* o
     } while (c);
 }
 
-// @decomp va=0x1404cf000 symbol=W14PR_HFont_InitFromDefault status=matched name=CHFontProperty::InitFromDefault subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14PR_HFont_InitFromDefault(void* self, PanelBase* obj, PropDesc* prop)
+// @decomp va=0x1404cf000 symbol=HFontProperty_InitFromDefault status=cleaned name=CHFontProperty::InitFromDefault subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void HFontProperty_InitFromDefault(void* self, PanelBase* obj, PropDesc* prop)
 {
     (void)self;
-    ISchemeManager* sm = g_pSchemeManager_w14pr;
+    ISchemeManager* sm = g_pSchemeManager;
     IScheme* pScheme = sm->GetIScheme(obj->GetScheme());
     if (pScheme)
     {
@@ -230,23 +230,23 @@ extern "C" DECOMP_NOINLINE void W14PR_HFont_InitFromDefault(void* self, PanelBas
     }
 }
 
-// @decomp va=0x1404cf090 symbol=W14PR_TextureId_GetData status=matched name=CTextureIdProperty::GetData subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14PR_TextureId_GetData(void* self, void* obj, void* kv, PropDesc* prop)
+// @decomp va=0x1404cf090 symbol=TextureIdProperty_GetData status=cleaned name=CTextureIdProperty::GetData subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void TextureIdProperty_GetData(void* self, void* obj, void* kv, PropDesc* prop)
 {
     (void)self;
     char buf[512];
     int id = *reinterpret_cast<int*>(prop->GetTarget(obj));
-    if (id != -1 && g_pSurface_w14pr->DrawGetTextureFile(id, buf, sizeof(buf)))
+    if (id != -1 && g_pSurface->DrawGetTextureFile(id, buf, sizeof(buf)))
     {
-        KeyValuesNode* k = w14pr_KV_FindKey(kv, prop->name, true);
+        KeyValuesNode* k = pr_KV_FindKey(kv, prop->name, true);
         if (k)
-            w14pr_KV_SetString(k, buf);
+            pr_KV_SetString(k, buf);
     }
     else
     {
-        KeyValuesNode* k = w14pr_KV_FindKey(kv, prop->name, true);
+        KeyValuesNode* k = pr_KV_FindKey(kv, prop->name, true);
         if (k)
-            w14pr_KV_SetString(k, "");
+            pr_KV_SetString(k, "");
     }
 }
 

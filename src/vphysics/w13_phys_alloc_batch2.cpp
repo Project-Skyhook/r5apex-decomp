@@ -2,7 +2,7 @@
 
 #include "tier0/platform.h"
 
-namespace PhysAllocW13B2
+namespace PhysFreelistHashImpl
 {
     struct IMemAlloc
     {
@@ -55,10 +55,10 @@ namespace PhysAllocW13B2
     };
 }
 
-using namespace PhysAllocW13B2;
+using namespace PhysFreelistHashImpl;
 
-// @decomp va=0x140572b40 symbol=QHull_FreeMem_572b40 status=matched name=sub_140572b40 subsys=physics
-extern "C" DECOMP_NOINLINE void QHull_FreeMem_572b40(void* ptr, s32 insize)
+// @decomp va=0x140572b40 symbol=qh_memfree status=cleaned name=qh_memfree subsys=physics
+extern "C" DECOMP_NOINLINE void qh_memfree(void* ptr, s32 insize)
 {
     if (!ptr)
         return;
@@ -82,8 +82,8 @@ extern "C" DECOMP_NOINLINE void QHull_FreeMem_572b40(void* ptr, s32 insize)
     }
 }
 
-// @decomp va=0x140589950 symbol=HashTable_Clear_589950 status=matched name=sub_140589950 subsys=physics
-extern "C" DECOMP_NOINLINE void HashTable_Clear_589950(HashTable* self)
+// @decomp va=0x140589950 symbol=IVP_HashTable_Clear status=cleaned name=IVP_HashTable::Clear subsys=physics
+extern "C" DECOMP_NOINLINE void IVP_HashTable_Clear(HashTable* self)
 {
     for (s32 i = 0; i < self->bucketCount; ++i)
     {
@@ -103,8 +103,8 @@ extern "C" DECOMP_NOINLINE void HashTable_Clear_589950(HashTable* self)
     }
 }
 
-// @decomp va=0x1405897a0 symbol=SmallPtrVec_Grow_5897a0 status=matched name=sub_1405897a0 subsys=physics
-extern "C" DECOMP_NOINLINE void SmallPtrVec_Grow_5897a0(SmallPtrVec* self)
+// @decomp va=0x1405897a0 symbol=SmallPtrVec_Grow status=cleaned name=SmallPtrVec::Grow subsys=physics
+extern "C" DECOMP_NOINLINE void SmallPtrVec_Grow(SmallPtrVec* self)
 {
     u32 allocSize = static_cast<u32>((self->capacity + 1) * 16);
     void** newData = static_cast<void**>(MemAlloc()->Alloc(allocSize));

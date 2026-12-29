@@ -2,7 +2,7 @@
 // @decomp-remove-flag /GT
 #include "tier0/platform.h"
 
-namespace W10PakReg
+namespace PakFileScriptReg
 {
 struct ParamVec
 {
@@ -31,90 +31,90 @@ struct ScriptFuncBinding
     void*       m_pAdapter;        // +0x60
     ~ScriptFuncBinding();
 };
-} // namespace W10PakReg
-using namespace W10PakReg;
+} // namespace PakFileScriptReg
+using namespace PakFileScriptReg;
 
 extern "C"
 {
-    extern void* g_w10pk_vm;
-    void w10pk_vec_ensure(ParamVec* v, s32 count);
-    void w10pk_vec_grow(ParamVec* v, s64 delta);
-    void w10pk_reg_const(void* vm, const char* name, s32 val);
-    void w10pk_reg_guts(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
-    void w10pk_ad_1406a5e00();
-    void w10pk_ad_1406a5eb0();
+    extern void* g_pScriptVM;
+    void ScriptVec_EnsureCapacity(ParamVec* v, s32 count);
+    void ScriptVec_Grow(ParamVec* v, s64 delta);
+    void Script_RegisterConst(void* vm, const char* name, s32 val);
+    void Script_RegisterFunc(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
+    void Adapter_ClientPakFile_Unload();
+    void Adapter_ClientPakFile_RequestAsyncLoad();
 }
 
-static __forceinline void w10pk_add_param(ParamVec& v, u32 val)
+static __forceinline void Script_AddParam(ParamVec& v, u32 val)
 {
     int index = v.m_nSize;
     s64 required = s64(index + 1) - v.m_nCapacity;
     int current = index;
     if (required > 0)
     {
-        w10pk_vec_grow(&v, required);
+        ScriptVec_Grow(&v, required);
         current = v.m_nSize;
     }
     v.m_nSize = current + 1;
     v.m_pMemory[index] = val;
 }
 
-// @decomp va=0x1406408c0 symbol=RegisterPakFileScriptFunctions status=matched name=RegisterPakFileScriptFunctions subsys=client_entities
+// @decomp va=0x1406408c0 symbol=RegisterPakFileScriptFunctions status=cleaned name=RegisterPakFileScriptFunctions subsys=client_entities
 extern "C" void RegisterPakFileScriptFunctions()
 {
-    void* vm = g_w10pk_vm;
+    void* vm = g_pScriptVM;
     {
-        static ScriptFuncBinding s_w10pk_0;
-        s_w10pk_0.m_nReturnType = 5;
-        s_w10pk_0.m_ParamVec.m_nSize = 0;
-        s_w10pk_0.m_pszDescription = "Start async load of an asset pakfile. Return the file handle or -1 if it fails. ClientCodeCallback_PakRequestFinished is called with the file status when load succeeds or fails.";
-        s_w10pk_0.m_pParamTypes = nullptr;
-        s_w10pk_0.m_pszArgTypes = "string rpakPath";
-        s_w10pk_0.m_nParamCount = 0;
-        s_w10pk_0.m_pszScriptName = "ClientPakFile_RequestAsyncLoad";
-        s_w10pk_0.m_pszFunction = "ClientPakFile_RequestAsyncLoad";
-        s_w10pk_0.m_bIsStatic = 0;
-        s_w10pk_0.m_pszReturnType = "int";
-        s_w10pk_0.m_nFlags = 0;
-        s_w10pk_0.m_ParamVec.m_nCountAndGrow = 1;
-        w10pk_vec_ensure(&s_w10pk_0.m_ParamVec, 1);
-        w10pk_add_param(s_w10pk_0.m_ParamVec, 0x22);
-        s_w10pk_0.m_pAdapter = (void*)&w10pk_ad_1406a5eb0;
-        w10pk_reg_guts(vm, &s_w10pk_0, 0, false, false);
+        static ScriptFuncBinding s_binding_0;
+        s_binding_0.m_nReturnType = 5;
+        s_binding_0.m_ParamVec.m_nSize = 0;
+        s_binding_0.m_pszDescription = "Start async load of an asset pakfile. Return the file handle or -1 if it fails. ClientCodeCallback_PakRequestFinished is called with the file status when load succeeds or fails.";
+        s_binding_0.m_pParamTypes = nullptr;
+        s_binding_0.m_pszArgTypes = "string rpakPath";
+        s_binding_0.m_nParamCount = 0;
+        s_binding_0.m_pszScriptName = "ClientPakFile_RequestAsyncLoad";
+        s_binding_0.m_pszFunction = "ClientPakFile_RequestAsyncLoad";
+        s_binding_0.m_bIsStatic = 0;
+        s_binding_0.m_pszReturnType = "int";
+        s_binding_0.m_nFlags = 0;
+        s_binding_0.m_ParamVec.m_nCountAndGrow = 1;
+        ScriptVec_EnsureCapacity(&s_binding_0.m_ParamVec, 1);
+        Script_AddParam(s_binding_0.m_ParamVec, 0x22);
+        s_binding_0.m_pAdapter = (void*)&Adapter_ClientPakFile_RequestAsyncLoad;
+        Script_RegisterFunc(vm, &s_binding_0, 0, false, false);
     }
     {
-        static ScriptFuncBinding s_w10pk_1;
-        s_w10pk_1.m_ParamVec.m_nSize = 0;
-        s_w10pk_1.m_pszDescription = "Unload a loaded asset pakfile. Returns an error code or PAK_STATUS_FREED on success.";
-        s_w10pk_1.m_pParamTypes = nullptr;
-        s_w10pk_1.m_pszArgTypes = "int pakId";
-        s_w10pk_1.m_nParamCount = 0;
-        s_w10pk_1.m_pszScriptName = "ClientPakFile_Unload";
-        s_w10pk_1.m_pszFunction = "ClientPakFile_Unload";
-        s_w10pk_1.m_bIsStatic = 0;
-        s_w10pk_1.m_pszReturnType = "int";
-        s_w10pk_1.m_nFlags = 0;
-        s_w10pk_1.m_nReturnType = 5;
-        s_w10pk_1.m_ParamVec.m_nCountAndGrow = 1;
-        w10pk_vec_ensure(&s_w10pk_1.m_ParamVec, 1);
-        w10pk_add_param(s_w10pk_1.m_ParamVec, 0x5);
-        s_w10pk_1.m_pAdapter = (void*)&w10pk_ad_1406a5e00;
-        w10pk_reg_guts(vm, &s_w10pk_1, 0, false, false);
-        w10pk_reg_const(vm, "PAK_STATUS_FREED", 0);
-        w10pk_reg_const(vm, "PAK_STATUS_LOAD_PENDING", 1);
-        w10pk_reg_const(vm, "PAK_STATUS_LOAD_REPAK_RUNNING", 2);
-        w10pk_reg_const(vm, "PAK_STATUS_LOAD_REPAK_DONE", 3);
-        w10pk_reg_const(vm, "PAK_STATUS_LOAD_STARTING", 4);
-        w10pk_reg_const(vm, "PAK_STATUS_LOAD_PAKHDR", 5);
-        w10pk_reg_const(vm, "PAK_STATUS_LOAD_PATCH_INIT", 6);
-        w10pk_reg_const(vm, "PAK_STATUS_LOAD_PATCH_EDIT_STREAM", 7);
-        w10pk_reg_const(vm, "PAK_STATUS_LOAD_ASSETS", 8);
-        w10pk_reg_const(vm, "PAK_STATUS_LOADED", 9);
-        w10pk_reg_const(vm, "PAK_STATUS_UNLOAD_PENDING", 10);
-        w10pk_reg_const(vm, "PAK_STATUS_FREE_PENDING", 11);
-        w10pk_reg_const(vm, "PAK_STATUS_CANCELING", 12);
-        w10pk_reg_const(vm, "PAK_STATUS_ERROR", 13);
-        w10pk_reg_const(vm, "PAK_STATUS_INVALID_PAKHANDLE", 14);
-        w10pk_reg_const(vm, "PAK_STATUS_BUSY", 15);
+        static ScriptFuncBinding s_binding_1;
+        s_binding_1.m_ParamVec.m_nSize = 0;
+        s_binding_1.m_pszDescription = "Unload a loaded asset pakfile. Returns an error code or PAK_STATUS_FREED on success.";
+        s_binding_1.m_pParamTypes = nullptr;
+        s_binding_1.m_pszArgTypes = "int pakId";
+        s_binding_1.m_nParamCount = 0;
+        s_binding_1.m_pszScriptName = "ClientPakFile_Unload";
+        s_binding_1.m_pszFunction = "ClientPakFile_Unload";
+        s_binding_1.m_bIsStatic = 0;
+        s_binding_1.m_pszReturnType = "int";
+        s_binding_1.m_nFlags = 0;
+        s_binding_1.m_nReturnType = 5;
+        s_binding_1.m_ParamVec.m_nCountAndGrow = 1;
+        ScriptVec_EnsureCapacity(&s_binding_1.m_ParamVec, 1);
+        Script_AddParam(s_binding_1.m_ParamVec, 0x5);
+        s_binding_1.m_pAdapter = (void*)&Adapter_ClientPakFile_Unload;
+        Script_RegisterFunc(vm, &s_binding_1, 0, false, false);
+        Script_RegisterConst(vm, "PAK_STATUS_FREED", 0);
+        Script_RegisterConst(vm, "PAK_STATUS_LOAD_PENDING", 1);
+        Script_RegisterConst(vm, "PAK_STATUS_LOAD_REPAK_RUNNING", 2);
+        Script_RegisterConst(vm, "PAK_STATUS_LOAD_REPAK_DONE", 3);
+        Script_RegisterConst(vm, "PAK_STATUS_LOAD_STARTING", 4);
+        Script_RegisterConst(vm, "PAK_STATUS_LOAD_PAKHDR", 5);
+        Script_RegisterConst(vm, "PAK_STATUS_LOAD_PATCH_INIT", 6);
+        Script_RegisterConst(vm, "PAK_STATUS_LOAD_PATCH_EDIT_STREAM", 7);
+        Script_RegisterConst(vm, "PAK_STATUS_LOAD_ASSETS", 8);
+        Script_RegisterConst(vm, "PAK_STATUS_LOADED", 9);
+        Script_RegisterConst(vm, "PAK_STATUS_UNLOAD_PENDING", 10);
+        Script_RegisterConst(vm, "PAK_STATUS_FREE_PENDING", 11);
+        Script_RegisterConst(vm, "PAK_STATUS_CANCELING", 12);
+        Script_RegisterConst(vm, "PAK_STATUS_ERROR", 13);
+        Script_RegisterConst(vm, "PAK_STATUS_INVALID_PAKHANDLE", 14);
+        Script_RegisterConst(vm, "PAK_STATUS_BUSY", 15);
     }
 }

@@ -32,7 +32,8 @@ static FORCEINLINE IMemAlloc_PD3* GetMemAlloc_PD3()
     return g_pMemAlloc;
 }
 
-// @decomp va=0x140bbed30 symbol=CGameTimescale_ScalarDtor status=matched subsys=particles
+// Scalar deleting destructor for CGameTimescale (size 0x38); unregisters derived and base game-system vtables.
+// @decomp va=0x140bbed30 symbol=CGameTimescale_ScalarDtor status=cleaned name=CGameTimescale::ScalarDeletingDtor subsys=particles
 extern "C" DECOMP_NOINLINE void* CGameTimescale_ScalarDtor(void** self, u32 flags)
 {
     *self = &g_vt_GameSystemDerived_1414da7e0;
@@ -44,7 +45,8 @@ extern "C" DECOMP_NOINLINE void* CGameTimescale_ScalarDtor(void** self, u32 flag
     return self;
 }
 
-// @decomp va=0x140bbf110 symbol=CAutoGameSystemPerFrame_ScalarDtor status=matched subsys=particles
+// Scalar deleting destructor for CAutoGameSystemPerFrame (size 0x18); unregisters derived and base vtables.
+// @decomp va=0x140bbf110 symbol=CAutoGameSystemPerFrame_ScalarDtor status=cleaned name=CAutoGameSystemPerFrame::ScalarDeletingDtor subsys=particles
 extern "C" DECOMP_NOINLINE void* CAutoGameSystemPerFrame_ScalarDtor(void** self, u32 flags)
 {
     *self = &g_vt_GameSystemDerived_1414da7e0;
@@ -56,7 +58,8 @@ extern "C" DECOMP_NOINLINE void* CAutoGameSystemPerFrame_ScalarDtor(void** self,
     return self;
 }
 
-// @decomp va=0x140bbf160 symbol=IGameSystemPerFrame_ScalarDtor status=matched subsys=particles
+// Scalar deleting destructor for IGameSystemPerFrame (size 0x08); unregisters derived and base vtables.
+// @decomp va=0x140bbf160 symbol=IGameSystemPerFrame_ScalarDtor status=cleaned name=IGameSystemPerFrame::ScalarDeletingDtor subsys=particles
 extern "C" DECOMP_NOINLINE void* IGameSystemPerFrame_ScalarDtor(void** self, u32 flags)
 {
     *self = &g_vt_GameSystemDerived_1414da7e0;

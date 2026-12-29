@@ -2,7 +2,7 @@
 // @decomp-remove-flags /GT
 #include "tier0/platform.h"
 
-namespace ScriptRegClasses_W12ClientA
+namespace ClientClassScriptReg
 {
 
 struct IMemAlloc
@@ -86,12 +86,12 @@ struct ScriptFuncBinding
     }
 };
 
-} // namespace ScriptRegClasses_W12ClientA
+} // namespace ClientClassScriptReg
 
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
 
-namespace ScriptRegClasses_W12ClientA
+namespace ClientClassScriptReg
 {
 
 template<typename T>
@@ -183,10 +183,10 @@ extern "C" void Adapter_14069CB80();
 extern "C" void Adapter_1406A5F50();
 extern "C" void Adapter_1406A5FB0();
 
-} // namespace ScriptRegClasses_W12ClientA
-using namespace ScriptRegClasses_W12ClientA;
+} // namespace ClientClassScriptReg
+using namespace ClientClassScriptReg;
 
-// @decomp va=0x140694aa0 symbol=Script_Register_C_DynamicProp_ClassFuncs status=matched name=sub_140694aa0 subsys=client_entities
+// @decomp va=0x140694aa0 symbol=Script_Register_C_DynamicProp_ClassFuncs status=cleaned name=Script_Register_C_DynamicProp_ClassFuncs subsys=client_entities
 extern "C" DECOMP_NOINLINE void Script_Register_C_DynamicProp_ClassFuncs()
 {
     if (g_reg_16A2A97DC)
@@ -216,7 +216,7 @@ extern "C" DECOMP_NOINLINE void Script_Register_C_DynamicProp_ClassFuncs()
     }
 }
 
-// @decomp va=0x140640130 symbol=Script_Register_C_NPC_SentryTurret_ClassFuncs status=matched name=sub_140640130 subsys=client_entities
+// @decomp va=0x140640130 symbol=Script_Register_C_NPC_SentryTurret_ClassFuncs status=cleaned name=Script_Register_C_NPC_SentryTurret_ClassFuncs subsys=client_entities
 extern "C" DECOMP_NOINLINE void Script_Register_C_NPC_SentryTurret_ClassFuncs()
 {
     if (g_reg_16A292860)

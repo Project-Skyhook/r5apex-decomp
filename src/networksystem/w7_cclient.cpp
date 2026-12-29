@@ -2,26 +2,26 @@
 
 #include "tier0/platform.h"
 
-struct CClientInfo_W7
+struct CClientServerInfo
 {
     u8  m_pad00[0x3B8];
     s32 m_nServerCount; // +0x3B8
 };
 
-struct NetMsg_Signon_W7
+struct NetMsg_SignonState
 {
     u8  m_pad00[0x20];
     s32 m_nSignonState;  // +0x20
     s32 m_nSpawnCount;   // +0x24
 };
 
-struct NetMsg_Ptr_W7
+struct NetMsg_PayloadPtr
 {
     u8    m_pad00[0x20];
     void* m_pData;       // +0x20
 };
 
-struct CClientEntity_W7
+struct CClientSlotEntity
 {
     virtual void v0() = 0;  virtual void v1() = 0;  virtual void v2() = 0;  virtual void v3() = 0;
     virtual void v4() = 0;  virtual void v5() = 0;  virtual void v6() = 0;  virtual void v7() = 0;
@@ -47,56 +47,58 @@ struct CClientEntity_W7
     virtual void v84() = 0; virtual void v85() = 0; virtual void v86() = 0; virtual void v87() = 0;
     virtual void v88() = 0; virtual void v89() = 0; virtual void v90() = 0; virtual void v91() = 0;
     virtual void v92() = 0;
-    virtual bool vfunc_93() = 0; // +0x2E8
+    virtual bool ShouldCountNullMsg() = 0; // +0x2E8 (vfunc 93)
 };
 
-struct CClientSub_W7
+struct CClientEntityTable
 {
-    u8               m_pad00[0x3C040];
-    CClientEntity_W7* m_pSlots[64];
+    u8                 m_pad00[0x3C040];
+    CClientSlotEntity* m_pSlots[64];
 };
 
-struct CClientGlobal_W7
+struct CClientGlobals
 {
-    u8             m_pad00[0x78];
-    CClientSub_W7* m_pSub;
+    u8                  m_pad00[0x78];
+    CClientEntityTable* m_pEntityTable;
 };
 
-struct CClient_W7
+struct CClient
 {
-    u8              m_pad00[0x0C];
-    s16             m_nClientSlot;    // +0x0C
-    u8              m_pad0E[0x35A];
-    CClientInfo_W7* m_pServer;        // +0x368
-    u8              m_pad370[0x38];
-    s32             m_nSignonState;   // +0x3A8
-    u8              m_pad3AC[0x1F5];
-    bool            m_bSendFullUpdate;// +0x5A1
-    u8              m_pad5A2[0x49E72];
-    s32             m_nDeltaTick;     // +0x4A414
+    u8                 m_pad00[0x0C];
+    s16                m_nClientSlot;     // +0x0C
+    u8                 m_pad0E[0x35A];
+    CClientServerInfo* m_pServer;         // +0x368
+    u8                 m_pad370[0x38];
+    s32                m_nSignonState;    // +0x3A8
+    u8                 m_pad3AC[0x1F5];
+    bool               m_bSendFullUpdate; // +0x5A1
+    u8                 m_pad5A2[0x49E72];
+    s32                m_nDeltaTick;      // +0x4A414
 };
 
 extern "C" {
-    void CClient_ForceFullUpdate_W7(void* pClient);
-    bool CClient_SetSignonState_W7(void* pClient, s32 state);
+    void CClient_ForceFullUpdate(void* pClient);
+    bool CClient_SetSignonState(void* pClient, s32 state);
 }
 
-extern s32              g_nServerTick_W7;
-extern CClient_W7*      g_pLastClient_W7;
-extern CClientGlobal_W7* g_pClientGlobal_W7;
+extern s32             g_nServerTick;
+extern CClient*        g_pLastClient;
+extern CClientGlobals* g_pClientGlobals;
 
 extern "C" {
 
-// @decomp va=0x1403081d0 symbol=CClient_ProcessTick22 status=matched name=CClient::vfunc_22 subsys=network
-bool CClient_ProcessTick22(CClient_W7* pThis, NetMsg_Ptr_W7* pMsg)
+// Increments the per-entity counter at +0x6270 when receiving a null-payload message
+// for a valid client slot whose entity permits counting.
+// @decomp va=0x1403081d0 symbol=CClient_ProcessNullPayloadMsg status=cleaned name=CClient::ProcessNullPayloadMsg subsys=network
+bool CClient_ProcessNullPayloadMsg(CClient* pThis, NetMsg_PayloadPtr* pMsg)
 {
     if (!pMsg->m_pData)
     {
         s16 slot = pThis->m_nClientSlot;
         if (slot != -1)
         {
-            CClientEntity_W7* pObj = g_pClientGlobal_W7->m_pSub->m_pSlots[slot];
-            if (pObj && pObj->vfunc_93())
+            CClientSlotEntity* pObj = g_pClientGlobals->m_pEntityTable->m_pSlots[slot];
+            if (pObj && pObj->ShouldCountNullMsg())
             {
                 *(s32*)((u8*)pObj + 0x6270) += 1;
             }

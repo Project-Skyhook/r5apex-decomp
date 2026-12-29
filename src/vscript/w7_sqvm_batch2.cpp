@@ -88,8 +88,8 @@ extern void* g_pSQCacheBuf;
 extern u64 g_nSQCacheCap;
 extern s64 g_nSQCacheCount;
 
-// @decomp va=0x1410656a0 symbol=SQVM_FreeCompileBuffer_w7 status=matched name=SQVM_FreeCompileBuffer subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQVM_FreeCompileBuffer_w7(SQVMS2* v)
+// @decomp va=0x1410656a0 symbol=SQVM_FreeCompileBuffer status=cleaned name=SQVM::FreeCompileBuffer subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE void SQVM_FreeCompileBuffer(SQVMS2* v)
 {
     --v->_shared->_compileRefs;
     SQSharedS2* ss = v->_shared;
@@ -106,8 +106,8 @@ extern "C" DECOMP_NOINLINE void SQVM_FreeCompileBuffer_w7(SQVMS2* v)
     }
 }
 
-// @decomp va=0x1410874c0 symbol=SQComp_PopState_w7 status=matched name=SQComp_PopState subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQComp_PopState_w7(SQCompilerStateS2* self)
+// @decomp va=0x1410874c0 symbol=SQComp_PopState status=cleaned name=SQCompiler::PopState subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE void SQComp_PopState(SQCompilerStateS2* self)
 {
     void* st = self->_states[self->_nStates - 1];
     SQ_ReleaseStateS2(st);
@@ -120,8 +120,8 @@ extern "C" DECOMP_NOINLINE void SQComp_PopState_w7(SQCompilerStateS2* self)
     --self->_nStates;
 }
 
-// @decomp va=0x1410884a0 symbol=SQScope_PushScope_w7 status=matched name=SQScope_PushScope subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQScope_PushScope_w7(SQScopeStateS2* self)
+// @decomp va=0x1410884a0 symbol=SQScope_PushScope status=cleaned name=SQScope::PushScope subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE void SQScope_PushScope(SQScopeStateS2* self)
 {
     if (self->_nScopes >= 0x20)
         SQ_ErrorS2(self, "Too many nested lexical scopes");
@@ -130,8 +130,8 @@ extern "C" DECOMP_NOINLINE void SQScope_PushScope_w7(SQScopeStateS2* self)
     ++self->_nScopes;
 }
 
-// @decomp va=0x141098980 symbol=SQ_FreeCacheBuf_w7 status=matched name=SQ_FreeCacheBuf subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQ_FreeCacheBuf_w7()
+// @decomp va=0x141098980 symbol=SQ_FreeCacheBuf status=cleaned name=SQ_FreeCacheBuf subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE void SQ_FreeCacheBuf()
 {
     if (g_nSQCacheCount >= 0)
     {
@@ -147,8 +147,8 @@ extern "C" DECOMP_NOINLINE void SQ_FreeCacheBuf_w7()
     }
 }
 
-// @decomp va=0x1410a1160 symbol=SQVM_CallNativeParamCountCheck_w7 status=matched name=SQVM::CallNativeParamCountCheck subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE bool SQVM_CallNativeParamCountCheck_w7(void* v, SQNativeClosureS2* nc, s32 nparams)
+// @decomp va=0x1410a1160 symbol=SQVM_CallNativeParamCountCheck status=cleaned name=SQVM::CallNativeParamCountCheck subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE bool SQVM_CallNativeParamCountCheck(void* v, SQNativeClosureS2* nc, s32 nparams)
 {
     u8* params = nc->_check->_params;
     s32 expected = params[0];

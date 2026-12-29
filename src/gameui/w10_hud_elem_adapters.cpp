@@ -1,10 +1,10 @@
 #include "tier0/platform.h"
 
 // ---------------------------------------------------------------------------
-// Entity handle Squirrel native adapter trampolines
+// HUD element Squirrel native adapters (return array handle of ints/pairs)
 // ---------------------------------------------------------------------------
 
-namespace W10HudAdapt
+namespace HudElemHandleAdapters
 {
 
 struct SQSharedState
@@ -30,57 +30,57 @@ struct SQTempHandle
     u16 m_nTag;    // +0x0e
 };
 
-} // namespace W10HudAdapt
+} // namespace HudElemHandleAdapters
 
-using namespace W10HudAdapt;
+using namespace HudElemHandleAdapters;
 
 extern "C"
 {
-    void  w10ha_on_error(void* handler, SQVM* vm);
-    bool  w10ha_getentity(SQVM* vm, void** outEnt);
-    void  w10ha_push_handle(SQVM* vm, SQTempHandle* h);
-    void  w10ha_release_ref(void* pool, void* obj);
-    void  w10ha_free(void* p, u64 size);
+    void  SQ_OnError_hea(void* handler, SQVM* vm);
+    bool  SQ_GetEntity_hea(SQVM* vm, void** outEnt);
+    void  SQ_PushHandle_hea(SQVM* vm, SQTempHandle* h);
+    void  SQ_ReleaseRef_hea(void* pool, void* obj);
+    void  SQ_Free_hea(void* p, u64 size);
 
-    SQTempHandle* w10ha_ent_14097f120(void* ent, SQTempHandle* out);
-    SQTempHandle* w10ha_ent_14097f380(void* ent, SQTempHandle* out);
-    SQTempHandle* w10ha_ent_140982910(void* ent, SQTempHandle* out);
+    SQTempHandle* HudElement_GetSize_hea(void* ent, SQTempHandle* out);
+    SQTempHandle* HudElement_GetPos_hea(void* ent, SQTempHandle* out);
+    SQTempHandle* HudElement_Query_140982910(void* ent, SQTempHandle* out);
 }
 
-static __forceinline void w10ha_push_ret(SQVM* vm, SQTempHandle val)
+static __forceinline void PushHandleAndRelease(SQVM* vm, SQTempHandle val)
 {
-    w10ha_push_handle(vm, &val);
+    SQ_PushHandle_hea(vm, &val);
     if (val.m_nTag == 0x23)
     {
         u32* pRef = reinterpret_cast<u32*>(val.m_pData);
         if (pRef && (val.m_nFlags & 2))
         {
             if (*pRef & 0x08000000u)
-                w10ha_release_ref(vm->m_pSharedState->m_FreeList, pRef);
+                SQ_ReleaseRef_hea(vm->m_pSharedState->m_FreeList, pRef);
             if (val.m_nFlags & 1)
-                w10ha_free(pRef, 8);
+                SQ_Free_hea(pRef, 8);
         }
     }
 }
 
 template <SQTempHandle* (*Fn)(void*, SQTempHandle*)>
-static __forceinline s32 w10ha_ent_handle_adapter(SQVM* vm)
+static __forceinline s32 HudElemHandleAdapter(SQVM* vm)
 {
     void* ent;
-    if (!w10ha_getentity(vm, &ent))
+    if (!SQ_GetEntity_hea(vm, &ent))
         return -1;
     SQTempHandle buf;
-    w10ha_push_ret(vm, *Fn(ent, &buf));
+    PushHandleAndRelease(vm, *Fn(ent, &buf));
     SQSharedState* ss = vm->m_pSharedState;
     if (!ss->m_nErrorFlag)
         return 1;
-    w10ha_on_error(ss->m_pErrorHandler, vm);
+    SQ_OnError_hea(ss->m_pErrorHandler, vm);
     return -1;
 }
 
-// @decomp va=0x1409bf430 symbol=SQ_EntHandleAdapter_1409bf430 status=matched name=SQ_EntHandleAdapter_1409bf430 subsys=hud_and_rui
-extern "C" s32 SQ_EntHandleAdapter_1409bf430(SQVM* vm) { return w10ha_ent_handle_adapter<w10ha_ent_14097f120>(vm); }
-// @decomp va=0x1409bf5f0 symbol=SQ_EntHandleAdapter_1409bf5f0 status=matched name=SQ_EntHandleAdapter_1409bf5f0 subsys=hud_and_rui
-extern "C" s32 SQ_EntHandleAdapter_1409bf5f0(SQVM* vm) { return w10ha_ent_handle_adapter<w10ha_ent_14097f380>(vm); }
-// @decomp va=0x1409bf6c0 symbol=SQ_EntHandleAdapter_1409bf6c0 status=matched name=SQ_EntHandleAdapter_1409bf6c0 subsys=hud_and_rui
-extern "C" s32 SQ_EntHandleAdapter_1409bf6c0(SQVM* vm) { return w10ha_ent_handle_adapter<w10ha_ent_140982910>(vm); }
+// @decomp va=0x1409bf430 symbol=SQ_HudElement_GetSize status=cleaned name=SQ_HudElement_GetSize subsys=hud_and_rui
+extern "C" s32 SQ_HudElement_GetSize(SQVM* vm) { return HudElemHandleAdapter<HudElement_GetSize_hea>(vm); }
+// @decomp va=0x1409bf5f0 symbol=SQ_HudElement_GetPos status=cleaned name=SQ_HudElement_GetPos subsys=hud_and_rui
+extern "C" s32 SQ_HudElement_GetPos(SQVM* vm) { return HudElemHandleAdapter<HudElement_GetPos_hea>(vm); }
+// @decomp va=0x1409bf6c0 symbol=SQ_HudElement_Query_140982910 status=cleaned name=SQ_HudElement_Query_140982910 subsys=hud_and_rui
+extern "C" s32 SQ_HudElement_Query_140982910(SQVM* vm) { return HudElemHandleAdapter<HudElement_Query_140982910>(vm); }

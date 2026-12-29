@@ -2,7 +2,7 @@
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
 
-namespace W14Carries
+namespace HighlightContext
 {
 
 struct GlobalVars
@@ -36,12 +36,13 @@ extern "C"
     extern GlobalVars* g_pGlobals_14171F448;
 }
 
-} // namespace W14Carries
+} // namespace HighlightContext
 
-// @decomp va=0x1407d5150 symbol=W14_SetHighlightContextID status=matched name=sub_1407d5150 subsys=animation
-extern "C" void W14_SetHighlightContextID(W14Carries::HighlightEnt* self, s32 ctxId)
+// Validates and updates an entity's highlight context ID ([-1, 7]), resetting highlight state under lock.
+// @decomp va=0x1407d5150 symbol=C_BaseEntity_SetHighlightContextID status=cleaned name=C_BaseEntity::SetHighlightContextID subsys=animation
+extern "C" void C_BaseEntity_SetHighlightContextID(HighlightContext::HighlightEnt* self, s32 ctxId)
 {
-    using namespace W14Carries;
+    using namespace HighlightContext;
     if (static_cast<u32>(ctxId + 1) <= 8u)
     {
         if (self->m_nContextID != ctxId)

@@ -3,7 +3,7 @@
 #include "tier0/platform.h"
 #include <string.h>
 
-namespace PhysAllocW13
+namespace PhysAllocContainerImpl
 {
     struct IMemAlloc
     {
@@ -80,10 +80,10 @@ namespace PhysAllocW13
     extern "C" __declspec(noreturn) void QHullExit(s32 code, s32 a, s32 b);
 }
 
-using namespace PhysAllocW13;
+using namespace PhysAllocContainerImpl;
 
-// @decomp va=0x1405b8940 symbol=PhysAlloc_InitNode_5b8940 status=matched name=sub_1405b8940 subsys=physics
-extern "C" DECOMP_NOINLINE void PhysAlloc_InitNode_5b8940(Node5b8940* __restrict self, void* arg)
+// @decomp va=0x1405b8940 symbol=PhysAlloc_InitNode status=cleaned name=PhysNode::InitAndPurge subsys=physics
+extern "C" DECOMP_NOINLINE void PhysAlloc_InitNode(Node5b8940* __restrict self, void* arg)
 {
     self->f00 = arg;
     self->f08 = 0;
@@ -94,8 +94,8 @@ extern "C" DECOMP_NOINLINE void PhysAlloc_InitNode_5b8940(Node5b8940* __restrict
     self->m_mem.Purge();
 }
 
-// @decomp va=0x1405ae990 symbol=PhysAlloc_Dtor_5ae990 status=matched name=sub_1405ae990 subsys=physics
-extern "C" DECOMP_NOINLINE void PhysAlloc_Dtor_5ae990(Obj5ae990* __restrict self)
+// @decomp va=0x1405ae990 symbol=PhysAlloc_ObjDtor status=cleaned name=sub_1405ae990 subsys=physics
+extern "C" DECOMP_NOINLINE void PhysAlloc_ObjDtor(Obj5ae990* __restrict self)
 {
     Fn_1406b3190(&self->m_mem);
     self->m_mem.Purge();
@@ -103,8 +103,8 @@ extern "C" DECOMP_NOINLINE void PhysAlloc_Dtor_5ae990(Obj5ae990* __restrict self
     Fn_14083b410(&self->vtbl);
 }
 
-// @decomp va=0x1405a12e0 symbol=PhysAlloc_GrowRaw_5a12e0 status=matched name=sub_1405a12e0 subsys=physics
-extern "C" DECOMP_NOINLINE void PhysAlloc_GrowRaw_5a12e0(void** ppBuf, u32* pCap, u32 newCap)
+// @decomp va=0x1405a12e0 symbol=PhysAlloc_GrowRawBuffer status=cleaned name=PhysAlloc::GrowRawBuffer subsys=physics
+extern "C" DECOMP_NOINLINE void PhysAlloc_GrowRawBuffer(void** ppBuf, u32* pCap, u32 newCap)
 {
     if (*pCap < newCap)
     {
@@ -115,8 +115,8 @@ extern "C" DECOMP_NOINLINE void PhysAlloc_GrowRaw_5a12e0(void** ppBuf, u32* pCap
     }
 }
 
-// @decomp va=0x14055e0a0 symbol=PhysAlloc_DupPairs_55e0a0 status=matched name=sub_14055e0a0 subsys=physics
-extern "C" DECOMP_NOINLINE void* PhysAlloc_DupPairs_55e0a0(const void* src, s32 count, s32 stride)
+// @decomp va=0x14055e0a0 symbol=QHull_DupPairs status=cleaned name=QHull::DupPairs subsys=physics
+extern "C" DECOMP_NOINLINE void* QHull_DupPairs(const void* src, s32 count, s32 stride)
 {
     s32 bytes = count * stride * 8;
     void* dst = MemAlloc()->Alloc(bytes);

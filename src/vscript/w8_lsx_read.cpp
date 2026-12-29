@@ -5,7 +5,7 @@
 #include <string.h>
 #include <stdlib.h>
 
-namespace W8LSXRead
+namespace OriginLSXRead
 {
     struct String
     {
@@ -85,15 +85,15 @@ namespace W8LSXRead
     extern const char kGetSettingResponse[] = "GetSettingResponse";
 }
 
-using namespace W8LSXRead;
+using namespace OriginLSXRead;
 
-// @decomp va=0x1410ab980 symbol=?Read@?$LSXResp@$0CA@$1?kAuthCode@W8LSXRead@@3QBDB$1?ReadBody_1410ecb60@2@YA_NPEAUXmlReader@2@PEAX@Z@W8LSXRead@@QEAA_NPEAUXmlReader@2@@Z status=matched name=LSXResp_AuthCode::Read subsys=squirrel_vm
+// @decomp va=0x1410ab980 symbol=?Read@?$LSXResp@$0CA@$1?kAuthCode@OriginLSXRead@@3QBDB$1?ReadBody_1410ecb60@2@YA_NPEAUXmlReader@2@PEAX@Z@OriginLSXRead@@QEAA_NPEAUXmlReader@2@@Z status=cleaned name=LSXResp_AuthCode::Read subsys=squirrel_vm
 template bool LSXResp<0x20, kAuthCode, ReadBody_1410ecb60>::Read(XmlReader*);
-// @decomp va=0x1410abab0 symbol=?Read@?$LSXResp@$0CI@$1?kErrorSuccess@W8LSXRead@@3QBDB$1?ReadBody_1410ecc10@2@YA_NPEAUXmlReader@2@PEAX@Z@W8LSXRead@@QEAA_NPEAUXmlReader@2@@Z status=matched name=LSXResp_ErrorSuccess::Read subsys=squirrel_vm
+// @decomp va=0x1410abab0 symbol=?Read@?$LSXResp@$0CI@$1?kErrorSuccess@OriginLSXRead@@3QBDB$1?ReadBody_1410ecc10@2@YA_NPEAUXmlReader@2@PEAX@Z@OriginLSXRead@@QEAA_NPEAUXmlReader@2@@Z status=cleaned name=LSXResp_ErrorSuccess::Read subsys=squirrel_vm
 template bool LSXResp<0x28, kErrorSuccess, ReadBody_1410ecc10>::Read(XmlReader*);
-// @decomp va=0x1410abbe0 symbol=?Read@?$LSXResp@$0OI@$1?kGetAllGameInfoResponse@W8LSXRead@@3QBDB$1?ReadBody_1410ecc40@2@YA_NPEAUXmlReader@2@PEAX@Z@W8LSXRead@@QEAA_NPEAUXmlReader@2@@Z status=matched name=LSXResp_GetAllGameInfoResponse::Read subsys=squirrel_vm
+// @decomp va=0x1410abbe0 symbol=?Read@?$LSXResp@$0OI@$1?kGetAllGameInfoResponse@OriginLSXRead@@3QBDB$1?ReadBody_1410ecc40@2@YA_NPEAUXmlReader@2@PEAX@Z@OriginLSXRead@@QEAA_NPEAUXmlReader@2@@Z status=cleaned name=LSXResp_GetAllGameInfoResponse::Read subsys=squirrel_vm
 template bool LSXResp<0xE8, kGetAllGameInfoResponse, ReadBody_1410ecc40>::Read(XmlReader*);
-// @decomp va=0x1410abd20 symbol=?Read@?$LSXResp@$0CA@$1?kGetGameInfoResponse@W8LSXRead@@3QBDB$1?ReadBody_1410ecc70@2@YA_NPEAUXmlReader@2@PEAX@Z@W8LSXRead@@QEAA_NPEAUXmlReader@2@@Z status=matched name=LSXResp_GetGameInfoResponse::Read subsys=squirrel_vm
+// @decomp va=0x1410abd20 symbol=?Read@?$LSXResp@$0CA@$1?kGetGameInfoResponse@OriginLSXRead@@3QBDB$1?ReadBody_1410ecc70@2@YA_NPEAUXmlReader@2@PEAX@Z@OriginLSXRead@@QEAA_NPEAUXmlReader@2@@Z status=cleaned name=LSXResp_GetGameInfoResponse::Read subsys=squirrel_vm
 template bool LSXResp<0x20, kGetGameInfoResponse, ReadBody_1410ecc70>::Read(XmlReader*);
-// @decomp va=0x1410abe50 symbol=?Read@?$LSXResp@$0CA@$1?kGetSettingResponse@W8LSXRead@@3QBDB$1?ReadBody_1410ecc90@2@YA_NPEAUXmlReader@2@PEAX@Z@W8LSXRead@@QEAA_NPEAUXmlReader@2@@Z status=matched name=LSXResp_GetSettingResponse::Read subsys=squirrel_vm
+// @decomp va=0x1410abe50 symbol=?Read@?$LSXResp@$0CA@$1?kGetSettingResponse@OriginLSXRead@@3QBDB$1?ReadBody_1410ecc90@2@YA_NPEAUXmlReader@2@PEAX@Z@OriginLSXRead@@QEAA_NPEAUXmlReader@2@@Z status=cleaned name=LSXResp_GetSettingResponse::Read subsys=squirrel_vm
 template bool LSXResp<0x20, kGetSettingResponse, ReadBody_1410ecc90>::Read(XmlReader*);

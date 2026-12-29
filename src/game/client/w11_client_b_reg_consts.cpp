@@ -1,7 +1,7 @@
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
-namespace W11Consts
+namespace InputEntityConstReg
 {
 
 struct SQRefCounted
@@ -146,11 +146,11 @@ FORCEINLINE void SQPopInline(SQVM* v)
     }
 }
 
-} // namespace W11Consts
+} // namespace InputEntityConstReg
 
-using namespace W11Consts;
+using namespace InputEntityConstReg;
 
-// @decomp va=0x1408bc230 symbol=RegisterInputAndEntityConstants_1408BC230 status=matched name=sub_1408bc230 subsys=client_entities
+// @decomp va=0x1408bc230 symbol=RegisterInputAndEntityConstants_1408BC230 status=cleaned name=RegisterInputAndEntityConstants subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterInputAndEntityConstants_1408BC230(SQVM* v)
 {
     PushObj(v, v->m_pSharedState->m_Consts);

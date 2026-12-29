@@ -43,7 +43,7 @@ extern "C" const float g_zero_167215060[3];
 extern "C" int SelectSchedule_Idle_140EDBEB0(NPC*);
 extern "C" int SelectSchedule_Alert_140EDBF10(NPC*);
 extern "C" void ResetMotion_140BCF0E0(NPC*, int);
-extern "C" int SelectSequence_140B4C6F0(NPC*, int, const byte*, int);
+extern "C" int CBaseAnimating_SelectWeightedSeq(byte*, int, void*, int);
 extern "C" bool CheckSequence_140B4C790(NPC*, int, unsigned);
 extern "C" void InitializeSpecialSchedule_140CD8070(NPC*, int);
 
@@ -94,7 +94,7 @@ extern "C" DECOMP_NOINLINE int SelectByState_140EDC5B0(NPC* self)
         return 75;
     case 7:
         {
-            const int sequence = SelectSequence_140B4C6F0(self, 147, self->selectionData, self->selectionFlags);
+            const int sequence = CBaseAnimating_SelectWeightedSeq(reinterpret_cast<byte*>(self), 147, self->selectionData, self->selectionFlags);
             if ((sequence == -1 || !CheckSequence_140B4C790(self, sequence, 64))
                 && self->methods->CanStartSpecialSchedule(self, g_zero_167215060))
             {

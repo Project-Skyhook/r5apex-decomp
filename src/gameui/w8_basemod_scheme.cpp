@@ -4,7 +4,7 @@
 // BaseModUI SliderControl scheme settings and hybrid button state helpers
 // ---------------------------------------------------------------------------
 
-namespace W8BaseModScheme
+namespace BaseModUI_Scheme
 {
 
 struct Color32
@@ -79,7 +79,7 @@ struct PanelBase
     }
 };
 
-struct SliderControlObj : PanelBase
+struct BaseModSliderControl : PanelBase
 {
     u8         pad_008[0x2e0];
     PanelBase* m_pProgressBar;   // +0x2e8
@@ -94,29 +94,30 @@ struct SliderControlObj : PanelBase
     int        m_nInsetX;        // +0x364
 };
 
-struct HybridButtonObj : PanelBase
+struct BaseModHybridButton : PanelBase
 {
     u8 pad_008[0x480];
-    u8 m_bFlag488; // +0x488
+    u8 m_bPressed; // +0x488
 };
 
-} // namespace W8BaseModScheme
+} // namespace BaseModUI_Scheme
 
-using namespace W8BaseModScheme;
+using namespace BaseModUI_Scheme;
 
 extern "C"
 {
-    extern ISchemeManager* g_pSchemeManager_w8bm;
-    extern IVGuiPanel* g_pVGuiPanel_w8bm;
+    extern ISchemeManager* g_pSchemeManager_bm;
+    extern IVGuiPanel* g_pVGuiPanel_bm;
 
-    void w8bm_panel_apply_scheme(PanelBase* self, IScheme* pScheme);
-    int w8bm_atoi(const char* s);
+    void Panel_ApplySchemeSettings_bm(PanelBase* self, IScheme* pScheme);
+    int ParseInt_bm(const char* s);
 }
 
-// @decomp va=0x140949070 symbol=W8_HybridBtn_UpdateState status=matched name=shared_vfunc_949070 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W8_HybridBtn_UpdateState(HybridButtonObj* self)
+// Updates child visual states (enabled/disabled/pressed) on BaseModHybridButton.
+// @decomp va=0x140949070 symbol=BaseModHybridButton_UpdateState status=cleaned name=BaseModHybridButton::UpdateState subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void BaseModHybridButton_UpdateState(BaseModHybridButton* self)
 {
-    self->m_bFlag488 = 0;
+    self->m_bPressed = 0;
     if (self->IsEnabled())
     {
         self->SetChildState(1, true);

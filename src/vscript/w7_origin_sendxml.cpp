@@ -194,15 +194,15 @@ namespace OriginSend
 
 using namespace OriginSend;
 
-// @decomp va=0x1410aa6f0 symbol=?SendXml@?$SendReq@$0CAA@$0CLA@$0A@@OriginSend@@QEAA_NI@Z status=matched name=SendXml_200_2B0 subsys=squirrel_vm
+// @decomp va=0x1410aa6f0 symbol=?SendXml@?$SendReq@$0CAA@$0CLA@$0A@@OriginSend@@QEAA_NI@Z status=cleaned name=SendXml_200_2B0 subsys=squirrel_vm
 template bool SendReq<0x200, 0x2B0>::SendXml(u32);
-// @decomp va=0x1410aa9a0 symbol=?SendXml@?$SendReq@$0BPA@$0CKA@$0A@@OriginSend@@QEAA_NI@Z status=matched name=SendXml_1F0_2A0 subsys=squirrel_vm
+// @decomp va=0x1410aa9a0 symbol=?SendXml@?$SendReq@$0BPA@$0CKA@$0A@@OriginSend@@QEAA_NI@Z status=cleaned name=SendXml_1F0_2A0 subsys=squirrel_vm
 template bool SendReq<0x1F0, 0x2A0>::SendXml(u32);
-// @decomp va=0x1410aac50 symbol=?SendXml@?$SendReq@$0BCA@$0BNA@$0A@@OriginSend@@QEAA_NI@Z status=matched name=SendXml_120_1D0 subsys=squirrel_vm
+// @decomp va=0x1410aac50 symbol=?SendXml@?$SendReq@$0BCA@$0BNA@$0A@@OriginSend@@QEAA_NI@Z status=cleaned name=SendXml_120_1D0 subsys=squirrel_vm
 template bool SendReq<0x120, 0x1D0>::SendXml(u32);
-// @decomp va=0x1410aaf00 symbol=?SendXml@?$SendReq@$0BCI@$0BNI@$0A@@OriginSend@@QEAA_NI@Z status=matched name=SendXml_128_1D8 subsys=squirrel_vm
+// @decomp va=0x1410aaf00 symbol=?SendXml@?$SendReq@$0BCI@$0BNI@$0A@@OriginSend@@QEAA_NI@Z status=cleaned name=SendXml_128_1D8 subsys=squirrel_vm
 template bool SendReq<0x128, 0x1D8>::SendXml(u32);
-// @decomp va=0x1410ab1b0 symbol=?SendXml@?$SendReq@$0BBA@$0BMA@$0A@@OriginSend@@QEAA_NI@Z status=matched name=SendXml_110_1C0 subsys=squirrel_vm
+// @decomp va=0x1410ab1b0 symbol=?SendXml@?$SendReq@$0BBA@$0BMA@$0A@@OriginSend@@QEAA_NI@Z status=cleaned name=SendXml_110_1C0 subsys=squirrel_vm
 template bool SendReq<0x110, 0x1C0>::SendXml(u32);
-// @decomp va=0x1410ab460 symbol=?SendXml@?$SendReq@$0BCI@$0BNI@$00@OriginSend@@QEAA_NI@Z status=matched name=SendXml_128_1D8_b subsys=squirrel_vm
+// @decomp va=0x1410ab460 symbol=?SendXml@?$SendReq@$0BCI@$0BNI@$00@OriginSend@@QEAA_NI@Z status=cleaned name=SendXml_128_1D8_b subsys=squirrel_vm
 template bool SendReq<0x128, 0x1D8, 1>::SendXml(u32);

@@ -3,7 +3,7 @@
 
 #include "tier0/platform.h"
 
-namespace RbTreeW7
+namespace RbTreeImpl
 {
     struct Node
     {
@@ -148,9 +148,9 @@ namespace RbTreeW7
     };
 }
 
-using namespace RbTreeW7;
+using namespace RbTreeImpl;
 
-// @decomp va=0x1410a4440 symbol=?InsertAt@?$Tree@$1?FreeNode_B1200@RbTreeW7@@YAXPEAXPEAUNode@2@@Z@RbTreeW7@@QEAA?AUIter@12@_NPEAUNode@2@PEBX1@Z status=matched name=RbTree_InsertAt_B1200 subsys=squirrel_vm
+// @decomp va=0x1410a4440 symbol=?InsertAt@?$Tree@$1?FreeNode_B1200@RbTreeImpl@@YAXPEAXPEAUNode@2@@Z@RbTreeImpl@@QEAA?AUIter@12@_NPEAUNode@2@PEBX1@Z status=cleaned name=RbTree::InsertAt_B1200 subsys=squirrel_vm
 template Tree<FreeNode_B1200>::Iter Tree<FreeNode_B1200>::InsertAt(bool, Node*, const void*, Node*);
-// @decomp va=0x1410a46f0 symbol=?InsertAt@?$Tree@$1?FreeNode_B1220@RbTreeW7@@YAXPEAXPEAUNode@2@@Z@RbTreeW7@@QEAA?AUIter@12@_NPEAUNode@2@PEBX1@Z status=matched name=RbTree_InsertAt_B1220 subsys=squirrel_vm
+// @decomp va=0x1410a46f0 symbol=?InsertAt@?$Tree@$1?FreeNode_B1220@RbTreeImpl@@YAXPEAXPEAUNode@2@@Z@RbTreeImpl@@QEAA?AUIter@12@_NPEAUNode@2@PEBX1@Z status=cleaned name=RbTree::InsertAt_B1220 subsys=squirrel_vm
 template Tree<FreeNode_B1220>::Iter Tree<FreeNode_B1220>::InsertAt(bool, Node*, const void*, Node*);

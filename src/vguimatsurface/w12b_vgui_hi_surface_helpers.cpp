@@ -110,7 +110,7 @@ extern "C" __declspec(dllimport) int __stdcall SystemParametersInfoA(uint32_t ui
 extern "C" __declspec(dllimport) int __stdcall EnumDisplayMonitors(void* hdc, const RectW* lprcClip, void* lpfnEnum, intptr_t dwData);
 extern "C" int __stdcall Surface_MonitorEnumProc(void* hMon, void* hdc, RectW* rc, intptr_t data);
 
-// @decomp va=0x140518a20 symbol=Win32Surface_GetWorkspaceBounds status=matched name=CWin32Surface::vfunc_116 subsys=vgui_and_input
+// @decomp va=0x140518a20 symbol=Win32Surface_GetWorkspaceBounds status=cleaned name=CWin32Surface::GetWorkspaceBounds subsys=vgui_and_input
 extern "C" void Win32Surface_GetWorkspaceBounds(void* self, int& x, int& y, int& wide, int& tall)
 {
     RectW rc;
@@ -121,7 +121,7 @@ extern "C" void Win32Surface_GetWorkspaceBounds(void* self, int& x, int& y, int&
     tall = rc.bottom - y;
 }
 
-// @decomp va=0x140518a80 symbol=Win32Surface_GetScreenBounds status=matched name=CWin32Surface::vfunc_117 subsys=vgui_and_input
+// @decomp va=0x140518a80 symbol=Win32Surface_GetScreenBounds status=cleaned name=CWin32Surface::GetScreenBounds subsys=vgui_and_input
 extern "C" void Win32Surface_GetScreenBounds(void* self, int& x, int& y, int& wide, int& tall)
 {
     RectW rc;

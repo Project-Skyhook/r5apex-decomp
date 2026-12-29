@@ -2,7 +2,7 @@
 #include <intrin.h>
 #include <cstring>
 
-namespace W7QueuedBig
+namespace QueuedRenderMRT
 {
 
 struct CommandBuffer
@@ -130,10 +130,11 @@ extern "C" const char g_szMRT2MSAAResolved[];
 extern "C" const char g_szMRT3[];
 extern "C" const char g_szMRT4[];
 
-} // namespace W7QueuedBig
-using namespace W7QueuedBig;
+} // namespace QueuedRenderMRT
+using namespace QueuedRenderMRT;
 
-// @decomp va=0x1403e48c0 symbol=W7Q_ShutdownMRTs status=matched name=sub_1403e48c0 subsys=rendering
+// Clears MRT bindings in the render command queue, releases all 57 cached MRT references, and runs post-shutdown cleanup.
+// @decomp va=0x1403e48c0 symbol=W7Q_ShutdownMRTs status=cleaned name=ShutdownMRTs subsys=rendering
 extern "C" DECOMP_NOINLINE void W7Q_ShutdownMRTs()
 {
     InitHelper_140414DF0(0);
@@ -161,8 +162,9 @@ extern "C" DECOMP_NOINLINE void W7Q_ShutdownMRTs()
     PostShutdown_1403E4EE0();
 }
 
-// @decomp va=0x1403e4b80 symbol=W7Q_CreateMRTs status=matched name=sub_1403e4b80 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7Q_CreateMRTs(bool hiQual)
+// Creates MRT1..MRT4 render targets (with MSAA resolve target when samples > 1) and binds their handles in the command queue.
+// @decomp va=0x1403e4b80 symbol=RenderTargets_CreateMRTs status=cleaned name=CreateMRTs subsys=rendering
+extern "C" DECOMP_NOINLINE void RenderTargets_CreateMRTs(bool hiQual)
 {
     int flags = hiQual ? 0x0F : 0x03;
 

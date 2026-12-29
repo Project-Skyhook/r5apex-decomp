@@ -2,7 +2,7 @@
 #include <intrin.h>
 #include <cstring>
 
-namespace W7Queued
+namespace QueuedRenderCmds
 {
 
 struct Context
@@ -74,10 +74,11 @@ extern "C" void Exec_1403D061C(void*, const void*);
 extern "C" void Exec_1403CD670(void*, double, int);
 
 }
-using namespace W7Queued;
+using namespace QueuedRenderCmds;
 
-// @decomp va=0x1403cfd50 symbol=W7Q_vfunc_132 status=matched name=CMatQueuedRenderContext::vfunc_132 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7Q_vfunc_132(Context* ctx, void* obj, bool flag)
+// Queues Exec_1404052E0(obj, flag) and immediately flushes the command queue.
+// @decomp va=0x1403cfd50 symbol=CMatQueuedRenderContext_QueueBoolFlush status=cleaned name=CMatQueuedRenderContext::QueueBoolFlush subsys=rendering
+extern "C" DECOMP_NOINLINE void CMatQueuedRenderContext_QueueBoolFlush(Context* ctx, void* obj, bool flag)
 {
     (void)ctx;
     struct Cmd { void (*fn)(void*, bool); void* obj; union { u64 raw; bool arg; }; };
@@ -90,8 +91,9 @@ extern "C" DECOMP_NOINLINE void W7Q_vfunc_132(Context* ctx, void* obj, bool flag
     Flush_1403DF090();
 }
 
-// @decomp va=0x1403cd720 symbol=W7Q_vfunc_81 status=matched name=CMatQueuedRenderContext::vfunc_81 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7Q_vfunc_81(Context* ctx, int mode)
+// Queues a matrix mode change on the immediate context and pushes mode onto the tracked stack.
+// @decomp va=0x1403cd720 symbol=CMatQueuedRenderContext_MatrixMode status=cleaned name=CMatQueuedRenderContext::MatrixMode subsys=rendering
+extern "C" DECOMP_NOINLINE void CMatQueuedRenderContext_MatrixMode(Context* ctx, int mode)
 {
     void* imm = ctx->immediate;
     struct Cmd { void (*fn)(void*, int); void* obj; union { u64 raw; int arg; }; };
@@ -104,8 +106,9 @@ extern "C" DECOMP_NOINLINE void W7Q_vfunc_81(Context* ctx, int mode)
     g_MatrixModes_1671fcfd8[++g_nMatrixStackIdx_1671fcffc] = mode;
 }
 
-// @decomp va=0x1403cce50 symbol=W7Q_vfunc_19 status=matched name=CMatQueuedRenderContext::vfunc_19 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7Q_vfunc_19(Context* ctx, void* mesh, void* b)
+// Sets activeMesh, invokes mesh setup vfuncs (+0x298, +0x2F0), and queues the draw/bind command.
+// @decomp va=0x1403cce50 symbol=CMatQueuedRenderContext_BindMeshAndQueue status=cleaned name=CMatQueuedRenderContext::BindMeshAndQueue subsys=rendering
+extern "C" DECOMP_NOINLINE void CMatQueuedRenderContext_BindMeshAndQueue(Context* ctx, void* mesh, void* b)
 {
     ctx->activeMesh = mesh;
     reinterpret_cast<void(*)(void*)>((*static_cast<void***>(mesh))[0x298 / 8])(mesh);
@@ -120,8 +123,9 @@ extern "C" DECOMP_NOINLINE void W7Q_vfunc_19(Context* ctx, void* mesh, void* b)
     Commit_1403DF1B0(sizeof(Cmd));
 }
 
-// @decomp va=0x1403cf030 symbol=W7Q_vfunc_79 status=matched name=CMatQueuedRenderContext::vfunc_79 subsys=rendering
-extern "C" DECOMP_NOINLINE bool W7Q_vfunc_79(Context* ctx, int a, void* b, int c0, void* d)
+// Queues Exec_1404082B0 writing its boolean result to stack, flushes synchronously, and returns the result.
+// @decomp va=0x1403cf030 symbol=CMatQueuedRenderContext_QueueQuerySync status=cleaned name=CMatQueuedRenderContext::QueueQuerySync subsys=rendering
+extern "C" DECOMP_NOINLINE bool CMatQueuedRenderContext_QueueQuerySync(Context* ctx, int a, void* b, int c0, void* d)
 {
     (void)ctx;
     bool result;
@@ -140,8 +144,9 @@ extern "C" DECOMP_NOINLINE bool W7Q_vfunc_79(Context* ctx, int a, void* b, int c
     return result;
 }
 
-// @decomp va=0x1403ccf60 symbol=W7Q_vfunc_62 status=matched name=CMatQueuedRenderContext::vfunc_62 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7Q_vfunc_62(Context* ctx, int x, int y, int w, int h)
+// Updates base viewport state locally and queues the viewport command for the immediate context.
+// @decomp va=0x1403ccf60 symbol=CMatQueuedRenderContext_Viewport status=cleaned name=CMatQueuedRenderContext::Viewport subsys=rendering
+extern "C" DECOMP_NOINLINE void CMatQueuedRenderContext_Viewport(Context* ctx, int x, int y, int w, int h)
 {
     BaseSetViewport_1403D2BE0(ctx, x, y, w, h);
     void* imm = ctx->immediate;
@@ -156,8 +161,9 @@ extern "C" DECOMP_NOINLINE void W7Q_vfunc_62(Context* ctx, int x, int y, int w, 
     Commit_1403DF1B0(sizeof(Cmd));
 }
 
-// @decomp va=0x1403cd0b0 symbol=W7Q_vfunc_28 status=matched name=CMatQueuedRenderContext::vfunc_28 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7Q_vfunc_28(Context* ctx, const __m128* payload)
+// Copies an 80-byte (5x __m128) payload into the command queue for the immediate context.
+// @decomp va=0x1403cd0b0 symbol=CMatQueuedRenderContext_QueuePayload80 status=cleaned name=CMatQueuedRenderContext::QueuePayload80 subsys=rendering
+extern "C" DECOMP_NOINLINE void CMatQueuedRenderContext_QueuePayload80(Context* ctx, const __m128* payload)
 {
     struct Payload { __m128 r[5]; };
     Payload copy = *reinterpret_cast<const Payload*>(payload);
@@ -170,7 +176,7 @@ extern "C" DECOMP_NOINLINE void W7Q_vfunc_28(Context* ctx, const __m128* payload
     Commit_1403DF1B0(sizeof(Cmd));
 }
 
-namespace W7Queued2
+namespace QueuedRenderCmdsExt
 {
 extern "C" void* Clear_14119FFD0(void*, int, size_t);
 extern "C" void* Copy_14119E100(void*, const void*, size_t);
@@ -282,7 +288,7 @@ extern "C" void Exec_1404036C0();
 extern "C" void Exec_140403600(bool);
 extern "C" void Exec_1403F0E90(int);
 }
-using namespace W7Queued2;
+using namespace QueuedRenderCmdsExt;
 
 static FORCEINLINE void CommitLocked(u32 size)
 {
@@ -292,8 +298,9 @@ static FORCEINLINE void CommitLocked(u32 size)
     _InterlockedExchangeAdd64(&g_nCommitTail_1635a7318, static_cast<s64>(head) - static_cast<s64>(tail));
 }
 
-// @decomp va=0x1403cae10 symbol=W7Q_CAE10 status=matched name=sub_1403cae10 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7Q_CAE10(void* unused, bool flag, float a, float b)
+// Queues Exec_1404142F0(flag, a, b) on the render command queue.
+// @decomp va=0x1403cae10 symbol=QueuedRender_PushBoolFloatFloat status=cleaned name=QueuedRender_PushBoolFloatFloat subsys=rendering
+extern "C" DECOMP_NOINLINE void QueuedRender_PushBoolFloatFloat(void* unused, bool flag, float a, float b)
 {
     (void)unused;
     struct Cmd { void (*fn)(bool, float, float); union { u64 raw; struct { bool flag; u8 pad[3]; float a; }; }; union { u64 raw2; float b; }; };
@@ -307,8 +314,9 @@ extern "C" DECOMP_NOINLINE void W7Q_CAE10(void* unused, bool flag, float a, floa
     Commit_1403DF1B0(sizeof(Cmd));
 }
 
-// @decomp va=0x1403ffa70 symbol=W7Q_FFA70 status=matched name=sub_1403ffa70 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7Q_FFA70(const ObjWith190* obj)
+// Queues four ints from obj+0x1A0..+0x1AC to Exec_1403FF3E0.
+// @decomp va=0x1403ffa70 symbol=QueuedRender_Push4Ints status=cleaned name=QueuedRender_Push4Ints subsys=rendering
+extern "C" DECOMP_NOINLINE void QueuedRender_Push4Ints(const ObjWith190* obj)
 {
     int d = obj->d, c0 = obj->c, b = obj->b, a = obj->a;
     struct Cmd { void (*fn)(int, int, int, int); int a, b, c, d; };
@@ -321,8 +329,9 @@ extern "C" DECOMP_NOINLINE void W7Q_FFA70(const ObjWith190* obj)
     Commit_1403DF1B0(sizeof(Cmd));
 }
 
-// @decomp va=0x1403ff350 symbol=W7Q_FF350 status=matched name=sub_1403ff350 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7Q_FF350(const ObjWith190* obj)
+// Queues two ints and two floats from obj+0x190/+0x1A8 to Exec_1403FF2B0.
+// @decomp va=0x1403ff350 symbol=QueuedRender_Push2Ints2Floats status=cleaned name=QueuedRender_Push2Ints2Floats subsys=rendering
+extern "C" DECOMP_NOINLINE void QueuedRender_Push2Ints2Floats(const ObjWith190* obj)
 {
     int d = obj->d, c0 = obj->c;
     float f0 = obj->f0, f1 = obj->f1;
@@ -336,8 +345,9 @@ extern "C" DECOMP_NOINLINE void W7Q_FF350(const ObjWith190* obj)
     Commit_1403DF1B0(sizeof(Cmd));
 }
 
-// @decomp va=0x1403cf7b0 symbol=W7Q_vfunc_179 status=matched name=CMatQueuedRenderContext::vfunc_179 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7Q_vfunc_179(Context* ctx, u32 count, const void* src)
+// Copies count 0x70-byte items into temp ring memory (if outside ring) and queues Exec_1403CF6F0.
+// @decomp va=0x1403cf7b0 symbol=CMatQueuedRenderContext_QueueArray112A status=cleaned name=CMatQueuedRenderContext::QueueArray112A subsys=rendering
+extern "C" DECOMP_NOINLINE void CMatQueuedRenderContext_QueueArray112A(Context* ctx, u32 count, const void* src)
 {
     struct MF { void (*fn)(void*, int, void*); int adj; };
     MF mf = { Exec_1403CF6F0, 0 };
@@ -365,8 +375,9 @@ extern "C" DECOMP_NOINLINE void W7Q_vfunc_179(Context* ctx, u32 count, const voi
     Commit_1403DF1B0(sizeof(Cmd));
 }
 
-// @decomp va=0x1403cf870 symbol=W7Q_vfunc_180 status=matched name=CMatQueuedRenderContext::vfunc_180 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7Q_vfunc_180(Context* ctx, u32 count, const void* src)
+// Copies count 0x70-byte items into temp ring memory (if outside ring) and queues Exec_1403CF750.
+// @decomp va=0x1403cf870 symbol=CMatQueuedRenderContext_QueueArray112B status=cleaned name=CMatQueuedRenderContext::QueueArray112B subsys=rendering
+extern "C" DECOMP_NOINLINE void CMatQueuedRenderContext_QueueArray112B(Context* ctx, u32 count, const void* src)
 {
     struct MF { void (*fn)(void*, int, void*); int adj; };
     MF mf = { Exec_1403CF750, 0 };
@@ -394,8 +405,9 @@ extern "C" DECOMP_NOINLINE void W7Q_vfunc_180(Context* ctx, u32 count, const voi
     Commit_1403DF1B0(sizeof(Cmd));
 }
 
-// @decomp va=0x1403dcf80 symbol=W7Q_DCF80 status=matched name=sub_1403dcf80 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7Q_DCF80(MemBlock* self, bool freeMem)
+// Releases a MemBlock (queueing deferred release and flushing if c != null), optionally frees b, and zeroes fields.
+// @decomp va=0x1403dcf80 symbol=MemBlock_ReleaseAndReset status=cleaned name=MemBlock::ReleaseAndReset subsys=rendering
+extern "C" DECOMP_NOINLINE void MemBlock_ReleaseAndReset(MemBlock* self, bool freeMem)
 {
     if (self->c)
     {

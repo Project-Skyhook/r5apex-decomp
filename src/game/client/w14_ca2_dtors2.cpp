@@ -1,7 +1,7 @@
 // Additional client entity scalar deleting destructor (0x140680000..0x140780000).
 #include "tier0/platform.h"
 
-namespace Dtors2_W14CA2
+namespace ClientEntityDtorsB
 {
 
 struct IMemAlloc
@@ -72,12 +72,12 @@ static FORCEINLINE void* FinishScalarDelete(void* self, u32 flags, size_t sz)
     return self;
 }
 
-} // namespace Dtors2_W14CA2
-using namespace Dtors2_W14CA2;
+} // namespace ClientEntityDtorsB
+using namespace ClientEntityDtorsB;
 
 extern "C" {
 
-// @decomp va=0x1406d70b0 symbol=Ent6D70B0_ScalarDeletingDtor_1406D70B0 status=matched name=sub_1406d70b0 subsys=client_entities
+// @decomp va=0x1406d70b0 symbol=Ent6D70B0_ScalarDeletingDtor_1406D70B0 status=cleaned name=ClientEnt_6D70B0::ScalarDeletingDtor subsys=client_entities
 DECOMP_NOINLINE void* Ent6D70B0_ScalarDeletingDtor_1406D70B0(Ent6D70B0* self, u32 flags)
 {
     void* flagsPtr = &self->m_flags;

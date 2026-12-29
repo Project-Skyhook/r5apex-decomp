@@ -2,7 +2,7 @@
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
-namespace Utl_W13CA2
+namespace ClientUtlTemplates
 {
 
 struct IMemAlloc
@@ -135,24 +135,24 @@ struct ScriptFuncBinding
     }
 };
 
-} // namespace Utl_W13CA2
+} // namespace ClientUtlTemplates
 
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
 
-namespace Utl_W13CA2
+namespace ClientUtlTemplates
 {
 
 extern "C" {
 
-// @decomp va=0x1406b65d0 symbol=UtlMemGrow8_1406B65D0 status=matched name=sub_1406b65d0 subsys=client_entities
-DECOMP_NOINLINE void UtlMemGrow8_1406B65D0(UtlMem64<8>* pMem, s64 num)
+// @decomp va=0x1406b65d0 symbol=CUtlMemory8_Grow status=cleaned name=CUtlMemory<8>::Grow subsys=client_entities
+DECOMP_NOINLINE void CUtlMemory8_Grow(UtlMem64<8>* pMem, s64 num)
 {
     pMem->Grow(num);
 }
 
-// @decomp va=0x140697e40 symbol=UtlVecBinding_AddToTail_140697E40 status=matched name=sub_140697e40 subsys=client_entities
-DECOMP_NOINLINE s32 UtlVecBinding_AddToTail_140697E40(UtlVec64<0x68>* pVec)
+// @decomp va=0x140697e40 symbol=ScriptFuncVec_AddToTail status=cleaned name=CUtlVector<ScriptFuncBinding>::AddToTail subsys=client_entities
+DECOMP_NOINLINE s32 ScriptFuncVec_AddToTail(UtlVec64<0x68>* pVec)
 {
     s32 elem = pVec->m_Size;
     s64 nNewSize = static_cast<s64>(elem + 1);
@@ -166,4 +166,4 @@ DECOMP_NOINLINE s32 UtlVecBinding_AddToTail_140697E40(UtlVec64<0x68>* pVec)
 
 } // extern "C"
 
-} // namespace Utl_W13CA2
+} // namespace ClientUtlTemplates

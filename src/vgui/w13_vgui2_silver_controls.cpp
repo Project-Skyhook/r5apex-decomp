@@ -73,7 +73,7 @@ struct TreeViewClear
     }
 };
 
-// @decomp va=0x140509680 symbol=TreeView_ClearSelection status=matched name=vgui::TreeView::ClearSelection subsys=vgui_and_input
+// @decomp va=0x140509680 symbol=TreeView_ClearSelection status=cleaned name=vgui::TreeView::ClearSelection subsys=vgui_and_input
 extern "C" void TreeView_ClearSelection(TreeViewClear* self)
 {
     self->m_nSelectedCount = 0;

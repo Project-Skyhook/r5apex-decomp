@@ -2,7 +2,7 @@
 #include <intrin.h>
 #include <cstring>
 
-namespace W7QueuedTex
+namespace QueuedTextureCreate
 {
 
 struct CommandBuffer
@@ -138,11 +138,12 @@ extern "C" void Play_1403AB240(CommandBuffer*);
 extern "C" void Exec_1401B3280();
 extern "C" TreeNodeLinks* TreeLinks_1403B2D20(MatTree*, u16);
 
-} // namespace W7QueuedTex
-using namespace W7QueuedTex;
+} // namespace QueuedTextureCreate
+using namespace QueuedTextureCreate;
 
-// @decomp va=0x1403d6a70 symbol=W7Q_TexCreate status=matched name=sub_1403d6a70 subsys=rendering
-extern "C" DECOMP_NOINLINE bool W7Q_TexCreate(TexObj* self, void* vtf, int extra)
+// Translates VTF/texture flags into creation flags, queues GPU texture creation, flushes synchronously, and marks the texture ready.
+// @decomp va=0x1403d6a70 symbol=Texture_QueuedCreate status=cleaned name=CTexture::QueuedCreate subsys=rendering
+extern "C" DECOMP_NOINLINE bool Texture_QueuedCreate(TexObj* self, void* vtf, int extra)
 {
     if (!g_TexCreateEnabled)
         return false;

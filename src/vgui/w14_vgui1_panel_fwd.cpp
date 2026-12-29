@@ -4,7 +4,7 @@
 // Zero-branch VGUI Panel, Label, Frame, and Input forwarding helpers
 // ---------------------------------------------------------------------------
 
-namespace W14PanelFwd
+namespace VguiPanelFwdImpl
 {
 
 struct Color32
@@ -219,63 +219,63 @@ struct PropDesc
     int*      (*GetTarget)(void* obj); // +0x28
 };
 
-} // namespace W14PanelFwd
+} // namespace VguiPanelFwdImpl
 
-using namespace W14PanelFwd;
+using namespace VguiPanelFwdImpl;
 
 extern "C"
 {
-    extern IPanelVGui* g_pVGuiPanel_w14f;
-    extern IInput* g_pVGuiInput_w14f;
-    extern ISurface* g_pVGuiSurface_w14f;
-    extern ISchemeManager* g_pSchemeManager_w14f;
+    extern IPanelVGui* g_pVGuiPanel;
+    extern IInput* g_pVGuiInput;
+    extern ISurface* g_pVGuiSurface;
+    extern ISchemeManager* g_pSchemeManager;
 
-    void w14f_Label_PerformLayout(ButtonStateObj* self);
-    void w14f_Panel_ApplySchemeSettings(AnalogBarObj* self);
-    void w14f_Combo_Vf11Base(NavComboObj* self, int w);
-    void w14f_Combo_SetWidth(NavComboObj* self, int w);
-    int w14f_atoi(const char* s);
+    void vpf_Label_PerformLayout(ButtonStateObj* self);
+    void vpf_Panel_ApplySchemeSettings(AnalogBarObj* self);
+    void vpf_Combo_Vf11Base(NavComboObj* self, int w);
+    void vpf_Combo_SetWidth(NavComboObj* self, int w);
+    int vpf_atoi(const char* s);
 }
 
-// @decomp va=0x1404c85f0 symbol=W14F_Panel_HasFocus status=matched name=shared_vfunc_4c85f0 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE bool W14F_Panel_HasFocus(PanelBase* self)
+// @decomp va=0x1404c85f0 symbol=VGuiPanel_HasFocus status=cleaned name=vgui::Panel::HasFocus subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE bool VGuiPanel_HasFocus(PanelBase* self)
 {
-    u64 focus = g_pVGuiInput_w14f->GetFocus();
+    u64 focus = g_pVGuiInput->GetFocus();
     return focus == self->GetVPanel();
 }
 
-// @decomp va=0x1404a75d0 symbol=W14F_Panel_RequestFocus status=matched name=shared_vfunc_4a75d0 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14F_Panel_RequestFocus(PanelBase* self)
+// @decomp va=0x1404a75d0 symbol=VGuiPanel_RequestFocus status=cleaned name=vgui::Panel::RequestFocus subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_RequestFocus(PanelBase* self)
 {
-    ISurface* s = g_pVGuiSurface_w14f;
+    ISurface* s = g_pVGuiSurface;
     s->SetModalPanel(self->GetVPanel(), true);
 }
 
-// @decomp va=0x1404be500 symbol=W14F_GuiMessageBox_vf307 status=matched name=vgui::GuiMessageBox::vfunc_307 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14F_GuiMessageBox_vf307(LabelBase* self)
+// @decomp va=0x1404be500 symbol=GuiMessageBox_SetAppModal status=cleaned name=vgui::GuiMessageBox::SetAppModal subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void GuiMessageBox_SetAppModal(LabelBase* self)
 {
     self->Vf9a0();
-    IInput* inp = g_pVGuiInput_w14f;
+    IInput* inp = g_pVGuiInput;
     inp->SetAppModalSurface(self->GetVPanel());
 }
 
-// @decomp va=0x14049c660 symbol=W14F_BuildModeNavCombo_vf11 status=matched name=CBuildModeNavCombo::vfunc_11 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14F_BuildModeNavCombo_vf11(NavComboObj* self, int w)
+// @decomp va=0x14049c660 symbol=CBuildModeNavCombo_SetSize status=cleaned name=CBuildModeNavCombo::vfunc_11 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void CBuildModeNavCombo_SetSize(NavComboObj* self, int w)
 {
-    w14f_Combo_Vf11Base(self, w);
+    vpf_Combo_Vf11Base(self, w);
     self->Vf458();
     int cw, ch;
-    IPanelVGui* p = g_pVGuiPanel_w14f;
+    IPanelVGui* p = g_pVGuiPanel;
     p->GetSize(self->m_pChild778->GetVPanel(), cw, ch);
-    w14f_Combo_SetWidth(self, w - cw);
+    vpf_Combo_SetWidth(self, w - cw);
 }
 
-// @decomp va=0x1404ce730 symbol=W14F_ProportionalIntProperty_InitFromDefault status=matched name=CProportionalIntProperty::InitFromDefault subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14F_ProportionalIntProperty_InitFromDefault(void* self, PanelBase* panel, PropDesc* prop)
+// @decomp va=0x1404ce730 symbol=ProportionalIntProperty_InitFromDefault status=cleaned name=CProportionalIntProperty::InitFromDefault subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void ProportionalIntProperty_InitFromDefault(void* self, PanelBase* panel, PropDesc* prop)
 {
     (void)self;
     int* pVal = prop->GetTarget(panel);
-    int val = w14f_atoi(prop->defaultVal);
-    ISchemeManager* sm = g_pSchemeManager_w14f;
+    int val = vpf_atoi(prop->defaultVal);
+    ISchemeManager* sm = g_pSchemeManager;
     *pVal = sm->GetProportionalScaledValueEx(panel->GetScheme(), val);
 }

@@ -2,7 +2,7 @@
 
 #include "tier0/platform.h"
 
-namespace PhysAllocW13B3
+namespace PhysContainerTeardownImpl
 {
     struct IMemAlloc
     {
@@ -65,10 +65,10 @@ namespace PhysAllocW13B3
     };
 }
 
-using namespace PhysAllocW13B3;
+using namespace PhysContainerTeardownImpl;
 
-// @decomp va=0x1405a81d0 symbol=Obj5a81d0_Dtor_5a81d0 status=matched name=sub_1405a81d0 subsys=physics
-extern "C" DECOMP_NOINLINE void Obj5a81d0_Dtor_5a81d0(Obj5a81d0* __restrict self)
+// @decomp va=0x1405a81d0 symbol=PhysPtrVector_Dtor status=cleaned name=sub_1405a81d0 subsys=physics
+extern "C" DECOMP_NOINLINE void PhysPtrVector_Dtor(Obj5a81d0* __restrict self)
 {
     for (s32 i = 0; i < self->m_size; ++i)
         FreeSized_14117fcf0(self->m_mem.m_pMemory[i], 1);
@@ -77,8 +77,8 @@ extern "C" DECOMP_NOINLINE void Obj5a81d0_Dtor_5a81d0(Obj5a81d0* __restrict self
     self->m_mem.Purge();
 }
 
-// @decomp va=0x14059a070 symbol=Obj59a070_Dtor_59a070 status=matched name=sub_14059a070 subsys=physics
-extern "C" DECOMP_NOINLINE void Obj59a070_Dtor_59a070(Obj59a070* __restrict self)
+// @decomp va=0x14059a070 symbol=PhysContainer_Dtor status=cleaned name=sub_14059a070 subsys=physics
+extern "C" DECOMP_NOINLINE void PhysContainer_Dtor(Obj59a070* __restrict self)
 {
     Fn_14059a120(self, 0);
     Fn_14059a460(self->sub20);

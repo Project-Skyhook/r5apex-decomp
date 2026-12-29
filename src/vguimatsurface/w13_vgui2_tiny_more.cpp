@@ -20,8 +20,8 @@ struct CInputWin32TM
     InputCtxTM* m_pContexts;     // +0x948
 };
 
-// @decomp va=0x140521de0 symbol=CInputWin32_vfunc_72 status=matched name=CInputWin32::vfunc_72 subsys=vgui_and_input
-extern "C" uint8_t CInputWin32_vfunc_72(CInputWin32TM* self)
+// @decomp va=0x140521de0 symbol=CInputWin32_GetContextFlag559 status=cleaned name=CInputWin32::vfunc_72 subsys=vgui_and_input
+extern "C" uint8_t CInputWin32_GetContextFlag559(CInputWin32TM* self)
 {
     int idx = self->m_hContext;
     InputCtxTM* ctx = (idx == -1) ? (InputCtxTM*)&self->m_DefaultCtx : &self->m_pContexts[idx];

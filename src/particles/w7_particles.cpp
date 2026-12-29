@@ -20,7 +20,8 @@ extern "C" void operator_delete_sized(void* ptr, size_t sz);
 extern "C" void* g_pVTable_CGameRulesProxy;
 extern "C" void* g_pGameRulesProxySingleton;
 
-// @decomp va=0x140bb2ab0 symbol=CGameRulesProxy_ScalarDtor status=matched name=CGameRulesProxy::vfunc_1 subsys=particles
+// Scalar deleting destructor for CGameRulesProxy; clears singleton pointer if matching and frees memory (sized delete 0xB10 if flag 4 set).
+// @decomp va=0x140bb2ab0 symbol=CGameRulesProxy_ScalarDtor status=cleaned name=CGameRulesProxy::ScalarDeletingDtor subsys=particles
 extern "C" DECOMP_NOINLINE void* CGameRulesProxy_ScalarDtor(void* self, u32 flags)
 {
     *(void**)self = &g_pVTable_CGameRulesProxy;

@@ -3,7 +3,7 @@
 
 #include "tier0/platform.h"
 
-namespace W9SqApi
+namespace SquirrelApiImpl
 {
     struct SQRefCounted
     {
@@ -112,7 +112,7 @@ namespace W9SqApi
     void sq_pushstring(SQVM* v, const char* s, s32 len);
     void sq_newslot(SQVM* v, s32 idx);
 
-    // @decomp va=0x1410618a0 symbol=sq_compilebuffer status=matched name=sq_compilebuffer subsys=squirrel_vm
+    // @decomp va=0x1410618a0 symbol=sq_compilebuffer status=cleaned name=sq_compilebuffer subsys=squirrel_vm
     extern "C" DECOMP_NOINLINE s32 sq_compilebuffer(SQVM* v, const char* s, u64 size, s32 raiseError, u8 b)
     {
         SQVM_AllocCompileBuffer(v, s, size, b);
@@ -153,7 +153,7 @@ namespace W9SqApi
         SQVM* m_v;
     };
 
-    // @decomp va=0x1410572a0 symbol=CSquirrelVM_RegisterConstant status=matched name=CSquirrelVM__RegisterConstant subsys=squirrel_vm
+    // @decomp va=0x1410572a0 symbol=CSquirrelVM_RegisterConstant status=cleaned name=CSquirrelVM::RegisterConstant subsys=squirrel_vm
     extern "C" DECOMP_NOINLINE void CSquirrelVM_RegisterConstant(CSquirrelVM* self, const char* name, s32 val)
     {
         SQVM* v = self->m_v;

@@ -8,12 +8,12 @@ extern "C"
     extern void* g_pKeyValuesSystem_141F105C0;
 }
 
-namespace W14CB2_Leaf2
+namespace ClientColorAndGridList
 {
 
 struct Color4 { u8 r, g, b, a; };
 
-// @decomp va=0x1409084d0 symbol=?DescribeColor@W14CB2_Leaf2@@YAXPEAX00HPEBUColor4@1@1@Z status=matched name=sub_1409084d0 subsys=client_entities
+// @decomp va=0x1409084d0 symbol=?DescribeColor@ClientColorAndGridList@@YAXPEAX00HPEBUColor4@1@1@Z status=cleaned name=DescribeColor subsys=client_entities
 DECOMP_NOINLINE void DescribeColor(void* a, void* b, void* c, s32 same, const Color4* net, const Color4* pred)
 {
     if (!same)
@@ -62,7 +62,7 @@ struct GridButtonListPanel
     void OnSelectionChanged();
 };
 
-// @decomp va=0x14092fd20 symbol=?OnSelectionChanged@GridButtonListPanel@W14CB2_Leaf2@@QEAAXXZ status=matched name=GridButtonListPanel::vfunc_110 subsys=client_entities
+// @decomp va=0x14092fd20 symbol=?OnSelectionChanged@GridButtonListPanel@ClientColorAndGridList@@QEAAXXZ status=cleaned name=GridButtonListPanel::OnSelectionChanged subsys=client_entities
 DECOMP_NOINLINE void GridButtonListPanel::OnSelectionChanged()
 {
     IKeyValuesSystem* kvSys = (IKeyValuesSystem*)&g_pKeyValuesSystem_141F105C0;
@@ -92,4 +92,4 @@ DECOMP_NOINLINE void GridButtonListPanel::OnSelectionChanged()
     (*(PostFn**)this)[0x1c0 / 8](this, kv);
 }
 
-} // namespace W14CB2_Leaf2
+} // namespace ClientColorAndGridList

@@ -3,7 +3,7 @@
 #include "tier0/platform.h"
 #include <string.h>
 
-namespace W13Exact
+namespace EntityAnimHelpers
 {
 
 struct GlobalVars
@@ -114,12 +114,13 @@ extern "C"
     extern const char* GetEntClassname_1407DC230(void* self);
 }
 
-} // namespace W13Exact
+} // namespace EntityAnimHelpers
 
-// @decomp va=0x1407fa250 symbol=W13_GetCastName status=matched name=sub_1407fa250 subsys=animation
-extern "C" void* W13_GetCastName(void* pObj)
+// Dynamically casts pObj and returns its string pointer at +0xAA0, or the empty default string on failure.
+// @decomp va=0x1407fa250 symbol=Entity_GetCastName status=cleaned name=Entity_GetCastName subsys=animation
+extern "C" void* Entity_GetCastName(void* pObj)
 {
-    using namespace W13Exact;
+    using namespace EntityAnimHelpers;
     CastEntity* ent = static_cast<CastEntity*>(
         DynamicCast_14119FA5C(pObj, 0, &g_RttiSrc_142888A58, &g_RttiDst_142888D08, 0));
     if (!ent)
@@ -132,10 +133,11 @@ extern "C" void* W13_GetCastName(void* pObj)
     return &g_szDefault_141324120;
 }
 
-// @decomp va=0x1407d5720 symbol=W13_ClearMaskBit status=matched name=sub_1407d5720 subsys=animation
-extern "C" void W13_ClearMaskBit(W13Exact::BitMaskEntity* self, s32 bit)
+// Clears a bit in the entity's mask field (+0x314) and stamps the current tick (+0x2EC).
+// @decomp va=0x1407d5720 symbol=C_BaseEntity_ClearMaskBit status=cleaned name=C_BaseEntity::ClearMaskBit subsys=animation
+extern "C" void C_BaseEntity_ClearMaskBit(EntityAnimHelpers::BitMaskEntity* self, s32 bit)
 {
-    using namespace W13Exact;
+    using namespace EntityAnimHelpers;
     if (static_cast<u32>(bit) <= 0x80u)
     {
         self->m_nMask &= ~(1 << bit);
@@ -145,10 +147,11 @@ extern "C" void W13_ClearMaskBit(W13Exact::BitMaskEntity* self, s32 bit)
     Warning_1408DDB70("Bit out of range", 0x80);
 }
 
-// @decomp va=0x1407d56e0 symbol=W13_SetMaskBit status=matched name=sub_1407d56e0 subsys=animation
-extern "C" void W13_SetMaskBit(W13Exact::BitMaskEntity* self, s32 bit)
+// Sets a bit in the entity's mask field (+0x314) and stamps the current tick (+0x2EC).
+// @decomp va=0x1407d56e0 symbol=C_BaseEntity_SetMaskBit status=cleaned name=C_BaseEntity::SetMaskBit subsys=animation
+extern "C" void C_BaseEntity_SetMaskBit(EntityAnimHelpers::BitMaskEntity* self, s32 bit)
 {
-    using namespace W13Exact;
+    using namespace EntityAnimHelpers;
     if (static_cast<u32>(bit) <= 0x80u)
     {
         self->m_nMask |= (1 << bit);
@@ -158,10 +161,11 @@ extern "C" void W13_SetMaskBit(W13Exact::BitMaskEntity* self, s32 bit)
     Warning_1408DDB70("Bit out of range", 0x80);
 }
 
-// @decomp va=0x1407caa50 symbol=W13_GetBodyGroupCount status=matched name=sub_1407caa50 subsys=animation
-extern "C" s32 W13_GetBodyGroupCount(W13Exact::BodyGroupEnt* self, s32 group)
+// Ensures the studio model wrapper is initialized and returns the model count for the given bodygroup index.
+// @decomp va=0x1407caa50 symbol=C_BaseAnimating_GetBodyGroupCount status=cleaned name=C_BaseAnimating::GetBodyGroupCount subsys=animation
+extern "C" s32 C_BaseAnimating_GetBodyGroupCount(EntityAnimHelpers::BodyGroupEnt* self, s32 group)
 {
-    using namespace W13Exact;
+    using namespace EntityAnimHelpers;
     if (!self->m_pWrap)
     {
         using GetMdlFn = void* (*)(void*);
@@ -180,10 +184,11 @@ extern "C" s32 W13_GetBodyGroupCount(W13Exact::BodyGroupEnt* self, s32 group)
     return -1;
 }
 
-// @decomp va=0x1407ecb90 symbol=W13_RegisterSlotEntry status=matched name=sub_1407ecb90 subsys=animation
-extern "C" void W13_RegisterSlotEntry(s32 idx, const char* szA, const char* szB)
+// Registers a file/precache pair in the 32-entry global slot table after verifying the first file exists.
+// @decomp va=0x1407ecb90 symbol=Precache_RegisterSlotEntry status=cleaned name=Precache_RegisterSlotEntry subsys=animation
+extern "C" void Precache_RegisterSlotEntry(s32 idx, const char* szA, const char* szB)
 {
-    using namespace W13Exact;
+    using namespace EntityAnimHelpers;
     if (static_cast<u32>(idx) <= 0x1Fu)
     {
         SlotEntry101* entry = &g_SlotTable_16859B610[idx];
@@ -214,10 +219,11 @@ extern "C" void W13_RegisterSlotEntry(s32 idx, const char* szA, const char* szB)
     Warning_1408DDB70("Invalid slot index");
 }
 
-// @decomp va=0x1407d6410 symbol=W13_GetEntKeyValueString status=matched name=sub_1407d6410 subsys=animation
-extern "C" const char* W13_GetEntKeyValueString(void* self, const char* key)
+// Reads a keyvalue string into a shared static buffer, rejecting protected keys (model, texture, effect_name).
+// @decomp va=0x1407d6410 symbol=C_BaseEntity_GetKeyValueString status=cleaned name=C_BaseEntity::GetKeyValueString subsys=animation
+extern "C" const char* C_BaseEntity_GetKeyValueString(void* self, const char* key)
 {
-    using namespace W13Exact;
+    using namespace EntityAnimHelpers;
     if (strcmp(key, "model") == 0)
     {
         Warning_1408DDB70("Cannot read model");

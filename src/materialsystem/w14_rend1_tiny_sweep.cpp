@@ -2,7 +2,7 @@
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
-namespace W14TinySweep
+namespace RenderCtxSmallOps
 {
 
 __declspec(align(16)) struct Mat4x4A
@@ -48,11 +48,12 @@ extern s32 g_IbStats_14d3fc4d8[];
 void __fastcall PopMatStack_14040A120(s32 idx);
 }
 
-} // namespace W14TinySweep
+} // namespace RenderCtxSmallOps
 
-using namespace W14TinySweep;
+using namespace RenderCtxSmallOps;
 
-// @decomp va=0x1403da740 symbol=Tex_Vfunc43_1403DA740 status=matched name=CTexture::vfunc_43 subsys=rendering
+// Returns the texture handle at frame index idx, or 0 if out of range or backing array is null.
+// @decomp va=0x1403da740 symbol=Tex_Vfunc43_1403DA740 status=cleaned name=CTexture::GetTextureHandleAtFrame subsys=rendering
 extern "C" DECOMP_NOINLINE u16 Tex_Vfunc43_1403DA740(TexObj43* self, s32 idx)
 {
     if (idx >= self->m_nCount38)
@@ -62,7 +63,8 @@ extern "C" DECOMP_NOINLINE u16 Tex_Vfunc43_1403DA740(TexObj43* self, s32 idx)
     return self->m_pArr48[idx];
 }
 
-// @decomp va=0x1403d0d40 symbol=Ctx_Vfunc57_1403D0D40 status=matched name=CMatRenderContext::vfunc_57 subsys=rendering
+// Marks matrix mode idx dirty, pops its stack depth, and triggers modelview stack update when idx==0.
+// @decomp va=0x1403d0d40 symbol=Ctx_Vfunc57_1403D0D40 status=cleaned name=CMatRenderContext::PopMatrix subsys=rendering
 extern "C" DECOMP_NOINLINE void Ctx_Vfunc57_1403D0D40(void* self, s32 idx)
 {
     (void)self;
@@ -72,14 +74,16 @@ extern "C" DECOMP_NOINLINE void Ctx_Vfunc57_1403D0D40(void* self, s32 idx)
         PopMatStack_14040A120(3);
 }
 
-// @decomp va=0x1403d44a0 symbol=Ctx_Vfunc74_1403D44A0 status=matched name=CMatRenderContext::vfunc_74 subsys=rendering
+// Clears 4 pixel shader SRV bindings starting at slot 0x2B.
+// @decomp va=0x1403d44a0 symbol=Ctx_Vfunc74_1403D44A0 status=cleaned name=CMatRenderContext::ClearPSShaderResources43 subsys=rendering
 extern "C" DECOMP_NOINLINE void Ctx_Vfunc74_1403D44A0()
 {
     void* nulls[4] = { nullptr, nullptr, nullptr, nullptr };
     g_pImmediateContext_14d3f7f10->vtbl->PSSetShaderResources(g_pImmediateContext_14d3f7f10, 0x2B, 4, nulls);
 }
 
-// @decomp va=0x140410c70 symbol=MapSrgbFormat_140410C70 status=matched name=sub_140410c70 subsys=rendering
+// Maps an engine image format index to DXGI format, promoting to sRGB variants when flag 0x20000 is set.
+// @decomp va=0x140410c70 symbol=MapSrgbFormat_140410C70 status=cleaned name=MapSrgbFormat subsys=rendering
 extern "C" DECOMP_NOINLINE u32 MapSrgbFormat_140410C70(s32 fmtIdx, u32 flags)
 {
     u32 f = g_FmtMap_14130adc0[fmtIdx];
@@ -97,7 +101,8 @@ extern "C" DECOMP_NOINLINE u32 MapSrgbFormat_140410C70(s32 fmtIdx, u32 flags)
     return f;
 }
 
-// @decomp va=0x1403d0750 symbol=Ctx_Vfunc88_1403D0750 status=matched name=CMatRenderContext::vfunc_88 subsys=rendering
+// Unmaps the dynamic index buffer and updates byte/stat counters aligned up to 2 indices.
+// @decomp va=0x1403d0750 symbol=Ctx_Vfunc88_1403D0750 status=cleaned name=CMatRenderContext::UnlockIndexBuffer subsys=rendering
 extern "C" DECOMP_NOINLINE void Ctx_Vfunc88_1403D0750(void* self, u32 count)
 {
     (void)self;
@@ -108,7 +113,8 @@ extern "C" DECOMP_NOINLINE void Ctx_Vfunc88_1403D0750(void* self, u32 count)
     g_IbStats_14d3fc4d8[g_IbFrameMap_1671fcfb8[g_nIbFrame_1671fcff8]] -= aligned;
 }
 
-// @decomp va=0x1403d0de0 symbol=Ctx_Vfunc60_1403D0DE0 status=matched name=CMatRenderContext::vfunc_60 subsys=rendering
+// Marks matrix mode idx dirty and stores *m at the top of its matrix stack slot.
+// @decomp va=0x1403d0de0 symbol=Ctx_Vfunc60_1403D0DE0 status=cleaned name=CMatRenderContext::LoadMatrix subsys=rendering
 extern "C" DECOMP_NOINLINE void Ctx_Vfunc60_1403D0DE0(void* self, s32 idx, const Mat4x4A* m)
 {
     (void)self;

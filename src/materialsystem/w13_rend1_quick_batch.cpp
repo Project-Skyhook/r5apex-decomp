@@ -1,7 +1,7 @@
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
-namespace W13RendQuick
+namespace BufferLock
 {
 
 struct ID3D11Resource;
@@ -33,11 +33,12 @@ extern u32 g_nIbLockNullCount_1696A9FEC;
 extern u32 g_nIbLockFailCount_1696A9FE4;
 }
 
-} // namespace W13RendQuick
+} // namespace BufferLock
 
-using namespace W13RendQuick;
+using namespace BufferLock;
 
-// @decomp va=0x140407de0 symbol=LockVertexBuffer_140407DE0 status=matched name=sub_140407de0 subsys=rendering
+// Maps a D3D11 vertex buffer (DISCARD when offset==0 && bNoOverwrite, else NO_OVERWRITE) and returns the offset byte pointer.
+// @decomp va=0x140407de0 symbol=LockVertexBuffer_140407DE0 status=cleaned name=LockVertexBuffer subsys=rendering
 extern "C" DECOMP_NOINLINE void* LockVertexBuffer_140407DE0(ID3D11Resource* pRes, u32 offset, u8 bNoOverwrite)
 {
     s32 mapType = (offset == 0 && bNoOverwrite) ? 4 : 5;
@@ -55,7 +56,8 @@ extern "C" DECOMP_NOINLINE void* LockVertexBuffer_140407DE0(ID3D11Resource* pRes
     return nullptr;
 }
 
-// @decomp va=0x140407e70 symbol=LockIndexBuffer_140407E70 status=matched name=sub_140407e70 subsys=rendering
+// Maps a D3D11 index buffer (DISCARD when offset==0 && bNoOverwrite, else NO_OVERWRITE) and returns the offset u16 pointer.
+// @decomp va=0x140407e70 symbol=LockIndexBuffer_140407E70 status=cleaned name=LockIndexBuffer subsys=rendering
 extern "C" DECOMP_NOINLINE void* LockIndexBuffer_140407E70(ID3D11Resource* pRes, u32 offset, u8 bNoOverwrite)
 {
     s32 mapType = (offset == 0 && bNoOverwrite) ? 4 : 5;

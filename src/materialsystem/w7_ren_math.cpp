@@ -4,7 +4,7 @@
 #include <emmintrin.h>
 #include <cmath>
 
-namespace W7RenMath
+namespace JsonTypeNames
 {
 
 struct Vec3 { float x, y, z; };
@@ -35,10 +35,11 @@ extern "C" float g_offB_141989dd4[3];
 extern "C" u32 g_dirtyFlags_141989d64;
 
 }
-using namespace W7RenMath;
+using namespace JsonTypeNames;
 
-// @decomp va=0x1404449e0 symbol=W7_JsonTypeName status=matched name=sub_1404449e0 subsys=rendering
-extern "C" DECOMP_NOINLINE const char* W7_JsonTypeName(u32 mask)
+// Maps a JSON type bitmask (with bit 12 indicating array-of-type) to its human-readable description string.
+// @decomp va=0x1404449e0 symbol=Json_GetTypeName status=cleaned name=Json_GetTypeName subsys=rendering
+extern "C" DECOMP_NOINLINE const char* Json_GetTypeName(u32 mask)
 {
     unsigned long idx;
     u32 scalar = mask & ~(1u << 12);

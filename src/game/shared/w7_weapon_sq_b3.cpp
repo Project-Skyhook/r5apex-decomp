@@ -1,68 +1,58 @@
 // @decomp-flags /fp:precise
-// Shared weapon Squirrel networked setters with validation and handle assignment.
+// Shared weapon Squirrel networked setters with bounds validation.
 
 #include "vscript/script_numeric.h"
 #include <intrin.h>
 
 using namespace ScriptNumeric;
 
-struct CEdictFlags_WSB3
+struct CEdictFlags
 {
     u8 pad00[0x40];
     volatile short m_Flags[1]; // +0x40
 };
 
-struct CGlobals_WSB3
+struct CGlobalVars
 {
     u8 pad00[0x28];
-    f32 curtime;               // +0x28
+    f32 curtime;            // +0x28
     u8 pad2c[0x4c];
-    CEdictFlags_WSB3* m_pEdicts; // +0x78
+    CEdictFlags* m_pEdicts; // +0x78
 };
 
-struct CLimit_10284e0
+struct CLimitConfig
 {
     u8 pad00[0x10];
     s32 maxVal; // +0x10
 };
 
-struct CEntInfo_WSB3
-{
-    void* m_pEntity;
-    u32 m_Serial;
-    u8 pad0c[0x24];
-}; // 0x30
-
-struct NetworkChangeListener_WSB3
+struct NetworkChangeListener
 {
     virtual void NetworkStateChanged(void* field) = 0;
 };
 
-extern "C" CGlobals_WSB3* g_pGlobals_WSB3;
-extern "C" CLimit_10284e0* g_pLimit_10284e0;
-extern "C" CEntInfo_WSB3 g_EntList_WSB3[];
-extern "C" void* g_TypeDesc_1022090;
-extern "C" void* SQ_GetInstance_141056980(VM* vm, const Value* arg, void* typeDesc);
-extern "C" void LogWarning_1408ddb70(const char* fmt, ...);
-extern "C" const char g_Err_10284e0[];
-extern "C" const char g_Err_10286c0[];
-extern "C" const char g_Err_fe2580[];
-extern "C" const char g_Err_fe29e0[];
+extern "C" CGlobalVars* g_pGlobals;
+extern "C" CLimitConfig* g_pMaxValLimit;
+extern "C" void ScriptLogWarning(const char* fmt, ...);
+extern "C" const char g_ErrBoundedMax[];
+extern "C" const char g_ErrNonNegInt[];
+extern "C" const char g_ErrByteRange[];
+extern "C" const char g_ErrBoundedInt4[];
 
 template<typename T>
-static FORCEINLINE T* KeepPtr_WSB3(T* p)
+static FORCEINLINE T* KeepPtr(T* p)
 {
     return reinterpret_cast<T*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(p))));
 }
 
-static FORCEINLINE void MarkChanged_WSB3(u8* ent)
+static FORCEINLINE void MarkEdictChanged(u8* ent)
 {
     s16 idx = *reinterpret_cast<s16*>(ent + 0x58);
     if (idx != -1)
-        _InterlockedOr16(&g_pGlobals_WSB3->m_pEdicts->m_Flags[idx], 0x200);
+        _InterlockedOr16(&g_pGlobals->m_pEdicts->m_Flags[idx], 0x200);
 }
 
-static FORCEINLINE s32 FinishVoid_WSB3(VM* vm)
+static FORCEINLINE s32 FinishVoid(VM* vm)
 {
     SharedState* shared = vm->shared;
     if (!shared->hasError)
@@ -71,43 +61,37 @@ static FORCEINLINE s32 FinishVoid_WSB3(VM* vm)
     return -1;
 }
 
-static FORCEINLINE void* Resolve_WSB3(u32 h)
-{
-    if (h == 0xffffffffu)
-        return nullptr;
-    CEntInfo_WSB3* info = &g_EntList_WSB3[h & 0xffffu];
-    return (info->m_Serial == (h >> 16)) ? info->m_pEntity : nullptr;
-}
-
-// @decomp va=0x141025ed0 symbol=SQ_StampCurTime_1025ed0 status=matched subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_StampCurTime_1025ed0(VM* vm)
+// Stamps g_pGlobals->curtime into networked float at +0x144C and notifies the listener at +0x1340.
+// @decomp va=0x141025ed0 symbol=SQ_Weapon_StampCurTime144C status=cleaned name=SQ_Weapon_StampCurTime144C subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE s32 SQ_Weapon_StampCurTime144C(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
         return -1;
-    f32 now = g_pGlobals_WSB3->curtime;
+    f32 now = g_pGlobals->curtime;
     struct Entity { u8 reserved[0x144c]; f32 field; };
     auto* entity = static_cast<Entity*>(raw);
     if (entity->field != now)
     {
-        auto* listener = reinterpret_cast<NetworkChangeListener_WSB3*>(entity->reserved + 0x1340);
-        listener->NetworkStateChanged(&KeepPtr_WSB3(entity)->field);
+        auto* listener = reinterpret_cast<NetworkChangeListener*>(entity->reserved + 0x1340);
+        listener->NetworkStateChanged(&KeepPtr(entity)->field);
         entity->field = now;
     }
-    return FinishVoid_WSB3(vm);
+    return FinishVoid(vm);
 }
 
-// @decomp va=0x1410284e0 symbol=SQ_SetBoundedMax_10284e0 status=matched subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_SetBoundedMax_10284e0(VM* vm)
+// Validates val in [-1, g_pMaxValLimit->maxVal) and stores it at networked field +0xB38.
+// @decomp va=0x1410284e0 symbol=SQ_Weapon_SetBoundedMaxB38 status=cleaned name=SQ_Weapon_SetBoundedMaxB38 subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetBoundedMaxB38(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
         return -1;
     const Value& arg = vm->args[1];
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
-    if (val < -1 || val >= g_pLimit_10284e0->maxVal)
+    if (val < -1 || val >= g_pMaxValLimit->maxVal)
     {
-        LogWarning_1408ddb70(g_Err_10284e0);
+        ScriptLogWarning(g_ErrBoundedMax);
     }
     else
     {
@@ -115,15 +99,16 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetBoundedMax_10284e0(VM* vm)
         s32* field = reinterpret_cast<s32*>(ent + 0xb38);
         if (*field != val)
         {
-            MarkChanged_WSB3(ent);
+            MarkEdictChanged(ent);
             *field = val;
         }
     }
-    return FinishVoid_WSB3(vm);
+    return FinishVoid(vm);
 }
 
-// @decomp va=0x1410286c0 symbol=SQ_SetNonNegInt_10286c0 status=matched subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_SetNonNegInt_10286c0(VM* vm)
+// Validates val >= 0 and updates networked field +0x155C when guard field +0x1560 is zero.
+// @decomp va=0x1410286c0 symbol=SQ_Weapon_SetNonNegInt155C status=cleaned name=SQ_Weapon_SetNonNegInt155C subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetNonNegInt155C(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
@@ -132,7 +117,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetNonNegInt_10286c0(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0)
     {
-        LogWarning_1408ddb70(g_Err_10286c0);
+        ScriptLogWarning(g_ErrNonNegInt);
     }
     else
     {
@@ -142,16 +127,17 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetNonNegInt_10286c0(VM* vm)
             s32* field = reinterpret_cast<s32*>(ent + 0x155c);
             if (*field != val)
             {
-                MarkChanged_WSB3(ent);
+                MarkEdictChanged(ent);
                 *field = val;
             }
         }
     }
-    return FinishVoid_WSB3(vm);
+    return FinishVoid(vm);
 }
 
-// @decomp va=0x140fe2580 symbol=SQ_SetByteRange_fe2580 status=matched subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_SetByteRange_fe2580(VM* vm)
+// Validates val in [0, 255] and stores it at networked field +0x1218.
+// @decomp va=0x140fe2580 symbol=SQ_Weapon_SetByteRange1218 status=cleaned name=SQ_Weapon_SetByteRange1218 subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetByteRange1218(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
@@ -160,7 +146,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetByteRange_fe2580(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0 || val > 255)
     {
-        LogWarning_1408ddb70(g_Err_fe2580, val);
+        ScriptLogWarning(g_ErrByteRange, val);
     }
     else
     {
@@ -168,15 +154,16 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetByteRange_fe2580(VM* vm)
         s32* field = reinterpret_cast<s32*>(ent + 0x1218);
         if (*field != val)
         {
-            MarkChanged_WSB3(ent);
+            MarkEdictChanged(ent);
             *field = val;
         }
     }
-    return FinishVoid_WSB3(vm);
+    return FinishVoid(vm);
 }
 
-// @decomp va=0x140fe29e0 symbol=SQ_SetBoundedInt4_fe29e0 status=matched subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_SetBoundedInt4_fe29e0(VM* vm)
+// Validates val in [0, 4] and stores it at networked field +0x1214.
+// @decomp va=0x140fe29e0 symbol=SQ_Weapon_SetBoundedInt4_1214 status=cleaned name=SQ_Weapon_SetBoundedInt4_1214 subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetBoundedInt4_1214(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
@@ -185,7 +172,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetBoundedInt4_fe29e0(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0 || val > 4)
     {
-        LogWarning_1408ddb70(g_Err_fe29e0, 4);
+        ScriptLogWarning(g_ErrBoundedInt4, 4);
     }
     else
     {
@@ -193,9 +180,9 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetBoundedInt4_fe29e0(VM* vm)
         s32* field = reinterpret_cast<s32*>(ent + 0x1214);
         if (*field != val)
         {
-            MarkChanged_WSB3(ent);
+            MarkEdictChanged(ent);
             *field = val;
         }
     }
-    return FinishVoid_WSB3(vm);
+    return FinishVoid(vm);
 }

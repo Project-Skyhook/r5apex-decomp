@@ -3,7 +3,7 @@
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
-namespace W12Mixed
+namespace ClientCommonInputReg
 {
 struct SQRefCounted
 {
@@ -96,57 +96,57 @@ struct alignas(16) ScriptFuncBindingDyn : ScriptFuncBinding
     ScriptFuncBindingDyn();
     ~ScriptFuncBindingDyn();
 };
-} // namespace W12Mixed
+} // namespace ClientCommonInputReg
 
-using namespace W12Mixed;
+using namespace ClientCommonInputReg;
 
 extern "C"
 {
-    SQString* W12M_str_create(void* pTable, const char* s, s32 len);
-    void W12M_newslot(SQVM* v, s32 idx);
-    void W12M_utlmem_init(ParamVec* v, int nGrow, s64 nInit);
-    void W12M_vec_reserve(ParamVec* v, int n);
-    void W12M_vec_grow(ParamVec* v, s64 num);
-    void W12M_reg_func(CSquirrelVM* vm, void* b, u32 r8, bool r9, bool bFlag);
+    SQString* SQ_CreateString(void* pTable, const char* s, s32 len);
+    void SQ_NewSlot(SQVM* v, s32 idx);
+    void UtlMem_Init(ParamVec* v, int nGrow, s64 nInit);
+    void ScriptVec_Reserve(ParamVec* v, int n);
+    void ScriptVec_Grow(ParamVec* v, s64 num);
+    void Script_RegisterFunc(CSquirrelVM* vm, void* b, u32 r8, bool r9, bool bFlag);
     extern CSquirrelVM* g_W12M_VM_14D4D9700;
-    void W12M_sub_140783060(CSquirrelVM* vm);
-    void W12M_ad_1407A60D0();
-    void W12M_ad_1407A6180();
-    void W12M_ad_1407A6210();
-    void W12M_ad_1407A62A0();
-    void W12M_ad_1407A6340();
-    void W12M_ad_1407A63D0();
-    void W12M_ad_1407A6460();
-    void W12M_ad_1407A6500();
-    void W12M_ad_1407A65D0();
-    void W12M_ad_1407A6710();
-    void W12M_ad_1407A6750();
-    void W12M_ad_1407A6790();
-    void W12M_ad_1407AE310();
-    void W12M_ad_1407AE350();
-    void W12M_ad_1407AE430();
-    void W12M_ad_1407AE4E0();
-    void W12M_ad_1407AE590();
-    void W12M_ad_1407AE640();
-    void W12M_ad_1408EBBD0();
-    void W12M_ad_1408EBC10();
-    void W12M_ad_1408EBEC0();
-    void W12M_ad_1408EC180();
-    void W12M_ad_1408EC440();
-    void W12M_ad_1408EC700();
-    void W12M_ad_1408EC9C0();
-    void W12M_ad_1408FC0D0();
-    void W12M_ad_1408FC130();
-    void W12M_ad_1408FC1D0();
-    void W12M_ad_1408FC2B0();
-    void W12M_ad_1408FC390();
+    void RegisterInputScriptSubFuncs(CSquirrelVM* vm);
+    void Adapter_SetInMenuForButtonCallbacks();
+    void Adapter_RegisterButtonPressedCallback();
+    void Adapter_DeregisterButtonPressedCallback();
+    void Adapter_RegisterButtonReleasedCallback();
+    void Adapter_DeregisterButtonReleasedCallback();
+    void Adapter_RegisterMenuButtonPressedCallback();
+    void Adapter_RegisterMenuButtonReleasedCallback();
+    void Adapter_RegisterStickMovedCallback();
+    void Adapter_DeregisterStickMovedCallback();
+    void Adapter_RegisterConCommandTriggeredCallback();
+    void Adapter_DeregisterConCommandTriggeredCallback();
+    void Adapter_HudInput_PushContext();
+    void Adapter_HudInput_PopContext();
+    void Adapter_GetKeyCodeForBinding();
+    void Adapter_GetKeyHeldBinding();
+    void Adapter_GetKeyTappedBinding();
+    void Adapter_InputGetAxis();
+    void Adapter_InputIsButtonDown();
+    void Adapter_RegisterNetworkedVariable();
+    void Adapter_GetNetworkedVariableIndex();
+    void Adapter_RegisterNetworkedVariableChangeCallback_bool();
+    void Adapter_RegisterNetworkedVariableChangeCallback_int();
+    void Adapter_RegisterNetworkedVariableChangeCallback_float();
+    void Adapter_RegisterNetworkedVariableChangeCallback_time();
+    void Adapter_RegisterNetworkedVariableChangeCallback_ent();
+    void Adapter_GetGlobalNetEnt();
+    void Adapter_GetGlobalNetTime();
+    void Adapter_GetGlobalNetFloat();
+    void Adapter_GetGlobalNetInt();
+    void Adapter_GetGlobalNetBool();
 }
 
-void ParamVec::Reserve(int n) { W12M_vec_reserve(this, n); }
-void ParamVec::Grow(s64 num) { W12M_vec_grow(this, num); }
+void ParamVec::Reserve(int n) { ScriptVec_Reserve(this, n); }
+void ParamVec::Grow(s64 num) { ScriptVec_Grow(this, num); }
 FORCEINLINE ScriptFuncBindingDyn::ScriptFuncBindingDyn()
 {
-    W12M_utlmem_init(&m_ParamVec, 0, 0);
+    UtlMem_Init(&m_ParamVec, 0, 0);
     m_ParamVec.m_Size = 0;
     _mm_store_si128(reinterpret_cast<__m128i*>(&m_pszDescription), _mm_setzero_si128());
     m_pszFunction = nullptr;
@@ -168,7 +168,7 @@ FORCEINLINE void PushObj(SQVM* v, const SQObject& obj) { u32 idx = v->m_nTop; v-
 FORCEINLINE void PushStringInline(SQVM* v, const char* s)
 {
     SQSharedState* ss = v->m_pSharedState;
-    SQString* str = W12M_str_create(ss->m_pStringTable, s, -1);
+    SQString* str = SQ_CreateString(ss->m_pStringTable, s, -1);
     SQObject obj; obj.m_Type = 0x08000010; obj.m_Pad04 = 0; obj.m_pRef = str; str->m_pSharedState = ss;
     ++obj.m_pRef->m_nRefCount; PushObj(v, obj);
     if (!--obj.m_pRef->m_nRefCount) obj.m_pRef->Release();
@@ -177,7 +177,7 @@ FORCEINLINE void PushIntInline(SQVM* v, s32 val)
 {
     SQObject obj; obj.m_Type = 0x05000002; obj.m_Pad04 = 0; obj.m_Raw64 = 0; obj.m_nInt = val; PushObj(v, obj);
 }
-FORCEINLINE void RegConst(SQVM* v, const char* name, s32 val) { PushStringInline(v, name); PushIntInline(v, val); W12M_newslot(v, -3); }
+FORCEINLINE void RegConst(SQVM* v, const char* name, s32 val) { PushStringInline(v, name); PushIntInline(v, val); SQ_NewSlot(v, -3); }
 FORCEINLINE void SQPopInline(SQVM* v)
 {
     u32 top = v->m_nTop - 1;
@@ -200,7 +200,7 @@ FORCEINLINE void SQPopInline(SQVM* v)
     }
 }
 
-// @decomp va=0x14088b690 symbol=RegisterCommonScriptFuncsAndConsts_14088B690 status=matched name=sub_14088b690 subsys=client_entities
+// @decomp va=0x14088b690 symbol=RegisterCommonScriptFuncsAndConsts_14088B690 status=cleaned name=RegisterCommonScriptFuncsAndConsts subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSquirrelVM* vm, bool bExtra)
 {
     SQVM* v = vm->m_hVM;
@@ -228,8 +228,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
         s_bind_0.m_nFlags = 0;
         s_bind_0.m_pszScriptName = "RegisterNetworkedVariable";
         s_bind_0.m_pszFunction = "Script_RegisterNetworkedVariable";
-        s_bind_0.m_pAdapter = (void*)&W12M_ad_1408EBBD0;
-        W12M_reg_func(vm, &s_bind_0, 0, true, false);
+        s_bind_0.m_pAdapter = (void*)&Adapter_RegisterNetworkedVariable;
+        Script_RegisterFunc(vm, &s_bind_0, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -240,8 +240,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
         s_bind_1.m_pszArgTypes = "string name";
         s_bind_1.m_pszScriptName = "GetNetworkedVariableIndex";
         s_bind_1.m_pszFunction = "Script_GetNetworkedVariableIndex";
-        s_bind_1.m_pAdapter = (void*)&W12M_ad_1408EBC10;
-        W12M_reg_func(vm, &s_bind_1, 0, true, false);
+        s_bind_1.m_pAdapter = (void*)&Adapter_GetNetworkedVariableIndex;
+        Script_RegisterFunc(vm, &s_bind_1, 0, true, false);
     }
     if (!bExtra)
     {
@@ -254,8 +254,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
             s_bind_2.m_b28 = 0;
             s_bind_2.m_pszFunction = "Script_RegisterNetworkedVariableChangeCallback<SNVT_BOOL>";
             s_bind_2.m_nFlags = 0;
-            s_bind_2.m_pAdapter = (void*)&W12M_ad_1408EBEC0;
-            W12M_reg_func(vm, &s_bind_2, 0, true, false);
+            s_bind_2.m_pAdapter = (void*)&Adapter_RegisterNetworkedVariableChangeCallback_bool;
+            Script_RegisterFunc(vm, &s_bind_2, 0, true, false);
         }
         {
             static ScriptFuncBinding s_bind_3;
@@ -266,8 +266,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
             s_bind_3.m_b28 = 0;
             s_bind_3.m_pszFunction = "Script_RegisterNetworkedVariableChangeCallback<SNVT_INT>";
             s_bind_3.m_nFlags = 0;
-            s_bind_3.m_pAdapter = (void*)&W12M_ad_1408EC180;
-            W12M_reg_func(vm, &s_bind_3, 0, true, false);
+            s_bind_3.m_pAdapter = (void*)&Adapter_RegisterNetworkedVariableChangeCallback_int;
+            Script_RegisterFunc(vm, &s_bind_3, 0, true, false);
         }
         {
             static ScriptFuncBindingDyn s_bind_4;
@@ -278,8 +278,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
             s_bind_4.m_pszArgTypes = "string name, void functionref( entity ent, float oldval, float newval, bool actuallyChanged )";
             s_bind_4.m_b28 = 0;
             s_bind_4.m_nFlags = 0;
-            s_bind_4.m_pAdapter = (void*)&W12M_ad_1408EC440;
-            W12M_reg_func(vm, &s_bind_4, 0, true, false);
+            s_bind_4.m_pAdapter = (void*)&Adapter_RegisterNetworkedVariableChangeCallback_float;
+            Script_RegisterFunc(vm, &s_bind_4, 0, true, false);
         }
         {
             static ScriptFuncBindingDyn s_bind_5;
@@ -290,8 +290,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
             s_bind_5.m_pszArgTypes = "string name, void functionref( entity ent, float oldval, float newval, bool actuallyChanged )";
             s_bind_5.m_b28 = 0;
             s_bind_5.m_nFlags = 0;
-            s_bind_5.m_pAdapter = (void*)&W12M_ad_1408EC700;
-            W12M_reg_func(vm, &s_bind_5, 0, true, false);
+            s_bind_5.m_pAdapter = (void*)&Adapter_RegisterNetworkedVariableChangeCallback_time;
+            Script_RegisterFunc(vm, &s_bind_5, 0, true, false);
         }
         {
             static ScriptFuncBindingDyn s_bind_6;
@@ -302,8 +302,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
             s_bind_6.m_nFlags = 0;
             s_bind_6.m_pszScriptName = "RegisterNetworkedVariableChangeCallback_ent";
             s_bind_6.m_pszFunction = "Script_RegisterNetworkedVariableChangeCallback<SNVT_ENTITY>";
-            s_bind_6.m_pAdapter = (void*)&W12M_ad_1408EC9C0;
-            W12M_reg_func(vm, &s_bind_6, 0, true, false);
+            s_bind_6.m_pAdapter = (void*)&Adapter_RegisterNetworkedVariableChangeCallback_ent;
+            Script_RegisterFunc(vm, &s_bind_6, 0, true, false);
         }
     }
     {
@@ -321,8 +321,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
         s_bind_7.m_nReturnType = 6;
         s_bind_7.m_ParamVec.SetCount(1);
         s_bind_7.m_ParamVec.AddToTail(34);
-        s_bind_7.m_pAdapter = (void*)&W12M_ad_1408FC390;
-        W12M_reg_func(vm, &s_bind_7, 0, false, false);
+        s_bind_7.m_pAdapter = (void*)&Adapter_GetGlobalNetBool;
+        Script_RegisterFunc(vm, &s_bind_7, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_8;
@@ -339,8 +339,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
         s_bind_8.m_nReturnType = 5;
         s_bind_8.m_ParamVec.SetCount(1);
         s_bind_8.m_ParamVec.AddToTail(34);
-        s_bind_8.m_pAdapter = (void*)&W12M_ad_1408FC2B0;
-        W12M_reg_func(vm, &s_bind_8, 0, false, false);
+        s_bind_8.m_pAdapter = (void*)&Adapter_GetGlobalNetInt;
+        Script_RegisterFunc(vm, &s_bind_8, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_9;
@@ -357,8 +357,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
         s_bind_9.m_nReturnType = 1;
         s_bind_9.m_ParamVec.SetCount(1);
         s_bind_9.m_ParamVec.AddToTail(34);
-        s_bind_9.m_pAdapter = (void*)&W12M_ad_1408FC1D0;
-        W12M_reg_func(vm, &s_bind_9, 0, false, false);
+        s_bind_9.m_pAdapter = (void*)&Adapter_GetGlobalNetFloat;
+        Script_RegisterFunc(vm, &s_bind_9, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_10;
@@ -375,8 +375,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
         s_bind_10.m_nReturnType = 1;
         s_bind_10.m_ParamVec.SetCount(1);
         s_bind_10.m_ParamVec.AddToTail(34);
-        s_bind_10.m_pAdapter = (void*)&W12M_ad_1408FC130;
-        W12M_reg_func(vm, &s_bind_10, 0, false, false);
+        s_bind_10.m_pAdapter = (void*)&Adapter_GetGlobalNetTime;
+        Script_RegisterFunc(vm, &s_bind_10, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_11;
@@ -393,15 +393,15 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
         s_bind_11.m_nReturnType = 13;
         s_bind_11.m_ParamVec.SetCount(1);
         s_bind_11.m_ParamVec.AddToTail(34);
-        s_bind_11.m_pAdapter = (void*)&W12M_ad_1408FC0D0;
-        W12M_reg_func(vm, &s_bind_11, 0, false, false);
+        s_bind_11.m_pAdapter = (void*)&Adapter_GetGlobalNetEnt;
+        Script_RegisterFunc(vm, &s_bind_11, 0, false, false);
     }
 }
 
-// @decomp va=0x140784ed0 symbol=RegisterInputScriptFuncs_140784ED0 status=matched name=sub_140784ed0 subsys=client_entities
+// @decomp va=0x140784ed0 symbol=RegisterInputScriptFuncs_140784ED0 status=cleaned name=RegisterInputScriptFuncs subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* vm)
 {
-    W12M_sub_140783060(vm);
+    RegisterInputScriptSubFuncs(vm);
     {
         static ScriptFuncBinding s_in_0;
         s_in_0.m_nReturnType = 6;
@@ -417,8 +417,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_0.m_nFlags = 0;
         s_in_0.m_ParamVec.SetCount(1);
         s_in_0.m_ParamVec.AddToTail(5);
-        s_in_0.m_pAdapter = (void*)&W12M_ad_1407AE640;
-        W12M_reg_func(vm, &s_in_0, 0, false, false);
+        s_in_0.m_pAdapter = (void*)&Adapter_InputIsButtonDown;
+        Script_RegisterFunc(vm, &s_in_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_in_1;
@@ -435,8 +435,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_1.m_nReturnType = 1;
         s_in_1.m_ParamVec.SetCount(1);
         s_in_1.m_ParamVec.AddToTail(5);
-        s_in_1.m_pAdapter = (void*)&W12M_ad_1407AE590;
-        W12M_reg_func(vm, &s_in_1, 0, false, false);
+        s_in_1.m_pAdapter = (void*)&Adapter_InputGetAxis;
+        Script_RegisterFunc(vm, &s_in_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_in_2;
@@ -450,8 +450,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_2.m_bIsStatic = 0;
         s_in_2.m_pszReturnType = "void";
         s_in_2.m_nFlags = 0;
-        s_in_2.m_pAdapter = (void*)&W12M_ad_1407A60D0;
-        W12M_reg_func(vm, &s_in_2, 0, true, false);
+        s_in_2.m_pAdapter = (void*)&Adapter_SetInMenuForButtonCallbacks;
+        Script_RegisterFunc(vm, &s_in_2, 0, true, false);
     }
     {
         static ScriptFuncBinding s_in_3;
@@ -465,8 +465,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_3.m_pszReturnType = "void";
         s_in_3.m_pszArgTypes = "buttonID, callback";
         s_in_3.m_nFlags = 0;
-        s_in_3.m_pAdapter = (void*)&W12M_ad_1407A6180;
-        W12M_reg_func(vm, &s_in_3, 0, true, false);
+        s_in_3.m_pAdapter = (void*)&Adapter_RegisterButtonPressedCallback;
+        Script_RegisterFunc(vm, &s_in_3, 0, true, false);
     }
     {
         static ScriptFuncBinding s_in_4;
@@ -480,8 +480,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_4.m_pszReturnType = "void";
         s_in_4.m_pszArgTypes = "buttonID, callback";
         s_in_4.m_nFlags = 0;
-        s_in_4.m_pAdapter = (void*)&W12M_ad_1407A6210;
-        W12M_reg_func(vm, &s_in_4, 0, true, false);
+        s_in_4.m_pAdapter = (void*)&Adapter_DeregisterButtonPressedCallback;
+        Script_RegisterFunc(vm, &s_in_4, 0, true, false);
     }
     {
         static ScriptFuncBinding s_in_5;
@@ -495,8 +495,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_5.m_pszReturnType = "void";
         s_in_5.m_pszArgTypes = "buttonID, callback";
         s_in_5.m_nFlags = 0;
-        s_in_5.m_pAdapter = (void*)&W12M_ad_1407A62A0;
-        W12M_reg_func(vm, &s_in_5, 0, true, false);
+        s_in_5.m_pAdapter = (void*)&Adapter_RegisterButtonReleasedCallback;
+        Script_RegisterFunc(vm, &s_in_5, 0, true, false);
     }
     {
         static ScriptFuncBinding s_in_6;
@@ -510,8 +510,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_6.m_pszReturnType = "void";
         s_in_6.m_pszArgTypes = "buttonID, callback";
         s_in_6.m_nFlags = 0;
-        s_in_6.m_pAdapter = (void*)&W12M_ad_1407A6340;
-        W12M_reg_func(vm, &s_in_6, 0, true, false);
+        s_in_6.m_pAdapter = (void*)&Adapter_DeregisterButtonReleasedCallback;
+        Script_RegisterFunc(vm, &s_in_6, 0, true, false);
     }
     {
         static ScriptFuncBinding s_in_7;
@@ -525,8 +525,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_7.m_pszReturnType = "void";
         s_in_7.m_pszArgTypes = "buttonID, callback";
         s_in_7.m_nFlags = 0;
-        s_in_7.m_pAdapter = (void*)&W12M_ad_1407A63D0;
-        W12M_reg_func(vm, &s_in_7, 0, true, false);
+        s_in_7.m_pAdapter = (void*)&Adapter_RegisterMenuButtonPressedCallback;
+        Script_RegisterFunc(vm, &s_in_7, 0, true, false);
     }
     {
         static ScriptFuncBinding s_in_8;
@@ -540,8 +540,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_8.m_pszReturnType = "void";
         s_in_8.m_pszArgTypes = "buttonID, callback";
         s_in_8.m_nFlags = 0;
-        s_in_8.m_pAdapter = (void*)&W12M_ad_1407A6460;
-        W12M_reg_func(vm, &s_in_8, 0, true, false);
+        s_in_8.m_pAdapter = (void*)&Adapter_RegisterMenuButtonReleasedCallback;
+        Script_RegisterFunc(vm, &s_in_8, 0, true, false);
     }
     {
         static ScriptFuncBinding s_in_9;
@@ -555,8 +555,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_9.m_pszReturnType = "void";
         s_in_9.m_pszArgTypes = "axisID, callback";
         s_in_9.m_nFlags = 0;
-        s_in_9.m_pAdapter = (void*)&W12M_ad_1407A6500;
-        W12M_reg_func(vm, &s_in_9, 0, true, false);
+        s_in_9.m_pAdapter = (void*)&Adapter_RegisterStickMovedCallback;
+        Script_RegisterFunc(vm, &s_in_9, 0, true, false);
     }
     {
         static ScriptFuncBinding s_in_10;
@@ -570,8 +570,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_10.m_pszReturnType = "void";
         s_in_10.m_pszArgTypes = "axisID, callback";
         s_in_10.m_nFlags = 0;
-        s_in_10.m_pAdapter = (void*)&W12M_ad_1407A65D0;
-        W12M_reg_func(vm, &s_in_10, 0, true, false);
+        s_in_10.m_pAdapter = (void*)&Adapter_DeregisterStickMovedCallback;
+        Script_RegisterFunc(vm, &s_in_10, 0, true, false);
     }
     {
         static ScriptFuncBinding s_in_11;
@@ -588,8 +588,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_11.m_nReturnType = 34;
         s_in_11.m_ParamVec.SetCount(1);
         s_in_11.m_ParamVec.AddToTail(5);
-        s_in_11.m_pAdapter = (void*)&W12M_ad_1407AE4E0;
-        W12M_reg_func(vm, &s_in_11, 0, false, false);
+        s_in_11.m_pAdapter = (void*)&Adapter_GetKeyTappedBinding;
+        Script_RegisterFunc(vm, &s_in_11, 0, false, false);
     }
     {
         static ScriptFuncBinding s_in_12;
@@ -606,8 +606,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_12.m_nReturnType = 34;
         s_in_12.m_ParamVec.SetCount(1);
         s_in_12.m_ParamVec.AddToTail(5);
-        s_in_12.m_pAdapter = (void*)&W12M_ad_1407AE430;
-        W12M_reg_func(vm, &s_in_12, 0, false, false);
+        s_in_12.m_pAdapter = (void*)&Adapter_GetKeyHeldBinding;
+        Script_RegisterFunc(vm, &s_in_12, 0, false, false);
     }
     {
         static ScriptFuncBinding s_in_13;
@@ -624,8 +624,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_13.m_nReturnType = 5;
         s_in_13.m_ParamVec.SetCount(1);
         s_in_13.m_ParamVec.AddToTail(34);
-        s_in_13.m_pAdapter = (void*)&W12M_ad_1407AE350;
-        W12M_reg_func(vm, &s_in_13, 0, false, false);
+        s_in_13.m_pAdapter = (void*)&Adapter_GetKeyCodeForBinding;
+        Script_RegisterFunc(vm, &s_in_13, 0, false, false);
     }
     if (vm == g_W12M_VM_14D4D9700)
     {
@@ -641,8 +641,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
             s_in_14.m_pszReturnType = "void";
             s_in_14.m_pszArgTypes = "commandName, callback";
             s_in_14.m_nFlags = 0;
-            s_in_14.m_pAdapter = (void*)&W12M_ad_1407A6710;
-            W12M_reg_func(vm, &s_in_14, 0, true, false);
+            s_in_14.m_pAdapter = (void*)&Adapter_RegisterConCommandTriggeredCallback;
+            Script_RegisterFunc(vm, &s_in_14, 0, true, false);
         }
         {
             static ScriptFuncBinding s_in_15;
@@ -656,8 +656,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
             s_in_15.m_pszReturnType = "void";
             s_in_15.m_pszArgTypes = "commandName, callback";
             s_in_15.m_nFlags = 0;
-            s_in_15.m_pAdapter = (void*)&W12M_ad_1407A6750;
-            W12M_reg_func(vm, &s_in_15, 0, true, false);
+            s_in_15.m_pAdapter = (void*)&Adapter_DeregisterConCommandTriggeredCallback;
+            Script_RegisterFunc(vm, &s_in_15, 0, true, false);
         }
         {
             static ScriptFuncBinding s_in_16;
@@ -668,8 +668,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
             s_in_16.m_nFlags = 0;
             s_in_16.m_pszScriptName = "HudInput_PushContext";
             s_in_16.m_pszFunction = "Script_HudInput_PushContext";
-            s_in_16.m_pAdapter = (void*)&W12M_ad_1407A6790;
-            W12M_reg_func(vm, &s_in_16, 0, true, false);
+            s_in_16.m_pAdapter = (void*)&Adapter_HudInput_PushContext;
+            Script_RegisterFunc(vm, &s_in_16, 0, true, false);
         }
         {
             static ScriptFuncBinding s_in_17;
@@ -683,8 +683,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
             s_in_17.m_pszReturnType = nullptr;
             s_in_17.m_pszArgTypes = nullptr;
             s_in_17.m_nFlags = 0;
-            s_in_17.m_pAdapter = (void*)&W12M_ad_1407AE310;
-            W12M_reg_func(vm, &s_in_17, 0, false, false);
+            s_in_17.m_pAdapter = (void*)&Adapter_HudInput_PopContext;
+            Script_RegisterFunc(vm, &s_in_17, 0, false, false);
         }
     }
     SQVM* v = vm->m_hVM;

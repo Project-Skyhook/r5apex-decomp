@@ -1,10 +1,10 @@
 #include "tier0/platform.h"
 
 // ---------------------------------------------------------------------------
-// HUD panel/IPanel forwarders and command buffer dispatch helpers
+// HUD panel/IPanel forwarders and command buffer dispatch helper
 // ---------------------------------------------------------------------------
 
-namespace W13HudSurf
+namespace HudSurfaceHelpers
 {
 
 struct IPanelVGui
@@ -63,42 +63,39 @@ struct CmdReader
     u32  m_nOffset; // +0x14
 };
 
-} // namespace W13HudSurf
+} // namespace HudSurfaceHelpers
 
-using namespace W13HudSurf;
+using namespace HudSurfaceHelpers;
 
 extern "C"
 {
-    extern IPanelVGui* g_pVGuiPanel_w13hs;
-    void w13hs_register_remote_fn(void* self, const char* name, void* fn);
-    void w13hs_RemoteFunctionCall(void);
-    void w13hs_RemoteUntypedFunctionCall(void);
-    void w13hs_RemoteFunctionCallsChecksum(void);
+    extern IPanelVGui* g_pVGuiPanel_hs;
 }
 
-// @decomp va=0x140981bb0 symbol=W13HS_SetZPos status=matched name=sub_140981bb0 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W13HS_SetZPos(HudPanelWrap* self, int zpos)
+// @decomp va=0x140981bb0 symbol=HudElement_SetZPos status=cleaned name=HudElement_SetZPos subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void HudElement_SetZPos(HudPanelWrap* self, int zpos)
 {
-    IPanelVGui* p = g_pVGuiPanel_w13hs;
+    IPanelVGui* p = g_pVGuiPanel_hs;
     p->SetZPos(self->m_pPanel->GetVPanel(), zpos);
 }
 
-// @decomp va=0x140981d60 symbol=W13HS_SetTabPosition status=matched name=sub_140981d60 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W13HS_SetTabPosition(HudPanelWrap* self, int pos)
+// @decomp va=0x140981d60 symbol=HudElement_SetTabPosition status=cleaned name=HudElement_SetTabPosition subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void HudElement_SetTabPosition(HudPanelWrap* self, int pos)
 {
-    IPanelVGui* p = g_pVGuiPanel_w13hs;
+    IPanelVGui* p = g_pVGuiPanel_hs;
     p->SetTabPosition(self->m_pPanel->GetVPanel(), pos);
 }
 
-// @decomp va=0x140981e20 symbol=W13HS_MoveToFront status=matched name=sub_140981e20 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W13HS_MoveToFront(HudPanelWrap* self)
+// @decomp va=0x140981e20 symbol=HudElement_MoveToFront status=cleaned name=HudElement_MoveToFront subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void HudElement_MoveToFront(HudPanelWrap* self)
 {
-    IPanelVGui* p = g_pVGuiPanel_w13hs;
+    IPanelVGui* p = g_pVGuiPanel_hs;
     p->MoveToFront(self->m_pPanel->GetVPanel());
 }
 
-// @decomp va=0x1409507e0 symbol=W13HS_DispatchCmdFloat8 status=matched name=sub_1409507e0 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W13HS_DispatchCmdFloat8(CmdReader* r)
+// Dispatches an 8-float command entry from the render command buffer and advances the read offset.
+// @decomp va=0x1409507e0 symbol=HudCmdBuf_DispatchFloat8 status=cleaned name=HudCmdBuf_DispatchFloat8 subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void HudCmdBuf_DispatchFloat8(CmdReader* r)
 {
     CmdFloat8* c = reinterpret_cast<CmdFloat8*>(r->m_pBuf + r->m_nOffset);
     c->fn(c->ctx, c->a1, c->a2, c->a3, c->a4, c->a5, c->a6, c->a7, c->a8);

@@ -4,7 +4,7 @@
 // Low-branch and straight-line VGUI control helpers
 // ---------------------------------------------------------------------------
 
-namespace W13Vgui1Straight
+namespace VguiStraightControlsImpl
 {
 
 struct ISurface
@@ -184,20 +184,20 @@ struct FrameSysBtnObj
     void CallVf28() { reinterpret_cast<void(*)(FrameSysBtnObj*)>(vtbl[0x28 / 8])(this); }
 };
 
-} // namespace W13Vgui1Straight
+} // namespace VguiStraightControlsImpl
 
-using namespace W13Vgui1Straight;
+using namespace VguiStraightControlsImpl;
 
 extern "C"
 {
-    extern ISurface* g_pVGuiSurface_w13s;
-    extern void* g_vtable_FrameSysBtn_w13s;
-    void w13s_button_ctor(FrameSysBtnObj* self, FrameSysBtnParent* parent, const char* name, void* a4, void* a5, void* a6);
-    void w13s_register_color_prop(LabelObj* self, u32* pField, const char* name);
+    extern ISurface* g_pVGuiSurface;
+    extern void* g_vtable_FrameSysBtn;
+    void vsc_button_ctor(FrameSysBtnObj* self, FrameSysBtnParent* parent, const char* name, void* a4, void* a5, void* a6);
+    void vsc_register_color_prop(LabelObj* self, u32* pField, const char* name);
 }
 
-// @decomp va=0x1404a4d60 symbol=W13_Frame_UpdateGripCursors status=matched name=sub_1404a4d60 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13_Frame_UpdateGripCursors(GripFrameObj* self)
+// @decomp va=0x1404a4d60 symbol=Frame_UpdateGripCursors status=cleaned name=vgui::Frame::UpdateGripCursors subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void Frame_UpdateGripCursors(GripFrameObj* self)
 {
     if (self->IsSizeable())
     {
@@ -227,8 +227,8 @@ extern "C" DECOMP_NOINLINE void W13_Frame_UpdateGripCursors(GripFrameObj* self)
     }
 }
 
-// @decomp va=0x1404b0570 symbol=W13_ListPanel_SetColumnText status=matched name=vgui::ListPanel::vfunc_246 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13_ListPanel_SetColumnText(ListPanelObj* self, int col, int row)
+// @decomp va=0x1404b0570 symbol=ListPanel_SetColumnText status=cleaned name=vgui::ListPanel::SetColumnText subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void ListPanel_SetColumnText(ListPanelObj* self, int col, int row)
 {
     void* pImg = self->m_pColumns[self->m_pColOrder[col]].pTextImage;
     void** vt = *reinterpret_cast<void***>(pImg);
@@ -240,16 +240,16 @@ extern "C" DECOMP_NOINLINE void W13_ListPanel_SetColumnText(ListPanelObj* self, 
     reinterpret_cast<void(*)(void*, int, void*, int)>(vt2[0x828 / 8])(pImg2, 0, pItem, 0);
 }
 
-// @decomp va=0x1404c8b90 symbol=W13_Panel_ForwardVf0c0 status=matched name=shared_vfunc_4c8b90 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13_Panel_ForwardVf0c0(PanelBase* self, void* a, void* b, void* c, void* d)
+// @decomp va=0x1404c8b90 symbol=VGuiPanel_ForwardVf0c0 status=cleaned name=shared_vfunc_4c8b90 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_ForwardVf0c0(PanelBase* self, void* a, void* b, void* c, void* d)
 {
-    ISurface* s = g_pVGuiSurface_w13s;
+    ISurface* s = g_pVGuiSurface;
     s->Vf0c0(self->GetVPanel(), a, b, c, d);
 }
 
-// @decomp va=0x1404c83c0 symbol=W13_Panel_ForwardVf0b0 status=matched name=shared_vfunc_4c83c0 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13_Panel_ForwardVf0b0(PanelBase* self, void* a, void* b, void* c, void* d)
+// @decomp va=0x1404c83c0 symbol=VGuiPanel_ForwardVf0b0 status=cleaned name=shared_vfunc_4c83c0 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_ForwardVf0b0(PanelBase* self, void* a, void* b, void* c, void* d)
 {
-    ISurface* s = g_pVGuiSurface_w13s;
+    ISurface* s = g_pVGuiSurface;
     s->Vf0b0(self->GetVPanel(), a, b, c, d);
 }

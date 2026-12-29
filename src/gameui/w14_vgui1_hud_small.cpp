@@ -1,51 +1,11 @@
 #include "tier0/platform.h"
 
 // ---------------------------------------------------------------------------
-// Small HUD UI helpers (Demo_DisableButton, SliderControl, MouseMovementCapturePanel)
+// BaseModUI SliderControl cursor-moved forwarding helper
 // ---------------------------------------------------------------------------
 
-namespace W14HudSmall
+namespace HudSliderSmall
 {
-
-struct ILocalize
-{
-    virtual void vf000() = 0; virtual void vf008() = 0; virtual void vf010() = 0; virtual void vf018() = 0;
-    virtual void vf020() = 0; virtual void vf028() = 0; virtual void vf030() = 0; virtual void vf038() = 0;
-    virtual void vf040() = 0; virtual void vf048() = 0; virtual void vf050() = 0;
-    virtual const wchar_t* Find(const char* tokenName) = 0;                          // +0x58
-    virtual void vf060() = 0; virtual void vf068() = 0;
-    virtual void ConvertUnicodeToANSI(const wchar_t* unicode, char* ansi, int sz) = 0; // +0x70
-};
-
-struct IInput
-{
-    virtual void vf000() = 0; virtual void vf008() = 0;
-    virtual void SetMouseCapture(u64 vpanel) = 0;                                    // +0x10
-    virtual void vf018() = 0; virtual void vf020() = 0; virtual void vf028() = 0;
-    virtual void vf030() = 0; virtual void vf038() = 0;
-    virtual void GetCursorPos(int& x, int& y) = 0;                                   // +0x40
-};
-
-struct DemoButtonObj
-{
-    virtual void vf000() = 0; virtual void vf008() = 0; virtual void vf010() = 0; virtual void vf018() = 0;
-    virtual void vf020() = 0; virtual void vf028() = 0; virtual void vf030() = 0; virtual void vf038() = 0;
-    virtual void vf040() = 0; virtual void vf048() = 0; virtual void vf050() = 0; virtual void vf058() = 0;
-    virtual void vf060() = 0; virtual void vf068() = 0; virtual void vf070() = 0; virtual void vf078() = 0;
-    virtual void vf080() = 0; virtual void vf088() = 0; virtual void vf090() = 0; virtual void vf098() = 0;
-    virtual void vf0a0() = 0; virtual void vf0a8() = 0; virtual void vf0b0() = 0; virtual void vf0b8() = 0;
-    virtual void vf0c0() = 0; virtual void vf0c8() = 0; virtual void vf0d0() = 0; virtual void vf0d8() = 0;
-    virtual void vf0e0() = 0; virtual void vf0e8() = 0; virtual void vf0f0() = 0; virtual void vf0f8() = 0;
-    virtual void vf100() = 0; virtual void vf108() = 0; virtual void vf110() = 0; virtual void vf118() = 0;
-    virtual void vf120() = 0; virtual void vf128() = 0; virtual void vf130() = 0; virtual void vf138() = 0;
-    virtual void vf140() = 0; virtual void vf148() = 0; virtual void vf150() = 0; virtual void vf158() = 0;
-    virtual void vf160() = 0; virtual void vf168() = 0; virtual void vf170() = 0; virtual void vf178() = 0;
-    virtual void vf180() = 0; virtual void vf188() = 0; virtual void vf190() = 0; virtual void vf198() = 0;
-    virtual void vf1a0() = 0; virtual void vf1a8() = 0; virtual void vf1b0() = 0; virtual void vf1b8() = 0;
-    virtual void vf1c0() = 0; virtual void vf1c8() = 0; virtual void vf1d0() = 0; virtual void vf1d8() = 0;
-    virtual void vf1e0() = 0; virtual void vf1e8() = 0;
-    virtual void SetEnabled(bool state) = 0;                                         // +0x1f0
-};
 
 struct SliderParent
 {
@@ -100,7 +60,7 @@ struct SliderParent
     virtual void OnChildChanged(void* child) = 0;                                    // +0x5e8
 };
 
-struct SliderObj
+struct SliderControl
 {
     virtual void vf000() = 0; virtual void vf008() = 0; virtual void vf010() = 0; virtual void vf018() = 0;
     virtual void vf020() = 0; virtual void vf028() = 0; virtual void vf030() = 0; virtual void vf038() = 0;
@@ -117,36 +77,21 @@ struct SliderObj
     virtual SliderParent* GetParent() = 0;                                           // +0x170
 };
 
-struct MouseCapturePanelObj
-{
-    virtual u64 GetVPanel() = 0;                                                     // +0x000
-    u8   pad_008[0x274];
-    int  m_nStartX;    // +0x27c
-    int  m_nStartY;    // +0x280
-    bool m_bCapturing; // +0x284
-};
+} // namespace HudSliderSmall
 
-} // namespace W14HudSmall
-
-using namespace W14HudSmall;
+using namespace HudSliderSmall;
 
 extern "C"
 {
-    extern ILocalize* g_pLocalize_w14hs;
-    extern IInput* g_pVGuiInput_w14hs;
-    extern u8 g_SrcType_w14hs[];
-    extern u8 g_DstType_w14hs[];
-
-    void* w14hs_DynamicCast(void* ptr, int srcOffset, void* srcType, void* dstType, int isRef);
-    void w14hs_Panel_OnCursorMoved(SliderObj* self, void* msg);
+    void Panel_OnCursorMoved_hs(SliderControl* self, void* msg);
 }
 
-// @decomp va=0x14094f9d0 symbol=W14HS_SliderControl_vf189 status=matched name=BaseModUI::SliderControl::vfunc_189 subsys=hud_and_rui
-extern "C" DECOMP_NOINLINE void W14HS_SliderControl_vf189(SliderObj* self, void* msg)
+// Notifies parent of child change if parented; otherwise delegates to base Panel cursor-moved handler.
+// @decomp va=0x14094f9d0 symbol=BaseModSliderControl_OnCursorMoved status=cleaned name=BaseModUI::SliderControl::OnCursorMoved subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void BaseModSliderControl_OnCursorMoved(SliderControl* self, void* msg)
 {
     if (self->GetParent())
         self->GetParent()->OnChildChanged(self);
     else
-        w14hs_Panel_OnCursorMoved(self, msg);
+        Panel_OnCursorMoved_hs(self, msg);
 }
-

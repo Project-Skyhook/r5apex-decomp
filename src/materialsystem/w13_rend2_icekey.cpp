@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 
-namespace W13Rend2IceKey
+namespace IceCipherKey
 {
 
 struct IceKeySubkey { unsigned int val[3]; };
@@ -12,7 +12,8 @@ struct IceKey
     IceKeySubkey* _keysched;
 };
 
-// @decomp va=0x14042a280 symbol=IceKey_scheduleBuild_14042A280 status=matched name=IceKey::scheduleBuild subsys=rendering
+// Expands 8 consecutive ICE cipher round subkeys from key bits using the rotation table.
+// @decomp va=0x14042a280 symbol=IceKey_scheduleBuild_14042A280 status=cleaned name=IceKey::scheduleBuild subsys=rendering
 extern "C" void IceKey_scheduleBuild_14042A280(IceKey* self, unsigned short* kb, int n, const int* keyrot)
 {
     for (int i = 0; i < 8; ++i)
@@ -51,7 +52,8 @@ static __forceinline unsigned int IceGfMult(unsigned int a, unsigned int b, unsi
     return res;
 }
 
-// @decomp va=0x140429de0 symbol=IceKey_gf_exp7_140429DE0 status=matched name=sub_140429de0 subsys=rendering
+// Computes b^7 in GF(2^8) modulo irreducible polynomial m for ICE S-box construction.
+// @decomp va=0x140429de0 symbol=IceKey_gf_exp7_140429DE0 status=cleaned name=IceKey_GfExp7 subsys=rendering
 extern "C" unsigned int IceKey_gf_exp7_140429DE0(unsigned int b, unsigned int m)
 {
     if (b == 0)
@@ -62,4 +64,4 @@ extern "C" unsigned int IceKey_gf_exp7_140429DE0(unsigned int b, unsigned int m)
     return IceGfMult(b, x, m);
 }
 
-} // namespace W13Rend2IceKey
+} // namespace IceCipherKey

@@ -4,10 +4,10 @@
 // HudAutoText_* scalar deleting destructors (free CUtlVector buffer + base)
 // ---------------------------------------------------------------------------
 
-namespace W11HAT
+namespace HudAutoTextDtors
 {
 
-struct IMemAllocHAT
+struct IMemAlloc
 {
     virtual void  v0() = 0;
     virtual void* Alloc(size_t nSize) = 0;
@@ -26,24 +26,24 @@ struct HudAutoTextBase
     u64   m_nCount;   // +0x40
 };
 
-} // namespace W11HAT
+} // namespace HudAutoTextDtors
 
-using namespace W11HAT;
+using namespace HudAutoTextDtors;
 
 extern "C"
 {
-    IMemAllocHAT* w11hat_CreateGlobalMemAlloc();
-    void w11hat_FreeObj(void* ptr, size_t sz);
+    IMemAlloc* CreateGlobalMemAlloc_hat();
+    void FreeObj_hat(void* ptr, size_t sz);
 
-    void w11hat_DtorBase_0(HudAutoTextBase* self);
-    void w11hat_DtorBase_1(HudAutoTextBase* self);
-    void w11hat_DtorBase_2(HudAutoTextBase* self);
+    void HudAutoText_TopCompetitorName_DtorBase(HudAutoTextBase* self);
+    void HudAutoText_LocDistVec_DtorBase(HudAutoTextBase* self);
+    void HudAutoText_LocDistEnt_DtorBase(HudAutoTextBase* self);
 }
 
-static IMemAllocHAT* g_pMemAlloc_w11hat;
+static IMemAlloc* g_pMemAlloc_hat;
 
 template <void (*BaseDtor)(HudAutoTextBase*), size_t ObjSize>
-static __forceinline HudAutoTextBase* w11hat_ScalarDtor(HudAutoTextBase* __restrict self, u32 flags)
+static __forceinline HudAutoTextBase* HudAutoText_ScalarDtor(HudAutoTextBase* __restrict self, u32 flags)
 {
     volatile u64* pCount = &self->m_nCount;
     *pCount = 0;
@@ -51,12 +51,12 @@ static __forceinline HudAutoTextBase* w11hat_ScalarDtor(HudAutoTextBase* __restr
     {
         if (self->m_pMemory)
         {
-            IMemAllocHAT* pAlloc = g_pMemAlloc_w11hat;
+            IMemAlloc* pAlloc = g_pMemAlloc_hat;
             void* pMem = self->m_pMemory;
             if (!pAlloc)
             {
-                pAlloc = w11hat_CreateGlobalMemAlloc();
-                g_pMemAlloc_w11hat = pAlloc;
+                pAlloc = CreateGlobalMemAlloc_hat();
+                g_pMemAlloc_hat = pAlloc;
                 pMem = self->m_pMemory;
             }
             pAlloc->Free(pMem);
@@ -66,13 +66,13 @@ static __forceinline HudAutoTextBase* w11hat_ScalarDtor(HudAutoTextBase* __restr
     }
     BaseDtor(self);
     if (flags & 1)
-        w11hat_FreeObj(self, ObjSize);
+        FreeObj_hat(self, ObjSize);
     return self;
 }
 
-// @decomp va=0x14096ff30 symbol=HudAutoText_TopCompetitorName_Dtor status=matched name=HudAutoText_TopCompetitorName::vfunc_0 subsys=hud_and_rui
-extern "C" HudAutoTextBase* HudAutoText_TopCompetitorName_Dtor(HudAutoTextBase* __restrict self, u32 flags) { return w11hat_ScalarDtor<w11hat_DtorBase_0, 0x48>(self, flags); }
-// @decomp va=0x140973000 symbol=HudAutoText_LocDistVec_Dtor status=matched name=HudAutoText_LocalizedDistanceToVector::vfunc_0 subsys=hud_and_rui
-extern "C" HudAutoTextBase* HudAutoText_LocDistVec_Dtor(HudAutoTextBase* __restrict self, u32 flags) { return w11hat_ScalarDtor<w11hat_DtorBase_1, 0x58>(self, flags); }
-// @decomp va=0x140973320 symbol=HudAutoText_LocDistEnt_Dtor status=matched name=HudAutoText_LocalizedDistanceToEntity::vfunc_0 subsys=hud_and_rui
-extern "C" HudAutoTextBase* HudAutoText_LocDistEnt_Dtor(HudAutoTextBase* __restrict self, u32 flags) { return w11hat_ScalarDtor<w11hat_DtorBase_2, 0x50>(self, flags); }
+// @decomp va=0x14096ff30 symbol=HudAutoText_TopCompetitorName_Dtor status=cleaned name=HudAutoText_TopCompetitorName::ScalarDeletingDtor subsys=hud_and_rui
+extern "C" HudAutoTextBase* HudAutoText_TopCompetitorName_Dtor(HudAutoTextBase* __restrict self, u32 flags) { return HudAutoText_ScalarDtor<HudAutoText_TopCompetitorName_DtorBase, 0x48>(self, flags); }
+// @decomp va=0x140973000 symbol=HudAutoText_LocDistVec_Dtor status=cleaned name=HudAutoText_LocalizedDistanceToVector::ScalarDeletingDtor subsys=hud_and_rui
+extern "C" HudAutoTextBase* HudAutoText_LocDistVec_Dtor(HudAutoTextBase* __restrict self, u32 flags) { return HudAutoText_ScalarDtor<HudAutoText_LocDistVec_DtorBase, 0x58>(self, flags); }
+// @decomp va=0x140973320 symbol=HudAutoText_LocDistEnt_Dtor status=cleaned name=HudAutoText_LocalizedDistanceToEntity::ScalarDeletingDtor subsys=hud_and_rui
+extern "C" HudAutoTextBase* HudAutoText_LocDistEnt_Dtor(HudAutoTextBase* __restrict self, u32 flags) { return HudAutoText_ScalarDtor<HudAutoText_LocDistEnt_DtorBase, 0x50>(self, flags); }

@@ -65,28 +65,28 @@ extern "C" int RichTextCommon_vfunc_289(RichTextThreadSafe* self, int a, int b);
 extern "C" bool RichTextCommon_vfunc_14(RichTextThreadSafe* self, void* a);
 extern "C" int RichTextCommon_vfunc_295(RichTextThreadSafe* self, void* a);
 
-// @decomp va=0x1404e0880 symbol=RichTextTS_vfunc_271 status=matched name=vgui::RichTextThreadSafe::vfunc_271 subsys=vgui_and_input
+// @decomp va=0x1404e0880 symbol=RichTextTS_vfunc_271 status=cleaned name=vgui::RichTextThreadSafe::vfunc_271 subsys=vgui_and_input
 extern "C" void RichTextTS_vfunc_271(RichTextThreadSafe* self, bool a, bool b, float c)
 {
     PanelCriticalSectionLock lock(self);
     RichTextCommon_vfunc_271(lock.panel, a, b, c);
 }
 
-// @decomp va=0x1404e1540 symbol=RichTextTS_vfunc_288 status=matched name=vgui::RichTextThreadSafe::vfunc_288 subsys=vgui_and_input
+// @decomp va=0x1404e1540 symbol=RichTextTS_vfunc_288 status=cleaned name=vgui::RichTextThreadSafe::vfunc_288 subsys=vgui_and_input
 extern "C" void RichTextTS_vfunc_288(RichTextThreadSafe* self, int a, void* b, void* c)
 {
     PanelCriticalSectionLock lock(self);
     RichTextCommon_vfunc_288(lock.panel, a, b, c);
 }
 
-// @decomp va=0x1404dff40 symbol=RichTextTS_vfunc_241 status=matched name=vgui::RichTextThreadSafe::vfunc_241 subsys=vgui_and_input
+// @decomp va=0x1404dff40 symbol=RichTextTS_vfunc_241 status=cleaned name=vgui::RichTextThreadSafe::vfunc_241 subsys=vgui_and_input
 extern "C" void RichTextTS_vfunc_241(RichTextThreadSafe* self, int a, void* b, int c)
 {
     PanelCriticalSectionLock lock(self);
     RichTextCommon_vfunc_241(lock.panel, a, b, c);
 }
 
-// @decomp va=0x1404dfed0 symbol=RichTextTS_vfunc_242 status=matched name=vgui::RichTextThreadSafe::vfunc_242 subsys=vgui_and_input
+// @decomp va=0x1404dfed0 symbol=RichTextTS_vfunc_242 status=cleaned name=vgui::RichTextThreadSafe::vfunc_242 subsys=vgui_and_input
 extern "C" void RichTextTS_vfunc_242(RichTextThreadSafe* self, int a, void* b, int c)
 {
     PanelCriticalSectionLock lock(self);

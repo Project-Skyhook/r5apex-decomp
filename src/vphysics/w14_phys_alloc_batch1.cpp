@@ -2,7 +2,7 @@
 
 #include "tier0/platform.h"
 
-namespace PhysAllocW14B1
+namespace PhysTeardownCacheImpl
 {
     struct IMemAlloc
     {
@@ -135,16 +135,16 @@ namespace PhysAllocW14B1
     extern "C" void FreeSurfSub_140001b90(void* p);
 }
 
-using namespace PhysAllocW14B1;
+using namespace PhysTeardownCacheImpl;
 
-// @decomp va=0x1405ad620 symbol=PickupList_LevelShutdownPostEntity_5ad620 status=matched name=CPickupList::LevelShutdownPostEntity subsys=physics
-extern "C" DECOMP_NOINLINE void PickupList_LevelShutdownPostEntity_5ad620(PickupListObj* __restrict self)
+// @decomp va=0x1405ad620 symbol=CPickupList_LevelShutdownPostEntity status=cleaned name=CPickupList::LevelShutdownPostEntity subsys=physics
+extern "C" DECOMP_NOINLINE void CPickupList_LevelShutdownPostEntity(PickupListObj* __restrict self)
 {
     self->m_tree.RemoveAll();
 }
 
-// @decomp va=0x1405a1670 symbol=VTF_FreeData_5a1670 status=matched name=CVTFTexture::vfunc_58 subsys=physics
-extern "C" DECOMP_NOINLINE void VTF_FreeData_5a1670(VTFObj* self, bool releaseTables)
+// @decomp va=0x1405a1670 symbol=CVTFTexture_FreeData status=cleaned name=CVTFTexture::FreeData subsys=physics
+extern "C" DECOMP_NOINLINE void CVTFTexture_FreeData(VTFObj* self, bool releaseTables)
 {
     if (self->m_nSize)
     {
@@ -157,8 +157,8 @@ extern "C" DECOMP_NOINLINE void VTF_FreeData_5a1670(VTFObj* self, bool releaseTa
         VTF_ReleaseSlotTables_1405a1570(self);
 }
 
-// @decomp va=0x1405b4750 symbol=AnimTex_ScalarDtor_5b4750 status=matched name=CAnimateSpecificTexture::vfunc_5 subsys=physics
-extern "C" DECOMP_NOINLINE AnimTexObj* AnimTex_ScalarDtor_5b4750(AnimTexObj* __restrict self, u32 flags)
+// @decomp va=0x1405b4750 symbol=CAnimateSpecificTexture_ScalarDtor status=cleaned name=CAnimateSpecificTexture::ScalarDeletingDtor subsys=physics
+extern "C" DECOMP_NOINLINE AnimTexObj* CAnimateSpecificTexture_ScalarDtor(AnimTexObj* __restrict self, u32 flags)
 {
     self->f38 = 0;
     self->m_mem.Purge();
@@ -170,8 +170,8 @@ extern "C" DECOMP_NOINLINE AnimTexObj* AnimTex_ScalarDtor_5b4750(AnimTexObj* __r
     return self;
 }
 
-// @decomp va=0x14058f600 symbol=PhysIface_DestroyAllCollisionSets_58f600 status=matched name=CPhysicsInterface::DestroyAllCollisionSets subsys=physics
-extern "C" DECOMP_NOINLINE void PhysIface_DestroyAllCollisionSets_58f600(PhysCollisionSetMgr* __restrict self)
+// @decomp va=0x14058f600 symbol=CPhysicsInterface_DestroyAllCollisionSets status=cleaned name=CPhysicsInterface::DestroyAllCollisionSets subsys=physics
+extern "C" DECOMP_NOINLINE void CPhysicsInterface_DestroyAllCollisionSets(PhysCollisionSetMgr* __restrict self)
 {
     for (s64 i = self->m_size - 1; i >= 0; --i)
         self->m_mem.m_pMemory[i].Destroy(0);
@@ -182,8 +182,8 @@ extern "C" DECOMP_NOINLINE void PhysIface_DestroyAllCollisionSets_58f600(PhysCol
     self->m_pHash = nullptr;
 }
 
-// @decomp va=0x14058f070 symbol=PhysCollisionSetMgr_Dtor_58f070 status=matched name=sub_14058f070 subsys=physics
-extern "C" DECOMP_NOINLINE void PhysCollisionSetMgr_Dtor_58f070(PhysCollisionSetMgr* __restrict self)
+// @decomp va=0x14058f070 symbol=CPhysicsCollisionSetMgr_Dtor status=cleaned name=CPhysicsCollisionSetMgr::~CPhysicsCollisionSetMgr subsys=physics
+extern "C" DECOMP_NOINLINE void CPhysicsCollisionSetMgr_Dtor(PhysCollisionSetMgr* __restrict self)
 {
     for (s64 i = self->m_size - 1; i >= 0; --i)
         self->m_mem.m_pMemory[i].Destroy(0);
@@ -193,8 +193,8 @@ extern "C" DECOMP_NOINLINE void PhysCollisionSetMgr_Dtor_58f070(PhysCollisionSet
     self->vtbl = g_vtbl_58f070;
 }
 
-// @decomp va=0x1405442a0 symbol=MatSysSurf_ClearCache_5442a0 status=matched name=CMatSystemSurface::vfunc_153 subsys=physics
-extern "C" DECOMP_NOINLINE void MatSysSurf_ClearCache_5442a0()
+// @decomp va=0x1405442a0 symbol=CMatSystemSurface_ClearCache status=cleaned name=CMatSystemSurface::ClearCache subsys=physics
+extern "C" DECOMP_NOINLINE void CMatSystemSurface_ClearCache()
 {
     g_surfSize_5442a0 = 0;
     g_surfMem_5442a0.Purge();

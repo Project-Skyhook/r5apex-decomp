@@ -1,11 +1,12 @@
 #include "tier0/platform.h"
 
-namespace W13Rend2Utf8Utils
+namespace PathNormalize
 {
 
 extern "C" char g_PathBuf_16A184820[];
 
-// @decomp va=0x140436280 symbol=NormalizePathGlobal_140436280 status=matched name=sub_140436280 subsys=rendering
+// Normalizes g_PathBuf in place: converts slashes to '\', collapses duplicates, and resolves ".." segments.
+// @decomp va=0x140436280 symbol=NormalizePathGlobal_140436280 status=cleaned name=NormalizePathGlobal subsys=rendering
 extern "C" char* NormalizePathGlobal_140436280()
 {
     size_t out = 0;
@@ -49,4 +50,4 @@ extern "C" char* NormalizePathGlobal_140436280()
     return g_PathBuf_16A184820;
 }
 
-} // namespace W13Rend2Utf8Utils
+} // namespace PathNormalize

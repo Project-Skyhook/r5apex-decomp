@@ -4,7 +4,7 @@
 #include "tier0/platform.h"
 #include <new>
 
-namespace SqFastW7
+namespace OriginSqFastImpl
 {
     struct IMemAllocW
     {
@@ -65,7 +65,7 @@ namespace SqFastW7
         FORCEINLINE CopyRecC(const CopyRecC& o) : id(o.id), a(o.a), b(o.b), c(o.c) {}
     };
 
-    extern "C" DECOMP_NOINLINE void* SQ_ReallocW(void* p, u32 oldSz, u32 newSz, s32 ctx)
+    extern "C" DECOMP_NOINLINE void* SQ_Realloc(void* p, u32 oldSz, u32 newSz, s32 ctx)
     {
         g_nSQContextMemW[ctx] += static_cast<s64>(newSz) - static_cast<s64>(oldSz);
         g_nSQTotalMemW += static_cast<s64>(newSz) - static_cast<s64>(oldSz);
@@ -75,12 +75,12 @@ namespace SqFastW7
     }
 }
 
-using namespace SqFastW7;
+using namespace OriginSqFastImpl;
 
-// @decomp va=0x1410b4b00 symbol=?Construct@?$AllocConstruct@UCopyRecA@SqFastW7@@@SqFastW7@@QEAAXPEAUCopyRecA@2@AEBU32@@Z status=matched name=CopyRecA_Construct subsys=squirrel_vm
+// @decomp va=0x1410b4b00 symbol=?Construct@?$AllocConstruct@UCopyRecA@OriginSqFastImpl@@@OriginSqFastImpl@@QEAAXPEAUCopyRecA@2@AEBU32@@Z status=cleaned name=CopyRecA::Construct subsys=squirrel_vm
 template void AllocConstruct<CopyRecA>::Construct(CopyRecA*, const CopyRecA&);
-// @decomp va=0x1410b4b60 symbol=?Construct@?$AllocConstruct@UCopyRecB@SqFastW7@@@SqFastW7@@QEAAXPEAUCopyRecB@2@AEBU32@@Z status=matched name=CopyRecB_Construct subsys=squirrel_vm
+// @decomp va=0x1410b4b60 symbol=?Construct@?$AllocConstruct@UCopyRecB@OriginSqFastImpl@@@OriginSqFastImpl@@QEAAXPEAUCopyRecB@2@AEBU32@@Z status=cleaned name=CopyRecB::Construct subsys=squirrel_vm
 template void AllocConstruct<CopyRecB>::Construct(CopyRecB*, const CopyRecB&);
-// @decomp va=0x1410b4aa0 symbol=?Construct@?$AllocConstruct@UCopyRecC@SqFastW7@@@SqFastW7@@QEAAXPEAUCopyRecC@2@AEBU32@@Z status=matched name=CopyRecC_Construct subsys=squirrel_vm
+// @decomp va=0x1410b4aa0 symbol=?Construct@?$AllocConstruct@UCopyRecC@OriginSqFastImpl@@@OriginSqFastImpl@@QEAAXPEAUCopyRecC@2@AEBU32@@Z status=cleaned name=CopyRecC::Construct subsys=squirrel_vm
 template void AllocConstruct<CopyRecC>::Construct(CopyRecC*, const CopyRecC&);
-// @decomp va=0x14108d990 symbol=SQ_ReallocW status=matched name=SQ_Realloc subsys=squirrel_vm
+// @decomp va=0x14108d990 symbol=SQ_Realloc status=cleaned name=SQ_Realloc subsys=squirrel_vm

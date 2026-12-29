@@ -1,7 +1,7 @@
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
-namespace W14Rend2ArenaExact
+namespace ArenaAlloc
 {
 
 struct IAllocator
@@ -26,7 +26,8 @@ struct Arena
     ArenaBlock* cur;   // +0x18
 };
 
-// @decomp va=0x140437fb0 symbol=Arena_Alloc_140437FB0 status=matched name=sub_140437fb0 subsys=rendering
+// Allocates a block from the arena, allocating and chaining a new slab if the current block lacks capacity.
+// @decomp va=0x140437fb0 symbol=Arena_Alloc_140437FB0 status=cleaned name=Arena::Alloc subsys=rendering
 extern "C" void* Arena_Alloc_140437FB0(Arena* arena, u32 size)
 {
     ArenaBlock* blk = arena->cur;
@@ -45,4 +46,4 @@ extern "C" void* Arena_Alloc_140437FB0(Arena* arena, u32 size)
     return reinterpret_cast<u8*>(blk + 1) + blk->used;
 }
 
-} // namespace W14Rend2ArenaExact
+} // namespace ArenaAlloc

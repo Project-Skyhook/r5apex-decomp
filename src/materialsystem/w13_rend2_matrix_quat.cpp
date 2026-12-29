@@ -2,13 +2,14 @@
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
 
-namespace W13Rend2MatrixQuat
+namespace QuaternionMath
 {
 
 struct Vector { float x, y, z; };
 struct Quaternion { float x, y, z, w; };
 
-// @decomp va=0x14042e560 symbol=QuaternionVectors_14042E560 status=matched name=sub_14042e560 subsys=rendering
+// Converts a unit quaternion into forward, right, and up basis vectors.
+// @decomp va=0x14042e560 symbol=QuaternionVectors_14042E560 status=cleaned name=QuaternionVectors subsys=rendering
 extern "C" void QuaternionVectors_14042E560(const Quaternion& q, Vector* pForward, Vector* pRight, Vector* pUp)
 {
     pForward->x = (float)(1.0 - 2.0 * q.y * q.y - 2.0 * q.z * q.z);
@@ -24,7 +25,8 @@ extern "C" void QuaternionVectors_14042E560(const Quaternion& q, Vector* pForwar
     pUp->z = 1.0f - 2.0f * q.x * q.x - 2.0f * q.y * q.y;
 }
 
-// @decomp va=0x14042d7f0 symbol=QuaternionAlign_14042D7F0 status=matched name=sub_14042d7f0 subsys=rendering
+// Aligns quaternion q to the same hemisphere as p by negating q when ||p-q||^2 > ||p+q||^2.
+// @decomp va=0x14042d7f0 symbol=QuaternionAlign_14042D7F0 status=cleaned name=QuaternionAlign subsys=rendering
 extern "C" void QuaternionAlign_14042D7F0(const float* p, const float* q, float* qt)
 {
     float a = 0.0f;
@@ -47,4 +49,4 @@ extern "C" void QuaternionAlign_14042D7F0(const float* p, const float* q, float*
     }
 }
 
-} // namespace W13Rend2MatrixQuat
+} // namespace QuaternionMath

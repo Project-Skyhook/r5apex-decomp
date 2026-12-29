@@ -179,7 +179,7 @@ struct RadioButtonObj
 
 extern "C" void Button_ApplySchemeSettings(RadioButtonObj* self, void* pScheme);
 
-// @decomp va=0x14051a6e0 symbol=Border_PaintPanel status=matched name=vgui::Border::vfunc_3 subsys=vgui_and_input
+// @decomp va=0x14051a6e0 symbol=Border_PaintPanel status=cleaned name=vgui::Border::Paint subsys=vgui_and_input
 extern "C" void Border_PaintPanel(BorderObj* self, PanelArg* panel)
 {
     int w, h;
@@ -187,7 +187,7 @@ extern "C" void Border_PaintPanel(BorderObj* self, PanelArg* panel)
     self->Paint(0, 0, w, h, -1, 0, 0);
 }
 
-// @decomp va=0x14051aea0 symbol=ImageBorder_PaintPanel status=matched name=ImageBorder::vfunc_3 subsys=vgui_and_input
+// @decomp va=0x14051aea0 symbol=ImageBorder_PaintPanel status=cleaned name=ImageBorder::Paint subsys=vgui_and_input
 extern "C" void ImageBorder_PaintPanel(BorderObj* self, uintptr_t vpanel)
 {
     int w, h;
@@ -195,7 +195,7 @@ extern "C" void ImageBorder_PaintPanel(BorderObj* self, uintptr_t vpanel)
     self->Paint(0, 0, w, h, -1, 0, 0);
 }
 
-// @decomp va=0x1404e5bc0 symbol=ScrollBarSlider_PaintBackground status=matched name=vgui::ScrollBarSlider::vfunc_134 subsys=vgui_and_input
+// @decomp va=0x1404e5bc0 symbol=ScrollBarSlider_PaintBackground status=cleaned name=vgui::ScrollBarSlider::PaintBackground subsys=vgui_and_input
 extern "C" void ScrollBarSlider_PaintBackground(ScrollBarSliderObj* self)
 {
     int w, h;

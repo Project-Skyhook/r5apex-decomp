@@ -9,7 +9,7 @@ extern "C"
     extern void* g_pKeyValuesSystem_141F105C0;
 }
 
-namespace W14CB2_VguiKV2
+namespace ClientGridButtonEvents
 {
 
 struct IKeyValuesSystem
@@ -76,7 +76,7 @@ struct GridButtonListPanel
     void OnItemSelected(s32 idx);
 };
 
-// @decomp va=0x140930630 symbol=?OnItemSelected@GridButtonListPanel@W14CB2_VguiKV2@@QEAAXH@Z status=matched name=GridButtonListPanel::vfunc_264 subsys=client_entities
+// @decomp va=0x140930630 symbol=?OnItemSelected@GridButtonListPanel@ClientGridButtonEvents@@QEAAXH@Z status=cleaned name=GridButtonListPanel::OnItemSelected subsys=client_entities
 DECOMP_NOINLINE void GridButtonListPanel::OnItemSelected(s32 idx)
 {
     typedef void (*FocusFn)(GridButtonListPanel*, s32);
@@ -100,7 +100,7 @@ struct GridButton
     void OnMouseReleased();
 };
 
-// @decomp va=0x14092ef10 symbol=?OnMouseReleased@GridButton@W14CB2_VguiKV2@@QEAAXXZ status=matched name=GridButton::vfunc_103 subsys=client_entities
+// @decomp va=0x14092ef10 symbol=?OnMouseReleased@GridButton@ClientGridButtonEvents@@QEAAXXZ status=cleaned name=GridButton::OnMouseReleased subsys=client_entities
 DECOMP_NOINLINE void GridButton::OnMouseReleased()
 {
     typedef void (*PostFn)(GridButton*, KVEvent*);
@@ -146,4 +146,4 @@ DECOMP_NOINLINE void GridButton::OnMouseReleased()
     }
 }
 
-} // namespace W14CB2_VguiKV2
+} // namespace ClientGridButtonEvents

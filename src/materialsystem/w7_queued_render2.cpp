@@ -2,7 +2,7 @@
 #include <intrin.h>
 #include <cstring>
 
-namespace W7Q2
+namespace QueuedRenderExtra
 {
 
 struct CommandBuffer
@@ -197,10 +197,11 @@ static FORCEINLINE void CommitLocked(u32 size)
 }
 
 }
-using namespace W7Q2;
+using namespace QueuedRenderExtra;
 
-// @decomp va=0x1403f8040 symbol=W7Q_3F8040 status=matched name=sub_1403f8040 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7Q_3F8040(int w, int h)
+// When frame-dirty is set, queues Exec_1403F7A30 with stored source dimensions and target (w, h), then clears the flag.
+// @decomp va=0x1403f8040 symbol=QueuedRender_FlushFrameResize status=cleaned name=QueuedRender_FlushFrameResize subsys=rendering
+extern "C" DECOMP_NOINLINE void QueuedRender_FlushFrameResize(int w, int h)
 {
     if (!g_bFrameDirty_14c1db0dd)
         return;
@@ -224,8 +225,9 @@ extern "C" DECOMP_NOINLINE void W7Q_3F8040(int w, int h)
     g_bFrameDirty_14c1db0dd = 0;
 }
 
-// @decomp va=0x1403cf2f0 symbol=W7Q_vfunc_140 status=matched name=CMatQueuedRenderContext::vfunc_140 subsys=rendering
-extern "C" DECOMP_NOINLINE void W7Q_vfunc_140(
+// Invokes mesh vfunc +0x2F0 and queues an extended draw command with all scalar/float parameters to the immediate context.
+// @decomp va=0x1403cf2f0 symbol=CMatQueuedRenderContext_DrawMeshEx status=cleaned name=CMatQueuedRenderContext::DrawMeshEx subsys=rendering
+extern "C" DECOMP_NOINLINE void CMatQueuedRenderContext_DrawMeshEx(
     Context* ctx, void* mesh, int a, int b,
     int c0, int d, bool e, float f, float g, float h, float i,
     int j, int k, void* l, int m, int n, float o)

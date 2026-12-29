@@ -2,7 +2,7 @@
 
 #include "tier0/platform.h"
 
-namespace QHullGoldW8
+namespace QHullPointImpl
 {
     union setelemT
     {
@@ -26,8 +26,8 @@ namespace QHullGoldW8
     extern "C" void qh_errprint_msg(const char* fmt, ...);
     extern "C" void qh_errexit(s32 exitcode, void* facet, void* ridge);
 
-    // @decomp va=0x140583280 symbol=qh_point_w8 status=matched name=sub_140583280 subsys=physics
-    extern "C" DECOMP_NOINLINE void* qh_point_w8(s32 id)
+    // @decomp va=0x140583280 symbol=qh_point status=cleaned name=qh_point subsys=physics
+    extern "C" DECOMP_NOINLINE void* qh_point(s32 id)
     {
         if (id < 0)
             return nullptr;
@@ -39,8 +39,8 @@ namespace QHullGoldW8
         return nullptr;
     }
 
-    // @decomp va=0x1405832f0 symbol=qh_point_add_w8 status=matched name=sub_1405832f0 subsys=physics
-    extern "C" DECOMP_NOINLINE void qh_point_add_w8(setT* set, void* point, void* elem)
+    // @decomp va=0x1405832f0 symbol=qh_point_add status=cleaned name=qh_point_add subsys=physics
+    extern "C" DECOMP_NOINLINE void qh_point_add(setT* set, void* point, void* elem)
     {
         s32 maxsize = set->maxsize;
         s32 last = set->e[maxsize].i;

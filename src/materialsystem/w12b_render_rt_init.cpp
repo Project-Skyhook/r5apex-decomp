@@ -1,7 +1,7 @@
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
-namespace W12BRenderRT
+namespace RenderTargetInit
 {
 
 extern "C"
@@ -29,11 +29,12 @@ static FORCEINLINE void CreateTexList(u16* outHandles, s32 count, u32 w, u32 h, 
     }
 }
 
-} // namespace W12BRenderRT
+} // namespace RenderTargetInit
 
-using namespace W12BRenderRT;
+using namespace RenderTargetInit;
 
-// @decomp va=0x140411820 symbol=CreateDynamicRT_140411820 status=matched name=sub_140411820 subsys=rendering
+// Builds dynamic render-target flags, clamps unsupported formats to 0x2A, and allocates/creates a single 2D/3D texture.
+// @decomp va=0x140411820 symbol=CreateDynamicRT_140411820 status=cleaned name=CreateDynamicRenderTarget subsys=rendering
 extern "C" DECOMP_NOINLINE u16 CreateDynamicRT_140411820(
     u32 fmt, u32 w, u32 h, u32 depth,
     const char* name, u8 bit19, u8 bit20, u8 bit21, u8 bit28, u32 extraFlags)

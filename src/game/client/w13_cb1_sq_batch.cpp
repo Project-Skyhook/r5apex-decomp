@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 
-namespace W13CB1SqBatch
+namespace ClientSqBindings
 {
 
 struct SQVMShared
@@ -41,8 +41,8 @@ static FORCEINLINE s32 RetOne(SQState* s)
     return -1;
 }
 
-// @decomp va=0x1407af890 symbol=SQ_IncCounter_1407AF890 status=matched name=sub_1407af890 subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 SQ_IncCounter_1407AF890(SQState* s)
+// @decomp va=0x1407af890 symbol=SQ_IncGlobalCounter status=cleaned name=SQ_IncGlobalCounter subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 SQ_IncGlobalCounter(SQState* s)
 {
     SQVMShared* sh = s->m_pShared;
     ++g_cnt_14D4D96E4;
@@ -52,8 +52,8 @@ extern "C" DECOMP_NOINLINE s32 SQ_IncCounter_1407AF890(SQState* s)
     return -1;
 }
 
-// @decomp va=0x1407b13d0 symbol=SQ_SetFlag_1407B13D0 status=matched name=sub_1407b13d0 subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 SQ_SetFlag_1407B13D0(SQState* s)
+// @decomp va=0x1407b13d0 symbol=SQ_SetGlobalFlag status=cleaned name=SQ_SetGlobalFlag subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 SQ_SetGlobalFlag(SQState* s)
 {
     SQVMShared* sh = s->m_pShared;
     g_flag_14171DC2E = 1;
@@ -63,8 +63,8 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetFlag_1407B13D0(SQState* s)
     return -1;
 }
 
-// @decomp va=0x1407b19f0 symbol=SQ_ClearGlobals_1407B19F0 status=matched name=sub_1407b19f0 subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 SQ_ClearGlobals_1407B19F0(SQState* s)
+// @decomp va=0x1407b19f0 symbol=SQ_ClearGlobalTriplet status=cleaned name=SQ_ClearGlobalTriplet subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 SQ_ClearGlobalTriplet(SQState* s)
 {
     g_qword_168590DD0 = 0;
     g_qword_168590DD8 = 0;
@@ -76,8 +76,8 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClearGlobals_1407B19F0(SQState* s)
     return -1;
 }
 
-// @decomp va=0x1407a53c0 symbol=SQ_Call7224C0_1407A53C0 status=matched name=sub_1407a53c0 subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 SQ_Call7224C0_1407A53C0(SQState* s)
+// @decomp va=0x1407a53c0 symbol=SQ_ForwardCall717 status=cleaned name=SQ_ForwardCall717 subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 SQ_ForwardCall717(SQState* s)
 {
     s32 ret = sub_1407224c0(s, 7, 1, 7);
     SQVMShared* sh = s->m_pShared;
@@ -89,8 +89,8 @@ extern "C" DECOMP_NOINLINE s32 SQ_Call7224C0_1407A53C0(SQState* s)
     return ret;
 }
 
-// @decomp va=0x140846900 symbol=SQ_CheckEngine488_140846900 status=matched name=sub_140846900 subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 SQ_CheckEngine488_140846900(SQState* s)
+// @decomp va=0x140846900 symbol=SQ_CheckEngineReadyPair status=cleaned name=SQ_CheckEngineReadyPair subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 SQ_CheckEngineReadyPair(SQState* s)
 {
     typedef bool (*Fn)(void*);
     void** vt0 = *reinterpret_cast<void***>(g_pEngine_14D415040);
@@ -104,8 +104,8 @@ extern "C" DECOMP_NOINLINE s32 SQ_CheckEngine488_140846900(SQState* s)
     return RetOne(s);
 }
 
-// @decomp va=0x1407ad390 symbol=Script_UserHasEAAccess_1407AD390 status=matched name=sub_1407ad390 subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 Script_UserHasEAAccess_1407AD390(SQState* s)
+// @decomp va=0x1407ad390 symbol=Script_UserHasEAAccess status=cleaned name=Script_UserHasEAAccess subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 Script_UserHasEAAccess(SQState* s)
 {
     bool r;
     if (g_pEngine_14D415040)
@@ -123,4 +123,4 @@ extern "C" DECOMP_NOINLINE s32 Script_UserHasEAAccess_1407AD390(SQState* s)
     return RetOne(s);
 }
 
-} // namespace W13CB1SqBatch
+} // namespace ClientSqBindings

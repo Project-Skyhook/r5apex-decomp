@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 
-namespace W13Rend2PureBatch
+namespace SortMedian
 {
 
 struct SortItem16
@@ -28,7 +28,8 @@ static __forceinline void Med3Item16(SortItem16* first, SortItem16* mid, SortIte
     }
 }
 
-// @decomp va=0x140443540 symbol=GuessMedian16_140443540 status=matched name=sub_140443540 subsys=rendering
+// Selects a pivot median for 16-byte key/value entries using ninther (>40 elements) or median-of-3.
+// @decomp va=0x140443540 symbol=GuessMedian16_140443540 status=cleaned name=GuessMedian16 subsys=rendering
 extern "C" void GuessMedian16_140443540(SortItem16* first, SortItem16* mid, SortItem16* last)
 {
     long long count = last - first;
@@ -47,4 +48,4 @@ extern "C" void GuessMedian16_140443540(SortItem16* first, SortItem16* mid, Sort
     }
 }
 
-} // namespace W13Rend2PureBatch
+} // namespace SortMedian

@@ -1,7 +1,7 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
-namespace W12bKeyValues
+namespace AnimKeyValues
 {
 
 struct DataMap
@@ -57,13 +57,15 @@ FORCEINLINE DataMap* GetPredDescMap(EntityBase* e)
     return (*reinterpret_cast<Fn**>(e))[0x60 / 8](e);
 }
 
-} // namespace W12bKeyValues
+} // namespace AnimKeyValues
 
-// @decomp va=0x1407d65c0 symbol=W12b_BaseEntity_GetKeyValue status=matched name=C_BaseEntity::GetKeyValue subsys=animation
-extern "C" bool W12b_BaseEntity_GetKeyValue(
-    W12bKeyValues::EntityBase* self, const char* szKeyName, char* szValue, s32 iMaxLen)
+// Queries common entity keyvalues (rendercolor, intensity, renderamt, disableshadows,
+// angles, origin, script_name, instance_name), falling back to the entity's datamap chain.
+// @decomp va=0x1407d65c0 symbol=C_BaseEntity_GetKeyValue status=cleaned name=C_BaseEntity::GetKeyValue subsys=animation
+extern "C" bool C_BaseEntity_GetKeyValue(
+    AnimKeyValues::EntityBase* self, const char* szKeyName, char* szValue, s32 iMaxLen)
 {
-    using namespace W12bKeyValues;
+    using namespace AnimKeyValues;
     if (Q_stricmp_140466D30(szKeyName, "rendercolor") == 0 ||
         Q_stricmp_140466D30(szKeyName, "rendercolor32") == 0)
     {

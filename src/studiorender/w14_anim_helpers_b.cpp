@@ -2,7 +2,7 @@
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
 
-namespace W14HelpersB
+namespace EntityNameAccess
 {
 
 struct ModelSub
@@ -26,12 +26,13 @@ struct NameEnt
 
 extern "C" ModelWrap* GetModelWrap_1405A7500(void* anim);
 
-} // namespace W14HelpersB
+} // namespace EntityNameAccess
 
-// @decomp va=0x1407dbd40 symbol=W14_GetEntityOrModelName status=matched name=sub_1407dbd40 subsys=animation
-extern "C" const char* W14_GetEntityOrModelName(W14HelpersB::NameEnt* self)
+// Returns the entity's explicit name (+0x30) if non-empty, otherwise its studio model name string.
+// @decomp va=0x1407dbd40 symbol=C_BaseEntity_GetEntityOrModelName status=cleaned name=C_BaseEntity::GetEntityOrModelName subsys=animation
+extern "C" const char* C_BaseEntity_GetEntityOrModelName(EntityNameAccess::NameEnt* self)
 {
-    using namespace W14HelpersB;
+    using namespace EntityNameAccess;
     if (self->m_szName30 && self->m_szName30[0])
         return self->m_szName30;
     using GetAnimFn = void* (*)(NameEnt*);

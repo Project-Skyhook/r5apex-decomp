@@ -1,5 +1,16 @@
 #include "tier0/platform.h"
 
+struct AN2ScheduleDefinition
+{
+    int name;
+    byte state[0xb8 - 4];
+};
+struct AN2ScheduleNames
+{
+    void* pool;
+    const char* entries[1];
+};
+
 namespace
 {
 struct Schedule
@@ -8,16 +19,6 @@ struct Schedule
     byte header[0x14 - 4];
     int taskCount;
     uint64 tasks[1];
-};
-struct ScheduleDefinition
-{
-    int name;
-    byte state[0xb8 - 4];
-};
-struct ScheduleNames
-{
-    void* reserved;
-    const char* entries[1];
 };
 struct Entry
 {
@@ -60,16 +61,16 @@ struct Reader
     }* methods;
 };
 }
-extern "C" void* g_scheduleNamePool;
-extern "C" ScheduleDefinition g_scheduleDefinitions[];
+extern "C" AN2ScheduleNames g_scheduleNames;
+extern "C" AN2ScheduleDefinition g_scheduleDefinitions[];
 extern "C" const byte g_scheduleRecordFields[];
 extern "C" int FindScheduleName_140C95E10(void*, const char*);
 extern "C" void ScheduleTaskChecksum_14046DEE0(unsigned*, const void*, size_t);
 
-static FORCEINLINE ScheduleDefinition* LookupSchedule(const char* name)
+static FORCEINLINE AN2ScheduleDefinition* LookupSchedule(const char* name)
 {
-    const int index = FindScheduleName_140C95E10(g_scheduleNamePool, name);
-    return index == -1 ? nullptr : reinterpret_cast<ScheduleDefinition*>(reinterpret_cast<uintptr_t>(g_scheduleDefinitions) + static_cast<int64>(index) * sizeof(ScheduleDefinition));
+    const int index = FindScheduleName_140C95E10(g_scheduleNames.pool, name);
+    return index == -1 ? nullptr : reinterpret_cast<AN2ScheduleDefinition*>(reinterpret_cast<uintptr_t>(g_scheduleDefinitions) + static_cast<int64>(index) * sizeof(AN2ScheduleDefinition));
 }
 
 static FORCEINLINE int ResolveScheduleName(const char* name)

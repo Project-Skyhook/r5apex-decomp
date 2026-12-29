@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 
-namespace W14CB1SqBatch1
+namespace ClientModelFxApi
 {
 
 struct SQVMShared
@@ -51,8 +51,8 @@ static FORCEINLINE s32 RetZero(SQState* s)
     return -1;
 }
 
-// @decomp va=0x1407aff70 symbol=SQ_ModelFX_DisableAllGroups_1407AFF70 status=matched name=sub_1407aff70 subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 SQ_ModelFX_DisableAllGroups_1407AFF70(SQState* s)
+// @decomp va=0x1407aff70 symbol=SQ_ModelFX_DisableAllGroups status=cleaned name=SQ_ModelFX_DisableAllGroups subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 SQ_ModelFX_DisableAllGroups(SQState* s)
 {
     SQObject obj = s->m_pArgs[1];
     u8* ent = reinterpret_cast<u8*>(sub_141056980(s, &obj, g_typeTag_141F30CF0));
@@ -65,4 +65,4 @@ extern "C" DECOMP_NOINLINE s32 SQ_ModelFX_DisableAllGroups_1407AFF70(SQState* s)
     return RetZero(s);
 }
 
-} // namespace W14CB1SqBatch1
+} // namespace ClientModelFxApi

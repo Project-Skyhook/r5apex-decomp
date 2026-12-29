@@ -2,7 +2,7 @@
 #include <emmintrin.h>
 #include "tier0/platform.h"
 
-namespace Jcc0Batch1_W13CA1
+namespace PixelVisLevelInit
 {
 
 struct Vector3 { f32 x, y, z; };
@@ -121,12 +121,12 @@ extern "C" u8* g_pEngineClient_14D40B3B0;
 extern "C" f32 C_Player_GetFOV_140861560(void* pPlayer);
 extern "C" u8* g_pModelInfo_14D413E20;
 
-} // namespace Jcc0Batch1_W13CA1
+} // namespace PixelVisLevelInit
 
-using namespace Jcc0Batch1_W13CA1;
+using namespace PixelVisLevelInit;
 
-// @decomp va=0x14064a430 symbol=CPixelVisibilitySystem_LevelInitPreEntity_14064A430 status=matched name=CPixelVisibilitySystem::LevelInitPreEntity subsys=client_entities
-extern "C" DECOMP_NOINLINE void CPixelVisibilitySystem_LevelInitPreEntity_14064A430()
+// @decomp va=0x14064a430 symbol=CPixelVisibilitySystem_LevelInitPreEntity status=cleaned name=CPixelVisibilitySystem::LevelInitPreEntity subsys=client_entities
+extern "C" DECOMP_NOINLINE void CPixelVisibilitySystem_LevelInitPreEntity()
 {
     g_bVisEnabled_1422B7E86 = (*(s32*)(g_pVisCfg_141F116A8 + 0x6c) != 0);
     u16 hA = AllocVisNodeA_1406B7AE0(&g_visListA_1422B7E38, 0xffff);

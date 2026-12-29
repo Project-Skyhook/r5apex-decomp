@@ -1,9 +1,9 @@
-// Source Tier1: CUtlVector / CUtlPriorityQueue pure growth and insertion templates
+// Source Tier1: CUtlVector typed growth and insertion template instantiations
 
 #include "tier0/platform.h"
 #include <intrin.h>
 
-struct IMemAlloc_UP2
+struct IMemAlloc
 {
     virtual void  v0() = 0;
     virtual void* Alloc(size_t sz) = 0;            // +0x08
@@ -13,10 +13,10 @@ struct IMemAlloc_UP2
     virtual void  Free(void* p) = 0;               // +0x28
 };
 
-static IMemAlloc_UP2* g_pMemAlloc;
-extern "C" IMemAlloc_UP2* CreateGlobalMemAlloc();
+static IMemAlloc* g_pMemAlloc;
+extern "C" IMemAlloc* CreateGlobalMemAlloc();
 
-static FORCEINLINE IMemAlloc_UP2* GetMemAlloc_UP2()
+static FORCEINLINE IMemAlloc* GetMemAlloc()
 {
     if (!g_pMemAlloc)
         g_pMemAlloc = CreateGlobalMemAlloc();
@@ -24,7 +24,7 @@ static FORCEINLINE IMemAlloc_UP2* GetMemAlloc_UP2()
 }
 
 template <typename T, s64 InitCount = (31 + (s64)sizeof(T)) / (s64)sizeof(T)>
-struct UtlMem_UP2
+struct CUtlMemory
 {
     T*  m_pMemory;          // +0x00
     s64 m_nAllocationCount; // +0x08
@@ -65,20 +65,20 @@ struct UtlMem_UP2
         m_nAllocationCount = nNew;
         if (m_pMemory)
         {
-            m_pMemory = (T*)GetMemAlloc_UP2()->Realloc(m_pMemory, m_nAllocationCount * sizeof(T));
+            m_pMemory = (T*)GetMemAlloc()->Realloc(m_pMemory, m_nAllocationCount * sizeof(T));
         }
         else
         {
             size_t nBytes = m_nAllocationCount * sizeof(T);
-            m_pMemory = (T*)GetMemAlloc_UP2()->Alloc(nBytes);
+            m_pMemory = (T*)GetMemAlloc()->Alloc(nBytes);
         }
     }
 };
 
 template <typename T, s64 InitCount = (31 + (s64)sizeof(T)) / (s64)sizeof(T)>
-struct UtlVec_UP2
+struct CUtlVector
 {
-    UtlMem_UP2<T, InitCount> m_Memory; // +0x00
+    CUtlMemory<T, InitCount> m_Memory; // +0x00
     s32                      m_Size;   // +0x18
 
     FORCEINLINE s32 AddToTail(const T& src)
@@ -112,15 +112,15 @@ struct UtlVec_UP2
     }
 };
 
-struct Elem16_UP2 { u64 a, b; };
-struct Elem20_UP2 { u8 d[20]; };
-struct Elem64_UP2 { u64 d[8]; };
-struct Elem68_UP2 { u32 d[17]; };
-struct alignas(16) Elem96_UP2 { u8 d[96]; };
-struct Elem520_UP2 { u8 d[0x208]; };
+struct Elem16 { u64 a, b; };
+struct Elem20 { u8 d[20]; };
+struct Elem64 { u64 d[8]; };
+struct Elem68 { u32 d[17]; };
+struct alignas(16) Elem96 { u8 d[96]; };
+struct Elem520 { u8 d[0x208]; };
 
 #pragma pack(push, 4)
-struct Elem40A_UP2
+struct NetAddrRecord40
 {
     s32 m_nType;     // +0x00
     u64 m_q04;       // +0x04
@@ -128,11 +128,11 @@ struct Elem40A_UP2
     u16 m_w14;       // +0x14
     u8  m_b16;       // +0x16
     u8  m_b17;       // +0x17
-    u8  m_pad18[16]; // total 40
+    u8  m_pad18[16];
 };
-static_assert(sizeof(Elem40A_UP2) == 40, "Elem40A_UP2");
+static_assert(sizeof(NetAddrRecord40) == 40, "NetAddrRecord40");
 
-struct Elem40B_UP2
+struct NetAddrSlot40
 {
     u64 m_pad00;     // +0x00
     s32 m_nType;     // +0x08
@@ -141,67 +141,34 @@ struct Elem40B_UP2
     u16 m_w1C;       // +0x1C
     u8  m_b1E;       // +0x1E
     u8  m_b1F;       // +0x1F
-    u8  m_pad20[8];  // total 40
+    u8  m_pad20[8];
 };
-static_assert(sizeof(Elem40B_UP2) == 40, "Elem40B_UP2");
+static_assert(sizeof(NetAddrSlot40) == 40, "NetAddrSlot40");
 #pragma pack(pop)
 
-extern "C" void Func_1401f9930();
-extern "C" void Func_14047f000();
-
-struct Elem120_UP2
-{
-    u64 m_q00;    // +0x00
-    u64 m_q08;    // +0x08
-    u64 m_q10;    // +0x10
-    u64 m_q18;    // +0x18
-    u64 m_q20;    // +0x20
-    u64 m_q28;    // +0x28
-    u64 m_q30;    // +0x30
-    u64 m_q38;    // +0x38
-    u64 m_q40;    // +0x40
-    u16 m_w48;    // +0x48
-    u16 m_pad4A;  // +0x4A
-    u32 m_d4C;    // +0x4C
-    u64 m_q50;    // +0x50
-    u64 m_q58;    // +0x58
-    void (*m_fn60)(); // +0x60
-    void (*m_fn68)(); // +0x68
-    u32 m_b0 : 1;     // +0x70
-    u32 m_b1 : 1;
-    u32 m_pad70 : 30;
-    u32 m_pad74;      // +0x74
-};
-static_assert(sizeof(Elem120_UP2) == 0x78, "Elem120_UP2");
-
-struct PrioQueueU64_UP2
-{
-    UtlVec_UP2<u64, 4> m_Heap;
-    bool (*m_LessFunc)(const u64& a, const u64& b); // +0x20
-};
-
-extern "C" UtlVec_UP2<u64, 4>        g_Vec_223bf0;
-extern "C" UtlVec_UP2<Elem20_UP2, 2> g_Vec_26a8f0;
+extern "C" CUtlVector<u64, 4>    g_GlobalU64Vec;
+extern "C" CUtlVector<Elem20, 2> g_GlobalElem20Vec;
 
 extern "C" {
 
-// @decomp va=0x1401e97e0 symbol=UtlVecAddU64_1401e97e0 status=matched name=sub_1401e97e0 subsys=engine_core
-s32 UtlVecAddU64_1401e97e0(UtlVec_UP2<u64, 4>* self, const u64* src)
+// @decomp va=0x1401e97e0 symbol=UtlVecU64_AddToTail status=cleaned name=CUtlVector<u64>::AddToTailValue subsys=engine_core
+s32 UtlVecU64_AddToTail(CUtlVector<u64, 4>* self, const u64* src)
 {
     return self->AddToTail(*src);
 }
 
-// @decomp va=0x1403455a0 symbol=UtlVecAdd16_1403455a0 status=matched name=sub_1403455a0 subsys=network
-s32 UtlVecAdd16_1403455a0(UtlVec_UP2<Elem16_UP2, 2>* self, const Elem16_UP2* src)
+// @decomp va=0x1403455a0 symbol=UtlVec16_AddToTailValue_Net status=cleaned name=CUtlVector<Elem16>::AddToTailValue_Net subsys=network
+s32 UtlVec16_AddToTailValue_Net(CUtlVector<Elem16, 2>* self, const Elem16* src)
 {
     return self->AddToTail(*src);
 }
 
-// @decomp va=0x140316900 symbol=UtlVecAdd40A_140316900 status=matched name=sub_140316900 subsys=network
-s32 UtlVecAdd40A_140316900(UtlVec_UP2<Elem40A_UP2, 1>* self)
+// Appends a zeroed NetAddrRecord40 (type = 2) and returns its index.
+// @decomp va=0x140316900 symbol=NetAddrRecord40_AddToTail status=cleaned name=CUtlVector<NetAddrRecord40>::AddToTail subsys=network
+s32 NetAddrRecord40_AddToTail(CUtlVector<NetAddrRecord40, 1>* self)
 {
     s32 elem = self->AddToTailNoInit();
-    Elem40A_UP2& e = self->m_Memory.m_pMemory[elem];
+    NetAddrRecord40& e = self->m_Memory.m_pMemory[elem];
     e.m_nType = 2;
     e.m_q04 = 0;
     e.m_q0C = 0;
@@ -210,11 +177,12 @@ s32 UtlVecAdd40A_140316900(UtlVec_UP2<Elem40A_UP2, 1>* self)
     return elem;
 }
 
-// @decomp va=0x1402dab30 symbol=UtlVecAdd40B_1402dab30 status=matched name=sub_1402dab30 subsys=network
-s32 UtlVecAdd40B_1402dab30(UtlVec_UP2<Elem40B_UP2, 1>* self)
+// Appends a zeroed NetAddrSlot40 (type = 2) and returns its index.
+// @decomp va=0x1402dab30 symbol=NetAddrSlot40_AddToTail status=cleaned name=CUtlVector<NetAddrSlot40>::AddToTail subsys=network
+s32 NetAddrSlot40_AddToTail(CUtlVector<NetAddrSlot40, 1>* self)
 {
     s32 elem = self->AddToTailNoInit();
-    Elem40B_UP2& e = self->m_Memory.m_pMemory[elem];
+    NetAddrSlot40& e = self->m_Memory.m_pMemory[elem];
     e.m_nType = 2;
     e.m_q0C = 0;
     e.m_q14 = 0;
@@ -223,38 +191,38 @@ s32 UtlVecAdd40B_1402dab30(UtlVec_UP2<Elem40B_UP2, 1>* self)
     return elem;
 }
 
-// @decomp va=0x1402696f0 symbol=UtlVecAdd64_1402696f0 status=matched name=sub_1402696f0 subsys=engine_core
-s32 UtlVecAdd64_1402696f0(UtlVec_UP2<Elem64_UP2, 1>* self, const Elem64_UP2* src)
+// @decomp va=0x1402696f0 symbol=UtlVec64_AddToTail status=cleaned name=CUtlVector<Elem64>::AddToTail subsys=engine_core
+s32 UtlVec64_AddToTail(CUtlVector<Elem64, 1>* self, const Elem64* src)
 {
     return self->AddToTail(*src);
 }
 
-// @decomp va=0x1403167a0 symbol=UtlVecAdd68_1403167a0 status=matched name=sub_1403167a0 subsys=network
-s32 UtlVecAdd68_1403167a0(UtlVec_UP2<Elem68_UP2, 1>* self, const Elem68_UP2* src)
+// @decomp va=0x1403167a0 symbol=UtlVec68_AddToTail_Net status=cleaned name=CUtlVector<Elem68>::AddToTail_Net subsys=network
+s32 UtlVec68_AddToTail_Net(CUtlVector<Elem68, 1>* self, const Elem68* src)
 {
     return self->AddToTail(*src);
 }
 
-// @decomp va=0x140223bf0 symbol=UtlVecAddMult_140223bf0 status=matched name=sub_140223bf0 subsys=engine_core
-void UtlVecAddMult_140223bf0(void* unused, s32 num)
+// @decomp va=0x140223bf0 symbol=GlobalU64Vec_AddMultipleToTail status=cleaned name=CUtlVector<u64>::AddMultipleToTail_Global subsys=engine_core
+void GlobalU64Vec_AddMultipleToTail(void* unused, s32 num)
 {
-    g_Vec_223bf0.AddMultipleToTail(num);
+    g_GlobalU64Vec.AddMultipleToTail(num);
 }
 
-// @decomp va=0x14026a8f0 symbol=UtlVecAddMult_14026a8f0 status=matched name=sub_14026a8f0 subsys=engine_core
-void UtlVecAddMult_14026a8f0(void* unused, s32 num)
+// @decomp va=0x14026a8f0 symbol=GlobalElem20Vec_AddMultipleToTail status=cleaned name=CUtlVector<Elem20>::AddMultipleToTail_Global subsys=engine_core
+void GlobalElem20Vec_AddMultipleToTail(void* unused, s32 num)
 {
-    g_Vec_26a8f0.AddMultipleToTail(num);
+    g_GlobalElem20Vec.AddMultipleToTail(num);
 }
 
-// @decomp va=0x1402227b0 symbol=UtlVecAdd96_1402227b0 status=matched name=sub_1402227b0 subsys=engine_core
-s32 UtlVecAdd96_1402227b0(UtlVec_UP2<Elem96_UP2, 1>* self, const Elem96_UP2* src)
+// @decomp va=0x1402227b0 symbol=UtlVec96_AddToTail status=cleaned name=CUtlVector<Elem96>::AddToTail subsys=engine_core
+s32 UtlVec96_AddToTail(CUtlVector<Elem96, 1>* self, const Elem96* src)
 {
     return self->AddToTail(*src);
 }
 
-// @decomp va=0x140222610 symbol=UtlVecAdd520_140222610 status=matched name=sub_140222610 subsys=engine_core
-s32 UtlVecAdd520_140222610(UtlVec_UP2<Elem520_UP2, 1>* self, const Elem520_UP2* src)
+// @decomp va=0x140222610 symbol=UtlVec520_AddToTail status=cleaned name=CUtlVector<Elem520>::AddToTail subsys=engine_core
+s32 UtlVec520_AddToTail(CUtlVector<Elem520, 1>* self, const Elem520* src)
 {
     return self->AddToTail(*src);
 }

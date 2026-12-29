@@ -42,8 +42,8 @@ namespace OriginVec
 
 using namespace OriginVec;
 
-// @decomp va=0x1410b3cb0 symbol=DestroySixStrRange_w7 status=matched name=Origin_DestroySixStrRange subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void DestroySixStrRange_w7(SixStrRecord* first, SixStrRecord* last)
+// @decomp va=0x1410b3cb0 symbol=Origin_DestroySixStrRange status=cleaned name=Origin::DestroySixStrRange subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE void Origin_DestroySixStrRange(SixStrRecord* first, SixStrRecord* last)
 {
     for (; first != last; ++first)
         first->~SixStrRecord();

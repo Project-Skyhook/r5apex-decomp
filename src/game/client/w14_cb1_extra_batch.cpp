@@ -4,7 +4,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 
-namespace W14CB1ExtraBatch
+namespace ClientRuiAndFov
 {
 
 struct PlayerFov
@@ -25,8 +25,8 @@ static FORCEINLINE f32 ClampSS(f32 v, f32 lo, f32 hi)
     return _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(m), _mm_set_ss(hi)));
 }
 
-// @decomp va=0x1407b4eb0 symbol=RuiMarkDirty_1407B4EB0 status=matched name=sub_1407b4eb0 subsys=client_entities
-extern "C" DECOMP_NOINLINE u8* RuiMarkDirty_1407B4EB0(u8* p)
+// @decomp va=0x1407b4eb0 symbol=Rui_MarkDirty status=cleaned name=Rui::MarkDirty subsys=client_entities
+extern "C" DECOMP_NOINLINE u8* Rui_MarkDirty(u8* p)
 {
     uintptr_t addr = reinterpret_cast<uintptr_t>(p);
     addr += static_cast<u32>(-static_cast<s32>(addr) & 7);
@@ -37,7 +37,7 @@ extern "C" DECOMP_NOINLINE u8* RuiMarkDirty_1407B4EB0(u8* p)
     return p + 0x10;
 }
 
-// @decomp va=0x140861560 symbol=C_Player__GetFOV status=matched name=C_Player::GetFOV subsys=client_entities
+// @decomp va=0x140861560 symbol=C_Player__GetFOV status=cleaned name=C_Player::GetFOV subsys=client_entities
 extern "C" DECOMP_NOINLINE f32 C_Player__GetFOV(PlayerFov* self)
 {
     u8 tmp;
@@ -46,4 +46,4 @@ extern "C" DECOMP_NOINLINE f32 C_Player__GetFOV(PlayerFov* self)
     return ClampSS(mult * base, 1.0f, 179.0f);
 }
 
-} // namespace W14CB1ExtraBatch
+} // namespace ClientRuiAndFov

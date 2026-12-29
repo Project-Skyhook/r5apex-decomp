@@ -1,7 +1,7 @@
 // Client entity scalar deleting destructors (0x140680000..0x140780000).
 #include "tier0/platform.h"
 
-namespace Dtors_W14CA2
+namespace ClientEntityDtorsA
 {
 
 struct IMemAlloc
@@ -109,12 +109,12 @@ static FORCEINLINE void* FinishScalarDelete(void* self, u32 flags, size_t sz)
     return self;
 }
 
-} // namespace Dtors_W14CA2
-using namespace Dtors_W14CA2;
+} // namespace ClientEntityDtorsA
+using namespace ClientEntityDtorsA;
 
 extern "C" {
 
-// @decomp va=0x14068f5e0 symbol=Ent68F5E0_ScalarDeletingDtor_14068F5E0 status=matched name=sub_14068f5e0 subsys=client_entities
+// @decomp va=0x14068f5e0 symbol=Ent68F5E0_ScalarDeletingDtor_14068F5E0 status=cleaned name=ClientEnt_68F5E0::ScalarDeletingDtor subsys=client_entities
 DECOMP_NOINLINE void* Ent68F5E0_ScalarDeletingDtor_14068F5E0(Ent68F5E0* self, u32 flags)
 {
     self->v0 = g_vtbl_68f5e0_0;
@@ -136,7 +136,7 @@ DECOMP_NOINLINE void* Ent68F5E0_ScalarDeletingDtor_14068F5E0(Ent68F5E0* self, u3
     return FinishScalarDelete(self, flags, sizeof(Ent68F5E0));
 }
 
-// @decomp va=0x1406d8f10 symbol=Ent6D8F10_ScalarDeletingDtor_1406D8F10 status=matched name=sub_1406d8f10 subsys=client_entities
+// @decomp va=0x1406d8f10 symbol=Ent6D8F10_ScalarDeletingDtor_1406D8F10 status=cleaned name=ClientEnt_6D8F10::ScalarDeletingDtor subsys=client_entities
 DECOMP_NOINLINE void* Ent6D8F10_ScalarDeletingDtor_1406D8F10(Ent6D8F10* self, u32 flags)
 {
     self->v0 = g_vtbl_6d8f10_0;

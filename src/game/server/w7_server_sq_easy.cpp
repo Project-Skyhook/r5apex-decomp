@@ -2,24 +2,23 @@
 // Server-side Squirrel entity property getters, timers, and vector queries.
 
 #include "vscript/script_numeric.h"
-#include <intrin.h>
 
 using namespace ScriptNumeric;
 
-struct Vec3_SQE { f32 x, y, z; };
+struct Vec3 { f32 x, y, z; };
 
-struct CGlobals_SQE
+struct CGlobalVars
 {
     u8 pad00[0x28];
     f32 curtime; // +0x28
 };
 
-extern "C" CGlobals_SQE* g_pGlobals_SQE;
-extern "C" Vec3_SQE g_OutVec_d1c200;
-extern "C" Vec3_SQE g_OutVec_d1c040;
-extern "C" Vec3_SQE g_OutVec_d1c120;
+extern "C" CGlobalVars* g_pGlobals;
+extern "C" Vec3 g_OutVecSlot1;
+extern "C" Vec3 g_OutVecSlot2;
+extern "C" Vec3 g_OutVecSlot3;
 
-static FORCEINLINE s32 FinishVoid_SQE(VM* vm)
+static FORCEINLINE s32 FinishVoid(VM* vm)
 {
     SharedState* shared = vm->shared;
     if (!shared->hasError)
@@ -28,15 +27,7 @@ static FORCEINLINE s32 FinishVoid_SQE(VM* vm)
     return -1;
 }
 
-static FORCEINLINE s32 PushInt_SQE(VM* vm, s32 v)
-{
-    Value res = {};
-    res.tag = 0x05000002;
-    res.integer = v;
-    return Push(vm, res);
-}
-
-static FORCEINLINE s32 PushFloat_SQE(VM* vm, f32 v)
+static FORCEINLINE s32 PushFloat(VM* vm, f32 v)
 {
     Value res = {};
     res.tag = 0x05000004;
@@ -44,7 +35,7 @@ static FORCEINLINE s32 PushFloat_SQE(VM* vm, f32 v)
     return Push(vm, res);
 }
 
-static FORCEINLINE s32 PushVec3_SQE(VM* vm, const Vec3_SQE& v)
+static FORCEINLINE s32 PushVec3(VM* vm, const Vec3& v)
 {
     Value res;
     f32* dst = reinterpret_cast<f32*>(reinterpret_cast<u8*>(&res) + 4);
@@ -56,7 +47,7 @@ static FORCEINLINE s32 PushVec3_SQE(VM* vm, const Vec3_SQE& v)
 }
 
 template<size_t FieldOffset>
-static FORCEINLINE void SetVec3Notify_SQE(u8* ent, const f32* src)
+static FORCEINLINE void SetVec3NotifyPerAxis(u8* ent, const f32* src)
 {
     f32* f = reinterpret_cast<f32*>(ent + FieldOffset);
     f32 vx = src[0];
@@ -82,19 +73,21 @@ static FORCEINLINE void SetVec3Notify_SQE(u8* ent, const f32* src)
     }
 }
 
-// @decomp va=0x140e65240 symbol=SQ_SetVec3_e65240 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_SetVec3_e65240(VM* vm)
+// Updates Vector3 at entity+0x56C, calling NetworkStateChanged (vfunc +0x868) per modified axis.
+// @decomp va=0x140e65240 symbol=SQ_Server_SetNetVec3_56C status=cleaned name=SQ_Server_SetNetVec3_56C subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_Server_SetNetVec3_56C(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
         return -1;
     const f32* src = reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&vm->args[1]) + 4);
-    SetVec3Notify_SQE<0x56c>(static_cast<u8*>(raw), src);
-    return FinishVoid_SQE(vm);
+    SetVec3NotifyPerAxis<0x56c>(static_cast<u8*>(raw), src);
+    return FinishVoid(vm);
 }
 
-// @decomp va=0x140d1f300 symbol=SQ_GetWindowElapsed_d1f300 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_GetWindowElapsed_d1f300(VM* vm)
+// Returns elapsed time inside [start(+0x15B4), end(+0x15B8)] when byte flag +0x499 is clear, else 0.0f.
+// @decomp va=0x140d1f300 symbol=SQ_Server_GetWindowElapsed status=cleaned name=SQ_Server_GetWindowElapsed subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_Server_GetWindowElapsed(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
@@ -103,7 +96,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_GetWindowElapsed_d1f300(VM* vm)
     f32 val;
     if (!ent[0x499])
     {
-        f32 now = g_pGlobals_SQE->curtime;
+        f32 now = g_pGlobals->curtime;
         f32 start = *reinterpret_cast<f32*>(ent + 0x15b4);
         f32 end = *reinterpret_cast<f32*>(ent + 0x15b8);
         if (now >= start && now <= end)
@@ -115,41 +108,45 @@ extern "C" DECOMP_NOINLINE s32 SQ_GetWindowElapsed_d1f300(VM* vm)
     {
         val = 0.0f;
     }
-    return PushFloat_SQE(vm, val);
+    return PushFloat(vm, val);
 }
 
-// @decomp va=0x140d1c200 symbol=SQ_GetVecOut1_d1c200 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_GetVecOut1_d1c200(VM* vm)
+// Queries entity vfunc +0x4E0 for its first basis vector (slot 1) and pushes it.
+// @decomp va=0x140d1c200 symbol=SQ_Server_GetBasisVec1 status=cleaned name=SQ_Server_GetBasisVec1 subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_Server_GetBasisVec1(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
         return -1;
-    reinterpret_cast<void(*)(void*, Vec3_SQE*, Vec3_SQE*, Vec3_SQE*)>((*reinterpret_cast<void***>(raw))[0x4e0 / 8])(raw, &g_OutVec_d1c200, nullptr, nullptr);
-    return PushVec3_SQE(vm, g_OutVec_d1c200);
+    reinterpret_cast<void(*)(void*, Vec3*, Vec3*, Vec3*)>((*reinterpret_cast<void***>(raw))[0x4e0 / 8])(raw, &g_OutVecSlot1, nullptr, nullptr);
+    return PushVec3(vm, g_OutVecSlot1);
 }
 
-// @decomp va=0x140d1c040 symbol=SQ_GetVecOut3_d1c040 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_GetVecOut3_d1c040(VM* vm)
+// Queries entity vfunc +0x4E0 for its third basis vector (slot 3) and pushes it.
+// @decomp va=0x140d1c040 symbol=SQ_Server_GetBasisVec3 status=cleaned name=SQ_Server_GetBasisVec3 subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_Server_GetBasisVec3(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
         return -1;
-    reinterpret_cast<void(*)(void*, Vec3_SQE*, Vec3_SQE*, Vec3_SQE*)>((*reinterpret_cast<void***>(raw))[0x4e0 / 8])(raw, nullptr, nullptr, &g_OutVec_d1c040);
-    return PushVec3_SQE(vm, g_OutVec_d1c040);
+    reinterpret_cast<void(*)(void*, Vec3*, Vec3*, Vec3*)>((*reinterpret_cast<void***>(raw))[0x4e0 / 8])(raw, nullptr, nullptr, &g_OutVecSlot3);
+    return PushVec3(vm, g_OutVecSlot3);
 }
 
-// @decomp va=0x140d1c120 symbol=SQ_GetVecOut2_d1c120 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_GetVecOut2_d1c120(VM* vm)
+// Queries entity vfunc +0x4E0 for its second basis vector (slot 2) and pushes it.
+// @decomp va=0x140d1c120 symbol=SQ_Server_GetBasisVec2 status=cleaned name=SQ_Server_GetBasisVec2 subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_Server_GetBasisVec2(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
         return -1;
-    reinterpret_cast<void(*)(void*, Vec3_SQE*, Vec3_SQE*, Vec3_SQE*)>((*reinterpret_cast<void***>(raw))[0x4e0 / 8])(raw, nullptr, &g_OutVec_d1c120, nullptr);
-    return PushVec3_SQE(vm, g_OutVec_d1c120);
+    reinterpret_cast<void(*)(void*, Vec3*, Vec3*, Vec3*)>((*reinterpret_cast<void***>(raw))[0x4e0 / 8])(raw, nullptr, &g_OutVecSlot2, nullptr);
+    return PushVec3(vm, g_OutVecSlot2);
 }
 
-// @decomp va=0x140d1a650 symbol=SQ_GetCondInt1_d1a650 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_GetCondInt1_d1a650(VM* vm)
+// Returns int at +0x300 when mode at +0x2F8 equals 1, otherwise -1.
+// @decomp va=0x140d1a650 symbol=SQ_Server_GetMode1Value status=cleaned name=SQ_Server_GetMode1Value subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_Server_GetMode1Value(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
@@ -166,8 +163,9 @@ extern "C" DECOMP_NOINLINE s32 SQ_GetCondInt1_d1a650(VM* vm)
     return Push(vm, res);
 }
 
-// @decomp va=0x140d1a730 symbol=SQ_GetCondInt0_d1a730 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_GetCondInt0_d1a730(VM* vm)
+// Returns int at +0x2FC when mode at +0x2F8 equals 0, otherwise -1.
+// @decomp va=0x140d1a730 symbol=SQ_Server_GetMode0Value status=cleaned name=SQ_Server_GetMode0Value subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_Server_GetMode0Value(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
@@ -184,18 +182,19 @@ extern "C" DECOMP_NOINLINE s32 SQ_GetCondInt0_d1a730(VM* vm)
     return Push(vm, res);
 }
 
-// @decomp va=0x140d1f3e0 symbol=SQ_GetTimeLeft_d1f3e0 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_GetTimeLeft_d1f3e0(VM* vm)
+// Returns max(0.0f, end(+0x15B8) - curtime).
+// @decomp va=0x140d1f3e0 symbol=SQ_Server_GetWindowTimeLeft status=cleaned name=SQ_Server_GetWindowTimeLeft subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_Server_GetWindowTimeLeft(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
         return -1;
-    f32 now = g_pGlobals_SQE->curtime;
+    f32 now = g_pGlobals->curtime;
     f32 end = *reinterpret_cast<f32*>(static_cast<u8*>(raw) + 0x15b8);
     f32 left;
     if (now > end)
         left = 0.0f;
     else
         left = end - now;
-    return PushFloat_SQE(vm, left);
+    return PushFloat(vm, left);
 }

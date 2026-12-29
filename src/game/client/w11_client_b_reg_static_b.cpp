@@ -3,7 +3,7 @@
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
-namespace W11RegClient
+namespace ClientStaticScriptRegB
 {
 struct ParamVec
 {
@@ -97,140 +97,140 @@ struct alignas(16) ScriptFuncBindingDyn : ScriptFuncBinding
     ~ScriptFuncBindingDyn();
 };
 
-} // namespace W11RegClient
+} // namespace ClientStaticScriptRegB
 
-using namespace W11RegClient;
+using namespace ClientStaticScriptRegB;
 
 extern "C"
 {
     extern void* g_W11RegClient_VM_14D4D9700;
-    void W11RegClient_utlmem_init(ParamVec* v, int nGrow, s64 nInit);
-    void W11RegClient_vec_reserve(ParamVec* v, int n);
-    void W11RegClient_vec_grow(ParamVec* v, s64 num);
-    void W11RegClient_vec_addref(ParamVec* v, const int& val);
-    void W11RegClient_reg_func(void* vm, void* b, u32 r8, bool r9, bool bFlag);
-    void W11RegClient_sub_14082DA70(void* vm);
-    void W11RegClient_sub_140830850(void* vm);
-    void W11RegClient_sub_140833EA0(void* vm);
-    void W11RegClient_sub_140834A00(void* vm);
-    void W11RegClient_sub_1408A36D0();
-    void W11RegClient_ad_1407A7580();
-    void W11RegClient_ad_1407A79C0();
-    void W11RegClient_ad_1407A7BA0();
-    void W11RegClient_ad_1407A9750();
-    void W11RegClient_ad_1407AA450();
-    void W11RegClient_ad_1407AA4D0();
-    void W11RegClient_ad_1407AA580();
-    void W11RegClient_ad_1407AD660();
-    void W11RegClient_ad_1407AEC60();
-    void W11RegClient_ad_1407AEC60_b();
-    void W11RegClient_ad_140843750();
-    void W11RegClient_ad_140843750_b();
-    void W11RegClient_ad_140843750_c();
-    void W11RegClient_ad_1408437D0();
-    void W11RegClient_ad_140843840();
-    void W11RegClient_ad_140843900();
-    void W11RegClient_ad_1408439B0();
-    void W11RegClient_ad_140843A90();
-    void W11RegClient_ad_140843B20();
-    void W11RegClient_ad_140843C30();
-    void W11RegClient_ad_140843D40();
-    void W11RegClient_ad_140843E20();
-    void W11RegClient_ad_140843F00();
-    void W11RegClient_ad_140843FB0();
-    void W11RegClient_ad_140844090();
-    void W11RegClient_ad_140844170();
-    void W11RegClient_ad_140844250();
-    void W11RegClient_ad_1408442F0();
-    void W11RegClient_ad_1408443D0();
-    void W11RegClient_ad_1408444B0();
-    void W11RegClient_ad_1408445C0();
-    void W11RegClient_ad_1408446A0();
-    void W11RegClient_ad_140844780();
-    void W11RegClient_ad_140844860();
-    void W11RegClient_ad_1408448F0();
-    void W11RegClient_ad_140844960();
-    void W11RegClient_ad_1408449D0();
-    void W11RegClient_ad_140844A40();
-    void W11RegClient_ad_140844A90();
-    void W11RegClient_ad_140844AE0();
-    void W11RegClient_ad_140844B50();
-    void W11RegClient_ad_140844C00();
-    void W11RegClient_ad_140844CB0();
-    void W11RegClient_ad_140844D60();
-    void W11RegClient_ad_140844E10();
-    void W11RegClient_ad_140844E70();
-    void W11RegClient_ad_140844F10();
-    void W11RegClient_ad_140844FA0();
-    void W11RegClient_ad_140845030();
-    void W11RegClient_ad_1408450B0();
-    void W11RegClient_ad_140845130();
-    void W11RegClient_ad_140847A70();
-    void W11RegClient_ad_140847B20();
-    void W11RegClient_ad_140847BD0();
-    void W11RegClient_ad_140847C90();
-    void W11RegClient_ad_140847D40();
-    void W11RegClient_ad_140847DA0();
-    void W11RegClient_ad_140847E10();
-    void W11RegClient_ad_140847ED0();
-    void W11RegClient_ad_140847F90();
-    void W11RegClient_ad_140848000();
-    void W11RegClient_ad_140848070();
-    void W11RegClient_ad_1408480E0();
-    void W11RegClient_ad_140848140();
-    void W11RegClient_ad_1408481B0();
-    void W11RegClient_ad_140848220();
-    void W11RegClient_ad_1408482B0();
-    void W11RegClient_ad_140848320();
-    void W11RegClient_ad_140848370();
-    void W11RegClient_ad_1408483D0();
-    void W11RegClient_ad_140848430();
-    void W11RegClient_ad_1408484D0();
-    void W11RegClient_ad_140848560();
-    void W11RegClient_ad_1408485F0();
-    void W11RegClient_ad_140848670();
-    void W11RegClient_ad_140848720();
-    void W11RegClient_ad_1408487D0();
-    void W11RegClient_ad_140848850();
-    void W11RegClient_ad_1408488D0();
-    void W11RegClient_ad_140848940();
-    void W11RegClient_ad_1408489B0();
-    void W11RegClient_ad_140848A50();
-    void W11RegClient_ad_1408ED4E0();
-    void W11RegClient_ad_1408ED520();
-    void W11RegClient_ad_1408ED560();
-    void W11RegClient_ad_1408ED5A0();
-    void W11RegClient_ad_1408ED5E0();
-    void W11RegClient_ad_1408ED620();
-    void W11RegClient_ad_1408ED740();
-    void W11RegClient_ad_1408ED780();
-    void W11RegClient_ad_1408ED950();
-    void W11RegClient_ad_1408ED990();
-    void W11RegClient_ad_1408ED9D0();
-    void W11RegClient_ad_1408EDA10();
-    void W11RegClient_ad_1408EDA50();
-    void W11RegClient_ad_1408EDA90();
-    void W11RegClient_ad_1408EDAD0();
-    void W11RegClient_ad_1408EDB10();
-    void W11RegClient_ad_1408EDC20();
-    void W11RegClient_ad_1408EDC60();
-    void W11RegClient_ad_1408EDCA0();
-    void W11RegClient_ad_1408EDCE0();
-    void W11RegClient_ad_1408EDD20();
-    void W11RegClient_ad_1408EDD60();
-    void W11RegClient_ad_1408FA170();
-    void W11RegClient_ad_1408FA200();
-    void W11RegClient_ad_1408FA280();
-    void W11RegClient_ad_1408FA340();
+    void UtlMem_Init(ParamVec* v, int nGrow, s64 nInit);
+    void ScriptVec_Reserve(ParamVec* v, int n);
+    void ScriptVec_Grow(ParamVec* v, s64 num);
+    void ScriptVec_AddRef(ParamVec* v, const int& val);
+    void Script_RegisterFunc(void* vm, void* b, u32 r8, bool r9, bool bFlag);
+    void ClientRegSub_82DA70(void* vm);
+    void ClientRegSub_830850(void* vm);
+    void ClientRegSub_833EA0(void* vm);
+    void ClientRegSub_834A00(void* vm);
+    void ClientRegSub_8A36D0();
+    void ClientAdapter_Unused_1407A7580();
+    void ClientAdapter_Unused_1407A79C0();
+    void ClientAdapter_Unused_1407A7BA0();
+    void ClientAdapter_Unused_1407A9750();
+    void ClientAdapter_Unused_1407AA450();
+    void ClientAdapter_Unused_1407AA4D0();
+    void ClientAdapter_Unused_1407AA580();
+    void Adapter_DevLobbyIsFrozen();
+    void Adapter_DoTraceCoordCheck();
+    void ClientAdapter_Unused_7AEC60_b();
+    void ClientAdapter_Unused_140843750();
+    void ClientAdapter_Unused_843750_b();
+    void ClientAdapter_Unused_843750_c();
+    void ClientAdapter_Unused_1408437D0();
+    void ClientAdapter_Unused_140843840();
+    void ClientAdapter_Unused_140843900();
+    void ClientAdapter_Unused_1408439B0();
+    void ClientAdapter_Unused_140843A90();
+    void ClientAdapter_Unused_140843B20();
+    void ClientAdapter_Unused_140843C30();
+    void ClientAdapter_Unused_140843D40();
+    void ClientAdapter_Unused_140843E20();
+    void ClientAdapter_Unused_140843F00();
+    void ClientAdapter_Unused_140843FB0();
+    void ClientAdapter_Unused_140844090();
+    void ClientAdapter_Unused_140844170();
+    void ClientAdapter_Unused_140844250();
+    void ClientAdapter_Unused_1408442F0();
+    void ClientAdapter_Unused_1408443D0();
+    void ClientAdapter_Unused_1408444B0();
+    void ClientAdapter_Unused_1408445C0();
+    void ClientAdapter_Unused_1408446A0();
+    void ClientAdapter_Unused_140844780();
+    void ClientAdapter_Unused_140844860();
+    void ClientAdapter_Unused_1408448F0();
+    void ClientAdapter_Unused_140844960();
+    void ClientAdapter_Unused_1408449D0();
+    void ClientAdapter_Unused_140844A40();
+    void ClientAdapter_Unused_140844A90();
+    void ClientAdapter_Unused_140844AE0();
+    void ClientAdapter_Unused_140844B50();
+    void ClientAdapter_Unused_140844C00();
+    void ClientAdapter_Unused_140844CB0();
+    void ClientAdapter_Unused_140844D60();
+    void ClientAdapter_Unused_140844E10();
+    void ClientAdapter_Unused_140844E70();
+    void ClientAdapter_Unused_140844F10();
+    void ClientAdapter_Unused_140844FA0();
+    void ClientAdapter_Unused_140845030();
+    void ClientAdapter_Unused_1408450B0();
+    void ClientAdapter_Unused_140845130();
+    void Adapter_GetMaxTeamsForPlaylistName();
+    void Adapter_GetMaxPlayersForPlaylistName();
+    void Adapter_GetCurrentPlaylistVarFloat();
+    void Adapter_GetCurrentPlaylistVarInt();
+    void Adapter_GetCurrentPlaylistVarBool();
+    void Adapter_GetCurrentPlaylistVarString();
+    void Adapter_GetPlaylistVarFloat();
+    void Adapter_GetPlaylistVarInt();
+    void Adapter_GetPlaylistVarBool();
+    void Adapter_GetPlaylistVarString();
+    void Adapter_GetCurrentPlaylistVarOrUseValueOriginal();
+    void Adapter_GetCurrentPlaylistName();
+    void Adapter_GetPlaylistVarOrUseValueOriginal();
+    void Adapter_GetPlaylistName();
+    void Adapter_GetPlaylistCount();
+    void Adapter_GetGamemodeVarOrUseValue();
+    void Adapter_GetLobbyTeamsShowAsBalanced();
+    void Adapter_IsCoopMatch();
+    void Adapter_IsPrivateMatch();
+    void Adapter_GetPlaylistMapsCount();
+    void Adapter_GetCurrentPlaylistMapsCount();
+    void Adapter_GetPlaylistGamemodeByIndexMapByIndex();
+    void Adapter_GetCurrentPlaylistGamemodeByIndexMapByIndex();
+    void Adapter_GetPlaylistGamemodeByIndexMapsCount();
+    void Adapter_GetCurrentPlaylistGamemodeByIndexMapsCount();
+    void Adapter_GetCurrentPlaylistGamemodeByIndexVar();
+    void Adapter_GetPlaylistGamemodeByIndexVar();
+    void Adapter_GetPlaylistGamemodeByIndex();
+    void Adapter_GetCurrentPlaylistGamemodeByIndex();
+    void Adapter_GetPlaylistGamemodesCount();
+    void Adapter_GetCurrentPlaylistGamemodesCount();
+    void Adapter_TraceLOSMultiple();
+    void Adapter_TraceLine();
+    void Adapter_TraceLineHighDetail();
+    void Adapter_TraceHull();
+    void Adapter_TraceHullEntsOnly();
+    void Adapter_TraceLineNoEnts();
+    void Adapter_PingTraceForPlayer();
+    void Adapter_TraceLineSimple();
+    void Adapter_TraceHullSimple();
+    void Adapter_TraceGetEntsAlongLine();
+    void Adapter_GetDistanceAlongPath();
+    void Adapter_GetPointAtDistanceAlongPath();
+    void Adapter_GetPathLength();
+    void Adapter_DeferredTraceLine();
+    void Adapter_DeferredTraceLineHighDetail();
+    void Adapter_DeferredTraceLineSimple();
+    void Adapter_DeferredTraceHull();
+    void Adapter_IsDeferredTraceFinished();
+    void Adapter_GetDeferredTraceResultFraction();
+    void Adapter_GetDeferredTraceResult();
+    void Adapter_FindVisibleEntitiesInCone();
+    void Adapter_VortexBulletHitCheck();
+    void Adapter_IsPointInFrontofLine();
+    void Adapter_CheckPassThroughDir();
+    void Adapter_OBBIntersectsOBB();
+    void Adapter_AABBIntersectsAABB();
 }
 
-void ParamVec::Reserve(int n) { W11RegClient_vec_reserve(this, n); }
-void ParamVec::Grow(s64 num) { W11RegClient_vec_grow(this, num); }
-void ParamVec::_AddToTailRef(const int* v) { W11RegClient_vec_addref(this, *v); }
+void ParamVec::Reserve(int n) { ScriptVec_Reserve(this, n); }
+void ParamVec::Grow(s64 num) { ScriptVec_Grow(this, num); }
+void ParamVec::_AddToTailRef(const int* v) { ScriptVec_AddRef(this, *v); }
 
 ScriptFuncBindingDyn::ScriptFuncBindingDyn()
 {
-    W11RegClient_utlmem_init(&m_ParamVec, 0, 0);
+    UtlMem_Init(&m_ParamVec, 0, 0);
     m_ParamVec.m_Size = 0;
     _mm_store_si128(reinterpret_cast<__m128i*>(&m_pszDescription), _mm_setzero_si128());
     m_pszFunction = nullptr;
@@ -242,7 +242,7 @@ ScriptFuncBindingDyn::ScriptFuncBindingDyn()
     m_nParamCount = 0;
 }
 
-// @decomp va=0x14082da70 symbol=RegisterClientExtraScriptFuncs_14082DA70 status=matched name=sub_14082da70 subsys=client_entities
+// @decomp va=0x14082da70 symbol=RegisterClientExtraScriptFuncs_14082DA70 status=cleaned name=RegisterClientExtraScriptFuncs subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* vm)
 {
     {
@@ -258,8 +258,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_0.m_pszReturnType = nullptr;
         s_bind_0.m_pszArgTypes = nullptr;
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_pAdapter = (void*)&W11RegClient_ad_140848A50;
-        W11RegClient_reg_func(vm, &s_bind_0, 0, false, false);
+        s_bind_0.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistGamemodesCount;
+        Script_RegisterFunc(vm, &s_bind_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -276,8 +276,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_1.m_nReturnType = 5;
         s_bind_1.m_ParamVec.SetCount(1);
         s_bind_1.m_ParamVec.AddToTail(34);
-        s_bind_1.m_pAdapter = (void*)&W11RegClient_ad_1408489B0;
-        W11RegClient_reg_func(vm, &s_bind_1, 0, false, false);
+        s_bind_1.m_pAdapter = (void*)&Adapter_GetPlaylistGamemodesCount;
+        Script_RegisterFunc(vm, &s_bind_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_2;
@@ -294,8 +294,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_2.m_nReturnType = 34;
         s_bind_2.m_ParamVec.SetCount(1);
         s_bind_2.m_ParamVec.AddToTail(5);
-        s_bind_2.m_pAdapter = (void*)&W11RegClient_ad_140848940;
-        W11RegClient_reg_func(vm, &s_bind_2, 0, false, false);
+        s_bind_2.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistGamemodeByIndex;
+        Script_RegisterFunc(vm, &s_bind_2, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_3;
@@ -313,8 +313,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_3.m_ParamVec.SetCount(2);
         s_bind_3.m_ParamVec.AddToTail(34);
         s_bind_3.m_ParamVec.AddToTail(5);
-        s_bind_3.m_pAdapter = (void*)&W11RegClient_ad_1408488D0;
-        W11RegClient_reg_func(vm, &s_bind_3, 0, false, false);
+        s_bind_3.m_pAdapter = (void*)&Adapter_GetPlaylistGamemodeByIndex;
+        Script_RegisterFunc(vm, &s_bind_3, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_4;
@@ -333,8 +333,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_4.m_ParamVec.AddToTail(34);
         s_bind_4.m_ParamVec.AddToTail(5);
         s_bind_4.m_ParamVec.AddToTail(34);
-        s_bind_4.m_pAdapter = (void*)&W11RegClient_ad_140848850;
-        W11RegClient_reg_func(vm, &s_bind_4, 0, false, false);
+        s_bind_4.m_pAdapter = (void*)&Adapter_GetPlaylistGamemodeByIndexVar;
+        Script_RegisterFunc(vm, &s_bind_4, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_5;
@@ -353,8 +353,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_5.m_ParamVec.AddToTail(5);
         s_bind_5.m_ParamVec.AddToTail(34);
         s_bind_5.m_ParamVec.AddToTail(6);
-        s_bind_5.m_pAdapter = (void*)&W11RegClient_ad_1408487D0;
-        W11RegClient_reg_func(vm, &s_bind_5, 0, false, false);
+        s_bind_5.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistGamemodeByIndexVar;
+        Script_RegisterFunc(vm, &s_bind_5, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_6;
@@ -371,8 +371,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_6.m_nReturnType = 5;
         s_bind_6.m_ParamVec.SetCount(1);
         s_bind_6.m_ParamVec.AddToTail(5);
-        s_bind_6.m_pAdapter = (void*)&W11RegClient_ad_140848720;
-        W11RegClient_reg_func(vm, &s_bind_6, 0, false, false);
+        s_bind_6.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistGamemodeByIndexMapsCount;
+        Script_RegisterFunc(vm, &s_bind_6, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_7;
@@ -390,8 +390,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_7.m_ParamVec.SetCount(2);
         s_bind_7.m_ParamVec.AddToTail(34);
         s_bind_7.m_ParamVec.AddToTail(5);
-        s_bind_7.m_pAdapter = (void*)&W11RegClient_ad_140848670;
-        W11RegClient_reg_func(vm, &s_bind_7, 0, false, false);
+        s_bind_7.m_pAdapter = (void*)&Adapter_GetPlaylistGamemodeByIndexMapsCount;
+        Script_RegisterFunc(vm, &s_bind_7, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_8;
@@ -409,8 +409,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_8.m_ParamVec.SetCount(2);
         s_bind_8.m_ParamVec.AddToTail(5);
         s_bind_8.m_ParamVec.AddToTail(5);
-        s_bind_8.m_pAdapter = (void*)&W11RegClient_ad_1408485F0;
-        W11RegClient_reg_func(vm, &s_bind_8, 0, false, false);
+        s_bind_8.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistGamemodeByIndexMapByIndex;
+        Script_RegisterFunc(vm, &s_bind_8, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_9;
@@ -429,8 +429,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_9.m_ParamVec.AddToTail(34);
         s_bind_9.m_ParamVec.AddToTail(5);
         s_bind_9.m_ParamVec.AddToTail(5);
-        s_bind_9.m_pAdapter = (void*)&W11RegClient_ad_140848560;
-        W11RegClient_reg_func(vm, &s_bind_9, 0, false, false);
+        s_bind_9.m_pAdapter = (void*)&Adapter_GetPlaylistGamemodeByIndexMapByIndex;
+        Script_RegisterFunc(vm, &s_bind_9, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_10;
@@ -445,8 +445,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_10.m_pszArgTypes = nullptr;
         s_bind_10.m_nFlags = 0;
         s_bind_10.m_nReturnType = 5;
-        s_bind_10.m_pAdapter = (void*)&W11RegClient_ad_1408484D0;
-        W11RegClient_reg_func(vm, &s_bind_10, 0, false, false);
+        s_bind_10.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistMapsCount;
+        Script_RegisterFunc(vm, &s_bind_10, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_11;
@@ -463,8 +463,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_11.m_nReturnType = 5;
         s_bind_11.m_ParamVec.SetCount(1);
         s_bind_11.m_ParamVec.AddToTail(34);
-        s_bind_11.m_pAdapter = (void*)&W11RegClient_ad_140848430;
-        W11RegClient_reg_func(vm, &s_bind_11, 0, false, false);
+        s_bind_11.m_pAdapter = (void*)&Adapter_GetPlaylistMapsCount;
+        Script_RegisterFunc(vm, &s_bind_11, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_12;
@@ -479,8 +479,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_12.m_pszArgTypes = nullptr;
         s_bind_12.m_nFlags = 0;
         s_bind_12.m_nReturnType = 6;
-        s_bind_12.m_pAdapter = (void*)&W11RegClient_ad_1408483D0;
-        W11RegClient_reg_func(vm, &s_bind_12, 0, false, false);
+        s_bind_12.m_pAdapter = (void*)&Adapter_IsPrivateMatch;
+        Script_RegisterFunc(vm, &s_bind_12, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_13;
@@ -495,8 +495,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_13.m_pszArgTypes = nullptr;
         s_bind_13.m_nFlags = 0;
         s_bind_13.m_nReturnType = 6;
-        s_bind_13.m_pAdapter = (void*)&W11RegClient_ad_140848370;
-        W11RegClient_reg_func(vm, &s_bind_13, 0, false, false);
+        s_bind_13.m_pAdapter = (void*)&Adapter_IsCoopMatch;
+        Script_RegisterFunc(vm, &s_bind_13, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_14;
@@ -511,8 +511,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_14.m_pszArgTypes = nullptr;
         s_bind_14.m_nFlags = 0;
         s_bind_14.m_nReturnType = 6;
-        s_bind_14.m_pAdapter = (void*)&W11RegClient_ad_140848320;
-        W11RegClient_reg_func(vm, &s_bind_14, 0, false, false);
+        s_bind_14.m_pAdapter = (void*)&Adapter_GetLobbyTeamsShowAsBalanced;
+        Script_RegisterFunc(vm, &s_bind_14, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_15;
@@ -527,8 +527,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_15.m_pszArgTypes = nullptr;
         s_bind_15.m_nFlags = 0;
         s_bind_15.m_nReturnType = 6;
-        s_bind_15.m_pAdapter = (void*)&W11RegClient_ad_1407AD660;
-        W11RegClient_reg_func(vm, &s_bind_15, 0, false, false);
+        s_bind_15.m_pAdapter = (void*)&Adapter_DevLobbyIsFrozen;
+        Script_RegisterFunc(vm, &s_bind_15, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_16;
@@ -547,8 +547,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_16.m_ParamVec.AddToTail(34);
         s_bind_16.m_ParamVec.AddToTail(34);
         s_bind_16.m_ParamVec.AddToTail(34);
-        s_bind_16.m_pAdapter = (void*)&W11RegClient_ad_1408482B0;
-        W11RegClient_reg_func(vm, &s_bind_16, 0, false, false);
+        s_bind_16.m_pAdapter = (void*)&Adapter_GetGamemodeVarOrUseValue;
+        Script_RegisterFunc(vm, &s_bind_16, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_17;
@@ -563,8 +563,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_17.m_pszArgTypes = nullptr;
         s_bind_17.m_nFlags = 0;
         s_bind_17.m_nReturnType = 5;
-        s_bind_17.m_pAdapter = (void*)&W11RegClient_ad_140848220;
-        W11RegClient_reg_func(vm, &s_bind_17, 0, false, false);
+        s_bind_17.m_pAdapter = (void*)&Adapter_GetPlaylistCount;
+        Script_RegisterFunc(vm, &s_bind_17, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_18;
@@ -581,8 +581,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_18.m_nReturnType = 42;
         s_bind_18.m_ParamVec.SetCount(1);
         s_bind_18.m_ParamVec.AddToTail(5);
-        s_bind_18.m_pAdapter = (void*)&W11RegClient_ad_1408481B0;
-        W11RegClient_reg_func(vm, &s_bind_18, 0, false, false);
+        s_bind_18.m_pAdapter = (void*)&Adapter_GetPlaylistName;
+        Script_RegisterFunc(vm, &s_bind_18, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_19;
@@ -601,8 +601,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_19.m_ParamVec.AddToTail(34);
         s_bind_19.m_ParamVec.AddToTail(34);
         s_bind_19.m_ParamVec.AddToTail(34);
-        s_bind_19.m_pAdapter = (void*)&W11RegClient_ad_140848140;
-        W11RegClient_reg_func(vm, &s_bind_19, 0, false, false);
+        s_bind_19.m_pAdapter = (void*)&Adapter_GetPlaylistVarOrUseValueOriginal;
+        Script_RegisterFunc(vm, &s_bind_19, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_20;
@@ -617,8 +617,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_20.m_pszArgTypes = nullptr;
         s_bind_20.m_nFlags = 0;
         s_bind_20.m_nReturnType = 34;
-        s_bind_20.m_pAdapter = (void*)&W11RegClient_ad_1408480E0;
-        W11RegClient_reg_func(vm, &s_bind_20, 0, false, false);
+        s_bind_20.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistName;
+        Script_RegisterFunc(vm, &s_bind_20, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_21;
@@ -636,8 +636,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_21.m_ParamVec.SetCount(2);
         s_bind_21.m_ParamVec.AddToTail(34);
         s_bind_21.m_ParamVec.AddToTail(34);
-        s_bind_21.m_pAdapter = (void*)&W11RegClient_ad_140848070;
-        W11RegClient_reg_func(vm, &s_bind_21, 0, false, false);
+        s_bind_21.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistVarOrUseValueOriginal;
+        Script_RegisterFunc(vm, &s_bind_21, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_22;
@@ -656,8 +656,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_22.m_ParamVec.AddToTail(34);
         s_bind_22.m_ParamVec.AddToTail(34);
         s_bind_22.m_ParamVec.AddToTail(34);
-        s_bind_22.m_pAdapter = (void*)&W11RegClient_ad_140848000;
-        W11RegClient_reg_func(vm, &s_bind_22, 0, false, false);
+        s_bind_22.m_pAdapter = (void*)&Adapter_GetPlaylistVarString;
+        Script_RegisterFunc(vm, &s_bind_22, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_23;
@@ -676,8 +676,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_23.m_ParamVec.AddToTail(34);
         s_bind_23.m_ParamVec.AddToTail(34);
         s_bind_23.m_ParamVec.AddToTail(6);
-        s_bind_23.m_pAdapter = (void*)&W11RegClient_ad_140847F90;
-        W11RegClient_reg_func(vm, &s_bind_23, 0, false, false);
+        s_bind_23.m_pAdapter = (void*)&Adapter_GetPlaylistVarBool;
+        Script_RegisterFunc(vm, &s_bind_23, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_24;
@@ -696,8 +696,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_24.m_ParamVec.AddToTail(34);
         s_bind_24.m_ParamVec.AddToTail(34);
         s_bind_24.m_ParamVec.AddToTail(5);
-        s_bind_24.m_pAdapter = (void*)&W11RegClient_ad_140847ED0;
-        W11RegClient_reg_func(vm, &s_bind_24, 0, false, false);
+        s_bind_24.m_pAdapter = (void*)&Adapter_GetPlaylistVarInt;
+        Script_RegisterFunc(vm, &s_bind_24, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_25;
@@ -716,8 +716,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_25.m_ParamVec.AddToTail(34);
         s_bind_25.m_ParamVec.AddToTail(34);
         s_bind_25.m_ParamVec.AddToTail(1);
-        s_bind_25.m_pAdapter = (void*)&W11RegClient_ad_140847E10;
-        W11RegClient_reg_func(vm, &s_bind_25, 0, false, false);
+        s_bind_25.m_pAdapter = (void*)&Adapter_GetPlaylistVarFloat;
+        Script_RegisterFunc(vm, &s_bind_25, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_26;
@@ -735,8 +735,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_26.m_ParamVec.SetCount(2);
         s_bind_26.m_ParamVec.AddToTail(34);
         s_bind_26.m_ParamVec.AddToTail(34);
-        s_bind_26.m_pAdapter = (void*)&W11RegClient_ad_140847DA0;
-        W11RegClient_reg_func(vm, &s_bind_26, 0, false, false);
+        s_bind_26.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistVarString;
+        Script_RegisterFunc(vm, &s_bind_26, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_27;
@@ -754,8 +754,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_27.m_ParamVec.SetCount(2);
         s_bind_27.m_ParamVec.AddToTail(34);
         s_bind_27.m_ParamVec.AddToTail(6);
-        s_bind_27.m_pAdapter = (void*)&W11RegClient_ad_140847D40;
-        W11RegClient_reg_func(vm, &s_bind_27, 0, false, false);
+        s_bind_27.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistVarBool;
+        Script_RegisterFunc(vm, &s_bind_27, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_28;
@@ -773,8 +773,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_28.m_ParamVec.SetCount(2);
         s_bind_28.m_ParamVec.AddToTail(34);
         s_bind_28.m_ParamVec.AddToTail(5);
-        s_bind_28.m_pAdapter = (void*)&W11RegClient_ad_140847C90;
-        W11RegClient_reg_func(vm, &s_bind_28, 0, false, false);
+        s_bind_28.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistVarInt;
+        Script_RegisterFunc(vm, &s_bind_28, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_29;
@@ -792,8 +792,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_29.m_ParamVec.SetCount(2);
         s_bind_29.m_ParamVec.AddToTail(34);
         s_bind_29.m_ParamVec.AddToTail(1);
-        s_bind_29.m_pAdapter = (void*)&W11RegClient_ad_140847BD0;
-        W11RegClient_reg_func(vm, &s_bind_29, 0, false, false);
+        s_bind_29.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistVarFloat;
+        Script_RegisterFunc(vm, &s_bind_29, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_30;
@@ -810,8 +810,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_30.m_nReturnType = 5;
         s_bind_30.m_ParamVec.SetCount(1);
         s_bind_30.m_ParamVec.AddToTail(34);
-        s_bind_30.m_pAdapter = (void*)&W11RegClient_ad_140847B20;
-        W11RegClient_reg_func(vm, &s_bind_30, 0, false, false);
+        s_bind_30.m_pAdapter = (void*)&Adapter_GetMaxPlayersForPlaylistName;
+        Script_RegisterFunc(vm, &s_bind_30, 0, false, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_31;
@@ -828,12 +828,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_31.m_nReturnType = 5;
         s_bind_31.m_ParamVec.SetCount(1);
         s_bind_31.m_ParamVec.AddToTail(34);
-        s_bind_31.m_pAdapter = (void*)&W11RegClient_ad_140847A70;
-        W11RegClient_reg_func(vm, &s_bind_31, 0, false, false);
+        s_bind_31.m_pAdapter = (void*)&Adapter_GetMaxTeamsForPlaylistName;
+        Script_RegisterFunc(vm, &s_bind_31, 0, false, false);
     }
 }
 
-// @decomp va=0x1408ba710 symbol=RegisterClientSharedScriptFuncs_1408BA710 status=matched name=sub_1408ba710 subsys=client_entities
+// @decomp va=0x1408ba710 symbol=RegisterClientSharedScriptFuncs_1408BA710 status=cleaned name=RegisterClientSharedScriptFuncs subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* vm)
 {
     {
@@ -857,8 +857,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_0.m_ParamVec.AddToTail(3);
         s_bind_0.m_ParamVec.AddToTail(3);
         s_bind_0.m_ParamVec.AddToTail(1);
-        s_bind_0.m_pAdapter = (void*)&W11RegClient_ad_1408FA340;
-        W11RegClient_reg_func(vm, &s_bind_0, 0, false, false);
+        s_bind_0.m_pAdapter = (void*)&Adapter_AABBIntersectsAABB;
+        Script_RegisterFunc(vm, &s_bind_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -883,8 +883,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_1.m_ParamVec.AddToTail(3);
         s_bind_1.m_ParamVec.AddToTail(3);
         s_bind_1.m_ParamVec.AddToTail(1);
-        s_bind_1.m_pAdapter = (void*)&W11RegClient_ad_1408FA280;
-        W11RegClient_reg_func(vm, &s_bind_1, 0, false, false);
+        s_bind_1.m_pAdapter = (void*)&Adapter_OBBIntersectsOBB;
+        Script_RegisterFunc(vm, &s_bind_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_2;
@@ -899,8 +899,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_pszScriptName = "TraceLOSMultiple";
         s_bind_2.m_pszFunction = "SHARED_SCRIPT( ScriptTraceLOSMultiple )";
-        s_bind_2.m_pAdapter = (void*)&W11RegClient_ad_1408ED4E0;
-        W11RegClient_reg_func(vm, &s_bind_2, 0, true, false);
+        s_bind_2.m_pAdapter = (void*)&Adapter_TraceLOSMultiple;
+        Script_RegisterFunc(vm, &s_bind_2, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_3;
@@ -911,8 +911,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_3.m_pszArgTypes = "vector startPos, vector endPos, var ignoreEntOrArrayOfEnts = null, int traceMask = 0, int collisionGroup = 0, entity tracingEntity = null";
         s_bind_3.m_pszFunction = "SHARED_SCRIPT( ScriptTraceLine )";
         s_bind_3.m_nFlags = 0;
-        s_bind_3.m_pAdapter = (void*)&W11RegClient_ad_1408ED520;
-        W11RegClient_reg_func(vm, &s_bind_3, 0, true, false);
+        s_bind_3.m_pAdapter = (void*)&Adapter_TraceLine;
+        Script_RegisterFunc(vm, &s_bind_3, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_4;
@@ -923,8 +923,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_4.m_b28 = 0;
         s_bind_4.m_pszFunction = "SHARED_SCRIPT( ScriptTraceLineHighDetail )";
         s_bind_4.m_nFlags = 0;
-        s_bind_4.m_pAdapter = (void*)&W11RegClient_ad_1408ED560;
-        W11RegClient_reg_func(vm, &s_bind_4, 0, true, false);
+        s_bind_4.m_pAdapter = (void*)&Adapter_TraceLineHighDetail;
+        Script_RegisterFunc(vm, &s_bind_4, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_5;
@@ -935,8 +935,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_5.m_pszArgTypes = "vector startPos, vector endPos, vector hullMins, vector hullMaxs, var ignoreEntOrArrayOfEnts = null, int traceMask = 0, int collisionGroup = 0, vector upDir = null, entity tracingEntity = null";
         s_bind_5.m_b28 = 0;
         s_bind_5.m_nFlags = 0;
-        s_bind_5.m_pAdapter = (void*)&W11RegClient_ad_1408ED5A0;
-        W11RegClient_reg_func(vm, &s_bind_5, 0, true, false);
+        s_bind_5.m_pAdapter = (void*)&Adapter_TraceHull;
+        Script_RegisterFunc(vm, &s_bind_5, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_6;
@@ -947,8 +947,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_6.m_pszArgTypes = "vector startPos, vector endPos, vector hullMins, vector hullMaxs, var ignoreEntOrArrayOfEnts = null, int traceMask = 0, int collisionGroup = 0, vector upDir = null, entity tracingEntity = null";
         s_bind_6.m_b28 = 0;
         s_bind_6.m_nFlags = 0;
-        s_bind_6.m_pAdapter = (void*)&W11RegClient_ad_1408ED5E0;
-        W11RegClient_reg_func(vm, &s_bind_6, 0, true, false);
+        s_bind_6.m_pAdapter = (void*)&Adapter_TraceHullEntsOnly;
+        Script_RegisterFunc(vm, &s_bind_6, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_7;
@@ -959,8 +959,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_7.m_nFlags = 0;
         s_bind_7.m_pszScriptName = "TraceLineNoEnts";
         s_bind_7.m_pszFunction = "SHARED_SCRIPT( ScriptTraceLineNoEnts )";
-        s_bind_7.m_pAdapter = (void*)&W11RegClient_ad_1408ED620;
-        W11RegClient_reg_func(vm, &s_bind_7, 0, true, false);
+        s_bind_7.m_pAdapter = (void*)&Adapter_TraceLineNoEnts;
+        Script_RegisterFunc(vm, &s_bind_7, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_8;
@@ -971,8 +971,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_8.m_nFlags = 0;
         s_bind_8.m_pszScriptName = "PingTraceForPlayer";
         s_bind_8.m_pszFunction = "SHARED_SCRIPT( ScriptPingTraceForPlayer )";
-        s_bind_8.m_pAdapter = (void*)&W11RegClient_ad_1408ED740;
-        W11RegClient_reg_func(vm, &s_bind_8, 0, true, false);
+        s_bind_8.m_pAdapter = (void*)&Adapter_PingTraceForPlayer;
+        Script_RegisterFunc(vm, &s_bind_8, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_9;
@@ -983,8 +983,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_9.m_pszReturnType = "float";
         s_bind_9.m_pszFunction = "SHARED_SCRIPT( ScriptTraceLineSimple )";
         s_bind_9.m_nFlags = 0;
-        s_bind_9.m_pAdapter = (void*)&W11RegClient_ad_1408ED780;
-        W11RegClient_reg_func(vm, &s_bind_9, 0, true, false);
+        s_bind_9.m_pAdapter = (void*)&Adapter_TraceLineSimple;
+        Script_RegisterFunc(vm, &s_bind_9, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_10;
@@ -995,8 +995,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_10.m_b28 = 0;
         s_bind_10.m_pszFunction = "SHARED_SCRIPT( ScriptTraceHullSimple )";
         s_bind_10.m_nFlags = 0;
-        s_bind_10.m_pAdapter = (void*)&W11RegClient_ad_1408ED950;
-        W11RegClient_reg_func(vm, &s_bind_10, 0, true, false);
+        s_bind_10.m_pAdapter = (void*)&Adapter_TraceHullSimple;
+        Script_RegisterFunc(vm, &s_bind_10, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_11;
@@ -1012,8 +1012,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_11.m_nFlags = 0;
         s_bind_11.m_ParamVec.SetCount(1);
         s_bind_11.m_ParamVec.AddToTail(6);
-        s_bind_11.m_pAdapter = (void*)&W11RegClient_ad_1407AEC60;
-        W11RegClient_reg_func(vm, &s_bind_11, 0, false, false);
+        s_bind_11.m_pAdapter = (void*)&Adapter_DoTraceCoordCheck;
+        Script_RegisterFunc(vm, &s_bind_11, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_12;
@@ -1024,8 +1024,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_12.m_pszArgTypes = "vector startPos, vector endPos, int traceMask = 0, int collisionGroup = 0, entity tracingEntity = null";
         s_bind_12.m_pszScriptName = "TraceGetEntsAlongLine";
         s_bind_12.m_pszFunction = "SHARED_SCRIPT( ScriptTraceGetEntsAlongLine )";
-        s_bind_12.m_pAdapter = (void*)&W11RegClient_ad_1408ED990;
-        W11RegClient_reg_func(vm, &s_bind_12, 0, true, false);
+        s_bind_12.m_pAdapter = (void*)&Adapter_TraceGetEntsAlongLine;
+        Script_RegisterFunc(vm, &s_bind_12, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_13;
@@ -1044,8 +1044,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_13.m_ParamVec.AddToTail(13);
         s_bind_13.m_ParamVec.AddToTail(3);
         s_bind_13.m_ParamVec.AddToTail(3);
-        s_bind_13.m_pAdapter = (void*)&W11RegClient_ad_1408FA200;
-        W11RegClient_reg_func(vm, &s_bind_13, 0, false, false);
+        s_bind_13.m_pAdapter = (void*)&Adapter_CheckPassThroughDir;
+        Script_RegisterFunc(vm, &s_bind_13, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_14;
@@ -1064,8 +1064,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_14.m_ParamVec.AddToTail(3);
         s_bind_14.m_ParamVec.AddToTail(3);
         s_bind_14.m_ParamVec.AddToTail(3);
-        s_bind_14.m_pAdapter = (void*)&W11RegClient_ad_1408FA170;
-        W11RegClient_reg_func(vm, &s_bind_14, 0, false, false);
+        s_bind_14.m_pAdapter = (void*)&Adapter_IsPointInFrontofLine;
+        Script_RegisterFunc(vm, &s_bind_14, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_15;
@@ -1076,8 +1076,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_15.m_nFlags = 0;
         s_bind_15.m_pszScriptName = "GetDistanceAlongPath";
         s_bind_15.m_pszFunction = "SHARED_SCRIPT( ScriptGetDistanceAlongPath )";
-        s_bind_15.m_pAdapter = (void*)&W11RegClient_ad_1408ED9D0;
-        W11RegClient_reg_func(vm, &s_bind_15, 0, true, false);
+        s_bind_15.m_pAdapter = (void*)&Adapter_GetDistanceAlongPath;
+        Script_RegisterFunc(vm, &s_bind_15, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_16;
@@ -1088,8 +1088,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_16.m_pszArgTypes = "array< vector > points, float dist";
         s_bind_16.m_pszScriptName = "GetPointAtDistanceAlongPath";
         s_bind_16.m_pszFunction = "SHARED_SCRIPT( ScriptGetPointAtDistanceAlongPath )";
-        s_bind_16.m_pAdapter = (void*)&W11RegClient_ad_1408EDA10;
-        W11RegClient_reg_func(vm, &s_bind_16, 0, true, false);
+        s_bind_16.m_pAdapter = (void*)&Adapter_GetPointAtDistanceAlongPath;
+        Script_RegisterFunc(vm, &s_bind_16, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_17;
@@ -1100,8 +1100,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_17.m_nFlags = 0;
         s_bind_17.m_pszScriptName = "GetPathLength";
         s_bind_17.m_pszFunction = "SHARED_SCRIPT( ScriptGetPathLength )";
-        s_bind_17.m_pAdapter = (void*)&W11RegClient_ad_1408EDA50;
-        W11RegClient_reg_func(vm, &s_bind_17, 0, true, false);
+        s_bind_17.m_pAdapter = (void*)&Adapter_GetPathLength;
+        Script_RegisterFunc(vm, &s_bind_17, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_18;
@@ -1112,8 +1112,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_18.m_pszReturnType = "var";
         s_bind_18.m_pszArgTypes = "vector startPos, vector endPos, var ignoreEnt = null, int traceMask = 0, int collisionGroup = 0";
         s_bind_18.m_nFlags = 0;
-        s_bind_18.m_pAdapter = (void*)&W11RegClient_ad_1408EDA90;
-        W11RegClient_reg_func(vm, &s_bind_18, 0, true, false);
+        s_bind_18.m_pAdapter = (void*)&Adapter_DeferredTraceLine;
+        Script_RegisterFunc(vm, &s_bind_18, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_19;
@@ -1124,8 +1124,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_19.m_pszFunction = "DeferredTraceLineHighDetail";
         s_bind_19.m_b28 = 0;
         s_bind_19.m_nFlags = 0;
-        s_bind_19.m_pAdapter = (void*)&W11RegClient_ad_1408EDAD0;
-        W11RegClient_reg_func(vm, &s_bind_19, 0, true, false);
+        s_bind_19.m_pAdapter = (void*)&Adapter_DeferredTraceLineHighDetail;
+        Script_RegisterFunc(vm, &s_bind_19, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_20;
@@ -1136,8 +1136,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_20.m_nFlags = 0;
         s_bind_20.m_pszScriptName = "DeferredTraceLineSimple";
         s_bind_20.m_pszFunction = "DeferredTraceLineSimple";
-        s_bind_20.m_pAdapter = (void*)&W11RegClient_ad_1408EDB10;
-        W11RegClient_reg_func(vm, &s_bind_20, 0, true, false);
+        s_bind_20.m_pAdapter = (void*)&Adapter_DeferredTraceLineSimple;
+        Script_RegisterFunc(vm, &s_bind_20, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_21;
@@ -1148,8 +1148,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_21.m_pszFunction = "DeferredTraceHull";
         s_bind_21.m_b28 = 0;
         s_bind_21.m_nFlags = 0;
-        s_bind_21.m_pAdapter = (void*)&W11RegClient_ad_1408EDC20;
-        W11RegClient_reg_func(vm, &s_bind_21, 0, true, false);
+        s_bind_21.m_pAdapter = (void*)&Adapter_DeferredTraceHull;
+        Script_RegisterFunc(vm, &s_bind_21, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_22;
@@ -1160,8 +1160,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_22.m_nFlags = 0;
         s_bind_22.m_pszScriptName = "IsDeferredTraceFinished";
         s_bind_22.m_pszFunction = "IsDeferredTraceFinished";
-        s_bind_22.m_pAdapter = (void*)&W11RegClient_ad_1408EDC60;
-        W11RegClient_reg_func(vm, &s_bind_22, 0, true, false);
+        s_bind_22.m_pAdapter = (void*)&Adapter_IsDeferredTraceFinished;
+        Script_RegisterFunc(vm, &s_bind_22, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_23;
@@ -1172,8 +1172,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_23.m_pszFunction = "GetDeferredTraceResultFraction";
         s_bind_23.m_b28 = 0;
         s_bind_23.m_nFlags = 0;
-        s_bind_23.m_pAdapter = (void*)&W11RegClient_ad_1408EDCA0;
-        W11RegClient_reg_func(vm, &s_bind_23, 0, true, false);
+        s_bind_23.m_pAdapter = (void*)&Adapter_GetDeferredTraceResultFraction;
+        Script_RegisterFunc(vm, &s_bind_23, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_24;
@@ -1184,8 +1184,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_24.m_pszFunction = "GetDeferredTraceResult";
         s_bind_24.m_b28 = 0;
         s_bind_24.m_nFlags = 0;
-        s_bind_24.m_pAdapter = (void*)&W11RegClient_ad_1408EDCE0;
-        W11RegClient_reg_func(vm, &s_bind_24, 0, true, false);
+        s_bind_24.m_pAdapter = (void*)&Adapter_GetDeferredTraceResult;
+        Script_RegisterFunc(vm, &s_bind_24, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_25;
@@ -1196,8 +1196,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_25.m_pszArgTypes = "vector coneApex, vector coneAxis, float coneHeight, float coneAngleToAxis, array< entity > ignoredEntities, int traceMask, int flags, entity antilagPlayer, entity weapon = null";
         s_bind_25.m_pszScriptName = "FindVisibleEntitiesInCone";
         s_bind_25.m_pszFunction = "SHARED_SCRIPT( FindVisibleEntitiesInCone_Script )";
-        s_bind_25.m_pAdapter = (void*)&W11RegClient_ad_1408EDD20;
-        W11RegClient_reg_func(vm, &s_bind_25, 0, true, false);
+        s_bind_25.m_pAdapter = (void*)&Adapter_FindVisibleEntitiesInCone;
+        Script_RegisterFunc(vm, &s_bind_25, 0, true, false);
     }
     {
         static ScriptFuncBindingDyn s_bind_26;
@@ -1208,7 +1208,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_26.m_pszArgTypes = "entity attacker, vector startPos, vector endPos";
         s_bind_26.m_pszScriptName = "VortexBulletHitCheck";
         s_bind_26.m_pszFunction = "SHARED_SCRIPT( ScriptVortexBulletHitCheck )";
-        s_bind_26.m_pAdapter = (void*)&W11RegClient_ad_1408EDD60;
-        W11RegClient_reg_func(vm, &s_bind_26, 0, true, false);
+        s_bind_26.m_pAdapter = (void*)&Adapter_VortexBulletHitCheck;
+        Script_RegisterFunc(vm, &s_bind_26, 0, true, false);
     }
 }

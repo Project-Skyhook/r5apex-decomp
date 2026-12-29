@@ -4,7 +4,7 @@
 #include <string.h>
 #include <intrin.h>
 
-namespace Clones_W13CA2
+namespace ClientContainerClones
 {
 
 struct IMemAlloc
@@ -376,52 +376,52 @@ extern "C" TailVector<8> g_ptrvec_140698AE0;
 extern "C" ScriptBinding::SQTypeTag g_entClass_1406AEE40;
 extern "C" void ApplyNamed_1406AEE40(void*, void*, float, float, const char*);
 
-} // namespace Clones_W13CA2
-using namespace Clones_W13CA2;
+} // namespace ClientContainerClones
+using namespace ClientContainerClones;
 
-// @decomp va=0x1406b3510 symbol=LinkedList10_AllocNode_1406B3510 status=matched name=sub_1406b3510 subsys=client_entities
+// @decomp va=0x1406b3510 symbol=LinkedList10_AllocNode_1406B3510 status=cleaned name=CUtlLinkedList<Elem10>::AllocNode_A subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 LinkedList10_AllocNode_1406B3510(LinkedList10* __restrict self)
 {
     return LinkedListAllocImpl(self, g_ll_ovf_1406B3510, g_ll_inv_1406B3510);
 }
 
-// @decomp va=0x1406bb000 symbol=LinkedList10_AllocNode_1406BB000 status=matched name=sub_1406bb000 subsys=client_entities
+// @decomp va=0x1406bb000 symbol=LinkedList10_AllocNode_1406BB000 status=cleaned name=CUtlLinkedList<Elem10>::AllocNode_B subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 LinkedList10_AllocNode_1406BB000(LinkedList10* __restrict self)
 {
     return LinkedListAllocImpl(self, g_ll_ovf_1406BB000, g_ll_inv_1406BB000);
 }
 
-// @decomp va=0x1406bb220 symbol=LinkedList10_AllocNode_1406BB220 status=matched name=sub_1406bb220 subsys=client_entities
+// @decomp va=0x1406bb220 symbol=LinkedList10_AllocNode_1406BB220 status=cleaned name=CUtlLinkedList<Elem10>::AllocNode_C subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 LinkedList10_AllocNode_1406BB220(LinkedList10* __restrict self)
 {
     return LinkedListAllocImpl(self, g_ll_ovf_1406BB220, g_ll_inv_1406BB220);
 }
 
-// @decomp va=0x1406b61b0 symbol=TreeNewNode_1406B61B0 status=matched name=sub_1406b61b0 subsys=client_entities
+// @decomp va=0x1406b61b0 symbol=TreeNewNode_1406B61B0 status=cleaned name=CUtlRBTree<Node16>::NewNode_A subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_1406B61B0(Tree<Node16>* __restrict tree)
 {
     return TreeNewNodeImpl(tree, g_tn_gf_1406B61B0, g_tn_if_1406B61B0);
 }
 
-// @decomp va=0x1406b63c0 symbol=TreeNewNode_1406B63C0 status=matched name=sub_1406b63c0 subsys=client_entities
+// @decomp va=0x1406b63c0 symbol=TreeNewNode_1406B63C0 status=cleaned name=CUtlRBTree<Node16>::NewNode_B subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_1406B63C0(Tree<Node16>* __restrict tree)
 {
     return TreeNewNodeImpl(tree, g_tn_gf_1406B63C0, g_tn_if_1406B63C0);
 }
 
-// @decomp va=0x14070e6d0 symbol=TreeNewNode_14070E6D0 status=matched name=sub_14070e6d0 subsys=client_entities
+// @decomp va=0x14070e6d0 symbol=TreeNewNode_14070E6D0 status=cleaned name=CUtlRBTree<Node16>::NewNode_C subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_14070E6D0(Tree<Node16>* __restrict tree)
 {
     return TreeNewNodeImpl(tree, g_tn_gf_14070E6D0, g_tn_if_14070E6D0);
 }
 
-// @decomp va=0x14070e260 symbol=GrowExternalStorage_14070E260 status=matched name=sub_14070e260 subsys=client_entities
+// @decomp va=0x14070e260 symbol=GrowExternalStorage_14070E260 status=cleaned name=CUtlMemory<Elem48>::GrowExternalStorage subsys=client_entities
 extern "C" DECOMP_NOINLINE void GrowExternalStorage_14070E260(UtlMemExt<48>* __restrict self, s64 extra)
 {
     self->Grow(extra);
 }
 
-// @decomp va=0x140698ae0 symbol=AppendPointer_140698AE0 status=matched name=sub_140698ae0 subsys=client_entities
+// @decomp va=0x140698ae0 symbol=AppendPointer_140698AE0 status=cleaned name=CUtlVector<void*>::AppendPointer subsys=client_entities
 extern "C" DECOMP_NOINLINE int AppendPointer_140698AE0(void*, void* const* __restrict value)
 {
     auto& list = g_ptrvec_140698AE0;
@@ -431,7 +431,7 @@ extern "C" DECOMP_NOINLINE int AppendPointer_140698AE0(void*, void* const* __res
     return index;
 }
 
-// @decomp va=0x1406aee40 symbol=SQ_ApplyNamed_1406AEE40 status=matched name=sub_1406aee40 subsys=client_entities
+// @decomp va=0x1406aee40 symbol=SQ_ApplyNamed_1406AEE40 status=cleaned name=SQ_ApplyNamed subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ApplyNamed_1406AEE40(ScriptBinding::VM* vm)
 {
     void* receiver;

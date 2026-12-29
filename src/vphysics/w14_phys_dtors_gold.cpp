@@ -2,7 +2,7 @@
 
 #include "tier0/platform.h"
 
-namespace PhysDtorsW14
+namespace PhysDtorsImpl
 {
     struct IMemAlloc
     {
@@ -119,10 +119,10 @@ namespace PhysDtorsW14
     };
 }
 
-using namespace PhysDtorsW14;
+using namespace PhysDtorsImpl;
 
-// @decomp va=0x1405aa490 symbol=Obj5aa490_Dtor_5aa490 status=matched name=sub_1405aa490 subsys=physics
-extern "C" DECOMP_NOINLINE void Obj5aa490_Dtor_5aa490(Obj5aa490* __restrict self)
+// @decomp va=0x1405aa490 symbol=PhysMultiBuf_Dtor status=cleaned name=sub_1405aa490 subsys=physics
+extern "C" DECOMP_NOINLINE void PhysMultiBuf_Dtor(Obj5aa490* __restrict self)
 {
     self->m_size3 = 0;
     self->m_mem3.Purge();
@@ -137,8 +137,8 @@ extern "C" DECOMP_NOINLINE void Obj5aa490_Dtor_5aa490(Obj5aa490* __restrict self
     Fn_14083b410(self);
 }
 
-// @decomp va=0x140597c80 symbol=Obj597c80_Dtor_597c80 status=matched name=sub_140597c80 subsys=physics
-extern "C" DECOMP_NOINLINE void Obj597c80_Dtor_597c80(Obj597c80* __restrict self)
+// @decomp va=0x140597c80 symbol=PhysContainerSet_Dtor status=cleaned name=sub_140597c80 subsys=physics
+extern "C" DECOMP_NOINLINE void PhysContainerSet_Dtor(Obj597c80* __restrict self)
 {
     Fn_14059a7b0(&self->m_mem130);
     self->m_mem130.Purge();
@@ -154,8 +154,8 @@ extern "C" DECOMP_NOINLINE void Obj597c80_Dtor_597c80(Obj597c80* __restrict self
     self->vtbl = g_vtbl_597c80;
 }
 
-// @decomp va=0x14059ee70 symbol=Process_Release_59ee70 status=matched name=CProcess::Release subsys=physics
-extern "C" DECOMP_NOINLINE void Process_Release_59ee70(ProcessObj* __restrict self)
+// @decomp va=0x14059ee70 symbol=CProcess_Release status=cleaned name=CProcess::Release subsys=physics
+extern "C" DECOMP_NOINLINE void CProcess_Release(ProcessObj* __restrict self)
 {
     if ((self->m_flags & 8) == 0)
         self->Stop();

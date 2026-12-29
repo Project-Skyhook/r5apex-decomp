@@ -1,7 +1,7 @@
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
-namespace W13Rend2BuddyAndLog
+namespace PoolAndMath
 {
 
 struct PoolBlock
@@ -29,7 +29,8 @@ struct FixedPool
     PoolAllocatorVtbl* alloc;  // +0x30
 };
 
-// @decomp va=0x14043c0f0 symbol=FixedPool_Free_14043C0F0 status=matched name=sub_14043c0f0 subsys=rendering
+// Locates the owning slab by binary+linear search, returns ptr to its freelist, or frees and compacts the slab when empty.
+// @decomp va=0x14043c0f0 symbol=FixedPool_Free_14043C0F0 status=cleaned name=FixedPool::Free subsys=rendering
 extern "C" void FixedPool_Free_14043C0F0(FixedPool* pool, void* ptr)
 {
     if (!ptr)
@@ -88,7 +89,8 @@ extern "C" void FixedPool_Free_14043C0F0(FixedPool* pool, void* ptr)
 
 extern "C" __m128 g_FastLogMask_1672151B0;
 
-// @decomp va=0x140427100 symbol=FastLogf_140427100 status=matched name=sub_140427100 subsys=rendering
+// Computes an SSE polynomial approximation of natural log(x) using exponent/mantissa extraction.
+// @decomp va=0x140427100 symbol=FastLogf_140427100 status=cleaned name=FastLogf subsys=rendering
 extern "C" float FastLogf_140427100(float x)
 {
     __m128 vx = _mm_set1_ps(x);
@@ -110,4 +112,4 @@ extern "C" float FastLogf_140427100(float x)
     return _mm_cvtss_f32(res) * 0.6931471824645996f;
 }
 
-} // namespace W13Rend2BuddyAndLog
+} // namespace PoolAndMath

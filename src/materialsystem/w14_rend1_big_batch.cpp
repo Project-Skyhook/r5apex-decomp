@@ -1,7 +1,7 @@
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
-namespace W14BigBatch
+namespace GammaRampLoad
 {
 
 extern "C"
@@ -12,11 +12,12 @@ extern float g_Inv65535_1415bb250;
 extern float g_Inv255_1415bb2d4;
 }
 
-} // namespace W14BigBatch
+} // namespace GammaRampLoad
 
-using namespace W14BigBatch;
+using namespace GammaRampLoad;
 
-// @decomp va=0x140403c30 symbol=LoadGammaRamp_140403C30 status=matched name=sub_140403c30 subsys=rendering
+// Reads the device gamma ramp normalized by 1/65535, or initializes a linear 0..1 ramp if unavailable.
+// @decomp va=0x140403c30 symbol=LoadGammaRamp_140403C30 status=cleaned name=LoadGammaRamp subsys=rendering
 extern "C" DECOMP_NOINLINE s32 LoadGammaRamp_140403C30(void* self, void* hDC)
 {
     (void)self;

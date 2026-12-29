@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 
-namespace W13Tiny2
+namespace RenderCtxAndQueue
 {
 
 struct GlobalStateA
@@ -23,11 +23,12 @@ extern "C"
 extern GlobalStateA* g_pGlobalStateA_14171AE80;
 }
 
-} // namespace W13Tiny2
+} // namespace RenderCtxAndQueue
 
-using namespace W13Tiny2;
+using namespace RenderCtxAndQueue;
 
-// @decomp va=0x1403d32f0 symbol=SetGlobalFlagD3C50_1403D32F0 status=matched name=CMatRenderContext::vfunc_24 subsys=rendering
+// Updates global state byte +0xD3C50 and invalidates cached handle +0xD3C48 when the value changes.
+// @decomp va=0x1403d32f0 symbol=SetGlobalFlagD3C50_1403D32F0 status=cleaned name=CMatRenderContext::SetGlobalFlagD3C50 subsys=rendering
 extern "C" DECOMP_NOINLINE void SetGlobalFlagD3C50_1403D32F0(void* self, u8 val)
 {
     (void)self;
@@ -39,7 +40,8 @@ extern "C" DECOMP_NOINLINE void SetGlobalFlagD3C50_1403D32F0(void* self, u8 val)
     }
 }
 
-// @decomp va=0x140407db0 symbol=CQ_ExecU32U32_140407DB0 status=matched name=CQ_Exec_U32_U32 subsys=rendering
+// Aligns pCmd to 8 bytes, invokes a queued two-u32 callback node, and returns the pointer past the node.
+// @decomp va=0x140407db0 symbol=CQ_ExecU32U32_140407DB0 status=cleaned name=CQ_Exec_U32_U32 subsys=rendering
 extern "C" DECOMP_NOINLINE void* CQ_ExecU32U32_140407DB0(u8* pCmd)
 {
     u32 pad = (-(s32)(u64)pCmd) & 7;

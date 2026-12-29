@@ -1,7 +1,7 @@
 // IVP hash initialization and QHull set replace helpers
 #include "tier0/platform.h"
 
-namespace W8Phys
+namespace PhysIvpQHullImpl
 {
     struct IMemAlloc
     {
@@ -49,10 +49,10 @@ namespace W8Phys
     extern "C" void* g_qh_ferr;
 }
 
-using namespace W8Phys;
+using namespace PhysIvpQHullImpl;
 
-// @decomp va=0x1405898d0 symbol=IVP_HashTable_Init_w8 status=matched name=IVP_HashTable_Init subsys=physics
-extern "C" DECOMP_NOINLINE HashTable8* IVP_HashTable_Init_w8(HashTable8* self, s32 size, s32 mask, void** tablePtr)
+// @decomp va=0x1405898d0 symbol=IVP_HashTable_Init status=cleaned name=IVP_HashTable_Init subsys=physics
+extern "C" DECOMP_NOINLINE HashTable8* IVP_HashTable_Init(HashTable8* self, s32 size, s32 mask, void** tablePtr)
 {
     IMemAlloc* alloc = g_pMemAlloc;
     s32 bytes = size * 8;
@@ -70,8 +70,8 @@ extern "C" DECOMP_NOINLINE HashTable8* IVP_HashTable_Init_w8(HashTable8* self, s
     return self;
 }
 
-// @decomp va=0x14058a850 symbol=IVP_HashStore_Init_w8 status=matched name=IVP_HashStore_Init subsys=physics
-extern "C" DECOMP_NOINLINE HashStore18* IVP_HashStore_Init_w8(HashStore18* self, s32 size)
+// @decomp va=0x14058a850 symbol=IVP_HashStore_Init status=cleaned name=IVP_HashStore_Init subsys=physics
+extern "C" DECOMP_NOINLINE HashStore18* IVP_HashStore_Init(HashStore18* self, s32 size)
 {
     self->capacity = size;
     self->mask = size - 1;
@@ -86,8 +86,8 @@ extern "C" DECOMP_NOINLINE HashStore18* IVP_HashStore_Init_w8(HashStore18* self,
     return self;
 }
 
-// @decomp va=0x140584550 symbol=qh_setreplace_w8 status=matched name=qh_setreplace subsys=physics
-extern "C" DECOMP_NOINLINE void qh_setreplace_w8(SetT* set, void* oldelem, void* newelem)
+// @decomp va=0x140584550 symbol=qh_setreplace status=cleaned name=qh_setreplace subsys=physics
+extern "C" DECOMP_NOINLINE void qh_setreplace(SetT* set, void* oldelem, void* newelem)
 {
     void** elemp = &set->e.p[0];
     void* elem = *elemp;

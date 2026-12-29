@@ -3,7 +3,11 @@
 #include "tier0/platform.h"
 #include <algorithm>
 
-namespace StdSort_W12ClientB
+// ---------------------------------------------------------------------------
+// MSVC std::sort / heap instantiations for 16-byte client sort records
+// ---------------------------------------------------------------------------
+
+namespace ClientSort16
 {
 
 struct Elem16Int
@@ -59,13 +63,13 @@ struct LessIdx
     }
 };
 
-// @decomp va=0x1407b3180 symbol=??$_Sort_unchecked@PEAUElem16Int@StdSort_W12ClientB@@ULessInt@2@@std@@YAXPEAUElem16Int@StdSort_W12ClientB@@0_JULessInt@2@@Z status=matched name=sub_1407b3180 subsys=client_entities
-// @decomp va=0x1407b7af0 symbol=??$_Guess_median_unchecked@PEAUElem16Int@StdSort_W12ClientB@@ULessInt@2@@std@@YAXPEAUElem16Int@StdSort_W12ClientB@@00ULessInt@2@@Z status=matched name=sub_1407b7af0 subsys=client_entities
-// @decomp va=0x1407b7f70 symbol=??$_Pop_heap_hole_by_index@PEAUElem16Idx@StdSort_W12ClientB@@U12@ULessIdx@2@@std@@YAXPEAUElem16Idx@StdSort_W12ClientB@@_J1$$QEAU12@ULessIdx@2@@Z status=matched name=sub_1407b7f70 subsys=client_entities
-// @decomp va=0x1407b9650 symbol=??$_Med3_unchecked@PEAUElem16Idx@StdSort_W12ClientB@@ULessIdx@2@@std@@YAXPEAUElem16Idx@StdSort_W12ClientB@@00ULessIdx@2@@Z status=matched name=sub_1407b9650 subsys=client_entities
-// @decomp va=0x1407b7c80 symbol=??$_Partition_by_median_guess_unchecked@PEAUElem16Flt@StdSort_W12ClientB@@ULessFlt@2@@std@@YA?AU?$pair@PEAUElem16Flt@StdSort_W12ClientB@@PEAU12@@0@PEAUElem16Flt@StdSort_W12ClientB@@0ULessFlt@3@@Z status=matched name=sub_1407b7c80 subsys=client_entities
-// @decomp va=0x1407b9380 symbol=??$_Guess_median_unchecked@PEAUElem16Flt@StdSort_W12ClientB@@ULessFlt@2@@std@@YAXPEAUElem16Flt@StdSort_W12ClientB@@00ULessFlt@2@@Z status=matched name=sub_1407b9380 subsys=client_entities
-// @decomp va=0x1407b9560 symbol=??$_Pop_heap_hole_by_index@PEAUElem16Flt@StdSort_W12ClientB@@U12@ULessFlt@2@@std@@YAXPEAUElem16Flt@StdSort_W12ClientB@@_J1$$QEAU12@ULessFlt@2@@Z status=matched name=sub_1407b9560 subsys=client_entities
+// @decomp va=0x1407b3180 symbol=??$_Sort_unchecked@PEAUElem16Int@ClientSort16@@ULessInt@2@@std@@YAXPEAUElem16Int@ClientSort16@@0_JULessInt@2@@Z status=cleaned name=std::_Sort_unchecked<Elem16Int,LessInt> subsys=client_entities
+// @decomp va=0x1407b7af0 symbol=??$_Guess_median_unchecked@PEAUElem16Int@ClientSort16@@ULessInt@2@@std@@YAXPEAUElem16Int@ClientSort16@@00ULessInt@2@@Z status=cleaned name=std::_Guess_median_unchecked<Elem16Int,LessInt> subsys=client_entities
+// @decomp va=0x1407b7f70 symbol=??$_Pop_heap_hole_by_index@PEAUElem16Idx@ClientSort16@@U12@ULessIdx@2@@std@@YAXPEAUElem16Idx@ClientSort16@@_J1$$QEAU12@ULessIdx@2@@Z status=cleaned name=std::_Pop_heap_hole_by_index<Elem16Idx,LessIdx> subsys=client_entities
+// @decomp va=0x1407b9650 symbol=??$_Med3_unchecked@PEAUElem16Idx@ClientSort16@@ULessIdx@2@@std@@YAXPEAUElem16Idx@ClientSort16@@00ULessIdx@2@@Z status=cleaned name=std::_Med3_unchecked<Elem16Idx,LessIdx> subsys=client_entities
+// @decomp va=0x1407b7c80 symbol=??$_Partition_by_median_guess_unchecked@PEAUElem16Flt@ClientSort16@@ULessFlt@2@@std@@YA?AU?$pair@PEAUElem16Flt@ClientSort16@@PEAU12@@0@PEAUElem16Flt@ClientSort16@@0ULessFlt@3@@Z status=cleaned name=std::_Partition_by_median_guess_unchecked<Elem16Flt,LessFlt> subsys=client_entities
+// @decomp va=0x1407b9380 symbol=??$_Guess_median_unchecked@PEAUElem16Flt@ClientSort16@@ULessFlt@2@@std@@YAXPEAUElem16Flt@ClientSort16@@00ULessFlt@2@@Z status=cleaned name=std::_Guess_median_unchecked<Elem16Flt,LessFlt> subsys=client_entities
+// @decomp va=0x1407b9560 symbol=??$_Pop_heap_hole_by_index@PEAUElem16Flt@ClientSort16@@U12@ULessFlt@2@@std@@YAXPEAUElem16Flt@ClientSort16@@_J1$$QEAU12@ULessFlt@2@@Z status=cleaned name=std::_Pop_heap_hole_by_index<Elem16Flt,LessFlt> subsys=client_entities
 
 static void Instantiate(
     Elem16Int* a0, Elem16Int* a1, bool flag,
@@ -78,6 +82,6 @@ static void Instantiate(
     std::_Pop_heap_hole_by_index(b0, ptrdiff_t(0), ptrdiff_t(1), Elem16Flt{}, LessFlt{});
 }
 
-} // namespace StdSort_W12ClientB
+} // namespace ClientSort16
 
-void* g_W12ClientBStdSort16Keep = (void*)&StdSort_W12ClientB::Instantiate;
+void* g_ClientSort16Keep = (void*)&ClientSort16::Instantiate;

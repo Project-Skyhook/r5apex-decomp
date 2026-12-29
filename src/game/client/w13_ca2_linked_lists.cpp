@@ -1,7 +1,7 @@
 // Source client CUtlLinkedList / CUtlRBTree node allocation instantiations.
 #include "tier0/platform.h"
 
-namespace LL_W13CA2
+namespace ClientLinkedLists
 {
 
 struct IMemAlloc
@@ -335,19 +335,19 @@ extern "C" int g_ll_ovf_6b5fa0, g_ll_inv_6b5fa0;
 extern "C" LinkedList16<32, 0x18, 0x1a> g_list_6b6a50;
 extern "C" LinkedList16<24, 0x10, 0x12> g_list_70ea00;
 
-} // namespace LL_W13CA2
-using namespace LL_W13CA2;
+} // namespace ClientLinkedLists
+using namespace ClientLinkedLists;
 
 extern "C" {
 
-// @decomp va=0x1406b6780 symbol=LinkedList20_Alloc_1406B6780 status=matched name=sub_1406b6780 subsys=client_entities
-DECOMP_NOINLINE u16 LinkedList20_Alloc_1406B6780(LinkedList16<20, 0x10, 0x12>* __restrict self)
+// @decomp va=0x1406b6780 symbol=LinkedList20_AllocNode status=cleaned name=CUtlLinkedList<Elem20>::AllocNode subsys=client_entities
+DECOMP_NOINLINE u16 LinkedList20_AllocNode(LinkedList16<20, 0x10, 0x12>* __restrict self)
 {
     return self->AllocInternal(g_ll_ovf_6b6780, g_ll_inv_6b6780);
 }
 
-// @decomp va=0x1406b7510 symbol=LinkedList320_Alloc_1406B7510 status=matched name=sub_1406b7510 subsys=client_entities
-DECOMP_NOINLINE u16 LinkedList320_Alloc_1406B7510(LinkedList16<320, 0x130, 0x132>* __restrict self)
+// @decomp va=0x1406b7510 symbol=LinkedList320_AllocNode status=cleaned name=CUtlLinkedList<Elem320>::AllocNode subsys=client_entities
+DECOMP_NOINLINE u16 LinkedList320_AllocNode(LinkedList16<320, 0x130, 0x132>* __restrict self)
 {
     return self->AllocInternal(g_ll_ovf_6b7510, g_ll_inv_6b7510);
 }

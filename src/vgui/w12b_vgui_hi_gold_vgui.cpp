@@ -376,20 +376,20 @@ extern "C" void HandleSlot_Set(HandleSlotG* slot, void* val);
 extern "C" void* Obj4E39A0_Ctor(void* p, void* a, void* b, bool flag);
 extern "C" void Panel_4D02A0_Reset(void* self, int a, int b, int c);
 
-// @decomp va=0x14052b0a0 symbol=VPanel_GetPolyData status=matched name=vgui::VPanel::vfunc_31 subsys=vgui_and_input
+// @decomp va=0x14052b0a0 symbol=VPanel_GetPolyData status=cleaned name=vgui::VPanel::GetPolyData subsys=vgui_and_input
 extern "C" void VPanel_GetPolyData(VPanelG* self, void** outEntry, int* outCount)
 {
     *outEntry = g_PolyEntries + (uint64_t)self->m_polyIdx * 0xb0;
     *outCount = *(int32_t*)(g_PolyEntries + (uint64_t)self->m_polyIdx * 0xb0 + 0x30);
 }
 
-// @decomp va=0x140507e80 symbol=CVGuiTree_GetChildItemID status=matched name=CVGuiTree::vfunc_242 subsys=vgui_and_input
+// @decomp va=0x140507e80 symbol=CVGuiTree_GetChildItemID status=cleaned name=CVGuiTree::GetChildItemID subsys=vgui_and_input
 extern "C" int CVGuiTree_GetChildItemID(CVGuiTreeG* self, int parentIdx, int childIdx)
 {
     return self->m_nodes[parentIdx].node->m_children[childIdx]->m_itemIndex;
 }
 
-// @decomp va=0x140507e50 symbol=CVGuiTree_GetParentItemID status=matched name=CVGuiTree::vfunc_241 subsys=vgui_and_input
+// @decomp va=0x140507e50 symbol=CVGuiTree_GetParentItemID status=cleaned name=CVGuiTree::GetParentItemID subsys=vgui_and_input
 extern "C" int CVGuiTree_GetParentItemID(CVGuiTreeG* self, int itemIdx)
 {
     if (itemIdx == -1)
@@ -397,7 +397,7 @@ extern "C" int CVGuiTree_GetParentItemID(CVGuiTreeG* self, int itemIdx)
     return self->m_nodes[itemIdx].node->m_parentIdx;
 }
 
-// @decomp va=0x140509400 symbol=CVGuiTree_IsOnlySelected status=matched name=CVGuiTree::vfunc_282 subsys=vgui_and_input
+// @decomp va=0x140509400 symbol=CVGuiTree_IsOnlySelected status=cleaned name=CVGuiTree::IsOnlySelected subsys=vgui_and_input
 extern "C" bool CVGuiTree_IsOnlySelected(CVGuiTreeG* self, int itemId)
 {
     if (self->m_selectedCount == 1)
@@ -405,7 +405,7 @@ extern "C" bool CVGuiTree_IsOnlySelected(CVGuiTreeG* self, int itemId)
     return false;
 }
 
-// @decomp va=0x140509f30 symbol=CVGuiTree_GetFirstSelected status=matched name=CVGuiTree::vfunc_259 subsys=vgui_and_input
+// @decomp va=0x140509f30 symbol=CVGuiTree_GetFirstSelected status=cleaned name=CVGuiTree::GetFirstSelected subsys=vgui_and_input
 extern "C" int CVGuiTree_GetFirstSelected(CVGuiTreeG* self)
 {
     if (self->m_selectedCount <= 0)
@@ -413,7 +413,7 @@ extern "C" int CVGuiTree_GetFirstSelected(CVGuiTreeG* self)
     return self->m_selected[0]->m_itemIndex;
 }
 
-// @decomp va=0x140509f50 symbol=CVGuiTree_GetSelectedItem status=matched name=CVGuiTree::vfunc_260 subsys=vgui_and_input
+// @decomp va=0x140509f50 symbol=CVGuiTree_GetSelectedItem status=cleaned name=CVGuiTree::GetSelectedItem subsys=vgui_and_input
 extern "C" int CVGuiTree_GetSelectedItem(CVGuiTreeG* self, int idx)
 {
     if (idx < 0 || self->m_selectedCount <= idx)
@@ -421,35 +421,35 @@ extern "C" int CVGuiTree_GetSelectedItem(CVGuiTreeG* self, int idx)
     return self->m_selected[idx]->m_itemIndex;
 }
 
-// @decomp va=0x14052c910 symbol=VPanelWrapper_PaintTraverse status=matched name=VPanelWrapper::vfunc_64 subsys=vgui_and_input
+// @decomp va=0x14052c910 symbol=VPanelWrapper_PaintTraverse status=cleaned name=VPanelWrapper::PaintTraverse subsys=vgui_and_input
 extern "C" void VPanelWrapper_PaintTraverse(VPanelWrapperG* self, void* vp, bool forceRepaint, bool allowForce, bool b3)
 {
     IClientG* client = (IClientG*)self->GetClient(vp);
     client->PaintTraverse(forceRepaint, allowForce, b3);
 }
 
-// @decomp va=0x14052c970 symbol=VPanelWrapper_IsWithinTraverse status=matched name=VPanelWrapper::vfunc_66 subsys=vgui_and_input
+// @decomp va=0x14052c970 symbol=VPanelWrapper_IsWithinTraverse status=cleaned name=VPanelWrapper::IsWithinTraverse subsys=vgui_and_input
 extern "C" void VPanelWrapper_IsWithinTraverse(VPanelWrapperG* self, void* vp, int x, int y, bool popups)
 {
     IClientG* client = (IClientG*)self->GetClient(vp);
     client->IsWithinTraverse(x, y, popups);
 }
 
-// @decomp va=0x14052c9e0 symbol=VPanelWrapper_OnSizeChanged status=matched name=VPanelWrapper::vfunc_68 subsys=vgui_and_input
+// @decomp va=0x14052c9e0 symbol=VPanelWrapper_OnSizeChanged status=cleaned name=VPanelWrapper::OnSizeChanged subsys=vgui_and_input
 extern "C" void VPanelWrapper_OnSizeChanged(VPanelWrapperG* self, void* vp, int w, int h)
 {
     IClientG* client = (IClientG*)self->GetClient(vp);
     client->OnSizeChanged(w, h);
 }
 
-// @decomp va=0x14052ca20 symbol=VPanelWrapper_InternalFocusChanged status=matched name=VPanelWrapper::vfunc_69 subsys=vgui_and_input
+// @decomp va=0x14052ca20 symbol=VPanelWrapper_InternalFocusChanged status=cleaned name=VPanelWrapper::InternalFocusChanged subsys=vgui_and_input
 extern "C" void VPanelWrapper_InternalFocusChanged(VPanelWrapperG* self, void* vp, bool lost)
 {
     IClientG* client = (IClientG*)self->GetClient(vp);
     client->InternalFocusChanged(lost);
 }
 
-// @decomp va=0x14052ca50 symbol=VPanelWrapper_RequestInfo status=matched name=VPanelWrapper::vfunc_70 subsys=vgui_and_input
+// @decomp va=0x14052ca50 symbol=VPanelWrapper_RequestInfo status=cleaned name=VPanelWrapper::RequestInfo subsys=vgui_and_input
 extern "C" bool VPanelWrapper_RequestInfo(VPanelWrapperG* self, void* vp, void* data)
 {
     if (!vp)
@@ -458,7 +458,7 @@ extern "C" bool VPanelWrapper_RequestInfo(VPanelWrapperG* self, void* vp, void* 
     return client->RequestInfo(data);
 }
 
-// @decomp va=0x1404ecb60 symbol=Slider_vfunc_264 status=matched name=vgui::Slider::vfunc_264 subsys=vgui_and_input
+// @decomp va=0x1404ecb60 symbol=Slider_vfunc_264 status=cleaned name=vgui::Slider::vfunc_264 subsys=vgui_and_input
 extern "C" void Slider_vfunc_264(SliderG* self)
 {
     typedef int (*FnGet)(SliderG*, int, int);
@@ -466,21 +466,21 @@ extern "C" void Slider_vfunc_264(SliderG* self)
     (*(void (**)(SliderG*, int, bool))((uint8_t*)self->vtable + 0x778))(self, v, true);
 }
 
-// @decomp va=0x140528100 symbol=CVGui_vfunc_28 status=matched name=CVGui::vfunc_28 subsys=vgui_and_input
+// @decomp va=0x140528100 symbol=CVGui_vfunc_28 status=cleaned name=CVGui::vfunc_28 subsys=vgui_and_input
 extern "C" void CVGui_vfunc_28(CVGuiG* self, int ctxHandle)
 {
     int* p = (ctxHandle == -1) ? &self->m_defaultCtx : &self->m_pContexts[(uint16_t)ctxHandle].m_ctx;
     g_InputG.vfunc_2e0(*p);
 }
 
-// @decomp va=0x1405281d0 symbol=CVGui_vfunc_32 status=matched name=CVGui::vfunc_32 subsys=vgui_and_input
+// @decomp va=0x1405281d0 symbol=CVGui_vfunc_32 status=cleaned name=CVGui::vfunc_32 subsys=vgui_and_input
 extern "C" void CVGui_vfunc_32(CVGuiG* self, int ctxHandle)
 {
     int* p = (ctxHandle == -1) ? &self->m_defaultCtx : &self->m_pContexts[(uint16_t)ctxHandle].m_ctx;
     g_InputG.vfunc_320(*p);
 }
 
-// @decomp va=0x1404eb570 symbol=SectionedListPanel_GetItemID status=matched name=vgui::SectionedListPanel::vfunc_275 subsys=vgui_and_input
+// @decomp va=0x1404eb570 symbol=SectionedListPanel_GetItemID status=cleaned name=vgui::SectionedListPanel::GetItemID subsys=vgui_and_input
 extern "C" int SectionedListPanel_GetItemID(SectionedListPanelG* self, int itemIdx)
 {
     if (itemIdx < 0 || itemIdx >= self->m_nItems)
@@ -488,7 +488,7 @@ extern "C" int SectionedListPanel_GetItemID(SectionedListPanelG* self, int itemI
     return self->m_pItems[itemIdx]->m_id;
 }
 
-// @decomp va=0x1405108a0 symbol=Menu_ActivateItemByPos status=matched name=vgui::Menu::vfunc_280 subsys=vgui_and_input
+// @decomp va=0x1405108a0 symbol=Menu_ActivateItemByPos status=cleaned name=vgui::Menu::ActivateItemByPos subsys=vgui_and_input
 extern "C" void Menu_ActivateItemByPos(MenuG* self, int pos)
 {
     if (pos >= 0 && pos < self->m_nItems)
@@ -498,7 +498,7 @@ extern "C" void Menu_ActivateItemByPos(MenuG* self, int pos)
     }
 }
 
-// @decomp va=0x1404e3900 symbol=CreateObj4E39A0_True status=matched name=sub_1404e3900 subsys=vgui_and_input
+// @decomp va=0x1404e3900 symbol=CreateObj4E39A0_True status=cleaned name=sub_1404e3900 subsys=vgui_and_input
 extern "C" void* CreateObj4E39A0_True()
 {
     void* p = GetMemAllocG()->Alloc(0x2c8);
@@ -507,7 +507,7 @@ extern "C" void* CreateObj4E39A0_True()
     return nullptr;
 }
 
-// @decomp va=0x1404e3950 symbol=CreateObj4E39A0_False status=matched name=sub_1404e3950 subsys=vgui_and_input
+// @decomp va=0x1404e3950 symbol=CreateObj4E39A0_False status=cleaned name=sub_1404e3950 subsys=vgui_and_input
 extern "C" void* CreateObj4E39A0_False()
 {
     void* p = GetMemAllocG()->Alloc(0x2c8);
@@ -516,7 +516,7 @@ extern "C" void* CreateObj4E39A0_False()
     return nullptr;
 }
 
-// @decomp va=0x1404d3730 symbol=PanelSlot_Set180 status=matched name=sub_1404d3730 subsys=vgui_and_input
+// @decomp va=0x1404d3730 symbol=PanelSlot_Set180 status=cleaned name=sub_1404d3730 subsys=vgui_and_input
 extern "C" void* PanelSlot_Set180(uint8_t* self, void* val)
 {
     HandleSlotG* slot = (HandleSlotG*)(self + 0x180);
@@ -534,7 +534,7 @@ extern "C" void* PanelSlot_Set180(uint8_t* self, void* val)
     return prev;
 }
 
-// @decomp va=0x1404d37b0 symbol=PanelSlot_Set1A8 status=matched name=sub_1404d37b0 subsys=vgui_and_input
+// @decomp va=0x1404d37b0 symbol=PanelSlot_Set1A8 status=cleaned name=sub_1404d37b0 subsys=vgui_and_input
 extern "C" void* PanelSlot_Set1A8(uint8_t* self, void* val)
 {
     HandleSlotG* slot = (HandleSlotG*)(self + 0x1a8);
@@ -552,7 +552,7 @@ extern "C" void* PanelSlot_Set1A8(uint8_t* self, void* val)
     return prev;
 }
 
-// @decomp va=0x1404d3830 symbol=PanelSlot_Set1D0 status=matched name=sub_1404d3830 subsys=vgui_and_input
+// @decomp va=0x1404d3830 symbol=PanelSlot_Set1D0 status=cleaned name=sub_1404d3830 subsys=vgui_and_input
 extern "C" void* PanelSlot_Set1D0(uint8_t* self, void* val)
 {
     HandleSlotG* slot = (HandleSlotG*)(self + 0x1d0);
@@ -570,7 +570,7 @@ extern "C" void* PanelSlot_Set1D0(uint8_t* self, void* val)
     return prev;
 }
 
-// @decomp va=0x1404d38b0 symbol=PanelSlot_Set1F8 status=matched name=sub_1404d38b0 subsys=vgui_and_input
+// @decomp va=0x1404d38b0 symbol=PanelSlot_Set1F8 status=cleaned name=sub_1404d38b0 subsys=vgui_and_input
 extern "C" void* PanelSlot_Set1F8(uint8_t* self, void* val)
 {
     HandleSlotG* slot = (HandleSlotG*)(self + 0x1f8);

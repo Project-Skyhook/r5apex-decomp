@@ -1,69 +1,28 @@
-// Server-side Squirrel entity native binding wrappers.
+// Server-side Squirrel entity string-table and sub-object float getter bindings.
 
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
 
-struct CCollisionPropFlags
-{
-    u32 pad_bits : 14;
-    u32 m_bFlag14 : 1;
-    u32 rest_bits : 17;
-};
-
-struct CCollisionEntS
+struct CEntityEdict
 {
     u8 pad_00[0x58];
-    s16 m_nEdict;             // +0x58
-    u8 pad_5a[0x2ce];
-    u8 m_CollisionProp[0x28]; // +0x328
-    u32 m_nSolidFlags;        // +0x350
-    u8 pad_354[0x2cc];
-    u32 m_hEnt620;            // +0x620
-    u8 pad_624[0x79e];
-    u8 m_bFlagDC2;            // +0xdc2
+    s16 m_nEdict; // +0x58
 };
 
-struct CEdictChangeInfoS
-{
-    u8 pad_00[0x40];
-    s16 m_Flags[1];           // +0x40
-};
-
-struct CGlobalVarsServerS
-{
-    u8 pad_00[0x10];
-    f32 m_flCurTime;          // +0x10
-    u8 pad_14[0x64];
-    CEdictChangeInfoS* m_pChangeInfo; // +0x78
-};
-
-struct CEntInfoS
-{
-    void* m_pEntity;          // +0x00
-    s32 m_nSerial;            // +0x08
-    u8 pad_0c[0x24];
-}; // size 0x30
-
-struct IStringTableS
+struct IServerStringTable
 {
     void** vtable;
-    const char* GetStr418(u16 idx) { return reinterpret_cast<const char*(*)(IStringTableS*, u16)>(vtable[0x418 / 8])(this, idx); }
-    const char* GetStr420(u16 idx) { return reinterpret_cast<const char*(*)(IStringTableS*, u16)>(vtable[0x420 / 8])(this, idx); }
-    s32 GetInt470(u16 idx) { return reinterpret_cast<s32(*)(IStringTableS*, u16)>(vtable[0x470 / 8])(this, idx); }
+    const char* GetStr418(u16 idx) { return reinterpret_cast<const char*(*)(IServerStringTable*, u16)>(vtable[0x418 / 8])(this, idx); }
+    const char* GetStr420(u16 idx) { return reinterpret_cast<const char*(*)(IServerStringTable*, u16)>(vtable[0x420 / 8])(this, idx); }
 };
 
-extern "C" CGlobalVarsServerS* g_pGlobalsServer;
-extern "C" CEntInfoS g_ServerEntInfo[];
-extern "C" IStringTableS* g_pServerNetStrings;
-extern "C" void* g_pServerFieldOffsets;
-extern "C" u32 g_nServerOff_A;
-extern "C" u32 g_nServerOff_B;
-
+extern "C" IServerStringTable* g_pServerNetStrings;
+extern "C" u32 g_nSubFloatOffsetA;
+extern "C" u32 g_nSubFloatOffsetB;
 extern "C" void SQ_PushString_141061A50(VM* vm, const char* s, s32 len);
-extern "C" void Entity_UpdateDC2_140cc91b0(void* ent);
 
-static FORCEINLINE s32 FinishS(VM* vm, s32 nret)
+static FORCEINLINE s32 Finish(VM* vm, s32 nret)
 {
     SharedState* shared = vm->shared;
     if (!shared->hasError)
@@ -72,50 +31,46 @@ static FORCEINLINE s32 FinishS(VM* vm, s32 nret)
     return -1;
 }
 
-static FORCEINLINE void NetworkStateChanged_S(CCollisionEntS* ent)
+// Queries server string table vfunc +0x420 with the entity's edict index and pushes the string.
+// @decomp va=0x140e72ab0 symbol=SQ_Server_GetNetString420 status=cleaned name=SQ_Server_GetNetString420 subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_Server_GetNetString420(VM* vm)
 {
-    if (ent->m_nEdict != -1)
-    {
-        _InterlockedOr16(&g_pGlobalsServer->m_pChangeInfo->m_Flags[ent->m_nEdict], 0x200);
-    }
-}
-
-// @decomp va=0x140e72ab0 symbol=SQ_Ent_GetStr420_140e72ab0 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_Ent_GetStr420_140e72ab0(VM* vm)
-{
-    CCollisionEntS* ent;
+    CEntityEdict* ent;
     if (!SQ_GetReceiver_1410586E0(vm, reinterpret_cast<void**>(&ent)))
         return -1;
     const char* s = g_pServerNetStrings->GetStr420(static_cast<u16>(ent->m_nEdict));
     SQ_PushString_141061A50(vm, s, -1);
-    return FinishS(vm, 1);
+    return Finish(vm, 1);
 }
 
-// @decomp va=0x140e72b50 symbol=SQ_Ent_GetStr418_140e72b50 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_Ent_GetStr418_140e72b50(VM* vm)
+// Queries server string table vfunc +0x418 with the entity's edict index and pushes the string.
+// @decomp va=0x140e72b50 symbol=SQ_Server_GetNetString418 status=cleaned name=SQ_Server_GetNetString418 subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_Server_GetNetString418(VM* vm)
 {
-    CCollisionEntS* ent;
+    CEntityEdict* ent;
     if (!SQ_GetReceiver_1410586E0(vm, reinterpret_cast<void**>(&ent)))
         return -1;
     const char* s = g_pServerNetStrings->GetStr418(static_cast<u16>(ent->m_nEdict));
     SQ_PushString_141061A50(vm, s, -1);
-    return FinishS(vm, 1);
+    return Finish(vm, 1);
 }
 
-// @decomp va=0x140e79f30 symbol=SQ_Ent_GetFloatOffA_140e79f30 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_Ent_GetFloatOffA_140e79f30(VM* vm)
+// Reads the float at sub-object (+0x5F08) + g_nSubFloatOffsetA and pushes it.
+// @decomp va=0x140e79f30 symbol=SQ_Server_GetSubFloatA status=cleaned name=SQ_Server_GetSubFloatA subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_Server_GetSubFloatA(VM* vm)
 {
     return GetFloat(vm, [](void* p) {
         u8* sub = *reinterpret_cast<u8**>(static_cast<u8*>(p) + 0x5f08);
-        return *reinterpret_cast<f32*>(sub + g_nServerOff_A);
+        return *reinterpret_cast<f32*>(sub + g_nSubFloatOffsetA);
     });
 }
 
-// @decomp va=0x140e79ff0 symbol=SQ_Ent_GetFloatOffB_140e79ff0 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_Ent_GetFloatOffB_140e79ff0(VM* vm)
+// Reads the float at sub-object (+0x5F08) + g_nSubFloatOffsetB and pushes it.
+// @decomp va=0x140e79ff0 symbol=SQ_Server_GetSubFloatB status=cleaned name=SQ_Server_GetSubFloatB subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_Server_GetSubFloatB(VM* vm)
 {
     return GetFloat(vm, [](void* p) {
         u8* sub = *reinterpret_cast<u8**>(static_cast<u8*>(p) + 0x5f08);
-        return *reinterpret_cast<f32*>(sub + g_nServerOff_B);
+        return *reinterpret_cast<f32*>(sub + g_nSubFloatOffsetB);
     });
 }

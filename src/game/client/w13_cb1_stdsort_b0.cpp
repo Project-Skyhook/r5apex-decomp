@@ -3,7 +3,7 @@
 #include "tier0/platform.h"
 #include <algorithm>
 
-namespace StdSortB0_W13CB1
+namespace ClientSortB0
 {
 
 struct Sub20
@@ -58,7 +58,7 @@ struct ElemB0
 };
 static_assert(sizeof(ElemB0) == 0xB0, "ElemB0 must be 0xB0 bytes");
 
-// @decomp va=0x1407b6500 symbol=??0ElemB0@StdSortB0_W13CB1@@QEAA@AEBU01@@Z status=matched name=sub_1407b6500 subsys=client_entities
+// @decomp va=0x1407b6500 symbol=??0ElemB0@ClientSortB0@@QEAA@AEBU01@@Z status=cleaned name=ClientSortB0::ElemB0::ElemB0(copy) subsys=client_entities
 DECOMP_NOINLINE ElemB0::ElemB0(const ElemB0& o)
 {
     f00 = o.f00;
@@ -92,6 +92,6 @@ static void Instantiate(const ElemB0* src, ElemB0* dst)
     new (dst) ElemB0(*src);
 }
 
-} // namespace StdSortB0_W13CB1
+} // namespace ClientSortB0
 
-void* g_W13CB1StdSortB0Keep = (void*)&StdSortB0_W13CB1::Instantiate;
+void* g_ClientSortB0Keep = (void*)&ClientSortB0::Instantiate;

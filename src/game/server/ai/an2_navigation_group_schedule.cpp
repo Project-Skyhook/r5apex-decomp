@@ -1,5 +1,11 @@
 #include "tier0/platform.h"
 
+struct AN2FrameState
+{
+    byte base[0x10];
+    float time;
+};
+
 namespace
 {
 struct NPC;
@@ -65,18 +71,13 @@ struct Settings
     byte base[0x68];
     float groupDistance;
 };
-struct FrameState
-{
-    byte base[0x10];
-    float time;
-};
 }
 extern "C" EntityInfo g_AI_EntityList[];
 extern Settings* g_navigationGroupSettings;
-extern FrameState* g_navigationGroupFrame;
+extern AN2FrameState* g_navigationGroupFrame;
 extern "C" bool FindGroupPosition_140EDD6D0(NPC*, Position*);
-extern "C" const Position& GetPosition_140B38600(NPC*);
-extern "C" bool CheckAlternateSchedule_140EC36E0(NPC*);
+extern "C" const Position* GetPosition_140B38600(NPC*);
+extern "C" bool CAI_CanUseBehaviorMove_AT(byte*);
 
 static FORCEINLINE NPC* ResolveTarget(unsigned id)
 {
@@ -106,10 +107,10 @@ extern "C" DECOMP_NOINLINE int SelectNavigationGroupSchedule(NPC* self, int requ
             if (FindGroupPosition_140EDD6D0(self, &goal))
             {
                 const float range = g_navigationGroupSettings->groupDistance;
-                const Position& position = GetPosition_140B38600(self);
-                const float x = position.x - goal.x;
-                const float y = position.y - goal.y;
-                const float z = position.z - goal.z;
+                const Position* position = GetPosition_140B38600(self);
+                const float x = position->x - goal.x;
+                const float y = position->y - goal.y;
+                const float z = position->z - goal.z;
                 if (y * y + x * x + z * z > range * range)
                     return 38;
             }
@@ -118,7 +119,7 @@ extern "C" DECOMP_NOINLINE int SelectNavigationGroupSchedule(NPC* self, int requ
         {
             if (static_cast<byte>(self->primaryConditions >> 6) & 1)
                 alternate = self->methods->TranslateSchedule(self, 29);
-            else if (CheckAlternateSchedule_140EC36E0(self))
+            else if (CAI_CanUseBehaviorMove_AT(reinterpret_cast<byte*>(self)))
                 alternate = self->methods->TranslateSchedule(self, 73);
             if (alternate)
                 return alternate;

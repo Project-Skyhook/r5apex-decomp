@@ -103,43 +103,43 @@ struct RTSLockT
     __forceinline ~RTSLockT() { LeaveCriticalSection(p->m_cs); }
 };
 
-// @decomp va=0x1404e0930 symbol=RichTextTS2_vfunc_273 status=matched name=vgui::RichTextThreadSafe::vfunc_273 subsys=vgui_and_input
-extern "C" int RichTextTS2_vfunc_273(RichTextTS2* self)
+// @decomp va=0x1404e0930 symbol=RichTextTS_GetNumLines status=cleaned name=vgui::RichTextThreadSafe::GetNumLines subsys=vgui_and_input
+extern "C" int RichTextTS_GetNumLines(RichTextTS2* self)
 {
     RTSLock lock(self->m_cs);
     return self->m_nNumLines;
 }
 
-// @decomp va=0x1404e0aa0 symbol=RichTextTS2_vfunc_275 status=matched name=vgui::RichTextThreadSafe::vfunc_275 subsys=vgui_and_input
-extern "C" bool RichTextTS2_vfunc_275(RichTextTS2* self)
+// @decomp va=0x1404e0aa0 symbol=RichTextTS_IsScrollBarVisible status=cleaned name=vgui::RichTextThreadSafe::IsScrollBarVisible subsys=vgui_and_input
+extern "C" bool RichTextTS_IsScrollBarVisible(RichTextTS2* self)
 {
     RTSLock lock(self->m_cs);
     return self->m_pVertScrollBar->IsVisible();
 }
 
-// @decomp va=0x1404e0b40 symbol=RichTextTS2_vfunc_277 status=matched name=vgui::RichTextThreadSafe::vfunc_277 subsys=vgui_and_input
-extern "C" uint8_t RichTextTS2_vfunc_277(RichTextTS2* self)
+// @decomp va=0x1404e0b40 symbol=RichTextTS_GetFlag28C status=cleaned name=vgui::RichTextThreadSafe::vfunc_277 subsys=vgui_and_input
+extern "C" uint8_t RichTextTS_GetFlag28C(RichTextTS2* self)
 {
     RTSLock lock(self->m_cs);
     return self->m_b28c;
 }
 
-// @decomp va=0x1404e0b80 symbol=RichTextTS2_vfunc_278 status=matched name=vgui::RichTextThreadSafe::vfunc_278 subsys=vgui_and_input
-extern "C" bool RichTextTS2_vfunc_278(RichTextTS2* self)
+// @decomp va=0x1404e0b80 symbol=RichTextTS_HasText status=cleaned name=vgui::RichTextThreadSafe::HasText subsys=vgui_and_input
+extern "C" bool RichTextTS_HasText(RichTextTS2* self)
 {
     RTSLock lock(self->m_cs);
     return self->m_i2a8 != 0;
 }
 
-// @decomp va=0x1404e17f0 symbol=RichTextTS2_vfunc_296 status=matched name=vgui::RichTextThreadSafe::vfunc_296 subsys=vgui_and_input
-extern "C" int RichTextTS2_vfunc_296(RichTextTS2* self)
+// @decomp va=0x1404e17f0 symbol=RichTextTS_GetLastLineBreak status=cleaned name=vgui::RichTextThreadSafe::GetLastLineBreak subsys=vgui_and_input
+extern "C" int RichTextTS_GetLastLineBreak(RichTextTS2* self)
 {
     RTSLock lock(self->m_cs);
     return self->m_pLineBreaks[self->m_nNumLines - 1];
 }
 
-// @decomp va=0x1404e14c0 symbol=RichTextTS2_vfunc_287 status=matched name=vgui::RichTextThreadSafe::vfunc_287 subsys=vgui_and_input
-extern "C" bool RichTextTS2_vfunc_287(RichTextTS2* self, int* pStart, int* pEnd)
+// @decomp va=0x1404e14c0 symbol=RichTextTS_GetSelectedRange status=cleaned name=vgui::RichTextThreadSafe::GetSelectedRange subsys=vgui_and_input
+extern "C" bool RichTextTS_GetSelectedRange(RichTextTS2* self, int* pStart, int* pEnd)
 {
     RTSLock lock(self->m_cs);
     if (self->m_iSelectStart == -1)
@@ -155,8 +155,8 @@ extern "C" bool RichTextTS2_vfunc_287(RichTextTS2* self, int* pStart, int* pEnd)
     return true;
 }
 
-// @decomp va=0x1404e1840 symbol=RichTextTS2_vfunc_297 status=matched name=vgui::RichTextThreadSafe::vfunc_297 subsys=vgui_and_input
-extern "C" int RichTextTS2_vfunc_297(RichTextTS2* self, int idx)
+// @decomp va=0x1404e1840 symbol=RichTextTS_FindLineForIndex status=cleaned name=vgui::RichTextThreadSafe::FindLineForIndex subsys=vgui_and_input
+extern "C" int RichTextTS_FindLineForIndex(RichTextTS2* self, int idx)
 {
     RTSLock lock(self->m_cs);
     for (int i = 0; i < self->m_nLineCount; ++i)
@@ -167,16 +167,16 @@ extern "C" int RichTextTS2_vfunc_297(RichTextTS2* self, int idx)
     return -1;
 }
 
-// @decomp va=0x1404e03c0 symbol=RichTextTS2_vfunc_256 status=matched name=vgui::RichTextThreadSafe::vfunc_256 subsys=vgui_and_input
-extern "C" void RichTextTS2_vfunc_256(RichTextTS2* self)
+// @decomp va=0x1404e03c0 symbol=RichTextTS_InvalidateText status=cleaned name=vgui::RichTextThreadSafe::InvalidateText subsys=vgui_and_input
+extern "C" void RichTextTS_InvalidateText(RichTextTS2* self)
 {
     RTSLock lock(self->m_cs);
     self->InvalidateText();
     self->SetBgColor(0);
 }
 
-// @decomp va=0x1404e0540 symbol=RichTextTS2_vfunc_261 status=matched name=vgui::RichTextThreadSafe::vfunc_261 subsys=vgui_and_input
-extern "C" void RichTextTS2_vfunc_261(RichTextTS2* self)
+// @decomp va=0x1404e0540 symbol=RichTextTS_GotoTextStart status=cleaned name=vgui::RichTextThreadSafe::GotoTextStart subsys=vgui_and_input
+extern "C" void RichTextTS_GotoTextStart(RichTextTS2* self)
 {
     RTSLock lock(self->m_cs);
     self->m_iFirstLineOffset = 0;
@@ -185,8 +185,8 @@ extern "C" void RichTextTS2_vfunc_261(RichTextTS2* self)
     self->Repaint();
 }
 
-// @decomp va=0x1404e0660 symbol=RichTextTS2_vfunc_265 status=matched name=vgui::RichTextThreadSafe::vfunc_265 subsys=vgui_and_input
-extern "C" void RichTextTS2_vfunc_265(RichTextTS2* self, int delta)
+// @decomp va=0x1404e0660 symbol=RichTextTS_OnMouseWheeled status=cleaned name=vgui::RichTextThreadSafe::OnMouseWheeled subsys=vgui_and_input
+extern "C" void RichTextTS_OnMouseWheeled(RichTextTS2* self, int delta)
 {
     RTSLock lock(self->m_cs);
     if (self->m_pVertScrollBar->IsVisible())
@@ -203,36 +203,36 @@ extern "C" void* RichTextCommon_vfunc_283(RichTextTS2* self, void* a, void* b, v
 extern "C" int RichTextCommon_vfunc_289(RichTextTS2* self, int a, int b);
 extern "C" int RichTextCommon_vfunc_295(RichTextTS2* self, void* a);
 
-// @decomp va=0x1404e0970 symbol=RichTextTS2_vfunc_14 status=matched name=vgui::RichTextThreadSafe::vfunc_14 subsys=vgui_and_input
-extern "C" bool RichTextTS2_vfunc_14(RichTextTS2* self, void* a)
+// @decomp va=0x1404e0970 symbol=RichTextTS_vfunc_14 status=cleaned name=vgui::RichTextThreadSafe::vfunc_14 subsys=vgui_and_input
+extern "C" bool RichTextTS_vfunc_14(RichTextTS2* self, void* a)
 {
     RTSLock lock(self->m_cs);
     return RichTextCommon_vfunc_14(self, a);
 }
 
-// @decomp va=0x1404e1380 symbol=RichTextTS2_vfunc_283 status=matched name=vgui::RichTextThreadSafe::vfunc_283 subsys=vgui_and_input
-extern "C" void* RichTextTS2_vfunc_283(RichTextTS2* self, void* a, void* b, void* c)
+// @decomp va=0x1404e1380 symbol=RichTextTS_vfunc_283 status=cleaned name=vgui::RichTextThreadSafe::vfunc_283 subsys=vgui_and_input
+extern "C" void* RichTextTS_vfunc_283(RichTextTS2* self, void* a, void* b, void* c)
 {
     RTSLock lock(self->m_cs);
     return RichTextCommon_vfunc_283(self, a, b, c);
 }
 
-// @decomp va=0x1404e15b0 symbol=RichTextTS2_vfunc_289 status=matched name=vgui::RichTextThreadSafe::vfunc_289 subsys=vgui_and_input
-extern "C" int RichTextTS2_vfunc_289(RichTextTS2* self, int a, int b)
+// @decomp va=0x1404e15b0 symbol=RichTextTS_vfunc_289 status=cleaned name=vgui::RichTextThreadSafe::vfunc_289 subsys=vgui_and_input
+extern "C" int RichTextTS_vfunc_289(RichTextTS2* self, int a, int b)
 {
     RTSLock lock(self->m_cs);
     return RichTextCommon_vfunc_289(self, a, b);
 }
 
-// @decomp va=0x1404e17a0 symbol=RichTextTS2_vfunc_295 status=matched name=vgui::RichTextThreadSafe::vfunc_295 subsys=vgui_and_input
-extern "C" int RichTextTS2_vfunc_295(RichTextTS2* self, void* a)
+// @decomp va=0x1404e17a0 symbol=RichTextTS_vfunc_295 status=cleaned name=vgui::RichTextThreadSafe::vfunc_295 subsys=vgui_and_input
+extern "C" int RichTextTS_vfunc_295(RichTextTS2* self, void* a)
 {
     RTSLock lock(self->m_cs);
     return RichTextCommon_vfunc_295(self, a);
 }
 
-// @decomp va=0x1404e0bc0 symbol=RichTextTS2_vfunc_279 status=matched name=vgui::RichTextThreadSafe::vfunc_279 subsys=vgui_and_input
-extern "C" void RichTextTS2_vfunc_279(RichTextTS2* self)
+// @decomp va=0x1404e0bc0 symbol=RichTextTS_ResetText status=cleaned name=vgui::RichTextThreadSafe::ResetText subsys=vgui_and_input
+extern "C" void RichTextTS_ResetText(RichTextTS2* self)
 {
     RTSLock lock(self->m_cs);
     self->SelectRange(0, 0);
@@ -259,8 +259,8 @@ extern "C" void RichTextCommon_Dtor(RichTextTS2* self);
 extern "C" void operator_delete_sized(void* p, size_t sz);
 extern "C" void* g_RichTextTSVtbl[];
 
-// @decomp va=0x1404dfdb0 symbol=RichTextTS2_vfunc_37 status=matched name=vgui::RichTextThreadSafe::vfunc_37 subsys=vgui_and_input
-extern "C" RichTextTS2* RichTextTS2_vfunc_37(RichTextTS2* self, uint32_t flags)
+// @decomp va=0x1404dfdb0 symbol=RichTextTS_ScalarDtor status=cleaned name=vgui::RichTextThreadSafe::ScalarDeletingDtor subsys=vgui_and_input
+extern "C" RichTextTS2* RichTextTS_ScalarDtor(RichTextTS2* self, uint32_t flags)
 {
     self->vtable = g_RichTextTSVtbl;
     EnterCriticalSection(self->m_cs);

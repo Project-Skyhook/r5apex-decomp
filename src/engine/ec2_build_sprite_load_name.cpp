@@ -43,10 +43,10 @@ FORCEINLINE const char* FileExtension(const char* path)
     return extension;
 }
 
-extern "C" void FileBase_14047CF50(const char*, char*, ptrdiff_t);
+extern "C" void V_FileBase_14047CF50(const char*, char*, ptrdiff_t);
 extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
-extern "C" const char* FindInsensitive_14047C870(const char*, const char*);
-extern "C" void StripExtension_14047D030(const char*, char*, ptrdiff_t);
+extern "C" const char* V_stristr_14047C870(const char*, const char*);
+extern "C" void V_StripExtension_14047D030(const char*, char*, ptrdiff_t);
 }
 
 // @decomp-ltcg
@@ -64,17 +64,17 @@ extern "C" DECOMP_NOINLINE void BuildSpriteLoadName_140253FA0(
     {
         char base[260];
         if (name)
-            FileBase_14047CF50(name, base, sizeof(base));
+            V_FileBase_14047CF50(name, base, sizeof(base));
         else
             base[0] = '\0';
         Format_14047CBE0(path, sizeof(base), "sprites/%s", base);
     }
     else if (!materialCompare)
     {
-        if (FindInsensitive_14047C870(name, "materials/") == name ||
-            FindInsensitive_14047C870(name, "materials\\") == name)
+        if (V_stristr_14047C870(name, "materials/") == name ||
+            V_stristr_14047C870(name, "materials\\") == name)
             name += 10;
-        StripExtension_14047D030(name, path, 260);
+        V_StripExtension_14047D030(name, path, 260);
     }
     else
     {
@@ -82,3 +82,4 @@ extern "C" DECOMP_NOINLINE void BuildSpriteLoadName_140253FA0(
         path[259] = '\0';
     }
 }
+

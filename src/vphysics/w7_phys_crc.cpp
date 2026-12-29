@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 
-namespace W7PhysCRC
+namespace PhysPairHashImpl
 {
 
 extern "C" u32 g_CRC32Table_141315020[256];
@@ -108,10 +108,10 @@ struct PairKey { void* a; void* b; };
 struct PairMgr { u64 pad; void* m_pHash; };
 
 }
-using namespace W7PhysCRC;
+using namespace PhysPairHashImpl;
 
-// @decomp va=0x14058e220 symbol=W7_PairHash_Count status=matched name=CObjectPairHash::vfunc_6 subsys=physics
-extern "C" DECOMP_NOINLINE int W7_PairHash_Count(ObjectPairHash* self, void* object)
+// @decomp va=0x14058e220 symbol=CObjectPairHash_GetPairCount status=cleaned name=CObjectPairHash::GetPairCount subsys=physics
+extern "C" DECOMP_NOINLINE int CObjectPairHash_GetPairCount(ObjectPairHash* self, void* object)
 {
     void* found = FindObjectHash(self->m_pObjectHash, object);
     u16 bucket = found ? static_cast<u16>(reinterpret_cast<u64>(found)) : 0xFFFF;

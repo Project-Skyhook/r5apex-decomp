@@ -1,23 +1,11 @@
 // @decomp-flags /fp:precise
-// Server-side Squirrel entity field setters and vector getters.
+// Server-side Squirrel 2D squared magnitude getter and notified Vector3 setter.
 
 #include "vscript/script_numeric.h"
-#include <intrin.h>
 
 using namespace ScriptNumeric;
 
-struct Vec3_SB3 { f32 x, y, z; };
-
-struct CGlobals_SB3
-{
-    u8 pad00[0x10];
-    f32 curtime; // +0x10
-};
-
-extern "C" CGlobals_SB3* g_pGlobals_SB3;
-extern "C" const f32 g_UpZ_e6ab20;
-
-static FORCEINLINE s32 FinishVoid_SB3(VM* vm)
+static FORCEINLINE s32 FinishVoid(VM* vm)
 {
     SharedState* shared = vm->shared;
     if (!shared->hasError)
@@ -26,27 +14,9 @@ static FORCEINLINE s32 FinishVoid_SB3(VM* vm)
     return -1;
 }
 
-static FORCEINLINE s32 PushFloat_SB3(VM* vm, f32 v)
-{
-    Value res = {};
-    res.tag = 0x05000004;
-    res.number = v;
-    return Push(vm, res);
-}
-
-static FORCEINLINE s32 PushVec3_SB3(VM* vm, const Vec3_SB3& v)
-{
-    Value res;
-    f32* dst = reinterpret_cast<f32*>(reinterpret_cast<u8*>(&res) + 4);
-    dst[0] = v.x;
-    dst[1] = v.y;
-    dst[2] = v.z;
-    res.type = 0x00040000;
-    return Push(vm, res);
-}
-
-// @decomp va=0x140e76200 symbol=SQ_GetXYDistSq_e76200 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_GetXYDistSq_e76200(VM* vm)
+// Computes x^2 + y^2 from the float pair at entity offsets +0x6B74 / +0x6B78.
+// @decomp va=0x140e76200 symbol=SQ_Server_GetXYDistSq6B74 status=cleaned name=SQ_Server_GetXYDistSq6B74 subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_Server_GetXYDistSq6B74(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
@@ -60,8 +30,9 @@ extern "C" DECOMP_NOINLINE s32 SQ_GetXYDistSq_e76200(VM* vm)
     return Push(vm, res);
 }
 
-// @decomp va=0x140d1bb90 symbol=SQ_SetVec3Notify_d1bb90 status=matched subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_SetVec3Notify_d1bb90(VM* vm)
+// Updates Vector3 at entity+0x3CC and invokes NetworkStateChanged (vfunc +0x728) if modified.
+// @decomp va=0x140d1bb90 symbol=SQ_Server_SetNetVec3_3CC status=cleaned name=SQ_Server_SetNetVec3_3CC subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_Server_SetNetVec3_3CC(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
@@ -76,5 +47,5 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetVec3Notify_d1bb90(VM* vm)
         f[1] = src[1];
         f[2] = src[2];
     }
-    return FinishVoid_SB3(vm);
+    return FinishVoid(vm);
 }

@@ -34,8 +34,8 @@ struct SectionedListSC
 extern "C" void Section_GetItemBounds(SectionPanelItem* sec, int itemId, int* x, int* y, int* w, int* h);
 extern "C" void Section_GetHeaderBounds(SectionPanelItem* sec, int* x, int* y, int* w, int* h);
 
-// @decomp va=0x1404eb7d0 symbol=SectionedListPanel_vfunc_279 status=matched name=vgui::SectionedListPanel::vfunc_279 subsys=vgui_and_input
-extern "C" bool SectionedListPanel_vfunc_279(SectionedListSC* self, int sectionId, int* x, int* y, int* w, int* h)
+// @decomp va=0x1404eb7d0 symbol=SectionedListPanel_GetSectionHeaderBounds status=cleaned name=vgui::SectionedListPanel::GetSectionHeaderBounds subsys=vgui_and_input
+extern "C" bool SectionedListPanel_GetSectionHeaderBounds(SectionedListSC* self, int sectionId, int* x, int* y, int* w, int* h)
 {
     *h = 0;
     *w = 0;
@@ -183,8 +183,8 @@ struct MenuSP2
 
 extern "C" int V_stricmp(const char* a, const char* b);
 
-// @decomp va=0x1405109e0 symbol=Menu_vfunc_272 status=matched name=vgui::Menu::vfunc_272 subsys=vgui_and_input
-extern "C" void Menu_vfunc_272(MenuSP2* self, const char* name, bool visible)
+// @decomp va=0x1405109e0 symbol=Menu_SetItemVisibleByName status=cleaned name=vgui::Menu::SetItemVisibleByName subsys=vgui_and_input
+extern "C" void Menu_SetItemVisibleByName(MenuSP2* self, const char* name, bool visible)
 {
     for (int i = self->m_iHead; i != -1; i = self->m_pSlots[i].m_iNext)
     {

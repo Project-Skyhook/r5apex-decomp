@@ -52,7 +52,7 @@ struct TraceChannel
 
 extern "C" unsigned g_WriteMasks_14D40D6A0[32][33];
 extern "C" void WriteCheckedBits_1401F9620(BitWriter*, unsigned, int);
-extern "C" void TraceEntry_140306D70(TraceChannel*, int, const char*, ...);
+extern "C" void NetChannel_Trace_140306D70(TraceChannel*, int, const char*, ...);
 
 static FORCEINLINE void WriteIndex(BitWriter* writer, unsigned value, int bits)
 {
@@ -110,10 +110,11 @@ extern "C" DECOMP_NOINLINE int WriteNumberTableUpdates_14025B580(
                 ++updated;
                 previous = index;
                 if (channel && channel->trace)
-                    TraceEntry_140306D70(channel, writer->position - start, " [%s] %d:%llu ", table->name, index, value);
+                    NetChannel_Trace_140306D70(channel, writer->position - start, " [%s] %d:%llu ", table->name, index, value);
             }
             ++index;
         } while (--remaining != 0);
     }
     return updated;
 }
+

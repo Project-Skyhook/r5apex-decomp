@@ -2,7 +2,7 @@
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
 
-namespace W14CB1PushVec
+namespace ClientSqPushVecApi
 {
 
 struct SQVMShared
@@ -147,8 +147,8 @@ static FORCEINLINE s32 GetIntArg(SQObject* arg)
     return (arg->type == 0x5000002) ? arg->i : static_cast<s32>(arg->f);
 }
 
-// @decomp va=0x1407af700 symbol=SQ_GetVec7715C0_1407AF700 status=matched name=sub_1407af700 subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 SQ_GetVec7715C0_1407AF700(SQState* s)
+// @decomp va=0x1407af700 symbol=SQ_GetVecByPair status=cleaned name=SQ_GetVecByPair subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 SQ_GetVecByPair(SQState* s)
 {
     SQObject* args = s->m_pArgs;
     s32 b = GetIntArg(&args[2]);
@@ -159,8 +159,8 @@ extern "C" DECOMP_NOINLINE s32 SQ_GetVec7715C0_1407AF700(SQState* s)
     return PushVec(s, v);
 }
 
-// @decomp va=0x1407b1760 symbol=SQ_ViewSetupGetOrigin_1407B1760 status=matched name=sub_1407b1760 subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 SQ_ViewSetupGetOrigin_1407B1760(SQState* s)
+// @decomp va=0x1407b1760 symbol=SQ_ViewSetupGetOrigin status=cleaned name=SQ_ViewSetupGetOrigin subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 SQ_ViewSetupGetOrigin(SQState* s)
 {
     s32 slot = GetIntArg(&s->m_pArgs[1]);
     Vec3 v;
@@ -187,8 +187,8 @@ extern "C" DECOMP_NOINLINE s32 SQ_ViewSetupGetOrigin_1407B1760(SQState* s)
     return PushVec(s, v);
 }
 
-// @decomp va=0x1407b1620 symbol=SQ_ViewSetupGetAngles_1407B1620 status=matched name=sub_1407b1620 subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 SQ_ViewSetupGetAngles_1407B1620(SQState* s)
+// @decomp va=0x1407b1620 symbol=SQ_ViewSetupGetAngles status=cleaned name=SQ_ViewSetupGetAngles subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 SQ_ViewSetupGetAngles(SQState* s)
 {
     s32 slot = GetIntArg(&s->m_pArgs[1]);
     f32 x, y, z;
@@ -221,4 +221,4 @@ extern "C" DECOMP_NOINLINE s32 SQ_ViewSetupGetAngles_1407B1620(SQState* s)
     return PushVec3F(s, x, y, z);
 }
 
-} // namespace W14CB1PushVec
+} // namespace ClientSqPushVecApi

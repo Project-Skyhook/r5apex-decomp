@@ -130,8 +130,8 @@ struct CTextureDictUC
 extern "C" uint64_t HashStr_AlignedUC(const char* s);
 extern "C" uint64_t HashStr_UnalignedUC(const char* s);
 
-// @decomp va=0x14053a490 symbol=CTextureDictionary_vfunc_12 status=matched name=CTextureDictionary::vfunc_12 subsys=vgui_and_input
-extern "C" int CTextureDictionary_vfunc_12(CTextureDictUC* self, const char* name)
+// @decomp va=0x14053a490 symbol=CTextureDictionary_FindTextureId status=cleaned name=CTextureDictionary::FindTextureId subsys=vgui_and_input
+extern "C" int CTextureDictionary_FindTextureId(CTextureDictUC* self, const char* name)
 {
     uint64_t (*hashFn)(const char*) = (((uintptr_t)name & 3) != 0) ? HashStr_UnalignedUC : HashStr_AlignedUC;
     uint32_t crc = (uint32_t)hashFn(name);
@@ -162,7 +162,7 @@ struct FontRegenUC
     void* m_pBuffer; // +0x08
 };
 
-// @decomp va=0x140539550 symbol=CFontTextureRegen_Release status=matched name=CFontTextureRegen::Release subsys=vgui_and_input
+// @decomp va=0x140539550 symbol=CFontTextureRegen_Release status=cleaned name=CFontTextureRegen::Release subsys=vgui_and_input
 extern "C" void CFontTextureRegen_Release(FontRegenUC* self)
 {
     void* buf = self->m_pBuffer;

@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 
-namespace W13CB2_GameUI
+namespace GameUIDisconnect
 {
 
 struct UIPanel
@@ -50,9 +50,9 @@ struct CGameUI
     void OnDisconnect_V26(void*);
 };
 
-} // namespace W13CB2_GameUI
+} // namespace GameUIDisconnect
 
-using namespace W13CB2_GameUI;
+using namespace GameUIDisconnect;
 
 extern "C"
 {
@@ -118,13 +118,13 @@ static FORCEINLINE void OnDisconnectHelper(CGameUI* self)
     }
 }
 
-// @decomp va=0x140923200 symbol=?OnDisconnect_OLD@CGameUI@W13CB2_GameUI@@QEAAXPEAX0@Z status=matched name=CGameUI::OnDisconnectFromServer_OLD subsys=client_entities
+// @decomp va=0x140923200 symbol=?OnDisconnect_OLD@CGameUI@GameUIDisconnect@@QEAAXPEAX0@Z status=cleaned name=CGameUI::OnDisconnectFromServer_OLD subsys=client_entities
 DECOMP_NOINLINE void CGameUI::OnDisconnect_OLD(void*, void*)
 {
     OnDisconnectHelper(this);
 }
 
-// @decomp va=0x1409240a0 symbol=?OnDisconnect_V26@CGameUI@W13CB2_GameUI@@QEAAXPEAX@Z status=matched name=CGameUI::vfunc_26 subsys=client_entities
+// @decomp va=0x1409240a0 symbol=?OnDisconnect_V26@CGameUI@GameUIDisconnect@@QEAAXPEAX@Z status=cleaned name=CGameUI::OnDisconnectFromServer subsys=client_entities
 DECOMP_NOINLINE void CGameUI::OnDisconnect_V26(void*)
 {
     OnDisconnectHelper(this);

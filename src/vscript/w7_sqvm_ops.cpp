@@ -3,7 +3,7 @@
 
 #include "tier0/platform.h"
 
-struct IMemAllocW7
+struct IMemAllocSq
 {
     virtual void V00();
     virtual void V01();
@@ -13,8 +13,8 @@ struct IMemAllocW7
     virtual void Free(void* p); // +0x28
 };
 
-extern IMemAllocW7* g_pMemAlloc;
-extern IMemAllocW7* CreateGlobalMemAlloc();
+extern IMemAllocSq* g_pMemAlloc;
+extern IMemAllocSq* CreateGlobalMemAlloc();
 extern u64 g_nSQTotalMem;
 extern u64 g_nSQContextMem[];
 
@@ -27,8 +27,8 @@ struct SQRefCountedBase
     s32 _nContext;                    // +0x18
 };
 
-// @decomp va=0x14108dce0 symbol=SQVM_Release_w7 status=matched name=SQVM::Release subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQVM_Release_w7(SQRefCountedBase* self)
+// @decomp va=0x14108dce0 symbol=SQVM_Release status=cleaned name=SQVM::Release subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE void SQVM_Release(SQRefCountedBase* self)
 {
     self->Destruct(0);
     s64 ctx = self->_nContext;

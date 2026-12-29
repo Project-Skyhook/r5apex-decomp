@@ -18,7 +18,8 @@ static FORCEINLINE s32 FinishOne_PSQ2(VM* vm)
     return -1;
 }
 
-// @decomp va=0x140bc7ad0 symbol=SQ_LookupStr2e0_bc7ad0 status=matched subsys=particles
+// Squirrel binding that looks up a string key via vtable +0x2E0, falling back to arg 2 if null.
+// @decomp va=0x140bc7ad0 symbol=SQ_LookupStr2e0_bc7ad0 status=cleaned name=SQ_LookupStringOrDefault2E0 subsys=particles
 extern "C" DECOMP_NOINLINE s32 SQ_LookupStr2e0_bc7ad0(VM* vm)
 {
     const Value* args = vm->args;
@@ -29,7 +30,8 @@ extern "C" DECOMP_NOINLINE s32 SQ_LookupStr2e0_bc7ad0(VM* vm)
     return FinishOne_PSQ2(vm);
 }
 
-// @decomp va=0x140bc7de0 symbol=SQ_LookupStr2f0_bc7de0 status=matched subsys=particles
+// Squirrel binding that looks up a string key via vtable +0x2F0, falling back to arg 2 if null.
+// @decomp va=0x140bc7de0 symbol=SQ_LookupStr2f0_bc7de0 status=cleaned name=SQ_LookupStringOrDefault2F0 subsys=particles
 extern "C" DECOMP_NOINLINE s32 SQ_LookupStr2f0_bc7de0(VM* vm)
 {
     const Value* args = vm->args;

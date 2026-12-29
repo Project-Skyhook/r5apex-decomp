@@ -67,8 +67,8 @@ extern SQHashSlotV g_hashTableA[0x2000];
 extern SQHashSlotV g_hashTableB[0x2000];
 extern u32 g_hashCountA;
 
-// @decomp va=0x14109c7f0 symbol=SQVM_PopCallArgs_w7 status=matched name=SQVM_PopCallArgs subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQVM_PopCallArgs_w7(SQVM_V* v, const s16* pCount)
+// @decomp va=0x14109c7f0 symbol=SQVM_PopCallArgs status=cleaned name=SQVM::PopCallArgs subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE void SQVM_PopCallArgs(SQVM_V* v, const s16* pCount)
 {
     for (s32 i = 0; i < *pCount; ++i)
     {
@@ -86,8 +86,8 @@ extern "C" DECOMP_NOINLINE void SQVM_PopCallArgs_w7(SQVM_V* v, const s16* pCount
     }
 }
 
-// @decomp va=0x141098d60 symbol=SQVM_PopToTop_w7b status=matched name=SQVM_PopToTop subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQVM_PopToTop_w7b(SQVM_V* v, s32 targetTop)
+// @decomp va=0x141098d60 symbol=SQVM_PopToTop status=cleaned name=SQVM::PopToTop subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE void SQVM_PopToTop(SQVM_V* v, s32 targetTop)
 {
     for (s32 i = targetTop; i >= static_cast<s32>(v->_top); )
     {
@@ -108,8 +108,8 @@ extern "C" DECOMP_NOINLINE void SQVM_PopToTop_w7b(SQVM_V* v, s32 targetTop)
     }
 }
 
-// @decomp va=0x141087550 symbol=SQCompiler_RollbackCache_w7 status=matched name=SQCompiler::RollbackCache subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQCompiler_RollbackCache_w7(SQCompilerCacheV* self)
+// @decomp va=0x141087550 symbol=SQCompiler_RollbackCache status=cleaned name=SQCompiler::RollbackCache subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE void SQCompiler_RollbackCache(SQCompilerCacheV* self)
 {
     u8* cur = self->_mark;
     SQSharedCacheV* ss = self->_shared;
@@ -133,8 +133,8 @@ extern "C" DECOMP_NOINLINE void SQCompiler_RollbackCache_w7(SQCompilerCacheV* se
     self->_mark = nullptr;
 }
 
-// @decomp va=0x1410987f0 symbol=SQ_InsertHashPair_w7 status=matched name=SQ_InsertHashPair subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQ_InsertHashPair_w7(u64 key, u64 val)
+// @decomp va=0x1410987f0 symbol=SQ_InsertHashPair status=cleaned name=SQ_InsertHashPair subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE void SQ_InsertHashPair(u64 key, u64 val)
 {
     for (s32 i = 0; i < 0x2000; ++i)
     {

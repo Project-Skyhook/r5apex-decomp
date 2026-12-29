@@ -2,7 +2,7 @@
 
 #include "tier0/platform.h"
 
-struct IMemAlloc_GF
+struct IMemAlloc
 {
     virtual void  v0() = 0;
     virtual void* Alloc(size_t sz) = 0;            // +0x08
@@ -12,17 +12,17 @@ struct IMemAlloc_GF
     virtual void  Free(void* p) = 0;               // +0x28
 };
 
-static IMemAlloc_GF* g_pMemAlloc;
-extern "C" IMemAlloc_GF* CreateGlobalMemAlloc();
+static IMemAlloc* g_pMemAlloc;
+extern "C" IMemAlloc* CreateGlobalMemAlloc();
 
-static FORCEINLINE IMemAlloc_GF* GetMemAlloc_GF()
+static FORCEINLINE IMemAlloc* GetMemAlloc()
 {
     if (!g_pMemAlloc)
         g_pMemAlloc = CreateGlobalMemAlloc();
     return g_pMemAlloc;
 }
 
-struct UtlMem_GF
+struct CUtlMemoryRaw
 {
     void* m_pMemory;          // +0x00
     s64   m_nAllocationCount; // +0x08
@@ -34,7 +34,7 @@ struct UtlMem_GF
         {
             if (m_pMemory)
             {
-                GetMemAlloc_GF()->Free(m_pMemory);
+                GetMemAlloc()->Free(m_pMemory);
                 m_pMemory = nullptr;
             }
             m_nAllocationCount = 0;
@@ -42,11 +42,11 @@ struct UtlMem_GF
     }
 };
 
-struct UtlVec32_GF
+struct CUtlVectorRaw
 {
-    UtlMem_GF m_Memory; // +0x00
-    s32       m_Size;   // +0x18
-    u32       m_pad1C;  // +0x1C
+    CUtlMemoryRaw m_Memory; // +0x00
+    s32           m_Size;   // +0x18
+    u32           m_pad1C;  // +0x1C
 
     FORCEINLINE void ClearAndPurge()
     {
@@ -55,34 +55,34 @@ struct UtlVec32_GF
         m_Memory.Purge();
     }
 };
-static_assert(sizeof(UtlVec32_GF) == 0x20, "UtlVec32_GF");
+static_assert(sizeof(CUtlVectorRaw) == 0x20, "CUtlVectorRaw");
 
-struct Obj268390_GF
+struct HandleBackedObject
 {
-    void*       m_pVtable;  // +0x00
-    u8          m_pad08[0x90];
-    UtlVec32_GF m_Vec98;    // +0x98
-    u8          m_padB8[0x08];
-    u8          m_LockC0[0x30]; // +0xC0
-    void*       m_pF0;      // +0xF0
-    u8          m_bF8;      // +0xF8
+    void*         m_pVtable;  // +0x00
+    u8            m_pad08[0x90];
+    CUtlVectorRaw m_VecData;  // +0x98
+    u8            m_padB8[0x08];
+    u8            m_Lock[0x30]; // +0xC0
+    void*         m_hEvent;   // +0xF0
+    u8            m_bOwnsHandle; // +0xF8
 };
 
-struct Entry18_GF
+struct PtrTableEntry
 {
-    u64   m_q00; // +0x00
-    void* m_p08; // +0x08
-    u64   m_q10; // +0x10
+    u64   m_q00;  // +0x00
+    void* m_pBuf; // +0x08
+    u64   m_q10;  // +0x10
 };
-static_assert(sizeof(Entry18_GF) == 0x18, "Entry18_GF");
+static_assert(sizeof(PtrTableEntry) == 0x18, "PtrTableEntry");
 
-struct OuterVec_GF
+struct OuterVector
 {
-    UtlVec32_GF* m_pMemory;          // +0x00
-    s64          m_nAllocationCount; // +0x08
-    s64          m_nGrowSize;        // +0x10
-    s32          m_Size;             // +0x18
-    u32          m_pad1C;            // +0x1C
+    CUtlVectorRaw* m_pMemory;          // +0x00
+    s64            m_nAllocationCount; // +0x08
+    s64            m_nGrowSize;        // +0x10
+    s32            m_Size;             // +0x18
+    u32            m_pad1C;            // +0x1C
 
     FORCEINLINE void PurgeMemory()
     {
@@ -90,7 +90,7 @@ struct OuterVec_GF
         {
             if (m_pMemory)
             {
-                GetMemAlloc_GF()->Free(m_pMemory);
+                GetMemAlloc()->Free(m_pMemory);
                 m_pMemory = nullptr;
             }
             m_nAllocationCount = 0;
@@ -98,38 +98,40 @@ struct OuterVec_GF
     }
 };
 
-struct Obj33e2a0_GF
+struct NetTableContainer
 {
-    Entry18_GF* m_pEntries00; // +0x00
-    u32         m_nCount08;   // +0x08
-    u32         m_pad0C;      // +0x0C
-    OuterVec_GF m_Outer10;    // +0x10
+    PtrTableEntry* m_pEntries; // +0x00
+    u32            m_nCount;   // +0x08
+    u32            m_pad0C;    // +0x0C
+    OuterVector    m_Outer;    // +0x10
 };
 
 extern "C" {
 
-extern void* g_vtable_14132b758;
-extern void Sub_140268650(void* pObj);
-extern void __declspec(dllimport) __stdcall CloseHandle_141296928(void* hObj);
-extern void __declspec(dllimport) __stdcall DeleteCriticalSection_1412969a0(void* pLock);
-extern void Sub_140463630(void* pObj);
-extern void OuterVec_Purge_1401d1990(void* pVec);
+extern void* g_vtable_HandleBackedObject;
+extern void HandleBackedObject_Shutdown(void* pObj);
+extern void __declspec(dllimport) __stdcall CloseHandle(void* hObj);
+extern void __declspec(dllimport) __stdcall DeleteCriticalSection(void* pLock);
+extern void HandleBackedObject_BaseDtor(void* pObj);
+extern void OuterVector_PurgeElements(void* pVec);
 
-// @decomp va=0x140268390 symbol=Obj268390_Destroy status=matched name=Obj268390_Destroy subsys=engine_core
-void Obj268390_Destroy(Obj268390_GF* self)
+// Destroys a HandleBackedObject: restores vtable, shuts down, optionally closes
+// the owned OS handle, deletes the critical section, and purges its data vector.
+// @decomp va=0x140268390 symbol=HandleBackedObject_Dtor status=cleaned name=HandleBackedObject::~HandleBackedObject subsys=engine_core
+void HandleBackedObject_Dtor(HandleBackedObject* self)
 {
-    self->m_pVtable = &g_vtable_14132b758;
-    Sub_140268650(self);
-    if (self->m_pF0 && self->m_bF8)
-        CloseHandle_141296928(self->m_pF0);
-    DeleteCriticalSection_1412969a0(self->m_LockC0);
-    self->m_Vec98.ClearAndPurge();
-    Sub_140463630(self);
+    self->m_pVtable = &g_vtable_HandleBackedObject;
+    HandleBackedObject_Shutdown(self);
+    if (self->m_hEvent && self->m_bOwnsHandle)
+        CloseHandle(self->m_hEvent);
+    DeleteCriticalSection(self->m_Lock);
+    self->m_VecData.ClearAndPurge();
+    HandleBackedObject_BaseDtor(self);
 }
 
-static FORCEINLINE void FreeMem_GF(void* p)
+static FORCEINLINE void FreeMem(void* p)
 {
-    IMemAlloc_GF* alloc = g_pMemAlloc;
+    IMemAlloc* alloc = g_pMemAlloc;
     if (!alloc)
     {
         alloc = CreateGlobalMemAlloc();
@@ -138,32 +140,34 @@ static FORCEINLINE void FreeMem_GF(void* p)
     alloc->Free(p);
 }
 
-// @decomp va=0x14033e2a0 symbol=Obj33e2a0_Destroy status=matched name=Obj33e2a0_Destroy subsys=network
-void Obj33e2a0_Destroy(Obj33e2a0_GF* self)
+// Frees all entry buffers and the entry array, then purges every inner vector
+// and the backing array of m_Outer.
+// @decomp va=0x14033e2a0 symbol=NetTableContainer_Destroy status=cleaned name=NetTableContainer::~NetTableContainer subsys=network
+void NetTableContainer_Destroy(NetTableContainer* self)
 {
-    if (self->m_pEntries00)
+    if (self->m_pEntries)
     {
-        for (u32 i = 0; i < self->m_nCount08; ++i)
+        for (u32 i = 0; i < self->m_nCount; ++i)
         {
-            void* p = self->m_pEntries00[i].m_p08;
+            void* p = self->m_pEntries[i].m_pBuf;
             if (p)
-                FreeMem_GF(p);
+                FreeMem(p);
         }
-        FreeMem_GF(self->m_pEntries00);
-        self->m_pEntries00 = nullptr;
+        FreeMem(self->m_pEntries);
+        self->m_pEntries = nullptr;
     }
 
-    s64 nCount = self->m_Outer10.m_Size;
+    s64 nCount = self->m_Outer.m_Size;
     for (s64 i = 0; i < nCount; ++i)
     {
-        UtlVec32_GF* elem = &self->m_Outer10.m_pMemory[i];
+        CUtlVectorRaw* elem = &self->m_Outer.m_pMemory[i];
         elem->m_Size = 0;
         elem->m_Memory.Purge();
     }
 
-    OuterVec_Purge_1401d1990(&self->m_Outer10);
-    self->m_Outer10.PurgeMemory();
-    self->m_Outer10.PurgeMemory();
+    OuterVector_PurgeElements(&self->m_Outer);
+    self->m_Outer.PurgeMemory();
+    self->m_Outer.PurgeMemory();
 }
 
 } // extern "C"

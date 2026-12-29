@@ -97,7 +97,7 @@ extern "C" void Win32Surface_UpdateColor(CWin32SurfaceG* self, ColorS col);
 extern "C" void MatSurface_GetFontCharSize(FontEntryS** table, int font, uint16_t ch, int* outW, int* outH);
 extern "C" void Engine_Error(const char* msg);
 
-// @decomp va=0x140515560 symbol=Win32Surface_DrawSetColorPacked status=matched name=CWin32Surface::vfunc_13 subsys=vgui_and_input
+// @decomp va=0x140515560 symbol=Win32Surface_DrawSetColorPacked status=cleaned name=CWin32Surface::DrawSetColor subsys=vgui_and_input
 extern "C" void Win32Surface_DrawSetColorPacked(CWin32SurfaceG* self, uint32_t col)
 {
     typedef void (*Fn)(CWin32SurfaceG*, int, int, int, int);
@@ -109,7 +109,7 @@ extern "C" void Win32Surface_DrawSetColorPacked(CWin32SurfaceG* self, uint32_t c
         col >> 24);
 }
 
-// @decomp va=0x140515990 symbol=Win32Surface_DrawSetTextColorPacked status=matched name=CWin32Surface::vfunc_24 subsys=vgui_and_input
+// @decomp va=0x140515990 symbol=Win32Surface_DrawSetTextColorPacked status=cleaned name=CWin32Surface::DrawSetTextColor subsys=vgui_and_input
 extern "C" void Win32Surface_DrawSetTextColorPacked(CWin32SurfaceG* self, ColorS col)
 {
     Win32Surface_UpdateColor(self, col);
@@ -117,7 +117,7 @@ extern "C" void Win32Surface_DrawSetTextColorPacked(CWin32SurfaceG* self, ColorS
     (*(Fn*)((uint8_t*)self->vtable + 0xc8))(self, col.r, col.g, col.b, col.a);
 }
 
-// @decomp va=0x1405156f0 symbol=Win32Surface_DrawFilledRectArray status=matched name=CWin32Surface::vfunc_18 subsys=vgui_and_input
+// @decomp va=0x1405156f0 symbol=Win32Surface_DrawFilledRectArray status=cleaned name=CWin32Surface::DrawFilledRectArray subsys=vgui_and_input
 extern "C" void Win32Surface_DrawFilledRectArray(CWin32SurfaceG* self, const IntRectS* rects, int count)
 {
     for (int i = 0; i < count; ++i)
@@ -127,7 +127,7 @@ extern "C" void Win32Surface_DrawFilledRectArray(CWin32SurfaceG* self, const Int
     }
 }
 
-// @decomp va=0x140518640 symbol=Win32Surface_GetFontTall status=matched name=CWin32Surface::vfunc_88 subsys=vgui_and_input
+// @decomp va=0x140518640 symbol=Win32Surface_GetFontTall status=cleaned name=CWin32Surface::GetFontTall subsys=vgui_and_input
 extern "C" int Win32Surface_GetFontTall(void* self, int font)
 {
     FontEntryS* e = &g_pFontTableS[font];
@@ -137,7 +137,7 @@ extern "C" int Win32Surface_GetFontTall(void* self, int font)
     return (*(int (**)(void**))((uint8_t*)(*p) + 0x38))(p);
 }
 
-// @decomp va=0x140518670 symbol=Win32Surface_GetFontAscent status=matched name=CWin32Surface::vfunc_89 subsys=vgui_and_input
+// @decomp va=0x140518670 symbol=Win32Surface_GetFontAscent status=cleaned name=CWin32Surface::GetFontAscent subsys=vgui_and_input
 extern "C" int Win32Surface_GetFontAscent(void* self, int font)
 {
     FontEntryS* e = &g_pFontTableS[font];
@@ -147,7 +147,7 @@ extern "C" int Win32Surface_GetFontAscent(void* self, int font)
     return (*(int (**)(void**))((uint8_t*)(*p) + 0x40))(p);
 }
 
-// @decomp va=0x14053e5a0 symbol=MatSurface_SetEmbeddedPanel status=matched name=CMatSystemSurface::vfunc_209 subsys=vgui_and_input
+// @decomp va=0x14053e5a0 symbol=MatSurface_SetEmbeddedPanel status=cleaned name=CMatSystemSurface::SetEmbeddedPanel subsys=vgui_and_input
 extern "C" void MatSurface_SetEmbeddedPanel(uint8_t* self, void* panel)
 {
     *(void**)(self + 0x118) = panel;

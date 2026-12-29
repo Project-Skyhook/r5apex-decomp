@@ -1,43 +1,36 @@
 // @decomp-flags /fp:precise
-// Shared weapon Squirrel integer setters and state reset helpers.
+// Shared weapon Squirrel validated non-negative integer setters.
 
 #include "vscript/script_numeric.h"
 #include <intrin.h>
 
 using namespace ScriptNumeric;
 
-struct CEdictFlags_WSB4
+struct CEdictFlags
 {
     u8 pad00[0x40];
     volatile short m_Flags[1]; // +0x40
 };
 
-struct CGlobals_WSB4
+struct CGlobalVars
 {
     u8 pad00[0x78];
-    CEdictFlags_WSB4* m_pEdicts; // +0x78
+    CEdictFlags* m_pEdicts; // +0x78
 };
 
-extern "C" CGlobals_WSB4* g_pGlobals_WSB4;
-extern "C" const char g_Err_1026520[];
-extern "C" const char g_Err_1027770[];
-extern "C" void LogWarning_1408ddb70(const char* fmt, ...);
-extern "C" void ResetSub_140c2f740(void* sub);
+extern "C" CGlobalVars* g_pGlobals;
+extern "C" const char g_ErrNonNeg1580[];
+extern "C" const char g_ErrNonNeg122C[];
+extern "C" void ScriptLogWarning(const char* fmt, ...);
 
-template<typename T>
-static FORCEINLINE T* KeepPtr_WSB4(T* p)
-{
-    return reinterpret_cast<T*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(p))));
-}
-
-static FORCEINLINE void MarkChanged_WSB4(u8* ent)
+static FORCEINLINE void MarkEdictChanged(u8* ent)
 {
     s16 idx = *reinterpret_cast<s16*>(ent + 0x58);
     if (idx != -1)
-        _InterlockedOr16(&g_pGlobals_WSB4->m_pEdicts->m_Flags[idx], 0x200);
+        _InterlockedOr16(&g_pGlobals->m_pEdicts->m_Flags[idx], 0x200);
 }
 
-static FORCEINLINE s32 FinishVoid_WSB4(VM* vm)
+static FORCEINLINE s32 FinishVoid(VM* vm)
 {
     SharedState* shared = vm->shared;
     if (!shared->hasError)
@@ -46,8 +39,9 @@ static FORCEINLINE s32 FinishVoid_WSB4(VM* vm)
     return -1;
 }
 
-// @decomp va=0x141026520 symbol=SQ_SetNonNegInt_1026520 status=matched subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_SetNonNegInt_1026520(VM* vm)
+// Validates val >= 0 and updates networked int field +0x1580, marking edict dirty if changed.
+// @decomp va=0x141026520 symbol=SQ_Weapon_SetNonNegInt1580 status=cleaned name=SQ_Weapon_SetNonNegInt1580 subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetNonNegInt1580(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
@@ -56,7 +50,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetNonNegInt_1026520(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0)
     {
-        LogWarning_1408ddb70(g_Err_1026520, val);
+        ScriptLogWarning(g_ErrNonNeg1580, val);
     }
     else
     {
@@ -64,15 +58,16 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetNonNegInt_1026520(VM* vm)
         s32* field = reinterpret_cast<s32*>(ent + 0x1580);
         if (*field != val)
         {
-            MarkChanged_WSB4(ent);
+            MarkEdictChanged(ent);
             *field = val;
         }
     }
-    return FinishVoid_WSB4(vm);
+    return FinishVoid(vm);
 }
 
-// @decomp va=0x141027770 symbol=SQ_SetNonNegInt_1027770 status=matched subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_SetNonNegInt_1027770(VM* vm)
+// Validates val >= 0 and updates networked int field +0x122C, marking edict dirty if changed.
+// @decomp va=0x141027770 symbol=SQ_Weapon_SetNonNegInt122C status=cleaned name=SQ_Weapon_SetNonNegInt122C subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetNonNegInt122C(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
@@ -81,7 +76,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetNonNegInt_1027770(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0)
     {
-        LogWarning_1408ddb70(g_Err_1027770);
+        ScriptLogWarning(g_ErrNonNeg122C);
     }
     else
     {
@@ -89,9 +84,9 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetNonNegInt_1027770(VM* vm)
         s32* field = reinterpret_cast<s32*>(ent + 0x122c);
         if (*field != val)
         {
-            MarkChanged_WSB4(ent);
+            MarkEdictChanged(ent);
             *field = val;
         }
     }
-    return FinishVoid_WSB4(vm);
+    return FinishVoid(vm);
 }

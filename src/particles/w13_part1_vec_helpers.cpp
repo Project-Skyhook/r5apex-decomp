@@ -3,7 +3,7 @@
 #include "tier0/platform.h"
 #include <string.h>
 
-struct VecMemAllocW13H
+struct VecMemAlloc
 {
     virtual void v0() = 0;
     virtual void* Alloc(size_t sz) = 0;            // +0x08
@@ -13,10 +13,10 @@ struct VecMemAllocW13H
     virtual void Free(void* p) = 0;                // +0x28
 };
 
-static VecMemAllocW13H* g_pMemAlloc;
-extern "C" VecMemAllocW13H* CreateGlobalMemAlloc();
+static VecMemAlloc* g_pMemAlloc;
+extern "C" VecMemAlloc* CreateGlobalMemAlloc();
 
-static FORCEINLINE VecMemAllocW13H* VecAllocW13H()
+static FORCEINLINE VecMemAlloc* GetVecMemAlloc()
 {
     if (!g_pMemAlloc)
         g_pMemAlloc = CreateGlobalMemAlloc();
@@ -24,7 +24,7 @@ static FORCEINLINE VecMemAllocW13H* VecAllocW13H()
 }
 
 template <size_t ElemSize>
-struct UtlStorageW13H
+struct UtlVecStorage
 {
     u8* m_pMemory;           // +0x00
     s64 m_nAllocationCount;  // +0x08
@@ -63,20 +63,20 @@ struct UtlStorageW13H
         m_nAllocationCount = nNew;
         if (m_pMemory)
         {
-            m_pMemory = (u8*)VecAllocW13H()->Realloc(m_pMemory, m_nAllocationCount * ElemSize);
+            m_pMemory = (u8*)GetVecMemAlloc()->Realloc(m_pMemory, m_nAllocationCount * ElemSize);
         }
         else
         {
             size_t nBytes = m_nAllocationCount * ElemSize;
-            m_pMemory = (u8*)VecAllocW13H()->Alloc(nBytes);
+            m_pMemory = (u8*)GetVecMemAlloc()->Alloc(nBytes);
         }
     }
 };
 
 template <size_t ElemSize>
-struct UtlVectorW13H
+struct UtlVecBlock
 {
-    UtlStorageW13H<ElemSize> m_Memory; // +0x00
+    UtlVecStorage<ElemSize> m_Memory; // +0x00
     s32 m_Size;                        // +0x18
 
     FORCEINLINE void AddMultipleToTail(s32 num)
@@ -97,8 +97,9 @@ struct UtlVectorW13H
     }
 };
 
-// @decomp va=0x140b1ce60 symbol=Vector_InsertBlock32_b1ce60 status=matched name=sub_140b1ce60 subsys=particles
-extern "C" DECOMP_NOINLINE int Vector_InsertBlock32_b1ce60(UtlVectorW13H<32>* __restrict self, int index, int n)
+// Inserts n uninitialized 32-byte elements at index by growing the vector and shifting the tail.
+// @decomp va=0x140b1ce60 symbol=Vector_InsertBlock32_b1ce60 status=cleaned name=CUtlVector32::InsertMultipleBefore subsys=particles
+extern "C" DECOMP_NOINLINE int Vector_InsertBlock32_b1ce60(UtlVecBlock<32>* __restrict self, int index, int n)
 {
     if (!n)
         return index;
@@ -106,7 +107,7 @@ extern "C" DECOMP_NOINLINE int Vector_InsertBlock32_b1ce60(UtlVectorW13H<32>* __
     return index;
 }
 
-struct UtlStrW13
+struct UtlStringData
 {
     char* m_pStr;     // +0x00
     s64 m_nCap;       // +0x08
@@ -114,15 +115,15 @@ struct UtlStrW13
     s64 m_nLen;       // +0x18
 };
 
-extern "C" void sub_14047fa30(UtlStrW13* pDst, const char* pSrc, s64 nLen);
+extern "C" void sub_14047fa30(UtlStringData* pDst, const char* pSrc, s64 nLen);
 
-struct ParticleSysSettingsW13
+struct ParticleSystemSettings
 {
     s32 f00;
     s32 f04;
-    UtlStrW13 s08;      // +0x08..+0x28
+    UtlStringData s08;      // +0x08..+0x28
     s32 f28[8];         // +0x28..+0x48
-    UtlStrW13 s48;      // +0x48..+0x68
+    UtlStringData s48;      // +0x48..+0x68
     s32 f68[21];        // +0x68..+0xbc
     u8 bBC;             // +0xbc
     u8 _padBD[3];
@@ -139,7 +140,7 @@ struct ParticleSysSettingsW13
     u8 b104;            // +0x104
     u8 _pad105[3];
 
-    DECOMP_NOINLINE ParticleSysSettingsW13(const ParticleSysSettingsW13& o)
+    DECOMP_NOINLINE ParticleSystemSettings(const ParticleSystemSettings& o)
         : f00(o.f00), f04(o.f04)
     {
         sub_14047fa30(&s08, o.s08.m_pStr, o.s08.m_nLen);
@@ -158,8 +159,9 @@ struct ParticleSysSettingsW13
     }
 };
 
-// @decomp va=0x140b11c80 symbol=ParticleSysSettings_Copy_140b11c80 status=matched name=sub_140b11c80 subsys=particles
-extern "C" DECOMP_NOINLINE ParticleSysSettingsW13* ParticleSysSettings_Copy_140b11c80(ParticleSysSettingsW13* pDst, const ParticleSysSettingsW13* pSrc)
+// Copies all particle system settings fields and both CUtlString members from pSrc to pDst.
+// @decomp va=0x140b11c80 symbol=ParticleSysSettings_Copy_140b11c80 status=cleaned name=ParticleSystemSettings::Copy subsys=particles
+extern "C" DECOMP_NOINLINE ParticleSystemSettings* ParticleSysSettings_Copy_140b11c80(ParticleSystemSettings* pDst, const ParticleSystemSettings* pSrc)
 {
     pDst->f00 = pSrc->f00;
     pDst->f04 = pSrc->f04;

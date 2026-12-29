@@ -1,6 +1,23 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
+struct AN2NavigationProfile
+{
+    byte beforeRanges[0x1974];
+    float primaryRange;
+    float alternativeRange;
+    float verticalRange;
+    byte beforeThresholds[0x19c4 - 0x1980];
+    float reserveFraction;
+    float phaseLimit;
+    float budgetFraction;
+    float heightLimit;
+    float phaseFraction;
+    float movementFraction;
+    float heightDifference;
+    byte afterThresholds[0x1e10 - 0x19e0];
+};
+
 namespace
 {
 struct AI
@@ -31,17 +48,9 @@ struct AI
     byte beforeScale[0x649c - 0x5b44];
     int scale;
 };
-struct Profile
-{
-    byte beforeThresholds[0x19d4];
-    float phaseFraction;
-    float movementFraction;
-    float heightDifference;
-    byte afterThresholds[0x1e10 - 0x19e0];
-};
 }
 
-extern "C" Profile* g_aiProfiles;
+extern "C" AN2NavigationProfile* g_aiProfiles;
 
 // @decomp va=0x140edcb30 symbol=CheckMovementAdvantage status=matched name=sub_140EDCB30 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CheckMovementAdvantage(AI* actor, AI* other)

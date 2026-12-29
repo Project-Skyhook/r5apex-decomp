@@ -4,7 +4,7 @@
 // VGUI Image draw helpers, Panel/ISurface forwarders, and trivial ApplySchemeSettings
 // ---------------------------------------------------------------------------
 
-namespace W13PanelSurf
+namespace PanelSurfaceImpl
 {
 
 struct Color32
@@ -215,161 +215,161 @@ struct SmallTextEntryObj : PanelBase
     virtual void SetFont(u32 font) = 0; // +0x8b8
 };
 
-} // namespace W13PanelSurf
+} // namespace PanelSurfaceImpl
 
-using namespace W13PanelSurf;
+using namespace PanelSurfaceImpl;
 
 extern "C"
 {
-    extern ISurfaceDraw* g_pSurfaceDraw_w13p;
-    extern ISurfaceDraw2* g_pSurfaceDraw2_w13p;
-    extern IPanelVGui* g_pVGuiPanel_w13p;
-    void w13p_panel_base_on_popup(PanelBase* self);
-    void w13p_textentry_apply_scheme(PanelBase* self, IScheme* pScheme);
-    void w13p_panel_apply_scheme(PanelBase* self, IScheme* pScheme);
+    extern ISurfaceDraw* g_pSurfaceDraw;
+    extern ISurfaceDraw2* g_pSurfaceDraw2;
+    extern IPanelVGui* g_pVGuiPanel;
+    void ps_panel_base_on_popup(PanelBase* self);
+    void ps_textentry_apply_scheme(PanelBase* self, IScheme* pScheme);
+    void ps_panel_apply_scheme(PanelBase* self, IScheme* pScheme);
 }
 
-// @decomp va=0x1404a8e10 symbol=W13P_Image_DrawPrintText status=matched name=vgui::Image::DrawPrintText subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Image_DrawPrintText(ImageBase* self, int x, int y, const wchar_t* text, s64 textLen)
+// @decomp va=0x1404a8e10 symbol=VGuiImage_DrawPrintText status=cleaned name=vgui::Image::DrawPrintText subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiImage_DrawPrintText(ImageBase* self, int x, int y, const wchar_t* text, s64 textLen)
 {
-    g_pSurfaceDraw_w13p->DrawSetTextPos(x + self->m_nX, y + self->m_nY);
-    g_pSurfaceDraw_w13p->DrawPrintText(text, textLen);
+    g_pSurfaceDraw->DrawSetTextPos(x + self->m_nX, y + self->m_nY);
+    g_pSurfaceDraw->DrawPrintText(text, textLen);
 }
 
-// @decomp va=0x1404a8e80 symbol=W13P_Image_DrawPrintChar status=matched name=vgui::Image::DrawPrintChar subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Image_DrawPrintChar(ImageBase* self, int x, int y, wchar_t wch)
+// @decomp va=0x1404a8e80 symbol=VGuiImage_DrawPrintChar status=cleaned name=vgui::Image::DrawPrintChar subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiImage_DrawPrintChar(ImageBase* self, int x, int y, wchar_t wch)
 {
-    g_pSurfaceDraw_w13p->DrawSetTextPos(x + self->m_nX, y + self->m_nY);
-    g_pSurfaceDraw_w13p->DrawUnicodeChar(wch);
+    g_pSurfaceDraw->DrawSetTextPos(x + self->m_nX, y + self->m_nY);
+    g_pSurfaceDraw->DrawUnicodeChar(wch);
 }
 
-// @decomp va=0x1404a8d70 symbol=W13P_Image_DrawSetTextColor status=matched name=vgui::Image::DrawSetTextColor subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Image_DrawSetTextColor(ImageBase* self, Color32 col)
-{
-    (void)self;
-    g_pSurfaceDraw_w13p->DrawSetTextColor(col.r, col.g, col.b, col.a);
-}
-
-// @decomp va=0x1404a8b90 symbol=W13P_Image_DrawSetColor status=matched name=vgui::Image::DrawSetColor subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Image_DrawSetColor(ImageBase* self, Color32 col)
+// @decomp va=0x1404a8d70 symbol=VGuiImage_DrawSetTextColor status=cleaned name=vgui::Image::DrawSetTextColor subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiImage_DrawSetTextColor(ImageBase* self, Color32 col)
 {
     (void)self;
-    g_pSurfaceDraw_w13p->DrawSetColor(col.r, col.g, col.b, col.a);
+    g_pSurfaceDraw->DrawSetTextColor(col.r, col.g, col.b, col.a);
 }
 
-// @decomp va=0x1404c8c90 symbol=W13P_Panel_GetWide status=matched name=sub_1404c8c90 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE int W13P_Panel_GetWide(PanelBase* self)
+// @decomp va=0x1404a8b90 symbol=VGuiImage_DrawSetColor status=cleaned name=vgui::Image::DrawSetColor subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiImage_DrawSetColor(ImageBase* self, Color32 col)
+{
+    (void)self;
+    g_pSurfaceDraw->DrawSetColor(col.r, col.g, col.b, col.a);
+}
+
+// @decomp va=0x1404c8c90 symbol=VGuiPanel_GetWide status=cleaned name=vgui::Panel::GetWide subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE int VGuiPanel_GetWide(PanelBase* self)
 {
     int w, h;
-    IPanelVGui* p = g_pVGuiPanel_w13p;
+    IPanelVGui* p = g_pVGuiPanel;
     p->GetSize(self->GetVPanel(), w, h);
     return w;
 }
 
-// @decomp va=0x1404c8d40 symbol=W13P_Panel_GetTall status=matched name=sub_1404c8d40 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE int W13P_Panel_GetTall(PanelBase* self)
+// @decomp va=0x1404c8d40 symbol=VGuiPanel_GetTall status=cleaned name=vgui::Panel::GetTall subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE int VGuiPanel_GetTall(PanelBase* self)
 {
     int h, w;
-    IPanelVGui* p = g_pVGuiPanel_w13p;
+    IPanelVGui* p = g_pVGuiPanel;
     p->GetSize(self->GetVPanel(), w, h);
     return h;
 }
 
-// @decomp va=0x1404c8210 symbol=W13P_Panel_LocalToScreen status=matched name=sub_1404c8210 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Panel_LocalToScreen(PanelBase* self, int& x, int& y)
+// @decomp va=0x1404c8210 symbol=VGuiPanel_LocalToScreen status=cleaned name=vgui::Panel::LocalToScreen subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_LocalToScreen(PanelBase* self, int& x, int& y)
 {
     int ax, ay;
-    IPanelVGui* p = g_pVGuiPanel_w13p;
+    IPanelVGui* p = g_pVGuiPanel;
     p->GetAbsPos(self->GetVPanel(), ax, ay);
     x += ax;
     y += ay;
 }
 
-// @decomp va=0x1404c8270 symbol=W13P_Panel_ScreenToLocal status=matched name=sub_1404c8270 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Panel_ScreenToLocal(PanelBase* self, int& x, int& y)
+// @decomp va=0x1404c8270 symbol=VGuiPanel_ScreenToLocal status=cleaned name=vgui::Panel::ScreenToLocal subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_ScreenToLocal(PanelBase* self, int& x, int& y)
 {
     int ax, ay;
-    IPanelVGui* p = g_pVGuiPanel_w13p;
+    IPanelVGui* p = g_pVGuiPanel;
     p->GetAbsPos(self->GetVPanel(), ax, ay);
     x -= ax;
     y -= ay;
 }
 
-// @decomp va=0x1404c3830 symbol=W13P_Panel_GetAbsPos status=matched name=sub_1404c3830 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Panel_GetAbsPos(PanelBase* self, int& x, int& y)
+// @decomp va=0x1404c3830 symbol=VGuiPanel_GetAbsPos status=cleaned name=vgui::Panel::GetAbsPos subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_GetAbsPos(PanelBase* self, int& x, int& y)
 {
-    IPanelVGui* p = g_pVGuiPanel_w13p;
+    IPanelVGui* p = g_pVGuiPanel;
     p->GetAbsPos(self->GetVPanel(), x, y);
 }
 
-// @decomp va=0x1404c38e0 symbol=W13P_Panel_GetSize status=matched name=sub_1404c38e0 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Panel_GetSize(PanelBase* self, int& w, int& h)
+// @decomp va=0x1404c38e0 symbol=VGuiPanel_GetSize status=cleaned name=vgui::Panel::GetSize subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_GetSize(PanelBase* self, int& w, int& h)
 {
-    IPanelVGui* p = g_pVGuiPanel_w13p;
+    IPanelVGui* p = g_pVGuiPanel;
     p->GetSize(self->GetVPanel(), w, h);
 }
 
-// @decomp va=0x1404c3890 symbol=W13P_Panel_SetSize status=matched name=sub_1404c3890 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Panel_SetSize(PanelBase* self, int w, int h)
+// @decomp va=0x1404c3890 symbol=VGuiPanel_SetSize status=cleaned name=vgui::Panel::SetSize subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_SetSize(PanelBase* self, int w, int h)
 {
-    IPanelVGui* p = g_pVGuiPanel_w13p;
+    IPanelVGui* p = g_pVGuiPanel;
     p->SetSize(self->GetVPanel(), w, h);
 }
 
-// @decomp va=0x1404c3700 symbol=W13P_Panel_MakePopup status=matched name=sub_1404c3700 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Panel_MakePopup(PanelBase* self)
+// @decomp va=0x1404c3700 symbol=VGuiPanel_MakePopup status=cleaned name=vgui::Panel::MakePopup subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_MakePopup(PanelBase* self)
 {
-    w13p_panel_base_on_popup(self);
-    ISurfaceDraw2* s = g_pSurfaceDraw2_w13p;
+    ps_panel_base_on_popup(self);
+    ISurfaceDraw2* s = g_pSurfaceDraw2;
     s->MakePopup(self->GetVPanel(), true);
 }
 
-// @decomp va=0x1404c3e10 symbol=W13P_Panel_SetVisible status=matched name=shared_vfunc_4c3e10 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Panel_SetVisible(PanelBase* self, bool state)
+// @decomp va=0x1404c3e10 symbol=VGuiPanel_SetVisible status=cleaned name=vgui::Panel::SetVisible subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_SetVisible(PanelBase* self, bool state)
 {
-    IPanelVGui* p = g_pVGuiPanel_w13p;
+    IPanelVGui* p = g_pVGuiPanel;
     p->SetVisible(self->GetVPanel(), state);
 }
 
-// @decomp va=0x1404c3f20 symbol=W13P_Panel_SetEnabled status=matched name=shared_vfunc_4c3f20 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Panel_SetEnabled(PanelBase* self, bool state)
+// @decomp va=0x1404c3f20 symbol=VGuiPanel_SetEnabled status=cleaned name=vgui::Panel::SetEnabled subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_SetEnabled(PanelBase* self, bool state)
 {
-    IPanelVGui* p = g_pVGuiPanel_w13p;
+    IPanelVGui* p = g_pVGuiPanel;
     p->SetEnabled(self->GetVPanel(), state);
 }
 
-// @decomp va=0x1404c4080 symbol=W13P_Panel_Repaint status=matched name=shared_vfunc_4c4080 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Panel_Repaint(PanelWithFlags* self)
+// @decomp va=0x1404c4080 symbol=VGuiPanel_Repaint status=cleaned name=vgui::Panel::Repaint subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_Repaint(PanelWithFlags* self)
 {
     self->m_flags98 |= 2;
-    ISurfaceDraw2* s = g_pSurfaceDraw2_w13p;
+    ISurfaceDraw2* s = g_pSurfaceDraw2;
     s->Invalidate(self->GetVPanel());
 }
 
-// @decomp va=0x1404c4550 symbol=W13P_Panel_Vf18 status=matched name=shared_vfunc_4c4550 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Panel_Vf18(PanelWithFlags* self)
+// @decomp va=0x1404c4550 symbol=VGuiPanel_Vf18 status=cleaned name=shared_vfunc_4c4550 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_Vf18(PanelWithFlags* self)
 {
     self->m_p90->Vf018(self->GetVPanel());
 }
 
-// @decomp va=0x140490290 symbol=W13P_SmallTextEntry_ApplyScheme status=matched name=CSmallTextEntry::vfunc_94 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_SmallTextEntry_ApplyScheme(SmallTextEntryObj* self, IScheme* pScheme)
+// @decomp va=0x140490290 symbol=CSmallTextEntry_ApplySchemeSettings status=cleaned name=CSmallTextEntry::ApplySchemeSettings subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void CSmallTextEntry_ApplySchemeSettings(SmallTextEntryObj* self, IScheme* pScheme)
 {
-    w13p_textentry_apply_scheme(self, pScheme);
+    ps_textentry_apply_scheme(self, pScheme);
     self->SetFont(pScheme->GetFont("DefaultVerySmall", false));
 }
 
-// @decomp va=0x14049e510 symbol=W13P_Divider_ApplyScheme status=matched name=vgui::Divider::vfunc_94 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Divider_ApplyScheme(PanelBase* self, IScheme* pScheme)
+// @decomp va=0x14049e510 symbol=VGuiDivider_ApplySchemeSettings status=cleaned name=vgui::Divider::ApplySchemeSettings subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiDivider_ApplySchemeSettings(PanelBase* self, IScheme* pScheme)
 {
     self->SetBorder(pScheme->GetBorder("ButtonDepressedBorder"));
-    w13p_panel_apply_scheme(self, pScheme);
+    ps_panel_apply_scheme(self, pScheme);
 }
 
-// @decomp va=0x1404ce1e0 symbol=W13P_Panel_SetMouseInputAndBringToFront status=matched name=shared_vfunc_4ce1e0 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P_Panel_SetMouseInputAndBringToFront(PanelBase* self, bool state)
+// @decomp va=0x1404ce1e0 symbol=VGuiPanel_SetMouseInputAndBringToFront status=cleaned name=vgui::Panel::SetMouseInputAndBringToFront subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_SetMouseInputAndBringToFront(PanelBase* self, bool state)
 {
-    IPanelVGui* p = g_pVGuiPanel_w13p;
+    IPanelVGui* p = g_pVGuiPanel;
     p->SetMouseInputEnabled(self->GetVPanel(), state);
-    g_pSurfaceDraw2_w13p->BringToFront();
+    g_pSurfaceDraw2->BringToFront();
 }

@@ -3,7 +3,7 @@
 #include "tier0/platform.h"
 #include <cstring>
 
-namespace IvpVHashW8
+namespace IvpVHashImpl
 {
     struct IMemAlloc
     {
@@ -42,7 +42,7 @@ namespace IvpVHashW8
         IVP_VHash(s32 size);
     };
 
-    // @decomp va=0x14058a400 symbol=??1IVP_VHash@IvpVHashW8@@UEAA@XZ status=matched name=sub_14058a400 subsys=physics
+    // @decomp va=0x14058a400 symbol=??1IVP_VHash@IvpVHashImpl@@UEAA@XZ status=cleaned name=IVP_VHash::~IVP_VHash subsys=physics
     IVP_VHash::~IVP_VHash()
     {
         if (!(nelems & 0xFF000000u))
@@ -56,7 +56,7 @@ namespace IvpVHashW8
         }
     }
 
-    // @decomp va=0x14058a330 symbol=??0IVP_VHash@IvpVHashW8@@QEAA@H@Z status=matched name=sub_14058a330 subsys=physics
+    // @decomp va=0x14058a330 symbol=??0IVP_VHash@IvpVHashImpl@@QEAA@H@Z status=cleaned name=IVP_VHash::IVP_VHash subsys=physics
     IVP_VHash::IVP_VHash(s32 size)
     {
         nelems &= 0xFF000000u;

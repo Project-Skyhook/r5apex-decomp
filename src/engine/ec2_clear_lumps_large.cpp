@@ -18,8 +18,8 @@ struct Storage
     size_t capacity;
     ptrdiff_t grow;
 };
-static Allocator* g_Allocator_14D40B538;
-extern "C" Allocator* CreateAllocator_140462930();
+extern "C" Allocator* g_Allocator_14D40B538;
+extern "C" Allocator* CreateGlobalMemAlloc();
 
 struct Part
 {
@@ -55,8 +55,8 @@ struct LumpList
 };
 extern "C" LumpList g_Lumps_141730E50;
 extern "C" void Delete_14117FCF0(void*, size_t);
-extern "C" void Clear_1402248B0(Storage*);
-extern "C" void RemoveAll_140223A70();
+extern "C" void ClearLumpPointerVector_1402248B0(Storage*);
+extern "C" void RemoveAllMapLumps_140223A70();
 
 static FORCEINLINE void Free(void* data)
 {
@@ -64,19 +64,29 @@ static FORCEINLINE void Free(void* data)
     _addcarry_u64(0, reinterpret_cast<u64>(data), 0, &allocationAddress);
     data = reinterpret_cast<void*>(allocationAddress);
     if (!g_Allocator_14D40B538)
-        g_Allocator_14D40B538 = CreateAllocator_140462930();
+        g_Allocator_14D40B538 = CreateGlobalMemAlloc();
     g_Allocator_14D40B538->methods->Free(g_Allocator_14D40B538, data);
 }
 
+template<bool IsGlobal>
 static FORCEINLINE void Purge(Storage& memory)
 {
     if (memory.grow < 0)
         return;
-    if (memory.data)
+    void* data = memory.data;
+    if (data)
     {
-        if (!g_Allocator_14D40B538)
-            g_Allocator_14D40B538 = CreateAllocator_140462930();
-        g_Allocator_14D40B538->methods->Free(g_Allocator_14D40B538, memory.data);
+        Allocator* allocator = g_Allocator_14D40B538;
+        if (!allocator)
+        {
+            allocator = CreateGlobalMemAlloc();
+            if (!IsGlobal)
+                data = memory.data;
+            g_Allocator_14D40B538 = allocator;
+            if (IsGlobal)
+                data = memory.data;
+        }
+        allocator->methods->Free(allocator, data);
         memory.data = nullptr;
     }
     memory.capacity = 0;
@@ -91,9 +101,9 @@ static FORCEINLINE void Release(Lump* lump)
         Free(lump->parts[j].indices);
     }
     Free(lump->parts);
-    Clear_1402248B0(&lump->storage);
-    Purge(lump->storage);
-    Purge(lump->storage);
+    ClearLumpPointerVector_1402248B0(&lump->storage);
+    Purge<false>(lump->storage);
+    Purge<false>(lump->storage);
 }
 }
 
@@ -112,11 +122,14 @@ extern "C" DECOMP_NOINLINE void ClearLumps_1402231C0()
             Delete_14117FCF0(lump, sizeof(Lump));
         }
     }
-    RemoveAll_140223A70();
-    Purge(list.storage);
+    RemoveAllMapLumps_140223A70();
+    Purge<true>(list.storage);
     list.firstFree = 0xffff;
     list.count = 0;
     list.last = 0xffff;
     list.elements = static_cast<Node*>(list.storage.data);
 }
+
+
+
 

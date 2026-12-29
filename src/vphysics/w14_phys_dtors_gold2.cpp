@@ -2,7 +2,7 @@
 
 #include "tier0/platform.h"
 
-namespace PhysDtorsW14B2
+namespace VtfTextureDtorImpl
 {
     struct IMemAlloc
     {
@@ -77,10 +77,10 @@ namespace PhysDtorsW14B2
     };
 }
 
-using namespace PhysDtorsW14B2;
+using namespace VtfTextureDtorImpl;
 
-// @decomp va=0x1405a0f00 symbol=VTFObj5a0f00_Dtor_5a0f00 status=matched name=sub_1405a0f00 subsys=physics
-extern "C" DECOMP_NOINLINE void VTFObj5a0f00_Dtor_5a0f00(VTFObj5a0f00* __restrict self)
+// @decomp va=0x1405a0f00 symbol=CVTFTexture_Dtor status=cleaned name=CVTFTexture::~CVTFTexture subsys=physics
+extern "C" DECOMP_NOINLINE void CVTFTexture_Dtor(VTFObj5a0f00* __restrict self)
 {
     self->vtbl = g_vtbl_5a0f00_a;
     g_pfn_5a0f00(self, true);

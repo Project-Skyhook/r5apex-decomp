@@ -59,8 +59,8 @@ struct RichTextRM
     }
 };
 
-// @decomp va=0x1404de440 symbol=RichTextCommon_vfunc_263 status=matched name=vgui::RichTextCommon::vfunc_263 subsys=vgui_and_input
-extern "C" void RichTextCommon_vfunc_263(RichTextRM* self)
+// @decomp va=0x1404de440 symbol=RichTextCommon_PageUp status=cleaned name=vgui::RichTextCommon::PageUp subsys=vgui_and_input
+extern "C" void RichTextCommon_PageUp(RichTextRM* self)
 {
     if (self->m_pVertScrollBar->IsVisible())
     {
@@ -70,8 +70,8 @@ extern "C" void RichTextCommon_vfunc_263(RichTextRM* self)
     }
 }
 
-// @decomp va=0x1404de4b0 symbol=RichTextCommon_vfunc_264 status=matched name=vgui::RichTextCommon::vfunc_264 subsys=vgui_and_input
-extern "C" void RichTextCommon_vfunc_264(RichTextRM* self)
+// @decomp va=0x1404de4b0 symbol=RichTextCommon_PageDown status=cleaned name=vgui::RichTextCommon::PageDown subsys=vgui_and_input
+extern "C" void RichTextCommon_PageDown(RichTextRM* self)
 {
     if (self->m_pVertScrollBar->IsVisible())
     {
@@ -81,8 +81,8 @@ extern "C" void RichTextCommon_vfunc_264(RichTextRM* self)
     }
 }
 
-// @decomp va=0x1404dec50 symbol=RichTextCommon_vfunc_295 status=matched name=vgui::RichTextCommon::vfunc_295 subsys=vgui_and_input
-extern "C" int RichTextCommon_vfunc_295(RichTextRM* self, int* pLine)
+// @decomp va=0x1404dec50 symbol=RichTextCommon_GetLineStartChar status=cleaned name=vgui::RichTextCommon::GetLineStartChar subsys=vgui_and_input
+extern "C" int RichTextCommon_GetLineStartChar(RichTextRM* self, int* pLine)
 {
     int line = self->m_pVertScrollBar->GetValue();
     if (line >= self->m_LineBreaks.m_Size)
@@ -188,7 +188,7 @@ struct SharedParentRM
     }
 };
 
-// @decomp va=0x1404d0400 symbol=Panel_GetFocusAncestor status=matched name=shared_vfunc_4d0400 subsys=vgui_and_input
+// @decomp va=0x1404d0400 symbol=Panel_GetFocusAncestor status=cleaned name=vgui::Panel::GetFocusAncestor subsys=vgui_and_input
 extern "C" SharedParentRM* Panel_GetFocusAncestor(SharedParentRM* self)
 {
     PanelStateRM* st = self->m_pState;

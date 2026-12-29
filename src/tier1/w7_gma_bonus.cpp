@@ -1,8 +1,8 @@
-// Source Engine Core: Vector element removal and object destructors
+// Source Engine Core: Composite object destructor with vector purge and lock teardown
 
 #include "tier0/platform.h"
 
-struct IMemAlloc_GB
+struct IMemAlloc
 {
     virtual void  v0() = 0;
     virtual void* Alloc(size_t sz) = 0;            // +0x08
@@ -12,18 +12,17 @@ struct IMemAlloc_GB
     virtual void  Free(void* p) = 0;               // +0x28
 };
 
-static IMemAlloc_GB* g_pMemAlloc;
-extern "C" IMemAlloc_GB* CreateGlobalMemAlloc();
-extern "C" void* memmove_14119e100(void* dst, const void* src, size_t n);
+static IMemAlloc* g_pMemAlloc;
+extern "C" IMemAlloc* CreateGlobalMemAlloc();
 
-static FORCEINLINE IMemAlloc_GB* GetMemAlloc_GB()
+static FORCEINLINE IMemAlloc* GetMemAlloc()
 {
     if (!g_pMemAlloc)
         g_pMemAlloc = CreateGlobalMemAlloc();
     return g_pMemAlloc;
 }
 
-struct UtlMem_GB
+struct CUtlMemoryRaw
 {
     void* m_pMemory;          // +0x00
     s64   m_nAllocationCount; // +0x08
@@ -35,7 +34,7 @@ struct UtlMem_GB
         {
             if (m_pMemory)
             {
-                GetMemAlloc_GB()->Free(m_pMemory);
+                GetMemAlloc()->Free(m_pMemory);
                 m_pMemory = nullptr;
             }
             m_nAllocationCount = 0;
@@ -43,11 +42,11 @@ struct UtlMem_GB
     }
 };
 
-struct UtlVec32_GB
+struct CUtlVectorRaw
 {
-    UtlMem_GB m_Memory; // +0x00
-    s32       m_Size;   // +0x18
-    u32       m_pad1C;  // +0x1C
+    CUtlMemoryRaw m_Memory; // +0x00
+    s32           m_Size;   // +0x18
+    u32           m_pad1C;  // +0x1C
 
     FORCEINLINE void ClearAndPurge()
     {
@@ -57,56 +56,41 @@ struct UtlVec32_GB
     }
 };
 
-struct BikElem78_GB
+struct EngineSubObject
 {
-    UtlMem_GB m_Mem00;  // +0x00
-    u64       m_q18;    // +0x18
-    UtlMem_GB m_Mem20;  // +0x20
-    u8        m_pad38[0x40];
-};
-static_assert(sizeof(BikElem78_GB) == 0x78, "BikElem78_GB");
-
-struct BikVec_GB
-{
-    BikElem78_GB* m_pMemory; // +0x00
-    s64           m_nAlloc;  // +0x08
-    s64           m_nGrow;   // +0x10
-    s32           m_Size;    // +0x18
-};
-
-struct Obj1f5f60_GB
-{
-    void*        m_pVtable00; // +0x00
-    void*        m_pVtable08; // +0x08
-    u8           m_pad10[0x10];
-    u8           m_Sub20[0x66]; // +0x20
-    u16          m_wFlags86;  // +0x86
-    u8           m_Lock88[0x58]; // +0x88
-    UtlVec32_GB  m_VecE0;     // +0xE0
+    void*         m_pVtable00;  // +0x00
+    void*         m_pVtable08;  // +0x08
+    u8            m_pad10[0x10];
+    u8            m_Sub20[0x66];// +0x20
+    u16           m_wFlags86;   // +0x86
+    u8            m_Lock88[0x58]; // +0x88
+    CUtlVectorRaw m_VecE0;      // +0xE0
 };
 
 extern "C" {
-extern void Sub_140470fb0(void* p);
-extern void __declspec(dllimport) __stdcall Lock_1412969a0(void* pLock);
-extern void Sub_140480d40(void* p);
-extern void* g_vtable_141326118;
-extern void* g_vtable_14136bc08;
-extern void* g_vtable_141324a78;
+extern void EngineSubObject_ReleaseInterface(void* p);
+extern void __declspec(dllimport) __stdcall DeleteCriticalSection_Lock(void* pLock);
+extern void EngineSubObject_DestroySub20(void* p);
+extern void* g_vtable_SubBase08;
+extern void* g_vtable_SubBase08Alt;
+extern void* g_vtable_SubBase00;
 
-// @decomp va=0x1401f5f60 symbol=Obj_Dtor_1401f5f60 status=matched name=sub_1401f5f60 subsys=engine_core
-void Obj_Dtor_1401f5f60(Obj1f5f60_GB* self)
+// Purges the trailing vector, optionally releases the secondary interface if flag 0x2 is set,
+// destroys the embedded lock and sub-object, and restores base vtables.
+// @decomp va=0x1401f5f60 symbol=EngineSubObject_Dtor status=cleaned name=EngineSubObject::~EngineSubObject subsys=engine_core
+void EngineSubObject_Dtor(EngineSubObject* self)
 {
     self->m_VecE0.ClearAndPurge();
-    self->m_pVtable08 = &g_vtable_141326118;
+    self->m_pVtable08 = &g_vtable_SubBase08;
     if (self->m_wFlags86 & 2)
     {
-        Sub_140470fb0(&self->m_pVtable08);
+        EngineSubObject_ReleaseInterface(&self->m_pVtable08);
         self->m_wFlags86 |= 1;
     }
-    Lock_1412969a0(self->m_Lock88);
-    self->m_pVtable08 = &g_vtable_14136bc08;
-    Sub_140480d40(self->m_Sub20);
-    self->m_pVtable00 = &g_vtable_141324a78;
+    DeleteCriticalSection_Lock(self->m_Lock88);
+    self->m_pVtable08 = &g_vtable_SubBase08Alt;
+    EngineSubObject_DestroySub20(self->m_Sub20);
+    self->m_pVtable00 = &g_vtable_SubBase00;
 }
 
 } // extern "C"

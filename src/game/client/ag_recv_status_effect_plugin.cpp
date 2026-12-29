@@ -88,8 +88,8 @@ extern "C" s32 g_ClassSize_14232A6CC;
 
 using namespace RecvStatusEffectPlugin;
 
-// @decomp va=0x1408a0b00 symbol=ClientClassInit_1408A0B00 status=matched name=ClientClassInit<DT_StatusEffectPlugin> subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 ClientClassInit_1408A0B00() {
+// @decomp va=0x1408a0b00 symbol=ClientClassInit_StatusEffectPlugin status=cleaned name=ClientClassInit<DT_StatusEffectPlugin> subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 ClientClassInit_StatusEffectPlugin() {
     g_ClassSize_14232A6CC = 0xa40;
     static RecvProp props[] = {
         RecvProp("should_never_see_this"),

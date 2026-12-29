@@ -65,14 +65,14 @@ struct CVGuiTreeTV
     ScrollBarTV* m_pScrollBar;  // +0x2c0
 };
 
-// @decomp va=0x140508750 symbol=CVGuiTree_vfunc_248 status=matched name=CVGuiTree::vfunc_248 subsys=vgui_and_input
-extern "C" int CVGuiTree_vfunc_248(CVGuiTreeTV* self, int idx)
+// @decomp va=0x140508750 symbol=CVGuiTree_GetItemInt280 status=cleaned name=CVGuiTree::vfunc_248 subsys=vgui_and_input
+extern "C" int CVGuiTree_GetItemInt280(CVGuiTreeTV* self, int idx)
 {
     return self->m_pItems[idx].m_pItem->m_i280;
 }
 
-// @decomp va=0x140508b50 symbol=CVGuiTree_vfunc_113 status=matched name=CVGuiTree::vfunc_113 subsys=vgui_and_input
-extern "C" void CVGuiTree_vfunc_113(CVGuiTreeTV* self, int delta)
+// @decomp va=0x140508b50 symbol=CVGuiTree_OnMouseWheeled status=cleaned name=CVGuiTree::OnMouseWheeled subsys=vgui_and_input
+extern "C" void CVGuiTree_OnMouseWheeled(CVGuiTreeTV* self, int delta)
 {
     if (self->m_pScrollBar->IsVisible())
     {
@@ -99,8 +99,8 @@ struct CItemButtonTV
     CItemButtonOwnerTV* m_pOwner; // +0x320
 };
 
-// @decomp va=0x1404e7aa0 symbol=CItemButton_vfunc_108 status=matched name=vgui::CItemButton::vfunc_108 subsys=vgui_and_input
-extern "C" void CItemButton_vfunc_108(CItemButtonTV* self)
+// @decomp va=0x1404e7aa0 symbol=CItemButton_OnClicked status=cleaned name=vgui::CItemButton::OnClicked subsys=vgui_and_input
+extern "C" void CItemButton_OnClicked(CItemButtonTV* self)
 {
     self->m_pOwner->OnItemClicked(self);
 }
@@ -113,8 +113,8 @@ struct RichTextCommonTV
     uint8_t m_bScrollAtBottom;     // +0x3a0
 };
 
-// @decomp va=0x1404de190 symbol=RichTextCommon_vfunc_265 status=matched name=vgui::RichTextCommon::vfunc_265 subsys=vgui_and_input
-extern "C" void RichTextCommon_vfunc_265(RichTextCommonTV* self, int delta)
+// @decomp va=0x1404de190 symbol=RichTextCommon_OnMouseWheeled status=cleaned name=vgui::RichTextCommon::OnMouseWheeled subsys=vgui_and_input
+extern "C" void RichTextCommon_OnMouseWheeled(RichTextCommonTV* self, int delta)
 {
     if (self->m_pVertScrollBar->IsVisible())
     {
@@ -138,8 +138,8 @@ struct MenuWheelTV
     }
 };
 
-// @decomp va=0x14050f850 symbol=Menu_vfunc_113 status=matched name=vgui::Menu::vfunc_113 subsys=vgui_and_input
-extern "C" void Menu_vfunc_113(MenuWheelTV* self, int delta)
+// @decomp va=0x14050f850 symbol=Menu_OnMouseWheeled status=cleaned name=vgui::Menu::OnMouseWheeled subsys=vgui_and_input
+extern "C" void Menu_OnMouseWheeled(MenuWheelTV* self, int delta)
 {
     if (self->m_pScrollBar->IsVisible())
     {
@@ -184,7 +184,7 @@ struct NavPanelTV
 extern "C" void* KeyValues_CtorStr(void* kv, const char* name, const char* key, const char* val);
 extern "C" void Panel_PostActionSignalTV(NavPanelTV* self, void* kv);
 
-// @decomp va=0x1404d3460 symbol=Panel_OnNavigateTo status=matched name=shared_vfunc_4d3460 subsys=vgui_and_input
+// @decomp va=0x1404d3460 symbol=Panel_OnNavigateTo status=cleaned name=vgui::Panel::OnNavigateTo subsys=vgui_and_input
 extern "C" void Panel_OnNavigateTo(NavPanelTV* self)
 {
     self->Repaint(0);

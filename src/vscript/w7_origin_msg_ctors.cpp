@@ -39,15 +39,15 @@ namespace Origin
 
 using namespace Origin;
 
-// @decomp va=0x1410aa450 symbol=?Dispatch@?$CallbackDispatch@$0CMA@@Origin@@QEAAHXZ status=matched name=CallbackDispatch_2C0 subsys=squirrel_vm
+// @decomp va=0x1410aa450 symbol=?Dispatch@?$CallbackDispatch@$0CMA@@Origin@@QEAAHXZ status=cleaned name=CallbackDispatch_2C0 subsys=squirrel_vm
 template s32 CallbackDispatch<0x2C0>::Dispatch();
-// @decomp va=0x1410aa4c0 symbol=?Dispatch@?$CallbackDispatch@$0CLA@@Origin@@QEAAHXZ status=matched name=CallbackDispatch_2B0 subsys=squirrel_vm
+// @decomp va=0x1410aa4c0 symbol=?Dispatch@?$CallbackDispatch@$0CLA@@Origin@@QEAAHXZ status=cleaned name=CallbackDispatch_2B0 subsys=squirrel_vm
 template s32 CallbackDispatch<0x2B0>::Dispatch();
-// @decomp va=0x1410aa530 symbol=?Dispatch@?$CallbackDispatch@$0CCA@@Origin@@QEAAHXZ status=matched name=CallbackDispatch_220 subsys=squirrel_vm
+// @decomp va=0x1410aa530 symbol=?Dispatch@?$CallbackDispatch@$0CCA@@Origin@@QEAAHXZ status=cleaned name=CallbackDispatch_220 subsys=squirrel_vm
 template s32 CallbackDispatch<0x220>::Dispatch();
-// @decomp va=0x1410aa5a0 symbol=?Dispatch@?$CallbackDispatch@$0BOA@@Origin@@QEAAHXZ status=matched name=CallbackDispatch_1E0 subsys=squirrel_vm
+// @decomp va=0x1410aa5a0 symbol=?Dispatch@?$CallbackDispatch@$0BOA@@Origin@@QEAAHXZ status=cleaned name=CallbackDispatch_1E0 subsys=squirrel_vm
 template s32 CallbackDispatch<0x1E0>::Dispatch();
-// @decomp va=0x1410aa610 symbol=?Dispatch@?$CallbackDispatch@$0BOI@@Origin@@QEAAHXZ status=matched name=CallbackDispatch_1E8 subsys=squirrel_vm
+// @decomp va=0x1410aa610 symbol=?Dispatch@?$CallbackDispatch@$0BOI@@Origin@@QEAAHXZ status=cleaned name=CallbackDispatch_1E8 subsys=squirrel_vm
 template s32 CallbackDispatch<0x1E8>::Dispatch();
-// @decomp va=0x1410aa680 symbol=?Dispatch@?$CallbackDispatch@$0BNA@@Origin@@QEAAHXZ status=matched name=CallbackDispatch_1D0 subsys=squirrel_vm
+// @decomp va=0x1410aa680 symbol=?Dispatch@?$CallbackDispatch@$0BNA@@Origin@@QEAAHXZ status=cleaned name=CallbackDispatch_1D0 subsys=squirrel_vm
 template s32 CallbackDispatch<0x1D0>::Dispatch();

@@ -4,7 +4,7 @@
 #include "tier0/platform.h"
 #include <stdarg.h>
 
-namespace W9SqCore
+namespace SquirrelCoreImpl
 {
     struct SQRefCounted
     {
@@ -84,7 +84,7 @@ namespace W9SqCore
     void* SQRealloc(void* p, u32 oldSz, u32 newSz, s32 ctx);
     SQString* SQString_Create(void* strTable, const char* s, s32 len);
 
-    // @decomp va=0x1410833a0 symbol=SQVM_RaiseError status=matched name=SQVM_RaiseError subsys=squirrel_vm
+    // @decomp va=0x1410833a0 symbol=SQVM_RaiseError status=cleaned name=SQVM::RaiseError subsys=squirrel_vm
     extern "C" DECOMP_NOINLINE void SQVM_RaiseError(SQVM* v, const char* fmt, ...)
     {
         SQSharedState* ss = v->_shared;

@@ -221,9 +221,9 @@ namespace OriginReq811
 
 using namespace OriginReq811;
 
-// @decomp va=0x1410acf30 symbol=?OnResponse@?$LSXReqInlined@$0BFI@$0BJI@$0CAA@$0BPI@$0CLA@$0IA@$1?Elem_ChallengeAccepted@OriginReq811@@YAPEBDXZ$1?ReadBody_ECBA0@2@YA_NPEAVIXmlReader@2@PEAX@Z@OriginReq811@@QEAAHPEAVIXmlReader@2@@Z status=matched name=LSXReq_OnResp_ACF30 subsys=squirrel_vm
+// @decomp va=0x1410acf30 symbol=?OnResponse@?$LSXReqInlined@$0BFI@$0BJI@$0CAA@$0BPI@$0CLA@$0IA@$1?Elem_ChallengeAccepted@OriginReq811@@YAPEBDXZ$1?ReadBody_ECBA0@2@YA_NPEAVIXmlReader@2@PEAX@Z@OriginReq811@@QEAAHPEAVIXmlReader@2@@Z status=cleaned name=LSXReq_OnResp_ACF30 subsys=squirrel_vm
 template s32 LSXReqInlined<0x158, 0x198, 0x200, 0x1F8, 0x2B0, 0x80, Elem_ChallengeAccepted, ReadBody_ECBA0>::OnResponse(IXmlReader*);
-// @decomp va=0x1410ad6c0 symbol=?OnResponse@?$LSXReqInlined@$0IA@$0LI@$0BCA@$0BBI@$0BNA@$0HI@$1?Elem_GetConfigResponse@OriginReq811@@YAPEBDXZ$1?ReadBody_ECC60@2@YA_NPEAVIXmlReader@2@PEAX@Z@OriginReq811@@QEAAHPEAVIXmlReader@2@@Z status=matched name=LSXReq_OnResp_AD6C0 subsys=squirrel_vm
+// @decomp va=0x1410ad6c0 symbol=?OnResponse@?$LSXReqInlined@$0IA@$0LI@$0BCA@$0BBI@$0BNA@$0HI@$1?Elem_GetConfigResponse@OriginReq811@@YAPEBDXZ$1?ReadBody_ECC60@2@YA_NPEAVIXmlReader@2@PEAX@Z@OriginReq811@@QEAAHPEAVIXmlReader@2@@Z status=cleaned name=LSXReq_OnResp_AD6C0 subsys=squirrel_vm
 template s32 LSXReqInlined<0x80, 0xB8, 0x120, 0x118, 0x1D0, 0x78, Elem_GetConfigResponse, ReadBody_ECC60>::OnResponse(IXmlReader*);
-// @decomp va=0x1410ade50 symbol=?OnResponse@?$LSXReqInlined@$0IA@$0KI@$0BBA@$0BAI@$0BMA@$0GI@$1?Elem_InternetConnectedState@OriginReq811@@YAPEBDXZ$1?ReadBody_ECD10@2@YA_NPEAVIXmlReader@2@PEAX@Z@OriginReq811@@QEAAHPEAVIXmlReader@2@@Z status=matched name=LSXReq_OnResp_ADE50 subsys=squirrel_vm
+// @decomp va=0x1410ade50 symbol=?OnResponse@?$LSXReqInlined@$0IA@$0KI@$0BBA@$0BAI@$0BMA@$0GI@$1?Elem_InternetConnectedState@OriginReq811@@YAPEBDXZ$1?ReadBody_ECD10@2@YA_NPEAVIXmlReader@2@PEAX@Z@OriginReq811@@QEAAHPEAVIXmlReader@2@@Z status=cleaned name=LSXReq_OnResp_ADE50 subsys=squirrel_vm
 template s32 LSXReqInlined<0x80, 0xA8, 0x110, 0x108, 0x1C0, 0x68, Elem_InternetConnectedState, ReadBody_ECD10>::OnResponse(IXmlReader*);

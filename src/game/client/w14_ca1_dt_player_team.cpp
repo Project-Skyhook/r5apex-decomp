@@ -1,7 +1,7 @@
 // @decomp-flags /GA
 #include "tier0/platform.h"
 extern "C" void* Clear_14119FFD0(void*, int, size_t);
-namespace W14CA1_DtBatch1 {
+namespace RecvPlayerTeamShared {
 struct RecvTable;
 using RecvVarProxyFn = void (*)();
 struct RecvProp {
@@ -20,9 +20,9 @@ extern "C" void InitRecvTable_1405A7AA0(RecvTable*, RecvProp*, s32, const char*)
 extern "C" void Proxy_1405A7B90();
 extern "C" RecvTable g_RecvTable_16A28F198;
 extern "C" s32 g_ClassSize_141F228FC;
-} using namespace W14CA1_DtBatch1;
-// @decomp va=0x1406526d0 symbol=ClientClassInit_1406526D0 status=matched name=ClientClassInit<DT_PlayerTeamShared> subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 ClientClassInit_1406526D0() {
+} using namespace RecvPlayerTeamShared;
+// @decomp va=0x1406526d0 symbol=ClientClassInit_PlayerTeamShared status=cleaned name=ClientClassInit<DT_PlayerTeamShared> subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 ClientClassInit_PlayerTeamShared() {
     g_ClassSize_141F228FC = 0x41c0;
     static RecvProp props[] = {
         RecvProp("should_never_see_this"),

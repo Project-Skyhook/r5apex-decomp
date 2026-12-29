@@ -2,7 +2,7 @@
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
 
-namespace W14CB1DamageInfo
+namespace ScriptDamageInfoApi
 {
 
 struct SQVMShared
@@ -115,8 +115,8 @@ static FORCEINLINE s32 PushVec(SQState* s, Vec3 v)
     return RetOne(s);
 }
 
-// @decomp va=0x140843b20 symbol=DamageInfo_GetVecA_140843B20 status=matched name=sub_140843b20 subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 DamageInfo_GetVecA_140843B20(SQState* s)
+// @decomp va=0x140843b20 symbol=SQ_DamageInfo_GetVecA status=cleaned name=SQ_DamageInfo_GetVecA subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 SQ_DamageInfo_GetVecA(SQState* s)
 {
     ScriptDmgWrap* w = GetDmgWrap(s);
     Vec3 v;
@@ -132,8 +132,8 @@ extern "C" DECOMP_NOINLINE s32 DamageInfo_GetVecA_140843B20(SQState* s)
     return PushVec(s, v);
 }
 
-// @decomp va=0x1408444b0 symbol=DamageInfo_GetVecB_1408444B0 status=matched name=sub_1408444b0 subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 DamageInfo_GetVecB_1408444B0(SQState* s)
+// @decomp va=0x1408444b0 symbol=SQ_DamageInfo_GetVecB status=cleaned name=SQ_DamageInfo_GetVecB subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 SQ_DamageInfo_GetVecB(SQState* s)
 {
     ScriptDmgWrap* w = GetDmgWrap(s);
     Vec3 v;
@@ -149,4 +149,4 @@ extern "C" DECOMP_NOINLINE s32 DamageInfo_GetVecB_1408444B0(SQState* s)
     return PushVec(s, v);
 }
 
-} // namespace W14CB1DamageInfo
+} // namespace ScriptDamageInfoApi

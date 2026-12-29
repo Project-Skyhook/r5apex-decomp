@@ -2,7 +2,7 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
-namespace W7Rendering
+namespace RenderMathUtils
 {
 
 struct Matrix3x4 { float m[3][4]; };
@@ -64,10 +64,11 @@ static FORCEINLINE void Sort3(u64* a, u64* b, u64* c)
 }
 
 }
-using namespace W7Rendering;
+using namespace RenderMathUtils;
 
-// @decomp va=0x140427190 symbol=W7_RemapValClamped status=matched name=sub_140427190 subsys=rendering
-extern "C" DECOMP_NOINLINE float W7_RemapValClamped(float val, float A, float B, float C, float D)
+// Linearly remaps val from [A, B] to [C, D], clamping the normalized factor to [0, 1].
+// @decomp va=0x140427190 symbol=RemapValClamped status=cleaned name=RemapValClamped subsys=rendering
+extern "C" DECOMP_NOINLINE float RemapValClamped(float val, float A, float B, float C, float D)
 {
     if (A == B)
         return (val - B) >= 0.0f ? D : C;
@@ -76,7 +77,7 @@ extern "C" DECOMP_NOINLINE float W7_RemapValClamped(float val, float A, float B,
     return C + (D - C) * cVal;
 }
 
-namespace W7RenB2
+namespace RenderTexHandles
 {
 struct TextureHandles { u16 a; u16 b; };
 struct TextureObj
@@ -95,5 +96,5 @@ struct HandleList
     u16 count;
 };
 }
-using namespace W7RenB2;
+using namespace RenderTexHandles;
 

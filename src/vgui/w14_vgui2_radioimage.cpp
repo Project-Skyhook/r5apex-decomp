@@ -50,7 +50,7 @@ struct RadioImageRI
     }
 };
 
-// @decomp va=0x1404d8ce0 symbol=RadioImage_Paint status=matched name=RadioImage::Paint subsys=vgui_and_input
+// @decomp va=0x1404d8ce0 symbol=RadioImage_Paint status=cleaned name=RadioImage::Paint subsys=vgui_and_input
 extern "C" void RadioImage_Paint(RadioImageRI* self)
 {
     self->SetFont(self->m_hFont);

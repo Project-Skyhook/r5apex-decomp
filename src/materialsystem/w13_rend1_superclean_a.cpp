@@ -1,7 +1,7 @@
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
-namespace W13SuperCleanA
+namespace MgrSlotAlloc
 {
 
 struct MgrNode18
@@ -49,11 +49,12 @@ extern Aux20 g_MgrAux18_1696C9EE0[];
 void InitMgrAux_1403F1EB0(void* pAux, void* pNodeA);
 }
 
-} // namespace W13SuperCleanA
+} // namespace MgrSlotAlloc
 
-using namespace W13SuperCleanA;
+using namespace MgrSlotAlloc;
 
-// @decomp va=0x1403f3640 symbol=AllocMgrSlot_1403F3640 status=matched name=sub_1403f3640 subsys=rendering
+// Allocates the first free slot in the 128-entry manager slot table, binding pool A/B nodes and initializing auxiliary state.
+// @decomp va=0x1403f3640 symbol=AllocMgrSlot_1403F3640 status=cleaned name=AllocMgrSlot subsys=rendering
 extern "C" DECOMP_NOINLINE u16 AllocMgrSlot_1403F3640(u16 idxA, u16 idxB)
 {
     MgrState* pMgr = g_pMgrState_14C1DF458;

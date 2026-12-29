@@ -36,8 +36,8 @@ struct MenuCursorSP3
 extern "C" void* KeyValues_CtorInt2(void* kv, const char* name, const char* k1, int v1, const char* k2, int v2);
 extern "C" void Panel_PostActionSignalSP3(MenuCursorSP3* self, void* kv);
 
-// @decomp va=0x140510b60 symbol=Menu_vfunc_107 status=matched name=vgui::Menu::vfunc_107 subsys=vgui_and_input
-extern "C" void Menu_vfunc_107(MenuCursorSP3* self, int x, int y)
+// @decomp va=0x140510b60 symbol=Menu_OnCursorMoved status=cleaned name=vgui::Menu::OnCursorMoved subsys=vgui_and_input
+extern "C" void Menu_OnCursorMoved(MenuCursorSP3* self, int x, int y)
 {
     self->m_iHovered = 0;
     void* mem = g_KeyValuesSystem.AllocKeyValuesMemory(0x50);

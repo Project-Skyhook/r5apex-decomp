@@ -1,8 +1,8 @@
-// Shared weapon/combat CUtlVector AddToTail / AddMultipleToTail helpers.
+// Shared weapon/combat CUtlVector<Vector4D> AddToTail helper.
 
 #include "tier0/platform.h"
 
-struct IMemAllocW7WV
+struct IMemAlloc
 {
     virtual void v0() = 0;
     virtual void* Alloc(size_t sz) = 0;
@@ -12,17 +12,17 @@ struct IMemAllocW7WV
     virtual void Free(void* p) = 0;
 };
 
-extern "C" IMemAllocW7WV* g_pMemAlloc;
-extern "C" IMemAllocW7WV* CreateGlobalMemAlloc();
+extern "C" IMemAlloc* g_pMemAlloc;
+extern "C" IMemAlloc* CreateGlobalMemAlloc();
 
-static FORCEINLINE IMemAllocW7WV* GetMemAlloc_WV()
+static FORCEINLINE IMemAlloc* GetMemAlloc()
 {
     if (!g_pMemAlloc)
         g_pMemAlloc = CreateGlobalMemAlloc();
     return g_pMemAlloc;
 }
 
-static FORCEINLINE s64 CalcNewAlloc_WV(s64 nAllocationCount, s64 nGrowSize, s64 nNewSize, s64 nBytesItem)
+static FORCEINLINE s64 CalcNewAlloc(s64 nAllocationCount, s64 nGrowSize, s64 nNewSize, s64 nBytesItem)
 {
     if (nGrowSize)
         nAllocationCount = (1 + ((nNewSize - 1) / nGrowSize)) * nGrowSize;
@@ -37,7 +37,7 @@ static FORCEINLINE s64 CalcNewAlloc_WV(s64 nAllocationCount, s64 nGrowSize, s64 
 }
 
 template <typename T>
-struct CUtlMem_WV
+struct CUtlMemory
 {
     T* m_pMemory;
     s64 m_nAllocationCount;
@@ -47,7 +47,7 @@ struct CUtlMem_WV
     {
         if (m_nGrowSize < 0)
             return;
-        s64 nNew = CalcNewAlloc_WV(m_nAllocationCount, m_nGrowSize, num, sizeof(T));
+        s64 nNew = CalcNewAlloc(m_nAllocationCount, m_nGrowSize, num, sizeof(T));
         if (nNew < num)
         {
             if (nNew == 0 && num < 0) nNew = -1;
@@ -56,20 +56,20 @@ struct CUtlMem_WV
         m_nAllocationCount = nNew;
         if (m_pMemory)
         {
-            m_pMemory = (T*)GetMemAlloc_WV()->Realloc(m_pMemory, m_nAllocationCount * sizeof(T));
+            m_pMemory = (T*)GetMemAlloc()->Realloc(m_pMemory, m_nAllocationCount * sizeof(T));
         }
         else
         {
             size_t nBytes = m_nAllocationCount * sizeof(T);
-            m_pMemory = (T*)GetMemAlloc_WV()->Alloc(nBytes);
+            m_pMemory = (T*)GetMemAlloc()->Alloc(nBytes);
         }
     }
 };
 
 template <typename T>
-struct CUtlVec_WV
+struct CUtlVector
 {
-    CUtlMem_WV<T> m_Memory;
+    CUtlMemory<T> m_Memory;
     s32 m_Size;
 
     FORCEINLINE s32 AddToTail(const T& src)
@@ -82,25 +82,15 @@ struct CUtlVec_WV
         m_Memory.m_pMemory[elem] = src;
         return elem;
     }
-
-    FORCEINLINE void AddMultipleToTail(s32 num)
-    {
-        s32 elem = m_Size;
-        s64 need = (s64)(elem + num) - m_Memory.m_nAllocationCount;
-        if (need > 0)
-            m_Memory.Grow((s64)(elem + num));
-        m_Size += num;
-    }
 };
 
-struct Elem16_WV { f32 x, y, z, w; };
-struct Elem1AC8_WV { u8 d[0x1ac8]; };
-struct Elem1E10_WV { u8 d[0x1e10]; };
+struct WeaponVec4 { f32 x, y, z, w; };
 
-extern "C" CUtlVec_WV<Elem16_WV> g_Vec_1036730;
+extern "C" CUtlVector<WeaponVec4> g_WeaponVec4List;
 
-// @decomp va=0x141036730 symbol=Vec16_AddToTail_1036730 status=matched subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 Vec16_AddToTail_1036730(void* unused, const Elem16_WV* src)
+// Appends a 16-byte vector entry to the global weapon vector list.
+// @decomp va=0x141036730 symbol=WeaponVec4List_AddToTail status=cleaned name=CUtlVector<Vector4D>::AddToTail_Weapon subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE s32 WeaponVec4List_AddToTail(void* unused, const WeaponVec4* src)
 {
-    return g_Vec_1036730.AddToTail(*src);
+    return g_WeaponVec4List.AddToTail(*src);
 }

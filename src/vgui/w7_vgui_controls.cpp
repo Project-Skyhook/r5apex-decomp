@@ -2,7 +2,7 @@
 #include "tier0/platform.h"
 #include <math.h>
 
-namespace W7Vgui
+namespace VguiStickUnlinkImpl
 {
 
 struct ListPanelScrollA { u8 pad0[0x3C4]; float stickY; u8 pad1[0x08]; float deadzone; };
@@ -98,10 +98,10 @@ struct InputWin32
 };
 
 }
-using namespace W7Vgui;
+using namespace VguiStickUnlinkImpl;
 
-// @decomp va=0x1404b3f60 symbol=W7_ListPanel_OnStick status=matched name=vgui::ListPanel::vfunc_114 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W7_ListPanel_OnStick(ListPanelScrollA* self, int axis, int rawVal)
+// @decomp va=0x1404b3f60 symbol=ListPanel_OnStick status=cleaned name=vgui::ListPanel::OnStick subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void ListPanel_OnStick(ListPanelScrollA* self, int axis, int rawVal)
 {
     if (axis != 3)
         return;
@@ -111,8 +111,8 @@ extern "C" DECOMP_NOINLINE void W7_ListPanel_OnStick(ListPanelScrollA* self, int
         self->stickY = 0.0f;
 }
 
-// @decomp va=0x1404ebbe0 symbol=W7_SectionedListPanel_OnStick status=matched name=vgui::SectionedListPanel::vfunc_114 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W7_SectionedListPanel_OnStick(ListPanelScrollB* self, int axis, int rawVal)
+// @decomp va=0x1404ebbe0 symbol=SectionedListPanel_OnStick status=cleaned name=vgui::SectionedListPanel::OnStick subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void SectionedListPanel_OnStick(ListPanelScrollB* self, int axis, int rawVal)
 {
     if (axis != 3)
         return;
@@ -122,8 +122,8 @@ extern "C" DECOMP_NOINLINE void W7_SectionedListPanel_OnStick(ListPanelScrollB* 
         self->stickY = 0.0f;
 }
 
-// @decomp va=0x14052e370 symbol=W7_UtlLL32_5E0_Unlink status=matched name=sub_14052e370 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W7_UtlLL32_5E0_Unlink(UtlLL32_5E0* self, int elem)
+// @decomp va=0x14052e370 symbol=UtlLL32_5E0_Unlink status=cleaned name=CUtlLinkedList::Unlink_5E0 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void UtlLL32_5E0_Unlink(UtlLL32_5E0* self, int elem)
 {
     if ((u32)elem < (u32)self->allocCount && elem <= self->maxElem)
     {
@@ -147,7 +147,7 @@ extern "C" DECOMP_NOINLINE void W7_UtlLL32_5E0_Unlink(UtlLL32_5E0* self, int ele
     }
 }
 
-namespace W7VguiB2
+namespace VguiHandlesUnlinkImpl
 {
 struct Node16_40 { u8 data[0x20]; u16 prev; u16 next; u8 tail[0x4]; };
 struct UtlLL16_40
@@ -203,10 +203,10 @@ struct CVGuiHandles
     u32 capacity;           // 0x28
 };
 }
-using namespace W7VguiB2;
+using namespace VguiHandlesUnlinkImpl;
 
-// @decomp va=0x14052ece0 symbol=W7_UtlLL16_8_Unlink status=matched name=sub_14052ece0 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W7_UtlLL16_8_Unlink(UtlLL16_8* self, u16 elem)
+// @decomp va=0x14052ece0 symbol=UtlLL16_8_Unlink status=cleaned name=CUtlLinkedList::Unlink_8 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void UtlLL16_8_Unlink(UtlLL16_8* self, u16 elem)
 {
     if (elem < self->allocCount && elem <= self->maxElem)
     {

@@ -3,7 +3,7 @@
 
 extern "C" void* Clear_14119FFD0(void*, int, size_t);
 
-namespace RecvSingle_W11ClientB {
+namespace ClientRecvTables {
 struct RecvTable;
 using RecvVarProxyFn = void (*)();
 struct RecvProp {
@@ -66,10 +66,10 @@ extern "C" s32 g_ClassSize_142322CAC;
 extern "C" s32 g_ClassSize_1423282CC;
 extern "C" s32 g_ClassSize_14232978C;
 extern "C" s32 g_ClassSize_14232CF3C;
-} using namespace RecvSingle_W11ClientB;
+} using namespace ClientRecvTables;
 
-// @decomp va=0x140899ab0 symbol=ClientClassInit_140899AB0 status=matched name=ClientClassInit<DT_SoundData> subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 ClientClassInit_140899AB0() {
+// @decomp va=0x140899ab0 symbol=ClientClassInit_SoundData status=cleaned name=ClientClassInit<DT_SoundData> subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 ClientClassInit_SoundData() {
     g_ClassSize_14232CF3C = 0x20;
     static RecvProp props[] = {
         RecvProp("should_never_see_this"),
@@ -83,8 +83,8 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_140899AB0() {
     return 1;
 }
 
-// @decomp va=0x14089a620 symbol=ClientClassInit_14089A620 status=matched name=ClientClassInit<DT_Sprite> subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 ClientClassInit_14089A620() {
+// @decomp va=0x14089a620 symbol=ClientClassInit_Sprite status=cleaned name=ClientClassInit<DT_Sprite> subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 ClientClassInit_Sprite() {
     g_ClassSize_1423282CC = 0xa80;
     static RecvProp props[] = {
         RecvProp("should_never_see_this"),
@@ -107,8 +107,8 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_14089A620() {
     return 1;
 }
 
-// @decomp va=0x1408531c0 symbol=ClientClassInit_1408531C0 status=matched name=ClientClassInit<DT_PlayerDecoy> subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 ClientClassInit_1408531C0() {
+// @decomp va=0x1408531c0 symbol=ClientClassInit_PlayerDecoy status=cleaned name=ClientClassInit<DT_PlayerDecoy> subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 ClientClassInit_PlayerDecoy() {
     g_ClassSize_14232978C = 0x1380;
     static RecvProp props[] = {
         RecvProp("should_never_see_this"),
@@ -132,8 +132,8 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1408531C0() {
     return 1;
 }
 
-// @decomp va=0x1408a3e20 symbol=ClientClassInit_1408A3E20 status=matched name=ClientClassInit<DT_TriggerCylinderHeavy> subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 ClientClassInit_1408A3E20() {
+// @decomp va=0x1408a3e20 symbol=ClientClassInit_TriggerCylinderHeavy status=cleaned name=ClientClassInit<DT_TriggerCylinderHeavy> subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 ClientClassInit_TriggerCylinderHeavy() {
     g_ClassSize_142322CAC = 0xb00;
     static RecvProp props[] = {
         RecvProp("should_never_see_this"),
@@ -160,8 +160,8 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_1408A3E20() {
     return 1;
 }
 
-// @decomp va=0x140800f30 symbol=ClientClassInit_140800F30 status=matched name=ClientClassInit<DT_EffectData> subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 ClientClassInit_140800F30() {
+// @decomp va=0x140800f30 symbol=ClientClassInit_EffectData status=cleaned name=ClientClassInit<DT_EffectData> subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 ClientClassInit_EffectData() {
     g_ClassSize_14231E9CC = 0xa8;
     static RecvProp props[] = {
         RecvProp("should_never_see_this"),
@@ -195,8 +195,8 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_140800F30() {
     return 1;
 }
 
-// @decomp va=0x140885520 symbol=ClientClassInit_140885520 status=matched name=ClientClassInit<DT_RopeKeyframe> subsys=client_entities
-extern "C" DECOMP_NOINLINE s32 ClientClassInit_140885520() {
+// @decomp va=0x140885520 symbol=ClientClassInit_RopeKeyframe status=cleaned name=ClientClassInit<DT_RopeKeyframe> subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 ClientClassInit_RopeKeyframe() {
     g_ClassSize_142320A8C = 0xf00;
     static RecvProp props[] = {
         RecvProp("should_never_see_this"),

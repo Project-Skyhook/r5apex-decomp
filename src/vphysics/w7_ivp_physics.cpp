@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 
-namespace W7Physics2
+namespace PhysHashLookupImpl
 {
 
 extern "C" u32 g_CRC32Table_141315020[256];
@@ -128,29 +128,29 @@ struct BitPackState
 };
 
 }
-using namespace W7Physics2;
+using namespace PhysHashLookupImpl;
 
-// @decomp va=0x140588860 symbol=W7_HashLookup8 status=matched name=sub_140588860 subsys=physics
-extern "C" DECOMP_NOINLINE void* W7_HashLookup8(void* hash, const void* key)
+// @decomp va=0x140588860 symbol=PhysHash_Lookup8 status=cleaned name=PhysHash::Lookup8 subsys=physics
+extern "C" DECOMP_NOINLINE void* PhysHash_Lookup8(void* hash, const void* key)
 {
     return HashLookup_14058a7b0(hash, key, HashBufferKey(key, 8));
 }
 
-// @decomp va=0x14054e810 symbol=W7_HashBuffer12 status=matched name=sub_14054e810 subsys=physics
-extern "C" DECOMP_NOINLINE u32 W7_HashBuffer12(void* unused, const void* key)
+// @decomp va=0x14054e810 symbol=PhysHash_Buffer12 status=cleaned name=PhysHash::Buffer12 subsys=physics
+extern "C" DECOMP_NOINLINE u32 PhysHash_Buffer12(void* unused, const void* key)
 {
     (void)unused;
     return HashBufferKey(key, 12);
 }
 
-// @decomp va=0x14058e5e0 symbol=W7_PairHash_HasObject status=matched name=CObjectPairHash::vfunc_5 subsys=physics
-extern "C" DECOMP_NOINLINE bool W7_PairHash_HasObject(ObjectPairHash* self, void* object)
+// @decomp va=0x14058e5e0 symbol=CObjectPairHash_HasObject status=cleaned name=CObjectPairHash::HasObject subsys=physics
+extern "C" DECOMP_NOINLINE bool CObjectPairHash_HasObject(ObjectPairHash* self, void* object)
 {
     return FindObjectHash(self->m_pObjectHash, object) != nullptr;
 }
 
-// @decomp va=0x1405aa3f0 symbol=W7_PadBlockRows status=matched name=sub_1405aa3f0 subsys=physics
-extern "C" DECOMP_NOINLINE void W7_PadBlockRows(PadContainer* self, u32 blockIdx)
+// @decomp va=0x1405aa3f0 symbol=Phys_PadBlockRows status=cleaned name=PadContainer::PadBlockRows subsys=physics
+extern "C" DECOMP_NOINLINE void Phys_PadBlockRows(PadContainer* self, u32 blockIdx)
 {
     PadBlock& blk = self->blocks[blockIdx];
     u32 count = blk.count;
@@ -167,7 +167,7 @@ extern "C" DECOMP_NOINLINE void W7_PadBlockRows(PadContainer* self, u32 blockIdx
     self->dirtyMask |= (1u << (base + chunks)) - (1u << base);
 }
 
-namespace W7PhysB2
+namespace PhysSearchImpl
 {
 struct Node16_10 { u8 data[6]; u16 prev; u16 next; };
 struct UtlLL16_10
@@ -246,10 +246,10 @@ struct BinTable
     int count;
 };
 }
-using namespace W7PhysB2;
+using namespace PhysSearchImpl;
 
-// @decomp va=0x140545f50 symbol=W7_Surface_FindFontEntry status=matched name=CMatSystemSurface::vfunc_130 subsys=physics
-extern "C" DECOMP_NOINLINE void* W7_Surface_FindFontEntry(const MatSystemSurfacePart* self, void* key)
+// @decomp va=0x140545f50 symbol=CMatSystemSurface_FindFontEntry status=cleaned name=CMatSystemSurface::FindFontEntry subsys=physics
+extern "C" DECOMP_NOINLINE void* CMatSystemSurface_FindFontEntry(const MatSystemSurfacePart* self, void* key)
 {
     for (int i = 0; i < self->count; ++i)
     {
@@ -263,8 +263,8 @@ extern "C" DECOMP_NOINLINE void* W7_Surface_FindFontEntry(const MatSystemSurface
     return nullptr;
 }
 
-// @decomp va=0x1405a28a0 symbol=W7_BinSearch24 status=matched name=sub_1405a28a0 subsys=physics
-extern "C" DECOMP_NOINLINE BinEntry* W7_BinSearch24(const BinTable* self, u32 key)
+// @decomp va=0x1405a28a0 symbol=Phys_BinSearch24 status=cleaned name=BinTable::Find24BitKey subsys=physics
+extern "C" DECOMP_NOINLINE BinEntry* Phys_BinSearch24(const BinTable* self, u32 key)
 {
     BinEntry* bounds[2];
     bounds[0] = self->items;

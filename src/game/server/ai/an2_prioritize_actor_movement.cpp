@@ -1,6 +1,23 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
+struct AN2NavigationProfile
+{
+    byte beforeRanges[0x1974];
+    float primaryRange;
+    float alternativeRange;
+    float verticalRange;
+    byte beforeThresholds[0x19c4 - 0x1980];
+    float reserveFraction;
+    float phaseLimit;
+    float budgetFraction;
+    float heightLimit;
+    float phaseFraction;
+    float movementFraction;
+    float heightDifference;
+    byte afterThresholds[0x1e10 - 0x19e0];
+};
+
 namespace
 {
 struct AI
@@ -35,23 +52,12 @@ struct AI
     byte beforeScale[0x649c - 0x5b44];
     int scale;
 };
-struct Profile
-{
-    byte beforeThresholds[0x19c4];
-    float reserveFraction;
-    float phaseLimit;
-    float budgetFraction;
-    float heightLimit;
-    float phaseFraction;
-    float movementFraction;
-    float heightDifference;
-    byte afterThresholds[0x1e10 - 0x19e0];
-};
 }
 
-extern "C" Profile* g_aiProfiles;
+extern "C" AN2NavigationProfile* g_aiProfiles;
 
-extern "C" int GetMovementSpent_140B609B0(AI*);
+struct CBaseEntityEx;
+extern "C" int CBaseEntity_GetFieldAB8(CBaseEntityEx*);
 
 // @decomp va=0x140edc920 symbol=PrioritizeActorMovement status=matched name=sub_140EDC920 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool PrioritizeActorMovement(AI* actor, AI* other)
@@ -95,7 +101,7 @@ extern "C" DECOMP_NOINLINE bool PrioritizeActorMovement(AI* actor, AI* other)
         const auto* scaled = other->methods->HasMovementScale(other) ? other : nullptr;
         otherMovement *= scaled->scale;
     }
-    const int otherTotal = GetMovementSpent_140B609B0(other) + otherMovement;
+    const int otherTotal = CBaseEntity_GetFieldAB8(reinterpret_cast<CBaseEntityEx*>(other)) + otherMovement;
     const int scale = actor->scale;
     const int weightedBase = base * scale;
     const int weightedMovement = movement * scale;

@@ -1,7 +1,7 @@
 #include <intrin.h>
 #include "tier0/platform.h"
 
-namespace Jcc1Tiny_W13CA1
+namespace ClientEntVfuncsB
 {
 
 struct Vector3 { f32 x, y, z; };
@@ -69,12 +69,12 @@ extern "C" s32 g_nStackCount_1647B5698;
 extern "C" void** g_pStackData_1647B5680;
 extern "C" u8* g_pViewportSub_1693BCEB0;
 
-} // namespace Jcc1Tiny_W13CA1
+} // namespace ClientEntVfuncsB
 
-using namespace Jcc1Tiny_W13CA1;
+using namespace ClientEntVfuncsB;
 
-// @decomp va=0x1405cd950 symbol=ClientModeShared_LevelInit_1405CD950 status=matched name=ClientModeShared::LevelInit subsys=client_entities
-extern "C" DECOMP_NOINLINE void ClientModeShared_LevelInit_1405CD950(u8* pThis)
+// @decomp va=0x1405cd950 symbol=ClientModeShared_LevelInit status=cleaned name=ClientModeShared::LevelInit subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClientModeShared_LevelInit(u8* pThis)
 {
     typedef void* (*FnGetVP)(void*);
     typedef void* (*FnGetObj)(void*);
@@ -88,8 +88,8 @@ extern "C" DECOMP_NOINLINE void ClientModeShared_LevelInit_1405CD950(u8* pThis)
         g_nHudPanel_14171F730 = ((FnGetCtx)(*(void***)g_pVGui_14D40B3C0)[0xd0 / 8])(g_pVGui_14D40B3C0);
 }
 
-// @decomp va=0x14061e330 symbol=AllocZeroed_14061E330 status=matched name=sub_14061e330 subsys=client_entities
-extern "C" DECOMP_NOINLINE void* AllocZeroed_14061E330(u64 nSize)
+// @decomp va=0x14061e330 symbol=ClientMem_AllocZeroed status=cleaned name=ClientMem::AllocZeroed subsys=client_entities
+extern "C" DECOMP_NOINLINE void* ClientMem_AllocZeroed(u64 nSize)
 {
     if (!g_pMemAlloc_14D40B538)
         g_pMemAlloc_14D40B538 = CreateMemAlloc_140462930();
@@ -98,8 +98,8 @@ extern "C" DECOMP_NOINLINE void* AllocZeroed_14061E330(u64 nSize)
     return p;
 }
 
-// @decomp va=0x140630070 symbol=C_DynamicLight_vfunc_7_140630070 status=matched name=C_DynamicLight::vfunc_7 subsys=client_entities
-extern "C" DECOMP_NOINLINE void C_DynamicLight_vfunc_7_140630070(u8* pThis, s32 nUpdateType)
+// @decomp va=0x140630070 symbol=C_DynamicLight_PostDataUpdate status=cleaned name=C_DynamicLight::PostDataUpdate subsys=client_entities
+extern "C" DECOMP_NOINLINE void C_DynamicLight_PostDataUpdate(u8* pThis, s32 nUpdateType)
 {
     typedef void (*FnSetNext)(void*, f32);
     if (nUpdateType == 1)
@@ -111,8 +111,8 @@ extern "C" DECOMP_NOINLINE void C_DynamicLight_vfunc_7_140630070(u8* pThis, s32 
     BaseEntThink_14061DF10(pThis, nUpdateType);
 }
 
-// @decomp va=0x1405c5f40 symbol=CClientEntityList_vfunc_2_1405C5F40 status=matched name=CClientEntityList::vfunc_2 subsys=client_entities
-extern "C" DECOMP_NOINLINE void* CClientEntityList_vfunc_2_1405C5F40(void* pThis, const u32* pHandle)
+// @decomp va=0x1405c5f40 symbol=CClientEntityList_GetClientNetworkableFromHandle status=cleaned name=CClientEntityList::GetClientNetworkableFromHandle subsys=client_entities
+extern "C" DECOMP_NOINLINE void* CClientEntityList_GetClientNetworkableFromHandle(void* pThis, const u32* pHandle)
 {
     typedef void* (*FnLookup)(void*, const u32*);
     typedef void* (*FnGet)(void*);
@@ -123,8 +123,8 @@ extern "C" DECOMP_NOINLINE void* CClientEntityList_vfunc_2_1405C5F40(void* pThis
     return nullptr;
 }
 
-// @decomp va=0x1405c5f70 symbol=CClientEntityList_vfunc_5_1405C5F70 status=matched name=CClientEntityList::vfunc_5 subsys=client_entities
-extern "C" DECOMP_NOINLINE void* CClientEntityList_vfunc_5_1405C5F70(void* pThis, const u32* pHandle)
+// @decomp va=0x1405c5f70 symbol=CClientEntityList_GetClientEntityFromHandle status=cleaned name=CClientEntityList::GetClientEntityFromHandle subsys=client_entities
+extern "C" DECOMP_NOINLINE void* CClientEntityList_GetClientEntityFromHandle(void* pThis, const u32* pHandle)
 {
     typedef void* (*FnLookup)(void*, const u32*);
     typedef void* (*FnGet)(void*);
@@ -135,16 +135,16 @@ extern "C" DECOMP_NOINLINE void* CClientEntityList_vfunc_5_1405C5F70(void* pThis
     return nullptr;
 }
 
-// @decomp va=0x1405c6560 symbol=ComputeScaledValue_1405C6560 status=matched name=sub_1405c6560 subsys=client_entities
-extern "C" DECOMP_NOINLINE void ComputeScaledValue_1405C6560(u8* pThis)
+// @decomp va=0x1405c6560 symbol=ClientEnt_ComputeScaledValue status=cleaned name=ClientEnt::ComputeScaledValue subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClientEnt_ComputeScaledValue(u8* pThis)
 {
     f32 bias = *(u8*)(pThis + 0x21) ? g_flt_1415BC25C : 0.0f;
     f32 val = (*(f32*)(pThis + 0x14) * *(f32*)(pThis + 0x10)) * (f32)*(s32*)(pThis + 0x18);
     *(f32*)(pThis + 0x1c) = val + bias;
 }
 
-// @decomp va=0x1406433e0 symbol=C_ParticleSystem_vfunc_101_1406433E0 status=matched name=C_ParticleSystem::vfunc_101 subsys=client_entities
-extern "C" DECOMP_NOINLINE void C_ParticleSystem_vfunc_101_1406433E0(u8* pThis)
+// @decomp va=0x1406433e0 symbol=C_ParticleSystem_StopAndRelease status=cleaned name=C_ParticleSystem::StopAndRelease subsys=client_entities
+extern "C" DECOMP_NOINLINE void C_ParticleSystem_StopAndRelease(u8* pThis)
 {
     void* pSys = *(void**)(pThis + 0xab8);
     if (pSys)
@@ -152,16 +152,16 @@ extern "C" DECOMP_NOINLINE void C_ParticleSystem_vfunc_101_1406433E0(u8* pThis)
     BaseEntRelease_140617DC0(pThis);
 }
 
-// @decomp va=0x1405c30f0 symbol=CHLClient_vfunc_163_1405C30F0 status=matched name=CHLClient::vfunc_163 subsys=client_entities
-extern "C" DECOMP_NOINLINE void* CHLClient_vfunc_163_1405C30F0()
+// @decomp va=0x1405c30f0 symbol=CHLClient_GetTopStackEntry status=cleaned name=CHLClient::GetTopStackEntry subsys=client_entities
+extern "C" DECOMP_NOINLINE void* CHLClient_GetTopStackEntry()
 {
     if (g_nStackCount_1647B5698 <= 0)
         return nullptr;
     return g_pStackData_1647B5680[g_nStackCount_1647B5698 - 1];
 }
 
-// @decomp va=0x1405c0f10 symbol=FullscreenViewport_vfunc_272_1405C0F10 status=matched name=FullscreenViewport::vfunc_272 subsys=client_entities
-extern "C" DECOMP_NOINLINE void* FullscreenViewport_vfunc_272_1405C0F10()
+// @decomp va=0x1405c0f10 symbol=FullscreenViewport_GetSubViewport status=cleaned name=FullscreenViewport::GetSubViewport subsys=client_entities
+extern "C" DECOMP_NOINLINE void* FullscreenViewport_GetSubViewport()
 {
     typedef void* (*Fn)(void*);
     if (!g_pViewportSub_1693BCEB0)

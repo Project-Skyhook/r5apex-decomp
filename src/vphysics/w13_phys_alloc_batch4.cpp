@@ -2,7 +2,7 @@
 
 #include "tier0/platform.h"
 
-namespace PhysAllocW13B4
+namespace PhysShiftedTableImpl
 {
     struct IMemAlloc
     {
@@ -36,10 +36,10 @@ namespace PhysAllocW13B4
     extern "C" u64 g_nTableMask_5bd310;  // 0x168160a70
 }
 
-using namespace PhysAllocW13B4;
+using namespace PhysShiftedTableImpl;
 
-// @decomp va=0x1405bd310 symbol=PhysAlloc_ResetShiftedTable_5bd310 status=matched name=sub_1405bd310 subsys=physics
-extern "C" DECOMP_NOINLINE u8* PhysAlloc_ResetShiftedTable_5bd310(void* /*self*/, u32 bias, u32 count)
+// @decomp va=0x1405bd310 symbol=PhysShiftedTable_Reset status=cleaned name=PhysShiftedTable::Reset subsys=physics
+extern "C" DECOMP_NOINLINE u8* PhysShiftedTable_Reset(void* /*self*/, u32 bias, u32 count)
 {
     if (g_pTableBase_5bd310)
     {

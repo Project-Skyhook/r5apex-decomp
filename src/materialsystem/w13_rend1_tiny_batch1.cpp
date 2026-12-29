@@ -1,7 +1,7 @@
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
-namespace W13Tiny1
+namespace RenderDrawBindings
 {
 
 struct ID3D11DeviceContextVtbl
@@ -60,11 +60,12 @@ extern s32 g_nDrawConstIdx_14D3FC74C;
 extern u8 g_ResTable_167198980[];
 }
 
-} // namespace W13Tiny1
+} // namespace RenderDrawBindings
 
-using namespace W13Tiny1;
+using namespace RenderDrawBindings;
 
-// @decomp va=0x14040d7f0 symbol=BindDrawConsts_14040D7F0 status=matched name=sub_14040d7f0 subsys=rendering
+// Binds per-draw pixel shader SRV tables at slots 0x29 (2 views) and 0x41 (3 views) for the current draw constant index.
+// @decomp va=0x14040d7f0 symbol=BindDrawConsts_14040D7F0 status=cleaned name=BindDrawConstantSRVs subsys=rendering
 extern "C" DECOMP_NOINLINE void BindDrawConsts_14040D7F0()
 {
     s32 idx = g_nDrawConstIdx_14D3FC74C + 1;
@@ -72,7 +73,8 @@ extern "C" DECOMP_NOINLINE void BindDrawConsts_14040D7F0()
     g_pImmediateContext_14D3F7F10->vtbl->PSSetShaderResources(g_pImmediateContext_14D3F7F10, 0x41, 3, g_DrawConstB_14D3FC1A0 + (u64)(u32)idx * 24);
 }
 
-// @decomp va=0x1403f0850 symbol=MapResTableSlot_1403F0850 status=matched name=sub_1403f0850 subsys=rendering
+// Maps the D3D11 resource at table slot (idx & 0x7FF) with D3D11_MAP_WRITE_DISCARD and returns pData.
+// @decomp va=0x1403f0850 symbol=MapResTableSlot_1403F0850 status=cleaned name=MapResourceTableSlot subsys=rendering
 extern "C" DECOMP_NOINLINE void* MapResTableSlot_1403F0850(u32 idx)
 {
     D3D11_MAPPED_SUBRESOURCE mapped;
@@ -81,7 +83,8 @@ extern "C" DECOMP_NOINLINE void* MapResTableSlot_1403F0850(u32 idx)
     return mapped.pData;
 }
 
-// @decomp va=0x14041f1c0 symbol=Downsample_Vfunc11_14041F1C0 status=matched name=Downsample::CShader::vfunc_11 subsys=rendering
+// Resolves the downsample shader's source texture handle and sets descriptor flag bit 0 when parameter +0x48 is non-zero.
+// @decomp va=0x14041f1c0 symbol=Downsample_Vfunc11_14041F1C0 status=cleaned name=Downsample::CShader::InitParams subsys=rendering
 extern "C" DECOMP_NOINLINE void Downsample_Vfunc11_14041F1C0(void* self, ShaderVars* pVars, ShaderParamDesc* pDesc)
 {
     (void)self;

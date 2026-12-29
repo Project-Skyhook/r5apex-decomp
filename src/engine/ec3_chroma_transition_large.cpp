@@ -26,8 +26,8 @@ extern "C" Track g_Loops_16709DDE0[];
 extern "C" Track g_Transitions_16709DF20[];
 extern "C" Track g_Waves_1670A23F0[];
 extern "C" bool ReadColors_1402B66A0(State*, void*);
-extern "C" void PlayWave_1402B65B0(Track*, Track*, void*, float, float);
-extern "C" void PlayTransition_1402B64C0(Track*, Track*, void*, float, float);
+extern "C" void QueueChromaEvent_1402B65B0(void*, void*, const void* __restrict, float, float);
+extern "C" void QueueChromaEvent_1402B64C0(void*, void*, const void* __restrict, float, float);
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 
 static FORCEINLINE int Integer(const Value& v)
@@ -70,6 +70,6 @@ extern "C" DECOMP_NOINLINE int Chroma_PlayTransition(State* vm)
     unsigned colors[256];
     if (!ReadColors_1402B66A0(vm, colors))
         return -1;
-    PlayTransition_1402B64C0(&g_Loops_16709DDE0[loop], duration == 0 ? nullptr : &g_Transitions_16709DF20[transition], colors, scale, speed);
+    QueueChromaEvent_1402B64C0(&g_Loops_16709DDE0[loop], duration == 0 ? nullptr : &g_Transitions_16709DF20[transition], colors, scale, speed);
     return 0;
 }

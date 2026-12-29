@@ -2,7 +2,7 @@
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
 
-namespace W13BodyGroup
+namespace BodyGroupAccess
 {
 
 struct BodyModelEntry
@@ -79,12 +79,13 @@ static FORCEINLINE bool CheckClientAnim(BodyGroupEnt* self)
     return self->m_bReady520 != 0;
 }
 
-} // namespace W13BodyGroup
+} // namespace BodyGroupAccess
 
-// @decomp va=0x1407cad00 symbol=W13_SetBodyGroupChecked status=matched name=sub_1407cad00 subsys=animation
-extern "C" void W13_SetBodyGroupChecked(W13BodyGroup::BodyGroupEnt* self, s32 group, s32 val)
+// Validates client entity state and bodygroup index/value before updating the entity's bodygroup.
+// @decomp va=0x1407cad00 symbol=C_BaseAnimating_SetBodyGroupChecked status=cleaned name=C_BaseAnimating::SetBodyGroupChecked subsys=animation
+extern "C" void C_BaseAnimating_SetBodyGroupChecked(BodyGroupAccess::BodyGroupEnt* self, s32 group, s32 val)
 {
-    using namespace W13BodyGroup;
+    using namespace BodyGroupAccess;
     if (!CheckClientAnim(self))
     {
         Warning_1408DDB70("Not client entity", group, val, GetEntClassname_1407DC230(self));
@@ -100,10 +101,11 @@ extern "C" void W13_SetBodyGroupChecked(W13BodyGroup::BodyGroupEnt* self, s32 gr
     Warning_1408DDB70("Body group index must be in [0, %i)", wrap->m_pStudio->m_nNumBodyParts);
 }
 
-// @decomp va=0x1407cadf0 symbol=W13_SetBodyGroupByName status=matched name=sub_1407cadf0 subsys=animation
-extern "C" void W13_SetBodyGroupByName(W13BodyGroup::BodyGroupEnt* self, s32 group, const char* name)
+// Looks up a body part model by name within the given bodygroup and applies it if valid.
+// @decomp va=0x1407cadf0 symbol=C_BaseAnimating_SetBodyGroupByName status=cleaned name=C_BaseAnimating::SetBodyGroupByName subsys=animation
+extern "C" void C_BaseAnimating_SetBodyGroupByName(BodyGroupAccess::BodyGroupEnt* self, s32 group, const char* name)
 {
-    using namespace W13BodyGroup;
+    using namespace BodyGroupAccess;
     if (!CheckClientAnim(self))
     {
         Warning_1408DDB70("Not client entity", group, name, GetEntClassname_1407DC230(self));

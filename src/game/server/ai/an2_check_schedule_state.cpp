@@ -2,6 +2,23 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
+struct AN2NavigationProfile
+{
+    byte beforeRanges[0x1974];
+    float primaryRange;
+    float alternativeRange;
+    float verticalRange;
+    byte beforeThresholds[0x19c4 - 0x1980];
+    float reserveFraction;
+    float phaseLimit;
+    float budgetFraction;
+    float heightLimit;
+    float phaseFraction;
+    float movementFraction;
+    float heightDifference;
+    byte afterThresholds[0x1e10 - 0x19e0];
+};
+
 namespace
 {
 struct Entity
@@ -38,18 +55,10 @@ struct NPC
     byte flagsState[0x5bfc - 0x5ba4];
     unsigned flags;
 };
-struct NavigationEntry
-{
-    byte base[0x1974];
-    float primaryRange;
-    float alternativeRange;
-    float verticalRange;
-    byte tail[0x1e10 - 0x1980];
-};
 }
 
-extern NavigationEntry* g_navigationEntries;
-extern "C" bool CanUseNavigationWithoutTarget(const NPC*);
+extern "C" AN2NavigationProfile* g_aiProfiles;
+extern "C" bool Interruptible_140ED66E0(NPC*);
 extern "C" ScheduleTarget* GetScheduleTarget_140EA46A0(NPC*);
 extern "C" bool HasMatchingScheduleTarget_140EDB3F0(NPC*, ScheduleTarget*, unsigned);
 extern "C" const Position* GetPosition_140B38600(NPC*);
@@ -57,10 +66,10 @@ extern "C" const Position* GetPosition_140B38600(NPC*);
 // @decomp va=0x140edb540 symbol=CheckScheduleState_140EDB540 status=matched name=sub_140EDB540 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CheckScheduleState_140EDB540(NPC* self)
 {
-    if ((self->flags & 0xc00) || !CanUseNavigationWithoutTarget(self))
+    if ((self->flags & 0xc00) || !Interruptible_140ED66E0(self))
         return false;
 
-    const NavigationEntry* limits = &g_navigationEntries[self->navigationIndex];
+    const auto* limits = &g_aiProfiles[self->navigationIndex];
     Entity* enemy = self->methods->GetEnemy(self);
     if (enemy)
     {

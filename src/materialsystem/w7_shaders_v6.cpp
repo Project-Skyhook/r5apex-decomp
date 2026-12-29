@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 
-namespace W7ShadersV6
+namespace SkyShader
 {
 
 struct MaterialVar;
@@ -113,11 +113,12 @@ extern "C" IMemAlloc* g_pMemAlloc;
 extern "C" ITextureManager g_TextureManager;
 extern "C" const char g_szRefractCompare[];
 
-} // namespace W7ShadersV6
-using namespace W7ShadersV6;
+} // namespace SkyShader
+using namespace SkyShader;
 
-// @decomp va=0x140423a30 symbol=Sky_vfunc_7 status=matched name=Sky::CShader::vfunc_7 subsys=rendering
-extern "C" DECOMP_NOINLINE void Sky_vfunc_7(void* self, ShaderContext* ctx)
+// Enables texture flag 0x80000 on slot 9 and lazily resolves the sky texture parameter name into a ref-counted ITexture pointer.
+// @decomp va=0x140423a30 symbol=Sky_InitTextureSlot9 status=cleaned name=Sky::CShader::InitTextureSlot9 subsys=rendering
+extern "C" DECOMP_NOINLINE void Sky_InitTextureSlot9(void* self, ShaderContext* ctx)
 {
     SetShaderTextureFlag_14041D120(ctx, 9, 0x80000, true);
     ShaderMaterial* mat = ctx->mat;

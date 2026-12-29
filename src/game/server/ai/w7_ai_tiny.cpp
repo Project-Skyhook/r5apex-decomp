@@ -1,28 +1,30 @@
-// AI/nav tiny flag-update helper.
+// AI/nav flag-update helper for indexed node lists.
 
 #include "tier0/platform.h"
 
-struct IntVec_AT
+struct NavIndexVec
 {
     s32* m_pData;  // +0x00
     u8 pad08[0x10];
     s32 m_nSize;   // +0x18
 };
 
-struct NodeA_AT { u8 pad00[4]; u8 m_bFlag; };
-struct NodeB_AT { u8 pad00[8]; u8 m_bFlags; };
+struct NavNodeFlagByte { u8 pad00[4]; u8 m_bFlag; };
+struct NavNodeFlagBits { u8 pad00[8]; u8 m_bFlags; };
 
-extern "C" NodeA_AT** g_pNodesA_f2acd0;
-extern "C" NodeB_AT** g_pNodesB_f2acd0;
+extern "C" NavNodeFlagByte** g_pNavNodesA;
+extern "C" NavNodeFlagBits** g_pNavNodesB;
 
-// @decomp va=0x140f2acd0 symbol=NavLists_SetFlag_f2acd0 status=matched subsys=ai_and_nav
-extern "C" DECOMP_NOINLINE void NavLists_SetFlag_f2acd0(const IntVec_AT* listA, const IntVec_AT* listB, bool enable)
+// Sets the boolean flag at +0x4 on each node indexed by listA, and sets/clears
+// bit 0x4 of the flags byte at +0x8 on each node indexed by listB.
+// @decomp va=0x140f2acd0 symbol=NavLists_SetFlag status=cleaned name=NavLists_SetFlag subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE void NavLists_SetFlag(const NavIndexVec* listA, const NavIndexVec* listB, bool enable)
 {
     for (s32 i = 0; i < listA->m_nSize; ++i)
-        g_pNodesA_f2acd0[listA->m_pData[i]]->m_bFlag = enable;
+        g_pNavNodesA[listA->m_pData[i]]->m_bFlag = enable;
     for (s32 i = 0; i < listB->m_nSize; ++i)
     {
-        NodeB_AT* n = g_pNodesB_f2acd0[listB->m_pData[i]];
+        NavNodeFlagBits* n = g_pNavNodesB[listB->m_pData[i]];
         if (enable)
             n->m_bFlags |= 4;
         else

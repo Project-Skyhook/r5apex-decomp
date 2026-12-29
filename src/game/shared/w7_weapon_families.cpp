@@ -1,8 +1,8 @@
-// Shared weapon/combat entity scalar deleting destructors and UtlVector helpers.
+// Shared weapon/combat entity scalar deleting destructors (CMissile, CTitanSoul).
 
 #include "tier0/platform.h"
 
-struct IMemAllocW
+struct IMemAlloc
 {
     virtual void v0() = 0;
     virtual void* Alloc(size_t sz) = 0;
@@ -12,8 +12,8 @@ struct IMemAllocW
     virtual void Free(void* p) = 0;
 };
 
-extern "C" IMemAllocW* g_pMemAlloc;
-extern "C" IMemAllocW* CreateGlobalMemAlloc();
+extern "C" IMemAlloc* g_pMemAlloc;
+extern "C" IMemAlloc* CreateGlobalMemAlloc();
 extern "C" void operator_delete_sized(void* ptr, size_t sz);
 
 struct CEntityPtrVec
@@ -45,7 +45,8 @@ extern "C" void* g_pVTable_CMissile;
 extern "C" CEntityPtrVec g_MissileList;
 extern "C" void CMissile_BaseDtor(void* self);
 
-// @decomp va=0x140fc82e0 symbol=CMissile_ScalarDtor status=matched name=CMissile::vfunc_1 subsys=weapons_and_combat
+// Scalar deleting destructor for CMissile (0x2560 bytes): unregisters from g_MissileList.
+// @decomp va=0x140fc82e0 symbol=CMissile_ScalarDtor status=cleaned name=CMissile::ScalarDeletingDtor subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CMissile_ScalarDtor(void* self, u32 flags)
 {
     *(void**)self = &g_pVTable_CMissile;
@@ -71,7 +72,8 @@ extern "C" void* g_pVTable_CTitanSoul;
 extern "C" CEntityPtrVec g_TitanSoulList;
 extern "C" void CTitanSoul_BaseDtor(void* self);
 
-// @decomp va=0x141035ce0 symbol=CTitanSoul_ScalarDtor status=matched name=CTitanSoul::vfunc_1 subsys=weapons_and_combat
+// Scalar deleting destructor for CTitanSoul (0xD10 bytes): unregisters from g_TitanSoulList.
+// @decomp va=0x141035ce0 symbol=CTitanSoul_ScalarDtor status=cleaned name=CTitanSoul::ScalarDeletingDtor subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CTitanSoul_ScalarDtor(void* self, u32 flags)
 {
     *(void**)self = &g_pVTable_CTitanSoul;

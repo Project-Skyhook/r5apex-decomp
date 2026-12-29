@@ -4,7 +4,7 @@
 extern "C" void* Clear_14119FFD0(void*, int, size_t);
 extern "C" const char g_szEmpty_141324120[];
 
-namespace W13CB2_StateInit
+namespace ClientStateInit
 {
 
 struct ClientState4580
@@ -13,7 +13,7 @@ struct ClientState4580
     void Init();
 };
 
-// @decomp va=0x1408e40a0 symbol=?Init@ClientState4580@W13CB2_StateInit@@QEAAXXZ status=matched name=sub_1408e40a0 subsys=client_entities
+// @decomp va=0x1408e40a0 symbol=?Init@ClientState4580@ClientStateInit@@QEAAXXZ status=cleaned name=ClientState::Init subsys=client_entities
 DECOMP_NOINLINE void ClientState4580::Init()
 {
     u8* p = m_data;
@@ -61,4 +61,4 @@ DECOMP_NOINLINE void ClientState4580::Init()
     *(u64*)(p + 0x4560) = 0;
 }
 
-} // namespace W13CB2_StateInit
+} // namespace ClientStateInit

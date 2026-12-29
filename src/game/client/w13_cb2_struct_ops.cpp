@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 extern "C" void* Clear_14119FFD0(void*, int, size_t);
-namespace W13CB2_StructOps {
+namespace ClientStateAssign {
 struct SubBlock48 { u32 m_dw[18]; };
 struct Block1C { u32 m_00, m_04, m_08, m_0c, m_10, m_14, m_18; };
 struct Vec4f { float x, y, z, w; };
@@ -19,7 +19,7 @@ struct ClientStateRecord {
     u32 m_254,m_258,m_25c,m_260,m_264,m_268,m_26c,m_270,m_p274; u64 m_278;
     ClientStateRecord* Assign(const ClientStateRecord& rhs);
 };
-// @decomp va=0x1408a63d0 symbol=?Assign@ClientStateRecord@W13CB2_StructOps@@QEAAPEAU12@AEBU12@@Z status=matched name=sub_1408a63d0 subsys=client_entities
+// @decomp va=0x1408a63d0 symbol=?Assign@ClientStateRecord@ClientStateAssign@@QEAAPEAU12@AEBU12@@Z status=cleaned name=ClientStateRecord::Assign subsys=client_entities
 DECOMP_NOINLINE ClientStateRecord* ClientStateRecord::Assign(const ClientStateRecord& rhs) {
     if (this != &rhs) {
         m_00 = rhs.m_00; m_04 = rhs.m_04; m_08 = rhs.m_08; m_0c = rhs.m_0c;

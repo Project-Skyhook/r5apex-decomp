@@ -4,7 +4,7 @@
 // Additional VGUI panel/control forwarders and setters
 // ---------------------------------------------------------------------------
 
-namespace W13PanelSurf2
+namespace PanelSurfaceExtImpl
 {
 
 struct IPanelVGui
@@ -104,21 +104,21 @@ struct NavComboObj
     ComboInner* m_pInner; // +0x770
 };
 
-} // namespace W13PanelSurf2
+} // namespace PanelSurfaceExtImpl
 
-using namespace W13PanelSurf2;
+using namespace PanelSurfaceExtImpl;
 
 extern "C"
 {
-    extern IPanelVGui* g_pVGuiPanel_w13p2;
-    extern ISurfaceMisc* g_pVGuiSurf_w13p2;
-    void w13p2_combo_base_call(NavComboObj* self, bool b, int v);
+    extern IPanelVGui* g_pVGuiPanel;
+    extern ISurfaceMisc* g_pVGuiSurf;
+    void pse_combo_base_call(NavComboObj* self, bool b, int v);
 }
 
-// @decomp va=0x14049f030 symbol=W13P2_Panel_BindChildByName status=matched name=shared_vfunc_49f030 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W13P2_Panel_BindChildByName(NamedPanelObj* self, const char* name)
+// @decomp va=0x14049f030 symbol=VGuiPanel_BindChildByName status=cleaned name=vgui::Panel::BindChildByName subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void VGuiPanel_BindChildByName(NamedPanelObj* self, const char* name)
 {
-    IPanelVGui* p = g_pVGuiPanel_w13p2;
+    IPanelVGui* p = g_pVGuiPanel;
     void* target = p->FindChildByName(name, self->GetParentPanel());
     reinterpret_cast<INameConsumer*>(&self->m_consumer)->SetTarget(target);
 }

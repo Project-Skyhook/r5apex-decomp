@@ -2,18 +2,18 @@
 #include "tier0/platform.h"
 #include "vscript/script_instance.h"
 
-namespace Misc_W14CA2
+namespace ClientSqApplyEnt
 {
 
 extern "C" ScriptBinding::SQTypeTag g_entClass_69cfc0;
 extern "C" void ApplyEnt_69CFC0(void* receiver, void* ent, float a, bool b, s32 c, float d);
 
-} // namespace Misc_W14CA2
-using namespace Misc_W14CA2;
+} // namespace ClientSqApplyEnt
+using namespace ClientSqApplyEnt;
 
 extern "C" {
 
-// @decomp va=0x14069cfc0 symbol=SQ_ApplyEnt_14069CFC0 status=matched name=sub_14069cfc0 subsys=client_entities
+// @decomp va=0x14069cfc0 symbol=SQ_ApplyEnt_14069CFC0 status=cleaned name=SQ_ApplyEnt subsys=client_entities
 DECOMP_NOINLINE int SQ_ApplyEnt_14069CFC0(ScriptBinding::VM* vm)
 {
     void* receiver;

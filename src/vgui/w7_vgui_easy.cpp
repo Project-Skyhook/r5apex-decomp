@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 
-namespace W7VguiEasy
+namespace VguiEasyImpl
 {
 
 struct StaticReg
@@ -85,7 +85,7 @@ struct TreeNode
     u8 linked;          // 0xCD
 };
 
-// @decomp va=0x1404a8cd0 symbol=OffsetPanel_DrawPolyLine status=matched name=shared_vfunc_4a8cd0 subsys=vgui_and_input
+// @decomp va=0x1404a8cd0 symbol=OffsetPanel_DrawPolyLine status=cleaned name=vgui::Image::DrawPolyLine subsys=vgui_and_input
 extern "C" void OffsetPanel_DrawPolyLine(OffsetPanel* self, int* px, int* py, int count)
 {
     #pragma loop(no_vector)
@@ -160,7 +160,7 @@ struct SectionedListPanel
     int itemCount;          // 0x340
 };
 
-// @decomp va=0x1404eb5a0 symbol=SectionedList_FindItem status=matched name=vgui::SectionedListPanel::vfunc_276 subsys=vgui_and_input
+// @decomp va=0x1404eb5a0 symbol=SectionedList_FindItem status=cleaned name=vgui::SectionedListPanel::FindItem subsys=vgui_and_input
 extern "C" int SectionedList_FindItem(SectionedListPanel* self, int id)
 {
     for (int i = 0; i < self->itemCount; ++i)
@@ -179,4 +179,4 @@ struct ListPanel
     int count;              // 0x348
 };
 
-} // namespace W7VguiEasy
+} // namespace VguiEasyImpl

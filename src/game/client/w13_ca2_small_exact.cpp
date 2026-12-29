@@ -1,7 +1,7 @@
 // Small client entity list helpers and C_TriggerCylinderHeavy callback.
 #include "tier0/platform.h"
 
-namespace SmallExact_W13CA2
+namespace ClientVideoListHelpers
 {
 
 struct Elem130
@@ -85,13 +85,13 @@ struct TriggerCylinder
     f32 m_flTimeAA0;       // +0xaa0
 };
 
-} // namespace SmallExact_W13CA2
-using namespace SmallExact_W13CA2;
+} // namespace ClientVideoListHelpers
+using namespace ClientVideoListHelpers;
 
 extern "C" {
 
-// @decomp va=0x1407506b0 symbol=ElemList_Deactivate_1407506B0 status=matched name=sub_1407506b0 subsys=client_entities
-DECOMP_NOINLINE void ElemList_Deactivate_1407506B0(s32 team)
+// @decomp va=0x1407506b0 symbol=VideoElemList_Deactivate status=cleaned name=VideoElemList::Deactivate subsys=client_entities
+DECOMP_NOINLINE void VideoElemList_Deactivate(s32 team)
 {
     typedef void (*Fn)(ElemObj*, bool);
     for (s32 i = g_ElemList_1647B4FA8.m_nCount - 1; i >= 0; --i)
@@ -104,8 +104,8 @@ DECOMP_NOINLINE void ElemList_Deactivate_1407506B0(s32 team)
     }
 }
 
-// @decomp va=0x140750710 symbol=ElemList_Activate_140750710 status=matched name=sub_140750710 subsys=client_entities
-DECOMP_NOINLINE void ElemList_Activate_140750710(s32 team)
+// @decomp va=0x140750710 symbol=VideoElemList_Activate status=cleaned name=VideoElemList::Activate subsys=client_entities
+DECOMP_NOINLINE void VideoElemList_Activate(s32 team)
 {
     typedef void (*Fn)(ElemObj*, bool);
     for (s32 i = g_ElemList_1647B4FA8.m_nCount - 1; i >= 0; --i)
@@ -118,8 +118,8 @@ DECOMP_NOINLINE void ElemList_Activate_140750710(s32 team)
     }
 }
 
-// @decomp va=0x140752ab0 symbol=ElemList_AnyActive_140752AB0 status=matched name=sub_140752ab0 subsys=client_entities
-DECOMP_NOINLINE bool ElemList_AnyActive_140752AB0()
+// @decomp va=0x140752ab0 symbol=VideoElemList_AnyActive status=cleaned name=VideoElemList::AnyActive subsys=client_entities
+DECOMP_NOINLINE bool VideoElemList_AnyActive()
 {
     typedef bool (*Fn)(ElemObj*);
     for (s32 i = 0; i < g_ElemList_1647B4FA8.m_nCount; ++i)
@@ -131,8 +131,8 @@ DECOMP_NOINLINE bool ElemList_AnyActive_140752AB0()
     return false;
 }
 
-// @decomp va=0x1407504e0 symbol=ElemList_Invoke_1407504E0 status=matched name=sub_1407504e0 subsys=client_entities
-DECOMP_NOINLINE void ElemList_Invoke_1407504E0(s32 team)
+// @decomp va=0x1407504e0 symbol=VideoElemList_Invoke status=cleaned name=VideoElemList::Invoke subsys=client_entities
+DECOMP_NOINLINE void VideoElemList_Invoke(s32 team)
 {
     for (s32 i = g_ElemList_1647B4FA8.m_nCount - 1; i >= 0; --i)
     {
@@ -144,8 +144,8 @@ DECOMP_NOINLINE void ElemList_Invoke_1407504E0(s32 team)
     }
 }
 
-// @decomp va=0x140752b20 symbol=ElemList_FindByPath_140752B20 status=matched name=sub_140752b20 subsys=client_entities
-DECOMP_NOINLINE bool ElemList_FindByPath_140752B20(void* ctx)
+// @decomp va=0x140752b20 symbol=VideoElemList_FindByPath status=cleaned name=VideoElemList::FindByPath subsys=client_entities
+DECOMP_NOINLINE bool VideoElemList_FindByPath(void* ctx)
 {
     char path[260];
     VideoElem_Format_140752100(ctx, path);
@@ -181,8 +181,8 @@ DECOMP_NOINLINE bool ElemList_FindByPath_140752B20(void* ctx)
     return false;
 }
 
-// @decomp va=0x140752830 symbol=VideoThreadProc_140752830 status=matched name=sub_140752830 subsys=client_entities
-DECOMP_NOINLINE u32 VideoThreadProc_140752830(void*)
+// @decomp va=0x140752830 symbol=VideoThreadProc status=cleaned name=VideoThreadProc subsys=client_entities
+DECOMP_NOINLINE u32 VideoThreadProc(void*)
 {
     typedef void (*FnF)(void*, f32);
     typedef void (*FnV)(void*);

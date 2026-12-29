@@ -2,7 +2,7 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
-namespace W14ZeroBranchB
+namespace RenderBufferBind
 {
 
 struct TexEntry58
@@ -72,11 +72,12 @@ extern u32 g_LastRingClass_141f02d78;
 extern void* g_pConstBufs_141f02d80[];
 }
 
-} // namespace W14ZeroBranchB
+} // namespace RenderBufferBind
 
-using namespace W14ZeroBranchB;
+using namespace RenderBufferBind;
 
-// @decomp va=0x1403ee3a0 symbol=BindSmallFB0_1403EE3A0 status=matched name=sub_1403ee3a0 subsys=rendering
+// Resolves "_rt_SmallFB0" and caches its texture and SRV pointers at +0x160/+0x168.
+// @decomp va=0x1403ee3a0 symbol=BindSmallFB0_1403EE3A0 status=cleaned name=BindSmallFB0 subsys=rendering
 extern "C" DECOMP_NOINLINE void BindSmallFB0_1403EE3A0(SmallObj1403EE* self)
 {
     ITexture* tex = FindRenderTarget_1403e5990("_rt_SmallFB0");
@@ -88,7 +89,8 @@ extern "C" DECOMP_NOINLINE void BindSmallFB0_1403EE3A0(SmallObj1403EE* self)
     self->m_pSRV168 = g_pTexPages_167200588[page][slot].m_pSRV18;
 }
 
-// @decomp va=0x140408e20 symbol=UnlockDynamicBuf_140408E20 status=matched name=sub_140408e20 subsys=rendering
+// Unmaps the active dynamic vertex buffer and updates 16-byte-aligned usage statistics for the frame.
+// @decomp va=0x140408e20 symbol=UnlockDynamicBuf_140408E20 status=cleaned name=UnlockDynamicBuf subsys=rendering
 extern "C" DECOMP_NOINLINE void UnlockDynamicBuf_140408E20(u32 count)
 {
     u32 aligned = (g_nBufStride_14d3fc5c8 * count + 15) & ~15u;
@@ -101,7 +103,8 @@ extern "C" DECOMP_NOINLINE void UnlockDynamicBuf_140408E20(u32 count)
     stats[g_nBufFrame_14d3fc5cc] -= aligned;
 }
 
-// @decomp va=0x1403ee270 symbol=BindTexByIdx_1403EE270 status=matched name=sub_1403ee270 subsys=rendering
+// Looks up the texture at index idx and caches its texture and SRV pointers at +0x160/+0x168.
+// @decomp va=0x1403ee270 symbol=BindTexByIdx_1403EE270 status=cleaned name=BindTexByIdx subsys=rendering
 extern "C" DECOMP_NOINLINE void BindTexByIdx_1403EE270(SmallObj1403EE* self, s32 idx)
 {
     ITexture* tex = GetTexByIdx_1403e5cd0(idx);
@@ -113,7 +116,8 @@ extern "C" DECOMP_NOINLINE void BindTexByIdx_1403EE270(SmallObj1403EE* self, s32
     self->m_pSRV168 = g_pTexPages_167200588[page][slot].m_pSRV18;
 }
 
-// @decomp va=0x14040d420 symbol=MapConstBufBySize_14040D420 status=matched name=sub_14040d420 subsys=rendering
+// Selects the size-class ring constant buffer via _BitScanReverse, maps it with WRITE_DISCARD, and returns pData.
+// @decomp va=0x14040d420 symbol=MapConstBufBySize_14040D420 status=cleaned name=MapConstBufBySize subsys=rendering
 extern "C" DECOMP_NOINLINE void* MapConstBufBySize_14040D420(u32 size)
 {
     unsigned long idx;

@@ -3,10 +3,14 @@
 #include "tier0/platform.h"
 #include <algorithm>
 
-namespace Sort2_W11ClientA
+// ---------------------------------------------------------------------------
+// MSVC std::sort instantiations for priority/distance-ordered entity pointers
+// ---------------------------------------------------------------------------
+
+namespace ClientSort2
 {
 
-struct SortItem2
+struct SortItem
 {
     u8    pad0[0xa00];
     s32   priority;
@@ -14,9 +18,9 @@ struct SortItem2
     float dist;
 };
 
-struct LessSortItem2
+struct LessSortItem
 {
-    bool operator()(const SortItem2* a, const SortItem2* b) const
+    bool operator()(const SortItem* a, const SortItem* b) const
     {
         if (a->priority != b->priority)
             return a->priority > b->priority;
@@ -24,15 +28,15 @@ struct LessSortItem2
     }
 };
 
-// @decomp va=0x14070db00 symbol=??$_Sort_unchecked@PEAPEAUSortItem2@Sort2_W11ClientA@@ULessSortItem2@2@@std@@YAXPEAPEAUSortItem2@Sort2_W11ClientA@@0_JULessSortItem2@2@@Z status=matched name=sub_14070db00 subsys=client_entities
-// @decomp va=0x140712a60 symbol=??$_Pop_heap_hole_by_index@PEAPEAUSortItem2@Sort2_W11ClientA@@PEAU12@ULessSortItem2@2@@std@@YAXPEAPEAUSortItem2@Sort2_W11ClientA@@_J1$$QEAPEAU12@ULessSortItem2@2@@Z status=matched name=sub_140712a60 subsys=client_entities
-// @decomp va=0x1407143c0 symbol=??$_Med3_unchecked@PEAPEAUSortItem2@Sort2_W11ClientA@@ULessSortItem2@2@@std@@YAXPEAPEAUSortItem2@Sort2_W11ClientA@@00ULessSortItem2@2@@Z status=matched name=sub_1407143c0 subsys=client_entities
+// @decomp va=0x14070db00 symbol=??$_Sort_unchecked@PEAPEAUSortItem@ClientSort2@@ULessSortItem@2@@std@@YAXPEAPEAUSortItem@ClientSort2@@0_JULessSortItem@2@@Z status=cleaned name=std::_Sort_unchecked<SortItem*,LessSortItem> subsys=client_entities
+// @decomp va=0x140712a60 symbol=??$_Pop_heap_hole_by_index@PEAPEAUSortItem@ClientSort2@@PEAU12@ULessSortItem@2@@std@@YAXPEAPEAUSortItem@ClientSort2@@_J1$$QEAPEAU12@ULessSortItem@2@@Z status=cleaned name=std::_Pop_heap_hole_by_index<SortItem*,LessSortItem> subsys=client_entities
+// @decomp va=0x1407143c0 symbol=??$_Med3_unchecked@PEAPEAUSortItem@ClientSort2@@ULessSortItem@2@@std@@YAXPEAPEAUSortItem@ClientSort2@@00ULessSortItem@2@@Z status=cleaned name=std::_Med3_unchecked<SortItem*,LessSortItem> subsys=client_entities
 
-static void InstantiateSort2(SortItem2** a0, SortItem2** a1)
+static void InstantiateSort2(SortItem** a0, SortItem** a1)
 {
-    std::sort(a0, a1, LessSortItem2{});
+    std::sort(a0, a1, LessSortItem{});
 }
 
-} // namespace Sort2_W11ClientA
+} // namespace ClientSort2
 
-void* g_W11Sort2Keep = (void*)&Sort2_W11ClientA::InstantiateSort2;
+void* g_ClientSort2Keep = (void*)&ClientSort2::InstantiateSort2;

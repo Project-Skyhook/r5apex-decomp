@@ -1,49 +1,12 @@
-// Weapon-side tiny integer and EHANDLE helpers.
+// Weapon-side doubly-linked list node unlink and reset helper.
 
 #include "tier0/platform.h"
 
-struct CEntInfo_WT2
-{
-    void* m_pEntity;
-    u32 m_Serial;
-    u8 pad0c[0x30 - 0x0c];
-}; // note: 0x20 stride in client/shared list!
-
-struct CEntInfo20_WT2
-{
-    void* m_pEntity;
-    u32 m_Serial;
-    u8 pad0c[0x14];
-}; // 0x20
-
-struct CEntInfo30_WT2
-{
-    void* m_pEntity;
-    u32 m_Serial;
-    u8 pad0c[0x24];
-}; // 0x30
-
-extern "C" CEntInfo20_WT2 g_ClientEntList_WT2[];
-extern "C" CEntInfo30_WT2 g_ServerEntList_WT2[];
-
-static FORCEINLINE void* Resolve20_WT2(u32 h)
-{
-    if (h == 0xffffffffu)
-        return nullptr;
-    CEntInfo20_WT2* info = &g_ClientEntList_WT2[h & 0xffffu];
-    return (info->m_Serial == (h >> 16)) ? info->m_pEntity : nullptr;
-}
-
-static FORCEINLINE void* Resolve30_WT2(u32 h)
-{
-    if (h == 0xffffffffu)
-        return nullptr;
-    CEntInfo30_WT2* info = &g_ServerEntList_WT2[h & 0xffffu];
-    return (info->m_Serial == (h >> 16)) ? info->m_pEntity : nullptr;
-}
-
-// @decomp va=0x140aa66a0 symbol=Node_UnlinkAndClear_aa66a0 status=matched subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void Node_UnlinkAndClear_aa66a0(u8* self)
+// Unlinks self from its parent's intrusive doubly-linked list (head at parent+0x38,
+// count at parent+0x40, prev at +0x28, next at +0xC0), sets bit 0x4 in flags (+0x40),
+// and zeroes embedded range/state fields.
+// @decomp va=0x140aa66a0 symbol=WeaponListNode_UnlinkAndClear status=cleaned name=WeaponListNode::UnlinkAndClear subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void WeaponListNode_UnlinkAndClear(u8* self)
 {
     u8* parent = *reinterpret_cast<u8**>(self + 0x00);
     u8* next = *reinterpret_cast<u8**>(self + 0xc0);

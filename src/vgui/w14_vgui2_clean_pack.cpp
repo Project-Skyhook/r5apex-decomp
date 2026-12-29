@@ -1,4 +1,4 @@
-// W14 VGUI2 clean single-return helpers: ScrollBar, CSystem, and ImageBorder.
+// VGUI2 clean single-return helpers: ScrollBar, CSystem, and ImageBorder.
 
 #include <stdint.h>
 
@@ -21,8 +21,8 @@ struct ScrollBarCP
     ScrollBarBtnCP* m_pButtons[2]; // +0x280
 };
 
-// @decomp va=0x1404e4ca0 symbol=ScrollBar_vfunc_254 status=matched name=vgui::ScrollBar::vfunc_254 subsys=vgui_and_input
-extern "C" void ScrollBar_vfunc_254(ScrollBarCP* self, bool bState)
+// @decomp va=0x1404e4ca0 symbol=ScrollBar_SetButtonsEnabled status=cleaned name=vgui::ScrollBar::SetButtonsEnabled subsys=vgui_and_input
+extern "C" void ScrollBar_SetButtonsEnabled(ScrollBarCP* self, bool bState)
 {
     for (int i = 0; i < 2; ++i)
     {
@@ -40,7 +40,7 @@ extern "C" __declspec(dllimport) int __stdcall CloseClipboard();
 extern "C" __declspec(dllimport) void* __stdcall GetActiveWindow();
 extern "C" __declspec(dllimport) size_t __stdcall GlobalSize(void* hMem);
 
-// @decomp va=0x140511e90 symbol=CSystem_GetClipboardTextCount status=matched name=CSystem::GetClipboardTextCount subsys=vgui_and_input
+// @decomp va=0x140511e90 symbol=CSystem_GetClipboardTextCount status=cleaned name=CSystem::GetClipboardTextCount subsys=vgui_and_input
 extern "C" size_t CSystem_GetClipboardTextCount(void* self)
 {
     (void)self;
@@ -63,7 +63,7 @@ struct ImageBorderCP
     const char* m_pszName; // +0x18
 };
 
-// @decomp va=0x14051aac0 symbol=ImageBorder_GetName status=matched name=ImageBorder::GetName subsys=vgui_and_input
+// @decomp va=0x14051aac0 symbol=ImageBorder_GetName status=cleaned name=ImageBorder::GetName subsys=vgui_and_input
 extern "C" const char* ImageBorder_GetName(ImageBorderCP* self)
 {
     if (self->m_pszName)

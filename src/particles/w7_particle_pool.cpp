@@ -37,7 +37,8 @@ struct MemPool64_PP
     s64 m_BlocksPerBlob;
 };
 
-// @decomp va=0x140f41e50 symbol=MemPool64_AddBlob_f41e50 status=matched subsys=particles
+// Allocates a new 64-byte-block memory slab rounded up to the pool growth step and appends it to the blob chain.
+// @decomp va=0x140f41e50 symbol=MemPool64_AddBlob_f41e50 status=cleaned name=MemPool64::AddBlob subsys=particles
 extern "C" DECOMP_NOINLINE void MemPool64_AddBlob_f41e50(MemPool64_PP* self, s64 numBlocks)
 {
     s64 b = self->m_BlocksPerBlob;

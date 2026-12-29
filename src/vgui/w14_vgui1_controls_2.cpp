@@ -4,7 +4,7 @@
 // VGUI MenuItem, ListPanel, GuiMessageBox, BuildModeDialog, and Panel border helpers
 // ---------------------------------------------------------------------------
 
-namespace W14Ctrl2
+namespace VguiControlsExtImpl
 {
 
 struct IKeyValuesSystem
@@ -234,32 +234,32 @@ struct PanelWithBorder : GenericVObj
     u16      m_hSym138; // +0x138
 };
 
-} // namespace W14Ctrl2
+} // namespace VguiControlsExtImpl
 
-using namespace W14Ctrl2;
+using namespace VguiControlsExtImpl;
 
 extern "C"
 {
-    extern IPanelVGui* g_pVGuiPanel_w14c2;
-    extern ILocalize* g_pLocalize_w14c2;
-    extern u8 g_KVSystem_w14c2[];
+    extern IPanelVGui* g_pVGuiPanel;
+    extern ILocalize* g_pLocalize;
+    extern u8 g_KVSystem[];
 
-    void w14c2_Menu_RemoveItem(GenericVObj* menu, BigVObj* item);
-    void w14c2_Menu_Invalidate(GenericVObj* menu);
-    void w14c2_SetTextVars(void* pTextImg, const char* text, const char** args, int count);
-    IColHeaderFn* w14c2_GetColHeaderFn(LabelObj* header);
-    void* w14c2_KV_InitMsg(void* mem, const char* name, const char* key, void* val);
-    void w14c2_KV_DeleteThis(void* kv);
-    void w14c2_strncpy(char* dst, const char* src, size_t maxLen);
-    void w14c2_CopyBorderName(u16* pSym, const char* name);
+    void vc_Menu_RemoveItem(GenericVObj* menu, BigVObj* item);
+    void vc_Menu_Invalidate(GenericVObj* menu);
+    void vc_SetTextVars(void* pTextImg, const char* text, const char** args, int count);
+    IColHeaderFn* vc_GetColHeaderFn(LabelObj* header);
+    void* vc_KV_InitMsg(void* mem, const char* name, const char* key, void* val);
+    void vc_KV_DeleteThis(void* kv);
+    void vc_strncpy(char* dst, const char* src, size_t maxLen);
+    void vc_CopyBorderName(u16* pSym, const char* name);
 }
 
 static __forceinline void SetLabelText(LabelObj* pLabel, const char* text)
 {
-    w14c2_SetTextVars(pLabel->m_pTextImage, text, nullptr, 0);
+    vc_SetTextVars(pLabel->m_pTextImage, text, nullptr, 0);
     u16 res;
     if (text[0] == '#')
-        res = pLabel->SetTextW(g_pLocalize_w14c2->Find(text));
+        res = pLabel->SetTextW(g_pLocalize->Find(text));
     else
         res = pLabel->SetTextA(text);
     pLabel->SetColorOrFlags(res);
@@ -269,34 +269,34 @@ static __forceinline void SetLabelText(LabelObj* pLabel, const char* text)
     pLabel->OnTextChanged();
 }
 
-// @decomp va=0x1404bd200 symbol=W14C2_MenuItem_ArmItem status=matched name=vgui::MenuItem::vfunc_321 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14C2_MenuItem_ArmItem(BigVObj* self)
+// @decomp va=0x1404bd200 symbol=MenuItem_ArmItem status=cleaned name=vgui::MenuItem::ArmItem subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void MenuItem_ArmItem(BigVObj* self)
 {
-    w14c2_Menu_RemoveItem(self->GetParent(), self);
+    vc_Menu_RemoveItem(self->GetParent(), self);
     self->SetArmed(true);
     MenuParent* parent = reinterpret_cast<MenuParent*>(self->GetParent());
     if (parent)
     {
         parent->m_flags350 |= 4;
-        w14c2_Menu_Invalidate(parent);
+        vc_Menu_Invalidate(parent);
         parent->Repaint();
     }
     self->OnTextChanged();
 }
 
-// @decomp va=0x1404b5480 symbol=W14C2_ListPanel_GetItemsPerPage status=matched name=vgui::ListPanel::vfunc_308 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE float W14C2_ListPanel_GetItemsPerPage(ListPanelObj* self)
+// @decomp va=0x1404b5480 symbol=ListPanel_GetItemsPerPage status=cleaned name=vgui::ListPanel::GetItemsPerPage subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE float ListPanel_GetItemsPerPage(ListPanelObj* self)
 {
     int h, w;
-    IPanelVGui* p = g_pVGuiPanel_w14c2;
+    IPanelVGui* p = g_pVGuiPanel;
     p->GetSize(self->GetVPanel(), w, h);
     return (float)(h - self->m_nHeaderHeight - 1) / (float)self->m_nRowHeight;
 }
 
-// @decomp va=0x1404c8c00 symbol=W14C2_Panel_GetSizeNoBorder status=matched name=shared_vfunc_4c8c00 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void W14C2_Panel_GetSizeNoBorder(PanelWithBorder* self, int& w, int& h)
+// @decomp va=0x1404c8c00 symbol=Panel_GetSizeNoBorder status=cleaned name=vgui::Panel::GetSizeNoBorder subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void Panel_GetSizeNoBorder(PanelWithBorder* self, int& w, int& h)
 {
-    IPanelVGui* p = g_pVGuiPanel_w14c2;
+    IPanelVGui* p = g_pVGuiPanel;
     p->GetSize(self->GetVPanel(), w, h);
     if (self->m_pBorder)
     {

@@ -2,7 +2,7 @@
 
 #include "tier0/platform.h"
 
-struct ParticleMemAllocW13
+struct ParticleOpMemAlloc
 {
     virtual void v0() = 0;
     virtual void* Alloc(size_t sz) = 0;            // +0x08
@@ -12,10 +12,10 @@ struct ParticleMemAllocW13
     virtual void Free(void* p) = 0;                // +0x28
 };
 
-static ParticleMemAllocW13* g_pMemAlloc;
-extern "C" ParticleMemAllocW13* CreateGlobalMemAlloc();
+static ParticleOpMemAlloc* g_pMemAlloc;
+extern "C" ParticleOpMemAlloc* CreateGlobalMemAlloc();
 
-static FORCEINLINE ParticleMemAllocW13* MemAllocW13()
+static FORCEINLINE ParticleOpMemAlloc* GetParticleOpMemAlloc()
 {
     if (!g_pMemAlloc)
         g_pMemAlloc = CreateGlobalMemAlloc();
@@ -23,7 +23,7 @@ static FORCEINLINE ParticleMemAllocW13* MemAllocW13()
 }
 
 template <size_t ElemSize>
-struct ParticleUtlMemoryW13
+struct ParticleOpUtlMemory
 {
     u8* m_pMemory;           // +0x00
     s64 m_nAllocationCount;  // +0x08
@@ -64,19 +64,19 @@ struct ParticleUtlMemoryW13
         m_nAllocationCount = nNew;
         if (m_pMemory)
         {
-            m_pMemory = (u8*)MemAllocW13()->Realloc(m_pMemory, m_nAllocationCount * ElemSize);
+            m_pMemory = (u8*)GetParticleOpMemAlloc()->Realloc(m_pMemory, m_nAllocationCount * ElemSize);
         }
         else
         {
             size_t nBytes = m_nAllocationCount * ElemSize;
-            m_pMemory = (u8*)MemAllocW13()->Alloc(nBytes);
+            m_pMemory = (u8*)GetParticleOpMemAlloc()->Alloc(nBytes);
         }
     }
 };
 
-struct ParticleUtlVectorPtrW13
+struct ParticleOpUtlVector
 {
-    ParticleUtlMemoryW13<8> m_Memory; // +0x00
+    ParticleOpUtlMemory<8> m_Memory; // +0x00
     s32 m_Size;                       // +0x18
     s32 _pad1c;                       // +0x1c
 
@@ -91,17 +91,18 @@ struct ParticleUtlVectorPtrW13
     }
 };
 
-struct ParticleOpMgrW13
+struct CParticleOpMgr
 {
-    ParticleUtlVectorPtrW13 m_OpLists[8];
+    ParticleOpUtlVector m_OpLists[8];
 };
 
-extern "C" ParticleOpMgrW13* g_pParticleOpMgr_14d4e6d68;
+extern "C" CParticleOpMgr* g_pParticleOpMgr_14d4e6d68;
 
-// @decomp va=0x140b1a9f0 symbol=RegisterParticleOpByType_140b1a9f0 status=matched name=sub_140b1a9f0 subsys=particles
+// Appends an operator definition pointer to the manager's list for the specified operator type.
+// @decomp va=0x140b1a9f0 symbol=RegisterParticleOpByType_140b1a9f0 status=cleaned name=CParticleSystemMgr::RegisterOperatorByType subsys=particles
 extern "C" DECOMP_NOINLINE void RegisterParticleOpByType_140b1a9f0(void* pUnused, s32 nType, void* pOpDef)
 {
     (void)pUnused;
-    ParticleUtlVectorPtrW13* __restrict vec = &g_pParticleOpMgr_14d4e6d68->m_OpLists[nType];
+    ParticleOpUtlVector* __restrict vec = &g_pParticleOpMgr_14d4e6d68->m_OpLists[nType];
     vec->AddToTail(pOpDef);
 }

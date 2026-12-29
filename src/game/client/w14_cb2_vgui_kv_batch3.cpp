@@ -11,7 +11,7 @@ extern "C"
     extern void* g_pFileSystem_14D40B390;
 }
 
-namespace W14CB2_VguiKV3
+namespace ClientResPanelLoad
 {
 
 struct IKeyValuesSystem
@@ -81,7 +81,7 @@ struct ResPanel
     void LoadControlSettings(const char* res, const char* pathID, KVEvent* kv, KVEvent* overrides);
 };
 
-// @decomp va=0x140928ff0 symbol=?LoadControlSettings@ResPanel@W14CB2_VguiKV3@@QEAAXPEBD0PEAUKVEvent@2@1@Z status=matched name=shared_vfunc_928ff0 subsys=client_entities
+// @decomp va=0x140928ff0 symbol=?LoadControlSettings@ResPanel@ClientResPanelLoad@@QEAAXPEBD0PEAUKVEvent@2@1@Z status=cleaned name=ResPanel::LoadControlSettings subsys=client_entities
 DECOMP_NOINLINE void ResPanel::LoadControlSettings(const char* res, const char* pathID, KVEvent* kv, KVEvent* overrides)
 {
     m_p3b8 = nullptr;
@@ -105,4 +105,4 @@ DECOMP_NOINLINE void ResPanel::LoadControlSettings(const char* res, const char* 
     }
 }
 
-} // namespace W14CB2_VguiKV3
+} // namespace ClientResPanelLoad

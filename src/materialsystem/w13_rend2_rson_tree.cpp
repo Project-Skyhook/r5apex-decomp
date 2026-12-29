@@ -4,7 +4,7 @@
 extern "C" char* TLS_FormatAppend_140437D00(const char* fmt, ...);
 extern "C" void DumpFmt_14043BC70(void* ctx, const char* fmt, ...);
 
-namespace W13Rend2RsonTree
+namespace RsonTreeUtils
 {
 
 struct IAllocator
@@ -56,7 +56,8 @@ struct RsonNode
     RsonNode* next;
 };
 
-// @decomp va=0x1404453c0 symbol=RSON_FreeNode_1404453C0 status=matched name=sub_1404453c0 subsys=rendering
+// Releases the ref-counted key string of an RSON node and frees the node itself.
+// @decomp va=0x1404453c0 symbol=RSON_FreeNode_1404453C0 status=cleaned name=RSON_FreeNode subsys=rendering
 extern "C" void RSON_FreeNode_1404453C0(IAllocator* alloc, RsonNode* node)
 {
     if (!node)
@@ -67,7 +68,8 @@ extern "C" void RSON_FreeNode_1404453C0(IAllocator* alloc, RsonNode* node)
 
 extern "C" void RSON_FormatValue_140444FE0(RsonValue* val, int depth);
 
-// @decomp va=0x140444f50 symbol=RSON_FormatObject_140444F50 status=matched name=sub_140444f50 subsys=rendering
+// Formats up to 6 key/value pairs of an RSON object into the TLS scratch buffer, appending "..." if truncated.
+// @decomp va=0x140444f50 symbol=RSON_FormatObject_140444F50 status=cleaned name=RSON_FormatObject subsys=rendering
 extern "C" void RSON_FormatObject_140444F50(RsonNode* node, int depth)
 {
     TLS_FormatAppend_140437D00("{");
@@ -88,7 +90,8 @@ extern "C" void RSON_FormatObject_140444F50(RsonNode* node, int depth)
 
 extern "C" void RSON_FreeValue_140444890(RsonValue* val, IAllocator* alloc);
 
-// @decomp va=0x1404447e0 symbol=RSON_FreeNodeList_1404447E0 status=matched name=sub_1404447e0 subsys=rendering
+// Reverses an RSON linked list in place and frees each node's value, key string, and storage.
+// @decomp va=0x1404447e0 symbol=RSON_FreeNodeList_1404447E0 status=cleaned name=RSON_FreeNodeList subsys=rendering
 extern "C" void RSON_FreeNodeList_1404447E0(RsonNode** head, IAllocator* alloc)
 {
     RsonNode* cur = *head;
@@ -115,7 +118,8 @@ extern "C" void RSON_FreeNodeList_1404447E0(RsonNode** head, IAllocator* alloc)
     *head = nullptr;
 }
 
-// @decomp va=0x140447dc0 symbol=DumpInt_140447DC0 status=matched name=sub_140447dc0 subsys=rendering
+// Formats a named 64-bit integer for diagnostic dumping, selecting decimal, decimal+hex, or hex-only by magnitude.
+// @decomp va=0x140447dc0 symbol=DumpInt_140447DC0 status=cleaned name=DumpInt subsys=rendering
 extern "C" void DumpInt_140447DC0(void* ctx, const char* name, s64 val)
 {
     s64 absVal = val < 0 ? -val : val;
@@ -136,4 +140,4 @@ extern "C" void DumpInt_140447DC0(void* ctx, const char* name, s64 val)
     }
 }
 
-} // namespace W13Rend2RsonTree
+} // namespace RsonTreeUtils

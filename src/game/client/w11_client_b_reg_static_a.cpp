@@ -3,7 +3,7 @@
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
-namespace W11RegStatus
+namespace ClientStaticScriptRegA
 {
 struct ParamVec
 {
@@ -61,86 +61,86 @@ struct alignas(16) ScriptFuncBindingDyn : ScriptFuncBinding
     ~ScriptFuncBindingDyn();
 };
 
-} // namespace W11RegStatus
+} // namespace ClientStaticScriptRegA
 
-using namespace W11RegStatus;
+using namespace ClientStaticScriptRegA;
 
 extern "C"
 {
     extern void* g_W11RegStatus_VM_14D4151F0;
     extern void* g_W11RegStatus_VM_14D4D9700;
-    void W11RegStatus_utlmem_init(ParamVec* v, int nGrow, s64 nInit);
-    void W11RegStatus_vec_reserve(ParamVec* v, int n);
-    void W11RegStatus_vec_grow(ParamVec* v, s64 num);
-    void W11RegStatus_reg_func(void* vm, void* b, u32 r8, bool r9, bool bFlag);
-    void W11RegStatus_ad_1407A7F70();
-    void W11RegStatus_ad_1407A7FF0();
-    void W11RegStatus_ad_1407A8070();
-    void W11RegStatus_ad_1407A8110();
-    void W11RegStatus_ad_1407AEC60();
-    void W11RegStatus_ad_140845180();
-    void W11RegStatus_ad_1408451E0();
-    void W11RegStatus_ad_140845240();
-    void W11RegStatus_ad_1408452A0();
-    void W11RegStatus_ad_140845300();
-    void W11RegStatus_ad_140845360();
-    void W11RegStatus_ad_1408453C0();
-    void W11RegStatus_ad_140845420();
-    void W11RegStatus_ad_1408454C0();
-    void W11RegStatus_ad_140845530();
-    void W11RegStatus_ad_140845810();
-    void W11RegStatus_ad_140845AF0();
-    void W11RegStatus_ad_140845DD0();
-    void W11RegStatus_ad_140845EC0();
-    void W11RegStatus_ad_140845FB0();
-    void W11RegStatus_ad_1408460A0();
-    void W11RegStatus_ad_140846110();
-    void W11RegStatus_ad_140846190();
-    void W11RegStatus_ad_140847750();
-    void W11RegStatus_ad_1408477A0();
-    void W11RegStatus_ad_140847840();
-    void W11RegStatus_ad_1408478A0();
-    void W11RegStatus_ad_140847900();
-    void W11RegStatus_ad_140847950();
-    void W11RegStatus_ad_1408479A0();
-    void W11RegStatus_ad_1408479E0();
-    void W11RegStatus_ad_140847A20();
-    void W11RegStatus_ad_1408FA3D0();
-    void W11RegStatus_ad_1408FA570();
-    void W11RegStatus_ad_1408FA610();
-    void W11RegStatus_ad_1408FA6B0();
-    void W11RegStatus_ad_1408FA730();
-    void W11RegStatus_ad_1408FA7C0();
-    void W11RegStatus_ad_1408FA850();
-    void W11RegStatus_ad_1408FA8E0();
-    void W11RegStatus_ad_1408FA9B0();
-    void W11RegStatus_ad_1408FAA80();
-    void W11RegStatus_ad_1408FAC10();
-    void W11RegStatus_ad_1408FACF0();
-    void W11RegStatus_ad_1408FAD80();
-    void W11RegStatus_ad_1408FAE20();
-    void W11RegStatus_ad_1408FAEF0();
-    void W11RegStatus_ad_1408FAFC0();
-    void W11RegStatus_ad_1408FB090();
-    void W11RegStatus_ad_1408FB250();
-    void W11RegStatus_ad_1408FB4B0();
-    void W11RegStatus_ad_1408FB540();
-    void W11RegStatus_ad_1408FB620();
-    void W11RegStatus_ad_1408FDEF0();
-    void W11RegStatus_ad_1408FE0F0();
-    void W11RegStatus_ad_1408FE170();
-    void W11RegStatus_ad_1408FE240();
-    void W11RegStatus_ad_1408FE340();
-    void W11RegStatus_ad_1408FE460();
-    void W11RegStatus_ad_1408FE580();
+    void UtlMem_Init(ParamVec* v, int nGrow, s64 nInit);
+    void ScriptVec_Reserve(ParamVec* v, int n);
+    void ScriptVec_Grow(ParamVec* v, s64 num);
+    void Script_RegisterFunc(void* vm, void* b, u32 r8, bool r9, bool bFlag);
+    void Adapter_ClientIsPreCaching();
+    void Adapter_SetLevelNameForLoading();
+    void Adapter_PreCacheLevelDuringVideo();
+    void Adapter_ClientPreCacheLevel();
+    void Adapter_VPKNotifyFile();
+    void Adapter_Origin_ShowInviteFriendsDialog();
+    void Adapter_Origin_IsOverlayAvailable();
+    void Adapter_Origin_IsJoinable();
+    void Adapter_Origin_IsReady();
+    void Adapter_Origin_IsOnline();
+    void Adapter_Origin_IsUpToDate();
+    void Adapter_Origin_IsEnabled();
+    void Adapter_DoInviteToBeFriend();
+    void Adapter_DoInviteToParty();
+    void Adapter_GetTotalPendingPlayersLoading();
+    void Adapter_GetTotalPendingPlayersConnecting();
+    void Adapter_GetTotalPendingPlayersReserved();
+    void Adapter_GetTeamPendingPlayersLoading();
+    void Adapter_GetTeamPendingPlayersConnecting();
+    void Adapter_GetTeamPendingPlayersReserved();
+    void Adapter_IsPartyMember();
+    void Adapter_AmIPartyLeader();
+    void Adapter_GetLobbyType();
+    void Adapter_HasNonFullyInstalledAssetsLoaded();
+    void Adapter_GetGameFullyInstalledProgress();
+    void Adapter_IsGamePartiallyInstalled();
+    void Adapter_IsGameFullyInstalled();
+    void Adapter_SetMatchmakingPlaylist();
+    void Adapter_AreWeMatchmaking();
+    void Adapter_CancelMatchmaking();
+    void Adapter_StopMatchmaking();
+    void Adapter_StartMatchmaking();
+    void Adapter_Dev_DamageDef_GetSettingByKeyField();
+    void Adapter_DamageDef_GetDeathProtection();
+    void Adapter_DamageDef_GetObituary();
+    void Adapter_DamageDef_GetName();
+    void Adapter_DamageDef_GetCount();
+    void Adapter_StatusEffect_RegisterDisabledCallback();
+    void Adapter_StatusEffect_RegisterEnabledCallback();
+    void Adapter_StatusEffect_GetTimeRemaining_IgnorePaused();
+    void Adapter_StatusEffect_GetSeverity_IgnorePaused();
+    void Adapter_StatusEffect_IsPaused();
+    void Adapter_StatusEffect_SetPauseStateForAllOfType();
+    void Adapter_StatusEffect_SetPauseState();
+    void Adapter_StatusEffect_SetDuration();
+    void Adapter_StatusEffect_GetAllSeverity();
+    void Adapter_StatusEffect_GetTimeRemaining();
+    void Adapter_StatusEffect_GetSeverity();
+    void Adapter_StatusEffect_StopAll();
+    void Adapter_StatusEffect_StopAllOfType();
+    void Adapter_StatusEffect_Stop();
+    void Adapter_StatusEffect_AddEndless();
+    void Adapter_StatusEffect_AddTimed();
+    void Adapter_Skydive_CalculateVelocity();
+    void Adapter_Skydive_UpdatePoseParameters();
+    void Adapter_Skydive_UpdatePoseParameterTargets();
+    void Adapter_Skydive_CalculateStrafeAngle();
+    void Adapter_Skydive_CalculateSpeed();
+    void Adapter_Skydive_CalculateYaw();
+    void Adapter_Skydive_CalculatePitch();
 }
 
-void ParamVec::Reserve(int n) { W11RegStatus_vec_reserve(this, n); }
-void ParamVec::Grow(s64 num) { W11RegStatus_vec_grow(this, num); }
+void ParamVec::Reserve(int n) { ScriptVec_Reserve(this, n); }
+void ParamVec::Grow(s64 num) { ScriptVec_Grow(this, num); }
 
 ScriptFuncBindingDyn::ScriptFuncBindingDyn()
 {
-    W11RegStatus_utlmem_init(&m_ParamVec, 0, 0);
+    UtlMem_Init(&m_ParamVec, 0, 0);
     m_ParamVec.m_Size = 0;
     _mm_store_si128(reinterpret_cast<__m128i*>(&m_pszDescription), _mm_setzero_si128());
     m_pszFunction = nullptr;
@@ -152,7 +152,7 @@ ScriptFuncBindingDyn::ScriptFuncBindingDyn()
     m_nParamCount = 0;
 }
 
-// @decomp va=0x14089ec20 symbol=RegisterStatusEffectScriptFuncs_14089EC20 status=matched name=sub_14089ec20 subsys=client_entities
+// @decomp va=0x14089ec20 symbol=RegisterStatusEffectScriptFuncs_14089EC20 status=cleaned name=RegisterStatusEffectScriptFuncs subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* vm)
 {
     {
@@ -174,8 +174,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_0.m_ParamVec.AddToTail(1);
         s_bind_0.m_ParamVec.AddToTail(1);
         s_bind_0.m_ParamVec.AddToTail(1);
-        s_bind_0.m_pAdapter = (void*)&W11RegStatus_ad_1408FB620;
-        W11RegStatus_reg_func(vm, &s_bind_0, 0, false, false);
+        s_bind_0.m_pAdapter = (void*)&Adapter_StatusEffect_AddTimed;
+        Script_RegisterFunc(vm, &s_bind_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -194,8 +194,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_1.m_ParamVec.AddToTail(13);
         s_bind_1.m_ParamVec.AddToTail(5);
         s_bind_1.m_ParamVec.AddToTail(1);
-        s_bind_1.m_pAdapter = (void*)&W11RegStatus_ad_1408FB540;
-        W11RegStatus_reg_func(vm, &s_bind_1, 0, false, false);
+        s_bind_1.m_pAdapter = (void*)&Adapter_StatusEffect_AddEndless;
+        Script_RegisterFunc(vm, &s_bind_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_2;
@@ -213,8 +213,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_2.m_ParamVec.SetCount(2);
         s_bind_2.m_ParamVec.AddToTail(13);
         s_bind_2.m_ParamVec.AddToTail(5);
-        s_bind_2.m_pAdapter = (void*)&W11RegStatus_ad_1408FB4B0;
-        W11RegStatus_reg_func(vm, &s_bind_2, 0, false, false);
+        s_bind_2.m_pAdapter = (void*)&Adapter_StatusEffect_Stop;
+        Script_RegisterFunc(vm, &s_bind_2, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_3;
@@ -232,8 +232,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_3.m_ParamVec.SetCount(2);
         s_bind_3.m_ParamVec.AddToTail(13);
         s_bind_3.m_ParamVec.AddToTail(5);
-        s_bind_3.m_pAdapter = (void*)&W11RegStatus_ad_1408FB250;
-        W11RegStatus_reg_func(vm, &s_bind_3, 0, false, false);
+        s_bind_3.m_pAdapter = (void*)&Adapter_StatusEffect_StopAllOfType;
+        Script_RegisterFunc(vm, &s_bind_3, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_4;
@@ -249,8 +249,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_4.m_nFlags = 0;
         s_bind_4.m_ParamVec.SetCount(1);
         s_bind_4.m_ParamVec.AddToTail(13);
-        s_bind_4.m_pAdapter = (void*)&W11RegStatus_ad_1408FB090;
-        W11RegStatus_reg_func(vm, &s_bind_4, 0, false, false);
+        s_bind_4.m_pAdapter = (void*)&Adapter_StatusEffect_StopAll;
+        Script_RegisterFunc(vm, &s_bind_4, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_5;
@@ -268,8 +268,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_5.m_ParamVec.SetCount(2);
         s_bind_5.m_ParamVec.AddToTail(13);
         s_bind_5.m_ParamVec.AddToTail(5);
-        s_bind_5.m_pAdapter = (void*)&W11RegStatus_ad_1408FAFC0;
-        W11RegStatus_reg_func(vm, &s_bind_5, 0, false, false);
+        s_bind_5.m_pAdapter = (void*)&Adapter_StatusEffect_GetSeverity;
+        Script_RegisterFunc(vm, &s_bind_5, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_6;
@@ -287,8 +287,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_6.m_ParamVec.SetCount(2);
         s_bind_6.m_ParamVec.AddToTail(13);
         s_bind_6.m_ParamVec.AddToTail(5);
-        s_bind_6.m_pAdapter = (void*)&W11RegStatus_ad_1408FAEF0;
-        W11RegStatus_reg_func(vm, &s_bind_6, 0, false, false);
+        s_bind_6.m_pAdapter = (void*)&Adapter_StatusEffect_GetTimeRemaining;
+        Script_RegisterFunc(vm, &s_bind_6, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_7;
@@ -305,8 +305,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_7.m_nReturnType = 36;
         s_bind_7.m_ParamVec.SetCount(1);
         s_bind_7.m_ParamVec.AddToTail(13);
-        s_bind_7.m_pAdapter = (void*)&W11RegStatus_ad_1408FAE20;
-        W11RegStatus_reg_func(vm, &s_bind_7, 0, false, false);
+        s_bind_7.m_pAdapter = (void*)&Adapter_StatusEffect_GetAllSeverity;
+        Script_RegisterFunc(vm, &s_bind_7, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_8;
@@ -325,8 +325,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_8.m_ParamVec.AddToTail(13);
         s_bind_8.m_ParamVec.AddToTail(5);
         s_bind_8.m_ParamVec.AddToTail(1);
-        s_bind_8.m_pAdapter = (void*)&W11RegStatus_ad_1408FAD80;
-        W11RegStatus_reg_func(vm, &s_bind_8, 0, false, false);
+        s_bind_8.m_pAdapter = (void*)&Adapter_StatusEffect_SetDuration;
+        Script_RegisterFunc(vm, &s_bind_8, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_9;
@@ -345,8 +345,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_9.m_ParamVec.AddToTail(13);
         s_bind_9.m_ParamVec.AddToTail(5);
         s_bind_9.m_ParamVec.AddToTail(6);
-        s_bind_9.m_pAdapter = (void*)&W11RegStatus_ad_1408FACF0;
-        W11RegStatus_reg_func(vm, &s_bind_9, 0, false, false);
+        s_bind_9.m_pAdapter = (void*)&Adapter_StatusEffect_SetPauseState;
+        Script_RegisterFunc(vm, &s_bind_9, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_10;
@@ -365,8 +365,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_10.m_ParamVec.AddToTail(13);
         s_bind_10.m_ParamVec.AddToTail(5);
         s_bind_10.m_ParamVec.AddToTail(6);
-        s_bind_10.m_pAdapter = (void*)&W11RegStatus_ad_1408FAC10;
-        W11RegStatus_reg_func(vm, &s_bind_10, 0, false, false);
+        s_bind_10.m_pAdapter = (void*)&Adapter_StatusEffect_SetPauseStateForAllOfType;
+        Script_RegisterFunc(vm, &s_bind_10, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_11;
@@ -384,8 +384,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_11.m_ParamVec.SetCount(2);
         s_bind_11.m_ParamVec.AddToTail(13);
         s_bind_11.m_ParamVec.AddToTail(5);
-        s_bind_11.m_pAdapter = (void*)&W11RegStatus_ad_1408FAA80;
-        W11RegStatus_reg_func(vm, &s_bind_11, 0, false, false);
+        s_bind_11.m_pAdapter = (void*)&Adapter_StatusEffect_IsPaused;
+        Script_RegisterFunc(vm, &s_bind_11, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_12;
@@ -403,8 +403,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_12.m_ParamVec.SetCount(2);
         s_bind_12.m_ParamVec.AddToTail(13);
         s_bind_12.m_ParamVec.AddToTail(5);
-        s_bind_12.m_pAdapter = (void*)&W11RegStatus_ad_1408FA9B0;
-        W11RegStatus_reg_func(vm, &s_bind_12, 0, false, false);
+        s_bind_12.m_pAdapter = (void*)&Adapter_StatusEffect_GetSeverity_IgnorePaused;
+        Script_RegisterFunc(vm, &s_bind_12, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_13;
@@ -422,8 +422,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_13.m_ParamVec.SetCount(2);
         s_bind_13.m_ParamVec.AddToTail(13);
         s_bind_13.m_ParamVec.AddToTail(5);
-        s_bind_13.m_pAdapter = (void*)&W11RegStatus_ad_1408FA8E0;
-        W11RegStatus_reg_func(vm, &s_bind_13, 0, false, false);
+        s_bind_13.m_pAdapter = (void*)&Adapter_StatusEffect_GetTimeRemaining_IgnorePaused;
+        Script_RegisterFunc(vm, &s_bind_13, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_14;
@@ -440,8 +440,8 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_14.m_ParamVec.SetCount(2);
         s_bind_14.m_ParamVec.AddToTail(5);
         s_bind_14.m_ParamVec.AddToTail(35);
-        s_bind_14.m_pAdapter = (void*)&W11RegStatus_ad_1408FA850;
-        W11RegStatus_reg_func(vm, &s_bind_14, 0, false, false);
+        s_bind_14.m_pAdapter = (void*)&Adapter_StatusEffect_RegisterEnabledCallback;
+        Script_RegisterFunc(vm, &s_bind_14, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_15;
@@ -458,12 +458,12 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_15.m_ParamVec.SetCount(2);
         s_bind_15.m_ParamVec.AddToTail(5);
         s_bind_15.m_ParamVec.AddToTail(35);
-        s_bind_15.m_pAdapter = (void*)&W11RegStatus_ad_1408FA7C0;
-        W11RegStatus_reg_func(vm, &s_bind_15, 0, false, false);
+        s_bind_15.m_pAdapter = (void*)&Adapter_StatusEffect_RegisterDisabledCallback;
+        Script_RegisterFunc(vm, &s_bind_15, 0, false, false);
     }
 }
 
-// @decomp va=0x140874880 symbol=RegisterClientScriptFuncs_140874880 status=matched name=sub_140874880 subsys=client_entities
+// @decomp va=0x140874880 symbol=RegisterClientScriptFuncs_140874880 status=cleaned name=RegisterClientScriptFuncs_874880 subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
 {
     {
@@ -484,8 +484,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
         s_bind_0.m_ParamVec.AddToTail(3);
         s_bind_0.m_ParamVec.AddToTail(1);
         s_bind_0.m_ParamVec.AddToTail(1);
-        s_bind_0.m_pAdapter = (void*)&W11RegStatus_ad_1408FE580;
-        W11RegStatus_reg_func(vm, &s_bind_0, 0, false, false);
+        s_bind_0.m_pAdapter = (void*)&Adapter_Skydive_CalculatePitch;
+        Script_RegisterFunc(vm, &s_bind_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -506,8 +506,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
         s_bind_1.m_ParamVec.AddToTail(1);
         s_bind_1.m_ParamVec.AddToTail(1);
         s_bind_1.m_ParamVec.AddToTail(1);
-        s_bind_1.m_pAdapter = (void*)&W11RegStatus_ad_1408FE460;
-        W11RegStatus_reg_func(vm, &s_bind_1, 0, false, false);
+        s_bind_1.m_pAdapter = (void*)&Adapter_Skydive_CalculateYaw;
+        Script_RegisterFunc(vm, &s_bind_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_2;
@@ -528,8 +528,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
         s_bind_2.m_ParamVec.AddToTail(1);
         s_bind_2.m_ParamVec.AddToTail(1);
         s_bind_2.m_ParamVec.AddToTail(1);
-        s_bind_2.m_pAdapter = (void*)&W11RegStatus_ad_1408FE340;
-        W11RegStatus_reg_func(vm, &s_bind_2, 0, false, false);
+        s_bind_2.m_pAdapter = (void*)&Adapter_Skydive_CalculateSpeed;
+        Script_RegisterFunc(vm, &s_bind_2, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_3;
@@ -549,8 +549,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
         s_bind_3.m_ParamVec.AddToTail(1);
         s_bind_3.m_ParamVec.AddToTail(1);
         s_bind_3.m_ParamVec.AddToTail(1);
-        s_bind_3.m_pAdapter = (void*)&W11RegStatus_ad_1408FE240;
-        W11RegStatus_reg_func(vm, &s_bind_3, 0, false, false);
+        s_bind_3.m_pAdapter = (void*)&Adapter_Skydive_CalculateStrafeAngle;
+        Script_RegisterFunc(vm, &s_bind_3, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_4;
@@ -570,8 +570,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
         s_bind_4.m_ParamVec.AddToTail(1);
         s_bind_4.m_ParamVec.AddToTail(1);
         s_bind_4.m_ParamVec.AddToTail(1);
-        s_bind_4.m_pAdapter = (void*)&W11RegStatus_ad_1408FE170;
-        W11RegStatus_reg_func(vm, &s_bind_4, 0, false, false);
+        s_bind_4.m_pAdapter = (void*)&Adapter_Skydive_UpdatePoseParameterTargets;
+        Script_RegisterFunc(vm, &s_bind_4, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_5;
@@ -588,8 +588,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
         s_bind_5.m_ParamVec.SetCount(2);
         s_bind_5.m_ParamVec.AddToTail(13);
         s_bind_5.m_ParamVec.AddToTail(1);
-        s_bind_5.m_pAdapter = (void*)&W11RegStatus_ad_1408FE0F0;
-        W11RegStatus_reg_func(vm, &s_bind_5, 0, false, false);
+        s_bind_5.m_pAdapter = (void*)&Adapter_Skydive_UpdatePoseParameters;
+        Script_RegisterFunc(vm, &s_bind_5, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_6;
@@ -614,12 +614,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
         s_bind_6.m_ParamVec.AddToTail(1);
         s_bind_6.m_ParamVec.AddToTail(1);
         s_bind_6.m_ParamVec.AddToTail(1);
-        s_bind_6.m_pAdapter = (void*)&W11RegStatus_ad_1408FDEF0;
-        W11RegStatus_reg_func(vm, &s_bind_6, 0, false, false);
+        s_bind_6.m_pAdapter = (void*)&Adapter_Skydive_CalculateVelocity;
+        Script_RegisterFunc(vm, &s_bind_6, 0, false, false);
     }
 }
 
-// @decomp va=0x140833ea0 symbol=RegisterClientScriptFuncs_140833EA0 status=matched name=sub_140833ea0 subsys=client_entities
+// @decomp va=0x140833ea0 symbol=RegisterClientScriptFuncs_140833EA0 status=cleaned name=RegisterClientScriptFuncs_833EA0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
 {
     {
@@ -635,8 +635,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_0.m_pszReturnType = nullptr;
         s_bind_0.m_pszArgTypes = nullptr;
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_pAdapter = (void*)&W11RegStatus_ad_140846190;
-        W11RegStatus_reg_func(vm, &s_bind_0, 0, false, false);
+        s_bind_0.m_pAdapter = (void*)&Adapter_GetLobbyType;
+        Script_RegisterFunc(vm, &s_bind_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -651,8 +651,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_1.m_pszArgTypes = nullptr;
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 6;
-        s_bind_1.m_pAdapter = (void*)&W11RegStatus_ad_140846110;
-        W11RegStatus_reg_func(vm, &s_bind_1, 0, false, false);
+        s_bind_1.m_pAdapter = (void*)&Adapter_AmIPartyLeader;
+        Script_RegisterFunc(vm, &s_bind_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_2;
@@ -669,8 +669,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_2.m_nReturnType = 6;
         s_bind_2.m_ParamVec.SetCount(1);
         s_bind_2.m_ParamVec.AddToTail(13);
-        s_bind_2.m_pAdapter = (void*)&W11RegStatus_ad_1408460A0;
-        W11RegStatus_reg_func(vm, &s_bind_2, 0, false, false);
+        s_bind_2.m_pAdapter = (void*)&Adapter_IsPartyMember;
+        Script_RegisterFunc(vm, &s_bind_2, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_3;
@@ -687,8 +687,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_3.m_nReturnType = 5;
         s_bind_3.m_ParamVec.SetCount(1);
         s_bind_3.m_ParamVec.AddToTail(5);
-        s_bind_3.m_pAdapter = (void*)&W11RegStatus_ad_140845FB0;
-        W11RegStatus_reg_func(vm, &s_bind_3, 0, false, false);
+        s_bind_3.m_pAdapter = (void*)&Adapter_GetTeamPendingPlayersReserved;
+        Script_RegisterFunc(vm, &s_bind_3, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_4;
@@ -705,8 +705,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_4.m_nReturnType = 5;
         s_bind_4.m_ParamVec.SetCount(1);
         s_bind_4.m_ParamVec.AddToTail(5);
-        s_bind_4.m_pAdapter = (void*)&W11RegStatus_ad_140845EC0;
-        W11RegStatus_reg_func(vm, &s_bind_4, 0, false, false);
+        s_bind_4.m_pAdapter = (void*)&Adapter_GetTeamPendingPlayersConnecting;
+        Script_RegisterFunc(vm, &s_bind_4, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_5;
@@ -723,8 +723,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_5.m_nReturnType = 5;
         s_bind_5.m_ParamVec.SetCount(1);
         s_bind_5.m_ParamVec.AddToTail(5);
-        s_bind_5.m_pAdapter = (void*)&W11RegStatus_ad_140845DD0;
-        W11RegStatus_reg_func(vm, &s_bind_5, 0, false, false);
+        s_bind_5.m_pAdapter = (void*)&Adapter_GetTeamPendingPlayersLoading;
+        Script_RegisterFunc(vm, &s_bind_5, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_6;
@@ -739,8 +739,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_6.m_pszArgTypes = nullptr;
         s_bind_6.m_nFlags = 0;
         s_bind_6.m_nReturnType = 5;
-        s_bind_6.m_pAdapter = (void*)&W11RegStatus_ad_140845AF0;
-        W11RegStatus_reg_func(vm, &s_bind_6, 0, false, false);
+        s_bind_6.m_pAdapter = (void*)&Adapter_GetTotalPendingPlayersReserved;
+        Script_RegisterFunc(vm, &s_bind_6, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_7;
@@ -755,8 +755,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_7.m_pszArgTypes = nullptr;
         s_bind_7.m_nFlags = 0;
         s_bind_7.m_nReturnType = 5;
-        s_bind_7.m_pAdapter = (void*)&W11RegStatus_ad_140845810;
-        W11RegStatus_reg_func(vm, &s_bind_7, 0, false, false);
+        s_bind_7.m_pAdapter = (void*)&Adapter_GetTotalPendingPlayersConnecting;
+        Script_RegisterFunc(vm, &s_bind_7, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_8;
@@ -771,8 +771,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_8.m_pszArgTypes = nullptr;
         s_bind_8.m_nFlags = 0;
         s_bind_8.m_nReturnType = 5;
-        s_bind_8.m_pAdapter = (void*)&W11RegStatus_ad_140845530;
-        W11RegStatus_reg_func(vm, &s_bind_8, 0, false, false);
+        s_bind_8.m_pAdapter = (void*)&Adapter_GetTotalPendingPlayersLoading;
+        Script_RegisterFunc(vm, &s_bind_8, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_9;
@@ -789,8 +789,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_9.m_nReturnType = 6;
         s_bind_9.m_ParamVec.SetCount(1);
         s_bind_9.m_ParamVec.AddToTail(35);
-        s_bind_9.m_pAdapter = (void*)&W11RegStatus_ad_1408454C0;
-        W11RegStatus_reg_func(vm, &s_bind_9, 0, false, false);
+        s_bind_9.m_pAdapter = (void*)&Adapter_DoInviteToParty;
+        Script_RegisterFunc(vm, &s_bind_9, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_10;
@@ -807,12 +807,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_10.m_nReturnType = 6;
         s_bind_10.m_ParamVec.SetCount(1);
         s_bind_10.m_ParamVec.AddToTail(34);
-        s_bind_10.m_pAdapter = (void*)&W11RegStatus_ad_140845420;
-        W11RegStatus_reg_func(vm, &s_bind_10, 0, false, false);
+        s_bind_10.m_pAdapter = (void*)&Adapter_DoInviteToBeFriend;
+        Script_RegisterFunc(vm, &s_bind_10, 0, false, false);
     }
 }
 
-// @decomp va=0x1408a36d0 symbol=RegisterClientScriptFuncs_1408A36D0 status=matched name=sub_1408a36d0 subsys=client_entities
+// @decomp va=0x1408a36d0 symbol=RegisterClientScriptFuncs_1408A36D0 status=cleaned name=RegisterClientScriptFuncs_8A36D0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408A36D0()
 {
     void* vm = g_W11RegStatus_VM_14D4D9700;
@@ -829,8 +829,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408A36D0()
         s_bind_0.m_pszReturnType = nullptr;
         s_bind_0.m_pszArgTypes = nullptr;
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_pAdapter = (void*)&W11RegStatus_ad_1408FA730;
-        W11RegStatus_reg_func(vm, &s_bind_0, 0, false, false);
+        s_bind_0.m_pAdapter = (void*)&Adapter_DamageDef_GetCount;
+        Script_RegisterFunc(vm, &s_bind_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -847,8 +847,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408A36D0()
         s_bind_1.m_nReturnType = 34;
         s_bind_1.m_ParamVec.SetCount(1);
         s_bind_1.m_ParamVec.AddToTail(5);
-        s_bind_1.m_pAdapter = (void*)&W11RegStatus_ad_1408FA6B0;
-        W11RegStatus_reg_func(vm, &s_bind_1, 0, false, false);
+        s_bind_1.m_pAdapter = (void*)&Adapter_DamageDef_GetName;
+        Script_RegisterFunc(vm, &s_bind_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_2;
@@ -865,8 +865,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408A36D0()
         s_bind_2.m_nReturnType = 34;
         s_bind_2.m_ParamVec.SetCount(1);
         s_bind_2.m_ParamVec.AddToTail(5);
-        s_bind_2.m_pAdapter = (void*)&W11RegStatus_ad_1408FA610;
-        W11RegStatus_reg_func(vm, &s_bind_2, 0, false, false);
+        s_bind_2.m_pAdapter = (void*)&Adapter_DamageDef_GetObituary;
+        Script_RegisterFunc(vm, &s_bind_2, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_3;
@@ -883,8 +883,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408A36D0()
         s_bind_3.m_nReturnType = 6;
         s_bind_3.m_ParamVec.SetCount(1);
         s_bind_3.m_ParamVec.AddToTail(5);
-        s_bind_3.m_pAdapter = (void*)&W11RegStatus_ad_1408FA570;
-        W11RegStatus_reg_func(vm, &s_bind_3, 0, false, false);
+        s_bind_3.m_pAdapter = (void*)&Adapter_DamageDef_GetDeathProtection;
+        Script_RegisterFunc(vm, &s_bind_3, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_4;
@@ -902,12 +902,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408A36D0()
         s_bind_4.m_ParamVec.SetCount(2);
         s_bind_4.m_ParamVec.AddToTail(5);
         s_bind_4.m_ParamVec.AddToTail(34);
-        s_bind_4.m_pAdapter = (void*)&W11RegStatus_ad_1408FA3D0;
-        W11RegStatus_reg_func(vm, &s_bind_4, 0, false, false);
+        s_bind_4.m_pAdapter = (void*)&Adapter_Dev_DamageDef_GetSettingByKeyField;
+        Script_RegisterFunc(vm, &s_bind_4, 0, false, false);
     }
 }
 
-// @decomp va=0x140834a00 symbol=RegisterClientScriptFuncs_140834A00 status=matched name=sub_140834a00 subsys=client_entities
+// @decomp va=0x140834a00 symbol=RegisterClientScriptFuncs_140834A00 status=cleaned name=RegisterClientScriptFuncs_834A00 subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
 {
     {
@@ -923,8 +923,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
         s_bind_0.m_pszReturnType = nullptr;
         s_bind_0.m_pszArgTypes = nullptr;
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_pAdapter = (void*)&W11RegStatus_ad_1408453C0;
-        W11RegStatus_reg_func(vm, &s_bind_0, 0, false, false);
+        s_bind_0.m_pAdapter = (void*)&Adapter_Origin_IsEnabled;
+        Script_RegisterFunc(vm, &s_bind_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -939,8 +939,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
         s_bind_1.m_pszArgTypes = nullptr;
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 6;
-        s_bind_1.m_pAdapter = (void*)&W11RegStatus_ad_140845360;
-        W11RegStatus_reg_func(vm, &s_bind_1, 0, false, false);
+        s_bind_1.m_pAdapter = (void*)&Adapter_Origin_IsUpToDate;
+        Script_RegisterFunc(vm, &s_bind_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_2;
@@ -955,8 +955,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
         s_bind_2.m_pszArgTypes = nullptr;
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_nReturnType = 6;
-        s_bind_2.m_pAdapter = (void*)&W11RegStatus_ad_140845300;
-        W11RegStatus_reg_func(vm, &s_bind_2, 0, false, false);
+        s_bind_2.m_pAdapter = (void*)&Adapter_Origin_IsOnline;
+        Script_RegisterFunc(vm, &s_bind_2, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_3;
@@ -971,8 +971,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
         s_bind_3.m_pszArgTypes = nullptr;
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 6;
-        s_bind_3.m_pAdapter = (void*)&W11RegStatus_ad_1408452A0;
-        W11RegStatus_reg_func(vm, &s_bind_3, 0, false, false);
+        s_bind_3.m_pAdapter = (void*)&Adapter_Origin_IsReady;
+        Script_RegisterFunc(vm, &s_bind_3, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_4;
@@ -987,8 +987,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
         s_bind_4.m_pszArgTypes = nullptr;
         s_bind_4.m_nFlags = 0;
         s_bind_4.m_nReturnType = 6;
-        s_bind_4.m_pAdapter = (void*)&W11RegStatus_ad_140845240;
-        W11RegStatus_reg_func(vm, &s_bind_4, 0, false, false);
+        s_bind_4.m_pAdapter = (void*)&Adapter_Origin_IsJoinable;
+        Script_RegisterFunc(vm, &s_bind_4, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_5;
@@ -1003,8 +1003,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
         s_bind_5.m_pszArgTypes = nullptr;
         s_bind_5.m_nFlags = 0;
         s_bind_5.m_nReturnType = 6;
-        s_bind_5.m_pAdapter = (void*)&W11RegStatus_ad_1408451E0;
-        W11RegStatus_reg_func(vm, &s_bind_5, 0, false, false);
+        s_bind_5.m_pAdapter = (void*)&Adapter_Origin_IsOverlayAvailable;
+        Script_RegisterFunc(vm, &s_bind_5, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_6;
@@ -1019,12 +1019,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
         s_bind_6.m_pszArgTypes = nullptr;
         s_bind_6.m_nFlags = 0;
         s_bind_6.m_nReturnType = 6;
-        s_bind_6.m_pAdapter = (void*)&W11RegStatus_ad_140845180;
-        W11RegStatus_reg_func(vm, &s_bind_6, 0, false, false);
+        s_bind_6.m_pAdapter = (void*)&Adapter_Origin_ShowInviteFriendsDialog;
+        Script_RegisterFunc(vm, &s_bind_6, 0, false, false);
     }
 }
 
-// @decomp va=0x1407a01e0 symbol=RegisterClientScriptFuncs_1407A01E0 status=matched name=sub_1407a01e0 subsys=client_entities
+// @decomp va=0x1407a01e0 symbol=RegisterClientScriptFuncs_1407A01E0 status=cleaned name=RegisterClientScriptFuncs_7A01E0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1407A01E0()
 {
     void* vm = g_W11RegStatus_VM_14D4151F0;
@@ -1042,8 +1042,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1407A01E0()
         s_bind_0.m_nFlags = 0;
         s_bind_0.m_ParamVec.SetCount(1);
         s_bind_0.m_ParamVec.AddToTail(34);
-        s_bind_0.m_pAdapter = (void*)&W11RegStatus_ad_1407A8110;
-        W11RegStatus_reg_func(vm, &s_bind_0, 0, false, false);
+        s_bind_0.m_pAdapter = (void*)&Adapter_ClientPreCacheLevel;
+        Script_RegisterFunc(vm, &s_bind_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -1059,8 +1059,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1407A01E0()
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_ParamVec.SetCount(1);
         s_bind_1.m_ParamVec.AddToTail(34);
-        s_bind_1.m_pAdapter = (void*)&W11RegStatus_ad_1407A8070;
-        W11RegStatus_reg_func(vm, &s_bind_1, 0, false, false);
+        s_bind_1.m_pAdapter = (void*)&Adapter_PreCacheLevelDuringVideo;
+        Script_RegisterFunc(vm, &s_bind_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_2;
@@ -1076,8 +1076,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1407A01E0()
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_ParamVec.SetCount(1);
         s_bind_2.m_ParamVec.AddToTail(34);
-        s_bind_2.m_pAdapter = (void*)&W11RegStatus_ad_1407A7FF0;
-        W11RegStatus_reg_func(vm, &s_bind_2, 0, false, false);
+        s_bind_2.m_pAdapter = (void*)&Adapter_SetLevelNameForLoading;
+        Script_RegisterFunc(vm, &s_bind_2, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_3;
@@ -1092,8 +1092,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1407A01E0()
         s_bind_3.m_pszArgTypes = nullptr;
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 6;
-        s_bind_3.m_pAdapter = (void*)&W11RegStatus_ad_1407A7F70;
-        W11RegStatus_reg_func(vm, &s_bind_3, 0, false, false);
+        s_bind_3.m_pAdapter = (void*)&Adapter_ClientIsPreCaching;
+        Script_RegisterFunc(vm, &s_bind_3, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_4;
@@ -1109,12 +1109,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1407A01E0()
         s_bind_4.m_nFlags = 0;
         s_bind_4.m_ParamVec.SetCount(1);
         s_bind_4.m_ParamVec.AddToTail(34);
-        s_bind_4.m_pAdapter = (void*)&W11RegStatus_ad_1407AEC60;
-        W11RegStatus_reg_func(vm, &s_bind_4, 0, false, false);
+        s_bind_4.m_pAdapter = (void*)&Adapter_VPKNotifyFile;
+        Script_RegisterFunc(vm, &s_bind_4, 0, false, false);
     }
 }
 
-// @decomp va=0x140830850 symbol=RegisterClientScriptFuncs_140830850 status=matched name=sub_140830850 subsys=client_entities
+// @decomp va=0x140830850 symbol=RegisterClientScriptFuncs_140830850 status=cleaned name=RegisterClientScriptFuncs_830850 subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830850(void* vm)
 {
     {
@@ -1131,8 +1131,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830850(void* vm)
         s_bind_0.m_nFlags = 0;
         s_bind_0.m_ParamVec.SetCount(1);
         s_bind_0.m_ParamVec.AddToTail(34);
-        s_bind_0.m_pAdapter = (void*)&W11RegStatus_ad_140847A20;
-        W11RegStatus_reg_func(vm, &s_bind_0, 0, false, false);
+        s_bind_0.m_pAdapter = (void*)&Adapter_StartMatchmaking;
+        Script_RegisterFunc(vm, &s_bind_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -1146,8 +1146,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830850(void* vm)
         s_bind_1.m_pszReturnType = nullptr;
         s_bind_1.m_pszArgTypes = nullptr;
         s_bind_1.m_nFlags = 0;
-        s_bind_1.m_pAdapter = (void*)&W11RegStatus_ad_1408479E0;
-        W11RegStatus_reg_func(vm, &s_bind_1, 0, false, false);
+        s_bind_1.m_pAdapter = (void*)&Adapter_StopMatchmaking;
+        Script_RegisterFunc(vm, &s_bind_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_2;
@@ -1161,8 +1161,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830850(void* vm)
         s_bind_2.m_pszReturnType = nullptr;
         s_bind_2.m_pszArgTypes = nullptr;
         s_bind_2.m_nFlags = 0;
-        s_bind_2.m_pAdapter = (void*)&W11RegStatus_ad_1408479A0;
-        W11RegStatus_reg_func(vm, &s_bind_2, 0, false, false);
+        s_bind_2.m_pAdapter = (void*)&Adapter_CancelMatchmaking;
+        Script_RegisterFunc(vm, &s_bind_2, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_3;
@@ -1177,8 +1177,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830850(void* vm)
         s_bind_3.m_pszArgTypes = nullptr;
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 6;
-        s_bind_3.m_pAdapter = (void*)&W11RegStatus_ad_140847950;
-        W11RegStatus_reg_func(vm, &s_bind_3, 0, false, false);
+        s_bind_3.m_pAdapter = (void*)&Adapter_AreWeMatchmaking;
+        Script_RegisterFunc(vm, &s_bind_3, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_4;
@@ -1194,12 +1194,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830850(void* vm)
         s_bind_4.m_nFlags = 0;
         s_bind_4.m_ParamVec.SetCount(1);
         s_bind_4.m_ParamVec.AddToTail(34);
-        s_bind_4.m_pAdapter = (void*)&W11RegStatus_ad_140847900;
-        W11RegStatus_reg_func(vm, &s_bind_4, 0, false, false);
+        s_bind_4.m_pAdapter = (void*)&Adapter_SetMatchmakingPlaylist;
+        Script_RegisterFunc(vm, &s_bind_4, 0, false, false);
     }
 }
 
-// @decomp va=0x140830d20 symbol=RegisterClientScriptFuncs_140830D20 status=matched name=sub_140830d20 subsys=client_entities
+// @decomp va=0x140830d20 symbol=RegisterClientScriptFuncs_140830D20 status=cleaned name=RegisterClientScriptFuncs_830D20 subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830D20(void* vm)
 {
     {
@@ -1215,8 +1215,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830D20(void* vm)
         s_bind_0.m_pszReturnType = "bool";
         s_bind_0.m_pszArgTypes = "";
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_pAdapter = (void*)&W11RegStatus_ad_1408478A0;
-        W11RegStatus_reg_func(vm, &s_bind_0, 0, false, false);
+        s_bind_0.m_pAdapter = (void*)&Adapter_IsGameFullyInstalled;
+        Script_RegisterFunc(vm, &s_bind_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -1231,8 +1231,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830D20(void* vm)
         s_bind_1.m_pszArgTypes = "";
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 6;
-        s_bind_1.m_pAdapter = (void*)&W11RegStatus_ad_140847840;
-        W11RegStatus_reg_func(vm, &s_bind_1, 0, false, false);
+        s_bind_1.m_pAdapter = (void*)&Adapter_IsGamePartiallyInstalled;
+        Script_RegisterFunc(vm, &s_bind_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_2;
@@ -1247,8 +1247,8 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830D20(void* vm)
         s_bind_2.m_pszArgTypes = "";
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_nReturnType = 1;
-        s_bind_2.m_pAdapter = (void*)&W11RegStatus_ad_1408477A0;
-        W11RegStatus_reg_func(vm, &s_bind_2, 0, false, false);
+        s_bind_2.m_pAdapter = (void*)&Adapter_GetGameFullyInstalledProgress;
+        Script_RegisterFunc(vm, &s_bind_2, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_3;
@@ -1263,7 +1263,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830D20(void* vm)
         s_bind_3.m_pszArgTypes = "";
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 6;
-        s_bind_3.m_pAdapter = (void*)&W11RegStatus_ad_140847750;
-        W11RegStatus_reg_func(vm, &s_bind_3, 0, false, false);
+        s_bind_3.m_pAdapter = (void*)&Adapter_HasNonFullyInstalledAssetsLoaded;
+        Script_RegisterFunc(vm, &s_bind_3, 0, false, false);
     }
 }

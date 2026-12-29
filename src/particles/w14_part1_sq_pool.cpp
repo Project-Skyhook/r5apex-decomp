@@ -4,14 +4,14 @@
 #include <intrin.h>
 #include <cstring>
 
-struct SQRefObjW14
+struct SQRefObj
 {
     virtual void v0() = 0;
     virtual void Release() = 0; // +0x08
     u32 m_nRefCount;            // +0x08
 };
 
-struct SQValW14
+struct SQObjVal
 {
     union { u64 m_Tag; u32 m_Type; };
     union
@@ -19,24 +19,24 @@ struct SQValW14
         s64 m_Raw;
         s32 m_Integer;
         f32 m_Float;
-        SQRefObjW14* m_pRef;
+        SQRefObj* m_pRef;
     };
 };
 
-static FORCEINLINE void SQDecRefW14(SQRefObjW14* pObj)
+static FORCEINLINE void SQDecRef(SQRefObj* pObj)
 {
     _addcarry_u32(0, pObj->m_nRefCount, 0xffffffffu, &pObj->m_nRefCount);
     if (!pObj->m_nRefCount)
         pObj->Release();
 }
 
-static FORCEINLINE void SQAssignSlotW14(SQValW14* pDst, const SQValW14& src)
+static FORCEINLINE void SQAssignSlot(SQObjVal* pDst, const SQObjVal& src)
 {
     if (pDst->m_Type & 0x08000000)
     {
-        SQRefObjW14* pOld = pDst->m_pRef;
+        SQRefObj* pOld = pDst->m_pRef;
         *pDst = src;
-        SQDecRefW14(pOld);
+        SQDecRef(pOld);
     }
     else
     {
@@ -44,39 +44,40 @@ static FORCEINLINE void SQAssignSlotW14(SQValW14* pDst, const SQValW14& src)
     }
 }
 
-struct SQVMBaseW14
+struct SQVMBase
 {
     u8 _pad00[0x54];
     s32 m_nStackBase;        // +0x54
-    SQValW14* m_pArgs;       // +0x58
+    SQObjVal* m_pArgs;       // +0x58
     u8* m_pSS;               // +0x60
     u8 _pad68[0x10];
     u32 m_nTop;              // +0x78
     u8 _pad7c[0x0c];
-    SQValW14* m_pStack;      // +0x88
+    SQObjVal* m_pStack;      // +0x88
 };
 
 extern "C" {
-extern s32 sub_1410651e0(SQVMBaseW14* pVM, const char* pMsg);
+extern s32 sub_1410651e0(SQVMBase* pVM, const char* pMsg);
 extern const char* sub_14119e548(const char* pStr, const char* pSet);
 extern double sub_1411b2848(const char* pStr, char** pEnd);
 extern s32 sub_1411ade3c(const char* pStr, char** pEnd, s32 nBase);
 }
 
-// @decomp va=0x140b1d230 symbol=SQObjectPtr_AssignInt_140b1d230 status=matched name=sub_140b1d230 subsys=particles
-extern "C" DECOMP_NOINLINE SQValW14* SQObjectPtr_AssignInt_140b1d230(SQValW14* pObj, s32 nVal)
+// Assigns an integer value to a Squirrel object slot, releasing the previous ref-counted object if any.
+// @decomp va=0x140b1d230 symbol=SQObjectPtr_AssignInt_140b1d230 status=cleaned name=SQObjectPtr::AssignInt subsys=particles
+extern "C" DECOMP_NOINLINE SQObjVal* SQObjectPtr_AssignInt_140b1d230(SQObjVal* pObj, s32 nVal)
 {
-    SQRefObjW14* pEmpty;
+    SQRefObj* pEmpty;
     memset(&pEmpty, 0, sizeof(pEmpty));
     u32 nPrev;
     _addcarry_u32(0, pObj->m_Type & 0x08000000, 0, &nPrev);
     pObj->m_Tag = 0x05000002;
     if (nPrev)
     {
-        SQRefObjW14* pOld = pObj->m_pRef;
+        SQRefObj* pOld = pObj->m_pRef;
         pObj->m_pRef = pEmpty;
         pObj->m_Integer = nVal;
-        SQDecRefW14(pOld);
+        SQDecRef(pOld);
     }
     else
     {
@@ -86,20 +87,21 @@ extern "C" DECOMP_NOINLINE SQValW14* SQObjectPtr_AssignInt_140b1d230(SQValW14* p
     return pObj;
 }
 
-// @decomp va=0x140b1d280 symbol=SQObjectPtr_AssignFloat_140b1d280 status=matched name=sub_140b1d280 subsys=particles
-extern "C" DECOMP_NOINLINE SQValW14* SQObjectPtr_AssignFloat_140b1d280(SQValW14* pObj, f32 flVal)
+// Assigns a float value to a Squirrel object slot, releasing the previous ref-counted object if any.
+// @decomp va=0x140b1d280 symbol=SQObjectPtr_AssignFloat_140b1d280 status=cleaned name=SQObjectPtr::AssignFloat subsys=particles
+extern "C" DECOMP_NOINLINE SQObjVal* SQObjectPtr_AssignFloat_140b1d280(SQObjVal* pObj, f32 flVal)
 {
-    SQRefObjW14* pEmpty;
+    SQRefObj* pEmpty;
     memset(&pEmpty, 0, sizeof(pEmpty));
     u32 nPrev;
     _addcarry_u32(0, pObj->m_Type & 0x08000000, 0, &nPrev);
     pObj->m_Tag = 0x05000004;
     if (nPrev)
     {
-        SQRefObjW14* pOld = pObj->m_pRef;
+        SQRefObj* pOld = pObj->m_pRef;
         pObj->m_pRef = pEmpty;
         pObj->m_Float = flVal;
-        SQDecRefW14(pOld);
+        SQDecRef(pOld);
     }
     else
     {
@@ -109,8 +111,9 @@ extern "C" DECOMP_NOINLINE SQValW14* SQObjectPtr_AssignFloat_140b1d280(SQValW14*
     return pObj;
 }
 
-// @decomp va=0x140b1db80 symbol=SQString_ToNumber_140b1db80 status=matched name=sub_140b1db80 subsys=particles
-extern "C" DECOMP_NOINLINE bool SQString_ToNumber_140b1db80(const char* pStr, SQValW14* pOut)
+// Parses a string into either a Squirrel float (if it contains '.', 'e', or 'E') or base-10 integer.
+// @decomp va=0x140b1db80 symbol=SQString_ToNumber_140b1db80 status=cleaned name=SQString::ToNumber subsys=particles
+extern "C" DECOMP_NOINLINE bool SQString_ToNumber_140b1db80(const char* pStr, SQObjVal* pOut)
 {
     char* pEnd;
     if (sub_14119e548(pStr, ".eE"))
@@ -128,30 +131,31 @@ extern "C" DECOMP_NOINLINE bool SQString_ToNumber_140b1db80(const char* pStr, SQ
     return true;
 }
 
-// @decomp va=0x140b1de20 symbol=SQBase_SetRootTable_140b1de20 status=matched name=sub_140b1de20 subsys=particles
-extern "C" DECOMP_NOINLINE s32 SQBase_SetRootTable_140b1de20(SQVMBaseW14* pVM)
+// Sets the Squirrel VM root table from the stack top (type-checking for table) and pushes the first argument.
+// @decomp va=0x140b1de20 symbol=SQBase_SetRootTable_140b1de20 status=cleaned name=SQBase_SetRootTable subsys=particles
+extern "C" DECOMP_NOINLINE s32 SQBase_SetRootTable_140b1de20(SQVMBase* pVM)
 {
-    SQValW14* pArgs = pVM->m_pArgs;
-    SQValW14 topVal = pVM->m_pStack[pVM->m_nTop - 1];
+    SQObjVal* pArgs = pVM->m_pArgs;
+    SQObjVal topVal = pVM->m_pStack[pVM->m_nTop - 1];
     if (topVal.m_Type == 0x0a000020)
     {
         u8* pSS = pVM->m_pSS;
         topVal.m_pRef->m_nRefCount++;
-        SQAssignSlotW14(reinterpret_cast<SQValW14*>(pSS + 0x40e8), topVal);
+        SQAssignSlot(reinterpret_cast<SQObjVal*>(pSS + 0x40e8), topVal);
 
         u32 nNewTop = pVM->m_nTop - 1;
         pVM->m_nTop = nNewTop;
-        SQValW14* pPop = &pVM->m_pStack[nNewTop];
-        SQRefObjW14* pEmpty;
+        SQObjVal* pPop = &pVM->m_pStack[nNewTop];
+        SQRefObj* pEmpty;
         memset(&pEmpty, 0, sizeof(pEmpty));
         u32 nPrev;
         _addcarry_u32(0, pPop->m_Type & 0x08000000, 0, &nPrev);
         pPop->m_Tag = 0x01000001;
         if (nPrev)
         {
-            SQRefObjW14* pOld = pPop->m_pRef;
+            SQRefObj* pOld = pPop->m_pRef;
             pPop->m_pRef = pEmpty;
-            SQDecRefW14(pOld);
+            SQDecRef(pOld);
         }
         else
         {
@@ -165,9 +169,9 @@ extern "C" DECOMP_NOINLINE s32 SQBase_SetRootTable_140b1de20(SQVMBaseW14* pVM)
     }
 
     u32 nTop = pVM->m_nTop++;
-    SQValW14* pSlot = &pVM->m_pStack[nTop];
+    SQObjVal* pSlot = &pVM->m_pStack[nTop];
     if (pArgs[1].m_Type & 0x08000000)
         pArgs[1].m_pRef->m_nRefCount++;
-    SQAssignSlotW14(pSlot, pArgs[1]);
+    SQAssignSlot(pSlot, pArgs[1]);
     return 1;
 }

@@ -40,7 +40,8 @@ struct Tree_PT
     TreeNode_PT* nodes; // +0x18
 };
 
-// @decomp va=0x140f7a630 symbol=Tree_RotateLeft_f7a630 status=matched subsys=particles
+// Performs a left rotation at node index x in an indexed binary search tree, updating *root when needed.
+// @decomp va=0x140f7a630 symbol=Tree_RotateLeft_f7a630 status=cleaned name=CRBTree::RotateLeft subsys=particles
 extern "C" DECOMP_NOINLINE void Tree_RotateLeft_f7a630(Tree_PT* self, s32 x, s32* root)
 {
     TreeNode_PT* nodes = self->nodes;
@@ -67,7 +68,8 @@ extern "C" DECOMP_NOINLINE void Tree_RotateLeft_f7a630(Tree_PT* self, s32 x, s32
     nodes[x].parent = y;
 }
 
-// @decomp va=0x140f7a6e0 symbol=Tree_RotateRight_f7a6e0 status=matched subsys=particles
+// Performs a right rotation at node index x in an indexed binary search tree, updating *root when needed.
+// @decomp va=0x140f7a6e0 symbol=Tree_RotateRight_f7a6e0 status=cleaned name=CRBTree::RotateRight subsys=particles
 extern "C" DECOMP_NOINLINE void Tree_RotateRight_f7a6e0(Tree_PT* self, s32 x, s32* root)
 {
     TreeNode_PT* nodes = self->nodes;

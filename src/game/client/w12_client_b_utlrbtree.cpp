@@ -2,7 +2,7 @@
 // @decomp-remove-flag /GT
 #include "tier0/platform.h"
 
-namespace W12RBTree
+namespace ClientRBTree
 {
 
 struct IMemAlloc
@@ -341,11 +341,11 @@ extern "C" CUtlMemoryStatic<u8> g_MemB_1407B4D60;
 extern "C" CUtlMemoryStatic<u8> g_MemC_1407B4DC0;
 extern "C" CUtlMemoryStatic<u8> g_MemD_1407B4E20;
 
-// @decomp va=0x1407b4060 symbol=?Links@?$CUtlRBTree@UData16@W12RBTree@@$0A@@W12RBTree@@QEAAAEAULinks_t@2@G@Z status=matched name=sub_1407b4060 subsys=client_entities
-// @decomp va=0x1407b6720 symbol=?Links@?$CUtlRBTree@UData16@W12RBTree@@$00@W12RBTree@@QEAAAEAULinks_t@2@G@Z status=matched name=sub_1407b6720 subsys=client_entities
-// @decomp va=0x1407b6ae0 symbol=?Links@?$CUtlRBTree@UData16@W12RBTree@@$01@W12RBTree@@QEAAAEAULinks_t@2@G@Z status=matched name=sub_1407b6ae0 subsys=client_entities
-// @decomp va=0x1407b7180 symbol=?Links@?$CUtlRBTree@UData16@W12RBTree@@$02@W12RBTree@@QEAAAEAULinks_t@2@G@Z status=matched name=sub_1407b7180 subsys=client_entities
-// @decomp va=0x1407b6c50 symbol=?Links@?$CUtlRBTree@UData24@W12RBTree@@$03@W12RBTree@@QEAAAEAULinks_t@2@G@Z status=matched name=sub_1407b6c50 subsys=client_entities
+// @decomp va=0x1407b4060 symbol=?Links@?$CUtlRBTree@UData16@ClientRBTree@@$0A@@ClientRBTree@@QEAAAEAULinks_t@2@G@Z status=cleaned name=CUtlRBTree<Data16,0>::Links subsys=client_entities
+// @decomp va=0x1407b6720 symbol=?Links@?$CUtlRBTree@UData16@ClientRBTree@@$00@ClientRBTree@@QEAAAEAULinks_t@2@G@Z status=cleaned name=CUtlRBTree<Data16,1>::Links subsys=client_entities
+// @decomp va=0x1407b6ae0 symbol=?Links@?$CUtlRBTree@UData16@ClientRBTree@@$01@ClientRBTree@@QEAAAEAULinks_t@2@G@Z status=cleaned name=CUtlRBTree<Data16,2>::Links subsys=client_entities
+// @decomp va=0x1407b7180 symbol=?Links@?$CUtlRBTree@UData16@ClientRBTree@@$02@ClientRBTree@@QEAAAEAULinks_t@2@G@Z status=cleaned name=CUtlRBTree<Data16,3>::Links subsys=client_entities
+// @decomp va=0x1407b6c50 symbol=?Links@?$CUtlRBTree@UData24@ClientRBTree@@$03@ClientRBTree@@QEAAAEAULinks_t@2@G@Z status=cleaned name=CUtlRBTree<Data24,4>::Links subsys=client_entities
 
 static void Instantiate(Tree16A* a, Tree16B* b, Tree16C* c, Tree16D* d, Tree24* t24, u16 i)
 {
@@ -356,6 +356,6 @@ static void Instantiate(Tree16A* a, Tree16B* b, Tree16C* c, Tree16D* d, Tree24* 
     (void)t24->Links(i);
 }
 
-} // namespace W12RBTree
+} // namespace ClientRBTree
 
-void* g_W12RBTreeKeep = (void*)&W12RBTree::Instantiate;
+void* g_ClientRBTreeKeep = (void*)&ClientRBTree::Instantiate;

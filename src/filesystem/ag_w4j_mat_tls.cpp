@@ -203,6 +203,49 @@ extern "C" DECOMP_NOINLINE void CMaterial_vfunc_128(MaterialObj* self, s16 idx, 
         sub_1403b1cb0(nullptr, self, idx, val);
 }
 
+// @decomp va=0x1403b0f40 symbol=CMaterial_vfunc_119 status=cleaned name=CMaterial::vfunc_119 subsys=files_and_rpak
+extern "C" DECOMP_NOINLINE void CMaterial_vfunc_119(MaterialObj* self, s16 idx, float val)
+{
+    s32 i = idx;
+    s32 mode = g_MatThreadMode_w4j;
+    MatParam* p = &self->params38[i];
+    u8* dst = self->data[mode] + p->offset;
+    if (p->type == 0)
+    {
+        if (p->flags < 0)
+        {
+            p->type = 1;
+            uintptr_t addr = reinterpret_cast<uintptr_t>(&p->flags);
+            uintptr_t off = addr & 3;
+            volatile long* word = reinterpret_cast<volatile long*>(addr - off);
+            u8 shift = static_cast<u8>(off) * 8;
+            long bit = 0x80L << shift;
+            long oldVal;
+            do {
+                oldVal = *word;
+            } while (_InterlockedCompareExchange(word, oldVal & ~bit, oldVal) != oldVal);
+            *reinterpret_cast<float*>(dst) = val;
+        }
+        else
+        {
+            s32 iv = static_cast<s32>(val);
+            if (*reinterpret_cast<s32*>(dst) == iv)
+                return;
+            *reinterpret_cast<s32*>(dst) = iv;
+        }
+    }
+    else
+    {
+        if (*reinterpret_cast<float*>(dst) == val)
+            return;
+        *reinterpret_cast<float*>(dst) = val;
+    }
+    if (mode == 1)
+        self->changeCount124 += (static_cast<u8>(self->params38[idx].flags) & mode);
+    else
+        sub_1403b1d20(nullptr, self, idx, val);
+}
+
 static volatile u64 g_matTlsSink_w4j;
 extern "C" __declspec(dllexport) void __keep_ag_w4j_mat_tls(MaterialObj* m, s16 idx, float f, s32 i, const void* p)
 {

@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Prediction typedescription map for zipline geometry and attached entity state (10 fields).
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -69,7 +70,7 @@ extern "C" DataMap g_DataMap_141723A50;
 }
 using namespace Prediction_140A09530;
 
-// @decomp va=0x140a09530 symbol=GetPredictionMap_140A09530 status=matched name=sub_140a09530 subsys=weapons_and_combat
+// @decomp va=0x140a09530 symbol=GetPredictionMap_140A09530 status=cleaned name=ZiplineState_GetPredictionMap_140A09530 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_140A09530()
 {
     static TypeDesc fields[] = {

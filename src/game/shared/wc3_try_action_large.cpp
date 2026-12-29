@@ -39,7 +39,7 @@ static FORCEINLINE void SetTime(byte* self, size_t offset, float time)
     }
 }
 
-extern "C" bool CanContinue_1410191B0(byte*, byte*, int, bool, bool);
+extern "C" bool CanContinue_1410191B0(byte*, byte*, bool, bool, bool);
 extern "C" float Zoom_140BEE700(byte*);
 extern "C" void StartActivity_14101B220(byte*, int);
 extern "C" float Duration_14100F5F0(byte*, int);
@@ -64,7 +64,7 @@ extern "C" DECOMP_NOINLINE bool TryWeaponAction_1410033C0(byte* self, byte* play
         alternate = true;
     else
         alternate = false;
-    if (CanContinue_1410191B0(self, player, 0, alternate, false))
+    if (CanContinue_1410191B0(self, player, false, alternate, false))
         return true;
     if (self[0x1297])
         return false;

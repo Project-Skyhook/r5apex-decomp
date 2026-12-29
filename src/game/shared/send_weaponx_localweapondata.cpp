@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable initializer for DT_WeaponX_LocalWeaponData.
 #include "tier0/platform.h"
 
 namespace Send_DT_WeaponX_LocalWeaponData
@@ -117,7 +118,7 @@ extern "C" Table SendTable_1427D21E0;
 }
 using namespace Send_DT_WeaponX_LocalWeaponData;
 
-// @decomp va=0x140ff0090 symbol=SendInit_DT_WeaponX_LocalWeaponData status=matched name=sub_140ff0090 subsys=weapons_and_combat
+// @decomp va=0x140ff0090 symbol=SendInit_DT_WeaponX_LocalWeaponData status=cleaned name=SendInit_DT_WeaponX_LocalWeaponData subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_WeaponX_LocalWeaponData()
 {
     static Property props[] = {

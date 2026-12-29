@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Prediction typedescription map for weapon spread, kick, and attachment state (57 fields).
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -67,7 +68,7 @@ extern "C" DataMap g_DataMap_141723E10;
 }
 using namespace Prediction_140A28350;
 
-// @decomp va=0x140a28350 symbol=GetPredictionMap_140A28350 status=matched name=sub_140a28350 subsys=weapons_and_combat
+// @decomp va=0x140a28350 symbol=GetPredictionMap_140A28350 status=cleaned name=WeaponSpread_GetPredictionMap_140A28350 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_140A28350()
 {
     static TypeDesc fields[] = {

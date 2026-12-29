@@ -1,3 +1,4 @@
+// Deep-copy routine for server state record snapshots.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -917,7 +918,7 @@ static_assert(sizeof(Record) == 0x1150, "Server state size");
 }
 using namespace ServerState;
 
-// @decomp va=0x140c5dd30 symbol=CopyServerRecord_140C5DD30 status=matched name=sub_140c5dd30 subsys=server_and_world
+// @decomp va=0x140c5dd30 symbol=CopyServerRecord_140C5DD30 status=cleaned name=ServerState::CopyRecord subsys=server_and_world
 extern "C" DECOMP_NOINLINE Record* CopyServerRecord_140C5DD30(Record* dst, const Record* src)
 {
     dst->field_0000 = src->field_0000;

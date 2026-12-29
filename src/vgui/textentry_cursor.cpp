@@ -1,4 +1,5 @@
 // @decomp-flags /Od /fp:precise
+// vgui::TextEntry line navigation, backspace, IME composition, and context-menu helpers
 #include "tier0/platform.h"
 
 namespace
@@ -118,7 +119,7 @@ extern "C" void Clear_1401E9D60(Buffer*);
 extern "C" int AppendBreak_1401E9540(Buffer*, const int&);
 extern "C" int CharWidth_1404F0A40(int, wchar_t, wchar_t, int);
 
-// @decomp va=0x1404f82d0 symbol=TextEntry_MoveToLine status=matched name=shared_vfunc_4f82d0 subsys=vgui_and_input
+// @decomp va=0x1404f82d0 symbol=TextEntry_MoveToLine status=cleaned name=shared_vfunc_4f82d0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_MoveToLine(Entry* self, int line, int desiredX)
 {
     if (line < 0)
@@ -162,7 +163,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_MoveToLine(Entry* self, int line, int 
     self->methods->repaint(self);
 }
 
-// @decomp va=0x1404f9a30 symbol=TextEntry_Backspace status=matched name=shared_vfunc_4f9a30 subsys=vgui_and_input
+// @decomp va=0x1404f9a30 symbol=TextEntry_Backspace status=cleaned name=shared_vfunc_4f9a30 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Backspace(Entry* self)
 {
     if (!self->methods->editable(self))
@@ -192,7 +193,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Backspace(Entry* self)
     self->methods->repaint(self);
 }
 
-// @decomp va=0x1404fde60 symbol=TextEntry_UpdateComposition status=matched name=shared_vfunc_4fde60 subsys=vgui_and_input
+// @decomp va=0x1404fde60 symbol=TextEntry_UpdateComposition status=cleaned name=shared_vfunc_4fde60 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_UpdateComposition(Entry* self)
 {
     FocusTarget* target = Focus_14039E230();
@@ -224,7 +225,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_UpdateComposition(Entry* self)
     self->replaceEnd = limit;
 }
 
-// @decomp va=0x1404fa050 symbol=TextEntry_OpenContextMenu status=matched name=shared_vfunc_4fa050 subsys=vgui_and_input
+// @decomp va=0x1404fa050 symbol=TextEntry_OpenContextMenu status=cleaned name=shared_vfunc_4fa050 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_OpenContextMenu(Entry* self)
 {
     int x, y;

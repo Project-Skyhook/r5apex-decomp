@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Squirrel registration of player waypoint entity script functions.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -59,7 +60,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x140c0bb80 symbol=Script_RegisterPlayerWaypointFunctions status=matched name=sub_140c0bb80 subsys=server_and_world
+// @decomp va=0x140c0bb80 symbol=Script_RegisterPlayerWaypointFunctions status=cleaned name=Script_RegisterPlayerWaypointFunctions subsys=server_and_world
 extern "C" void Script_RegisterPlayerWaypointFunctions()
 {
     using namespace PlayerWaypointScript;

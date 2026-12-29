@@ -1,5 +1,9 @@
 #include "vscript/script_numeric.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client status effect callbacks: effect enabled and disabled handlers.
+// ---------------------------------------------------------------------------
+
 namespace ClientEffectCallbacks
 {
 using ScriptNumeric::VM;
@@ -55,13 +59,13 @@ static FORCEINLINE void Register(int type, const Value* callback, Callback* tabl
 
 using namespace ClientEffectCallbacks;
 
-// @decomp va=0x14089e100 symbol=Client_OnEffectEnabled status=matched name=sub_14089e100 subsys=client_entities
+// @decomp va=0x14089e100 symbol=Client_OnEffectEnabled status=cleaned name=Client_OnEffectEnabled subsys=client_entities
 extern "C" DECOMP_NOINLINE void Client_OnEffectEnabled(int type, const Value* callback)
 {
     Register(type, callback, Enabled_1685ACBE8, AlreadyEnabled_1414608A0);
 }
 
-// @decomp va=0x14089e1a0 symbol=Client_OnEffectDisabled status=matched name=sub_14089e1a0 subsys=client_entities
+// @decomp va=0x14089e1a0 symbol=Client_OnEffectDisabled status=cleaned name=Client_OnEffectDisabled subsys=client_entities
 extern "C" DECOMP_NOINLINE void Client_OnEffectDisabled(int type, const Value* callback)
 {
     Register(type, callback, Disabled_1685ACBF8, AlreadyDisabled_1414602E0);

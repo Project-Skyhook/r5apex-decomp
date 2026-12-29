@@ -1,3 +1,4 @@
+// CUtlRBTree node allocation and pool growth helpers.
 #include "tier0/platform.h"
 
 namespace TreeStorage
@@ -77,7 +78,7 @@ using namespace TreeStorage;
 extern "C" int g_GrowFailures_1696ED740;
 extern "C" int g_IndexFailures_1696ECF30;
 
-// @decomp va=0x140a1e290 symbol=TreeNewNode_140A1E290 status=matched name=sub_140a1e290 subsys=weapons_and_combat
+// @decomp va=0x140a1e290 symbol=TreeNewNode_140A1E290 status=cleaned name=TreeNewNode_140A1E290 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_140A1E290(Tree* __restrict tree)
 {
     u16 index;
@@ -116,7 +117,7 @@ extern "C" DECOMP_NOINLINE u16 TreeNewNode_140A1E290(Tree* __restrict tree)
 extern "C" int g_GrowFailures_1696F11E0;
 extern "C" int g_IndexFailures_1696F11E4;
 
-// @decomp va=0x140a68700 symbol=TreeNewNode_140A68700 status=matched name=sub_140a68700 subsys=weapons_and_combat
+// @decomp va=0x140a68700 symbol=TreeNewNode_140A68700 status=cleaned name=TreeNewNode_140A68700 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_140A68700(Tree* __restrict tree)
 {
     u16 index;
@@ -155,7 +156,7 @@ extern "C" DECOMP_NOINLINE u16 TreeNewNode_140A68700(Tree* __restrict tree)
 extern "C" int g_GrowFailures_169924FD0;
 extern "C" int g_IndexFailures_169924FD4;
 
-// @decomp va=0x140fe4840 symbol=TreeNewNode_140FE4840 status=matched name=sub_140fe4840 subsys=weapons_and_combat
+// @decomp va=0x140fe4840 symbol=TreeNewNode_140FE4840 status=cleaned name=TreeNewNode_140FE4840 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_140FE4840(Tree* __restrict tree)
 {
     u16 index;
@@ -194,7 +195,7 @@ extern "C" DECOMP_NOINLINE u16 TreeNewNode_140FE4840(Tree* __restrict tree)
 extern "C" int g_GrowFailures_169924FE0;
 extern "C" int g_IndexFailures_169924FDC;
 
-// @decomp va=0x141029210 symbol=TreeNewNode_141029210 status=matched name=sub_141029210 subsys=weapons_and_combat
+// @decomp va=0x141029210 symbol=TreeNewNode_141029210 status=cleaned name=TreeNewNode_141029210 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_141029210(Tree* __restrict tree)
 {
     u16 index;

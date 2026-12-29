@@ -1,4 +1,5 @@
 // @decomp-flags /Od
+// vgui::TextEntry message-map entry registration thunks (/Od static initialization)
 #include "tier0/platform.h"
 
 namespace
@@ -83,7 +84,7 @@ extern "C" bool g_Registered_1696CCBB8;
 extern "C" void TextEntry_SetState_1404BC2E8();
 extern "C" const char state_141325D88[];
 
-// @decomp va=0x1404ee310 symbol=TextEntry_Register_DoCutSelected status=matched name=sub_1404ee310 subsys=vgui_and_input
+// @decomp va=0x1404ee310 symbol=TextEntry_Register_DoCutSelected status=cleaned name=TextEntry_Register_DoCutSelected subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_DoCutSelected()
 {
     if (!g_Registered_1696CCBB4)
@@ -107,7 +108,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Register_DoCutSelected()
     }
 }
 
-// @decomp va=0x1404ee410 symbol=TextEntry_Register_DoCopySelected status=matched name=sub_1404ee410 subsys=vgui_and_input
+// @decomp va=0x1404ee410 symbol=TextEntry_Register_DoCopySelected status=cleaned name=TextEntry_Register_DoCopySelected subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_DoCopySelected()
 {
     if (!g_Registered_1696CCBD9)
@@ -131,7 +132,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Register_DoCopySelected()
     }
 }
 
-// @decomp va=0x1404ee510 symbol=TextEntry_Register_DoPaste status=matched name=sub_1404ee510 subsys=vgui_and_input
+// @decomp va=0x1404ee510 symbol=TextEntry_Register_DoPaste status=cleaned name=TextEntry_Register_DoPaste subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_DoPaste()
 {
     if (!g_Registered_1696CCBB0)
@@ -155,7 +156,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Register_DoPaste()
     }
 }
 
-// @decomp va=0x1404ee610 symbol=TextEntry_Register_DoLanguageChanged status=matched name=sub_1404ee610 subsys=vgui_and_input
+// @decomp va=0x1404ee610 symbol=TextEntry_Register_DoLanguageChanged status=cleaned name=TextEntry_Register_DoLanguageChanged subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_DoLanguageChanged()
 {
     if (!g_Registered_1696CCBDC)
@@ -179,7 +180,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Register_DoLanguageChanged()
     }
 }
 
-// @decomp va=0x1404ee720 symbol=TextEntry_Register_DoConversionModeChanged status=matched name=sub_1404ee720 subsys=vgui_and_input
+// @decomp va=0x1404ee720 symbol=TextEntry_Register_DoConversionModeChanged status=cleaned name=TextEntry_Register_DoConversionModeChanged subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_DoConversionModeChanged()
 {
     if (!g_Registered_1696CCBDB)
@@ -203,7 +204,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Register_DoConversionModeChanged()
     }
 }
 
-// @decomp va=0x1404ee830 symbol=TextEntry_Register_DoSentenceModeChanged status=matched name=sub_1404ee830 subsys=vgui_and_input
+// @decomp va=0x1404ee830 symbol=TextEntry_Register_DoSentenceModeChanged status=cleaned name=TextEntry_Register_DoSentenceModeChanged subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_DoSentenceModeChanged()
 {
     if (!g_Registered_1696CCBE4)
@@ -227,7 +228,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Register_DoSentenceModeChanged()
     }
 }
 
-// @decomp va=0x1404ee940 symbol=TextEntry_Register_DoCompositionString status=matched name=sub_1404ee940 subsys=vgui_and_input
+// @decomp va=0x1404ee940 symbol=TextEntry_Register_DoCompositionString status=cleaned name=TextEntry_Register_DoCompositionString subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_DoCompositionString()
 {
     if (!g_Registered_1696CCBB1)
@@ -251,7 +252,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Register_DoCompositionString()
     }
 }
 
-// @decomp va=0x1404eea50 symbol=TextEntry_Register_DoIMECompositionUpdate status=matched name=sub_1404eea50 subsys=vgui_and_input
+// @decomp va=0x1404eea50 symbol=TextEntry_Register_DoIMECompositionUpdate status=cleaned name=TextEntry_Register_DoIMECompositionUpdate subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_DoIMECompositionUpdate()
 {
     if (!g_Registered_1696CCBDD)
@@ -275,7 +276,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Register_DoIMECompositionUpdate()
     }
 }
 
-// @decomp va=0x1404eeb50 symbol=TextEntry_Register_DoIMECompositionEnd status=matched name=sub_1404eeb50 subsys=vgui_and_input
+// @decomp va=0x1404eeb50 symbol=TextEntry_Register_DoIMECompositionEnd status=cleaned name=TextEntry_Register_DoIMECompositionEnd subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_DoIMECompositionEnd()
 {
     if (!g_Registered_1696CCBDA)
@@ -299,7 +300,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Register_DoIMECompositionEnd()
     }
 }
 
-// @decomp va=0x1404eec50 symbol=TextEntry_Register_DoShowIMECandidates status=matched name=sub_1404eec50 subsys=vgui_and_input
+// @decomp va=0x1404eec50 symbol=TextEntry_Register_DoShowIMECandidates status=cleaned name=TextEntry_Register_DoShowIMECandidates subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_DoShowIMECandidates()
 {
     if (!g_Registered_1696CCBC8)
@@ -323,7 +324,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Register_DoShowIMECandidates()
     }
 }
 
-// @decomp va=0x1404eed50 symbol=TextEntry_Register_DoHideIMECandidates status=matched name=sub_1404eed50 subsys=vgui_and_input
+// @decomp va=0x1404eed50 symbol=TextEntry_Register_DoHideIMECandidates status=cleaned name=TextEntry_Register_DoHideIMECandidates subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_DoHideIMECandidates()
 {
     if (!g_Registered_1696CCBB3)
@@ -347,7 +348,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Register_DoHideIMECandidates()
     }
 }
 
-// @decomp va=0x1404eee50 symbol=TextEntry_Register_DoUpdateIMECandidates status=matched name=sub_1404eee50 subsys=vgui_and_input
+// @decomp va=0x1404eee50 symbol=TextEntry_Register_DoUpdateIMECandidates status=cleaned name=TextEntry_Register_DoUpdateIMECandidates subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_DoUpdateIMECandidates()
 {
     if (!g_Registered_1696CCBB2)
@@ -371,7 +372,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Register_DoUpdateIMECandidates()
     }
 }
 
-// @decomp va=0x1404eef50 symbol=TextEntry_Register_SetText status=matched name=sub_1404eef50 subsys=vgui_and_input
+// @decomp va=0x1404eef50 symbol=TextEntry_Register_SetText status=cleaned name=TextEntry_Register_SetText subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_SetText()
 {
     if (!g_Registered_1696CCBB7)
@@ -395,7 +396,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Register_SetText()
     }
 }
 
-// @decomp va=0x1404ef060 symbol=TextEntry_Register_ScrollBarSliderMoved status=matched name=sub_1404ef060 subsys=vgui_and_input
+// @decomp va=0x1404ef060 symbol=TextEntry_Register_ScrollBarSliderMoved status=cleaned name=TextEntry_Register_ScrollBarSliderMoved subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_ScrollBarSliderMoved()
 {
     if (!g_Registered_1696CCBD8)
@@ -419,7 +420,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Register_ScrollBarSliderMoved()
     }
 }
 
-// @decomp va=0x1404ef160 symbol=TextEntry_Register_SetState status=matched name=sub_1404ef160 subsys=vgui_and_input
+// @decomp va=0x1404ef160 symbol=TextEntry_Register_SetState status=cleaned name=TextEntry_Register_SetState subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Register_SetState()
 {
     if (!g_Registered_1696CCBB8)

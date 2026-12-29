@@ -1,10 +1,11 @@
+// Squirrel native helpers reading float and integer arguments on the server.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
 
 extern "C" void*** g_scriptService_14D4EC388;
 
-// @decomp va=0x140bc7400 symbol=SQ_ServerReadFloat_BC7400 status=matched name=sub_140bc7400 subsys=particles
+// @decomp va=0x140bc7400 symbol=SQ_ServerReadFloat_BC7400 status=cleaned name=SQ_ServerReadFloat_BC7400 subsys=particles
 extern "C" DECOMP_NOINLINE int SQ_ServerReadFloat_BC7400(VM* vm)
 {
     using Query = float (*)(void*);
@@ -15,7 +16,7 @@ extern "C" DECOMP_NOINLINE int SQ_ServerReadFloat_BC7400(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140bc77a0 symbol=SQ_ServerReadInt_BC77A0 status=matched name=sub_140bc77a0 subsys=particles
+// @decomp va=0x140bc77a0 symbol=SQ_ServerReadInt_BC77A0 status=cleaned name=SQ_ServerReadInt_BC77A0 subsys=particles
 extern "C" DECOMP_NOINLINE int SQ_ServerReadInt_BC77A0(VM* vm)
 {
     const char* str1 = static_cast<volatile VM*>(vm)->args[1].stringObject + 0x40;
@@ -27,7 +28,7 @@ extern "C" DECOMP_NOINLINE int SQ_ServerReadInt_BC77A0(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140bc7850 symbol=SQ_ServerReadInt_BC7850 status=matched name=sub_140bc7850 subsys=particles
+// @decomp va=0x140bc7850 symbol=SQ_ServerReadInt_BC7850 status=cleaned name=SQ_ServerReadInt_BC7850 subsys=particles
 extern "C" DECOMP_NOINLINE int SQ_ServerReadInt_BC7850(VM* vm)
 {
     const char* str1 = static_cast<volatile VM*>(vm)->args[1].stringObject + 0x40;
@@ -41,7 +42,7 @@ extern "C" DECOMP_NOINLINE int SQ_ServerReadInt_BC7850(VM* vm)
 
 extern "C" float NativeQuery_140BB5F90(const char*, float);
 
-// @decomp va=0x140bc7900 symbol=SQ_ServerReadFloat_BC7900 status=matched name=sub_140bc7900 subsys=particles
+// @decomp va=0x140bc7900 symbol=SQ_ServerReadFloat_BC7900 status=cleaned name=SQ_ServerReadFloat_BC7900 subsys=particles
 extern "C" DECOMP_NOINLINE int SQ_ServerReadFloat_BC7900(VM* vm)
 {
     const Value& arg2 = vm->args[2];
@@ -56,7 +57,7 @@ extern "C" DECOMP_NOINLINE int SQ_ServerReadFloat_BC7900(VM* vm)
 
 extern "C" int NativeQuery_140BB5EE0(const char*, int);
 
-// @decomp va=0x140bc79c0 symbol=SQ_ServerReadInt_BC79C0 status=matched name=sub_140bc79c0 subsys=particles
+// @decomp va=0x140bc79c0 symbol=SQ_ServerReadInt_BC79C0 status=cleaned name=SQ_ServerReadInt_BC79C0 subsys=particles
 extern "C" DECOMP_NOINLINE int SQ_ServerReadInt_BC79C0(VM* vm)
 {
     const Value& arg2 = vm->args[2];
@@ -71,7 +72,7 @@ extern "C" DECOMP_NOINLINE int SQ_ServerReadInt_BC79C0(VM* vm)
 
 extern "C" float NativeQuery_140BB5D70(const char*, const char*, float);
 
-// @decomp va=0x140bc7b60 symbol=SQ_ServerReadFloat_BC7B60 status=matched name=sub_140bc7b60 subsys=particles
+// @decomp va=0x140bc7b60 symbol=SQ_ServerReadFloat_BC7B60 status=cleaned name=SQ_ServerReadFloat_BC7B60 subsys=particles
 extern "C" DECOMP_NOINLINE int SQ_ServerReadFloat_BC7B60(VM* vm)
 {
     const Value& arg3 = vm->args[3];
@@ -87,7 +88,7 @@ extern "C" DECOMP_NOINLINE int SQ_ServerReadFloat_BC7B60(VM* vm)
 
 extern "C" int NativeQuery_140BB5CE0(const char*, const char*, int);
 
-// @decomp va=0x140bc7c20 symbol=SQ_ServerReadInt_BC7C20 status=matched name=sub_140bc7c20 subsys=particles
+// @decomp va=0x140bc7c20 symbol=SQ_ServerReadInt_BC7C20 status=cleaned name=SQ_ServerReadInt_BC7C20 subsys=particles
 extern "C" DECOMP_NOINLINE int SQ_ServerReadInt_BC7C20(VM* vm)
 {
     const Value& arg3 = vm->args[3];
@@ -109,7 +110,7 @@ extern "C" const u8* GetMode_140C44B60();
 
 extern "C" int g_Persistence_163514D40;
 
-// @decomp va=0x140c82940 symbol=SQ_ServerReadPersistence_C82940 status=matched name=sub_140c82940 subsys=server_and_world
+// @decomp va=0x140c82940 symbol=SQ_ServerReadPersistence_C82940 status=cleaned name=SQ_ServerReadPersistence_C82940 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ServerReadPersistence_C82940(VM* vm)
 {
     int value;
@@ -131,7 +132,7 @@ extern "C" DECOMP_NOINLINE int SQ_ServerReadPersistence_C82940(VM* vm)
 
 extern "C" void*** g_StringPool_14D4EC360;
 
-// @decomp va=0x140c86230 symbol=SQ_ServerStringIndex_C86230 status=matched name=sub_140c86230 subsys=server_and_world
+// @decomp va=0x140c86230 symbol=SQ_ServerStringIndex_C86230 status=cleaned name=SQ_ServerStringIndex_C86230 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ServerStringIndex_C86230(VM* vm)
 {
     auto name = reinterpret_cast<const char*>(reinterpret_cast<u64>(vm->args[1].stringObject) + 0x40);
@@ -148,7 +149,7 @@ extern "C" const SQTypeTag g_entityTag_1423A29D0;
 
 extern "C" int StatusEffect_AddEndless_140C33A10(void*, int, float);
 
-// @decomp va=0x140c876d0 symbol=SQ_ServerStatusEffect_AddEndless_C876D0 status=matched name=sub_140c876d0 subsys=server_and_world
+// @decomp va=0x140c876d0 symbol=SQ_ServerStatusEffect_AddEndless_C876D0 status=cleaned name=SQ_ServerStatusEffect_AddEndless_C876D0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ServerStatusEffect_AddEndless_C876D0(VM* vm)
 {
     const float value = vm->args[3].type == 0x05000004 ? vm->args[3].number : float(vm->args[3].integer);
@@ -164,7 +165,7 @@ extern "C" DECOMP_NOINLINE int SQ_ServerStatusEffect_AddEndless_C876D0(VM* vm)
 
 extern "C" float NativeQuery_140C01960(void*, float, float, float);
 
-// @decomp va=0x140c8cb80 symbol=SQ_ServerReadFloat_C8CB80 status=matched name=sub_140c8cb80 subsys=server_and_world
+// @decomp va=0x140c8cb80 symbol=SQ_ServerReadFloat_C8CB80 status=cleaned name=SQ_ServerReadFloat_C8CB80 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ServerReadFloat_C8CB80(VM* vm)
 {
     const Value& arg4 = vm->args[4];
@@ -183,7 +184,7 @@ extern "C" DECOMP_NOINLINE int SQ_ServerReadFloat_C8CB80(VM* vm)
 
 extern "C" bool StatusEffect_SetNewDuration_140C33C90(void*, int, float);
 
-// @decomp va=0x140c871a0 symbol=SQ_ServerStatusEffect_SetNewDuration_C871A0 status=matched name=sub_140c871a0 subsys=server_and_world
+// @decomp va=0x140c871a0 symbol=SQ_ServerStatusEffect_SetNewDuration_C871A0 status=cleaned name=SQ_ServerStatusEffect_SetNewDuration_C871A0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ServerStatusEffect_SetNewDuration_C871A0(VM* vm)
 {
     const float value = vm->args[3].type == 0x05000004 ? vm->args[3].number : float(vm->args[3].integer);

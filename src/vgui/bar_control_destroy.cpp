@@ -1,3 +1,4 @@
+// VGUI AnalogBar and ProgressBar destruction helpers
 #include "tier1/utl_buffer_purge.h"
 
 namespace BarControls
@@ -33,25 +34,25 @@ static FORCEINLINE void* Destroy(Bar* self, unsigned flags, const char* table, s
 }
 using namespace BarControls;
 
-// @decomp va=0x1404831d0 symbol=AnalogBar_Delete_1404831D0 status=matched name=vgui::AnalogBar::vfunc_37 subsys=vgui_and_input
+// @decomp va=0x1404831d0 symbol=AnalogBar_Delete_1404831D0 status=cleaned name=vgui::AnalogBar::vfunc_37 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* AnalogBar_Delete_1404831D0(Bar* self, unsigned flags)
 {
     return Destroy(self, flags, AnalogTable_14136BF58, 0x2a8);
 }
 
-// @decomp va=0x140483b00 symbol=ContinuousAnalogBar_Delete_140483B00 status=matched name=vgui::ContinuousAnalogBar::vfunc_37 subsys=vgui_and_input
+// @decomp va=0x140483b00 symbol=ContinuousAnalogBar_Delete_140483B00 status=cleaned name=vgui::ContinuousAnalogBar::vfunc_37 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* ContinuousAnalogBar_Delete_140483B00(Bar* self, unsigned flags)
 {
     return Destroy(self, flags, AnalogTable_14136BF58, 0x2b0);
 }
 
-// @decomp va=0x1404d7e60 symbol=ProgressBar_Delete_1404D7E60 status=matched name=vgui::ProgressBar::vfunc_37 subsys=vgui_and_input
+// @decomp va=0x1404d7e60 symbol=ProgressBar_Delete_1404D7E60 status=cleaned name=vgui::ProgressBar::vfunc_37 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* ProgressBar_Delete_1404D7E60(Bar* self, unsigned flags)
 {
     return Destroy(self, flags, ProgressTable_141384738, 0x2a0);
 }
 
-// @decomp va=0x1404d8500 symbol=ContinuousProgressBar_Delete_1404D8500 status=matched name=vgui::ContinuousProgressBar::vfunc_37 subsys=vgui_and_input
+// @decomp va=0x1404d8500 symbol=ContinuousProgressBar_Delete_1404D8500 status=cleaned name=vgui::ContinuousProgressBar::vfunc_37 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* ContinuousProgressBar_Delete_1404D8500(Bar* self, unsigned flags)
 {
     return Destroy(self, flags, ProgressTable_141384738, 0x2a8);

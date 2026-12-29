@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server temporary-entity recipient filter and Test() dispatch methods.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -179,7 +180,7 @@ extern "C" u8 g_event_1427B7890[];
 extern "C" void CopyEffect_140E1F310(void*, const u8*);
 extern "C" void Dispatch_140D0C790(u8*, Filter*);
 
-// @decomp va=0x140e1d1b0 symbol=CTEBeamEnts_Test_140E1D1B0 status=matched name=CTEBeamEnts::vfunc_3 subsys=server_and_world
+// @decomp va=0x140e1d1b0 symbol=CTEBeamEnts_Test_140E1D1B0 status=cleaned name=CTEBeamEnts::Test subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CTEBeamEnts_Test_140E1D1B0(u8* self, const Vector*, const Vector*)
 {
     Set(self, 0x58, 1);
@@ -198,7 +199,7 @@ extern "C" DECOMP_NOINLINE void CTEBeamEnts_Test_140E1D1B0(u8* self, const Vecto
     Broadcast(self);
 }
 
-// @decomp va=0x140e1d940 symbol=CTEBeamRing_Test_140E1D940 status=matched name=CTEBeamRing::vfunc_3 subsys=server_and_world
+// @decomp va=0x140e1d940 symbol=CTEBeamRing_Test_140E1D940 status=cleaned name=CTEBeamRing::Test subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CTEBeamRing_Test_140E1D940(u8* self, const Vector*, const Vector*)
 {
     Set(self, 0x58, 1);
@@ -217,7 +218,7 @@ extern "C" DECOMP_NOINLINE void CTEBeamRing_Test_140E1D940(u8* self, const Vecto
     Broadcast(self);
 }
 
-// @decomp va=0x140e1dc10 symbol=CTEBeamRingPoint_Test_140E1DC10 status=matched name=CTEBeamRingPoint::vfunc_3 subsys=server_and_world
+// @decomp va=0x140e1dc10 symbol=CTEBeamRingPoint_Test_140E1DC10 status=cleaned name=CTEBeamRingPoint::Test subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CTEBeamRingPoint_Test_140E1DC10(u8* self, const Vector* origin, const Vector*)
 {
     SetPoint(self, 0x58, *origin);
@@ -237,7 +238,7 @@ extern "C" DECOMP_NOINLINE void CTEBeamRingPoint_Test_140E1DC10(u8* self, const 
     Broadcast(self);
 }
 
-// @decomp va=0x140e1eeb0 symbol=DispatchTempEffect_140E1EEB0 status=matched name=sub_140e1eeb0 subsys=server_and_world
+// @decomp va=0x140e1eeb0 symbol=DispatchTempEffect_140E1EEB0 status=cleaned name=CTempEntsSystem::DispatchEffect subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DispatchTempEffect_140E1EEB0(const char* model, const u8* data, u64 mask)
 {
     Filter filter;
@@ -281,7 +282,7 @@ extern "C" DECOMP_NOINLINE void DispatchTempEffect_140E1EEB0(const char* model, 
     }
 }
 
-// @decomp va=0x140e1f410 symbol=CTEExplosion_Test_140E1F410 status=matched name=CTEExplosion::vfunc_3 subsys=server_and_world
+// @decomp va=0x140e1f410 symbol=CTEExplosion_Test_140E1F410 status=cleaned name=CTEExplosion::Test subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CTEExplosion_Test_140E1F410(u8* self, const Vector* origin, const Vector* angles)
 {
     Set(self, 0x28, 0.5f);

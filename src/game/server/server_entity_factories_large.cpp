@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Server entity factory dictionary registration for world and AI entity classes.
 #include "tier0/platform.h"
 
 namespace
@@ -497,7 +498,7 @@ extern "C" Factory g_Factory_vgui_movie_display; // 0x142873BD0
 #define REGISTER_ENTITY(name, type) \
     static Registration installed_##name(g_Factory_##name, g_Table_##type, #name, #type)
 
-// @decomp va=0x140d396d0 symbol=RegisterServerEntityFactories_140D396D0 status=matched name=sub_140d396d0 subsys=server_and_world
+// @decomp va=0x140d396d0 symbol=RegisterServerEntityFactories_140D396D0 status=cleaned name=ServerEntityFactories::RegisterAll subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterServerEntityFactories_140D396D0()
 {
     REGISTER_ENTITY(script_net_data_SNDC_GLOBAL, CScriptNetData_SNDC_GLOBAL);

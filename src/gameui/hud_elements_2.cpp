@@ -609,7 +609,7 @@ extern void HudElem_AnimSetter3(void* pSelf, int a, float b, int c);
 
 extern "C" {
 
-// @decomp va=0x14099f980 symbol=KeyboardBindingsPanel_OnShow status=matched name=KeyboardBindingsPanel::vfunc_264 subsys=hud_and_rui
+// @decomp va=0x14099f980 symbol=KeyboardBindingsPanel_OnShow status=cleaned name=KeyboardBindingsPanel::vfunc_264 subsys=hud_and_rui
 void KeyboardBindingsPanel_OnShow(KeyboardBindingsPanelState* self)
 {
     KeyboardBindings_Refresh(self);
@@ -619,7 +619,7 @@ void KeyboardBindingsPanel_OnShow(KeyboardBindingsPanelState* self)
     }
 }
 
-// @decomp va=0x1409a7470 symbol=Hud_EmitSoundAtPositionForLocalPlayer status=matched name=Hud_EmitSoundAtPositionForLocalPlayer subsys=hud_and_rui
+// @decomp va=0x1409a7470 symbol=Hud_EmitSoundAtPositionForLocalPlayer status=cleaned name=Hud_EmitSoundAtPositionForLocalPlayer subsys=hud_and_rui
 u64 Hud_EmitSoundAtPositionForLocalPlayer(void* pPos, const char* pszSound)
 {
     if (pszSound[0] == '\0')
@@ -630,7 +630,7 @@ u64 Hud_EmitSoundAtPositionForLocalPlayer(void* pPos, const char* pszSound)
     return Hud_EmitSoundInternal(0, pPos, pszSound);
 }
 
-// @decomp va=0x1409a9c60 symbol=HudOverlay_ResetPendingFlags status=matched name=HudOverlay_ResetPendingFlags subsys=hud_and_rui
+// @decomp va=0x1409a9c60 symbol=HudOverlay_ResetPendingFlags status=cleaned name=HudOverlay_ResetPendingFlags subsys=hud_and_rui
 void HudOverlay_ResetPendingFlags()
 {
     if (g_bHudOverlayFlagA)
@@ -645,7 +645,7 @@ void HudOverlay_ResetPendingFlags()
     }
 }
 
-// @decomp va=0x140987980 symbol=HudElem_SelectAllText status=matched name=HudElem_SelectAllText subsys=hud_and_rui
+// @decomp va=0x140987980 symbol=HudElem_SelectAllText status=cleaned name=HudElem_SelectAllText subsys=hud_and_rui
 void HudElem_SelectAllText(CClientScriptHudElement* self)
 {
     if (!self->m_pPanel->IsTextEntry())
@@ -656,7 +656,7 @@ void HudElem_SelectAllText(CClientScriptHudElement* self)
     TextEntry_SelectAll(self->m_pPanel, true);
 }
 
-// @decomp va=0x140984880 symbol=HudElem_GetListItemCount status=matched name=HudElem_GetListItemCount subsys=hud_and_rui
+// @decomp va=0x140984880 symbol=HudElem_GetListItemCount status=cleaned name=HudElem_GetListItemCount subsys=hud_and_rui
 int HudElem_GetListItemCount(CClientScriptHudElement* self)
 {
     if (!self->m_pPanel->IsList())
@@ -667,7 +667,7 @@ int HudElem_GetListItemCount(CClientScriptHudElement* self)
     return self->m_pPanel->m_nListCount;
 }
 
-// @decomp va=0x140982d00 symbol=HudElem_GetTextWidth status=matched name=HudElem_GetTextWidth subsys=hud_and_rui
+// @decomp va=0x140982d00 symbol=HudElem_GetTextWidth status=cleaned name=HudElem_GetTextWidth subsys=hud_and_rui
 int HudElem_GetTextWidth(CClientScriptHudElement* self)
 {
     if (!self->m_pPanel->IsLabel())
@@ -678,7 +678,7 @@ int HudElem_GetTextWidth(CClientScriptHudElement* self)
     return self->m_pPanel->m_pTextInfo->m_nTextWidth;
 }
 
-// @decomp va=0x1409868f0 symbol=HudElem_ApplySchemeSettings status=matched name=HudElem_ApplySchemeSettings subsys=hud_and_rui
+// @decomp va=0x1409868f0 symbol=HudElem_ApplySchemeSettings status=cleaned name=HudElem_ApplySchemeSettings subsys=hud_and_rui
 void HudElem_ApplySchemeSettings(CClientScriptHudElement* self, void* pArg)
 {
     HudPanelData* pPanel = self->m_pPanel;
@@ -690,7 +690,7 @@ void HudElem_ApplySchemeSettings(CClientScriptHudElement* self, void* pArg)
     Hud_ApplyScheme(pScheme, pPanel, pArg);
 }
 
-// @decomp va=0x1409798a0 symbol=VideoOptionsPanel_GetSettings status=matched name=VideoOptionsPanel::vfunc_96 subsys=hud_and_rui
+// @decomp va=0x1409798a0 symbol=VideoOptionsPanel_GetSettings status=cleaned name=VideoOptionsPanel::vfunc_96 subsys=hud_and_rui
 void VideoOptionsPanel_GetSettings(VideoOptionsPanelState* self, void* pKV)
 {
     Panel_GetSettingsHud(self, pKV);
@@ -702,7 +702,7 @@ void VideoOptionsPanel_GetSettings(VideoOptionsPanelState* self, void* pKV)
     }
 }
 
-// @decomp va=0x1409844f0 symbol=HudElem_IsButtonFlag6 status=matched name=HudElem_IsButtonFlag6 subsys=hud_and_rui
+// @decomp va=0x1409844f0 symbol=HudElem_IsButtonFlag6 status=cleaned name=HudElem_IsButtonFlag6 subsys=hud_and_rui
 bool HudElem_IsButtonFlag6(CClientScriptHudElement* self)
 {
     if (!self->m_pPanel->IsButton())
@@ -713,7 +713,7 @@ bool HudElem_IsButtonFlag6(CClientScriptHudElement* self)
     return (self->m_pPanel->m_nButtonBits >> 6) & 1;
 }
 
-// @decomp va=0x140984580 symbol=HudElem_IsButtonFlag5 status=matched name=HudElem_IsButtonFlag5 subsys=hud_and_rui
+// @decomp va=0x140984580 symbol=HudElem_IsButtonFlag5 status=cleaned name=HudElem_IsButtonFlag5 subsys=hud_and_rui
 bool HudElem_IsButtonFlag5(CClientScriptHudElement* self)
 {
     if (!self->m_pPanel->IsButton())
@@ -724,7 +724,7 @@ bool HudElem_IsButtonFlag5(CClientScriptHudElement* self)
     return (self->m_pPanel->m_nButtonBits >> 5) & 1;
 }
 
-// @decomp va=0x140981f70 symbol=HudElem_GetPinTable status=matched name=HudElem_GetPinTable subsys=hud_and_rui
+// @decomp va=0x140981f70 symbol=HudElem_GetPinTable status=cleaned name=HudElem_GetPinTable subsys=hud_and_rui
 HudTableRet* HudElem_GetPinTable(CClientScriptHudElement* self, HudTableRet* pOut)
 {
     pOut->m_dc = 0;
@@ -734,7 +734,7 @@ HudTableRet* HudElem_GetPinTable(CClientScriptHudElement* self, HudTableRet* pOu
     return pOut;
 }
 
-// @decomp va=0x14099ea50 symbol=HudTargetHolder_SetTarget status=matched name=HudTargetHolder_SetTarget subsys=hud_and_rui
+// @decomp va=0x14099ea50 symbol=HudTargetHolder_SetTarget status=cleaned name=HudTargetHolder_SetTarget subsys=hud_and_rui
 void HudTargetHolder_SetTarget(HudTargetHolder* self, HudTargetObj* pTarget, int nArg)
 {
     HudTarget_Update(g_HudTargetMgr, self, pTarget, nArg);
@@ -744,7 +744,7 @@ void HudTargetHolder_SetTarget(HudTargetHolder* self, HudTargetObj* pTarget, int
         self->m_nTargetId = -1;
 }
 
-// @decomp va=0x1409a6890 symbol=HudTables_ResetAll status=matched name=HudTables_ResetAll subsys=hud_and_rui
+// @decomp va=0x1409a6890 symbol=HudTables_ResetAll status=cleaned name=HudTables_ResetAll subsys=hud_and_rui
 void HudTables_ResetAll()
 {
     HudTable_ResetA(g_HudTableA);
@@ -756,7 +756,7 @@ void HudTables_ResetAll()
     HudTable_FinishReset();
 }
 
-// @decomp va=0x1409804a0 symbol=HudElem_SetProgressBarValue status=matched name=HudElem_SetProgressBarValue subsys=hud_and_rui
+// @decomp va=0x1409804a0 symbol=HudElem_SetProgressBarValue status=cleaned name=HudElem_SetProgressBarValue subsys=hud_and_rui
 void HudElem_SetProgressBarValue(CClientScriptHudElement* self, float flVal)
 {
     if (!self->m_pPanel->IsProgressBar())
@@ -767,7 +767,7 @@ void HudElem_SetProgressBarValue(CClientScriptHudElement* self, float flVal)
     self->m_pPanel->m_flProgress = flVal;
 }
 
-// @decomp va=0x140987c30 symbol=HudElem_InitGridButtons status=matched name=HudElem_InitGridButtons subsys=hud_and_rui
+// @decomp va=0x140987c30 symbol=HudElem_InitGridButtons status=cleaned name=HudElem_InitGridButtons subsys=hud_and_rui
 void HudElem_InitGridButtons(CClientScriptHudElement* self, int nCount)
 {
     if (!self->m_pPanel->IsGridButtonList())
@@ -778,7 +778,7 @@ void HudElem_InitGridButtons(CClientScriptHudElement* self, int nCount)
     GridButtonList_InitButtons(self->m_pPanel, nCount, 0, 0);
 }
 
-// @decomp va=0x140944260 symbol=CPlayerList_OnMouseWheeled status=matched name=CPlayerList::vfunc_113 subsys=hud_and_rui
+// @decomp va=0x140944260 symbol=CPlayerList_OnMouseWheeled status=cleaned name=CPlayerList::vfunc_113 subsys=hud_and_rui
 void CPlayerList_OnMouseWheeled(PlayerListPanelState* self, int delta)
 {
     int val = self->m_pScrollBar->GetValue();
@@ -786,7 +786,7 @@ void CPlayerList_OnMouseWheeled(PlayerListPanelState* self, int delta)
     self->m_pScrollBar->SetValue(val);
 }
 
-// @decomp va=0x140980400 symbol=HudElem_SetProgressBarMode status=matched name=HudElem_SetProgressBarMode subsys=hud_and_rui
+// @decomp va=0x140980400 symbol=HudElem_SetProgressBarMode status=cleaned name=HudElem_SetProgressBarMode subsys=hud_and_rui
 void HudElem_SetProgressBarMode(CClientScriptHudElement* self, u32 nMode)
 {
     if (!self->m_pPanel->IsProgressBar())
@@ -797,7 +797,7 @@ void HudElem_SetProgressBarMode(CClientScriptHudElement* self, u32 nMode)
     self->m_pPanel->m_nProgressMode = (nMode < 4) ? (int)nMode : 0;
 }
 
-// @decomp va=0x140980540 symbol=HudElem_SetProgressBarStyle status=matched name=HudElem_SetProgressBarStyle subsys=hud_and_rui
+// @decomp va=0x140980540 symbol=HudElem_SetProgressBarStyle status=cleaned name=HudElem_SetProgressBarStyle subsys=hud_and_rui
 void HudElem_SetProgressBarStyle(CClientScriptHudElement* self, u32 nStyle)
 {
     if (!self->m_pPanel->IsProgressBar())
@@ -808,7 +808,7 @@ void HudElem_SetProgressBarStyle(CClientScriptHudElement* self, u32 nStyle)
     self->m_pPanel->m_nProgressStyle = (nStyle < 3) ? (int)nStyle : 0;
 }
 
-// @decomp va=0x1409a4030 symbol=HudEntry_CopyAssign status=matched name=HudEntry_CopyAssign subsys=hud_and_rui
+// @decomp va=0x1409a4030 symbol=HudEntry_CopyAssign status=cleaned name=HudEntry_CopyAssign subsys=hud_and_rui
 HudEntryCopy* HudEntry_CopyAssign(HudEntryCopy* self, const HudEntryCopy* pOther)
 {
     HudString_CopyFrom(self, pOther->m_pBuf, pOther->m_nLen);
@@ -824,7 +824,7 @@ HudEntryCopy* HudEntry_CopyAssign(HudEntryCopy* self, const HudEntryCopy* pOther
     return self;
 }
 
-// @decomp va=0x140984a20 symbol=HudElem_GetListActiveItem status=matched name=HudElem_GetListActiveItem subsys=hud_and_rui
+// @decomp va=0x140984a20 symbol=HudElem_GetListActiveItem status=cleaned name=HudElem_GetListActiveItem subsys=hud_and_rui
 void* HudElem_GetListActiveItem(CClientScriptHudElement* self)
 {
     if (!self->m_pPanel->IsList())
@@ -841,7 +841,7 @@ void* HudElem_GetListActiveItem(CClientScriptHudElement* self)
     return pElem->m_pScriptHandle;
 }
 
-// @decomp va=0x1409a24f0 symbol=KeyboardBindingsPanel_OnThink status=matched name=KeyboardBindingsPanel::vfunc_106 subsys=hud_and_rui
+// @decomp va=0x1409a24f0 symbol=KeyboardBindingsPanel_OnThink status=cleaned name=KeyboardBindingsPanel::vfunc_106 subsys=hud_and_rui
 void KeyboardBindingsPanel_OnThink(KeyboardBindingsPanelState* self)
 {
     Panel_OnThinkBaseHud(self);
@@ -860,7 +860,7 @@ void KeyboardBindingsPanel_OnThink(KeyboardBindingsPanelState* self)
 
 // --- Fixes + New Clean Batch ---
 
-// @decomp va=0x140983fd0 symbol=HudElem_SetWorldPos status=matched name=HudElem_SetWorldPos subsys=hud_and_rui
+// @decomp va=0x140983fd0 symbol=HudElem_SetWorldPos status=cleaned name=HudElem_SetWorldPos subsys=hud_and_rui
 void HudElem_SetWorldPos(CClientScriptHudElement* self, const float* pPos)
 {
     self->m_vecWorldPos[0] = pPos[0];
@@ -877,7 +877,7 @@ void HudElem_SetWorldPos(CClientScriptHudElement* self, const float* pPos)
     self->m_nAnimFlags = flags | 1;
 }
 
-// @decomp va=0x1409a9cb0 symbol=HudOverlay_UpdateStateFromFlag status=matched name=HudOverlay_UpdateStateFromFlag subsys=hud_and_rui
+// @decomp va=0x1409a9cb0 symbol=HudOverlay_UpdateStateFromFlag status=cleaned name=HudOverlay_UpdateStateFromFlag subsys=hud_and_rui
 void HudOverlay_UpdateStateFromFlag()
 {
     HudOverlayMgrState* pMgr = g_pHudOverlayMgr;
@@ -895,7 +895,7 @@ void HudOverlay_UpdateStateFromFlag()
     }
 }
 
-// @decomp va=0x1409a3900 symbol=Hud_GetRemappedDisplayMode status=matched name=Hud_GetRemappedDisplayMode subsys=hud_and_rui
+// @decomp va=0x1409a3900 symbol=Hud_GetRemappedDisplayMode status=cleaned name=Hud_GetRemappedDisplayMode subsys=hud_and_rui
 int Hud_GetRemappedDisplayMode()
 {
     switch (g_pDisplayModeQuery->GetRawMode())
@@ -916,7 +916,7 @@ int Hud_GetRemappedDisplayMode()
     }
 }
 
-// @decomp va=0x14097ac30 symbol=HudOwner_GetScreenSizeTable status=matched name=HudOwner_GetScreenSizeTable subsys=hud_and_rui
+// @decomp va=0x14097ac30 symbol=HudOwner_GetScreenSizeTable status=cleaned name=HudOwner_GetScreenSizeTable subsys=hud_and_rui
 HudTableRet* HudOwner_GetScreenSizeTable(HudScriptOwner* self, HudTableRet* pOut)
 {
     int w, h;
@@ -928,7 +928,7 @@ HudTableRet* HudOwner_GetScreenSizeTable(HudScriptOwner* self, HudTableRet* pOut
     return pOut;
 }
 
-// @decomp va=0x1409a7690 symbol=Hud_StopSoundOnEntityForLocalPlayer status=matched name=Hud_StopSoundOnEntityForLocalPlayer subsys=hud_and_rui
+// @decomp va=0x1409a7690 symbol=Hud_StopSoundOnEntityForLocalPlayer status=cleaned name=Hud_StopSoundOnEntityForLocalPlayer subsys=hud_and_rui
 void Hud_StopSoundOnEntityForLocalPlayer(HudEntityIdObj* pEnt, const char* pszSound)
 {
     if (pszSound[0] == '\0')
@@ -945,7 +945,7 @@ void Hud_StopSoundOnEntityForLocalPlayer(HudEntityIdObj* pEnt, const char* pszSo
     CSOM_FlushQueueHud(2);
 }
 
-// @decomp va=0x140980850 symbol=HudElem_SetAnimParam4 status=matched name=HudElem_SetAnimParam4 subsys=hud_and_rui
+// @decomp va=0x140980850 symbol=HudElem_SetAnimParam4 status=cleaned name=HudElem_SetAnimParam4 subsys=hud_and_rui
 void HudElem_SetAnimParam4(CClientScriptHudElement* self, float a, float b, float c, float d)
 {
     u32 flags = self->m_nAnimFlags;
@@ -968,7 +968,7 @@ void HudElem_SetAnimParam4(CClientScriptHudElement* self, float a, float b, floa
     }
 }
 
-// @decomp va=0x140980910 symbol=HudElem_SetAnimParam8 status=matched name=HudElem_SetAnimParam8 subsys=hud_and_rui
+// @decomp va=0x140980910 symbol=HudElem_SetAnimParam8 status=cleaned name=HudElem_SetAnimParam8 subsys=hud_and_rui
 void HudElem_SetAnimParam8(CClientScriptHudElement* self, float a, float b, float c, float d)
 {
     u32 flags = self->m_nAnimFlags;
@@ -1014,7 +1014,7 @@ static __forceinline void HudSq_GetFloatArg(const SQValHud* pObj, float* pOut)
     }
 }
 
-// @decomp va=0x140985660 symbol=HudSq_AnimSetter0 status=matched name=HudSq_AnimSetter0 subsys=hud_and_rui
+// @decomp va=0x140985660 symbol=HudSq_AnimSetter0 status=cleaned name=HudSq_AnimSetter0 subsys=hud_and_rui
 int HudSq_AnimSetter0(void* self, SQVMHud* pVM)
 {
     SQValHud* pStack = pVM->m_pStack;
@@ -1029,7 +1029,7 @@ int HudSq_AnimSetter0(void* self, SQVMHud* pVM)
     return 0;
 }
 
-// @decomp va=0x140985780 symbol=HudSq_AnimSetter1 status=matched name=HudSq_AnimSetter1 subsys=hud_and_rui
+// @decomp va=0x140985780 symbol=HudSq_AnimSetter1 status=cleaned name=HudSq_AnimSetter1 subsys=hud_and_rui
 int HudSq_AnimSetter1(void* self, SQVMHud* pVM)
 {
     SQValHud* pStack = pVM->m_pStack;
@@ -1044,7 +1044,7 @@ int HudSq_AnimSetter1(void* self, SQVMHud* pVM)
     return 0;
 }
 
-// @decomp va=0x1409858a0 symbol=HudSq_AnimSetter2 status=matched name=HudSq_AnimSetter2 subsys=hud_and_rui
+// @decomp va=0x1409858a0 symbol=HudSq_AnimSetter2 status=cleaned name=HudSq_AnimSetter2 subsys=hud_and_rui
 int HudSq_AnimSetter2(void* self, SQVMHud* pVM)
 {
     SQValHud* pStack = pVM->m_pStack;
@@ -1059,7 +1059,7 @@ int HudSq_AnimSetter2(void* self, SQVMHud* pVM)
     return 0;
 }
 
-// @decomp va=0x1409859c0 symbol=HudSq_AnimSetter3 status=matched name=HudSq_AnimSetter3 subsys=hud_and_rui
+// @decomp va=0x1409859c0 symbol=HudSq_AnimSetter3 status=cleaned name=HudSq_AnimSetter3 subsys=hud_and_rui
 int HudSq_AnimSetter3(void* self, SQVMHud* pVM)
 {
     SQValHud* pStack = pVM->m_pStack;
@@ -1443,7 +1443,7 @@ extern void HudElem_ApplyColor140982840(void* self, u32 clr);
 
 extern "C" {
 
-// @decomp va=0x140981850 symbol=HudElem_ApplyColorAndStopAnimHud2 status=matched name=HudElem_ApplyColorAndStopAnimHud2 subsys=hud_and_rui
+// @decomp va=0x140981850 symbol=HudElem_ApplyColorAndStopAnimHud2 status=cleaned name=HudElem_ApplyColorAndStopAnimHud2 subsys=hud_and_rui
 void HudElem_ApplyColorAndStopAnimHud2(u8* self)
 {
     HudElem_ApplyColor140982840(self, *(u32*)(self + 0x134));
@@ -1452,7 +1452,7 @@ void HudElem_ApplyColorAndStopAnimHud2(u8* self)
     Hud_StopAnimHud2(pMgr, pPanel, *(u16*)((u8*)pMgr + 0x2e4), 0xffffu);
 }
 
-// @decomp va=0x14095bc80 symbol=HudState_DispatchHud2 status=matched name=HudState_DispatchHud2 subsys=hud_and_rui
+// @decomp va=0x14095bc80 symbol=HudState_DispatchHud2 status=cleaned name=HudState_DispatchHud2 subsys=hud_and_rui
 void HudState_DispatchHud2(u8* self)
 {
     if (*(int*)(self + 4) == 1 && Hud_CheckStr1411add80(g_szHudStateCheck2) == 0)
@@ -1463,7 +1463,7 @@ void HudState_DispatchHud2(u8* self)
     Hud_StateFnB(g_pHudOverlayObj2);
 }
 
-// @decomp va=0x140958b40 symbol=HudAsyncReader_CloseHud2 status=matched name=HudAsyncReader_CloseHud2 subsys=hud_and_rui
+// @decomp va=0x140958b40 symbol=HudAsyncReader_CloseHud2 status=cleaned name=HudAsyncReader_CloseHud2 subsys=hud_and_rui
 void HudAsyncReader_CloseHud2(u8* self)
 {
     *(u64*)(self + 0x00) = 0;
@@ -1474,7 +1474,7 @@ void HudAsyncReader_CloseHud2(u8* self)
     *(u64*)(self + 0x60) = 0;
 }
 
-// @decomp va=0x1409871b0 symbol=HudElem_ResetFocusIfEnabledHud2 status=matched name=HudElem_ResetFocusIfEnabledHud2 subsys=hud_and_rui
+// @decomp va=0x1409871b0 symbol=HudElem_ResetFocusIfEnabledHud2 status=cleaned name=HudElem_ResetFocusIfEnabledHud2 subsys=hud_and_rui
 bool HudElem_ResetFocusIfEnabledHud2(u8* self)
 {
     if (!(*(IHudPanelMed2**)(self + 0x28))->IsEnabled140())
@@ -1488,7 +1488,7 @@ bool HudElem_ResetFocusIfEnabledHud2(u8* self)
 extern "C" {
 
 #pragma float_control(precise, on, push)
-// @decomp va=0x140969640 symbol=CockpitLights_SetIntensityHud2 status=matched name=CockpitLights_SetIntensityHud2 subsys=hud_and_rui
+// @decomp va=0x140969640 symbol=CockpitLights_SetIntensityHud2 status=cleaned name=CockpitLights_SetIntensityHud2 subsys=hud_and_rui
 void CockpitLights_SetIntensityHud2(u8* self, float flVal)
 {
     if (0.0f > flVal || flVal > 1.0f)
@@ -1500,7 +1500,7 @@ void CockpitLights_SetIntensityHud2(u8* self, float flVal)
 }
 #pragma float_control(pop)
 
-// @decomp va=0x14095b420 symbol=SOM_FindEventByHashHud2 status=matched name=SOM_FindEventByHashHud2 subsys=hud_and_rui
+// @decomp va=0x14095b420 symbol=SOM_FindEventByHashHud2 status=cleaned name=SOM_FindEventByHashHud2 subsys=hud_and_rui
 void SOM_FindEventByHashHud2(u64 hash)
 {
     SomNodeHud2* pNodes = g_pSomNodesHud2;
@@ -1519,7 +1519,7 @@ void SOM_FindEventByHashHud2(u64 hash)
     g_pSomFoundEventHud2 = &pNode->m_uHash;
 }
 
-// @decomp va=0x140944fe0 symbol=BaseModUI_ClearActivePanelHud2 status=matched name=BaseModUI_ClearActivePanelHud2 subsys=hud_and_rui
+// @decomp va=0x140944fe0 symbol=BaseModUI_ClearActivePanelHud2 status=cleaned name=BaseModUI_ClearActivePanelHud2 subsys=hud_and_rui
 void BaseModUI_ClearActivePanelHud2(u8* self)
 {
     if (g_pBaseModSingletonHud2)
@@ -1540,7 +1540,7 @@ void BaseModUI_ClearActivePanelHud2(u8* self)
 }
 
 #pragma float_control(precise, on, push)
-// @decomp va=0x140980790 symbol=HudElem_AnimSetAlphaHud2 status=matched name=HudElem_AnimSetAlphaHud2 subsys=hud_and_rui
+// @decomp va=0x140980790 symbol=HudElem_AnimSetAlphaHud2 status=cleaned name=HudElem_AnimSetAlphaHud2 subsys=hud_and_rui
 void HudElem_AnimSetAlphaHud2(CClientScriptHudElement* self, float a, float b, float c, float d)
 {
     u32 flags = self->m_nAnimFlags;
@@ -1564,7 +1564,7 @@ void HudElem_AnimSetAlphaHud2(CClientScriptHudElement* self, float a, float b, f
 }
 #pragma float_control(pop)
 
-// @decomp va=0x14097cde0 symbol=HudScriptRoot_DestroyHud2 status=matched name=HudScriptRoot_DestroyHud2 subsys=hud_and_rui
+// @decomp va=0x14097cde0 symbol=HudScriptRoot_DestroyHud2 status=cleaned name=HudScriptRoot_DestroyHud2 subsys=hud_and_rui
 void* HudScriptRoot_DestroyHud2(u8* self)
 {
     int count = *(int*)(self + 0xfa18);
@@ -1580,7 +1580,7 @@ void* HudScriptRoot_DestroyHud2(u8* self)
     return self;
 }
 
-// @decomp va=0x1409827a0 symbol=HudElem_SetBgColorRGBAHud2 status=matched name=HudElem_SetBgColorRGBAHud2 subsys=hud_and_rui
+// @decomp va=0x1409827a0 symbol=HudElem_SetBgColorRGBAHud2 status=cleaned name=HudElem_SetBgColorRGBAHud2 subsys=hud_and_rui
 void HudElem_SetBgColorRGBAHud2(CClientScriptHudElement* self, u8 r, u8 g, u8 b, u8 a)
 {
     Color32Hud clr = { r, g, b, a };

@@ -2,6 +2,10 @@
 #include "tier0/platform.h"
 #include <utility>
 
+// ---------------------------------------------------------------------------
+// Source Engine client HUD lifecycle helper: shuts down HUD element link tables.
+// ---------------------------------------------------------------------------
+
 namespace hud_links {
 struct HudLink {
     HudLink* prev;
@@ -35,7 +39,7 @@ extern "C" {
     extern HudLink g_HudLinks_16A2EC900[1152];
 }
 
-// @decomp va=0x140965ec0 symbol=Hud_ShutdownLinks_965EC0 status=matched name=sub_140965ec0 subsys=hud_and_rui
+// @decomp va=0x140965ec0 symbol=Hud_ShutdownLinks_965EC0 status=cleaned name=Hud_ShutdownLinks subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void Hud_ShutdownLinks_965EC0()
 {
     ShutdownHud_140963A50(g_Hud_16A2EC8E0);

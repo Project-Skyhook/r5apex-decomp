@@ -1,3 +1,4 @@
+// Registers shared turret, movetype, weapon slot, and flag constants in client and server script VMs.
 #include "tier0/platform.h"
 
 extern void* g_clientScriptVM; // 0x14d4d9700
@@ -71,13 +72,13 @@ static DECOMP_FORCEINLINE void RegisterConstants(void* vm)
     RegisterScriptConstant(vm, "WEAPON_DISABLE_FLAGS_ALL", 3);
 }
 
-// @decomp va=0x1408d3cb0 symbol=Client_RegisterScriptConstants status=matched name=Client_RegisterScriptConstants subsys=client_entities
+// @decomp va=0x1408d3cb0 symbol=Client_RegisterScriptConstants status=cleaned name=Client_RegisterScriptConstants subsys=client_entities
 extern "C" DECOMP_NOINLINE void Client_RegisterScriptConstants()
 {
     RegisterConstants(g_clientScriptVM);
 }
 
-// @decomp va=0x140c671c0 symbol=Server_RegisterScriptConstants status=matched name=Server_RegisterScriptConstants subsys=server_and_world
+// @decomp va=0x140c671c0 symbol=Server_RegisterScriptConstants status=cleaned name=Server_RegisterScriptConstants subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Server_RegisterScriptConstants()
 {
     RegisterConstants(g_serverScriptVM);

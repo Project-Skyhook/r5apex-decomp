@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_FuncBrushLightweight.
 #include "tier0/platform.h"
 
 namespace Send_DT_FuncBrushLightweight
@@ -164,7 +165,7 @@ extern "C" Table SendTable_1423C9AC0;
 }
 using namespace Send_DT_FuncBrushLightweight;
 
-// @decomp va=0x140d69e40 symbol=SendInit_DT_FuncBrushLightweight status=matched name=sub_140d69e40 subsys=server_and_world
+// @decomp va=0x140d69e40 symbol=SendInit_DT_FuncBrushLightweight status=cleaned name=DT_FuncBrushLightweight::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_FuncBrushLightweight()
 {
     static Property props[] = {

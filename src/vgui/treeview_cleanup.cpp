@@ -1,3 +1,4 @@
+// vgui::TreeView destruction helper
 #include "tier1/utl_buffer_purge.h"
 
 using namespace BufferCleanup;
@@ -36,7 +37,7 @@ extern void DestroyImages_1404AFBB0(void*);
 }
 using namespace TreeCleanup;
 
-// @decomp va=0x1405079e0 symbol=DestroyTree_1405079E0 status=matched name=sub_1405079e0 subsys=vgui_and_input
+// @decomp va=0x1405079e0 symbol=DestroyTree_1405079E0 status=cleaned name=DestroyTree_1405079E0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void DestroyTree_1405079E0(Tree* self)
 {
     self->table = vtable_14138FFA0;

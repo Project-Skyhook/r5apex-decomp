@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Client RecvTable initializer for DT_TEProjectileTrail.
 #include "tier0/platform.h"
 
 namespace Receive_DT_TEProjectileTrail
@@ -83,7 +84,7 @@ extern "C" Table Recv_14233F8F0;
 }
 using namespace Receive_DT_TEProjectileTrail;
 
-// @decomp va=0x1409e7840 symbol=Init_DT_TEProjectileTrail status=matched name=sub_1409e7840 subsys=weapons_and_combat
+// @decomp va=0x1409e7840 symbol=Init_DT_TEProjectileTrail status=cleaned name=Init_DT_TEProjectileTrail subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int Init_DT_TEProjectileTrail()
 {
     Recv_14233F8F0.size = 0x58;

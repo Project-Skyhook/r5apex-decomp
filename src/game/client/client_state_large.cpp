@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <utility>
 
+// ---------------------------------------------------------------------------
+// Source Engine client state helper: bulk field copy between client state structs.
+// ---------------------------------------------------------------------------
+
 struct ClientGlobals
 {
     u8 unknown[0x10];
@@ -42,7 +46,7 @@ static DECOMP_FORCEINLINE void CopySides(ClientState* dst, const ClientState* sr
     int unused[] = { (dst->left[I] = src->left[I], dst->right[I] = src->right[I], 0)... };
 }
 
-// @decomp va=0x140611990 symbol=ClientState_CopyFields status=matched name=ClientState_CopyFields subsys=client_entities
+// @decomp va=0x140611990 symbol=ClientState_CopyFields status=cleaned name=ClientState_CopyFields subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClientState_CopyFields(ClientState* dst, const ClientState* src)
 {
     CopyWords(dst->values, src->values, static_cast<std::make_index_sequence<48>*>(nullptr));

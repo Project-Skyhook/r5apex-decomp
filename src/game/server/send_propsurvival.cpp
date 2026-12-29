@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_PropSurvival.
 #include "tier0/platform.h"
 
 namespace Send_DT_PropSurvival
@@ -165,7 +166,7 @@ extern "C" Table SendTable_1427A6DE0;
 }
 using namespace Send_DT_PropSurvival;
 
-// @decomp va=0x140df7250 symbol=SendInit_DT_PropSurvival status=matched name=sub_140df7250 subsys=server_and_world
+// @decomp va=0x140df7250 symbol=SendInit_DT_PropSurvival status=cleaned name=DT_PropSurvival::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_PropSurvival()
 {
     static Property props[] = {

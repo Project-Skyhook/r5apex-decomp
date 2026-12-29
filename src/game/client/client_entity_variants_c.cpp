@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entity overrides: C_PropData, C_BaseViewModel, CClientEntityList, and C_GameTimescale.
+// ---------------------------------------------------------------------------
+
 struct ClientEntityEntry
 {
     void*** entity;
@@ -14,7 +18,7 @@ extern "C" u8 g_KeyValuesSystemVGui[];
 extern "C" void* g_IMaterialProxy_vftable;
 extern "C" void Physics_OperatorDelete(void*, size_t);
 
-// @decomp va=0x140880e90 symbol=C_PropData_LevelShutdownPostEntity status=matched name=C_PropData::LevelShutdownPostEntity subsys=client_entities
+// @decomp va=0x140880e90 symbol=C_PropData_LevelShutdownPostEntity status=cleaned name=C_PropData::LevelShutdownPostEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE void C_PropData_LevelShutdownPostEntity(u8* self)
 {
     void*& data = *reinterpret_cast<void**>(self + 0x20);
@@ -40,7 +44,7 @@ static FORCEINLINE void* ResolveOwner(const u32& value)
     return nullptr;
 }
 
-// @decomp va=0x140627720 symbol=C_BaseViewModel_IsOwnedBy status=matched name=C_BaseViewModel::vfunc_103 subsys=client_entities
+// @decomp va=0x140627720 symbol=C_BaseViewModel_IsOwnedBy status=cleaned name=C_BaseViewModel::vfunc_103 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool C_BaseViewModel_IsOwnedBy(u8* self, void* other)
 {
     if (self[0x750] & 1)
@@ -48,7 +52,7 @@ extern "C" DECOMP_NOINLINE bool C_BaseViewModel_IsOwnedBy(u8* self, void* other)
     return other == ResolveOwner(*reinterpret_cast<u32*>(self + 0x16d8));
 }
 
-// @decomp va=0x1405c5e70 symbol=CClientEntityList_GetInterface30 status=matched name=CClientEntityList::vfunc_0 subsys=client_entities
+// @decomp va=0x1405c5e70 symbol=CClientEntityList_GetInterface30 status=cleaned name=CClientEntityList::vfunc_0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CClientEntityList_GetInterface30(u8* self, int index)
 {
     auto* entries = reinterpret_cast<ClientEntityEntry*>(self - 0x280050);
@@ -77,14 +81,14 @@ static FORCEINLINE void ResetTimescale(u8* self)
     reinterpret_cast<SetTimescale>((*g_scriptService_14D415040)[0x918 / 8])(g_scriptService_14D415040, 1.0f);
 }
 
-// @decomp va=0x140839630 symbol=C_GameTimescale_Init status=matched name=C_GameTimescale::vfunc_1 subsys=client_entities
+// @decomp va=0x140839630 symbol=C_GameTimescale_Init status=cleaned name=C_GameTimescale::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool C_GameTimescale_Init(u8* self)
 {
     ResetTimescale(self);
     return true;
 }
 
-// @decomp va=0x140839670 symbol=C_GameTimescale_Reset status=matched name=C_GameTimescale::vfunc_3 subsys=client_entities
+// @decomp va=0x140839670 symbol=C_GameTimescale_Reset status=cleaned name=C_GameTimescale::vfunc_3 subsys=client_entities
 extern "C" DECOMP_NOINLINE void C_GameTimescale_Reset(u8* self)
 {
     ResetTimescale(self);
@@ -97,7 +101,7 @@ struct ToggleTextureProxy
     int frame;
 };
 
-// @decomp va=0x140747910 symbol=CBaseToggleTextureProxy_ScalarDtor status=matched name=CBaseToggleTextureProxy::vfunc_5 subsys=client_entities
+// @decomp va=0x140747910 symbol=CBaseToggleTextureProxy_ScalarDtor status=cleaned name=CBaseToggleTextureProxy::vfunc_5 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CBaseToggleTextureProxy_ScalarDtor(ToggleTextureProxy* self, u32 flags)
 {
     self->texture = nullptr;
@@ -108,7 +112,7 @@ extern "C" DECOMP_NOINLINE void* CBaseToggleTextureProxy_ScalarDtor(ToggleTextur
     return self;
 }
 
-// @decomp va=0x140738840 symbol=C_PhysPropClientside_SetBit25 status=matched name=C_PhysPropClientside::vfunc_21 subsys=client_entities
+// @decomp va=0x140738840 symbol=C_PhysPropClientside_SetBit25 status=cleaned name=C_PhysPropClientside::vfunc_21 subsys=client_entities
 extern "C" DECOMP_NOINLINE void C_PhysPropClientside_SetBit25(u8* self, u8 clear)
 {
     self[0x80] = 1;
@@ -124,13 +128,13 @@ struct ClientResourcePrecacher
     virtual void Cache(int type, const char* name, bool precache, void* data) = 0;
 };
 
-// @decomp va=0x1406ef3e0 symbol=Client_CacheSplash status=matched name=sub_1406ef3e0 subsys=client_entities
+// @decomp va=0x1406ef3e0 symbol=Client_CacheSplash status=cleaned name=Client_CacheSplash subsys=client_entities
 extern "C" DECOMP_NOINLINE void Client_CacheSplash(ClientResourcePrecacher* self, bool precache)
 {
     self->Cache(5, "FX_Splash", precache, nullptr);
 }
 
-// @decomp va=0x1406ef6c0 symbol=Client_CacheWaterRipple status=matched name=sub_1406ef6c0 subsys=client_entities
+// @decomp va=0x1406ef6c0 symbol=Client_CacheWaterRipple status=cleaned name=Client_CacheWaterRipple subsys=client_entities
 extern "C" DECOMP_NOINLINE void Client_CacheWaterRipple(ClientResourcePrecacher* self, bool precache)
 {
     self->Cache(5, "FX_WaterRipple", precache, nullptr);

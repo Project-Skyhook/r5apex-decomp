@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// CBreakable typedescription datamap registration for save/restore and entity I/O.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -90,7 +91,7 @@ extern "C" void Input_140D4BB80();
 extern "C" void Input_140D4BBA0();
 extern "C" void Input_140D88B64();
 
-// @decomp va=0x140d4a540 symbol=GetBreakableDataMap status=matched name=sub_140d4a540 subsys=server_and_world
+// @decomp va=0x140d4a540 symbol=GetBreakableDataMap status=cleaned name=CBreakable::GetDataMap subsys=server_and_world
 extern "C" Map* GetBreakableDataMap(char* storage)
 {
     static Names names = { "CBreakable", 10, nullptr, 0, 0, 0 };

@@ -634,92 +634,92 @@ extern "C" {
 
 // --- Verified Exact Matches (Batch 1: 16B - 42B) ---
 
-// @decomp va=0x140495960 symbol=BuildModeDialog_HideChild3d0 status=matched name=vgui::BuildModeDialog::vfunc_319 subsys=vgui_and_input
+// @decomp va=0x140495960 symbol=BuildModeDialog_HideChild3d0 status=cleaned name=vgui::BuildModeDialog::vfunc_319 subsys=vgui_and_input
 void BuildModeDialog_HideChild3d0(FramePanel4* self)
 {
     self->m_pBuildChild3d0->SetVisible08(false);
 }
 
-// @decomp va=0x14049f1d0 symbol=EditablePanel_ShowChild280 status=matched name=shared_vfunc_49f1d0 subsys=vgui_and_input
+// @decomp va=0x14049f1d0 symbol=EditablePanel_ShowChild280 status=cleaned name=shared_vfunc_49f1d0 subsys=vgui_and_input
 void EditablePanel_ShowChild280(EditablePanel4* self)
 {
     self->m_pChild280->SetVisible08(true);
 }
 
-// @decomp va=0x1404a6050 symbol=Frame_SetFlag39cBit1 status=matched name=shared_vfunc_4a6050 subsys=vgui_and_input
+// @decomp va=0x1404a6050 symbol=Frame_SetFlag39cBit1 status=cleaned name=shared_vfunc_4a6050 subsys=vgui_and_input
 void Frame_SetFlag39cBit1(FramePanel4* self, bool bVal)
 {
     self->m_nFrameFlags39c = (self->m_nFrameFlags39c & 0xfd) | ((u8)bVal << 1);
 }
 
-// @decomp va=0x14049b8b0 symbol=CBuildModeNavCombo_V332 status=matched name=CBuildModeNavCombo::vfunc_332 subsys=vgui_and_input
+// @decomp va=0x14049b8b0 symbol=CBuildModeNavCombo_V332 status=cleaned name=CBuildModeNavCombo::vfunc_332 subsys=vgui_and_input
 void CBuildModeNavCombo_V332(FramePanel4* self) { self->m_pNavMenu770->NavV8a0(); }
 
-// @decomp va=0x14049bc60 symbol=CBuildModeNavCombo_V338 status=matched name=CBuildModeNavCombo::vfunc_338 subsys=vgui_and_input
+// @decomp va=0x14049bc60 symbol=CBuildModeNavCombo_V338 status=cleaned name=CBuildModeNavCombo::vfunc_338 subsys=vgui_and_input
 void CBuildModeNavCombo_V338(FramePanel4* self) { self->m_pNavMenu770->NavV858(); }
 
-// @decomp va=0x14049bc80 symbol=CBuildModeNavCombo_V340 status=matched name=CBuildModeNavCombo::vfunc_340 subsys=vgui_and_input
+// @decomp va=0x14049bc80 symbol=CBuildModeNavCombo_V340 status=cleaned name=CBuildModeNavCombo::vfunc_340 subsys=vgui_and_input
 void CBuildModeNavCombo_V340(FramePanel4* self) { self->m_pNavMenu770->NavV870(); }
 
-// @decomp va=0x14049bca0 symbol=CBuildModeNavCombo_V339 status=matched name=CBuildModeNavCombo::vfunc_339 subsys=vgui_and_input
+// @decomp va=0x14049bca0 symbol=CBuildModeNavCombo_V339 status=cleaned name=CBuildModeNavCombo::vfunc_339 subsys=vgui_and_input
 void CBuildModeNavCombo_V339(FramePanel4* self) { self->m_pNavMenu770->FrameCloseModal868(); }
 
-// @decomp va=0x14049bcc0 symbol=CBuildModeNavCombo_V335 status=matched name=CBuildModeNavCombo::vfunc_335 subsys=vgui_and_input
+// @decomp va=0x14049bcc0 symbol=CBuildModeNavCombo_V335 status=cleaned name=CBuildModeNavCombo::vfunc_335 subsys=vgui_and_input
 void CBuildModeNavCombo_V335(FramePanel4* self) { self->m_pNavMenu770->NavV8d0(); }
 
-// @decomp va=0x14049bce0 symbol=CBuildModeNavCombo_V344 status=matched name=CBuildModeNavCombo::vfunc_344 subsys=vgui_and_input
+// @decomp va=0x14049bce0 symbol=CBuildModeNavCombo_V344 status=cleaned name=CBuildModeNavCombo::vfunc_344 subsys=vgui_and_input
 void CBuildModeNavCombo_V344(FramePanel4* self) { self->m_pNavMenu770->NavV8b8(); }
 
-// @decomp va=0x14049bf10 symbol=CBuildModeNavCombo_V343 status=matched name=CBuildModeNavCombo::vfunc_343 subsys=vgui_and_input
+// @decomp va=0x14049bf10 symbol=CBuildModeNavCombo_V343 status=cleaned name=CBuildModeNavCombo::vfunc_343 subsys=vgui_and_input
 bool CBuildModeNavCombo_V343(FramePanel4* self) { return self->m_pNavMenu770->IsVisible138(); }
 
-// @decomp va=0x14049bf80 symbol=CBuildModeNavCombo_V342 status=matched name=CBuildModeNavCombo::vfunc_342 subsys=vgui_and_input
+// @decomp va=0x14049bf80 symbol=CBuildModeNavCombo_V342 status=cleaned name=CBuildModeNavCombo::vfunc_342 subsys=vgui_and_input
 void CBuildModeNavCombo_V342(FramePanel4* self, bool bVis) { self->m_pNavBtn778->SetVisible130(bVis); }
 
-// @decomp va=0x1404a70b0 symbol=Frame_CloseCommand status=matched name=shared_vfunc_4a70b0 subsys=vgui_and_input
+// @decomp va=0x1404a70b0 symbol=Frame_CloseCommand status=cleaned name=shared_vfunc_4a70b0 subsys=vgui_and_input
 void Frame_CloseCommand(FramePanel4* self) { self->OnCommand328("Close"); }
 
-// @decomp va=0x1404a7690 symbol=Frame_FocusBtn368 status=matched name=shared_vfunc_4a7690 subsys=vgui_and_input
+// @decomp va=0x1404a7690 symbol=Frame_FocusBtn368 status=cleaned name=shared_vfunc_4a7690 subsys=vgui_and_input
 void Frame_FocusBtn368(FramePanel4* self, bool bVis) { self->m_pBtn368->SetVisible130(bVis); }
 
-// @decomp va=0x1404a76b0 symbol=Frame_FocusBtn348 status=matched name=shared_vfunc_4a76b0 subsys=vgui_and_input
+// @decomp va=0x1404a76b0 symbol=Frame_FocusBtn348 status=cleaned name=shared_vfunc_4a76b0 subsys=vgui_and_input
 void Frame_FocusBtn348(FramePanel4* self, bool bVis) { self->m_pBtn348->SetVisible130(bVis); }
 
-// @decomp va=0x1404a76d0 symbol=Frame_FocusBtn350 status=matched name=shared_vfunc_4a76d0 subsys=vgui_and_input
+// @decomp va=0x1404a76d0 symbol=Frame_FocusBtn350 status=cleaned name=shared_vfunc_4a76d0 subsys=vgui_and_input
 void Frame_FocusBtn350(FramePanel4* self, bool bVis) { self->m_pBtn350->SetVisible130(bVis); }
 
-// @decomp va=0x1404a76f0 symbol=Frame_FocusBtn358 status=matched name=shared_vfunc_4a76f0 subsys=vgui_and_input
+// @decomp va=0x1404a76f0 symbol=Frame_FocusBtn358 status=cleaned name=shared_vfunc_4a76f0 subsys=vgui_and_input
 void Frame_FocusBtn358(FramePanel4* self, bool bVis) { self->m_pBtn358->SetVisible130(bVis); }
 
-// @decomp va=0x1404a7710 symbol=Frame_FocusBtn360 status=matched name=shared_vfunc_4a7710 subsys=vgui_and_input
+// @decomp va=0x1404a7710 symbol=Frame_FocusBtn360 status=cleaned name=shared_vfunc_4a7710 subsys=vgui_and_input
 void Frame_FocusBtn360(FramePanel4* self, bool bVis) { self->m_pBtn360->SetVisible130(bVis); }
 
-// @decomp va=0x1404a7850 symbol=Frame_MarkClosing status=matched name=shared_vfunc_4a7850 subsys=vgui_and_input
+// @decomp va=0x1404a7850 symbol=Frame_MarkClosing status=cleaned name=shared_vfunc_4a7850 subsys=vgui_and_input
 void Frame_MarkClosing(FramePanel4* self, int fg, int bg)
 {
     self->m_nFrameFlags39c |= 0x18;
     self->SetDefaultColor988(fg, bg);
 }
 
-// @decomp va=0x1404ab700 symbol=Label_ForwardText118 status=matched name=shared_vfunc_4ab700 subsys=vgui_and_input
+// @decomp va=0x1404ab700 symbol=Label_ForwardText118 status=cleaned name=shared_vfunc_4ab700 subsys=vgui_and_input
 void Label_ForwardText118(LabelPanel4* self, int a) { self->m_pTextImage288->SetFlag118(a); }
 
-// @decomp va=0x1404ab720 symbol=Label_ForwardText110 status=matched name=shared_vfunc_4ab720 subsys=vgui_and_input
+// @decomp va=0x1404ab720 symbol=Label_ForwardText110 status=cleaned name=shared_vfunc_4ab720 subsys=vgui_and_input
 void Label_ForwardText110(LabelPanel4* self) { self->m_pTextImage288->GetPanelMap110(); }
 
-// @decomp va=0x1404ac3e0 symbol=Label_ForwardText138 status=matched name=shared_vfunc_4ac3e0 subsys=vgui_and_input
+// @decomp va=0x1404ac3e0 symbol=Label_ForwardText138 status=cleaned name=shared_vfunc_4ac3e0 subsys=vgui_and_input
 bool Label_ForwardText138(LabelPanel4* self) { return self->m_pTextImage288->IsVisible138(); }
 
-// @decomp va=0x1404bec60 symbol=GuiMessageBox_FocusBtn status=matched name=vgui::GuiMessageBox::vfunc_311 subsys=vgui_and_input
+// @decomp va=0x1404bec60 symbol=GuiMessageBox_FocusBtn status=cleaned name=vgui::GuiMessageBox::vfunc_311 subsys=vgui_and_input
 void GuiMessageBox_FocusBtn(FramePanel4* self, bool bVis) { self->m_pMsgBtn3b8->SetVisible130(bVis); }
 
-// @decomp va=0x140495940 symbol=BuildModeDialog_EnableBtn3f8 status=matched name=vgui::BuildModeDialog::vfunc_318 subsys=vgui_and_input
+// @decomp va=0x140495940 symbol=BuildModeDialog_EnableBtn3f8 status=cleaned name=vgui::BuildModeDialog::vfunc_318 subsys=vgui_and_input
 void BuildModeDialog_EnableBtn3f8(FramePanel4* self) { self->m_pBuildBtn3f8->SetEnabled1f0(true); }
 
-// @decomp va=0x140495970 symbol=BuildModeDialog_EnableBtn400 status=matched name=vgui::BuildModeDialog::vfunc_320 subsys=vgui_and_input
+// @decomp va=0x140495970 symbol=BuildModeDialog_EnableBtn400 status=cleaned name=vgui::BuildModeDialog::vfunc_320 subsys=vgui_and_input
 void BuildModeDialog_EnableBtn400(FramePanel4* self) { self->m_pBuildBtn400->SetEnabled1f0(true); }
 
-// @decomp va=0x140495530 symbol=BuildModeDialog_OnKeyCodeTyped status=matched name=vgui::BuildModeDialog::vfunc_129 subsys=vgui_and_input
+// @decomp va=0x140495530 symbol=BuildModeDialog_OnKeyCodeTyped status=cleaned name=vgui::BuildModeDialog::vfunc_129 subsys=vgui_and_input
 void BuildModeDialog_OnKeyCodeTyped(FramePanel4* self, int code)
 {
     if (code == 0x40)
@@ -728,42 +728,42 @@ void BuildModeDialog_OnKeyCodeTyped(FramePanel4* self, int code)
         BuildMode_OnKeyCodeBase4(self, code);
 }
 
-// @decomp va=0x1404939f0 symbol=BuildModeDialog_ApplyIfTarget status=matched name=vgui::BuildModeDialog::vfunc_321 subsys=vgui_and_input
+// @decomp va=0x1404939f0 symbol=BuildModeDialog_ApplyIfTarget status=cleaned name=vgui::BuildModeDialog::vfunc_321 subsys=vgui_and_input
 void BuildModeDialog_ApplyIfTarget(FramePanel4* self)
 {
     if (self->m_pBuildTarget3c8)
         self->BuildModeApply9c0();
 }
 
-// @decomp va=0x1404cde80 symbol=Panel_EnableIfNotNull status=matched name=shared_vfunc_4cde80 subsys=vgui_and_input
+// @decomp va=0x1404cde80 symbol=Panel_EnableIfNotNull status=cleaned name=shared_vfunc_4cde80 subsys=vgui_and_input
 void Panel_EnableIfNotNull(PanelObj4* self)
 {
     if (self)
         self->SetEnabled128(1);
 }
 
-// @decomp va=0x1404989c0 symbol=Button_SetBorder338 status=matched name=shared_vfunc_4989c0 subsys=vgui_and_input
+// @decomp va=0x1404989c0 symbol=Button_SetBorder338 status=cleaned name=shared_vfunc_4989c0 subsys=vgui_and_input
 void Button_SetBorder338(ButtonPanel4* self, void* pBorder)
 {
     self->m_pBorder338 = pBorder;
     self->InvalidateLayout240(false, false);
 }
 
-// @decomp va=0x1404989e0 symbol=Button_SetBorder340 status=matched name=shared_vfunc_4989e0 subsys=vgui_and_input
+// @decomp va=0x1404989e0 symbol=Button_SetBorder340 status=cleaned name=shared_vfunc_4989e0 subsys=vgui_and_input
 void Button_SetBorder340(ButtonPanel4* self, void* pBorder)
 {
     self->m_pBorder340 = pBorder;
     self->InvalidateLayout240(false, false);
 }
 
-// @decomp va=0x140498a00 symbol=Button_SetBorder348 status=matched name=shared_vfunc_498a00 subsys=vgui_and_input
+// @decomp va=0x140498a00 symbol=Button_SetBorder348 status=cleaned name=shared_vfunc_498a00 subsys=vgui_and_input
 void Button_SetBorder348(ButtonPanel4* self, void* pBorder)
 {
     self->m_pBorder348 = pBorder;
     self->InvalidateLayout240(false, false);
 }
 
-// @decomp va=0x1404b8c00 symbol=ListViewPanel_SetSortFunc status=matched name=vgui::ListViewPanel::vfunc_249 subsys=vgui_and_input
+// @decomp va=0x1404b8c00 symbol=ListViewPanel_SetSortFunc status=cleaned name=vgui::ListViewPanel::vfunc_249 subsys=vgui_and_input
 void ListViewPanel_SetSortFunc(ListViewPanel4* self, void* pSortFunc)
 {
     if (pSortFunc)
@@ -773,7 +773,7 @@ void ListViewPanel_SetSortFunc(ListViewPanel4* self, void* pSortFunc)
     }
 }
 
-// @decomp va=0x1404b78d0 symbol=ListViewItem_OnMouseDoublePressed status=matched name=vgui::ListViewItem::vfunc_111 subsys=vgui_and_input
+// @decomp va=0x1404b78d0 symbol=ListViewItem_OnMouseDoublePressed status=cleaned name=vgui::ListViewItem::vfunc_111 subsys=vgui_and_input
 void ListViewItem_OnMouseDoublePressed(ListViewItemObj4* self, int code)
 {
     IVGuiPanel4* pParent = self->m_pParent340;
@@ -781,21 +781,21 @@ void ListViewItem_OnMouseDoublePressed(ListViewItemObj4* self, int code)
         pParent->OnKeyCodeTyped408(0x40);
 }
 
-// @decomp va=0x140484080 symbol=Panel_CallBaseAndRepaint status=matched name=shared_vfunc_484080 subsys=vgui_and_input
+// @decomp va=0x140484080 symbol=Panel_CallBaseAndRepaint status=cleaned name=shared_vfunc_484080 subsys=vgui_and_input
 void Panel_CallBaseAndRepaint(PanelObj4* self)
 {
     Panel_BaseV4c91e0(self);
     self->Repaint();
 }
 
-// @decomp va=0x1404a3450 symbol=FrameButton_OnKillFocus status=matched name=vgui::FrameButton::vfunc_139 subsys=vgui_and_input
+// @decomp va=0x1404a3450 symbol=FrameButton_OnKillFocus status=cleaned name=vgui::FrameButton::vfunc_139 subsys=vgui_and_input
 void FrameButton_OnKillFocus(PanelObj4* self)
 {
     Button_BaseV4981a0(self);
     self->Repaint();
 }
 
-// @decomp va=0x1404ab380 symbol=Label_SetField2c8 status=matched name=shared_vfunc_4ab380 subsys=vgui_and_input
+// @decomp va=0x1404ab380 symbol=Label_SetField2c8 status=cleaned name=shared_vfunc_4ab380 subsys=vgui_and_input
 void Label_SetField2c8(LabelPanel4* self, int val)
 {
     if (self->m_nField2c8 != val)
@@ -805,14 +805,14 @@ void Label_SetField2c8(LabelPanel4* self, int val)
     }
 }
 
-// @decomp va=0x1404a8000 symbol=Frame_SetFlag39dBit3 status=matched name=shared_vfunc_4a8000 subsys=vgui_and_input
+// @decomp va=0x1404a8000 symbol=Frame_SetFlag39dBit3 status=cleaned name=shared_vfunc_4a8000 subsys=vgui_and_input
 void Frame_SetFlag39dBit3(FramePanel4* self, bool bVal)
 {
     self->m_nFrameFlags39d = (self->m_nFrameFlags39d & 0xf7) | ((u8)bVal << 3);
     self->InvalidateLayout240(false, false);
 }
 
-// @decomp va=0x1404a1c10 symbol=FocusNavGroup_GetCurrentFocus status=matched name=vgui::FocusNavGroup::vfunc_4 subsys=vgui_and_input
+// @decomp va=0x1404a1c10 symbol=FocusNavGroup_GetCurrentFocus status=cleaned name=vgui::FocusNavGroup::vfunc_4 subsys=vgui_and_input
 void* FocusNavGroup_GetCurrentFocus(FocusNavGroup4* self)
 {
     u64 h = self->m_hCurrentFocus;
@@ -821,7 +821,7 @@ void* FocusNavGroup_GetCurrentFocus(FocusNavGroup4* self)
     return nullptr;
 }
 
-// @decomp va=0x1404a1c40 symbol=FocusNavGroup_GetDefaultButton status=matched name=vgui::FocusNavGroup::vfunc_3 subsys=vgui_and_input
+// @decomp va=0x1404a1c40 symbol=FocusNavGroup_GetDefaultButton status=cleaned name=vgui::FocusNavGroup::vfunc_3 subsys=vgui_and_input
 void* FocusNavGroup_GetDefaultButton(FocusNavGroup4* self)
 {
     u64 h = self->m_hDefaultButton;
@@ -830,21 +830,21 @@ void* FocusNavGroup_GetDefaultButton(FocusNavGroup4* self)
     return nullptr;
 }
 
-// @decomp va=0x1404b1220 symbol=ListPanel_ClearSelectedAndLayout status=matched name=vgui::ListPanel::vfunc_267 subsys=vgui_and_input
+// @decomp va=0x1404b1220 symbol=ListPanel_ClearSelectedAndLayout status=cleaned name=vgui::ListPanel::vfunc_267 subsys=vgui_and_input
 void ListPanel_ClearSelectedAndLayout(ListPanel4* self)
 {
     ListPanel_ClearSelectionImpl4(self);
     self->InvalidateLayout240(false, false);
 }
 
-// @decomp va=0x140499ae0 symbol=CheckButton_SetSelectedAndRepaint status=matched name=shared_vfunc_499ae0 subsys=vgui_and_input
+// @decomp va=0x140499ae0 symbol=CheckButton_SetSelectedAndRepaint status=cleaned name=shared_vfunc_499ae0 subsys=vgui_and_input
 void CheckButton_SetSelectedAndRepaint(PanelObj4* self, int state)
 {
     self->SetSelected8f0(state != 0);
     self->Repaint();
 }
 
-// @decomp va=0x1404c37b0 symbol=Panel_GetDescriptionClassName status=matched name=shared_vfunc_4c37b0 subsys=vgui_and_input
+// @decomp va=0x1404c37b0 symbol=Panel_GetDescriptionClassName status=cleaned name=shared_vfunc_4c37b0 subsys=vgui_and_input
 const char* Panel_GetDescriptionClassName(IGetClassNameHost4* self)
 {
     PanelDesc4* pDesc = self->GetPanelDesc110();
@@ -853,14 +853,14 @@ const char* Panel_GetDescriptionClassName(IGetClassNameHost4* self)
     return "Panel";
 }
 
-// @decomp va=0x1404ac380 symbol=Label_FocusChildAndRepaint status=matched name=shared_vfunc_4ac380 subsys=vgui_and_input
+// @decomp va=0x1404ac380 symbol=Label_FocusChildAndRepaint status=cleaned name=shared_vfunc_4ac380 subsys=vgui_and_input
 void Label_FocusChildAndRepaint(LabelPanel4* self, bool bVis)
 {
     self->m_pTextImage288->SetVisible130(bVis);
     self->Repaint();
 }
 
-// @decomp va=0x1404b5560 symbol=ListPanel_SetEmptyListText status=matched name=vgui::ListPanel::vfunc_297 subsys=vgui_and_input
+// @decomp va=0x1404b5560 symbol=ListPanel_SetEmptyListText status=cleaned name=vgui::ListPanel::vfunc_297 subsys=vgui_and_input
 void ListPanel_SetEmptyListText(ListPanel4* self, const char* pszText)
 {
     TextImage_SetText4(self->m_pEmptyText400, pszText, 0, 0);
@@ -869,7 +869,7 @@ void ListPanel_SetEmptyListText(ListPanel4* self, const char* pszText)
 
 // --- Batch 2 & 3 Clean Functions (73B - 251B) ---
 
-// @decomp va=0x1404b5190 symbol=ListPanel_SortByColumn status=matched name=vgui::ListPanel::vfunc_305 subsys=vgui_and_input
+// @decomp va=0x1404b5190 symbol=ListPanel_SortByColumn status=cleaned name=vgui::ListPanel::vfunc_305 subsys=vgui_and_input
 void ListPanel_SortByColumn(ListPanel4* self, int col)
 {
     int prevCol = self->m_nSortCol350;
@@ -888,7 +888,7 @@ void ListPanel_SortByColumn(ListPanel4* self, int col)
     self->UpdateSortHeader7e8();
 }
 
-// @decomp va=0x140498040 symbol=Button_CheckDefaultFocus status=matched name=shared_vfunc_498040 subsys=vgui_and_input
+// @decomp va=0x140498040 symbol=Button_CheckDefaultFocus status=cleaned name=shared_vfunc_498040 subsys=vgui_and_input
 void Button_CheckDefaultFocus(ButtonPanel4* self)
 {
     if (CheckPanelA4(self) || CheckPanelB4(self) || CheckPanelC4(self, 0) || CheckPanelD4(self, 0))
@@ -900,7 +900,7 @@ void Button_CheckDefaultFocus(ButtonPanel4* self)
     }
 }
 
-// @decomp va=0x1404b6fd0 symbol=UtlLinkedListInt_Unlink status=matched name=UtlLinkedListInt_Unlink subsys=vgui_and_input
+// @decomp va=0x1404b6fd0 symbol=UtlLinkedListInt_Unlink status=cleaned name=UtlLinkedListInt_Unlink subsys=vgui_and_input
 void UtlLinkedListInt_Unlink(UtlLinkedListInt4* self, int elem)
 {
     if ((u32)elem < (u32)self->m_nAlloc && elem <= self->m_NumAlloced)
@@ -928,7 +928,7 @@ void UtlLinkedListInt_Unlink(UtlLinkedListInt4* self, int elem)
     }
 }
 
-// @decomp va=0x1404be550 symbol=GuiMessageBox_DoModal status=matched name=vgui::GuiMessageBox::vfunc_308 subsys=vgui_and_input
+// @decomp va=0x1404be550 symbol=GuiMessageBox_DoModal status=cleaned name=vgui::GuiMessageBox::vfunc_308 subsys=vgui_and_input
 void GuiMessageBox_DoModal(FramePanel4* self, void* pContext)
 {
     self->m_pMsgContext3e8 = pContext;
@@ -942,7 +942,7 @@ void GuiMessageBox_DoModal(FramePanel4* self, void* pContext)
     self->InvalidateLayout240(false, false);
 }
 
-// @decomp va=0x14049c2b0 symbol=CBuildModeNavCombo_OnMenuHide status=matched name=CBuildModeNavCombo::vfunc_349 subsys=vgui_and_input
+// @decomp va=0x14049c2b0 symbol=CBuildModeNavCombo_OnMenuHide status=cleaned name=CBuildModeNavCombo::vfunc_349 subsys=vgui_and_input
 void CBuildModeNavCombo_OnMenuHide(FramePanel4* self)
 {
     self->HideMenuAE0();
@@ -967,7 +967,7 @@ void CBuildModeNavCombo_OnMenuHide(FramePanel4* self)
     self->m_pNavBtn778->SetDepressed8c8(false);
 }
 
-// @decomp va=0x14049db10 symbol=VGui_InitInterfacesList status=matched name=VGui_InitInterfacesList subsys=vgui_and_input
+// @decomp va=0x14049db10 symbol=VGui_InitInterfacesList status=cleaned name=VGui_InitInterfacesList subsys=vgui_and_input
 bool VGui_InitInterfacesList(const char* pszModuleName)
 {
     V_strncpy4(g_szModuleName4, pszModuleName, 0x100);

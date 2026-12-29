@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Squirrel registration of server NPC and AI utility script functions.
 #include "tier0/platform.h"
 
 namespace NPCScript
@@ -116,7 +117,7 @@ static FORCEINLINE void* Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x140cb8ef0 symbol=Script_RegisterNPCFunctions status=matched name=sub_140cb8ef0 subsys=server_and_world
+// @decomp va=0x140cb8ef0 symbol=Script_RegisterNPCFunctions status=cleaned name=Script_RegisterNPCFunctions subsys=server_and_world
 extern "C" void Script_RegisterNPCFunctions()
 {
     using namespace NPCScript;

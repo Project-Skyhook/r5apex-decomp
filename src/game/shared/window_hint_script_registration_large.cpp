@@ -1,5 +1,6 @@
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
+// Squirrel class registration for C_WindowHint client script methods.
 #include "tier0/platform.h"
 
 namespace CombatRegistration_1409CB640
@@ -176,7 +177,7 @@ extern "C" void GetHalfHeight_140A1D620();
 
 using namespace CombatRegistration_1409CB640;
 
-// @decomp va=0x1409cb640 symbol=WindowHint_RegisterClass_1409CB640 status=matched name=sub_1409cb640 subsys=weapons_and_combat
+// @decomp va=0x1409cb640 symbol=WindowHint_RegisterClass_1409CB640 status=cleaned name=WindowHint_RegisterClass_1409CB640 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void WindowHint_RegisterClass_1409CB640()
 {
     if (g_Registered_16A2FFBC0)

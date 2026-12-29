@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Prediction typedescription map for grapple motion and swing state (18 fields).
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -58,7 +59,7 @@ extern "C" DataMap g_DataMap_141723D90;
 }
 using namespace Prediction_1409D0360;
 
-// @decomp va=0x1409d0360 symbol=GetPredictionMap_1409D0360 status=matched name=sub_1409d0360 subsys=weapons_and_combat
+// @decomp va=0x1409d0360 symbol=GetPredictionMap_1409D0360 status=cleaned name=Grapple_GetPredictionMap_1409D0360 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_1409D0360()
 {
     static TypeDesc fields[] = {

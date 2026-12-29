@@ -1,3 +1,4 @@
+// vgui::Menu destruction helper
 #include "tier1/utl_buffer_purge.h"
 
 using namespace BufferCleanup;
@@ -32,7 +33,7 @@ extern void DestroyPanel_1404C3050(void*);
 }
 using namespace PanelCleanup;
 
-// @decomp va=0x14050c860 symbol=DestroyMenu_14050C860 status=matched name=sub_14050c860 subsys=vgui_and_input
+// @decomp va=0x14050c860 symbol=DestroyMenu_14050C860 status=cleaned name=DestroyMenu_14050C860 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void DestroyMenu_14050C860(Menu* self)
 {
     self->table = vtable_141394AA8;

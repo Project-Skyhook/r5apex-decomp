@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable initializer for DT_VortexSphere.
 #include "tier0/platform.h"
 
 namespace Send_DT_VortexSphere
@@ -161,7 +162,7 @@ extern "C" Table SendTable_1427C7A60;
 }
 using namespace Send_DT_VortexSphere;
 
-// @decomp va=0x140fbe060 symbol=SendInit_DT_VortexSphere status=matched name=sub_140fbe060 subsys=weapons_and_combat
+// @decomp va=0x140fbe060 symbol=SendInit_DT_VortexSphere status=cleaned name=SendInit_DT_VortexSphere subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_VortexSphere()
 {
     static Property props[] = {

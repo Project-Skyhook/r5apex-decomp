@@ -3,6 +3,10 @@
 #include <utility>
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client subsystem: client pool initialization.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 #pragma pack(push, 4)
@@ -74,7 +78,7 @@ extern "C" Pool g_clientPool_16432AAC0;
 extern "C" u8 g_clientBuffer_16432BFC8[];
 extern "C" void (*ClearBuffer_1412969B8)(void*, size_t);
 
-// @decomp va=0x140644470 symbol=ClientPool_Init_140644470 status=matched name=sub_140644470 subsys=client_entities
+// @decomp va=0x140644470 symbol=ClientPool_Init_140644470 status=cleaned name=ClientPool_Init subsys=client_entities
 extern "C" DECOMP_NOINLINE Pool* ClientPool_Init_140644470()
 {
     u64 left = 32;

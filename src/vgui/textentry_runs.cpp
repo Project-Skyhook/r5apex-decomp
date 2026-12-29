@@ -1,4 +1,5 @@
 // @decomp-flags /Od
+// vgui::TextEntry formatted text-run draw loop
 #include "tier0/platform.h"
 
 namespace TextRuns
@@ -23,7 +24,7 @@ extern "C" void EventInit_1404F2B00(Event*);
 extern "C" void Construct_1401B32C0(Event*, size_t, size_t, void (*)(Event*));
 extern "C" void Insert_1404F25E0(int, int, int, int, int, Event*, Event**);
 
-// @decomp va=0x1404f26f0 symbol=TextEntry_DrawRuns status=matched name=shared_vfunc_4f26f0 subsys=vgui_and_input
+// @decomp va=0x1404f26f0 symbol=TextEntry_DrawRuns status=cleaned name=shared_vfunc_4f26f0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_DrawRuns(TextEntry* self, int x, int y, int start, int end,
     int selectionStart, int selectionEnd, const Span* spans, int spanCount,
     u16 font, int size, u32 color, u32 highlight)

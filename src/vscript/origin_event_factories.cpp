@@ -1,4 +1,5 @@
 // @decomp-flags /EHa /fp:precise
+// Origin SDK event factory constructors with mutex and ref-counted base initialization
 #include "tier0/platform.h"
 
 #include <intrin.h>
@@ -141,7 +142,7 @@ static_assert(sizeof(Event) == 264, "Origin event layout");
 
 using namespace OriginEvents;
 
-// @decomp va=0x1410b2790 symbol=CreateOriginEvent_1410B2790 status=matched name=sub_1410b2790 subsys=squirrel_vm
+// @decomp va=0x1410b2790 symbol=CreateOriginEvent_1410B2790 status=cleaned name=CreateOriginEvent_1410B2790 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B2790(void* request, void* owner, Event** output)
 {
     Event* event = new Event(16, owner, vtable_1412ADF20, vtable_1412ADF98, vtable_1412ADFF8, vtable_1412AE070);
@@ -150,7 +151,7 @@ extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B2790(void* request, void*
     reinterpret_cast<const Apply*>(event->base.table)[4](event, request);
 }
 
-// @decomp va=0x1410b28e0 symbol=CreateOriginEvent_1410B28E0 status=matched name=sub_1410b28e0 subsys=squirrel_vm
+// @decomp va=0x1410b28e0 symbol=CreateOriginEvent_1410B28E0 status=cleaned name=CreateOriginEvent_1410B28E0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B28E0(void* request, void* owner, Event** output)
 {
     Event* event = new Event(17, owner, vtable_1412AE0D0, vtable_1412AE148, vtable_1412AE1A8, vtable_1412AE220);
@@ -159,7 +160,7 @@ extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B28E0(void* request, void*
     reinterpret_cast<const Apply*>(event->base.table)[4](event, request);
 }
 
-// @decomp va=0x1410b2a30 symbol=CreateOriginEvent_1410B2A30 status=matched name=sub_1410b2a30 subsys=squirrel_vm
+// @decomp va=0x1410b2a30 symbol=CreateOriginEvent_1410B2A30 status=cleaned name=CreateOriginEvent_1410B2A30 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B2A30(void* request, void* owner, Event** output)
 {
     Event* event = new Event(18, owner, vtable_1412AE280, vtable_1412AE2F8, vtable_1412AE358, vtable_1412AE3D0);
@@ -168,7 +169,7 @@ extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B2A30(void* request, void*
     reinterpret_cast<const Apply*>(event->base.table)[4](event, request);
 }
 
-// @decomp va=0x1410b2b80 symbol=CreateOriginEvent_1410B2B80 status=matched name=sub_1410b2b80 subsys=squirrel_vm
+// @decomp va=0x1410b2b80 symbol=CreateOriginEvent_1410B2B80 status=cleaned name=CreateOriginEvent_1410B2B80 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B2B80(void* request, void* owner, Event** output)
 {
     Event* event = new Event(19, owner, vtable_1412AE430, vtable_1412AE4A8, vtable_1412AE508, vtable_1412AE580);
@@ -177,7 +178,7 @@ extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B2B80(void* request, void*
     reinterpret_cast<const Apply*>(event->base.table)[4](event, request);
 }
 
-// @decomp va=0x1410b2cd0 symbol=CreateOriginEvent_1410B2CD0 status=matched name=sub_1410b2cd0 subsys=squirrel_vm
+// @decomp va=0x1410b2cd0 symbol=CreateOriginEvent_1410B2CD0 status=cleaned name=CreateOriginEvent_1410B2CD0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B2CD0(void* request, void* owner, Event** output)
 {
     Event* event = new Event(20, owner, vtable_1412AE5E0, vtable_1412AE658, vtable_1412AE6B8, vtable_1412AE730);
@@ -186,7 +187,7 @@ extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B2CD0(void* request, void*
     reinterpret_cast<const Apply*>(event->base.table)[4](event, request);
 }
 
-// @decomp va=0x1410b2e20 symbol=CreateOriginEvent_1410B2E20 status=matched name=sub_1410b2e20 subsys=squirrel_vm
+// @decomp va=0x1410b2e20 symbol=CreateOriginEvent_1410B2E20 status=cleaned name=CreateOriginEvent_1410B2E20 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B2E20(void* request, void* owner, Event** output)
 {
     Event* event = new Event(21, owner, vtable_1412AE790, vtable_1412AE808, vtable_1412AE868, vtable_1412AE8E0);
@@ -195,7 +196,7 @@ extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B2E20(void* request, void*
     reinterpret_cast<const Apply*>(event->base.table)[4](event, request);
 }
 
-// @decomp va=0x1410b2f70 symbol=CreateOriginEvent_1410B2F70 status=matched name=sub_1410b2f70 subsys=squirrel_vm
+// @decomp va=0x1410b2f70 symbol=CreateOriginEvent_1410B2F70 status=cleaned name=CreateOriginEvent_1410B2F70 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B2F70(void* request, void* owner, Event** output)
 {
     Event* event = new Event(22, owner, vtable_1412AE940, vtable_1412AE9B8, vtable_1412AEA18, vtable_1412AEA90);
@@ -204,7 +205,7 @@ extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B2F70(void* request, void*
     reinterpret_cast<const Apply*>(event->base.table)[4](event, request);
 }
 
-// @decomp va=0x1410b30c0 symbol=CreateOriginEvent_1410B30C0 status=matched name=sub_1410b30c0 subsys=squirrel_vm
+// @decomp va=0x1410b30c0 symbol=CreateOriginEvent_1410B30C0 status=cleaned name=CreateOriginEvent_1410B30C0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B30C0(void* request, void* owner, Event** output)
 {
     Event* event = new Event(23, owner, vtable_1412AEAF0, vtable_1412AEB68, vtable_1412AEBC8, vtable_1412AEC40);
@@ -213,7 +214,7 @@ extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B30C0(void* request, void*
     reinterpret_cast<const Apply*>(event->base.table)[4](event, request);
 }
 
-// @decomp va=0x1410b3210 symbol=CreateOriginEvent_1410B3210 status=matched name=sub_1410b3210 subsys=squirrel_vm
+// @decomp va=0x1410b3210 symbol=CreateOriginEvent_1410B3210 status=cleaned name=CreateOriginEvent_1410B3210 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B3210(void* request, void* owner, Event** output)
 {
     Event* event = new Event(24, owner, vtable_1412AECA0, vtable_1412AED18, vtable_1412AED78, vtable_1412AEDF0);
@@ -222,7 +223,7 @@ extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B3210(void* request, void*
     reinterpret_cast<const Apply*>(event->base.table)[4](event, request);
 }
 
-// @decomp va=0x1410b3360 symbol=CreateOriginEvent_1410B3360 status=matched name=sub_1410b3360 subsys=squirrel_vm
+// @decomp va=0x1410b3360 symbol=CreateOriginEvent_1410B3360 status=cleaned name=CreateOriginEvent_1410B3360 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B3360(void* request, void* owner, Event** output)
 {
     Event* event = new Event(25, owner, vtable_1412AEE50, vtable_1412AEEC8, vtable_1412AEF28, vtable_1412AEFA0);
@@ -231,7 +232,7 @@ extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B3360(void* request, void*
     reinterpret_cast<const Apply*>(event->base.table)[4](event, request);
 }
 
-// @decomp va=0x1410b34b0 symbol=CreateOriginEvent_1410B34B0 status=matched name=sub_1410b34b0 subsys=squirrel_vm
+// @decomp va=0x1410b34b0 symbol=CreateOriginEvent_1410B34B0 status=cleaned name=CreateOriginEvent_1410B34B0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B34B0(void* request, void* owner, Event** output)
 {
     Event* event = new Event(26, owner, vtable_1412AF000, vtable_1412AF078, vtable_1412AF0D8, vtable_1412AF150);
@@ -240,7 +241,7 @@ extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B34B0(void* request, void*
     reinterpret_cast<const Apply*>(event->base.table)[4](event, request);
 }
 
-// @decomp va=0x1410b3600 symbol=CreateOriginEvent_1410B3600 status=matched name=sub_1410b3600 subsys=squirrel_vm
+// @decomp va=0x1410b3600 symbol=CreateOriginEvent_1410B3600 status=cleaned name=CreateOriginEvent_1410B3600 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B3600(void* request, void* owner, Event** output)
 {
     Event* event = new Event(27, owner, vtable_1412AF1B0, vtable_1412AF228, vtable_1412AF288, vtable_1412AF300);
@@ -249,7 +250,7 @@ extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B3600(void* request, void*
     reinterpret_cast<const Apply*>(event->base.table)[4](event, request);
 }
 
-// @decomp va=0x1410b3750 symbol=CreateOriginEvent_1410B3750 status=matched name=sub_1410b3750 subsys=squirrel_vm
+// @decomp va=0x1410b3750 symbol=CreateOriginEvent_1410B3750 status=cleaned name=CreateOriginEvent_1410B3750 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B3750(void* request, void* owner, Event** output)
 {
     Event* event = new Event(28, owner, vtable_1412AF360, vtable_1412AF3D8, vtable_1412AF438, vtable_1412AF4B0);
@@ -263,7 +264,7 @@ namespace OriginEvents
 extern const char vtable_1412ADD70[], vtable_1412ADDE8[], vtable_1412ADE48[], vtable_1412ADEC0[];
 }
 
-// @decomp va=0x1410b38a0 symbol=CreateOriginEvent_1410B38A0 status=matched name=sub_1410b38a0 subsys=squirrel_vm
+// @decomp va=0x1410b38a0 symbol=CreateOriginEvent_1410B38A0 status=cleaned name=CreateOriginEvent_1410B38A0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CreateOriginEvent_1410B38A0(void* request, void* owner, Event** output)
 {
     Event* event = new Event(15, owner, vtable_1412ADD70, vtable_1412ADDE8, vtable_1412ADE48, vtable_1412ADEC0);

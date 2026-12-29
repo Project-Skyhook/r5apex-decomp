@@ -1,3 +1,4 @@
+// Shared entity scalar deleting destructors calling class teardown and free helpers.
 #include "entity_release.h"
 
 extern "C" const u8 VTable_1413C9F98[];
@@ -97,7 +98,7 @@ extern "C" void Destroy_140E26BD0(void*);
 extern "C" void Destroy_140E81700(void*);
 extern "C" void Destroy_140EB8230(void*);
 
-// @decomp va=0x1405b9010 symbol=DestroyEntity_1405B9010 status=matched name=C_DynamicPropLightweight::vfunc_1 subsys=physics
+// @decomp va=0x1405b9010 symbol=DestroyEntity_1405B9010 status=cleaned name=C_DynamicPropLightweight::vfunc_1 subsys=physics
 extern "C" DECOMP_NOINLINE void* DestroyEntity_1405B9010(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_1413D47C8;
@@ -110,7 +111,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_1405B9010(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x1406334a0 symbol=DestroyEntity_1406334A0 status=matched name=C_CascadeLight::vfunc_1 subsys=client_entities
+// @decomp va=0x1406334a0 symbol=DestroyEntity_1406334A0 status=cleaned name=C_CascadeLight::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* DestroyEntity_1406334A0(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_1413CD498;
@@ -123,7 +124,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_1406334A0(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x14063dd00 symbol=DestroyEntity_14063DD00 status=matched name=C_MovieDisplay::vfunc_1 subsys=client_entities
+// @decomp va=0x14063dd00 symbol=DestroyEntity_14063DD00 status=cleaned name=C_MovieDisplay::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* DestroyEntity_14063DD00(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_1413E2C10;
@@ -136,7 +137,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_14063DD00(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140647d70 symbol=DestroyEntity_140647D70 status=matched name=C_PhysBox::vfunc_1 subsys=client_entities
+// @decomp va=0x140647d70 symbol=DestroyEntity_140647D70 status=cleaned name=C_PhysBox::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140647D70(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_1413E91E8;
@@ -149,7 +150,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140647D70(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140648b30 symbol=DestroyEntity_140648B30 status=matched name=C_StatueProp::vfunc_1 subsys=client_entities
+// @decomp va=0x140648b30 symbol=DestroyEntity_140648B30 status=cleaned name=C_StatueProp::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140648B30(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_1413E61A8;
@@ -163,7 +164,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140648B30(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x1406db2c0 symbol=DestroyEntity_1406DB2C0 status=matched name=C_TweakLight::vfunc_1 subsys=client_entities
+// @decomp va=0x1406db2c0 symbol=DestroyEntity_1406DB2C0 status=cleaned name=C_TweakLight::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* DestroyEntity_1406DB2C0(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_1413FD898;
@@ -176,7 +177,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_1406DB2C0(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x1406e57a0 symbol=DestroyEntity_1406E57A0 status=matched name=C_World::vfunc_1 subsys=client_entities
+// @decomp va=0x1406e57a0 symbol=DestroyEntity_1406E57A0 status=cleaned name=C_World::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* DestroyEntity_1406E57A0(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_1413EF608;
@@ -189,7 +190,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_1406E57A0(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140738990 symbol=DestroyEntity_140738990 status=matched name=C_PhysPropClientside::vfunc_1 subsys=client_entities
+// @decomp va=0x140738990 symbol=DestroyEntity_140738990 status=cleaned name=C_PhysPropClientside::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140738990(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_1414255A0;
@@ -205,7 +206,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140738990(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x1407e1920 symbol=DestroyEntity_1407E1920 status=matched name=C_BaseGrenade::vfunc_1 subsys=animation
+// @decomp va=0x1407e1920 symbol=DestroyEntity_1407E1920 status=cleaned name=C_BaseGrenade::vfunc_1 subsys=animation
 extern "C" DECOMP_NOINLINE void* DestroyEntity_1407E1920(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_14144AEB8;
@@ -218,7 +219,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_1407E1920(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x1407e2b90 symbol=DestroyEntity_1407E2B90 status=matched name=C_BaseViewModel::vfunc_1 subsys=animation
+// @decomp va=0x1407e2b90 symbol=DestroyEntity_1407E2B90 status=cleaned name=C_BaseViewModel::vfunc_1 subsys=animation
 extern "C" DECOMP_NOINLINE void* DestroyEntity_1407E2B90(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_141446C88;
@@ -231,7 +232,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_1407E2B90(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x1408a58f0 symbol=DestroyEntity_1408A58F0 status=matched name=C_TriggerSlip::vfunc_1 subsys=client_entities
+// @decomp va=0x1408a58f0 symbol=DestroyEntity_1408A58F0 status=cleaned name=C_TriggerSlip::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* DestroyEntity_1408A58F0(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_1414523B0;
@@ -244,7 +245,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_1408A58F0(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x1409c8210 symbol=DestroyEntity_1409C8210 status=matched name=C_PredictedFirstPersonProxy::vfunc_1 subsys=weapons_and_combat
+// @decomp va=0x1409c8210 symbol=DestroyEntity_1409C8210 status=cleaned name=C_PredictedFirstPersonProxy::vfunc_1 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* DestroyEntity_1409C8210(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_1414AD3B0;
@@ -257,7 +258,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_1409C8210(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x1409ee140 symbol=DestroyEntity_1409EE140 status=matched name=C_ScriptTraceVolume::vfunc_1 subsys=weapons_and_combat
+// @decomp va=0x1409ee140 symbol=DestroyEntity_1409EE140 status=cleaned name=C_ScriptTraceVolume::vfunc_1 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* DestroyEntity_1409EE140(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_1414B0390;
@@ -270,7 +271,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_1409EE140(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140c94700 symbol=DestroyEntity_140C94700 status=matched name=CHealthKit::vfunc_1 subsys=server_and_world
+// @decomp va=0x140c94700 symbol=DestroyEntity_140C94700 status=cleaned name=CHealthKit::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140C94700(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_141516FB0;
@@ -281,7 +282,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140C94700(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140d704a0 symbol=DestroyEntity_140D704A0 status=matched name=CNPC_Gunship::vfunc_1 subsys=server_and_world
+// @decomp va=0x140d704a0 symbol=DestroyEntity_140D704A0 status=cleaned name=CNPC_Gunship::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140D704A0(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_141526F30;
@@ -292,7 +293,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140D704A0(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140d85d80 symbol=DestroyEntity_140D85D80 status=matched name=CTriggerBrush::vfunc_1 subsys=server_and_world
+// @decomp va=0x140d85d80 symbol=DestroyEntity_140D85D80 status=cleaned name=CTriggerBrush::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140D85D80(u8* self, unsigned flags)
 {
     Destroy_140D0D0C0(self + 0xb60);
@@ -303,7 +304,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140D85D80(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140d85fe0 symbol=DestroyEntity_140D85FE0 status=matched name=CFuncMoveLinear::vfunc_1 subsys=server_and_world
+// @decomp va=0x140d85fe0 symbol=DestroyEntity_140D85FE0 status=cleaned name=CFuncMoveLinear::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140D85FE0(u8* self, unsigned flags)
 {
     Destroy_140D0D0C0(self + 0xbf0);
@@ -313,7 +314,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140D85FE0(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140d86070 symbol=DestroyEntity_140D86070 status=matched name=CBreakableSurface::vfunc_1 subsys=server_and_world
+// @decomp va=0x140d86070 symbol=DestroyEntity_140D86070 status=cleaned name=CBreakableSurface::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140D86070(u8* self, unsigned flags)
 {
     Destroy_140D0D0C0(self + 0xba0);
@@ -323,7 +324,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140D86070(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140d86100 symbol=DestroyEntity_140D86100 status=matched name=CBreakable::vfunc_1 subsys=server_and_world
+// @decomp va=0x140d86100 symbol=DestroyEntity_140D86100 status=cleaned name=CBreakable::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140D86100(u8* self, unsigned flags)
 {
     Destroy_140D0D0C0(self + 0xba0);
@@ -333,7 +334,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140D86100(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140d8a5c0 symbol=DestroyEntity_140D8A5C0 status=matched name=CDynamicPropLightweight::vfunc_1 subsys=server_and_world
+// @decomp va=0x140d8a5c0 symbol=DestroyEntity_140D8A5C0 status=cleaned name=CDynamicPropLightweight::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140D8A5C0(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_141543B08;
@@ -343,7 +344,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140D8A5C0(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140deb250 symbol=DestroyEntity_140DEB250 status=matched name=CPointSpotlight::vfunc_1 subsys=server_and_world
+// @decomp va=0x140deb250 symbol=DestroyEntity_140DEB250 status=cleaned name=CPointSpotlight::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140DEB250(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_14154D010;
@@ -355,7 +356,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140DEB250(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140df1dd0 symbol=DestroyEntity_140DF1DD0 status=matched name=CBreakableProp::vfunc_1 subsys=server_and_world
+// @decomp va=0x140df1dd0 symbol=DestroyEntity_140DF1DD0 status=cleaned name=CBreakableProp::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140DF1DD0(u8* self, unsigned flags)
 {
     Destroy_140D0D0C0(self + 0x1248);
@@ -366,7 +367,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140DF1DD0(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140e60460 symbol=DestroyEntity_140E60460 status=matched name=CTriggerImpact::vfunc_1 subsys=server_and_world
+// @decomp va=0x140e60460 symbol=DestroyEntity_140E60460 status=cleaned name=CTriggerImpact::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140E60460(u8* self, unsigned flags)
 {
     Destroy_140D0D0C0(self + 0xd20);
@@ -376,7 +377,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140E60460(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140e60650 symbol=DestroyEntity_140E60650 status=matched name=CTriggerLook::vfunc_1 subsys=server_and_world
+// @decomp va=0x140e60650 symbol=DestroyEntity_140E60650 status=cleaned name=CTriggerLook::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140E60650(u8* self, unsigned flags)
 {
     Destroy_140D0D0C0(self + 0xd30);
@@ -386,7 +387,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140E60650(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140e606e0 symbol=DestroyEntity_140E606E0 status=matched name=CTeamVehicleSpawnPoint::vfunc_1 subsys=server_and_world
+// @decomp va=0x140e606e0 symbol=DestroyEntity_140E606E0 status=cleaned name=CTeamVehicleSpawnPoint::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140E606E0(u8* self, unsigned flags)
 {
     Destroy_140D0D0C0(self + 0x2350);
@@ -396,7 +397,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140E606E0(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140e607e0 symbol=DestroyEntity_140E607E0 status=matched name=CDropPodProp::vfunc_1 subsys=server_and_world
+// @decomp va=0x140e607e0 symbol=DestroyEntity_140E607E0 status=cleaned name=CDropPodProp::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140E607E0(u8* self, unsigned flags)
 {
     Destroy_140D0D0C0(self + 0x1388);
@@ -406,7 +407,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140E607E0(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140e60870 symbol=DestroyEntity_140E60870 status=matched name=CDropPoint::vfunc_1 subsys=server_and_world
+// @decomp va=0x140e60870 symbol=DestroyEntity_140E60870 status=cleaned name=CDropPoint::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140E60870(u8* self, unsigned flags)
 {
     Destroy_140D0D0C0(self + 0xb38);
@@ -416,7 +417,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140E60870(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140e60900 symbol=DestroyEntity_140E60900 status=matched name=CEnvDropZone::vfunc_1 subsys=server_and_world
+// @decomp va=0x140e60900 symbol=DestroyEntity_140E60900 status=cleaned name=CEnvDropZone::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140E60900(u8* self, unsigned flags)
 {
     Destroy_140D0D0C0(self + 0xb98);
@@ -428,7 +429,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140E60900(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140e60db0 symbol=DestroyEntity_140E60DB0 status=matched name=CPhysBox::vfunc_1 subsys=server_and_world
+// @decomp va=0x140e60db0 symbol=DestroyEntity_140E60DB0 status=cleaned name=CPhysBox::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140E60DB0(u8* self, unsigned flags)
 {
     Destroy_140D0D0C0(self + 0xce0);
@@ -443,7 +444,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140E60DB0(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140ee1e70 symbol=DestroyEntity_140EE1E70 status=matched name=CAI_FollowBehavior::vfunc_1 subsys=ai_and_nav
+// @decomp va=0x140ee1e70 symbol=DestroyEntity_140EE1E70 status=cleaned name=CAI_FollowBehavior::vfunc_1 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140EE1E70(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_141596F08;
@@ -453,7 +454,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140EE1E70(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140eeb880 symbol=DestroyEntity_140EEB880 status=matched name=CAI_SearchBehavior::vfunc_1 subsys=ai_and_nav
+// @decomp va=0x140eeb880 symbol=DestroyEntity_140EEB880 status=cleaned name=CAI_SearchBehavior::vfunc_1 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140EEB880(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_1415993E0;
@@ -463,7 +464,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140EEB880(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140eebae0 symbol=DestroyEntity_140EEBAE0 status=matched name=CAI_PatrolBehavior::vfunc_1 subsys=ai_and_nav
+// @decomp va=0x140eebae0 symbol=DestroyEntity_140EEBAE0 status=cleaned name=CAI_PatrolBehavior::vfunc_1 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140EEBAE0(u8* self, unsigned flags)
 {
     *reinterpret_cast<const u8**>(self + 0) = VTable_141595950;
@@ -473,7 +474,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140EEBAE0(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x140f81290 symbol=DestroyEntity_140F81290 status=matched name=CInfoPlacementHelper::vfunc_1 subsys=weapons_and_combat
+// @decomp va=0x140f81290 symbol=DestroyEntity_140F81290 status=cleaned name=CInfoPlacementHelper::vfunc_1 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* DestroyEntity_140F81290(u8* self, unsigned flags)
 {
     Destroy_140D0D0C0(self + 0xb38);
@@ -483,7 +484,7 @@ extern "C" DECOMP_NOINLINE void* DestroyEntity_140F81290(u8* self, unsigned flag
     return self;
 }
 
-// @decomp va=0x14103a410 symbol=DestroyEntity_14103A410 status=matched name=CNPC_SentryTurret::vfunc_1 subsys=weapons_and_combat
+// @decomp va=0x14103a410 symbol=DestroyEntity_14103A410 status=cleaned name=CNPC_SentryTurret::vfunc_1 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* DestroyEntity_14103A410(u8* self, unsigned flags)
 {
     Destroy_140D0D0C0(self + 0x66f8);

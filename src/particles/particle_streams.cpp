@@ -1,3 +1,4 @@
+// Particle stream initialization helper
 #include "tier0/platform.h"
 
 namespace ParticleStreams
@@ -25,7 +26,7 @@ struct State
 }
 using namespace ParticleStreams;
 
-// @decomp va=0x140af3740 symbol=ParticleStreams_Init status=matched name=sub_140af3740 subsys=particles
+// @decomp va=0x140af3740 symbol=ParticleStreams_Init status=cleaned name=ParticleStreams_Init subsys=particles
 extern "C" DECOMP_NOINLINE void ParticleStreams_Init(State* self, Collection* source, int,
     float x, float y, void* first, void* second)
 {

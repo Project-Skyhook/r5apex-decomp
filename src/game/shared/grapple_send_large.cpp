@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable initializer for DT_GrappleData.
 #include "tier0/platform.h"
 
 namespace Send_DT_GrappleData
@@ -165,7 +166,7 @@ extern "C" Table SendTable_1427D0AB0;
 }
 using namespace Send_DT_GrappleData;
 
-// @decomp va=0x140f96970 symbol=SendInit_DT_GrappleData status=matched name=sub_140f96970 subsys=weapons_and_combat
+// @decomp va=0x140f96970 symbol=SendInit_DT_GrappleData status=cleaned name=SendInit_DT_GrappleData subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_GrappleData()
 {
     static Property props[] = {

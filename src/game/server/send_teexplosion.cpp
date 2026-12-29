@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_TEExplosion.
 #include "tier0/platform.h"
 
 namespace Send_DT_TEExplosion
@@ -152,7 +153,7 @@ extern "C" Table SendTable_1427A6320;
 }
 using namespace Send_DT_TEExplosion;
 
-// @decomp va=0x140e1f760 symbol=SendInit_DT_TEExplosion status=matched name=sub_140e1f760 subsys=server_and_world
+// @decomp va=0x140e1f760 symbol=SendInit_DT_TEExplosion status=cleaned name=DT_TEExplosion::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_TEExplosion()
 {
     static Property props[] = {

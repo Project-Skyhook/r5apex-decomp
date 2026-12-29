@@ -1,3 +1,4 @@
+// Squirrel server script bindings registered on the CScriptMover class.
 #include "game/shared/script_class_registration.h"
 
 namespace
@@ -139,7 +140,7 @@ static DECOMP_FORCEINLINE void AddMethod(Entry*& list, const char* name, const c
 }
 }
 
-// @decomp va=0x140c27c90 symbol=Script_RegisterServerScriptMoverClassFuncs status=matched name=sub_140c27c90 subsys=server_and_world
+// @decomp va=0x140c27c90 symbol=Script_RegisterServerScriptMoverClassFuncs status=cleaned name=Script_RegisterServerScriptMoverClassFuncs subsys=server_and_world
 extern "C" void Script_RegisterServerScriptMoverClassFuncs()
 {
     if (g_Registered_16A313DE8)

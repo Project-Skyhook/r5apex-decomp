@@ -1,3 +1,4 @@
+// Squirrel VM stack helpers for creating tables, arrays, objects, and strings
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -30,7 +31,7 @@ extern "C" RefCounted* SQ_CreateTable_140B1D370(SharedState*, int, int);
 extern "C" RefCounted* SQ_CreateArray_140B1D460(SharedState*, int);
 extern "C" RefCounted* SQ_CreateObject_140B2EB20(SharedState*, void*);
 
-// @decomp va=0x141061fb0 symbol=SQ_NewTable status=matched name=sq_newtable subsys=squirrel_vm
+// @decomp va=0x141061fb0 symbol=SQ_NewTable status=cleaned name=sq_newtable subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void SQ_NewTable(VM* vm)
 {
     Value value;
@@ -46,7 +47,7 @@ extern "C" DECOMP_NOINLINE void SQ_NewTable(VM* vm)
     ReleaseObject(table);
 }
 
-// @decomp va=0x141062040 symbol=SQ_NewArray status=matched name=sq_newarray subsys=squirrel_vm
+// @decomp va=0x141062040 symbol=SQ_NewArray status=cleaned name=sq_newarray subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void SQ_NewArray(VM* vm, int count)
 {
     Value value;
@@ -55,7 +56,7 @@ extern "C" DECOMP_NOINLINE void SQ_NewArray(VM* vm, int count)
     PushObject(vm, value);
 }
 
-// @decomp va=0x141062480 symbol=SQ_PushObject_141062480 status=matched name=sub_141062480 subsys=audio_and_miles
+// @decomp va=0x141062480 symbol=SQ_PushObject_141062480 status=cleaned name=SQ_PushObject_141062480 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void SQ_PushObject_141062480(VM* vm, void* arg)
 {
     Value value;
@@ -67,7 +68,7 @@ extern "C" DECOMP_NOINLINE void SQ_PushObject_141062480(VM* vm, void* arg)
 extern "C" RefCounted* SQ_InternString_140B34C60(void*, const char*, int);
 extern Value g_sqNullValue_142348B20;
 
-// @decomp va=0x141061a50 symbol=SQ_PushString status=matched name=sq_pushstring subsys=squirrel_vm
+// @decomp va=0x141061a50 symbol=SQ_PushString status=cleaned name=sq_pushstring subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void SQ_PushString(VM* vm, const char* text, int length)
 {
     if (text)

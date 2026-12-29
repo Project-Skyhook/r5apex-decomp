@@ -1,3 +1,4 @@
+// Squirrel server script bindings registered on the CPlayer class.
 #include "game/shared/script_class_registration.h"
 
 namespace
@@ -819,7 +820,7 @@ static DECOMP_FORCEINLINE void AddTypedMethod(Entry*& list, const char* name, co
 }
 }
 
-// @decomp va=0x140da6270 symbol=Script_RegisterServerPlayerClassFuncs status=matched name=Script_RegisterServerPlayerClassFuncs subsys=server_and_world
+// @decomp va=0x140da6270 symbol=Script_RegisterServerPlayerClassFuncs status=cleaned name=Script_RegisterServerPlayerClassFuncs subsys=server_and_world
 extern "C" void Script_RegisterServerPlayerClassFuncs()
 {
     if (g_Registered_16A330A78)

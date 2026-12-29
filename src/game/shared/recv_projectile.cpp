@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Client RecvTable initializer for DT_Projectile.
 #include "tier0/platform.h"
 
 namespace Receive_DT_Projectile
@@ -76,7 +77,7 @@ extern "C" Table Recv_14233A7F0;
 }
 using namespace Receive_DT_Projectile;
 
-// @decomp va=0x1409e30c0 symbol=Init_DT_Projectile status=matched name=sub_1409e30c0 subsys=weapons_and_combat
+// @decomp va=0x1409e30c0 symbol=Init_DT_Projectile status=cleaned name=Init_DT_Projectile subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int Init_DT_Projectile()
 {
     Recv_14233A7F0.size = 0x2800;

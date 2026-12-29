@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Prediction typedescription map for weapon entity state (61 fields).
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -70,7 +71,7 @@ extern "C" DataMap g_DataMap_141723E10;
 }
 using namespace Prediction_140A2C600;
 
-// @decomp va=0x140a2c600 symbol=GetPredictionMap_140A2C600 status=matched name=sub_140a2c600 subsys=weapons_and_combat
+// @decomp va=0x140a2c600 symbol=GetPredictionMap_140A2C600 status=cleaned name=WeaponX_GetPredictionMap_140A2C600 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_140A2C600()
 {
     static TypeDesc fields[] = {

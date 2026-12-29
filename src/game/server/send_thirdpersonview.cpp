@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_ThirdPersonView.
 #include "tier0/platform.h"
 
 namespace Send_DT_ThirdPersonView
@@ -129,7 +130,7 @@ extern "C" Table SendTable_14279FFA0;
 }
 using namespace Send_DT_ThirdPersonView;
 
-// @decomp va=0x140dc9420 symbol=SendInit_DT_ThirdPersonView status=matched name=sub_140dc9420 subsys=server_and_world
+// @decomp va=0x140dc9420 symbol=SendInit_DT_ThirdPersonView status=cleaned name=DT_ThirdPersonView::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_ThirdPersonView()
 {
     static Property props[] = {

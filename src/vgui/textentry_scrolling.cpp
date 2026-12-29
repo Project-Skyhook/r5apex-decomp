@@ -1,4 +1,5 @@
 // @decomp-flags /Od
+// vgui::TextEntry scrollbar layout helper
 #include "tier0/platform.h"
 
 namespace TextScrolling
@@ -55,7 +56,7 @@ extern "C" Surface* Surface_1401FD8E0();
 extern "C" int Count_1401E9530(void*);
 extern "C" int Line_1404F7F80(TextEntry*);
 
-// @decomp va=0x1404f4b20 symbol=TextEntry_LayoutScrollBar status=matched name=shared_vfunc_4f4b20 subsys=vgui_and_input
+// @decomp va=0x1404f4b20 symbol=TextEntry_LayoutScrollBar status=cleaned name=shared_vfunc_4f4b20 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_LayoutScrollBar(TextEntry* self)
 {
     if (self->bar)

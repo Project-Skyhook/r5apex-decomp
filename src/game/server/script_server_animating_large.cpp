@@ -1,3 +1,4 @@
+// Squirrel server script bindings registered on the CBaseAnimating class.
 #include "game/shared/script_class_registration.h"
 
 namespace
@@ -240,7 +241,7 @@ static DECOMP_FORCEINLINE void AddTypedMethod(Entry*& list, const char* name, co
 }
 }
 
-// @decomp va=0x140cc20d0 symbol=Script_RegisterServerAnimatingClassFuncs status=matched name=sub_140cc20d0 subsys=server_and_world
+// @decomp va=0x140cc20d0 symbol=Script_RegisterServerAnimatingClassFuncs status=cleaned name=Script_RegisterServerAnimatingClassFuncs subsys=server_and_world
 extern "C" void Script_RegisterServerAnimatingClassFuncs()
 {
     if (g_Registered_16A324998)

@@ -46,197 +46,197 @@ static __forceinline void ScriptArgVec_AddToTail(CUtlVectorScriptArg* pVec, int 
     pVec->m_pMemory[nElem] = nType;
 }
 
-static __forceinline void InitScriptFuncSig1(ScriptFuncDesc_t* pDesc, int nRet, int a0)
+static __forceinline void InitScriptFuncSig1(ScriptFuncDesc_t* pDesc, int nRet, int nArg0)
 {
     pDesc->m_nReturnType = nRet;
     pDesc->m_nArgGrowSize = 1;
     ScriptArgVec_EnsureCapacity(&pDesc->m_vecArgTypes, 1);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a0);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg0);
 }
 
-static __forceinline void InitScriptFuncSig2(ScriptFuncDesc_t* pDesc, int nRet, int a0, int a1)
+static __forceinline void InitScriptFuncSig2(ScriptFuncDesc_t* pDesc, int nRet, int nArg0, int nArg1)
 {
     pDesc->m_nReturnType = nRet;
     pDesc->m_nArgGrowSize = 1;
     ScriptArgVec_EnsureCapacity(&pDesc->m_vecArgTypes, 2);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a0);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a1);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg0);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg1);
 }
 
-static __forceinline void InitScriptFuncSig3(ScriptFuncDesc_t* pDesc, int nRet, int a0, int a1, int a2)
+static __forceinline void InitScriptFuncSig3(ScriptFuncDesc_t* pDesc, int nRet, int nArg0, int nArg1, int nArg2)
 {
     pDesc->m_nReturnType = nRet;
     pDesc->m_nArgGrowSize = 1;
     ScriptArgVec_EnsureCapacity(&pDesc->m_vecArgTypes, 3);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a0);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a1);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a2);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg0);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg1);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg2);
 }
 
-static __forceinline void InitScriptFuncSig4(ScriptFuncDesc_t* pDesc, int nRet, int a0, int a1, int a2, int a3)
+static __forceinline void InitScriptFuncSig4(ScriptFuncDesc_t* pDesc, int nRet, int nArg0, int nArg1, int nArg2, int nArg3)
 {
     pDesc->m_nReturnType = nRet;
     pDesc->m_nArgGrowSize = 1;
     ScriptArgVec_EnsureCapacity(&pDesc->m_vecArgTypes, 4);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a0);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a1);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a2);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a3);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg0);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg1);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg2);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg3);
 }
 
-static __forceinline void InitScriptFuncSig5(ScriptFuncDesc_t* pDesc, int nRet, int a0, int a1, int a2, int a3, int a4)
+static __forceinline void InitScriptFuncSig5(ScriptFuncDesc_t* pDesc, int nRet, int nArg0, int nArg1, int nArg2, int nArg3, int nArg4)
 {
     pDesc->m_nReturnType = nRet;
     pDesc->m_nArgGrowSize = 1;
     ScriptArgVec_EnsureCapacity(&pDesc->m_vecArgTypes, 5);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a0);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a1);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a2);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a3);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a4);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg0);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg1);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg2);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg3);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg4);
 }
 
-static __forceinline void InitScriptFuncSig6(ScriptFuncDesc_t* pDesc, int nRet, int a0, int a1, int a2, int a3, int a4, int a5)
+static __forceinline void InitScriptFuncSig6(ScriptFuncDesc_t* pDesc, int nRet, int nArg0, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
 {
     pDesc->m_nReturnType = nRet;
     pDesc->m_nArgGrowSize = 1;
     ScriptArgVec_EnsureCapacity(&pDesc->m_vecArgTypes, 6);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a0);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a1);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a2);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a3);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a4);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a5);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg0);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg1);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg2);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg3);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg4);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg5);
 }
 
-static __forceinline void InitScriptFuncSig7(ScriptFuncDesc_t* pDesc, int nRet, int a0, int a1, int a2, int a3, int a4, int a5, int a6)
+static __forceinline void InitScriptFuncSig7(ScriptFuncDesc_t* pDesc, int nRet, int nArg0, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6)
 {
     pDesc->m_nReturnType = nRet;
     pDesc->m_nArgGrowSize = 1;
     ScriptArgVec_EnsureCapacity(&pDesc->m_vecArgTypes, 7);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a0);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a1);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a2);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a3);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a4);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a5);
-    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, a6);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg0);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg1);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg2);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg3);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg4);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg5);
+    ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg6);
 }
 
 extern "C" {
 
-// @decomp va=0x1409b0e30 symbol=RuiScriptSig_0x1409b0e30 status=matched name=RuiScriptSig_0x1409b0e30 subsys=hud_and_rui
+// @decomp va=0x1409b0e30 symbol=RuiScriptSig_0x1409b0e30 status=cleaned name=RuiScriptSig_0x1409b0e30 subsys=hud_and_rui
 void RuiScriptSig_0x1409b0e30(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig3(pDesc, 0, 34, 5, 1); }
 
-// @decomp va=0x1409b0f00 symbol=RuiScriptSig_0x1409b0f00 status=matched name=RuiScriptSig_0x1409b0f00 subsys=hud_and_rui
+// @decomp va=0x1409b0f00 symbol=RuiScriptSig_0x1409b0f00 status=cleaned name=RuiScriptSig_0x1409b0f00 subsys=hud_and_rui
 void RuiScriptSig_0x1409b0f00(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig5(pDesc, 0, 34, 34, 34, 5, 1); }
 
-// @decomp va=0x1409b1020 symbol=RuiScriptSig_0x1409b1020 status=matched name=RuiScriptSig_0x1409b1020 subsys=hud_and_rui
+// @decomp va=0x1409b1020 symbol=RuiScriptSig_0x1409b1020 status=cleaned name=RuiScriptSig_0x1409b1020 subsys=hud_and_rui
 void RuiScriptSig_0x1409b1020(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig3(pDesc, 0, 34, 5, 3); }
 
-// @decomp va=0x1409b10f0 symbol=RuiScriptSig_0x1409b10f0 status=matched name=RuiScriptSig_0x1409b10f0 subsys=hud_and_rui
+// @decomp va=0x1409b10f0 symbol=RuiScriptSig_0x1409b10f0 status=cleaned name=RuiScriptSig_0x1409b10f0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b10f0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig3(pDesc, 0, 34, 5, 13); }
 
-// @decomp va=0x1409b11c0 symbol=RuiScriptSig_0x1409b11c0 status=matched name=RuiScriptSig_0x1409b11c0 subsys=hud_and_rui
+// @decomp va=0x1409b11c0 symbol=RuiScriptSig_0x1409b11c0 status=cleaned name=RuiScriptSig_0x1409b11c0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b11c0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig4(pDesc, 0, 34, 1, 1, 1); }
 
-// @decomp va=0x1409b12c0 symbol=RuiScriptSig_0x1409b12c0 status=matched name=RuiScriptSig_0x1409b12c0 subsys=hud_and_rui
+// @decomp va=0x1409b12c0 symbol=RuiScriptSig_0x1409b12c0 status=cleaned name=RuiScriptSig_0x1409b12c0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b12c0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig4(pDesc, 0, 1, 1, 1, 1); }
 
-// @decomp va=0x1409b13c0 symbol=RuiScriptSig_0x1409b13c0 status=matched name=RuiScriptSig_0x1409b13c0 subsys=hud_and_rui
+// @decomp va=0x1409b13c0 symbol=RuiScriptSig_0x1409b13c0 status=cleaned name=RuiScriptSig_0x1409b13c0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b13c0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig3(pDesc, 0, 1, 1, 1); }
 
-// @decomp va=0x1409b1490 symbol=RuiScriptSig_0x1409b1490 status=matched name=RuiScriptSig_0x1409b1490 subsys=hud_and_rui
+// @decomp va=0x1409b1490 symbol=RuiScriptSig_0x1409b1490 status=cleaned name=RuiScriptSig_0x1409b1490 subsys=hud_and_rui
 void RuiScriptSig_0x1409b1490(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig4(pDesc, 0, 5, 5, 5, 5); }
 
-// @decomp va=0x1409b1630 symbol=RuiScriptSig_0x1409b1630 status=matched name=RuiScriptSig_0x1409b1630 subsys=hud_and_rui
+// @decomp va=0x1409b1630 symbol=RuiScriptSig_0x1409b1630 status=cleaned name=RuiScriptSig_0x1409b1630 subsys=hud_and_rui
 void RuiScriptSig_0x1409b1630(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig4(pDesc, 0, 13, 3, 1, 1); }
 
-// @decomp va=0x1409b1730 symbol=RuiScriptSig_0x1409b1730 status=matched name=RuiScriptSig_0x1409b1730 subsys=hud_and_rui
+// @decomp va=0x1409b1730 symbol=RuiScriptSig_0x1409b1730 status=cleaned name=RuiScriptSig_0x1409b1730 subsys=hud_and_rui
 void RuiScriptSig_0x1409b1730(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig1(pDesc, 35, 5); }
 
-// @decomp va=0x1409b1930 symbol=RuiScriptSig_0x1409b1930 status=matched name=RuiScriptSig_0x1409b1930 subsys=hud_and_rui
+// @decomp va=0x1409b1930 symbol=RuiScriptSig_0x1409b1930 status=cleaned name=RuiScriptSig_0x1409b1930 subsys=hud_and_rui
 void RuiScriptSig_0x1409b1930(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig2(pDesc, 0, 1, 5); }
 
-// @decomp va=0x1409b1c50 symbol=RuiScriptSig_0x1409b1c50 status=matched name=RuiScriptSig_0x1409b1c50 subsys=hud_and_rui
+// @decomp va=0x1409b1c50 symbol=RuiScriptSig_0x1409b1c50 status=cleaned name=RuiScriptSig_0x1409b1c50 subsys=hud_and_rui
 void RuiScriptSig_0x1409b1c50(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig6(pDesc, 0, 34, 1, 1, 1, 5, 1); }
 
-// @decomp va=0x1409b1da0 symbol=RuiScriptSig_0x1409b1da0 status=matched name=RuiScriptSig_0x1409b1da0 subsys=hud_and_rui
+// @decomp va=0x1409b1da0 symbol=RuiScriptSig_0x1409b1da0 status=cleaned name=RuiScriptSig_0x1409b1da0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b1da0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig1(pDesc, 35, 34); }
 
-// @decomp va=0x1409b1e10 symbol=RuiScriptSig_0x1409b1e10 status=matched name=RuiScriptSig_0x1409b1e10 subsys=hud_and_rui
+// @decomp va=0x1409b1e10 symbol=RuiScriptSig_0x1409b1e10 status=cleaned name=RuiScriptSig_0x1409b1e10 subsys=hud_and_rui
 void RuiScriptSig_0x1409b1e10(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig2(pDesc, 0, 5, 35); }
 
-// @decomp va=0x1409b1fb0 symbol=RuiScriptSig_0x1409b1fb0 status=matched name=RuiScriptSig_0x1409b1fb0 subsys=hud_and_rui
+// @decomp va=0x1409b1fb0 symbol=RuiScriptSig_0x1409b1fb0 status=cleaned name=RuiScriptSig_0x1409b1fb0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b1fb0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig4(pDesc, 0, 35, 34, 5, 1); }
 
-// @decomp va=0x1409b20b0 symbol=RuiScriptSig_0x1409b20b0 status=matched name=RuiScriptSig_0x1409b20b0 subsys=hud_and_rui
+// @decomp va=0x1409b20b0 symbol=RuiScriptSig_0x1409b20b0 status=cleaned name=RuiScriptSig_0x1409b20b0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b20b0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig6(pDesc, 0, 35, 34, 34, 34, 5, 1); }
 
-// @decomp va=0x1409b2200 symbol=RuiScriptSig_0x1409b2200 status=matched name=RuiScriptSig_0x1409b2200 subsys=hud_and_rui
+// @decomp va=0x1409b2200 symbol=RuiScriptSig_0x1409b2200 status=cleaned name=RuiScriptSig_0x1409b2200 subsys=hud_and_rui
 void RuiScriptSig_0x1409b2200(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig4(pDesc, 0, 35, 34, 5, 3); }
 
-// @decomp va=0x1409b2300 symbol=RuiScriptSig_0x1409b2300 status=matched name=RuiScriptSig_0x1409b2300 subsys=hud_and_rui
+// @decomp va=0x1409b2300 symbol=RuiScriptSig_0x1409b2300 status=cleaned name=RuiScriptSig_0x1409b2300 subsys=hud_and_rui
 void RuiScriptSig_0x1409b2300(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig4(pDesc, 0, 35, 34, 5, 13); }
 
-// @decomp va=0x1409b2400 symbol=RuiScriptSig_0x1409b2400 status=matched name=RuiScriptSig_0x1409b2400 subsys=hud_and_rui
+// @decomp va=0x1409b2400 symbol=RuiScriptSig_0x1409b2400 status=cleaned name=RuiScriptSig_0x1409b2400 subsys=hud_and_rui
 void RuiScriptSig_0x1409b2400(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig5(pDesc, 0, 35, 34, 1, 1, 1); }
 
-// @decomp va=0x1409b2520 symbol=RuiScriptSig_0x1409b2520 status=matched name=RuiScriptSig_0x1409b2520 subsys=hud_and_rui
+// @decomp va=0x1409b2520 symbol=RuiScriptSig_0x1409b2520 status=cleaned name=RuiScriptSig_0x1409b2520 subsys=hud_and_rui
 void RuiScriptSig_0x1409b2520(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig2(pDesc, 0, 35, 1); }
 
-// @decomp va=0x1409b25c0 symbol=RuiScriptSig_0x1409b25c0 status=matched name=RuiScriptSig_0x1409b25c0 subsys=hud_and_rui
+// @decomp va=0x1409b25c0 symbol=RuiScriptSig_0x1409b25c0 status=cleaned name=RuiScriptSig_0x1409b25c0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b25c0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig1(pDesc, 36, 35); }
 
-// @decomp va=0x1409b2630 symbol=RuiScriptSig_0x1409b2630 status=matched name=RuiScriptSig_0x1409b2630 subsys=hud_and_rui
+// @decomp va=0x1409b2630 symbol=RuiScriptSig_0x1409b2630 status=cleaned name=RuiScriptSig_0x1409b2630 subsys=hud_and_rui
 void RuiScriptSig_0x1409b2630(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig3(pDesc, 0, 35, 1, 1); }
 
-// @decomp va=0x1409b2700 symbol=RuiScriptSig_0x1409b2700 status=matched name=RuiScriptSig_0x1409b2700 subsys=hud_and_rui
+// @decomp va=0x1409b2700 symbol=RuiScriptSig_0x1409b2700 status=cleaned name=RuiScriptSig_0x1409b2700 subsys=hud_and_rui
 void RuiScriptSig_0x1409b2700(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig5(pDesc, 0, 35, 1, 1, 1, 1); }
 
-// @decomp va=0x1409b2820 symbol=RuiScriptSig_0x1409b2820 status=matched name=RuiScriptSig_0x1409b2820 subsys=hud_and_rui
+// @decomp va=0x1409b2820 symbol=RuiScriptSig_0x1409b2820 status=cleaned name=RuiScriptSig_0x1409b2820 subsys=hud_and_rui
 void RuiScriptSig_0x1409b2820(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig4(pDesc, 0, 35, 1, 1, 1); }
 
-// @decomp va=0x1409b2920 symbol=RuiScriptSig_0x1409b2920 status=matched name=RuiScriptSig_0x1409b2920 subsys=hud_and_rui
+// @decomp va=0x1409b2920 symbol=RuiScriptSig_0x1409b2920 status=cleaned name=RuiScriptSig_0x1409b2920 subsys=hud_and_rui
 void RuiScriptSig_0x1409b2920(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig2(pDesc, 0, 35, 35); }
 
-// @decomp va=0x1409b29c0 symbol=RuiScriptSig_0x1409b29c0 status=matched name=RuiScriptSig_0x1409b29c0 subsys=hud_and_rui
+// @decomp va=0x1409b29c0 symbol=RuiScriptSig_0x1409b29c0 status=cleaned name=RuiScriptSig_0x1409b29c0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b29c0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig3(pDesc, 0, 35, 5, 5); }
 
-// @decomp va=0x1409b2a90 symbol=RuiScriptSig_0x1409b2a90 status=matched name=RuiScriptSig_0x1409b2a90 subsys=hud_and_rui
+// @decomp va=0x1409b2a90 symbol=RuiScriptSig_0x1409b2a90 status=cleaned name=RuiScriptSig_0x1409b2a90 subsys=hud_and_rui
 void RuiScriptSig_0x1409b2a90(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig3(pDesc, 0, 35, 34, 1); }
 
-// @decomp va=0x1409b2b60 symbol=RuiScriptSig_0x1409b2b60 status=matched name=RuiScriptSig_0x1409b2b60 subsys=hud_and_rui
+// @decomp va=0x1409b2b60 symbol=RuiScriptSig_0x1409b2b60 status=cleaned name=RuiScriptSig_0x1409b2b60 subsys=hud_and_rui
 void RuiScriptSig_0x1409b2b60(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig5(pDesc, 0, 35, 5, 5, 5, 5); }
 
-// @decomp va=0x1409b2c80 symbol=RuiScriptSig_0x1409b2c80 status=matched name=RuiScriptSig_0x1409b2c80 subsys=hud_and_rui
+// @decomp va=0x1409b2c80 symbol=RuiScriptSig_0x1409b2c80 status=cleaned name=RuiScriptSig_0x1409b2c80 subsys=hud_and_rui
 void RuiScriptSig_0x1409b2c80(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig2(pDesc, 0, 35, 13); }
 
-// @decomp va=0x1409b2fa0 symbol=RuiScriptSig_0x1409b2fa0 status=matched name=RuiScriptSig_0x1409b2fa0 subsys=hud_and_rui
+// @decomp va=0x1409b2fa0 symbol=RuiScriptSig_0x1409b2fa0 status=cleaned name=RuiScriptSig_0x1409b2fa0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b2fa0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig5(pDesc, 0, 35, 13, 3, 1, 1); }
 
-// @decomp va=0x1409b30c0 symbol=RuiScriptSig_0x1409b30c0 status=matched name=RuiScriptSig_0x1409b30c0 subsys=hud_and_rui
+// @decomp va=0x1409b30c0 symbol=RuiScriptSig_0x1409b30c0 status=cleaned name=RuiScriptSig_0x1409b30c0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b30c0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig2(pDesc, 0, 35, 3); }
 
-// @decomp va=0x1409b31a0 symbol=RuiScriptSig_0x1409b31a0 status=matched name=RuiScriptSig_0x1409b31a0 subsys=hud_and_rui
+// @decomp va=0x1409b31a0 symbol=RuiScriptSig_0x1409b31a0 status=cleaned name=RuiScriptSig_0x1409b31a0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b31a0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig2(pDesc, 35, 35, 5); }
 
-// @decomp va=0x1409b3880 symbol=RuiScriptSig_0x1409b3880 status=matched name=RuiScriptSig_0x1409b3880 subsys=hud_and_rui
+// @decomp va=0x1409b3880 symbol=RuiScriptSig_0x1409b3880 status=cleaned name=RuiScriptSig_0x1409b3880 subsys=hud_and_rui
 void RuiScriptSig_0x1409b3880(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig3(pDesc, 0, 35, 1, 5); }
 
-// @decomp va=0x1409b4350 symbol=RuiScriptSig_0x1409b4350 status=matched name=RuiScriptSig_0x1409b4350 subsys=hud_and_rui
+// @decomp va=0x1409b4350 symbol=RuiScriptSig_0x1409b4350 status=cleaned name=RuiScriptSig_0x1409b4350 subsys=hud_and_rui
 void RuiScriptSig_0x1409b4350(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig3(pDesc, 0, 35, 34, 6); }
 
-// @decomp va=0x1409b4420 symbol=RuiScriptSig_0x1409b4420 status=matched name=RuiScriptSig_0x1409b4420 subsys=hud_and_rui
+// @decomp va=0x1409b4420 symbol=RuiScriptSig_0x1409b4420 status=cleaned name=RuiScriptSig_0x1409b4420 subsys=hud_and_rui
 void RuiScriptSig_0x1409b4420(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig7(pDesc, 0, 35, 34, 1, 1, 1, 5, 1); }
 
-// @decomp va=0x1409b45a0 symbol=RuiScriptSig_0x1409b45a0 status=matched name=RuiScriptSig_0x1409b45a0 subsys=hud_and_rui
+// @decomp va=0x1409b45a0 symbol=RuiScriptSig_0x1409b45a0 status=cleaned name=RuiScriptSig_0x1409b45a0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b45a0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig2(pDesc, 35, 35, 34); }
 
-// @decomp va=0x1409b4640 symbol=RuiScriptSig_0x1409b4640 status=matched name=RuiScriptSig_0x1409b4640 subsys=hud_and_rui
+// @decomp va=0x1409b4640 symbol=RuiScriptSig_0x1409b4640 status=cleaned name=RuiScriptSig_0x1409b4640 subsys=hud_and_rui
 void RuiScriptSig_0x1409b4640(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig2(pDesc, 6, 35, 34); }
 
-// @decomp va=0x1409b46e0 symbol=RuiScriptSig_0x1409b46e0 status=matched name=RuiScriptSig_0x1409b46e0 subsys=hud_and_rui
+// @decomp va=0x1409b46e0 symbol=RuiScriptSig_0x1409b46e0 status=cleaned name=RuiScriptSig_0x1409b46e0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b46e0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig3(pDesc, 0, 35, 5, 35); }
 
 struct SQRefCounted
@@ -448,31 +448,31 @@ static __forceinline int HudVM_VariantEntThunk(HSQUIRRELVM_State* vm, ScriptVari
     return -1;
 }
 
-// @decomp va=0x1409b47f0 symbol=RuiScriptSig_0x1409b47f0 status=matched name=RuiScriptSig_0x1409b47f0 subsys=hud_and_rui
+// @decomp va=0x1409b47f0 symbol=RuiScriptSig_0x1409b47f0 status=cleaned name=RuiScriptSig_0x1409b47f0 subsys=hud_and_rui
 void RuiScriptSig_0x1409b47f0(ScriptFuncDesc_t* pDesc) { InitScriptFuncSig4(pDesc, 0, 35, 5, 5, 5); }
 
-// @decomp va=0x1409b7200 symbol=HudScriptThunk_0x1409b7200 status=matched name=HudScriptThunk_0x1409b7200 subsys=hud_and_rui
+// @decomp va=0x1409b7200 symbol=HudScriptThunk_0x1409b7200 status=cleaned name=HudScriptThunk_0x1409b7200 subsys=hud_and_rui
 int HudScriptThunk_0x1409b7200(HSQUIRRELVM_State* vm) { return HudVM_VoidObjThunk(vm, HudElem_VoidObj_79d0); }
 
-// @decomp va=0x1409b7270 symbol=HudScriptThunk_0x1409b7270 status=matched name=HudScriptThunk_0x1409b7270 subsys=hud_and_rui
+// @decomp va=0x1409b7270 symbol=HudScriptThunk_0x1409b7270 status=cleaned name=HudScriptThunk_0x1409b7270 subsys=hud_and_rui
 int HudScriptThunk_0x1409b7270(HSQUIRRELVM_State* vm) { return HudVM_VoidObjThunk(vm, HudElem_VoidObj_7900); }
 
-// @decomp va=0x1409ba7c0 symbol=HudScriptThunk_0x1409ba7c0 status=matched name=HudScriptThunk_0x1409ba7c0 subsys=hud_and_rui
+// @decomp va=0x1409ba7c0 symbol=HudScriptThunk_0x1409ba7c0 status=cleaned name=HudScriptThunk_0x1409ba7c0 subsys=hud_and_rui
 int HudScriptThunk_0x1409ba7c0(HSQUIRRELVM_State* vm) { return HudVM_VoidObjThunk(vm, HudElem_VoidObj_17e0); }
 
-// @decomp va=0x1409bd780 symbol=HudScriptThunk_0x1409bd780 status=matched name=HudScriptThunk_0x1409bd780 subsys=hud_and_rui
+// @decomp va=0x1409bd780 symbol=HudScriptThunk_0x1409bd780 status=cleaned name=HudScriptThunk_0x1409bd780 subsys=hud_and_rui
 int HudScriptThunk_0x1409bd780(HSQUIRRELVM_State* vm) { return HudVM_VoidObjThunk(vm, HudElem_VoidObj_eda0); }
 
-// @decomp va=0x1409bd7f0 symbol=HudScriptThunk_0x1409bd7f0 status=matched name=HudScriptThunk_0x1409bd7f0 subsys=hud_and_rui
+// @decomp va=0x1409bd7f0 symbol=HudScriptThunk_0x1409bd7f0 status=cleaned name=HudScriptThunk_0x1409bd7f0 subsys=hud_and_rui
 int HudScriptThunk_0x1409bd7f0(HSQUIRRELVM_State* vm) { return HudVM_VoidObjThunk(vm, HudElem_VoidObj_ecd0); }
 
-// @decomp va=0x1409be340 symbol=HudScriptThunk_0x1409be340 status=matched name=HudScriptThunk_0x1409be340 subsys=hud_and_rui
+// @decomp va=0x1409be340 symbol=HudScriptThunk_0x1409be340 status=cleaned name=HudScriptThunk_0x1409be340 subsys=hud_and_rui
 int HudScriptThunk_0x1409be340(HSQUIRRELVM_State* vm) { return HudVM_VoidObjThunk(vm, HudElem_VoidObj_dbe0); }
 
-// @decomp va=0x1409be3b0 symbol=HudScriptThunk_0x1409be3b0 status=matched name=HudScriptThunk_0x1409be3b0 subsys=hud_and_rui
+// @decomp va=0x1409be3b0 symbol=HudScriptThunk_0x1409be3b0 status=cleaned name=HudScriptThunk_0x1409be3b0 subsys=hud_and_rui
 int HudScriptThunk_0x1409be3b0(HSQUIRRELVM_State* vm) { return HudVM_VoidObjThunk(vm, HudElem_VoidObj_db10); }
 
-// @decomp va=0x1409be970 symbol=HudScriptThunk_InitGridButtonsDetailed status=matched name=HudScriptThunk_InitGridButtonsDetailed subsys=hud_and_rui
+// @decomp va=0x1409be970 symbol=HudScriptThunk_InitGridButtonsDetailed status=cleaned name=HudScriptThunk_InitGridButtonsDetailed subsys=hud_and_rui
 int HudScriptThunk_InitGridButtonsDetailed(HSQUIRRELVM_State* vm)
 {
     void* pEnt;
@@ -490,16 +490,16 @@ int HudScriptThunk_InitGridButtonsDetailed(HSQUIRRELVM_State* vm)
     return -1;
 }
 
-// @decomp va=0x1409bede0 symbol=HudScriptThunk_0x1409bede0 status=matched name=HudScriptThunk_0x1409bede0 subsys=hud_and_rui
+// @decomp va=0x1409bede0 symbol=HudScriptThunk_0x1409bede0 status=cleaned name=HudScriptThunk_0x1409bede0 subsys=hud_and_rui
 int HudScriptThunk_0x1409bede0(HSQUIRRELVM_State* vm) { return HudVM_VoidEntObjThunk(vm, HudElem_VoidEntObj_6f40); }
 
-// @decomp va=0x1409beeb0 symbol=HudScriptThunk_0x1409beeb0 status=matched name=HudScriptThunk_0x1409beeb0 subsys=hud_and_rui
+// @decomp va=0x1409beeb0 symbol=HudScriptThunk_0x1409beeb0 status=cleaned name=HudScriptThunk_0x1409beeb0 subsys=hud_and_rui
 int HudScriptThunk_0x1409beeb0(HSQUIRRELVM_State* vm) { return HudVM_VoidEntObjThunk(vm, HudElem_VoidEntObj_6bb0); }
 
-// @decomp va=0x1409bef30 symbol=HudScriptThunk_0x1409bef30 status=matched name=HudScriptThunk_0x1409bef30 subsys=hud_and_rui
+// @decomp va=0x1409bef30 symbol=HudScriptThunk_0x1409bef30 status=cleaned name=HudScriptThunk_0x1409bef30 subsys=hud_and_rui
 int HudScriptThunk_0x1409bef30(HSQUIRRELVM_State* vm) { return HudVM_VoidEntIntObjThunk(vm, HudElem_VoidEntIntObj_6e20); }
 
-// @decomp va=0x1409befd0 symbol=HudScriptThunk_0x1409befd0 status=matched name=HudScriptThunk_0x1409befd0 subsys=hud_and_rui
+// @decomp va=0x1409befd0 symbol=HudScriptThunk_0x1409befd0 status=cleaned name=HudScriptThunk_0x1409befd0 subsys=hud_and_rui
 int HudScriptThunk_0x1409befd0(HSQUIRRELVM_State* vm) { return HudVM_VoidEntIntObjThunk(vm, HudElem_VoidEntIntObj_6d10); }
 
 } // extern "C"

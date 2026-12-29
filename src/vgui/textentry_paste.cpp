@@ -1,4 +1,5 @@
 // @decomp-flags /Od /fp:precise
+// vgui::TextEntry clipboard paste handler
 #include "tier0/platform.h"
 
 
@@ -74,7 +75,7 @@ extern "C" const char DoPaste_14138E1E8[];
 extern "C" bool InRange_140269B70(int, int, int);
 extern "C" void Notify_1404FB710(Entry*);
 
-// @decomp va=0x1404fa4e0 symbol=TextEntry_PasteClipboard status=matched name=shared_vfunc_4fa4e0 subsys=vgui_and_input
+// @decomp va=0x1404fa4e0 symbol=TextEntry_PasteClipboard status=cleaned name=shared_vfunc_4fa4e0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_PasteClipboard(Entry* self)
 {
     if (self->hidden)

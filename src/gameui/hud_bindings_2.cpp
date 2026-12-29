@@ -643,7 +643,7 @@ extern "C" {
 // Non-VM HUD / Sound Helpers
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x14096e690 symbol=HudSort_CompareScoreDesc status=matched name=HudSort_CompareScoreDesc subsys=hud_and_rui
+// @decomp va=0x14096e690 symbol=HudSort_CompareScoreDesc status=cleaned name=HudSort_CompareScoreDesc subsys=hud_and_rui
 int HudSort_CompareScoreDesc(const HudSortElem2* a, const HudSortElem2* b)
 {
     float fa = a->m_flScore;
@@ -653,42 +653,42 @@ int HudSort_CompareScoreDesc(const HudSortElem2* a, const HudSortElem2* b)
     return (fb > fa) ? 1 : 0;
 }
 
-// @decomp va=0x14095b990 symbol=Sound_StopNowAndReset status=matched name=Sound_StopNowAndReset subsys=hud_and_rui
+// @decomp va=0x14095b990 symbol=Sound_StopNowAndReset status=cleaned name=Sound_StopNowAndReset subsys=hud_and_rui
 void Sound_StopNowAndReset()
 {
     MilesEventQueue_Send(g_pMilesHandle2, "STOPNOW");
     Hud_Sub9524D0();
 }
 
-// @decomp va=0x140979aa0 symbol=CMouseMovementCapturePanel_ApplyScheme status=matched name=CMouseMovementCapturePanel::vfunc_94 subsys=hud_and_rui
+// @decomp va=0x140979aa0 symbol=CMouseMovementCapturePanel_ApplyScheme status=cleaned name=CMouseMovementCapturePanel::vfunc_94 subsys=hud_and_rui
 void CMouseMovementCapturePanel_ApplyScheme(IVGuiPanelHud2* self)
 {
     Panel_BaseApplyScheme2(self);
     self->SetMouseInputEnabled(true);
 }
 
-// @decomp va=0x1409594d0 symbol=Sound_PollStatusAndSignal status=matched name=Sound_PollStatusAndSignal subsys=hud_and_rui
+// @decomp va=0x1409594d0 symbol=Sound_PollStatusAndSignal status=cleaned name=Sound_PollStatusAndSignal subsys=hud_and_rui
 void Sound_PollStatusAndSignal()
 {
     g_bSoundPollFlag2 = (Miles_PollStatus() != 0);
     SetEvent_Hud2(g_pSoundEvent2);
 }
 
-// @decomp va=0x14097ae80 symbol=Hud_LerpColorA_Default status=matched name=Hud_LerpColorA_Default subsys=hud_and_rui
+// @decomp va=0x14097ae80 symbol=Hud_LerpColorA_Default status=cleaned name=Hud_LerpColorA_Default subsys=hud_and_rui
 void* Hud_LerpColorA_Default(void* a, void* b, void* c)
 {
     Hud_ColorLerp97AEB0(a, b, c, 0.85f, 0.85f);
     return b;
 }
 
-// @decomp va=0x14097b110 symbol=Hud_LerpColorB_Default status=matched name=Hud_LerpColorB_Default subsys=hud_and_rui
+// @decomp va=0x14097b110 symbol=Hud_LerpColorB_Default status=cleaned name=Hud_LerpColorB_Default subsys=hud_and_rui
 void* Hud_LerpColorB_Default(void* a, void* b, void* c)
 {
     Hud_ColorLerp97B140(a, b, c, 0.85f, 0.85f);
     return b;
 }
 
-// @decomp va=0x140990610 symbol=SoundRing_FindFreeSlot status=matched name=SoundRing_FindFreeSlot subsys=hud_and_rui
+// @decomp va=0x140990610 symbol=SoundRing_FindFreeSlot status=cleaned name=SoundRing_FindFreeSlot subsys=hud_and_rui
 int SoundRing_FindFreeSlot(void* unused, int nTick)
 {
     for (int i = 0; i < 8; ++i)
@@ -705,7 +705,7 @@ int SoundRing_FindFreeSlot(void* unused, int nTick)
     return -1;
 }
 
-// @decomp va=0x14096b750 symbol=C_Titan_Cockpit_GetElapsedTime status=matched name=C_Titan_Cockpit_GetElapsedTime subsys=hud_and_rui
+// @decomp va=0x14096b750 symbol=C_Titan_Cockpit_GetElapsedTime status=cleaned name=C_Titan_Cockpit_GetElapsedTime subsys=hud_and_rui
 float C_Titan_Cockpit_GetElapsedTime(TitanCockpit2* self)
 {
     u32 h;
@@ -728,80 +728,80 @@ float C_Titan_Cockpit_GetElapsedTime(TitanCockpit2* self)
 }
 
 // ---------------------------------------------------------------------------
-// Family F01: 174B x 14 = 2,436B — IntObj thunks
+// Family F01: 174B x 14 = 2,436B - IntObj thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Family F16: 176B x 2 = 352B — FloatObj thunks
+// Family F16: 176B x 2 = 352B - FloatObj thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Family F02: 125B x 9 = 1,125B — VoidObjInt thunks
+// Family F02: 125B x 9 = 1,125B - VoidObjInt thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Family F03: 75B x 15 = 1,125B — EntVM thunks
+// Family F03: 75B x 15 = 1,125B - EntVM thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Family F04: 137B x 6 = 822B — VoidObjObj thunks
+// Family F04: 137B x 6 = 822B - VoidObjObj thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Family F05: 108B x 6 = 648B — BoolObj thunks
+// Family F05: 108B x 6 = 648B - BoolObj thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Family F06: 195B x 3 = 585B — VariantEnt thunks
+// Family F06: 195B x 3 = 585B - VariantEnt thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Family F07: 94B x 6 = 564B — BoolEnt thunks
+// Family F07: 94B x 6 = 564B - BoolEnt thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Family F08: 53B x 10 = 530B — VMOnly thunks
+// Family F08: 53B x 10 = 530B - VMOnly thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Family F09: 130B x 4 = 520B — VoidObjFloat thunks
+// Family F09: 130B x 4 = 520B - VoidObjFloat thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Family F10: 80B x 6 = 480B — VoidEnt thunks
+// Family F10: 80B x 6 = 480B - VoidEnt thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Family F11: 117B x 4 = 468B — VoidObjStr thunks
+// Family F11: 117B x 4 = 468B - VoidObjStr thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Family F13: 103B x 4 = 412B — VoidEntInt thunks
+// Family F13: 103B x 4 = 412B - VoidEntInt thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Family F14: 92B x 4 = 368B — VoidEntStr thunks
+// Family F14: 92B x 4 = 368B - VoidEntStr thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// Family F15: 91B x 4 = 364B — VoidEntBool thunks
+// Family F15: 91B x 4 = 364B - VoidEntBool thunks
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
 // Family F23, F24, F25, F27, F32, F49-F53: Pair thunks
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1409beb30 symbol=HudSq_StrEnt_0x1409beb30 status=matched name=HudSq_StrEnt_0x1409beb30 subsys=hud_and_rui
+// @decomp va=0x1409beb30 symbol=HudSq_StrEnt_0x1409beb30 status=cleaned name=HudSq_StrEnt_0x1409beb30 subsys=hud_and_rui
 int HudSq_StrEnt_0x1409beb30(HSQUIRRELVM_Hud2* vm) { return HudVM_StrEntThunk2(vm, HudBind_StrEnt); }
 
-// @decomp va=0x1409bfb30 symbol=HudSq_StrEnt_0x1409bfb30 status=matched name=HudSq_StrEnt_0x1409bfb30 subsys=hud_and_rui
+// @decomp va=0x1409bfb30 symbol=HudSq_StrEnt_0x1409bfb30 status=cleaned name=HudSq_StrEnt_0x1409bfb30 subsys=hud_and_rui
 int HudSq_StrEnt_0x1409bfb30(HSQUIRRELVM_Hud2* vm) { return HudVM_StrEntThunk2(vm, HudBind_StrEnt); }
 
 // ---------------------------------------------------------------------------
 // Single-Instance Clean Squirrel Thunks
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1409bf790 symbol=HudSq_VoidEntStrF3IF status=matched name=HudSq_VoidEntStrF3IF subsys=hud_and_rui
+// @decomp va=0x1409bf790 symbol=HudSq_VoidEntStrF3IF status=cleaned name=HudSq_VoidEntStrF3IF subsys=hud_and_rui
 int HudSq_VoidEntStrF3IF(HSQUIRRELVM_Hud2* vm)
 {
     void* pEnt;
@@ -851,7 +851,7 @@ static __forceinline bool Hud_DoesSoundEventExistImpl(const char* psz)
     return true;
 }
 
-// @decomp va=0x1409b6d60 symbol=HudSq_DoesSoundEventExist status=matched name=HudSq_DoesSoundEventExist subsys=hud_and_rui
+// @decomp va=0x1409b6d60 symbol=HudSq_DoesSoundEventExist status=cleaned name=HudSq_DoesSoundEventExist subsys=hud_and_rui
 int HudSq_DoesSoundEventExist(HSQUIRRELVM_Hud2* vm)
 {
     bool bFound = Hud_DoesSoundEventExistImpl(vm->m_pStackBase[1].m_pString->m_szVal);

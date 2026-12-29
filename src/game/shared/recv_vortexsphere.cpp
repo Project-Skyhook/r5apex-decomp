@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Client RecvTable initializer for DT_VortexSphere.
 #include "tier0/platform.h"
 
 namespace Receive_DT_VortexSphere
@@ -98,7 +99,7 @@ extern "C" Table Recv_1423392D0;
 }
 using namespace Receive_DT_VortexSphere;
 
-// @decomp va=0x1409fa8a0 symbol=Init_DT_VortexSphere status=matched name=sub_1409fa8a0 subsys=weapons_and_combat
+// @decomp va=0x1409fa8a0 symbol=Init_DT_VortexSphere status=cleaned name=Init_DT_VortexSphere subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int Init_DT_VortexSphere()
 {
     Recv_1423392D0.size = 0xa80;

@@ -1,6 +1,10 @@
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entity state helpers: team assignment, highlight index, timers, and collision flags.
+// ---------------------------------------------------------------------------
+
 #include <intrin.h>
 namespace
 {
@@ -66,7 +70,7 @@ static FORCEINLINE Entity* Resolve(u32 handle)
     return nullptr;
 }
 
-// @decomp va=0x1407d5760 symbol=ClientState_SetTeams status=matched name=sub_1407d5760 subsys=animation
+// @decomp va=0x1407d5760 symbol=ClientState_SetTeams status=cleaned name=ClientState_SetTeams subsys=animation
 extern "C" DECOMP_NOINLINE void ClientState_SetTeams(TeamState* self, u32 mask)
 {
     Globals* globals = Globals_14171F448;
@@ -76,7 +80,7 @@ extern "C" DECOMP_NOINLINE void ClientState_SetTeams(TeamState* self, u32 mask)
     self->frame = frame;
 }
 
-// @decomp va=0x1407d5110 symbol=ClientState_HighlightIndex status=matched name=sub_1407d5110 subsys=animation
+// @decomp va=0x1407d5110 symbol=ClientState_HighlightIndex status=cleaned name=ClientState_HighlightIndex subsys=animation
 extern "C" DECOMP_NOINLINE int ClientState_HighlightIndex(Highlight* self, int index)
 {
     if (u32(index) <= 7)
@@ -89,13 +93,13 @@ extern "C" DECOMP_NOINLINE int ClientState_HighlightIndex(Highlight* self, int i
     return 0;
 }
 
-// @decomp va=0x1407d1f40 symbol=ClientState_ClearTimer status=matched name=sub_1407d1f40 subsys=animation
+// @decomp va=0x1407d1f40 symbol=ClientState_ClearTimer status=cleaned name=ClientState_ClearTimer subsys=animation
 extern "C" DECOMP_NOINLINE void ClientState_ClearTimer(Timer* self)
 {
     self->start = self->end = 0;
 }
 
-// @decomp va=0x1407d6b70 symbol=ClientState_CanCollide status=matched name=shared_vfunc_7d6b70 subsys=animation
+// @decomp va=0x1407d6b70 symbol=ClientState_CanCollide status=cleaned name=ClientState_CanCollide subsys=animation
 extern "C" DECOMP_NOINLINE bool ClientState_CanCollide(Entity* self, Entity* other, int, u32 mask)
 {
     if ((mask & 0xeb0000) && !(self->contents & mask))
@@ -112,7 +116,7 @@ extern "C" DECOMP_NOINLINE bool ClientState_CanCollide(Entity* self, Entity* oth
     return true;
 }
 
-// @decomp va=0x1407dfce0 symbol=ClientState_GrenadeUpdate status=matched name=C_BaseGrenade::vfunc_122 subsys=animation
+// @decomp va=0x1407dfce0 symbol=ClientState_GrenadeUpdate status=cleaned name=C_BaseGrenade::vfunc_122 subsys=animation
 extern "C" DECOMP_NOINLINE void ClientState_GrenadeUpdate(Entity* self)
 {
     Update_140621D70(self);
@@ -125,7 +129,7 @@ extern "C" DECOMP_NOINLINE void ClientState_GrenadeUpdate(Entity* self)
     }
 }
 
-// @decomp va=0x1407dbdb0 symbol=ClientState_Name status=matched name=shared_vfunc_7dbdb0 subsys=animation
+// @decomp va=0x1407dbdb0 symbol=ClientState_Name status=cleaned name=ClientState_Name subsys=animation
 extern "C" DECOMP_NOINLINE const char* ClientState_Name(Named* self)
 {
     int id;
@@ -141,7 +145,7 @@ extern "C" DECOMP_NOINLINE const char* ClientState_Name(Named* self)
     return Empty_141324120;
 }
 
-// @decomp va=0x1407cf3d0 symbol=ClientState_Category1 status=matched name=sub_1407cf3d0 subsys=animation
+// @decomp va=0x1407cf3d0 symbol=ClientState_Category1 status=cleaned name=ClientState_Category1 subsys=animation
 extern "C" DECOMP_NOINLINE Entity* ClientState_Category1(Entity* self)
 {
     for (s64 slot = 0; slot < 9; ++slot)
@@ -163,7 +167,7 @@ extern "C" DECOMP_NOINLINE Entity* ClientState_Category1(Entity* self)
     return nullptr;
 }
 
-// @decomp va=0x1407d09f0 symbol=ClientState_Category2 status=matched name=sub_1407d09f0 subsys=animation
+// @decomp va=0x1407d09f0 symbol=ClientState_Category2 status=cleaned name=ClientState_Category2 subsys=animation
 extern "C" DECOMP_NOINLINE Entity* ClientState_Category2(Entity* self)
 {
     for (s64 slot = 0; slot < 9; ++slot)
@@ -185,7 +189,7 @@ extern "C" DECOMP_NOINLINE Entity* ClientState_Category2(Entity* self)
     return nullptr;
 }
 
-// @decomp va=0x1407d9d70 symbol=ClientState_ParentFlag status=matched name=sub_1407d9d70 subsys=animation
+// @decomp va=0x1407d9d70 symbol=ClientState_ParentFlag status=cleaned name=ClientState_ParentFlag subsys=animation
 extern "C" DECOMP_NOINLINE bool ClientState_ParentFlag(Entity* self)
 {
     while (self)

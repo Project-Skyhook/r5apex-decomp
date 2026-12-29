@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Explicit std::_Sort_unchecked instantiation for client target priority candidates.
 #include "tier0/platform.h"
 #include <algorithm>
 
@@ -64,9 +65,9 @@ struct Order
 using namespace ClientPriority;
 using PriorityPredicate = std::_Ref_fn<Order>;
 
-// @decomp va=0x140a21410 symbol=??$_Partition_by_median_guess_unchecked@PEAUCandidate@ClientPriority@@U?$_Ref_fn@UOrder@ClientPriority@@@std@@@std@@YA?AU?$pair@PEAUCandidate@ClientPriority@@PEAU12@@0@PEAUCandidate@ClientPriority@@0U?$_Ref_fn@UOrder@ClientPriority@@@0@@Z status=matched name=sub_140a21410 subsys=weapons_and_combat
-// @decomp va=0x140a21dc0 symbol=??$_Make_heap_unchecked@PEAUCandidate@ClientPriority@@U?$_Ref_fn@UOrder@ClientPriority@@@std@@@std@@YAXPEAUCandidate@ClientPriority@@0U?$_Ref_fn@UOrder@ClientPriority@@@0@@Z status=matched name=sub_140a21dc0 subsys=weapons_and_combat
-// @decomp va=0x140a22180 symbol=??$_Insertion_sort_unchecked@PEAUCandidate@ClientPriority@@U?$_Ref_fn@UOrder@ClientPriority@@@std@@@std@@YAXPEAUCandidate@ClientPriority@@0U?$_Ref_fn@UOrder@ClientPriority@@@0@@Z status=matched name=sub_140a22180 subsys=weapons_and_combat
-// @decomp va=0x1409f54f0 symbol=??$?RAEAUCandidate@ClientPriority@@AEAU01@@?$_Ref_fn@UOrder@ClientPriority@@@std@@QEAA_NAEAUCandidate@ClientPriority@@0@Z status=matched name=sub_1409f54f0 subsys=weapons_and_combat
-// @decomp va=0x140a22960 symbol=??$_Pop_heap_hole_by_index@PEAUCandidate@ClientPriority@@U12@U?$_Ref_fn@UOrder@ClientPriority@@@std@@@std@@YAXPEAUCandidate@ClientPriority@@_J1$$QEAU12@U?$_Ref_fn@UOrder@ClientPriority@@@0@@Z status=matched name=sub_140a22960 subsys=weapons_and_combat
+// @decomp va=0x140a21410 symbol=??$_Partition_by_median_guess_unchecked@PEAUCandidate@ClientPriority@@U?$_Ref_fn@UOrder@ClientPriority@@@std@@@std@@YA?AU?$pair@PEAUCandidate@ClientPriority@@PEAU12@@0@PEAUCandidate@ClientPriority@@0U?$_Ref_fn@UOrder@ClientPriority@@@0@@Z status=cleaned name=ClientPriority_PartitionByMedianGuess subsys=weapons_and_combat
+// @decomp va=0x140a21dc0 symbol=??$_Make_heap_unchecked@PEAUCandidate@ClientPriority@@U?$_Ref_fn@UOrder@ClientPriority@@@std@@@std@@YAXPEAUCandidate@ClientPriority@@0U?$_Ref_fn@UOrder@ClientPriority@@@0@@Z status=cleaned name=ClientPriority_MakeHeap subsys=weapons_and_combat
+// @decomp va=0x140a22180 symbol=??$_Insertion_sort_unchecked@PEAUCandidate@ClientPriority@@U?$_Ref_fn@UOrder@ClientPriority@@@std@@@std@@YAXPEAUCandidate@ClientPriority@@0U?$_Ref_fn@UOrder@ClientPriority@@@0@@Z status=cleaned name=ClientPriority_InsertionSort subsys=weapons_and_combat
+// @decomp va=0x1409f54f0 symbol=??$?RAEAUCandidate@ClientPriority@@AEAU01@@?$_Ref_fn@UOrder@ClientPriority@@@std@@QEAA_NAEAUCandidate@ClientPriority@@0@Z status=cleaned name=ClientPriority_RefFnOrder subsys=weapons_and_combat
+// @decomp va=0x140a22960 symbol=??$_Pop_heap_hole_by_index@PEAUCandidate@ClientPriority@@U12@U?$_Ref_fn@UOrder@ClientPriority@@@std@@@std@@YAXPEAUCandidate@ClientPriority@@_J1$$QEAU12@U?$_Ref_fn@UOrder@ClientPriority@@@0@@Z status=cleaned name=ClientPriority_PopHeapHoleByIndex subsys=weapons_and_combat
 template void std::_Sort_unchecked(Candidate*, Candidate*, ptrdiff_t, PriorityPredicate);

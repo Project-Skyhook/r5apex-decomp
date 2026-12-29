@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Network-dirty weapon field mutators calling NetworkStateChanged on change.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>
@@ -61,7 +62,7 @@ static FORCEINLINE u32& Field(u8* entity, size_t offset)
 }
 using namespace WeaponNetworkValues;
 
-// @decomp va=0x140fa6b50 symbol=SetWeaponPoint_140FA6B50 status=matched name=sub_140fa6b50 subsys=weapons_and_combat
+// @decomp va=0x140fa6b50 symbol=SetWeaponPoint_140FA6B50 status=cleaned name=SetWeaponPoint_140FA6B50 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetWeaponPoint_140FA6B50(u8* entity, const Vector* point)
 {
     Vector copy = *point;
@@ -69,7 +70,7 @@ extern "C" DECOMP_NOINLINE void SetWeaponPoint_140FA6B50(u8* entity, const Vecto
     Set(entity, 0x24e4, u8(1));
 }
 
-// @decomp va=0x141001ef0 symbol=SelectWeaponEntry_141001EF0 status=matched name=sub_141001ef0 subsys=weapons_and_combat
+// @decomp va=0x141001ef0 symbol=SelectWeaponEntry_141001EF0 status=cleaned name=SelectWeaponEntry_141001EF0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SelectWeaponEntry_141001EF0(u8* weapon)
 {
     auto* data = *reinterpret_cast<u8**>(weapon + 0x15a8);
@@ -96,14 +97,14 @@ extern "C" DECOMP_NOINLINE void SelectWeaponEntry_141001EF0(u8* weapon)
     }
 }
 
-// @decomp va=0x14100d6f0 symbol=UpdateWeaponTime_14100D6F0 status=matched name=sub_14100d6f0 subsys=weapons_and_combat
+// @decomp va=0x14100d6f0 symbol=UpdateWeaponTime_14100D6F0 status=cleaned name=UpdateWeaponTime_14100D6F0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void UpdateWeaponTime_14100D6F0(u8* weapon)
 {
     Set(weapon, 0x1571, u8(g_tick_141725118 % 255));
     Set(weapon, 0x156c, ReadTime_141018A10(weapon));
 }
 
-// @decomp va=0x1410116c0 symbol=SetWeaponState_1410116C0 status=matched name=sub_1410116c0 subsys=weapons_and_combat
+// @decomp va=0x1410116c0 symbol=SetWeaponState_1410116C0 status=cleaned name=SetWeaponState_1410116C0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetWeaponState_1410116C0(u8* weapon, int state)
 {
     Set(weapon, 0x1534, state);
@@ -111,7 +112,7 @@ extern "C" DECOMP_NOINLINE void SetWeaponState_1410116C0(u8* weapon, int state)
     Set(weapon, 0xb2c, state);
 }
 
-// @decomp va=0x14103ac60 symbol=IncrementCombatCounters_14103AC60 status=matched name=CNPC_SentryTurret::vfunc_67 subsys=weapons_and_combat
+// @decomp va=0x14103ac60 symbol=IncrementCombatCounters_14103AC60 status=cleaned name=CNPC_SentryTurret::vfunc_67 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void IncrementCombatCounters_14103AC60(u8* player, void* target)
 {
     Set(player, 0x6658, Field(player, 0x6658) + 1);
@@ -120,7 +121,7 @@ extern "C" DECOMP_NOINLINE void IncrementCombatCounters_14103AC60(u8* player, vo
         Set(player, 0x665c, Field(player, 0x665c) + 1);
 }
 
-// @decomp va=0x14103cf70 symbol=BeginCombatState_14103CF70 status=matched name=CNPC_SentryTurret::vfunc_293 subsys=weapons_and_combat
+// @decomp va=0x14103cf70 symbol=BeginCombatState_14103CF70 status=cleaned name=CNPC_SentryTurret::vfunc_293 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void BeginCombatState_14103CF70(u8* player)
 {
     Field(player, 0x5cb4) = Field(player, 0x3a4);

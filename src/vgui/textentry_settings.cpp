@@ -1,4 +1,5 @@
 // @decomp-flags /Od /fp:precise
+// vgui::TextEntry KeyValues settings application
 #include "tier0/platform.h"
 
 namespace
@@ -121,7 +122,7 @@ extern "C" const char Key_showConVarAsFloat_14138E658[];
 extern "C" const char Key_showConVarAsInt_14138E670[];
 extern "C" const char Key_syncedConVar_14138E680[];
 
-// @decomp va=0x1404fbca0 symbol=TextEntry_ApplySettings status=matched name=vgui::TextEntry::ApplySettings subsys=vgui_and_input
+// @decomp va=0x1404fbca0 symbol=TextEntry_ApplySettings status=cleaned name=vgui::TextEntry::ApplySettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_ApplySettings(Entry* self, KeyValues* settings)
 {
     PanelSettings_1404CA510(self, settings);

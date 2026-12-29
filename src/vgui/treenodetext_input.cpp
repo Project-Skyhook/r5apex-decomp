@@ -1,3 +1,4 @@
+// vgui::TreeNodeText keyboard and mouse input handlers
 #include "tier0/platform.h"
 
 namespace NodeEditing
@@ -43,7 +44,7 @@ static FORCEINLINE void Forward(Text* self, const char* name, int code)
 }
 using namespace NodeEditing;
 
-// @decomp va=0x140503dd0 symbol=TreeNodeText_KeyTyped status=matched name=vgui::TreeNodeText::vfunc_129 subsys=vgui_and_input
+// @decomp va=0x140503dd0 symbol=TreeNodeText_KeyTyped status=cleaned name=vgui::TreeNodeText::vfunc_129 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TreeNodeText_KeyTyped(Text* self, int code)
 {
     if (self->editing)
@@ -59,7 +60,7 @@ extern "C" DECOMP_NOINLINE void TreeNodeText_KeyTyped(Text* self, int code)
     Forward(self, "KeyCodeTyped", code);
 }
 
-// @decomp va=0x140503f30 symbol=TreeNodeText_MouseReleased status=matched name=vgui::TreeNodeText::vfunc_112 subsys=vgui_and_input
+// @decomp va=0x140503f30 symbol=TreeNodeText_MouseReleased status=cleaned name=vgui::TreeNodeText::vfunc_112 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TreeNodeText_MouseReleased(Text* self, int code)
 {
     if (self->editing)
@@ -81,7 +82,7 @@ extern "C" DECOMP_NOINLINE void TreeNodeText_MouseReleased(Text* self, int code)
     Forward(self, "MouseReleased", code);
 }
 
-// @decomp va=0x140504010 symbol=TreeNodeText_MousePressed status=matched name=vgui::TreeNodeText::vfunc_110 subsys=vgui_and_input
+// @decomp va=0x140504010 symbol=TreeNodeText_MousePressed status=cleaned name=vgui::TreeNodeText::vfunc_110 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TreeNodeText_MousePressed(Text* self, int code)
 {
     if (self->editing)

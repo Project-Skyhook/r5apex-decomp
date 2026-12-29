@@ -10,7 +10,7 @@ struct RenderCell { u32 flags; u8 reserved[4]; };
 extern "C" RenderCell g_RenderRecords_164352B64[];
 extern "C" void SQ_FieldError_8DDB70(const char*, ...);
 
-// @decomp va=0x140624cb0 symbol=DisableRenderWithCockpit_624CB0 status=matched name=sub_140624cb0 subsys=client_entities
+// @decomp va=0x140624cb0 symbol=DisableRenderWithCockpit_624CB0 status=cleaned name=DisableRenderWithCockpit subsys=client_entities
 extern "C" DECOMP_NOINLINE void DisableRenderWithCockpit_624CB0(RenderEntity* entity)
 {
     if (!entity->renderable)
@@ -21,7 +21,7 @@ extern "C" DECOMP_NOINLINE void DisableRenderWithCockpit_624CB0(RenderEntity* en
     g_RenderRecords_164352B64[cell].flags &= ~0x2000000u;
 }
 
-// @decomp va=0x140624d10 symbol=DisableRenderWithHud_624D10 status=matched name=sub_140624d10 subsys=client_entities
+// @decomp va=0x140624d10 symbol=DisableRenderWithHud_624D10 status=cleaned name=DisableRenderWithHud subsys=client_entities
 extern "C" DECOMP_NOINLINE void DisableRenderWithHud_624D10(RenderEntity* entity)
 {
     if (!entity->renderable)
@@ -32,7 +32,7 @@ extern "C" DECOMP_NOINLINE void DisableRenderWithHud_624D10(RenderEntity* entity
     g_RenderRecords_164352B64[cell].flags &= ~0x8000000u;
 }
 
-// @decomp va=0x140624da0 symbol=DisableRenderWithViewModelsNoZoom_624DA0 status=matched name=sub_140624da0 subsys=client_entities
+// @decomp va=0x140624da0 symbol=DisableRenderWithViewModelsNoZoom_624DA0 status=cleaned name=DisableRenderWithViewModelsNoZoom subsys=client_entities
 extern "C" DECOMP_NOINLINE void DisableRenderWithViewModelsNoZoom_624DA0(RenderEntity* entity)
 {
     if (!entity->renderable)

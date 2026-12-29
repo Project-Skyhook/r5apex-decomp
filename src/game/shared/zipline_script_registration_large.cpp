@@ -1,5 +1,6 @@
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
+// Squirrel class registration for C_Zipline client script methods.
 #include "tier0/platform.h"
 
 namespace CombatRegistration_140A0BCF0
@@ -176,7 +177,7 @@ extern "C" void Zipline_IsVertical_140A1B950();
 
 using namespace CombatRegistration_140A0BCF0;
 
-// @decomp va=0x140a0bcf0 symbol=Zipline_RegisterClass_140A0BCF0 status=matched name=sub_140a0bcf0 subsys=weapons_and_combat
+// @decomp va=0x140a0bcf0 symbol=Zipline_RegisterClass_140A0BCF0 status=cleaned name=Zipline_RegisterClass_140A0BCF0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Zipline_RegisterClass_140A0BCF0()
 {
     if (g_Registered_16A2FB4DC)

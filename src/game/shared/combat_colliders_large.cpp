@@ -1,3 +1,4 @@
+// Initializes the symmetric 11x11 physics collider dispatch table.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -54,7 +55,7 @@ static FORCEINLINE void Register(int a, int b, Collider collide, unsigned short 
 }
 }
 
-// @decomp va=0x140a809d0 symbol=InitColliders_140A809D0 status=matched name=sub_140a809d0 subsys=weapons_and_combat
+// @decomp va=0x140a809d0 symbol=InitColliders_140A809D0 status=cleaned name=InitColliders_140A809D0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void InitColliders_140A809D0()
 {
     if (g_CollidersReady_14D4E6D2C)

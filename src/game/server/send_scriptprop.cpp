@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_ScriptProp.
 #include "tier0/platform.h"
 
 namespace Send_DT_ScriptProp
@@ -162,7 +163,7 @@ extern "C" Table SendTable_1427A1E00;
 }
 using namespace Send_DT_ScriptProp;
 
-// @decomp va=0x140df9ef0 symbol=SendInit_DT_ScriptProp status=matched name=sub_140df9ef0 subsys=server_and_world
+// @decomp va=0x140df9ef0 symbol=SendInit_DT_ScriptProp status=cleaned name=DT_ScriptProp::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_ScriptProp()
 {
     static Property props[] = {

@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable initializer for DT_TitanSoul.
 #include "tier0/platform.h"
 
 namespace Send_DT_TitanSoul
@@ -128,7 +129,7 @@ extern "C" Table SendTable_1427D5FC0;
 }
 using namespace Send_DT_TitanSoul;
 
-// @decomp va=0x141034d90 symbol=SendInit_DT_TitanSoul status=matched name=sub_141034d90 subsys=weapons_and_combat
+// @decomp va=0x141034d90 symbol=SendInit_DT_TitanSoul status=cleaned name=SendInit_DT_TitanSoul subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_TitanSoul()
 {
     static Property props[] = {

@@ -1,4 +1,5 @@
 // @decomp-flags /volatile:iso
+// CEntityFactory creation thunks for derived server entity classes with custom vtables.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -203,7 +204,7 @@ extern "C" Entity::Methods g_methods_1415AF238;
 extern "C" Entity::Methods g_methods_1415AF268;
 extern "C" Entity::Methods g_methods_1415AF298;
 
-// @decomp va=0x140bc1ac0 symbol=ServerFactory_CreateDerived_140BC1AC0 status=matched name=CEntityFactory::vfunc_0 subsys=particles
+// @decomp va=0x140bc1ac0 symbol=ServerFactory_CreateDerived_140BC1AC0 status=cleaned name=CEntityFactory::CreateDerived_140BC1AC0 subsys=particles
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140BC1AC0(void*, const char* name)
 {
     void* storage = Allocate(0xb10);
@@ -224,7 +225,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140BC1AC0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140bc1b90 symbol=ServerFactory_CreateDerived_140BC1B90 status=matched name=CEntityFactory::vfunc_0 subsys=particles
+// @decomp va=0x140bc1b90 symbol=ServerFactory_CreateDerived_140BC1B90 status=cleaned name=CEntityFactory::CreateDerived_140BC1B90 subsys=particles
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140BC1B90(void*, const char* name)
 {
     void* storage = Allocate(0x13e0);
@@ -252,7 +253,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140BC1B90(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140bc1d40 symbol=ServerFactory_CreateDerived_140BC1D40 status=matched name=CEntityFactory::vfunc_0 subsys=particles
+// @decomp va=0x140bc1d40 symbol=ServerFactory_CreateDerived_140BC1D40 status=cleaned name=CEntityFactory::CreateDerived_140BC1D40 subsys=particles
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140BC1D40(void*, const char* name)
 {
     void* storage = Allocate(0xb10);
@@ -273,7 +274,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140BC1D40(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140bc1e00 symbol=ServerFactory_CreateDerived_140BC1E00 status=matched name=CEntityFactory::vfunc_0 subsys=particles
+// @decomp va=0x140bc1e00 symbol=ServerFactory_CreateDerived_140BC1E00 status=cleaned name=CEntityFactory::CreateDerived_140BC1E00 subsys=particles
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140BC1E00(void*, const char* name)
 {
     void* storage = Allocate(0xb10);
@@ -294,7 +295,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140BC1E00(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140c7aeb0 symbol=ServerFactory_CreateDerived_140C7AEB0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140c7aeb0 symbol=ServerFactory_CreateDerived_140C7AEB0 status=cleaned name=CEntityFactory::CreateDerived_140C7AEB0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7AEB0(void*, const char* name)
 {
     void* storage = Allocate(0xb70);
@@ -315,7 +316,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7AEB0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140c7b020 symbol=ServerFactory_CreateDerived_140C7B020 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140c7b020 symbol=ServerFactory_CreateDerived_140C7B020 status=cleaned name=CEntityFactory::CreateDerived_140C7B020 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7B020(void*, const char* name)
 {
     void* storage = Allocate(0x1130);
@@ -336,7 +337,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7B020(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140c7b0f0 symbol=ServerFactory_CreateDerived_140C7B0F0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140c7b0f0 symbol=ServerFactory_CreateDerived_140C7B0F0 status=cleaned name=CEntityFactory::CreateDerived_140C7B0F0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7B0F0(void*, const char* name)
 {
     void* storage = Allocate(0x15f0);
@@ -359,7 +360,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7B0F0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140c7b330 symbol=ServerFactory_CreateDerived_140C7B330 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140c7b330 symbol=ServerFactory_CreateDerived_140C7B330 status=cleaned name=CEntityFactory::CreateDerived_140C7B330 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7B330(void*, const char* name)
 {
     void* storage = Allocate(0xc20);
@@ -380,7 +381,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7B330(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140c7b3f0 symbol=ServerFactory_CreateDerived_140C7B3F0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140c7b3f0 symbol=ServerFactory_CreateDerived_140C7B3F0 status=cleaned name=CEntityFactory::CreateDerived_140C7B3F0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7B3F0(void*, const char* name)
 {
     void* storage = Allocate(0xb40);
@@ -402,7 +403,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7B3F0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140c7b4b0 symbol=ServerFactory_CreateDerived_140C7B4B0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140c7b4b0 symbol=ServerFactory_CreateDerived_140C7B4B0 status=cleaned name=CEntityFactory::CreateDerived_140C7B4B0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7B4B0(void*, const char* name)
 {
     void* storage = Allocate(0xb70);
@@ -425,7 +426,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7B4B0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140c7b580 symbol=ServerFactory_CreateDerived_140C7B580 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140c7b580 symbol=ServerFactory_CreateDerived_140C7B580 status=cleaned name=CEntityFactory::CreateDerived_140C7B580 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7B580(void*, const char* name)
 {
     void* storage = Allocate(0xbc0);
@@ -450,7 +451,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7B580(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140c7b660 symbol=ServerFactory_CreateDerived_140C7B660 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140c7b660 symbol=ServerFactory_CreateDerived_140C7B660 status=cleaned name=CEntityFactory::CreateDerived_140C7B660 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7B660(void*, const char* name)
 {
     void* storage = Allocate(0xbc0);
@@ -473,7 +474,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C7B660(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140c954e0 symbol=ServerFactory_CreateDerived_140C954E0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140c954e0 symbol=ServerFactory_CreateDerived_140C954E0 status=cleaned name=CEntityFactory::CreateDerived_140C954E0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C954E0(void*, const char* name)
 {
     void* storage = Allocate(0xb40);
@@ -495,7 +496,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C954E0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140c955b0 symbol=ServerFactory_CreateDerived_140C955B0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140c955b0 symbol=ServerFactory_CreateDerived_140C955B0 status=cleaned name=CEntityFactory::CreateDerived_140C955B0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C955B0(void*, const char* name)
 {
     void* storage = Allocate(0xb30);
@@ -516,7 +517,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140C955B0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d82f60 symbol=ServerFactory_CreateDerived_140D82F60 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d82f60 symbol=ServerFactory_CreateDerived_140D82F60 status=cleaned name=CEntityFactory::CreateDerived_140D82F60 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D82F60(void*, const char* name)
 {
     void* storage = Allocate(0xb70);
@@ -543,7 +544,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D82F60(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d83060 symbol=ServerFactory_CreateDerived_140D83060 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d83060 symbol=ServerFactory_CreateDerived_140D83060 status=cleaned name=CEntityFactory::CreateDerived_140D83060 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83060(void*, const char* name)
 {
     void* storage = Allocate(0xb10);
@@ -564,7 +565,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83060(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d83120 symbol=ServerFactory_CreateDerived_140D83120 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d83120 symbol=ServerFactory_CreateDerived_140D83120 status=cleaned name=CEntityFactory::CreateDerived_140D83120 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83120(void*, const char* name)
 {
     void* storage = Allocate(0xb40);
@@ -585,7 +586,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83120(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d831e0 symbol=ServerFactory_CreateDerived_140D831E0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d831e0 symbol=ServerFactory_CreateDerived_140D831E0 status=cleaned name=CEntityFactory::CreateDerived_140D831E0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D831E0(void*, const char* name)
 {
     void* storage = Allocate(0xb70);
@@ -610,7 +611,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D831E0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d832c0 symbol=ServerFactory_CreateDerived_140D832C0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d832c0 symbol=ServerFactory_CreateDerived_140D832C0 status=cleaned name=CEntityFactory::CreateDerived_140D832C0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D832C0(void*, const char* name)
 {
     void* storage = Allocate(0xb70);
@@ -635,7 +636,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D832C0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d83470 symbol=ServerFactory_CreateDerived_140D83470 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d83470 symbol=ServerFactory_CreateDerived_140D83470 status=cleaned name=CEntityFactory::CreateDerived_140D83470 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83470(void*, const char* name)
 {
     void* storage = Allocate(0x6a90);
@@ -658,7 +659,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83470(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d83750 symbol=ServerFactory_CreateDerived_140D83750 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d83750 symbol=ServerFactory_CreateDerived_140D83750 status=cleaned name=CEntityFactory::CreateDerived_140D83750 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83750(void*, const char* name)
 {
     void* storage = Allocate(0x6aa0);
@@ -681,7 +682,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83750(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d83830 symbol=ServerFactory_CreateDerived_140D83830 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d83830 symbol=ServerFactory_CreateDerived_140D83830 status=cleaned name=CEntityFactory::CreateDerived_140D83830 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83830(void*, const char* name)
 {
     void* storage = Allocate(0x6a00);
@@ -704,7 +705,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83830(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d83900 symbol=ServerFactory_CreateDerived_140D83900 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d83900 symbol=ServerFactory_CreateDerived_140D83900 status=cleaned name=CEntityFactory::CreateDerived_140D83900 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83900(void*, const char* name)
 {
     void* storage = Allocate(0x6aa0);
@@ -728,7 +729,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83900(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d839e0 symbol=ServerFactory_CreateDerived_140D839E0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d839e0 symbol=ServerFactory_CreateDerived_140D839E0 status=cleaned name=CEntityFactory::CreateDerived_140D839E0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D839E0(void*, const char* name)
 {
     void* storage = Allocate(0x6a00);
@@ -753,7 +754,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D839E0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d83cf0 symbol=ServerFactory_CreateDerived_140D83CF0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d83cf0 symbol=ServerFactory_CreateDerived_140D83CF0 status=cleaned name=CEntityFactory::CreateDerived_140D83CF0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83CF0(void*, const char* name)
 {
     void* storage = Allocate(0xb30);
@@ -774,7 +775,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83CF0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d83db0 symbol=ServerFactory_CreateDerived_140D83DB0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d83db0 symbol=ServerFactory_CreateDerived_140D83DB0 status=cleaned name=CEntityFactory::CreateDerived_140D83DB0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83DB0(void*, const char* name)
 {
     void* storage = Allocate(0xb30);
@@ -795,7 +796,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83DB0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d83e70 symbol=ServerFactory_CreateDerived_140D83E70 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d83e70 symbol=ServerFactory_CreateDerived_140D83E70 status=cleaned name=CEntityFactory::CreateDerived_140D83E70 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83E70(void*, const char* name)
 {
     void* storage = Allocate(0xb30);
@@ -816,7 +817,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83E70(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d83f30 symbol=ServerFactory_CreateDerived_140D83F30 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d83f30 symbol=ServerFactory_CreateDerived_140D83F30 status=cleaned name=CEntityFactory::CreateDerived_140D83F30 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83F30(void*, const char* name)
 {
     void* storage = Allocate(0xb30);
@@ -837,7 +838,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D83F30(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d84000 symbol=ServerFactory_CreateDerived_140D84000 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d84000 symbol=ServerFactory_CreateDerived_140D84000 status=cleaned name=CEntityFactory::CreateDerived_140D84000 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84000(void*, const char* name)
 {
     void* storage = Allocate(0xcb0);
@@ -858,7 +859,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84000(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d840d0 symbol=ServerFactory_CreateDerived_140D840D0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d840d0 symbol=ServerFactory_CreateDerived_140D840D0 status=cleaned name=CEntityFactory::CreateDerived_140D840D0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D840D0(void*, const char* name)
 {
     void* storage = Allocate(0xb60);
@@ -879,7 +880,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D840D0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d841a0 symbol=ServerFactory_CreateDerived_140D841A0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d841a0 symbol=ServerFactory_CreateDerived_140D841A0 status=cleaned name=CEntityFactory::CreateDerived_140D841A0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D841A0(void*, const char* name)
 {
     void* storage = Allocate(0x1200);
@@ -900,7 +901,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D841A0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d84260 symbol=ServerFactory_CreateDerived_140D84260 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d84260 symbol=ServerFactory_CreateDerived_140D84260 status=cleaned name=CEntityFactory::CreateDerived_140D84260 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84260(void*, const char* name)
 {
     void* storage = Allocate(0xb10);
@@ -921,7 +922,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84260(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d84450 symbol=ServerFactory_CreateDerived_140D84450 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d84450 symbol=ServerFactory_CreateDerived_140D84450 status=cleaned name=CEntityFactory::CreateDerived_140D84450 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84450(void*, const char* name)
 {
     void* storage = Allocate(0x1210);
@@ -943,7 +944,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84450(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d84510 symbol=ServerFactory_CreateDerived_140D84510 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d84510 symbol=ServerFactory_CreateDerived_140D84510 status=cleaned name=CEntityFactory::CreateDerived_140D84510 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84510(void*, const char* name)
 {
     void* storage = Allocate(0x1200);
@@ -964,7 +965,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84510(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d847a0 symbol=ServerFactory_CreateDerived_140D847A0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d847a0 symbol=ServerFactory_CreateDerived_140D847A0 status=cleaned name=CEntityFactory::CreateDerived_140D847A0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D847A0(void*, const char* name)
 {
     void* storage = Allocate(0x11c0);
@@ -993,7 +994,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D847A0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d848a0 symbol=ServerFactory_CreateDerived_140D848A0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d848a0 symbol=ServerFactory_CreateDerived_140D848A0 status=cleaned name=CEntityFactory::CreateDerived_140D848A0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D848A0(void*, const char* name)
 {
     void* storage = Allocate(0x11f0);
@@ -1014,7 +1015,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D848A0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d84970 symbol=ServerFactory_CreateDerived_140D84970 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d84970 symbol=ServerFactory_CreateDerived_140D84970 status=cleaned name=CEntityFactory::CreateDerived_140D84970 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84970(void*, const char* name)
 {
     void* storage = Allocate(0xc10);
@@ -1036,7 +1037,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84970(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d84be0 symbol=ServerFactory_CreateDerived_140D84BE0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d84be0 symbol=ServerFactory_CreateDerived_140D84BE0 status=cleaned name=CEntityFactory::CreateDerived_140D84BE0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84BE0(void*, const char* name)
 {
     void* storage = Allocate(0xb60);
@@ -1057,7 +1058,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84BE0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d84d50 symbol=ServerFactory_CreateDerived_140D84D50 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d84d50 symbol=ServerFactory_CreateDerived_140D84D50 status=cleaned name=CEntityFactory::CreateDerived_140D84D50 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84D50(void*, const char* name)
 {
     void* storage = Allocate(0xb60);
@@ -1079,7 +1080,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84D50(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d84e10 symbol=ServerFactory_CreateDerived_140D84E10 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d84e10 symbol=ServerFactory_CreateDerived_140D84E10 status=cleaned name=CEntityFactory::CreateDerived_140D84E10 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84E10(void*, const char* name)
 {
     void* storage = Allocate(0xc10);
@@ -1104,7 +1105,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84E10(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d84ef0 symbol=ServerFactory_CreateDerived_140D84EF0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d84ef0 symbol=ServerFactory_CreateDerived_140D84EF0 status=cleaned name=CEntityFactory::CreateDerived_140D84EF0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84EF0(void*, const char* name)
 {
     void* storage = Allocate(0xc50);
@@ -1129,7 +1130,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D84EF0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d85150 symbol=ServerFactory_CreateDerived_140D85150 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d85150 symbol=ServerFactory_CreateDerived_140D85150 status=cleaned name=CEntityFactory::CreateDerived_140D85150 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D85150(void*, const char* name)
 {
     void* storage = Allocate(0xb30);
@@ -1153,7 +1154,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D85150(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d852c0 symbol=ServerFactory_CreateDerived_140D852C0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d852c0 symbol=ServerFactory_CreateDerived_140D852C0 status=cleaned name=CEntityFactory::CreateDerived_140D852C0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D852C0(void*, const char* name)
 {
     void* storage = Allocate(0xb10);
@@ -1174,7 +1175,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D852C0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d85380 symbol=ServerFactory_CreateDerived_140D85380 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d85380 symbol=ServerFactory_CreateDerived_140D85380 status=cleaned name=CEntityFactory::CreateDerived_140D85380 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D85380(void*, const char* name)
 {
     void* storage = Allocate(0xb10);
@@ -1195,7 +1196,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D85380(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d85440 symbol=ServerFactory_CreateDerived_140D85440 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d85440 symbol=ServerFactory_CreateDerived_140D85440 status=cleaned name=CEntityFactory::CreateDerived_140D85440 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D85440(void*, const char* name)
 {
     void* storage = Allocate(0xb10);
@@ -1216,7 +1217,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140D85440(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e57260 symbol=ServerFactory_CreateDerived_140E57260 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e57260 symbol=ServerFactory_CreateDerived_140E57260 status=cleaned name=CEntityFactory::CreateDerived_140E57260 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57260(void*, const char* name)
 {
     void* storage = Allocate(0x1290);
@@ -1246,7 +1247,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57260(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e57370 symbol=ServerFactory_CreateDerived_140E57370 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e57370 symbol=ServerFactory_CreateDerived_140E57370 status=cleaned name=CEntityFactory::CreateDerived_140E57370 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57370(void*, const char* name)
 {
     void* storage = Allocate(0xd40);
@@ -1270,7 +1271,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57370(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e57590 symbol=ServerFactory_CreateDerived_140E57590 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e57590 symbol=ServerFactory_CreateDerived_140E57590 status=cleaned name=CEntityFactory::CreateDerived_140E57590 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57590(void*, const char* name)
 {
     void* storage = Allocate(0xce0);
@@ -1291,7 +1292,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57590(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e57650 symbol=ServerFactory_CreateDerived_140E57650 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e57650 symbol=ServerFactory_CreateDerived_140E57650 status=cleaned name=CEntityFactory::CreateDerived_140E57650 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57650(void*, const char* name)
 {
     void* storage = Allocate(0xce0);
@@ -1312,7 +1313,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57650(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e57710 symbol=ServerFactory_CreateDerived_140E57710 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e57710 symbol=ServerFactory_CreateDerived_140E57710 status=cleaned name=CEntityFactory::CreateDerived_140E57710 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57710(void*, const char* name)
 {
     void* storage = Allocate(0xd20);
@@ -1337,7 +1338,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57710(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e577f0 symbol=ServerFactory_CreateDerived_140E577F0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e577f0 symbol=ServerFactory_CreateDerived_140E577F0 status=cleaned name=CEntityFactory::CreateDerived_140E577F0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E577F0(void*, const char* name)
 {
     void* storage = Allocate(0xd20);
@@ -1362,7 +1363,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E577F0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e578d0 symbol=ServerFactory_CreateDerived_140E578D0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e578d0 symbol=ServerFactory_CreateDerived_140E578D0 status=cleaned name=CEntityFactory::CreateDerived_140E578D0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E578D0(void*, const char* name)
 {
     void* storage = Allocate(0xce0);
@@ -1383,7 +1384,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E578D0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e57990 symbol=ServerFactory_CreateDerived_140E57990 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e57990 symbol=ServerFactory_CreateDerived_140E57990 status=cleaned name=CEntityFactory::CreateDerived_140E57990 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57990(void*, const char* name)
 {
     void* storage = Allocate(0xce0);
@@ -1404,7 +1405,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57990(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e57b60 symbol=ServerFactory_CreateDerived_140E57B60 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e57b60 symbol=ServerFactory_CreateDerived_140E57B60 status=cleaned name=CEntityFactory::CreateDerived_140E57B60 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57B60(void*, const char* name)
 {
     void* storage = Allocate(0xb70);
@@ -1427,7 +1428,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57B60(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e57c30 symbol=ServerFactory_CreateDerived_140E57C30 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e57c30 symbol=ServerFactory_CreateDerived_140E57C30 status=cleaned name=CEntityFactory::CreateDerived_140E57C30 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57C30(void*, const char* name)
 {
     void* storage = Allocate(0xd20);
@@ -1453,7 +1454,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57C30(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e57d20 symbol=ServerFactory_CreateDerived_140E57D20 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e57d20 symbol=ServerFactory_CreateDerived_140E57D20 status=cleaned name=CEntityFactory::CreateDerived_140E57D20 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57D20(void*, const char* name)
 {
     void* storage = Allocate(0xb90);
@@ -1475,7 +1476,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57D20(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e57df0 symbol=ServerFactory_CreateDerived_140E57DF0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e57df0 symbol=ServerFactory_CreateDerived_140E57DF0 status=cleaned name=CEntityFactory::CreateDerived_140E57DF0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57DF0(void*, const char* name)
 {
     void* storage = Allocate(0xbb0);
@@ -1504,7 +1505,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57DF0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e57f00 symbol=ServerFactory_CreateDerived_140E57F00 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e57f00 symbol=ServerFactory_CreateDerived_140E57F00 status=cleaned name=CEntityFactory::CreateDerived_140E57F00 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57F00(void*, const char* name)
 {
     void* storage = Allocate(0xb20);
@@ -1525,7 +1526,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57F00(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e57fc0 symbol=ServerFactory_CreateDerived_140E57FC0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e57fc0 symbol=ServerFactory_CreateDerived_140E57FC0 status=cleaned name=CEntityFactory::CreateDerived_140E57FC0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57FC0(void*, const char* name)
 {
     void* storage = Allocate(0xce0);
@@ -1546,7 +1547,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E57FC0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e58090 symbol=ServerFactory_CreateDerived_140E58090 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e58090 symbol=ServerFactory_CreateDerived_140E58090 status=cleaned name=CEntityFactory::CreateDerived_140E58090 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58090(void*, const char* name)
 {
     void* storage = Allocate(0xcf0);
@@ -1567,7 +1568,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58090(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e58150 symbol=ServerFactory_CreateDerived_140E58150 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e58150 symbol=ServerFactory_CreateDerived_140E58150 status=cleaned name=CEntityFactory::CreateDerived_140E58150 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58150(void*, const char* name)
 {
     void* storage = Allocate(0xd00);
@@ -1588,7 +1589,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58150(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e58340 symbol=ServerFactory_CreateDerived_140E58340 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e58340 symbol=ServerFactory_CreateDerived_140E58340 status=cleaned name=CEntityFactory::CreateDerived_140E58340 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58340(void*, const char* name)
 {
     void* storage = Allocate(0xd10);
@@ -1613,7 +1614,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58340(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e58420 symbol=ServerFactory_CreateDerived_140E58420 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e58420 symbol=ServerFactory_CreateDerived_140E58420 status=cleaned name=CEntityFactory::CreateDerived_140E58420 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58420(void*, const char* name)
 {
     void* storage = Allocate(0xd10);
@@ -1638,7 +1639,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58420(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e58640 symbol=ServerFactory_CreateDerived_140E58640 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e58640 symbol=ServerFactory_CreateDerived_140E58640 status=cleaned name=CEntityFactory::CreateDerived_140E58640 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58640(void*, const char* name)
 {
     void* storage = Allocate(0xd10);
@@ -1663,7 +1664,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58640(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e587d0 symbol=ServerFactory_CreateDerived_140E587D0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e587d0 symbol=ServerFactory_CreateDerived_140E587D0 status=cleaned name=CEntityFactory::CreateDerived_140E587D0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E587D0(void*, const char* name)
 {
     void* storage = Allocate(0x2350);
@@ -1684,7 +1685,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E587D0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e58890 symbol=ServerFactory_CreateDerived_140E58890 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e58890 symbol=ServerFactory_CreateDerived_140E58890 status=cleaned name=CEntityFactory::CreateDerived_140E58890 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58890(void*, const char* name)
 {
     void* storage = Allocate(0x2350);
@@ -1705,7 +1706,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58890(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e58950 symbol=ServerFactory_CreateDerived_140E58950 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e58950 symbol=ServerFactory_CreateDerived_140E58950 status=cleaned name=CEntityFactory::CreateDerived_140E58950 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58950(void*, const char* name)
 {
     void* storage = Allocate(0x2350);
@@ -1726,7 +1727,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58950(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e58a10 symbol=ServerFactory_CreateDerived_140E58A10 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e58a10 symbol=ServerFactory_CreateDerived_140E58A10 status=cleaned name=CEntityFactory::CreateDerived_140E58A10 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58A10(void*, const char* name)
 {
     void* storage = Allocate(0x2350);
@@ -1747,7 +1748,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58A10(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e58ad0 symbol=ServerFactory_CreateDerived_140E58AD0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e58ad0 symbol=ServerFactory_CreateDerived_140E58AD0 status=cleaned name=CEntityFactory::CreateDerived_140E58AD0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58AD0(void*, const char* name)
 {
     void* storage = Allocate(0x2350);
@@ -1768,7 +1769,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58AD0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e58b90 symbol=ServerFactory_CreateDerived_140E58B90 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e58b90 symbol=ServerFactory_CreateDerived_140E58B90 status=cleaned name=CEntityFactory::CreateDerived_140E58B90 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58B90(void*, const char* name)
 {
     void* storage = Allocate(0x2350);
@@ -1789,7 +1790,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58B90(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e58c50 symbol=ServerFactory_CreateDerived_140E58C50 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e58c50 symbol=ServerFactory_CreateDerived_140E58C50 status=cleaned name=CEntityFactory::CreateDerived_140E58C50 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58C50(void*, const char* name)
 {
     void* storage = Allocate(0x2350);
@@ -1810,7 +1811,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58C50(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e58d20 symbol=ServerFactory_CreateDerived_140E58D20 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e58d20 symbol=ServerFactory_CreateDerived_140E58D20 status=cleaned name=CEntityFactory::CreateDerived_140E58D20 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58D20(void*, const char* name)
 {
     void* storage = Allocate(0x2380);
@@ -1835,7 +1836,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58D20(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e58ed0 symbol=ServerFactory_CreateDerived_140E58ED0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e58ed0 symbol=ServerFactory_CreateDerived_140E58ED0 status=cleaned name=CEntityFactory::CreateDerived_140E58ED0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58ED0(void*, const char* name)
 {
     void* storage = Allocate(0xb40);
@@ -1856,7 +1857,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E58ED0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e59030 symbol=ServerFactory_CreateDerived_140E59030 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e59030 symbol=ServerFactory_CreateDerived_140E59030 status=cleaned name=CEntityFactory::CreateDerived_140E59030 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E59030(void*, const char* name)
 {
     void* storage = Allocate(0xb20);
@@ -1877,7 +1878,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E59030(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e590f0 symbol=ServerFactory_CreateDerived_140E590F0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e590f0 symbol=ServerFactory_CreateDerived_140E590F0 status=cleaned name=CEntityFactory::CreateDerived_140E590F0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E590F0(void*, const char* name)
 {
     void* storage = Allocate(0xb10);
@@ -1898,7 +1899,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E590F0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e591b0 symbol=ServerFactory_CreateDerived_140E591B0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e591b0 symbol=ServerFactory_CreateDerived_140E591B0 status=cleaned name=CEntityFactory::CreateDerived_140E591B0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E591B0(void*, const char* name)
 {
     void* storage = Allocate(0xb30);
@@ -1920,7 +1921,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E591B0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e59580 symbol=ServerFactory_CreateDerived_140E59580 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e59580 symbol=ServerFactory_CreateDerived_140E59580 status=cleaned name=CEntityFactory::CreateDerived_140E59580 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E59580(void*, const char* name)
 {
     void* storage = Allocate(0xda0);
@@ -1948,7 +1949,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E59580(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e59680 symbol=ServerFactory_CreateDerived_140E59680 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e59680 symbol=ServerFactory_CreateDerived_140E59680 status=cleaned name=CEntityFactory::CreateDerived_140E59680 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E59680(void*, const char* name)
 {
     void* storage = Allocate(0xba0);
@@ -1969,7 +1970,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E59680(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e597e0 symbol=ServerFactory_CreateDerived_140E597E0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e597e0 symbol=ServerFactory_CreateDerived_140E597E0 status=cleaned name=CEntityFactory::CreateDerived_140E597E0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E597E0(void*, const char* name)
 {
     void* storage = Allocate(0xbb0);
@@ -1991,7 +1992,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E597E0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e59b40 symbol=ServerFactory_CreateDerived_140E59B40 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e59b40 symbol=ServerFactory_CreateDerived_140E59B40 status=cleaned name=CEntityFactory::CreateDerived_140E59B40 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E59B40(void*, const char* name)
 {
     void* storage = Allocate(0xb20);
@@ -2012,7 +2013,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E59B40(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e5a030 symbol=ServerFactory_CreateDerived_140E5A030 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e5a030 symbol=ServerFactory_CreateDerived_140E5A030 status=cleaned name=CEntityFactory::CreateDerived_140E5A030 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5A030(void*, const char* name)
 {
     void* storage = Allocate(0x1370);
@@ -2034,7 +2035,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5A030(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e5a240 symbol=ServerFactory_CreateDerived_140E5A240 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e5a240 symbol=ServerFactory_CreateDerived_140E5A240 status=cleaned name=CEntityFactory::CreateDerived_140E5A240 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5A240(void*, const char* name)
 {
     void* storage = Allocate(0x1330);
@@ -2056,7 +2057,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5A240(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e5a3a0 symbol=ServerFactory_CreateDerived_140E5A3A0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e5a3a0 symbol=ServerFactory_CreateDerived_140E5A3A0 status=cleaned name=CEntityFactory::CreateDerived_140E5A3A0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5A3A0(void*, const char* name)
 {
     void* storage = Allocate(0xb10);
@@ -2077,7 +2078,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5A3A0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e5a790 symbol=ServerFactory_CreateDerived_140E5A790 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e5a790 symbol=ServerFactory_CreateDerived_140E5A790 status=cleaned name=CEntityFactory::CreateDerived_140E5A790 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5A790(void*, const char* name)
 {
     void* storage = Allocate(0xc00);
@@ -2113,7 +2114,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5A790(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e5a9e0 symbol=ServerFactory_CreateDerived_140E5A9E0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e5a9e0 symbol=ServerFactory_CreateDerived_140E5A9E0 status=cleaned name=CEntityFactory::CreateDerived_140E5A9E0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5A9E0(void*, const char* name)
 {
     void* storage = Allocate(0xb70);
@@ -2142,7 +2143,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5A9E0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e5ac50 symbol=ServerFactory_CreateDerived_140E5AC50 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e5ac50 symbol=ServerFactory_CreateDerived_140E5AC50 status=cleaned name=CEntityFactory::CreateDerived_140E5AC50 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5AC50(void*, const char* name)
 {
     void* storage = Allocate(0x2750);
@@ -2163,7 +2164,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5AC50(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e5ad10 symbol=ServerFactory_CreateDerived_140E5AD10 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e5ad10 symbol=ServerFactory_CreateDerived_140E5AD10 status=cleaned name=CEntityFactory::CreateDerived_140E5AD10 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5AD10(void*, const char* name)
 {
     void* storage = Allocate(0xb10);
@@ -2184,7 +2185,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5AD10(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e5add0 symbol=ServerFactory_CreateDerived_140E5ADD0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e5add0 symbol=ServerFactory_CreateDerived_140E5ADD0 status=cleaned name=CEntityFactory::CreateDerived_140E5ADD0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5ADD0(void*, const char* name)
 {
     void* storage = Allocate(0xb20);
@@ -2205,7 +2206,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5ADD0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e5b0b0 symbol=ServerFactory_CreateDerived_140E5B0B0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e5b0b0 symbol=ServerFactory_CreateDerived_140E5B0B0 status=cleaned name=CEntityFactory::CreateDerived_140E5B0B0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5B0B0(void*, const char* name)
 {
     void* storage = Allocate(0x11f0);
@@ -2226,7 +2227,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5B0B0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e5b170 symbol=ServerFactory_CreateDerived_140E5B170 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e5b170 symbol=ServerFactory_CreateDerived_140E5B170 status=cleaned name=CEntityFactory::CreateDerived_140E5B170 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5B170(void*, const char* name)
 {
     void* storage = Allocate(0xb10);
@@ -2247,7 +2248,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5B170(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e5b230 symbol=ServerFactory_CreateDerived_140E5B230 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e5b230 symbol=ServerFactory_CreateDerived_140E5B230 status=cleaned name=CEntityFactory::CreateDerived_140E5B230 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5B230(void*, const char* name)
 {
     void* storage = Allocate(0xb20);
@@ -2268,7 +2269,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5B230(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e5b2f0 symbol=ServerFactory_CreateDerived_140E5B2F0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e5b2f0 symbol=ServerFactory_CreateDerived_140E5B2F0 status=cleaned name=CEntityFactory::CreateDerived_140E5B2F0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5B2F0(void*, const char* name)
 {
     void* storage = Allocate(0xb60);
@@ -2295,7 +2296,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5B2F0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140e5b540 symbol=ServerFactory_CreateDerived_140E5B540 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e5b540 symbol=ServerFactory_CreateDerived_140E5B540 status=cleaned name=CEntityFactory::CreateDerived_140E5B540 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5B540(void*, const char* name)
 {
     void* storage = Allocate(0xb30);
@@ -2318,7 +2319,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140E5B540(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140f35000 symbol=ServerFactory_CreateDerived_140F35000 status=matched name=CEntityFactory::vfunc_0 subsys=ai_and_nav
+// @decomp va=0x140f35000 symbol=ServerFactory_CreateDerived_140F35000 status=cleaned name=CEntityFactory::CreateDerived_140F35000 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140F35000(void*, const char* name)
 {
     void* storage = Allocate(0x6660);
@@ -2341,7 +2342,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140F35000(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140f350d0 symbol=ServerFactory_CreateDerived_140F350D0 status=matched name=CEntityFactory::vfunc_0 subsys=ai_and_nav
+// @decomp va=0x140f350d0 symbol=ServerFactory_CreateDerived_140F350D0 status=cleaned name=CEntityFactory::CreateDerived_140F350D0 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140F350D0(void*, const char* name)
 {
     void* storage = Allocate(0xb20);
@@ -2362,7 +2363,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140F350D0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140f35190 symbol=ServerFactory_CreateDerived_140F35190 status=matched name=CEntityFactory::vfunc_0 subsys=ai_and_nav
+// @decomp va=0x140f35190 symbol=ServerFactory_CreateDerived_140F35190 status=cleaned name=CEntityFactory::CreateDerived_140F35190 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140F35190(void*, const char* name)
 {
     void* storage = Allocate(0xb60);
@@ -2384,7 +2385,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140F35190(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140f35390 symbol=ServerFactory_CreateDerived_140F35390 status=matched name=CEntityFactory::vfunc_0 subsys=ai_and_nav
+// @decomp va=0x140f35390 symbol=ServerFactory_CreateDerived_140F35390 status=cleaned name=CEntityFactory::CreateDerived_140F35390 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140F35390(void*, const char* name)
 {
     void* storage = Allocate(0xb30);
@@ -2405,7 +2406,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140F35390(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140f35550 symbol=ServerFactory_CreateDerived_140F35550 status=matched name=CEntityFactory::vfunc_0 subsys=ai_and_nav
+// @decomp va=0x140f35550 symbol=ServerFactory_CreateDerived_140F35550 status=cleaned name=CEntityFactory::CreateDerived_140F35550 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140F35550(void*, const char* name)
 {
     void* storage = Allocate(0xb50);
@@ -2431,7 +2432,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140F35550(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140f35630 symbol=ServerFactory_CreateDerived_140F35630 status=matched name=CEntityFactory::vfunc_0 subsys=ai_and_nav
+// @decomp va=0x140f35630 symbol=ServerFactory_CreateDerived_140F35630 status=cleaned name=CEntityFactory::CreateDerived_140F35630 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140F35630(void*, const char* name)
 {
     void* storage = Allocate(0xb20);
@@ -2456,7 +2457,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140F35630(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140fdf480 symbol=ServerFactory_CreateDerived_140FDF480 status=matched name=CEntityFactory::vfunc_0 subsys=weapons_and_combat
+// @decomp va=0x140fdf480 symbol=ServerFactory_CreateDerived_140FDF480 status=cleaned name=CEntityFactory::CreateDerived_140FDF480 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140FDF480(void*, const char* name)
 {
     void* storage = Allocate(0x2510);
@@ -2481,7 +2482,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140FDF480(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140fdf760 symbol=ServerFactory_CreateDerived_140FDF760 status=matched name=CEntityFactory::vfunc_0 subsys=weapons_and_combat
+// @decomp va=0x140fdf760 symbol=ServerFactory_CreateDerived_140FDF760 status=cleaned name=CEntityFactory::CreateDerived_140FDF760 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140FDF760(void*, const char* name)
 {
     void* storage = Allocate(0x1200);
@@ -2503,7 +2504,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140FDF760(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140fdf820 symbol=ServerFactory_CreateDerived_140FDF820 status=matched name=CEntityFactory::vfunc_0 subsys=weapons_and_combat
+// @decomp va=0x140fdf820 symbol=ServerFactory_CreateDerived_140FDF820 status=cleaned name=CEntityFactory::CreateDerived_140FDF820 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140FDF820(void*, const char* name)
 {
     void* storage = Allocate(0xb50);
@@ -2529,7 +2530,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140FDF820(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140fdf900 symbol=ServerFactory_CreateDerived_140FDF900 status=matched name=CEntityFactory::vfunc_0 subsys=weapons_and_combat
+// @decomp va=0x140fdf900 symbol=ServerFactory_CreateDerived_140FDF900 status=cleaned name=CEntityFactory::CreateDerived_140FDF900 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140FDF900(void*, const char* name)
 {
     void* storage = Allocate(0xb40);
@@ -2551,7 +2552,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140FDF900(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140fdf9d0 symbol=ServerFactory_CreateDerived_140FDF9D0 status=matched name=CEntityFactory::vfunc_0 subsys=weapons_and_combat
+// @decomp va=0x140fdf9d0 symbol=ServerFactory_CreateDerived_140FDF9D0 status=cleaned name=CEntityFactory::CreateDerived_140FDF9D0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140FDF9D0(void*, const char* name)
 {
     void* storage = Allocate(0x1240);
@@ -2573,7 +2574,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140FDF9D0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140fdfaa0 symbol=ServerFactory_CreateDerived_140FDFAA0 status=matched name=CEntityFactory::vfunc_0 subsys=weapons_and_combat
+// @decomp va=0x140fdfaa0 symbol=ServerFactory_CreateDerived_140FDFAA0 status=cleaned name=CEntityFactory::CreateDerived_140FDFAA0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140FDFAA0(void*, const char* name)
 {
     void* storage = Allocate(0x1220);
@@ -2595,7 +2596,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_140FDFAA0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x14102d400 symbol=ServerFactory_CreateDerived_14102D400 status=matched name=CEntityFactory::vfunc_0 subsys=weapons_and_combat
+// @decomp va=0x14102d400 symbol=ServerFactory_CreateDerived_14102D400 status=cleaned name=CEntityFactory::CreateDerived_14102D400 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_14102D400(void*, const char* name)
 {
     void* storage = Allocate(0x6aa0);
@@ -2618,7 +2619,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_14102D400(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x14102d4d0 symbol=ServerFactory_CreateDerived_14102D4D0 status=matched name=CEntityFactory::vfunc_0 subsys=weapons_and_combat
+// @decomp va=0x14102d4d0 symbol=ServerFactory_CreateDerived_14102D4D0 status=cleaned name=CEntityFactory::CreateDerived_14102D4D0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_14102D4D0(void*, const char* name)
 {
     void* storage = Allocate(0x6a90);
@@ -2641,7 +2642,7 @@ extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_14102D4D0(void*, co
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x14102d5a0 symbol=ServerFactory_CreateDerived_14102D5A0 status=matched name=CEntityFactory::vfunc_0 subsys=weapons_and_combat
+// @decomp va=0x14102d5a0 symbol=ServerFactory_CreateDerived_14102D5A0 status=cleaned name=CEntityFactory::CreateDerived_14102D5A0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* ServerFactory_CreateDerived_14102D5A0(void*, const char* name)
 {
     void* storage = Allocate(0x6aa0);

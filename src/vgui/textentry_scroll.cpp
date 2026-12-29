@@ -1,4 +1,5 @@
 // @decomp-flags /Od /fp:precise /Ob2
+// vgui::TextEntry horizontal/vertical scroll start calculation
 #include "tier0/platform.h"
 
 
@@ -75,7 +76,7 @@ extern "C" int CursorLine_1404F7F80(Entry*);
 extern "C" void Scroll_1404F7740(Entry*, int);
 extern "C" int CharWidth_1404F0A40(int, wchar_t, wchar_t, int);
 
-// @decomp va=0x1404fabe0 symbol=TextEntry_ComputeScrollStart status=matched name=shared_vfunc_4fabe0 subsys=vgui_and_input
+// @decomp va=0x1404fabe0 symbol=TextEntry_ComputeScrollStart status=cleaned name=shared_vfunc_4fabe0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int TextEntry_ComputeScrollStart(Entry* self, int* outLine)
 {
     int first = 0;

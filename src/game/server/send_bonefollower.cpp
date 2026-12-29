@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_BoneFollower.
 #include "tier0/platform.h"
 
 namespace Send_DT_BoneFollower
@@ -164,7 +165,7 @@ extern "C" Table SendTable_1423A7740;
 }
 using namespace Send_DT_BoneFollower;
 
-// @decomp va=0x140d7ae80 symbol=SendInit_DT_BoneFollower status=matched name=sub_140d7ae80 subsys=server_and_world
+// @decomp va=0x140d7ae80 symbol=SendInit_DT_BoneFollower status=cleaned name=DT_BoneFollower::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_BoneFollower()
 {
     static Property props[] = {

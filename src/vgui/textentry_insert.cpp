@@ -1,4 +1,5 @@
 // @decomp-flags /Od /fp:precise
+// vgui::TextEntry character insertion helper
 #include "tier0/platform.h"
 
 namespace
@@ -62,7 +63,7 @@ extern "C" int IsDigit_1411BBDF8(wchar_t);
 extern "C" void ScrollRight_1404F86A0(Entry*);
 extern "C" void Refresh_1404F9800(Entry*);
 
-// @decomp va=0x1404f8eb0 symbol=TextEntry_InsertCharacter status=matched name=shared_vfunc_4f8eb0 subsys=vgui_and_input
+// @decomp va=0x1404f8eb0 symbol=TextEntry_InsertCharacter status=cleaned name=shared_vfunc_4f8eb0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_InsertCharacter(Entry* self, wchar_t first, wchar_t second)
 {
     if (first == 13)

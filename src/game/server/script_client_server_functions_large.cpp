@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Squirrel registration of client/server-shared VScript functions.
 #include "tier0/platform.h"
 
 namespace ClientVScript
@@ -251,7 +252,7 @@ extern "C" void Function_140F95DE0();
 extern "C" void Function_140F9CB50();
 }
 
-// @decomp va=0x140c61e50 symbol=VScriptRegisterClientServerScriptFunctions_Client status=matched name=VScriptRegisterClientServerScriptFunctions_Client subsys=server_and_world
+// @decomp va=0x140c61e50 symbol=VScriptRegisterClientServerScriptFunctions_Client status=cleaned name=VScriptRegisterClientServerScriptFunctions_Client subsys=server_and_world
 extern "C" void VScriptRegisterClientServerScriptFunctions_Client()
 {
     using namespace ClientVScript;

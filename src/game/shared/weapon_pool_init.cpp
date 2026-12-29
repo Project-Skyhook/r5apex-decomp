@@ -1,4 +1,5 @@
 // @decomp-flags /volatile:iso /std:c++17 /d2Loop0
+// Initializes the 64-slot global weapon pool in unrolled batches of 8.
 #include "tier0/platform.h"
 #include <utility>
 
@@ -68,7 +69,7 @@ static FORCEINLINE void ResetBatch(Slot* slots, std::index_sequence<I...>*)
 
 extern "C" Pool g_weaponPool_16570D750;
 
-// @decomp va=0x140a1a810 symbol=WeaponPool_Init_140A1A810 status=matched name=sub_140a1a810 subsys=weapons_and_combat
+// @decomp va=0x140a1a810 symbol=WeaponPool_Init_140A1A810 status=cleaned name=WeaponPool_Init_140A1A810 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Pool* WeaponPool_Init_140A1A810()
 {
     u64 left = 64;

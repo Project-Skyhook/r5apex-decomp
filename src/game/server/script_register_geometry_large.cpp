@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Squirrel registration of server geometry and trace helper script functions.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -66,7 +67,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x140c4cc80 symbol=Script_RegisterGeometryFunctions status=matched name=sub_140c4cc80 subsys=server_and_world
+// @decomp va=0x140c4cc80 symbol=Script_RegisterGeometryFunctions status=cleaned name=Script_RegisterGeometryFunctions subsys=server_and_world
 extern "C" void Script_RegisterGeometryFunctions(void* vm)
 {
     using namespace GeometryScript;

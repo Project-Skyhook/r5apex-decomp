@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client script bindings: entity queries taking two or four vector arguments.
+// ---------------------------------------------------------------------------
+
 using namespace ScriptBinding;
 
 extern "C" bool EntityMethod_1408DE750(void*, void*, void*, const float*, const float*);
@@ -30,19 +34,19 @@ static FORCEINLINE int TestTwoVectors(VM* vm, Method method)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x1408f8ac0 symbol=SQ_TestTwoVectors_1408F8AC0 status=matched name=sub_1408f8ac0 subsys=client_entities
+// @decomp va=0x1408f8ac0 symbol=SQ_TestTwoVectors_1408F8AC0 status=cleaned name=SQ_TestTwoVectors_1408F8AC0 subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_TestTwoVectors_1408F8AC0(VM* vm)
 {
     return TestTwoVectors(vm, EntityMethod_1408DF310);
 }
 
-// @decomp va=0x1408f8b90 symbol=SQ_TestTwoVectors_1408F8B90 status=matched name=sub_1408f8b90 subsys=client_entities
+// @decomp va=0x1408f8b90 symbol=SQ_TestTwoVectors_1408F8B90 status=cleaned name=SQ_TestTwoVectors_1408F8B90 subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_TestTwoVectors_1408F8B90(VM* vm)
 {
     return TestTwoVectors(vm, EntityMethod_1408DF680);
 }
 
-// @decomp va=0x1408f8d50 symbol=SQ_TestTwoVectors_1408F8D50 status=matched name=sub_1408f8d50 subsys=client_entities
+// @decomp va=0x1408f8d50 symbol=SQ_TestTwoVectors_1408F8D50 status=cleaned name=SQ_TestTwoVectors_1408F8D50 subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_TestTwoVectors_1408F8D50(VM* vm)
 {
     return TestTwoVectors(vm, EntityMethod_1408DE750);
@@ -64,7 +68,7 @@ static FORCEINLINE int TestFourVectors(VM* vm, Method method)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x1408f8c60 symbol=SQ_TestFourVectors_1408F8C60 status=matched name=sub_1408f8c60 subsys=client_entities
+// @decomp va=0x1408f8c60 symbol=SQ_TestFourVectors_1408F8C60 status=cleaned name=SQ_TestFourVectors subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_TestFourVectors_1408F8C60(VM* vm)
 {
     return TestFourVectors(vm, EntityMethod_1408DF180);

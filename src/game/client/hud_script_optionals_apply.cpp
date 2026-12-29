@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client HUD script bindings: optional-argument invoke wrappers.
+// ---------------------------------------------------------------------------
+
 using namespace ScriptBinding;
 
 extern "C" const SQTypeTag g_hudElementType_142337A70;
@@ -17,7 +21,7 @@ static FORCEINLINE int HudInteger(const Value& arg)
 
 extern "C" void HudMethod_140987CE0(void*, int, int, int);
 
-// @decomp va=0x1409b7090 symbol=SQ_HudInvoke_1409B7090 status=matched name=sub_1409b7090 subsys=hud_and_rui
+// @decomp va=0x1409b7090 symbol=SQ_HudInvoke_1409B7090 status=cleaned name=SQ_HudInvoke_1409B7090 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudInvoke_1409B7090(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -37,7 +41,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudInvoke_1409B7090(VM* vm)
 
 extern "C" void HudMethod_1409814A0(Value*, float, float);
 
-// @decomp va=0x1409bb240 symbol=SQ_HudInvoke_1409BB240 status=matched name=sub_1409bb240 subsys=hud_and_rui
+// @decomp va=0x1409bb240 symbol=SQ_HudInvoke_1409BB240 status=cleaned name=SQ_HudInvoke_1409BB240 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudInvoke_1409BB240(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -51,7 +55,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudInvoke_1409BB240(VM* vm)
 
 extern "C" void HudMethod_1409866B0(void*, const char*, float);
 
-// @decomp va=0x1409bbbb0 symbol=SQ_HudInvoke_1409BBBB0 status=matched name=sub_1409bbbb0 subsys=hud_and_rui
+// @decomp va=0x1409bbbb0 symbol=SQ_HudInvoke_1409BBBB0 status=cleaned name=SQ_HudInvoke_1409BBBB0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudInvoke_1409BBBB0(VM* vm)
 {
     const Value* args = vm->args;

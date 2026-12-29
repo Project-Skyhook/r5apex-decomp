@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializers for DT_ScriptNetData_* entity tables.
 #include "tier0/platform.h"
 
 namespace ScriptNet
@@ -130,7 +131,7 @@ extern "C" Table SendTable_142389420;
 }
 using namespace ScriptNet;
 
-// @decomp va=0x140c15a20 symbol=Init_DT_ScriptNetData_SNDC_GLOBAL status=matched name=sub_140c15a20 subsys=server_and_world
+// @decomp va=0x140c15a20 symbol=Init_DT_ScriptNetData_SNDC_GLOBAL status=cleaned name=DT_ScriptNetData_SNDC_GLOBAL::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int Init_DT_ScriptNetData_SNDC_GLOBAL()
 {
     static Property props[] = {
@@ -163,7 +164,7 @@ extern "C" DECOMP_NOINLINE int Init_DT_ScriptNetData_SNDC_GLOBAL()
     return 1;
 }
 
-// @decomp va=0x140c162b0 symbol=Init_DT_ScriptNetData_SNDC_PLAYER_GLOBAL status=matched name=sub_140c162b0 subsys=server_and_world
+// @decomp va=0x140c162b0 symbol=Init_DT_ScriptNetData_SNDC_PLAYER_GLOBAL status=cleaned name=DT_ScriptNetData_SNDC_PLAYER_GLOBAL::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int Init_DT_ScriptNetData_SNDC_PLAYER_GLOBAL()
 {
     static Property props[] = {
@@ -196,7 +197,7 @@ extern "C" DECOMP_NOINLINE int Init_DT_ScriptNetData_SNDC_PLAYER_GLOBAL()
     return 1;
 }
 
-// @decomp va=0x140c16a10 symbol=Init_DT_ScriptNetData_SNDC_PLAYER_EXCLUSIVE status=matched name=sub_140c16a10 subsys=server_and_world
+// @decomp va=0x140c16a10 symbol=Init_DT_ScriptNetData_SNDC_PLAYER_EXCLUSIVE status=cleaned name=DT_ScriptNetData_SNDC_PLAYER_EXCLUSIVE::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int Init_DT_ScriptNetData_SNDC_PLAYER_EXCLUSIVE()
 {
     static Property props[] = {
@@ -229,7 +230,7 @@ extern "C" DECOMP_NOINLINE int Init_DT_ScriptNetData_SNDC_PLAYER_EXCLUSIVE()
     return 1;
 }
 
-// @decomp va=0x140c17240 symbol=Init_DT_ScriptNetData_SNDC_TITAN_SOUL status=matched name=sub_140c17240 subsys=server_and_world
+// @decomp va=0x140c17240 symbol=Init_DT_ScriptNetData_SNDC_TITAN_SOUL status=cleaned name=DT_ScriptNetData_SNDC_TITAN_SOUL::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int Init_DT_ScriptNetData_SNDC_TITAN_SOUL()
 {
     static Property props[] = {
@@ -262,7 +263,7 @@ extern "C" DECOMP_NOINLINE int Init_DT_ScriptNetData_SNDC_TITAN_SOUL()
     return 1;
 }
 
-// @decomp va=0x140c17ad0 symbol=Init_DT_ScriptNetData_SNDC_DEATH_BOX status=matched name=sub_140c17ad0 subsys=server_and_world
+// @decomp va=0x140c17ad0 symbol=Init_DT_ScriptNetData_SNDC_DEATH_BOX status=cleaned name=DT_ScriptNetData_SNDC_DEATH_BOX::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int Init_DT_ScriptNetData_SNDC_DEATH_BOX()
 {
     static Property props[] = {

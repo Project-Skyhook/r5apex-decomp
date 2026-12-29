@@ -68,6 +68,8 @@ struct PropertyEdit
     byte reserved[8];
     u16 key;
     u16 value;
+    byte reserved2[4];
+    s64 panelHandle;
 };
 struct SymbolRecord
 {
@@ -94,10 +96,30 @@ static FORCEINLINE const char* Resolve(const SymbolRecord* symbols, SymbolChunk*
     const auto& record = symbols[index];
     return reinterpret_cast<const char*>(chunks[record.chunk]) + (sizeof(SymbolChunk) + record.offset);
 }
+template <int Slot, typename Result, typename Receiver, typename... Args>
+FORCEINLINE Result Invoke(Receiver* receiver, Args... args)
+{
+    using Method = Result (*)(Receiver*, Args...);
+    return reinterpret_cast<Method>((*reinterpret_cast<void***>(receiver))[Slot])(receiver, args...);
+}
+struct VGui;
+struct PanelManager;
+extern "C" VGui* g_VGui_14D40B3C0;
+extern "C" PanelManager* g_PanelManager_14D40B358;
+extern "C" char g_Module_167F4FAF0[];
+
+static FORCEINLINE Panel* ResolveTarget(s64 handle)
+{
+    if (handle != -1)
+    {
+        auto ptr = Invoke<19, void*>(g_VGui_14D40B3C0, handle);
+        if (ptr)
+            return Invoke<78, Panel*>(g_PanelManager_14D40B358, ptr, g_Module_167F4FAF0);
+    }
+    return nullptr;
 }
 
-// @decomp va=0x1404885f0 symbol=BuildGroup_ApplyPropertyEdit_1404885F0 status=matched name=sub_1404885f0 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void BuildGroup_ApplyPropertyEdit_1404885F0(void* group, PropertyEdit* edit)
+static FORCEINLINE void ApplyPropertyEdit(void* group, PropertyEdit* edit)
 {
     auto panel = FindEditPanel_140488240(group, edit);
     if (!panel)
@@ -127,6 +149,18 @@ extern "C" DECOMP_NOINLINE void BuildGroup_ApplyPropertyEdit_1404885F0(void* gro
     }
 }
 
+}
 
+// @decomp va=0x1404885f0 symbol=BuildGroup_ApplyPropertyEdit_1404885F0 status=matched name=sub_1404885f0 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void BuildGroup_ApplyPropertyEdit_1404885F0(void* group, PropertyEdit* edit)
+{
+    ApplyPropertyEdit(group, edit);
+}
 
-
+// @decomp va=0x1404883c0 symbol=BuildGroup_ApplyPropertyEditAndSelect_1404883C0 status=matched name=sub_1404883c0 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void BuildGroup_ApplyPropertyEditAndSelect_1404883C0(void* group, PropertyEdit* edit)
+{
+    if (!ResolveTarget(edit->panelHandle))
+        Invoke<46, void>(group);
+    ApplyPropertyEdit(group, edit);
+}

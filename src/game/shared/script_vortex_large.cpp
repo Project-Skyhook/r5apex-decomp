@@ -1,3 +1,4 @@
+// Squirrel class registration for CVortexSphere script methods.
 #include "game/shared/script_class_registration.h"
 
 namespace
@@ -197,7 +198,7 @@ static DECOMP_FORCEINLINE void AddMethod(const char* methodName, const char* nat
 }
 } // namespace
 
-// @decomp va=0x140fc1d40 symbol=Register_CVortexSphere_140FC1D40 status=matched name=sub_140fc1d40 subsys=weapons_and_combat
+// @decomp va=0x140fc1d40 symbol=Register_CVortexSphere_140FC1D40 status=cleaned name=Register_CVortexSphere_140FC1D40 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Register_CVortexSphere_140FC1D40()
 {
     bool& initialized = g_Registered_16A357B30;

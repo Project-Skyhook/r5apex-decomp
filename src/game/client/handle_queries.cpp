@@ -1,6 +1,10 @@
 // @decomp-flags /d2SSAOptimizer-
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client handle helpers: entity handle resolution, observer queries, and script slots.
+// ---------------------------------------------------------------------------
+
 using namespace ScriptBinding;
 
 namespace HandleQuery
@@ -70,7 +74,7 @@ extern "C" Observer* GetTarget_14066CF20(Entity*);
 
 using namespace HandleQuery;
 
-// @decomp va=0x14082aff0 symbol=Script_GetInstanceEntity_82AFF0 status=cleaned name=sub_14082aff0 subsys=client_entities
+// @decomp va=0x14082aff0 symbol=Script_GetInstanceEntity_82AFF0 status=cleaned name=Script_GetInstanceEntity_82AFF0 subsys=client_entities
 extern "C" DECOMP_NOINLINE Entity* Script_GetInstanceEntity_82AFF0(Value* obj)
 {
     if (obj)
@@ -83,7 +87,7 @@ extern "C" DECOMP_NOINLINE Entity* Script_GetInstanceEntity_82AFF0(Value* obj)
     return nullptr;
 }
 
-// @decomp va=0x14082b050 symbol=Script_GetInstanceEntity_82B050 status=cleaned name=sub_14082b050 subsys=client_entities
+// @decomp va=0x14082b050 symbol=Script_GetInstanceEntity_82B050 status=cleaned name=Script_GetInstanceEntity_82B050 subsys=client_entities
 extern "C" DECOMP_NOINLINE Entity* Script_GetInstanceEntity_82B050(Value* obj)
 {
     if (obj)
@@ -96,7 +100,7 @@ extern "C" DECOMP_NOINLINE Entity* Script_GetInstanceEntity_82B050(Value* obj)
     return nullptr;
 }
 
-// @decomp va=0x14082b0b0 symbol=Script_GetInstanceEntity_82B0B0 status=cleaned name=sub_14082b0b0 subsys=client_entities
+// @decomp va=0x14082b0b0 symbol=Script_GetInstanceEntity_82B0B0 status=cleaned name=Script_GetInstanceEntity_82B0B0 subsys=client_entities
 extern "C" DECOMP_NOINLINE Entity* Script_GetInstanceEntity_82B0B0(Value* obj)
 {
     if (obj)
@@ -109,28 +113,28 @@ extern "C" DECOMP_NOINLINE Entity* Script_GetInstanceEntity_82B0B0(Value* obj)
     return nullptr;
 }
 
-// @decomp va=0x1408f9820 symbol=Script_PushGlobalEntity_8F9820 status=cleaned name=sub_1408f9820 subsys=client_entities
+// @decomp va=0x1408f9820 symbol=Script_PushGlobalEntity_8F9820 status=cleaned name=Script_PushGlobalEntity_8F9820 subsys=client_entities
 extern "C" DECOMP_NOINLINE int Script_PushGlobalEntity_8F9820(VM* vm)
 {
     SQ_PushEntity_1405A90B0(vm, ResolveGlobal(g_handle_141732B04));
     return Finish(vm, 1);
 }
 
-// @decomp va=0x1408f9890 symbol=Script_PushGlobalEntity_8F9890 status=cleaned name=sub_1408f9890 subsys=client_entities
+// @decomp va=0x1408f9890 symbol=Script_PushGlobalEntity_8F9890 status=cleaned name=Script_PushGlobalEntity_8F9890 subsys=client_entities
 extern "C" DECOMP_NOINLINE int Script_PushGlobalEntity_8F9890(VM* vm)
 {
     SQ_PushEntity_1405A90B0(vm, ResolveGlobal(g_handle_14172E9CC));
     return Finish(vm, 1);
 }
 
-// @decomp va=0x1408fc510 symbol=Script_PushGlobalEntity_8FC510 status=cleaned name=sub_1408fc510 subsys=client_entities
+// @decomp va=0x1408fc510 symbol=Script_PushGlobalEntity_8FC510 status=cleaned name=Script_PushGlobalEntity_8FC510 subsys=client_entities
 extern "C" DECOMP_NOINLINE int Script_PushGlobalEntity_8FC510(VM* vm)
 {
     SQ_PushEntity_1405A90B0(vm, ResolveGlobal(g_handle_1418751F8));
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140678270 symbol=Client_GetObservedEntity_678270 status=matched name=sub_140678270 subsys=client_entities
+// @decomp va=0x140678270 symbol=Client_GetObservedEntity_678270 status=cleaned name=Client_GetObservedEntity_678270 subsys=client_entities
 extern "C" DECOMP_NOINLINE Entity* Client_GetObservedEntity_678270(Entity* self)
 {
     if (GetMode_14066D190(self) == 5)
@@ -142,7 +146,7 @@ extern "C" DECOMP_NOINLINE Entity* Client_GetObservedEntity_678270(Entity* self)
     return Resolve(*reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x2854));
 }
 
-// @decomp va=0x140869cb0 symbol=Client_GetObservedEntity_869CB0 status=matched name=sub_140869cb0 subsys=client_entities
+// @decomp va=0x140869cb0 symbol=Client_GetObservedEntity_869CB0 status=cleaned name=Client_GetObservedEntity_869CB0 subsys=client_entities
 extern "C" DECOMP_NOINLINE Entity* Client_GetObservedEntity_869CB0(Entity* self)
 {
     if (GetMode_14066D190(self) == 5)
@@ -154,7 +158,7 @@ extern "C" DECOMP_NOINLINE Entity* Client_GetObservedEntity_869CB0(Entity* self)
     return Resolve(*reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x2848));
 }
 
-// @decomp va=0x140875d80 symbol=Script_GetEntitySlot_875D80 status=matched name=sub_140875d80 subsys=client_entities
+// @decomp va=0x140875d80 symbol=Script_GetEntitySlot_875D80 status=cleaned name=Script_GetEntitySlot_875D80 subsys=client_entities
 extern "C" DECOMP_NOINLINE Entity* Script_GetEntitySlot_875D80(u8* self, int index)
 {
     if (unsigned(index) <= 12)
@@ -163,7 +167,7 @@ extern "C" DECOMP_NOINLINE Entity* Script_GetEntitySlot_875D80(u8* self, int ind
     return nullptr;
 }
 
-// @decomp va=0x14087a5b0 symbol=Script_GetEntitySlot_87A5B0 status=matched name=sub_14087a5b0 subsys=client_entities
+// @decomp va=0x14087a5b0 symbol=Script_GetEntitySlot_87A5B0 status=cleaned name=Script_GetEntitySlot_87A5B0 subsys=client_entities
 extern "C" DECOMP_NOINLINE Entity* Script_GetEntitySlot_87A5B0(u8* self, int index)
 {
     if (unsigned(index) <= 7)
@@ -172,13 +176,13 @@ extern "C" DECOMP_NOINLINE Entity* Script_GetEntitySlot_87A5B0(u8* self, int ind
     return nullptr;
 }
 
-// @decomp va=0x14087ac60 symbol=Client_IsGlobalEntity_87AC60 status=cleaned name=sub_14087ac60 subsys=client_entities
+// @decomp va=0x14087ac60 symbol=Client_IsGlobalEntity_87AC60 status=cleaned name=Client_IsGlobalEntity_87AC60 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool Client_IsGlobalEntity_87AC60(Entity* self)
 {
     return self == ResolveGlobal(g_handle_1418751F8);
 }
 
-// @decomp va=0x14087aca0 symbol=Client_IsGlobalEntity_87ACA0 status=cleaned name=sub_14087aca0 subsys=client_entities
+// @decomp va=0x14087aca0 symbol=Client_IsGlobalEntity_87ACA0 status=cleaned name=Client_IsGlobalEntity_87ACA0 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool Client_IsGlobalEntity_87ACA0(Entity* self)
 {
     return self == ResolveGlobal(g_handle_141871808);
@@ -218,7 +222,7 @@ extern "C" void* GetRelated_140A13FF0(Entity*);
 extern "C" Entity* GetFallback_14085E8C0(u8*, int);
 }
 
-// @decomp va=0x140625f30 symbol=Client_GetEnabledEntity_625F30 status=matched name=shared_vfunc_625f30 subsys=client_entities
+// @decomp va=0x140625f30 symbol=Client_GetEnabledEntity_625F30 status=cleaned name=Client_GetEnabledEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE Entity* Client_GetEnabledEntity_625F30(u8* self)
 {
     Entity* entity = ResolveField(self, 0xa00);
@@ -227,7 +231,7 @@ extern "C" DECOMP_NOINLINE Entity* Client_GetEnabledEntity_625F30(u8* self)
     return nullptr;
 }
 
-// @decomp va=0x140626aa0 symbol=ViewmodelAttachment_Query102_626AA0 status=matched name=C_ViewmodelAttachmentModel::vfunc_102 subsys=client_entities
+// @decomp va=0x140626aa0 symbol=ViewmodelAttachment_Query102_626AA0 status=cleaned name=C_ViewmodelAttachmentModel::vfunc_102 subsys=client_entities
 extern "C" DECOMP_NOINLINE u64 ViewmodelAttachment_Query102_626AA0(u8* self, void* arg)
 {
     Entity* entity = ResolveField(self, 0x118);
@@ -236,7 +240,7 @@ extern "C" DECOMP_NOINLINE u64 ViewmodelAttachment_Query102_626AA0(u8* self, voi
     return BaseQuery102_140618120(self, arg);
 }
 
-// @decomp va=0x140626af0 symbol=ViewmodelAttachment_Query103_626AF0 status=matched name=C_ViewmodelAttachmentModel::vfunc_103 subsys=client_entities
+// @decomp va=0x140626af0 symbol=ViewmodelAttachment_Query103_626AF0 status=cleaned name=C_ViewmodelAttachmentModel::vfunc_103 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool ViewmodelAttachment_Query103_626AF0(u8* self, void* arg)
 {
     Entity* entity = ResolveField(self, 0x118);
@@ -245,7 +249,7 @@ extern "C" DECOMP_NOINLINE bool ViewmodelAttachment_Query103_626AF0(u8* self, vo
     return (self[0x750] & 1) != 0;
 }
 
-// @decomp va=0x140626b40 symbol=ViewmodelAttachment_Query14_626B40 status=matched name=C_ViewmodelAttachmentModel::vfunc_14 subsys=client_entities
+// @decomp va=0x140626b40 symbol=ViewmodelAttachment_Query14_626B40 status=cleaned name=C_ViewmodelAttachmentModel::vfunc_14 subsys=client_entities
 extern "C" DECOMP_NOINLINE u64 ViewmodelAttachment_Query14_626B40(u8* self, void* arg)
 {
     Entity* entity = ResolveField(self, 0x108);
@@ -254,7 +258,7 @@ extern "C" DECOMP_NOINLINE u64 ViewmodelAttachment_Query14_626B40(u8* self, void
     return BaseQuery14_1405F0D90(self, arg);
 }
 
-// @decomp va=0x140627770 symbol=BaseViewModel_Query14_627770 status=matched name=C_BaseViewModel::vfunc_14 subsys=client_entities
+// @decomp va=0x140627770 symbol=BaseViewModel_Query14_627770 status=cleaned name=C_BaseViewModel::vfunc_14 subsys=client_entities
 extern "C" DECOMP_NOINLINE u64 BaseViewModel_Query14_627770(u8* self, void* arg)
 {
     Entity* entity = ResolveField(self, 0x1ab4);
@@ -263,7 +267,7 @@ extern "C" DECOMP_NOINLINE u64 BaseViewModel_Query14_627770(u8* self, void* arg)
     return BaseQuery14_1405F0D90(self, arg);
 }
 
-// @decomp va=0x14085e9b0 symbol=Client_GetEntityOrFallback_85E9B0 status=matched name=sub_14085e9b0 subsys=client_entities
+// @decomp va=0x14085e9b0 symbol=Client_GetEntityOrFallback_85E9B0 status=cleaned name=Client_GetEntityOrFallback subsys=client_entities
 extern "C" DECOMP_NOINLINE Entity* Client_GetEntityOrFallback_85E9B0(u8* self)
 {
     Entity* entity = ResolveField(self, 0x1d14);
@@ -272,7 +276,7 @@ extern "C" DECOMP_NOINLINE Entity* Client_GetEntityOrFallback_85E9B0(u8* self)
     return GetFallback_14085E8C0(self, 0);
 }
 
-// @decomp va=0x140869d50 symbol=Client_HasRelatedEntity_869D50 status=matched name=sub_140869d50 subsys=client_entities
+// @decomp va=0x140869d50 symbol=Client_HasRelatedEntity_869D50 status=cleaned name=Client_HasRelatedEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE bool Client_HasRelatedEntity_869D50(u8* self)
 {
     Entity* entity = ResolveField(self, 0x2998);
@@ -281,7 +285,7 @@ extern "C" DECOMP_NOINLINE bool Client_HasRelatedEntity_869D50(u8* self)
     return false;
 }
 
-// @decomp va=0x140869da0 symbol=Client_GetRelatedFlag_869DA0 status=matched name=sub_140869da0 subsys=client_entities
+// @decomp va=0x140869da0 symbol=Client_GetRelatedFlag_869DA0 status=cleaned name=Client_GetRelatedFlag subsys=client_entities
 extern "C" DECOMP_NOINLINE bool Client_GetRelatedFlag_869DA0(u8* self)
 {
     if (ResolveField(self, 0x2998))
@@ -289,7 +293,7 @@ extern "C" DECOMP_NOINLINE bool Client_GetRelatedFlag_869DA0(u8* self)
     return false;
 }
 
-// @decomp va=0x14086d0d0 symbol=Client_GetActiveLink_86D0D0 status=matched name=sub_14086d0d0 subsys=client_entities
+// @decomp va=0x14086d0d0 symbol=Client_GetActiveLink_86D0D0 status=cleaned name=Client_GetActiveLink subsys=client_entities
 extern "C" DECOMP_NOINLINE Entity* Client_GetActiveLink_86D0D0(u8* self)
 {
     if (self[0x2800])

@@ -1,4 +1,5 @@
 // @decomp-flags /Od
+// vgui::TextEntry constructor
 #include "tier0/platform.h"
 
 namespace TextEntryCtor
@@ -117,7 +118,7 @@ extern "C" const char ColorName_14138E178[];
 }
 using namespace TextEntryCtor;
 
-// @decomp va=0x1404ef2c0 symbol=TextEntry_Construct_4EF2C0 status=matched name=vgui::TextEntry::TextEntry subsys=vgui_and_input
+// @decomp va=0x1404ef2c0 symbol=TextEntry_Construct_4EF2C0 status=cleaned name=vgui::TextEntry::TextEntry subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Entry* TextEntry_Construct_4EF2C0(Entry* self, void* parent, const char* name)
 {
     InitialState state;

@@ -1,3 +1,4 @@
+// Squirrel class registration for CZipline script methods.
 #include "game/shared/script_class_registration.h"
 
 namespace
@@ -119,7 +120,7 @@ static DECOMP_FORCEINLINE void AddMethod(const char* methodName, const char* nat
 }
 } // namespace
 
-// @decomp va=0x140fceb00 symbol=Register_CZipline_140FCEB00 status=matched name=sub_140fceb00 subsys=weapons_and_combat
+// @decomp va=0x140fceb00 symbol=Register_CZipline_140FCEB00 status=cleaned name=Register_CZipline_140FCEB00 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Register_CZipline_140FCEB00()
 {
     bool& initialized = g_Registered_16A356098;

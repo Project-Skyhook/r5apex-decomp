@@ -1,5 +1,9 @@
 #include "vscript/script_numeric.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client script binding: weapon precache entry point.
+// ---------------------------------------------------------------------------
+
 using namespace ScriptNumeric;
 
 namespace ClientScriptOps
@@ -48,7 +52,7 @@ static FORCEINLINE int PushAsset(VM* vm, const char* name)
 }
 using namespace ClientScriptOps;
 
-// @decomp va=0x1408f9d40 symbol=SQ_Client_PrecacheWeapon status=matched name=sub_1408f9d40 subsys=client_entities
+// @decomp va=0x1408f9d40 symbol=SQ_Client_PrecacheWeapon status=cleaned name=SQ_Client_PrecacheWeapon subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_Client_PrecacheWeapon(VM* vm)
 {
     const char* name = vm->args[1].stringObject + 0x40;
@@ -63,7 +67,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Client_PrecacheWeapon(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x1408fa570 symbol=SQ_Client_GetDamageDefFlag status=cleaned name=sub_1408fa570 subsys=client_entities
+// @decomp va=0x1408fa570 symbol=SQ_Client_GetDamageDefFlag status=cleaned name=SQ_Client_GetDamageDefFlag subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_Client_GetDamageDefFlag(VM* vm)
 {
     s32 idx = GetInteger(&vm->args[1]);
@@ -81,7 +85,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Client_GetDamageDefFlag(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x1408fa610 symbol=SQ_Client_GetDamageDefName status=cleaned name=sub_1408fa610 subsys=client_entities
+// @decomp va=0x1408fa610 symbol=SQ_Client_GetDamageDefName status=cleaned name=SQ_Client_GetDamageDefName subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_Client_GetDamageDefName(VM* vm)
 {
     s32 idx = GetInteger(&vm->args[1]);
@@ -99,7 +103,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Client_GetDamageDefName(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x1408fd190 symbol=SQ_Client_GetIndexedAsset status=cleaned name=sub_1408fd190 subsys=client_entities
+// @decomp va=0x1408fd190 symbol=SQ_Client_GetIndexedAsset status=cleaned name=SQ_Client_GetIndexedAsset subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_Client_GetIndexedAsset(VM* vm)
 {
     void* ent;

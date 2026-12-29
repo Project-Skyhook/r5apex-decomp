@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Client RecvTable initializer for DT_PlayerMelee_PlayerData.
 #include "tier0/platform.h"
 
 namespace Receive_DT_PlayerMelee_PlayerData
@@ -86,7 +87,7 @@ extern "C" Table Recv_142342290;
 }
 using namespace Receive_DT_PlayerMelee_PlayerData;
 
-// @decomp va=0x1409de5b0 symbol=Init_DT_PlayerMelee_PlayerData status=matched name=sub_1409de5b0 subsys=weapons_and_combat
+// @decomp va=0x1409de5b0 symbol=Init_DT_PlayerMelee_PlayerData status=cleaned name=Init_DT_PlayerMelee_PlayerData subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int Init_DT_PlayerMelee_PlayerData()
 {
     Recv_142342290.size = 0x38;

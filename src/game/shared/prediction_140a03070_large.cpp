@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Prediction typedescription map for missile drift and speed-decay parameters (8 fields).
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -75,7 +76,7 @@ struct MapRegistration
 }
 using namespace Prediction_140A03070;
 
-// @decomp va=0x140a03070 symbol=GetPredictionMap_140A03070 status=matched name=sub_140a03070 subsys=weapons_and_combat
+// @decomp va=0x140a03070 symbol=GetPredictionMap_140A03070 status=cleaned name=MissileDrift_GetPredictionMap_140A03070 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_140A03070()
 {
     static MapRegistration registration;

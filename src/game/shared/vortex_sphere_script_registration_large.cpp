@@ -1,5 +1,6 @@
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
+// Squirrel class registration for C_VortexSphere client script methods.
 #include "tier0/platform.h"
 
 namespace CombatRegistration_1409FDDF0
@@ -166,7 +167,7 @@ extern "C" void Script_GetProjectileAbsorbedCount_140A1C390();
 
 using namespace CombatRegistration_1409FDDF0;
 
-// @decomp va=0x1409fddf0 symbol=VortexSphere_RegisterClass_1409FDDF0 status=matched name=sub_1409fddf0 subsys=weapons_and_combat
+// @decomp va=0x1409fddf0 symbol=VortexSphere_RegisterClass_1409FDDF0 status=cleaned name=VortexSphere_RegisterClass_1409FDDF0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void VortexSphere_RegisterClass_1409FDDF0()
 {
     if (g_Registered_16A2FDC60)

@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Prediction typedescription map for projectile input/orientation state (6 fields).
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -75,7 +76,7 @@ struct MapRegistration
 }
 using namespace Prediction_140A036A0;
 
-// @decomp va=0x140a036a0 symbol=GetPredictionMap_140A036A0 status=matched name=sub_140a036a0 subsys=weapons_and_combat
+// @decomp va=0x140a036a0 symbol=GetPredictionMap_140A036A0 status=cleaned name=ProjectileInput_GetPredictionMap_140A036A0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_140A036A0()
 {
     static MapRegistration registration;

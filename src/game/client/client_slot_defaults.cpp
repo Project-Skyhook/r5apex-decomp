@@ -2,6 +2,10 @@
 #include "mathlib/vector.h"
 #include <utility>
 
+// ---------------------------------------------------------------------------
+// Source Engine client state helpers: default slot, slot list, and motion initialization.
+// ---------------------------------------------------------------------------
+
 extern "C" const u8 g_clientTable_141424C20[];
 extern "C" const u8 g_clientTable_14142B240[];
 extern "C" const u8 g_clientTable_1414589D0[];
@@ -96,7 +100,7 @@ static FORCEINLINE void ResetVector(Vector& vec)
 }
 }
 
-// @decomp va=0x140769830 symbol=ClientState_InitDefaults status=matched name=sub_140769830 subsys=client_entities
+// @decomp va=0x140769830 symbol=ClientState_InitDefaults status=cleaned name=ClientState_InitDefaults subsys=client_entities
 extern "C" DECOMP_NOINLINE ClientState* ClientState_InitDefaults(ClientState* self)
 {
     volatile ClientState& s = *self;
@@ -120,7 +124,7 @@ extern "C" DECOMP_NOINLINE ClientState* ClientState_InitDefaults(ClientState* se
     return self;
 }
 
-// @decomp va=0x140898b10 symbol=ClientSlotList_Init status=matched name=sub_140898b10 subsys=client_entities
+// @decomp va=0x140898b10 symbol=ClientSlotList_Init status=cleaned name=ClientSlotList_Init subsys=client_entities
 extern "C" DECOMP_NOINLINE ClientSlotList* ClientSlotList_Init(ClientSlotList* self)
 {
     volatile ClientSlotList& s = *self;
@@ -134,7 +138,7 @@ extern "C" DECOMP_NOINLINE ClientSlotList* ClientSlotList_Init(ClientSlotList* s
     return self;
 }
 
-// @decomp va=0x140868f80 symbol=ClientMotion_Reset status=matched name=sub_140868f80 subsys=client_entities
+// @decomp va=0x140868f80 symbol=ClientMotion_Reset status=cleaned name=ClientMotion_Reset subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClientMotion_Reset(ClientMotion* self)
 {
     self->handle = -1;

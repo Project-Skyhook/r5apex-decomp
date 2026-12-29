@@ -1,3 +1,4 @@
+// Squirrel VM binary math native bindings (mod, degree trig, atan2, pow)
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -20,7 +21,7 @@ static FORCEINLINE float Number(const Value& value)
 }
 using namespace MathBindings;
 
-// @decomp va=0x14105cfd0 symbol=SQ_Mod_14105CFD0 status=matched name=sub_14105cfd0 subsys=audio_and_miles
+// @decomp va=0x14105cfd0 symbol=SQ_Mod_14105CFD0 status=cleaned name=SQ_Mod_14105CFD0 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_Mod_14105CFD0(VM* vm)
 {
     float x = Number(vm->args[1]);
@@ -33,7 +34,7 @@ extern "C" DECOMP_NOINLINE int SQ_Mod_14105CFD0(VM* vm)
     return 1;
 }
 
-// @decomp va=0x14105d230 symbol=SQ_DegSin_14105D230 status=matched name=sub_14105d230 subsys=audio_and_miles
+// @decomp va=0x14105d230 symbol=SQ_DegSin_14105D230 status=cleaned name=SQ_DegSin_14105D230 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_DegSin_14105D230(VM* vm)
 {
     float radians = Number(vm->args[1]) * 0.01745329238474369f;
@@ -45,7 +46,7 @@ extern "C" DECOMP_NOINLINE int SQ_DegSin_14105D230(VM* vm)
     return 1;
 }
 
-// @decomp va=0x14105d2d0 symbol=SQ_DegCos_14105D2D0 status=matched name=sub_14105d2d0 subsys=audio_and_miles
+// @decomp va=0x14105d2d0 symbol=SQ_DegCos_14105D2D0 status=cleaned name=SQ_DegCos_14105D2D0 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_DegCos_14105D2D0(VM* vm)
 {
     float radians = Number(vm->args[1]) * 0.01745329238474369f;
@@ -57,7 +58,7 @@ extern "C" DECOMP_NOINLINE int SQ_DegCos_14105D2D0(VM* vm)
     return 1;
 }
 
-// @decomp va=0x14105d9b0 symbol=SQ_Atan2_14105D9B0 status=matched name=sub_14105d9b0 subsys=audio_and_miles
+// @decomp va=0x14105d9b0 symbol=SQ_Atan2_14105D9B0 status=cleaned name=SQ_Atan2_14105D9B0 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_Atan2_14105D9B0(VM* vm)
 {
     float x = Number(vm->args[1]);
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE int SQ_Atan2_14105D9B0(VM* vm)
     return 1;
 }
 
-// @decomp va=0x14105da60 symbol=SQ_Pow_14105DA60 status=matched name=sub_14105da60 subsys=audio_and_miles
+// @decomp va=0x14105da60 symbol=SQ_Pow_14105DA60 status=cleaned name=SQ_Pow_14105DA60 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_Pow_14105DA60(VM* vm)
 {
     float x = Number(vm->args[1]);
@@ -83,7 +84,7 @@ extern "C" DECOMP_NOINLINE int SQ_Pow_14105DA60(VM* vm)
     return 1;
 }
 
-// @decomp va=0x14105d120 symbol=SQ_ModInt_14105D120 status=matched name=sub_14105d120 subsys=audio_and_miles
+// @decomp va=0x14105d120 symbol=SQ_ModInt_14105D120 status=cleaned name=SQ_ModInt_14105D120 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_ModInt_14105D120(VM* vm)
 {
     int x = Integer(vm->args[1]);

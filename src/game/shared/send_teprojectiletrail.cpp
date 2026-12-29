@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable initializer for DT_TEProjectileTrail.
 #include "tier0/platform.h"
 
 namespace Send_DT_TEProjectileTrail
@@ -160,7 +161,7 @@ extern "C" Table SendTable_1427CE310;
 }
 using namespace Send_DT_TEProjectileTrail;
 
-// @decomp va=0x140fac970 symbol=SendInit_DT_TEProjectileTrail status=matched name=sub_140fac970 subsys=weapons_and_combat
+// @decomp va=0x140fac970 symbol=SendInit_DT_TEProjectileTrail status=cleaned name=SendInit_DT_TEProjectileTrail subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_TEProjectileTrail()
 {
     static Property props[] = {

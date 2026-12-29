@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_EntityDissolve.
 #include "tier0/platform.h"
 
 namespace Send_DT_EntityDissolve
@@ -152,7 +153,7 @@ extern "C" Table SendTable_1423A7C50;
 }
 using namespace Send_DT_EntityDissolve;
 
-// @decomp va=0x140d35190 symbol=SendInit_DT_EntityDissolve status=matched name=sub_140d35190 subsys=server_and_world
+// @decomp va=0x140d35190 symbol=SendInit_DT_EntityDissolve status=cleaned name=DT_EntityDissolve::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_EntityDissolve()
 {
     static Property props[] = {

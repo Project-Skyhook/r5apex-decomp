@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Squirrel registration of server status effect script functions.
 #include "tier0/platform.h"
 
 namespace StatusEffectScript
@@ -60,7 +61,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x140c35460 symbol=Script_RegisterStatusEffectFunctions status=matched name=sub_140c35460 subsys=server_and_world
+// @decomp va=0x140c35460 symbol=Script_RegisterStatusEffectFunctions status=cleaned name=Script_RegisterStatusEffectFunctions subsys=server_and_world
 extern "C" void Script_RegisterStatusEffectFunctions(void* vm)
 {
     using namespace StatusEffectScript;

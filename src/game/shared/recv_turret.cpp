@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Client RecvTable initializer for DT_Turret.
 #include "tier0/platform.h"
 
 namespace Receive_DT_Turret
@@ -98,7 +99,7 @@ extern "C" Table Recv_142338DF0;
 }
 using namespace Receive_DT_Turret;
 
-// @decomp va=0x1409f92e0 symbol=Init_DT_Turret status=matched name=sub_1409f92e0 subsys=weapons_and_combat
+// @decomp va=0x1409f92e0 symbol=Init_DT_Turret status=cleaned name=Init_DT_Turret subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int Init_DT_Turret()
 {
     Recv_142338DF0.size = 0x1900;

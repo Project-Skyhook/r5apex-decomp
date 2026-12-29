@@ -1,4 +1,5 @@
 // @decomp-flags /Od
+// vgui::TextEntry scheme settings application
 #include "tier0/platform.h"
 
 namespace TextEntryScheme
@@ -76,7 +77,7 @@ extern const char kDefaultVerySmall[]; // 0x1413402D8
 }
 using namespace TextEntryScheme;
 
-// @decomp va=0x1404efaf0 symbol=TextEntry_ApplySchemeSettings_4EFAF0 status=matched name=vgui::TextEntry::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x1404efaf0 symbol=TextEntry_ApplySchemeSettings_4EFAF0 status=cleaned name=vgui::TextEntry::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_ApplySchemeSettings_4EFAF0(Entry* self, Scheme* scheme)
 {
     Surface* surface;

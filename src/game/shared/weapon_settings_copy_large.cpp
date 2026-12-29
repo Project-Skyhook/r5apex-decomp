@@ -1,3 +1,4 @@
+// Copies a 0x1e10-byte WeaponData::Settings struct field-by-field.
 #include "tier0/platform.h"
 
 namespace WeaponData
@@ -113,7 +114,7 @@ static FORCEINLINE void CopyField(T (&dst)[N], const T (&src)[N])
 }
 using namespace WeaponData;
 
-// @decomp va=0x140f869a0 symbol=WeaponSettings_Copy_140F869A0 status=matched name=sub_140f869a0 subsys=weapons_and_combat
+// @decomp va=0x140f869a0 symbol=WeaponSettings_Copy_140F869A0 status=cleaned name=WeaponSettings_Copy_140F869A0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Settings* WeaponSettings_Copy_140F869A0(Settings* dst, const Settings* src)
 {
     CopyField(dst->text_0000, src->text_0000);

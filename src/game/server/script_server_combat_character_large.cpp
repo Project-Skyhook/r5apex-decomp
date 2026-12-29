@@ -1,3 +1,4 @@
+// Squirrel server script bindings registered on the CBaseCombatCharacter class.
 #include "game/shared/script_class_registration.h"
 
 namespace
@@ -247,7 +248,7 @@ static DECOMP_FORCEINLINE void AddTypedMethod(Entry*& list, const char* name, co
 }
 }
 
-// @decomp va=0x140ccf810 symbol=Script_RegisterServerCombatCharacterClassFuncs status=matched name=Script_RegisterServerCombatCharacterClassFuncs subsys=server_and_world
+// @decomp va=0x140ccf810 symbol=Script_RegisterServerCombatCharacterClassFuncs status=cleaned name=Script_RegisterServerCombatCharacterClassFuncs subsys=server_and_world
 extern "C" void Script_RegisterServerCombatCharacterClassFuncs()
 {
     if (g_Registered_16A327B4C)

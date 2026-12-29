@@ -1,3 +1,4 @@
+// Squirrel server script bindings registered on the CAI_BaseNPC class.
 #include "game/shared/script_class_registration.h"
 
 namespace
@@ -394,7 +395,7 @@ static DECOMP_FORCEINLINE void AddTypedMethod(Entry*& list, const char* name, co
 }
 }
 
-// @decomp va=0x140eaf3b0 symbol=Script_RegisterServerAIClassFuncs status=matched name=Script_RegisterServerAIClassFuncs subsys=server_and_world
+// @decomp va=0x140eaf3b0 symbol=Script_RegisterServerAIClassFuncs status=cleaned name=Script_RegisterServerAIClassFuncs subsys=server_and_world
 extern "C" void Script_RegisterServerAIClassFuncs()
 {
     if (g_Registered_16A350860)

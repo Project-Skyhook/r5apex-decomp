@@ -1,3 +1,4 @@
+// Squirrel native thunks returning object/entity query results.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -57,7 +58,7 @@ using namespace ScriptObject;
 
 extern "C" Variant* GetObject_140981F70(void*, Variant*);
 
-// @decomp va=0x1409c11f0 symbol=ScriptReadObject_1409C11F0 status=matched name=sub_1409c11f0 subsys=weapons_and_combat
+// @decomp va=0x1409c11f0 symbol=ScriptReadObject_1409C11F0 status=cleaned name=ScriptReadObject_1409C11F0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptReadObject_1409C11F0(VM* vm)
 {
     return Read<GetObject_140981F70>(vm);
@@ -65,7 +66,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadObject_1409C11F0(VM* vm)
 
 extern "C" Variant* GetObject_14097F910(void*, Variant*);
 
-// @decomp va=0x1409c20d0 symbol=ScriptReadObject_1409C20D0 status=matched name=sub_1409c20d0 subsys=weapons_and_combat
+// @decomp va=0x1409c20d0 symbol=ScriptReadObject_1409C20D0 status=cleaned name=ScriptReadObject_1409C20D0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptReadObject_1409C20D0(VM* vm)
 {
     return Read<GetObject_14097F910>(vm);
@@ -73,7 +74,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadObject_1409C20D0(VM* vm)
 
 extern "C" Variant* GetObject_14097F860(void*, Variant*);
 
-// @decomp va=0x1409c21a0 symbol=ScriptReadObject_1409C21A0 status=matched name=sub_1409c21a0 subsys=weapons_and_combat
+// @decomp va=0x1409c21a0 symbol=ScriptReadObject_1409C21A0 status=cleaned name=ScriptReadObject_1409C21A0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptReadObject_1409C21A0(VM* vm)
 {
     return Read<GetObject_14097F860>(vm);
@@ -81,7 +82,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadObject_1409C21A0(VM* vm)
 
 extern "C" Variant* GetObject_14097F6E0(void*, Variant*);
 
-// @decomp va=0x1409c23d0 symbol=ScriptReadObject_1409C23D0 status=matched name=sub_1409c23d0 subsys=weapons_and_combat
+// @decomp va=0x1409c23d0 symbol=ScriptReadObject_1409C23D0 status=cleaned name=ScriptReadObject_1409C23D0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptReadObject_1409C23D0(VM* vm)
 {
     return Read<GetObject_14097F6E0>(vm);
@@ -89,7 +90,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadObject_1409C23D0(VM* vm)
 
 extern "C" Variant* GetObject_14097F600(void*, Variant*);
 
-// @decomp va=0x1409c24a0 symbol=ScriptReadObject_1409C24A0 status=matched name=sub_1409c24a0 subsys=weapons_and_combat
+// @decomp va=0x1409c24a0 symbol=ScriptReadObject_1409C24A0 status=cleaned name=ScriptReadObject_1409C24A0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptReadObject_1409C24A0(VM* vm)
 {
     return Read<GetObject_14097F600>(vm);
@@ -97,7 +98,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadObject_1409C24A0(VM* vm)
 
 extern "C" Variant* GetObject_14097AC30(void*, Variant*);
 
-// @decomp va=0x1409c3a60 symbol=ScriptReadObject_1409C3A60 status=matched name=sub_1409c3a60 subsys=weapons_and_combat
+// @decomp va=0x1409c3a60 symbol=ScriptReadObject_1409C3A60 status=cleaned name=ScriptReadObject_1409C3A60 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptReadObject_1409C3A60(VM* vm)
 {
     return Read<GetObject_14097AC30>(vm);
@@ -105,7 +106,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadObject_1409C3A60(VM* vm)
 
 extern "C" Variant* GetObject_140A55A60(void*, Variant*);
 
-// @decomp va=0x140a654e0 symbol=ScriptReadObject_140A654E0 status=matched name=sub_140a654e0 subsys=weapons_and_combat
+// @decomp va=0x140a654e0 symbol=ScriptReadObject_140A654E0 status=cleaned name=ScriptReadObject_140A654E0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptReadObject_140A654E0(VM* vm)
 {
     return Read<GetObject_140A55A60>(vm);
@@ -113,7 +114,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadObject_140A654E0(VM* vm)
 
 extern "C" Variant* GetObject_140A552D0(void*, Variant*);
 
-// @decomp va=0x140a65990 symbol=ScriptReadObject_140A65990 status=matched name=sub_140a65990 subsys=weapons_and_combat
+// @decomp va=0x140a65990 symbol=ScriptReadObject_140A65990 status=cleaned name=ScriptReadObject_140A65990 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptReadObject_140A65990(VM* vm)
 {
     return Read<GetObject_140A552D0>(vm);
@@ -121,7 +122,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadObject_140A65990(VM* vm)
 
 extern "C" Variant* GetObject_140A54F50(void*, Variant*);
 
-// @decomp va=0x140a65b40 symbol=ScriptReadObject_140A65B40 status=matched name=sub_140a65b40 subsys=weapons_and_combat
+// @decomp va=0x140a65b40 symbol=ScriptReadObject_140A65B40 status=cleaned name=ScriptReadObject_140A65B40 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptReadObject_140A65B40(VM* vm)
 {
     return Read<GetObject_140A54F50>(vm);
@@ -129,7 +130,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadObject_140A65B40(VM* vm)
 
 extern "C" Variant* GetObject_1410188A0(void*, Variant*);
 
-// @decomp va=0x1410255d0 symbol=ScriptReadObject_1410255D0 status=matched name=sub_1410255d0 subsys=weapons_and_combat
+// @decomp va=0x1410255d0 symbol=ScriptReadObject_1410255D0 status=cleaned name=ScriptReadObject_1410255D0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptReadObject_1410255D0(VM* vm)
 {
     return Read<GetObject_1410188A0>(vm);
@@ -137,7 +138,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadObject_1410255D0(VM* vm)
 
 extern "C" Variant* GetObject_141018300(void*, Variant*);
 
-// @decomp va=0x141025ac0 symbol=ScriptReadObject_141025AC0 status=matched name=sub_141025ac0 subsys=weapons_and_combat
+// @decomp va=0x141025ac0 symbol=ScriptReadObject_141025AC0 status=cleaned name=ScriptReadObject_141025AC0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptReadObject_141025AC0(VM* vm)
 {
     return Read<GetObject_141018300>(vm);

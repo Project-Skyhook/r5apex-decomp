@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Prediction typedescription map for per-frame smart-ammo target fractions (12 fields).
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -59,7 +60,7 @@ extern "C" DataMap g_DataMap_141723B90;
 }
 using namespace Prediction_1409F2040;
 
-// @decomp va=0x1409f2040 symbol=GetPredictionMap_1409F2040 status=matched name=sub_1409f2040 subsys=weapons_and_combat
+// @decomp va=0x1409f2040 symbol=GetPredictionMap_1409F2040 status=cleaned name=SmartAmmoFrame_GetPredictionMap_1409F2040 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_1409F2040()
 {
     static TypeDesc fields[] = {

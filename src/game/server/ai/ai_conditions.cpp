@@ -1,3 +1,4 @@
+// Server AI condition name-to-ID dictionary registration.
 #include "tier0/platform.h"
 
 namespace AIConditions
@@ -15,7 +16,7 @@ static FORCEINLINE void RegisterCondition(const char* name)
 }
 }
 
-// @decomp va=0x140ef4fb0 symbol=RegisterAIConditions status=matched name=sub_140ef4fb0 subsys=ai_and_nav
+// @decomp va=0x140ef4fb0 symbol=RegisterAIConditions status=cleaned name=CAI_Conditions::Register subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void RegisterAIConditions()
 {
     AIConditions::RegisterCondition<0>("COND_NONE");

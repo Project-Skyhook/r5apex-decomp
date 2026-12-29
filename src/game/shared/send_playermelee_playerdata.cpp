@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable initializer for DT_PlayerMelee_PlayerData.
 #include "tier0/platform.h"
 
 namespace Send_DT_PlayerMelee_PlayerData
@@ -141,7 +142,7 @@ extern "C" Table SendTable_1427D05A0;
 }
 using namespace Send_DT_PlayerMelee_PlayerData;
 
-// @decomp va=0x140fa6350 symbol=SendInit_DT_PlayerMelee_PlayerData status=matched name=sub_140fa6350 subsys=weapons_and_combat
+// @decomp va=0x140fa6350 symbol=SendInit_DT_PlayerMelee_PlayerData status=cleaned name=SendInit_DT_PlayerMelee_PlayerData subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_PlayerMelee_PlayerData()
 {
     static Property props[] = {

@@ -1,3 +1,4 @@
+// Initializes and copies weapon sway/bob/view settings fields.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -139,7 +140,7 @@ static FORCEINLINE void Q_strncpy(char* dst, const char* src, int size)
     dst[size-1] = 0;
 }
 
-// @decomp va=0x140fcbbe0 symbol=WeaponSway_LoadSettings status=matched name=sub_140fcbbe0 subsys=weapons_and_combat
+// @decomp va=0x140fcbbe0 symbol=WeaponSway_LoadSettings status=cleaned name=WeaponSway_LoadSettings subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void WeaponSway_LoadSettings(Modes* __restrict settings, KeyValues* __restrict kv)
 {
     Q_strncpy(settings->normal.sway_rotate_attach, GetString_140474AE0(kv, "sway_rotate_attach", ""), 80);

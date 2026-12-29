@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// CTempEntsSystem beam effect builders and dispatchers.
 #include "tier0/platform.h"
 
 namespace TempBeam
@@ -77,7 +78,7 @@ static FORCEINLINE void SetPoint(Vector& field, const Vector* value)
 }
 using namespace TempBeam;
 
-// @decomp va=0x140e10cf0 symbol=TempEnts_BeamEnts_140E10CF0 status=matched name=CTempEntsSystem::vfunc_3 subsys=server_and_world
+// @decomp va=0x140e10cf0 symbol=TempEnts_BeamEnts_140E10CF0 status=cleaned name=CTempEntsSystem::BeamEnts subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TempEnts_BeamEnts_140E10CF0(System* system, void* filter, int start, int end,
     int model, int halo, int startFrame, int frameRate, float life, float width, float endWidth,
     int fadeLength, float amplitude, int red, int green, int blue, int alpha, int speed)
@@ -92,7 +93,7 @@ extern "C" DECOMP_NOINLINE void TempEnts_BeamEnts_140E10CF0(System* system, void
     Dispatch_140D0C790(&beam, filter);
 }
 
-// @decomp va=0x140e10ee0 symbol=TempEnts_BeamFollow_140E10EE0 status=matched name=CTempEntsSystem::vfunc_4 subsys=server_and_world
+// @decomp va=0x140e10ee0 symbol=TempEnts_BeamFollow_140E10EE0 status=cleaned name=CTempEntsSystem::BeamFollow subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TempEnts_BeamFollow_140E10EE0(System* system, void* filter, int entity, int model,
     int halo, float life, float width, float endWidth, float fadeLength, float red, float green, float blue, float alpha)
 {
@@ -115,7 +116,7 @@ extern "C" DECOMP_NOINLINE void TempEnts_BeamFollow_140E10EE0(System* system, vo
     Dispatch_140D0C790(&beam, filter);
 }
 
-// @decomp va=0x140e11050 symbol=TempEnts_BeamPoints_140E11050 status=matched name=CTempEntsSystem::vfunc_5 subsys=server_and_world
+// @decomp va=0x140e11050 symbol=TempEnts_BeamPoints_140E11050 status=cleaned name=CTempEntsSystem::BeamPoints subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TempEnts_BeamPoints_140E11050(System* system, void* filter, const Vector* start, const Vector* end,
     int model, int halo, int startFrame, int frameRate, float life, float width, float endWidth,
     int fadeLength, float amplitude, int red, int green, int blue, int alpha, int speed)
@@ -130,7 +131,7 @@ extern "C" DECOMP_NOINLINE void TempEnts_BeamPoints_140E11050(System* system, vo
     Dispatch_140D0C790(&beam, filter);
 }
 
-// @decomp va=0x140e112b0 symbol=TempEnts_BeamLaser_140E112B0 status=matched name=CTempEntsSystem::vfunc_6 subsys=server_and_world
+// @decomp va=0x140e112b0 symbol=TempEnts_BeamLaser_140E112B0 status=cleaned name=CTempEntsSystem::BeamLaser subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TempEnts_BeamLaser_140E112B0(System* system, void* filter, int start, int end,
     int model, int halo, int startFrame, int frameRate, float life, float width, float endWidth,
     int fadeLength, float amplitude, int red, int green, int blue, int alpha, int speed)
@@ -145,7 +146,7 @@ extern "C" DECOMP_NOINLINE void TempEnts_BeamLaser_140E112B0(System* system, voi
     Dispatch_140D0C790(&beam, filter);
 }
 
-// @decomp va=0x140e114a0 symbol=TempEnts_BeamRing_140E114A0 status=matched name=CTempEntsSystem::vfunc_7 subsys=server_and_world
+// @decomp va=0x140e114a0 symbol=TempEnts_BeamRing_140E114A0 status=cleaned name=CTempEntsSystem::BeamRing subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TempEnts_BeamRing_140E114A0(System* system, void* filter, int start, int end,
     int model, int halo, int startFrame, int frameRate, float life, float width, float spread, float amplitude, int red, int green, int blue, int alpha, int speed, int flags)
 {
@@ -160,7 +161,7 @@ extern "C" DECOMP_NOINLINE void TempEnts_BeamRing_140E114A0(System* system, void
     Dispatch_140D0C790(&beam, filter);
 }
 
-// @decomp va=0x140e11690 symbol=TempEnts_BeamRingPoint_140E11690 status=matched name=CTempEntsSystem::vfunc_8 subsys=server_and_world
+// @decomp va=0x140e11690 symbol=TempEnts_BeamRingPoint_140E11690 status=cleaned name=CTempEntsSystem::BeamRingPoint subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TempEnts_BeamRingPoint_140E11690(System* system, void* filter, const Vector* center, float startRadius, float endRadius,
     int model, int halo, int startFrame, int frameRate, float life, float width, float spread, float amplitude, int red, int green, int blue, int alpha, int speed, int flags)
 {

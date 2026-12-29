@@ -2,6 +2,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client weapon helpers: first-person proxy, overrides, links, and owner checks.
+// ---------------------------------------------------------------------------
+
 namespace WeaponHandle
 {
 struct Entity;
@@ -76,7 +80,7 @@ extern "C" DECOMP_NOINLINE bool HudScriptElements_Query8_97A250(void* self, void
     return false;
 }
 
-// @decomp va=0x140905ad0 symbol=Hud_ReadPlayerValue_905AD0 status=cleaned name=sub_140905ad0 subsys=client_entities
+// @decomp va=0x140905ad0 symbol=Hud_ReadPlayerValue_905AD0 status=cleaned name=Hud_ReadPlayerValue subsys=client_entities
 extern "C" DECOMP_NOINLINE float Hud_ReadPlayerValue_905AD0(void*, void* param)
 {
     float result;
@@ -85,7 +89,7 @@ extern "C" DECOMP_NOINLINE float Hud_ReadPlayerValue_905AD0(void*, void* param)
     return 0.0f;
 }
 
-// @decomp va=0x1409cb150 symbol=FirstPersonProxy_Query37_9CB150 status=matched name=C_PredictedFirstPersonProxy::vfunc_37 subsys=weapons_and_combat
+// @decomp va=0x1409cb150 symbol=FirstPersonProxy_Query37_9CB150 status=cleaned name=C_PredictedFirstPersonProxy::vfunc_37 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool FirstPersonProxy_Query37_9CB150(u8* self)
 {
     if (self[0x430])
@@ -97,7 +101,7 @@ extern "C" DECOMP_NOINLINE bool FirstPersonProxy_Query37_9CB150(u8* self)
     return false;
 }
 
-// @decomp va=0x140a3ac40 symbol=Weapon_GetOverrideValue_A3AC40 status=matched name=sub_140a3ac40 subsys=weapons_and_combat
+// @decomp va=0x140a3ac40 symbol=Weapon_GetOverrideValue_A3AC40 status=cleaned name=Weapon_GetOverrideValue subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int Weapon_GetOverrideValue_A3AC40(u8* self)
 {
     if (!Resolve(self, 0x1300))
@@ -115,7 +119,7 @@ extern "C" DECOMP_NOINLINE int Weapon_GetOverrideValue_A3AC40(u8* self)
     return value > 0 ? value : Field<int>(self, 0x1318);
 }
 
-// @decomp va=0x140a41400 symbol=Weapon_ReleaseLink_A41400 status=matched name=sub_140a41400 subsys=weapons_and_combat
+// @decomp va=0x140a41400 symbol=Weapon_ReleaseLink_A41400 status=cleaned name=Weapon_ReleaseLink subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_ReleaseLink_A41400(u8* self)
 {
     Entity* linked = Resolve(self, 0x6400);
@@ -126,7 +130,7 @@ extern "C" DECOMP_NOINLINE void Weapon_ReleaseLink_A41400(u8* self)
     }
 }
 
-// @decomp va=0x140a59be0 symbol=Weapon_CheckOwnerTimers_A59BE0 status=matched name=sub_140a59be0 subsys=weapons_and_combat
+// @decomp va=0x140a59be0 symbol=Weapon_CheckOwnerTimers_A59BE0 status=cleaned name=Weapon_CheckOwnerTimers subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool Weapon_CheckOwnerTimers_A59BE0(u8* self)
 {
     Entity* owner = Resolve(self, 0x1300);
@@ -135,7 +139,7 @@ extern "C" DECOMP_NOINLINE bool Weapon_CheckOwnerTimers_A59BE0(u8* self)
     return false;
 }
 
-// @decomp va=0x140a5a6a0 symbol=Weapon_CheckPlayer_A5A6A0 status=matched name=sub_140a5a6a0 subsys=weapons_and_combat
+// @decomp va=0x140a5a6a0 symbol=Weapon_CheckPlayer_A5A6A0 status=cleaned name=Weapon_CheckPlayer subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int Weapon_CheckPlayer_A5A6A0(u8* self)
 {
     if (self[0x1b90] && PlayerFor(self))
@@ -143,7 +147,7 @@ extern "C" DECOMP_NOINLINE int Weapon_CheckPlayer_A5A6A0(u8* self)
     return 0;
 }
 
-// @decomp va=0x140a616b0 symbol=Weapon_ReadLinkedFlag_A616B0 status=matched name=sub_140a616b0 subsys=weapons_and_combat
+// @decomp va=0x140a616b0 symbol=Weapon_ReadLinkedFlag_A616B0 status=cleaned name=Weapon_ReadLinkedFlag subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool Weapon_ReadLinkedFlag_A616B0(Entity* self)
 {
     if (self)
@@ -159,7 +163,7 @@ extern "C" DECOMP_NOINLINE bool Weapon_ReadLinkedFlag_A616B0(Entity* self)
     return false;
 }
 
-// @decomp va=0x140a50fe0 symbol=Weapon_IsModelEnabled_A50FE0 status=matched name=sub_140a50fe0 subsys=weapons_and_combat
+// @decomp va=0x140a50fe0 symbol=Weapon_IsModelEnabled_A50FE0 status=cleaned name=Weapon_IsModelEnabled subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool Weapon_IsModelEnabled_A50FE0(u8* self)
 {
     u8* model = ModelFor(self);
@@ -168,7 +172,7 @@ extern "C" DECOMP_NOINLINE bool Weapon_IsModelEnabled_A50FE0(u8* self)
     return false;
 }
 
-// @decomp va=0x140a5c2e0 symbol=Weapon_SetModelFlag_A5C2E0 status=matched name=sub_140a5c2e0 subsys=weapons_and_combat
+// @decomp va=0x140a5c2e0 symbol=Weapon_SetModelFlag_A5C2E0 status=cleaned name=Weapon_SetModelFlag subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_SetModelFlag_A5C2E0(u8* self)
 {
     u8* model = ModelFor(self);
@@ -176,7 +180,7 @@ extern "C" DECOMP_NOINLINE void Weapon_SetModelFlag_A5C2E0(u8* self)
         SetModelFlag_140628EB0(model, true);
 }
 
-// @decomp va=0x140a5c350 symbol=Weapon_ClearModelFlag_A5C350 status=matched name=sub_140a5c350 subsys=weapons_and_combat
+// @decomp va=0x140a5c350 symbol=Weapon_ClearModelFlag_A5C350 status=cleaned name=Weapon_ClearModelFlag subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_ClearModelFlag_A5C350(u8* self)
 {
     u8* model = ModelFor(self);

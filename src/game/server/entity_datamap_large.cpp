@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// CBaseEntity typedescription datamap registration for save/restore and entity I/O.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -81,7 +82,7 @@ extern "C" void Input_140E0FF80();
 extern "C" Map g_Map_141725900;
 extern "C" Map g_Map_14172AE00;
 
-// @decomp va=0x140ce87e0 symbol=GetEntityDataMap status=matched name=sub_140ce87e0 subsys=server_and_world
+// @decomp va=0x140ce87e0 symbol=GetEntityDataMap status=cleaned name=CBaseEntity::GetDataMap subsys=server_and_world
 extern "C" Map* GetEntityDataMap(void* entity)
 {
     static Names names("CBaseEntity");

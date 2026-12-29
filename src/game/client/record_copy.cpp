@@ -2,9 +2,13 @@
 #include "game/shared/record_copy.h"
 #include <cstring>
 
+// ---------------------------------------------------------------------------
+// Source Engine client state helpers: fixed-layout record copy routines.
+// ---------------------------------------------------------------------------
+
 using namespace RecordCopy;
 
-// @decomp va=0x1406449b0 symbol=CopyRecord_1406449B0 status=matched name=sub_1406449b0 subsys=client_entities
+// @decomp va=0x1406449b0 symbol=CopyRecord_1406449B0 status=cleaned name=CopyRecord_1406449B0 subsys=client_entities
 extern "C" DECOMP_NOINLINE u8* CopyRecord_1406449B0(u8* dest, const u8* src)
 {
     Copy<u32, 13>(dest, src, 0);
@@ -16,7 +20,7 @@ extern "C" DECOMP_NOINLINE u8* CopyRecord_1406449B0(u8* dest, const u8* src)
     return dest;
 }
 
-// @decomp va=0x1406465d0 symbol=CopyRecord_1406465D0 status=matched name=sub_1406465d0 subsys=client_entities
+// @decomp va=0x1406465d0 symbol=CopyRecord_1406465D0 status=cleaned name=CopyRecord_1406465D0 subsys=client_entities
 extern "C" DECOMP_NOINLINE u8* CopyRecord_1406465D0(u8* dest, const u8* src)
 {
     CopyPair(dest, src, 0x0);
@@ -36,7 +40,7 @@ extern "C" DECOMP_NOINLINE u8* CopyRecord_1406465D0(u8* dest, const u8* src)
     return dest;
 }
 
-// @decomp va=0x1406b9f50 symbol=CopyRecord_1406B9F50 status=matched name=sub_1406b9f50 subsys=client_entities
+// @decomp va=0x1406b9f50 symbol=CopyRecord_1406B9F50 status=cleaned name=CopyRecord_1406B9F50 subsys=client_entities
 extern "C" DECOMP_NOINLINE u8* CopyRecord_1406B9F50(u8* dest, const u8* src)
 {
     Copy<u32, 4>(dest, src, 0);

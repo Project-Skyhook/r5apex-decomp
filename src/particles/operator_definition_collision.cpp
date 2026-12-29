@@ -1,3 +1,4 @@
+// Particle operator definition initializers (distance, impact point, sequential path)
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -28,7 +29,7 @@ static FORCEINLINE int ClampControlPoint(int point)
     return 63;
 }
 
-// @decomp va=0x140ad8f40 symbol=C_OP_DistanceBetweenCPs_Init_AD8F40 status=matched name=C_OP_DistanceBetweenCPs::vfunc_1 subsys=particles
+// @decomp va=0x140ad8f40 symbol=C_OP_DistanceBetweenCPs_Init_AD8F40 status=cleaned name=C_OP_DistanceBetweenCPs::vfunc_1 subsys=particles
 extern "C" DECOMP_NOINLINE void C_OP_DistanceBetweenCPs_Init_AD8F40(u8* op)
 {
     *reinterpret_cast<int*>(op + 0x11c) = CollisionGroup(reinterpret_cast<const char*>(op + 0x8d));
@@ -38,7 +39,7 @@ extern "C" DECOMP_NOINLINE void C_OP_DistanceBetweenCPs_Init_AD8F40(u8* op)
     cp2 = ClampControlPoint(cp2);
 }
 
-// @decomp va=0x140ae0a10 symbol=C_OP_SetControlPointToImpactPoint_Init_AE0A10 status=matched name=C_OP_SetControlPointToImpactPoint::vfunc_1 subsys=particles
+// @decomp va=0x140ae0a10 symbol=C_OP_SetControlPointToImpactPoint_Init_AE0A10 status=cleaned name=C_OP_SetControlPointToImpactPoint::vfunc_1 subsys=particles
 extern "C" DECOMP_NOINLINE void C_OP_SetControlPointToImpactPoint_Init_AE0A10(u8* op)
 {
     *reinterpret_cast<int*>(op + 0x110) = CollisionGroup(reinterpret_cast<const char*>(op + 0x90));
@@ -48,7 +49,7 @@ extern "C" DECOMP_NOINLINE void C_OP_SetControlPointToImpactPoint_Init_AE0A10(u8
     cp2 = ClampControlPoint(cp2);
 }
 
-// @decomp va=0x140ada170 symbol=C_OP_DistanceToCP_Init_ADA170 status=matched name=C_OP_DistanceToCP::vfunc_1 subsys=particles
+// @decomp va=0x140ada170 symbol=C_OP_DistanceToCP_Init_ADA170 status=cleaned name=C_OP_DistanceToCP::vfunc_1 subsys=particles
 extern "C" DECOMP_NOINLINE void C_OP_DistanceToCP_Init_ADA170(u8* op)
 {
     *reinterpret_cast<int*>(op + 0x118) = CollisionGroup(reinterpret_cast<const char*>(op + 0x89));
@@ -56,7 +57,7 @@ extern "C" DECOMP_NOINLINE void C_OP_DistanceToCP_Init_ADA170(u8* op)
     cp1 = ClampControlPoint(cp1);
 }
 
-// @decomp va=0x140aba8f0 symbol=CreateSequentialPath_Init_ABA8F0 status=matched name=C_INIT_CreateSequentialPath::vfunc_1 subsys=weapons_and_combat
+// @decomp va=0x140aba8f0 symbol=CreateSequentialPath_Init_ABA8F0 status=cleaned name=C_INIT_CreateSequentialPath::vfunc_1 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CreateSequentialPath_Init_ABA8F0(u8* op)
 {
     int* points = reinterpret_cast<int*>(op + 0x78);

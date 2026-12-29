@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Client RecvTable initializer for DT_GrappleData.
 #include "tier0/platform.h"
 
 namespace Receive_DT_GrappleData
@@ -86,7 +87,7 @@ extern "C" Table Recv_142342810;
 }
 using namespace Receive_DT_GrappleData;
 
-// @decomp va=0x1409cfa40 symbol=Init_DT_GrappleData status=matched name=sub_1409cfa40 subsys=weapons_and_combat
+// @decomp va=0x1409cfa40 symbol=Init_DT_GrappleData status=cleaned name=Init_DT_GrappleData subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int Init_DT_GrappleData()
 {
     Recv_142342810.size = 0x90;

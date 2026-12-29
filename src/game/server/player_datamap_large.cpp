@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT /O2 /Ob2 /Oi /Ot
 // @decomp-flags /GA /Od /GF
+// CPlayer typedescription datamap registration for save/restore and entity I/O.
 #include "tier0/platform.h"
 
 namespace PlayerDataMap
@@ -80,7 +81,7 @@ extern "C" Map g_Map_14172A9E0;
 extern "C" Map g_Map_14172C370;
 extern "C" Map g_Map_14172C3B0;
 
-// @decomp va=0x140d8f990 symbol=GetPlayerDataMap status=matched name=sub_140d8f990 subsys=server_and_world
+// @decomp va=0x140d8f990 symbol=GetPlayerDataMap status=cleaned name=CPlayer::GetDataMap subsys=server_and_world
 extern "C" Map* GetPlayerDataMap(void* player)
 {
     static Names names("CPlayer");

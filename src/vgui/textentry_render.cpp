@@ -1,4 +1,5 @@
 // @decomp-flags /Od
+// vgui::TextEntry single text-run rendering helper
 #include "tier0/platform.h"
 #include <float.h>
 
@@ -61,7 +62,7 @@ extern "C" Vec2* Vec_1402292B0(Vec2*, float, float);
 extern "C" Vec4* Rect_1401F8F60(Vec4*, float, float, float, float);
 extern "C" void* Data_1401F8F80(void*);
 
-// @decomp va=0x1404f2210 symbol=TextEntry_DrawRun status=matched name=shared_vfunc_4f2210 subsys=vgui_and_input
+// @decomp va=0x1404f2210 symbol=TextEntry_DrawRun status=cleaned name=shared_vfunc_4f2210 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int TextEntry_DrawRun(Entry* self, int x, int y, int start, int end,
     u16 font, int size, u32 color, u32 highlight, bool selected, int marked)
 {

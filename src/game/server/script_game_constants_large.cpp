@@ -1,3 +1,4 @@
+// Squirrel registration of shared gameplay constants and enums.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -39,7 +40,7 @@ static DECOMP_FORCEINLINE void AddConstant(VM* vm, const char* name, int value)
 }
 }
 
-// @decomp va=0x140c4e270 symbol=Script_RegisterGameConstants status=matched name=sub_140c4e270 subsys=server_and_world
+// @decomp va=0x140c4e270 symbol=Script_RegisterGameConstants status=cleaned name=Script_RegisterGameConstants subsys=server_and_world
 extern "C" void Script_RegisterGameConstants(ScriptContext* script)
 {
     VM* vm = script->vm;

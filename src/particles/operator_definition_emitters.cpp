@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Particle emitter restart, emission gate, and read-mask helpers
 #include "tier0/platform.h"
 
 namespace {
@@ -32,7 +33,7 @@ struct NoiseEmitter
 };
 }
 
-// @decomp va=0x140ac9170 symbol=ContinuousEmitter_Restart_AC9170 status=matched name=C_OP_ContinuousEmitter::vfunc_27 subsys=particles
+// @decomp va=0x140ac9170 symbol=ContinuousEmitter_Restart_AC9170 status=cleaned name=C_OP_ContinuousEmitter::vfunc_27 subsys=particles
 extern "C" DECOMP_NOINLINE void ContinuousEmitter_Restart_AC9170(ContinuousEmitter* op, Collection* particles, EmitterState* state)
 {
     if (op->duration != 0.0f)
@@ -44,7 +45,7 @@ extern "C" DECOMP_NOINLINE void ContinuousEmitter_Restart_AC9170(ContinuousEmitt
     }
 }
 
-// @decomp va=0x140ac9360 symbol=ContinuousEmitter_MayEmit_AC9360 status=matched name=C_OP_ContinuousEmitter::vfunc_38 subsys=particles
+// @decomp va=0x140ac9360 symbol=ContinuousEmitter_MayEmit_AC9360 status=cleaned name=C_OP_ContinuousEmitter::vfunc_38 subsys=particles
 extern "C" DECOMP_NOINLINE bool ContinuousEmitter_MayEmit_AC9360(const ContinuousEmitter* op, const Collection* particles, const EmitterState* state)
 {
     if (!state->active)
@@ -61,7 +62,7 @@ extern "C" DECOMP_NOINLINE bool ContinuousEmitter_MayEmit_AC9360(const Continuou
     return true;
 }
 
-// @decomp va=0x140ac9890 symbol=NoiseEmitter_MayEmit_AC9890 status=matched name=C_OP_NoiseEmitter::vfunc_38 subsys=particles
+// @decomp va=0x140ac9890 symbol=NoiseEmitter_MayEmit_AC9890 status=cleaned name=C_OP_NoiseEmitter::vfunc_38 subsys=particles
 extern "C" DECOMP_NOINLINE bool NoiseEmitter_MayEmit_AC9890(const NoiseEmitter* op, const Collection* particles, const EmitterState* state)
 {
     if (!state->active)
@@ -74,7 +75,7 @@ extern "C" DECOMP_NOINLINE bool NoiseEmitter_MayEmit_AC9890(const NoiseEmitter* 
     return true;
 }
 
-// @decomp va=0x140ad4570 symbol=AxisSpin_ReadMask_AD4570 status=matched name=C_OP_AxisSpin::vfunc_8 subsys=particles
+// @decomp va=0x140ad4570 symbol=AxisSpin_ReadMask_AD4570 status=cleaned name=C_OP_AxisSpin::vfunc_8 subsys=particles
 extern "C" DECOMP_NOINLINE u32 AxisSpin_ReadMask_AD4570(const u8* op)
 {
     u32 result = 0;
@@ -84,7 +85,7 @@ extern "C" DECOMP_NOINLINE u32 AxisSpin_ReadMask_AD4570(const u8* op)
     return result;
 }
 
-// @decomp va=0x140ad5460 symbol=ColorInterpolate_Init_AD5460 status=matched name=C_OP_ColorInterpolate::vfunc_1 subsys=particles
+// @decomp va=0x140ad5460 symbol=ColorInterpolate_Init_AD5460 status=cleaned name=C_OP_ColorInterpolate::vfunc_1 subsys=particles
 extern "C" DECOMP_NOINLINE void ColorInterpolate_Init_AD5460(u8* op)
 {
     float* color = reinterpret_cast<float*>(op + 0x84);

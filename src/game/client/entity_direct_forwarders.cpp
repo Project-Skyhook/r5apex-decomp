@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entity forwarding methods: state reset, breakable surface, and particle helpers.
+// ---------------------------------------------------------------------------
+
 extern "C" bool Sub_1405F9600(void* self, void* data); // 0x1405f9600
 extern "C" bool Sub_140617330(void* self, void* data, bool option); // 0x140617330
 extern "C" bool Sub_1408AE4B0(void* self, void* entity, int mask); // 0x1408ae4b0
@@ -22,13 +26,13 @@ extern "C" void Sub_14095B5C0(); // 0x14095b5c0
 extern "C" void Sub_140A36140(); // 0x140a36140
 extern "C" void* Sub_1408EB870(void* data, void* table, const char* key); // 0x1408eb870
 
-// @decomp va=0x1405a9300 symbol=Method_Forward_1405A9300 status=cleaned name=sub_1405a9300 subsys=physics
+// @decomp va=0x1405a9300 symbol=Method_Forward_1405A9300 status=cleaned name=Method_Forward_1405A9300 subsys=physics
 extern "C" DECOMP_NOINLINE void Method_Forward_1405A9300(void* self)
 {
     Sub_1406166B0(self, 0);
 }
 
-// @decomp va=0x1405a9310 symbol=Method_Forward_1405A9310 status=cleaned name=sub_1405a9310 subsys=physics
+// @decomp va=0x1405a9310 symbol=Method_Forward_1405A9310 status=cleaned name=Method_Forward_1405A9310 subsys=physics
 extern "C" DECOMP_NOINLINE void Method_Forward_1405A9310(void* self)
 {
     Sub_140616720(self, 0);
@@ -58,19 +62,19 @@ extern "C" DECOMP_NOINLINE void CClientShadowMgr_Forward_1405CFDB0(void* self)
     Sub_1405D0510(self);
 }
 
-// @decomp va=0x1405f54b0 symbol=Method_Forward_1405F54B0 status=cleaned name=shared_vfunc_5f54b0 subsys=client_entities
+// @decomp va=0x1405f54b0 symbol=Method_Forward_1405F54B0 status=cleaned name=Method_Forward_1405F54B0 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool Method_Forward_1405F54B0(void* self, void* data, bool option)
 {
     return Sub_140617330(self, data, option);
 }
 
-// @decomp va=0x1405f9360 symbol=Method_Forward_1405F9360 status=cleaned name=shared_vfunc_5f9360 subsys=client_entities
+// @decomp va=0x1405f9360 symbol=Method_Forward_1405F9360 status=cleaned name=Method_Forward_1405F9360 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool Method_Forward_1405F9360(void* self, void* data)
 {
     return Sub_1405F9600(self, data);
 }
 
-// @decomp va=0x140622730 symbol=Method_ResetState_140622730 status=matched name=shared_vfunc_622730 subsys=client_entities
+// @decomp va=0x140622730 symbol=Method_ResetState_140622730 status=cleaned name=Method_ResetState subsys=client_entities
 extern "C" DECOMP_NOINLINE void Method_ResetState_140622730(byte* self)
 {
     int& state = *reinterpret_cast<int*>(self + 0x3e0);
@@ -85,7 +89,7 @@ extern "C" DECOMP_NOINLINE int C_BaseViewModel_Forward_140628530(void* self, int
     return Sub_14061A420(self, mode);
 }
 
-// @decomp va=0x140639930 symbol=C_BreakableSurface_GetMode_140639930 status=matched name=C_BreakableSurface::vfunc_98 subsys=client_entities
+// @decomp va=0x140639930 symbol=C_BreakableSurface_GetMode_140639930 status=cleaned name=C_BreakableSurface::vfunc_98 subsys=client_entities
 extern "C" DECOMP_NOINLINE int C_BreakableSurface_GetMode_140639930(byte* self, int mode)
 {
     if (self[0xa48])
@@ -93,7 +97,7 @@ extern "C" DECOMP_NOINLINE int C_BreakableSurface_GetMode_140639930(byte* self, 
     return Sub_14061A420(self, mode);
 }
 
-// @decomp va=0x140736b40 symbol=CLegacyParticleEffect_Forward_140736B40 status=matched name=CLegacyParticleEffect::vfunc_11 subsys=client_entities
+// @decomp va=0x140736b40 symbol=CLegacyParticleEffect_Forward_140736B40 status=cleaned name=CLegacyParticleEffect::vfunc_11 subsys=client_entities
 extern "C" DECOMP_NOINLINE void CLegacyParticleEffect_Forward_140736B40(byte* self, float value)
 {
     Sub_14072CAD0(self + 0x10, value);
@@ -105,7 +109,7 @@ extern "C" DECOMP_NOINLINE void C_CollisionProperty_Forward_1407F13C0(void* self
     Sub_1407F1400(self, mins, maxs);
 }
 
-// @decomp va=0x140867e00 symbol=Method_ReadBool_140867E00 status=matched name=sub_140867e00 subsys=client_entities
+// @decomp va=0x140867e00 symbol=Method_ReadBool_140867E00 status=cleaned name=Method_ReadBool subsys=client_entities
 extern "C" DECOMP_NOINLINE bool Method_ReadBool_140867E00(byte* self, const char* key)
 {
     void** table = *reinterpret_cast<void***>(self + 0x2248);
@@ -113,7 +117,7 @@ extern "C" DECOMP_NOINLINE bool Method_ReadBool_140867E00(byte* self, const char
     return Sub_1408EB610(data, *table, key);
 }
 
-// @decomp va=0x140867e20 symbol=Method_ReadInteger_140867E20 status=matched name=sub_140867e20 subsys=client_entities
+// @decomp va=0x140867e20 symbol=Method_ReadInteger_140867E20 status=cleaned name=Method_ReadInteger subsys=client_entities
 extern "C" DECOMP_NOINLINE int Method_ReadInteger_140867E20(byte* self, const char* key)
 {
     void** table = *reinterpret_cast<void***>(self + 0x2248);
@@ -121,7 +125,7 @@ extern "C" DECOMP_NOINLINE int Method_ReadInteger_140867E20(byte* self, const ch
     return Sub_1408EB6A0(data, *table, key);
 }
 
-// @decomp va=0x140867e40 symbol=Method_ReadFloat_140867E40 status=matched name=sub_140867e40 subsys=client_entities
+// @decomp va=0x140867e40 symbol=Method_ReadFloat_140867E40 status=cleaned name=Method_ReadFloat subsys=client_entities
 extern "C" DECOMP_NOINLINE float Method_ReadFloat_140867E40(byte* self, const char* key)
 {
     void** table = *reinterpret_cast<void***>(self + 0x2248);
@@ -129,7 +133,7 @@ extern "C" DECOMP_NOINLINE float Method_ReadFloat_140867E40(byte* self, const ch
     return Sub_1408EB730(data, *table, key);
 }
 
-// @decomp va=0x140867e90 symbol=Method_ReadPointer_140867E90 status=matched name=sub_140867e90 subsys=client_entities
+// @decomp va=0x140867e90 symbol=Method_ReadPointer_140867E90 status=cleaned name=Method_ReadPointer subsys=client_entities
 extern "C" DECOMP_NOINLINE void* Method_ReadPointer_140867E90(byte* self, const char* key)
 {
     void** table = *reinterpret_cast<void***>(self + 0x2248);
@@ -143,13 +147,13 @@ extern "C" DECOMP_NOINLINE void C_ScriptMover_Forward_140892550(void* self, int 
     Sub_1405F5FC0(self, updateType);
 }
 
-// @decomp va=0x1408a35d0 symbol=Method_Forward_1408A35D0 status=cleaned name=sub_1408a35d0 subsys=client_entities
+// @decomp va=0x1408a35d0 symbol=Method_Forward_1408A35D0 status=cleaned name=Method_Forward_1408A35D0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void Method_Forward_1408A35D0()
 {
     Sub_1408A31B0();
 }
 
-// @decomp va=0x1408aea80 symbol=CTraceFilterEntityIgnoreOther_Client_ShouldHitEntity_1408AEA80 status=matched name=CTraceFilterEntityIgnoreOther_Client::vfunc_1 subsys=client_entities
+// @decomp va=0x1408aea80 symbol=CTraceFilterEntityIgnoreOther_Client_ShouldHitEntity_1408AEA80 status=cleaned name=CTraceFilterEntityIgnoreOther_Client::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool CTraceFilterEntityIgnoreOther_Client_ShouldHitEntity_1408AEA80(byte* self, void* entity, int mask)
 {
     if (entity == *reinterpret_cast<void**>(self + 0xe8))
@@ -157,13 +161,13 @@ extern "C" DECOMP_NOINLINE bool CTraceFilterEntityIgnoreOther_Client_ShouldHitEn
     return Sub_1408AE4B0(self, entity, mask);
 }
 
-// @decomp va=0x1408cedb0 symbol=Method_Forward_1408CEDB0 status=cleaned name=sub_1408cedb0 subsys=client_entities
+// @decomp va=0x1408cedb0 symbol=Method_Forward_1408CEDB0 status=cleaned name=Method_Forward_1408CEDB0 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool Method_Forward_1408CEDB0(void* self, void* other, int index, int count, int flags)
 {
     return Sub_1409C8040(self, other, index, count, flags);
 }
 
-// @decomp va=0x1409122f0 symbol=Method_Forward_1409122F0 status=cleaned name=sub_1409122f0 subsys=client_entities
+// @decomp va=0x1409122f0 symbol=Method_Forward_1409122F0 status=cleaned name=Method_Forward_1409122F0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void Method_Forward_1409122F0()
 {
     Sub_140912A40();

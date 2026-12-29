@@ -2,6 +2,10 @@
 #include <intrin.h>
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entity factory: derived client entity constructor thunks.
+// ---------------------------------------------------------------------------
+
 namespace ClientFactoryDerived
 {
 struct Allocator
@@ -249,7 +253,7 @@ extern "C" void* g_table_1414B0B40;
 extern "C" void* g_table_1414B0C60;
 extern "C" void* g_table_1414B29F8;
 
-// @decomp va=0x140614b10 symbol=CreateDerivedClient_140614B10 status=matched name=sub_140614b10 subsys=client_entities
+// @decomp va=0x140614b10 symbol=CreateDerivedClient_140614B10 status=cleaned name=CreateDerivedClient_140614B10 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140614B10(int index, int serial)
 {
     void* storage = Allocate(0xa00);
@@ -265,7 +269,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140614B10(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x140626030 symbol=CreateDerivedClient_140626030 status=matched name=sub_140626030 subsys=client_entities
+// @decomp va=0x140626030 symbol=CreateDerivedClient_140626030 status=cleaned name=CreateDerivedClient_140626030 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140626030(int index, int serial)
 {
     void* storage = Allocate(0xa80);
@@ -281,7 +285,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140626030(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x14062f320 symbol=CreateDerivedClient_14062F320 status=matched name=sub_14062f320 subsys=client_entities
+// @decomp va=0x14062f320 symbol=CreateDerivedClient_14062F320 status=cleaned name=CreateDerivedClient_14062F320 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14062F320(int index, int serial)
 {
     void* storage = Allocate(0xa40);
@@ -297,7 +301,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14062F320(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1406310a0 symbol=CreateDerivedClient_1406310A0 status=matched name=sub_1406310a0 subsys=client_entities
+// @decomp va=0x1406310a0 symbol=CreateDerivedClient_1406310A0 status=cleaned name=CreateDerivedClient_1406310A0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406310A0(int index, int serial)
 {
     void* storage = Allocate(0xb80);
@@ -314,7 +318,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406310A0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x14063afc0 symbol=CreateDerivedClient_14063AFC0 status=matched name=sub_14063afc0 subsys=client_entities
+// @decomp va=0x14063afc0 symbol=CreateDerivedClient_14063AFC0 status=cleaned name=CreateDerivedClient_14063AFC0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14063AFC0(int index, int serial)
 {
     void* storage = Allocate(0xa80);
@@ -330,7 +334,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14063AFC0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x14063bec0 symbol=CreateDerivedClient_14063BEC0 status=matched name=sub_14063bec0 subsys=client_entities
+// @decomp va=0x14063bec0 symbol=CreateDerivedClient_14063BEC0 status=cleaned name=CreateDerivedClient_14063BEC0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14063BEC0(int index, int serial)
 {
     void* storage = Allocate(0xa40);
@@ -346,7 +350,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14063BEC0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x14063d570 symbol=CreateDerivedClient_14063D570 status=matched name=sub_14063d570 subsys=client_entities
+// @decomp va=0x14063d570 symbol=CreateDerivedClient_14063D570 status=cleaned name=CreateDerivedClient_14063D570 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14063D570(int index, int serial)
 {
     void* storage = Allocate(0xb80);
@@ -362,7 +366,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14063D570(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x140647c90 symbol=CreateDerivedClient_140647C90 status=matched name=sub_140647c90 subsys=client_entities
+// @decomp va=0x140647c90 symbol=CreateDerivedClient_140647C90 status=cleaned name=CreateDerivedClient_140647C90 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140647C90(int index, int serial)
 {
     void* storage = Allocate(0xa40);
@@ -378,7 +382,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140647C90(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1406486f0 symbol=CreateDerivedClient_1406486F0 status=matched name=sub_1406486f0 subsys=client_entities
+// @decomp va=0x1406486f0 symbol=CreateDerivedClient_1406486F0 status=cleaned name=CreateDerivedClient_1406486F0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406486F0(int index, int serial)
 {
     void* storage = Allocate(0x13c0);
@@ -400,7 +404,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406486F0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x140691180 symbol=CreateDerivedClient_140691180 status=matched name=sub_140691180 subsys=client_entities
+// @decomp va=0x140691180 symbol=CreateDerivedClient_140691180 status=cleaned name=CreateDerivedClient_140691180 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140691180(int index, int serial)
 {
     void* storage = Allocate(0x1340);
@@ -416,7 +420,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140691180(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x140696490 symbol=CreateDerivedClient_140696490 status=matched name=sub_140696490 subsys=client_entities
+// @decomp va=0x140696490 symbol=CreateDerivedClient_140696490 status=cleaned name=CreateDerivedClient_140696490 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140696490(int index, int serial)
 {
     void* storage = Allocate(0x1380);
@@ -432,7 +436,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140696490(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1406967e0 symbol=CreateDerivedClient_1406967E0 status=matched name=sub_1406967e0 subsys=client_entities
+// @decomp va=0x1406967e0 symbol=CreateDerivedClient_1406967E0 status=cleaned name=CreateDerivedClient_1406967E0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406967E0(int index, int serial)
 {
     void* storage = Allocate(0x1380);
@@ -449,7 +453,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406967E0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1406cafc0 symbol=CreateDerivedClient_1406CAFC0 status=matched name=sub_1406cafc0 subsys=client_entities
+// @decomp va=0x1406cafc0 symbol=CreateDerivedClient_1406CAFC0 status=cleaned name=CreateDerivedClient_1406CAFC0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406CAFC0(int index, int serial)
 {
     void* storage = Allocate(0xa40);
@@ -466,7 +470,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406CAFC0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1406d6ee0 symbol=CreateDerivedClient_1406D6EE0 status=matched name=sub_1406d6ee0 subsys=client_entities
+// @decomp va=0x1406d6ee0 symbol=CreateDerivedClient_1406D6EE0 status=cleaned name=CreateDerivedClient_1406D6EE0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406D6EE0(int index, int serial)
 {
     void* storage = Allocate(0xa80);
@@ -482,7 +486,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406D6EE0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1406d8b50 symbol=CreateDerivedClient_1406D8B50 status=matched name=sub_1406d8b50 subsys=client_entities
+// @decomp va=0x1406d8b50 symbol=CreateDerivedClient_1406D8B50 status=cleaned name=CreateDerivedClient_1406D8B50 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406D8B50(int index, int serial)
 {
     void* storage = Allocate(0xa40);
@@ -498,7 +502,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406D8B50(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1406d8c90 symbol=CreateDerivedClient_1406D8C90 status=matched name=sub_1406d8c90 subsys=client_entities
+// @decomp va=0x1406d8c90 symbol=CreateDerivedClient_1406D8C90 status=cleaned name=CreateDerivedClient_1406D8C90 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406D8C90(int index, int serial)
 {
     void* storage = Allocate(0xa80);
@@ -514,7 +518,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406D8C90(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1406e5390 symbol=CreateDerivedClient_1406E5390 status=matched name=sub_1406e5390 subsys=client_entities
+// @decomp va=0x1406e5390 symbol=CreateDerivedClient_1406E5390 status=cleaned name=CreateDerivedClient_1406E5390 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406E5390(int index, int serial)
 {
     void* storage = Allocate(0xa40);
@@ -530,7 +534,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1406E5390(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1407e8ca0 symbol=CreateDerivedClient_1407E8CA0 status=matched name=sub_1407e8ca0 subsys=animation
+// @decomp va=0x1407e8ca0 symbol=CreateDerivedClient_1407E8CA0 status=cleaned name=CreateDerivedClient_1407E8CA0 subsys=animation
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1407E8CA0(int index, int serial)
 {
     void* storage = Allocate(0xa00);
@@ -546,7 +550,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1407E8CA0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1408019f0 symbol=CreateDerivedClient_1408019F0 status=matched name=sub_1408019f0 subsys=client_entities
+// @decomp va=0x1408019f0 symbol=CreateDerivedClient_1408019F0 status=cleaned name=CreateDerivedClient_1408019F0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408019F0(int index, int serial)
 {
     void* storage = Allocate(0xa00);
@@ -562,7 +566,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408019F0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x140801ad0 symbol=CreateDerivedClient_140801AD0 status=matched name=sub_140801ad0 subsys=client_entities
+// @decomp va=0x140801ad0 symbol=CreateDerivedClient_140801AD0 status=cleaned name=CreateDerivedClient_140801AD0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140801AD0()
 {
     void* storage = Allocate(0xa00);
@@ -577,7 +581,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140801AD0()
     return nullptr;
 }
 
-// @decomp va=0x1408871b0 symbol=CreateDerivedClient_1408871B0 status=matched name=sub_1408871b0 subsys=client_entities
+// @decomp va=0x1408871b0 symbol=CreateDerivedClient_1408871B0 status=cleaned name=CreateDerivedClient_1408871B0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408871B0(int index, int serial)
 {
     void* storage = Allocate(0xd00);
@@ -599,7 +603,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408871B0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1408877a0 symbol=CreateDerivedClient_1408877A0 status=matched name=sub_1408877a0 subsys=client_entities
+// @decomp va=0x1408877a0 symbol=CreateDerivedClient_1408877A0 status=cleaned name=CreateDerivedClient_1408877A0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408877A0(int index, int serial)
 {
     void* storage = Allocate(0xd00);
@@ -623,7 +627,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408877A0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x140887e40 symbol=CreateDerivedClient_140887E40 status=matched name=sub_140887e40 subsys=client_entities
+// @decomp va=0x140887e40 symbol=CreateDerivedClient_140887E40 status=cleaned name=CreateDerivedClient_140887E40 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140887E40(int index, int serial)
 {
     void* storage = Allocate(0xcc0);
@@ -645,7 +649,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140887E40(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1408884d0 symbol=CreateDerivedClient_1408884D0 status=matched name=sub_1408884d0 subsys=client_entities
+// @decomp va=0x1408884d0 symbol=CreateDerivedClient_1408884D0 status=cleaned name=CreateDerivedClient_1408884D0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408884D0(int index, int serial)
 {
     void* storage = Allocate(0xc80);
@@ -666,7 +670,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408884D0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x140895ae0 symbol=CreateDerivedClient_140895AE0 status=matched name=sub_140895ae0 subsys=client_entities
+// @decomp va=0x140895ae0 symbol=CreateDerivedClient_140895AE0 status=cleaned name=CreateDerivedClient_140895AE0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140895AE0(int index, int serial)
 {
     void* storage = Allocate(0x1580);
@@ -682,7 +686,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140895AE0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x140897170 symbol=CreateDerivedClient_140897170 status=matched name=sub_140897170 subsys=client_entities
+// @decomp va=0x140897170 symbol=CreateDerivedClient_140897170 status=cleaned name=CreateDerivedClient_140897170 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140897170(int index, int serial)
 {
     void* storage = Allocate(0x1040);
@@ -698,7 +702,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140897170(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1408972c0 symbol=CreateDerivedClient_1408972C0 status=matched name=sub_1408972c0 subsys=client_entities
+// @decomp va=0x1408972c0 symbol=CreateDerivedClient_1408972C0 status=cleaned name=CreateDerivedClient_1408972C0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408972C0()
 {
     void* storage = Allocate(0x1040);
@@ -713,7 +717,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408972C0()
     return nullptr;
 }
 
-// @decomp va=0x1408a3cf0 symbol=CreateDerivedClient_1408A3CF0 status=matched name=sub_1408a3cf0 subsys=client_entities
+// @decomp va=0x1408a3cf0 symbol=CreateDerivedClient_1408A3CF0 status=cleaned name=CreateDerivedClient_1408A3CF0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408A3CF0(int index, int serial)
 {
     void* storage = Allocate(0xb00);
@@ -739,7 +743,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408A3CF0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1408a5580 symbol=CreateDerivedClient_1408A5580 status=matched name=sub_1408a5580 subsys=client_entities
+// @decomp va=0x1408a5580 symbol=CreateDerivedClient_1408A5580 status=cleaned name=CreateDerivedClient_1408A5580 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408A5580(int index, int serial)
 {
     void* storage = Allocate(0xac0);
@@ -761,7 +765,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1408A5580(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x14091d280 symbol=CreateDerivedClient_14091D280 status=matched name=sub_14091d280 subsys=client_entities
+// @decomp va=0x14091d280 symbol=CreateDerivedClient_14091D280 status=cleaned name=CreateDerivedClient_14091D280 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14091D280(int index, int serial)
 {
     void* storage = Allocate(0x1300);
@@ -777,7 +781,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_14091D280(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x140951150 symbol=CreateDerivedClient_140951150 status=matched name=sub_140951150 subsys=hud_and_rui
+// @decomp va=0x140951150 symbol=CreateDerivedClient_140951150 status=cleaned name=CreateDerivedClient_140951150 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140951150(int index, int serial)
 {
     void* storage = Allocate(0xa40);
@@ -797,7 +801,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140951150(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x140951870 symbol=CreateDerivedClient_140951870 status=matched name=sub_140951870 subsys=hud_and_rui
+// @decomp va=0x140951870 symbol=CreateDerivedClient_140951870 status=cleaned name=CreateDerivedClient_140951870 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140951870(int index, int serial)
 {
     void* storage = Allocate(0xa40);
@@ -813,7 +817,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_140951870(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1409d63b0 symbol=CreateDerivedClient_1409D63B0 status=matched name=sub_1409d63b0 subsys=weapons_and_combat
+// @decomp va=0x1409d63b0 symbol=CreateDerivedClient_1409D63B0 status=cleaned name=CreateDerivedClient_1409D63B0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1409D63B0(int index, int serial)
 {
     void* storage = Allocate(0x1340);
@@ -834,7 +838,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1409D63B0(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1409e3020 symbol=CreateDerivedClient_1409E3020 status=matched name=sub_1409e3020 subsys=weapons_and_combat
+// @decomp va=0x1409e3020 symbol=CreateDerivedClient_1409E3020 status=cleaned name=CreateDerivedClient_1409E3020 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1409E3020(int index, int serial)
 {
     void* storage = Allocate(0x2800);
@@ -847,7 +851,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1409E3020(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1409fec10 symbol=CreateDerivedClient_1409FEC10 status=matched name=sub_1409fec10 subsys=weapons_and_combat
+// @decomp va=0x1409fec10 symbol=CreateDerivedClient_1409FEC10 status=cleaned name=CreateDerivedClient_1409FEC10 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1409FEC10(int index, int serial)
 {
     void* storage = Allocate(0x2840);
@@ -863,7 +867,7 @@ extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1409FEC10(int index, int se
     return nullptr;
 }
 
-// @decomp va=0x1409fed60 symbol=CreateDerivedClient_1409FED60 status=matched name=sub_1409fed60 subsys=weapons_and_combat
+// @decomp va=0x1409fed60 symbol=CreateDerivedClient_1409FED60 status=cleaned name=CreateDerivedClient_1409FED60 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CreateDerivedClient_1409FED60()
 {
     void* storage = Allocate(0x2840);

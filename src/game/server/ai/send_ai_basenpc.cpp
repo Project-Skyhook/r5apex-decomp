@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_AI_BaseNPC.
 #include "tier0/platform.h"
 
 namespace Send_DT_AI_BaseNPC
@@ -176,7 +177,7 @@ extern "C" Table SendTable_1427C3240;
 }
 using namespace Send_DT_AI_BaseNPC;
 
-// @decomp va=0x140eb5a10 symbol=SendInit_DT_AI_BaseNPC status=matched name=sub_140eb5a10 subsys=ai_and_nav
+// @decomp va=0x140eb5a10 symbol=SendInit_DT_AI_BaseNPC status=cleaned name=DT_AI_BaseNPC::InitSendTable subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SendInit_DT_AI_BaseNPC()
 {
     static Property props[] = {

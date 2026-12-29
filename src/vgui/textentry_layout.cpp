@@ -1,4 +1,5 @@
 // @decomp-flags /Od /GA
+// vgui::TextEntry resize handling, character write, and punctuation check helpers
 #include "tier0/platform.h"
 
 namespace TextLayout
@@ -37,7 +38,7 @@ extern "C" void Recalculate_1404F85D0(TextEntry*);
 extern "C" const u16 Punctuation_14171D100[];
 extern "C" int Length_14047C3B0(const u16*);
 
-// @decomp va=0x1404f0360 symbol=TextEntry_OnResize status=matched name=shared_vfunc_4f0360 subsys=vgui_and_input
+// @decomp va=0x1404f0360 symbol=TextEntry_OnResize status=cleaned name=shared_vfunc_4f0360 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_OnResize(TextEntry* self, int width, int height)
 {
     PanelSize_1404A93C0(self, width, height);
@@ -51,7 +52,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_OnResize(TextEntry* self, int width, i
     self->methods->invalidate(self, false, false);
 }
 
-// @decomp va=0x1404f08c0 symbol=TextEntry_WriteCharacter status=matched name=shared_vfunc_4f08c0 subsys=vgui_and_input
+// @decomp va=0x1404f08c0 symbol=TextEntry_WriteCharacter status=cleaned name=shared_vfunc_4f08c0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_WriteCharacter(TextEntry* self, u16 ch, int index)
 {
     if (ch == '\n' || ch == 0)
@@ -69,7 +70,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_WriteCharacter(TextEntry* self, u16 ch
     self->dirty = true;
 }
 
-// @decomp va=0x1404f05e0 symbol=TextEntry_IsPunctuation status=matched name=sub_1404f05e0 subsys=vgui_and_input
+// @decomp va=0x1404f05e0 symbol=TextEntry_IsPunctuation status=cleaned name=TextEntry_IsPunctuation subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool TextEntry_IsPunctuation(u16 ch)
 {
     static int count = Length_14047C3B0(Punctuation_14171D100);

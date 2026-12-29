@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable initializer for DT_PortalPointPush.
 #include "tier0/platform.h"
 
 namespace Send_DT_PortalPointPush
@@ -128,7 +129,7 @@ extern "C" Table SendTable_1427C5FF0;
 }
 using namespace Send_DT_PortalPointPush;
 
-// @decomp va=0x140f81cf0 symbol=SendInit_DT_PortalPointPush status=matched name=sub_140f81cf0 subsys=weapons_and_combat
+// @decomp va=0x140f81cf0 symbol=SendInit_DT_PortalPointPush status=cleaned name=SendInit_DT_PortalPointPush subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_PortalPointPush()
 {
     static Property props[] = {

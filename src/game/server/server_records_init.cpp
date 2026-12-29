@@ -1,4 +1,5 @@
 // @decomp-flags /volatile:iso
+// Initialization and reset helpers for server record state blocks.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -104,7 +105,7 @@ extern "C"
 static void ServerRecords_Reset(ServerRecords* state);
 }
 
-// @decomp va=0x140d8eaf0 symbol=ServerRecords_Reset status=matched name=sub_140d8eaf0 subsys=server_and_world
+// @decomp va=0x140d8eaf0 symbol=ServerRecords_Reset status=cleaned name=ServerRecords_Reset subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ServerRecords_Reset(ServerRecords* state)
 {
     volatile ServerRecords& s = *state;
@@ -136,7 +137,7 @@ extern "C" DECOMP_NOINLINE void ServerRecords_Reset(ServerRecords* state)
     s.last = 0;
 }
 
-// @decomp va=0x140d8e640 symbol=ServerRecords_Init status=matched name=sub_140d8e640 subsys=server_and_world
+// @decomp va=0x140d8e640 symbol=ServerRecords_Init status=cleaned name=ServerRecords_Init subsys=server_and_world
 extern "C" DECOMP_NOINLINE ServerRecords* ServerRecords_Init(ServerRecords* state)
 {
     volatile ServerRecords& s = *state;

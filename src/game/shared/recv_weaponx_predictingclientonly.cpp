@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Client RecvTable initializer for DT_WeaponX_PredictingClientOnly.
 #include "tier0/platform.h"
 
 namespace Receive_DT_WeaponX_PredictingClientOnly
@@ -85,7 +86,7 @@ extern "C" Table Recv_142345780;
 }
 using namespace Receive_DT_WeaponX_PredictingClientOnly;
 
-// @decomp va=0x140a2a860 symbol=Init_DT_WeaponX_PredictingClientOnly status=matched name=sub_140a2a860 subsys=weapons_and_combat
+// @decomp va=0x140a2a860 symbol=Init_DT_WeaponX_PredictingClientOnly status=cleaned name=Init_DT_WeaponX_PredictingClientOnly subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int Init_DT_WeaponX_PredictingClientOnly()
 {
     Recv_142345780.size = 0x6440;

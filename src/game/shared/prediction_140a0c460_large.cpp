@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Prediction typedescription map for C_Zipline per-frame physics arrays (6 fields).
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -68,7 +69,7 @@ extern "C" DataMap g_DataMap_1417239D0;
 }
 using namespace Prediction_140A0C460;
 
-// @decomp va=0x140a0c460 symbol=GetPredictionMap_140A0C460 status=matched name=PredMapInit<C_Zipline> subsys=weapons_and_combat
+// @decomp va=0x140a0c460 symbol=GetPredictionMap_140A0C460 status=cleaned name=PredMapInit<C_Zipline> subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_140A0C460()
 {
     static TypeDesc fields[] = {

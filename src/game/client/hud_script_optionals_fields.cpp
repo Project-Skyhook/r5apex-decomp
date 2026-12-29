@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client HUD script bindings: optional-argument field appliers.
+// ---------------------------------------------------------------------------
+
 using namespace ScriptBinding;
 
 extern "C" const SQTypeTag g_hudElementType_142337A70;
@@ -7,7 +11,7 @@ extern "C" const char g_invalidHudElement_141499160[];
 
 extern "C" void HudApply_140983FD0(void*, const float*);
 
-// @decomp va=0x1409ba0c0 symbol=SQ_HudApply_1409BA0C0 status=matched name=sub_1409ba0c0 subsys=hud_and_rui
+// @decomp va=0x1409ba0c0 symbol=SQ_HudApply_1409BA0C0 status=cleaned name=SQ_HudApply_1409BA0C0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudApply_1409BA0C0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -20,7 +24,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudApply_1409BA0C0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x1409bc0c0 symbol=SQ_HudApply_1409BC0C0 status=matched name=sub_1409bc0c0 subsys=hud_and_rui
+// @decomp va=0x1409bc0c0 symbol=SQ_HudApply_1409BC0C0 status=cleaned name=SQ_HudApply_1409BC0C0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudApply_1409BC0C0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -40,7 +44,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudApply_1409BC0C0(VM* vm)
 
 extern "C" float HudMethod_1409830E0(void*);
 
-// @decomp va=0x1409b85b0 symbol=SQ_HudApply_1409B85B0 status=matched name=sub_1409b85b0 subsys=hud_and_rui
+// @decomp va=0x1409b85b0 symbol=SQ_HudApply_1409B85B0 status=cleaned name=SQ_HudApply_1409B85B0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudApply_1409B85B0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -62,7 +66,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudApply_1409B85B0(VM* vm)
 
 extern "C" float HudMethod_1409851E0(void*);
 
-// @decomp va=0x1409b9bc0 symbol=SQ_HudApply_1409B9BC0 status=matched name=sub_1409b9bc0 subsys=hud_and_rui
+// @decomp va=0x1409b9bc0 symbol=SQ_HudApply_1409B9BC0 status=cleaned name=SQ_HudApply_1409B9BC0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudApply_1409B9BC0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -84,7 +88,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudApply_1409B9BC0(VM* vm)
 
 extern "C" float HudMethod_140985130(void*);
 
-// @decomp va=0x1409b9ca0 symbol=SQ_HudApply_1409B9CA0 status=matched name=sub_1409b9ca0 subsys=hud_and_rui
+// @decomp va=0x1409b9ca0 symbol=SQ_HudApply_1409B9CA0 status=cleaned name=SQ_HudApply_1409B9CA0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudApply_1409B9CA0(VM* vm)
 {
     const Value* __restrict args = vm->args;

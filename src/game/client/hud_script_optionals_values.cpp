@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client HUD script bindings: multi-value setters, mode setters, and handle readers.
+// ---------------------------------------------------------------------------
+
 using namespace ScriptBinding;
 
 extern "C" const SQTypeTag g_hudElementType_142337A70;
@@ -22,7 +26,7 @@ static FORCEINLINE u8* HudData(void* instance)
 
 extern "C" void HudMethod_1409802F0(void*, float, float, float, float);
 
-// @decomp va=0x1409baa10 symbol=SQ_HudSet_1409BAA10 status=matched name=sub_1409baa10 subsys=hud_and_rui
+// @decomp va=0x1409baa10 symbol=SQ_HudSet_1409BAA10 status=cleaned name=SQ_HudSet_1409BAA10 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BAA10(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -45,7 +49,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BAA10(VM* vm)
 
 extern "C" void HudMethod_140980850(void*, float, float, float, float);
 
-// @decomp va=0x1409bc340 symbol=SQ_HudSet_1409BC340 status=matched name=sub_1409bc340 subsys=hud_and_rui
+// @decomp va=0x1409bc340 symbol=SQ_HudSet_1409BC340 status=cleaned name=SQ_HudSet_1409BC340 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BC340(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -68,7 +72,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BC340(VM* vm)
 
 extern "C" void HudMethod_140980910(void*, float, float, float, float);
 
-// @decomp va=0x1409bc430 symbol=SQ_HudSet_1409BC430 status=matched name=sub_1409bc430 subsys=hud_and_rui
+// @decomp va=0x1409bc430 symbol=SQ_HudSet_1409BC430 status=cleaned name=SQ_HudSet_1409BC430 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BC430(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -91,7 +95,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BC430(VM* vm)
 
 extern "C" void HudMethod_140980790(void*, float, float, float, float);
 
-// @decomp va=0x1409bc520 symbol=SQ_HudSet_1409BC520 status=matched name=sub_1409bc520 subsys=hud_and_rui
+// @decomp va=0x1409bc520 symbol=SQ_HudSet_1409BC520 status=cleaned name=SQ_HudSet_1409BC520 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BC520(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -114,7 +118,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BC520(VM* vm)
 
 extern "C" void HudMethod_140984D60(void*, float, float);
 
-// @decomp va=0x1409b9ec0 symbol=SQ_HudSet_1409B9EC0 status=matched name=sub_1409b9ec0 subsys=hud_and_rui
+// @decomp va=0x1409b9ec0 symbol=SQ_HudSet_1409B9EC0 status=cleaned name=SQ_HudSet_1409B9EC0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409B9EC0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -135,7 +139,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409B9EC0(VM* vm)
 
 extern "C" void HudMethod_14097FA60(void*, float, float);
 
-// @decomp va=0x1409bb0f0 symbol=SQ_HudSet_1409BB0F0 status=matched name=sub_1409bb0f0 subsys=hud_and_rui
+// @decomp va=0x1409bb0f0 symbol=SQ_HudSet_1409BB0F0 status=cleaned name=SQ_HudSet_1409BB0F0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BB0F0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -156,7 +160,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BB0F0(VM* vm)
 
 extern "C" void HudMethod_14097FB70(void*, float, float, float);
 
-// @decomp va=0x1409bb020 symbol=SQ_HudSet_1409BB020 status=matched name=sub_1409bb020 subsys=hud_and_rui
+// @decomp va=0x1409bb020 symbol=SQ_HudSet_1409BB020 status=cleaned name=SQ_HudSet_1409BB020 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BB020(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -178,7 +182,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BB020(VM* vm)
 
 extern "C" void HudMethod_1409809D0(void*, float, float, float);
 
-// @decomp va=0x1409bc270 symbol=SQ_HudSet_1409BC270 status=matched name=sub_1409bc270 subsys=hud_and_rui
+// @decomp va=0x1409bc270 symbol=SQ_HudSet_1409BC270 status=cleaned name=SQ_HudSet_1409BC270 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BC270(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -200,7 +204,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BC270(VM* vm)
 
 extern "C" void HudMethod_140981580(void*, int, int);
 
-// @decomp va=0x1409bbae0 symbol=SQ_HudSet_1409BBAE0 status=matched name=sub_1409bbae0 subsys=hud_and_rui
+// @decomp va=0x1409bbae0 symbol=SQ_HudSet_1409BBAE0 status=cleaned name=SQ_HudSet_1409BBAE0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BBAE0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -223,7 +227,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BBAE0(VM* vm)
 
 extern "C" void HudMethod_140982DA0(void*, int, int);
 
-// @decomp va=0x1409bbc70 symbol=SQ_HudSet_1409BBC70 status=matched name=sub_1409bbc70 subsys=hud_and_rui
+// @decomp va=0x1409bbc70 symbol=SQ_HudSet_1409BBC70 status=cleaned name=SQ_HudSet_1409BBC70 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BBC70(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -246,7 +250,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BBC70(VM* vm)
 
 extern "C" void HudMethod_140985CB0(void*, float, float, float, int);
 
-// @decomp va=0x1409b9160 symbol=SQ_HudSet_1409B9160 status=matched name=sub_1409b9160 subsys=hud_and_rui
+// @decomp va=0x1409b9160 symbol=SQ_HudSet_1409B9160 status=cleaned name=SQ_HudSet_1409B9160 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409B9160(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -267,7 +271,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409B9160(VM* vm)
 
 extern "C" void HudMethod_140985320(void*, int, int, float, int);
 
-// @decomp va=0x1409b9220 symbol=SQ_HudSet_1409B9220 status=matched name=sub_1409b9220 subsys=hud_and_rui
+// @decomp va=0x1409b9220 symbol=SQ_HudSet_1409B9220 status=cleaned name=SQ_HudSet_1409B9220 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409B9220(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -289,7 +293,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409B9220(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x1409ba680 symbol=SQ_HudSet_1409BA680 status=matched name=sub_1409ba680 subsys=hud_and_rui
+// @decomp va=0x1409ba680 symbol=SQ_HudSet_1409BA680 status=cleaned name=SQ_HudSet_1409BA680 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BA680(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -307,7 +311,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BA680(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x1409bc610 symbol=SQ_HudSet_1409BC610 status=matched name=sub_1409bc610 subsys=hud_and_rui
+// @decomp va=0x1409bc610 symbol=SQ_HudSet_1409BC610 status=cleaned name=SQ_HudSet_1409BC610 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BC610(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -332,7 +336,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BC610(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x1409bc710 symbol=SQ_HudSet_1409BC710 status=matched name=sub_1409bc710 subsys=hud_and_rui
+// @decomp va=0x1409bc710 symbol=SQ_HudSet_1409BC710 status=cleaned name=SQ_HudSet_1409BC710 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BC710(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -353,7 +357,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BC710(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x1409bd6e0 symbol=SQ_HudSet_1409BD6E0 status=matched name=sub_1409bd6e0 subsys=hud_and_rui
+// @decomp va=0x1409bd6e0 symbol=SQ_HudSet_1409BD6E0 status=cleaned name=SQ_HudSet_1409BD6E0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BD6E0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -375,7 +379,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSet_1409BD6E0(VM* vm)
 extern "C" const char g_badHudMode_141498DB8[];
 extern "C" void HudReportError_1408DDB70(const char*, ...);
 
-// @decomp va=0x1409bc7d0 symbol=SQ_HudSetMode_1409BC7D0 status=matched name=sub_1409bc7d0 subsys=hud_and_rui
+// @decomp va=0x1409bc7d0 symbol=SQ_HudSetMode_1409BC7D0 status=cleaned name=SQ_HudSetMode subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudSetMode_1409BC7D0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -399,7 +403,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudSetMode_1409BC7D0(VM* vm)
 extern "C" void* HudMethod_140984920(void*, int);
 extern "C" void SQ_PushHandle_1405A8FB0(VM*, void*);
 
-// @decomp va=0x1409b9620 symbol=SQ_HudReadHandle_1409B9620 status=matched name=sub_1409b9620 subsys=hud_and_rui
+// @decomp va=0x1409b9620 symbol=SQ_HudReadHandle_1409B9620 status=cleaned name=SQ_HudReadHandle subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int SQ_HudReadHandle_1409B9620(VM* vm)
 {
     const Value* __restrict args = vm->args;

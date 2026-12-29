@@ -1,6 +1,10 @@
 // @decomp-flags /volatile:iso
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client input helper: CInput::ResetMouse state and slot reset.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 #pragma pack(push, 4)
@@ -39,7 +43,7 @@ struct Input
 #pragma pack(pop)
 }
 
-// @decomp va=0x1407049e0 symbol=CInput_ResetMouse_1407049E0 status=matched name=CInput::ResetMouse subsys=client_entities
+// @decomp va=0x1407049e0 symbol=CInput_ResetMouse_1407049E0 status=cleaned name=CInput::ResetMouse subsys=client_entities
 extern "C" DECOMP_NOINLINE void CInput_ResetMouse_1407049E0(Input* input)
 {
     input->buttons[0] = 0;

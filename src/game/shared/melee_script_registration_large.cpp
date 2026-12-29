@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Squirrel function registration for PlayerMelee lunge and cone-visibility traces.
 #include "tier0/platform.h"
 
 namespace CombatScript
@@ -50,7 +51,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x1409dd1a0 symbol=PlayerMelee_RegisterScriptFunctions_1409DD1A0 status=matched name=sub_1409dd1a0 subsys=weapons_and_combat
+// @decomp va=0x1409dd1a0 symbol=PlayerMelee_RegisterScriptFunctions_1409DD1A0 status=cleaned name=PlayerMelee_RegisterScriptFunctions_1409DD1A0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void PlayerMelee_RegisterScriptFunctions_1409DD1A0(void* vm)
 {
     using namespace CombatScript;

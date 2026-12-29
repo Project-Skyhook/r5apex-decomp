@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client HUD forwarders: CHudSubtitles, VideoPanel, and community chat reset.
+// ---------------------------------------------------------------------------
+
 extern "C" void Sub_1404C9400(void* self, void* data); // 0x1404c9400
 extern "C" void Sub_1404C98C0(void* self, void* data); // 0x1404c98c0
 extern "C" void Sub_14078E990(u8 event, const char* text); // 0x14078e990
@@ -16,7 +20,7 @@ extern "C" DECOMP_NOINLINE void VideoPanel_Forward_1407504D0(void* self, void* d
     Sub_1404C9400(self, data);
 }
 
-// @decomp va=0x140936460 symbol=CHorizontalCommunityChatRoomList_ResetChat_140936460 status=matched name=CHorizontalCommunityChatRoomList::vfunc_109 subsys=client_entities
+// @decomp va=0x140936460 symbol=CHorizontalCommunityChatRoomList_ResetChat_140936460 status=cleaned name=CHorizontalCommunityChatRoomList::vfunc_109 subsys=client_entities
 extern "C" DECOMP_NOINLINE void CHorizontalCommunityChatRoomList_ResetChat_140936460(byte* self)
 {
     self[0x35d] = 0;

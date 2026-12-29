@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Prediction typedescription map for window hint basis vectors and half-extents (5 fields).
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -76,7 +77,7 @@ struct MapRegistration
 }
 using namespace Prediction_1409CB1C0;
 
-// @decomp va=0x1409cb1c0 symbol=GetPredictionMap_1409CB1C0 status=matched name=sub_1409cb1c0 subsys=weapons_and_combat
+// @decomp va=0x1409cb1c0 symbol=GetPredictionMap_1409CB1C0 status=cleaned name=WindowHint_GetPredictionMap_1409CB1C0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_1409CB1C0()
 {
     static MapRegistration registration;

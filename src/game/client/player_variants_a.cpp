@@ -1,6 +1,10 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client player helpers: AI setting lookup, class mod check, and wallrun predicate.
+// ---------------------------------------------------------------------------
+
 namespace ClientPlayerOps
 {
 struct AISetting
@@ -22,7 +26,7 @@ extern u8* GetWeapon_140A5E580(u8*);
 }
 using namespace ClientPlayerOps;
 
-// @decomp va=0x1408b3990 symbol=Client_LookupAISetting status=matched name=sub_1408b3990 subsys=client_entities
+// @decomp va=0x1408b3990 symbol=Client_LookupAISetting status=cleaned name=Client_LookupAISetting subsys=client_entities
 extern "C" DECOMP_NOINLINE u8* Client_LookupAISetting(u8* outVal, const char* settingName, const char* keyName)
 {
     *(u32*)(outVal + 0x0c) = 0;
@@ -45,7 +49,7 @@ extern "C" DECOMP_NOINLINE u8* Client_LookupAISetting(u8* outVal, const char* se
     return outVal;
 }
 
-// @decomp va=0x140859020 symbol=ClientPlayer_HasClassMod status=matched name=sub_140859020 subsys=client_entities
+// @decomp va=0x140859020 symbol=ClientPlayer_HasClassMod status=cleaned name=ClientPlayer_HasClassMod subsys=client_entities
 extern "C" DECOMP_NOINLINE bool ClientPlayer_HasClassMod(u8* self, const char* modName) {
     if (!modName || *modName == 0) {
         RaiseError_1408DDB70("Null string for modName");
@@ -59,7 +63,7 @@ extern "C" DECOMP_NOINLINE bool ClientPlayer_HasClassMod(u8* self, const char* m
     return ((*(u64*)(self + 0x2230) & (1ULL << nBit)) != 0);
 }
 
-// @decomp va=0x14086c6b0 symbol=ClientPlayer_CanStartWallrun status=matched name=sub_14086c6b0 subsys=client_entities
+// @decomp va=0x14086c6b0 symbol=ClientPlayer_CanStartWallrun status=cleaned name=ClientPlayer_CanStartWallrun subsys=client_entities
 extern "C" DECOMP_NOINLINE bool ClientPlayer_CanStartWallrun(u8* pPlayer)
 {
     if (pPlayer[0x452] == 0xc || pPlayer[0x2c7c] != 0 || pPlayer[0xa2e] != 0)

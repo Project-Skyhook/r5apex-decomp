@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_RopeKeyframe.
 #include "tier0/platform.h"
 
 namespace Send_DT_RopeKeyframe
@@ -141,7 +142,7 @@ extern "C" Table SendTable_142388F10;
 }
 using namespace Send_DT_RopeKeyframe;
 
-// @decomp va=0x140c132e0 symbol=SendInit_DT_RopeKeyframe status=matched name=sub_140c132e0 subsys=server_and_world
+// @decomp va=0x140c132e0 symbol=SendInit_DT_RopeKeyframe status=cleaned name=DT_RopeKeyframe::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_RopeKeyframe()
 {
     static Property props[] = {

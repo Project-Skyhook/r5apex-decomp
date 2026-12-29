@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Prediction typedescription map for base entity transform, velocity, and sequence state (6 fields).
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -68,7 +69,7 @@ extern "C" DataMap g_DataMap_141722E60;
 }
 using namespace Prediction_1409C8830;
 
-// @decomp va=0x1409c8830 symbol=GetPredictionMap_1409C8830 status=matched name=sub_1409c8830 subsys=weapons_and_combat
+// @decomp va=0x1409c8830 symbol=GetPredictionMap_1409C8830 status=cleaned name=BaseEntityMotion_GetPredictionMap_1409C8830 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_1409C8830()
 {
     static TypeDesc fields[] = {

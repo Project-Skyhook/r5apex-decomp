@@ -1,3 +1,4 @@
+// Server AI task name-to-ID dictionary registration.
 #include "tier0/platform.h"
 
 namespace AITasks
@@ -15,7 +16,7 @@ static FORCEINLINE void RegisterTask(const char* name)
 }
 }
 
-// @decomp va=0x140caabc0 symbol=RegisterAITasks status=matched name=sub_140caabc0 subsys=server_and_world
+// @decomp va=0x140caabc0 symbol=RegisterAITasks status=cleaned name=CAI_Tasks::Register subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterAITasks()
 {
     AITasks::RegisterTask<0>("TASK_INVALID");

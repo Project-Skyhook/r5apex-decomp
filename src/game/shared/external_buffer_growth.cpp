@@ -1,3 +1,4 @@
+// CUtlMemory external-to-growable buffer conversion and growth helpers.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -94,19 +95,19 @@ struct UtlMemExt_External
 };
 
 
-// @decomp va=0x140a1e0b0 symbol=GrowExternalStorage_140A1E0B0 status=matched name=sub_140a1e0b0 subsys=weapons_and_combat
+// @decomp va=0x140a1e0b0 symbol=GrowExternalStorage_140A1E0B0 status=cleaned name=GrowExternalStorage_140A1E0B0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void GrowExternalStorage_140A1E0B0(UtlMemExt_External<24>* __restrict self, s64 extra)
 {
     self->Grow(extra);
 }
 
-// @decomp va=0x140fe44e0 symbol=GrowExternalStorage_140FE44E0 status=matched name=sub_140fe44e0 subsys=weapons_and_combat
+// @decomp va=0x140fe44e0 symbol=GrowExternalStorage_140FE44E0 status=cleaned name=GrowExternalStorage_140FE44E0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void GrowExternalStorage_140FE44E0(UtlMemExt_External<48>* __restrict self, s64 extra)
 {
     self->Grow(extra);
 }
 
-// @decomp va=0x140fe4660 symbol=GrowExternalStorage_140FE4660 status=matched name=sub_140fe4660 subsys=weapons_and_combat
+// @decomp va=0x140fe4660 symbol=GrowExternalStorage_140FE4660 status=cleaned name=GrowExternalStorage_140FE4660 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void GrowExternalStorage_140FE4660(UtlMemExt_External<12>* __restrict self, s64 extra)
 {
     self->Grow(extra);

@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Squirrel bindings setting networked boolean entity flags.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -89,109 +90,109 @@ static FORCEINLINE int SetNetworkFlag(VM* vm)
 
 using namespace NetworkScript;
 
-// @decomp va=0x140c8d0e0 symbol=SQ_SetNetworkFlag_140C8D0E0 status=matched name=sub_140c8d0e0 subsys=server_and_world
+// @decomp va=0x140c8d0e0 symbol=SQ_SetNetworkFlag_140C8D0E0 status=cleaned name=SQ_SetNetworkFlag_140C8D0E0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140C8D0E0(VM* vm)
 {
     return SetNetworkFlag<0x11f4, 0x100, false>(vm);
 }
 
-// @decomp va=0x140c8d180 symbol=SQ_SetNetworkFlag_140C8D180 status=matched name=sub_140c8d180 subsys=server_and_world
+// @decomp va=0x140c8d180 symbol=SQ_SetNetworkFlag_140C8D180 status=cleaned name=SQ_SetNetworkFlag_140C8D180 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140C8D180(VM* vm)
 {
     return SetNetworkFlag<0x11f4, 0x20, false>(vm);
 }
 
-// @decomp va=0x140c8d220 symbol=SQ_SetNetworkFlag_140C8D220 status=matched name=sub_140c8d220 subsys=server_and_world
+// @decomp va=0x140c8d220 symbol=SQ_SetNetworkFlag_140C8D220 status=cleaned name=SQ_SetNetworkFlag_140C8D220 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140C8D220(VM* vm)
 {
     return SetNetworkFlag<0x11f4, 0x10, false>(vm);
 }
 
-// @decomp va=0x140d13f60 symbol=SQ_SetNetworkFlag_140D13F60 status=matched name=sub_140d13f60 subsys=server_and_world
+// @decomp va=0x140d13f60 symbol=SQ_SetNetworkFlag_140D13F60 status=cleaned name=SQ_SetNetworkFlag_140D13F60 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140D13F60(VM* vm)
 {
     return SetNetworkFlag<0x4a0, 0x4, false>(vm);
 }
 
-// @decomp va=0x140d14000 symbol=SQ_SetNetworkFlag_140D14000 status=matched name=sub_140d14000 subsys=server_and_world
+// @decomp va=0x140d14000 symbol=SQ_SetNetworkFlag_140D14000 status=cleaned name=SQ_SetNetworkFlag_140D14000 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140D14000(VM* vm)
 {
     return SetNetworkFlag<0x4a0, 0x2, false>(vm);
 }
 
-// @decomp va=0x140d140a0 symbol=SQ_SetNetworkFlag_140D140A0 status=matched name=sub_140d140a0 subsys=server_and_world
+// @decomp va=0x140d140a0 symbol=SQ_SetNetworkFlag_140D140A0 status=cleaned name=SQ_SetNetworkFlag_140D140A0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140D140A0(VM* vm)
 {
     return SetNetworkFlag<0x4a0, 0x1, false>(vm);
 }
 
-// @decomp va=0x140d14a30 symbol=SQ_SetNetworkFlag_140D14A30 status=matched name=sub_140d14a30 subsys=server_and_world
+// @decomp va=0x140d14a30 symbol=SQ_SetNetworkFlag_140D14A30 status=cleaned name=SQ_SetNetworkFlag_140D14A30 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140D14A30(VM* vm)
 {
     return SetNetworkFlag<0xd8, 0x4, false>(vm);
 }
 
-// @decomp va=0x140d14de0 symbol=SQ_SetNetworkFlag_140D14DE0 status=matched name=sub_140d14de0 subsys=server_and_world
+// @decomp va=0x140d14de0 symbol=SQ_SetNetworkFlag_140D14DE0 status=cleaned name=SQ_SetNetworkFlag_140D14DE0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140D14DE0(VM* vm)
 {
     return SetNetworkFlag<0xd8, 0x400, true>(vm);
 }
 
-// @decomp va=0x140d1cd60 symbol=SQ_SetNetworkFlag_140D1CD60 status=matched name=sub_140d1cd60 subsys=server_and_world
+// @decomp va=0x140d1cd60 symbol=SQ_SetNetworkFlag_140D1CD60 status=cleaned name=SQ_SetNetworkFlag_140D1CD60 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140D1CD60(VM* vm)
 {
     return SetNetworkFlag<0xd8, 0x100, false>(vm);
 }
 
-// @decomp va=0x140d238f0 symbol=SQ_SetNetworkFlag_140D238F0 status=matched name=sub_140d238f0 subsys=server_and_world
+// @decomp va=0x140d238f0 symbol=SQ_SetNetworkFlag_140D238F0 status=cleaned name=SQ_SetNetworkFlag_140D238F0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140D238F0(VM* vm)
 {
     return SetNetworkFlag<0xdbc, 0x100, false>(vm);
 }
 
-// @decomp va=0x140d249b0 symbol=SQ_SetNetworkFlag_140D249B0 status=matched name=sub_140d249b0 subsys=server_and_world
+// @decomp va=0x140d249b0 symbol=SQ_SetNetworkFlag_140D249B0 status=cleaned name=SQ_SetNetworkFlag_140D249B0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140D249B0(VM* vm)
 {
     return SetNetworkFlag<0xdbc, 0x80, false>(vm);
 }
 
-// @decomp va=0x140e65790 symbol=SQ_SetNetworkFlag_140E65790 status=matched name=sub_140e65790 subsys=server_and_world
+// @decomp va=0x140e65790 symbol=SQ_SetNetworkFlag_140E65790 status=cleaned name=SQ_SetNetworkFlag_140E65790 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140E65790(VM* vm)
 {
     return SetNetworkFlag<0x1210, 0x2, false>(vm);
 }
 
-// @decomp va=0x140e65830 symbol=SQ_SetNetworkFlag_140E65830 status=matched name=sub_140e65830 subsys=server_and_world
+// @decomp va=0x140e65830 symbol=SQ_SetNetworkFlag_140E65830 status=cleaned name=SQ_SetNetworkFlag_140E65830 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140E65830(VM* vm)
 {
     return SetNetworkFlag<0x1210, 0x1, false>(vm);
 }
 
-// @decomp va=0x140e68560 symbol=SQ_SetNetworkFlag_140E68560 status=matched name=sub_140e68560 subsys=server_and_world
+// @decomp va=0x140e68560 symbol=SQ_SetNetworkFlag_140E68560 status=cleaned name=SQ_SetNetworkFlag_140E68560 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140E68560(VM* vm)
 {
     return SetNetworkFlag<0xb10, 0x100, true>(vm);
 }
 
-// @decomp va=0x140e68600 symbol=SQ_SetNetworkFlag_140E68600 status=matched name=sub_140e68600 subsys=server_and_world
+// @decomp va=0x140e68600 symbol=SQ_SetNetworkFlag_140E68600 status=cleaned name=SQ_SetNetworkFlag_140E68600 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140E68600(VM* vm)
 {
     return SetNetworkFlag<0xb10, 0x4, false>(vm);
 }
 
-// @decomp va=0x140e68800 symbol=SQ_SetNetworkFlag_140E68800 status=matched name=sub_140e68800 subsys=server_and_world
+// @decomp va=0x140e68800 symbol=SQ_SetNetworkFlag_140E68800 status=cleaned name=SQ_SetNetworkFlag_140E68800 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140E68800(VM* vm)
 {
     return SetNetworkFlag<0xb5c, 0x8, false>(vm);
 }
 
-// @decomp va=0x140e688a0 symbol=SQ_SetNetworkFlag_140E688A0 status=matched name=sub_140e688a0 subsys=server_and_world
+// @decomp va=0x140e688a0 symbol=SQ_SetNetworkFlag_140E688A0 status=cleaned name=SQ_SetNetworkFlag_140E688A0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140E688A0(VM* vm)
 {
     return SetNetworkFlag<0xb5c, 0x4, false>(vm);
 }
 
-// @decomp va=0x140e68cb0 symbol=SQ_SetNetworkFlag_140E68CB0 status=matched name=sub_140e68cb0 subsys=server_and_world
+// @decomp va=0x140e68cb0 symbol=SQ_SetNetworkFlag_140E68CB0 status=cleaned name=SQ_SetNetworkFlag_140E68CB0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkFlag_140E68CB0(VM* vm)
 {
     return SetNetworkFlag<0xb10, 0x1000, true>(vm);

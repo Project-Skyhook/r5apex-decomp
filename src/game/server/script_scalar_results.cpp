@@ -1,3 +1,4 @@
+// Squirrel server query bindings returning scalar results.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -18,7 +19,7 @@ struct ScriptTarget
     }* methods;
 };
 
-// @decomp va=0x140c83580 symbol=ServerScript_Query_C83580 status=matched name=sub_140c83580 subsys=server_and_world
+// @decomp va=0x140c83580 symbol=ServerScript_Query_C83580 status=cleaned name=ServerScript_Query_C83580 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ServerScript_Query_C83580(VM* vm)
 {
     Value result;
@@ -29,7 +30,7 @@ extern "C" DECOMP_NOINLINE int ServerScript_Query_C83580(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140c83630 symbol=ServerScript_Query_C83630 status=matched name=sub_140c83630 subsys=server_and_world
+// @decomp va=0x140c83630 symbol=ServerScript_Query_C83630 status=cleaned name=ServerScript_Query_C83630 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ServerScript_Query_C83630(VM* vm)
 {
     Value result;
@@ -40,7 +41,7 @@ extern "C" DECOMP_NOINLINE int ServerScript_Query_C83630(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140c839f0 symbol=ServerScript_Query_C839F0 status=matched name=sub_140c839f0 subsys=server_and_world
+// @decomp va=0x140c839f0 symbol=ServerScript_Query_C839F0 status=cleaned name=ServerScript_Query_C839F0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ServerScript_Query_C839F0(VM* vm)
 {
     Value result;
@@ -50,7 +51,7 @@ extern "C" DECOMP_NOINLINE int ServerScript_Query_C839F0(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140c85bf0 symbol=ServerScript_Query_C85BF0 status=matched name=sub_140c85bf0 subsys=server_and_world
+// @decomp va=0x140c85bf0 symbol=ServerScript_Query_C85BF0 status=cleaned name=ServerScript_Query_C85BF0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ServerScript_Query_C85BF0(VM* vm)
 {
     Value result;
@@ -60,7 +61,7 @@ extern "C" DECOMP_NOINLINE int ServerScript_Query_C85BF0(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140c85c90 symbol=ServerScript_Query_C85C90 status=matched name=sub_140c85c90 subsys=server_and_world
+// @decomp va=0x140c85c90 symbol=ServerScript_Query_C85C90 status=cleaned name=ServerScript_Query_C85C90 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ServerScript_Query_C85C90(VM* vm)
 {
     Value result;
@@ -72,7 +73,7 @@ extern "C" DECOMP_NOINLINE int ServerScript_Query_C85C90(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140c86b80 symbol=ServerScript_Query_C86B80 status=matched name=sub_140c86b80 subsys=server_and_world
+// @decomp va=0x140c86b80 symbol=ServerScript_Query_C86B80 status=cleaned name=ServerScript_Query_C86B80 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ServerScript_Query_C86B80(VM* vm)
 {
     Value result;
@@ -82,7 +83,7 @@ extern "C" DECOMP_NOINLINE int ServerScript_Query_C86B80(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140d14c70 symbol=ServerScript_Query_D14C70 status=matched name=sub_140d14c70 subsys=server_and_world
+// @decomp va=0x140d14c70 symbol=ServerScript_Query_D14C70 status=cleaned name=ServerScript_Query_D14C70 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ServerScript_Query_D14C70(VM* vm)
 {
     void* receiver;
@@ -96,7 +97,7 @@ extern "C" DECOMP_NOINLINE int ServerScript_Query_D14C70(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140d18bd0 symbol=ServerScript_Query_D18BD0 status=matched name=sub_140d18bd0 subsys=server_and_world
+// @decomp va=0x140d18bd0 symbol=ServerScript_Query_D18BD0 status=cleaned name=ServerScript_Query_D18BD0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ServerScript_Query_D18BD0(VM* vm)
 {
     void* receiver;
@@ -110,7 +111,7 @@ extern "C" DECOMP_NOINLINE int ServerScript_Query_D18BD0(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140d1d150 symbol=ServerScript_Query_D1D150 status=matched name=sub_140d1d150 subsys=server_and_world
+// @decomp va=0x140d1d150 symbol=ServerScript_Query_D1D150 status=cleaned name=ServerScript_Query_D1D150 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ServerScript_Query_D1D150(VM* vm)
 {
     void* receiver;
@@ -124,7 +125,7 @@ extern "C" DECOMP_NOINLINE int ServerScript_Query_D1D150(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140e6a520 symbol=ServerScript_Query_E6A520 status=matched name=sub_140e6a520 subsys=server_and_world
+// @decomp va=0x140e6a520 symbol=ServerScript_Query_E6A520 status=cleaned name=ServerScript_Query_E6A520 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ServerScript_Query_E6A520(VM* vm)
 {
     void* receiver;
@@ -138,7 +139,7 @@ extern "C" DECOMP_NOINLINE int ServerScript_Query_E6A520(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140e74e50 symbol=ServerScript_Query_E74E50 status=matched name=sub_140e74e50 subsys=server_and_world
+// @decomp va=0x140e74e50 symbol=ServerScript_Query_E74E50 status=cleaned name=ServerScript_Query_E74E50 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ServerScript_Query_E74E50(VM* vm)
 {
     void* receiver;
@@ -153,7 +154,7 @@ extern "C" DECOMP_NOINLINE int ServerScript_Query_E74E50(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140e75950 symbol=ServerScript_Query_E75950 status=matched name=sub_140e75950 subsys=server_and_world
+// @decomp va=0x140e75950 symbol=ServerScript_Query_E75950 status=cleaned name=ServerScript_Query_E75950 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ServerScript_Query_E75950(VM* vm)
 {
     void* receiver;
@@ -166,7 +167,7 @@ extern "C" DECOMP_NOINLINE int ServerScript_Query_E75950(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140e6ae70 symbol=ServerScript_Query_E6AE70 status=matched name=sub_140e6ae70 subsys=server_and_world
+// @decomp va=0x140e6ae70 symbol=ServerScript_Query_E6AE70 status=cleaned name=ServerScript_Query_E6AE70 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ServerScript_Query_E6AE70(VM* vm)
 {
     void* receiver;

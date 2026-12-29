@@ -1034,7 +1034,7 @@ extern "C" {
 // Verified Panel Constructor & Core HUD / RUI / Sound Helpers
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1409795d0 symbol=CNestedPanel_Ctor status=matched name=CNestedPanel_Ctor subsys=hud_and_rui
+// @decomp va=0x1409795d0 symbol=CNestedPanel_Ctor status=cleaned name=CNestedPanel_Ctor subsys=hud_and_rui
 CNestedPanelRui2* CNestedPanel_Ctor(CNestedPanelRui2* self)
 {
     VGui_CtorBaseEditablePanel(self);
@@ -1046,7 +1046,7 @@ CNestedPanelRui2* CNestedPanel_Ctor(CNestedPanelRui2* self)
     return self;
 }
 
-// @decomp va=0x140954310 symbol=Sound_UpdateVoicePosVel status=matched name=Sound_UpdateVoicePosVel subsys=hud_and_rui
+// @decomp va=0x140954310 symbol=Sound_UpdateVoicePosVel status=cleaned name=Sound_UpdateVoicePosVel subsys=hud_and_rui
 void Sound_UpdateVoicePosVel(const SoundVoiceStateRui2* pState, const SoundVoiceEntryRui2* pEntry, u32 nMask)
 {
     u64 h = pEntry->m_nHandle;
@@ -1056,7 +1056,7 @@ void Sound_UpdateVoicePosVel(const SoundVoiceStateRui2* pState, const SoundVoice
         Miles_SetVoiceVel2(g_pMilesListenerObj2, h, pState->m_flVel[0], pState->m_flVel[1], pState->m_flVel[2], pState->m_flVel[3], pState->m_flVel[4], pState->m_flVel[5]);
 }
 
-// @decomp va=0x14097ade0 symbol=Hud_BuildBoundsTable status=matched name=Hud_BuildBoundsTable subsys=hud_and_rui
+// @decomp va=0x14097ade0 symbol=Hud_BuildBoundsTable status=cleaned name=Hud_BuildBoundsTable subsys=hud_and_rui
 ScriptValOutRui2* Hud_BuildBoundsTable(HudScriptOwnerRui2* self, ScriptValOutRui2* pOut, void* pArg)
 {
     int a = 0;
@@ -1074,7 +1074,7 @@ ScriptValOutRui2* Hud_BuildBoundsTable(HudScriptOwnerRui2* self, ScriptValOutRui
     return pOut;
 }
 
-// @decomp va=0x14097a4f0 symbol=Script_PushRgbaArray status=matched name=Script_PushRgbaArray subsys=hud_and_rui
+// @decomp va=0x14097a4f0 symbol=Script_PushRgbaArray status=cleaned name=Script_PushRgbaArray subsys=hud_and_rui
 void Script_PushRgbaArray(void* pVM, ScriptValOutRui2* pOut, const u8* pRgba)
 {
     ScriptArgElemRui2 e0, e1, e2, e3;
@@ -1092,7 +1092,7 @@ void Script_PushRgbaArray(void* pVM, ScriptValOutRui2* pOut, const u8* pRgba)
     Script_PushArrayElemRui(pVM, pOut->m_q00, &e3);
 }
 
-// @decomp va=0x1409694b0 symbol=CCockpitLightsMaterialProxy_ScalarDeletingDtor status=matched name=CCockpitLightsMaterialProxy::vfunc_5 subsys=hud_and_rui
+// @decomp va=0x1409694b0 symbol=CCockpitLightsMaterialProxy_ScalarDeletingDtor status=cleaned name=CCockpitLightsMaterialProxy::vfunc_5 subsys=hud_and_rui
 CockpitLightsProxyRui2* CCockpitLightsMaterialProxy_ScalarDeletingDtor(CockpitLightsProxyRui2* self, u32 nFlags)
 {
     self->m_nBaseVar = -1;
@@ -1115,7 +1115,7 @@ CockpitLightsProxyRui2* CCockpitLightsMaterialProxy_ScalarDeletingDtor(CockpitLi
 // HUD Element Positioning, Material Proxy & Voice Ring Buffer
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x14099f9c0 symbol=KeyboardBindingsPanel_OnKeyCodeTyped status=matched name=KeyboardBindingsPanel::vfunc_129 subsys=hud_and_rui
+// @decomp va=0x14099f9c0 symbol=KeyboardBindingsPanel_OnKeyCodeTyped status=cleaned name=KeyboardBindingsPanel::vfunc_129 subsys=hud_and_rui
 void KeyboardBindingsPanel_OnKeyCodeTyped(KeyBindPanelRui2* self, int nKey)
 {
     if (((IKeyBindInputRui2*)&g_KeyBindInputHolder2)->IsKeyCapture98())
@@ -1135,7 +1135,7 @@ void KeyboardBindingsPanel_OnKeyCodeTyped(KeyBindPanelRui2* self, int nKey)
     KeyBind_BaseOnKeyRui(self, nKey);
 }
 
-// @decomp va=0x1409be8e0 symbol=HudSq_GetGlobalFlag status=matched name=HudSq_GetGlobalFlag subsys=hud_and_rui
+// @decomp va=0x1409be8e0 symbol=HudSq_GetGlobalFlag status=cleaned name=HudSq_GetGlobalFlag subsys=hud_and_rui
 int HudSq_GetGlobalFlag(SqVmCtxRui2* v)
 {
     SqObjRui2* a = &v->m_pArgs58[1];
@@ -1157,7 +1157,7 @@ int HudSq_GetGlobalFlag(SqVmCtxRui2* v)
     return -1;
 }
 
-// @decomp va=0x1409be860 symbol=HudSq_SetGlobalFlag status=matched name=HudSq_SetGlobalFlag subsys=hud_and_rui
+// @decomp va=0x1409be860 symbol=HudSq_SetGlobalFlag status=cleaned name=HudSq_SetGlobalFlag subsys=hud_and_rui
 int HudSq_SetGlobalFlag(SqVmCtxRui2* v)
 {
     SqObjRui2* args = v->m_pArgs58;

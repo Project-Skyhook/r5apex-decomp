@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Squirrel registration of shared server/client gameplay script functions.
 #include "tier0/platform.h"
 
 namespace SharedVScript
@@ -391,7 +392,7 @@ extern "C" void Function_140C83D60();
 extern "C" void Function_140C83DB0();
 }
 
-// @decomp va=0x140c693f0 symbol=Script_RegisterSharedGameFunctions status=matched name=sub_140c693f0 subsys=server_and_world
+// @decomp va=0x140c693f0 symbol=Script_RegisterSharedGameFunctions status=cleaned name=Script_RegisterSharedGameFunctions subsys=server_and_world
 extern "C" void Script_RegisterSharedGameFunctions(SharedVScript::Context* vm)
 {
     using namespace SharedVScript;

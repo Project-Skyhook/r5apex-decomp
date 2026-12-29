@@ -1,3 +1,4 @@
+// vgui::TextTooltip text assignment, show, update, and positioning helpers
 #include "tier0/platform.h"
 
 namespace TooltipControl
@@ -50,7 +51,7 @@ static FORCEINLINE Object* GetTooltip()
 }
 using namespace TooltipControl;
 
-// @decomp va=0x140502b10 symbol=TextTooltip_SetText status=matched name=vgui::TextTooltip::vfunc_1 subsys=vgui_and_input
+// @decomp va=0x140502b10 symbol=TextTooltip_SetText status=cleaned name=vgui::TextTooltip::vfunc_1 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextTooltip_SetText(Tooltip* self, const char* text)
 {
     SetText_140501EE0(self, text);
@@ -58,7 +59,7 @@ extern "C" DECOMP_NOINLINE void TextTooltip_SetText(Tooltip* self, const char* t
         Call<239, void>(GetTooltip(), self->text);
 }
 
-// @decomp va=0x140502c30 symbol=TextTooltip_Show status=matched name=vgui::TextTooltip::vfunc_3 subsys=vgui_and_input
+// @decomp va=0x140502c30 symbol=TextTooltip_Show status=cleaned name=vgui::TextTooltip::vfunc_3 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextTooltip_Show(Tooltip* self, Object* owner)
 {
     if (GetTooltip())
@@ -77,7 +78,7 @@ extern "C" DECOMP_NOINLINE void TextTooltip_Show(Tooltip* self, Object* owner)
     reinterpret_cast<void (*)(Tooltip*)>(self->methods[5])(self);
 }
 
-// @decomp va=0x140502e20 symbol=TextTooltip_Update status=matched name=vgui::TextTooltip::vfunc_5 subsys=vgui_and_input
+// @decomp va=0x140502e20 symbol=TextTooltip_Update status=cleaned name=vgui::TextTooltip::vfunc_5 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextTooltip_Update(Tooltip* self)
 {
     if (!(self->flags & 1) || self->deadline > Call<6, int>(system_14D40B370) ||
@@ -100,7 +101,7 @@ extern "C" DECOMP_NOINLINE void TextTooltip_Update(Tooltip* self)
     reinterpret_cast<void (*)(Tooltip*, Object*)>(self->methods[6])(self, tip);
 }
 
-// @decomp va=0x140501fa0 symbol=TextTooltip_Position status=matched name=vgui::TextTooltip::vfunc_6 subsys=vgui_and_input
+// @decomp va=0x140501fa0 symbol=TextTooltip_Position status=cleaned name=vgui::TextTooltip::vfunc_6 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextTooltip_Position(Tooltip*, Object* tip)
 {
     int height, y, screenHeight;

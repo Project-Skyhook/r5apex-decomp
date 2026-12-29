@@ -1,3 +1,4 @@
+// Squirrel bindings applying parameterized actions to server entities.
 #include "vscript/script_instance.h"
 
 namespace ScriptEntityActions
@@ -35,7 +36,7 @@ static FORCEINLINE const void* VectorArg(const Value& value)
 }
 using namespace ScriptEntityActions;
 
-// @decomp va=0x140c83e70 symbol=SQ_ApplyParameters_140C83E70 status=matched name=sub_140c83e70 subsys=server_and_world
+// @decomp va=0x140c83e70 symbol=SQ_ApplyParameters_140C83E70 status=cleaned name=SQ_ApplyParameters_140C83E70 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ApplyParameters_140C83E70(VM* vm)
 {
     Value* args = vm->args;
@@ -52,7 +53,7 @@ extern "C" DECOMP_NOINLINE int SQ_ApplyParameters_140C83E70(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140c849a0 symbol=SQ_EvaluateEntities_140C849A0 status=matched name=sub_140c849a0 subsys=server_and_world
+// @decomp va=0x140c849a0 symbol=SQ_EvaluateEntities_140C849A0 status=cleaned name=SQ_EvaluateEntities_140C849A0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_EvaluateEntities_140C849A0(VM* vm)
 {
     Value* args = vm->args;
@@ -72,7 +73,7 @@ extern "C" DECOMP_NOINLINE int SQ_EvaluateEntities_140C849A0(VM* vm)
     return Push(vm, arg);
 }
 
-// @decomp va=0x140c877b0 symbol=SQ_UpdateStatusEffect_140C877B0 status=matched name=sub_140c877b0 subsys=server_and_world
+// @decomp va=0x140c877b0 symbol=SQ_UpdateStatusEffect_140C877B0 status=cleaned name=SQ_UpdateStatusEffect_140C877B0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateStatusEffect_140C877B0(VM* vm)
 {
     Value* args = vm->args;
@@ -86,7 +87,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateStatusEffect_140C877B0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140c87880 symbol=SQ_StartStatusEffect_140C87880 status=matched name=sub_140c87880 subsys=server_and_world
+// @decomp va=0x140c87880 symbol=SQ_StartStatusEffect_140C87880 status=cleaned name=SQ_StartStatusEffect_140C87880 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_StartStatusEffect_140C87880(VM* vm)
 {
     Value* args = vm->args;
@@ -102,7 +103,7 @@ extern "C" DECOMP_NOINLINE int SQ_StartStatusEffect_140C87880(VM* vm)
     return Push(vm, arg);
 }
 
-// @decomp va=0x140c8cc80 symbol=SQ_QueryEntityValue_140C8CC80 status=matched name=sub_140c8cc80 subsys=server_and_world
+// @decomp va=0x140c8cc80 symbol=SQ_QueryEntityValue_140C8CC80 status=cleaned name=SQ_QueryEntityValue_140C8CC80 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_QueryEntityValue_140C8CC80(VM* vm)
 {
     Value* args = vm->args;
@@ -118,7 +119,7 @@ extern "C" DECOMP_NOINLINE int SQ_QueryEntityValue_140C8CC80(VM* vm)
     return Push(vm, arg);
 }
 
-// @decomp va=0x140c8cda0 symbol=SQ_QueryEntityValue_140C8CDA0 status=matched name=sub_140c8cda0 subsys=server_and_world
+// @decomp va=0x140c8cda0 symbol=SQ_QueryEntityValue_140C8CDA0 status=cleaned name=SQ_QueryEntityValue_140C8CDA0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_QueryEntityValue_140C8CDA0(VM* vm)
 {
     Value* args = vm->args;
@@ -134,7 +135,7 @@ extern "C" DECOMP_NOINLINE int SQ_QueryEntityValue_140C8CDA0(VM* vm)
     return Push(vm, arg);
 }
 
-// @decomp va=0x140e62060 symbol=SQ_ApplyAtPoint_140E62060 status=matched name=sub_140e62060 subsys=server_and_world
+// @decomp va=0x140e62060 symbol=SQ_ApplyAtPoint_140E62060 status=cleaned name=SQ_ApplyAtPoint_140E62060 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ApplyAtPoint_140E62060(VM* vm)
 {
     Value* args = vm->args;
@@ -153,7 +154,7 @@ extern "C" DECOMP_NOINLINE int SQ_ApplyAtPoint_140E62060(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e62270 symbol=SQ_ApplyEntityEffect_140E62270 status=matched name=sub_140e62270 subsys=server_and_world
+// @decomp va=0x140e62270 symbol=SQ_ApplyEntityEffect_140E62270 status=cleaned name=SQ_ApplyEntityEffect_140E62270 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ApplyEntityEffect_140E62270(VM* vm)
 {
     Value* args = vm->args;
@@ -178,7 +179,7 @@ extern "C" DECOMP_NOINLINE int SQ_ApplyEntityEffect_140E62270(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e62440 symbol=SQ_ApplyAtPoints_140E62440 status=matched name=sub_140e62440 subsys=server_and_world
+// @decomp va=0x140e62440 symbol=SQ_ApplyAtPoints_140E62440 status=cleaned name=SQ_ApplyAtPoints_140E62440 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ApplyAtPoints_140E62440(VM* vm)
 {
     Value* args = vm->args;
@@ -196,7 +197,7 @@ extern "C" DECOMP_NOINLINE int SQ_ApplyAtPoints_140E62440(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e62630 symbol=SQ_ApplyNamedEffect_140E62630 status=matched name=sub_140e62630 subsys=server_and_world
+// @decomp va=0x140e62630 symbol=SQ_ApplyNamedEffect_140E62630 status=cleaned name=SQ_ApplyNamedEffect_140E62630 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ApplyNamedEffect_140E62630(VM* vm)
 {
     Value* args = vm->args;
@@ -218,7 +219,7 @@ extern "C" DECOMP_NOINLINE int SQ_ApplyNamedEffect_140E62630(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e7ade0 symbol=SQ_ApplyFromReceiver_140E7ADE0 status=matched name=sub_140e7ade0 subsys=server_and_world
+// @decomp va=0x140e7ade0 symbol=SQ_ApplyFromReceiver_140E7ADE0 status=cleaned name=SQ_ApplyFromReceiver_140E7ADE0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ApplyFromReceiver_140E7ADE0(VM* vm)
 {
     void* receiver;

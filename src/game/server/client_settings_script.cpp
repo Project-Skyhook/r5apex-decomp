@@ -1,3 +1,4 @@
+// Squirrel getters for client/server setting fields.
 #include "vscript/script_instance.h"
 
 using namespace ScriptNumeric;
@@ -51,7 +52,7 @@ using namespace ClientSettings;
 
 extern const char sp_titanLoadoutCurrent_141565F38[];
 
-// @decomp va=0x140e6abd0 symbol=ClientSetting_Get_sp_titanLoadoutCurrent status=matched name=sub_140e6abd0 subsys=server_and_world
+// @decomp va=0x140e6abd0 symbol=ClientSetting_Get_sp_titanLoadoutCurrent status=cleaned name=ClientSetting_Get_sp_titanLoadoutCurrent subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_Get_sp_titanLoadoutCurrent(VM* vm)
 {
     return ReadInt(vm, sp_titanLoadoutCurrent_141565F38);
@@ -59,7 +60,7 @@ extern "C" DECOMP_NOINLINE int ClientSetting_Get_sp_titanLoadoutCurrent(VM* vm)
 
 extern const char sp_titanLoadoutsSelected_141565EE8[];
 
-// @decomp va=0x140e6acb0 symbol=ClientSetting_Get_sp_titanLoadoutsSelected status=matched name=sub_140e6acb0 subsys=server_and_world
+// @decomp va=0x140e6acb0 symbol=ClientSetting_Get_sp_titanLoadoutsSelected status=cleaned name=ClientSetting_Get_sp_titanLoadoutsSelected subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_Get_sp_titanLoadoutsSelected(VM* vm)
 {
     return ReadInt(vm, sp_titanLoadoutsSelected_141565EE8);
@@ -67,7 +68,7 @@ extern "C" DECOMP_NOINLINE int ClientSetting_Get_sp_titanLoadoutsSelected(VM* vm
 
 extern const char sp_titanLoadoutsUsed_141565F08[];
 
-// @decomp va=0x140e6ad90 symbol=ClientSetting_Get_sp_titanLoadoutsUsed status=matched name=sub_140e6ad90 subsys=server_and_world
+// @decomp va=0x140e6ad90 symbol=ClientSetting_Get_sp_titanLoadoutsUsed status=cleaned name=ClientSetting_Get_sp_titanLoadoutsUsed subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_Get_sp_titanLoadoutsUsed(VM* vm)
 {
     return ReadInt(vm, sp_titanLoadoutsUsed_141565F08);
@@ -75,7 +76,7 @@ extern "C" DECOMP_NOINLINE int ClientSetting_Get_sp_titanLoadoutsUsed(VM* vm)
 
 extern const char sp_unlockedMission_141565EC0[];
 
-// @decomp va=0x140e6af10 symbol=ClientSetting_Get_sp_unlockedMission status=matched name=sub_140e6af10 subsys=server_and_world
+// @decomp va=0x140e6af10 symbol=ClientSetting_Get_sp_unlockedMission status=cleaned name=ClientSetting_Get_sp_unlockedMission subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_Get_sp_unlockedMission(VM* vm)
 {
     return ReadInt(vm, sp_unlockedMission_141565EC0);
@@ -83,7 +84,7 @@ extern "C" DECOMP_NOINLINE int ClientSetting_Get_sp_unlockedMission(VM* vm)
 
 extern const char sp_lastMission_141565ED8[];
 
-// @decomp va=0x140e6aff0 symbol=ClientSetting_Get_sp_lastMission status=matched name=sub_140e6aff0 subsys=server_and_world
+// @decomp va=0x140e6aff0 symbol=ClientSetting_Get_sp_lastMission status=cleaned name=ClientSetting_Get_sp_lastMission subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_Get_sp_lastMission(VM* vm)
 {
     return ReadInt(vm, sp_lastMission_141565ED8);
@@ -91,7 +92,7 @@ extern "C" DECOMP_NOINLINE int ClientSetting_Get_sp_lastMission(VM* vm)
 
 extern const char sp_startpoint_141565EA0[];
 
-// @decomp va=0x140e6b0d0 symbol=ClientSetting_Get_sp_startpoint status=matched name=sub_140e6b0d0 subsys=server_and_world
+// @decomp va=0x140e6b0d0 symbol=ClientSetting_Get_sp_startpoint status=cleaned name=ClientSetting_Get_sp_startpoint subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_Get_sp_startpoint(VM* vm)
 {
     return ReadInt(vm, sp_startpoint_141565EA0);
@@ -99,7 +100,7 @@ extern "C" DECOMP_NOINLINE int ClientSetting_Get_sp_startpoint(VM* vm)
 
 extern const char sp_difficulty_141565EB0[];
 
-// @decomp va=0x140e6b1b0 symbol=ClientSetting_Get_sp_difficulty status=matched name=sub_140e6b1b0 subsys=server_and_world
+// @decomp va=0x140e6b1b0 symbol=ClientSetting_Get_sp_difficulty status=cleaned name=ClientSetting_Get_sp_difficulty subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_Get_sp_difficulty(VM* vm)
 {
     return ReadInt(vm, sp_difficulty_141565EB0);
@@ -107,7 +108,7 @@ extern "C" DECOMP_NOINLINE int ClientSetting_Get_sp_difficulty(VM* vm)
 
 extern const char match_myDatacenter_141328CF0[];
 
-// @decomp va=0x140e6b290 symbol=ClientSetting_Get_match_myDatacenter status=matched name=sub_140e6b290 subsys=server_and_world
+// @decomp va=0x140e6b290 symbol=ClientSetting_Get_match_myDatacenter status=cleaned name=ClientSetting_Get_match_myDatacenter subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_Get_match_myDatacenter(VM* vm)
 {
     return ReadStringField(vm, match_myDatacenter_141328CF0);
@@ -115,7 +116,7 @@ extern "C" DECOMP_NOINLINE int ClientSetting_Get_match_myDatacenter(VM* vm)
 
 extern const char match_myBestDatacenter_141328CC8[];
 
-// @decomp va=0x140e6b340 symbol=ClientSetting_Get_match_myBestDatacenter status=matched name=sub_140e6b340 subsys=server_and_world
+// @decomp va=0x140e6b340 symbol=ClientSetting_Get_match_myBestDatacenter status=cleaned name=ClientSetting_Get_match_myBestDatacenter subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_Get_match_myBestDatacenter(VM* vm)
 {
     return ReadStringField(vm, match_myBestDatacenter_141328CC8);
@@ -123,7 +124,7 @@ extern "C" DECOMP_NOINLINE int ClientSetting_Get_match_myBestDatacenter(VM* vm)
 
 extern const char net_minimumPacketLossDC_141328F50[];
 
-// @decomp va=0x140e6b550 symbol=ClientSetting_Get_net_minimumPacketLossDC status=matched name=sub_140e6b550 subsys=server_and_world
+// @decomp va=0x140e6b550 symbol=ClientSetting_Get_net_minimumPacketLossDC status=cleaned name=ClientSetting_Get_net_minimumPacketLossDC subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_Get_net_minimumPacketLossDC(VM* vm)
 {
     return ReadStringField(vm, net_minimumPacketLossDC_141328F50);
@@ -131,7 +132,7 @@ extern "C" DECOMP_NOINLINE int ClientSetting_Get_net_minimumPacketLossDC(VM* vm)
 
 extern const char pin_plat_id_141328E68[];
 
-// @decomp va=0x140e6b7c0 symbol=ClientSetting_Get_pin_plat_id status=matched name=sub_140e6b7c0 subsys=server_and_world
+// @decomp va=0x140e6b7c0 symbol=ClientSetting_Get_pin_plat_id status=cleaned name=ClientSetting_Get_pin_plat_id subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_Get_pin_plat_id(VM* vm)
 {
     return ReadStringField(vm, pin_plat_id_141328E68);
@@ -139,7 +140,7 @@ extern "C" DECOMP_NOINLINE int ClientSetting_Get_pin_plat_id(VM* vm)
 
 extern const char pin_sid_141328DD0[];
 
-// @decomp va=0x140e6b870 symbol=ClientSetting_Get_pin_sid status=matched name=sub_140e6b870 subsys=server_and_world
+// @decomp va=0x140e6b870 symbol=ClientSetting_Get_pin_sid status=cleaned name=ClientSetting_Get_pin_sid subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_Get_pin_sid(VM* vm)
 {
     return ReadStringField(vm, pin_sid_141328DD0);
@@ -147,7 +148,7 @@ extern "C" DECOMP_NOINLINE int ClientSetting_Get_pin_sid(VM* vm)
 
 extern const char nucleus_pid_141328DF8[];
 
-// @decomp va=0x140e6b920 symbol=ClientSetting_Get_nucleus_pid status=matched name=sub_140e6b920 subsys=server_and_world
+// @decomp va=0x140e6b920 symbol=ClientSetting_Get_nucleus_pid status=cleaned name=ClientSetting_Get_nucleus_pid subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_Get_nucleus_pid(VM* vm)
 {
     return ReadStringField(vm, nucleus_pid_141328DF8);
@@ -155,14 +156,14 @@ extern "C" DECOMP_NOINLINE int ClientSetting_Get_nucleus_pid(VM* vm)
 
 extern const char nucleus_id_141328DE8[];
 
-// @decomp va=0x140e6b9d0 symbol=ClientSetting_Get_nucleus_id status=matched name=sub_140e6b9d0 subsys=server_and_world
+// @decomp va=0x140e6b9d0 symbol=ClientSetting_Get_nucleus_id status=cleaned name=ClientSetting_Get_nucleus_id subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_Get_nucleus_id(VM* vm)
 {
     return ReadStringField(vm, nucleus_id_141328DE8);
 }
 
 
-// @decomp va=0x140e6b3f0 symbol=ClientSetting_QueryClient status=matched name=sub_140e6b3f0 subsys=server_and_world
+// @decomp va=0x140e6b3f0 symbol=ClientSetting_QueryClient status=cleaned name=ClientSetting_QueryClient subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_QueryClient(VM* vm)
 {
     void* receiver;

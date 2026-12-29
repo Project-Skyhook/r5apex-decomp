@@ -731,7 +731,7 @@ extern "C"
     extern s32 AI_SelectActivity(void* pActor, s32 nAct, s32 nZero);
     extern const char* AI_LookupSymbol(void* pTable, const char* pszName);
     extern void AI_ApplyScriptBehavior(void* pActor, const char* pszName, bool bFlag);
-    extern bool AI_ChangeScheduleInternal(void* pActor, s32 nSched, s32 a3, s32 a4, void* a5);
+    extern bool AI_ChangeScheduleInternal(void* pActor, s32 nSched, s32 nParam1, s32 nParam2, void* pContext);
     extern s32 AI_Stricmp(const char* a, const char* b);
     extern void AI_OnLeftHandEvent(void* pActor, bool bIsLeft);
     extern void AI_BaseHandleAnimEvent(void* pActor, AI_AnimEvent* pEvent);
@@ -771,7 +771,7 @@ extern "C"
     extern s32 AI_Atoi(const char* pszStr);
 }
 
-// @decomp va=0x140e80e50 symbol=AI_BlendColor32 status=matched name=AI_BlendColor32 subsys=ai_and_nav
+// @decomp va=0x140e80e50 symbol=AI_BlendColor32 status=cleaned name=AI_BlendColor32 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE u32 AI_BlendColor32(u32 c0, u32 c1, u32 weight)
 {
     u32 invW = 255u - weight;
@@ -782,7 +782,7 @@ extern "C" DECOMP_NOINLINE u32 AI_BlendColor32(u32 c0, u32 c1, u32 weight)
     return (((((a << 8) | b) << 8) | g) << 8) | r;
 }
 
-// @decomp va=0x140ef30e0 symbol=CAI_DroneActor_CreateBehaviors status=matched name=shared_vfunc_ef30e0 subsys=ai_and_nav
+// @decomp va=0x140ef30e0 symbol=CAI_DroneActor_CreateBehaviors status=cleaned name=CAI_DroneActor_CreateBehaviors subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_DroneActor_CreateBehaviors(CAI_DroneActorObj* pThis)
 {
     AI_AddBehavior(pThis, pThis->m_Behavior0);
@@ -792,7 +792,7 @@ extern "C" DECOMP_NOINLINE bool CAI_DroneActor_CreateBehaviors(CAI_DroneActorObj
     return true;
 }
 
-// @decomp va=0x140efec80 symbol=CAI_TestHull_GetDebugName status=matched name=CAI_TestHull::vfunc_24 subsys=ai_and_nav
+// @decomp va=0x140efec80 symbol=CAI_TestHull_GetDebugName status=cleaned name=CAI_TestHull_GetDebugName subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_TestHull_GetDebugName(void* pThis)
 {
     AI_BaseTestHull_PreGetName(pThis);
@@ -805,7 +805,7 @@ extern "C" DECOMP_NOINLINE void CAI_TestHull_GetDebugName(void* pThis)
     AI_DispatchHullName(pszVal ? pszVal : "");
 }
 
-// @decomp va=0x140e9cbb0 symbol=CAI_ClearEnemyTarget status=matched name=CAI_ClearEnemyTarget subsys=ai_and_nav
+// @decomp va=0x140e9cbb0 symbol=CAI_ClearEnemyTarget status=cleaned name=CAI_ClearEnemyTarget subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_ClearEnemyTarget(AI_ActorCommon* pActor, void* pSquad, void* pArg)
 {
     pActor->m_nFlags5CD8 &= ~0x100u;
@@ -814,7 +814,7 @@ extern "C" DECOMP_NOINLINE void CAI_ClearEnemyTarget(AI_ActorCommon* pActor, voi
     AI_NotifySquad(pSquad, pArg);
 }
 
-// @decomp va=0x140edeb90 symbol=CAI_PatrolBehavior_DrawDebug status=matched name=CAI_PatrolBehavior::vfunc_24 subsys=ai_and_nav
+// @decomp va=0x140edeb90 symbol=CAI_PatrolBehavior_DrawDebug status=cleaned name=CAI_PatrolBehavior_DrawDebug subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 CAI_PatrolBehavior_DrawDebug(AI_PatrolBehaviorObj* pThis, s32 nLine)
 {
     if ((pThis->m_pOuter[0x5E0] & 1) != 0)
@@ -827,7 +827,7 @@ extern "C" DECOMP_NOINLINE s32 CAI_PatrolBehavior_DrawDebug(AI_PatrolBehaviorObj
     return nLine;
 }
 
-// @decomp va=0x140e8c700 symbol=CAI_MarkDamageTaken status=matched name=CAI_MarkDamageTaken subsys=ai_and_nav
+// @decomp va=0x140e8c700 symbol=CAI_MarkDamageTaken status=cleaned name=CAI_MarkDamageTaken subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_MarkDamageTaken(AI_ActorCommon* pActor)
 {
     AI_GlobalVars* pGlobals = g_pAIGlobals;
@@ -842,7 +842,7 @@ extern "C" DECOMP_NOINLINE void CAI_MarkDamageTaken(AI_ActorCommon* pActor)
     AI_OnDamageTakenPost(pActor);
 }
 
-// @decomp va=0x140e89e70 symbol=CAI_GetFacingVector status=matched name=shared_vfunc_e89e70 subsys=ai_and_nav
+// @decomp va=0x140e89e70 symbol=CAI_GetFacingVector status=cleaned name=CAI_GetFacingVector subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* CAI_GetFacingVector(AI_ActorCommon* pActor, Vector* pOut)
 {
     QAngle ang;
@@ -853,7 +853,7 @@ extern "C" DECOMP_NOINLINE Vector* CAI_GetFacingVector(AI_ActorCommon* pActor, V
     return pOut;
 }
 
-// @decomp va=0x140efefc0 symbol=CAI_TestHull_Destroy status=matched name=CAI_TestHull_Destroy subsys=ai_and_nav
+// @decomp va=0x140efefc0 symbol=CAI_TestHull_Destroy status=cleaned name=CAI_TestHull_Destroy subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_TestHull_Destroy()
 {
     AI_ActorCommon* pHull = g_pAITestHullActor;
@@ -868,7 +868,7 @@ extern "C" DECOMP_NOINLINE void CAI_TestHull_Destroy()
     g_pAITestHullActor = 0;
 }
 
-// @decomp va=0x140ec1100 symbol=CAI_InvalidateLastKnownPos status=matched name=CAI_InvalidateLastKnownPos subsys=ai_and_nav
+// @decomp va=0x140ec1100 symbol=CAI_InvalidateLastKnownPos status=cleaned name=CAI_InvalidateLastKnownPos subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_InvalidateLastKnownPos(AI_ActorCommon* pActor)
 {
     pActor->m_afConditions5A38 |= 0x10u;
@@ -881,7 +881,7 @@ extern "C" DECOMP_NOINLINE void CAI_InvalidateLastKnownPos(AI_ActorCommon* pActo
     pActor->m_nLastPosFlag5FD0 = 0;
 }
 
-// @decomp va=0x140eb9cb0 symbol=CAI_StartScriptedSequence status=matched name=CAI_StartScriptedSequence subsys=ai_and_nav
+// @decomp va=0x140eb9cb0 symbol=CAI_StartScriptedSequence status=cleaned name=CAI_StartScriptedSequence subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_StartScriptedSequence(AI_ActorCommon* pActor, void* pTarget)
 {
     if (!AI_IsInterruptable(pActor))
@@ -895,7 +895,7 @@ extern "C" DECOMP_NOINLINE void CAI_StartScriptedSequence(AI_ActorCommon* pActor
     AI_OnAnimStarted(pActor);
 }
 
-// @decomp va=0x140e86a80 symbol=CAI_OnAlertSound status=matched name=shared_vfunc_e86a80 subsys=ai_and_nav
+// @decomp va=0x140e86a80 symbol=CAI_OnAlertSound status=cleaned name=CAI_OnAlertSound subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_OnAlertSound(AI_ActorCommon* pActor)
 {
     if (!AI_CanEmitAlertSound(pActor))
@@ -908,7 +908,7 @@ extern "C" DECOMP_NOINLINE bool CAI_OnAlertSound(AI_ActorCommon* pActor)
     return true;
 }
 
-// @decomp va=0x140f112e0 symbol=CAI_Navigator_ClearGoal status=matched name=CAI_Navigator_ClearGoal subsys=ai_and_nav
+// @decomp va=0x140f112e0 symbol=CAI_Navigator_ClearGoal status=cleaned name=CAI_Navigator_ClearGoal subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_Navigator_ClearGoal(AI_NavigatorObj* pNav)
 {
     AI_NavigatorPreClear(pNav);
@@ -921,7 +921,7 @@ extern "C" DECOMP_NOINLINE void CAI_Navigator_ClearGoal(AI_NavigatorObj* pNav)
     }
 }
 
-// @decomp va=0x140eba520 symbol=CAI_Actor_PrecacheWeapons status=matched name=shared_vfunc_eba520 subsys=ai_and_nav
+// @decomp va=0x140eba520 symbol=CAI_Actor_PrecacheWeapons status=cleaned name=CAI_Actor_PrecacheWeapons subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_Actor_PrecacheWeapons(AI_ActorCommon* pActor)
 {
     AI_BaseActorPrecache(pActor);
@@ -934,7 +934,7 @@ extern "C" DECOMP_NOINLINE void CAI_Actor_PrecacheWeapons(AI_ActorCommon* pActor
     }
 }
 
-// @decomp va=0x140f11330 symbol=CAI_Navigator_StopPathing status=matched name=CAI_Navigator_StopPathing subsys=ai_and_nav
+// @decomp va=0x140f11330 symbol=CAI_Navigator_StopPathing status=cleaned name=CAI_Navigator_StopPathing subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_Navigator_StopPathing(AI_NavigatorObj* pNav)
 {
     AI_NavigatorPreClear(pNav);
@@ -948,7 +948,7 @@ extern "C" DECOMP_NOINLINE void CAI_Navigator_StopPathing(AI_NavigatorObj* pNav)
     AI_NavigatorStopInternal(pNav);
 }
 
-// @decomp va=0x140e84640 symbol=CAI_SetMoveTolerance status=matched name=shared_vfunc_e84640 subsys=ai_and_nav
+// @decomp va=0x140e84640 symbol=CAI_SetMoveTolerance status=cleaned name=CAI_SetMoveTolerance subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_SetMoveTolerance(AI_ActorCommon* pActor, void* pArg, f32 a, f32 b, f32 c)
 {
     AI_MoveHelperSetTolerance(pActor->m_MoveHelper66D0, 1, pArg, g_AIZeroVec, a, b, c);
@@ -958,7 +958,7 @@ extern "C" DECOMP_NOINLINE void CAI_SetMoveTolerance(AI_ActorCommon* pActor, voi
 // AI Squirrel Script Entity & Property Bindings
 // ============================================================================
 
-// @decomp va=0x140f382f0 symbol=SQBind_AI_SetFlagB8C status=matched name=SQBind_AI_SetFlagB8C subsys=ai_and_nav
+// @decomp va=0x140f382f0 symbol=SQBind_AI_SetFlagB8C status=cleaned name=SQBind_AI_SetFlagB8C subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 SQBind_AI_SetFlagB8C(SQVMAI_Sensing* v)
 {
     u8* pEnt;
@@ -971,7 +971,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_AI_SetFlagB8C(SQVMAI_Sensing* v)
     return -1;
 }
 
-// @decomp va=0x140f3cac0 symbol=SQBind_AI_SetVecBool status=matched name=SQBind_AI_SetVecBool subsys=ai_and_nav
+// @decomp va=0x140f3cac0 symbol=SQBind_AI_SetVecBool status=cleaned name=SQBind_AI_SetVecBool subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 SQBind_AI_SetVecBool(SQVMAI_Sensing* v)
 {
     void* pEnt;
@@ -988,7 +988,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_AI_SetVecBool(SQVMAI_Sensing* v)
 // AI Assault Accessors, Navigation, Weapon & Sensing Helpers
 // ============================================================================
 
-// @decomp va=0x140ebe010 symbol=CAI_GetAssaultGoalRadius status=matched name=CAI_GetAssaultGoalRadius subsys=ai_and_nav
+// @decomp va=0x140ebe010 symbol=CAI_GetAssaultGoalRadius status=cleaned name=CAI_GetAssaultGoalRadius subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE f32 CAI_GetAssaultGoalRadius(void* pActor)
 {
     AI_AssaultFloatBlock* pBehav;
@@ -1000,7 +1000,7 @@ extern "C" DECOMP_NOINLINE f32 CAI_GetAssaultGoalRadius(void* pActor)
     return pBehav->m_flValA4;
 }
 
-// @decomp va=0x140ebe060 symbol=CAI_GetAssaultMoveTolerance status=matched name=CAI_GetAssaultMoveTolerance subsys=ai_and_nav
+// @decomp va=0x140ebe060 symbol=CAI_GetAssaultMoveTolerance status=cleaned name=CAI_GetAssaultMoveTolerance subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE f32 CAI_GetAssaultMoveTolerance(void* pActor)
 {
     AI_AssaultFloatBlock* pBehav;
@@ -1012,7 +1012,7 @@ extern "C" DECOMP_NOINLINE f32 CAI_GetAssaultMoveTolerance(void* pActor)
     return pBehav->m_flValA8;
 }
 
-// @decomp va=0x140ebe0b0 symbol=CAI_GetAssaultTimeout status=matched name=CAI_GetAssaultTimeout subsys=ai_and_nav
+// @decomp va=0x140ebe0b0 symbol=CAI_GetAssaultTimeout status=cleaned name=CAI_GetAssaultTimeout subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE f32 CAI_GetAssaultTimeout(void* pActor)
 {
     AI_AssaultFloatBlock* pBehav;
@@ -1024,7 +1024,7 @@ extern "C" DECOMP_NOINLINE f32 CAI_GetAssaultTimeout(void* pActor)
     return pBehav->m_flValAC;
 }
 
-// @decomp va=0x140ebe150 symbol=CAI_GetAssaultMinDist status=matched name=CAI_GetAssaultMinDist subsys=ai_and_nav
+// @decomp va=0x140ebe150 symbol=CAI_GetAssaultMinDist status=cleaned name=CAI_GetAssaultMinDist subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE f32 CAI_GetAssaultMinDist(void* pActor)
 {
     AI_AssaultFloatBlock* pBehav;
@@ -1036,7 +1036,7 @@ extern "C" DECOMP_NOINLINE f32 CAI_GetAssaultMinDist(void* pActor)
     return pBehav->m_flValA0;
 }
 
-// @decomp va=0x140e97ca0 symbol=CAI_SetScriptBehavior status=matched name=CAI_SetScriptBehavior subsys=ai_and_nav
+// @decomp va=0x140e97ca0 symbol=CAI_SetScriptBehavior status=cleaned name=CAI_SetScriptBehavior subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_SetScriptBehavior(AI_ActorCommon* pActor, const char* pszName)
 {
     const char* pszSym = AI_LookupSymbol(g_AISymbolTable, pszName);
@@ -1046,19 +1046,19 @@ extern "C" DECOMP_NOINLINE void CAI_SetScriptBehavior(AI_ActorCommon* pActor, co
     AI_ApplyScriptBehavior(pActor, pszName, true);
 }
 
-// @decomp va=0x140e970f0 symbol=CAI_TryChangeSchedule status=matched name=CAI_TryChangeSchedule subsys=ai_and_nav
-extern "C" DECOMP_NOINLINE bool CAI_TryChangeSchedule(AI_ActorCommon* pActor, s32 nSched, s32 a3, s32 a4, void* a5)
+// @decomp va=0x140e970f0 symbol=CAI_TryChangeSchedule status=cleaned name=CAI_TryChangeSchedule subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE bool CAI_TryChangeSchedule(AI_ActorCommon* pActor, s32 nSched, s32 nParam1, s32 nParam2, void* pContext)
 {
     s32 nOld = pActor->m_nScheduleD04;
     if (nOld == nSched)
         pActor->m_nScheduleD04 = 0;
-    bool bOk = AI_ChangeScheduleInternal(pActor, nSched, a3, a4, a5);
+    bool bOk = AI_ChangeScheduleInternal(pActor, nSched, nParam1, nParam2, pContext);
     if (!bOk)
         pActor->m_nScheduleD04 = nOld;
     return bOk;
 }
 
-// @decomp va=0x140eda750 symbol=CAI_GetSquadGoalIfUnassigned status=matched name=CAI_GetSquadGoalIfUnassigned subsys=ai_and_nav
+// @decomp va=0x140eda750 symbol=CAI_GetSquadGoalIfUnassigned status=cleaned name=CAI_GetSquadGoalIfUnassigned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 CAI_GetSquadGoalIfUnassigned(AI_ActorCommon* pActor)
 {
     s32 nGoal;
@@ -1067,7 +1067,7 @@ extern "C" DECOMP_NOINLINE s32 CAI_GetSquadGoalIfUnassigned(AI_ActorCommon* pAct
     return 0;
 }
 
-// @decomp va=0x140ed58e0 symbol=CAI_BeginMoveState status=matched name=shared_vfunc_ed58e0 subsys=ai_and_nav
+// @decomp va=0x140ed58e0 symbol=CAI_BeginMoveState status=cleaned name=CAI_BeginMoveState subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BeginMoveState(AI_ActorCommon* pActor)
 {
     pActor->m_nMoveState5B90 = 1;
@@ -1077,7 +1077,7 @@ extern "C" DECOMP_NOINLINE void CAI_BeginMoveState(AI_ActorCommon* pActor)
     }
 }
 
-// @decomp va=0x140ec1140 symbol=CAI_AssignScriptObj status=matched name=CAI_AssignScriptObj subsys=ai_and_nav
+// @decomp va=0x140ec1140 symbol=CAI_AssignScriptObj status=cleaned name=CAI_AssignScriptObj subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_AssignScriptObj(AI_ActorCommon* pActor, const SQObjectAI_S* pSrc)
 {
     SQObjectAI_S* pDst = &pActor->m_ScriptObj5CC0;
@@ -1094,7 +1094,7 @@ extern "C" DECOMP_NOINLINE void CAI_AssignScriptObj(AI_ActorCommon* pActor, cons
     }
 }
 
-// @decomp va=0x140efe660 symbol=CAI_Hint_OnSpawn status=matched name=CAI_Hint::vfunc_40 subsys=ai_and_nav
+// @decomp va=0x140efe660 symbol=CAI_Hint_OnSpawn status=cleaned name=CAI_Hint_OnSpawn subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_Hint_OnSpawn(AI_HintEnt* pHint)
 {
     AI_BaseHintSpawn(pHint);
@@ -1106,7 +1106,7 @@ extern "C" DECOMP_NOINLINE void CAI_Hint_OnSpawn(AI_HintEnt* pHint)
     }
 }
 
-// @decomp va=0x140ede760 symbol=CAI_DispatchBehaviorEvent status=matched name=shared_vfunc_ede760 subsys=ai_and_nav
+// @decomp va=0x140ede760 symbol=CAI_DispatchBehaviorEvent status=cleaned name=CAI_DispatchBehaviorEvent subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_DispatchBehaviorEvent(AI_ActorCommon* pActor, s32 a, void* b, void* c, void* d)
 {
     for (s32 i = 0; i < pActor->m_nBehaviorCount5A28; ++i)
@@ -1605,7 +1605,7 @@ struct AI_ActorActVTable
     virtual s32 TranslateActivityC80(s32 nAct) = 0; // +0xC80
 };
 
-// @decomp va=0x140ea47b0 symbol=CAI_BaseNPC_GetWeaponRange2C status=matched name=CAI_BaseNPC_GetWeaponRange2C subsys=ai_and_nav
+// @decomp va=0x140ea47b0 symbol=CAI_BaseNPC_GetWeaponRange2C status=cleaned name=CAI_BaseNPC_GetWeaponRange2C subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE f32 CAI_BaseNPC_GetWeaponRange2C(AI_ActorRangeVTable* pActor)
 {
     AI_HullTableObj* pTable = *(AI_HullTableObj**)((u8*)pActor + 0x5CD0);
@@ -1627,7 +1627,7 @@ extern "C" DECOMP_NOINLINE f32 CAI_BaseNPC_GetWeaponRange2C(AI_ActorRangeVTable*
     return -3.4028234663852886e+38f;
 }
 
-// @decomp va=0x140ea4860 symbol=CAI_BaseNPC_GetWeaponRange28 status=matched name=CAI_BaseNPC_GetWeaponRange28 subsys=ai_and_nav
+// @decomp va=0x140ea4860 symbol=CAI_BaseNPC_GetWeaponRange28 status=cleaned name=CAI_BaseNPC_GetWeaponRange28 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE f32 CAI_BaseNPC_GetWeaponRange28(AI_ActorRangeVTable* pActor)
 {
     AI_HullTableObj* pTable = *(AI_HullTableObj**)((u8*)pActor + 0x5CD0);
@@ -1659,7 +1659,7 @@ static __forceinline void AI_MoveProbeVec_Push(AI_MoveProbeVec* pVec, s32 nVal)
     pVec->m_pData00[nIdx] = nVal;
 }
 
-// @decomp va=0x140ede400 symbol=CAI_BehaviorHost_Forward110 status=matched name=shared_vfunc_ede400 subsys=ai_and_nav
+// @decomp va=0x140ede400 symbol=CAI_BehaviorHost_Forward110 status=cleaned name=CAI_BehaviorHost_Forward110 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BehaviorHost_Forward110(u8* pActor, void* pArg)
 {
     AI_BehaviorDispatchVTable* pBehav = *(AI_BehaviorDispatchVTable**)(pActor + 0x5A08);
@@ -1676,7 +1676,7 @@ extern "C" DECOMP_NOINLINE void CAI_BehaviorHost_Forward110(u8* pActor, void* pA
     AI_DefaultEvent110(pActor, pArg);
 }
 
-// @decomp va=0x140ede470 symbol=CAI_BehaviorHost_Forward118 status=matched name=shared_vfunc_ede470 subsys=ai_and_nav
+// @decomp va=0x140ede470 symbol=CAI_BehaviorHost_Forward118 status=cleaned name=CAI_BehaviorHost_Forward118 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BehaviorHost_Forward118(u8* pActor, void* pArg)
 {
     AI_BehaviorDispatchVTable* pBehav = *(AI_BehaviorDispatchVTable**)(pActor + 0x5A08);
@@ -1693,7 +1693,7 @@ extern "C" DECOMP_NOINLINE void CAI_BehaviorHost_Forward118(u8* pActor, void* pA
     AI_DefaultEvent118(pActor, pArg);
 }
 
-// @decomp va=0x140e89ab0 symbol=CAI_BaseNPC_RefreshCombatState status=matched name=CAI_BaseNPC_RefreshCombatState subsys=ai_and_nav
+// @decomp va=0x140e89ab0 symbol=CAI_BaseNPC_RefreshCombatState status=cleaned name=CAI_BaseNPC_RefreshCombatState subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_RefreshCombatState(AI_ActorCommon* pActor)
 {
     u8* pBase = (u8*)pActor;
@@ -1721,7 +1721,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_RefreshCombatState(AI_ActorCommon* p
     }
 }
 
-// @decomp va=0x140e939c0 symbol=CAI_BaseNPC_GiveExistingWeapon status=matched name=shared_vfunc_e939c0 subsys=ai_and_nav
+// @decomp va=0x140e939c0 symbol=CAI_BaseNPC_GiveExistingWeapon status=cleaned name=CAI_BaseNPC_GiveExistingWeapon subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_GiveExistingWeapon(AI_ActorCommon* pActor, AI_WeaponEntityVTable* pEnt)
 {
     if (!pEnt)
@@ -1745,7 +1745,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_GiveExistingWeapon(AI_ActorCommon* p
     AI_EquipWeapon(pActor, pWeapon);
 }
 
-// @decomp va=0x140edfd70 symbol=CAI_FollowBehavior_Destroy status=matched name=CAI_FollowBehavior_Destroy subsys=ai_and_nav
+// @decomp va=0x140edfd70 symbol=CAI_FollowBehavior_Destroy status=cleaned name=CAI_FollowBehavior_Destroy subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_FollowBehavior_Destroy(u8* pThis)
 {
     SQObjectAI_S* pObj = *(SQObjectAI_S**)(pThis + 0x98);
@@ -1764,7 +1764,7 @@ extern "C" DECOMP_NOINLINE void CAI_FollowBehavior_Destroy(u8* pThis)
     AI_DestroyBehaviorBase(pThis);
 }
 
-// @decomp va=0x140ea5000 symbol=CAI_BaseNPC_PickupWeapon status=matched name=shared_vfunc_ea5000 subsys=ai_and_nav
+// @decomp va=0x140ea5000 symbol=CAI_BaseNPC_PickupWeapon status=cleaned name=CAI_BaseNPC_PickupWeapon subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_PickupWeapon(AI_ActorCommon* pActor, u8* pWeapon)
 {
     AI_SetWeaponOwner(pWeapon, pActor);
@@ -2007,7 +2007,7 @@ extern "C"
     extern void AI_PostInitEntity_B3(void* pActor);
 }
 
-// @decomp va=0x140e817b0 symbol=CAI_Behavior_ChainTask status=matched name=CAI_Behavior_ChainTask subsys=ai_and_nav
+// @decomp va=0x140e817b0 symbol=CAI_Behavior_ChainTask status=cleaned name=CAI_Behavior_ChainTask subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_Behavior_ChainTask(AI_FollowBehav128_B3* pBehav, s32 nTask, f32 flParam)
 {
     u8 bSaved = pBehav->m_bChain38;
@@ -2018,7 +2018,7 @@ extern "C" DECOMP_NOINLINE void CAI_Behavior_ChainTask(AI_FollowBehav128_B3* pBe
     pBehav->m_bChain38 = bSaved;
 }
 
-// @decomp va=0x140f04060 symbol=CAI_Motor_OnNewGoal status=matched name=CAI_Motor::vfunc_7 subsys=ai_and_nav
+// @decomp va=0x140f04060 symbol=CAI_Motor_OnNewGoal status=cleaned name=CAI_Motor_OnNewGoal subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_Motor_OnNewGoal(AI_MotorObj* pMotor, void* pTarget)
 {
     AI_OuterMotorPreUpdate(pMotor->m_pOuter);
@@ -2029,7 +2029,7 @@ extern "C" DECOMP_NOINLINE void CAI_Motor_OnNewGoal(AI_MotorObj* pMotor, void* p
     pMotor->m_flGoalDist9C = AI_CalcMoveDist(pTarget);
 }
 
-// @decomp va=0x140ed5f00 symbol=CAI_BaseNPC_ForceSchedule2 status=matched name=CAI_BaseNPC_ForceSchedule2 subsys=ai_and_nav
+// @decomp va=0x140ed5f00 symbol=CAI_BaseNPC_ForceSchedule2 status=cleaned name=CAI_BaseNPC_ForceSchedule2 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_ForceSchedule2(AI_CondCheckVTable_B3* pActor)
 {
     u8* pRaw = (u8*)pActor;
@@ -2042,7 +2042,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_ForceSchedule2(AI_CondCheckVTable_B3
     AI_SetActivityId_B3(pActor, 2);
 }
 
-// @decomp va=0x140e86b00 symbol=CAI_BaseNPC_InitEntity status=matched name=shared_vfunc_e86b00 subsys=ai_and_nav
+// @decomp va=0x140e86b00 symbol=CAI_BaseNPC_InitEntity status=cleaned name=CAI_BaseNPC_InitEntity subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_InitEntity(u8* pActor)
 {
     if (!AI_BaseInitEntity_B3(pActor))
@@ -2246,7 +2246,7 @@ extern "C"
     extern void AI_OnAttackBurstTail_B4(void* pActor);
 }
 
-// @decomp va=0x140ec1310 symbol=AI_InitMoveBounds_B4 status=matched name=AI_InitMoveBounds_B4 subsys=ai_and_nav
+// @decomp va=0x140ec1310 symbol=AI_InitMoveBounds_B4 status=cleaned name=AI_InitMoveBounds_B4 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* AI_InitMoveBounds_B4(f32* pOut)
 {
     pOut[0] = g_vecZeroOrigin_B4.x;
@@ -2259,7 +2259,7 @@ extern "C" DECOMP_NOINLINE void* AI_InitMoveBounds_B4(f32* pOut)
     return pOut;
 }
 
-// @decomp va=0x140eeee40 symbol=CAI_BlendedMotor_Reset10_B4 status=matched name=CAI_BlendedMotor::vfunc_10 subsys=ai_and_nav
+// @decomp va=0x140eeee40 symbol=CAI_BlendedMotor_Reset10_B4 status=cleaned name=CAI_BlendedMotor_Reset10 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BlendedMotor_Reset10_B4(AI_BlendedMotor_B4* pMotor)
 {
     pMotor->m_vecPos20.x = g_vecInvalidMax_B4.x;
@@ -2271,13 +2271,13 @@ extern "C" DECOMP_NOINLINE void CAI_BlendedMotor_Reset10_B4(AI_BlendedMotor_B4* 
     pMotor->m_nVal138 = 0;
 }
 
-// @decomp va=0x140e84680 symbol=CAI_BaseNPC_SetMoveTarget2_B4 status=matched name=shared_vfunc_e84680 subsys=ai_and_nav
+// @decomp va=0x140e84680 symbol=CAI_BaseNPC_SetMoveTarget2_B4 status=cleaned name=CAI_BaseNPC_SetMoveTarget2 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetMoveTarget2_B4(u8* pActor, void* pA, void* pB, f32 flC, f32 flD, f32 flE)
 {
     AI_MoveTarget66D0_B4(pActor + 0x66D0, 2, pA, pB, flC, flD, flE);
 }
 
-// @decomp va=0x140edd360 symbol=CAI_BaseNPC_SelectBestTarget_B4 status=matched name=shared_vfunc_edd360 subsys=ai_and_nav
+// @decomp va=0x140edd360 symbol=CAI_BaseNPC_SelectBestTarget_B4 status=cleaned name=CAI_BaseNPC_SelectBestTarget subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 CAI_BaseNPC_SelectBestTarget_B4(void* pActor, void* pA, void* pB, u8* pOutFlag)
 {
     u8 buf[0x180];
@@ -2285,20 +2285,20 @@ extern "C" DECOMP_NOINLINE s32 CAI_BaseNPC_SelectBestTarget_B4(void* pActor, voi
     return AI_FindBestTarget93A70_B4(pActor, pA, pB, 0, 0, buf);
 }
 
-// @decomp va=0x140ec0190 symbol=CAI_BaseNPC_SetFlag5BFC_Bit7_B4 status=matched name=CAI_BaseNPC_SetFlag5BFC_Bit7_B4 subsys=ai_and_nav
+// @decomp va=0x140ec0190 symbol=CAI_BaseNPC_SetFlag5BFC_Bit7_B4 status=cleaned name=CAI_BaseNPC_SetFlag5BFC_Bit7_B4 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetFlag5BFC_Bit7_B4(u8* pActor, bool bEnable)
 {
     u32 nFlags = *(u32*)(pActor + 0x5BFC);
     *(u32*)(pActor + 0x5BFC) = bEnable ? (nFlags | 0x80u) : (nFlags & ~0x80u);
 }
 
-// @decomp va=0x140eda7f0 symbol=CAI_BaseNPC_GetCondSchedule17_B4 status=matched name=CAI_BaseNPC_GetCondSchedule17_B4 subsys=ai_and_nav
+// @decomp va=0x140eda7f0 symbol=CAI_BaseNPC_GetCondSchedule17_B4 status=cleaned name=CAI_BaseNPC_GetCondSchedule17_B4 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 CAI_BaseNPC_GetCondSchedule17_B4(void* pActor)
 {
     return AI_CheckCondition1_B4(pActor, 1, 1) ? 0x17 : 0;
 }
 
-// @decomp va=0x140ef8f10 symbol=CAI_SystemHook_RunLocked6_B4 status=matched name=CAI_SystemHook::vfunc_6 subsys=ai_and_nav
+// @decomp va=0x140ef8f10 symbol=CAI_SystemHook_RunLocked6_B4 status=cleaned name=CAI_SystemHook_RunLocked6 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_SystemHook_RunLocked6_B4()
 {
     g_pfnEnterCritSec_B4(&g_AICritSec_B4);
@@ -2306,7 +2306,7 @@ extern "C" DECOMP_NOINLINE void CAI_SystemHook_RunLocked6_B4()
     g_pfnLeaveCritSec_B4(&g_AICritSec_B4);
 }
 
-// @decomp va=0x140ed6510 symbol=CAI_BaseNPC_AddGoalOffset_B4 status=matched name=shared_vfunc_ed6510 subsys=ai_and_nav
+// @decomp va=0x140ed6510 symbol=CAI_BaseNPC_AddGoalOffset_B4 status=cleaned name=CAI_BaseNPC_AddGoalOffset subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_AddGoalOffset_B4(u8* pActor, u8* pEnt, Vector* pOut)
 {
     AI_NavSimple* pNav = *(AI_NavSimple**)(pActor + 0x5C28);
@@ -2318,7 +2318,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_AddGoalOffset_B4(u8* pActor, u8* pEn
     }
 }
 
-// @decomp va=0x140e8fc20 symbol=CAI_BaseNPC_IsNavMeshGoalType_B4 status=matched name=CAI_BaseNPC_IsNavMeshGoalType_B4 subsys=ai_and_nav
+// @decomp va=0x140e8fc20 symbol=CAI_BaseNPC_IsNavMeshGoalType_B4 status=cleaned name=CAI_BaseNPC_IsNavMeshGoalType_B4 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_IsNavMeshGoalType_B4(u8* pActor, s32 nGoalType)
 {
     AI_PathfinderSimple* pPf = *(AI_PathfinderSimple**)(pActor + 0x5C38);
@@ -2327,7 +2327,7 @@ extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_IsNavMeshGoalType_B4(u8* pActor, s32
     return ((1 << nGoalType) & 0xE1) != 0;
 }
 
-// @decomp va=0x140f34460 symbol=CAI_ClampHullHeight_B4 status=matched name=CAI_ClampHullHeight_B4 subsys=ai_and_nav
+// @decomp va=0x140f34460 symbol=CAI_ClampHullHeight_B4 status=cleaned name=CAI_ClampHullHeight_B4 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE f32 CAI_ClampHullHeight_B4(u8** ppActor, f32 flHeight)
 {
     u8* pSub = *(u8**)(*ppActor + 0x5C40);
@@ -2460,33 +2460,33 @@ extern "C"
 
 // --- Prong A: Compact AI helpers (12..37B) ---
 
-// @decomp va=0x140ec3690 symbol=CAI_BaseNPC_HasActiveRoute_B5 status=matched name=shared_vfunc_ec3690 subsys=ai_and_nav
+// @decomp va=0x140ec3690 symbol=CAI_BaseNPC_HasActiveRoute_B5 status=cleaned name=CAI_BaseNPC_HasActiveRoute subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_HasActiveRoute_B5(u8* pActor)
 {
     u8* pRoute = *(u8**)(*(u8**)(pActor + 0x5C28) + 0x40);
     return *(s32*)(pRoute + 0xF8) != 0;
 }
 
-// @decomp va=0x140ef8ef0 symbol=CAI_SystemHook_ResetStats4_B5 status=matched name=CAI_SystemHook::vfunc_4 subsys=ai_and_nav
+// @decomp va=0x140ef8ef0 symbol=CAI_SystemHook_ResetStats4_B5 status=cleaned name=CAI_SystemHook_ResetStats4 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_SystemHook_ResetStats4_B5()
 {
     g_nAISysHookCount_B5 = 0;
     g_flAISysHookTime_B5 = 0.0;
 }
 
-// @decomp va=0x140edc230 symbol=CAI_BaseNPC_CheckSched4A_B5 status=matched name=CAI_BaseNPC_CheckSched4A_B5 subsys=ai_and_nav
+// @decomp va=0x140edc230 symbol=CAI_BaseNPC_CheckSched4A_B5 status=cleaned name=CAI_BaseNPC_CheckSched4A_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 CAI_BaseNPC_CheckSched4A_B5(void* pActor)
 {
     return AI_CheckMoveFlag_B5(pActor) ? 0x4A : 0;
 }
 
-// @decomp va=0x140ec01d0 symbol=CAI_BaseNPC_ClearNavFlags_B5 status=matched name=CAI_BaseNPC_ClearNavFlags_B5 subsys=ai_and_nav
+// @decomp va=0x140ec01d0 symbol=CAI_BaseNPC_ClearNavFlags_B5 status=cleaned name=CAI_BaseNPC_ClearNavFlags_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_ClearNavFlags_B5(u8* pActor, u32 nMask)
 {
     *(u32*)(*(u8**)(pActor + 0x5C28) + 0x158) &= ~(nMask & 0x7FFFFFFFu);
 }
 
-// @decomp va=0x140ec0200 symbol=CAI_BaseNPC_SetNavFlags_B5 status=matched name=CAI_BaseNPC_SetNavFlags_B5 subsys=ai_and_nav
+// @decomp va=0x140ec0200 symbol=CAI_BaseNPC_SetNavFlags_B5 status=cleaned name=CAI_BaseNPC_SetNavFlags_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetNavFlags_B5(u8* pActor, u32 nMask)
 {
     *(u32*)(*(u8**)(pActor + 0x5C28) + 0x158) |= (nMask & 0x7FFFFFFFu);
@@ -2495,163 +2495,163 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetNavFlags_B5(u8* pActor, u32 nMask
 struct AI_BitFlags5A38_10_B5 { u32 lo : 10; u32 b : 1; u32 hi : 21; };
 struct AI_BitFlags5A38_13_B5 { u32 lo : 13; u32 b : 1; u32 hi : 18; };
 
-// @decomp va=0x140eded50 symbol=CAI_Behavior_RunStepA_B5 status=matched name=shared_vfunc_eded50 subsys=ai_and_nav
+// @decomp va=0x140eded50 symbol=CAI_Behavior_RunStepA_B5 status=cleaned name=CAI_Behavior_RunStepA subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 CAI_Behavior_RunStepA_B5(void* pActor)
 {
     AI_StepSubA_B5(pActor);
     return 1;
 }
 
-// @decomp va=0x140eded70 symbol=CAI_Behavior_RunStepB_B5 status=matched name=shared_vfunc_eded70 subsys=ai_and_nav
+// @decomp va=0x140eded70 symbol=CAI_Behavior_RunStepB_B5 status=cleaned name=CAI_Behavior_RunStepB subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 CAI_Behavior_RunStepB_B5(void* pActor)
 {
     AI_StepSubB_B5(pActor);
     return 1;
 }
 
-// @decomp va=0x140e813a0 symbol=CAI_BaseNPC_SetActiveCounter_B5 status=matched name=CAI_BaseNPC_SetActiveCounter_B5 subsys=ai_and_nav
+// @decomp va=0x140e813a0 symbol=CAI_BaseNPC_SetActiveCounter_B5 status=cleaned name=CAI_BaseNPC_SetActiveCounter_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetActiveCounter_B5(u8* pActor, s32 nVal)
 {
     *(s32*)(pActor + 0x5B30) = nVal;
     *(u8*)(pActor + 0x5B2C) = (nVal > 0);
 }
 
-// @decomp va=0x140e8e290 symbol=CAI_BaseNPC_SetFlagBit0Inv_B5 status=matched name=CAI_BaseNPC_SetFlagBit0Inv_B5 subsys=ai_and_nav
+// @decomp va=0x140e8e290 symbol=CAI_BaseNPC_SetFlagBit0Inv_B5 status=cleaned name=CAI_BaseNPC_SetFlagBit0Inv_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetFlagBit0Inv_B5(void* pActor, bool bVal)
 {
     AI_SetFlagBitHelper_B5(pActor, 1, !bVal);
 }
 
-// @decomp va=0x140e8e2b0 symbol=CAI_BaseNPC_SetFlagBit800_B5 status=matched name=CAI_BaseNPC_SetFlagBit800_B5 subsys=ai_and_nav
+// @decomp va=0x140e8e2b0 symbol=CAI_BaseNPC_SetFlagBit800_B5 status=cleaned name=CAI_BaseNPC_SetFlagBit800_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetFlagBit800_B5(void* pActor, bool bVal)
 {
     AI_SetFlagBitHelper_B5(pActor, 0x800, bVal);
 }
 
-// @decomp va=0x140e8e2c0 symbol=CAI_BaseNPC_SetFlagBit2_B5 status=matched name=CAI_BaseNPC_SetFlagBit2_B5 subsys=ai_and_nav
+// @decomp va=0x140e8e2c0 symbol=CAI_BaseNPC_SetFlagBit2_B5 status=cleaned name=CAI_BaseNPC_SetFlagBit2_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetFlagBit2_B5(void* pActor, bool bVal)
 {
     AI_SetFlagBitHelper_B5(pActor, 2, bVal);
 }
 
-// @decomp va=0x140ec0390 symbol=CAI_BaseNPC_SetFlagBit200_B5 status=matched name=CAI_BaseNPC_SetFlagBit200_B5 subsys=ai_and_nav
+// @decomp va=0x140ec0390 symbol=CAI_BaseNPC_SetFlagBit200_B5 status=cleaned name=CAI_BaseNPC_SetFlagBit200_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetFlagBit200_B5(void* pActor, bool bVal)
 {
     AI_SetFlagBitHelper_B5(pActor, 0x200, bVal);
 }
 
-// @decomp va=0x140ec03a0 symbol=CAI_BaseNPC_SetFlagBit400_B5 status=matched name=CAI_BaseNPC_SetFlagBit400_B5 subsys=ai_and_nav
+// @decomp va=0x140ec03a0 symbol=CAI_BaseNPC_SetFlagBit400_B5 status=cleaned name=CAI_BaseNPC_SetFlagBit400_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetFlagBit400_B5(void* pActor, bool bVal)
 {
     AI_SetFlagBitHelper_B5(pActor, 0x400, bVal);
 }
 
-// @decomp va=0x140ed5f50 symbol=CAI_BaseNPC_SetRangePairA_B5 status=matched name=CAI_BaseNPC_SetRangePairA_B5 subsys=ai_and_nav
+// @decomp va=0x140ed5f50 symbol=CAI_BaseNPC_SetRangePairA_B5 status=cleaned name=CAI_BaseNPC_SetRangePairA_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetRangePairA_B5(u8* pActor, f32 flA, f32 flB)
 {
     *(f32*)(pActor + 0x5EA0) = flA;
     *(f32*)(pActor + 0x5EA4) = flB;
 }
 
-// @decomp va=0x140ed5f70 symbol=CAI_BaseNPC_SetRangePairB_B5 status=matched name=CAI_BaseNPC_SetRangePairB_B5 subsys=ai_and_nav
+// @decomp va=0x140ed5f70 symbol=CAI_BaseNPC_SetRangePairB_B5 status=cleaned name=CAI_BaseNPC_SetRangePairB_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetRangePairB_B5(u8* pActor, f32 flA, f32 flB)
 {
     *(f32*)(pActor + 0x5EA8) = flA;
     *(f32*)(pActor + 0x5EAC) = flB;
 }
 
-// @decomp va=0x140f13a70 symbol=CAI_Navigator_ForwardOuter0_B5 status=matched name=CAI_Navigator::vfunc_0 subsys=ai_and_nav
+// @decomp va=0x140f13a70 symbol=CAI_Navigator_ForwardOuter0_B5 status=cleaned name=CAI_Navigator_ForwardOuter0 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_Navigator_ForwardOuter0_B5(u8* pNav)
 {
     ((AI_NavFirstVTable_B5*)(*(u8**)(pNav - 8) + 0x5960))->Call00();
 }
 
-// @decomp va=0x140eb9360 symbol=CAI_BaseNPC_SetMotorFloatC4_B5 status=matched name=CAI_BaseNPC_SetMotorFloatC4_B5 subsys=ai_and_nav
+// @decomp va=0x140eb9360 symbol=CAI_BaseNPC_SetMotorFloatC4_B5 status=cleaned name=CAI_BaseNPC_SetMotorFloatC4_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetMotorFloatC4_B5(u8* pActor, f32 flVal)
 {
     *(f32*)(*(u8**)(pActor + 0x5C48) + 0xC4) = flVal;
 }
 
-// @decomp va=0x140e81910 symbol=CAI_BaseNPC_IsState1Or2_B5 status=matched name=CAI_BaseNPC_IsState1Or2_B5 subsys=ai_and_nav
+// @decomp va=0x140e81910 symbol=CAI_BaseNPC_IsState1Or2_B5 status=cleaned name=CAI_BaseNPC_IsState1Or2_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_IsState1Or2_B5(u8* pActor)
 {
     return (u32)(*(s32*)(pActor + 0xB90) - 1) <= 1u;
 }
 
-// @decomp va=0x140ebfdb0 symbol=CAI_BaseNPC_ResetSubTimer1C_B5 status=matched name=CAI_BaseNPC_ResetSubTimer1C_B5 subsys=ai_and_nav
+// @decomp va=0x140ebfdb0 symbol=CAI_BaseNPC_ResetSubTimer1C_B5 status=cleaned name=CAI_BaseNPC_ResetSubTimer1C_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_ResetSubTimer1C_B5(u8* pActor)
 {
     *(f32*)(*(u8**)(pActor + 0x5B48) + 0x1C) = -1.0f;
 }
 
-// @decomp va=0x140f0f8d0 symbol=CAI_Navigator_SetMode7C_B5 status=matched name=CAI_Navigator_SetMode7C_B5 subsys=ai_and_nav
+// @decomp va=0x140f0f8d0 symbol=CAI_Navigator_SetMode7C_B5 status=cleaned name=CAI_Navigator_SetMode7C_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_Navigator_SetMode7C_B5(u8* pNav, s32 nMode)
 {
     *(u8*)(*(u8**)(pNav + 8) + 0x59B7) = 0;
     *(s32*)(pNav + 0x7C) = nMode;
 }
 
-// @decomp va=0x140ebfde0 symbol=CAI_BaseNPC_HasFlag6000_B5 status=matched name=CAI_BaseNPC_HasFlag6000_B5 subsys=ai_and_nav
+// @decomp va=0x140ebfde0 symbol=CAI_BaseNPC_HasFlag6000_B5 status=cleaned name=CAI_BaseNPC_HasFlag6000_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_HasFlag6000_B5(u8* pActor)
 {
     return (*(u32*)(pActor + 0x5BF8) & 0x6000u) != 0;
 }
 
-// @decomp va=0x140e812f0 symbol=COneThreadRandomStream_Fwd2_B5 status=matched name=COneThreadRandomStream::vfunc_2 subsys=ai_and_nav
+// @decomp va=0x140e812f0 symbol=COneThreadRandomStream_Fwd2_B5 status=cleaned name=COneThreadRandomStream_Fwd2 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void COneThreadRandomStream_Fwd2_B5(u8* pThis)
 {
     ((AI_NetRandStream_B5*)(pThis + 8))->V02();
 }
 
-// @decomp va=0x140e81300 symbol=COneThreadRandomStream_Fwd3_B5 status=matched name=COneThreadRandomStream::vfunc_3 subsys=ai_and_nav
+// @decomp va=0x140e81300 symbol=COneThreadRandomStream_Fwd3_B5 status=cleaned name=COneThreadRandomStream_Fwd3 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void COneThreadRandomStream_Fwd3_B5(u8* pThis)
 {
     ((AI_NetRandStream_B5*)(pThis + 8))->V03();
 }
 
-// @decomp va=0x140e81310 symbol=COneThreadRandomStream_Fwd4_B5 status=matched name=COneThreadRandomStream::vfunc_4 subsys=ai_and_nav
+// @decomp va=0x140e81310 symbol=COneThreadRandomStream_Fwd4_B5 status=cleaned name=COneThreadRandomStream_Fwd4 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void COneThreadRandomStream_Fwd4_B5(u8* pThis)
 {
     ((AI_NetRandStream_B5*)(pThis + 8))->V04();
 }
 
-// @decomp va=0x140e81320 symbol=COneThreadRandomStream_Fwd5_B5 status=matched name=COneThreadRandomStream::vfunc_5 subsys=ai_and_nav
+// @decomp va=0x140e81320 symbol=COneThreadRandomStream_Fwd5_B5 status=cleaned name=COneThreadRandomStream_Fwd5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void COneThreadRandomStream_Fwd5_B5(u8* pThis)
 {
     ((AI_NetRandStream_B5*)(pThis + 8))->V05();
 }
 
-// @decomp va=0x140e84630 symbol=CAI_BaseNPC_ClearMove66D0_B5 status=matched name=shared_vfunc_e84630 subsys=ai_and_nav
+// @decomp va=0x140e84630 symbol=CAI_BaseNPC_ClearMove66D0_B5 status=cleaned name=CAI_BaseNPC_ClearMove66D0 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_ClearMove66D0_B5(u8* pActor)
 {
     AI_ClearMove66D0_B5(pActor + 0x66D0);
 }
 
-// @decomp va=0x140ea4a10 symbol=CAI_BaseNPC_UpdateSquad5CD0_B5 status=matched name=CAI_BaseNPC_UpdateSquad5CD0_B5 subsys=ai_and_nav
+// @decomp va=0x140ea4a10 symbol=CAI_BaseNPC_UpdateSquad5CD0_B5 status=cleaned name=CAI_BaseNPC_UpdateSquad5CD0_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_UpdateSquad5CD0_B5(u8* pActor)
 {
     AI_UpdateSquad5CD0_B5(*(void**)(pActor + 0x5CD0));
 }
 
-// @decomp va=0x140eba510 symbol=CAI_BaseNPC_HasFlag5B4Bit11_B5 status=matched name=shared_vfunc_eba510 subsys=ai_and_nav
+// @decomp va=0x140eba510 symbol=CAI_BaseNPC_HasFlag5B4Bit11_B5 status=cleaned name=CAI_BaseNPC_HasFlag5B4Bit11 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_HasFlag5B4Bit11_B5(u8* pActor)
 {
     return (*(u32*)(pActor + 0x5B4) >> 11) & 1u;
 }
 
-// @decomp va=0x140ebfd60 symbol=CAI_BaseNPC_ResetWeapon5B48_B5 status=matched name=CAI_BaseNPC_ResetWeapon5B48_B5 subsys=ai_and_nav
+// @decomp va=0x140ebfd60 symbol=CAI_BaseNPC_ResetWeapon5B48_B5 status=cleaned name=CAI_BaseNPC_ResetWeapon5B48_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_ResetWeapon5B48_B5(u8* pActor)
 {
     AI_ResetWeapon5B48_B5(*(void**)(pActor + 0x5B48));
 }
 
-// @decomp va=0x140f0de80 symbol=CAI_Navigator_GetPathfinder_B5 status=matched name=CAI_Navigator_GetPathfinder_B5 subsys=ai_and_nav
+// @decomp va=0x140f0de80 symbol=CAI_Navigator_GetPathfinder_B5 status=cleaned name=CAI_Navigator_GetPathfinder_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* CAI_Navigator_GetPathfinder_B5(u8* pNav)
 {
     return *(void**)(*(u8**)(pNav + 8) + 0x5C38);
 }
 
-// @decomp va=0x140ebfc20 symbol=CAI_BaseNPC_GetHintEnemy_B5 status=matched name=CAI_BaseNPC_GetHintEnemy_B5 subsys=ai_and_nav
+// @decomp va=0x140ebfc20 symbol=CAI_BaseNPC_GetHintEnemy_B5 status=cleaned name=CAI_BaseNPC_GetHintEnemy_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* CAI_BaseNPC_GetHintEnemy_B5(AI_CondCheckVTable_B3* pActor)
 {
     if (!*(void**)((u8*)pActor + 0x5DD0))
@@ -2659,7 +2659,7 @@ extern "C" DECOMP_NOINLINE void* CAI_BaseNPC_GetHintEnemy_B5(AI_CondCheckVTable_
     return pActor->GetEnemy3F8_B3();
 }
 
-// @decomp va=0x140ed5ee0 symbol=CAI_BaseNPC_ClearIfStateMatches_B5 status=matched name=CAI_BaseNPC_ClearIfStateMatches_B5 subsys=ai_and_nav
+// @decomp va=0x140ed5ee0 symbol=CAI_BaseNPC_ClearIfStateMatches_B5 status=cleaned name=CAI_BaseNPC_ClearIfStateMatches_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_ClearIfStateMatches_B5(u8* pActor, s32 nState)
 {
     if (*(s32*)(pActor + 0xD04) == nState)
@@ -2667,7 +2667,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_ClearIfStateMatches_B5(u8* pActor, s
     AI_OnStateClear_B5(pActor);
 }
 
-// @decomp va=0x140ede4e0 symbol=CAI_BehaviorHost_ForwardA0_B5 status=matched name=shared_vfunc_ede4e0 subsys=ai_and_nav
+// @decomp va=0x140ede4e0 symbol=CAI_BehaviorHost_ForwardA0_B5 status=cleaned name=CAI_BehaviorHost_ForwardA0 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BehaviorHost_ForwardA0_B5(u8* pActor)
 {
     AI_SubHookA0_B5* pSub = *(AI_SubHookA0_B5**)(pActor + 0x5A08);
@@ -2677,7 +2677,7 @@ extern "C" DECOMP_NOINLINE void CAI_BehaviorHost_ForwardA0_B5(u8* pActor)
     }
 }
 
-// @decomp va=0x140e93fa0 symbol=CAI_BaseNPC_IsPrevSched15_B5 status=matched name=shared_vfunc_e93fa0 subsys=ai_and_nav
+// @decomp va=0x140e93fa0 symbol=CAI_BaseNPC_IsPrevSched15_B5 status=cleaned name=CAI_BaseNPC_IsPrevSched15 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_IsPrevSched15_B5(u8* pActor)
 {
     s32* pSched = *(s32**)(pActor + 0x5980);
@@ -2686,7 +2686,7 @@ extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_IsPrevSched15_B5(u8* pActor)
     return *pSched == 0x15;
 }
 
-// @decomp va=0x140ef4f90 symbol=CAI_BaseNPC_IsPrevSched14_B5 status=matched name=shared_vfunc_ef4f90 subsys=ai_and_nav
+// @decomp va=0x140ef4f90 symbol=CAI_BaseNPC_IsPrevSched14_B5 status=cleaned name=CAI_BaseNPC_IsPrevSched14 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_IsPrevSched14_B5(u8* pActor)
 {
     s32* pSched = *(s32**)(pActor + 0x5980);
@@ -2695,7 +2695,7 @@ extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_IsPrevSched14_B5(u8* pActor)
     return *pSched == 0x14;
 }
 
-// @decomp va=0x140ed6750 symbol=CAI_BaseNPC_CanRunSpecialSched_B5 status=matched name=CAI_BaseNPC_CanRunSpecialSched_B5 subsys=ai_and_nav
+// @decomp va=0x140ed6750 symbol=CAI_BaseNPC_CanRunSpecialSched_B5 status=cleaned name=CAI_BaseNPC_CanRunSpecialSched_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_CanRunSpecialSched_B5(u8* pActor)
 {
     if (*(u32*)(pActor + 0x5BFC) & 0xC00u)
@@ -2703,7 +2703,7 @@ extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_CanRunSpecialSched_B5(u8* pActor)
     return AI_CanStartSpecialSched_B5(pActor);
 }
 
-// @decomp va=0x140eff5d0 symbol=CTraverseRef_CheckFallback23_B5 status=matched name=CTraverseRef::vfunc_23 subsys=ai_and_nav
+// @decomp va=0x140eff5d0 symbol=CTraverseRef_CheckFallback23_B5 status=cleaned name=CTraverseRef_CheckFallback23 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CTraverseRef_CheckFallback23_B5(void* pThis)
 {
     if (g_pAITraverseCvar_B5->m_nInt6C == 0)
@@ -2712,7 +2712,7 @@ extern "C" DECOMP_NOINLINE void CTraverseRef_CheckFallback23_B5(void* pThis)
     }
 }
 
-// @decomp va=0x140eebac0 symbol=CAI_PatrolBehavior_ConsumeFlag28_B5 status=matched name=CAI_PatrolBehavior::vfunc_28 subsys=ai_and_nav
+// @decomp va=0x140eebac0 symbol=CAI_PatrolBehavior_ConsumeFlag28_B5 status=cleaned name=CAI_PatrolBehavior_ConsumeFlag28 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 CAI_PatrolBehavior_ConsumeFlag28_B5(u8* pBehav)
 {
     if (*(u8*)(pBehav + 0x49))
@@ -2722,7 +2722,7 @@ extern "C" DECOMP_NOINLINE s32 CAI_PatrolBehavior_ConsumeFlag28_B5(u8* pBehav)
     return 0x49;
 }
 
-// @decomp va=0x140e859b0 symbol=CAI_BaseNPC_ResetAnimIfNot3_B5 status=matched name=shared_vfunc_e859b0 subsys=ai_and_nav
+// @decomp va=0x140e859b0 symbol=CAI_BaseNPC_ResetAnimIfNot3_B5 status=cleaned name=CAI_BaseNPC_ResetAnimIfNot3 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_ResetAnimIfNot3_B5(void* pActor, void* pUnused, s32 nMode)
 {
     (void)pUnused;
@@ -2732,7 +2732,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_ResetAnimIfNot3_B5(void* pActor, voi
     }
 }
 
-// @decomp va=0x140e9bb70 symbol=CAI_BaseNPC_GetInitTargetOut_B5 status=matched name=shared_vfunc_e9bb70 subsys=ai_and_nav
+// @decomp va=0x140e9bb70 symbol=CAI_BaseNPC_GetInitTargetOut_B5 status=cleaned name=CAI_BaseNPC_GetInitTargetOut subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* CAI_BaseNPC_GetInitTargetOut_B5(void* pActor, void* pOut)
 {
     AI_InitTargetOut_B5(pActor, pOut);
@@ -2741,7 +2741,7 @@ extern "C" DECOMP_NOINLINE void* CAI_BaseNPC_GetInitTargetOut_B5(void* pActor, v
 
 // --- Prong B: Call-chain AI routines (102..335B) ---
 
-// @decomp va=0x140f0f730 symbol=CAI_Navigator_AbortRoute_B5 status=matched name=CAI_Navigator_AbortRoute_B5 subsys=ai_and_nav
+// @decomp va=0x140f0f730 symbol=CAI_Navigator_AbortRoute_B5 status=cleaned name=CAI_Navigator_AbortRoute_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_Navigator_AbortRoute_B5(u8* pNav, bool bForce)
 {
     u8* pRoute = *(u8**)(pNav + 0x40);
@@ -2770,7 +2770,7 @@ extern "C" DECOMP_NOINLINE void CAI_Navigator_AbortRoute_B5(u8* pNav, bool bForc
     }
 }
 
-// @decomp va=0x140eb6870 symbol=CAI_BaseNPC_OnPostSpawn_B5 status=matched name=shared_vfunc_eb6870 subsys=ai_and_nav
+// @decomp va=0x140eb6870 symbol=CAI_BaseNPC_OnPostSpawn_B5 status=cleaned name=CAI_BaseNPC_OnPostSpawn subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_OnPostSpawn_B5(u8* pActor)
 {
     AI_RegisterDebugTag_B5(&g_pAIEntFactoryReg_B5, "CAI_BaseNPC");
@@ -2791,7 +2791,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_OnPostSpawn_B5(u8* pActor)
     }
 }
 
-// @decomp va=0x140e9a050 symbol=CAI_BaseNPC_StopNavigation_B5 status=matched name=CAI_BaseNPC_StopNavigation_B5 subsys=ai_and_nav
+// @decomp va=0x140e9a050 symbol=CAI_BaseNPC_StopNavigation_B5 status=cleaned name=CAI_BaseNPC_StopNavigation_B5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_StopNavigation_B5(u8* pActor)
 {
     if ((u32)*(s32*)(pActor + 0x5994) <= 1u)
@@ -2814,7 +2814,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_StopNavigation_B5(u8* pActor)
     }
 }
 
-// @decomp va=0x140eeb9f0 symbol=CAI_PatrolBehavior_Stop9_B5 status=matched name=CAI_PatrolBehavior::vfunc_9 subsys=ai_and_nav
+// @decomp va=0x140eeb9f0 symbol=CAI_PatrolBehavior_Stop9_B5 status=cleaned name=CAI_PatrolBehavior_Stop9 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_PatrolBehavior_Stop9_B5(u8* pBehav)
 {
     u8* pNav = *(u8**)(*(u8**)(pBehav + 8) + 0x5C28);
@@ -3029,7 +3029,7 @@ extern "C"
     extern bool AI_AssaultCheckCondB_B6(void* pBehav);
 }
 
-// @decomp va=0x140ebfe40 symbol=CAI_BaseNPC_EnsureIdleActivity_B6 status=matched name=CAI_BaseNPC_EnsureIdleActivity_B6 subsys=ai_and_nav
+// @decomp va=0x140ebfe40 symbol=CAI_BaseNPC_EnsureIdleActivity_B6 status=cleaned name=CAI_BaseNPC_EnsureIdleActivity_B6 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_EnsureIdleActivity_B6(u8* pActor)
 {
     AI_SetAnimFlag8F860_B6(pActor, 2);
@@ -3047,7 +3047,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_EnsureIdleActivity_B6(u8* pActor)
     AI_TranslateActTriple_B6(pActor, 2, (s32*)(pActor + 0x5AB4), (s32*)(pActor + 0x5AB8), (s32*)(pActor + 0x5ABC));
 }
 
-// @decomp va=0x140e93910 symbol=CAI_BaseNPC_GiveWeaponByName_B6 status=matched name=shared_vfunc_e93910 subsys=ai_and_nav
+// @decomp va=0x140e93910 symbol=CAI_BaseNPC_GiveWeaponByName_B6 status=cleaned name=CAI_BaseNPC_GiveWeaponByName subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 CAI_BaseNPC_GiveWeaponByName_B6(u8* pActor, const char* pszName)
 {
     if (!*(void**)(pActor + 0xFD8))
@@ -3316,7 +3316,7 @@ extern "C"
     extern void AI_GetBoneTransform_B7(u8* pActor, s32 nBone, AI_BoneMat48_B7* pMat);
 }
 
-// @decomp va=0x140f054f0 symbol=CAI_Motor_ApplySeqMove_B7 status=matched name=CAI_Motor_ApplySeqMove_B7 subsys=ai_and_nav
+// @decomp va=0x140f054f0 symbol=CAI_Motor_ApplySeqMove_B7 status=cleaned name=CAI_Motor_ApplySeqMove_B7 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_Motor_ApplySeqMove_B7(u8* pMotor, s32 nSeq)
 {
     u8* pOwner = *(u8**)(pMotor + 8);
@@ -3331,7 +3331,7 @@ extern "C" DECOMP_NOINLINE void CAI_Motor_ApplySeqMove_B7(u8* pMotor, s32 nSeq)
     ((AI_MotorOwnerVTable_B7*)pOwner)->GetSeqMove8B8(pHdr, nSeq);
 }
 
-// @decomp va=0x140f04890 symbol=CAI_Motor_MoveStep16_B7 status=matched name=CAI_Motor::vfunc_16 subsys=ai_and_nav
+// @decomp va=0x140f04890 symbol=CAI_Motor_MoveStep16_B7 status=cleaned name=CAI_Motor_MoveStep16 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE s32 CAI_Motor_MoveStep16_B7(u8* pMotor, void* pArg1, void* pArg2)
 {
     AI_MotorStepA_B7(pMotor, pArg1, pArg2);
@@ -3340,7 +3340,7 @@ extern "C" DECOMP_NOINLINE s32 CAI_Motor_MoveStep16_B7(u8* pMotor, void* pArg1, 
     return AI_MotorStepMove_B7(pMotor, pArg1, flSpeed, flTurn, pArg2);
 }
 
-// @decomp va=0x140e9cea0 symbol=CAI_BaseNPC_GetRemainingSeqTime_B7 status=matched name=CAI_BaseNPC_GetRemainingSeqTime_B7 subsys=ai_and_nav
+// @decomp va=0x140e9cea0 symbol=CAI_BaseNPC_GetRemainingSeqTime_B7 status=cleaned name=CAI_BaseNPC_GetRemainingSeqTime_B7 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE f32 CAI_BaseNPC_GetRemainingSeqTime_B7(u8* pActor, const char* pszSeqName)
 {
     if (*pszSeqName)
@@ -3561,7 +3561,7 @@ extern "C"
 }
 
 #define DEFINE_AI_SQBIND_GETSTR(VA, SYM, HELPER) \
-    /* @decomp va=VA symbol=SYM status=matched subsys=ai_and_nav */ \
+    /* @decomp va=VA symbol=SYM status=cleaned subsys=ai_and_nav */ \
     extern "C" DECOMP_NOINLINE s32 SYM(AI_SQVM_B8* pVM) \
     { \
         u8* pEnt; \
@@ -3588,7 +3588,7 @@ extern "C" void AI_ScriptError2_B8(const char* pszFmt, const char* pszArg);
 
 // --- Cat2 & Arch4 Compact AI Helpers ---
 
-// @decomp va=0x140f2a8a0 symbol=CAI_Network_GetNodeZone_B8 status=matched name=CAI_Network_GetNodeZone_B8 subsys=ai_and_nav
+// @decomp va=0x140f2a8a0 symbol=CAI_Network_GetNodeZone_B8 status=cleaned name=CAI_Network_GetNodeZone_B8 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* CAI_Network_GetNodeZone_B8(s32 nNodeIdx)
 {
     u8* pNode;
@@ -3604,13 +3604,13 @@ extern "C" DECOMP_NOINLINE void* CAI_Network_GetNodeZone_B8(s32 nNodeIdx)
     return g_ppAINodeZones_B8[nZone];
 }
 
-// @decomp va=0x140ebffe0 symbol=CAI_BaseNPC_ResetRouteGoal_B8 status=matched name=CAI_BaseNPC_ResetRouteGoal_B8 subsys=ai_and_nav
+// @decomp va=0x140ebffe0 symbol=CAI_BaseNPC_ResetRouteGoal_B8 status=cleaned name=CAI_BaseNPC_ResetRouteGoal_B8 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_ResetRouteGoal_B8(u8* pActor)
 {
     *(s32*)(*(u8**)(*(u8**)(pActor + 0x5C28) + 0x40) + 0x64) = -1;
 }
 
-// @decomp va=0x140e830d0 symbol=CAI_BaseNPC_ClearMoveBits_B8 status=matched name=shared_vfunc_e830d0 subsys=ai_and_nav
+// @decomp va=0x140e830d0 symbol=CAI_BaseNPC_ClearMoveBits_B8 status=cleaned name=CAI_BaseNPC_ClearMoveBits subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_ClearMoveBits_B8(u8* pActor)
 {
     *(u32*)(pActor + 0x6658) &= ~3u;
@@ -3786,7 +3786,7 @@ extern "C"
     extern f32 g_flAIEps_B9;
 }
 
-// @decomp va=0x140edfc40 symbol=CAI_AssaultBehavior_Ctor_B9 status=matched name=CAI_AssaultBehavior_Ctor_B9 subsys=ai_and_nav
+// @decomp va=0x140edfc40 symbol=CAI_AssaultBehavior_Ctor_B9 status=cleaned name=CAI_AssaultBehavior_Ctor_B9 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE u8* CAI_AssaultBehavior_Ctor_B9(u8* pThis)
 {
     *(volatile u64*)(pThis + 0x08) = 0;
@@ -3876,7 +3876,7 @@ extern "C"
     extern void AI_ThunkTarget3_B10(u8* pThis);
 }
 
-// @decomp va=0x140e82410 symbol=CAI_BaseCombatant_Ctor_B10 status=matched name=CAI_BaseCombatant_Ctor_B10 subsys=ai_and_nav
+// @decomp va=0x140e82410 symbol=CAI_BaseCombatant_Ctor_B10 status=cleaned name=CAI_BaseCombatant_Ctor_B10 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE u8* CAI_BaseCombatant_Ctor_B10(u8* pThis)
 {
     AI_BaseNPCCtor_B10(pThis);
@@ -3913,50 +3913,50 @@ extern "C" DECOMP_NOINLINE u8* CAI_BaseCombatant_Ctor_B10(u8* pThis)
     return pThis;
 }
 
-// @decomp va=0x140e81620 symbol=AI_AdjThunk10_18_B10 status=matched name=shared_vfunc_e81620 subsys=ai_and_nav
+// @decomp va=0x140e81620 symbol=AI_AdjThunk10_18_B10 status=cleaned name=AI_AdjThunk10_18 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_AdjThunk10_18_B10(u8* pThis)
 {
     ((AI_VTableShift10_B10*)(pThis - 0x10))->Call18();
 }
 
-// @decomp va=0x140e81630 symbol=AI_AdjThunk10_20_B10 status=matched name=shared_vfunc_e81630 subsys=ai_and_nav
+// @decomp va=0x140e81630 symbol=AI_AdjThunk10_20_B10 status=cleaned name=AI_AdjThunk10_20 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_AdjThunk10_20_B10(u8* pThis)
 {
     ((AI_VTableShift10_B10*)(pThis - 0x10))->Call20();
 }
 
-// @decomp va=0x140e81640 symbol=AI_AdjThunk10_28_B10 status=matched name=shared_vfunc_e81640 subsys=ai_and_nav
+// @decomp va=0x140e81640 symbol=AI_AdjThunk10_28_B10 status=cleaned name=AI_AdjThunk10_28 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_AdjThunk10_28_B10(u8* pThis)
 {
     ((AI_VTableShift10_B10*)(pThis - 0x10))->Call28();
 }
 
-// @decomp va=0x140e81650 symbol=AI_AdjThunk10_30_B10 status=matched name=shared_vfunc_e81650 subsys=ai_and_nav
+// @decomp va=0x140e81650 symbol=AI_AdjThunk10_30_B10 status=cleaned name=AI_AdjThunk10_30 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_AdjThunk10_30_B10(u8* pThis)
 {
     ((AI_VTableShift10_B10*)(pThis - 0x10))->Call30();
 }
 
-// @decomp va=0x140e825f0 symbol=AI_ClearBitsAndTail_B10 status=matched name=shared_vfunc_e825f0 subsys=ai_and_nav
+// @decomp va=0x140e825f0 symbol=AI_ClearBitsAndTail_B10 status=cleaned name=AI_ClearBitsAndTail subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ClearBitsAndTail_B10(u8* pThis)
 {
     *(u32*)(pThis + 0x6658) &= ~3u;
     AI_PostClearBits_B10(pThis);
 }
 
-// @decomp va=0x140ede070 symbol=AI_AdjThunk5968_1_B10 status=matched name=shared_vfunc_ede070 subsys=ai_and_nav
+// @decomp va=0x140ede070 symbol=AI_AdjThunk5968_1_B10 status=cleaned name=AI_AdjThunk5968_1 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_AdjThunk5968_1_B10(u8* pThis)
 {
     AI_ThunkTarget1_B10(pThis - 0x5968);
 }
 
-// @decomp va=0x140ede080 symbol=AI_AdjThunk5968_2_B10 status=matched name=shared_vfunc_ede080 subsys=ai_and_nav
+// @decomp va=0x140ede080 symbol=AI_AdjThunk5968_2_B10 status=cleaned name=AI_AdjThunk5968_2 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_AdjThunk5968_2_B10(u8* pThis)
 {
     AI_ThunkTarget2_B10(pThis - 0x5968);
 }
 
-// @decomp va=0x140ede500 symbol=AI_AdjThunk5968_3_B10 status=matched name=shared_vfunc_ede500 subsys=ai_and_nav
+// @decomp va=0x140ede500 symbol=AI_AdjThunk5968_3_B10 status=cleaned name=AI_AdjThunk5968_3 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_AdjThunk5968_3_B10(u8* pThis)
 {
     AI_ThunkTarget3_B10(pThis - 0x5968);
@@ -4001,7 +4001,7 @@ extern "C"
     extern void* g_AISensingVt_B12[];
 }
 
-// @decomp va=0x140f01be0 symbol=CAI_HintCriteria_Ctor_B12 status=matched name=CAI_HintCriteria_Ctor_B12 subsys=ai_and_nav
+// @decomp va=0x140f01be0 symbol=CAI_HintCriteria_Ctor_B12 status=cleaned name=CAI_HintCriteria_Ctor_B12 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE u8* CAI_HintCriteria_Ctor_B12(u8* pThis)
 {
     *(volatile u32*)(pThis + 0x00) = 0xFFFFFFFFu;
@@ -4029,7 +4029,7 @@ extern "C" DECOMP_NOINLINE u8* CAI_HintCriteria_Ctor_B12(u8* pThis)
     return pThis;
 }
 
-// @decomp va=0x140f041d0 symbol=CAI_Motor_ResetMoveState12_B12 status=matched name=CAI_Motor::vfunc_12 subsys=ai_and_nav
+// @decomp va=0x140f041d0 symbol=CAI_Motor_ResetMoveState12_B12 status=cleaned name=CAI_Motor_ResetMoveState12 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_Motor_ResetMoveState12_B12(u8* pMotor)
 {
     *(volatile u8*)(pMotor + 0xBC) = 0;
@@ -4051,7 +4051,7 @@ extern "C" DECOMP_NOINLINE void CAI_Motor_ResetMoveState12_B12(u8* pMotor)
     *(volatile u8*)(pInner + 0x30) = 0;
 }
 
-// @decomp va=0x140e81200 symbol=CAI_NavGoal_Ctor_B12 status=matched name=CAI_NavGoal_Ctor_B12 subsys=ai_and_nav
+// @decomp va=0x140e81200 symbol=CAI_NavGoal_Ctor_B12 status=cleaned name=CAI_NavGoal_Ctor_B12 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE u8* CAI_NavGoal_Ctor_B12(u8* pGoal, s32 nType, const u32* pPos, s32 nFlags, f32 flTol, s32 nExtra)
 {
     u64 nDef28 = g_nAINavGoalDef28_B12;
@@ -4075,7 +4075,7 @@ extern "C" DECOMP_NOINLINE u8* CAI_NavGoal_Ctor_B12(u8* pGoal, s32 nType, const 
     return pGoal;
 }
 
-// @decomp va=0x140ebf0c0 symbol=CAI_BaseNPC_StartAssaultMove_B12 status=matched name=CAI_BaseNPC_StartAssaultMove_B12 subsys=ai_and_nav
+// @decomp va=0x140ebf0c0 symbol=CAI_BaseNPC_StartAssaultMove_B12 status=cleaned name=CAI_BaseNPC_StartAssaultMove_B12 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_StartAssaultMove_B12(u8* pActor, void* pArg, f32 flA, s32 nB, f32 flC, f32 flD, u8 bFlag)
 {
     void* pTarget = AI_LookupAssaultTarget_B12(*(s32*)(pActor + 0x15F4), *(u32*)(pActor + 0x65C4) & ~(1u << 25), pArg);
@@ -4182,14 +4182,14 @@ extern "C"
 
     extern void* AI_LookupWeaponByName_B13(u8* pActor, u8* pSlot, u8 nMask, const char* pszName, u8 b1, u8 b2, u8 b3, s32 nZero);
     extern void AI_EquipWeaponPtr_B13(u8* pActor, void* pWeapon);
-    extern void AI_SpawnSubWeapon_B13(u8* pActor, void* a2, void* a3, void* a4, u8 b5, u8 b6, u8 b7, u8 b8);
+    extern void AI_SpawnSubWeapon_B13(u8* pActor, void* pParam2, void* pParam3, void* pParam4, u8 b5, u8 b6, u8 b7, u8 b8);
     extern void AI_ReleaseTargetHint_B13(void* pHint, f32 flZero);
     extern void AI_RefreshEyeOffset_B13(u8* pActor);
     extern AI_SettingsRow1E10_B13* g_pAISettings1E10_B13;
     extern Vector g_vecAIMoveDef_B13;
 }
 
-// @decomp va=0x140eba000 symbol=CAI_BaseNPC_PlayScriptedAnim_B13 status=matched name=CAI_BaseNPC_PlayScriptedAnim_B13 subsys=ai_and_nav
+// @decomp va=0x140eba000 symbol=CAI_BaseNPC_PlayScriptedAnim_B13 status=cleaned name=CAI_BaseNPC_PlayScriptedAnim_B13 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_PlayScriptedAnim_B13(u8* pActor, s32 nSeq, void* pArg1, void* pArg2, f32 flTime)
 {
     {
@@ -4201,7 +4201,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_PlayScriptedAnim_B13(u8* pActor, s32
     AI_PostSeqStart_B13(pActor);
 }
 
-// @decomp va=0x140e81290 symbol=CAI_NavGoal_DefaultCtor_B13 status=matched name=CAI_NavGoal_DefaultCtor_B13 subsys=ai_and_nav
+// @decomp va=0x140e81290 symbol=CAI_NavGoal_DefaultCtor_B13 status=cleaned name=CAI_NavGoal_DefaultCtor_B13 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_NavGoal_DefaultCtor_B13(u8* pGoal)
 {
     u64 nDef28 = g_nAINavGoalDef28_B12;
@@ -4400,7 +4400,7 @@ extern "C"
     extern void AI_ThrowSQError_B15(void* pVM, const char* pszMsg);
 }
 
-// @decomp va=0x140e8aef0 symbol=CAI_BaseNPC_RefreshModelAnim_B15 status=matched name=CAI_BaseNPC_RefreshModelAnim_B15 subsys=ai_and_nav
+// @decomp va=0x140e8aef0 symbol=CAI_BaseNPC_RefreshModelAnim_B15 status=cleaned name=CAI_BaseNPC_RefreshModelAnim_B15 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_RefreshModelAnim_B15(u8* pActor)
 {
     if (!*(void**)(pActor + 0xFD8))
@@ -4416,7 +4416,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_RefreshModelAnim_B15(u8* pActor)
     }
 }
 
-// @decomp va=0x140ebf730 symbol=CAI_BaseNPC_TryAddSquadTarget_B15 status=matched name=CAI_BaseNPC_TryAddSquadTarget_B15 subsys=ai_and_nav
+// @decomp va=0x140ebf730 symbol=CAI_BaseNPC_TryAddSquadTarget_B15 status=cleaned name=CAI_BaseNPC_TryAddSquadTarget_B15 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_TryAddSquadTarget_B15(u8* pActor, AI_NpcVTable_B15* pTarget)
 {
     void* pSquad = *(void**)(pActor + 0x5B48);
@@ -4432,7 +4432,7 @@ extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_TryAddSquadTarget_B15(u8* pActor, AI
     return AI_SquadAssignA_B15(pSquad, pTarget);
 }
 
-// @decomp va=0x140ec0000 symbol=CAI_BaseNPC_SetEyeAttachment_B15 status=matched name=CAI_BaseNPC_SetEyeAttachment_B15 subsys=ai_and_nav
+// @decomp va=0x140ec0000 symbol=CAI_BaseNPC_SetEyeAttachment_B15 status=cleaned name=CAI_BaseNPC_SetEyeAttachment_B15 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetEyeAttachment_B15(u8* pActor, const char* pszAttach)
 {
     if (!pszAttach)
@@ -4451,7 +4451,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetEyeAttachment_B15(u8* pActor, con
         *(s32*)(pActor + 0xD04) = 0;
 }
 
-// @decomp va=0x140eb9ab0 symbol=CAI_BaseNPC_PlayNamedSeq_B15 status=matched name=CAI_BaseNPC_PlayNamedSeq_B15 subsys=ai_and_nav
+// @decomp va=0x140eb9ab0 symbol=CAI_BaseNPC_PlayNamedSeq_B15 status=cleaned name=CAI_BaseNPC_PlayNamedSeq_B15 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_PlayNamedSeq_B15(u8* pActor, const char* pszSeq, u8 bFlag)
 {
     if (!*(void**)(pActor + 0xFD8))
@@ -4478,7 +4478,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_PlayNamedSeq_B15(u8* pActor, const c
     AI_StartAnimSeq_B15(pActor, nSeq, bFlag);
 }
 
-// @decomp va=0x140ebcfc0 symbol=CAI_BaseNPC_ActivateBehaviorByName_B15 status=matched name=CAI_BaseNPC_ActivateBehaviorByName_B15 subsys=ai_and_nav
+// @decomp va=0x140ebcfc0 symbol=CAI_BaseNPC_ActivateBehaviorByName_B15 status=cleaned name=CAI_BaseNPC_ActivateBehaviorByName_B15 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_ActivateBehaviorByName_B15(u8* pActor, const char* pszName)
 {
     s32 i = 0;

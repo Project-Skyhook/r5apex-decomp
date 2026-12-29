@@ -1,4 +1,9 @@
 #include "tier0/platform.h"
+
+// ---------------------------------------------------------------------------
+// Source Engine client state helper: clears all eight fixed entity slot entries.
+// ---------------------------------------------------------------------------
+
 namespace ClientSlotReset
 {
 struct Item
@@ -13,7 +18,7 @@ struct Owner { u8 pad[0x3598]; Item slots[8]; };
 }
 using namespace ClientSlotReset;
 
-// @decomp va=0x140678c90 symbol=ClientClearSlots status=matched name=sub_140678c90 subsys=client_entities
+// @decomp va=0x140678c90 symbol=ClientClearSlots status=cleaned name=ClientClearSlots subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClientClearSlots(Owner* self)
 {
     self->slots[0].Clear();

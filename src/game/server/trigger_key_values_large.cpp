@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// KeyValue handlers for server movers, triggers, cameras, and water LOD control entities.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -92,7 +93,7 @@ static FORCEINLINE const char* Pool(const char* text)
 }
 using namespace ServerKeyValues;
 
-// @decomp va=0x140c2e5c0 symbol=CScriptMoverTrainNode_KeyValue_140C2E5C0 status=matched name=CScriptMoverTrainNode::vfunc_27 subsys=server_and_world
+// @decomp va=0x140c2e5c0 symbol=CScriptMoverTrainNode_KeyValue_140C2E5C0 status=cleaned name=CScriptMoverTrainNode::KeyValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool CScriptMoverTrainNode_KeyValue_140C2E5C0(u8* entity, const char* key, const char* value)
 {
     if (!Compare_140466D30(key, "num_smooth_points"))
@@ -119,7 +120,7 @@ extern "C" DECOMP_NOINLINE bool CScriptMoverTrainNode_KeyValue_140C2E5C0(u8* ent
     return BaseKeyValue_140B5B2E0(entity, key, value);
 }
 
-// @decomp va=0x140e10550 symbol=CFuncMoveLinear_KeyValue_140E10550 status=matched name=CFuncMoveLinear::vfunc_27 subsys=server_and_world
+// @decomp va=0x140e10550 symbol=CFuncMoveLinear_KeyValue_140E10550 status=cleaned name=CFuncMoveLinear::KeyValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool CFuncMoveLinear_KeyValue_140E10550(u8* entity, const char* key, const char* value)
 {
     if (!Compare_140466D30(key, "lip"))
@@ -145,7 +146,7 @@ extern "C" DECOMP_NOINLINE bool CFuncMoveLinear_KeyValue_140E10550(u8* entity, c
     return BaseKeyValue_140B5B2E0(entity, key, value);
 }
 
-// @decomp va=0x140e240e0 symbol=ParseTriggerFilters_140E240E0 status=matched name=sub_140e240e0 subsys=server_and_world
+// @decomp va=0x140e240e0 symbol=ParseTriggerFilters_140E240E0 status=cleaned name=ServerKeyValues::ParseTriggerFilters subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool ParseTriggerFilters_140E240E0(u64* mask, bool* flip, const char* key, const char* value)
 {
     if (!Compare_140466D30(key, "triggerFilterPlayer"))
@@ -294,7 +295,7 @@ extern "C" DECOMP_NOINLINE bool ParseTriggerFilters_140E240E0(u64* mask, bool* f
     return false;
 }
 
-// @decomp va=0x140e2bcd0 symbol=CTriggerCamera_KeyValue_140E2BCD0 status=matched name=CTriggerCamera::vfunc_27 subsys=server_and_world
+// @decomp va=0x140e2bcd0 symbol=CTriggerCamera_KeyValue_140E2BCD0 status=cleaned name=CTriggerCamera::KeyValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool CTriggerCamera_KeyValue_140E2BCD0(u8* entity, const char* key, const char* value)
 {
     if (!Compare_140466D30(key, "wait"))
@@ -320,7 +321,7 @@ extern "C" DECOMP_NOINLINE bool CTriggerCamera_KeyValue_140E2BCD0(u8* entity, co
     return BaseKeyValue_140B5B2E0(entity, key, value);
 }
 
-// @decomp va=0x140e31290 symbol=CTriggerSlip_KeyValue_140E31290 status=matched name=CTriggerSlip::vfunc_27 subsys=server_and_world
+// @decomp va=0x140e31290 symbol=CTriggerSlip_KeyValue_140E31290 status=cleaned name=CTriggerSlip::KeyValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool CTriggerSlip_KeyValue_140E31290(u8* entity, const char* key, const char* value)
 {
     if (TriggerKeyValue_140E27040(entity, key, value))
@@ -338,7 +339,7 @@ extern "C" DECOMP_NOINLINE bool CTriggerSlip_KeyValue_140E31290(u8* entity, cons
     return false;
 }
 
-// @decomp va=0x140e54d70 symbol=CWaterLODControl_KeyValue_140E54D70 status=matched name=CWaterLODControl::vfunc_27 subsys=server_and_world
+// @decomp va=0x140e54d70 symbol=CWaterLODControl_KeyValue_140E54D70 status=cleaned name=CWaterLODControl::KeyValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool CWaterLODControl_KeyValue_140E54D70(u8* entity, const char* key, const char* value)
 {
     if (!Compare_140466D30(key, "cheapwaterstartdistance"))

@@ -1,5 +1,9 @@
 #include "vscript/script_numeric.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client script binding: playlist membership check.
+// ---------------------------------------------------------------------------
+
 using namespace ScriptNumeric;
 
 namespace ClientBindings
@@ -48,7 +52,7 @@ static FORCEINLINE int Finish(VM* vm, int results)
 }
 using namespace ClientBindings;
 
-// @decomp va=0x1406a4240 symbol=SQ_ClientEntity_ApplySixFloats status=cleaned name=sub_1406a4240 subsys=client_entities
+// @decomp va=0x1406a4240 symbol=SQ_ClientEntity_ApplySixFloats status=cleaned name=SQ_ClientEntity_ApplySixFloats subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_ClientEntity_ApplySixFloats(VM* v)
 {
     void* ent;
@@ -65,7 +69,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientEntity_ApplySixFloats(VM* v)
     return Finish(v, 0);
 }
 
-// @decomp va=0x1406a8a60 symbol=SQ_ClientEntity_ApplyParameters status=cleaned name=sub_1406a8a60 subsys=client_entities
+// @decomp va=0x1406a8a60 symbol=SQ_ClientEntity_ApplyParameters status=cleaned name=SQ_ClientEntity_ApplyParameters subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_ClientEntity_ApplyParameters(VM* vm)
 {
     void* ent;
@@ -83,7 +87,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientEntity_ApplyParameters(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140844e70 symbol=SQ_Client_HasPlaylist status=matched name=sub_140844e70 subsys=client_entities
+// @decomp va=0x140844e70 symbol=SQ_Client_HasPlaylist status=cleaned name=SQ_Client_HasPlaylist subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_Client_HasPlaylist(VM* v) {
     const char* pKey = v->args[1].stringObject;
     u8 bFound = playlists_14D415040->methods->HasPlaylist(playlists_14D415040, pKey + 0x40);
@@ -99,7 +103,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Client_HasPlaylist(VM* v) {
     return -1;
 }
 
-// @decomp va=0x1407ae1a0 symbol=SQ_Client_GameRulesHasFlag status=cleaned name=sub_1407ae1a0 subsys=client_entities
+// @decomp va=0x1407ae1a0 symbol=SQ_Client_GameRulesHasFlag status=cleaned name=SQ_Client_GameRulesHasFlag subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_Client_GameRulesHasFlag(VM* vm)
 {
     s32 bit = GetInt(&vm->args[1]);

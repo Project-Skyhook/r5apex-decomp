@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Prediction typedescription map for projectile whizby and homing state (19 fields).
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -77,7 +78,7 @@ struct MapRegistration
 }
 using namespace Prediction_140A03BA0;
 
-// @decomp va=0x140a03ba0 symbol=GetPredictionMap_140A03BA0 status=matched name=sub_140a03ba0 subsys=weapons_and_combat
+// @decomp va=0x140a03ba0 symbol=GetPredictionMap_140A03BA0 status=cleaned name=ProjectileWhizby_GetPredictionMap_140A03BA0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_140A03BA0()
 {
     static MapRegistration registration;

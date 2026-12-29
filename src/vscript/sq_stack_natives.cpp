@@ -1,3 +1,4 @@
+// Squirrel VM reference-counted value, array, and thread stack natives
 #include "tier0/platform.h"
 #include "vscript/script_numeric.h"
 
@@ -58,7 +59,7 @@ extern "C" int SQ_Throw_1410651E0(VM* vm, const char* text);
 extern "C" VM* SQ_NewThread_141061660(VM*, int);
 extern "C" Value* SQ_Resize_14108D990(Value*, u32, u32, int);
 
-// @decomp va=0x140b1d1a0 symbol=SQValue_InitNull status=cleaned name=sub_140b1d1a0 subsys=particles
+// @decomp va=0x140b1d1a0 symbol=SQValue_InitNull status=cleaned name=SQValue_InitNull subsys=particles
 extern "C" DECOMP_NOINLINE Value* SQValue_InitNull(Value* self)
 {
     self->tag = 0x01000001;
@@ -66,27 +67,27 @@ extern "C" DECOMP_NOINLINE Value* SQValue_InitNull(Value* self)
     return self;
 }
 
-// @decomp va=0x140b1d210 symbol=SQValue_DropRef status=cleaned name=sub_140b1d210 subsys=particles
+// @decomp va=0x140b1d210 symbol=SQValue_DropRef status=cleaned name=SQValue_DropRef subsys=particles
 extern "C" DECOMP_NOINLINE void SQValue_DropRef(Value* self)
 {
     if ((self->type & 0x08000000) && !--self->object->refs)
         self->object->Release();
 }
 
-// @decomp va=0x140b1d2d0 symbol=SQValue_Assign status=cleaned name=sub_140b1d2d0 subsys=particles
+// @decomp va=0x140b1d2d0 symbol=SQValue_Assign status=cleaned name=SQValue_Assign subsys=particles
 extern "C" DECOMP_NOINLINE Value* SQValue_Assign(Value* self, const Value* other)
 {
     CopyValue(*self, *other);
     return self;
 }
 
-// @decomp va=0x140b1d320 symbol=SQStack_PushCopy status=cleaned name=sub_140b1d320 subsys=particles
+// @decomp va=0x140b1d320 symbol=SQStack_PushCopy status=cleaned name=SQStack_PushCopy subsys=particles
 extern "C" DECOMP_NOINLINE void SQStack_PushCopy(VM* vm, const Value* source)
 {
     PushCopy(vm, *source);
 }
 
-// @decomp va=0x140b1d6b0 symbol=SQArray_CopyAt status=cleaned name=sub_140b1d6b0 subsys=particles
+// @decomp va=0x140b1d6b0 symbol=SQArray_CopyAt status=cleaned name=SQArray_CopyAt subsys=particles
 extern "C" DECOMP_NOINLINE bool SQArray_CopyAt(ArrayStorage* array, int index, Value* out)
 {
     if (index < array->count)
@@ -97,7 +98,7 @@ extern "C" DECOMP_NOINLINE bool SQArray_CopyAt(ArrayStorage* array, int index, V
     return false;
 }
 
-// @decomp va=0x140b1d8c0 symbol=SQArray_Shrink status=cleaned name=sub_140b1d8c0 subsys=particles
+// @decomp va=0x140b1d8c0 symbol=SQArray_Shrink status=cleaned name=SQArray_Shrink subsys=particles
 extern "C" DECOMP_NOINLINE void SQArray_Shrink(ArrayStorage* array)
 {
     const u32 threshold = static_cast<volatile ArrayStorage*>(array)->capacity / 4;
@@ -112,7 +113,7 @@ extern "C" DECOMP_NOINLINE void SQArray_Shrink(ArrayStorage* array)
     }
 }
 
-// @decomp va=0x140b1dc10 symbol=SQStack_Collect status=cleaned name=sub_140b1dc10 subsys=particles
+// @decomp va=0x140b1dc10 symbol=SQStack_Collect status=cleaned name=SQStack_Collect subsys=particles
 extern "C" DECOMP_NOINLINE int SQStack_Collect(VM* vm)
 {
     Value value;
@@ -123,7 +124,7 @@ extern "C" DECOMP_NOINLINE int SQStack_Collect(VM* vm)
     return 1;
 }
 
-// @decomp va=0x140b1dc90 symbol=SQStack_PushRootTable status=matched name=sq_pushroottable subsys=squirrel_vm
+// @decomp va=0x140b1dc90 symbol=SQStack_PushRootTable status=cleaned name=sq_pushroottable subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE int SQStack_PushRootTable(VM* vm)
 {
     const Value& root = *reinterpret_cast<Value*>(reinterpret_cast<byte*>(vm) + 0xe0);
@@ -131,7 +132,7 @@ extern "C" DECOMP_NOINLINE int SQStack_PushRootTable(VM* vm)
     return 1;
 }
 
-// @decomp va=0x140b1dd00 symbol=SQStack_PushSharedTable status=matched name=sub_140b1dd00 subsys=particles
+// @decomp va=0x140b1dd00 symbol=SQStack_PushSharedTable status=cleaned name=SQStack_PushSharedTable subsys=particles
 extern "C" DECOMP_NOINLINE int SQStack_PushSharedTable(VM* vm)
 {
     const Value& table = *reinterpret_cast<Value*>(reinterpret_cast<byte*>(vm->shared) + 0x40e8);
@@ -139,7 +140,7 @@ extern "C" DECOMP_NOINLINE int SQStack_PushSharedTable(VM* vm)
     return 1;
 }
 
-// @decomp va=0x140b1ea30 symbol=SQStack_NewThread status=matched name=sub_140b1ea30 subsys=particles
+// @decomp va=0x140b1ea30 symbol=SQStack_NewThread status=cleaned name=SQStack_NewThread subsys=particles
 extern "C" DECOMP_NOINLINE int SQStack_NewThread(VM* vm)
 {
     auto* closure = reinterpret_cast<byte*>(vm->args[1].object);
@@ -150,7 +151,7 @@ extern "C" DECOMP_NOINLINE int SQStack_NewThread(VM* vm)
     return 1;
 }
 
-// @decomp va=0x140b1edc0 symbol=SQStack_PushThread status=cleaned name=sub_140b1edc0 subsys=particles
+// @decomp va=0x140b1edc0 symbol=SQStack_PushThread status=cleaned name=SQStack_PushThread subsys=particles
 extern "C" DECOMP_NOINLINE int SQStack_PushThread(VM* vm)
 {
     auto* thread = reinterpret_cast<RefCounted*>(vm);
@@ -164,7 +165,7 @@ extern "C" DECOMP_NOINLINE int SQStack_PushThread(VM* vm)
     return 1;
 }
 
-// @decomp va=0x140b1fe20 symbol=SQStack_ArrayTop status=cleaned name=sub_140b1fe20 subsys=particles
+// @decomp va=0x140b1fe20 symbol=SQStack_ArrayTop status=cleaned name=SQStack_ArrayTop subsys=particles
 extern "C" DECOMP_NOINLINE int SQStack_ArrayTop(VM* vm)
 {
     auto* array = reinterpret_cast<ArrayStorage*>(vm->args[0].object);

@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// CGameUI typedescription datamap registration for player input outputs and state.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <stdlib.h>
@@ -57,7 +58,7 @@ struct Registration
 }
 using namespace EntityFields_140D5FEB0;
 
-// @decomp va=0x140d5feb0 symbol=GetGameUIDataMap status=matched name=sub_140d5feb0 subsys=server_and_world
+// @decomp va=0x140d5feb0 symbol=GetGameUIDataMap status=cleaned name=CGameUI::GetDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetGameUIDataMap(void* entity)
 {
     static Registration registration;

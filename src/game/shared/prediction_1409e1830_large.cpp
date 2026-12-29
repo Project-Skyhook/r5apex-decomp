@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Prediction typedescription map for weapon projectile metadata and mod state (37 fields).
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -76,7 +77,7 @@ struct MapRegistration
 }
 using namespace Prediction_1409E1830;
 
-// @decomp va=0x1409e1830 symbol=GetPredictionMap_1409E1830 status=matched name=sub_1409e1830 subsys=weapons_and_combat
+// @decomp va=0x1409e1830 symbol=GetPredictionMap_1409E1830 status=cleaned name=Projectile_GetPredictionMap_1409E1830 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_1409E1830()
 {
     static MapRegistration registration;

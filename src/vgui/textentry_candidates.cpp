@@ -1,4 +1,5 @@
 // @decomp-flags /Od /fp:precise
+// vgui::TextEntry IME candidate list creation and update helpers
 #include "tier0/platform.h"
 
 
@@ -98,7 +99,7 @@ extern "C" const wchar_t Numbered_14138E710[];
 extern "C" int Format_14047CAC0(wchar_t*, size_t, const wchar_t*, ...);
 extern "C" void Highlight_140510DF0(Menu*, int);
 
-// @decomp va=0x1404fd3b0 symbol=TextEntry_UpdateCandidates status=matched name=shared_vfunc_4fd3b0 subsys=vgui_and_input
+// @decomp va=0x1404fd3b0 symbol=TextEntry_UpdateCandidates status=cleaned name=shared_vfunc_4fd3b0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_UpdateCandidates(Entry* self)
 {
     Input* input = Input_14039E230();
@@ -147,7 +148,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_UpdateCandidates(Entry* self)
     }
 }
 
-// @decomp va=0x1404fcc60 symbol=TextEntry_CreateCandidates status=matched name=shared_vfunc_4fcc60 subsys=vgui_and_input
+// @decomp va=0x1404fcc60 symbol=TextEntry_CreateCandidates status=cleaned name=shared_vfunc_4fcc60 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_CreateCandidates(Entry* self)
 {
     self->methods->hide(self);

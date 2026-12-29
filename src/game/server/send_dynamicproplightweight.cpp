@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_DynamicPropLightweight.
 #include "tier0/platform.h"
 
 namespace Send_DT_DynamicPropLightweight
@@ -164,7 +165,7 @@ extern "C" Table SendTable_1427B11D0;
 }
 using namespace Send_DT_DynamicPropLightweight;
 
-// @decomp va=0x140df50e0 symbol=SendInit_DT_DynamicPropLightweight status=matched name=sub_140df50e0 subsys=server_and_world
+// @decomp va=0x140df50e0 symbol=SendInit_DT_DynamicPropLightweight status=cleaned name=DT_DynamicPropLightweight::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_DynamicPropLightweight()
 {
     static Property props[] = {

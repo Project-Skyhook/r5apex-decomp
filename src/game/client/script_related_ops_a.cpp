@@ -1,5 +1,9 @@
 #include "vscript/script_numeric.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client script bindings: entity lookup, predicates, vector tests, and string queries.
+// ---------------------------------------------------------------------------
+
 using namespace ScriptNumeric;
 
 extern "C" void SQ_PushString(VM*, const char*, int);
@@ -41,7 +45,7 @@ static FORCEINLINE int ReadInt(const Value& arg)
 
 extern "C" void* Client_EntityByFlagAndFloats_14086DD60(void*, bool, float, float);
 
-// @decomp va=0x14069e4c0 symbol=SQ_ClientEntityByFlagAndFloats_14069E4C0 status=matched name=sub_14069e4c0 subsys=client_entities
+// @decomp va=0x14069e4c0 symbol=SQ_ClientEntityByFlagAndFloats_14069E4C0 status=cleaned name=SQ_ClientEntityByFlagAndFloats subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientEntityByFlagAndFloats_14069E4C0(VM* vm)
 {
     void* entity;
@@ -57,7 +61,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClientEntityByFlagAndFloats_14069E4C0(VM* vm)
 
 extern "C" bool Client_TestEntity_1405AA300(void*);
 
-// @decomp va=0x14069e560 symbol=SQ_ClientTestEntity_14069E560 status=matched name=sub_14069e560 subsys=client_entities
+// @decomp va=0x14069e560 symbol=SQ_ClientTestEntity_14069E560 status=cleaned name=SQ_ClientTestEntity_14069E560 subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientTestEntity_14069E560(VM* vm)
 {
     void* entity;
@@ -69,7 +73,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClientTestEntity_14069E560(VM* vm)
 
 extern "C" void* Client_GetEntity_1405AA280(void*);
 
-// @decomp va=0x14069ea30 symbol=SQ_ClientGetEntity_14069EA30 status=matched name=sub_14069ea30 subsys=client_entities
+// @decomp va=0x14069ea30 symbol=SQ_ClientGetEntity_14069EA30 status=cleaned name=SQ_ClientGetEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientGetEntity_14069EA30(VM* vm)
 {
     void* entity;
@@ -81,7 +85,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClientGetEntity_14069EA30(VM* vm)
 
 extern "C" bool Client_TestVector_14086D160(void*, const float*);
 
-// @decomp va=0x14069ec60 symbol=SQ_ClientTestVector_14069EC60 status=matched name=sub_14069ec60 subsys=client_entities
+// @decomp va=0x14069ec60 symbol=SQ_ClientTestVector_14069EC60 status=cleaned name=SQ_ClientTestVector_14069EC60 subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientTestVector_14069EC60(VM* vm)
 {
     void* entity;
@@ -94,7 +98,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClientTestVector_14069EC60(VM* vm)
 
 extern "C" bool Client_TestVector_140864790(void*, const float*);
 
-// @decomp va=0x14069f8f0 symbol=SQ_ClientTestVector_14069F8F0 status=matched name=sub_14069f8f0 subsys=client_entities
+// @decomp va=0x14069f8f0 symbol=SQ_ClientTestVector_14069F8F0 status=cleaned name=SQ_ClientTestVector_14069F8F0 subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientTestVector_14069F8F0(VM* vm)
 {
     void* entity;
@@ -107,7 +111,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClientTestVector_14069F8F0(VM* vm)
 
 extern "C" bool Client_TestEntity_1405AA3C0(void*);
 
-// @decomp va=0x1406a17d0 symbol=SQ_ClientTestEntity_1406A17D0 status=matched name=sub_1406a17d0 subsys=client_entities
+// @decomp va=0x1406a17d0 symbol=SQ_ClientTestEntity_1406A17D0 status=cleaned name=SQ_ClientTestEntity_1406A17D0 subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientTestEntity_1406A17D0(VM* vm)
 {
     void* entity;
@@ -119,7 +123,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClientTestEntity_1406A17D0(VM* vm)
 
 extern "C" const char* Client_QueryString_140867E90(void*, const char*);
 
-// @decomp va=0x1406a3460 symbol=SQ_ClientQueryString_1406A3460 status=matched name=sub_1406a3460 subsys=client_entities
+// @decomp va=0x1406a3460 symbol=SQ_ClientQueryString_1406A3460 status=cleaned name=SQ_ClientQueryString_1406A3460 subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientQueryString_1406A3460(VM* vm)
 {
     void* entity;
@@ -131,7 +135,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClientQueryString_1406A3460(VM* vm)
 
 extern "C" bool Client_TestFloat_1401F9930(void*, float);
 
-// @decomp va=0x1406a5a20 symbol=SQ_ClientTestFloat_1406A5A20 status=matched name=sub_1406a5a20 subsys=client_entities
+// @decomp va=0x1406a5a20 symbol=SQ_ClientTestFloat_1406A5A20 status=cleaned name=SQ_ClientTestFloat subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientTestFloat_1406A5A20(VM* vm)
 {
     void* entity;
@@ -143,7 +147,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClientTestFloat_1406A5A20(VM* vm)
 
 extern "C" void Client_SetIntAndFlag_140619BF0(void*, int, bool);
 
-// @decomp va=0x1406a83a0 symbol=SQ_ClientSetIntAndFlag_1406A83A0 status=matched name=sub_1406a83a0 subsys=client_entities
+// @decomp va=0x1406a83a0 symbol=SQ_ClientSetIntAndFlag_1406A83A0 status=cleaned name=SQ_ClientSetIntAndFlag subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientSetIntAndFlag_1406A83A0(VM* vm)
 {
     void* entity;
@@ -158,7 +162,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClientSetIntAndFlag_1406A83A0(VM* vm)
 
 extern "C" bool Client_TestFlag_1406BD7AC(void*, bool);
 
-// @decomp va=0x1406a9660 symbol=SQ_ClientTestFlag_1406A9660 status=matched name=sub_1406a9660 subsys=client_entities
+// @decomp va=0x1406a9660 symbol=SQ_ClientTestFlag_1406A9660 status=cleaned name=SQ_ClientTestFlag subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientTestFlag_1406A9660(VM* vm)
 {
     void* entity;
@@ -170,7 +174,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClientTestFlag_1406A9660(VM* vm)
 
 extern "C" const char** Client_GetIndexedString_1407D9BF0(void*, const char**, int);
 
-// @decomp va=0x1406aa130 symbol=SQ_ClientGetIndexedString_1406AA130 status=matched name=sub_1406aa130 subsys=client_entities
+// @decomp va=0x1406aa130 symbol=SQ_ClientGetIndexedString_1406AA130 status=cleaned name=SQ_ClientGetIndexedString subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientGetIndexedString_1406AA130(VM* vm)
 {
     void* entity;
@@ -183,7 +187,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClientGetIndexedString_1406AA130(VM* vm)
 
 extern "C" const char* Client_QueryString_1407D6410(void*, const char*);
 
-// @decomp va=0x1406aada0 symbol=SQ_ClientQueryString_1406AADA0 status=matched name=sub_1406aada0 subsys=client_entities
+// @decomp va=0x1406aada0 symbol=SQ_ClientQueryString_1406AADA0 status=cleaned name=SQ_ClientQueryString_1406AADA0 subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientQueryString_1406AADA0(VM* vm)
 {
     void* entity;
@@ -195,7 +199,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClientQueryString_1406AADA0(VM* vm)
 
 extern "C" const char** Client_GetString_1406208F0(void*, const char**);
 
-// @decomp va=0x1406ab380 symbol=SQ_ClientGetString_1406AB380 status=matched name=sub_1406ab380 subsys=client_entities
+// @decomp va=0x1406ab380 symbol=SQ_ClientGetString_1406AB380 status=cleaned name=SQ_ClientGetString subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQ_ClientGetString_1406AB380(VM* vm)
 {
     void* entity;

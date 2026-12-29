@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_HardPointEntity.
 #include "tier0/platform.h"
 
 namespace Send_DT_HardPointEntity
@@ -160,7 +161,7 @@ extern "C" Table SendTable_1427B0AF0;
 }
 using namespace Send_DT_HardPointEntity;
 
-// @decomp va=0x140e0f6e0 symbol=SendInit_DT_HardPointEntity status=matched name=sub_140e0f6e0 subsys=server_and_world
+// @decomp va=0x140e0f6e0 symbol=SendInit_DT_HardPointEntity status=cleaned name=DT_HardPointEntity::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_HardPointEntity()
 {
     static Property props[] = {

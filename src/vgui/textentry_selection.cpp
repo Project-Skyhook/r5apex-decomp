@@ -1,4 +1,5 @@
 // @decomp-flags /Od /fp:precise
+// vgui::TextEntry selection erasure, deletion, typed-character handling, and sizing helpers
 #include "tier0/platform.h"
 #include <malloc.h>
 
@@ -209,7 +210,7 @@ struct Popup : PopupSlots<37>
 };
 }
 
-// @decomp va=0x1404f9c40 symbol=TextEntry_EraseSelection status=matched name=shared_vfunc_4f9c40 subsys=vgui_and_input
+// @decomp va=0x1404f9c40 symbol=TextEntry_EraseSelection status=cleaned name=shared_vfunc_4f9c40 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_EraseSelection(Entry* self)
 {
     if (!self->methods->editable(self))
@@ -234,7 +235,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_EraseSelection(Entry* self)
     self->methods->updateScroll(self);
 }
 
-// @decomp va=0x1404f9db0 symbol=TextEntry_DeleteForward status=matched name=shared_vfunc_4f9db0 subsys=vgui_and_input
+// @decomp va=0x1404f9db0 symbol=TextEntry_DeleteForward status=cleaned name=shared_vfunc_4f9db0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_DeleteForward(Entry* self)
 {
     if (!self->methods->editable(self))
@@ -264,7 +265,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_DeleteForward(Entry* self)
     self->methods->updateScroll(self);
 }
 
-// @decomp va=0x1404f75d0 symbol=TextEntry_HandleTypedChar status=matched name=shared_vfunc_4f75d0 subsys=vgui_and_input
+// @decomp va=0x1404f75d0 symbol=TextEntry_HandleTypedChar status=cleaned name=shared_vfunc_4f75d0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_HandleTypedChar(Entry* self, wchar_t ch)
 {
     if (!self->font)
@@ -289,7 +290,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_HandleTypedChar(Entry* self, wchar_t c
         TextEntry_Notify_1404FB710(self);
 }
 
-// @decomp va=0x1404fc770 symbol=TextEntry_SizeToText status=matched name=sub_1404fc770 subsys=vgui_and_input
+// @decomp va=0x1404fc770 symbol=TextEntry_SizeToText status=cleaned name=TextEntry_SizeToText subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_SizeToText(Entry* self)
 {
     if (self->multiline)
@@ -304,7 +305,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_SizeToText(Entry* self)
     self->methods->layout(self);
 }
 
-// @decomp va=0x1404f74e0 symbol=TextEntry_ConsoleKey status=matched name=shared_vfunc_4f74e0 subsys=vgui_and_input
+// @decomp va=0x1404f74e0 symbol=TextEntry_ConsoleKey status=cleaned name=shared_vfunc_4f74e0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_ConsoleKey(Entry* self, int key)
 {
     switch (key)
@@ -327,7 +328,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_ConsoleKey(Entry* self, int key)
     PanelKey_1404C72B0(self, key);
 }
 
-// @decomp va=0x1404fb710 symbol=TextEntry_Notify_1404FB710 status=matched name=sub_1404fb710 subsys=vgui_and_input
+// @decomp va=0x1404fb710 symbol=TextEntry_Notify_1404FB710 status=cleaned name=TextEntry_Notify_1404FB710 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_Notify_1404FB710(Entry* self)
 {
     void* memory = Allocate_140477E70(0x50);
@@ -347,7 +348,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_Notify_1404FB710(Entry* self)
     DelegateUpdate_140496E30(self, 3);
 }
 
-// @decomp va=0x1404fc8c0 symbol=TextEntry_OnFocusReceived status=matched name=shared_vfunc_4fc8c0 subsys=vgui_and_input
+// @decomp va=0x1404fc8c0 symbol=TextEntry_OnFocusReceived status=cleaned name=shared_vfunc_4fc8c0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_OnFocusReceived(Entry* self)
 {
     if (self->selectOnFocus)
@@ -374,7 +375,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_OnFocusReceived(Entry* self)
     PanelFocus_1404C9540(self);
 }
 
-// @decomp va=0x1404fa350 symbol=TextEntry_CopySelection status=matched name=shared_vfunc_4fa350 subsys=vgui_and_input
+// @decomp va=0x1404fa350 symbol=TextEntry_CopySelection status=cleaned name=shared_vfunc_4fa350 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_CopySelection(Entry* self)
 {
     if (self->hidden)
@@ -400,7 +401,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_CopySelection(Entry* self)
         TextEntry_Notify_1404FB710(self);
 }
 
-// @decomp va=0x1404fbb00 symbol=TextEntry_VariableChanged status=matched name=sub_1404fbb00 subsys=vgui_and_input
+// @decomp va=0x1404fbb00 symbol=TextEntry_VariableChanged status=cleaned name=TextEntry_VariableChanged subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_VariableChanged(void*, const char*, float, void* context)
 {
     Entry* self = static_cast<Entry*>(context);
@@ -437,7 +438,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_VariableChanged(void*, const char*, fl
     }
 }
 
-// @decomp va=0x1404fe080 symbol=TextEntry_CommitInput status=matched name=shared_vfunc_4fe080 subsys=vgui_and_input
+// @decomp va=0x1404fe080 symbol=TextEntry_CommitInput status=cleaned name=shared_vfunc_4fe080 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_CommitInput(Entry* self)
 {
     FocusTarget* target = Focus_14039E230();
@@ -468,7 +469,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_CommitInput(Entry* self)
     target->methods->finish(target);
 }
 
-// @decomp va=0x1404fd310 symbol=TextEntry_ReleasePopup status=matched name=shared_vfunc_4fd310 subsys=vgui_and_input
+// @decomp va=0x1404fd310 symbol=TextEntry_ReleasePopup status=cleaned name=shared_vfunc_4fd310 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_ReleasePopup(Entry* self)
 {
     if (self->popup)
@@ -477,7 +478,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_ReleasePopup(Entry* self)
     self->popup = nullptr;
 }
 
-// @decomp va=0x1404f7950 symbol=TextEntry_PopulateSelection status=matched name=shared_vfunc_4f7950 subsys=vgui_and_input
+// @decomp va=0x1404f7950 symbol=TextEntry_PopulateSelection status=cleaned name=shared_vfunc_4f7950 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_PopulateSelection(Entry* self, Message* message)
 {
     NoOp_1401B3280(self, message);

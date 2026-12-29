@@ -1,4 +1,5 @@
 // @decomp-flags /std:c++17
+// Scalar field copy helpers for WeaponState and WeaponRecord structs.
 #include "tier0/platform.h"
 #include <utility>
 
@@ -29,7 +30,7 @@ static DECOMP_FORCEINLINE void CopyElements(volatile T* dst, const volatile T* s
     ((dst[I] = src[I]), ...);
 }
 
-// @decomp va=0x140a3b740 symbol=WeaponState_CopyValues status=matched name=WeaponState_CopyValues subsys=weapons_and_combat
+// @decomp va=0x140a3b740 symbol=WeaponState_CopyValues status=cleaned name=WeaponState_CopyValues subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void WeaponState_CopyValues(WeaponState* dst)
 {
     CopyValues(dst, dst->source, static_cast<std::make_index_sequence<45>*>(nullptr));
@@ -50,7 +51,7 @@ struct WeaponRecord
     u32 valueB8;
 };
 
-// @decomp va=0x140aac9c0 symbol=WeaponRecord_Assign status=matched name=WeaponRecord_Assign subsys=weapons_and_combat
+// @decomp va=0x140aac9c0 symbol=WeaponRecord_Assign status=cleaned name=WeaponRecord_Assign subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE WeaponRecord* WeaponRecord_Assign(WeaponRecord* dst, const WeaponRecord* src)
 {
     dst->first = src->first;

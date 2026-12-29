@@ -1,7 +1,11 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
-// @decomp va=0x14061e1d0 symbol=GetIntensityScaledColor_14061E1D0 status=matched name=shared_vfunc_61e1d0 subsys=client_entities
+// ---------------------------------------------------------------------------
+// Source Engine client entity math helper: computes intensity-scaled RGB color vector.
+// ---------------------------------------------------------------------------
+
+// @decomp va=0x14061e1d0 symbol=GetIntensityScaledColor_14061E1D0 status=cleaned name=GetIntensityScaledColor subsys=client_entities
 extern "C" DECOMP_NOINLINE void GetIntensityScaledColor_14061E1D0(const u8* self, float* out)
 {
     const float intensity = (static_cast<float>(self[0x44]) / 255.0f) * 20.0f;

@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_DoorMover.
 #include "tier0/platform.h"
 
 namespace Send_DT_DoorMover
@@ -166,7 +167,7 @@ extern "C" Table SendTable_14238A350;
 }
 using namespace Send_DT_DoorMover;
 
-// @decomp va=0x140c2b860 symbol=SendInit_DT_DoorMover status=matched name=sub_140c2b860 subsys=server_and_world
+// @decomp va=0x140c2b860 symbol=SendInit_DT_DoorMover status=cleaned name=DT_DoorMover::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_DoorMover()
 {
     static Property props[] = {

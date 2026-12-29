@@ -1,3 +1,4 @@
+// Server datamap lazy initialization entry point for entity class hierarchies.
 #include "tier0/platform.h"
 
 namespace
@@ -89,7 +90,7 @@ extern "C" Map g_Map_1422D7C90;
 extern "C" Map g_Map_142336BB0;
 }
 
-// @decomp va=0x140d38d20 symbol=InitializeServerMaps_140D38D20 status=matched name=sub_140d38d20 subsys=server_and_world
+// @decomp va=0x140d38d20 symbol=InitializeServerMaps_140D38D20 status=cleaned name=ServerDataMaps::InitializeAll subsys=server_and_world
 extern "C" DECOMP_NOINLINE void InitializeServerMaps_140D38D20()
 {
     Initialize(g_Map_1423A29D0);

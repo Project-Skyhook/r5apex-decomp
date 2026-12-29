@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable initializer for DT_Turret.
 #include "tier0/platform.h"
 
 namespace Send_DT_Turret
@@ -173,7 +174,7 @@ extern "C" Table SendTable_1427C7550;
 }
 using namespace Send_DT_Turret;
 
-// @decomp va=0x140fbbf10 symbol=SendInit_DT_Turret status=matched name=sub_140fbbf10 subsys=weapons_and_combat
+// @decomp va=0x140fbbf10 symbol=SendInit_DT_Turret status=cleaned name=SendInit_DT_Turret subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_Turret()
 {
     static Property props[] = {

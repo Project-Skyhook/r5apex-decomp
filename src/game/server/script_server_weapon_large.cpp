@@ -1,3 +1,4 @@
+// Squirrel server script bindings registered on the CWeaponX class.
 #include "game/shared/script_class_registration.h"
 
 namespace
@@ -365,7 +366,7 @@ static DECOMP_FORCEINLINE void AddTypedMethod(Entry*& list, const char* name, co
 }
 }
 
-// @decomp va=0x140ff22c0 symbol=Script_RegisterServerWeaponClassFuncs status=matched name=Script_RegisterServerWeaponClassFuncs subsys=server_and_world
+// @decomp va=0x140ff22c0 symbol=Script_RegisterServerWeaponClassFuncs status=cleaned name=Script_RegisterServerWeaponClassFuncs subsys=server_and_world
 extern "C" void Script_RegisterServerWeaponClassFuncs()
 {
     if (g_Registered_16A358B30)

@@ -2,6 +2,10 @@
 #include "tier0/platform.h"
 #include <utility>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entity helper: initializes slot-backed entity state.
+// ---------------------------------------------------------------------------
+
 namespace ClientSlots
 {
 struct Slot { int value; volatile int handle; };
@@ -27,7 +31,7 @@ extern "C" void* Table_14144AD60[];
 extern "C" void* Table_14144ABB0[];
 extern "C" void* Table_14144CC48[];
 
-// @decomp va=0x140839f40 symbol=ClientSlotEntity_Init status=matched name=sub_140839f40 subsys=client_entities
+// @decomp va=0x140839f40 symbol=ClientSlotEntity_Init status=cleaned name=ClientSlotEntity_Init subsys=client_entities
 extern "C" DECOMP_NOINLINE Entity* ClientSlotEntity_Init(Entity* self)
 {
     BaseCtor_1406161B0(self);

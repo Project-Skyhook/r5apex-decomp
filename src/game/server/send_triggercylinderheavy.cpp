@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_TriggerCylinderHeavy.
 #include "tier0/platform.h"
 
 namespace Send_DT_TriggerCylinderHeavy
@@ -160,7 +161,7 @@ extern "C" Table SendTable_14238B790;
 }
 using namespace Send_DT_TriggerCylinderHeavy;
 
-// @decomp va=0x140c39510 symbol=SendInit_DT_TriggerCylinderHeavy status=matched name=sub_140c39510 subsys=server_and_world
+// @decomp va=0x140c39510 symbol=SendInit_DT_TriggerCylinderHeavy status=cleaned name=DT_TriggerCylinderHeavy::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_TriggerCylinderHeavy()
 {
     static Property props[] = {

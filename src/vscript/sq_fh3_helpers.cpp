@@ -1,4 +1,5 @@
 // @decomp-flags /EHs /fp:precise
+// Origin SDK string destruction and range-copy helpers
 #include "tier0/platform.h"
 #include <new>
 
@@ -57,7 +58,7 @@ struct OriginRecord
 using Record_A6C40 = OriginRecord<0x20, 0x1410a6c40>;
 void Origin_DestroyRange_A43E0(Record_A6C40*, Record_A6C40*, void*);
 
-// @decomp va=0x1410a5490 symbol=Origin_CopyRange_A5490 status=matched name=Origin::CopyRange_A5490 subsys=squirrel_vm
+// @decomp va=0x1410a5490 symbol=Origin_CopyRange_A5490 status=cleaned name=Origin::CopyRange_A5490 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE Record_A6C40* Origin_CopyRange_A5490(
     Record_A6C40* first, Record_A6C40* last, Record_A6C40* dest, void* alloc)
 {
@@ -81,7 +82,7 @@ extern "C" DECOMP_NOINLINE Record_A6C40* Origin_CopyRange_A5490(
 using Record_B8D50 = OriginRecord<0x18, 0x1410b8d50>;
 void Origin_DestroyRange_B3A90(Record_B8D50*, Record_B8D50*, void*);
 
-// @decomp va=0x1410b44a0 symbol=Origin_CopyRange_B44A0 status=matched name=Origin::CopyRange_B44A0 subsys=squirrel_vm
+// @decomp va=0x1410b44a0 symbol=Origin_CopyRange_B44A0 status=cleaned name=Origin::CopyRange_B44A0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE Record_B8D50* Origin_CopyRange_B44A0(
     Record_B8D50* first, Record_B8D50* last, Record_B8D50* dest, void* alloc)
 {
@@ -105,7 +106,7 @@ extern "C" DECOMP_NOINLINE Record_B8D50* Origin_CopyRange_B44A0(
 using Record_B9160 = OriginRecord<0x68, 0x1410b9160>;
 void Origin_DestroyRange_B3BF0(Record_B9160*, Record_B9160*, void*);
 
-// @decomp va=0x1410b4630 symbol=Origin_CopyRange_B4630 status=matched name=Origin::CopyRange_B4630 subsys=squirrel_vm
+// @decomp va=0x1410b4630 symbol=Origin_CopyRange_B4630 status=cleaned name=Origin::CopyRange_B4630 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE Record_B9160* Origin_CopyRange_B4630(
     Record_B9160* first, Record_B9160* last, Record_B9160* dest, void* alloc)
 {
@@ -129,7 +130,7 @@ extern "C" DECOMP_NOINLINE Record_B9160* Origin_CopyRange_B4630(
 using Record_B9090 = OriginRecord<0x18, 0x1410b9090>;
 void Origin_DestroyRange_B3C30(Record_B9090*, Record_B9090*, void*);
 
-// @decomp va=0x1410b4690 symbol=Origin_CopyRange_B4690 status=matched name=Origin::CopyRange_B4690 subsys=squirrel_vm
+// @decomp va=0x1410b4690 symbol=Origin_CopyRange_B4690 status=cleaned name=Origin::CopyRange_B4690 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE Record_B9090* Origin_CopyRange_B4690(
     Record_B9090* first, Record_B9090* last, Record_B9090* dest, void* alloc)
 {
@@ -153,7 +154,7 @@ extern "C" DECOMP_NOINLINE Record_B9090* Origin_CopyRange_B4690(
 using Record_B91E0 = OriginRecord<0x110, 0x1410b91e0>;
 void Origin_DestroyRange_B3C70(Record_B91E0*, Record_B91E0*, void*);
 
-// @decomp va=0x1410b46f0 symbol=Origin_CopyRange_B46F0 status=matched name=Origin::CopyRange_B46F0 subsys=squirrel_vm
+// @decomp va=0x1410b46f0 symbol=Origin_CopyRange_B46F0 status=cleaned name=Origin::CopyRange_B46F0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE Record_B91E0* Origin_CopyRange_B46F0(
     Record_B91E0* first, Record_B91E0* last, Record_B91E0* dest, void* alloc)
 {
@@ -177,7 +178,7 @@ extern "C" DECOMP_NOINLINE Record_B91E0* Origin_CopyRange_B46F0(
 using Record_B8FC0 = OriginRecord<0x18, 0x1410b8fc0>;
 void Origin_DestroyRange_B3F80(Record_B8FC0*, Record_B8FC0*, void*);
 
-// @decomp va=0x1410b4830 symbol=Origin_CopyRange_B4830 status=matched name=Origin::CopyRange_B4830 subsys=squirrel_vm
+// @decomp va=0x1410b4830 symbol=Origin_CopyRange_B4830 status=cleaned name=Origin::CopyRange_B4830 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE Record_B8FC0* Origin_CopyRange_B4830(
     Record_B8FC0* first, Record_B8FC0* last, Record_B8FC0* dest, void* alloc)
 {
@@ -201,7 +202,7 @@ extern "C" DECOMP_NOINLINE Record_B8FC0* Origin_CopyRange_B4830(
 using Record_B92A0 = OriginRecord<0x90, 0x1410b92a0>;
 void Origin_DestroyRange_B4000(Record_B92A0*, Record_B92A0*, void*);
 
-// @decomp va=0x1410b49e0 symbol=Origin_CopyRange_B49E0 status=matched name=Origin::CopyRange_B49E0 subsys=squirrel_vm
+// @decomp va=0x1410b49e0 symbol=Origin_CopyRange_B49E0 status=cleaned name=Origin::CopyRange_B49E0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE Record_B92A0* Origin_CopyRange_B49E0(
     Record_B92A0* first, Record_B92A0* last, Record_B92A0* dest, void* alloc)
 {
@@ -225,7 +226,7 @@ extern "C" DECOMP_NOINLINE Record_B92A0* Origin_CopyRange_B49E0(
 using Record_B8EF0 = OriginRecord<0x18, 0x1410b8ef0>;
 void Origin_DestroyRange_B4040(Record_B8EF0*, Record_B8EF0*, void*);
 
-// @decomp va=0x1410b4a40 symbol=Origin_CopyRange_B4A40 status=matched name=Origin::CopyRange_B4A40 subsys=squirrel_vm
+// @decomp va=0x1410b4a40 symbol=Origin_CopyRange_B4A40 status=cleaned name=Origin::CopyRange_B4A40 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE Record_B8EF0* Origin_CopyRange_B4A40(
     Record_B8EF0* first, Record_B8EF0* last, Record_B8EF0* dest, void* alloc)
 {

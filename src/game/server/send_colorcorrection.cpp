@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_ColorCorrection.
 #include "tier0/platform.h"
 
 namespace Send_DT_ColorCorrection
@@ -149,7 +150,7 @@ extern "C" Table SendTable_1423A8330;
 }
 using namespace Send_DT_ColorCorrection;
 
-// @decomp va=0x140d31c60 symbol=SendInit_DT_ColorCorrection status=matched name=sub_140d31c60 subsys=server_and_world
+// @decomp va=0x140d31c60 symbol=SendInit_DT_ColorCorrection status=cleaned name=DT_ColorCorrection::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_ColorCorrection()
 {
     static Property props[] = {

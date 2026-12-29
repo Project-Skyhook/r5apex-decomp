@@ -53,4 +53,57 @@ auto g_KeepElementASort = &std::_Sort_unchecked<ElementA*, LessA>;
 
 // @decomp va=0x1406b3bf0 symbol=??$_Sort_unchecked@PEAUElementB@ClientElementPartitions@@ULessB@2@@std@@YAXPEAUElementB@ClientElementPartitions@@0_JULessB@2@@Z status=matched name=sub_1406b3bf0 subsys=client_entities
 auto g_KeepElementBSort = &std::_Sort_unchecked<ElementB*, LessB>;
+
+struct ElementC {
+    uint64_t id;
+    float distance;
+    uint32_t extra;
+};
+struct LessC {
+    bool operator()(const ElementC& first, const ElementC& second) const
+    {
+        return first.distance > second.distance;
+    }
+};
+
+struct LessCForHeap : LessC {};
 }
+namespace std
+{
+// Keep the heap extraction call out of line.
+template<> DECOMP_NOINLINE void _Pop_heap_hole_by_index<
+    ClientElementPartitions::ElementC*, ClientElementPartitions::ElementC, ClientElementPartitions::LessC>(
+        ClientElementPartitions::ElementC* first, ptrdiff_t hole, ptrdiff_t size,
+        ClientElementPartitions::ElementC&& value, ClientElementPartitions::LessC)
+{
+    _Pop_heap_hole_by_index(first, hole, size, std::move(value), ClientElementPartitions::LessCForHeap{});
+}
+}
+namespace ClientElementPartitions
+{
+auto g_KeepElementCPopHeap = &std::_Pop_heap_hole_by_index<ElementC*, ElementC, LessC>;
+
+// @decomp va=0x1406b3e30 symbol=SortClientElementsC_1406B3E30 status=matched name=sub_1406b3e30 subsys=client_entities
+extern "C" DECOMP_NOINLINE void SortClientElementsC_1406B3E30(ElementC* first, ElementC* last, ptrdiff_t ideal, LessC pred)
+{
+    ptrdiff_t count;
+    while (32 < (count = last - first) && 0 < ideal) {
+        const auto middle = std::_Partition_by_median_guess_unchecked(first, last, pred);
+        ideal = (ideal >> 1) + (ideal >> 2);
+        if (middle.first - first < last - middle.second) {
+            SortClientElementsC_1406B3E30(first, middle.first, ideal, pred);
+            first = middle.second;
+        } else {
+            SortClientElementsC_1406B3E30(middle.second, last, ideal, pred);
+            last = middle.first;
+        }
+    }
+    if (32 < count) {
+        std::_Make_heap_unchecked(first, last, LessCForHeap{});
+        std::_Sort_heap_unchecked(first, last, pred);
+    } else if (count >= 2) {
+        std::_Insertion_sort_unchecked(first, last, pred);
+    }
+}
+}
+

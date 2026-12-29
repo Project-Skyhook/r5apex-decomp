@@ -1,4 +1,5 @@
 // @decomp-flags /Od
+// vgui::TextEntry single character rendering helper
 #include "tier0/platform.h"
 
 namespace TextDrawing
@@ -77,7 +78,7 @@ extern "C" void ColorInit_1401F8F90(u32*);
 extern "C" void Assign_1401E0850(u32*, const u32*);
 extern "C" u32* TextColor_1404C91D0(Entry*, u32*);
 
-// @decomp va=0x1404f1d90 symbol=TextEntry_DrawCharacter status=matched name=shared_vfunc_4f1d90 subsys=vgui_and_input
+// @decomp va=0x1404f1d90 symbol=TextEntry_DrawCharacter status=cleaned name=shared_vfunc_4f1d90 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int TextEntry_DrawCharacter(Entry* self, u16 ch, int font, int index, int x, int y)
 {
     Drawing d;

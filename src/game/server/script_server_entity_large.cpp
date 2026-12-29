@@ -1,3 +1,4 @@
+// Squirrel server script bindings registered on the CBaseEntity class.
 #include "game/shared/script_class_registration.h"
 
 namespace
@@ -551,7 +552,7 @@ static DECOMP_FORCEINLINE void AddTypedMethod(Entry*& list, const char* name, co
 }
 }
 
-// @decomp va=0x140cee470 symbol=Script_RegisterServerEntityClassFuncs status=matched name=Script_RegisterServerEntityClassFuncs subsys=server_and_world
+// @decomp va=0x140cee470 symbol=Script_RegisterServerEntityClassFuncs status=cleaned name=Script_RegisterServerEntityClassFuncs subsys=server_and_world
 extern "C" void Script_RegisterServerEntityClassFuncs()
 {
     if (g_Registered_16A3274F8)

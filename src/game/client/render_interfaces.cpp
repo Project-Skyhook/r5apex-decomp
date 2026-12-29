@@ -1,6 +1,10 @@
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client render interface helpers: frame, advance, and vector queries.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Animated;
@@ -43,7 +47,7 @@ extern "C" float First_1696DA978[3];
 extern "C" float Second_1696D0460[3];
 extern "C" float Third_1696CDE20[3];
 
-// @decomp va=0x1405b4380 symbol=RenderInterface_Frame status=matched name=CAnimatedEntityTextureProxy::vfunc_6 subsys=physics
+// @decomp va=0x1405b4380 symbol=RenderInterface_Frame status=cleaned name=CAnimatedEntityTextureProxy::vfunc_6 subsys=physics
 extern "C" DECOMP_NOINLINE float RenderInterface_Frame(void*, Renderable* item)
 {
     if (item)
@@ -56,7 +60,7 @@ extern "C" DECOMP_NOINLINE float RenderInterface_Frame(void*, Renderable* item)
     return 0;
 }
 
-// @decomp va=0x1405b43c0 symbol=RenderInterface_Advance status=matched name=CAnimatedEntityTextureProxy::vfunc_7 subsys=physics
+// @decomp va=0x1405b43c0 symbol=RenderInterface_Advance status=cleaned name=CAnimatedEntityTextureProxy::vfunc_7 subsys=physics
 extern "C" DECOMP_NOINLINE void RenderInterface_Advance(void*, Renderable* item)
 {
     if (item)
@@ -68,28 +72,28 @@ extern "C" DECOMP_NOINLINE void RenderInterface_Advance(void*, Renderable* item)
     }
 }
 
-// @decomp va=0x1405a9590 symbol=RenderInterface_FirstVector status=matched name=sub_1405a9590 subsys=physics
+// @decomp va=0x1405a9590 symbol=RenderInterface_FirstVector status=cleaned name=RenderInterface_FirstVector subsys=physics
 extern "C" DECOMP_NOINLINE float* RenderInterface_FirstVector(Renderable* self)
 {
     self->methods->angles(self, First_1696DA978, nullptr, nullptr);
     return First_1696DA978;
 }
 
-// @decomp va=0x1405a95c0 symbol=RenderInterface_SecondVector status=matched name=sub_1405a95c0 subsys=physics
+// @decomp va=0x1405a95c0 symbol=RenderInterface_SecondVector status=cleaned name=RenderInterface_SecondVector subsys=physics
 extern "C" DECOMP_NOINLINE float* RenderInterface_SecondVector(Renderable* self)
 {
     self->methods->angles(self, nullptr, Second_1696D0460, nullptr);
     return Second_1696D0460;
 }
 
-// @decomp va=0x1405a95f0 symbol=RenderInterface_ThirdVector status=matched name=sub_1405a95f0 subsys=physics
+// @decomp va=0x1405a95f0 symbol=RenderInterface_ThirdVector status=cleaned name=RenderInterface_ThirdVector subsys=physics
 extern "C" DECOMP_NOINLINE float* RenderInterface_ThirdVector(Renderable* self)
 {
     self->methods->angles(self, nullptr, nullptr, Third_1696CDE20);
     return Third_1696CDE20;
 }
 
-// @decomp va=0x1405b9390 symbol=RenderInterface_WantsBlur status=matched name=CGameClientExports::ClientWantsBlurEffect subsys=physics
+// @decomp va=0x1405b9390 symbol=RenderInterface_WantsBlur status=cleaned name=CGameClientExports::ClientWantsBlurEffect subsys=physics
 extern "C" DECOMP_NOINLINE bool RenderInterface_WantsBlur(void*)
 {
     if (Export_1693EF480->methods->panel(Export_1693EF480))
@@ -101,7 +105,7 @@ extern "C" DECOMP_NOINLINE bool RenderInterface_WantsBlur(void*)
     return false;
 }
 
-// @decomp va=0x1405baf80 symbol=RenderInterface_Binding status=matched name=CHLClient::vfunc_26 subsys=physics
+// @decomp va=0x1405baf80 symbol=RenderInterface_Binding status=cleaned name=CHLClient::vfunc_26 subsys=physics
 extern "C" DECOMP_NOINLINE const char* RenderInterface_Binding(void*, int user, int key)
 {
     const char* text = Bindings_1422D0710.methods->binding(&Bindings_1422D0710, key, user);

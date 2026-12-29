@@ -1,4 +1,5 @@
 // @decomp-flags /volatile:iso
+// Particle slot owner initialization routine
 #include "tier0/platform.h"
 #include <utility>
 
@@ -29,7 +30,7 @@ static FORCEINLINE void InitializeSlots(volatile Slot* slots, std::index_sequenc
 }
 }
 
-// @decomp va=0x140bc3ae0 symbol=ParticleSlotOwner_Init status=matched name=sub_140bc3ae0 subsys=particles
+// @decomp va=0x140bc3ae0 symbol=ParticleSlotOwner_Init status=cleaned name=ParticleSlotOwner_Init subsys=particles
 extern "C" DECOMP_NOINLINE SlotOwner* ParticleSlotOwner_Init(SlotOwner* self)
 {
     InitSlotOwnerBase_140CE3770(self, 0);

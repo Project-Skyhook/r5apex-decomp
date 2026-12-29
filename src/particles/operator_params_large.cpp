@@ -1,3 +1,4 @@
+// CParticleOperatorDefinition virtual parameter descriptor accessor
 #include "tier0/platform.h"
 
 #pragma pack(push, 1)
@@ -47,7 +48,7 @@ static DECOMP_FORCEINLINE void CopyGroup(ParticleParamGroup& dst, const Particle
     dst.values[6] = src.values[6];
 }
 
-// @decomp va=0x140ae8450 symbol=CParticleOperatorDefinition_vfunc_2 status=matched name=CParticleOperatorDefinition::vfunc_2 subsys=particles
+// @decomp va=0x140ae8450 symbol=CParticleOperatorDefinition_vfunc_2 status=cleaned name=CParticleOperatorDefinition::vfunc_2 subsys=particles
 extern "C" DECOMP_NOINLINE void CParticleOperatorDefinition_vfunc_2(void*, ParticleOperator* op, const ParticleParams* src)
 {
     ParticleParams& dst = op->params;

@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_BaseBeam.
 #include "tier0/platform.h"
 
 namespace Send_DT_BaseBeam
@@ -129,7 +130,7 @@ extern "C" Table SendTable_1427B05E0;
 }
 using namespace Send_DT_BaseBeam;
 
-// @decomp va=0x140e1c040 symbol=SendInit_DT_BaseBeam status=matched name=sub_140e1c040 subsys=server_and_world
+// @decomp va=0x140e1c040 symbol=SendInit_DT_BaseBeam status=cleaned name=DT_BaseBeam::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_BaseBeam()
 {
     static Property props[] = {

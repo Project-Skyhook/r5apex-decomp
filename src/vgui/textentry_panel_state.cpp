@@ -1,4 +1,5 @@
 // @decomp-flags /Od
+// vgui::TextEntry panel state toggles, reset helpers, and object teardown
 #include "tier0/platform.h"
 
 namespace TextControl
@@ -113,19 +114,19 @@ extern "C" void PanelReset_1404C91E0(TextEntry*);
 extern "C" void PanelState_1404C3F70(TextEntry*, bool);
 extern "C" Input* GetInput_1401FD8C0();
 
-// @decomp va=0x1404f0120 symbol=TextEntry_SetFirst status=matched name=shared_vfunc_4f0120 subsys=vgui_and_input
+// @decomp va=0x1404f0120 symbol=TextEntry_SetFirst status=cleaned name=shared_vfunc_4f0120 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_SetFirst(TextEntry* self, u32 value)
 {
     Assign_1401E0850(&self->first, &value);
 }
 
-// @decomp va=0x1404f0150 symbol=TextEntry_SetSecond status=matched name=shared_vfunc_4f0150 subsys=vgui_and_input
+// @decomp va=0x1404f0150 symbol=TextEntry_SetSecond status=cleaned name=shared_vfunc_4f0150 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_SetSecond(TextEntry* self, u32 value)
 {
     Assign_1401E0850(&self->second, &value);
 }
 
-// @decomp va=0x1404f4680 symbol=TextEntry_ResetPanel status=matched name=shared_vfunc_4f4680 subsys=vgui_and_input
+// @decomp va=0x1404f4680 symbol=TextEntry_ResetPanel status=cleaned name=shared_vfunc_4f4680 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_ResetPanel(TextEntry* self)
 {
     PanelReset_1404C91E0(self);
@@ -135,14 +136,14 @@ extern "C" DECOMP_NOINLINE void TextEntry_ResetPanel(TextEntry* self)
     self->methods->refresh(self);
 }
 
-// @decomp va=0x1404f4f40 symbol=TextEntry_SetPanelState status=matched name=shared_vfunc_4f4f40 subsys=vgui_and_input
+// @decomp va=0x1404f4f40 symbol=TextEntry_SetPanelState status=cleaned name=shared_vfunc_4f4f40 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_SetPanelState(TextEntry* self, bool state)
 {
     PanelState_1404C3F70(self, state);
     self->methods->refresh(self);
 }
 
-// @decomp va=0x1404f5150 symbol=TextEntry_SetActiveState status=matched name=shared_vfunc_4f5150 subsys=vgui_and_input
+// @decomp va=0x1404f5150 symbol=TextEntry_SetActiveState status=cleaned name=shared_vfunc_4f5150 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_SetActiveState(TextEntry* self, bool active)
 {
     if (active)
@@ -152,7 +153,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_SetActiveState(TextEntry* self, bool a
     self->active = active;
 }
 
-// @decomp va=0x1404f6310 symbol=TextEntry_EndSelection status=matched name=shared_vfunc_4f6310 subsys=vgui_and_input
+// @decomp va=0x1404f6310 symbol=TextEntry_EndSelection status=cleaned name=shared_vfunc_4f6310 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_EndSelection(TextEntry* self, int)
 {
     self->selecting = false;
@@ -166,7 +167,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_EndSelection(TextEntry* self, int)
 extern "C" void ScreenToLocal_1404C8270(TextEntry*, int*, int*);
 extern "C" void ScrollCursor_1404F8540(TextEntry*);
 
-// @decomp va=0x1404f5fc0 symbol=TextEntry_DragSelection status=matched name=shared_vfunc_4f5fc0 subsys=vgui_and_input
+// @decomp va=0x1404f5fc0 symbol=TextEntry_DragSelection status=cleaned name=shared_vfunc_4f5fc0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_DragSelection(TextEntry* self, int, int)
 {
     if (self->selecting)
@@ -197,7 +198,7 @@ extern "C" void* Allocate_1401B31C0(size_t);
 extern "C" const char ScrollName_141386688[];
 extern "C" ScrollBar* InitScrollBar_1404E39A0(void*, TextEntry*, const char*, bool);
 
-// @decomp va=0x1404f5020 symbol=TextEntry_SetVerticalScrollbar status=matched name=shared_vfunc_4f5020 subsys=vgui_and_input
+// @decomp va=0x1404f5020 symbol=TextEntry_SetVerticalScrollbar status=cleaned name=shared_vfunc_4f5020 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_SetVerticalScrollbar(TextEntry* self, bool state)
 {
     self->scrollEnabled = state;
@@ -224,7 +225,7 @@ extern "C" void RemoveCallback_14046FE00(void*, void (*)(), TextEntry*);
 extern "C" void Purge_1401E93D0(void*);
 extern "C" void DestroyObject_1404C3050(void*);
 
-// @decomp va=0x1404ef9c0 symbol=DestroyObject_1404EF9C0 status=matched name=sub_1404ef9c0 subsys=vgui_and_input
+// @decomp va=0x1404ef9c0 symbol=DestroyObject_1404EF9C0 status=cleaned name=DestroyObject_1404EF9C0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void DestroyObject_1404EF9C0(TextEntry* self)
 {
     self->methods = &VTable_14138E728;
@@ -265,7 +266,7 @@ extern "C" void* InitSignal_140472D40(void*, const char*);
 extern "C" Context* GetContext_14039E230();
 extern "C" void PanelKillFocus_1404C9540(TextEntry*);
 
-// @decomp va=0x1404f0180 symbol=TextEntry_KillFocus status=matched name=shared_vfunc_4f0180 subsys=vgui_and_input
+// @decomp va=0x1404f0180 symbol=TextEntry_KillFocus status=cleaned name=shared_vfunc_4f0180 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_KillFocus(TextEntry* self)
 {
     self->composition[0] = 0;
@@ -307,7 +308,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_KillFocus(TextEntry* self)
 extern "C" void PanelPressed_1401B3280(TextEntry*, int);
 extern "C" void CreateEditMenu_1404F5280(TextEntry*);
 
-// @decomp va=0x1404f6120 symbol=TextEntry_MousePressed status=matched name=shared_vfunc_4f6120 subsys=vgui_and_input
+// @decomp va=0x1404f6120 symbol=TextEntry_MousePressed status=cleaned name=shared_vfunc_4f6120 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_MousePressed(TextEntry* self, int button)
 {
     if (button == 0x6c)

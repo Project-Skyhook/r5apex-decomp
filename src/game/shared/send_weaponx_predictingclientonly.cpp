@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable initializer for DT_WeaponX_PredictingClientOnly.
 #include "tier0/platform.h"
 
 namespace Send_DT_WeaponX_PredictingClientOnly
@@ -117,7 +118,7 @@ extern "C" Table SendTable_1427D3980;
 }
 using namespace Send_DT_WeaponX_PredictingClientOnly;
 
-// @decomp va=0x140fef910 symbol=SendInit_DT_WeaponX_PredictingClientOnly status=matched name=sub_140fef910 subsys=weapons_and_combat
+// @decomp va=0x140fef910 symbol=SendInit_DT_WeaponX_PredictingClientOnly status=cleaned name=SendInit_DT_WeaponX_PredictingClientOnly subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_WeaponX_PredictingClientOnly()
 {
     static Property props[] = {

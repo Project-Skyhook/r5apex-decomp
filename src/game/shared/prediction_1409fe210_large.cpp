@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Prediction typedescription map for projectile bounce and growth state (10 fields).
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -76,7 +77,7 @@ struct MapRegistration
 }
 using namespace Prediction_1409FE210;
 
-// @decomp va=0x1409fe210 symbol=GetPredictionMap_1409FE210 status=matched name=sub_1409fe210 subsys=weapons_and_combat
+// @decomp va=0x1409fe210 symbol=GetPredictionMap_1409FE210 status=cleaned name=ProjectileBounce_GetPredictionMap_1409FE210 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_1409FE210()
 {
     static MapRegistration registration;

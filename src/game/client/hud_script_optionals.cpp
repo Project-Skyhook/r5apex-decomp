@@ -1,4 +1,9 @@
 #include "vscript/script_numeric.h"
+
+// ---------------------------------------------------------------------------
+// Source Engine client HUD script bindings: optional int, float, pair, and string arguments.
+// ---------------------------------------------------------------------------
+
 using namespace ScriptNumeric;
 
 extern "C" void SQ_PushHandle_1405A8FB0(VM*, void*);
@@ -26,7 +31,7 @@ static FORCEINLINE int ApplyInteger(VM* vm, const Value* __restrict args, void (
 
 extern "C" void HudApply_140987D80(Value*, int);
 
-// @decomp va=0x1409b7010 symbol=HudOptionalInteger_1409B7010 status=matched name=sub_1409b7010 subsys=hud_and_rui
+// @decomp va=0x1409b7010 symbol=HudOptionalInteger_1409B7010 status=cleaned name=HudOptionalInteger_1409B7010 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409B7010(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -35,7 +40,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409B7010(VM* vm)
 
 extern "C" void HudApply_140987340(Value*, int);
 
-// @decomp va=0x1409b7810 symbol=HudOptionalInteger_1409B7810 status=matched name=sub_1409b7810 subsys=hud_and_rui
+// @decomp va=0x1409b7810 symbol=HudOptionalInteger_1409B7810 status=cleaned name=HudOptionalInteger_1409B7810 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409B7810(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -44,7 +49,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409B7810(VM* vm)
 
 extern "C" void HudApply_140983A00(Value*, int);
 
-// @decomp va=0x1409b7c90 symbol=HudOptionalInteger_1409B7C90 status=matched name=sub_1409b7c90 subsys=hud_and_rui
+// @decomp va=0x1409b7c90 symbol=HudOptionalInteger_1409B7C90 status=cleaned name=HudOptionalInteger_1409B7C90 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409B7C90(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -53,7 +58,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409B7C90(VM* vm)
 
 extern "C" void HudApply_140983480(Value*, int);
 
-// @decomp va=0x1409b8160 symbol=HudOptionalInteger_1409B8160 status=matched name=sub_1409b8160 subsys=hud_and_rui
+// @decomp va=0x1409b8160 symbol=HudOptionalInteger_1409B8160 status=cleaned name=HudOptionalInteger_1409B8160 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409B8160(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -62,7 +67,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409B8160(VM* vm)
 
 extern "C" void HudApply_140982F00(Value*, int);
 
-// @decomp va=0x1409b8690 symbol=HudOptionalInteger_1409B8690 status=matched name=sub_1409b8690 subsys=hud_and_rui
+// @decomp va=0x1409b8690 symbol=HudOptionalInteger_1409B8690 status=cleaned name=HudOptionalInteger_1409B8690 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409B8690(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -71,7 +76,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409B8690(VM* vm)
 
 extern "C" void HudApply_140982E50(Value*, int);
 
-// @decomp va=0x1409b8710 symbol=HudOptionalInteger_1409B8710 status=matched name=sub_1409b8710 subsys=hud_and_rui
+// @decomp va=0x1409b8710 symbol=HudOptionalInteger_1409B8710 status=cleaned name=HudOptionalInteger_1409B8710 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409B8710(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -80,7 +85,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409B8710(VM* vm)
 
 extern "C" void HudApply_140981B30(Value*, int);
 
-// @decomp va=0x1409b8a00 symbol=HudOptionalInteger_1409B8A00 status=matched name=sub_1409b8a00 subsys=hud_and_rui
+// @decomp va=0x1409b8a00 symbol=HudOptionalInteger_1409B8A00 status=cleaned name=HudOptionalInteger_1409B8A00 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409B8A00(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -89,7 +94,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409B8A00(VM* vm)
 
 extern "C" void HudApply_140981FD0(Value*, int);
 
-// @decomp va=0x1409ba470 symbol=HudOptionalInteger_1409BA470 status=matched name=sub_1409ba470 subsys=hud_and_rui
+// @decomp va=0x1409ba470 symbol=HudOptionalInteger_1409BA470 status=cleaned name=HudOptionalInteger_1409BA470 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409BA470(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -98,7 +103,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409BA470(VM* vm)
 
 extern "C" void HudApply_140981CE0(Value*, int);
 
-// @decomp va=0x1409bb370 symbol=HudOptionalInteger_1409BB370 status=matched name=sub_1409bb370 subsys=hud_and_rui
+// @decomp va=0x1409bb370 symbol=HudOptionalInteger_1409BB370 status=cleaned name=HudOptionalInteger_1409BB370 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalInteger_1409BB370(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -118,7 +123,7 @@ static FORCEINLINE int ApplyFloat(VM* vm, const Value* __restrict args, void (*a
 
 extern "C" void HudApply_140983840(Value*, float);
 
-// @decomp va=0x1409b7e40 symbol=HudOptionalFloat_1409B7E40 status=matched name=sub_1409b7e40 subsys=hud_and_rui
+// @decomp va=0x1409b7e40 symbol=HudOptionalFloat_1409B7E40 status=cleaned name=HudOptionalFloat_1409B7E40 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalFloat_1409B7E40(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -127,7 +132,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalFloat_1409B7E40(VM* vm)
 
 extern "C" void HudApply_1409837A0(Value*, float);
 
-// @decomp va=0x1409b7ed0 symbol=HudOptionalFloat_1409B7ED0 status=matched name=sub_1409b7ed0 subsys=hud_and_rui
+// @decomp va=0x1409b7ed0 symbol=HudOptionalFloat_1409B7ED0 status=cleaned name=HudOptionalFloat_1409B7ED0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalFloat_1409B7ED0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -136,7 +141,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalFloat_1409B7ED0(VM* vm)
 
 extern "C" void HudApply_140983700(Value*, float);
 
-// @decomp va=0x1409b7f60 symbol=HudOptionalFloat_1409B7F60 status=matched name=sub_1409b7f60 subsys=hud_and_rui
+// @decomp va=0x1409b7f60 symbol=HudOptionalFloat_1409B7F60 status=cleaned name=HudOptionalFloat_1409B7F60 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalFloat_1409B7F60(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -145,7 +150,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalFloat_1409B7F60(VM* vm)
 
 extern "C" void HudApply_140981420(Value*, float);
 
-// @decomp va=0x1409bb2e0 symbol=HudOptionalFloat_1409BB2E0 status=matched name=sub_1409bb2e0 subsys=hud_and_rui
+// @decomp va=0x1409bb2e0 symbol=HudOptionalFloat_1409BB2E0 status=cleaned name=HudOptionalFloat_1409BB2E0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalFloat_1409BB2E0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -165,7 +170,7 @@ static FORCEINLINE int ApplyPair(VM* vm, const Value* __restrict args, void (*ap
 
 extern "C" void HudApply_140987E10(Value*, Value*);
 
-// @decomp va=0x1409b6f80 symbol=HudOptionalPair_1409B6F80 status=matched name=sub_1409b6f80 subsys=hud_and_rui
+// @decomp va=0x1409b6f80 symbol=HudOptionalPair_1409B6F80 status=cleaned name=HudOptionalPair_1409B6F80 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalPair_1409B6F80(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -174,7 +179,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalPair_1409B6F80(VM* vm)
 
 extern "C" void HudApply_140986B30(Value*, Value*);
 
-// @decomp va=0x1409b7910 symbol=HudOptionalPair_1409B7910 status=matched name=sub_1409b7910 subsys=hud_and_rui
+// @decomp va=0x1409b7910 symbol=HudOptionalPair_1409B7910 status=cleaned name=HudOptionalPair_1409B7910 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalPair_1409B7910(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -183,7 +188,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalPair_1409B7910(VM* vm)
 
 extern "C" void HudApply_1409822E0(Value*, Value*);
 
-// @decomp va=0x1409bbd40 symbol=HudOptionalPair_1409BBD40 status=matched name=sub_1409bbd40 subsys=hud_and_rui
+// @decomp va=0x1409bbd40 symbol=HudOptionalPair_1409BBD40 status=cleaned name=HudOptionalPair_1409BBD40 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalPair_1409BBD40(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -192,7 +197,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalPair_1409BBD40(VM* vm)
 
 extern "C" void HudApply_140982230(Value*, Value*);
 
-// @decomp va=0x1409bbdd0 symbol=HudOptionalPair_1409BBDD0 status=matched name=sub_1409bbdd0 subsys=hud_and_rui
+// @decomp va=0x1409bbdd0 symbol=HudOptionalPair_1409BBDD0 status=cleaned name=HudOptionalPair_1409BBDD0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalPair_1409BBDD0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -201,7 +206,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalPair_1409BBDD0(VM* vm)
 
 extern "C" void HudApply_140982180(Value*, Value*);
 
-// @decomp va=0x1409bbe60 symbol=HudOptionalPair_1409BBE60 status=matched name=sub_1409bbe60 subsys=hud_and_rui
+// @decomp va=0x1409bbe60 symbol=HudOptionalPair_1409BBE60 status=cleaned name=HudOptionalPair_1409BBE60 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalPair_1409BBE60(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -210,7 +215,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalPair_1409BBE60(VM* vm)
 
 extern "C" void HudApply_1409820D0(Value*, Value*);
 
-// @decomp va=0x1409bbef0 symbol=HudOptionalPair_1409BBEF0 status=matched name=sub_1409bbef0 subsys=hud_and_rui
+// @decomp va=0x1409bbef0 symbol=HudOptionalPair_1409BBEF0 status=cleaned name=HudOptionalPair_1409BBEF0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalPair_1409BBEF0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -219,7 +224,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalPair_1409BBEF0(VM* vm)
 
 extern "C" bool HudApply_14098DEA0(Value*, const char*);
 
-// @decomp va=0x1409b7b90 symbol=HudOptional_1409B7B90 status=matched name=sub_1409b7b90 subsys=hud_and_rui
+// @decomp va=0x1409b7b90 symbol=HudOptional_1409B7B90 status=cleaned name=HudOptional_1409B7B90 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptional_1409B7B90(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -231,7 +236,7 @@ extern "C" DECOMP_NOINLINE int HudOptional_1409B7B90(VM* vm)
 
 extern "C" void* HudApply_14098DDC0(Value*, const char*);
 
-// @decomp va=0x1409b7c10 symbol=HudOptional_1409B7C10 status=matched name=sub_1409b7c10 subsys=hud_and_rui
+// @decomp va=0x1409b7c10 symbol=HudOptional_1409B7C10 status=cleaned name=HudOptional_1409B7C10 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptional_1409B7C10(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -243,7 +248,7 @@ extern "C" DECOMP_NOINLINE int HudOptional_1409B7C10(VM* vm)
 
 extern "C" void HudApply_140983950(Value*, const char*);
 
-// @decomp va=0x1409b7d10 symbol=HudOptionalString_1409B7D10 status=matched name=sub_1409b7d10 subsys=hud_and_rui
+// @decomp va=0x1409b7d10 symbol=HudOptionalString_1409B7D10 status=cleaned name=HudOptionalString_1409B7D10 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalString_1409B7D10(VM* vm)
 {
     const Value* args = vm->args;
@@ -256,7 +261,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalString_1409B7D10(VM* vm)
 
 extern "C" void HudApply_1409835F0(Value*, const char*);
 
-// @decomp va=0x1409b8060 symbol=HudOptionalString_1409B8060 status=matched name=sub_1409b8060 subsys=hud_and_rui
+// @decomp va=0x1409b8060 symbol=HudOptionalString_1409B8060 status=cleaned name=HudOptionalString_1409B8060 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalString_1409B8060(VM* vm)
 {
     const Value* args = vm->args;
@@ -269,7 +274,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalString_1409B8060(VM* vm)
 
 extern "C" void HudApply_140981190(Value*, const char*);
 
-// @decomp va=0x1409b9060 symbol=HudOptionalString_1409B9060 status=matched name=sub_1409b9060 subsys=hud_and_rui
+// @decomp va=0x1409b9060 symbol=HudOptionalString_1409B9060 status=cleaned name=HudOptionalString_1409B9060 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalString_1409B9060(VM* vm)
 {
     const Value* args = vm->args;
@@ -282,7 +287,7 @@ extern "C" DECOMP_NOINLINE int HudOptionalString_1409B9060(VM* vm)
 
 extern "C" void HudApply_140986870(Value*, const char*);
 
-// @decomp va=0x1409b90e0 symbol=HudOptionalString_1409B90E0 status=matched name=sub_1409b90e0 subsys=hud_and_rui
+// @decomp va=0x1409b90e0 symbol=HudOptionalString_1409B90E0 status=cleaned name=HudOptionalString_1409B90E0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudOptionalString_1409B90E0(VM* vm)
 {
     const Value* args = vm->args;

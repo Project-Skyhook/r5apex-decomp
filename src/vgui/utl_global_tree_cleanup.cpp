@@ -1,3 +1,4 @@
+// Global VGUI RB-tree value cleanup helpers
 #include "tier1/utl_tree_free_values.h"
 
 namespace
@@ -56,7 +57,7 @@ extern "C" TreeType g_Tree_142865800;
 extern "C" Node* TreeLinks_1404D5370(TreeType*, Index);
 extern "C" void TreeClear_1404D4D20();
 
-// @decomp va=0x1404d49c0 symbol=FreeGlobalValues_4D49C0 status=matched name=sub_1404d49c0 subsys=vgui_and_input
+// @decomp va=0x1404d49c0 symbol=FreeGlobalValues_4D49C0 status=cleaned name=FreeGlobalValues_4D49C0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void FreeGlobalValues_4D49C0()
 {
     FreeGlobalValues<g_Tree_142865800, TreeLinks_1404D5370, TreeClear_1404D4D20>();
@@ -66,7 +67,7 @@ extern "C" TreeType g_Tree_1428657C0;
 extern "C" Node* TreeLinks_1404D52E0(TreeType*, Index);
 extern "C" void TreeClear_1404D5220();
 
-// @decomp va=0x1404d4ef0 symbol=FreeGlobalValues_4D4EF0 status=matched name=sub_1404d4ef0 subsys=vgui_and_input
+// @decomp va=0x1404d4ef0 symbol=FreeGlobalValues_4D4EF0 status=cleaned name=FreeGlobalValues_4D4EF0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void FreeGlobalValues_4D4EF0()
 {
     FreeGlobalValues<g_Tree_1428657C0, TreeLinks_1404D52E0, TreeClear_1404D5220>();

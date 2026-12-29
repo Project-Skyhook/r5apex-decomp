@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_MovieDisplay.
 #include "tier0/platform.h"
 
 namespace Send_DT_MovieDisplay
@@ -141,7 +142,7 @@ extern "C" Table SendTable_1423DC130;
 }
 using namespace Send_DT_MovieDisplay;
 
-// @decomp va=0x140d6bb90 symbol=SendInit_DT_MovieDisplay status=matched name=sub_140d6bb90 subsys=server_and_world
+// @decomp va=0x140d6bb90 symbol=SendInit_DT_MovieDisplay status=cleaned name=DT_MovieDisplay::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_MovieDisplay()
 {
     static Property props[] = {

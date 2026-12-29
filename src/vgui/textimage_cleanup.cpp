@@ -1,3 +1,4 @@
+// vgui::TextImage destruction helper
 #include "tier1/utl_buffer_purge.h"
 
 using namespace BufferCleanup;
@@ -31,7 +32,7 @@ extern const char vtable_141379F00[];
 }
 using namespace TextImageCleanup;
 
-// @decomp va=0x1404fec00 symbol=DestroyTextImage_1404FEC00 status=matched name=sub_1404fec00 subsys=vgui_and_input
+// @decomp va=0x1404fec00 symbol=DestroyTextImage_1404FEC00 status=cleaned name=DestroyTextImage_1404FEC00 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void DestroyTextImage_1404FEC00(TextImage* self)
 {
     void* text = self->text;

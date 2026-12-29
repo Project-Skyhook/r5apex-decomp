@@ -1,3 +1,4 @@
+// vgui::TreeView visible row list population and scheme application
 #include "tier0/platform.h"
 
 namespace TreeMethods
@@ -43,7 +44,7 @@ static FORCEINLINE Ret Call(Object* obj, Args...args)
 }
 using namespace TreeMethods;
 
-// @decomp va=0x14050b010 symbol=TreeList_AddVisibleRows status=matched name=sub_14050b010 subsys=vgui_and_input
+// @decomp va=0x14050b010 symbol=TreeList_AddVisibleRows status=cleaned name=TreeList_AddVisibleRows subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TreeList_AddVisibleRows(TreeList* self, int index)
 {
     auto& rows = self->rows;
@@ -76,7 +77,7 @@ static FORCEINLINE void UpdateBackground(Tree* self, Object* scheme)
     reinterpret_cast<void (*)(Tree*, int)>(methods[66])(self, *color);
 }
 
-// @decomp va=0x1405092d0 symbol=Tree_ApplyScheme status=matched name=vgui::TreeView::vfunc_94 subsys=vgui_and_input
+// @decomp va=0x1405092d0 symbol=Tree_ApplyScheme status=cleaned name=vgui::TreeView::vfunc_94 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Tree_ApplyScheme(Tree* self, Object* scheme)
 {
     Apply_1404C98C0(self, scheme);

@@ -1,3 +1,4 @@
+// Server AI schedule name-to-ID dictionary registration.
 #include "tier0/platform.h"
 
 namespace AISchedules
@@ -15,7 +16,7 @@ static FORCEINLINE void RegisterSchedule(const char* name)
 }
 }
 
-// @decomp va=0x140ef7820 symbol=RegisterAISchedules status=matched name=sub_140ef7820 subsys=ai_and_nav
+// @decomp va=0x140ef7820 symbol=RegisterAISchedules status=cleaned name=CAI_Schedules::Register subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void RegisterAISchedules()
 {
     AISchedules::RegisterSchedule<0>("SCHED_NONE");

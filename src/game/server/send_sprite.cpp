@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// SendTable property initializer for DT_Sprite.
 #include "tier0/platform.h"
 
 namespace Send_DT_Sprite
@@ -141,7 +142,7 @@ extern "C" Table SendTable_142391260;
 }
 using namespace Send_DT_Sprite;
 
-// @decomp va=0x140c30f70 symbol=SendInit_DT_Sprite status=matched name=sub_140c30f70 subsys=server_and_world
+// @decomp va=0x140c30f70 symbol=SendInit_DT_Sprite status=cleaned name=DT_Sprite::InitSendTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_Sprite()
 {
     static Property props[] = {

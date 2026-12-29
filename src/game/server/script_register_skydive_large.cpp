@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Squirrel registration of server skydive script functions.
 #include "tier0/platform.h"
 
 namespace SkydiveScript
@@ -52,7 +53,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x140c01ee0 symbol=Script_RegisterSkydiveFunctions status=matched name=sub_140c01ee0 subsys=server_and_world
+// @decomp va=0x140c01ee0 symbol=Script_RegisterSkydiveFunctions status=cleaned name=Script_RegisterSkydiveFunctions subsys=server_and_world
 extern "C" void Script_RegisterSkydiveFunctions(void* vm)
 {
     using namespace SkydiveScript;

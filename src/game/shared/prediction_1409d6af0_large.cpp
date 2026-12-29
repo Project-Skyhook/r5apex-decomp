@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Prediction typedescription map for grapple hook transform and parent attachment state (8 fields).
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -58,7 +59,7 @@ extern "C" DataMap g_DataMap_141723AD0;
 }
 using namespace Prediction_1409D6AF0;
 
-// @decomp va=0x1409d6af0 symbol=GetPredictionMap_1409D6AF0 status=matched name=sub_1409d6af0 subsys=weapons_and_combat
+// @decomp va=0x1409d6af0 symbol=GetPredictionMap_1409D6AF0 status=cleaned name=GrappleHook_GetPredictionMap_1409D6AF0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_1409D6AF0()
 {
     static TypeDesc fields[] = {

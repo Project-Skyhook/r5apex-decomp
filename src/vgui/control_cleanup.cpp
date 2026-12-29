@@ -1,3 +1,4 @@
+// VGUI TreeItem, URLLabel, and TextTooltip cleanup and hide helpers
 #include "tier1/utl_buffer_purge.h"
 
 using namespace BufferCleanup;
@@ -74,7 +75,7 @@ static FORCEINLINE Object* GetTooltip()
 }
 using namespace ControlCleanup;
 
-// @decomp va=0x140504f10 symbol=TreeItem_Delete status=matched name=vgui::TreeNode::vfunc_37 subsys=vgui_and_input
+// @decomp va=0x140504f10 symbol=TreeItem_Delete status=cleaned name=vgui::TreeNode::vfunc_37 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE TreeItem* TreeItem_Delete(TreeItem* self, unsigned flags)
 {
     self->table = vtable_141390908;
@@ -96,7 +97,7 @@ extern "C" DECOMP_NOINLINE TreeItem* TreeItem_Delete(TreeItem* self, unsigned fl
     return self;
 }
 
-// @decomp va=0x14050b900 symbol=URLLabel_Delete status=matched name=vgui::URLLabel::vfunc_37 subsys=vgui_and_input
+// @decomp va=0x14050b900 symbol=URLLabel_Delete status=cleaned name=vgui::URLLabel::vfunc_37 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE URLLabel* URLLabel_Delete(URLLabel* self, unsigned flags)
 {
     char* url = self->url;
@@ -113,7 +114,7 @@ extern "C" DECOMP_NOINLINE URLLabel* URLLabel_Delete(URLLabel* self, unsigned fl
     return self;
 }
 
-// @decomp va=0x140502980 symbol=TextTooltip_Delete status=matched name=vgui::TextTooltip::vfunc_0 subsys=vgui_and_input
+// @decomp va=0x140502980 symbol=TextTooltip_Delete status=cleaned name=vgui::TextTooltip::vfunc_0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Tooltip* TextTooltip_Delete(Tooltip* self, unsigned flags)
 {
     self->table = vtable_14138FDB8;
@@ -136,7 +137,7 @@ extern "C" DECOMP_NOINLINE Tooltip* TextTooltip_Delete(Tooltip* self, unsigned f
     return self;
 }
 
-// @decomp va=0x140503780 symbol=TextTooltip_Hide status=matched name=vgui::TextTooltip::vfunc_4 subsys=vgui_and_input
+// @decomp va=0x140503780 symbol=TextTooltip_Hide status=cleaned name=vgui::TextTooltip::vfunc_4 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextTooltip_Hide(Tooltip* self)
 {
     if (GetTooltip())

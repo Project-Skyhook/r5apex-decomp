@@ -140,7 +140,7 @@ extern "C" void Destroy_1401B3280(wchar_t*);
 extern "C" int Length_1401E9530(TextBuffer*);
 extern "C" size_t Format_1404370A0(char*, size_t, const char*, va_list);
 
-// @decomp va=0x1404f7740 symbol=TextEntry_ScrollWheel status=matched name=sub_1404f7740 subsys=vgui_and_input
+// @decomp va=0x1404f7740 symbol=TextEntry_ScrollWheel status=cleaned name=TextEntry_ScrollWheel subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_ScrollWheel(Entry* self, int delta)
 {
     if (self->scroll)
@@ -151,7 +151,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_ScrollWheel(Entry* self, int delta)
     }
 }
 
-// @decomp va=0x1404f77c0 symbol=TextEntry_BlinkCursor status=matched name=shared_vfunc_4f77c0 subsys=vgui_and_input
+// @decomp va=0x1404f77c0 symbol=TextEntry_BlinkCursor status=cleaned name=shared_vfunc_4f77c0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_BlinkCursor(Entry* self)
 {
     Clock* clock = Clock_1401FD8F0();
@@ -164,7 +164,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_BlinkCursor(Entry* self)
     }
 }
 
-// @decomp va=0x1404f8540 symbol=TextEntry_ScrollLeft status=matched name=sub_1404f8540 subsys=vgui_and_input
+// @decomp va=0x1404f8540 symbol=TextEntry_ScrollLeft status=cleaned name=TextEntry_ScrollLeft subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_ScrollLeft(Entry* self)
 {
     if (self->multiline)
@@ -180,7 +180,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_ScrollLeft(Entry* self)
     self->methods->updateScroll(self);
 }
 
-// @decomp va=0x1404f7d80 symbol=TextEntry_MoveLeft status=matched name=shared_vfunc_4f7d80 subsys=vgui_and_input
+// @decomp va=0x1404f7d80 symbol=TextEntry_MoveLeft status=cleaned name=shared_vfunc_4f7d80 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_MoveLeft(Entry* self)
 {
     self->methods->slot320(self, 0);
@@ -193,7 +193,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_MoveLeft(Entry* self)
     self->methods->repaint(self);
 }
 
-// @decomp va=0x1404f8030 symbol=TextEntry_MoveUp status=matched name=shared_vfunc_4f8030 subsys=vgui_and_input
+// @decomp va=0x1404f8030 symbol=TextEntry_MoveUp status=cleaned name=shared_vfunc_4f8030 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_MoveUp(Entry* self)
 {
     self->methods->slot320(self, 0);
@@ -212,7 +212,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_MoveUp(Entry* self)
     self->methods->setLine(self, CurrentLine_1404F7F80(self) - 1, x);
 }
 
-// @decomp va=0x1404f85d0 symbol=TextEntry_RevealPrevious status=matched name=sub_1404f85d0 subsys=vgui_and_input
+// @decomp va=0x1404f85d0 symbol=TextEntry_RevealPrevious status=cleaned name=TextEntry_RevealPrevious subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_RevealPrevious(Entry* self)
 {
     if (self->multiline)
@@ -234,7 +234,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_RevealPrevious(Entry* self)
     self->methods->updateScroll(self);
 }
 
-// @decomp va=0x1404f86a0 symbol=TextEntry_ScrollRight status=matched name=sub_1404f86a0 subsys=vgui_and_input
+// @decomp va=0x1404f86a0 symbol=TextEntry_ScrollRight status=cleaned name=TextEntry_ScrollRight subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_ScrollRight(Entry* self)
 {
     if (!self->horizontalScroll)
@@ -247,7 +247,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_ScrollRight(Entry* self)
     self->methods->updateScroll(self);
 }
 
-// @decomp va=0x1404f98c0 symbol=TextEntry_InsertWideString status=matched name=shared_vfunc_4f98c0 subsys=vgui_and_input
+// @decomp va=0x1404f98c0 symbol=TextEntry_InsertWideString status=cleaned name=shared_vfunc_4f98c0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_InsertWideString(Entry* self, const wchar_t* text)
 {
     self->methods->slot278(self);
@@ -257,7 +257,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_InsertWideString(Entry* self, const wc
         Notify_1404FB710(self);
 }
 
-// @decomp va=0x1404fa2f0 symbol=TextEntry_FinishEdit status=matched name=shared_vfunc_4fa2f0 subsys=vgui_and_input
+// @decomp va=0x1404fa2f0 symbol=TextEntry_FinishEdit status=cleaned name=shared_vfunc_4fa2f0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_FinishEdit(Entry* self)
 {
     self->methods->slot265(self);
@@ -267,7 +267,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_FinishEdit(Entry* self)
         Notify_1404FB710(self);
 }
 
-// @decomp va=0x1404fb0f0 symbol=TextEntry_PlayDenySound status=matched name=shared_vfunc_4fb0f0 subsys=vgui_and_input
+// @decomp va=0x1404fb0f0 symbol=TextEntry_PlayDenySound status=cleaned name=shared_vfunc_4fb0f0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_PlayDenySound(Entry* self)
 {
     Clock* clock = Clock_1401FD8F0();
@@ -280,26 +280,26 @@ extern "C" DECOMP_NOINLINE void TextEntry_PlayDenySound(Entry* self)
     }
 }
 
-// @decomp va=0x1404fb960 symbol=TextEntry_RequestRepaint status=matched name=shared_vfunc_4fb960 subsys=vgui_and_input
+// @decomp va=0x1404fb960 symbol=TextEntry_RequestRepaint status=cleaned name=shared_vfunc_4fb960 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_RequestRepaint(Entry* self)
 {
     self->methods->repaint(self);
 }
 
-// @decomp va=0x1404fba80 symbol=TextEntry_ForwardToPanel status=matched name=shared_vfunc_4fba80 subsys=vgui_and_input
+// @decomp va=0x1404fba80 symbol=TextEntry_ForwardToPanel status=cleaned name=shared_vfunc_4fba80 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_ForwardToPanel(Entry* self, void* message)
 {
     self->methods->slot240(self, message);
 }
 
-// @decomp va=0x1404fc890 symbol=TextEntry_EnableState status=matched name=shared_vfunc_4fc890 subsys=vgui_and_input
+// @decomp va=0x1404fc890 symbol=TextEntry_EnableState status=cleaned name=shared_vfunc_4fc890 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_EnableState(Entry* self)
 {
     Panel_1404D3460(self);
     SetState_1404FC680(self, true);
 }
 
-// @decomp va=0x1404fcb00 symbol=TextEntry_SetInputMode status=matched name=sub_1404fcb00 subsys=vgui_and_input
+// @decomp va=0x1404fcb00 symbol=TextEntry_SetInputMode status=cleaned name=TextEntry_SetInputMode subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_SetInputMode(Entry* self, bool enabled)
 {
     if (self->inputEnabled)
@@ -309,14 +309,14 @@ extern "C" DECOMP_NOINLINE void TextEntry_SetInputMode(Entry* self, bool enabled
     }
 }
 
-// @decomp va=0x1404fe450 symbol=TextEntry_ResizeBuffer status=matched name=sub_1404fe450 subsys=vgui_and_input
+// @decomp va=0x1404fe450 symbol=TextEntry_ResizeBuffer status=cleaned name=TextEntry_ResizeBuffer subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_ResizeBuffer(TextBuffer* buffer, int length)
 {
     Clear_1401E9D60(buffer);
     AddMultiple_1403A6AF0(buffer, length);
 }
 
-// @decomp va=0x1404fe2a0 symbol=TextEntry_CopyBuffer status=matched name=sub_1404fe2a0 subsys=vgui_and_input
+// @decomp va=0x1404fe2a0 symbol=TextEntry_CopyBuffer status=cleaned name=TextEntry_CopyBuffer subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_CopyBuffer(TextBuffer* buffer, const wchar_t* text, int length)
 {
     TextEntry_ResizeBuffer(buffer, length);
@@ -324,7 +324,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_CopyBuffer(TextBuffer* buffer, const w
         At_1403A6AE0(buffer, i) = text[i];
 }
 
-// @decomp va=0x1404fe3f0 symbol=TextEntry_Format16 status=matched name=sub_1404fe3f0 subsys=vgui_and_input
+// @decomp va=0x1404fe3f0 symbol=TextEntry_Format16 status=cleaned name=TextEntry_Format16 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE size_t TextEntry_Format16(char* output, const char* format, ...)
 {
     va_list args;
@@ -334,7 +334,7 @@ extern "C" DECOMP_NOINLINE size_t TextEntry_Format16(char* output, const char* f
     return result;
 }
 
-// @decomp va=0x1404fe310 symbol=TextEntry_FastRemoveChar status=matched name=sub_1404fe310 subsys=vgui_and_input
+// @decomp va=0x1404fe310 symbol=TextEntry_FastRemoveChar status=cleaned name=TextEntry_FastRemoveChar subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_FastRemoveChar(TextBuffer* buffer, int index)
 {
     Destroy_1401B3280(&At_1403A6AE0(buffer, index));
@@ -346,7 +346,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_FastRemoveChar(TextBuffer* buffer, int
     }
 }
 
-// @decomp va=0x1404f7e40 symbol=TextEntry_MoveRight status=matched name=shared_vfunc_4f7e40 subsys=vgui_and_input
+// @decomp va=0x1404f7e40 symbol=TextEntry_MoveRight status=cleaned name=shared_vfunc_4f7e40 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_MoveRight(Entry* self)
 {
     self->methods->slot320(self, 0);
@@ -369,7 +369,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_MoveRight(Entry* self)
     self->methods->repaint(self);
 }
 
-// @decomp va=0x1404f8100 symbol=TextEntry_MoveDown status=matched name=shared_vfunc_4f8100 subsys=vgui_and_input
+// @decomp va=0x1404f8100 symbol=TextEntry_MoveDown status=cleaned name=shared_vfunc_4f8100 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_MoveDown(Entry* self)
 {
     self->methods->slot320(self, 0);
@@ -391,7 +391,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_MoveDown(Entry* self)
     self->methods->updateScroll(self);
 }
 
-// @decomp va=0x1404fd6e0 symbol=TextEntry_ToggleLanguage status=matched name=sub_1404fd6e0 subsys=vgui_and_input
+// @decomp va=0x1404fd6e0 symbol=TextEntry_ToggleLanguage status=cleaned name=TextEntry_ToggleLanguage subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_ToggleLanguage(Entry* self)
 {
     Input* input = Input_1401FD8C0();
@@ -412,7 +412,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_ToggleLanguage(Entry* self)
     }
 }
 
-// @decomp va=0x1404f8790 symbol=TextEntry_NextWord status=matched name=shared_vfunc_4f8790 subsys=vgui_and_input
+// @decomp va=0x1404f8790 symbol=TextEntry_NextWord status=cleaned name=shared_vfunc_4f8790 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_NextWord(Entry* self)
 {
     self->methods->slot320(self, 0);
@@ -434,7 +434,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_NextWord(Entry* self)
     self->methods->repaint(self);
 }
 
-// @decomp va=0x1404f8900 symbol=TextEntry_PreviousWord status=matched name=shared_vfunc_4f8900 subsys=vgui_and_input
+// @decomp va=0x1404f8900 symbol=TextEntry_PreviousWord status=cleaned name=shared_vfunc_4f8900 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_PreviousWord(Entry* self)
 {
     self->methods->slot320(self, 0);
@@ -457,7 +457,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_PreviousWord(Entry* self)
     self->methods->repaint(self);
 }
 
-// @decomp va=0x1404f9950 symbol=TextEntry_InsertLocalizedText status=matched name=shared_vfunc_4f9950 subsys=vgui_and_input
+// @decomp va=0x1404f9950 symbol=TextEntry_InsertLocalizedText status=cleaned name=shared_vfunc_4f9950 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_InsertLocalizedText(Entry* self, const char* text)
 {
     if (text[0] == '#' && self->localize)
@@ -474,7 +474,7 @@ extern "C" DECOMP_NOINLINE void TextEntry_InsertLocalizedText(Entry* self, const
     self->methods->insertText(self, converted);
 }
 
-// @decomp va=0x1404fb2b0 symbol=TextEntry_GetAnsiText status=matched name=shared_vfunc_4fb2b0 subsys=vgui_and_input
+// @decomp va=0x1404fb2b0 symbol=TextEntry_GetAnsiText status=cleaned name=shared_vfunc_4fb2b0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_GetAnsiText(Entry* self, char* output, size_t capacity)
 {
     if (Length_1401E9530(&self->text))

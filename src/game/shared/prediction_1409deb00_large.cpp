@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Prediction typedescription map for player melee data fields (11 fields).
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -58,7 +59,7 @@ extern "C" DataMap g_DataMap_141723DD0;
 }
 using namespace Prediction_1409DEB00;
 
-// @decomp va=0x1409deb00 symbol=GetPredictionMap_1409DEB00 status=matched name=sub_1409deb00 subsys=weapons_and_combat
+// @decomp va=0x1409deb00 symbol=GetPredictionMap_1409DEB00 status=cleaned name=PlayerMeleeData_GetPredictionMap_1409DEB00 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_1409DEB00()
 {
     static TypeDesc fields[] = {

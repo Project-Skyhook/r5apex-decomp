@@ -1,4 +1,5 @@
 // @decomp-flags /Od
+// vgui::TextEntry word-wrap and line-break recalculation
 #include "tier0/platform.h"
 
 namespace TextWrap
@@ -60,7 +61,7 @@ extern "C" int Advance_1404F0A40(int, u16, u16, int);
 extern "C" int IsSpace_1411BBE04(u16);
 extern "C" int IsControl_1411BBDEC(u16);
 
-// @decomp va=0x1404f4750 symbol=TextEntry_RecalculateLineBreaks status=matched name=shared_vfunc_4f4750 subsys=vgui_and_input
+// @decomp va=0x1404f4750 symbol=TextEntry_RecalculateLineBreaks status=cleaned name=shared_vfunc_4f4750 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextEntry_RecalculateLineBreaks(Entry* self)
 {
     if (!self->multiline || self->hidden)

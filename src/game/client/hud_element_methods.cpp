@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client HUD element methods: trampolines, link helpers, and native bindings.
+// ---------------------------------------------------------------------------
+
 struct SQTypeTag
 {
     u8 _pad00[0x18];
@@ -164,7 +168,7 @@ void HudElem_SetProgressBarMode(CClientScriptHudElement* self, u32 nMode); // 0x
 void HudElem_SetProgressBarStyle(CClientScriptHudElement* self, u32 nStyle); // 0x140980540
 void HudElem_SetWorldPos(CClientScriptHudElement* self, const float* pPos); // 0x140983fd0
 
-// @decomp va=0x14097de20 symbol=HudElem_Trampoline_97de20 status=matched name=sub_14097de20 subsys=hud_and_rui
+// @decomp va=0x14097de20 symbol=HudElem_Trampoline_97de20 status=cleaned name=HudElem_Trampoline_97de20 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97de20(SQObjectEx* obj, int value)
 {
     if (obj)
@@ -178,7 +182,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97de20(SQObjectEx* obj, int v
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x14097df70 symbol=HudElem_Trampoline_97df70 status=matched name=sub_14097df70 subsys=hud_and_rui
+// @decomp va=0x14097df70 symbol=HudElem_Trampoline_97df70 status=cleaned name=HudElem_Trampoline_97df70 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97df70(SQObjectEx* obj, bool enabled)
 {
     if (obj)
@@ -192,7 +196,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97df70(SQObjectEx* obj, bool 
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x14097e110 symbol=HudElem_Trampoline_97e110 status=cleaned name=sub_14097e110 subsys=hud_and_rui
+// @decomp va=0x14097e110 symbol=HudElem_Trampoline_97e110 status=cleaned name=HudElem_Trampoline_97e110 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97e110(SQObjectEx* obj, const char* text, int mode, float value)
 {
     if (obj)
@@ -206,7 +210,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97e110(SQObjectEx* obj, const
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x14097e1a0 symbol=HudElem_Trampoline_97e1a0 status=cleaned name=sub_14097e1a0 subsys=hud_and_rui
+// @decomp va=0x14097e1a0 symbol=HudElem_Trampoline_97e1a0 status=cleaned name=HudElem_Trampoline_97e1a0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97e1a0(SQObjectEx* obj, const char* text, const char* prefix, const char* suffix, int mode, float value)
 {
     if (obj)
@@ -220,7 +224,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97e1a0(SQObjectEx* obj, const
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x14097ee50 symbol=HudElem_Trampoline_97ee50 status=matched name=sub_14097ee50 subsys=hud_and_rui
+// @decomp va=0x14097ee50 symbol=HudElem_Trampoline_97ee50 status=cleaned name=HudElem_Trampoline_97ee50 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97ee50(SQObjectEx* obj, float value)
 {
     if (obj)
@@ -234,7 +238,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97ee50(SQObjectEx* obj, float
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x14097fd10 symbol=HudElem_Trampoline_97fd10 status=cleaned name=sub_14097fd10 subsys=hud_and_rui
+// @decomp va=0x14097fd10 symbol=HudElem_Trampoline_97fd10 status=cleaned name=HudElem_Trampoline_97fd10 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97fd10(SQObjectEx* obj, int x, int y)
 {
     if (obj)
@@ -248,7 +252,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97fd10(SQObjectEx* obj, int x
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x14097fdd0 symbol=HudElem_Trampoline_97fdd0 status=cleaned name=sub_14097fdd0 subsys=hud_and_rui
+// @decomp va=0x14097fdd0 symbol=HudElem_Trampoline_97fdd0 status=cleaned name=HudElem_Trampoline_97fdd0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97fdd0(SQObjectEx* obj, int value)
 {
     if (obj)
@@ -262,7 +266,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97fdd0(SQObjectEx* obj, int v
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x14097feb0 symbol=HudElem_Trampoline_97feb0 status=cleaned name=sub_14097feb0 subsys=hud_and_rui
+// @decomp va=0x14097feb0 symbol=HudElem_Trampoline_97feb0 status=cleaned name=HudElem_Trampoline_97feb0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97feb0(SQObjectEx* obj, int value)
 {
     if (obj)
@@ -276,7 +280,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97feb0(SQObjectEx* obj, int v
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x14097ff90 symbol=HudElem_Trampoline_97ff90 status=cleaned name=sub_14097ff90 subsys=hud_and_rui
+// @decomp va=0x14097ff90 symbol=HudElem_Trampoline_97ff90 status=cleaned name=HudElem_Trampoline_97ff90 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97ff90(SQObjectEx* obj, u32 nDir)
 {
     if (obj)
@@ -290,7 +294,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97ff90(SQObjectEx* obj, u32 n
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140980030 symbol=HudElem_Trampoline_980030 status=cleaned name=sub_140980030 subsys=hud_and_rui
+// @decomp va=0x140980030 symbol=HudElem_Trampoline_980030 status=cleaned name=HudElem_Trampoline_980030 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980030(SQObjectEx* obj, u32 nDir)
 {
     if (obj)
@@ -304,7 +308,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980030(SQObjectEx* obj, u32 n
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x1409800d0 symbol=HudElem_Trampoline_9800d0 status=cleaned name=sub_1409800d0 subsys=hud_and_rui
+// @decomp va=0x1409800d0 symbol=HudElem_Trampoline_9800d0 status=cleaned name=HudElem_Trampoline_9800d0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9800d0(SQObjectEx* obj, int value)
 {
     if (obj)
@@ -318,7 +322,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9800d0(SQObjectEx* obj, int v
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x1409801f0 symbol=HudElem_Trampoline_9801f0 status=cleaned name=sub_1409801f0 subsys=hud_and_rui
+// @decomp va=0x1409801f0 symbol=HudElem_Trampoline_9801f0 status=cleaned name=HudElem_Trampoline_9801f0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9801f0(SQObjectEx* obj, void* value)
 {
     if (obj)
@@ -332,7 +336,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9801f0(SQObjectEx* obj, void*
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x1409802b0 symbol=HudElem_Trampoline_9802b0 status=cleaned name=sub_1409802b0 subsys=hud_and_rui
+// @decomp va=0x1409802b0 symbol=HudElem_Trampoline_9802b0 status=cleaned name=HudElem_Trampoline_9802b0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9802b0(SQObjectEx* obj, float a, float b, float c, float d)
 {
     if (obj)
@@ -346,7 +350,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9802b0(SQObjectEx* obj, float
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x1409803c0 symbol=HudElem_Trampoline_9803c0 status=cleaned name=sub_1409803c0 subsys=hud_and_rui
+// @decomp va=0x1409803c0 symbol=HudElem_Trampoline_9803c0 status=cleaned name=HudElem_Trampoline_9803c0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9803c0(SQObjectEx* obj, u32 nMode)
 {
     if (obj)
@@ -360,7 +364,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9803c0(SQObjectEx* obj, u32 n
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140980500 symbol=HudElem_Trampoline_980500 status=cleaned name=sub_140980500 subsys=hud_and_rui
+// @decomp va=0x140980500 symbol=HudElem_Trampoline_980500 status=cleaned name=HudElem_Trampoline_980500 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980500(SQObjectEx* obj, u32 nStyle)
 {
     if (obj)
@@ -374,7 +378,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980500(SQObjectEx* obj, u32 n
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140980640 symbol=HudElem_Trampoline_980640 status=matched name=sub_140980640 subsys=hud_and_rui
+// @decomp va=0x140980640 symbol=HudElem_Trampoline_980640 status=cleaned name=HudElem_Trampoline_980640 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980640(SQObjectEx* obj, u32 mode)
 {
     if (obj)
@@ -391,7 +395,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980640(SQObjectEx* obj, u32 m
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x1409806c0 symbol=HudElem_Trampoline_9806c0 status=matched name=sub_1409806c0 subsys=hud_and_rui
+// @decomp va=0x1409806c0 symbol=HudElem_Trampoline_9806c0 status=cleaned name=HudElem_Trampoline_9806c0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9806c0(SQObjectEx* obj, float x, float y, float z, float w)
 {
     if (obj)
@@ -408,7 +412,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9806c0(SQObjectEx* obj, float
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140980750 symbol=HudElem_Trampoline_980750 status=cleaned name=sub_140980750 subsys=hud_and_rui
+// @decomp va=0x140980750 symbol=HudElem_Trampoline_980750 status=cleaned name=HudElem_Trampoline_980750 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980750(SQObjectEx* obj, float a, float b, float c, float d)
 {
     if (obj)
@@ -422,7 +426,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980750(SQObjectEx* obj, float
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140980810 symbol=HudElem_Trampoline_980810 status=cleaned name=sub_140980810 subsys=hud_and_rui
+// @decomp va=0x140980810 symbol=HudElem_Trampoline_980810 status=cleaned name=HudElem_Trampoline_980810 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980810(SQObjectEx* obj, float a, float b, float c, float d)
 {
     if (obj)
@@ -436,7 +440,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980810(SQObjectEx* obj, float
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x1409808d0 symbol=HudElem_Trampoline_9808d0 status=cleaned name=sub_1409808d0 subsys=hud_and_rui
+// @decomp va=0x1409808d0 symbol=HudElem_Trampoline_9808d0 status=cleaned name=HudElem_Trampoline_9808d0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9808d0(SQObjectEx* obj, float a, float b, float c, float d)
 {
     if (obj)
@@ -450,7 +454,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9808d0(SQObjectEx* obj, float
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140980b50 symbol=HudElem_Trampoline_980b50 status=matched name=sub_140980b50 subsys=hud_and_rui
+// @decomp va=0x140980b50 symbol=HudElem_Trampoline_980b50 status=cleaned name=HudElem_Trampoline_980b50 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980b50(SQObjectEx* obj, float x, float y)
 {
     if (obj)
@@ -465,7 +469,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980b50(SQObjectEx* obj, float
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140980bc0 symbol=HudElem_Trampoline_980bc0 status=matched name=sub_140980bc0 subsys=hud_and_rui
+// @decomp va=0x140980bc0 symbol=HudElem_Trampoline_980bc0 status=cleaned name=HudElem_Trampoline_980bc0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980bc0(SQObjectEx* obj, bool enabled)
 {
     if (obj)
@@ -479,7 +483,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980bc0(SQObjectEx* obj, bool 
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140981230 symbol=HudElem_Trampoline_981230 status=cleaned name=sub_140981230 subsys=hud_and_rui
+// @decomp va=0x140981230 symbol=HudElem_Trampoline_981230 status=cleaned name=HudElem_Trampoline_981230 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981230(SQObjectEx* obj, void* value)
 {
     if (obj)
@@ -493,7 +497,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981230(SQObjectEx* obj, void*
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140981320 symbol=HudElem_Trampoline_981320 status=matched name=sub_140981320 subsys=hud_and_rui
+// @decomp va=0x140981320 symbol=HudElem_Trampoline_981320 status=cleaned name=HudElem_Trampoline_981320 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981320(SQObjectEx* obj, int x, int y)
 {
     if (obj)
@@ -510,7 +514,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981320(SQObjectEx* obj, int x
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x1409813a0 symbol=HudElem_Trampoline_9813a0 status=matched name=sub_1409813a0 subsys=hud_and_rui
+// @decomp va=0x1409813a0 symbol=HudElem_Trampoline_9813a0 status=cleaned name=HudElem_Trampoline_9813a0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9813a0(SQObjectEx* obj, int x, int y)
 {
     if (obj)
@@ -527,7 +531,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9813a0(SQObjectEx* obj, int x
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140981530 symbol=HudElem_Trampoline_981530 status=cleaned name=sub_140981530 subsys=hud_and_rui
+// @decomp va=0x140981530 symbol=HudElem_Trampoline_981530 status=cleaned name=HudElem_Trampoline_981530 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981530(SQObjectEx* obj, int x, int y)
 {
     if (obj)
@@ -541,7 +545,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981530(SQObjectEx* obj, int x
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140981890 symbol=HudElem_Trampoline_981890 status=cleaned name=sub_140981890 subsys=hud_and_rui
+// @decomp va=0x140981890 symbol=HudElem_Trampoline_981890 status=cleaned name=HudElem_Trampoline_981890 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981890(SQObjectEx* obj, int value)
 {
     if (obj)
@@ -555,7 +559,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981890(SQObjectEx* obj, int v
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140981970 symbol=HudElem_Trampoline_981970 status=cleaned name=sub_140981970 subsys=hud_and_rui
+// @decomp va=0x140981970 symbol=HudElem_Trampoline_981970 status=cleaned name=HudElem_Trampoline_981970 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981970(SQObjectEx* obj, int value)
 {
     if (obj)
@@ -569,7 +573,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981970(SQObjectEx* obj, int v
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140981a50 symbol=HudElem_Trampoline_981a50 status=cleaned name=sub_140981a50 subsys=hud_and_rui
+// @decomp va=0x140981a50 symbol=HudElem_Trampoline_981a50 status=cleaned name=HudElem_Trampoline_981a50 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981a50(SQObjectEx* obj, int value)
 {
     if (obj)
@@ -583,7 +587,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981a50(SQObjectEx* obj, int v
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140981c00 symbol=HudElem_Trampoline_981c00 status=cleaned name=sub_140981c00 subsys=hud_and_rui
+// @decomp va=0x140981c00 symbol=HudElem_Trampoline_981c00 status=cleaned name=HudElem_Trampoline_981c00 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981c00(SQObjectEx* obj, int value)
 {
     if (obj)
@@ -597,7 +601,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981c00(SQObjectEx* obj, int v
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140981e60 symbol=HudElem_Trampoline_981e60 status=matched name=sub_140981e60 subsys=hud_and_rui
+// @decomp va=0x140981e60 symbol=HudElem_Trampoline_981e60 status=cleaned name=HudElem_Trampoline_981e60 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981e60(SQObjectEx* obj, int r, int g, int b, int a)
 {
     if (obj)
@@ -615,7 +619,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981e60(SQObjectEx* obj, int r
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140982140 symbol=HudElem_Link_982140 status=matched name=sub_140982140 subsys=hud_and_rui
+// @decomp va=0x140982140 symbol=HudElem_Link_982140 status=cleaned name=HudElem_Link_982140 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Link_982140(byte* self, SQObjectEx* other)
 {
     if (other)
@@ -629,7 +633,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Link_982140(byte* self, SQObjectEx* othe
     HudPanel_Link_1404d3730(*reinterpret_cast<void**>(self + 0x28), nullptr);
 }
 
-// @decomp va=0x1409821f0 symbol=HudElem_Link_9821f0 status=matched name=sub_1409821f0 subsys=hud_and_rui
+// @decomp va=0x1409821f0 symbol=HudElem_Link_9821f0 status=cleaned name=HudElem_Link_9821f0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Link_9821f0(byte* self, SQObjectEx* other)
 {
     if (other)
@@ -643,7 +647,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Link_9821f0(byte* self, SQObjectEx* othe
     HudPanel_Link_1404d37b0(*reinterpret_cast<void**>(self + 0x28), nullptr);
 }
 
-// @decomp va=0x1409822a0 symbol=HudElem_Link_9822a0 status=matched name=sub_1409822a0 subsys=hud_and_rui
+// @decomp va=0x1409822a0 symbol=HudElem_Link_9822a0 status=cleaned name=HudElem_Link_9822a0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Link_9822a0(byte* self, SQObjectEx* other)
 {
     if (other)
@@ -657,7 +661,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Link_9822a0(byte* self, SQObjectEx* othe
     HudPanel_Link_1404d3830(*reinterpret_cast<void**>(self + 0x28), nullptr);
 }
 
-// @decomp va=0x140982350 symbol=HudElem_Link_982350 status=matched name=sub_140982350 subsys=hud_and_rui
+// @decomp va=0x140982350 symbol=HudElem_Link_982350 status=cleaned name=HudElem_Link_982350 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Link_982350(byte* self, SQObjectEx* other)
 {
     if (other)
@@ -671,7 +675,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Link_982350(byte* self, SQObjectEx* othe
     HudPanel_Link_1404d38b0(*reinterpret_cast<void**>(self + 0x28), nullptr);
 }
 
-// @decomp va=0x140982a20 symbol=HudElem_Trampoline_982a20 status=cleaned name=sub_140982a20 subsys=hud_and_rui
+// @decomp va=0x140982a20 symbol=HudElem_Trampoline_982a20 status=cleaned name=HudElem_Trampoline_982a20 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_982a20(SQObjectEx* obj, int value)
 {
     if (obj)
@@ -685,7 +689,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_982a20(SQObjectEx* obj, int v
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140982ae0 symbol=HudElem_Trampoline_982ae0 status=matched name=sub_140982ae0 subsys=hud_and_rui
+// @decomp va=0x140982ae0 symbol=HudElem_Trampoline_982ae0 status=cleaned name=HudElem_Trampoline_982ae0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_982ae0(SQObjectEx* obj, int value)
 {
     if (obj)
@@ -700,7 +704,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_982ae0(SQObjectEx* obj, int v
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140982d50 symbol=HudElem_Trampoline_982d50 status=cleaned name=sub_140982d50 subsys=hud_and_rui
+// @decomp va=0x140982d50 symbol=HudElem_Trampoline_982d50 status=cleaned name=HudElem_Trampoline_982d50 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_982d50(SQObjectEx* obj, int x, int y)
 {
     if (obj)
@@ -714,7 +718,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_982d50(SQObjectEx* obj, int x
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140983d70 symbol=HudElem_Trampoline_983d70 status=matched name=sub_140983d70 subsys=hud_and_rui
+// @decomp va=0x140983d70 symbol=HudElem_Trampoline_983d70 status=cleaned name=HudElem_Trampoline_983d70 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_983d70(SQObjectEx* obj, bool enabled)
 {
     if (obj)
@@ -728,7 +732,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_983d70(SQObjectEx* obj, bool 
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140983f90 symbol=HudElem_Trampoline_983f90 status=cleaned name=sub_140983f90 subsys=hud_and_rui
+// @decomp va=0x140983f90 symbol=HudElem_Trampoline_983f90 status=cleaned name=HudElem_Trampoline_983f90 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_983f90(SQObjectEx* obj, const float* pPos)
 {
     if (obj)
@@ -742,7 +746,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_983f90(SQObjectEx* obj, const
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x1409845d0 symbol=HudElem_Trampoline_9845d0 status=cleaned name=sub_1409845d0 subsys=hud_and_rui
+// @decomp va=0x1409845d0 symbol=HudElem_Trampoline_9845d0 status=cleaned name=HudElem_Trampoline_9845d0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9845d0(SQObjectEx* obj, bool enabled)
 {
     if (obj)
@@ -756,7 +760,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_9845d0(SQObjectEx* obj, bool 
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140984680 symbol=HudElem_Trampoline_984680 status=cleaned name=sub_140984680 subsys=hud_and_rui
+// @decomp va=0x140984680 symbol=HudElem_Trampoline_984680 status=cleaned name=HudElem_Trampoline_984680 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_984680(SQObjectEx* obj, bool enabled)
 {
     if (obj)
@@ -770,7 +774,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_984680(SQObjectEx* obj, bool 
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140984740 symbol=HudElem_Trampoline_984740 status=cleaned name=sub_140984740 subsys=hud_and_rui
+// @decomp va=0x140984740 symbol=HudElem_Trampoline_984740 status=cleaned name=HudElem_Trampoline_984740 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_984740(SQObjectEx* obj, bool enabled)
 {
     if (obj)
@@ -784,7 +788,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_984740(SQObjectEx* obj, bool 
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140984cb0 symbol=HudElem_Trampoline_984cb0 status=matched name=sub_140984cb0 subsys=hud_and_rui
+// @decomp va=0x140984cb0 symbol=HudElem_Trampoline_984cb0 status=cleaned name=HudElem_Trampoline_984cb0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_984cb0(SQObjectEx* obj, const char* text)
 {
     if (obj)
@@ -799,7 +803,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_984cb0(SQObjectEx* obj, const
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140985ae0 symbol=HudElem_Trampoline_985ae0 status=cleaned name=sub_140985ae0 subsys=hud_and_rui
+// @decomp va=0x140985ae0 symbol=HudElem_Trampoline_985ae0 status=cleaned name=HudElem_Trampoline_985ae0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_985ae0(SQObjectEx* obj, float duration, int mode)
 {
     if (obj)
@@ -813,7 +817,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_985ae0(SQObjectEx* obj, float
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140986670 symbol=HudElem_Trampoline_986670 status=cleaned name=sub_140986670 subsys=hud_and_rui
+// @decomp va=0x140986670 symbol=HudElem_Trampoline_986670 status=cleaned name=HudElem_Trampoline_986670 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986670(SQObjectEx* obj, const char* text)
 {
     if (obj)
@@ -827,7 +831,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986670(SQObjectEx* obj, const
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140986790 symbol=HudElem_Trampoline_986790 status=cleaned name=sub_140986790 subsys=hud_and_rui
+// @decomp va=0x140986790 symbol=HudElem_Trampoline_986790 status=cleaned name=HudElem_Trampoline_986790 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986790(SQObjectEx* obj, const char* property, float value, float delay, float duration, int interpolator, float extra)
 {
     if (obj)
@@ -841,7 +845,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986790(SQObjectEx* obj, const
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140986940 symbol=HudElem_Trampoline_986940 status=cleaned name=sub_140986940 subsys=hud_and_rui
+// @decomp va=0x140986940 symbol=HudElem_Trampoline_986940 status=cleaned name=HudElem_Trampoline_986940 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986940(SQObjectEx* obj, void* data, bool enabled)
 {
     if (obj)
@@ -855,7 +859,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986940(SQObjectEx* obj, void*
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140986cc0 symbol=HudElem_Trampoline_986cc0 status=cleaned name=sub_140986cc0 subsys=hud_and_rui
+// @decomp va=0x140986cc0 symbol=HudElem_Trampoline_986cc0 status=cleaned name=HudElem_Trampoline_986cc0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986cc0(SQObjectEx* obj, int index, void* data)
 {
     if (obj)
@@ -869,7 +873,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986cc0(SQObjectEx* obj, int i
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140986dd0 symbol=HudElem_Trampoline_986dd0 status=cleaned name=sub_140986dd0 subsys=hud_and_rui
+// @decomp va=0x140986dd0 symbol=HudElem_Trampoline_986dd0 status=cleaned name=HudElem_Trampoline_986dd0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986dd0(SQObjectEx* obj, int index, void* data)
 {
     if (obj)
@@ -883,7 +887,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986dd0(SQObjectEx* obj, int i
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140986f00 symbol=HudElem_Trampoline_986f00 status=cleaned name=sub_140986f00 subsys=hud_and_rui
+// @decomp va=0x140986f00 symbol=HudElem_Trampoline_986f00 status=cleaned name=HudElem_Trampoline_986f00 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986f00(SQObjectEx* obj, void* value)
 {
     if (obj)
@@ -897,7 +901,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986f00(SQObjectEx* obj, void*
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140987090 symbol=HudElem_Trampoline_987090 status=matched name=sub_140987090 subsys=hud_and_rui
+// @decomp va=0x140987090 symbol=HudElem_Trampoline_987090 status=cleaned name=HudElem_Trampoline_987090 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_987090(SQObjectEx* obj, bool enabled)
 {
     if (obj)
@@ -911,7 +915,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_987090(SQObjectEx* obj, bool 
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140987750 symbol=HudElem_Trampoline_987750 status=cleaned name=sub_140987750 subsys=hud_and_rui
+// @decomp va=0x140987750 symbol=HudElem_Trampoline_987750 status=cleaned name=HudElem_Trampoline_987750 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_987750(SQObjectEx* obj, const char* resource)
 {
     if (obj)
@@ -925,7 +929,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_987750(SQObjectEx* obj, const
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140987bf0 symbol=HudElem_Trampoline_987bf0 status=cleaned name=sub_140987bf0 subsys=hud_and_rui
+// @decomp va=0x140987bf0 symbol=HudElem_Trampoline_987bf0 status=cleaned name=HudElem_Trampoline_987bf0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_987bf0(SQObjectEx* obj, int nCount)
 {
     if (obj)
@@ -939,7 +943,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_987bf0(SQObjectEx* obj, int n
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x140987c90 symbol=HudElem_Trampoline_987c90 status=cleaned name=sub_140987c90 subsys=hud_and_rui
+// @decomp va=0x140987c90 symbol=HudElem_Trampoline_987c90 status=cleaned name=HudElem_Trampoline_987c90 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_Trampoline_987c90(SQObjectEx* obj, int nCount, int nRows, int nCols)
 {
     if (obj)
@@ -953,7 +957,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_987c90(SQObjectEx* obj, int n
     Script_RaiseError("First parameter is not a hud element");
 }
 
-// @decomp va=0x1409b7630 symbol=HudElem_Native_9b7630 status=matched name=sub_1409b7630 subsys=hud_and_rui
+// @decomp va=0x1409b7630 symbol=HudElem_Native_9b7630 status=cleaned name=HudElem_Native_9b7630 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudElem_Native_9b7630(SQVMMiles* vm)
 {
     const SQObjectEx* stack = vm->m_pStackBase;
@@ -971,7 +975,7 @@ extern "C" DECOMP_NOINLINE int HudElem_Native_9b7630(SQVMMiles* vm)
     return Hud_FinishCall(vm);
 }
 
-// @decomp va=0x1409b9780 symbol=HudElem_Native_9b9780 status=matched name=sub_1409b9780 subsys=hud_and_rui
+// @decomp va=0x1409b9780 symbol=HudElem_Native_9b9780 status=cleaned name=HudElem_Native_9b9780 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudElem_Native_9b9780(SQVMMiles* vm)
 {
     const SQObjectEx* stack = vm->m_pStackBase;
@@ -989,7 +993,7 @@ extern "C" DECOMP_NOINLINE int HudElem_Native_9b9780(SQVMMiles* vm)
     return Hud_FinishCall(vm);
 }
 
-// @decomp va=0x1409b9810 symbol=HudElem_Native_9b9810 status=matched name=sub_1409b9810 subsys=hud_and_rui
+// @decomp va=0x1409b9810 symbol=HudElem_Native_9b9810 status=cleaned name=HudElem_Native_9b9810 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudElem_Native_9b9810(SQVMMiles* vm)
 {
     const SQObjectEx* stack = vm->m_pStackBase;
@@ -1007,7 +1011,7 @@ extern "C" DECOMP_NOINLINE int HudElem_Native_9b9810(SQVMMiles* vm)
     return Hud_FinishCall(vm);
 }
 
-// @decomp va=0x1409b98a0 symbol=HudElem_Native_9b98a0 status=matched name=sub_1409b98a0 subsys=hud_and_rui
+// @decomp va=0x1409b98a0 symbol=HudElem_Native_9b98a0 status=cleaned name=HudElem_Native_9b98a0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudElem_Native_9b98a0(SQVMMiles* vm)
 {
     const SQObjectEx* stack = vm->m_pStackBase;
@@ -1025,7 +1029,7 @@ extern "C" DECOMP_NOINLINE int HudElem_Native_9b98a0(SQVMMiles* vm)
     return Hud_FinishCall(vm);
 }
 
-// @decomp va=0x1409ba150 symbol=HudElem_Native_9ba150 status=matched name=sub_1409ba150 subsys=hud_and_rui
+// @decomp va=0x1409ba150 symbol=HudElem_Native_9ba150 status=cleaned name=HudElem_Native_9ba150 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudElem_Native_9ba150(SQVMMiles* vm)
 {
     const SQObjectEx* stack = vm->m_pStackBase;
@@ -1043,7 +1047,7 @@ extern "C" DECOMP_NOINLINE int HudElem_Native_9ba150(SQVMMiles* vm)
     return Hud_FinishCall(vm);
 }
 
-// @decomp va=0x1409bc150 symbol=HudElem_Native_9bc150 status=matched name=sub_1409bc150 subsys=hud_and_rui
+// @decomp va=0x1409bc150 symbol=HudElem_Native_9bc150 status=cleaned name=HudElem_Native_9bc150 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudElem_Native_9bc150(SQVMMiles* vm)
 {
     const SQObjectEx* stack = vm->m_pStackBase;
@@ -1061,7 +1065,7 @@ extern "C" DECOMP_NOINLINE int HudElem_Native_9bc150(SQVMMiles* vm)
     return Hud_FinishCall(vm);
 }
 
-// @decomp va=0x1409be070 symbol=HudElem_Native_9be070 status=matched name=sub_1409be070 subsys=hud_and_rui
+// @decomp va=0x1409be070 symbol=HudElem_Native_9be070 status=cleaned name=HudElem_Native_9be070 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudElem_Native_9be070(SQVMMiles* vm)
 {
     const SQObjectEx* stack = vm->m_pStackBase;

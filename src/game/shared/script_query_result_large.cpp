@@ -1,3 +1,4 @@
+// Squirrel native query result wrapper thunks.
 #include "tier0/platform.h"
 
 namespace ScriptResult
@@ -53,7 +54,7 @@ using namespace ScriptResult;
 
 extern "C" Value* Query_14097B110(void*, Value*, const void*);
 
-// @decomp va=0x1409c36e0 symbol=ScriptQuery_1409C36E0 status=matched name=sub_1409c36e0 subsys=weapons_and_combat
+// @decomp va=0x1409c36e0 symbol=ScriptQuery_1409C36E0 status=cleaned name=ScriptQuery_1409C36E0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptQuery_1409C36E0(VM* vm)
 {
     void* receiver;
@@ -65,7 +66,7 @@ extern "C" DECOMP_NOINLINE int ScriptQuery_1409C36E0(VM* vm)
 
 extern "C" Value* Query_14097AE80(void*, Value*, const void*);
 
-// @decomp va=0x1409c38c0 symbol=ScriptQuery_1409C38C0 status=matched name=sub_1409c38c0 subsys=weapons_and_combat
+// @decomp va=0x1409c38c0 symbol=ScriptQuery_1409C38C0 status=cleaned name=ScriptQuery_1409C38C0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptQuery_1409C38C0(VM* vm)
 {
     void* receiver;
@@ -77,7 +78,7 @@ extern "C" DECOMP_NOINLINE int ScriptQuery_1409C38C0(VM* vm)
 
 extern "C" Value* Query_14097ADE0(void*, Value*, const void*);
 
-// @decomp va=0x1409c3990 symbol=ScriptQuery_1409C3990 status=matched name=sub_1409c3990 subsys=weapons_and_combat
+// @decomp va=0x1409c3990 symbol=ScriptQuery_1409C3990 status=cleaned name=ScriptQuery_1409C3990 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptQuery_1409C3990(VM* vm)
 {
     void* receiver;
@@ -89,7 +90,7 @@ extern "C" DECOMP_NOINLINE int ScriptQuery_1409C3990(VM* vm)
 
 extern "C" Value* Query_1409E4010(void*, Value*, const void*);
 
-// @decomp va=0x140a1d0e0 symbol=ScriptQuery_140A1D0E0 status=matched name=sub_140a1d0e0 subsys=weapons_and_combat
+// @decomp va=0x140a1d0e0 symbol=ScriptQuery_140A1D0E0 status=cleaned name=ScriptQuery_140A1D0E0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptQuery_140A1D0E0(VM* vm)
 {
     void* receiver;
@@ -101,7 +102,7 @@ extern "C" DECOMP_NOINLINE int ScriptQuery_140A1D0E0(VM* vm)
 
 extern "C" Value* Query_140A50D20(void*, Value*, const void*);
 
-// @decomp va=0x140a661d0 symbol=ScriptQuery_140A661D0 status=matched name=sub_140a661d0 subsys=weapons_and_combat
+// @decomp va=0x140a661d0 symbol=ScriptQuery_140A661D0 status=cleaned name=ScriptQuery_140A661D0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptQuery_140A661D0(VM* vm)
 {
     void* receiver;

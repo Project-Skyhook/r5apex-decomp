@@ -1828,214 +1828,214 @@ extern "C" {
 // GetClassName helpers (8B each)
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x140482df0 symbol=AnalogBar_GetClassName status=matched name=AnalogBar_GetClassName subsys=vgui_and_input
+// @decomp va=0x140482df0 symbol=AnalogBar_GetClassName status=cleaned name=AnalogBar_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x140482df0, AnalogBar_GetClassName, "AnalogBar")
-// @decomp va=0x140482f00 symbol=ContinuousAnalogBar_GetClassName status=matched name=ContinuousAnalogBar_GetClassName subsys=vgui_and_input
+// @decomp va=0x140482f00 symbol=ContinuousAnalogBar_GetClassName status=cleaned name=ContinuousAnalogBar_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x140482f00, ContinuousAnalogBar_GetClassName, "ContinuousAnalogBar")
-// @decomp va=0x140483dc0 symbol=AnimatingImagePanel_GetClassName status=matched name=AnimatingImagePanel_GetClassName subsys=vgui_and_input
+// @decomp va=0x140483dc0 symbol=AnimatingImagePanel_GetClassName status=cleaned name=AnimatingImagePanel_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x140483dc0, AnimatingImagePanel_GetClassName, "AnimatingImagePanel")
-// @decomp va=0x140484790 symbol=AnimationController_GetClassName status=matched name=AnimationController_GetClassName subsys=vgui_and_input
+// @decomp va=0x140484790 symbol=AnimationController_GetClassName status=cleaned name=AnimationController_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x140484790, AnimationController_GetClassName, "AnimationController")
-// @decomp va=0x140490160 symbol=BuildModeDialog_GetClassName status=matched name=BuildModeDialog_GetClassName subsys=vgui_and_input
+// @decomp va=0x140490160 symbol=BuildModeDialog_GetClassName status=cleaned name=BuildModeDialog_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x140490160, BuildModeDialog_GetClassName, "BuildModeDialog")
-// @decomp va=0x140490280 symbol=CSmallTextEntry_GetClassName status=matched name=CSmallTextEntry_GetClassName subsys=vgui_and_input
+// @decomp va=0x140490280 symbol=CSmallTextEntry_GetClassName status=cleaned name=CSmallTextEntry_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x140490280, CSmallTextEntry_GetClassName, "CSmallTextEntry")
-// @decomp va=0x140491250 symbol=CBuildModeNavCombo_GetClassName status=matched name=CBuildModeNavCombo_GetClassName subsys=vgui_and_input
+// @decomp va=0x140491250 symbol=CBuildModeNavCombo_GetClassName status=cleaned name=CBuildModeNavCombo_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x140491250, CBuildModeNavCombo_GetClassName, "CBuildModeNavCombo")
-// @decomp va=0x140496f80 symbol=Button_GetClassName status=matched name=Button_GetClassName subsys=vgui_and_input
+// @decomp va=0x140496f80 symbol=Button_GetClassName status=cleaned name=Button_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x140496f80, Button_GetClassName, "Button")
-// @decomp va=0x14049b0a0 symbol=ComboBox_GetClassName status=matched name=ComboBox_GetClassName subsys=vgui_and_input
+// @decomp va=0x14049b0a0 symbol=ComboBox_GetClassName status=cleaned name=ComboBox_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x14049b0a0, ComboBox_GetClassName, "ComboBox")
-// @decomp va=0x14049cb40 symbol=CControllerMap_GetClassName status=matched name=CControllerMap_GetClassName subsys=vgui_and_input
+// @decomp va=0x14049cb40 symbol=CControllerMap_GetClassName status=cleaned name=CControllerMap_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x14049cb40, CControllerMap_GetClassName, "CControllerMap")
-// @decomp va=0x14049dd10 symbol=CvarToggleCheckButton_GetClassName status=matched name=CvarToggleCheckButton_GetClassName subsys=vgui_and_input
+// @decomp va=0x14049dd10 symbol=CvarToggleCheckButton_GetClassName status=cleaned name=CvarToggleCheckButton_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x14049dd10, CvarToggleCheckButton_GetClassName, "CvarToggleCheckButton")
-// @decomp va=0x14049e340 symbol=Divider_GetClassName status=matched name=Divider_GetClassName subsys=vgui_and_input
+// @decomp va=0x14049e340 symbol=Divider_GetClassName status=cleaned name=Divider_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x14049e340, Divider_GetClassName, "Divider")
-// @decomp va=0x1404a3640 symbol=FrameSystemButton_GetClassName status=matched name=FrameSystemButton_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404a3640 symbol=FrameSystemButton_GetClassName status=cleaned name=FrameSystemButton_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404a3640, FrameSystemButton_GetClassName, "FrameSystemButton")
-// @decomp va=0x1404a82e0 symbol=GraphPanel_GetClassName status=matched name=GraphPanel_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404a82e0 symbol=GraphPanel_GetClassName status=cleaned name=GraphPanel_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404a82e0, GraphPanel_GetClassName, "GraphPanel")
-// @decomp va=0x1404a90b0 symbol=ImagePanel_GetClassName status=matched name=ImagePanel_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404a90b0 symbol=ImagePanel_GetClassName status=cleaned name=ImagePanel_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404a90b0, ImagePanel_GetClassName, "ImagePanel")
-// @decomp va=0x1404aa590 symbol=CInlineEditPanel_GetClassName status=matched name=CInlineEditPanel_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404aa590 symbol=CInlineEditPanel_GetClassName status=cleaned name=CInlineEditPanel_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404aa590, CInlineEditPanel_GetClassName, "CInlineEditPanel")
-// @decomp va=0x1404aa9a0 symbol=Label_GetClassName status=matched name=Label_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404aa9a0 symbol=Label_GetClassName status=cleaned name=Label_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404aa9a0, Label_GetClassName, "Label")
-// @decomp va=0x1404ae4f0 symbol=ListPanel_GetClassName status=matched name=ListPanel_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404ae4f0 symbol=ListPanel_GetClassName status=cleaned name=ListPanel_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404ae4f0, ListPanel_GetClassName, "ListPanel")
-// @decomp va=0x1404b7790 symbol=ListViewPanel_GetClassName status=matched name=ListViewPanel_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404b7790 symbol=ListViewPanel_GetClassName status=cleaned name=ListViewPanel_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404b7790, ListViewPanel_GetClassName, "ListViewPanel")
-// @decomp va=0x1404b78a0 symbol=ListViewItem_GetClassName status=matched name=ListViewItem_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404b78a0 symbol=ListViewItem_GetClassName status=cleaned name=ListViewItem_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404b78a0, ListViewItem_GetClassName, "ListViewItem")
-// @decomp va=0x1404ba870 symbol=MenuBar_GetClassName_1404BA870 status=matched name=MenuBar_GetClassName_1404BA870 subsys=vgui_and_input
+// @decomp va=0x1404ba870 symbol=MenuBar_GetClassName_1404BA870 status=cleaned name=MenuBar_GetClassName_1404BA870 subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404ba870, MenuBar_GetClassName_1404BA870, "MenuBar")
-// @decomp va=0x1404bb5a0 symbol=MenuButton_GetClassName status=matched name=MenuButton_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404bb5a0 symbol=MenuButton_GetClassName status=cleaned name=MenuButton_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404bb5a0, MenuButton_GetClassName, "MenuButton")
-// @decomp va=0x1404bc400 symbol=MenuItem_GetClassName_1404BC400 status=matched name=MenuItem_GetClassName_1404BC400 subsys=vgui_and_input
+// @decomp va=0x1404bc400 symbol=MenuItem_GetClassName_1404BC400 status=cleaned name=MenuItem_GetClassName_1404BC400 subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404bc400, MenuItem_GetClassName_1404BC400, "MenuItem")
-// @decomp va=0x1404bdcc0 symbol=GuiMessageBox_GetClassName status=matched name=GuiMessageBox_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404bdcc0 symbol=GuiMessageBox_GetClassName status=cleaned name=GuiMessageBox_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404bdcc0, GuiMessageBox_GetClassName, "GuiMessageBox")
-// @decomp va=0x1404befb0 symbol=CDragDropHelperPanel_GetClassName status=matched name=CDragDropHelperPanel_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404befb0 symbol=CDragDropHelperPanel_GetClassName status=cleaned name=CDragDropHelperPanel_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404befb0, CDragDropHelperPanel_GetClassName, "CDragDropHelperPanel")
-// @decomp va=0x1404d63f0 symbol=PanelListPanel_GetClassName status=matched name=PanelListPanel_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404d63f0 symbol=PanelListPanel_GetClassName status=cleaned name=PanelListPanel_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404d63f0, PanelListPanel_GetClassName, "PanelListPanel")
-// @decomp va=0x1404d7a90 symbol=ProgressBar_GetClassName status=matched name=ProgressBar_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404d7a90 symbol=ProgressBar_GetClassName status=cleaned name=ProgressBar_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404d7a90, ProgressBar_GetClassName, "ProgressBar")
-// @decomp va=0x1404d7ba0 symbol=ContinuousProgressBar_GetClassName status=matched name=ContinuousProgressBar_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404d7ba0 symbol=ContinuousProgressBar_GetClassName status=cleaned name=ContinuousProgressBar_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404d7ba0, ContinuousProgressBar_GetClassName, "ContinuousProgressBar")
-// @decomp va=0x1404d8680 symbol=QueryBox_GetClassName status=matched name=QueryBox_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404d8680 symbol=QueryBox_GetClassName status=cleaned name=QueryBox_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404d8680, QueryBox_GetClassName, "QueryBox")
-// @decomp va=0x1404d8bc0 symbol=RadioButton_GetClassName status=matched name=RadioButton_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404d8bc0 symbol=RadioButton_GetClassName status=cleaned name=RadioButton_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404d8bc0, RadioButton_GetClassName, "RadioButton")
-// @decomp va=0x1404d9d10 symbol=RichTextCommon_GetClassName status=matched name=RichTextCommon_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404d9d10 symbol=RichTextCommon_GetClassName status=cleaned name=RichTextCommon_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404d9d10, RichTextCommon_GetClassName, "RichTextCommon")
-// @decomp va=0x1404d9e50 symbol=RichText_GetClassName status=matched name=RichText_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404d9e50 symbol=RichText_GetClassName status=cleaned name=RichText_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404d9e50, RichText_GetClassName, "RichText")
-// @decomp va=0x1404d9f60 symbol=RichTextThreadSafe_GetClassName status=matched name=RichTextThreadSafe_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404d9f60 symbol=RichTextThreadSafe_GetClassName status=cleaned name=RichTextThreadSafe_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404d9f60, RichTextThreadSafe_GetClassName, "RichTextThreadSafe")
-// @decomp va=0x1404da070 symbol=ClickPanel_GetClassName status=matched name=ClickPanel_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404da070 symbol=ClickPanel_GetClassName status=cleaned name=ClickPanel_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404da070, ClickPanel_GetClassName, "ClickPanel")
-// @decomp va=0x1404e1e00 symbol=RotatingProgressBar_GetClassName status=matched name=RotatingProgressBar_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404e1e00 symbol=RotatingProgressBar_GetClassName status=cleaned name=RotatingProgressBar_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404e1e00, RotatingProgressBar_GetClassName, "RotatingProgressBar")
-// @decomp va=0x1404e28a0 symbol=ScalableImagePanel_GetClassName status=matched name=ScalableImagePanel_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404e28a0 symbol=ScalableImagePanel_GetClassName status=cleaned name=ScalableImagePanel_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404e28a0, ScalableImagePanel_GetClassName, "ScalableImagePanel")
-// @decomp va=0x1404e50d0 symbol=ScrollBarSlider_GetClassName status=matched name=ScrollBarSlider_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404e50d0 symbol=ScrollBarSlider_GetClassName status=cleaned name=ScrollBarSlider_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404e50d0, ScrollBarSlider_GetClassName, "ScrollBarSlider")
-// @decomp va=0x1404e6160 symbol=SectionedListPanel_GetClassName status=matched name=SectionedListPanel_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404e6160 symbol=SectionedListPanel_GetClassName status=cleaned name=SectionedListPanel_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404e6160, SectionedListPanel_GetClassName, "SectionedListPanel")
-// @decomp va=0x1404e62a0 symbol=CSectionHeader_GetClassName status=matched name=CSectionHeader_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404e62a0 symbol=CSectionHeader_GetClassName status=cleaned name=CSectionHeader_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404e62a0, CSectionHeader_GetClassName, "CSectionHeader")
-// @decomp va=0x1404e6a40 symbol=CItemButton_GetClassName status=matched name=CItemButton_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404e6a40 symbol=CItemButton_GetClassName status=cleaned name=CItemButton_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404e6a40, CItemButton_GetClassName, "CItemButton")
-// @decomp va=0x1404ec5c0 symbol=Slider_GetClassName status=matched name=Slider_GetClassName subsys=vgui_and_input
+// @decomp va=0x1404ec5c0 symbol=Slider_GetClassName status=cleaned name=Slider_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1404ec5c0, Slider_GetClassName, "Slider")
-// @decomp va=0x1405018c0 symbol=ToggleButton_GetClassName status=matched name=ToggleButton_GetClassName subsys=vgui_and_input
+// @decomp va=0x1405018c0 symbol=ToggleButton_GetClassName status=cleaned name=ToggleButton_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1405018c0, ToggleButton_GetClassName, "ToggleButton")
-// @decomp va=0x140503930 symbol=TreeNodeText_GetClassName status=matched name=TreeNodeText_GetClassName subsys=vgui_and_input
+// @decomp va=0x140503930 symbol=TreeNodeText_GetClassName status=cleaned name=TreeNodeText_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x140503930, TreeNodeText_GetClassName, "TreeNodeText")
-// @decomp va=0x140504850 symbol=TreeNodeDropPanel_GetClassName status=matched name=TreeNodeDropPanel_GetClassName subsys=vgui_and_input
+// @decomp va=0x140504850 symbol=TreeNodeDropPanel_GetClassName status=cleaned name=TreeNodeDropPanel_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x140504850, TreeNodeDropPanel_GetClassName, "TreeNodeDropPanel")
-// @decomp va=0x1405049c0 symbol=TreeNode_GetClassName status=matched name=TreeNode_GetClassName subsys=vgui_and_input
+// @decomp va=0x1405049c0 symbol=TreeNode_GetClassName status=cleaned name=TreeNode_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x1405049c0, TreeNode_GetClassName, "TreeNode")
-// @decomp va=0x14050bf20 symbol=MenuSeparator_GetClassName status=matched name=MenuSeparator_GetClassName subsys=vgui_and_input
+// @decomp va=0x14050bf20 symbol=MenuSeparator_GetClassName status=cleaned name=MenuSeparator_GetClassName subsys=vgui_and_input
 DEFINE_GET_CLASS_NAME(0x14050bf20, MenuSeparator_GetClassName, "MenuSeparator")
 
 // ---------------------------------------------------------------------------
 // GetDataMap vfuncs (28B each) + map lookup helpers (30B each)
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x140489ec0 symbol=Panel_LookupDataMap status=matched name=ImguiDevMenu_Rm subsys=vgui_and_input
+// @decomp va=0x140489ec0 symbol=Panel_LookupDataMap status=cleaned name=ImguiDevMenu_Rm subsys=vgui_and_input
 vgui::PanelMapData3* Panel_LookupDataMap(const char* name) {
     return Panel_FindDataMap3(Panel_GetDataMapMgr3(), name);
 }
 
-// @decomp va=0x1404d47e0 symbol=Panel_LookupMessageMap status=matched name=ImguiDevMenu_Rm subsys=vgui_and_input
+// @decomp va=0x1404d47e0 symbol=Panel_LookupMessageMap status=cleaned name=ImguiDevMenu_Rm subsys=vgui_and_input
 vgui::PanelMap3* Panel_LookupMessageMap(const char* name) {
     return Panel_FindMsgMap3(Panel_GetMsgMapMgr3(), name);
 }
 
-// @decomp va=0x1404d4860 symbol=Panel_LookupKeyBindMap status=matched name=ImguiDevMenu_Rm subsys=vgui_and_input
+// @decomp va=0x1404d4860 symbol=Panel_LookupKeyBindMap status=cleaned name=ImguiDevMenu_Rm subsys=vgui_and_input
 vgui::PanelMap3* Panel_LookupKeyBindMap(const char* name) {
     return Panel_FindKbMap3(Panel_GetKbMapMgr3(), name);
 }
 
-// @decomp va=0x140482d60 symbol=AnalogBar_GetDataMap status=matched name=vgui::AnalogBar::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x140482d60 symbol=AnalogBar_GetDataMap status=cleaned name=vgui::AnalogBar::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(AnalogBar_GetDataMap, "AnalogBar")
-// @decomp va=0x140482e70 symbol=ContinuousAnalogBar_GetDataMap status=matched name=vgui::ContinuousAnalogBar::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x140482e70 symbol=ContinuousAnalogBar_GetDataMap status=cleaned name=vgui::ContinuousAnalogBar::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(ContinuousAnalogBar_GetDataMap, "ContinuousAnalogBar")
-// @decomp va=0x140483d30 symbol=AnimatingImagePanel_GetDataMap status=matched name=vgui::AnimatingImagePanel::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x140483d30 symbol=AnimatingImagePanel_GetDataMap status=cleaned name=vgui::AnimatingImagePanel::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(AnimatingImagePanel_GetDataMap, "AnimatingImagePanel")
-// @decomp va=0x140484700 symbol=AnimationController_GetDataMap status=matched name=vgui::AnimationController::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x140484700 symbol=AnimationController_GetDataMap status=cleaned name=vgui::AnimationController::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(AnimationController_GetDataMap, "AnimationController")
-// @decomp va=0x1404900d0 symbol=BuildModeDialog_GetDataMap status=matched name=vgui::BuildModeDialog::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404900d0 symbol=BuildModeDialog_GetDataMap status=cleaned name=vgui::BuildModeDialog::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(BuildModeDialog_GetDataMap, "BuildModeDialog")
-// @decomp va=0x1404901f0 symbol=CSmallTextEntry_GetDataMap status=matched name=CSmallTextEntry::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404901f0 symbol=CSmallTextEntry_GetDataMap status=cleaned name=CSmallTextEntry::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(CSmallTextEntry_GetDataMap, "CSmallTextEntry")
-// @decomp va=0x1404911c0 symbol=CBuildModeNavCombo_GetDataMap status=matched name=CBuildModeNavCombo::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404911c0 symbol=CBuildModeNavCombo_GetDataMap status=cleaned name=CBuildModeNavCombo::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(CBuildModeNavCombo_GetDataMap, "CBuildModeNavCombo")
-// @decomp va=0x140496ef0 symbol=Button_GetDataMap status=matched name=Button_GetDataMap subsys=vgui_and_input
+// @decomp va=0x140496ef0 symbol=Button_GetDataMap status=cleaned name=Button_GetDataMap subsys=vgui_and_input
 DEFINE_GET_DATAMAP(Button_GetDataMap, "Button")
-// @decomp va=0x14049b010 symbol=ComboBox_GetDataMap status=matched name=vgui::ComboBox::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x14049b010 symbol=ComboBox_GetDataMap status=cleaned name=vgui::ComboBox::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(ComboBox_GetDataMap, "ComboBox")
-// @decomp va=0x14049cab0 symbol=CControllerMap_GetDataMap status=matched name=CControllerMap::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x14049cab0 symbol=CControllerMap_GetDataMap status=cleaned name=CControllerMap::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(CControllerMap_GetDataMap, "CControllerMap")
-// @decomp va=0x14049dc80 symbol=CvarToggleCheckButton_GetDataMap status=matched name=CvarToggleCheckButton::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x14049dc80 symbol=CvarToggleCheckButton_GetDataMap status=cleaned name=CvarToggleCheckButton::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(CvarToggleCheckButton_GetDataMap, "CvarToggleCheckButton")
-// @decomp va=0x14049e2b0 symbol=Divider_GetDataMap status=matched name=vgui::Divider::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x14049e2b0 symbol=Divider_GetDataMap status=cleaned name=vgui::Divider::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(Divider_GetDataMap, "Divider")
-// @decomp va=0x1404a22a0 symbol=Frame_GetDataMap status=matched name=vgui::Frame::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404a22a0 symbol=Frame_GetDataMap status=cleaned name=vgui::Frame::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(Frame_GetDataMap, "Frame")
-// @decomp va=0x1404a35b0 symbol=FrameSystemButton_GetDataMap status=matched name=vgui::FrameSystemButton::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404a35b0 symbol=FrameSystemButton_GetDataMap status=cleaned name=vgui::FrameSystemButton::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(FrameSystemButton_GetDataMap, "FrameSystemButton")
-// @decomp va=0x1404a8250 symbol=GraphPanel_GetDataMap status=matched name=vgui::GraphPanel::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404a8250 symbol=GraphPanel_GetDataMap status=cleaned name=vgui::GraphPanel::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(GraphPanel_GetDataMap, "GraphPanel")
-// @decomp va=0x1404a9020 symbol=ImagePanel_GetDataMap status=matched name=vgui::ImagePanel::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404a9020 symbol=ImagePanel_GetDataMap status=cleaned name=vgui::ImagePanel::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(ImagePanel_GetDataMap, "ImagePanel")
-// @decomp va=0x1404aa500 symbol=CInlineEditPanel_GetDataMap status=matched name=CInlineEditPanel::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404aa500 symbol=CInlineEditPanel_GetDataMap status=cleaned name=CInlineEditPanel::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(CInlineEditPanel_GetDataMap, "CInlineEditPanel")
-// @decomp va=0x1404aa910 symbol=Label_GetDataMap status=matched name=vgui::Label::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404aa910 symbol=Label_GetDataMap status=cleaned name=vgui::Label::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(Label_GetDataMap, "Label")
-// @decomp va=0x1404ae460 symbol=ListPanel_GetDataMap status=matched name=vgui::ListPanel::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404ae460 symbol=ListPanel_GetDataMap status=cleaned name=vgui::ListPanel::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(ListPanel_GetDataMap, "ListPanel")
-// @decomp va=0x1404b7700 symbol=ListViewPanel_GetDataMap status=matched name=vgui::ListViewPanel::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404b7700 symbol=ListViewPanel_GetDataMap status=cleaned name=vgui::ListViewPanel::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(ListViewPanel_GetDataMap, "ListViewPanel")
-// @decomp va=0x1404b7810 symbol=ListViewItem_GetDataMap status=matched name=vgui::ListViewItem::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404b7810 symbol=ListViewItem_GetDataMap status=cleaned name=vgui::ListViewItem::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(ListViewItem_GetDataMap, "ListViewItem")
-// @decomp va=0x1404bb510 symbol=MenuButton_GetDataMap status=matched name=vgui::MenuButton::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404bb510 symbol=MenuButton_GetDataMap status=cleaned name=vgui::MenuButton::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(MenuButton_GetDataMap, "MenuButton")
-// @decomp va=0x1404bdc30 symbol=GuiMessageBox_GetDataMap status=matched name=vgui::GuiMessageBox::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404bdc30 symbol=GuiMessageBox_GetDataMap status=cleaned name=vgui::GuiMessageBox::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(GuiMessageBox_GetDataMap, "GuiMessageBox")
-// @decomp va=0x1404bef20 symbol=CDragDropHelperPanel_GetDataMap status=matched name=CDragDropHelperPanel::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404bef20 symbol=CDragDropHelperPanel_GetDataMap status=cleaned name=CDragDropHelperPanel::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(CDragDropHelperPanel_GetDataMap, "CDragDropHelperPanel")
-// @decomp va=0x1404d6360 symbol=PanelListPanel_GetDataMap status=matched name=vgui::PanelListPanel::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404d6360 symbol=PanelListPanel_GetDataMap status=cleaned name=vgui::PanelListPanel::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(PanelListPanel_GetDataMap, "PanelListPanel")
-// @decomp va=0x1404d7a00 symbol=ProgressBar_GetDataMap status=matched name=vgui::ProgressBar::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404d7a00 symbol=ProgressBar_GetDataMap status=cleaned name=vgui::ProgressBar::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(ProgressBar_GetDataMap, "ProgressBar")
-// @decomp va=0x1404d7b10 symbol=ContinuousProgressBar_GetDataMap status=matched name=vgui::ContinuousProgressBar::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404d7b10 symbol=ContinuousProgressBar_GetDataMap status=cleaned name=vgui::ContinuousProgressBar::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(ContinuousProgressBar_GetDataMap, "ContinuousProgressBar")
-// @decomp va=0x1404d85f0 symbol=QueryBox_GetDataMap status=matched name=vgui::QueryBox::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404d85f0 symbol=QueryBox_GetDataMap status=cleaned name=vgui::QueryBox::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(QueryBox_GetDataMap, "QueryBox")
-// @decomp va=0x1404d8b30 symbol=RadioButton_GetDataMap status=matched name=vgui::RadioButton::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404d8b30 symbol=RadioButton_GetDataMap status=cleaned name=vgui::RadioButton::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(RadioButton_GetDataMap, "RadioButton")
-// @decomp va=0x1404d9c80 symbol=RichTextCommon_GetDataMap status=matched name=vgui::RichTextCommon::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404d9c80 symbol=RichTextCommon_GetDataMap status=cleaned name=vgui::RichTextCommon::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(RichTextCommon_GetDataMap, "RichTextCommon")
-// @decomp va=0x1404d9dc0 symbol=RichText_GetDataMap status=matched name=vgui::RichText::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404d9dc0 symbol=RichText_GetDataMap status=cleaned name=vgui::RichText::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(RichText_GetDataMap, "RichText")
-// @decomp va=0x1404d9ed0 symbol=RichTextThreadSafe_GetDataMap status=matched name=vgui::RichTextThreadSafe::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404d9ed0 symbol=RichTextThreadSafe_GetDataMap status=cleaned name=vgui::RichTextThreadSafe::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(RichTextThreadSafe_GetDataMap, "RichTextThreadSafe")
-// @decomp va=0x1404d9fe0 symbol=ClickPanel_GetDataMap status=matched name=vgui::ClickPanel::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404d9fe0 symbol=ClickPanel_GetDataMap status=cleaned name=vgui::ClickPanel::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(ClickPanel_GetDataMap, "ClickPanel")
-// @decomp va=0x1404e1d70 symbol=RotatingProgressBar_GetDataMap status=matched name=vgui::RotatingProgressBar::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404e1d70 symbol=RotatingProgressBar_GetDataMap status=cleaned name=vgui::RotatingProgressBar::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(RotatingProgressBar_GetDataMap, "RotatingProgressBar")
-// @decomp va=0x1404e2810 symbol=ScalableImagePanel_GetDataMap status=matched name=vgui::ScalableImagePanel::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404e2810 symbol=ScalableImagePanel_GetDataMap status=cleaned name=vgui::ScalableImagePanel::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(ScalableImagePanel_GetDataMap, "ScalableImagePanel")
-// @decomp va=0x1404e60d0 symbol=SectionedListPanel_GetDataMap status=matched name=vgui::SectionedListPanel::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404e60d0 symbol=SectionedListPanel_GetDataMap status=cleaned name=vgui::SectionedListPanel::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(SectionedListPanel_GetDataMap, "SectionedListPanel")
-// @decomp va=0x1404e6210 symbol=CSectionHeader_GetDataMap status=matched name=vgui::CSectionHeader::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404e6210 symbol=CSectionHeader_GetDataMap status=cleaned name=vgui::CSectionHeader::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(CSectionHeader_GetDataMap, "CSectionHeader")
-// @decomp va=0x1404e69b0 symbol=CItemButton_GetDataMap status=matched name=vgui::CItemButton::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1404e69b0 symbol=CItemButton_GetDataMap status=cleaned name=vgui::CItemButton::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(CItemButton_GetDataMap, "CItemButton")
-// @decomp va=0x140501830 symbol=ToggleButton_GetDataMap status=matched name=vgui::ToggleButton::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x140501830 symbol=ToggleButton_GetDataMap status=cleaned name=vgui::ToggleButton::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(ToggleButton_GetDataMap, "ToggleButton")
-// @decomp va=0x1405038a0 symbol=TreeNodeText_GetDataMap status=matched name=vgui::TreeNodeText::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1405038a0 symbol=TreeNodeText_GetDataMap status=cleaned name=vgui::TreeNodeText::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(TreeNodeText_GetDataMap, "TreeNodeText")
-// @decomp va=0x1405047c0 symbol=TreeNodeDropPanel_GetDataMap status=matched name=vgui::TreeNodeDropPanel::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x1405047c0 symbol=TreeNodeDropPanel_GetDataMap status=cleaned name=vgui::TreeNodeDropPanel::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(TreeNodeDropPanel_GetDataMap, "TreeNodeDropPanel")
-// @decomp va=0x140504930 symbol=TreeNode_GetDataMap status=matched name=vgui::TreeNode::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x140504930 symbol=TreeNode_GetDataMap status=cleaned name=vgui::TreeNode::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(TreeNode_GetDataMap, "TreeNode")
-// @decomp va=0x14050a6d0 symbol=CTreeViewListControl_GetDataMap status=matched name=vgui::CTreeViewListControl::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x14050a6d0 symbol=CTreeViewListControl_GetDataMap status=cleaned name=vgui::CTreeViewListControl::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(CTreeViewListControl_GetDataMap, "CTreeViewListControl")
-// @decomp va=0x14050b6f0 symbol=URLLabel_GetDataMap status=matched name=vgui::URLLabel::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x14050b6f0 symbol=URLLabel_GetDataMap status=cleaned name=vgui::URLLabel::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(URLLabel_GetDataMap, "URLLabel")
-// @decomp va=0x14050be90 symbol=MenuSeparator_GetDataMap status=matched name=vgui::MenuSeparator::vfunc_35 subsys=vgui_and_input
+// @decomp va=0x14050be90 symbol=MenuSeparator_GetDataMap status=cleaned name=vgui::MenuSeparator::vfunc_35 subsys=vgui_and_input
 DEFINE_GET_DATAMAP(MenuSeparator_GetDataMap, "MenuSeparator")
 
 // ---------------------------------------------------------------------------
 // Panel / control constructors (260B..528B)
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1404df850 symbol=RichText_Ctor status=matched name=RichText_Ctor subsys=vgui_and_input
+// @decomp va=0x1404df850 symbol=RichText_Ctor status=cleaned name=RichText_Ctor subsys=vgui_and_input
 vgui::PanelBase3* RichText_Ctor(vgui::PanelBase3* self, void* parent, const char* name) {
     RichTextCommon_Ctor3(self, parent, name);
     *(void**)self = &g_Vtbl_RichText3;
@@ -2043,7 +2043,7 @@ vgui::PanelBase3* RichText_Ctor(vgui::PanelBase3* self, void* parent, const char
     return self;
 }
 
-// @decomp va=0x1404aa5a0 symbol=CInlineEditPanel_Ctor status=matched name=CInlineEditPanel_Ctor subsys=vgui_and_input
+// @decomp va=0x1404aa5a0 symbol=CInlineEditPanel_Ctor status=cleaned name=CInlineEditPanel_Ctor subsys=vgui_and_input
 vgui::PanelBase3* CInlineEditPanel_Ctor(vgui::PanelBase3* self) {
     Panel_Ctor3(self, nullptr, "InlineEditPanel");
     *(void**)self = &g_Vtbl_InlineEditPanel3;
@@ -2051,7 +2051,7 @@ vgui::PanelBase3* CInlineEditPanel_Ctor(vgui::PanelBase3* self) {
     return self;
 }
 
-// @decomp va=0x140501920 symbol=ToggleButton_Ctor status=matched name=ToggleButton_Ctor subsys=vgui_and_input
+// @decomp va=0x140501920 symbol=ToggleButton_Ctor status=cleaned name=ToggleButton_Ctor subsys=vgui_and_input
 vgui::ToggleButton3* ToggleButton_Ctor(vgui::ToggleButton3* self, void* parent, const char* name, const char* text) {
     Button_Ctor3(self, parent, name, text, nullptr, nullptr);
     *(void**)self = &g_Vtbl_ToggleButton3;
@@ -2061,7 +2061,7 @@ vgui::ToggleButton3* ToggleButton_Ctor(vgui::ToggleButton3* self, void* parent, 
     return self;
 }
 
-// @decomp va=0x1404dfc70 symbol=RichTextThreadSafe_Ctor status=matched name=RichTextThreadSafe_Ctor subsys=vgui_and_input
+// @decomp va=0x1404dfc70 symbol=RichTextThreadSafe_Ctor status=cleaned name=RichTextThreadSafe_Ctor subsys=vgui_and_input
 vgui::RichTextThreadSafe3* RichTextThreadSafe_Ctor(vgui::RichTextThreadSafe3* self) {
     RichTextCommon_Ctor3(self, nullptr, nullptr);
     *(void**)self = &g_Vtbl_RichTextThreadSafe3;
@@ -2072,7 +2072,7 @@ vgui::RichTextThreadSafe3* RichTextThreadSafe_Ctor(vgui::RichTextThreadSafe3* se
     return self;
 }
 
-// @decomp va=0x140491260 symbol=CBuildModeNavCombo_Ctor status=matched name=CBuildModeNavCombo_Ctor subsys=vgui_and_input
+// @decomp va=0x140491260 symbol=CBuildModeNavCombo_Ctor status=cleaned name=CBuildModeNavCombo_Ctor subsys=vgui_and_input
 vgui::NavCombo3* CBuildModeNavCombo_Ctor(vgui::NavCombo3* self, void* parent, void* a, void* b, void* c, bool flag, void* target) {
     ComboBox_Ctor3(self, parent, nullptr, 15, false);
     *(void**)self = &g_Vtbl_NavCombo3;
@@ -2087,7 +2087,7 @@ vgui::NavCombo3* CBuildModeNavCombo_Ctor(vgui::NavCombo3* self, void* parent, vo
 // Clean zero-blocker VGUI control methods
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1404c6fd0 symbol=Panel_PostTwoArgMsgInt1 status=matched name=Panel_PostTwoArgMsgInt1 subsys=vgui_and_input
+// @decomp va=0x1404c6fd0 symbol=Panel_PostTwoArgMsgInt1 status=cleaned name=Panel_PostTwoArgMsgInt1 subsys=vgui_and_input
 void Panel_PostTwoArgMsgInt1(void* self, int a1, int a2) {
     void* kv = ((vgui::IKeyValuesAllocFree3*)&g_KVHolderCtrl3)->AllocKeyValuesMemory(0x50);
     if (kv) {
@@ -2096,7 +2096,7 @@ void Panel_PostTwoArgMsgInt1(void* self, int a1, int a2) {
     Panel_PostActionSignal3(self, kv);
 }
 
-// @decomp va=0x1404c7050 symbol=Panel_PostTwoArgMsgInt2 status=matched name=Panel_PostTwoArgMsgInt2 subsys=vgui_and_input
+// @decomp va=0x1404c7050 symbol=Panel_PostTwoArgMsgInt2 status=cleaned name=Panel_PostTwoArgMsgInt2 subsys=vgui_and_input
 void Panel_PostTwoArgMsgInt2(void* self, int a1, int a2) {
     void* kv = ((vgui::IKeyValuesAllocFree3*)&g_KVHolderCtrl3)->AllocKeyValuesMemory(0x50);
     if (kv) {
@@ -2105,7 +2105,7 @@ void Panel_PostTwoArgMsgInt2(void* self, int a1, int a2) {
     Panel_PostActionSignal3(self, kv);
 }
 
-// @decomp va=0x140498ef0 symbol=Button_SetCommand status=matched name=Button_SetCommand subsys=vgui_and_input
+// @decomp va=0x140498ef0 symbol=Button_SetCommand status=cleaned name=Button_SetCommand subsys=vgui_and_input
 void Button_SetCommand(vgui::Button3* self, void* kv) {
     void* old = self->m_pActionMsg;
     if (old) {
@@ -2115,7 +2115,7 @@ void Button_SetCommand(vgui::Button3* self, void* kv) {
     self->m_pActionMsg = kv;
 }
 
-// @decomp va=0x1404beb30 symbol=GuiMessageBox_SetCommand status=matched name=vgui::GuiMessageBox::vfunc_309 subsys=vgui_and_input
+// @decomp va=0x1404beb30 symbol=GuiMessageBox_SetCommand status=cleaned name=vgui::GuiMessageBox::vfunc_309 subsys=vgui_and_input
 void GuiMessageBox_SetCommand(vgui::GuiMsgBoxCmd3* self, void* kv) {
     void* old = self->m_pCmd3d8;
     if (old) {
@@ -2125,7 +2125,7 @@ void GuiMessageBox_SetCommand(vgui::GuiMsgBoxCmd3* self, void* kv) {
     self->m_pCmd3d8 = kv;
 }
 
-// @decomp va=0x14050abd0 symbol=CTreeViewListControl_SetColumnInfo status=matched name=vgui::CTreeViewListControl::vfunc_244 subsys=vgui_and_input
+// @decomp va=0x14050abd0 symbol=CTreeViewListControl_SetColumnInfo status=cleaned name=vgui::CTreeViewListControl::vfunc_244 subsys=vgui_and_input
 void CTreeViewListControl_SetColumnInfo(vgui::ITreeListCtrl3* self, int col, const char* name, int width, int flags) {
     if (col < 0 || col >= self->m_nColCount2a0) {
         return;
@@ -2137,7 +2137,7 @@ void CTreeViewListControl_SetColumnInfo(vgui::ITreeListCtrl3* self, int col, con
     self->InvalidateLayout(false, false);
 }
 
-// @decomp va=0x140480cd0 symbol=DLList_InsertAfter status=matched name=DLList_InsertAfter subsys=vgui_and_input
+// @decomp va=0x140480cd0 symbol=DLList_InsertAfter status=cleaned name=DLList_InsertAfter subsys=vgui_and_input
 void DLList_InsertAfter(vgui::DLList3* self, vgui::DLNode3* after, vgui::DLNode3* node) {
     DLList_UnlinkCtrl3(self, node);
     node->m_pPrev = after;
@@ -2159,7 +2159,7 @@ void DLList_InsertAfter(vgui::DLList3* self, vgui::DLNode3* after, vgui::DLNode3
     self->m_nCount++;
 }
 
-// @decomp va=0x140481160 symbol=RBTree_Leftmost status=matched name=RBTree_Leftmost subsys=vgui_and_input
+// @decomp va=0x140481160 symbol=RBTree_Leftmost status=cleaned name=RBTree_Leftmost subsys=vgui_and_input
 u16 RBTree_Leftmost(vgui::RBTreeObj3* self) {
     u16 cur = self->m_wRoot20;
     while (*RBTree_GetNodeCtrl3(self, cur) != 0xffff) {
@@ -2172,13 +2172,13 @@ u16 RBTree_Leftmost(vgui::RBTreeObj3* self) {
 // Additional clean VGUI control & property methods (35B..76B)
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1404a05b0 symbol=EditablePanel_SetDialogVariableWStr status=matched name=EditablePanel_SetDialogVariableWStr subsys=vgui_and_input
+// @decomp va=0x1404a05b0 symbol=EditablePanel_SetDialogVariableWStr status=cleaned name=EditablePanel_SetDialogVariableWStr subsys=vgui_and_input
 void EditablePanel_SetDialogVariableWStr(void* self, const char* varName, const u16* val) {
     KV_SetWStringCtrl3(EditablePanel_GetDialogVars3(self), varName, val);
     EditablePanel_OnDialogVarsChanged3(self);
 }
 
-// @decomp va=0x1404e19a0 symbol=UtlVec16_AddToTail status=matched name=UtlVec16_AddToTail subsys=vgui_and_input
+// @decomp va=0x1404e19a0 symbol=UtlVec16_AddToTail status=cleaned name=UtlVec16_AddToTail subsys=vgui_and_input
 int UtlVec16_AddToTail(vgui::UtlVec16Add3* self, const u16* pVal) {
     int idx = self->m_nCount18;
     UtlVec16_GrowCtrl3(self, 1);
@@ -2186,7 +2186,7 @@ int UtlVec16_AddToTail(vgui::UtlVec16Add3* self, const u16* pVal) {
     return idx;
 }
 
-// @decomp va=0x1404c60f0 symbol=Panel_SetBuildModeId status=matched name=Panel_SetBuildModeId subsys=vgui_and_input
+// @decomp va=0x1404c60f0 symbol=Panel_SetBuildModeId status=cleaned name=Panel_SetBuildModeId subsys=vgui_and_input
 void Panel_SetBuildModeId(vgui::IPanelName3* self, int id) {
     if (self->GetNameC0()) {
         Panel_RegisterBuildIdCtrl3(id, self);
@@ -2194,14 +2194,14 @@ void Panel_SetBuildModeId(vgui::IPanelName3* self, int id) {
     self->m_nField60 = id;
 }
 
-// @decomp va=0x14049a1d0 symbol=CheckButton_GetContentSize status=matched name=CheckButton_GetContentSize subsys=vgui_and_input
+// @decomp va=0x14049a1d0 symbol=CheckButton_GetContentSize status=cleaned name=CheckButton_GetContentSize subsys=vgui_and_input
 void CheckButton_GetContentSize(vgui::ICheckBtnSize3* self, int& w, int& h) {
     self->GetContentSize(w, h);
     w += 8;
     h += 8;
 }
 
-// @decomp va=0x1404ea380 symbol=SectionedListPanel_SetSectionMinimumHeight status=matched name=vgui::SectionedListPanel::vfunc_243 subsys=vgui_and_input
+// @decomp va=0x1404ea380 symbol=SectionedListPanel_SetSectionMinimumHeight status=cleaned name=vgui::SectionedListPanel::vfunc_243 subsys=vgui_and_input
 void SectionedListPanel_SetSectionMinimumHeight(vgui::SecListV243_3* self, int sec, int minH) {
     if (sec < 0 || sec >= self->m_nSecCount2b0) {
         return;
@@ -2209,7 +2209,7 @@ void SectionedListPanel_SetSectionMinimumHeight(vgui::SecListV243_3* self, int s
     *(int*)(self->m_pSecs298[sec].m_pHdr08 + 0x320) = minH;
 }
 
-// @decomp va=0x14049c6d0 symbol=NavCombo_OnKillFocus status=matched name=CBuildModeNavCombo::vfunc_103 subsys=vgui_and_input
+// @decomp va=0x14049c6d0 symbol=NavCombo_OnKillFocus status=cleaned name=CBuildModeNavCombo::vfunc_103 subsys=vgui_and_input
 void NavCombo_OnKillFocus(vgui::IComboPopup3* self) {
     TextEntry_OnKillFocusCombo3(self);
     self->ShowMenu();
@@ -2220,122 +2220,122 @@ void NavCombo_OnKillFocus(vgui::IComboPopup3* self) {
 // Crisp small getters, setters, flag toggles, and bounds helpers (8B..38B)
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x140484640 symbol=AnimatingImagePanel_StartAnimation status=matched name=vgui::AnimatingImagePanel::vfunc_241 subsys=vgui_and_input
+// @decomp va=0x140484640 symbol=AnimatingImagePanel_StartAnimation status=cleaned name=vgui::AnimatingImagePanel::vfunc_241 subsys=vgui_and_input
 void AnimatingImagePanel_StartAnimation(vgui::AnimatingImagePanel3* self) { self->m_bAnimRunning = true; }
 
-// @decomp va=0x140484650 symbol=AnimatingImagePanel_StopAnimation status=matched name=vgui::AnimatingImagePanel::vfunc_242 subsys=vgui_and_input
+// @decomp va=0x140484650 symbol=AnimatingImagePanel_StopAnimation status=cleaned name=vgui::AnimatingImagePanel::vfunc_242 subsys=vgui_and_input
 void AnimatingImagePanel_StopAnimation(vgui::AnimatingImagePanel3* self) { self->m_bAnimRunning = false; }
 
-// @decomp va=0x14048bee0 symbol=BuildGroup_GetResourceName status=matched name=vgui::BuildGroup::vfunc_14 subsys=vgui_and_input
+// @decomp va=0x14048bee0 symbol=BuildGroup_GetResourceName status=cleaned name=vgui::BuildGroup::vfunc_14 subsys=vgui_and_input
 u8* BuildGroup_GetResourceName(vgui::BuildGroup3* self) { return self->m_szResourceName; }
 
-// @decomp va=0x14048bef0 symbol=BuildGroup_IsEnabled status=matched name=vgui::BuildGroup::vfunc_17 subsys=vgui_and_input
+// @decomp va=0x14048bef0 symbol=BuildGroup_IsEnabled status=cleaned name=vgui::BuildGroup::vfunc_17 subsys=vgui_and_input
 bool BuildGroup_IsEnabled(vgui::BuildGroup3* self) { return self->m_bEnabled; }
 
-// @decomp va=0x14048fe20 symbol=BuildGroup_SetField90 status=matched name=vgui::BuildGroup::vfunc_9 subsys=vgui_and_input
+// @decomp va=0x14048fe20 symbol=BuildGroup_SetField90 status=cleaned name=vgui::BuildGroup::vfunc_9 subsys=vgui_and_input
 void BuildGroup_SetField90(vgui::BuildGroup3* self, void* p) { self->m_pField90 = p; }
 
-// @decomp va=0x14048fe30 symbol=BuildGroup_GetField90 status=matched name=BuildGroup_GetField90 subsys=vgui_and_input
+// @decomp va=0x14048fe30 symbol=BuildGroup_GetField90 status=cleaned name=BuildGroup_GetField90 subsys=vgui_and_input
 void* BuildGroup_GetField90(vgui::BuildGroup3* self) { return self->m_pField90; }
 
-// @decomp va=0x140490170 symbol=NavCombo_GetField770 status=matched name=CBuildModeNavCombo::vfunc_346 subsys=vgui_and_input
+// @decomp va=0x140490170 symbol=NavCombo_GetField770 status=cleaned name=CBuildModeNavCombo::vfunc_346 subsys=vgui_and_input
 void* NavCombo_GetField770(vgui::NavCombo3* self) { return self->m_pField770; }
 
-// @decomp va=0x140498f60 symbol=Button_GetCommand status=matched name=Button_GetCommand subsys=vgui_and_input
+// @decomp va=0x140498f60 symbol=Button_GetCommand status=cleaned name=Button_GetCommand subsys=vgui_and_input
 void* Button_GetCommand(vgui::Button3* self) { return self->m_pActionMsg; }
 
-// @decomp va=0x1404ab610 symbol=Label_SetMnemonic status=matched name=Label_SetMnemonic subsys=vgui_and_input
+// @decomp va=0x1404ab610 symbol=Label_SetMnemonic status=cleaned name=Label_SetMnemonic subsys=vgui_and_input
 void Label_SetMnemonic(vgui::Label3* self, u16 w) { self->m_wMnemonic = w; }
 
-// @decomp va=0x1404ab620 symbol=Label_GetMnemonic status=matched name=Label_GetMnemonic subsys=vgui_and_input
+// @decomp va=0x1404ab620 symbol=Label_GetMnemonic status=cleaned name=Label_GetMnemonic subsys=vgui_and_input
 u16 Label_GetMnemonic(vgui::Label3* self) { return self->m_wMnemonic; }
 
-// @decomp va=0x1404ac480 symbol=Label_GetTextImage status=matched name=Label_GetTextImage subsys=vgui_and_input
+// @decomp va=0x1404ac480 symbol=Label_GetTextImage status=cleaned name=Label_GetTextImage subsys=vgui_and_input
 u8* Label_GetTextImage(vgui::Label3* self) { return self->m_pTextImage; }
 
-// @decomp va=0x1404b3f30 symbol=ListPanel_OnCursorEntered status=matched name=vgui::ListPanel::vfunc_108 subsys=vgui_and_input
+// @decomp va=0x1404b3f30 symbol=ListPanel_OnCursorEntered status=cleaned name=vgui::ListPanel::vfunc_108 subsys=vgui_and_input
 void ListPanel_OnCursorEntered(vgui::ListPanel3* self) { self->m_bMouseDown = true; }
 
-// @decomp va=0x1404c37a0 symbol=Panel_GetStaticDataC37A0 status=matched name=Panel_GetStaticDataC37A0 subsys=vgui_and_input
+// @decomp va=0x1404c37a0 symbol=Panel_GetStaticDataC37A0 status=cleaned name=Panel_GetStaticDataC37A0 subsys=vgui_and_input
 u8* Panel_GetStaticDataC37A0() { return g_StaticPanelDataC37A0; }
 
-// @decomp va=0x1404c8640 symbol=Panel_GetFlag102 status=matched name=Panel_GetFlag102 subsys=vgui_and_input
+// @decomp va=0x1404c8640 symbol=Panel_GetFlag102 status=cleaned name=Panel_GetFlag102 subsys=vgui_and_input
 bool Panel_GetFlag102(vgui::PanelBase3* self) { return self->m_bFlag102; }
 
-// @decomp va=0x1404cc580 symbol=Panel_GetDescriptionBase status=matched name=Panel_GetDescriptionBase subsys=vgui_and_input
+// @decomp va=0x1404cc580 symbol=Panel_GetDescriptionBase status=cleaned name=Panel_GetDescriptionBase subsys=vgui_and_input
 u8* Panel_GetDescriptionBase() { return g_StaticPanelDescCC580; }
 
-// @decomp va=0x1404cc690 symbol=Panel_GetStaticObjCC690 status=matched name=Panel_GetStaticObjCC690 subsys=vgui_and_input
+// @decomp va=0x1404cc690 symbol=Panel_GetStaticObjCC690 status=cleaned name=Panel_GetStaticObjCC690 subsys=vgui_and_input
 u8* Panel_GetStaticObjCC690() { return g_StaticPanelObjCC690; }
 
-// @decomp va=0x1404d02f0 symbol=Panel_IsDragEnabled status=matched name=Panel_IsDragEnabled subsys=vgui_and_input
+// @decomp va=0x1404d02f0 symbol=Panel_IsDragEnabled status=cleaned name=Panel_IsDragEnabled subsys=vgui_and_input
 u8 Panel_IsDragEnabled(vgui::PanelBase3* self) { return self->m_pDragDrop[0]; }
 
-// @decomp va=0x1404d0300 symbol=Panel_SetDropEnabled status=matched name=Panel_SetDropEnabled subsys=vgui_and_input
+// @decomp va=0x1404d0300 symbol=Panel_SetDropEnabled status=cleaned name=Panel_SetDropEnabled subsys=vgui_and_input
 void Panel_SetDropEnabled(vgui::PanelBase3* self, bool b) { self->m_pDragDrop[1] = b; }
 
-// @decomp va=0x1404d0310 symbol=Panel_SetDragFlag78 status=matched name=Panel_SetDragFlag78 subsys=vgui_and_input
+// @decomp va=0x1404d0310 symbol=Panel_SetDragFlag78 status=cleaned name=Panel_SetDragFlag78 subsys=vgui_and_input
 void Panel_SetDragFlag78(vgui::PanelBase3* self, bool b) { self->m_pDragDrop[0x78] = b; }
 
-// @decomp va=0x1404d0330 symbol=Panel_GetDragStartTolerance status=matched name=Panel_GetDragStartTolerance subsys=vgui_and_input
+// @decomp va=0x1404d0330 symbol=Panel_GetDragStartTolerance status=cleaned name=Panel_GetDragStartTolerance subsys=vgui_and_input
 int Panel_GetDragStartTolerance(vgui::PanelBase3* self) { return *(int*)(self->m_pDragDrop + 4); }
 
-// @decomp va=0x1404d0340 symbol=Panel_SetDragStartTolerance status=matched name=Panel_SetDragStartTolerance subsys=vgui_and_input
+// @decomp va=0x1404d0340 symbol=Panel_SetDragStartTolerance status=cleaned name=Panel_SetDragStartTolerance subsys=vgui_and_input
 void Panel_SetDragStartTolerance(vgui::PanelBase3* self, int v) { *(int*)(self->m_pDragDrop + 4) = v; }
 
-// @decomp va=0x1404ddb20 symbol=RichTextCommon_OnCursorEntered status=matched name=vgui::RichTextCommon::vfunc_108 subsys=vgui_and_input
+// @decomp va=0x1404ddb20 symbol=RichTextCommon_OnCursorEntered status=cleaned name=vgui::RichTextCommon::vfunc_108 subsys=vgui_and_input
 void RichTextCommon_OnCursorEntered(vgui::RichTextCommon3* self) { self->m_b301 = false; }
 
-// @decomp va=0x1404dde60 symbol=RichTextCommon_OnMouseCaptureLost status=matched name=vgui::RichTextCommon::vfunc_102 subsys=vgui_and_input
+// @decomp va=0x1404dde60 symbol=RichTextCommon_OnMouseCaptureLost status=cleaned name=vgui::RichTextCommon::vfunc_102 subsys=vgui_and_input
 void RichTextCommon_OnMouseCaptureLost(vgui::RichTextCommon3* self) { self->m_b300 = false; }
 
-// @decomp va=0x1404dee50 symbol=RichTextCommon_SetRuiFont0 status=matched name=vgui::RichTextCommon::vfunc_245 subsys=vgui_and_input
+// @decomp va=0x1404dee50 symbol=RichTextCommon_SetRuiFont0 status=cleaned name=vgui::RichTextCommon::vfunc_245 subsys=vgui_and_input
 void RichTextCommon_SetRuiFont0(vgui::RichTextCommon3* self, u16 f) { self->m_wRuiFont0 = f; }
 
-// @decomp va=0x1404dee60 symbol=RichTextCommon_SetRuiFont1 status=matched name=RichTextCommon_SetRuiFont1 subsys=vgui_and_input
+// @decomp va=0x1404dee60 symbol=RichTextCommon_SetRuiFont1 status=cleaned name=RichTextCommon_SetRuiFont1 subsys=vgui_and_input
 void RichTextCommon_SetRuiFont1(vgui::RichTextCommon3* self, u16 f) { self->m_wRuiFont1 = f; }
 
-// @decomp va=0x1404df830 symbol=RichTextCommon_GetFlag28c status=matched name=vgui::RichTextCommon::vfunc_277 subsys=vgui_and_input
+// @decomp va=0x1404df830 symbol=RichTextCommon_GetFlag28c status=cleaned name=vgui::RichTextCommon::vfunc_277 subsys=vgui_and_input
 bool RichTextCommon_GetFlag28c(vgui::RichTextCommon3* self) { return self->m_b28c; }
 
-// @decomp va=0x1404e49b0 symbol=ScrollBar_GetSlider status=matched name=vgui::ScrollBar::vfunc_250 subsys=vgui_and_input
+// @decomp va=0x1404e49b0 symbol=ScrollBar_GetSlider status=cleaned name=vgui::ScrollBar::vfunc_250 subsys=vgui_and_input
 void* ScrollBar_GetSlider(vgui::ScrollBar3* self) { return self->m_pSlider; }
 
-// @decomp va=0x1404e5420 symbol=ScrollBarSlider_IsVertical status=matched name=vgui::ScrollBarSlider::vfunc_241 subsys=vgui_and_input
+// @decomp va=0x1404e5420 symbol=ScrollBarSlider_IsVertical status=cleaned name=vgui::ScrollBarSlider::vfunc_241 subsys=vgui_and_input
 bool ScrollBarSlider_IsVertical(vgui::ScrollBarSlider3* self) { return self->m_bVertical; }
 
-// @decomp va=0x1404e5fb0 symbol=ScrollBarSlider_OnCursorEntered status=matched name=vgui::ScrollBarSlider::vfunc_108 subsys=vgui_and_input
+// @decomp va=0x1404e5fb0 symbol=ScrollBarSlider_OnCursorEntered status=cleaned name=vgui::ScrollBarSlider::vfunc_108 subsys=vgui_and_input
 void ScrollBarSlider_OnCursorEntered(vgui::ScrollBarSlider3* self) { self->m_bMouseOver = true; }
 
-// @decomp va=0x1404e5fc0 symbol=ScrollBarSlider_OnCursorExited status=matched name=vgui::ScrollBarSlider::vfunc_109 subsys=vgui_and_input
+// @decomp va=0x1404e5fc0 symbol=ScrollBarSlider_OnCursorExited status=cleaned name=vgui::ScrollBarSlider::vfunc_109 subsys=vgui_and_input
 void ScrollBarSlider_OnCursorExited(vgui::ScrollBarSlider3* self) { self->m_bMouseOver = false; }
 
-// @decomp va=0x1404eb480 symbol=SectionedListPanel_SetField290 status=matched name=vgui::SectionedListPanel::vfunc_267 subsys=vgui_and_input
+// @decomp va=0x1404eb480 symbol=SectionedListPanel_SetField290 status=cleaned name=vgui::SectionedListPanel::vfunc_267 subsys=vgui_and_input
 void SectionedListPanel_SetField290(vgui::SectionedListPanel3* self, void* p) { self->m_pField290 = p; }
 
-// @decomp va=0x1404ed250 symbol=Slider_ClearFlagBit3 status=matched name=vgui::Slider::vfunc_252 subsys=vgui_and_input
+// @decomp va=0x1404ed250 symbol=Slider_ClearFlagBit3 status=cleaned name=vgui::Slider::vfunc_252 subsys=vgui_and_input
 void Slider_ClearFlagBit3(vgui::Slider3* self) { self->m_nSliderFlags &= ~8u; }
 
-// @decomp va=0x1404bed80 symbol=GuiMessageBox_SetOkButtonVisible status=matched name=vgui::GuiMessageBox::vfunc_314 subsys=vgui_and_input
+// @decomp va=0x1404bed80 symbol=GuiMessageBox_SetOkButtonVisible status=cleaned name=vgui::GuiMessageBox::vfunc_314 subsys=vgui_and_input
 void GuiMessageBox_SetOkButtonVisible(vgui::GuiMessageBox3* self, bool b) {
     self->m_pOkButton->SetVisible(b);
     self->m_nMsgBoxFlags |= 1;
 }
 
-// @decomp va=0x14049c540 symbol=NavCombo_OnCursorEntered status=matched name=CBuildModeNavCombo::vfunc_108 subsys=vgui_and_input
+// @decomp va=0x14049c540 symbol=NavCombo_OnCursorEntered status=cleaned name=CBuildModeNavCombo::vfunc_108 subsys=vgui_and_input
 void NavCombo_OnCursorEntered(vgui::NavCombo3* self) {
     self->m_pSubPanel778->OnCursorEntered();
     TextEntry_OnCursorEntered3(self);
 }
 
-// @decomp va=0x140504520 symbol=TreeNodeText_OnKillFocus status=matched name=vgui::TreeNodeText::vfunc_104 subsys=vgui_and_input
+// @decomp va=0x140504520 symbol=TreeNodeText_OnKillFocus status=cleaned name=vgui::TreeNodeText::vfunc_104 subsys=vgui_and_input
 void TreeNodeText_OnKillFocus(vgui::TreeNodeText3* self) {
     TextEntry_OnKillFocus3(self);
     TreeNodeText_FinishEdit3(self, false);
     self->m_b791 = true;
 }
 
-// @decomp va=0x1404a3370 symbol=FrameButton_GetBorder status=matched name=vgui::FrameButton::vfunc_319 subsys=vgui_and_input
+// @decomp va=0x1404a3370 symbol=FrameButton_GetBorder status=cleaned name=vgui::FrameButton::vfunc_319 subsys=vgui_and_input
 void* FrameButton_GetBorder(vgui::FrameButton3* self, bool depressed) {
     if (self->m_bUseAltBorder) {
         return self->m_pBorder2;
@@ -2343,7 +2343,7 @@ void* FrameButton_GetBorder(vgui::FrameButton3* self, bool depressed) {
     return depressed ? self->m_pBorder1 : self->m_pBorder0;
 }
 
-// @decomp va=0x140498e30 symbol=Button_SetMouseClickEnabled status=matched name=Button_SetMouseClickEnabled subsys=vgui_and_input
+// @decomp va=0x140498e30 symbol=Button_SetMouseClickEnabled status=cleaned name=Button_SetMouseClickEnabled subsys=vgui_and_input
 void Button_SetMouseClickEnabled(vgui::Button3* self, int code, bool state) {
     if (state) {
         self->m_nMouseClickMask |= (1u << (code - 0x6c));
@@ -2352,23 +2352,23 @@ void Button_SetMouseClickEnabled(vgui::Button3* self, int code, bool state) {
     }
 }
 
-// @decomp va=0x140498e60 symbol=Button_IsMouseClickEnabled status=matched name=Button_IsMouseClickEnabled subsys=vgui_and_input
+// @decomp va=0x140498e60 symbol=Button_IsMouseClickEnabled status=cleaned name=Button_IsMouseClickEnabled subsys=vgui_and_input
 bool Button_IsMouseClickEnabled(vgui::Button3* self, int code) {
     return (self->m_nMouseClickMask & (1u << (code - 0x6c))) != 0;
 }
 
-// @decomp va=0x1404aca80 symbol=Label_SetImageBounds status=matched name=Label_SetImageBounds subsys=vgui_and_input
+// @decomp va=0x1404aca80 symbol=Label_SetImageBounds status=cleaned name=Label_SetImageBounds subsys=vgui_and_input
 void Label_SetImageBounds(vgui::Label3* self, int index, s16 x, s16 y) {
     self->m_pImages[index].m_nXPos = x;
     self->m_pImages[index].m_nYPos = y;
 }
 
-// @decomp va=0x1404acab0 symbol=Label_SetImageVisible status=matched name=Label_SetImageVisible subsys=vgui_and_input
+// @decomp va=0x1404acab0 symbol=Label_SetImageVisible status=cleaned name=Label_SetImageVisible subsys=vgui_and_input
 void Label_SetImageVisible(vgui::Label3* self, int index, bool vis) {
     self->m_pImages[index].m_bVisible = vis;
 }
 
-// @decomp va=0x1404ac930 symbol=Label_GetImageAtIndex status=matched name=Label_GetImageAtIndex subsys=vgui_and_input
+// @decomp va=0x1404ac930 symbol=Label_GetImageAtIndex status=cleaned name=Label_GetImageAtIndex subsys=vgui_and_input
 void* Label_GetImageAtIndex(vgui::Label3* self, int index) {
     if (index < 0 || index >= self->m_nImageCount) {
         return nullptr;
@@ -2376,31 +2376,31 @@ void* Label_GetImageAtIndex(vgui::Label3* self, int index) {
     return self->m_pImages[index].m_pImage;
 }
 
-// @decomp va=0x1404ac850 symbol=Label_ClearImages status=matched name=Label_ClearImages subsys=vgui_and_input
+// @decomp va=0x1404ac850 symbol=Label_ClearImages status=cleaned name=Label_ClearImages subsys=vgui_and_input
 void Label_ClearImages(vgui::Label3* self) {
     self->m_nImageCount = 0;
     self->m_nTextImageIdx = -1;
 }
 
-// @decomp va=0x1404ac350 symbol=Label_SetRuiFontSize status=matched name=Label_SetRuiFontSize subsys=vgui_and_input
+// @decomp va=0x1404ac350 symbol=Label_SetRuiFontSize status=cleaned name=Label_SetRuiFontSize subsys=vgui_and_input
 void Label_SetRuiFontSize(vgui::Label3* self, int sz) {
     self->m_nRuiFontSize304 = sz;
     *(int*)(self->m_pTextImage + 0x330) = sz;
 }
 
-// @decomp va=0x1404ac330 symbol=Label_SetRuiFont status=matched name=Label_SetRuiFont subsys=vgui_and_input
+// @decomp va=0x1404ac330 symbol=Label_SetRuiFont status=cleaned name=Label_SetRuiFont subsys=vgui_and_input
 void Label_SetRuiFont(vgui::Label3* self, u16 font) {
     self->m_wRuiFont300 = font;
     TextImage_SetRuiFont3(self->m_pTextImage, font);
 }
 
-// @decomp va=0x1404ab9c0 symbol=Label_GetContentOffset status=matched name=Label_GetContentOffset subsys=vgui_and_input
+// @decomp va=0x1404ab9c0 symbol=Label_GetContentOffset status=cleaned name=Label_GetContentOffset subsys=vgui_and_input
 void Label_GetContentOffset(vgui::Label3* self, int* x, int* y) {
     *x = self->m_nContentOffsetX;
     *y = self->m_nContentOffsetY;
 }
 
-// @decomp va=0x1404acad0 symbol=Label_SetAssociatedControl status=matched name=Label_SetAssociatedControl subsys=vgui_and_input
+// @decomp va=0x1404acad0 symbol=Label_SetAssociatedControl status=cleaned name=Label_SetAssociatedControl subsys=vgui_and_input
 void Label_SetAssociatedControl(vgui::Label3* self, void* ctrl) {
     if (ctrl != self) {
         VPanelHandle_Set3(&self->m_hAssociate, ctrl);
@@ -2409,52 +2409,52 @@ void Label_SetAssociatedControl(vgui::Label3* self, void* ctrl) {
     }
 }
 
-// @decomp va=0x1404c5a60 symbol=Panel_SetFlagBit13 status=matched name=Panel_SetFlagBit13 subsys=vgui_and_input
+// @decomp va=0x1404c5a60 symbol=Panel_SetFlagBit13 status=cleaned name=Panel_SetFlagBit13 subsys=vgui_and_input
 void Panel_SetFlagBit13(vgui::PanelBase3* self, bool b) {
     if (b) self->m_nFlags98 |= (1u << 13); else self->m_nFlags98 &= ~(1u << 13);
 }
 
-// @decomp va=0x1404c6200 symbol=Panel_SetFlagBit10 status=matched name=Panel_SetFlagBit10 subsys=vgui_and_input
+// @decomp va=0x1404c6200 symbol=Panel_SetFlagBit10 status=cleaned name=Panel_SetFlagBit10 subsys=vgui_and_input
 void Panel_SetFlagBit10(vgui::PanelBase3* self, bool b) {
     if (b) self->m_nFlags98 |= (1u << 10); else self->m_nFlags98 &= ~(1u << 10);
 }
 
-// @decomp va=0x1404c5060 symbol=Panel_SetFlagBit6 status=matched name=Panel_SetFlagBit6 subsys=vgui_and_input
+// @decomp va=0x1404c5060 symbol=Panel_SetFlagBit6 status=cleaned name=Panel_SetFlagBit6 subsys=vgui_and_input
 void Panel_SetFlagBit6(vgui::PanelBase3* self, bool b) {
     if (b) self->m_nFlags98 |= 0x40u; else self->m_nFlags98 &= ~0x40u;
 }
 
-// @decomp va=0x1404c8af0 symbol=Panel_SetFlagBit2 status=matched name=Panel_SetFlagBit2 subsys=vgui_and_input
+// @decomp va=0x1404c8af0 symbol=Panel_SetFlagBit2 status=cleaned name=Panel_SetFlagBit2 subsys=vgui_and_input
 void Panel_SetFlagBit2(vgui::PanelBase3* self, bool b) {
     if (b) self->m_nFlags98 |= 4u; else self->m_nFlags98 &= ~4u;
 }
 
-// @decomp va=0x1404c8b10 symbol=Panel_SetFlagBit3 status=matched name=Panel_SetFlagBit3 subsys=vgui_and_input
+// @decomp va=0x1404c8b10 symbol=Panel_SetFlagBit3 status=cleaned name=Panel_SetFlagBit3 subsys=vgui_and_input
 void Panel_SetFlagBit3(vgui::PanelBase3* self, bool b) {
     if (b) self->m_nFlags98 |= 8u; else self->m_nFlags98 &= ~8u;
 }
 
-// @decomp va=0x1404c8b40 symbol=Panel_SetFlagBit4 status=matched name=Panel_SetFlagBit4 subsys=vgui_and_input
+// @decomp va=0x1404c8b40 symbol=Panel_SetFlagBit4 status=cleaned name=Panel_SetFlagBit4 subsys=vgui_and_input
 void Panel_SetFlagBit4(vgui::PanelBase3* self, bool b) {
     if (b) self->m_nFlags98 |= 0x10u; else self->m_nFlags98 &= ~0x10u;
 }
 
-// @decomp va=0x1404c8b60 symbol=Panel_SetFlagBit5 status=matched name=Panel_SetFlagBit5 subsys=vgui_and_input
+// @decomp va=0x1404c8b60 symbol=Panel_SetFlagBit5 status=cleaned name=Panel_SetFlagBit5 subsys=vgui_and_input
 void Panel_SetFlagBit5(vgui::PanelBase3* self, bool b) {
     if (b) self->m_nFlags98 |= 0x20u; else self->m_nFlags98 &= ~0x20u;
 }
 
-// @decomp va=0x1404c6140 symbol=Panel_HasValidAlpha3c0 status=matched name=Panel_HasValidAlpha3c0 subsys=vgui_and_input
+// @decomp va=0x1404c6140 symbol=Panel_HasValidAlpha3c0 status=cleaned name=Panel_HasValidAlpha3c0 subsys=vgui_and_input
 bool Panel_HasValidAlpha3c0(vgui::PanelBase3* self) {
     return self->GetAlpha3c0() != -1;
 }
 
-// @decomp va=0x1404c93a0 symbol=Panel_IsCursorNone status=matched name=Panel_IsCursorNone subsys=vgui_and_input
+// @decomp va=0x1404c93a0 symbol=Panel_IsCursorNone status=cleaned name=Panel_IsCursorNone subsys=vgui_and_input
 bool Panel_IsCursorNone(vgui::PanelBase3* self) {
     return self->GetCursor() == 0;
 }
 
-// @decomp va=0x1404d8aa0 symbol=QueryBox_OnKeyCodeTyped status=matched name=vgui::QueryBox::vfunc_129 subsys=vgui_and_input
+// @decomp va=0x1404d8aa0 symbol=QueryBox_OnKeyCodeTyped status=cleaned name=vgui::QueryBox::vfunc_129 subsys=vgui_and_input
 void QueryBox_OnKeyCodeTyped(vgui::PanelBase3* self, int code) {
     if (code == 0x46) {
         QueryBox_OnCommand3(self, "Cancel");
@@ -2463,114 +2463,114 @@ void QueryBox_OnKeyCodeTyped(vgui::PanelBase3* self, int code) {
     }
 }
 
-// @decomp va=0x1404a5880 symbol=Frame_GetCornerSize status=matched name=Frame_GetCornerSize subsys=vgui_and_input
+// @decomp va=0x1404a5880 symbol=Frame_GetCornerSize status=cleaned name=Frame_GetCornerSize subsys=vgui_and_input
 int Frame_GetCornerSize(vgui::Frame3* self) { return (self->m_nFrameFlags1 & 8) ? 3 : 5; }
 
-// @decomp va=0x1404a58a0 symbol=Frame_GetBottomRightSize status=matched name=Frame_GetBottomRightSize subsys=vgui_and_input
+// @decomp va=0x1404a58a0 symbol=Frame_GetBottomRightSize status=cleaned name=Frame_GetBottomRightSize subsys=vgui_and_input
 int Frame_GetBottomRightSize(vgui::Frame3* self) { return (self->m_nFrameFlags1 & 8) ? 6 : 8; }
 
-// @decomp va=0x1404a58c0 symbol=Frame_GetCaptionHeight status=matched name=Frame_GetCaptionHeight subsys=vgui_and_input
+// @decomp va=0x1404a58c0 symbol=Frame_GetCaptionHeight status=cleaned name=Frame_GetCaptionHeight subsys=vgui_and_input
 int Frame_GetCaptionHeight(vgui::Frame3* self) { return (self->m_nFrameFlags1 & 8) ? 12 : 18; }
 
-// @decomp va=0x1404a58e0 symbol=Frame_GetTitleBarHeight status=matched name=Frame_GetTitleBarHeight subsys=vgui_and_input
+// @decomp va=0x1404a58e0 symbol=Frame_GetTitleBarHeight status=cleaned name=Frame_GetTitleBarHeight subsys=vgui_and_input
 int Frame_GetTitleBarHeight(vgui::Frame3* self) { return (self->m_nFrameFlags1 & 8) ? 12 : 23; }
 
-// @decomp va=0x1404a6060 symbol=Frame_SetSizeable status=matched name=Frame_SetSizeable subsys=vgui_and_input
+// @decomp va=0x1404a6060 symbol=Frame_SetSizeable status=cleaned name=Frame_SetSizeable subsys=vgui_and_input
 void Frame_SetSizeable(vgui::Frame3* self, bool b) {
     self->m_nFrameFlags0 = (self->m_nFrameFlags0 & ~1u) | (u8)b;
     Frame_UpdateGrip3(self);
 }
 
-// @decomp va=0x1404a6080 symbol=Frame_SetSmallCaption status=matched name=Frame_SetSmallCaption subsys=vgui_and_input
+// @decomp va=0x1404a6080 symbol=Frame_SetSmallCaption status=cleaned name=Frame_SetSmallCaption subsys=vgui_and_input
 void Frame_SetSmallCaption(vgui::Frame3* self, bool b) {
     self->m_nFrameFlags1 = (self->m_nFrameFlags1 & ~4u) | ((u8)b << 2);
 }
 
-// @decomp va=0x1404b5540 symbol=ListPanel_SetFlagBit3 status=matched name=vgui::ListPanel::vfunc_292 subsys=vgui_and_input
+// @decomp va=0x1404b5540 symbol=ListPanel_SetFlagBit3 status=cleaned name=vgui::ListPanel::vfunc_292 subsys=vgui_and_input
 void ListPanel_SetFlagBit3(vgui::ListPanel3* self, bool b) {
     self->m_nListFlags = (self->m_nListFlags & ~8u) | ((u8)b << 3);
 }
 
-// @decomp va=0x1404b5fb0 symbol=ListPanel_SetFlagBit5 status=matched name=vgui::ListPanel::vfunc_256 subsys=vgui_and_input
+// @decomp va=0x1404b5fb0 symbol=ListPanel_SetFlagBit5 status=cleaned name=vgui::ListPanel::vfunc_256 subsys=vgui_and_input
 void ListPanel_SetFlagBit5(vgui::ListPanel3* self, bool b) {
     self->m_nListFlags = (self->m_nListFlags & ~0x20u) | ((u8)b << 5);
 }
 
-// @decomp va=0x1404cde50 symbol=Panel_SetBitFlags108Bit2 status=matched name=Panel_SetBitFlags108Bit2 subsys=vgui_and_input
+// @decomp va=0x1404cde50 symbol=Panel_SetBitFlags108Bit2 status=cleaned name=Panel_SetBitFlags108Bit2 subsys=vgui_and_input
 void Panel_SetBitFlags108Bit2(vgui::PanelBase3* self, bool b) {
     self->m_nBitFlags108 = (self->m_nBitFlags108 & ~4u) | ((u8)b << 2);
 }
 
-// @decomp va=0x1404b0550 symbol=ListPanel_SetColumnTextAlignment status=matched name=vgui::ListPanel::vfunc_248 subsys=vgui_and_input
+// @decomp va=0x1404b0550 symbol=ListPanel_SetColumnTextAlignment status=cleaned name=vgui::ListPanel::vfunc_248 subsys=vgui_and_input
 void ListPanel_SetColumnTextAlignment(vgui::ListPanel3* self, int col, int align) {
     self->m_pCols[self->m_pColOrder[col]].m_nTextAlign = align;
 }
 
-// @decomp va=0x1404b4bb0 symbol=ListPanel_SetSortColumns status=matched name=vgui::ListPanel::vfunc_310 subsys=vgui_and_input
+// @decomp va=0x1404b4bb0 symbol=ListPanel_SetSortColumns status=cleaned name=vgui::ListPanel::vfunc_310 subsys=vgui_and_input
 void ListPanel_SetSortColumns(vgui::ListPanel3* self, int col0, int col1, bool asc) {
     self->m_nListFlags = (self->m_nListFlags & ~2u) | ((u8)asc << 1);
     self->m_nSortCol0 = col0;
     self->m_nSortCol1 = col1;
 }
 
-// @decomp va=0x1404b3f40 symbol=ListPanel_OnCursorExited status=matched name=vgui::ListPanel::vfunc_109 subsys=vgui_and_input
+// @decomp va=0x1404b3f40 symbol=ListPanel_OnCursorExited status=cleaned name=vgui::ListPanel::vfunc_109 subsys=vgui_and_input
 void ListPanel_OnCursorExited(vgui::ListPanel3* self) {
     self->m_bMouseDown = false;
     self->m_nLastHover = -1;
 }
 
-// @decomp va=0x1404b1110 symbol=ListPanel_GetItemIDFromRow status=matched name=vgui::ListPanel::vfunc_262 subsys=vgui_and_input
+// @decomp va=0x1404b1110 symbol=ListPanel_GetItemIDFromRow status=cleaned name=vgui::ListPanel::vfunc_262 subsys=vgui_and_input
 int ListPanel_GetItemIDFromRow(vgui::ListPanel3* self, int row) {
     if (row < 0 || row >= self->m_nSortedCount) return -1;
     return self->m_pSortedItems[row];
 }
 
-// @decomp va=0x1404b1140 symbol=ListPanel_GetItemTag status=matched name=vgui::ListPanel::vfunc_275 subsys=vgui_and_input
+// @decomp va=0x1404b1140 symbol=ListPanel_GetItemTag status=cleaned name=vgui::ListPanel::vfunc_275 subsys=vgui_and_input
 int ListPanel_GetItemTag(vgui::ListPanel3* self, int id) {
     return self->m_pItems2f8[id].m_nTag0c;
 }
 
-// @decomp va=0x1404b1a30 symbol=ListPanel_GetSelectedItem status=matched name=vgui::ListPanel::vfunc_285 subsys=vgui_and_input
+// @decomp va=0x1404b1a30 symbol=ListPanel_GetSelectedItem status=cleaned name=vgui::ListPanel::vfunc_285 subsys=vgui_and_input
 int ListPanel_GetSelectedItem(vgui::ListPanel3* self, int idx) {
     if (idx < 0 || idx >= self->m_nSelectedCount) return -1;
     return self->m_pSelectedItems[idx];
 }
 
-// @decomp va=0x1404b8870 symbol=ListViewPanel_GetItemIDFromPos status=matched name=vgui::ListViewPanel::vfunc_245 subsys=vgui_and_input
+// @decomp va=0x1404b8870 symbol=ListViewPanel_GetItemIDFromPos status=cleaned name=vgui::ListViewPanel::vfunc_245 subsys=vgui_and_input
 int ListViewPanel_GetItemIDFromPos(vgui::ListViewPanel3* self, int pos) {
     if (pos < 0 || pos >= self->m_nSortedCount) return -1;
     return self->m_pSorted[pos];
 }
 
-// @decomp va=0x1404b9050 symbol=ListViewPanel_GetSelectedItem status=matched name=vgui::ListViewPanel::vfunc_254 subsys=vgui_and_input
+// @decomp va=0x1404b9050 symbol=ListViewPanel_GetSelectedItem status=cleaned name=vgui::ListViewPanel::vfunc_254 subsys=vgui_and_input
 int ListViewPanel_GetSelectedItem(vgui::ListViewPanel3* self, int idx) {
     if (idx < 0 || idx >= self->m_nSelectedCount) return -1;
     return self->m_pSelected[idx];
 }
 
-// @decomp va=0x1404b78b0 symbol=ListViewItem_OnMousePressed status=matched name=vgui::ListViewItem::vfunc_110 subsys=vgui_and_input
+// @decomp va=0x1404b78b0 symbol=ListViewItem_OnMousePressed status=cleaned name=vgui::ListViewItem::vfunc_110 subsys=vgui_and_input
 void ListViewItem_OnMousePressed(vgui::ListViewItem3* self, int code) {
     ListViewPanel_OnItemMousePressed3(self->m_pParentList, self, code);
 }
 
-// @decomp va=0x1404ea3b0 symbol=SectionedListPanel_SetSectionAlwaysVisible status=matched name=vgui::SectionedListPanel::vfunc_244 subsys=vgui_and_input
+// @decomp va=0x1404ea3b0 symbol=SectionedListPanel_SetSectionAlwaysVisible status=cleaned name=vgui::SectionedListPanel::vfunc_244 subsys=vgui_and_input
 void SectionedListPanel_SetSectionAlwaysVisible(vgui::SectionedListPanel3* self, int idx, bool vis) {
     if (idx < 0 || idx >= self->m_nSectionCount) return;
     self->m_pSections[idx].m_bAlwaysVisible = vis;
 }
 
-// @decomp va=0x14050ac40 symbol=TreeViewListCtrl_GetColumnWidth status=matched name=vgui::CTreeViewListControl::vfunc_246 subsys=vgui_and_input
+// @decomp va=0x14050ac40 symbol=TreeViewListCtrl_GetColumnWidth status=cleaned name=vgui::CTreeViewListControl::vfunc_246 subsys=vgui_and_input
 int TreeViewListCtrl_GetColumnWidth(vgui::TreeViewListCtrl3* self, int col) {
     if (col < 0 || col >= self->m_nColumnCount) return -1;
     return self->m_pColumns[col];
 }
 
-// @decomp va=0x140507e30 symbol=VGuiTree_GetRootItemIndex status=matched name=CVGuiTree::vfunc_240 subsys=vgui_and_input
+// @decomp va=0x140507e30 symbol=VGuiTree_GetRootItemIndex status=cleaned name=CVGuiTree::vfunc_240 subsys=vgui_and_input
 int VGuiTree_GetRootItemIndex(vgui::VGuiTree3* self) {
     return self->m_pRootNode ? self->m_pRootNode->m_nItemIndex : -1;
 }
 
-// @decomp va=0x14050a450 symbol=VGuiTree_GetItemTag status=matched name=CVGuiTree::vfunc_293 subsys=vgui_and_input
+// @decomp va=0x14050a450 symbol=VGuiTree_GetItemTag status=cleaned name=CVGuiTree::vfunc_293 subsys=vgui_and_input
 int VGuiTree_GetItemTag(vgui::VGuiTree3* self, int itemIndex) {
     return self->m_pNodes[itemIndex].m_nTag0c;
 }
@@ -2579,7 +2579,7 @@ int VGuiTree_GetItemTag(vgui::VGuiTree3* self, int itemIndex) {
 // VGUI Panel Constructors & Control Helpers
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x14050bf30 symbol=TreeViewSub_Ctor status=matched name=TreeViewSub_Ctor subsys=vgui_and_input
+// @decomp va=0x14050bf30 symbol=TreeViewSub_Ctor status=cleaned name=TreeViewSub_Ctor subsys=vgui_and_input
 vgui::IVPanelOwner3* TreeViewSub_Ctor(vgui::IVPanelOwner3* self, void* parent) {
     Panel_Ctor3(self, parent, "TreeViewSub");
     *(void**)self = g_Vtbl_TreeViewSubCtor3;
@@ -2590,7 +2590,7 @@ vgui::IVPanelOwner3* TreeViewSub_Ctor(vgui::IVPanelOwner3* self, void* parent) {
     return self;
 }
 
-// @decomp va=0x140523fe0 symbol=CSchemeManager_Ctor status=matched name=CSchemeManager_Ctor subsys=vgui_and_input
+// @decomp va=0x140523fe0 symbol=CSchemeManager_Ctor status=cleaned name=CSchemeManager_Ctor subsys=vgui_and_input
 vgui::SchemeMgrCtor3* CSchemeManager_Ctor(vgui::SchemeMgrCtor3* self) {
     self->m_pVftable = g_Vtbl_SchemeMgrCtor3;
     self->m_q10 = 0; self->m_q18 = 0; self->m_q20 = 0; self->m_q28 = 0;
@@ -2607,7 +2607,7 @@ vgui::SchemeMgrCtor3* CSchemeManager_Ctor(vgui::SchemeMgrCtor3* self) {
     return self;
 }
 
-// @decomp va=0x1404d75c0 symbol=PanelListPanel_GetSettings status=matched name=vgui::PanelListPanel::vfunc_96 subsys=vgui_and_input
+// @decomp va=0x1404d75c0 symbol=PanelListPanel_GetSettings status=cleaned name=vgui::PanelListPanel::vfunc_96 subsys=vgui_and_input
 void PanelListPanel_GetSettings(vgui::PanelListSettings3* self, void* kv) {
     Panel_GetSettingsCtrl3(self, kv);
     bool b0 = self->m_b300;
@@ -2634,13 +2634,13 @@ void PanelListPanel_GetSettings(vgui::PanelListSettings3* self, void* kv) {
 // EditablePanel, Property, Image, Button, Slider & Menu Helpers
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x14049f370 symbol=EditablePanel_LoadControlSettingsAndUserConfig status=matched name=EditablePanel_LoadControlSettingsAndUserConfig subsys=vgui_and_input
+// @decomp va=0x14049f370 symbol=EditablePanel_LoadControlSettingsAndUserConfig status=cleaned name=EditablePanel_LoadControlSettingsAndUserConfig subsys=vgui_and_input
 void EditablePanel_LoadControlSettingsAndUserConfig(vgui::IEditableLoad3* self, const char* res, int a3) {
     self->LoadControlSettings778(res, nullptr, nullptr, nullptr);
     self->ApplyUserConfig780(res, a3);
 }
 
-// @decomp va=0x1404a0550 symbol=EditablePanel_SetDialogVarStr status=matched name=EditablePanel_SetDialogVarStr subsys=vgui_and_input
+// @decomp va=0x1404a0550 symbol=EditablePanel_SetDialogVarStr status=cleaned name=EditablePanel_SetDialogVarStr subsys=vgui_and_input
 void EditablePanel_SetDialogVarStr(void* self, const char* varName, const char* val) {
     void* vars = EditablePanel_GetDialogVars3(self);
     vgui::KVValNode3* node = KV_FindKeyCtrl3(vars, varName, true);
@@ -2650,7 +2650,7 @@ void EditablePanel_SetDialogVarStr(void* self, const char* varName, const char* 
     EditablePanel_OnDialogVarsChanged3(self);
 }
 
-// @decomp va=0x1404a0600 symbol=EditablePanel_SetDialogVarInt status=matched name=EditablePanel_SetDialogVarInt subsys=vgui_and_input
+// @decomp va=0x1404a0600 symbol=EditablePanel_SetDialogVarInt status=cleaned name=EditablePanel_SetDialogVarInt subsys=vgui_and_input
 void EditablePanel_SetDialogVarInt(void* self, const char* varName, int val) {
     void* vars = EditablePanel_GetDialogVars3(self);
     vgui::KVValNode3* node = KV_FindKeyCtrl3(vars, varName, true);
@@ -2661,19 +2661,19 @@ void EditablePanel_SetDialogVarInt(void* self, const char* varName, int val) {
     EditablePanel_OnDialogVarsChanged3(self);
 }
 
-// @decomp va=0x14049bf30 symbol=CBuildModeNavCombo_ApplySchemeSettings status=matched name=CBuildModeNavCombo::vfunc_94 subsys=vgui_and_input
+// @decomp va=0x14049bf30 symbol=CBuildModeNavCombo_ApplySchemeSettings status=cleaned name=CBuildModeNavCombo::vfunc_94 subsys=vgui_and_input
 void CBuildModeNavCombo_ApplySchemeSettings(vgui::IPanelBorderFont3* self, vgui::ISchemeBorder3* scheme) {
     TextEntry_ApplySchemeBaseCtrl3(self, scheme);
     self->SetBorder250(scheme->GetBorder10("ButtonBorder"));
 }
 
-// @decomp va=0x1404aa7c0 symbol=CInlineEditPanel_ApplySchemeSettings status=matched name=CInlineEditPanel::vfunc_94 subsys=vgui_and_input
+// @decomp va=0x1404aa7c0 symbol=CInlineEditPanel_ApplySchemeSettings status=cleaned name=CInlineEditPanel::vfunc_94 subsys=vgui_and_input
 void CInlineEditPanel_ApplySchemeSettings(vgui::IPanelBorderFont3* self, vgui::ISchemeBorder3* scheme) {
     Panel_ApplySchemeBaseCtrl3(self, scheme);
     self->SetBorder250(scheme->GetBorder10("ButtonBorder"));
 }
 
-// @decomp va=0x1404b06b0 symbol=ListPanel_GetColumnHeaderText status=matched name=vgui::ListPanel::vfunc_250 subsys=vgui_and_input
+// @decomp va=0x1404b06b0 symbol=ListPanel_GetColumnHeaderText status=cleaned name=vgui::ListPanel::vfunc_250 subsys=vgui_and_input
 bool ListPanel_GetColumnHeaderText(vgui::ListPanelColText3* self, int col, char* buf, int bufLen) {
     if (col < self->m_nColCount2e8) {
         ((vgui::IColTextHdr3*)self->m_pCols288[self->m_pColOrder2d0[col]].m_pHeader)->GetText(buf, bufLen);
@@ -2682,7 +2682,7 @@ bool ListPanel_GetColumnHeaderText(vgui::ListPanelColText3* self, int col, char*
     return false;
 }
 
-// @decomp va=0x1404ac800 symbol=Label_SetTextAndPrep status=matched name=Label_SetTextAndPrep subsys=vgui_and_input
+// @decomp va=0x1404ac800 symbol=Label_SetTextAndPrep status=cleaned name=Label_SetTextAndPrep subsys=vgui_and_input
 void Label_SetTextAndPrep(vgui::ILabelTextAlign3* self, const void* a, int b) {
     self->PrepText848(a, b);
     self->SetText818(a, b);

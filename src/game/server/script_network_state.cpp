@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise /d2SSAOptimizer-
+// Squirrel bindings updating networked entity flags and state fields with change notifications.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -54,7 +55,7 @@ static FORCEINLINE int Finish(VM* vm)
 
 using namespace NetworkScript;
 
-// @decomp va=0x140d22b00 symbol=SQ_SetNetFlag_D22B00 status=matched name=sub_140d22b00 subsys=server_and_world
+// @decomp va=0x140d22b00 symbol=SQ_SetNetFlag_D22B00 status=cleaned name=SQ_SetNetFlag_D22B00 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_D22B00(VM* vm)
 {
     u8* receiver;
@@ -66,7 +67,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_D22B00(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140d22b80 symbol=SQ_SetNetFlag_D22B80 status=matched name=sub_140d22b80 subsys=server_and_world
+// @decomp va=0x140d22b80 symbol=SQ_SetNetFlag_D22B80 status=cleaned name=SQ_SetNetFlag_D22B80 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_D22B80(VM* vm)
 {
     u8* receiver;
@@ -78,7 +79,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_D22B80(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e73aa0 symbol=SQ_ClearNetFlag_E73AA0 status=matched name=sub_140e73aa0 subsys=server_and_world
+// @decomp va=0x140e73aa0 symbol=SQ_ClearNetFlag_E73AA0 status=cleaned name=SQ_ClearNetFlag_E73AA0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E73AA0(VM* vm)
 {
     u8* receiver;
@@ -90,7 +91,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E73AA0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e73b20 symbol=SQ_SetNetFlag_E73B20 status=matched name=sub_140e73b20 subsys=server_and_world
+// @decomp va=0x140e73b20 symbol=SQ_SetNetFlag_E73B20 status=cleaned name=SQ_SetNetFlag_E73B20 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E73B20(VM* vm)
 {
     u8* receiver;
@@ -102,7 +103,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E73B20(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e73ba0 symbol=SQ_ClearNetFlag_E73BA0 status=matched name=sub_140e73ba0 subsys=server_and_world
+// @decomp va=0x140e73ba0 symbol=SQ_ClearNetFlag_E73BA0 status=cleaned name=SQ_ClearNetFlag_E73BA0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E73BA0(VM* vm)
 {
     u8* receiver;
@@ -114,7 +115,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E73BA0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e73c20 symbol=SQ_SetNetFlag_E73C20 status=matched name=sub_140e73c20 subsys=server_and_world
+// @decomp va=0x140e73c20 symbol=SQ_SetNetFlag_E73C20 status=cleaned name=SQ_SetNetFlag_E73C20 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E73C20(VM* vm)
 {
     u8* receiver;
@@ -126,7 +127,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E73C20(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e73ca0 symbol=SQ_ClearNetFlag_E73CA0 status=matched name=sub_140e73ca0 subsys=server_and_world
+// @decomp va=0x140e73ca0 symbol=SQ_ClearNetFlag_E73CA0 status=cleaned name=SQ_ClearNetFlag_E73CA0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E73CA0(VM* vm)
 {
     u8* receiver;
@@ -138,7 +139,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E73CA0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e73d20 symbol=SQ_SetNetFlag_E73D20 status=matched name=sub_140e73d20 subsys=server_and_world
+// @decomp va=0x140e73d20 symbol=SQ_SetNetFlag_E73D20 status=cleaned name=SQ_SetNetFlag_E73D20 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E73D20(VM* vm)
 {
     u8* receiver;
@@ -150,7 +151,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E73D20(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e73da0 symbol=SQ_ClearNetFlag_E73DA0 status=matched name=sub_140e73da0 subsys=server_and_world
+// @decomp va=0x140e73da0 symbol=SQ_ClearNetFlag_E73DA0 status=cleaned name=SQ_ClearNetFlag_E73DA0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E73DA0(VM* vm)
 {
     u8* receiver;
@@ -162,7 +163,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E73DA0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e73e20 symbol=SQ_SetNetFlag_E73E20 status=matched name=sub_140e73e20 subsys=server_and_world
+// @decomp va=0x140e73e20 symbol=SQ_SetNetFlag_E73E20 status=cleaned name=SQ_SetNetFlag_E73E20 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E73E20(VM* vm)
 {
     u8* receiver;
@@ -174,7 +175,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E73E20(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e73ea0 symbol=SQ_ClearNetFlag_E73EA0 status=matched name=sub_140e73ea0 subsys=server_and_world
+// @decomp va=0x140e73ea0 symbol=SQ_ClearNetFlag_E73EA0 status=cleaned name=SQ_ClearNetFlag_E73EA0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E73EA0(VM* vm)
 {
     u8* receiver;
@@ -186,7 +187,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E73EA0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e73f20 symbol=SQ_SetNetFlag_E73F20 status=matched name=sub_140e73f20 subsys=server_and_world
+// @decomp va=0x140e73f20 symbol=SQ_SetNetFlag_E73F20 status=cleaned name=SQ_SetNetFlag_E73F20 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E73F20(VM* vm)
 {
     u8* receiver;
@@ -198,7 +199,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E73F20(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e73fa0 symbol=SQ_SetNetFlag_E73FA0 status=matched name=sub_140e73fa0 subsys=server_and_world
+// @decomp va=0x140e73fa0 symbol=SQ_SetNetFlag_E73FA0 status=cleaned name=SQ_SetNetFlag_E73FA0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E73FA0(VM* vm)
 {
     u8* receiver;
@@ -210,7 +211,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E73FA0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e74020 symbol=SQ_ClearNetFlag_E74020 status=matched name=sub_140e74020 subsys=server_and_world
+// @decomp va=0x140e74020 symbol=SQ_ClearNetFlag_E74020 status=cleaned name=SQ_ClearNetFlag_E74020 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74020(VM* vm)
 {
     u8* receiver;
@@ -222,7 +223,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74020(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e740a0 symbol=SQ_SetNetFlag_E740A0 status=matched name=sub_140e740a0 subsys=server_and_world
+// @decomp va=0x140e740a0 symbol=SQ_SetNetFlag_E740A0 status=cleaned name=SQ_SetNetFlag_E740A0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E740A0(VM* vm)
 {
     u8* receiver;
@@ -234,7 +235,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E740A0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e74190 symbol=SQ_ClearNetFlag_E74190 status=matched name=sub_140e74190 subsys=server_and_world
+// @decomp va=0x140e74190 symbol=SQ_ClearNetFlag_E74190 status=cleaned name=SQ_ClearNetFlag_E74190 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74190(VM* vm)
 {
     u8* receiver;
@@ -246,7 +247,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74190(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e74210 symbol=SQ_SetNetFlag_E74210 status=matched name=sub_140e74210 subsys=server_and_world
+// @decomp va=0x140e74210 symbol=SQ_SetNetFlag_E74210 status=cleaned name=SQ_SetNetFlag_E74210 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E74210(VM* vm)
 {
     u8* receiver;
@@ -258,7 +259,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E74210(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e74300 symbol=SQ_ClearNetFlag_E74300 status=matched name=sub_140e74300 subsys=server_and_world
+// @decomp va=0x140e74300 symbol=SQ_ClearNetFlag_E74300 status=cleaned name=SQ_ClearNetFlag_E74300 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74300(VM* vm)
 {
     u8* receiver;
@@ -270,7 +271,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74300(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e74380 symbol=SQ_SetNetFlag_E74380 status=matched name=sub_140e74380 subsys=server_and_world
+// @decomp va=0x140e74380 symbol=SQ_SetNetFlag_E74380 status=cleaned name=SQ_SetNetFlag_E74380 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E74380(VM* vm)
 {
     u8* receiver;
@@ -282,7 +283,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E74380(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e74470 symbol=SQ_ClearNetFlag_E74470 status=matched name=sub_140e74470 subsys=server_and_world
+// @decomp va=0x140e74470 symbol=SQ_ClearNetFlag_E74470 status=cleaned name=SQ_ClearNetFlag_E74470 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74470(VM* vm)
 {
     u8* receiver;
@@ -294,7 +295,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74470(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e744f0 symbol=SQ_SetNetFlag_E744F0 status=matched name=sub_140e744f0 subsys=server_and_world
+// @decomp va=0x140e744f0 symbol=SQ_SetNetFlag_E744F0 status=cleaned name=SQ_SetNetFlag_E744F0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E744F0(VM* vm)
 {
     u8* receiver;
@@ -306,7 +307,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E744F0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e74760 symbol=SQ_ClearNetFlag_E74760 status=matched name=sub_140e74760 subsys=server_and_world
+// @decomp va=0x140e74760 symbol=SQ_ClearNetFlag_E74760 status=cleaned name=SQ_ClearNetFlag_E74760 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74760(VM* vm)
 {
     u8* receiver;
@@ -318,7 +319,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74760(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e747e0 symbol=SQ_SetNetFlag_E747E0 status=matched name=sub_140e747e0 subsys=server_and_world
+// @decomp va=0x140e747e0 symbol=SQ_SetNetFlag_E747E0 status=cleaned name=SQ_SetNetFlag_E747E0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E747E0(VM* vm)
 {
     u8* receiver;
@@ -330,7 +331,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E747E0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e74860 symbol=SQ_ClearNetFlag_E74860 status=matched name=sub_140e74860 subsys=server_and_world
+// @decomp va=0x140e74860 symbol=SQ_ClearNetFlag_E74860 status=cleaned name=SQ_ClearNetFlag_E74860 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74860(VM* vm)
 {
     u8* receiver;
@@ -342,7 +343,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74860(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e748e0 symbol=SQ_SetNetFlag_E748E0 status=matched name=sub_140e748e0 subsys=server_and_world
+// @decomp va=0x140e748e0 symbol=SQ_SetNetFlag_E748E0 status=cleaned name=SQ_SetNetFlag_E748E0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E748E0(VM* vm)
 {
     u8* receiver;
@@ -354,7 +355,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E748E0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e74a80 symbol=SQ_ClearNetFlag_E74A80 status=matched name=sub_140e74a80 subsys=server_and_world
+// @decomp va=0x140e74a80 symbol=SQ_ClearNetFlag_E74A80 status=cleaned name=SQ_ClearNetFlag_E74A80 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74A80(VM* vm)
 {
     u8* receiver;
@@ -366,7 +367,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74A80(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e74b00 symbol=SQ_SetNetFlag_E74B00 status=matched name=sub_140e74b00 subsys=server_and_world
+// @decomp va=0x140e74b00 symbol=SQ_SetNetFlag_E74B00 status=cleaned name=SQ_SetNetFlag_E74B00 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E74B00(VM* vm)
 {
     u8* receiver;
@@ -378,7 +379,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E74B00(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e74c80 symbol=SQ_ClearNetFlag_E74C80 status=matched name=sub_140e74c80 subsys=server_and_world
+// @decomp va=0x140e74c80 symbol=SQ_ClearNetFlag_E74C80 status=cleaned name=SQ_ClearNetFlag_E74C80 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74C80(VM* vm)
 {
     u8* receiver;
@@ -390,7 +391,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74C80(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e74d50 symbol=SQ_ClearNetFlag_E74D50 status=matched name=sub_140e74d50 subsys=server_and_world
+// @decomp va=0x140e74d50 symbol=SQ_ClearNetFlag_E74D50 status=cleaned name=SQ_ClearNetFlag_E74D50 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74D50(VM* vm)
 {
     u8* receiver;
@@ -402,7 +403,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearNetFlag_E74D50(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e74dd0 symbol=SQ_SetNetFlag_E74DD0 status=matched name=sub_140e74dd0 subsys=server_and_world
+// @decomp va=0x140e74dd0 symbol=SQ_SetNetFlag_E74DD0 status=cleaned name=SQ_SetNetFlag_E74DD0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E74DD0(VM* vm)
 {
     u8* receiver;
@@ -414,7 +415,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNetFlag_E74DD0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140bc9de0 symbol=SQ_UpdateNetBool_BC9DE0 status=matched name=sub_140bc9de0 subsys=particles
+// @decomp va=0x140bc9de0 symbol=SQ_UpdateNetBool_BC9DE0 status=cleaned name=SQ_UpdateNetBool_BC9DE0 subsys=particles
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_BC9DE0(VM* vm)
 {
     u8* receiver;
@@ -431,7 +432,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_BC9DE0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140bc9ed0 symbol=SQ_UpdateNetState_BC9ED0 status=matched name=sub_140bc9ed0 subsys=particles
+// @decomp va=0x140bc9ed0 symbol=SQ_UpdateNetState_BC9ED0 status=cleaned name=SQ_UpdateNetState_BC9ED0 subsys=particles
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_BC9ED0(VM* vm)
 {
     u8* receiver;
@@ -448,7 +449,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_BC9ED0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140d15270 symbol=SQ_UpdateNetState_D15270 status=matched name=sub_140d15270 subsys=server_and_world
+// @decomp va=0x140d15270 symbol=SQ_UpdateNetState_D15270 status=cleaned name=SQ_UpdateNetState_D15270 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_D15270(VM* vm)
 {
     u8* receiver;
@@ -465,7 +466,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_D15270(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140d17830 symbol=SQ_UpdateNetBool_D17830 status=matched name=sub_140d17830 subsys=server_and_world
+// @decomp va=0x140d17830 symbol=SQ_UpdateNetBool_D17830 status=cleaned name=SQ_UpdateNetBool_D17830 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_D17830(VM* vm)
 {
     u8* receiver;
@@ -482,7 +483,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_D17830(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140d1a3d0 symbol=SQ_UpdateNetState_D1A3D0 status=matched name=sub_140d1a3d0 subsys=server_and_world
+// @decomp va=0x140d1a3d0 symbol=SQ_UpdateNetState_D1A3D0 status=cleaned name=SQ_UpdateNetState_D1A3D0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_D1A3D0(VM* vm)
 {
     u8* receiver;
@@ -499,7 +500,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_D1A3D0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140d1e3d0 symbol=SQ_UpdateNetBool_D1E3D0 status=matched name=sub_140d1e3d0 subsys=server_and_world
+// @decomp va=0x140d1e3d0 symbol=SQ_UpdateNetBool_D1E3D0 status=cleaned name=SQ_UpdateNetBool_D1E3D0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_D1E3D0(VM* vm)
 {
     u8* receiver;
@@ -516,7 +517,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_D1E3D0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140d24b80 symbol=SQ_UpdateNetState_D24B80 status=matched name=sub_140d24b80 subsys=server_and_world
+// @decomp va=0x140d24b80 symbol=SQ_UpdateNetState_D24B80 status=cleaned name=SQ_UpdateNetState_D24B80 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_D24B80(VM* vm)
 {
     u8* receiver;
@@ -533,7 +534,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_D24B80(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140d24cd0 symbol=SQ_UpdateNetBool_D24CD0 status=matched name=sub_140d24cd0 subsys=server_and_world
+// @decomp va=0x140d24cd0 symbol=SQ_UpdateNetBool_D24CD0 status=cleaned name=SQ_UpdateNetBool_D24CD0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_D24CD0(VM* vm)
 {
     u8* receiver;
@@ -550,7 +551,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_D24CD0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e651b0 symbol=SQ_UpdateNetState_E651B0 status=matched name=sub_140e651b0 subsys=server_and_world
+// @decomp va=0x140e651b0 symbol=SQ_UpdateNetState_E651B0 status=cleaned name=SQ_UpdateNetState_E651B0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_E651B0(VM* vm)
 {
     u8* receiver;
@@ -567,7 +568,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_E651B0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e6bb10 symbol=SQ_UpdateNetState_E6BB10 status=matched name=sub_140e6bb10 subsys=server_and_world
+// @decomp va=0x140e6bb10 symbol=SQ_UpdateNetState_E6BB10 status=cleaned name=SQ_UpdateNetState_E6BB10 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_E6BB10(VM* vm)
 {
     u8* receiver;
@@ -584,7 +585,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_E6BB10(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e6bba0 symbol=SQ_UpdateNetState_E6BBA0 status=matched name=sub_140e6bba0 subsys=server_and_world
+// @decomp va=0x140e6bba0 symbol=SQ_UpdateNetState_E6BBA0 status=cleaned name=SQ_UpdateNetState_E6BBA0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_E6BBA0(VM* vm)
 {
     u8* receiver;
@@ -601,7 +602,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_E6BBA0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e707e0 symbol=SQ_UpdateNetBool_E707E0 status=matched name=sub_140e707e0 subsys=server_and_world
+// @decomp va=0x140e707e0 symbol=SQ_UpdateNetBool_E707E0 status=cleaned name=SQ_UpdateNetBool_E707E0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_E707E0(VM* vm)
 {
     u8* receiver;
@@ -618,7 +619,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_E707E0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e70950 symbol=SQ_UpdateNetBool_E70950 status=matched name=sub_140e70950 subsys=server_and_world
+// @decomp va=0x140e70950 symbol=SQ_UpdateNetBool_E70950 status=cleaned name=SQ_UpdateNetBool_E70950 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_E70950(VM* vm)
 {
     u8* receiver;
@@ -635,7 +636,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_E70950(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e71900 symbol=SQ_UpdateNetState_E71900 status=matched name=sub_140e71900 subsys=server_and_world
+// @decomp va=0x140e71900 symbol=SQ_UpdateNetState_E71900 status=cleaned name=SQ_UpdateNetState_E71900 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_E71900(VM* vm)
 {
     u8* receiver;
@@ -652,7 +653,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_E71900(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e71990 symbol=SQ_UpdateNetState_E71990 status=matched name=sub_140e71990 subsys=server_and_world
+// @decomp va=0x140e71990 symbol=SQ_UpdateNetState_E71990 status=cleaned name=SQ_UpdateNetState_E71990 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_E71990(VM* vm)
 {
     u8* receiver;
@@ -669,7 +670,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_E71990(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e7a8a0 symbol=SQ_UpdateNetBool_E7A8A0 status=matched name=sub_140e7a8a0 subsys=server_and_world
+// @decomp va=0x140e7a8a0 symbol=SQ_UpdateNetBool_E7A8A0 status=cleaned name=SQ_UpdateNetBool_E7A8A0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_E7A8A0(VM* vm)
 {
     u8* receiver;
@@ -686,7 +687,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_E7A8A0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140fe0e40 symbol=SQ_UpdateNetState_FE0E40 status=matched name=sub_140fe0e40 subsys=weapons_and_combat
+// @decomp va=0x140fe0e40 symbol=SQ_UpdateNetState_FE0E40 status=cleaned name=SQ_UpdateNetState_FE0E40 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_FE0E40(VM* vm)
 {
     u8* receiver;
@@ -703,7 +704,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_FE0E40(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140fe2c00 symbol=SQ_UpdateNetBool_FE2C00 status=matched name=sub_140fe2c00 subsys=weapons_and_combat
+// @decomp va=0x140fe2c00 symbol=SQ_UpdateNetBool_FE2C00 status=cleaned name=SQ_UpdateNetBool_FE2C00 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_FE2C00(VM* vm)
 {
     u8* receiver;
@@ -720,7 +721,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_FE2C00(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x141021fb0 symbol=SQ_UpdateNetState_021FB0 status=matched name=sub_141021fb0 subsys=weapons_and_combat
+// @decomp va=0x141021fb0 symbol=SQ_UpdateNetState_021FB0 status=cleaned name=SQ_UpdateNetState_021FB0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_021FB0(VM* vm)
 {
     u8* receiver;
@@ -737,7 +738,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_021FB0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x141037940 symbol=SQ_UpdateNetBool_037940 status=matched name=sub_141037940 subsys=weapons_and_combat
+// @decomp va=0x141037940 symbol=SQ_UpdateNetBool_037940 status=cleaned name=SQ_UpdateNetBool_037940 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_037940(VM* vm)
 {
     u8* receiver;
@@ -754,7 +755,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_037940(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x1410379d0 symbol=SQ_UpdateNetBool_0379D0 status=matched name=sub_1410379d0 subsys=weapons_and_combat
+// @decomp va=0x1410379d0 symbol=SQ_UpdateNetBool_0379D0 status=cleaned name=SQ_UpdateNetBool_0379D0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_0379D0(VM* vm)
 {
     u8* receiver;
@@ -771,7 +772,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_0379D0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x141037b20 symbol=SQ_UpdateNetBool_037B20 status=matched name=sub_141037b20 subsys=weapons_and_combat
+// @decomp va=0x141037b20 symbol=SQ_UpdateNetBool_037B20 status=cleaned name=SQ_UpdateNetBool_037B20 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_037B20(VM* vm)
 {
     u8* receiver;
@@ -788,7 +789,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetBool_037B20(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x141037c10 symbol=SQ_UpdateNetState_037C10 status=matched name=sub_141037c10 subsys=weapons_and_combat
+// @decomp va=0x141037c10 symbol=SQ_UpdateNetState_037C10 status=cleaned name=SQ_UpdateNetState_037C10 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_037C10(VM* vm)
 {
     u8* receiver;
@@ -805,7 +806,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_037C10(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x141037ca0 symbol=SQ_UpdateNetState_037CA0 status=matched name=sub_141037ca0 subsys=weapons_and_combat
+// @decomp va=0x141037ca0 symbol=SQ_UpdateNetState_037CA0 status=cleaned name=SQ_UpdateNetState_037CA0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SQ_UpdateNetState_037CA0(VM* vm)
 {
     u8* receiver;

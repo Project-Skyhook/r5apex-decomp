@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable initializer for DT_InfoPlacementHelper.
 #include "tier0/platform.h"
 
 namespace Send_DT_InfoPlacementHelper
@@ -131,7 +132,7 @@ extern "C" Table SendTable_1427C5A00;
 }
 using namespace Send_DT_InfoPlacementHelper;
 
-// @decomp va=0x140f80bb0 symbol=SendInit_DT_InfoPlacementHelper status=matched name=sub_140f80bb0 subsys=weapons_and_combat
+// @decomp va=0x140f80bb0 symbol=SendInit_DT_InfoPlacementHelper status=cleaned name=SendInit_DT_InfoPlacementHelper subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_InfoPlacementHelper()
 {
     static Property props[] = {

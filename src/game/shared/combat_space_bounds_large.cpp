@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Computes the axis-aligned bounding box for a combat collision space.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -23,7 +24,7 @@ struct Space : Geometry
 extern "C" float g_Infinity_14172C0E8;
 }
 
-// @decomp va=0x140a81890 symbol=CombatSpace_ComputeAABB_140A81890 status=matched name=dxSpace_Client::computeAABB subsys=weapons_and_combat
+// @decomp va=0x140a81890 symbol=CombatSpace_ComputeAABB_140A81890 status=cleaned name=dxSpace_Client::computeAABB subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSpace_ComputeAABB_140A81890(Space* self)
 {
     Geometry* geom = self->first;

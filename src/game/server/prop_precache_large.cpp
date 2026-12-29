@@ -1,3 +1,4 @@
+// Server prop break particle effect precaching helper.
 namespace
 {
 struct Prop
@@ -19,7 +20,7 @@ extern "C" int GetIndex_140E00CF0(const char*);
 extern "C" const char* Intern_14047BDA0(void*, const char*);
 extern "C" void Precache_140CFDCC0(const char*);
 
-// @decomp va=0x140df2d00 symbol=PrecacheProp_140DF2D00 status=matched name=shared_vfunc_df2d00 subsys=server_and_world
+// @decomp va=0x140df2d00 symbol=PrecacheProp_140DF2D00 status=cleaned name=PrecacheProp subsys=server_and_world
 extern "C" void PrecacheProp_140DF2D00(Prop* __restrict self)
 {
     if (!g_SkipPrecache_14D4EBF4D)

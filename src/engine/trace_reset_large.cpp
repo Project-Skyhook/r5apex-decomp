@@ -1,3 +1,4 @@
+// Source Engine: Resets and releases a CEngineTrace trace list data object.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -61,7 +62,7 @@ extern "C" void* g_TraceMethods_141329D60[];
 
 }
 
-// @decomp va=0x14021dd70 symbol=ResetTraceList_14021DD70 status=matched name=CEngineTrace::ResetTraceListData subsys=engine_core
+// @decomp va=0x14021dd70 symbol=ResetTraceList_14021DD70 status=cleaned name=CEngineTrace::ResetTraceListData subsys=engine_core
 extern "C" DECOMP_NOINLINE TraceList* ResetTraceList_14021DD70(void*, TraceList** target)
 {
     auto* old = *target;

@@ -1,3 +1,4 @@
+// Server script entity searches by model and target name.
 // @decomp-flags /fp:precise
 #include "vscript/script_instance.h"
 #include <intrin.h>
@@ -87,7 +88,7 @@ static FORCEINLINE u8* Find(u8* previous, const char* name)
 }
 using namespace ScriptFindEntities;
 
-// @decomp va=0x140e648e0 symbol=SQ_Entities_FindByModel_140E648E0 status=matched name=sub_140e648e0 subsys=server_and_world
+// @decomp va=0x140e648e0 symbol=SQ_Entities_FindByModel_140E648E0 status=cleaned name=SQ_Entities_FindByModel subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_Entities_FindByModel_140E648E0(VM* vm)
 {
     Value arg = vm->args[1];
@@ -98,7 +99,7 @@ extern "C" DECOMP_NOINLINE int SQ_Entities_FindByModel_140E648E0(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e649e0 symbol=SQ_Entities_FindByTarget_140E649E0 status=matched name=sub_140e649e0 subsys=server_and_world
+// @decomp va=0x140e649e0 symbol=SQ_Entities_FindByTarget_140E649E0 status=cleaned name=SQ_Entities_FindByTarget subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_Entities_FindByTarget_140E649E0(VM* vm)
 {
     Value arg = vm->args[1];

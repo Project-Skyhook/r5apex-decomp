@@ -1,3 +1,4 @@
+// Server CAI_BaseNPC task failure handler.
 namespace
 {
 struct Path
@@ -34,7 +35,7 @@ struct NPC
 }
 extern "C" void RecordFailure_140F0C730(void*, long long);
 
-// @decomp va=0x140e9a0d0 symbol=TaskFail_140E9A0D0 status=matched name=CAI_BaseNPC__TaskFail subsys=server_and_world
+// @decomp va=0x140e9a0d0 symbol=TaskFail_140E9A0D0 status=cleaned name=CAI_BaseNPC::TaskFail subsys=server_and_world
 extern "C" void TaskFail_140E9A0D0(NPC* npc, long long reason)
 {
     RecordFailure_140F0C730(npc->task, reason);

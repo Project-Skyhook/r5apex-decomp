@@ -1,3 +1,4 @@
+// Server AI navigation node initialization helper.
 #include <cstring>
 #include "tier1/utl_buffer_purge.h"
 
@@ -29,7 +30,7 @@ struct Node
 }
 using namespace AINodes;
 
-// @decomp va=0x140f29b50 symbol=AI_InitNode_140F29B50 status=matched name=sub_140f29b50 subsys=ai_and_nav
+// @decomp va=0x140f29b50 symbol=AI_InitNode_140F29B50 status=cleaned name=AI_InitNode subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Node* AI_InitNode_140F29B50(Node* self, int id, const Vector& position, float yaw)
 {
     auto allocator = g_pMemAlloc;

@@ -1,3 +1,4 @@
+// Source Engine tier1: EnsureCapacity implementation.
 #include "tier0/platform.h"
 
 namespace DataManager
@@ -88,7 +89,7 @@ static FORCEINLINE void* GetForFreeByIndex_140471940(Manager* m, u16 i)
     return nullptr;
 }
 
-// @decomp va=0x140471810 symbol=EnsureCapacity_140471810 status=matched name=sub_140471810 subsys=engine_core
+// @decomp va=0x140471810 symbol=EnsureCapacity_140471810 status=cleaned name=EnsureCapacity subsys=engine_core
 extern "C" DECOMP_NOINLINE size_t EnsureCapacity_140471810(Manager* m, size_t requested)
 {
     size_t initial = m->used;

@@ -1,3 +1,4 @@
+// Server balanced tree node allocation helper.
 #include <intrin.h>
 
 namespace
@@ -106,7 +107,7 @@ static __forceinline void Grow(Tree& list)
     }
 }
 
-// @decomp va=0x140e7e200 symbol=NewTreeNode_140E7E200 status=matched name=sub_140e7e200 subsys=server_and_world
+// @decomp va=0x140e7e200 symbol=NewTreeNode_140E7E200 status=cleaned name=NewTreeNode subsys=server_and_world
 extern "C" Index NewTreeNode_140E7E200(Tree* tree)
 {
     Index index;

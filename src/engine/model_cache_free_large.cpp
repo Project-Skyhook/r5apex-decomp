@@ -1,3 +1,4 @@
+// Source Engine: Purges and frees a model cache record through the engine allocator.
 #include "tier0/platform.h"
 
 namespace
@@ -53,7 +54,7 @@ static FORCEINLINE void Purge(Record* record)
     }
 }
 
-// @decomp va=0x1401e5dc0 symbol=ModelCache_FreeRecord_1401E5DC0 status=matched name=sub_1401e5dc0 subsys=engine_core
+// @decomp va=0x1401e5dc0 symbol=ModelCache_FreeRecord_1401E5DC0 status=cleaned name=ModelCache_FreeRecord subsys=engine_core
 extern "C" DECOMP_NOINLINE void ModelCache_FreeRecord_1401E5DC0(void* cache, Record* record)
 {
     if (!record->next)

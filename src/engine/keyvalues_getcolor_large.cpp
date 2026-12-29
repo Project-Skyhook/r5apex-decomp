@@ -1,3 +1,4 @@
+// Source Engine: Reads a Color field from a KeyValues node with fallback default.
 #include "tier0/platform.h"
 
 namespace KeyValueRead
@@ -21,7 +22,7 @@ using namespace KeyValueRead;
 
 extern "C" int Scan_1401DBD60(const char*, const char*, ...);
 
-// @decomp va=0x140474eb0 symbol=KeyValues_GetColor_140474EB0 status=matched name=sub_140474eb0 subsys=engine_core
+// @decomp va=0x140474eb0 symbol=KeyValues_GetColor_140474EB0 status=cleaned name=KeyValues_GetColor subsys=engine_core
 extern "C" DECOMP_NOINLINE Color* KeyValues_GetColor_140474EB0(Key* key, Color* out, const char* name, const Color& fallback)
 {
     *out = fallback;

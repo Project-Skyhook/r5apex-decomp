@@ -1,3 +1,4 @@
+// VGUI URLLabel, Menu, and CTreeViewListControl virtual method helpers
 #include "tier0/platform.h"
 
 namespace MenuMethods
@@ -36,14 +37,14 @@ static FORCEINLINE Ret Call(Object* obj, Args...args)
 }
 using namespace MenuMethods;
 
-// @decomp va=0x14050ba60 symbol=Label_OpenLink status=matched name=vgui::URLLabel::vfunc_110 subsys=vgui_and_input
+// @decomp va=0x14050ba60 symbol=Label_OpenLink status=cleaned name=vgui::URLLabel::vfunc_110 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Label_OpenLink(Label* self, int key)
 {
     if (key == 108 && self->url)
         Call<3, void>(system_14D40B370, "open", self->url);
 }
 
-// @decomp va=0x14050ec60 symbol=Menu_SetBorder status=matched name=vgui::Menu::vfunc_291 subsys=vgui_and_input
+// @decomp va=0x14050ec60 symbol=Menu_SetBorder status=cleaned name=vgui::Menu::vfunc_291 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Menu_SetBorder(Menu* self)
 {
     auto schemes = schemes_14D40B3A8;
@@ -55,7 +56,7 @@ extern "C" DECOMP_NOINLINE void Menu_SetBorder(Menu* self)
         Call<74, void>(self, border);
 }
 
-// @decomp va=0x14050ab00 symbol=TreeList_SetLayout status=matched name=vgui::CTreeViewListControl::vfunc_240 subsys=vgui_and_input
+// @decomp va=0x14050ab00 symbol=TreeList_SetLayout status=cleaned name=vgui::CTreeViewListControl::vfunc_240 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TreeList_SetLayout(TreeList* self, int first, int second)
 {
     auto methods = self->methods;
@@ -64,7 +65,7 @@ extern "C" DECOMP_NOINLINE void TreeList_SetLayout(TreeList* self, int first, in
     reinterpret_cast<void (*)(TreeList*, bool, bool)>(methods[72])(self, false, false);
 }
 
-// @decomp va=0x1405093a0 symbol=Tree_SetBackground status=matched name=CVGuiTree::vfunc_66 subsys=vgui_and_input
+// @decomp va=0x1405093a0 symbol=Tree_SetBackground status=cleaned name=CVGuiTree::vfunc_66 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Tree_SetBackground(Tree* self, int color)
 {
     self->color = color;

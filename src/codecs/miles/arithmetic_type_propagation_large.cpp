@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_PropagateType implementation.
 #include "tier0/platform.h"
 
 
@@ -23,7 +24,7 @@ static FORCEINLINE Type* TypeAt(Parser* parser, int offset)
 }
 }
 
-// @decomp va=0x141079d10 symbol=Miles_PropagateType_141079D10 status=matched name=sub_141079d10 subsys=audio_and_miles
+// @decomp va=0x141079d10 symbol=Miles_PropagateType_141079D10 status=cleaned name=Miles_PropagateType subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_PropagateType_141079D10(Parser* parser, Node* node, Node** terms, int count)
 {
     node->type = node->children[0]->type;

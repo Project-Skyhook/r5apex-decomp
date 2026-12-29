@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_RegisterPathNames implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -15,7 +16,7 @@ extern "C" void PushString_141061A50(VM*, const char*, int);
 extern "C" int NewSlot_141064250(VM*, int);
 }
 
-// @decomp va=0x141048670 symbol=Miles_RegisterPathNames_141048670 status=matched name=sub_141048670 subsys=audio_and_miles
+// @decomp va=0x141048670 symbol=Miles_RegisterPathNames_141048670 status=cleaned name=Miles_RegisterPathNames subsys=audio_and_miles
 extern "C" __declspec(noinline) void Miles_RegisterPathNames_141048670(VM* vm)
 {
     Value result;

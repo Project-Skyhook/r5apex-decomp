@@ -1,3 +1,4 @@
+// Source Engine: Initializes a SetConVar network message with a name/value entry.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -32,7 +33,7 @@ struct SetConVar
 extern "C" void* g_SetConVarMethods_141329B60[];
 extern "C" void AddConfigEntry_140222610(ConfigList*, const ConfigEntry*);
 
-// @decomp va=0x1401fb160 symbol=InitSetConVar_1401FB160 status=matched name=sub_1401fb160 subsys=engine_core
+// @decomp va=0x1401fb160 symbol=InitSetConVar_1401FB160 status=cleaned name=InitSetConVar subsys=engine_core
 extern "C" DECOMP_NOINLINE SetConVar* InitSetConVar_1401FB160(SetConVar* msg, const char* name, const char* value)
 {
     msg->reliable = true;

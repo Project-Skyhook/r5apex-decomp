@@ -1,3 +1,4 @@
+// Server AI event record purge and target query helpers.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -44,7 +45,7 @@ struct Entity
 }
 using namespace AIRecords;
 
-// @decomp va=0x140e810d0 symbol=AI_PurgeEvents_140E810D0 status=matched name=sub_140e810d0 subsys=ai_and_nav
+// @decomp va=0x140e810d0 symbol=AI_PurgeEvents_140E810D0 status=cleaned name=AI_PurgeEvents subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_PurgeEvents_140E810D0(Events* self)
 {
     for (int i = self->count - 1; i >= 0; --i)
@@ -61,7 +62,7 @@ extern "C" DECOMP_NOINLINE void AI_PurgeEvents_140E810D0(Events* self)
     }
 }
 
-// @decomp va=0x140e82e60 symbol=AI_GetTarget_140E82E60 status=matched name=shared_vfunc_e82e60 subsys=ai_and_nav
+// @decomp va=0x140e82e60 symbol=AI_GetTarget_140E82E60 status=cleaned name=AI_GetTarget subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Entity* AI_GetTarget_140E82E60(Entity* self)
 {
     if (self->target.get())

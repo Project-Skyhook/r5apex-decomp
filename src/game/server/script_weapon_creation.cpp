@@ -1,3 +1,4 @@
+// Server script weapon creation helpers across spawn modes.
 #include "tier0/platform.h"
 
 namespace ServerWeaponScript
@@ -44,7 +45,7 @@ extern "C" void* Script_CreateWeapon_Mode10(const char*, const Vector*, const Ve
 extern "C" void* Script_CreateWeapon_Mode00(const char*, const Vector*, const Vector*);
 extern "C" void PushEntity_140B38440(VM*, void*);
 
-// @decomp va=0x140e642d0 symbol=SQ_CreateWeapon_Mode01_140E642D0 status=matched name=sub_140e642d0 subsys=server_and_world
+// @decomp va=0x140e642d0 symbol=SQ_CreateWeapon_Mode01_140E642D0 status=cleaned name=SQ_CreateWeapon_Mode01 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_CreateWeapon_Mode01_140E642D0(VM* vm)
 {
     Value* args = vm->args;
@@ -57,7 +58,7 @@ extern "C" DECOMP_NOINLINE int SQ_CreateWeapon_Mode01_140E642D0(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e64330 symbol=SQ_CreateWeapon_Mode10_140E64330 status=matched name=sub_140e64330 subsys=server_and_world
+// @decomp va=0x140e64330 symbol=SQ_CreateWeapon_Mode10_140E64330 status=cleaned name=SQ_CreateWeapon_Mode10 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_CreateWeapon_Mode10_140E64330(VM* vm)
 {
     Value* args = vm->args;
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE int SQ_CreateWeapon_Mode10_140E64330(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e64390 symbol=SQ_CreateWeapon_Mode00_140E64390 status=matched name=sub_140e64390 subsys=server_and_world
+// @decomp va=0x140e64390 symbol=SQ_CreateWeapon_Mode00_140E64390 status=cleaned name=SQ_CreateWeapon_Mode00 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_CreateWeapon_Mode00_140E64390(VM* vm)
 {
     Value* args = vm->args;

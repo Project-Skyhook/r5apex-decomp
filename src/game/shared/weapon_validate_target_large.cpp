@@ -1,3 +1,4 @@
+// Source Engine: Validates a smart-ammo candidate target against an entity.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ extern "C" void ScriptError_1408DDB70(const char*, ...);
 extern "C" bool IsValidTarget_1409F4E60(byte*, byte*);
 }
 
-// @decomp va=0x1409f2f80 symbol=SmartAmmo_ValidateTarget_1409F2F80 status=matched name=sub_1409f2f80 subsys=weapons_and_combat
+// @decomp va=0x1409f2f80 symbol=SmartAmmo_ValidateTarget_1409F2F80 status=cleaned name=SmartAmmo_ValidateTarget subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool SmartAmmo_ValidateTarget_1409F2F80(byte* entity, byte* target)
 {
     if (!entity)

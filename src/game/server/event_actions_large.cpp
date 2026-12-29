@@ -1,3 +1,4 @@
+// Server CEventsSaveDataOps action parsing helper.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
@@ -67,7 +68,7 @@ failed:
 }
 }
 
-// @decomp va=0x140d0da10 symbol=EventsSaveDataOps_Parse_140D0DA10 status=matched name=CEventsSaveDataOps::vfunc_4 subsys=server_and_world
+// @decomp va=0x140d0da10 symbol=EventsSaveDataOps_Parse_140D0DA10 status=cleaned name=CEventsSaveDataOps::Parse subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool EventsSaveDataOps_Parse_140D0DA10(void*, const FieldInfo& info, const char* text)
 {
     Output* output = info.output;

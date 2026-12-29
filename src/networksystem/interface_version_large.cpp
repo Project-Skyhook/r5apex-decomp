@@ -1,3 +1,4 @@
+// Source Engine networksystem: FindInterfaceVersion implementation.
 #include "tier0/platform.h"
 
 namespace InterfaceLookup
@@ -92,7 +93,7 @@ static FORCEINLINE int CompareName(const char* left, const char* right)
 }
 using namespace InterfaceLookup;
 
-// @decomp va=0x140344fe0 symbol=FindInterfaceVersion_140344FE0 status=matched name=FindInterfaceVersion subsys=network
+// @decomp va=0x140344fe0 symbol=FindInterfaceVersion_140344FE0 status=cleaned name=FindInterfaceVersion subsys=network
 extern "C" DECOMP_NOINLINE bool FindInterfaceVersion_140344FE0(void*, const List* list, const char* name, const char* version)
 {
     for (int i = 0; i < list->count; ++i)

@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine codecs/miles: red-black tree link/sentinel maintenance helper.
 #include "tier1/utl_tree_ops.h"
 #include <intrin.h>
 
@@ -23,7 +24,7 @@ struct TreeSentinel
 };
 }
 
-// @decomp va=0x14105b150 symbol=TreeLinks_14105B150 status=matched name=sub_14105b150 subsys=audio_and_miles
+// @decomp va=0x14105b150 symbol=TreeLinks_14105B150 status=cleaned name=UtlRBTree::Unlink_14105B150 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE RBNode<u16, 24>* TreeLinks_14105B150(CUtlRBTree<u16, 24>* tree, u16 index)
 {
     static TreeSentinel<u16> invalid;

@@ -1,3 +1,4 @@
+// Source Engine: Releases script menu items and optionally frees the menu instance.
 #include "tier0/platform.h"
 
 namespace
@@ -41,7 +42,7 @@ extern "C" void BaseMenuDtor_1404A4CD0(Menu*);
 extern "C" void DeleteMenu_14117FCF0(Menu*, size_t);
 }
 
-// @decomp va=0x140a240b0 symbol=ScriptMenu_Destroy_140A240B0 status=matched name=ScriptMenu::vfunc_37 subsys=weapons_and_combat
+// @decomp va=0x140a240b0 symbol=ScriptMenu_Destroy_140A240B0 status=cleaned name=ScriptMenu::vfunc_37 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Menu* ScriptMenu_Destroy_140A240B0(Menu* __restrict self, int flags)
 {
     auto& items = self->items;

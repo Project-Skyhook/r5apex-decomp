@@ -1,3 +1,4 @@
+// Source Engine filesystem: CMaterialSystem::HasMaterial implementation.
 #include "tier0/platform.h"
 #include <string.h>
 #include <malloc.h>
@@ -17,7 +18,7 @@ extern "C" void ParseName_1403BF4F0(const char*, int, char**, bool*);
 extern "C" Material* FindMaterial_1403B6BE0(void*, const char*, bool, int);
 }
 
-// @decomp va=0x1403bf650 symbol=HasMaterial_1403BF650 status=matched name=CMaterialSystem::vfunc_104 subsys=files_and_rpak
+// @decomp va=0x1403bf650 symbol=HasMaterial_1403BF650 status=cleaned name=CMaterialSystem::HasMaterial subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool HasMaterial_1403BF650(u8* system, const char* name, bool flag)
 {
     size_t length = strlen(name);

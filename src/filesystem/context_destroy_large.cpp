@@ -1,3 +1,4 @@
+// Source Engine filesystem: DestroyContext implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -47,7 +48,7 @@ static FORCEINLINE void Purge(Context* ctx)
 extern "C" void DestroyBase_1403B9D70(Context*);
 }
 
-// @decomp va=0x1403bb460 symbol=DestroyContext_1403BB460 status=matched name=sub_1403bb460 subsys=files_and_rpak
+// @decomp va=0x1403bb460 symbol=DestroyContext_1403BB460 status=cleaned name=DestroyContext subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void DestroyContext_1403BB460(Context* ctx)
 {
     ctx->count = 0;

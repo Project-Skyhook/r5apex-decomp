@@ -1,3 +1,4 @@
+// Server AI assault behavior script callback setter.
 namespace AIAssault
 {
 struct NPC;
@@ -16,7 +17,7 @@ extern Object* Lookup_141055900(Script*, const char*, const char*, int);
 }
 using namespace AIAssault;
 
-// @decomp va=0x140ebdf10 symbol=AI_SetAssaultCallback_140EBDF10 status=matched name=sub_140ebdf10 subsys=ai_and_nav
+// @decomp va=0x140ebdf10 symbol=AI_SetAssaultCallback_140EBDF10 status=cleaned name=AI_SetAssaultCallback subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_SetAssaultCallback_140EBDF10(NPC* self, const char* name)
 {
     Behavior* output;

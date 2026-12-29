@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine: Initializes the DT_ZiplineEnd server send table.
 #include "tier0/platform.h"
 
 namespace Send_DT_ZiplineEnd
@@ -128,7 +129,7 @@ extern "C" Table SendTable_1427C9260;
 }
 using namespace Send_DT_ZiplineEnd;
 
-// @decomp va=0x140fcd9d0 symbol=SendInit_DT_ZiplineEnd status=matched name=sub_140fcd9d0 subsys=weapons_and_combat
+// @decomp va=0x140fcd9d0 symbol=SendInit_DT_ZiplineEnd status=cleaned name=SendInit_DT_ZiplineEnd subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_ZiplineEnd()
 {
     static Property props[] = {

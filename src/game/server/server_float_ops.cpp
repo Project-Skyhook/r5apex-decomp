@@ -1,3 +1,4 @@
+// Server float-to-integer conversion and networked float update helpers.
 #include "tier0/platform.h"
 
 extern "C" void SetServerFloat_140BFB7A0(void*, int, float);
@@ -16,13 +17,13 @@ extern "C" DECOMP_NOINLINE float GetFloatConstant_140D2A8C0()
     return 1024.0f;
 }
 
-// @decomp va=0x140d34160 symbol=SetIntegerFromFloat_140D34160 status=matched name=shared_vfunc_d34160 subsys=server_and_world
+// @decomp va=0x140d34160 symbol=SetIntegerFromFloat_140D34160 status=cleaned name=SetIntegerFromFloat subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetIntegerFromFloat_140D34160(u8* self, float value)
 {
     *reinterpret_cast<int*>(self + 0x40) = static_cast<int>(value);
 }
 
-// @decomp va=0x140d34180 symbol=GetIntegerAsFloat_140D34180 status=matched name=shared_vfunc_d34180 subsys=server_and_world
+// @decomp va=0x140d34180 symbol=GetIntegerAsFloat_140D34180 status=cleaned name=GetIntegerAsFloat subsys=server_and_world
 extern "C" DECOMP_NOINLINE float GetIntegerAsFloat_140D34180(const u8* self)
 {
     return static_cast<float>(*reinterpret_cast<const int*>(self + 0x40));
@@ -40,7 +41,7 @@ extern "C" DECOMP_NOINLINE void SetServerFloatSlot_140DD8470(void* self, float v
     SetServerFloat_140BFB7A0(self, 8, value);
 }
 
-// @decomp va=0x140dd9ff0 symbol=UpdateServerFloat_140DD9FF0 status=matched name=sub_140dd9ff0 subsys=server_and_world
+// @decomp va=0x140dd9ff0 symbol=UpdateServerFloat_140DD9FF0 status=cleaned name=UpdateServerFloat subsys=server_and_world
 extern "C" DECOMP_NOINLINE void UpdateServerFloat_140DD9FF0(u8* self, float value)
 {
     *reinterpret_cast<float*>(self + 0x7228) = value;

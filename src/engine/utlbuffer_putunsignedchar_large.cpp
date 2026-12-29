@@ -1,3 +1,4 @@
+// Source Engine: Appends an unsigned byte value to a CUtlBuffer stream.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -46,7 +47,7 @@ struct Buffer
 }
 extern "C" void BufferPrintf_14047EEA0(Buffer*, const char*, ...);
 
-// @decomp va=0x14046eb20 symbol=PutUnsignedChar_14046EB20 status=matched name=sub_14046eb20 subsys=engine_core
+// @decomp va=0x14046eb20 symbol=PutUnsignedChar_14046EB20 status=cleaned name=CUtlBuffer_PutUnsignedChar subsys=engine_core
 extern "C" DECOMP_NOINLINE void PutUnsignedChar_14046EB20(Buffer* b, byte value)
 {
     if (!(b->flags & 1))

@@ -1,3 +1,4 @@
+// Tier0 XLog save routine
 #include "tier0/platform.h"
 
 namespace XLogX
@@ -66,7 +67,7 @@ static FORCEINLINE void CloseFile(Record* record)
     }
 }
 
-// @decomp va=0x140468f70 symbol=Save_140468F70 status=matched name=sub_140468f70 subsys=engine_core
+// @decomp va=0x140468f70 symbol=Save_140468F70 status=cleaned name=Save subsys=engine_core
 extern "C" DECOMP_NOINLINE bool Save_140468F70(Record* record)
 {
     Guard guard(record);

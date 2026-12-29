@@ -1,3 +1,4 @@
+// Source Engine tier1: GetForFreeByIndex implementation.
 #include "tier0/platform.h"
 
 namespace DataManager
@@ -58,7 +59,7 @@ using namespace DataManager;
 
 extern "C" int g_SizeWarnings_1696CC5D4;
 
-// @decomp va=0x140471940 symbol=GetForFreeByIndex_140471940 status=matched name=sub_140471940 subsys=engine_core
+// @decomp va=0x140471940 symbol=GetForFreeByIndex_140471940 status=cleaned name=GetForFreeByIndex subsys=engine_core
 extern "C" DECOMP_NOINLINE void* GetForFreeByIndex_140471940(Manager* m, u16 i)
 {
     if (i != 0xffff)

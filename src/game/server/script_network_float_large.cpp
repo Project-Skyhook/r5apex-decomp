@@ -1,3 +1,4 @@
+// Server script entity networked float reader.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -41,7 +42,7 @@ extern "C" void ScriptError_1408DDB70(const char*, ...);
 
 using namespace ServerFloatVariables;
 
-// @decomp va=0x140c18f50 symbol=GetEntityNetFloat_140C18F50 status=matched name=sub_140c18f50 subsys=server_and_world
+// @decomp va=0x140c18f50 symbol=GetEntityNetFloat_140C18F50 status=cleaned name=GetEntityNetFloat subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool GetEntityNetFloat_140C18F50(Entity* entity, const char* name, int id, float* out)
 {
     const Definition& def = g_definitions[id];

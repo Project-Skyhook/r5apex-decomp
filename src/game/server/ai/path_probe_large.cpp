@@ -1,3 +1,4 @@
+// Server AI path reachability probe helper.
 #include "tier0/platform.h"
 #include <immintrin.h>
 #include <cstring>
@@ -30,7 +31,7 @@ extern bool Detour_140F31700(Pathfinder*, int, const Vector&, const Vector&, flo
 }
 using namespace AIPath;
 
-// @decomp va=0x140f30970 symbol=AI_CanReach_140F30970 status=matched name=sub_140f30970 subsys=ai_and_nav
+// @decomp va=0x140f30970 symbol=AI_CanReach_140F30970 status=cleaned name=AI_CanReach subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_CanReach_140F30970(Pathfinder* self, int mode, const Vector& start, const Vector& end)
 {
     Trace trace;

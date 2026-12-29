@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine filesystem: red-black tree link maintenance helpers for unsigned-keyed UtlRBTree.
 #include "tier1/utl_tree_ops.h"
 #include <intrin.h>
 
@@ -23,7 +24,7 @@ struct TreeSentinel
 };
 }
 
-// @decomp va=0x1403631e0 symbol=TreeLinks_1403631E0 status=matched name=sub_1403631e0 subsys=files_and_rpak
+// @decomp va=0x1403631e0 symbol=TreeLinks_1403631E0 status=cleaned name=UtlRBTree::Unlink_1403631E0 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE RBNode<u64, 48>* TreeLinks_1403631E0(CUtlRBTree<u64, 48>* tree, u64 elem)
 {
     static TreeSentinel<u64> invalid;
@@ -32,7 +33,7 @@ extern "C" DECOMP_NOINLINE RBNode<u64, 48>* TreeLinks_1403631E0(CUtlRBTree<u64, 
     return reinterpret_cast<RBNode<u64, 48>*>(&invalid);
 }
 
-// @decomp va=0x1403a6d90 symbol=TreeLinks_1403A6D90 status=matched name=sub_1403a6d90 subsys=files_and_rpak
+// @decomp va=0x1403a6d90 symbol=TreeLinks_1403A6D90 status=cleaned name=UtlRBTree::Unlink_1403A6D90 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE RBNode<u32, 32>* TreeLinks_1403A6D90(CUtlRBTree<u32, 32>* tree, u32 elem)
 {
     static TreeSentinel<u32> invalid;

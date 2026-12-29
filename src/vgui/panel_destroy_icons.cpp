@@ -1,3 +1,4 @@
+// CIconImage scalar/vector deleting destructor
 #include "tier0/platform.h"
 
 extern void SizedDelete(void*, size_t); // 0x14117fcf0
@@ -13,7 +14,7 @@ struct IconImage
     u8 reserved[0x10];
 };
 
-// @decomp va=0x140518dd0 symbol=CIconImage_ScalarDelete_140518DD0 status=matched name=CIconImage::`vector deleting destructor' subsys=vgui_and_input
+// @decomp va=0x140518dd0 symbol=CIconImage_ScalarDelete_140518DD0 status=cleaned name=CIconImage::`vector deleting destructor' subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* CIconImage_ScalarDelete_140518DD0(IconImage* self, u32 flags)
 {
     self->vtable = VTable_1413989B8;

@@ -1,3 +1,4 @@
+// Source Engine: Script bindings for paired client and server weapon entity lookups.
 #include "vscript/script_instance.h"
 
 namespace WeaponScriptCalls
@@ -19,7 +20,7 @@ static FORCEINLINE void* Entity(VM* vm, int index, SQTypeTag* type)
 }
 using namespace WeaponScriptCalls;
 
-// @decomp va=0x140a1d3b0 symbol=SQ_WeaponLookup_140A1D3B0 status=matched name=sub_140a1d3b0 subsys=weapons_and_combat
+// @decomp va=0x140a1d3b0 symbol=SQ_WeaponLookup_140A1D3B0 status=cleaned name=SQ_ClientWeaponLookup subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SQ_WeaponLookup_140A1D3B0(VM* vm)
 {
     auto& arg = vm->args[3];
@@ -30,7 +31,7 @@ extern "C" DECOMP_NOINLINE int SQ_WeaponLookup_140A1D3B0(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140fe3340 symbol=SQ_WeaponLookup_140FE3340 status=matched name=sub_140fe3340 subsys=weapons_and_combat
+// @decomp va=0x140fe3340 symbol=SQ_WeaponLookup_140FE3340 status=cleaned name=SQ_ServerWeaponLookup subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SQ_WeaponLookup_140FE3340(VM* vm)
 {
     auto& arg = vm->args[3];

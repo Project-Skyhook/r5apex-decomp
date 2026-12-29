@@ -1,3 +1,4 @@
+// Source Engine: Restores or reloads cached render resources through the material context.
 #include "tier0/platform.h"
 
 namespace
@@ -58,7 +59,7 @@ extern "C" void Reload_1401F9CB0();
 extern "C" void Refresh_14027CCF0();
 extern "C" void RefreshEntry_14027CDF0(u16);
 
-// @decomp va=0x140229c80 symbol=RestoreRenderResources_140229C80 status=matched name=sub_140229c80 subsys=engine_core
+// @decomp va=0x140229c80 symbol=RestoreRenderResources_140229C80 status=cleaned name=RestoreRenderResources subsys=engine_core
 extern "C" DECOMP_NOINLINE void RestoreRenderResources_140229C80(bool reload)
 {
     {

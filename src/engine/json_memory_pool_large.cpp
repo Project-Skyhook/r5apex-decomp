@@ -1,3 +1,4 @@
+// Source Engine: Allocates variable-sized blocks from the JSON memory chunk pool.
 #include "tier0/platform.h"
 
 namespace
@@ -38,7 +39,7 @@ struct Pool
 };
 }
 
-// @decomp va=0x1401f3200 symbol=JsonPoolAllocate_1401F3200 status=matched name=sub_1401f3200 subsys=engine_core
+// @decomp va=0x1401f3200 symbol=JsonPoolAllocate_1401F3200 status=cleaned name=JsonPoolAllocate subsys=engine_core
 extern "C" DECOMP_NOINLINE void* JsonPoolAllocate_1401F3200(Pool* pool, size_t size)
 {
     if (!size)

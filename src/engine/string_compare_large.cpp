@@ -1,6 +1,7 @@
+// Source Engine: Performs unrolled case-insensitive ASCII string comparison.
 #include "tier0/platform.h"
 
-// @decomp va=0x140466d30 symbol=Compare_140466D30 status=matched name=sub_140466d30 subsys=engine_core
+// @decomp va=0x140466d30 symbol=Compare_140466D30 status=cleaned name=V_stricmp_Unrolled subsys=engine_core
 extern "C" DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right)
 {
     auto* a = reinterpret_cast<const byte*>(left);

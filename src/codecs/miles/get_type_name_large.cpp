@@ -1,4 +1,5 @@
-// @decomp va=0x1410665d0 symbol=Miles_GetTypeName_1410665D0 status=matched name=sub_1410665d0 subsys=audio_and_miles
+// Source Engine vscript (codecs/miles): maps script object type tags to type name strings.
+// @decomp va=0x1410665d0 symbol=Miles_GetTypeName_1410665D0 status=cleaned name=Miles_GetTypeName subsys=audio_and_miles
 extern "C" __declspec(noinline) const char* Miles_GetTypeName_1410665D0(int type)
 {
     switch (type)

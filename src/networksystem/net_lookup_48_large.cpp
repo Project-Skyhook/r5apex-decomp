@@ -1,3 +1,4 @@
+// Source Engine networksystem: searches fixed 0x48-byte network record table.
 #include "tier0/platform.h"
 
 namespace
@@ -51,7 +52,7 @@ static FORCEINLINE int Compare(const char* left, const char* right)
 }
 }
 
-// @decomp va=0x14035da00 symbol=FindNetRecord_14035DA00 status=matched name=sub_14035da00 subsys=network
+// @decomp va=0x14035da00 symbol=FindNetRecord_14035DA00 status=cleaned name=FindNetRecord48 subsys=network
 extern "C" DECOMP_NOINLINE Record* FindNetRecord_14035DA00(const char* name, Directory* directory)
 {
     for (size_t i = 0; i < directory->count; ++i)

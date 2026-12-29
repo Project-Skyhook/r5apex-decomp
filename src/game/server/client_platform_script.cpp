@@ -1,3 +1,4 @@
+// Server script bindings for client platform ID and name queries.
 #include "vscript/script_instance.h"
 using namespace ScriptNumeric;
 
@@ -38,13 +39,13 @@ static FORCEINLINE int PushPlatform(VM* vm, const PlatformLabels& labels)
     return ScriptBinding::Finish(vm, 1);
 }
 
-// @decomp va=0x140e6b600 symbol=ClientSetting_GetPlatformId status=matched name=sub_140e6b600 subsys=server_and_world
+// @decomp va=0x140e6b600 symbol=ClientSetting_GetPlatformId status=cleaned name=ClientSetting_GetPlatformId subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_GetPlatformId(VM* vm)
 {
     return PushPlatform(vm, g_platformIds_141300318);
 }
 
-// @decomp va=0x140e6b6e0 symbol=ClientSetting_GetPlatformName status=matched name=sub_140e6b6e0 subsys=server_and_world
+// @decomp va=0x140e6b6e0 symbol=ClientSetting_GetPlatformName status=cleaned name=ClientSetting_GetPlatformName subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ClientSetting_GetPlatformName(VM* vm)
 {
     return PushPlatform(vm, g_platformNames_1413002F8);

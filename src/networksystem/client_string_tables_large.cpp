@@ -1,3 +1,4 @@
+// Source Engine networksystem: HookStringTable implementation.
 #include "tier0/platform.h"
 
 namespace ClientStringTables
@@ -65,7 +66,7 @@ static DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right
 }
 using namespace ClientStringTables;
 
-// @decomp va=0x1402d6790 symbol=HookStringTable_1402D6790 status=matched name=HookStringTable subsys=network
+// @decomp va=0x1402d6790 symbol=HookStringTable_1402D6790 status=cleaned name=HookStringTable subsys=network
 extern "C" DECOMP_NOINLINE bool HookStringTable_1402D6790(Client* client, const char* name)
 {
     Container* tables = client->tables;

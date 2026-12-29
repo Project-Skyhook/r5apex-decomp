@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_CopyPair implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -21,7 +22,7 @@ static FORCEINLINE void Store(Value& dest, const Value& source)
 struct Pair { Value key, value; };
 }
 
-// @decomp va=0x1410610f0 symbol=Miles_CopyPair_1410610F0 status=matched name=sub_1410610f0 subsys=audio_and_miles
+// @decomp va=0x1410610f0 symbol=Miles_CopyPair_1410610F0 status=cleaned name=Miles_CopyPair subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Pair* Miles_CopyPair_1410610F0(Pair* dest, const Pair* source)
 {
     dest->key.tag = 0x01000001;

@@ -1,5 +1,6 @@
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
+// Spatial partition update job dispatcher
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -35,7 +36,7 @@ extern "C" void* g_Lock_142302A20;
 extern "C" __declspec(dllimport) void ReleaseSRWLockShared(void*);
 }
 
-// @decomp va=0x1407ee1a0 symbol=DispatchPartitionUpdate_1407EE1A0 status=matched name=sub_1407ee1a0 subsys=animation
+// @decomp va=0x1407ee1a0 symbol=DispatchPartitionUpdate_1407EE1A0 status=cleaned name=DispatchPartitionUpdate subsys=animation
 extern "C" DECOMP_NOINLINE void DispatchPartitionUpdate_1407EE1A0()
 {
     if (g_Async_142303718->value)

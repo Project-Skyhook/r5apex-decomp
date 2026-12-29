@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): SQUserData destructor releasing script userdata.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -50,7 +51,7 @@ __forceinline void Unlink(UserData*& head, UserData* self)
 }
 }
 
-// @decomp va=0x141061020 symbol=Miles_DestroyUserData_141061020 status=matched name=SQUserData::vfunc_0 subsys=audio_and_miles
+// @decomp va=0x141061020 symbol=Miles_DestroyUserData_141061020 status=cleaned name=SQUserData::Destroy subsys=audio_and_miles
 extern "C" __declspec(noinline) UserData* Miles_DestroyUserData_141061020(UserData* self, unsigned flags)
 {
     self->vtable = UserDataVtable_1415B6288;

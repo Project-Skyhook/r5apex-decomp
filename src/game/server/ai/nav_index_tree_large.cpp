@@ -1,3 +1,4 @@
+// Server AI navigation index tree lookup and insertion helpers.
 #include "tier0/platform.h"
 
 namespace AINavIndices
@@ -21,7 +22,7 @@ extern void Balance_140F42170(Tree*, u16);
 }
 using namespace AINavIndices;
 
-// @decomp va=0x140f379f0 symbol=AI_FindNavIndex_140F379F0 status=matched name=sub_140f379f0 subsys=ai_and_nav
+// @decomp va=0x140f379f0 symbol=AI_FindNavIndex_140F379F0 status=cleaned name=AI_FindNavIndex subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE u16 AI_FindNavIndex_140F379F0(Tree* self, const int& key)
 {
     u16 i = self->root;
@@ -37,7 +38,7 @@ extern "C" DECOMP_NOINLINE u16 AI_FindNavIndex_140F379F0(Tree* self, const int& 
     return i;
 }
 
-// @decomp va=0x140f378d0 symbol=AI_InsertNavIndex_140F378D0 status=matched name=sub_140f378d0 subsys=ai_and_nav
+// @decomp va=0x140f378d0 symbol=AI_InsertNavIndex_140F378D0 status=cleaned name=AI_InsertNavIndex subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE u16 AI_InsertNavIndex_140F378D0(Tree* self, const int& key)
 {
     u16 parent = 0xffff;

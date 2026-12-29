@@ -1,3 +1,4 @@
+// Server AI behavior initialization helper.
 #include "tier0/platform.h"
 
 namespace AIBehaviorState
@@ -43,7 +44,7 @@ extern void* Clear_14119FFD0(void*, int, size_t);
 }
 using namespace AIBehaviorState;
 
-// @decomp va=0x140f03430 symbol=AI_InitBehavior_140F03430 status=matched name=sub_140f03430 subsys=ai_and_nav
+// @decomp va=0x140f03430 symbol=AI_InitBehavior_140F03430 status=cleaned name=AI_InitBehavior subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Behavior* AI_InitBehavior_140F03430(Behavior* self, NPC* npc)
 {
     self->npc = npc;

@@ -1,3 +1,4 @@
+// Source Engine: Looks up a weapon/combat settings field metadata entry by name.
 #include "tier0/platform.h"
 
 namespace
@@ -52,7 +53,7 @@ static FORCEINLINE int Compare(const char* left, const char* right)
 }
 }
 
-// @decomp va=0x140fb3fb0 symbol=LookupSettingsField_140FB3FB0 status=matched name=sub_140fb3fb0 subsys=weapons_and_combat
+// @decomp va=0x140fb3fb0 symbol=LookupSettingsField_140FB3FB0 status=cleaned name=LookupSettingsField subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool LookupSettingsField_140FB3FB0(const Layout* layout, const char* name, u16* type, u16* __restrict offset, const char** label)
 {
     for (unsigned i = 0; i < layout->count; ++i)

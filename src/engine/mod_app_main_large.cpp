@@ -1,3 +1,4 @@
+// Source Engine: Runs the main loop entry for CModAppSystemGroup.
 #include "tier0/platform.h"
 
 struct Engine
@@ -33,7 +34,7 @@ extern void *g_BaseDir_160676EC0;
 extern "C" bool MainLoop_140343590();
 extern "C" void Shutdown_140308F60();
 
-// @decomp va=0x140345130 symbol=CModAppSystemGroup_Main_140345130 status=matched name=CModAppSystemGroup__Main subsys=engine_core
+// @decomp va=0x140345130 symbol=CModAppSystemGroup_Main_140345130 status=cleaned name=CModAppSystemGroup__Main subsys=engine_core
 extern "C" DECOMP_NOINLINE int CModAppSystemGroup_Main_140345130(ModAppSystemGroup *app)
 {
     int result = 3;

@@ -1,3 +1,4 @@
+// Source Engine networksystem: FindDefinitionLine implementation.
 #include "tier0/platform.h"
 
 namespace PersistenceLines
@@ -22,7 +23,7 @@ extern "C" void Error_140464C60(const char*, ...);
 }
 using namespace PersistenceLines;
 
-// @decomp va=0x14035e870 symbol=FindDefinitionLine_14035E870 status=matched name=FindDefinitionLine subsys=network
+// @decomp va=0x14035e870 symbol=FindDefinitionLine_14035E870 status=cleaned name=FindDefinitionLine subsys=network
 extern "C" DECOMP_NOINLINE bool FindDefinitionLine_14035E870(Buffer* __restrict buffer, const char* text, s64* index)
 {
     s64 start = buffer->get;

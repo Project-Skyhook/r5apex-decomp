@@ -1,3 +1,4 @@
+// Server survival prop script mod array builder.
 #include "vscript/script_instance.h"
 
 namespace SurvivalProp
@@ -51,7 +52,7 @@ extern "C" const char* WeaponName_140C0FC20(Prop*);
 
 using namespace SurvivalProp;
 
-// @decomp va=0x140c0fdd0 symbol=SurvivalProp_GetMods_140C0FDD0 status=matched name=sub_140c0fdd0 subsys=server_and_world
+// @decomp va=0x140c0fdd0 symbol=SurvivalProp_GetMods_140C0FDD0 status=cleaned name=SurvivalProp_GetMods subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SurvivalProp_GetMods_140C0FDD0(Prop* self, VM* vm)
 {
     NewArray_141062040(vm, 0);

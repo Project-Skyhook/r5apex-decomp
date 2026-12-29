@@ -1,8 +1,9 @@
 // @decomp-flags /volatile:iso
+// Squirrel const table start and object stack push helpers
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;
 
-// @decomp va=0x141063730 symbol=sq_startconsttable status=matched name=sq_startconsttable subsys=squirrel_vm
+// @decomp va=0x141063730 symbol=sq_startconsttable status=cleaned name=sq_startconsttable subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void sq_startconsttable(VM* vm)
 {
     const Value& result = *reinterpret_cast<Value*>(reinterpret_cast<u8*>(vm->shared) + 0x40e8);
@@ -15,7 +16,7 @@ extern "C" DECOMP_NOINLINE void sq_startconsttable(VM* vm)
     ReplaceSlot(slot, result);
 }
 
-// @decomp va=0x141065150 symbol=SQ_PushObject_141065150 status=matched name=sub_141065150 subsys=audio_and_miles
+// @decomp va=0x141065150 symbol=SQ_PushObject_141065150 status=cleaned name=SQ_PushObject subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void SQ_PushObject_141065150(VM* vm, const Value* source)
 {
     Value result = *source;

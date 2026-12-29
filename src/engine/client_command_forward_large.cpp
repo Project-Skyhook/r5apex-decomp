@@ -1,3 +1,4 @@
+// Source Engine: Forwards a command line string through CEngineClient (vfunc_22).
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -20,7 +21,7 @@ extern "C" void* Clear_14119FFD0(void*, int, size_t);
 extern "C" void Tokenize_14046F5F0(Arguments*, const char*);
 extern "C" void Forward_14020F060(Arguments*);
 
-// @decomp va=0x140201e70 symbol=EngineClient_ForwardCommand_140201E70 status=matched name=CEngineClient::vfunc_22 subsys=engine_core
+// @decomp va=0x140201e70 symbol=EngineClient_ForwardCommand_140201E70 status=cleaned name=CEngineClient::vfunc_22 subsys=engine_core
 extern "C" DECOMP_NOINLINE void EngineClient_ForwardCommand_140201E70(void*, const char* line)
 {
     char text[256];

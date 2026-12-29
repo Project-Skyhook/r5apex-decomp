@@ -1,3 +1,4 @@
+// Server AI dynamic link lookup helper.
 #include "tier0/platform.h"
 
 namespace AINavLinks
@@ -23,7 +24,7 @@ extern Graph* graph_14D4ECF30;
 }
 using namespace AINavLinks;
 
-// @decomp va=0x140efaa20 symbol=AI_FindDynamicLink_140EFAA20 status=matched name=sub_140efaa20 subsys=ai_and_nav
+// @decomp va=0x140efaa20 symbol=AI_FindDynamicLink_140EFAA20 status=cleaned name=AI_FindDynamicLink subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Link* AI_FindDynamicLink_140EFAA20(DynamicLink* self)
 {
     int start = self->start;

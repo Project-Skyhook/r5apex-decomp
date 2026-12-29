@@ -1,4 +1,5 @@
 // @decomp-flags /Os
+// Queued render context and material system flush-on-enqueue helpers
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>
@@ -44,7 +45,7 @@ extern "C" void Play_1402A0370(CommandBuffer*);
 extern "C" void Flush_1403DF090();
 extern "C" void Render_1403E8D70(void*);
 
-// @decomp va=0x1403bc940 symbol=QueueAndFlush_3BC940 status=matched name=CMaterialSystem::vfunc_9 subsys=files_and_rpak
+// @decomp va=0x1403bc940 symbol=QueueAndFlush_3BC940 status=cleaned name=CMaterialSystem::vfunc_9 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueAndFlush_3BC940(Context* self, void* value)
 {
     struct Command
@@ -60,7 +61,7 @@ extern "C" DECOMP_NOINLINE void QueueAndFlush_3BC940(Context* self, void* value)
 }
 extern "C" void Render_1404081F0(void*);
 
-// @decomp va=0x1403cefe0 symbol=QueueAndFlush_3CEFE0 status=matched name=CMatQueuedRenderContext::vfunc_78 subsys=rendering
+// @decomp va=0x1403cefe0 symbol=QueueAndFlush_3CEFE0 status=cleaned name=CMatQueuedRenderContext::vfunc_78 subsys=rendering
 extern "C" DECOMP_NOINLINE void QueueAndFlush_3CEFE0(Context* self, void* value)
 {
     struct Command
@@ -76,7 +77,7 @@ extern "C" DECOMP_NOINLINE void QueueAndFlush_3CEFE0(Context* self, void* value)
 }
 extern "C" void Render_140408430(void*);
 
-// @decomp va=0x1403cf0c0 symbol=QueueAndFlush_3CF0C0 status=matched name=CMatQueuedRenderContext::vfunc_80 subsys=rendering
+// @decomp va=0x1403cf0c0 symbol=QueueAndFlush_3CF0C0 status=cleaned name=CMatQueuedRenderContext::vfunc_80 subsys=rendering
 extern "C" DECOMP_NOINLINE void QueueAndFlush_3CF0C0(Context* self, void* value)
 {
     struct Command
@@ -93,7 +94,7 @@ extern "C" DECOMP_NOINLINE void QueueAndFlush_3CF0C0(Context* self, void* value)
 extern "C" void Play_140223ED0(CommandBuffer*);
 extern "C" void Render_1403CC508(void*, u32);
 
-// @decomp va=0x1403b7540 symbol=QueueCachedValue_3B7540 status=matched name=CMatQueuedRenderContext::vfunc_20 subsys=files_and_rpak
+// @decomp va=0x1403b7540 symbol=QueueCachedValue_3B7540 status=cleaned name=CMatQueuedRenderContext::vfunc_20 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueCachedValue_3B7540(Context* self, u32 value)
 {
     struct Command
@@ -113,7 +114,7 @@ extern "C" DECOMP_NOINLINE void QueueCachedValue_3B7540(Context* self, u32 value
 }
 extern "C" void Render_1403D05EC(void*, u32);
 
-// @decomp va=0x1403cd1a0 symbol=QueueCachedValue_3CD1A0 status=matched name=CMatQueuedRenderContext::vfunc_76 subsys=rendering
+// @decomp va=0x1403cd1a0 symbol=QueueCachedValue_3CD1A0 status=cleaned name=CMatQueuedRenderContext::vfunc_76 subsys=rendering
 extern "C" DECOMP_NOINLINE void QueueCachedValue_3CD1A0(Context* self, u32 value)
 {
     struct Command
@@ -134,7 +135,7 @@ extern "C" DECOMP_NOINLINE void QueueCachedValue_3CD1A0(Context* self, u32 value
 extern "C" void Render_1403CC574(void*);
 extern "C" u8 g_MaterialSystem_14187AA40;
 
-// @decomp va=0x1403b97e0 symbol=QueueGlobalObject_3B97E0 status=matched name=CMatQueuedRenderContext::vfunc_176 subsys=files_and_rpak
+// @decomp va=0x1403b97e0 symbol=QueueGlobalObject_3B97E0 status=cleaned name=CMatQueuedRenderContext::vfunc_176 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueGlobalObject_3B97E0(Context* self)
 {
     struct Command
@@ -149,7 +150,7 @@ extern "C" DECOMP_NOINLINE void QueueGlobalObject_3B97E0(Context* self)
 }
 extern "C" void Render_1403B201C(void*);
 
-// @decomp va=0x1403b99a0 symbol=QueueGlobalObject_3B99A0 status=matched name=CMatQueuedRenderContext::vfunc_175 subsys=files_and_rpak
+// @decomp va=0x1403b99a0 symbol=QueueGlobalObject_3B99A0 status=cleaned name=CMatQueuedRenderContext::vfunc_175 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueGlobalObject_3B99A0(Context* self)
 {
     struct Command
@@ -165,7 +166,7 @@ extern "C" DECOMP_NOINLINE void QueueGlobalObject_3B99A0(Context* self)
 extern "C" void Play_140223EB0(CommandBuffer*);
 extern "C" void Render_1403F07D0(u32);
 
-// @decomp va=0x1403c6760 symbol=QueueMaterialValue_3C6760 status=matched name=CMaterialSystem::vfunc_178 subsys=rendering
+// @decomp va=0x1403c6760 symbol=QueueMaterialValue_3C6760 status=cleaned name=CMaterialSystem::vfunc_178 subsys=rendering
 extern "C" DECOMP_NOINLINE void QueueMaterialValue_3C6760(Context* self, u32 value)
 {
     struct Command
@@ -181,7 +182,7 @@ extern "C" DECOMP_NOINLINE void QueueMaterialValue_3C6760(Context* self, u32 val
 }
 extern "C" void Render_140414280(u32);
 
-// @decomp va=0x1403cadc0 symbol=QueueMaterialValue_3CADC0 status=matched name=sub_1403cadc0 subsys=rendering
+// @decomp va=0x1403cadc0 symbol=QueueMaterialValue_3CADC0 status=cleaned name=QueueMaterialValue subsys=rendering
 extern "C" DECOMP_NOINLINE void QueueMaterialValue_3CADC0(Context* self, u32 value)
 {
     struct Command

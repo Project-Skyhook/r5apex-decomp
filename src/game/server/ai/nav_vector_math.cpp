@@ -1,3 +1,4 @@
+// Server AI navigation distance-to-origin comparison helper.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include "mathlib/vector.h"
@@ -10,7 +11,7 @@ struct NavSortEntry
 
 extern float g_SortOrigin_165DB1680[3];
 
-// @decomp va=0x140ee8dc0 symbol=CompareDistanceToOrigin_140EE8DC0 status=matched name=sub_140ee8dc0 subsys=ai_and_nav
+// @decomp va=0x140ee8dc0 symbol=CompareDistanceToOrigin_140EE8DC0 status=cleaned name=CompareDistanceToOrigin subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int CompareDistanceToOrigin_140EE8DC0(const NavSortEntry* const* a, const NavSortEntry* const* b)
 {
     const float ax = g_SortOrigin_165DB1680[0] - (*a)->position.x;

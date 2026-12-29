@@ -1,3 +1,4 @@
+// Source Engine: Handles predicted first-person proxy post-data-update synchronization.
 #include "tier0/platform.h"
 
 namespace
@@ -28,7 +29,7 @@ extern "C" void PlayerUpdate_1406838D0(byte*);
 extern "C" void Attach_14061E9A0(byte*, byte*);
 }
 
-// @decomp va=0x1409c99b0 symbol=PredictedProxy_PostDataUpdate_1409C99B0 status=matched name=C_PredictedFirstPersonProxy::vfunc_9 subsys=weapons_and_combat
+// @decomp va=0x1409c99b0 symbol=PredictedProxy_PostDataUpdate_1409C99B0 status=cleaned name=C_PredictedFirstPersonProxy::vfunc_9 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void PredictedProxy_PostDataUpdate_1409C99B0(byte* self, int type)
 {
     BasePostDataUpdate_1405F5FC0(self, type);

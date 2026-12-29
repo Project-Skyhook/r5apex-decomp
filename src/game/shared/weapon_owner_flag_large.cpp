@@ -1,3 +1,4 @@
+// Source Engine: Script getter checking a status flag bit on the resolved weapon owner.
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;
 
@@ -10,7 +11,7 @@ struct WeaponOwnerEntry
 extern WeaponOwnerEntry g_Entities_14241F1A8[];
 extern "C" void PushBool_141061CD0(VM*, int);
 
-// @decomp va=0x141027280 symbol=ScriptWeapon_141027280 status=matched name=sub_141027280 subsys=weapons_and_combat
+// @decomp va=0x141027280 symbol=ScriptWeapon_141027280 status=cleaned name=ScriptWeapon_HasOwnerFlag subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptWeapon_141027280(VM* vm)
 {
     void* receiver;

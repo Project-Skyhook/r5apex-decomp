@@ -1,3 +1,4 @@
+// Source Engine filesystem: CWin32ReadOnlyFile::FS_fgets implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -13,7 +14,7 @@ struct ReadOnlyFile
     s64 position;
 };
 
-// @decomp va=0x14038efc0 symbol=Win32ReadOnlyFile_ReadLine_14038EFC0 status=matched name=CWin32ReadOnlyFile::FS_fgets subsys=files_and_rpak
+// @decomp va=0x14038efc0 symbol=Win32ReadOnlyFile_ReadLine_14038EFC0 status=cleaned name=CWin32ReadOnlyFile::FS_fgets subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE char* Win32ReadOnlyFile_ReadLine_14038EFC0(ReadOnlyFile* file, char* dest, s64 size)
 {
     if (file->Eof())

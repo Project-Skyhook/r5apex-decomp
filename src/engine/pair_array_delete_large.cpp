@@ -1,3 +1,4 @@
+// Source Engine: Frees a dynamically allocated array of pair entries.
 #include "tier0/platform.h"
 
 namespace
@@ -32,7 +33,7 @@ struct PairEntry
 };
 }
 
-// @decomp va=0x140216050 symbol=DeletePairArray_140216050 status=matched name=sub_140216050 subsys=engine_core
+// @decomp va=0x140216050 symbol=DeletePairArray_140216050 status=cleaned name=DeletePairArray subsys=engine_core
 extern "C" DECOMP_NOINLINE void* DeletePairArray_140216050(PairEntry* entries)
 {
     size_t* header = reinterpret_cast<size_t*>(entries) - 1;

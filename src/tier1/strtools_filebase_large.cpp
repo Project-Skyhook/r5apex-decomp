@@ -1,3 +1,4 @@
+// Source Engine tier1: V_FileBase implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -10,7 +11,7 @@ static FORCEINLINE void CopyText(char* out, const char* text, ptrdiff_t size)
         out[size - 1] = 0;
 }
 
-// @decomp va=0x14047cf50 symbol=V_FileBase_14047CF50 status=matched name=sub_14047cf50 subsys=engine_core
+// @decomp va=0x14047cf50 symbol=V_FileBase_14047CF50 status=cleaned name=V_FileBase subsys=engine_core
 extern "C" DECOMP_NOINLINE void V_FileBase_14047CF50(const char* path, char* out, ptrdiff_t capacity)
 {
     if (!*path)

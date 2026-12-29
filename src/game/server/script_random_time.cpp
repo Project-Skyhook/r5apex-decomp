@@ -1,3 +1,4 @@
+// Server script random time setter helper.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -56,7 +57,7 @@ extern "C" Globals* g_globals_14D4EC368;
 }
 using namespace ScriptEntityTests;
 
-// @decomp va=0x140c8d340 symbol=SQ_SetRandomTime_140C8D340 status=matched name=sub_140c8d340 subsys=server_and_world
+// @decomp va=0x140c8d340 symbol=SQ_SetRandomTime_140C8D340 status=cleaned name=SQ_SetRandomTime subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetRandomTime_140C8D340(VM* vm)
 {
     u8* receiver;

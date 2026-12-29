@@ -1,9 +1,10 @@
+// Server config and profile file path formatter.
 #include "tier0/platform.h"
 
 extern "C" bool GetProfileDirectory_140C93DD0(char*, size_t, int);
 extern "C" int FormatPath_14047CBE0(char*, size_t, const char*, ...);
 
-// @decomp va=0x140c93ed0 symbol=GetProfilePath_140C93ED0 status=matched name=sub_140c93ed0 subsys=server_and_world
+// @decomp va=0x140c93ed0 symbol=GetProfilePath_140C93ED0 status=cleaned name=GetProfilePath subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool GetProfilePath_140C93ED0(char* path, size_t length, int type)
 {
     char directory[512];

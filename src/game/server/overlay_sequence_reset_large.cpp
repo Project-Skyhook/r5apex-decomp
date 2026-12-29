@@ -1,3 +1,4 @@
+// Server animation overlay and player sequence reset helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -67,13 +68,13 @@ static FORCEINLINE void ResetLayers(u8* entity)
 }
 using namespace ServerOverlay;
 
-// @decomp va=0x140cce110 symbol=BaseAnimatingOverlay_Reset_140CCE110 status=matched name=shared_vfunc_cce110 subsys=server_and_world
+// @decomp va=0x140cce110 symbol=BaseAnimatingOverlay_Reset_140CCE110 status=cleaned name=BaseAnimatingOverlay_Reset subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BaseAnimatingOverlay_Reset_140CCE110(u8* entity)
 {
     ResetLayers(entity);
 }
 
-// @decomp va=0x140dbbf60 symbol=ResetOverlaySequence_140DBBF60 status=matched name=CPlayer::vfunc_8 subsys=server_and_world
+// @decomp va=0x140dbbf60 symbol=ResetOverlaySequence_140DBBF60 status=cleaned name=CPlayer::ResetOverlaySequence subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ResetOverlaySequence_140DBBF60(u8* entity)
 {
     ResetLayers(entity);

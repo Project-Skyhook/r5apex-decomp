@@ -1,3 +1,4 @@
+// Source Engine networksystem: KeyValuesMessage_Delete implementation.
 #include "tier0/platform.h"
 
 namespace NetworkKeyValues
@@ -25,7 +26,7 @@ extern "C" void Destroy_140473210(void*);
 }
 using namespace NetworkKeyValues;
 
-// @decomp va=0x1402d1340 symbol=KeyValuesMessage_Delete_1402D1340 status=matched name=KeyValuesMessage_Delete subsys=network
+// @decomp va=0x1402d1340 symbol=KeyValuesMessage_Delete_1402D1340 status=cleaned name=KeyValuesMessage_Delete subsys=network
 extern "C" DECOMP_NOINLINE Message* KeyValuesMessage_Delete_1402D1340(Message* message, unsigned flags)
 {
     message->vtable = g_KeyValuesVTable_1413445E0;

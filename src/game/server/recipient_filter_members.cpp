@@ -1,3 +1,4 @@
+// Server CRecipientFilter player and recipient membership helpers.
 #include "tier0/platform.h"
 
 namespace ServerRecipients
@@ -54,7 +55,7 @@ static FORCEINLINE int Find(Filter* filter, int index)
 }
 using namespace ServerRecipients;
 
-// @decomp va=0x140e01470 symbol=AddAllPlayers_140E01470 status=matched name=sub_140e01470 subsys=server_and_world
+// @decomp va=0x140e01470 symbol=AddAllPlayers_140E01470 status=cleaned name=AddAllPlayers subsys=server_and_world
 extern "C" DECOMP_NOINLINE void AddAllPlayers_140E01470(Filter* filter)
 {
     Globals* globals = g_globals_14D4EC368;
@@ -69,7 +70,7 @@ extern "C" DECOMP_NOINLINE void AddAllPlayers_140E01470(Filter* filter)
     }
 }
 
-// @decomp va=0x140e014f0 symbol=AddRecipient_140E014F0 status=matched name=CRecipientFilter__AddRecipient subsys=server_and_world
+// @decomp va=0x140e014f0 symbol=AddRecipient_140E014F0 status=cleaned name=CRecipientFilter::AddRecipient subsys=server_and_world
 extern "C" DECOMP_NOINLINE void AddRecipient_140E014F0(Filter* filter, u8* entity)
 {
     short slot = *reinterpret_cast<short*>(entity + 0x58);
@@ -83,7 +84,7 @@ extern "C" DECOMP_NOINLINE void AddRecipient_140E014F0(Filter* filter, u8* entit
     }
 }
 
-// @decomp va=0x140e01610 symbol=RemoveRecipients_140E01610 status=matched name=CRecipientFilter__RemoveRecipient subsys=server_and_world
+// @decomp va=0x140e01610 symbol=RemoveRecipients_140E01610 status=cleaned name=CRecipientFilter::RemoveRecipient subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RemoveRecipients_140E01610(Filter* filter, u8* entity)
 {
     short slot = *reinterpret_cast<short*>(entity + 0x58);

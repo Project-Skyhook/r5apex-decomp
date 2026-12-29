@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine filesystem: CMaterial::QueueReset implementation.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -63,7 +64,7 @@ struct Command
 };
 }
 
-// @decomp va=0x1403b0a70 symbol=QueueReset_1403B0A70 status=matched name=CMaterial::vfunc_115 subsys=files_and_rpak
+// @decomp va=0x1403b0a70 symbol=QueueReset_1403B0A70 status=cleaned name=CMaterial::QueueReset subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueReset_1403B0A70(Material* mat, short index)
 {
     int mode = g_MaterialMode;

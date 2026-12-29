@@ -1,9 +1,10 @@
+// Source Engine tier1: StringToInt4 implementation.
 #include "tier0/platform.h"
 
 extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
 extern "C" int ToInt_1411ADD80(const char*);
 
-// @decomp va=0x14047d7f0 symbol=StringToInt4_14047D7F0 status=matched name=sub_14047d7f0 subsys=engine_core
+// @decomp va=0x14047d7f0 symbol=StringToInt4_14047D7F0 status=cleaned name=StringToInt4 subsys=engine_core
 extern "C" DECOMP_NOINLINE void StringToInt4_14047D7F0(int* values, int, const char* input)
 {
     char text[128];

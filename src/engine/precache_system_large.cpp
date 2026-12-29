@@ -1,3 +1,4 @@
+// Source Engine: Looks up or inserts a named resource in CPrecacheSystem.
 #include "tier0/platform.h"
 
 namespace
@@ -51,7 +52,7 @@ static FORCEINLINE int Compare(const char* left, const char* right)
 }
 }
 
-// @decomp va=0x1402a17d0 symbol=PrecacheSystem_Cache_1402A17D0 status=matched name=CPrecacheSystem::PrecacheSystem_Cache subsys=engine_core
+// @decomp va=0x1402a17d0 symbol=PrecacheSystem_Cache_1402A17D0 status=cleaned name=CPrecacheSystem::PrecacheSystem_Cache subsys=engine_core
 extern "C" DECOMP_NOINLINE void PrecacheSystem_Cache_1402A17D0(System* system, void* context, int type, const char* name)
 {
     for (Node* node = system->lists[type]; node; node = node->next)

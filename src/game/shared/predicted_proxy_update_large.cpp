@@ -1,3 +1,4 @@
+// Source Engine: Updates predicted first-person proxy state prior to data update.
 #include "tier0/platform.h"
 
 namespace
@@ -33,7 +34,7 @@ static FORCEINLINE void UpdateOrigin(Sample* sample, int width)
 }
 }
 
-// @decomp va=0x1409c9770 symbol=PredictedProxy_PreDataUpdate_1409C9770 status=matched name=C_PredictedFirstPersonProxy::vfunc_8 subsys=weapons_and_combat
+// @decomp va=0x1409c9770 symbol=PredictedProxy_PreDataUpdate_1409C9770 status=cleaned name=C_PredictedFirstPersonProxy::vfunc_8 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void PredictedProxy_PreDataUpdate_1409C9770(byte* self, int type)
 {
     *reinterpret_cast<int*>(self + 0x101C) = *reinterpret_cast<int*>(self + 0xAC);

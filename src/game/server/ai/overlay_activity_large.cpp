@@ -1,3 +1,4 @@
+// Server AI overlay activity selection helper.
 #include <intrin.h>
 namespace AIOverlayActivity
 {
@@ -31,7 +32,7 @@ extern void RemoveLayer_140CCED40(NPC*, int, float, float);
 using namespace AIOverlayActivity;
 
 
-// @decomp va=0x140e9c9d0 symbol=AI_OverlayActivity_140E9C9D0 status=matched name=shared_vfunc_e9c9d0 subsys=ai_and_nav
+// @decomp va=0x140e9c9d0 symbol=AI_OverlayActivity_140E9C9D0 status=cleaned name=AI_OverlayActivity subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_OverlayActivity_140E9C9D0(NPC* self, void* context, int activity, float fade, float, bool loop)
 {
     int sequence = Select_140E96A60(self, activity, context);

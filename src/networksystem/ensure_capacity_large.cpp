@@ -1,3 +1,4 @@
+// Source Engine networksystem: CUtlMemory::EnsureCapacity implementation.
 #include "tier0/platform.h"
 
 namespace NetworkStorage
@@ -38,7 +39,7 @@ extern "C" void Error_140464C60(const char*, ...);
 }
 using namespace NetworkStorage;
 
-// @decomp va=0x140317430 symbol=EnsureCapacity_140317430 status=matched name=CUtlMemory::EnsureCapacity subsys=network
+// @decomp va=0x140317430 symbol=EnsureCapacity_140317430 status=cleaned name=CUtlMemory::EnsureCapacity subsys=network
 extern "C" DECOMP_NOINLINE void EnsureCapacity_140317430(Storage* __restrict storage, s64 count)
 {
     if (storage->capacity >= count)

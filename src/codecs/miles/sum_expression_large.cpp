@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_ParseSum implementation.
 #include "tier0/platform.h"
 
 
@@ -31,7 +32,7 @@ static FORCEINLINE Node* NewOperator(Parser* parser, int kind)
 }
 }
 
-// @decomp va=0x141071790 symbol=Miles_ParseSum_141071790 status=matched name=sub_141071790 subsys=audio_and_miles
+// @decomp va=0x141071790 symbol=Miles_ParseSum_141071790 status=cleaned name=Miles_ParseSum subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* Miles_ParseSum_141071790(Parser* parser)
 {
     Node* left = Product_141071840(parser);

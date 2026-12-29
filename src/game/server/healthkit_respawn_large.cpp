@@ -1,3 +1,4 @@
+// Server CHealthKit respawn handler.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -29,7 +30,7 @@ extern "C" void SetSolidFlags_140B72A90(void*, unsigned);
 extern "C" void DropToFloor_140E36C90(HealthKit*, int, Vector);
 }
 
-// @decomp va=0x140d66bf0 symbol=HealthKit_Respawn_140D66BF0 status=matched name=CHealthKit::vfunc_140 subsys=server_and_world
+// @decomp va=0x140d66bf0 symbol=HealthKit_Respawn_140D66BF0 status=cleaned name=CHealthKit::Respawn subsys=server_and_world
 extern "C" DECOMP_NOINLINE HealthKit* HealthKit_Respawn_140D66BF0(HealthKit* self)
 {
     self->touch = nullptr;

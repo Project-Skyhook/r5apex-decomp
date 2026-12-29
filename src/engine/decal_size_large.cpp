@@ -1,3 +1,4 @@
+// Source Engine: Computes decal width and height from material and random scale parameters.
 #include "tier0/platform.h"
 // @decomp-flags /fp:precise
 
@@ -27,7 +28,7 @@ struct DecalRandom
 extern DecalRandom g_DecalRandom;
 extern unsigned g_DecalScale, g_DecalScaleVariation;
 
-// @decomp va=0x14027b800 symbol=GetDecalSize_14027B800 status=matched name=sub_14027b800 subsys=engine_core
+// @decomp va=0x14027b800 symbol=GetDecalSize_14027B800 status=cleaned name=GetDecalSize subsys=engine_core
 extern "C" DECOMP_NOINLINE void GetDecalSize_14027B800(DecalMaterial *material, float *__restrict width, float *height)
 {
     float scale = 1.0f;

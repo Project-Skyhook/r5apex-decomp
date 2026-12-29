@@ -1,3 +1,4 @@
+// Server patrol and follow AI behavior goal helpers.
 #include "tier0/platform.h"
 
 namespace BehaviorGoals
@@ -35,14 +36,14 @@ struct Follow : Behavior
 }
 using namespace BehaviorGoals;
 
-// @decomp va=0x140edec40 symbol=Patrol_ClearActive status=matched name=CAI_PatrolBehavior::vfunc_30 subsys=ai_and_nav
+// @decomp va=0x140edec40 symbol=Patrol_ClearActive status=cleaned name=CAI_PatrolBehavior::Patrol_ClearActive subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int Patrol_ClearActive(Behavior* self)
 {
     self->active = false;
     return 0;
 }
 
-// @decomp va=0x140ee8150 symbol=Follow_CheckGoal status=matched name=CAI_FollowBehavior::vfunc_4 subsys=ai_and_nav
+// @decomp va=0x140ee8150 symbol=Follow_CheckGoal status=cleaned name=CAI_FollowBehavior::Follow_CheckGoal subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool Follow_CheckGoal(Follow* self, const Point* position)
 {
     auto entity = self->owner->target;

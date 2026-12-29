@@ -1,3 +1,4 @@
+// Source Engine: Configures a root VGUI panel Z-order and visibility state.
 #include "tier0/platform.h"
 
 union PanelContext
@@ -44,7 +45,7 @@ extern Surface *g_Surface_14D40B378;
 extern PanelManager *g_PanelManager_14D40B358;
 extern "C" void SetBounds_1404C3930(Panel *, int, int, int, int);
 
-// @decomp va=0x1402822d0 symbol=SetupRootPanel_1402822D0 status=matched name=sub_1402822d0 subsys=engine_core
+// @decomp va=0x1402822d0 symbol=SetupRootPanel_1402822D0 status=cleaned name=SetupRootPanel subsys=engine_core
 extern "C" DECOMP_NOINLINE void SetupRootPanel_1402822D0(PanelContext context, Panel *panel, int z, bool visible)
 {
     int width;

@@ -1,3 +1,4 @@
+// Server AI region containment and node connectivity queries.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -24,7 +25,7 @@ struct Network
 }
 using namespace AIRegion;
 
-// @decomp va=0x140efb760 symbol=AI_InsideRegion_140EFB760 status=matched name=sub_140efb760 subsys=ai_and_nav
+// @decomp va=0x140efb760 symbol=AI_InsideRegion_140EFB760 status=cleaned name=AI_InsideRegion subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_InsideRegion_140EFB760(void*, const Regions& regions, const Vector& point)
 {
     for (int i = 0; i < regions.count; ++i)
@@ -53,7 +54,7 @@ extern "C" DECOMP_NOINLINE bool AI_InsideRegion_140EFB760(void*, const Regions& 
     return false;
 }
 
-// @decomp va=0x140f1d400 symbol=AI_NodesConnected_140F1D400 status=matched name=sub_140f1d400 subsys=ai_and_nav
+// @decomp va=0x140f1d400 symbol=AI_NodesConnected_140F1D400 status=cleaned name=AI_NodesConnected subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_NodesConnected_140F1D400(Network* self, int first, int second, int hull)
 {
     if (first == second)

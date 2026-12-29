@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_SetKey implementation.
 namespace
 {
 struct Entry
@@ -107,7 +108,7 @@ inline unsigned Insert(Table* table, const Entry& entry)
 }
 }
 
-// @decomp va=0x141048760 symbol=Miles_SetKey_141048760 status=matched name=sub_141048760 subsys=audio_and_miles
+// @decomp va=0x141048760 symbol=Miles_SetKey_141048760 status=cleaned name=Miles_SetKey subsys=audio_and_miles
 extern "C" __declspec(noinline) void Miles_SetKey_141048760(unsigned __int64 key, int value)
 {
     Entry entry;

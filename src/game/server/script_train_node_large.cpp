@@ -1,3 +1,4 @@
+// Server script train node setter.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -41,7 +42,7 @@ static FORCEINLINE void Changed(Mover* self)
 
 using namespace ServerTrainNode;
 
-// @decomp va=0x140c24b10 symbol=SetTrainNode_140C24B10 status=matched name=sub_140c24b10 subsys=server_and_world
+// @decomp va=0x140c24b10 symbol=SetTrainNode_140C24B10 status=cleaned name=SetTrainNode subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetTrainNode_140C24B10(Mover* self, Entity* entity)
 {
     if (!entity)

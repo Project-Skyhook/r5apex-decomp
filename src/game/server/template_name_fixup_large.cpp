@@ -1,3 +1,4 @@
+// Server template entity name fixup helper.
 #include <string.h>
 
 namespace
@@ -50,7 +51,7 @@ static __forceinline bool IsMarker(const char* p)
     return true;
 }
 
-// @decomp va=0x140e1b210 symbol=FixTemplateNames_140E1B210 status=matched name=sub_140e1b210 subsys=server_and_world
+// @decomp va=0x140e1b210 symbol=FixTemplateNames_140E1B210 status=cleaned name=FixTemplateNames subsys=server_and_world
 extern "C" char* FixTemplateNames_140E1B210(int index)
 {
     if (!g_Entities_165D2D4C0[index]->fixedData)

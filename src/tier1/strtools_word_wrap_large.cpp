@@ -1,3 +1,4 @@
+// Source Engine tier1: CanBreakAfter implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -18,7 +19,7 @@ static FORCEINLINE bool Allowed(wchar_t c, const wchar_t (&excluded)[Count])
 }
 }
 
-// @decomp va=0x14047d8f0 symbol=CanBreakAfter_14047D8F0 status=matched name=sub_14047d8f0 subsys=engine_core
+// @decomp va=0x14047d8f0 symbol=CanBreakAfter_14047D8F0 status=cleaned name=CanBreakAfter subsys=engine_core
 extern "C" DECOMP_NOINLINE bool CanBreakAfter_14047D8F0(const wchar_t* text)
 {
     if (!text || !text[0] || !text[1])

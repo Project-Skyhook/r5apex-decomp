@@ -1,3 +1,4 @@
+// Server CTempEntsSystem suppression toggle handler.
 #include "tier0/platform.h"
 
 namespace TempRecipients
@@ -10,7 +11,7 @@ extern "C" void RemoveRecipients_140E01610(Filter*, void*);
 }
 using namespace TempRecipients;
 
-// @decomp va=0x140e109d0 symbol=TempEnts_Suppress_140E109D0 status=matched name=CTempEntsSystem::vfunc_1 subsys=server_and_world
+// @decomp va=0x140e109d0 symbol=TempEnts_Suppress_140E109D0 status=cleaned name=CTempEntsSystem::TempEnts_Suppress subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool TempEnts_Suppress_140E109D0(System* system, Filter* filter)
 {
     if (system->depth <= 0 && system->excluded)

@@ -1,3 +1,4 @@
+// Server angle quantization helper.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -16,7 +17,7 @@ static FORCEINLINE float Quantize(float angle)
 }
 }
 
-// @decomp va=0x140d04470 symbol=QuantizeAngles_140D04470 status=matched name=sub_140d04470 subsys=server_and_world
+// @decomp va=0x140d04470 symbol=QuantizeAngles_140D04470 status=cleaned name=QuantizeAngles subsys=server_and_world
 extern "C" DECOMP_NOINLINE void QuantizeAngles_140D04470(float* angles)
 {
     angles[0] = Quantize(angles[0]);

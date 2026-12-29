@@ -1,3 +1,4 @@
+// Tier0 XLog file open routine
 #include "tier0/platform.h"
 
 namespace XLogX
@@ -38,7 +39,7 @@ extern "C" __declspec(dllimport) void* CreateFileA(const char*, unsigned, unsign
 }
 using namespace XLogX;
 
-// @decomp va=0x1404682e0 symbol=Open_1404682E0 status=matched name=sub_1404682e0 subsys=engine_core
+// @decomp va=0x1404682e0 symbol=Open_1404682E0 status=cleaned name=Open subsys=engine_core
 extern "C" DECOMP_NOINLINE void Open_1404682E0(Record* record)
 {
     if (!g_Stamp_14D40BB10)

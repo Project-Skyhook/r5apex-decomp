@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): ParseShift implementation.
 #include "tier0/platform.h"
 
 namespace Expressions
@@ -33,7 +34,7 @@ static FORCEINLINE Node* OperatorNode(Parser* parser, int kind)
 using namespace Expressions;
 
 
-// @decomp va=0x141071650 symbol=ParseShift_141071650 status=matched name=sub_141071650 subsys=audio_and_miles
+// @decomp va=0x141071650 symbol=ParseShift_141071650 status=cleaned name=ParseShift subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* ParseShift_141071650(Parser* parser)
 {
     Node* left = ParseSum_141071790(parser);

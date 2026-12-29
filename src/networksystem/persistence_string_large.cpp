@@ -1,3 +1,4 @@
+// Source Engine networksystem: CVEngineServer::SendPersistence_String implementation.
 #include "tier0/platform.h"
 
 namespace Persistence_string
@@ -68,7 +69,7 @@ static FORCEINLINE byte* GetData(int slot, Client* volatile* out)
 }
 using namespace Persistence_string;
 
-// @decomp va=0x140316100 symbol=SendPersistence_140316100 status=matched name=CVEngineServer::vfunc_197 subsys=network
+// @decomp va=0x140316100 symbol=SendPersistence_140316100 status=cleaned name=CVEngineServer::SendPersistence_String subsys=network
 extern "C" DECOMP_NOINLINE void SendPersistence_140316100(void*, int slot, s64 key, const char* value)
 {
     Client* volatile client;

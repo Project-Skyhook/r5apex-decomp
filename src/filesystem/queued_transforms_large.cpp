@@ -1,3 +1,4 @@
+// Source Engine filesystem/materialsystem: CMatQueuedRenderContext matrix3x4 queue commands.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -71,14 +72,14 @@ static FORCEINLINE void QueueMatrix(Context* context, int index, const Matrix<3>
 
 extern "C" void Dispatch_1403CC2D8();
 
-// @decomp va=0x1403b8140 symbol=QueueMatrix3x4_1403B8140 status=matched name=CMatQueuedRenderContext::vfunc_54 subsys=files_and_rpak
+// @decomp va=0x1403b8140 symbol=QueueMatrix3x4_1403B8140 status=cleaned name=CMatQueuedRenderContext::QueueMatrix3x4_54 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueMatrix3x4_1403B8140(Context* context, int index, const Matrix<3>* input)
 {
     QueueMatrix<Dispatch_1403CC2D8>(context, index, input);
 }
 extern "C" void Dispatch_1403CC580();
 
-// @decomp va=0x1403b8430 symbol=QueueMatrix3x4_1403B8430 status=matched name=CMatQueuedRenderContext::vfunc_59 subsys=files_and_rpak
+// @decomp va=0x1403b8430 symbol=QueueMatrix3x4_1403B8430 status=cleaned name=CMatQueuedRenderContext::QueueMatrix3x4_59 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueMatrix3x4_1403B8430(Context* context, int index, const Matrix<3>* input)
 {
     QueueMatrix<Dispatch_1403CC580>(context, index, input);

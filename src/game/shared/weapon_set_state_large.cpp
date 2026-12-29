@@ -1,3 +1,4 @@
+// Source Engine: Transitions weapon state and notifies its resolved owning entity.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ extern "C" byte* GetWeaponModel_140678300(byte*, byte*);
 extern "C" void UpdateWeaponModel_1407E2D90(byte*, byte*, byte*, byte*);
 }
 
-// @decomp va=0x140a43910 symbol=Weapon_SetState_140A43910 status=matched name=sub_140a43910 subsys=weapons_and_combat
+// @decomp va=0x140a43910 symbol=Weapon_SetState_140A43910 status=cleaned name=Weapon_SetState subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_SetState_140A43910(byte* self, int state)
 {
     auto& current = *reinterpret_cast<int*>(self + 0x1344);

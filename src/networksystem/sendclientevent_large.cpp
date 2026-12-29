@@ -1,3 +1,4 @@
+// Source Engine networksystem: CVEngineServer::SendClientEvent implementation.
 #include "tier0/platform.h"
 
 namespace SendClientEvent
@@ -23,7 +24,7 @@ extern "C" bool SendMessage_140302BC0(Client*, Message*, bool, bool, bool);
 }
 using namespace SendClientEvent;
 
-// @decomp va=0x140314b10 symbol=SendClientEvent_140314B10 status=matched name=CVEngineServer::vfunc_39 subsys=network
+// @decomp va=0x140314b10 symbol=SendClientEvent_140314B10 status=cleaned name=CVEngineServer::SendClientEvent subsys=network
 extern "C" DECOMP_NOINLINE void SendClientEvent_140314B10(void*, s16 player, int event, int entity, const float* origin, int a, int b, int c)
 {
     Client* client;

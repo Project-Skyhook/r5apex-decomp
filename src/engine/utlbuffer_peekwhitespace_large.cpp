@@ -1,3 +1,4 @@
+// Source Engine: Scans ahead across leading whitespace inside a CUtlBuffer.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -43,7 +44,7 @@ static FORCEINLINE bool CheckPeek(Buffer* b, ptrdiff_t size)
     return ok;
 }
 
-// @decomp va=0x14047dea0 symbol=PeekWhitespace_14047DEA0 status=matched name=sub_14047dea0 subsys=engine_core
+// @decomp va=0x14047dea0 symbol=PeekWhitespace_14047DEA0 status=cleaned name=CUtlBuffer_PeekWhitespace subsys=engine_core
 extern "C" DECOMP_NOINLINE ptrdiff_t PeekWhitespace_14047DEA0(Buffer* b)
 {
     ptrdiff_t n = 0;

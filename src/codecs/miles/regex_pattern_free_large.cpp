@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_FreePattern implementation.
 #include "tier0/platform.h"
 
 
@@ -40,7 +41,7 @@ static FORCEINLINE void Free(void* ptr, unsigned size, int category)
 }
 }
 
-// @decomp va=0x14105f660 symbol=Miles_FreePattern_14105F660 status=matched name=sub_14105f660 subsys=audio_and_miles
+// @decomp va=0x14105f660 symbol=Miles_FreePattern_14105F660 status=cleaned name=Miles_FreePattern subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_FreePattern_14105F660(Pattern* pattern, int category)
 {
     if (pattern)

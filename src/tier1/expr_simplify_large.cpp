@@ -1,3 +1,4 @@
+// Source Engine tier1: SimplifyNode implementation.
 #include "tier0/platform.h"
 
 namespace Expression
@@ -32,7 +33,7 @@ struct Evaluator
 }
 using namespace Expression;
 
-// @decomp va=0x140472330 symbol=SimplifyNode_140472330 status=matched name=sub_140472330 subsys=engine_core
+// @decomp va=0x140472330 symbol=SimplifyNode_140472330 status=cleaned name=SimplifyNode subsys=engine_core
 extern "C" DECOMP_NOINLINE bool SimplifyNode_140472330(Evaluator* e, Node*& tree)
 {
     if (!tree)

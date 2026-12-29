@@ -1,3 +1,4 @@
+// Source Engine filesystem: SetCompositionText implementation.
 #include "tier0/platform.h"
 #include <wchar.h>
 
@@ -34,7 +35,7 @@ struct Input
 };
 }
 
-// @decomp va=0x14039c760 symbol=SetCompositionText_14039C760 status=matched name=sub_14039c760 subsys=files_and_rpak
+// @decomp va=0x14039c760 symbol=SetCompositionText_14039C760 status=cleaned name=SetCompositionText subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void SetCompositionText_14039C760(Input* input, const wchar_t* text, unsigned length)
 {
     if (input->blocked)

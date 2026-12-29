@@ -1,3 +1,4 @@
+// TSList test push/pop stress loop
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -16,7 +17,7 @@ extern "C" int Random_1411BC6A0();
 }
 using namespace TSListTests;
 
-// @decomp va=0x140467470 symbol=PushPop_140467470 status=matched name=sub_140467470 subsys=engine_core
+// @decomp va=0x140467470 symbol=PushPop_140467470 status=cleaned name=PushPop subsys=engine_core
 extern "C" DECOMP_NOINLINE void PushPop_140467470()
 {
     for (;;)

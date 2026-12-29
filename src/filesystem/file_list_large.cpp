@@ -1,3 +1,4 @@
+// Source Engine filesystem: FileList_Unlink implementation.
 #include "tier0/platform.h"
 
 namespace {
@@ -14,7 +15,7 @@ struct FileList {
 }
 extern "C" FileList g_FileList_141877440;
 
-// @decomp va=0x140393790 symbol=FileList_Unlink_393790 status=matched name=sub_140393790 subsys=files_and_rpak
+// @decomp va=0x140393790 symbol=FileList_Unlink_393790 status=cleaned name=FileList_Unlink subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void FileList_Unlink_393790(void*, u16 index)
 {
     auto& list = g_FileList_141877440;

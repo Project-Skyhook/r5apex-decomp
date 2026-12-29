@@ -1,3 +1,4 @@
+// Server CLight and CCascadeLight key-value parsing and client-class check.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -56,7 +57,7 @@ extern "C" const char* g_clientClasses_141524920[12];
 }
 using namespace ServerClassAndLightNames;
 
-// @decomp va=0x140c94c80 symbol=CLight_KeyValue_140C94C80 status=matched name=CLight::vfunc_27 subsys=server_and_world
+// @decomp va=0x140c94c80 symbol=CLight_KeyValue_140C94C80 status=cleaned name=CLight::KeyValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool CLight_KeyValue_140C94C80(u8* entity, const char* key, const char* value)
 {
     if (!Compare_140466D30(key, "pitch"))
@@ -71,7 +72,7 @@ extern "C" DECOMP_NOINLINE bool CLight_KeyValue_140C94C80(u8* entity, const char
     return BaseKeyValue_140D03DA0(entity, key, value);
 }
 
-// @decomp va=0x140d46500 symbol=CCascadeLight_ReadKey_140D46500 status=matched name=CCascadeLight::vfunc_28 subsys=server_and_world
+// @decomp va=0x140d46500 symbol=CCascadeLight_ReadKey_140D46500 status=cleaned name=CCascadeLight::ReadKey subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool CCascadeLight_ReadKey_140D46500(u8* entity, const char* key, char* text, int length)
 {
     if (!Compare_140466D30(key, "color"))
@@ -83,7 +84,7 @@ extern "C" DECOMP_NOINLINE bool CCascadeLight_ReadKey_140D46500(u8* entity, cons
     return ReadKey_140B5C3C0(entity, key, text, length);
 }
 
-// @decomp va=0x140d54fe0 symbol=IsClientClass_140D54FE0 status=matched name=sub_140d54fe0 subsys=server_and_world
+// @decomp va=0x140d54fe0 symbol=IsClientClass_140D54FE0 status=cleaned name=IsClientClass subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool IsClientClass_140D54FE0(const char* name)
 {
     for (unsigned i = 0; i < 12; ++i)

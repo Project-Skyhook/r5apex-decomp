@@ -1,3 +1,4 @@
+// Server player passive ability and linked entity update helpers.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -24,7 +25,7 @@ static FORCEINLINE void NetworkStateChanged(u8* entity)
 }
 using namespace ServerNetworkChanges;
 
-// @decomp va=0x140dd5740 symbol=AddPassive_140DD5740 status=matched name=sub_140dd5740 subsys=server_and_world
+// @decomp va=0x140dd5740 symbol=AddPassive_140DD5740 status=cleaned name=AddPassive subsys=server_and_world
 extern "C" DECOMP_NOINLINE void AddPassive_140DD5740(u8* entity, unsigned passive)
 {
     if (passive > 127)
@@ -38,7 +39,7 @@ extern "C" DECOMP_NOINLINE void AddPassive_140DD5740(u8* entity, unsigned passiv
     }
 }
 
-// @decomp va=0x140dd57d0 symbol=RemovePassive_140DD57D0 status=matched name=sub_140dd57d0 subsys=server_and_world
+// @decomp va=0x140dd57d0 symbol=RemovePassive_140DD57D0 status=cleaned name=RemovePassive subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RemovePassive_140DD57D0(u8* entity, unsigned passive)
 {
     if (passive > 127)
@@ -52,7 +53,7 @@ extern "C" DECOMP_NOINLINE void RemovePassive_140DD57D0(u8* entity, unsigned pas
     }
 }
 
-// @decomp va=0x140e03900 symbol=SetLinkedEntity_140E03900 status=matched name=sub_140e03900 subsys=server_and_world
+// @decomp va=0x140e03900 symbol=SetLinkedEntity_140E03900 status=cleaned name=SetLinkedEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetLinkedEntity_140E03900(u8* entity, u8* linked, u16 index)
 {
     NetworkStateChanged(entity);
@@ -63,7 +64,7 @@ extern "C" DECOMP_NOINLINE void SetLinkedEntity_140E03900(u8* entity, u8* linked
     UpdateLinks_140E04580(entity);
 }
 
-// @decomp va=0x140e03980 symbol=SetLinkedEntity_140E03980 status=matched name=sub_140e03980 subsys=server_and_world
+// @decomp va=0x140e03980 symbol=SetLinkedEntity_140E03980 status=cleaned name=SetLinkedEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetLinkedEntity_140E03980(u8* entity, u8* linked, u16 index)
 {
     NetworkStateChanged(entity);

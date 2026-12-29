@@ -1,3 +1,4 @@
+// Source Engine: Queues a debug overlay oriented bounding box at the given origin.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -9,7 +10,7 @@ struct Transform { float m[3][4]; };
 
 extern "C" void DrawBox_140207980(const Transform&, const Vec&, const Vec&, const Vec&, int, int, int, bool, float);
 
-// @decomp va=0x140207ae0 symbol=DrawBoxAtOrigin_140207AE0 status=matched name=sub_140207ae0 subsys=engine_core
+// @decomp va=0x140207ae0 symbol=DrawBoxAtOrigin_140207AE0 status=cleaned name=DrawBoxAtOrigin subsys=engine_core
 extern "C" DECOMP_NOINLINE void DrawBoxAtOrigin_140207AE0(const Vec& origin, const Vec& mins, const Vec& maxs, const Vec& angles,
     int r, int g, int b, bool wireframe, float duration)
 {

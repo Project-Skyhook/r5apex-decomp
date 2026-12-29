@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// CPhysicsCollision storage allocator and destruction helpers
 #include "tier0/platform.h"
 
 namespace
@@ -40,13 +41,13 @@ static FORCEINLINE Allocator* Mem()
     return allocator;
 }
 
-// @decomp va=0x14058c6e0 symbol=PhysicsStorage_Destroy status=matched name=CPhysicsCollision::vfunc_4 subsys=physics
+// @decomp va=0x14058c6e0 symbol=PhysicsStorage_Destroy status=cleaned name=CPhysicsCollision::vfunc_4 subsys=physics
 extern "C" DECOMP_NOINLINE void PhysicsStorage_Destroy(void*, Shape* shape)
 {
     shape->methods->destroy(shape);
 }
 
-// @decomp va=0x14058d200 symbol=PhysicsStorage_AllocateBlock status=matched name=CPhysicsCollision::vfunc_22 subsys=physics
+// @decomp va=0x14058d200 symbol=PhysicsStorage_AllocateBlock status=cleaned name=CPhysicsCollision::vfunc_22 subsys=physics
 extern "C" DECOMP_NOINLINE void* PhysicsStorage_AllocateBlock(void*, Block* block, size_t size)
 {
     void* data = block->data;
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE void* PhysicsStorage_AllocateBlock(void*, Block* bloc
     return block->data;
 }
 
-// @decomp va=0x14058d290 symbol=PhysicsStorage_FreeBlock status=matched name=CPhysicsCollision::vfunc_23 subsys=physics
+// @decomp va=0x14058d290 symbol=PhysicsStorage_FreeBlock status=cleaned name=CPhysicsCollision::vfunc_23 subsys=physics
 extern "C" DECOMP_NOINLINE void PhysicsStorage_FreeBlock(void*, Block* block)
 {
     void* data = block->data;
@@ -88,7 +89,7 @@ extern "C" DECOMP_NOINLINE void PhysicsStorage_FreeBlock(void*, Block* block)
     block->data = nullptr;
 }
 
-// @decomp va=0x14058d350 symbol=PhysicsStorage_CreateParser status=matched name=CPhysicsCollision::vfunc_16 subsys=physics
+// @decomp va=0x14058d350 symbol=PhysicsStorage_CreateParser status=cleaned name=CPhysicsCollision::vfunc_16 subsys=physics
 extern "C" DECOMP_NOINLINE Parser* PhysicsStorage_CreateParser(void*, const char* input)
 {
     Allocator* mem = Mem();
@@ -103,7 +104,7 @@ extern "C" DECOMP_NOINLINE Parser* PhysicsStorage_CreateParser(void*, const char
     return nullptr;
 }
 
-// @decomp va=0x14058c060 symbol=PhysicsStorage_Count status=matched name=CPhysicsCollision::vfunc_12 subsys=physics
+// @decomp va=0x14058c060 symbol=PhysicsStorage_Count status=cleaned name=CPhysicsCollision::vfunc_12 subsys=physics
 extern "C" DECOMP_NOINLINE int PhysicsStorage_Count(void*, Shape* shape)
 {
     Array array;
@@ -121,7 +122,7 @@ extern "C" DECOMP_NOINLINE int PhysicsStorage_Count(void*, Shape* shape)
     return count;
 }
 
-// @decomp va=0x14058c0d0 symbol=PhysicsStorage_Collect status=matched name=CPhysicsCollision::vfunc_11 subsys=physics
+// @decomp va=0x14058c0d0 symbol=PhysicsStorage_Collect status=cleaned name=CPhysicsCollision::vfunc_11 subsys=physics
 extern "C" DECOMP_NOINLINE int PhysicsStorage_Collect(void*, Shape* shape, void* volatile* output, int limit)
 {
     Array array;
@@ -144,7 +145,7 @@ extern "C" DECOMP_NOINLINE int PhysicsStorage_Collect(void*, Shape* shape, void*
     return count;
 }
 
-// @decomp va=0x14058e7c0 symbol=PhysicsStorage_DestroyStore status=matched name=sub_14058e7c0 subsys=physics
+// @decomp va=0x14058e7c0 symbol=PhysicsStorage_DestroyStore status=cleaned name=PhysicsStorage_DestroyStore subsys=physics
 extern "C" DECOMP_NOINLINE Store* PhysicsStorage_DestroyStore(Store* self)
 {
     void* data = self->data;

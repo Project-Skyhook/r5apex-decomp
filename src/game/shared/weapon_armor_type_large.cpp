@@ -1,8 +1,9 @@
 // @decomp-flags /fp:precise
+// Source Engine: Script getter for weapon armor-type indexed integer values.
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;
 
-// @decomp va=0x141023b30 symbol=ScriptWeapon_141023B30 status=matched name=sub_141023b30 subsys=weapons_and_combat
+// @decomp va=0x141023b30 symbol=ScriptWeapon_141023B30 status=cleaned name=ScriptWeapon_GetArmorTypeValue subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptWeapon_141023B30(VM* vm)
 {
     void* receiver;

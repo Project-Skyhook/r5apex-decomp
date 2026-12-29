@@ -1,3 +1,4 @@
+// Server entity factory registration with local static instances.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -21,7 +22,7 @@ struct RegisterFactory
 
 extern "C" u8 g_Factory_142871EC8;
 
-// @decomp va=0x140bd89a0 symbol=CPlayerDecoy_RegisterFactory_BD89A0 status=matched name=sub_140bd89a0 subsys=particles
+// @decomp va=0x140bd89a0 symbol=CPlayerDecoy_RegisterFactory_BD89A0 status=cleaned name=CPlayerDecoy_RegisterFactory subsys=particles
 extern "C" DECOMP_NOINLINE void CPlayerDecoy_RegisterFactory_BD89A0()
 {
     static RegisterFactory registration(&g_Factory_142871EC8, "player_decoy", "CPlayerDecoy");
@@ -29,7 +30,7 @@ extern "C" DECOMP_NOINLINE void CPlayerDecoy_RegisterFactory_BD89A0()
 
 extern "C" u8 g_Factory_142873A30;
 
-// @decomp va=0x140d458c0 symbol=CCascadeLight_RegisterFactory_D458C0 status=matched name=sub_140d458c0 subsys=server_and_world
+// @decomp va=0x140d458c0 symbol=CCascadeLight_RegisterFactory_D458C0 status=cleaned name=CCascadeLight_RegisterFactory subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CCascadeLight_RegisterFactory_D458C0()
 {
     static RegisterFactory registration(&g_Factory_142873A30, "env_cascade_light", "CCascadeLight");
@@ -37,7 +38,7 @@ extern "C" DECOMP_NOINLINE void CCascadeLight_RegisterFactory_D458C0()
 
 extern "C" u8 g_Factory_142873608;
 
-// @decomp va=0x140d6f920 symbol=CNPC_Dropship_RegisterFactory_D6F920 status=matched name=sub_140d6f920 subsys=server_and_world
+// @decomp va=0x140d6f920 symbol=CNPC_Dropship_RegisterFactory_D6F920 status=cleaned name=CNPC_Dropship_RegisterFactory subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CNPC_Dropship_RegisterFactory_D6F920()
 {
     static RegisterFactory registration(&g_Factory_142873608, "npc_dropship", "CNPC_Dropship");
@@ -45,7 +46,7 @@ extern "C" DECOMP_NOINLINE void CNPC_Dropship_RegisterFactory_D6F920()
 
 extern "C" u8 g_Factory_142874088;
 
-// @decomp va=0x140db6150 symbol=CPlayer_RegisterFactory_DB6150 status=matched name=sub_140db6150 subsys=server_and_world
+// @decomp va=0x140db6150 symbol=CPlayer_RegisterFactory_DB6150 status=cleaned name=CPlayer_RegisterFactory subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CPlayer_RegisterFactory_DB6150()
 {
     static RegisterFactory registration(&g_Factory_142874088, "player", "CPlayer");

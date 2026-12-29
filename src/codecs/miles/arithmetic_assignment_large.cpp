@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_EmitArithmeticAssignment implementation.
 #include "tier0/platform.h"
 
 
@@ -10,7 +11,7 @@ extern "C" int Pop_1410856E0(void*);
 extern "C" void Emit_141086630(void*, Instruction*);
 }
 
-// @decomp va=0x1410708c0 symbol=Miles_EmitArithmeticAssignment_1410708C0 status=matched name=sub_1410708c0 subsys=audio_and_miles
+// @decomp va=0x1410708c0 symbol=Miles_EmitArithmeticAssignment_1410708C0 status=cleaned name=Miles_EmitArithmeticAssignment subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_EmitArithmeticAssignment_1410708C0(Compiler* self, int token, Node* node)
 {
     short op;

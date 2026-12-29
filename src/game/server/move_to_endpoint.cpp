@@ -1,3 +1,4 @@
+// Server linear mover endpoint movement helpers.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -10,7 +11,7 @@ extern "C" void LinearMove_140E10670(u8*, const Vector*, float);
 }
 using namespace ServerMovement;
 
-// @decomp va=0x140d535d0 symbol=MoveToEndpoint_140D535D0 status=matched name=sub_140d535d0 subsys=server_and_world
+// @decomp va=0x140d535d0 symbol=MoveToEndpoint_140D535D0 status=cleaned name=MoveToEndpoint subsys=server_and_world
 extern "C" DECOMP_NOINLINE void MoveToEndpoint_140D535D0(u8* entity)
 {
     const Vector& target = *reinterpret_cast<Vector*>(entity + 0xb2c);
@@ -42,7 +43,7 @@ extern "C" DECOMP_NOINLINE void MoveToEndpoint_140D535D0(u8* entity)
     }
 }
 
-// @decomp va=0x140d536b0 symbol=MoveToEndpoint_140D536B0 status=matched name=sub_140d536b0 subsys=server_and_world
+// @decomp va=0x140d536b0 symbol=MoveToEndpoint_140D536B0 status=cleaned name=MoveToEndpoint subsys=server_and_world
 extern "C" DECOMP_NOINLINE void MoveToEndpoint_140D536B0(u8* entity)
 {
     const Vector& target = *reinterpret_cast<Vector*>(entity + 0xb20);

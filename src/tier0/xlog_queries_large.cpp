@@ -1,3 +1,4 @@
+// Tier0 XLog writing and closed state query helpers
 #include "tier0/platform.h"
 
 namespace XLogX
@@ -47,14 +48,14 @@ struct Guard
 }
 using namespace XLogX;
 
-// @decomp va=0x140469060 symbol=XLog_IsWriting_140469060 status=matched name=sub_140469060 subsys=engine_core
+// @decomp va=0x140469060 symbol=XLog_IsWriting_140469060 status=cleaned name=XLog_IsWriting subsys=engine_core
 extern "C" DECOMP_NOINLINE bool XLog_IsWriting_140469060(Record* record)
 {
     Guard guard(record);
     return record->state == 0;
 }
 
-// @decomp va=0x1404690d0 symbol=XLog_IsClosed_1404690D0 status=matched name=sub_1404690d0 subsys=engine_core
+// @decomp va=0x1404690d0 symbol=XLog_IsClosed_1404690D0 status=cleaned name=XLog_IsClosed subsys=engine_core
 extern "C" DECOMP_NOINLINE bool XLog_IsClosed_1404690D0(Record* record)
 {
     Guard guard(record);

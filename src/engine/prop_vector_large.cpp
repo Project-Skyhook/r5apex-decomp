@@ -1,3 +1,4 @@
+// Source Engine: Decodes a networked vector property into an output value.
 #include "tier0/platform.h"
 
 #include <xmmintrin.h>
@@ -53,7 +54,7 @@ FORCEINLINE void Decode(DecodeContext* context, Property* property, void* reader
 }
 }
 
-// @decomp va=0x140217190 symbol=DecodeVector_140217190 status=matched name=sub_140217190 subsys=engine_core
+// @decomp va=0x140217190 symbol=DecodeVector_140217190 status=cleaned name=DecodeVector subsys=engine_core
 
 extern "C" DECOMP_NOINLINE void DecodeVector_140217190(DecodeContext* context, Property* property, void* reader, VectorValue* out)
 {

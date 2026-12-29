@@ -1,3 +1,4 @@
+// Server global networked entity variable lookup.
 #include "tier0/platform.h"
 
 namespace ServerNetHandle
@@ -37,7 +38,7 @@ extern "C" void ScriptError_1408DDB70(const char*, ...);
 
 using namespace ServerNetHandle;
 
-// @decomp va=0x140c19b00 symbol=GetGlobalNetEntity_140C19B00 status=matched name=sub_140c19b00 subsys=server_and_world
+// @decomp va=0x140c19b00 symbol=GetGlobalNetEntity_140C19B00 status=cleaned name=GetGlobalNetEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE Entity* GetGlobalNetEntity_140C19B00(const char* name)
 {
     int id;

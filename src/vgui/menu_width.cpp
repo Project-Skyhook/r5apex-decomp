@@ -1,3 +1,4 @@
+// vgui::Menu width calculation helper
 #include "tier0/platform.h"
 
 namespace MenuLayout
@@ -37,7 +38,7 @@ static FORCEINLINE Ret Call(Object* obj, Args...args)
 }
 using namespace MenuLayout;
 
-// @decomp va=0x14050e610 symbol=Menu_CalculateWidth status=matched name=sub_14050e610 subsys=vgui_and_input
+// @decomp va=0x14050e610 symbol=Menu_CalculateWidth status=cleaned name=Menu_CalculateWidth subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Menu_CalculateWidth(Menu* self)
 {
     if (!(self->flags & 4))

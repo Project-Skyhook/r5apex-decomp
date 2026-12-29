@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Insertion-sort and comparator helpers for server target priority ranking.
 #include "tier0/platform.h"
 #include <algorithm>
 
@@ -64,6 +65,6 @@ struct Order
 using namespace ServerPriority;
 using PriorityPredicate = std::_Ref_fn<Order>;
 
-// @decomp va=0x140fe8480 symbol=??$_Insertion_sort_unchecked@PEAUCandidate@ServerPriority@@U?$_Ref_fn@UOrder@ServerPriority@@@std@@@std@@YAXPEAUCandidate@ServerPriority@@0U?$_Ref_fn@UOrder@ServerPriority@@@0@@Z status=matched name=sub_140fe8480 subsys=weapons_and_combat
-// @decomp va=0x140fb83d0 symbol=??$?RAEAUCandidate@ServerPriority@@AEAU01@@?$_Ref_fn@UOrder@ServerPriority@@@std@@QEAA_NAEAUCandidate@ServerPriority@@0@Z status=matched name=sub_140fb83d0 subsys=weapons_and_combat
+// @decomp va=0x140fe8480 symbol=??$_Insertion_sort_unchecked@PEAUCandidate@ServerPriority@@U?$_Ref_fn@UOrder@ServerPriority@@@std@@@std@@YAXPEAUCandidate@ServerPriority@@0U?$_Ref_fn@UOrder@ServerPriority@@@0@@Z status=cleaned name=ServerPriority::InsertionSortCandidates subsys=weapons_and_combat
+// @decomp va=0x140fb83d0 symbol=??$?RAEAUCandidate@ServerPriority@@AEAU01@@?$_Ref_fn@UOrder@ServerPriority@@@std@@QEAA_NAEAUCandidate@ServerPriority@@0@Z status=cleaned name=ServerPriority::CompareCandidates subsys=weapons_and_combat
 template void std::_Sort_unchecked(Candidate*, Candidate*, ptrdiff_t, PriorityPredicate);

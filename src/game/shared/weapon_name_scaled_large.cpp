@@ -1,3 +1,4 @@
+// Source Engine: Looks up a hashed weapon entry by name and returns a scaled float value.
 #include "tier0/platform.h"
 
 namespace WeaponNameLookup
@@ -39,7 +40,7 @@ static FORCEINLINE const Entry* Find(u64 hash)
     return entry;
 }
 
-// @decomp va=0x14103f550 symbol=Weapon_LookupScaled_14103F550 status=matched name=sub_14103f550 subsys=weapons_and_combat
+// @decomp va=0x14103f550 symbol=Weapon_LookupScaled_14103F550 status=cleaned name=Weapon_LookupScaled subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float Weapon_LookupScaled_14103F550(void* self, float scale, const char* name, void* context)
 {
     u64 hash = 0xcbf29ce484222325ull;

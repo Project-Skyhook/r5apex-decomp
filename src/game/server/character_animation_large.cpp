@@ -1,3 +1,4 @@
+// Server character animation state update helper.
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -38,7 +39,7 @@ static FORCEINLINE void Mark(u8* entity)
 }
 using namespace ServerCharacter;
 
-// @decomp va=0x140cc91b0 symbol=UpdateCharacterAnimation_140CC91B0 status=matched name=sub_140cc91b0 subsys=server_and_world
+// @decomp va=0x140cc91b0 symbol=UpdateCharacterAnimation_140CC91B0 status=cleaned name=UpdateCharacterAnimation subsys=server_and_world
 extern "C" DECOMP_NOINLINE void UpdateCharacterAnimation_140CC91B0(u8* entity)
 {
     using Predicate = bool (*)(u8*);

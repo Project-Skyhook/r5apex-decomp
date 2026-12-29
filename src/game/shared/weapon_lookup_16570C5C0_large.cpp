@@ -1,3 +1,4 @@
+// Source Engine: Finds a client weapon definition index by case-insensitive name.
 #include "tier0/platform.h"
 
 namespace
@@ -43,7 +44,7 @@ static FORCEINLINE int Compare(const char* left, const char* right)
 }
 }
 
-// @decomp va=0x1409c6ce0 symbol=FindWeaponIndex_1409C6CE0 status=matched name=sub_1409c6ce0 subsys=weapons_and_combat
+// @decomp va=0x1409c6ce0 symbol=FindWeaponIndex_1409C6CE0 status=cleaned name=FindClientWeaponIndex subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int FindWeaponIndex_1409C6CE0(const char* name)
 {
     for (int i = 0; i < g_Count_16570C5D8; ++i)

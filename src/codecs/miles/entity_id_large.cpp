@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_GetEntityId implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -9,7 +10,7 @@ extern "C" int Raise_1410651E0(VM*, const char*);
 extern "C" const char InvalidType_1415B5FB8[];
 }
 
-// @decomp va=0x141060950 symbol=Miles_GetEntityId_141060950 status=matched name=sub_141060950 subsys=audio_and_miles
+// @decomp va=0x141060950 symbol=Miles_GetEntityId_141060950 status=cleaned name=Miles_GetEntityId subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_GetEntityId_141060950(VM* vm)
 {
     // The original error path rejoins the getter without a null check.

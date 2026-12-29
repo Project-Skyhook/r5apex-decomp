@@ -1,3 +1,4 @@
+// Server AI storage release helper.
 #include "tier1/utl_buffer_purge.h"
 
 namespace AICleanup
@@ -26,7 +27,7 @@ extern Vector storage_165DAD7F0;
 }
 using namespace AICleanup;
 
-// @decomp va=0x140f36030 symbol=AI_ReleaseStorage status=matched name=sub_140f36030 subsys=ai_and_nav
+// @decomp va=0x140f36030 symbol=AI_ReleaseStorage status=cleaned name=AI_ReleaseStorage subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ReleaseStorage()
 {
     auto& list = storage_165DAD7F0;

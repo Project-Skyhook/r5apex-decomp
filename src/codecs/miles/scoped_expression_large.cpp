@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_ParseScoped implementation.
 #include <new>
 #include "tier0/platform.h"
 
@@ -16,7 +17,7 @@ extern "C" void* Parse_141070DE0(Parser*);
 extern "C" void* Emit_141070D00(Parser*, void*, bool);
 }
 
-// @decomp va=0x141070f60 symbol=Miles_ParseScoped_141070F60 status=matched name=sub_141070f60 subsys=audio_and_miles
+// @decomp va=0x141070f60 symbol=Miles_ParseScoped_141070F60 status=cleaned name=Miles_ParseScoped subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void* Miles_ParseScoped_141070F60(Parser* self)
 {
     if (self->capacity <= self->count)

@@ -1,3 +1,4 @@
+// C_OP_RenderDecal and C_ParticleCollection deleting destructors
 #include "game/shared/entity_release.h"
 
 static FORCEINLINE void ReleaseParticleObject(void* self, unsigned flags, size_t size)
@@ -18,7 +19,7 @@ static FORCEINLINE void ReleaseParticleObject(void* self, unsigned flags, size_t
 
 extern "C" void Destroy_140AFCB40(void*);
 
-// @decomp va=0x140afcc10 symbol=C_OP_RenderDecal_Delete_AFCC10 status=matched name=C_OP_RenderDecal::vfunc_47 subsys=particles
+// @decomp va=0x140afcc10 symbol=C_OP_RenderDecal_Delete_AFCC10 status=cleaned name=C_OP_RenderDecal::vfunc_47 subsys=particles
 extern "C" DECOMP_NOINLINE void* C_OP_RenderDecal_Delete_AFCC10(void* self, unsigned flags)
 {
     Destroy_140AFCB40(self);
@@ -28,7 +29,7 @@ extern "C" DECOMP_NOINLINE void* C_OP_RenderDecal_Delete_AFCC10(void* self, unsi
 
 extern "C" void Destroy_140B125B0(void*);
 
-// @decomp va=0x140b12530 symbol=C_ParticleCollection_Delete_B12530 status=matched name=C_ParticleCollection::vfunc_0 subsys=particles
+// @decomp va=0x140b12530 symbol=C_ParticleCollection_Delete_B12530 status=cleaned name=C_ParticleCollection::vfunc_0 subsys=particles
 extern "C" DECOMP_NOINLINE void* C_ParticleCollection_Delete_B12530(void* self, unsigned flags)
 {
     Destroy_140B125B0(self);

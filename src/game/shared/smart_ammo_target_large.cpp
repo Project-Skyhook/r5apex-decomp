@@ -1,3 +1,4 @@
+// Source Engine: Assigns or updates a smart-ammo tracked target slot and weight.
 #include "tier0/platform.h"
 
 namespace
@@ -33,7 +34,7 @@ struct Weapon
 extern "C" void ScriptError_1408DDB70(const char*);
 }
 
-// @decomp va=0x140a54fa0 symbol=SmartAmmo_SetTarget_140A54FA0 status=matched name=sub_140a54fa0 subsys=weapons_and_combat
+// @decomp va=0x140a54fa0 symbol=SmartAmmo_SetTarget_140A54FA0 status=cleaned name=SmartAmmo_SetTarget subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SmartAmmo_SetTarget_140A54FA0(Weapon* self, byte* target, float weight)
 {
     if (!target)

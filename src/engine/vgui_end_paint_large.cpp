@@ -1,3 +1,4 @@
+// Source Engine: Finalizes and flushes the active VGUI paint pass.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -39,7 +40,7 @@ extern "C" void PaintCallback_1402FE300();
 extern PaintQueue *(*ReservePaintCommand)(void (*)(PaintQueue *), int, int);
 extern void (*CommitPaintCommand)(int);
 
-// @decomp va=0x14027ae80 symbol=EndGuiPaint_14027AE80 status=matched name=sub_14027ae80 subsys=engine_core
+// @decomp va=0x14027ae80 symbol=EndGuiPaint_14027AE80 status=cleaned name=EndGuiPaint subsys=engine_core
 extern "C" DECOMP_NOINLINE void EndGuiPaint_14027AE80()
 {
     if (!g_GuiPaint.active)

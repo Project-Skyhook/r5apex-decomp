@@ -1,3 +1,4 @@
+// CStdMemAlloc destructor implementation
 #include "tier0/platform.h"
 
 namespace
@@ -39,7 +40,7 @@ inline Bucket::~Bucket()
 
 }
 
-// @decomp va=0x140461c90 symbol=StdMemAlloc_Destroy_140461C90 status=matched name=CStdMemAlloc::vfunc_39 subsys=engine_core
+// @decomp va=0x140461c90 symbol=StdMemAlloc_Destroy_140461C90 status=cleaned name=CStdMemAlloc::vfunc_39 subsys=engine_core
 extern "C" DECOMP_NOINLINE Heap* StdMemAlloc_Destroy_140461C90(Heap* heap, unsigned flags)
 {
     DeleteCriticalSection(heap->lock);

@@ -1,3 +1,4 @@
+// Server CBaseAnimatingOverlay layer remaining duration query.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -40,7 +41,7 @@ static FORCEINLINE float PlaybackRate(const Layer& layer)
 }
 using namespace ServerOverlay;
 
-// @decomp va=0x140cce400 symbol=GetLayerRemainingDuration_140CCE400 status=matched name=sub_140cce400 subsys=server_and_world
+// @decomp va=0x140cce400 symbol=GetLayerRemainingDuration_140CCE400 status=cleaned name=GetLayerRemainingDuration subsys=server_and_world
 extern "C" DECOMP_NOINLINE float GetLayerRemainingDuration_140CCE400(u8* entity, int layer)
 {
     if (layer < 0 || layer >= *reinterpret_cast<int*>(entity + 0x11f0) || !(entity + 0x13b5)[layer])

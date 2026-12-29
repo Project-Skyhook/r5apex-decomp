@@ -1,3 +1,4 @@
+// Source Engine: Unlinks a record from the CMDLCache tracking structures.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -33,7 +34,7 @@ extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 extern "C" void Enter_1401E2FB0(void*);
 extern "C" void Leave_1401E30A0(void*);
 
-// @decomp va=0x1401e76f0 symbol=ModelCache_UnlinkRecord_1401E76F0 status=matched name=CMDLCache::vfunc_44 subsys=engine_core
+// @decomp va=0x1401e76f0 symbol=ModelCache_UnlinkRecord_1401E76F0 status=cleaned name=CMDLCache::vfunc_44 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ModelCache_UnlinkRecord_1401E76F0(void*, Record* record)
 {
     u16 handle = record->handle;

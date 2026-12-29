@@ -1,9 +1,10 @@
+// Server console command name validation helper.
 #include "tier0/platform.h"
 #include <string.h>
 
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 
-// @decomp va=0x140c45b60 symbol=ValidateCommandName_140C45B60 status=matched name=sub_140c45b60 subsys=server_and_world
+// @decomp va=0x140c45b60 symbol=ValidateCommandName_140C45B60 status=cleaned name=ValidateCommandName subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool ValidateCommandName_140C45B60(const char* command)
 {
     size_t length = strlen(command);

@@ -1,3 +1,4 @@
+// Source Engine: Allocates aligned BSP lump memory through the engine allocator.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -23,7 +24,7 @@ extern "C" unsigned g_AllocationCount_16705B9E8;
 extern "C" LumpAllocation g_Allocations_167043860[];
 }
 
-// @decomp va=0x14024cbd0 symbol=AllocateLumpMemory_14024CBD0 status=matched name=sub_14024cbd0 subsys=engine_core
+// @decomp va=0x14024cbd0 symbol=AllocateLumpMemory_14024CBD0 status=cleaned name=AllocateLumpMemory subsys=engine_core
 extern "C" DECOMP_NOINLINE void* AllocateLumpMemory_14024CBD0(int size, int alignment)
 {
     ptrdiff_t bytes = size + alignment;

@@ -1,3 +1,4 @@
+// Server AI NPC slot setter and state toggle helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -37,7 +38,7 @@ static FORCEINLINE void Change(unsigned* flags, u32 value)
 }
 using namespace NPCState;
 
-// @decomp va=0x140ebccc0 symbol=AI_SetSlot_140EBCCC0 status=matched name=sub_140ebccc0 subsys=ai_and_nav
+// @decomp va=0x140ebccc0 symbol=AI_SetSlot_140EBCCC0 status=cleaned name=AI_SetSlot subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_SetSlot_140EBCCC0(Entity* self, void* target, int slot)
 {
     if (unsigned(slot) <= 3)
@@ -58,7 +59,7 @@ extern "C" DECOMP_NOINLINE void AI_SetSlot_140EBCCC0(Entity* self, void* target,
     }
 }
 
-// @decomp va=0x140ec02e0 symbol=AI_ToggleState_140EC02E0 status=matched name=sub_140ec02e0 subsys=ai_and_nav
+// @decomp va=0x140ec02e0 symbol=AI_ToggleState_140EC02E0 status=cleaned name=AI_ToggleState subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ToggleState_140EC02E0(Entity* self, bool enabled)
 {
     if (enabled)

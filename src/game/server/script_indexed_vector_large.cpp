@@ -1,3 +1,4 @@
+// Server script indexed vector lookup helper.
 #include "vscript/script_instance.h"
 
 namespace ServerIndexedVector
@@ -30,7 +31,7 @@ static FORCEINLINE void Push(VM* vm, const Vector& point)
 
 using namespace ServerIndexedVector;
 
-// @decomp va=0x140c8ad20 symbol=SQ_GetIndexedVector_140C8AD20 status=matched name=sub_140c8ad20 subsys=server_and_world
+// @decomp va=0x140c8ad20 symbol=SQ_GetIndexedVector_140C8AD20 status=cleaned name=SQ_GetIndexedVector subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetIndexedVector_140C8AD20(VM* vm)
 {
     void* receiver;

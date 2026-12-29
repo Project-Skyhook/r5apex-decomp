@@ -1,3 +1,4 @@
+// Queued render parameter pair, flag, and value enqueuers
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>
@@ -48,7 +49,7 @@ struct Pair { Values values[2]; };
 extern "C" void Play_1403F9B60(CommandBuffer*);
 extern "C" void Dispatch_1403F98E0(const Pair*);
 
-// @decomp va=0x1403f99e0 symbol=QueueRenderPair status=matched name=sub_1403f99e0 subsys=rendering
+// @decomp va=0x1403f99e0 symbol=QueueRenderPair status=cleaned name=QueueRenderPair subsys=rendering
 extern "C" DECOMP_NOINLINE void QueueRenderPair(const Pair* input)
 {
     struct Command
@@ -67,7 +68,7 @@ extern "C" u8 Enabled_1671FB7E4;
 extern "C" void Play_1403CB950(CommandBuffer*);
 extern "C" void Dispatch_1403F8E40(void*, int, u8);
 
-// @decomp va=0x1403f9870 symbol=QueueRenderFlag status=matched name=sub_1403f9870 subsys=rendering
+// @decomp va=0x1403f9870 symbol=QueueRenderFlag status=cleaned name=QueueRenderFlag subsys=rendering
 extern "C" DECOMP_NOINLINE void QueueRenderFlag(void* object, int slot)
 {
     struct Command
@@ -90,7 +91,7 @@ extern "C" DECOMP_NOINLINE void QueueRenderFlag(void* object, int slot)
 extern "C" void Play_1403FEE30(CommandBuffer*);
 extern "C" void Dispatch_1403FE440(const Values*, void*);
 
-// @decomp va=0x1403feba0 symbol=QueueRenderValues status=matched name=sub_1403feba0 subsys=rendering
+// @decomp va=0x1403feba0 symbol=QueueRenderValues status=cleaned name=QueueRenderValues subsys=rendering
 extern "C" DECOMP_NOINLINE void QueueRenderValues(const Values* input, void* target)
 {
     struct Command

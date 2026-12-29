@@ -1,3 +1,4 @@
+// Source Engine filesystem: Zip_RemoveAll implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -39,7 +40,7 @@ extern "C" Allocator* g_Allocator_14D40B538;
 extern "C" Allocator* CreateAllocator_140462930();
 }
 
-// @decomp va=0x1403928f0 symbol=Zip_RemoveAll_1403928F0 status=matched name=sub_1403928f0 subsys=files_and_rpak
+// @decomp va=0x1403928f0 symbol=Zip_RemoveAll_1403928F0 status=cleaned name=Zip_RemoveAll subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Zip_RemoveAll_1403928F0(Tree* tree)
 {
     if (tree->last == -1)

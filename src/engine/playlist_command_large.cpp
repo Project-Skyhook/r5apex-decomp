@@ -1,3 +1,4 @@
+// Source Engine: Handles playlist console command argument dispatch.
 #include "tier0/platform.h"
 
 struct PlaylistArgs
@@ -19,7 +20,7 @@ extern "C" bool g_playlistChanged_14B37DEA3;
 extern "C" int V_snprintf_14047CBE0(char*, int, const char*, ...);
 extern "C" void UpdatePlaylist_140279CF0(const char*);
 
-// @decomp va=0x140279f50 symbol=PlaylistCommand_140279F50 status=matched name=sub_140279f50 subsys=engine_core
+// @decomp va=0x140279f50 symbol=PlaylistCommand_140279F50 status=cleaned name=PlaylistCommand subsys=engine_core
 extern "C" DECOMP_NOINLINE void PlaylistCommand_140279F50(const PlaylistArgs* args)
 {
     if (args->count < 2)

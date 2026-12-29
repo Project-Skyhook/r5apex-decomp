@@ -1,3 +1,4 @@
+// Server entity networked float property writer.
 // @decomp-flags /fp:precise
 #include <math.h>
 #include "tier0/platform.h"
@@ -43,7 +44,7 @@ extern "C" void ScriptError_1408DDB70(const char*, ...);
 using namespace ServerFloatWrite;
 
 
-// @decomp va=0x140c19290 symbol=SetEntityNetFloat_140C19290 status=matched name=sub_140c19290 subsys=server_and_world
+// @decomp va=0x140c19290 symbol=SetEntityNetFloat_140C19290 status=cleaned name=SetEntityNetFloat subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool SetEntityNetFloat_140C19290(Entity* entity, const char* name, int id, float value)
 {
     switch (g_definitions[id].type)

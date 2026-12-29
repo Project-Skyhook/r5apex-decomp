@@ -1,3 +1,4 @@
+// Source Engine: Recursively destroys a KeyValues hierarchy and frees its nodes.
 #include "tier0/platform.h"
 #include <string.h>
 #include <wchar.h>
@@ -52,7 +53,7 @@ extern "C" void* Copy_14119E100(void*, const void*, size_t);
 }
 using namespace KeyValueStorage;
 
-// @decomp va=0x140473210 symbol=DestroyKeyValues_140473210 status=matched name=sub_140473210 subsys=engine_core
+// @decomp va=0x140473210 symbol=DestroyKeyValues_140473210 status=cleaned name=DestroyKeyValues subsys=engine_core
 extern "C" DECOMP_NOINLINE void DestroyKeyValues_140473210(Key* key)
 {
     for (Key* node = key->child; node; )

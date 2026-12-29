@@ -1,3 +1,4 @@
+// Server script helper to set player position.
 #include <intrin.h>
 namespace
 {
@@ -25,7 +26,7 @@ extern "C" bool GetPlayer_1410586E0(VM*, Player**);
 extern "C" void SetEnabled_140DD4800(Player*, bool);
 extern "C" void ReportError_141055B50(void*, VM*);
 
-// @decomp va=0x140e786a0 symbol=SetPlayerPosition_140E786A0 status=matched name=sub_140e786a0 subsys=server_and_world
+// @decomp va=0x140e786a0 symbol=SetPlayerPosition_140E786A0 status=cleaned name=SetPlayerPosition subsys=server_and_world
 extern "C" int SetPlayerPosition_140E786A0(VM* vm)
 {
     Player* player;

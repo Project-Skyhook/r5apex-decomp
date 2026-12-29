@@ -1,3 +1,4 @@
+// Server CVariantSaveDataOps restore handler.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -56,7 +57,7 @@ extern "C" FieldDesc g_SaveVector_141727360[];
 extern "C" FieldDesc g_SavePosition_1417276C0[];
 }
 
-// @decomp va=0x140d0fb40 symbol=VariantSaveDataOps_Restore_140D0FB40 status=matched name=CVariantSaveDataOps::vfunc_1 subsys=server_and_world
+// @decomp va=0x140d0fb40 symbol=VariantSaveDataOps_Restore_140D0FB40 status=cleaned name=CVariantSaveDataOps::Restore subsys=server_and_world
 extern "C" DECOMP_NOINLINE void VariantSaveDataOps_Restore_140D0FB40(void*, const FieldInfo& info, Restore* restore)
 {
     Variant* value = info.field;

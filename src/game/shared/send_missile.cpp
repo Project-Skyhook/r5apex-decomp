@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine: Initializes the DT_Missile server send table.
 #include "tier0/platform.h"
 
 namespace Send_DT_Missile
@@ -160,7 +161,7 @@ extern "C" Table SendTable_1427C9880;
 }
 using namespace Send_DT_Missile;
 
-// @decomp va=0x140fc6080 symbol=SendInit_DT_Missile status=matched name=sub_140fc6080 subsys=weapons_and_combat
+// @decomp va=0x140fc6080 symbol=SendInit_DT_Missile status=cleaned name=SendInit_DT_Missile subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_Missile()
 {
     static Property props[] = {

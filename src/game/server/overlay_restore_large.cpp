@@ -1,3 +1,4 @@
+// Server CBaseAnimatingOverlay save-restore helper.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -67,7 +68,7 @@ static FORCEINLINE bool ValidSequence(u8* header, int sequence)
 }
 using namespace ServerOverlay;
 
-// @decomp va=0x140ccdf50 symbol=BaseAnimatingOverlay_Restore_140CCDF50 status=matched name=shared_vfunc_ccdf50 subsys=server_and_world
+// @decomp va=0x140ccdf50 symbol=BaseAnimatingOverlay_Restore_140CCDF50 status=cleaned name=BaseAnimatingOverlay_Restore subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BaseAnimatingOverlay_Restore_140CCDF50(u8* entity)
 {
     if (*reinterpret_cast<int*>(g_debug_1423A56B8 + 0x6c))

@@ -1,3 +1,4 @@
+// Server local-static singleton accessor helpers.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -13,7 +14,7 @@ struct ServerSingleton
 
 extern "C" const void* const g_Methods_14150FAE8[];
 
-// @decomp va=0x140d10520 symbol=Server_GetSingleton_D10520 status=matched name=sub_140d10520 subsys=server_and_world
+// @decomp va=0x140d10520 symbol=Server_GetSingleton_D10520 status=cleaned name=Server_GetSingleton subsys=server_and_world
 extern "C" DECOMP_NOINLINE ServerSingleton* Server_GetSingleton_D10520()
 {
     static ServerSingleton instance(g_Methods_14150FAE8);
@@ -22,7 +23,7 @@ extern "C" DECOMP_NOINLINE ServerSingleton* Server_GetSingleton_D10520()
 
 extern "C" const void* const g_Methods_14150E2E0[];
 
-// @decomp va=0x140d11770 symbol=Server_GetSingleton_D11770 status=matched name=sub_140d11770 subsys=server_and_world
+// @decomp va=0x140d11770 symbol=Server_GetSingleton_D11770 status=cleaned name=Server_GetSingleton subsys=server_and_world
 extern "C" DECOMP_NOINLINE ServerSingleton* Server_GetSingleton_D11770()
 {
     static ServerSingleton instance(g_Methods_14150E2E0);
@@ -31,7 +32,7 @@ extern "C" DECOMP_NOINLINE ServerSingleton* Server_GetSingleton_D11770()
 
 extern "C" const void* const g_Methods_14153EE40[];
 
-// @decomp va=0x140e5bee0 symbol=Server_GetSingleton_E5BEE0 status=matched name=sub_140e5bee0 subsys=server_and_world
+// @decomp va=0x140e5bee0 symbol=Server_GetSingleton_E5BEE0 status=cleaned name=Server_GetSingleton subsys=server_and_world
 extern "C" DECOMP_NOINLINE ServerSingleton* Server_GetSingleton_E5BEE0()
 {
     static ServerSingleton instance(g_Methods_14153EE40);

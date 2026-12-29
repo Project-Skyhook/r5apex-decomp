@@ -1,3 +1,4 @@
+// Server AI script query result helper.
 #include "tier0/platform.h"
 
 namespace ScriptResult
@@ -53,7 +54,7 @@ using namespace ScriptResult;
 
 extern "C" Value* Query_140B3D9B0(void*, Value*, const void*);
 
-// @decomp va=0x140f38750 symbol=ScriptQuery_140F38750 status=matched name=sub_140f38750 subsys=ai_and_nav
+// @decomp va=0x140f38750 symbol=ScriptQuery_140F38750 status=cleaned name=ScriptQuery subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int ScriptQuery_140F38750(VM* vm)
 {
     void* receiver;

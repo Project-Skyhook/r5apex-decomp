@@ -1,3 +1,4 @@
+// Server CPlayer item change and transform update handler.
 namespace
 {
 struct Player
@@ -24,7 +25,7 @@ extern "C" void UpdateItem_140FFC820(Item*, Player*, int);
 extern "C" void SetTransform_140D02400(Item*, float*, float*);
 extern "C" void BaseChangeItem_140B52BD0(Player*, int, void*, Item*);
 
-// @decomp va=0x140dc8560 symbol=ChangePlayerItem_140DC8560 status=matched name=CPlayer::vfunc_330 subsys=server_and_world
+// @decomp va=0x140dc8560 symbol=ChangePlayerItem_140DC8560 status=cleaned name=CPlayer::ChangePlayerItem subsys=server_and_world
 extern "C" void ChangePlayerItem_140DC8560(Player* self, int slot, void* previous, Item* item)
 {
     if (item && item->data->enabled)

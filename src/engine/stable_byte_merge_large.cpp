@@ -1,3 +1,4 @@
+// Source Engine: Performs a stable merge over sorted byte ranges using scratch storage.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -16,7 +17,7 @@ struct Scratch
 
 extern "C" void MergeRanges_140228970(u8*, u8*, u8*, s64, s64, Scratch&, Compare);
 
-// @decomp va=0x1402277f0 symbol=Merge_1402277F0 status=matched name=sub_1402277f0 subsys=engine_core
+// @decomp va=0x1402277f0 symbol=Merge_1402277F0 status=cleaned name=StableByteMerge subsys=engine_core
 extern "C" DECOMP_NOINLINE void Merge_1402277F0(u8* first, u8* mid, u8* last, s64 left, s64 right, Scratch& scratch, Compare compare)
 {
     if (mid == last)

@@ -1,3 +1,4 @@
+// Source Engine: Implements the host ping console command output.
 #include "tier0/platform.h"
 
 namespace
@@ -24,7 +25,7 @@ extern "C" void* g_Console_14B37D070;
 extern "C" void Print_1403029E0(void*, int, const char*, ...);
 }
 
-// @decomp va=0x14023bd10 symbol=Host_Ping_f_14023BD10 status=matched name=sub_14023bd10 subsys=engine_core
+// @decomp va=0x14023bd10 symbol=Host_Ping_f_14023BD10 status=cleaned name=Host_Ping_f subsys=engine_core
 extern "C" DECOMP_NOINLINE void Host_Ping_f_14023BD10()
 {
     Print_1403029E0(g_Console_14B37D070, 0, "Client ping times:\n");

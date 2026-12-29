@@ -1,3 +1,4 @@
+// Server script player update and state setter helpers.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -70,7 +71,7 @@ extern "C" void SetPlayerState_140DDC860(Entity*, bool);
 }
 using namespace ScriptPlayerStateOps;
 
-// @decomp va=0x140e60e80 symbol=SQ_UpdatePlayer_140E60E80 status=matched name=sub_140e60e80 subsys=server_and_world
+// @decomp va=0x140e60e80 symbol=SQ_UpdatePlayer_140E60E80 status=cleaned name=SQ_UpdatePlayer subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_UpdatePlayer_140E60E80(VM* vm)
 {
     Value arg = vm->args[1];
@@ -82,7 +83,7 @@ extern "C" DECOMP_NOINLINE int SQ_UpdatePlayer_140E60E80(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e60f20 symbol=SQ_SetPlayerState_140E60F20 status=matched name=sub_140e60f20 subsys=server_and_world
+// @decomp va=0x140e60f20 symbol=SQ_SetPlayerState_140E60F20 status=cleaned name=SQ_SetPlayerState subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetPlayerState_140E60F20(VM* vm)
 {
     int enabled = vm->args[2].integer;

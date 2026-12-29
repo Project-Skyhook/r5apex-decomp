@@ -1,3 +1,4 @@
+// Source Engine: Resolves the active material VMT path and opens it in Explorer.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -33,7 +34,7 @@ extern "C" FileSystem* g_fs_14171A598;
 extern "C" Shell* g_shell_14D40B370;
 extern "C" int Format_14047CBE0(char*, int, const char*, ...);
 
-// @decomp va=0x14020b310 symbol=ShowMaterialInExplorer status=matched name=sub_14020b310 subsys=engine_core
+// @decomp va=0x14020b310 symbol=ShowMaterialInExplorer status=cleaned name=ShowMaterialInExplorer subsys=engine_core
 extern "C" DECOMP_NOINLINE void ShowMaterialInExplorer()
 {
     Material* material = FindMaterial_14020B4A0();

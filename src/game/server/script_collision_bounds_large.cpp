@@ -1,10 +1,11 @@
+// Server script getters for entity collision mins and maxs.
 #include "game/shared/script_vector_getters.h"
 
 using namespace ScriptVector;
 
 extern "C" void GetBounds_140B74A20(u8*, Position*, Position*);
 
-// @decomp va=0x140d1b0b0 symbol=SQ_CollisionMaxs_140D1B0B0 status=matched name=sub_140d1b0b0 subsys=server_and_world
+// @decomp va=0x140d1b0b0 symbol=SQ_CollisionMaxs_140D1B0B0 status=cleaned name=SQ_CollisionMaxs subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_CollisionMaxs_140D1B0B0(VM* vm)
 {
     void* entity;
@@ -22,7 +23,7 @@ extern "C" DECOMP_NOINLINE int SQ_CollisionMaxs_140D1B0B0(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140d1b180 symbol=SQ_CollisionMins_140D1B180 status=matched name=sub_140d1b180 subsys=server_and_world
+// @decomp va=0x140d1b180 symbol=SQ_CollisionMins_140D1B180 status=cleaned name=SQ_CollisionMins subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_CollisionMins_140D1B180(VM* vm)
 {
     void* entity;

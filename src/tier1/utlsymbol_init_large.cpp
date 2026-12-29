@@ -1,3 +1,4 @@
+// Source Engine tier1: CUtlSymbolTable initialization with configurable capacity and case sensitivity.
 #include "tier0/platform.h"
 
 namespace
@@ -33,7 +34,7 @@ extern "C" Allocator* g_Allocator_14D40B538;
 extern "C" Allocator* CreateAllocator_140462930();
 }
 
-// @decomp va=0x14047fff0 symbol=SymbolTable_Init_14047FFF0 status=matched name=sub_14047fff0 subsys=engine_core
+// @decomp va=0x14047fff0 symbol=SymbolTable_Init_14047FFF0 status=cleaned name=SymbolTable_Init subsys=engine_core
 extern "C" DECOMP_NOINLINE SymbolTable* SymbolTable_Init_14047FFF0(SymbolTable* table, int, u16 initial, bool insensitive)
 {
     table->nodes = nullptr;

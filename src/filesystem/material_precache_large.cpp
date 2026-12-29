@@ -1,3 +1,4 @@
+// Source Engine filesystem: PrecacheMaterial implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ extern "C" void UpdateState_1403AF0E0(Material*);
 extern "C" void UpdateFlags_1403ACB30(Material*);
 }
 
-// @decomp va=0x1403ab3c0 symbol=PrecacheMaterial_1403AB3C0 status=matched name=sub_1403ab3c0 subsys=files_and_rpak
+// @decomp va=0x1403ab3c0 symbol=PrecacheMaterial_1403AB3C0 status=cleaned name=PrecacheMaterial subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void PrecacheMaterial_1403AB3C0(Material* self)
 {
     if (self->flags & 6)

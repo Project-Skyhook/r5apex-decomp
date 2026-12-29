@@ -1,3 +1,4 @@
+// Server inventory item enable and disable helpers.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -68,7 +69,7 @@ static FORCEINLINE void Update(u32 (&handles)[Count])
 }
 }
 
-// @decomp va=0x140ce00b0 symbol=Inventory_DisableItems_140CE00B0 status=matched name=sub_140ce00b0 subsys=server_and_world
+// @decomp va=0x140ce00b0 symbol=Inventory_DisableItems_140CE00B0 status=cleaned name=Inventory_DisableItems subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Inventory_DisableItems_140CE00B0(Owner* self)
 {
     Inventory* items = self->methods->GetInventory(self);
@@ -76,7 +77,7 @@ extern "C" DECOMP_NOINLINE void Inventory_DisableItems_140CE00B0(Owner* self)
     Update<6, false>(items->secondary);
 }
 
-// @decomp va=0x140ce01b0 symbol=Inventory_EnableItems_140CE01B0 status=matched name=sub_140ce01b0 subsys=server_and_world
+// @decomp va=0x140ce01b0 symbol=Inventory_EnableItems_140CE01B0 status=cleaned name=Inventory_EnableItems subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Inventory_EnableItems_140CE01B0(Owner* self)
 {
     Inventory* items = self->methods->GetInventory(self);

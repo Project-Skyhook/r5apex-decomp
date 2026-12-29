@@ -1,6 +1,7 @@
+// Source Engine tier1: V_atoi64 implementation.
 #include "tier0/platform.h"
 
-// @decomp va=0x14047c560 symbol=V_atoi64_14047C560 status=matched name=sub_14047c560 subsys=engine_core
+// @decomp va=0x14047c560 symbol=V_atoi64_14047C560 status=cleaned name=V_atoi64 subsys=engine_core
 extern "C" DECOMP_NOINLINE s64 V_atoi64_14047C560(const char* text)
 {
     s64 sign;

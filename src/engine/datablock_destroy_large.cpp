@@ -1,3 +1,4 @@
+// Source Engine: Destroys a datablock receiver and releases its backing buffers.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -37,7 +38,7 @@ static FORCEINLINE Allocator* Memory()
 extern "C" byte g_Receiver_14132B838[];
 }
 
-// @decomp va=0x140263b00 symbol=DestroyReceiver_140263B00 status=matched name=sub_140263b00 subsys=engine_core
+// @decomp va=0x140263b00 symbol=DestroyReceiver_140263B00 status=cleaned name=DestroyReceiver subsys=engine_core
 extern "C" DECOMP_NOINLINE void DestroyReceiver_140263B00(Receiver* r)
 {
     r->vtable = g_Receiver_14132B838;

@@ -1,3 +1,4 @@
+// Source Engine: Dispatches box-vs-box contact generation for shared combat collision.
 #include "tier0/platform.h"
 
 namespace
@@ -21,7 +22,7 @@ extern "C" int BoxBox_140F5C970(float*, float*, float*, float*, float*, float*,
                                 float*, float*, int*, int, Contact*, int);
 }
 
-// @decomp va=0x140a82150 symbol=CollideBoxes_140A82150 status=matched name=sub_140a82150 subsys=weapons_and_combat
+// @decomp va=0x140a82150 symbol=CollideBoxes_140A82150 status=cleaned name=CollideBoxes subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int CollideBoxes_140A82150(Box* a, Box* b, int flags, Contact* contacts, int stride)
 {
     float normal[4], depth;

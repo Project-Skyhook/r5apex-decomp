@@ -1,3 +1,4 @@
+// Server CBoneFollower physics processing callbacks.
 #include "tier0/platform.h"
 
 namespace
@@ -34,7 +35,7 @@ extern "C" Entry g_Entities_14241F1A8[];
 extern "C" void InitPhysicsObject_140B5D5E0(Owner*, void*);
 }
 
-// @decomp va=0x140d7bd20 symbol=BoneFollower_Process180_140D7BD20 status=matched name=CBoneFollower::vfunc_180 subsys=server_and_world
+// @decomp va=0x140d7bd20 symbol=BoneFollower_Process180_140D7BD20 status=cleaned name=CBoneFollower::Process180 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BoneFollower_Process180_140D7BD20(BoneFollower* self, int index, void** objects)
 {
     u32 handle = self->owner;
@@ -61,7 +62,7 @@ extern "C" DECOMP_NOINLINE void BoneFollower_Process180_140D7BD20(BoneFollower* 
     owner->methods->SetPhysicsObject(owner, saved);
 }
 
-// @decomp va=0x140d7bdd0 symbol=BoneFollower_Process178_140D7BDD0 status=matched name=CBoneFollower::vfunc_178 subsys=server_and_world
+// @decomp va=0x140d7bdd0 symbol=BoneFollower_Process178_140D7BDD0 status=cleaned name=CBoneFollower::Process178 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BoneFollower_Process178_140D7BDD0(BoneFollower* self, int index, void** objects)
 {
     u32 handle = self->owner;

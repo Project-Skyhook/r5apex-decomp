@@ -1,3 +1,4 @@
+// Source Engine: Recursively binds child property tables onto an object instance.
 #include "tier0/platform.h"
 
 namespace
@@ -29,7 +30,7 @@ struct PropertyBinding
 };
 }
 
-// @decomp va=0x140214170 symbol=BindChildTables_140214170 status=matched name=sub_140214170 subsys=engine_core
+// @decomp va=0x140214170 symbol=BindChildTables_140214170 status=cleaned name=BindChildTables subsys=engine_core
 extern "C" DECOMP_NOINLINE void BindChildTables_140214170(PropertyBinding* bindings, int object, PropertyTable* table, byte* base)
 {
     int index = table->index;

@@ -1,6 +1,7 @@
+// Source Engine: Classifies BSP map lump indices as selected or excluded.
 #include "tier0/platform.h"
 
-// @decomp va=0x140257cf0 symbol=IsSelectedMapLump_140257CF0 status=matched name=sub_140257cf0 subsys=engine_core
+// @decomp va=0x140257cf0 symbol=IsSelectedMapLump_140257CF0 status=cleaned name=IsSelectedMapLump subsys=engine_core
 extern "C" DECOMP_NOINLINE bool IsSelectedMapLump_140257CF0(unsigned lump)
 {
     switch (lump)

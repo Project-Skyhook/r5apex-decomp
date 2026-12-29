@@ -1,3 +1,4 @@
+// Source Engine filesystem: ArchiveList_Purge implementation.
 #include "tier0/platform.h"
 
 namespace ArchiveStorage {
@@ -25,7 +26,7 @@ struct List {
 }
 using namespace ArchiveStorage;
 
-// @decomp va=0x140397b10 symbol=ArchiveList_Purge_397B10 status=matched name=sub_140397b10 subsys=files_and_rpak
+// @decomp va=0x140397b10 symbol=ArchiveList_Purge_397B10 status=cleaned name=ArchiveList_Purge subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ArchiveList_Purge_397B10(List* list)
 {
     if (list->items)

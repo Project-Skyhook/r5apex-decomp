@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_InsertTree implementation.
 #include "tier0/platform.h"
 
 
@@ -18,7 +19,7 @@ extern "C" u16 Allocate_1401B5280(Tree*);
 extern "C" void Rebalance_14105B200(Tree*, u16);
 }
 
-// @decomp va=0x14105ad80 symbol=Miles_InsertTree_14105AD80 status=matched name=sub_14105ad80 subsys=audio_and_miles
+// @decomp va=0x14105ad80 symbol=Miles_InsertTree_14105AD80 status=cleaned name=Miles_InsertTree subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE u16 Miles_InsertTree_14105AD80(Tree* tree, const u64* key, const u64* value)
 {
     constexpr u16 invalid = 0xffff;

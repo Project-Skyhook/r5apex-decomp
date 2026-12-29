@@ -1,3 +1,4 @@
+// TSList test pop operation implementation
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -28,7 +29,7 @@ extern "C" __declspec(dllimport) Node* InterlockedPopEntrySList(void*);
 }
 using namespace TSListTests;
 
-// @decomp va=0x1404670f0 symbol=ListOps_Pop_1404670F0 status=matched name=TSListTests::CListOps::vfunc_1 subsys=engine_core
+// @decomp va=0x1404670f0 symbol=ListOps_Pop_1404670F0 status=cleaned name=TSListTests::CListOps::vfunc_1 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool ListOps_Pop_1404670F0(void*, int* result)
 {
     if (g_LockList_14D40BAD4)

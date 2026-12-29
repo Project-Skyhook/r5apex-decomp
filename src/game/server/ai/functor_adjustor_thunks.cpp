@@ -1,3 +1,4 @@
+// Server CMemberFunctor3 destructor adjustor thunk.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -13,7 +14,7 @@ struct CDualVTableObj_GR;
 
 extern "C" CDualVTableObj_GR* CMemberFunctor3_ScalarDeletingDtor(CDualVTableObj_GR* self, u32 flags); // 0x140e7da50
 
-// @decomp va=0x140e80e34 symbol=CMemberFunctor3_AdjustDtor_140e80e34 status=matched name=CMemberFunctor3::vfunc_0 subsys=ai_and_nav
+// @decomp va=0x140e80e34 symbol=CMemberFunctor3_AdjustDtor_140e80e34 status=cleaned name=CMemberFunctor3::AdjustDtor subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE CDualVTableObj_GR* CMemberFunctor3_AdjustDtor_140e80e34(void* self, u32 flags)
 {
     return CMemberFunctor3_ScalarDeletingDtor(AdjustThis<CDualVTableObj_GR>(self, 0x10), flags);

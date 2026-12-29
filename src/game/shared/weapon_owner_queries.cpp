@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Source Engine: Queries and validates the resolved owning entity of a server weapon.
 #include "tier0/platform.h"
 
 namespace WeaponOwner
@@ -37,7 +38,7 @@ static FORCEINLINE Entity* Owner(u8* weapon)
 }
 using namespace WeaponOwner;
 
-// @decomp va=0x14101da20 symbol=Weapon_CheckOwner status=matched name=sub_14101da20 subsys=weapons_and_combat
+// @decomp va=0x14101da20 symbol=Weapon_CheckOwner status=cleaned name=Weapon_CheckOwner subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int Weapon_CheckOwner(u8* weapon)
 {
     if (!weapon[0x1b00])

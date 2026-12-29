@@ -1,3 +1,4 @@
+// Source Engine: Copies appearance fields onto a weapon first-person proxy entity.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ extern "C" void UpdateSkin_14061A4D0(Appearance*);
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x1409caa00 symbol=Proxy_CopyAppearance_1409CAA00 status=matched name=sub_1409caa00 subsys=weapons_and_combat
+// @decomp va=0x1409caa00 symbol=Proxy_CopyAppearance_1409CAA00 status=cleaned name=Proxy_CopyAppearance subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Proxy_CopyAppearance_1409CAA00(Appearance* self)
 {
     if (self->mode != 1)

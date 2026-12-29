@@ -1,3 +1,4 @@
+// Source Engine networksystem: NetDataBlockSender::CancelTransfer implementation.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -19,7 +20,7 @@ struct Sender
 };
 }
 
-// @decomp va=0x140263a00 symbol=CancelTransfer_140263A00 status=matched name=NetDataBlockSender__CancelTransfer subsys=network
+// @decomp va=0x140263a00 symbol=CancelTransfer_140263A00 status=cleaned name=NetDataBlockSender::CancelTransfer subsys=network
 extern "C" DECOMP_NOINLINE void CancelTransfer_140263A00(Sender* s)
 {
     if (!s->active)

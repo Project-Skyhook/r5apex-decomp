@@ -1,3 +1,4 @@
+// Server CAI_Combatant spawn and offset target helpers.
 #include "tier0/platform.h"
 
 namespace AICombatant
@@ -33,7 +34,7 @@ extern void SetMoveType_140CFA4A0(Entity*, int, int);
 }
 using namespace AICombatant;
 
-// @decomp va=0x140ef3030 symbol=AI_Combatant_Spawn_140EF3030 status=matched name=CAI_Combatant::vfunc_23 subsys=ai_and_nav
+// @decomp va=0x140ef3030 symbol=AI_Combatant_Spawn_140EF3030 status=cleaned name=CAI_Combatant::Spawn subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_Combatant_Spawn_140EF3030(Entity* self)
 {
     SetType_140B72690(&self->collision, 11);
@@ -53,7 +54,7 @@ extern "C" DECOMP_NOINLINE void AI_Combatant_Spawn_140EF3030(Entity* self)
     reinterpret_cast<Finish>(self->methods[385])(self);
 }
 
-// @decomp va=0x140ea4d80 symbol=AI_SetOffsetTarget_140EA4D80 status=matched name=sub_140ea4d80 subsys=ai_and_nav
+// @decomp va=0x140ea4d80 symbol=AI_SetOffsetTarget_140EA4D80 status=cleaned name=AI_SetOffsetTarget subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_SetOffsetTarget_140EA4D80(Entity* self, byte* target)
 {
     using Offset = const Vector* (*)(Entity*);

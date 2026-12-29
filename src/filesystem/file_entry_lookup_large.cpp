@@ -1,3 +1,4 @@
+// Source Engine filesystem: FileEntry_Find implementation.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -15,7 +16,7 @@ extern "C" bool (*g_FileQueryFilter_167170C88)(Request*);
 extern "C" u32 g_FileEntryCount_16710AAAC;
 extern "C" Entry g_FileEntries_167170C90[];
 
-// @decomp va=0x140399710 symbol=FileEntry_Find_399710 status=matched name=sub_140399710 subsys=files_and_rpak
+// @decomp va=0x140399710 symbol=FileEntry_Find_399710 status=cleaned name=FileEntry_Find subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE Entry* FileEntry_Find_399710(Request* request)
 {
     if (g_FileQueryFilter_167170C88 && !g_FileQueryFilter_167170C88(request))

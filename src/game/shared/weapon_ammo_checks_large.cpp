@@ -1,3 +1,4 @@
+// Source Engine: Shared client and server weapon ammo availability checks.
 #include "tier0/platform.h"
 
 namespace WeaponAmmo
@@ -57,7 +58,7 @@ static FORCEINLINE u32 Reserve(u8* weapon)
 }
 using namespace WeaponAmmo;
 
-// @decomp va=0x140a5abb0 symbol=HasWeaponAmmo_140A5ABB0 status=matched name=sub_140a5abb0 subsys=weapons_and_combat
+// @decomp va=0x140a5abb0 symbol=HasWeaponAmmo_140A5ABB0 status=cleaned name=Client_HasWeaponAmmo subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool HasWeaponAmmo_140A5ABB0(u8* weapon)
 {
     if (!Read<int>(weapon, 0x133c))
@@ -67,7 +68,7 @@ extern "C" DECOMP_NOINLINE bool HasWeaponAmmo_140A5ABB0(u8* weapon)
     return Reserve<false>(weapon) != 0;
 }
 
-// @decomp va=0x140a5ac80 symbol=CanSpendWeaponAmmo_140A5AC80 status=matched name=sub_140a5ac80 subsys=weapons_and_combat
+// @decomp va=0x140a5ac80 symbol=CanSpendWeaponAmmo_140A5AC80 status=cleaned name=Client_CanSpendWeaponAmmo subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool CanSpendWeaponAmmo_140A5AC80(u8* weapon)
 {
     if (!Read<int>(weapon, 0x133c))
@@ -78,7 +79,7 @@ extern "C" DECOMP_NOINLINE bool CanSpendWeaponAmmo_140A5AC80(u8* weapon)
     return Reserve<false>(weapon) >= cost;
 }
 
-// @decomp va=0x14101dfa0 symbol=HasWeaponAmmo_14101DFA0 status=matched name=sub_14101dfa0 subsys=weapons_and_combat
+// @decomp va=0x14101dfa0 symbol=HasWeaponAmmo_14101DFA0 status=cleaned name=Server_HasWeaponAmmo subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool HasWeaponAmmo_14101DFA0(u8* weapon)
 {
     if (!Read<int>(weapon, 0x122c))

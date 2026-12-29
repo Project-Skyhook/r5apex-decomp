@@ -1,7 +1,8 @@
+// VGUI panel float setter and Win32 surface vector clear helpers
 #include "tier0/platform.h"
 #include <intrin.h>
 
-// @decomp va=0x1404d0350 symbol=SetPanelFloat_1404D0350 status=matched name=shared_vfunc_4d0350 subsys=vgui_and_input
+// @decomp va=0x1404d0350 symbol=SetPanelFloat_1404D0350 status=cleaned name=SetPanelFloat subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void SetPanelFloat_1404D0350(u8* self, u8 flag, float value)
 {
     u8*& panel = *reinterpret_cast<u8**>(self + 0x30);

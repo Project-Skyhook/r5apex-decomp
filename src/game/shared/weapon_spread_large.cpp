@@ -1,3 +1,4 @@
+// Source Engine: Computes current weapon spread using weapon state and resolved owner.
 #include "tier0/platform.h"
 
 namespace
@@ -40,7 +41,7 @@ struct Weapon
 extern "C" float GetFraction_140865D90(byte*);
 }
 
-// @decomp va=0x140a55bd0 symbol=Weapon_Spread_140A55BD0 status=matched name=sub_140a55bd0 subsys=weapons_and_combat
+// @decomp va=0x140a55bd0 symbol=Weapon_Spread_140A55BD0 status=cleaned name=Weapon_Spread subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float Weapon_Spread_140A55BD0(Weapon* self)
 {
     byte* owner = Resolve(self->owner);

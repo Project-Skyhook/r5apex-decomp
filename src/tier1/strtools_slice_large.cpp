@@ -1,7 +1,8 @@
+// Source Engine tier1: V_StrSlice implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
-// @decomp va=0x14047d680 symbol=V_StrSlice_14047D680 status=matched name=sub_14047d680 subsys=engine_core
+// @decomp va=0x14047d680 symbol=V_StrSlice_14047D680 status=cleaned name=V_StrSlice subsys=engine_core
 extern "C" DECOMP_NOINLINE void V_StrSlice_14047D680(const char* text, ptrdiff_t start, ptrdiff_t end, char* out)
 {
     ptrdiff_t length = strlen(text);

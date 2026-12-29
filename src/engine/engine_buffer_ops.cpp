@@ -1,10 +1,11 @@
+// Source Engine: Frees aligned engine memory blocks and appends integers to dynamic vectors.
 #include "tier0/platform.h"
 #include <intrin.h>
 
 extern void SizedDelete(void*, size_t);
 extern "C" __declspec(noreturn) void InvalidAllocationParameter();
 
-// @decomp va=0x1401e1610 symbol=Engine_FreeAlignedBlock status=matched name=Engine_FreeAlignedBlock subsys=engine_core
+// @decomp va=0x1401e1610 symbol=Engine_FreeAlignedBlock status=cleaned name=Engine_FreeAlignedBlock subsys=engine_core
 extern "C" DECOMP_NOINLINE void Engine_FreeAlignedBlock(void*, u8* ptr, size_t bytes)
 {
     if (bytes >= 4096)

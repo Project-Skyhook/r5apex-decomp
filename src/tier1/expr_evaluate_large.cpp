@@ -1,3 +1,4 @@
+// Source Engine tier1: Evaluate implementation.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -51,7 +52,7 @@ static FORCEINLINE void ClearTree(Evaluator* e, Node*& tree)
 }
 using namespace Expression;
 
-// @decomp va=0x1404723d0 symbol=Evaluate_1404723D0 status=matched name=sub_1404723d0 subsys=engine_core
+// @decomp va=0x1404723d0 symbol=Evaluate_1404723D0 status=cleaned name=Evaluate subsys=engine_core
 extern "C" DECOMP_NOINLINE bool Evaluate_1404723D0(Evaluator* e, bool& result,
     const char* input, bool (*getSymbol)(const char*))
 {

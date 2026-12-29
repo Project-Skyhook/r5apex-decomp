@@ -1,10 +1,11 @@
 // @decomp-flags /d2SSAOptimizer-
+// Source Engine tier1: UtlRBTree purge and vector-owner destructor instantiations.
 #include "tier1/utl_buffer_purge.h"
 
 extern "C" void ClearTree_14026B600();
 extern ContainerPurge::Tree<u32> g_tree_14173CB90;
 
-// @decomp va=0x14026a870 symbol=PurgeTree_14026A870 status=matched name=sub_14026a870 subsys=engine_core
+// @decomp va=0x14026a870 symbol=PurgeTree_14026A870 status=cleaned name=UtlRBTree::Purge_14026A870 subsys=engine_core
 extern "C" DECOMP_NOINLINE void PurgeTree_14026A870()
 {
     ClearTree_14026B600();
@@ -16,7 +17,7 @@ extern "C" DECOMP_NOINLINE void PurgeTree_14026A870()
 extern "C" void ClearTree_1404D5220();
 extern ContainerPurge::Tree<u32> g_tree_1428657C0;
 
-// @decomp va=0x1404d50b0 symbol=PurgeTree_1404D50B0 status=matched name=sub_1404d50b0 subsys=vgui_and_input
+// @decomp va=0x1404d50b0 symbol=PurgeTree_1404D50B0 status=cleaned name=UtlRBTree::Purge_1404D50B0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void PurgeTree_1404D50B0()
 {
     ClearTree_1404D5220();
@@ -28,7 +29,7 @@ extern "C" DECOMP_NOINLINE void PurgeTree_1404D50B0()
 extern "C" void ClearTree_1404D4D20();
 extern ContainerPurge::Tree<u32> g_tree_142865800;
 
-// @decomp va=0x1404d5130 symbol=PurgeTree_1404D5130 status=matched name=sub_1404d5130 subsys=vgui_and_input
+// @decomp va=0x1404d5130 symbol=PurgeTree_1404D5130 status=cleaned name=UtlRBTree::Purge_1404D5130 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void PurgeTree_1404D5130()
 {
     ClearTree_1404D4D20();
@@ -40,7 +41,7 @@ extern "C" DECOMP_NOINLINE void PurgeTree_1404D5130()
 extern "C" void ClearTree_14053BF20();
 extern ContainerPurge::Tree<u32> g_tree_141F0B0D0;
 
-// @decomp va=0x14053bfd0 symbol=PurgeTree_14053BFD0 status=matched name=sub_14053bfd0 subsys=vgui_and_input
+// @decomp va=0x14053bfd0 symbol=PurgeTree_14053BFD0 status=cleaned name=UtlRBTree::Purge_14053BFD0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void PurgeTree_14053BFD0()
 {
     ClearTree_14053BF20();
@@ -52,7 +53,7 @@ extern "C" DECOMP_NOINLINE void PurgeTree_14053BFD0()
 extern "C" void ClearTree_14070F210();
 extern ContainerPurge::Tree<u32> g_tree_1422D3B30;
 
-// @decomp va=0x14070d6c0 symbol=PurgeTree_14070D6C0 status=matched name=sub_14070d6c0 subsys=client_entities
+// @decomp va=0x14070d6c0 symbol=PurgeTree_14070D6C0 status=cleaned name=UtlRBTree::Purge_14070D6C0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void PurgeTree_14070D6C0()
 {
     ClearTree_14070F210();
@@ -64,7 +65,7 @@ extern "C" DECOMP_NOINLINE void PurgeTree_14070D6C0()
 extern "C" void ClearTree_14070F8A0();
 extern ContainerPurge::Tree<u32> g_tree_1422C8CF0;
 
-// @decomp va=0x14070d820 symbol=PurgeTree_14070D820 status=matched name=sub_14070d820 subsys=client_entities
+// @decomp va=0x14070d820 symbol=PurgeTree_14070D820 status=cleaned name=UtlRBTree::Purge_14070D820 subsys=client_entities
 extern "C" DECOMP_NOINLINE void PurgeTree_14070D820()
 {
     ClearTree_14070F8A0();
@@ -76,7 +77,7 @@ extern "C" DECOMP_NOINLINE void PurgeTree_14070D820()
 extern "C" void ClearTree_1408FE960();
 extern ContainerPurge::Tree<u32> g_tree_142323380;
 
-// @decomp va=0x1408fff20 symbol=PurgeTree_1408FFF20 status=matched name=sub_1408fff20 subsys=client_entities
+// @decomp va=0x1408fff20 symbol=PurgeTree_1408FFF20 status=cleaned name=UtlRBTree::Purge_1408FFF20 subsys=client_entities
 extern "C" DECOMP_NOINLINE void PurgeTree_1408FFF20()
 {
     ClearTree_1408FE960();
@@ -88,7 +89,7 @@ extern "C" DECOMP_NOINLINE void PurgeTree_1408FFF20()
 extern "C" void ClearTree_140C8DC60();
 extern ContainerPurge::Tree<u32> g_tree_14238CDD0;
 
-// @decomp va=0x140c8f9f0 symbol=PurgeTree_140C8F9F0 status=matched name=sub_140c8f9f0 subsys=server_and_world
+// @decomp va=0x140c8f9f0 symbol=PurgeTree_140C8F9F0 status=cleaned name=UtlRBTree::Purge_140C8F9F0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void PurgeTree_140C8F9F0()
 {
     ClearTree_140C8DC60();
@@ -100,7 +101,7 @@ extern "C" DECOMP_NOINLINE void PurgeTree_140C8F9F0()
 extern "C" void ClearTree_140E7CEC0();
 extern ContainerPurge::Tree<u32> g_tree_1427BA0D0;
 
-// @decomp va=0x140e7cf80 symbol=PurgeTree_140E7CF80 status=matched name=sub_140e7cf80 subsys=server_and_world
+// @decomp va=0x140e7cf80 symbol=PurgeTree_140E7CF80 status=cleaned name=UtlRBTree::Purge_140E7CF80 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void PurgeTree_140E7CF80()
 {
     ClearTree_140E7CEC0();
@@ -111,7 +112,7 @@ extern "C" DECOMP_NOINLINE void PurgeTree_140E7CF80()
 
 extern "C" const u8 VectorBaseTable_141329E00[];
 
-// @decomp va=0x1401fb290 symbol=DestroyVectorOwner_1401FB290 status=matched name=sub_1401fb290 subsys=engine_core
+// @decomp va=0x1401fb290 symbol=DestroyVectorOwner_1401FB290 status=cleaned name=UtlVectorOwner::Destroy_1401FB290 subsys=engine_core
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_1401FB290(u8* self)
 {
     auto& memory = *reinterpret_cast<BufferCleanup::Buffer*>(self + 0x20);
@@ -124,7 +125,7 @@ extern "C" DECOMP_NOINLINE void DestroyVectorOwner_1401FB290(u8* self)
 
 extern "C" const u8 VectorBaseTable_14132A0D0[];
 
-// @decomp va=0x1401fb5b0 symbol=DestroyVectorOwner_1401FB5B0 status=matched name=sub_1401fb5b0 subsys=engine_core
+// @decomp va=0x1401fb5b0 symbol=DestroyVectorOwner_1401FB5B0 status=cleaned name=UtlVectorOwner::Destroy_1401FB5B0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_1401FB5B0(u8* self)
 {
     auto& memory = *reinterpret_cast<BufferCleanup::Buffer*>(self + 0x10);
@@ -137,7 +138,7 @@ extern "C" DECOMP_NOINLINE void DestroyVectorOwner_1401FB5B0(u8* self)
 
 extern "C" const u8 VectorBaseTable_141329A98[];
 
-// @decomp va=0x140259fe0 symbol=DestroyVectorOwner_140259FE0 status=matched name=sub_140259fe0 subsys=engine_core
+// @decomp va=0x140259fe0 symbol=DestroyVectorOwner_140259FE0 status=cleaned name=UtlVectorOwner::Destroy_140259FE0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140259FE0(u8* self)
 {
     auto& memory = *reinterpret_cast<BufferCleanup::Buffer*>(self + 0x10);
@@ -148,7 +149,7 @@ extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140259FE0(u8* self)
     *reinterpret_cast<const u8**>(self) = VectorBaseTable_141329A98;
 }
 
-// @decomp va=0x14025a550 symbol=DestroyVectorOwner_14025A550 status=matched name=sub_14025a550 subsys=engine_core
+// @decomp va=0x14025a550 symbol=DestroyVectorOwner_14025A550 status=cleaned name=UtlVectorOwner::Destroy_14025A550 subsys=engine_core
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_14025A550(u8* self)
 {
     auto& memory = *reinterpret_cast<BufferCleanup::Buffer*>(self + 0x28);
@@ -159,7 +160,7 @@ extern "C" DECOMP_NOINLINE void DestroyVectorOwner_14025A550(u8* self)
     *reinterpret_cast<const u8**>(self) = VectorBaseTable_141329A98;
 }
 
-// @decomp va=0x1402bd570 symbol=DestroyVectorOwner_1402BD570 status=matched name=sub_1402bd570 subsys=network
+// @decomp va=0x1402bd570 symbol=DestroyVectorOwner_1402BD570 status=cleaned name=UtlVectorOwner::Destroy_1402BD570 subsys=network
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_1402BD570(u8* self)
 {
     auto& memory = *reinterpret_cast<BufferCleanup::Buffer*>(self + 0x28);
@@ -172,7 +173,7 @@ extern "C" DECOMP_NOINLINE void DestroyVectorOwner_1402BD570(u8* self)
 
 extern "C" const u8 VectorBaseTable_1413A9260[];
 
-// @decomp va=0x14058ad60 symbol=DestroyVectorOwner_14058AD60 status=matched name=sub_14058ad60 subsys=physics
+// @decomp va=0x14058ad60 symbol=DestroyVectorOwner_14058AD60 status=cleaned name=UtlVectorOwner::Destroy_14058AD60 subsys=physics
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_14058AD60(u8* self)
 {
     auto& memory = *reinterpret_cast<BufferCleanup::Buffer*>(self + 0x10);
@@ -183,7 +184,7 @@ extern "C" DECOMP_NOINLINE void DestroyVectorOwner_14058AD60(u8* self)
     *reinterpret_cast<const u8**>(self) = VectorBaseTable_1413A9260;
 }
 
-// @decomp va=0x1406e4cd0 symbol=DestroyVectorOwner_1406E4CD0 status=matched name=sub_1406e4cd0 subsys=client_entities
+// @decomp va=0x1406e4cd0 symbol=DestroyVectorOwner_1406E4CD0 status=cleaned name=UtlVectorOwner::Destroy_1406E4CD0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_1406E4CD0(u8* self)
 {
     auto& memory = *reinterpret_cast<BufferCleanup::Buffer*>(self + 8);
@@ -196,7 +197,7 @@ extern "C" DECOMP_NOINLINE void DestroyVectorOwner_1406E4CD0(u8* self)
 
 extern "C" const u8 VectorBaseTable_14132A030[];
 
-// @decomp va=0x140716530 symbol=DestroyVectorOwner_140716530 status=matched name=sub_140716530 subsys=client_entities
+// @decomp va=0x140716530 symbol=DestroyVectorOwner_140716530 status=cleaned name=UtlVectorOwner::Destroy_140716530 subsys=client_entities
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140716530(u8* self)
 {
     auto& memory = *reinterpret_cast<BufferCleanup::Buffer*>(self + 0x28);
@@ -207,7 +208,7 @@ extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140716530(u8* self)
     *reinterpret_cast<const u8**>(self) = VectorBaseTable_14132A030;
 }
 
-// @decomp va=0x140d7f5b0 symbol=DestroyVectorOwner_140D7F5B0 status=matched name=sub_140d7f5b0 subsys=server_and_world
+// @decomp va=0x140d7f5b0 symbol=DestroyVectorOwner_140D7F5B0 status=cleaned name=UtlVectorOwner::Destroy_140D7F5B0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140D7F5B0(u8* self)
 {
     auto& memory = *reinterpret_cast<BufferCleanup::Buffer*>(self + 0x10);
@@ -218,7 +219,7 @@ extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140D7F5B0(u8* self)
     *reinterpret_cast<const u8**>(self) = VectorBaseTable_14132A030;
 }
 
-// @decomp va=0x140e28270 symbol=DestroyVectorOwner_140E28270 status=matched name=sub_140e28270 subsys=server_and_world
+// @decomp va=0x140e28270 symbol=DestroyVectorOwner_140E28270 status=cleaned name=UtlVectorOwner::Destroy_140E28270 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140E28270(u8* self)
 {
     auto& memory = *reinterpret_cast<BufferCleanup::Buffer*>(self + 0x10);
@@ -231,7 +232,7 @@ extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140E28270(u8* self)
 
 extern "C" const u8 VectorBaseTable_141510548[];
 
-// @decomp va=0x140e81700 symbol=DestroyVectorOwner_140E81700 status=matched name=sub_140e81700 subsys=ai_and_nav
+// @decomp va=0x140e81700 symbol=DestroyVectorOwner_140E81700 status=cleaned name=UtlVectorOwner::Destroy_140E81700 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140E81700(u8* self)
 {
     auto& memory = *reinterpret_cast<BufferCleanup::Buffer*>(self + 0x18);

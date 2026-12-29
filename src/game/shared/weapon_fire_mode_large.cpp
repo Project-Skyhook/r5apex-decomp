@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Updates networked weapon fire-mode state with change notification.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -45,7 +46,7 @@ struct ChangeTracker
 extern "C" bool IsActive_140FFD790(u8*);
 extern "C" void PlayEvent_141010310(u8*, const char*, const char*, bool);
 
-// @decomp va=0x141011200 symbol=Weapon_UpdateFireMode_141011200 status=matched name=sub_141011200 subsys=weapons_and_combat
+// @decomp va=0x141011200 symbol=Weapon_UpdateFireMode_141011200 status=cleaned name=Weapon_UpdateFireMode subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_UpdateFireMode_141011200(u8* self)
 {
     if (self[0x2730] && !self[0x1584])

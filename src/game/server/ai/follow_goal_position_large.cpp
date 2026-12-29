@@ -1,3 +1,4 @@
+// Server AI follow behavior goal position computation.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 namespace AIFollowGoal
@@ -19,7 +20,7 @@ extern void CalcOrigin_140D00790(Goal*);
 }
 using namespace AIFollowGoal;
 
-// @decomp va=0x140ee3d20 symbol=AI_FollowGoalPosition_140EE3D20 status=matched name=sub_140ee3d20 subsys=ai_and_nav
+// @decomp va=0x140ee3d20 symbol=AI_FollowGoalPosition_140EE3D20 status=cleaned name=AI_FollowGoalPosition subsys=ai_and_nav
 extern "C" __declspec(noinline) const Vector& AI_FollowGoalPosition_140EE3D20(Behavior* self)
 {
     static Vector invalid = invalid_141F06DE0;

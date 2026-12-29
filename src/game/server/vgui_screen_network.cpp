@@ -1,3 +1,4 @@
+// Server CVGuiScreen material, panel name, and size setters.
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -53,7 +54,7 @@ extern "C" void SetBounds_140B73330(u8*, const Vector*, const Vector*);
 }
 using namespace ServerVGuiScreen;
 
-// @decomp va=0x140e3fd00 symbol=VGuiScreen_UpdateMaterial_140E3FD00 status=matched name=CVGuiScreen::vfunc_29 subsys=server_and_world
+// @decomp va=0x140e3fd00 symbol=VGuiScreen_UpdateMaterial_140E3FD00 status=cleaned name=CVGuiScreen::UpdateMaterial subsys=server_and_world
 extern "C" DECOMP_NOINLINE void VGuiScreen_UpdateMaterial_140E3FD00(u8* entity)
 {
     if (*reinterpret_cast<int*>(entity + 0xb2c) == 0x3ff)
@@ -71,14 +72,14 @@ extern "C" DECOMP_NOINLINE void VGuiScreen_UpdateMaterial_140E3FD00(u8* entity)
     }
 }
 
-// @decomp va=0x140e3fee0 symbol=VGuiScreen_SetPanelName_140E3FEE0 status=matched name=sub_140e3fee0 subsys=server_and_world
+// @decomp va=0x140e3fee0 symbol=VGuiScreen_SetPanelName_140E3FEE0 status=cleaned name=VGuiScreen_SetPanelName subsys=server_and_world
 extern "C" DECOMP_NOINLINE void VGuiScreen_SetPanelName_140E3FEE0(u8* entity, const char* name)
 {
     int index = g_screenNames_14D4ECC10->methods->add(g_screenNames_14D4ECC10, true, name, -1, nullptr);
     Set(entity, 0xb24, index);
 }
 
-// @decomp va=0x140e3ff50 symbol=VGuiScreen_SetActualSize_140E3FF50 status=matched name=sub_140e3ff50 subsys=server_and_world
+// @decomp va=0x140e3ff50 symbol=VGuiScreen_SetActualSize_140E3FF50 status=cleaned name=VGuiScreen_SetActualSize subsys=server_and_world
 extern "C" DECOMP_NOINLINE void VGuiScreen_SetActualSize_140E3FF50(u8* entity, float width, float height)
 {
     Set(entity, 0xb1c, width);

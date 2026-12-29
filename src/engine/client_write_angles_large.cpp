@@ -1,3 +1,4 @@
+// Source Engine: Records pending view angles on CEngineClient (vfunc_56).
 #include "tier0/platform.h"
 
 namespace
@@ -30,7 +31,7 @@ extern "C" ClientState g_Client_14180A080;
 extern "C" int g_ClientTicks_14B3A3750[];
 }
 
-// @decomp va=0x140203f40 symbol=SetPendingAngles_140203F40 status=matched name=CEngineClient::vfunc_56 subsys=engine_core
+// @decomp va=0x140203f40 symbol=SetPendingAngles_140203F40 status=cleaned name=CEngineClient::vfunc_56 subsys=engine_core
 
 extern "C" DECOMP_NOINLINE void SetPendingAngles_140203F40(void*, const Angles* angles, int mode, int client, int sequence, int tick)
 {

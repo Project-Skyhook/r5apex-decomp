@@ -1,3 +1,4 @@
+// Source Engine networksystem: Origin_ReportError implementation.
 #include "tier0/platform.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -22,7 +23,7 @@ extern "C" void Report_140210590(int, const char*);
 extern "C" void SetError_14023CCA0(bool);
 extern "C" void SubmitMetric_140234980(const char*, ...);
 
-// @decomp va=0x1403306e0 symbol=Origin_ReportError_1403306E0 status=matched name=Origin_ReportError subsys=network
+// @decomp va=0x1403306e0 symbol=Origin_ReportError_1403306E0 status=cleaned name=Origin_ReportError subsys=network
 extern "C" DECOMP_NOINLINE void Origin_ReportError_1403306E0(const char* format, ...)
 {
     char text[1024];

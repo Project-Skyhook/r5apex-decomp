@@ -1,3 +1,4 @@
+// Source Engine: Normalizes a combat collision plane normal and distance.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -14,7 +15,7 @@ struct Shape
 };
 }
 
-// @decomp va=0x140a81a90 symbol=NormalizePlane_140A81A90 status=matched name=sub_140a81a90 subsys=weapons_and_combat
+// @decomp va=0x140a81a90 symbol=NormalizePlane_140A81A90 status=cleaned name=NormalizePlane subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void NormalizePlane_140A81A90(Shape* plane)
 {
     float* p = plane->parameters;

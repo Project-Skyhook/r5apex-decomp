@@ -1,3 +1,4 @@
+// Server entity spawn, snapshot, rope, and player flag initialization helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -52,7 +53,7 @@ static FORCEINLINE void MarkAndUpdate(u8* entity)
 }
 using namespace ServerInit;
 
-// @decomp va=0x140c03140 symbol=ResetPlayerFlags_140C03140 status=matched name=sub_140c03140 subsys=server_and_world
+// @decomp va=0x140c03140 symbol=ResetPlayerFlags_140C03140 status=cleaned name=ResetPlayerFlags subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ResetPlayerFlags_140C03140(u8* entity)
 {
     NetworkStateChanged(entity);
@@ -65,7 +66,7 @@ extern "C" DECOMP_NOINLINE void ResetPlayerFlags_140C03140(u8* entity)
     }
 }
 
-// @decomp va=0x140c2e560 symbol=InitializeRecord_140C2E560 status=matched name=CScriptMoverTrainNode::vfunc_23 subsys=server_and_world
+// @decomp va=0x140c2e560 symbol=InitializeRecord_140C2E560 status=cleaned name=CScriptMoverTrainNode::InitializeRecord subsys=server_and_world
 extern "C" DECOMP_NOINLINE void InitializeRecord_140C2E560(u8* entity)
 {
     Initialize_140CFA810(entity);
@@ -75,7 +76,7 @@ extern "C" DECOMP_NOINLINE void InitializeRecord_140C2E560(u8* entity)
     AdvanceRecord_140C2EB30(entity);
 }
 
-// @decomp va=0x140d88e40 symbol=InitializeSnapshot_140D88E40 status=matched name=CPlayer::vfunc_21 subsys=server_and_world
+// @decomp va=0x140d88e40 symbol=InitializeSnapshot_140D88E40 status=cleaned name=CPlayer::InitializeSnapshot subsys=server_and_world
 extern "C" DECOMP_NOINLINE void InitializeSnapshot_140D88E40(u8* entity)
 {
     Initialize_140CFAA40(entity);
@@ -83,14 +84,14 @@ extern "C" DECOMP_NOINLINE void InitializeSnapshot_140D88E40(u8* entity)
     *reinterpret_cast<u32*>(entity + 0x5de8) = *reinterpret_cast<u32*>(entity + 0x70);
 }
 
-// @decomp va=0x140def5f0 symbol=InitializeFromFlag_140DEF5F0 status=matched name=CPostProcessController::vfunc_23 subsys=server_and_world
+// @decomp va=0x140def5f0 symbol=InitializeFromFlag_140DEF5F0 status=cleaned name=CPostProcessController::InitializeFromFlag subsys=server_and_world
 extern "C" DECOMP_NOINLINE void InitializeFromFlag_140DEF5F0(u8* entity)
 {
     Initialize_140CFA810(entity);
     Set(entity, 0xb28, u8(entity[0x5b4] & 1));
 }
 
-// @decomp va=0x140e03a60 symbol=Rope_SetSubdivisionSliceCount_140E03A60 status=matched name=sub_140e03a60 subsys=server_and_world
+// @decomp va=0x140e03a60 symbol=Rope_SetSubdivisionSliceCount_140E03A60 status=cleaned name=Rope_SetSubdivisionSliceCount subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Rope_SetSubdivisionSliceCount_140E03A60(u8* entity, int value)
 {
     if (unsigned(value) - 2 >= 12)
@@ -99,7 +100,7 @@ extern "C" DECOMP_NOINLINE void Rope_SetSubdivisionSliceCount_140E03A60(u8* enti
         Set(entity, 0xb48, value);
 }
 
-// @decomp va=0x140e19040 symbol=InitializeWithFlag_140E19040 status=matched name=CDropShipSpawnPoint::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e19040 symbol=InitializeWithFlag_140E19040 status=cleaned name=CDropShipSpawnPoint::InitializeWithFlag subsys=server_and_world
 extern "C" DECOMP_NOINLINE void InitializeWithFlag_140E19040(u8* entity)
 {
     Initialize_140CFA810(entity);

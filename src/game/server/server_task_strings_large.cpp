@@ -1,3 +1,4 @@
+// Server task string table lookup helper.
 #include "tier0/platform.h"
 
 namespace ServerTaskStrings
@@ -34,7 +35,7 @@ static FORCEINLINE const char* Field(Data* self, int index)
 
 using namespace ServerTaskStrings;
 
-// @decomp va=0x140c03ba0 symbol=GetTaskString_140C03BA0 status=matched name=sub_140c03ba0 subsys=server_and_world
+// @decomp va=0x140c03ba0 symbol=GetTaskString_140C03BA0 status=cleaned name=GetTaskString subsys=server_and_world
 extern "C" DECOMP_NOINLINE const char* GetTaskString_140C03BA0(Data* self, int index)
 {
     const char* text = Field(self, index);

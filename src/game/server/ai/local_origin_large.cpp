@@ -1,3 +1,4 @@
+// Server AI local origin query helper.
 // @decomp-flags /fp:precise /Os
 #include "tier0/platform.h"
 
@@ -44,7 +45,7 @@ extern Vector* Local_140C1C150(Vector*, Entity*, const Vector&);
 }
 using namespace AILocalOrigin;
 
-// @decomp va=0x140e900e0 symbol=AI_LocalOrigin_140E900E0 status=matched name=shared_vfunc_e900e0 subsys=ai_and_nav
+// @decomp va=0x140e900e0 symbol=AI_LocalOrigin_140E900E0 status=cleaned name=AI_LocalOrigin subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* AI_LocalOrigin_140E900E0(Entity* self, Vector* __restrict output)
 {
     const Vector& v = self->position();

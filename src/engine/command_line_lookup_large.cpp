@@ -1,3 +1,4 @@
+// Source Engine: Finds a command-line parameter index by case-insensitive name.
 #include "tier0/platform.h"
 
 namespace
@@ -50,7 +51,7 @@ static FORCEINLINE int Compare(const char* left, const char* right)
 }
 }
 
-// @decomp va=0x14045e0e0 symbol=FindParm_14045E0E0 status=matched name=CCommandLine::vfunc_11 subsys=engine_core
+// @decomp va=0x14045e0e0 symbol=FindParm_14045E0E0 status=cleaned name=CCommandLine::vfunc_11 subsys=engine_core
 extern "C" DECOMP_NOINLINE int FindParm_14045E0E0(const CommandLine* cmd, const char* name)
 {
     EnterCriticalSection(&g_CmdLineCS_1641E4400);

@@ -1,3 +1,4 @@
+// Source Engine filesystem: FileRecord_Copy implementation.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -20,7 +21,7 @@ extern "C" Allocator* CreateAllocator_140462930();
 }
 using namespace FileCopy;
 
-// @decomp va=0x14038f480 symbol=FileRecord_Copy_38F480 status=matched name=sub_14038f480 subsys=files_and_rpak
+// @decomp va=0x14038f480 symbol=FileRecord_Copy_38F480 status=cleaned name=FileRecord_Copy subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE Record* FileRecord_Copy_38F480(Record* dst, const Record* src)
 {
     dst->symbol = 0xffff;

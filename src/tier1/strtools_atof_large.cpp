@@ -1,10 +1,11 @@
 // @decomp-flags /fp:precise
+// Source Engine tier1: V_atof implementation.
 #include "tier0/platform.h"
 #include <math.h>
 
 extern "C" s64 V_atoi64_14047C560(const char*);
 
-// @decomp va=0x14047c650 symbol=V_atof_14047C650 status=matched name=sub_14047c650 subsys=engine_core
+// @decomp va=0x14047c650 symbol=V_atof_14047C650 status=cleaned name=V_atof subsys=engine_core
 extern "C" DECOMP_NOINLINE float V_atof_14047C650(const char* text)
 {
     double sign;

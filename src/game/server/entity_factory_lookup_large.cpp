@@ -1,3 +1,4 @@
+// Server CEntityFactoryDictionary factory lookup helper.
 #include <string.h>
 
 namespace
@@ -15,7 +16,7 @@ struct Dictionary
 };
 }
 
-// @decomp va=0x140e36bc0 symbol=FindFactory_140E36BC0 status=matched name=CEntityFactoryDictionary::vfunc_5 subsys=server_and_world
+// @decomp va=0x140e36bc0 symbol=FindFactory_140E36BC0 status=cleaned name=CEntityFactoryDictionary::FindFactory subsys=server_and_world
 extern "C" void* FindFactory_140E36BC0(Dictionary* self, const char* name)
 {
     for (int i = 0; i < self->count; ++i)

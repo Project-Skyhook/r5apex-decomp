@@ -1,3 +1,4 @@
+// Server three-word seed line hash helper.
 #include "tier0/platform.h"
 
 namespace
@@ -15,7 +16,7 @@ FORCEINLINE u32 MixWord(u32 hash, u32 word)
 }
 }
 
-// @decomp va=0x140c40fc0 symbol=HashThreeWords_140C40FC0 status=matched name=SharedSeedFileLineHash subsys=server_and_world
+// @decomp va=0x140c40fc0 symbol=HashThreeWords_140C40FC0 status=cleaned name=HashThreeWords subsys=server_and_world
 extern "C" DECOMP_NOINLINE u32 HashThreeWords_140C40FC0(u32 a, u32 b, u32 c)
 {
     u32 hash = MixWord(0, a);

@@ -1,3 +1,4 @@
+// Server CParticleSystem network slot registration, init, resolve, and reset helpers.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -68,13 +69,13 @@ static FORCEINLINE void RegisterString(u8* entity)
 }
 using namespace NetworkSlots;
 
-// @decomp va=0x140d74010 symbol=RegisterSlotString_140D74010 status=matched name=CParticleSystem::vfunc_24 subsys=server_and_world
+// @decomp va=0x140d74010 symbol=RegisterSlotString_140D74010 status=cleaned name=CParticleSystem::RegisterSlotString subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterSlotString_140D74010(u8* entity)
 {
     RegisterString(entity);
 }
 
-// @decomp va=0x140d74260 symbol=InitializeNetworkSlot_140D74260 status=matched name=CParticleSystem::vfunc_23 subsys=server_and_world
+// @decomp va=0x140d74260 symbol=InitializeNetworkSlot_140D74260 status=cleaned name=CParticleSystem::InitializeNetworkSlot subsys=server_and_world
 extern "C" DECOMP_NOINLINE void InitializeNetworkSlot_140D74260(u8* entity)
 {
     Initialize_140CFA810(entity);
@@ -93,7 +94,7 @@ extern "C" DECOMP_NOINLINE void InitializeNetworkSlot_140D74260(u8* entity)
         Remove_140E37010(entity + 0x40);
 }
 
-// @decomp va=0x140d74300 symbol=ResolveNetworkSlot_140D74300 status=matched name=CParticleSystem::vfunc_29 subsys=server_and_world
+// @decomp va=0x140d74300 symbol=ResolveNetworkSlot_140D74300 status=cleaned name=CParticleSystem::ResolveNetworkSlot subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ResolveNetworkSlot_140D74300(u8* entity)
 {
     const char* text = *reinterpret_cast<const char**>(entity + 0xb18);
@@ -109,7 +110,7 @@ extern "C" DECOMP_NOINLINE void ResolveNetworkSlot_140D74300(u8* entity)
     }
 }
 
-// @decomp va=0x140d74390 symbol=ResetNetworkSlot_140D74390 status=matched name=CParticleSystem::vfunc_40 subsys=server_and_world
+// @decomp va=0x140d74390 symbol=ResetNetworkSlot_140D74390 status=cleaned name=CParticleSystem::ResetNetworkSlot subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ResetNetworkSlot_140D74390(u8* entity)
 {
     Reset_140CF9FD0(entity);
@@ -117,7 +118,7 @@ extern "C" DECOMP_NOINLINE void ResetNetworkSlot_140D74390(u8* entity)
         Set(entity, 0xb20, u8(0));
 }
 
-// @decomp va=0x140d743f0 symbol=ActivateNetworkSlot_140D743F0 status=matched name=sub_140d743f0 subsys=server_and_world
+// @decomp va=0x140d743f0 symbol=ActivateNetworkSlot_140D743F0 status=cleaned name=ActivateNetworkSlot subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ActivateNetworkSlot_140D743F0(u8* entity)
 {
     if (entity[0xb20] == 0)

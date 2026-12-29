@@ -1,3 +1,4 @@
+// Server script queries for first- and third-person animation playback state.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -71,7 +72,7 @@ extern "C" bool PlayingFirstPerson_140BFD270(Entity*);
 }
 using namespace ScriptPlayerAnimationChecks;
 
-// @decomp va=0x140e61040 symbol=SQ_IsPlayingParentedFirstAndThirdPersonAnimation_140E61040 status=matched name=sub_140e61040 subsys=server_and_world
+// @decomp va=0x140e61040 symbol=SQ_IsPlayingParentedFirstAndThirdPersonAnimation_140E61040 status=cleaned name=SQ_IsPlayingParentedFirstAndThirdPersonAnimation subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_IsPlayingParentedFirstAndThirdPersonAnimation_140E61040(VM* vm)
 {
     Value arg = vm->args[1];
@@ -95,7 +96,7 @@ extern "C" DECOMP_NOINLINE int SQ_IsPlayingParentedFirstAndThirdPersonAnimation_
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e611c0 symbol=SQ_IsPlayingFirstAndThirdPersonAnimation_140E611C0 status=matched name=sub_140e611c0 subsys=server_and_world
+// @decomp va=0x140e611c0 symbol=SQ_IsPlayingFirstAndThirdPersonAnimation_140E611C0 status=cleaned name=SQ_IsPlayingFirstAndThirdPersonAnimation subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_IsPlayingFirstAndThirdPersonAnimation_140E611C0(VM* vm)
 {
     Value arg = vm->args[1];
@@ -119,7 +120,7 @@ extern "C" DECOMP_NOINLINE int SQ_IsPlayingFirstAndThirdPersonAnimation_140E611C
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e613d0 symbol=SQ_IsPlayingFirstPersonAnimation_140E613D0 status=matched name=sub_140e613d0 subsys=server_and_world
+// @decomp va=0x140e613d0 symbol=SQ_IsPlayingFirstPersonAnimation_140E613D0 status=cleaned name=SQ_IsPlayingFirstPersonAnimation subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_IsPlayingFirstPersonAnimation_140E613D0(VM* vm)
 {
     Value arg = vm->args[1];

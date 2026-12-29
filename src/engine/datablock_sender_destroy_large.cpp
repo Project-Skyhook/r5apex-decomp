@@ -1,3 +1,4 @@
+// Source Engine: Destroys a datablock sender and releases its backing buffers.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -39,7 +40,7 @@ static FORCEINLINE Allocator* Memory()
 extern "C" byte g_Sender_14132BC40[];
 }
 
-// @decomp va=0x140263650 symbol=DestroySender_140263650 status=matched name=sub_140263650 subsys=engine_core
+// @decomp va=0x140263650 symbol=DestroySender_140263650 status=cleaned name=DestroySender subsys=engine_core
 extern "C" DECOMP_NOINLINE void DestroySender_140263650(Sender* s)
 {
     s->vtable = g_Sender_14132BC40;

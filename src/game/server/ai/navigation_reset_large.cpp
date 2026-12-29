@@ -1,3 +1,4 @@
+// Server AI navigation state reset helper.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <float.h>
@@ -74,7 +75,7 @@ struct Navigator
 }
 using namespace NavigationReset;
 
-// @decomp va=0x140f11410 symbol=AI_ResetNavigation_140F11410 status=matched name=sub_140f11410 subsys=ai_and_nav
+// @decomp va=0x140f11410 symbol=AI_ResetNavigation_140F11410 status=cleaned name=AI_ResetNavigation subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ResetNavigation_140F11410(Navigator* self)
 {
     self->current = -1;

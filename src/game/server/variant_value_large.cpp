@@ -1,3 +1,4 @@
+// Server variant value setter helper.
 #include "tier0/platform.h"
 
 namespace
@@ -22,7 +23,7 @@ struct Entity
 };
 }
 
-// @decomp va=0x140d0f4c0 symbol=Variant_SetValue_140D0F4C0 status=matched name=sub_140d0f4c0 subsys=server_and_world
+// @decomp va=0x140d0f4c0 symbol=Variant_SetValue_140D0F4C0 status=cleaned name=Variant_SetValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Variant_SetValue_140D0F4C0(Variant* out, const void* data, int field)
 {
     switch (field)

@@ -1,5 +1,6 @@
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
+// Source Engine: Registers the crossbow bolt script class and its method bindings.
 #include "tier0/platform.h"
 
 namespace CombatRegistration_1409FE990
@@ -178,7 +179,7 @@ extern "C" void Script_SetRicochetMaxCount_140A1C320();
 
 using namespace CombatRegistration_1409FE990;
 
-// @decomp va=0x1409fe990 symbol=CrossbowBolt_RegisterClass_1409FE990 status=matched name=sub_1409fe990 subsys=weapons_and_combat
+// @decomp va=0x1409fe990 symbol=CrossbowBolt_RegisterClass_1409FE990 status=cleaned name=CrossbowBolt_RegisterClass subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CrossbowBolt_RegisterClass_1409FE990()
 {
     if (g_Registered_16A2FDC61)

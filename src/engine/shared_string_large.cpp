@@ -1,3 +1,4 @@
+// Source Engine: Allocates and initializes a reference-counted shared string buffer.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -15,7 +16,7 @@ struct StringHeader
 
 extern StringAllocator g_StringAllocator_14171C180;
 
-// @decomp va=0x140270470 symbol=InitSharedString_140270470 status=matched name=sub_140270470 subsys=engine_core
+// @decomp va=0x140270470 symbol=InitSharedString_140270470 status=cleaned name=InitSharedString subsys=engine_core
 extern "C" DECOMP_NOINLINE void InitSharedString_140270470(char **out, const char *text)
 {
     if (!text)

@@ -1,3 +1,4 @@
+// Source Engine filesystem: FilePath_Initialize implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -28,7 +29,7 @@ extern "C" void FindSymbol_140480280(void*, u16*, const char*);
 }
 using namespace FileSymbol;
 
-// @decomp va=0x14038bec0 symbol=FilePath_Initialize_38BEC0 status=matched name=sub_14038bec0 subsys=files_and_rpak
+// @decomp va=0x14038bec0 symbol=FilePath_Initialize_38BEC0 status=cleaned name=FilePath_Initialize subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE Path* FilePath_Initialize_38BEC0(Path* path)
 {
     path->symbol = 0xffff;

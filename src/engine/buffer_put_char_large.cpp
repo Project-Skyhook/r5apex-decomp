@@ -1,3 +1,4 @@
+// Source Engine: Appends a single byte character to a CUtlBuffer stream.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -45,7 +46,7 @@ struct Buffer
 };
 }
 
-// @decomp va=0x1401c8240 symbol=PutChar_1401C8240 status=matched name=sub_1401c8240 subsys=engine_core
+// @decomp va=0x1401c8240 symbol=PutChar_1401C8240 status=cleaned name=CUtlBuffer_PutChar subsys=engine_core
 extern "C" DECOMP_NOINLINE void PutChar_1401C8240(Buffer* b, byte value)
 {
     if (b->CheckPut(1))

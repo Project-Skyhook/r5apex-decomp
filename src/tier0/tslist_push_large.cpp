@@ -1,3 +1,4 @@
+// TSList test worker push thread entry point
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -19,7 +20,7 @@ extern "C" __declspec(dllimport) void Sleep(unsigned);
 }
 using namespace TSListTests;
 
-// @decomp va=0x1404672c0 symbol=PushThreadFunc_1404672C0 status=matched name=sub_1404672c0 subsys=engine_core
+// @decomp va=0x1404672c0 symbol=PushThreadFunc_1404672C0 status=cleaned name=PushThreadFunc subsys=engine_core
 extern "C" DECOMP_NOINLINE unsigned PushThreadFunc_1404672C0(void*)
 {
     _InterlockedIncrement(&g_Active_1641E447C);

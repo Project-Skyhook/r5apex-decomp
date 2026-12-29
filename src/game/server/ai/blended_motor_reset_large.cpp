@@ -1,3 +1,4 @@
+// Server CAI_BlendedMotor state reset handler.
 namespace AIMotor
 {
 struct ModelInfo
@@ -49,7 +50,7 @@ static __forceinline const Vector& GetAbsOrigin(NPC* owner)
 }
 using namespace AIMotor;
 
-// @decomp va=0x140eeee80 symbol=AI_ResetBlendedMotor_140EEEE80 status=matched name=CAI_BlendedMotor::vfunc_11 subsys=ai_and_nav
+// @decomp va=0x140eeee80 symbol=AI_ResetBlendedMotor_140EEEE80 status=cleaned name=CAI_BlendedMotor::ResetBlendedMotor subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_ResetBlendedMotor_140EEEE80(Motor* self)
 {
     NPC* owner = self->owner;

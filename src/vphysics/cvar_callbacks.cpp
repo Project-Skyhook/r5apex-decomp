@@ -1,3 +1,4 @@
+// CCvar global change callback and console display function removal helpers
 #include "tier0/platform.h"
 
 namespace
@@ -38,13 +39,13 @@ static FORCEINLINE void Remove(CallbackList& list, void* callback)
 }
 }
 
-// @decomp va=0x140598600 symbol=CCvar_RemoveGlobalChangeCallback_140598600 status=matched name=CCvar::RemoveGlobalChangeCallback subsys=physics
+// @decomp va=0x140598600 symbol=CCvar_RemoveGlobalChangeCallback_140598600 status=cleaned name=CCvar::RemoveGlobalChangeCallback subsys=physics
 extern "C" DECOMP_NOINLINE void CCvar_RemoveGlobalChangeCallback_140598600(Cvar* self, void* callback)
 {
     Remove(self->changes, callback);
 }
 
-// @decomp va=0x140598f50 symbol=CCvar_RemoveConsoleDisplayFunc_140598F50 status=matched name=CCvar::RemoveConsoleDisplayFunc subsys=physics
+// @decomp va=0x140598f50 symbol=CCvar_RemoveConsoleDisplayFunc_140598F50 status=cleaned name=CCvar::RemoveConsoleDisplayFunc subsys=physics
 extern "C" DECOMP_NOINLINE void CCvar_RemoveConsoleDisplayFunc_140598F50(Cvar* self, void* callback)
 {
     Remove(self->displays, callback);

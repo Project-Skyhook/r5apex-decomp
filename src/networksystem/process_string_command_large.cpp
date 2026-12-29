@@ -1,3 +1,4 @@
+// Source Engine networksystem: CClientState::ProcessStringCmd implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -34,7 +35,7 @@ extern "C" bool g_BreakSetInitialized_14D40BB08;
 extern "C" byte g_BreakSet_167F4F540[256];
 extern "C" bool Tokenize_14046F5F0(Command*, const char*);
 
-// @decomp va=0x14028cb00 symbol=ProcessStringCommand_14028CB00 status=matched name=CClientState::ProcessStringCmd subsys=network
+// @decomp va=0x14028cb00 symbol=ProcessStringCommand_14028CB00 status=cleaned name=CClientState::ProcessStringCmd subsys=network
 extern "C" DECOMP_NOINLINE bool ProcessStringCommand_14028CB00(ClientState* client, StringCommand* message)
 {
     if (client->restricted && g_ServerState_16073AE08 < 2)

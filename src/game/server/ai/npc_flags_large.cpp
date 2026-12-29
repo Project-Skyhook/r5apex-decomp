@@ -1,3 +1,4 @@
+// Server AI NPC tag reader, slot release, and motor reset helpers.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -45,7 +46,7 @@ extern Slots* GetSlots_140CA5FE0(void*, void*);
 }
 using namespace AITags;
 
-// @decomp va=0x140eb6d00 symbol=AI_ReadTags_140EB6D00 status=matched name=sub_140eb6d00 subsys=ai_and_nav
+// @decomp va=0x140eb6d00 symbol=AI_ReadTags_140EB6D00 status=cleaned name=AI_ReadTags subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ReadTags_140EB6D00(void*, Reader* reader, Bits* result)
 {
     if (result)
@@ -62,7 +63,7 @@ extern "C" DECOMP_NOINLINE void AI_ReadTags_140EB6D00(void*, Reader* reader, Bit
     }
 }
 
-// @decomp va=0x140edd280 symbol=AI_ReleaseSlot_140EDD280 status=matched name=sub_140edd280 subsys=ai_and_nav
+// @decomp va=0x140edd280 symbol=AI_ReleaseSlot_140EDD280 status=cleaned name=AI_ReleaseSlot subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ReleaseSlot_140EDD280(Entity* self)
 {
     if (self->owner && self->slot)
@@ -79,7 +80,7 @@ extern "C" DECOMP_NOINLINE void AI_ReleaseSlot_140EDD280(Entity* self)
     self->slot = 0;
 }
 
-// @decomp va=0x140f0fd70 symbol=AI_ResetMotor_140F0FD70 status=matched name=sub_140f0fd70 subsys=ai_and_nav
+// @decomp va=0x140f0fd70 symbol=AI_ResetMotor_140F0FD70 status=cleaned name=AI_ResetMotor subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ResetMotor_140F0FD70(Motor* self)
 {
     auto npc = self->npc;

@@ -1,3 +1,4 @@
+// Server AI scripted activity playback helper.
 namespace AIActivity
 {
 struct ModelInfo
@@ -34,7 +35,7 @@ extern const char* GetDebugName_140B61E30(NPC*);
 extern void PlayActivity_140EBA070(NPC*, int, float);
 extern void Restart_140CC92B0(NPC*);
 
-// @decomp va=0x140eba130 symbol=AI_PlayScriptedActivity_140EBA130 status=matched name=sub_140eba130 subsys=ai_and_nav
+// @decomp va=0x140eba130 symbol=AI_PlayScriptedActivity_140EBA130 status=cleaned name=AI_PlayScriptedActivity subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_PlayScriptedActivity_140EBA130(NPC* self, const char* name, bool restart, float duration)
 {
     if (!IsInterruptable_140ED66E0(self))

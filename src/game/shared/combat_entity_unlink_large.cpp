@@ -1,3 +1,4 @@
+// Source Engine: Destroys a combat entity wrapper and unlinks it from tracking state.
 #include "tier0/platform.h"
 
 namespace
@@ -18,7 +19,7 @@ extern "C" void BaseDtor_1405EB920(CombatEntity*);
 
 }
 
-// @decomp va=0x1409c8fe0 symbol=CombatEntity_Dtor_1409C8FE0 status=matched name=sub_1409c8fe0 subsys=weapons_and_combat
+// @decomp va=0x1409c8fe0 symbol=CombatEntity_Dtor_1409C8FE0 status=cleaned name=CombatEntity_Dtor subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatEntity_Dtor_1409C8FE0(CombatEntity* self)
 {
     self->tables[0] = g_CombatEntityTable_1414AEE70;

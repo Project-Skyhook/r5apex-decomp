@@ -1,3 +1,4 @@
+// Server CP4File and CPhysicsProp deleting destructors.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -81,7 +82,7 @@ static FORCEINLINE void Release(u8* self, unsigned flags, size_t size)
 }
 using namespace ServerDeletingDestructors;
 
-// @decomp va=0x140c95670 symbol=DestroyStorage_140C95670 status=matched name=CP4File::`vector deleting destructor' subsys=server_and_world
+// @decomp va=0x140c95670 symbol=DestroyStorage_140C95670 status=cleaned name=CP4File::VectorDeletingDestructor subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyStorage_140C95670(u8* self, unsigned flags)
 {
     *reinterpret_cast<void***>(self) = g_vtable_1414F89B0;
@@ -91,7 +92,7 @@ extern "C" DECOMP_NOINLINE void* DestroyStorage_140C95670(u8* self, unsigned fla
     return self;
 }
 
-// @decomp va=0x140dfe220 symbol=DestroyTrackedEntity_140DFE220 status=matched name=CPhysicsProp::vfunc_1 subsys=server_and_world
+// @decomp va=0x140dfe220 symbol=DestroyTrackedEntity_140DFE220 status=cleaned name=CPhysicsProp::DeletingDestructor subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyTrackedEntity_140DFE220(u8* self, unsigned flags)
 {
     *reinterpret_cast<void***>(self) = g_vtable_141552B98;

@@ -1,3 +1,4 @@
+// Source Engine: Selects an active audio/video track slot for a Bink movie instance.
 #include "tier0/platform.h"
 
 struct Track
@@ -31,7 +32,7 @@ struct TrackProvider
 extern TrackProvider *g_Provider_14D40B2F0;
 extern "C" void InitTrack_1402AF030(Track *);
 
-// @decomp va=0x1402b0eb0 symbol=CBik_SetTrack_1402B0EB0 status=matched name=CBik::vfunc_13 subsys=engine_core
+// @decomp va=0x1402b0eb0 symbol=CBik_SetTrack_1402B0EB0 status=cleaned name=CBik::vfunc_13 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool CBik_SetTrack_1402B0EB0(MovieSystem *self, u16 index, u16 slot)
 {
     if (index == 0xffff || slot >= 10)

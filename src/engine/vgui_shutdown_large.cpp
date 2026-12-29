@@ -1,3 +1,4 @@
+// Source Engine: Shuts down CEngineVGui surfaces, panels, and input stack state.
 #include "tier0/platform.h"
 #include <windows.h>
 
@@ -61,7 +62,7 @@ extern GuiInterface *g_pVGui, *g_pGameUI;
 extern GuiSurface *g_pMatSystemSurface;
 extern GuiInputStack *g_pInputStackSystem;
 
-// @decomp va=0x140282c90 symbol=CEngineVGui_Shutdown_140282C90 status=matched name=CEngineVGui::vfunc_16 subsys=engine_core
+// @decomp va=0x140282c90 symbol=CEngineVGui_Shutdown_140282C90 status=cleaned name=CEngineVGui::vfunc_16 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CEngineVGui_Shutdown_140282C90(GuiShutdownState *gui)
 {
     if (g_bUsingLegacyAppSystems)

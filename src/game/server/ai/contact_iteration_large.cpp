@@ -1,3 +1,4 @@
+// Server AI contact list iteration helpers.
 #include "tier0/platform.h"
 
 namespace AIContacts
@@ -61,7 +62,7 @@ struct Memory
 }
 using namespace AIContacts;
 
-// @decomp va=0x140f02310 symbol=AI_NextContact_140F02310 status=matched name=sub_140f02310 subsys=ai_and_nav
+// @decomp va=0x140f02310 symbol=AI_NextContact_140F02310 status=cleaned name=AI_NextContact subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Contact* AI_NextContact_140F02310(Memory* self, size_t* cursor)
 {
     byte i = byte(*cursor);
@@ -78,7 +79,7 @@ extern "C" DECOMP_NOINLINE Contact* AI_NextContact_140F02310(Memory* self, size_
     return nullptr;
 }
 
-// @decomp va=0x140f02250 symbol=AI_FirstContact_140F02250 status=matched name=sub_140f02250 subsys=ai_and_nav
+// @decomp va=0x140f02250 symbol=AI_FirstContact_140F02250 status=cleaned name=AI_FirstContact subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Contact* AI_FirstContact_140F02250(Memory* self, size_t* cursor)
 {
     byte i = self->first(self->contacts.root);

@@ -1,3 +1,4 @@
+// CPhysicsSurfaceProps surface name lookup and index query helpers
 #include <intrin.h>
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
@@ -48,7 +49,7 @@ static FORCEINLINE Surface* Lookup(Properties* self, int index)
 
 extern "C" const char Shadow_1413A9658[];
 
-// @decomp va=0x14058ffd0 symbol=PhysicsSurface_SpecialName status=matched name=CPhysicsSurfaceProps::vfunc_15 subsys=physics
+// @decomp va=0x14058ffd0 symbol=PhysicsSurface_SpecialName status=cleaned name=CPhysicsSurfaceProps::vfunc_15 subsys=physics
 extern "C" DECOMP_NOINLINE const char* PhysicsSurface_SpecialName(Properties* self, int index)
 {
     if (index != 0xf000)
@@ -56,20 +57,20 @@ extern "C" DECOMP_NOINLINE const char* PhysicsSurface_SpecialName(Properties* se
     return Shadow_1413A9658;
 }
 
-// @decomp va=0x14058fff0 symbol=PhysicsSurface_Find status=matched name=CPhysicsSurfaceProps::vfunc_11 subsys=physics
+// @decomp va=0x14058fff0 symbol=PhysicsSurface_Find status=cleaned name=CPhysicsSurfaceProps::vfunc_11 subsys=physics
 extern "C" DECOMP_NOINLINE Surface* PhysicsSurface_Find(Properties* self, int index)
 {
     return Lookup(self, index);
 }
 
-// @decomp va=0x140590030 symbol=PhysicsSurface_Index status=matched name=CPhysicsSurfaceProps::vfunc_12 subsys=physics
+// @decomp va=0x140590030 symbol=PhysicsSurface_Index status=cleaned name=CPhysicsSurfaceProps::vfunc_12 subsys=physics
 extern "C" DECOMP_NOINLINE int PhysicsSurface_Index(Properties* self, Surface* surface)
 {
     int index = int(surface - self->entries);
     return index >= 0 && index < self->count ? index : -1;
 }
 
-// @decomp va=0x14058fe10 symbol=PhysicsSurface_GetParameters status=matched name=CPhysicsSurfaceProps::vfunc_4 subsys=physics
+// @decomp va=0x14058fe10 symbol=PhysicsSurface_GetParameters status=cleaned name=CPhysicsSurfaceProps::vfunc_4 subsys=physics
 extern "C" DECOMP_NOINLINE void PhysicsSurface_GetParameters(Properties* self, int index, float* density, float* thickness, float* friction, float* elasticity)
 {
     u64 address = reinterpret_cast<u64>(Lookup(self, index));

@@ -1,3 +1,4 @@
+// Source Engine: Decodes a packed vector entry scaled into a float triple.
 #include "tier0/platform.h"
 
 #include <emmintrin.h>
@@ -19,7 +20,7 @@ struct VectorTable
 extern "C" VectorTable* g_VectorTable_141740D58;
 }
 
-// @decomp va=0x140256b70 symbol=DecodePackedVectors_140256B70 status=matched name=sub_140256b70 subsys=engine_core
+// @decomp va=0x140256b70 symbol=DecodePackedVectors_140256B70 status=cleaned name=DecodePackedVectors subsys=engine_core
 extern "C" DECOMP_NOINLINE void DecodePackedVectors_140256B70(unsigned index, float scale, float* __restrict out)
 {
     float one = 1.0f;

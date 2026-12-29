@@ -1,3 +1,4 @@
+// Source Engine networksystem: CClientState::~CClientState implementation.
 #include "tier0/platform.h"
 
 namespace ClientStateShutdown
@@ -57,7 +58,7 @@ extern "C" void ReleaseSnapshots_1402D1400(void*);
 }
 using namespace ClientStateShutdown;
 
-// @decomp va=0x1402d1a50 symbol=ClientState_Destroy_1402D1A50 status=matched name=CClientState::~CClientState subsys=network
+// @decomp va=0x1402d1a50 symbol=ClientState_Destroy_1402D1A50 status=cleaned name=CClientState::~CClientState subsys=network
 extern "C" DECOMP_NOINLINE void ClientState_Destroy_1402D1A50(ClientState* __restrict state)
 {
     state->vtables[0] = g_StateTable_141344390;

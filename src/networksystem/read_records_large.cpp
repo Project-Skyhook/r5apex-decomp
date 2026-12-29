@@ -1,3 +1,4 @@
+// Source Engine networksystem: ReadRecords implementation.
 #include "tier0/platform.h"
 
 namespace NetworkStorage
@@ -46,7 +47,7 @@ extern "C" int Read_1410A3700(void*, Record*, size_t, size_t, size_t, size_t*);
 }
 using namespace NetworkStorage;
 
-// @decomp va=0x140330b20 symbol=ReadRecords_140330B20 status=matched name=ReadRecords subsys=network
+// @decomp va=0x140330b20 symbol=ReadRecords_140330B20 status=cleaned name=ReadRecords subsys=network
 extern "C" DECOMP_NOINLINE int ReadRecords_140330B20(void*, void* reader, size_t count, size_t total, int status)
 {
     size_t received = 0;

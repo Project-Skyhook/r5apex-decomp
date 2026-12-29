@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine networksystem: FlushSpeechStats implementation.
 #include "tier0/platform.h"
 
 namespace SpeechStats
@@ -25,7 +26,7 @@ extern "C" void SendStat_140234980(const char*, ...);
 }
 using namespace SpeechStats;
 
-// @decomp va=0x14033c650 symbol=FlushSpeechStats_14033C650 status=matched name=FlushSpeechStats subsys=network
+// @decomp va=0x14033c650 symbol=FlushSpeechStats_14033C650 status=cleaned name=FlushSpeechStats subsys=network
 extern "C" DECOMP_NOINLINE void FlushSpeechStats_14033C650(bool force)
 {
     if (!g_Pending_14187321B)

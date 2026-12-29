@@ -1,3 +1,4 @@
+// Source Engine: Checks whether a logging channel carries the Console tag.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ static FORCEINLINE int Compare(const char* left, const char* right)
 }
 }
 
-// @decomp va=0x1404637d0 symbol=HasConsoleTag_1404637D0 status=matched name=sub_1404637d0 subsys=engine_core
+// @decomp va=0x1404637d0 symbol=HasConsoleTag_1404637D0 status=cleaned name=HasConsoleTag subsys=engine_core
 extern "C" DECOMP_NOINLINE bool HasConsoleTag_1404637D0(const Channel* channel)
 {
     for (Tag* tag = channel->tags; tag; tag = tag->next)

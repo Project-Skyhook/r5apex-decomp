@@ -1,3 +1,4 @@
+// Server AI reachable navigation node marking helper.
 #include "tier0/platform.h"
 
 namespace AINodeMark
@@ -23,7 +24,7 @@ struct Node
 }
 using namespace AINodeMark;
 
-// @decomp va=0x140f22320 symbol=AI_MarkReachableNodes_140F22320 status=matched name=sub_140f22320 subsys=ai_and_nav
+// @decomp va=0x140f22320 symbol=AI_MarkReachableNodes_140F22320 status=cleaned name=AI_MarkReachableNodes subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_MarkReachableNodes_140F22320(Network* self, Node** nodes, Node* node)
 {
     constexpr u32 visited = 0x4000000;

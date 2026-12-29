@@ -1,3 +1,4 @@
+// Server CColorCorrection lookup table setter.
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -29,7 +30,7 @@ extern "C" char* CopyBounded_1411BD6D0(char*, const char*, size_t);
 }
 using namespace ServerText;
 
-// @decomp va=0x140d32a40 symbol=ColorCorrection_SetLookup_140D32A40 status=matched name=CColorCorrection::vfunc_29 subsys=server_and_world
+// @decomp va=0x140d32a40 symbol=ColorCorrection_SetLookup_140D32A40 status=cleaned name=CColorCorrection::ColorCorrection_SetLookup subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ColorCorrection_SetLookup_140D32A40(u8* entity)
 {
     const char* name = *reinterpret_cast<const char**>(entity + 0xc48);

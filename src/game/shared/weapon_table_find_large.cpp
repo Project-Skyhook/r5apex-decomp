@@ -1,3 +1,4 @@
+// Source Engine: Finds an entry in a weapon lookup table by name.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -24,7 +25,7 @@ struct Table
 }
 using namespace WeaponTable;
 
-// @decomp va=0x140fb3e00 symbol=WeaponTable_Find_140FB3E00 status=matched name=sub_140fb3e00 subsys=weapons_and_combat
+// @decomp va=0x140fb3e00 symbol=WeaponTable_Find_140FB3E00 status=cleaned name=WeaponTable_Find subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Entry* WeaponTable_Find_140FB3E00(const Table* __restrict table, const char* name)
 {
     u32 hash = 0;

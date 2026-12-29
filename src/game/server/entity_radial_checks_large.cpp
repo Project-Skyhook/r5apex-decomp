@@ -1,3 +1,4 @@
+// Server entity scaled radial proximity checks.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <math.h>
@@ -5,7 +6,7 @@
 struct Position { float x, y, z; };
 extern "C" void Update_140D00790(u8*);
 
-// @decomp va=0x140cb5d20 symbol=WithinScaledRadius_140CB5D20 status=matched name=sub_140cb5d20 subsys=server_and_world
+// @decomp va=0x140cb5d20 symbol=WithinScaledRadius_140CB5D20 status=cleaned name=WithinScaledRadius subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool WithinScaledRadius_140CB5D20(u8* entity, const Position* point)
 {
     using Read = float (*)(u8*);
@@ -24,7 +25,7 @@ extern "C" DECOMP_NOINLINE bool WithinScaledRadius_140CB5D20(u8* entity, const P
     return false;
 }
 
-// @decomp va=0x140cb5de0 symbol=WithinScaledRadius_140CB5DE0 status=matched name=sub_140cb5de0 subsys=server_and_world
+// @decomp va=0x140cb5de0 symbol=WithinScaledRadius_140CB5DE0 status=cleaned name=WithinScaledRadius subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool WithinScaledRadius_140CB5DE0(u8* entity, const Position* point)
 {
     using Read = float (*)(u8*);

@@ -1,3 +1,4 @@
+// CMaterialSystem queued material data submission helpers
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>
@@ -53,7 +54,7 @@ using namespace MaterialQueueData;
 extern "C" void Play_1402A0370(CommandBuffer*);
 extern "C" void Dispatch_14041FA20(const Point*);
 
-// @decomp va=0x1403c60c0 symbol=QueueMaterialData_155 status=matched name=CMaterialSystem::vfunc_155 subsys=rendering
+// @decomp va=0x1403c60c0 symbol=QueueMaterialData_155 status=cleaned name=CMaterialSystem::vfunc_155 subsys=rendering
 extern "C" DECOMP_NOINLINE void QueueMaterialData_155(void*, const Point* input)
 {
     struct Command
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE void QueueMaterialData_155(void*, const Point* input)
 
 extern "C" void Dispatch_14041FA40(const Transform*);
 
-// @decomp va=0x1403c6140 symbol=QueueMaterialData_156 status=matched name=CMaterialSystem::vfunc_156 subsys=rendering
+// @decomp va=0x1403c6140 symbol=QueueMaterialData_156 status=cleaned name=CMaterialSystem::vfunc_156 subsys=rendering
 extern "C" DECOMP_NOINLINE void QueueMaterialData_156(void*, const Transform* input)
 {
     struct Command
@@ -88,7 +89,7 @@ extern "C" DECOMP_NOINLINE void QueueMaterialData_156(void*, const Transform* in
 extern "C" void Play_1403CB560(CommandBuffer*);
 extern "C" void Dispatch_14041E2E0(const Bounds*, float x, float y);
 
-// @decomp va=0x1403c6240 symbol=QueueMaterialData_158 status=matched name=CMaterialSystem::vfunc_158 subsys=rendering
+// @decomp va=0x1403c6240 symbol=QueueMaterialData_158 status=cleaned name=CMaterialSystem::vfunc_158 subsys=rendering
 extern "C" DECOMP_NOINLINE void QueueMaterialData_158(void*, const Bounds* input, float x, float y)
 {
     struct Command

@@ -1,3 +1,4 @@
+// Server entity list storage growth helper.
 #include <intrin.h>
 
 namespace
@@ -73,7 +74,7 @@ static __forceinline void Grow(EntityList& list, long long amount)
     }
 }
 
-// @decomp va=0x140e7d1f0 symbol=GrowEntityLists_140E7D1F0 status=matched name=sub_140e7d1f0 subsys=server_and_world
+// @decomp va=0x140e7d1f0 symbol=GrowEntityLists_140E7D1F0 status=cleaned name=GrowEntityLists subsys=server_and_world
 extern "C" void GrowEntityLists_140E7D1F0(void*, int count)
 {
     EntityList& list = g_EntityList_165C56A00;

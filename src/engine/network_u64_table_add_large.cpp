@@ -1,3 +1,4 @@
+// Source Engine: Inserts a uint64 key entry into a CNetworkU64Table instance.
 #include "tier0/platform.h"
 
 using Key = unsigned __int64;
@@ -30,7 +31,7 @@ struct U64Table
 
 extern "C" Key* FindSlot_140269E20(U64Table::Index*, Key, bool*);
 
-// @decomp va=0x14025b370 symbol=NetworkU64Table_Add_14025B370 status=matched name=CNetworkU64Table::vfunc_11 subsys=engine_core
+// @decomp va=0x14025b370 symbol=NetworkU64Table_Add_14025B370 status=cleaned name=CNetworkU64Table::vfunc_11 subsys=engine_core
 extern "C" DECOMP_NOINLINE int NetworkU64Table_Add_14025B370(U64Table* table, bool server, Key value)
 {
     bool added = false;

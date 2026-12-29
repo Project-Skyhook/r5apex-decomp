@@ -1,3 +1,4 @@
+// Source Engine: Initializes a CUtlBuffer instance with sizing and mode flags.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -70,7 +71,7 @@ static FORCEINLINE Allocator* Memory()
 extern "C" bool GetOverflow_1401F9930(Buffer*, ptrdiff_t);
 extern "C" bool PutOverflow_14047F000(Buffer*, ptrdiff_t);
 
-// @decomp va=0x14047dab0 symbol=InitBuffer_14047DAB0 status=matched name=sub_14047dab0 subsys=engine_core
+// @decomp va=0x14047dab0 symbol=InitBuffer_14047DAB0 status=cleaned name=CUtlBuffer_Init subsys=engine_core
 extern "C" DECOMP_NOINLINE Buffer* InitBuffer_14047DAB0(Buffer* b, ptrdiff_t, ptrdiff_t size, int flags)
 {
     b->data = nullptr;

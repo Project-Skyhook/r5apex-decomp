@@ -1,3 +1,4 @@
+// Server AI floor trace projection and lookup helpers.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -32,7 +33,7 @@ extern u32 Query_140F483F0(void*, const Vector&, const Vector&, void*, int*, Vec
 }
 using namespace AIFloor;
 
-// @decomp va=0x140ef9ac0 symbol=AI_ProjectToFloor_140EF9AC0 status=matched name=sub_140ef9ac0 subsys=ai_and_nav
+// @decomp va=0x140ef9ac0 symbol=AI_ProjectToFloor_140EF9AC0 status=cleaned name=AI_ProjectToFloor subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int AI_ProjectToFloor_140EF9AC0(int hull, u32 mask, const Vector& point,
     const Vector& normal, Vector* out)
 {
@@ -52,7 +53,7 @@ extern "C" DECOMP_NOINLINE int AI_ProjectToFloor_140EF9AC0(int hull, u32 mask, c
     return 0;
 }
 
-// @decomp va=0x140ef96a0 symbol=AI_FindFloorPoint_140EF96A0 status=matched name=sub_140ef96a0 subsys=ai_and_nav
+// @decomp va=0x140ef96a0 symbol=AI_FindFloorPoint_140EF96A0 status=cleaned name=AI_FindFloorPoint subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_FindFloorPoint_140EF96A0(NPC* self, const Vector& point,
     const Vector& extents, bool project, Vector* out)
 {

@@ -1,3 +1,4 @@
+// Source Engine: Prints formatted diagnostic messages when the console debug ConVar is enabled.
 #include "tier0/platform.h"
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -13,7 +14,7 @@ extern "C" ConsoleDebugVar* g_debug_14173D688;
 extern "C" bool g_log_14B3800D7;
 extern "C" void LogText_1401E0860(const char*, ...);
 
-// @decomp va=0x140295500 symbol=ConsoleDebugPrint_140295500 status=matched name=sub_140295500 subsys=engine_core
+// @decomp va=0x140295500 symbol=ConsoleDebugPrint_140295500 status=cleaned name=ConsoleDebugPrint subsys=engine_core
 extern "C" DECOMP_NOINLINE void ConsoleDebugPrint_140295500(const char* fmt, ...)
 {
     char text[1024];

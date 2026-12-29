@@ -122,37 +122,37 @@ static DECOMP_FORCEINLINE void RBTree_InsertRebalance_Impl(TreeT* self, IdxT ele
     self->m_pElements[self->m_Root].m_Tag = 1;
 }
 
-// @decomp va=0x140363630 symbol=CUtlRBTree32_20_InsertRebalance_A status=matched name=sub_140363630 subsys=files_and_rpak
+// @decomp va=0x140363630 symbol=CUtlRBTree32_20_InsertRebalance_A status=cleaned name=CUtlRBTree32_20_InsertRebalance_A subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CUtlRBTree32_20_InsertRebalance_A(CUtlRBTree32_20_Rp* self, int32 elem)
 {
     RBTree_InsertRebalance_Impl<CUtlRBTree32_20_Rp, RBNode32_20_Rp, int32, RBTree32_20_Links_Rp, RBTree32_20_RotateLeft_Rp, RBTree32_20_RotateRight_Rp>(self, elem);
 }
 
-// @decomp va=0x140363850 symbol=CUtlRBTree32_20_InsertRebalance_B status=matched name=sub_140363850 subsys=files_and_rpak
+// @decomp va=0x140363850 symbol=CUtlRBTree32_20_InsertRebalance_B status=cleaned name=CUtlRBTree32_20_InsertRebalance_B subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CUtlRBTree32_20_InsertRebalance_B(CUtlRBTree32_20_Rp* self, int32 elem)
 {
     RBTree_InsertRebalance_Impl<CUtlRBTree32_20_Rp, RBNode32_20_Rp, int32, RBTree32_20_Links_Rp, RBTree32_20_RotateLeft_Rp, RBTree32_20_RotateRight_Rp>(self, elem);
 }
 
-// @decomp va=0x1403931e0 symbol=CUtlRBTree32_40_InsertRebalance_Zip status=matched name=sub_1403931e0 subsys=files_and_rpak
+// @decomp va=0x1403931e0 symbol=CUtlRBTree32_40_InsertRebalance_Zip status=cleaned name=CUtlRBTree32_40_InsertRebalance_Zip subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CUtlRBTree32_40_InsertRebalance_Zip(CUtlRBTree32_40_Rp* self, int32 elem)
 {
     RBTree_InsertRebalance_Impl<CUtlRBTree32_40_Rp, RBNode32_40_Rp, int32, RBTree32_40_Links_Rp, RBTree32_40_RotateLeft_Rp, RBTree32_40_RotateRight_Rp>(self, elem);
 }
 
-// @decomp va=0x1403a7200 symbol=CUtlRBTree32_20_InsertRebalance_LocA status=matched name=sub_1403a7200 subsys=files_and_rpak
+// @decomp va=0x1403a7200 symbol=CUtlRBTree32_20_InsertRebalance_LocA status=cleaned name=CUtlRBTree32_20_InsertRebalance_LocA subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CUtlRBTree32_20_InsertRebalance_LocA(CUtlRBTree32_20_Rp* self, int32 elem)
 {
     RBTree_InsertRebalance_Impl<CUtlRBTree32_20_Rp, RBNode32_20_Rp, int32, RBTree32_20_Links_Rp, RBTree32_20_RotateLeft_Rp, RBTree32_20_RotateRight_Rp>(self, elem);
 }
 
-// @decomp va=0x1403a6ff0 symbol=CUtlRBTreeU32_20_InsertRebalance_LocB status=matched name=sub_1403a6ff0 subsys=files_and_rpak
+// @decomp va=0x1403a6ff0 symbol=CUtlRBTreeU32_20_InsertRebalance_LocB status=cleaned name=CUtlRBTreeU32_20_InsertRebalance_LocB subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CUtlRBTreeU32_20_InsertRebalance_LocB(CUtlRBTreeU32_20_Rp* self, uint32 elem)
 {
     RBTree_InsertRebalance_Impl<CUtlRBTreeU32_20_Rp, RBNodeU32_20_Rp, uint32, RBTreeU32_20_Links_Rp, RBTreeU32_20_RotateLeft_Rp, RBTreeU32_20_RotateRight_Rp>(self, elem);
 }
 
-// @decomp va=0x1403929e0 symbol=CZip_RBTree_NextInorder status=matched name=sub_1403929e0 subsys=files_and_rpak
+// @decomp va=0x1403929e0 symbol=CZip_RBTree_NextInorder status=cleaned name=CZip_RBTree_NextInorder subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int32 CZip_RBTree_NextInorder(CUtlRBTree32_40_Rp* pTree, int32 nIdx)
 {
     int32 right = RBTree32_40_Links_Rp(pTree, nIdx)->m_Right;
@@ -175,7 +175,7 @@ extern "C" DECOMP_NOINLINE int32 CZip_RBTree_NextInorder(CUtlRBTree32_40_Rp* pTr
     return parent;
 }
 
-// @decomp va=0x1403ba1a0 symbol=CMaterialSystem_NextMaterial status=matched name=CMaterialSystem::vfunc_106 subsys=files_and_rpak
+// @decomp va=0x1403ba1a0 symbol=CMaterialSystem_NextMaterial status=cleaned name=CMaterialSystem::vfunc_106 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE uint16 CMaterialSystem_NextMaterial(uint8* self, uint16 nIdx)
 {
     CUtlRBTree16_18_Rp* pTree = (CUtlRBTree16_18_Rp*)(self + 0x3D0);

@@ -1,3 +1,4 @@
+// Source Engine filesystem: InitSearchState implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -35,7 +36,7 @@ struct SearchState
 
 extern "C" bool SearchLess_1401B3420(const void*, const void*);
 
-// @decomp va=0x140389fb0 symbol=InitSearchState_140389FB0 status=matched name=sub_140389fb0 subsys=files_and_rpak
+// @decomp va=0x140389fb0 symbol=InitSearchState_140389FB0 status=cleaned name=InitSearchState subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE SearchState* InitSearchState_140389FB0(SearchState* state)
 {
     state->first.Init();

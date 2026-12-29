@@ -1,3 +1,4 @@
+// Server CPhysicsHook frame simulation and timing update.
 #include "tier0/platform.h"
 #include <windows.h>
 
@@ -33,7 +34,7 @@ extern "C" double Time_140466C00();
 extern "C" int Simulate_140D795A0(float);
 }
 
-// @decomp va=0x140d77580 symbol=PhysicsHook_Simulate status=matched name=CPhysicsHook::vfunc_14 subsys=server_and_world
+// @decomp va=0x140d77580 symbol=PhysicsHook_Simulate status=cleaned name=CPhysicsHook::Simulate subsys=server_and_world
 extern "C" void PhysicsHook_Simulate(PhysicsHook* hook)
 {
     if (g_Globals_14D4EC368->frameTime <= 0.0f)

@@ -1,3 +1,4 @@
+// Server entity network state initialization helper.
 #include <intrin.h>
 // @decomp-flags /fp:precise
 
@@ -31,7 +32,7 @@ struct State
 extern "C" State* g_StateList_14D4EBF00;
 extern "C" void* g_StateTable_14153F860[];
 
-// @decomp va=0x140e1bf10 symbol=InitState_140E1BF10 status=matched name=sub_140e1bf10 subsys=server_and_world
+// @decomp va=0x140e1bf10 symbol=InitState_140E1BF10 status=cleaned name=InitState subsys=server_and_world
 extern "C" State* InitState_140E1BF10(State* self, void* owner)
 {
     State* next = g_StateList_14D4EBF00;

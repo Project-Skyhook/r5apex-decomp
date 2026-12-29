@@ -1,3 +1,4 @@
+// Server AI activity start attempt helper.
 namespace AITryActivity
 {
 struct Settings { char pad[0x1a4b]; bool enabled; char tail[0x1e10 - 0x1a4c]; };
@@ -31,7 +32,7 @@ extern bool Start_140E97140(NPC*, int, int, int, int);
 }
 using namespace AITryActivity;
 
-// @decomp va=0x140ecb460 symbol=AI_TryStartActivity_140ECB460 status=matched name=sub_140ecb460 subsys=ai_and_nav
+// @decomp va=0x140ecb460 symbol=AI_TryStartActivity_140ECB460 status=cleaned name=AI_TryStartActivity subsys=ai_and_nav
 extern "C" __declspec(noinline) bool AI_TryStartActivity_140ECB460(NPC* self)
 {
     if (!settings_165E4B850[self->settings].enabled)

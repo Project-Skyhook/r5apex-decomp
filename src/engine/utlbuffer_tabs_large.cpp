@@ -1,3 +1,4 @@
+// Source Engine: Emits tab indentation characters into a CUtlBuffer stream.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -55,7 +56,7 @@ static FORCEINLINE void PutChar(Buffer* b, byte value)
     }
 }
 
-// @decomp va=0x1401c7e70 symbol=Tabs_1401C7E70 status=matched name=sub_1401c7e70 subsys=engine_core
+// @decomp va=0x1401c7e70 symbol=Tabs_1401C7E70 status=cleaned name=CUtlBuffer_PutTabs subsys=engine_core
 extern "C" DECOMP_NOINLINE void Tabs_1401C7E70(Buffer* b)
 {
     int tabs = (b->flags & 16) ? 0 : b->tabs;

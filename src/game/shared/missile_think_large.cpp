@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Missile entity virtual tick/state update (CMissile::vfunc_66).
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -44,7 +45,7 @@ extern "C" void MissileThink_140FC8720(u8*);
 extern "C" void Update_140D00790(u8*);
 extern "C" void SetNextThink_140B5CEC0(u8*, float, const char*);
 
-// @decomp va=0x140fc85d0 symbol=Missile_VFunc66_140FC85D0 status=matched name=CMissile::vfunc_66 subsys=weapons_and_combat
+// @decomp va=0x140fc85d0 symbol=Missile_VFunc66_140FC85D0 status=cleaned name=CMissile::vfunc_66 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Missile_VFunc66_140FC85D0(u8* self)
 {
     Set(self, 0x4a4, byte(0));

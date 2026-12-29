@@ -1,3 +1,4 @@
+// Source Engine: Releases child model groups referenced by a cache entry.
 #include "tier0/platform.h"
 
 namespace
@@ -38,7 +39,7 @@ extern "C" void DestroyModel_1401E6790(Model*);
 extern "C" void SizedDelete_14117FCF0(void*, size_t);
 extern "C" void ReleaseHandle_1401E6310(Cache*, u16);
 
-// @decomp va=0x1401e66c0 symbol=ModelCache_ReleaseGroups_1401E66C0 status=matched name=sub_1401e66c0 subsys=engine_core
+// @decomp va=0x1401e66c0 symbol=ModelCache_ReleaseGroups_1401E66C0 status=cleaned name=ModelCache_ReleaseGroups subsys=engine_core
 extern "C" DECOMP_NOINLINE void ModelCache_ReleaseGroups_1401E66C0(Cache* cache, Entry* entry)
 {
     if (!entry || !entry->model)

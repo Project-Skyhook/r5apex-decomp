@@ -1,3 +1,4 @@
+// Server AI navigation stop helper.
 namespace AINavStop
 {
 struct Navigator;
@@ -30,7 +31,7 @@ extern void Finish_140E9A0D0(NPC*, void*);
 }
 using namespace AINavStop;
 
-// @decomp va=0x140f11370 symbol=AI_StopNavigation_140F11370 status=matched name=sub_140f11370 subsys=ai_and_nav
+// @decomp va=0x140f11370 symbol=AI_StopNavigation_140F11370 status=cleaned name=AI_StopNavigation subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_StopNavigation_140F11370(Navigator* self, void* goal)
 {
     Reset_140F11410(self);

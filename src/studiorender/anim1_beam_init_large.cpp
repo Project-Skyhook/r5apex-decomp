@@ -1,3 +1,4 @@
+// Client beam entity initialization routine
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -33,7 +34,7 @@ extern "C" void InitBase_1406161B0(Beam*);
 extern "C" byte vtable_141445290[], vtable_14144A8C0[], vtable_14144C8B8[], vtable_14144A550[], vtable_14144A588[];
 }
 
-// @decomp va=0x1407eb130 symbol=InitBeam_1407EB130 status=matched name=sub_1407eb130 subsys=animation
+// @decomp va=0x1407eb130 symbol=InitBeam_1407EB130 status=cleaned name=InitBeam subsys=animation
 extern "C" DECOMP_NOINLINE Beam* InitBeam_1407EB130(Beam* self)
 {
     InitBase_1406161B0(self);

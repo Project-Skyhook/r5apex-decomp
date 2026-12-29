@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Tests point penetration against a cylinder end cap.
 #include "tier0/platform.h"
 #include <float.h>
 
@@ -23,7 +24,7 @@ struct Cylinder
 };
 }
 
-// @decomp va=0x140a94bd0 symbol=Cylinder_TestCap_140A94BD0 status=matched name=sub_140a94bd0 subsys=weapons_and_combat
+// @decomp va=0x140a94bd0 symbol=Cylinder_TestCap_140A94BD0 status=cleaned name=Cylinder_TestCap subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool Cylinder_TestCap_140A94BD0(float* depth, const Vector& point, const Cylinder* cylinder)
 {
     float x = point.x;

@@ -3,43 +3,43 @@
 
 #include "tier0/platform.h"
 
-// @decomp va=0x1410aee90 symbol=LSXEvent_HasFlag180_S4 status=matched name=LSXEvent::vfunc_5 subsys=squirrel_vm
+// @decomp va=0x1410aee90 symbol=LSXEvent_HasFlag180_S4 status=cleaned name=LSXEvent::vfunc_5 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool LSXEvent_HasFlag180_S4(const u8* pThis)
 {
     return (*(const volatile u8*)(pThis + 0x180)) != 0;
 }
 
-// @decomp va=0x1410aeea0 symbol=LSXRequest_HasFlag2A0_S4 status=matched name=LSXRequest::vfunc_5 subsys=squirrel_vm
+// @decomp va=0x1410aeea0 symbol=LSXRequest_HasFlag2A0_S4 status=cleaned name=LSXRequest::vfunc_5 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool LSXRequest_HasFlag2A0_S4(const u8* pThis)
 {
     return (*(const volatile u8*)(pThis + 0x2A0)) != 0;
 }
 
-// @decomp va=0x1410aeeb0 symbol=LSXRequest_HasFlag290_S4 status=matched name=LSXRequest::vfunc_5 subsys=squirrel_vm
+// @decomp va=0x1410aeeb0 symbol=LSXRequest_HasFlag290_S4 status=cleaned name=LSXRequest::vfunc_5 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool LSXRequest_HasFlag290_S4(const u8* pThis)
 {
     return (*(const volatile u8*)(pThis + 0x290)) != 0;
 }
 
-// @decomp va=0x1410aeec0 symbol=LSXRequest_HasFlag200_S4 status=matched name=LSXRequest::vfunc_5 subsys=squirrel_vm
+// @decomp va=0x1410aeec0 symbol=LSXRequest_HasFlag200_S4 status=cleaned name=LSXRequest::vfunc_5 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool LSXRequest_HasFlag200_S4(const u8* pThis)
 {
     return (*(const volatile u8*)(pThis + 0x200)) != 0;
 }
 
-// @decomp va=0x1410aeed0 symbol=LSXRequest_HasFlag1C0_S4 status=matched name=LSXRequest::vfunc_5 subsys=squirrel_vm
+// @decomp va=0x1410aeed0 symbol=LSXRequest_HasFlag1C0_S4 status=cleaned name=LSXRequest::vfunc_5 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool LSXRequest_HasFlag1C0_S4(const u8* pThis)
 {
     return (*(const volatile u8*)(pThis + 0x1C0)) != 0;
 }
 
-// @decomp va=0x1410aeee0 symbol=LSXRequest_HasFlag1C8_S4 status=matched name=shared_vfunc_10aeee0 subsys=squirrel_vm
+// @decomp va=0x1410aeee0 symbol=LSXRequest_HasFlag1C8_S4 status=cleaned name=LSXRequest_HasFlag1C8 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool LSXRequest_HasFlag1C8_S4(const u8* pThis)
 {
     return (*(const volatile u8*)(pThis + 0x1C8)) != 0;
 }
 
-// @decomp va=0x1410aeef0 symbol=LSXRequest_HasFlag1B0_S4 status=matched name=LSXRequest::vfunc_5 subsys=squirrel_vm
+// @decomp va=0x1410aeef0 symbol=LSXRequest_HasFlag1B0_S4 status=cleaned name=LSXRequest::vfunc_5 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool LSXRequest_HasFlag1B0_S4(const u8* pThis)
 {
     return (*(const volatile u8*)(pThis + 0x1B0)) != 0;
@@ -79,7 +79,7 @@ extern "C"
     extern void SQ_ResizeNodeVec_S5(void* pVec, s32 nNewCap, const SQNodeEntry68_S5* pDefault);
 }
 
-// @decomp va=0x141098ce0 symbol=SQ_GrowNodeTable_S5 status=matched name=SQ_GrowNodeTable_S5 subsys=squirrel_vm
+// @decomp va=0x141098ce0 symbol=SQ_GrowNodeTable_S5 status=cleaned name=SQ_GrowNodeTable_S5 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void SQ_GrowNodeTable_S5(SQNodeTable_S5* pTable)
 {
     s32 nNewCap = pTable->m_nCapC0 * 2;

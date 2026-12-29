@@ -1,3 +1,4 @@
+// Server CAI_Motor normal movement execution handler.
 #include "tier0/platform.h"
 struct LocalMove
 {
@@ -36,7 +37,7 @@ struct Motor
     float interval;
 };
 
-// @decomp va=0x140f053c0 symbol=CAI_Motor_MoveNormalExecute status=matched name=CAI_Motor::vfunc_3 subsys=ai_and_nav
+// @decomp va=0x140f053c0 symbol=CAI_Motor_MoveNormalExecute status=cleaned name=CAI_Motor::MoveNormalExecute subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int CAI_Motor_MoveNormalExecute(Motor* motor, const LocalMove* move)
 {
     MoveTrace trace = {};

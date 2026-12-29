@@ -1,3 +1,4 @@
+// Source Engine networksystem: SVC_PersistenceBaseline bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -84,7 +85,7 @@ struct SVC_PersistenceBaseline
     byte data[1];
 };
 
-// @decomp va=0x1403559c0 symbol=SVC_PersistenceBaseline_Read status=matched name=SVC_PersistenceBaseline::vfunc_4 subsys=network
+// @decomp va=0x1403559c0 symbol=SVC_PersistenceBaseline_Read status=cleaned name=SVC_PersistenceBaseline::Read subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_PersistenceBaseline_Read(SVC_PersistenceBaseline* msg, MessageReader* reader)
 {
     msg->version = reader->Read(16);

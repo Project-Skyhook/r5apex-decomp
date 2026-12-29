@@ -1,3 +1,4 @@
+// Server CAI_Enemies destructor helper.
 namespace AIEnemiesDestroy
 {
 struct Allocator
@@ -61,7 +62,7 @@ extern void Clear_140F02F10(Enemies*);
 extern void ClearTree_140F35C40(Tree*);
 }
 
-// @decomp va=0x140f02170 symbol=AI_DestroyEnemies_140F02170 status=matched name=CAI_Enemies::vfunc_1 subsys=ai_and_nav
+// @decomp va=0x140f02170 symbol=AI_DestroyEnemies_140F02170 status=cleaned name=CAI_Enemies::DestroyEnemies subsys=ai_and_nav
 extern "C" __declspec(noinline) Enemies* AI_DestroyEnemies_140F02170(Enemies* __restrict self, unsigned flags)
 {
     self->table = enemies_1415979A0;

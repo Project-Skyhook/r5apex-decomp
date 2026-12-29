@@ -1,3 +1,4 @@
+// Source Engine: Queries the mixer volume level for an audio channel.
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ extern "C" AudioVar* g_gain_141745BD8;
 extern "C" int g_peak_14B383424;
 extern "C" void InitMixer_1402A1FF0();
 
-// @decomp va=0x1402a34a0 symbol=GetMixerLevel_1402A34A0 status=matched name=sub_1402a34a0 subsys=engine_core
+// @decomp va=0x1402a34a0 symbol=GetMixerLevel_1402A34A0 status=cleaned name=GetMixerLevel subsys=engine_core
 extern "C" DECOMP_NOINLINE float GetMixerLevel_1402A34A0(int channel)
 {
     auto* mixer = g_mixer_14B3836B8;

@@ -1,3 +1,4 @@
+// Server AI alternate activity selection helper.
 namespace AIAlternate
 {
 struct NPC { char pad[0xd04]; int activity; };
@@ -7,7 +8,7 @@ extern bool Start_140E96FF0(NPC*, int, int, int, void*);
 }
 using namespace AIAlternate;
 
-// @decomp va=0x140e97140 symbol=AI_TryAlternateActivity_140E97140 status=matched name=sub_140e97140 subsys=ai_and_nav
+// @decomp va=0x140e97140 symbol=AI_TryAlternateActivity_140E97140 status=cleaned name=AI_TryAlternateActivity subsys=ai_and_nav
 extern "C" __declspec(noinline) bool AI_TryAlternateActivity_140E97140(NPC* self, int first, int second, int mode, int flags)
 {
     using RandomInt = int (*)(Random*, int, int);

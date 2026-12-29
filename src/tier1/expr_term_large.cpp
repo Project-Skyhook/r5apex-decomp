@@ -1,3 +1,4 @@
+// Source Engine tier1: MakeTerm implementation.
 #include "tier0/platform.h"
 
 namespace Expression
@@ -60,7 +61,7 @@ extern "C" bool MakeFactor_140471E70(Evaluator*, Node*&);
 }
 using namespace Expression;
 
-// @decomp va=0x1404720d0 symbol=MakeTerm_1404720D0 status=matched name=sub_1404720d0 subsys=engine_core
+// @decomp va=0x1404720d0 symbol=MakeTerm_1404720D0 status=cleaned name=MakeTerm subsys=engine_core
 extern "C" DECOMP_NOINLINE bool MakeTerm_1404720D0(Evaluator* e, Node*& tree)
 {
     if (!MakeFactor_140471E70(e, tree))

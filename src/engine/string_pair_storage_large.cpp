@@ -1,3 +1,4 @@
+// Source Engine: Reserves capacity in a dynamic array of string pairs.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -21,7 +22,7 @@ struct PairList
 }
 extern "C" void FreePairs_14029F900(PairAllocator*, StringPair*, size_t);
 
-// @decomp va=0x14029a5e0 symbol=ReservePairs_14029A5E0 status=matched name=sub_14029a5e0 subsys=engine_core
+// @decomp va=0x14029a5e0 symbol=ReservePairs_14029A5E0 status=cleaned name=ReservePairs subsys=engine_core
 extern "C" DECOMP_NOINLINE void ReservePairs_14029A5E0(PairList* list, unsigned capacity)
 {
     unsigned old = list->capacity;

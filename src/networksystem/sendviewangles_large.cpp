@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine networksystem: CVEngineServer::SendViewAngles implementation.
 #include "tier0/platform.h"
 
 namespace SendViewAngles
@@ -24,7 +25,7 @@ extern "C" bool SendMessage_140302BC0(Client*, Message*, bool, bool, bool);
 }
 using namespace SendViewAngles;
 
-// @decomp va=0x140314a50 symbol=SendViewAngles_140314A50 status=matched name=CVEngineServer::vfunc_38 subsys=network
+// @decomp va=0x140314a50 symbol=SendViewAngles_140314A50 status=cleaned name=CVEngineServer::SendViewAngles subsys=network
 extern "C" DECOMP_NOINLINE void SendViewAngles_140314A50(void*, s16 player, float pitch, float yaw)
 {
     Client* client;

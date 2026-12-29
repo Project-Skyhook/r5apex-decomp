@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_RemoveEntityPairs implementation.
 #include <string.h>
 
 namespace
@@ -32,7 +33,7 @@ inline void* Resolve(const unsigned& handle)
 }
 }
 
-// @decomp va=0x141045910 symbol=Miles_RemoveEntityPairs_141045910 status=matched name=sub_141045910 subsys=audio_and_miles
+// @decomp va=0x141045910 symbol=Miles_RemoveEntityPairs_141045910 status=cleaned name=Miles_RemoveEntityPairs subsys=audio_and_miles
 extern "C" __declspec(noinline) void Miles_RemoveEntityPairs_141045910(void* first, void* second)
 {
     for (int i = int(g_ScriptPairCount) - 1; i >= 0; --i)

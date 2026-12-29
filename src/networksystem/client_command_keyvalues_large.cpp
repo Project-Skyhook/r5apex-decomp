@@ -1,3 +1,4 @@
+// Source Engine networksystem: ClientCommandKeyValues implementation.
 #include "tier0/platform.h"
 
 struct KeyValues;
@@ -25,7 +26,7 @@ extern "C" KeyValuesAllocator g_KeyValuesAllocator_141F105C0;
 extern "C" bool SendMessage_140302BC0(ClientSlot*, KeyValuesMessage*, bool, bool, bool);
 extern "C" void Destroy_140473210(KeyValues*);
 
-// @decomp va=0x140314530 symbol=ClientCommandKeyValues_140314530 status=matched name=ClientCommandKeyValues subsys=network
+// @decomp va=0x140314530 symbol=ClientCommandKeyValues_140314530 status=cleaned name=ClientCommandKeyValues subsys=network
 extern "C" DECOMP_NOINLINE void ClientCommandKeyValues_140314530(void*, short index, KeyValues* values)
 {
     if (!values || static_cast<unsigned short>(index - 1) >= 128)

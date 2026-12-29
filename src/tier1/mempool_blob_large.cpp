@@ -1,3 +1,4 @@
+// Source Engine tier1: AddBlob implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -38,7 +39,7 @@ struct Pool
 };
 }
 
-// @decomp va=0x1404795b0 symbol=AddBlob_1404795B0 status=matched name=sub_1404795b0 subsys=engine_core
+// @decomp va=0x1404795b0 symbol=AddBlob_1404795B0 status=cleaned name=AddBlob subsys=engine_core
 extern "C" DECOMP_NOINLINE void AddBlob_1404795B0(Pool* pool)
 {
     int multiplier;

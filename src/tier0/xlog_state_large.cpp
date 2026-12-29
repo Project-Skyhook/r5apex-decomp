@@ -1,3 +1,4 @@
+// Tier0 XLog drain and state transition helper
 #include "tier0/platform.h"
 
 namespace XLogX
@@ -50,7 +51,7 @@ extern "C" void CloseFile_1404683E0(Record*);
 }
 using namespace XLogX;
 
-// @decomp va=0x140468940 symbol=Drain_140468940 status=matched name=sub_140468940 subsys=engine_core
+// @decomp va=0x140468940 symbol=Drain_140468940 status=cleaned name=Drain subsys=engine_core
 extern "C" DECOMP_NOINLINE void Drain_140468940(Record* record, int state)
 {
     if (record->state == state)

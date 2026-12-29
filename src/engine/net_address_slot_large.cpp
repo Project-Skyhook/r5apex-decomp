@@ -1,3 +1,4 @@
+// Source Engine: Finds a network address pool slot matching an address record.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -32,7 +33,7 @@ extern "C" Slot g_Slots_1606880C0[4];
 extern "C" Slot g_DefaultSlot_160686DC0;
 }
 
-// @decomp va=0x140263dd0 symbol=FindAddressSlot_140263DD0 status=matched name=sub_140263dd0 subsys=engine_core
+// @decomp va=0x140263dd0 symbol=FindAddressSlot_140263DD0 status=cleaned name=FindAddressSlot subsys=engine_core
 extern "C" DECOMP_NOINLINE Slot* FindAddressSlot_140263DD0(const Address* address)
 {
     if (!g_Mode_14173F3E8[27])

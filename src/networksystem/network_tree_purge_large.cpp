@@ -1,3 +1,4 @@
+// Source Engine networksystem: NetworkTree_Purge implementation.
 #include "tier1/utl_tree_clear.h"
 
 namespace NetworkTreeStorage
@@ -50,7 +51,7 @@ extern "C" RBNode<u16, 32>* TreeLinks_1402CE2B0(Tree*, u16);
 }
 using namespace NetworkTreeStorage;
 
-// @decomp va=0x1402ce9d0 symbol=NetworkTree_Purge_1402CE9D0 status=matched name=NetworkTree_Purge subsys=network
+// @decomp va=0x1402ce9d0 symbol=NetworkTree_Purge_1402CE9D0 status=cleaned name=NetworkTree_Purge subsys=network
 extern "C" DECOMP_NOINLINE TreeOwner* NetworkTree_Purge_1402CE9D0(TreeOwner* self)
 {
     Tree* tree = &self->tree;

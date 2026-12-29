@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_TrimRight implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -8,7 +9,7 @@ extern "C" int IsSpace_1411BB02C(int);
 extern "C" void PushString_141061A50(VM*, const char*, int);
 }
 
-// @decomp va=0x14105ff40 symbol=Miles_TrimRight_14105FF40 status=matched name=sub_14105ff40 subsys=audio_and_miles
+// @decomp va=0x14105ff40 symbol=Miles_TrimRight_14105FF40 status=cleaned name=Miles_TrimRight subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_TrimRight_14105FF40(VM* vm)
 {
     Value& source = vm->args[1];

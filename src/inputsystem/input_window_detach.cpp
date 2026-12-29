@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// CInputSystem window detach and input state reset helpers
 #include "tier0/platform.h"
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -23,7 +24,7 @@ static FORCEINLINE void Reset(System* self)
 }
 using namespace InputWindow;
 
-// @decomp va=0x14039f090 symbol=InputSystem_DetachWindow status=matched name=CInputSystem::vfunc_9 subsys=files_and_rpak
+// @decomp va=0x14039f090 symbol=InputSystem_DetachWindow status=cleaned name=CInputSystem::vfunc_9 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void InputSystem_DetachWindow(System* self)
 {
     if (self->window)
@@ -39,7 +40,7 @@ extern "C" DECOMP_NOINLINE void InputSystem_DetachWindow(System* self)
     }
 }
 
-// @decomp va=0x14039f210 symbol=InputSystem_ResetInputState status=matched name=CInputSystem::vfunc_24 subsys=files_and_rpak
+// @decomp va=0x14039f210 symbol=InputSystem_ResetInputState status=cleaned name=CInputSystem::vfunc_24 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void InputSystem_ResetInputState(System* self)
 {
     Reset(self);

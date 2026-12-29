@@ -1,3 +1,4 @@
+// Source Engine: Destroys a network string table container and releases its storage.
 #include "tier0/platform.h"
 
 namespace
@@ -45,7 +46,7 @@ extern "C" void* g_BaseMethods_14132B600[];
 extern "C" void RemoveAllTables_14025EE00(StringTableContainer*);
 }
 
-// @decomp va=0x14025e130 symbol=DestroyStringTableContainer_14025E130 status=matched name=sub_14025e130 subsys=engine_core
+// @decomp va=0x14025e130 symbol=DestroyStringTableContainer_14025E130 status=cleaned name=DestroyStringTableContainer subsys=engine_core
 extern "C" DECOMP_NOINLINE void DestroyStringTableContainer_14025E130(StringTableContainer* __restrict self)
 {
     self->methods = g_ContainerMethods_14132B8D8;

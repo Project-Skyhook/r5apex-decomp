@@ -1,3 +1,4 @@
+// Source Engine filesystem: AttachInputWindow implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -47,7 +48,7 @@ extern void* g_Window_141878F10;
 extern int (*RegisterDevices_14C199F80)(const Device*, unsigned, unsigned);
 }
 
-// @decomp va=0x14039efb0 symbol=AttachInputWindow_14039EFB0 status=matched name=sub_14039efb0 subsys=files_and_rpak
+// @decomp va=0x14039efb0 symbol=AttachInputWindow_14039EFB0 status=cleaned name=AttachInputWindow subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void AttachInputWindow_14039EFB0(Input* input, void* window)
 {
     if (input->window)

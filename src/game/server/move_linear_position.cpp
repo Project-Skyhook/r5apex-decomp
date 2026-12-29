@@ -1,3 +1,4 @@
+// Server linear mover position setter.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -12,7 +13,7 @@ extern "C" void LinearMove_140E10670(u8*, const Vector*, float);
 }
 using namespace MoveLinearPosition;
 
-// @decomp va=0x140d53790 symbol=MoveLinear_SetPosition_140D53790 status=matched name=sub_140d53790 subsys=server_and_world
+// @decomp va=0x140d53790 symbol=MoveLinear_SetPosition_140D53790 status=cleaned name=MoveLinear_SetPosition subsys=server_and_world
 extern "C" DECOMP_NOINLINE void MoveLinear_SetPosition_140D53790(u8* entity, const u8* input)
 {
     float fraction = *reinterpret_cast<const int*>(input + 0x24) == 1

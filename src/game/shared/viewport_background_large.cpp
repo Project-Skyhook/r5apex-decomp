@@ -1,3 +1,4 @@
+// Source Engine: Constructs the viewport background panel and initializes its vtables.
 #include "tier0/platform.h"
 
 namespace
@@ -37,7 +38,7 @@ extern "C" void PanelInit_1404A4D60(Panel*);
 extern "C" void SetVisible_1404CDFD0(Panel*, bool);
 }
 
-// @decomp va=0x140a6bca0 symbol=ViewportBackground_Ctor_140A6BCA0 status=matched name=sub_140a6bca0 subsys=weapons_and_combat
+// @decomp va=0x140a6bca0 symbol=ViewportBackground_Ctor_140A6BCA0 status=cleaned name=ViewportBackground_Ctor subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Panel* ViewportBackground_Ctor_140A6BCA0(Panel* self)
 {
     PanelCtor_1404A3B70(self, nullptr, "ViewPortBackGround", true, true);

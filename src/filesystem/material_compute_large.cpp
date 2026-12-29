@@ -1,3 +1,4 @@
+// Source Engine filesystem: CMaterial::GetComputeState implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -43,7 +44,7 @@ extern "C" u8 g_ComputeShader_1428852A8[];
 extern "C" Shader* CastShader_14119FA5C(Shader*, int, void*, void*, int);
 }
 
-// @decomp va=0x1403af030 symbol=Material_GetComputeState_1403AF030 status=matched name=CMaterial::vfunc_142 subsys=files_and_rpak
+// @decomp va=0x1403af030 symbol=Material_GetComputeState_1403AF030 status=cleaned name=CMaterial::GetComputeState subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int Material_GetComputeState_1403AF030(Material* self, ComputeState* out)
 {
     auto* state = &self->version;

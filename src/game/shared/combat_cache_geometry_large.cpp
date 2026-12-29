@@ -1,3 +1,4 @@
+// Source Engine: Replaces cached combat collision geometry and refreshes bounds state.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -73,7 +74,7 @@ struct Cache
 };
 }
 
-// @decomp va=0x140a7de90 symbol=CombatCache_SetGeometry_140A7DE90 status=matched name=sub_140a7de90 subsys=weapons_and_combat
+// @decomp va=0x140a7de90 symbol=CombatCache_SetGeometry_140A7DE90 status=cleaned name=CombatCache_SetGeometry subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatCache_SetGeometry_140A7DE90(Cache* self, Geometry* geom)
 {
     float* p = geom->position;

@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Broadcasts a named weapon event to all eligible recipients.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -131,7 +132,7 @@ extern "C" void Apply_14103DA70(u64, void*, float, void*);
 using namespace WeaponNameLookup;
 
 
-// @decomp va=0x14103f630 symbol=Weapon_Broadcast_14103F630 status=matched name=sub_14103f630 subsys=weapons_and_combat
+// @decomp va=0x14103f630 symbol=Weapon_Broadcast_14103F630 status=cleaned name=Weapon_Broadcast subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_Broadcast_14103F630(void* self, const char* name)
 {
     Filter filter;

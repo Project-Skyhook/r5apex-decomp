@@ -1,3 +1,4 @@
+// Server global balanced tree node allocation helper.
 #include <intrin.h>
 
 namespace
@@ -109,7 +110,7 @@ static __forceinline void Grow(Tree& list)
 
 extern "C" Tree g_Tree_1427BCB20;
 
-// @decomp va=0x140e7daf0 symbol=NewGlobalNode_140E7DAF0 status=matched name=sub_140e7daf0 subsys=server_and_world
+// @decomp va=0x140e7daf0 symbol=NewGlobalNode_140E7DAF0 status=cleaned name=NewGlobalNode subsys=server_and_world
 extern "C" Index NewGlobalNode_140E7DAF0()
 {
     Tree* tree = &g_Tree_1427BCB20;

@@ -1,3 +1,4 @@
+// Source Engine filesystem: CompleteMount implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -26,7 +27,7 @@ extern "C" void* g_MountContext_167171090;
 }
 using namespace MountCompletion;
 
-// @decomp va=0x140399e10 symbol=CompleteMount_140399E10 status=matched name=sub_140399e10 subsys=files_and_rpak
+// @decomp va=0x140399e10 symbol=CompleteMount_140399E10 status=cleaned name=CompleteMount subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool CompleteMount_140399E10()
 {
     if (g_MountRequest_1671710A8)

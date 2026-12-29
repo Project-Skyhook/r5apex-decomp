@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_AllocateState implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -57,7 +58,7 @@ struct State
 static_assert(sizeof(State) == 0x348, "state layout");
 }
 
-// @decomp va=0x14105a820 symbol=Miles_AllocateState_14105A820 status=matched name=sub_14105a820 subsys=audio_and_miles
+// @decomp va=0x14105a820 symbol=Miles_AllocateState_14105A820 status=cleaned name=Miles_AllocateState subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE State* Miles_AllocateState_14105A820()
 {
     if (!Heap_14D40B538)

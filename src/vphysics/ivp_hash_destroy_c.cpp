@@ -1,3 +1,4 @@
+// IVP point hash table scalar deleting destructors
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -33,19 +34,19 @@ extern "C" void DestroyObject_14058A400(void*);
 extern "C" const char VTable_14139B188[];
 extern "C" const char VTable_14139B1A0[];
 
-// @decomp va=0x14054cfb0 symbol=IVP_point_hash_ScalarDelete_14054CFB0 status=matched name=IVP_point_hash::vfunc_1 subsys=physics
+// @decomp va=0x14054cfb0 symbol=IVP_point_hash_ScalarDelete_14054CFB0 status=cleaned name=IVP_point_hash::vfunc_1 subsys=physics
 extern "C" DECOMP_NOINLINE void* IVP_point_hash_ScalarDelete_14054CFB0(void* self, u32 flags)
 {
     return DestroyInstance(self, flags, VTable_14139B170, DestroyObject_14058A400, 0x18);
 }
 
-// @decomp va=0x14054e770 symbol=IVP_I_FPoint_VHash_ScalarDelete_14054E770 status=matched name=IVP_I_FPoint_VHash::vfunc_1 subsys=physics
+// @decomp va=0x14054e770 symbol=IVP_I_FPoint_VHash_ScalarDelete_14054E770 status=cleaned name=IVP_I_FPoint_VHash::vfunc_1 subsys=physics
 extern "C" DECOMP_NOINLINE void* IVP_I_FPoint_VHash_ScalarDelete_14054E770(void* self, u32 flags)
 {
     return DestroyInstance(self, flags, VTable_14139B188, DestroyObject_14058A400, 0x18);
 }
 
-// @decomp va=0x14054e7d0 symbol=IVP_I_Point_VHash_ScalarDelete_14054E7D0 status=matched name=IVP_I_Point_VHash::vfunc_1 subsys=physics
+// @decomp va=0x14054e7d0 symbol=IVP_I_Point_VHash_ScalarDelete_14054E7D0 status=cleaned name=IVP_I_Point_VHash::vfunc_1 subsys=physics
 extern "C" DECOMP_NOINLINE void* IVP_I_Point_VHash_ScalarDelete_14054E7D0(void* self, u32 flags)
 {
     return DestroyInstance(self, flags, VTable_14139B1A0, DestroyObject_14058A400, 0x18);

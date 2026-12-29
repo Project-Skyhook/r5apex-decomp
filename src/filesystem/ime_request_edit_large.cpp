@@ -1,3 +1,4 @@
+// Source Engine filesystem: ImeTextStore::RequestImeEdit implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -68,7 +69,7 @@ __forceinline EditSession* CreateSession(TextStore* owner, long long op)
 }
 }
 
-// @decomp va=0x14039cac0 symbol=RequestImeEdit_14039CAC0 status=matched name=ImeTextStore::vfunc_10 subsys=files_and_rpak
+// @decomp va=0x14039cac0 symbol=RequestImeEdit_14039CAC0 status=cleaned name=ImeTextStore::RequestImeEdit subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void RequestImeEdit_14039CAC0(TextStore* store)
 {
     if (store->depth > 0)

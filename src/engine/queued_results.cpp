@@ -1,3 +1,4 @@
+// Source Engine: Dispatches queued block and integer callbacks and stores their results.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -27,7 +28,7 @@ struct IntCall
 };
 }
 
-// @decomp va=0x1402a0910 symbol=Queue_InvokeBlock status=matched name=sub_1402a0910 subsys=engine_core
+// @decomp va=0x1402a0910 symbol=Queue_InvokeBlock status=cleaned name=Queue_InvokeBlock subsys=engine_core
 extern "C" DECOMP_NOINLINE void Queue_InvokeBlock(void* buffer)
 {
     Queue* queue = static_cast<Queue*>(buffer);
@@ -40,7 +41,7 @@ extern "C" DECOMP_NOINLINE void Queue_InvokeBlock(void* buffer)
     *out = value;
 }
 
-// @decomp va=0x1402a0940 symbol=Queue_InvokeInt status=matched name=sub_1402a0940 subsys=engine_core
+// @decomp va=0x1402a0940 symbol=Queue_InvokeInt status=cleaned name=Queue_InvokeInt subsys=engine_core
 extern "C" DECOMP_NOINLINE void Queue_InvokeInt(void* buffer)
 {
     Queue* queue = static_cast<Queue*>(buffer);

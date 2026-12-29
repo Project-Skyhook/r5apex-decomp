@@ -1,3 +1,4 @@
+// Server entity transform and state reset helper.
 #include <xmmintrin.h>
 // @decomp-flags /fp:precise
 #include <intrin.h>
@@ -65,7 +66,7 @@ static __forceinline void SetVector(Entity* self, Vector& field, const Vector& v
     }
 }
 
-// @decomp va=0x140e3d070 symbol=ResetEntity_140E3D070 status=matched name=sub_140e3d070 subsys=server_and_world
+// @decomp va=0x140e3d070 symbol=ResetEntity_140E3D070 status=cleaned name=ResetEntity subsys=server_and_world
 extern "C" void ResetEntity_140E3D070(Entity* self)
 {
     Set(self, self->enabled, true);

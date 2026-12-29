@@ -1,3 +1,4 @@
+// Source Engine tier1: GetString implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -57,7 +58,7 @@ static FORCEINLINE bool CheckGet(Buffer* b, ptrdiff_t size)
 
 extern "C" void EatWhitespace_14047DCA0(Buffer*);
 
-// @decomp va=0x14047e300 symbol=GetString_14047E300 status=matched name=sub_14047e300 subsys=engine_core
+// @decomp va=0x14047e300 symbol=GetString_14047E300 status=cleaned name=GetString subsys=engine_core
 extern "C" DECOMP_NOINLINE void GetString_14047E300(Buffer* b, char* output, ptrdiff_t capacity)
 {
     if (b->error)

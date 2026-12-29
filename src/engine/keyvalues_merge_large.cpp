@@ -1,3 +1,4 @@
+// Source Engine: Recursively merges source KeyValues entries into a destination node.
 #include "tier0/platform.h"
 
 namespace KeyMerge
@@ -50,7 +51,7 @@ using namespace KeyMerge;
 extern "C" Key* MakeCopy_140475760(Key*);
 extern "C" int __cdecl strcmp(const char*, const char*);
 
-// @decomp va=0x140475c60 symbol=RecursiveMerge_140475C60 status=matched name=sub_140475c60 subsys=engine_core
+// @decomp va=0x140475c60 symbol=RecursiveMerge_140475C60 status=cleaned name=RecursiveMerge subsys=engine_core
 extern "C" DECOMP_NOINLINE void RecursiveMerge_140475C60(Key* key, Key* base)
 {
     for (Key* source = base->child; source; source = source->peer)

@@ -1,3 +1,4 @@
+// Source Engine: Returns array metadata for a weapon settings layout entry.
 #include "tier0/platform.h"
 
 namespace WeaponSettingsArray
@@ -32,7 +33,7 @@ extern "C" Entry* WeaponTable_Find_140FB3E00(const Table*, const char*);
 }
 using namespace WeaponSettingsArray;
 
-// @decomp va=0x140fb3ed0 symbol=GetSettingsArrayInfo_140FB3ED0 status=matched name=GetSettingsArrayInfo subsys=weapons_and_combat
+// @decomp va=0x140fb3ed0 symbol=GetSettingsArrayInfo_140FB3ED0 status=cleaned name=GetSettingsArrayInfo subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int GetSettingsArrayInfo_140FB3ED0(const Table* table, const char* name, const u8* data, const Layout** layout, const u8** values, int* count)
 {
     const Entry* entry = WeaponTable_Find_140FB3E00(table, name);

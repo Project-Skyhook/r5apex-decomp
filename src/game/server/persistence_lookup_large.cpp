@@ -1,3 +1,4 @@
+// Server persistent enum and item lookup helpers.
 #include "tier0/platform.h"
 
 namespace ServerPersistence
@@ -41,7 +42,7 @@ extern "C" void ScriptError_1408DDB70(const char*, ...);
 
 using namespace ServerPersistence;
 
-// @decomp va=0x140c67770 symbol=LookupPersistentEnum_140C67770 status=matched name=sub_140c67770 subsys=server_and_world
+// @decomp va=0x140c67770 symbol=LookupPersistentEnum_140C67770 status=cleaned name=LookupPersistentEnum subsys=server_and_world
 extern "C" DECOMP_NOINLINE int LookupPersistentEnum_140C67770(const char* name)
 {
     if (g_disallowPersistence->value && g_globals->mode == 3 && GetScriptContext_140C44B60()->depth > 0)
@@ -63,7 +64,7 @@ extern "C" DECOMP_NOINLINE int LookupPersistentEnum_140C67770(const char* name)
     return result;
 }
 
-// @decomp va=0x140c67a90 symbol=LookupPersistentItem_140C67A90 status=matched name=sub_140c67a90 subsys=server_and_world
+// @decomp va=0x140c67a90 symbol=LookupPersistentItem_140C67A90 status=cleaned name=LookupPersistentItem subsys=server_and_world
 extern "C" DECOMP_NOINLINE int LookupPersistentItem_140C67A90(const char* name)
 {
     if (g_disallowPersistence->value && g_globals->mode == 3 && GetScriptContext_140C44B60()->depth > 0)

@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::FPrintf implementation.
 #include "tier0/platform.h"
 #include <stdarg.h>
 #include <stdio.h>
@@ -18,7 +19,7 @@ extern "C" void NotifyWrite_14037F9A0(FileSystem*, s64, void*, bool);
 }
 using namespace FileOutput;
 
-// @decomp va=0x140387d20 symbol=BaseFileSystem_FPrintf_387D20 status=matched name=CBaseFileSystem::vfunc_29 subsys=files_and_rpak
+// @decomp va=0x140387d20 symbol=BaseFileSystem_FPrintf_387D20 status=cleaned name=CBaseFileSystem::FPrintf subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE s64 BaseFileSystem_FPrintf_387D20(void*, Handle* handle, const char* format, ...)
 {
     va_list args;

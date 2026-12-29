@@ -1,3 +1,4 @@
+// Server AI enemy memory time-since-seen and time-since-known script helpers.
 #include <float.h>
 
 namespace EnemyMemory
@@ -42,13 +43,13 @@ static __forceinline float TimeSince(NPC* self, Entity* entity, bool seen)
 }
 using namespace EnemyMemory;
 
-// @decomp va=0x140ebf820 symbol=AI_TimeSinceSeen_140EBF820 status=matched name=sub_140ebf820 subsys=ai_and_nav
+// @decomp va=0x140ebf820 symbol=AI_TimeSinceSeen_140EBF820 status=cleaned name=AI_TimeSinceSeen subsys=ai_and_nav
 extern "C" __declspec(noinline) float AI_TimeSinceSeen_140EBF820(NPC* self, Entity* entity)
 {
     return TimeSince(self, entity, true);
 }
 
-// @decomp va=0x140ebf920 symbol=AI_TimeSinceKnown_140EBF920 status=matched name=sub_140ebf920 subsys=ai_and_nav
+// @decomp va=0x140ebf920 symbol=AI_TimeSinceKnown_140EBF920 status=cleaned name=AI_TimeSinceKnown subsys=ai_and_nav
 extern "C" __declspec(noinline) float AI_TimeSinceKnown_140EBF920(NPC* self, Entity* entity)
 {
     return TimeSince(self, entity, false);

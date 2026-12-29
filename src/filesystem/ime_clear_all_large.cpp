@@ -1,3 +1,4 @@
+// Source Engine filesystem: Ime_EditCmd_ClearAll implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -64,7 +65,7 @@ struct Store
 };
 }
 
-// @decomp va=0x14039c530 symbol=ClearAll_14039C530 status=matched name=Ime_EditCmd_ClearAll subsys=files_and_rpak
+// @decomp va=0x14039c530 symbol=ClearAll_14039C530 status=cleaned name=Ime_EditCmd_ClearAll subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int ClearAll_14039C530(Store* store, unsigned cookie)
 {
     Range* start;

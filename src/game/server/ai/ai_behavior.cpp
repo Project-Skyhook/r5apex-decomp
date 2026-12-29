@@ -181,25 +181,25 @@ extern "C" DECOMP_NOINLINE void CUtlVectorDataOps_Reset(void* /*self*/, CUtlVect
     (*ppEntry)->m_size = 0;
 }
 
-// @decomp va=0x140ebfda0 symbol=CAI_GetNavParam1C status=matched name=sub_140ebfda0 subsys=ai_and_nav
+// @decomp va=0x140ebfda0 symbol=CAI_GetNavParam1C status=cleaned name=CAI_GetNavParam1C subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE f32 CAI_GetNavParam1C(const CAI_BaseActor* self)
 {
     return self->m_pNavState->m_flParam1C;
 }
 
-// @decomp va=0x140ebfdc0 symbol=CAI_GetNavParam28 status=matched name=sub_140ebfdc0 subsys=ai_and_nav
+// @decomp va=0x140ebfdc0 symbol=CAI_GetNavParam28 status=cleaned name=CAI_GetNavParam28 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE f32 CAI_GetNavParam28(const CAI_BaseActor* self)
 {
     return self->m_pNavState->m_flParam28;
 }
 
-// @decomp va=0x140ebfdd0 symbol=CAI_SetNavParam28 status=matched name=sub_140ebfdd0 subsys=ai_and_nav
+// @decomp va=0x140ebfdd0 symbol=CAI_SetNavParam28 status=cleaned name=CAI_SetNavParam28 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_SetNavParam28(CAI_BaseActor* self, f32 val)
 {
     self->m_pNavState->m_flParam28 = val;
 }
 
-// @decomp va=0x140ec12d0 symbol=CAI_SetInvertedFlag5A88 status=matched name=sub_140ec12d0 subsys=ai_and_nav
+// @decomp va=0x140ec12d0 symbol=CAI_SetInvertedFlag5A88 status=cleaned name=CAI_SetInvertedFlag5A88 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_SetInvertedFlag5A88(CAI_BaseActor* self, bool flag)
 {
     self->m_nInvertedFlag5A88 = static_cast<u32>(flag) ^ 1u;

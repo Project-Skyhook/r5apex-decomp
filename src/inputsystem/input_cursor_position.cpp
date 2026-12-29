@@ -1,3 +1,4 @@
+// CInputSystem cursor position query
 #include "tier0/platform.h"
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -20,7 +21,7 @@ static FORCEINLINE Ret Call(Object* obj, Args...args)
 }
 using namespace InputWindow;
 
-// @decomp va=0x1403a0520 symbol=InputSystem_GetCursorPosition status=matched name=CInputSystem::vfunc_36 subsys=files_and_rpak
+// @decomp va=0x1403a0520 symbol=InputSystem_GetCursorPosition status=cleaned name=CInputSystem::vfunc_36 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void InputSystem_GetCursorPosition(System* self, int* x, int* __restrict y)
 {
     if (!self->window)

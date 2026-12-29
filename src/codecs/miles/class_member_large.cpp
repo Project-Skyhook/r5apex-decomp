@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_GetClassMember implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -22,7 +23,7 @@ struct Class
 extern "C" bool Lookup_140B373C0(void*, const Value*, Value*);
 }
 
-// @decomp va=0x141068520 symbol=Miles_GetClassMember_141068520 status=matched name=sub_141068520 subsys=audio_and_miles
+// @decomp va=0x141068520 symbol=Miles_GetClassMember_141068520 status=cleaned name=Miles_GetClassMember subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE bool Miles_GetClassMember_141068520(Class* self, const Value* key, Value* value)
 {
     Value member;

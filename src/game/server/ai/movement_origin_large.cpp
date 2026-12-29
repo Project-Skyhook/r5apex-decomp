@@ -1,3 +1,4 @@
+// Server AI hint origin, movement flags, and random approach helpers.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -50,7 +51,7 @@ extern Random random_14241D000;
 }
 using namespace AIOrigin;
 
-// @decomp va=0x140efd270 symbol=AI_HintOrigin_140EFD270 status=matched name=sub_140efd270 subsys=ai_and_nav
+// @decomp va=0x140efd270 symbol=AI_HintOrigin_140EFD270 status=cleaned name=AI_HintOrigin subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* AI_HintOrigin_140EFD270(Entity* self, Vector* output, bool local)
 {
     *output = self->position();
@@ -60,7 +61,7 @@ extern "C" DECOMP_NOINLINE Vector* AI_HintOrigin_140EFD270(Entity* self, Vector*
     return output;
 }
 
-// @decomp va=0x140f2db40 symbol=AI_MovementFlags_140F2DB40 status=matched name=sub_140f2db40 subsys=ai_and_nav
+// @decomp va=0x140f2db40 symbol=AI_MovementFlags_140F2DB40 status=cleaned name=AI_MovementFlags subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int AI_MovementFlags_140F2DB40(Entity* self, const Vector& target)
 {
     const Vector& v = self->position();
@@ -81,7 +82,7 @@ extern "C" DECOMP_NOINLINE int AI_MovementFlags_140F2DB40(Entity* self, const Ve
     return 0;
 }
 
-// @decomp va=0x140e91540 symbol=AI_RandomApproach_140E91540 status=matched name=sub_140e91540 subsys=ai_and_nav
+// @decomp va=0x140e91540 symbol=AI_RandomApproach_140E91540 status=cleaned name=AI_RandomApproach subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector AI_RandomApproach_140E91540(Entity* self, const Vector& start)
 {
     using Uniform = float (*)(Random*, float, float);

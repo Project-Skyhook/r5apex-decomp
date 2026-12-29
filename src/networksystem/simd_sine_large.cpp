@@ -1,3 +1,4 @@
+// Source Engine networksystem: vectorized 4-lane sine approximation helper.
 #include <immintrin.h>
 #include "tier0/platform.h"
 
@@ -31,7 +32,7 @@ static FORCEINLINE __m128 Sine(__m128 x)
 }
 }
 
-// @decomp va=0x1403183f0 symbol=Net_Sine4_1403183F0 status=matched name=sub_1403183f0 subsys=network
+// @decomp va=0x1403183f0 symbol=Net_Sine4_1403183F0 status=cleaned name=Net_Sine4 subsys=network
 extern "C" DECOMP_NOINLINE __m128 Net_Sine4_1403183F0(const float* input)
 {
     return Sine(_mm_loadu_ps(input));

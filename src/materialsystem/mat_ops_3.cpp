@@ -79,7 +79,7 @@ extern "C"
     extern s32 V_vsnprintf_M3(char* pDst, u64 nSize, const char* pFmt, va_list args);
 }
 
-// @decomp va=0x140401680 symbol=StdFacet_Ctor_M3 status=matched name=StdFacet_Ctor_M3 subsys=rendering
+// @decomp va=0x140401680 symbol=StdFacet_Ctor_M3 status=cleaned name=StdFacet_Ctor subsys=rendering
 extern "C" DECOMP_NOINLINE void* StdFacet_Ctor_M3(u8* pThis, void* pArg)
 {
     struct LocInfoWrap
@@ -99,14 +99,14 @@ extern "C" DECOMP_NOINLINE void* StdFacet_Ctor_M3(u8* pThis, void* pArg)
     return pThis;
 }
 
-// @decomp va=0x1403d1df0 symbol=CMatRenderContext_GetActiveBufOffset_M3 status=matched name=CMatRenderContext::vfunc_152 subsys=rendering
+// @decomp va=0x1403d1df0 symbol=CMatRenderContext_GetActiveBufOffset_M3 status=cleaned name=CMatRenderContext::vfunc_152 subsys=rendering
 extern "C" DECOMP_NOINLINE u32 CMatRenderContext_GetActiveBufOffset_M3()
 {
     s32 nSlot = s_ActiveStackSlots_M3[g_nActiveStackDepth_M3];
     return s_DynBufCurrentOffsets_M3[nSlot];
 }
 
-// @decomp va=0x1403d0720 symbol=CMatRenderContext_GetActiveBufData_M3 status=matched name=CMatRenderContext::vfunc_87 subsys=rendering
+// @decomp va=0x1403d0720 symbol=CMatRenderContext_GetActiveBufData_M3 status=cleaned name=CMatRenderContext::vfunc_87 subsys=rendering
 extern "C" DECOMP_NOINLINE void* CMatRenderContext_GetActiveBufData_M3(void* pThis, void* pDesc)
 {
     (void)pThis;
@@ -117,7 +117,7 @@ extern "C" DECOMP_NOINLINE void* CMatRenderContext_GetActiveBufData_M3(void* pTh
     return DynBuf_GetData_M3(nOff, pDesc);
 }
 
-// @decomp va=0x140408f30 symbol=DynBuf_GetActiveData_M3 status=matched name=DynBuf_GetActiveData_M3 subsys=rendering
+// @decomp va=0x140408f30 symbol=DynBuf_GetActiveData_M3 status=cleaned name=DynBuf_GetActiveData subsys=rendering
 extern "C" DECOMP_NOINLINE void* DynBuf_GetActiveData_M3(void* pDesc)
 {
     s32 nSlot = s_ActiveStackSlots_M3[g_nActiveStackDepth_M3];
@@ -127,7 +127,7 @@ extern "C" DECOMP_NOINLINE void* DynBuf_GetActiveData_M3(void* pDesc)
     return DynBuf_GetData_M3(nOff, pDesc);
 }
 
-// @decomp va=0x1403d06b0 symbol=CMatRenderContext_AllocDynChunk_M3 status=matched name=CMatRenderContext::vfunc_84 subsys=rendering
+// @decomp va=0x1403d06b0 symbol=CMatRenderContext_AllocDynChunk_M3 status=cleaned name=CMatRenderContext::vfunc_84 subsys=rendering
 extern "C" DECOMP_NOINLINE void* CMatRenderContext_AllocDynChunk_M3(void* pThis, u8* pDesc, s32 nKind)
 {
     (void)pThis;

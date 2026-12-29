@@ -1,3 +1,4 @@
+// Server linked entity flag enable and disable helpers.
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -46,7 +47,7 @@ static FORCEINLINE u8* Resolve(u32 handle)
 }
 using namespace LinkedEntityFlag;
 
-// @decomp va=0x140d6e150 symbol=DisableLinkedFlag_140D6E150 status=matched name=sub_140d6e150 subsys=server_and_world
+// @decomp va=0x140d6e150 symbol=DisableLinkedFlag_140D6E150 status=cleaned name=DisableLinkedFlag subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DisableLinkedFlag_140D6E150(u8* entity)
 {
     if (entity[0xb10] != 0)
@@ -69,7 +70,7 @@ extern "C" DECOMP_NOINLINE void DisableLinkedFlag_140D6E150(u8* entity)
     }
 }
 
-// @decomp va=0x140d6e210 symbol=EnableLinkedFlag_140D6E210 status=matched name=sub_140d6e210 subsys=server_and_world
+// @decomp va=0x140d6e210 symbol=EnableLinkedFlag_140D6E210 status=cleaned name=EnableLinkedFlag subsys=server_and_world
 extern "C" DECOMP_NOINLINE void EnableLinkedFlag_140D6E210(u8* entity)
 {
     if (entity[0xb10] == 0)

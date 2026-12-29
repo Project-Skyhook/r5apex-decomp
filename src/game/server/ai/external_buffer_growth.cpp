@@ -1,3 +1,4 @@
+// Server AI external allocator buffer growth helper.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -94,7 +95,7 @@ struct UtlMemExt_External
 };
 
 
-// @decomp va=0x140f3f560 symbol=GrowExternalStorage_140F3F560 status=matched name=sub_140f3f560 subsys=ai_and_nav
+// @decomp va=0x140f3f560 symbol=GrowExternalStorage_140F3F560 status=cleaned name=GrowExternalStorage subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void GrowExternalStorage_140F3F560(UtlMemExt_External<8>* __restrict self, s64 extra)
 {
     self->Grow(extra);

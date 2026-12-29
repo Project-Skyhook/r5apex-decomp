@@ -1,3 +1,4 @@
+// Source Engine: Copies a packed weapon state structure field-by-field.
 #include "tier0/platform.h"
 
 struct PackedWeaponState
@@ -16,7 +17,7 @@ struct PackedWeaponState
     u32 tail[3];
 };
 
-// @decomp va=0x140a5e030 symbol=CopyWeaponState_140A5E030 status=matched name=sub_140a5e030 subsys=weapons_and_combat
+// @decomp va=0x140a5e030 symbol=CopyWeaponState_140A5E030 status=cleaned name=CopyWeaponState subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE PackedWeaponState* CopyWeaponState_140A5E030(PackedWeaponState* dst, const PackedWeaponState* src)
 {
     dst->values[0] = src->values[0];

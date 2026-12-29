@@ -227,7 +227,7 @@ extern const char* KeyValues_GetStringIn(void* pKV, const char* key, const char*
 
 extern "C" {
 
-// @decomp va=0x140529a90 symbol=CVGui_Connect status=matched name=CVGui::Connect subsys=vgui_and_input
+// @decomp va=0x140529a90 symbol=CVGui_Connect status=cleaned name=CVGui::Connect subsys=vgui_and_input
 bool CVGui_Connect()
 {
     void* pMgr = g_pVGuiMgrIn;
@@ -243,7 +243,7 @@ bool CVGui_Connect()
     return true;
 }
 
-// @decomp va=0x140527040 symbol=CScheme_LookupColorName status=matched name=CScheme_LookupColorName subsys=vgui_and_input
+// @decomp va=0x140527040 symbol=CScheme_LookupColorName status=cleaned name=CScheme_LookupColorName subsys=vgui_and_input
 const char* CScheme_LookupColorName(CSchemeState* self, const char* pszColorName)
 {
     int r, g, b, a = 0;
@@ -258,7 +258,7 @@ const char* CScheme_LookupColorName(CSchemeState* self, const char* pszColorName
     return pszColorName;
 }
 
-// @decomp va=0x14052a1d0 symbol=VGuiBitmap_Evict status=matched name=vgui::Bitmap::vfunc_7 subsys=vgui_and_input
+// @decomp va=0x14052a1d0 symbol=VGuiBitmap_Evict status=cleaned name=vgui::Bitmap::vfunc_7 subsys=vgui_and_input
 bool VGuiBitmap_Evict(VGuiBitmapState* self)
 {
     if (self->m_nTextureId != -1)

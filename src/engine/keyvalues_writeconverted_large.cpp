@@ -1,3 +1,4 @@
+// Source Engine: Writes an escaped/converted KeyValues string to a filesystem stream.
 #include "tier0/platform.h"
 #include <malloc.h>
 #include <string.h>
@@ -17,7 +18,7 @@ struct FileSystem
 extern "C" void Put_14047EC90(void*, const void*, size_t);
 }
 
-// @decomp va=0x140473a50 symbol=WriteConvertedString_140473A50 status=matched name=sub_140473a50 subsys=engine_core
+// @decomp va=0x140473a50 symbol=WriteConvertedString_140473A50 status=cleaned name=WriteConvertedString subsys=engine_core
 extern "C" DECOMP_NOINLINE void WriteConvertedString_140473A50(Key* key, FileSystem* fs, void* file, void* buffer, const char* text)
 {
     ptrdiff_t length = strlen(text);

@@ -1,3 +1,4 @@
+// Server script player right and forward input axis getters.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -8,7 +9,7 @@ static FORCEINLINE float ClampAxis(float value)
     return _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(axis), _mm_set_ss(1.0f)));
 }
 
-// @decomp va=0x140e6c9f0 symbol=SQ_GetInputAxisRight status=matched name=SQ_GetInputAxisRight subsys=server_and_world
+// @decomp va=0x140e6c9f0 symbol=SQ_GetInputAxisRight status=cleaned name=SQ_GetInputAxisRight subsys=server_and_world
 extern "C" int SQ_GetInputAxisRight(VM* vm)
 {
     void* entity;
@@ -22,7 +23,7 @@ extern "C" int SQ_GetInputAxisRight(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140e6cac0 symbol=SQ_GetInputAxisForward status=matched name=SQ_GetInputAxisForward subsys=server_and_world
+// @decomp va=0x140e6cac0 symbol=SQ_GetInputAxisForward status=cleaned name=SQ_GetInputAxisForward subsys=server_and_world
 extern "C" int SQ_GetInputAxisForward(VM* vm)
 {
     void* entity;

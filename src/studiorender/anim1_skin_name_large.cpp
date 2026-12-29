@@ -1,3 +1,4 @@
+// Model skin name retrieval helper
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -46,7 +47,7 @@ static FORCEINLINE Studio* GetStudio(Entity* self)
 }
 }
 
-// @decomp va=0x1407ce310 symbol=GetSkinName_1407CE310 status=matched name=sub_1407ce310 subsys=animation
+// @decomp va=0x1407ce310 symbol=GetSkinName_1407CE310 status=cleaned name=GetSkinName subsys=animation
 extern "C" DECOMP_NOINLINE const char* GetSkinName_1407CE310(Entity* self, int index)
 {
     Studio* studio = GetStudio(self);

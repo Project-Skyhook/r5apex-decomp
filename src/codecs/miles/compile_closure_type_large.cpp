@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_CompileClosureType implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -14,7 +15,7 @@ extern "C" int Format_14047CBE0(char*, size_t, const char*, ...);
 extern "C" void Finish_1410625F0(RefCounted*);
 }
 
-// @decomp va=0x141062990 symbol=Miles_CompileClosureType_141062990 status=matched name=sub_141062990 subsys=audio_and_miles
+// @decomp va=0x141062990 symbol=Miles_CompileClosureType_141062990 status=cleaned name=Miles_CompileClosureType subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_CompileClosureType_141062990(VM* vm, const char* result, const char* params)
 {
     struct { Input source; Value closure; } work;

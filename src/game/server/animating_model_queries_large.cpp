@@ -1,3 +1,4 @@
+// Server CBaseAnimating sequence event, pose parameter, and movement queries.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -41,7 +42,7 @@ extern "C" void GetMovement_1401D6C80(u8*, int, float, float, float*, Vector*, V
 }
 using namespace ServerOverlay;
 
-// @decomp va=0x140cc5a90 symbol=FindSequenceEventCycle_140CC5A90 status=matched name=sub_140cc5a90 subsys=server_and_world
+// @decomp va=0x140cc5a90 symbol=FindSequenceEventCycle_140CC5A90 status=cleaned name=FindSequenceEventCycle subsys=server_and_world
 extern "C" DECOMP_NOINLINE float FindSequenceEventCycle_140CC5A90(u8* entity, int sequence, int event, float fallback)
 {
     u8* header = Header(entity);
@@ -62,7 +63,7 @@ extern "C" DECOMP_NOINLINE float FindSequenceEventCycle_140CC5A90(u8* entity, in
     return fallback;
 }
 
-// @decomp va=0x140cc6d30 symbol=GetPoseParameter_140CC6D30 status=matched name=sub_140cc6d30 subsys=server_and_world
+// @decomp va=0x140cc6d30 symbol=GetPoseParameter_140CC6D30 status=cleaned name=GetPoseParameter subsys=server_and_world
 extern "C" DECOMP_NOINLINE float GetPoseParameter_140CC6D30(u8* entity, int index)
 {
     u8* header = Header(entity);
@@ -71,7 +72,7 @@ extern "C" DECOMP_NOINLINE float GetPoseParameter_140CC6D30(u8* entity, int inde
     return 0.0f;
 }
 
-// @decomp va=0x140cc7f40 symbol=GetSequenceMovement_140CC7F40 status=matched name=sub_140cc7f40 subsys=server_and_world
+// @decomp va=0x140cc7f40 symbol=GetSequenceMovement_140CC7F40 status=cleaned name=GetSequenceMovement subsys=server_and_world
 extern "C" DECOMP_NOINLINE Vector* GetSequenceMovement_140CC7F40(u8* entity, Vector* result, int sequence, float start, float end)
 {
     *result = g_zero_167215060;

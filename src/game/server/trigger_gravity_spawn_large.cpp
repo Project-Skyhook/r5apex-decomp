@@ -1,3 +1,4 @@
+// Server CTriggerPointGravity spawn handler.
 #include <intrin.h>
 
 namespace
@@ -95,7 +96,7 @@ static __forceinline void ClearFlags(Flags* flags, Flags mask)
     }
 }
 
-// @decomp va=0x140e35eb0 symbol=SpawnGravity_140E35EB0 status=matched name=CTriggerPointGravity::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e35eb0 symbol=SpawnGravity_140E35EB0 status=cleaned name=CTriggerPointGravity::SpawnGravity subsys=server_and_world
 extern "C" void SpawnGravity_140E35EB0(Entity* self)
 {
     SpawnTrigger_140E31BC0(self);

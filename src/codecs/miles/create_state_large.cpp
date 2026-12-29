@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_CreateState implementation.
 #include "tier0/platform.h"
 
 
@@ -58,7 +59,7 @@ static_assert(sizeof(State) == 0x348, "state layout");
 extern "C" void Setup_141053D30(State*, int, float);
 }
 
-// @decomp va=0x141052d30 symbol=Miles_CreateState_141052D30 status=matched name=sub_141052d30 subsys=audio_and_miles
+// @decomp va=0x141052d30 symbol=Miles_CreateState_141052D30 status=cleaned name=Miles_CreateState subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE State* Miles_CreateState_141052D30(void*, int index, float value)
 {
     if (!Heap_14D40B538)

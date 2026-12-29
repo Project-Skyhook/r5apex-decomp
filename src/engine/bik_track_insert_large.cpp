@@ -1,3 +1,4 @@
+// Source Engine: Inserts a named track handle into the Bink track list under write lock.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <windows.h>
@@ -36,7 +37,7 @@ struct WriteGuard
     }
 };
 
-// @decomp va=0x1402b2d00 symbol=RegisterMovieTrack_1402B2D00 status=matched name=sub_1402b2d00 subsys=engine_core
+// @decomp va=0x1402b2d00 symbol=RegisterMovieTrack_1402B2D00 status=cleaned name=RegisterMovieTrack subsys=engine_core
 extern "C" DECOMP_NOINLINE void RegisterMovieTrack_1402B2D00(TrackList *__restrict self, const char *name, u16 track)
 {
     auto *lock = &self->writeLock;

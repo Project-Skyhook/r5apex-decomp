@@ -1,3 +1,4 @@
+// Source Engine: Grows byte buffer backing storage to hold the requested element count.
 #include "tier0/platform.h"
 
 namespace
@@ -31,7 +32,7 @@ struct ByteStorage
 extern "C" void Error_140464C60(const char*, ...);
 }
 
-// @decomp va=0x1401c78e0 symbol=EnsureByteCapacity_1401C78E0 status=matched name=sub_1401c78e0 subsys=engine_core
+// @decomp va=0x1401c78e0 symbol=EnsureByteCapacity_1401C78E0 status=cleaned name=EnsureByteCapacity subsys=engine_core
 extern "C" DECOMP_NOINLINE void EnsureByteCapacity_1401C78E0(ByteStorage* __restrict storage, ptrdiff_t count)
 {
     if (storage->capacity >= count)

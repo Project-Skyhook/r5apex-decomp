@@ -1,3 +1,4 @@
+// Source Engine: Replaces a cached BSP lump buffer and updates filesystem backing state.
 #include "tier0/platform.h"
 
 namespace
@@ -40,7 +41,7 @@ extern "C" char g_MapName_1666ED300[];
 extern "C" int FormatPath_14047CBE0(char*, int, const char*, ...);
 }
 
-// @decomp va=0x14024c6b0 symbol=ReplaceLumpBuffer_14024C6B0 status=matched name=sub_14024c6b0 subsys=engine_core
+// @decomp va=0x14024c6b0 symbol=ReplaceLumpBuffer_14024C6B0 status=cleaned name=ReplaceLumpBuffer subsys=engine_core
 extern "C" DECOMP_NOINLINE void ReplaceLumpBuffer_14024C6B0(int lump, void* data, int mode)
 {
     char path[260];

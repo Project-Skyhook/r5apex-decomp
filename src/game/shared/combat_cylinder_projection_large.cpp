@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Projects a cylinder primitive onto a query axis.
 #include "tier0/platform.h"
 #include <math.h>
 
@@ -18,7 +19,7 @@ struct Cylinder
 };
 }
 
-// @decomp va=0x140a918f0 symbol=Cylinder_Project_140A918F0 status=matched name=sub_140a918f0 subsys=weapons_and_combat
+// @decomp va=0x140a918f0 symbol=Cylinder_Project_140A918F0 status=cleaned name=Cylinder_Project subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Cylinder_Project_140A918F0(const Cylinder* cylinder, const Vector& direction,
                                                        float* __restrict lower, float* __restrict upper)
 {

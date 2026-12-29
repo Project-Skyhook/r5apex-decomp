@@ -1,3 +1,4 @@
+// Source Engine filesystem: SendPersistence_Int implementation.
 #include "tier0/platform.h"
 
 namespace Persistence_int
@@ -61,7 +62,7 @@ static FORCEINLINE byte* GetData(int slot, Client* volatile* out)
 }
 using namespace Persistence_int;
 
-// @decomp va=0x140361240 symbol=SendPersistence_140361240 status=matched name=sub_140361240 subsys=files_and_rpak
+// @decomp va=0x140361240 symbol=SendPersistence_140361240 status=cleaned name=SendPersistence_Int subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void SendPersistence_140361240(int slot, s64 key, int value)
 {
     // The caller supplies a fully connected client slot.

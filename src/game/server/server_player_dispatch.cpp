@@ -1,3 +1,4 @@
+// Server player value dispatch helpers.
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -50,7 +51,7 @@ extern "C" void ReportRange_1408DDB70(const char*, ...);
 }
 using namespace ServerPlayerDispatch;
 
-// @decomp va=0x140e48220 symbol=DispatchPlayerValue_140E48220 status=matched name=sub_140e48220 subsys=server_and_world
+// @decomp va=0x140e48220 symbol=DispatchPlayerValue_140E48220 status=cleaned name=DispatchPlayerValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DispatchPlayerValue_140E48220(Entity* entity, int value)
 {
     if (entity && entity->IsPlayer())
@@ -59,7 +60,7 @@ extern "C" DECOMP_NOINLINE void DispatchPlayerValue_140E48220(Entity* entity, in
         ReportRange_1408DDB70("Given ent isn't a player.");
 }
 
-// @decomp va=0x140e48280 symbol=DispatchPlayerValue_140E48280 status=matched name=sub_140e48280 subsys=server_and_world
+// @decomp va=0x140e48280 symbol=DispatchPlayerValue_140E48280 status=cleaned name=DispatchPlayerValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DispatchPlayerValue_140E48280(Entity* entity, int value)
 {
     if (entity && entity->IsPlayer())
@@ -68,7 +69,7 @@ extern "C" DECOMP_NOINLINE void DispatchPlayerValue_140E48280(Entity* entity, in
         ReportRange_1408DDB70("Given ent isn't a player.");
 }
 
-// @decomp va=0x140e482e0 symbol=DispatchPlayerValue_140E482E0 status=matched name=sub_140e482e0 subsys=server_and_world
+// @decomp va=0x140e482e0 symbol=DispatchPlayerValue_140E482E0 status=cleaned name=DispatchPlayerValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DispatchPlayerValue_140E482E0(Entity* entity, int value)
 {
     if (entity && entity->IsPlayer())

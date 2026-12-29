@@ -1,3 +1,4 @@
+// Source Engine networksystem: SendNamedText implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -20,7 +21,7 @@ struct Command
 extern "C" void Format_14047CBE0(char*, int, const char*, ...);
 extern "C" void Submit_1403211A0(int, const char*, const char*);
 
-// @decomp va=0x1402c2b50 symbol=SendNamedText_1402C2B50 status=matched name=SendNamedText subsys=network
+// @decomp va=0x1402c2b50 symbol=SendNamedText_1402C2B50 status=cleaned name=SendNamedText subsys=network
 extern "C" DECOMP_NOINLINE void SendNamedText_1402C2B50(const Command* args)
 {
     char text[4096] = {};

@@ -1,3 +1,4 @@
+// Server linear and angular push motion advance helpers.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -11,7 +12,7 @@ extern "C" u8* TryAngular_140D7F960(u8*, u8*, float);
 }
 using namespace PushMotion;
 
-// @decomp va=0x140d80ed0 symbol=AdvanceLinear_140D80ED0 status=matched name=sub_140d80ed0 subsys=server_and_world
+// @decomp va=0x140d80ed0 symbol=AdvanceLinear_140D80ED0 status=cleaned name=AdvanceLinear subsys=server_and_world
 extern "C" DECOMP_NOINLINE u8* AdvanceLinear_140D80ED0(u8* entity, float dt)
 {
     float& time = *reinterpret_cast<float*>(entity + 0x434);
@@ -25,7 +26,7 @@ extern "C" DECOMP_NOINLINE u8* AdvanceLinear_140D80ED0(u8* entity, float dt)
     return blocker;
 }
 
-// @decomp va=0x140d80f70 symbol=AdvanceAngular_140D80F70 status=matched name=sub_140d80f70 subsys=server_and_world
+// @decomp va=0x140d80f70 symbol=AdvanceAngular_140D80F70 status=cleaned name=AdvanceAngular subsys=server_and_world
 extern "C" DECOMP_NOINLINE u8* AdvanceAngular_140D80F70(u8* entity, float dt)
 {
     float& time = *reinterpret_cast<float*>(entity + 0x434);

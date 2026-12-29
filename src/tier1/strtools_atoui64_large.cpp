@@ -1,6 +1,7 @@
+// Source Engine tier1: V_atoui64 implementation.
 #include "tier0/platform.h"
 
-// @decomp va=0x14047c4b0 symbol=V_atoui64_14047C4B0 status=matched name=sub_14047c4b0 subsys=engine_core
+// @decomp va=0x14047c4b0 symbol=V_atoui64_14047C4B0 status=cleaned name=V_atoui64 subsys=engine_core
 extern "C" DECOMP_NOINLINE u64 V_atoui64_14047C4B0(const char* text)
 {
     u64 value = 0;

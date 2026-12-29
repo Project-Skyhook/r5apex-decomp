@@ -1,3 +1,4 @@
+// Source Engine: Executes queued playback commands and forwards nested interface slot calls.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -24,7 +25,7 @@ struct PlaybackBuffer
     u32 readOffset;
 };
 
-// @decomp va=0x14026aa70 symbol=Engine_PlayCommand_14026AA70 status=cleaned name=sub_14026aa70 subsys=engine_core
+// @decomp va=0x14026aa70 symbol=Engine_PlayCommand_14026AA70 status=cleaned name=Engine_PlayCommand subsys=engine_core
 extern "C" DECOMP_NOINLINE void Engine_PlayCommand_14026AA70(PlaybackBuffer* buffer)
 {
     struct Command
@@ -39,7 +40,7 @@ extern "C" DECOMP_NOINLINE void Engine_PlayCommand_14026AA70(PlaybackBuffer* buf
     buffer->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1401fd930 symbol=Engine_Forward_1401FD930 status=matched name=shared_vfunc_1fd930 subsys=engine_core
+// @decomp va=0x1401fd930 symbol=Engine_Forward_1401FD930 status=cleaned name=Engine_ForwardNestedSlot1 subsys=engine_core
 extern "C" DECOMP_NOINLINE u64 Engine_Forward_1401FD930(Interface* self)
 {
     return Invoke<u64>(Invoke<Interface*>(self, 259), 1);

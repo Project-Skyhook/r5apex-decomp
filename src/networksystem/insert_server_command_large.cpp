@@ -1,3 +1,4 @@
+// Source Engine networksystem: CVEngineServer::InsertServerCommand implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -8,7 +9,7 @@ extern "C" byte g_CommandBuffer_15FA851A8[];
 extern "C" void Warning_140295820(const char*, ...);
 extern "C" void InsertText_14046EDF0(void*, const char*, int, int);
 
-// @decomp va=0x140315290 symbol=InsertServerCommand_140315290 status=matched name=CVEngineServer::InsertServerCommand subsys=network
+// @decomp va=0x140315290 symbol=InsertServerCommand_140315290 status=cleaned name=CVEngineServer::InsertServerCommand subsys=network
 extern "C" DECOMP_NOINLINE void InsertServerCommand_140315290(void*, const char* text)
 {
     if (!text)

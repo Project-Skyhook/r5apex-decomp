@@ -1,3 +1,4 @@
+// Tier0 buffered file flush and close routines
 #include "tier0/platform.h"
 
 namespace FileBuffer
@@ -45,7 +46,7 @@ struct Guard
 }
 using namespace FileBuffer;
 
-// @decomp va=0x140468e10 symbol=Flush_140468E10 status=matched name=sub_140468e10 subsys=engine_core
+// @decomp va=0x140468e10 symbol=Flush_140468E10 status=cleaned name=Flush subsys=engine_core
 extern "C" DECOMP_NOINLINE void Flush_140468E10(Record* record)
 {
     Guard guard(record);
@@ -60,7 +61,7 @@ extern "C" DECOMP_NOINLINE void Flush_140468E10(Record* record)
     }
 }
 
-// @decomp va=0x140468ec0 symbol=Close_140468EC0 status=matched name=sub_140468ec0 subsys=engine_core
+// @decomp va=0x140468ec0 symbol=Close_140468EC0 status=cleaned name=Close subsys=engine_core
 extern "C" DECOMP_NOINLINE void Close_140468EC0(Record* record)
 {
     Guard guard(record);

@@ -1,3 +1,4 @@
+// VPhysics slot object factory constructors
 #include "tier0/platform.h"
 
 namespace PhysicsSlotFactory
@@ -37,7 +38,7 @@ using namespace PhysicsSlotFactory;
 
 extern "C" const void* Table_1413D3C48[];
 
-// @decomp va=0x1405b4320 symbol=PhysicsSlot_Create_1405B4320 status=matched name=sub_1405b4320 subsys=physics
+// @decomp va=0x1405b4320 symbol=PhysicsSlot_Create_1405B4320 status=cleaned name=PhysicsSlot_Create subsys=physics
 extern "C" DECOMP_NOINLINE Item* PhysicsSlot_Create_1405B4320()
 {
     Item* item = Allocate(0x20);
@@ -53,7 +54,7 @@ extern "C" DECOMP_NOINLINE Item* PhysicsSlot_Create_1405B4320()
 
 extern "C" const void* Table_1413E75D0[];
 
-// @decomp va=0x1405b44e0 symbol=PhysicsSlot_Create_1405B44E0 status=matched name=sub_1405b44e0 subsys=physics
+// @decomp va=0x1405b44e0 symbol=PhysicsSlot_Create_1405B44E0 status=cleaned name=PhysicsSlot_Create_2 subsys=physics
 extern "C" DECOMP_NOINLINE Item* PhysicsSlot_Create_1405B44E0()
 {
     Item* item = Allocate(0x20);

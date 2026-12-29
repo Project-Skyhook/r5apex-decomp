@@ -1,3 +1,4 @@
+// Server death particle effect precaching helper.
 #include "tier0/platform.h"
 
 namespace
@@ -8,7 +9,7 @@ struct Precache
 };
 }
 
-// @decomp va=0x140c0c540 symbol=PrecacheDeathEffects_140C0C540 status=matched name=sub_140c0c540 subsys=server_and_world
+// @decomp va=0x140c0c540 symbol=PrecacheDeathEffects_140C0C540 status=cleaned name=PrecacheDeathEffects subsys=server_and_world
 extern "C" DECOMP_NOINLINE void PrecacheDeathEffects_140C0C540(Precache* cache, bool preload)
 {
     cache->Register(2, "dissolve", preload, nullptr);

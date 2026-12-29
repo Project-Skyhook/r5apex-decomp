@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): creates a script weak reference (sq_weakref).
 #include "vscript/script_numeric.h"
 
 namespace
@@ -8,7 +9,7 @@ extern "C" int Raise_1410651E0(VM*, const char*);
 extern "C" RefCounted* Weak_140B2D610(RefCounted*, u32);
 }
 
-// @decomp va=0x141065c20 symbol=Miles_WeakRef_141065C20 status=matched name=sq_weakref subsys=audio_and_miles
+// @decomp va=0x141065c20 symbol=Miles_WeakRef_141065C20 status=cleaned name=sq_weakref subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_WeakRef_141065C20(VM* vm, int index)
 {
     Value& arg = index >= 0 ? vm->args[index - 1] : vm->stack[vm->top + index];

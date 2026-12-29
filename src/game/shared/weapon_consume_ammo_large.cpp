@@ -1,3 +1,4 @@
+// Source Engine: Consumes weapon magazine or reserve ammo on the client.
 #include "tier0/platform.h"
 
 namespace
@@ -41,7 +42,7 @@ struct Weapon
 };
 }
 
-// @decomp va=0x140a5a790 symbol=Weapon_ConsumeAmmo_140A5A790 status=matched name=sub_140a5a790 subsys=weapons_and_combat
+// @decomp va=0x140a5a790 symbol=Weapon_ConsumeAmmo_140A5A790 status=cleaned name=Weapon_ConsumeAmmo subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_ConsumeAmmo_140A5A790(Weapon* self, int reserve, unsigned amount)
 {
     if (!reserve)

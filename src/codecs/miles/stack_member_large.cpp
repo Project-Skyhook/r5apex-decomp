@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_SetStackMember implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -27,7 +28,7 @@ extern "C" bool Set_1410A1C90(VM*, Value*, Value*, Value*, bool);
 extern "C" void Report_1410834B0(VM*, Value*, Value*);
 }
 
-// @decomp va=0x141064490 symbol=Miles_SetStackMember_141064490 status=matched name=sub_141064490 subsys=audio_and_miles
+// @decomp va=0x141064490 symbol=Miles_SetStackMember_141064490 status=cleaned name=Miles_SetStackMember subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_SetStackMember_141064490(VM* vm)
 {
     Value* target = &vm->stack[vm->top - 3];

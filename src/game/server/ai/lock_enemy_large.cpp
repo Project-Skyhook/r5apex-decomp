@@ -1,3 +1,4 @@
+// Server AI locked enemy script setter.
 namespace EnemyMemory
 {
 struct Entity;
@@ -25,7 +26,7 @@ extern void UpdateEnemyMemory_140E94180(NPC*, Entity*, const float*, int, Entity
 }
 using namespace EnemyMemory;
 
-// @decomp va=0x140ec0f00 symbol=AI_SetLockEnemy_140EC0F00 status=matched name=sub_140ec0f00 subsys=ai_and_nav
+// @decomp va=0x140ec0f00 symbol=AI_SetLockEnemy_140EC0F00 status=cleaned name=AI_SetLockEnemy subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_SetLockEnemy_140EC0F00(NPC* self, Entity* enemy)
 {
     if (!enemy)

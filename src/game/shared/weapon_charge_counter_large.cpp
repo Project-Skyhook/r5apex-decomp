@@ -1,9 +1,10 @@
 // @decomp-flags /fp:precise
+// Source Engine: Script getter returning the charge counter for charge-mode weapons.
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;
 extern "C" int ChargeCounter_1410138A0(u8*);
 
-// @decomp va=0x141026bd0 symbol=ScriptWeapon_141026BD0 status=matched name=sub_141026bd0 subsys=weapons_and_combat
+// @decomp va=0x141026bd0 symbol=ScriptWeapon_141026BD0 status=cleaned name=ScriptWeapon_GetChargeCounter subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptWeapon_141026BD0(VM* vm)
 {
     void* receiver;

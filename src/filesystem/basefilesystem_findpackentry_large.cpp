@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::FindPackEntry implementation.
 #include "tier0/platform.h"
 
 struct PackEntry
@@ -26,7 +27,7 @@ extern "C" bool g_PackLookupEnabled_1671061C6;
 extern "C" int FormatPath_14047CBE0(char*, int, const char*, ...);
 extern "C" void* FindPackFile_140399B40(EntryPack*, const char*);
 
-// @decomp va=0x14037ffa0 symbol=BaseFileSystem_FindPackEntry_14037FFA0 status=matched name=CBaseFileSystem::vfunc_77 subsys=files_and_rpak
+// @decomp va=0x14037ffa0 symbol=BaseFileSystem_FindPackEntry_14037FFA0 status=cleaned name=CBaseFileSystem::FindPackEntry subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool BaseFileSystem_FindPackEntry_14037FFA0(void*, EntryPack* pack, unsigned index, PackLookup* out)
 {
     if (!g_PackLookupEnabled_1671061C6)

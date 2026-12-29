@@ -1,3 +1,4 @@
+// Source Engine: Selects the microphone input device for wave capture in CMixerControls.
 #include "tier0/platform.h"
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -18,7 +19,7 @@ struct MixerControls
 };
 }
 
-// @decomp va=0x1402a3f20 symbol=SelectMicrophoneForWaveInput_1402A3F20 status=matched name=CMixerControls::SelectMicrophoneForWaveInput subsys=engine_core
+// @decomp va=0x1402a3f20 symbol=SelectMicrophoneForWaveInput_1402A3F20 status=cleaned name=CMixerControls::SelectMicrophoneForWaveInput subsys=engine_core
 extern "C" DECOMP_NOINLINE bool SelectMicrophoneForWaveInput_1402A3F20(MixerControls* self)
 {
     int* values;

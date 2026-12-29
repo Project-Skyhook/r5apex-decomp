@@ -1,3 +1,4 @@
+// Server AI behavior factory allocation helpers.
 #include "tier1/utl_buffer_purge.h"
 
 namespace AIBehaviorFactory
@@ -25,7 +26,7 @@ static FORCEINLINE void* Allocate(size_t size)
 }
 using namespace AIBehaviorFactory;
 
-// @decomp va=0x140eb8df0 symbol=AI_Create_140EB8DF0 status=matched name=shared_vfunc_eb8df0 subsys=ai_and_nav
+// @decomp va=0x140eb8df0 symbol=AI_Create_140EB8DF0 status=cleaned name=AI_Create subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* AI_Create_140EB8DF0(void* npc)
 {
     void* storage = Allocate(0x100);
@@ -34,7 +35,7 @@ extern "C" DECOMP_NOINLINE void* AI_Create_140EB8DF0(void* npc)
     return nullptr;
 }
 
-// @decomp va=0x140eb8ee0 symbol=AI_Create_140EB8EE0 status=matched name=shared_vfunc_eb8ee0 subsys=ai_and_nav
+// @decomp va=0x140eb8ee0 symbol=AI_Create_140EB8EE0 status=cleaned name=AI_Create subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* AI_Create_140EB8EE0(void* npc)
 {
     void* storage = Allocate(0x118);
@@ -43,7 +44,7 @@ extern "C" DECOMP_NOINLINE void* AI_Create_140EB8EE0(void* npc)
     return nullptr;
 }
 
-// @decomp va=0x140eb8fd0 symbol=AI_Create_140EB8FD0 status=matched name=shared_vfunc_eb8fd0 subsys=ai_and_nav
+// @decomp va=0x140eb8fd0 symbol=AI_Create_140EB8FD0 status=cleaned name=AI_Create subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* AI_Create_140EB8FD0(void* npc)
 {
     void* storage = Allocate(0x160);
@@ -52,7 +53,7 @@ extern "C" DECOMP_NOINLINE void* AI_Create_140EB8FD0(void* npc)
     return nullptr;
 }
 
-// @decomp va=0x140eb9040 symbol=AI_Create_140EB9040 status=matched name=shared_vfunc_eb9040 subsys=ai_and_nav
+// @decomp va=0x140eb9040 symbol=AI_Create_140EB9040 status=cleaned name=AI_Create subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* AI_Create_140EB9040(void* npc)
 {
     void* storage = Allocate(0x180);

@@ -1,3 +1,4 @@
+// Source Engine: Notifies the client trigger system of a moved trigger volume's bounds.
 #include "tier0/platform.h"
 
 namespace
@@ -28,7 +29,7 @@ extern "C" void InitQuery_140259670(TriggerQuery*, Handle);
 extern "C" void Enumerate_1402F1900(void*, unsigned short, void*, int, TriggerQuery*);
 }
 
-// @decomp va=0x14025a6b0 symbol=NotifyClientTriggerMove_14025A6B0 status=matched name=sub_14025a6b0 subsys=engine_core
+// @decomp va=0x14025a6b0 symbol=NotifyClientTriggerMove_14025A6B0 status=cleaned name=NotifyClientTriggerMove subsys=engine_core
 extern "C" DECOMP_NOINLINE void NotifyClientTriggerMove_14025A6B0(Handle trigger, void* bounds)
 {
     TriggerQuery query;

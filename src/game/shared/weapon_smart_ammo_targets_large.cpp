@@ -1,3 +1,4 @@
+// Source Engine: Script binding returning the smart-ammo target list for a weapon.
 #include <intrin.h>
 #include <cstring>
 #include "tier0/platform.h"
@@ -61,7 +62,7 @@ using namespace WeaponScriptResult;
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 extern "C" __declspec(noalias) void SmartAmmoTargets_140FB8DE0(Value*, void*);
 
-// @decomp va=0x141025c80 symbol=Script_GetSmartAmmoTargets status=matched name=sub_141025c80 subsys=weapons_and_combat
+// @decomp va=0x141025c80 symbol=Script_GetSmartAmmoTargets status=cleaned name=Script_GetSmartAmmoTargets subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int Script_GetSmartAmmoTargets(VM* vm)
 {
     void* weapon;

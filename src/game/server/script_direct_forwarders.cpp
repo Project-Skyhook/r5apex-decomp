@@ -1,3 +1,4 @@
+// Server script entity mover physics forwarding thunk.
 #include "tier0/platform.h"
 
 extern "C" void SQ_FieldError_8DDB70(const char* format, ...); // 0x1408ddb70
@@ -9,7 +10,7 @@ extern "C" DECOMP_NOINLINE void Method_Forward_140BF4750(void* self, u8 a, u8 b,
     Sub_140DC7F40(self, a, b, c);
 }
 
-// @decomp va=0x140c1fb10 symbol=Method_SetMoverPhysics_140C1FB10 status=matched name=sub_140c1fb10 subsys=server_and_world
+// @decomp va=0x140c1fb10 symbol=Method_SetMoverPhysics_140C1FB10 status=cleaned name=Method_SetMoverPhysics subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Method_SetMoverPhysics_140C1FB10(byte* self, float value)
 {
     if (!self[0x15cc])

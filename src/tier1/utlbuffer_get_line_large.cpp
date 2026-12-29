@@ -1,3 +1,4 @@
+// Source Engine tier1: GetLine implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -35,7 +36,7 @@ static FORCEINLINE void Skip(Buffer* b, ptrdiff_t n, ptrdiff_t capacity)
 extern "C" ptrdiff_t PeekLineLength_14047E0E0(Buffer*);
 extern "C" void Get_14047DC40(Buffer*, void*, ptrdiff_t);
 
-// @decomp va=0x14047e440 symbol=GetLine_14047E440 status=matched name=sub_14047e440 subsys=engine_core
+// @decomp va=0x14047e440 symbol=GetLine_14047E440 status=cleaned name=GetLine subsys=engine_core
 extern "C" DECOMP_NOINLINE void GetLine_14047E440(Buffer* b, char* output, ptrdiff_t capacity)
 {
     if (b->error)

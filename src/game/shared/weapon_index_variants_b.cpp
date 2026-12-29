@@ -1,3 +1,4 @@
+// Source Engine: Updates a weapon index state field and emits network change notification.
 #include "tier0/platform.h"
 
 struct WeaponIndexState
@@ -12,7 +13,7 @@ struct WeaponNotify
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 extern "C" const char IndexError_1414BAC40[];
 
-// @decomp va=0x14101e990 symbol=Weapon_SetIndex_14101E990 status=matched name=sub_14101e990 subsys=weapons_and_combat
+// @decomp va=0x14101e990 symbol=Weapon_SetIndex_14101E990 status=cleaned name=Weapon_SetIndex subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_SetIndex_14101E990(WeaponIndexState* self, u32 index)
 {
     if (index <= 4)

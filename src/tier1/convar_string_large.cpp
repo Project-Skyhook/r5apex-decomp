@@ -1,3 +1,4 @@
+// Source Engine tier1: CEmptyConVar::ChangeStringValue implementation.
 #include <malloc.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -82,7 +83,7 @@ static FORCEINLINE Allocator* MemAlloc()
 extern "C" void* Copy_14119E100(void*, const void*, size_t);
 }
 
-// @decomp va=0x1404701a0 symbol=ChangeStringValue_1404701A0 status=matched name=CEmptyConVar::vfunc_20 subsys=engine_core
+// @decomp va=0x1404701a0 symbol=ChangeStringValue_1404701A0 status=cleaned name=CEmptyConVar::ChangeStringValue subsys=engine_core
 extern "C" DECOMP_NOINLINE void ChangeStringValue_1404701A0(ConVar* var, const char* text, float oldNumber)
 {
     char* previous = static_cast<char*>(_alloca((var->length + 15) & ~size_t(15)));

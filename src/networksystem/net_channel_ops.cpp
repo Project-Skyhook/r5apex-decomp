@@ -1,3 +1,4 @@
+// Source Engine networksystem: CVEngineServer, CClient, CNetChan, Origin, persistence, and VGUI panel operations.
 #include "tier0/platform.h"
 
 #include <cstring>
@@ -417,7 +418,7 @@ extern "C" __declspec(dllimport) int32 FileTimeToLocalFileTime(const uint64* pUt
 // Server Engine, Network Property & Channel Helpers
 // ============================================================================
 
-// @decomp va=0x140315b40 symbol=CVEngineServer_AddClientSlotId status=matched name=CVEngineServer::vfunc_151 subsys=network
+// @decomp va=0x140315b40 symbol=CVEngineServer_AddClientSlotId status=cleaned name=CVEngineServer::AddClientSlotId subsys=network
 extern "C" DECOMP_NOINLINE void CVEngineServer_AddClientSlotId(void* self, int16 entIdx, int32 val)
 {
     if ((uint16)(entIdx - 1) >= 0x80)
@@ -435,7 +436,7 @@ extern "C" DECOMP_NOINLINE void CVEngineServer_AddClientSlotId(void* self, int16
     }
 }
 
-// @decomp va=0x140315840 symbol=CVEngineServer_IsClientMatchSearching status=matched name=CVEngineServer::vfunc_109 subsys=network
+// @decomp va=0x140315840 symbol=CVEngineServer_IsClientMatchSearching status=cleaned name=CVEngineServer::IsClientMatchSearching subsys=network
 extern "C" DECOMP_NOINLINE bool CVEngineServer_IsClientMatchSearching(void* self, int32 slot)
 {
     ServerClientSlot* cl = &g_ServerClients[slot];
@@ -445,7 +446,7 @@ extern "C" DECOMP_NOINLINE bool CVEngineServer_IsClientMatchSearching(void* self
     return crt_atoi(val) > 0;
 }
 
-// @decomp va=0x1403140c0 symbol=CVEngineServer_ToggleClientState status=matched name=CVEngineServer::vfunc_18 subsys=network
+// @decomp va=0x1403140c0 symbol=CVEngineServer_ToggleClientState status=cleaned name=CVEngineServer::ToggleClientState subsys=network
 extern "C" DECOMP_NOINLINE void CVEngineServer_ToggleClientState(void* self, int32 entIdx)
 {
     if (entIdx < 1 || entIdx > g_ServerState.m_nClients3BC)
@@ -458,7 +459,7 @@ extern "C" DECOMP_NOINLINE void CVEngineServer_ToggleClientState(void* self, int
 }
 
 #pragma float_control(precise, on)
-// @decomp va=0x140339120 symbol=NetProp_EncodeVec4 status=matched name=sub_140339120 subsys=network
+// @decomp va=0x140339120 symbol=NetProp_EncodeVec4 status=cleaned name=NetProp::EncodeVec4 subsys=network
 extern "C" DECOMP_NOINLINE void NetProp_EncodeVec4(
     void* unused, const float* vec, void* encoder, void* out, void* unused5, int32* pIsZero)
 {
@@ -471,7 +472,7 @@ extern "C" DECOMP_NOINLINE void NetProp_EncodeVec4(
 }
 #pragma float_control(precise, off)
 
-// @decomp va=0x14032c870 symbol=Origin_RefreshEntitlements status=matched name=sub_14032c870 subsys=network
+// @decomp va=0x14032c870 symbol=Origin_RefreshEntitlements status=cleaned name=Origin_RefreshEntitlements subsys=network
 extern "C" DECOMP_NOINLINE void Origin_RefreshEntitlements()
 {
     if (!g_pOriginSession)
@@ -492,7 +493,7 @@ extern "C" DECOMP_NOINLINE void Origin_RefreshEntitlements()
     }
 }
 
-// @decomp va=0x1402c2920 symbol=Net_UpdateChatroomAndDispatch status=matched name=sub_1402c2920 subsys=network
+// @decomp va=0x1402c2920 symbol=Net_UpdateChatroomAndDispatch status=cleaned name=Net_UpdateChatroomAndDispatch subsys=network
 extern "C" DECOMP_NOINLINE void Net_UpdateChatroomAndDispatch()
 {
     Matchmaking_UpdateChatroomState();
@@ -506,7 +507,7 @@ extern "C" DECOMP_NOINLINE void Net_UpdateChatroomAndDispatch()
     Net_ChatroomDispatch(s);
 }
 
-// @decomp va=0x1403271d0 symbol=Net_ConCmdHandlerA status=matched name=sub_1403271d0 subsys=network
+// @decomp va=0x1403271d0 symbol=Net_ConCmdHandlerA status=cleaned name=Net_ConCmdHandlerA subsys=network
 extern "C" DECOMP_NOINLINE void Net_ConCmdHandlerA(CmdArgsBuf* args)
 {
     if (args->m_nArgc04 < 2)
@@ -520,7 +521,7 @@ extern "C" DECOMP_NOINLINE void Net_ConCmdHandlerA(CmdArgsBuf* args)
         Net_CmdActionA(a, b);
 }
 
-// @decomp va=0x1403274e0 symbol=Net_ConCmdHandlerB status=matched name=sub_1403274e0 subsys=network
+// @decomp va=0x1403274e0 symbol=Net_ConCmdHandlerB status=cleaned name=Net_ConCmdHandlerB subsys=network
 extern "C" DECOMP_NOINLINE void Net_ConCmdHandlerB(CmdArgsBuf* args)
 {
     if (args->m_nArgc04 < 2)
@@ -534,7 +535,7 @@ extern "C" DECOMP_NOINLINE void Net_ConCmdHandlerB(CmdArgsBuf* args)
         Net_CmdActionB(a, b);
 }
 
-// @decomp va=0x14033d9c0 symbol=ModelMesh_EnsureCached status=matched name=sub_14033d9c0 subsys=network
+// @decomp va=0x14033d9c0 symbol=ModelMesh_EnsureCached status=cleaned name=ModelMesh_EnsureCached subsys=network
 extern "C" DECOMP_NOINLINE bool ModelMesh_EnsureCached(ModelMeshHolder* self)
 {
     uint8* mdl = self->m_pModel08;
@@ -544,7 +545,7 @@ extern "C" DECOMP_NOINLINE bool ModelMesh_EnsureCached(ModelMeshHolder* self)
     return ModelMesh_BindCache(self, data) != nullptr;
 }
 
-// @decomp va=0x1403173d0 symbol=SQ_NetCheckFlag status=matched name=sub_1403173d0 subsys=network
+// @decomp va=0x1403173d0 symbol=SQ_NetCheckFlag status=cleaned name=SQ_NetCheckFlag subsys=network
 extern "C" DECOMP_NOINLINE int32 SQ_NetCheckFlag(SquirrelVmNet* vm)
 {
     void* inner = *reinterpret_cast<void**>(vm->m_pUser58 + 0x18);
@@ -557,7 +558,7 @@ extern "C" DECOMP_NOINLINE int32 SQ_NetCheckFlag(SquirrelVmNet* vm)
     return -1;
 }
 
-// @decomp va=0x1403024e0 symbol=BitSet_SetAllBits status=matched name=sub_1403024e0 subsys=network
+// @decomp va=0x1403024e0 symbol=BitSet_SetAllBits status=cleaned name=BitSet_SetAllBits subsys=network
 extern "C" DECOMP_NOINLINE void BitSet_SetAllBits(uint64* words, uint32 numBits)
 {
     uint32 lastWord = ((numBits + 63) >> 6) - 1;
@@ -565,7 +566,7 @@ extern "C" DECOMP_NOINLINE void BitSet_SetAllBits(uint64* words, uint32 numBits)
     words[lastWord] = (~0ULL) >> ((-(int32)numBits) & 63);
 }
 
-// @decomp va=0x1403532c0 symbol=NetMsgKV_Dtor status=matched name=sub_1403532c0 subsys=network
+// @decomp va=0x1403532c0 symbol=NetMsgKV_Dtor status=cleaned name=NetMsgKV_Dtor subsys=network
 extern "C" DECOMP_NOINLINE void NetMsgKV_Dtor(KeyValuesMsgHolder* self)
 {
     void* kv = self->m_pKV18;
@@ -583,7 +584,7 @@ extern "C" DECOMP_NOINLINE void NetMsgKV_Dtor(KeyValuesMsgHolder* self)
 // Network Worker, Asset Filter & Timezone Helpers
 // ============================================================================
 
-// @decomp va=0x1402cb4d0 symbol=CTextureListPanel_ApplySchemeSettings status=matched name=CTextureListPanel::vfunc_94 subsys=network
+// @decomp va=0x1402cb4d0 symbol=CTextureListPanel_ApplySchemeSettings status=cleaned name=CTextureListPanel::ApplySchemeSettings subsys=network
 extern "C" DECOMP_NOINLINE void CTextureListPanel_ApplySchemeSettings(CTextureListPanelRaw* self, ISchemeFont18* scheme)
 {
     Frame_ApplySchemeSettings(self, scheme);
@@ -592,7 +593,7 @@ extern "C" DECOMP_NOINLINE void CTextureListPanel_ApplySchemeSettings(CTextureLi
 
 #pragma float_control(precise, off)
 
-// @decomp va=0x140340b70 symbol=Lump_ShouldIncludeAsset status=matched name=sub_140340b70 subsys=network
+// @decomp va=0x140340b70 symbol=Lump_ShouldIncludeAsset status=cleaned name=Lump_ShouldIncludeAsset subsys=network
 extern "C" DECOMP_NOINLINE bool Lump_ShouldIncludeAsset(const LumpCheckRaw* asset)
 {
     if (crt_strcmp(asset->m_pszType10, "bsp_lump") == 0)
@@ -604,7 +605,7 @@ extern "C" DECOMP_NOINLINE bool Lump_ShouldIncludeAsset(const LumpCheckRaw* asse
     return true;
 }
 
-// @decomp va=0x14034c650 symbol=NetWorker_ThreadLoop status=matched name=sub_14034c650 subsys=network
+// @decomp va=0x14034c650 symbol=NetWorker_ThreadLoop status=cleaned name=NetWorker_ThreadLoop subsys=network
 extern "C" DECOMP_NOINLINE uint32 NetWorker_ThreadLoop()
 {
     if (g_nNetWorkerRunning == 0)
@@ -953,7 +954,7 @@ extern "C" bool  g_bGlobalUseTickTime;
 extern "C" int32 g_nGlobalCurTick;
 extern "C" float g_flGlobalCurTime;
 
-// @decomp va=0x140350580 symbol=NetMsgQueue_Init status=matched name=sub_140350580 subsys=network
+// @decomp va=0x140350580 symbol=NetMsgQueue_Init status=cleaned name=NetMsgQueue_Init subsys=network
 extern "C" DECOMP_NOINLINE void NetMsgQueue_Init(NetMsgQueueRaw* self, NetMsgQueueSlot88* slots, int32 count, void* cb)
 {
     self->m_nFlags500 &= 0xFC;
@@ -974,7 +975,7 @@ extern "C" DECOMP_NOINLINE void NetMsgQueue_Init(NetMsgQueueRaw* self, NetMsgQue
     self->m_u4F0 = 0;
 }
 
-// @decomp va=0x1403500f0 symbol=NetChanPacket_Init status=matched name=sub_1403500f0 subsys=network
+// @decomp va=0x1403500f0 symbol=NetChanPacket_Init status=cleaned name=NetChanPacket_Init subsys=network
 extern "C" DECOMP_NOINLINE NetChanPacket84* NetChanPacket_Init(
     NetChanPacket84* self, void* data, uint32 arg3, uint32 len, uint32 arg5, void* unused6, uint8 flag7)
 {
@@ -992,7 +993,7 @@ extern "C" DECOMP_NOINLINE NetChanPacket84* NetChanPacket_Init(
     return self;
 }
 
-// @decomp va=0x14033dd80 symbol=ModelData_ResolveEntry status=matched name=sub_14033dd80 subsys=network
+// @decomp va=0x14033dd80 symbol=ModelData_ResolveEntry status=cleaned name=ModelData_ResolveEntry subsys=network
 extern "C" DECOMP_NOINLINE ModelDataEntry20* ModelData_ResolveEntry(ModelDataOwnerRaw* self, int32 idx)
 {
     if (!self->m_pMap10)
@@ -1016,81 +1017,81 @@ extern "C" DECOMP_NOINLINE ModelDataEntry20* ModelData_ResolveEntry(ModelDataOwn
     return reinterpret_cast<ModelDataEntry20*>(base) + mappedIdx;
 }
 
-// @decomp va=0x1402d0d80 symbol=SVC_PersistenceNotifySaved_Process status=matched name=SVC_PersistenceNotifySaved::vfunc_3 subsys=network
+// @decomp va=0x1402d0d80 symbol=SVC_PersistenceNotifySaved_Process status=cleaned name=SVC_PersistenceNotifySaved::Process subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_PersistenceNotifySaved_Process(PersistNotifyMsgRaw* self)
 {
     return self->m_pHandler18->ProcessPersistSavedE8(self);
 }
 
-// @decomp va=0x140308870 symbol=CClient_UpdateTickInterval status=matched name=CClient::vfunc_5 subsys=network
+// @decomp va=0x140308870 symbol=CClient_UpdateTickInterval status=cleaned name=CClient::UpdateTickInterval subsys=network
 extern "C" DECOMP_NOINLINE void CClient_UpdateTickInterval()
 {
     g_flClientLastTickInterval = g_flNetTickInterval;
 }
 
-// @decomp va=0x1402baf40 symbol=Net_ReportFatalError status=matched name=sub_1402baf40 subsys=network
+// @decomp va=0x1402baf40 symbol=Net_ReportFatalError status=cleaned name=Net_ReportFatalError subsys=network
 extern "C" DECOMP_NOINLINE bool Net_ReportFatalError(void* a, void* b, const char* msg)
 {
     Engine_Error(msg);
     return true;
 }
 
-// @decomp va=0x1403328b0 symbol=Party_LeaveIfActive status=matched name=sub_1403328b0 subsys=network
+// @decomp va=0x1403328b0 symbol=Party_LeaveIfActive status=cleaned name=Party_LeaveIfActive subsys=network
 extern "C" DECOMP_NOINLINE void Party_LeaveIfActive()
 {
     if (g_bPartyActive)
         Party_LeaveParty(g_PartyGlobalObj, 0);
 }
 
-// @decomp va=0x1402bf800 symbol=Net_DispatchMode2 status=matched name=sub_1402bf800 subsys=network
+// @decomp va=0x1402bf800 symbol=Net_DispatchMode2 status=cleaned name=Net_DispatchMode2 subsys=network
 extern "C" DECOMP_NOINLINE void Net_DispatchMode2(const NetModeObj418* self)
 {
     Net_DispatchMode2BF720((self->m_nMode04 == 2) ? self->m_pTarget418 : nullptr);
 }
 
-// @decomp va=0x1402c34e0 symbol=TileViewPanelEx_GetPanelClass status=matched name=vgui::TileViewPanelEx::vfunc_35 subsys=network
+// @decomp va=0x1402c34e0 symbol=TileViewPanelEx_GetPanelClass status=cleaned name=vgui::TileViewPanelEx::GetPanelClass subsys=network
 extern "C" DECOMP_NOINLINE void* TileViewPanelEx_GetPanelClass()
 {
     return VGui_LookupPanelClass(VGui_GetPanelRegistry(), "TileViewPanelEx");
 }
 
-// @decomp va=0x1402c5380 symbol=CVmtTextEntry_GetPanelClass status=matched name=CVmtTextEntry::vfunc_35 subsys=network
+// @decomp va=0x1402c5380 symbol=CVmtTextEntry_GetPanelClass status=cleaned name=CVmtTextEntry::GetPanelClass subsys=network
 extern "C" DECOMP_NOINLINE void* CVmtTextEntry_GetPanelClass()
 {
     return VGui_LookupPanelClass(VGui_GetPanelRegistry(), "CVmtTextEntry");
 }
 
-// @decomp va=0x1402c5820 symbol=CRenderTextureEditor_GetPanelClass status=matched name=CRenderTextureEditor::vfunc_35 subsys=network
+// @decomp va=0x1402c5820 symbol=CRenderTextureEditor_GetPanelClass status=cleaned name=CRenderTextureEditor::GetPanelClass subsys=network
 extern "C" DECOMP_NOINLINE void* CRenderTextureEditor_GetPanelClass()
 {
     return VGui_LookupPanelClass(VGui_GetPanelRegistry(), "CRenderTextureEditor");
 }
 
-// @decomp va=0x1402c8e80 symbol=CRenderTexturesListViewPanel_GetPanelClass status=matched name=CRenderTexturesListViewPanel::vfunc_35 subsys=network
+// @decomp va=0x1402c8e80 symbol=CRenderTexturesListViewPanel_GetPanelClass status=cleaned name=CRenderTexturesListViewPanel::GetPanelClass subsys=network
 extern "C" DECOMP_NOINLINE void* CRenderTexturesListViewPanel_GetPanelClass()
 {
     return VGui_LookupPanelClass(VGui_GetPanelRegistry(), "CRenderTexturesListViewPanel");
 }
 
-// @decomp va=0x1402ca470 symbol=CTextureListPanel_GetPanelClass status=matched name=CTextureListPanel::vfunc_35 subsys=network
+// @decomp va=0x1402ca470 symbol=CTextureListPanel_GetPanelClass status=cleaned name=CTextureListPanel::GetPanelClass subsys=network
 extern "C" DECOMP_NOINLINE void* CTextureListPanel_GetPanelClass()
 {
     return VGui_LookupPanelClass(VGui_GetPanelRegistry(), "CTextureListPanel");
 }
 
-// @decomp va=0x1402ff090 symbol=NetCallback_BindDefault status=matched name=sub_1402ff090 subsys=network
+// @decomp va=0x1402ff090 symbol=NetCallback_BindDefault status=cleaned name=NetCallback_BindDefault subsys=network
 extern "C" DECOMP_NOINLINE void NetCallback_BindDefault(uint8* self, void* a, void* b, void* c)
 {
     NetCallback_Register(self + 0x10, a, b, c, reinterpret_cast<void*>(&NetCallback_DefaultHandler));
 }
 
-// @decomp va=0x140340800 symbol=Net_AcquireLauncherAPI status=matched name=sub_140340800 subsys=network
+// @decomp va=0x140340800 symbol=Net_AcquireLauncherAPI status=cleaned name=Net_AcquireLauncherAPI subsys=network
 extern "C" DECOMP_NOINLINE void Net_AcquireLauncherAPI(void** outIface)
 {
     *outIface = CreateInterfaceInternal("VENGINE_LAUNCHER_API_VERSION004", nullptr);
 }
 
-// @decomp va=0x14032fa90 symbol=Origin_ShowInviteUI status=matched name=sub_14032fa90 subsys=network
+// @decomp va=0x14032fa90 symbol=Origin_ShowInviteUI status=cleaned name=Origin_ShowInviteUI subsys=network
 extern "C" DECOMP_NOINLINE int32 Origin_ShowInviteUI(void* user)
 {
     OriginShowInviteUISync(user, 0, 0, 0);
@@ -1098,34 +1099,34 @@ extern "C" DECOMP_NOINLINE int32 Origin_ShowInviteUI(void* user)
     return 0;
 }
 
-// @decomp va=0x1402c58e0 symbol=CRenderTextureEditor_ResetView status=matched name=CRenderTextureEditor::vfunc_110 subsys=network
+// @decomp va=0x1402c58e0 symbol=CRenderTextureEditor_ResetView status=cleaned name=CRenderTextureEditor::ResetView subsys=network
 extern "C" DECOMP_NOINLINE void CRenderTextureEditor_ResetView(IRenderTexEd838* self)
 {
     self->ResetView838();
     RenderTexEditor_Refresh(self, 0, 0);
 }
 
-// @decomp va=0x140314ed0 symbol=CVEngineServer_HasActiveMapName status=matched name=CVEngineServer::vfunc_52 subsys=network
+// @decomp va=0x140314ed0 symbol=CVEngineServer_HasActiveMapName status=cleaned name=CVEngineServer::HasActiveMapName subsys=network
 extern "C" DECOMP_NOINLINE bool CVEngineServer_HasActiveMapName()
 {
     return g_pServerDedicatedCvar->m_nValue6C != 0 && g_pszServerMapName != nullptr && *g_pszServerMapName != '\0';
 }
 
-// @decomp va=0x140330c60 symbol=Origin_QueryDefaultTestId status=matched name=sub_140330c60 subsys=network
+// @decomp va=0x140330c60 symbol=Origin_QueryDefaultTestId status=cleaned name=Origin_QueryDefaultTestId subsys=network
 extern "C" DECOMP_NOINLINE void Origin_QueryDefaultTestId()
 {
     const char* id = "1000256180110";
     Origin_QueryUserById(&id, 1);
 }
 
-// @decomp va=0x1402ccf90 symbol=CTextureListPanel_OnClose status=matched name=CTextureListPanel::vfunc_268 subsys=network
+// @decomp va=0x1402ccf90 symbol=CTextureListPanel_OnClose status=cleaned name=CTextureListPanel::OnClose subsys=network
 extern "C" DECOMP_NOINLINE void CTextureListPanel_OnClose()
 {
     g_pTexListFlagObj->SetFlag80(false);
     g_nTexListMode = 3;
 }
 
-// @decomp va=0x1402c3ed0 symbol=Panel_ClearAndPostReset status=matched name=shared_vfunc_2c3ed0 subsys=network
+// @decomp va=0x1402c3ed0 symbol=Panel_ClearAndPostReset status=cleaned name=Panel_ClearAndPostReset subsys=network
 extern "C" DECOMP_NOINLINE void Panel_ClearAndPostReset(IPanelReset240* self)
 {
     self->ClearState240(0, 0);
@@ -1133,7 +1134,7 @@ extern "C" DECOMP_NOINLINE void Panel_ClearAndPostReset(IPanelReset240* self)
 }
 
 #pragma float_control(precise, on)
-// @decomp va=0x1402d9c40 symbol=Client_GetGlobalTickTime status=matched name=sub_1402d9c40 subsys=network
+// @decomp va=0x1402d9c40 symbol=Client_GetGlobalTickTime status=cleaned name=Client_GetGlobalTickTime subsys=network
 extern "C" DECOMP_NOINLINE float Client_GetGlobalTickTime()
 {
     if (g_bGlobalUseTickTime)
@@ -1141,7 +1142,7 @@ extern "C" DECOMP_NOINLINE float Client_GetGlobalTickTime()
     return g_flGlobalCurTime;
 }
 
-// @decomp va=0x1402d9c70 symbol=Client_GetInstanceTickTime status=matched name=sub_1402d9c70 subsys=network
+// @decomp va=0x1402d9c70 symbol=Client_GetInstanceTickTime status=cleaned name=Client_GetInstanceTickTime subsys=network
 extern "C" DECOMP_NOINLINE float Client_GetInstanceTickTime(const ClientTimeStateRaw* self)
 {
     if (self->m_bUseTick18CB8)

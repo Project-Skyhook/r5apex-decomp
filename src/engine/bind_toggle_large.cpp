@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Source Engine: Implements the bind_toggle console command argument handler.
 #include "tier0/platform.h"
 
 namespace
@@ -17,7 +18,7 @@ extern "C" u8 g_commandLock_15FA75EB8[];
 extern "C" u8 g_commands_15FA82B10[];
 extern "C" void AddText_14046EDF0(void*, const char*, int, int);
 
-// @decomp va=0x14020d2d0 symbol=BindToggle_14020D2D0 status=matched name=sub_14020d2d0 subsys=engine_core
+// @decomp va=0x14020d2d0 symbol=BindToggle_14020D2D0 status=cleaned name=BindToggle subsys=engine_core
 extern "C" DECOMP_NOINLINE void BindToggle_14020D2D0(const Arguments* args)
 {
     if (args->argc > 2)

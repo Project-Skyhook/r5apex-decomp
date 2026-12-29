@@ -1,3 +1,4 @@
+// Source Engine filesystem: InitializeFrequencyWeights implementation.
 #include "tier0/platform.h"
 
 namespace {
@@ -14,7 +15,7 @@ struct Weights {
 }
 extern "C" bool BuildTable_14037C6E0(Weights*);
 
-// @decomp va=0x14037c620 symbol=InitializeFrequencyWeights_37C620 status=matched name=sub_14037c620 subsys=files_and_rpak
+// @decomp va=0x14037c620 symbol=InitializeFrequencyWeights_37C620 status=cleaned name=InitializeFrequencyWeights subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool InitializeFrequencyWeights_37C620(Weights* table)
 {
     if (table->count)

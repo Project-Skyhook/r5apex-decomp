@@ -1,4 +1,5 @@
 // @decomp-flags /EHa
+// Source Engine networksystem: NetworkVector::Vector destructor releasing owned buffer elements.
 #include "tier0/platform.h"
 
 namespace NetworkVector
@@ -41,7 +42,7 @@ struct Vector
     DECOMP_NOINLINE ~Vector();
 };
 
-// @decomp va=0x1403454f0 symbol=??1Vector@NetworkVector@@QEAA@XZ status=matched name=NetworkVector::~Vector subsys=network
+// @decomp va=0x1403454f0 symbol=??1Vector@NetworkVector@@QEAA@XZ status=cleaned name=NetworkVector::~Vector subsys=network
 Vector::~Vector()
 {
     count = 0;

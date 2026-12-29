@@ -1,3 +1,4 @@
+// Source Engine tier1: PeekLineLength implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -52,7 +53,7 @@ static FORCEINLINE bool CheckPeek(Buffer* b, ptrdiff_t offset, ptrdiff_t& size)
     return size != 0;
 }
 
-// @decomp va=0x14047e0e0 symbol=PeekLineLength_14047E0E0 status=matched name=sub_14047e0e0 subsys=engine_core
+// @decomp va=0x14047e0e0 symbol=PeekLineLength_14047E0E0 status=cleaned name=PeekLineLength subsys=engine_core
 extern "C" DECOMP_NOINLINE ptrdiff_t PeekLineLength_14047E0E0(Buffer* b)
 {
     if (b->error)

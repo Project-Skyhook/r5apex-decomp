@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine networksystem: net stream init, Stryder stitch request, adjustor thunks, and sequence lookups.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -41,7 +42,7 @@ extern "C" void NetStream_CbA();
 extern "C" void NetStream_CbB();
 
 // 1. 0x140350490 NetStream_InitContext (170B)
-// @decomp va=0x140350490 symbol=NetStream_InitContext status=matched name=sub_140350490 subsys=network
+// @decomp va=0x140350490 symbol=NetStream_InitContext status=cleaned name=NetStream_InitContext subsys=network
 extern "C" DECOMP_NOINLINE NetStreamInitNet2* NetStream_InitContext(
     NetStreamInitNet2* self, void* p40, int32 n78, void* p70, void* pFn68)
 {
@@ -104,7 +105,7 @@ extern "C" void        Net3_BufPrintf(NetJsonBuf3* buf, const char* fmt, ...);
 extern "C" void        Net3_JsonWriteStr(NetJsonBuf3* buf, const char* key, const char* val);
 extern "C" const char* Net3_GetPlatformStr();
 
-// @decomp va=0x1402479e0 symbol=Stryder_StitchRequest status=matched name=Stryder_StitchRequest subsys=network
+// @decomp va=0x1402479e0 symbol=Stryder_StitchRequest status=cleaned name=Stryder_StitchRequest subsys=network
 extern "C" DECOMP_NOINLINE void Stryder_StitchRequest(NetJsonBuf3* buf)
 {
     const char* plat = Net3_GetPlatformStr();
@@ -173,9 +174,9 @@ public:
 DECOMP_NOINLINE void CClientStateMI::v0() { ClientState_DtorImpl(this); }
 CClientStateMI g_ClientStateMI_Force;
 
-// @decomp va=0x1402da09c symbol=?v0@CClientStateMI@@W7EAAXXZ status=matched name=CClientState::vfunc_0 subsys=network
-// @decomp va=0x1402da0a8 symbol=?v0@CClientStateMI@@WBA@EAAXXZ status=matched name=CClientState::vfunc_0 subsys=network
-// @decomp va=0x1402da0b4 symbol=?v0@CClientStateMI@@WBI@EAAXXZ status=matched name=CClientState::vfunc_0 subsys=network
+// @decomp va=0x1402da09c symbol=?v0@CClientStateMI@@W7EAAXXZ status=cleaned name=CClientStateMI::v0_adj8 subsys=network
+// @decomp va=0x1402da0a8 symbol=?v0@CClientStateMI@@WBA@EAAXXZ status=cleaned name=CClientStateMI::v0_adj16 subsys=network
+// @decomp va=0x1402da0b4 symbol=?v0@CClientStateMI@@WBI@EAAXXZ status=cleaned name=CClientStateMI::v0_adj24 subsys=network
 
 class IClObjB0 { public: virtual void v0() = 0; };
 class IClObjB1 { public: virtual void v0() = 0; };
@@ -188,7 +189,7 @@ public:
 DECOMP_NOINLINE void CClientObjMI::v0() { ClientObj_DtorImpl(this); }
 CClientObjMI g_ClientObjMI_Force;
 
-// @decomp va=0x140316a98 symbol=?v0@CClientObjMI@@W7EAAXXZ status=matched name=CClient::vfunc_0 subsys=network
+// @decomp va=0x140316a98 symbol=?v0@CClientObjMI@@W7EAAXXZ status=cleaned name=CClientObjMI::v0_adj8 subsys=network
 
 // 7. 0x140313d40 CVEngineServer::vfunc_1 (35B)
 class IMapValidatorNet2
@@ -199,7 +200,7 @@ public:
     virtual bool IsMapValid88(const char* name, int32 flags) = 0; // +0x88
 };
 extern "C" uint8 g_MapValidatorNet2Raw[16];
-// @decomp va=0x140313d40 symbol=CVEngineServer_IsMapValid status=matched name=CVEngineServer::vfunc_1 subsys=network
+// @decomp va=0x140313d40 symbol=CVEngineServer_IsMapValid status=cleaned name=CVEngineServer::IsMapValid subsys=network
 extern "C" DECOMP_NOINLINE int32 CVEngineServer_IsMapValid(void* self, const char* mapName)
 {
     (void)self;
@@ -250,7 +251,7 @@ struct NetMdlWrap_N2
     NetMdlExt_N2* pExt10;
 };
 
-// @decomp va=0x14033de70 symbol=NetMdl_GetSeqVal70 status=matched name=sub_14033de70 subsys=network
+// @decomp va=0x14033de70 symbol=NetMdl_GetSeqVal70 status=cleaned name=NetMdl_GetSeqVal70 subsys=network
 extern "C" DECOMP_NOINLINE int32 NetMdl_GetSeqVal70(NetMdlWrap_N2* self, uint32 idx)
 {
     NetMdlExt_N2* ext = self->pExt10;
@@ -272,7 +273,7 @@ extern "C" DECOMP_NOINLINE int32 NetMdl_GetSeqVal70(NetMdlWrap_N2* self, uint32 
     return seq->nVal70;
 }
 
-// @decomp va=0x14033dee0 symbol=NetMdl_GetSeqVal74 status=matched name=sub_14033dee0 subsys=network
+// @decomp va=0x14033dee0 symbol=NetMdl_GetSeqVal74 status=cleaned name=NetMdl_GetSeqVal74 subsys=network
 extern "C" DECOMP_NOINLINE int32 NetMdl_GetSeqVal74(NetMdlWrap_N2* self, uint32 idx)
 {
     NetMdlExt_N2* ext = self->pExt10;

@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_PushTable implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -12,7 +13,7 @@ struct Script
 extern "C" void PushObject_141065150(VM*, Value);
 }
 
-// @decomp va=0x141056a10 symbol=Miles_PushTable_141056A10 status=matched name=sub_141056a10 subsys=audio_and_miles
+// @decomp va=0x141056a10 symbol=Miles_PushTable_141056A10 status=cleaned name=Miles_PushTable subsys=audio_and_miles
 extern "C" __declspec(noinline) bool Miles_PushTable_141056A10(Script* self, const Value* table)
 {
     if (!table)

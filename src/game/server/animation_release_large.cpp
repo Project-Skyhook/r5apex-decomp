@@ -1,3 +1,4 @@
+// Server animating entity animation state release helper.
 // @decomp-flags /volatile:iso
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -44,7 +45,7 @@ extern "C" void Finish_140B447C0(u8*);
 }
 using namespace ServerAnimationRelease;
 
-// @decomp va=0x140cc9420 symbol=ReleaseAnimationState_140CC9420 status=matched name=sub_140cc9420 subsys=server_and_world
+// @decomp va=0x140cc9420 symbol=ReleaseAnimationState_140CC9420 status=cleaned name=ReleaseAnimationState subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ReleaseAnimationState_140CC9420(u8* entity)
 {
     Set(entity, 0xdc0, u8(0));

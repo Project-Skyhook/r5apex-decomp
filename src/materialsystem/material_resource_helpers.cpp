@@ -1,26 +1,27 @@
 // @decomp-flags /d2SSAOptimizer-
+// Material resource refcount, hardware config, texture, and token copy helpers
 #include "tier0/platform.h"
 #include <intrin.h>
 
-// @decomp va=0x140401900 symbol=Resource_AddRef status=matched name=shared_vfunc_401900 subsys=rendering
+// @decomp va=0x140401900 symbol=Resource_AddRef status=cleaned name=Resource_AddRef subsys=rendering
 extern "C" DECOMP_NOINLINE void Resource_AddRef(u8* self)
 {
     _InterlockedIncrement(reinterpret_cast<volatile long*>(self + 8));
 }
 
-// @decomp va=0x140416890 symbol=HardwareConfig_IsModeOne status=matched name=HardwareConfigDX11::vfunc_28 subsys=rendering
+// @decomp va=0x140416890 symbol=HardwareConfig_IsModeOne status=cleaned name=HardwareConfigDX11::vfunc_28 subsys=rendering
 extern "C" DECOMP_NOINLINE bool HardwareConfig_IsModeOne(void*, int mode)
 {
     return mode == 1;
 }
 
-// @decomp va=0x1403d55a0 symbol=Texture_GetPrimary status=matched name=shared_vfunc_3d55a0 subsys=rendering
+// @decomp va=0x1403d55a0 symbol=Texture_GetPrimary status=cleaned name=Texture_GetPrimary subsys=rendering
 extern "C" DECOMP_NOINLINE void* Texture_GetPrimary(void* self, int index)
 {
     return index == 0 ? self : nullptr;
 }
 
-// @decomp va=0x140425e00 symbol=VisQuery_ResetSlot status=matched name=VisQuery::CShader::vfunc_11 subsys=rendering
+// @decomp va=0x140425e00 symbol=VisQuery_ResetSlot status=cleaned name=VisQuery::CShader::vfunc_11 subsys=rendering
 extern "C" DECOMP_NOINLINE void VisQuery_ResetSlot(void*, void*, void** slots)
 {
     slots[1] = nullptr;
@@ -28,7 +29,7 @@ extern "C" DECOMP_NOINLINE void VisQuery_ResetSlot(void*, void*, void** slots)
 
 extern "C" void ReleaseTexture_1403E6620(void*);
 
-// @decomp va=0x1403d5610 symbol=HandleTexture_ReleaseIfUnused status=matched name=CReferenceToHandleTexture::vfunc_30 subsys=rendering
+// @decomp va=0x1403d5610 symbol=HandleTexture_ReleaseIfUnused status=cleaned name=CReferenceToHandleTexture::vfunc_30 subsys=rendering
 extern "C" DECOMP_NOINLINE void HandleTexture_ReleaseIfUnused(u8* self)
 {
     if (*reinterpret_cast<int*>(self + 0x14) <= 0)
@@ -37,7 +38,7 @@ extern "C" DECOMP_NOINLINE void HandleTexture_ReleaseIfUnused(u8* self)
 
 extern u64 g_token_16721D310;
 
-// @decomp va=0x14043a1e0 symbol=Render_CopyToken status=matched name=sub_14043a1e0 subsys=rendering
+// @decomp va=0x14043a1e0 symbol=Render_CopyToken status=cleaned name=Render_CopyToken subsys=rendering
 extern "C" DECOMP_NOINLINE void Render_CopyToken(u64* out)
 {
     *out = g_token_16721D310;
@@ -46,7 +47,7 @@ extern "C" DECOMP_NOINLINE void Render_CopyToken(u64* out)
 struct State { struct Ops { void* pad[3]; u32 (*flags)(State*); }* table; };
 struct Material { struct Ops { void* pad[138]; State* (*state)(Material*); }* table; };
 
-// @decomp va=0x1403ab380 symbol=Material_TestFlag status=matched name=CMaterial::vfunc_45 subsys=files_and_rpak
+// @decomp va=0x1403ab380 symbol=Material_TestFlag status=cleaned name=CMaterial::vfunc_45 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_TestFlag(Material* self)
 {
     auto state = self->table->state(self);

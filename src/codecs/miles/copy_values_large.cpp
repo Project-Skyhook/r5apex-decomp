@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_CopyValues implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -17,7 +18,7 @@ extern "C" u64 Total_14D4F38F8;
 struct Array { int context; Value* values; u32 count, capacity; };
 }
 
-// @decomp va=0x1410675e0 symbol=Miles_CopyValues_1410675E0 status=matched name=sub_1410675e0 subsys=audio_and_miles
+// @decomp va=0x1410675e0 symbol=Miles_CopyValues_1410675E0 status=cleaned name=Miles_CopyValues subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_CopyValues_1410675E0(Array* self, const Array* source)
 {
     for (u32 i = 0; i < self->count; ++i)

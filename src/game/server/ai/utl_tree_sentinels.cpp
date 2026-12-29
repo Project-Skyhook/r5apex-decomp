@@ -1,3 +1,4 @@
+// Server AI balanced tree sentinel link initialization.
 // @decomp-flags /GA
 #include "tier1/utl_tree_ops.h"
 #include <intrin.h>
@@ -23,7 +24,7 @@ struct TreeSentinel
 };
 }
 
-// @decomp va=0x140f3f8a0 symbol=TreeLinks_140F3F8A0 status=matched name=sub_140f3f8a0 subsys=ai_and_nav
+// @decomp va=0x140f3f8a0 symbol=TreeLinks_140F3F8A0 status=cleaned name=TreeLinks subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE RBNode<u8, 24>* TreeLinks_140F3F8A0(CUtlRBTree<u8, 24>* tree, u8 index)
 {
     static TreeSentinel<u8> invalid;

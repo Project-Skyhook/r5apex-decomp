@@ -1,4 +1,5 @@
 // @decomp-flags /Os
+// CMatQueuedRenderContext multi-argument command queue enqueuers
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>
@@ -345,7 +346,7 @@ extern "C" DECOMP_NOINLINE void MatQueue_1403B7E20(Context* self, u32 a, u32 b)
     Commit_1403DF1B0(sizeof(Command));
 }
 
-// @decomp va=0x1403b7f40 symbol=MatQueue_1403B7F40 status=matched name=CMatQueuedRenderContext::vfunc_50 subsys=files_and_rpak
+// @decomp va=0x1403b7f40 symbol=MatQueue_1403B7F40 status=cleaned name=CMatQueuedRenderContext::vfunc_50 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void MatQueue_1403B7F40(Context* self, void* a, int b)
 {
     struct Command

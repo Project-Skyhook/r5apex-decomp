@@ -1,3 +1,4 @@
+// Server AI navigator mode setter.
 // @decomp-flags /volatile:iso
 #include "tier0/platform.h"
 
@@ -52,7 +53,7 @@ static FORCEINLINE void Change(u32* flags, u32 value)
 }
 using namespace AINavMode;
 
-// @decomp va=0x140f11590 symbol=AI_SetNavMode_140F11590 status=matched name=sub_140f11590 subsys=ai_and_nav
+// @decomp va=0x140f11590 symbol=AI_SetNavMode_140F11590 status=cleaned name=AI_SetNavMode subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_SetNavMode_140F11590(Navigator* self, int mode)
 {
     self->mode = mode;

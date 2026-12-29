@@ -1,3 +1,4 @@
+// Source Engine: Synchronizes networked weapon owner references with change notifications.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -56,7 +57,7 @@ using IsPlayerFn = bool (*)(u8*);
 extern "C" void Reset_140C2F740(u8*);
 extern "C" void SetOwnerField_140CCB730(u8*, int);
 
-// @decomp va=0x140f93800 symbol=Weapon_SyncOwner_140F93800 status=matched name=sub_140f93800 subsys=weapons_and_combat
+// @decomp va=0x140f93800 symbol=Weapon_SyncOwner_140F93800 status=cleaned name=Weapon_SyncOwner subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_SyncOwner_140F93800(u8* self)
 {
     if (Field<int>(self, 0x4c4) != 1)

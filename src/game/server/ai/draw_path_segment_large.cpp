@@ -1,3 +1,4 @@
+// Server AI navigation path segment debug draw helper.
 namespace AIDraw
 {
 struct Vector { float x, y, z; };
@@ -30,7 +31,7 @@ static __forceinline void DrawMarker(void* self, const Point& pt, const Color& c
 }
 using namespace AIDraw;
 
-// @decomp va=0x140f31e90 symbol=AI_DrawPathSegment_140F31E90 status=matched name=sub_140f31e90 subsys=ai_and_nav
+// @decomp va=0x140f31e90 symbol=AI_DrawPathSegment_140F31E90 status=cleaned name=AI_DrawPathSegment subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_DrawPathSegment_140F31E90(void* self, const Vector& start, const Vector& middle, const Vector& end, const Point& from, const Point& to, unsigned char index)
 {
     const Color& color = colors_142854750[index];

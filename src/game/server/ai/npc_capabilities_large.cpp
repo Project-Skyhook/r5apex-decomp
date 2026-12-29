@@ -1,3 +1,4 @@
+// Server AI NPC capability application and target capability checks.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -47,7 +48,7 @@ static FORCEINLINE void SetOption(NPC* self, bool enabled, u32 mask)
 }
 using namespace AINPCCapabilities;
 
-// @decomp va=0x140e989f0 symbol=AI_ApplyCapabilities_140E989F0 status=matched name=sub_140e989f0 subsys=ai_and_nav
+// @decomp va=0x140e989f0 symbol=AI_ApplyCapabilities_140E989F0 status=cleaned name=AI_ApplyCapabilities subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ApplyCapabilities_140E989F0(NPC* self)
 {
     auto& settings = settings_165E4B850[self->type];
@@ -76,7 +77,7 @@ extern "C" DECOMP_NOINLINE void AI_ApplyCapabilities_140E989F0(NPC* self)
         self->capabilities &= ~0x400u;
 }
 
-// @decomp va=0x140ea3ba0 symbol=AI_CheckTargetCapabilities_140EA3BA0 status=matched name=sub_140ea3ba0 subsys=ai_and_nav
+// @decomp va=0x140ea3ba0 symbol=AI_CheckTargetCapabilities_140EA3BA0 status=cleaned name=AI_CheckTargetCapabilities subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_CheckTargetCapabilities_140EA3BA0(NPC* self)
 {
     NPC* target = self->target;

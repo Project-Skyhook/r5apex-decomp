@@ -1,3 +1,4 @@
+// Source Engine: Copies an indexed client record entry when its identifier matches.
 #include "tier0/platform.h"
 
 namespace
@@ -28,7 +29,7 @@ extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(void*);
 extern "C" void* g_lock_14C063640;
 extern "C" Table g_table_1670FD9D0;
 
-// @decomp va=0x140200ee0 symbol=EngineClient_CopyRecord status=matched name=CEngineClient::vfunc_434 subsys=engine_core
+// @decomp va=0x140200ee0 symbol=EngineClient_CopyRecord status=cleaned name=CEngineClient::vfunc_434 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool EngineClient_CopyRecord(void*, int index, int id, Record* out)
 {
     AcquireSRWLockExclusive(&g_lock_14C063640);

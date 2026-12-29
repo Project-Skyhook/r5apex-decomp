@@ -1,3 +1,4 @@
+// SQInstance metamethod lookup routine
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -16,7 +17,7 @@ struct Instance
 };
 }
 
-// @decomp va=0x1410687f0 symbol=SQInstance_GetMetaMethod_1410687F0 status=matched name=SQInstance::GetMetaMethod subsys=audio_and_miles
+// @decomp va=0x1410687f0 symbol=SQInstance_GetMetaMethod_1410687F0 status=cleaned name=SQInstance::GetMetaMethod subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE bool SQInstance_GetMetaMethod_1410687F0(MetaMethod::Instance* self, VM*, unsigned method, Value* result)
 {
     auto* cls = static_cast<volatile MetaMethod::Instance*>(self)->cls;

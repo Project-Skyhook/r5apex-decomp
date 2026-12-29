@@ -1,3 +1,4 @@
+// Source Engine filesystem: CFileSystem_Stdio::GetOptimalIoConstraints implementation.
 #include "tier0/platform.h"
 
 namespace FileAlignment {
@@ -22,7 +23,7 @@ extern "C" u64 SectorSize_14038CEB0(Handle*);
 }
 using namespace FileAlignment;
 
-// @decomp va=0x14038dda0 symbol=FileSystem_GetOptimalIoConstraints_38DDA0 status=matched name=CFileSystem_Stdio::vfunc_69 subsys=files_and_rpak
+// @decomp va=0x14038dda0 symbol=FileSystem_GetOptimalIoConstraints_38DDA0 status=cleaned name=CFileSystem_Stdio::GetOptimalIoConstraints subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool FileSystem_GetOptimalIoConstraints_38DDA0(void*, Handle* file, u64* offset, u64* size, u64* buffer)
 {
     u64 alignment;

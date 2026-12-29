@@ -1,3 +1,4 @@
+// Source Engine filesystem: CMatQueuedRenderContext::QueueFloats implementation.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -47,7 +48,7 @@ struct Command
 };
 }
 
-// @decomp va=0x1403b98f0 symbol=QueueFloats_1403B98F0 status=matched name=CMatQueuedRenderContext::vfunc_174 subsys=files_and_rpak
+// @decomp va=0x1403b98f0 symbol=QueueFloats_1403B98F0 status=cleaned name=CMatQueuedRenderContext::QueueFloats subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueFloats_1403B98F0(Context*, float a, float b, float c, float d, float e)
 {
 

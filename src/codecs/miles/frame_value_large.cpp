@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_StoreStackValue implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -30,7 +31,7 @@ static FORCEINLINE void Store(Value& dest, const Value& source)
 }
 }
 
-// @decomp va=0x141066510 symbol=Miles_StoreStackValue_141066510 status=matched name=sub_141066510 subsys=audio_and_miles
+// @decomp va=0x141066510 symbol=Miles_StoreStackValue_141066510 status=cleaned name=Miles_StoreStackValue subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_StoreStackValue_141066510(VM* vm, int index)
 {
     Value& source = vm->stack[vm->top - 1];

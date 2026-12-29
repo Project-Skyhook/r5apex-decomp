@@ -1,3 +1,4 @@
+// Source Engine: Allocates aligned raw byte storage through the engine allocator.
 #include "tier0/platform.h"
 
 namespace
@@ -25,7 +26,7 @@ FORCEINLINE Allocator* GetAllocator()
 extern "C" __declspec(noreturn) void InvalidParameter_1411BABF4();
 }
 
-// @decomp va=0x1401e1650 symbol=AllocateAlignedBytes_1401E1650 status=matched name=sub_1401e1650 subsys=engine_core
+// @decomp va=0x1401e1650 symbol=AllocateAlignedBytes_1401E1650 status=cleaned name=AllocateAlignedBytes subsys=engine_core
 extern "C" DECOMP_NOINLINE void* AllocateAlignedBytes_1401E1650(size_t bytes)
 {
     if (bytes >= 4096)

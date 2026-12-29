@@ -1,3 +1,4 @@
+// Source Engine: Traverses linked weapon entity handle chains to resolve attached targets.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -69,13 +70,13 @@ static FORCEINLINE void* Find(u32 link)
 }
 }
 
-// @decomp va=0x140a23560 symbol=WeaponField_FindFirst status=matched name=sub_140a23560 subsys=weapons_and_combat
+// @decomp va=0x140a23560 symbol=WeaponField_FindFirst status=cleaned name=WeaponField_FindFirst subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* WeaponField_FindFirst(Entity* self)
 {
     return Find(self->first);
 }
 
-// @decomp va=0x140a23650 symbol=WeaponField_FindSecond status=matched name=sub_140a23650 subsys=weapons_and_combat
+// @decomp va=0x140a23650 symbol=WeaponField_FindSecond status=cleaned name=WeaponField_FindSecond subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* WeaponField_FindSecond(Entity* self)
 {
     return Find(self->second);

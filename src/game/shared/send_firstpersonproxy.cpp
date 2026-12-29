@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine: Initializes the DT_FirstPersonProxy server send table.
 #include "tier0/platform.h"
 
 namespace Send_DT_FirstPersonProxy
@@ -171,7 +172,7 @@ extern "C" Table SendTable_1427C6620;
 }
 using namespace Send_DT_FirstPersonProxy;
 
-// @decomp va=0x140f926d0 symbol=SendInit_DT_FirstPersonProxy status=matched name=sub_140f926d0 subsys=weapons_and_combat
+// @decomp va=0x140f926d0 symbol=SendInit_DT_FirstPersonProxy status=cleaned name=SendInit_DT_FirstPersonProxy subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_FirstPersonProxy()
 {
     static Property props[] = {

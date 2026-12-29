@@ -1,6 +1,7 @@
+// Source Engine: Script getter returning the maximum of two weapon attack timer floats.
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;
-// @decomp va=0x141024640 symbol=ScriptWeapon_141024640 status=matched name=sub_141024640 subsys=weapons_and_combat
+// @decomp va=0x141024640 symbol=ScriptWeapon_141024640 status=cleaned name=ScriptWeapon_GetMaxAttackTime subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptWeapon_141024640(VM* vm)
 {
     void* receiver;

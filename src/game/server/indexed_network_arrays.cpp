@@ -1,3 +1,4 @@
+// Server indexed networked array element setters.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -43,7 +44,7 @@ static FORCEINLINE void SetElement(u8* entity, int index, int& value)
 }
 using namespace IndexedNetworkArrays;
 
-// @decomp va=0x140c03680 symbol=SetNetworkElement_140C03680 status=matched name=sub_140c03680 subsys=server_and_world
+// @decomp va=0x140c03680 symbol=SetNetworkElement_140C03680 status=cleaned name=SetNetworkElement subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetNetworkElement_140C03680(u8* entity, int index, float value)
 {
     if (unsigned(index) <= 12)
@@ -61,13 +62,13 @@ extern "C" DECOMP_NOINLINE void SetNetworkElement_140C03680(u8* entity, int inde
         Warn_1408DDB70("Given index %d is not in range [0,%d).\n", index, 13);
 }
 
-// @decomp va=0x140c03700 symbol=SetNetworkElement_140C03700 status=matched name=sub_140c03700 subsys=server_and_world
+// @decomp va=0x140c03700 symbol=SetNetworkElement_140C03700 status=cleaned name=SetNetworkElement subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetNetworkElement_140C03700(u8* entity, int index, int value)
 {
     SetElement<0xc50, 13>(entity, index, value);
 }
 
-// @decomp va=0x140c03770 symbol=SetNetworkElement_140C03770 status=matched name=sub_140c03770 subsys=server_and_world
+// @decomp va=0x140c03770 symbol=SetNetworkElement_140C03770 status=cleaned name=SetNetworkElement subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetNetworkElement_140C03770(u8* entity, int index, float value)
 {
     if (unsigned(index) <= 12)

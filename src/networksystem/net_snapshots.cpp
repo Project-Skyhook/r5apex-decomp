@@ -1,3 +1,4 @@
+// Source Engine networksystem: snapshot/relay helpers, CVEngineServer queries, movie capture, and presence updates.
 #include "tier0/platform.h"
 
 #include <cstring>
@@ -278,7 +279,7 @@ extern "C" void __fastcall BfRead_ServerTick(void* buf, void* dst);
 // Verified Exact Matches (9 funcs = 676 B)
 // ============================================================================
 
-// @decomp va=0x1402b91c0 symbol=Net_BlendRGB888 status=matched name=sub_1402b91c0 subsys=network
+// @decomp va=0x1402b91c0 symbol=Net_BlendRGB888 status=cleaned name=Net_BlendRGB888 subsys=network
 extern "C" DECOMP_NOINLINE void Net_BlendRGB888(int32 c0, int32 c1, uint8 alpha, uint32* outColor)
 {
     int32 a = alpha;
@@ -289,7 +290,7 @@ extern "C" DECOMP_NOINLINE void Net_BlendRGB888(int32 c0, int32 c1, uint8 alpha,
     *outColor = (uint32)((((r << 8) | g) << 8) | b);
 }
 
-// @decomp va=0x14034cde0 symbol=NetRelay_QueueConnect status=matched name=sub_14034cde0 subsys=network
+// @decomp va=0x14034cde0 symbol=NetRelay_QueueConnect status=cleaned name=NetRelay_QueueConnect subsys=network
 extern "C" DECOMP_NOINLINE void NetRelay_QueueConnect(
     const char* host, uint16 port, const char* tag, int32 mode, const char* extra, const char* token)
 {
@@ -306,7 +307,7 @@ extern "C" DECOMP_NOINLINE void NetRelay_QueueConnect(
     g_NetRelayQueue.m_nReady = 1;
 }
 
-// @decomp va=0x1402d9d90 symbol=NetClient_BindAssetSlot status=matched name=sub_1402d9d90 subsys=network
+// @decomp va=0x1402d9d90 symbol=NetClient_BindAssetSlot status=cleaned name=NetClient_BindAssetSlot subsys=network
 extern "C" DECOMP_NOINLINE void NetClient_BindAssetSlot(uint8* self, int32 idx, const char* name)
 {
     uint8* slot = self + (int64)idx * 16;
@@ -318,7 +319,7 @@ extern "C" DECOMP_NOINLINE void NetClient_BindAssetSlot(uint8* self, int32 idx, 
         *reinterpret_cast<uint32*>(slot + 0x24A18) = flags & 7u;
 }
 
-// @decomp va=0x14033de30 symbol=NetTable_LookupRemap status=matched name=sub_14033de30 subsys=network
+// @decomp va=0x14033de30 symbol=NetTable_LookupRemap status=cleaned name=NetTable_LookupRemap subsys=network
 extern "C" DECOMP_NOINLINE int32 NetTable_LookupRemap(const uint8* self, int32 tableIdx, int32 elemIdx)
 {
     const uint8* remote = *reinterpret_cast<const uint8* const*>(self + 0x10);
@@ -333,7 +334,7 @@ extern "C" DECOMP_NOINLINE int32 NetTable_LookupRemap(const uint8* self, int32 t
     return remap[elemIdx];
 }
 
-// @decomp va=0x140314d30 symbol=CVEngineServer_CountInactiveClients status=matched name=CVEngineServer::vfunc_46 subsys=network
+// @decomp va=0x140314d30 symbol=CVEngineServer_CountInactiveClients status=cleaned name=CVEngineServer::CountInactiveClients subsys=network
 extern "C" DECOMP_NOINLINE int32 CVEngineServer_CountInactiveClients()
 {
     int32 total = g_nMaxClientSlots;
@@ -352,7 +353,7 @@ extern "C" DECOMP_NOINLINE int32 CVEngineServer_CountInactiveClients()
     return total - active;
 }
 
-// @decomp va=0x1402f2630 symbol=NetVM_DispatchAspect status=matched name=sub_1402f2630 subsys=network
+// @decomp va=0x1402f2630 symbol=NetVM_DispatchAspect status=cleaned name=NetVM_DispatchAspect subsys=network
 extern "C" DECOMP_NOINLINE void NetVM_DispatchAspect(uint8* self)
 {
     const uint8* exec = *reinterpret_cast<const uint8**>(self + 0x18);
@@ -363,19 +364,19 @@ extern "C" DECOMP_NOINLINE void NetVM_DispatchAspect(uint8* self)
     fn(self);
 }
 
-// @decomp va=0x1402c23c0 symbol=Net_ToggleDebugFlag status=matched name=sub_1402c23c0 subsys=network
+// @decomp va=0x1402c23c0 symbol=Net_ToggleDebugFlag status=cleaned name=Net_ToggleDebugFlag subsys=network
 extern "C" DECOMP_NOINLINE void Net_ToggleDebugFlag()
 {
     g_bNetDebugFlag = (g_bNetDebugFlag == 0);
 }
 
-// @decomp va=0x140315280 symbol=CVEngineServer_IsCvarA status=matched name=CVEngineServer::vfunc_125 subsys=network
+// @decomp va=0x140315280 symbol=CVEngineServer_IsCvarA status=cleaned name=CVEngineServer::IsCvarA subsys=network
 extern "C" DECOMP_NOINLINE bool CVEngineServer_IsCvarA()
 {
     return g_pCvarNetA->val != 0;
 }
 
-// @decomp va=0x140315820 symbol=CVEngineServer_IsCvarB status=matched name=CVEngineServer::vfunc_107 subsys=network
+// @decomp va=0x140315820 symbol=CVEngineServer_IsCvarB status=cleaned name=CVEngineServer::IsCvarB subsys=network
 extern "C" DECOMP_NOINLINE bool CVEngineServer_IsCvarB()
 {
     return g_pCvarNetB->val != 0;
@@ -680,7 +681,7 @@ extern "C" void __fastcall BatchC_NetSignonFill(int32 zero, void* msg);
 extern "C" void __fastcall BatchC_SendNetMsg(void* cl, void* msg, bool a, bool b, bool c);
 extern "C" void* g_BatchC_SignonVtbl;
 
-// @decomp va=0x14034c070 symbol=NetRelay_ResetAllState status=matched name=sub_14034c070 subsys=network
+// @decomp va=0x14034c070 symbol=NetRelay_ResetAllState status=cleaned name=NetRelay_ResetAllState subsys=network
 extern "C" DECOMP_NOINLINE void NetRelay_ResetAllState()
 {
     uint32 t = BatchC_PlatMSTime();
@@ -699,7 +700,7 @@ extern "C" DECOMP_NOINLINE void NetRelay_ResetAllState()
     BatchC_ClearPeerTable();
 }
 
-// @decomp va=0x1402d66b0 symbol=CClientState_Disconnect status=matched name=CClientState::vfunc_3 subsys=network
+// @decomp va=0x1402d66b0 symbol=CClientState_Disconnect status=cleaned name=CClientState::Disconnect subsys=network
 extern "C" DECOMP_NOINLINE void CClientState_Disconnect(uint8* self, const char* reason)
 {
     if (*reinterpret_cast<int32*>(self + 0x98) <= 0)
@@ -916,7 +917,7 @@ extern "C" int32 g_nBatchG_PoolGlobalCount;
 extern "C" IBatchG_StrTbl70* g_pBatchG_InfoTable;
 extern "C" IBatchG_StrTblContainer* g_pBatchG_TableMgr;
 
-// @decomp va=0x14032ede0 symbol=NetMatch_OnConfigOption status=matched name=sub_14032ede0 subsys=network
+// @decomp va=0x14032ede0 symbol=NetMatch_OnConfigOption status=cleaned name=NetMatch_OnConfigOption subsys=network
 extern "C" DECOMP_NOINLINE int32 NetMatch_OnConfigOption(void* ctx, const char** pVal, void* unused, int32 err)
 {
     (void)unused;
@@ -945,7 +946,7 @@ extern "C" DECOMP_NOINLINE int32 NetMatch_OnConfigOption(void* ctx, const char**
     return 0;
 }
 
-// @decomp va=0x1402bf720 symbol=Net_StartMovieCapture status=matched name=sub_1402bf720 subsys=network
+// @decomp va=0x1402bf720 symbol=Net_StartMovieCapture status=cleaned name=Net_StartMovieCapture subsys=network
 extern "C" DECOMP_NOINLINE void Net_StartMovieCapture(const char* path)
 {
     g_bBatchG_MovieA = 1;
@@ -970,7 +971,7 @@ extern "C" DECOMP_NOINLINE void Net_StartMovieCapture(const char* path)
     g_bBatchG_MovieE = 0;
 }
 
-// @decomp va=0x140321d00 symbol=NetPres_SetStatusString status=matched name=sub_140321d00 subsys=network
+// @decomp va=0x140321d00 symbol=NetPres_SetStatusString status=cleaned name=NetPres_SetStatusString subsys=network
 extern "C" DECOMP_NOINLINE void NetPres_SetStatusString(const char* str)
 {
     EnterCriticalSection(g_BatchG_PresCS);
@@ -988,7 +989,7 @@ extern "C" DECOMP_NOINLINE void NetPres_SetStatusString(const char* str)
     LeaveCriticalSection(g_BatchG_PresCS);
 }
 
-// @decomp va=0x1402d0070 symbol=NetPool_ClearList status=matched name=sub_1402d0070 subsys=network
+// @decomp va=0x1402d0070 symbol=NetPool_ClearList status=cleaned name=NetPool_ClearList subsys=network
 extern "C" DECOMP_NOINLINE void NetPool_ClearList(uint8* self)
 {
     EnterCriticalSection(g_BatchG_PoolCS);
@@ -1122,7 +1123,7 @@ extern "C" uint8 g_bBatchJ_MovieRecC;
 extern "C" char g_szBatchJ_MovieOut[0x100];
 extern "C" int32 g_nBatchJ_MovieRate;
 
-// @decomp va=0x14034dfa0 symbol=NetRelay_SendPacket3E status=matched name=sub_14034dfa0 subsys=network
+// @decomp va=0x14034dfa0 symbol=NetRelay_SendPacket3E status=cleaned name=NetRelay_SendPacket3E subsys=network
 extern "C" DECOMP_NOINLINE void NetRelay_SendPacket3E(uint64 payload)
 {
     EnterCriticalSection(g_BatchJ_RingCS);
@@ -1144,7 +1145,7 @@ extern "C" DECOMP_NOINLINE void NetRelay_SendPacket3E(uint64 payload)
     LeaveCriticalSection(g_BatchJ_RingCS);
 }
 
-// @decomp va=0x14034df10 symbol=NetRelay_SendPacket3D status=matched name=sub_14034df10 subsys=network
+// @decomp va=0x14034df10 symbol=NetRelay_SendPacket3D status=cleaned name=NetRelay_SendPacket3D subsys=network
 extern "C" DECOMP_NOINLINE void NetRelay_SendPacket3D(uint64 payload)
 {
     EnterCriticalSection(g_BatchJ_RingCS);
@@ -1166,7 +1167,7 @@ extern "C" DECOMP_NOINLINE void NetRelay_SendPacket3D(uint64 payload)
     LeaveCriticalSection(g_BatchJ_RingCS);
 }
 
-// @decomp va=0x1402d9df0 symbol=Net_RefreshOriginState status=matched name=sub_1402d9df0 subsys=network
+// @decomp va=0x1402d9df0 symbol=Net_RefreshOriginState status=cleaned name=Net_RefreshOriginState subsys=network
 extern "C" DECOMP_NOINLINE void Net_RefreshOriginState(IBatchJ_OriginObj18* obj)
 {
     if (!g_bBatchJ_OriginBusy)
@@ -1190,7 +1191,7 @@ extern "C" DECOMP_NOINLINE void Net_RefreshOriginState(IBatchJ_OriginObj18* obj)
     }
 }
 
-// @decomp va=0x1402baec0 symbol=Net_ShutdownMovieCapture status=matched name=sub_1402baec0 subsys=network
+// @decomp va=0x1402baec0 symbol=Net_ShutdownMovieCapture status=cleaned name=Net_ShutdownMovieCapture subsys=network
 extern "C" DECOMP_NOINLINE void Net_ShutdownMovieCapture()
 {
     if (!g_hBatchJ_MovieLib)
@@ -1260,7 +1261,7 @@ extern "C" int32 g_nBatchK_MinEdict;
 extern "C" IBatchK_EdictNotify10* g_pBatchK_EdictNotify;
 extern "C" void __fastcall BatchK_FrameFinish(void* self, void* found, void* extra, int32 z);
 
-// @decomp va=0x14034db20 symbol=NetRelay_SendFlush34 status=matched name=sub_14034db20 subsys=network
+// @decomp va=0x14034db20 symbol=NetRelay_SendFlush34 status=cleaned name=NetRelay_SendFlush34 subsys=network
 extern "C" DECOMP_NOINLINE void NetRelay_SendFlush34()
 {
     if (g_BatchJ_Ring.m_nPos + 1 < 0x5140)
@@ -1280,7 +1281,7 @@ extern "C" DECOMP_NOINLINE void NetRelay_SendFlush34()
     LeaveCriticalSection(g_BatchJ_RingCS);
 }
 
-// @decomp va=0x140315720 symbol=CVEngineServer_SetMapDesc status=matched name=CVEngineServer::vfunc_145 subsys=network
+// @decomp va=0x140315720 symbol=CVEngineServer_SetMapDesc status=cleaned name=CVEngineServer::SetMapDesc subsys=network
 extern "C" DECOMP_NOINLINE void CVEngineServer_SetMapDesc(void* self, void* unused, const char* desc)
 {
     (void)self; (void)unused;

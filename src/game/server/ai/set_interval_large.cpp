@@ -1,3 +1,4 @@
+// Server AI interval timer setter.
 #include <intrin.h>
 // @decomp-flags /fp:precise
 namespace AIInterval
@@ -12,7 +13,7 @@ extern float Round_1412009E0(float);
 }
 using namespace AIInterval;
 
-// @decomp va=0x140ebae10 symbol=AI_SetInterval_140EBAE10 status=matched name=sub_140ebae10 subsys=ai_and_nav
+// @decomp va=0x140ebae10 symbol=AI_SetInterval_140EBAE10 status=cleaned name=AI_SetInterval subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_SetInterval_140EBAE10(NPC* self, float low, float high)
 {
     int ticks = static_cast<int>(Round_1412009E0(low * 10.0f));

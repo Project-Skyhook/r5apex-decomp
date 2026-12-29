@@ -1,3 +1,4 @@
+// Source Engine filesystem: CMatQueuedRenderContext::QueueMode implementation.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -54,7 +55,7 @@ struct Command
 };
 }
 
-// @decomp va=0x1403b71b0 symbol=QueueMode_1403B71B0 status=matched name=CMatQueuedRenderContext::vfunc_11 subsys=files_and_rpak
+// @decomp va=0x1403b71b0 symbol=QueueMode_1403B71B0 status=cleaned name=CMatQueuedRenderContext::QueueMode subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueMode_1403B71B0(Context* ctx, int mode)
 {
     Target* top = ctx->targets + ctx->count - 1;

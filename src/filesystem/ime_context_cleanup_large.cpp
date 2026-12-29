@@ -1,3 +1,4 @@
+// Source Engine filesystem: ImeTextStore::OnCleanupContext implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -50,7 +51,7 @@ struct Context
 extern "C" __declspec(dllimport) void VariantInit_141296A08(Variant*);
 extern "C" const char PropertyGuid_1412ECCF0[];
 
-// @decomp va=0x14039d440 symbol=OnCleanupContext_14039D440 status=matched name=ImeTextStore::OnCleanupContext subsys=files_and_rpak
+// @decomp va=0x14039d440 symbol=OnCleanupContext_14039D440 status=cleaned name=ImeTextStore::OnCleanupContext subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int OnCleanupContext_14039D440(void*, unsigned cookie, Context* context)
 {
     Property* property;

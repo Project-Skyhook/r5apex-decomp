@@ -1,3 +1,4 @@
+// Source Engine: Unloads the VPK archive associated with the current level.
 #include "tier0/platform.h"
 
 struct FileSystem
@@ -19,7 +20,7 @@ extern void *volatile g_LevelState_14B37C978;
 extern void (*g_Reset_14C1DF340)();
 extern "C" void SetLevel_1403420B0(int);
 
-// @decomp va=0x1403415a0 symbol=Mod_UnloadCurrentLevelVPK_1403415A0 status=matched name=Mod_UnloadCurrentLevelVPK subsys=engine_core
+// @decomp va=0x1403415a0 symbol=Mod_UnloadCurrentLevelVPK_1403415A0 status=cleaned name=Mod_UnloadCurrentLevelVPK subsys=engine_core
 extern "C" DECOMP_NOINLINE void Mod_UnloadCurrentLevelVPK_1403415A0()
 {
     if (!g_LevelVPK_1671061C8)

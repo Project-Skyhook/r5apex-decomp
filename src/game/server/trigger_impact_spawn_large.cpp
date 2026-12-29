@@ -1,3 +1,4 @@
+// Server CTriggerImpact spawn handler.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -19,7 +20,7 @@ static FORCEINLINE float UnitRange(float value)
     return value < 0.0f ? 0.0f : (value > 1.0f ? 1.0f : value);
 }
 
-// @decomp va=0x140e30d90 symbol=TriggerImpact_Spawn_140E30D90 status=matched name=CTriggerImpact::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e30d90 symbol=TriggerImpact_Spawn_140E30D90 status=cleaned name=CTriggerImpact::Spawn subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerImpact_Spawn_140E30D90(ImpactTrigger* self)
 {
     u8* trigger = reinterpret_cast<u8*>(self);

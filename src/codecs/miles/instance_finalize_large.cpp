@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): SQInstance::Finalize teardown helper.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -15,7 +16,7 @@ struct Instance
 static_assert(offsetof(Class, count) == 0x60, "class layout");
 }
 
-// @decomp va=0x1410685f0 symbol=Miles_FinalizeInstance_1410685F0 status=matched name=SQInstance::Finalize subsys=audio_and_miles
+// @decomp va=0x1410685f0 symbol=Miles_FinalizeInstance_1410685F0 status=cleaned name=SQInstance::Finalize subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_FinalizeInstance_1410685F0(Instance* self)
 {
     if (!self->type)

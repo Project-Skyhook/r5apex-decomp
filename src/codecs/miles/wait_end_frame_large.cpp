@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_WaitEndFrame implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -45,7 +46,7 @@ extern "C" Scheduler* g_Schedulers_14131FFD0[];
 extern "C" int RaiseError_141048F20(Thread*, const char*);
 }
 
-// @decomp va=0x14104cd40 symbol=Miles_WaitEndFrame_14104CD40 status=matched name=sub_14104cd40 subsys=audio_and_miles
+// @decomp va=0x14104cd40 symbol=Miles_WaitEndFrame_14104CD40 status=cleaned name=Miles_WaitEndFrame subsys=audio_and_miles
 extern "C" __declspec(noinline) int Miles_WaitEndFrame_14104CD40(Thread* vm)
 {
     Scheduler* scheduler = g_Schedulers_14131FFD0[vm->state->context];

@@ -1,3 +1,4 @@
+// Server persistent player generation and ranked tier queries.
 #include "tier0/platform.h"
 
 namespace PlayerPersistence
@@ -19,7 +20,7 @@ extern "C" void Warning_140464C60(const char*, ...);
 }
 using namespace PlayerPersistence;
 
-// @decomp va=0x140c61570 symbol=GetGeneration_140C61570 status=matched name=sub_140c61570 subsys=server_and_world
+// @decomp va=0x140c61570 symbol=GetGeneration_140C61570 status=cleaned name=GetGeneration subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetGeneration_140C61570(int client)
 {
     if (!g_store_14D4EC388->methods->available(g_store_14D4EC388, client))
@@ -39,7 +40,7 @@ extern "C" DECOMP_NOINLINE int GetGeneration_140C61570(int client)
     return value < 0 ? 0 : value;
 }
 
-// @decomp va=0x140c61620 symbol=GetCurrentRank_140C61620 status=matched name=sub_140c61620 subsys=server_and_world
+// @decomp va=0x140c61620 symbol=GetCurrentRank_140C61620 status=cleaned name=GetCurrentRank subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetCurrentRank_140C61620(int client)
 {
     if (!g_store_14D4EC388->methods->available(g_store_14D4EC388, client))

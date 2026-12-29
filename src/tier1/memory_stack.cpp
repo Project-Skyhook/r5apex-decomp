@@ -1,3 +1,4 @@
+// Source Engine tier1: CMemoryStack constructor initializing unattributed stack buffer.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -27,7 +28,7 @@ struct MemoryStack
 extern "C" Allocator* g_pMemAlloc_14D40B538;
 extern "C" Allocator* CreateAllocator_140462930();
 
-// @decomp va=0x1404796e0 symbol=MemoryStack_Construct status=matched name=CMemoryStack::CMemoryStack subsys=engine_core
+// @decomp va=0x1404796e0 symbol=MemoryStack_Construct status=cleaned name=CMemoryStack::CMemoryStack subsys=engine_core
 extern "C" DECOMP_NOINLINE MemoryStack* MemoryStack_Construct(MemoryStack* self)
 {
     self->base = nullptr;

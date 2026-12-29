@@ -1,3 +1,4 @@
+// Source Engine: Samples a studio animation sequence into pose position and rotation buffers.
 #include "tier0/platform.h"
 
 namespace
@@ -35,7 +36,7 @@ extern "C" __declspec(noalias) int Select_1401D44B0(Studio*, const float*, Seque
 extern "C" void* GetAnimation_1401C8AD0(Studio*, int, int, int);
 extern "C" bool Sample_1401D6180(void*, float, void*, void*);
 
-// @decomp va=0x1401d6410 symbol=Studio_SampleSequence status=matched name=sub_1401d6410 subsys=engine_core
+// @decomp va=0x1401d6410 symbol=Studio_SampleSequence status=cleaned name=Studio_SampleSequence subsys=engine_core
 extern "C" DECOMP_NOINLINE bool Studio_SampleSequence(Studio* studio, int index, float cycle, const float* pose, void* position, void* rotation)
 {
     float x = 0.0f;

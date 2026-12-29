@@ -1,3 +1,4 @@
+// Source Engine tier1: MakeExpression implementation.
 #include "tier0/platform.h"
 
 namespace Expression
@@ -70,7 +71,7 @@ extern "C" Message* Format_140222110(Message*, const char*, ...);
 }
 using namespace Expression;
 
-// @decomp va=0x1404721b0 symbol=MakeExpression_1404721B0 status=matched name=sub_1404721b0 subsys=engine_core
+// @decomp va=0x1404721b0 symbol=MakeExpression_1404721B0 status=cleaned name=MakeExpression subsys=engine_core
 extern "C" DECOMP_NOINLINE bool MakeExpression_1404721B0(Evaluator* e, Node*& tree)
 {
     if (!MakeTerm_1404720D0(e, tree))

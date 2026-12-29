@@ -1,3 +1,4 @@
+// VPhysics locked/threaded storage destruction helpers
 #include "tier0/platform.h"
 
 namespace
@@ -40,13 +41,13 @@ static FORCEINLINE void Destroy(Storage* self)
 }
 }
 
-// @decomp va=0x14059c1c0 symbol=LockedStorage_Destroy_14059C1C0 status=matched name=sub_14059c1c0 subsys=physics
+// @decomp va=0x14059c1c0 symbol=LockedStorage_Destroy_14059C1C0 status=cleaned name=LockedStorage_Destroy subsys=physics
 extern "C" DECOMP_NOINLINE void LockedStorage_Destroy_14059C1C0(Storage* self)
 {
     Destroy<Clear_14059C400>(self);
 }
 
-// @decomp va=0x14059c230 symbol=LockedStorage_Destroy_14059C230 status=matched name=sub_14059c230 subsys=physics
+// @decomp va=0x14059c230 symbol=LockedStorage_Destroy_14059C230 status=cleaned name=LockedStorage_Destroy_2 subsys=physics
 extern "C" DECOMP_NOINLINE void LockedStorage_Destroy_14059C230(Storage* self)
 {
     Destroy<Clear_140269310>(self);

@@ -1,3 +1,4 @@
+// Server CAI_AssaultBehavior debug overlay text helper.
 #include "tier0/platform.h"
 
 namespace BehaviorOverlay
@@ -20,7 +21,7 @@ extern void DrawLine_140CE53E0(NPC*, int, const char*, float, int, int, int, int
 }
 using namespace BehaviorOverlay;
 
-// @decomp va=0x140edfe00 symbol=AI_AssaultDebugText_140EDFE00 status=matched name=CAI_AssaultBehavior::vfunc_24 subsys=ai_and_nav
+// @decomp va=0x140edfe00 symbol=AI_AssaultDebugText_140EDFE00 status=cleaned name=CAI_AssaultBehavior::AssaultDebugText subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int AI_AssaultDebugText_140EDFE00(Behavior* self, int line)
 {
     if (!self->active)

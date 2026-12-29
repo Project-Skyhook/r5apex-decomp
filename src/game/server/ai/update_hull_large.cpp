@@ -1,3 +1,4 @@
+// Server AI collision hull update helper.
 // @decomp-flags /fp:precise
 namespace AIHull
 {
@@ -26,7 +27,7 @@ extern void UpdatePhysics_140E977D0(NPC*);
 }
 using namespace AIHull;
 
-// @decomp va=0x140e97b00 symbol=AI_UpdateHull_140E97B00 status=matched name=sub_140e97b00 subsys=ai_and_nav
+// @decomp va=0x140e97b00 symbol=AI_UpdateHull_140E97B00 status=cleaned name=AI_UpdateHull subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_UpdateHull_140E97B00(NPC* self, bool force)
 {
     if (!self->dirty && !force)

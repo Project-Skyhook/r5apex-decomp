@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_ParseVector implementation.
 #include <stdlib.h>
 
 namespace
@@ -16,7 +17,7 @@ struct Command
 };
 }
 
-// @decomp va=0x141046970 symbol=Miles_ParseVector_141046970 status=matched name=sub_141046970 subsys=audio_and_miles
+// @decomp va=0x141046970 symbol=Miles_ParseVector_141046970 status=cleaned name=Miles_ParseVector subsys=audio_and_miles
 extern "C" __declspec(noinline) void Miles_ParseVector_141046970(float* result, const Command& args, int first)
 {
     int count = args.count;

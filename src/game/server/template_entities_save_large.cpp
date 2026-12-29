@@ -1,3 +1,4 @@
+// Server CTemplate_SaveRestoreBlockHandler save helper.
 namespace
 {
 struct Entity
@@ -43,7 +44,7 @@ extern "C" int g_TemplateIndex_14D4ECC70;
 extern "C" char g_TemplateMap_14172A250[];
 extern "C" EntityList g_EntityList_165D2D4C0;
 
-// @decomp va=0x140e1b4c0 symbol=SaveTemplates_140E1B4C0 status=matched name=CTemplate_SaveRestoreBlockHandler::vfunc_2 subsys=server_and_world
+// @decomp va=0x140e1b4c0 symbol=SaveTemplates_140E1B4C0 status=cleaned name=CTemplate_SaveRestoreBlockHandler::SaveTemplates subsys=server_and_world
 extern "C" void SaveTemplates_140E1B4C0(void*, Save* save)
 {
     save->WriteInt(&g_TemplateIndex_14D4ECC70, 1);

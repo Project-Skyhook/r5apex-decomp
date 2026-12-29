@@ -1,3 +1,4 @@
+// Source Engine: Client and server weapon ownership checks against an inventory owner.
 #include "tier0/platform.h"
 
 namespace
@@ -14,7 +15,7 @@ extern "C" u8* GetWeapon_140867C00(u8*, int);
 extern "C" bool Contains_140B52D20(u8*, u8*);
 extern "C" u8* GetWeapon_140BF25C0(u8*, int);
 
-// @decomp va=0x140a59a50 symbol=WeaponInventory_ClientOwns status=matched name=sub_140a59a50 subsys=weapons_and_combat
+// @decomp va=0x140a59a50 symbol=WeaponInventory_ClientOwns status=cleaned name=WeaponInventory_ClientOwns subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool WeaponInventory_ClientOwns(u8* self, u8* owner)
 {
     if (Contains_1407CF1D0(owner + 0x16b0, self) && Field<int>(self, 0x133c))
@@ -26,7 +27,7 @@ extern "C" DECOMP_NOINLINE bool WeaponInventory_ClientOwns(u8* self, u8* owner)
     return false;
 }
 
-// @decomp va=0x14101cdd0 symbol=WeaponInventory_ServerOwns status=matched name=sub_14101cdd0 subsys=weapons_and_combat
+// @decomp va=0x14101cdd0 symbol=WeaponInventory_ServerOwns status=cleaned name=WeaponInventory_ServerOwns subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool WeaponInventory_ServerOwns(u8* self, u8* owner)
 {
     if (Contains_140B52D20(owner + 0x1688, self) && Field<int>(self, 0x122c))

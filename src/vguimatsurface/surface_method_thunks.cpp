@@ -34,127 +34,127 @@ extern "C" void Win32Surface_GetCharABCwide(CWin32Surface* self, int font, int c
 extern "C" void* Sub_140514CF0(void* self, const char* name); // 0x140514cf0
 extern "C" void* Sub_14053D7D0(void* self, const char* name); // 0x14053d7d0
 
-// @decomp va=0x140530cd0 symbol=CWin32Surface_GetCharABCwide_140530CD0 status=matched name=CWin32Surface::vfunc_13 subsys=vgui_and_input
+// @decomp va=0x140530cd0 symbol=CWin32Surface_GetCharABCwide_140530CD0 status=cleaned name=CWin32Surface::vfunc_13 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void CWin32Surface_GetCharABCwide_140530CD0(void* self, int font, int ch, int& a, int& b, int& c)
 {
     Win32Surface_GetCharABCwide(static_cast<CWin32Surface*>(AdjustThis(self, 0x8)), font, ch, a, b, c);
 }
 
-// @decomp va=0x140530cdc symbol=CWin32Surface_AddFontFile_140530CDC status=matched name=CWin32Surface::vfunc_15 subsys=vgui_and_input
+// @decomp va=0x140530cdc symbol=CWin32Surface_AddFontFile_140530CDC status=cleaned name=CWin32Surface::vfunc_15 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool CWin32Surface_AddFontFile_140530CDC(void* self, const char* fileName)
 {
     return Sub_140518830(AdjustThis(self, 0x8), fileName);
 }
 
-// @decomp va=0x140530ce8 symbol=CWin32Surface_QueryInterface_140530CE8 status=matched name=CWin32Surface::vfunc_3 subsys=vgui_and_input
+// @decomp va=0x140530ce8 symbol=CWin32Surface_QueryInterface_140530CE8 status=cleaned name=CWin32Surface::vfunc_3 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* CWin32Surface_QueryInterface_140530CE8(void* self, const char* name)
 {
     return Sub_140514CF0(AdjustThis(self, 0x8), name);
 }
 
-// @decomp va=0x140530cf4 symbol=CWin32Surface_FontMetric_140530CF4 status=matched name=CWin32Surface::vfunc_12 subsys=vgui_and_input
+// @decomp va=0x140530cf4 symbol=CWin32Surface_FontMetric_140530CF4 status=cleaned name=CWin32Surface::vfunc_12 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int CWin32Surface_FontMetric_140530CF4(void* self, int font)
 {
     return Sub_140518670(AdjustThis(self, 0x8), font);
 }
 
-// @decomp va=0x140530d0c symbol=CWin32Surface_Forward_140530D0C status=matched name=CWin32Surface::vfunc_9 subsys=vgui_and_input
+// @decomp va=0x140530d0c symbol=CWin32Surface_Forward_140530D0C status=cleaned name=CWin32Surface::vfunc_9 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool CWin32Surface_Forward_140530D0C(void* self, int font, const char* face, int height, int weight, int blur, int scanlines, int flags)
 {
     return Sub_140518590(AdjustThis(self, 0x8), font, face, height, weight, blur, scanlines, flags);
 }
 
-// @decomp va=0x140530d3c symbol=CWin32Surface_Forward_140530D3C status=matched name=CWin32Surface::vfunc_22 subsys=vgui_and_input
+// @decomp va=0x140530d3c symbol=CWin32Surface_Forward_140530D3C status=cleaned name=CWin32Surface::vfunc_22 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE u64 CWin32Surface_Forward_140530D3C(void* self, u64 arg1, u64 arg2, u64 arg3)
 {
     return CWin32Surface_Forward_140515100(static_cast<VirtualObject*>(AdjustThis(self, 0x8)), arg1, arg2, arg3);
 }
 
-// @decomp va=0x140530d48 symbol=CWin32Surface_FontMetric_140530D48 status=matched name=CWin32Surface::vfunc_11 subsys=vgui_and_input
+// @decomp va=0x140530d48 symbol=CWin32Surface_FontMetric_140530D48 status=cleaned name=CWin32Surface::vfunc_11 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int CWin32Surface_FontMetric_140530D48(void* self, int font)
 {
     return Sub_140518640(AdjustThis(self, 0x8), font);
 }
 
-// @decomp va=0x140530d54 symbol=CWin32Surface_Shutdown_140530D54 status=matched name=CWin32Surface::vfunc_5 subsys=vgui_and_input
+// @decomp va=0x140530d54 symbol=CWin32Surface_Shutdown_140530D54 status=cleaned name=CWin32Surface::vfunc_5 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void CWin32Surface_Shutdown_140530D54(void* self)
 {
     Sub_1405140E0(AdjustThis(self, 0x8));
 }
 
-// @decomp va=0x140530d78 symbol=CWin32Surface_Connect_140530D78 status=matched name=CWin32Surface::vfunc_1 subsys=vgui_and_input
+// @decomp va=0x140530d78 symbol=CWin32Surface_Connect_140530D78 status=cleaned name=CWin32Surface::vfunc_1 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool CWin32Surface_Connect_140530D78(void* self, void* factory)
 {
     return Sub_1401B3480(AdjustThis(self, 0x8), factory);
 }
 
-// @decomp va=0x14054cae0 symbol=CMatSystemSurface_Shutdown_14054CAE0 status=matched name=CMatSystemSurface::vfunc_5 subsys=physics
+// @decomp va=0x14054cae0 symbol=CMatSystemSurface_Shutdown_14054CAE0 status=cleaned name=CMatSystemSurface::vfunc_5 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_Shutdown_14054CAE0(void* self)
 {
     Sub_14053E1F0(AdjustThis(self, 0x8));
 }
 
-// @decomp va=0x14054caec symbol=CMatSystemSurface_Forward_14054CAEC status=matched name=CMatSystemSurface::vfunc_19 subsys=physics
+// @decomp va=0x14054caec symbol=CMatSystemSurface_Forward_14054CAEC status=cleaned name=CMatSystemSurface::vfunc_19 subsys=physics
 extern "C" DECOMP_NOINLINE bool CMatSystemSurface_Forward_14054CAEC(void* self, int font, const char* name, float scaleX, float scaleY, int flags, int options)
 {
     return Sub_1405431B0(AdjustThis(self, 0x8), font, name, scaleX, scaleY, flags, options);
 }
 
-// @decomp va=0x14054caf8 symbol=CMatSystemSurface_Forward_14054CAF8 status=matched name=CMatSystemSurface::vfunc_18 subsys=physics
+// @decomp va=0x14054caf8 symbol=CMatSystemSurface_Forward_14054CAF8 status=cleaned name=CMatSystemSurface::vfunc_18 subsys=physics
 extern "C" DECOMP_NOINLINE const char* CMatSystemSurface_Forward_14054CAF8(void* self, const char* name)
 {
     return Sub_1405441C0(AdjustThis(self, 0x8), name);
 }
 
-// @decomp va=0x14054cb04 symbol=CMatSystemSurface_AddFontFile_14054CB04 status=matched name=CMatSystemSurface::vfunc_16 subsys=physics
+// @decomp va=0x14054cb04 symbol=CMatSystemSurface_AddFontFile_14054CB04 status=cleaned name=CMatSystemSurface::vfunc_16 subsys=physics
 extern "C" DECOMP_NOINLINE bool CMatSystemSurface_AddFontFile_14054CB04(void* self, const char* fileName)
 {
     return Sub_140543E30(AdjustThis(self, 0x8), fileName);
 }
 
-// @decomp va=0x14054cb1c symbol=CMatSystemSurface_GetDimensions_14054CB1C status=matched name=CMatSystemSurface::vfunc_22 subsys=physics
+// @decomp va=0x14054cb1c symbol=CMatSystemSurface_GetDimensions_14054CB1C status=cleaned name=CMatSystemSurface::vfunc_22 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_GetDimensions_14054CB1C(void* self, int* width, int* height)
 {
     Sub_1405458F0(AdjustThis(self, 0x8), width, height);
 }
 
-// @decomp va=0x14054cb40 symbol=CMatSystemSurface_Init_14054CB40 status=matched name=CMatSystemSurface::vfunc_4 subsys=physics
+// @decomp va=0x14054cb40 symbol=CMatSystemSurface_Init_14054CB40 status=cleaned name=CMatSystemSurface::vfunc_4 subsys=physics
 extern "C" DECOMP_NOINLINE int CMatSystemSurface_Init_14054CB40(void* self)
 {
     return Sub_14053DCC0(AdjustThis(self, 0x8));
 }
 
-// @decomp va=0x14054cb4c symbol=CMatSystemSurface_Connect_14054CB4C status=matched name=CMatSystemSurface::vfunc_1 subsys=physics
+// @decomp va=0x14054cb4c symbol=CMatSystemSurface_Connect_14054CB4C status=cleaned name=CMatSystemSurface::vfunc_1 subsys=physics
 extern "C" DECOMP_NOINLINE bool CMatSystemSurface_Connect_14054CB4C(void* self, void* factory)
 {
     return Sub_14053D700(AdjustThis(self, 0x8), factory);
 }
 
-// @decomp va=0x14054cb58 symbol=CMatSystemSurface_FontMetric_14054CB58 status=matched name=CMatSystemSurface::vfunc_12 subsys=physics
+// @decomp va=0x14054cb58 symbol=CMatSystemSurface_FontMetric_14054CB58 status=cleaned name=CMatSystemSurface::vfunc_12 subsys=physics
 extern "C" DECOMP_NOINLINE int CMatSystemSurface_FontMetric_14054CB58(void* self, int font)
 {
     return Sub_140543310(AdjustThis(self, 0x8), font);
 }
 
-// @decomp va=0x14054cb64 symbol=CMatSystemSurface_Forward_14054CB64 status=matched name=CMatSystemSurface::vfunc_9 subsys=physics
+// @decomp va=0x14054cb64 symbol=CMatSystemSurface_Forward_14054CB64 status=cleaned name=CMatSystemSurface::vfunc_9 subsys=physics
 extern "C" DECOMP_NOINLINE bool CMatSystemSurface_Forward_14054CB64(void* self, int font, const char* face, int height, int weight, int blur, int scanlines, int flags)
 {
     return Sub_1405430D0(AdjustThis(self, 0x8), font, face, height, weight, blur, scanlines, flags);
 }
 
-// @decomp va=0x14054cb94 symbol=CMatSystemSurface_FontMetric_14054CB94 status=matched name=CMatSystemSurface::vfunc_11 subsys=physics
+// @decomp va=0x14054cb94 symbol=CMatSystemSurface_FontMetric_14054CB94 status=cleaned name=CMatSystemSurface::vfunc_11 subsys=physics
 extern "C" DECOMP_NOINLINE int CMatSystemSurface_FontMetric_14054CB94(void* self, int font)
 {
     return Sub_140543280(AdjustThis(self, 0x8), font);
 }
 
-// @decomp va=0x14054cba0 symbol=CMatSystemSurface_Forward_14054CBA0 status=matched name=CMatSystemSurface::vfunc_17 subsys=physics
+// @decomp va=0x14054cba0 symbol=CMatSystemSurface_Forward_14054CBA0 status=cleaned name=CMatSystemSurface::vfunc_17 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_Forward_14054CBA0(void* self, const char* name, const char* path)
 {
     Sub_140543FE0(AdjustThis(self, 0x8), name, path);
 }
 
-// @decomp va=0x14054cbac symbol=CMatSystemSurface_QueryInterface_14054CBAC status=matched name=CMatSystemSurface::vfunc_3 subsys=physics
+// @decomp va=0x14054cbac symbol=CMatSystemSurface_QueryInterface_14054CBAC status=cleaned name=CMatSystemSurface::vfunc_3 subsys=physics
 extern "C" DECOMP_NOINLINE void* CMatSystemSurface_QueryInterface_14054CBAC(void* self, const char* name)
 {
     return Sub_14053D7D0(AdjustThis(self, 0x8), name);

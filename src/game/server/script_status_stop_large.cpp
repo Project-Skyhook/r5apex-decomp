@@ -1,3 +1,4 @@
+// Server script StatusEffect_Stop handler.
 #include "vscript/script_instance.h"
 
 namespace ScriptStatusEffect
@@ -10,7 +11,7 @@ extern "C" bool Stop_140C33EC0(void*, int);
 }
 using namespace ScriptStatusEffect;
 
-// @decomp va=0x140c87620 symbol=SQ_StatusEffect_Stop_140C87620 status=matched name=sub_140c87620 subsys=server_and_world
+// @decomp va=0x140c87620 symbol=SQ_StatusEffect_Stop_140C87620 status=cleaned name=SQ_StatusEffect_Stop subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_StatusEffect_Stop_140C87620(VM* vm)
 {
     Value* args = vm->args;

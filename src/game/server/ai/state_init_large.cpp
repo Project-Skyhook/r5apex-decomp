@@ -1,3 +1,4 @@
+// Server AI state object initialization helper.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -39,7 +40,7 @@ struct AIState
 extern "C" void* g_StateVtable_14159A468[];
 extern "C" void* Clear_14119FFD0(void*, int, size_t);
 
-// @decomp va=0x140e859c0 symbol=InitAIState_140E859C0 status=matched name=sub_140e859c0 subsys=ai_and_nav
+// @decomp va=0x140e859c0 symbol=InitAIState_140E859C0 status=cleaned name=InitAIState subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE AIState* InitAIState_140E859C0(AIState* state, void* owner)
 {
     state->vtable = g_StateVtable_14159A468;

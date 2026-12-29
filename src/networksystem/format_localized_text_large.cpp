@@ -1,3 +1,4 @@
+// Source Engine networksystem: FormatLocalizedText implementation.
 #include "tier0/platform.h"
 
 namespace LocalizedText
@@ -17,7 +18,7 @@ extern "C" bool Format_1402FB4E0(const char*, const char**, int, char*, unsigned
 }
 using namespace LocalizedText;
 
-// @decomp va=0x1402fb6e0 symbol=FormatLocalizedText_1402FB6E0 status=matched name=FormatLocalizedText subsys=network
+// @decomp va=0x1402fb6e0 symbol=FormatLocalizedText_1402FB6E0 status=cleaned name=FormatLocalizedText subsys=network
 extern "C" DECOMP_NOINLINE const char* FormatLocalizedText_1402FB6E0(Localizer* self, const char* format,
     const char* a, const char* b, const char* c, const char* d, const char* e)
 {

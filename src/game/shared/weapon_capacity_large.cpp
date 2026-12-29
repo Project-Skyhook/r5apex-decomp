@@ -1,7 +1,8 @@
+// Source Engine: Script getter returning clamped non-negative weapon capacity.
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;
 
-// @decomp va=0x141028190 symbol=ScriptWeapon_141028190 status=matched name=sub_141028190 subsys=weapons_and_combat
+// @decomp va=0x141028190 symbol=ScriptWeapon_141028190 status=cleaned name=ScriptWeapon_GetCapacity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptWeapon_141028190(VM* vm)
 {
     void* receiver;

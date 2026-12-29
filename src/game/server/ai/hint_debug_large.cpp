@@ -1,3 +1,4 @@
+// Server CAI_Hint debug text rendering helper.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -23,7 +24,7 @@ extern void DrawLine_140CE53E0(Hint*, int, const char*, float, int, int, int, in
 }
 using namespace AIHintOverlay;
 
-// @decomp va=0x140efe430 symbol=AI_HintDrawDebugText_140EFE430 status=matched name=CAI_Hint::vfunc_35 subsys=ai_and_nav
+// @decomp va=0x140efe430 symbol=AI_HintDrawDebugText_140EFE430 status=cleaned name=CAI_Hint::HintDrawDebugText subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int AI_HintDrawDebugText_140EFE430(Hint* self)
 {
     int line = BaseText_140CE5C70(self);

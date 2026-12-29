@@ -1,3 +1,4 @@
+// Server AI movement yaw update helper.
 // @decomp-flags /fp:precise
 namespace AIMovementYaw
 {
@@ -48,7 +49,7 @@ extern void SetPoseParameter_140CC6BD0(NPC*, Header*, int, float);
 }
 using namespace AIMovementYaw;
 
-// @decomp va=0x140f04d50 symbol=AI_UpdateMovementYaw_140F04D50 status=matched name=sub_140f04d50 subsys=ai_and_nav
+// @decomp va=0x140f04d50 symbol=AI_UpdateMovementYaw_140F04D50 status=cleaned name=AI_UpdateMovementYaw subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_UpdateMovementYaw_140F04D50(Motor* self, const Move* move)
 {
     float yaw = VecYaw_140C40E80(&move->direction);

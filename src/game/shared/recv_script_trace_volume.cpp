@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine: Initializes the DT_ScriptTraceVolume client receive table.
 #include "tier0/platform.h"
 
 namespace Receive
@@ -83,7 +84,7 @@ extern "C" Table Recv_142338910;
 }
 using namespace Receive;
 
-// @decomp va=0x1409edcf0 symbol=Init_DT_ScriptTraceVolume status=matched name=sub_1409edcf0 subsys=weapons_and_combat
+// @decomp va=0x1409edcf0 symbol=Init_DT_ScriptTraceVolume status=cleaned name=Init_DT_ScriptTraceVolume subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int Init_DT_ScriptTraceVolume()
 {
     Recv_142338910.size = 0xa40;

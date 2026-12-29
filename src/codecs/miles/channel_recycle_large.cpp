@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: recycles an audio channel slot back to the pool.
 #include "tier0/platform.h"
 
 
@@ -35,7 +36,7 @@ struct Mixer
 extern "C" void Release_14104A3F0(void*, Mixer*, void*, void*);
 }
 
-// @decomp va=0x14104a5b0 symbol=Miles_RecycleChannel_14104A5B0 status=matched name=sub_14104a5b0 subsys=audio_and_miles
+// @decomp va=0x14104a5b0 symbol=Miles_RecycleChannel_14104A5B0 status=cleaned name=Miles_RecycleChannel subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_RecycleChannel_14104A5B0(void* context, Mixer* mixer, Channel* channel)
 {
     if (channel->owner)

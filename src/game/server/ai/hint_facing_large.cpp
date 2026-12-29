@@ -1,3 +1,4 @@
+// Server CAI_Hint initialization and facing helper.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <emmintrin.h>
@@ -63,7 +64,7 @@ extern void Finish_140EFC070(Hint*);
 }
 using namespace AIDirections;
 
-// @decomp va=0x140efcf90 symbol=AI_InitHint_140EFCF90 status=matched name=CAI_Hint::vfunc_23 subsys=ai_and_nav
+// @decomp va=0x140efcf90 symbol=AI_InitHint_140EFCF90 status=cleaned name=CAI_Hint::InitHint subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_InitHint_140EFCF90(Hint* self)
 {
     using GetVectors = void (*)(Hint*, Vector*, Vector*, Vector*);

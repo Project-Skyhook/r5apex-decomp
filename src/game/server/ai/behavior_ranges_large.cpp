@@ -1,3 +1,4 @@
+// Server CAI_AssaultBehavior and CAI_FollowBehavior range checks.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -45,7 +46,7 @@ extern Vector* Point_140EE0210(Assault*);
 }
 using namespace AIBehaviorRange;
 
-// @decomp va=0x140ee0df0 symbol=AI_CheckAssaultPoint_140EE0DF0 status=matched name=CAI_AssaultBehavior::vfunc_4 subsys=ai_and_nav
+// @decomp va=0x140ee0df0 symbol=AI_CheckAssaultPoint_140EE0DF0 status=cleaned name=CAI_AssaultBehavior::CheckAssaultPoint subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_CheckAssaultPoint_140EE0DF0(Assault* self, void* arg)
 {
     float radius = self->useAlternate ? self->alternate : self->radius;
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE bool AI_CheckAssaultPoint_140EE0DF0(Assault* self, vo
     return false;
 }
 
-// @decomp va=0x140ee2e40 symbol=AI_CheckFollowPoint_140EE2E40 status=matched name=CAI_FollowBehavior::vfunc_39 subsys=ai_and_nav
+// @decomp va=0x140ee2e40 symbol=AI_CheckFollowPoint_140EE2E40 status=cleaned name=CAI_FollowBehavior::CheckFollowPoint subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_CheckFollowPoint_140EE2E40(Follow* self)
 {
     if (self->owner->enemy())

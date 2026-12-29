@@ -1,3 +1,4 @@
+// Server indexed networked slot element setters.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -43,7 +44,7 @@ static FORCEINLINE void SetElement(u8* entity, int index, int& value)
 }
 using namespace IndexedNetworkSlots;
 
-// @decomp va=0x140c07740 symbol=SetNetworkElement_140C07740 status=matched name=sub_140c07740 subsys=server_and_world
+// @decomp va=0x140c07740 symbol=SetNetworkElement_140C07740 status=cleaned name=SetNetworkElement subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetNetworkElement_140C07740(u8* entity, int index, float value)
 {
     if (unsigned(index) <= 7)
@@ -61,13 +62,13 @@ extern "C" DECOMP_NOINLINE void SetNetworkElement_140C07740(u8* entity, int inde
         Warn_1408DDB70("Given index %d is not in range [0,%d).\n", index, 8);
 }
 
-// @decomp va=0x140c077c0 symbol=SetNetworkElement_140C077C0 status=matched name=sub_140c077c0 subsys=server_and_world
+// @decomp va=0x140c077c0 symbol=SetNetworkElement_140C077C0 status=cleaned name=SetNetworkElement subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetNetworkElement_140C077C0(u8* entity, int index, int value)
 {
     SetElement<0xbb8, 8>(entity, index, value);
 }
 
-// @decomp va=0x140c07830 symbol=SetNetworkElement_140C07830 status=matched name=sub_140c07830 subsys=server_and_world
+// @decomp va=0x140c07830 symbol=SetNetworkElement_140C07830 status=cleaned name=SetNetworkElement subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetNetworkElement_140C07830(u8* entity, int index, float value)
 {
     if (unsigned(index) <= 7)

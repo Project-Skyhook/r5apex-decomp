@@ -1,4 +1,5 @@
 // @decomp-flags /volatile:iso
+// Source Engine: Initializes a weapon state block with default sentinel pairs.
 #include "tier0/platform.h"
 #include <cfloat>
 extern "C" const u8 g_weaponTable_1414B0DD8[];
@@ -40,7 +41,7 @@ static FORCEINLINE void ResetPair(volatile WeaponState& s)
     s.weights[2 * i + 1] = -1.0f;
 }
 
-// @decomp va=0x1409f4c40 symbol=WeaponState_Init status=matched name=sub_1409f4c40 subsys=weapons_and_combat
+// @decomp va=0x1409f4c40 symbol=WeaponState_Init status=cleaned name=WeaponState_Init subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE WeaponState* WeaponState_Init(WeaponState* state)
 {
     volatile WeaponState& s = *state;

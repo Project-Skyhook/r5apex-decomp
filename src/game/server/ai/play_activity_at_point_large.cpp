@@ -1,3 +1,4 @@
+// Server AI activity playback at target point helper.
 namespace AIPlay
 {
 struct NPC
@@ -30,7 +31,7 @@ extern void Refresh_140EB9860(NPC*);
 }
 using namespace AIPlay;
 
-// @decomp va=0x140eba200 symbol=AI_PlayActivityAtPoint_140EBA200 status=matched name=sub_140eba200 subsys=ai_and_nav
+// @decomp va=0x140eba200 symbol=AI_PlayActivityAtPoint_140EBA200 status=cleaned name=AI_PlayActivityAtPoint subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_PlayActivityAtPoint_140EBA200(NPC* self, const char* name, const Vector& origin, const Vector& angles, float duration)
 {
     if (!IsInterruptable_140ED66E0(self))

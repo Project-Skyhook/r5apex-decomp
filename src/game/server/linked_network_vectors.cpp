@@ -1,3 +1,4 @@
+// Server linked networked vector value setters.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -86,7 +87,7 @@ static FORCEINLINE void SetLink(u8* entity, size_t offset, u8* linked)
 }
 using namespace LinkedValues;
 
-// @decomp va=0x140dd4100 symbol=SetLinkedValues_140DD4100 status=matched name=sub_140dd4100 subsys=server_and_world
+// @decomp va=0x140dd4100 symbol=SetLinkedValues_140DD4100 status=cleaned name=SetLinkedValues subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetLinkedValues_140DD4100(u8* entity, u8* linked, const Vector* position, float a, float b, float c)
 {
     SetLink(entity, 0x6bfc, linked);

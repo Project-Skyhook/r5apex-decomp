@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): GetEntityDebugString implementation.
 #include "tier0/platform.h"
 
 
@@ -25,7 +26,7 @@ static FORCEINLINE bool IsValid(int context, u8* entity)
 }
 }
 
-// @decomp va=0x141058ac0 symbol=Miles_GetEntityDebugString_141058AC0 status=matched name=GetEntityDebugString subsys=audio_and_miles
+// @decomp va=0x141058ac0 symbol=Miles_GetEntityDebugString_141058AC0 status=cleaned name=GetEntityDebugString subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE const char* Miles_GetEntityDebugString_141058AC0(Script* self, u8* entity)
 {
     int context = self->context;

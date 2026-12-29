@@ -1,3 +1,4 @@
+// Source Engine: Begins asynchronous decal shoot job submission in CVEfx.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -22,7 +23,7 @@ extern "C" void ProcessDecals_14027C530();
 extern "C" void QueueJob_14045A9D0(byte, u32);
 extern "C" void SignalQueue_14045A700(byte, int);
 
-// @decomp va=0x14027e930 symbol=CVEfx_DecalShoot_AsyncBegin_14027E930 status=matched name=CVEfx::DecalShoot_AsyncBegin subsys=engine_core
+// @decomp va=0x14027e930 symbol=CVEfx_DecalShoot_AsyncBegin_14027E930 status=cleaned name=CVEfx::DecalShoot_AsyncBegin subsys=engine_core
 extern "C" DECOMP_NOINLINE void CVEfx_DecalShoot_AsyncBegin_14027E930(void *)
 {
     if (!g_DecalCount_16069BD38)

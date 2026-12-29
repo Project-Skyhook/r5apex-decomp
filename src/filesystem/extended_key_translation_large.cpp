@@ -1,3 +1,4 @@
+// Source Engine filesystem: TranslateExtendedKey implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -14,7 +15,7 @@ enum ButtonCode
 };
 }
 
-// @decomp va=0x1403a1b60 symbol=TranslateExtendedKey_1403A1B60 status=matched name=sub_1403a1b60 subsys=files_and_rpak
+// @decomp va=0x1403a1b60 symbol=TranslateExtendedKey_1403A1B60 status=cleaned name=TranslateExtendedKey subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE ButtonCode TranslateExtendedKey_1403A1B60(ButtonCode code, bool extended)
 {
     if (!extended)

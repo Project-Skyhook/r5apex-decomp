@@ -1,3 +1,4 @@
+// Source Engine: Looks up an active network channel by socket and remote address.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -38,7 +39,7 @@ extern "C" Channel** g_Channels_160697C40;
 extern "C" int g_Count_160697C58;
 }
 
-// @decomp va=0x140264920 symbol=FindChannel_140264920 status=matched name=sub_140264920 subsys=engine_core
+// @decomp va=0x140264920 symbol=FindChannel_140264920 status=cleaned name=FindChannel subsys=engine_core
 extern "C" DECOMP_NOINLINE Channel* FindChannel_140264920(int socket, const Address* address)
 {
     EnterCriticalSection(g_Lock_160697C60);

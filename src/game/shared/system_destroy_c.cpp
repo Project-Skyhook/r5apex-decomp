@@ -1,3 +1,4 @@
+// Source Engine: Scalar/vector deleting destructors for shared client and weapon systems.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -34,31 +35,31 @@ extern "C" const char VTable_1414B1950[];
 extern "C" void DestroyObject_140716530(void*);
 extern "C" const char VTable_1415A5588[];
 
-// @decomp va=0x1405aa6e0 symbol=CViewportClientSystem_ScalarDelete_1405AA6E0 status=matched name=CViewportClientSystem::`vector deleting destructor' subsys=physics
+// @decomp va=0x1405aa6e0 symbol=CViewportClientSystem_ScalarDelete_1405AA6E0 status=cleaned name=CViewportClientSystem::`vector deleting destructor' subsys=physics
 extern "C" DECOMP_NOINLINE void* CViewportClientSystem_ScalarDelete_1405AA6E0(void* self, u32 flags)
 {
     return DestroyInstance(self, flags, VTable_1413EA028, DestroyObject_14083B410, 8);
 }
 
-// @decomp va=0x1405eb560 symbol=CPixelVisibilitySystem_ScalarDelete_1405EB560 status=matched name=CPixelVisibilitySystem::`vector deleting destructor' subsys=client_entities
+// @decomp va=0x1405eb560 symbol=CPixelVisibilitySystem_ScalarDelete_1405EB560 status=cleaned name=CPixelVisibilitySystem::`vector deleting destructor' subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CPixelVisibilitySystem_ScalarDelete_1405EB560(void* self, u32 flags)
 {
     return DestroyInstance(self, flags, VTable_1413EA028, DestroyObject_14083B410, 0x18);
 }
 
-// @decomp va=0x14084c4c0 symbol=C_DataObjectAccessSystem_ScalarDelete_14084C4C0 status=matched name=C_DataObjectAccessSystem::`vector deleting destructor' subsys=client_entities
+// @decomp va=0x14084c4c0 symbol=C_DataObjectAccessSystem_ScalarDelete_14084C4C0 status=cleaned name=C_DataObjectAccessSystem::`vector deleting destructor' subsys=client_entities
 extern "C" DECOMP_NOINLINE void* C_DataObjectAccessSystem_ScalarDelete_14084C4C0(void* self, u32 flags)
 {
     return DestroyInstance(self, flags, VTable_1413EA028, DestroyObject_14083B410, 0x118);
 }
 
-// @decomp va=0x1409dc4a0 symbol=sub_1409dc4a0_ScalarDelete_1409DC4A0 status=matched name=sub_1409dc4a0 subsys=weapons_and_combat
+// @decomp va=0x1409dc4a0 symbol=sub_1409dc4a0_ScalarDelete_1409DC4A0 status=cleaned name=WeaponSystem_ScalarDeleteA subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* sub_1409dc4a0_ScalarDelete_1409DC4A0(void* self, u32 flags)
 {
     return DestroyInstance(self, flags, VTable_1414B1950, DestroyObject_140716530, 0xe0);
 }
 
-// @decomp va=0x140fa4850 symbol=sub_140fa4850_ScalarDelete_140FA4850 status=matched name=sub_140fa4850 subsys=weapons_and_combat
+// @decomp va=0x140fa4850 symbol=sub_140fa4850_ScalarDelete_140FA4850 status=cleaned name=WeaponSystem_ScalarDeleteB subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* sub_140fa4850_ScalarDelete_140FA4850(void* self, u32 flags)
 {
     return DestroyInstance(self, flags, VTable_1415A5588, DestroyObject_140716530, 0xe0);

@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// CMatQueuedRenderContext rectangle command enqueuers
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>
@@ -113,7 +114,7 @@ static FORCEINLINE void QueueExtended(void (*dispatch)(), Playback play, Context
 extern "C" void Dispatch_1403CDE00();
 extern "C" void Play_1403D0160(CommandBuffer*);
 
-// @decomp va=0x1403ce560 symbol=MatQueueRect_95 status=matched name=CMatQueuedRenderContext::vfunc_95 subsys=rendering
+// @decomp va=0x1403ce560 symbol=MatQueueRect_95 status=cleaned name=CMatQueuedRenderContext::vfunc_95 subsys=rendering
 extern "C" DECOMP_NOINLINE void MatQueueRect_95(Context* self, const Data* input, const Rect* rect)
 {
     QueueBase(Dispatch_1403CDE00, Play_1403D0160, self, input, rect);
@@ -122,7 +123,7 @@ extern "C" DECOMP_NOINLINE void MatQueueRect_95(Context* self, const Data* input
 extern "C" void Dispatch_1403CDE30();
 extern "C" void Play_1403D01B0(CommandBuffer*);
 
-// @decomp va=0x1403ce6f0 symbol=MatQueueRect_97 status=matched name=CMatQueuedRenderContext::vfunc_97 subsys=rendering
+// @decomp va=0x1403ce6f0 symbol=MatQueueRect_97 status=cleaned name=CMatQueuedRenderContext::vfunc_97 subsys=rendering
 extern "C" DECOMP_NOINLINE void MatQueueRect_97(Context* self, const Data* input, const Rect* rect, int index, u8 enabled)
 {
     QueueExtended(Dispatch_1403CDE30, Play_1403D01B0, self, input, rect, index, enabled);
@@ -130,7 +131,7 @@ extern "C" DECOMP_NOINLINE void MatQueueRect_97(Context* self, const Data* input
 
 extern "C" void Dispatch_1403CDE70();
 
-// @decomp va=0x1403ce7d0 symbol=MatQueueRect_98 status=matched name=CMatQueuedRenderContext::vfunc_98 subsys=rendering
+// @decomp va=0x1403ce7d0 symbol=MatQueueRect_98 status=cleaned name=CMatQueuedRenderContext::vfunc_98 subsys=rendering
 extern "C" DECOMP_NOINLINE void MatQueueRect_98(Context* self, const Data* input, const Rect* rect)
 {
     QueueBase(Dispatch_1403CDE70, Play_1403D0160, self, input, rect);
@@ -138,7 +139,7 @@ extern "C" DECOMP_NOINLINE void MatQueueRect_98(Context* self, const Data* input
 
 extern "C" void Dispatch_1403CDEA0();
 
-// @decomp va=0x1403ce890 symbol=MatQueueRect_99 status=matched name=CMatQueuedRenderContext::vfunc_99 subsys=rendering
+// @decomp va=0x1403ce890 symbol=MatQueueRect_99 status=cleaned name=CMatQueuedRenderContext::vfunc_99 subsys=rendering
 extern "C" DECOMP_NOINLINE void MatQueueRect_99(Context* self, const Data* input, const Rect* rect)
 {
     QueueBase(Dispatch_1403CDEA0, Play_1403D0160, self, input, rect);
@@ -146,7 +147,7 @@ extern "C" DECOMP_NOINLINE void MatQueueRect_99(Context* self, const Data* input
 
 extern "C" void Dispatch_1403CDED0();
 
-// @decomp va=0x1403cea30 symbol=MatQueueRect_101 status=matched name=CMatQueuedRenderContext::vfunc_101 subsys=rendering
+// @decomp va=0x1403cea30 symbol=MatQueueRect_101 status=cleaned name=CMatQueuedRenderContext::vfunc_101 subsys=rendering
 extern "C" DECOMP_NOINLINE void MatQueueRect_101(Context* self, const Data* input, const Rect* rect, int index, u8 enabled)
 {
     QueueExtended(Dispatch_1403CDED0, Play_1403D01B0, self, input, rect, index, enabled);
@@ -154,7 +155,7 @@ extern "C" DECOMP_NOINLINE void MatQueueRect_101(Context* self, const Data* inpu
 
 extern "C" void Dispatch_1403CDF10();
 
-// @decomp va=0x1403ceb10 symbol=MatQueueRect_102 status=matched name=CMatQueuedRenderContext::vfunc_102 subsys=rendering
+// @decomp va=0x1403ceb10 symbol=MatQueueRect_102 status=cleaned name=CMatQueuedRenderContext::vfunc_102 subsys=rendering
 extern "C" DECOMP_NOINLINE void MatQueueRect_102(Context* self, const Data* input, const Rect* rect)
 {
     QueueBase(Dispatch_1403CDF10, Play_1403D0160, self, input, rect);
@@ -162,7 +163,7 @@ extern "C" DECOMP_NOINLINE void MatQueueRect_102(Context* self, const Data* inpu
 
 extern "C" void Dispatch_1403CDF40();
 
-// @decomp va=0x1403cebd0 symbol=MatQueueRect_103 status=matched name=CMatQueuedRenderContext::vfunc_103 subsys=rendering
+// @decomp va=0x1403cebd0 symbol=MatQueueRect_103 status=cleaned name=CMatQueuedRenderContext::vfunc_103 subsys=rendering
 extern "C" DECOMP_NOINLINE void MatQueueRect_103(Context* self, const Data* input, const Rect* rect)
 {
     QueueBase(Dispatch_1403CDF40, Play_1403D0160, self, input, rect);
@@ -172,7 +173,7 @@ struct Vec3 { float xyz[3]; };
 extern "C" void Play_1403D0050(CommandBuffer*);
 extern "C" void Dispatch_1403CDD70();
 
-// @decomp va=0x1403ce270 symbol=MatQueueRect_92 status=matched name=CMatQueuedRenderContext::vfunc_92 subsys=rendering
+// @decomp va=0x1403ce270 symbol=MatQueueRect_92 status=cleaned name=CMatQueuedRenderContext::vfunc_92 subsys=rendering
 extern "C" DECOMP_NOINLINE void MatQueueRect_92(Context* self, void* target, int slot, const Vec3* value, const Rect* rect)
 {
     struct Command
@@ -203,7 +204,7 @@ extern "C" DECOMP_NOINLINE void MatQueueRect_92(Context* self, void* target, int
 extern "C" void Dispatch_1403CDED0();
 extern "C" void Play_1403D01B0(CommandBuffer*);
 
-// @decomp va=0x1403ce950 symbol=MatQueueRect_100 status=matched name=CMatQueuedRenderContext::vfunc_100 subsys=rendering
+// @decomp va=0x1403ce950 symbol=MatQueueRect_100 status=cleaned name=CMatQueuedRenderContext::vfunc_100 subsys=rendering
 extern "C" DECOMP_NOINLINE void MatQueueRect_100(Context* self, const Data* input, const Rect* rect)
 {
     Method method;
@@ -237,7 +238,7 @@ extern "C" DECOMP_NOINLINE void MatQueueRect_100(Context* self, const Data* inpu
 extern "C" void Play_1403D0260(CommandBuffer*);
 extern "C" void Dispatch_1403CDFA0();
 
-// @decomp va=0x1403ced80 symbol=MatQueueRect_105 status=matched name=CMatQueuedRenderContext::vfunc_105 subsys=rendering
+// @decomp va=0x1403ced80 symbol=MatQueueRect_105 status=cleaned name=CMatQueuedRenderContext::vfunc_105 subsys=rendering
 extern "C" DECOMP_NOINLINE void MatQueueRect_105(Context* self, int x, int y, int z, u8 enabled, const Rect* rect)
 {
     struct Command
@@ -269,7 +270,7 @@ extern "C" DECOMP_NOINLINE void MatQueueRect_105(Context* self, int x, int y, in
 extern "C" void Play_1403D0110(CommandBuffer*);
 extern "C" void Dispatch_1403CDDE0();
 
-// @decomp va=0x1403ce4c0 symbol=MatQueueRect_94 status=matched name=CMatQueuedRenderContext::vfunc_94 subsys=rendering
+// @decomp va=0x1403ce4c0 symbol=MatQueueRect_94 status=cleaned name=CMatQueuedRenderContext::vfunc_94 subsys=rendering
 extern "C" DECOMP_NOINLINE void MatQueueRect_94(Context* self, void* target, int slot, const Vec3* value)
 {
     struct Command
@@ -297,7 +298,7 @@ extern "C" DECOMP_NOINLINE void MatQueueRect_94(Context* self, void* target, int
 extern "C" void Dispatch_1403CDF70();
 extern "C" void Play_1403D0210(CommandBuffer*);
 
-// @decomp va=0x1403cec90 symbol=MatQueueRect_104 status=matched name=CMatQueuedRenderContext::vfunc_104 subsys=rendering
+// @decomp va=0x1403cec90 symbol=MatQueueRect_104 status=cleaned name=CMatQueuedRenderContext::vfunc_104 subsys=rendering
 extern "C" DECOMP_NOINLINE void MatQueueRect_104(Context* self, void* source, int slot, void* target,
     int width, int height, const Rect* rect, int index)
 {

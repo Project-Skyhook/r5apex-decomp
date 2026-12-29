@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_ParseList implementation.
 #include <new>
 #include "tier0/platform.h"
 
@@ -22,7 +23,7 @@ extern "C" const char TooMany_1415B7B98[];
 extern "C" __declspec(noreturn) void Error_141068FB0(Parser*, const char*);
 }
 
-// @decomp va=0x141070bd0 symbol=Miles_ParseList_141070BD0 status=matched name=sub_141070bd0 subsys=audio_and_miles
+// @decomp va=0x141070bd0 symbol=Miles_ParseList_141070BD0 status=cleaned name=Miles_ParseList subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* Miles_ParseList_141070BD0(Parser* self, Node* (*parse)(Parser*))
 {
     if (self->capacity <= self->count)

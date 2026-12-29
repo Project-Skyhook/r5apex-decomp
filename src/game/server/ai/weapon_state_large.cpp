@@ -1,3 +1,4 @@
+// Server AI weapon state check helper.
 #include <intrin.h>
 // @decomp-flags /fp:precise
 namespace AIWeaponCheck
@@ -33,7 +34,7 @@ static __forceinline void* Resolve(unsigned handle)
 }
 using namespace AIWeaponCheck;
 
-// @decomp va=0x140ec0440 symbol=AI_CheckWeaponState_140EC0440 status=matched name=sub_140ec0440 subsys=ai_and_nav
+// @decomp va=0x140ec0440 symbol=AI_CheckWeaponState_140EC0440 status=cleaned name=AI_CheckWeaponState subsys=ai_and_nav
 extern "C" __declspec(noinline) bool AI_CheckWeaponState_140EC0440(NPC* self, int* activity)
 {
     using Check = void* (*)(NPC*);

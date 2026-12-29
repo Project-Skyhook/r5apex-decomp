@@ -1,3 +1,4 @@
+// Source Engine: Looks up a named weapon table entry and dispatches it with context.
 #include "tier0/platform.h"
 
 namespace WeaponNameLookup
@@ -22,7 +23,7 @@ extern "C" void Apply_14103DA70(u64, void*, float, void*);
 }
 using namespace WeaponNameLookup;
 
-// @decomp va=0x14103fc40 symbol=Weapon_LookupName_14103FC40 status=matched name=sub_14103fc40 subsys=weapons_and_combat
+// @decomp va=0x14103fc40 symbol=Weapon_LookupName_14103FC40 status=cleaned name=Weapon_LookupName subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_LookupName_14103FC40(void* self, const char* name, void*, void* context)
 {
     u64 hash = 0xcbf29ce484222325ull;

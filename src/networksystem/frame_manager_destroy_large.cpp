@@ -1,3 +1,4 @@
+// Source Engine networksystem: FrameManager_Destroy implementation.
 #include "tier0/platform.h"
 
 namespace ClientSnapshots
@@ -34,7 +35,7 @@ extern "C" void* g_Records_14BFFBAA0[16384];
 }
 using namespace ClientSnapshots;
 
-// @decomp va=0x1402d1400 symbol=FrameManager_Destroy_1402D1400 status=matched name=FrameManager_Destroy subsys=network
+// @decomp va=0x1402d1400 symbol=FrameManager_Destroy_1402D1400 status=cleaned name=FrameManager_Destroy subsys=network
 extern "C" DECOMP_NOINLINE void FrameManager_Destroy_1402D1400(Manager* manager)
 {
     manager->vtable = g_FrameManagerTable_141344220;

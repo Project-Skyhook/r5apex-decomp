@@ -1,3 +1,4 @@
+// Server AI behavior key-value, lookup, and schedule selection helpers.
 namespace AIBehaviorList
 {
 struct Behavior
@@ -33,7 +34,7 @@ extern void* DynamicCast_14119FA5C(void*, int, void*, void*, int);
 }
 using namespace AIBehaviorList;
 
-// @decomp va=0x140eb6db0 symbol=AI_BehaviorKeyValue_140EB6DB0 status=matched name=shared_vfunc_eb6db0 subsys=ai_and_nav
+// @decomp va=0x140eb6db0 symbol=AI_BehaviorKeyValue_140EB6DB0 status=cleaned name=AI_BehaviorKeyValue subsys=ai_and_nav
 extern "C" __declspec(noinline) bool AI_BehaviorKeyValue_140EB6DB0(NPC* self, const char* key, const char* value)
 {
     bool handled = BaseHandle_140B5B2E0(self, key, value);
@@ -50,7 +51,7 @@ extern "C" __declspec(noinline) bool AI_BehaviorKeyValue_140EB6DB0(NPC* self, co
     return handled;
 }
 
-// @decomp va=0x140f36d80 symbol=AI_GetFollowBehavior_140F36D80 status=matched name=sub_140f36d80 subsys=ai_and_nav
+// @decomp va=0x140f36d80 symbol=AI_GetFollowBehavior_140F36D80 status=cleaned name=AI_GetFollowBehavior subsys=ai_and_nav
 extern "C" __declspec(noinline) bool AI_GetFollowBehavior_140F36D80(NPC* self, Behavior** __restrict output)
 {
     Behavior** list = reinterpret_cast<List>(self->methods[415])(self);
@@ -64,7 +65,7 @@ extern "C" __declspec(noinline) bool AI_GetFollowBehavior_140F36D80(NPC* self, B
     return false;
 }
 
-// @decomp va=0x140ede2b0 symbol=AI_SelectBehaviorSchedule_140EDE2B0 status=matched name=shared_vfunc_ede2b0 subsys=ai_and_nav
+// @decomp va=0x140ede2b0 symbol=AI_SelectBehaviorSchedule_140EDE2B0 status=cleaned name=AI_SelectBehaviorSchedule subsys=ai_and_nav
 extern "C" __declspec(noinline) int AI_SelectBehaviorSchedule_140EDE2B0(NPC* self)
 {
     if (self->state != 6)

@@ -1,10 +1,11 @@
+// Source Engine networksystem: SendFormattedText implementation.
 #include "tier0/platform.h"
 #include <stdio.h>
 #include <stdarg.h>
 
 extern "C" void SendText_1402671E0(int, void*, const char*, ...);
 
-// @decomp va=0x140310230 symbol=SendFormattedText_140310230 status=matched name=SendFormattedText subsys=network
+// @decomp va=0x140310230 symbol=SendFormattedText_140310230 status=cleaned name=SendFormattedText subsys=network
 extern "C" DECOMP_NOINLINE void SendFormattedText_140310230(void*, int channel, void* address, const char* format, ...)
 {
     char text[1024];

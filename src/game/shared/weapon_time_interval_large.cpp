@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Checks whether a client weapon timing interval has elapsed.
 #include "tier0/platform.h"
 
 extern "C" bool IsReady_140869210(u8*);
@@ -9,7 +10,7 @@ static FORCEINLINE float& TimeAt(u8* object, size_t offset)
     return *reinterpret_cast<float*>(object + offset);
 }
 
-// @decomp va=0x1409dc860 symbol=CheckWeaponInterval_1409DC860 status=matched name=sub_1409dc860 subsys=weapons_and_combat
+// @decomp va=0x1409dc860 symbol=CheckWeaponInterval_1409DC860 status=cleaned name=CheckWeaponInterval subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool CheckWeaponInterval_1409DC860(u8* self)
 {
     if (!IsReady_140869210(self))

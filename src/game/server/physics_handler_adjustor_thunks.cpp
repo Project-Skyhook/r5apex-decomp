@@ -1,3 +1,4 @@
+// Server CPhysSaveRestoreBlockHandler destructor adjustor thunk.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -12,7 +13,7 @@ static FORCEINLINE T* AdjustThis(void* self, u64 offset)
 
 extern "C" void* ScalarDeletingDtor_140bd5670(void* self, u32 flags); // 0x140bd5670
 
-// @decomp va=0x140c929a4 symbol=CPhysSaveRestoreBlockHandler_AdjustDtor_140c929a4 status=matched name=CPhysSaveRestoreBlockHandler::vfunc_0 subsys=server_and_world
+// @decomp va=0x140c929a4 symbol=CPhysSaveRestoreBlockHandler_AdjustDtor_140c929a4 status=cleaned name=CPhysSaveRestoreBlockHandler::AdjustDtor subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CPhysSaveRestoreBlockHandler_AdjustDtor_140c929a4(void* self, u32 flags)
 {
     return ScalarDeletingDtor_140bd5670(AdjustThis<void>(self, 0x8), flags);

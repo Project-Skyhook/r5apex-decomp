@@ -1,3 +1,4 @@
+// Source Engine tier1: FindKeyValues implementation.
 #include "tier0/platform.h"
 
 static FORCEINLINE byte Lower(byte c)
@@ -34,7 +35,7 @@ static FORCEINLINE const char* Find(const char* text, const char* search, ptrdif
     return nullptr;
 }
 
-// @decomp va=0x14047c990 symbol=FindKeyValues_14047C990 status=matched name=sub_14047c990 subsys=engine_core
+// @decomp va=0x14047c990 symbol=FindKeyValues_14047C990 status=cleaned name=FindKeyValues subsys=engine_core
 extern "C" DECOMP_NOINLINE const char* FindKeyValues_14047C990(const char* text)
 {
     return Find(text, "keyvalues2", 256);

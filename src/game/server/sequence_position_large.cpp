@@ -1,3 +1,4 @@
+// Server animating entity sequence position query.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -11,7 +12,7 @@ extern "C" void Evaluate_140B45DD0(u8*, int, float, Vector*, Vector*, Vector*);
 }
 using namespace ServerOverlay;
 
-// @decomp va=0x140cc9110 symbol=GetSequencePosition_140CC9110 status=matched name=sub_140cc9110 subsys=server_and_world
+// @decomp va=0x140cc9110 symbol=GetSequencePosition_140CC9110 status=cleaned name=GetSequencePosition subsys=server_and_world
 extern "C" DECOMP_NOINLINE Vector* GetSequencePosition_140CC9110(u8* entity, Vector* result, const char* name)
 {
     *result = [&]() -> Vector

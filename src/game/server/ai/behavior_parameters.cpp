@@ -1,3 +1,4 @@
+// Server AI behavior parameter accessor helpers.
 #include "tier0/platform.h"
 
 namespace BehaviorFields
@@ -31,7 +32,7 @@ static FORCEINLINE bool Lookup(void* npc, T*& behavior)
 }
 using namespace BehaviorFields;
 
-// @decomp va=0x140ebd1d0 symbol=AI_BehaviorField_ebd1d0 status=matched name=sub_140ebd1d0 subsys=ai_and_nav
+// @decomp va=0x140ebd1d0 symbol=AI_BehaviorField_ebd1d0 status=cleaned name=AI_BehaviorField subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_BehaviorField_ebd1d0(void* npc, float value)
 {
     Follow* behavior;
@@ -40,7 +41,7 @@ extern "C" DECOMP_NOINLINE void AI_BehaviorField_ebd1d0(void* npc, float value)
     behavior->parameters[0] = value;
 }
 
-// @decomp va=0x140ebd230 symbol=AI_BehaviorField_ebd230 status=matched name=sub_140ebd230 subsys=ai_and_nav
+// @decomp va=0x140ebd230 symbol=AI_BehaviorField_ebd230 status=cleaned name=AI_BehaviorField subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_BehaviorField_ebd230(void* npc, float value)
 {
     Follow* behavior;
@@ -49,7 +50,7 @@ extern "C" DECOMP_NOINLINE void AI_BehaviorField_ebd230(void* npc, float value)
     behavior->parameters[1] = value;
 }
 
-// @decomp va=0x140ebd290 symbol=AI_BehaviorField_ebd290 status=matched name=sub_140ebd290 subsys=ai_and_nav
+// @decomp va=0x140ebd290 symbol=AI_BehaviorField_ebd290 status=cleaned name=AI_BehaviorField subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_BehaviorField_ebd290(void* npc, float value)
 {
     Follow* behavior;
@@ -58,7 +59,7 @@ extern "C" DECOMP_NOINLINE void AI_BehaviorField_ebd290(void* npc, float value)
     behavior->parameters[2] = value;
 }
 
-// @decomp va=0x140ebe360 symbol=AI_BehaviorField_ebe360 status=matched name=sub_140ebe360 subsys=ai_and_nav
+// @decomp va=0x140ebe360 symbol=AI_BehaviorField_ebe360 status=cleaned name=AI_BehaviorField subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_BehaviorField_ebe360(void* npc, float value)
 {
     Assault* behavior;
@@ -67,7 +68,7 @@ extern "C" DECOMP_NOINLINE void AI_BehaviorField_ebe360(void* npc, float value)
     behavior->parameter = value;
 }
 
-// @decomp va=0x140ebe100 symbol=AI_BehaviorField_ebe100 status=matched name=sub_140ebe100 subsys=ai_and_nav
+// @decomp va=0x140ebe100 symbol=AI_BehaviorField_ebe100 status=cleaned name=AI_BehaviorField subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_BehaviorField_ebe100(void* npc)
 {
     Assault* behavior;
@@ -76,7 +77,7 @@ extern "C" DECOMP_NOINLINE void AI_BehaviorField_ebe100(void* npc)
     behavior->mode = 0;
 }
 
-// @decomp va=0x140ebe440 symbol=AI_BehaviorField_ebe440 status=matched name=sub_140ebe440 subsys=ai_and_nav
+// @decomp va=0x140ebe440 symbol=AI_BehaviorField_ebe440 status=cleaned name=AI_BehaviorField subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_BehaviorField_ebe440(void* npc, bool value)
 {
     Assault* behavior;

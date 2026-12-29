@@ -1,3 +1,4 @@
+// Animated entity normal VPhysics initialization routine
 #include "tier0/platform.h"
 
 namespace
@@ -58,7 +59,7 @@ static FORCEINLINE void SetSolid(Collision& c, byte type, int flags)
 }
 }
 
-// @decomp va=0x1407d7750 symbol=VPhysicsInitNormal_1407D7750 status=matched name=sub_1407d7750 subsys=animation
+// @decomp va=0x1407d7750 symbol=VPhysicsInitNormal_1407D7750 status=cleaned name=VPhysicsInitNormal subsys=animation
 extern "C" DECOMP_NOINLINE PhysicsObject* VPhysicsInitNormal_1407D7750(Entity* self, int, int flags, bool asleep, const void* solid)
 {
     self->methods->DestroyPhysics(self);

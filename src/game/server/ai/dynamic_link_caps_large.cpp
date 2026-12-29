@@ -1,3 +1,4 @@
+// Server CAI_DynamicLink object capabilities query.
 namespace AICaps
 {
 struct Entity
@@ -58,7 +59,7 @@ static __forceinline unsigned ObjectCaps(Entity* self)
 }
 using namespace AICaps;
 
-// @decomp va=0x140efaac0 symbol=AI_DynamicLinkObjectCaps_140EFAAC0 status=matched name=CAI_DynamicLink::vfunc_32 subsys=ai_and_nav
+// @decomp va=0x140efaac0 symbol=AI_DynamicLinkObjectCaps_140EFAAC0 status=cleaned name=CAI_DynamicLink::DynamicLinkObjectCaps subsys=ai_and_nav
 extern "C" __declspec(noinline) unsigned AI_DynamicLinkObjectCaps_140EFAAC0(Entity* self)
 {
     int caps = ObjectCaps(self) & ~0x80u;

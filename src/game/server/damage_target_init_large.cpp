@@ -1,3 +1,4 @@
+// Server damage target initialization helper.
 #include "tier0/platform.h"
 
 namespace ServerDamage
@@ -19,7 +20,7 @@ extern "C" void InitDamage_140C37730(DamageInfo*, Entity*, Entity*, Entity*, u16
 
 using namespace ServerDamage;
 
-// @decomp va=0x140c37ae0 symbol=InitTargetDamage_140C37AE0 status=matched name=sub_140c37ae0 subsys=server_and_world
+// @decomp va=0x140c37ae0 symbol=InitTargetDamage_140C37AE0 status=cleaned name=InitTargetDamage subsys=server_and_world
 extern "C" DECOMP_NOINLINE void InitTargetDamage_140C37AE0(DamageInfo* info, Entity* target,
     Entity* inflictor, Entity* attacker, Entity* weapon, u16 source, const Vector*, const Vector*,
     const Vector*, float damage, int type)

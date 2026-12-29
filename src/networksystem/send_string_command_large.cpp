@@ -1,3 +1,4 @@
+// Source Engine networksystem: SendStringCommand implementation.
 #include "tier0/platform.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -17,7 +18,7 @@ struct StringCommand
 extern "C" void* g_StringCommandVTable_141344320[];
 extern "C" bool SendMessage_140312470(void*, StringCommand*, bool, bool);
 
-// @decomp va=0x1403123a0 symbol=SendStringCommand_1403123A0 status=matched name=SendStringCommand subsys=network
+// @decomp va=0x1403123a0 symbol=SendStringCommand_1403123A0 status=cleaned name=SendStringCommand subsys=network
 extern "C" DECOMP_NOINLINE void SendStringCommand_1403123A0(void* client, const char* format, ...)
 {
     char text[256];

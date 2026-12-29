@@ -1,3 +1,4 @@
+// Source Engine networksystem: string/peer/PData tables, CVEngineServer queries, user messages, and relay heartbeats.
 #include "tier0/platform.h"
 #include <string.h>
 #include <stdarg.h>
@@ -358,7 +359,7 @@ extern "C" void __fastcall CRenderTexEd_BaseApplyScheme(void* self, IVguiSchemeN
 // Verified Exact Matches (9 funcs, 1,516 B) + Fixed Net_UnmountCommonVPK (169 B)
 // ============================================================================
 
-// @decomp va=0x14031c3b0 symbol=NetSlots_ResetAllCounters status=matched name=sub_14031c3b0 subsys=network
+// @decomp va=0x14031c3b0 symbol=NetSlots_ResetAllCounters status=cleaned name=NetSlots_ResetAllCounters subsys=network
 extern "C" DECOMP_NOINLINE void NetSlots_ResetAllCounters()
 {
     for (int32 i = 0; i < 20; ++i)
@@ -368,7 +369,7 @@ extern "C" DECOMP_NOINLINE void NetSlots_ResetAllCounters()
     }
 }
 
-// @decomp va=0x140330bd0 symbol=Origin_QueryDefaultPresence status=matched name=sub_140330bd0 subsys=network
+// @decomp va=0x140330bd0 symbol=Origin_QueryDefaultPresence status=cleaned name=Origin_QueryDefaultPresence subsys=network
 extern "C" DECOMP_NOINLINE void Origin_QueryDefaultPresence()
 {
     uint64 userId = 0x000000E8E3EA0F8Eull;
@@ -378,14 +379,14 @@ extern "C" DECOMP_NOINLINE void Origin_QueryDefaultPresence()
     Origin_CleanupQuery(Origin_GetSDKHandle(), &userId, 1);
 }
 
-// @decomp va=0x140330cc0 symbol=Origin_SendDefaultInvite status=matched name=sub_140330cc0 subsys=network
+// @decomp va=0x140330cc0 symbol=Origin_SendDefaultInvite status=cleaned name=Origin_SendDefaultInvite subsys=network
 extern "C" DECOMP_NOINLINE void Origin_SendDefaultInvite()
 {
     uint64 id = _strtoui64("1000256180110", NULL, 0);
     Origin_SendInvite(Origin_GetSDKHandle(), id, 30000, &g_pOriginInviteCb, 0);
 }
 
-// @decomp va=0x14028e890 symbol=CClientState_ProcessUserMessage status=matched name=CClientState__ProcessUserMessage subsys=network
+// @decomp va=0x14028e890 symbol=CClientState_ProcessUserMessage status=cleaned name=CClientState::ProcessUserMessage subsys=network
 extern "C" DECOMP_NOINLINE bool CClientState_ProcessUserMessage(const uint8* self, UserMessageMsg* msg)
 {
     if (*reinterpret_cast<const int32*>(self + 0x88) < 2)
@@ -417,7 +418,7 @@ extern "C" DECOMP_NOINLINE bool CClientState_ProcessUserMessage(const uint8* sel
     return g_pClientDLL->DispatchUserMessage(msg->m_nType, &reader) != false;
 }
 
-// @decomp va=0x1402d00f0 symbol=Net_GetSignonStateName status=matched name=sub_1402d00f0 subsys=network
+// @decomp va=0x1402d00f0 symbol=Net_GetSignonStateName status=cleaned name=Net_GetSignonStateName subsys=network
 extern "C" DECOMP_NOINLINE const char* Net_GetSignonStateName(int32 state)
 {
     switch (state)
@@ -438,7 +439,7 @@ extern "C" DECOMP_NOINLINE const char* Net_GetSignonStateName(int32 state)
     }
 }
 
-// @decomp va=0x14034c200 symbol=NetRelay_GetPeerInfo status=matched name=sub_14034c200 subsys=network
+// @decomp va=0x14034c200 symbol=NetRelay_GetPeerInfo status=cleaned name=NetRelay_GetPeerInfo subsys=network
 extern "C" DECOMP_NOINLINE bool NetRelay_GetPeerInfo(int32 idx, NetRelayInfoBlock* out)
 {
     EnterCriticalSection(g_NetRelayLock);
@@ -452,7 +453,7 @@ extern "C" DECOMP_NOINLINE bool NetRelay_GetPeerInfo(int32 idx, NetRelayInfoBloc
     return true;
 }
 
-// @decomp va=0x1402ca510 symbol=TextureList_CompareSize status=matched name=sub_1402ca510 subsys=network
+// @decomp va=0x1402ca510 symbol=TextureList_CompareSize status=cleaned name=TextureList_CompareSize subsys=network
 extern "C" DECOMP_NOINLINE int32 TextureList_CompareSize(void* unused, void** a, void** b)
 {
     const char* s1 = KV_GetString(*a, "Size", "");
@@ -464,7 +465,7 @@ extern "C" DECOMP_NOINLINE int32 TextureList_CompareSize(void* unused, void** a,
     return (v1 <= v2) ? 0 : -1;
 }
 
-// @decomp va=0x14034bff0 symbol=NetRelay_ClearPeerTable status=matched name=sub_14034bff0 subsys=network
+// @decomp va=0x14034bff0 symbol=NetRelay_ClearPeerTable status=cleaned name=NetRelay_ClearPeerTable subsys=network
 extern "C" DECOMP_NOINLINE void NetRelay_ClearPeerTable()
 {
     EnterCriticalSection(g_NetRelayLock);
@@ -476,7 +477,7 @@ extern "C" DECOMP_NOINLINE void NetRelay_ClearPeerTable()
     LeaveCriticalSection(g_NetRelayLock);
 }
 
-// @decomp va=0x14035d7b0 symbol=PData_AllocItemDefs status=matched name=sub_14035d7b0 subsys=network
+// @decomp va=0x14035d7b0 symbol=PData_AllocItemDefs status=cleaned name=PData_AllocItemDefs subsys=network
 extern "C" DECOMP_NOINLINE PDataItemDef48* PData_AllocItemDefs(PDataTableRaw* tbl, uint64 count)
 {
     uint64 cur = tbl->m_nCount;
@@ -493,21 +494,21 @@ extern "C" DECOMP_NOINLINE PDataItemDef48* PData_AllocItemDefs(PDataTableRaw* tb
 // New Zero-Branch & Single-Branch Network Functions
 // ============================================================================
 
-// @decomp va=0x140314e80 symbol=CVEngineServer_GetClientNetChan status=matched name=CVEngineServer::vfunc_50 subsys=network
+// @decomp va=0x140314e80 symbol=CVEngineServer_GetClientNetChan status=cleaned name=CVEngineServer::GetClientNetChan subsys=network
 extern "C" DECOMP_NOINLINE void* CVEngineServer_GetClientNetChan(void* self, int32 slot)
 {
     uint8* ch = *reinterpret_cast<uint8**>(g_ServerClientsBase + (int64)slot * 0x4A4C0 - 0x4A4C0);
     return NetChan_GetPeer(ch + 0x1AB0, 0);
 }
 
-// @decomp va=0x1403081a0 symbol=CClient_ProcessVoiceInit status=matched name=CClient::vfunc_16 subsys=network
+// @decomp va=0x1403081a0 symbol=CClient_ProcessVoiceInit status=cleaned name=CClient::ProcessVoiceInit subsys=network
 extern "C" DECOMP_NOINLINE bool CClient_ProcessVoiceInit(uint8* self, uint8* msg)
 {
     g_pVoiceMgr->OnVoiceInit(*reinterpret_cast<uint16*>(self + 0x0C), *reinterpret_cast<void**>(msg + 0x18));
     return true;
 }
 
-// @decomp va=0x140315f40 symbol=CVEngineServer_GetPDataTable status=matched name=CVEngineServer::vfunc_192 subsys=network
+// @decomp va=0x140315f40 symbol=CVEngineServer_GetPDataTable status=cleaned name=CVEngineServer::GetPDataTable subsys=network
 extern "C" DECOMP_NOINLINE void* CVEngineServer_GetPDataTable(void* self, void* unused, uint64 idx)
 {
     uint8* entry = *reinterpret_cast<uint8**>(g_PDataGlobalBase + (idx << 5) + 0x22CB8);
@@ -515,7 +516,7 @@ extern "C" DECOMP_NOINLINE void* CVEngineServer_GetPDataTable(void* self, void* 
     return *reinterpret_cast<void**>(g_PDataGlobalBase + slot * 40 + 0x20728);
 }
 
-// @decomp va=0x1403154f0 symbol=CVEngineServer_SetAllowVoice status=matched name=CVEngineServer::vfunc_133 subsys=network
+// @decomp va=0x1403154f0 symbol=CVEngineServer_SetAllowVoice status=cleaned name=CVEngineServer::SetAllowVoice subsys=network
 extern "C" DECOMP_NOINLINE void CVEngineServer_SetAllowVoice(void* self, uint8 bAllow)
 {
     g_bServerAllowVoice = bAllow;
@@ -966,7 +967,7 @@ extern "C" int32 g_nReplayState;
 extern "C" int32 g_nReplayFlag;
 extern "C" void __fastcall ReplayPanel_ResetState(IReplayPanelNet* p, int32 a, int32 b);
 
-// @decomp va=0x1402c3e20 symbol=TileViewPanelEx_ApplySettings status=matched name=vgui::TileViewPanelEx::vfunc_94 subsys=network
+// @decomp va=0x1402c3e20 symbol=TileViewPanelEx_ApplySettings status=cleaned name=vgui::TileViewPanelEx::ApplySettings subsys=network
 extern "C" DECOMP_NOINLINE void TileViewPanelEx_ApplySettings(ITileViewPanelNet* self, IKeyValuesTile* kv)
 {
     TileViewBase_ApplySettings(self, kv);
@@ -978,7 +979,7 @@ extern "C" DECOMP_NOINLINE void TileViewPanelEx_ApplySettings(ITileViewPanelNet*
     self->SetPropVal778(kv->GetInt18("Default", self->IsFlagD8()));
 }
 
-// @decomp va=0x1402cdb20 symbol=Net_ResetReplayUI status=matched name=sub_1402cdb20 subsys=network
+// @decomp va=0x1402cdb20 symbol=Net_ResetReplayUI status=cleaned name=Net_ResetReplayUI subsys=network
 extern "C" DECOMP_NOINLINE void Net_ResetReplayUI()
 {
     g_pEngineVGuiReplay->SetEnabled(1);
@@ -999,7 +1000,7 @@ extern "C" DECOMP_NOINLINE void Net_ResetReplayUI()
     g_nReplayFlag = 0;
 }
 
-// @decomp va=0x1402c7e20 symbol=CRenderTextureEditor_ApplySettings status=matched name=CRenderTextureEditor::vfunc_94 subsys=network
+// @decomp va=0x1402c7e20 symbol=CRenderTextureEditor_ApplySettings status=cleaned name=CRenderTextureEditor::ApplySettings subsys=network
 extern "C" DECOMP_NOINLINE void CRenderTextureEditor_ApplySettings(IRenderTexEdPanelNet* self, IKeyValuesTile* kv)
 {
     RenderTexEdBase_ApplySettings(self, kv);
@@ -1133,7 +1134,7 @@ extern "C" void __fastcall BatchE_Forward116(uint16 a, int32 b, void* c);
 extern "C" void __fastcall BatchE_ClientStateDtor(uint8* self, int32 flags);
 extern "C" void __fastcall BatchE_ClientDtor(uint8* self, int32 flags);
 
-// @decomp va=0x140315540 symbol=CVEngineServer_CountHumanClients status=matched name=CVEngineServer::vfunc_166 subsys=network
+// @decomp va=0x140315540 symbol=CVEngineServer_CountHumanClients status=cleaned name=CVEngineServer::CountHumanClients subsys=network
 extern "C" DECOMP_NOINLINE int32 CVEngineServer_CountHumanClients()
 {
     int32 total = g_nBatchE_MaxClients;
@@ -1485,7 +1486,7 @@ extern "C" uint8 g_BatchI_ClientPool[128 * 0x4A4C0];
 extern "C" struct { uint8 pad[0x6C]; int32 m_nVal; }* g_pBatchI_NotifyCvar;
 extern "C" void __fastcall BatchI_NotifyClient(uint8* cl, int32 level, const char* msg);
 
-// @decomp va=0x1402cc5e0 symbol=CTextureListPanel_OnCommandFilter status=matched name=CTextureListPanel::vfunc_308 subsys=network
+// @decomp va=0x1402cc5e0 symbol=CTextureListPanel_OnCommandFilter status=cleaned name=CTextureListPanel::OnCommandFilter subsys=network
 extern "C" DECOMP_NOINLINE void CTextureListPanel_OnCommandFilter(uint8* self)
 {
     if (V_stricmp_net("FilteringTxt", "Close") == 0)
@@ -1521,7 +1522,7 @@ extern "C" DECOMP_NOINLINE void CTextureListPanel_OnCommandFilter(uint8* self)
     reinterpret_cast<IBatchI_TexPanel240*>(self)->Repaint240(0, 0);
 }
 
-// @decomp va=0x14034de00 symbol=NetRelay_SendHeartbeat status=matched name=sub_14034de00 subsys=network
+// @decomp va=0x14034de00 symbol=NetRelay_SendHeartbeat status=cleaned name=NetRelay_SendHeartbeat subsys=network
 extern "C" DECOMP_NOINLINE void NetRelay_SendHeartbeat(uint8 arg)
 {
     g_bBatchI_HbArg = arg;
@@ -1558,7 +1559,7 @@ extern "C" DECOMP_NOINLINE void NetRelay_SendHeartbeat(uint8 arg)
     LeaveCriticalSection(g_BatchI_RingCS);
 }
 
-// @decomp va=0x1402bf650 symbol=Net_AdvanceDemoQueue status=matched name=sub_1402bf650 subsys=network
+// @decomp va=0x1402bf650 symbol=Net_AdvanceDemoQueue status=cleaned name=Net_AdvanceDemoQueue subsys=network
 extern "C" DECOMP_NOINLINE void Net_AdvanceDemoQueue()
 {
     if (g_nBatchI_DemoIdx == -1)
@@ -1585,7 +1586,7 @@ extern "C" DECOMP_NOINLINE void Net_AdvanceDemoQueue()
     ++g_nBatchI_DemoIdx;
 }
 
-// @decomp va=0x140313a50 symbol=SV_NotifyClients status=matched name=sub_140313a50 subsys=network
+// @decomp va=0x140313a50 symbol=SV_NotifyClients status=cleaned name=SV_NotifyClients subsys=network
 extern "C" DECOMP_NOINLINE void SV_NotifyClients()
 {
     for (int32 i = 0; i < g_nBatchI_MaxClients; ++i)

@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Classifies a point against convex hull planes for combat queries.
 #include "tier0/platform.h"
 #include <math.h>
 #include <intrin.h>
@@ -27,7 +28,7 @@ struct Hull
 };
 }
 
-// @decomp va=0x140a7efc0 symbol=Convex_ClassifyPoint_140A7EFC0 status=matched name=sub_140a7efc0 subsys=weapons_and_combat
+// @decomp va=0x140a7efc0 symbol=Convex_ClassifyPoint_140A7EFC0 status=cleaned name=Convex_ClassifyPoint subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int Convex_ClassifyPoint_140A7EFC0(const Hull* hull, const Vector& point)
 {
     const float y = point.y;

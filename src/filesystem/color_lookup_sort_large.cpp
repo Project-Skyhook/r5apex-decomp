@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine filesystem: std::_Pop_heap_hole_by_index instantiation for ColorSort weight lookup table.
 #include "tier0/platform.h"
 #include <algorithm>
 
@@ -34,4 +35,4 @@ struct HigherWeight
 
 template void std::partial_sort(u16*, u16*, u16*, ColorSort::HigherWeight);
 
-// @decomp va=0x1403ab260 symbol=??$_Pop_heap_hole_by_index@PEAGGUHigherWeight@ColorSort@@@std@@YAXPEAG_J1$$QEAGUHigherWeight@ColorSort@@@Z status=matched name=sub_1403ab260 subsys=files_and_rpak
+// @decomp va=0x1403ab260 symbol=??$_Pop_heap_hole_by_index@PEAGGUHigherWeight@ColorSort@@@std@@YAXPEAG_J1$$QEAGUHigherWeight@ColorSort@@@Z status=cleaned name=ColorSort::PopHeapHoleByIndex subsys=files_and_rpak

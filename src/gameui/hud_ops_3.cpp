@@ -249,7 +249,7 @@ extern void  UtlStrBuf_Grow3(UtlStrBufHud3* pBuf, s64 nDelta);
 
 extern "C" {
 
-// @decomp va=0x140979c20 symbol=CMouseMovementCapturePanel_OnMouseReleased status=matched name=CMouseMovementCapturePanel::vfunc_112 subsys=hud_and_rui
+// @decomp va=0x140979c20 symbol=CMouseMovementCapturePanel_OnMouseReleased status=cleaned name=CMouseMovementCapturePanel::vfunc_112 subsys=hud_and_rui
 void CMouseMovementCapturePanel_OnMouseReleased(HudPanelFull3* self, int nCode)
 {
     if (nCode == 0x6c)

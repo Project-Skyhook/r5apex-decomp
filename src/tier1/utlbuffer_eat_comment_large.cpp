@@ -1,3 +1,4 @@
+// Source Engine tier1: EatComment implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -47,7 +48,7 @@ static FORCEINLINE byte ReadByte(Buffer* b)
     return 0;
 }
 
-// @decomp va=0x14047dd40 symbol=EatComment_14047DD40 status=matched name=sub_14047dd40 subsys=engine_core
+// @decomp va=0x14047dd40 symbol=EatComment_14047DD40 status=cleaned name=EatComment subsys=engine_core
 extern "C" DECOMP_NOINLINE bool EatComment_14047DD40(Buffer* b)
 {
     if (!(b->flags & 1) || b->error)

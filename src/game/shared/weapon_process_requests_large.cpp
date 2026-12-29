@@ -1,3 +1,4 @@
+// Source Engine: Drains pending weapon requests and resolves target entity handles.
 #include "tier0/platform.h"
 
 namespace
@@ -37,7 +38,7 @@ extern "C" void Update_1409FFD00(byte*, byte*);
 extern "C" void Clear_140646800(byte*, int);
 }
 
-// @decomp va=0x1409ffe80 symbol=Weapon_ProcessRequests_1409FFE80 status=matched name=sub_1409ffe80 subsys=weapons_and_combat
+// @decomp va=0x1409ffe80 symbol=Weapon_ProcessRequests_1409FFE80 status=cleaned name=Weapon_ProcessRequests subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_ProcessRequests_1409FFE80()
 {
     for (int i = 0; i < g_RequestCount_16570D750; ++i)

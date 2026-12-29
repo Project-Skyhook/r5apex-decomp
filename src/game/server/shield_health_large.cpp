@@ -1,3 +1,4 @@
+// Server CBaseEntity shield health setter.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -34,7 +35,7 @@ static FORCEINLINE void Set(u8* self, int offset, const T& value)
 extern "C" u8* g_World_14D4ECEF8;
 extern "C" void Warning_1408DDB70(const char*, ...);
 
-// @decomp va=0x140d0c0c0 symbol=BaseEntity_SetShieldHealth_140D0C0C0 status=matched name=sub_140d0c0c0 subsys=server_and_world
+// @decomp va=0x140d0c0c0 symbol=BaseEntity_SetShieldHealth_140D0C0C0 status=cleaned name=BaseEntity_SetShieldHealth subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BaseEntity_SetShieldHealth_140D0C0C0(u8* self, int health)
 {
     const int& limit = *reinterpret_cast<int*>(self + 0xabc);

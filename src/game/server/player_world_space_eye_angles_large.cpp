@@ -1,3 +1,4 @@
+// Server CPlayer world-space eye angles enable and disable helpers.
 namespace
 {
 struct EntitySlot
@@ -35,7 +36,7 @@ static __forceinline void SetEyeAngles(unsigned char* flag, bool enabled)
 }
 }
 
-// @decomp va=0x140dd87a0 symbol=EnableWorldSpacePlayerEyeAngles status=matched name=CPlayer_EnableWorldSpacePlayerEyeAngles subsys=server_and_world
+// @decomp va=0x140dd87a0 symbol=EnableWorldSpacePlayerEyeAngles status=cleaned name=CPlayer::EnableWorldSpacePlayerEyeAngles subsys=server_and_world
 extern "C" void EnableWorldSpacePlayerEyeAngles(unsigned char* player)
 {
     if (reinterpret_cast<ViewState*>(player + 0x6888)->GetEntity())
@@ -46,7 +47,7 @@ extern "C" void EnableWorldSpacePlayerEyeAngles(unsigned char* player)
         Warning_1408DDB70("EnableWorldSpacePlayerEyeAngles(): Neither an anim view entity or view offset entity is set.\n");
 }
 
-// @decomp va=0x140dd8860 symbol=DisableWorldSpacePlayerEyeAngles status=matched name=CPlayer_DisableWorldSpacePlayerEyeAngles subsys=server_and_world
+// @decomp va=0x140dd8860 symbol=DisableWorldSpacePlayerEyeAngles status=cleaned name=CPlayer::DisableWorldSpacePlayerEyeAngles subsys=server_and_world
 extern "C" void DisableWorldSpacePlayerEyeAngles(unsigned char* player)
 {
     if (reinterpret_cast<ViewState*>(player + 0x6888)->GetEntity())

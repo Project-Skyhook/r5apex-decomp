@@ -1,3 +1,4 @@
+// Server CNPC_Gunship damage handling override.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -43,7 +44,7 @@ extern "C" void ApplyImpulse_140B5E6A0(void*, const Vector&);
 extern "C" int BaseTakeDamage_140E86C30(void*, const DamageInfo&);
 }
 
-// @decomp va=0x140d70760 symbol=Gunship_TakeDamage_140D70760 status=matched name=CNPC_Gunship::vfunc_352 subsys=server_and_world
+// @decomp va=0x140d70760 symbol=Gunship_TakeDamage_140D70760 status=cleaned name=CNPC_Gunship::Gunship_TakeDamage subsys=server_and_world
 extern "C" DECOMP_NOINLINE int Gunship_TakeDamage_140D70760(void* self, const DamageInfo& info)
 {
     DamageInfo copy;

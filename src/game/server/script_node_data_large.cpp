@@ -1,3 +1,4 @@
+// Server script AI navigation node data getter and setter.
 #include "tier0/platform.h"
 
 namespace ServerScriptNode
@@ -21,7 +22,7 @@ extern "C" void ScriptError_1408DDB70(const char*, ...);
 
 using namespace ServerScriptNode;
 
-// @decomp va=0x140cb5860 symbol=GetScriptNodeData_140CB5860 status=matched name=sub_140cb5860 subsys=server_and_world
+// @decomp va=0x140cb5860 symbol=GetScriptNodeData_140CB5860 status=cleaned name=GetScriptNodeData subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool GetScriptNodeData_140CB5860(int index, int slot)
 {
     if (!g_network)
@@ -50,7 +51,7 @@ extern "C" DECOMP_NOINLINE bool GetScriptNodeData_140CB5860(int index, int slot)
     }
 }
 
-// @decomp va=0x140cb5900 symbol=SetScriptNodeData_140CB5900 status=matched name=sub_140cb5900 subsys=server_and_world
+// @decomp va=0x140cb5900 symbol=SetScriptNodeData_140CB5900 status=cleaned name=SetScriptNodeData subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetScriptNodeData_140CB5900(int index, int slot, bool value)
 {
     if (!g_network)

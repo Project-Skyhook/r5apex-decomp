@@ -1,3 +1,4 @@
+// Server script registration for script mover functions.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -35,7 +36,7 @@ extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
 
 }
 
-// @decomp va=0x140c29420 symbol=Script_RegisterScriptMoverFunctions status=matched name=sub_140c29420 subsys=server_and_world
+// @decomp va=0x140c29420 symbol=Script_RegisterScriptMoverFunctions status=cleaned name=Script_RegisterScriptMoverFunctions subsys=server_and_world
 extern "C" void Script_RegisterScriptMoverFunctions(void* vm)
 {
     using namespace ScriptMoverScript;

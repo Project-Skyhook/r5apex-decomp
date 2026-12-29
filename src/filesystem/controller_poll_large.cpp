@@ -1,3 +1,4 @@
+// Source Engine filesystem: PollControllers implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -37,7 +38,7 @@ extern "C" void Connect_1403A1FD0(Input*, Controller*, int);
 extern "C" void QueueInput_14039F470(Input*, int, int, int, int, int);
 }
 
-// @decomp va=0x1403a0620 symbol=PollControllers_1403A0620 status=matched name=sub_1403a0620 subsys=files_and_rpak
+// @decomp va=0x1403a0620 symbol=PollControllers_1403A0620 status=cleaned name=PollControllers subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void PollControllers_1403A0620(Input* self)
 {
     Controller* device = self->controllers;

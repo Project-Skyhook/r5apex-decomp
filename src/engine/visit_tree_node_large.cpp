@@ -1,3 +1,4 @@
+// Source Engine: Traverses a tree node recursively and invokes the visitor callback.
 #include "tier0/platform.h"
 
 #include <intrin.h>
@@ -18,7 +19,7 @@ struct Tree
 extern "C" void VisitLeaves_1402256C0(void*, Tree*, unsigned*, unsigned);
 }
 
-// @decomp va=0x140223dd0 symbol=VisitTreeNode_140223DD0 status=matched name=sub_140223dd0 subsys=engine_core
+// @decomp va=0x140223dd0 symbol=VisitTreeNode_140223DD0 status=cleaned name=VisitTreeNode subsys=engine_core
 extern "C" DECOMP_NOINLINE void VisitTreeNode_140223DD0(void* visitor, Tree* tree, unsigned index)
 {
     const Node& node = tree->nodes[index];

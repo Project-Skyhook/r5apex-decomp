@@ -1,3 +1,4 @@
+// Source Engine networksystem: TextureList_OnCommand implementation.
 #include "tier0/platform.h"
 
 namespace TextureCommands
@@ -68,7 +69,7 @@ static DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right
 }
 using namespace TextureCommands;
 
-// @decomp va=0x1402cc700 symbol=TextureList_OnCommand_1402CC700 status=matched name=TextureList_OnCommand subsys=network
+// @decomp va=0x1402cc700 symbol=TextureList_OnCommand_1402CC700 status=cleaned name=TextureList_OnCommand subsys=network
 extern "C" DECOMP_NOINLINE void TextureList_OnCommand_1402CC700(Panel* panel, const char* command)
 {
     if (!Compare_140466D30(command, "Close"))

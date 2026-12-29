@@ -1,3 +1,4 @@
+// Source Engine: Releases queued network channel fragment buffers and resets state.
 #include "tier0/platform.h"
 
 extern "C" void* Move_14119E100(void*, const void*, size_t);
@@ -54,7 +55,7 @@ static FORCEINLINE Allocator* Memory()
 
 extern "C" void Delete_14117FCF0(void*, size_t);
 
-// @decomp va=0x140260780 symbol=ReleaseFragment_140260780 status=matched name=sub_140260780 subsys=engine_core
+// @decomp va=0x140260780 symbol=ReleaseFragment_140260780 status=cleaned name=ReleaseFragment subsys=engine_core
 extern "C" DECOMP_NOINLINE void ReleaseFragment_140260780(Channel* channel)
 {
     auto& pending = channel->pending;

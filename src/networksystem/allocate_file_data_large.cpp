@@ -1,3 +1,4 @@
+// Source Engine networksystem: AllocateFileData implementation.
 #include "tier0/platform.h"
 
 namespace NetworkStorage
@@ -40,7 +41,7 @@ extern "C" long ParseNumber_1411ADE6C(const char*, char**, int);
 }
 using namespace NetworkStorage;
 
-// @decomp va=0x140340bd0 symbol=AllocateFileData_140340BD0 status=matched name=AllocateFileData subsys=network
+// @decomp va=0x140340bd0 symbol=AllocateFileData_140340BD0 status=cleaned name=AllocateFileData subsys=network
 extern "C" DECOMP_NOINLINE void* AllocateFileData_140340BD0(Request* request)
 {
     const char* separator = nullptr;

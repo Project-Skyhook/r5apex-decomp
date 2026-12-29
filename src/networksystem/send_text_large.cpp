@@ -1,3 +1,4 @@
+// Source Engine networksystem: SendText implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -29,7 +30,7 @@ extern "C" int g_Enabled_14C11DF18;
 extern "C" TextSettings* g_Settings_141845ED8;
 extern "C" void Submit_140320EC0(const char*);
 
-// @decomp va=0x1402c2a40 symbol=SendText_1402C2A40 status=matched name=SendText subsys=network
+// @decomp va=0x1402c2a40 symbol=SendText_1402C2A40 status=cleaned name=SendText subsys=network
 extern "C" DECOMP_NOINLINE void SendText_1402C2A40(const Command* args)
 {
     char text[512] = {};

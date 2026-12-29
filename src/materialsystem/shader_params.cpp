@@ -291,7 +291,7 @@ extern "C"
     extern u8 g_ShaderExcDerivedVTableB[8];
 }
 
-// @decomp va=0x1404364e0 symbol=MatrixBuildOrtho status=matched name=MatrixBuildOrtho subsys=rendering
+// @decomp va=0x1404364e0 symbol=MatrixBuildOrtho status=cleaned name=MatrixBuildOrtho subsys=rendering
 extern "C" DECOMP_NOINLINE void MatrixBuildOrtho(VMatrix4x4* pOut, f32 flLeft, f32 flRight, f32 flBottom, f32 flTop, f32 flNear, f32 flFar)
 {
     f32 invRL = 1.0f / (flLeft - flRight);
@@ -318,7 +318,7 @@ extern "C" DECOMP_NOINLINE void MatrixBuildOrtho(VMatrix4x4* pOut, f32 flLeft, f
     pOut->m[3][3] = 1.0f;
 }
 
-// @decomp va=0x14042f200 symbol=Hermite_SplineVector status=matched name=Hermite_SplineVector subsys=rendering
+// @decomp va=0x14042f200 symbol=Hermite_SplineVector status=cleaned name=Hermite_SplineVector subsys=rendering
 extern "C" DECOMP_NOINLINE void Hermite_SplineVector(const Vector* p1, const Vector* p2, const Vector* d1, const Vector* d2, f32 t, Vector* pOut)
 {
     f32 tSqr = t * t;
@@ -345,7 +345,7 @@ extern "C" DECOMP_NOINLINE void Hermite_SplineVector(const Vector* p1, const Vec
     pOut->z += b4 * d2->z;
 }
 
-// @decomp va=0x1403c6430 symbol=CMaterialSystem_GetExportTable status=matched name=CMaterialSystem::vfunc_162 subsys=rendering
+// @decomp va=0x1403c6430 symbol=CMaterialSystem_GetExportTable status=cleaned name=CMaterialSystem::vfunc_162 subsys=rendering
 extern "C" DECOMP_NOINLINE bool CMaterialSystem_GetExportTable(void* pThis, MatSysExportsTable* pOut)
 {
     (void)pThis;
@@ -369,7 +369,7 @@ extern "C" DECOMP_NOINLINE bool CMaterialSystem_GetExportTable(void* pThis, MatS
     return true;
 }
 
-// @decomp va=0x1403f46d0 symbol=ShaderRenderTable_ClearSlots status=matched name=ShaderRenderTable_ClearSlots subsys=rendering
+// @decomp va=0x1403f46d0 symbol=ShaderRenderTable_ClearSlots status=cleaned name=ShaderRenderTable_ClearSlots subsys=rendering
 extern "C" DECOMP_NOINLINE void ShaderRenderTable_ClearSlots()
 {
     ShaderRenderTable160* pTable = g_pShaderRenderTable160;
@@ -640,14 +640,14 @@ extern "C"
     extern s32 g_nShaderResetFree_R3;
 }
 
-// @decomp va=0x140404720 symbol=ShaderTex_UploadWithPitch status=matched name=ShaderTex_UploadWithPitch subsys=rendering
+// @decomp va=0x140404720 symbol=ShaderTex_UploadWithPitch status=cleaned name=ShaderTex_UploadWithPitch subsys=rendering
 extern "C" DECOMP_NOINLINE void ShaderTex_UploadWithPitch(s32 a, s32 b, s32 w, s32 h, void* pData, s32 nFmt, u8 bFlag)
 {
     s32 nBpp = (g_ShaderTexFmts_R3[nFmt + 1].m_bCompressed0F & 1) ? 0 : g_ShaderTexFmts_R3[nFmt + 1].m_nBytes08;
     Shader_UploadTexInternal_R3(a, b, w, h, pData, nFmt, nBpp * w, bFlag);
 }
 
-// @decomp va=0x1403d0fd0 symbol=CMatRenderContext_SetSlotMatrix32 status=matched name=CMatRenderContext::vfunc_32 subsys=rendering
+// @decomp va=0x1403d0fd0 symbol=CMatRenderContext_SetSlotMatrix32 status=cleaned name=CMatRenderContext::vfunc_32 subsys=rendering
 extern "C" DECOMP_NOINLINE void CMatRenderContext_SetSlotMatrix32(void* pThis, s32 nSlot, void* pMat)
 {
     (void)pThis;
@@ -1859,7 +1859,7 @@ extern "C"
     extern void* g_apShaderRingSlots_R9[2];
 }
 
-// @decomp va=0x1403d2ba0 symbol=CMatRenderContextBase_SetBoolFlag154_R9 status=matched name=CMatRenderContextBase::vfunc_154 subsys=rendering
+// @decomp va=0x1403d2ba0 symbol=CMatRenderContextBase_SetBoolFlag154_R9 status=cleaned name=CMatRenderContextBase::vfunc_154 subsys=rendering
 extern "C" DECOMP_NOINLINE bool CMatRenderContextBase_SetBoolFlag154_R9(u8* pThis, bool bVal)
 {
     u8 nFlags = *(u8*)(pThis + 0xF8);
@@ -1872,7 +1872,7 @@ extern "C" DECOMP_NOINLINE bool CMatRenderContextBase_SetBoolFlag154_R9(u8* pThi
     return bVal;
 }
 
-// @decomp va=0x1404421d0 symbol=Shader_AcquirePoolEntry_R9 status=matched name=Shader_AcquirePoolEntry_R9 subsys=rendering
+// @decomp va=0x1404421d0 symbol=Shader_AcquirePoolEntry_R9 status=cleaned name=Shader_AcquirePoolEntry_R9 subsys=rendering
 extern "C" DECOMP_NOINLINE void* Shader_AcquirePoolEntry_R9(u32 nKey)
 {
     void* (*pfn)(u32) = (nKey & 3u) ? Shader_GetUnalignedPool_R9 : Shader_GetAlignedPool_R9;
@@ -2321,7 +2321,7 @@ extern "C"
     extern u32 g_nShaderRTFrame_R12;
 }
 
-// @decomp va=0x1403ff2b0 symbol=Shader_UpdateAlignedConsts_R12 status=matched name=Shader_UpdateAlignedConsts_R12 subsys=rendering
+// @decomp va=0x1403ff2b0 symbol=Shader_UpdateAlignedConsts_R12 status=cleaned name=Shader_UpdateAlignedConsts_R12 subsys=rendering
 extern "C" DECOMP_NOINLINE void Shader_UpdateAlignedConsts_R12(u32 nW, u32 nH, f32 flA, f32 flB)
 {
     {
@@ -2336,7 +2336,7 @@ extern "C" DECOMP_NOINLINE void Shader_UpdateAlignedConsts_R12(u32 nW, u32 nH, f
     g_pShaderImmCtx_R12->Unmap78(g_pShaderAlignCB_R12, 0);
 }
 
-// @decomp va=0x1403f3790 symbol=Shader_ReleaseRenderSlot_R12 status=matched name=Shader_ReleaseRenderSlot_R12 subsys=rendering
+// @decomp va=0x1403f3790 symbol=Shader_ReleaseRenderSlot_R12 status=cleaned name=Shader_ReleaseRenderSlot_R12 subsys=rendering
 extern "C" DECOMP_NOINLINE void Shader_ReleaseRenderSlot_R12(u16 wSlot)
 {
     ShaderSlotMgr_R12* pMgr = g_pShaderSlotMgr_R12;

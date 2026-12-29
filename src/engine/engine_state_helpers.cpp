@@ -1,3 +1,4 @@
+// Source Engine: Validates max teams, allocates engine pool blocks, and submits client strings.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -21,7 +22,7 @@ struct Pool
     u64 pad[3];
     u64* block;
 };
-// @decomp va=0x140249ad0 symbol=ValidateMaxTeams status=matched name=sub_140249ad0 subsys=engine_core
+// @decomp va=0x140249ad0 symbol=ValidateMaxTeams status=cleaned name=ValidateMaxTeams subsys=engine_core
 extern "C" DECOMP_NOINLINE int ValidateMaxTeams(u64 count)
 {
     if (Capture(count) != 1 && Capture(count) != 2 && Capture(count) > 126)
@@ -29,7 +30,7 @@ extern "C" DECOMP_NOINLINE int ValidateMaxTeams(u64 count)
     return 2;
 }
 
-// @decomp va=0x14027fe10 symbol=EnginePool_AllocateBlock status=matched name=sub_14027fe10 subsys=engine_core
+// @decomp va=0x14027fe10 symbol=EnginePool_AllocateBlock status=cleaned name=EnginePool_AllocateBlock subsys=engine_core
 extern "C" DECOMP_NOINLINE void EnginePool_AllocateBlock(Pool* pool)
 {
     auto block = pool->block;
@@ -39,7 +40,7 @@ extern "C" DECOMP_NOINLINE void EnginePool_AllocateBlock(Pool* pool)
     block[1] = 4096;
 }
 
-// @decomp va=0x14028d3e0 symbol=ClientState_SubmitString status=matched name=CClientState::vfunc_34 subsys=engine_core
+// @decomp va=0x14028d3e0 symbol=ClientState_SubmitString status=cleaned name=CClientState::vfunc_34 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool ClientState_SubmitString(void*, char* message)
 {
     char* text = reinterpret_cast<char*>(Capture(reinterpret_cast<u64>(message + 0x20)));

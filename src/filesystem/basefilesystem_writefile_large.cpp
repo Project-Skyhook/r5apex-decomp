@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::WriteFile implementation.
 #include "tier0/platform.h"
 struct FileWriter
 {
@@ -15,7 +16,7 @@ struct FileWriteBuffer
     s64 maxPut;
 };
 
-// @decomp va=0x140385cc0 symbol=BaseFileSystem_WriteFile_140385CC0 status=matched name=CBaseFileSystem::vfunc_15 subsys=files_and_rpak
+// @decomp va=0x140385cc0 symbol=BaseFileSystem_WriteFile_140385CC0 status=cleaned name=CBaseFileSystem::WriteFile subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool BaseFileSystem_WriteFile_140385CC0(FileWriter* fs, const char* name, const char* path, FileWriteBuffer* buffer)
 {
     const char* mode = "wb";

@@ -1,3 +1,4 @@
+// Prop animation cycle synchronization routine
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ extern "C" const char* GetName_1407DC230(Entity*);
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x1407cdfa0 symbol=SyncPropAnimCycle_1407CDFA0 status=matched name=sub_1407cdfa0 subsys=animation
+// @decomp va=0x1407cdfa0 symbol=SyncPropAnimCycle_1407CDFA0 status=cleaned name=SyncPropAnimCycle subsys=animation
 extern "C" DECOMP_NOINLINE void SyncPropAnimCycle_1407CDFA0(Entity* self, Entity* prop, float start, float end, const char* name)
 {
     if (!prop || !prop->methods->GetAnimating(prop))

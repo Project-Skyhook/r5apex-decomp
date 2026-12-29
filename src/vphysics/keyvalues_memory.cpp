@@ -1,3 +1,4 @@
+// CKeyValuesSystem memory allocation and deallocation routines
 #include "tier0/platform.h"
 
 namespace
@@ -19,7 +20,7 @@ extern "C" s64 BytesAllocated_14D412768;
 
 }
 
-// @decomp va=0x14059d0f0 symbol=KeyValues_Allocate_14059D0F0 status=matched name=CKeyValuesSystem::AllocKeyValuesMemory subsys=physics
+// @decomp va=0x14059d0f0 symbol=KeyValues_Allocate_14059D0F0 status=cleaned name=CKeyValuesSystem::AllocKeyValuesMemory subsys=physics
 extern "C" DECOMP_NOINLINE void* KeyValues_Allocate_14059D0F0(void*, size_t bytes)
 {
     if (!Heap_14D40B538)
@@ -31,7 +32,7 @@ extern "C" DECOMP_NOINLINE void* KeyValues_Allocate_14059D0F0(void*, size_t byte
     return buffer;
 }
 
-// @decomp va=0x14059d160 symbol=KeyValues_Free_14059D160 status=matched name=CKeyValuesSystem::FreeKeyValuesMemory subsys=physics
+// @decomp va=0x14059d160 symbol=KeyValues_Free_14059D160 status=cleaned name=CKeyValuesSystem::FreeKeyValuesMemory subsys=physics
 extern "C" DECOMP_NOINLINE void KeyValues_Free_14059D160(void*, void* buffer)
 {
     if (!Heap_14D40B538)

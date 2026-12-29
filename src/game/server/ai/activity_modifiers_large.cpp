@@ -1,3 +1,4 @@
+// Server AI NPC activity modifier setter.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -20,7 +21,7 @@ struct NPC { byte pad[0x5ad0]; Modifiers modifiers; };
 }
 using namespace AIActivityModifiers;
 
-// @decomp va=0x140ebf160 symbol=AI_SetActivityModifier_140EBF160 status=matched name=sub_140ebf160 subsys=ai_and_nav
+// @decomp va=0x140ebf160 symbol=AI_SetActivityModifier_140EBF160 status=cleaned name=AI_SetActivityModifier subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_SetActivityModifier_140EBF160(NPC* self, int id, bool enabled)
 {
     auto& symbol = symbols_142371A50[id];

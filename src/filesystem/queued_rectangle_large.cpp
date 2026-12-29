@@ -1,3 +1,4 @@
+// Source Engine filesystem: CMatQueuedRenderContext::QueueRectangle implementation.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -51,7 +52,7 @@ struct Command
 };
 }
 
-// @decomp va=0x1403b7100 symbol=QueueRectangle_1403B7100 status=matched name=CMatQueuedRenderContext::vfunc_7 subsys=files_and_rpak
+// @decomp va=0x1403b7100 symbol=QueueRectangle_1403B7100 status=cleaned name=CMatQueuedRenderContext::QueueRectangle subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueRectangle_1403B7100(Context* ctx, void* source, void* target, const Rect* rect, int flags)
 {
     SetRect_1403D2970(ctx, source, target, rect, flags);

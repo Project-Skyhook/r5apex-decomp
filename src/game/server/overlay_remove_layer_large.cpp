@@ -1,3 +1,4 @@
+// Server CBaseAnimatingOverlay layer removal helper.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -50,7 +51,7 @@ static FORCEINLINE int LayerOrder(u8* entity, s64 index)
 }
 using namespace ServerOverlay;
 
-// @decomp va=0x140ccee70 symbol=BaseAnimatingOverlay_RemoveLayer_140CCEE70 status=matched name=sub_140ccee70 subsys=server_and_world
+// @decomp va=0x140ccee70 symbol=BaseAnimatingOverlay_RemoveLayer_140CCEE70 status=cleaned name=BaseAnimatingOverlay_RemoveLayer subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BaseAnimatingOverlay_RemoveLayer_140CCEE70(u8* entity, int layer)
 {
     int& count = *reinterpret_cast<int*>(entity + 0x11f0);

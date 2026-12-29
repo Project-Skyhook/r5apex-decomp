@@ -1,3 +1,4 @@
+// VScript string table lookup helper
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -17,7 +18,7 @@ struct StringTable
 };
 }
 
-// @decomp va=0x1410ac870 symbol=StringTable_Get_1410AC870 status=matched name=sub_1410ac870 subsys=squirrel_vm
+// @decomp va=0x1410ac870 symbol=StringTable_Get_1410AC870 status=cleaned name=StringTable_Get subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE const char* StringTable_Get_1410AC870(const StringTable* self, int index)
 {
     if (unsigned(index) <= 33)

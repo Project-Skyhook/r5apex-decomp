@@ -1,3 +1,4 @@
+// Source Engine: Stops audio voice capture and tears down channel buffers.
 #include "tier0/platform.h"
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -31,7 +32,7 @@ extern "C" VoiceDevice* g_input_14B383678;
 extern "C" HMODULE g_module_14B383680;
 extern "C" void ResetVoice_1402A2940();
 
-// @decomp va=0x1402a2320 symbol=ShutdownVoice_1402A2320 status=matched name=sub_1402a2320 subsys=engine_core
+// @decomp va=0x1402a2320 symbol=ShutdownVoice_1402A2320 status=cleaned name=ShutdownVoice subsys=engine_core
 extern "C" DECOMP_NOINLINE void ShutdownVoice_1402A2320()
 {
     if (!g_initialized_14B383392)

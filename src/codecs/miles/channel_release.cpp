@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: releases six consecutive channel handle/buffer slots.
 #include "tier0/platform.h"
 
 extern "C" void ReleaseHandle_141048940(void*);
@@ -9,7 +10,7 @@ static FORCEINLINE void ReleaseChannel(u8* channel)
     ReleaseBuffer_141048CE0(channel + 8);
 }
 
-// @decomp va=0x141048c30 symbol=ReleaseChannels_141048C30 status=matched name=sub_141048c30 subsys=audio_and_miles
+// @decomp va=0x141048c30 symbol=ReleaseChannels_141048C30 status=cleaned name=ReleaseChannels subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void ReleaseChannels_141048C30(u8* self)
 {
     ReleaseChannel(self + 0x310);

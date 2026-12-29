@@ -1,3 +1,4 @@
+// Server trigger bounding box setter.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 
@@ -55,7 +56,7 @@ static __forceinline const float& Assign(Trigger* self, float& field, const floa
     return field;
 }
 
-// @decomp va=0x140e36180 symbol=SetTriggerBounds_140E36180 status=matched name=sub_140e36180 subsys=server_and_world
+// @decomp va=0x140e36180 symbol=SetTriggerBounds_140E36180 status=cleaned name=SetTriggerBounds subsys=server_and_world
 extern "C" void SetTriggerBounds_140E36180(Trigger* self, float a, float b, float c, float d, float e, float f)
 {
     Set(self, self->values[1], a);

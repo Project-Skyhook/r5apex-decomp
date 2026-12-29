@@ -1,3 +1,4 @@
+// CLegacyParticleEffectBinding virtual call forwarder
 #include "tier0/platform.h"
 
 namespace
@@ -11,7 +12,7 @@ struct VirtualObject
 };
 }
 
-// @decomp va=0x14072cb40 symbol=CLegacyParticleEffectBinding_Forward_14072CB40 status=matched name=CLegacyParticleEffectBinding::vfunc_2 subsys=client_entities
+// @decomp va=0x14072cb40 symbol=CLegacyParticleEffectBinding_Forward_14072CB40 status=cleaned name=CLegacyParticleEffectBinding::vfunc_2 subsys=client_entities
 extern "C" DECOMP_NOINLINE u64 CLegacyParticleEffectBinding_Forward_14072CB40(u8* owner, u64 arg1, u64 arg2, u64 arg3)
 {
     auto* self = *reinterpret_cast<VirtualObject**>(owner + 0x90);

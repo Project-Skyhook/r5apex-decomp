@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_ResetContextBuffer implementation.
 #include <cstring>
 #include "tier0/platform.h"
 
@@ -26,7 +27,7 @@ static FORCEINLINE int Context(const char* name)
 }
 }
 
-// @decomp va=0x14105b780 symbol=Miles_ResetContextBuffer_14105B780 status=matched name=sub_14105b780 subsys=audio_and_miles
+// @decomp va=0x14105b780 symbol=Miles_ResetContextBuffer_14105B780 status=cleaned name=Miles_ResetContextBuffer subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_ResetContextBuffer_14105B780(const char* name, bool force)
 {
     char* buffer;

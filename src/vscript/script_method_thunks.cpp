@@ -1,3 +1,4 @@
+// VScript method thunks for clear, type name, and vector destruction
 #include "tier0/platform.h"
 
 struct OriginVecRaw;
@@ -14,7 +15,7 @@ extern "C" DECOMP_NOINLINE s32 Method_Clear_140B1F7E0(SQVM* vm)
     return sq_clear(vm);
 }
 
-// @decomp va=0x140b2c2a0 symbol=Method_TypeName_140B2C2A0 status=matched name=sub_140b2c2a0 subsys=particles
+// @decomp va=0x140b2c2a0 symbol=Method_TypeName_140B2C2A0 status=cleaned name=Method_TypeName subsys=particles
 extern "C" DECOMP_NOINLINE const char* Method_TypeName_140B2C2A0(const u32* type)
 {
     return Sub_140B2BD50(*type);

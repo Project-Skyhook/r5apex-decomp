@@ -1,3 +1,4 @@
+// Server AI navigation record pool reservation helper.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -31,7 +32,7 @@ struct Pool
 }
 using namespace AINavPool;
 
-// @decomp va=0x140f37800 symbol=AI_ReserveRecords_140F37800 status=matched name=sub_140f37800 subsys=ai_and_nav
+// @decomp va=0x140f37800 symbol=AI_ReserveRecords_140F37800 status=cleaned name=AI_ReserveRecords subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ReserveRecords_140F37800(Pool* self, unsigned capacity)
 {
     unsigned previous = self->capacity;

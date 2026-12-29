@@ -1,3 +1,4 @@
+// Server debug raised line drawing helper.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -19,7 +20,7 @@ extern "C" Overlay* g_overlay_14D4ECC50;
 }
 using namespace DebugLine;
 
-// @decomp va=0x140d6e830 symbol=DrawRaisedLine_140D6E830 status=matched name=sub_140d6e830 subsys=server_and_world
+// @decomp va=0x140d6e830 symbol=DrawRaisedLine_140D6E830 status=cleaned name=DrawRaisedLine subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DrawRaisedLine_140D6E830(const Vector* start, const Vector* end, int red, int green, int blue, bool noDepthTest, float duration)
 {
     Vector points[2] = {

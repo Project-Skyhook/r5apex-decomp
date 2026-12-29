@@ -1,3 +1,4 @@
+// Source Engine: Resets material system render context state to the provided defaults.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -29,7 +30,7 @@ extern "C" __m128 g_matrix_16069BD40[4];
 extern "C" float g_origin_1606979F8[3];
 extern "C" const __m128 g_axis_1415BC9F0, g_axis_1415BCA40, g_axis_1415BCC20, g_axis_1415BD720;
 
-// @decomp va=0x14022ed10 symbol=MaterialState_Reset_14022ED10 status=matched name=sub_14022ed10 subsys=engine_core
+// @decomp va=0x14022ed10 symbol=MaterialState_Reset_14022ED10 status=cleaned name=MaterialState_Reset subsys=engine_core
 extern "C" DECOMP_NOINLINE void MaterialState_Reset_14022ED10(const State* state)
 {
     if (state->disabled)

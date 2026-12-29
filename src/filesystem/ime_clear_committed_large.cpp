@@ -1,3 +1,4 @@
+// Source Engine filesystem: ClearCommittedText implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -65,7 +66,7 @@ struct Store
 }
 
 
-// @decomp va=0x14039c420 symbol=ClearCommittedText_14039C420 status=matched name=sub_14039c420 subsys=files_and_rpak
+// @decomp va=0x14039c420 symbol=ClearCommittedText_14039C420 status=cleaned name=ClearCommittedText subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int ClearCommittedText_14039C420(Store* store, unsigned cookie)
 {
     int pending = store->pending;

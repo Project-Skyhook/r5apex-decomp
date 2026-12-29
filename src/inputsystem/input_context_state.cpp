@@ -1,3 +1,4 @@
+// CInputWin32 input context destruction, cursor position, and modal state helpers
 #include "tier1/utl_buffer_purge.h"
 
 namespace InputContexts
@@ -56,7 +57,7 @@ static FORCEINLINE Ret Call(Object* obj, Args...args)
 }
 using namespace InputContexts;
 
-// @decomp va=0x14051bcb0 symbol=InputWin32_DestroyContext status=matched name=CInputWin32::vfunc_91 subsys=vgui_and_input
+// @decomp va=0x14051bcb0 symbol=InputWin32_DestroyContext status=cleaned name=CInputWin32::vfunc_91 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void InputWin32_DestroyContext(Input* self, int index)
 {
     if (self->current == index)
@@ -71,7 +72,7 @@ extern "C" DECOMP_NOINLINE void InputWin32_DestroyContext(Input* self, int index
     list.freeHead = index;
 }
 
-// @decomp va=0x14051df40 symbol=InputWin32_GetCursorPosition status=matched name=CInputWin32::vfunc_10 subsys=vgui_and_input
+// @decomp va=0x14051df40 symbol=InputWin32_GetCursorPosition status=cleaned name=CInputWin32::vfunc_10 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void InputWin32_GetCursorPosition(Input* self, int* x, int* __restrict y)
 {
     auto context = self->Get(self->current);
@@ -81,7 +82,7 @@ extern "C" DECOMP_NOINLINE void InputWin32_GetCursorPosition(Input* self, int* x
     Call<147, void>(surface, x, y);
 }
 
-// @decomp va=0x140521aa0 symbol=InputWin32_SetModalState status=matched name=sub_140521aa0 subsys=vgui_and_input
+// @decomp va=0x140521aa0 symbol=InputWin32_SetModalState status=cleaned name=InputWin32_SetModalState subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void InputWin32_SetModalState(Input* self, void*, bool state)
 {
     auto context = self->Get(self->current);

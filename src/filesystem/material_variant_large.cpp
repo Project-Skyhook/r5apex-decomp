@@ -1,3 +1,4 @@
+// Source Engine filesystem: GetVariant implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -18,7 +19,7 @@ struct Material
 extern "C" Material* g_Variants_14C1DA630[][10];
 }
 
-// @decomp va=0x1403ad100 symbol=GetVariant_1403AD100 status=matched name=sub_1403ad100 subsys=files_and_rpak
+// @decomp va=0x1403ad100 symbol=GetVariant_1403AD100 status=cleaned name=GetVariant subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE Material* GetVariant_1403AD100(u32 group, u8 slot, Material* material)
 {
     u32 index = group * 8;

@@ -1,3 +1,4 @@
+// Server entity distance fade weight calculation.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <emmintrin.h>
@@ -61,7 +62,7 @@ struct Fade
     float remaining;
 };
 
-// @decomp va=0x140c347f0 symbol=GetFadeWeight_140C347F0 status=matched name=sub_140c347f0 subsys=server_and_world
+// @decomp va=0x140c347f0 symbol=GetFadeWeight_140C347F0 status=cleaned name=GetFadeWeight subsys=server_and_world
 extern "C" DECOMP_NOINLINE float GetFadeWeight_140C347F0(const Fade* fade)
 {
     float now = g_Time_14D4EC368[10];

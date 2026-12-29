@@ -454,7 +454,7 @@ extern "C"
     extern PhysHashTableBase g_PhysHashTable;
 }
 
-// @decomp va=0x14059f1e0 symbol=CProcess_ReadPipe status=matched name=CProcess::WriteStdin subsys=physics
+// @decomp va=0x14059f1e0 symbol=CProcess_ReadPipe status=cleaned name=CProcess::WriteStdin subsys=physics
 extern "C" DECOMP_NOINLINE u32 CProcess_ReadPipe(PipeProcessObj* pThis, void* pBuf, u32 nBytes)
 {
     void* hPipe = pThis->m_hReadPipe10;
@@ -468,7 +468,7 @@ extern "C" DECOMP_NOINLINE u32 CProcess_ReadPipe(PipeProcessObj* pThis, void* pB
     return nRet;
 }
 
-// @decomp va=0x140597ec0 symbol=CCvar_Connect status=matched name=CCvar__Connect subsys=physics
+// @decomp va=0x140597ec0 symbol=CCvar_Connect status=cleaned name=CCvar__Connect subsys=physics
 extern "C" DECOMP_NOINLINE bool CCvar_Connect()
 {
     void* pInst = g_pCvarInst;
@@ -658,7 +658,7 @@ extern "C"
     void Qhull_SetPrint_P3(void* pFile, const char* pszMsg, QhullSetObj* pSet);
 }
 
-// @decomp va=0x140548f80 symbol=CMatSystemSurface_SetCursor144 status=matched name=CMatSystemSurface::vfunc_144 subsys=physics
+// @decomp va=0x140548f80 symbol=CMatSystemSurface_SetCursor144 status=cleaned name=CMatSystemSurface::vfunc_144 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_SetCursor144(u8* pThis, void* pCursor)
 {
     g_pPhysMatSys2E0_P3->SetCursor2E0(-1, pCursor);
@@ -914,7 +914,7 @@ extern "C"
     extern u64 Phys_DispatchOther_P4(void* pObj);
 }
 
-// @decomp va=0x1405a9370 symbol=Phys_SetDirtyBit12_P4 status=matched name=Phys_SetDirtyBit12_P4 subsys=physics
+// @decomp va=0x1405a9370 symbol=Phys_SetDirtyBit12_P4 status=cleaned name=Phys_SetDirtyBit12_P4 subsys=physics
 extern "C" DECOMP_NOINLINE void Phys_SetDirtyBit12_P4(IPhysEntVTable550_P4* pEnt)
 {
     u32 nFlags = *(u32*)((u8*)pEnt + 0x3EC);
@@ -924,7 +924,7 @@ extern "C" DECOMP_NOINLINE void Phys_SetDirtyBit12_P4(IPhysEntVTable550_P4* pEnt
     pEnt->OnDirtyFlag550();
 }
 
-// @decomp va=0x1405a93a0 symbol=Phys_SetDirtyBit13_P4 status=matched name=Phys_SetDirtyBit13_P4 subsys=physics
+// @decomp va=0x1405a93a0 symbol=Phys_SetDirtyBit13_P4 status=cleaned name=Phys_SetDirtyBit13_P4 subsys=physics
 extern "C" DECOMP_NOINLINE void Phys_SetDirtyBit13_P4(IPhysEntVTable550_P4* pEnt)
 {
     u32 nFlags = *(u32*)((u8*)pEnt + 0x3EC);
@@ -1038,213 +1038,213 @@ extern "C"
     extern void Phys_EventFire9B520_P5(void* pEvent);
 }
 
-// @decomp va=0x1405baca0 symbol=CHLClient_Fwd17_P5 status=matched name=CHLClient::vfunc_17 subsys=physics
+// @decomp va=0x1405baca0 symbol=CHLClient_Fwd17_P5 status=cleaned name=CHLClient::vfunc_17 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_Fwd17_P5() { ((IPhysClientVTable_P5*)g_PhysClientCoreRaw_P5)->VC0(); }
 
-// @decomp va=0x1405bacc0 symbol=CHLClient_Fwd18_P5 status=matched name=CHLClient::vfunc_18 subsys=physics
+// @decomp va=0x1405bacc0 symbol=CHLClient_Fwd18_P5 status=cleaned name=CHLClient::vfunc_18 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_Fwd18_P5() { ((IPhysClientVTable_P5*)g_PhysClientCoreRaw_P5)->VC8(); }
 
-// @decomp va=0x1405bace0 symbol=CHLClient_Fwd19_P5 status=matched name=CHLClient::vfunc_19 subsys=physics
+// @decomp va=0x1405bace0 symbol=CHLClient_Fwd19_P5 status=cleaned name=CHLClient::vfunc_19 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_Fwd19_P5() { ((IPhysClientVTable_P5*)g_PhysClientCoreRaw_P5)->VD0(); }
 
-// @decomp va=0x1405bad00 symbol=CHLClient_Fwd20_P5 status=matched name=CHLClient::vfunc_20 subsys=physics
+// @decomp va=0x1405bad00 symbol=CHLClient_Fwd20_P5 status=cleaned name=CHLClient::vfunc_20 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_Fwd20_P5() { ((IPhysClientVTable_P5*)g_PhysClientCoreRaw_P5)->VE0(); }
 
-// @decomp va=0x1405bad60 symbol=CHLClient_Fwd22_P5 status=matched name=CHLClient::vfunc_22 subsys=physics
+// @decomp va=0x1405bad60 symbol=CHLClient_Fwd22_P5 status=cleaned name=CHLClient::vfunc_22 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_Fwd22_P5() { ((IPhysClientVTable_P5*)g_PhysClientCoreRaw_P5)->V78(); }
 
-// @decomp va=0x1405bad80 symbol=CHLClient_Fwd23_P5 status=matched name=CHLClient::vfunc_23 subsys=physics
+// @decomp va=0x1405bad80 symbol=CHLClient_Fwd23_P5 status=cleaned name=CHLClient::vfunc_23 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_Fwd23_P5() { ((IPhysClientVTable_P5*)g_PhysClientCoreRaw_P5)->V80(); }
 
-// @decomp va=0x1405bada0 symbol=CHLClient_Fwd24_P5 status=matched name=CHLClient::vfunc_24 subsys=physics
+// @decomp va=0x1405bada0 symbol=CHLClient_Fwd24_P5 status=cleaned name=CHLClient::vfunc_24 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_Fwd24_P5() { ((IPhysClientVTable_P5*)g_PhysClientCoreRaw_P5)->V88(); }
 
-// @decomp va=0x1405badc0 symbol=CHLClient_Fwd29_P5 status=matched name=CHLClient::vfunc_29 subsys=physics
+// @decomp va=0x1405badc0 symbol=CHLClient_Fwd29_P5 status=cleaned name=CHLClient::vfunc_29 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_Fwd29_P5() { ((IPhysClientVTable_P5*)g_PhysClientCoreRaw_P5)->V28(); }
 
-// @decomp va=0x1405bb080 symbol=CHLClient_Fwd31_P5 status=matched name=CHLClient::vfunc_31 subsys=physics
+// @decomp va=0x1405bb080 symbol=CHLClient_Fwd31_P5 status=cleaned name=CHLClient::vfunc_31 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_Fwd31_P5() { ((IPhysClientVTable_P5*)g_PhysClientCoreRaw_P5)->V38(); }
 
-// @decomp va=0x1405bb0a0 symbol=CHLClient_Fwd32_P5 status=matched name=CHLClient::vfunc_32 subsys=physics
+// @decomp va=0x1405bb0a0 symbol=CHLClient_Fwd32_P5 status=cleaned name=CHLClient::vfunc_32 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_Fwd32_P5() { ((IPhysClientVTable_P5*)g_PhysClientCoreRaw_P5)->V40(); }
 
-// @decomp va=0x1405bb0c0 symbol=CHLClient_Fwd33_P5 status=matched name=CHLClient::vfunc_33 subsys=physics
+// @decomp va=0x1405bb0c0 symbol=CHLClient_Fwd33_P5 status=cleaned name=CHLClient::vfunc_33 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_Fwd33_P5() { g_pPhysClientSub_P5->V48(); }
 
-// @decomp va=0x1405bb270 symbol=CHLClient_Fwd34_P5 status=matched name=CHLClient::vfunc_34 subsys=physics
+// @decomp va=0x1405bb270 symbol=CHLClient_Fwd34_P5 status=cleaned name=CHLClient::vfunc_34 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_Fwd34_P5() { g_pPhysClientSub_P5->V50(); }
 
-// @decomp va=0x140549e50 symbol=CMatSystemSurface_Fwd188_P5 status=matched name=CMatSystemSurface::vfunc_188 subsys=physics
+// @decomp va=0x140549e50 symbol=CMatSystemSurface_Fwd188_P5 status=cleaned name=CMatSystemSurface::vfunc_188 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_Fwd188_P5() { g_pPhysSurfaceSub_P5->V68(); }
 
-// @decomp va=0x1405aa090 symbol=Phys_IsSystemReady_P5 status=matched name=Phys_IsSystemReady_P5 subsys=physics
+// @decomp va=0x1405aa090 symbol=Phys_IsSystemReady_P5 status=cleaned name=Phys_IsSystemReady_P5 subsys=physics
 extern "C" DECOMP_NOINLINE bool Phys_IsSystemReady_P5()
 {
     return Phys_CheckActive66D190_P5() != 0;
 }
 
-// @decomp va=0x1405b9520 symbol=Phys_SyncCvarFlag_P5 status=matched name=Phys_SyncCvarFlag_P5 subsys=physics
+// @decomp va=0x1405b9520 symbol=Phys_SyncCvarFlag_P5 status=cleaned name=Phys_SyncCvarFlag_P5 subsys=physics
 extern "C" DECOMP_NOINLINE void Phys_SyncCvarFlag_P5()
 {
     g_bPhysFlagOut_P5 = (g_pPhysFlagCvarA_P5->m_nInt6C != 0);
 }
 
-// @decomp va=0x1405aa320 symbol=Phys_ReadDynamicByte_P5 status=matched name=Phys_ReadDynamicByte_P5 subsys=physics
+// @decomp va=0x1405aa320 symbol=Phys_ReadDynamicByte_P5 status=cleaned name=Phys_ReadDynamicByte_P5 subsys=physics
 extern "C" DECOMP_NOINLINE u8 Phys_ReadDynamicByte_P5(u8* pObj)
 {
     return (*(u8**)(pObj + 0x2240))[g_nPhysDataOff_P5];
 }
 
-// @decomp va=0x1405b9170 symbol=FullscreenViewport_Fwd273_P5 status=matched name=FullscreenViewport::vfunc_273 subsys=physics
+// @decomp va=0x1405b9170 symbol=FullscreenViewport_Fwd273_P5 status=cleaned name=FullscreenViewport::vfunc_273 subsys=physics
 extern "C" DECOMP_NOINLINE void FullscreenViewport_Fwd273_P5(u8* pThis)
 {
     (*(IPhysViewportSub_P5**)(pThis + 0x2E8))->CallD0();
 }
 
-// @decomp va=0x1405b9190 symbol=FullscreenViewport_Fwd274_P5 status=matched name=FullscreenViewport::vfunc_274 subsys=physics
+// @decomp va=0x1405b9190 symbol=FullscreenViewport_Fwd274_P5 status=cleaned name=FullscreenViewport::vfunc_274 subsys=physics
 extern "C" DECOMP_NOINLINE void FullscreenViewport_Fwd274_P5(u8* pThis)
 {
     (*(IPhysViewportSub_P5**)(pThis + 0x2E8))->Call178();
 }
 
-// @decomp va=0x1405b91c0 symbol=FullscreenViewport_Fwd4_P5 status=matched name=FullscreenViewport::vfunc_4 subsys=physics
+// @decomp va=0x1405b91c0 symbol=FullscreenViewport_Fwd4_P5 status=cleaned name=FullscreenViewport::vfunc_4 subsys=physics
 extern "C" DECOMP_NOINLINE void FullscreenViewport_Fwd4_P5(u8* pThis)
 {
     (*(IPhysViewportSub_P5**)(pThis + 0x18))->Call130();
 }
 
-// @decomp va=0x140589570 symbol=IVP_BetterDebugmanager_Log0_P5 status=matched name=IVP_BetterDebugmanager::vfunc_0 subsys=physics
+// @decomp va=0x140589570 symbol=IVP_BetterDebugmanager_Log0_P5 status=cleaned name=IVP_BetterDebugmanager::vfunc_0 subsys=physics
 extern "C" DECOMP_NOINLINE void IVP_BetterDebugmanager_Log0_P5(void* pThis, void* pUnused, void* pMsg)
 {
     (void)pThis; (void)pUnused;
     Phys_DebugLog1E0860_P5("%s", pMsg);
 }
 
-// @decomp va=0x140595ac0 symbol=Phys_InitInlineBuf600_P5 status=matched name=Phys_InitInlineBuf600_P5 subsys=physics
+// @decomp va=0x140595ac0 symbol=Phys_InitInlineBuf600_P5 status=cleaned name=Phys_InitInlineBuf600_P5 subsys=physics
 extern "C" DECOMP_NOINLINE void Phys_InitInlineBuf600_P5(u8* pObj)
 {
     *(void**)(pObj + 0x618) = pObj + 0x600;
 }
 
-// @decomp va=0x140595eb0 symbol=CVPhysicsPackedParser_AtEnd2_P5 status=matched name=CVPhysicsPackedParser::vfunc_2 subsys=physics
+// @decomp va=0x140595eb0 symbol=CVPhysicsPackedParser_AtEnd2_P5 status=cleaned name=CVPhysicsPackedParser::vfunc_2 subsys=physics
 extern "C" DECOMP_NOINLINE bool CVPhysicsPackedParser_AtEnd2_P5(PhysPackedParser_P5* pThis)
 {
     return pThis->m_nPos28 >= (s32)pThis->m_pHdr08->m_wCount04;
 }
 
-// @decomp va=0x1405b9000 symbol=Phys_IsCvarFlagEnabled_P5 status=matched name=shared_vfunc_5b9000 subsys=physics
+// @decomp va=0x1405b9000 symbol=Phys_IsCvarFlagEnabled_P5 status=cleaned name=Phys_IsCvarFlagEnabled subsys=physics
 extern "C" DECOMP_NOINLINE bool Phys_IsCvarFlagEnabled_P5()
 {
     return g_pPhysFlagCvarB_P5->m_nInt6C != 0;
 }
 
-// @decomp va=0x1405b93d0 symbol=CClientDLLSharedAppSystems_GetSystem1_P5 status=matched name=CClientDLLSharedAppSystems::vfunc_1 subsys=physics
+// @decomp va=0x1405b93d0 symbol=CClientDLLSharedAppSystems_GetSystem1_P5 status=cleaned name=CClientDLLSharedAppSystems::vfunc_1 subsys=physics
 extern "C" DECOMP_NOINLINE void* CClientDLLSharedAppSystems_GetSystem1_P5(PhysAppSystemList_P5* pThis, s32 nIdx)
 {
     return pThis->m_pEntries08[nIdx].m_pSystem00;
 }
 
-// @decomp va=0x14058b410 symbol=CPhysCollideCompactSurface_GetSize3_P5 status=matched name=CPhysCollideCompactSurface::vfunc_3 subsys=physics
+// @decomp va=0x14058b410 symbol=CPhysCollideCompactSurface_GetSize3_P5 status=cleaned name=CPhysCollideCompactSurface::vfunc_3 subsys=physics
 extern "C" DECOMP_NOINLINE u32 CPhysCollideCompactSurface_GetSize3_P5(u8* pThis)
 {
     return (*(u32*)(*(u8**)(pThis + 8) + 0x1C) >> 8) + 0x1C;
 }
 
-// @decomp va=0x14058c6f0 symbol=CPhysicsCollision_FwdCollide5_P5 status=matched name=CPhysicsCollision::vfunc_5 subsys=physics
+// @decomp va=0x14058c6f0 symbol=CPhysicsCollision_FwdCollide5_P5 status=cleaned name=CPhysicsCollision::vfunc_5 subsys=physics
 extern "C" DECOMP_NOINLINE void CPhysicsCollision_FwdCollide5_P5(void* pThis, void* pArg1, IPhysCollisionObj_P5* pObj, bool bFlag)
 {
     (void)pThis;
     pObj->Call20(pArg1, bFlag);
 }
 
-// @decomp va=0x1405a9340 symbol=Phys_OffsetPtr18_P5 status=matched name=shared_vfunc_5a9340 subsys=physics
+// @decomp va=0x1405a9340 symbol=Phys_OffsetPtr18_P5 status=cleaned name=Phys_OffsetPtr18 subsys=physics
 extern "C" DECOMP_NOINLINE u8* Phys_OffsetPtr18_P5(u8* pObj)
 {
     return pObj ? (pObj + 0x18) : 0;
 }
 
-// @decomp va=0x1405a9350 symbol=Phys_OffsetPtr10_P5 status=matched name=shared_vfunc_5a9350 subsys=physics
+// @decomp va=0x1405a9350 symbol=Phys_OffsetPtr10_P5 status=cleaned name=Phys_OffsetPtr10 subsys=physics
 extern "C" DECOMP_NOINLINE u8* Phys_OffsetPtr10_P5(u8* pObj)
 {
     return pObj ? (pObj + 0x10) : 0;
 }
 
-// @decomp va=0x1405a9360 symbol=Phys_OffsetPtr20_P5 status=matched name=shared_vfunc_5a9360 subsys=physics
+// @decomp va=0x1405a9360 symbol=Phys_OffsetPtr20_P5 status=cleaned name=Phys_OffsetPtr20 subsys=physics
 extern "C" DECOMP_NOINLINE u8* Phys_OffsetPtr20_P5(u8* pObj)
 {
     return pObj ? (pObj + 0x20) : 0;
 }
 
-// @decomp va=0x1405acd30 symbol=Phys_IsNotBit4_3EC_P5 status=matched name=shared_vfunc_5acd30 subsys=physics
+// @decomp va=0x1405acd30 symbol=Phys_IsNotBit4_3EC_P5 status=cleaned name=Phys_IsNotBit4_3EC subsys=physics
 extern "C" DECOMP_NOINLINE bool Phys_IsNotBit4_3EC_P5(u8* pObj)
 {
     return ((*(u32*)(pObj + 0x3EC) >> 4) & 1u) == 0;
 }
 
-// @decomp va=0x1405458b0 symbol=CMatSystemSurface_FwdHook33_P5 status=matched name=CMatSystemSurface::vfunc_33 subsys=physics
+// @decomp va=0x1405458b0 symbol=CMatSystemSurface_FwdHook33_P5 status=cleaned name=CMatSystemSurface::vfunc_33 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_FwdHook33_P5(void* pThis, void* pB, void* pA, void* pC)
 {
     (void)pThis;
     g_pfnSurfaceHook33_P5(pA, pB, pC);
 }
 
-// @decomp va=0x140548e70 symbol=CMatSystemSurface_IsCursorVisible120_P5 status=matched name=CMatSystemSurface::vfunc_120 subsys=physics
+// @decomp va=0x140548e70 symbol=CMatSystemSurface_IsCursorVisible120_P5 status=cleaned name=CMatSystemSurface::vfunc_120 subsys=physics
 extern "C" DECOMP_NOINLINE bool CMatSystemSurface_IsCursorVisible120_P5(u8* pThis)
 {
     return (*(u8*)(pThis + 0x10140) >> 4) & 1u;
 }
 
-// @decomp va=0x140544bf0 symbol=CMatSystemSurface_GetScreenSize27_P5 status=matched name=CMatSystemSurface::vfunc_27 subsys=physics
+// @decomp va=0x140544bf0 symbol=CMatSystemSurface_GetScreenSize27_P5 status=cleaned name=CMatSystemSurface::vfunc_27 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_GetScreenSize27_P5(u8* pThis, s32* pW, s32* pH)
 {
     *pW = *(s32*)(pThis + 0x40);
     *pH = *(s32*)(pThis + 0x44);
 }
 
-// @decomp va=0x140549790 symbol=CMatSystemSurface_MarkDirty207_P5 status=matched name=CMatSystemSurface::vfunc_207 subsys=physics
+// @decomp va=0x140549790 symbol=CMatSystemSurface_MarkDirty207_P5 status=cleaned name=CMatSystemSurface::vfunc_207 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_MarkDirty207_P5(u8* pThis)
 {
     *(u8*)(pThis + 0xB0) = 1;
     Phys_SurfacePost207_P5(pThis);
 }
 
-// @decomp va=0x1405933d0 symbol=CVPhysicsParse_Reset8_P5 status=matched name=CVPhysicsParse::vfunc_8 subsys=physics
+// @decomp va=0x1405933d0 symbol=CVPhysicsParse_Reset8_P5 status=cleaned name=CVPhysicsParse::vfunc_8 subsys=physics
 extern "C" DECOMP_NOINLINE void CVPhysicsParse_Reset8_P5(IPhysParseObj_P5* pThis)
 {
     pThis->Call38(0, 0);
 }
 
-// @decomp va=0x14059cde0 symbol=Phys_CompareKey8_P5 status=matched name=Phys_CompareKey8_P5 subsys=physics
+// @decomp va=0x14059cde0 symbol=Phys_CompareKey8_P5 status=cleaned name=Phys_CompareKey8_P5 subsys=physics
 extern "C" DECOMP_NOINLINE bool Phys_CompareKey8_P5(u8* pA, u8* pB)
 {
     return *(u64*)(pA + 8) < *(u64*)(pB + 8);
 }
 
-// @decomp va=0x1405accf0 symbol=Phys_HasFlag1A0C_Bit4_P5 status=matched name=shared_vfunc_5accf0 subsys=physics
+// @decomp va=0x1405accf0 symbol=Phys_HasFlag1A0C_Bit4_P5 status=cleaned name=Phys_HasFlag1A0C_Bit4 subsys=physics
 extern "C" DECOMP_NOINLINE bool Phys_HasFlag1A0C_Bit4_P5(u8* pObj)
 {
     return (*(u32*)(pObj + 0x1A0C) >> 4) & 1u;
 }
 
-// @decomp va=0x1405acd00 symbol=Phys_HasFlag1A0C_Bit5_P5 status=matched name=shared_vfunc_5acd00 subsys=physics
+// @decomp va=0x1405acd00 symbol=Phys_HasFlag1A0C_Bit5_P5 status=cleaned name=Phys_HasFlag1A0C_Bit5 subsys=physics
 extern "C" DECOMP_NOINLINE bool Phys_HasFlag1A0C_Bit5_P5(u8* pObj)
 {
     return (*(u32*)(pObj + 0x1A0C) >> 5) & 1u;
 }
 
-// @decomp va=0x1405acd20 symbol=Phys_HasFlag1A0C_Bit7_P5 status=matched name=Phys_HasFlag1A0C_Bit7_P5 subsys=physics
+// @decomp va=0x1405acd20 symbol=Phys_HasFlag1A0C_Bit7_P5 status=cleaned name=Phys_HasFlag1A0C_Bit7_P5 subsys=physics
 extern "C" DECOMP_NOINLINE bool Phys_HasFlag1A0C_Bit7_P5(u8* pObj)
 {
     return (*(u32*)(pObj + 0x1A0C) >> 7) & 1u;
 }
 
-// @decomp va=0x1405babf0 symbol=CHLClient_Init15_P5 status=matched name=CHLClient::vfunc_15 subsys=physics
+// @decomp va=0x1405babf0 symbol=CHLClient_Init15_P5 status=cleaned name=CHLClient::vfunc_15 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_Init15_P5()
 {
     Phys_ClientInit15_P5(g_PhysClientInit15Obj_P5);
 }
 
-// @decomp va=0x14059c150 symbol=CEventSystem_Dispatch10_P5 status=matched name=CEventSystem::vfunc_10 subsys=physics
+// @decomp va=0x14059c150 symbol=CEventSystem_Dispatch10_P5 status=cleaned name=CEventSystem::vfunc_10 subsys=physics
 extern "C" DECOMP_NOINLINE void CEventSystem_Dispatch10_P5(void* pThis, void* pEvent)
 {
     (void)pThis;
@@ -1786,7 +1786,7 @@ extern "C"
     extern u8 g_PhysSurfPostRaw_P8[];
 }
 
-// @decomp va=0x1405b8f00 symbol=C_PhysEntity_Ctor_P8 status=matched name=C_PhysEntity_Ctor_P8 subsys=physics
+// @decomp va=0x1405b8f00 symbol=C_PhysEntity_Ctor_P8 status=cleaned name=C_PhysEntity_Ctor_P8 subsys=physics
 extern "C" DECOMP_NOINLINE u8* C_PhysEntity_Ctor_P8(u8* pThis)
 {
     Phys_BaseClientEntCtor_P8(pThis);
@@ -2008,7 +2008,7 @@ extern "C"
     extern u8 g_PhysSurfObj68_P9[];
 }
 
-// @decomp va=0x1405a94e0 symbol=Phys_GetEntHandleOrInvalid_P9 status=matched name=shared_vfunc_5a94e0 subsys=physics
+// @decomp va=0x1405a94e0 symbol=Phys_GetEntHandleOrInvalid_P9 status=cleaned name=Phys_GetEntHandleOrInvalid subsys=physics
 extern "C" DECOMP_NOINLINE u32* Phys_GetEntHandleOrInvalid_P9(u8* pEnt, u32* pOut)
 {
     *pOut = 0xFFFFFFFFu;
@@ -2019,7 +2019,7 @@ extern "C" DECOMP_NOINLINE u32* Phys_GetEntHandleOrInvalid_P9(u8* pEnt, u32* pOu
     return pOut;
 }
 
-// @decomp va=0x1405aa300 symbol=Phys_IsBelowSpeedThresh_P9 status=matched name=C_Player::IsInAirSlowMo subsys=physics
+// @decomp va=0x1405aa300 symbol=Phys_IsBelowSpeedThresh_P9 status=cleaned name=C_Player::IsInAirSlowMo subsys=physics
 extern "C" DECOMP_NOINLINE bool Phys_IsBelowSpeedThresh_P9(void* pEnt)
 {
     return g_flPhysSpeedThresh_P9 > Phys_GetCurSpeed_P9(pEnt);
@@ -2037,7 +2037,7 @@ struct IPhysCollideGet38_P10
     virtual void Call38(void* pArg) = 0; // +0x38
 };
 
-// @decomp va=0x14058d400 symbol=CPhysicsCollision_Fwd10_P10 status=matched name=CPhysicsCollision::vfunc_10 subsys=physics
+// @decomp va=0x14058d400 symbol=CPhysicsCollision_Fwd10_P10 status=cleaned name=CPhysicsCollision::vfunc_10 subsys=physics
 extern "C" DECOMP_NOINLINE void CPhysicsCollision_Fwd10_P10(void* pThis, IPhysCollideGet38_P10* pCollide, void* pArg)
 {
     (void)pThis;

@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Client and server KeyValue handlers for vortex sphere radius settings.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -7,7 +8,7 @@ extern "C" bool BaseKeyValue_140B5B2E0(void*, const char*, const char*);
 extern "C" double ToDouble_1411B2F0C(const char*);
 extern "C" void Warning_1408DDB70(const char*, ...);
 
-// @decomp va=0x1409fb960 symbol=VortexSphere_KeyValue_1409FB960 status=matched name=C_VortexSphere::KeyValue subsys=weapons_and_combat
+// @decomp va=0x1409fb960 symbol=VortexSphere_KeyValue_1409FB960 status=cleaned name=C_VortexSphere::KeyValue subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool VortexSphere_KeyValue_1409FB960(void* entity, const char* key, const char* value)
 {
     if (!strcmp(key, "radius"))
@@ -22,7 +23,7 @@ extern "C" DECOMP_NOINLINE bool VortexSphere_KeyValue_1409FB960(void* entity, co
     return BaseKeyValue_1407D59C0(entity, key, value);
 }
 
-// @decomp va=0x140fbf790 symbol=VortexSphere_KeyValue_140FBF790 status=matched name=C_VortexSphere::KeyValue subsys=weapons_and_combat
+// @decomp va=0x140fbf790 symbol=VortexSphere_KeyValue_140FBF790 status=cleaned name=C_VortexSphere::KeyValue subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool VortexSphere_KeyValue_140FBF790(void* entity, const char* key, const char* value)
 {
     if (!strcmp(key, "radius"))

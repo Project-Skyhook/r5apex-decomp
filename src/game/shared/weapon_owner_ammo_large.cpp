@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Server weapon-to-entity binding and ammo consumption helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>
@@ -76,7 +77,7 @@ extern "C" void SetOwnerAmmo_140BE84D0(u8*, int, int);
 }
 using namespace WeaponNetworkValues;
 
-// @decomp va=0x140fc1b50 symbol=BindWeapon_140FC1B50 status=matched name=sub_140fc1b50 subsys=weapons_and_combat
+// @decomp va=0x140fc1b50 symbol=BindWeapon_140FC1B50 status=cleaned name=BindWeapon subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void BindWeapon_140FC1B50(u8* entity, u8* weapon)
 {
     using Test = bool (*)(u8*);
@@ -92,7 +93,7 @@ extern "C" DECOMP_NOINLINE void BindWeapon_140FC1B50(u8* entity, u8* weapon)
         Warning_1408DDB70("Invalid entity; must specify a weapon.");
 }
 
-// @decomp va=0x14101dc30 symbol=ConsumeWeaponAmmo_14101DC30 status=matched name=sub_14101dc30 subsys=weapons_and_combat
+// @decomp va=0x14101dc30 symbol=ConsumeWeaponAmmo_14101DC30 status=cleaned name=ConsumeWeaponAmmo subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ConsumeWeaponAmmo_14101DC30(u8* weapon, int type, u32 amount)
 {
     if (!type)

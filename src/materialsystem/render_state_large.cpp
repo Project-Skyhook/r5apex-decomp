@@ -1,4 +1,5 @@
 // @decomp-flags /std:c++17
+// Render state record and block record assignment helpers
 #include "tier0/platform.h"
 
 #include <emmintrin.h>
@@ -19,7 +20,7 @@ static FORCEINLINE void CopyWords(volatile u32* dst, const volatile u32* src)
     dst[Count - 1] = src[Count - 1];
 }
 
-// @decomp va=0x1403cb1d0 symbol=RenderRecord_Assign status=matched name=RenderRecord_Assign subsys=rendering
+// @decomp va=0x1403cb1d0 symbol=RenderRecord_Assign status=cleaned name=RenderRecord_Assign subsys=rendering
 extern "C" DECOMP_NOINLINE RenderRecord* RenderRecord_Assign(RenderRecord* dst, const RenderRecord* src)
 {
     CopyWords<3>(dst->header, src->header);
@@ -52,7 +53,7 @@ static DECOMP_FORCEINLINE void CopyBlock(RenderBlock& dst, const RenderBlock& sr
     dst.high = src.high;
 }
 
-// @decomp va=0x1403caf40 symbol=RenderBlockRecord_Assign status=matched name=RenderBlockRecord_Assign subsys=rendering
+// @decomp va=0x1403caf40 symbol=RenderBlockRecord_Assign status=cleaned name=RenderBlockRecord_Assign subsys=rendering
 extern "C" DECOMP_NOINLINE RenderBlockRecord* RenderBlockRecord_Assign(RenderBlockRecord* dst, const RenderBlockRecord* src)
 {
     _mm_store_sd(&dst->value, _mm_load_sd(&src->value));

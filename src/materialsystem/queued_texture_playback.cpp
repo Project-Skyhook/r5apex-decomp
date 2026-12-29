@@ -1,3 +1,4 @@
+// Queued texture and render command buffer playback dispatchers
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -26,7 +27,7 @@ struct ReadView
 
 using namespace QueuedRender;
 
-// @decomp va=0x1403ab1b0 symbol=Play_1403AB1B0 status=matched name=sub_1403ab1b0 subsys=files_and_rpak
+// @decomp va=0x1403ab1b0 symbol=Play_1403AB1B0 status=cleaned name=MatQueue_PlayTex_U32PtrPtr subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403AB1B0(CommandBuffer* buffer)
 {
     struct Command
@@ -44,7 +45,7 @@ extern "C" DECOMP_NOINLINE void Play_1403AB1B0(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403ab1e0 symbol=Play_1403AB1E0 status=matched name=__RT_MT_IssueQueuedCall_Global<void,void (__cdecl*)(float),float> subsys=files_and_rpak
+// @decomp va=0x1403ab1e0 symbol=Play_1403AB1E0 status=cleaned name=__RT_MT_IssueQueuedCall_Global<void,void (__cdecl*)(float),float> subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403AB1E0(CommandBuffer* buffer)
 {
     struct Command
@@ -60,7 +61,7 @@ extern "C" DECOMP_NOINLINE void Play_1403AB1E0(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403ab210 symbol=Play_1403AB210 status=matched name=sub_1403ab210 subsys=files_and_rpak
+// @decomp va=0x1403ab210 symbol=Play_1403AB210 status=cleaned name=MatQueue_PlayTex_U32F32 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403AB210(CommandBuffer* buffer)
 {
     struct Command
@@ -77,7 +78,7 @@ extern "C" DECOMP_NOINLINE void Play_1403AB210(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403ab240 symbol=Play_1403AB240 status=matched name=sub_1403ab240 subsys=files_and_rpak
+// @decomp va=0x1403ab240 symbol=Play_1403AB240 status=cleaned name=MatQueue_PlayTex_U8 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403AB240(CommandBuffer* buffer)
 {
     struct Command
@@ -93,7 +94,7 @@ extern "C" DECOMP_NOINLINE void Play_1403AB240(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403b1de0 symbol=Play_1403B1DE0 status=matched name=__RT_MT_IssueQueuedCall_Global<void,void (__cdecl*)(TextureAsset * __ptr64,float),TextureAsset * __ptr64,float> subsys=files_and_rpak
+// @decomp va=0x1403b1de0 symbol=Play_1403B1DE0 status=cleaned name=__RT_MT_IssueQueuedCall_Global<void,void (__cdecl*)(TextureAsset * __ptr64,float),TextureAsset * __ptr64,float> subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403B1DE0(CommandBuffer* buffer)
 {
     struct Command
@@ -110,7 +111,7 @@ extern "C" DECOMP_NOINLINE void Play_1403B1DE0(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403b1e10 symbol=Play_1403B1E10 status=matched name=sub_1403b1e10 subsys=files_and_rpak
+// @decomp va=0x1403b1e10 symbol=Play_1403B1E10 status=cleaned name=MatQueue_PlayTex_PtrF32F32F32 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403B1E10(CommandBuffer* buffer)
 {
     struct Command
@@ -129,7 +130,7 @@ extern "C" DECOMP_NOINLINE void Play_1403B1E10(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403b1e40 symbol=Play_1403B1E40 status=matched name=sub_1403b1e40 subsys=files_and_rpak
+// @decomp va=0x1403b1e40 symbol=Play_1403B1E40 status=cleaned name=MatQueue_PlayTex_PtrU16 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403B1E40(CommandBuffer* buffer)
 {
     struct Command
@@ -146,7 +147,7 @@ extern "C" DECOMP_NOINLINE void Play_1403B1E40(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403b1e70 symbol=Play_1403B1E70 status=matched name=sub_1403b1e70 subsys=files_and_rpak
+// @decomp va=0x1403b1e70 symbol=Play_1403B1E70 status=cleaned name=MatQueue_PlayTex_PtrU16Ptr subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403B1E70(CommandBuffer* buffer)
 {
     struct Command
@@ -164,7 +165,7 @@ extern "C" DECOMP_NOINLINE void Play_1403B1E70(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403b1ea0 symbol=Play_1403B1EA0 status=matched name=sub_1403b1ea0 subsys=files_and_rpak
+// @decomp va=0x1403b1ea0 symbol=Play_1403B1EA0 status=cleaned name=MatQueue_PlayTex_PtrU16U32 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403B1EA0(CommandBuffer* buffer)
 {
     struct Command
@@ -182,7 +183,7 @@ extern "C" DECOMP_NOINLINE void Play_1403B1EA0(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403b1ed0 symbol=Play_1403B1ED0 status=matched name=sub_1403b1ed0 subsys=files_and_rpak
+// @decomp va=0x1403b1ed0 symbol=Play_1403B1ED0 status=cleaned name=MatQueue_PlayTex_PtrU16F32 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403B1ED0(CommandBuffer* buffer)
 {
     struct Command
@@ -200,7 +201,7 @@ extern "C" DECOMP_NOINLINE void Play_1403B1ED0(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403b1f00 symbol=Play_1403B1F00 status=matched name=sub_1403b1f00 subsys=files_and_rpak
+// @decomp va=0x1403b1f00 symbol=Play_1403B1F00 status=cleaned name=MatQueue_PlayTex_PtrU16F32F32 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403B1F00(CommandBuffer* buffer)
 {
     struct Command
@@ -219,7 +220,7 @@ extern "C" DECOMP_NOINLINE void Play_1403B1F00(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403b1f30 symbol=Play_1403B1F30 status=matched name=sub_1403b1f30 subsys=files_and_rpak
+// @decomp va=0x1403b1f30 symbol=Play_1403B1F30 status=cleaned name=MatQueue_PlayTex_PtrU16F32F32F32 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403B1F30(CommandBuffer* buffer)
 {
     struct Command
@@ -239,7 +240,7 @@ extern "C" DECOMP_NOINLINE void Play_1403B1F30(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403b1f70 symbol=Play_1403B1F70 status=matched name=sub_1403b1f70 subsys=files_and_rpak
+// @decomp va=0x1403b1f70 symbol=Play_1403B1F70 status=cleaned name=MatQueue_PlayTex_PtrU16F32F32F32F32 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403B1F70(CommandBuffer* buffer)
 {
     struct Command
@@ -260,7 +261,7 @@ extern "C" DECOMP_NOINLINE void Play_1403B1F70(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403b1fc0 symbol=Play_1403B1FC0 status=matched name=sub_1403b1fc0 subsys=files_and_rpak
+// @decomp va=0x1403b1fc0 symbol=Play_1403B1FC0 status=cleaned name=MatQueue_PlayTex_PtrU16FVec subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403B1FC0(CommandBuffer* buffer)
 {
     struct Command
@@ -278,7 +279,7 @@ extern "C" DECOMP_NOINLINE void Play_1403B1FC0(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403b1ff0 symbol=Play_1403B1FF0 status=matched name=sub_1403b1ff0 subsys=files_and_rpak
+// @decomp va=0x1403b1ff0 symbol=Play_1403B1FF0 status=cleaned name=MatQueue_PlayTex_BytesPtrU32 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403B1FF0(CommandBuffer* buffer)
 {
     struct Command
@@ -297,7 +298,7 @@ extern "C" DECOMP_NOINLINE void Play_1403B1FF0(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1403b5220 symbol=Play_1403B5220 status=matched name=sub_1403b5220 subsys=files_and_rpak
+// @decomp va=0x1403b5220 symbol=Play_1403B5220 status=cleaned name=MatQueue_PlayTex_PtrPtrPtr subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Play_1403B5220(CommandBuffer* buffer)
 {
     struct Command

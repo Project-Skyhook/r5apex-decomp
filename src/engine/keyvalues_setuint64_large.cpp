@@ -1,3 +1,4 @@
+// Source Engine: Finds or creates a child KeyValues node and sets its uint64 value.
 #include "tier0/platform.h"
 #include <string.h>
 #include <wchar.h>
@@ -52,7 +53,7 @@ extern "C" void* Copy_14119E100(void*, const void*, size_t);
 }
 using namespace KeyValueStorage;
 
-// @decomp va=0x140475240 symbol=SetUint64_140475240 status=matched name=sub_140475240 subsys=engine_core
+// @decomp va=0x140475240 symbol=SetUint64_140475240 status=cleaned name=SetUint64 subsys=engine_core
 extern "C" DECOMP_NOINLINE void SetUint64_140475240(Key* key, const char* name, u64 value)
 {
     key = FindKey_1404744E0(key, name, true);

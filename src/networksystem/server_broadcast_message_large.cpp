@@ -1,3 +1,4 @@
+// Source Engine networksystem: SV_BroadcastMessage implementation.
 #include "tier0/platform.h"
 
 struct RecipientFilter
@@ -36,7 +37,7 @@ extern "C" bool WriteMessage_140350F50(NetMessage*, void*);
 extern "C" void Warning_140295820(const char*, ...);
 extern "C" bool SendMessage_140302BC0(ClientSlot*, NetMessage*, bool, bool, bool);
 
-// @decomp va=0x140312760 symbol=SV_BroadcastMessage_140312760 status=matched name=SV_BroadcastMessage subsys=network
+// @decomp va=0x140312760 symbol=SV_BroadcastMessage_140312760 status=cleaned name=SV_BroadcastMessage subsys=network
 extern "C" DECOMP_NOINLINE void SV_BroadcastMessage_140312760(void*, NetMessage* message, RecipientFilter* filter)
 {
     if (filter->IsInitMessage())

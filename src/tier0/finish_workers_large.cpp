@@ -1,3 +1,4 @@
+// Thread-test worker completion and shutdown helper
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ extern "C" __declspec(dllimport) unsigned GetLastError();
 extern "C" __declspec(dllimport) int CloseHandle(void*);
 }
 
-// @decomp va=0x140462f70 symbol=FinishWorkers_140462F70 status=matched name=sub_140462f70 subsys=engine_core
+// @decomp va=0x140462f70 symbol=FinishWorkers_140462F70 status=cleaned name=FinishWorkers subsys=engine_core
 extern "C" DECOMP_NOINLINE void FinishWorkers_140462F70(void** workers)
 {
     int* header = reinterpret_cast<int*>(workers - 1);

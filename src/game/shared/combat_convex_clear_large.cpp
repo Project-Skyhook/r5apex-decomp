@@ -1,3 +1,4 @@
+// Source Engine: Releases allocated convex hull buffers in combat geometry state.
 #include "tier0/platform.h"
 
 namespace
@@ -44,7 +45,7 @@ static FORCEINLINE void Release(void*& data)
 }
 }
 
-// @decomp va=0x140a8f2d0 symbol=CombatConvex_Clear_140A8F2D0 status=matched name=sub_140a8f2d0 subsys=weapons_and_combat
+// @decomp va=0x140a8f2d0 symbol=CombatConvex_Clear_140A8F2D0 status=cleaned name=CombatConvex_Clear subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatConvex_Clear_140A8F2D0(Convex* self)
 {
     Release(self->planes);

@@ -1,3 +1,4 @@
+// Server animating entity validated pose parameter getter and setter.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -61,7 +62,7 @@ static FORCEINLINE int PoseCount(u8* header)
 }
 using namespace ServerOverlay;
 
-// @decomp va=0x140cc87a0 symbol=SetPoseParameterChecked_140CC87A0 status=matched name=sub_140cc87a0 subsys=server_and_world
+// @decomp va=0x140cc87a0 symbol=SetPoseParameterChecked_140CC87A0 status=cleaned name=SetPoseParameterChecked subsys=server_and_world
 extern "C" DECOMP_NOINLINE float SetPoseParameterChecked_140CC87A0(u8* entity, int index, float value)
 {
     u8* header = RequireModel(entity);
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE float SetPoseParameterChecked_140CC87A0(u8* entity, i
     return SetPose_140CC6BD0(entity, Header(entity), index, value);
 }
 
-// @decomp va=0x140cc8b50 symbol=GetPoseParameterChecked_140CC8B50 status=matched name=sub_140cc8b50 subsys=server_and_world
+// @decomp va=0x140cc8b50 symbol=GetPoseParameterChecked_140CC8B50 status=cleaned name=GetPoseParameterChecked subsys=server_and_world
 extern "C" DECOMP_NOINLINE float GetPoseParameterChecked_140CC8B50(u8* entity, int index)
 {
     u8* header = RequireModel(entity);

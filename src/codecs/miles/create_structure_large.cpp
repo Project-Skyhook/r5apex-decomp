@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_CreateStructure implementation.
 namespace
 {
 struct Type
@@ -38,7 +39,7 @@ extern "C" Structure* AllocStructure_140B36160(void*, int);
 extern "C" void InitFields_14106DFF0(Compiler*, const Type*, void*, bool, bool);
 }
 
-// @decomp va=0x14106eb90 symbol=Miles_CreateStructure_14106EB90 status=matched name=sub_14106eb90 subsys=audio_and_miles
+// @decomp va=0x14106eb90 symbol=Miles_CreateStructure_14106EB90 status=cleaned name=Miles_CreateStructure subsys=audio_and_miles
 extern "C" __declspec(noinline) Value* Miles_CreateStructure_14106EB90(Compiler* compiler, Value* result, const Type* type, bool initialize)
 {
     const Type* field = type;

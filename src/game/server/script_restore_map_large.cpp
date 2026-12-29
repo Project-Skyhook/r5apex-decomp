@@ -1,3 +1,4 @@
+// Server CVScriptPreEntitySaveRestoreBlockHandler restore map clear helper.
 namespace
 {
 struct Record
@@ -26,7 +27,7 @@ extern "C" void* g_Pending_1660AB2F0;
 extern "C" void DeleteNode_14117FCF0(void*, unsigned long long);
 extern "C" void ResetBuckets_141052340(RestoreMap*, int);
 
-// @decomp va=0x140e52190 symbol=ClearRestoreMap_140E52190 status=matched name=CVScriptPreEntitySaveRestoreBlockHandler::vfunc_4 subsys=server_and_world
+// @decomp va=0x140e52190 symbol=ClearRestoreMap_140E52190 status=cleaned name=CVScriptPreEntitySaveRestoreBlockHandler::ClearRestoreMap subsys=server_and_world
 extern "C" void ClearRestoreMap_140E52190(int* self)
 {
     if (self[2])

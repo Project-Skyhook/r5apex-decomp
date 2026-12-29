@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine: Registers client grapple auto-aim functions with the script VM.
 #include "tier0/platform.h"
 
 namespace CombatScript
@@ -47,7 +48,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x1409d8da0 symbol=GrappleAutoAim_RegisterScriptFunctions_1409D8DA0 status=matched name=Client_GrappleAutoAim_RegisterScriptFunctions subsys=weapons_and_combat
+// @decomp va=0x1409d8da0 symbol=GrappleAutoAim_RegisterScriptFunctions_1409D8DA0 status=cleaned name=Client_GrappleAutoAim_RegisterScriptFunctions subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void GrappleAutoAim_RegisterScriptFunctions_1409D8DA0(void* vm)
 {
     using namespace CombatScript;

@@ -1,3 +1,4 @@
+// Source Engine: Checks whether a smart-ammo weapon is currently tracking a target.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -39,7 +40,7 @@ struct Weapon
 };
 }
 
-// @decomp va=0x140a55980 symbol=SmartAmmo_IsTracking_140A55980 status=matched name=sub_140a55980 subsys=weapons_and_combat
+// @decomp va=0x140a55980 symbol=SmartAmmo_IsTracking_140A55980 status=cleaned name=SmartAmmo_IsTracking subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool SmartAmmo_IsTracking_140A55980(Weapon* self, byte* target)
 {
     if (GetTarget(target))

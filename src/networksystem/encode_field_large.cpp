@@ -1,3 +1,4 @@
+// Source Engine networksystem: EncodeNetField implementation.
 #include "tier0/platform.h"
 
 struct NetField
@@ -29,7 +30,7 @@ extern "C" EncodeField Encode_140338B50;
 extern "C" EncodeField EncodeType8_140338B30;
 extern "C" EncodeField Encode_140338E40;
 
-// @decomp va=0x1403393c0 symbol=EncodeNetField_1403393C0 status=matched name=sub_1403393c0 subsys=network
+// @decomp va=0x1403393c0 symbol=EncodeNetField_1403393C0 status=cleaned name=EncodeNetField subsys=network
 extern "C" DECOMP_NOINLINE void EncodeNetField_1403393C0(void* context, const void* data, NetField* field, NetWriter* writer, int index, EncodeStats* stats)
 {
     EncodeField* encoders[] = {

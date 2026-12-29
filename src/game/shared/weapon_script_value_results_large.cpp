@@ -1,3 +1,4 @@
+// Source Engine: Script getters for weapon key-value lookups and custom activity values.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -6,7 +7,7 @@ extern "C" void Warning_1408DDB70(const char*, ...);
 extern "C" float Activity_141000B10(void*);
 extern "C" int Lookup_140A4E4E0(void*, const char*, const char*, const char*);
 
-// @decomp va=0x140a67e50 symbol=SQ_LookupWeaponValue_140A67E50 status=matched name=sub_140a67e50 subsys=weapons_and_combat
+// @decomp va=0x140a67e50 symbol=SQ_LookupWeaponValue_140A67E50 status=cleaned name=SQ_LookupWeaponValue subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SQ_LookupWeaponValue_140A67E50(VM* vm)
 {
     void* self;
@@ -23,7 +24,7 @@ extern "C" DECOMP_NOINLINE int SQ_LookupWeaponValue_140A67E50(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x141024870 symbol=SQ_CustomActivityValue_141024870 status=matched name=sub_141024870 subsys=weapons_and_combat
+// @decomp va=0x141024870 symbol=SQ_CustomActivityValue_141024870 status=cleaned name=SQ_GetCustomActivityValue subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SQ_CustomActivityValue_141024870(VM* vm)
 {
     void* self;

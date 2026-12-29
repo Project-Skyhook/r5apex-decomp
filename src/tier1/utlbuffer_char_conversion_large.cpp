@@ -1,3 +1,4 @@
+// Source Engine tier1: CUtlCharConversion::FindConversion implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -18,7 +19,7 @@ struct CUtlCharConversion
 };
 }
 
-// @decomp va=0x14047da00 symbol=FindConversion_14047DA00 status=matched name=CUtlCharConversion::FindConversion subsys=engine_core
+// @decomp va=0x14047da00 symbol=FindConversion_14047DA00 status=cleaned name=CUtlCharConversion::FindConversion subsys=engine_core
 extern "C" DECOMP_NOINLINE char FindConversion_14047DA00(const CUtlCharConversion* table, const char* text, intptr_t* length)
 {
     for (intptr_t i = 0; i < table->count; ++i)

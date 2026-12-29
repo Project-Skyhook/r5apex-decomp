@@ -1,3 +1,4 @@
+// Server AI NPC activity change helper.
 namespace AIChangeActivity
 {
 struct ModelInfo
@@ -31,7 +32,7 @@ extern void SetIdealActivity_140E96F40(NPC*, int);
 }
 using namespace AIChangeActivity;
 
-// @decomp va=0x140e99090 symbol=AI_ChangeActivity_140E99090 status=matched name=sub_140e99090 subsys=ai_and_nav
+// @decomp va=0x140e99090 symbol=AI_ChangeActivity_140E99090 status=cleaned name=AI_ChangeActivity subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_ChangeActivity_140E99090(NPC* self, bool success)
 {
     if (!settings_165E4B850[self->settings].enabled)

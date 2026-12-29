@@ -1,3 +1,4 @@
+// Source Engine: Bridges a six-integer script query call and pushes its result value.
 #include "tier0/platform.h"
 
 namespace ScriptResult
@@ -67,7 +68,7 @@ struct Arg
 
 extern "C" Value* Query_14097B430(void*, Value*, int, int, int, int, int, int);
 
-// @decomp va=0x1409c3580 symbol=ScriptQuery_1409C3580 status=matched name=sub_1409c3580 subsys=weapons_and_combat
+// @decomp va=0x1409c3580 symbol=ScriptQuery_1409C3580 status=cleaned name=ScriptQuery_IntegerArgs subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptQuery_1409C3580(VM* vm)
 {
     void* receiver;

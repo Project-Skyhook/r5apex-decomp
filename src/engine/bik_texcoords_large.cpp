@@ -1,3 +1,4 @@
+// Source Engine: Retrieves normalized texture coordinate ranges for a Bink video slot.
 #include "tier0/platform.h"
 #include <windows.h>
 #include <intrin.h>
@@ -41,7 +42,7 @@ struct VideoSystem
     VideoEntry *entries;
 };
 
-// @decomp va=0x1402b1cf0 symbol=CBik_GetTexCoordRange_1402B1CF0 status=matched name=CBik::vfunc_37 subsys=engine_core
+// @decomp va=0x1402b1cf0 symbol=CBik_GetTexCoordRange_1402B1CF0 status=cleaned name=CBik::vfunc_37 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CBik_GetTexCoordRange_1402B1CF0(VideoSystem *self, u16 index, float *u, float *v)
 {
     if (index != 0xffff)

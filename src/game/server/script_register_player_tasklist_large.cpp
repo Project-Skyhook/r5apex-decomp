@@ -1,3 +1,4 @@
+// Server script registration for player tasklist functions.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -36,7 +37,7 @@ extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
 
 }
 
-// @decomp va=0x140c06b20 symbol=Script_RegisterPlayerTasklistFunctions status=matched name=sub_140c06b20 subsys=server_and_world
+// @decomp va=0x140c06b20 symbol=Script_RegisterPlayerTasklistFunctions status=cleaned name=Script_RegisterPlayerTasklistFunctions subsys=server_and_world
 extern "C" void Script_RegisterPlayerTasklistFunctions()
 {
     using namespace PlayerTasklistScript;

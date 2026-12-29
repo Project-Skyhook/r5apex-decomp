@@ -1,3 +1,4 @@
+// Server CAI_TestHull destructor helper.
 namespace AIComponentDestroy
 {
 struct Allocator
@@ -56,7 +57,7 @@ extern void* movement_1415963A8[];
 extern void DestroyBase_140EB8230(TestHull*);
 }
 
-// @decomp va=0x140eff030 symbol=AI_DestroyTestHull_140EFF030 status=matched name=CAI_TestHull::vfunc_1 subsys=ai_and_nav
+// @decomp va=0x140eff030 symbol=AI_DestroyTestHull_140EFF030 status=cleaned name=CAI_TestHull::DestroyTestHull subsys=ai_and_nav
 extern "C" __declspec(noinline) TestHull* AI_DestroyTestHull_140EFF030(TestHull* __restrict self, unsigned flags)
 {
     self->table = table_141593B08;

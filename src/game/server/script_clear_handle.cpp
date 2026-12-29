@@ -1,3 +1,4 @@
+// Server script helper to clear a networked entity handle.
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -79,7 +80,7 @@ static FORCEINLINE Entity* Resolve(u32 handle)
 }
 using namespace ScriptNetworkHandles;
 
-// @decomp va=0x140d17fc0 symbol=SQ_ClearNetHandle_140D17FC0 status=matched name=sub_140d17fc0 subsys=server_and_world
+// @decomp va=0x140d17fc0 symbol=SQ_ClearNetHandle_140D17FC0 status=cleaned name=SQ_ClearNetHandle subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearNetHandle_140D17FC0(VM* vm)
 {
     u8* receiver;

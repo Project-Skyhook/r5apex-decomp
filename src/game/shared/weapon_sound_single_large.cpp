@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Emits a single weapon sound by name with recipient filtering.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -149,7 +150,7 @@ static FORCEINLINE const Entry* Find(u64 hash)
 }
 
 
-// @decomp va=0x14103ecd0 symbol=Weapon_EmitSoundSingle_14103ECD0 status=matched name=sub_14103ecd0 subsys=weapons_and_combat
+// @decomp va=0x14103ecd0 symbol=Weapon_EmitSoundSingle_14103ECD0 status=cleaned name=Weapon_EmitSoundSingle subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float Weapon_EmitSoundSingle_14103ECD0(u8* self, u8* player, const char* name)
 {
     u64 hash = 0xcbf29ce484222325ull;

@@ -1,3 +1,4 @@
+// Source Engine: Resolves a weapon asset entry index by key hash and name.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -38,7 +39,7 @@ static FORCEINLINE Asset* FindAsset(u64 key)
 }
 using namespace WeaponAssetNames;
 
-// @decomp va=0x140fb35f0 symbol=WeaponAsset_FindName_140FB35F0 status=matched name=sub_140fb35f0 subsys=weapons_and_combat
+// @decomp va=0x140fb35f0 symbol=WeaponAsset_FindName_140FB35F0 status=cleaned name=WeaponAsset_FindName subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool WeaponAsset_FindName_140FB35F0(u64 key, const char* name, u64* index)
 {
     const Asset* asset = FindAsset(key);

@@ -1,3 +1,4 @@
+// Queued render command buffer global playback dispatchers
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -26,7 +27,7 @@ struct ReadView
 
 using namespace QueuedRender;
 
-// @decomp va=0x140458bc0 symbol=Play_140458BC0 status=matched name=sub_140458bc0 subsys=engine_core
+// @decomp va=0x140458bc0 symbol=Play_140458BC0 status=cleaned name=MatQueue_PlayGlobal_PtrPtrU32PtrU32 subsys=engine_core
 extern "C" DECOMP_NOINLINE void Play_140458BC0(CommandBuffer* buffer)
 {
     struct Command
@@ -46,7 +47,7 @@ extern "C" DECOMP_NOINLINE void Play_140458BC0(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x14054c420 symbol=Play_14054C420 status=matched name=sub_14054c420 subsys=physics
+// @decomp va=0x14054c420 symbol=Play_14054C420 status=cleaned name=MatQueue_PlayGlobal_FVecFVecU32F32 subsys=physics
 extern "C" DECOMP_NOINLINE void Play_14054C420(CommandBuffer* buffer)
 {
     struct Command
@@ -65,7 +66,7 @@ extern "C" DECOMP_NOINLINE void Play_14054C420(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x14054c450 symbol=Play_14054C450 status=matched name=sub_14054c450 subsys=physics
+// @decomp va=0x14054c450 symbol=Play_14054C450 status=cleaned name=MatQueue_PlayGlobal_U32PtrU32F32 subsys=physics
 extern "C" DECOMP_NOINLINE void Play_14054C450(CommandBuffer* buffer)
 {
     struct Command
@@ -84,7 +85,7 @@ extern "C" DECOMP_NOINLINE void Play_14054C450(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x14054c480 symbol=Play_14054C480 status=matched name=sub_14054c480 subsys=physics
+// @decomp va=0x14054c480 symbol=Play_14054C480 status=cleaned name=MatQueue_PlayGlobal_PtrU32U32U32U32F32 subsys=physics
 extern "C" DECOMP_NOINLINE void Play_14054C480(CommandBuffer* buffer)
 {
     struct Command
@@ -105,7 +106,7 @@ extern "C" DECOMP_NOINLINE void Play_14054C480(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x1406b4580 symbol=Play_1406B4580 status=matched name=sub_1406b4580 subsys=client_entities
+// @decomp va=0x1406b4580 symbol=Play_1406B4580 status=cleaned name=MatQueue_PlayGlobal_U16U8 subsys=client_entities
 extern "C" DECOMP_NOINLINE void Play_1406B4580(CommandBuffer* buffer)
 {
     struct Command
@@ -122,7 +123,7 @@ extern "C" DECOMP_NOINLINE void Play_1406B4580(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x14084a890 symbol=Play_14084A890 status=matched name=sub_14084a890 subsys=client_entities
+// @decomp va=0x14084a890 symbol=Play_14084A890 status=cleaned name=MatQueue_PlayGlobal_PtrVec3 subsys=client_entities
 extern "C" DECOMP_NOINLINE void Play_14084A890(CommandBuffer* buffer)
 {
     struct Command
@@ -139,7 +140,7 @@ extern "C" DECOMP_NOINLINE void Play_14084A890(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x140aa89f0 symbol=Play_140AA89F0 status=matched name=sub_140aa89f0 subsys=weapons_and_combat
+// @decomp va=0x140aa89f0 symbol=Play_140AA89F0 status=cleaned name=MatQueue_PlayGlobal_PtrPtrU32Ptr subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Play_140AA89F0(CommandBuffer* buffer)
 {
     struct Command
@@ -158,7 +159,7 @@ extern "C" DECOMP_NOINLINE void Play_140AA89F0(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x140b06a00 symbol=Play_140B06A00 status=matched name=sub_140b06a00 subsys=particles
+// @decomp va=0x140b06a00 symbol=Play_140B06A00 status=cleaned name=MatQueue_PlayGlobal_U32U32U32U8 subsys=particles
 extern "C" DECOMP_NOINLINE void Play_140B06A00(CommandBuffer* buffer)
 {
     struct Command
@@ -177,7 +178,7 @@ extern "C" DECOMP_NOINLINE void Play_140B06A00(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x140b06a30 symbol=Play_140B06A30 status=matched name=sub_140b06a30 subsys=particles
+// @decomp va=0x140b06a30 symbol=Play_140B06A30 status=cleaned name=MatQueue_PlayGlobal_PtrU32PtrU32U32 subsys=particles
 extern "C" DECOMP_NOINLINE void Play_140B06A30(CommandBuffer* buffer)
 {
     struct Command
@@ -197,7 +198,7 @@ extern "C" DECOMP_NOINLINE void Play_140B06A30(CommandBuffer* buffer)
     reader->readOffset += sizeof(Command);
 }
 
-// @decomp va=0x140b06a70 symbol=Play_140B06A70 status=matched name=sub_140b06a70 subsys=particles
+// @decomp va=0x140b06a70 symbol=Play_140B06A70 status=cleaned name=MatQueue_PlayGlobal_PtrU32PtrU32U32Ptr subsys=particles
 extern "C" DECOMP_NOINLINE void Play_140B06A70(CommandBuffer* buffer)
 {
     struct Command

@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_IsValid implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -19,7 +20,7 @@ inline void PushBool(VM* vm, bool value)
 }
 }
 
-// @decomp va=0x1410589d0 symbol=Miles_IsValid_1410589D0 status=matched name=sub_1410589d0 subsys=audio_and_miles
+// @decomp va=0x1410589d0 symbol=Miles_IsValid_1410589D0 status=cleaned name=Miles_IsValid subsys=audio_and_miles
 extern "C" __declspec(noinline) int Miles_IsValid_1410589D0(VM* vm)
 {
     Value& arg = vm->stack[vm->top - 1];

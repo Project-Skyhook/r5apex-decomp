@@ -1,3 +1,4 @@
+// Server entity spatial cell coordinate update helper.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -38,7 +39,7 @@ static FORCEINLINE int CellIndex(float coordinate, int cellSize)
     return int(coordinate) / cellSize + 65536 / cellSize;
 }
 
-// @decomp va=0x140d028a0 symbol=UpdateCellCoordinates_140D028A0 status=matched name=sub_140d028a0 subsys=server_and_world
+// @decomp va=0x140d028a0 symbol=UpdateCellCoordinates_140D028A0 status=cleaned name=UpdateCellCoordinates subsys=server_and_world
 extern "C" DECOMP_NOINLINE void UpdateCellCoordinates_140D028A0(u8* self)
 {
     int cellSize = *reinterpret_cast<int*>(self + 0x540);

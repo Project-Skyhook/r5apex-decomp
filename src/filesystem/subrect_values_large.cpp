@@ -1,3 +1,4 @@
+// Source Engine filesystem: CMaterialSubRect::SetValues implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -34,7 +35,7 @@ extern "C" int g_LoadState_14171A9B4;
 extern "C" bool g_Refresh_14D3F143C;
 }
 
-// @decomp va=0x1403b5a30 symbol=SubRect_SetValues_1403B5A30 status=matched name=CMaterialSubRect::vfunc_89 subsys=files_and_rpak
+// @decomp va=0x1403b5a30 symbol=SubRect_SetValues_1403B5A30 status=cleaned name=CMaterialSubRect::SetValues subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void SubRect_SetValues_1403B5A30(SubRect* self, KeyValues* values)
 {
     self->ops->uncache(self);

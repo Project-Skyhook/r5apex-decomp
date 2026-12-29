@@ -1,3 +1,4 @@
+// Source Engine: Clears and frees all active geometry and text debug overlays.
 #include "tier0/platform.h"
 
 namespace
@@ -46,7 +47,7 @@ extern "C" void (*g_Unlock_1412969B0)(void*);
 extern "C" void DestroyOverlay_140208230(Overlay*);
 }
 
-// @decomp va=0x1402085f0 symbol=DebugOverlay_ClearAllOverlays_1402085F0 status=matched name=DebugOverlay_ClearAllOverlays subsys=engine_core
+// @decomp va=0x1402085f0 symbol=DebugOverlay_ClearAllOverlays_1402085F0 status=cleaned name=DebugOverlay_ClearAllOverlays subsys=engine_core
 extern "C" DECOMP_NOINLINE void DebugOverlay_ClearAllOverlays_1402085F0()
 {
     g_Lock_1412969C0(g_OverlayLock_160676D40);

@@ -1,3 +1,4 @@
+// Server AI waypoint save serialization helper.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include <intrin.h>
@@ -75,7 +76,7 @@ inline List::~List()
 }
 using namespace AIPathSave;
 
-// @decomp va=0x140f0d8e0 symbol=AI_SaveWaypoints_140F0D8E0 status=matched name=sub_140f0d8e0 subsys=ai_and_nav
+// @decomp va=0x140f0d8e0 symbol=AI_SaveWaypoints_140F0D8E0 status=cleaned name=AI_SaveWaypoints subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_SaveWaypoints_140F0D8E0(Navigator* self, Save* save)
 {
     using WriteShort = void (*)(Save*, short*, int);

@@ -1,3 +1,4 @@
+// Source Engine: Seeks a Bink movie instance to the requested frame index.
 #include "tier0/platform.h"
 #include <windows.h>
 
@@ -35,7 +36,7 @@ struct Movie
 extern "C" __declspec(dllimport) void BinkGoto(Bink *, unsigned, unsigned);
 extern "C" void Refresh_1402ADED0(Movie *);
 
-// @decomp va=0x1402aed50 symbol=Movie_SetFrame_1402AED50 status=matched name=sub_1402aed50 subsys=engine_core
+// @decomp va=0x1402aed50 symbol=Movie_SetFrame_1402AED50 status=cleaned name=Movie_SetFrame subsys=engine_core
 extern "C" DECOMP_NOINLINE void Movie_SetFrame_1402AED50(Movie *movie, unsigned frame)
 {
     MovieLockGuard guard(&movie->lock);

@@ -1,3 +1,4 @@
+// Server script DoEntFire and DoEntFireNow dispatch helpers.
 #include "vscript/script_instance.h"
 
 namespace ScriptEntityFire
@@ -10,7 +11,7 @@ extern "C" void Fire_140C46310(const char*, const char*, const char*, float, voi
 }
 using namespace ScriptEntityFire;
 
-// @decomp va=0x140c854e0 symbol=SQ_DoEntFireNow_140C854E0 status=matched name=sub_140c854e0 subsys=server_and_world
+// @decomp va=0x140c854e0 symbol=SQ_DoEntFireNow_140C854E0 status=cleaned name=SQ_DoEntFireNow subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_DoEntFireNow_140C854E0(VM* vm)
 {
     Value arg = vm->args[5];
@@ -26,7 +27,7 @@ extern "C" DECOMP_NOINLINE int SQ_DoEntFireNow_140C854E0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140c855a0 symbol=SQ_DoEntFire_140C855A0 status=matched name=sub_140c855a0 subsys=server_and_world
+// @decomp va=0x140c855a0 symbol=SQ_DoEntFire_140C855A0 status=cleaned name=SQ_DoEntFire subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_DoEntFire_140C855A0(VM* vm)
 {
     Value arg = vm->args[6];

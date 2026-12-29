@@ -1,3 +1,4 @@
+// Server script player client flag helpers.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -73,7 +74,7 @@ extern "C" Client g_clients_16073B200[];
 }
 using namespace ScriptPlayerFlag;
 
-// @decomp va=0x140e63590 symbol=SQ_PlayerClientFlag_140E63590 status=matched name=sub_140e63590 subsys=server_and_world
+// @decomp va=0x140e63590 symbol=SQ_PlayerClientFlag_140E63590 status=cleaned name=SQ_PlayerClientFlag subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_PlayerClientFlag_140E63590(VM* vm)
 {
     Value arg = vm->args[1];
@@ -89,7 +90,7 @@ extern "C" DECOMP_NOINLINE int SQ_PlayerClientFlag_140E63590(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e63650 symbol=SQ_PlayerClientFlag_140E63650 status=matched name=sub_140e63650 subsys=server_and_world
+// @decomp va=0x140e63650 symbol=SQ_PlayerClientFlag_140E63650 status=cleaned name=SQ_PlayerClientFlag subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_PlayerClientFlag_140E63650(VM* vm)
 {
     Value arg = vm->args[1];

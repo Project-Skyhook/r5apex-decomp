@@ -1,3 +1,4 @@
+// Tier0 buffered log file header writer
 #include "tier0/platform.h"
 
 namespace FileBuffer
@@ -29,7 +30,7 @@ extern "C" __declspec(dllimport) int WriteFile(void*, const void*, unsigned, uns
 }
 using namespace FileBuffer;
 
-// @decomp va=0x140468230 symbol=WriteHeader_140468230 status=matched name=sub_140468230 subsys=engine_core
+// @decomp va=0x140468230 symbol=WriteHeader_140468230 status=cleaned name=WriteHeader subsys=engine_core
 extern "C" DECOMP_NOINLINE void WriteHeader_140468230(Record* record)
 {
     if (!record->header)

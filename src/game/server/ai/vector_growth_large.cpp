@@ -91,7 +91,7 @@ struct TailVector
     }
 
 };
-// @decomp va=0x140f3ecb0 symbol=GrowVector_140F3ECB0 status=matched name=sub_140f3ecb0 subsys=ai_and_nav
+// @decomp va=0x140f3ecb0 symbol=GrowVector_140F3ECB0 status=cleaned name=GrowVector subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void GrowVector_140F3ECB0(TailVector<0x38>* __restrict self, int extra)
 {
     self->AddMultipleToTail(extra);

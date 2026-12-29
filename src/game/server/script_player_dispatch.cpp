@@ -1,3 +1,4 @@
+// Server script player value dispatch helpers.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -84,7 +85,7 @@ extern "C" Entity* ResolveEntity_141056980(VM*, Value*, void*);
 }
 using namespace ScriptPlayerDispatch;
 
-// @decomp va=0x140e62a00 symbol=SQ_DispatchPlayerValue_140E62A00 status=matched name=sub_140e62a00 subsys=server_and_world
+// @decomp va=0x140e62a00 symbol=SQ_DispatchPlayerValue_140E62A00 status=cleaned name=SQ_DispatchPlayerValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_DispatchPlayerValue_140E62A00(VM* vm)
 {
     Value* args = vm->args;
@@ -98,7 +99,7 @@ extern "C" DECOMP_NOINLINE int SQ_DispatchPlayerValue_140E62A00(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e62ac0 symbol=SQ_DispatchPlayerValue_140E62AC0 status=matched name=sub_140e62ac0 subsys=server_and_world
+// @decomp va=0x140e62ac0 symbol=SQ_DispatchPlayerValue_140E62AC0 status=cleaned name=SQ_DispatchPlayerValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_DispatchPlayerValue_140E62AC0(VM* vm)
 {
     Value* args = vm->args;
@@ -112,7 +113,7 @@ extern "C" DECOMP_NOINLINE int SQ_DispatchPlayerValue_140E62AC0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e62b80 symbol=SQ_DispatchPlayerValue_140E62B80 status=matched name=sub_140e62b80 subsys=server_and_world
+// @decomp va=0x140e62b80 symbol=SQ_DispatchPlayerValue_140E62B80 status=cleaned name=SQ_DispatchPlayerValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_DispatchPlayerValue_140E62B80(VM* vm)
 {
     Value* args = vm->args;

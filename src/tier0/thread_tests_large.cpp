@@ -1,3 +1,4 @@
+// Tier0 lock-free thread test runner routines
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -77,13 +78,13 @@ static FORCEINLINE void Run(bool useFlags, Worker single, Worker group)
 }
 using namespace ThreadTest;
 
-// @decomp va=0x140467580 symbol=RunThreadTest_140467580 status=matched name=sub_140467580 subsys=engine_core
+// @decomp va=0x140467580 symbol=RunThreadTest_140467580 status=cleaned name=RunThreadTest subsys=engine_core
 extern "C" DECOMP_NOINLINE void RunThreadTest_140467580(bool useFlags)
 {
     Run(useFlags, Worker_1404672C0, Worker_1404671C0);
 }
 
-// @decomp va=0x1404676f0 symbol=RunThreadTest_1404676F0 status=matched name=sub_1404676f0 subsys=engine_core
+// @decomp va=0x1404676f0 symbol=RunThreadTest_1404676F0 status=cleaned name=RunThreadTest_2 subsys=engine_core
 extern "C" DECOMP_NOINLINE void RunThreadTest_1404676F0(bool useFlags)
 {
     Run(useFlags, Worker_1404671C0, Worker_1404672C0);

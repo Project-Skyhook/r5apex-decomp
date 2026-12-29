@@ -1,3 +1,4 @@
+// Server CSpotlightEnd spawn and linear or angular move completion helpers.
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -51,7 +52,7 @@ extern "C" void CancelThink_140B5D130(u8*);
 }
 using namespace ServerMoveState;
 
-// @decomp va=0x140e0d870 symbol=SpotlightEnd_Spawn_140E0D870 status=matched name=CSpotlightEnd::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e0d870 symbol=SpotlightEnd_Spawn_140E0D870 status=cleaned name=CSpotlightEnd::Spawn subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SpotlightEnd_Spawn_140E0D870(u8* entity)
 {
     using Precache = void (*)(u8*);
@@ -62,7 +63,7 @@ extern "C" DECOMP_NOINLINE void SpotlightEnd_Spawn_140E0D870(u8* entity)
     SetBounds_140B73330(entity + 0x328, &g_zero_167215060, &g_zero_167215060);
 }
 
-// @decomp va=0x140e108b0 symbol=FinishLinearOrAngularMove_140E108B0 status=matched name=shared_vfunc_e108b0 subsys=server_and_world
+// @decomp va=0x140e108b0 symbol=FinishLinearOrAngularMove_140E108B0 status=cleaned name=FinishLinearOrAngularMove subsys=server_and_world
 extern "C" DECOMP_NOINLINE void FinishLinearOrAngularMove_140E108B0(u8* entity)
 {
     switch (*reinterpret_cast<int*>(entity + 0xb7c))

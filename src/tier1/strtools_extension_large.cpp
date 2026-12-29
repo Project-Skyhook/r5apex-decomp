@@ -1,3 +1,4 @@
+// Source Engine tier1: V_StripExtension implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -16,7 +17,7 @@ static FORCEINLINE void CopyText(char* out, const char* text, ptrdiff_t size)
         out[size - 1] = 0;
 }
 
-// @decomp va=0x14047d030 symbol=V_StripExtension_14047D030 status=matched name=sub_14047d030 subsys=engine_core
+// @decomp va=0x14047d030 symbol=V_StripExtension_14047D030 status=cleaned name=V_StripExtension subsys=engine_core
 extern "C" DECOMP_NOINLINE void V_StripExtension_14047D030(const char* path, char* out, ptrdiff_t size)
 {
     ptrdiff_t dot = strlen(path) - 1;

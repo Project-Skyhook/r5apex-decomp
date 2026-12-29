@@ -1,3 +1,4 @@
+// Source Engine filesystem: SetPreeditText implementation.
 #include "tier0/platform.h"
 #include <wchar.h>
 
@@ -60,7 +61,7 @@ void SetCompositionText_14039C760(Input*, const wchar_t*, unsigned);
 void RequestImeEdit_14039CAC0(Input*);
 }
 
-// @decomp va=0x14039c640 symbol=SetPreeditText_14039C640 status=matched name=sub_14039c640 subsys=files_and_rpak
+// @decomp va=0x14039c640 symbol=SetPreeditText_14039C640 status=cleaned name=SetPreeditText subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void SetPreeditText_14039C640(Input* input, const wchar_t* text, unsigned length)
 {
     if (input->blocked)

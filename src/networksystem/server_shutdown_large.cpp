@@ -1,3 +1,4 @@
+// Source Engine networksystem: CBaseServer::Shutdown implementation.
 #include "tier0/platform.h"
 
 #pragma pack(push, 4)
@@ -72,7 +73,7 @@ static FORCEINLINE void WaitForMessages(unsigned interval)
     Sleep(interval);
 }
 
-// @decomp va=0x140312250 symbol=Server_Shutdown_140312250 status=matched name=CBaseServer::Shutdown subsys=network
+// @decomp va=0x140312250 symbol=Server_Shutdown_140312250 status=cleaned name=CBaseServer::Shutdown subsys=network
 extern "C" DECOMP_NOINLINE void Server_Shutdown_140312250()
 {
     g_Active_1634DE41B = false;

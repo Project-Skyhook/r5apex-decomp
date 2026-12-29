@@ -1,3 +1,4 @@
+// Squirrel compiler and lexer diagnostic reporting helpers
 #include "tier0/platform.h"
 #include <cstdarg>
 
@@ -36,7 +37,7 @@ struct Lexer
 };
 }
 
-// @decomp va=0x141084f60 symbol=SQCompiler_Report_141084F60 status=matched name=sub_141084f60 subsys=squirrel_vm
+// @decomp va=0x141084f60 symbol=SQCompiler_Report_141084F60 status=cleaned name=SQCompiler_Report subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void SQCompiler_Report_141084F60(Compiler* self, const char* format, ...)
 {
     va_list args;
@@ -45,7 +46,7 @@ extern "C" DECOMP_NOINLINE void SQCompiler_Report_141084F60(Compiler* self, cons
     va_end(args);
 }
 
-// @decomp va=0x14108b3c0 symbol=SQLexer_Report_14108B3C0 status=matched name=sub_14108b3c0 subsys=squirrel_vm
+// @decomp va=0x14108b3c0 symbol=SQLexer_Report_14108B3C0 status=cleaned name=SQLexer_Report subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void SQLexer_Report_14108B3C0(Lexer* self, const char* format, ...)
 {
     va_list args;
@@ -54,7 +55,7 @@ extern "C" DECOMP_NOINLINE void SQLexer_Report_14108B3C0(Lexer* self, const char
     va_end(args);
 }
 
-// @decomp va=0x141084f90 symbol=SQCompiler_ReportAt_141084F90 status=matched name=sub_141084f90 subsys=squirrel_vm
+// @decomp va=0x141084f90 symbol=SQCompiler_ReportAt_141084F90 status=cleaned name=SQCompiler_ReportAt subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void SQCompiler_ReportAt_141084F90(Compiler* self, const SourcePosition* position, const char* format, ...)
 {
     self->state->line = position->line;

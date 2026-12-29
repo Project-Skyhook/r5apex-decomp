@@ -1,3 +1,4 @@
+// Source Engine: Finalizes and closes an active AVI clip slot in CAvi.
 #include "tier0/platform.h"
 
 struct AviClip
@@ -34,7 +35,7 @@ extern "C" __declspec(dllimport) int DeleteDC(void *);
 extern "C" void ResetClip_1402A9420(AviClip *);
 extern "C" void UnlinkClip_1402AC740(AviList *, u16);
 
-// @decomp va=0x1402abe90 symbol=CAvi_FinishAVI_1402ABE90 status=matched name=CAvi::FinishAVI subsys=engine_core
+// @decomp va=0x1402abe90 symbol=CAvi_FinishAVI_1402ABE90 status=cleaned name=CAvi::FinishAVI subsys=engine_core
 extern "C" DECOMP_NOINLINE void CAvi_FinishAVI_1402ABE90(AviSystem *self, u16 index)
 {
     if (index == 0xffff)

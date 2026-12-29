@@ -1,3 +1,4 @@
+// Source Engine networksystem: CNetChan bitstream trace helper (TraceBits).
 #include "tier0/platform.h"
 #include <stdarg.h>
 #include <stdio.h>
@@ -26,7 +27,7 @@ extern "C" int Vsnprintf_1411ABF48(u64, char*, size_t, const char*, void*, va_li
 extern "C" char* Strncpy_1411BD6D0(char*, const char*, size_t);
 extern "C" void AppendTrace_1403167A0(void*, const TraceRecord*);
 
-// @decomp va=0x140306d70 symbol=NetChannel_Trace_140306D70 status=matched name=CNetChan::Trace subsys=network
+// @decomp va=0x140306d70 symbol=NetChannel_Trace_140306D70 status=cleaned name=CNetChan::TraceBits subsys=network
 extern "C" DECOMP_NOINLINE void NetChannel_Trace_140306D70(NetChannel* channel, int bits, const char* format, ...)
 {
     if (!channel->trace)

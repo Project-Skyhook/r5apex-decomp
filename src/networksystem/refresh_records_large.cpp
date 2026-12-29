@@ -1,3 +1,4 @@
+// Source Engine networksystem: RefreshRecords implementation.
 #include "tier0/platform.h"
 
 namespace NetworkStorage
@@ -48,7 +49,7 @@ extern "C" size_t g_Count_1634F1700;
 }
 using namespace NetworkStorage;
 
-// @decomp va=0x14032c920 symbol=RefreshRecords_14032C920 status=matched name=RefreshRecords subsys=network
+// @decomp va=0x14032c920 symbol=RefreshRecords_14032C920 status=cleaned name=RefreshRecords subsys=network
 extern "C" DECOMP_NOINLINE int RefreshRecords_14032C920(void*, void* reader, size_t count, size_t, int status)
 {
     if (status == 0)

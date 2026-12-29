@@ -1,3 +1,4 @@
+// CMatQueuedRenderContext 4x4 matrix command enqueuers
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -71,19 +72,19 @@ extern "C" void Dispatch_1403CC538();
 extern "C" void Dispatch_1403CC308();
 extern "C" void Dispatch_1403CC368();
 
-// @decomp va=0x1403b8080 symbol=QueueMatrix4x4_1403B8080 status=matched name=CMatQueuedRenderContext::vfunc_55 subsys=files_and_rpak
+// @decomp va=0x1403b8080 symbol=QueueMatrix4x4_1403B8080 status=cleaned name=CMatQueuedRenderContext::vfunc_55 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueMatrix4x4_1403B8080(Context* context, int index, const Matrix<4>* input)
 {
     QueueMatrix<Dispatch_1403CC538>(context, index, input);
 }
 
-// @decomp va=0x1403b81f0 symbol=QueueMatrix4x4_1403B81F0 status=matched name=CMatQueuedRenderContext::vfunc_56 subsys=files_and_rpak
+// @decomp va=0x1403b81f0 symbol=QueueMatrix4x4_1403B81F0 status=cleaned name=CMatQueuedRenderContext::vfunc_56 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueMatrix4x4_1403B81F0(Context* context, int index, const Matrix<4>* input)
 {
     QueueMatrix<Dispatch_1403CC308>(context, index, input);
 }
 
-// @decomp va=0x1403b8370 symbol=QueueMatrix4x4_1403B8370 status=matched name=CMatQueuedRenderContext::vfunc_60 subsys=files_and_rpak
+// @decomp va=0x1403b8370 symbol=QueueMatrix4x4_1403B8370 status=cleaned name=CMatQueuedRenderContext::vfunc_60 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueMatrix4x4_1403B8370(Context* context, int index, const Matrix<4>* input)
 {
     QueueMatrix<Dispatch_1403CC368>(context, index, input);

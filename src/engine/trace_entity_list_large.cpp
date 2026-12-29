@@ -1,3 +1,4 @@
+// Source Engine: Appends a collideable entity to a CTraceListData enumeration list.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ struct TraceData
 
 extern "C" void GrowList_140223F00(EntityList*, s64);
 
-// @decomp va=0x140220ec0 symbol=TraceListData_EnumEntity status=matched name=CTraceListData::EnumEntity subsys=engine_core
+// @decomp va=0x140220ec0 symbol=TraceListData_EnumEntity status=cleaned name=CTraceListData::EnumEntity subsys=engine_core
 extern "C" DECOMP_NOINLINE int TraceListData_EnumEntity(TraceData* self, void* entity)
 {
     Engine* engine = self->engine;

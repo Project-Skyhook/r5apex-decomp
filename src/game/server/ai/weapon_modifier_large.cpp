@@ -1,3 +1,4 @@
+// Server AI weapon modifier apply and clear helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -58,13 +59,13 @@ static FORCEINLINE void Set(NPC* self, bool enable)
 }
 using namespace AIWeaponModifier;
 
-// @decomp va=0x140ed2a60 symbol=AI_ApplyWeaponModifier_140ED2A60 status=matched name=sub_140ed2a60 subsys=ai_and_nav
+// @decomp va=0x140ed2a60 symbol=AI_ApplyWeaponModifier_140ED2A60 status=cleaned name=AI_ApplyWeaponModifier subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ApplyWeaponModifier_140ED2A60(NPC* self)
 {
     Set(self, true);
 }
 
-// @decomp va=0x140ed2b20 symbol=AI_ClearWeaponModifier_140ED2B20 status=matched name=sub_140ed2b20 subsys=ai_and_nav
+// @decomp va=0x140ed2b20 symbol=AI_ClearWeaponModifier_140ED2B20 status=cleaned name=AI_ClearWeaponModifier subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ClearWeaponModifier_140ED2B20(NPC* self)
 {
     Set(self, false);

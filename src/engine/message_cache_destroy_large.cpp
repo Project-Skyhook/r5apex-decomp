@@ -1,3 +1,4 @@
+// Source Engine: Destroys a message cache index tree and releases allocated storage.
 #include "tier0/platform.h"
 #include <windows.h>
 
@@ -55,7 +56,7 @@ static FORCEINLINE void DestroyTree(IndexTree &tree)
     tree.capacity = 0;
 }
 
-// @decomp va=0x1402a5a70 symbol=DestroyMessageCache_1402A5A70 status=matched name=sub_1402a5a70 subsys=engine_core
+// @decomp va=0x1402a5a70 symbol=DestroyMessageCache_1402A5A70 status=cleaned name=DestroyMessageCache subsys=engine_core
 extern "C" DECOMP_NOINLINE void DestroyMessageCache_1402A5A70(MessageCache *cache)
 {
     DestroyTree(cache->outgoing);

@@ -1,9 +1,10 @@
+// Server script string CRC32 hash helper.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
 extern "C" void CRC32_ProcessBuffer_14046DEE0(u32*, const void*, size_t);
 
-// @decomp va=0x140e63710 symbol=SQ_StringCRC32_140E63710 status=matched name=sub_140e63710 subsys=server_and_world
+// @decomp va=0x140e63710 symbol=SQ_StringCRC32_140E63710 status=cleaned name=SQ_StringCRC32 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_StringCRC32_140E63710(VM* vm)
 {
     u32 crc = 0xffffffff;

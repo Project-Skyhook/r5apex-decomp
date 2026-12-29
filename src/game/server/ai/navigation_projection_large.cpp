@@ -1,3 +1,4 @@
+// Server AI navigation height adjustment helper.
 #include "tier0/platform.h"
 namespace NavProjection
 {
@@ -12,7 +13,7 @@ struct Vector
 }
 using namespace NavProjection;
 
-// @decomp va=0x140f05840 symbol=AI_AdjustHeight_140F05840 status=matched name=sub_140f05840 subsys=ai_and_nav
+// @decomp va=0x140f05840 symbol=AI_AdjustHeight_140F05840 status=cleaned name=AI_AdjustHeight subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_AdjustHeight_140F05840(Vector& origin, const Vector& point, const Vector& normal)
 {
     origin -= normal * normal.Dot(origin);

@@ -1,3 +1,4 @@
+// Source Engine filesystem: QueueInput implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -30,7 +31,7 @@ extern "C" void (*Enter_1412969C0)(void*);
 extern "C" void (*Leave_1412969B0)(void*);
 }
 
-// @decomp va=0x14039f470 symbol=QueueInput_14039F470 status=matched name=sub_14039f470 subsys=files_and_rpak
+// @decomp va=0x14039f470 symbol=QueueInput_14039F470 status=cleaned name=QueueInput subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueInput_14039F470(Input* self, int type, int tick, int data, int data2, int data3)
 {
     if (self->overflow)

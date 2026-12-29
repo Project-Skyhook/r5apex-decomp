@@ -1,3 +1,4 @@
+// Source Engine networksystem: CallQueue_Dispatch implementation.
 #include "tier0/platform.h"
 
 struct QueuedCall
@@ -22,7 +23,7 @@ struct CallQueue
     unsigned int size, readOffset;
 };
 
-// @decomp va=0x140337e30 symbol=CallQueue_Dispatch_140337E30 status=matched name=CallQueue_Dispatch subsys=network
+// @decomp va=0x140337e30 symbol=CallQueue_Dispatch_140337E30 status=cleaned name=CallQueue_Dispatch subsys=network
 extern "C" DECOMP_NOINLINE void CallQueue_Dispatch_140337E30(CallQueue* queue)
 {
     const auto* call = reinterpret_cast<const QueuedCall*>(queue->data + queue->readOffset);

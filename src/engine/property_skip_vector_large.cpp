@@ -1,3 +1,4 @@
+// Source Engine: Skips an encoded vector property in a network message reader.
 #include "tier0/platform.h"
 
 namespace
@@ -32,7 +33,7 @@ extern "C" bool Seek_140479E60(MessageReader*, s64);
 extern "C" void SkipFloat_140216D80(Property*, MessageReader*);
 }
 
-// @decomp va=0x1402173b0 symbol=SkipVectorProperty_1402173B0 status=matched name=sub_1402173b0 subsys=engine_core
+// @decomp va=0x1402173b0 symbol=SkipVectorProperty_1402173B0 status=cleaned name=SkipVectorProperty subsys=engine_core
 extern "C" DECOMP_NOINLINE void SkipVectorProperty_1402173B0(Property* property, MessageReader* reader)
 {
     if (property->flags & 0x20)

@@ -1,3 +1,4 @@
+// Secondary animation slot update routine
 #include "tier0/platform.h"
 
 namespace
@@ -48,7 +49,7 @@ static FORCEINLINE Weapon* Resolve(u32 h)
 
 extern "C" int FindSlot_1407D0740(Inventory*, Weapon*);
 
-// @decomp va=0x1407ce760 symbol=UpdateSecondary_1407CE760 status=matched name=sub_1407ce760 subsys=animation
+// @decomp va=0x1407ce760 symbol=UpdateSecondary_1407CE760 status=cleaned name=UpdateSecondary subsys=animation
 extern "C" DECOMP_NOINLINE void UpdateSecondary_1407CE760(Owner* self, Weapon* weapon)
 {
     Inventory* inventory = self->methods->GetInventory(self);

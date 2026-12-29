@@ -1,3 +1,4 @@
+// Source Engine: Destroys a CNetworkU64Table and optionally frees its storage.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -44,7 +45,7 @@ extern "C" void* g_U64Methods_14132B660[];
 extern "C" void* g_BaseMethods_14132BEF8[];
 }
 
-// @decomp va=0x14025b250 symbol=DestroyNetworkU64Table_14025B250 status=matched name=CNetworkU64Table::vfunc_0 subsys=engine_core
+// @decomp va=0x14025b250 symbol=DestroyNetworkU64Table_14025B250 status=cleaned name=CNetworkU64Table::vfunc_0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void* DestroyNetworkU64Table_14025B250(NetworkU64Table* table, unsigned flags)
 {
     table->methods = g_U64Methods_14132B660;

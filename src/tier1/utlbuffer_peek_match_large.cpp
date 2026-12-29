@@ -1,3 +1,4 @@
+// Source Engine tier1: PeekMatch implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -39,7 +40,7 @@ static FORCEINLINE bool CheckPeek(Buffer* b, ptrdiff_t n)
     return ok;
 }
 
-// @decomp va=0x14047e250 symbol=PeekMatch_14047E250 status=matched name=sub_14047e250 subsys=engine_core
+// @decomp va=0x14047e250 symbol=PeekMatch_14047E250 status=cleaned name=PeekMatch subsys=engine_core
 extern "C" DECOMP_NOINLINE bool PeekMatch_14047E250(Buffer* b, ptrdiff_t, const char* text, ptrdiff_t n)
 {
     if (!CheckPeek(b, n))

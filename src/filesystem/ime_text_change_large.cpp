@@ -1,3 +1,4 @@
+// Source Engine filesystem: ImeTextStore::OnImeChange implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -68,7 +69,7 @@ __forceinline EditSession* CreateSession(void* owner, long long op)
 }
 }
 
-// @decomp va=0x14039d220 symbol=OnImeChange_14039D220 status=matched name=ImeTextStore::vfunc_3 subsys=files_and_rpak
+// @decomp va=0x14039d220 symbol=OnImeChange_14039D220 status=cleaned name=ImeTextStore::OnImeChange subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int OnImeChange_14039D220(TextChangeSink* store)
 {
     if (store->depth > 0)

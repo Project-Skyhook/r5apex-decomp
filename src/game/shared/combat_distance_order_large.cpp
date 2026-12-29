@@ -1,3 +1,4 @@
+// Source Engine: Sorts combat target pointers by distance comparator.
 #include "tier0/platform.h"
 #include <algorithm>
 
@@ -85,5 +86,5 @@ struct ByDistance
 using namespace CombatOrder;
 using DistancePredicate = std::_Ref_fn<ByDistance>;
 
-// @decomp va=0x140a1dd20 symbol=??$_Sort_unchecked@PEAPEAUTarget@CombatOrder@@U?$_Ref_fn@UByDistance@CombatOrder@@@std@@@std@@YAXPEAPEAUTarget@CombatOrder@@0_JU?$_Ref_fn@UByDistance@CombatOrder@@@0@@Z status=matched name=sub_140a1dd20 subsys=weapons_and_combat
+// @decomp va=0x140a1dd20 symbol=??$_Sort_unchecked@PEAPEAUTarget@CombatOrder@@U?$_Ref_fn@UByDistance@CombatOrder@@@std@@@std@@YAXPEAPEAUTarget@CombatOrder@@0_JU?$_Ref_fn@UByDistance@CombatOrder@@@0@@Z status=cleaned name=CombatOrder::SortTargetsByDistance subsys=weapons_and_combat
 template void std::_Sort_unchecked(Target**, Target**, ptrdiff_t, DistancePredicate);

@@ -1,3 +1,4 @@
+// Source Engine: Updates engine client state when the application window focus changes.
 #include "tier0/platform.h"
 
 struct WindowClient
@@ -18,7 +19,7 @@ extern "C" unsigned TimeMS_140466C70();
 extern "C" unsigned g_activationTime_14B37C994;
 extern "C" void Refresh_14024AE00();
 
-// @decomp va=0x140298070 symbol=SetWindowActive_140298070 status=matched name=sub_140298070 subsys=engine_core
+// @decomp va=0x140298070 symbol=SetWindowActive_140298070 status=cleaned name=SetWindowActive subsys=engine_core
 extern "C" DECOMP_NOINLINE void SetWindowActive_140298070(bool active)
 {
     if (g_active_141741E88 == active)

@@ -1,3 +1,4 @@
+// Server record reset helper.
 #include "tier0/platform.h"
 
 namespace
@@ -9,7 +10,7 @@ FORCEINLINE T& Field(u8* object, size_t offset)
 }
 }
 
-// @decomp va=0x140c73860 symbol=ResetServerRecord_140C73860 status=matched name=sub_140c73860 subsys=server_and_world
+// @decomp va=0x140c73860 symbol=ResetServerRecord_140C73860 status=cleaned name=ResetServerRecord subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ResetServerRecord_140C73860(u8* object)
 {
     Field<u8>(object, 0x6f8) = 0;

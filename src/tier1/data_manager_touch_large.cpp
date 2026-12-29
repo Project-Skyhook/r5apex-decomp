@@ -1,3 +1,4 @@
+// Source Engine tier1: GetResource_NoLock implementation.
 #include "tier0/platform.h"
 
 namespace DataManager
@@ -65,7 +66,7 @@ static FORCEINLINE void TouchByIndex(Manager* m, u16 i)
     }
 }
 
-// @decomp va=0x140471500 symbol=GetResource_NoLock_140471500 status=matched name=sub_140471500 subsys=engine_core
+// @decomp va=0x140471500 symbol=GetResource_NoLock_140471500 status=cleaned name=GetResource_NoLock subsys=engine_core
 extern "C" DECOMP_NOINLINE void* GetResource_NoLock_140471500(Manager* m, size_t handle)
 {
     Guard guard(m);

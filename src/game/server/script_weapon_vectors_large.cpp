@@ -1,3 +1,4 @@
+// Server script weapon vector getter helpers.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -44,7 +45,7 @@ extern "C" u32 g_group_1423864AC;
 }
 using namespace WeaponVector;
 
-// @decomp va=0x140e72d90 symbol=SQ_GetWeaponVector_140E72D90 status=matched name=sub_140e72d90 subsys=server_and_world
+// @decomp va=0x140e72d90 symbol=SQ_GetWeaponVector_140E72D90 status=cleaned name=SQ_GetWeaponVector subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetWeaponVector_140E72D90(VM* vm)
 {
     u8* weapon;
@@ -60,7 +61,7 @@ extern "C" DECOMP_NOINLINE int SQ_GetWeaponVector_140E72D90(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e72e30 symbol=SQ_GetWeaponVector_140E72E30 status=matched name=sub_140e72e30 subsys=server_and_world
+// @decomp va=0x140e72e30 symbol=SQ_GetWeaponVector_140E72E30 status=cleaned name=SQ_GetWeaponVector subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetWeaponVector_140E72E30(VM* vm)
 {
     u8* weapon;

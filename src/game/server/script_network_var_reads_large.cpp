@@ -1,3 +1,4 @@
+// Server script entity and global networked integer and float readers.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -37,7 +38,7 @@ extern "C" void ScriptError_1408DDB70(const char*, ...);
 
 using namespace ServerNetworkVariables;
 
-// @decomp va=0x140c18ea0 symbol=GetEntityNetInt_140C18EA0 status=matched name=sub_140c18ea0 subsys=server_and_world
+// @decomp va=0x140c18ea0 symbol=GetEntityNetInt_140C18EA0 status=cleaned name=GetEntityNetInt subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool GetEntityNetInt_140C18EA0(Entity* entity, const char* name, int id, int* out)
 {
     switch (g_definitions[id].type)
@@ -59,7 +60,7 @@ extern "C" DECOMP_NOINLINE bool GetEntityNetInt_140C18EA0(Entity* entity, const 
     }
 }
 
-// @decomp va=0x140c19070 symbol=GetGlobalNetInt_140C19070 status=matched name=sub_140c19070 subsys=server_and_world
+// @decomp va=0x140c19070 symbol=GetGlobalNetInt_140C19070 status=cleaned name=GetGlobalNetInt subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool GetGlobalNetInt_140C19070(const char* name, int id, int* out)
 {
     const Values& values = g_values[g_definitions[id].group];
@@ -82,7 +83,7 @@ extern "C" DECOMP_NOINLINE bool GetGlobalNetInt_140C19070(const char* name, int 
     }
 }
 
-// @decomp va=0x140c19110 symbol=GetGlobalNetFloat_140C19110 status=matched name=sub_140c19110 subsys=server_and_world
+// @decomp va=0x140c19110 symbol=GetGlobalNetFloat_140C19110 status=cleaned name=GetGlobalNetFloat subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool GetGlobalNetFloat_140C19110(const char* name, int id, float* out)
 {
     const Values& values = g_values[g_definitions[id].group];

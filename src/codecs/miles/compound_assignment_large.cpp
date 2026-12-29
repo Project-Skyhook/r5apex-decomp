@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_CompoundAssignment implementation.
 #include "tier0/platform.h"
 
 
@@ -13,7 +14,7 @@ extern "C" void Emit_141086630(void*, Instruction*);
 extern "C" void Store_141073F30(Compiler*, int, int);
 }
 
-// @decomp va=0x141070ac0 symbol=Miles_CompoundAssignment_141070AC0 status=matched name=sub_141070ac0 subsys=audio_and_miles
+// @decomp va=0x141070ac0 symbol=Miles_CompoundAssignment_141070AC0 status=cleaned name=Miles_CompoundAssignment subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_CompoundAssignment_141070AC0(Compiler* self, int token, int target, int mode, void* expr)
 {
     Load_141073BC0(self, target, -1, 0);

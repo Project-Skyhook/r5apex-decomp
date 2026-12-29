@@ -1,3 +1,4 @@
+// Tier0 memory region release routine
 #include "tier0/platform.h"
 
 namespace
@@ -15,7 +16,7 @@ extern "C" __declspec(dllimport) size_t VirtualQuery(const void*, MemoryInfo*, s
 extern "C" __declspec(dllimport) int VirtualFree(void*, size_t, unsigned);
 }
 
-// @decomp va=0x1404662a0 symbol=ReleaseRegions_1404662A0 status=matched name=sub_1404662a0 subsys=engine_core
+// @decomp va=0x1404662a0 symbol=ReleaseRegions_1404662A0 status=cleaned name=ReleaseRegions subsys=engine_core
 extern "C" DECOMP_NOINLINE int ReleaseRegions_1404662A0(void*, byte* address, size_t bytes)
 {
     while (bytes)

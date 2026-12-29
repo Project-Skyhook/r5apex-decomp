@@ -1,3 +1,4 @@
+// Server script task string setter.
 #include "vscript/script_instance.h"
 #include <intrin.h>
 #include <string.h>
@@ -58,7 +59,7 @@ using namespace ScriptBinding;
 
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 
-// @decomp va=0x140c8c180 symbol=SQ_SetTaskString_140C8C180 status=matched name=sub_140c8c180 subsys=server_and_world
+// @decomp va=0x140c8c180 symbol=SQ_SetTaskString_140C8C180 status=cleaned name=SQ_SetTaskString subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetTaskString_140C8C180(VM* vm)
 {
     void* receiver;

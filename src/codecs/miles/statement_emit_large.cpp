@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_EmitStatement implementation.
 #include "tier0/platform.h"
 
 
@@ -25,7 +26,7 @@ extern "C" u8 NodeFlags_1413201D0[][2];
 extern "C" void Finish_1410856E0(Program*);
 }
 
-// @decomp va=0x14107e860 symbol=Miles_EmitStatement_14107E860 status=matched name=sub_14107e860 subsys=audio_and_miles
+// @decomp va=0x14107e860 symbol=Miles_EmitStatement_14107E860 status=cleaned name=Miles_EmitStatement subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_EmitStatement_14107E860(Compiler* self, Node* node)
 {
     if (u32(node->kind) > 2)

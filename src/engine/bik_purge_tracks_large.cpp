@@ -1,3 +1,4 @@
+// Source Engine: Purges all tracked entries from the Bink track list under write lock.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <windows.h>
@@ -31,7 +32,7 @@ extern "C" void WaitForWrite_1404630A0(volatile long *);
 extern "C" void ClearStorage_140480600(void *);
 
 
-// @decomp va=0x1402b2c60 symbol=PurgeTracks_1402B2C60 status=matched name=sub_1402b2c60 subsys=engine_core
+// @decomp va=0x1402b2c60 symbol=PurgeTracks_1402B2C60 status=cleaned name=PurgeTracks subsys=engine_core
 extern "C" DECOMP_NOINLINE void PurgeTracks_1402B2C60(TrackList *self)
 {
     auto *lock = &self->writeLock;

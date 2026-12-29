@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine networksystem: std::_Pop_heap_hole_by_index instantiation for NetworkPriority::Record min-heap.
 #include "tier0/platform.h"
 #include <algorithm>
 #include <string.h>
@@ -21,5 +22,5 @@ struct Less
  }
 using namespace NetworkPriority;
 
-// @decomp va=0x1402baa40 symbol=??$_Pop_heap_hole_by_index@PEAURecord@NetworkPriority@@U12@ULess@2@@std@@YAXPEAURecord@NetworkPriority@@_J1$$QEAU12@ULess@2@@Z status=matched name=sub_1402baa40 subsys=network
+// @decomp va=0x1402baa40 symbol=??$_Pop_heap_hole_by_index@PEAURecord@NetworkPriority@@U12@ULess@2@@std@@YAXPEAURecord@NetworkPriority@@_J1$$QEAU12@ULess@2@@Z status=cleaned name=NetworkPriority::PopHeapHoleByIndex subsys=network
 template void std::_Pop_heap_hole_by_index(Record*, ptrdiff_t, ptrdiff_t, Record&&, Less);

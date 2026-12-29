@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_FindSymbol implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -20,7 +21,7 @@ static FORCEINLINE bool Find(Compiler* self, const Value* key, Value* out, int o
 }
 }
 
-// @decomp va=0x141078d80 symbol=Miles_FindSymbol_141078D80 status=matched name=sub_141078d80 subsys=audio_and_miles
+// @decomp va=0x141078d80 symbol=Miles_FindSymbol_141078D80 status=cleaned name=Miles_FindSymbol subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE bool Miles_FindSymbol_141078D80(Compiler* self, const Value* key, Value* out)
 {
     Value copy;

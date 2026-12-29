@@ -1413,32 +1413,32 @@ static inline AnimBaseEntity* Anim_ResolveHandle(const u32& rh)
 // Verified Exact Matches (16 functions, 1,556B)
 // ============================================================================
 
-// @decomp va=0x1407d86e0 symbol=BaseEnt_GetMoveParent status=matched name=sub_1407d86e0 subsys=animation
+// @decomp va=0x1407d86e0 symbol=BaseEnt_GetMoveParent status=cleaned name=BaseEnt_GetMoveParent subsys=animation
 extern "C" DECOMP_NOINLINE AnimBaseEntity* BaseEnt_GetMoveParent(AnimBaseEntity* pThis)
 {
     return Anim_ResolveHandle(pThis->m_hMoveParent118);
 }
 
-// @decomp va=0x1407f88a0 symbol=PropDoor_GetPartner status=matched name=sub_1407f88a0 subsys=animation
+// @decomp va=0x1407f88a0 symbol=PropDoor_GetPartner status=cleaned name=PropDoor_GetPartner subsys=animation
 extern "C" DECOMP_NOINLINE AnimBaseEntity* PropDoor_GetPartner(AnimDoorView* pThis)
 {
     return Anim_ResolveHandle(pThis->m_hDoorPartner1388);
 }
 
-// @decomp va=0x1407d9d30 symbol=BaseEnt_HasOwner status=matched name=sub_1407d9d30 subsys=animation
+// @decomp va=0x1407d9d30 symbol=BaseEnt_HasOwner status=cleaned name=BaseEnt_HasOwner subsys=animation
 extern "C" DECOMP_NOINLINE bool BaseEnt_HasOwner(AnimBaseEntity* pThis)
 {
     return Anim_ResolveHandle(pThis->m_hOwner3DC) != 0;
 }
 
-// @decomp va=0x1407dc3b0 symbol=?GetAbsOriginCopy@AnimBaseEntity@@QEAA?AUVector@@XZ status=matched name=shared_vfunc_7dc3b0 subsys=animation
+// @decomp va=0x1407dc3b0 symbol=?GetAbsOriginCopy@AnimBaseEntity@@QEAA?AUVector@@XZ status=cleaned name=AnimBaseEntity::GetAbsOriginCopy subsys=animation
 DECOMP_NOINLINE Vector AnimBaseEntity::GetAbsOriginCopy()
 {
     Anim_UpdateAbsOrigin(this);
     return m_vecAbsOrigin140;
 }
 
-// @decomp va=0x1407ef900 symbol=?GetCollisionAngles@AnimCollisionProp@@QEAA?AUVector@@XZ status=matched name=C_CollisionProperty::vfunc_16 subsys=animation
+// @decomp va=0x1407ef900 symbol=?GetCollisionAngles@AnimCollisionProp@@QEAA?AUVector@@XZ status=cleaned name=C_CollisionProperty::vfunc_16 subsys=animation
 DECOMP_NOINLINE Vector AnimCollisionProp::GetCollisionAngles()
 {
     if (Anim_ColProp_IsOriented(this))
@@ -1446,7 +1446,7 @@ DECOMP_NOINLINE Vector AnimCollisionProp::GetCollisionAngles()
     return g_vecAnimZero;
 }
 
-// @decomp va=0x1407d5030 symbol=?GetHighlightColor@AnimBaseEntity@@QEAA?AUVector@@II@Z status=matched name=sub_1407d5030 subsys=animation
+// @decomp va=0x1407d5030 symbol=?GetHighlightColor@AnimBaseEntity@@QEAA?AUVector@@II@Z status=cleaned name=AnimBaseEntity::GetHighlightColor subsys=animation
 DECOMP_NOINLINE Vector AnimBaseEntity::GetHighlightColor(u32 nCtx, u32 nSlot)
 {
     Vector result;
@@ -1460,7 +1460,7 @@ DECOMP_NOINLINE Vector AnimBaseEntity::GetHighlightColor(u32 nCtx, u32 nSlot)
     return result;
 }
 
-// @decomp va=0x1407c3a50 symbol=BaseAnimating_SetParentedFlag status=matched name=sub_1407c3a50 subsys=animation
+// @decomp va=0x1407c3a50 symbol=BaseAnimating_SetParentedFlag status=cleaned name=BaseAnimating_SetParentedFlag subsys=animation
 extern "C" DECOMP_NOINLINE void BaseAnimating_SetParentedFlag(AnimBaseEntity* pThis)
 {
     if (Anim_ResolveHandle(pThis->m_hMoveParent118))
@@ -1471,7 +1471,7 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_SetParentedFlag(AnimBaseEntity* pT
     Anim_ScriptError("Valid only if parented.");
 }
 
-// @decomp va=0x1407d9dc0 symbol=BaseEnt_IsFollowingParent status=matched name=sub_1407d9dc0 subsys=animation
+// @decomp va=0x1407d9dc0 symbol=BaseEnt_IsFollowingParent status=cleaned name=BaseEnt_IsFollowingParent subsys=animation
 extern "C" DECOMP_NOINLINE bool BaseEnt_IsFollowingParent(AnimBaseEntity* pThis)
 {
     return (pThis->m_nDormantFlags3EC & 1) != 0
@@ -1479,14 +1479,14 @@ extern "C" DECOMP_NOINLINE bool BaseEnt_IsFollowingParent(AnimBaseEntity* pThis)
         && Anim_ResolveHandle(pThis->m_hMoveParent118) != 0;
 }
 
-// @decomp va=0x1407d8690 symbol=BaseEnt_IsMoveParentFlagged status=matched name=shared_vfunc_7d8690 subsys=animation
+// @decomp va=0x1407d8690 symbol=BaseEnt_IsMoveParentFlagged status=cleaned name=BaseEnt_IsMoveParentFlagged subsys=animation
 extern "C" DECOMP_NOINLINE bool BaseEnt_IsMoveParentFlagged(AnimBaseEntity* pThis)
 {
     IAnimEntityVTable* pParent = (IAnimEntityVTable*)Anim_ResolveHandle(pThis->m_hMoveParent118);
     return pParent && pParent->IsParentFlagSet();
 }
 
-// @decomp va=0x1407f7740 symbol=C_PropDoor_vfunc_217 status=matched name=C_PropDoor::vfunc_217 subsys=animation
+// @decomp va=0x1407f7740 symbol=C_PropDoor_vfunc_217 status=cleaned name=C_PropDoor::vfunc_217 subsys=animation
 extern "C" DECOMP_NOINLINE void C_PropDoor_vfunc_217(AnimBaseEntity* pThis)
 {
     const char* pszPrompt;
@@ -1507,7 +1507,7 @@ extern "C" DECOMP_NOINLINE void C_PropDoor_vfunc_217(AnimBaseEntity* pThis)
     pThis->m_pUsePromptB6B8 = pInterned;
 }
 
-// @decomp va=0x1407e8460 symbol=C_BaseViewModel_vfunc_19 status=matched name=C_BaseViewModel::vfunc_19 subsys=animation
+// @decomp va=0x1407e8460 symbol=C_BaseViewModel_vfunc_19 status=cleaned name=C_BaseViewModel::vfunc_19 subsys=animation
 extern "C" DECOMP_NOINLINE s32 C_BaseViewModel_vfunc_19(AnimBaseEntity* pThis)
 {
     AnimBaseEntity* pWep = Anim_ResolveHandle(pThis->m_hViewWep1AC4);
@@ -1524,7 +1524,7 @@ extern "C" DECOMP_NOINLINE s32 C_BaseViewModel_vfunc_19(AnimBaseEntity* pThis)
     return -1;
 }
 
-// @decomp va=0x1407d48e0 symbol=Weapon_IsCategory2 status=matched name=sub_1407d48e0 subsys=animation
+// @decomp va=0x1407d48e0 symbol=Weapon_IsCategory2 status=cleaned name=Weapon_IsCategory2 subsys=animation
 extern "C" DECOMP_NOINLINE bool Weapon_IsCategory2(AnimBaseEntity* pThis)
 {
     s32 nMode = pThis->m_nWeaponMode27EC;
@@ -1536,7 +1536,7 @@ extern "C" DECOMP_NOINLINE bool Weapon_IsCategory2(AnimBaseEntity* pThis)
     return g_pWeaponInfoTable[pThis->m_wWeaponIdx29D8].m_pInfo10->m_nCategory264 == 2;
 }
 
-// @decomp va=0x1407da5e0 symbol=BaseEnt_SetMoveType status=matched name=sub_1407da5e0 subsys=animation
+// @decomp va=0x1407da5e0 symbol=BaseEnt_SetMoveType status=cleaned name=BaseEnt_SetMoveType subsys=animation
 extern "C" DECOMP_NOINLINE void BaseEnt_SetMoveType(AnimBaseEntity* pThis, s32 nType)
 {
     if ((u32)nType <= 0x10u)
@@ -1550,7 +1550,7 @@ extern "C" DECOMP_NOINLINE void BaseEnt_SetMoveType(AnimBaseEntity* pThis, s32 n
     Anim_ScriptError("type(%d) must be in interval [0, %d)", nType, 0x11);
 }
 
-// @decomp va=0x1407f92e0 symbol=Particle_ValidateAttachParams status=matched name=sub_1407f92e0 subsys=animation
+// @decomp va=0x1407f92e0 symbol=Particle_ValidateAttachParams status=cleaned name=Particle_ValidateAttachParams subsys=animation
 extern "C" DECOMP_NOINLINE bool Particle_ValidateAttachParams(
     AnimBaseEntity* pEnt, s32 nIdx, s32 nAttachType, s32 nAttachIdx)
 {
@@ -1577,7 +1577,7 @@ extern "C" DECOMP_NOINLINE bool Particle_ValidateAttachParams(
     return false;
 }
 
-// @decomp va=0x1407da670 symbol=BaseEnt_SetParent status=matched name=sub_1407da670 subsys=animation
+// @decomp va=0x1407da670 symbol=BaseEnt_SetParent status=cleaned name=BaseEnt_SetParent subsys=animation
 extern "C" DECOMP_NOINLINE void BaseEnt_SetParent(
     AnimBaseEntity* pThis, AnimBaseEntity* pParent, u8 bKeepLocal, u8 bFlag, s32 nAttach)
 {
@@ -1604,7 +1604,7 @@ do_set:
     ((IAnimEntityVTable*)pThis)->OnStateChanged328();
 }
 
-// @decomp va=0x1407d76a0 symbol=BaseEnt_DestroyVPhysics status=matched name=shared_vfunc_7d76a0 subsys=animation
+// @decomp va=0x1407d76a0 symbol=BaseEnt_DestroyVPhysics status=cleaned name=BaseEnt_DestroyVPhysics subsys=animation
 extern "C" DECOMP_NOINLINE void BaseEnt_DestroyVPhysics(AnimBaseEntity* pThis)
 {
     IAnimPhysObj* pPhys = pThis->m_pPhysObj778;
@@ -1626,7 +1626,7 @@ extern "C" DECOMP_NOINLINE void BaseEnt_DestroyVPhysics(AnimBaseEntity* pThis)
 // Batch 6 Verified Match (1 function, 118B)
 // ============================================================================
 
-// @decomp va=0x1407e88f0 symbol=?GetBeamMidpoint@AnimBaseEntity@@QEAA?AUVector@@XZ status=matched name=C_Beam::vfunc_78 subsys=animation
+// @decomp va=0x1407e88f0 symbol=?GetBeamMidpoint@AnimBaseEntity@@QEAA?AUVector@@XZ status=cleaned name=C_Beam::vfunc_78 subsys=animation
 DECOMP_NOINLINE Vector AnimBaseEntity::GetBeamMidpoint()
 {
     const Vector* pEnd = Anim_Beam_GetEndPos(this);
@@ -1642,7 +1642,7 @@ DECOMP_NOINLINE Vector AnimBaseEntity::GetBeamMidpoint()
 // Batch 7 & 8 Verified Matches (3 functions, 945B) + 3 Targeted Flips
 // ============================================================================
 
-// @decomp va=0x1407cd800 symbol=Anim_RebuildActivityList status=matched name=sub_1407cd800 subsys=animation
+// @decomp va=0x1407cd800 symbol=Anim_RebuildActivityList status=cleaned name=Anim_RebuildActivityList subsys=animation
 extern "C" DECOMP_NOINLINE void Anim_RebuildActivityList(AnimBaseEntity* pThis, u8 bClear)
 {
     if (pThis->m_bListBuilt12A4)
@@ -1669,7 +1669,7 @@ extern "C" DECOMP_NOINLINE void Anim_RebuildActivityList(AnimBaseEntity* pThis, 
     pThis->m_bListBuilt12A4 = 1;
 }
 
-// @decomp va=0x1407c33b0 symbol=BaseAnimating_PlayScriptedAnim status=matched name=sub_1407c33b0 subsys=animation
+// @decomp va=0x1407c33b0 symbol=BaseAnimating_PlayScriptedAnim status=cleaned name=BaseAnimating_PlayScriptedAnim subsys=animation
 extern "C" DECOMP_NOINLINE void BaseAnimating_PlayScriptedAnim(AnimBaseEntity* pThis, const char* pszAnim)
 {
     if (!pThis->m_pStudioHdr10E0 && ((IAnimRenderable*)((u8*)pThis + 0x10))->GetModel58())
@@ -1702,7 +1702,7 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_PlayScriptedAnim(AnimBaseEntity* p
     }
 }
 
-// @decomp va=0x1407c3500 symbol=BaseAnimating_PlayScriptedAnimNoLoop status=matched name=sub_1407c3500 subsys=animation
+// @decomp va=0x1407c3500 symbol=BaseAnimating_PlayScriptedAnimNoLoop status=cleaned name=BaseAnimating_PlayScriptedAnimNoLoop subsys=animation
 extern "C" DECOMP_NOINLINE void BaseAnimating_PlayScriptedAnimNoLoop(AnimBaseEntity* pThis, const char* pszAnim)
 {
     if (!pThis->m_pStudioHdr10E0 && ((IAnimRenderable*)((u8*)pThis + 0x10))->GetModel58())
@@ -1735,7 +1735,7 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_PlayScriptedAnimNoLoop(AnimBaseEnt
     }
 }
 
-// @decomp va=0x1407c3c50 symbol=BaseAnimating_SetStartTime status=matched name=sub_1407c3c50 subsys=animation
+// @decomp va=0x1407c3c50 symbol=BaseAnimating_SetStartTime status=cleaned name=BaseAnimating_SetStartTime subsys=animation
 extern "C" DECOMP_NOINLINE void BaseAnimating_SetStartTime(AnimBaseEntity* pThis, f32 flTime)
 {
     if (flTime < 0.0f)
@@ -1770,7 +1770,7 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_SetStartTime(AnimBaseEntity* pThis
     }
 }
 
-// @decomp va=0x1407cf9c0 symbol=CombatChar_FindBestWeapon status=matched name=sub_1407cf9c0 subsys=animation
+// @decomp va=0x1407cf9c0 symbol=CombatChar_FindBestWeapon status=cleaned name=CombatChar_FindBestWeapon subsys=animation
 extern "C" DECOMP_NOINLINE AnimBaseEntity* CombatChar_FindBestWeapon(AnimBaseEntity* pThis, s32 nArg)
 {
     if (((IAnimEntityVTable*)pThis)->IsPlayer4B8())
@@ -1804,7 +1804,7 @@ extern "C" DECOMP_NOINLINE AnimBaseEntity* CombatChar_FindBestWeapon(AnimBaseEnt
 // Batch 9 Verified Match (1 function, 318B) + 3 Targeted Flips
 // ============================================================================
 
-// @decomp va=0x1407c1360 symbol=BaseAnimating_ResetLayer status=matched name=sub_1407c1360 subsys=animation
+// @decomp va=0x1407c1360 symbol=BaseAnimating_ResetLayer status=cleaned name=BaseAnimating_ResetLayer subsys=animation
 extern "C" DECOMP_NOINLINE void BaseAnimating_ResetLayer(AnimLayerResetView* pThis, s32 nLayer)
 {
     if (pThis->m_bLayerActive15E0[nLayer])
@@ -1865,7 +1865,7 @@ struct AnimWeaponOffhandCheckView
     u16 m_wWeaponIdx29D8;         // +0x29D8
 };
 
-// @decomp va=0x1407cf8d0 symbol=CombatChar_SetSelectedOffhand status=matched name=sub_1407cf8d0 subsys=animation
+// @decomp va=0x1407cf8d0 symbol=CombatChar_SetSelectedOffhand status=cleaned name=CombatChar_SetSelectedOffhand subsys=animation
 extern "C" DECOMP_NOINLINE void CombatChar_SetSelectedOffhand(
     AnimBaseEntity* pThis, u32 nSlot, AnimBaseEntity* pEnt)
 {
@@ -1927,7 +1927,7 @@ extern "C"
     extern AnimParticleSlot40 g_ParticleSlots[0x4B0];
 }
 
-// @decomp va=0x1407fa1e0 symbol=Particle_IsEffectActive status=matched name=sub_1407fa1e0 subsys=animation
+// @decomp va=0x1407fa1e0 symbol=Particle_IsEffectActive status=cleaned name=Particle_IsEffectActive subsys=animation
 extern "C" DECOMP_NOINLINE bool Particle_IsEffectActive(u32 hEff)
 {
     if (hEff == 0xFFFFFFFFu)
@@ -1948,7 +1948,7 @@ extern "C" DECOMP_NOINLINE bool Particle_IsEffectActive(u32 hEff)
     return bActive;
 }
 
-// @decomp va=0x1407fa2b0 symbol=Particle_StopEffectNow status=matched name=sub_1407fa2b0 subsys=animation
+// @decomp va=0x1407fa2b0 symbol=Particle_StopEffectNow status=cleaned name=Particle_StopEffectNow subsys=animation
 extern "C" DECOMP_NOINLINE void Particle_StopEffectNow(u32 hEff, u8 bFlagA, u8 bFlagB)
 {
     u32 nIdx = hEff & 0xFFFFu;
@@ -1991,7 +1991,7 @@ extern "C" DECOMP_NOINLINE void Particle_StopEffectNow(u32 hEff, u8 bFlagA, u8 b
 // Batch 16 Verified Match (1 function, 259B)
 // ============================================================================
 
-// @decomp va=0x1407d52d0 symbol=BaseEnt_SetHighlightColor status=matched name=sub_1407d52d0 subsys=animation
+// @decomp va=0x1407d52d0 symbol=BaseEnt_SetHighlightColor status=cleaned name=BaseEnt_SetHighlightColor subsys=animation
 extern "C" DECOMP_NOINLINE void BaseEnt_SetHighlightColor(
     AnimBaseEntity* pThis, u32 nCtx, u32 nParamIdx, const Vector* pColor)
 {
@@ -2034,7 +2034,7 @@ extern "C" DECOMP_NOINLINE void BaseEnt_SetHighlightColor(
 // Batch 17 Verified Match (1 function, 271B)
 // ============================================================================
 
-// @decomp va=0x1407dfbd0 symbol=C_BaseGrenade_Detonate status=matched name=sub_1407dfbd0 subsys=animation
+// @decomp va=0x1407dfbd0 symbol=C_BaseGrenade_Detonate status=cleaned name=C_BaseGrenade_Detonate subsys=animation
 extern "C" DECOMP_NOINLINE void C_BaseGrenade_Detonate(AnimBaseEntity* pThis)
 {
     AnimThinkFn24 fn;
@@ -2067,7 +2067,7 @@ extern "C" DECOMP_NOINLINE void C_BaseGrenade_Detonate(AnimBaseEntity* pThis)
 // Batch 23 Verified Match (1 function, 80B)
 // ============================================================================
 
-// @decomp va=0x1407ce500 symbol=BaseAnimating_SetCycle7CE500 status=matched name=sub_1407ce500 subsys=animation
+// @decomp va=0x1407ce500 symbol=BaseAnimating_SetCycle7CE500 status=cleaned name=BaseAnimating_SetCycle7CE500 subsys=animation
 extern "C" DECOMP_NOINLINE void BaseAnimating_SetCycle7CE500(AnimBaseEntity* pThis, f32 flCycle)
 {
     f32 flCur = pThis->m_flCycleC4;

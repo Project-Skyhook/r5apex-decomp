@@ -1,3 +1,4 @@
+// Source Engine: Submits a batched draw range list through the engine draw context.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -64,7 +65,7 @@ struct DrawGuard
     }
 };
 
-// @decomp va=0x140293d90 symbol=SubmitDrawBatch_140293D90 status=matched name=sub_140293d90 subsys=engine_core
+// @decomp va=0x140293d90 symbol=SubmitDrawBatch_140293D90 status=cleaned name=SubmitDrawBatch subsys=engine_core
 extern "C" DECOMP_NOINLINE void SubmitDrawBatch_140293D90(DrawBatch *batch)
 {
     DrawContext *context = g_DrawSystem_14D40B320->vtable->GetContext(g_DrawSystem_14D40B320);

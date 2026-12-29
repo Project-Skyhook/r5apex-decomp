@@ -1,6 +1,7 @@
+// Source Engine: Script getter returning remaining shots in the current weapon burst.
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;
-// @decomp va=0x141025430 symbol=ScriptWeapon_141025430 status=matched name=sub_141025430 subsys=weapons_and_combat
+// @decomp va=0x141025430 symbol=ScriptWeapon_141025430 status=cleaned name=ScriptWeapon_GetRemainingBurstCount subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptWeapon_141025430(VM* vm)
 {
     void* receiver;

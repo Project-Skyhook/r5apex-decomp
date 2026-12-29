@@ -1,3 +1,4 @@
+// Server script global weapon mod array lookup.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -35,7 +36,7 @@ extern "C" void AppendString_141056C70(void*, void*, const char*);
 
 using namespace ServerWeaponMods;
 
-// @decomp va=0x140c48310 symbol=GetWeaponMods_Global_140C48310 status=matched name=sub_140c48310 subsys=server_and_world
+// @decomp va=0x140c48310 symbol=GetWeaponMods_Global_140C48310 status=cleaned name=GetWeaponMods_Global subsys=server_and_world
 extern "C" DECOMP_NOINLINE ScriptArray* GetWeaponMods_Global_140C48310(ScriptArray* out, const char* name)
 {
     ScriptArray result;

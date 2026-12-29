@@ -1,3 +1,4 @@
+// Source Engine: Reads a float field from a KeyValues node with fallback default.
 #include "tier0/platform.h"
 
 namespace KeyValueRead
@@ -22,7 +23,7 @@ using namespace KeyValueRead;
 extern "C" double WideToDouble_1411B2F04(const wchar_t*);
 extern "C" double StringToDouble_1411B2F0C(const char*);
 
-// @decomp va=0x140474a20 symbol=KeyValues_GetFloat_140474A20 status=matched name=sub_140474a20 subsys=engine_core
+// @decomp va=0x140474a20 symbol=KeyValues_GetFloat_140474A20 status=cleaned name=KeyValues_GetFloat subsys=engine_core
 extern "C" DECOMP_NOINLINE float KeyValues_GetFloat_140474A20(Key* key, const char* name, float fallback)
 {
     Key* field = FindKey_1404744E0(key, name, false);

@@ -1,3 +1,4 @@
+// Source Engine: Bridges vector-and-float-pair script queries and pushes their results.
 #include "tier0/platform.h"
 
 namespace ScriptResult
@@ -67,7 +68,7 @@ struct Arg
 
 extern "C" Value* Query_14097B140(void*, Value*, const void*, float, float);
 
-// @decomp va=0x1409c3470 symbol=ScriptQuery_1409C3470 status=matched name=sub_1409c3470 subsys=weapons_and_combat
+// @decomp va=0x1409c3470 symbol=ScriptQuery_1409C3470 status=cleaned name=ScriptQuery_VectorFloatPairA subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptQuery_1409C3470(VM* vm)
 {
     void* receiver;
@@ -81,7 +82,7 @@ extern "C" DECOMP_NOINLINE int ScriptQuery_1409C3470(VM* vm)
 
 extern "C" Value* Query_14097AEB0(void*, Value*, const void*, float, float);
 
-// @decomp va=0x1409c37b0 symbol=ScriptQuery_1409C37B0 status=matched name=sub_1409c37b0 subsys=weapons_and_combat
+// @decomp va=0x1409c37b0 symbol=ScriptQuery_1409C37B0 status=cleaned name=ScriptQuery_VectorFloatPairB subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptQuery_1409C37B0(VM* vm)
 {
     void* receiver;

@@ -1,3 +1,4 @@
+// Source Engine filesystem: Pack_OpenByIndex implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -45,7 +46,7 @@ static_assert(sizeof(File) == 80, "VPK directory index stride");
 }
 using namespace PakDirectory;
 
-// @decomp va=0x140395370 symbol=Pack_OpenByIndex_395370 status=matched name=sub_140395370 subsys=files_and_rpak
+// @decomp va=0x140395370 symbol=Pack_OpenByIndex_395370 status=cleaned name=Pack_OpenByIndex subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE ReadState* Pack_OpenByIndex_395370(Pack* pack, ReadState* state, u32 index)
 {
     state->archive = -1;

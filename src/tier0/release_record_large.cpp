@@ -1,3 +1,4 @@
+// Tier0 log record release helper
 #include "tier0/platform.h"
 
 namespace
@@ -32,7 +33,7 @@ extern "C" void ClearRecord_140468940(Record*, int);
 extern "C" void* Fill_14119FFD0(void*, int, size_t);
 }
 
-// @decomp va=0x140469140 symbol=ReleaseRecord_140469140 status=matched name=sub_140469140 subsys=engine_core
+// @decomp va=0x140469140 symbol=ReleaseRecord_140469140 status=cleaned name=ReleaseRecord subsys=engine_core
 extern "C" DECOMP_NOINLINE void ReleaseRecord_140469140(Record** slot)
 {
     Record* record = *slot;

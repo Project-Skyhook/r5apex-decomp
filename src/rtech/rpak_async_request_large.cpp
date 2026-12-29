@@ -1,3 +1,4 @@
+// Filesystem async I/O request status check helper
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ extern "C" void (*Release_141296968)(void*);
 extern "C" void FreeRequest_140436450(void*, int);
 }
 
-// @decomp va=0x1404396f0 symbol=FS_CheckAsyncRequest_1404396F0 status=matched name=FS_CheckAsyncRequest subsys=files_and_rpak
+// @decomp va=0x1404396f0 symbol=FS_CheckAsyncRequest_1404396F0 status=cleaned name=FS_CheckAsyncRequest subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE u8 FS_CheckAsyncRequest_1404396F0(Request* request, u64* bytes, const char** message)
 {
     u8 status = request->status;

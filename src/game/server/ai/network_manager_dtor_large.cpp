@@ -1,3 +1,4 @@
+// Server CAI_NetworkManager destructor and editor session shutdown.
 namespace AINetwork
 {
 using Word = unsigned __int64;
@@ -56,7 +57,7 @@ static __forceinline void DestroyEditor(Editor* editor)
 }
 using namespace AINetwork;
 
-// @decomp va=0x140f1d8e0 symbol=AI_DestroyNetworkManager_140F1D8E0 status=matched name=CAI_NetworkManager::vfunc_1 subsys=ai_and_nav
+// @decomp va=0x140f1d8e0 symbol=AI_DestroyNetworkManager_140F1D8E0 status=cleaned name=CAI_NetworkManager::DestroyNetworkManager subsys=ai_and_nav
 extern "C" __declspec(noinline) Manager* AI_DestroyNetworkManager_140F1D8E0(Manager* self, unsigned flags)
 {
     self->table = managerTable_141595AE0;

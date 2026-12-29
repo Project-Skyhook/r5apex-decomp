@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine: Returns the lazily initialized prediction data map descriptor.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -58,7 +59,7 @@ extern "C" DataMap g_DataMap_141723910;
 }
 using namespace Prediction_140A09260;
 
-// @decomp va=0x140a09260 symbol=GetPredictionMap_140A09260 status=matched name=sub_140a09260 subsys=weapons_and_combat
+// @decomp va=0x140a09260 symbol=GetPredictionMap_140A09260 status=cleaned name=GetPredictionDataMap_140A09260 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE DataMap* GetPredictionMap_140A09260()
 {
     static TypeDesc fields[] = {

@@ -1,3 +1,4 @@
+// Server AI jump behavior check helper.
 #include "tier0/platform.h"
 
 namespace NavigationQueries
@@ -18,7 +19,7 @@ struct NPC { byte base[0x5a10]; Behavior** behaviors; byte pad[16]; int count; }
 }
 using namespace JumpBehavior;
 
-// @decomp va=0x140ede660 symbol=AI_CheckJumpBehaviors_140EDE660 status=matched name=shared_vfunc_ede660 subsys=ai_and_nav
+// @decomp va=0x140ede660 symbol=AI_CheckJumpBehaviors_140EDE660 status=cleaned name=AI_CheckJumpBehaviors subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_CheckJumpBehaviors_140EDE660(NPC* self, const Vector& start, const Vector& apex,
     const Vector& end, float rise, float drop, float distance)
 {

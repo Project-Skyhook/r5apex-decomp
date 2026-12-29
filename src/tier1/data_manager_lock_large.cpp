@@ -1,3 +1,4 @@
+// Source Engine tier1: LockResource implementation.
 #include "tier0/platform.h"
 
 namespace DataManager
@@ -56,7 +57,7 @@ extern "C" void LinkBefore_140481700(Lists*, u16, u16, u16);
 }
 using namespace DataManager;
 
-// @decomp va=0x140471330 symbol=LockResource_140471330 status=matched name=sub_140471330 subsys=engine_core
+// @decomp va=0x140471330 symbol=LockResource_140471330 status=cleaned name=LockResource subsys=engine_core
 extern "C" DECOMP_NOINLINE void* LockResource_140471330(Manager* m, size_t handle)
 {
     Guard guard(m);

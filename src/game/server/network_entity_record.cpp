@@ -1,3 +1,4 @@
+// Server networked entity record advance and player timestamp recorder.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -47,7 +48,7 @@ static FORCEINLINE u8* Resolve(u32 handle)
 }
 using namespace NetworkEntityRecord;
 
-// @decomp va=0x140c2eb30 symbol=AdvanceRecord_140C2EB30 status=matched name=sub_140c2eb30 subsys=server_and_world
+// @decomp va=0x140c2eb30 symbol=AdvanceRecord_140C2EB30 status=cleaned name=AdvanceRecord subsys=server_and_world
 extern "C" DECOMP_NOINLINE void AdvanceRecord_140C2EB30(u8* entity)
 {
     NetworkStateChanged(entity);
@@ -56,7 +57,7 @@ extern "C" DECOMP_NOINLINE void AdvanceRecord_140C2EB30(u8* entity)
         UpdateRecord_140C1BB40(entity + 0xb20, entity, *reinterpret_cast<int*>(entity + 0xb10), entity[0xb1c]);
 }
 
-// @decomp va=0x140dd4e10 symbol=RecordOtherTime_140DD4E10 status=matched name=CPlayer::vfunc_67 subsys=server_and_world
+// @decomp va=0x140dd4e10 symbol=RecordOtherTime_140DD4E10 status=cleaned name=CPlayer::RecordOtherTime subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RecordOtherTime_140DD4E10(u8* entity, u8* other)
 {
     if (other != entity)

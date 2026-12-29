@@ -1,3 +1,4 @@
+// Source Engine filesystem: ReadPreeditText implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -67,7 +68,7 @@ struct Store
 extern "C" int FindCompositionRange_14039BDD0(Context*, unsigned, Range*, Range**);
 extern "C" void SetPreeditText_14039C640(Store*, const wchar_t*, unsigned);
 
-// @decomp va=0x14039c1a0 symbol=ReadPreeditText_14039C1A0 status=matched name=sub_14039c1a0 subsys=files_and_rpak
+// @decomp va=0x14039c1a0 symbol=ReadPreeditText_14039C1A0 status=cleaned name=ReadPreeditText subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int ReadPreeditText_14039C1A0(Store* store, unsigned cookie)
 {
     Range* start;

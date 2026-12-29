@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_LoadStackValue implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -22,7 +23,7 @@ static FORCEINLINE void Retain(Value& copy, const Value& source)
 }
 }
 
-// @decomp va=0x141066430 symbol=Miles_LoadStackValue_141066430 status=matched name=sub_141066430 subsys=audio_and_miles
+// @decomp va=0x141066430 symbol=Miles_LoadStackValue_141066430 status=cleaned name=Miles_LoadStackValue subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_LoadStackValue_141066430(VM* vm, int index)
 {
     auto* shared = reinterpret_cast<Shared*>(vm->shared);

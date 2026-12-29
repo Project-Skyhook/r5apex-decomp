@@ -1,8 +1,9 @@
+// Server AI search flag string parser.
 #include <intrin.h>
 #include <malloc.h>
 #include <string.h>
 
-// @decomp va=0x140efc1c0 symbol=AI_ParseSearchFlags_140EFC1C0 status=matched name=sub_140efc1c0 subsys=ai_and_nav
+// @decomp va=0x140efc1c0 symbol=AI_ParseSearchFlags_140EFC1C0 status=cleaned name=AI_ParseSearchFlags subsys=ai_and_nav
 extern "C" __declspec(noinline) unsigned AI_ParseSearchFlags_140EFC1C0(const char* text, __int64 length)
 {
     __int64 size = length + 1;

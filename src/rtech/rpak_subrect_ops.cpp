@@ -31,7 +31,7 @@ struct ZipTempObjSub
 extern "C" void  ZipSub_Clear3928F0(void* sub);
 extern "C" void* ZipSub_Open38F110(void* sub78, char** pPath);
 
-// @decomp va=0x14038f670 symbol=CZipTemp_Reset status=matched name=sub_14038f670 subsys=files_and_rpak
+// @decomp va=0x14038f670 symbol=CZipTemp_Reset status=cleaned name=CZipTemp_Reset subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CZipTemp_Reset(ZipTempObjSub* self)
 {
     auto* pathPtr = &self->m_pszPath58;
@@ -68,7 +68,7 @@ struct MatRefCountSub
 };
 extern "C" uint8 g_MatSysGlobalSubRaw[16];
 
-// @decomp va=0x1403b01a0 symbol=CMaterial_DeleteIfUnreferenced status=matched name=CMaterial::vfunc_91 subsys=files_and_rpak
+// @decomp va=0x1403b01a0 symbol=CMaterial_DeleteIfUnreferenced status=cleaned name=CMaterial::vfunc_91 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterial_DeleteIfUnreferenced(MatRefCountSub* self)
 {
     if (self->nRef28 <= 0)
@@ -107,23 +107,23 @@ DECOMP_NOINLINE void CImeTextStoreMI::v2() { ImeTextStore_ImplV2(this); }
 
 CImeTextStoreMI g_ImeTextStoreMI_Force;
 
-// @decomp va=0x14039e320 symbol=?v0@CImeTextStoreMI@@W7EAAXXZ status=matched name=ImeTextStore::vfunc_0 subsys=files_and_rpak
-// @decomp va=0x14039e35c symbol=?v0@CImeTextStoreMI@@WBA@EAAXXZ status=matched name=ImeTextStore::vfunc_0 subsys=files_and_rpak
-// @decomp va=0x14039e2cc symbol=?v0@CImeTextStoreMI@@WBI@EAAXXZ status=matched name=ImeTextStore::vfunc_0 subsys=files_and_rpak
-// @decomp va=0x14039e2fc symbol=?v0@CImeTextStoreMI@@WCA@EAAXXZ status=matched name=ImeTextStore::vfunc_0 subsys=files_and_rpak
-// @decomp va=0x14039e32c symbol=?v0@CImeTextStoreMI@@WCI@EAAXXZ status=matched name=ImeTextStore::vfunc_0 subsys=files_and_rpak
-// @decomp va=0x14039e374 symbol=?v0@CImeTextStoreMI@@WDA@EAAXXZ status=matched name=ImeTextStore::vfunc_0 subsys=files_and_rpak
+// @decomp va=0x14039e320 symbol=?v0@CImeTextStoreMI@@W7EAAXXZ status=cleaned name=ImeTextStore::vfunc_0 subsys=files_and_rpak
+// @decomp va=0x14039e35c symbol=?v0@CImeTextStoreMI@@WBA@EAAXXZ status=cleaned name=ImeTextStore::vfunc_0 subsys=files_and_rpak
+// @decomp va=0x14039e2cc symbol=?v0@CImeTextStoreMI@@WBI@EAAXXZ status=cleaned name=ImeTextStore::vfunc_0 subsys=files_and_rpak
+// @decomp va=0x14039e2fc symbol=?v0@CImeTextStoreMI@@WCA@EAAXXZ status=cleaned name=ImeTextStore::vfunc_0 subsys=files_and_rpak
+// @decomp va=0x14039e32c symbol=?v0@CImeTextStoreMI@@WCI@EAAXXZ status=cleaned name=ImeTextStore::vfunc_0 subsys=files_and_rpak
+// @decomp va=0x14039e374 symbol=?v0@CImeTextStoreMI@@WDA@EAAXXZ status=cleaned name=ImeTextStore::vfunc_0 subsys=files_and_rpak
 
-// @decomp va=0x14039e344 symbol=?v1@CImeTextStoreMI@@W7EAAXXZ status=matched name=ImeTextStore::vfunc_1 subsys=files_and_rpak
-// @decomp va=0x14039e2b4 symbol=?v1@CImeTextStoreMI@@WBA@EAAXXZ status=matched name=ImeTextStore::vfunc_1 subsys=files_and_rpak
-// @decomp va=0x14039e2f0 symbol=?v1@CImeTextStoreMI@@WBI@EAAXXZ status=matched name=ImeTextStore::vfunc_1 subsys=files_and_rpak
-// @decomp va=0x14039e314 symbol=?v1@CImeTextStoreMI@@WCA@EAAXXZ status=matched name=ImeTextStore::vfunc_1 subsys=files_and_rpak
-// @decomp va=0x14039e350 symbol=?v1@CImeTextStoreMI@@WCI@EAAXXZ status=matched name=ImeTextStore::vfunc_1 subsys=files_and_rpak
-// @decomp va=0x14039e2c0 symbol=?v1@CImeTextStoreMI@@WDA@EAAXXZ status=matched name=ImeTextStore::vfunc_1 subsys=files_and_rpak
+// @decomp va=0x14039e344 symbol=?v1@CImeTextStoreMI@@W7EAAXXZ status=cleaned name=ImeTextStore::vfunc_1 subsys=files_and_rpak
+// @decomp va=0x14039e2b4 symbol=?v1@CImeTextStoreMI@@WBA@EAAXXZ status=cleaned name=ImeTextStore::vfunc_1 subsys=files_and_rpak
+// @decomp va=0x14039e2f0 symbol=?v1@CImeTextStoreMI@@WBI@EAAXXZ status=cleaned name=ImeTextStore::vfunc_1 subsys=files_and_rpak
+// @decomp va=0x14039e314 symbol=?v1@CImeTextStoreMI@@WCA@EAAXXZ status=cleaned name=ImeTextStore::vfunc_1 subsys=files_and_rpak
+// @decomp va=0x14039e350 symbol=?v1@CImeTextStoreMI@@WCI@EAAXXZ status=cleaned name=ImeTextStore::vfunc_1 subsys=files_and_rpak
+// @decomp va=0x14039e2c0 symbol=?v1@CImeTextStoreMI@@WDA@EAAXXZ status=cleaned name=ImeTextStore::vfunc_1 subsys=files_and_rpak
 
-// @decomp va=0x14039e368 symbol=?v2@CImeTextStoreMI@@W7EAAXXZ status=matched name=ImeTextStore::vfunc_2 subsys=files_and_rpak
-// @decomp va=0x14039e2d8 symbol=?v2@CImeTextStoreMI@@WBA@EAAXXZ status=matched name=ImeTextStore::vfunc_2 subsys=files_and_rpak
-// @decomp va=0x14039e308 symbol=?v2@CImeTextStoreMI@@WBI@EAAXXZ status=matched name=ImeTextStore::vfunc_2 subsys=files_and_rpak
-// @decomp va=0x14039e338 symbol=?v2@CImeTextStoreMI@@WCA@EAAXXZ status=matched name=ImeTextStore::vfunc_2 subsys=files_and_rpak
-// @decomp va=0x14039e380 symbol=?v2@CImeTextStoreMI@@WCI@EAAXXZ status=matched name=ImeTextStore::vfunc_2 subsys=files_and_rpak
-// @decomp va=0x14039e2e4 symbol=?v2@CImeTextStoreMI@@WDA@EAAXXZ status=matched name=ImeTextStore::vfunc_2 subsys=files_and_rpak
+// @decomp va=0x14039e368 symbol=?v2@CImeTextStoreMI@@W7EAAXXZ status=cleaned name=ImeTextStore::vfunc_2 subsys=files_and_rpak
+// @decomp va=0x14039e2d8 symbol=?v2@CImeTextStoreMI@@WBA@EAAXXZ status=cleaned name=ImeTextStore::vfunc_2 subsys=files_and_rpak
+// @decomp va=0x14039e308 symbol=?v2@CImeTextStoreMI@@WBI@EAAXXZ status=cleaned name=ImeTextStore::vfunc_2 subsys=files_and_rpak
+// @decomp va=0x14039e338 symbol=?v2@CImeTextStoreMI@@WCA@EAAXXZ status=cleaned name=ImeTextStore::vfunc_2 subsys=files_and_rpak
+// @decomp va=0x14039e380 symbol=?v2@CImeTextStoreMI@@WCI@EAAXXZ status=cleaned name=ImeTextStore::vfunc_2 subsys=files_and_rpak
+// @decomp va=0x14039e2e4 symbol=?v2@CImeTextStoreMI@@WDA@EAAXXZ status=cleaned name=ImeTextStore::vfunc_2 subsys=files_and_rpak

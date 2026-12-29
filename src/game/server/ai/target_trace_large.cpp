@@ -1,3 +1,4 @@
+// Server AI target visibility trace check.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -39,7 +40,7 @@ extern bool Trace_140E93A70(Entity*, const Vector&, const Vector&, byte, bool, T
 }
 using namespace AIAim;
 
-// @decomp va=0x140e8f510 symbol=AI_TestTargetTrace_140E8F510 status=matched name=sub_140e8f510 subsys=ai_and_nav
+// @decomp va=0x140e8f510 symbol=AI_TestTargetTrace_140E8F510 status=cleaned name=AI_TestTargetTrace subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_TestTargetTrace_140E8F510(Entity* self, Entity* target)
 {
     if (!(byte(self->conditions[1] >> 15) & 1))

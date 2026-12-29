@@ -1,3 +1,4 @@
+// Source Engine: Script binding resetting networked server weapon state.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -41,7 +42,7 @@ using namespace ScriptWeaponReset;
 using namespace ScriptNumeric;
 extern "C" void Reset_140C2F740(u8*);
 
-// @decomp va=0x140fe3d10 symbol=Script_WeaponReset_140FE3D10 status=matched name=sub_140fe3d10 subsys=weapons_and_combat
+// @decomp va=0x140fe3d10 symbol=Script_WeaponReset_140FE3D10 status=cleaned name=Script_WeaponReset subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int Script_WeaponReset_140FE3D10(VM* vm)
 {
     void* receiver;

@@ -1,3 +1,4 @@
+// Source Engine: Frees all queued network packets and clears the list head.
 #include "tier0/platform.h"
 
 namespace
@@ -31,7 +32,7 @@ static FORCEINLINE Allocator* Memory()
 extern "C" void Delete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x1402647b0 symbol=ClearPackets_1402647B0 status=matched name=sub_1402647b0 subsys=engine_core
+// @decomp va=0x1402647b0 symbol=ClearPackets_1402647B0 status=cleaned name=ClearPackets subsys=engine_core
 extern "C" DECOMP_NOINLINE void ClearPackets_1402647B0(Packet** head)
 {
     Packet* packet = *head;

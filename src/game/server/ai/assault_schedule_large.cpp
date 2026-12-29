@@ -1,3 +1,4 @@
+// Server AI assault behavior schedule selection helper.
 // @decomp-flags /fp:precise
 namespace AIAssaultSchedule
 {
@@ -36,7 +37,7 @@ static __forceinline Entity* Resolve(unsigned handle)
 }
 using namespace AIAssaultSchedule;
 
-// @decomp va=0x140edb300 symbol=AI_SelectAssaultSchedule_140EDB300 status=matched name=sub_140edb300 subsys=ai_and_nav
+// @decomp va=0x140edb300 symbol=AI_SelectAssaultSchedule_140EDB300 status=cleaned name=AI_SelectAssaultSchedule subsys=ai_and_nav
 extern "C" __declspec(noinline) int AI_SelectAssaultSchedule_140EDB300(NPC* self)
 {
     if (self->failed == 88)

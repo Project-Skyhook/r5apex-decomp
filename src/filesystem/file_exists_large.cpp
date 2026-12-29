@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::FileExists implementation.
 #include "tier0/platform.h"
 
 namespace FileSearch {
@@ -19,7 +20,7 @@ extern "C" void EndSearch_140384B10(Search*);
 }
 using namespace FileSearch;
 
-// @decomp va=0x1403884e0 symbol=BaseFileSystem_FileExists_1403884E0 status=matched name=CBaseFileSystem::vfunc_10 subsys=files_and_rpak
+// @decomp va=0x1403884e0 symbol=BaseFileSystem_FileExists_1403884E0 status=cleaned name=CBaseFileSystem::FileExists subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool BaseFileSystem_FileExists_1403884E0(byte* base, const char* name, const char* pathId)
 {
     void* fs = base - 8;

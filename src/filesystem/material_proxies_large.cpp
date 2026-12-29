@@ -1,3 +1,4 @@
+// Source Engine filesystem: CleanupProxies implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -41,7 +42,7 @@ extern "C" Allocator* CreateAllocator_140462930();
 
 }
 
-// @decomp va=0x1403abee0 symbol=CleanupProxies_1403ABEE0 status=matched name=sub_1403abee0 subsys=files_and_rpak
+// @decomp va=0x1403abee0 symbol=CleanupProxies_1403ABEE0 status=cleaned name=CleanupProxies subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CleanupProxies_1403ABEE0(Material* self)
 {
     if (!self->count)

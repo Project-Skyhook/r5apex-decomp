@@ -1,3 +1,4 @@
+// Source Engine: Applies scheme settings to a CVGuiTree panel (vfunc_94).
 #include "tier0/platform.h"
 
 struct Scheme
@@ -36,7 +37,7 @@ struct TreePanel
 
 extern "C" void ApplyScheme_1404C98C0(TreePanel *, Scheme *);
 
-// @decomp va=0x140286ab0 symbol=CVGuiTree_ApplySchemeSettings_140286AB0 status=matched name=CVGuiTree::vfunc_94 subsys=engine_core
+// @decomp va=0x140286ab0 symbol=CVGuiTree_ApplySchemeSettings_140286AB0 status=cleaned name=CVGuiTree::vfunc_94 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CVGuiTree_ApplySchemeSettings_140286AB0(TreePanel *tree, Scheme *scheme)
 {
     ApplyScheme_1404C98C0(tree, scheme);

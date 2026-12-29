@@ -1,3 +1,4 @@
+// Source Engine filesystem: Zip_InsertEntry implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -32,7 +33,7 @@ extern "C" void Rebalance_1403931E0(Tree*, int);
 extern "C" void CopyEntry_14038F480(Entry*, const Entry*);
 }
 
-// @decomp va=0x140392750 symbol=Zip_InsertEntry_140392750 status=matched name=sub_140392750 subsys=files_and_rpak
+// @decomp va=0x140392750 symbol=Zip_InsertEntry_140392750 status=cleaned name=Zip_InsertEntry subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int Zip_InsertEntry_140392750(Tree* tree, const Entry* entry)
 {
     int parent = -1;

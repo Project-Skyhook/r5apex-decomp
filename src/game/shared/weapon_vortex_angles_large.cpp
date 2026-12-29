@@ -1,3 +1,4 @@
+// Source Engine: Computes orientation angles for a client vortex sphere entity.
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 
@@ -26,7 +27,7 @@ static FORCEINLINE byte* Resolve(const unsigned& handle)
 extern "C" const float* GetAngles_1409FDC10(byte*);
 }
 
-// @decomp va=0x1409fd980 symbol=Vortex_GetAngles_1409FD980 status=matched name=sub_1409fd980 subsys=weapons_and_combat
+// @decomp va=0x1409fd980 symbol=Vortex_GetAngles_1409FD980 status=cleaned name=Vortex_GetAngles subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float* Vortex_GetAngles_1409FD980(byte* self, float* angles)
 {
     byte* owner = Resolve(*reinterpret_cast<unsigned*>(self + 0x43C));

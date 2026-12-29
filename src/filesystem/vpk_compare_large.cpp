@@ -1,3 +1,4 @@
+// Source Engine filesystem: CompareVpkRecords implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -39,7 +40,7 @@ struct Compare
 };
 }
 
-// @decomp va=0x14039b330 symbol=CompareVpkRecords_14039B330 status=matched name=sub_14039b330 subsys=files_and_rpak
+// @decomp va=0x14039b330 symbol=CompareVpkRecords_14039B330 status=cleaned name=CompareVpkRecords subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool CompareVpkRecords_14039B330(const Compare* compare, const Record& a, const Record& b)
 {
     Directory* dir = compare->directory;

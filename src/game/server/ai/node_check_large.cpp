@@ -1,3 +1,4 @@
+// Server AI navigation node validation check.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -41,7 +42,7 @@ extern bool Check_140CB5DE0(NPC*, const Vector*);
 }
 using namespace AIWatch;
 
-// @decomp va=0x140ef3d40 symbol=AI_CheckNode_140EF3D40 status=matched name=sub_140ef3d40 subsys=ai_and_nav
+// @decomp va=0x140ef3d40 symbol=AI_CheckNode_140EF3D40 status=cleaned name=AI_CheckNode subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int AI_CheckNode_140EF3D40(NPC* self)
 {
     int index = self->node;

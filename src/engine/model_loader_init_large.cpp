@@ -1,3 +1,4 @@
+// Source Engine: Initializes CModelLoader storage and notification hooks.
 #include "tier0/platform.h"
 
 namespace
@@ -64,7 +65,7 @@ extern "C" void OnLoad_140253320();
 extern "C" void OnUnload_140253350();
 }
 
-// @decomp va=0x1402533a0 symbol=InitModelLoader_1402533A0 status=matched name=CModelLoader::vfunc_0 subsys=engine_core
+// @decomp va=0x1402533a0 symbol=InitModelLoader_1402533A0 status=cleaned name=CModelLoader::vfunc_0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void InitModelLoader_1402533A0(ModelLoader* __restrict loader)
 {
     InitCache_140269D60(loader->cache);

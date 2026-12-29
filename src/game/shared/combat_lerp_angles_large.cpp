@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Normalizes and linearly interpolates Euler angle triples.
 #include "tier0/platform.h"
 #include <math.h>
 
@@ -20,7 +21,7 @@ static FORCEINLINE float Interpolate(float from, float to, float fraction)
 }
 }
 
-// @decomp va=0x1409c6a40 symbol=Combat_LerpAngles_1409C6A40 status=matched name=sub_1409c6a40 subsys=weapons_and_combat
+// @decomp va=0x1409c6a40 symbol=Combat_LerpAngles_1409C6A40 status=cleaned name=Combat_LerpAngles subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Combat_LerpAngles_1409C6A40(
     const float* from, const float* to, float fraction, float* angles)
 {

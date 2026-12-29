@@ -1,3 +1,4 @@
+// Source Engine tier1: DestroyResource implementation.
 #include "tier0/platform.h"
 
 namespace DataManager
@@ -59,7 +60,7 @@ using namespace DataManager;
 extern "C" int BreakLock_1404715D0(Manager*, size_t);
 extern "C" void* GetForFreeByIndex_140471940(Manager*, u16);
 
-// @decomp va=0x140471250 symbol=DestroyResource_140471250 status=matched name=sub_140471250 subsys=engine_core
+// @decomp va=0x140471250 symbol=DestroyResource_140471250 status=cleaned name=DestroyResource subsys=engine_core
 extern "C" DECOMP_NOINLINE void DestroyResource_140471250(Manager* m, size_t handle)
 {
     m->Lock();

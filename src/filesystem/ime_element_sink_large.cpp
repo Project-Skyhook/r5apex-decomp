@@ -1,3 +1,4 @@
+// Source Engine filesystem/IME: ImeTextStore UI element begin and update sink callbacks.
 #include "tier0/platform.h"
 
 namespace
@@ -31,7 +32,7 @@ void BeginCandidates_14039DBB0(void*, Unknown*);
 void UpdateCandidates_14039DC40(void*, Unknown*);
 }
 
-// @decomp va=0x14039ce10 symbol=BeginUIElement_14039CE10 status=matched name=ImeTextStore::vfunc_3 subsys=files_and_rpak
+// @decomp va=0x14039ce10 symbol=BeginUIElement_14039CE10 status=cleaned name=ImeTextStore::BeginUIElement subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int BeginUIElement_14039CE10(ElementSink* sink, unsigned id, int* show)
 {
     void* store = reinterpret_cast<char*>(sink) - 8;
@@ -57,7 +58,7 @@ extern "C" DECOMP_NOINLINE int BeginUIElement_14039CE10(ElementSink* sink, unsig
     return 0;
 }
 
-// @decomp va=0x14039cee0 symbol=UpdateUIElement_14039CEE0 status=matched name=ImeTextStore::vfunc_4 subsys=files_and_rpak
+// @decomp va=0x14039cee0 symbol=UpdateUIElement_14039CEE0 status=cleaned name=ImeTextStore::UpdateUIElement subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int UpdateUIElement_14039CEE0(ElementSink* sink, unsigned id)
 {
     void* store = reinterpret_cast<char*>(sink) - 8;

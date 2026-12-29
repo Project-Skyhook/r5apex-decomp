@@ -1,3 +1,4 @@
+// Source Engine networksystem: initializes network trace state.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -26,7 +27,7 @@ extern "C" Vector g_Zero_167215060;
 }
 using namespace NetTrace;
 
-// @decomp va=0x1403185c0 symbol=InitNetTrace_1403185C0 status=matched name=sub_1403185c0 subsys=network
+// @decomp va=0x1403185c0 symbol=InitNetTrace_1403185C0 status=cleaned name=InitNetTrace subsys=network
 extern "C" DECOMP_NOINLINE void InitNetTrace_1403185C0(const Vector& start, const Vector& delta, Trace* trace)
 {
     trace->start.Set(start.x, start.y, start.z);

@@ -1,3 +1,4 @@
+// Source Engine: Constructs a derived weapon entity with vtables and default ConVar params.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -19,7 +20,7 @@ extern "C" ConVarValue* g_WeaponParam_1423420F8;
 extern "C" ConVarValue* g_WeaponParam_142341878;
 }
 
-// @decomp va=0x140a048d0 symbol=WeaponDerived_Ctor_140A048D0 status=matched name=sub_140a048d0 subsys=weapons_and_combat
+// @decomp va=0x140a048d0 symbol=WeaponDerived_Ctor_140A048D0 status=cleaned name=WeaponDerived_Ctor subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE byte* WeaponDerived_Ctor_140A048D0(byte* self)
 {
     WeaponBaseCtor_1409E3B30(self);

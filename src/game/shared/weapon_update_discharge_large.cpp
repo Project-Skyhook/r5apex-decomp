@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Updates weapon discharge timer/state and returns discharge readiness.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ extern "C" byte* g_GlobalVars_14171F448;
 extern "C" void WeaponUpdate_140A46BB0(byte*);
 }
 
-// @decomp va=0x140a49b80 symbol=Weapon_UpdateDischarge_140A49B80 status=matched name=sub_140a49b80 subsys=weapons_and_combat
+// @decomp va=0x140a49b80 symbol=Weapon_UpdateDischarge_140A49B80 status=cleaned name=Weapon_UpdateDischarge subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool Weapon_UpdateDischarge_140A49B80(byte* self)
 {
     byte* owner = Resolve(*reinterpret_cast<unsigned*>(self + 0x1300));

@@ -1,3 +1,4 @@
+// Source Engine: Creates and attaches a named child KeyValues node.
 #include "tier0/platform.h"
 
 namespace KeyValueTree
@@ -70,7 +71,7 @@ static FORCEINLINE Key* NewKey(const char* name)
     return new Key(name);
 }
 
-// @decomp va=0x140474790 symbol=CreateKey_140474790 status=matched name=sub_140474790 subsys=engine_core
+// @decomp va=0x140474790 symbol=CreateKey_140474790 status=cleaned name=CreateKey subsys=engine_core
 extern "C" DECOMP_NOINLINE Key* CreateKey_140474790(Key* key, const char* name)
 {
     Key* node = NewKey(name);

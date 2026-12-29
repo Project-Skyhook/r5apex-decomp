@@ -1,3 +1,4 @@
+// Source Engine networksystem: WriteDefinitionFormHeader implementation.
 #include "tier0/platform.h"
 
 namespace DefinitionForm
@@ -19,7 +20,7 @@ extern "C" void AddField_140328590(Buffer*, const char*, const char*);
 }
 using namespace DefinitionForm;
 
-// @decomp va=0x14035cbd0 symbol=WriteDefinitionFormHeader_14035CBD0 status=matched name=WriteDefinitionFormHeader subsys=network
+// @decomp va=0x14035cbd0 symbol=WriteDefinitionFormHeader_14035CBD0 status=cleaned name=WriteDefinitionFormHeader subsys=network
 extern "C" DECOMP_NOINLINE void WriteDefinitionFormHeader_14035CBD0(Buffer* buffer, const char* verb, u64 version)
 {
     buffer->flags |= 5;

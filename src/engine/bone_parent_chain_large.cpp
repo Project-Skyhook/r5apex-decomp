@@ -1,3 +1,4 @@
+// Source Engine: Evaluates studio bone parent-chain transforms into output matrices.
 #include "tier0/platform.h"
 
 namespace
@@ -19,7 +20,7 @@ struct BoneSetup
 
 extern "C" void BuildChain_1401D22B0(StudioBones*, void*, void*, void*, void*, int, void*, unsigned*, int);
 
-// @decomp va=0x1401d05f0 symbol=SolveParentChain_1401D05F0 status=matched name=sub_1401d05f0 subsys=engine_core
+// @decomp va=0x1401d05f0 symbol=SolveParentChain_1401D05F0 status=cleaned name=SolveParentChain subsys=engine_core
 extern "C" DECOMP_NOINLINE void SolveParentChain_1401D05F0(BoneSetup* setup, void* positions, void* rotations, void* matrices,
     int bone, int stop, void* context, unsigned* computed)
 {

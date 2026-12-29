@@ -1,3 +1,4 @@
+// Server script helpers for entity animation linking and view entity assignment.
 #include "vscript/script_instance.h"
 
 namespace ScriptServerEntityChecks
@@ -13,7 +14,7 @@ extern "C" void SetAnimating_140DDA3A0(u8*, u8*);
 }
 using namespace ScriptServerEntityChecks;
 
-// @decomp va=0x140d14270 symbol=SQ_IsLinkedToEnt_140D14270 status=matched name=sub_140d14270 subsys=server_and_world
+// @decomp va=0x140d14270 symbol=SQ_IsLinkedToEnt_140D14270 status=cleaned name=SQ_IsLinkedToEnt subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_IsLinkedToEnt_140D14270(VM* vm)
 {
     u8* receiver;
@@ -33,7 +34,7 @@ extern "C" DECOMP_NOINLINE int SQ_IsLinkedToEnt_140D14270(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e780b0 symbol=SQ_AnimViewEntity_SetEntity_140E780B0 status=matched name=sub_140e780b0 subsys=server_and_world
+// @decomp va=0x140e780b0 symbol=SQ_AnimViewEntity_SetEntity_140E780B0 status=cleaned name=SQ_AnimViewEntity_SetEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_AnimViewEntity_SetEntity_140E780B0(VM* vm)
 {
     u8* receiver;

@@ -1,3 +1,4 @@
+// Source Engine: Destroys a client vortex sphere entity and optionally frees its storage.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -40,7 +41,7 @@ struct Vortex
 extern "C" Vortex* g_VortexList_14D4E6D10;
 }
 
-// @decomp va=0x1409fb860 symbol=Vortex_Destroy_1409FB860 status=matched name=C_VortexSphere::vfunc_1 subsys=weapons_and_combat
+// @decomp va=0x1409fb860 symbol=Vortex_Destroy_1409FB860 status=cleaned name=C_VortexSphere::vfunc_1 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE byte* Vortex_Destroy_1409FB860(byte* __restrict self, int flags)
 {
     auto tables = reinterpret_cast<void***>(self);

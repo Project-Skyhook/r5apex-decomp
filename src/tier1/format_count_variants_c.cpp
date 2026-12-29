@@ -1,9 +1,10 @@
+// Source Engine tier1: bounded 32-byte printf-style string formatter returning clamped length.
 #include "tier0/platform.h"
 #include <cstdarg>
 
 extern "C" int V_vsnprintf_CRT(char*, size_t, const char*, va_list);
 
-// @decomp va=0x140950610 symbol=FormatCount_32 status=matched name=sub_140950610 subsys=hud_and_rui
+// @decomp va=0x140950610 symbol=FormatCount_32 status=cleaned name=FormatCount_32 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE size_t FormatCount_32(char* buffer, const char* format, ...)
 {
     va_list args;

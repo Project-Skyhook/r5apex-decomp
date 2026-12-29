@@ -1,3 +1,4 @@
+// Server CBaseAnimatingOverlay gesture addition and restart helpers.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -47,7 +48,7 @@ extern "C" u8* g_debug_1423A56B8;
 }
 using namespace ServerOverlay;
 
-// @decomp va=0x140cce1b0 symbol=AddGestureSequence_140CCE1B0 status=matched name=sub_140cce1b0 subsys=server_and_world
+// @decomp va=0x140cce1b0 symbol=AddGestureSequence_140CCE1B0 status=cleaned name=AddGestureSequence subsys=server_and_world
 extern "C" DECOMP_NOINLINE int AddGestureSequence_140CCE1B0(u8* entity, int sequence, bool autoKill, int priority)
 {
     int layer = CreateLayer_140CCE580(entity, sequence, priority);
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE int AddGestureSequence_140CCE1B0(u8* entity, int sequ
     return layer;
 }
 
-// @decomp va=0x140ccec50 symbol=RestartGesture_140CCEC50 status=matched name=sub_140ccec50 subsys=server_and_world
+// @decomp va=0x140ccec50 symbol=RestartGesture_140CCEC50 status=cleaned name=RestartGesture subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RestartGesture_140CCEC50(u8* entity, int activity, bool, bool, int priority)
 {
     int layer = FindGesture_140CCEBD0(entity, activity);

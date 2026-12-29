@@ -1,3 +1,4 @@
+// Server CServerGameDLL update triplet handler.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -34,7 +35,7 @@ static FORCEINLINE void Set(u8* self, int offset, T value)
 extern "C" int g_Count_165C56478;
 extern "C" u8** g_Entities_165C56460;
 
-// @decomp va=0x140d575e0 symbol=ServerGameDLL_UpdateTriplet_140D575E0 status=matched name=CServerGameDLL::vfunc_47 subsys=server_and_world
+// @decomp va=0x140d575e0 symbol=ServerGameDLL_UpdateTriplet_140D575E0 status=cleaned name=CServerGameDLL::UpdateTriplet subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ServerGameDLL_UpdateTriplet_140D575E0(void*, int index, int x, int y, int z)
 {
     if (index < 0 || index >= g_Count_165C56478)

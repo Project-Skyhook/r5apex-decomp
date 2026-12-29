@@ -1,3 +1,4 @@
+// Source Engine: Client and server queries for weapon primary ammo maximum capacity.
 #include "tier0/platform.h"
 
 namespace WeaponAmmo
@@ -35,7 +36,7 @@ extern "C" bool Validate_14101DD90(u8*, int, const char*);
 }
 using namespace WeaponAmmo;
 
-// @decomp va=0x140a5a9f0 symbol=GetWeaponPrimaryAmmoCountMax_140A5A9F0 status=matched name=sub_140a5a9f0 subsys=weapons_and_combat
+// @decomp va=0x140a5a9f0 symbol=GetWeaponPrimaryAmmoCountMax_140A5A9F0 status=cleaned name=Client_GetWeaponPrimaryAmmoCountMax subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int GetWeaponPrimaryAmmoCountMax_140A5A9F0(u8* weapon, int type)
 {
     if (!Validate_140A5A950(weapon, type, "GetWeaponPrimaryAmmoCountMax"))
@@ -54,7 +55,7 @@ extern "C" DECOMP_NOINLINE int GetWeaponPrimaryAmmoCountMax_140A5A9F0(u8* weapon
     return result;
 }
 
-// @decomp va=0x14101de20 symbol=GetWeaponPrimaryAmmoCountMax_14101DE20 status=matched name=sub_14101de20 subsys=weapons_and_combat
+// @decomp va=0x14101de20 symbol=GetWeaponPrimaryAmmoCountMax_14101DE20 status=cleaned name=Server_GetWeaponPrimaryAmmoCountMax subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int GetWeaponPrimaryAmmoCountMax_14101DE20(u8* weapon, int type)
 {
     if (!Validate_14101DD90(weapon, type, "GetWeaponPrimaryAmmoCountMax"))

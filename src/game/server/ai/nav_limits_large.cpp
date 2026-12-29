@@ -1,3 +1,4 @@
+// Server AI slot release and jump limit check helpers.
 #include "tier0/platform.h"
 #include <immintrin.h>
 
@@ -23,7 +24,7 @@ extern void Reset_140EC8B00(Entity*, float);
 }
 using namespace NavigationQueries;
 
-// @decomp va=0x140ec8d90 symbol=AI_ReleaseSlot_140EC8D90 status=matched name=sub_140ec8d90 subsys=ai_and_nav
+// @decomp va=0x140ec8d90 symbol=AI_ReleaseSlot_140EC8D90 status=cleaned name=AI_ReleaseSlot subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ReleaseSlot_140EC8D90(Entity* self, float delay)
 {
     int index = self->slot;
@@ -44,7 +45,7 @@ extern "C" DECOMP_NOINLINE void AI_ReleaseSlot_140EC8D90(Entity* self, float del
         Reset_140EC8B00(self, 0.0f);
 }
 
-// @decomp va=0x140ec3870 symbol=AI_CheckJumpLimits_140EC3870 status=matched name=shared_vfunc_ec3870 subsys=ai_and_nav
+// @decomp va=0x140ec3870 symbol=AI_CheckJumpLimits_140EC3870 status=cleaned name=AI_CheckJumpLimits subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_CheckJumpLimits_140EC3870(Entity*, const Vector& start, const Vector& apex,
     const Vector& end, float rise, float drop, float distance)
 {

@@ -1,3 +1,4 @@
+// Source Engine: Filters incoming keyboard/input events through registered callbacks.
 #include "tier0/platform.h"
 
 namespace
@@ -22,7 +23,7 @@ struct InputCallbacks
 extern "C" InputCallbacks g_callbacks_141741310;
 extern "C" bool CheckKey_1402420E0(int);
 
-// @decomp va=0x1402423d0 symbol=FilterInputEvent_1402423D0 status=matched name=sub_1402423d0 subsys=engine_core
+// @decomp va=0x1402423d0 symbol=FilterInputEvent_1402423D0 status=cleaned name=FilterInputEvent subsys=engine_core
 extern "C" DECOMP_NOINLINE bool FilterInputEvent_1402423D0(InputEvent* event)
 {
     int key = event->key;

@@ -1,3 +1,4 @@
+// Server CServerGameDLL script precompilation handler.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -54,7 +55,7 @@ extern "C" void QueueJob_14045A9D0(byte, u32);
 extern "C" void SignalQueue_14045A700(byte, int);
 }
 
-// @decomp va=0x140d55f40 symbol=Server_PrecompileScripts status=matched name=CServerGameDLL::vfunc_2 subsys=server_and_world
+// @decomp va=0x140d55f40 symbol=Server_PrecompileScripts status=cleaned name=CServerGameDLL::PrecompileScripts subsys=server_and_world
 extern "C" unsigned Server_PrecompileScripts()
 {
     InitScripts_140E496C0();

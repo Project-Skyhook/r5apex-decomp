@@ -1,3 +1,4 @@
+// Source Engine tier1: Put implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -46,7 +47,7 @@ struct Buffer
 }
 extern "C" void* Copy_14119E100(void*, const void*, size_t);
 
-// @decomp va=0x14047ec90 symbol=Put_14047EC90 status=matched name=sub_14047ec90 subsys=engine_core
+// @decomp va=0x14047ec90 symbol=Put_14047EC90 status=cleaned name=Put subsys=engine_core
 extern "C" DECOMP_NOINLINE void Put_14047EC90(Buffer* b, const void* data, ptrdiff_t size)
 {
     if (size && b->CheckPut(size))

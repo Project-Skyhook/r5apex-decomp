@@ -1,3 +1,4 @@
+// Server linked entity chain flag setter and weapon event mapper.
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -43,7 +44,7 @@ struct Entity { Methods* methods; };
 }
 using namespace LinkedEntity;
 
-// @decomp va=0x140ccb7c0 symbol=SetChainFlag status=matched name=sub_140ccb7c0 subsys=server_and_world
+// @decomp va=0x140ccb7c0 symbol=SetChainFlag status=cleaned name=SetChainFlag subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetChainFlag(u8* entity)
 {
     do
@@ -56,7 +57,7 @@ extern "C" DECOMP_NOINLINE void SetChainFlag(u8* entity)
     } while (entity);
 }
 
-// @decomp va=0x140cd5ba0 symbol=MapWeaponEvent status=matched name=sub_140cd5ba0 subsys=server_and_world
+// @decomp va=0x140cd5ba0 symbol=MapWeaponEvent status=cleaned name=MapWeaponEvent subsys=server_and_world
 extern "C" DECOMP_NOINLINE int MapWeaponEvent(Entity* self, void*, int event)
 {
     Entity* weapon = Resolve<false>(self->methods->inventory(self)[17]);

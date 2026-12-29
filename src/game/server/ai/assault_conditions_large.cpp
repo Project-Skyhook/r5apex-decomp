@@ -1,3 +1,4 @@
+// Server CAI_AssaultBehavior condition gathering helper.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -29,7 +30,7 @@ extern bool Arrived_140EE10F0(Behavior*);
 }
 using namespace AISquad;
 
-// @decomp va=0x140ee1430 symbol=AI_AssaultConditions_140EE1430 status=matched name=CAI_AssaultBehavior::vfunc_20 subsys=ai_and_nav
+// @decomp va=0x140ee1430 symbol=AI_AssaultConditions_140EE1430 status=cleaned name=CAI_AssaultBehavior::AssaultConditions subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_AssaultConditions_140EE1430(Behavior* self)
 {
     auto npc = self->owner;

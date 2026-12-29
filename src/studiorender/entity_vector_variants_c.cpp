@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Entity and actor motion vector accessors
 #include "tier0/platform.h"
 
 struct EntityVector
@@ -16,7 +17,7 @@ struct AIActorMotion
     EntityVector GetVector();
 };
 
-// @decomp va=0x1407d4b30 symbol=?GetVectorSum@EntityMotion@@QEAA?AUEntityVector@@XZ status=matched name=shared_vfunc_7d4b30 subsys=animation
+// @decomp va=0x1407d4b30 symbol=?GetVectorSum@EntityMotion@@QEAA?AUEntityVector@@XZ status=cleaned name=EntityMotion::GetVectorSum subsys=animation
 DECOMP_NOINLINE EntityVector EntityMotion::GetVectorSum()
 {
     auto* self = reinterpret_cast<u8*>(this);
@@ -31,7 +32,7 @@ DECOMP_NOINLINE EntityVector EntityMotion::GetVectorSum()
 
 extern "C" void AI_UpdateVector_140E830F0(u8*);
 
-// @decomp va=0x140e840e0 symbol=?GetVector@AIActorMotion@@QEAA?AUEntityVector@@XZ status=matched name=shared_vfunc_e840e0 subsys=ai_and_nav
+// @decomp va=0x140e840e0 symbol=?GetVector@AIActorMotion@@QEAA?AUEntityVector@@XZ status=cleaned name=AIActorMotion::GetVector subsys=ai_and_nav
 DECOMP_NOINLINE EntityVector AIActorMotion::GetVector()
 {
     auto* self = reinterpret_cast<u8*>(this);

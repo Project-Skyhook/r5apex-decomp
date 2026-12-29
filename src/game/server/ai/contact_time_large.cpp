@@ -1,3 +1,4 @@
+// Server AI contact timestamp query helper.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -12,7 +13,7 @@ extern byte Find_140F35900(Tree*, Entity* const&);
 }
 using namespace AIContactTime;
 
-// @decomp va=0x140f031b0 symbol=AI_GetContactTime_140F031B0 status=matched name=sub_140f031b0 subsys=ai_and_nav
+// @decomp va=0x140f031b0 symbol=AI_GetContactTime_140F031B0 status=cleaned name=AI_GetContactTime subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_GetContactTime_140F031B0(Memory* self, Entity* target, float* result)
 {
     auto key = target == reinterpret_cast<Entity*>(1) ? nullptr : target;

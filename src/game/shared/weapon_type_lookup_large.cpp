@@ -1,3 +1,4 @@
+// Source Engine: Maps a weapon type string to its enum index case-insensitively.
 #include "tier0/platform.h"
 
 namespace
@@ -41,7 +42,7 @@ static FORCEINLINE int Compare(const char* left, const char* right)
 }
 }
 
-// @decomp va=0x140f82e70 symbol=FindWeaponType_140F82E70 status=matched name=sub_140f82e70 subsys=weapons_and_combat
+// @decomp va=0x140f82e70 symbol=FindWeaponType_140F82E70 status=cleaned name=FindWeaponType subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int FindWeaponType_140F82E70(const char* name)
 {
     for (int i = 0; i < 20; ++i)

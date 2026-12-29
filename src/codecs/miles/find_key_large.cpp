@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_FindKey implementation.
 namespace
 {
 struct Entry
@@ -81,7 +82,7 @@ inline bool FindEntry(Table* table, const unsigned __int64& key, unsigned* outIn
 }
 }
 
-// @decomp va=0x1410525d0 symbol=Miles_FindKey_1410525D0 status=matched name=sub_1410525d0 subsys=audio_and_miles
+// @decomp va=0x1410525d0 symbol=Miles_FindKey_1410525D0 status=cleaned name=Miles_FindKey subsys=audio_and_miles
 extern "C" __declspec(noinline) int Miles_FindKey_1410525D0(Table* table, const unsigned __int64& key)
 {
     unsigned index;

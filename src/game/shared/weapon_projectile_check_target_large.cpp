@@ -1,3 +1,4 @@
+// Source Engine: Validates whether a projectile can target an entity given team and settings.
 #include "tier0/platform.h"
 
 namespace
@@ -24,7 +25,7 @@ static FORCEINLINE byte* Resolve(const unsigned& handle)
 
 }
 
-// @decomp va=0x1409e5990 symbol=Projectile_CheckTarget_1409E5990 status=matched name=shared_vfunc_9e5990 subsys=weapons_and_combat
+// @decomp va=0x1409e5990 symbol=Projectile_CheckTarget_1409E5990 status=cleaned name=Projectile_CheckTarget subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool Projectile_CheckTarget_1409E5990(byte* target, byte* owner, byte* settings, int mode)
 {
     if (mode == 2)

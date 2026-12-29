@@ -1,3 +1,4 @@
+// Source Engine tier1: CDataManager resource unlock and lock-breaking helpers.
 #include "tier0/platform.h"
 
 namespace DataManager
@@ -56,7 +57,7 @@ extern "C" void LinkBefore_140481700(Lists*, u16, u16, u16);
 }
 using namespace DataManager;
 
-// @decomp va=0x140471410 symbol=UnlockResource_140471410 status=matched name=sub_140471410 subsys=engine_core
+// @decomp va=0x140471410 symbol=UnlockResource_140471410 status=cleaned name=UnlockResource subsys=engine_core
 extern "C" DECOMP_NOINLINE int UnlockResource_140471410(Manager* m, size_t handle)
 {
     Guard guard(m);
@@ -75,7 +76,7 @@ extern "C" DECOMP_NOINLINE int UnlockResource_140471410(Manager* m, size_t handl
     return m->lists.entries[i].locks;
 }
 
-// @decomp va=0x1404715d0 symbol=BreakLock_1404715D0 status=matched name=sub_1404715d0 subsys=engine_core
+// @decomp va=0x1404715d0 symbol=BreakLock_1404715D0 status=cleaned name=BreakLock subsys=engine_core
 extern "C" DECOMP_NOINLINE int BreakLock_1404715D0(Manager* m, size_t handle)
 {
     Guard guard(m);

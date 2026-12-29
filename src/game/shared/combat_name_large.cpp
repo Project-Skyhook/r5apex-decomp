@@ -1,3 +1,4 @@
+// Source Engine: Looks up a combat record index by case-insensitive name.
 #include "tier0/platform.h"
 
 namespace
@@ -43,7 +44,7 @@ static FORCEINLINE int Compare(const char* left, const char* right)
 }
 }
 
-// @decomp va=0x140fbde60 symbol=FindCombatName_140FBDE60 status=matched name=sub_140fbde60 subsys=weapons_and_combat
+// @decomp va=0x140fbde60 symbol=FindCombatName_140FBDE60 status=cleaned name=FindCombatName subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int FindCombatName_140FBDE60(const char* name)
 {
     if (*name)

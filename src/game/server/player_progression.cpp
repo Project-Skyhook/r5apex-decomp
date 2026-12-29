@@ -1,3 +1,4 @@
+// Server persistent player XP lookup and ranked play query.
 #include "tier0/platform.h"
 
 namespace PlayerProgression
@@ -19,7 +20,7 @@ extern "C" void Warning_140464C60(const char*, ...);
 }
 using namespace PlayerProgression;
 
-// @decomp va=0x140c61490 symbol=TryGetPlayerXP_140C61490 status=matched name=sub_140c61490 subsys=server_and_world
+// @decomp va=0x140c61490 symbol=TryGetPlayerXP_140C61490 status=cleaned name=TryGetPlayerXP subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool TryGetPlayerXP_140C61490(int client, int* xp)
 {
     Store* store = g_store_14D4EC388;
@@ -42,7 +43,7 @@ extern "C" DECOMP_NOINLINE bool TryGetPlayerXP_140C61490(int client, int* xp)
     return true;
 }
 
-// @decomp va=0x140c616d0 symbol=IsPlayingRanked_140C616D0 status=matched name=sub_140c616d0 subsys=server_and_world
+// @decomp va=0x140c616d0 symbol=IsPlayingRanked_140C616D0 status=cleaned name=IsPlayingRanked subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool IsPlayingRanked_140C616D0(int client)
 {
     if (!g_store_14D4EC388->methods->available(g_store_14D4EC388, client))

@@ -219,14 +219,14 @@ void MatSurf_Free3(void* p, u64 sz);
 
 extern "C" {
 
-// @decomp va=0x140536130 symbol=FontCharKey_Less status=matched name=FontCharKey_Less subsys=vgui_and_input
+// @decomp va=0x140536130 symbol=FontCharKey_Less status=cleaned name=FontCharKey_Less subsys=vgui_and_input
 bool FontCharKey_Less(const matsurf3::FontCharKey* a, const matsurf3::FontCharKey* b) {
     u64 ka = ((u64)a->m_nFont << 32) | a->m_wChar;
     u64 kb = ((u64)b->m_nFont << 32) | b->m_wChar;
     return ka < kb;
 }
 
-// @decomp va=0x14053cd60 symbol=CMatEmbeddedPanel_IsWithinTraverse status=matched name=CMatEmbeddedPanel::vfunc_7 subsys=vgui_and_input
+// @decomp va=0x14053cd60 symbol=CMatEmbeddedPanel_IsWithinTraverse status=cleaned name=CMatEmbeddedPanel::vfunc_7 subsys=vgui_and_input
 void* CMatEmbeddedPanel_IsWithinTraverse(
     matsurf3::IPanelEmbedded3* self, int x, int y, bool traversePopups) {
     void* res = Panel_IsWithinTraverse3(self, x, y, traversePopups);
@@ -236,7 +236,7 @@ void* CMatEmbeddedPanel_IsWithinTraverse(
     return res;
 }
 
-// @decomp va=0x140543750 symbol=CMatSystemSurface_GetRuiTextSize status=matched name=CMatSystemSurface::vfunc_95 subsys=vgui_and_input
+// @decomp va=0x140543750 symbol=CMatSystemSurface_GetRuiTextSize status=cleaned name=CMatSystemSurface::vfunc_95 subsys=vgui_and_input
 void CMatSystemSurface_GetRuiTextSize(
     void* self, u16 ruiFont, const u16* text, int fontSize, bool proportional, int* outW, int* outH) {
     if (!ruiFont) {
@@ -259,7 +259,7 @@ void CMatSystemSurface_GetRuiTextSize(
 
 void CMatSystemSurface_DrawTextV98_3(void* self, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8);
 
-// @decomp va=0x140543a70 symbol=CMatSystemSurface_DrawText98 status=matched name=CMatSystemSurface::vfunc_98 subsys=vgui_and_input
+// @decomp va=0x140543a70 symbol=CMatSystemSurface_DrawText98 status=cleaned name=CMatSystemSurface::vfunc_98 subsys=vgui_and_input
 void CMatSystemSurface_DrawText98(void* self, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, ...) {
     va_list ap;
     va_start(ap, a7);

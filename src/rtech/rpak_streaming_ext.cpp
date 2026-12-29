@@ -218,7 +218,7 @@ extern "C" uint8 g_FsAsyncCondVar[8];
 // Verified Existing Matches (539 B)
 // ============================================================================
 
-// @decomp va=0x1403b4710 symbol=MatBuf_UploadD3D status=matched name=sub_1403b4710 subsys=files_and_rpak
+// @decomp va=0x1403b4710 symbol=MatBuf_UploadD3D status=cleaned name=MatBuf_UploadD3D subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void MatBuf_UploadD3D(MatBufObj* self, const void* src, size_t size)
 {
     {
@@ -229,7 +229,7 @@ extern "C" DECOMP_NOINLINE void MatBuf_UploadD3D(MatBufObj* self, const void* sr
     g_pD3DContext->Unmap(self->m_pResource, 0);
 }
 
-// @decomp va=0x1403a6540 symbol=CLocalize_ConstructString status=matched name=CLocalize::vfunc_18 subsys=files_and_rpak
+// @decomp va=0x1403a6540 symbol=CLocalize_ConstructString status=cleaned name=CLocalize::vfunc_18 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CLocalize_ConstructString(
     void* self, uint16* dst, int32 maxBytes, const char* token, void* args)
 {
@@ -244,7 +244,7 @@ extern "C" DECOMP_NOINLINE void CLocalize_ConstructString(
     dst[maxChars - 1] = 0;
 }
 
-// @decomp va=0x1403b4390 symbol=CMaterialGlue_CheckFlag status=matched name=CMaterialGlue::vfunc_43 subsys=files_and_rpak
+// @decomp va=0x1403b4390 symbol=CMaterialGlue_CheckFlag status=cleaned name=CMaterialGlue::vfunc_43 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool CMaterialGlue_CheckFlag(MaterialGlueCheckObj* self, int32 flagType)
 {
     switch (flagType)
@@ -260,7 +260,7 @@ extern "C" DECOMP_NOINLINE bool CMaterialGlue_CheckFlag(MaterialGlueCheckObj* se
     }
 }
 
-// @decomp va=0x1403a3fe0 symbol=CLocalize_NotifyListeners status=matched name=sub_1403a3fe0 subsys=files_and_rpak
+// @decomp va=0x1403a3fe0 symbol=CLocalize_NotifyListeners status=cleaned name=CLocalize_NotifyListeners subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CLocalize_NotifyListeners(LocalizeListenerObj* self)
 {
     if (self->m_bDefer)
@@ -288,7 +288,7 @@ extern "C" DECOMP_NOINLINE void CLocalize_NotifyListeners(LocalizeListenerObj* s
 // Large Straight-Line files_and_rpak Functions
 // ============================================================================
 
-// @decomp va=0x14039e040 symbol=ImeTextStore_SwapBuffer status=matched name=ImeTextStore::vfunc_18 subsys=files_and_rpak
+// @decomp va=0x14039e040 symbol=ImeTextStore_SwapBuffer status=cleaned name=ImeTextStore::vfunc_18 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ImeTextStore_SwapBuffer(uint8* self)
 {
     uint8 oldIdx = self[0x17E9];
@@ -557,7 +557,7 @@ extern "C" uint8 g_MatEndFrameTag;
 extern "C" void __fastcall MatEndFrame_CmdA();
 extern "C" void __fastcall MatEndFrame_CmdB();
 
-// @decomp va=0x1403ba590 symbol=MatSys_UpdateCullState status=matched name=sub_1403ba590 subsys=files_and_rpak
+// @decomp va=0x1403ba590 symbol=MatSys_UpdateCullState status=cleaned name=MatSys_UpdateCullState subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void MatSys_UpdateCullState()
 {
     MatCullDesc60 desc;
@@ -580,7 +580,7 @@ extern "C" DECOMP_NOINLINE void MatSys_UpdateCullState()
     g_pMatCullMgr->SetCullState188(&desc);
 }
 
-// @decomp va=0x14039f250 symbol=CInputSystem_ButtonCodeToString status=matched name=CInputSystem::vfunc_25 subsys=files_and_rpak
+// @decomp va=0x14039f250 symbol=CInputSystem_ButtonCodeToString status=cleaned name=CInputSystem::vfunc_25 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE const char* CInputSystem_ButtonCodeToString(void* self, int32 code)
 {
     (void)self;
@@ -765,20 +765,20 @@ extern "C" void __fastcall BatchF_ImeRelease(uint8* self);
 extern "C" void __fastcall BatchF_ImeQI(uint8* self, void* riid, void** ppv);
 extern "C" int32 __fastcall BatchF_WndProcDirect(void* a, void* hwnd, uint32 msg, uint64 wp, int64 lp);
 
-// @decomp va=0x1403925b0 symbol=CZip_AddFileToZip status=matched name=CZip::vfunc_9 subsys=files_and_rpak
+// @decomp va=0x1403925b0 symbol=CZip_AddFileToZip status=cleaned name=CZip::vfunc_9 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CZip_AddFileToZip(uint8* self, void* a, void* b, int32 c, uint8 d)
 {
     BatchF_ZipAddFile(self + 8, a, b, c, d);
 }
 
-// @decomp va=0x14039ca10 symbol=ImeTextStore_HasLockFlags status=matched name=ImeTextStore::vfunc_6 subsys=files_and_rpak
+// @decomp va=0x14039ca10 symbol=ImeTextStore_HasLockFlags status=cleaned name=ImeTextStore::vfunc_6 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool ImeTextStore_HasLockFlags(const uint8* self)
 {
     uint16 v = *reinterpret_cast<const uint16*>(self + 0x17E4);
     return (static_cast<uint16>(v - 0x0404u) & 0xFBFFu) == 0;
 }
 
-// @decomp va=0x14039d200 symbol=ImeTextStore_SetActiveContext status=matched name=ImeTextStore::vfunc_4 subsys=files_and_rpak
+// @decomp va=0x14039d200 symbol=ImeTextStore_SetActiveContext status=cleaned name=ImeTextStore::vfunc_4 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int32 ImeTextStore_SetActiveContext(uint8* self, void* ctx)
 {
     if (ctx != *reinterpret_cast<void**>(self + 0x50))
@@ -786,13 +786,13 @@ extern "C" DECOMP_NOINLINE int32 ImeTextStore_SetActiveContext(uint8* self, void
     return 0;
 }
 
-// @decomp va=0x14039ef90 symbol=CInputSystem_WndProcThunk status=matched name=sub_14039ef90 subsys=files_and_rpak
+// @decomp va=0x14039ef90 symbol=CInputSystem_WndProcThunk status=cleaned name=CInputSystem_WndProcThunk subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int32 CInputSystem_WndProcThunk(void* hWnd, uint32 msg, uint64 wParam, int64 lParam)
 {
     return BatchF_WndProcDirect(hWnd, hWnd, msg, wParam, lParam);
 }
 
-// @decomp va=0x1403adfd0 symbol=CMaterial_GetDefaultUVs status=matched name=CMaterial::vfunc_9 subsys=files_and_rpak
+// @decomp va=0x1403adfd0 symbol=CMaterial_GetDefaultUVs status=cleaned name=CMaterial::vfunc_9 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterial_GetDefaultUVs(void* self, float* outMin, float* outMax)
 {
     (void)self;
@@ -917,7 +917,7 @@ static __forceinline bool BatchI_IsAbsPath(const char* p)
     return p[1] == ':' || p[0] == '/' || p[0] == '\\';
 }
 
-// @decomp va=0x1403b4c30 symbol=CMaterial_ReleaseShaderSlots status=matched name=sub_1403b4c30 subsys=files_and_rpak
+// @decomp va=0x1403b4c30 symbol=CMaterial_ReleaseShaderSlots status=cleaned name=CMaterial_ReleaseShaderSlots subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterial_ReleaseShaderSlots(uint8* self)
 {
     if (g_pBatchI_MatMgr78 && (*reinterpret_cast<uint32*>(self + 0x88) & 0x800u))

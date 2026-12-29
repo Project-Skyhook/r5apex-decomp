@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_RegisterTableType implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -18,7 +19,7 @@ static FORCEINLINE void Release(Value& value)
 }
 }
 
-// @decomp va=0x141063790 symbol=Miles_RegisterTableType_141063790 status=matched name=sub_141063790 subsys=audio_and_miles
+// @decomp va=0x141063790 symbol=Miles_RegisterTableType_141063790 status=cleaned name=Miles_RegisterTableType subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_RegisterTableType_141063790(VM* vm, const char* name, void* type)
 {
     // The input is consumed before the key is constructed in the same storage.

@@ -1,3 +1,4 @@
+// Server AI activity layer removal helper.
 namespace AIActivity
 {
 struct ModelInfo
@@ -23,7 +24,7 @@ extern void RemoveLayer_140CCED40(NPC*, int, float, float);
 }
 using namespace AIActivity;
 
-// @decomp va=0x140eb9b60 symbol=AI_RemoveActivityLayer_140EB9B60 status=matched name=sub_140eb9b60 subsys=ai_and_nav
+// @decomp va=0x140eb9b60 symbol=AI_RemoveActivityLayer_140EB9B60 status=cleaned name=AI_RemoveActivityLayer subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_RemoveActivityLayer_140EB9B60(NPC* self, const char* name)
 {
     int index = self->modelIndex;

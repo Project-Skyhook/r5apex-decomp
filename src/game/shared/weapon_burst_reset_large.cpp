@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Resets the networked weapon burst timer state.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -36,7 +37,7 @@ extern "C" void SetAttackTime_140E85E50(u8*, float);
 }
 using namespace WeaponBurst;
 
-// @decomp va=0x141004970 symbol=Weapon_ResetBurstTime_141004970 status=matched name=sub_141004970 subsys=weapons_and_combat
+// @decomp va=0x141004970 symbol=Weapon_ResetBurstTime_141004970 status=cleaned name=Weapon_ResetBurstTime subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_ResetBurstTime_141004970(u8* self)
 {
     float first = Field<float>(self, 0x11f8);

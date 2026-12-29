@@ -1,3 +1,4 @@
+// Source Engine: Lazily initializes and returns the 512-page SList memory pool.
 #include "tier0/platform.h"
 #include <new>
 
@@ -49,7 +50,7 @@ extern "C" byte g_Storage_16A185F30[sizeof(Pool)];
 }
 using namespace PagePool512;
 
-// @decomp va=0x14045f1b0 symbol=GetPool_14045F1B0 status=matched name=sub_14045f1b0 subsys=engine_core
+// @decomp va=0x14045f1b0 symbol=GetPool_14045F1B0 status=cleaned name=GetPagePool_512 subsys=engine_core
 extern "C" DECOMP_NOINLINE Pool* GetPool_14045F1B0()
 {
     if (!g_Pool_1696CC590)

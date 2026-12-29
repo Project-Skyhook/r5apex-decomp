@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine: Registers leech script functions with the script VM.
 #include "tier0/platform.h"
 
 namespace CombatScript
@@ -45,7 +46,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x1409d9910 symbol=Leech_RegisterScriptFunctions_1409D9910 status=matched name=sub_1409d9910 subsys=weapons_and_combat
+// @decomp va=0x1409d9910 symbol=Leech_RegisterScriptFunctions_1409D9910 status=cleaned name=Leech_RegisterScriptFunctions subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Leech_RegisterScriptFunctions_1409D9910(void* vm)
 {
     using namespace CombatScript;

@@ -1,3 +1,4 @@
+// Server template entity deletion helper.
 #include <string.h>
 
 namespace
@@ -30,7 +31,7 @@ static __forceinline Allocator* Memory()
     return g_Allocator_14D40B538;
 }
 
-// @decomp va=0x140e1a130 symbol=DeleteTemplate_140E1A130 status=matched name=sub_140e1a130 subsys=server_and_world
+// @decomp va=0x140e1a130 symbol=DeleteTemplate_140E1A130 status=cleaned name=DeleteTemplate subsys=server_and_world
 extern "C" void DeleteTemplate_140E1A130(Template* item)
 {
     Memory()->Free(item->name);

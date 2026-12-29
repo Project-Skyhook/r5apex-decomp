@@ -1,4 +1,5 @@
 // @decomp-flags /volatile:iso
+// Squirrel compiler break resolution and jump patching helpers
 #include "vscript/script_numeric.h"
 
 namespace SQJump
@@ -27,7 +28,7 @@ struct Jumps { int n; u32 indexes[1]; };
 }
 using namespace SQJump;
 
-// @decomp va=0x141078c90 symbol=SQ_ResolveBreaks_141078C90 status=matched name=sub_141078c90 subsys=audio_and_miles
+// @decomp va=0x141078c90 symbol=SQ_ResolveBreaks_141078C90 status=cleaned name=SQ_ResolveBreaks subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void SQ_ResolveBreaks_141078C90(Compiler* self, State* state, int n)
 {
     while (n-- > 0)
@@ -39,7 +40,7 @@ extern "C" DECOMP_NOINLINE void SQ_ResolveBreaks_141078C90(Compiler* self, State
     }
 }
 
-// @decomp va=0x14107e960 symbol=SQ_PatchJumps_14107E960 status=matched name=sub_14107e960 subsys=audio_and_miles
+// @decomp va=0x14107e960 symbol=SQ_PatchJumps_14107E960 status=cleaned name=SQ_PatchJumps subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void SQ_PatchJumps_14107E960(Compiler* self, Jumps* jumps, int dest)
 {
     for (int i = 0, n = jumps->n; i < n; ++i)

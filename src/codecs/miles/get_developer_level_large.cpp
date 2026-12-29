@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine vscript (codecs/miles): Miles_GetDeveloperLevel implementation.
 
 namespace
 {
@@ -54,7 +55,7 @@ struct ConVarRef
 using namespace ScriptNumeric;
 extern "C" int Miles_DeveloperLevel_141053A40();
 
-// @decomp va=0x141053b20 symbol=Miles_GetDeveloperLevel_141053B20 status=matched name=sub_141053b20 subsys=audio_and_miles
+// @decomp va=0x141053b20 symbol=Miles_GetDeveloperLevel_141053B20 status=cleaned name=Miles_GetDeveloperLevel subsys=audio_and_miles
 extern "C" __declspec(noinline) int Miles_GetDeveloperLevel_141053B20(VM* vm)
 {
     static ConVarRef developer("developer");

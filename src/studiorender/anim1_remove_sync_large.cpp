@@ -1,3 +1,4 @@
+// Prop animation synchronization removal helper
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -38,7 +39,7 @@ extern "C" byte g_EntityUpdateLists_167F60940[];
 extern "C" void Free_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x1407ce100 symbol=RemovePropAnimSync_1407CE100 status=matched name=sub_1407ce100 subsys=animation
+// @decomp va=0x1407ce100 symbol=RemovePropAnimSync_1407CE100 status=cleaned name=RemovePropAnimSync subsys=animation
 extern "C" DECOMP_NOINLINE void RemovePropAnimSync_1407CE100(Entity* self, int index)
 {
     Free_14117FCF0(self->sync[index], sizeof(CycleSync));

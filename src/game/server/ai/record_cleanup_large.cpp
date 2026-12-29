@@ -1,3 +1,4 @@
+// Server AI navigation point and record cleanup helpers.
 #include "tier0/platform.h"
 
 namespace AICleanup
@@ -45,7 +46,7 @@ struct Records
 }
 using namespace AICleanup;
 
-// @decomp va=0x140f35e10 symbol=AI_FreePoints_140F35E10 status=matched name=sub_140f35e10 subsys=ai_and_nav
+// @decomp va=0x140f35e10 symbol=AI_FreePoints_140F35E10 status=cleaned name=AI_FreePoints subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_FreePoints_140F35E10()
 {
     auto& points = points_165DB18D0;
@@ -63,7 +64,7 @@ extern "C" DECOMP_NOINLINE void AI_FreePoints_140F35E10()
     }
 }
 
-// @decomp va=0x140f3fec0 symbol=AI_ClearRecords_140F3FEC0 status=matched name=sub_140f3fec0 subsys=ai_and_nav
+// @decomp va=0x140f3fec0 symbol=AI_ClearRecords_140F3FEC0 status=cleaned name=AI_ClearRecords subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ClearRecords_140F3FEC0(Records* self)
 {
     for (s64 i = self->count - 1; i >= 0; --i)

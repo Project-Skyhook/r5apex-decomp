@@ -1,3 +1,4 @@
+// Source Engine: Generates a temporary filename path for CScriptLib (vfunc_3).
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -29,7 +30,7 @@ extern "C" char* TempName_1411BB5BC(const char*, const char*);
 extern "C" int Format_14047CBE0(char*, size_t, const char*, ...);
 }
 
-// @decomp va=0x1401e1920 symbol=ScriptTempFileName_1401E1920 status=matched name=CScriptLib::vfunc_3 subsys=engine_core
+// @decomp va=0x1401e1920 symbol=ScriptTempFileName_1401E1920 status=cleaned name=CScriptLib::vfunc_3 subsys=engine_core
 extern "C" DECOMP_NOINLINE char* ScriptTempFileName_1401E1920(void*, const char* dir, char* path, int length)
 {
     char* name = TempName_1411BB5BC(dir, "mgd_");

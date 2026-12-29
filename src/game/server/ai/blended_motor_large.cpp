@@ -1,3 +1,4 @@
+// Server CAI_BlendedMotor movement start handler.
 // @decomp-flags /volatile:iso
 #include "tier0/platform.h"
 
@@ -36,7 +37,7 @@ static FORCEINLINE void ResetLayer(NPC* npc, int index)
 }
 using namespace AIMotorLayers;
 
-// @decomp va=0x140ef0210 symbol=AI_StartMotor_140EF0210 status=matched name=CAI_BlendedMotor::vfunc_7 subsys=ai_and_nav
+// @decomp va=0x140ef0210 symbol=AI_StartMotor_140EF0210 status=cleaned name=CAI_BlendedMotor::StartMotor subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_StartMotor_140EF0210(Motor* self, void* sequence)
 {
     if (self->first != -1)

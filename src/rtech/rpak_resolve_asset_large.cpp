@@ -1,3 +1,4 @@
+// RPak asset relation processing and dependency resolution routine
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -42,7 +43,7 @@ extern "C" void PublishAsset_14043D0B0(Binding*, u64, LoadedAsset*, void*, void*
 extern "C" void ResolveDependencies_14043CDF0(PakFile*, PakAsset*);
 }
 
-// @decomp va=0x14043d150 symbol=Pak_ResolveAsset_14043D150 status=matched name=Pak_ProcessAssetRelationsAndResolveDependencies subsys=files_and_rpak
+// @decomp va=0x14043d150 symbol=Pak_ResolveAsset_14043D150 status=cleaned name=Pak_ProcessAssetRelationsAndResolveDependencies subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Pak_ResolveAsset_14043D150(PakFile* pak, PakAsset* asset, u32 index, u32 binding)
 {
     ProcessRelations_14043CCA0(pak, asset, index, binding);

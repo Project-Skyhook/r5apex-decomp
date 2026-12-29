@@ -1,3 +1,4 @@
+// Source Engine: Invokes the proxy callback for a decoded vector property.
 #include "tier0/platform.h"
 
 #include <xmmintrin.h>
@@ -53,7 +54,7 @@ FORCEINLINE void Decode(DecodeContext* context, Property* property, void* reader
 }
 }
 
-// @decomp va=0x140217270 symbol=DecodeVectorProxy_140217270 status=matched name=sub_140217270 subsys=engine_core
+// @decomp va=0x140217270 symbol=DecodeVectorProxy_140217270 status=cleaned name=DecodeVectorProxy subsys=engine_core
 
 extern "C" DECOMP_NOINLINE void DecodeVectorProxy_140217270(DecodeContext* context)
 {

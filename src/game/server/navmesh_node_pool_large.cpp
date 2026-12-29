@@ -1,3 +1,4 @@
+// Server navmesh node pool lookup helper.
 #include "tier0/platform.h"
 
 namespace
@@ -30,7 +31,7 @@ static FORCEINLINE unsigned Hash(unsigned id)
 }
 }
 
-// @decomp va=0x140f4d690 symbol=GetNode_140F4D690 status=matched name=dtNodePool__getPool subsys=server_and_world
+// @decomp va=0x140f4d690 symbol=GetNode_140F4D690 status=cleaned name=dtNodePool::GetPool subsys=server_and_world
 extern "C" DECOMP_NOINLINE Node* GetNode_140F4D690(Pool* pool, unsigned id, byte state)
 {
     unsigned bucket = Hash(id) & (pool->hashSize - 1);

@@ -2247,7 +2247,7 @@ static __forceinline s32 Phys2_VsnprintfImpl(char* buf, u64 count, const char* f
 // Already Matched in Batch 1 (6 functions)
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1405499b0 symbol=CMatSystemSurface_vfunc176 status=matched name=CMatSystemSurface::vfunc_176 subsys=physics
+// @decomp va=0x1405499b0 symbol=CMatSystemSurface_vfunc176 status=cleaned name=CMatSystemSurface::vfunc_176 subsys=physics
 extern "C" DECOMP_NOINLINE void* CMatSystemSurface_vfunc176()
 {
     IVirtual38* pRes = ((IVirtual38*)g_SurfObj38)->Get38();
@@ -2256,7 +2256,7 @@ extern "C" DECOMP_NOINLINE void* CMatSystemSurface_vfunc176()
     return pRes->Get38();
 }
 
-// @decomp va=0x1405444d0 symbol=CMatSystemSurface_vfunc162 status=matched name=CMatSystemSurface::vfunc_162 subsys=physics
+// @decomp va=0x1405444d0 symbol=CMatSystemSurface_vfunc162 status=cleaned name=CMatSystemSurface::vfunc_162 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_vfunc162()
 {
     const char* pszVal;
@@ -2273,7 +2273,7 @@ extern "C" DECOMP_NOINLINE void CMatSystemSurface_vfunc162()
     g_pfn5444d0(pszVal, pszVal);
 }
 
-// @decomp va=0x1405bade0 symbol=CHLClient_vfunc74 status=matched name=CHLClient::vfunc_74 subsys=physics
+// @decomp va=0x1405bade0 symbol=CHLClient_vfunc74 status=cleaned name=CHLClient::vfunc_74 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_vfunc74(void* pThis, f32 flVal)
 {
     (void)pThis;
@@ -2281,7 +2281,7 @@ extern "C" DECOMP_NOINLINE void CHLClient_vfunc74(void* pThis, f32 flVal)
     ((IVirtualChl*)g_ChlObj)->CallB0(flVal);
 }
 
-// @decomp va=0x1405ba310 symbol=CHLClient_vfunc5 status=matched name=CHLClient::vfunc_5 subsys=physics
+// @decomp va=0x1405ba310 symbol=CHLClient_vfunc5 status=cleaned name=CHLClient::vfunc_5 subsys=physics
 extern "C" DECOMP_NOINLINE void CHLClient_vfunc5()
 {
     s32 count = g_nChl5Count;
@@ -2289,7 +2289,7 @@ extern "C" DECOMP_NOINLINE void CHLClient_vfunc5()
         Phys2_Sub3cc3b0(g_ppChl5Items[i]);
 }
 
-// @decomp va=0x1405ab8d0 symbol=Phys2_Sub5ab8d0 status=matched name=Phys2_Sub5ab8d0 subsys=physics
+// @decomp va=0x1405ab8d0 symbol=Phys2_Sub5ab8d0 status=cleaned name=Phys2_Sub5ab8d0 subsys=physics
 extern "C" DECOMP_NOINLINE void Phys2_Sub5ab8d0(Sub5ab8d0Obj* pThis, u32 nKey, f32 flVal)
 {
     if (nKey + 0x6000000u <= 0xFFFFFFu)
@@ -2304,7 +2304,7 @@ extern "C" DECOMP_NOINLINE void Phys2_Sub5ab8d0(Sub5ab8d0Obj* pThis, u32 nKey, f
     }
 }
 
-// @decomp va=0x1405bb210 symbol=CHLClient_vfunc39 status=matched name=CHLClient::vfunc_39 subsys=physics
+// @decomp va=0x1405bb210 symbol=CHLClient_vfunc39 status=cleaned name=CHLClient::vfunc_39 subsys=physics
 extern "C" DECOMP_NOINLINE const char* CHLClient_vfunc39(void* pThis, s32 nId)
 {
     (void)pThis;
@@ -2326,7 +2326,7 @@ extern "C" DECOMP_NOINLINE const char* CHLClient_vfunc39(void* pThis, s32 nId)
 // Batch 1 Near-Matches Fixed
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x14059e780 symbol=CProcessPipeRead_GetNumBytesAvailable status=matched name=CProcessPipeRead::GetNumBytesAvailable subsys=physics
+// @decomp va=0x14059e780 symbol=CProcessPipeRead_GetNumBytesAvailable status=cleaned name=CProcessPipeRead::GetNumBytesAvailable subsys=physics
 extern "C" DECOMP_NOINLINE s64 CProcessPipeRead_GetNumBytesAvailable(PipeReadObj2* pThis)
 {
     u64 nAvail = 0;
@@ -2340,7 +2340,7 @@ extern "C" DECOMP_NOINLINE s64 CProcessPipeRead_GetNumBytesAvailable(PipeReadObj
     return pThis->m_nBuffered38 + (s64)nAvail;
 }
 
-// @decomp va=0x140545020 symbol=CMatSystemSurface_vfunc135 status=matched name=CMatSystemSurface::vfunc_135 subsys=physics
+// @decomp va=0x140545020 symbol=CMatSystemSurface_vfunc135 status=cleaned name=CMatSystemSurface::vfunc_135 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_vfunc135(CMatSurfObj2* pThis, SurfDrawCharParam* pParam)
 {
     if (!pParam->m_bDraw2E)
@@ -2367,7 +2367,7 @@ extern "C" DECOMP_NOINLINE void CMatSystemSurface_vfunc135(CMatSurfObj2* pThis, 
     pThis->m_nTextY44 = nY;
 }
 
-// @decomp va=0x1405aa790 symbol=CColorCorrectionMgr_LevelShutdownPostEntity status=matched name=CColorCorrectionMgr::LevelShutdownPostEntity subsys=physics
+// @decomp va=0x1405aa790 symbol=CColorCorrectionMgr_LevelShutdownPostEntity status=cleaned name=CColorCorrectionMgr::LevelShutdownPostEntity subsys=physics
 extern "C" DECOMP_NOINLINE void CColorCorrectionMgr_LevelShutdownPostEntity(ColorCorrectionMgrObj* pThis)
 {
     pThis->m_nState210 = (u64)-1;
@@ -2385,7 +2385,7 @@ extern "C" DECOMP_NOINLINE void CColorCorrectionMgr_LevelShutdownPostEntity(Colo
     pThis->m_pHandle228 = nullptr;
 }
 
-// @decomp va=0x14059a980 symbol=Phys2_RBNextInorder status=matched name=Phys2_RBNextInorder subsys=physics
+// @decomp va=0x14059a980 symbol=Phys2_RBNextInorder status=cleaned name=Phys2_RBNextInorder subsys=physics
 extern "C" DECOMP_NOINLINE s32 Phys2_RBNextInorder(void* pTree, s32 nIdx)
 {
     s32 right = Phys2_RBNodeAt(pTree, nIdx)->m_nRight04;
@@ -2412,7 +2412,7 @@ extern "C" DECOMP_NOINLINE s32 Phys2_RBNextInorder(void* pTree, s32 nIdx)
 // Batch 3: High-Yield Physics / Surface / VTF / Cvar / Qhull / IVP Functions
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1405ace40 symbol=Phys2_HashLookup5ace40 status=matched name=Phys2_HashLookup5ace40 subsys=physics
+// @decomp va=0x1405ace40 symbol=Phys2_HashLookup5ace40 status=cleaned name=Phys2_HashLookup5ace40 subsys=physics
 extern "C" DECOMP_NOINLINE u64* Phys2_HashLookup5ace40(Obj5ace40* pObj, u64* pOut)
 {
     u64 key = pObj->m_nKeyD70;
@@ -2437,7 +2437,7 @@ extern "C" DECOMP_NOINLINE u64* Phys2_HashLookup5ace40(Obj5ace40* pObj, u64* pOu
     return pOut;
 }
 
-// @decomp va=0x1405894f0 symbol=Phys2_VPrintfLog status=matched name=Phys2_VPrintfLog subsys=physics
+// @decomp va=0x1405894f0 symbol=Phys2_VPrintfLog status=cleaned name=Phys2_VPrintfLog subsys=physics
 extern "C" DECOMP_NOINLINE void Phys2_VPrintfLog(IVirtLog00* pThis, s32 nLevel, const char* pszFmt, ...)
 {
     char buf[4096];
@@ -2448,7 +2448,7 @@ extern "C" DECOMP_NOINLINE void Phys2_VPrintfLog(IVirtLog00* pThis, s32 nLevel, 
     pThis->Log00(nLevel, buf);
 }
 
-// @decomp va=0x1405a8720 symbol=Phys2_AabbCenter5a8720 status=matched name=Phys2_AabbCenter5a8720 subsys=physics
+// @decomp va=0x1405a8720 symbol=Phys2_AabbCenter5a8720 status=cleaned name=Phys2_AabbCenter5a8720 subsys=physics
 extern "C" DECOMP_NOINLINE PhysVec3* Phys2_AabbCenter5a8720(Aabb5a8720* pThis, PhysVec3* pOut)
 {
     PhysVec3 mid;
@@ -2460,7 +2460,7 @@ extern "C" DECOMP_NOINLINE PhysVec3* Phys2_AabbCenter5a8720(Aabb5a8720* pThis, P
 }
 
 #pragma float_control(precise, on, push)
-// @decomp va=0x1405a80a0 symbol=Phys2_SmoothStepRemap status=matched name=Phys2_SmoothStepRemap subsys=physics
+// @decomp va=0x1405a80a0 symbol=Phys2_SmoothStepRemap status=cleaned name=Phys2_SmoothStepRemap subsys=physics
 extern "C" DECOMP_NOINLINE f32 Phys2_SmoothStepRemap(f32 flVal, f32 flA, f32 flB, f32 flC, f32 flD)
 {
     if (flA == flB)
@@ -2479,7 +2479,7 @@ extern "C" DECOMP_NOINLINE f32 Phys2_SmoothStepRemap(f32 flVal, f32 flA, f32 flB
 // Batch 5 Matched Functions
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1405489c0 symbol=CMatSystemSurface_vfunc81 status=matched name=CMatSystemSurface::vfunc_81 subsys=physics
+// @decomp va=0x1405489c0 symbol=CMatSystemSurface_vfunc81 status=cleaned name=CMatSystemSurface::vfunc_81 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_vfunc81(Surf5489c0Obj* pThis)
 {
     void* pCursor = pThis->m_pCursor118;
@@ -2490,7 +2490,7 @@ extern "C" DECOMP_NOINLINE void CMatSystemSurface_vfunc81(Surf5489c0Obj* pThis)
         g_pSurfCursorObj->Call60(pCursor, nullptr);
 }
 
-// @decomp va=0x140548a00 symbol=CMatSystemSurface_vfunc82 status=matched name=CMatSystemSurface::vfunc_82 subsys=physics
+// @decomp va=0x140548a00 symbol=CMatSystemSurface_vfunc82 status=cleaned name=CMatSystemSurface::vfunc_82 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_vfunc82(Surf5489c0Obj* pThis)
 {
     void* pCursor = pThis->m_pCursor118;
@@ -2501,7 +2501,7 @@ extern "C" DECOMP_NOINLINE void CMatSystemSurface_vfunc82(Surf5489c0Obj* pThis)
         g_pSurfCursorObj->Call60(pCursor, nullptr);
 }
 
-// @decomp va=0x1405b9bb0 symbol=Phys2_GetLCDScreenEffect status=matched name=GetLCDScreenEffect subsys=physics
+// @decomp va=0x1405b9bb0 symbol=Phys2_GetLCDScreenEffect status=cleaned name=GetLCDScreenEffect subsys=physics
 extern "C" DECOMP_NOINLINE void* Phys2_GetLCDScreenEffect(const char* pszName)
 {
     char* pStr = Phys2_RpakStrCopy(pszName);
@@ -2522,7 +2522,7 @@ extern "C" DECOMP_NOINLINE void* Phys2_GetLCDScreenEffect(const char* pszName)
     return pAsset;
 }
 
-// @decomp va=0x1405b9c50 symbol=Phys2_GetRUIAsset status=matched name=GetRUIAsset subsys=physics
+// @decomp va=0x1405b9c50 symbol=Phys2_GetRUIAsset status=cleaned name=GetRUIAsset subsys=physics
 extern "C" DECOMP_NOINLINE void* Phys2_GetRUIAsset(const char* pszName)
 {
     char* pStr = Phys2_RpakStrCopy(pszName);
@@ -2544,7 +2544,7 @@ extern "C" DECOMP_NOINLINE void* Phys2_GetRUIAsset(const char* pszName)
 }
 
 #pragma float_control(precise, on, push)
-// @decomp va=0x14054e940 symbol=Phys2_NormalizePlane54e940 status=matched name=Phys2_NormalizePlane54e940 subsys=physics
+// @decomp va=0x14054e940 symbol=Phys2_NormalizePlane54e940 status=cleaned name=Phys2_NormalizePlane54e940 subsys=physics
 extern "C" DECOMP_NOINLINE void Phys2_NormalizePlane54e940(PlaneObj54e940* pThis)
 {
     PhysVec4* pPl = &pThis->m_vecPlane120;
@@ -2564,7 +2564,7 @@ extern "C" DECOMP_NOINLINE void Phys2_NormalizePlane54e940(PlaneObj54e940* pThis
 }
 #pragma float_control(pop)
 
-// @decomp va=0x140544c20 symbol=CMatSystemSurface_vfunc155 status=matched name=CMatSystemSurface::vfunc_155 subsys=physics
+// @decomp va=0x140544c20 symbol=CMatSystemSurface_vfunc155 status=cleaned name=CMatSystemSurface::vfunc_155 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_vfunc155(SurfDrawStrObj* pThis, const u16* pStr)
 {
     if (!pThis->m_bAlpha3F)
@@ -2641,7 +2641,7 @@ static __forceinline B6_IMemAlloc* B6_GetMemAlloc()
     return p;
 }
 
-// @decomp va=0x140553930 symbol=Phys2_AllocPtrs553930 status=matched name=Phys2_AllocPtrs553930 subsys=physics
+// @decomp va=0x140553930 symbol=Phys2_AllocPtrs553930 status=cleaned name=Phys2_AllocPtrs553930 subsys=physics
 extern "C" DECOMP_NOINLINE B6_Obj553930* Phys2_AllocPtrs553930(B6_Obj553930* pThis, u32 nCount)
 {
     pThis->m_pBuf08 = B6_GetMemAlloc()->Alloc08(nCount * 8);
@@ -3082,7 +3082,7 @@ f64* B7_QhullSub567810(void* a, void* b, void* c, f64* pOut);
 s32 B7_QhullPointId(void* pPt);
 }
 
-// @decomp va=0x140584480 symbol=QHull_SetPrint status=matched name=QHull_SetPrint subsys=physics
+// @decomp va=0x140584480 symbol=QHull_SetPrint status=cleaned name=QHull_SetPrint subsys=physics
 extern "C" DECOMP_NOINLINE void QHull_SetPrint(void* pFile, const char* pszMsg, QhullSet2* pSet)
 {
     if (!pFile)
@@ -3193,7 +3193,7 @@ extern B7_ClientEvtSlot32ByVal* g_pB7ClientEvtsByVal;
 void B7_QhullVertexNeighborsCall();
 }
 
-// @decomp va=0x14059af00 symbol=Phys2_RB24InsertRebalance status=matched name=Phys2_RB24InsertRebalance subsys=physics
+// @decomp va=0x14059af00 symbol=Phys2_RB24InsertRebalance status=cleaned name=Phys2_RB24InsertRebalance subsys=physics
 extern "C" DECOMP_NOINLINE void Phys2_RB24InsertRebalance(B7_RBTree24Ins* pTree, s32 nElem)
 {
     while (nElem != pTree->m_nRoot20 && ((RBNode24*)Phys2_RBNodeAt((RBTree24*)pTree, ((RBNode24*)Phys2_RBNodeAt((RBTree24*)pTree, nElem))->m_nParent08))->m_nColor0C == 0)
@@ -3254,7 +3254,7 @@ extern "C" DECOMP_NOINLINE void Phys2_RB24InsertRebalance(B7_RBTree24Ins* pTree,
     pTree->m_pNodes08[pTree->m_nRoot20].m_nColor0C = 1;
 }
 
-// @decomp va=0x14055ca80 symbol=Phys2_QhullFacetCenter status=matched name=Phys2_QhullFacetCenter subsys=physics
+// @decomp va=0x14055ca80 symbol=Phys2_QhullFacetCenter status=cleaned name=Phys2_QhullFacetCenter subsys=physics
 extern "C" DECOMP_NOINLINE void* Phys2_QhullFacetCenter(B7_QhullFacet* pFacet)
 {
     f64 flDist = 0.0;
@@ -3586,7 +3586,7 @@ extern void* g_pB8VHashVtbl;
 extern s64 g_nB8KVMemUsed;
 }
 
-// @decomp va=0x1405464f0 symbol=Phys2_RecurseTree464f0 status=matched name=Phys2_RecurseTree464f0 subsys=physics
+// @decomp va=0x1405464f0 symbol=Phys2_RecurseTree464f0 status=cleaned name=Phys2_RecurseTree464f0 subsys=physics
 extern "C" DECOMP_NOINLINE void Phys2_RecurseTree464f0(B8_TreeNodeFull* pNode)
 {
     B8_TreeChildVec* pKids = pNode->GetChildren160();
@@ -4237,7 +4237,7 @@ extern u8 g_B10BindMgrBuf[8];
 }
 
 #pragma float_control(precise, on, push)
-// @decomp va=0x1405a97b0 symbol=Phys2_EntityWorldToLocal status=matched name=Phys2_EntityWorldToLocal subsys=physics
+// @decomp va=0x1405a97b0 symbol=Phys2_EntityWorldToLocal status=cleaned name=Phys2_EntityWorldToLocal subsys=physics
 extern "C" DECOMP_NOINLINE void Phys2_EntityWorldToLocal(B10_IEntTransform* pEnt, const PhysVec3* pIn, PhysVec3* pOut)
 {
     const PhysVec3* pAng = pEnt->GetAbsAngles48();
@@ -4290,7 +4290,7 @@ s32 B13_UtlVecAddToTail(B13_CvarCbVec* pVec);
 void B13_UtlStrSet(void* pStr, const char* psz, s64 nLen);
 }
 
-// @decomp va=0x1405988c0 symbol=CCvar_vfunc38 status=matched name=CCvar::vfunc_38 subsys=physics
+// @decomp va=0x1405988c0 symbol=CCvar_vfunc38 status=cleaned name=CCvar::vfunc_38 subsys=physics
 extern "C" DECOMP_NOINLINE void CCvar_vfunc38(B13_CvarObj38* pThis, void* pCb, const char* pszName)
 {
     s32 nIdx = B13_UtlVecAddToTail(&pThis->m_Vec130);
@@ -4322,7 +4322,7 @@ extern u8 g_bB14CmdReady;
 void* B14_Memcpy(void* dst, const void* src, u64 n);
 }
 
-// @decomp va=0x140598430 symbol=CCvar_vfunc12 status=matched name=CCvar::vfunc_12 subsys=physics
+// @decomp va=0x140598430 symbol=CCvar_vfunc12 status=cleaned name=CCvar::vfunc_12 subsys=physics
 extern "C" DECOMP_NOINLINE void CCvar_vfunc12(void* pThis, const char* pszName)
 {
     (void)pThis;

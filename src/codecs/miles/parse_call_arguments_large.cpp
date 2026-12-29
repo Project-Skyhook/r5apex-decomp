@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_ParseCallArguments implementation.
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
@@ -42,7 +43,7 @@ static FORCEINLINE void Expect(Parser* parser, int token)
 }
 }
 
-// @decomp va=0x141074320 symbol=Miles_ParseCallArguments_141074320 status=matched name=sub_141074320 subsys=audio_and_miles
+// @decomp va=0x141074320 symbol=Miles_ParseCallArguments_141074320 status=cleaned name=Miles_ParseCallArguments subsys=audio_and_miles
 extern "C" __declspec(noinline) Node* Miles_ParseCallArguments_141074320(Parser* parser, Node* function)
 {
     Node* arguments[256];

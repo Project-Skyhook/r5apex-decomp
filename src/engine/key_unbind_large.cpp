@@ -1,3 +1,4 @@
+// Source Engine: Unbinds matching key bindings from the input command handler.
 #include "tier0/platform.h"
 
 struct UnbindArgs
@@ -26,7 +27,7 @@ struct BindingInput
 extern "C" BindingInput* g_input_14D40B380;
 extern "C" void SetBinding_1402405C0(int, const char*, int);
 
-// @decomp va=0x140240810 symbol=UnbindKeys_140240810 status=matched name=sub_140240810 subsys=engine_core
+// @decomp va=0x140240810 symbol=UnbindKeys_140240810 status=cleaned name=UnbindKeys subsys=engine_core
 extern "C" DECOMP_NOINLINE void UnbindKeys_140240810(const UnbindArgs* args)
 {
     int count = args->count;

@@ -1,3 +1,4 @@
+// Source Engine networksystem: Server_Unload implementation.
 #include "tier0/platform.h"
 
 namespace NetworkStorage
@@ -64,7 +65,7 @@ extern "C" __declspec(dllimport) int FreeLibrary(void*);
 }
 using namespace NetworkStorage;
 
-// @decomp va=0x140308f60 symbol=Server_Unload_140308F60 status=matched name=Server_Unload subsys=network
+// @decomp va=0x140308f60 symbol=Server_Unload_140308F60 status=cleaned name=Server_Unload subsys=network
 extern "C" DECOMP_NOINLINE void Server_Unload_140308F60()
 {
     if (!g_Loaded_1634DE419)

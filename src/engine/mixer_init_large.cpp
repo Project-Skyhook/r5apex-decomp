@@ -1,3 +1,4 @@
+// Source Engine: Creates and initializes the engine audio mixer device.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -25,7 +26,7 @@ extern "C" void* g_mixerMethods_14133C1F0[];
 extern "C" MixerDevice* g_mixer_14B3836B8;
 extern "C" void InitMixer_1402A3820(MixerDevice*);
 
-// @decomp va=0x1402a4250 symbol=CreateMixer_1402A4250 status=matched name=sub_1402a4250 subsys=engine_core
+// @decomp va=0x1402a4250 symbol=CreateMixer_1402A4250 status=cleaned name=CreateMixer subsys=engine_core
 extern "C" DECOMP_NOINLINE void CreateMixer_1402A4250()
 {
     if (g_mixer_14B3836B8)

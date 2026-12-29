@@ -1,3 +1,4 @@
+// Source Engine tier1: ConVar_Register implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -33,7 +34,7 @@ extern "C" Command* g_Commands_14D40E7C0;
 extern "C" void* g_Accessor_14D40E7C8;
 }
 
-// @decomp va=0x14046f2a0 symbol=ConVar_Register_14046F2A0 status=matched name=sub_14046f2a0 subsys=engine_core
+// @decomp va=0x14046f2a0 symbol=ConVar_Register_14046F2A0 status=cleaned name=ConVar_Register subsys=engine_core
 extern "C" DECOMP_NOINLINE void ConVar_Register_14046F2A0(int flags, void* accessor)
 {
     if (!g_Cvar_14D40B348 || g_Registered_14D40BB0A)

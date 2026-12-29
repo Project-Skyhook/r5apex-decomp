@@ -1,3 +1,4 @@
+// Server AI movement and ideal activity selection helpers.
 namespace AIIdealActivity
 {
 struct ModelInfo
@@ -55,7 +56,7 @@ struct Settings { char pad[0x1a50]; bool run; char pad2[0x1e10 - 0x1a51]; };
 extern Settings* settings_165E4B850;
 }
 
-// @decomp va=0x140ed59e0 symbol=AI_SelectMovementActivity_140ED59E0 status=matched name=sub_140ed59e0 subsys=ai_and_nav
+// @decomp va=0x140ed59e0 symbol=AI_SelectMovementActivity_140ED59E0 status=cleaned name=AI_SelectMovementActivity subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_SelectMovementActivity_140ED59E0(NPC* self)
 {
     if (settings_165E4B850[self->settings].run && self->state == 3)
@@ -63,7 +64,7 @@ extern "C" __declspec(noinline) void AI_SelectMovementActivity_140ED59E0(NPC* se
     else
         SetIdealActivity(self, 2);
 }
-// @decomp va=0x140e96f40 symbol=AI_SetIdealActivity_140E96F40 status=matched name=sub_140e96f40 subsys=ai_and_nav
+// @decomp va=0x140e96f40 symbol=AI_SetIdealActivity_140E96F40 status=cleaned name=AI_SetIdealActivity subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_SetIdealActivity_140E96F40(NPC* self, int activity)
 {
     SetIdealActivity(self, activity);

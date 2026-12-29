@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::ReadFile implementation.
 #include "tier0/platform.h"
 
 namespace BufferedRead {
@@ -24,7 +25,7 @@ extern "C" int (*SetTls_141296588)(u32, const char*);
 }
 using namespace BufferedRead;
 
-// @decomp va=0x140385a20 symbol=BaseFileSystem_ReadFile_385A20 status=matched name=CBaseFileSystem::vfunc_14 subsys=files_and_rpak
+// @decomp va=0x140385a20 symbol=BaseFileSystem_ReadFile_385A20 status=cleaned name=CBaseFileSystem::ReadFile subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool BaseFileSystem_ReadFile_385A20(Stdio* io, const char* path, const char* pathId, Buffer* buffer, u64 limit, u64 offset, void* allocator)
 {
     bool binary = !(buffer->flags & 1) || (buffer->flags & 5) == 5;

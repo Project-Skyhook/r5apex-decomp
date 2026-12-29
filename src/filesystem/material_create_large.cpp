@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Source Engine filesystem: CreateMaterial implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -55,7 +56,7 @@ static FORCEINLINE FreeBlock* Allocate()
 }
 }
 
-// @decomp va=0x1403ab4e0 symbol=CreateMaterial_1403AB4E0 status=matched name=sub_1403ab4e0 subsys=files_and_rpak
+// @decomp va=0x1403ab4e0 symbol=CreateMaterial_1403AB4E0 status=cleaned name=CreateMaterial subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE Material* CreateMaterial_1403AB4E0(const char* name, bool procedural, int group, void* data)
 {
     FreeBlock* block = Allocate();

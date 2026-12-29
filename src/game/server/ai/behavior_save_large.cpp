@@ -1,3 +1,4 @@
+// Server AI behavior list save-restore serialization helper.
 #include <string.h>
 
 namespace AIBehaviorSave
@@ -26,7 +27,7 @@ static __forceinline const char* ClassName(Behavior* behavior)
 }
 using namespace AIBehaviorSave;
 
-// @decomp va=0x140ede800 symbol=AI_SaveBehaviors_140EDE800 status=matched name=shared_vfunc_ede800 subsys=ai_and_nav
+// @decomp va=0x140ede800 symbol=AI_SaveBehaviors_140EDE800 status=cleaned name=AI_SaveBehaviors subsys=ai_and_nav
 extern "C" __declspec(noinline) int AI_SaveBehaviors_140EDE800(NPC* self, Save* save)
 {
     int result = SaveBase_140EB6640(self, save);

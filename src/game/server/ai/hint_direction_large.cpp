@@ -1,3 +1,4 @@
+// Server AI hint direction query helper.
 #include "tier0/platform.h"
 
 namespace AIHintDirection
@@ -44,7 +45,7 @@ struct Hint
 }
 using namespace AIHintDirection;
 
-// @decomp va=0x140efd320 symbol=AI_HintDirection_140EFD320 status=matched name=sub_140efd320 subsys=ai_and_nav
+// @decomp va=0x140efd320 symbol=AI_HintDirection_140EFD320 status=cleaned name=AI_HintDirection subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* AI_HintDirection_140EFD320(Hint* self, Vector* output)
 {
     *output = self->direction;

@@ -1,3 +1,4 @@
+// Source Engine: Starts audio voice capture and initializes channel buffers.
 #include "tier0/platform.h"
 
 namespace
@@ -38,7 +39,7 @@ extern "C" void ResetVoice_1402A2940();
 extern "C" void UpdateVoice_1402A2D90(int, float);
 extern "C" void CreateMixer_1402A4250();
 
-// @decomp va=0x1402a3250 symbol=StartVoice_1402A3250 status=matched name=sub_1402a3250 subsys=engine_core
+// @decomp va=0x1402a3250 symbol=StartVoice_1402A3250 status=cleaned name=StartVoice subsys=engine_core
 extern "C" DECOMP_NOINLINE int StartVoice_1402A3250()
 {
     if (g_started_14B383396)

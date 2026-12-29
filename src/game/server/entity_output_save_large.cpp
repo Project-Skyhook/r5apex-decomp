@@ -1,3 +1,4 @@
+// Server CBaseEntityOutput save-data serialization helper.
 #include "tier0/platform.h"
 
 namespace
@@ -38,7 +39,7 @@ static FORCEINLINE int Write(Save* save, const char* name, void* object, DataMap
 }
 }
 
-// @decomp va=0x140d0d650 symbol=BaseEntityOutput_Save_140D0D650 status=matched name=shared_vfunc_d0d650 subsys=server_and_world
+// @decomp va=0x140d0d650 symbol=BaseEntityOutput_Save_140D0D650 status=cleaned name=BaseEntityOutput_Save subsys=server_and_world
 extern "C" DECOMP_NOINLINE int BaseEntityOutput_Save_140D0D650(Output* self, Save* save)
 {
     if (!Write(save, "Value", self, g_OutputMap_1417277B0))

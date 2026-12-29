@@ -1,3 +1,4 @@
+// Server CAI_DynamicLink entity factory creation helper.
 // @decomp-flags /volatile:iso
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -43,7 +44,7 @@ extern Link* links_14D4ECFA8;
 }
 using namespace AILinkFactory;
 
-// @decomp va=0x140f35450 symbol=AI_CreateDynamicLink_140F35450 status=matched name=CEntityFactory::vfunc_0 subsys=ai_and_nav
+// @decomp va=0x140f35450 symbol=AI_CreateDynamicLink_140F35450 status=cleaned name=CEntityFactory::CreateDynamicLink subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* AI_CreateDynamicLink_140F35450(void*, const char* name)
 {
     if (!allocator_14D40B538)

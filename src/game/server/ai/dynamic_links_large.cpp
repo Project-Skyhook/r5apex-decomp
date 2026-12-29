@@ -1,3 +1,4 @@
+// Server AI dynamic link name and enable-state setters.
 #include "tier0/platform.h"
 
 namespace AILinks
@@ -63,7 +64,7 @@ struct Input
 }
 using namespace AILinks;
 
-// @decomp va=0x140efa3f0 symbol=AI_SetLinkName_140EFA3F0 status=matched name=sub_140efa3f0 subsys=ai_and_nav
+// @decomp va=0x140efa3f0 symbol=AI_SetLinkName_140EFA3F0 status=cleaned name=AI_SetLinkName subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_SetLinkName_140EFA3F0(Controller* self, const Input* input)
 {
     self->name = input->type == 2 ? input->text : nullptr;
@@ -78,7 +79,7 @@ extern "C" DECOMP_NOINLINE void AI_SetLinkName_140EFA3F0(Controller* self, const
     }
 }
 
-// @decomp va=0x140efa4f0 symbol=AI_SetLinkEnabled_140EFA4F0 status=matched name=sub_140efa4f0 subsys=ai_and_nav
+// @decomp va=0x140efa4f0 symbol=AI_SetLinkEnabled_140EFA4F0 status=cleaned name=AI_SetLinkEnabled subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_SetLinkEnabled_140EFA4F0(Controller* self, const Input* input)
 {
     self->enabled = input->type == 6 ? input->flag : false;

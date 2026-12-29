@@ -1,3 +1,4 @@
+// VGUI panel virtual method thunks and forwarding wrappers
 #include "tier0/platform.h"
 
 namespace vgui { struct TextEntry3; }
@@ -57,13 +58,13 @@ extern "C" DECOMP_NOINLINE void Method_Forward_1404AB9E0(void* self, bool enable
     Sub_1404C3F70(self, enabled);
 }
 
-// @decomp va=0x1404cde70 symbol=Method_Forward_1404CDE70 status=matched name=shared_vfunc_4cde70 subsys=vgui_and_input
+// @decomp va=0x1404cde70 symbol=Method_Forward_1404CDE70 status=cleaned name=VGui::ForwardPanelOffset_0x130 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* Method_Forward_1404CDE70(void* self, void* panel)
 {
     return Sub_1404CDEF0(static_cast<byte*>(self) + 0x130, panel);
 }
 
-// @decomp va=0x1404d3210 symbol=Method_Forward_1404D3210 status=matched name=shared_vfunc_4d3210 subsys=vgui_and_input
+// @decomp va=0x1404d3210 symbol=Method_Forward_1404D3210 status=cleaned name=VGui::ForwardPanelOffset_0x50 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* Method_Forward_1404D3210(void* self, void* panel)
 {
     return Sub_1404CDEF0(static_cast<byte*>(self) + 0x50, panel);

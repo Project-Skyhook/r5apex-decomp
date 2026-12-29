@@ -1,3 +1,4 @@
+// Server AI frame interval check helper.
 #include "tier0/platform.h"
 
 namespace AIFrameCheck
@@ -21,7 +22,7 @@ struct NPC
 }
 using namespace AIFrameCheck;
 
-// @decomp va=0x140ec7c30 symbol=AI_CheckFrameInterval_140EC7C30 status=matched name=sub_140ec7c30 subsys=ai_and_nav
+// @decomp va=0x140ec7c30 symbol=AI_CheckFrameInterval_140EC7C30 status=cleaned name=AI_CheckFrameInterval subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_CheckFrameInterval_140EC7C30(NPC* self, unsigned frame)
 {
     using Current = unsigned (*)(Engine*);

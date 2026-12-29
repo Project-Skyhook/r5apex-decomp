@@ -1,3 +1,4 @@
+// Source Engine networksystem: CountLeaf implementation.
 #include "tier0/platform.h"
 
 namespace TreeWalk
@@ -11,7 +12,7 @@ struct Header
 }
 using namespace TreeWalk;
 
-// @decomp va=0x1402ec8e0 symbol=CountLeaf_1402EC8E0 status=matched name=CountLeaf subsys=network
+// @decomp va=0x1402ec8e0 symbol=CountLeaf_1402EC8E0 status=cleaned name=CountLeaf subsys=network
 extern "C" DECOMP_NOINLINE void CountLeaf_1402EC8E0(unsigned* count, Tree* tree, unsigned* data, unsigned type)
 {
     switch (type)

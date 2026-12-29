@@ -1,3 +1,4 @@
+// Server CAI_RadialLinkController initialization and origin start helpers.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -63,7 +64,7 @@ extern void Start_140EBE920(NPC*, const Vector&, Entity*, float, int, float, flo
 }
 using namespace AILink;
 
-// @decomp va=0x140efaef0 symbol=AI_InitRadialLink_140EFAEF0 status=matched name=CAI_RadialLinkController::vfunc_29 subsys=ai_and_nav
+// @decomp va=0x140efaef0 symbol=AI_InitRadialLink_140EFAEF0 status=cleaned name=CAI_RadialLinkController::InitRadialLink subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_InitRadialLink_140EFAEF0(RadialLink* self)
 {
     self->moved = false;
@@ -79,7 +80,7 @@ extern "C" DECOMP_NOINLINE void AI_InitRadialLink_140EFAEF0(RadialLink* self)
     }
 }
 
-// @decomp va=0x140ebe820 symbol=AI_StartAtOrigin_140EBE820 status=matched name=sub_140ebe820 subsys=ai_and_nav
+// @decomp va=0x140ebe820 symbol=AI_StartAtOrigin_140EBE820 status=cleaned name=AI_StartAtOrigin subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_StartAtOrigin_140EBE820(NPC* self, int mode, float a, float b, int flags, void* context)
 {
     self->update();

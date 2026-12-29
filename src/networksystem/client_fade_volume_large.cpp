@@ -1,3 +1,4 @@
+// Source Engine networksystem: FadeClientVolume implementation.
 #include "tier0/platform.h"
 
 struct PrintMessage
@@ -20,7 +21,7 @@ extern "C" bool SendMessage_140302BC0(ClientSlot*, PrintMessage*, bool, bool, bo
 
 extern "C" const char* Format_140210860(const char*, ...);
 
-// @decomp va=0x1403141c0 symbol=FadeClientVolume_1403141C0 status=matched name=FadeClientVolume subsys=network
+// @decomp va=0x1403141c0 symbol=FadeClientVolume_1403141C0 status=cleaned name=FadeClientVolume subsys=network
 extern "C" DECOMP_NOINLINE void FadeClientVolume_1403141C0(void*, short index, float percent, float hold, float fadeOut, float fadeIn)
 {
     ClientSlot* client = static_cast<unsigned short>(index - 1) >= 128 ? nullptr : &g_Clients_16073B200[index - 1];

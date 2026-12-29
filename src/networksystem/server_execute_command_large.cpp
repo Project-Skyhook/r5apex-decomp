@@ -1,3 +1,4 @@
+// Source Engine networksystem: Server_ExecCommand implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -28,7 +29,7 @@ extern "C" CvarSystem* g_Cvar_14D40B348;
 extern "C" bool Tokenize_14046F5F0(Command*, const char*);
 extern "C" void Dispatch_14020EB20(int, Command*, int, int);
 
-// @decomp va=0x140314320 symbol=Server_ExecCommand_140314320 status=matched name=Server_ExecCommand subsys=network
+// @decomp va=0x140314320 symbol=Server_ExecCommand_140314320 status=cleaned name=Server_ExecCommand subsys=network
 extern "C" DECOMP_NOINLINE bool Server_ExecCommand_140314320(void*, const char* text)
 {
     if (!g_BreakSetInitialized_14D40BB08)

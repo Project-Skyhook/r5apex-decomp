@@ -1,3 +1,4 @@
+// Source Engine: Searches the engine named-record table using case-insensitive comparison.
 #include "tier0/platform.h"
 
 namespace
@@ -43,7 +44,7 @@ static FORCEINLINE int Compare(const char* left, const char* right)
 }
 }
 
-// @decomp va=0x140276500 symbol=FindNamedRecord_140276500 status=matched name=sub_140276500 subsys=engine_core
+// @decomp va=0x140276500 symbol=FindNamedRecord_140276500 status=cleaned name=FindEngineNamedRecord subsys=engine_core
 extern "C" DECOMP_NOINLINE Record* FindNamedRecord_140276500(const char* name)
 {
     for (unsigned i = 0; i < g_Count_14B383398; ++i)

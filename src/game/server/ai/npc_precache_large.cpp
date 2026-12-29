@@ -1,3 +1,4 @@
+// Server CAI_BaseNPC precache handler.
 #include "tier0/platform.h"
 
 namespace NPCSettings
@@ -22,7 +23,7 @@ extern Cache* cache_14D4EC378;
 }
 using namespace NPCSettings;
 
-// @decomp va=0x140eb6500 symbol=AI_Precache_140EB6500 status=matched name=CAI_BaseNPC::vfunc_24 subsys=ai_and_nav
+// @decomp va=0x140eb6500 symbol=AI_Precache_140EB6500 status=cleaned name=CAI_BaseNPC::Precache subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_Precache_140EB6500(Entity* self)
 {
     Intern_14047BDA0(&squad_1657893A8, "player_squad");

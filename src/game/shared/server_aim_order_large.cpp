@@ -1,3 +1,4 @@
+// Source Engine: Sorts server aim target pointers by alignment predicate.
 #include "tier0/platform.h"
 #include <algorithm>
 #include <intrin.h>
@@ -49,5 +50,5 @@ struct ByAlignment
 using namespace ServerAim;
 using AimPredicate = std::_Ref_fn<ByAlignment>;
 
-// @decomp va=0x140fe3fb0 symbol=??$_Sort_unchecked@PEAPEAUTarget@ServerAim@@U?$_Ref_fn@UByAlignment@ServerAim@@@std@@@std@@YAXPEAPEAUTarget@ServerAim@@0_JU?$_Ref_fn@UByAlignment@ServerAim@@@0@@Z status=matched name=sub_140fe3fb0 subsys=weapons_and_combat
+// @decomp va=0x140fe3fb0 symbol=??$_Sort_unchecked@PEAPEAUTarget@ServerAim@@U?$_Ref_fn@UByAlignment@ServerAim@@@std@@@std@@YAXPEAPEAUTarget@ServerAim@@0_JU?$_Ref_fn@UByAlignment@ServerAim@@@0@@Z status=cleaned name=ServerAim::SortTargetsByAlignment subsys=weapons_and_combat
 template void std::_Sort_unchecked(Target**, Target**, ptrdiff_t, AimPredicate);

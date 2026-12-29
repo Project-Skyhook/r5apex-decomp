@@ -1,3 +1,4 @@
+// Source Engine networksystem: PrintToClient implementation.
 #include "tier0/platform.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -20,7 +21,7 @@ extern "C" ClientSlot g_Clients_16073B200[];
 extern "C" void* g_PrintVTable_141344810[];
 extern "C" bool SendMessage_140302BC0(ClientSlot*, PrintMessage*, bool, bool, bool);
 
-// @decomp va=0x140314440 symbol=PrintToClient_140314440 status=matched name=PrintToClient subsys=network
+// @decomp va=0x140314440 symbol=PrintToClient_140314440 status=cleaned name=PrintToClient subsys=network
 extern "C" DECOMP_NOINLINE void PrintToClient_140314440(void*, short index, const char* format, ...)
 {
     auto& text = g_PrintText_16992D4B0;

@@ -1,3 +1,4 @@
+// Server AI pose parameter decay helper.
 // @decomp-flags /fp:precise
 namespace AIPoseDecay
 {
@@ -48,7 +49,7 @@ static __forceinline void DecayPose(NPC* self, const int& pose, float speed)
 }
 using namespace AIPoseDecay;
 
-// @decomp va=0x140e8a640 symbol=AI_DecayPose_140E8A640 status=matched name=sub_140e8a640 subsys=ai_and_nav
+// @decomp va=0x140e8a640 symbol=AI_DecayPose_140E8A640 status=cleaned name=AI_DecayPose subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_DecayPose_140E8A640(NPC* self)
 {
     DecayPose(self, self->yaw, 3.0f);

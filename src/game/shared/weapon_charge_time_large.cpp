@@ -1,9 +1,10 @@
 // @decomp-flags /fp:precise
+// Source Engine: Script getter returning elapsed charge time for charge-mode weapons.
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;
 extern "C" float ChargeFraction_141013470(u8*);
 
-// @decomp va=0x141026ef0 symbol=ScriptWeapon_141026EF0 status=matched name=sub_141026ef0 subsys=weapons_and_combat
+// @decomp va=0x141026ef0 symbol=ScriptWeapon_141026EF0 status=cleaned name=ScriptWeapon_GetChargeTime subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptWeapon_141026EF0(VM* vm)
 {
     void* receiver;

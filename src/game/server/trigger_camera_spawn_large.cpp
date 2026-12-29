@@ -1,3 +1,4 @@
+// Server CTriggerCamera spawn handler.
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -53,7 +54,7 @@ extern "C" void SetSolid_140B72690(u8*, int);
 }
 using namespace ServerCamera;
 
-// @decomp va=0x140e2bbe0 symbol=TriggerCamera_Spawn_140E2BBE0 status=matched name=CTriggerCamera::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e2bbe0 symbol=TriggerCamera_Spawn_140E2BBE0 status=cleaned name=CTriggerCamera::Spawn subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerCamera_Spawn_140E2BBE0(Camera* self)
 {
     u8* camera = self->base;

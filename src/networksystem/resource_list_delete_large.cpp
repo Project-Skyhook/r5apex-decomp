@@ -1,3 +1,4 @@
+// Source Engine networksystem: ResourceList_Delete implementation.
 #include "tier0/platform.h"
 
 namespace ResourceList
@@ -55,7 +56,7 @@ extern "C" void Delete_14117FCF0(void*, size_t);
 }
 using namespace ResourceList;
 
-// @decomp va=0x1402c61c0 symbol=ResourceList_Delete_1402C61C0 status=matched name=ResourceList_Delete subsys=network
+// @decomp va=0x1402c61c0 symbol=ResourceList_Delete_1402C61C0 status=cleaned name=ResourceList_Delete subsys=network
 extern "C" DECOMP_NOINLINE List* ResourceList_Delete_1402C61C0(List* list, unsigned flags)
 {
     list->vtable = g_ResourceListVTable_141340B80;

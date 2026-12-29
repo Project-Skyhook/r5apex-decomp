@@ -1,3 +1,4 @@
+// CColorCorrectionSystem lookup table setup and reset routines
 #include "tier0/platform.h"
 
 namespace
@@ -55,7 +56,7 @@ static FORCEINLINE u32 Offset(RGBX5551 color)
 }
 }
 
-// @decomp va=0x1403a8fb0 symbol=SetLookup_1403A8FB0 status=matched name=CColorCorrectionSystem::SetLookup subsys=files_and_rpak
+// @decomp va=0x1403a8fb0 symbol=SetLookup_1403A8FB0 status=cleaned name=CColorCorrectionSystem::SetLookup subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void SetLookup_1403A8FB0(Correction* self, int handle, RGBX5551 rgb, Color value)
 {
     Lookup* lookup = self->Find(handle);
@@ -63,7 +64,7 @@ extern "C" DECOMP_NOINLINE void SetLookup_1403A8FB0(Correction* self, int handle
         lookup->data[Offset(rgb)] = value;
 }
 
-// @decomp va=0x1403a9a10 symbol=ResetLookup_1403A9A10 status=matched name=CColorCorrectionSystem::ResetLookup subsys=files_and_rpak
+// @decomp va=0x1403a9a10 symbol=ResetLookup_1403A9A10 status=cleaned name=CColorCorrectionSystem::ResetLookup subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ResetLookup_1403A9A10(Correction* self, int handle)
 {
     Lookup* lookup = self->Find(handle);

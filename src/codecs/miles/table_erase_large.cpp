@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_EraseEntry implementation.
 #include "tier0/platform.h"
 
 
@@ -22,7 +23,7 @@ struct Table
 extern "C" void Delete_14117FCF0(Entry*, u64);
 }
 
-// @decomp va=0x141052c20 symbol=Miles_EraseEntry_141052C20 status=matched name=sub_141052c20 subsys=audio_and_miles
+// @decomp va=0x141052c20 symbol=Miles_EraseEntry_141052C20 status=cleaned name=Miles_EraseEntry subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Entry** Miles_EraseEntry_141052C20(Table* table, Entry** result, Entry* item)
 {
     const u8* bytes = reinterpret_cast<const u8*>(&item->key);

@@ -1,3 +1,4 @@
+// Source Engine filesystem: ZipTree_Find implementation.
 #include "tier0/platform.h"
 
 namespace ZipTree {
@@ -16,7 +17,7 @@ extern "C" Node* Links_140392C90(Tree*, int);
 }
 using namespace ZipTree;
 
-// @decomp va=0x140392850 symbol=ZipTree_Find_392850 status=matched name=sub_140392850 subsys=files_and_rpak
+// @decomp va=0x140392850 symbol=ZipTree_Find_392850 status=cleaned name=ZipTree_Find subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int ZipTree_Find_392850(Tree* tree, const Key* key)
 {
     int index = tree->root;

@@ -1,3 +1,4 @@
+// Server player obstacle pushaway think helper.
 // @decomp-flags /fp:precise
 
 namespace
@@ -27,7 +28,7 @@ extern "C" int FindContext_140B5CCB0(Player*, const char*);
 extern "C" int RegisterContext_140B5CD50(Player*, const char*);
 extern "C" void CheckThink_140B5D0B0(Player*, bool);
 
-// @decomp va=0x140dd63d0 symbol=ObstaclePushawayThink_140DD63D0 status=matched name=sub_140dd63d0 subsys=server_and_world
+// @decomp va=0x140dd63d0 symbol=ObstaclePushawayThink_140DD63D0 status=cleaned name=ObstaclePushawayThink subsys=server_and_world
 extern "C" void ObstaclePushawayThink_140DD63D0(Player* self)
 {
     PushAway_140BC0790(self);

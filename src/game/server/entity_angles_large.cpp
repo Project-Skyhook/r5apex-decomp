@@ -1,3 +1,4 @@
+// Server entity angle setter helpers.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -11,7 +12,7 @@ extern "C" void* g_vm_14D4EA680;
 }
 using namespace ServerAngles;
 
-// @decomp va=0x140d05f10 symbol=SetAngles_140D05F10 status=matched name=sub_140d05f10 subsys=server_and_world
+// @decomp va=0x140d05f10 symbol=SetAngles_140D05F10 status=cleaned name=SetAngles subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetAngles_140D05F10(u8* entity, const Angles* input)
 {
     Message messages[3];
@@ -35,7 +36,7 @@ extern "C" DECOMP_NOINLINE void SetAngles_140D05F10(u8* entity, const Angles* in
     (*reinterpret_cast<Teleport**>(entity))[0x438 / 8](entity, nullptr, &angles, nullptr, true, false, false, true);
 }
 
-// @decomp va=0x140d05ff0 symbol=SetAnglesAlternate_140D05FF0 status=matched name=sub_140d05ff0 subsys=server_and_world
+// @decomp va=0x140d05ff0 symbol=SetAnglesAlternate_140D05FF0 status=cleaned name=SetAnglesAlternate subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetAnglesAlternate_140D05FF0(u8* entity, const Angles* input)
 {
     Message messages[3];

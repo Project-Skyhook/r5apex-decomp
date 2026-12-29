@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): registers a script signal binding by name.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -10,7 +11,7 @@ extern "C" bool Miles_RegisterSignal_14104CF20(VM*, void*, const Value*);
 extern "C" void* g_Schedulers_14131FFD0[];
 }
 
-// @decomp va=0x14104d100 symbol=Miles_RegisterSignalBinding_14104D100 status=matched name=sub_14104d100 subsys=audio_and_miles
+// @decomp va=0x14104d100 symbol=Miles_RegisterSignalBinding_14104D100 status=cleaned name=Miles_RegisterSignalBinding subsys=audio_and_miles
 extern "C" __declspec(noinline) int Miles_RegisterSignalBinding_14104D100(VM* vm)
 {
     Value& arg = vm->args[1];

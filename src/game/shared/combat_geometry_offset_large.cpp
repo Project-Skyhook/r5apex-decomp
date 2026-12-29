@@ -1,3 +1,4 @@
+// Source Engine: Updates the local offset transform on a combat geometry primitive.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -37,7 +38,7 @@ extern "C" Allocator* GetAllocator_140462930();
 extern "C" void UpdateTransform_140A81410(Geometry*);
 }
 
-// @decomp va=0x140a81330 symbol=CombatGeometry_SetOffset_140A81330 status=matched name=sub_140a81330 subsys=weapons_and_combat
+// @decomp va=0x140a81330 symbol=CombatGeometry_SetOffset_140A81330 status=cleaned name=CombatGeometry_SetOffset subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatGeometry_SetOffset_140A81330(Geometry* self, const float* offset)
 {
     auto allocator = g_Allocator_14D40B538;

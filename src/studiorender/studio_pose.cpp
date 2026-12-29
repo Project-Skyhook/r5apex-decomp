@@ -438,7 +438,7 @@ static inline AnimBaseEntity* Anim_ResolveHandle(u32 h)
     return 0;
 }
 
-// @decomp va=0x1407c88d0 symbol=CBaseAnimating_LookupSeqAndPose status=matched name=CBaseAnimating_LookupSeqAndPose subsys=animation
+// @decomp va=0x1407c88d0 symbol=CBaseAnimating_LookupSeqAndPose status=cleaned name=CBaseAnimating_LookupSeqAndPose subsys=animation
 extern "C" DECOMP_NOINLINE void CBaseAnimating_LookupSeqAndPose(AnimBaseEntity* pThis, AnimCStudioHdr* pHdr, s32 nSeq)
 {
     void* pSeqDesc;
@@ -455,7 +455,7 @@ extern "C" DECOMP_NOINLINE void CBaseAnimating_LookupSeqAndPose(AnimBaseEntity* 
     Anim_ComputePose(pHdr, pSeqDesc, nSeq, pThis->m_PoseParamsF34);
 }
 
-// @decomp va=0x1407d0380 symbol=CBaseEntity_GetNormalWeapon status=matched name=CBaseEntity_GetNormalWeapon subsys=animation
+// @decomp va=0x1407d0380 symbol=CBaseEntity_GetNormalWeapon status=cleaned name=CBaseEntity_GetNormalWeapon subsys=animation
 extern "C" DECOMP_NOINLINE AnimBaseEntity* CBaseEntity_GetNormalWeapon(AnimBaseEntity* pThis, s32 nSlot)
 {
     if ((u32)nSlot >= 9u)
@@ -467,7 +467,7 @@ extern "C" DECOMP_NOINLINE AnimBaseEntity* CBaseEntity_GetNormalWeapon(AnimBaseE
     return Anim_ResolveHandle(pInv->m_hNormalWeapons08[nSlot]);
 }
 
-// @decomp va=0x1407cf250 symbol=CBaseEntity_GetActiveWeapon status=matched name=CBaseEntity_GetActiveWeapon subsys=animation
+// @decomp va=0x1407cf250 symbol=CBaseEntity_GetActiveWeapon status=cleaned name=CBaseEntity_GetActiveWeapon subsys=animation
 extern "C" DECOMP_NOINLINE AnimBaseEntity* CBaseEntity_GetActiveWeapon(AnimBaseEntity* pThis, u32 nSlot)
 {
     if (nSlot >= 3u)
@@ -479,7 +479,7 @@ extern "C" DECOMP_NOINLINE AnimBaseEntity* CBaseEntity_GetActiveWeapon(AnimBaseE
     return Anim_ResolveHandle(pInv->m_hActiveWeapons44[nSlot]);
 }
 
-// @decomp va=0x1407ce9b0 symbol=CBaseEntity_IsSwitchingWeapon status=matched name=CBaseEntity_IsSwitchingWeapon subsys=animation
+// @decomp va=0x1407ce9b0 symbol=CBaseEntity_IsSwitchingWeapon status=cleaned name=CBaseEntity_IsSwitchingWeapon subsys=animation
 extern "C" DECOMP_NOINLINE bool CBaseEntity_IsSwitchingWeapon(AnimBaseEntity* pThis, u32 nSlot)
 {
     if (nSlot >= 3u)
@@ -490,7 +490,7 @@ extern "C" DECOMP_NOINLINE bool CBaseEntity_IsSwitchingWeapon(AnimBaseEntity* pT
     return nSlot < 2u && pThis->m_nSwitchSlot1700[nSlot] != 0xFFu;
 }
 
-// @decomp va=0x1407d4410 symbol=CBaseEntity_GetEffectiveViewEntity status=matched name=shared_vfunc_7d4410 subsys=animation
+// @decomp va=0x1407d4410 symbol=CBaseEntity_GetEffectiveViewEntity status=cleaned name=CBaseEntity_GetEffectiveViewEntity subsys=animation
 extern "C" DECOMP_NOINLINE void* CBaseEntity_GetEffectiveViewEntity(AnimBaseEntity* pThis)
 {
     AnimBaseEntity* pOwner = Anim_GetViewOwner(pThis);
@@ -927,7 +927,7 @@ extern "C"
     extern void Studio_WpnPreSwitch_A5(u8* pEnt, void* pArg1, u8* pWpn);
 }
 
-// @decomp va=0x1407cfbf0 symbol=CBaseEntity_OnWeaponEquip_A5 status=matched name=CBaseEntity_OnWeaponEquip_A5 subsys=animation
+// @decomp va=0x1407cfbf0 symbol=CBaseEntity_OnWeaponEquip_A5 status=cleaned name=CBaseEntity_OnWeaponEquip_A5 subsys=animation
 extern "C" DECOMP_NOINLINE void CBaseEntity_OnWeaponEquip_A5(u8* pEnt, void* pArg1, u8* pWpn)
 {
     Studio_WpnPreSwitch_A5(pEnt, pArg1, pWpn);
@@ -988,7 +988,7 @@ extern "C"
     extern void Studio_ColPropMarkDirty_A6(u8* pCol);
 }
 
-// @decomp va=0x1407f3710 symbol=C_PropDoor_Ctor_A6 status=matched name=C_PropDoor_Ctor_A6 subsys=animation
+// @decomp va=0x1407f3710 symbol=C_PropDoor_Ctor_A6 status=cleaned name=C_PropDoor_Ctor_A6 subsys=animation
 extern "C" DECOMP_NOINLINE u8* C_PropDoor_Ctor_A6(u8* pThis)
 {
     Studio_BaseEntCtorC_A6(pThis);
@@ -1002,7 +1002,7 @@ extern "C" DECOMP_NOINLINE u8* C_PropDoor_Ctor_A6(u8* pThis)
     return pThis;
 }
 
-// @decomp va=0x1407ec990 symbol=C_ParticleBeam_Ctor_A6 status=matched name=C_ParticleBeam_Ctor_A6 subsys=animation
+// @decomp va=0x1407ec990 symbol=C_ParticleBeam_Ctor_A6 status=cleaned name=C_ParticleBeam_Ctor_A6 subsys=animation
 extern "C" DECOMP_NOINLINE u8* C_ParticleBeam_Ctor_A6(u8* pThis)
 {
     Studio_BaseBeamCtor_A6(pThis);
@@ -1057,7 +1057,7 @@ extern "C"
     extern void* g_AnimOverlayVt4_A12[];
 }
 
-// @decomp va=0x1407e19d0 symbol=C_BaseAnimatingOverlay_Ctor_A12 status=matched name=C_BaseAnimatingOverlay_Ctor_A12 subsys=animation
+// @decomp va=0x1407e19d0 symbol=C_BaseAnimatingOverlay_Ctor_A12 status=cleaned name=C_BaseAnimatingOverlay_Ctor_A12 subsys=animation
 extern "C" DECOMP_NOINLINE u8* C_BaseAnimatingOverlay_Ctor_A12(u8* pThis)
 {
     Anim_BaseOverlayCtor_A12(pThis);

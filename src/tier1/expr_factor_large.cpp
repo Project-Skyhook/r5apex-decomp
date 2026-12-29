@@ -1,3 +1,4 @@
+// Source Engine tier1: CExpressionEvaluator::MakeFactor implementation.
 #include "tier0/platform.h"
 
 namespace Expression
@@ -102,7 +103,7 @@ static FORCEINLINE bool ReadIdentifier(Evaluator* e, char token)
 }
 using namespace Expression;
 
-// @decomp va=0x140471e70 symbol=MakeFactor_140471E70 status=matched name=CExpressionEvaluator::MakeFactor subsys=engine_core
+// @decomp va=0x140471e70 symbol=MakeFactor_140471E70 status=cleaned name=CExpressionEvaluator::MakeFactor subsys=engine_core
 extern "C" DECOMP_NOINLINE bool MakeFactor_140471E70(Evaluator* e, Node*& tree)
 {
     if (e->token == '(')

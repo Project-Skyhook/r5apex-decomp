@@ -361,25 +361,25 @@ extern "C" MatChannelSlot44 g_aMatChannelSlots[32];
 // MaterialSystem, ColorCorrection & Persistence Operations
 // ============================================================================
 
-// @decomp va=0x1403a8410 symbol=CColorCorrectionSystem_EnableColorCorrection status=matched name=CColorCorrectionSystem::EnableColorCorrection subsys=files_and_rpak
+// @decomp va=0x1403a8410 symbol=CColorCorrectionSystem_EnableColorCorrection status=cleaned name=CColorCorrectionSystem::EnableColorCorrection subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CColorCorrectionSystem_EnableColorCorrection(CColorCorrectionSystem* self, bool bEnable)
 {
     self->m_bEnabled = bEnable;
 }
 
-// @decomp va=0x1403a8f60 symbol=CColorCorrectionSystem_SetColorCorrectionDesaturationExclusionDisabled status=matched name=CColorCorrectionSystem::SetColorCorrectionDesaturationExclusionDisabled subsys=files_and_rpak
+// @decomp va=0x1403a8f60 symbol=CColorCorrectionSystem_SetColorCorrectionDesaturationExclusionDisabled status=cleaned name=CColorCorrectionSystem::SetColorCorrectionDesaturationExclusionDisabled subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CColorCorrectionSystem_SetColorCorrectionDesaturationExclusionDisabled(CColorCorrectionSystem* self)
 {
     self->m_bExclusionEnabled = false;
 }
 
-// @decomp va=0x1403b4180 symbol=CHudElement_GetName status=matched name=CHudElement::GetName subsys=files_and_rpak
+// @decomp va=0x1403b4180 symbol=CHudElement_GetName status=cleaned name=CHudElement::GetName subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE const char* CHudElement_GetName(const CHudElementRaw* self)
 {
     return self->m_pszName;
 }
 
-// @decomp va=0x1403adf10 symbol=CMaterial_DtorUnregister status=matched name=CMaterial::vfunc_0 subsys=files_and_rpak
+// @decomp va=0x1403adf10 symbol=CMaterial_DtorUnregister status=cleaned name=CMaterial::vfunc_0 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterial_DtorUnregister(CMaterialRaw* self)
 {
     uint16 id = self->m_nId;
@@ -387,7 +387,7 @@ extern "C" DECOMP_NOINLINE void CMaterial_DtorUnregister(CMaterialRaw* self)
     Material_UnregisterId(g_pMaterialRegistry, &id);
 }
 
-// @decomp va=0x1403b5ad0 symbol=CMaterialSubRect_DtorUnregister status=matched name=CMaterialSubRect::vfunc_0 subsys=files_and_rpak
+// @decomp va=0x1403b5ad0 symbol=CMaterialSubRect_DtorUnregister status=cleaned name=CMaterialSubRect::vfunc_0 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterialSubRect_DtorUnregister(CMaterialSubRectRaw* self)
 {
     uint16 id = self->m_nId;
@@ -395,7 +395,7 @@ extern "C" DECOMP_NOINLINE void CMaterialSubRect_DtorUnregister(CMaterialSubRect
     Material_UnregisterId(g_pMaterialRegistry, &id);
 }
 
-// @decomp va=0x1403aec90 symbol=CMaterial_HasShaderRef status=matched name=CMaterial::vfunc_31 subsys=files_and_rpak
+// @decomp va=0x1403aec90 symbol=CMaterial_HasShaderRef status=cleaned name=CMaterial::vfunc_31 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool CMaterial_HasShaderRef(CMaterialRaw* self)
 {
     if ((self->m_nFlags26 & 0x18) == 0)
@@ -403,7 +403,7 @@ extern "C" DECOMP_NOINLINE bool CMaterial_HasShaderRef(CMaterialRaw* self)
     return self->m_nShaderRef > 0;
 }
 
-// @decomp va=0x1403adf90 symbol=CMaterial_vfunc7 status=matched name=CMaterial::vfunc_7 subsys=files_and_rpak
+// @decomp va=0x1403adf90 symbol=CMaterial_vfunc7 status=cleaned name=CMaterial::vfunc_7 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int CMaterial_vfunc7(CMaterialRaw* self)
 {
     Material_ReleaseProxy(self);
@@ -412,7 +412,7 @@ extern "C" DECOMP_NOINLINE int CMaterial_vfunc7(CMaterialRaw* self)
     return 1;
 }
 
-// @decomp va=0x1403adea0 symbol=CMaterial_vfunc82 status=matched name=CMaterial::vfunc_82 subsys=files_and_rpak
+// @decomp va=0x1403adea0 symbol=CMaterial_vfunc82 status=cleaned name=CMaterial::vfunc_82 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterial_vfunc82(CMaterialRaw* self)
 {
     if (g_nMaterialThreadMode < 2 && g_bMaterialRefreshEnabled)
@@ -422,7 +422,7 @@ extern "C" DECOMP_NOINLINE void CMaterial_vfunc82(CMaterialRaw* self)
     }
 }
 
-// @decomp va=0x1403bd440 symbol=CMaterialSystem_vfunc140 status=matched name=CMaterialSystem::vfunc_140 subsys=files_and_rpak
+// @decomp va=0x1403bd440 symbol=CMaterialSystem_vfunc140 status=cleaned name=CMaterialSystem::vfunc_140 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool CMaterialSystem_vfunc140(CMaterialSystemRaw* self, bool bNew)
 {
     bool bOld = self->m_bFlag9F6;
@@ -435,7 +435,7 @@ extern "C" DECOMP_NOINLINE bool CMaterialSystem_vfunc140(CMaterialSystemRaw* sel
     return bOld;
 }
 
-// @decomp va=0x1403b6860 symbol=CMaterialSubRect_vfunc109 status=matched name=CMaterialSubRect::vfunc_109 subsys=files_and_rpak
+// @decomp va=0x1403b6860 symbol=CMaterialSubRect_vfunc109 status=cleaned name=CMaterialSubRect::vfunc_109 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE const char* CMaterialSubRect_vfunc109(CMaterialSubRectRaw* self, int16 idx)
 {
     if (idx < 1000)
@@ -444,7 +444,7 @@ extern "C" DECOMP_NOINLINE const char* CMaterialSubRect_vfunc109(CMaterialSubRec
     return reinterpret_cast<const char*>(self->m_pStringBase + strOff);
 }
 
-// @decomp va=0x1403bd310 symbol=CMaterialSystem_SetConfigFlag status=matched name=CMaterialSystem::vfunc_61 subsys=files_and_rpak
+// @decomp va=0x1403bd310 symbol=CMaterialSystem_SetConfigFlag status=cleaned name=CMaterialSystem::vfunc_61 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterialSystem_SetConfigFlag(void* self, uint8 bFlag)
 {
     MatConfigBlock56 cfg = g_MatCurrentConfig;
@@ -452,7 +452,7 @@ extern "C" DECOMP_NOINLINE void CMaterialSystem_SetConfigFlag(void* self, uint8 
     CMaterialSystem_UpdateConfig49(self, &cfg);
 }
 
-// @decomp va=0x1403abd20 symbol=Material_ReleaseShaderResources status=matched name=sub_1403abd20 subsys=files_and_rpak
+// @decomp va=0x1403abd20 symbol=Material_ReleaseShaderResources status=cleaned name=Material_ReleaseShaderResources subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Material_ReleaseShaderResources(MaterialReleaseObj* self)
 {
     if (!self->m_pShader10)
@@ -470,7 +470,7 @@ extern "C" DECOMP_NOINLINE void Material_ReleaseShaderResources(MaterialReleaseO
     }
 }
 
-// @decomp va=0x140361000 symbol=Persist_SendIntVar status=matched name=sub_140361000 subsys=files_and_rpak
+// @decomp va=0x140361000 symbol=Persist_SendIntVar status=cleaned name=Persist_SendIntVar subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Persist_SendIntVar(void* cl, uint64 key, int32 val)
 {
     SVC_PersistVarMsg msg;
@@ -484,7 +484,7 @@ extern "C" DECOMP_NOINLINE void Persist_SendIntVar(void* cl, uint64 key, int32 v
     CClient_SendNetMsgEx(cl, &msg, false, true, false);
 }
 
-// @decomp va=0x140361060 symbol=Persist_SendFloatVar status=matched name=sub_140361060 subsys=files_and_rpak
+// @decomp va=0x140361060 symbol=Persist_SendFloatVar status=cleaned name=Persist_SendFloatVar subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Persist_SendFloatVar(void* cl, uint64 key, float val)
 {
     SVC_PersistVarMsg msg;
@@ -498,7 +498,7 @@ extern "C" DECOMP_NOINLINE void Persist_SendFloatVar(void* cl, uint64 key, float
     CClient_SendNetMsgEx(cl, &msg, false, true, false);
 }
 
-// @decomp va=0x1403610c0 symbol=Persist_SendStringVar status=matched name=sub_1403610c0 subsys=files_and_rpak
+// @decomp va=0x1403610c0 symbol=Persist_SendStringVar status=cleaned name=Persist_SendStringVar subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Persist_SendStringVar(void* cl, uint64 key, const char* val)
 {
     SVC_PersistVarMsg msg;
@@ -512,7 +512,7 @@ extern "C" DECOMP_NOINLINE void Persist_SendStringVar(void* cl, uint64 key, cons
     CClient_SendNetMsgEx(cl, &msg, false, true, false);
 }
 
-// @decomp va=0x140361120 symbol=Persist_SendEnumVar status=matched name=sub_140361120 subsys=files_and_rpak
+// @decomp va=0x140361120 symbol=Persist_SendEnumVar status=cleaned name=Persist_SendEnumVar subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Persist_SendEnumVar(void* cl, uint64 key, uint8 val)
 {
     SVC_PersistVarMsg msg;
@@ -526,7 +526,7 @@ extern "C" DECOMP_NOINLINE void Persist_SendEnumVar(void* cl, uint64 key, uint8 
     CClient_SendNetMsgEx(cl, &msg, false, true, false);
 }
 
-// @decomp va=0x1403bec80 symbol=CMaterialSystem_ReloadVideoConfig status=matched name=CMaterialSystem::vfunc_27 subsys=files_and_rpak
+// @decomp va=0x1403bec80 symbol=CMaterialSystem_ReloadVideoConfig status=cleaned name=CMaterialSystem::vfunc_27 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterialSystem_ReloadVideoConfig(CMaterialSystemRaw* self, bool bFlag)
 {
     if (g_pShaderDevice138 && g_pShaderDevice138->IsActive138())
@@ -549,7 +549,7 @@ extern "C" DECOMP_NOINLINE void CMaterialSystem_ReloadVideoConfig(CMaterialSyste
 // FileSystem, VPK & MaterialSystem Operations
 // ============================================================================
 
-// @decomp va=0x1403bd710 symbol=CMaterialSystem_FlushThreaded status=matched name=CMaterialSystem::vfunc_141 subsys=files_and_rpak
+// @decomp va=0x1403bd710 symbol=CMaterialSystem_FlushThreaded status=cleaned name=CMaterialSystem::vfunc_141 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterialSystem_FlushThreaded(CMaterialSystemRaw* self)
 {
     if (g_nMaterialThreadMode == 1)
@@ -560,7 +560,7 @@ extern "C" DECOMP_NOINLINE void CMaterialSystem_FlushThreaded(CMaterialSystemRaw
     }
 }
 
-// @decomp va=0x1403ba2c0 symbol=CMaterialSystem_RemoveMaterial status=matched name=CMaterialSystem::vfunc_184 subsys=files_and_rpak
+// @decomp va=0x1403ba2c0 symbol=CMaterialSystem_RemoveMaterial status=cleaned name=CMaterialSystem::vfunc_184 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterialSystem_RemoveMaterial(CMaterialSystemRaw* self, IMaterialDestroy4B8* mat)
 {
     MatDict_RemoveMat(self->m_Dict3D0, mat);
@@ -570,7 +570,7 @@ extern "C" DECOMP_NOINLINE void CMaterialSystem_RemoveMaterial(CMaterialSystemRa
 
 #pragma float_control(precise, off)
 
-// @decomp va=0x140368a80 symbol=Pak_GetBucketTier status=matched name=sub_140368a80 subsys=files_and_rpak
+// @decomp va=0x140368a80 symbol=Pak_GetBucketTier status=cleaned name=Pak_GetBucketTier subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE uint32 Pak_GetBucketTier(uint32 val)
 {
     uint32 limits[7] = { 2000, 2500, 0, 4000, 6000, 8000, 0xFFFFFFFFu };
@@ -754,7 +754,7 @@ extern "C" uint64 g_aMatSysSlotHandles[64];
 extern "C" ConVarInt6CPak* g_pInputEnableCvar;
 extern "C" void* g_pInputActiveHandle;
 
-// @decomp va=0x1403695c0 symbol=RTech_ResetStreamContext status=matched name=sub_1403695c0 subsys=files_and_rpak
+// @decomp va=0x1403695c0 symbol=RTech_ResetStreamContext status=cleaned name=RTech_ResetStreamContext subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void RTech_ResetStreamContext(RTechStreamStateRaw* self)
 {
     RTech_ClearStreamTable(self->m_aInner04, self->m_nTableCount594);
@@ -778,7 +778,7 @@ extern "C" DECOMP_NOINLINE void RTech_ResetStreamContext(RTechStreamStateRaw* se
     self->m_u4FB8 = 1;
 }
 
-// @decomp va=0x14038cff0 symbol=CFileHandle_WriteLocked status=matched name=sub_14038cff0 subsys=files_and_rpak
+// @decomp va=0x14038cff0 symbol=CFileHandle_WriteLocked status=cleaned name=CFileHandle_WriteLocked subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int64 CFileHandle_WriteLocked(FileHandleWriteRaw* self, const void* data, size_t size)
 {
     if (!self->m_pStdFile78)
@@ -789,45 +789,45 @@ extern "C" DECOMP_NOINLINE int64 CFileHandle_WriteLocked(FileHandleWriteRaw* sel
     return written;
 }
 
-// @decomp va=0x1403ba760 symbol=MatSys_FlushAndRebuild status=matched name=sub_1403ba760 subsys=files_and_rpak
+// @decomp va=0x1403ba760 symbol=MatSys_FlushAndRebuild status=cleaned name=MatSys_FlushAndRebuild subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void MatSys_FlushAndRebuild()
 {
     MatSys_PreFlush3DF090();
     MatSys_RebuildAll3BA670();
 }
 
-// @decomp va=0x140380240 symbol=CBaseFileSystem_vfunc19 status=matched name=CBaseFileSystem::vfunc_19 subsys=files_and_rpak
+// @decomp va=0x140380240 symbol=CBaseFileSystem_vfunc19 status=cleaned name=CBaseFileSystem::vfunc_19 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CBaseFileSystem_vfunc19(void* self, void* a, void* b, void* c)
 {
     CBaseFileSystem_OpenInternal260(self, a, a, c, b);
 }
 
-// @decomp va=0x1403bd520 symbol=CMaterialSystem_vfunc146 status=matched name=CMaterialSystem::vfunc_146 subsys=files_and_rpak
+// @decomp va=0x1403bd520 symbol=CMaterialSystem_vfunc146 status=cleaned name=CMaterialSystem::vfunc_146 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int32 CMaterialSystem_vfunc146(void* self, void* arg)
 {
     return MatSys_CheckFeature416C50(arg, 0);
 }
 
-// @decomp va=0x1403bd650 symbol=CMaterialSystem_vfunc36 status=matched name=CMaterialSystem::vfunc_36 subsys=files_and_rpak
+// @decomp va=0x1403bd650 symbol=CMaterialSystem_vfunc36 status=cleaned name=CMaterialSystem::vfunc_36 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE uint64 CMaterialSystem_vfunc36()
 {
     return g_aMatSysSlotHandles[g_nMatSysActiveSlot] >> 20;
 }
 
-// @decomp va=0x14038aee0 symbol=CBaseFileSystem_IsSearchPathPack status=matched name=CBaseFileSystem::vfunc_34 subsys=files_and_rpak
+// @decomp va=0x14038aee0 symbol=CBaseFileSystem_IsSearchPathPack status=cleaned name=CBaseFileSystem::vfunc_34 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool CBaseFileSystem_IsSearchPathPack(const SearchPathTableRaw* self, uint16 idx)
 {
     uint32 flags = *reinterpret_cast<const uint32*>(self->m_pEntriesC0 + (uint64)idx * 0x218);
     return (flags >> 4) & 1;
 }
 
-// @decomp va=0x14038b840 symbol=CBaseFileSystem_OpenWithPathID status=matched name=CBaseFileSystem::vfunc_39 subsys=files_and_rpak
+// @decomp va=0x14038b840 symbol=CBaseFileSystem_OpenWithPathID status=cleaned name=CBaseFileSystem::vfunc_39 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void* CBaseFileSystem_OpenWithPathID(IBaseFSOpen328* self, const char* name, const char* pathId, void* arg)
 {
     return self->OpenEx328(name, 0, pathId, arg);
 }
 
-// @decomp va=0x140383820 symbol=CBaseFileSystem_GetMountByIndex status=matched name=CBaseFileSystem::vfunc_75 subsys=files_and_rpak
+// @decomp va=0x140383820 symbol=CBaseFileSystem_GetMountByIndex status=cleaned name=CBaseFileSystem::vfunc_75 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void* CBaseFileSystem_GetMountByIndex(const FileSystemMountTable* self, int32 idx)
 {
     if (idx < 0 || idx >= self->m_nMountCount2B0)
@@ -835,13 +835,13 @@ extern "C" DECOMP_NOINLINE void* CBaseFileSystem_GetMountByIndex(const FileSyste
     return self->m_ppMounts298[idx];
 }
 
-// @decomp va=0x1403b6f70 symbol=CMatQueuedRenderContext_vfunc8 status=matched name=CMatQueuedRenderContext::vfunc_8 subsys=files_and_rpak
+// @decomp va=0x1403b6f70 symbol=CMatQueuedRenderContext_vfunc8 status=cleaned name=CMatQueuedRenderContext::vfunc_8 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMatQueuedRenderContext_vfunc8(IMatQueuedCtx48* self, void* arg)
 {
     self->EndFrame48(0, arg, 0, 0);
 }
 
-// @decomp va=0x1403bdc20 symbol=CMaterialSystem_vfunc77 status=matched name=CMaterialSystem::vfunc_77 subsys=files_and_rpak
+// @decomp va=0x1403bdc20 symbol=CMaterialSystem_vfunc77 status=cleaned name=CMaterialSystem::vfunc_77 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterialSystem_vfunc77(uint8* self, void* arg)
 {
     MatSys_QueueCommand1E97E0(self + 0x920, &arg);

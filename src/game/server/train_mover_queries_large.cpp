@@ -1,3 +1,4 @@
+// Server train mover duration and position evaluation helpers.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <math.h>
@@ -50,7 +51,7 @@ static FORCEINLINE bool HasNode(Mover* self)
 
 using namespace ServerTrainMover;
 
-// @decomp va=0x140c24e10 symbol=TrainMoveDuration_140C24E10 status=matched name=sub_140c24e10 subsys=server_and_world
+// @decomp va=0x140c24e10 symbol=TrainMoveDuration_140C24E10 status=cleaned name=TrainMoveDuration subsys=server_and_world
 extern "C" DECOMP_NOINLINE float TrainMoveDuration_140C24E10(Mover* self)
 {
     if (self->mode != 4)
@@ -66,7 +67,7 @@ extern "C" DECOMP_NOINLINE float TrainMoveDuration_140C24E10(Mover* self)
     return float(fabs(double(self->end - self->start))) / self->speed;
 }
 
-// @decomp va=0x140c24eb0 symbol=EvaluateTrainMove_140C24EB0 status=matched name=sub_140c24eb0 subsys=server_and_world
+// @decomp va=0x140c24eb0 symbol=EvaluateTrainMove_140C24EB0 status=cleaned name=EvaluateTrainMove subsys=server_and_world
 extern "C" DECOMP_NOINLINE float EvaluateTrainMove_140C24EB0(Mover* self)
 {
     if (self->mode != 4)

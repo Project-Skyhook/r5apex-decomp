@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_FindBucketItem implementation.
 namespace
 {
 struct Entry
@@ -78,7 +79,7 @@ inline bool FindEntry(Table* table, const unsigned __int64& key, int& index, int
 }
 }
 
-// @decomp va=0x141052750 symbol=Miles_FindBucketItem_141052750 status=matched name=sub_141052750 subsys=audio_and_miles
+// @decomp va=0x141052750 symbol=Miles_FindBucketItem_141052750 status=cleaned name=Miles_FindBucketItem subsys=audio_and_miles
 extern "C" __declspec(noinline) bool Miles_FindBucketItem_141052750(Table* table, const unsigned __int64& key, int& index, int& item)
 {
     return FindEntry(table, key, index, item);

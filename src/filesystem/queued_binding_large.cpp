@@ -1,3 +1,4 @@
+// Source Engine filesystem: CMatQueuedRenderContext::QueueBinding implementation.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -50,7 +51,7 @@ struct Command
 };
 }
 
-// @decomp va=0x1403b6fe0 symbol=QueueBinding_1403B6FE0 status=matched name=CMatQueuedRenderContext::vfunc_9 subsys=files_and_rpak
+// @decomp va=0x1403b6fe0 symbol=QueueBinding_1403B6FE0 status=cleaned name=CMatQueuedRenderContext::QueueBinding subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueBinding_1403B6FE0(Context* ctx, int index, void* value, bool enable, int flags)
 {
     Bind_1403D2880(ctx, index, value, enable, flags);

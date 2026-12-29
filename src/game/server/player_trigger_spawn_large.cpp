@@ -1,3 +1,4 @@
+// Server CTriggerPlayerMovement and CTriggerNoZipline spawn handlers.
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -43,7 +44,7 @@ extern "C" void SetSolidFlags_140B72A90(u8*, int);
 }
 using namespace ServerTrigger;
 
-// @decomp va=0x140e311c0 symbol=TriggerPlayerMovement_Spawn_140E311C0 status=matched name=CTriggerPlayerMovement::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e311c0 symbol=TriggerPlayerMovement_Spawn_140E311C0 status=cleaned name=CTriggerPlayerMovement::Spawn subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerPlayerMovement_Spawn_140E311C0(u8* trigger)
 {
     Init_140CFA810(trigger);
@@ -67,7 +68,7 @@ extern "C" DECOMP_NOINLINE void TriggerPlayerMovement_Spawn_140E311C0(u8* trigge
     }
 }
 
-// @decomp va=0x140e31930 symbol=TriggerNoZipline_Spawn_140E31930 status=matched name=CTriggerNoZipline::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e31930 symbol=TriggerNoZipline_Spawn_140E31930 status=cleaned name=CTriggerNoZipline::Spawn subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerNoZipline_Spawn_140E31930(u8* trigger)
 {
     Init_140CFA810(trigger);

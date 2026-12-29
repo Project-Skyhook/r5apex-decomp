@@ -1,3 +1,4 @@
+// Server AI movement animation sequence setter.
 namespace AIMoveAnim
 {
 struct Path
@@ -29,7 +30,7 @@ extern void SetMovementActivity_140F0F660(Navigator*, int);
 }
 using namespace AIMoveAnim;
 
-// @decomp va=0x140ebff40 symbol=AI_SetMoveAnim_140EBFF40 status=matched name=sub_140ebff40 subsys=ai_and_nav
+// @decomp va=0x140ebff40 symbol=AI_SetMoveAnim_140EBFF40 status=cleaned name=AI_SetMoveAnim subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_SetMoveAnim_140EBFF40(NPC* self, const char* name)
 {
     if (!name)

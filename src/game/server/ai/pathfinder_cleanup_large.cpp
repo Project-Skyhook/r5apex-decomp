@@ -1,3 +1,4 @@
+// Server CAI_Pathfinder deletion helper.
 #include "tier1/utl_buffer_purge.h"
 
 namespace PathfinderCleanup
@@ -49,7 +50,7 @@ static FORCEINLINE T* Destroy(T* self, unsigned flags)
 }
 using namespace PathfinderCleanup;
 
-// @decomp va=0x140e85a90 symbol=AI_Pathfinder_Delete_140E85A90 status=matched name=CAI_Pathfinder::vfunc_1 subsys=ai_and_nav
+// @decomp va=0x140e85a90 symbol=AI_Pathfinder_Delete_140E85A90 status=cleaned name=CAI_Pathfinder::Delete subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Pathfinder* AI_Pathfinder_Delete_140E85A90(Pathfinder* self, unsigned flags)
 {
     self->final.Clear();

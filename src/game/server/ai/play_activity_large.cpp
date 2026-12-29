@@ -1,3 +1,4 @@
+// Server AI activity playback helper.
 namespace AIPlayActivity
 {
 struct NPC
@@ -21,7 +22,7 @@ extern void Refresh_140EB9860(NPC*);
 }
 using namespace AIPlayActivity;
 
-// @decomp va=0x140eba070 symbol=AI_PlayActivity_140EBA070 status=matched name=sub_140eba070 subsys=ai_and_nav
+// @decomp va=0x140eba070 symbol=AI_PlayActivity_140EBA070 status=cleaned name=AI_PlayActivity subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_PlayActivity_140EBA070(NPC* self, int activity, float duration)
 {
     int sequence = SelectSequence_140B4C6F0(self, activity, self->modifiers, self->count);

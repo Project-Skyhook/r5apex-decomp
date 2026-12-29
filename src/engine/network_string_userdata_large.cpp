@@ -1,3 +1,4 @@
+// Source Engine: Updates user-data payload bytes and tick stamp on a network string entry.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -32,7 +33,7 @@ struct StringUserData
 };
 }
 
-// @decomp va=0x14025ee70 symbol=SetStringUserData_14025EE70 status=matched name=sub_14025ee70 subsys=engine_core
+// @decomp va=0x14025ee70 symbol=SetStringUserData_14025EE70 status=cleaned name=SetStringUserData subsys=engine_core
 extern "C" DECOMP_NOINLINE bool SetStringUserData_14025EE70(StringUserData* self, int tick, int length, const void* data)
 {
     void* old = self->data;

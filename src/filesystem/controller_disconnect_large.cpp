@@ -1,3 +1,4 @@
+// Source Engine filesystem: DisconnectController implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -37,7 +38,7 @@ extern "C" void (*Release_141296968)(void*);
 extern "C" u32 (*Wait_141296880)(void*, u32);
 }
 
-// @decomp va=0x1403a2060 symbol=DisconnectController_1403A2060 status=matched name=sub_1403a2060 subsys=files_and_rpak
+// @decomp va=0x1403a2060 symbol=DisconnectController_1403A2060 status=cleaned name=DisconnectController subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void DisconnectController_1403A2060(Input* self, Controller* device)
 {
     if (device->running)

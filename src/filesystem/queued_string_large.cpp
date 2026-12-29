@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine filesystem: CMaterial::QueueString implementation.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -65,7 +66,7 @@ struct Command
 };
 }
 
-// @decomp va=0x1403b0b30 symbol=QueueString_1403B0B30 status=matched name=CMaterial::vfunc_116 subsys=files_and_rpak
+// @decomp va=0x1403b0b30 symbol=QueueString_1403B0B30 status=cleaned name=CMaterial::QueueString subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueString_1403B0B30(Material* mat, short index, const char* text)
 {
     int mode = g_MaterialMode;

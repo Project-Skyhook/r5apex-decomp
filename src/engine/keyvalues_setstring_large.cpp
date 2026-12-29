@@ -1,3 +1,4 @@
+// Source Engine: Assigns a string value to a KeyValues node, replacing previous storage.
 #include "tier0/platform.h"
 #include <string.h>
 #include <wchar.h>
@@ -52,7 +53,7 @@ extern "C" void* Copy_14119E100(void*, const void*, size_t);
 }
 using namespace KeyValueStorage;
 
-// @decomp va=0x140474fd0 symbol=SetString_140474FD0 status=matched name=sub_140474fd0 subsys=engine_core
+// @decomp va=0x140474fd0 symbol=SetString_140474FD0 status=cleaned name=SetString subsys=engine_core
 extern "C" DECOMP_NOINLINE void SetString_140474FD0(Key* key, const char* value)
 {
     Release(key->string);

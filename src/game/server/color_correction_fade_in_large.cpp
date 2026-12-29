@@ -1,3 +1,4 @@
+// Server CColorCorrection fade-in think update.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -73,7 +74,7 @@ static FORCEINLINE void SetWeight(ColorCorrection* self, float weight)
 }
 }
 
-// @decomp va=0x140d32ab0 symbol=ColorCorrection_FadeInThink_140D32AB0 status=matched name=sub_140d32ab0 subsys=server_and_world
+// @decomp va=0x140d32ab0 symbol=ColorCorrection_FadeInThink_140D32AB0 status=cleaned name=ColorCorrection_FadeInThink subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ColorCorrection_FadeInThink_140D32AB0(ColorCorrection* __restrict self)
 {
     const char* context = "ColorCorrectionFadeInThink";

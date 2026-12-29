@@ -1,3 +1,4 @@
+// Server AI animation layer update helper.
 #include <intrin.h>
 
 namespace AILayers
@@ -21,7 +22,7 @@ extern void UpdateLayer_140B424B0(Layer*, int, NPC*);
 }
 using namespace AILayers;
 
-// @decomp va=0x140eb9c10 symbol=AI_UpdateAnimationLayers_140EB9C10 status=matched name=sub_140eb9c10 subsys=ai_and_nav
+// @decomp va=0x140eb9c10 symbol=AI_UpdateAnimationLayers_140EB9C10 status=cleaned name=AI_UpdateAnimationLayers subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_UpdateAnimationLayers_140EB9C10(NPC* self)
 {
     NPC* actor = reinterpret_cast<NPC*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<__int64>(self))));

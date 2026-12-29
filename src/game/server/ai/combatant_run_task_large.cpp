@@ -1,3 +1,4 @@
+// Server CAI_Combatant task execution handler.
 // @decomp-flags /fp:precise
 #include <float.h>
 
@@ -30,7 +31,7 @@ static __forceinline void Complete(NPC* self)
 }
 using namespace AICombatTask;
 
-// @decomp va=0x140ef3480 symbol=AI_CombatantRunTask_140EF3480 status=matched name=CAI_Combatant::vfunc_402 subsys=ai_and_nav
+// @decomp va=0x140ef3480 symbol=AI_CombatantRunTask_140EF3480 status=cleaned name=CAI_Combatant::CombatantRunTask subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_CombatantRunTask_140EF3480(NPC* self, Task* task)
 {
     if (task->id != 3)

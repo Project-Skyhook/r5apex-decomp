@@ -1,3 +1,4 @@
+// Source Engine: Determines transparency mode for a studio model skin and LOD.
 #include "tier0/platform.h"
 
 namespace
@@ -41,7 +42,7 @@ extern "C" MaterialList* g_MaterialList_14D40B330;
 extern "C" ModelCache* g_ModelCache_14D40B328;
 }
 
-// @decomp va=0x1402545e0 symbol=GetStudioTransparency_1402545E0 status=matched name=sub_1402545e0 subsys=engine_core
+// @decomp va=0x1402545e0 symbol=GetStudioTransparency_1402545E0 status=cleaned name=GetStudioTransparency subsys=engine_core
 extern "C" DECOMP_NOINLINE int GetStudioTransparency_1402545E0(u16 handle, int skin, u16 variant, int body, int lod)
 {
     Material* materials[160];

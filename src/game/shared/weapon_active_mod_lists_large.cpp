@@ -1,3 +1,4 @@
+// Source Engine: Pushes active weapon mod name lists onto the script VM stack.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -10,7 +11,7 @@ extern "C" void Append_1410621F0(VM*, int);
 extern "C" u32 ActiveMask_140A3D840(u8*);
 extern "C" u32 ActiveMask_141002860(u8*);
 
-// @decomp va=0x140a58b80 symbol=PushWeaponModNames_140A58B80 status=matched name=sub_140a58b80 subsys=weapons_and_combat
+// @decomp va=0x140a58b80 symbol=PushWeaponModNames_140A58B80 status=cleaned name=Client_PushWeaponModNames subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int PushWeaponModNames_140A58B80(u8* weapon, VM* vm)
 {
     NewArray_141062040(vm, 0);
@@ -28,7 +29,7 @@ extern "C" DECOMP_NOINLINE int PushWeaponModNames_140A58B80(u8* weapon, VM* vm)
     return 1;
 }
 
-// @decomp va=0x14101bc00 symbol=PushWeaponModNames_14101BC00 status=matched name=sub_14101bc00 subsys=weapons_and_combat
+// @decomp va=0x14101bc00 symbol=PushWeaponModNames_14101BC00 status=cleaned name=Server_PushWeaponModNames subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int PushWeaponModNames_14101BC00(u8* weapon, VM* vm)
 {
     NewArray_141062040(vm, 0);

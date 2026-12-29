@@ -462,83 +462,83 @@ extern "C" {
 // Verified exact small helpers
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x14052c3a0 symbol=VPanelWrapper_SetScreenSize status=matched name=VPanelWrapper::vfunc_8 subsys=vgui_and_input
+// @decomp va=0x14052c3a0 symbol=VPanelWrapper_SetScreenSize status=cleaned name=VPanelWrapper::vfunc_8 subsys=vgui_and_input
 void VPanelWrapper_SetScreenSize(void* self, int w, int h) {
     g_VPanelWinW3 = w;
     g_VPanelWinH3 = h;
 }
 
-// @decomp va=0x14052c3b0 symbol=VPanelWrapper_SetScreenOffset status=matched name=VPanelWrapper::vfunc_9 subsys=vgui_and_input
+// @decomp va=0x14052c3b0 symbol=VPanelWrapper_SetScreenOffset status=cleaned name=VPanelWrapper::vfunc_9 subsys=vgui_and_input
 void VPanelWrapper_SetScreenOffset(void* self, int x, int y) {
     g_VPanelOffX3 = x;
     g_VPanelOffY3 = y;
 }
 
-// @decomp va=0x140511390 symbol=Menu_SetFlag35c status=matched name=vgui::Menu::vfunc_295 subsys=vgui_and_input
+// @decomp va=0x140511390 symbol=Menu_SetFlag35c status=cleaned name=vgui::Menu::vfunc_295 subsys=vgui_and_input
 void Menu_SetFlag35c(input3::MenuObj3* self) { self->m_n35c = 1; }
 
-// @decomp va=0x1405189a0 symbol=CWin32Surface_Strncpy status=matched name=CWin32Surface::vfunc_159 subsys=vgui_and_input
+// @decomp va=0x1405189a0 symbol=CWin32Surface_Strncpy status=cleaned name=CWin32Surface::vfunc_159 subsys=vgui_and_input
 char* CWin32Surface_Strncpy(void* self, const char* src, char* dst, u64 n) {
     return strncpy_in3(dst, src, n);
 }
 
-// @decomp va=0x1405189b0 symbol=CWin32Surface_Wcsncpy status=matched name=CWin32Surface::vfunc_158 subsys=vgui_and_input
+// @decomp va=0x1405189b0 symbol=CWin32Surface_Wcsncpy status=cleaned name=CWin32Surface::vfunc_158 subsys=vgui_and_input
 u16* CWin32Surface_Wcsncpy(void* self, const u16* src, u16* dst, u64 n) {
     return wcsncpy_in3(dst, src, n);
 }
 
-// @decomp va=0x140515660 symbol=CWin32Surface_GetDrawColor status=matched name=CWin32Surface::vfunc_29 subsys=vgui_and_input
+// @decomp va=0x140515660 symbol=CWin32Surface_GetDrawColor status=cleaned name=CWin32Surface::vfunc_29 subsys=vgui_and_input
 void CWin32Surface_GetDrawColor(input3::Win32Surface3* self, u32* outCol) {
     *outCol = self->m_nDrawColor16c;
 }
 
-// @decomp va=0x1405116d0 symbol=Menu_SetRuiFont status=matched name=vgui::Menu::vfunc_285 subsys=vgui_and_input
+// @decomp va=0x1405116d0 symbol=Menu_SetRuiFont status=cleaned name=vgui::Menu::vfunc_285 subsys=vgui_and_input
 void Menu_SetRuiFont(input3::MenuObj3* self, u16 font) { self->m_w590 = font; }
 
-// @decomp va=0x140511b50 symbol=CSystem_GetSingleton status=matched name=CSystem_GetSingleton subsys=vgui_and_input
+// @decomp va=0x140511b50 symbol=CSystem_GetSingleton status=cleaned name=CSystem_GetSingleton subsys=vgui_and_input
 u8* CSystem_GetSingleton() { return g_StaticSysObj3; }
 
-// @decomp va=0x1405145a0 symbol=CWin32Surface_GetName status=matched name=CWin32Surface::vfunc_130 subsys=vgui_and_input
+// @decomp va=0x1405145a0 symbol=CWin32Surface_GetName status=cleaned name=CWin32Surface::vfunc_130 subsys=vgui_and_input
 u8* CWin32Surface_GetName() { return g_StaticSurfStr3; }
 
-// @decomp va=0x140514e40 symbol=CWin32Surface_ClearPanelFlag2e status=matched name=CWin32Surface::vfunc_134 subsys=vgui_and_input
+// @decomp va=0x140514e40 symbol=CWin32Surface_ClearPanelFlag2e status=cleaned name=CWin32Surface::vfunc_134 subsys=vgui_and_input
 bool CWin32Surface_ClearPanelFlag2e(void* self, void* unused, u8* p) {
     p[0x2e] = 0;
     return false;
 }
 
-// @decomp va=0x140515170 symbol=CWin32Surface_GetFlag1b4 status=matched name=CWin32Surface::vfunc_173 subsys=vgui_and_input
+// @decomp va=0x140515170 symbol=CWin32Surface_GetFlag1b4 status=cleaned name=CWin32Surface::vfunc_173 subsys=vgui_and_input
 u8 CWin32Surface_GetFlag1b4(input3::Win32Surface3* self) { return self->m_b1b4; }
 
-// @decomp va=0x140515180 symbol=CWin32Surface_GetFlag1c0 status=matched name=CWin32Surface::vfunc_174 subsys=vgui_and_input
+// @decomp va=0x140515180 symbol=CWin32Surface_GetFlag1c0 status=cleaned name=CWin32Surface::vfunc_174 subsys=vgui_and_input
 u8 CWin32Surface_GetFlag1c0(input3::Win32Surface3* self) { return self->m_b1c0; }
 
-// @decomp va=0x140518110 symbol=CWin32Surface_GetFlag162 status=matched name=CWin32Surface::vfunc_73 subsys=vgui_and_input
+// @decomp va=0x140518110 symbol=CWin32Surface_GetFlag162 status=cleaned name=CWin32Surface::vfunc_73 subsys=vgui_and_input
 u8 CWin32Surface_GetFlag162(input3::Win32Surface3* self) { return self->m_b162; }
 
-// @decomp va=0x140518260 symbol=CWin32Surface_GetFlag160 status=matched name=CWin32Surface::vfunc_120 subsys=vgui_and_input
+// @decomp va=0x140518260 symbol=CWin32Surface_GetFlag160 status=cleaned name=CWin32Surface::vfunc_120 subsys=vgui_and_input
 u8 CWin32Surface_GetFlag160(input3::Win32Surface3* self) { return self->m_b160; }
 
-// @decomp va=0x1405192f0 symbol=CWin32Surface_GetLanguage status=matched name=CWin32Surface::vfunc_29 subsys=vgui_and_input
+// @decomp va=0x1405192f0 symbol=CWin32Surface_GetLanguage status=cleaned name=CWin32Surface::vfunc_29 subsys=vgui_and_input
 char* CWin32Surface_GetLanguage() { return g_szSurfaceLang3; }
 
-// @decomp va=0x140529e10 symbol=Bitmap_SetPos status=matched name=vgui::Bitmap::vfunc_1 subsys=vgui_and_input
+// @decomp va=0x140529e10 symbol=Bitmap_SetPos status=cleaned name=vgui::Bitmap::vfunc_1 subsys=vgui_and_input
 void Bitmap_SetPos(input3::Bitmap3* self, int x, int y) {
     self->m_nPosX = x;
     self->m_nPosY = y;
 }
 
-// @decomp va=0x14052c740 symbol=VPanelWrapper_GetFirstChild status=matched name=VPanelWrapper::vfunc_36 subsys=vgui_and_input
+// @decomp va=0x14052c740 symbol=VPanelWrapper_GetFirstChild status=cleaned name=VPanelWrapper::vfunc_36 subsys=vgui_and_input
 input3::VPanelNode3* VPanelWrapper_GetFirstChild(void* self, input3::VPanelNode3* vp) {
     return vp->m_pHead1;
 }
 
-// @decomp va=0x14052c760 symbol=VPanelWrapper_GetNextSibling status=matched name=VPanelWrapper::vfunc_38 subsys=vgui_and_input
+// @decomp va=0x14052c760 symbol=VPanelWrapper_GetNextSibling status=cleaned name=VPanelWrapper::vfunc_38 subsys=vgui_and_input
 input3::VPanelNode3* VPanelWrapper_GetNextSibling(void* self, input3::VPanelNode3* vp) {
     return vp->m_pNext;
 }
 
-// @decomp va=0x1405189f0 symbol=Win32Surface_MonitorEnumProc status=matched name=Win32Surface_MonitorEnumProc subsys=vgui_and_input
+// @decomp va=0x1405189f0 symbol=Win32Surface_MonitorEnumProc status=cleaned name=Win32Surface_MonitorEnumProc subsys=vgui_and_input
 int Win32Surface_MonitorEnumProc(void* hMon, void* hdc, const input3::Rect4* lprc, input3::Rect4* outRect) {
     input3::Rect4 tmp;
     UnionRect(&tmp, outRect, lprc);
@@ -546,7 +546,7 @@ int Win32Surface_MonitorEnumProc(void* hMon, void* hdc, const input3::Rect4* lpr
     return 1;
 }
 
-// @decomp va=0x14051a260 symbol=IBorder_ScalarDeletingDtor status=matched name=vgui::IBorder::vfunc_0 subsys=vgui_and_input
+// @decomp va=0x14051a260 symbol=IBorder_ScalarDeletingDtor status=cleaned name=vgui::IBorder::vfunc_0 subsys=vgui_and_input
 void* IBorder_ScalarDeletingDtor(void** self, u32 flags) {
     *self = &g_Vtbl_IBorder3;
     if (flags & 1) {
@@ -555,7 +555,7 @@ void* IBorder_ScalarDeletingDtor(void** self, u32 flags) {
     return self;
 }
 
-// @decomp va=0x1405151a0 symbol=CWin32Surface_SetClipRect status=matched name=CWin32Surface::vfunc_179 subsys=vgui_and_input
+// @decomp va=0x1405151a0 symbol=CWin32Surface_SetClipRect status=cleaned name=CWin32Surface::vfunc_179 subsys=vgui_and_input
 void CWin32Surface_SetClipRect(input3::Win32Surface3* self, int x0, int y0, int x1, int y1) {
     SetRectRgn(self->m_pPlatPanel->Plat()->m_hClipRgn, x0, y0, x1, y1);
 }
@@ -564,7 +564,7 @@ void CWin32Surface_SetClipRect(input3::Win32Surface3* self, int x0, int y0, int 
 // CInputWin32, CWin32Surface, CSystem, CScheme, CVGui core methods
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x1405187f0 symbol=CWin32Surface_GetTextWidthThunk status=matched name=CWin32Surface::vfunc_0 subsys=vgui_and_input
+// @decomp va=0x1405187f0 symbol=CWin32Surface_GetTextWidthThunk status=cleaned name=CWin32Surface::vfunc_0 subsys=vgui_and_input
 int CWin32Surface_GetTextWidthThunk(u8* self, const u16* text) {
     int w, h;
     ((input3::IWin32Surface3*)(self - 0x10))->GetTextSizeEx(1, text, w, h);
@@ -577,7 +577,7 @@ extern void* g_Vtbl_IImageBase3[];
 __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
 __declspec(dllimport) int __stdcall DestroyIcon(void* hIcon);
 
-// @decomp va=0x14051e010 symbol=CInputWin32_SetCursorPosRaw status=matched name=CInputWin32_SetCursorPosRaw subsys=vgui_and_input
+// @decomp va=0x14051e010 symbol=CInputWin32_SetCursorPosRaw status=cleaned name=CInputWin32_SetCursorPosRaw subsys=vgui_and_input
 void CInputWin32_SetCursorPosRaw(void* self, int x, int y) {
     if (g_pSurfCursorIn3->IsCursorLocked3C8()) {
         g_pSurfCursorIn3->SetCursorPos3D8(x, y);

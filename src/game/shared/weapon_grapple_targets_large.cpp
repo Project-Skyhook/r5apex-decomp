@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Adds and removes client/server grapple target entity references.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -76,7 +77,7 @@ static FORCEINLINE void Remove(u8** targets, s64& count, u8* entity)
 }
 using namespace GrappleTargets;
 
-// @decomp va=0x1409d9100 symbol=RemoveGrappleTarget_1409D9100 status=matched name=sub_1409d9100 subsys=weapons_and_combat
+// @decomp va=0x1409d9100 symbol=RemoveGrappleTarget_1409D9100 status=cleaned name=RemoveClientGrappleTarget subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void RemoveGrappleTarget_1409D9100(u8* entity)
 {
     if (!entity)
@@ -90,7 +91,7 @@ extern "C" DECOMP_NOINLINE void RemoveGrappleTarget_1409D9100(u8* entity)
     flags &= ~0x20000u;
 }
 
-// @decomp va=0x140fa0ad0 symbol=AddGrappleTarget_140FA0AD0 status=matched name=sub_140fa0ad0 subsys=weapons_and_combat
+// @decomp va=0x140fa0ad0 symbol=AddGrappleTarget_140FA0AD0 status=cleaned name=AddServerGrappleTarget subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void AddGrappleTarget_140FA0AD0(u8* entity)
 {
     if (!entity)
@@ -104,7 +105,7 @@ extern "C" DECOMP_NOINLINE void AddGrappleTarget_140FA0AD0(u8* entity)
     g_serverList_165E4A660.targets[index] = entity;
 }
 
-// @decomp va=0x140fa0b80 symbol=RemoveGrappleTarget_140FA0B80 status=matched name=sub_140fa0b80 subsys=weapons_and_combat
+// @decomp va=0x140fa0b80 symbol=RemoveGrappleTarget_140FA0B80 status=cleaned name=RemoveServerGrappleTarget subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void RemoveGrappleTarget_140FA0B80(u8* entity)
 {
     if (!entity)

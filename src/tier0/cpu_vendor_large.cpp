@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// CPUID vendor string comparison helper
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -18,7 +19,7 @@ static FORCEINLINE Registers QueryVendor()
 }
 }
 
-// @decomp va=0x140464240 symbol=MatchesVendor_140464240 status=matched name=sub_140464240 subsys=engine_core
+// @decomp va=0x140464240 symbol=MatchesVendor_140464240 status=cleaned name=MatchesVendor subsys=engine_core
 extern "C" DECOMP_NOINLINE int MatchesVendor_140464240(const int* vendor)
 {
     static const Registers cpu = QueryVendor();

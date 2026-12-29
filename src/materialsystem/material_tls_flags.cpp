@@ -1,3 +1,4 @@
+// Material TLS flag accessors and state queries
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstddef>
@@ -50,43 +51,43 @@ static FORCEINLINE Context* Prepared(Material* self)
 
 using namespace MaterialState;
 
-// @decomp va=0x1403ad2e0 symbol=Material_vfunc_33 status=matched name=CMaterial::vfunc_33 subsys=files_and_rpak
+// @decomp va=0x1403ad2e0 symbol=Material_vfunc_33 status=cleaned name=CMaterial::vfunc_33 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_vfunc_33(Material* self)
 {
     return (Prepared(self)->flags2 >> 5) & 1;
 }
 
-// @decomp va=0x1403ad330 symbol=Material_vfunc_34 status=matched name=CMaterial::vfunc_34 subsys=files_and_rpak
+// @decomp va=0x1403ad330 symbol=Material_vfunc_34 status=cleaned name=CMaterial::vfunc_34 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_vfunc_34(Material* self)
 {
     return (Prepared(self)->flags2 >> 6) & 1;
 }
 
-// @decomp va=0x1403ad380 symbol=Material_vfunc_35 status=matched name=CMaterial::vfunc_35 subsys=files_and_rpak
+// @decomp va=0x1403ad380 symbol=Material_vfunc_35 status=cleaned name=CMaterial::vfunc_35 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_vfunc_35(Material* self)
 {
     return (Prepared(self)->flags2 >> 7) & 1;
 }
 
-// @decomp va=0x1403ad3d0 symbol=Material_vfunc_36 status=matched name=CMaterial::vfunc_36 subsys=files_and_rpak
+// @decomp va=0x1403ad3d0 symbol=Material_vfunc_36 status=cleaned name=CMaterial::vfunc_36 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_vfunc_36(Material* self)
 {
     return (Prepared(self)->flags2 >> 14) & 1;
 }
 
-// @decomp va=0x1403ad420 symbol=Material_vfunc_37 status=matched name=CMaterial::vfunc_37 subsys=files_and_rpak
+// @decomp va=0x1403ad420 symbol=Material_vfunc_37 status=cleaned name=CMaterial::vfunc_37 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_vfunc_37(Material* self)
 {
     return (Prepared(self)->flags2 >> 15) & 1;
 }
 
-// @decomp va=0x1403ad470 symbol=Material_vfunc_38 status=matched name=CMaterial::vfunc_38 subsys=files_and_rpak
+// @decomp va=0x1403ad470 symbol=Material_vfunc_38 status=cleaned name=CMaterial::vfunc_38 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Material_vfunc_38(Material* self)
 {
     return (Prepared(self)->flags2 >> 18) & 1;
 }
 
-// @decomp va=0x1403ad680 symbol=Material_vfunc_87 status=matched name=CMaterial::vfunc_87 subsys=files_and_rpak
+// @decomp va=0x1403ad680 symbol=Material_vfunc_87 status=cleaned name=CMaterial::vfunc_87 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE float Material_vfunc_87(Material* self)
 {
     return Prepared(self)->scalar;

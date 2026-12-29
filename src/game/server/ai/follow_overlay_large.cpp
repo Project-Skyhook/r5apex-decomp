@@ -1,3 +1,4 @@
+// Server CAI_FollowBehavior debug overlay text helper.
 namespace AIFollowOverlay
 {
 struct Actor { char pad[0x5e0]; unsigned overlays; };
@@ -25,7 +26,7 @@ static __forceinline void* Resolve(unsigned handle)
     return entry.serial == handle >> 16 ? entry.entity : nullptr;
 }
 
-// @decomp va=0x140ee1f00 symbol=AI_FollowBehaviorOverlay_140EE1F00 status=matched name=CAI_FollowBehavior::vfunc_24 subsys=ai_and_nav
+// @decomp va=0x140ee1f00 symbol=AI_FollowBehaviorOverlay_140EE1F00 status=cleaned name=CAI_FollowBehavior::FollowBehaviorOverlay subsys=ai_and_nav
 extern "C" __declspec(noinline) int AI_FollowBehaviorOverlay_140EE1F00(FollowBehavior* self, int line)
 {
     line = BaseOverlay_140EDEB90(self, line);

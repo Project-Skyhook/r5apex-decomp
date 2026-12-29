@@ -1,3 +1,4 @@
+// Source Engine: Serializes a CreateStringTable network message payload.
 #include "tier0/platform.h"
 
 struct StringTableWriter
@@ -39,7 +40,7 @@ struct StringTableSource
 
 extern "C" int WriteUpdates_14025C5B0(StringTableSource*, void*, StringTableWriter*, int);
 
-// @decomp va=0x14025e040 symbol=NetworkStringTable_WriteCreate_14025E040 status=matched name=CNetworkStringTable::vfunc_21 subsys=engine_core
+// @decomp va=0x14025e040 symbol=NetworkStringTable_WriteCreate_14025E040 status=cleaned name=CNetworkStringTable::vfunc_21 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool NetworkStringTable_WriteCreate_14025E040(StringTableSource* table, CreateStringTable* msg, void* buffer, int size)
 {
     StringTableWriter& out = msg->stream;

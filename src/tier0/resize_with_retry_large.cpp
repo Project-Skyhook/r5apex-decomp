@@ -1,3 +1,4 @@
+// Tier0 buffer resize-with-retry allocation helper
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ static FORCEINLINE void* TryResize(byte* data, size_t size)
 }
 }
 
-// @decomp va=0x140461d60 symbol=ResizeWithRetry_140461D60 status=matched name=sub_140461d60 subsys=engine_core
+// @decomp va=0x140461d60 symbol=ResizeWithRetry_140461D60 status=cleaned name=ResizeWithRetry subsys=engine_core
 extern "C" DECOMP_NOINLINE void* ResizeWithRetry_140461D60(byte* data, size_t size)
 {
     void* result = TryResize(data, size);

@@ -1,3 +1,4 @@
+// Server entity and projectile creation by classname.
 #include "tier0/platform.h"
 
 namespace ServerSpawn
@@ -33,7 +34,7 @@ static FORCEINLINE bool IsProjectile(u8* entity)
 }
 using namespace ServerSpawn;
 
-// @decomp va=0x140e400a0 symbol=Entities_CreateByClassname_140E400A0 status=matched name=sub_140e400a0 subsys=server_and_world
+// @decomp va=0x140e400a0 symbol=Entities_CreateByClassname_140E400A0 status=cleaned name=Entities_CreateByClassname subsys=server_and_world
 extern "C" DECOMP_NOINLINE u8* Entities_CreateByClassname_140E400A0(const char* name)
 {
     u8* entity = Create(name);
@@ -50,7 +51,7 @@ extern "C" DECOMP_NOINLINE u8* Entities_CreateByClassname_140E400A0(const char* 
     return entity;
 }
 
-// @decomp va=0x140e40140 symbol=Entities_CreateProjectileByClassname_140E40140 status=matched name=sub_140e40140 subsys=server_and_world
+// @decomp va=0x140e40140 symbol=Entities_CreateProjectileByClassname_140E40140 status=cleaned name=Entities_CreateProjectileByClassname subsys=server_and_world
 extern "C" DECOMP_NOINLINE u8* Entities_CreateProjectileByClassname_140E40140(const char* name, u8* owner)
 {
     u8* entity = Create(name);

@@ -1,3 +1,4 @@
+// Server CBaseViewModel transmit mask accessor.
 // @decomp-flags /fp:precise
 #include "mathlib/vector.h"
 
@@ -117,7 +118,7 @@ extern "C" DECOMP_NOINLINE Vector* ServerEntity_NormalizeLocalAngles(EntityAngle
     return pOut;
 }
 
-// @decomp va=0x140d0c880 symbol=CBaseViewModel_GetTransmitMask_140D0C880 status=matched name=CBaseViewModel::vfunc_22 subsys=server_and_world
+// @decomp va=0x140d0c880 symbol=CBaseViewModel_GetTransmitMask_140D0C880 status=cleaned name=CBaseViewModel::GetTransmitMask subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CBaseViewModel_GetTransmitMask_140D0C880(u8* self, u64* outMask)
 {
     outMask[0] = 0;

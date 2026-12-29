@@ -1,3 +1,4 @@
+// Source Engine tier1: V_MakeAbsolutePath implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -33,7 +34,7 @@ static FORCEINLINE void AppendPath(char* out, ptrdiff_t size, const char* path)
         Append_1411C1A80(out, path, count)[size - 1] = 0;
 }
 
-// @decomp va=0x14047d4d0 symbol=V_MakeAbsolutePath_14047D4D0 status=matched name=sub_14047d4d0 subsys=engine_core
+// @decomp va=0x14047d4d0 symbol=V_MakeAbsolutePath_14047D4D0 status=cleaned name=V_MakeAbsolutePath subsys=engine_core
 extern "C" DECOMP_NOINLINE void V_MakeAbsolutePath_14047D4D0(char* out, ptrdiff_t size,
     const char* path, const char* base)
 {

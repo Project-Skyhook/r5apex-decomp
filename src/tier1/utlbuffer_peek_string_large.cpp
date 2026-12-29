@@ -1,3 +1,4 @@
+// Source Engine tier1: PeekStringLength implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -63,7 +64,7 @@ static FORCEINLINE bool IsSpace(byte c)
     return c <= 13 || c == 32;
 }
 
-// @decomp va=0x14047df70 symbol=PeekStringLength_14047DF70 status=matched name=sub_14047df70 subsys=engine_core
+// @decomp va=0x14047df70 symbol=PeekStringLength_14047DF70 status=cleaned name=PeekStringLength subsys=engine_core
 extern "C" DECOMP_NOINLINE ptrdiff_t PeekStringLength_14047DF70(Buffer* b)
 {
     if (b->error)

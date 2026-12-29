@@ -1,3 +1,4 @@
+// Server AI contact record lookup and insertion helpers.
 #include "tier0/platform.h"
 
 namespace EnemyContacts
@@ -28,7 +29,7 @@ extern void Balance_140F41890(Tree*, byte);
 }
 using namespace EnemyContacts;
 
-// @decomp va=0x140f35900 symbol=AI_FindContact_140F35900 status=matched name=sub_140f35900 subsys=ai_and_nav
+// @decomp va=0x140f35900 symbol=AI_FindContact_140F35900 status=cleaned name=AI_FindContact subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE byte AI_FindContact_140F35900(Tree* self, Entity* const& entity)
 {
     Entry key;
@@ -46,7 +47,7 @@ extern "C" DECOMP_NOINLINE byte AI_FindContact_140F35900(Tree* self, Entity* con
     return i;
 }
 
-// @decomp va=0x140f359b0 symbol=AI_InsertContact_140F359B0 status=matched name=sub_140f359b0 subsys=ai_and_nav
+// @decomp va=0x140f359b0 symbol=AI_InsertContact_140F359B0 status=cleaned name=AI_InsertContact subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE byte AI_InsertContact_140F359B0(Tree* self, Entity* const& entity, Contact* const& contact)
 {
     Entry key = {entity, contact};

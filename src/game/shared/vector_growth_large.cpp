@@ -91,13 +91,13 @@ struct TailVector
     }
 
 };
-// @decomp va=0x140a1da70 symbol=GrowVector_140A1DA70 status=matched name=sub_140a1da70 subsys=weapons_and_combat
+// @decomp va=0x140a1da70 symbol=GrowVector_140A1DA70 status=cleaned name=WeaponVector_Grow_Client subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void GrowVector_140A1DA70(TailVector<0x1ac8>* __restrict self, int extra)
 {
     self->AddMultipleToTail(extra);
 }
 
-// @decomp va=0x140fe3e70 symbol=GrowVector_140FE3E70 status=matched name=sub_140fe3e70 subsys=weapons_and_combat
+// @decomp va=0x140fe3e70 symbol=GrowVector_140FE3E70 status=cleaned name=WeaponVector_Grow_Server subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void GrowVector_140FE3E70(TailVector<0x1e10>* __restrict self, int extra)
 {
     self->AddMultipleToTail(extra);

@@ -1,3 +1,4 @@
+// Server player motion state update helper.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -44,7 +45,7 @@ static FORCEINLINE void NetworkStateChanged(Player* player)
 
 using namespace ServerPlayerMotion;
 
-// @decomp va=0x140c017e0 symbol=UpdatePlayerMotion_140C017E0 status=matched name=sub_140c017e0 subsys=server_and_world
+// @decomp va=0x140c017e0 symbol=UpdatePlayerMotion_140C017E0 status=cleaned name=UpdatePlayerMotion subsys=server_and_world
 extern "C" DECOMP_NOINLINE float UpdatePlayerMotion_140C017E0(Player* player, float a, float b, float c, float d)
 {
     if (!player || !player->methods->IsPlayer(player))

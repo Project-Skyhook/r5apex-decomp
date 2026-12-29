@@ -1,3 +1,4 @@
+// Server AI sorted record insertion helper.
 #include "tier0/platform.h"
 
 namespace AISortedRecords
@@ -94,7 +95,7 @@ static FORCEINLINE int Find(const Records& records, const Record& value)
 }
 using namespace AISortedRecords;
 
-// @decomp va=0x140f36430 symbol=AI_InsertSortedRecord_140F36430 status=matched name=sub_140f36430 subsys=ai_and_nav
+// @decomp va=0x140f36430 symbol=AI_InsertSortedRecord_140F36430 status=cleaned name=AI_InsertSortedRecord subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int AI_InsertSortedRecord_140F36430(void*, const Record& value)
 {
     auto& records = records_165DB1580;

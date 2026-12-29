@@ -1,3 +1,4 @@
+// Source Engine: Updates the active session tag ConVar value.
 #include "tier0/platform.h"
 #include <time.h>
 
@@ -17,7 +18,7 @@ extern "C" int g_sessionFlags_141840448;
 extern "C" SessionVar* g_prefixVar_141840458;
 extern "C" int V_snprintf_14047CBE0(char*, int, const char*, ...);
 
-// @decomp va=0x1402706c0 symbol=UpdateSessionTag_1402706C0 status=matched name=sub_1402706c0 subsys=engine_core
+// @decomp va=0x1402706c0 symbol=UpdateSessionTag_1402706C0 status=cleaned name=UpdateSessionTag subsys=engine_core
 extern "C" DECOMP_NOINLINE void UpdateSessionTag_1402706C0()
 {
     char* tag = g_sessionTag_16705B8B0;

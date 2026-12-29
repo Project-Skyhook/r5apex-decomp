@@ -1,3 +1,4 @@
+// Server service pair dispatch and pilot activity modifier save ops.
 #include "tier0/platform.h"
 
 namespace
@@ -5,7 +6,7 @@ namespace
 struct ServerService { const void* const* methods; };
 }
 
-// @decomp va=0x140d7a860 symbol=ServerService_DispatchPair_D7A860 status=matched name=sub_140d7a860 subsys=server_and_world
+// @decomp va=0x140d7a860 symbol=ServerService_DispatchPair_D7A860 status=cleaned name=ServerService_DispatchPair subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ServerService_DispatchPair_D7A860(ServerService* service, void* first, void* second)
 {
     using Dispatch = void (*)(ServerService*, void*);
@@ -15,7 +16,7 @@ extern "C" DECOMP_NOINLINE void ServerService_DispatchPair_D7A860(ServerService*
 
 extern "C" u64 ConvertModifier_14033E200(void* modifier);
 
-// @decomp va=0x140d8f8a0 symbol=PilotClassActivityModifier_Save status=matched name=PilotClassActivityModifierSaveRestoreDataOps::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d8f8a0 symbol=PilotClassActivityModifier_Save status=cleaned name=PilotClassActivityModifierSaveRestoreDataOps::Save subsys=server_and_world
 extern "C" DECOMP_NOINLINE void PilotClassActivityModifier_Save(void*, void** field, ServerService* writer)
 {
     using Write = void (*)(ServerService*, u64);

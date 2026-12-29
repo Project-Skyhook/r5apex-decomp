@@ -1,3 +1,4 @@
+// Collision property world-space AABB calculation
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ extern "C" void UpdateTransform_14061F810(Entity*);
 extern "C" void TransformBounds_14042F4C0(const float (*)[4], const Vec&, const Vec&, Vec&, Vec&);
 }
 
-// @decomp va=0x1407eff80 symbol=WorldSpaceAABB_1407EFF80 status=matched name=C_CollisionProperty::vfunc_4 subsys=animation
+// @decomp va=0x1407eff80 symbol=WorldSpaceAABB_1407EFF80 status=cleaned name=C_CollisionProperty::vfunc_4 subsys=animation
 extern "C" DECOMP_NOINLINE void WorldSpaceAABB_1407EFF80(Collision* c, Vec& mins, Vec& maxs)
 {
     const Vec& lo = c->mins;

@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA /fp:precise
+// Source Engine filesystem: CMaterial::QueueVector implementation.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -64,7 +65,7 @@ struct Command
 };
 }
 
-// @decomp va=0x1403b10a0 symbol=QueueVector_1403B10A0 status=matched name=CMaterial::vfunc_121 subsys=files_and_rpak
+// @decomp va=0x1403b10a0 symbol=QueueVector_1403B10A0 status=cleaned name=CMaterial::QueueVector subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void QueueVector_1403B10A0(Material* __restrict mat, short index, float x, float y)
 {
     int mode = g_MaterialMode;

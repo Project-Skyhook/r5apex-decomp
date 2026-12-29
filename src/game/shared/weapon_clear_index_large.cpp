@@ -1,3 +1,4 @@
+// Source Engine: Script method clearing the networked weapon index field to -1.
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;
 
@@ -7,7 +8,7 @@ struct WeaponChanges
     virtual void Changed(void*) = 0;
 };
 
-// @decomp va=0x1410217e0 symbol=ScriptWeapon_1410217E0 status=matched name=sub_1410217e0 subsys=weapons_and_combat
+// @decomp va=0x1410217e0 symbol=ScriptWeapon_1410217E0 status=cleaned name=ScriptWeapon_ClearIndex subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptWeapon_1410217E0(VM* vm)
 {
     void* receiver;

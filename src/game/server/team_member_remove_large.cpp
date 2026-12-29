@@ -1,3 +1,4 @@
+// Server CTeam player removal handler.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -30,7 +31,7 @@ extern "C" u8* g_rules_141724338;
 }
 using namespace ServerTeam;
 
-// @decomp va=0x140e13b30 symbol=Team_RemovePlayer_140E13B30 status=matched name=CTeam::vfunc_284 subsys=server_and_world
+// @decomp va=0x140e13b30 symbol=Team_RemovePlayer_140E13B30 status=cleaned name=CTeam::RemovePlayer subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Team_RemovePlayer_140E13B30(u8* team, u8* player)
 {
     int& count = *reinterpret_cast<int*>(team + 0xb48);

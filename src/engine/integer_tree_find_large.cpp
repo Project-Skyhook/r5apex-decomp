@@ -1,3 +1,4 @@
+// Source Engine: Searches an integer-keyed red-black tree and returns the node index.
 #include "tier0/platform.h"
 
 namespace
@@ -24,7 +25,7 @@ struct Tree
 extern "C" Links* GetLinks_1402244B0(Tree*, u16);
 }
 
-// @decomp va=0x140222040 symbol=FindIntegerKey_140222040 status=matched name=sub_140222040 subsys=engine_core
+// @decomp va=0x140222040 symbol=FindIntegerKey_140222040 status=cleaned name=FindIntegerKey subsys=engine_core
 extern "C" DECOMP_NOINLINE u16 FindIntegerKey_140222040(Tree* tree, const int& key)
 {
     int search = key;

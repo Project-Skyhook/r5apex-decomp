@@ -1,3 +1,4 @@
+// Server script player handle setter.
 #include "vscript/script_instance.h"
 
 namespace ServerScriptPlayerHandle
@@ -25,7 +26,7 @@ extern "C" void ScriptError_1408DDB70(const char*, ...);
 
 using namespace ServerScriptPlayerHandle;
 
-// @decomp va=0x140c8b790 symbol=SQ_SetPlayerHandle_140C8B790 status=matched name=sub_140c8b790 subsys=server_and_world
+// @decomp va=0x140c8b790 symbol=SQ_SetPlayerHandle_140C8B790 status=cleaned name=SQ_SetPlayerHandle subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetPlayerHandle_140C8B790(VM* vm)
 {
     void* receiver;

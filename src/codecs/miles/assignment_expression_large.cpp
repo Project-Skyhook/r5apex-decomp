@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_ParseAssignment implementation.
 #include "tier0/platform.h"
 
 
@@ -23,7 +24,7 @@ extern "C" int NextToken_14108B7B0(void*);
 extern "C" Node* ParseExpression_141070DE0(Parser*);
 }
 
-// @decomp va=0x141070d00 symbol=Miles_ParseAssignment_141070D00 status=matched name=sub_141070d00 subsys=audio_and_miles
+// @decomp va=0x141070d00 symbol=Miles_ParseAssignment_141070D00 status=cleaned name=Miles_ParseAssignment subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* Miles_ParseAssignment_141070D00(Parser* parser, Node* left, bool wrap)
 {
     Node* node;

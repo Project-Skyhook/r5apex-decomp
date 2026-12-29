@@ -1,3 +1,4 @@
+// Source Engine tier1: V_stristr implementation.
 #include "tier0/platform.h"
 
 static FORCEINLINE byte Lower(byte c)
@@ -5,7 +6,7 @@ static FORCEINLINE byte Lower(byte c)
     return c >= 'A' && c <= 'Z' ? c + 32 : c;
 }
 
-// @decomp va=0x14047c870 symbol=V_stristr_14047C870 status=matched name=sub_14047c870 subsys=engine_core
+// @decomp va=0x14047c870 symbol=V_stristr_14047C870 status=cleaned name=V_stristr subsys=engine_core
 extern "C" DECOMP_NOINLINE const char* V_stristr_14047C870(const char* text, const char* search)
 {
     if (!text || !search)

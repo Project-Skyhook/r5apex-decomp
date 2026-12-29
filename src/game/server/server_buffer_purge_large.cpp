@@ -1,3 +1,4 @@
+// Server buffer purge and allocator cleanup helper.
 namespace
 {
 struct Allocator
@@ -22,7 +23,7 @@ struct BufferList
 extern "C" Allocator* g_Allocator_14D40B538;
 extern "C" Allocator* GetAllocator_140462930();
 
-// @decomp va=0x140e5dce0 symbol=PurgeBuffers_140E5DCE0 status=matched name=sub_140e5dce0 subsys=server_and_world
+// @decomp va=0x140e5dce0 symbol=PurgeBuffers_140E5DCE0 status=cleaned name=PurgeBuffers subsys=server_and_world
 extern "C" void PurgeBuffers_140E5DCE0(BufferList* list)
 {
     int count = list->size;

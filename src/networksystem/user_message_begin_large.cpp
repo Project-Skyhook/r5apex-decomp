@@ -1,3 +1,4 @@
+// Source Engine networksystem: UserMessageBegin implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -42,7 +43,7 @@ extern "C" void Warning_140295820(const char*, ...);
 
 extern "C" void SetName_14047FA30(void*, const char*, size_t);
 
-// @decomp va=0x140314660 symbol=UserMessageBegin_140314660 status=matched name=UserMessageBegin subsys=network
+// @decomp va=0x140314660 symbol=UserMessageBegin_140314660 status=cleaned name=UserMessageBegin subsys=network
 extern "C" DECOMP_NOINLINE BitWriter* UserMessageBegin_140314660(void*, Filter* filter, int type, const char* name, int flags)
 {
     auto& state = g_State_141843660;

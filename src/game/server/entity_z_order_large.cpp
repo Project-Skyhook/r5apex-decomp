@@ -1,3 +1,4 @@
+// Server entity z-order and custom state range-checked setters.
 #include "tier0/platform.h"
 
 namespace
@@ -31,7 +32,7 @@ static FORCEINLINE void Set(unsigned& field, unsigned value)
 }
 }
 
-// @decomp va=0x140d092a0 symbol=Entity_SetZOrder_140D092A0 status=matched name=sub_140d092a0 subsys=server_and_world
+// @decomp va=0x140d092a0 symbol=Entity_SetZOrder_140D092A0 status=cleaned name=Entity_SetZOrder subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Entity_SetZOrder_140D092A0(Entity* self, unsigned value)
 {
 
@@ -42,7 +43,7 @@ extern "C" DECOMP_NOINLINE void Entity_SetZOrder_140D092A0(Entity* self, unsigne
         Warning_1408DDB70("zOrder(%d) must be in the interval [0, %d)", value, 256);
 }
 
-// @decomp va=0x140d09340 symbol=Entity_SetCustomState_140D09340 status=matched name=sub_140d09340 subsys=server_and_world
+// @decomp va=0x140d09340 symbol=Entity_SetCustomState_140D09340 status=cleaned name=Entity_SetCustomState subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Entity_SetCustomState_140D09340(Entity* self, unsigned value)
 {
 

@@ -1,3 +1,4 @@
+// Server script navmesh AI position reachability check.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -45,7 +46,7 @@ extern "C" bool Reachable_140EF9B70(Entity*, const void*, int);
 }
 using namespace ScriptNavCheck;
 
-// @decomp va=0x140d25420 symbol=SQ_NavMesh_IsPosReachableForAI_140D25420 status=matched name=sub_140d25420 subsys=server_and_world
+// @decomp va=0x140d25420 symbol=SQ_NavMesh_IsPosReachableForAI_140D25420 status=cleaned name=SQ_NavMesh_IsPosReachableForAI subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_NavMesh_IsPosReachableForAI_140D25420(VM* vm)
 {
     Value* args = vm->args;

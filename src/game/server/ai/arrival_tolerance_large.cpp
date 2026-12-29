@@ -1,3 +1,4 @@
+// Server AI path arrival tolerance setter.
 // @decomp-flags /fp:precise
 namespace AIApproach
 {
@@ -9,7 +10,7 @@ extern void Error_1408DDB70(const char*, ...);
 }
 using namespace AIApproach;
 
-// @decomp va=0x140ebe2a0 symbol=AI_SetArrivalTolerance_140EBE2A0 status=matched name=sub_140ebe2a0 subsys=ai_and_nav
+// @decomp va=0x140ebe2a0 symbol=AI_SetArrivalTolerance_140EBE2A0 status=cleaned name=AI_SetArrivalTolerance subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_SetArrivalTolerance_140EBE2A0(NPC* self, float tolerance)
 {
     Behavior* behavior;

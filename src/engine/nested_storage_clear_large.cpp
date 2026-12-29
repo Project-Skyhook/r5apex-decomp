@@ -1,3 +1,4 @@
+// Source Engine: Clears nested container storage buffers across an array.
 #include "tier0/platform.h"
 
 namespace
@@ -51,7 +52,7 @@ struct StorageArray
 };
 }
 
-// @decomp va=0x1401e2e60 symbol=ClearNestedStorage_1401E2E60 status=matched name=sub_1401e2e60 subsys=engine_core
+// @decomp va=0x1401e2e60 symbol=ClearNestedStorage_1401E2E60 status=cleaned name=ClearNestedStorage subsys=engine_core
 extern "C" DECOMP_NOINLINE void ClearNestedStorage_1401E2E60(StorageArray* array)
 {
     for (int i = array->count - 1; i >= 0; --i)

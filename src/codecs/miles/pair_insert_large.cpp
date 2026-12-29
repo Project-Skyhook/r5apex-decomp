@@ -1,3 +1,4 @@
+// Source Engine vscript (codecs/miles): Miles_InsertPair implementation.
 #include "tier0/platform.h"
 
 
@@ -30,7 +31,7 @@ extern "C" u64 Total_14D4F38F8;
 extern "C" Entry* Lookup_140B34650(void*, Value*, void**, void**, bool);
 }
 
-// @decomp va=0x141049e70 symbol=Miles_InsertPair_141049E70 status=matched name=sub_141049e70 subsys=audio_and_miles
+// @decomp va=0x141049e70 symbol=Miles_InsertPair_141049E70 status=cleaned name=Miles_InsertPair subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_InsertPair_141049E70(VM* vm, Item* parent, const Value* key, const Value* value, void* context, Item** head)
 {
     Bytes_14D4F3900[vm->shared->index] += sizeof(Item);

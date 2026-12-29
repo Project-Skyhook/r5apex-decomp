@@ -1,3 +1,4 @@
+// Server AI movement distance computation helper.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <xmmintrin.h>
@@ -18,7 +19,7 @@ struct Movement
 }
 using namespace AIMovementDistance;
 
-// @decomp va=0x140f04260 symbol=AI_MovementDistance_140F04260 status=matched name=sub_140f04260 subsys=ai_and_nav
+// @decomp va=0x140f04260 symbol=AI_MovementDistance_140F04260 status=cleaned name=AI_MovementDistance subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE float AI_MovementDistance_140F04260(Movement* self)
 {
     using Speed = float (*)(NPC*);

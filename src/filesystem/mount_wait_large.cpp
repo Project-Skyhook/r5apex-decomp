@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::WaitForMounts implementation.
 #include "tier0/platform.h"
 
 namespace MountWait {
@@ -23,7 +24,7 @@ extern "C" void HelpWithJobsOrSleep_14045A1D0(Predicate, Mount*, u64, u64, void*
 }
 using namespace MountWait;
 
-// @decomp va=0x140380100 symbol=BaseFileSystem_WaitForMounts_380100 status=matched name=CBaseFileSystem::vfunc_83 subsys=files_and_rpak
+// @decomp va=0x140380100 symbol=BaseFileSystem_WaitForMounts_380100 status=cleaned name=CBaseFileSystem::WaitForMounts subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void BaseFileSystem_WaitForMounts_380100(FileSystem* fs, Mount* request)
 {
     if (request)

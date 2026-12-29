@@ -1,3 +1,4 @@
+// Source Engine tier1: CommitTo implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -31,7 +32,7 @@ static FORCEINLINE byte* Align(byte* p, size_t alignment)
 }
 }
 
-// @decomp va=0x140479980 symbol=CommitTo_140479980 status=matched name=sub_140479980 subsys=engine_core
+// @decomp va=0x140479980 symbol=CommitTo_140479980 status=cleaned name=CommitTo subsys=engine_core
 extern "C" DECOMP_NOINLINE bool CommitTo_140479980(Stack* stack, byte* requested)
 {
     if (stack->physical)

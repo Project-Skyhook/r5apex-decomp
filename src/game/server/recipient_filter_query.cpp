@@ -1,3 +1,4 @@
+// Server CRecipientFilter recipient index and distance queries.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <xmmintrin.h>
@@ -42,7 +43,7 @@ struct Vector { float x, y, z; };
 }
 using namespace ServerRecipientQuery;
 
-// @decomp va=0x140e01380 symbol=GetRecipientIndex_140E01380 status=matched name=shared_vfunc_e01380 subsys=server_and_world
+// @decomp va=0x140e01380 symbol=GetRecipientIndex_140E01380 status=cleaned name=GetRecipientIndex subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetRecipientIndex_140E01380(Filter* filter, int pos)
 {
     using Count = int (*)(Filter*);
@@ -51,7 +52,7 @@ extern "C" DECOMP_NOINLINE int GetRecipientIndex_140E01380(Filter* filter, int p
     return -1;
 }
 
-// @decomp va=0x140e013c0 symbol=GetRecipientDistance_140E013C0 status=matched name=shared_vfunc_e013c0 subsys=server_and_world
+// @decomp va=0x140e013c0 symbol=GetRecipientDistance_140E013C0 status=cleaned name=GetRecipientDistance subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetRecipientDistance_140E013C0(Filter* filter, int pos, const Vector* point)
 {
     int index = filter->players[pos].index;

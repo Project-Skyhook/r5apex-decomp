@@ -1,3 +1,4 @@
+// Source Engine: Dispatches an action callback on a weapon and its resolved owner.
 #include "tier0/platform.h"
 
 namespace
@@ -25,7 +26,7 @@ static FORCEINLINE byte* Resolve(const unsigned& handle)
 extern "C" void WeaponDispatch_140A4D550(byte*, const char*);
 }
 
-// @decomp va=0x140a3e5d0 symbol=Weapon_DispatchAction_140A3E5D0 status=matched name=sub_140a3e5d0 subsys=weapons_and_combat
+// @decomp va=0x140a3e5d0 symbol=Weapon_DispatchAction_140A3E5D0 status=cleaned name=Weapon_DispatchAction subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_DispatchAction_140A3E5D0(byte* self)
 {
     byte* owner = Resolve(*reinterpret_cast<unsigned*>(self + 0x1300));

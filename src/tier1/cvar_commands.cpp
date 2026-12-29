@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Source Engine tier1: CCvar iterator factory and command lookup helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -32,7 +33,7 @@ static FORCEINLINE Allocator* Mem()
     return allocator;
 }
 
-// @decomp va=0x140597c10 symbol=ConVarSystem_CreateIterator status=matched name=CCvar::FactoryInternalIterator subsys=physics
+// @decomp va=0x140597c10 symbol=ConVarSystem_CreateIterator status=cleaned name=CCvar::FactoryInternalIterator subsys=physics
 extern "C" DECOMP_NOINLINE Iterator* ConVarSystem_CreateIterator(u8* owner)
 {
     Allocator* mem = Mem();
@@ -49,7 +50,7 @@ extern "C" DECOMP_NOINLINE Iterator* ConVarSystem_CreateIterator(u8* owner)
     return nullptr;
 }
 
-// @decomp va=0x1405983f0 symbol=ConVarSystem_FindCommand status=matched name=CCvar::FindCommand subsys=physics
+// @decomp va=0x1405983f0 symbol=ConVarSystem_FindCommand status=cleaned name=CCvar::FindCommand subsys=physics
 extern "C" DECOMP_NOINLINE Command* ConVarSystem_FindCommand(Registry* self, const char* name)
 {
     Command* command = Find_140597A00(self->commands, name);

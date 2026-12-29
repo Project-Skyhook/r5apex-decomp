@@ -1,3 +1,4 @@
+// Server CPlayer consumable inventory add script helper.
 #include <intrin.h>
 
 namespace
@@ -29,7 +30,7 @@ struct Player
 extern "C" ChangeList** g_ChangeLists_14D4EC368;
 extern "C" void InventoryError_1408DDB70(const char*, ...);
 
-// @decomp va=0x140dc7100 symbol=ConsumableInventoryAdd_140DC7100 status=matched name=sub_140dc7100 subsys=server_and_world
+// @decomp va=0x140dc7100 symbol=ConsumableInventoryAdd_140DC7100 status=cleaned name=ConsumableInventoryAdd subsys=server_and_world
 extern "C" void ConsumableInventoryAdd_140DC7100(Player* self, int type, int slot)
 {
     const char* method = "CPlayer::Script_ConsumableInventory_Add";

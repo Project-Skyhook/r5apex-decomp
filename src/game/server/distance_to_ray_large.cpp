@@ -1,3 +1,4 @@
+// Server point-to-ray distance computation helper.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -27,7 +28,7 @@ struct Vector
 extern "C" float g_epsilon_163FEA524;
 }
 
-// @decomp va=0x140d88ba0 symbol=DistanceToRay_140D88BA0 status=matched name=sub_140d88ba0 subsys=server_and_world
+// @decomp va=0x140d88ba0 symbol=DistanceToRay_140D88BA0 status=cleaned name=DistanceToRay subsys=server_and_world
 extern "C" DECOMP_NOINLINE float DistanceToRay_140D88BA0(const Vector& point, const Vector& start, const Vector& end)
 {
     Vector delta = point - start;

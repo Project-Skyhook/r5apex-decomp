@@ -1,3 +1,4 @@
+// Source Engine: Formats an end-game reason and transitions out of the active session.
 #include "tier0/platform.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -14,7 +15,7 @@ extern "C" void Disconnect_14023CCA0(bool);
 extern "C" void Report_140295820(const char*, ...);
 extern "C" void Cleanup_1402BF650();
 
-// @decomp va=0x14022f9a0 symbol=Host_EndGame_14022F9A0 status=matched name=sub_14022f9a0 subsys=engine_core
+// @decomp va=0x14022f9a0 symbol=Host_EndGame_14022F9A0 status=cleaned name=Host_EndGame subsys=engine_core
 extern "C" DECOMP_NOINLINE void Host_EndGame_14022F9A0(bool showMenu, const char* fmt, ...)
 {
     char text[1024];

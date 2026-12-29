@@ -1,3 +1,4 @@
+// Server AI movement condition check helper.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -45,7 +46,7 @@ extern void* Query_140B54880(NPC*);
 }
 using namespace AIMovementConditions;
 
-// @decomp va=0x140f0b620 symbol=AI_CheckMovementConditions_140F0B620 status=matched name=sub_140f0b620 subsys=ai_and_nav
+// @decomp va=0x140f0b620 symbol=AI_CheckMovementConditions_140F0B620 status=cleaned name=AI_CheckMovementConditions subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_CheckMovementConditions_140F0B620(Navigator* self, bool checkState)
 {
     NPC* npc = self->owner;

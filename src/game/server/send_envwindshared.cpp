@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_EnvWindShared.
 #include "tier0/platform.h"
 
 namespace Send_DT_EnvWindShared
@@ -117,7 +118,7 @@ extern "C" Table SendTable_1423CA6E0;
 }
 using namespace Send_DT_EnvWindShared;
 
-// @decomp va=0x140d34770 symbol=SendInit_DT_EnvWindShared status=matched name=sub_140d34770 subsys=server_and_world
+// @decomp va=0x140d34770 symbol=SendInit_DT_EnvWindShared status=cleaned name=DT_EnvWindShared::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_EnvWindShared()
 {
     static Property props[] = {

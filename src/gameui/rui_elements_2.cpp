@@ -1040,7 +1040,7 @@ CNestedPanelRui2* CNestedPanel_Ctor(CNestedPanelRui2* self)
     VGui_CtorBaseEditablePanel(self);
     self->m_pVftable = g_CNestedPanelVftable2;
     INIT_RUI_VGUI_MAPS(CNestedPanel, EditablePanel);
-    self->m_nSymbol = ((ISymbolTableRui2*)&g_SymbolTableRui2)->AddString("CNestedPanel", true);
+    self->m_nSymbol = ((ISymbolTableRui2*)&g_SymbolTableRui2)->AddString("TextboxConsoleKeyboard", true);
     memset(self->m_szPath, 0, sizeof(self->m_szPath));
     VGui_RegisterPanel280(self->m_pManager, self);
     return self;
@@ -1124,12 +1124,12 @@ void KeyboardBindingsPanel_OnKeyCodeTyped(KeyBindPanelRui2* self, int nKey)
         return;
     if (nKey == 0x40)
     {
-        KeyBind_RunActionRui(self, "UnbindKey");
+        KeyBind_RunActionRui(self, "ChangeKey");
         return;
     }
     if (nKey == 0x6d)
     {
-        KeyBind_RunActionRui(self, "BindKey");
+        KeyBind_RunActionRui(self, "ClearKey");
         return;
     }
     KeyBind_BaseOnKeyRui(self, nKey);
@@ -1147,7 +1147,7 @@ int HudSq_GetGlobalFlag(SqVmCtxRui2* v)
     }
     else
     {
-        Hud_ScriptErrRui("Invalid flag %d", idx);
+        Hud_ScriptErrRui("Invalid visGroupID %d", idx);
         val = false;
     }
     SqVm_PushBoolRui2(v, val);
@@ -1169,7 +1169,7 @@ int HudSq_SetGlobalFlag(SqVmCtxRui2* v)
     }
     else
     {
-        Hud_ScriptErrRui("Invalid flag %d", idx);
+        Hud_ScriptErrRui("Invalid visGroupID %d", idx);
     }
     if (v->m_pShared60->m_nErrFlag4438 == 0)
         return 0;

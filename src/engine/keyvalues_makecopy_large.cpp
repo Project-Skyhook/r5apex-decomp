@@ -1,3 +1,5 @@
+// Source Engine: KeyValues::MakeCopy deep-clone helper for strings, scalars, and child subtrees.
+
 #include <emmintrin.h>
 #include <string.h>
 #include <wchar.h>
@@ -105,7 +107,7 @@ FORCEINLINE void* operator new[](size_t bytes, KeyStorage)
 }
 
 
-// @decomp va=0x140475760 symbol=MakeCopy_140475760 status=matched name=sub_140475760 subsys=engine_core
+// @decomp va=0x140475760 symbol=MakeCopy_140475760 status=cleaned name=MakeCopy_140475760 subsys=engine_core
 extern "C" DECOMP_NOINLINE Key* MakeCopy_140475760(Key* key)
 {
     Key* copy = new Key(Name(key));

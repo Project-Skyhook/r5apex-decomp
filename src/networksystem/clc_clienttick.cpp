@@ -1,3 +1,4 @@
+// Source Engine networksystem: CLC_ClientTick bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -94,7 +95,7 @@ struct CLC_ClientTick
     int tick, frame;
 };
 
-// @decomp va=0x140357d40 symbol=CLC_ClientTick_Read status=matched name=CLC_ClientTick::vfunc_4 subsys=network
+// @decomp va=0x140357d40 symbol=CLC_ClientTick_Read status=cleaned name=CLC_ClientTick::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_ClientTick_Read(CLC_ClientTick* msg, MessageReader* reader)
 {
     msg->tick = reader->Read(32);

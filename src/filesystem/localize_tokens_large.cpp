@@ -1,3 +1,4 @@
+// Source Engine filesystem/localize: token index lookup and sequential iterator access.
 #include "tier1/utl_tree_ops.h"
 
 namespace
@@ -22,7 +23,7 @@ struct Token
 extern "C" Node* TreeLinks_1403A6D90(Tree*, u32);
 }
 
-// @decomp va=0x1403a57c0 symbol=Localize_FindIndex_1403A57C0 status=matched name=CLocalize::vfunc_15 subsys=files_and_rpak
+// @decomp va=0x1403a57c0 symbol=Localize_FindIndex_1403A57C0 status=cleaned name=CLocalize::FindIndex subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE u32 Localize_FindIndex_1403A57C0(Localize* self, const char* name)
 {
     if (!name)
@@ -49,7 +50,7 @@ extern "C" DECOMP_NOINLINE u32 Localize_FindIndex_1403A57C0(Localize* self, cons
     return i;
 }
 
-// @decomp va=0x1403a5cd0 symbol=Localize_GetNextStringIndex_1403A5CD0 status=matched name=CLocalize::vfunc_23 subsys=files_and_rpak
+// @decomp va=0x1403a5cd0 symbol=Localize_GetNextStringIndex_1403A5CD0 status=cleaned name=CLocalize::GetNextStringIndex subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE u32 Localize_GetNextStringIndex_1403A5CD0(Localize* self, u32 i)
 {
     Tree* tree = &self->tokens;

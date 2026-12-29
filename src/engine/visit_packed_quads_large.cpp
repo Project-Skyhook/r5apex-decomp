@@ -1,3 +1,5 @@
+// Source Engine: Decodes quantized SSE quad vertices from packed leaves and dispatches polygon visitor.
+
 #include "tier0/platform.h"
 
 #include <intrin.h>
@@ -31,7 +33,7 @@ FORCEINLINE __m128 Decode(const short* vertices, unsigned index, __m128 origin, 
 }
 }
 
-// @decomp va=0x1402278e0 symbol=VisitPackedQuads_1402278E0 status=matched name=sub_1402278e0 subsys=engine_core
+// @decomp va=0x1402278e0 symbol=VisitPackedQuads_1402278E0 status=cleaned name=VisitPackedQuads_1402278E0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void VisitPackedQuads_1402278E0(Visitor* visitor, const __m128& transform,
     const short* vertices, const PackedLeaf* leaf)
 {

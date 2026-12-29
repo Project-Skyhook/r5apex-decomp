@@ -1,3 +1,5 @@
+// Source Engine: CBik::Update advances frame/time state for a referenced movie entry.
+
 #include "tier0/platform.h"
 // @decomp-flags /fp:precise
 #include <intrin.h>
@@ -71,7 +73,7 @@ extern "C" void Update_1402ADF40(Movie *);
 extern "C" bool Finished_1402ADE70(Movie *);
 extern "C" void Sync_1402ADA10(Movie *);
 
-// @decomp va=0x1402b1950 symbol=CBik_Update_1402B1950 status=matched name=CBik::vfunc_29 subsys=engine_core
+// @decomp va=0x1402b1950 symbol=CBik_Update_1402B1950 status=cleaned name=CBik::Update subsys=engine_core
 extern "C" DECOMP_NOINLINE bool CBik_Update_1402B1950(VideoSystem *self, u16 index)
 {
     if (index == 0xffff)

@@ -1,3 +1,4 @@
+// Source Engine filesystem/input layer: initializes the IME text store interface.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -95,7 +96,7 @@ extern const char SourceInterface_141357110[];
 extern const char ElementManager_141357010[];
 }
 
-// @decomp va=0x14039d530 symbol=InitIme_14039D530 status=matched name=ImeTextStore::vfunc_0 subsys=files_and_rpak
+// @decomp va=0x14039d530 symbol=InitIme_14039D530 status=cleaned name=ImeTextStore::Init subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool InitIme_14039D530(Store* store)
 {
     CoInitializeEx_1412972F8(nullptr, 2);

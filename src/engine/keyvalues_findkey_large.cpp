@@ -1,3 +1,5 @@
+// Source Engine: KeyValues::FindKey child lookup by symbol with optional node creation.
+
 #include "tier0/platform.h"
 
 namespace KeyValueTree
@@ -73,7 +75,7 @@ static FORCEINLINE Key* NewKey(const char* name)
 extern "C" const char* FindChar_14119E744(const char*, int);
 extern "C" void* Copy_14119E100(void*, const void*, size_t);
 
-// @decomp va=0x1404744e0 symbol=FindKey_1404744E0 status=matched name=KeyValues__FindKey subsys=engine_core
+// @decomp va=0x1404744e0 symbol=FindKey_1404744E0 status=cleaned name=KeyValues::FindKey subsys=engine_core
 extern "C" DECOMP_NOINLINE Key* FindKey_1404744E0(Key* key, const char* name, bool create)
 {
     if (!key)

@@ -705,7 +705,7 @@ extern "C" DECOMP_NOINLINE void CClientState_Disconnect(uint8* self, const char*
     if (*reinterpret_cast<int32*>(self + 0x98) <= 0)
         return;
 
-    BatchC_LogMsg(1, "Disconnect: %s", reason);
+    BatchC_LogMsg(1, "Disconnect: %s.\n", reason);
     if (g_bBatchC_DiscA)
     {
         g_bBatchC_DiscClear = 0;
@@ -924,22 +924,22 @@ extern "C" DECOMP_NOINLINE int32 NetMatch_OnConfigOption(void* ctx, const char**
         return err;
     if (ctx == &g_BatchG_OptCtx0)
     {
-        g_bBatchG_OptFlag0 = (V_stricmp_net(*pVal, "1") == 0);
+        g_bBatchG_OptFlag0 = (V_stricmp_net(*pVal, "true") == 0);
         return 0;
     }
     if (ctx == &g_BatchG_OptCtx1)
     {
-        g_bBatchG_OptFlag1 = (V_stricmp_net(*pVal, "1") == 0);
+        g_bBatchG_OptFlag1 = (V_stricmp_net(*pVal, "true") == 0);
         return 0;
     }
     if (ctx == &g_BatchG_OptCtx2)
     {
-        g_bBatchG_OptFlag2 = (V_stricmp_net(*pVal, "1") == 0);
+        g_bBatchG_OptFlag2 = (V_stricmp_net(*pVal, "true") == 0);
         return 0;
     }
     if (ctx == &g_BatchG_OptCtx3)
     {
-        g_bBatchG_OptFlag3 = (V_stricmp_net(*pVal, "1") == 0);
+        g_bBatchG_OptFlag3 = (V_stricmp_net(*pVal, "true") == 0);
         return 0;
     }
     return 0;
@@ -961,11 +961,11 @@ extern "C" DECOMP_NOINLINE void Net_StartMovieCapture(const char* path)
     }
     g_szBatchG_MoviePath[0] = '\0';
     int32 flags = g_nBatchG_MovieFlags & 0x1000;
-    const char* s = flags ? "default" : (g_pBatchG_MovieCvar->m_pszVal ? g_pBatchG_MovieCvar->m_pszVal : "");
+    const char* s = flags ? "FCVAR_NEVER_AS_STRING" : (g_pBatchG_MovieCvar->m_pszVal ? g_pBatchG_MovieCvar->m_pszVal : "");
     if (static_cast<int64>(strlen(s)) > 0)
     {
-        const char* s2 = flags ? "default" : (g_pBatchG_MovieCvar->m_pszVal ? g_pBatchG_MovieCvar->m_pszVal : "");
-        BatchG_Snprintf(g_szBatchG_MoviePath, 0x104, "%s/", s2);
+        const char* s2 = flags ? "FCVAR_NEVER_AS_STRING" : (g_pBatchG_MovieCvar->m_pszVal ? g_pBatchG_MovieCvar->m_pszVal : "");
+        BatchG_Snprintf(g_szBatchG_MoviePath, 0x104, "%s", s2);
     }
     g_bBatchG_MovieE = 0;
 }

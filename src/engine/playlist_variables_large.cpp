@@ -1,3 +1,5 @@
+// Source Engine: Playlist KeyValues queries for base mode, visibility, max_players, and max_teams.
+
 #include "tier0/platform.h"
 #include <string.h>
 #include <stdlib.h>
@@ -64,7 +66,7 @@ static FORCEINLINE const char* PlaylistVariable(const char* playlistName, const 
     return FindVariable(playlist, g_currentMode_1666EDE98, name);
 }
 
-// @decomp va=0x140278f60 symbol=BaseMode_140278F60 status=matched name=sub_140278f60 subsys=engine_core
+// @decomp va=0x140278f60 symbol=BaseMode_140278F60 status=cleaned name=BaseMode_140278F60 subsys=engine_core
 extern "C" DECOMP_NOINLINE const char* BaseMode_140278F60()
 {
     if (!g_hasMode_14B3800B0)
@@ -86,7 +88,7 @@ extern "C" DECOMP_NOINLINE const char* BaseMode_140278F60()
 }
 
 
-// @decomp va=0x140279960 symbol=IsPlaylistVisible_140279960 status=matched name=sub_140279960 subsys=engine_core
+// @decomp va=0x140279960 symbol=IsPlaylistVisible_140279960 status=cleaned name=IsPlaylistVisible_140279960 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool IsPlaylistVisible_140279960(const char* playlistName)
 {
     const char* text = PlaylistVariable(playlistName, "visible");
@@ -94,7 +96,7 @@ extern "C" DECOMP_NOINLINE bool IsPlaylistVisible_140279960(const char* playlist
 }
 
 
-// @decomp va=0x140279b60 symbol=MaxPlayers_140279B60 status=matched name=sub_140279b60 subsys=engine_core
+// @decomp va=0x140279b60 symbol=MaxPlayers_140279B60 status=cleaned name=MaxPlayers_140279B60 subsys=engine_core
 extern "C" DECOMP_NOINLINE u8 MaxPlayers_140279B60(const char* playlistName)
 {
     const char* text = PlaylistVariable(playlistName, "max_players");
@@ -102,7 +104,7 @@ extern "C" DECOMP_NOINLINE u8 MaxPlayers_140279B60(const char* playlistName)
 }
 
 
-// @decomp va=0x140279c20 symbol=MaxTeams_140279C20 status=matched name=sub_140279c20 subsys=engine_core
+// @decomp va=0x140279c20 symbol=MaxTeams_140279C20 status=cleaned name=MaxTeams_140279C20 subsys=engine_core
 extern "C" DECOMP_NOINLINE s64 MaxTeams_140279C20(const char* playlistName)
 {
     const char* text = PlaylistVariable(playlistName, "max_teams");

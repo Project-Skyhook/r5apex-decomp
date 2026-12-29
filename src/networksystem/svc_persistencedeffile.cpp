@@ -1,3 +1,4 @@
+// Source Engine networksystem: SVC_PersistenceDefFile bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -91,7 +92,7 @@ struct SVC_PersistenceDefFile
     MessageReader payload;
 };
 
-// @decomp va=0x140354f70 symbol=SVC_PersistenceDefFile_Read status=matched name=SVC_PersistenceDefFile::vfunc_4 subsys=network
+// @decomp va=0x140354f70 symbol=SVC_PersistenceDefFile_Read status=cleaned name=SVC_PersistenceDefFile::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_PersistenceDefFile_Read(SVC_PersistenceDefFile* msg, MessageReader* reader)
 {
     msg->id = ReadLong_14047A230(reader);

@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server entity motion reset and leech action start/end handlers.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -57,7 +58,7 @@ extern "C" Settings* g_settings_1427BCCB8;
 }
 using namespace ServerActions;
 
-// @decomp va=0x140c22b90 symbol=ResetEntityMotion_140C22B90 status=matched name=sub_140c22b90 subsys=server_and_world
+// @decomp va=0x140c22b90 symbol=ResetEntityMotion_140C22B90 status=cleaned name=ResetEntityMotion_140C22B90 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ResetEntityMotion_140C22B90(u8* entity)
 {
     ResetVector_140D025E0(entity, &g_default_167215060);
@@ -78,7 +79,7 @@ extern "C" DECOMP_NOINLINE void ResetEntityMotion_140C22B90(u8* entity)
     }
 }
 
-// @decomp va=0x140c22c50 symbol=ResetEntityMotion_140C22C50 status=matched name=sub_140c22c50 subsys=server_and_world
+// @decomp va=0x140c22c50 symbol=ResetEntityMotion_140C22C50 status=cleaned name=ResetEntityMotion_140C22C50 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ResetEntityMotion_140C22C50(u8* entity)
 {
     ResetVector_140D026B0(entity, &g_default_167215070);
@@ -99,7 +100,7 @@ extern "C" DECOMP_NOINLINE void ResetEntityMotion_140C22C50(u8* entity)
     }
 }
 
-// @decomp va=0x140cd7e70 symbol=BeginLeech_140CD7E70 status=matched name=shared_vfunc_cd7e70 subsys=server_and_world
+// @decomp va=0x140cd7e70 symbol=BeginLeech_140CD7E70 status=cleaned name=BeginLeech subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BeginLeech_140CD7E70(u8* entity)
 {
     int& action = *reinterpret_cast<int*>(entity + 0x17fc);
@@ -117,7 +118,7 @@ extern "C" DECOMP_NOINLINE void BeginLeech_140CD7E70(u8* entity)
     }
 }
 
-// @decomp va=0x140cd7f10 symbol=EndLeech_140CD7F10 status=matched name=shared_vfunc_cd7f10 subsys=server_and_world
+// @decomp va=0x140cd7f10 symbol=EndLeech_140CD7F10 status=cleaned name=EndLeech subsys=server_and_world
 extern "C" DECOMP_NOINLINE void EndLeech_140CD7F10(u8* entity)
 {
     int& action = *reinterpret_cast<int*>(entity + 0x17fc);

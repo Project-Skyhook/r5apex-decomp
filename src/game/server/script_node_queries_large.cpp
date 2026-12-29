@@ -1,3 +1,4 @@
+// Server script bindings querying AI navigation node positions and counts.
 #include "game/shared/script_vector_getters.h"
 
 namespace ScriptNodeQueries
@@ -23,7 +24,7 @@ extern "C" int Query_140CB51C0(const Position*);
 }
 using namespace ScriptNodeQueries;
 
-// @decomp va=0x140d25860 symbol=SQ_GetScriptNodePosition_140D25860 status=matched name=sub_140d25860 subsys=server_and_world
+// @decomp va=0x140d25860 symbol=SQ_GetScriptNodePosition_140D25860 status=cleaned name=SQ_GetScriptNodePosition subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetScriptNodePosition_140D25860(VM* vm)
 {
     int index = IntegerArg(vm->args[1]);
@@ -39,7 +40,7 @@ extern "C" DECOMP_NOINLINE int SQ_GetScriptNodePosition_140D25860(VM* vm)
     return PushVectorResult(vm, &point);
 }
 
-// @decomp va=0x140d25980 symbol=SQ_QueryNodes_140D25980 status=matched name=sub_140d25980 subsys=server_and_world
+// @decomp va=0x140d25980 symbol=SQ_QueryNodes_140D25980 status=cleaned name=SQ_QueryNodes_140D25980 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_QueryNodes_140D25980(VM* vm)
 {
     Value* args = vm->args;
@@ -52,7 +53,7 @@ extern "C" DECOMP_NOINLINE int SQ_QueryNodes_140D25980(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140d25a40 symbol=SQ_QueryNodes_140D25A40 status=matched name=sub_140d25a40 subsys=server_and_world
+// @decomp va=0x140d25a40 symbol=SQ_QueryNodes_140D25A40 status=cleaned name=SQ_QueryNodes_140D25A40 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_QueryNodes_140D25A40(VM* vm)
 {
     Value* args = vm->args;
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE int SQ_QueryNodes_140D25A40(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140d25b90 symbol=SQ_QueryNodes_140D25B90 status=matched name=sub_140d25b90 subsys=server_and_world
+// @decomp va=0x140d25b90 symbol=SQ_QueryNodes_140D25B90 status=cleaned name=SQ_QueryNodes_140D25B90 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_QueryNodes_140D25B90(VM* vm)
 {
     Value* args = vm->args;

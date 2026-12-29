@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Server script bindings updating networked text and string table fields.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -91,37 +92,37 @@ static FORCEINLINE int SetKeyValue(VM* vm, const char* key)
 
 using namespace NetworkScript;
 
-// @decomp va=0x140c8b190 symbol=SQ_SetNetworkText_140C8B190 status=matched name=sub_140c8b190 subsys=server_and_world
+// @decomp va=0x140c8b190 symbol=SQ_SetNetworkText_140C8B190 status=cleaned name=SQ_SetNetworkText_140C8B190 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkText_140C8B190(VM* vm)
 {
     return SetText<0xbfc, 32>(vm);
 }
 
-// @decomp va=0x140c8b650 symbol=SQ_SetNetworkText_140C8B650 status=matched name=sub_140c8b650 subsys=server_and_world
+// @decomp va=0x140c8b650 symbol=SQ_SetNetworkText_140C8B650 status=cleaned name=SQ_SetNetworkText_140C8B650 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkText_140C8B650(VM* vm)
 {
     return SetText<0xc20, 32>(vm);
 }
 
-// @decomp va=0x140d1a030 symbol=SQ_SetNetworkText_140D1A030 status=matched name=sub_140d1a030 subsys=server_and_world
+// @decomp va=0x140d1a030 symbol=SQ_SetNetworkText_140D1A030 status=cleaned name=SQ_SetNetworkText_140D1A030 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkText_140D1A030(VM* vm)
 {
     return SetKeyValue(vm, EffectName_1413BE850);
 }
 
-// @decomp va=0x140d1a1b0 symbol=SQ_SetNetworkText_140D1A1B0 status=matched name=sub_140d1a1b0 subsys=server_and_world
+// @decomp va=0x140d1a1b0 symbol=SQ_SetNetworkText_140D1A1B0 status=cleaned name=SQ_SetNetworkText_140D1A1B0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkText_140D1A1B0(VM* vm)
 {
     return SetKeyValue(vm, Texture_14135CEB8);
 }
 
-// @decomp va=0x140d1a330 symbol=SQ_SetNetworkText_140D1A330 status=matched name=sub_140d1a330 subsys=server_and_world
+// @decomp va=0x140d1a330 symbol=SQ_SetNetworkText_140D1A330 status=cleaned name=SQ_SetNetworkText_140D1A330 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkText_140D1A330(VM* vm)
 {
     return SetKeyValue(vm, Model_141328198);
 }
 
-// @decomp va=0x140d1e330 symbol=SQ_SetNetworkText_140D1E330 status=matched name=sub_140d1e330 subsys=server_and_world
+// @decomp va=0x140d1e330 symbol=SQ_SetNetworkText_140D1E330 status=cleaned name=SQ_SetNetworkText_140D1E330 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNetworkText_140D1E330(VM* vm)
 {
     return SetText<0x5908, 64>(vm);

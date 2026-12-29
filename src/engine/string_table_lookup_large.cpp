@@ -1,3 +1,5 @@
+// Source Engine: CNetworkStringTableContainer::FindTable performs case-insensitive lookup by table name.
+
 #include "tier0/platform.h"
 
 namespace NetworkTables
@@ -52,7 +54,7 @@ static FORCEINLINE int Compare(const char* left, const char* right)
 }
 using namespace NetworkTables;
 
-// @decomp va=0x14025e550 symbol=FindNetworkTable_14025E550 status=matched name=CNetworkStringTableContainer::FindTable subsys=engine_core
+// @decomp va=0x14025e550 symbol=FindNetworkTable_14025E550 status=cleaned name=CNetworkStringTableContainer::FindTable subsys=engine_core
 extern "C" DECOMP_NOINLINE Table* FindNetworkTable_14025E550(const Container* container, const char* name)
 {
     for (int i = 0; i < container->count; ++i)

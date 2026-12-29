@@ -1,3 +1,4 @@
+// Source Engine audio/filesystem helper: applies cascaded biquad filtering to 160-sample voice frames.
 #include "tier0/platform.h"
 
 namespace {
@@ -21,7 +22,7 @@ extern "C" Biquad* g_VoiceFilter_1635975F8;
 extern "C" Biquad* g_VoiceFilter_1635A3A88;
 extern "C" Biquad* g_VoiceFilter_1635A3A80;
 
-// @decomp va=0x140365580 symbol=FilterVoiceSamples_365580 status=matched name=sub_140365580 subsys=files_and_rpak
+// @decomp va=0x140365580 symbol=FilterVoiceSamples_365580 status=cleaned name=FilterVoiceSamples subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void FilterVoiceSamples_365580(s16* samples)
 {
     Biquad* first = g_VoiceFilter_1635975F8;

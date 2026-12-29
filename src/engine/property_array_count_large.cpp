@@ -1,3 +1,5 @@
+// Source Engine: Decodes the element count of a networked array property from a bitstream.
+
 #include "tier0/platform.h"
 
 namespace
@@ -87,7 +89,7 @@ struct ArrayProperty
 };
 }
 
-// @decomp va=0x140217b70 symbol=DecodeArrayCount_140217B70 status=matched name=sub_140217b70 subsys=engine_core
+// @decomp va=0x140217b70 symbol=DecodeArrayCount_140217B70 status=cleaned name=DecodeArrayCount_140217B70 subsys=engine_core
 extern "C" DECOMP_NOINLINE void DecodeArrayCount_140217B70(void*, ArrayProperty* property, MessageReader* reader, unsigned* output)
 {
     unsigned count = property->elements;

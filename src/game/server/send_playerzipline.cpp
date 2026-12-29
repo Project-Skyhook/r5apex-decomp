@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_PlayerZipline.
 #include "tier0/platform.h"
 
 namespace Send_DT_PlayerZipline
@@ -149,7 +150,7 @@ extern "C" Table SendTable_1427B21A0;
 }
 using namespace Send_DT_PlayerZipline;
 
-// @decomp va=0x140dca490 symbol=SendInit_DT_PlayerZipline status=matched name=sub_140dca490 subsys=server_and_world
+// @decomp va=0x140dca490 symbol=SendInit_DT_PlayerZipline status=cleaned name=DT_PlayerZipline::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_PlayerZipline()
 {
     static Property props[] = {

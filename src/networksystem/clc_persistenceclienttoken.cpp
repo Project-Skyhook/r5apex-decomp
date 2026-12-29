@@ -1,3 +1,4 @@
+// Source Engine networksystem: CLC_PersistenceClientToken bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -84,7 +85,7 @@ struct CLC_PersistenceClientToken
     u32 length;
 };
 
-// @decomp va=0x140352530 symbol=CLC_PersistenceClientToken_Read status=matched name=CLC_PersistenceClientToken::vfunc_4 subsys=network
+// @decomp va=0x140352530 symbol=CLC_PersistenceClientToken_Read status=cleaned name=CLC_PersistenceClientToken::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_PersistenceClientToken_Read(CLC_PersistenceClientToken* msg, MessageReader* reader)
 {
     msg->length = reader->Read(16);

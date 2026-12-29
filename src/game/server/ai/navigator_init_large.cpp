@@ -1,3 +1,4 @@
+// Server AI navigator component allocation and initialization.
 #include "tier1/utl_buffer_purge.h"
 #include <float.h>
 
@@ -100,7 +101,7 @@ extern void SetMode_140F11590(Navigator*, int);
 }
 using namespace NavigatorConstruction;
 
-// @decomp va=0x140f0d520 symbol=AI_InitNavigator_140F0D520 status=matched name=sub_140f0d520 subsys=ai_and_nav
+// @decomp va=0x140f0d520 symbol=AI_InitNavigator_140F0D520 status=cleaned name=AI_InitNavigator subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Navigator* AI_InitNavigator_140F0D520(Navigator* self, void* npc)
 {
     self->npc = npc;

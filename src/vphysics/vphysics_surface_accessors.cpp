@@ -646,7 +646,7 @@ extern "C" DECOMP_NOINLINE void Client_ParseOrError(void* a1, void* a2, void* a3
     }
     if (!ok)
     {
-        VPhys_Error("Invalid token: %s", str);
+        VPhys_Error("Error reading weapon data file for: %s\n", str);
     }
 }
 
@@ -1367,7 +1367,7 @@ extern "C" DECOMP_NOINLINE void qh_printprogress()
     s32 facets = g_qhNumFacets - g_qhNumVisible;
     s32 verts = g_qhNumVertices - delVerts;
     QHull_PrintProgress(
-        "QH5001 qhull: %d:%02d:%02d %.1f sec, %d pts, %d facets, %d verts\n",
+        "\nAt %d:%d:%d & %2.5g CPU secs, qhull has merged %d facets.  The hull\n  contains %d facets and %d vertices.\n",
         tm->tm_hour, tm->tm_min, tm->tm_sec, 1.0, pts, facets, verts);
 }
 
@@ -1764,7 +1764,7 @@ extern "C" DECOMP_NOINLINE void AimAssist_LoadConfigs()
         AimAssist_Snprintf(path, 0x80, "cfg/aimassist/aimcurve_look_%d.txt", i);
         if (!AimAssist_LoadCurve(path, &g_AimCurveTable[i]))
         {
-            VPhys_Error("Error loading aimcurve file %s", path);
+            VPhys_Error("Error trying to load aim curve file \"%s\".\n", path);
         }
     }
     AimAssist_LoadSens("cfg/aimassist/looksensitivity.txt", g_LookSens);

@@ -93,13 +93,13 @@ struct TailVector
 };
 
 
-// @decomp va=0x14038d620 symbol=AppendVector_14038D620 status=matched name=sub_14038d620 subsys=files_and_rpak
+// @decomp va=0x14038d620 symbol=AppendVector_14038D620 status=cleaned name=AppendVector subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void AppendVector_14038D620(TailVector<48>* __restrict self, int extra)
 {
     self->AddMultipleToTail(extra);
 }
 
-// @decomp va=0x14038c240 symbol=AppendVector_14038C240 status=matched name=CBaseFileSystem::vfunc_55 subsys=files_and_rpak
+// @decomp va=0x14038c240 symbol=AppendVector_14038C240 status=cleaned name=CBaseFileSystem::vfunc_55 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void AppendVector_14038C240(u8* __restrict self, void* value)
 {
     auto* vector = reinterpret_cast<TailVector<8>*>(self + 0x30);
@@ -108,7 +108,7 @@ extern "C" DECOMP_NOINLINE void AppendVector_14038C240(u8* __restrict self, void
     reinterpret_cast<void**>(vector->m_Memory.m_pMemory)[index] = value;
 }
 
-// @decomp va=0x14038c470 symbol=AppendVector_14038C470 status=matched name=CBaseFileSystem::vfunc_53 subsys=files_and_rpak
+// @decomp va=0x14038c470 symbol=AppendVector_14038C470 status=cleaned name=CBaseFileSystem::vfunc_53 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void AppendVector_14038C470(u8* __restrict self, void* value)
 {
     auto* vector = reinterpret_cast<TailVector<8>*>(self + 0x10);

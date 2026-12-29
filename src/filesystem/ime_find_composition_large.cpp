@@ -1,3 +1,4 @@
+// Source Engine filesystem/input layer: locates the active IME composition range.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -88,7 +89,7 @@ __declspec(dllimport) void VariantInit_141296A08(Variant*);
 __declspec(dllimport) int VariantClear_141296A00(Variant*);
 }
 
-// @decomp va=0x14039bdd0 symbol=FindCompositionRange_14039BDD0 status=matched name=sub_14039bdd0 subsys=files_and_rpak
+// @decomp va=0x14039bdd0 symbol=FindCompositionRange_14039BDD0 status=cleaned name=FindCompositionRange subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int FindCompositionRange_14039BDD0(Context* context, unsigned cookie, Range* range, Range** out)
 {
     Range* start;

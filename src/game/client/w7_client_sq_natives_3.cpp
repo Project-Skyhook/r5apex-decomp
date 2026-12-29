@@ -151,7 +151,7 @@ extern "C" s32 SqSetSlotFlagChecked(SQVMW7* vm)
     if (static_cast<u32>(slot) <= 0x1fu)
         SetSlotFlag_w7(g_SlotTableW7, slot);
     else
-        Warning_w7("invalid slot");
+        Warning_w7("ScriptColorCorrection_Release: Invalid colorcorrection index: %d\n");
     return SqEpilogue(vm, 0);
 }
 
@@ -173,7 +173,7 @@ extern "C" s32 SqCheckClientSysDD8(SQVMW7* vm)
 {
     s32 idx = sq_getint_arg(vm, 1);
     if (!reinterpret_cast<bool(*)(IVFuncObjW7*, s32)>(g_pClientSysW7->vftable[0xdd8 / 8])(g_pClientSysW7, idx))
-        Warning_w7("invalid index");
+        Warning_w7("Unable to execute this message");
     return SqEpilogue(vm, 0);
 }
 
@@ -194,7 +194,7 @@ extern "C" s32 SqDispatchHashC48(SQVMW7* vm)
 {
     CStringObjW7* sObj = static_cast<CStringObjW7*>(vm->_stackbase[1]._pPtr);
     if (sObj->m_szValue[0] == '\0')
-        Warning_w7("empty string");
+        Warning_w7("userIdString cannot be an empty string");
     else
     {
         void* h = HashString_w7(sObj->m_szValue);
@@ -208,7 +208,7 @@ extern "C" s32 SqDispatchHashC20(SQVMW7* vm)
 {
     CStringObjW7* sObj = static_cast<CStringObjW7*>(vm->_stackbase[1]._pPtr);
     if (sObj->m_szValue[0] == '\0')
-        Warning_w7("empty string");
+        Warning_w7("userIdString cannot be an empty string");
     else
     {
         void* h = HashString_w7(sObj->m_szValue);
@@ -222,7 +222,7 @@ extern "C" s32 SqDispatchHash5E8(SQVMW7* vm)
 {
     CStringObjW7* sObj = static_cast<CStringObjW7*>(vm->_stackbase[1]._pPtr);
     if (sObj->m_szValue[0] == '\0')
-        Warning_w7("empty string");
+        Warning_w7("userIdString cannot be an empty string");
     else
     {
         void* h = HashString_w7(sObj->m_szValue);
@@ -236,7 +236,7 @@ extern "C" s32 SqHudSysCall4C8(SQVMW7* vm)
 {
     s32 idx = sq_getint_arg(vm, 1);
     if (idx < 0)
-        Warning_w7("negative index");
+        Warning_w7("Count must be >= 0 (%d)");
     else
         reinterpret_cast<void(*)(IVFuncObjW7*, s32)>(g_pHudSysW7->vftable[0x4c8 / 8])(g_pHudSysW7, idx);
     return SqEpilogue(vm, 0);
@@ -247,7 +247,7 @@ extern "C" s32 SqHudSysCall528(SQVMW7* vm)
 {
     s32 idx = sq_getint_arg(vm, 1);
     if (idx < 0)
-        Warning_w7("negative index");
+        Warning_w7("achievementId CANNOT be negative");
     else
         reinterpret_cast<void(*)(IVFuncObjW7*, s32)>(g_pHudSysW7->vftable[0x528 / 8])(g_pHudSysW7, idx);
     return SqEpilogue(vm, 0);
@@ -278,7 +278,7 @@ extern "C" s32 SqSetConfigMode(SQVMW7* vm)
     if (static_cast<u32>(mode) <= 5u)
         reinterpret_cast<void(*)(IVFuncObjW7*, s32)>(g_ConfigObjW7.vftable[0x238 / 8])(&g_ConfigObjW7, mode);
     else
-        Warning_w7("invalid mode");
+        Warning_w7("ActivateOffhandWeaponByIndex: Invalid offhand weapon index specified.");
     return SqEpilogue(vm, 0);
 }
 
@@ -296,7 +296,7 @@ extern "C" s32 SqInitClientSys8B0(SQVMW7* vm)
 {
     reinterpret_cast<void(*)(IVFuncObjW7*)>(g_pClientSysW7->vftable[0x8b0 / 8])(g_pClientSysW7);
     if (g_bSysInitializedW7)
-        Warning_w7("already initialized");
+        Warning_w7("LiveStream_Resume called when live stream wasn't disabled.\n");
     else
     {
         reinterpret_cast<void(*)(IVFuncObjW7*)>(g_pClientSysW7->vftable[0x8b0 / 8])(g_pClientSysW7);

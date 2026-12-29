@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_StatusEffectTimedData.
 #include "tier0/platform.h"
 
 namespace Send_DT_StatusEffectTimedData
@@ -117,7 +118,7 @@ extern "C" Table SendTable_142390C40;
 }
 using namespace Send_DT_StatusEffectTimedData;
 
-// @decomp va=0x140c36fb0 symbol=SendInit_DT_StatusEffectTimedData status=matched name=sub_140c36fb0 subsys=server_and_world
+// @decomp va=0x140c36fb0 symbol=SendInit_DT_StatusEffectTimedData status=cleaned name=DT_StatusEffectTimedData::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_StatusEffectTimedData()
 {
     static Property props[] = {

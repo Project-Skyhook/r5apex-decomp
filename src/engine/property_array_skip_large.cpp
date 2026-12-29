@@ -1,3 +1,5 @@
+// Source Engine: Advances a message bitstream past a networked array property payload.
+
 #include "tier0/platform.h"
 
 namespace
@@ -129,7 +131,7 @@ FORCEINLINE int ReadCount(ArrayProperty* property, MessageReader* reader)
 }
 }
 
-// @decomp va=0x140217f60 symbol=SkipArrayProperty_140217F60 status=matched name=sub_140217f60 subsys=engine_core
+// @decomp va=0x140217f60 symbol=SkipArrayProperty_140217F60 status=cleaned name=SkipArrayProperty_140217F60 subsys=engine_core
 
 extern "C" DECOMP_NOINLINE void SkipArrayProperty_140217F60(ArrayProperty* property, MessageReader* reader)
 {

@@ -1,3 +1,5 @@
+// Source Engine: Key_Event routing and filtered input event dispatch keyed by owner slot.
+
 #include "tier0/platform.h"
 
 namespace
@@ -34,7 +36,7 @@ extern "C" InputClient* g_client_14B37C3C0;
 extern "C" bool HandleKey_140242570(KeyEvent*);
 extern "C" bool FilterKey_140242470(KeyEvent*, int, bool (*)(KeyEvent*));
 
-// @decomp va=0x1402427a0 symbol=Key_Event_1402427A0 status=matched name=Key_Event subsys=engine_core
+// @decomp va=0x1402427a0 symbol=Key_Event_1402427A0 status=cleaned name=Key_Event subsys=engine_core
 extern "C" DECOMP_NOINLINE void Key_Event_1402427A0(KeyEvent* event)
 {
     int key = event->key;
@@ -60,7 +62,7 @@ extern "C" DECOMP_NOINLINE void Key_Event_1402427A0(KeyEvent* event)
 }
 
 
-// @decomp va=0x1402426d0 symbol=DispatchInput_1402426D0 status=matched name=sub_1402426d0 subsys=engine_core
+// @decomp va=0x1402426d0 symbol=DispatchInput_1402426D0 status=cleaned name=DispatchInput_1402426D0 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool DispatchInput_1402426D0(InputEvent* event, int owner, bool (*callback)(InputEvent*))
 {
     int key = event->key;

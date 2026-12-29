@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_SpotlightEnd.
 #include "tier0/platform.h"
 
 namespace Send_DT_SpotlightEnd
@@ -128,7 +129,7 @@ extern "C" Table SendTable_1427A2820;
 }
 using namespace Send_DT_SpotlightEnd;
 
-// @decomp va=0x140e0d570 symbol=SendInit_DT_SpotlightEnd status=matched name=sub_140e0d570 subsys=server_and_world
+// @decomp va=0x140e0d570 symbol=SendInit_DT_SpotlightEnd status=cleaned name=DT_SpotlightEnd::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_SpotlightEnd()
 {
     static Property props[] = {

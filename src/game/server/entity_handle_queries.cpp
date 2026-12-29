@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Server entity handle, active weapon, viewmodel, damage info, and target query helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -93,7 +94,7 @@ extern "C" const char BadDamageInfo_14143F260[];
 
 using namespace ServerHandles;
 
-// @decomp va=0x140b38d70 symbol=Server_ResolveEntityHandle status=matched name=sub_140b38d70 subsys=particles
+// @decomp va=0x140b38d70 symbol=Server_ResolveEntityHandle status=cleaned name=Server_ResolveEntityHandle subsys=particles
 extern "C" DECOMP_NOINLINE Entity* Server_ResolveEntityHandle(void*, u32* handle)
 {
     u32 value;
@@ -103,7 +104,7 @@ extern "C" DECOMP_NOINLINE Entity* Server_ResolveEntityHandle(void*, u32* handle
     return nullptr;
 }
 
-// @decomp va=0x140b52ec0 symbol=Server_GetActiveWeapon status=matched name=sub_140b52ec0 subsys=particles
+// @decomp va=0x140b52ec0 symbol=Server_GetActiveWeapon status=cleaned name=Server_GetActiveWeapon subsys=particles
 extern "C" DECOMP_NOINLINE Entity* Server_GetActiveWeapon(Entity* self, int slot)
 {
     if (u32(slot) >= 3)
@@ -114,7 +115,7 @@ extern "C" DECOMP_NOINLINE Entity* Server_GetActiveWeapon(Entity* self, int slot
     return ResolveMasked(self->methods->inventory(self)->active[slot]);
 }
 
-// @decomp va=0x140b54180 symbol=Server_GetNormalWeapon status=matched name=sub_140b54180 subsys=particles
+// @decomp va=0x140b54180 symbol=Server_GetNormalWeapon status=cleaned name=Server_GetNormalWeapon subsys=particles
 extern "C" DECOMP_NOINLINE Entity* Server_GetNormalWeapon(Entity* self, int slot)
 {
     if (u32(slot) >= 9)
@@ -125,7 +126,7 @@ extern "C" DECOMP_NOINLINE Entity* Server_GetNormalWeapon(Entity* self, int slot
     return ResolveMasked(self->methods->inventory(self)->normal[slot]);
 }
 
-// @decomp va=0x140b54880 symbol=FindActive_140B54880 status=matched name=sub_140b54880 subsys=particles
+// @decomp va=0x140b54880 symbol=FindActive_140B54880 status=cleaned name=FindActive subsys=particles
 extern "C" DECOMP_NOINLINE Entity* FindActive_140B54880(Entity* self)
 {
     for (u32 handle : self->methods->activeInventory(self)->active)
@@ -136,7 +137,7 @@ extern "C" DECOMP_NOINLINE Entity* FindActive_140B54880(Entity* self)
     return nullptr;
 }
 
-// @decomp va=0x140b559f0 symbol=Server_ReadActiveWeaponData status=matched name=sub_140b559f0 subsys=particles
+// @decomp va=0x140b559f0 symbol=Server_ReadActiveWeaponData status=cleaned name=Server_ReadActiveWeaponData subsys=particles
 extern "C" DECOMP_NOINLINE int Server_ReadActiveWeaponData(Entity* self, int slot)
 {
     if (u32(slot) >= 3)
@@ -151,7 +152,7 @@ extern "C" DECOMP_NOINLINE int Server_ReadActiveWeaponData(Entity* self, int slo
     return 0;
 }
 
-// @decomp va=0x140b6c410 symbol=Server_ViewModelGetIndex status=matched name=CBaseViewModel::vfunc_138 subsys=particles
+// @decomp va=0x140b6c410 symbol=Server_ViewModelGetIndex status=cleaned name=CBaseViewModel::vfunc_138 subsys=particles
 extern "C" DECOMP_NOINLINE int Server_ViewModelGetIndex(Entity* self)
 {
     Entity* target = Resolve(Field<u32>(self, 0x15b8));
@@ -160,7 +161,7 @@ extern "C" DECOMP_NOINLINE int Server_ViewModelGetIndex(Entity* self)
     return Field<int>(self, 0x15bc + 4 * s64(Field<int>(target, 0x1320)));
 }
 
-// @decomp va=0x140bb2bd0 symbol=DamageInfo_GetEntity1 status=matched name=sub_140bb2bd0 subsys=particles
+// @decomp va=0x140bb2bd0 symbol=DamageInfo_GetEntity1 status=cleaned name=DamageInfo_GetEntity1 subsys=particles
 extern "C" DECOMP_NOINLINE Entity* DamageInfo_GetEntity1(void* value)
 {
     Instance* instance;
@@ -170,7 +171,7 @@ extern "C" DECOMP_NOINLINE Entity* DamageInfo_GetEntity1(void* value)
     return nullptr;
 }
 
-// @decomp va=0x140bb2c30 symbol=DamageInfo_GetEntity0 status=matched name=sub_140bb2c30 subsys=particles
+// @decomp va=0x140bb2c30 symbol=DamageInfo_GetEntity0 status=cleaned name=DamageInfo_GetEntity0 subsys=particles
 extern "C" DECOMP_NOINLINE Entity* DamageInfo_GetEntity0(void* value)
 {
     Instance* instance;
@@ -180,7 +181,7 @@ extern "C" DECOMP_NOINLINE Entity* DamageInfo_GetEntity0(void* value)
     return nullptr;
 }
 
-// @decomp va=0x140bb2c90 symbol=DamageInfo_GetEntity2 status=matched name=sub_140bb2c90 subsys=particles
+// @decomp va=0x140bb2c90 symbol=DamageInfo_GetEntity2 status=cleaned name=DamageInfo_GetEntity2 subsys=particles
 extern "C" DECOMP_NOINLINE Entity* DamageInfo_GetEntity2(void* value)
 {
     Instance* instance;
@@ -190,7 +191,7 @@ extern "C" DECOMP_NOINLINE Entity* DamageInfo_GetEntity2(void* value)
     return nullptr;
 }
 
-// @decomp va=0x140bf3200 symbol=Server_MeleeGetAttackHitEntity status=matched name=sub_140bf3200 subsys=particles
+// @decomp va=0x140bf3200 symbol=Server_MeleeGetAttackHitEntity status=cleaned name=Server_MeleeGetAttackHitEntity subsys=particles
 extern "C" DECOMP_NOINLINE Entity* Server_MeleeGetAttackHitEntity(Entity* self)
 {
     if (!Field<bool>(self, 0x6ecc) && Field<int>(self, 0x6ee0) <= 0)
@@ -201,7 +202,7 @@ extern "C" DECOMP_NOINLINE Entity* Server_MeleeGetAttackHitEntity(Entity* self)
     return ResolveMasked(Field<u32>(self, 0x6ed4));
 }
 
-// @decomp va=0x140bf5810 symbol=Server_TargetValid status=matched name=sub_140bf5810 subsys=particles
+// @decomp va=0x140bf5810 symbol=Server_TargetValid status=cleaned name=Server_TargetValid subsys=particles
 extern "C" DECOMP_NOINLINE bool Server_TargetValid(Entity* self)
 {
     if (Resolve(Field<u32>(self, 0x6890)))
@@ -209,7 +210,7 @@ extern "C" DECOMP_NOINLINE bool Server_TargetValid(Entity* self)
     return false;
 }
 
-// @decomp va=0x140bf5850 symbol=Server_TargetInactive status=matched name=sub_140bf5850 subsys=particles
+// @decomp va=0x140bf5850 symbol=Server_TargetInactive status=cleaned name=Server_TargetInactive subsys=particles
 extern "C" DECOMP_NOINLINE bool Server_TargetInactive(Entity* self)
 {
     if (Resolve(Field<u32>(self, 0x6890)))
@@ -217,7 +218,7 @@ extern "C" DECOMP_NOINLINE bool Server_TargetInactive(Entity* self)
     return false;
 }
 
-// @decomp va=0x140bf5890 symbol=Server_TargetActive status=matched name=sub_140bf5890 subsys=particles
+// @decomp va=0x140bf5890 symbol=Server_TargetActive status=cleaned name=Server_TargetActive subsys=particles
 extern "C" DECOMP_NOINLINE bool Server_TargetActive(Entity* self)
 {
     if (Resolve(Field<u32>(self, 0x6890)))

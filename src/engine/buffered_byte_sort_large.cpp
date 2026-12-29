@@ -1,3 +1,5 @@
+// Source Engine: Scratch-buffered merge sort driver for byte ranges using 32-byte insertion runs.
+
 #include "tier0/platform.h"
 #include <algorithm>
 #include <new>
@@ -104,7 +106,7 @@ static FORCEINLINE void MergePass(u8* first, u8* last, Output out, s64 width, s6
         Partial(first, first + width, last, out, work);
 }
 
-// @decomp va=0x140227450 symbol=BufferedSort_140227450 status=matched name=sub_140227450 subsys=engine_core
+// @decomp va=0x140227450 symbol=BufferedSort_140227450 status=cleaned name=BufferedSort_140227450 subsys=engine_core
 extern "C" DECOMP_NOINLINE void BufferedSort_140227450(u8* first, u8* last, s64 count, Scratch& scratch, std::less<u8>)
 {
     constexpr s64 run = 32;

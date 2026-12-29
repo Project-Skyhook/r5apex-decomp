@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script VM: appends strings and objects to script arrays.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -54,7 +55,7 @@ static FORCEINLINE void PushArray(VM* vm, const Value* array)
 }
 }
 
-// @decomp va=0x141056c70 symbol=Miles_AppendString_141056C70 status=matched name=sub_141056c70 subsys=audio_and_miles
+// @decomp va=0x141056c70 symbol=Miles_AppendString_141056C70 status=cleaned name=Miles_AppendString subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE bool Miles_AppendString_141056C70(Script* self, const Value* array, const char* value)
 {
     PushArray(self->vm, array);
@@ -64,7 +65,7 @@ extern "C" DECOMP_NOINLINE bool Miles_AppendString_141056C70(Script* self, const
     return true;
 }
 
-// @decomp va=0x141056d80 symbol=Miles_AppendObject_141056D80 status=matched name=sub_141056d80 subsys=audio_and_miles
+// @decomp va=0x141056d80 symbol=Miles_AppendObject_141056D80 status=cleaned name=Miles_AppendObject subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE bool Miles_AppendObject_141056D80(Script* self, const Value* array, void* value)
 {
     PushArray(self->vm, array);

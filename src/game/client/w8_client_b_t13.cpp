@@ -245,7 +245,7 @@ extern "C" DECOMP_NOINLINE void* T13_7D9330(u8* self)
     {
         s32 idx = *(s32*)(self + 0x38);
         const char* name = (*(NameFn*)(*(u8**)self + 0x450))(self);
-        T13_Warning("Entity %d (%s) '%s' does not have a script instance\n", idx, T13_7DC230(self), name);
+        T13_Warning("Ent %i (%s - %s) on the client has no script handle (projectile entity), but something is trying to find it!", idx, T13_7DC230(self), name);
         return nullptr;
     }
     void* inst = *(void**)(self + 0x80);
@@ -256,7 +256,7 @@ extern "C" DECOMP_NOINLINE void* T13_7D9330(u8* self)
         if (!inst)
         {
             const char* name = (*(NameFn*)(*(u8**)self + 0x450))(self);
-            T13_Warning("Entity (%s) '%s' failed to create script instance\n", T13_7DC230(self), name);
+            T13_Warning("Failed to CreateScriptInstance for %s:%s.  Check log for script errors in the class's constructor.\n", T13_7DC230(self), name);
             return *(void**)(self + 0x80);
         }
     }

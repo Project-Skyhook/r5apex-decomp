@@ -1,3 +1,5 @@
+// Source Engine: Serializes typed property variants into a packed byte buffer.
+
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -31,7 +33,7 @@ struct Buffer
 };
 }
 
-// @decomp va=0x14021b270 symbol=WriteStoredProperty_14021B270 status=matched name=sub_14021b270 subsys=engine_core
+// @decomp va=0x14021b270 symbol=WriteStoredProperty_14021B270 status=cleaned name=WriteStoredProperty_14021B270 subsys=engine_core
 extern "C" DECOMP_NOINLINE void WriteStoredProperty_14021B270(const Variant* value, Buffer* __restrict buffer, bool compact, int bits)
 {
     switch (value->type)

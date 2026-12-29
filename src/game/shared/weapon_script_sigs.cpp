@@ -264,7 +264,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_get_target_cl_140a1d500(HSquirrel
             goto push_ent;
         }
     }
-    Script_RaiseError_WSS("Invalid entity parameter");
+    Script_RaiseError_WSS("GrappleAutoAim_FindTarget(): Given entity is not a player.\n");
     pRes = nullptr;
 push_ent:
     SQ_PushEntity_WSS(v, pRes);
@@ -283,7 +283,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_get_target_sv_140fe3550(HSquirrel
     }
     else
     {
-        Script_RaiseError_WSS("Invalid entity parameter");
+        Script_RaiseError_WSS("GrappleAutoAim_FindTarget(): Given entity is not a player.\n");
         pRes = nullptr;
     }
     SQ_PushEntity_WSS(v, pRes);
@@ -298,7 +298,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_flag11_cl_140a1d5a0(HSquirrel
     u32 bRes;
     if (!ent)
     {
-        Script_RaiseError_WSS("Null entity");
+        Script_RaiseError_WSS("No entity given\n");
         bRes = 0;
     }
     else
@@ -317,7 +317,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_flag11_sv_140fe3600(HSquirrel
     u32 bRes;
     if (!ent)
     {
-        Script_RaiseError_WSS("Null entity");
+        Script_RaiseError_WSS("No entity given\n");
         bRes = 0;
     }
     else
@@ -335,11 +335,11 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_valid_action_140fe3170(HSquir
     IServerValidCheck_WSS* ent = (IServerValidCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS);
     if (!ent)
     {
-        Script_RaiseError_WSS("Null entity");
+        Script_RaiseError_WSS("Passed in player is null\n");
     }
     else if (!ent->IsValidEnt())
     {
-        Script_RaiseError_WSS("Invalid entity");
+        Script_RaiseError_WSS("Passed in player is not actually a player\n");
     }
     else
     {

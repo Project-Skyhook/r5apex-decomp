@@ -1,3 +1,4 @@
+// Server script bindings testing pairs and quadruples of entity vectors.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -30,19 +31,19 @@ static FORCEINLINE int TestTwoVectors(VM* vm, Method method)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140c85680 symbol=SQ_TestTwoVectors_140C85680 status=matched name=sub_140c85680 subsys=server_and_world
+// @decomp va=0x140c85680 symbol=SQ_TestTwoVectors_140C85680 status=cleaned name=SQ_TestTwoVectors_140C85680 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_TestTwoVectors_140C85680(VM* vm)
 {
     return TestTwoVectors(vm, EntityMethod_140C70C50);
 }
 
-// @decomp va=0x140c85750 symbol=SQ_TestTwoVectors_140C85750 status=matched name=sub_140c85750 subsys=server_and_world
+// @decomp va=0x140c85750 symbol=SQ_TestTwoVectors_140C85750 status=cleaned name=SQ_TestTwoVectors_140C85750 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_TestTwoVectors_140C85750(VM* vm)
 {
     return TestTwoVectors(vm, EntityMethod_140C71010);
 }
 
-// @decomp va=0x140c85910 symbol=SQ_TestTwoVectors_140C85910 status=matched name=sub_140c85910 subsys=server_and_world
+// @decomp va=0x140c85910 symbol=SQ_TestTwoVectors_140C85910 status=cleaned name=SQ_TestTwoVectors_140C85910 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_TestTwoVectors_140C85910(VM* vm)
 {
     return TestTwoVectors(vm, EntityMethod_140C6FF30);
@@ -64,7 +65,7 @@ static FORCEINLINE int TestFourVectors(VM* vm, Method method)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140c85820 symbol=SQ_TestFourVectors_140C85820 status=matched name=sub_140c85820 subsys=server_and_world
+// @decomp va=0x140c85820 symbol=SQ_TestFourVectors_140C85820 status=cleaned name=SQ_TestFourVectors subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_TestFourVectors_140C85820(VM* vm)
 {
     return TestFourVectors(vm, EntityMethod_140C70B80);

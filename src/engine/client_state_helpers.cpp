@@ -430,7 +430,7 @@ extern "C" DECOMP_NOINLINE void CEngineClient_Forward417(void* /*self*/, void* a
 // @decomp va=0x140204820 symbol=CEngineClient_FormatVersion status=cleaned name=CEngineClient::vfunc_312 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CEngineClient_FormatVersion(void* /*self*/, char* dst, s32 nLen)
 {
-    Client_FormatVersion(dst, (s64)nLen, "%s");
+    Client_FormatVersion(dst, (s64)nLen, "console/R1_product_1_widescreen");
 }
 
 // @decomp va=0x1402049d0 symbol=CEngineClient_Forward239 status=cleaned name=CEngineClient::vfunc_239 subsys=engine_core
@@ -556,7 +556,7 @@ extern "C" DECOMP_NOINLINE bool CClientState_ProcessMsg32(void* /*self*/, void* 
 extern "C" DECOMP_NOINLINE bool CClientState_ProcessMsg4(void* /*self*/, ClientMsg4_t* pMsg)
 {
     BitReaderObj_t* pReader = &pMsg->m_Reader;
-    pReader->m_pszName = "SVC_Msg4";
+    pReader->m_pszName = "MTX_ReadUserMsg";
     u8 nType;
     BitReader_ReadBits(pReader, &nType, 8);
     if (nType == 0)
@@ -573,7 +573,7 @@ extern "C" DECOMP_NOINLINE bool CClientState_ProcessMsg4(void* /*self*/, ClientM
     {
         u32 nId;
         u8 bVal1;
-        pReader->m_pszName = "SVC_Msg4_Type5";
+        pReader->m_pszName = "MTX_ReadUserMsg_QueryCompleted";
         BitReader_ReadBits(pReader, &nId, 32);
         BitReader_ReadBits(pReader, &bVal1, 8);
         BitReader_ReadBits(pReader, &nType, 8);

@@ -1,3 +1,5 @@
+// Source Engine: Case-insensitive lookup for demo message descriptors including __DEMOMESSAGE__.
+
 #include "tier0/platform.h"
 
 namespace
@@ -50,7 +52,7 @@ static FORCEINLINE int Compare(const char* left, const char* right)
 }
 }
 
-// @decomp va=0x1402817c0 symbol=FindDemoMessage_1402817C0 status=matched name=sub_1402817c0 subsys=engine_core
+// @decomp va=0x1402817c0 symbol=FindDemoMessage_1402817C0 status=cleaned name=FindDemoMessage_1402817C0 subsys=engine_core
 extern "C" DECOMP_NOINLINE Message* FindDemoMessage_1402817C0(const char* name)
 {
     if (!Compare_140466D30(name, "__DEMOMESSAGE__"))

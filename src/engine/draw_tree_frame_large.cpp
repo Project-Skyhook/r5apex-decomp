@@ -1,3 +1,5 @@
+// Source Engine: Allocates and configures the topmost VGui draw-tree debug popup frame.
+
 #include "tier0/platform.h"
 
 struct DrawPanel
@@ -70,7 +72,7 @@ static FORCEINLINE int GetHeight(DrawPanel *panel)
     return height;
 }
 
-// @decomp va=0x140288d40 symbol=CreateDrawTreeFrame_140288D40 status=matched name=sub_140288d40 subsys=engine_core
+// @decomp va=0x140288d40 symbol=CreateDrawTreeFrame_140288D40 status=cleaned name=CreateDrawTreeFrame_140288D40 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CreateDrawTreeFrame_140288D40(DrawPanel *parent)
 {
     if (!g_Allocator_14D40B538)

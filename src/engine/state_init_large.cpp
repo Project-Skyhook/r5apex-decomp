@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine: Static engine state singleton initialization and shutdown registration.
 #include "tier0/platform.h"
 #include <stdlib.h>
 
@@ -70,7 +71,7 @@ static_assert(offsetof(EngineState, header) == 0xba28, "Header offset");
 
 extern "C" EngineState* g_EngineState_14D40BAE0;
 
-// @decomp va=0x140465330 symbol=InitEngineState_140465330 status=matched name=sub_140465330 subsys=engine_core
+// @decomp va=0x140465330 symbol=InitEngineState_140465330 status=cleaned name=InitEngineState_140465330 subsys=engine_core
 extern "C" DECOMP_NOINLINE void InitEngineState_140465330()
 {
     static EngineState state;

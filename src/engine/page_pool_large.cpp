@@ -1,3 +1,5 @@
+// Source Engine: Lock-assisted page pool return helpers pushing freed blocks onto SList freelists.
+
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -52,7 +54,7 @@ using namespace PagePools;
 
 extern "C" Pool<15360>* GetPool_14045F0E0();
 
-// @decomp va=0x140460100 symbol=ReturnPage_140460100 status=matched name=sub_140460100 subsys=engine_core
+// @decomp va=0x140460100 symbol=ReturnPage_140460100 status=cleaned name=ReturnPage_140460100 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ReturnPage_140460100(FreeList* list, void* block)
 {
     ReturnPage<15360, 14>(list, block, GetPool_14045F0E0);
@@ -60,7 +62,7 @@ extern "C" DECOMP_NOINLINE void ReturnPage_140460100(FreeList* list, void* block
 
 extern "C" Pool<512>* GetPool_14045F1B0();
 
-// @decomp va=0x140460670 symbol=ReturnPage_140460670 status=matched name=sub_140460670 subsys=engine_core
+// @decomp va=0x140460670 symbol=ReturnPage_140460670 status=cleaned name=ReturnPage_140460670 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ReturnPage_140460670(FreeList* list, void* block)
 {
     ReturnPage<512, 16>(list, block, GetPool_14045F1B0);

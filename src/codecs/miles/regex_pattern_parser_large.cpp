@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script regex: parses top-level regex pattern expressions.
 #include "tier0/platform.h"
 
 
@@ -31,7 +32,7 @@ static FORCEINLINE int Append(Pattern* pattern, int kind, int allocator)
 }
 }
 
-// @decomp va=0x14105e990 symbol=Miles_ParsePattern_14105E990 status=matched name=sub_14105e990 subsys=audio_and_miles
+// @decomp va=0x14105e990 symbol=Miles_ParsePattern_14105E990 status=cleaned name=Miles_ParsePattern subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_ParsePattern_14105E990(Pattern* pattern, int allocator)
 {
     int first = -1;

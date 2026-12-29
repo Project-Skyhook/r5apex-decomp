@@ -2773,7 +2773,7 @@ extern "C" DECOMP_NOINLINE void CAI_Navigator_AbortRoute_B5(u8* pNav, bool bForc
 // @decomp va=0x140eb6870 symbol=CAI_BaseNPC_OnPostSpawn_B5 status=cleaned name=CAI_BaseNPC_OnPostSpawn subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void CAI_BaseNPC_OnPostSpawn_B5(u8* pActor)
 {
-    AI_RegisterDebugTag_B5(&g_pAIEntFactoryReg_B5, "CAI_BaseNPC");
+    AI_RegisterDebugTag_B5(&g_pAIEntFactoryReg_B5, "player_squad");
     AI_BasePrecacheA_B5(pActor);
     AI_BasePrecacheB_B5(pActor);
     *(u8*)(pActor + 0x63F2) = 1;
@@ -3060,7 +3060,7 @@ extern "C" DECOMP_NOINLINE s32 CAI_BaseNPC_GiveWeaponByName_B6(u8* pActor, const
     if (!pHdr || !*(void**)(pHdr + 8))
     {
         const char* pszClass = *(const char**)(pActor + 0x78);
-        AI_ScriptErrorStr("NPC %s has no model for weapon", pszClass ? pszClass : "");
+        AI_ScriptErrorStr("Can't give weapon to AI %s with no model", pszClass ? pszClass : "");
         return 0;
     }
     void* pWpn = AI_CreateWeaponByName_B6(pActor, pszName, pActor + 0x1688);
@@ -4422,7 +4422,7 @@ extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_TryAddSquadTarget_B15(u8* pActor, AI
     void* pSquad = *(void**)(pActor + 0x5B48);
     if (!pTarget)
     {
-        AI_WarnPrint_B15("Null target in TryAddSquadTarget");
+        AI_WarnPrint_B15("ScriptCanSee: argument is not a valid entity");
         return false;
     }
     if (!AI_SquadHasCapacity_B15(pSquad))
@@ -4437,13 +4437,13 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetEyeAttachment_B15(u8* pActor, con
 {
     if (!pszAttach)
     {
-        AI_WarnPrint_B15("Null attachment name");
+        AI_WarnPrint_B15("Bad sequence name");
         return;
     }
     s32 nIdx = AI_LookupAttachmentIdx_B15(pActor, pszAttach);
     if (nIdx == -1)
     {
-        AI_WarnPrint_B15("Unknown attachment %s", pszAttach);
+        AI_WarnPrint_B15("invalid sequence %s", pszAttach);
         return;
     }
     *(s32*)(pActor + 0x5B20) = nIdx;
@@ -4471,7 +4471,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_PlayNamedSeq_B15(u8* pActor, const c
         nSeq = AI_LookupSeqByName_B15(pHdr, pszSeq);
         if (nSeq == -1)
         {
-            AI_WarnPrint_B15("Unknown sequence %s", pszSeq);
+            AI_WarnPrint_B15("Invalid activity: %s", pszSeq);
             return;
         }
     }
@@ -4496,7 +4496,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_ActivateBehaviorByName_B15(u8* pActo
         }
     }
     u8 buf[0x120];
-    u8* pFormatted = AI_FormatErrBuf_B15(buf, "Failed to activate behavior %s", pszName);
+    u8* pFormatted = AI_FormatErrBuf_B15(buf, "Behavior %s can't be disabled\n", pszName);
     AI_ThrowSQError_B15(g_pAISQErrVM_B15, (const char*)(pFormatted + 9));
 }
 

@@ -1,3 +1,5 @@
+// Source Engine: Counts and exports ConVars matching specified FCVAR flag masks into config lists.
+
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -85,7 +87,7 @@ extern "C" const char* FormatValue_140230190(const char*);
 extern "C" void AddConfigEntry_140222610(ConfigList*, const ConfigEntry*);
 extern "C" void Report_140295820(const char*, ...);
 
-// @decomp va=0x1402302e0 symbol=CountConVars_1402302E0 status=matched name=sub_1402302e0 subsys=engine_core
+// @decomp va=0x1402302e0 symbol=CountConVars_1402302E0 status=cleaned name=CountConVars_1402302E0 subsys=engine_core
 extern "C" DECOMP_NOINLINE int CountConVars_1402302E0(int mask, bool changedOnly)
 {
     int count = 0;
@@ -102,7 +104,7 @@ extern "C" DECOMP_NOINLINE int CountConVars_1402302E0(int mask, bool changedOnly
     return count;
 }
 
-// @decomp va=0x1402303e0 symbol=ExportConVars_1402303E0 status=matched name=sub_1402303e0 subsys=engine_core
+// @decomp va=0x1402303e0 symbol=ExportConVars_1402303E0 status=cleaned name=ExportConVars_1402303E0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ExportConVars_1402303E0(void*, ConfigList* list, void*, bool highFlag)
 {
     int mask = highFlag ? int(0x80000000) : 0x200;

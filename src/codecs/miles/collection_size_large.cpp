@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script VM: queries element counts for script collections.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -46,7 +47,7 @@ extern "C" void Push_141065150(VM*, Handle);
 extern "C" int GetSize_1410615D0(VM*, u32);
 }
 
-// @decomp va=0x1410573f0 symbol=Miles_GetCollectionSize_1410573F0 status=matched name=sub_1410573f0 subsys=audio_and_miles
+// @decomp va=0x1410573f0 symbol=Miles_GetCollectionSize_1410573F0 status=cleaned name=Miles_GetCollectionSize subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_GetCollectionSize_1410573F0(Script* self, const Handle* collection)
 {
     if (!collection)

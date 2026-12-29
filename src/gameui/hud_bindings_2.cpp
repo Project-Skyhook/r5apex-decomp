@@ -723,7 +723,7 @@ float C_Titan_Cockpit_GetElapsedTime(TitanCockpit2* self)
             }
         }
     }
-    Hud_ScriptErr2("Invalid owner entity");
+    Hud_ScriptErr2("Cockpit has no owner.\n");
     return 0.0f;
 }
 
@@ -823,7 +823,7 @@ static __forceinline bool Hud_DoesSoundEventExistImpl(const char* psz)
     u8 ch = (u8)*psz;
     if (ch == '\0')
     {
-        Hud_ScriptErr2("Empty sound event", "DoesSoundEventExist");
+        Hud_ScriptErr2("%s: Sound name was empty string!\n", "ScriptDoesAliasExist_Client");
         return false;
     }
     u64 hash = 0xcbf29ce484222325ull;

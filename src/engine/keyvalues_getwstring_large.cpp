@@ -1,3 +1,5 @@
+// Source Engine: KeyValues::GetWString lookup with numeric/narrow string widening fallback.
+
 #include "tier0/platform.h"
 #include <string.h>
 #include <wchar.h>
@@ -63,7 +65,7 @@ extern "C" int FormatWide_14046D020(wchar_t*, int, const wchar_t*, ...);
 extern "C" long long Convert_1405A0560(const char*, wchar_t*, size_t);
 extern "C" void SetWString_1404750F0(Key*, const char*, const wchar_t*);
 
-// @decomp va=0x140474c80 symbol=GetWString_140474C80 status=matched name=sub_140474c80 subsys=engine_core
+// @decomp va=0x140474c80 symbol=GetWString_140474C80 status=cleaned name=GetWString_140474C80 subsys=engine_core
 extern "C" DECOMP_NOINLINE const wchar_t* GetWString_140474C80(Key* key, const char* name, const wchar_t* fallback)
 {
     Key* field = FindKey_1404744E0(key, name, false);

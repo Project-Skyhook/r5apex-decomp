@@ -1,3 +1,5 @@
+// Source Engine: CUtlBuffer::PutString handles binary null-terminated and text-mode tabbed output.
+
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -19,7 +21,7 @@ extern "C" void PutChar_1401C8240(Buffer*, byte);
 extern "C" void Tabs_1401C7E70(Buffer*);
 extern "C" const char* FindChar_14119E744(const char*, int);
 
-// @decomp va=0x14047ed80 symbol=PutString_14047ED80 status=matched name=sub_14047ed80 subsys=engine_core
+// @decomp va=0x14047ed80 symbol=PutString_14047ED80 status=cleaned name=PutString_14047ED80 subsys=engine_core
 extern "C" DECOMP_NOINLINE void PutString_14047ED80(Buffer* __restrict b, const char* text)
 {
     if (!(b->flags & 1))

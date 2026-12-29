@@ -100,12 +100,12 @@ s32 CC_ScriptRegisterPhaseShift_W8(SQVM_A1* vm)
     const char* pszName = static_cast<SQStr_A1*>(vm->_stackbase[1]._pPtr)->m_szValue;
     if (g_pPhaseShift_A1)
     {
-        sq_a1_warn("Phase shift already registered");
+        sq_a1_warn("PhaseShift colorcorrection has already been registered.\n");
         sq_a1_pushbool(vm, 0);
     }
     else
     {
-        void* pSlot = CC_FindSlot_A1(&g_CCMgr_A1, "materials/correction/%s", pszName, 0);
+        void* pSlot = CC_FindSlot_A1(&g_CCMgr_A1, "PHASE_SHIFT_COLORCORRECTION", pszName, 0);
         s32 status = CC_Activate_A1(&g_CCMgr_A1, pSlot, true);
         s32 bOk = 0;
         void* pRes = (status == 1) ? pSlot : nullptr;

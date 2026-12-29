@@ -304,7 +304,7 @@ s32 SQ_OpHelperE(void* v);
 s32 SQ_OpHelperF(void* v);
 s32 SQ_OpHelperG(void* v, s32 arg);
 void SQArray_ResizeZero(void* pVec, s32 nNewSize, void* pFill);
-void SQArray_Finalize(void* self);
+void SQArray_Shrink(void* self);
 void DevWarning_Shared(const char* fmt, ...);
 u8 Playlist_HasKey(const char* pszKey, u8 bFlag);
 void SQ_PushBoolShared(SQVMSharedStub* v, u8 bVal);
@@ -560,7 +560,7 @@ extern "C" void CBaseEntity_SetFlag25(u8* self, u8 bClear) {
 // @decomp va=0x140b1d740 symbol=SQArray_ResizeAndFinalize status=cleaned name=sub_140b1d740 subsys=particles
 extern "C" void SQArray_ResizeAndFinalize(u8* self, s32 nNewSize, void* pFill) {
     SQArray_ResizeZero(self + 0x40, nNewSize, pFill);
-    SQArray_Finalize(self);
+    SQArray_Shrink(self);
 }
 
 // @decomp va=0x140b3d8b0 symbol=CWeapon_GetInfoFlagA09 status=cleaned name=sub_140b3d8b0 subsys=particles

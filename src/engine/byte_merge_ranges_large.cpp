@@ -1,3 +1,5 @@
+// Source Engine: Buffered in-place merge and rotate-merge helpers for byte arrays.
+
 #include "tier0/platform.h"
 #include <algorithm>
 
@@ -6,7 +8,7 @@ using Compare = std::less<u8>;
 
 extern "C" void RotateAndMerge_140229070(u8*, u8*, u8*, s64, s64, Scratch&, Compare, u8*, u8*, s64, s64);
 
-// @decomp va=0x140228970 symbol=MergeRanges_140228970 status=matched name=sub_140228970 subsys=engine_core
+// @decomp va=0x140228970 symbol=MergeRanges_140228970 status=cleaned name=MergeRanges_140228970 subsys=engine_core
 extern "C" DECOMP_NOINLINE void MergeRanges_140228970(u8* first, u8* mid, u8* last, s64 left, s64 right, Scratch& scratch, Compare compare)
 {
     s64 capacity = scratch._Capacity;
@@ -32,7 +34,7 @@ extern "C" DECOMP_NOINLINE void MergeRanges_140228970(u8* first, u8* mid, u8* la
 
 extern "C" void Merge_1402277F0(u8*, u8*, u8*, s64, s64, Scratch&, Compare);
 
-// @decomp va=0x140229070 symbol=RotateAndMerge_140229070 status=matched name=sub_140229070 subsys=engine_core
+// @decomp va=0x140229070 symbol=RotateAndMerge_140229070 status=cleaned name=RotateAndMerge_140229070 subsys=engine_core
 extern "C" DECOMP_NOINLINE void RotateAndMerge_140229070(u8* first, u8* mid, u8* last, s64 left, s64 right, Scratch& scratch, Compare compare,
     u8* splitLeft, u8* splitRight, s64 leftPrefix, s64 rightPrefix)
 {

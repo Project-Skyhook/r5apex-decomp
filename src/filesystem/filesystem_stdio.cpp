@@ -223,7 +223,7 @@ extern "C" DECOMP_NOINLINE char* CStdioFile_FS_fgets(CStdioFile* self, char* des
 // @decomp va=0x14038dbe0 symbol=CWin32ReadOnlyFile_FS_setmode status=cleaned name=CWin32ReadOnlyFile::FS_setmode subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool CWin32ReadOnlyFile_FS_setmode(CWin32ReadOnlyFile* self, int mode)
 {
-    Error("CWin32ReadOnlyFile::FS_setmode not supported");
+    Error("Can't set mode, open a second file in right mode\n");
     return false;
 }
 

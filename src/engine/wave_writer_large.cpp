@@ -1,3 +1,5 @@
+// Source Engine: WriteWaveFile writes PCM RIFF/WAVE headers and sample payloads to disk.
+
 #include "tier0/platform.h"
 #include <stdio.h>
 
@@ -7,7 +9,7 @@ static FORCEINLINE void WriteValue(FILE *file, T value)
     fwrite(&value, sizeof(value), 1, file);
 }
 
-// @decomp va=0x1402a5130 symbol=WriteWaveFile_1402A5130 status=matched name=WriteWaveFile subsys=engine_core
+// @decomp va=0x1402a5130 symbol=WriteWaveFile_1402A5130 status=cleaned name=WriteWaveFile subsys=engine_core
 extern "C" DECOMP_NOINLINE bool WriteWaveFile_1402A5130(const char *path, const void *samples, int size, int bits, int channels, int rate)
 {
     FILE *file = fopen(path, "wb");

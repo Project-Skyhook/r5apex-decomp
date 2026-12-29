@@ -1,3 +1,4 @@
+// Source Engine filesystem: file handle seek, EOF check, and buffered read operations.
 #include "tier0/platform.h"
 
 namespace {
@@ -51,7 +52,7 @@ struct Handle {
 };
 }
 
-// @decomp va=0x14038d080 symbol=FileHandle_Seek_38D080 status=matched name=sub_14038d080 subsys=files_and_rpak
+// @decomp va=0x14038d080 symbol=FileHandle_Seek_38D080 status=cleaned name=FileHandle_Seek subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE s64 FileHandle_Seek_38D080(Handle* handle, s64 offset, int origin)
 {
     if (handle->packIndex != -1)
@@ -86,7 +87,7 @@ extern "C" DECOMP_NOINLINE s64 FileHandle_Seek_38D080(Handle* handle, s64 offset
     return -1;
 }
 
-// @decomp va=0x1403879b0 symbol=BaseFileSystem_EndOfFile_3879B0 status=matched name=CBaseFileSystem::vfunc_27 subsys=files_and_rpak
+// @decomp va=0x1403879b0 symbol=BaseFileSystem_EndOfFile_3879B0 status=cleaned name=CBaseFileSystem::EndOfFile subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool BaseFileSystem_EndOfFile_3879B0(void*, Handle* handle)
 {
     if (!handle)
@@ -116,7 +117,7 @@ extern "C" s64 FileHandle_Read_38CF30(Handle*, void*, s64, s64);
 extern "C" bool g_ReadFilter_14D40B2D2;
 extern "C" void FilterRead_1404595B0(void*, s64*);
 
-// @decomp va=0x140385980 symbol=BaseFileSystem_Read_385980 status=matched name=sub_140385980 subsys=files_and_rpak
+// @decomp va=0x140385980 symbol=BaseFileSystem_Read_385980 status=cleaned name=BaseFileSystem_Read subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE s64 BaseFileSystem_Read_385980(FileSystem* fs, void* output, s64 capacity, s64 bytes, Handle* handle)
 {
     if (!handle)

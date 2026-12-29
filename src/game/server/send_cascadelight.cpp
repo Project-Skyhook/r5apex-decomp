@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_CascadeLight.
 #include "tier0/platform.h"
 
 namespace Send_DT_CascadeLight
@@ -151,7 +152,7 @@ extern "C" Table SendTable_1423DB7E0;
 }
 using namespace Send_DT_CascadeLight;
 
-// @decomp va=0x140d45950 symbol=SendInit_DT_CascadeLight status=matched name=sub_140d45950 subsys=server_and_world
+// @decomp va=0x140d45950 symbol=SendInit_DT_CascadeLight status=cleaned name=DT_CascadeLight::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_CascadeLight()
 {
     static Property props[] = {

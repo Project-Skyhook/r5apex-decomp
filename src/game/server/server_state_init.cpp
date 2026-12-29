@@ -1,4 +1,5 @@
 // @decomp-flags /volatile:iso
+// Server global state table initialization.
 #include "tier0/platform.h"
 #include <utility>
 
@@ -50,7 +51,7 @@ static FORCEINLINE void InitEntries(volatile Entry* entries, const u8* methods, 
 }
 }
 
-// @decomp va=0x140d61b70 symbol=ServerState_Init_140D61B70 status=matched name=sub_140d61b70 subsys=server_and_world
+// @decomp va=0x140d61b70 symbol=ServerState_Init_140D61B70 status=cleaned name=ServerState_Init subsys=server_and_world
 extern "C" DECOMP_NOINLINE ServerState* ServerState_Init_140D61B70(ServerState* state)
 {
     ServerBase_Init_140CE3770(state, 0);

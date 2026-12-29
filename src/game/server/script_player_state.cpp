@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server script bindings mutating player state fields and numeric amounts.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -127,37 +128,37 @@ static FORCEINLINE int SetStateAndAmount(VM* vm)
 }
 using namespace ScriptPlayerState;
 
-// @decomp va=0x140e79140 symbol=SQ_SetState_140E79140 status=matched name=sub_140e79140 subsys=server_and_world
+// @decomp va=0x140e79140 symbol=SQ_SetState_140E79140 status=cleaned name=SQ_SetState_140E79140 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetState_140E79140(VM* vm)
 {
     return SetState<0, false>(vm);
 }
 
-// @decomp va=0x140e79270 symbol=SQ_SetState_140E79270 status=matched name=sub_140e79270 subsys=server_and_world
+// @decomp va=0x140e79270 symbol=SQ_SetState_140E79270 status=cleaned name=SQ_SetState_140E79270 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetState_140E79270(VM* vm)
 {
     return SetState<1, false>(vm);
 }
 
-// @decomp va=0x140e79400 symbol=SQ_SetStateAndAmount_140E79400 status=matched name=sub_140e79400 subsys=server_and_world
+// @decomp va=0x140e79400 symbol=SQ_SetStateAndAmount_140E79400 status=cleaned name=SQ_SetStateAndAmount_140E79400 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetStateAndAmount_140E79400(VM* vm)
 {
     return SetStateAndAmount<0, false>(vm);
 }
 
-// @decomp va=0x140e79550 symbol=SQ_SetStateAndAmount_140E79550 status=matched name=sub_140e79550 subsys=server_and_world
+// @decomp va=0x140e79550 symbol=SQ_SetStateAndAmount_140E79550 status=cleaned name=SQ_SetStateAndAmount_140E79550 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetStateAndAmount_140E79550(VM* vm)
 {
     return SetStateAndAmount<0, true>(vm);
 }
 
-// @decomp va=0x140e796a0 symbol=SQ_SetStateAndAmount_140E796A0 status=matched name=sub_140e796a0 subsys=server_and_world
+// @decomp va=0x140e796a0 symbol=SQ_SetStateAndAmount_140E796A0 status=cleaned name=SQ_SetStateAndAmount_140E796A0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetStateAndAmount_140E796A0(VM* vm)
 {
     return SetStateAndAmount<1, false>(vm);
 }
 
-// @decomp va=0x140e797e0 symbol=SQ_SetStateAndAmount_140E797E0 status=matched name=sub_140e797e0 subsys=server_and_world
+// @decomp va=0x140e797e0 symbol=SQ_SetStateAndAmount_140E797E0 status=cleaned name=SQ_SetStateAndAmount_140E797E0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetStateAndAmount_140E797E0(VM* vm)
 {
     return SetStateAndAmount<1, true>(vm);

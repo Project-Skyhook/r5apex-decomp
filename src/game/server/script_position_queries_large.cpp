@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Server script bindings querying entity vectors and weapon positions.
 #include "vscript/script_instance.h"
 #include "game/shared/script_vector_getters.h"
 
@@ -9,7 +10,7 @@ extern "C" SQTypeTag g_entityClass_1423A29D0;
 extern "C" Position* Query_140C01DF0(Position*, void*, float, float, float, float, float, float, float, float);
 extern "C" Position* Resolve_140BE1970(void*, Position*, bool);
 
-// @decomp va=0x140c8c830 symbol=SQ_QueryEntityVector_140C8C830 status=matched name=sub_140c8c830 subsys=server_and_world
+// @decomp va=0x140c8c830 symbol=SQ_QueryEntityVector_140C8C830 status=cleaned name=SQ_QueryEntityVector subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_QueryEntityVector_140C8C830(VM* vm)
 {
     Value* args = vm->args;
@@ -33,7 +34,7 @@ extern "C" DECOMP_NOINLINE int SQ_QueryEntityVector_140C8C830(VM* vm)
     return Push(vm, arg);
 }
 
-// @decomp va=0x140e7a660 symbol=SQ_GetWeaponPosition_140E7A660 status=matched name=sub_140e7a660 subsys=server_and_world
+// @decomp va=0x140e7a660 symbol=SQ_GetWeaponPosition_140E7A660 status=cleaned name=SQ_GetWeaponPosition subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetWeaponPosition_140E7A660(VM* vm)
 {
     void* receiver;

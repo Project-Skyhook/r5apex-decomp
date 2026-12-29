@@ -74,7 +74,7 @@ extern "C" DECOMP_NOINLINE void CPredictionCopy_DescribeField_Short(void* self, 
     {
         PredictionCopy_ReportError(self, pField, pFieldName, "short differs (net %i pred %i) diff(%i)\n", (int)*pIn, (int)*pOut, (int)*pOut - (int)*pIn);
     }
-    PredictionCopy_ReportDiff(self, pField, pFieldName, diffType, "%i\n", (int)*pOut);
+    PredictionCopy_ReportDiff(self, pField, pFieldName, diffType, "short (%i)\n", (int)*pOut);
 }
 
 // @decomp va=0x140907e70 symbol=CPredictionCopy_DescribeField_Bool status=cleaned name=CPredictionCopy::DescribeField<bool> subsys=client_entities
@@ -84,7 +84,7 @@ extern "C" DECOMP_NOINLINE void CPredictionCopy_DescribeField_Bool(void* self, v
     {
         PredictionCopy_ReportError(self, pField, pFieldName, "bool differs (net %s pred %s)\n", *pIn ? "true" : "false", *pOut ? "true" : "false");
     }
-    PredictionCopy_ReportDiff(self, pField, pFieldName, diffType, "%s\n", *pOut ? "true" : "false");
+    PredictionCopy_ReportDiff(self, pField, pFieldName, diffType, "bool (%s)\n", *pOut ? "true" : "false");
 }
 
 // @decomp va=0x140907f30 symbol=CPredictionCopy_DescribeField_Float status=cleaned name=CPredictionCopy::DescribeField<float> subsys=client_entities
@@ -94,7 +94,7 @@ extern "C" DECOMP_NOINLINE void CPredictionCopy_DescribeField_Float(void* self, 
     {
         PredictionCopy_ReportError(self, pField, pFieldName, "float differs (net %f pred %f) diff(%f)\n", (double)*pIn, (double)*pOut, (double)(*pOut - *pIn));
     }
-    PredictionCopy_ReportDiff(self, pField, pFieldName, diffType, "%f\n", (double)*pOut);
+    PredictionCopy_ReportDiff(self, pField, pFieldName, diffType, "float (%f)\n", (double)*pOut);
 }
 
 // @decomp va=0x1409085d0 symbol=CPredictionCopy_DescribeField_UChar status=cleaned name=CPredictionCopy::DescribeField<unsigned char> subsys=client_entities
@@ -102,9 +102,9 @@ extern "C" DECOMP_NOINLINE void CPredictionCopy_DescribeField_UChar(void* self, 
 {
     if (diffType == 0)
     {
-        PredictionCopy_ReportError(self, pField, pFieldName, "byte differs (net %i pred %i)\n", (int)*pIn, (int)*pOut);
+        PredictionCopy_ReportError(self, pField, pFieldName, "byte differs (net %d pred %d)\n", (int)*pIn, (int)*pOut);
     }
-    PredictionCopy_ReportDiff(self, pField, pFieldName, diffType, "%i\n", (int)*pOut);
+    PredictionCopy_ReportDiff(self, pField, pFieldName, diffType, "byte (%d)\n", (int)*pOut);
 }
 
 // ---- String pair setters (0x14047fa30) ----

@@ -1,3 +1,5 @@
+// Source Engine: Skips a 9-bit length-prefixed string property in a message bitstream.
+
 #include "tier0/platform.h"
 
 namespace
@@ -83,7 +85,7 @@ struct MessageReader
 extern "C" bool Seek_140479E60(MessageReader*, s64);
 }
 
-// @decomp va=0x1402179f0 symbol=SkipStringProperty_1402179F0 status=matched name=sub_1402179f0 subsys=engine_core
+// @decomp va=0x1402179f0 symbol=SkipStringProperty_1402179F0 status=cleaned name=SkipStringProperty_1402179F0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void SkipStringProperty_1402179F0(void*, MessageReader* reader)
 {
     int length = reader->Read(9);

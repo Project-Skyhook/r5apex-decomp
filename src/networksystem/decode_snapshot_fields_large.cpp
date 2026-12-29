@@ -1,3 +1,4 @@
+// Source Engine networksystem: decodes entity snapshot delta fields via RecvTable decoders.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -127,7 +128,7 @@ extern "C" unsigned g_ArraysDecoded_14B37773C;
 }
 using namespace SnapshotDelta;
 
-// @decomp va=0x1402bcad0 symbol=DecodeSnapshotFields_1402BCAD0 status=matched name=DecodeSnapshotFields subsys=network
+// @decomp va=0x1402bcad0 symbol=DecodeSnapshotFields_1402BCAD0 status=cleaned name=DecodeSnapshotFields subsys=network
 extern "C" DECOMP_NOINLINE int DecodeSnapshotFields_1402BCAD0(State* state, Stream* stream, RecvTable* table, int object,
     Entity* entity, void*, void*, int bufferIndex, int mask, bool notify, int flags, bool skip)
 {

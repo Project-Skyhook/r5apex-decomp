@@ -1,4 +1,5 @@
 // @decomp-flags /volatile:iso
+// Server AI contact tree node unlinking helper.
 #include "tier0/platform.h"
 
 namespace ContactTree
@@ -36,7 +37,7 @@ static FORCEINLINE void Replace(Tree* tree, byte from, byte to)
 }
 using namespace ContactTree;
 
-// @decomp va=0x140f3e420 symbol=AI_UnlinkContact_140F3E420 status=matched name=sub_140f3e420 subsys=ai_and_nav
+// @decomp va=0x140f3e420 symbol=AI_UnlinkContact_140F3E420 status=cleaned name=AI_UnlinkContact subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_UnlinkContact_140F3E420(Tree* self, byte index)
 {
     if (index == invalid)

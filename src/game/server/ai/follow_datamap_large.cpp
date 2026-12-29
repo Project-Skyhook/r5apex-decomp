@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Server AI follow entity datamap and save/restore field descriptor initialization.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <stdlib.h>
@@ -62,7 +63,7 @@ struct Registration
 }
 using namespace EntityFields_140EE1790;
 
-// @decomp va=0x140ee1790 symbol=GetFollowDataMap status=matched name=sub_140ee1790 subsys=ai_and_nav
+// @decomp va=0x140ee1790 symbol=GetFollowDataMap status=cleaned name=GetFollowDataMap subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Map* GetFollowDataMap(void* entity)
 {
     static Registration registration;

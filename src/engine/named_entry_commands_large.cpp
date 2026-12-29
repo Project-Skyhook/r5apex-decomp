@@ -1,3 +1,5 @@
+// Source Engine: Case-insensitive command dispatchers applying update callbacks across 16 SRW-locked entries.
+
 #include "tier0/platform.h"
 
 namespace
@@ -57,19 +59,19 @@ static FORCEINLINE void ApplyToMatches(const Arguments* args)
     }
 }
 
-// @decomp va=0x14023d7c0 symbol=ApplyToMatches_14023D7C0 status=matched name=sub_14023d7c0 subsys=engine_core
+// @decomp va=0x14023d7c0 symbol=ApplyToMatches_14023D7C0 status=cleaned name=ApplyToMatches_14023D7C0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ApplyToMatches_14023D7C0(const Arguments* args)
 {
     ApplyToMatches<Update_140468E10>(args);
 }
 
-// @decomp va=0x14023d8b0 symbol=ApplyToMatches_14023D8B0 status=matched name=sub_14023d8b0 subsys=engine_core
+// @decomp va=0x14023d8b0 symbol=ApplyToMatches_14023D8B0 status=cleaned name=ApplyToMatches_14023D8B0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ApplyToMatches_14023D8B0(const Arguments* args)
 {
     ApplyToMatches<Update_140468EC0>(args);
 }
 
-// @decomp va=0x14023d9a0 symbol=ApplyToMatches_14023D9A0 status=matched name=sub_14023d9a0 subsys=engine_core
+// @decomp va=0x14023d9a0 symbol=ApplyToMatches_14023D9A0 status=cleaned name=ApplyToMatches_14023D9A0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ApplyToMatches_14023D9A0(const Arguments* args)
 {
     ApplyToMatches<Update_140468F70>(args);

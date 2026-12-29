@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script compiler: collapses associative operator AST nodes.
 #include "tier0/platform.h"
 
 
@@ -16,7 +17,7 @@ extern "C" __declspec(noreturn) void Error_141068FD0(Parser*, Node*, const char*
 extern "C" const char TooDeep_1415B7DA0[], TooMany_1415B7D80[];
 }
 
-// @decomp va=0x141079bb0 symbol=Miles_CollapseAssociativeOp_141079BB0 status=matched name=SQCompiler::CollapseAssociativeOpNode subsys=audio_and_miles
+// @decomp va=0x141079bb0 symbol=Miles_CollapseAssociativeOp_141079BB0 status=cleaned name=SQCompiler::CollapseAssociativeOpNode subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* Miles_CollapseAssociativeOp_141079BB0(Parser* parser, Node* node)
 {
     bool nested = false;

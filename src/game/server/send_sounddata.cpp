@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_SoundData.
 #include "tier0/platform.h"
 
 namespace Send_DT_SoundData
@@ -117,7 +118,7 @@ extern "C" Table SendTable_14238C850;
 }
 using namespace Send_DT_SoundData;
 
-// @decomp va=0x140c300c0 symbol=SendInit_DT_SoundData status=matched name=sub_140c300c0 subsys=server_and_world
+// @decomp va=0x140c300c0 symbol=SendInit_DT_SoundData status=cleaned name=DT_SoundData::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_SoundData()
 {
     static Property props[] = {

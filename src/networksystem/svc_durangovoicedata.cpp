@@ -1,3 +1,4 @@
+// Source Engine networksystem: SVC_DurangoVoiceData bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -103,7 +104,7 @@ struct SVC_DurangoVoiceData
     MessageReader payload;
 };
 
-// @decomp va=0x140357a40 symbol=SVC_DurangoVoiceData_Read status=matched name=SVC_DurangoVoiceData::vfunc_4 subsys=network
+// @decomp va=0x140357a40 symbol=SVC_DurangoVoiceData_Read status=cleaned name=SVC_DurangoVoiceData::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_DurangoVoiceData_Read(SVC_DurangoVoiceData* msg, MessageReader* reader)
 {
     msg->client = byte(reader->Read(8));

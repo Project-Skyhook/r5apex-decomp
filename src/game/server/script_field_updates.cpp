@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server script bindings updating networked entity flags, floats, and state fields.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -62,7 +63,7 @@ extern "C" void UpdateState_140B55190(u8*, bool);
 }
 using namespace ScriptFieldUpdates;
 
-// @decomp va=0x140d14900 symbol=SQ_SetAndRaiseValue_140D14900 status=matched name=sub_140d14900 subsys=server_and_world
+// @decomp va=0x140d14900 symbol=SQ_SetAndRaiseValue_140D14900 status=cleaned name=SQ_SetAndRaiseValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetAndRaiseValue_140D14900(VM* vm)
 {
     u8* receiver;
@@ -83,7 +84,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetAndRaiseValue_140D14900(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140d178c0 symbol=SQ_SetPairedFloat_140D178C0 status=matched name=sub_140d178c0 subsys=server_and_world
+// @decomp va=0x140d178c0 symbol=SQ_SetPairedFloat_140D178C0 status=cleaned name=SQ_SetPairedFloat subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetPairedFloat_140D178C0(VM* vm)
 {
     u8* receiver;
@@ -102,7 +103,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetPairedFloat_140D178C0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140d21810 symbol=SQ_SetAndRefreshFloat_140D21810 status=matched name=sub_140d21810 subsys=server_and_world
+// @decomp va=0x140d21810 symbol=SQ_SetAndRefreshFloat_140D21810 status=cleaned name=SQ_SetAndRefreshFloat_140D21810 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetAndRefreshFloat_140D21810(VM* vm)
 {
     u8* receiver;
@@ -123,7 +124,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetAndRefreshFloat_140D21810(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140d21990 symbol=SQ_SetAndRefreshFloat_140D21990 status=matched name=sub_140d21990 subsys=server_and_world
+// @decomp va=0x140d21990 symbol=SQ_SetAndRefreshFloat_140D21990 status=cleaned name=SQ_SetAndRefreshFloat_140D21990 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetAndRefreshFloat_140D21990(VM* vm)
 {
     u8* receiver;
@@ -143,7 +144,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetAndRefreshFloat_140D21990(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140d22e70 symbol=SQ_EnableEntityFlag_140D22E70 status=matched name=sub_140d22e70 subsys=server_and_world
+// @decomp va=0x140d22e70 symbol=SQ_EnableEntityFlag_140D22E70 status=cleaned name=SQ_EnableEntityFlag subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_EnableEntityFlag_140D22E70(VM* vm)
 {
     u8* receiver;
@@ -159,7 +160,7 @@ extern "C" DECOMP_NOINLINE int SQ_EnableEntityFlag_140D22E70(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e686a0 symbol=SQ_ClearFlag_140E686A0 status=matched name=sub_140e686a0 subsys=server_and_world
+// @decomp va=0x140e686a0 symbol=SQ_ClearFlag_140E686A0 status=cleaned name=SQ_ClearFlag subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ClearFlag_140E686A0(VM* vm)
 {
     u8* receiver;
@@ -178,7 +179,7 @@ extern "C" DECOMP_NOINLINE int SQ_ClearFlag_140E686A0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e68750 symbol=SQ_SetFlag_140E68750 status=matched name=sub_140e68750 subsys=server_and_world
+// @decomp va=0x140e68750 symbol=SQ_SetFlag_140E68750 status=cleaned name=SQ_SetFlag subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetFlag_140E68750(VM* vm)
 {
     u8* receiver;
@@ -197,7 +198,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetFlag_140E68750(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e787b0 symbol=SQ_ResetEntityFlags_140E787B0 status=matched name=sub_140e787b0 subsys=server_and_world
+// @decomp va=0x140e787b0 symbol=SQ_ResetEntityFlags_140E787B0 status=cleaned name=SQ_ResetEntityFlags subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ResetEntityFlags_140E787B0(VM* vm)
 {
     u8* receiver;
@@ -222,7 +223,7 @@ extern "C" DECOMP_NOINLINE int SQ_ResetEntityFlags_140E787B0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e78ff0 symbol=SQ_ChangeState_140E78FF0 status=matched name=sub_140e78ff0 subsys=server_and_world
+// @decomp va=0x140e78ff0 symbol=SQ_ChangeState_140E78FF0 status=cleaned name=SQ_ChangeState_140E78FF0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ChangeState_140E78FF0(VM* vm)
 {
     u8* receiver;
@@ -240,7 +241,7 @@ extern "C" DECOMP_NOINLINE int SQ_ChangeState_140E78FF0(VM* vm)
     return Finish(vm);
 }
 
-// @decomp va=0x140e790a0 symbol=SQ_ChangeState_140E790A0 status=matched name=sub_140e790a0 subsys=server_and_world
+// @decomp va=0x140e790a0 symbol=SQ_ChangeState_140E790A0 status=cleaned name=SQ_ChangeState_140E790A0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ChangeState_140E790A0(VM* vm)
 {
     u8* receiver;

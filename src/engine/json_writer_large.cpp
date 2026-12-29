@@ -1,3 +1,5 @@
+// Source Engine: Streaming JSON writer methods for opening objects and emitting int64/int32 values.
+
 #include "tier0/platform.h"
 
 namespace
@@ -62,7 +64,7 @@ extern "C" void Grow_1401F33A0(Stack*);
 extern "C" char* WriteU64_1401F36E0(u64, char*);
 extern "C" char* WriteU32_1401F3490(u32, char*);
 
-// @decomp va=0x1401f5a20 symbol=JsonWriter_StartObject status=matched name=sub_1401f5a20 subsys=engine_core
+// @decomp va=0x1401f5a20 symbol=JsonWriter_StartObject status=cleaned name=JsonWriter_StartObject subsys=engine_core
 extern "C" DECOMP_NOINLINE bool JsonWriter_StartObject(Writer* self)
 {
     self->prefix();
@@ -76,7 +78,7 @@ extern "C" DECOMP_NOINLINE bool JsonWriter_StartObject(Writer* self)
     return true;
 }
 
-// @decomp va=0x1401f5ae0 symbol=JsonWriter_Int64 status=matched name=sub_1401f5ae0 subsys=engine_core
+// @decomp va=0x1401f5ae0 symbol=JsonWriter_Int64 status=cleaned name=JsonWriter_Int64 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool JsonWriter_Int64(Writer* self, s64 value)
 {
     self->prefix();
@@ -94,7 +96,7 @@ extern "C" DECOMP_NOINLINE bool JsonWriter_Int64(Writer* self, s64 value)
     return true;
 }
 
-// @decomp va=0x1401f5bd0 symbol=JsonWriter_Int32 status=matched name=sub_1401f5bd0 subsys=engine_core
+// @decomp va=0x1401f5bd0 symbol=JsonWriter_Int32 status=cleaned name=JsonWriter_Int32 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool JsonWriter_Int32(Writer* self, s32 value)
 {
     self->prefix();

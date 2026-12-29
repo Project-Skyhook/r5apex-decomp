@@ -892,7 +892,7 @@ extern "C" DECOMP_NOINLINE void Weapon_RecordPredTime_Cl_140a54e90(u8* self)
         return;
     }
     if (!g_pEngineClient_P1->IsPlayingDemo())
-        ScriptWarn_P1("Cannot be called from non-predicted client script.");
+        ScriptWarn_P1("Cannot be called from non-predicted client script");
 }
 
 // --- 0x140faa670 (91B): Sv copy origin if dirty + tail-call ---
@@ -1120,7 +1120,7 @@ extern "C" DECOMP_NOINLINE void Weapon_SetEnergyCost_Cl_140a50c30(u8* self, s32 
 {
     if (cost < 0)
     {
-        ScriptWarnFmtVal_P1("Can't set weapon energy cost to %i. Negative not allowed.", cost);
+        ScriptWarnFmtVal_P1("Can't set weapon energy cost to %i. Negative not allowed\n", cost);
         return;
     }
     if (g_bInPred_P1)

@@ -1,3 +1,5 @@
+// Source Engine: CDataCacheSection unlock, purge, size update, and discard helpers.
+
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -65,7 +67,7 @@ static FORCEINLINE void Uncharge(Section* self, u64 bytes)
     _InterlockedDecrement64(&self->manager->lockedCount);
 }
 
-// @decomp va=0x1401f6780 symbol=DataCacheSection_Unlock status=matched name=CDataCacheSection::vfunc_10 subsys=engine_core
+// @decomp va=0x1401f6780 symbol=DataCacheSection_Unlock status=cleaned name=CDataCacheSection::Unlock subsys=engine_core
 extern "C" DECOMP_NOINLINE int DataCacheSection_Unlock(Section* self, u64 h)
 {
     int count = 0;
@@ -87,7 +89,7 @@ extern "C" DECOMP_NOINLINE int DataCacheSection_Unlock(Section* self, u64 h)
     return count;
 }
 
-// @decomp va=0x1401f6ac0 symbol=DataCacheSection_Purge status=matched name=CDataCacheSection::vfunc_16 subsys=engine_core
+// @decomp va=0x1401f6ac0 symbol=DataCacheSection_Purge status=cleaned name=CDataCacheSection::Purge subsys=engine_core
 extern "C" DECOMP_NOINLINE u64 DataCacheSection_Purge(Section* self, u64 requested)
 {
     struct Guard
@@ -111,7 +113,7 @@ extern "C" DECOMP_NOINLINE u64 DataCacheSection_Purge(Section* self, u64 request
     return freed;
 }
 
-// @decomp va=0x1401f6bd0 symbol=DataCacheSection_UpdateSize status=matched name=CDataCacheSection::vfunc_18 subsys=engine_core
+// @decomp va=0x1401f6bd0 symbol=DataCacheSection_UpdateSize status=cleaned name=CDataCacheSection::UpdateSize subsys=engine_core
 extern "C" DECOMP_NOINLINE void DataCacheSection_UpdateSize(Section* self, u64 h, u64 bytes)
 {
     Resource* resource = Lock_140471330(self->pool, h);
@@ -137,7 +139,7 @@ extern "C" DECOMP_NOINLINE void DataCacheSection_UpdateSize(Section* self, u64 h
     Unlock_140471410(self->pool, h);
 }
 
-// @decomp va=0x1401f6ff0 symbol=Discard_1401F6FF0 status=matched name=sub_1401f6ff0 subsys=engine_core
+// @decomp va=0x1401f6ff0 symbol=Discard_1401F6FF0 status=cleaned name=CDataCacheSection::Discard subsys=engine_core
 extern "C" DECOMP_NOINLINE bool Discard_1401F6FF0(Section* self, u64 h, int reason)
 {
     Resource* resource = Lookup_1401F86A0(self->manager->pool, h);

@@ -1,3 +1,5 @@
+// Source Engine: Initializes a single RecvTable and links child tables into the global registry.
+
 #include "tier0/platform.h"
 
 namespace
@@ -79,7 +81,7 @@ extern "C" u16 AllocateEntry_1402251F0();
 extern "C" void Error_140464C60(const char*, ...);
 }
 
-// @decomp va=0x140219940 symbol=RecvTable_Init_140219940 status=matched name=sub_140219940 subsys=engine_core
+// @decomp va=0x140219940 symbol=RecvTable_Init_140219940 status=cleaned name=RecvTable_Init_140219940 subsys=engine_core
 extern "C" DECOMP_NOINLINE void RecvTable_Init_140219940(RecvTable* table)
 {
     if (table->inList)

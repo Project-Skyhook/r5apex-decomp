@@ -1,3 +1,5 @@
+// Source Engine: Batch-initializes an array of RecvTable descriptors and their decoders.
+
 #include "tier0/platform.h"
 
 namespace
@@ -96,7 +98,7 @@ static FORCEINLINE void InitTable(RecvTable* table)
     }
 }
 
-// @decomp va=0x140219750 symbol=RecvTable_InitAll_140219750 status=matched name=sub_140219750 subsys=engine_core
+// @decomp va=0x140219750 symbol=RecvTable_InitAll_140219750 status=cleaned name=RecvTable_InitAll_140219750 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool RecvTable_InitAll_140219750(RecvTable** tables, int count)
 {
     for (int i = 0; i < count; ++i)

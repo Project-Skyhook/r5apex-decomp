@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_PlayerState.
 #include "tier0/platform.h"
 
 namespace Send_DT_PlayerState
@@ -117,7 +118,7 @@ extern "C" Table SendTable_14279FA90;
 }
 using namespace Send_DT_PlayerState;
 
-// @decomp va=0x140dc90a0 symbol=SendInit_DT_PlayerState status=matched name=sub_140dc90a0 subsys=server_and_world
+// @decomp va=0x140dc90a0 symbol=SendInit_DT_PlayerState status=cleaned name=DT_PlayerState::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_PlayerState()
 {
     static Property props[] = {

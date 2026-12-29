@@ -66,9 +66,9 @@ inline s32 SqEpilogue(SQVMW7* vm, s32 ret)
 extern "C" s32 SqHudCommitStage3(SQVMW7* vm)
 {
     if (g_nHudStageW7 < 2)
-        Warning_w7("stage too low");
+        Warning_w7("Haven't finished registering common functions.");
     else if (g_nHudStageW7 > 2)
-        Warning_w7("stage too high");
+        Warning_w7("Already called this function.");
     else
     {
         g_nHudCurSeqW7 = g_nHudNextSeqW7;
@@ -82,9 +82,9 @@ extern "C" s32 SqHudCommitStage3(SQVMW7* vm)
 extern "C" s32 SqHudCommitStage4(SQVMW7* vm)
 {
     if (g_nHudStageW7 < 3)
-        Warning_w7("stage too low");
+        Warning_w7("Can't end - Never called BeginRegisteringLevelFunctions().");
     else if (g_nHudStageW7 > 3)
-        Warning_w7("stage too high");
+        Warning_w7("Already called EndRegisteringLevelFunctions().");
     else
     {
         u32 v = ~g_uHudSeedW7;
@@ -98,9 +98,9 @@ extern "C" s32 SqHudCommitStage4(SQVMW7* vm)
 extern "C" s32 SqHudCommitStage2(SQVMW7* vm)
 {
     if (g_nHudStageW7 < 1)
-        Warning_w7("stage too low");
+        Warning_w7("Can't end - Never called BeginRegisteringFunctions().");
     else if (g_nHudStageW7 > 1)
-        Warning_w7("stage too high");
+        Warning_w7("Already called EndRegisteringFunctions().");
     else
     {
         s32 seq = g_nHudNextSeqW7;

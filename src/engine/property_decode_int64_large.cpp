@@ -1,3 +1,5 @@
+// Source Engine: Networked 64-bit integer property bitstream decoder with sign handling.
+
 #include "tier0/platform.h"
 
 namespace
@@ -111,7 +113,7 @@ union Integer64
 };
 }
 
-// @decomp va=0x140218100 symbol=DecodeInteger64_140218100 status=matched name=sub_140218100 subsys=engine_core
+// @decomp va=0x140218100 symbol=DecodeInteger64_140218100 status=cleaned name=DecodeInteger64_140218100 subsys=engine_core
 extern "C" DECOMP_NOINLINE void DecodeInteger64_140218100(void*, Property* property, MessageReader* reader, Integer64* out)
 {
     bool negative = false;

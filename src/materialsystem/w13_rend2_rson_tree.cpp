@@ -126,17 +126,17 @@ extern "C" void DumpInt_140447DC0(void* ctx, const char* name, s64 val)
     if (absVal < 0xf4240)
     {
         if (static_cast<int>(val) >= -128 && static_cast<u32>(val) <= 255u)
-            DumpFmt_14043BC70(ctx, "\t%s = %d", name, static_cast<int>(val));
+            DumpFmt_14043BC70(ctx, "\t%s = %-10i\n", name, static_cast<int>(val));
         else
-            DumpFmt_14043BC70(ctx, "\t%s = %d (0x%x)", name, static_cast<int>(val), static_cast<int>(val));
+            DumpFmt_14043BC70(ctx, "\t%s = %-6i // 0x%08X\n", name, static_cast<int>(val), static_cast<int>(val));
     }
     else if (static_cast<u64>(val) <= 0xFFFFFFFFull)
     {
-        DumpFmt_14043BC70(ctx, "\t%s = 0x%x", name, static_cast<u32>(val));
+        DumpFmt_14043BC70(ctx, "\t%s = 0x%08X\n", name, static_cast<u32>(val));
     }
     else
     {
-        DumpFmt_14043BC70(ctx, "\t%s = 0x%llx", name, static_cast<u64>(val));
+        DumpFmt_14043BC70(ctx, "\t%s = 0x%016llX\n", name, static_cast<u64>(val));
     }
 }
 

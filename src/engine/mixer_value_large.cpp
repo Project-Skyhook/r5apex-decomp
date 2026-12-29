@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: CMixerControls::SetValue_Float updates mixer control levels and paired ConVars.
 #include "tier0/platform.h"
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -31,7 +32,7 @@ extern "C" MixerVar* g_var_141746A98;
 extern "C" MixerVar* g_var_141746B38;
 extern "C" bool SetMixerBool_1402A4030(MixerDevice*, unsigned, unsigned, bool);
 
-// @decomp va=0x1402a3dd0 symbol=SetMixerValue_1402A3DD0 status=matched name=CMixerControls::SetValue_Float subsys=engine_core
+// @decomp va=0x1402a3dd0 symbol=SetMixerValue_1402A3DD0 status=cleaned name=CMixerControls::SetValue_Float subsys=engine_core
 extern "C" DECOMP_NOINLINE bool SetMixerValue_1402A3DD0(MixerDevice* self, int channel, float value)
 {
     if (unsigned(channel) > 2 || !self->controls[channel].enabled)

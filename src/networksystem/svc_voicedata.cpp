@@ -1,3 +1,4 @@
+// Source Engine networksystem: SVC_VoiceData bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -88,7 +89,7 @@ struct SVC_VoiceData
     MessageReader payload;
 };
 
-// @decomp va=0x1403576a0 symbol=SVC_VoiceData_Read status=matched name=SVC_VoiceData::vfunc_4 subsys=network
+// @decomp va=0x1403576a0 symbol=SVC_VoiceData_Read status=cleaned name=SVC_VoiceData::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_VoiceData_Read(SVC_VoiceData* msg, MessageReader* reader)
 {
     msg->client = byte(reader->Read(8));

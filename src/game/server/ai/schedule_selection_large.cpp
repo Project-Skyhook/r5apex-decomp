@@ -1,3 +1,4 @@
+// Server AI schedule, failure schedule, and enemy schedule selection helpers.
 namespace AISchedules
 {
 struct Task { int id; float data; };
@@ -62,7 +63,7 @@ static __forceinline void Finish(NPC* self)
 }
 using namespace AISchedules;
 
-// @decomp va=0x140ede090 symbol=AI_SelectSchedule_140EDE090 status=matched name=shared_vfunc_ede090 subsys=ai_and_nav
+// @decomp va=0x140ede090 symbol=AI_SelectSchedule_140EDE090 status=cleaned name=AI_SelectSchedule subsys=ai_and_nav
 extern "C" __declspec(noinline) Schedule* AI_SelectSchedule_140EDE090(NPC* self)
 {
     self->consulted = false;
@@ -84,7 +85,7 @@ extern "C" __declspec(noinline) Schedule* AI_SelectSchedule_140EDE090(NPC* self)
     return schedule;
 }
 
-// @decomp va=0x140ede140 symbol=AI_SelectFailSchedule_140EDE140 status=matched name=shared_vfunc_ede140 subsys=ai_and_nav
+// @decomp va=0x140ede140 symbol=AI_SelectFailSchedule_140EDE140 status=cleaned name=AI_SelectFailSchedule subsys=ai_and_nav
 extern "C" __declspec(noinline) Schedule* AI_SelectFailSchedule_140EDE140(NPC* self)
 {
     self->consulted = false;
@@ -96,7 +97,7 @@ extern "C" __declspec(noinline) Schedule* AI_SelectFailSchedule_140EDE140(NPC* s
     return schedule;
 }
 
-// @decomp va=0x140ed92e0 symbol=AI_SelectEnemySchedule_140ED92E0 status=matched name=sub_140ed92e0 subsys=ai_and_nav
+// @decomp va=0x140ed92e0 symbol=AI_SelectEnemySchedule_140ED92E0 status=cleaned name=AI_SelectEnemySchedule subsys=ai_and_nav
 extern "C" __declspec(noinline) int AI_SelectEnemySchedule_140ED92E0(NPC* self)
 {
     if (!(self->conditions & 4))
@@ -114,7 +115,7 @@ extern "C" __declspec(noinline) int AI_SelectEnemySchedule_140ED92E0(NPC* self)
     return 32;
 }
 
-// @decomp va=0x140ef4180 symbol=AI_CombatantFailSchedule_140EF4180 status=matched name=shared_vfunc_ef4180 subsys=ai_and_nav
+// @decomp va=0x140ef4180 symbol=AI_CombatantFailSchedule_140EF4180 status=cleaned name=AI_CombatantFailSchedule subsys=ai_and_nav
 extern "C" __declspec(noinline) int AI_CombatantFailSchedule_140EF4180(NPC* self, int failed, int task, void* reason)
 {
     if (failed == 20)

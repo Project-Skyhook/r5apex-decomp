@@ -628,26 +628,26 @@ struct ModelInfoRaw
 // Matched Functions
 // ============================================================================
 
-// @decomp va=0x140302870 symbol=CEngineSingleUserFilter_MakeReliable status=matched name=CEngineSingleUserFilter::MakeReliable subsys=network
+// @decomp va=0x140302870 symbol=CEngineSingleUserFilter_MakeReliable status=cleaned name=CEngineSingleUserFilter::MakeReliable subsys=network
 extern "C" DECOMP_NOINLINE void CEngineSingleUserFilter_MakeReliable(CEngineSingleUserFilterRaw* self)
 {
     self->m_bReliable = true;
 }
 
-// @decomp va=0x140315020 symbol=CSystem_GetCurrentTime status=matched name=CSystem::GetCurrentTime subsys=network
+// @decomp va=0x140315020 symbol=CSystem_GetCurrentTime status=cleaned name=CSystem::GetCurrentTime subsys=network
 extern "C" DECOMP_NOINLINE double CSystem_GetCurrentTime(void* self)
 {
     return Plat_FloatTime();
 }
 
-// @decomp va=0x140353db0 symbol=CLC_AntiCheatChallenge_ReadFromBuffer status=matched name=CLC_AntiCheatChallenge::vfunc_4 subsys=network
+// @decomp va=0x140353db0 symbol=CLC_AntiCheatChallenge_ReadFromBuffer status=cleaned name=CLC_AntiCheatChallenge::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_AntiCheatChallenge_ReadFromBuffer(CLC_AntiCheatChallengeRaw* self, bf_read_raw* buf)
 {
     bf_read_ReadBytes(buf, self->m_Data, 0x400);
     return !buf->m_bOverflow;
 }
 
-// @decomp va=0x1402bb010 symbol=CEntityInfo_ScalarDeletingDtor status=matched name=CEntityInfo::vfunc_0 subsys=network
+// @decomp va=0x1402bb010 symbol=CEntityInfo_ScalarDeletingDtor status=cleaned name=CEntityInfo::ScalarDeletingDtor subsys=network
 extern "C" DECOMP_NOINLINE void* CEntityInfo_ScalarDeletingDtor(VTableHolder* self, uint32 flags)
 {
     self->vtable = &g_CEntityInfo_vftable;
@@ -656,7 +656,7 @@ extern "C" DECOMP_NOINLINE void* CEntityInfo_ScalarDeletingDtor(VTableHolder* se
     return self;
 }
 
-// @decomp va=0x1402bb040 symbol=CEntityReadInfo_ScalarDeletingDtor status=matched name=CEntityReadInfo::vfunc_0 subsys=network
+// @decomp va=0x1402bb040 symbol=CEntityReadInfo_ScalarDeletingDtor status=cleaned name=CEntityReadInfo::ScalarDeletingDtor subsys=network
 extern "C" DECOMP_NOINLINE void* CEntityReadInfo_ScalarDeletingDtor(VTableHolder* self, uint32 flags)
 {
     self->vtable = &g_CEntityInfo_vftable;
@@ -665,7 +665,7 @@ extern "C" DECOMP_NOINLINE void* CEntityReadInfo_ScalarDeletingDtor(VTableHolder
     return self;
 }
 
-// @decomp va=0x1402d0580 symbol=INetChannelHandler_ScalarDeletingDtor status=matched name=INetChannelHandler::vfunc_0 subsys=network
+// @decomp va=0x1402d0580 symbol=INetChannelHandler_ScalarDeletingDtor status=cleaned name=INetChannelHandler::ScalarDeletingDtor subsys=network
 extern "C" DECOMP_NOINLINE void* INetChannelHandler_ScalarDeletingDtor(VTableHolder* self, uint32 flags)
 {
     self->vtable = &g_INetChannelHandler_vftable;
@@ -674,7 +674,7 @@ extern "C" DECOMP_NOINLINE void* INetChannelHandler_ScalarDeletingDtor(VTableHol
     return self;
 }
 
-// @decomp va=0x1402d05b0 symbol=INetMessageHandler_ScalarDeletingDtor status=matched name=INetMessageHandler::vfunc_0 subsys=network
+// @decomp va=0x1402d05b0 symbol=INetMessageHandler_ScalarDeletingDtor status=cleaned name=INetMessageHandler::ScalarDeletingDtor subsys=network
 extern "C" DECOMP_NOINLINE void* INetMessageHandler_ScalarDeletingDtor(VTableHolder* self, uint32 flags)
 {
     self->vtable = &g_INetMessageHandler_vftable;
@@ -683,21 +683,21 @@ extern "C" DECOMP_NOINLINE void* INetMessageHandler_ScalarDeletingDtor(VTableHol
     return self;
 }
 
-// @decomp va=0x140352480 symbol=CNetMessage_ToStringDefault status=matched name=shared_vfunc_352480 subsys=network
+// @decomp va=0x140352480 symbol=CNetMessage_ToStringDefault status=cleaned name=shared_vfunc_352480 subsys=network
 extern "C" DECOMP_NOINLINE const char* CNetMessage_ToStringDefault(CNetMessageBase* self)
 {
     Q_snprintf(g_netMsgText, sizeof(g_netMsgText), "%s", self->GetName());
     return g_netMsgText;
 }
 
-// @decomp va=0x140355680 symbol=SVC_PlaylistOverrides_ToString status=matched name=SVC_PlaylistOverrides::vfunc_11 subsys=network
+// @decomp va=0x140355680 symbol=SVC_PlaylistOverrides_ToString status=cleaned name=SVC_PlaylistOverrides::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_PlaylistOverrides_ToString(CNetMessageBase* self)
 {
     Q_snprintf(g_netMsgText, sizeof(g_netMsgText), "%s: playlist overrides", self->GetName());
     return g_netMsgText;
 }
 
-// @decomp va=0x1403553e0 symbol=CLC_SetPlaylistVarOverride_WriteToBuffer status=matched name=CLC_SetPlaylistVarOverride::vfunc_5 subsys=network
+// @decomp va=0x1403553e0 symbol=CLC_SetPlaylistVarOverride_WriteToBuffer status=cleaned name=CLC_SetPlaylistVarOverride::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_SetPlaylistVarOverride_WriteToBuffer(CLC_SetPlaylistVarOverrideRaw* self, void* buf)
 {
     bf_write_WriteString(buf, self->m_szVarName);
@@ -705,7 +705,7 @@ extern "C" DECOMP_NOINLINE bool CLC_SetPlaylistVarOverride_WriteToBuffer(CLC_Set
     return true;
 }
 
-// @decomp va=0x14034f6e0 symbol=SendProxy_QAngles status=matched name=SendProxy_QAngles subsys=network
+// @decomp va=0x14034f6e0 symbol=SendProxy_QAngles status=cleaned name=SendProxy_QAngles subsys=network
 #pragma float_control(precise, on)
 extern "C" DECOMP_NOINLINE void SendProxy_QAngles(const void* pProp, const void* pStruct, const float* pData, float* pOut, int iElement, int objectID)
 {
@@ -718,7 +718,7 @@ extern "C" DECOMP_NOINLINE void SendProxy_QAngles(const void* pProp, const void*
 }
 #pragma float_control(precise, off)
 
-// @decomp va=0x1403102d0 symbol=CServer_SetPaused status=matched name=sub_1403102d0 subsys=network
+// @decomp va=0x1403102d0 symbol=CServer_SetPaused status=cleaned name=CServer_SetPaused subsys=network
 extern "C" DECOMP_NOINLINE void CServer_SetPaused(CServerPauseRaw* self, bool bPause)
 {
     if (self->m_nState08 < 2)
@@ -735,7 +735,7 @@ extern "C" DECOMP_NOINLINE void CServer_SetPaused(CServerPauseRaw* self, bool bP
     self->m_bFlagE8 = 0;
 }
 
-// @decomp va=0x1402c37a0 symbol=TileViewPanelEx_ScalarDeletingDtor status=matched name=vgui::TileViewPanelEx::vfunc_37 subsys=network
+// @decomp va=0x1402c37a0 symbol=TileViewPanelEx_ScalarDeletingDtor status=cleaned name=vgui::TileViewPanelEx::ScalarDeletingDtor subsys=network
 extern "C" DECOMP_NOINLINE void* TileViewPanelEx_ScalarDeletingDtor(TileViewPanelExRaw* self, uint32 flags)
 {
     self->vtable = &g_TileViewPanelEx_vftable;
@@ -747,7 +747,7 @@ extern "C" DECOMP_NOINLINE void* TileViewPanelEx_ScalarDeletingDtor(TileViewPane
     return self;
 }
 
-// @decomp va=0x1402c9140 symbol=CRenderTexturesListViewPanel_ScalarDeletingDtor status=matched name=CRenderTexturesListViewPanel::vfunc_37 subsys=network
+// @decomp va=0x1402c9140 symbol=CRenderTexturesListViewPanel_ScalarDeletingDtor status=cleaned name=CRenderTexturesListViewPanel::ScalarDeletingDtor subsys=network
 extern "C" DECOMP_NOINLINE void* CRenderTexturesListViewPanel_ScalarDeletingDtor(TileViewPanelExRaw* self, uint32 flags)
 {
     self->vtable = &g_TileViewPanelEx_vftable;
@@ -759,7 +759,7 @@ extern "C" DECOMP_NOINLINE void* CRenderTexturesListViewPanel_ScalarDeletingDtor
     return self;
 }
 
-// @decomp va=0x14034f4f0 symbol=SendBuf_ReadBytes status=matched name=sub_14034f4f0 subsys=network
+// @decomp va=0x14034f4f0 symbol=SendBuf_ReadBytes status=cleaned name=SendBuf_ReadBytes subsys=network
 extern "C" DECOMP_NOINLINE int32 SendBuf_ReadBytes(SendBufRaw* self, void* dst, int32 count)
 {
     int32 pos = self->m_nPos;
@@ -774,7 +774,7 @@ extern "C" DECOMP_NOINLINE int32 SendBuf_ReadBytes(SendBufRaw* self, void* dst, 
     return count;
 }
 
-// @decomp va=0x140351610 symbol=CLC_PINTelemetryData_WriteToBuffer status=matched name=CLC_PINTelemetryData::vfunc_5 subsys=network
+// @decomp va=0x140351610 symbol=CLC_PINTelemetryData_WriteToBuffer status=cleaned name=CLC_PINTelemetryData::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_PINTelemetryData_WriteToBuffer(CLC_PINTelemetryDataRaw* self, bf_write_raw* buf)
 {
     bf_write_WriteLong(buf, self->m_nVal20, 32);
@@ -783,7 +783,7 @@ extern "C" DECOMP_NOINLINE bool CLC_PINTelemetryData_WriteToBuffer(CLC_PINTeleme
     return !buf->m_bOverflow;
 }
 
-// @decomp va=0x14034f7f0 symbol=SendProxy_AdjustRange status=matched name=sub_14034f7f0 subsys=network
+// @decomp va=0x14034f7f0 symbol=SendProxy_AdjustRange status=cleaned name=SendProxy_AdjustRange subsys=network
 #pragma float_control(precise, on)
 extern "C" DECOMP_NOINLINE void SendProxy_AdjustRange(float* pMin, float* pMax, int32 flags, int32 nBits)
 {
@@ -800,7 +800,7 @@ extern "C" DECOMP_NOINLINE void SendProxy_AdjustRange(float* pMin, float* pMax, 
 }
 #pragma float_control(precise, off)
 
-// @decomp va=0x1402bf870 symbol=Host_SetChangeLevel status=matched name=sub_1402bf870 subsys=network
+// @decomp va=0x1402bf870 symbol=Host_SetChangeLevel status=cleaned name=Host_SetChangeLevel subsys=network
 extern "C" DECOMP_NOINLINE void Host_SetChangeLevel(const char* mapName, int32 count)
 {
     g_bChangeLevelFlag1 = 1;
@@ -822,7 +822,7 @@ extern "C" DECOMP_NOINLINE void Host_SetChangeLevel(const char* mapName, int32 c
     }
 }
 
-// @decomp va=0x1402c2870 symbol=Party_JoinPending status=matched name=sub_1402c2870 subsys=network
+// @decomp va=0x1402c2870 symbol=Party_JoinPending status=cleaned name=Party_JoinPending subsys=network
 extern "C" DECOMP_NOINLINE void Party_JoinPending()
 {
     if (g_bPartyBlock1 || !g_nPartyActiveState || g_bPartyBlock2)
@@ -832,7 +832,7 @@ extern "C" DECOMP_NOINLINE void Party_JoinPending()
     Party_JoinInternal(g_PartyMgrObj, 0, g_ppPartyStrings[g_nPartyStringIdx], g_pPartyJoinCtx);
 }
 
-// @decomp va=0x1402fc1b0 symbol=Prop_EvalCurve status=matched name=sub_1402fc1b0 subsys=network
+// @decomp va=0x1402fc1b0 symbol=Prop_EvalCurve status=cleaned name=Prop_EvalCurve subsys=network
 #pragma float_control(precise, on)
 extern "C" DECOMP_NOINLINE float Prop_EvalCurve(void* a, void* b, void* c)
 {
@@ -843,7 +843,7 @@ extern "C" DECOMP_NOINLINE float Prop_EvalCurve(void* a, void* b, void* c)
 }
 #pragma float_control(precise, off)
 
-// @decomp va=0x140356450 symbol=SVC_DLCNotifyOwnership_WriteToBuffer status=matched name=SVC_DLCNotifyOwnership::vfunc_5 subsys=network
+// @decomp va=0x140356450 symbol=SVC_DLCNotifyOwnership_WriteToBuffer status=cleaned name=SVC_DLCNotifyOwnership::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_DLCNotifyOwnership_WriteToBuffer(SVC_DLCNotifyOwnershipRaw* self, bf_write_raw* buf)
 {
     bf_write_WriteBits(buf, &self->m_uMask20, 64);

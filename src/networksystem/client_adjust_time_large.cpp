@@ -1,3 +1,4 @@
+// Source Engine networksystem: adjusts client clock/interpolation time during snapshot processing.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -103,7 +104,7 @@ static FORCEINLINE void Adjust(byte* address, float delta)
 }
 using namespace ClientTime;
 
-// @decomp va=0x1402d6d00 symbol=CL_AdjustTime_1402D6D00 status=matched name=CL_AdjustTime subsys=network
+// @decomp va=0x1402d6d00 symbol=CL_AdjustTime_1402D6D00 status=cleaned name=CL_AdjustTime subsys=network
 extern "C" DECOMP_NOINLINE void CL_AdjustTime_1402D6D00(size_t start)
 {
     size_t limit = unsigned(start) + g_BatchSize_141840278->value;

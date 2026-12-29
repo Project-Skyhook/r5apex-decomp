@@ -1,3 +1,4 @@
+// Server cleanup helpers tearing down global vector storages.
 #include "tier0/platform.h"
 
 namespace ServerVectorCleanup
@@ -56,7 +57,7 @@ extern "C" Storage g_storage_1423CADC8;
 }
 using namespace ServerVectorCleanup;
 
-// @decomp va=0x140d76cf0 symbol=DestroyServerVectors_140D76CF0 status=matched name=sub_140d76cf0 subsys=server_and_world
+// @decomp va=0x140d76cf0 symbol=DestroyServerVectors_140D76CF0 status=cleaned name=DestroyServerVectors_140D76CF0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyServerVectors_140D76CF0()
 {
     g_storage_14241E340.Destroy();
@@ -65,7 +66,7 @@ extern "C" DECOMP_NOINLINE void DestroyServerVectors_140D76CF0()
     g_storage_14241E2E0.Destroy();
 }
 
-// @decomp va=0x140d7da90 symbol=DestroyServerVectors_140D7DA90 status=matched name=sub_140d7da90 subsys=server_and_world
+// @decomp va=0x140d7da90 symbol=DestroyServerVectors_140D7DA90 status=cleaned name=DestroyServerVectors_140D7DA90 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyServerVectors_140D7DA90()
 {
     g_storage_1423CAE50.Destroy();

@@ -1,3 +1,4 @@
+// Server script bindings setting and resetting ConVar values with validation.
 #include "tier0/platform.h"
 
 namespace ServerScriptCvar
@@ -81,7 +82,7 @@ static FORCEINLINE void SaveProfile(IConVar* var)
 
 using namespace ServerScriptCvar;
 
-// @decomp va=0x140c67b40 symbol=ScriptConVarSetString_140C67B40 status=matched name=sub_140c67b40 subsys=server_and_world
+// @decomp va=0x140c67b40 symbol=ScriptConVarSetString_140C67B40 status=cleaned name=ScriptConVarSetString subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ScriptConVarSetString_140C67B40(const char* name, const char* value)
 {
     if (IConVar* var = Find(name))
@@ -91,7 +92,7 @@ extern "C" DECOMP_NOINLINE void ScriptConVarSetString_140C67B40(const char* name
     }
 }
 
-// @decomp va=0x140c67c40 symbol=ScriptConVarSetInt_140C67C40 status=matched name=sub_140c67c40 subsys=server_and_world
+// @decomp va=0x140c67c40 symbol=ScriptConVarSetInt_140C67C40 status=cleaned name=ScriptConVarSetInt subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ScriptConVarSetInt_140C67C40(const char* name, int value)
 {
     if (IConVar* var = Find(name))
@@ -101,7 +102,7 @@ extern "C" DECOMP_NOINLINE void ScriptConVarSetInt_140C67C40(const char* name, i
     }
 }
 
-// @decomp va=0x140c67d40 symbol=ScriptConVarSetFloat_140C67D40 status=matched name=sub_140c67d40 subsys=server_and_world
+// @decomp va=0x140c67d40 symbol=ScriptConVarSetFloat_140C67D40 status=cleaned name=ScriptConVarSetFloat subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ScriptConVarSetFloat_140C67D40(const char* name, float value)
 {
     if (IConVar* var = Find(name))
@@ -111,7 +112,7 @@ extern "C" DECOMP_NOINLINE void ScriptConVarSetFloat_140C67D40(const char* name,
     }
 }
 
-// @decomp va=0x140c67e40 symbol=ScriptConVarSetBool_140C67E40 status=matched name=sub_140c67e40 subsys=server_and_world
+// @decomp va=0x140c67e40 symbol=ScriptConVarSetBool_140C67E40 status=cleaned name=ScriptConVarSetBool subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ScriptConVarSetBool_140C67E40(const char* name, bool value)
 {
     if (IConVar* var = Find(name))
@@ -121,7 +122,7 @@ extern "C" DECOMP_NOINLINE void ScriptConVarSetBool_140C67E40(const char* name, 
     }
 }
 
-// @decomp va=0x140c67f40 symbol=ScriptConVarReset_140C67F40 status=matched name=sub_140c67f40 subsys=server_and_world
+// @decomp va=0x140c67f40 symbol=ScriptConVarReset_140C67F40 status=cleaned name=ScriptConVarReset subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ScriptConVarReset_140C67F40(const char* name)
 {
     if (IConVar* var = Find(name))

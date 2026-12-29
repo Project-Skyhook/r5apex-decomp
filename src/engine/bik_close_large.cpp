@@ -1,3 +1,5 @@
+// Source Engine: CBik::CloseMovies shuts down active movie slots and releases their resources.
+
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -96,7 +98,7 @@ static FORCEINLINE void QueueClose(Movie &movie)
     g_Commit_14C1DF328(sizeof(CloseCommand));
 }
 
-// @decomp va=0x1402b1650 symbol=CBik_CloseMovies_1402B1650 status=matched name=CBik::vfunc_27 subsys=engine_core
+// @decomp va=0x1402b1650 symbol=CBik_CloseMovies_1402B1650 status=cleaned name=CBik::CloseMovies subsys=engine_core
 extern "C" DECOMP_NOINLINE void CBik_CloseMovies_1402B1650(MovieLibrary *self)
 {
     for (int i = 0; i < 10; ++i)

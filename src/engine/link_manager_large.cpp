@@ -1,3 +1,5 @@
+// Source Engine: Initializes LinkManager vtable, empty sentinel heads, and backing storage fields.
+
 #include "tier0/platform.h"
 
 struct LinkNode
@@ -39,7 +41,7 @@ struct LinkManager
     }
 };
 
-// @decomp va=0x140470c80 symbol=InitLinkManager_140470C80 status=matched name=sub_140470c80 subsys=engine_core
+// @decomp va=0x140470c80 symbol=InitLinkManager_140470C80 status=cleaned name=InitLinkManager_140470C80 subsys=engine_core
 extern "C" DECOMP_NOINLINE LinkManager* InitLinkManager_140470C80(LinkManager* self, void* owner)
 {
     self->vtable = g_LinkVtable_14136BC08;

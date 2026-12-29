@@ -112,7 +112,7 @@ s32 AnimEnt_GetSubModelIdxNX2(AnimEntNX2* pEnt, s32 nGroup)
     StudioPtrNX2* pStudio = GetModelPtrNX2(pEnt);
     if (nGroup < 0 || nGroup >= pStudio->m_pHdr->m_nGroupCount)
     {
-        ErrorNX2("bad group %d", pStudio->m_pHdr->m_nGroupCount);
+        ErrorNX2("Body group index must be in [0, %i)", pStudio->m_pHdr->m_nGroupCount);
         return -1;
     }
     GroupDescNX2* pGroup = (GroupDescNX2*)((u8*)pStudio->m_pHdr + pStudio->m_pHdr->m_nGroupOfs) + nGroup;
@@ -131,7 +131,7 @@ s32 AnimEnt_FindSeqInGroupNX2(AnimEntNX2* pEnt, s32 nGroup, void* pArg)
     StudioPtrNX2* pStudio = GetModelPtrNX2(pEnt);
     if (nGroup < 0 || nGroup >= pStudio->m_pHdr->m_nGroupCount)
     {
-        ErrorNX2("bad group %d", pStudio->m_pHdr->m_nGroupCount);
+        ErrorNX2("Body group index must be in [0, %i)", pStudio->m_pHdr->m_nGroupCount);
         return -1;
     }
     return FindSeqNX2(pStudio, nGroup, pArg);

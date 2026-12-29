@@ -1,3 +1,5 @@
+// Source Engine: Queues asynchronous main-thread packet send jobs when async networking is enabled.
+
 #include "tier0/platform.h"
 #include <windows.h>
 #include <intrin.h>
@@ -48,7 +50,7 @@ extern "C" void SignalQueue_14045A700(byte, int);
 extern "C" void SendPacketJob_140266480(PacketSend *);
 extern "C" int SendPacket_1402662D0(void *, const void *, int, const PacketAddress *, bool);
 
-// @decomp va=0x1402664c0 symbol=QueuePacketSend_1402664C0 status=matched name=sub_1402664c0 subsys=engine_core
+// @decomp va=0x1402664c0 symbol=QueuePacketSend_1402664C0 status=cleaned name=QueuePacketSend_1402664C0 subsys=engine_core
 extern "C" DECOMP_NOINLINE int QueuePacketSend_1402664C0(void *, void *socket, const void *data, int length, const PacketAddress *address, bool async)
 {
     if (g_pAsyncSend->enabled && GetCurrentThreadId() == g_nMainThreadId && async)

@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: CEngineClient screen-space to reference-coordinate scaling conversions.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -34,7 +35,7 @@ static FORCEINLINE RenderContext* GetContext()
     return reinterpret_cast<RenderContext*>(address);
 }
 
-// @decomp va=0x140201ce0 symbol=EngineClient_ScreenToReference_140201CE0 status=matched name=CEngineClient::vfunc_20 subsys=engine_core
+// @decomp va=0x140201ce0 symbol=EngineClient_ScreenToReference_140201CE0 status=cleaned name=CEngineClient::ScreenToReference subsys=engine_core
 extern "C" DECOMP_NOINLINE void EngineClient_ScreenToReference_140201CE0(void*, int x, int y, int* __restrict outX, int* outY)
 {
     int width, height;
@@ -45,7 +46,7 @@ extern "C" DECOMP_NOINLINE void EngineClient_ScreenToReference_140201CE0(void*, 
     *outY = _mm_cvtss_si32(_mm_set_ss((1080.0f / height) * y));
 }
 
-// @decomp va=0x140201d90 symbol=EngineClient_ReferenceToScreen_140201D90 status=matched name=CEngineClient::vfunc_21 subsys=engine_core
+// @decomp va=0x140201d90 symbol=EngineClient_ReferenceToScreen_140201D90 status=cleaned name=CEngineClient::ReferenceToScreen subsys=engine_core
 extern "C" DECOMP_NOINLINE void EngineClient_ReferenceToScreen_140201D90(void*, int x, int y, int* __restrict outX, int* outY)
 {
     int width, height;

@@ -675,11 +675,11 @@ extern "C" DECOMP_NOINLINE void CSpawnPointC_PostSpawn_0x140e19ac0(u8* self)
 extern "C" DECOMP_NOINLINE void* CResourceMgr_FindVariant_0x140c73480(void* self, const char* name)
 {
     char buf[256];
-    V_snprintf_SEIO(buf, sizeof(buf), "%s_a", name);
+    V_snprintf_SEIO(buf, sizeof(buf), "scripts/weapons/%s", name);
     void* res = FindNamedResource_SEIO(self, buf);
     if (res == NULL)
     {
-        V_snprintf_SEIO(buf, sizeof(buf), "%s_b", name);
+        V_snprintf_SEIO(buf, sizeof(buf), "scripts/%s", name);
         res = FindNamedResource_SEIO(self, buf);
     }
     return res;
@@ -691,7 +691,7 @@ extern "C" DECOMP_NOINLINE void CAI_AttachTarget_0x140cb1f30(u8* self, void* tar
     void* cast = __RTDynamicCast_SEIO(target, 0, g_RTTI_Base_SEIO, g_RTTI_DerivedA_SEIO, 0);
     if (cast == NULL)
     {
-        LogError_SEIO("Invalid attach target");
+        LogError_SEIO("Argument is not a valid path node.");
         return;
     }
     *(s32*)(self + 0x666c) = -1;
@@ -707,7 +707,7 @@ extern "C" DECOMP_NOINLINE void CAI_DetachTarget_0x140cb1fd0(u8* self, void* tar
     void* cast = __RTDynamicCast_SEIO(target, 0, g_RTTI_Base_SEIO, g_RTTI_DerivedA_SEIO, 0);
     if (cast == NULL)
     {
-        LogError_SEIO("Invalid detach target");
+        LogError_SEIO("Argument is not a valid path node.");
         return;
     }
     NPC_PostSub_SEIO(self, cast);
@@ -776,7 +776,7 @@ extern "C" DECOMP_NOINLINE void CBaseEntity_DispatchScriptEvent_0x140d02be0(u8* 
     void* key = LookupScriptKey_SEIO(eventArg + 0x10);
     if (EntHasScript_SEIO(self))
     {
-        void* fn = ScriptFindMethod_SEIO(g_pScriptVM_SEIO, key, "OnEvent", *(void**)(self + 0x5f0));
+        void* fn = ScriptFindMethod_SEIO(g_pScriptVM_SEIO, key, "var functionref()", *(void**)(self + 0x5f0));
         if (fn != NULL)
             ScriptInvokeMethod_SEIO(self, fn, 0);
     }
@@ -788,7 +788,7 @@ extern "C" DECOMP_NOINLINE void* CSpawnConfig_GetAssetA_0x140e19890()
     const char* name;
     if ((g_nGlobalModeFlags_SEIO & 0x1000) != 0)
     {
-        name = "default_a";
+        name = "FCVAR_NEVER_AS_STRING";
     }
     else
     {
@@ -798,7 +798,7 @@ extern "C" DECOMP_NOINLINE void* CSpawnConfig_GetAssetA_0x140e19890()
     void* res = FindSpawnAsset_SEIO(name);
     if (res == NULL)
     {
-        LogWarn_SEIO("Missing spawn asset %s", name);
+        LogWarn_SEIO("Could not find player class \"%s\" for info_spawnpoint_human hull; change convar info_spawnpoint_human_classname\n", name);
         res = g_pDefaultSpawnObj_SEIO;
     }
     return res;
@@ -810,7 +810,7 @@ extern "C" DECOMP_NOINLINE void* CSpawnConfig_GetAssetB_0x140e19b40()
     const char* name;
     if ((g_nGlobalModeFlags_SEIO & 0x1000) != 0)
     {
-        name = "default_b";
+        name = "FCVAR_NEVER_AS_STRING";
     }
     else
     {
@@ -820,7 +820,7 @@ extern "C" DECOMP_NOINLINE void* CSpawnConfig_GetAssetB_0x140e19b40()
     void* res = FindSpawnAsset_SEIO(name);
     if (res == NULL)
     {
-        LogWarn_SEIO("Missing spawn asset %s", name);
+        LogWarn_SEIO("Could not find player class \"%s\" for info_spawnpoint_titan hull; change convar info_spawnpoint_titan_classname\n", name);
         res = g_pDefaultSpawnObj_SEIO;
     }
     return res;
@@ -848,13 +848,13 @@ extern "C" DECOMP_NOINLINE void CPlayer_EnsureSession_0x140dd9980(u8* self)
 {
     if (*(void**)(self + 0x78d8) != NULL)
     {
-        LogError_SEIO("Session already initialized");
+        LogError_SEIO("Player is already recording animation");
         return;
     }
     *(u64*)(self + 0x78e0) = 0;
     PlayerInitSession_SEIO(self);
     if (*(void**)(self + 0x78d8) == NULL)
-        LogError_SEIO("Session initialization failed");
+        LogError_SEIO("Can't record player animations: too many animation recordings loaded\n");
 }
 
 // @decomp va=0x140df2a80 symbol=CPlayer_ApplySelfDamage_0x140df2a80 status=cleaned name=sub_140df2a80 subsys=server_and_world
@@ -893,7 +893,7 @@ extern "C" DECOMP_NOINLINE s32 CAssetTable_GetValA00_0x140e48ff0(const char* nam
     s32 idx = LookupAssetIndex_SEIO(name);
     if (idx < 0)
     {
-        LogError_SEIO("Unknown asset %s", name);
+        LogError_SEIO("Invalid setting '%s'", name);
         return 0;
     }
     return g_pAssetTable_SEIO[idx].nValA00;
@@ -917,13 +917,13 @@ extern "C" DECOMP_NOINLINE u8* CAssetTable_LookupKeyValues_0x140c47b00(u8* outVa
     s32 idx = LookupAssetIndex_SEIO(assetName);
     if (idx < 0)
     {
-        LogError_SEIO("Unknown asset %s", assetName);
+        LogError_SEIO("Invalid setting '%s'", assetName);
         return outVal;
     }
     void* kv = g_pAssetTable_SEIO[idx].pKeyValues;
     if (kv == NULL)
     {
-        LogError_SEIO("Asset %s has no KeyValues", assetName);
+        LogError_SEIO("AI setting not loaded for '%s'", assetName);
         return outVal;
     }
     void* sub = KeyValues_FindKey_SEIO(kv, keyName, false);
@@ -936,11 +936,11 @@ extern "C" DECOMP_NOINLINE u8* CAssetTable_LookupKeyValues_0x140c47b00(u8* outVa
 extern "C" DECOMP_NOINLINE void CWorld_ResetSpawnFlags_0x140e13c10()
 {
     s32 enabled = (*(s32*)(g_pConVarA_SEIO + 0x6c) == 0);
-    EntFlag_SetAll_SEIO(NULL, "info_target_a", 5, enabled);
-    EntFlag_SetAll_SEIO(NULL, "info_target_b", 5, enabled);
-    for (u8* ent = EntFindNextByClass_SEIO(NULL, "info_target_c", NULL);
+    EntFlag_SetAll_SEIO(NULL, "info_player_teamspawn", 5, enabled);
+    EntFlag_SetAll_SEIO(NULL, "info_spawnpoint_*", 5, enabled);
+    for (u8* ent = EntFindNextByClass_SEIO(NULL, "info_spawnpoint_*start*", NULL);
          ent != NULL;
-         ent = EntFindNextByClass_SEIO(NULL, "info_target_c", ent))
+         ent = EntFindNextByClass_SEIO(NULL, "info_spawnpoint_*start*", ent))
     {
         u32 f = *(u32*)(ent + 0x5e0);
         if ((f & 1) != 0)

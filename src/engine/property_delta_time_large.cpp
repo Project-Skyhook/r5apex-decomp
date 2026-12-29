@@ -1,3 +1,5 @@
+// Source Engine: Networked simulation-time delta bitstream decoder using tick interval scaling.
+
 #include "tier0/platform.h"
 
 namespace
@@ -103,7 +105,7 @@ struct DecodeContext
 extern "C" float g_TickInterval_141740D60;
 }
 
-// @decomp va=0x140218b60 symbol=DecodeTime_140218B60 status=matched name=sub_140218b60 subsys=engine_core
+// @decomp va=0x140218b60 symbol=DecodeTime_140218B60 status=cleaned name=DecodeTime_140218B60 subsys=engine_core
 extern "C" DECOMP_NOINLINE void DecodeTime_140218B60(DecodeContext* context, void*, MessageReader* reader, float* value)
 {
     if (reader->ReadOne())

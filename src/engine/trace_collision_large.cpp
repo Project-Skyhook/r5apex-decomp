@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: CEngineTrace world/static ray trace and model bone collision ray trace routines.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -39,7 +40,7 @@ static FORCEINLINE void Clear(Trace* out)
     out->leftSolid = 0.0f;
 }
 
-// @decomp va=0x1402219d0 symbol=EngineTrace_TraceRayWorldAndStatic status=matched name=CEngineTrace::TraceRayWorldAndStatic subsys=engine_core
+// @decomp va=0x1402219d0 symbol=EngineTrace_TraceRayWorldAndStatic status=cleaned name=CEngineTrace::TraceRayWorldAndStatic subsys=engine_core
 extern "C" DECOMP_NOINLINE void EngineTrace_TraceRayWorldAndStatic(Engine* self, const void* ray, int mask, Trace* out)
 {
     Clear(out);
@@ -105,7 +106,7 @@ struct ShapeData
 extern "C" void TraceShape_140221B30(void*, void*, ShapeData*, Trace*);
 extern "C" void FinishTrace_140317C70(void*, Trace*);
 
-// @decomp va=0x140221ce0 symbol=EngineTrace_TraceRayAgainstModelBoneCollision status=matched name=CEngineTrace::TraceRayAgainstModelBoneCollision subsys=engine_core
+// @decomp va=0x140221ce0 symbol=EngineTrace_TraceRayAgainstModelBoneCollision status=cleaned name=CEngineTrace::TraceRayAgainstModelBoneCollision subsys=engine_core
 extern "C" DECOMP_NOINLINE void EngineTrace_TraceRayAgainstModelBoneCollision(Engine*, void* ray, void* transform, const Model* model, int index, Trace* out)
 {
     if (!model->collisionOffset)

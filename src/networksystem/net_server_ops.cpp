@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine networksystem: server pause helpers, listen state flag, angle wrapping, and sphere-box test.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -25,7 +26,7 @@ extern "C" __declspec(dllimport) uint32 __stdcall GetCurrentThreadId();
 // 1. 0x14034e030 (37B)
 extern "C" bool  Net_CheckPauseCond();
 extern "C" uint8 g_bNetPausedFlag;
-// @decomp va=0x14034e030 symbol=Net_SetPauseIfReady status=matched name=sub_14034e030 subsys=network
+// @decomp va=0x14034e030 symbol=Net_SetPauseIfReady status=cleaned name=Net_SetPauseIfReady subsys=network
 extern "C" DECOMP_NOINLINE void Net_SetPauseIfReady()
 {
     bool r = Net_CheckPauseCond();
@@ -36,7 +37,7 @@ extern "C" DECOMP_NOINLINE void Net_SetPauseIfReady()
 }
 
 // 2. 0x14034e060 (34B)
-// @decomp va=0x14034e060 symbol=Net_ClearPauseIfReady status=matched name=sub_14034e060 subsys=network
+// @decomp va=0x14034e060 symbol=Net_ClearPauseIfReady status=cleaned name=Net_ClearPauseIfReady subsys=network
 extern "C" DECOMP_NOINLINE void Net_ClearPauseIfReady()
 {
     bool r = Net_CheckPauseCond();
@@ -47,7 +48,7 @@ extern "C" DECOMP_NOINLINE void Net_ClearPauseIfReady()
 extern "C" int32 g_nHostListenState;
 extern "C" uint8 g_bHostListenCond;
 extern "C" uint8 g_bHostListenDirty;
-// @decomp va=0x140309090 symbol=Host_MarkListenStateDirty status=matched name=sub_140309090 subsys=network
+// @decomp va=0x140309090 symbol=Host_MarkListenStateDirty status=cleaned name=Host_MarkListenStateDirty subsys=network
 extern "C" DECOMP_NOINLINE void Host_MarkListenStateDirty()
 {
     int32 s = g_nHostListenState;
@@ -58,7 +59,7 @@ extern "C" DECOMP_NOINLINE void Host_MarkListenStateDirty()
 }
 
 // 4. 0x14034f660 (53B)
-// @decomp va=0x14034f660 symbol=SendProp_WrapAngle360 status=matched name=sub_14034f660 subsys=network
+// @decomp va=0x14034f660 symbol=SendProp_WrapAngle360 status=cleaned name=SendProp_WrapAngle360 subsys=network
 extern "C" DECOMP_NOINLINE float SendProp_WrapAngle360(float ang)
 {
     float n = ang / 360.0f;
@@ -68,7 +69,7 @@ extern "C" DECOMP_NOINLINE float SendProp_WrapAngle360(float ang)
 // 5. 0x140318c50 (182B) — NetMath_IsSphereIntersectingBox
 struct NetVec3_Net { float v[3]; };
 
-// @decomp va=0x140318c50 symbol=NetMath_IsSphereIntersectingBox status=matched name=sub_140318c50 subsys=network
+// @decomp va=0x140318c50 symbol=NetMath_IsSphereIntersectingBox status=cleaned name=NetMath_IsSphereIntersectingBox subsys=network
 extern "C" DECOMP_NOINLINE bool NetMath_IsSphereIntersectingBox(
     const NetVec3_Net* mins, const NetVec3_Net* maxs, const NetVec3_Net* center, float radius)
 {

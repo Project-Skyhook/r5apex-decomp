@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script VM: frame member, root table, and error handler assignment helpers.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -50,7 +51,7 @@ extern "C" int Raise_1410651E0(VM*, const char*);
 extern "C" void Convert_14109AED0(VM*, Value*, Value*);
 }
 
-// @decomp va=0x1410633b0 symbol=Miles_SetFrameMember_1410633B0 status=matched name=sub_1410633b0 subsys=audio_and_miles
+// @decomp va=0x1410633b0 symbol=Miles_SetFrameMember_1410633B0 status=cleaned name=Miles_SetFrameMember subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_SetFrameMember_1410633B0(VM* vm, int index)
 {
     Value& frame = vm->stack[vm->top - 2];
@@ -63,7 +64,7 @@ extern "C" DECOMP_NOINLINE int Miles_SetFrameMember_1410633B0(VM* vm, int index)
     return 0;
 }
 
-// @decomp va=0x1410638a0 symbol=Miles_SetRootTable_1410638A0 status=matched name=sub_1410638a0 subsys=audio_and_miles
+// @decomp va=0x1410638a0 symbol=Miles_SetRootTable_1410638A0 status=cleaned name=Miles_SetRootTable subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_SetRootTable_1410638A0(ExtendedVM* vm)
 {
     Value source = vm->stack[vm->top - 1];
@@ -74,7 +75,7 @@ extern "C" DECOMP_NOINLINE int Miles_SetRootTable_1410638A0(ExtendedVM* vm)
     return 0;
 }
 
-// @decomp va=0x1410617d0 symbol=Miles_SetErrorHandler_1410617D0 status=matched name=sub_1410617d0 subsys=audio_and_miles
+// @decomp va=0x1410617d0 symbol=Miles_SetErrorHandler_1410617D0 status=cleaned name=Miles_SetErrorHandler subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_SetErrorHandler_1410617D0(ExtendedVM* vm)
 {
     Value source = vm->stack[vm->top - 1];
@@ -85,7 +86,7 @@ extern "C" DECOMP_NOINLINE void Miles_SetErrorHandler_1410617D0(ExtendedVM* vm)
     }
 }
 
-// @decomp va=0x141063980 symbol=Miles_ConvertStackValue_141063980 status=matched name=sub_141063980 subsys=audio_and_miles
+// @decomp va=0x141063980 symbol=Miles_ConvertStackValue_141063980 status=cleaned name=Miles_ConvertStackValue subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_ConvertStackValue_141063980(VM* vm, int index)
 {
     Value* source = index >= 0 ? &vm->args[index - 1] : &vm->stack[vm->top + index];

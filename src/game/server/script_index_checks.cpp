@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server script bindings for indexed strings, highlight context flags, and tether validation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -51,7 +52,7 @@ struct Tether
 }
 using namespace ScriptIndexedFields;
 
-// @decomp va=0x140c8a990 symbol=SQ_IndexedString_140C8A990 status=matched name=sub_140c8a990 subsys=server_and_world
+// @decomp va=0x140c8a990 symbol=SQ_IndexedString_140C8A990 status=cleaned name=SQ_IndexedString subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_IndexedString_140C8A990(VM* vm)
 {
     u8* receiver;
@@ -71,7 +72,7 @@ extern "C" DECOMP_NOINLINE int SQ_IndexedString_140C8A990(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140d15d80 symbol=SQ_HighlightContextFlag_140D15D80 status=matched name=sub_140d15d80 subsys=server_and_world
+// @decomp va=0x140d15d80 symbol=SQ_HighlightContextFlag_140D15D80 status=cleaned name=SQ_HighlightContextFlag_140D15D80 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_HighlightContextFlag_140D15D80(VM* vm)
 {
     u8* receiver;
@@ -94,7 +95,7 @@ extern "C" DECOMP_NOINLINE int SQ_HighlightContextFlag_140D15D80(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140d15e20 symbol=SQ_HighlightContextFlag_140D15E20 status=matched name=sub_140d15e20 subsys=server_and_world
+// @decomp va=0x140d15e20 symbol=SQ_HighlightContextFlag_140D15E20 status=cleaned name=SQ_HighlightContextFlag_140D15E20 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_HighlightContextFlag_140D15E20(VM* vm)
 {
     u8* receiver;
@@ -117,7 +118,7 @@ extern "C" DECOMP_NOINLINE int SQ_HighlightContextFlag_140D15E20(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140d1e150 symbol=SQ_IsTetherValid_140D1E150 status=matched name=sub_140d1e150 subsys=server_and_world
+// @decomp va=0x140d1e150 symbol=SQ_IsTetherValid_140D1E150 status=cleaned name=SQ_IsTetherValid subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_IsTetherValid_140D1E150(VM* vm)
 {
     u8* receiver;

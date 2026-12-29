@@ -1,3 +1,5 @@
+// Source Engine: Global CUtlLinkedList<T, u16>::AllocInternal instantiations for 16-byte and 40-byte pools.
+
 #include "tier0/platform.h"
 
 // ---------------------------------------------------------------------------
@@ -178,7 +180,7 @@ extern LinkedAlloc_List<LinkedAlloc_Elem16> g_list_1417314F0;
 extern int g_overflow_1696A9B58;
 extern int g_invalid_1696A9C3C;
 
-// @decomp va=0x140224080 symbol=UtlLinkedList16_AllocGlobal_1417314F0 status=matched name=sub_140224080 subsys=engine_core
+// @decomp va=0x140224080 symbol=UtlLinkedList16_AllocGlobal_1417314F0 status=cleaned name=UtlLinkedList16_AllocGlobal_1417314F0 subsys=engine_core
 extern "C" DECOMP_NOINLINE u16 UtlLinkedList16_AllocGlobal_1417314F0()
 {
     return LinkedAlloc_AllocInternal<LinkedAlloc_Elem16, 2>(&g_list_1417314F0, g_overflow_1696A9B58, g_invalid_1696A9C3C);
@@ -188,7 +190,7 @@ extern LinkedAlloc_List<LinkedAlloc_Elem40> g_list_14172DD30;
 extern int g_overflow_1696A9B20;
 extern int g_invalid_1696A9B24;
 
-// @decomp va=0x1401e0430 symbol=UtlLinkedList40_AllocGlobal_14172DD30 status=matched name=sub_1401e0430 subsys=engine_core
+// @decomp va=0x1401e0430 symbol=UtlLinkedList40_AllocGlobal_14172DD30 status=cleaned name=UtlLinkedList40_AllocGlobal_14172DD30 subsys=engine_core
 extern "C" DECOMP_NOINLINE u16 UtlLinkedList40_AllocGlobal_14172DD30()
 {
     return LinkedAlloc_AllocInternal<LinkedAlloc_Elem40, 1>(&g_list_14172DD30, g_overflow_1696A9B20, g_invalid_1696A9B24);

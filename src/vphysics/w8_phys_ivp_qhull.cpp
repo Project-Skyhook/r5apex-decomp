@@ -104,6 +104,6 @@ extern "C" DECOMP_NOINLINE void qh_setreplace(SetT* set, void* oldelem, void* ne
     }
 not_found:
     QHull_PrintFunc("qhull internal error (qh_setreplace): elem %p not found in set\n", oldelem);
-    QHull_PrintSet(g_qh_ferr, "set: ", set);
+    QHull_PrintSet(g_qh_ferr, "", set);
     QHull_ErrExit(5, nullptr, nullptr);
 }

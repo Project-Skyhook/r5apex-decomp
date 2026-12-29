@@ -1,3 +1,5 @@
+// Source Engine: Playlist gamemode lookup by index, by name, and from the active playlist.
+
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -45,7 +47,7 @@ extern "C" KeyValues* FindKey_1404744E0(KeyValues*, const char*, bool);
 extern "C" const char* KeyName_140473320(KeyValues*);
 extern "C" KeyValues* ResolveMode_140278190(KeyValues*, KeyValues*, void*, bool);
 
-// @decomp va=0x140279430 symbol=PlaylistModeAt_140279430 status=matched name=sub_140279430 subsys=engine_core
+// @decomp va=0x140279430 symbol=PlaylistModeAt_140279430 status=cleaned name=PlaylistModeAt_140279430 subsys=engine_core
 extern "C" DECOMP_NOINLINE KeyValues* PlaylistModeAt_140279430(KeyValues* playlist, u8 index)
 {
     auto* modes = FindKey_1404744E0(playlist, "gamemodesWithAncestor", false);
@@ -62,7 +64,7 @@ extern "C" DECOMP_NOINLINE KeyValues* PlaylistModeAt_140279430(KeyValues* playli
 }
 
 
-// @decomp va=0x1402794d0 symbol=PlaylistModeByName_1402794D0 status=matched name=sub_1402794d0 subsys=engine_core
+// @decomp va=0x1402794d0 symbol=PlaylistModeByName_1402794D0 status=cleaned name=PlaylistModeByName_1402794D0 subsys=engine_core
 extern "C" DECOMP_NOINLINE KeyValues* PlaylistModeByName_1402794D0(const char* name, u8 index, void* context)
 {
     if (!name || !*name)
@@ -83,7 +85,7 @@ extern "C" DECOMP_NOINLINE KeyValues* PlaylistModeByName_1402794D0(const char* n
 }
 
 
-// @decomp va=0x1402795a0 symbol=CurrentPlaylistMode_1402795A0 status=matched name=sub_1402795a0 subsys=engine_core
+// @decomp va=0x1402795a0 symbol=CurrentPlaylistMode_1402795A0 status=cleaned name=CurrentPlaylistMode_1402795A0 subsys=engine_core
 extern "C" DECOMP_NOINLINE KeyValues* CurrentPlaylistMode_1402795A0(u8 index, void* context, bool useDefault)
 {
     if (!g_current_16705B9F0)

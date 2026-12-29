@@ -696,7 +696,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_check_valid_void_141024700(HSquirrel
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
     if (*(s32*)((u8*)ent + 0x1244) == -1)
-        Script_RaiseError_WSB4("Invalid entity state");
+        Script_RaiseError_WSB4("Weapon is not in a custom activity");
     else
         Ent_Call_void_WSB4(ent);
     return SQ_Finish_WSB4(v, 0);
@@ -741,7 +741,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_check_i1_set_i2_141027a40(HSquirrelV
     u8* base = v->m_pStackBase;
     s32 i2 = SQ_ReadInt_WSB4(base, 0x20);
     s32 i1 = SQ_ReadInt_WSB4(base, 0x10);
-    if (Ent_Check_i1_s1_WSB4(ent, i1, "SetWeaponSkin"))
+    if (Ent_Check_i1_s1_WSB4(ent, i1, "SetWeaponPrimaryAmmoCount"))
         Ent_Call_i2_WSB4(ent, i1, i2);
     return SQ_Finish_WSB4(v, 0);
 }
@@ -817,7 +817,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_str_nonempty_b1_141028a20(HSquirrelV
     if (s && *s)
         Ent_Call_s1_b1_WSB4(ent, s, true);
     else
-        Script_RaiseError_WSB4("Empty string argument");
+        Script_RaiseError_WSB4("Null string for sound");
     return SQ_Finish_WSB4(v, 0);
 }
 
@@ -831,7 +831,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_str_nonempty_141028aa0(HSquirrelVM_W
     if (s && *s)
         Ent_Call_s1_WSB4(ent, s);
     else
-        Script_RaiseError_WSB4("Empty string argument");
+        Script_RaiseError_WSB4("Null string for sound");
     return SQ_Finish_WSB4(v, 0);
 }
 

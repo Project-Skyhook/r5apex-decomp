@@ -1,3 +1,4 @@
+// Source Engine codecs/miles audio runtime: builds sound event suffix bitmasks.
 #include "tier0/platform.h"
 
 
@@ -33,7 +34,7 @@ static FORCEINLINE bool HasHash(u64 hash)
 }
 }
 
-// @decomp va=0x1409af9c0 symbol=Miles_BuildEventSuffixMasks_1409AF9C0 status=matched name=CSOM_BuildEventSuffixMasks subsys=audio_and_miles
+// @decomp va=0x1409af9c0 symbol=Miles_BuildEventSuffixMasks_1409AF9C0 status=cleaned name=CSOM_BuildEventSuffixMasks subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_BuildEventSuffixMasks_1409AF9C0()
 {
     for (u64 i = 1; i != Count_14D4DF258; ++i)

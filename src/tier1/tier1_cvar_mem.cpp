@@ -21,7 +21,7 @@ __declspec(dllimport) void  __stdcall Sleep(u32 dwMilliseconds);
 __declspec(dllimport) u32   __stdcall timeBeginPeriod(u32 uPeriod);
 
 int  V_snprintf(char* dest, size_t destLen, const char* fmt, ...);
-void V_strncpy(char* dst, const char* src, size_t maxLen);
+char* Strncpy_1411BD6D0(char* dst, const char* src, size_t maxLen);
 }
 
 // ============================================================================
@@ -395,7 +395,7 @@ extern "C" void FileSystem_InitGameInfoFilename()
     }
     else
     {
-        V_strncpy(g_szGameInfoFilename, "GameInfo.txt", 260);
+        Strncpy_1411BD6D0(g_szGameInfoFilename, "GameInfo.txt", 260);
         g_szGameInfoFilename[259] = '\0';
     }
 }

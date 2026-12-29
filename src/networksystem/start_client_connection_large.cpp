@@ -1,3 +1,4 @@
+// Source Engine networksystem: initiates outbound client connection setup.
 #include "tier0/platform.h"
 
 namespace ClientConnect
@@ -80,7 +81,7 @@ inline void ResetClient()
 }
 using namespace ClientConnect;
 
-// @decomp va=0x1402be6f0 symbol=StartClientConnection_1402BE6F0 status=matched name=StartClientConnection subsys=network
+// @decomp va=0x1402be6f0 symbol=StartClientConnection_1402BE6F0 status=cleaned name=StartClientConnection subsys=network
 extern "C" DECOMP_NOINLINE void StartClientConnection_1402BE6F0(const char** address)
 {
     if (!**address)

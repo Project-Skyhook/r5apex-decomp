@@ -1,3 +1,4 @@
+// Server AI network manager factory constructor.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -78,7 +79,7 @@ static FORCEINLINE Allocator* InitLock(Lock* lock)
 }
 using namespace AINetworkFactory;
 
-// @decomp va=0x140f37aa0 symbol=AI_CreateNetworkManager_140F37AA0 status=matched name=sub_140f37aa0 subsys=ai_and_nav
+// @decomp va=0x140f37aa0 symbol=AI_CreateNetworkManager_140F37AA0 status=cleaned name=AI_CreateNetworkManager subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Manager* AI_CreateNetworkManager_140F37AA0(void*, const char* name)
 {
     auto storage = static_cast<Manager*>(Allocate(sizeof(Manager)));

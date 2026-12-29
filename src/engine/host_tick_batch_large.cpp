@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Consumes queued host tick deltas under critical section and dispatches tick execution.
 #include "tier0/platform.h"
 #include <stdlib.h>
 
@@ -31,7 +32,7 @@ extern "C" int g_tickCount_141845018;
 extern "C" double Time_140466C00();
 extern "C" void RunTick_1402311E0(double, bool, bool);
 
-// @decomp va=0x140231ad0 symbol=ProcessTickBatch_140231AD0 status=matched name=sub_140231ad0 subsys=engine_core
+// @decomp va=0x140231ad0 symbol=ProcessTickBatch_140231AD0 status=cleaned name=ProcessTickBatch_140231AD0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ProcessTickBatch_140231AD0()
 {
     EnterCriticalSection(g_tickLock_160697A08);

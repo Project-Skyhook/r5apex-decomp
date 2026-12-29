@@ -456,7 +456,7 @@ extern "C" DECOMP_NOINLINE void CMatSystemSurface_PushViewport(CMatSystemSurface
 {
     if (self->m_nViewportStackCount >= 8)
     {
-        Surface_Error("CMatSystemSurface viewport stack overflow");
+        Surface_Error("Too many panels being set above blur effect. Consider adding a parent panel instead.\n");
         return;
     }
     self->m_pViewportStack[self->m_nViewportStackCount++] = vp;

@@ -266,7 +266,7 @@ s32 SQVM_CheckArgTypeNX1(SQVMArgNX1* pVM)
     else
         nVal = pArgs->m_nVal;
     if (!CheckArgNX1(pArgs->m_pObj, nVal, pType))
-        return ThrowErrNX1(pVM, "invalid arg");
+        return ThrowErrNX1(pVM, "index out of range");
     return 0;
 }
 

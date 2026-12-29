@@ -1,3 +1,5 @@
+// Source Engine: Registers a unique network message handler on a CNetChan instance.
+
 #include "tier0/platform.h"
 
 namespace
@@ -117,7 +119,7 @@ struct Channel
 extern "C" Message* FindMessage_1402633B0(Channel*, int);
 }
 
-// @decomp va=0x140263430 symbol=RegisterMessage_140263430 status=matched name=sub_140263430 subsys=engine_core
+// @decomp va=0x140263430 symbol=RegisterMessage_140263430 status=cleaned name=RegisterMessage_140263430 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool RegisterMessage_140263430(Channel* __restrict c, Message* msg)
 {
     if (FindMessage_1402633B0(c, msg->Type()))

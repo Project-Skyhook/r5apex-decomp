@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script runtime: splits strings by delimiter tokens.
 #include <cstring>
 #include "tier0/platform.h"
 
@@ -48,7 +49,7 @@ static FORCEINLINE int Size(VM* vm, const Value& value)
 }
 }
 
-// @decomp va=0x141060010 symbol=Miles_SplitString_141060010 status=matched name=sub_141060010 subsys=audio_and_miles
+// @decomp va=0x141060010 symbol=Miles_SplitString_141060010 status=cleaned name=Miles_SplitString subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_SplitString_141060010(VM* vm)
 {
     const char* text = vm->args[1].object->Text();

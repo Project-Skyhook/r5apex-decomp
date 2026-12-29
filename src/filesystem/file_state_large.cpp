@@ -1,3 +1,4 @@
+// Source Engine filesystem: initializes runtime file state tracking structures.
 #include "tier0/platform.h"
 #include <utility>
 
@@ -24,7 +25,7 @@ static DECOMP_FORCEINLINE void ClearEntries(FileEntry* entries, std::index_seque
     int unused[] = { (entries[I].first = 0, entries[I].count = 0, entries[I].last = 0, 0)... };
 }
 
-// @decomp va=0x140361780 symbol=FileState_Init status=matched name=FileState_Init subsys=files_and_rpak
+// @decomp va=0x140361780 symbol=FileState_Init status=cleaned name=FileState_Init subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE FileState* FileState_Init(FileState* state)
 {
     ClearEntries(state->entries, std::make_index_sequence<32>{});

@@ -1,10 +1,12 @@
+// Source Engine: Copies and normalizes numeric ConVar value strings in a 256-byte static buffer.
+
 #include "tier0/platform.h"
 #include <string.h>
 
 extern "C" char g_formattedValue_16992CCC0[256];
 extern "C" int V_snprintf_14047CBE0(char*, int, const char*, ...);
 
-// @decomp va=0x140230190 symbol=FormatValue_140230190 status=matched name=sub_140230190 subsys=engine_core
+// @decomp va=0x140230190 symbol=FormatValue_140230190 status=cleaned name=FormatValue_140230190 subsys=engine_core
 extern "C" DECOMP_NOINLINE const char* FormatValue_140230190(const char* input)
 {
     char* text = g_formattedValue_16992CCC0;

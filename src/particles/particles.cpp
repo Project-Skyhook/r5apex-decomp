@@ -175,7 +175,7 @@ extern "C" void C_BaseAnimatingOverlay_ResetLayer(C_BaseAnimatingOverlay* self, 
 extern "C" void C_BaseAnimatingOverlay_ResetGesture(C_BaseAnimatingOverlay* self, s32 nGesture);
 extern "C" void C_CollisionProperty_WorldToCollisionSpace(C_CollisionProperty* self, const Vector* pWorldPt, Vector* pOutLocal);
 extern "C" void C_CollisionProperty_CollisionToWorldSpace(C_CollisionProperty* self, const Vector* pLocalPt, Vector* pOutWorld);
-extern "C" void C_CollisionProperty_WorldSpaceSurroundingBounds(C_CollisionProperty* self, Vector* pMins, Vector* pMaxs);
+extern "C" void CCollisionProperty_WorldSpaceBounds_140B73520(C_CollisionProperty* self, Vector* pMins, Vector* pMaxs);
 extern "C" void C_CollisionProperty_WorldSpaceSurroundingBoundsBox(C_CollisionProperty* self, CTriggerBounds* pBounds);
 extern "C" f32 dxJointLimitMotor_NormalizeAngle(f32 flAngle);
 extern "C" void SQObjectVec_Resize(void* pVec, u32 nNewSize, const SQObject* pFill);
@@ -305,7 +305,7 @@ extern "C" DECOMP_NOINLINE void C_CollisionProperty_WorldSpaceTriggerBoundsBox(
 extern "C" DECOMP_NOINLINE void C_CollisionProperty_WorldSpaceTriggerBounds(
     C_CollisionProperty* self, Vector* pMins, Vector* pMaxs)
 {
-    C_CollisionProperty_WorldSpaceSurroundingBounds(self, pMins, pMaxs);
+    CCollisionProperty_WorldSpaceBounds_140B73520(self, pMins, pMaxs);
     if (self->m_usSolidFlags & 0x80)
     {
         f32 flPad = (f32)self->m_nSurroundType;

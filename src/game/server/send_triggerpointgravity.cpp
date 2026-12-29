@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_TriggerPointGravity.
 #include "tier0/platform.h"
 
 namespace Send_DT_TriggerPointGravity
@@ -128,7 +129,7 @@ extern "C" Table SendTable_14238BCF0;
 }
 using namespace Send_DT_TriggerPointGravity;
 
-// @decomp va=0x140c3a030 symbol=SendInit_DT_TriggerPointGravity status=matched name=sub_140c3a030 subsys=server_and_world
+// @decomp va=0x140c3a030 symbol=SendInit_DT_TriggerPointGravity status=cleaned name=DT_TriggerPointGravity::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_TriggerPointGravity()
 {
     static Property props[] = {

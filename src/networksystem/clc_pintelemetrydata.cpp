@@ -1,3 +1,4 @@
+// Source Engine networksystem: CLC_PINTelemetryData bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -88,7 +89,7 @@ struct CLC_PINTelemetryData
     MessageReader payload;
 };
 
-// @decomp va=0x140351670 symbol=CLC_PINTelemetryData_Read status=matched name=CLC_PINTelemetryData::vfunc_4 subsys=network
+// @decomp va=0x140351670 symbol=CLC_PINTelemetryData_Read status=cleaned name=CLC_PINTelemetryData::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_PINTelemetryData_Read(CLC_PINTelemetryData* msg, MessageReader* reader)
 {
     msg->type = reader->Read(32);

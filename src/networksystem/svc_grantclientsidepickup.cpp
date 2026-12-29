@@ -1,3 +1,4 @@
+// Source Engine networksystem: SVC_GrantClientSidePickup bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -96,7 +97,7 @@ struct SVC_GrantClientSidePickup
     float position[3];
 };
 
-// @decomp va=0x140357160 symbol=SVC_GrantClientSidePickup_Read status=matched name=SVC_GrantClientSidePickup::vfunc_4 subsys=network
+// @decomp va=0x140357160 symbol=SVC_GrantClientSidePickup_Read status=cleaned name=SVC_GrantClientSidePickup::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_GrantClientSidePickup_Read(SVC_GrantClientSidePickup* msg, MessageReader* reader)
 {
     msg->item = reader->Read(10);

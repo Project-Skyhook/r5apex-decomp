@@ -112,7 +112,7 @@ extern "C" DECOMP_NOINLINE void Stryder_StitchRequest(NetJsonBuf3* buf)
     int32 val;
     if (g_pStryderKVNet3)
     {
-        KVValNet3* kv = Net3_KVFindKey(g_pStryderKVNet3, "val", false);
+        KVValNet3* kv = Net3_KVFindKey(g_pStryderKVNet3, "versionNum", false);
         if (kv)
         {
             switch (kv->m_nType28)
@@ -133,29 +133,29 @@ extern "C" DECOMP_NOINLINE void Stryder_StitchRequest(NetJsonBuf3* buf)
     {
         val = 0;
     }
-    Net3_BufPrintf(buf, "{");
-    Net3_BufPrintf(buf, "\"%s\":", "a");
-    Net3_BufPrintf(buf, "%d", 1);
-    Net3_BufPrintf(buf, ",");
-    Net3_BufPrintf(buf, "\"%s\":", "b");
-    Net3_BufPrintf(buf, "%d", -1);
-    Net3_BufPrintf(buf, ",");
-    Net3_BufPrintf(buf, "\"%s\":", "c");
-    Net3_BufPrintf(buf, "%d", 0x211);
-    Net3_BufPrintf(buf, ",");
-    Net3_BufPrintf(buf, "\"%s\":", "d");
-    Net3_BufPrintf(buf, "%d", 1);
-    Net3_JsonWriteStr(buf, "plat", plat);
+    Net3_BufPrintf(buf, "--------------0xKhTmLbOuNdArY\r\n");
+    Net3_BufPrintf(buf, "Content-Disposition: form-data; name=\"%s\"\r\n\r\n", "vmt");
+    Net3_BufPrintf(buf, "%lld\r\n", 1);
+    Net3_BufPrintf(buf, "--------------0xKhTmLbOuNdArY\r\n");
+    Net3_BufPrintf(buf, "Content-Disposition: form-data; name=\"%s\"\r\n\r\n", "cdll");
+    Net3_BufPrintf(buf, "%lld\r\n", -1);
+    Net3_BufPrintf(buf, "--------------0xKhTmLbOuNdArY\r\n");
+    Net3_BufPrintf(buf, "Content-Disposition: form-data; name=\"%s\"\r\n\r\n", "prot");
+    Net3_BufPrintf(buf, "%lld\r\n", 0x211);
+    Net3_BufPrintf(buf, "--------------0xKhTmLbOuNdArY\r\n");
+    Net3_BufPrintf(buf, "Content-Disposition: form-data; name=\"%s\"\r\n\r\n", "mprot");
+    Net3_BufPrintf(buf, "%llu\r\n", 1);
+    Net3_JsonWriteStr(buf, "build", plat);
     const char* buildStr = (g_nCvarBuildFlagsNet3 & 0x1000)
-        ? "hidden"
+        ? "FCVAR_NEVER_AS_STRING"
         : (g_pCvarBuildNet3->m_pszVal58 ? g_pCvarBuildNet3->m_pszVal58 : "");
-    Net3_JsonWriteStr(buf, "build", buildStr);
-    Net3_BufPrintf(buf, ",");
-    Net3_BufPrintf(buf, "\"%s\":", "id");
-    Net3_BufPrintf(buf, "%llu", stryderId);
-    Net3_BufPrintf(buf, ",");
-    Net3_BufPrintf(buf, "\"%s\":", "v");
-    Net3_BufPrintf(buf, "%lld", (int64)val);
+    Net3_JsonWriteStr(buf, "filter", buildStr);
+    Net3_BufPrintf(buf, "--------------0xKhTmLbOuNdArY\r\n");
+    Net3_BufPrintf(buf, "Content-Disposition: form-data; name=\"%s\"\r\n\r\n", "pVer");
+    Net3_BufPrintf(buf, "%llu\r\n", stryderId);
+    Net3_BufPrintf(buf, "--------------0xKhTmLbOuNdArY\r\n");
+    Net3_BufPrintf(buf, "Content-Disposition: form-data; name=\"%s\"\r\n\r\n", "pVNum");
+    Net3_BufPrintf(buf, "%lld\r\n", (int64)val);
 }
 
 // 3-6. CClientState & CClient MI Adjustor Thunks (4 x 9B = 36B)

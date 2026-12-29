@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server CTempEntsSystem BeamEntPoint temporary entity emitter.
 #include "tier0/platform.h"
 
 namespace TempBeam
@@ -72,7 +73,7 @@ static FORCEINLINE void SetPoint(Vector& field, const Vector* value)
 }
 using namespace TempBeam;
 
-// @decomp va=0x140e10a20 symbol=TempEnts_BeamEntPoint_140E10A20 status=matched name=CTempEntsSystem::vfunc_2 subsys=server_and_world
+// @decomp va=0x140e10a20 symbol=TempEnts_BeamEntPoint_140E10A20 status=cleaned name=CTempEntsSystem::vfunc_2 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TempEnts_BeamEntPoint_140E10A20(System* system, void* filter,
     int start, const Vector* startPoint, int end, const Vector* endPoint,
     int model, int halo, int startFrame, int frameRate, float life, float width, float endWidth,

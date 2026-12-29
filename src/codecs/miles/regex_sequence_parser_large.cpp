@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script regex: parses sequential regex pattern elements.
 #include "tier0/platform.h"
 
 
@@ -46,7 +47,7 @@ static FORCEINLINE int Append(Pattern* pattern, int kind, int allocator)
 }
 }
 
-// @decomp va=0x14105e650 symbol=Miles_ParseSequence_14105E650 status=matched name=sub_14105e650 subsys=audio_and_miles
+// @decomp va=0x14105e650 symbol=Miles_ParseSequence_14105E650 status=cleaned name=Miles_ParseSequence subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_ParseSequence_14105E650(Pattern* pattern, int allocator)
 {
     int node;

@@ -1,3 +1,4 @@
+// Source Engine filesystem: CZip archive entry insertion and existence lookup.
 #include "tier0/platform.h"
 #include <stdio.h>
 #include <intrin.h>
@@ -30,7 +31,7 @@ static inline Allocator* GetAllocator()
 }
 using namespace ZipInput;
 
-// @decomp va=0x140391f00 symbol=Zip_AddFile_391F00 status=matched name=CZip::vfunc_1 subsys=files_and_rpak
+// @decomp va=0x140391f00 symbol=Zip_AddFile_391F00 status=cleaned name=CZip::AddFile subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Zip_AddFile_391F00(Zip* zip, const char* name, const char* path)
 {
     FILE* file = fopen(path, "rb");
@@ -79,7 +80,7 @@ extern "C" void FindSymbol_140480280(void*, u16*, const char*);
 extern "C" int ZipTree_Find_392850(void*, const Entry*);
 }
 
-// @decomp va=0x140392000 symbol=Zip_FileExists_392000 status=matched name=CZip::vfunc_2 subsys=files_and_rpak
+// @decomp va=0x140392000 symbol=Zip_FileExists_392000 status=cleaned name=CZip::FileExists subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int Zip_FileExists_392000(Zip* zip, const char* name)
 {
     char path[512];

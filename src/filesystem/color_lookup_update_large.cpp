@@ -1,3 +1,4 @@
+// Source Engine filesystem/input layer: updates color lookup table entries.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -40,7 +41,7 @@ extern "C" void SortLookups_1403AAF50(u16*, u16*, u16*);
 extern "C" void BindTexture_140411680(u32, u16);
 }
 
-// @decomp va=0x1403aab10 symbol=UpdateColorLookups_1403AAB10 status=matched name=sub_1403aab10 subsys=files_and_rpak
+// @decomp va=0x1403aab10 symbol=UpdateColorLookups_1403AAB10 status=cleaned name=UpdateColorLookups subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void UpdateColorLookups_1403AAB10()
 {
     Lookups& lookups = g_Lookups_14C199FC0;

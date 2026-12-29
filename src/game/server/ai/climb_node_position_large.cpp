@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server AI climb node world position lookup helper.
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
@@ -68,7 +69,7 @@ struct Node
 }
 using namespace AIClimb;
 
-// @decomp va=0x140f29860 symbol=AI_GetNodePosition_140F29860 status=matched name=sub_140f29860 subsys=ai_and_nav
+// @decomp va=0x140f29860 symbol=AI_GetNodePosition_140F29860 status=cleaned name=AI_GetNodePosition subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* AI_GetNodePosition_140F29860(Node* self, Vector* __restrict out, int hull)
 {
     if (self->type == 2)

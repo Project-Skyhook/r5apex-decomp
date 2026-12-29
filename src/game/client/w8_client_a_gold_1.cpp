@@ -288,14 +288,14 @@ AllocObj5D7G1W8* AllocObj_5D73C0()
 const char* GetLocalizedStr_68C2A0()
 {
     if (!g_szBuf_68C2A0[0])
-        g_pStrSys_68C2A0->vtbl->GetName(g_pStrSys_68C2A0, "key", 0, 0, g_szBuf_68C2A0, 0x100, 0);
+        g_pStrSys_68C2A0->vtbl->GetName(g_pStrSys_68C2A0, "#UNCONNECTED_PLAYER_NAME", 0, 0, g_szBuf_68C2A0, 0x100, 0);
     return g_szBuf_68C2A0;
 }
 
 // @decomp va=0x140723c10 symbol=CProgressBarWithFracProxy_vfunc0_W8 status=cleaned name=CProgressBarWithFracProxy::vfunc_0 subsys=client_entities
 bool CProgressBarWithFracProxy_vfunc0_W8(ProgressWithFracG1W8* pThis, void* pMat, void* pKV)
 {
-    if (!ProxyInit_723C10(pThis->m_Input, pMat, pKV, "value", true, 1.0f))
+    if (!ProxyInit_723C10(pThis->m_Input, pMat, pKV, "fraction", true, 1.0f))
         return false;
     return ProxyFin_723C10(pThis, pMat, pKV, 6);
 }

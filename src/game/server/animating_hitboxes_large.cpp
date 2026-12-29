@@ -1,3 +1,4 @@
+// Server animating entity hitbox collection helpers.
 #include "tier0/platform.h"
 
 namespace ServerOverlay
@@ -49,7 +50,7 @@ static FORCEINLINE void GetBoneMatrices(u8* entity, u8* header, const Matrix** m
 }
 using namespace ServerOverlay;
 
-// @decomp va=0x140cc9d70 symbol=CollectHitboxes_140CC9D70 status=matched name=shared_vfunc_cc9d70 subsys=server_and_world
+// @decomp va=0x140cc9d70 symbol=CollectHitboxes_140CC9D70 status=cleaned name=CollectHitboxes subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CollectHitboxes_140CC9D70(u8* entity, void* output)
 {
     u8* header = Header(entity);
@@ -63,7 +64,7 @@ extern "C" DECOMP_NOINLINE void CollectHitboxes_140CC9D70(u8* entity, void* outp
     }
 }
 
-// @decomp va=0x140cca090 symbol=TryCollectHitboxes_140CCA090 status=matched name=shared_vfunc_cca090 subsys=server_and_world
+// @decomp va=0x140cca090 symbol=TryCollectHitboxes_140CCA090 status=cleaned name=TryCollectHitboxes subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool TryCollectHitboxes_140CCA090(u8* entity, void* output)
 {
     u8* header = Header(entity);

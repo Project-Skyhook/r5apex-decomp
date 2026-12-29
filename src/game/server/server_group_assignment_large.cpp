@@ -1,4 +1,5 @@
 // @decomp-flags /volatile:iso
+// Server group assignment and record copy helper.
 #include "game/shared/record_copy.h"
 using namespace RecordCopy;
 
@@ -10,7 +11,7 @@ struct ServerGroup
     volatile u32 values[4];
 };
 
-// @decomp va=0x140e220d0 symbol=AssignServerGroups_140E220D0 status=matched name=sub_140e220d0 subsys=server_and_world
+// @decomp va=0x140e220d0 symbol=AssignServerGroups_140E220D0 status=cleaned name=AssignServerGroups subsys=server_and_world
 extern "C" DECOMP_NOINLINE u8* AssignServerGroups_140E220D0(u8* dst, const u8* src)
 {
     for (int i = 0; i < 30; ++i)

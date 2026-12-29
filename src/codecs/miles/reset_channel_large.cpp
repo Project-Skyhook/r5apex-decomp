@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine codecs/miles audio runtime: resets an active Miles audio channel state.
 #include <intrin.h>
 
 namespace
@@ -84,7 +85,7 @@ __forceinline void ClearTarget(Channel* self, unsigned& target)
 }
 }
 
-// @decomp va=0x1410461a0 symbol=Miles_ResetChannel_1410461A0 status=matched name=sub_1410461a0 subsys=audio_and_miles
+// @decomp va=0x1410461a0 symbol=Miles_ResetChannel_1410461A0 status=cleaned name=Miles_ResetChannel subsys=audio_and_miles
 extern "C" __declspec(noinline) void Miles_ResetChannel_1410461A0(Channel* self)
 {
     Channel* next = self->next;

@@ -1058,7 +1058,7 @@ extern "C" DECOMP_NOINLINE bool CClientState_ProcessPersistHash(void* /*self*/, 
 {
     if (*(u64*)(pMsg + 0x20) != g_nPersistChecksum)
     {
-        Error("Persistence checksum mismatch");
+        Error("Client persistent data definition cache version mismatch with server.\n");
     }
     g_bPersistMismatch = 1;
     return true;

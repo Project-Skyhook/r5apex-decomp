@@ -252,7 +252,7 @@ extern "C" s32 SqSetStateFlagActive(SQVMW7* vm)
 {
     CStateFlagObjW7* p = g_pStateFlagW7;
     if (!p)
-        Warning_w7("not active");
+        Warning_w7("ModelFX_HideFromLocalPlayer: group is not set");
     else
         p->m_bActive = 1;
     return SqEpilogue(vm, 0);
@@ -262,7 +262,7 @@ extern "C" s32 SqSetStateFlagActive(SQVMW7* vm)
 extern "C" s32 SqDecrementRefCount(SQVMW7* vm)
 {
     if (g_nRefCountW7 == 0)
-        Warning_w7("count is zero");
+        Warning_w7("PopLockFOV called more often than PushLockFOV. This could also be caused by calling PushLockFOV before level init.\n");
     else
         --g_nRefCountW7;
     return SqEpilogue(vm, 0);
@@ -342,7 +342,7 @@ extern "C" s32 SqEnableTimeMode(SQVMW7* vm)
 extern "C" s32 SqShutdownSysObj(SQVMW7* vm)
 {
     if (!g_bReadyFlagW7)
-        Warning_w7("not ready");
+        Warning_w7("LiveStream_Suspend called when live stream was disabled.\n");
     else
     {
         reinterpret_cast<void(*)(IVFuncObjW7*)>(g_pSysObjW7->vftable[0x8a8 / 8])(g_pSysObjW7);
@@ -366,7 +366,7 @@ extern "C" s32 SqSetQualityMode(SQVMW7* vm)
     if (static_cast<u32>(mode) <= 2u)
         g_nQualityModeW7 = mode;
     else
-        Warning_w7("invalid mode");
+        Warning_w7("Enum state value %d does not index CROSSHAIR_STATE_COUNT");
     return SqEpilogue(vm, 0);
 }
 

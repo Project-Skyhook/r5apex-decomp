@@ -1,3 +1,4 @@
+// Server AI navigation record append helper.
 #include "tier0/platform.h"
 
 namespace AIAppend
@@ -70,7 +71,7 @@ struct Records
 }
 using namespace AIAppend;
 
-// @decomp va=0x140f37350 symbol=AI_AppendRecords_140F37350 status=matched name=sub_140f37350 subsys=ai_and_nav
+// @decomp va=0x140f37350 symbol=AI_AppendRecords_140F37350 status=cleaned name=AI_AppendRecords subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int AI_AppendRecords_140F37350(Records* self, const Records* source)
 {
     int start = self->count;

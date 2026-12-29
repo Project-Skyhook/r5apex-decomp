@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_NPC_Drone.
 #include "tier0/platform.h"
 
 namespace Send_DT_NPC_Drone
@@ -128,7 +129,7 @@ extern "C" Table SendTable_1423C9530;
 }
 using namespace Send_DT_NPC_Drone;
 
-// @decomp va=0x140d6e990 symbol=SendInit_DT_NPC_Drone status=matched name=sub_140d6e990 subsys=server_and_world
+// @decomp va=0x140d6e990 symbol=SendInit_DT_NPC_Drone status=cleaned name=DT_NPC_Drone::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_NPC_Drone()
 {
     static Property props[] = {

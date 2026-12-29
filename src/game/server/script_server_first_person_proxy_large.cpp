@@ -1,3 +1,4 @@
+// Registers server script class methods for the first-person proxy entity.
 #include "game/shared/script_class_registration.h"
 
 using namespace ScriptClasses;
@@ -84,7 +85,7 @@ static DECOMP_FORCEINLINE void AddMethod(Descriptor& desc, const char* methodNam
     binding.callback = reinterpret_cast<void*>(callback);
 }
 
-// @decomp va=0x140f92e00 symbol=Script_RegisterServerFirstPersonProxyClassFuncs status=matched name=Script_RegisterServerFirstPersonProxyClassFuncs subsys=server_and_world
+// @decomp va=0x140f92e00 symbol=Script_RegisterServerFirstPersonProxyClassFuncs status=cleaned name=Script_RegisterServerFirstPersonProxyClassFuncs subsys=server_and_world
 extern "C" void Script_RegisterServerFirstPersonProxyClassFuncs()
 {
     if (g_Registered_16A358718)

@@ -1,3 +1,4 @@
+// Source Engine filesystem/input layer: refreshes IME candidate list state.
 #include "tier0/platform.h"
 
 namespace
@@ -72,7 +73,7 @@ __declspec(dllimport) void SysFreeString_1412969F0(wchar_t*);
 int CopyWide_1411C0BC8(wchar_t*, unsigned long long, const wchar_t*, unsigned long long);
 }
 
-// @decomp va=0x14039dc40 symbol=UpdateCandidates_14039DC40 status=matched name=sub_14039dc40 subsys=files_and_rpak
+// @decomp va=0x14039dc40 symbol=UpdateCandidates_14039DC40 status=cleaned name=UpdateCandidates subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void UpdateCandidates_14039DC40(Store* store, CandidateList* list)
 {
     unsigned initial;

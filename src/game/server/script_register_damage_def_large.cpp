@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Registers server script functions for damage definition queries.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -73,7 +74,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x140c38d80 symbol=Script_RegisterDamageDefFunctions status=matched name=sub_140c38d80 subsys=server_and_world
+// @decomp va=0x140c38d80 symbol=Script_RegisterDamageDefFunctions status=cleaned name=Script_RegisterDamageDefFunctions subsys=server_and_world
 extern "C" void Script_RegisterDamageDefFunctions()
 {
     using namespace DamageDefScript;

@@ -1,3 +1,5 @@
+// Source Engine: BSP lump write and file load helpers managing header lump metadata and I/O errors.
+
 #include "tier0/platform.h"
 
 namespace
@@ -47,7 +49,7 @@ extern "C" void* Open_1401E0E00(const char*);
 extern "C" void Error_140464C60(const char*);
 extern "C" void Pad_1401DBE30(void*, int, s64);
 
-// @decomp va=0x1401dec90 symbol=BSP_WriteLump status=matched name=sub_1401dec90 subsys=engine_core
+// @decomp va=0x1401dec90 symbol=BSP_WriteLump status=cleaned name=BSP_WriteLump subsys=engine_core
 extern "C" DECOMP_NOINLINE void BSP_WriteLump(int index, const void* bytes, int size)
 {
     g_lumpStatus_148185290[index] = 0;
@@ -65,7 +67,7 @@ extern "C" DECOMP_NOINLINE void BSP_WriteLump(int index, const void* bytes, int 
     Pad_1401DBE30(file, 4, g_fs_14B35CC68->methods->tell(g_fs_14B35CC68, file));
 }
 
-// @decomp va=0x1401e0fa0 symbol=BSP_LoadFile status=matched name=sub_1401e0fa0 subsys=engine_core
+// @decomp va=0x1401e0fa0 symbol=BSP_LoadFile status=cleaned name=BSP_LoadFile subsys=engine_core
 extern "C" DECOMP_NOINLINE int BSP_LoadFile(const char* path)
 {
     void* file = Open_1401E0E00(path);

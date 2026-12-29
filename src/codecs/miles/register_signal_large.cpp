@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script VM: registers named script signal descriptors.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -53,7 +54,7 @@ static FORCEINLINE void PushKey(VM* vm, const Value& key, Value& source)
 }
 }
 
-// @decomp va=0x14104cf20 symbol=Miles_RegisterSignal_14104CF20 status=matched name=sub_14104cf20 subsys=audio_and_miles
+// @decomp va=0x14104cf20 symbol=Miles_RegisterSignal_14104CF20 status=cleaned name=Miles_RegisterSignal subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE bool Miles_RegisterSignal_14104CF20(VM* vm, Object* object, const Value* key)
 {
     Value temp;

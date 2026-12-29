@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server script bindings updating player vectors, testing flags, and setting strings.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -47,7 +48,7 @@ extern "C" u8* ResolveEntity_141056980(VM*, Value*, void*);
 }
 using namespace PlayerScriptFields;
 
-// @decomp va=0x140d1be40 symbol=SQ_GetUpdatedVector_140D1BE40 status=matched name=sub_140d1be40 subsys=server_and_world
+// @decomp va=0x140d1be40 symbol=SQ_GetUpdatedVector_140D1BE40 status=cleaned name=SQ_GetUpdatedVector_140D1BE40 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetUpdatedVector_140D1BE40(VM* vm)
 {
     u8* receiver;
@@ -60,7 +61,7 @@ extern "C" DECOMP_NOINLINE int SQ_GetUpdatedVector_140D1BE40(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140d1c520 symbol=SQ_GetUpdatedVector_140D1C520 status=matched name=sub_140d1c520 subsys=server_and_world
+// @decomp va=0x140d1c520 symbol=SQ_GetUpdatedVector_140D1C520 status=cleaned name=SQ_GetUpdatedVector_140D1C520 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetUpdatedVector_140D1C520(VM* vm)
 {
     u8* receiver;
@@ -73,7 +74,7 @@ extern "C" DECOMP_NOINLINE int SQ_GetUpdatedVector_140D1C520(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e63060 symbol=SQ_TestPlayerFlag_140E63060 status=matched name=sub_140e63060 subsys=server_and_world
+// @decomp va=0x140e63060 symbol=SQ_TestPlayerFlag_140E63060 status=cleaned name=SQ_TestPlayerFlag_140E63060 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_TestPlayerFlag_140E63060(VM* vm)
 {
     Value arg = vm->args[1];
@@ -83,7 +84,7 @@ extern "C" DECOMP_NOINLINE int SQ_TestPlayerFlag_140E63060(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e63160 symbol=SQ_TestPlayerFlag_140E63160 status=matched name=sub_140e63160 subsys=server_and_world
+// @decomp va=0x140e63160 symbol=SQ_TestPlayerFlag_140E63160 status=cleaned name=SQ_TestPlayerFlag_140E63160 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_TestPlayerFlag_140E63160(VM* vm)
 {
     Value arg = vm->args[1];
@@ -93,7 +94,7 @@ extern "C" DECOMP_NOINLINE int SQ_TestPlayerFlag_140E63160(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e75ac0 symbol=SQ_SetPlayerString_140E75AC0 status=matched name=sub_140e75ac0 subsys=server_and_world
+// @decomp va=0x140e75ac0 symbol=SQ_SetPlayerString_140E75AC0 status=cleaned name=SQ_SetPlayerString_140E75AC0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetPlayerString_140E75AC0(VM* vm)
 {
     u8* receiver;
@@ -110,7 +111,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetPlayerString_140E75AC0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e75ff0 symbol=SQ_SetPlayerString_140E75FF0 status=matched name=sub_140e75ff0 subsys=server_and_world
+// @decomp va=0x140e75ff0 symbol=SQ_SetPlayerString_140E75FF0 status=cleaned name=SQ_SetPlayerString_140E75FF0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetPlayerString_140E75FF0(VM* vm)
 {
     u8* receiver;

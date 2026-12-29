@@ -1,3 +1,4 @@
+// Server AI contact deletion and score update helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -62,7 +63,7 @@ struct Memory
 }
 using namespace AIContactUpdate;
 
-// @decomp va=0x140f02f10 symbol=AI_DeleteContacts_140F02F10 status=matched name=sub_140f02f10 subsys=ai_and_nav
+// @decomp va=0x140f02f10 symbol=AI_DeleteContacts_140F02F10 status=cleaned name=AI_DeleteContacts subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_DeleteContacts_140F02F10(Memory* self)
 {
     for (byte i = self->first(self->contacts.root); i != 0xff; i = self->next(i))
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE void AI_DeleteContacts_140F02F10(Memory* self)
     Clear_140F35B90(&self->contacts);
 }
 
-// @decomp va=0x140f03250 symbol=AI_UpdateContactScores_140F03250 status=matched name=sub_140f03250 subsys=ai_and_nav
+// @decomp va=0x140f03250 symbol=AI_UpdateContactScores_140F03250 status=cleaned name=AI_UpdateContactScores subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_UpdateContactScores_140F03250(Memory* self, const Limits* limits, float dt)
 {
     for (byte i = self->first(self->contacts.root); i != 0xff; i = self->next(i))

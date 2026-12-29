@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine audio/script layer: registers Miles sound emission script bindings.
 #include "tier0/platform.h"
 
 namespace AudioScript
@@ -87,7 +88,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x141042340 symbol=Miles_RegisterSoundFunctions_141042340 status=matched name=sub_141042340 subsys=audio_and_miles
+// @decomp va=0x141042340 symbol=Miles_RegisterSoundFunctions_141042340 status=cleaned name=Miles_RegisterSoundFunctions subsys=audio_and_miles
 extern "C" __declspec(noinline) void Miles_RegisterSoundFunctions_141042340()
 {
     using namespace AudioScript;

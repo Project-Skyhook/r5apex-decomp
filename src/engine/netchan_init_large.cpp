@@ -1,3 +1,5 @@
+// Source Engine: CNetChan constructor initializing reliable, unreliable, and voice streams and SRW locks.
+
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -96,7 +98,7 @@ struct Channel
 static_assert(offsetof(Channel, addressType) == 0x1ab0, "Channel address");
 }
 
-// @decomp va=0x14025f350 symbol=InitNetChannel_14025F350 status=matched name=CNetChan::CNetChan subsys=engine_core
+// @decomp va=0x14025f350 symbol=InitNetChannel_14025F350 status=cleaned name=CNetChan::CNetChan subsys=engine_core
 extern "C" DECOMP_NOINLINE Channel* InitNetChannel_14025F350(Channel* c)
 {
     c->reliable.Init();

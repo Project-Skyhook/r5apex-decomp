@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script compiler: parses relational comparison expressions.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -43,7 +44,7 @@ static FORCEINLINE Node* Compare(Parser* parser, Node* left, Node* node, int op)
 }
 }
 
-// @decomp va=0x141071380 symbol=Miles_ParseComparison_141071380 status=matched name=sub_141071380 subsys=audio_and_miles
+// @decomp va=0x141071380 symbol=Miles_ParseComparison_141071380 status=cleaned name=Miles_ParseComparison subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* Miles_ParseComparison_141071380(Parser* parser)
 {
     Node* left = Shift_141071650(parser);

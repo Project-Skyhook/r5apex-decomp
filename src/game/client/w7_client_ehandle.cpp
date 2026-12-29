@@ -280,7 +280,7 @@ extern "C" void* CEntity_GetTarget2c84(CEntityWith2c7c* pThis)
 {
     if (!pThis->m_bFlag2c7c && pThis->m_nCount2c90 <= 0)
     {
-        WarnInvalidHandle_W7("invalid state");
+        WarnInvalidHandle_W7("CPlayer::PlayerMelee_GetAttackHitEntity: Called while not in a melee attack");
         return nullptr;
     }
     return ResolveHandle(pThis->m_hEntity2c84);

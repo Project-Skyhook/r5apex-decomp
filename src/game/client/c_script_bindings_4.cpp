@@ -2898,7 +2898,7 @@ DECOMP_NOINLINE s32 SQ_Client4_get_bool_global_7ab2f0(SQVM_CSB4* vm)
 // @decomp va=0x1407ab710 symbol=SQ_Client4_gen_vcall_7ab710 status=cleaned name=sub_1407ab710 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7ab710(SQVM_CSB4* vm)
 {
-    g_pIClientIf4_3->Vf_b8("cmd");
+    g_pIClientIf4_3->Vf_b8("savePlayerConfig");
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2922,14 +2922,14 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7acaf0(SQVM_CSB4* vm)
 // @decomp va=0x1407acc30 symbol=SQ_Client4_gen_vcall_7acc30 status=cleaned name=sub_1407acc30 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7acc30(SQVM_CSB4* vm)
 {
-    g_pIClientIf4_3->Vf_b8("cmd");
+    g_pIClientIf4_3->Vf_b8("matchmake_cancel");
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
 // @decomp va=0x1407acc80 symbol=SQ_Client4_gen_vcall_7acc80 status=cleaned name=sub_1407acc80 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7acc80(SQVM_CSB4* vm)
 {
-    g_pIClientIf4_3->Vf_b8("cmd");
+    g_pIClientIf4_3->Vf_b8("matchmake");
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2999,7 +2999,7 @@ DECOMP_NOINLINE s32 SQ_Client4_idx_check_ifvoid_7ae9e0(SQVM_CSB4* vm)
 {
     u32 idx = (u32)SQ_ArgToInt_CSB4(&vm->m_pStackBase[1]);
     if (idx > 9u)
-        SQ_ScriptError_CSB4("index %d out of range (max %d)", (s32)idx, 9);
+        SQ_ScriptError_CSB4("Bink channel %i invalid. ID must be in the range 0 - %u\n", (s32)idx, 9);
     else
         g_pIClientIf4_9->Vf_a0((s32)idx);
     return SQ_CheckErr_CSB4(vm, 0);
@@ -3010,7 +3010,7 @@ DECOMP_NOINLINE s32 SQ_Client4_idx_check_ifvoid_7aea60(SQVM_CSB4* vm)
 {
     u32 idx = (u32)SQ_ArgToInt_CSB4(&vm->m_pStackBase[1]);
     if (idx > 9u)
-        SQ_ScriptError_CSB4("index %d out of range (max %d)", (s32)idx, 9);
+        SQ_ScriptError_CSB4("Bink channel %i invalid. ID must be in the range 0 - %u\n", (s32)idx, 9);
     else
         g_pIClientIf4_9->Vf_98((s32)idx);
     return SQ_CheckErr_CSB4(vm, 0);
@@ -3021,7 +3021,7 @@ DECOMP_NOINLINE s32 SQ_Client4_idx_check_ifvoid_7aeb30(SQVM_CSB4* vm)
 {
     u32 idx = (u32)SQ_ArgToInt_CSB4(&vm->m_pStackBase[1]);
     if (idx > 9u)
-        SQ_ScriptError_CSB4("index %d out of range (max %d)", (s32)idx, 9);
+        SQ_ScriptError_CSB4("Bink channel %i invalid. ID must be in the range 0 - %u\n", (s32)idx, 9);
     else
         g_pIClientIf4_9->Vf_90((s32)idx);
     return SQ_CheckErr_CSB4(vm, 0);

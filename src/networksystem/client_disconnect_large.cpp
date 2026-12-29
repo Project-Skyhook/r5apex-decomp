@@ -1,3 +1,4 @@
+// Source Engine networksystem: disconnects a CClient slot and releases connection state.
 #include "tier0/platform.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -56,7 +57,7 @@ extern "C" void Clear_140302FD0(Client*);
 extern "C" void ForgetAccount_14030DA40(Server*, int);
 extern "C" void Reset_140263730(void*);
 
-// @decomp va=0x1403049c0 symbol=Client_Disconnect_1403049C0 status=matched name=CClient::Disconnect subsys=network
+// @decomp va=0x1403049c0 symbol=Client_Disconnect_1403049C0 status=cleaned name=CClient::Disconnect subsys=network
 extern "C" DECOMP_NOINLINE void Client_Disconnect_1403049C0(Client* client, int reason, const char* format, ...)
 {
     if (!client->signonState)

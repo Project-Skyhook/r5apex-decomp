@@ -1,3 +1,4 @@
+// Source Engine networksystem: builds lookup indexes for persistence definitions.
 #include "tier0/platform.h"
 
 namespace PersistenceIndex
@@ -49,7 +50,7 @@ extern "C" void Error_140464C60(const char*, ...);
 }
 using namespace PersistenceIndex;
 
-// @decomp va=0x14035e6b0 symbol=BuildIndexes_14035E6B0 status=matched name=BuildIndexes subsys=network
+// @decomp va=0x14035e6b0 symbol=BuildIndexes_14035E6B0 status=cleaned name=BuildIndexes subsys=network
 extern "C" DECOMP_NOINLINE bool BuildIndexes_14035E6B0(Schema* schema, Definition* definition, size_t base, Field** path, size_t depth, size_t limit)
 {
     for (size_t i = 0; i < definition->count; ++i)

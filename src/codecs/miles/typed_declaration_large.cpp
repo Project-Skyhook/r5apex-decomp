@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script compiler: parses typed variable and parameter declarations.
 #include "tier0/platform.h"
 
 
@@ -52,7 +53,7 @@ extern "C" void ParseDefinition_14106D9B0(Parser*, int, int, bool);
 extern "C" void ParseVariable_14106C170(Parser*, Type*, int, bool);
 }
 
-// @decomp va=0x141076200 symbol=Miles_ParseDeclaration_141076200 status=matched name=sub_141076200 subsys=audio_and_miles
+// @decomp va=0x141076200 symbol=Miles_ParseDeclaration_141076200 status=cleaned name=Miles_ParseDeclaration subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_ParseDeclaration_141076200(Parser* parser)
 {
     int token = parser->token;

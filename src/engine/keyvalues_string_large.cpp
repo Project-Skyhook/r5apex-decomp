@@ -1,3 +1,5 @@
+// Source Engine: KeyValues constructors/initializers attaching one or two string child fields.
+
 #include "tier0/platform.h"
 
 namespace KeyValuePair
@@ -66,7 +68,7 @@ static FORCEINLINE void SetField(Key* key, const char* field, const char* value)
         SetString_140474FD0(child, value);
 }
 
-// @decomp va=0x140472dc0 symbol=InitKeyValueString_140472DC0 status=matched name=sub_140472dc0 subsys=engine_core
+// @decomp va=0x140472dc0 symbol=InitKeyValueString_140472DC0 status=cleaned name=InitKeyValueString_140472DC0 subsys=engine_core
 extern "C" DECOMP_NOINLINE Key* InitKeyValueString_140472DC0(Key* key, const char* name, const char* field, const char* value)
 {
     key->Init(name);
@@ -74,7 +76,7 @@ extern "C" DECOMP_NOINLINE Key* InitKeyValueString_140472DC0(Key* key, const cha
     return key;
 }
 
-// @decomp va=0x140473060 symbol=InitKeyValueString_140473060 status=matched name=sub_140473060 subsys=engine_core
+// @decomp va=0x140473060 symbol=InitKeyValueString_140473060 status=cleaned name=InitKeyValueString_140473060 subsys=engine_core
 extern "C" DECOMP_NOINLINE Key* InitKeyValueString_140473060(Key* key, const char* name, const char* field, const char* value, const char* second, const char* other)
 {
     key->Init(name);

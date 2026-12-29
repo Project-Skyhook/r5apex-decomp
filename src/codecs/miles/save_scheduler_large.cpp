@@ -1,3 +1,4 @@
+// Source Engine codecs/miles runtime: serializes/saves script scheduler state.
 #include <string.h>
 
 namespace
@@ -148,7 +149,7 @@ extern "C" char* g_SaveBase_1660AB2F0;
 extern "C" void WriteScheduler_141050130(Scheduler*, char*, char**, int);
 }
 
-// @decomp va=0x141050840 symbol=Miles_SaveScheduler_141050840 status=matched name=sub_141050840 subsys=audio_and_miles
+// @decomp va=0x141050840 symbol=Miles_SaveScheduler_141050840 status=cleaned name=Miles_SaveScheduler subsys=audio_and_miles
 extern "C" __declspec(noinline) void Miles_SaveScheduler_141050840(char** output, Thread* vm)
 {
     g_Saving_1660AB300 = true;

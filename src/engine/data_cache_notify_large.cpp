@@ -1,3 +1,5 @@
+// Source Engine: CDataCacheSection discard notification dispatch and CDataCache::RemoveSection.
+
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -70,7 +72,7 @@ struct Cache
 
 extern "C" int FindSection_1401F83C0(Cache*, const char*);
 
-// @decomp va=0x1401f70b0 symbol=NotifyDiscard_1401F70B0 status=matched name=sub_1401f70b0 subsys=engine_core
+// @decomp va=0x1401f70b0 symbol=NotifyDiscard_1401F70B0 status=cleaned name=CDataCacheSection::NotifyDiscard subsys=engine_core
 extern "C" DECOMP_NOINLINE bool NotifyDiscard_1401F70B0(Section* self, Resource* resource, int reason)
 {
     if (resource)
@@ -100,7 +102,7 @@ extern "C" DECOMP_NOINLINE bool NotifyDiscard_1401F70B0(Section* self, Resource*
     return false;
 }
 
-// @decomp va=0x1401f75b0 symbol=DataCache_RemoveSection status=matched name=CDataCache::vfunc_11 subsys=engine_core
+// @decomp va=0x1401f75b0 symbol=DataCache_RemoveSection status=cleaned name=CDataCache::RemoveSection subsys=engine_core
 extern "C" DECOMP_NOINLINE void DataCache_RemoveSection(Cache* self, const char* name, bool flush)
 {
     int i = FindSection_1401F83C0(self, name);

@@ -1493,7 +1493,7 @@ void CockpitLights_SetIntensityHud2(u8* self, float flVal)
 {
     if (0.0f > flVal || flVal > 1.0f)
     {
-        HudError_Hud2("CockpitLights intensity out of range: %f", (double)flVal);
+        HudError_Hud2("Self illum scale (%f) needs to be between 0 and 1.\n", (double)flVal);
         return;
     }
     (*(ICockpitMatHud2**)(self + 0x20))->SetFloatParam3b8(*(u16*)(self + 8), flVal);

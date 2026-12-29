@@ -1,3 +1,4 @@
+// Server script bindings for RandomInt and integer range sampling.
 #include "vscript/script_instance.h"
 
 namespace ServerRandom
@@ -30,7 +31,7 @@ static FORCEINLINE int ReadInteger(const Value& arg)
 
 using namespace ServerRandom;
 
-// @decomp va=0x140c80d70 symbol=SQ_RandomInt_140C80D70 status=matched name=sub_140c80d70 subsys=server_and_world
+// @decomp va=0x140c80d70 symbol=SQ_RandomInt_140C80D70 status=cleaned name=SQ_RandomInt subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_RandomInt_140C80D70(VM* vm)
 {
     int low = 0;
@@ -50,7 +51,7 @@ extern "C" DECOMP_NOINLINE int SQ_RandomInt_140C80D70(VM* vm)
     return Finish(vm, result);
 }
 
-// @decomp va=0x140c80e20 symbol=SQ_RandomIntRange_140C80E20 status=matched name=sub_140c80e20 subsys=server_and_world
+// @decomp va=0x140c80e20 symbol=SQ_RandomIntRange_140C80E20 status=cleaned name=SQ_RandomIntRange subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_RandomIntRange_140C80E20(VM* vm)
 {
     int low = ReadInteger(vm->args[1]);
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE int SQ_RandomIntRange_140C80E20(VM* vm)
     return Finish(vm, result);
 }
 
-// @decomp va=0x140c80f00 symbol=SQ_RandomIntRangeInclusive_140C80F00 status=matched name=sub_140c80f00 subsys=server_and_world
+// @decomp va=0x140c80f00 symbol=SQ_RandomIntRangeInclusive_140C80F00 status=cleaned name=SQ_RandomIntRangeInclusive subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_RandomIntRangeInclusive_140C80F00(VM* vm)
 {
     int low = ReadInteger(vm->args[1]);

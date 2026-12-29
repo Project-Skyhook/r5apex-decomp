@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_ScriptMoverTrainNode.
 #include "tier0/platform.h"
 
 namespace Send_DT_ScriptMoverTrainNode
@@ -152,7 +153,7 @@ extern "C" Table SendTable_14238A860;
 }
 using namespace Send_DT_ScriptMoverTrainNode;
 
-// @decomp va=0x140c2d400 symbol=SendInit_DT_ScriptMoverTrainNode status=matched name=sub_140c2d400 subsys=server_and_world
+// @decomp va=0x140c2d400 symbol=SendInit_DT_ScriptMoverTrainNode status=cleaned name=DT_ScriptMoverTrainNode::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_ScriptMoverTrainNode()
 {
     static Property props[] = {

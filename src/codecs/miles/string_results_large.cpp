@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script VM: formats script errors and pushes string results.
 #include "tier0/platform.h"
 
 
@@ -12,7 +13,7 @@ extern "C" RefCounted* SQ_InternString_140B34C60(void*, const char*, int);
 extern "C" const char Text_1415B5C54[];
 }
 
-// @decomp va=0x141057610 symbol=Miles_SetScriptError_141057610 status=matched name=sub_141057610 subsys=audio_and_miles
+// @decomp va=0x141057610 symbol=Miles_SetScriptError_141057610 status=cleaned name=Miles_SetScriptError subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE bool Miles_SetScriptError_141057610(Script* script, const char* text)
 {
     SharedState* shared = script->vm->shared;
@@ -36,7 +37,7 @@ extern "C" DECOMP_NOINLINE bool Miles_SetScriptError_141057610(Script* script, c
     return true;
 }
 
-// @decomp va=0x141060b50 symbol=Miles_PushText_141060B50 status=matched name=sub_141060b50 subsys=audio_and_miles
+// @decomp va=0x141060b50 symbol=Miles_PushText_141060B50 status=cleaned name=Miles_PushText subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_PushText_141060B50(VM* vm)
 {
     SharedState* shared = vm->shared;
@@ -57,7 +58,7 @@ extern "C" DECOMP_NOINLINE int Miles_PushText_141060B50(VM* vm)
     return 1;
 }
 
-// @decomp va=0x1410651e0 symbol=Miles_RaiseError_1410651E0 status=matched name=sub_1410651e0 subsys=audio_and_miles
+// @decomp va=0x1410651e0 symbol=Miles_RaiseError_1410651E0 status=cleaned name=Miles_RaiseError subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_RaiseError_1410651E0(VM* vm, const char* text)
 {
     SharedState* shared = vm->shared;

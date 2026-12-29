@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script compiler: parses unary and binary call expressions.
 #include "tier0/platform.h"
 
 
@@ -39,7 +40,7 @@ static FORCEINLINE void Expect(Parser* parser, int token)
 }
 }
 
-// @decomp va=0x141077980 symbol=Miles_ParseUnaryCall_141077980 status=matched name=sub_141077980 subsys=audio_and_miles
+// @decomp va=0x141077980 symbol=Miles_ParseUnaryCall_141077980 status=cleaned name=Miles_ParseUnaryCall subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* Miles_ParseUnaryCall_141077980(Parser* parser, int kind)
 {
     Node* node = NewNode_141087610(parser->arena, 3, 1);
@@ -52,7 +53,7 @@ extern "C" DECOMP_NOINLINE Node* Miles_ParseUnaryCall_141077980(Parser* parser, 
     return node;
 }
 
-// @decomp va=0x141077a80 symbol=Miles_ParseBinaryCall_141077A80 status=matched name=sub_141077a80 subsys=audio_and_miles
+// @decomp va=0x141077a80 symbol=Miles_ParseBinaryCall_141077A80 status=cleaned name=Miles_ParseBinaryCall subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* Miles_ParseBinaryCall_141077A80(Parser* parser, int kind)
 {
     Node* node = NewNode_141087610(parser->arena, 3, 2);

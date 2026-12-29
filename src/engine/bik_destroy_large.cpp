@@ -1,3 +1,5 @@
+// Source Engine: Destroys a Bink movie instance, deleting locks and releasing materials/textures.
+
 #include "tier0/platform.h"
 #include <windows.h>
 
@@ -56,7 +58,7 @@ static FORCEINLINE void ReleaseMovieTexture(Texture *&texture)
     }
 }
 
-// @decomp va=0x1402adad0 symbol=Movie_Destroy_1402ADAD0 status=matched name=sub_1402adad0 subsys=engine_core
+// @decomp va=0x1402adad0 symbol=Movie_Destroy_1402ADAD0 status=cleaned name=Movie_Destroy_1402ADAD0 subsys=engine_core
 extern "C" DECOMP_NOINLINE Movie * Movie_Destroy_1402ADAD0(Movie *movie)
 {
     DeleteCriticalSection(&movie->audioLock);

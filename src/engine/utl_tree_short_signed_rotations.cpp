@@ -1,3 +1,5 @@
+// Source Engine: CUtlRBTree<s16, 24> left and right tree rotation helpers.
+
 #include <intrin.h>
 #include "tier1/utl_tree_short.h"
 
@@ -7,7 +9,7 @@ using Node = RBNode<s16, 24>;
 
 extern "C" Node* TreeLinks_1401EEC70(Tree*, s16);
 
-// @decomp va=0x1401ef1e0 symbol=RotateLeft_1401EF1E0 status=matched name=sub_1401ef1e0 subsys=engine_core
+// @decomp va=0x1401ef1e0 symbol=RotateLeft_1401EF1E0 status=cleaned name=RotateLeft_1401EF1E0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void RotateLeft_1401EF1E0(Tree* self, s16 elem)
 {
     u16 child = static_cast<u16>(TreeLinks_1401EEC70(self, elem)->m_Right);
@@ -49,7 +51,7 @@ extern "C" DECOMP_NOINLINE void RotateLeft_1401EF1E0(Tree* self, s16 elem)
         self->m_pElements[elem].m_Parent = child;
 }
 
-// @decomp va=0x1401ef320 symbol=RotateRight_1401EF320 status=matched name=sub_1401ef320 subsys=engine_core
+// @decomp va=0x1401ef320 symbol=RotateRight_1401EF320 status=cleaned name=RotateRight_1401EF320 subsys=engine_core
 extern "C" DECOMP_NOINLINE void RotateRight_1401EF320(Tree* self, s16 elem)
 {
     u16 child = static_cast<u16>(TreeLinks_1401EEC70(self, elem)->m_Left);

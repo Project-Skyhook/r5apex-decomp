@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine audio/script layer: registers SmartAmmo custom fraction source script bindings.
 #include "tier0/platform.h"
 
 namespace AudioScript
@@ -49,7 +50,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x1410464a0 symbol=Miles_RegisterSmartAmmo_1410464A0 status=matched name=sub_1410464a0 subsys=audio_and_miles
+// @decomp va=0x1410464a0 symbol=Miles_RegisterSmartAmmo_1410464A0 status=cleaned name=Miles_RegisterSmartAmmo subsys=audio_and_miles
 extern "C" __declspec(noinline) void Miles_RegisterSmartAmmo_1410464A0()
 {
     using namespace AudioScript;

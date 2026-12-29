@@ -1,3 +1,5 @@
+// Source Engine: CBik::PurgeMovies tears down all loaded movie slots and audio track state.
+
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <windows.h>
@@ -116,7 +118,7 @@ extern "C" void PurgeTracks_1402B2C60(u16 **);
 extern "C" void WaitForWrite_1404630A0(volatile long *);
 extern "C" void ClearStorage_140480600(void *);
 
-// @decomp va=0x1402b1780 symbol=CBik_PurgeMovies_1402B1780 status=matched name=CBik::vfunc_28 subsys=engine_core
+// @decomp va=0x1402b1780 symbol=CBik_PurgeMovies_1402B1780 status=cleaned name=CBik::PurgeMovies subsys=engine_core
 extern "C" DECOMP_NOINLINE void CBik_PurgeMovies_1402B1780(MovieLibrary *self)
 {
     for (int i = 0; i < 10; ++i)

@@ -1,3 +1,5 @@
+// Source Engine: Reads per-player config files (up to 16 KB) and submits commands to the console.
+
 #include "tier0/platform.h"
 
 namespace
@@ -30,7 +32,7 @@ extern "C" FileSystem* g_files_14171A598;
 extern "C" bool GetConfigPath_140C93ED0(char*, int, int);
 extern "C" void SubmitConfig_14020DE80(const char*);
 
-// @decomp va=0x14022fea0 symbol=ReadPlayerConfig_14022FEA0 status=matched name=sub_14022fea0 subsys=engine_core
+// @decomp va=0x14022fea0 symbol=ReadPlayerConfig_14022FEA0 status=cleaned name=ReadPlayerConfig_14022FEA0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ReadPlayerConfig_14022FEA0(int player)
 {
     char path[1024];

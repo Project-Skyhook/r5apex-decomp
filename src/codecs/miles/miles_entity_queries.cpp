@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script bridge: reads named float properties from entity instances.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -21,19 +22,19 @@ static FORCEINLINE int ReadNamedFloat(VM* vm, Method method)
     return Push(vm, arg);
 }
 
-// @decomp va=0x1410448d0 symbol=SQ_ReadNamedFloat_1410448D0 status=matched name=sub_1410448d0 subsys=audio_and_miles
+// @decomp va=0x1410448d0 symbol=SQ_ReadNamedFloat_1410448D0 status=cleaned name=SQ_ReadNamedFloat subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_ReadNamedFloat_1410448D0(VM* vm)
 {
     return ReadNamedFloat(vm, EntityMethod_141040110);
 }
 
-// @decomp va=0x1410449b0 symbol=SQ_ReadNamedFloat_1410449B0 status=matched name=sub_1410449b0 subsys=audio_and_miles
+// @decomp va=0x1410449b0 symbol=SQ_ReadNamedFloat_1410449B0 status=cleaned name=SQ_ReadNamedFloat subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_ReadNamedFloat_1410449B0(VM* vm)
 {
     return ReadNamedFloat(vm, EntityMethod_141040070);
 }
 
-// @decomp va=0x141044b90 symbol=SQ_ReadNamedFloat_141044B90 status=matched name=sub_141044b90 subsys=audio_and_miles
+// @decomp va=0x141044b90 symbol=SQ_ReadNamedFloat_141044B90 status=cleaned name=SQ_ReadNamedFloat subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_ReadNamedFloat_141044B90(VM* vm)
 {
     return ReadNamedFloat(vm, EntityMethod_14103FD20);

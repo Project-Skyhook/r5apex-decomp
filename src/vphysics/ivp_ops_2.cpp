@@ -3267,7 +3267,7 @@ extern "C" DECOMP_NOINLINE void* Phys2_QhullFacetCenter(B7_QhullFacet* pFacet)
     if (g_nB7QhullTrace >= 4)
     {
         s32 nVerts = B7_QhullSetSize(pFacet->m_pVerts40);
-        B7_QhullFprintf(g_pB7QhullLog, "qh_facetcenter: f%d %d %2.2g\n", pFacet->m_nId6C, nVerts, flD);
+        B7_QhullFprintf(g_pB7QhullLog, "qh_getcentrum: for f%d, %d vertices dist= %2.2g\n", pFacet->m_nId6C, nVerts, flD);
     }
     return pRes;
 }

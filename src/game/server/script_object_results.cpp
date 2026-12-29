@@ -1,3 +1,4 @@
+// Server script bindings returning object/handle query results.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -57,7 +58,7 @@ using namespace ScriptObject;
 
 extern "C" Variant* GetObject_140B61430(void*, Variant*);
 
-// @decomp va=0x140d144e0 symbol=ScriptReadObject_140D144E0 status=matched name=sub_140d144e0 subsys=server_and_world
+// @decomp va=0x140d144e0 symbol=ScriptReadObject_140D144E0 status=cleaned name=ScriptReadObject_140D144E0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptReadObject_140D144E0(VM* vm)
 {
     return Read<GetObject_140B61430>(vm);
@@ -65,7 +66,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadObject_140D144E0(VM* vm)
 
 extern "C" Variant* GetObject_140B612D0(void*, Variant*);
 
-// @decomp va=0x140d145b0 symbol=ScriptReadObject_140D145B0 status=matched name=sub_140d145b0 subsys=server_and_world
+// @decomp va=0x140d145b0 symbol=ScriptReadObject_140D145B0 status=cleaned name=ScriptReadObject_140D145B0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptReadObject_140D145B0(VM* vm)
 {
     return Read<GetObject_140B612D0>(vm);
@@ -73,7 +74,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadObject_140D145B0(VM* vm)
 
 extern "C" Variant* GetObject_140E0D2C0(void*, Variant*);
 
-// @decomp va=0x140e68030 symbol=ScriptReadObject_140E68030 status=matched name=sub_140e68030 subsys=server_and_world
+// @decomp va=0x140e68030 symbol=ScriptReadObject_140E68030 status=cleaned name=ScriptReadObject_140E68030 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptReadObject_140E68030(VM* vm)
 {
     return Read<GetObject_140E0D2C0>(vm);
@@ -81,7 +82,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadObject_140E68030(VM* vm)
 
 extern "C" Variant* GetObject_140BF6640(void*, Variant*);
 
-// @decomp va=0x140e70b00 symbol=ScriptReadObject_140E70B00 status=matched name=sub_140e70b00 subsys=server_and_world
+// @decomp va=0x140e70b00 symbol=ScriptReadObject_140E70B00 status=cleaned name=ScriptReadObject_140E70B00 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptReadObject_140E70B00(VM* vm)
 {
     return Read<GetObject_140BF6640>(vm);

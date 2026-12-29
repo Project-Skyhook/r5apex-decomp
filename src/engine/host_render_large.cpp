@@ -1,3 +1,5 @@
+// Source Engine: Host_RunFrame_Render updates frame rendering state and mat_picmip configuration.
+
 #include "tier0/platform.h"
 
 namespace
@@ -74,7 +76,7 @@ static FORCEINLINE void ClampRenderVar(RenderVar* var, int low, int high)
     g_adjusting_1696A9C70 = false;
 }
 
-// @decomp va=0x140231430 symbol=Host_RunFrame_Render_140231430 status=matched name=Host_RunFrame_Render subsys=engine_core
+// @decomp va=0x140231430 symbol=Host_RunFrame_Render_140231430 status=cleaned name=Host_RunFrame_Render subsys=engine_core
 extern "C" DECOMP_NOINLINE void Host_RunFrame_Render_140231430()
 {
     if (!g_picmip_1696A9C48)

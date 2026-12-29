@@ -1,4 +1,5 @@
 // @decomp-flags /std:c++17 /volatile:iso /d2SSAOptimizer-
+// Source Engine: Volatile-preserving copy assignment for EngineRecord headers and fixed lists.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ static FORCEINLINE void CopyFields(volatile T* dst, const volatile T* src)
 }
 }
 
-// @decomp va=0x140244650 symbol=EngineRecord_Assign status=matched name=sub_140244650 subsys=engine_core
+// @decomp va=0x140244650 symbol=EngineRecord_Assign status=cleaned name=EngineRecord_Assign subsys=engine_core
 extern "C" DECOMP_NOINLINE EngineRecord* EngineRecord_Assign(EngineRecord* dst, const EngineRecord* src)
 {
     CopyFields<7>(dst->header, src->header);

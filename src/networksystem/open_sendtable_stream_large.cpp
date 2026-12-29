@@ -1,3 +1,4 @@
+// Source Engine networksystem: opens the serialized sendtable data stream (cfg/client/st_data.bin).
 #include "tier0/platform.h"
 
 namespace SendTableStream
@@ -41,7 +42,7 @@ extern "C" FileSystem* g_FileSystem_14171A598;
 }
 using namespace SendTableStream;
 
-// @decomp va=0x1402bde30 symbol=OpenSendTableStream_1402BDE30 status=matched name=OpenSendTableStream subsys=network
+// @decomp va=0x1402bde30 symbol=OpenSendTableStream_1402BDE30 status=cleaned name=OpenSendTableStream subsys=network
 extern "C" DECOMP_NOINLINE void* OpenSendTableStream_1402BDE30(int* __restrict count, int* __restrict size, int* __restrict checksum)
 {
     *count = 0;

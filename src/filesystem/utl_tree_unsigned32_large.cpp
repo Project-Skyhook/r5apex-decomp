@@ -1,3 +1,4 @@
+// Source Engine filesystem: red-black tree left/right rotations for uint32-indexed maps.
 #include "tier1/utl_tree_ops.h"
 
 namespace
@@ -9,7 +10,7 @@ constexpr Index Invalid = ~Index(0);
 extern "C" Node* TreeLinks_1403A6D90(Tree*, Index);
 }
 
-// @decomp va=0x1403a7420 symbol=RotateLeft_1403A7420 status=matched name=sub_1403a7420 subsys=files_and_rpak
+// @decomp va=0x1403a7420 symbol=RotateLeft_1403A7420 status=cleaned name=RotateLeft subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void RotateLeft_1403A7420(Tree* tree, Index elem)
 {
     Index pivot = TreeLinks_1403A6D90(tree, elem)->m_Right;
@@ -41,7 +42,7 @@ extern "C" DECOMP_NOINLINE void RotateLeft_1403A7420(Tree* tree, Index elem)
         tree->m_pElements[elem].m_Parent = pivot;
 }
 
-// @decomp va=0x1403a7540 symbol=RotateRight_1403A7540 status=matched name=sub_1403a7540 subsys=files_and_rpak
+// @decomp va=0x1403a7540 symbol=RotateRight_1403A7540 status=cleaned name=RotateRight subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void RotateRight_1403A7540(Tree* tree, Index elem)
 {
     Index pivot = TreeLinks_1403A6D90(tree, elem)->m_Left;

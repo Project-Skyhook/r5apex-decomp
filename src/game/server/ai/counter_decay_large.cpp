@@ -1,3 +1,4 @@
+// Server AI counter decay loop halving tracked entry counters.
 #include "tier0/platform.h"
 
 struct AICounters
@@ -6,7 +7,7 @@ struct AICounters
     int counts[3];
 };
 
-// @decomp va=0x140f32370 symbol=DecayCounters_140F32370 status=matched name=sub_140f32370 subsys=ai_and_nav
+// @decomp va=0x140f32370 symbol=DecayCounters_140F32370 status=cleaned name=DecayCounters subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void DecayCounters_140F32370(AICounters*** entries)
 {
     if (!*entries)

@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_AmbientGeneric.
 #include "tier0/platform.h"
 
 namespace Send_DT_AmbientGeneric
@@ -152,7 +153,7 @@ extern "C" Table SendTable_14239ED30;
 }
 using namespace Send_DT_AmbientGeneric;
 
-// @decomp va=0x140cbcd10 symbol=SendInit_DT_AmbientGeneric status=matched name=sub_140cbcd10 subsys=server_and_world
+// @decomp va=0x140cbcd10 symbol=SendInit_DT_AmbientGeneric status=cleaned name=DT_AmbientGeneric::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_AmbientGeneric()
 {
     static Property props[] = {

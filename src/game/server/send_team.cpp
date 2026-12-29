@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_Team.
 #include "tier0/platform.h"
 
 namespace Send_DT_Team
@@ -163,7 +164,7 @@ extern "C" Table SendTable_1427A56F0;
 }
 using namespace Send_DT_Team;
 
-// @decomp va=0x140e120a0 symbol=SendInit_DT_Team status=matched name=sub_140e120a0 subsys=server_and_world
+// @decomp va=0x140e120a0 symbol=SendInit_DT_Team status=cleaned name=DT_Team::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_Team()
 {
     static Property props[] = {

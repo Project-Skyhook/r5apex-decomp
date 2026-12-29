@@ -1,3 +1,5 @@
+// Source Engine: CDataCacheSection capacity/add operations and CDataManager resource release.
+
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -131,7 +133,7 @@ FORCEINLINE Record* AllocateRecord(size_t bytes)
 }
 }
 
-// @decomp va=0x1401f6140 symbol=DataCacheSection_EnsureCapacity status=matched name=CDataCacheSection::vfunc_5 subsys=engine_core
+// @decomp va=0x1401f6140 symbol=DataCacheSection_EnsureCapacity status=cleaned name=CDataCacheSection::EnsureCapacity subsys=engine_core
 extern "C" DECOMP_NOINLINE void DataCacheSection_EnsureCapacity(Section* self, u64 bytes)
 {
     if (self->maxCount != ~u64(0) || self->maxBytes != ~u64(0))
@@ -155,7 +157,7 @@ extern "C" DECOMP_NOINLINE void DataCacheSection_EnsureCapacity(Section* self, u
     EnsureCapacity_140471810(self->manager->pad + 8, bytes);
 }
 
-// @decomp va=0x1401f6280 symbol=DataCacheSection_Add status=matched name=CDataCacheSection::vfunc_19 subsys=engine_core
+// @decomp va=0x1401f6280 symbol=DataCacheSection_Add status=cleaned name=CDataCacheSection::Add subsys=engine_core
 extern "C" DECOMP_NOINLINE bool DataCacheSection_Add(Section* self, u64 id, void* data, u64 bytes, int flags, u64* out)
 {
     self->methods->ensure(self, bytes, 1);
@@ -193,7 +195,7 @@ extern "C" DECOMP_NOINLINE bool DataCacheSection_Add(Section* self, u64 id, void
     return true;
 }
 
-// @decomp va=0x1401f8530 symbol=DataManager_Release status=matched name=CDataManager::vfunc_4 subsys=engine_core
+// @decomp va=0x1401f8530 symbol=DataManager_Release status=cleaned name=CDataManager::Release subsys=engine_core
 extern "C" DECOMP_NOINLINE void DataManager_Release(Manager*, Record* record)
 {
     Section* self = record->section;

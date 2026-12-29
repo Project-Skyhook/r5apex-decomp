@@ -2091,7 +2091,7 @@ vgui::NavCombo3* CBuildModeNavCombo_Ctor(vgui::NavCombo3* self, void* parent, vo
 void Panel_PostTwoArgMsgInt1(void* self, int a1, int a2) {
     void* kv = ((vgui::IKeyValuesAllocFree3*)&g_KVHolderCtrl3)->AllocKeyValuesMemory(0x50);
     if (kv) {
-        kv = KV_InitTwoInt3(kv, "MsgB", "k1", a1, "k2", a2);
+        kv = KV_InitTwoInt3(kv, "OnCursorMoved", "x", a1, "y", a2);
     }
     Panel_PostActionSignal3(self, kv);
 }
@@ -2100,7 +2100,7 @@ void Panel_PostTwoArgMsgInt1(void* self, int a1, int a2) {
 void Panel_PostTwoArgMsgInt2(void* self, int a1, int a2) {
     void* kv = ((vgui::IKeyValuesAllocFree3*)&g_KVHolderCtrl3)->AllocKeyValuesMemory(0x50);
     if (kv) {
-        kv = KV_InitTwoInt3(kv, "MsgC", "k1", a1, "k2", a2);
+        kv = KV_InitTwoInt3(kv, "JoystickMoved", "axis", a1, "value", a2);
     }
     Panel_PostActionSignal3(self, kv);
 }
@@ -2581,9 +2581,9 @@ int VGuiTree_GetItemTag(vgui::VGuiTree3* self, int itemIndex) {
 
 // @decomp va=0x14050bf30 symbol=TreeViewSub_Ctor status=cleaned name=TreeViewSub_Ctor subsys=vgui_and_input
 vgui::IVPanelOwner3* TreeViewSub_Ctor(vgui::IVPanelOwner3* self, void* parent) {
-    Panel_Ctor3(self, parent, "TreeViewSub");
+    Panel_Ctor3(self, parent, "MenuSeparator");
     *(void**)self = g_Vtbl_TreeViewSubCtor3;
-    INIT_VGUI_MAPS("TreeViewSub", "Panel", TreeViewSub_GetClassName3);
+    INIT_VGUI_MAPS("MenuSeparator", "Panel", TreeViewSub_GetClassName3);
     u32 f = *(volatile u32*)&self->m_nFlags98;
     f = (f & ~4u) | 0x18u;
     self->m_nFlags98 = f;
@@ -2611,19 +2611,19 @@ vgui::SchemeMgrCtor3* CSchemeManager_Ctor(vgui::SchemeMgrCtor3* self) {
 void PanelListPanel_GetSettings(vgui::PanelListSettings3* self, void* kv) {
     Panel_GetSettingsCtrl3(self, kv);
     bool b0 = self->m_b300;
-    vgui::KVValNode3* k0 = KV_FindKeyCtrl3(kv, "key0", true);
+    vgui::KVValNode3* k0 = KV_FindKeyCtrl3(kv, "showScrollBar", true);
     if (k0) {
         k0->m_iDataType28 = 2;
         k0->m_iVal = b0 ? 1 : 0;
     }
     bool b1 = self->m_b300;
-    vgui::KVValNode3* k1 = KV_FindKeyCtrl3(kv, "key1", true);
+    vgui::KVValNode3* k1 = KV_FindKeyCtrl3(kv, "allowMouseWheel", true);
     if (k1) {
         k1->m_iDataType28 = 2;
         k1->m_iVal = b1 ? 1 : 0;
     }
     bool b2 = self->m_b302;
-    vgui::KVValNode3* k2 = KV_FindKeyCtrl3(kv, "key2", true);
+    vgui::KVValNode3* k2 = KV_FindKeyCtrl3(kv, "overrideChildPanelWidth", true);
     if (k2) {
         k2->m_iDataType28 = 2;
         k2->m_iVal = b2 ? 1 : 0;
@@ -2664,13 +2664,13 @@ void EditablePanel_SetDialogVarInt(void* self, const char* varName, int val) {
 // @decomp va=0x14049bf30 symbol=CBuildModeNavCombo_ApplySchemeSettings status=cleaned name=CBuildModeNavCombo::vfunc_94 subsys=vgui_and_input
 void CBuildModeNavCombo_ApplySchemeSettings(vgui::IPanelBorderFont3* self, vgui::ISchemeBorder3* scheme) {
     TextEntry_ApplySchemeBaseCtrl3(self, scheme);
-    self->SetBorder250(scheme->GetBorder10("ButtonBorder"));
+    self->SetBorder250(scheme->GetBorder10("ComboBoxBorder"));
 }
 
 // @decomp va=0x1404aa7c0 symbol=CInlineEditPanel_ApplySchemeSettings status=cleaned name=CInlineEditPanel::vfunc_94 subsys=vgui_and_input
 void CInlineEditPanel_ApplySchemeSettings(vgui::IPanelBorderFont3* self, vgui::ISchemeBorder3* scheme) {
     Panel_ApplySchemeBaseCtrl3(self, scheme);
-    self->SetBorder250(scheme->GetBorder10("ButtonBorder"));
+    self->SetBorder250(scheme->GetBorder10("DepressedButtonBorder"));
 }
 
 // @decomp va=0x1404b06b0 symbol=ListPanel_GetColumnHeaderText status=cleaned name=vgui::ListPanel::vfunc_250 subsys=vgui_and_input

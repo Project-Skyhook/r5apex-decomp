@@ -1,3 +1,5 @@
+// Source Engine: CUtlMemoryExternal<16>::Grow capacity calculation and buffer reallocation.
+
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -94,7 +96,7 @@ struct UtlMemExt_External
 };
 
 
-// @decomp va=0x140223f00 symbol=GrowExternalStorage_140223F00 status=matched name=sub_140223f00 subsys=engine_core
+// @decomp va=0x140223f00 symbol=GrowExternalStorage_140223F00 status=cleaned name=GrowExternalStorage_140223F00 subsys=engine_core
 extern "C" DECOMP_NOINLINE void GrowExternalStorage_140223F00(UtlMemExt_External<16>* __restrict self, s64 extra)
 {
     self->Grow(extra);

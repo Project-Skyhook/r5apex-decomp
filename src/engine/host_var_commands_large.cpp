@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Console commands for incrementing and multiplying ConVar values within clamped bounds.
 #include "tier0/platform.h"
 #include <stdlib.h>
 
@@ -34,7 +35,7 @@ extern "C" CvarRegistry* g_cvars_14D40B348;
 extern "C" char* FormatTemp_140210860(const char*, ...);
 extern "C" void AddText_14020D370(int, const char*, int);
 
-// @decomp va=0x14023d3d0 symbol=IncrementVar_14023D3D0 status=matched name=sub_14023d3d0 subsys=engine_core
+// @decomp va=0x14023d3d0 symbol=IncrementVar_14023D3D0 status=cleaned name=IncrementVar_14023D3D0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void IncrementVar_14023D3D0(const CommandArgs* args)
 {
     if (args->count != 5)
@@ -57,7 +58,7 @@ extern "C" DECOMP_NOINLINE void IncrementVar_14023D3D0(const CommandArgs* args)
     AddText_14020D370(0, FormatTemp_140210860("%s %f", name, value), 0);
 }
 
-// @decomp va=0x14023d4f0 symbol=MultiplyVar_14023D4F0 status=matched name=sub_14023d4f0 subsys=engine_core
+// @decomp va=0x14023d4f0 symbol=MultiplyVar_14023D4F0 status=cleaned name=MultiplyVar_14023D4F0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void MultiplyVar_14023D4F0(const CommandArgs* args)
 {
     if (args->count != 5)

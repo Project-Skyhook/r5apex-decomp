@@ -1,3 +1,4 @@
+// Server AI entry active flag clearing loop.
 #include "tier0/platform.h"
 #include <utility>
 namespace
@@ -20,7 +21,7 @@ static FORCEINLINE void ClearEntryFlags(Group* group, std::integer_sequence<unsi
 }
 }
 
-// @decomp va=0x140f320d0 symbol=AI_ClearEntryFlags_140F320D0 status=matched name=sub_140f320d0 subsys=ai_and_nav
+// @decomp va=0x140f320d0 symbol=AI_ClearEntryFlags_140F320D0 status=cleaned name=AI_ClearEntryFlags subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ClearEntryFlags_140F320D0(Group* group)
 {
     if (!group->entries)

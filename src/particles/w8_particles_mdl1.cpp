@@ -184,7 +184,7 @@ void AnimEnt_SetBodygroupCheckedM1(AnimEntM1* pEnt, s32 nGroup, s32 nVal)
     StudioPtrM1* pStudio = GetModelPtrM1(pEnt);
     if (nGroup < 0 || nGroup >= pStudio->m_pHdr->m_nGroupCount)
     {
-        ErrorM1("bad group %d", pStudio->m_pHdr->m_nGroupCount);
+        ErrorM1("Body group index must be in [0, %i)", pStudio->m_pHdr->m_nGroupCount);
         return;
     }
     if (IsValidBodygroupM1(pStudio, nGroup, nVal))
@@ -255,7 +255,7 @@ void AnimEnt_SetBodygroupByNameM1(AnimEntM1* pEnt, s32 nGroup, const char* pszNa
     StudioPtrM1* pStudio = GetModelPtrM1(pEnt);
     if (nGroup < 0 || nGroup >= pStudio->m_pHdr->m_nGroupCount)
     {
-        ErrorM1("bad group %d", pStudio->m_pHdr->m_nGroupCount);
+        ErrorM1("Body group index must be in [0, %i)", pStudio->m_pHdr->m_nGroupCount);
         return;
     }
     StudioHdrM1* pHdr = pStudio->m_pHdr;
@@ -264,7 +264,7 @@ void AnimEnt_SetBodygroupByNameM1(AnimEntM1* pEnt, s32 nGroup, const char* pszNa
     {
         GroupDescM1* pGrp = (GroupDescM1*)((u8*)pHdr + pHdr->m_nGroupOfs) + nGroup;
         const char* pGrpName = (const char*)pGrp + pGrp->m_nNameOfs;
-        ErrorM1("bad body %s %d %s", pszName, nGroup, pGrpName);
+        ErrorM1("Body part \"%s\" does not exist in bodygroup %i (\"%s\")", pszName, nGroup, pGrpName);
         return;
     }
     SetBodygroupM1(pEnt, nGroup, nVal);
@@ -287,7 +287,7 @@ void AnimEnt_ResetSeqByNameM1(AnimEntM1* pEnt, const char* pszSeq)
     StudioPtrM1* pStudio = GetModelPtrM1(pEnt);
     if (g_pServerM1->maxClients > 0 && !pStudio)
     {
-        ErrorM1("no model %s %s", pszSeq, pEnt->m_pszName);
+        ErrorM1("Tried to play an animation '%s' on an entity with no model(%s)\n", pszSeq, pEnt->m_pszName);
         return;
     }
     s32 nSeq = LookupSeqByNameM1(pEnt, pszSeq);
@@ -295,11 +295,11 @@ void AnimEnt_ResetSeqByNameM1(AnimEntM1* pEnt, const char* pszSeq)
     {
         StudioHdrM1* pHdr = pStudio->m_pHdr;
         const char* pName = pHdr->m_nNameOfs ? ((const char*)pHdr + pHdr->m_nNameOfs) : nullptr;
-        ErrorM1("bad seq %s %s", pszSeq, pName);
+        ErrorM1("Anim Sequence '%s' not found for model '%s'", pszSeq, pName);
         return;
     }
     SetSeqM1(pEnt, nSeq, 0.0f, true);
-    if (Q_strnicmpM1(pszSeq, "idle", 4) == 0)
+    if (Q_strnicmpM1(pszSeq, "ACT_", 4) == 0)
     {
         StudioPtrM1* pS = GetModelPtrM1(pEnt);
         if (GetSeqFlagsM1(pS, nSeq) & 1u)
@@ -323,7 +323,7 @@ void AnimEnt_ResetSeqByName2M1(AnimEntM1* pEnt, const char* pszSeq)
     StudioPtrM1* pStudio = GetModelPtrM1(pEnt);
     if (g_pServerM1->maxClients > 0 && !pStudio)
     {
-        ErrorM1("no model %s %s", pszSeq, pEnt->m_pszName);
+        ErrorM1("Tried to play an animation '%s' on an entity with no model(%s)\n", pszSeq, pEnt->m_pszName);
         return;
     }
     s32 nSeq = LookupSeqByNameM1(pEnt, pszSeq);
@@ -331,13 +331,13 @@ void AnimEnt_ResetSeqByName2M1(AnimEntM1* pEnt, const char* pszSeq)
     {
         StudioHdrM1* pHdr = pStudio->m_pHdr;
         const char* pName = pHdr->m_nNameOfs ? ((const char*)pHdr + pHdr->m_nNameOfs) : nullptr;
-        ErrorM1("bad seq %s %s", pszSeq, pName);
+        ErrorM1("Anim Sequence '%s' not found for model '%s'", pszSeq, pName);
         return;
     }
     ResetOverlayM1(pEnt);
     SetSeqInternalM1(pEnt, nSeq, 0.0f);
     UpdateOverlayM1(pEnt);
-    if (Q_strnicmpM1(pszSeq, "idle", 4) == 0)
+    if (Q_strnicmpM1(pszSeq, "ACT_", 4) == 0)
     {
         StudioPtrM1* pS = GetModelPtrM1(pEnt);
         if (GetSeqFlagsM1(pS, nSeq) & 1u)

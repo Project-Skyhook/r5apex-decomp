@@ -94,7 +94,7 @@ DECOMP_NOINLINE void C_BaseEntity_ChangeTeam_Script(IBaseEntScript_CCS* pThis, s
 {
     if (!pThis)
     {
-        Script_Error_CCS("entity is null");
+        Script_Error_CCS("IsClientOnly called on a null entity.\n");
     }
     else if (pThis->m_bClientCreated)
     {
@@ -145,7 +145,7 @@ DECOMP_NOINLINE void C_PointCamera_MonitorOp1_6900f0(C_PointCamera_CCS* pThis, v
         Camera_MonitorOp1_CCS(pThis, a2, a3, idx);
         return;
     }
-    Script_Error_CCS("Invalid monitor index (max %d)", 12);
+    Script_Error_CCS("Invalid easing type selected. Expects values between 0 and %i\n", 12);
 }
 
 // @decomp va=0x140690120 symbol=C_PointCamera_MonitorOp2_690120 status=cleaned name=sub_140690120 subsys=client_entities
@@ -157,7 +157,7 @@ DECOMP_NOINLINE void C_PointCamera_MonitorOp2_690120(C_PointCamera_CCS* pThis, v
         Camera_MonitorOp2_CCS(pThis, a2, a3, idx);
         return;
     }
-    Script_Error_CCS("Invalid monitor index (max %d)", 12);
+    Script_Error_CCS("Invalid easing type selected. Expects values between 0 and %i\n", 12);
 }
 
 // @decomp va=0x140690150 symbol=C_PointCamera_MonitorOp3_690150 status=cleaned name=sub_140690150 subsys=client_entities
@@ -169,7 +169,7 @@ DECOMP_NOINLINE void C_PointCamera_MonitorOp3_690150(C_PointCamera_CCS* pThis, v
         Camera_MonitorOp3_CCS(pThis, a2, a3, idx);
         return;
     }
-    Script_Error_CCS("Invalid monitor index (max %d)", 12);
+    Script_Error_CCS("Invalid easing type selected. Expects values between 0 and %i\n", 12);
 }
 
 // @decomp va=0x1406cfc20 symbol=Team_GetCount_6cfc20 status=cleaned name=sub_1406cfc20 subsys=client_entities

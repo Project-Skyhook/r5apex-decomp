@@ -257,7 +257,7 @@ extern "C" s32 SqCheckHashC50(SQVMW7* vm)
     bool res;
     if (sObj->m_szValue[0] == '\0')
     {
-        Warning_w7("empty string");
+        Warning_w7("userIdString cannot be an empty string");
         res = false;
     }
     else
@@ -276,7 +276,7 @@ extern "C" s32 SqCheckHashC28(SQVMW7* vm)
     bool res;
     if (sObj->m_szValue[0] == '\0')
     {
-        Warning_w7("empty string");
+        Warning_w7("userIdString cannot be an empty string");
         res = false;
     }
     else
@@ -350,7 +350,7 @@ extern "C" s32 SqSetSlotObj0(SQVMW7* vm)
     }
     else
     {
-        Warning_w7("invalid slot");
+        Warning_w7("Invalid button ID %d\n");
         ret = -1;
     }
     SQSharedStateW7* ss = vm->_sharedstate;
@@ -375,7 +375,7 @@ extern "C" s32 SqSetSlotObj1(SQVMW7* vm)
     }
     else
     {
-        Warning_w7("invalid slot");
+        Warning_w7("Invalid button ID %d\n");
         ret = -1;
     }
     SQSharedStateW7* ss = vm->_sharedstate;
@@ -407,11 +407,11 @@ extern "C" s32 SqValidateMatSysKey(SQVMW7* vm)
     if (psz && psz[0] != '\0')
     {
         if (!reinterpret_cast<s32(*)(IVFuncObjW7*, const char*)>(g_pMatSysW7->vftable[0x10 / 8])(g_pMatSysW7, psz))
-            Warning_w7("invalid: %s", psz);
+            Warning_w7("Couldn't precache '%s'.\n", psz);
     }
     else
     {
-        Warning_w7("empty");
+        Warning_w7("Empty model name.\n");
     }
     return SqEpilogue(vm, 0);
 }

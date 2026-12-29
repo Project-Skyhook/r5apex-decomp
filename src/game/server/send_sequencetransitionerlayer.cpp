@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_SequenceTransitionerLayer.
 #include "tier0/platform.h"
 
 namespace Send_DT_SequenceTransitionerLayer
@@ -129,7 +130,7 @@ extern "C" Table SendTable_14238AD70;
 }
 using namespace Send_DT_SequenceTransitionerLayer;
 
-// @decomp va=0x140c2ebc0 symbol=SendInit_DT_SequenceTransitionerLayer status=matched name=sub_140c2ebc0 subsys=server_and_world
+// @decomp va=0x140c2ebc0 symbol=SendInit_DT_SequenceTransitionerLayer status=cleaned name=DT_SequenceTransitionerLayer::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_SequenceTransitionerLayer()
 {
     static Property props[] = {

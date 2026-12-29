@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_WeaponInventory.
 #include "tier0/platform.h"
 
 namespace Send_DT_WeaponInventory
@@ -141,7 +142,7 @@ extern "C" Table SendTable_1427A72F0;
 }
 using namespace Send_DT_WeaponInventory;
 
-// @decomp va=0x140dcec60 symbol=SendInit_DT_WeaponInventory status=matched name=sub_140dcec60 subsys=server_and_world
+// @decomp va=0x140dcec60 symbol=SendInit_DT_WeaponInventory status=cleaned name=DT_WeaponInventory::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_WeaponInventory()
 {
     static Property props[] = {

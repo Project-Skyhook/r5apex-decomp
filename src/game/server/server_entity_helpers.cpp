@@ -258,7 +258,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e216a0(void** self, u3
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1f9a0(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("Entity state not initialized");
+        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x13d4);
 }
 
@@ -266,7 +266,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1f9a0(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fad0(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("Entity state not initialized");
+        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x13d0);
 }
 
@@ -274,7 +274,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fad0(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fc10(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("Entity state not initialized");
+        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x13f0);
 }
 
@@ -282,7 +282,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fc10(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fc70(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("Entity state not initialized");
+        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x13f4);
 }
 
@@ -290,7 +290,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fc70(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fdb0(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("Entity state not initialized");
+        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x13e4);
 }
 
@@ -298,7 +298,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fdb0(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fdf0(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("Entity state not initialized");
+        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x13e8);
 }
 
@@ -306,7 +306,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fdf0(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fe50(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("Entity state not initialized");
+        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x13ec);
 }
 
@@ -314,7 +314,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fe50(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1ffb0(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("Entity state not initialized");
+        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x1408);
 }
 
@@ -322,7 +322,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1ffb0(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c20010(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("Entity state not initialized");
+        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x140c);
 }
 
@@ -488,7 +488,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetIntChecked_0x140d17d50(SQVM_SEH* 
     if (val <= 0x200000u)
         SQEnt_SetIntCheckedCall_SEH(ent, (s32)val);
     else
-        ServerEnt_ScriptError_SEH("Value out of range");
+        ServerEnt_ScriptError_SEH("SetUsableValue argument %d invalid\n");
     return SQCheckError_SEH(vm, 0);
 }
 
@@ -502,7 +502,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetIntChecked_0x140d17dd0(SQVM_SEH* 
     if (val <= 0x200000u)
         SQEnt_SetIntCheckedCall_SEH(ent, (s32)val);
     else
-        ServerEnt_ScriptError_SEH("Value out of range");
+        ServerEnt_ScriptError_SEH("SetUsableValue argument %d invalid\n");
     return SQCheckError_SEH(vm, 0);
 }
 
@@ -537,7 +537,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetSlotEnt_0x140d20ee0(SQVM_SEH* vm)
     void* res;
     if (slot >= 3u)
     {
-        ServerEnt_ScriptError_SEH("GetSelectedWeapon: invalid active slot specified %d.", slot);
+        ServerEnt_ScriptError_SEH("Invalid active slot specified %d", slot);
         res = NULL;
     }
     else

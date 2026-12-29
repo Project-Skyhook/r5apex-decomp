@@ -1,3 +1,5 @@
+// Source Engine: CBik asset lookup and removal by case-insensitive stripped filename.
+
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -55,7 +57,7 @@ static FORCEINLINE const char *GetPath(MovieAsset &asset)
     return asset.path;
 }
 
-// @decomp va=0x1402b2600 symbol=CBik_FindAsset_1402B2600 status=matched name=CBik::vfunc_66 subsys=engine_core
+// @decomp va=0x1402b2600 symbol=CBik_FindAsset_1402B2600 status=cleaned name=CBik::FindAsset subsys=engine_core
 extern "C" DECOMP_NOINLINE void * CBik_FindAsset_1402B2600(MovieLibrary *self, const char *path)
 {
     const char *name = FileName(path);
@@ -67,7 +69,7 @@ extern "C" DECOMP_NOINLINE void * CBik_FindAsset_1402B2600(MovieLibrary *self, c
     return nullptr;
 }
 
-// @decomp va=0x1402b2710 symbol=CBik_RemoveAsset_1402B2710 status=matched name=CBik::vfunc_67 subsys=engine_core
+// @decomp va=0x1402b2710 symbol=CBik_RemoveAsset_1402B2710 status=cleaned name=CBik::RemoveAsset subsys=engine_core
 extern "C" DECOMP_NOINLINE void CBik_RemoveAsset_1402B2710(MovieLibrary *self, const char *path)
 {
     const char *name = FileName(path);

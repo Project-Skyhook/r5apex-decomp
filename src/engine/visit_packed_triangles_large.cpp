@@ -1,3 +1,5 @@
+// Source Engine: Decodes quantized SSE triangle vertices from packed leaves and dispatches polygon visitor.
+
 #include "tier0/platform.h"
 
 #include <intrin.h>
@@ -30,7 +32,7 @@ FORCEINLINE __m128 Decode(const short* vertices, unsigned index, __m128 origin, 
 }
 }
 
-// @decomp va=0x140227a90 symbol=VisitPackedTriangles_140227A90 status=matched name=sub_140227a90 subsys=engine_core
+// @decomp va=0x140227a90 symbol=VisitPackedTriangles_140227A90 status=cleaned name=VisitPackedTriangles_140227A90 subsys=engine_core
 extern "C" DECOMP_NOINLINE void VisitPackedTriangles_140227A90(Visitor* visitor, const __m128& transform,
     const short* vertices, const PackedLeaf* leaf)
 {

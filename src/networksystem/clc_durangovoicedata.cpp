@@ -1,3 +1,4 @@
+// Source Engine networksystem: CLC_DurangoVoiceData bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -105,7 +106,7 @@ struct CLC_DurangoVoiceData
     int client, mode;
 };
 
-// @decomp va=0x140351410 symbol=CLC_DurangoVoiceData_Read status=matched name=CLC_DurangoVoiceData::vfunc_4 subsys=network
+// @decomp va=0x140351410 symbol=CLC_DurangoVoiceData_Read status=cleaned name=CLC_DurangoVoiceData::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_DurangoVoiceData_Read(CLC_DurangoVoiceData* msg, MessageReader* reader)
 {
     int bytes = reader->Read(16);

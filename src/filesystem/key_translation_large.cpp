@@ -1,3 +1,4 @@
+// Source Engine filesystem/input layer: initializes key translation mapping tables.
 #include "tier0/platform.h"
 #include <windows.h>
 
@@ -6,7 +7,7 @@ extern "C" __declspec(align(16)) int g_VirtualKeys_167171820[256];
 extern "C" __declspec(align(16)) int g_ButtonCodes_1671710D0[28];
 extern "C" int g_ReverseKeys_167171340[];
 
-// @decomp va=0x1403a1620 symbol=InitKeyTranslation_1403A1620 status=matched name=sub_1403a1620 subsys=files_and_rpak
+// @decomp va=0x1403a1620 symbol=InitKeyTranslation_1403A1620 status=cleaned name=InitKeyTranslation subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void InitKeyTranslation_1403A1620()
 {
     Clear_14119FFD0(g_VirtualKeys_167171820, 0, sizeof(g_VirtualKeys_167171820));

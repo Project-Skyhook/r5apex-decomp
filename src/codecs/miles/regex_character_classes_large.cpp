@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script regex: character class and character set matching helpers.
 #include "tier0/platform.h"
 
 
@@ -16,7 +17,7 @@ extern "C" int IsLower_1411BAEC8(int);
 extern "C" int IsUpper_1411BB0A0(int);
 }
 
-// @decomp va=0x14105eaf0 symbol=Miles_MatchClass_14105EAF0 status=matched name=sub_14105eaf0 subsys=audio_and_miles
+// @decomp va=0x14105eaf0 symbol=Miles_MatchClass_14105EAF0 status=cleaned name=Miles_MatchClass subsys=audio_and_miles
 extern "C" int Miles_MatchClass_14105EAF0(int kind, char ch)
 {
     switch (kind)
@@ -41,7 +42,7 @@ extern "C" int Miles_MatchClass_14105EAF0(int kind, char ch)
     }
 }
 
-// @decomp va=0x14105ed40 symbol=Miles_MatchSet_14105ED40 status=matched name=sub_14105ed40 subsys=audio_and_miles
+// @decomp va=0x14105ed40 symbol=Miles_MatchSet_14105ED40 status=cleaned name=Miles_MatchSet subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_MatchSet_14105ED40(Pattern* pattern, Atom* atom, char ch)
 {
     do

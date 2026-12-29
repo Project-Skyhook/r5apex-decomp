@@ -1,3 +1,5 @@
+// Source Engine: CVRenderView::DrawItems enqueues batched view draw commands onto the render queue.
+
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -45,7 +47,7 @@ extern "C" void ViewCallback_14027B390();
 extern "C" void DrawViewItems_1401FAE50(void *, unsigned, ViewItem *, unsigned);
 extern "C" void DrawView_1401FAB90(const QueuedView *, void *, unsigned, ViewItem *);
 
-// @decomp va=0x140285d50 symbol=CVRenderView_DrawItems_140285D50 status=matched name=CVRenderView::vfunc_27 subsys=engine_core
+// @decomp va=0x140285d50 symbol=CVRenderView_DrawItems_140285D50 status=cleaned name=CVRenderView::DrawItems subsys=engine_core
 extern "C" DECOMP_NOINLINE void CVRenderView_DrawItems_140285D50(void *, const QueuedView *view, void *context, unsigned count, ViewItem *items, unsigned flags)
 {
     if (IsViewQueueActive() && g_pQueueSetting->enabled)

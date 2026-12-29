@@ -1,3 +1,4 @@
+// Server AI CUtlVectorDataOps restore handlers for integer and fixed vectors.
 #include "game/shared/utl_vector_restore.h"
 
 using namespace VectorDataOps;
@@ -13,7 +14,7 @@ static DECOMP_FORCEINLINE void GrowIntegers(DynamicVector* v, int n)
     v->size += n;
 }
 
-// @decomp va=0x140f37e40 symbol=AI_RestoreIntegers_140F37E40 status=matched name=CUtlVectorDataOps::vfunc_1 subsys=ai_and_nav
+// @decomp va=0x140f37e40 symbol=AI_RestoreIntegers_140F37E40 status=cleaned name=CUtlVectorDataOps::RestoreIntegers subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_RestoreIntegers_140F37E40(void*, DynamicVector** info, Restore* restore)
 {
     RestoreValues<5, 4, GrowIntegers>(info, restore);
@@ -22,7 +23,7 @@ extern "C" __declspec(noinline) void AI_RestoreIntegers_140F37E40(void*, Dynamic
 struct FixedVector { u8 data[40]; s64 size; };
 extern "C" Map DataMap_1417272A0;
 
-// @decomp va=0x140f3df50 symbol=AI_RestoreFixedVector_140F3DF50 status=matched name=CUtlVectorDataOps::vfunc_1 subsys=ai_and_nav
+// @decomp va=0x140f3df50 symbol=AI_RestoreFixedVector_140F3DF50 status=cleaned name=CUtlVectorDataOps::RestoreFixedVector subsys=ai_and_nav
 extern "C" __declspec(noinline) void AI_RestoreFixedVector_140F3DF50(void*, FixedVector** info, Restore* restore)
 {
     FixedVector* v = *info;

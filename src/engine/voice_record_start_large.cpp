@@ -1,3 +1,5 @@
+// Source Engine: Voice_RecordStart initializes codec capture and optional WAV/raw input buffers.
+
 #include "tier0/platform.h"
 #include <stdio.h>
 
@@ -88,7 +90,7 @@ static FORCEINLINE void ReadVoiceWave(const char *input)
     fclose(file);
 }
 
-// @decomp va=0x1402a2700 symbol=Voice_RecordStart_1402A2700 status=matched name=sub_1402a2700 subsys=engine_core
+// @decomp va=0x1402a2700 symbol=Voice_RecordStart_1402A2700 status=cleaned name=Voice_RecordStart_1402A2700 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool Voice_RecordStart_1402A2700(const char *uncompressed, const char *decompressed, const char *input)
 {
     if (!g_pVoiceCodec)

@@ -341,7 +341,7 @@ extern "C" s32 SqPushClientSys648Checked(SQVMW7* vm)
     s32 val;
     if (!reinterpret_cast<bool(*)(IVFuncObjW7*)>(g_pClientSysW7->vftable[0x628 / 8])(g_pClientSysW7))
     {
-        Warning_w7("not ready");
+        Warning_w7("GetTeam(): not connected to a server");
         val = 0;
     }
     else

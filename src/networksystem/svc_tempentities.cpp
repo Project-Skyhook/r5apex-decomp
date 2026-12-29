@@ -1,3 +1,4 @@
+// Source Engine networksystem: SVC_TempEntities bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -90,7 +91,7 @@ struct SVC_TempEntities
     int sequence;
 };
 
-// @decomp va=0x14035a620 symbol=SVC_TempEntities_Read status=matched name=SVC_TempEntities::vfunc_4 subsys=network
+// @decomp va=0x14035a620 symbol=SVC_TempEntities_Read status=cleaned name=SVC_TempEntities::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_TempEntities_Read(SVC_TempEntities* msg, MessageReader* reader)
 {
     msg->sequence = reader->Read(32);

@@ -1,3 +1,4 @@
+// Source Engine filesystem: purges nodes from uint32/uint64-indexed red-black trees.
 #include "tier1/utl_tree_ops.h"
 #include <intrin.h>
 
@@ -79,13 +80,13 @@ extern "C" UtlTree::RBNode<u32, 32>* TreeLinks_1403A6D90(Tree<u32, 32>*, u32);
 extern "C" UtlTree::RBNode<u64, 48>* TreeLinks_1403631E0(Tree<u64, 48>*, u64);
 }
 
-// @decomp va=0x1403629a0 symbol=TreePurge_1403629A0 status=matched name=sub_1403629a0 subsys=files_and_rpak
+// @decomp va=0x1403629a0 symbol=TreePurge_1403629A0 status=cleaned name=TreePurge subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void TreePurge_1403629A0(Tree<u64, 48>* tree)
 {
     Purge<u64, 48, TreeLinks_1403631E0>(tree);
 }
 
-// @decomp va=0x1403a6990 symbol=TreePurge_1403A6990 status=matched name=sub_1403a6990 subsys=files_and_rpak
+// @decomp va=0x1403a6990 symbol=TreePurge_1403A6990 status=cleaned name=TreePurge subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void TreePurge_1403A6990(Tree<u32, 32>* tree)
 {
     Purge<u32, 32, TreeLinks_1403A6D90>(tree);

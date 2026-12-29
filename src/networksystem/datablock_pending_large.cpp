@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine networksystem: dispatches pending reliable datablock fragments to peers.
 #include "tier0/platform.h"
 
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void*);
@@ -31,7 +32,7 @@ extern "C" int* g_Mode_14173E1B8;
 extern "C" float* g_Timeout_141739338;
 }
 
-// @decomp va=0x1402637c0 symbol=SendPendingFragments_1402637C0 status=matched name=NetDataBlockSender__SendPendingFragments subsys=network
+// @decomp va=0x1402637c0 symbol=SendPendingFragments_1402637C0 status=cleaned name=NetDataBlockSender__SendPendingFragments subsys=network
 extern "C" DECOMP_NOINLINE void SendPendingFragments_1402637C0(Sender* s, double time)
 {
     float elapsed = float(time - s->now);

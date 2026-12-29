@@ -1,3 +1,5 @@
+// Source Engine: COM_ExplainDisconnection formats disconnect reason, logs telemetry, and ends active load/game.
+
 #include "tier0/platform.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -27,7 +29,7 @@ extern "C" void Log_140275220(const char*, const char*);
 extern "C" void Metric_140234980(const char*, ...);
 extern "C" void Reset_1402D4790(void*);
 
-// @decomp va=0x140210590 symbol=COM_ExplainDisconnection_140210590 status=matched name=COM_ExplainDisconnection subsys=engine_core
+// @decomp va=0x140210590 symbol=COM_ExplainDisconnection_140210590 status=cleaned name=COM_ExplainDisconnection subsys=engine_core
 extern "C" DECOMP_NOINLINE void COM_ExplainDisconnection_140210590(bool, const char* fmt, ...)
 {
     char text[1024];

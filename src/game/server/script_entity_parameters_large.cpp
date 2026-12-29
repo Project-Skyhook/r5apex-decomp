@@ -1,3 +1,4 @@
+// Server script bindings for entity parameter queries, value updates, and notifications.
 #include "vscript/script_instance.h"
 
 namespace ScriptEntityParameters
@@ -33,7 +34,7 @@ static FORCEINLINE const void* VectorArg(const Value& value)
 }
 using namespace ScriptEntityParameters;
 
-// @decomp va=0x140c85f20 symbol=SQ_QueryPair_140C85F20 status=matched name=sub_140c85f20 subsys=server_and_world
+// @decomp va=0x140c85f20 symbol=SQ_QueryPair_140C85F20 status=cleaned name=SQ_QueryPair subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_QueryPair_140C85F20(VM* vm)
 {
     Value* args = vm->args;
@@ -48,7 +49,7 @@ extern "C" DECOMP_NOINLINE int SQ_QueryPair_140C85F20(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140c88a50 symbol=SQ_ApplyEntityValues_140C88A50 status=matched name=sub_140c88a50 subsys=server_and_world
+// @decomp va=0x140c88a50 symbol=SQ_ApplyEntityValues_140C88A50 status=cleaned name=SQ_ApplyEntityValues_140C88A50 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ApplyEntityValues_140C88A50(VM* vm)
 {
     void* receiver;
@@ -65,7 +66,7 @@ extern "C" DECOMP_NOINLINE int SQ_ApplyEntityValues_140C88A50(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140c89e80 symbol=SQ_SetNamedValue_140C89E80 status=matched name=sub_140c89e80 subsys=server_and_world
+// @decomp va=0x140c89e80 symbol=SQ_SetNamedValue_140C89E80 status=cleaned name=SQ_SetNamedValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetNamedValue_140C89E80(VM* vm)
 {
     Value* args = vm->args;
@@ -78,7 +79,7 @@ extern "C" DECOMP_NOINLINE int SQ_SetNamedValue_140C89E80(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140c8a450 symbol=SQ_CreateWithEntities_140C8A450 status=matched name=sub_140c8a450 subsys=server_and_world
+// @decomp va=0x140c8a450 symbol=SQ_CreateWithEntities_140C8A450 status=cleaned name=SQ_CreateWithEntities_140C8A450 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_CreateWithEntities_140C8A450(VM* vm)
 {
     Value* args = vm->args;
@@ -97,7 +98,7 @@ extern "C" DECOMP_NOINLINE int SQ_CreateWithEntities_140C8A450(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140c8a560 symbol=SQ_CreateWithEntities_140C8A560 status=matched name=sub_140c8a560 subsys=server_and_world
+// @decomp va=0x140c8a560 symbol=SQ_CreateWithEntities_140C8A560 status=cleaned name=SQ_CreateWithEntities_140C8A560 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_CreateWithEntities_140C8A560(VM* vm)
 {
     Value* args = vm->args;
@@ -115,7 +116,7 @@ extern "C" DECOMP_NOINLINE int SQ_CreateWithEntities_140C8A560(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140c8cab0 symbol=SQ_ApplyEntityValues_140C8CAB0 status=matched name=sub_140c8cab0 subsys=server_and_world
+// @decomp va=0x140c8cab0 symbol=SQ_ApplyEntityValues_140C8CAB0 status=cleaned name=SQ_ApplyEntityValues_140C8CAB0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ApplyEntityValues_140C8CAB0(VM* vm)
 {
     Value* args = vm->args;
@@ -129,7 +130,7 @@ extern "C" DECOMP_NOINLINE int SQ_ApplyEntityValues_140C8CAB0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140c8cec0 symbol=SQ_QueryVector_140C8CEC0 status=matched name=sub_140c8cec0 subsys=server_and_world
+// @decomp va=0x140c8cec0 symbol=SQ_QueryVector_140C8CEC0 status=cleaned name=SQ_QueryVector subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_QueryVector_140C8CEC0(VM* vm)
 {
     Value* args = vm->args;
@@ -143,7 +144,7 @@ extern "C" DECOMP_NOINLINE int SQ_QueryVector_140C8CEC0(VM* vm)
     return Push(vm, arg);
 }
 
-// @decomp va=0x140d1d270 symbol=SQ_NotifyEntities_140D1D270 status=matched name=sub_140d1d270 subsys=server_and_world
+// @decomp va=0x140d1d270 symbol=SQ_NotifyEntities_140D1D270 status=cleaned name=SQ_NotifyEntities subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_NotifyEntities_140D1D270(VM* vm)
 {
     void* receiver;
@@ -163,7 +164,7 @@ extern "C" DECOMP_NOINLINE int SQ_NotifyEntities_140D1D270(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e61100 symbol=SQ_ProcessEntityNames_140E61100 status=matched name=sub_140e61100 subsys=server_and_world
+// @decomp va=0x140e61100 symbol=SQ_ProcessEntityNames_140E61100 status=cleaned name=SQ_ProcessEntityNames subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ProcessEntityNames_140E61100(VM* vm)
 {
     Value* args = vm->args;

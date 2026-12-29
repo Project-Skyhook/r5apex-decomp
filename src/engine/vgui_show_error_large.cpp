@@ -1,3 +1,5 @@
+// Source Engine: CEngineVGui::ShowErrorMessage surfaces extended error UI after level load finishes.
+
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -56,7 +58,7 @@ extern bool gfExtendedError;
 extern char gszDisconnectReason[], gszExtendedDisconnectReason[];
 extern ErrorEngine g_ErrorEngine;
 
-// @decomp va=0x140283230 symbol=CEngineVGui_ShowErrorMessage_140283230 status=matched name=CEngineVGui::vfunc_35 subsys=engine_core
+// @decomp va=0x140283230 symbol=CEngineVGui_ShowErrorMessage_140283230 status=cleaned name=CEngineVGui::ShowErrorMessage subsys=engine_core
 extern "C" DECOMP_NOINLINE void CEngineVGui_ShowErrorMessage_140283230(ErrorVGui *__restrict gui)
 {
     if (!g_pGameUI || !gfExtendedError)

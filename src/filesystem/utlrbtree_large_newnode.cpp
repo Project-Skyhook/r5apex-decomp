@@ -1,3 +1,4 @@
+// Source Engine filesystem: allocates and links a new node in CUtlRBTree.
 #include "tier0/platform.h"
 
 namespace TreeNodeStorage
@@ -77,7 +78,7 @@ using namespace TreeNodeStorage;
 extern "C" int g_GrowFailures_1696A9EE8;
 extern "C" int g_IndexFailures_1696A9EE4;
 
-// @decomp va=0x14038d8f0 symbol=TreeNewNode_14038D8F0 status=matched name=sub_14038d8f0 subsys=files_and_rpak
+// @decomp va=0x14038d8f0 symbol=TreeNewNode_14038D8F0 status=cleaned name=TreeNewNode subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_14038D8F0(Tree<0x218>* __restrict tree)
 {
     u16 index;

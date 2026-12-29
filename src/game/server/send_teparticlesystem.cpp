@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_TEParticleSystem.
 #include "tier0/platform.h"
 
 namespace Send_DT_TEParticleSystem
@@ -128,7 +129,7 @@ extern "C" Table SendTable_1427A4170;
 }
 using namespace Send_DT_TEParticleSystem;
 
-// @decomp va=0x140e20db0 symbol=SendInit_DT_TEParticleSystem status=matched name=sub_140e20db0 subsys=server_and_world
+// @decomp va=0x140e20db0 symbol=SendInit_DT_TEParticleSystem status=cleaned name=DT_TEParticleSystem::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_TEParticleSystem()
 {
     static Property props[] = {

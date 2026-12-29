@@ -149,8 +149,15 @@ namespace OriginReq
         u64 _nReqId;                // +ErrOff - 0x08 (wait: offset varies!)
     };
 
+    FORCEINLINE const char* Func_AD260() { return "Origin::LSXRequest<struct lsx::GetAllGameInfoT,struct lsx::GetAllGameInfoResponseT,class Origin::Request::Dummy,int (__cdecl*)(void *,void *,unsigned __int64,int)>::HandleMessage"; }
+    FORCEINLINE const char* Func_AD490() { return "Origin::LSXRequest<struct lsx::GetAuthCodeT,struct lsx::AuthCodeT,char const *,int (__cdecl*)(void *,char const * *,unsigned __int64,int)>::HandleMessage"; }
+    FORCEINLINE const char* Func_AD9F0() { return "Origin::LSXRequest<struct lsx::GetGameInfoT,struct lsx::GetGameInfoResponseT,char const *,int (__cdecl*)(void *,char const * *,unsigned __int64,int)>::HandleMessage"; }
+    FORCEINLINE const char* Func_ADC20() { return "Origin::LSXRequest<struct lsx::GetGameInfoT,struct lsx::GetGameInfoResponseT,class Origin::Request::Dummy,int (__cdecl*)(void *,void *,unsigned __int64,int)>::HandleMessage"; }
+    FORCEINLINE const char* Func_AE180() { return "Origin::LSXRequest<struct lsx::GetSettingT,struct lsx::GetSettingResponseT,char const *,int (__cdecl*)(void *,char const * *,unsigned __int64,int)>::HandleMessage"; }
+    FORCEINLINE const char* Func_AE3B0() { return "Origin::LSXRequest<struct lsx::GetSettingT,struct lsx::GetSettingResponseT,class Origin::Request::Dummy,int (__cdecl*)(void *,void *,unsigned __int64,int)>::HandleMessage"; }
+
     // Exact offset layout per instantiation (matched to r5apex.exe)
-    template<u64 RespOff, u64 SenderOff, u64 ErrOff, u64 ReqIdOff, u64 SdkOff, bool (*ReadRespFn)(void*, void*)>
+    template<u64 RespOff, u64 SenderOff, u64 ErrOff, u64 ReqIdOff, u64 SdkOff, bool (*ReadRespFn)(void*, void*), const char* (*FuncFn)()>
     struct LSXReqExact
     {
         DECOMP_NOINLINE s32 OnResponse(void* reader)
@@ -168,7 +175,7 @@ namespace OriginReq
             AtomicBool* done = reinterpret_cast<AtomicBool*>(self + ErrOff + 0xA0);
             if (!mtx->TryLock() || done->Load())
             {
-                return LogErr(static_cast<s32>(0xA1080001u), GetErrStr(static_cast<s32>(0xA1080001u)), kFile, 0x78, "Origin::LSXRequest::OnResponse");
+                return LogErr(static_cast<s32>(0xA1080001u), GetErrStr(static_cast<s32>(0xA1080001u)), kFile, 0x78, FuncFn());
             }
             s32* pErr = reinterpret_cast<s32*>(self + ErrOff);
             *pErr = 0;
@@ -181,20 +188,22 @@ namespace OriginReq
             reinterpret_cast<Cnd*>(self + ErrOff + 0x08)->NotifyAll();
             done->Store(true);
             mtx->Unlock();
-            return LogErr(*pErr, GetErrStr(*pErr), kFile, 0x74, "Origin::LSXRequest::OnResponse");
+            return LogErr(*pErr, GetErrStr(*pErr), kFile, 0x74, FuncFn());
         }
     };
 }
 
 using namespace OriginReq;
 
-// @decomp va=0x1410ad260 symbol=?OnResponse@?$LSXReqExact@$0IA@$0BII@$0BPA@$0BOI@$0CKA@$1?ReadResp_ABBE0@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AD260 subsys=squirrel_vm
-template s32 LSXReqExact<0x80, 0x188, 0x1F0, 0x1E8, 0x2A0, ReadResp_ABBE0>::OnResponse(void*);
-// @decomp va=0x1410ad490 symbol=?OnResponse@?$LSXReqExact@$0LI@$0PI@$0BGA@$0BFI@$0CBA@$1?ReadResp_AB980@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AD490 subsys=squirrel_vm
-template s32 LSXReqExact<0xB8, 0xF8, 0x160, 0x158, 0x210, ReadResp_AB980>::OnResponse(void*);
-// @decomp va=0x1410ad9f0 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABD20@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AD9F0 subsys=squirrel_vm
-template s32 LSXReqExact<0x80, 0xC0, 0x128, 0x120, 0x1D8, ReadResp_ABD20>::OnResponse(void*);
-// @decomp va=0x1410adc20 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABD20@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_ADC20 subsys=squirrel_vm
-// @decomp va=0x1410ae180 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABE50@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AE180 subsys=squirrel_vm
-template s32 LSXReqExact<0x80, 0xC0, 0x128, 0x120, 0x1D8, ReadResp_ABE50>::OnResponse(void*);
-// @decomp va=0x1410ae3b0 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABE50@OriginReq@@YA_NPEAX0@Z@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AE3B0 subsys=squirrel_vm
+// @decomp va=0x1410ad260 symbol=?OnResponse@?$LSXReqExact@$0IA@$0BII@$0BPA@$0BOI@$0CKA@$1?ReadResp_ABBE0@OriginReq@@YA_NPEAX0@Z$1?Func_AD260@2@YAPEBDXZ@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AD260 subsys=squirrel_vm
+template s32 LSXReqExact<0x80, 0x188, 0x1F0, 0x1E8, 0x2A0, ReadResp_ABBE0, Func_AD260>::OnResponse(void*);
+// @decomp va=0x1410ad490 symbol=?OnResponse@?$LSXReqExact@$0LI@$0PI@$0BGA@$0BFI@$0CBA@$1?ReadResp_AB980@OriginReq@@YA_NPEAX0@Z$1?Func_AD490@2@YAPEBDXZ@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AD490 subsys=squirrel_vm
+template s32 LSXReqExact<0xB8, 0xF8, 0x160, 0x158, 0x210, ReadResp_AB980, Func_AD490>::OnResponse(void*);
+// @decomp va=0x1410ad9f0 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABD20@OriginReq@@YA_NPEAX0@Z$1?Func_AD9F0@2@YAPEBDXZ@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AD9F0 subsys=squirrel_vm
+template s32 LSXReqExact<0x80, 0xC0, 0x128, 0x120, 0x1D8, ReadResp_ABD20, Func_AD9F0>::OnResponse(void*);
+// @decomp va=0x1410adc20 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABD20@OriginReq@@YA_NPEAX0@Z$1?Func_ADC20@2@YAPEBDXZ@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_ADC20 subsys=squirrel_vm
+template s32 LSXReqExact<0x80, 0xC0, 0x128, 0x120, 0x1D8, ReadResp_ABD20, Func_ADC20>::OnResponse(void*);
+// @decomp va=0x1410ae180 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABE50@OriginReq@@YA_NPEAX0@Z$1?Func_AE180@2@YAPEBDXZ@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AE180 subsys=squirrel_vm
+template s32 LSXReqExact<0x80, 0xC0, 0x128, 0x120, 0x1D8, ReadResp_ABE50, Func_AE180>::OnResponse(void*);
+// @decomp va=0x1410ae3b0 symbol=?OnResponse@?$LSXReqExact@$0IA@$0MA@$0BCI@$0BCA@$0BNI@$1?ReadResp_ABE50@OriginReq@@YA_NPEAX0@Z$1?Func_AE3B0@2@YAPEBDXZ@OriginReq@@QEAAHPEAX@Z status=cleaned name=LSXReq_OnResp_AE3B0 subsys=squirrel_vm
+template s32 LSXReqExact<0x80, 0xC0, 0x128, 0x120, 0x1D8, ReadResp_ABE50, Func_AE3B0>::OnResponse(void*);

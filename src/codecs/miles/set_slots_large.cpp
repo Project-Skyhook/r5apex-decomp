@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script VM: assigns string and object slots in script containers.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -31,7 +32,7 @@ static FORCEINLINE void Pop(VM* vm)
 }
 }
 
-// @decomp va=0x141056ad0 symbol=Miles_SetString_141056AD0 status=matched name=sub_141056ad0 subsys=audio_and_miles
+// @decomp va=0x141056ad0 symbol=Miles_SetString_141056AD0 status=cleaned name=Miles_SetString subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE bool Miles_SetString_141056AD0(Script* self, const char* table, const char* key, const char* value)
 {
     if (!Lookup_141056A10(self, table))
@@ -43,7 +44,7 @@ extern "C" DECOMP_NOINLINE bool Miles_SetString_141056AD0(Script* self, const ch
     return true;
 }
 
-// @decomp va=0x141056ba0 symbol=Miles_SetObject_141056BA0 status=matched name=sub_141056ba0 subsys=audio_and_miles
+// @decomp va=0x141056ba0 symbol=Miles_SetObject_141056BA0 status=cleaned name=Miles_SetObject subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE bool Miles_SetObject_141056BA0(Script* self, const char* table, const char* key, void* value)
 {
     if (!Lookup_141056A10(self, table))

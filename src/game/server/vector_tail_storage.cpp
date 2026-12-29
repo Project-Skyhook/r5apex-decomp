@@ -93,13 +93,13 @@ struct TailVector
 };
 
 
-// @decomp va=0x140d87330 symbol=AppendVector_140D87330 status=matched name=sub_140d87330 subsys=server_and_world
+// @decomp va=0x140d87330 symbol=AppendVector_140D87330 status=cleaned name=AppendVector_140D87330 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void AppendVector_140D87330(TailVector<12>* __restrict self)
 {
     self->AddMultipleToTail(1);
 }
 
-// @decomp va=0x140c120a0 symbol=AppendVector_140C120A0 status=matched name=CSaveRestoreBlockSet::vfunc_9 subsys=server_and_world
+// @decomp va=0x140c120a0 symbol=AppendVector_140C120A0 status=cleaned name=CSaveRestoreBlockSet::vfunc_9 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void AppendVector_140C120A0(u8* __restrict self, void* value)
 {
     auto* vector = reinterpret_cast<TailVector<8>*>(self + 0x28);

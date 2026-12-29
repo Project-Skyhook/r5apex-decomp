@@ -1,3 +1,4 @@
+// Source Engine networksystem: SVC_FixAngle bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -97,7 +98,7 @@ struct SVC_FixAngle
     int mode, tick;
 };
 
-// @decomp va=0x140356bf0 symbol=SVC_FixAngle_Read status=matched name=SVC_FixAngle::vfunc_4 subsys=network
+// @decomp va=0x140356bf0 symbol=SVC_FixAngle_Read status=cleaned name=SVC_FixAngle::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_FixAngle_Read(SVC_FixAngle* msg, MessageReader* reader)
 {
     msg->relative = reader->One();

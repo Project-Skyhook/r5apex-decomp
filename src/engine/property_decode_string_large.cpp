@@ -1,3 +1,5 @@
+// Source Engine: Decodes a 9-bit length-prefixed string property (up to 512 bytes) from a bitstream.
+
 #include "tier0/platform.h"
 
 namespace
@@ -84,7 +86,7 @@ extern "C" char g_PropertyText_16992B510[512];
 extern "C" bool ReadBits_14047A470(MessageReader*, void*, int);
 }
 
-// @decomp va=0x140217800 symbol=DecodeStringProperty_140217800 status=matched name=sub_140217800 subsys=engine_core
+// @decomp va=0x140217800 symbol=DecodeStringProperty_140217800 status=cleaned name=DecodeStringProperty_140217800 subsys=engine_core
 extern "C" DECOMP_NOINLINE void DecodeStringProperty_140217800(void*, void*, MessageReader* reader, const char** output)
 {
     int length = reader->Read(9);

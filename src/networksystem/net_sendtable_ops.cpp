@@ -1,3 +1,4 @@
+// Source Engine networksystem: Base_CmdKeyValues formatting and network broadcast/debug volume command helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -39,7 +40,7 @@ extern "C" char  g_szCmdKvFmtBuf[0x1000];
 extern "C" int32 Net_Snprintf(char* dst, int32 maxLen, const char* fmt, ...);
 
 // 1. 0x140353700 Base_CmdKeyValues_ToString (123B)
-// @decomp va=0x140353700 symbol=Base_CmdKeyValues_ToString status=matched name=Base_CmdKeyValues::vfunc_11 subsys=network
+// @decomp va=0x140353700 symbol=Base_CmdKeyValues_ToString status=cleaned name=Base_CmdKeyValues::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* Base_CmdKeyValues_ToString(IBaseCmdKVNet* self)
 {
     const char* kvName;
@@ -61,7 +62,7 @@ extern "C" DECOMP_NOINLINE const char* Base_CmdKeyValues_ToString(IBaseCmdKVNet*
 struct NetFloat6Src { float a, b, c; float pad0c; float d, e, f; };
 extern "C" void Net_ProcessFloat6Vec(void* a, void* b, const __m128* v, void* d, void* e);
 
-// @decomp va=0x1402f0f50 symbol=Net_BroadcastFloat6AndCall status=matched name=sub_1402f0f50 subsys=network
+// @decomp va=0x1402f0f50 symbol=Net_BroadcastFloat6AndCall status=cleaned name=Net_BroadcastFloat6AndCall subsys=network
 extern "C" DECOMP_NOINLINE void Net_BroadcastFloat6AndCall(void* a, void* b, const NetFloat6Src* src, void* d, void* e)
 {
     __m128 v[6];
@@ -107,7 +108,7 @@ static DECOMP_FORCEINLINE const char* CmdArgOrEmpty(CCommand12St* args, int32 id
 }
 
 // 3. 0x1402b8da0 (517B)
-// @decomp va=0x1402b8da0 symbol=NetCmd_AddDebugVolumeA status=matched name=sub_1402b8da0 subsys=network
+// @decomp va=0x1402b8da0 symbol=NetCmd_AddDebugVolumeA status=cleaned name=NetCmd_AddDebugVolumeA subsys=network
 extern "C" DECOMP_NOINLINE void NetCmd_AddDebugVolumeA(CCommand12St* args)
 {
     if (args->nArgc04 < 9)
@@ -138,7 +139,7 @@ extern "C" DECOMP_NOINLINE void NetCmd_AddDebugVolumeA(CCommand12St* args)
 }
 
 // 4. 0x1402b8fb0 (517B)
-// @decomp va=0x1402b8fb0 symbol=NetCmd_AddDebugVolumeB status=matched name=sub_1402b8fb0 subsys=network
+// @decomp va=0x1402b8fb0 symbol=NetCmd_AddDebugVolumeB status=cleaned name=NetCmd_AddDebugVolumeB subsys=network
 extern "C" DECOMP_NOINLINE void NetCmd_AddDebugVolumeB(CCommand12St* args)
 {
     if (args->nArgc04 < 9)

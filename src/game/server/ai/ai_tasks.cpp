@@ -1435,7 +1435,7 @@ extern "C" DECOMP_NOINLINE void CAI_SetSquadName_AT(u8* pThis, const char* pszNa
 {
     if ((*(u32*)(pThis + 0x5BF8) & 0x40000u) == 0)
     {
-        AI_ScriptError1_AT("Entity %s cannot be added to a squad", AI_GetEntDebugName_AT(pThis));
+        AI_ScriptError1_AT("SetSquad Input received for NPC %s, but that NPC can't use squads.\n", AI_GetEntDebugName_AT(pThis));
         return;
     }
     const char* pszFinal = (pszName && *pszName != 0) ? pszName : 0;

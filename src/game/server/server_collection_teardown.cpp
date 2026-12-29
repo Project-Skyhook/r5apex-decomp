@@ -1,3 +1,4 @@
+// Server teardown helpers destroying vector owners, nested vectors, and server records.
 #include "tier0/platform.h"
 
 namespace ServerCollectionTeardown
@@ -81,7 +82,7 @@ static FORCEINLINE Allocator* GetAllocator()
 }
 using namespace ServerCollectionTeardown;
 
-// @decomp va=0x140d2a600 symbol=DestroyVectorOwner_140D2A600 status=matched name=sub_140d2a600 subsys=server_and_world
+// @decomp va=0x140d2a600 symbol=DestroyVectorOwner_140D2A600 status=cleaned name=DestroyVectorOwner subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140D2A600(u8* owner)
 {
     *reinterpret_cast<void***>(owner) = g_vtable_141522118;
@@ -90,7 +91,7 @@ extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140D2A600(u8* owner)
     *reinterpret_cast<void***>(owner) = g_vtable_141510548;
 }
 
-// @decomp va=0x140d87b20 symbol=ClearNestedVectors_140D87B20 status=matched name=sub_140d87b20 subsys=server_and_world
+// @decomp va=0x140d87b20 symbol=ClearNestedVectors_140D87B20 status=cleaned name=ClearNestedVectors subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ClearNestedVectors_140D87B20()
 {
     for (int i = g_count_165C557A8 - 1; i >= 0; --i)
@@ -98,7 +99,7 @@ extern "C" DECOMP_NOINLINE void ClearNestedVectors_140D87B20()
     g_count_165C557A8 = 0;
 }
 
-// @decomp va=0x140e1b3a0 symbol=ClearServerRecords_140E1B3A0 status=matched name=sub_140e1b3a0 subsys=server_and_world
+// @decomp va=0x140e1b3a0 symbol=ClearServerRecords_140E1B3A0 status=cleaned name=ClearServerRecords subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ClearServerRecords_140E1B3A0()
 {
     int count = g_recordCount_165D2D4D8;

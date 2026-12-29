@@ -449,7 +449,7 @@ extern "C" DECOMP_NOINLINE const char* UI_ImageToIconString(void* buf, int image
 {
     if (imageIdx == -1)
         return "";
-    return UI_FormatIcon(buf, "%c%c%c",
+    return UI_FormatIcon(buf, "\xf3%c%c%c",
         (imageIdx | 0xB0000) >> 12,
         ((imageIdx & 0xFC0) | 0x2000) >> 6,
         (imageIdx & 0x3F) | 0x80);
@@ -584,7 +584,7 @@ extern "C" DECOMP_NOINLINE void CClientState_ConnectionClosing(uint8* self, cons
     if (*(int32*)(self + 0x98) <= 0)
         return;
 
-    const char* fmt = (reason[0] != '#') ? "#DISCONNECT_REASON_%s" : "%s";
+    const char* fmt = (reason[0] != '#') ? "Disconnect: %s.\n" : "%s";
     COM_ExplainDisconnection(1, fmt, reason);
 
     if (g_bDisconnectFlagA)

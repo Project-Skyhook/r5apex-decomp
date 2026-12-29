@@ -1,3 +1,5 @@
+// Source Engine: Skips an encoded property in a message bitstream and copies its bit span.
+
 #include "tier0/platform.h"
 
 namespace
@@ -54,7 +56,7 @@ extern "C" void WriteBits_14046D130(void*, const void*, s64);
 extern "C" void CopyBits_14046D400(void*, MessageReader*, s64);
 }
 
-// @decomp va=0x14021c2e0 symbol=CopyEncodedProperty_14021C2E0 status=matched name=sub_14021c2e0 subsys=engine_core
+// @decomp va=0x14021c2e0 symbol=CopyEncodedProperty_14021C2E0 status=cleaned name=CopyEncodedProperty_14021C2E0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CopyEncodedProperty_14021C2E0(Property* property, void*, int index,
     MessageReader* reader, CopyContext* context)
 {

@@ -1,3 +1,5 @@
+// Source Engine: Recursively frees property table fields, metadata strings, and child tables.
+
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +44,7 @@ struct PropertyTable
 };
 }
 
-// @decomp va=0x140219ae0 symbol=DestroyPropertyTable_140219AE0 status=matched name=sub_140219ae0 subsys=engine_core
+// @decomp va=0x140219ae0 symbol=DestroyPropertyTable_140219AE0 status=cleaned name=DestroyPropertyTable_140219AE0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void DestroyPropertyTable_140219AE0(PropertyTable* table)
 {
     if (table->fields)

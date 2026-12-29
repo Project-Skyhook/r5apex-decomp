@@ -1,3 +1,4 @@
+// Server script bindings collecting players, linked entities, and active entities into arrays.
 #include "vscript/script_instance.h"
 
 namespace ScriptEntityList
@@ -63,7 +64,7 @@ static FORCEINLINE void Append(VM* vm, u8* entity)
 }
 using namespace ScriptEntityList;
 
-// @decomp va=0x140c7e890 symbol=SQ_CollectPlayers_140C7E890 status=matched name=sub_140c7e890 subsys=server_and_world
+// @decomp va=0x140c7e890 symbol=SQ_CollectPlayers_140C7E890 status=cleaned name=SQ_CollectPlayers subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_CollectPlayers_140C7E890(VM* vm)
 {
     NewArray_141062040(vm, 0);
@@ -81,7 +82,7 @@ extern "C" DECOMP_NOINLINE int SQ_CollectPlayers_140C7E890(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140c7fc40 symbol=SQ_CollectLinkedEntities_140C7FC40 status=matched name=sub_140c7fc40 subsys=server_and_world
+// @decomp va=0x140c7fc40 symbol=SQ_CollectLinkedEntities_140C7FC40 status=cleaned name=SQ_CollectLinkedEntities subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_CollectLinkedEntities_140C7FC40(VM* vm)
 {
     NewArray_141062040(vm, 0);
@@ -104,7 +105,7 @@ extern "C" DECOMP_NOINLINE int SQ_CollectLinkedEntities_140C7FC40(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140c7fe40 symbol=SQ_CollectEntities_140C7FE40 status=matched name=sub_140c7fe40 subsys=server_and_world
+// @decomp va=0x140c7fe40 symbol=SQ_CollectEntities_140C7FE40 status=cleaned name=SQ_CollectEntities subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_CollectEntities_140C7FE40(VM* vm)
 {
     NewArray_141062040(vm, 0);
@@ -118,7 +119,7 @@ extern "C" DECOMP_NOINLINE int SQ_CollectEntities_140C7FE40(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140c7ffc0 symbol=SQ_CollectActiveEntities_140C7FFC0 status=matched name=sub_140c7ffc0 subsys=server_and_world
+// @decomp va=0x140c7ffc0 symbol=SQ_CollectActiveEntities_140C7FFC0 status=cleaned name=SQ_CollectActiveEntities subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_CollectActiveEntities_140C7FFC0(VM* vm)
 {
     NewArray_141062040(vm, 0);

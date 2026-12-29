@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script compiler: parses try/catch exception statements.
 #include "tier0/platform.h"
 
 
@@ -51,7 +52,7 @@ extern "C" int Declare_141088040(void*, Identifier*, void*, int);
 extern "C" const char ExpectedName_1415B6830[];
 }
 
-// @decomp va=0x141077500 symbol=Miles_ParseTryCatch_141077500 status=matched name=sub_141077500 subsys=audio_and_miles
+// @decomp va=0x141077500 symbol=Miles_ParseTryCatch_141077500 status=cleaned name=Miles_ParseTryCatch subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* Miles_ParseTryCatch_141077500(Parser* parser)
 {
     Node* node = NewNode_141087610(parser->arena, 0x2c, 3);

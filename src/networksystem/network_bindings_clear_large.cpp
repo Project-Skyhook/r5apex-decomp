@@ -1,3 +1,4 @@
+// Source Engine networksystem: clears network binding red-black tree entries.
 #include "tier1/utl_tree_clear.h"
 
 namespace NetworkBindings
@@ -55,7 +56,7 @@ extern "C" RBNode<u16, 24>* TreeLinks_1402CE040(Tree*, u16);
 }
 using namespace NetworkBindings;
 
-// @decomp va=0x1402c3f20 symbol=NetworkBindings_Clear_1402C3F20 status=matched name=NetworkBindings_Clear subsys=network
+// @decomp va=0x1402c3f20 symbol=NetworkBindings_Clear_1402C3F20 status=cleaned name=NetworkBindings_Clear subsys=network
 extern "C" DECOMP_NOINLINE void NetworkBindings_Clear_1402C3F20(Tree* tree)
 {
     for (unsigned i = 0; i < tree->m_NumElements; ++i)

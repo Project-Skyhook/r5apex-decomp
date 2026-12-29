@@ -80,7 +80,7 @@ extern "C" void FF_DestroyGameRulesBase(void* p);
 extern "C" void FF_Destroy880Sub(void* p);
 extern "C" void FF_DestroyPropBase(void* p);
 extern "C" void FF_DestroySNDBase(void* p);
-extern "C" void FF_DestroyMapFE(void);
+extern "C" void sub_140900000(void);
 extern "C" void FF_Destroy90ASub(void* p);
 
 // @decomp va=0x140786e60 symbol=FF_PurgeList786 status=cleaned name=FF_PurgeList786 subsys=client_entities
@@ -161,7 +161,7 @@ struct FF_Obj880
 // @decomp va=0x1408feba0 symbol=FF_DestroyMapFE status=cleaned name=FF_DestroyMapFE subsys=client_entities
 extern "C" DECOMP_NOINLINE void FF_DestroyMapFE(void)
 {
-    FF_DestroyMapFE();
+    sub_140900000();
     *(u16*)(g_FFMapFE + 0x1c) = 0xFFFF;
     FF_PurgeMemory((void**)g_FFMapFE, (s64*)(g_FFMapFE + 0x08), *(s64*)(g_FFMapFE + 0x10));
     *(u16*)(g_FFMapFE + 0x1e) = 0xFFFF;

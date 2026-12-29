@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_DeathBoxProp.
 #include "tier0/platform.h"
 
 namespace Send_DT_DeathBoxProp
@@ -141,7 +142,7 @@ extern "C" Table SendTable_1427A2310;
 }
 using namespace Send_DT_DeathBoxProp;
 
-// @decomp va=0x140dfb8d0 symbol=SendInit_DT_DeathBoxProp status=matched name=sub_140dfb8d0 subsys=server_and_world
+// @decomp va=0x140dfb8d0 symbol=SendInit_DT_DeathBoxProp status=cleaned name=DT_DeathBoxProp::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_DeathBoxProp()
 {
     static Property props[] = {

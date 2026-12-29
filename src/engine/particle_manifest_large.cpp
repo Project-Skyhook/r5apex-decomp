@@ -1,3 +1,5 @@
+// Source Engine: Loads particles/particles_manifest.txt KeyValues and collects referenced particle file paths.
+
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -66,7 +68,7 @@ extern "C" int Compare_140466D30(const char*, const char*);
 extern "C" __declspec(noalias) void SetString_14047FA30(FileName*, const char*, size_t);
 extern "C" void Grow_1401E2C00(FileList*);
 
-// @decomp va=0x140235cd0 symbol=GetParticleManifest_140235CD0 status=matched name=sub_140235cd0 subsys=engine_core
+// @decomp va=0x140235cd0 symbol=GetParticleManifest_140235CD0 status=cleaned name=GetParticleManifest_140235CD0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void GetParticleManifest_140235CD0(FileList* files)
 {
     const char* path = "particles/particles_manifest.txt";

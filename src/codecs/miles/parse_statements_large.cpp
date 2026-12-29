@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script compiler: parses block statement sequences.
 namespace
 {
 struct Compiler
@@ -27,7 +28,7 @@ extern "C" void EndStatement_1410694C0(Compiler*);
 extern "C" __declspec(noreturn) void Error_141068FB0(Compiler*, const char*);
 }
 
-// @decomp va=0x14106fa90 symbol=Miles_ParseStatements_14106FA90 status=matched name=SQCompiler::Statements subsys=audio_and_miles
+// @decomp va=0x14106fa90 symbol=Miles_ParseStatements_14106FA90 status=cleaned name=SQCompiler::Statements subsys=audio_and_miles
 extern "C" __declspec(noinline) Node* Miles_ParseStatements_14106FA90(Compiler* self)
 {
     int token = self->token;

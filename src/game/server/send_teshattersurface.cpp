@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_TEShatterSurface.
 #include "tier0/platform.h"
 
 namespace Send_DT_TEShatterSurface
@@ -160,7 +161,7 @@ extern "C" Table SendTable_1427BB8A0;
 }
 using namespace Send_DT_TEShatterSurface;
 
-// @decomp va=0x140e20860 symbol=SendInit_DT_TEShatterSurface status=matched name=sub_140e20860 subsys=server_and_world
+// @decomp va=0x140e20860 symbol=SendInit_DT_TEShatterSurface status=cleaned name=DT_TEShatterSurface::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_TEShatterSurface()
 {
     static Property props[] = {

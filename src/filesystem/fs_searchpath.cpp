@@ -1,3 +1,4 @@
+// Source Engine filesystem: search path, material/input/localize helper, and pool management routines.
 #include "tier0/platform.h"
 
 #include <cstring>
@@ -427,7 +428,7 @@ extern "C" uint8 g_MatGluePoolBase[0x10000];
 // Verified Matches (16 funcs = 1,107 B)
 // ============================================================================
 
-// @decomp va=0x140387ee0 symbol=CBaseFileSystem_Precache status=matched name=CBaseFileSystem::vfunc_9 subsys=files_and_rpak
+// @decomp va=0x140387ee0 symbol=CBaseFileSystem_Precache status=cleaned name=CBaseFileSystem::Precache subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool CBaseFileSystem_Precache(IBaseFileSystemOps* self, const char* fileName, const char* pathID)
 {
     char resolved[0x104];
@@ -447,7 +448,7 @@ extern "C" DECOMP_NOINLINE bool CBaseFileSystem_Precache(IBaseFileSystemOps* sel
     return true;
 }
 
-// @decomp va=0x14039e920 symbol=CInputSystem_Dtor status=matched name=sub_14039e920 subsys=files_and_rpak
+// @decomp va=0x14039e920 symbol=CInputSystem_Dtor status=cleaned name=CInputSystem_Dtor subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CInputSystem_Dtor(InputSystemDtorRaw* self)
 {
     self->vtable = &g_InputSysVtable;
@@ -468,7 +469,7 @@ extern "C" DECOMP_NOINLINE void CInputSystem_Dtor(InputSystemDtorRaw* self)
     self->vtable = &g_InputSysBaseVtable;
 }
 
-// @decomp va=0x14038d170 symbol=FsPool_ClearAll status=matched name=sub_14038d170 subsys=files_and_rpak
+// @decomp va=0x14038d170 symbol=FsPool_ClearAll status=cleaned name=FsPool_ClearAll subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void FsPool_ClearAll()
 {
     EnterCriticalSection(g_FsPoolCS);
@@ -481,7 +482,7 @@ extern "C" DECOMP_NOINLINE void FsPool_ClearAll()
     LeaveCriticalSection(g_FsPoolCS);
 }
 
-// @decomp va=0x1403ba130 symbol=CMaterialSystem_FirstMaterial status=matched name=CMaterialSystem::vfunc_105 subsys=files_and_rpak
+// @decomp va=0x1403ba130 symbol=CMaterialSystem_FirstMaterial status=cleaned name=CMaterialSystem::FirstMaterial subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE uint16 CMaterialSystem_FirstMaterial(uint8* self)
 {
     uint8* tree = self + 0x3D0;
@@ -491,7 +492,7 @@ extern "C" DECOMP_NOINLINE uint16 CMaterialSystem_FirstMaterial(uint8* self)
     return idx;
 }
 
-// @decomp va=0x1403a5c80 symbol=CLocalize_FirstString status=matched name=CLocalize::vfunc_22 subsys=files_and_rpak
+// @decomp va=0x1403a5c80 symbol=CLocalize_FirstString status=cleaned name=CLocalize::FirstString subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int32 CLocalize_FirstString(uint8* self)
 {
     uint8* tree = self + 0x48;
@@ -501,7 +502,7 @@ extern "C" DECOMP_NOINLINE int32 CLocalize_FirstString(uint8* self)
     return idx;
 }
 
-// @decomp va=0x14039bd50 symbol=ImeEditSession_QueryInterface status=matched name=ImeEditSession::vfunc_0 subsys=files_and_rpak
+// @decomp va=0x14039bd50 symbol=ImeEditSession_QueryInterface status=cleaned name=ImeEditSession::QueryInterface subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int32 ImeEditSession_QueryInterface(IComAddRef* self, const Guid16* riid, void** ppv)
 {
     if (!ppv)
@@ -526,7 +527,7 @@ extern "C" DECOMP_NOINLINE int32 ImeEditSession_QueryInterface(IComAddRef* self,
     return (int32)0x80004002;
 }
 
-// @decomp va=0x140393f50 symbol=ZipEntry_CompareSort status=matched name=sub_140393f50 subsys=files_and_rpak
+// @decomp va=0x140393f50 symbol=ZipEntry_CompareSort status=cleaned name=ZipEntry_CompareSort subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int32 ZipEntry_CompareSort(const uint8* a, const uint8* b)
 {
     int32 d = (int32)(*reinterpret_cast<const int16*>(a + 0x38)) - (int32)(*reinterpret_cast<const int16*>(b + 0x38));
@@ -540,7 +541,7 @@ extern "C" DECOMP_NOINLINE int32 ZipEntry_CompareSort(const uint8* a, const uint
     return d;
 }
 
-// @decomp va=0x14038c800 symbol=CBaseFileSystem_GetLocalPath status=matched name=CBaseFileSystem::vfunc_42 subsys=files_and_rpak
+// @decomp va=0x14038c800 symbol=CBaseFileSystem_GetLocalPath status=cleaned name=CBaseFileSystem::GetLocalPath subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool CBaseFileSystem_GetLocalPath(uint8* self, const char* src, char* dst, uint64 maxLen)
 {
     dst[0] = '\0';
@@ -549,7 +550,7 @@ extern "C" DECOMP_NOINLINE bool CBaseFileSystem_GetLocalPath(uint8* self, const 
     return PathTable_FindLocal(self + 0x1F0, dst, maxLen, src);
 }
 
-// @decomp va=0x1403a8960 symbol=ColorCorr_CompareWeight status=matched name=sub_1403a8960 subsys=files_and_rpak
+// @decomp va=0x1403a8960 symbol=ColorCorr_CompareWeight status=cleaned name=ColorCorr_CompareWeight subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int32 ColorCorr_CompareWeight(const uint8* const* a, const uint8* const* b)
 {
     float fa = *reinterpret_cast<const float*>(*a + 0x1C);
@@ -559,7 +560,7 @@ extern "C" DECOMP_NOINLINE int32 ColorCorr_CompareWeight(const uint8* const* a, 
     return (fa > fb) ? -1 : 0;
 }
 
-// @decomp va=0x1403ad050 symbol=CMaterial_IncrementRef status=matched name=CMaterial::vfunc_17 subsys=files_and_rpak
+// @decomp va=0x1403ad050 symbol=CMaterial_IncrementRef status=cleaned name=CMaterial::IncrementRef subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterial_IncrementRef(uint8* self)
 {
     if (!CMaterial_IsLoaded(self))
@@ -567,20 +568,20 @@ extern "C" DECOMP_NOINLINE void CMaterial_IncrementRef(uint8* self)
     (*reinterpret_cast<int32*>(self + 0x124))++;
 }
 
-// @decomp va=0x1403b14f0 symbol=CMaterial_SetVec3Var status=matched name=CMaterial::vfunc_122 subsys=files_and_rpak
+// @decomp va=0x1403b14f0 symbol=CMaterial_SetVec3Var status=cleaned name=CMaterial::SetVec3Var subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterial_SetVec3Var(void* self, uint16 varId, const float* vec)
 {
     CMaterial_SetVec3Impl(self, varId, vec[0], vec[1], vec[2]);
 }
 
-// @decomp va=0x1403b6b00 symbol=CMaterialSubRect_SetVec2Var status=matched name=CMaterialSubRect::vfunc_120 subsys=files_and_rpak
+// @decomp va=0x1403b6b00 symbol=CMaterialSubRect_SetVec2Var status=cleaned name=CMaterialSubRect::SetVec2Var subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterialSubRect_SetVec2Var(uint8* self, int16 idx, const float* v)
 {
     if (idx < 1000)
         (*reinterpret_cast<IMatSubRectParent**>(self + 8))->SetVec2Var3C8(idx, v[0], v[1]);
 }
 
-// @decomp va=0x140387eb0 symbol=CBaseFileSystem_FlushHandle status=matched name=CBaseFileSystem::vfunc_8 subsys=files_and_rpak
+// @decomp va=0x140387eb0 symbol=CBaseFileSystem_FlushHandle status=cleaned name=CBaseFileSystem::FlushHandle subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CBaseFileSystem_FlushHandle(void* self, uint8* handle)
 {
     if (handle)
@@ -591,14 +592,14 @@ extern "C" DECOMP_NOINLINE void CBaseFileSystem_FlushHandle(void* self, uint8* h
     }
 }
 
-// @decomp va=0x1403b63c0 symbol=CMaterialSubRect_ReleaseIfZero status=matched name=CMaterialSubRect::vfunc_91 subsys=files_and_rpak
+// @decomp va=0x1403b63c0 symbol=CMaterialSubRect_ReleaseIfZero status=cleaned name=CMaterialSubRect::ReleaseIfZero subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterialSubRect_ReleaseIfZero(uint8* self)
 {
     if (*reinterpret_cast<int16*>(self + 0x32) <= 0)
         reinterpret_cast<IMatSysRelease*>(g_MatSysGlobalObj)->ReleaseSubRect5C8(self);
 }
 
-// @decomp va=0x14038d760 symbol=FsDir_CompareEntry status=matched name=sub_14038d760 subsys=files_and_rpak
+// @decomp va=0x14038d760 symbol=FsDir_CompareEntry status=cleaned name=FsDir_CompareEntry subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int32 FsDir_CompareEntry(void* ctx, const uint8* a, const uint8* b)
 {
     uint32 va = *reinterpret_cast<const uint32*>(a + 8);
@@ -608,7 +609,7 @@ extern "C" DECOMP_NOINLINE int32 FsDir_CompareEntry(void* ctx, const uint8* a, c
     return (vb < va) ? 1 : 0;
 }
 
-// @decomp va=0x140383e00 symbol=CBaseFileSystem_IsVpkFile status=matched name=CBaseFileSystem::vfunc_72 subsys=files_and_rpak
+// @decomp va=0x140383e00 symbol=CBaseFileSystem_IsVpkFile status=cleaned name=CBaseFileSystem::IsVpkFile subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool CBaseFileSystem_IsVpkFile(void* self, const uint8* fh)
 {
     if (fh)
@@ -620,7 +621,7 @@ extern "C" DECOMP_NOINLINE bool CBaseFileSystem_IsVpkFile(void* self, const uint
 // Batch 3 Clean files_and_rpak Functions
 // ============================================================================
 
-// @decomp va=0x1403628d0 symbol=Fs_LookupEntryPtr status=matched name=sub_1403628d0 subsys=files_and_rpak
+// @decomp va=0x1403628d0 symbol=Fs_LookupEntryPtr status=cleaned name=Fs_LookupEntryPtr subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Fs_LookupEntryPtr(const char* name, void** outPtr)
 {
     uint8* node;
@@ -894,7 +895,7 @@ extern "C" void* __fastcall BatchD_FallbackIface(const char* name);
 extern "C" int32 __fastcall BatchD_LocFindIdx(void* self, const char* name);
 extern "C" int32 __fastcall BatchD_VpkFindIdx(void* self, const char* name);
 
-// @decomp va=0x1403a0210 symbol=CInputSystem_SetFocusEvent status=matched name=CInputSystem::vfunc_19 subsys=files_and_rpak
+// @decomp va=0x1403a0210 symbol=CInputSystem_SetFocusEvent status=cleaned name=CInputSystem::SetFocusEvent subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CInputSystem_SetFocusEvent(uint8* self, int32 evType)
 {
     if (*reinterpret_cast<int32*>(self + 0x1780) <= 0)
@@ -1019,7 +1020,7 @@ extern "C" void __fastcall BatchH_MatSysFactory();
 extern "C" void __fastcall BatchH_MatSysCb();
 extern "C" void __fastcall BatchH_CCDestroy(void* item);
 
-// @decomp va=0x140387580 symbol=CBaseFileSystem_SizeByName status=matched name=CBaseFileSystem::vfunc_6 subsys=files_and_rpak
+// @decomp va=0x140387580 symbol=CBaseFileSystem_SizeByName status=cleaned name=CBaseFileSystem::SizeByName subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int64 CBaseFileSystem_SizeByName(uint8* self, const char* fileName, const char* pathID)
 {
     if (!fileName || fileName[0] == '\0')
@@ -1241,7 +1242,7 @@ public:
     virtual void Sync368(void* f, int32 a) = 0; // +0x368
 };
 
-// @decomp va=0x140387df0 symbol=CBaseFileSystem_SyncHandle status=matched name=CBaseFileSystem::vfunc_25 subsys=files_and_rpak
+// @decomp va=0x140387df0 symbol=CBaseFileSystem_SyncHandle status=cleaned name=CBaseFileSystem::SyncHandle subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CBaseFileSystem_SyncHandle(void* self, uint8* fh, int32 a)
 {
     (void)self;

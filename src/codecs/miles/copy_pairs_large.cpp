@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script VM: copies key/value pair slots between script containers.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -33,7 +34,7 @@ extern "C" u64 Total_14D4F38F8;
 struct Array { int context; Pair* values; u32 count, capacity; };
 }
 
-// @decomp va=0x141068890 symbol=Miles_CopyPairs_141068890 status=matched name=sub_141068890 subsys=audio_and_miles
+// @decomp va=0x141068890 symbol=Miles_CopyPairs_141068890 status=cleaned name=Miles_CopyPairs subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_CopyPairs_141068890(Array* self, const Array* source)
 {
     for (u32 i = 0; i < self->count; ++i)

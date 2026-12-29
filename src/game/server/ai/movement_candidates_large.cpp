@@ -1,3 +1,4 @@
+// Server AI move target testing and nearest candidate selection helpers.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -64,7 +65,7 @@ extern void Probe_140F0A6F0(void*, int, const Vector&, const Vector&, unsigned, 
 }
 using namespace AIMoveTargets;
 
-// @decomp va=0x140f15ad0 symbol=AI_TestMove_140F15AD0 status=matched name=sub_140f15ad0 subsys=ai_and_nav
+// @decomp va=0x140f15ad0 symbol=AI_TestMove_140F15AD0 status=cleaned name=AI_TestMove subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_TestMove_140F15AD0(Navigator* self, bool direct, bool check, const Vector& goal)
 {
     int flags = check ? 0x214 : 0x14;
@@ -79,7 +80,7 @@ extern "C" DECOMP_NOINLINE bool AI_TestMove_140F15AD0(Navigator* self, bool dire
     return trace.status >= 0;
 }
 
-// @decomp va=0x140ebf470 symbol=AI_NearestCandidate_140EBF470 status=matched name=sub_140ebf470 subsys=ai_and_nav
+// @decomp va=0x140ebf470 symbol=AI_NearestCandidate_140EBF470 status=cleaned name=AI_NearestCandidate subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Entity* AI_NearestCandidate_140EBF470(Entity* self)
 {
     auto a = self->candidates->first.get();

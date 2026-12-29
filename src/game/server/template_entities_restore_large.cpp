@@ -1,3 +1,4 @@
+// Server CTemplate_SaveRestoreBlockHandler template entity restore routine.
 #include <intrin.h>
 #include <string.h>
 
@@ -119,7 +120,7 @@ static __forceinline void Grow(EntityList& list, long long amount)
     }
 }
 
-// @decomp va=0x140e1b5f0 symbol=RestoreTemplates_140E1B5F0 status=matched name=CTemplate_SaveRestoreBlockHandler::vfunc_7 subsys=server_and_world
+// @decomp va=0x140e1b5f0 symbol=RestoreTemplates_140E1B5F0 status=cleaned name=CTemplate_SaveRestoreBlockHandler::vfunc_7 subsys=server_and_world
 extern "C" void RestoreTemplates_140E1B5F0(char* self, Restore* restore)
 {
     if (!self[8])

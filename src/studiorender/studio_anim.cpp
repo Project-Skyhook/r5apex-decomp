@@ -339,7 +339,7 @@ extern "C" DECOMP_NOINLINE void CombatChar_BeginContextAction8(C_BaseAnimatingEn
     s32 nState = pThis->m_nContextActionState;
     if (nState != 0)
     {
-        AnimScript_RaiseError("ContextAction_Begin8: already busy (%s)", g_pszContextActionNames[nState]);
+        AnimScript_RaiseError("ContextAction_SetInVehicle: Already in the middle of a context action: %s\n", g_pszContextActionNames[nState]);
         return;
     }
     pThis->m_nContextActionState = 8;
@@ -351,7 +351,7 @@ extern "C" DECOMP_NOINLINE void CombatChar_BeginContextAction10(C_BaseAnimatingE
     s32 nState = pThis->m_nContextActionState;
     if (nState != 0)
     {
-        AnimScript_RaiseError("ContextAction_Begin10: already busy (%s)", g_pszContextActionNames[nState]);
+        AnimScript_RaiseError("ContextAction_SetFastball: Already in the middle of a context action: %s\n", g_pszContextActionNames[nState]);
         return;
     }
     pThis->m_nContextActionState = 10;
@@ -363,7 +363,7 @@ extern "C" DECOMP_NOINLINE void CombatChar_BeginContextAction11(C_BaseAnimatingE
     s32 nState = pThis->m_nContextActionState;
     if (nState != 0)
     {
-        AnimScript_RaiseError("ContextAction_Begin11: already busy (%s)", g_pszContextActionNames[nState]);
+        AnimScript_RaiseError("ContextAction_SetReviving: Already in the middle of a context action: %s\n", g_pszContextActionNames[nState]);
         return;
     }
     pThis->m_nContextActionState = 11;
@@ -375,7 +375,7 @@ extern "C" DECOMP_NOINLINE void CombatChar_BeginContextAction12(C_BaseAnimatingE
     s32 nState = pThis->m_nContextActionState;
     if (nState != 0)
     {
-        AnimScript_RaiseError("ContextAction_Begin12: already busy (%s)", g_pszContextActionNames[nState]);
+        AnimScript_RaiseError("ContextAction_SetBeingRevived: Already in the middle of a context action: %s\n", g_pszContextActionNames[nState]);
         return;
     }
     pThis->m_nContextActionState = 12;
@@ -387,7 +387,7 @@ extern "C" DECOMP_NOINLINE void CombatChar_EndContextAction1(C_BaseAnimatingEnt*
     s32 nState = pThis->m_nContextActionState;
     if (nState != 1)
     {
-        AnimScript_RaiseError("ContextAction_End1: invalid state (%s)", g_pszContextActionNames[nState]);
+        AnimScript_RaiseError("ContextAction_ClearBusy: Not currently in a busy context action: %s\n", g_pszContextActionNames[nState]);
         return;
     }
     pThis->m_nContextActionState = 0;
@@ -399,7 +399,7 @@ extern "C" DECOMP_NOINLINE void CombatChar_EndContextAction8(C_BaseAnimatingEnt*
     s32 nState = pThis->m_nContextActionState;
     if (nState != 8)
     {
-        AnimScript_RaiseError("ContextAction_End8: invalid state (%s)", g_pszContextActionNames[nState]);
+        AnimScript_RaiseError("ContextAction_ClearInVehicle: Not currently in a vehicle context action: %s\n", g_pszContextActionNames[nState]);
         return;
     }
     pThis->m_nContextActionState = 0;
@@ -411,7 +411,7 @@ extern "C" DECOMP_NOINLINE void CombatChar_EndContextAction10(C_BaseAnimatingEnt
     s32 nState = pThis->m_nContextActionState;
     if (nState != 10)
     {
-        AnimScript_RaiseError("ContextAction_End10: invalid state (%s)", g_pszContextActionNames[nState]);
+        AnimScript_RaiseError("ContextAction_ClearFastball: Not currently in a fastball context action: %s\n", g_pszContextActionNames[nState]);
         return;
     }
     pThis->m_nContextActionState = 0;
@@ -423,7 +423,7 @@ extern "C" DECOMP_NOINLINE void CombatChar_EndContextAction11(C_BaseAnimatingEnt
     s32 nState = pThis->m_nContextActionState;
     if (nState != 11)
     {
-        AnimScript_RaiseError("ContextAction_End11: invalid state (%s)", g_pszContextActionNames[nState]);
+        AnimScript_RaiseError("ContextAction_ClearReviving: Not currently in a reviving context action: %s\n", g_pszContextActionNames[nState]);
         return;
     }
     pThis->m_nContextActionState = 0;
@@ -435,7 +435,7 @@ extern "C" DECOMP_NOINLINE void CombatChar_EndContextAction12(C_BaseAnimatingEnt
     s32 nState = pThis->m_nContextActionState;
     if (nState != 12)
     {
-        AnimScript_RaiseError("ContextAction_End12: invalid state (%s)", g_pszContextActionNames[nState]);
+        AnimScript_RaiseError("ContextAction_ClearBeingRevived: Not currently in a being-reviving context action: %s\n", g_pszContextActionNames[nState]);
         return;
     }
     pThis->m_nContextActionState = 0;
@@ -447,7 +447,7 @@ extern "C" DECOMP_NOINLINE bool CombatChar_BeginMeleeExecAttack(C_BaseAnimatingE
     s32 nState = pThis->m_nContextActionState;
     if (nState != 0)
     {
-        AnimScript_RaiseError("ContextAction_BeginMeleeAttack: already busy (%s)", g_pszContextActionNames[nState]);
+        AnimScript_RaiseError("Already performing a context action: %s\n", g_pszContextActionNames[nState]);
         return false;
     }
     pThis->m_nContextActionState = 2;
@@ -460,7 +460,7 @@ extern "C" DECOMP_NOINLINE bool CombatChar_BeginMeleeExecTarget(C_BaseAnimatingE
     s32 nState = pThis->m_nContextActionState;
     if (nState != 0)
     {
-        AnimScript_RaiseError("ContextAction_BeginMeleeTarget: already busy (%s)", g_pszContextActionNames[nState]);
+        AnimScript_RaiseError("Already performing a context action: %s\n", g_pszContextActionNames[nState]);
         return false;
     }
     pThis->m_nContextActionState = 3;
@@ -534,7 +534,7 @@ extern "C" DECOMP_NOINLINE u32 BaseAnimating_GetStatusSlotByte0(C_BaseAnimatingE
 {
     if (static_cast<u32>(nSlot) <= 7u)
         return static_cast<u8>(pThis->m_nStatusSlots[nSlot]);
-    AnimScript_RaiseError("Status slot index out of range [0,%d): %d", 8, nSlot);
+    AnimScript_RaiseError("Highlight: context ID should be >= 0 and < %d. Actual value is %d.\n", 8, nSlot);
     return 0;
 }
 
@@ -543,7 +543,7 @@ extern "C" DECOMP_NOINLINE u32 BaseAnimating_GetStatusSlotByte1(C_BaseAnimatingE
 {
     if (static_cast<u32>(nSlot) <= 7u)
         return static_cast<u8>(pThis->m_nStatusSlots[nSlot] >> 8);
-    AnimScript_RaiseError("Status slot index out of range [0,%d): %d", 8, nSlot);
+    AnimScript_RaiseError("Highlight: context ID should be >= 0 and < %d. Actual value is %d.\n", 8, nSlot);
     return 0;
 }
 
@@ -552,7 +552,7 @@ extern "C" DECOMP_NOINLINE bool BaseAnimating_GetStatusSlotBit30(C_BaseAnimating
 {
     if (static_cast<u32>(nSlot) <= 7u)
         return ((pThis->m_nStatusSlots[nSlot] >> 30) & 1u) != 0;
-    AnimScript_RaiseError("Status slot index out of range [0,%d): %d", 8, nSlot);
+    AnimScript_RaiseError("Highlight: context ID should be >= 0 and < %d. Actual value is %d.\n", 8, nSlot);
     return false;
 }
 
@@ -561,7 +561,7 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_SetSkinIndex(C_BaseAnimatingEnt* p
 {
     if (nSkin < 0)
     {
-        AnimScript_RaiseError("Skin index cannot be negative");
+        AnimScript_RaiseError("pass through flags must be positive not %i. Setting to 0 instead\n");
         static_cast<volatile s32&>(pThis->m_nSkinIndex) = 0;
         return;
     }
@@ -603,7 +603,7 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_DrainShieldHealth(C_BaseAnimatingE
 {
     if (nAmount < 0)
     {
-        AnimScript_RaiseError("Shield drain amount must be >= 0");
+        AnimScript_RaiseError("Energy must be positive to take energy. Tried to take %i energy\n");
         return;
     }
     s32 nNext = pThis->m_nShieldHealth - nAmount;

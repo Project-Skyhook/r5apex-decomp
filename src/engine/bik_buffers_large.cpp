@@ -1,3 +1,5 @@
+// Source Engine: Allocates Y/Cr/Cb/alpha frame plane buffers from Bink frame buffer requirements.
+
 #include "tier0/platform.h"
 
 struct MovieAllocator
@@ -54,7 +56,7 @@ static FORCEINLINE void *AllocPlane(size_t size)
     return aligned;
 }
 
-// @decomp va=0x1402aee00 symbol=Movie_AllocateFrameBuffers_1402AEE00 status=matched name=sub_1402aee00 subsys=engine_core
+// @decomp va=0x1402aee00 symbol=Movie_AllocateFrameBuffers_1402AEE00 status=cleaned name=Movie_AllocateFrameBuffers_1402AEE00 subsys=engine_core
 extern "C" DECOMP_NOINLINE void Movie_AllocateFrameBuffers_1402AEE00(Movie *__restrict movie)
 {
     BinkGetFrameBuffersInfo(movie->bink, &movie->buffers);

@@ -1,3 +1,5 @@
+// Source Engine: CUtlFixedMemory block growth helpers for 24-byte global and 112-byte instance pools.
+
 #include "tier0/platform.h"
 
 namespace
@@ -76,14 +78,14 @@ static FORCEINLINE void GrowBlocks(FixedMemory* self, s64 requested)
     }
 }
 
-// @decomp va=0x1402a0f60 symbol=GrowFixedMemory24_1402A0F60 status=matched name=sub_1402a0f60 subsys=engine_core
+// @decomp va=0x1402a0f60 symbol=GrowFixedMemory24_1402A0F60 status=cleaned name=GrowFixedMemory24_1402A0F60 subsys=engine_core
 extern "C" DECOMP_NOINLINE void GrowFixedMemory24_1402A0F60(void*, s64 requested)
 {
     if (requested > 0)
         GrowBlocks<24>(&g_storage_16069FC30, requested);
 }
 
-// @decomp va=0x1402a1150 symbol=GrowFixedMemory112_1402A1150 status=matched name=sub_1402a1150 subsys=engine_core
+// @decomp va=0x1402a1150 symbol=GrowFixedMemory112_1402A1150 status=cleaned name=GrowFixedMemory112_1402A1150 subsys=engine_core
 extern "C" DECOMP_NOINLINE void GrowFixedMemory112_1402A1150(FixedMemory* self, s64 requested)
 {
     GrowBlocks<112>(self, requested);

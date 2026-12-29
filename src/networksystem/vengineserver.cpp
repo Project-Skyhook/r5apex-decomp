@@ -673,7 +673,7 @@ extern "C" DECOMP_NOINLINE void CVEngineServer_vfunc_30(void* self)
 {
     if (!g_bSvSessionActive)
     {
-        SV_LogWarning("Session not active");
+        SV_LogWarning("MessageCancel called with no active message\n");
         return;
     }
     g_nSvSessionState = -1;

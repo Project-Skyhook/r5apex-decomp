@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server script bindings forwarding server strings, finding entities, and querying player strings.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -63,7 +64,7 @@ static FORCEINLINE const char* String(const Value& value)
 }
 using namespace ServerStringCalls;
 
-// @decomp va=0x140e61560 symbol=SQ_SendServerStrings_140E61560 status=matched name=sub_140e61560 subsys=server_and_world
+// @decomp va=0x140e61560 symbol=SQ_SendServerStrings_140E61560 status=cleaned name=SQ_SendServerStrings_140E61560 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SendServerStrings_140E61560(VM* vm)
 {
     Value* args = vm->args;
@@ -72,7 +73,7 @@ extern "C" DECOMP_NOINLINE int SQ_SendServerStrings_140E61560(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e615d0 symbol=SQ_SendServerStrings_140E615D0 status=matched name=sub_140e615d0 subsys=server_and_world
+// @decomp va=0x140e615d0 symbol=SQ_SendServerStrings_140E615D0 status=cleaned name=SQ_SendServerStrings_140E615D0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SendServerStrings_140E615D0(VM* vm)
 {
     Value* args = vm->args;
@@ -81,7 +82,7 @@ extern "C" DECOMP_NOINLINE int SQ_SendServerStrings_140E615D0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e64740 symbol=SQ_FindEntity_140E64740 status=matched name=sub_140e64740 subsys=server_and_world
+// @decomp va=0x140e64740 symbol=SQ_FindEntity_140E64740 status=cleaned name=SQ_FindEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_FindEntity_140E64740(VM* vm)
 {
     Value* args = vm->args;
@@ -92,7 +93,7 @@ extern "C" DECOMP_NOINLINE int SQ_FindEntity_140E64740(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e70120 symbol=SQ_QueryPlayerString_140E70120 status=matched name=sub_140e70120 subsys=server_and_world
+// @decomp va=0x140e70120 symbol=SQ_QueryPlayerString_140E70120 status=cleaned name=SQ_QueryPlayerString_140E70120 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_QueryPlayerString_140E70120(VM* vm)
 {
     u8* receiver;
@@ -104,7 +105,7 @@ extern "C" DECOMP_NOINLINE int SQ_QueryPlayerString_140E70120(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e762c0 symbol=SQ_QueryPlayerString_140E762C0 status=matched name=sub_140e762c0 subsys=server_and_world
+// @decomp va=0x140e762c0 symbol=SQ_QueryPlayerString_140E762C0 status=cleaned name=SQ_QueryPlayerString_140E762C0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_QueryPlayerString_140E762C0(VM* vm)
 {
     u8* receiver;

@@ -1,3 +1,4 @@
+// Source Engine filesystem: initializes per-operation file context state.
 #include "tier0/platform.h"
 
 struct FileSource
@@ -42,7 +43,7 @@ struct FileContext
 };
 
 #include <new>
-// @decomp va=0x140361a30 symbol=InitFileContext_140361A30 status=matched name=sub_140361a30 subsys=files_and_rpak
+// @decomp va=0x140361a30 symbol=InitFileContext_140361A30 status=cleaned name=InitFileContext subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE FileContext* InitFileContext_140361A30(FileContext* ptr, FileSource* owner, void* user, void* data)
 {
     return new (ptr) FileContext(owner, user, data);

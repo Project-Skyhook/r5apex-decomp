@@ -226,7 +226,7 @@ extern "C" {
     void* ClientModeShared_GetAnimMapTable();
     void* ClientModeShared_LookupAnimMap(void* table, const char* name);
     int C_Player_GetObserverMode(void* player);
-    int CVTFTexture_ComputeMipSize(void* self, int mip, int mipCount);
+    int CVTFTexture_ComputeFaceSize_1405A34A0(void* self, int mip, int mipCount);
     int Support_strcmp(const char* a, const char* b);
     void CHLClient_SetupPlayerView(void* player, void* view);
     void CMatSystemSurface_DrawSetTextColorRGBA(void* self, int r, int g, int b, int a);
@@ -543,7 +543,7 @@ extern "C" DECOMP_NOINLINE bool C_Player_IsThirdPersonObserver(void* self)
 // @decomp va=0x1405a3570 symbol=CVTFTexture_ComputeTotalSize status=cleaned name=CVTFTexture::ComputeTotalSize subsys=physics
 extern "C" DECOMP_NOINLINE s32 CVTFTexture_ComputeTotalSize(CVTFTexture* self)
 {
-    s32 mipBytes = CVTFTexture_ComputeMipSize(self, 0, self->m_nMipCount);
+    s32 mipBytes = CVTFTexture_ComputeFaceSize_1405A34A0(self, 0, self->m_nMipCount);
     return mipBytes * (self->m_nFaceCount * self->m_nFrameCount);
 }
 

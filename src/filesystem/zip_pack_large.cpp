@@ -1,3 +1,4 @@
+// Source Engine filesystem: CZipPackFile preload setup and initialization.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -50,7 +51,7 @@ struct ZipPack {
 }
 using namespace ZipPreload;
 
-// @decomp va=0x140380fa0 symbol=ZipPack_SetupPreload_380FA0 status=matched name=CZipPackFile::vfunc_7 subsys=files_and_rpak
+// @decomp va=0x140380fa0 symbol=ZipPack_SetupPreload_380FA0 status=cleaned name=CZipPackFile::SetupPreload subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ZipPack_SetupPreload_380FA0(ZipPack* pack)
 {
     if (pack->header || !pack->preloadSize)
@@ -79,7 +80,7 @@ extern "C" ZipPack::Methods g_ZipPackMethods_141356038;
 extern "C" int (*InitLock_1412969B8)(void*, unsigned);
 extern "C" void InitIndex_140480680(void*);
 
-// @decomp va=0x1403819c0 symbol=ZipPack_Init_3819C0 status=matched name=sub_1403819c0 subsys=files_and_rpak
+// @decomp va=0x1403819c0 symbol=ZipPack_Init_3819C0 status=cleaned name=ZipPack_Init subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE ZipPack* ZipPack_Init_3819C0(ZipPack* pack, void* owner)
 {
     pack->methods = &g_BasePackMethods_141355F40;

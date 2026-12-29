@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script compiler: parses 'for' loop statements.
 #include "tier0/platform.h"
 
 
@@ -63,7 +64,7 @@ static FORCEINLINE void LeaveScope(u8* arena)
 }
 }
 
-// @decomp va=0x141075080 symbol=Miles_ParseFor_141075080 status=matched name=sub_141075080 subsys=audio_and_miles
+// @decomp va=0x141075080 symbol=Miles_ParseFor_141075080 status=cleaned name=Miles_ParseFor subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* Miles_ParseFor_141075080(Parser* parser)
 {
     Node* node = NewNode_141087610(parser->arena, 0x24, 4);

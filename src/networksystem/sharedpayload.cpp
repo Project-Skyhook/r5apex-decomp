@@ -1,3 +1,4 @@
+// Source Engine networksystem: shared network message payload deserialization helper.
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -88,7 +89,7 @@ struct SharedPayload
     MessageReader payload;
 };
 
-// @decomp va=0x1403554d0 symbol=SharedPayload_Read status=matched name=shared_vfunc_3554d0 subsys=network
+// @decomp va=0x1403554d0 symbol=SharedPayload_Read status=cleaned name=SharedPayload::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SharedPayload_Read(SharedPayload* msg, MessageReader* reader)
 {
     msg->bits = reader->Read(32);

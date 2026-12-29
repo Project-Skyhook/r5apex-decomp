@@ -2808,7 +2808,7 @@ DECOMP_NOINLINE s32 SQ_Client_ent_check_bool_7af080(SQVM_CSB3* vm)
     bool res;
     if (!ent)
     {
-        SQ_ScriptError_CSB3("entity is null");
+        SQ_ScriptError_CSB3("IsPlayingParentedFirstAndThirdPersonAnimation(): No entity given\n");
         res = false;
     }
     else
@@ -2816,7 +2816,7 @@ DECOMP_NOINLINE s32 SQ_Client_ent_check_bool_7af080(SQVM_CSB3* vm)
         void* sub = ent->GetSubObj_550();
         if (!sub)
         {
-            SQ_ScriptError_CSB3("sub-object is null");
+            SQ_ScriptError_CSB3("IsPlayingParentedFirstAndThirdPersonAnimation(): Given entity is not a player\n");
             res = false;
         }
         else
@@ -2836,7 +2836,7 @@ DECOMP_NOINLINE s32 SQ_Client_ent_check_bool_7af130(SQVM_CSB3* vm)
     bool res;
     if (!ent)
     {
-        SQ_ScriptError_CSB3("entity is null");
+        SQ_ScriptError_CSB3("IsPlayingFirstAndThirdPersonAnimation(): No entity given\n");
         res = false;
     }
     else
@@ -2844,7 +2844,7 @@ DECOMP_NOINLINE s32 SQ_Client_ent_check_bool_7af130(SQVM_CSB3* vm)
         void* sub = ent->GetSubObj_550();
         if (!sub)
         {
-            SQ_ScriptError_CSB3("sub-object is null");
+            SQ_ScriptError_CSB3("IsPlayingFirstAndThirdPersonAnimation(): Given entity is not a player\n");
             res = false;
         }
         else
@@ -2864,7 +2864,7 @@ DECOMP_NOINLINE s32 SQ_Client_ent_check_bool_7af1e0(SQVM_CSB3* vm)
     bool res;
     if (!ent)
     {
-        SQ_ScriptError_CSB3("entity is null");
+        SQ_ScriptError_CSB3("IsPlayingFirstPersonAnimation(): No entity given\n");
         res = false;
     }
     else
@@ -2872,7 +2872,7 @@ DECOMP_NOINLINE s32 SQ_Client_ent_check_bool_7af1e0(SQVM_CSB3* vm)
         void* sub = ent->GetSubObj_550();
         if (!sub)
         {
-            SQ_ScriptError_CSB3("sub-object is null");
+            SQ_ScriptError_CSB3("IsPlayingFirstPersonAnimation(): Given entity is not a player\n");
             res = false;
         }
         else
@@ -2951,7 +2951,7 @@ DECOMP_NOINLINE s32 SQ_Client_idx_check_void_7b2540(SQVM_CSB3* vm)
     if (idx <= 2u)
         Global_IdxCall_CSB3((s32)idx);
     else
-        SQ_ScriptError_CSB3("index out of range (max %d)", 2);
+        SQ_ScriptError_CSB3("PlayVideo invalid VideoPanelContext: should be between 0 and %d\n", 2);
     return SQ_CheckErr_CSB3(vm, 0);
 }
 
@@ -2962,7 +2962,7 @@ DECOMP_NOINLINE s32 SQ_Client_idx_check_void_7b25b0(SQVM_CSB3* vm)
     if (idx <= 2u)
         Global_IdxCall_CSB3((s32)idx);
     else
-        SQ_ScriptError_CSB3("index out of range (max %d)", 2);
+        SQ_ScriptError_CSB3("PlayVideo invalid VideoPanelContext: should be between 0 and %d\n", 2);
     return SQ_CheckErr_CSB3(vm, 0);
 }
 
@@ -2973,7 +2973,7 @@ DECOMP_NOINLINE s32 SQ_Client_idx_check_void_7b2620(SQVM_CSB3* vm)
     if (idx <= 2u)
         Global_IdxCall_CSB3((s32)idx);
     else
-        SQ_ScriptError_CSB3("index out of range (max %d)", 2);
+        SQ_ScriptError_CSB3("PlayVideo invalid VideoPanelContext: should be between 0 and %d\n", 2);
     return SQ_CheckErr_CSB3(vm, 0);
 }
 
@@ -2984,7 +2984,7 @@ DECOMP_NOINLINE s32 SQ_Client_idx_check_void_7b2700(SQVM_CSB3* vm)
     if (idx <= 2u)
         Global_IdxCall_CSB3((s32)idx);
     else
-        SQ_ScriptError_CSB3("index out of range (max %d)", 2);
+        SQ_ScriptError_CSB3("PlayVideo invalid VideoPanelContext: should be between 0 and %d\n", 2);
     return SQ_CheckErr_CSB3(vm, 0);
 }
 

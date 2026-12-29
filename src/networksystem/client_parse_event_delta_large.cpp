@@ -1,3 +1,4 @@
+// Source Engine networksystem: parses delta-encoded client event payloads from net buffers.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -84,7 +85,7 @@ extern "C" TypeFunctions g_TypeFunctions_141716FE0[];
 }
 using namespace EventDelta;
 
-// @decomp va=0x1402c2ca0 symbol=CL_ParseEventDelta_1402C2CA0 status=matched name=CL_ParseEventDelta subsys=network
+// @decomp va=0x1402c2ca0 symbol=CL_ParseEventDelta_1402C2CA0 status=cleaned name=CL_ParseEventDelta subsys=network
 extern "C" DECOMP_NOINLINE void CL_ParseEventDelta_1402C2CA0(const byte* raw, byte* destination, RecvTable* table, int size)
 {
     Reader reader;

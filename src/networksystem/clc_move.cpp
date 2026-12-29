@@ -1,3 +1,4 @@
+// Source Engine networksystem: CLC_Move bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -88,7 +89,7 @@ struct CLC_Move
     MessageReader payload;
 };
 
-// @decomp va=0x140351a40 symbol=CLC_Move_Read status=matched name=CLC_Move::vfunc_4 subsys=network
+// @decomp va=0x140351a40 symbol=CLC_Move_Read status=cleaned name=CLC_Move::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_Move_Read(CLC_Move* msg, MessageReader* reader)
 {
     msg->commands = reader->Read(4);

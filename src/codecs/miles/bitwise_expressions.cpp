@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script compiler: parses bitwise AND, XOR, and OR expressions.
 #include "tier0/platform.h"
 
 namespace Expressions
@@ -24,7 +25,7 @@ extern "C" Node* ParseComparison_141071380(Parser*);
 }
 using namespace Expressions;
 
-// @decomp va=0x1410712e0 symbol=ParseAnd_1410712E0 status=matched name=sub_1410712e0 subsys=audio_and_miles
+// @decomp va=0x1410712e0 symbol=ParseAnd_1410712E0 status=cleaned name=ParseAnd subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* ParseAnd_1410712E0(Parser* parser)
 {
     Node* left = ParseComparison_141071380(parser);
@@ -42,7 +43,7 @@ extern "C" DECOMP_NOINLINE Node* ParseAnd_1410712E0(Parser* parser)
     return left;
 }
 
-// @decomp va=0x141071240 symbol=ParseXor_141071240 status=matched name=sub_141071240 subsys=audio_and_miles
+// @decomp va=0x141071240 symbol=ParseXor_141071240 status=cleaned name=ParseXor subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* ParseXor_141071240(Parser* parser)
 {
     Node* left = ParseAnd_1410712E0(parser);
@@ -60,7 +61,7 @@ extern "C" DECOMP_NOINLINE Node* ParseXor_141071240(Parser* parser)
     return left;
 }
 
-// @decomp va=0x1410711a0 symbol=ParseOr_1410711A0 status=matched name=sub_1410711a0 subsys=audio_and_miles
+// @decomp va=0x1410711a0 symbol=ParseOr_1410711A0 status=cleaned name=ParseOr subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* ParseOr_1410711A0(Parser* parser)
 {
     Node* left = ParseXor_141071240(parser);

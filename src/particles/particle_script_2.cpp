@@ -423,7 +423,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetHistoryNameB(HSQUIRRELVM2* v)
     s32 nAgo = SQ_ArgToInt(v->m_pStackBase[1]);
     if (nAgo < 0)
     {
-        ScriptError2("Invalid history index: %d", nAgo);
+        ScriptError2("Invalid howManyAgo: %i\n", nAgo);
     }
     u32 nIdx = (u32)(g_nHistoryHeadIdx - nAgo + 100) % 100u;
     sq_pushstring2(v, g_HistoryEntries[nIdx].m_szNameB, -1);
@@ -436,7 +436,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetHistoryNameA(HSQUIRRELVM2* v)
     s32 nAgo = SQ_ArgToInt(v->m_pStackBase[1]);
     if (nAgo < 0)
     {
-        ScriptError2("Invalid history index: %d", nAgo);
+        ScriptError2("Invalid howManyAgo: %i\n", nAgo);
     }
     u32 nIdx = (u32)(g_nHistoryHeadIdx - nAgo + 100) % 100u;
     sq_pushstring2(v, g_HistoryEntries[nIdx].m_szNameA, -1);

@@ -148,7 +148,7 @@ extern "C" DECOMP_NOINLINE s32 LookupSeqChecked_1407CAF10(ModelEnt* self, s32 id
     StudioHdr* hdr = self->hdr10e0;
     if (idx < 0 || idx >= hdr->hdr08->countEc)
     {
-        Warn_1408DDB70("Sequence index out of range (%d)\n", hdr->hdr08->countEc);
+        Warn_1408DDB70("Body group index must be in [0, %i)", hdr->hdr08->countEc);
         return -1;
     }
     return LookupSeq_140B41B90(hdr, idx, out);

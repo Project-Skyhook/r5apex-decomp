@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server networked record reset and apply helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -53,7 +54,7 @@ struct Data
 }
 using namespace NetworkRecord;
 
-// @decomp va=0x140c2f060 symbol=ResetNetworkRecord_140C2F060 status=matched name=sub_140c2f060 subsys=server_and_world
+// @decomp va=0x140c2f060 symbol=ResetNetworkRecord_140C2F060 status=cleaned name=ResetNetworkRecord subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ResetNetworkRecord_140C2F060(State* state)
 {
     state->id = 0;
@@ -66,7 +67,7 @@ extern "C" DECOMP_NOINLINE void ResetNetworkRecord_140C2F060(State* state)
     state->reserved = 0;
 }
 
-// @decomp va=0x140de48c0 symbol=ApplyNetworkRecord_140DE48C0 status=matched name=sub_140de48c0 subsys=server_and_world
+// @decomp va=0x140de48c0 symbol=ApplyNetworkRecord_140DE48C0 status=cleaned name=ApplyNetworkRecord subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ApplyNetworkRecord_140DE48C0(const Data* data, State* state)
 {
     state->id = data->id;

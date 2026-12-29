@@ -1,3 +1,4 @@
+// Source Engine filesystem: heap-sort sift-down specialization for VPK record sorting.
 #include <algorithm>
 #include <string.h>
 
@@ -68,4 +69,4 @@ using namespace VpkSort;
 
 template void std::_Pop_heap_hole_by_index(Record*, long long, long long, Record&&, Compare);
 
-// @decomp va=0x14039b750 symbol=??$_Pop_heap_hole_by_index@PEAURecord@VpkSort@@U12@UCompare@2@@std@@YAXPEAURecord@VpkSort@@_J1$$QEAU12@UCompare@2@@Z status=matched name=sub_14039b750 subsys=files_and_rpak
+// @decomp va=0x14039b750 symbol=??$_Pop_heap_hole_by_index@PEAURecord@VpkSort@@U12@UCompare@2@@std@@YAXPEAURecord@VpkSort@@_J1$$QEAU12@UCompare@2@@Z status=cleaned name=std::_Pop_heap_hole_by_index<VpkSort::Record> subsys=files_and_rpak

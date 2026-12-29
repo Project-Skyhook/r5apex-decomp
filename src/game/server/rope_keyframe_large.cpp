@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise /d2SSAOptimizer-
+// Server CRopeKeyframe parent attachment, precache, and spawn handlers.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -74,7 +75,7 @@ static FORCEINLINE void Precache(u8* entity)
 }
 using namespace RopeMaterials;
 
-// @decomp va=0x140e03b30 symbol=RopeKeyframe_SetParent_140E03B30 status=matched name=CRopeKeyframe::vfunc_31 subsys=server_and_world
+// @decomp va=0x140e03b30 symbol=RopeKeyframe_SetParent_140E03B30 status=cleaned name=CRopeKeyframe::vfunc_31 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RopeKeyframe_SetParent_140E03B30(u8* entity, u8* parent, int attachment)
 {
     if (attachment < 0)
@@ -105,13 +106,13 @@ extern "C" DECOMP_NOINLINE void RopeKeyframe_SetParent_140E03B30(u8* entity, u8*
     }
 }
 
-// @decomp va=0x140e05420 symbol=RopeKeyframe_Precache_140E05420 status=matched name=CRopeKeyframe::vfunc_24 subsys=server_and_world
+// @decomp va=0x140e05420 symbol=RopeKeyframe_Precache_140E05420 status=cleaned name=CRopeKeyframe::vfunc_24 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RopeKeyframe_Precache_140E05420(u8* entity)
 {
     Precache(entity);
 }
 
-// @decomp va=0x140e05510 symbol=RopeKeyframe_Spawn_140E05510 status=matched name=CRopeKeyframe::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e05510 symbol=RopeKeyframe_Spawn_140E05510 status=cleaned name=CRopeKeyframe::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RopeKeyframe_Spawn_140E05510(u8* entity)
 {
     BaseSpawn_140CFA810(entity);

@@ -1,3 +1,5 @@
+// Source Engine: CEngineClient::EnumerateOverlaps queries spatial overlaps using entity collision bounds.
+
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -62,7 +64,7 @@ extern "C" Client* g_client_14B37C3C0;
 extern "C" void EnumBox_1402F0FD0(void*, u16, __m128*, bool, Enumerator*);
 extern "C" void Cleanup_14025A550(Enumerator*);
 
-// @decomp va=0x1402055f0 symbol=EngineClient_EnumerateOverlaps status=matched name=CEngineClient::vfunc_302 subsys=engine_core
+// @decomp va=0x1402055f0 symbol=EngineClient_EnumerateOverlaps status=cleaned name=CEngineClient::EnumerateOverlaps subsys=engine_core
 extern "C" DECOMP_NOINLINE void EngineClient_EnumerateOverlaps(void*, Entity* entity)
 {
     Enumerator enumerator;

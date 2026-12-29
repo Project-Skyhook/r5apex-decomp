@@ -1,3 +1,4 @@
+// Server destructor helpers releasing vector-owning entities and records.
 #include "tier0/platform.h"
 
 namespace ServerVectorOwners
@@ -66,7 +67,7 @@ extern "C" void* g_vtable_14132A0D0[];
 }
 using namespace ServerVectorOwners;
 
-// @decomp va=0x140c0fff0 symbol=DestroyVectorOwner_140C0FFF0 status=matched name=sub_140c0fff0 subsys=server_and_world
+// @decomp va=0x140c0fff0 symbol=DestroyVectorOwner_140C0FFF0 status=cleaned name=DestroyVectorOwner_140C0FFF0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140C0FFF0(u8* owner)
 {
     reinterpret_cast<Storage*>(owner + 0x18)->Destroy();
@@ -74,7 +75,7 @@ extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140C0FFF0(u8* owner)
     DestroyBase_140BBF470(owner);
 }
 
-// @decomp va=0x140c11760 symbol=DestroyVectorOwner_140C11760 status=matched name=sub_140c11760 subsys=server_and_world
+// @decomp va=0x140c11760 symbol=DestroyVectorOwner_140C11760 status=cleaned name=DestroyVectorOwner_140C11760 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140C11760(u8* owner)
 {
     *reinterpret_cast<void***>(owner) = g_vtable_1414F16F8;
@@ -82,14 +83,14 @@ extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140C11760(u8* owner)
     reinterpret_cast<Storage*>(owner + 0x28)->Destroy();
 }
 
-// @decomp va=0x140d36840 symbol=DestroyVectorOwner_140D36840 status=matched name=sub_140d36840 subsys=server_and_world
+// @decomp va=0x140d36840 symbol=DestroyVectorOwner_140D36840 status=cleaned name=DestroyVectorOwner_140D36840 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140D36840(u8* owner)
 {
     reinterpret_cast<Storage*>(owner + 0x380068)->Destroy();
     DestroyBase_140B86D90(owner);
 }
 
-// @decomp va=0x140e012d0 symbol=DestroyVectorOwner_140E012D0 status=matched name=sub_140e012d0 subsys=server_and_world
+// @decomp va=0x140e012d0 symbol=DestroyVectorOwner_140E012D0 status=cleaned name=DestroyVectorOwner_140E012D0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140E012D0(u8* owner)
 {
     *reinterpret_cast<void***>(owner) = g_vtable_141544DD0;
@@ -97,7 +98,7 @@ extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140E012D0(u8* owner)
     *reinterpret_cast<void***>(owner) = g_vtable_14132A0D0;
 }
 
-// @decomp va=0x140e133a0 symbol=DestroyVectorOwner_140E133A0 status=matched name=sub_140e133a0 subsys=server_and_world
+// @decomp va=0x140e133a0 symbol=DestroyVectorOwner_140E133A0 status=cleaned name=DestroyVectorOwner_140E133A0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140E133A0(u8* owner)
 {
     *reinterpret_cast<void***>(owner) = g_vtable_141539E60;

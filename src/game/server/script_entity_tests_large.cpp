@@ -1,3 +1,4 @@
+// Server script bindings testing AI types, querying by name, and notifying at points.
 #include "vscript/script_instance.h"
 
 namespace ScriptEntityTests
@@ -32,7 +33,7 @@ static FORCEINLINE const void* VectorArg(const Value& value)
 }
 using namespace ScriptEntityTests;
 
-// @decomp va=0x140c82380 symbol=SQ_CheckAIType_140C82380 status=matched name=sub_140c82380 subsys=server_and_world
+// @decomp va=0x140c82380 symbol=SQ_CheckAIType_140C82380 status=cleaned name=SQ_CheckAIType subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_CheckAIType_140C82380(VM* vm)
 {
     Value arg = vm->args[1];
@@ -44,7 +45,7 @@ extern "C" DECOMP_NOINLINE int SQ_CheckAIType_140C82380(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140d12670 symbol=SQ_QueryByName_140D12670 status=matched name=sub_140d12670 subsys=server_and_world
+// @decomp va=0x140d12670 symbol=SQ_QueryByName_140D12670 status=cleaned name=SQ_QueryByName subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_QueryByName_140D12670(VM* vm)
 {
     Value* args = vm->args;
@@ -63,7 +64,7 @@ extern "C" DECOMP_NOINLINE int SQ_QueryByName_140D12670(VM* vm)
     return Push(vm, arg);
 }
 
-// @decomp va=0x140d14680 symbol=SQ_NotifyAtPoints_140D14680 status=matched name=sub_140d14680 subsys=server_and_world
+// @decomp va=0x140d14680 symbol=SQ_NotifyAtPoints_140D14680 status=cleaned name=SQ_NotifyAtPoints subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_NotifyAtPoints_140D14680(VM* vm)
 {
     void* receiver;

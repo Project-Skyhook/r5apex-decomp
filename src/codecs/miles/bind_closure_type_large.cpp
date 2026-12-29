@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script VM: binds closure type metadata onto callable objects.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -15,7 +16,7 @@ extern "C" void* MakeType_140B354A0(SharedState*, void*, void**, int, int, bool)
 extern "C" void Finish_1410625F0(RefCounted*);
 }
 
-// @decomp va=0x1410627f0 symbol=Miles_BindClosureType_1410627F0 status=matched name=sub_1410627f0 subsys=audio_and_miles
+// @decomp va=0x1410627f0 symbol=Miles_BindClosureType_1410627F0 status=cleaned name=Miles_BindClosureType subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_BindClosureType_1410627F0(VM* vm, u32 id, const char* params, int count, bool flag, const char* result)
 {
     struct { void* type; Input source; } work;

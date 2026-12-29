@@ -1,3 +1,5 @@
+// Source Engine: Global CUtlLinkedList<T, u16>::AllocInternal instantiations for 16-byte engine element pools.
+
 #include "tier0/platform.h"
 
 // ---------------------------------------------------------------------------
@@ -165,7 +167,7 @@ extern EngineLinkedList<EngineList_Elem16> g_list_141730E50;
 extern int g_overflow_1696A9B70;
 extern int g_invalid_1696A9C04;
 
-// @decomp va=0x140224990 symbol=UtlLinkedList16_AllocGlobal_141730E50 status=matched name=sub_140224990 subsys=engine_core
+// @decomp va=0x140224990 symbol=UtlLinkedList16_AllocGlobal_141730E50 status=cleaned name=UtlLinkedList16_AllocGlobal_141730E50 subsys=engine_core
 extern "C" DECOMP_NOINLINE u16 UtlLinkedList16_AllocGlobal_141730E50()
 {
     return EngineList_AllocInternal<EngineList_Elem16, 2>(&g_list_141730E50, g_overflow_1696A9B70, g_invalid_1696A9C04);
@@ -175,7 +177,7 @@ extern EngineLinkedList<EngineList_Elem16> g_list_141732E70;
 extern int g_overflow_1696A9C20;
 extern int g_invalid_1696A9C10;
 
-// @decomp va=0x140224c40 symbol=UtlLinkedList16_AllocGlobal_141732E70 status=matched name=sub_140224c40 subsys=engine_core
+// @decomp va=0x140224c40 symbol=UtlLinkedList16_AllocGlobal_141732E70 status=cleaned name=UtlLinkedList16_AllocGlobal_141732E70 subsys=engine_core
 extern "C" DECOMP_NOINLINE u16 UtlLinkedList16_AllocGlobal_141732E70()
 {
     return EngineList_AllocInternal<EngineList_Elem16, 2>(&g_list_141732E70, g_overflow_1696A9C20, g_invalid_1696A9C10);
@@ -185,7 +187,7 @@ extern EngineLinkedList<EngineList_Elem16> g_list_141731F10;
 extern int g_overflow_1696A9C28;
 extern int g_invalid_1696A9C38;
 
-// @decomp va=0x1402251f0 symbol=UtlLinkedList16_AllocGlobal_141731F10 status=matched name=sub_1402251f0 subsys=engine_core
+// @decomp va=0x1402251f0 symbol=UtlLinkedList16_AllocGlobal_141731F10 status=cleaned name=UtlLinkedList16_AllocGlobal_141731F10 subsys=engine_core
 extern "C" DECOMP_NOINLINE u16 UtlLinkedList16_AllocGlobal_141731F10()
 {
     return EngineList_AllocInternal<EngineList_Elem16, 2>(&g_list_141731F10, g_overflow_1696A9C28, g_invalid_1696A9C38);

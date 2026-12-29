@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server AI entity oscillation motion update helper.
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
@@ -51,7 +52,7 @@ static __forceinline float FastSinf(float x)
 
 extern "C" float* g_Time_14D4EC368;
 
-// @decomp va=0x140ec1b20 symbol=ApplyOscillation_140EC1B20 status=matched name=sub_140ec1b20 subsys=ai_and_nav
+// @decomp va=0x140ec1b20 symbol=ApplyOscillation_140EC1B20 status=cleaned name=ApplyOscillation subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ApplyOscillation_140EC1B20(byte* entity, float scale)
 {
     float* rate = reinterpret_cast<float*>(entity + 0x6674);

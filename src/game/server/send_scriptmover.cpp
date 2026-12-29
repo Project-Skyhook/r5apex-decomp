@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_ScriptMover.
 #include "tier0/platform.h"
 
 namespace Send_DT_ScriptMover
@@ -173,7 +174,7 @@ extern "C" Table SendTable_142389930;
 }
 using namespace Send_DT_ScriptMover;
 
-// @decomp va=0x140c1ea00 symbol=SendInit_DT_ScriptMover status=matched name=sub_140c1ea00 subsys=server_and_world
+// @decomp va=0x140c1ea00 symbol=SendInit_DT_ScriptMover status=cleaned name=DT_ScriptMover::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_ScriptMover()
 {
     static Property props[] = {

@@ -1,3 +1,4 @@
+// Server Detour dtNavMesh::addTile navigation mesh tile loader and linker.
 #include "tier0/platform.h"
 
 namespace
@@ -32,7 +33,7 @@ static_assert(sizeof(Tile) == 128 && sizeof(Header) == 108, "Navigation tile lay
 extern "C" Tile* GetTileAt_140F44CA0(Mesh*, int, int, int);
 }
 
-// @decomp va=0x140f44a00 symbol=AddTile_140F44A00 status=matched name=dtNavMesh__addTile subsys=server_and_world
+// @decomp va=0x140f44a00 symbol=AddTile_140F44A00 status=cleaned name=dtNavMesh::addTile subsys=server_and_world
 extern "C" DECOMP_NOINLINE unsigned AddTile_140F44A00(Mesh* mesh, void*, byte* data, int size, int, unsigned lastRef)
 {
     Header* h = reinterpret_cast<Header*>(data);

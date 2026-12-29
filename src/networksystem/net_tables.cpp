@@ -972,10 +972,10 @@ extern "C" DECOMP_NOINLINE void TileViewPanelEx_ApplySettings(ITileViewPanelNet*
     TileViewBase_ApplySettings(self, kv);
     {
         uint32 clrTmp;
-        self->SetBgColor210(*self->GetSchemeColor2E8(&clrTmp, "BgColor", kv));
+        self->SetBgColor210(*self->GetSchemeColor2E8(&clrTmp, "ListPanel.BgColor", kv));
     }
-    self->SetBorder250(kv->GetPtr10("Border"));
-    self->SetPropVal778(kv->GetInt18("Prop", self->IsFlagD8()));
+    self->SetBorder250(kv->GetPtr10("ButtonDepressedBorder"));
+    self->SetPropVal778(kv->GetInt18("Default", self->IsFlagD8()));
 }
 
 // @decomp va=0x1402cdb20 symbol=Net_ResetReplayUI status=matched name=sub_1402cdb20 subsys=network
@@ -1003,7 +1003,7 @@ extern "C" DECOMP_NOINLINE void Net_ResetReplayUI()
 extern "C" DECOMP_NOINLINE void CRenderTextureEditor_ApplySettings(IRenderTexEdPanelNet* self, IKeyValuesTile* kv)
 {
     RenderTexEdBase_ApplySettings(self, kv);
-    self->SetPropVal998(kv->GetInt18("Prop", self->IsFlagD8()));
+    self->SetPropVal998(kv->GetInt18("Default", self->IsFlagD8()));
 }
 
 
@@ -1594,7 +1594,7 @@ extern "C" DECOMP_NOINLINE void SV_NotifyClients()
         if (*reinterpret_cast<int32*>(cl + 0x3B0) >= 2)
         {
             int32 level = (g_pBatchI_NotifyCvar->m_nVal != 0) ? 2 : 1;
-            BatchI_NotifyClient(cl, level, "Server shutting down");
+            BatchI_NotifyClient(cl, level, "#DISCONNECT_GAMESHUTTINGDOWN");
         }
     }
 }

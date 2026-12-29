@@ -1,3 +1,4 @@
+// Server CServerGameDLL slot activation flag reset handler.
 #include "tier0/platform.h"
 #include <utility>
 
@@ -15,7 +16,7 @@ static DECOMP_FORCEINLINE void ClearSlots(std::index_sequence<I...>)
     int unused[] = { (g_serverSlots[I].active = 0, 0)... };
 }
 
-// @decomp va=0x140d57320 symbol=CServerGameDLL_vfunc_49 status=matched name=CServerGameDLL::vfunc_49 subsys=server_and_world
+// @decomp va=0x140d57320 symbol=CServerGameDLL_vfunc_49 status=cleaned name=CServerGameDLL::ClearServerSlots subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CServerGameDLL_vfunc_49(void*)
 {
     ClearSlots(std::make_index_sequence<100>{});

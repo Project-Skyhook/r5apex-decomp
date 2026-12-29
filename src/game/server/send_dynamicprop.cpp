@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_DynamicProp.
 #include "tier0/platform.h"
 
 namespace Send_DT_DynamicProp
@@ -128,7 +129,7 @@ extern "C" Table SendTable_1427B87D0;
 }
 using namespace Send_DT_DynamicProp;
 
-// @decomp va=0x140df3a60 symbol=SendInit_DT_DynamicProp status=matched name=sub_140df3a60 subsys=server_and_world
+// @decomp va=0x140df3a60 symbol=SendInit_DT_DynamicProp status=cleaned name=DT_DynamicProp::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_DynamicProp()
 {
     static Property props[] = {

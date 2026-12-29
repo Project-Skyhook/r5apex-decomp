@@ -1,3 +1,5 @@
+// Source Engine: KeyValues::GetString lookup with numeric/color/wide-string formatting fallback.
+
 #include "tier0/platform.h"
 
 namespace KeyValueRead
@@ -31,7 +33,7 @@ static FORCEINLINE void SetString(Key* key, const char* name, const char* value)
         SetValue_140474FD0(target, value);
 }
 
-// @decomp va=0x140474ae0 symbol=GetString_140474AE0 status=matched name=sub_140474ae0 subsys=engine_core
+// @decomp va=0x140474ae0 symbol=GetString_140474AE0 status=cleaned name=GetString_140474AE0 subsys=engine_core
 extern "C" DECOMP_NOINLINE const char* GetString_140474AE0(Key* key, const char* name, const char* fallback)
 {
     Key* field = FindKey_1404744E0(key, name, false);

@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_VGuiScreen.
 #include "tier0/platform.h"
 
 namespace Send_DT_VGuiScreen
@@ -141,7 +142,7 @@ extern "C" Table SendTable_1427B8E10;
 }
 using namespace Send_DT_VGuiScreen;
 
-// @decomp va=0x140e3f390 symbol=SendInit_DT_VGuiScreen status=matched name=sub_140e3f390 subsys=server_and_world
+// @decomp va=0x140e3f390 symbol=SendInit_DT_VGuiScreen status=cleaned name=DT_VGuiScreen::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_VGuiScreen()
 {
     static Property props[] = {

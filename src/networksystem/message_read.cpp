@@ -1,3 +1,4 @@
+// Source Engine networksystem: CLC_LoadingProgress and CLC_GamepadMsg bitstream deserialization.
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -68,14 +69,14 @@ struct MessageReader
 struct LoadingProgress { byte pad[32]; int progress; };
 struct GamepadMsg { byte pad[32]; u64 value; };
 
-// @decomp va=0x140352320 symbol=CLC_LoadingProgress_Read status=matched name=CLC_LoadingProgress::vfunc_4 subsys=network
+// @decomp va=0x140352320 symbol=CLC_LoadingProgress_Read status=cleaned name=CLC_LoadingProgress::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_LoadingProgress_Read(LoadingProgress* msg, MessageReader* reader)
 {
     msg->progress = byte(reader->Read(8));
     return !reader->overflow;
 }
 
-// @decomp va=0x140353c30 symbol=CLC_GamepadMsg_Read status=matched name=CLC_GamepadMsg::vfunc_4 subsys=network
+// @decomp va=0x140353c30 symbol=CLC_GamepadMsg_Read status=cleaned name=CLC_GamepadMsg::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_GamepadMsg_Read(GamepadMsg* msg, MessageReader* reader)
 {
     msg->value = byte(reader->Read(8));

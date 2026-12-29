@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script regex: parses single character atoms and escapes.
 #include "tier0/platform.h"
 
 
@@ -19,7 +20,7 @@ extern "C" const char Invalid_1415B5AA8[];
 extern "C" __declspec(noreturn) void Error_14105E060(Pattern*, const char*);
 }
 
-// @decomp va=0x14105e080 symbol=Miles_ParseCharacter_14105E080 status=matched name=sub_14105e080 subsys=audio_and_miles
+// @decomp va=0x14105e080 symbol=Miles_ParseCharacter_14105E080 status=cleaned name=Miles_ParseCharacter subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_ParseCharacter_14105E080(Pattern* pattern, int inSet, int allocator)
 {
     if (*pattern->cursor == '\\')

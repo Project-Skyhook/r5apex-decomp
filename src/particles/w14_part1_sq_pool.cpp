@@ -116,7 +116,7 @@ extern "C" DECOMP_NOINLINE SQObjVal* SQObjectPtr_AssignFloat_140b1d280(SQObjVal*
 extern "C" DECOMP_NOINLINE bool SQString_ToNumber_140b1db80(const char* pStr, SQObjVal* pOut)
 {
     char* pEnd;
-    if (sub_14119e548(pStr, ".eE"))
+    if (sub_14119e548(pStr, "."))
     {
         f32 flVal = static_cast<f32>(sub_1411b2848(pStr, &pEnd));
         if (pStr == pEnd)

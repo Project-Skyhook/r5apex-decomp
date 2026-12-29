@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script VM: allocates and initializes a new script thread.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -30,7 +31,7 @@ static FORCEINLINE void EnsureHeap()
 }
 }
 
-// @decomp va=0x141061660 symbol=Miles_NewThread_141061660 status=matched name=sub_141061660 subsys=audio_and_miles
+// @decomp va=0x141061660 symbol=Miles_NewThread_141061660 status=cleaned name=Miles_NewThread subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Thread* Miles_NewThread_141061660(VM* vm, int stackSize)
 {
     SharedState* shared = vm->shared;

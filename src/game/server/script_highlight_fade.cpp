@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server script bindings updating entity highlight fade parameters.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -112,25 +113,25 @@ static FORCEINLINE int SetSecondFade(VM* vm)
 }
 using namespace HighlightFade;
 
-// @decomp va=0x140d15640 symbol=SQ_SetHighlightFade_140D15640 status=matched name=sub_140d15640 subsys=server_and_world
+// @decomp va=0x140d15640 symbol=SQ_SetHighlightFade_140D15640 status=cleaned name=SQ_SetHighlightFade_140D15640 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetHighlightFade_140D15640(VM* vm)
 {
     return SetSecondFade<SetFade_140BC28B0>(vm);
 }
 
-// @decomp va=0x140d15770 symbol=SQ_SetHighlightFade_140D15770 status=matched name=sub_140d15770 subsys=server_and_world
+// @decomp va=0x140d15770 symbol=SQ_SetHighlightFade_140D15770 status=cleaned name=SQ_SetHighlightFade_140D15770 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetHighlightFade_140D15770(VM* vm)
 {
     return SetFirstFade<SetFade_140BC28B0>(vm);
 }
 
-// @decomp va=0x140d15890 symbol=SQ_SetHighlightFade_140D15890 status=matched name=sub_140d15890 subsys=server_and_world
+// @decomp va=0x140d15890 symbol=SQ_SetHighlightFade_140D15890 status=cleaned name=SQ_SetHighlightFade_140D15890 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetHighlightFade_140D15890(VM* vm)
 {
     return SetSecondFade<SetFade_140BC2800>(vm);
 }
 
-// @decomp va=0x140d159c0 symbol=SQ_SetHighlightFade_140D159C0 status=matched name=sub_140d159c0 subsys=server_and_world
+// @decomp va=0x140d159c0 symbol=SQ_SetHighlightFade_140D159C0 status=cleaned name=SQ_SetHighlightFade_140D159C0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetHighlightFade_140D159C0(VM* vm)
 {
     return SetFirstFade<SetFade_140BC2800>(vm);

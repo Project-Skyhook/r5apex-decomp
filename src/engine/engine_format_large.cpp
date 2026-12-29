@@ -1,3 +1,5 @@
+// Source Engine: Rotating 8x512 temp-string formatter and bounded vsnprintf wrapper.
+
 #include "tier0/platform.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -6,7 +8,7 @@ extern "C" int g_formatIndex_1696A9BEC;
 extern "C" char g_formatText_16992B820[8][512];
 extern "C" unsigned g_overflows_1696A9C00;
 
-// @decomp va=0x140210860 symbol=FormatTemp_140210860 status=matched name=sub_140210860 subsys=engine_core
+// @decomp va=0x140210860 symbol=FormatTemp_140210860 status=cleaned name=FormatTemp_140210860 subsys=engine_core
 extern "C" DECOMP_NOINLINE char* FormatTemp_140210860(const char* fmt, ...)
 {
     g_formatIndex_1696A9BEC = (g_formatIndex_1696A9BEC + 1) % 8;
@@ -34,7 +36,7 @@ static FORCEINLINE bool TryFormat(char* dst, s64 capacity, const char* fmt, va_l
     return false;
 }
 
-// @decomp va=0x1401fd7e0 symbol=FormatBounded_1401FD7E0 status=matched name=sub_1401fd7e0 subsys=engine_core
+// @decomp va=0x1401fd7e0 symbol=FormatBounded_1401FD7E0 status=cleaned name=FormatBounded_1401FD7E0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void FormatBounded_1401FD7E0(char* dst, s64 size, bool allowTruncate, const char* fmt, va_list args)
 {
     bool overflow = TryFormat(dst, size - 1, fmt, args);

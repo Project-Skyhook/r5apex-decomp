@@ -1,3 +1,5 @@
+// Source Engine: CMixerControls::FindMicSelectControl locates MIXER/MUX microphone selector controls.
+
 #include "tier0/platform.h"
 #include <windows.h>
 #include <mmsystem.h>
@@ -21,7 +23,7 @@ struct MixerControls
     }
 };
 
-// @decomp va=0x1402a4090 symbol=CMixerControls_FindMicSelectControl_1402A4090 status=matched name=CMixerControls::FindMicSelectControl subsys=engine_core
+// @decomp va=0x1402a4090 symbol=CMixerControls_FindMicSelectControl_1402A4090 status=cleaned name=CMixerControls::FindMicSelectControl subsys=engine_core
 extern "C" DECOMP_NOINLINE void CMixerControls_FindMicSelectControl_1402A4090(MixerControls *self, DWORD line, DWORD count)
 {
     self->selectID = 0xffffffff;

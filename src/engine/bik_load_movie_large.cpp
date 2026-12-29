@@ -1,3 +1,5 @@
+// Source Engine: CBik::LoadMovie configures a movie slot (0..9) and queues asynchronous loading.
+
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -40,7 +42,7 @@ extern "C" void SignalQueue_14045A700(byte, int);
 extern "C" int Format_14047CBE0(char *, size_t, const char *, ...);
 extern "C" void ReleaseMovie_1402AF300(Movie *);
 
-// @decomp va=0x1402b10a0 symbol=CBik_LoadMovie_1402B10A0 status=matched name=CBik::vfunc_17 subsys=engine_core
+// @decomp va=0x1402b10a0 symbol=CBik_LoadMovie_1402B10A0 status=cleaned name=CBik::LoadMovie subsys=engine_core
 extern "C" DECOMP_NOINLINE void CBik_LoadMovie_1402B10A0(Bik *bik, unsigned slot, const char *path, byte option, float volume)
 {
     if (slot > 9)

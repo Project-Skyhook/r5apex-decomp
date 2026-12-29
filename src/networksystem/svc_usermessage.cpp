@@ -1,3 +1,4 @@
+// Source Engine networksystem: SVC_UserMessage bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -88,7 +89,7 @@ struct SVC_UserMessage
     MessageReader payload;
 };
 
-// @decomp va=0x140358870 symbol=SVC_UserMessage_Read status=matched name=SVC_UserMessage::vfunc_4 subsys=network
+// @decomp va=0x140358870 symbol=SVC_UserMessage_Read status=cleaned name=SVC_UserMessage::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_UserMessage_Read(SVC_UserMessage* msg, MessageReader* reader)
 {
     msg->type = byte(reader->Read(8));

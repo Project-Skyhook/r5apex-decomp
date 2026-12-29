@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script VM: resizes key/value pair storage buffers.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -29,7 +30,7 @@ static FORCEINLINE void Release(Value& value)
 }
 }
 
-// @decomp va=0x141067460 symbol=Miles_ResizePairs_141067460 status=matched name=sub_141067460 subsys=audio_and_miles
+// @decomp va=0x141067460 symbol=Miles_ResizePairs_141067460 status=cleaned name=Miles_ResizePairs subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_ResizePairs_141067460(Array* self, u32 count, const Pair* fill)
 {
     if (count > self->capacity)

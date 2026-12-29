@@ -1,3 +1,4 @@
+// Server mutable task string update helper.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -31,7 +32,7 @@ static FORCEINLINE char* Modify(Data* self)
 
 using namespace ServerMutableTasks;
 
-// @decomp va=0x140c038c0 symbol=MutableTaskString_140C038C0 status=matched name=sub_140c038c0 subsys=server_and_world
+// @decomp va=0x140c038c0 symbol=MutableTaskString_140C038C0 status=cleaned name=MutableTaskString subsys=server_and_world
 extern "C" DECOMP_NOINLINE char* MutableTaskString_140C038C0(Data* self, int index)
 {
     if (index < 0 || index >= 13)

@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server weapon networked float field setter helpers.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -40,43 +41,43 @@ static FORCEINLINE int SetNetworkFloat(VM* vm)
 }
 }
 
-// @decomp va=0x140fe27b0 symbol=WeaponField_SetFloat_140fe27b0 status=matched name=sub_140fe27b0 subsys=weapons_and_combat
+// @decomp va=0x140fe27b0 symbol=WeaponField_SetFloat_140fe27b0 status=cleaned name=WeaponField_SetFloat_140fe27b0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int WeaponField_SetFloat_140fe27b0(VM* vm)
 {
     return SetNetworkFloat<0x1204>(vm);
 }
 
-// @decomp va=0x1410244e0 symbol=WeaponField_SetFloat_1410244e0 status=matched name=sub_1410244e0 subsys=weapons_and_combat
+// @decomp va=0x1410244e0 symbol=WeaponField_SetFloat_1410244e0 status=cleaned name=WeaponField_SetFloat_1410244e0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int WeaponField_SetFloat_1410244e0(VM* vm)
 {
     return SetNetworkFloat<0x11f8>(vm);
 }
 
-// @decomp va=0x1410370a0 symbol=WeaponField_SetFloat_1410370a0 status=matched name=sub_1410370a0 subsys=weapons_and_combat
+// @decomp va=0x1410370a0 symbol=WeaponField_SetFloat_1410370a0 status=cleaned name=WeaponField_SetFloat_1410370a0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int WeaponField_SetFloat_1410370a0(VM* vm)
 {
     return SetNetworkFloat<0xb60>(vm);
 }
 
-// @decomp va=0x141037200 symbol=WeaponField_SetFloat_141037200 status=matched name=sub_141037200 subsys=weapons_and_combat
+// @decomp va=0x141037200 symbol=WeaponField_SetFloat_141037200 status=cleaned name=WeaponField_SetFloat_141037200 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int WeaponField_SetFloat_141037200(VM* vm)
 {
     return SetNetworkFloat<0xb5c>(vm);
 }
 
-// @decomp va=0x141037360 symbol=WeaponField_SetFloat_141037360 status=matched name=sub_141037360 subsys=weapons_and_combat
+// @decomp va=0x141037360 symbol=WeaponField_SetFloat_141037360 status=cleaned name=WeaponField_SetFloat_141037360 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int WeaponField_SetFloat_141037360(VM* vm)
 {
     return SetNetworkFloat<0xb58>(vm);
 }
 
-// @decomp va=0x1410374c0 symbol=WeaponField_SetFloat_1410374c0 status=matched name=sub_1410374c0 subsys=weapons_and_combat
+// @decomp va=0x1410374c0 symbol=WeaponField_SetFloat_1410374c0 status=cleaned name=WeaponField_SetFloat_1410374c0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int WeaponField_SetFloat_1410374c0(VM* vm)
 {
     return SetNetworkFloat<0xb54>(vm);
 }
 
-// @decomp va=0x141037fc0 symbol=WeaponField_SetFloat_141037fc0 status=matched name=sub_141037fc0 subsys=weapons_and_combat
+// @decomp va=0x141037fc0 symbol=WeaponField_SetFloat_141037fc0 status=cleaned name=WeaponField_SetFloat_141037fc0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int WeaponField_SetFloat_141037fc0(VM* vm)
 {
     return SetNetworkFloat<0xb3c>(vm);

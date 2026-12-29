@@ -1,3 +1,5 @@
+// Source Engine: Loads the six skybox face materials (rt, bk, lf, ft, up, dn) and swaps references.
+
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +29,7 @@ extern "C" MaterialSystem* g_materials_14D40B378;
 extern "C" SkyMaterial* g_skyMaterials_14B37C800[6];
 extern "C" int V_snprintf_14047CBE0(char*, int, const char*, ...);
 
-// @decomp va=0x14022b140 symbol=LoadSkybox_14022B140 status=matched name=sub_14022b140 subsys=engine_core
+// @decomp va=0x14022b140 symbol=LoadSkybox_14022B140 status=cleaned name=LoadSkybox_14022B140 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool LoadSkybox_14022B140(const char* name)
 {
     const char* sides[] = { "rt", "bk", "lf", "ft", "up", "dn" };

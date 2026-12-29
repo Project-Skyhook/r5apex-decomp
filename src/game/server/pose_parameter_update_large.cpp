@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server entity pose parameter animation cancel, update, and setter helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <math.h>
@@ -71,13 +72,13 @@ static FORCEINLINE void Store(u8* entity, int index, const float& encoded)
 }
 using namespace ServerPoseUpdate;
 
-// @decomp va=0x140cc66f0 symbol=CancelPoseAnimation_140CC66F0 status=matched name=sub_140cc66f0 subsys=server_and_world
+// @decomp va=0x140cc66f0 symbol=CancelPoseAnimation_140CC66F0 status=cleaned name=CancelPoseAnimation subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CancelPoseAnimation_140CC66F0(u8* entity, int index)
 {
     ClearAnimation(entity, index);
 }
 
-// @decomp va=0x140cc6b10 symbol=UpdatePoseParameter_140CC6B10 status=matched name=sub_140cc6b10 subsys=server_and_world
+// @decomp va=0x140cc6b10 symbol=UpdatePoseParameter_140CC6B10 status=cleaned name=UpdatePoseParameter subsys=server_and_world
 extern "C" DECOMP_NOINLINE void UpdatePoseParameter_140CC6B10(u8* entity, u8* header, int index, float value)
 {
     float encoded;
@@ -88,7 +89,7 @@ extern "C" DECOMP_NOINLINE void UpdatePoseParameter_140CC6B10(u8* entity, u8* he
     Store(entity, index, encoded);
 }
 
-// @decomp va=0x140cc6bd0 symbol=SetPoseParameter_140CC6BD0 status=matched name=sub_140cc6bd0 subsys=server_and_world
+// @decomp va=0x140cc6bd0 symbol=SetPoseParameter_140CC6BD0 status=cleaned name=SetPoseParameter subsys=server_and_world
 extern "C" DECOMP_NOINLINE float SetPoseParameter_140CC6BD0(u8* entity, u8* header, int index, float value)
 {
     if (header && index >= 0)

@@ -1,3 +1,5 @@
+// Source Engine: Closes an active Bink movie stream and frees allocated planar frame buffers.
+
 #include "tier0/platform.h"
 #include <windows.h>
 
@@ -85,7 +87,7 @@ static FORCEINLINE void FreePlane(void *&buffer, int allocate)
     }
 }
 
-// @decomp va=0x1402adc60 symbol=Bik_CloseBuffers_1402ADC60 status=matched name=sub_1402adc60 subsys=engine_core
+// @decomp va=0x1402adc60 symbol=Bik_CloseBuffers_1402ADC60 status=cleaned name=Bik_CloseBuffers_1402ADC60 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool Bik_CloseBuffers_1402ADC60(Movie *movie)
 {
     movie->closing = true;

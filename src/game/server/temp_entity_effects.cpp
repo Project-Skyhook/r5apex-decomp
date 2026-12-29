@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server CTempEntsSystem dispatchers for break model, explosion, vector, and indexed effects.
 #include "tier0/platform.h"
 
 namespace TempEffects
@@ -57,7 +58,7 @@ static FORCEINLINE void SetPoint(Vector& field, const Vector* value)
 }
 using namespace TempEffects;
 
-// @decomp va=0x140e119d0 symbol=TempEnts_BreakModel_140E119D0 status=matched name=CTempEntsSystem::vfunc_10 subsys=server_and_world
+// @decomp va=0x140e119d0 symbol=TempEnts_BreakModel_140E119D0 status=cleaned name=CTempEntsSystem::vfunc_10 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TempEnts_BreakModel_140E119D0(System* system, void* filter, const Vector* origin, const Vector* angles,
     const Vector* size, const Vector* velocity, int randomization, int model, int count, float duration, int flags)
 {
@@ -76,7 +77,7 @@ extern "C" DECOMP_NOINLINE void TempEnts_BreakModel_140E119D0(System* system, vo
     Dispatch_140D0C790(&effect, filter);
 }
 
-// @decomp va=0x140e11be0 symbol=TempEnts_Explosion_140E11BE0 status=matched name=CTempEntsSystem::vfunc_11 subsys=server_and_world
+// @decomp va=0x140e11be0 symbol=TempEnts_Explosion_140E11BE0 status=cleaned name=CTempEntsSystem::vfunc_11 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TempEnts_Explosion_140E11BE0(System* system, void* filter, const Vector* origin, float scale,
     int model, int frameRate, int flags, int radius, int magnitude, int type, int index,
     const Vector* normal, u8 material, u8* owner, u8* target)
@@ -87,7 +88,7 @@ extern "C" DECOMP_NOINLINE void TempEnts_Explosion_140E11BE0(System* system, voi
         type, index, normal, material, owner, target);
 }
 
-// @decomp va=0x140e11cb0 symbol=TempEnts_VectorEffect_140E11CB0 status=matched name=CTempEntsSystem::vfunc_12 subsys=server_and_world
+// @decomp va=0x140e11cb0 symbol=TempEnts_VectorEffect_140E11CB0 status=cleaned name=CTempEntsSystem::vfunc_12 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TempEnts_VectorEffect_140E11CB0(System* system, void* filter, const Vector* a, const Vector* b,
     const Vector* c, const Vector* d, float x, float y, float z, int flags)
 {
@@ -105,7 +106,7 @@ extern "C" DECOMP_NOINLINE void TempEnts_VectorEffect_140E11CB0(System* system, 
     Dispatch_140D0C790(&effect, filter);
 }
 
-// @decomp va=0x140e11eb0 symbol=TempEnts_IndexedEffect_140E11EB0 status=matched name=CTempEntsSystem::vfunc_13 subsys=server_and_world
+// @decomp va=0x140e11eb0 symbol=TempEnts_IndexedEffect_140E11EB0 status=cleaned name=CTempEntsSystem::vfunc_13 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TempEnts_IndexedEffect_140E11EB0(System* system, void* filter, int index, int type, const Vector* a,
     const Vector* b, const Vector* c, int value, int flags)
 {

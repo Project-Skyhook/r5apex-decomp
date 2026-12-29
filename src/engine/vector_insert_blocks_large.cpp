@@ -1,4 +1,4 @@
-// CUtlMemory / CUtlVector growth and insertion helpers.
+// Source Engine: CUtlMemory / CUtlVector growth and block insertion helpers (352-byte and 300-byte records).
 
 #include "tier0/platform.h"
 #include <string.h>
@@ -101,7 +101,7 @@ struct EngineVector
 };
 
 
-// @decomp va=0x14026ba70 symbol=Vector_InsertBlock352 status=matched name=sub_14026ba70 subsys=engine_core
+// @decomp va=0x14026ba70 symbol=Vector_InsertBlock352 status=cleaned name=Vector_InsertBlock352 subsys=engine_core
 extern "C" DECOMP_NOINLINE int Vector_InsertBlock352(EngineVector<352>* __restrict self, int index, int n)
 {
     if (!n)
@@ -110,7 +110,7 @@ extern "C" DECOMP_NOINLINE int Vector_InsertBlock352(EngineVector<352>* __restri
     return index;
 }
 
-// @decomp va=0x14026bbf0 symbol=Vector_InsertBlock300 status=matched name=sub_14026bbf0 subsys=engine_core
+// @decomp va=0x14026bbf0 symbol=Vector_InsertBlock300 status=cleaned name=Vector_InsertBlock300 subsys=engine_core
 extern "C" DECOMP_NOINLINE int Vector_InsertBlock300(EngineVector<300>* __restrict self, int index, int n)
 {
     if (!n)

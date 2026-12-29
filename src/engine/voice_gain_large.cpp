@@ -1,3 +1,5 @@
+// Source Engine: Sets per-channel voice gain level and synchronizes the audio mixer.
+
 #include "tier0/platform.h"
 
 namespace
@@ -39,7 +41,7 @@ extern "C" VoiceVar* g_gain_141745BD8;
 extern "C" VoiceVar* g_rate_141745A98;
 extern "C" VoiceVar* g_target_1417468B8;
 
-// @decomp va=0x1402a3350 symbol=SetVoiceLevel_1402A3350 status=matched name=sub_1402a3350 subsys=engine_core
+// @decomp va=0x1402a3350 symbol=SetVoiceLevel_1402A3350 status=cleaned name=SetVoiceLevel_1402A3350 subsys=engine_core
 extern "C" DECOMP_NOINLINE void SetVoiceLevel_1402A3350(int channel, float level)
 {
     auto* mixer = g_mixer_14B3836B8;

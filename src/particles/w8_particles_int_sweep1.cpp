@@ -701,7 +701,7 @@ extern s32 g_HistoryGridIS1[100][161]; // 0xa1 = 161
 s32 HistoryGrid_GetIS1(s32 nCol, s32 nAgo)
 {
     if (nAgo < 0)
-        ErrorIS1("negative history");
+        ErrorIS1("Invalid howManyAgo: %i\n");
     u32 row = (u32)(g_nTickIS1 - nAgo + 100) % 100u;
     return g_HistoryGridIS1[row][nCol];
 }

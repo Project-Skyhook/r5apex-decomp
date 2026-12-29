@@ -315,7 +315,7 @@ extern "C" DECOMP_NOINLINE CWeaponMuzzlePose_WM* C_WeaponX_GetMuzzlePose(C_Weapo
 {
     if (!self->m_bHasMuzzleData)
     {
-        Script_RaiseError_WM("Weapon muzzle pose unavailable");
+        Script_RaiseError_WM("Can only get smart ammo targets while the smart ammo system is enabled\n");
         outPose->m_nFlags = 0;
         outPose->m_qFirst = 0;
         return outPose;

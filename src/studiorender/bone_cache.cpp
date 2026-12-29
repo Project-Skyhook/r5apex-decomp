@@ -254,14 +254,14 @@ extern "C" DECOMP_NOINLINE f32 BaseAnimating_GetSequenceDurationByName(CBoneEnti
     if (!pHdr)
     {
         const char* pszEnt = Bone_GetEntityDebugName(pThis);
-        Bone_RaiseError("Entity %s has no model", pszEnt);
+        Bone_RaiseError("Entity %s has no model.\n", pszEnt);
         return 0.0f;
     }
     s32 nSeq = Bone_LookupSequence(pThis, pSeqName);
     if (nSeq <= 0)
     {
         const char* pszModel = Bone_GetScriptOrStudioName(pThis);
-        Bone_RaiseError("Sequence %s not found on %s (%s)", pSeqName, Bone_GetEntityDebugName(pThis), pszModel);
+        Bone_RaiseError("GetSequenceDuration: %s not valid for %s (model: %s)\n", pSeqName, Bone_GetEntityDebugName(pThis), pszModel);
         return 0.0f;
     }
     return Bone_GetSequenceDurationCore(pThis, pHdr, nSeq);
@@ -405,7 +405,7 @@ extern "C" DECOMP_NOINLINE const char** BaseEnt_GetKeyValueModel(CBoneEntity* pT
         *pOut = g_szBoneModelKVBuf;
         return pOut;
     }
-    Bone_RaiseError("Entity %s missing keyvalue '%s'", Bone_GetEntityDebugName(pThis), "model");
+    Bone_RaiseError("Entity %s does not contain kv.%s\n", Bone_GetEntityDebugName(pThis), "model");
     *pOut = g_szBoneEmptyStr;
     return pOut;
 }
@@ -418,7 +418,7 @@ extern "C" DECOMP_NOINLINE const char** BaseEnt_GetKeyValueTexture(CBoneEntity* 
         *pOut = g_szBoneTextureKVBuf;
         return pOut;
     }
-    Bone_RaiseError("Entity %s missing keyvalue '%s'", Bone_GetEntityDebugName(pThis), "texture");
+    Bone_RaiseError("Entity %s does not contain kv.%s\n", Bone_GetEntityDebugName(pThis), "texture");
     *pOut = g_szBoneEmptyStr;
     return pOut;
 }
@@ -431,7 +431,7 @@ extern "C" DECOMP_NOINLINE const char** BaseEnt_GetKeyValueEffectName(CBoneEntit
         *pOut = g_szBoneEffectKVBuf;
         return pOut;
     }
-    Bone_RaiseError("Entity %s missing keyvalue '%s'", Bone_GetEntityDebugName(pThis), "effect_name");
+    Bone_RaiseError("Entity %s does not contain kv.%s\n", Bone_GetEntityDebugName(pThis), "effect_name");
     *pOut = g_szBoneEmptyStr;
     return pOut;
 }

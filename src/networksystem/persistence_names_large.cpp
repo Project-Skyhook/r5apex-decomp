@@ -1,3 +1,4 @@
+// Source Engine networksystem: interns persistence field name strings.
 #include "tier0/platform.h"
 #include <string.h>
 #include <ctype.h>
@@ -50,7 +51,7 @@ static DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right
 }
 using namespace PersistenceStrings;
 
-// @decomp va=0x14035d650 symbol=InternPersistenceName_14035D650 status=matched name=InternPersistenceName subsys=network
+// @decomp va=0x14035d650 symbol=InternPersistenceName_14035D650 status=cleaned name=InternPersistenceName subsys=network
 extern "C" DECOMP_NOINLINE const char* InternPersistenceName_14035D650(const char* name)
 {
     for (size_t i = 0; i < g_Count_167110C20; ++i)

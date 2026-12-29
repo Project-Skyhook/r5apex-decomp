@@ -1,3 +1,4 @@
+// Source Engine codecs/miles runtime: serializes/saves a runtime script record entry.
 #include <string.h>
 
 namespace
@@ -143,7 +144,7 @@ struct Record
 extern "C" void WriteRecord_14104F420(Record*, char*, char**, int);
 }
 
-// @decomp va=0x14104fe90 symbol=Miles_SaveRecord_14104FE90 status=matched name=sub_14104fe90 subsys=audio_and_miles
+// @decomp va=0x14104fe90 symbol=Miles_SaveRecord_14104FE90 status=cleaned name=Miles_SaveRecord subsys=audio_and_miles
 extern "C" __declspec(noinline) void Miles_SaveRecord_14104FE90(Record** record, int* offset, char** output, int flags)
 {
     if (!*record)

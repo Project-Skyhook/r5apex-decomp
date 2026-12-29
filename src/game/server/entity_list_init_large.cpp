@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server entity list record allocation and registration initializer.
 #include <intrin.h>
 
 namespace
@@ -105,7 +106,7 @@ static __forceinline void Grow(EntityList& list, long long amount)
     }
 }
 
-// @decomp va=0x140e0d9c0 symbol=RegisterEntity_140E0D9C0 status=matched name=sub_140e0d9c0 subsys=server_and_world
+// @decomp va=0x140e0d9c0 symbol=RegisterEntity_140E0D9C0 status=cleaned name=RegisterEntity subsys=server_and_world
 extern "C" Entity* RegisterEntity_140E0D9C0(Entity* self)
 {
     InitBase_140E0D910(self);

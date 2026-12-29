@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine: Computes skybox cube-face vertex positions and UV coordinates from face axis table.
 #include "tier0/platform.h"
 
 struct SkyVertex
@@ -10,7 +11,7 @@ struct SkyVertex
 
 extern "C" const int g_skyAxes_1412FF640[6][3];
 
-// @decomp va=0x14022b3f0 symbol=BuildSkyVertex_14022B3F0 status=matched name=sub_14022b3f0 subsys=engine_core
+// @decomp va=0x14022b3f0 symbol=BuildSkyVertex_14022B3F0 status=cleaned name=BuildSkyVertex_14022B3F0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void BuildSkyVertex_14022B3F0(float s, float t, int face, const float* origin, float distance, SkyVertex* out)
 {
     float radius = distance * 0.57735f;

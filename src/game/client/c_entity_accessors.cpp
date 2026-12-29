@@ -44,7 +44,7 @@ DECOMP_NOINLINE u32 ClientEnt_get_u32_5c5f30(u8* pThis) { return *(u32*)(pThis +
 // @decomp va=0x1405ce130 symbol=ClientEnt_vgui_find_5ce130 status=cleaned name=FullscreenViewport::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_5ce130()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "FullscreenViewport");
 }
 
 // @decomp va=0x1405ce1c0 symbol=ClientEnt_lea_global_5ce1c0 status=cleaned name=sub_1405ce1c0 subsys=client_entities
@@ -781,7 +781,7 @@ DECOMP_NOINLINE void ClientEnt_set_u8_6f0d30(u8* pThis, u8 v) { *(u8*)(pThis + 0
 // @decomp va=0x1406f2310 symbol=ClientEnt_vgui_find_6f2310 status=cleaned name=CBaseHudChat::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_6f2310()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "CBaseHudChat");
 }
 
 // @decomp va=0x1406f23a0 symbol=ClientEnt_lea_global_6f23a0 status=cleaned name=sub_1406f23a0 subsys=client_entities
@@ -790,7 +790,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_6f23a0() { return g_ClientDesc_CEA; }
 // @decomp va=0x1406f4e20 symbol=ClientEnt_vgui_find_6f4e20 status=cleaned name=CHudCloseCaption::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_6f4e20()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "CHudCloseCaption");
 }
 
 // @decomp va=0x1406f4eb0 symbol=ClientEnt_lea_global_6f4eb0 status=cleaned name=sub_1406f4eb0 subsys=client_entities
@@ -799,7 +799,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_6f4eb0() { return g_ClientDesc_CEA; }
 // @decomp va=0x1406f5250 symbol=ClientEnt_vgui_find_6f5250 status=cleaned name=HudCloseCaptionSPPositioningProxy::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_6f5250()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "HudCloseCaptionSPPositioningProxy");
 }
 
 // @decomp va=0x1406f52e0 symbol=ClientEnt_lea_global_6f52e0 status=cleaned name=sub_1406f52e0 subsys=client_entities
@@ -808,7 +808,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_6f52e0() { return g_ClientDesc_CEA; }
 // @decomp va=0x1406f55e0 symbol=ClientEnt_vgui_find_6f55e0 status=cleaned name=HudCloseCaptionMPPositioningProxy::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_6f55e0()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "HudCloseCaptionMPPositioningProxy");
 }
 
 // @decomp va=0x1406f5670 symbol=ClientEnt_lea_global_6f5670 status=cleaned name=sub_1406f5670 subsys=client_entities
@@ -817,7 +817,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_6f5670() { return g_ClientDesc_CEA; }
 // @decomp va=0x1406fa4d0 symbol=ClientEnt_vgui_find_6fa4d0 status=cleaned name=CHudSubtitles::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_6fa4d0()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "CHudSubtitles");
 }
 
 // @decomp va=0x1406fa560 symbol=ClientEnt_lea_global_6fa560 status=cleaned name=sub_1406fa560 subsys=client_entities
@@ -910,13 +910,13 @@ DECOMP_NOINLINE void* ClientEnt_lea_member_716230(u8* pThis) { return pThis + 0x
 // @decomp va=0x140723e00 symbol=ClientEnt_vgui_find_723e00 status=cleaned name=CHudMenu::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_723e00()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "CHudMenu");
 }
 
 // @decomp va=0x140725750 symbol=ClientEnt_vgui_find_725750 status=cleaned name=CHudMessage::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_725750()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "CHudMessage");
 }
 
 // @decomp va=0x1407257e0 symbol=ClientEnt_lea_global_7257e0 status=cleaned name=sub_1407257e0 subsys=client_entities
@@ -997,7 +997,7 @@ DECOMP_NOINLINE void* ClientEnt_dtor1_73de00(void* pThis, u32 nFlags)
 // @decomp va=0x140746470 symbol=ClientEnt_vgui_find_746470 status=cleaned name=CSubtitlePanel::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_746470()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "CSubtitlePanel");
 }
 
 // @decomp va=0x140746500 symbol=ClientEnt_lea_global_746500 status=cleaned name=sub_140746500 subsys=client_entities
@@ -1006,7 +1006,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_746500() { return g_ClientDesc_CEA; }
 // @decomp va=0x140747b10 symbol=ClientEnt_vgui_find_747b10 status=cleaned name=CHudTrain::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_747b10()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "CHudTrain");
 }
 
 // @decomp va=0x140747ba0 symbol=ClientEnt_lea_global_747ba0 status=cleaned name=sub_140747ba0 subsys=client_entities
@@ -1027,7 +1027,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_74bfb0() { return g_ClientDesc_CEA; }
 // @decomp va=0x140750430 symbol=ClientEnt_vgui_find_750430 status=cleaned name=VideoPanel::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_750430()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "VideoPanel");
 }
 
 // @decomp va=0x1407504c0 symbol=ClientEnt_lea_global_7504c0 status=cleaned name=sub_1407504c0 subsys=client_entities
@@ -1302,7 +1302,7 @@ DECOMP_NOINLINE s32 ClientEnt_bounds_int_875b80(u8* pThis, s32 idx)
 {
     if ((u32)idx <= 12u)
         return *(s32*)(pThis + 0xa08 + (s64)idx * 4);
-    Script_ReportBoundsErr_CEA("index %d out of bounds (max %d)", idx, 13);
+    Script_ReportBoundsErr_CEA("Given index %d is not in range [0,%d).\n", idx, 13);
     return 0;
 }
 
@@ -1311,7 +1311,7 @@ DECOMP_NOINLINE s32 ClientEnt_bounds_int_875bc0(u8* pThis, s32 idx)
 {
     if ((u32)idx <= 12u)
         return *(s32*)(pThis + 0xa3c + (s64)idx * 4);
-    Script_ReportBoundsErr_CEA("index %d out of bounds (max %d)", idx, 13);
+    Script_ReportBoundsErr_CEA("Given index %d is not in range [0,%d).\n", idx, 13);
     return 0;
 }
 
@@ -1320,7 +1320,7 @@ DECOMP_NOINLINE s32 ClientEnt_bounds_int_875c00(u8* pThis, s32 idx)
 {
     if ((u32)idx <= 12u)
         return *(s32*)(pThis + 0xa70 + (s64)idx * 4);
-    Script_ReportBoundsErr_CEA("index %d out of bounds (max %d)", idx, 13);
+    Script_ReportBoundsErr_CEA("Given index %d is not in range [0,%d).\n", idx, 13);
     return 0;
 }
 
@@ -1329,7 +1329,7 @@ DECOMP_NOINLINE s32 ClientEnt_bounds_int_875c40(u8* pThis, s32 idx)
 {
     if ((u32)idx <= 12u)
         return *(s32*)(pThis + 0xaa4 + (s64)idx * 4);
-    Script_ReportBoundsErr_CEA("index %d out of bounds (max %d)", idx, 13);
+    Script_ReportBoundsErr_CEA("Given index %d is not in range [0,%d).\n", idx, 13);
     return 0;
 }
 
@@ -1338,7 +1338,7 @@ DECOMP_NOINLINE s32 ClientEnt_bounds_int_875c80(u8* pThis, s32 idx)
 {
     if ((u32)idx <= 12u)
         return *(s32*)(pThis + 0xad8 + (s64)idx * 4);
-    Script_ReportBoundsErr_CEA("index %d out of bounds (max %d)", idx, 13);
+    Script_ReportBoundsErr_CEA("Given index %d is not in range [0,%d).\n", idx, 13);
     return 0;
 }
 
@@ -1347,7 +1347,7 @@ DECOMP_NOINLINE f32 ClientEnt_bounds_flt_875cc0(u8* pThis, s32 idx)
 {
     if ((u32)idx <= 12u)
         return *(f32*)(pThis + 0xb0c + (s64)idx * 4);
-    Script_ReportBoundsErr_CEA("index %d out of bounds (max %d)", idx, 13);
+    Script_ReportBoundsErr_CEA("Given index %d is not in range [0,%d).\n", idx, 13);
     return 0.0f;
 }
 
@@ -1356,7 +1356,7 @@ DECOMP_NOINLINE s32 ClientEnt_bounds_int_875d00(u8* pThis, s32 idx)
 {
     if ((u32)idx <= 12u)
         return *(s32*)(pThis + 0xb40 + (s64)idx * 4);
-    Script_ReportBoundsErr_CEA("index %d out of bounds (max %d)", idx, 13);
+    Script_ReportBoundsErr_CEA("Given index %d is not in range [0,%d).\n", idx, 13);
     return 0;
 }
 
@@ -1365,7 +1365,7 @@ DECOMP_NOINLINE f32 ClientEnt_bounds_flt_875d40(u8* pThis, s32 idx)
 {
     if ((u32)idx <= 12u)
         return *(f32*)(pThis + 0xb74 + (s64)idx * 4);
-    Script_ReportBoundsErr_CEA("index %d out of bounds (max %d)", idx, 13);
+    Script_ReportBoundsErr_CEA("Given index %d is not in range [0,%d).\n", idx, 13);
     return 0.0f;
 }
 
@@ -1392,7 +1392,7 @@ DECOMP_NOINLINE f32 ClientEnt_bounds_flt_87a680(u8* pThis, s32 idx)
 {
     if ((u32)idx <= 7u)
         return *(f32*)(pThis + 0xa88 + (s64)idx * 4);
-    Script_ReportBoundsErr_CEA("index %d out of bounds (max %d)", idx, 8);
+    Script_ReportBoundsErr_CEA("Given index %d is not in range [0,%d).\n", idx, 8);
     return 0.0f;
 }
 
@@ -1401,7 +1401,7 @@ DECOMP_NOINLINE s32 ClientEnt_bounds_int_87a6c0(u8* pThis, s32 idx)
 {
     if ((u32)idx <= 7u)
         return *(s32*)(pThis + 0xaa8 + (s64)idx * 4);
-    Script_ReportBoundsErr_CEA("index %d out of bounds (max %d)", idx, 8);
+    Script_ReportBoundsErr_CEA("Given index %d is not in range [0,%d).\n", idx, 8);
     return 0;
 }
 
@@ -1410,7 +1410,7 @@ DECOMP_NOINLINE f32 ClientEnt_bounds_flt_87a700(u8* pThis, s32 idx)
 {
     if ((u32)idx <= 7u)
         return *(f32*)(pThis + 0xac8 + (s64)idx * 4);
-    Script_ReportBoundsErr_CEA("index %d out of bounds (max %d)", idx, 8);
+    Script_ReportBoundsErr_CEA("Given index %d is not in range [0,%d).\n", idx, 8);
     return 0.0f;
 }
 
@@ -1639,7 +1639,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_927020() { return g_ClientDesc_CEA; }
 // @decomp va=0x1409270a0 symbol=ClientEnt_vgui_find_9270a0 status=cleaned name=BaseModUI::FlyoutMenu::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_9270a0()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "FlyoutMenu");
 }
 
 // @decomp va=0x140927130 symbol=ClientEnt_lea_global_927130 status=cleaned name=sub_140927130 subsys=client_entities
@@ -1651,7 +1651,7 @@ DECOMP_NOINLINE u32 ClientEnt_get_z8_928a30(u8* pThis) { return *(u8*)(pThis + 0
 // @decomp va=0x14092a300 symbol=ClientEnt_vgui_find_92a300 status=cleaned name=BaseModUI::LoadingProgress::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_92a300()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "LoadingProgress");
 }
 
 // @decomp va=0x14092a390 symbol=ClientEnt_lea_global_92a390 status=cleaned name=sub_14092a390 subsys=client_entities
@@ -1660,7 +1660,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_92a390() { return g_ClientDesc_CEA; }
 // @decomp va=0x14092da40 symbol=ClientEnt_vgui_find_92da40 status=cleaned name=CDatacenterListPanel::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_92da40()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "CDatacenterListPanel");
 }
 
 // @decomp va=0x14092dad0 symbol=ClientEnt_lea_global_92dad0 status=cleaned name=sub_14092dad0 subsys=client_entities
@@ -1669,7 +1669,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_92dad0() { return g_ClientDesc_CEA; }
 // @decomp va=0x14092e4d0 symbol=ClientEnt_vgui_find_92e4d0 status=cleaned name=GridButtonListPanel::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_92e4d0()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "GridButtonListPanel");
 }
 
 // @decomp va=0x14092e560 symbol=ClientEnt_lea_global_92e560 status=cleaned name=sub_14092e560 subsys=client_entities
@@ -1678,7 +1678,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_92e560() { return g_ClientDesc_CEA; }
 // @decomp va=0x14092e5e0 symbol=ClientEnt_vgui_find_92e5e0 status=cleaned name=vgui::RuiScrollBar::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_92e5e0()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "RuiScrollBar");
 }
 
 // @decomp va=0x14092e670 symbol=ClientEnt_lea_global_92e670 status=cleaned name=sub_14092e670 subsys=client_entities
@@ -1687,7 +1687,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_92e670() { return g_ClientDesc_CEA; }
 // @decomp va=0x14092e6f0 symbol=ClientEnt_vgui_find_92e6f0 status=cleaned name=RuiPanel::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_92e6f0()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "RuiPanel");
 }
 
 // @decomp va=0x14092e780 symbol=ClientEnt_lea_global_92e780 status=cleaned name=sub_14092e780 subsys=client_entities
@@ -1696,7 +1696,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_92e780() { return g_ClientDesc_CEA; }
 // @decomp va=0x14092e800 symbol=ClientEnt_vgui_find_92e800 status=cleaned name=RuiButton::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_92e800()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "RuiButton");
 }
 
 // @decomp va=0x14092e890 symbol=ClientEnt_lea_global_92e890 status=cleaned name=sub_14092e890 subsys=client_entities
@@ -1705,7 +1705,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_92e890() { return g_ClientDesc_CEA; }
 // @decomp va=0x14092e960 symbol=ClientEnt_vgui_find_92e960 status=cleaned name=GridButton::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_92e960()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "GridButton");
 }
 
 // @decomp va=0x14092e9f0 symbol=ClientEnt_lea_global_92e9f0 status=cleaned name=sub_14092e9f0 subsys=client_entities
@@ -1714,7 +1714,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_92e9f0() { return g_ClientDesc_CEA; }
 // @decomp va=0x140930a60 symbol=ClientEnt_vgui_find_930a60 status=cleaned name=CPlayerList::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_930a60()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "CPlayerList");
 }
 
 // @decomp va=0x140930af0 symbol=ClientEnt_lea_global_930af0 status=cleaned name=sub_140930af0 subsys=client_entities
@@ -1723,7 +1723,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_930af0() { return g_ClientDesc_CEA; }
 // @decomp va=0x140930b70 symbol=ClientEnt_vgui_find_930b70 status=cleaned name=CCommunityList::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_930b70()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "CCommunityList");
 }
 
 // @decomp va=0x140930c00 symbol=ClientEnt_lea_global_930c00 status=cleaned name=sub_140930c00 subsys=client_entities
@@ -1732,7 +1732,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_930c00() { return g_ClientDesc_CEA; }
 // @decomp va=0x140930c80 symbol=ClientEnt_vgui_find_930c80 status=cleaned name=CHorizontalCommunityChatRoomList::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_930c80()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "CHorizontalCommunityChatRoomList");
 }
 
 // @decomp va=0x140930d10 symbol=ClientEnt_lea_global_930d10 status=cleaned name=sub_140930d10 subsys=client_entities
@@ -1741,7 +1741,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_930d10() { return g_ClientDesc_CEA; }
 // @decomp va=0x1409311a0 symbol=ClientEnt_vgui_find_9311a0 status=cleaned name=PlayerListItem::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_9311a0()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "PlayerListItem");
 }
 
 // @decomp va=0x140931230 symbol=ClientEnt_lea_global_931230 status=cleaned name=sub_140931230 subsys=client_entities
@@ -1750,7 +1750,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_931230() { return g_ClientDesc_CEA; }
 // @decomp va=0x14093a7e0 symbol=ClientEnt_vgui_find_93a7e0 status=cleaned name=BaseModUI::DropDownMenu::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_93a7e0()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "DropDownMenu");
 }
 
 // @decomp va=0x14093a870 symbol=ClientEnt_lea_global_93a870 status=cleaned name=sub_14093a870 subsys=client_entities
@@ -1759,7 +1759,7 @@ DECOMP_NOINLINE void* ClientEnt_lea_global_93a870() { return g_ClientDesc_CEA; }
 // @decomp va=0x14093db70 symbol=ClientEnt_vgui_find_93db70 status=cleaned name=CFooterBitmapButton::vfunc_35 subsys=client_entities
 DECOMP_NOINLINE void* ClientEnt_vgui_find_93db70()
 {
-    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "Panel");
+    return VGui_FindPanel_CEA(VGui_GetPanelMgr_CEA(), "CFooterBitmapButton");
 }
 
 // @decomp va=0x14093dc00 symbol=ClientEnt_lea_global_93dc00 status=cleaned name=sub_14093dc00 subsys=client_entities

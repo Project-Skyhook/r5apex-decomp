@@ -1,3 +1,5 @@
+// Source Engine: CUtlBuffer text-mode numeric readers (u32, s16, u16, s32, float).
+
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -60,31 +62,31 @@ static FORCEINLINE bool ReadNumber(Buffer* b, T* out)
     return true;
 }
 
-// @decomp va=0x1401c1f80 symbol=Buffer_Read_u32_1401C1F80 status=matched name=sub_1401c1f80 subsys=engine_core
+// @decomp va=0x1401c1f80 symbol=Buffer_Read_u32_1401C1F80 status=cleaned name=Buffer_Read_u32_1401C1F80 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool Buffer_Read_u32_1401C1F80(Buffer* b, u32* out)
 {
     return ReadNumber<u32, u32, ParseUnsigned_1411ADE6C>(b, out);
 }
 
-// @decomp va=0x1401c2040 symbol=Buffer_Read_s16_1401C2040 status=matched name=sub_1401c2040 subsys=engine_core
+// @decomp va=0x1401c2040 symbol=Buffer_Read_s16_1401C2040 status=cleaned name=Buffer_Read_s16_1401C2040 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool Buffer_Read_s16_1401C2040(Buffer* b, s16* out)
 {
     return ReadNumber<s16, s32, ParseSigned_1411ADE3C>(b, out);
 }
 
-// @decomp va=0x1401c2100 symbol=Buffer_Read_u16_1401C2100 status=matched name=sub_1401c2100 subsys=engine_core
+// @decomp va=0x1401c2100 symbol=Buffer_Read_u16_1401C2100 status=cleaned name=Buffer_Read_u16_1401C2100 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool Buffer_Read_u16_1401C2100(Buffer* b, u16* out)
 {
     return ReadNumber<u16, u32, ParseUnsigned_1411ADE6C>(b, out);
 }
 
-// @decomp va=0x1401c3510 symbol=Buffer_Read_s32_1401C3510 status=matched name=sub_1401c3510 subsys=engine_core
+// @decomp va=0x1401c3510 symbol=Buffer_Read_s32_1401C3510 status=cleaned name=Buffer_Read_s32_1401C3510 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool Buffer_Read_s32_1401C3510(Buffer* b, s32* out)
 {
     return ReadNumber<s32, s32, ParseSigned_1411ADE3C>(b, out);
 }
 
-// @decomp va=0x1401c35d0 symbol=Buffer_Read_float_1401C35D0 status=matched name=sub_1401c35d0 subsys=engine_core
+// @decomp va=0x1401c35d0 symbol=Buffer_Read_float_1401C35D0 status=cleaned name=Buffer_Read_float_1401C35D0 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool Buffer_Read_float_1401C35D0(Buffer* b, float* out)
 {
     return ReadNumber<float, float, ParseFloat>(b, out);

@@ -1,3 +1,5 @@
+// Source Engine: CBik::Preload registers and caches .bik movie assets by stripped filename.
+
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -82,7 +84,7 @@ static FORCEINLINE void DefaultExtension(char *path)
         strncat(path, ".bik", count)[511] = 0;
 }
 
-// @decomp va=0x1402b23d0 symbol=CBik_Preload_1402B23D0 status=matched name=CBik::vfunc_65 subsys=engine_core
+// @decomp va=0x1402b23d0 symbol=CBik_Preload_1402B23D0 status=cleaned name=CBik::Preload subsys=engine_core
 extern "C" DECOMP_NOINLINE bool CBik_Preload_1402B23D0(MovieLibrary *self, const char *path, const char *pathID)
 {
     if (self->vtable->Find(self, path))

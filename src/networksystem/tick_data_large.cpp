@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine networksystem: reads per-tick timing/delta data from network bitstreams.
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -98,7 +99,7 @@ struct TickData
 };
 
 
-// @decomp va=0x140358150 symbol=ReadTickData_140358150 status=matched name=sub_140358150 subsys=network
+// @decomp va=0x140358150 symbol=ReadTickData_140358150 status=cleaned name=ReadTickData subsys=network
 extern "C" DECOMP_NOINLINE void ReadTickData_140358150(MessageReader* reader, TickData* msg)
 {
     msg->tick = reader->Read(32);

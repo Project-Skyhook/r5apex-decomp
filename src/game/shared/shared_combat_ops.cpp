@@ -1641,7 +1641,7 @@ extern "C" DECOMP_NOINLINE void CombatSmall_140a504a0(void* a1, void* a2)
 }
 
 // @decomp va=0x140a504f0 symbol=CombatSmall_140a504f0 status=cleaned name=sub_140a504f0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void CombatSmall_140a504f0(u8* self, s32 n) { if (n < 0) { ScriptWarn_a504f0("Cannot set lifetime shots to a number less than 0"); return; } *(s32*)(self + 0x133c) = n; }
+extern "C" DECOMP_NOINLINE void CombatSmall_140a504f0(u8* self, s32 n) { if (n < 0) { ScriptWarn_a504f0("Cannot set lifetime shots to a number less than 0."); return; } *(s32*)(self + 0x133c) = n; }
 
 // @decomp va=0x140a50c20 symbol=CombatSmall_140a50c20 status=cleaned name=sub_140a50c20 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a50c20(u8* self) { *(u32*)(self + 0x1690) = *(u32*)(self + 0x1bd8); }

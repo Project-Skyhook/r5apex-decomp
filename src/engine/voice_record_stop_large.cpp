@@ -1,3 +1,5 @@
+// Source Engine: Stops active voice recording and releases capture/codec buffers.
+
 #include "tier0/platform.h"
 
 struct VoiceHeap
@@ -56,7 +58,7 @@ static FORCEINLINE void FreeVoiceBuffer(void *buffer)
     heap->vt->Free(heap, buffer);
 }
 
-// @decomp va=0x1402a2940 symbol=Voice_RecordStop_1402A2940 status=matched name=sub_1402a2940 subsys=engine_core
+// @decomp va=0x1402a2940 symbol=Voice_RecordStop_1402A2940 status=cleaned name=Voice_RecordStop_1402A2940 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool Voice_RecordStop_1402A2940()
 {
     if (g_pVoiceInput)

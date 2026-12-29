@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server color correction entity enable/disable fade-think transitions.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -71,7 +72,7 @@ static FORCEINLINE void Schedule(ColorCorrection* self, Globals* globals, const 
 }
 }
 
-// @decomp va=0x140d32dd0 symbol=ColorCorrection_Enable_140D32DD0 status=matched name=sub_140d32dd0 subsys=server_and_world
+// @decomp va=0x140d32dd0 symbol=ColorCorrection_Enable_140D32DD0 status=cleaned name=ColorCorrection_Enable subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ColorCorrection_Enable_140D32DD0(ColorCorrection* self)
 {
     Set(self, self->enabled, true);
@@ -89,7 +90,7 @@ extern "C" DECOMP_NOINLINE void ColorCorrection_Enable_140D32DD0(ColorCorrection
         Set(self, self->weight, self->maxWeight);
 }
 
-// @decomp va=0x140d32f70 symbol=ColorCorrection_Disable_140D32F70 status=matched name=sub_140d32f70 subsys=server_and_world
+// @decomp va=0x140d32f70 symbol=ColorCorrection_Disable_140D32F70 status=cleaned name=ColorCorrection_Disable subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ColorCorrection_Disable_140D32F70(ColorCorrection* self)
 {
     Set(self, self->enabled, false);

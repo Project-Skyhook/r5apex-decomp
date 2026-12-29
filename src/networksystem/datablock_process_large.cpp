@@ -1,3 +1,4 @@
+// Source Engine networksystem: reassembles incoming reliable datablock fragments.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -42,7 +43,7 @@ extern "C" void Warning_140210590(int, const char*, ...);
 extern "C" void Disconnect_14023CCA0(bool);
 }
 
-// @decomp va=0x140263bc0 symbol=ProcessFragment_140263BC0 status=matched name=NetDataBlockReceiver__ProcessFragment subsys=network
+// @decomp va=0x140263bc0 symbol=ProcessFragment_140263BC0 status=cleaned name=NetDataBlockReceiver__ProcessFragment subsys=network
 extern "C" DECOMP_NOINLINE bool ProcessFragment_140263BC0(Receiver* r, double time, u16 block, int size, u16 sequence, u16 index, const void* data, int length)
 {
     if (sequence != r->sequence)

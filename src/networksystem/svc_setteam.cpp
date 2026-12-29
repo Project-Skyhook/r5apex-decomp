@@ -1,3 +1,4 @@
+// Source Engine networksystem: SVC_SetTeam bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -67,7 +68,7 @@ struct MessageReader
 
 struct SVC_SetTeam { byte pad[32]; u64 value; };
 
-// @decomp va=0x1403556e0 symbol=SVC_SetTeam_Read status=matched name=SVC_SetTeam::vfunc_4 subsys=network
+// @decomp va=0x1403556e0 symbol=SVC_SetTeam_Read status=cleaned name=SVC_SetTeam::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_SetTeam_Read(SVC_SetTeam* msg, MessageReader* reader)
 {
     msg->value = reader->Read(7);

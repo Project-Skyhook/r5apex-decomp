@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_TEBeamEntPoint.
 #include "tier0/platform.h"
 
 namespace Send_DT_TEBeamEntPoint
@@ -160,7 +161,7 @@ extern "C" Table SendTable_1427A5C70;
 }
 using namespace Send_DT_TEBeamEntPoint;
 
-// @decomp va=0x140e1cde0 symbol=SendInit_DT_TEBeamEntPoint status=matched name=sub_140e1cde0 subsys=server_and_world
+// @decomp va=0x140e1cde0 symbol=SendInit_DT_TEBeamEntPoint status=cleaned name=DT_TEBeamEntPoint::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_TEBeamEntPoint()
 {
     static Property props[] = {

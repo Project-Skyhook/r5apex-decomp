@@ -309,7 +309,7 @@ extern "C" DECOMP_NOINLINE void BaseEntity_ClearClientOverride(C_EntityClientSid
 {
     if (!pThis)
     {
-        Spatial_RaiseError("Null entity passed");
+        Spatial_RaiseError("IsClientOnly called on a null entity.\n");
         Spatial_RaiseError(g_szClearOverrideErrA);
         return;
     }
@@ -522,7 +522,7 @@ extern "C" DECOMP_NOINLINE s32 BaseAnimating_LookupActivityByName(C_BaseAnimatin
     C_StudioHdrHolder* pHdr = pThis->m_pStudioHdr;
     if (!pHdr)
     {
-        Spatial_RaiseError("No model!");
+        Spatial_RaiseError("LookupSequence on an entity with no model.\n");
     }
     return Studio_LookupActivity(pHdr, pszName);
 }
@@ -540,7 +540,7 @@ extern "C" DECOMP_NOINLINE const char* BaseAnimating_GetSequenceName(C_BaseAnima
     }
     if (!pThis->m_pStudioHdr)
     {
-        Spatial_RaiseError("No studio hdr");
+        Spatial_RaiseError("No Model for given entity\n");
         return "No model!";
     }
     return BaseAnimating_GetSeqNameByIndex(pThis, pThis->m_nSequence);

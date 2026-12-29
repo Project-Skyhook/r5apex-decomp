@@ -1,9 +1,10 @@
 // @decomp-flags /fp:precise
+// Source Engine: Populates the 256-entry symmetric normalized byte lookup table in [-1, 1].
 #include "tier0/platform.h"
 
 extern "C" float g_normalizedBytes_1660AB330[256];
 
-// @decomp va=0x1401b8200 symbol=BuildNormalizedByteTable_1401B8200 status=matched name=sub_1401b8200 subsys=engine_core
+// @decomp va=0x1401b8200 symbol=BuildNormalizedByteTable_1401B8200 status=cleaned name=BuildNormalizedByteTable_1401B8200 subsys=engine_core
 extern "C" DECOMP_NOINLINE void BuildNormalizedByteTable_1401B8200()
 {
     float value = -127.0f;

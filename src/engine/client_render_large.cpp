@@ -1,3 +1,5 @@
+// Source Engine: CEngineClient::CopyView copies the active render view rectangle via material context.
+
 #include "tier0/platform.h"
 
 namespace
@@ -66,7 +68,7 @@ extern "C" MaterialSystem* g_render_14D40B320;
 extern "C" void* g_texture_14B37C3C8;
 extern "C" Client* g_client_14B37B898;
 
-// @decomp va=0x140205170 symbol=EngineClient_CopyView status=matched name=CEngineClient::vfunc_265 subsys=engine_core
+// @decomp va=0x140205170 symbol=EngineClient_CopyView status=cleaned name=CEngineClient::CopyView subsys=engine_core
 extern "C" DECOMP_NOINLINE void EngineClient_CopyView(void*, int, int offset, int width, int height)
 {
     if (g_client_14B37B898 && g_client_14B37B898->methods->ready(g_client_14B37B898))

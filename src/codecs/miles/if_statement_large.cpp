@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script compiler: parses conditional 'if' statements.
 #include "tier0/platform.h"
 
 
@@ -53,7 +54,7 @@ static FORCEINLINE void LeaveScope(u8* arena)
 }
 }
 
-// @decomp va=0x141074ea0 symbol=Miles_ParseIf_141074EA0 status=matched name=sub_141074ea0 subsys=audio_and_miles
+// @decomp va=0x141074ea0 symbol=Miles_ParseIf_141074EA0 status=cleaned name=Miles_ParseIf subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* Miles_ParseIf_141074EA0(Parser* parser)
 {
     Node* node = NewNode_141087610(parser->arena, 0x21, 3);

@@ -1,3 +1,5 @@
+// Source Engine: Updates Y, Cr, Cb, and alpha frame textures from an active Bink movie handle.
+
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -82,7 +84,7 @@ extern "C" void RunFrameCommand_140223EB0();
 extern "C" void NotifyFrame_1402AFF50(unsigned);
 extern "C" void DecodeMovie_1402AFDE0(Movie *);
 
-// @decomp va=0x1402af090 symbol=UpdateMovieTextures_1402AF090 status=matched name=sub_1402af090 subsys=engine_core
+// @decomp va=0x1402af090 symbol=UpdateMovieTextures_1402AF090 status=cleaned name=UpdateMovieTextures_1402AF090 subsys=engine_core
 extern "C" DECOMP_NOINLINE void UpdateMovieTextures_1402AF090(Movie *__restrict movie)
 {
     if (movie->handle == 0xffff || movie->flags)

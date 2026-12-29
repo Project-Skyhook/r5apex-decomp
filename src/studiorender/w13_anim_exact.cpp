@@ -125,7 +125,7 @@ extern "C" void* Entity_GetCastName(void* pObj)
         DynamicCast_14119FA5C(pObj, 0, &g_RttiSrc_142888A58, &g_RttiDst_142888D08, 0));
     if (!ent)
     {
-        Warning_1408DDB70("Invalid entity cast");
+        Warning_1408DDB70("The given entity is not a particle system.\n");
         return &g_szDefault_141324120;
     }
     if (ent->m_pAA0)
@@ -144,7 +144,7 @@ extern "C" void C_BaseEntity_ClearMaskBit(EntityAnimHelpers::BitMaskEntity* self
         self->m_nTick = g_pGlobals_14171F448->m_nTick;
         return;
     }
-    Warning_1408DDB70("Bit out of range", 0x80);
+    Warning_1408DDB70("Team number must be between 0 and %i\n", 0x80);
 }
 
 // Sets a bit in the entity's mask field (+0x314) and stamps the current tick (+0x2EC).
@@ -158,7 +158,7 @@ extern "C" void C_BaseEntity_SetMaskBit(EntityAnimHelpers::BitMaskEntity* self, 
         self->m_nTick = g_pGlobals_14171F448->m_nTick;
         return;
     }
-    Warning_1408DDB70("Bit out of range", 0x80);
+    Warning_1408DDB70("Team number must be between 0 and %i\n", 0x80);
 }
 
 // Ensures the studio model wrapper is initialized and returns the model count for the given bodygroup index.
@@ -194,7 +194,7 @@ extern "C" void Precache_RegisterSlotEntry(s32 idx, const char* szA, const char*
         SlotEntry101* entry = &g_SlotTable_16859B610[idx];
         if (entry->m_bUsed)
         {
-            Warning_1408DDB70("Slot already in use", idx);
+            Warning_1408DDB70("Type #%d already initialized.\n", idx);
             return;
         }
         if (szA[0])
@@ -202,7 +202,7 @@ extern "C" void Precache_RegisterSlotEntry(s32 idx, const char* szA, const char*
             using CheckFn = s32 (*)(void*, const char*);
             if (!(*reinterpret_cast<CheckFn**>(g_pFS_14D413E20))[0x10 / 8](g_pFS_14D413E20, szA))
             {
-                Warning_1408DDB70("Missing file", szA);
+                Warning_1408DDB70("Couldn't precache model '%s'.\n", szA);
                 return;
             }
             SafeStrncpy_1401F9C10(entry->m_szA, szA, 0x80);
@@ -216,7 +216,7 @@ extern "C" void Precache_RegisterSlotEntry(s32 idx, const char* szA, const char*
         entry->m_bUsed = 1;
         return;
     }
-    Warning_1408DDB70("Invalid slot index");
+    Warning_1408DDB70("Invalid pickup type index.\n");
 }
 
 // Reads a keyvalue string into a shared static buffer, rejecting protected keys (model, texture, effect_name).
@@ -226,22 +226,22 @@ extern "C" const char* C_BaseEntity_GetKeyValueString(void* self, const char* ke
     using namespace EntityAnimHelpers;
     if (strcmp(key, "model") == 0)
     {
-        Warning_1408DDB70("Cannot read model");
+        Warning_1408DDB70("Use \"= GetValueForModelKey()\" instead of \"= kv.model\"\n");
         return g_szEmpty_141324120;
     }
     if (strcmp(key, "texture") == 0)
     {
-        Warning_1408DDB70("Cannot read texture");
+        Warning_1408DDB70("Use \"= GetValueForTextureKey()\" instead of \"= kv.texture\"\n");
         return g_szEmpty_141324120;
     }
     if (Strcmp_1411C3A50(key, "effect_name") == 0)
     {
-        Warning_1408DDB70("Cannot read effect_name");
+        Warning_1408DDB70("Use \"= GetValueForEffectNameKey()\" instead of \"= kv.effect_name\"\n");
         return g_szEmpty_141324120;
     }
     using GetKVFn = bool (*)(void*, const char*, char*, s32);
     if ((*reinterpret_cast<GetKVFn**>(self))[0xF0 / 8](self, key, g_KeyValBuf_16A2D5050, 0x100))
         return g_KeyValBuf_16A2D5050;
-    Warning_1408DDB70("Missing key", GetEntClassname_1407DC230(self), key);
+    Warning_1408DDB70("Entity %s does not contain kv.%s\n", GetEntClassname_1407DC230(self), key);
     return g_szEmpty_141324120;
 }

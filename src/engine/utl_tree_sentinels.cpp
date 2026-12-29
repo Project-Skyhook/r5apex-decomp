@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine: Function-local black sentinel node accessors for CUtlRBTree invalid indices.
 #include "tier1/utl_tree_ops.h"
 #include <intrin.h>
 
@@ -23,7 +24,7 @@ struct TreeSentinel
 };
 }
 
-// @decomp va=0x1401eec70 symbol=TreeLinks_1401EEC70 status=matched name=sub_1401eec70 subsys=engine_core
+// @decomp va=0x1401eec70 symbol=TreeLinks_1401EEC70 status=cleaned name=TreeLinks_1401EEC70 subsys=engine_core
 extern "C" DECOMP_NOINLINE RBNode<s16, 24>* TreeLinks_1401EEC70(CUtlRBTree<s16, 24>* tree, s16 index)
 {
     static TreeSentinel<s16> invalid;
@@ -32,7 +33,7 @@ extern "C" DECOMP_NOINLINE RBNode<s16, 24>* TreeLinks_1401EEC70(CUtlRBTree<s16, 
     return reinterpret_cast<RBNode<s16, 24>*>(&invalid);
 }
 
-// @decomp va=0x140226540 symbol=TreeLinks_140226540 status=matched name=sub_140226540 subsys=engine_core
+// @decomp va=0x140226540 symbol=TreeLinks_140226540 status=cleaned name=TreeLinks_140226540 subsys=engine_core
 extern "C" DECOMP_NOINLINE RBNode<int, 32>* TreeLinks_140226540(CUtlRBTree<int, 32>* tree, int index)
 {
     static TreeSentinel<int> invalid;

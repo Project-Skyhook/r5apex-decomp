@@ -1,4 +1,5 @@
 // @decomp-flags /volatile:iso
+// Server AI contact tree rebalancing helper.
 #include "tier1/utl_tree_alloc_rebalance.h"
 
 namespace AIContactBalance
@@ -11,7 +12,7 @@ extern void RotateRight_140F41750(Tree*, byte);
 }
 using namespace AIContactBalance;
 
-// @decomp va=0x140f3f930 symbol=AI_RebalanceContacts_140F3F930 status=matched name=sub_140f3f930 subsys=ai_and_nav
+// @decomp va=0x140f3f930 symbol=AI_RebalanceContacts_140F3F930 status=cleaned name=AI_RebalanceContacts subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_RebalanceContacts_140F3F930(Tree* self, byte index)
 {
     UtlTree::RemoveRebalance<Tree, Node, byte, Links_140F3F8A0,

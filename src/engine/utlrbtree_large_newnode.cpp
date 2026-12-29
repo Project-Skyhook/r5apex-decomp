@@ -1,3 +1,5 @@
+// Source Engine: CUtlRBTree::NewNode allocators for large node sizes (0x88 and 0xA8 bytes).
+
 #include "tier0/platform.h"
 
 namespace TreeNodeStorage
@@ -77,7 +79,7 @@ using namespace TreeNodeStorage;
 extern "C" int g_GrowFailures_1696A9CB8;
 extern "C" int g_IndexFailures_1696A9C94;
 
-// @decomp va=0x14026c8e0 symbol=TreeNewNode_14026C8E0 status=matched name=sub_14026c8e0 subsys=engine_core
+// @decomp va=0x14026c8e0 symbol=TreeNewNode_14026C8E0 status=cleaned name=TreeNewNode_14026C8E0 subsys=engine_core
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_14026C8E0(Tree<0x88>* __restrict tree)
 {
     u16 index;
@@ -116,7 +118,7 @@ extern "C" DECOMP_NOINLINE u16 TreeNewNode_14026C8E0(Tree<0x88>* __restrict tree
 extern "C" int g_GrowFailures_1696A9DB8;
 extern "C" int g_IndexFailures_1696A9DC0;
 
-// @decomp va=0x1402ac800 symbol=TreeNewNode_1402AC800 status=matched name=sub_1402ac800 subsys=engine_core
+// @decomp va=0x1402ac800 symbol=TreeNewNode_1402AC800 status=cleaned name=TreeNewNode_1402AC800 subsys=engine_core
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_1402AC800(Tree<0xa8>* __restrict tree)
 {
     u16 index;

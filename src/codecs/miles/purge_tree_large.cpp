@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine codecs/miles runtime: purges nodes from script/audio red-black trees.
 #include <intrin.h>
 #include "tier1/utl_tree_ops.h"
 
@@ -98,7 +99,7 @@ inline void RemoveAllNodes(Tree* tree)
 }
 using namespace AudioTreeStorage;
 
-// @decomp va=0x14105afc0 symbol=Miles_PurgeTree_14105AFC0 status=matched name=sub_14105afc0 subsys=audio_and_miles
+// @decomp va=0x14105afc0 symbol=Miles_PurgeTree_14105AFC0 status=cleaned name=Miles_PurgeTree subsys=audio_and_miles
 extern "C" __declspec(noinline) void Miles_PurgeTree_14105AFC0(Tree* tree)
 {
     RemoveAllNodes(tree);

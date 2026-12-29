@@ -266,7 +266,7 @@ static inline int SqQueryFlagByIdx(SQVMStub* vm)
     bool bVal;
     if (static_cast<u32>(idx) > 9)
     {
-        DevWarning_Client("Invalid index, max is %d", idx, 9);
+        DevWarning_Client("Bink channel %i invalid. ID must be in the range 0 - %u\n", idx, 9);
         bVal = false;
     }
     else

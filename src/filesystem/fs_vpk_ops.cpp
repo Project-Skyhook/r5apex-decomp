@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine filesystem: VPK/controller slot initialization, KeyValues copy, material refcount, and QueryInterface helpers.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -42,7 +43,7 @@ struct InputSysCtrlVpk
 extern "C" bool Input_TryInitA(InputSysCtrlVpk* sys, InputControllerSlotVpk* slot, int32 zero);
 extern "C" bool Input_TryInitB(void* sub80);
 
-// @decomp va=0x1403a1fd0 symbol=CInputSystem_InitControllerSlot status=matched name=sub_1403a1fd0 subsys=files_and_rpak
+// @decomp va=0x1403a1fd0 symbol=CInputSystem_InitControllerSlot status=cleaned name=CInputSystem_InitControllerSlot subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CInputSystem_InitControllerSlot(
     InputSysCtrlVpk* self, InputControllerSlotVpk* slot, int32 id)
 {
@@ -71,14 +72,14 @@ struct MatSubRectRefVpk
     int16 wRef32;
     int16 wRef34;
 };
-// @decomp va=0x1403b5b60 symbol=CMaterialSubRect_DecRefA status=matched name=CMaterialSubRect::vfunc_13 subsys=files_and_rpak
+// @decomp va=0x1403b5b60 symbol=CMaterialSubRect_DecRefA status=cleaned name=CMaterialSubRect::DecRefA subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterialSubRect_DecRefA(MatSubRectRefVpk* self)
 {
     --self->wRef32;
 }
 
 // 3. 0x1403b5b80 CMaterialSubRect::vfunc_15 (9B)
-// @decomp va=0x1403b5b80 symbol=CMaterialSubRect_DecRefAB status=matched name=CMaterialSubRect::vfunc_15 subsys=files_and_rpak
+// @decomp va=0x1403b5b80 symbol=CMaterialSubRect_DecRefAB status=cleaned name=CMaterialSubRect::DecRefAB subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterialSubRect_DecRefAB(MatSubRectRefVpk* self)
 {
     --self->wRef32;
@@ -87,7 +88,7 @@ extern "C" DECOMP_NOINLINE void CMaterialSubRect_DecRefAB(MatSubRectRefVpk* self
 
 // 4. 0x140398160 AsyncJob_IsComplete (17B)
 struct AsyncCompleteVpk { uint8 pad00[0xC8]; volatile int32 nDoneC8; };
-// @decomp va=0x140398160 symbol=AsyncJob_IsComplete status=matched name=sub_140398160 subsys=files_and_rpak
+// @decomp va=0x140398160 symbol=AsyncJob_IsComplete status=cleaned name=AsyncJob_IsComplete subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool AsyncJob_IsComplete(AsyncCompleteVpk* self)
 {
     __faststorefence();
@@ -117,7 +118,7 @@ struct MatSubRectObjVpk
 };
 extern "C" void* MatSubRect_Fallback3DD040(MatSubRectParamVpk* p, void* data);
 
-// @decomp va=0x1403b6980 symbol=CMaterialSubRect_GetPtrParam status=matched name=CMaterialSubRect::vfunc_113 subsys=files_and_rpak
+// @decomp va=0x1403b6980 symbol=CMaterialSubRect_GetPtrParam status=cleaned name=CMaterialSubRect::GetPtrParam subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void* CMaterialSubRect_GetPtrParam(MatSubRectObjVpk* self, int16 idx)
 {
     if (idx < 1000)
@@ -151,7 +152,7 @@ extern "C" const char* KV_GetString_Vpk(KVNode_Vpk* kv, const char* key, const c
 extern "C" KVNode_Vpk* KV_FindKey_Vpk(KVNode_Vpk* kv, const char* key, bool bCreate);
 extern "C" void        KV_SetString_Vpk(KVNode_Vpk* kv, const char* val);
 
-// @decomp va=0x140365f70 symbol=KV_CopySubkeyStrings status=matched name=sub_140365f70 subsys=files_and_rpak
+// @decomp va=0x140365f70 symbol=KV_CopySubkeyStrings status=cleaned name=KV_CopySubkeyStrings subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void KV_CopySubkeyStrings(KVNode_Vpk* src, KVNode_Vpk* dst)
 {
     if (!src)
@@ -168,7 +169,7 @@ extern "C" DECOMP_NOINLINE void KV_CopySubkeyStrings(KVNode_Vpk* src, KVNode_Vpk
 }
 
 // 7. 0x14037ed20 CBaseFileSystem::vfunc_3 (59B)
-// @decomp va=0x14037ed20 symbol=CBaseFileSystem_QueryInterface status=matched name=CBaseFileSystem::vfunc_3 subsys=files_and_rpak
+// @decomp va=0x14037ed20 symbol=CBaseFileSystem_QueryInterface status=cleaned name=CBaseFileSystem::QueryInterface subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void* CBaseFileSystem_QueryInterface(uint8* self, const char* name)
 {
     const char* target = "VBaseFileSystem012";

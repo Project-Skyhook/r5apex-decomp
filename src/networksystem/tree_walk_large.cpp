@@ -1,3 +1,4 @@
+// Source Engine networksystem: counts and visits nodes during network tree traversal.
 #include "tier0/platform.h"
 
 namespace TreeWalk
@@ -18,7 +19,7 @@ extern "C" void VisitLeaf_1402EC9C0(void*, Tree*, unsigned*, unsigned);
 }
 using namespace TreeWalk;
 
-// @decomp va=0x1402ec720 symbol=CountTree_1402EC720 status=matched name=CountTree subsys=network
+// @decomp va=0x1402ec720 symbol=CountTree_1402EC720 status=cleaned name=CountTree subsys=network
 extern "C" DECOMP_NOINLINE void CountTree_1402EC720(unsigned* count, Tree* tree, unsigned index)
 {
     Node* node = &tree->nodes[index];
@@ -39,7 +40,7 @@ extern "C" DECOMP_NOINLINE void CountTree_1402EC720(unsigned* count, Tree* tree,
     }
 }
 
-// @decomp va=0x1402ec800 symbol=VisitTree_1402EC800 status=matched name=VisitTree subsys=network
+// @decomp va=0x1402ec800 symbol=VisitTree_1402EC800 status=cleaned name=VisitTree subsys=network
 extern "C" DECOMP_NOINLINE void VisitTree_1402EC800(void* visitor, Tree* tree, unsigned index)
 {
     Node* node = &tree->nodes[index];

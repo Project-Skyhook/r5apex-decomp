@@ -1,3 +1,4 @@
+// Server CBaseAnimatingOverlay constructor and animation layer setup.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -58,7 +59,7 @@ static FORCEINLINE void Reset(Layer& slot)
 }
 using namespace ServerOverlay;
 
-// @decomp va=0x140ccdb60 symbol=BaseAnimatingOverlay_Constructor_140CCDB60 status=matched name=sub_140ccdb60 subsys=server_and_world
+// @decomp va=0x140ccdb60 symbol=BaseAnimatingOverlay_Constructor_140CCDB60 status=cleaned name=BaseAnimatingOverlay_Constructor subsys=server_and_world
 extern "C" DECOMP_NOINLINE u8* BaseAnimatingOverlay_Constructor_140CCDB60(u8* entity)
 {
     BaseInit_140CC4A10(entity);

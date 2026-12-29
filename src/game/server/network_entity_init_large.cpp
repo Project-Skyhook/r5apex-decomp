@@ -1,3 +1,4 @@
+// Server networked entity baseline constructor and change-list initializer.
 #include <xmmintrin.h>
 // @decomp-flags /fp:precise
 #include <intrin.h>
@@ -63,7 +64,7 @@ static __forceinline void SetVector(Entity* self, Vector& field, const Vector& v
     }
 }
 
-// @decomp va=0x140e32f80 symbol=InitNetworkEntity_140E32F80 status=matched name=sub_140e32f80 subsys=server_and_world
+// @decomp va=0x140e32f80 symbol=InitNetworkEntity_140E32F80 status=cleaned name=InitNetworkEntity subsys=server_and_world
 extern "C" Entity* InitNetworkEntity_140E32F80(Entity* self)
 {
     InitBase_140E31A20(self);

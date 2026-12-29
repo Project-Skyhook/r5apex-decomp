@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_TriggerSlip.
 #include "tier0/platform.h"
 
 namespace Send_DT_TriggerSlip
@@ -160,7 +161,7 @@ extern "C" Table SendTable_142393C00;
 }
 using namespace Send_DT_TriggerSlip;
 
-// @decomp va=0x140c3b030 symbol=SendInit_DT_TriggerSlip status=matched name=sub_140c3b030 subsys=server_and_world
+// @decomp va=0x140c3b030 symbol=SendInit_DT_TriggerSlip status=cleaned name=DT_TriggerSlip::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_TriggerSlip()
 {
     static Property props[] = {

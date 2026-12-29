@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_DynamicLight.
 #include "tier0/platform.h"
 
 namespace Send_DT_DynamicLight
@@ -140,7 +141,7 @@ extern "C" Table SendTable_1423C8DA0;
 }
 using namespace Send_DT_DynamicLight;
 
-// @decomp va=0x140d335e0 symbol=SendInit_DT_DynamicLight status=matched name=sub_140d335e0 subsys=server_and_world
+// @decomp va=0x140d335e0 symbol=SendInit_DT_DynamicLight status=cleaned name=DT_DynamicLight::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_DynamicLight()
 {
     static Property props[] = {

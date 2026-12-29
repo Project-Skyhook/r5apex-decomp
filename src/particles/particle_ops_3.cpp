@@ -417,7 +417,7 @@ extern "C" __declspec(noinline) u8 CNPC_Bullseye_vfunc_460(u8* pSelf, u8 bFlag) 
 extern "C" __declspec(noinline) const char* Playlist_GetGamemodeVar(const char* pszName, s32 nMode, const char* pszKey) {
     const char* psz = g_pEngine->GetPlaylistGamemodeVar(pszName, (u8)nMode, pszKey);
     if (!psz) {
-        ErrorMsg3StrIntStr("Can't find playlist '%s' gamemode %d key '%s'", pszName, nMode, pszKey);
+        ErrorMsg3StrIntStr("Can't find playlist '%s' gamemodes[%d] var '%s'\n", pszName, nMode, pszKey);
         return "";
     }
     return psz;
@@ -428,7 +428,7 @@ extern "C" __declspec(noinline) const char* Playlist_GetCurrentGamemodeVarByIdx(
     const char* psz = g_pEngine->GetCurrentPlaylistGamemodeVarByIdx((u8)nA, (u8)nB);
     if (!psz) {
         const char* pszCur = g_pEngine->GetCurrentPlaylistName();
-        ErrorMsg3StrIntInt("Can't find playlist '%s' gamemode %d var %d", pszCur, nA, nB);
+        ErrorMsg3StrIntInt("Can't find playlist '%s' gamemodes[%d] maps[%d]", pszCur, nA, nB);
         return "";
     }
     return psz;
@@ -438,7 +438,7 @@ extern "C" __declspec(noinline) const char* Playlist_GetCurrentGamemodeVarByIdx(
 extern "C" __declspec(noinline) const char* Playlist_GetGamemodeVarByIdx(const char* pszName, s32 nA, s32 nB) {
     const char* psz = g_pEngine->GetPlaylistGamemodeVarByIdx(pszName, (u8)nA, (u8)nB);
     if (!psz) {
-        ErrorMsg3StrIntInt("Can't find playlist '%s' gamemode %d var %d", pszName, nA, nB);
+        ErrorMsg3StrIntInt("Can't find playlist '%s' gamemodes[%d] maps[%d]", pszName, nA, nB);
         return "";
     }
     return psz;

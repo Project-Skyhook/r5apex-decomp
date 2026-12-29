@@ -1454,7 +1454,7 @@ DECOMP_NOINLINE Vector AnimBaseEntity::GetHighlightColor(u32 nCtx, u32 nSlot)
         result = m_HighlightColors1B8[nCtx * 2u + nSlot];
     else
     {
-        Anim_ScriptError("Highlight index out of range", 8);
+        Anim_ScriptError("Highlight: context ID should be >= 0 and < %d. Actual value is %d.\n", 8);
         memset(&result, 0, sizeof(result));
     }
     return result;
@@ -1583,7 +1583,7 @@ extern "C" DECOMP_NOINLINE void BaseEnt_SetParent(
 {
     if (!pThis)
     {
-        Anim_ScriptError("Entity is null");
+        Anim_ScriptError("IsClientOnly called on a null entity.\n");
     }
     else if (pThis->m_bClientOnly520)
     {
@@ -2021,7 +2021,7 @@ extern "C" DECOMP_NOINLINE void BaseEnt_SetHighlightColor(
         }
         else
         {
-            Anim_ScriptError("Highlight: param index should be >= 0 and < %d. Actual value is %d.\n", 2, nParamIdx);
+            Anim_ScriptError("Highlight: function parameter id should be >= 0 and < %d. Actual value is %d.\n", 2, nParamIdx);
         }
     }
     else

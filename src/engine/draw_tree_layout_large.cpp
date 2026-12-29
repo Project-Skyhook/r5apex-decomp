@@ -1,3 +1,5 @@
+// Source Engine: CDrawTreeFrame::PerformLayout positions VGui debug tree filter controls and tree panel.
+
 #include "tier0/platform.h"
 
 struct TreePanel;
@@ -62,7 +64,7 @@ struct DrawTreeFrame
 extern "C" void FrameLayout_1404A5900(DrawTreeFrame *);
 extern "C" void SetBounds_1404C3930(TreePanel *, int, int, int, int);
 
-// @decomp va=0x1402877f0 symbol=CDrawTreeFrame_PerformLayout_1402877F0 status=matched name=CDrawTreeFrame::vfunc_139 subsys=engine_core
+// @decomp va=0x1402877f0 symbol=CDrawTreeFrame_PerformLayout_1402877F0 status=cleaned name=CDrawTreeFrame::PerformLayout subsys=engine_core
 extern "C" DECOMP_NOINLINE void CDrawTreeFrame_PerformLayout_1402877F0(DrawTreeFrame *frame)
 {
     FrameLayout_1404A5900(frame);

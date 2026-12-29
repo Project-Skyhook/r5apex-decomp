@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script compiler: parses top-level expressions.
 #include <new>
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -50,7 +51,7 @@ static FORCEINLINE void Expect(Parser* parser, int token)
 }
 }
 
-// @decomp va=0x141070de0 symbol=Miles_ParseExpression_141070DE0 status=matched name=sub_141070de0 subsys=audio_and_miles
+// @decomp va=0x141070de0 symbol=Miles_ParseExpression_141070DE0 status=cleaned name=Miles_ParseExpression subsys=audio_and_miles
 extern "C" __declspec(noinline) Node* Miles_ParseExpression_141070DE0(Parser* parser)
 {
     if (parser->capacity <= parser->depth)

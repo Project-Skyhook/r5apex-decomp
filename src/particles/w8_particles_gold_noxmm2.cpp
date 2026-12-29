@@ -143,7 +143,7 @@ s32 SQVM_ArrayResizeGN2(SQVMGN2* pVM)
     s32 nNewSize = *(s32*)&pBase[1].val;
     if (nNewSize < 0)
     {
-        ThrowErrGN2(pVM, "negative size");
+        ThrowErrGN2(pVM, "Cannot resize to negative size");
         return -1;
     }
     const SQObjGN2* pFill = (pVM->m_nTop - pVM->m_nStackBaseIdx > 2) ? &pBase[2] : &g_NullObjGN2;

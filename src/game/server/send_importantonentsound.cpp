@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_ImportantOnEntSound.
 #include "tier0/platform.h"
 
 namespace Send_DT_ImportantOnEntSound
@@ -117,7 +118,7 @@ extern "C" Table SendTable_1427A9D20;
 }
 using namespace Send_DT_ImportantOnEntSound;
 
-// @decomp va=0x140e0a6f0 symbol=SendInit_DT_ImportantOnEntSound status=matched name=sub_140e0a6f0 subsys=server_and_world
+// @decomp va=0x140e0a6f0 symbol=SendInit_DT_ImportantOnEntSound status=cleaned name=DT_ImportantOnEntSound::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_ImportantOnEntSound()
 {
     static Property props[] = {

@@ -1134,12 +1134,12 @@ extern "C" void* BSP_GetLumpChecked(int lump, int expectedSize)
     int actualSize;
     if (!BSP_ReadLumpRaw_Sys(lump, &pPtr, &actualSize))
     {
-        Error_Sys("Missing BSP lump");
+        Error_Sys("Couldn't uncompress lump\n");
         return nullptr;
     }
     if (actualSize != expectedSize)
     {
-        Error_Sys("BSP lump size mismatch %d != %d", actualSize, expectedSize);
+        Error_Sys("Uncompressed lump size %u != expected size %u\n", actualSize, expectedSize);
         return nullptr;
     }
     return pPtr;
@@ -1382,7 +1382,7 @@ extern "C" void Cmd_MapRestartB_f()
 {
     if (g_nServerStateSys < 2)
         return;
-    Cbuf_AddText_Sys(0, VarArgs_Sys("map_background %s", g_szServerMapNameSys), 0);
+    Cbuf_AddText_Sys(0, VarArgs_Sys("changelevel %s\n", g_szServerMapNameSys), 0);
 }
 
 // @decomp va=0x1401d2240 symbol=BoneCache_RemoveLocked status=cleaned name=BoneCache_RemoveLocked subsys=engine_core
@@ -1400,7 +1400,7 @@ extern "C" void NetStr_ErrorDump(const NetStrErrObjSys* self, ICount08Sys* pTabl
     for (u32 i = 0; i < static_cast<u32>(pTable->GetCount08()); ++i)
     {
     }
-    Error_Sys("String table %s error: %s", self->m_pszName10, pszMsg);
+    Error_Sys("String table \"%s\" is full, can't add \"%s\". Check console for list of strings\n", self->m_pszName10, pszMsg);
 }
 
 // @decomp va=0x14020d3e0 symbol=Cbuf_InsertTextLocked status=cleaned name=Cbuf_InsertTextLocked subsys=engine_core

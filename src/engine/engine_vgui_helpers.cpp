@@ -883,7 +883,7 @@ extern "C" DECOMP_NOINLINE bool Engine_InitGlobalPtr()
 extern "C" DECOMP_NOINLINE void Engine_FormatAndLoadMap(const char* pszName, u8 bFlag)
 {
     char szPath[260];
-    EG_snprintf(szPath, sizeof(szPath), "maps/%s.bsp", pszName);
+    EG_snprintf(szPath, sizeof(szPath), "vpk/client_%s.bsp", pszName);
     EG_LoadMapInternal(szPath, pszName, bFlag);
 }
 
@@ -917,7 +917,7 @@ extern "C" DECOMP_NOINLINE void Host_StepBenchmark()
     if (nIdx >= 0 && nIdx < g_nBenchmarkCount)
     {
         u8 msgBuf[0x120];
-        EG_FormatBenchmarkMsg(msgBuf, "%s", &g_pBenchmarkEntries[nIdx]);
+        EG_FormatBenchmarkMsg(msgBuf, "map %s\n", &g_pBenchmarkEntries[nIdx]);
         EG_ExecBenchCmd(0, (const char*)(msgBuf + 9), 0);
         ++g_nBenchmarkIdx;
         return;
@@ -954,7 +954,7 @@ extern "C" DECOMP_NOINLINE void Host_FormatServerId()
         if (!pszB)
             pszB = "";
     }
-    EG_snprintf(g_szServerIdBuf, sizeof(g_szServerIdBuf), "%s_%s_%lld", pszB, pszA, nTime);
+    EG_snprintf(g_szServerIdBuf, sizeof(g_szServerIdBuf), "%s:%s:%I64u", pszB, pszA, nTime);
 }
 
 // @decomp va=0x1402a1f90 symbol=Host_ToggleConVarCmd status=cleaned name=Host_ToggleConVarCmd subsys=engine_core
@@ -963,12 +963,12 @@ extern "C" DECOMP_NOINLINE void Host_ToggleConVarCmd()
     if (g_pToggleCmdConVar->m_nValue != 0)
     {
         EnterCriticalSection(g_CbufLock);
-        Cbuf_InsertCmd(g_CbufQueue, "cmd_on\n", 0, -1);
+        Cbuf_InsertCmd(g_CbufQueue, "voicerecord_toggle on\n", 0, -1);
     }
     else
     {
         EnterCriticalSection(g_CbufLock);
-        Cbuf_InsertCmd(g_CbufQueue, "cmd_off\n", 0, -1);
+        Cbuf_InsertCmd(g_CbufQueue, "voicerecord_toggle off\n", 0, -1);
     }
     LeaveCriticalSection(g_CbufLock);
 }

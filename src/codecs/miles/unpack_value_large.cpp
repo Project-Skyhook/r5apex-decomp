@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script VM: unpacks tagged runtime values from script storage.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -33,7 +34,7 @@ extern "C" int GetFieldCount_140B2D190(Type*);
 extern "C" void UnpackStruct_141067100(void*, Type*, Object*, int, const char*, int, int*);
 }
 
-// @decomp va=0x141066e30 symbol=Miles_UnpackValue_141066E30 status=matched name=sub_141066e30 subsys=audio_and_miles
+// @decomp va=0x141066e30 symbol=Miles_UnpackValue_141066E30 status=cleaned name=Miles_UnpackValue subsys=audio_and_miles
 extern "C" __declspec(noinline) void Miles_UnpackValue_141066E30(void* state, Type* type, Object* obj, int index, const char* src, int size, int* used)
 {
     _addcarry_u32(0, index, 0, (unsigned*)&index);

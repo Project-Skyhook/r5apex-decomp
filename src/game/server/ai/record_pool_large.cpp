@@ -1,3 +1,4 @@
+// Server AI node record pool reservation and growth helper.
 #include "tier0/platform.h"
 #include <new>
 
@@ -35,7 +36,7 @@ struct Pool
 }
 using namespace AINodePool;
 
-// @decomp va=0x140e808a0 symbol=AI_ReserveRecords_140E808A0 status=matched name=sub_140e808a0 subsys=ai_and_nav
+// @decomp va=0x140e808a0 symbol=AI_ReserveRecords_140E808A0 status=cleaned name=AI_ReserveRecords subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AI_ReserveRecords_140E808A0(Pool* self, unsigned capacity)
 {
     unsigned previous = self->capacity;

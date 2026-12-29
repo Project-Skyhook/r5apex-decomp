@@ -1,3 +1,4 @@
+// Server persistence enum lookup and membership check helpers.
 #include "tier0/platform.h"
 
 namespace ServerEnumPersistence
@@ -43,7 +44,7 @@ extern "C" void ScriptError_1408DDB70(const char*, ...);
 
 using namespace ServerEnumPersistence;
 
-// @decomp va=0x140c67820 symbol=PersistentEnumLookupIndex_140C67820 status=matched name=sub_140c67820 subsys=server_and_world
+// @decomp va=0x140c67820 symbol=PersistentEnumLookupIndex_140C67820 status=cleaned name=PersistentEnumLookupIndex subsys=server_and_world
 extern "C" DECOMP_NOINLINE int PersistentEnumLookupIndex_140C67820(const char* name, const char* item)
 {
     if (g_disallowPersistence->value && g_globals->mode == 3 && GetScriptContext_140C44B60()->depth > 0)
@@ -65,7 +66,7 @@ extern "C" DECOMP_NOINLINE int PersistentEnumLookupIndex_140C67820(const char* n
     return result;
 }
 
-// @decomp va=0x140c678f0 symbol=PersistentEnumLookupName_140C678F0 status=matched name=sub_140c678f0 subsys=server_and_world
+// @decomp va=0x140c678f0 symbol=PersistentEnumLookupName_140C678F0 status=cleaned name=PersistentEnumLookupName subsys=server_and_world
 extern "C" DECOMP_NOINLINE const char* PersistentEnumLookupName_140C678F0(const char* name, int item)
 {
     if (g_disallowPersistence->value && g_globals->mode == 3 && GetScriptContext_140C44B60()->depth > 0)
@@ -87,7 +88,7 @@ extern "C" DECOMP_NOINLINE const char* PersistentEnumLookupName_140C678F0(const 
     return result;
 }
 
-// @decomp va=0x140c679c0 symbol=PersistentEnumContains_140C679C0 status=matched name=sub_140c679c0 subsys=server_and_world
+// @decomp va=0x140c679c0 symbol=PersistentEnumContains_140C679C0 status=cleaned name=PersistentEnumContains subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool PersistentEnumContains_140C679C0(const char* name, const char* item)
 {
     if (g_disallowPersistence->value && g_globals->mode == 3 && GetScriptContext_140C44B60()->depth > 0)

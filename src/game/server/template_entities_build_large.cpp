@@ -1,3 +1,4 @@
+// Server template entity list builder and initializer.
 #include <intrin.h>
 #include <string.h>
 #include <stdlib.h>
@@ -100,7 +101,7 @@ static __forceinline void Grow(EntityList& list, long long amount)
     }
 }
 
-// @decomp va=0x140e1b8f0 symbol=BuildTemplates_140E1B8F0 status=matched name=sub_140e1b8f0 subsys=server_and_world
+// @decomp va=0x140e1b8f0 symbol=BuildTemplates_140E1B8F0 status=cleaned name=BuildTemplates subsys=server_and_world
 extern "C" void BuildTemplates_140E1B8F0(Command* command)
 {
     EntityList& list = g_EntityList_165D2D160;

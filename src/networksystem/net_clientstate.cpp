@@ -412,7 +412,7 @@ extern "C" IEntLookup8* g_pEntLookup;
 // ClientState, VEngineServer & Network Message Operations
 // ============================================================================
 
-// @decomp va=0x1403166c0 symbol=CVEngineServer_OnScriptError status=matched name=CVEngineServer::OnScriptError subsys=network
+// @decomp va=0x1403166c0 symbol=CVEngineServer_OnScriptError status=cleaned name=CVEngineServer::OnScriptError subsys=network
 #pragma float_control(precise, on)
 extern "C" DECOMP_NOINLINE void CVEngineServer_OnScriptError(void* self)
 {
@@ -421,7 +421,7 @@ extern "C" DECOMP_NOINLINE void CVEngineServer_OnScriptError(void* self)
 }
 #pragma float_control(precise, off)
 
-// @decomp va=0x1402d3e40 symbol=CClientState_IsSameLevel status=matched name=CClientState::vfunc_13 subsys=network
+// @decomp va=0x1402d3e40 symbol=CClientState_IsSameLevel status=cleaned name=CClientState::IsSameLevel subsys=network
 extern "C" DECOMP_NOINLINE bool CClientState_IsSameLevel(const CClientStateRaw* self, const char* levelName)
 {
     if (self->m_nSignonStateAlt < 2)
@@ -429,7 +429,7 @@ extern "C" DECOMP_NOINLINE bool CClientState_IsSameLevel(const CClientStateRaw* 
     return Net_Stricmp(self->m_szLevelName, levelName) == 0;
 }
 
-// @decomp va=0x140322350 symbol=Net_CmdBoolToggle status=matched name=sub_140322350 subsys=network
+// @decomp va=0x140322350 symbol=Net_CmdBoolToggle status=cleaned name=Net_CmdBoolToggle subsys=network
 extern "C" DECOMP_NOINLINE void Net_CmdBoolToggle(const CCommandRaw* cmd)
 {
     bool hasArg = false;
@@ -442,7 +442,7 @@ extern "C" DECOMP_NOINLINE void Net_CmdBoolToggle(const CCommandRaw* cmd)
     Net_SetBoolFlag(hasArg, val);
 }
 
-// @decomp va=0x140314d70 symbol=CVEngineServer_GetNumFakeClients status=matched name=CVEngineServer::vfunc_45 subsys=network
+// @decomp va=0x140314d70 symbol=CVEngineServer_GetNumFakeClients status=cleaned name=CVEngineServer::GetNumFakeClients subsys=network
 extern "C" DECOMP_NOINLINE int32 CVEngineServer_GetNumFakeClients(void* self)
 {
     int32 count = 0;
@@ -454,7 +454,7 @@ extern "C" DECOMP_NOINLINE int32 CVEngineServer_GetNumFakeClients(void* self)
     return count;
 }
 
-// @decomp va=0x1402c28e0 symbol=CL_LeavePartyIfConnected status=matched name=sub_1402c28e0 subsys=network
+// @decomp va=0x1402c28e0 symbol=CL_LeavePartyIfConnected status=cleaned name=CL_LeavePartyIfConnected subsys=network
 extern "C" DECOMP_NOINLINE void CL_LeavePartyIfConnected()
 {
     if (g_nPartyActive && g_bPartyConnected)
@@ -464,7 +464,7 @@ extern "C" DECOMP_NOINLINE void CL_LeavePartyIfConnected()
     }
 }
 
-// @decomp va=0x140316680 symbol=CVEngineServer_AnyClientHasFlag5A2 status=matched name=CVEngineServer::vfunc_127 subsys=network
+// @decomp va=0x140316680 symbol=CVEngineServer_AnyClientHasFlag5A2 status=cleaned name=CVEngineServer::AnyClientHasFlag5A2 subsys=network
 extern "C" DECOMP_NOINLINE bool CVEngineServer_AnyClientHasFlag5A2(void* self)
 {
     for (int32 i = 0; i < g_nServerClientCount; ++i)
@@ -476,7 +476,7 @@ extern "C" DECOMP_NOINLINE bool CVEngineServer_AnyClientHasFlag5A2(void* self)
     return false;
 }
 
-// @decomp va=0x1402ba0e0 symbol=Net_StreamFinishA status=matched name=sub_1402ba0e0 subsys=network
+// @decomp va=0x1402ba0e0 symbol=Net_StreamFinishA status=cleaned name=Net_StreamFinishA subsys=network
 extern "C" DECOMP_NOINLINE int32 Net_StreamFinishA(NetStreamJob* self)
 {
     int32 ret = Net_FlushBuffer2BA(self);
@@ -488,7 +488,7 @@ extern "C" DECOMP_NOINLINE int32 Net_StreamFinishA(NetStreamJob* self)
     return ret;
 }
 
-// @decomp va=0x1402ba120 symbol=Net_StreamFinishB status=matched name=sub_1402ba120 subsys=network
+// @decomp va=0x1402ba120 symbol=Net_StreamFinishB status=cleaned name=Net_StreamFinishB subsys=network
 extern "C" DECOMP_NOINLINE int32 Net_StreamFinishB(NetStreamJob* self)
 {
     int32 ret = Net_FlushBuffer2BB(self);
@@ -500,7 +500,7 @@ extern "C" DECOMP_NOINLINE int32 Net_StreamFinishB(NetStreamJob* self)
     return ret;
 }
 
-// @decomp va=0x1402ba160 symbol=Net_StreamFinishC status=matched name=sub_1402ba160 subsys=network
+// @decomp va=0x1402ba160 symbol=Net_StreamFinishC status=cleaned name=Net_StreamFinishC subsys=network
 extern "C" DECOMP_NOINLINE int32 Net_StreamFinishC(NetStreamJob* self)
 {
     int32 ret = Net_FlushBuffer2BC(self);
@@ -512,7 +512,7 @@ extern "C" DECOMP_NOINLINE int32 Net_StreamFinishC(NetStreamJob* self)
     return ret;
 }
 
-// @decomp va=0x1402ba1a0 symbol=Net_StreamFinishD status=matched name=sub_1402ba1a0 subsys=network
+// @decomp va=0x1402ba1a0 symbol=Net_StreamFinishD status=cleaned name=Net_StreamFinishD subsys=network
 extern "C" DECOMP_NOINLINE int32 Net_StreamFinishD(NetStreamJob* self)
 {
     int32 ret = Net_FlushBuffer2BD(self);
@@ -524,7 +524,7 @@ extern "C" DECOMP_NOINLINE int32 Net_StreamFinishD(NetStreamJob* self)
     return ret;
 }
 
-// @decomp va=0x1403148c0 symbol=CVEngineServer_ClientPrintf status=matched name=CVEngineServer::vfunc_31 subsys=network
+// @decomp va=0x1403148c0 symbol=CVEngineServer_ClientPrintf status=cleaned name=CVEngineServer::ClientPrintf subsys=network
 extern "C" DECOMP_NOINLINE void CVEngineServer_ClientPrintf(void* self, int16 entIdx, const char* msg)
 {
     if ((uint16)(entIdx - 1) >= 0x80u)
@@ -534,7 +534,7 @@ extern "C" DECOMP_NOINLINE void CVEngineServer_ClientPrintf(void* self, int16 en
         CClient_Printf(cl, 0, "%s", msg);
 }
 
-// @decomp va=0x140314ce0 symbol=CVEngineServer_GetNumConnectedClients status=matched name=CVEngineServer::vfunc_43 subsys=network
+// @decomp va=0x140314ce0 symbol=CVEngineServer_GetNumConnectedClients status=cleaned name=CVEngineServer::GetNumConnectedClients subsys=network
 extern "C" DECOMP_NOINLINE int32 CVEngineServer_GetNumConnectedClients(void* self)
 {
     int32 count = 0;
@@ -547,7 +547,7 @@ extern "C" DECOMP_NOINLINE int32 CVEngineServer_GetNumConnectedClients(void* sel
     return count;
 }
 
-// @decomp va=0x140306720 symbol=CClient_ProcessDeltaMsg status=matched name=CClient::vfunc_5 subsys=network
+// @decomp va=0x140306720 symbol=CClient_ProcessDeltaMsg status=cleaned name=CClient::ProcessDeltaMsg subsys=network
 extern "C" DECOMP_NOINLINE bool CClient_ProcessDeltaMsg(uint8* self, const CClientMsgV5* msg)
 {
     ServerClientRaw* cl = reinterpret_cast<ServerClientRaw*>(self);
@@ -559,7 +559,7 @@ extern "C" DECOMP_NOINLINE bool CClient_ProcessDeltaMsg(uint8* self, const CClie
     return true;
 }
 
-// @decomp va=0x140310330 symbol=SV_GetUserInfoTable status=matched name=sub_140310330 subsys=network
+// @decomp va=0x140310330 symbol=SV_GetUserInfoTable status=cleaned name=SV_GetUserInfoTable subsys=network
 extern "C" DECOMP_NOINLINE IStringTableRaw* SV_GetUserInfoTable()
 {
     if (!g_pUserInfoTable)
@@ -571,7 +571,7 @@ extern "C" DECOMP_NOINLINE IStringTableRaw* SV_GetUserInfoTable()
     return g_pUserInfoTable;
 }
 
-// @decomp va=0x140350540 symbol=Net_InitStruct84 status=matched name=sub_140350540 subsys=network
+// @decomp va=0x140350540 symbol=Net_InitStruct84 status=cleaned name=Net_InitStruct84 subsys=network
 extern "C" DECOMP_NOINLINE NetInitStruct84* Net_InitStruct84(NetInitStruct84* self)
 {
     crt_memset(self, 0, 0x80);
@@ -582,7 +582,7 @@ extern "C" DECOMP_NOINLINE NetInitStruct84* Net_InitStruct84(NetInitStruct84* se
     return self;
 }
 
-// @decomp va=0x140314080 symbol=CVEngineServer_TestClientBit status=matched name=CVEngineServer::vfunc_17 subsys=network
+// @decomp va=0x140314080 symbol=CVEngineServer_TestClientBit status=cleaned name=CVEngineServer::TestClientBit subsys=network
 extern "C" DECOMP_NOINLINE bool CVEngineServer_TestClientBit(void* self, int32 entIdx, int32 bitIdx)
 {
     if (entIdx < 1 || entIdx > g_nServerClientCount)
@@ -591,7 +591,7 @@ extern "C" DECOMP_NOINLINE bool CVEngineServer_TestClientBit(void* self, int32 e
     return (word & (1u << (bitIdx & 31))) != 0;
 }
 
-// @decomp va=0x14034f6a0 symbol=SendProxy_AngleSingle status=matched name=sub_14034f6a0 subsys=network
+// @decomp va=0x14034f6a0 symbol=SendProxy_AngleSingle status=cleaned name=SendProxy_AngleSingle subsys=network
 #pragma float_control(precise, on)
 extern "C" DECOMP_NOINLINE void SendProxy_AngleSingle(const void* pProp, const void* pStruct, const float* pData, float* pOut, int iElement, int objectID)
 {
@@ -600,7 +600,7 @@ extern "C" DECOMP_NOINLINE void SendProxy_AngleSingle(const void* pProp, const v
 }
 #pragma float_control(precise, off)
 
-// @decomp va=0x140355490 symbol=NetMsg_WriteRawPayload status=matched name=shared_vfunc_355490 subsys=network
+// @decomp va=0x140355490 symbol=NetMsg_WriteRawPayload status=cleaned name=shared_vfunc_355490 subsys=network
 extern "C" DECOMP_NOINLINE bool NetMsg_WriteRawPayload(NetSendBufMsg* self, void* buf)
 {
     self->m_nByteCount = self->m_nPendingLen;
@@ -608,14 +608,14 @@ extern "C" DECOMP_NOINLINE bool NetMsg_WriteRawPayload(NetSendBufMsg* self, void
     return bf_write_WriteBytes(buf, self->m_pData, (size_t)self->m_nByteCount);
 }
 
-// @decomp va=0x1402c23d0 symbol=CL_UpdateStringTableEntry status=matched name=sub_1402c23d0 subsys=network
+// @decomp va=0x1402c23d0 symbol=CL_UpdateStringTableEntry status=cleaned name=CL_UpdateStringTableEntry subsys=network
 extern "C" DECOMP_NOINLINE void CL_UpdateStringTableEntry(void* unused, IStringTableRaw* table, int32 idx, void* data)
 {
     if (idx >= 1 && idx < table->GetNumStrings())
         Net_UpdateEntitySlot(g_ClientStateEntityMgr, idx, data);
 }
 
-// @decomp va=0x1402ee5c0 symbol=Net_ResizeRingFromConVar status=matched name=sub_1402ee5c0 subsys=network
+// @decomp va=0x1402ee5c0 symbol=Net_ResizeRingFromConVar status=cleaned name=Net_ResizeRingFromConVar subsys=network
 extern "C" DECOMP_NOINLINE void Net_ResizeRingFromConVar()
 {
     int32 size = g_pCvarRingBufSize->m_nValue;
@@ -660,14 +660,14 @@ extern "C" DECOMP_NOINLINE void* sym(VTableObjNet* self, uint32 flags) \
     return self; \
 }
 
-// @decomp va=0x1403553a0 symbol=SVC_PlaylistChange_ToString status=matched name=SVC_PlaylistChange::vfunc_11 subsys=network
+// @decomp va=0x1403553a0 symbol=SVC_PlaylistChange_ToString status=cleaned name=SVC_PlaylistChange::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_PlaylistChange_ToString(SVC_PlaylistChangeNamed* self)
 {
     Q_snprintf(g_netMsgToStringBuf, sizeof(g_netMsgToStringBuf), "%s: playlist \"%s\"", self->GetName(), self->m_szName20);
     return g_netMsgToStringBuf;
 }
 
-// @decomp va=0x140350f00 symbol=CLC_VoiceData_ToString status=matched name=CLC_VoiceData::vfunc_11 subsys=network
+// @decomp va=0x140350f00 symbol=CLC_VoiceData_ToString status=cleaned name=CLC_VoiceData::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* CLC_VoiceData_ToString(CLC_VoiceDataNamed* self)
 {
     int32 bytes = (self->m_nLengthBits20 + 7) >> 3;
@@ -675,7 +675,7 @@ extern "C" DECOMP_NOINLINE const char* CLC_VoiceData_ToString(CLC_VoiceDataNamed
     return g_netMsgToStringBuf;
 }
 
-// @decomp va=0x1402ee610 symbol=Net_ResizeRingFromConVar2 status=matched name=sub_1402ee610 subsys=network
+// @decomp va=0x1402ee610 symbol=Net_ResizeRingFromConVar2 status=cleaned name=Net_ResizeRingFromConVar2 subsys=network
 extern "C" DECOMP_NOINLINE void Net_ResizeRingFromConVar2()
 {
     int32 size = g_pCvarRingBufSize2->m_nValue;
@@ -684,7 +684,7 @@ extern "C" DECOMP_NOINLINE void Net_ResizeRingFromConVar2()
     LeaveCriticalSection(g_NetRingCS2);
 }
 
-// @decomp va=0x140330d10 symbol=NetVec_Init256 status=matched name=sub_140330d10 subsys=network
+// @decomp va=0x140330d10 symbol=NetVec_Init256 status=cleaned name=NetVec_Init256 subsys=network
 extern "C" DECOMP_NOINLINE NetVecInit28Raw* NetVec_Init256(NetVecInit28Raw* self)
 {
     self->m_u00 = 0;
@@ -698,7 +698,7 @@ extern "C" DECOMP_NOINLINE NetVecInit28Raw* NetVec_Init256(NetVecInit28Raw* self
     return self;
 }
 
-// @decomp va=0x140357cf0 symbol=CLC_ClientTick_WriteToBuffer status=matched name=CLC_ClientTick::vfunc_5 subsys=network
+// @decomp va=0x140357cf0 symbol=CLC_ClientTick_WriteToBuffer status=cleaned name=CLC_ClientTick::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool CLC_ClientTick_WriteToBuffer(CLC_ClientTickWriteRaw* self, bf_write_overflow* buf)
 {
     bf_write_WriteLong(buf, self->m_nTick20, 32);
@@ -706,7 +706,7 @@ extern "C" DECOMP_NOINLINE bool CLC_ClientTick_WriteToBuffer(CLC_ClientTickWrite
     return !buf->m_bOverflow;
 }
 
-// @decomp va=0x1402bf820 symbol=Demo_PlayMapCmd status=matched name=sub_1402bf820 subsys=network
+// @decomp va=0x1402bf820 symbol=Demo_PlayMapCmd status=cleaned name=Demo_PlayMapCmd subsys=network
 extern "C" DECOMP_NOINLINE void Demo_PlayMapCmd(const CCommandRaw* cmd)
 {
     Net_ResetChangeLevel(0);
@@ -718,7 +718,7 @@ extern "C" DECOMP_NOINLINE void Demo_PlayMapCmd(const CCommandRaw* cmd)
     }
 }
 
-// @decomp va=0x140353830 symbol=SVC_Print_WriteToBuffer status=matched name=SVC_Print::vfunc_5 subsys=network
+// @decomp va=0x140353830 symbol=SVC_Print_WriteToBuffer status=cleaned name=SVC_Print::WriteToBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_Print_WriteToBuffer(SVC_PrintNamed* self, void* buf)
 {
     bf_write_WriteBits(buf, &self->m_nFlags20, 4);
@@ -726,7 +726,7 @@ extern "C" DECOMP_NOINLINE bool SVC_Print_WriteToBuffer(SVC_PrintNamed* self, vo
     return bf_write_WriteString(buf, s);
 }
 
-// @decomp va=0x140357000 symbol=SVC_CrosshairAngle_ReadFromBuffer status=matched name=SVC_CrosshairAngle::vfunc_4 subsys=network
+// @decomp va=0x140357000 symbol=SVC_CrosshairAngle_ReadFromBuffer status=cleaned name=SVC_CrosshairAngle::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_CrosshairAngle_ReadFromBuffer(SVC_CrosshairAngleReadRaw* self, bf_read_overflow* buf)
 {
     self->m_flPitch20 = bf_read_ReadBitAngle(buf);

@@ -1,3 +1,5 @@
+// Source Engine: Byte insertion sort and top-level stable merge sort dispatcher.
+
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -18,7 +20,7 @@ struct Scratch
 extern "C" void BufferedSort_140227450(u8*, u8*, s64, Scratch&, Compare);
 extern "C" void Merge_1402277F0(u8*, u8*, u8*, s64, s64, Scratch&, Compare);
 
-// @decomp va=0x140225de0 symbol=ByteInsertionSort status=matched name=sub_140225de0 subsys=engine_core
+// @decomp va=0x140225de0 symbol=ByteInsertionSort status=cleaned name=ByteInsertionSort subsys=engine_core
 extern "C" DECOMP_NOINLINE void ByteInsertionSort(u8* first, u8* last)
 {
     if (first != last)
@@ -42,7 +44,7 @@ extern "C" DECOMP_NOINLINE void ByteInsertionSort(u8* first, u8* last)
     }
 }
 
-// @decomp va=0x140225e80 symbol=ByteStableSort status=matched name=sub_140225e80 subsys=engine_core
+// @decomp va=0x140225e80 symbol=ByteStableSort status=cleaned name=ByteStableSort subsys=engine_core
 extern "C" DECOMP_NOINLINE void ByteStableSort(u8* first, u8* last, s64 count, Scratch& scratch, Compare compare)
 {
     if (count <= 32)

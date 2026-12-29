@@ -1,3 +1,5 @@
+// Source Engine: CMDLCache entry data accessor and resource update handler.
+
 #include "tier0/platform.h"
 
 namespace
@@ -56,7 +58,7 @@ static FORCEINLINE Entry* LookupEntry(u16 handle)
     return entry;
 }
 
-// @decomp va=0x1401e6620 symbol=ModelCache_GetEntryData_1401E6620 status=matched name=CMDLCache::vfunc_28 subsys=engine_core
+// @decomp va=0x1401e6620 symbol=ModelCache_GetEntryData_1401E6620 status=cleaned name=CMDLCache::GetEntryData subsys=engine_core
 extern "C" DECOMP_NOINLINE int ModelCache_GetEntryData_1401E6620(ModelCache* cache, u16 handle, void** out)
 {
     if (auto* model = GetModel_1401E7900(cache, handle, 0))
@@ -72,7 +74,7 @@ extern "C" DECOMP_NOINLINE int ModelCache_GetEntryData_1401E6620(ModelCache* cac
     return entry->count;
 }
 
-// @decomp va=0x1401e5cb0 symbol=ModelCache_UpdateResource_1401E5CB0 status=matched name=CMDLCache::vfunc_40 subsys=engine_core
+// @decomp va=0x1401e5cb0 symbol=ModelCache_UpdateResource_1401E5CB0 status=cleaned name=CMDLCache::UpdateResource subsys=engine_core
 extern "C" DECOMP_NOINLINE void ModelCache_UpdateResource_1401E5CB0(ModelCache* cache, u16 handle)
 {
     if (!g_updateModels_165C4D15B)

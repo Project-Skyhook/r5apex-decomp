@@ -1,4 +1,4 @@
-// CUtlMemory / CUtlVector growth and insertion helpers.
+// Source Engine: CUtlMemory / CUtlVector growth and element insertion helpers (64-bit and 48-byte records).
 
 #include "tier0/platform.h"
 #include <string.h>
@@ -108,7 +108,7 @@ struct EngineVector
     }
 };
 
-// @decomp va=0x140226a50 symbol=Vector_InsertZero64 status=matched name=sub_140226a50 subsys=engine_core
+// @decomp va=0x140226a50 symbol=Vector_InsertZero64 status=cleaned name=Vector_InsertZero64 subsys=engine_core
 extern "C" DECOMP_NOINLINE int Vector_InsertZero64(EngineVector<8>* __restrict self, int index, int n)
 {
     if (!n)
@@ -122,7 +122,7 @@ extern "C" DECOMP_NOINLINE int Vector_InsertZero64(EngineVector<8>* __restrict s
     return index;
 }
 
-// @decomp va=0x140226bf0 symbol=Vector_InsertRaw64 status=matched name=sub_140226bf0 subsys=engine_core
+// @decomp va=0x140226bf0 symbol=Vector_InsertRaw64 status=cleaned name=Vector_InsertRaw64 subsys=engine_core
 extern "C" DECOMP_NOINLINE int Vector_InsertRaw64(EngineVector<8>* __restrict self, int index, int n)
 {
     if (!n)
@@ -131,7 +131,7 @@ extern "C" DECOMP_NOINLINE int Vector_InsertRaw64(EngineVector<8>* __restrict se
     return index;
 }
 
-// @decomp va=0x140226d60 symbol=Vector_InsertRecords status=matched name=sub_140226d60 subsys=engine_core
+// @decomp va=0x140226d60 symbol=Vector_InsertRecords status=cleaned name=Vector_InsertRecords subsys=engine_core
 extern "C" DECOMP_NOINLINE int Vector_InsertRecords(EngineVector<48>* __restrict self, int index, int n)
 {
     if (!n)

@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server CRopeKeyframe entity constructor and networked state initialization.
 #include <intrin.h>
 #include <string.h>
 
@@ -72,7 +73,7 @@ static __forceinline const T& Set(Rope* self, T& field, const T& value)
     return field;
 }
 
-// @decomp va=0x140e03030 symbol=InitRope_140E03030 status=matched name=sub_140e03030 subsys=server_and_world
+// @decomp va=0x140e03030 symbol=InitRope_140E03030 status=cleaned name=InitRope subsys=server_and_world
 extern "C" Rope* InitRope_140E03030(Rope* self)
 {
     InitBase_140CE3770(self, 0);

@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_PointCamera.
 #include "tier0/platform.h"
 
 namespace Send_DT_PointCamera
@@ -128,7 +129,7 @@ extern "C" Table SendTable_1427B1C90;
 }
 using namespace Send_DT_PointCamera;
 
-// @decomp va=0x140dea140 symbol=SendInit_DT_PointCamera status=matched name=sub_140dea140 subsys=server_and_world
+// @decomp va=0x140dea140 symbol=SendInit_DT_PointCamera status=cleaned name=DT_PointCamera::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_PointCamera()
 {
     static Property props[] = {

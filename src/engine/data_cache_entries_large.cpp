@@ -1,3 +1,5 @@
+// Source Engine: CDataCacheSection lookup, removal, and flush operations under section lock.
+
 #include "tier0/platform.h"
 
 namespace
@@ -63,7 +65,7 @@ struct Guard
 };
 }
 
-// @decomp va=0x1401f6490 symbol=DataCacheSection_Find status=matched name=CDataCacheSection::vfunc_21 subsys=engine_core
+// @decomp va=0x1401f6490 symbol=DataCacheSection_Find status=cleaned name=CDataCacheSection::Find subsys=engine_core
 extern "C" DECOMP_NOINLINE u64 DataCacheSection_Find(Section* self, u64 id)
 {
     Guard guard(self->lock);
@@ -86,7 +88,7 @@ extern "C" DECOMP_NOINLINE u64 DataCacheSection_Find(Section* self, u64 id)
     return 0;
 }
 
-// @decomp va=0x1401f6580 symbol=DataCacheSection_Remove status=matched name=CDataCacheSection::vfunc_8 subsys=engine_core
+// @decomp va=0x1401f6580 symbol=DataCacheSection_Remove status=cleaned name=CDataCacheSection::Remove subsys=engine_core
 extern "C" DECOMP_NOINLINE int DataCacheSection_Remove(Section* self, u64 h, void** data, u64* bytes, bool notify)
 {
     if (h)
@@ -109,7 +111,7 @@ extern "C" DECOMP_NOINLINE int DataCacheSection_Remove(Section* self, u64 h, voi
     return 1;
 }
 
-// @decomp va=0x1401f6990 symbol=DataCacheSection_Flush status=matched name=CDataCacheSection::vfunc_15 subsys=engine_core
+// @decomp va=0x1401f6990 symbol=DataCacheSection_Flush status=cleaned name=CDataCacheSection::Flush subsys=engine_core
 extern "C" DECOMP_NOINLINE u64 DataCacheSection_Flush(Section* self, bool unlockedOnly, bool notify)
 {
     Guard guard(self->lock);

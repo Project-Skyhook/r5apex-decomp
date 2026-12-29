@@ -73,7 +73,7 @@ static FORCEINLINE bool CheckClientAnim(BodyGroupEnt* self)
 {
     if (!self)
     {
-        Warning_1408DDB70("Null entity");
+        Warning_1408DDB70("IsClientOnly called on a null entity.\n");
         return false;
     }
     return self->m_bReady520 != 0;
@@ -88,7 +88,7 @@ extern "C" void C_BaseAnimating_SetBodyGroupChecked(BodyGroupAccess::BodyGroupEn
     using namespace BodyGroupAccess;
     if (!CheckClientAnim(self))
     {
-        Warning_1408DDB70("Not client entity", group, val, GetEntClassname_1407DC230(self));
+        Warning_1408DDB70("Client trying to change server entity - C_BaseAnimating::ScriptSetBodygroup( %d, %d ) on %s.\n", group, val, GetEntClassname_1407DC230(self));
         return;
     }
     ModelWrapBG* wrap = EnsureModel(self);
@@ -108,7 +108,7 @@ extern "C" void C_BaseAnimating_SetBodyGroupByName(BodyGroupAccess::BodyGroupEnt
     using namespace BodyGroupAccess;
     if (!CheckClientAnim(self))
     {
-        Warning_1408DDB70("Not client entity", group, name, GetEntClassname_1407DC230(self));
+        Warning_1408DDB70("Client trying to change server entity - C_BaseAnimating::ScriptSetBodygroup( %d, \"%s\" ) on %s.\n", group, name, GetEntClassname_1407DC230(self));
         return;
     }
     ModelWrapBG* wrap = EnsureModel(self);

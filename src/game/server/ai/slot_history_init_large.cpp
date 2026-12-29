@@ -1,3 +1,4 @@
+// Server AI slot history ring initialization.
 #include <cstring>
 #include "tier0/platform.h"
 
@@ -58,7 +59,7 @@ extern void* Clear_14119FFD0(void*, int, size_t);
 }
 using namespace AISlotHistory;
 
-// @decomp va=0x140f1aea0 symbol=AI_InitSlotHistory_140F1AEA0 status=matched name=sub_140f1aea0 subsys=ai_and_nav
+// @decomp va=0x140f1aea0 symbol=AI_InitSlotHistory_140F1AEA0 status=cleaned name=AI_InitSlotHistory subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE History* AI_InitSlotHistory_140F1AEA0(History* self)
 {
     self->methods = table_141596E98;

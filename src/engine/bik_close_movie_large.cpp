@@ -1,3 +1,5 @@
+// Source Engine: Queues asynchronous close/teardown work for a Bink movie instance.
+
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <windows.h>
@@ -64,7 +66,7 @@ extern "C" void FinishClose_1402AF640(Movie *);
 extern void (*ReleaseTexture)(void *);
 extern void (*ReleaseResource)(int);
 
-// @decomp va=0x1402af4a0 symbol=CloseMovie_1402AF4A0 status=matched name=sub_1402af4a0 subsys=engine_core
+// @decomp va=0x1402af4a0 symbol=CloseMovie_1402AF4A0 status=cleaned name=CloseMovie_1402AF4A0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CloseMovie_1402AF4A0(Movie *movie)
 {
     if (!movie)

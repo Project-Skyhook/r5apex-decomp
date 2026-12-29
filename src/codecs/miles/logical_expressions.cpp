@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script compiler: parses product, logical AND, and logical OR expressions.
 #include "tier0/platform.h"
 
 namespace Expressions
@@ -32,7 +33,7 @@ static FORCEINLINE Node* OperatorNode(Parser* parser, int kind)
 }
 using namespace Expressions;
 
-// @decomp va=0x141071840 symbol=ParseProduct_141071840 status=matched name=sub_141071840 subsys=audio_and_miles
+// @decomp va=0x141071840 symbol=ParseProduct_141071840 status=cleaned name=ParseProduct subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* ParseProduct_141071840(Parser* parser)
 {
     Node* left = ParseUnary_141071920(parser);
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE Node* ParseProduct_141071840(Parser* parser)
     }
 }
 
-// @decomp va=0x1410710a0 symbol=ParseLogicalAnd_1410710A0 status=matched name=sub_1410710a0 subsys=audio_and_miles
+// @decomp va=0x1410710a0 symbol=ParseLogicalAnd_1410710A0 status=cleaned name=ParseLogicalAnd subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* ParseLogicalAnd_1410710A0(Parser* parser)
 {
     Node* left = ParseOr_1410711A0(parser);
@@ -109,7 +110,7 @@ extern "C" DECOMP_NOINLINE Node* ParseLogicalAnd_1410710A0(Parser* parser)
     }
 }
 
-// @decomp va=0x141071010 symbol=ParseLogicalOr_141071010 status=matched name=sub_141071010 subsys=audio_and_miles
+// @decomp va=0x141071010 symbol=ParseLogicalOr_141071010 status=cleaned name=ParseLogicalOr subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* ParseLogicalOr_141071010(Parser* parser)
 {
     Node* left = ParseLogicalAnd_1410710A0(parser);

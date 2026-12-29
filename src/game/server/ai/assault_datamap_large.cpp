@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Server AI assault entity datamap and save/restore field descriptor initialization.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <stdlib.h>
@@ -56,7 +57,7 @@ struct Registration
 }
 using namespace EntityFields_140EDF550;
 
-// @decomp va=0x140edf550 symbol=GetAssaultDataMap status=matched name=sub_140edf550 subsys=ai_and_nav
+// @decomp va=0x140edf550 symbol=GetAssaultDataMap status=cleaned name=GetAssaultDataMap subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Map* GetAssaultDataMap(void* entity)
 {
     static Registration registration;

@@ -1,3 +1,4 @@
+// Source Engine networksystem: finalizes client class registration after CL_ParseClassInfo.
 #include "tier0/platform.h"
 
 namespace ClientClassInfo
@@ -80,7 +81,7 @@ static DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right
 }
 using namespace ClientClassInfo;
 
-// @decomp va=0x1402d4470 symbol=CL_ParseClassInfo_EndClasses_1402D4470 status=matched name=CL_ParseClassInfo_EndClasses subsys=network
+// @decomp va=0x1402d4470 symbol=CL_ParseClassInfo_EndClasses_1402D4470 status=cleaned name=CL_ParseClassInfo_EndClasses subsys=network
 extern "C" DECOMP_NOINLINE bool CL_ParseClassInfo_EndClasses_1402D4470(State* state)
 {
     for (int i = 0; i < state->count; ++i)

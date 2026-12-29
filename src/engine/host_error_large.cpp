@@ -1,3 +1,5 @@
+// Source Engine: Host_Error handles recursion guard, formatting, disconnect/end-game, and longjmp abort.
+
 #include "tier0/platform.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -25,7 +27,7 @@ struct HostCallbacks
 };
 extern "C" HostCallbacks g_hostCallbacks_141741310;
 
-// @decomp va=0x14022fab0 symbol=Host_Error_14022FAB0 status=matched name=Host_Error subsys=engine_core
+// @decomp va=0x14022fab0 symbol=Host_Error_14022FAB0 status=cleaned name=Host_Error subsys=engine_core
 extern "C" DECOMP_NOINLINE void Host_Error_14022FAB0(const char* fmt, ...)
 {
     if (g_errorActive_1696A9C84)

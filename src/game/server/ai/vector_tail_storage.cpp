@@ -93,19 +93,19 @@ struct TailVector
 };
 
 
-// @decomp va=0x140f3e6d0 symbol=AppendVector_140F3E6D0 status=matched name=sub_140f3e6d0 subsys=ai_and_nav
+// @decomp va=0x140f3e6d0 symbol=AppendVector_140F3E6D0 status=cleaned name=AppendVector_140F3E6D0 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AppendVector_140F3E6D0(TailVector<36>* __restrict self, int extra)
 {
     self->AddMultipleToTail(extra);
 }
 
-// @decomp va=0x140f3e810 symbol=AppendVector_140F3E810 status=matched name=sub_140f3e810 subsys=ai_and_nav
+// @decomp va=0x140f3e810 symbol=AppendVector_140F3E810 status=cleaned name=AppendVector_140F3E810 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AppendVector_140F3E810(TailVector<20>* __restrict self, int extra)
 {
     self->AddMultipleToTail(extra);
 }
 
-// @decomp va=0x140f3e950 symbol=AppendVector_140F3E950 status=matched name=sub_140f3e950 subsys=ai_and_nav
+// @decomp va=0x140f3e950 symbol=AppendVector_140F3E950 status=cleaned name=AppendVector_140F3E950 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AppendVector_140F3E950(TailVector<72>* __restrict self)
 {
     self->AddMultipleToTail(1);

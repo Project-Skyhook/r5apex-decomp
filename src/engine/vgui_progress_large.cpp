@@ -1,3 +1,5 @@
+// Source Engine: CEngineVGui::UpdateProgressBar refreshes the loading progress bar on the main thread.
+
 #include "tier0/platform.h"
 #include <windows.h>
 
@@ -55,7 +57,7 @@ extern "C" bool IsProgressBlocked_14027EC50(void *);
 extern "C" int ProgressTime_140466C70();
 extern "C" void PresentProgress_1402835B0();
 
-// @decomp va=0x140283360 symbol=CEngineVGui_UpdateProgressBar_140283360 status=matched name=CEngineVGui::vfunc_11 subsys=engine_core
+// @decomp va=0x140283360 symbol=CEngineVGui_UpdateProgressBar_140283360 status=cleaned name=CEngineVGui::UpdateProgressBar subsys=engine_core
 extern "C" DECOMP_NOINLINE void CEngineVGui_UpdateProgressBar_140283360(ProgressPanel *gui, int progress)
 {
     if (GetCurrentThreadId() != g_nMainThreadId || g_pProgressMaterials->vt->IsBusy(g_pProgressMaterials)

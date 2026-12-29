@@ -1,3 +1,4 @@
+// Source Engine networksystem/engine API: activates and toggles simulation execution state.
 #include "tier0/platform.h"
 
 namespace EngineSimulation
@@ -111,13 +112,13 @@ static FORCEINLINE void ActivateSimulation(bool active)
 }
 using namespace EngineSimulation;
 
-// @decomp va=0x1403432a0 symbol=ActivateSimulation_1403432A0 status=matched name=CEngineAPI::ActivateSimulation subsys=network
+// @decomp va=0x1403432a0 symbol=ActivateSimulation_1403432A0 status=cleaned name=CEngineAPI::ActivateSimulation subsys=network
 extern "C" DECOMP_NOINLINE void ActivateSimulation_1403432A0(void*, bool active)
 {
     ActivateSimulation(active);
 }
 
-// @decomp va=0x140345270 symbol=ToggleSimulation_140345270 status=matched name=ToggleSimulation subsys=network
+// @decomp va=0x140345270 symbol=ToggleSimulation_140345270 status=cleaned name=ToggleSimulation subsys=network
 extern "C" DECOMP_NOINLINE void ToggleSimulation_140345270()
 {
     ActivateSimulation(g_Engine_141741BA0.GetState() == Paused);

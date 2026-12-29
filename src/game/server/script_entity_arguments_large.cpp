@@ -1,3 +1,4 @@
+// Server script bindings forwarding entity and sound target arguments.
 #include "vscript/script_instance.h"
 
 namespace ScriptEntityArgs
@@ -31,7 +32,7 @@ static FORCEINLINE const void* VectorArg(const Value& value)
 }
 using namespace ScriptEntityArgs;
 
-// @decomp va=0x140c84f70 symbol=SQ_InsertSoundTarget_140C84F70 status=matched name=sub_140c84f70 subsys=server_and_world
+// @decomp va=0x140c84f70 symbol=SQ_InsertSoundTarget_140C84F70 status=cleaned name=SQ_InsertSoundTarget subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_InsertSoundTarget_140C84F70(VM* vm)
 {
     Value* args = vm->args;
@@ -45,7 +46,7 @@ extern "C" DECOMP_NOINLINE int SQ_InsertSoundTarget_140C84F70(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140c85060 symbol=SQ_InsertSoundOwner_140C85060 status=matched name=sub_140c85060 subsys=server_and_world
+// @decomp va=0x140c85060 symbol=SQ_InsertSoundOwner_140C85060 status=cleaned name=SQ_InsertSoundOwner subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_InsertSoundOwner_140C85060(VM* vm)
 {
     Value* args = vm->args;
@@ -59,7 +60,7 @@ extern "C" DECOMP_NOINLINE int SQ_InsertSoundOwner_140C85060(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140c88b40 symbol=SQ_Apply_140C88B40 status=matched name=sub_140c88b40 subsys=server_and_world
+// @decomp va=0x140c88b40 symbol=SQ_Apply_140C88B40 status=cleaned name=SQ_Apply subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_Apply_140C88B40(VM* vm)
 {
     void* receiver;
@@ -74,7 +75,7 @@ extern "C" DECOMP_NOINLINE int SQ_Apply_140C88B40(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140c8cfb0 symbol=SQ_QueryEntityFloats_140C8CFB0 status=matched name=sub_140c8cfb0 subsys=server_and_world
+// @decomp va=0x140c8cfb0 symbol=SQ_QueryEntityFloats_140C8CFB0 status=cleaned name=SQ_QueryEntityFloats subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_QueryEntityFloats_140C8CFB0(VM* vm)
 {
     Value* args = vm->args;
@@ -87,7 +88,7 @@ extern "C" DECOMP_NOINLINE int SQ_QueryEntityFloats_140C8CFB0(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140d21540 symbol=SQ_ApplyNamed_140D21540 status=matched name=sub_140d21540 subsys=server_and_world
+// @decomp va=0x140d21540 symbol=SQ_ApplyNamed_140D21540 status=cleaned name=SQ_ApplyNamed subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ApplyNamed_140D21540(VM* vm)
 {
     void* receiver;
@@ -103,7 +104,7 @@ extern "C" DECOMP_NOINLINE int SQ_ApplyNamed_140D21540(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140d24d60 symbol=SQ_ApplyFlags_140D24D60 status=matched name=sub_140d24d60 subsys=server_and_world
+// @decomp va=0x140d24d60 symbol=SQ_ApplyFlags_140D24D60 status=cleaned name=SQ_ApplyFlags subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ApplyFlags_140D24D60(VM* vm)
 {
     Value* args = vm->args;
@@ -117,7 +118,7 @@ extern "C" DECOMP_NOINLINE int SQ_ApplyFlags_140D24D60(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e621b0 symbol=SQ_ApplyAt_140E621B0 status=matched name=sub_140e621b0 subsys=server_and_world
+// @decomp va=0x140e621b0 symbol=SQ_ApplyAt_140E621B0 status=cleaned name=SQ_ApplyAt subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ApplyAt_140E621B0(VM* vm)
 {
     Value* args = vm->args;
@@ -131,7 +132,7 @@ extern "C" DECOMP_NOINLINE int SQ_ApplyAt_140E621B0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e62580 symbol=SQ_ApplyBetween_140E62580 status=matched name=sub_140e62580 subsys=server_and_world
+// @decomp va=0x140e62580 symbol=SQ_ApplyBetween_140E62580 status=cleaned name=SQ_ApplyBetween subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ApplyBetween_140E62580(VM* vm)
 {
     Value* args = vm->args;
@@ -144,7 +145,7 @@ extern "C" DECOMP_NOINLINE int SQ_ApplyBetween_140E62580(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e660b0 symbol=SQ_ApplyPair_140E660B0 status=matched name=sub_140e660b0 subsys=server_and_world
+// @decomp va=0x140e660b0 symbol=SQ_ApplyPair_140E660B0 status=cleaned name=SQ_ApplyPair subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_ApplyPair_140E660B0(VM* vm)
 {
     void* receiver;

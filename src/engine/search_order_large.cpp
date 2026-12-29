@@ -1,3 +1,5 @@
+// Source Engine: Substring-match-position introsort instantiation for 128-byte name tables.
+
 #include "tier0/platform.h"
 #include <algorithm>
 
@@ -31,5 +33,5 @@ struct ByMatch
 }
 using SearchPredicate = std::_Ref_fn<SearchOrder::ByMatch>;
 
-// @decomp va=0x14026ab50 symbol=??$_Sort_unchecked@PEA_KU?$_Ref_fn@UByMatch@SearchOrder@@@std@@@std@@YAXPEA_K0_JU?$_Ref_fn@UByMatch@SearchOrder@@@0@@Z status=matched name=sub_14026ab50 subsys=engine_core
+// @decomp va=0x14026ab50 symbol=??$_Sort_unchecked@PEA_KU?$_Ref_fn@UByMatch@SearchOrder@@@std@@@std@@YAXPEA_K0_JU?$_Ref_fn@UByMatch@SearchOrder@@@0@@Z status=cleaned name=SearchOrder::SortUnchecked subsys=engine_core
 template void std::_Sort_unchecked(size_t*, size_t*, ptrdiff_t, SearchPredicate);

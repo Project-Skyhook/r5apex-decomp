@@ -1,3 +1,5 @@
+// Source Engine: Case-insensitive name-length record heap construction and sift-down helpers.
+
 #include "tier0/platform.h"
 #include <algorithm>
 #include <string.h>
@@ -42,6 +44,6 @@ struct Less
  }
 using namespace StringOrder;
 
-// @decomp va=0x14026deb0 symbol=??$_Make_heap_unchecked@PEAURecord@StringOrder@@ULess@2@@std@@YAXPEAURecord@StringOrder@@0ULess@2@@Z status=matched name=sub_14026deb0 subsys=engine_core
-// @decomp va=0x14026eef0 symbol=??$_Pop_heap_hole_by_index@PEAURecord@StringOrder@@U12@ULess@2@@std@@YAXPEAURecord@StringOrder@@_J1$$QEAU12@ULess@2@@Z status=matched name=sub_14026eef0 subsys=engine_core
+// @decomp va=0x14026deb0 symbol=??$_Make_heap_unchecked@PEAURecord@StringOrder@@ULess@2@@std@@YAXPEAURecord@StringOrder@@0ULess@2@@Z status=cleaned name=StringOrder::MakeHeapUnchecked subsys=engine_core
+// @decomp va=0x14026eef0 symbol=??$_Pop_heap_hole_by_index@PEAURecord@StringOrder@@U12@ULess@2@@std@@YAXPEAURecord@StringOrder@@_J1$$QEAU12@ULess@2@@Z status=cleaned name=StringOrder::PopHeapHoleByIndex subsys=engine_core
 template void std::_Sort_unchecked(Record*, Record*, ptrdiff_t, Less);

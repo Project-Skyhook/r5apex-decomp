@@ -1,3 +1,4 @@
+// Source Engine networksystem: formats human-readable ToString() descriptions for CLC/SVC/NET messages.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -66,7 +67,7 @@ static FORCEINLINE void DescribeVersion(char (&version)[128], u64 id)
 
 using namespace MessageDescription;
 
-// @decomp va=0x140351910 symbol=CLC_PINTelemetryData_ToString_140351910 status=matched name=CLC_PINTelemetryData::vfunc_11 subsys=network
+// @decomp va=0x140351910 symbol=CLC_PINTelemetryData_ToString_140351910 status=cleaned name=CLC_PINTelemetryData::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* CLC_PINTelemetryData_ToString_140351910(const Message* msg)
 {
     auto bytes = msg->Bytes(0x78);
@@ -76,7 +77,7 @@ extern "C" DECOMP_NOINLINE const char* CLC_PINTelemetryData_ToString_140351910(c
     return description;
 }
 
-// @decomp va=0x140351970 symbol=CLC_Move_ToString_140351970 status=matched name=CLC_Move::ToString subsys=network
+// @decomp va=0x140351970 symbol=CLC_Move_ToString_140351970 status=cleaned name=CLC_Move::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* CLC_Move_ToString_140351970(const Message* msg)
 {
     auto bytes = msg->Bytes(0x28);
@@ -86,7 +87,7 @@ extern "C" DECOMP_NOINLINE const char* CLC_Move_ToString_140351970(const Message
     return description;
 }
 
-// @decomp va=0x140351df0 symbol=CLC_ClientInfo_ToString_140351DF0 status=matched name=CLC_ClientInfo::vfunc_11 subsys=network
+// @decomp va=0x140351df0 symbol=CLC_ClientInfo_ToString_140351DF0 status=cleaned name=CLC_ClientInfo::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* CLC_ClientInfo_ToString_140351DF0(const Message* msg)
 {
     const char* name = msg->FormatName();
@@ -95,7 +96,7 @@ extern "C" DECOMP_NOINLINE const char* CLC_ClientInfo_ToString_140351DF0(const M
     return description;
 }
 
-// @decomp va=0x1403522b0 symbol=CLC_LoadingProgress_ToString_1403522B0 status=matched name=CLC_LoadingProgress::ToString subsys=network
+// @decomp va=0x1403522b0 symbol=CLC_LoadingProgress_ToString_1403522B0 status=cleaned name=CLC_LoadingProgress::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* CLC_LoadingProgress_ToString_1403522B0(const Message* msg)
 {
     const char* name = msg->FormatName();
@@ -104,7 +105,7 @@ extern "C" DECOMP_NOINLINE const char* CLC_LoadingProgress_ToString_1403522B0(co
     return description;
 }
 
-// @decomp va=0x1403538d0 symbol=SVC_Print_ToString_1403538D0 status=matched name=SVC_Print::vfunc_11 subsys=network
+// @decomp va=0x1403538d0 symbol=SVC_Print_ToString_1403538D0 status=cleaned name=SVC_Print::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_Print_ToString_1403538D0(const Message* msg)
 {
     const char* name = msg->FormatName();
@@ -113,7 +114,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_Print_ToString_1403538D0(const Messag
     return description;
 }
 
-// @decomp va=0x1403539c0 symbol=SVC_DatatableChecksum_ToString_1403539C0 status=matched name=SVC_DatatableChecksum::ToString subsys=network
+// @decomp va=0x1403539c0 symbol=SVC_DatatableChecksum_ToString_1403539C0 status=cleaned name=SVC_DatatableChecksum::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_DatatableChecksum_ToString_1403539C0(const Message* msg)
 {
     const char* table = Message::KeepString(reinterpret_cast<const char*>(msg) + 0x28);
@@ -123,7 +124,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_DatatableChecksum_ToString_1403539C0(
     return description;
 }
 
-// @decomp va=0x140353bc0 symbol=CLC_AntiCheat_ToString_140353BC0 status=matched name=CLC_AntiCheat::vfunc_11 subsys=network
+// @decomp va=0x140353bc0 symbol=CLC_AntiCheat_ToString_140353BC0 status=cleaned name=CLC_AntiCheat::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* CLC_AntiCheat_ToString_140353BC0(const Message* msg)
 {
     const char* name = msg->FormatName();
@@ -132,7 +133,7 @@ extern "C" DECOMP_NOINLINE const char* CLC_AntiCheat_ToString_140353BC0(const Me
     return description;
 }
 
-// @decomp va=0x140353e30 symbol=NET_StringCmd_ToString_140353E30 status=matched name=NET_StringCmd::vfunc_11 subsys=network
+// @decomp va=0x140353e30 symbol=NET_StringCmd_ToString_140353E30 status=cleaned name=NET_StringCmd::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* NET_StringCmd_ToString_140353E30(const Message* msg)
 {
     const char* name = msg->FormatName();
@@ -141,7 +142,7 @@ extern "C" DECOMP_NOINLINE const char* NET_StringCmd_ToString_140353E30(const Me
     return description;
 }
 
-// @decomp va=0x140354e80 symbol=SVC_ServerInfo_ToString_140354E80 status=matched name=SVC_ServerInfo::ToString subsys=network
+// @decomp va=0x140354e80 symbol=SVC_ServerInfo_ToString_140354E80 status=cleaned name=SVC_ServerInfo::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_ServerInfo_ToString_140354E80(const Message* msg)
 {
     auto mode = Message::KeepString(msg->Read<int>(0x2c) == 3 ? "SP" : "MP");
@@ -151,7 +152,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_ServerInfo_ToString_140354E80(const M
     return description;
 }
 
-// @decomp va=0x140355120 symbol=SVC_PersistenceDefFile_ToString_140355120 status=matched name=SVC_PersistenceDefFile::vfunc_11 subsys=network
+// @decomp va=0x140355120 symbol=SVC_PersistenceDefFile_ToString_140355120 status=cleaned name=SVC_PersistenceDefFile::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_PersistenceDefFile_ToString_140355120(const Message* msg)
 {
     char version[128];
@@ -162,7 +163,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_PersistenceDefFile_ToString_140355120
     return description;
 }
 
-// @decomp va=0x140355220 symbol=SVC_UseCachedPersistenceDefFile_ToString_140355220 status=matched name=SVC_UseCachedPersistenceDefFile::ToString subsys=network
+// @decomp va=0x140355220 symbol=SVC_UseCachedPersistenceDefFile_ToString_140355220 status=cleaned name=SVC_UseCachedPersistenceDefFile::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_UseCachedPersistenceDefFile_ToString_140355220(const Message* msg)
 {
     char version[128];
@@ -172,7 +173,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_UseCachedPersistenceDefFile_ToString_
     return description;
 }
 
-// @decomp va=0x140355840 symbol=SVC_SetTeam_ToString_140355840 status=matched name=SVC_SetTeam::vfunc_11 subsys=network
+// @decomp va=0x140355840 symbol=SVC_SetTeam_ToString_140355840 status=cleaned name=SVC_SetTeam::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_SetTeam_ToString_140355840(const Message* msg)
 {
     const char* name = msg->FormatName();
@@ -181,7 +182,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_SetTeam_ToString_140355840(const Mess
     return description;
 }
 
-// @decomp va=0x140356250 symbol=SVC_PersistenceUpdateVar_ToString_140356250 status=matched name=SVC_PersistenceUpdateVar::vfunc_11 subsys=network
+// @decomp va=0x140356250 symbol=SVC_PersistenceUpdateVar_ToString_140356250 status=cleaned name=SVC_PersistenceUpdateVar::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_PersistenceUpdateVar_ToString_140356250(const Message* msg)
 {
     int type = msg->Read<int>(0x28);
@@ -193,7 +194,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_PersistenceUpdateVar_ToString_1403562
     return description;
 }
 
-// @decomp va=0x140356a90 symbol=NET_SignonState_ToString_140356A90 status=matched name=NET_SignonState::ToString subsys=network
+// @decomp va=0x140356a90 symbol=NET_SignonState_ToString_140356A90 status=cleaned name=NET_SignonState::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* NET_SignonState_ToString_140356A90(const Message* msg)
 {
     const char* name = msg->FormatName();
@@ -202,7 +203,7 @@ extern "C" DECOMP_NOINLINE const char* NET_SignonState_ToString_140356A90(const 
     return description;
 }
 
-// @decomp va=0x140356e90 symbol=SVC_FixAngle_ToString_140356E90 status=matched name=SVC_FixAngle::ToString subsys=network
+// @decomp va=0x140356e90 symbol=SVC_FixAngle_ToString_140356E90 status=cleaned name=SVC_FixAngle::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_FixAngle_ToString_140356E90(const Message* msg)
 {
     float rollValue = msg->Read<float>(0x2c);
@@ -218,7 +219,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_FixAngle_ToString_140356E90(const Mes
     return description;
 }
 
-// @decomp va=0x140357960 symbol=SVC_VoiceData_ToString_140357960 status=matched name=SVC_VoiceData::vfunc_11 subsys=network
+// @decomp va=0x140357960 symbol=SVC_VoiceData_ToString_140357960 status=cleaned name=SVC_VoiceData::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_VoiceData_ToString_140357960(const Message* msg)
 {
     auto bytes = msg->Bytes(0x24);
@@ -228,7 +229,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_VoiceData_ToString_140357960(const Me
     return description;
 }
 
-// @decomp va=0x140357f50 symbol=CLC_ClientTick_ToString_140357F50 status=matched name=CLC_ClientTick::ToString subsys=network
+// @decomp va=0x140357f50 symbol=CLC_ClientTick_ToString_140357F50 status=cleaned name=CLC_ClientTick::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* CLC_ClientTick_ToString_140357F50(const Message* msg)
 {
     const char* name = msg->FormatName();
@@ -237,7 +238,7 @@ extern "C" DECOMP_NOINLINE const char* CLC_ClientTick_ToString_140357F50(const M
     return description;
 }
 
-// @decomp va=0x1403587d0 symbol=SVC_ServerTick_ToString_1403587D0 status=matched name=SVC_ServerTick::vfunc_11 subsys=network
+// @decomp va=0x1403587d0 symbol=SVC_ServerTick_ToString_1403587D0 status=cleaned name=SVC_ServerTick::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_ServerTick_ToString_1403587D0(const Message* msg)
 {
     const char* name = msg->FormatName();
@@ -246,7 +247,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_ServerTick_ToString_1403587D0(const M
     return description;
 }
 
-// @decomp va=0x140358b30 symbol=SVC_UserMessage_ToString_140358B30 status=matched name=SVC_UserMessage::vfunc_11 subsys=network
+// @decomp va=0x140358b30 symbol=SVC_UserMessage_ToString_140358B30 status=cleaned name=SVC_UserMessage::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_UserMessage_ToString_140358B30(const Message* msg)
 {
     const char* userName = "";
@@ -259,7 +260,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_UserMessage_ToString_140358B30(const 
     return description;
 }
 
-// @decomp va=0x1403598e0 symbol=SVC_UpdateStringTable_ToString_1403598E0 status=matched name=SVC_UpdateStringTable::ToString subsys=network
+// @decomp va=0x1403598e0 symbol=SVC_UpdateStringTable_ToString_1403598E0 status=cleaned name=SVC_UpdateStringTable::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_UpdateStringTable_ToString_1403598E0(const Message* msg)
 {
     auto bytes = msg->Bytes(0x28);
@@ -269,7 +270,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_UpdateStringTable_ToString_1403598E0(
     return description;
 }
 
-// @decomp va=0x14035a210 symbol=SVC_CreateStringTable_ToString_14035A210 status=matched name=SVC_CreateStringTable::ToString subsys=network
+// @decomp va=0x14035a210 symbol=SVC_CreateStringTable_ToString_14035A210 status=cleaned name=SVC_CreateStringTable::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_CreateStringTable_ToString_14035A210(const Message* msg)
 {
     auto bytes = msg->Bytes(0x40);
@@ -279,7 +280,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_CreateStringTable_ToString_14035A210(
     return description;
 }
 
-// @decomp va=0x14035a9e0 symbol=SVC_TempEntities_ToString_14035A9E0 status=matched name=SVC_TempEntities::ToString subsys=network
+// @decomp va=0x14035a9e0 symbol=SVC_TempEntities_ToString_14035A9E0 status=cleaned name=SVC_TempEntities::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_TempEntities_ToString_14035A9E0(const Message* msg)
 {
     auto bytes = msg->Bytes(0x24);
@@ -289,7 +290,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_TempEntities_ToString_14035A9E0(const
     return description;
 }
 
-// @decomp va=0x14035b0d0 symbol=SVC_ClassInfo_ToString_14035B0D0 status=matched name=SVC_ClassInfo::ToString subsys=network
+// @decomp va=0x14035b0d0 symbol=SVC_ClassInfo_ToString_14035B0D0 status=cleaned name=SVC_ClassInfo::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_ClassInfo_ToString_14035B0D0(const Message* msg)
 {
     const char* source = Message::KeepString(msg->Read<bool>(0x20)
@@ -300,7 +301,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_ClassInfo_ToString_14035B0D0(const Me
     return description;
 }
 
-// @decomp va=0x14035c1f0 symbol=SVC_Snapshot_ToString_14035C1F0 status=matched name=SVC_Snapshot::ToString subsys=network
+// @decomp va=0x14035c1f0 symbol=SVC_Snapshot_ToString_14035C1F0 status=cleaned name=SVC_Snapshot::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_Snapshot_ToString_14035C1F0(const Message* msg)
 {
     auto bytes = msg->Bytes(0x54);
@@ -312,7 +313,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_Snapshot_ToString_14035C1F0(const Mes
     return description;
 }
 
-// @decomp va=0x14035c770 symbol=SVC_Menu_ToString_14035C770 status=matched name=SVC_Menu::ToString subsys=network
+// @decomp va=0x14035c770 symbol=SVC_Menu_ToString_14035C770 status=cleaned name=SVC_Menu::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_Menu_ToString_14035C770(const Message* msg)
 {
     auto* data = msg->Read<const u8*>(0x20);

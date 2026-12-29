@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Server script bindings reading typed fields and asset names from entity settings blocks.
 #include "vscript/script_instance.h"
 
 namespace EntitySettings
@@ -62,14 +63,14 @@ static FORCEINLINE T Read(VM* vm, T fallback)
 }
 using namespace EntitySettings;
 
-// @decomp va=0x140c81160 symbol=SQ_GetSettingBool_140C81160 status=matched name=sub_140c81160 subsys=server_and_world
+// @decomp va=0x140c81160 symbol=SQ_GetSettingBool_140C81160 status=cleaned name=SQ_GetSettingBool subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetSettingBool_140C81160(VM* vm)
 {
     SQ_PushBool_141061CD0(vm, Read<bool, 0>(vm, false));
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140c81250 symbol=SQ_GetSettingInt_140C81250 status=matched name=sub_140c81250 subsys=server_and_world
+// @decomp va=0x140c81250 symbol=SQ_GetSettingInt_140C81250 status=cleaned name=SQ_GetSettingInt subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetSettingInt_140C81250(VM* vm)
 {
     int value = Read<int, 1>(vm, 0);
@@ -80,7 +81,7 @@ extern "C" DECOMP_NOINLINE int SQ_GetSettingInt_140C81250(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140c81390 symbol=SQ_GetSettingFloat_140C81390 status=matched name=sub_140c81390 subsys=server_and_world
+// @decomp va=0x140c81390 symbol=SQ_GetSettingFloat_140C81390 status=cleaned name=SQ_GetSettingFloat subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetSettingFloat_140C81390(VM* vm)
 {
     float value = Read<float, 2>(vm, 0.0f);
@@ -91,14 +92,14 @@ extern "C" DECOMP_NOINLINE int SQ_GetSettingFloat_140C81390(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140c81600 symbol=SQ_GetSettingAsset_140C81600 status=matched name=sub_140c81600 subsys=server_and_world
+// @decomp va=0x140c81600 symbol=SQ_GetSettingAsset_140C81600 status=cleaned name=SQ_GetSettingAsset subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetSettingAsset_140C81600(VM* vm)
 {
     PushAsset_141061A50(vm, Read<const char*, 5>(vm, ""), -1);
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140c81830 symbol=SQ_GetSettingAssetName_140C81830 status=matched name=sub_140c81830 subsys=server_and_world
+// @decomp va=0x140c81830 symbol=SQ_GetSettingAssetName_140C81830 status=cleaned name=SQ_GetSettingAssetName subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetSettingAssetName_140C81830(VM* vm)
 {
     PushString_141061B50(vm, Read<const char*, 5>(vm, ""), -1);

@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_NPC_Dropship.
 #include "tier0/platform.h"
 
 namespace Send_DT_NPC_Dropship
@@ -128,7 +129,7 @@ extern "C" Table SendTable_1423C8890;
 }
 using namespace Send_DT_NPC_Dropship;
 
-// @decomp va=0x140d6f9b0 symbol=SendInit_DT_NPC_Dropship status=matched name=sub_140d6f9b0 subsys=server_and_world
+// @decomp va=0x140d6f9b0 symbol=SendInit_DT_NPC_Dropship status=cleaned name=DT_NPC_Dropship::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_NPC_Dropship()
 {
     static Property props[] = {

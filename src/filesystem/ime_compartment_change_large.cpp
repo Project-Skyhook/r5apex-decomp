@@ -1,3 +1,4 @@
+// Source Engine filesystem/input layer: handles IME compartment change notifications.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -59,7 +60,7 @@ extern const Guid Open_1412ECD00;
 void RequestImeEdit_14039CAC0(void*);
 }
 
-// @decomp va=0x14039d2e0 symbol=OnImeCompartmentChange_14039D2E0 status=matched name=ImeTextStore::OnChange subsys=files_and_rpak
+// @decomp va=0x14039d2e0 symbol=OnImeCompartmentChange_14039D2E0 status=cleaned name=ImeTextStore::OnChange subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int OnImeCompartmentChange_14039D2E0(Sink* sink, const Guid& id)
 {
     bool empty = false;

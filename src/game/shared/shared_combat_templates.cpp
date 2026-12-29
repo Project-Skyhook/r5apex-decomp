@@ -481,18 +481,18 @@ extern "C" DECOMP_NOINLINE bool SmartAmmo_IsTrackingEntity_Cl_1409f2f10(IEntAsWe
 {
     if (!ent)
     {
-        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): No weapon entity given.");
+        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): No weapon entity given.\n");
         return false;
     }
     CWeaponX_Burst_Cl_SCT* w = ent->AsWeapon();
     if (!w)
     {
-        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): Weapon entity given is not a weapon.");
+        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): Weapon entity given is not a WeaponX.\n");
         return false;
     }
     if (!target)
     {
-        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): No target given.");
+        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): No entity given.\n");
         return false;
     }
     return SmartAmmo_IsTrackingEntity_Inner_Cl_SCT(w, target);
@@ -503,18 +503,18 @@ extern "C" DECOMP_NOINLINE bool SmartAmmo_IsTrackingEntity_Sv_140fb58f0(IEntAsWe
 {
     if (!ent)
     {
-        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): No weapon entity given.");
+        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): No weapon entity given.\n");
         return false;
     }
     CWeaponX_Burst_Sv_SCT* w = ent->AsWeapon();
     if (!w)
     {
-        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): Weapon entity given is not a weapon.");
+        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): Weapon entity given is not a WeaponX.\n");
         return false;
     }
     if (!target)
     {
-        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): No target given.");
+        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): No entity given.\n");
         return false;
     }
     return SmartAmmo_IsTrackingEntity_Inner_Sv_SCT(w, target);
@@ -525,13 +525,13 @@ extern "C" DECOMP_NOINLINE s32 SmartAmmo_GetMaxTargetedBurst_Cl_1409f3030(IEntAs
 {
     if (!ent)
     {
-        ScriptWarn_SCT("SmartAmmo_GetMaxTargetedBurst: Weapon given is null");
+        ScriptWarn_SCT("SmartAmmo_GetMaxTargetedBurst: Weapon given is not an entity\n");
         return 1;
     }
     CWeaponX_Burst_Cl_SCT* w = ent->AsWeapon();
     if (!w)
     {
-        ScriptWarn_SCT("SmartAmmo_GetMaxTargetedBurst: Weapon given is not a weapon");
+        ScriptWarn_SCT("SmartAmmo_GetMaxTargetedBurst: Weapon given is not a WeaponX\n");
         return 1;
     }
     s32 burst = w->m_nMaxBurst;
@@ -545,13 +545,13 @@ extern "C" DECOMP_NOINLINE s32 SmartAmmo_GetMaxTargetedBurst_Sv_140fb5a20(IEntAs
 {
     if (!ent)
     {
-        ScriptWarn_SCT("SmartAmmo_GetMaxTargetedBurst: Weapon given is null");
+        ScriptWarn_SCT("SmartAmmo_GetMaxTargetedBurst: Weapon given is not an entity\n");
         return 1;
     }
     CWeaponX_Burst_Sv_SCT* w = ent->AsWeapon();
     if (!w)
     {
-        ScriptWarn_SCT("SmartAmmo_GetMaxTargetedBurst: Weapon given is not a weapon");
+        ScriptWarn_SCT("SmartAmmo_GetMaxTargetedBurst: Weapon given is not a WeaponX\n");
         return 1;
     }
     s32 burst = w->m_nMaxBurst;
@@ -565,7 +565,7 @@ extern "C" DECOMP_NOINLINE s32 SmartAmmo_GetNumTrackersOnEntity_Cl_140a55950(voi
 {
     if (!ent)
     {
-        ScriptWarn_SCT("SmartAmmo_GetNumTrackersOnEntity(): no entity given");
+        ScriptWarn_SCT("SmartAmmo_GetNumTrackersOnEntity(): no entity given.\n");
         return 0;
     }
     return SmartAmmo_GetNumTrackers_Inner_Cl_SCT(a, ent);
@@ -576,7 +576,7 @@ extern "C" DECOMP_NOINLINE s32 SmartAmmo_GetNumTrackersOnEntity_Sv_141018790(voi
 {
     if (!ent)
     {
-        ScriptWarn_SCT("SmartAmmo_GetNumTrackersOnEntity(): no entity given");
+        ScriptWarn_SCT("SmartAmmo_GetNumTrackersOnEntity(): no entity given.\n");
         return 0;
     }
     return SmartAmmo_GetNumTrackers_Inner_Sv_SCT(a, ent);
@@ -634,7 +634,7 @@ extern "C" DECOMP_NOINLINE s32 Weapon_GetImpactEffectTableForName_Cl_140a58480(c
         return 0;
     s32 idx = g_pImpactTables_Cl_SCT->FindTable(tableName);
     if (idx < 0)
-        EngineError_SCT("%s - requested impact table '%s' for weapon '%s'", "Weapon_GetImpactEffectTableForName_Client", tableName, weaponName);
+        EngineError_SCT("%s - requested impact table '%s' for weapon '%s' has not been precached.\n", "Weapon_GetImpactEffectTableForName_Client", tableName, weaponName);
     return idx;
 }
 
@@ -645,7 +645,7 @@ extern "C" DECOMP_NOINLINE s32 Weapon_GetImpactEffectTableForName_Sv_14101b260(c
         return 0;
     s32 idx = g_pImpactTables_Sv_SCT->FindTable(tableName);
     if (idx < 0)
-        EngineError_SCT("%s - requested impact table '%s' for weapon '%s'", "Weapon_GetImpactEffectTableForName", tableName, weaponName);
+        EngineError_SCT("%s - requested impact table '%s' for weapon '%s' has not been precached.\n", "Weapon_GetImpactEffectTableForName", tableName, weaponName);
     return idx;
 }
 
@@ -1892,7 +1892,7 @@ static DECOMP_FORCEINLINE AssetOut_H2* Projectile_GetWeaponKeyAsset_H2(u8* self,
         case 2:
             KeyValues_GetInt_4748f0_H2(kv, nullptr, 0);
         non_string:
-            ScriptWarn_SCT("ProjectileGetWeaponInfoFileKeyFieldAsset called on non-string key.");
+            ScriptWarn_SCT("ProjectileGetWeaponInfoFileKeyFieldAsset called with \"%s\" which is not a string.\n");
             break;
         default:
             break;
@@ -2972,7 +2972,7 @@ extern "C" DECOMP_NOINLINE void Weapon_SetPredictedIntField_Cl_140a4eb30(u8* sel
         }
         else if (*(u8*)(self + 0x520) == 0)
         {
-            ScriptWarn_8ddb70_B5("This is a non-predicted server entity. This field cannot be set.");
+            ScriptWarn_8ddb70_B5("This is a non-predicted server entity. This field may be set on the client only on predicted entities, in prediction.");
             return;
         }
     }
@@ -3063,7 +3063,7 @@ extern "C" DECOMP_NOINLINE void SmartAmmo_CheckTargetCl_140a55800(u8* self, u8* 
 {
     if (!target)
     {
-        ScriptWarn_8ddb70_B5("SmartAmmo: invalid target");
+        ScriptWarn_8ddb70_B5("SmartAmmo_TrackEntity(): no entity given.\n");
         return;
     }
     SmartAmmo_SetTargetInnerCl_9f87e0_B5(self, target);
@@ -3084,7 +3084,7 @@ extern "C" DECOMP_NOINLINE void SmartAmmo_CheckTargetSv_141018190(u8* self, u8* 
 extern "C" DECOMP_NOINLINE void* C_GrappleHook_GetModel_1409d7230(u8* self)
 {
     (void)self;
-    return g_pModelInfo_B5->FindModel("mdl/weapons/projectiles/projectile_grapple_hook.rmdl");
+    return g_pModelInfo_B5->FindModel("mdl/weapons/projectiles/projectile_grapple_hook_anchor_bolt.rmdl");
 }
 
 // @decomp va=0x140a3b3a0 symbol=C_WeaponX_vfunc28_140a3b3a0 status=cleaned name=C_WeaponX::vfunc_28 subsys=weapons_and_combat
@@ -4475,7 +4475,7 @@ extern "C" DECOMP_NOINLINE void Weapon_SetBurstCount_Cl_140a4eab0(u8* self, s32 
     if (self[0x7fc] == 0)
     {
         if (!g_pEngineClient_B9T->IsPlayingDemo())
-            ScriptWarn_B7T("Can't set burst fire count on nonpredicted weapon '%s'", Weapon_GetClassName_Cl_B9T(self));
+            ScriptWarn_B7T("Can't set burst fire count on nonpredicted weapon (%s)\n", Weapon_GetClassName_Cl_B9T(self));
         return;
     }
     if (*(s32*)(self + 0x1670) == 0)
@@ -4501,7 +4501,7 @@ extern "C" DECOMP_NOINLINE bool Weapon_StartCustomActivity_Cl_140a3c220(u8* self
             return Weapon_StartCustomActInner_Cl_B9T(self, *entry, (u8)flags);
         }
     }
-    ScriptWarn_B7T("Invalid activity '%s'", actName);
+    ScriptWarn_B7T("Invalid activity: %s\n", actName);
     return false;
 }
 

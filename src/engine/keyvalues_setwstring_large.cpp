@@ -1,3 +1,5 @@
+// Source Engine: KeyValues::SetWString finds or creates a child key and replaces its wide string buffer.
+
 #include "tier0/platform.h"
 #include <string.h>
 #include <wchar.h>
@@ -58,7 +60,7 @@ FORCEINLINE void* operator new[](size_t bytes, KeyStorage)
     return Memory()->Alloc(bytes);
 }
 
-// @decomp va=0x1404750f0 symbol=SetWString_1404750F0 status=matched name=sub_1404750f0 subsys=engine_core
+// @decomp va=0x1404750f0 symbol=SetWString_1404750F0 status=cleaned name=SetWString_1404750F0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void SetWString_1404750F0(Key* key, const char* name, const wchar_t* value)
 {
     key = FindKey_1404744E0(key, name, true);

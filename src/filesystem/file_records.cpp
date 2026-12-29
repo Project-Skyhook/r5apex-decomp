@@ -1,4 +1,5 @@
 // @decomp-flags /std:c++17
+// Source Engine filesystem: resets tracked file record table entries.
 #include "tier0/platform.h"
 
 namespace
@@ -39,7 +40,7 @@ static FORCEINLINE void ResetBatch(volatile FileRecord* records)
 
 extern "C" FileRecord g_fileRecords_163597680[32];
 
-// @decomp va=0x140362100 symbol=FileRecords_Reset_140362100 status=matched name=sub_140362100 subsys=files_and_rpak
+// @decomp va=0x140362100 symbol=FileRecords_Reset_140362100 status=cleaned name=FileRecords_Reset subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void FileRecords_Reset_140362100()
 {
     const auto base = reinterpret_cast<s64>(&g_fileRecords_163597680[1].data);

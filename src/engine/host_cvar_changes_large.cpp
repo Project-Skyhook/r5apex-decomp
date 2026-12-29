@@ -1,3 +1,5 @@
+// Source Engine: Exports modified ConVars matching flag mask 0x2000 into a config list.
+
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -89,7 +91,7 @@ extern "C" void Report_140295820(const char*, ...);
 
 extern "C" int CountConVars_1402302E0(int, bool);
 
-// @decomp va=0x1402305a0 symbol=ExportChangedConVars_1402305A0 status=matched name=sub_1402305a0 subsys=engine_core
+// @decomp va=0x1402305a0 symbol=ExportChangedConVars_1402305A0 status=cleaned name=ExportChangedConVars_1402305A0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ExportChangedConVars_1402305A0(ConfigList* list)
 {
     const int mask = 0x2000;

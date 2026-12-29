@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script runtime: parses printf-style format specifiers.
 #include <cstring>
 #include "tier0/platform.h"
 
@@ -12,7 +13,7 @@ extern "C" int ToInt_1411ADD80(const char*);
 extern "C" const char* Find_14119E744(const char*, int);
 }
 
-// @decomp va=0x14105f7a0 symbol=Miles_ParseFormat_14105F7A0 status=matched name=sub_14105f7a0 subsys=audio_and_miles
+// @decomp va=0x14105f7a0 symbol=Miles_ParseFormat_14105F7A0 status=cleaned name=Miles_ParseFormat subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_ParseFormat_14105F7A0(void* vm, char* output, const char* text, int index, int* size)
 {
     int start = index;

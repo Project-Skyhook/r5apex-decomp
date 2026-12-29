@@ -1,3 +1,5 @@
+// Source Engine: CAvi::DestroyAVIMaterial releases material/texture references and destroys movie entry.
+
 #include "tier0/platform.h"
 
 struct Material
@@ -63,7 +65,7 @@ extern "C" __declspec(dllimport) int DeleteDC(void *);
 extern "C" void UnlinkMaterial_1402ACA30(AviMaterialList *, u16);
 extern void *g_MaterialSystem_14D40B378;
 
-// @decomp va=0x1402ac380 symbol=CAvi_DestroyAVIMaterial_1402AC380 status=matched name=CAvi::DestroyAVIMaterial subsys=engine_core
+// @decomp va=0x1402ac380 symbol=CAvi_DestroyAVIMaterial_1402AC380 status=cleaned name=CAvi::DestroyAVIMaterial subsys=engine_core
 extern "C" DECOMP_NOINLINE void CAvi_DestroyAVIMaterial_1402AC380(AviSystem *self, u16 index)
 {
     if (index == 0xffff)

@@ -1,3 +1,4 @@
+// Source Engine networksystem: SVC_SendTable bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -102,7 +103,7 @@ struct SVC_SendTable
     MessageReader payload;
 };
 
-// @decomp va=0x14035b1d0 symbol=SVC_SendTable_Read status=matched name=SVC_SendTable::vfunc_4 subsys=network
+// @decomp va=0x14035b1d0 symbol=SVC_SendTable_Read status=cleaned name=SVC_SendTable::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_SendTable_Read(SVC_SendTable* msg, MessageReader* reader)
 {
     msg->needsDecoder = reader->One();

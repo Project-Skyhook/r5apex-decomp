@@ -1,3 +1,4 @@
+// Source Engine networksystem: SVC_PersistenceNotifySaved bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -67,7 +68,7 @@ struct MessageReader
 
 struct SVC_PersistenceNotifySaved { byte pad[32]; int value; };
 
-// @decomp va=0x1403562f0 symbol=SVC_PersistenceNotifySaved_Read status=matched name=SVC_PersistenceNotifySaved::vfunc_4 subsys=network
+// @decomp va=0x1403562f0 symbol=SVC_PersistenceNotifySaved_Read status=cleaned name=SVC_PersistenceNotifySaved::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_PersistenceNotifySaved_Read(SVC_PersistenceNotifySaved* msg, MessageReader* reader)
 {
     msg->value = reader->Read(16);

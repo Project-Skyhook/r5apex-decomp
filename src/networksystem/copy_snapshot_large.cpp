@@ -1,3 +1,4 @@
+// Source Engine networksystem: copies entity state records into network snapshots.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -45,7 +46,7 @@ struct Snapshot
 }
 using namespace SnapshotCopy;
 
-// @decomp va=0x14033ae10 symbol=CopySnapshotEntity_14033AE10 status=matched name=sub_14033ae10 subsys=network
+// @decomp va=0x14033ae10 symbol=CopySnapshotEntity_14033AE10 status=cleaned name=CopySnapshotEntity subsys=network
 extern "C" DECOMP_NOINLINE void CopySnapshotEntity_14033AE10(void*, const Snapshot* src, Snapshot* dst, int from, int to, int* cursor)
 {
     const FieldSpan& span = src->fields->spans[from];

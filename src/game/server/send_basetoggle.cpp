@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_BaseToggle.
 #include "tier0/platform.h"
 
 namespace Send_DT_BaseToggle
@@ -160,7 +161,7 @@ extern "C" Table SendTable_1427A2D30;
 }
 using namespace Send_DT_BaseToggle;
 
-// @decomp va=0x140e10200 symbol=SendInit_DT_BaseToggle status=matched name=ClientClassInit<DT_BaseToggle::ignored> subsys=server_and_world
+// @decomp va=0x140e10200 symbol=SendInit_DT_BaseToggle status=cleaned name=DT_BaseToggle::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_BaseToggle()
 {
     static Property props[] = {

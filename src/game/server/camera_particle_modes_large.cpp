@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server mode parsers for particle stop types and camera offset modes.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -90,7 +91,7 @@ static FORCEINLINE void SetCameraFlag(u8* entity, size_t offset, u8 value)
 }
 using namespace ServerModes;
 
-// @decomp va=0x140d745e0 symbol=SetParticleStopType_140D745E0 status=matched name=sub_140d745e0 subsys=server_and_world
+// @decomp va=0x140d745e0 symbol=SetParticleStopType_140D745E0 status=cleaned name=SetParticleStopType subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetParticleStopType_140D745E0(u8* entity, const char* mode)
 {
     if (!Compare_140466D30(mode, "normal"))
@@ -111,7 +112,7 @@ extern "C" DECOMP_NOINLINE void SetParticleStopType_140D745E0(u8* entity, const 
     Warning_1408DDB70("Invalid stop type. Options are: \"normal\" (stops emission); \"destroyImmediately\" (stops emission and kills existing particles immediately); \"playEndcap\" (stops emission and play endcap). (default is \"playEndcap\".)");
 }
 
-// @decomp va=0x140dc4a60 symbol=SetCameraOffsetMode_140DC4A60 status=matched name=sub_140dc4a60 subsys=server_and_world
+// @decomp va=0x140dc4a60 symbol=SetCameraOffsetMode_140DC4A60 status=cleaned name=SetCameraOffsetMode subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetCameraOffsetMode_140DC4A60(u8* entity, const char* mode)
 {
     if (!Compare_140466D30(mode, "scriptOffset"))

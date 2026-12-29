@@ -1,3 +1,5 @@
+// Source Engine: Initializes the 128-slot fixed engine pool free list and callback hooks.
+
 #include "tier0/platform.h"
 #include <utility>
 
@@ -26,7 +28,7 @@ static DECOMP_FORCEINLINE void LinkSlots(PoolSlot* slots, std::index_sequence<I.
     int unused[] = { (slots[I].next = I + 1, 0)... };
 }
 
-// @decomp va=0x1402a0390 symbol=SlotPool_Init status=matched name=SlotPool_Init subsys=engine_core
+// @decomp va=0x1402a0390 symbol=SlotPool_Init status=cleaned name=SlotPool_Init subsys=engine_core
 extern "C" DECOMP_NOINLINE void SlotPool_Init(void*, PoolSlot* slots)
 {
     g_slotPool.mask = 127;

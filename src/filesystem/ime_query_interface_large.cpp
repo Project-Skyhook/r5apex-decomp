@@ -1,3 +1,4 @@
+// Source Engine filesystem/input layer: queries COM interfaces on ImeTextStore.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -34,7 +35,7 @@ extern const Guid IID_ContextOwner_141356F68;
 extern const Guid IID_CleanupContext_141357120;
 }
 
-// @decomp va=0x14039cc90 symbol=QueryImeInterface_14039CC90 status=matched name=ImeTextStore::vfunc_0 subsys=files_and_rpak
+// @decomp va=0x14039cc90 symbol=QueryImeInterface_14039CC90 status=cleaned name=ImeTextStore::QueryInterface subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int QueryImeInterface_14039CC90(Unknown* sink, const Guid& id, void** out)
 {
     if (!out)

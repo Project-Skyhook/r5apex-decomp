@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server networked field change setters for CScriptNetData tables and entity flags.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -29,7 +30,7 @@ static FORCEINLINE bool NetworkStateChanged(u8* entity)
 }
 using namespace EntityFieldChanges;
 
-// @decomp va=0x140c15860 symbol=SetIndexedField_140C15860 status=matched name=shared_vfunc_c15860 subsys=server_and_world
+// @decomp va=0x140c15860 symbol=SetIndexedField_140C15860 status=cleaned name=SetIndexedField_140C15860 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetIndexedField_140C15860(u8* entity, int index, u8 value)
 {
     u8& field = reinterpret_cast<u8*>(entity + 0xb10)[index];
@@ -42,7 +43,7 @@ extern "C" DECOMP_NOINLINE void SetIndexedField_140C15860(u8* entity, int index,
     }
 }
 
-// @decomp va=0x140c15950 symbol=SetIndexedField_140C15950 status=matched name=CScriptNetData_SNDC_GLOBAL::vfunc_289 subsys=server_and_world
+// @decomp va=0x140c15950 symbol=SetIndexedField_140C15950 status=cleaned name=CScriptNetData_SNDC_GLOBAL::vfunc_289 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetIndexedField_140C15950(u8* entity, int index, float value)
 {
     float& field = reinterpret_cast<float*>(entity + 0xb80)[index];
@@ -55,7 +56,7 @@ extern "C" DECOMP_NOINLINE void SetIndexedField_140C15950(u8* entity, int index,
     }
 }
 
-// @decomp va=0x140c161e0 symbol=SetIndexedField_140C161E0 status=matched name=CScriptNetData_SNDC_PLAYER_GLOBAL::vfunc_289 subsys=server_and_world
+// @decomp va=0x140c161e0 symbol=SetIndexedField_140C161E0 status=cleaned name=CScriptNetData_SNDC_PLAYER_GLOBAL::vfunc_289 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetIndexedField_140C161E0(u8* entity, int index, float value)
 {
     float& field = reinterpret_cast<float*>(entity + 0xb88)[index];
@@ -68,7 +69,7 @@ extern "C" DECOMP_NOINLINE void SetIndexedField_140C161E0(u8* entity, int index,
     }
 }
 
-// @decomp va=0x140c17170 symbol=SetIndexedField_140C17170 status=matched name=CScriptNetData_SNDC_TITAN_SOUL::vfunc_289 subsys=server_and_world
+// @decomp va=0x140c17170 symbol=SetIndexedField_140C17170 status=cleaned name=CScriptNetData_SNDC_TITAN_SOUL::vfunc_289 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetIndexedField_140C17170(u8* entity, int index, float value)
 {
     float& field = reinterpret_cast<float*>(entity + 0xb40)[index];
@@ -81,7 +82,7 @@ extern "C" DECOMP_NOINLINE void SetIndexedField_140C17170(u8* entity, int index,
     }
 }
 
-// @decomp va=0x140c17a00 symbol=SetIndexedField_140C17A00 status=matched name=CScriptNetData_SNDC_DEATH_BOX::vfunc_289 subsys=server_and_world
+// @decomp va=0x140c17a00 symbol=SetIndexedField_140C17A00 status=cleaned name=CScriptNetData_SNDC_DEATH_BOX::vfunc_289 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetIndexedField_140C17A00(u8* entity, int index, float value)
 {
     float& field = reinterpret_cast<float*>(entity + 0xb38)[index];
@@ -94,7 +95,7 @@ extern "C" DECOMP_NOINLINE void SetIndexedField_140C17A00(u8* entity, int index,
     }
 }
 
-// @decomp va=0x140cc92b0 symbol=EnableEntityFlag_140CC92B0 status=matched name=sub_140cc92b0 subsys=server_and_world
+// @decomp va=0x140cc92b0 symbol=EnableEntityFlag_140CC92B0 status=cleaned name=EnableEntityFlag subsys=server_and_world
 extern "C" DECOMP_NOINLINE void EnableEntityFlag_140CC92B0(u8* entity)
 {
     Prepare_140CC91B0(entity);
@@ -105,7 +106,7 @@ extern "C" DECOMP_NOINLINE void EnableEntityFlag_140CC92B0(u8* entity)
     }
 }
 
-// @decomp va=0x140d0c1a0 symbol=SetProgress_140D0C1A0 status=matched name=sub_140d0c1a0 subsys=server_and_world
+// @decomp va=0x140d0c1a0 symbol=SetProgress_140D0C1A0 status=cleaned name=SetProgress subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetProgress_140D0C1A0(u8* entity, int value)
 {
     int& progress = *reinterpret_cast<int*>(entity + 0xabc);
@@ -118,7 +119,7 @@ extern "C" DECOMP_NOINLINE void SetProgress_140D0C1A0(u8* entity, int value)
         SetProgressLimit_140D0C0C0(entity, progress);
 }
 
-// @decomp va=0x140ddc3d0 symbol=ResetEntityValue_140DDC3D0 status=matched name=sub_140ddc3d0 subsys=server_and_world
+// @decomp va=0x140ddc3d0 symbol=ResetEntityValue_140DDC3D0 status=cleaned name=ResetEntityValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ResetEntityValue_140DDC3D0(u8* entity)
 {
     Reset_140B468C0(entity);

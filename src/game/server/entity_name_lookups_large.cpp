@@ -1,3 +1,4 @@
+// Server lookup helpers resolving entity names, bit indices, outputs, and inputs.
 #include "tier0/platform.h"
 
 namespace ServerEntityNames
@@ -75,7 +76,7 @@ struct Entity
 extern "C" const char** g_names_165C4D1B8;
 extern "C" const char* g_names_14150BD60[30];
 
-// @decomp va=0x140c77910 symbol=FindEntityNameIndex_140C77910 status=matched name=sub_140c77910 subsys=server_and_world
+// @decomp va=0x140c77910 symbol=FindEntityNameIndex_140C77910 status=cleaned name=FindEntityNameIndex subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool FindEntityNameIndex_140C77910(const char* name, const byte* entity, u32* result)
 {
     u32 count = *reinterpret_cast<const u32*>(entity + 0x4550);
@@ -91,7 +92,7 @@ extern "C" DECOMP_NOINLINE bool FindEntityNameIndex_140C77910(const char* name, 
     return false;
 }
 
-// @decomp va=0x140c9dc50 symbol=GetBitByName_140C9DC50 status=matched name=sub_140c9dc50 subsys=server_and_world
+// @decomp va=0x140c9dc50 symbol=GetBitByName_140C9DC50 status=cleaned name=GetBitByName subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetBitByName_140C9DC50(void*, const char* name)
 {
     for (int i = 0; i < 30; ++i)
@@ -100,7 +101,7 @@ extern "C" DECOMP_NOINLINE int GetBitByName_140C9DC50(void*, const char* name)
     return -1;
 }
 
-// @decomp va=0x140ce7290 symbol=FindOutputByName_140CE7290 status=matched name=sub_140ce7290 subsys=server_and_world
+// @decomp va=0x140ce7290 symbol=FindOutputByName_140CE7290 status=cleaned name=FindOutputByName subsys=server_and_world
 extern "C" DECOMP_NOINLINE byte* FindOutputByName_140CE7290(Entity* entity, const char* name)
 {
     if (!name) return nullptr;
@@ -120,7 +121,7 @@ extern "C" DECOMP_NOINLINE byte* FindOutputByName_140CE7290(Entity* entity, cons
     return nullptr;
 }
 
-// @decomp va=0x140cfb900 symbol=HasInputByName_140CFB900 status=matched name=sub_140cfb900 subsys=server_and_world
+// @decomp va=0x140cfb900 symbol=HasInputByName_140CFB900 status=cleaned name=HasInputByName subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool HasInputByName_140CFB900(Entity* entity, const char* name)
 {
     for (auto* map = entity->GetDataMap(); map; map = map->base)

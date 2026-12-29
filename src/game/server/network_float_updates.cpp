@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Server networked interval, pair, triple, target, and next-tick vector setters.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -69,7 +70,7 @@ extern "C" u8* g_target_14D4ECEF8;
 }
 using namespace NetworkValues;
 
-// @decomp va=0x140e05ce0 symbol=SetNetworkInterval_140E05CE0 status=matched name=sub_140e05ce0 subsys=server_and_world
+// @decomp va=0x140e05ce0 symbol=SetNetworkInterval_140E05CE0 status=cleaned name=SetNetworkInterval subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetNetworkInterval_140E05CE0(u8* entity, float a, float b, float c, float delay, float duration)
 {
     EntityList* globals = g_entityList;
@@ -80,14 +81,14 @@ extern "C" DECOMP_NOINLINE void SetNetworkInterval_140E05CE0(u8* entity, float a
     SetTimeValue(entity, globals, 0xcb0, c);
 }
 
-// @decomp va=0x140e333a0 symbol=SetNetworkPair_140E333A0 status=matched name=sub_140e333a0 subsys=server_and_world
+// @decomp va=0x140e333a0 symbol=SetNetworkPair_140E333A0 status=cleaned name=SetNetworkPair subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetNetworkPair_140E333A0(u8* entity, float a, float b)
 {
     Set(entity, 0xd28, a);
     Set(entity, 0xd24, b);
 }
 
-// @decomp va=0x140e33420 symbol=SetNetworkTriple_140E33420 status=matched name=sub_140e33420 subsys=server_and_world
+// @decomp va=0x140e33420 symbol=SetNetworkTriple_140E33420 status=cleaned name=SetNetworkTriple subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetNetworkTriple_140E33420(u8* entity, float a, float b, float c)
 {
     Set(entity, 0xd2c, a);
@@ -95,7 +96,7 @@ extern "C" DECOMP_NOINLINE void SetNetworkTriple_140E33420(u8* entity, float a, 
     Set(entity, 0xd34, c);
 }
 
-// @decomp va=0x140e3f2d0 symbol=SetNextTickVector_140E3F2D0 status=matched name=sub_140e3f2d0 subsys=server_and_world
+// @decomp va=0x140e3f2d0 symbol=SetNextTickVector_140E3F2D0 status=cleaned name=SetNextTickVector subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetNextTickVector_140E3F2D0(u8* entity, const Vector* position)
 {
     Vector copy = {position->x, position->y, position->z};
@@ -103,7 +104,7 @@ extern "C" DECOMP_NOINLINE void SetNextTickVector_140E3F2D0(u8* entity, const Ve
     Set(entity, 0x1274, g_entityList->tick + 1);
 }
 
-// @decomp va=0x140e48910 symbol=SetNetworkTarget_140E48910 status=matched name=sub_140e48910 subsys=server_and_world
+// @decomp va=0x140e48910 symbol=SetNetworkTarget_140E48910 status=cleaned name=SetNetworkTarget subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetNetworkTarget_140E48910(const Vector* position, float a, float b, float c, float d)
 {
     u8* entity = g_target_14D4ECEF8;

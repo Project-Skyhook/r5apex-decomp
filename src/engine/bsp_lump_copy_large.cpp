@@ -1,3 +1,5 @@
+// Source Engine: Marks BSP lumps used and copies raw or unpacked lump bytes/elements.
+
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -50,14 +52,14 @@ static FORCEINLINE unsigned CopyLump(int index, void* dst)
     return bytes;
 }
 
-// @decomp va=0x1401e0190 symbol=BSP_CopyBytes_1401E0190 status=matched name=sub_1401e0190 subsys=engine_core
+// @decomp va=0x1401e0190 symbol=BSP_CopyBytes_1401E0190 status=cleaned name=BSP_CopyBytes_1401E0190 subsys=engine_core
 extern "C" DECOMP_NOINLINE unsigned BSP_CopyBytes_1401E0190(int, int index, void* dst)
 {
     g_used_148185490[index] = true;
     return CopyLump(index, dst);
 }
 
-// @decomp va=0x1401e0240 symbol=BSP_CopyElements_1401E0240 status=matched name=sub_1401e0240 subsys=engine_core
+// @decomp va=0x1401e0240 symbol=BSP_CopyElements_1401E0240 status=cleaned name=BSP_CopyElements_1401E0240 subsys=engine_core
 extern "C" DECOMP_NOINLINE unsigned BSP_CopyElements_1401E0240(int type, int index, void* dst)
 {
     g_used_148185490[index] = true;

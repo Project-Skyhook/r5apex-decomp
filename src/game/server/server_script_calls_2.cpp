@@ -442,7 +442,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WorldVecFloat4_0x140e61ab0(SQVM_SSC2* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_WorldFmtBuf_0x140e628f0(SQVM_SSC2* vm)
 {
     char buf[0x400];
-    SQWorld_FmtBuf_SSC2(buf, 0x400, "%s", vm->m_pStackBase[1].m_pStr->m_szVal);
+    SQWorld_FmtBuf_SSC2(buf, 0x400, "Script: %s", vm->m_pStackBase[1].m_pStr->m_szVal);
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -451,7 +451,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WorldStr2Int_0x140e62d80(SQVM_SSC2* vm)
 {
     SQObject_SSC2* base = vm->m_pStackBase;
     s32 a = SQGetInt_SSC2(&base[2]);
-    SQWorld_Str2Int_SSC2("%s", base[1].m_pStr->m_szVal, a);
+    SQWorld_Str2Int_SSC2("script.%s:%i|c", base[1].m_pStr->m_szVal, a);
     return SQCheckError_SSC2(vm, 0);
 }
 

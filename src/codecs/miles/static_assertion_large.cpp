@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine codecs/miles script compiler: parses compile-time static assertion statements.
 #include "tier0/platform.h"
 
 
@@ -73,7 +74,7 @@ extern "C" const char InvalidMessage_1415B7730[];
 extern "C" const char Failed_1415B7718[];
 }
 
-// @decomp va=0x141076510 symbol=Miles_ParseStaticAssert_141076510 status=matched name=sub_141076510 subsys=audio_and_miles
+// @decomp va=0x141076510 symbol=Miles_ParseStaticAssert_141076510 status=cleaned name=Miles_ParseStaticAssert subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_ParseStaticAssert_141076510(Parser* parser)
 {
     parser->token = NextToken_14108B7B0(parser->lexer);

@@ -1,3 +1,5 @@
+// Source Engine: Aggregates committed bytes across the 34 fixed 64 KB page pool buckets.
+
 #include "tier0/platform.h"
 
 struct PageBucket
@@ -13,7 +15,7 @@ struct PagePools
     PageBucket buckets[34];
 };
 
-// @decomp va=0x14045f3c0 symbol=CountPoolBytes_14045F3C0 status=matched name=sub_14045f3c0 subsys=engine_core
+// @decomp va=0x14045f3c0 symbol=CountPoolBytes_14045F3C0 status=cleaned name=CountPoolBytes_14045F3C0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CountPoolBytes_14045F3C0(const PagePools* pools, s64* total, s64* __restrict unused)
 {
     *unused = 0;

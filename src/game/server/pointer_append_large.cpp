@@ -95,7 +95,7 @@ struct TailVector
 
 extern "C" TailVector<8> g_Pointers_165C4D0C0;
 
-// @decomp va=0x140c7bee0 symbol=AppendPointer_140C7BEE0 status=matched name=sub_140c7bee0 subsys=server_and_world
+// @decomp va=0x140c7bee0 symbol=AppendPointer_140C7BEE0 status=cleaned name=AppendPointer_140C7BEE0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int AppendPointer_140C7BEE0(void*, void* const* __restrict value)
 {
     auto& list = g_Pointers_165C4D0C0;
@@ -106,7 +106,7 @@ extern "C" DECOMP_NOINLINE int AppendPointer_140C7BEE0(void*, void* const* __res
 }
 extern "C" TailVector<8> g_Pointers_165D2D4C0;
 
-// @decomp va=0x140e5d460 symbol=AppendPointer_140E5D460 status=matched name=sub_140e5d460 subsys=server_and_world
+// @decomp va=0x140e5d460 symbol=AppendPointer_140E5D460 status=cleaned name=AppendPointer_140E5D460 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int AppendPointer_140E5D460(void*, void* const* __restrict value)
 {
     auto& list = g_Pointers_165D2D4C0;

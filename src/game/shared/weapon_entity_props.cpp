@@ -2726,7 +2726,7 @@ extern "C" DECOMP_NOINLINE void Weapon_ForceCooldownMilestone_Cl_140a50600(u8* s
     }
     if (0.0f >= *(f32*)(self + 0x1d38))
     {
-        ScriptWarn_B7P("ForceCooldownMilestone: Cannot force a cooldown on weapon '%s' that does not have cooldown time.", Weapon_GetName_Cl_B9P(self));
+        ScriptWarn_B7P("ForceCooldownMilestone: Cannot force a cooldown on weapon '%s' that does not have cooldown time set.", Weapon_GetName_Cl_B9P(self));
         return;
     }
     if (milestone >= 4u)

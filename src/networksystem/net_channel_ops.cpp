@@ -488,7 +488,7 @@ extern "C" DECOMP_NOINLINE void Origin_RefreshEntitlements()
     {
         g_nOriginLastErr = err;
         if (g_pOriginDebugCvar->m_nValue6C != 0)
-            Net_LogError("Origin error in %s: %d\n", "OriginQueryEntitlements", err);
+            Net_LogError("s_origin.errorLevel.%s.%d:1|c\n", "OriginQueryEntitlements", err);
     }
 }
 

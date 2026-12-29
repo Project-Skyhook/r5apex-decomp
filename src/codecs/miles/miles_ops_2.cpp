@@ -172,7 +172,7 @@ extern "C"
 // Matched Functions
 // ===========================================================================
 
-// @decomp va=0x141058ba0 symbol=CSquirrelVM_RegisterClass_2 status=matched name=CSquirrelVM_RegisterClass_2 subsys=audio_and_miles
+// @decomp va=0x141058ba0 symbol=CSquirrelVM_RegisterClass_2 status=cleaned name=CSquirrelVM_RegisterClass_2 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void CSquirrelVM_RegisterClass_2(CSquirrelVM_2* self, ScriptClassDesc_2* pDesc)
 {
     if (!pDesc->m_bInitialized)
@@ -209,7 +209,7 @@ extern "C" DECOMP_NOINLINE void CSquirrelVM_RegisterClass_2(CSquirrelVM_2* self,
     }
 }
 
-// @decomp va=0x1410447d0 symbol=SQ_Native_HasAudioEvent_2 status=matched name=SQ_Native_HasAudioEvent_2 subsys=audio_and_miles
+// @decomp va=0x1410447d0 symbol=SQ_Native_HasAudioEvent_2 status=cleaned name=SQ_Native_HasAudioEvent_2 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE s32 SQ_Native_HasAudioEvent_2(SQVM_2* vm)
 {
     const char* pszStr = vm->m_pStackBase[1].m_pString->m_szVal;
@@ -248,7 +248,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Native_HasAudioEvent_2(SQVM_2* vm)
     return -1;
 }
 
-// @decomp va=0x141057590 symbol=CSquirrelVM_ReleaseVariant_2 status=matched name=CSquirrelVM_ReleaseVariant_2 subsys=audio_and_miles
+// @decomp va=0x141057590 symbol=CSquirrelVM_ReleaseVariant_2 status=cleaned name=CSquirrelVM_ReleaseVariant_2 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void CSquirrelVM_ReleaseVariant_2(CSquirrelVM_2* self, ScriptVariant_2* pVar)
 {
     if (pVar->m_wType0E == 0x23)
@@ -281,7 +281,7 @@ extern "C" DECOMP_NOINLINE void CSquirrelVM_ReleaseVariant_2(CSquirrelVM_2* self
     }
 }
 
-// @decomp va=0x141042240 symbol=Miles_EmitSoundAtPos_2 status=matched name=Miles_EmitSoundAtPos_2 subsys=audio_and_miles
+// @decomp va=0x141042240 symbol=Miles_EmitSoundAtPos_2 status=cleaned name=Miles_EmitSoundAtPos_2 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_EmitSoundAtPos_2(const void* pPos, const char* pszSoundName)
 {
     SoundEmitFrame_2 frame;

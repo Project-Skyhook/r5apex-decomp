@@ -122,18 +122,18 @@ extern "C" {
 // @decomp va=0x1405d17b0 symbol=LookupMatVars_5D17B0 status=cleaned name=sub_1405d17b0 subsys=client_entities
 void LookupMatVars_5D17B0(VarHolder5D1PB1* pThis, Handles5D1PB1* __restrict pOut)
 {
-    pOut->h00 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "var0", 8, &g_Flag5D1_0);
-    pOut->h02 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "var1", 8, &g_Flag5D1_1);
-    pOut->h04 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "var2", 8, &g_Flag5D1_2);
-    pOut->h06 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "var3", 0, &g_Flag5D1_3);
-    pOut->h08 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "var4", 1, &g_Flag5D1_4);
-    pOut->h0a = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "var5", 8, &g_Flag5D1_5);
-    pOut->h12 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "var6", 4, &g_Flag5D1_6);
-    pOut->h0c = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "var7", 0, &g_Flag5D1_7);
-    pOut->h0e = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "var8", 0, &g_Flag5D1_8);
-    pOut->h14 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "var9", 1, &g_Flag5D1_9);
-    pOut->h10 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "vara", 0, &g_Flag5D1_A);
-    pOut->h16 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "varb", 0, &g_Flag5D1_B);
+    pOut->h00 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "$basetexture", 8, &g_Flag5D1_0);
+    pOut->h02 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "$inputCurrent", 8, &g_Flag5D1_1);
+    pOut->h04 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "$inputPrecompute", 8, &g_Flag5D1_2);
+    pOut->h06 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "$filtersize", 0, &g_Flag5D1_3);
+    pOut->h08 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "$blendfactor", 1, &g_Flag5D1_4);
+    pOut->h0a = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "$output", 8, &g_Flag5D1_5);
+    pOut->h12 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "$outputScaleOffset", 4, &g_Flag5D1_6);
+    pOut->h0c = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "$outputSlice", 0, &g_Flag5D1_7);
+    pOut->h0e = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "$outputisarray", 0, &g_Flag5D1_8);
+    pOut->h14 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "$maxBlendStep", 1, &g_Flag5D1_9);
+    pOut->h10 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "$outputisatlas", 0, &g_Flag5D1_A);
+    pOut->h16 = pThis->m_pMat->vtbl->FindVar(pThis->m_pMat, "$useEsm", 0, &g_Flag5D1_B);
 }
 
 #pragma float_control(pop)

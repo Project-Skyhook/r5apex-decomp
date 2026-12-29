@@ -614,7 +614,7 @@ extern "C" DECOMP_NOINLINE void Anim_ValidateColorID(s32 nColorID)
 {
     if (nColorID < 0 || static_cast<u32>(nColorID) > 0xFFu)
     {
-        Seq_RaiseError("ColorID %i out of byte range (0..%d)", nColorID, 0xFF, 0xFF);
+        Seq_RaiseError("The specified colorID %i is too large ( 0 to %d ). If you would like to use more than %d colors, please increase COLORPALETTE_COLORID_BITS.", nColorID, 0xFF, 0xFF);
     }
     u32 nMax = 0xFFFFFFFFu;
     if (g_pSeqColorTable)
@@ -831,7 +831,7 @@ extern "C" DECOMP_NOINLINE void BaseEnt_SetEffectFlagBit1(CSeqEntity* pThis, boo
 {
     if (!pThis->IsMode3C8() && pThis->m_bFadeAllowed == 0 && !pThis->IsMode140() && !pThis->IsMode138())
     {
-        Seq_RaiseError("Cannot change flag on entity");
+        Seq_RaiseError("Server entity should be managed from server script.\n");
         return;
     }
     u32 nFlags = pThis->m_nEffectFlags;
@@ -914,7 +914,7 @@ extern "C" DECOMP_NOINLINE s32 BaseAnimating_FindBodygroupByName(CSeqEntity* pTh
     CSeqStudioHdrWrap* pHdr = pThis->m_pStudioHdr;
     if (!pHdr)
     {
-        Seq_RaiseError("FindBodygroupByName: No studio header for '%s'", pName);
+        Seq_RaiseError("FindBodygroupByName %s on entity with no model\n", pName);
         return -1;
     }
     return Seq_FindBodygroupByNameCore(pHdr, pName);

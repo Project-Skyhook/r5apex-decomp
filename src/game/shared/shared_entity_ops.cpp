@@ -173,43 +173,43 @@ extern "C" DECOMP_NOINLINE void ServerWeaponTrace_CheckClear(u8* self, void* a2,
 }
 #pragma float_control(precise, off)
 
-static __forceinline f32 ClientCombatState_Eval_SEO(IClientStateOwner_SEO* ent, void* target)
+static __forceinline f32 ClientCombatState_Eval_SEO(IClientStateOwner_SEO* ent, void* target, const char* msgNoEnt, const char* msgNotWeapon, const char* msgNoTarget)
 {
     if (!ent)
     {
-        Script_RaiseError_SEO("CombatState: null entity");
+        Script_RaiseError_SEO(msgNoEnt);
         return 1.0f;
     }
     void* state = ent->GetCombatState();
     if (!state)
     {
-        Script_RaiseError_SEO("CombatState: null state");
+        Script_RaiseError_SEO(msgNotWeapon);
         return 1.0f;
     }
     if (!target)
     {
-        Script_RaiseError_SEO("CombatState: null target");
+        Script_RaiseError_SEO(msgNoTarget);
         return 1.0f;
     }
     return CombatState_EvalTarget_SEO(state, target);
 }
 
-static __forceinline f32 ServerCombatState_Eval_SEO(IServerStateOwner_SEO* ent, void* target)
+static __forceinline f32 ServerCombatState_Eval_SEO(IServerStateOwner_SEO* ent, void* target, const char* msgNoEnt, const char* msgNotWeapon, const char* msgNoTarget)
 {
     if (!ent)
     {
-        Script_RaiseError_SEO("CombatState: null entity");
+        Script_RaiseError_SEO(msgNoEnt);
         return 1.0f;
     }
     void* state = ent->GetCombatState();
     if (!state)
     {
-        Script_RaiseError_SEO("CombatState: null state");
+        Script_RaiseError_SEO(msgNotWeapon);
         return 1.0f;
     }
     if (!target)
     {
-        Script_RaiseError_SEO("CombatState: null target");
+        Script_RaiseError_SEO(msgNoTarget);
         return 1.0f;
     }
     return CombatState_EvalTarget_SEO(state, target);
@@ -218,23 +218,43 @@ static __forceinline f32 ServerCombatState_Eval_SEO(IServerStateOwner_SEO* ent, 
 // @decomp va=0x1409f2e90 symbol=ClientCombatState_EvalA status=cleaned name=ClientCombatState_EvalA subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE f32 ClientCombatState_EvalA(IClientStateOwner_SEO* ent, void* target)
 {
-    return ClientCombatState_Eval_SEO(ent, target);
+    return ClientCombatState_Eval_SEO(
+        ent,
+        target,
+        "SmartAmmo_GetTargetMaxLocks: Weapon given is not an entity\n",
+        "SmartAmmo_GetTargetMaxLocks: Weapon given is not a WeaponX\n",
+        "SmartAmmo_GetTargetMaxLocks: Target given is not an entity\n");
 }
 
 // @decomp va=0x1409f35d0 symbol=ClientCombatState_EvalB status=cleaned name=ClientCombatState_EvalB subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE f32 ClientCombatState_EvalB(IClientStateOwner_SEO* ent, void* target)
 {
-    return ClientCombatState_Eval_SEO(ent, target);
+    return ClientCombatState_Eval_SEO(
+        ent,
+        target,
+        "SmartAmmo_GetTargetingTime: Weapon given is not an entity\n",
+        "SmartAmmo_GetTargetingTime: Weapon given is not a WeaponX\n",
+        "SmartAmmo_GetTargetingTimeRange: Target given is not an entity\n");
 }
 
 // @decomp va=0x140fb5870 symbol=ServerCombatState_EvalA status=cleaned name=ServerCombatState_EvalA subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE f32 ServerCombatState_EvalA(IServerStateOwner_SEO* ent, void* target)
 {
-    return ServerCombatState_Eval_SEO(ent, target);
+    return ServerCombatState_Eval_SEO(
+        ent,
+        target,
+        "SmartAmmo_GetTargetMaxLocks: Weapon given is not an entity\n",
+        "SmartAmmo_GetTargetMaxLocks: Weapon given is not a WeaponX\n",
+        "SmartAmmo_GetTargetMaxLocks: Target given is not an entity\n");
 }
 
 // @decomp va=0x140fb5fd0 symbol=ServerCombatState_EvalB status=cleaned name=ServerCombatState_EvalB subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE f32 ServerCombatState_EvalB(IServerStateOwner_SEO* ent, void* target)
 {
-    return ServerCombatState_Eval_SEO(ent, target);
+    return ServerCombatState_Eval_SEO(
+        ent,
+        target,
+        "SmartAmmo_GetTargetingTime: Weapon given is not an entity\n",
+        "SmartAmmo_GetTargetingTime: Weapon given is not a WeaponX\n",
+        "SmartAmmo_GetTargetingTimeRange: Target given is not an entity\n");
 }

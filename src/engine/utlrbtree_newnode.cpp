@@ -1,3 +1,5 @@
+// Source Engine: CUtlRBTree<u64, u16>::NewNode pool growth and free-list allocation helpers.
+
 #include "tier0/platform.h"
 
 namespace TreeStorage
@@ -77,7 +79,7 @@ using namespace TreeStorage;
 extern "C" int g_GrowFailures_1696A9DBC;
 extern "C" int g_IndexFailures_1696A9DC4;
 
-// @decomp va=0x1402acad0 symbol=TreeNewNode_1402ACAD0 status=matched name=sub_1402acad0 subsys=engine_core
+// @decomp va=0x1402acad0 symbol=TreeNewNode_1402ACAD0 status=cleaned name=TreeNewNode_1402ACAD0 subsys=engine_core
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_1402ACAD0(Tree* __restrict tree)
 {
     u16 index;
@@ -116,7 +118,7 @@ extern "C" DECOMP_NOINLINE u16 TreeNewNode_1402ACAD0(Tree* __restrict tree)
 extern "C" int g_GrowFailures_1696A9DD0;
 extern "C" int g_IndexFailures_1696A9DC8;
 
-// @decomp va=0x1402b30b0 symbol=TreeNewNode_1402B30B0 status=matched name=sub_1402b30b0 subsys=engine_core
+// @decomp va=0x1402b30b0 symbol=TreeNewNode_1402B30B0 status=cleaned name=TreeNewNode_1402B30B0 subsys=engine_core
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_1402B30B0(Tree* __restrict tree)
 {
     u16 index;
@@ -155,7 +157,7 @@ extern "C" DECOMP_NOINLINE u16 TreeNewNode_1402B30B0(Tree* __restrict tree)
 extern "C" int g_GrowFailures_1696A9DD4;
 extern "C" int g_IndexFailures_1696A9DCC;
 
-// @decomp va=0x1402b32c0 symbol=TreeNewNode_1402B32C0 status=matched name=sub_1402b32c0 subsys=engine_core
+// @decomp va=0x1402b32c0 symbol=TreeNewNode_1402B32C0 status=cleaned name=TreeNewNode_1402B32C0 subsys=engine_core
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_1402B32C0(Tree* __restrict tree)
 {
     u16 index;

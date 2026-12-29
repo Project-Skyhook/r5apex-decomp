@@ -1,3 +1,4 @@
+// Server script bindings querying hull bounds and AI network counts.
 #include "game/shared/script_vector_getters.h"
 
 using namespace ScriptVector;
@@ -14,7 +15,7 @@ extern "C" Position g_zero_167215060;
 extern "C" u8* g_network_14D4ECF30;
 extern "C" void Error_1408DDB70(const char*, ...);
 
-// @decomp va=0x140d25220 symbol=SQ_HullMaxs_140D25220 status=matched name=sub_140d25220 subsys=server_and_world
+// @decomp va=0x140d25220 symbol=SQ_HullMaxs_140D25220 status=cleaned name=SQ_HullMaxs subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_HullMaxs_140D25220(VM* vm)
 {
     int index = IntegerArg(vm->args[1]);
@@ -29,7 +30,7 @@ extern "C" DECOMP_NOINLINE int SQ_HullMaxs_140D25220(VM* vm)
     return PushVectorResult(vm, &point);
 }
 
-// @decomp va=0x140d25320 symbol=SQ_HullMins_140D25320 status=matched name=sub_140d25320 subsys=server_and_world
+// @decomp va=0x140d25320 symbol=SQ_HullMins_140D25320 status=cleaned name=SQ_HullMins subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_HullMins_140D25320(VM* vm)
 {
     int index = IntegerArg(vm->args[1]);
@@ -44,7 +45,7 @@ extern "C" DECOMP_NOINLINE int SQ_HullMins_140D25320(VM* vm)
     return PushVectorResult(vm, &point);
 }
 
-// @decomp va=0x140d25600 symbol=SQ_AINetworkCount_140D25600 status=matched name=sub_140d25600 subsys=server_and_world
+// @decomp va=0x140d25600 symbol=SQ_AINetworkCount_140D25600 status=cleaned name=SQ_AINetworkCount_140D25600 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_AINetworkCount_140D25600(VM* vm)
 {
     int count;
@@ -62,7 +63,7 @@ extern "C" DECOMP_NOINLINE int SQ_AINetworkCount_140D25600(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140d257b0 symbol=SQ_AINetworkCount_140D257B0 status=matched name=sub_140d257b0 subsys=server_and_world
+// @decomp va=0x140d257b0 symbol=SQ_AINetworkCount_140D257B0 status=cleaned name=SQ_AINetworkCount_140D257B0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_AINetworkCount_140D257B0(VM* vm)
 {
     int count;

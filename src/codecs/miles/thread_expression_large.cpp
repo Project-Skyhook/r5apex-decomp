@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script compiler: threads AST expressions for codegen.
 #include <new>
 #include "tier0/platform.h"
 
@@ -34,7 +35,7 @@ extern "C" const char ExpectedCall_1415B7FF0[], NestedThread_1415B7FB8[];
 extern "C" __declspec(noreturn) void Error_141068FB0(Parser*, const char*, ...);
 }
 
-// @decomp va=0x141077be0 symbol=Miles_ThreadExpression_141077BE0 status=matched name=SQCompiler::ThreadExpr_Internal subsys=audio_and_miles
+// @decomp va=0x141077be0 symbol=Miles_ThreadExpression_141077BE0 status=cleaned name=SQCompiler::ThreadExpr_Internal subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Node* Miles_ThreadExpression_141077BE0(Parser* parser, int mode, Node* argument)
 {
     Node* thread = NewNode_141087610(parser->arena, 12, 2);

@@ -1,3 +1,4 @@
+// Source Engine filesystem/input layer: tears down the IME text store interface.
 #include "tier0/platform.h"
 
 namespace
@@ -60,7 +61,7 @@ extern const char SourceInterface_141357110[];
 extern const char ElementManager_141357010[];
 }
 
-// @decomp va=0x14039d8a0 symbol=DeinitIme_14039D8A0 status=matched name=ImeTextStore::Deinit subsys=files_and_rpak
+// @decomp va=0x14039d8a0 symbol=DeinitIme_14039D8A0 status=cleaned name=ImeTextStore::Deinit subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void DeinitIme_14039D8A0(Store* store)
 {
     Source* source;

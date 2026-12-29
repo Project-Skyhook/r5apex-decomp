@@ -1,3 +1,5 @@
+// Source Engine: Thread-safe reset of the 128-entry engine record pool under critical section.
+
 #include "tier0/platform.h"
 #include <windows.h>
 
@@ -16,7 +18,7 @@ extern "C" int g_RecordHead_16069273C;
 extern "C" bool g_RecordsReady_160692738;
 extern "C" EngineRecord g_Records_16068CCC0[128];
 
-// @decomp va=0x140246800 symbol=ResetRecords_140246800 status=matched name=sub_140246800 subsys=engine_core
+// @decomp va=0x140246800 symbol=ResetRecords_140246800 status=cleaned name=ResetRecords_140246800 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ResetRecords_140246800()
 {
     EnterCriticalSection(&g_RecordLock_160692708);

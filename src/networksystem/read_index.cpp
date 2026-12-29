@@ -1,3 +1,4 @@
+// Source Engine networksystem: reads indexed network message field from bitstream.
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -67,7 +68,7 @@ struct MessageReader
 
 struct ReadIndex_140350FB0 { int value; };
 
-// @decomp va=0x140350fb0 symbol=ReadIndex_140350FB0_Read status=matched name=sub_140350fb0 subsys=network
+// @decomp va=0x140350fb0 symbol=ReadIndex_140350FB0_Read status=cleaned name=NetMsg::ReadIndex subsys=network
 extern "C" DECOMP_NOINLINE bool ReadIndex_140350FB0_Read(ReadIndex_140350FB0* __restrict msg, MessageReader* reader)
 {
     msg->value = reader->Read(7);

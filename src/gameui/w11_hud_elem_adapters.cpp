@@ -137,7 +137,7 @@ static __forceinline s32 HudElemFlagAdapter(SQVM* vm)
     s32 ret;
     if (!elem)
     {
-        SQ_LogError_hma("HUD element adapter: invalid instance");
+        SQ_LogError_hma("First parameter is not a hud element");
         ret = -1;
     }
     else
@@ -162,7 +162,7 @@ static __forceinline s32 HudElemAdapter(SQVM* vm)
     s32 ret;
     if (!elem)
     {
-        SQ_LogError_hma("HUD element adapter: invalid instance");
+        SQ_LogError_hma("First parameter is not a hud element");
         ret = -1;
     }
     else

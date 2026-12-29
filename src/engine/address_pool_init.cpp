@@ -1,3 +1,5 @@
+// Source Engine: Initializes the 128-slot engine network address pool and critical section.
+
 #include "tier0/platform.h"
 #include <utility>
 #include <cstring>
@@ -46,7 +48,7 @@ static FORCEINLINE void ResetBatch(EngineAddressSlot* slots, std::index_sequence
     int unused[] = { (ResetSlot(slots[I]), 0)... };
 }
 
-// @decomp va=0x1402459c0 symbol=EngineAddressPool_Init status=matched name=sub_1402459c0 subsys=engine_core
+// @decomp va=0x1402459c0 symbol=EngineAddressPool_Init status=cleaned name=EngineAddressPool_Init subsys=engine_core
 extern "C" DECOMP_NOINLINE AddressPool* EngineAddressPool_Init()
 {
     // Walk sixteen addresses per batch, using the port field as the cursor.

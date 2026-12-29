@@ -1,3 +1,5 @@
+// Source Engine: Deserializes typed property variants from a packed byte buffer.
+
 #include "tier0/platform.h"
 
 namespace
@@ -29,7 +31,7 @@ struct Buffer
 };
 }
 
-// @decomp va=0x14021b0e0 symbol=ReadStoredProperty_14021B0E0 status=matched name=sub_14021b0e0 subsys=engine_core
+// @decomp va=0x14021b0e0 symbol=ReadStoredProperty_14021B0E0 status=cleaned name=ReadStoredProperty_14021B0E0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ReadStoredProperty_14021B0E0(Buffer* __restrict buffer, Variant* value, bool compact, int bits)
 {
     switch (value->type)

@@ -1,3 +1,4 @@
+// Source Engine codecs/miles script VM: finalizes SQClass layout and inheritance tables.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -45,7 +46,7 @@ static FORCEINLINE void Clear(Value& slot)
 }
 }
 
-// @decomp va=0x141067c10 symbol=Miles_FinalizeClass_141067C10 status=matched name=SQClass::Finalize subsys=audio_and_miles
+// @decomp va=0x141067c10 symbol=Miles_FinalizeClass_141067C10 status=cleaned name=SQClass::Finalize subsys=audio_and_miles
 extern "C" __declspec(noinline) void Miles_FinalizeClass_141067C10(ScriptClass* self)
 {
     if (NullValue_142348B20.type & 0x08000000)

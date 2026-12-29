@@ -1,3 +1,5 @@
+// Source Engine: Active playlist mode selection and gamemode map count queries from KeyValues.
+
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -80,7 +82,7 @@ static FORCEINLINE const char* ModeName(KeyValues* key)
     return "";
 }
 
-// @decomp va=0x1402792b0 symbol=SelectPlaylistMode_1402792B0 status=matched name=sub_1402792b0 subsys=engine_core
+// @decomp va=0x1402792b0 symbol=SelectPlaylistMode_1402792B0 status=cleaned name=SelectPlaylistMode_1402792B0 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool SelectPlaylistMode_1402792B0()
 {
     if (!g_name_14B383100[0] || strlen(g_name_14B383100) < 1 || !SelectPlaylist_1402790C0(g_name_14B383100))
@@ -92,7 +94,7 @@ extern "C" DECOMP_NOINLINE bool SelectPlaylistMode_1402792B0()
     return true;
 }
 
-// @decomp va=0x140279800 symbol=PlaylistMapCount_140279800 status=matched name=sub_140279800 subsys=engine_core
+// @decomp va=0x140279800 symbol=PlaylistMapCount_140279800 status=cleaned name=PlaylistMapCount_140279800 subsys=engine_core
 extern "C" DECOMP_NOINLINE u8 PlaylistMapCount_140279800(KeyValues* playlist)
 {
     auto* modes = FindKey_1404744E0(playlist, "gamemodesWithAncestor", false);

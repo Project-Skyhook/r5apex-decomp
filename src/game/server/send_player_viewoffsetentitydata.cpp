@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Server SendTable serializer initialization for DT_Player_ViewOffsetEntityData.
 #include "tier0/platform.h"
 
 namespace Send_DT_Player_ViewOffsetEntityData
@@ -117,7 +118,7 @@ extern "C" Table SendTable_1427ABEF0;
 }
 using namespace Send_DT_Player_ViewOffsetEntityData;
 
-// @decomp va=0x140dcab30 symbol=SendInit_DT_Player_ViewOffsetEntityData status=matched name=sub_140dcab30 subsys=server_and_world
+// @decomp va=0x140dcab30 symbol=SendInit_DT_Player_ViewOffsetEntityData status=cleaned name=DT_Player_ViewOffsetEntityData::SendInit subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_Player_ViewOffsetEntityData()
 {
     static Property props[] = {

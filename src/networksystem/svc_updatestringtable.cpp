@@ -1,3 +1,4 @@
+// Source Engine networksystem: SVC_UpdateStringTable bitstream deserialization (ReadFromBuffer).
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -101,7 +102,7 @@ struct SVC_UpdateStringTable
     MessageReader payload;
 };
 
-// @decomp va=0x1403594d0 symbol=SVC_UpdateStringTable_Read status=matched name=SVC_UpdateStringTable::vfunc_4 subsys=network
+// @decomp va=0x1403594d0 symbol=SVC_UpdateStringTable_Read status=cleaned name=SVC_UpdateStringTable::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool SVC_UpdateStringTable_Read(SVC_UpdateStringTable* msg, MessageReader* reader)
 {
     int width = 0;

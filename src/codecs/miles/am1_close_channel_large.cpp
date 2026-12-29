@@ -63,7 +63,7 @@ struct Mixer
     Value endObject;
 };
 
-extern "C" void RemoveChild_14104A530(VM*, Mixer*, Channel*);
+extern "C" void SQThread_MoveToPool(void*, Mixer*, Channel*);
 extern "C" void Miles_RecycleChannel_14104A5B0(VM*, Mixer*, Channel*);
 extern "C" void FinalizeChannel_14104BAE0(VM*, Mixer*, Channel*);
 
@@ -131,7 +131,7 @@ extern "C" DECOMP_NOINLINE void Miles_CloseChannel_14104B940(VM* vm, Mixer* mixe
                 Unlink(waiting);
                 waiting->owner = nullptr;
             }
-            RemoveChild_14104A530(vm, mixer, waiting);
+            SQThread_MoveToPool(vm, mixer, waiting);
         }
         else
         {
@@ -174,3 +174,5 @@ extern "C" DECOMP_NOINLINE void Miles_CloseChannel_14104B940(VM* vm, Mixer* mixe
     mixer->free.next = channel;
     channel->next->previous = channel;
 }
+
+

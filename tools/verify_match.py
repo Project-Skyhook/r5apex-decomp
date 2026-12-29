@@ -18,7 +18,10 @@ Compiler discovery order:
 from __future__ import annotations
 
 import argparse
+import bisect
+import collections
 import concurrent.futures
+import difflib
 import functools
 import hashlib
 import json
@@ -150,8 +153,11 @@ def parse_directives(cpp_path: Path) -> tuple[list[str], list[str], bool, list[d
     return extra_flags, remove_flags, use_ltcg, funcs
 
 
+_LTCG_DATA_STUB_STRIDE = 0x10000  # 64 KB per synthetic data stub to avoid addend overlap
+
+
 def _make_stub_coff(syms: list[str], out_path: Path) -> None:
-    """Write a minimal native AMD64 COFF .obj with .text (code) and .data (data) stubs for LTCG."""
+    """Write a minimal native AMD64 COFF .obj with .text (code) and .bss (spaced data) stubs for LTCG."""
     code_syms: list[str] = []
     data_syms: list[str] = []
     for s in syms:
@@ -161,7 +167,7 @@ def _make_stub_coff(syms: list[str], out_path: Path) -> None:
             code_syms.append(s)
 
     text_data = b"\xC3" * (16 * max(1, len(code_syms)))
-    data_bytes = b"\x00" * (16 * max(1, len(data_syms)))
+    bss_size = _LTCG_DATA_STUB_STRIDE * max(1, len(data_syms))
     strtab = bytearray(4)
     sym_recs = bytearray()
 
@@ -178,18 +184,18 @@ def _make_stub_coff(syms: list[str], out_path: Path) -> None:
     for idx, s in enumerate(code_syms):
         _add_sym(s, idx * 16, 1)
     for idx, s in enumerate(data_syms):
-        _add_sym(s, idx * 16, 2)
+        _add_sym(s, idx * _LTCG_DATA_STUB_STRIDE, 2)
 
     struct.pack_into("<I", strtab, 0, len(strtab))
     raw_ptr_text = 20 + 2 * 40
-    raw_ptr_data = raw_ptr_text + len(text_data)
-    sym_ptr = raw_ptr_data + len(data_bytes)
+    sym_ptr = raw_ptr_text + len(text_data)
     total_syms = len(code_syms) + len(data_syms)
 
     hdr = struct.pack("<HHIIIHH", 0x8664, 2, 0, sym_ptr, total_syms, 0, 0)
     sec_text = b".text\x00\x00\x00" + struct.pack("<IIIIIIHHI", 0, 0, len(text_data), raw_ptr_text, 0, 0, 0, 0, 0x60000020)
-    sec_data = b".data\x00\x00\x00" + struct.pack("<IIIIIIHHI", 0, 0, len(data_bytes), raw_ptr_data, 0, 0, 0, 0, 0xC0000040)
-    out_path.write_bytes(hdr + sec_text + sec_data + text_data + data_bytes + sym_recs + strtab)
+    # Use uninitialized .bss (PointerToRawData=0) so 64 KB spacing per data stub costs 0 disk bytes
+    sec_bss = b".bss\x00\x00\x00\x00" + struct.pack("<IIIIIIHHI", 0, 0, bss_size, 0, 0, 0, 0, 0, 0xC0000080)
+    out_path.write_bytes(hdr + sec_text + sec_bss + text_data + sym_recs + strtab)
 
 
 def _extract_unresolved_symbols(link_out: str) -> list[str]:
@@ -315,23 +321,73 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
         root_cache[begin_rva] = cur
         return cur
 
-    # Parse linker .map for both code symbol boundaries and .rdata constant symbol names
+    # Parse linker .map for code boundaries, .rdata constant symbols, and stub-aware addend resolution
     map_code_rvas: list[int] = []
     map_sym_by_rva: dict[int, str] = {}
+    map_stub_rvas: set[int] = set()
+    map_sorted_entries: list[tuple[int, int, str, bool]] = []  # (rva, sec_idx, sym_name, is_stub)
     if map_path.exists():
         img_base = pe.OPTIONAL_HEADER.ImageBase
         for line in map_path.read_text(encoding="utf-8", errors="ignore").splitlines():
-            m = re.match(r"^\s*([0-9a-fA-F]{4}):[0-9a-fA-F]+\s+(\S+)\s+([0-9a-fA-F]{8,16})\s+", line)
+            m = re.match(r"^\s*([0-9a-fA-F]{4}):[0-9a-fA-F]+\s+(\S+)\s+([0-9a-fA-F]{8,16})\s+(.*)$", line)
             if m:
                 sec_idx = int(m.group(1), 16)
                 sym_name = m.group(2)
                 addr = int(m.group(3), 16)
+                tail = m.group(4)
+                is_stub = ".ltcg_stubs.obj" in tail
                 rva = addr - img_base
                 if rva > 0:
                     map_sym_by_rva[rva] = sym_name
+                    if is_stub:
+                        map_stub_rvas.add(rva)
+                    map_sorted_entries.append((rva, sec_idx, sym_name, is_stub))
                     if sec_idx == 1:
                         map_code_rvas.append(rva)
         map_code_rvas = sorted(set(map_code_rvas))
+        map_sorted_entries.sort(key=lambda x: x[0])
+    map_sorted_rvas = [e[0] for e in map_sorted_entries]
+
+    def _sec_index_for_rva(rva_val: int) -> int:
+        for idx_s, s in enumerate(pe.sections, start=1):
+            if s.VirtualAddress <= rva_val < s.VirtualAddress + max(s.Misc_VirtualSize, s.SizeOfRawData):
+                return idx_s
+        return 0
+
+    def _resolve_map_symbol(target_rva: int, default_prefix: str) -> tuple[str, bool, bool]:
+        """
+        Resolve target_rva to (symbol_or_sym_plus_addend, is_stub, stub_overlap).
+        Accounts for addends into synthetic data stubs and detects overlapping stub ranges.
+        """
+        if target_rva in map_sym_by_rva:
+            is_s = target_rva in map_stub_rvas
+            # Check if a preceding stub sits closer than _LTCG_DATA_STUB_STRIDE (legacy overlap)
+            overlap = False
+            if is_s:
+                pos = bisect.bisect_left(map_sorted_rvas, target_rva)
+                if pos > 0:
+                    p_rva, p_sec, _p_name, p_stub = map_sorted_entries[pos - 1]
+                    if p_stub and p_sec == map_sorted_entries[pos][1] and (target_rva - p_rva) < 0x100:
+                        overlap = True
+            return map_sym_by_rva[target_rva], is_s, overlap
+
+        t_sec = _sec_index_for_rva(target_rva)
+        pos = bisect.bisect_right(map_sorted_rvas, target_rva) - 1
+        if pos >= 0:
+            s_rva, s_sec, s_name, s_stub = map_sorted_entries[pos]
+            if s_sec == t_sec and s_rva <= target_rva:
+                addend = target_rva - s_rva
+                # For spaced synthetic data stubs, addends within stride belong unambiguously to s_name
+                if s_stub:
+                    overlap = False
+                    if pos + 1 < len(map_sorted_entries):
+                        n_rva, n_sec, _n_name, n_stub = map_sorted_entries[pos + 1]
+                        if n_stub and n_sec == s_sec and (n_rva - s_rva) < 0x100:
+                            overlap = True
+                    return f"{s_name}+0x{addend:x}", True, overlap
+                if addend <= 0x10000:
+                    return f"{s_name}+0x{addend:x}", False, False
+        return f"{default_prefix}_{target_rva:x}", False, False
 
     text_sec = next((s for s in pe.sections if s.Name.rstrip(b"\x00").startswith(b".text")), None)
     text_end = (text_sec.VirtualAddress + text_sec.Misc_VirtualSize) if text_sec else 0
@@ -407,16 +463,16 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
                 target_rva = (ins.address + ins.size + disp) & 0xFFFFFFFF
                 rip_adj = ins.size - (ins.disp_offset + 4)
 
-                sym_name = map_sym_by_rva.get(target_rva, f"rva_{target_rva:x}")
+                sym_name, is_stub, stub_overlap = _resolve_map_symbol(target_rva, "rva")
                 const_bytes = None
-                in_rdata = any(
+                in_rdata = (not is_stub) and any(
                     ds.VirtualAddress <= target_rva < ds.VirtualAddress + ds.Misc_VirtualSize
                     for ds in rdata_secs
                 )
-                in_init_data = in_rdata or any(
+                in_init_data = in_rdata or ((not is_stub) and any(
                     ds.VirtualAddress <= target_rva < ds.VirtualAddress + ds.Misc_VirtualSize
                     for ds in all_init_data_secs
-                )
+                ))
                 if in_init_data:
                     const_bytes = pe.get_data(target_rva, 16)
 
@@ -444,6 +500,8 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
                     "const_bytes": const_bytes,
                     "verify_const": is_fp_const,
                     "check_len": check_len,
+                    "is_stub": is_stub,
+                    "stub_overlap": stub_overlap,
                 })
 
             # Mask external CALL / JMP rel32 displacements
@@ -454,12 +512,15 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
                     rel_off = ins_off + 1
                     for bi in range(rel_off, min(rel_off + 4, len(mask))):
                         mask[bi] = 1
+                    call_sym, call_is_stub, call_overlap = _resolve_map_symbol(target_rva, "call")
                     fn_relocs.append({
                         "offset": rel_off,
                         "size": 4,
                         "type": 4,
-                        "target": map_sym_by_rva.get(target_rva, f"call_{target_rva:x}"),
+                        "target": call_sym,
                         "const_bytes": None,
+                        "is_stub": call_is_stub,
+                        "stub_overlap": call_overlap,
                     })
 
         result[name] = {
@@ -677,6 +738,173 @@ def compare_bytes(
     }
 
 
+_REG_CANON_MAP = {
+    "al": "rax", "ah": "rax", "ax": "rax", "eax": "rax", "rax": "rax",
+    "bl": "rbx", "bh": "rbx", "bx": "rbx", "ebx": "rbx", "rbx": "rbx",
+    "cl": "rcx", "ch": "rcx", "cx": "rcx", "ecx": "rcx", "rcx": "rcx",
+    "dl": "rdx", "dh": "rdx", "dx": "rdx", "edx": "rdx", "rdx": "rdx",
+    "sil": "rsi", "si": "rsi", "esi": "rsi", "rsi": "rsi",
+    "dil": "rdi", "di": "rdi", "edi": "rdi", "rdi": "rdi",
+    "bpl": "rbp", "bp": "rbp", "ebp": "rbp", "rbp": "rbp",
+    "spl": "rsp", "sp": "rsp", "esp": "rsp", "rsp": "rsp",
+}
+for _rn in range(8, 16):
+    _base = f"r{_rn}"
+    for _suf in ("", "d", "w", "b"):
+        _REG_CANON_MAP[f"{_base}{_suf}"] = _base
+
+
+def _canon_reg(name: str) -> str:
+    if not name:
+        return ""
+    if name in _REG_CANON_MAP:
+        return _REG_CANON_MAP[name]
+    if name.startswith(("xmm", "ymm", "zmm")):
+        return "xmm" + name[3:]
+    return name
+
+
+def diagnose_mismatch(va: int, target: bytes, compiled: bytes, reloc_mask: bytes | None = None) -> dict:
+    """
+    Purely diagnostic analysis of non-exact x64 functions:
+      - reg_perms: consistent register allocation permutations (e.g. rcx<->rdx)
+      - swapped_sib: [base + index*1 + disp] vs [index + base*1 + disp]
+      - stack_shifts: [rsp+X] / [rbp+X] displacement deltas
+      - sched_windows: reordered 2..8 instruction windows with identical normalized multisets
+    Does NOT affect strict byte-for-byte exactness acceptance.
+    """
+    from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RBP, X86_REG_RIP, X86_REG_RSP
+
+    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    md.detail = True
+    t_ins = list(md.disasm(target, va))
+    c_ins = list(md.disasm(compiled, va))
+
+    def _shape_token(ins) -> str:
+        parts = []
+        for op in ins.operands:
+            if op.type == X86_OP_REG:
+                r = op.reg
+                parts.append("sp" if r in (X86_REG_RSP, X86_REG_RBP) else f"r{op.size}")
+            elif op.type == X86_OP_MEM:
+                if op.mem.base == X86_REG_RIP:
+                    parts.append(f"rip{op.size}")
+                elif op.mem.base in (X86_REG_RSP, X86_REG_RBP):
+                    parts.append(f"spmem{op.size}")
+                else:
+                    parts.append(f"m{op.size}")
+            elif op.type == X86_OP_IMM:
+                parts.append("rel" if ins.mnemonic.startswith(("j", "call")) else "imm")
+        return f"{ins.mnemonic}({','.join(parts)})"
+
+    t_shapes = [_shape_token(i) for i in t_ins]
+    c_shapes = [_shape_token(i) for i in c_ins]
+
+    reg_pairs: collections.Counter[tuple[str, str]] = collections.Counter()
+    swapped_sib: list[int] = []
+    stack_shifts: collections.Counter[tuple[str, int]] = collections.Counter()
+    sched_windows: list[tuple[int, int]] = []  # (offset, window_len)
+
+    def _inspect_pair(ti, ci):
+        if ti.mnemonic != ci.mnemonic or len(ti.operands) != len(ci.operands):
+            return
+        if bytes(ti.bytes) == bytes(ci.bytes):
+            return
+        # Skip pure RIP-relative masked diffs
+        if (
+            reloc_mask is not None
+            and len(ti.bytes) == len(ci.bytes)
+            and ti.address - va >= 0
+            and (ti.address - va) + len(ti.bytes) <= len(reloc_mask)
+        ):
+            base_off = ti.address - va
+            if all(reloc_mask[base_off + k] or ti.bytes[k] == ci.bytes[k] for k in range(len(ti.bytes))):
+                return
+
+        for to, co in zip(ti.operands, ci.operands):
+            if to.type != co.type:
+                return
+            if to.type == X86_OP_REG:
+                tr = _canon_reg(ti.reg_name(to.reg))
+                cr = _canon_reg(ci.reg_name(co.reg))
+                if tr and cr and tr != cr:
+                    reg_pairs[(tr, cr)] += 1
+            elif to.type == X86_OP_MEM:
+                tb, ti_idx, ts, td = to.mem.base, to.mem.index, to.mem.scale, to.mem.disp
+                cb, ci_idx, cs, cd = co.mem.base, co.mem.index, co.mem.scale, co.mem.disp
+                if tb == X86_REG_RIP and cb == X86_REG_RIP:
+                    continue
+                # Swapped SIB: [base + index*1 + disp] vs [index + base*1 + disp]
+                if ts == 1 and cs == 1 and td == cd and ti_idx != 0 and ci_idx != 0:
+                    if _canon_reg(ti.reg_name(tb)) == _canon_reg(ci.reg_name(ci_idx)) and _canon_reg(ti.reg_name(ti_idx)) == _canon_reg(ci.reg_name(cb)):
+                        swapped_sib.append(ti.address - va)
+                        continue
+                # Stack-slot shift: [rsp+X] / [rbp+X]
+                if tb in (X86_REG_RSP, X86_REG_RBP) and tb == cb and ti_idx == ci_idx and td != cd:
+                    stack_shifts[(ti.reg_name(tb), cd - td)] += 1
+                    continue
+                # Base/index register permutation inside memory operand
+                if td == cd and ts == cs:
+                    if tb and cb:
+                        tbr, cbr = _canon_reg(ti.reg_name(tb)), _canon_reg(ci.reg_name(cb))
+                        if tbr != cbr:
+                            reg_pairs[(tbr, cbr)] += 1
+                    if ti_idx and ci_idx:
+                        tir, cir = _canon_reg(ti.reg_name(ti_idx)), _canon_reg(ci.reg_name(ci_idx))
+                        if tir != cir:
+                            reg_pairs[(tir, cir)] += 1
+
+    sm = difflib.SequenceMatcher(None, t_shapes, c_shapes, autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                _inspect_pair(t_ins[i1 + k], c_ins[j1 + k])
+        elif tag == "replace":
+            n_t, n_c = i2 - i1, j2 - j1
+            if n_t == n_c and 2 <= n_t <= 8:
+                if collections.Counter(t_shapes[i1:i2]) == collections.Counter(c_shapes[j1:j2]):
+                    sched_windows.append((t_ins[i1].address - va, n_t))
+                    continue
+            for k in range(min(n_t, n_c)):
+                _inspect_pair(t_ins[i1 + k], c_ins[j1 + k])
+
+    # Condense mutual swaps (a->b and b->a) and strong directional mappings
+    perm_labels: list[str] = []
+    used_pairs: set[tuple[str, str]] = set()
+    for (a, b), cnt in reg_pairs.most_common(12):
+        if (a, b) in used_pairs:
+            continue
+        rev = reg_pairs.get((b, a), 0)
+        if rev > 0:
+            perm_labels.append(f"{a}<->{b}({cnt + rev})")
+            used_pairs.add((a, b))
+            used_pairs.add((b, a))
+        elif cnt >= 2:
+            perm_labels.append(f"{a}->{b}({cnt})")
+            used_pairs.add((a, b))
+
+    summary_parts: list[str] = []
+    if perm_labels:
+        summary_parts.append("reg-perm: " + ", ".join(perm_labels[:5]))
+    if swapped_sib:
+        offs = ", ".join(f"+0x{o:x}" for o in swapped_sib[:5])
+        summary_parts.append(f"swapped-SIB: {len(swapped_sib)} ({offs})")
+    if stack_shifts:
+        sh = ", ".join(f"{r}{d:+x}({c})" for (r, d), c in stack_shifts.most_common(4))
+        summary_parts.append(f"stack-shift: {sh}")
+    if sched_windows:
+        sw = ", ".join(f"+0x{o:x}[{w}]" for o, w in sched_windows[:5])
+        summary_parts.append(f"ins-sched: {len(sched_windows)} windows ({sw})")
+
+    return {
+        "reg_perms": perm_labels,
+        "swapped_sib": swapped_sib,
+        "stack_shifts": dict(stack_shifts),
+        "sched_windows": sched_windows,
+        "summary": "; ".join(summary_parts),
+    }
+
+
 def format_asm_diff(va: int, target: bytes, compiled: bytes) -> str:
     md = Cs(CS_ARCH_X86, CS_MODE_64)
     t_ins = list(md.disasm(target, va))
@@ -846,6 +1074,15 @@ def main():
                             seen_mo.add(io)
                             mis_ins_offs.append(f"+0x{io:x}")
                     print(f"    first mismatching insns: {', '.join(mis_ins_offs[:6])}")
+                if not cmp_res["exact"]:
+                    diag = diagnose_mismatch(va, target_bytes, comp["bytes"], comp["reloc_mask"])
+                    if diag["summary"]:
+                        print(f"    diag: {diag['summary']}")
+                    if use_ltcg:
+                        overlaps = [r for r in comp["relocs"] if r.get("stub_overlap")]
+                        if overlaps:
+                            ov_desc = ", ".join(f"+0x{r['offset']:x}({r['target']})" for r in overlaps[:5])
+                            print(f"    ltcg stub-overlap relocs: {ov_desc}")
                 if cmp_res["const_mismatches"]:
                     print(f"    const mismatches: {cmp_res['const_mismatches']}")
             if not cmp_res["exact"] and args.verbose:

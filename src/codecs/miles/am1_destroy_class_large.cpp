@@ -62,7 +62,7 @@ extern "C" u64 Bytes_14D4F3900[];
 extern "C" u64 Total_14D4F38F8;
 extern "C" const void* ClassMethods_1415B6348[];
 extern "C" const void* RefCountedVtable_1414D5BC0[];
-extern "C" void FinalizeClass_141067C10(Class*);
+extern "C" void Miles_FinalizeClass_141067C10(Class*);
 
 static FORCEINLINE void Unlink(Class*& head, Class* self)
 {
@@ -124,7 +124,7 @@ extern "C" DECOMP_NOINLINE void Miles_DestroyClass_141067E10(Class* self)
         Unlink(self->state->head, self);
     }
 
-    FinalizeClass_141067C10(self);
+    Miles_FinalizeClass_141067C10(self);
     Release(self->name);
     Release(self->attributes);
     Purge(self->metadata);
@@ -139,3 +139,4 @@ extern "C" DECOMP_NOINLINE void Miles_DestroyClass_141067E10(Class* self)
         self->weakRef->target.object = nullptr;
     }
 }
+

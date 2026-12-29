@@ -56,7 +56,7 @@ extern "C" u64 Total_14D4F38F8;
 extern "C" void* ClassMethods_1415B6348[];
 extern "C" void InitMetadata_140B241F0(Array*, int, Value*);
 extern "C" void Miles_CopyPairs_141068890(Array*, const Array*);
-extern "C" void CopyMetadata_1410675E0(Array*, const Array*);
+extern "C" void Miles_CopyValues_1410675E0(Array*, const Array*);
 extern "C" RefCounted* CloneTable_140B36FF0(RefCounted*);
 extern "C" RefCounted* NewTable_140B1D370(State*, int, int);
 
@@ -106,7 +106,7 @@ extern "C" DECOMP_NOINLINE Class* Miles_NewClass_1410611A0(State* state, Class* 
     {
         Miles_CopyPairs_141068890(&result->defaults, &parent->defaults);
         Miles_CopyPairs_141068890(&result->methodsArray, &parent->methodsArray);
-        CopyMetadata_1410675E0(&result->metadata, &parent->metadata);
+        Miles_CopyValues_1410675E0(&result->metadata, &parent->metadata);
         ++result->parent->refs;
     }
 
@@ -124,3 +124,4 @@ extern "C" DECOMP_NOINLINE Class* Miles_NewClass_1410611A0(State* state, Class* 
     state->head = result;
     return result;
 }
+

@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Switches a weapon between activity states while honoring grace windows and finish callbacks.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -95,7 +96,7 @@ extern "C" int SelectActivity_14101ABA0(byte*, int);
 extern "C" bool TrySequence_140FF8F00(byte*, int);
 extern "C" void Clear_14101C950(byte*);
 
-// @decomp va=0x141008500 symbol=SwitchActivity_141008500 status=matched name=SwitchActivity subsys=weapons_and_combat
+// @decomp va=0x141008500 symbol=SwitchActivity_141008500 status=cleaned name=SwitchActivity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool SwitchActivity_141008500(byte* self)
 {
     byte* owner = Resolve(Field<unsigned>(self, 0x11f0));

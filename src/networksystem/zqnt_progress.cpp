@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
+// Reads Origin enumeration progress records under lock and reports error-level metrics.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -110,7 +111,7 @@ static DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right
 }
 }
 
-// @decomp va=0x1403308d0 symbol=ReadProgress_1403308D0 status=matched name=ReadProgress subsys=network
+// @decomp va=0x1403308d0 symbol=ReadProgress_1403308D0 status=cleaned name=ReadProgress subsys=network
 extern "C" DECOMP_NOINLINE int ReadProgress_1403308D0(void*, void* reader, size_t count, size_t, int)
 {
     EnterCriticalSection(&g_Lock_160697B30);

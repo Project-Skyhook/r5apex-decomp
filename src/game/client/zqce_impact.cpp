@@ -1,3 +1,4 @@
+// Squirrel binding dispatching client impact effects for a receiver entity and hit arguments.
 #include "vscript/script_instance.h"
 
 namespace
@@ -18,7 +19,7 @@ static FORCEINLINE Vector* ReadVector(Value& value)
 }
 }
 
-// @decomp va=0x1406a7900 symbol=ScriptDispatchImpactEffects_1406A7900 status=matched name=ScriptDispatchImpactEffects subsys=client_entities
+// @decomp va=0x1406a7900 symbol=ScriptDispatchImpactEffects_1406A7900 status=cleaned name=ScriptDispatchImpactEffects subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptDispatchImpactEffects_1406A7900(VM* vm)
 {
     void* self;

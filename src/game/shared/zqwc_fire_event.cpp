@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Resolves muzzle attachment position and angles, consumes ammo, and triggers a weapon fire event.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -152,7 +153,7 @@ extern "C" int DispatchEvent_14100B230(byte*, Event*);
 extern "C" int AmmoType_14101DA20(byte*);
 extern "C" void ConsumePool_14101DC30(byte*, int, int);
 
-// @decomp va=0x14100abe0 symbol=FireEvent_14100ABE0 status=matched name=FireEvent subsys=weapons_and_combat
+// @decomp va=0x14100abe0 symbol=FireEvent_14100ABE0 status=cleaned name=FireEvent subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool FireEvent_14100ABE0(byte* self, int method)
 {
     byte* player = Resolve(Field<unsigned>(self, 0x11f0));

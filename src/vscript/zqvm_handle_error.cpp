@@ -1,3 +1,4 @@
+// Preserves the active Squirrel VM error, unwinds call frames, and dispatches error handling.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -113,7 +114,7 @@ static FORCEINLINE void Assign(Object& dest, const Object& source, const Holder&
 }
 }
 
-// @decomp va=0x1410a0830 symbol=HandleError_1410A0830 status=matched name=SQVM::HandleError subsys=squirrel_vm
+// @decomp va=0x1410a0830 symbol=HandleError_1410A0830 status=cleaned name=SQVM::HandleError subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool HandleError_1410A0830(VM* vm, int* active, int raise)
 {
     // Keep the original error alive while the VM unwinds frames.

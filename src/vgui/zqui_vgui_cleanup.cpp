@@ -1,3 +1,4 @@
+// Destroys CVGui by deleting its critical section and purging callback, entry, and map storage.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -80,7 +81,7 @@ extern "C" void ClearState_140527AE0(void*);
 extern "C" byte Methods_141398CF8[], BaseMethods_141324A78[];
 }
 
-// @decomp va=0x140527c00 symbol=CVGui_Destroy_140527C00 status=matched name=CVGui_Dtor subsys=vgui_and_input
+// @decomp va=0x140527c00 symbol=CVGui_Destroy_140527C00 status=cleaned name=CVGui_Dtor subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void CVGui_Destroy_140527C00(CVGui* self)
 {
     self->table = Methods_141398CF8;

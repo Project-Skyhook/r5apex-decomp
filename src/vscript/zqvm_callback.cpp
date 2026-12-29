@@ -1,3 +1,4 @@
+// Invokes the Squirrel VM error handler closure or native callback unless already reporting.
 #include <new>
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -89,7 +90,7 @@ extern "C" bool Call_1410A2540(VM*, Object&, int, u32, ObjectPtr&, int, u32);
 extern "C" bool Execute_14109D460(VM*, Object&, u32, int, u32, ObjectPtr&, int, int);
 }
 
-// @decomp va=0x1410a0e20 symbol=CallErrorHandler_1410A0E20 status=matched name=SQVM::CallErrorHandler subsys=squirrel_vm
+// @decomp va=0x1410a0e20 symbol=CallErrorHandler_1410A0E20 status=cleaned name=SQVM::CallErrorHandler subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void CallErrorHandler_1410A0E20(VM* vm, const Object& error)
 {
     if (vm->reporting && *vm->reporting)

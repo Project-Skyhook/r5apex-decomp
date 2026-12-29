@@ -1,3 +1,4 @@
+// Destroys a VGUI SectionedListPanel, purging item/column lists and calling the base Panel destructor.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -41,7 +42,7 @@ extern "C" void ClearColumns_1404EC190(List*);
 extern "C" void Panel_Destroy_1404C3050(SectionedListPanel*);
 }
 
-// @decomp va=0x1404e8530 symbol=SectionedListPanel_Destroy_1404E8530 status=matched name=SectionedListPanel_Dtor subsys=vgui_and_input
+// @decomp va=0x1404e8530 symbol=SectionedListPanel_Destroy_1404E8530 status=cleaned name=SectionedListPanel_Dtor subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void SectionedListPanel_Destroy_1404E8530(SectionedListPanel* self)
 {
     self->methods = &Methods_14138C548;

@@ -78,7 +78,7 @@ static FORCEINLINE bool IsPlayer(byte* entity)
     return (*reinterpret_cast<Query**>(entity))[0x2e8/8](entity);
 }
 
-// @decomp va=0x140c5b430 symbol=PlayersEx_140C5B430 status=matched name=sub_140c5b430 subsys=server_and_world
+// @decomp va=0x140c5b430 symbol=PlayersEx_140C5B430 status=cleaned name=Script_GetPlayerArrayEx subsys=server_and_world
 extern "C" DECOMP_NOINLINE int PlayersEx_140C5B430(VM* vm)
 {
     const char* name = nullptr;

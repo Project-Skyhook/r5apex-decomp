@@ -1,3 +1,4 @@
+// Installs method tables on the global touch, table, and link hash structures.
 #include "tier0/platform.h"
 
 namespace
@@ -100,7 +101,7 @@ static FORCEINLINE void Install(Table<T>*& slot, void* methods)
 }
 }
 
-// @decomp va=0x140bcbf90 symbol=InitLinkTables_140BCBF90 status=matched name=InitLinkTables subsys=particles
+// @decomp va=0x140bcbf90 symbol=InitLinkTables_140BCBF90 status=cleaned name=InitLinkTables subsys=particles
 extern "C" DECOMP_NOINLINE void InitLinkTables_140BCBF90()
 {
     Install(g_Touch_14238DC90, &g_TouchMethods_1414EAA40);

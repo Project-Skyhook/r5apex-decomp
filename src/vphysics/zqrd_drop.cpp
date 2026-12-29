@@ -1,3 +1,4 @@
+// Qhull: checks whether a facet shares no ridges with a neighbor and drops the neighbor link.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -142,7 +143,7 @@ __forceinline void TestFacet(Facet* f)
 }
 }
 
-// @decomp va=0x140575d90 symbol=qh_maydropneighbor status=matched name=qh_maydropneighbor subsys=physics
+// @decomp va=0x140575d90 symbol=qh_maydropneighbor status=cleaned name=qh_maydropneighbor subsys=physics
 extern "C" DECOMP_NOINLINE void qh_maydropneighbor(Facet* f)
 {
     ++qh_visit_id;

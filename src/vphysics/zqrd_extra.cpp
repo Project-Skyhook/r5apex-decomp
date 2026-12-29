@@ -1,3 +1,4 @@
+// Qhull: removes extra vertices from a facet once they have lost all incident ridges.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -99,7 +100,7 @@ __forceinline void RemoveSorted(Set* set, Vertex* vertex)
 }
 }
 
-// @decomp va=0x140579e80 symbol=qh_remove_extravertices status=matched name=qh_remove_extravertices subsys=physics
+// @decomp va=0x140579e80 symbol=qh_remove_extravertices status=cleaned name=qh_remove_extravertices subsys=physics
 extern "C" DECOMP_NOINLINE int qh_remove_extravertices(Facet* f)
 {
     int changed = 0;

@@ -1,3 +1,4 @@
+// Destroys VGUI NodeStorage by freeing its backing buffer and walking active linked nodes.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -44,7 +45,7 @@ extern "C" void* Methods_1413994F0[];
 extern "C" void* Methods_141399878[];
 }
 
-// @decomp va=0x14051b830 symbol=NodeStorage_Destroy_14051B830 status=matched name=NodeStorage_Dtor subsys=vgui_and_input
+// @decomp va=0x14051b830 symbol=NodeStorage_Destroy_14051B830 status=cleaned name=NodeStorage_Dtor subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void NodeStorage_Destroy_14051B830(NodeStorage* self)
 {
     self->methods = Methods_1413994F0;

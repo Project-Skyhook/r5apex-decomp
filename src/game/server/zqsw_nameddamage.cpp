@@ -44,7 +44,7 @@ using namespace DamageRadius;
 extern "C" char nearWarning_141511A10[];
 extern "C" char farWarning_141511A40[];
 extern "C" char rangeWarning_141511A68[];
-// @decomp va=0x140d4a0e0 symbol=DamageRadius_140D4A0E0 status=matched name=sub_140d4a0e0 subsys=server_and_world
+// @decomp va=0x140d4a0e0 symbol=DamageRadius_140D4A0E0 status=cleaned name=RadiusDamage_Named subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DamageRadius_140D4A0E0(int id, const Vector& origin, void* attacker, void* inflictor, float amount, float minimum, float falloff, float radius, float value)
 {
     if (0.f > falloff)

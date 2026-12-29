@@ -66,7 +66,7 @@ static FORCEINLINE int ReadInt(const Value& arg)
 }
 using namespace Header;
 
-// @decomp va=0x140c685d0 symbol=CreateHeader_140C685D0 status=matched name=sub_140c685d0 subsys=server_and_world
+// @decomp va=0x140c685d0 symbol=CreateHeader_140C685D0 status=cleaned name=Telemetry_CreatePINHeader subsys=server_and_world
 extern "C" DECOMP_NOINLINE int CreateHeader_140C685D0(VM* vm)
 {
     if (created_169509718)

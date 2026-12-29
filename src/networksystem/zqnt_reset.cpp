@@ -1,3 +1,4 @@
+// Clears server state, resets signon buffers, and rebinds server DLL class entries.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -89,7 +90,7 @@ extern "C" double g_EndTime_14C01BB08;
 extern "C" void* g_Pending_1670F9EB8;
 extern "C" void Reserve_1401C78E0(void*, size_t);
 
-// @decomp va=0x140310020 symbol=Server_Clear_140310020 status=matched name=CBaseServer::Clear subsys=network
+// @decomp va=0x140310020 symbol=Server_Clear_140310020 status=cleaned name=CBaseServer::Clear subsys=network
 extern "C" DECOMP_NOINLINE void Server_Clear_140310020(Server* server)
 {
     server->tail = nullptr;

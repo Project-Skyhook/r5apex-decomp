@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Sends an optional disconnect reason, notifies the handler, removes the socket, and closes the net channel.
 #include <intrin.h>
 #include <cstring>
 #include "tier0/platform.h"
@@ -110,7 +111,7 @@ extern "C" void Signal_14045BF20(int, int, s64);
 extern "C" void Remove_140264300(Address*);
 extern "C" void Close_140264ED0(Channel*, bool);
 
-// @decomp va=0x14025f190 symbol=ShutdownChannel_14025F190 status=matched name=sub_14025f190 subsys=engine_core
+// @decomp va=0x14025f190 symbol=ShutdownChannel_14025F190 status=cleaned name=CNetChan::Shutdown subsys=engine_core
 extern "C" void ShutdownChannel_14025F190(Channel* channel, const char* reason, bool crash, bool destroy)
 {
     if (channel->socket < 0)

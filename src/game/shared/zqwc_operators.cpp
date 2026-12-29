@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Registers weapon operator descriptors with the global weapon operator manager.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -115,7 +116,7 @@ extern "C" Operator g_Operator_141F111E8;
 extern "C" Operator g_Operator_141F11168;
 extern "C" Operator g_Operator_141F0EDB8;
 
-// @decomp va=0x140aaba80 symbol=RegisterOperators_140AABA80 status=matched name=RegisterOperators subsys=weapons_and_combat
+// @decomp va=0x140aaba80 symbol=RegisterOperators_140AABA80 status=cleaned name=RegisterOperators subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void RegisterOperators_140AABA80()
 {
     g_Manager_14D4E6D68->operators.Append<true>(&g_Operator_141F10798);

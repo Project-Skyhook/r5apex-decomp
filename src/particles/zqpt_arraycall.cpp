@@ -1,3 +1,4 @@
+// Squirrel thread_acall binding invoking a thread root function with an array of arguments.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -109,7 +110,7 @@ extern "C" int Call_141065280(VM*, int, int, int);
 extern "C" ObjectPtr g_Null_142348B20;
 }
 
-// @decomp va=0x140b234d0 symbol=ThreadArrayCall_140B234D0 status=matched name=thread_acall subsys=particles
+// @decomp va=0x140b234d0 symbol=ThreadArrayCall_140B234D0 status=cleaned name=thread_acall subsys=particles
 extern "C" DECOMP_NOINLINE int ThreadArrayCall_140B234D0(VM* vm)
 {
     ObjectPtr obj(vm->base[0]);

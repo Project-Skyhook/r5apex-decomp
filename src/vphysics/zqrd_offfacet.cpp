@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Qhull: writes a single facet in Geomview OFF format with optional projection offset and color.
 #include "tier0/platform.h"
 
 namespace
@@ -78,7 +79,7 @@ extern "C" int qh_hull_dim, qh_DROPdim, qh_normal_size;
 extern "C" double* ProjectPoint_14055CFE0(double*, Facet*, double);
 }
 
-// @decomp va=0x14056d1d0 symbol=PrintOffFacet_14056D1D0 status=matched name=PrintOffFacet subsys=physics
+// @decomp va=0x14056d1d0 symbol=PrintOffFacet_14056D1D0 status=cleaned name=PrintOffFacet subsys=physics
 extern "C" DECOMP_NOINLINE void PrintOffFacet_14056D1D0(void* fp, Set* points, Facet* f, double offset, double* color)
 {
     int count = SetSize_1405845C0(points);

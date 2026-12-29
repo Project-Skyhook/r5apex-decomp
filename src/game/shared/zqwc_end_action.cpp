@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Finishes the current weapon action, invoking completion callbacks and updating animation state.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -95,7 +96,7 @@ using Inventory = void* (*)(byte*);
 using Event = void (*)(byte*, byte*, int, float);
 using Sequence = void (*)(byte*, byte*, int, float, float, bool);
 
-// @decomp va=0x14100f060 symbol=EndAction_14100F060 status=matched name=EndAction subsys=weapons_and_combat
+// @decomp va=0x14100f060 symbol=EndAction_14100F060 status=cleaned name=EndAction subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool EndAction_14100F060(byte* self, bool force, bool dispatch)
 {
     SetValue<byte>(self, 0x1551, 0);

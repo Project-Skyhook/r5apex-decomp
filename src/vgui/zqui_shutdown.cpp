@@ -1,3 +1,4 @@
+// Shuts down VGUI state by destroying fonts, clearing panel maps, and shutting down the font manager.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -162,7 +163,7 @@ static FORCEINLINE u16 Next(SmallTree* tree, u16 i)
 }
 }
 
-// @decomp va=0x14053e1f0 symbol=VGuiState_Shutdown_14053E1F0 status=matched name=VGuiState_Shutdown subsys=vgui_and_input
+// @decomp va=0x14053e1f0 symbol=VGuiState_Shutdown_14053E1F0 status=cleaned name=VGuiState_Shutdown subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiState_Shutdown_14053E1F0(VGuiState* self)
 {
     auto tree = &self->panels;

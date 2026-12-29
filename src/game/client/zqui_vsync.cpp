@@ -1,3 +1,4 @@
+// Populates video options VSync modes based on restriction flags and vendor capabilities.
 #include <intrin.h>
 #include "tier1/utl_buffer_purge.h"
 
@@ -145,7 +146,7 @@ extern "C" void Restore_140948B50(OptionButton*, int);
 extern "C" void UpdateToggle_1409AC890(VideoOptions*, bool);
 }
 
-// @decomp va=0x1409ac350 symbol=UpdateVSync_1409AC350 status=matched name=VideoOptions_UpdateVSync subsys=hud_and_rui
+// @decomp va=0x1409ac350 symbol=UpdateVSync_1409AC350 status=cleaned name=VideoOptions_UpdateVSync subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void UpdateVSync_1409AC350(VideoOptions* self, bool restricted)
 {
     auto vsync = self->vsync;

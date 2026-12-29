@@ -1,3 +1,4 @@
+// Queries model material pointers filtered by skin, bodygroup, and optional LOD level.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -64,7 +65,7 @@ struct Models
 extern "C" Models* g_Models_14D40B328;
 }
 
-// @decomp va=0x140457440 symbol=GetMaterials_140457440 status=matched name=sub_140457440 subsys=engine_core
+// @decomp va=0x140457440 symbol=GetMaterials_140457440 status=cleaned name=Model_GetMaterials subsys=engine_core
 extern "C" int GetMaterials_140457440(void*, u16 handle, int skin, int body, int lod, int limit, Material** out)
 {
     int count = 0;

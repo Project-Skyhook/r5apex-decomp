@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Invokes the start-action callback if present and starts timed weapon action playback.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -167,7 +168,7 @@ extern "C" void Play_140EBA070(byte*, int, float);
 extern "C" void Animate_140CC92B0(byte*);
 extern "C" void Event_140BFB9C0(byte*, int, int, float, float, float, bool);
 
-// @decomp va=0x14100e950 symbol=StartAction_14100E950 status=matched name=StartAction subsys=weapons_and_combat
+// @decomp va=0x14100e950 symbol=StartAction_14100E950 status=cleaned name=StartAction subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void StartAction_14100E950(byte* self)
 {
     if (Field<void*>(self, 0x16d0) && !Invoke(self))

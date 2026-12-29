@@ -72,7 +72,7 @@ static FORCEINLINE bool IsSpace(byte c)
     return (c >= 9 && c <= 13) || c == 32;
 }
 
-// @decomp va=0x140473350 symbol=ReadToken_140473350 status=matched name=KeyValues_ReadToken subsys=engine_core
+// @decomp va=0x140473350 symbol=ReadToken_140473350 status=cleaned name=KeyValues_ReadToken subsys=engine_core
 extern "C" const char* ReadToken_140473350(byte* kv, Buffer* b, bool* __restrict quoted, bool* __restrict conditional)
 {
     *quoted = false;

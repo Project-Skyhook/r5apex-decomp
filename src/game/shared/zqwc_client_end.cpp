@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Ends an active client weapon state, invoking its callback and playing the transition activity.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -80,7 +81,7 @@ static FORCEINLINE Weapon* ActivityTarget(Weapon* self)
     return reinterpret_cast<Weapon*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<s64>(self))));
 }
 
-// @decomp va=0x140a44520 symbol=ClientEnd_140A44520 status=matched name=ClientEnd subsys=weapons_and_combat
+// @decomp va=0x140a44520 symbol=ClientEnd_140A44520 status=cleaned name=ClientEnd subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ClientEnd_140A44520(Weapon* self, bool early, bool alternate)
 {
     byte* owner = Resolve(self->Field<unsigned>(0x1300));

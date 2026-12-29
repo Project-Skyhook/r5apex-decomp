@@ -1,3 +1,4 @@
+// Removes a Squirrel debugger breakpoint or sends an XML error if not found.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -56,7 +57,7 @@ static FORCEINLINE void Write(Server* self, const char (&text)[N])
 }
 }
 
-// @decomp va=0x140b286b0 symbol=RemoveBreakpoint_140B286B0 status=matched name=RemoveBreakpoint subsys=particles
+// @decomp va=0x140b286b0 symbol=RemoveBreakpoint_140B286B0 status=cleaned name=RemoveBreakpoint subsys=particles
 extern "C" DECOMP_NOINLINE void RemoveBreakpoint_140B286B0(Server* self, const void* key)
 {
     void* item;

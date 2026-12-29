@@ -1,3 +1,4 @@
+// Marks a player decoy as dissolving, fires CodeCallback_PlayerDecoyDissolve, and sets end time.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -102,7 +103,7 @@ static FORCEINLINE void Notify(Entity* self, const char* name, int state)
 }
 }
 
-// @decomp va=0x140bd9f10 symbol=DissolveDecoy_140BD9F10 status=matched name=DissolveDecoy subsys=particles
+// @decomp va=0x140bd9f10 symbol=DissolveDecoy_140BD9F10 status=cleaned name=DissolveDecoy subsys=particles
 extern "C" DECOMP_NOINLINE void DissolveDecoy_140BD9F10(Entity* self)
 {
     unsigned flags = self->flags;

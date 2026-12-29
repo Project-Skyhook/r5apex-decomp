@@ -1,3 +1,4 @@
+// Qhull: marks facets to retain based on area, merge count, and minimum area thresholds.
 #include <intrin.h>
 // @decomp-flags /fp:precise
 #include <float.h>
@@ -94,7 +95,7 @@ __forceinline void ClearFirst(Set* set, int count)
 }
 }
 
-// @decomp va=0x140569230 symbol=qh_markkeep status=matched name=qh_markkeep subsys=physics
+// @decomp va=0x140569230 symbol=qh_markkeep status=cleaned name=qh_markkeep subsys=physics
 extern "C" DECOMP_NOINLINE void qh_markkeep(Facet* list)
 {
     Set* set = SetTemp_140584640(qh_num_facets);

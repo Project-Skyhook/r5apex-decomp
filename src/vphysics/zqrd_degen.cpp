@@ -1,3 +1,4 @@
+// Qhull: tests a facet for containment or degeneracy and queues a merge when needed.
 #include <intrin.h>
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -132,7 +133,7 @@ __forceinline bool Contains(Facet* outer, Facet* inner)
 }
 }
 
-// @decomp va=0x140573720 symbol=qh_degen_redundant_facet status=matched name=qh_degen_redundant_facet subsys=physics
+// @decomp va=0x140573720 symbol=qh_degen_redundant_facet status=cleaned name=qh_degen_redundant_facet subsys=physics
 extern "C" DECOMP_NOINLINE void qh_degen_redundant_facet(Facet* f)
 {
     if (qh_IStracing >= 4)

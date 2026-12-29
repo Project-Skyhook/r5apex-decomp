@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Qhull: prints a 3D facet along with its ridges and inner/outer plane lines.
 #include "tier0/platform.h"
 
 namespace
@@ -106,7 +107,7 @@ __forceinline void FreeSet(Set* set)
 }
 }
 
-// @decomp va=0x14056d4e0 symbol=PrintFacet3_14056D4E0 status=matched name=PrintFacet3 subsys=physics
+// @decomp va=0x14056d4e0 symbol=PrintFacet3_14056D4E0 status=cleaned name=PrintFacet3 subsys=physics
 extern "C" DECOMP_NOINLINE void PrintFacet3_14056D4E0(void* fp, Facet* f, double* color)
 {
     double black[3] = {0, 0, 0};

@@ -1,3 +1,4 @@
+// Destroys VGUI state tables, controls, slots, and panel map buffers.
 #include "tier1/utl_tree_clear.h"
 #include "tier1/utl_buffer_purge.h"
 
@@ -135,7 +136,7 @@ static FORCEINLINE void ReleaseControls(Controls& tree)
 }
 }
 
-// @decomp va=0x14053d010 symbol=VGuiState_Destroy_14053D010 status=matched name=VGuiState_Dtor subsys=vgui_and_input
+// @decomp va=0x14053d010 symbol=VGuiState_Destroy_14053D010 status=cleaned name=VGuiState_Dtor subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiState_Destroy_14053D010(VGuiState* self)
 {
     self->tables[0] = Table_14139AA18;

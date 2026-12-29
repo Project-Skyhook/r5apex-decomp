@@ -1,5 +1,6 @@
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
+// Formats variadic output into a dynamically resized static buffer and writes it to a file.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <stdarg.h>
@@ -70,7 +71,7 @@ static FORCEINLINE s64 Print(char* data, s64 size, const char* format, va_list a
 }
 }
 
-// @decomp va=0x1401e08c0 symbol=CmdLib_FPrintf_1401E08C0 status=matched name=sub_1401e08c0 subsys=engine_core
+// @decomp va=0x1401e08c0 symbol=CmdLib_FPrintf_1401E08C0 status=cleaned name=CmdLib_FPrintf subsys=engine_core
 extern "C" void CmdLib_FPrintf_1401E08C0(void* file, const char* format, ...)
 {
     static Buffer text;

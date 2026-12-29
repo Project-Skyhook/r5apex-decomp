@@ -125,7 +125,7 @@ extern "C" int Add_140D7A8A0(Owner*, Target*, float, const void*, const void*, b
 }
 using namespace ImpactRecords;
 
-// @decomp va=0x140d7a600 symbol=AddRecord_140D7A600 status=matched name=sub_140d7a600 subsys=server_and_world
+// @decomp va=0x140d7a600 symbol=AddRecord_140D7A600 status=cleaned name=PhysicsImpact_AddRecord subsys=server_and_world
 extern "C" DECOMP_NOINLINE void AddRecord_140D7A600(Owner* self, Source* source, const void* data, Target* target, bool active, const void* a, const void* b)
 {
     byte skip = (byte)source->flags;

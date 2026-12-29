@@ -1,3 +1,4 @@
+// Squirrel binding collecting client NPCs matching a class name and subclass array.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -58,7 +59,7 @@ static FORCEINLINE bool StringAt(VM* vm, int index, const char*& out, Value& typ
 
 }
 
-// @decomp va=0x1408cd2c0 symbol=GetNPCArrayByClassAndSubclass_1408CD2C0 status=matched name=GetNPCArrayByClassAndSubclass subsys=client_entities
+// @decomp va=0x1408cd2c0 symbol=GetNPCArrayByClassAndSubclass_1408CD2C0 status=cleaned name=GetNPCArrayByClassAndSubclass subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetNPCArrayByClassAndSubclass_1408CD2C0(VM* vm)
 {
     const char* name = nullptr;

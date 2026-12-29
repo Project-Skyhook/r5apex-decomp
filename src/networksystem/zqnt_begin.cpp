@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Starts client signon state transitions and broadcasts initial pause/signon messages.
 #include "tier0/platform.h"
 
 
@@ -68,7 +69,7 @@ static FORCEINLINE void SetState(Client* client, int state)
 }
 }
 
-// @decomp va=0x140303d30 symbol=BeginClientSignon_140303D30 status=matched name=BeginClientSignon subsys=network
+// @decomp va=0x140303d30 symbol=BeginClientSignon_140303D30 status=cleaned name=BeginClientSignon subsys=network
 extern "C" DECOMP_NOINLINE void BeginClientSignon_140303D30(Client* c)
 {
     if (g_Ready_163442368)

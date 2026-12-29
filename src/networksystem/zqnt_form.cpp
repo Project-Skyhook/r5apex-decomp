@@ -1,3 +1,4 @@
+// Writes a plain multipart HTTP form-data field into a buffer, warning on boundary collisions.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -55,7 +56,7 @@ static FORCEINLINE void WriteMessage(Buffer* __restrict b, const char* text)
 }
 }
 
-// @decomp va=0x140328590 symbol=WriteFormField_140328590 status=matched name=WriteFormField subsys=network
+// @decomp va=0x140328590 symbol=WriteFormField_140328590 status=cleaned name=WriteFormField subsys=network
 extern "C" DECOMP_NOINLINE bool WriteFormField_140328590(Buffer* buffer, const char* name, const char* value)
 {
     int length = int(strlen(value));

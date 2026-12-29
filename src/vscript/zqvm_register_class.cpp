@@ -1,3 +1,4 @@
+// Registers a Squirrel class descriptor and its parent chain in the script VM registry.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -149,7 +150,7 @@ static FORCEINLINE void PushName(VM* vm, Value& source)
 }
 }
 
-// @decomp va=0x141056060 symbol=RegisterClass_141056060 status=matched name=CSquirrelVM::RegisterClass subsys=squirrel_vm
+// @decomp va=0x141056060 symbol=RegisterClass_141056060 status=cleaned name=CSquirrelVM::RegisterClass subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool RegisterClass_141056060(Classes* script, Description* desc)
 {
     Description* info = desc;

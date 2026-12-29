@@ -1,3 +1,4 @@
+// Squirrel binding filtering client NPCs by class, team, filter, radius, and subclass array.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -63,7 +64,7 @@ static FORCEINLINE bool StringAt(VM* vm, int index, const char*& out, Value& typ
 
 }
 
-// @decomp va=0x1408cd840 symbol=GetNPCArrayWithSubclassEx_1408CD840 status=matched name=GetNPCArrayWithSubclassEx subsys=client_entities
+// @decomp va=0x1408cd840 symbol=GetNPCArrayWithSubclassEx_1408CD840 status=cleaned name=GetNPCArrayWithSubclassEx subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetNPCArrayWithSubclassEx_1408CD840(VM* vm)
 {
     const char* name = nullptr;

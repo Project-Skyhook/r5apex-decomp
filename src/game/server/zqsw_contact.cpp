@@ -110,7 +110,7 @@ struct Contact
 }
 using namespace ContactList;
 
-// @decomp va=0x140d76870 symbol=UpdateContact_140D76870 status=matched name=sub_140d76870 subsys=server_and_world
+// @decomp va=0x140d76870 symbol=UpdateContact_140D76870 status=cleaned name=PhysicsContact_Update subsys=server_and_world
 extern "C" DECOMP_NOINLINE void UpdateContact_140D76870(CUtlVector<Contact>* list, void* owner, int index, void* data, void* unused, Body* body, int first, int second, float value, float time)
 {
     float expiry = float(time + 0.0001);

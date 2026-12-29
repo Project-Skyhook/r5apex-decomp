@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Qhull: computes surface area of each facet and total volume of the convex hull.
 #include "tier0/platform.h"
 
 namespace
@@ -79,7 +80,7 @@ __forceinline double FacetArea(Facet* f)
 }
 }
 
-// @decomp va=0x14055ef00 symbol=qh_getarea status=matched name=qh_getarea subsys=physics
+// @decomp va=0x14055ef00 symbol=qh_getarea status=cleaned name=qh_getarea subsys=physics
 extern "C" DECOMP_NOINLINE void qh_getarea(Facet* list)
 {
     if (qh_print_14D410CA4)

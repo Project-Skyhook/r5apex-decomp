@@ -1,3 +1,4 @@
+// Squirrel binding computing a half-cosine smoothstep curve over [0, 1].
 #include "vscript/script_numeric.h"
 
 namespace
@@ -43,7 +44,7 @@ static __forceinline __m128 FastSinCos(float x)
 
 }
 
-// @decomp va=0x1408f6860 symbol=ScriptSmooth01_1408F6860 status=matched name=ScriptSmooth01 subsys=client_entities
+// @decomp va=0x1408f6860 symbol=ScriptSmooth01_1408F6860 status=cleaned name=ScriptSmooth01 subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptSmooth01_1408F6860(VM* vm)
 {
     const Value& arg = vm->args[1];

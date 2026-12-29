@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Compacts if needed and appends a command text entry under 511 bytes to the command buffer.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -62,7 +63,7 @@ static DECOMP_NOINLINE bool PastCursor_140482070(List*, Command* node, Cursor* c
     return false;
 }
 
-// @decomp va=0x14046ec30 symbol=QueueCommand_14046EC30 status=matched name=sub_14046ec30 subsys=engine_core
+// @decomp va=0x14046ec30 symbol=QueueCommand_14046EC30 status=cleaned name=CCommandBuffer::AddText subsys=engine_core
 extern "C" bool QueueCommand_14046EC30(Buffer* buffer, const char* text, s64 length, int tick, int source)
 {
     if (length >= 511)

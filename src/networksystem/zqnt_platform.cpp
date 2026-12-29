@@ -1,3 +1,4 @@
+// Clears listed flags and marks platform items matching parsed list IDs.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -62,7 +63,7 @@ static FORCEINLINE int Compare_140466D30(const char* left, const char* right)
 }
 }
 
-// @decomp va=0x140328d00 symbol=MarkListedItems_140328D00 status=matched name=MarkListedItems subsys=network
+// @decomp va=0x140328d00 symbol=MarkListedItems_140328D00 status=cleaned name=MarkListedItems subsys=network
 extern "C" DECOMP_NOINLINE void MarkListedItems_140328D00(Node* list)
 {
     for (unsigned i = 0; i < 200; ++i)

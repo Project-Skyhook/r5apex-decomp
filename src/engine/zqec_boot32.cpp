@@ -1,3 +1,4 @@
+// Emits PIN telemetry boot_start and boot_end events with elapsed boot duration.
 #include "tier0/platform.h"
 
 namespace BootEvents
@@ -114,7 +115,7 @@ static FORCEINLINE void Finish(SQVM* vm)
         DispatchEvent_141055F90(g_UI_14D4EA680, 4, false);
 }
 
-// @decomp va=0x140276160 symbol=BootEnd_140276160 status=matched name=sub_140276160 subsys=engine_core
+// @decomp va=0x140276160 symbol=BootEnd_140276160 status=cleaned name=Telemetry_BootEnd subsys=engine_core
 extern "C" void BootEnd_140276160(const char* reason, void* context)
 {
     SQVM* vm = BeginEvent_140275750(reason, context, "boot_end");
@@ -132,7 +133,7 @@ extern "C" void BootEnd_140276160(const char* reason, void* context)
     Finish(vm);
 }
 
-// @decomp va=0x140275f30 symbol=BootStart_140275F30 status=matched name=sub_140275f30 subsys=engine_core
+// @decomp va=0x140275f30 symbol=BootStart_140275F30 status=cleaned name=Telemetry_BootStart subsys=engine_core
 extern "C" void BootStart_140275F30(const char* source, void* context)
 {
     SQVM* vm = BeginEvent_140275750(source, context, "boot_start");

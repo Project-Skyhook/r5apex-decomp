@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Prepares a client weapon for its next activity state, handling grace windows and callbacks.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -86,7 +87,7 @@ extern "C" void Finish_140A46AE0(Weapon*);
 extern "C" bool TryPlay_140A58440(Weapon*, int);
 extern "C" void Notify_140A59870(Weapon*);
 
-// @decomp va=0x140a44340 symbol=ClientPrepare_140A44340 status=matched name=ClientPrepare subsys=weapons_and_combat
+// @decomp va=0x140a44340 symbol=ClientPrepare_140A44340 status=cleaned name=ClientPrepare subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ClientPrepare_140A44340(Weapon* self)
 {
     byte* owner = Resolve(self->Field<unsigned>(0x1300));

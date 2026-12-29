@@ -1,3 +1,4 @@
+// Inserts and initializes N records at an index in the client buffer vector, shifting the tail.
 #include <cstring>
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -102,7 +103,7 @@ struct TailVector
 static TailVector<sizeof(Record)> g_Records_142328BC0;
 }
 
-// @decomp va=0x1409026f0 symbol=InsertRecords_1409026F0 status=matched name=sub_1409026f0 subsys=client_entities
+// @decomp va=0x1409026f0 symbol=InsertRecords_1409026F0 status=cleaned name=ClientBuffers_InsertRecords subsys=client_entities
 extern "C" int InsertRecords_1409026F0(void*, int index, int n)
 {
     auto* list = &g_Records_142328BC0;

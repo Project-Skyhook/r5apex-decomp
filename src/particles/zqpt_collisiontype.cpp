@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Updates an entity collision type, updating partition membership and changed flags.
 #include <intrin.h>
 #include <new>
 #include <cstring>
@@ -202,7 +203,7 @@ static FORCEINLINE bool Solid(Collision* self)
     return self->type && !(self->flags & 0x44);
 }
 
-// @decomp va=0x140b72690 symbol=SetCollisionType_140B72690 status=matched name=SetCollisionType subsys=particles
+// @decomp va=0x140b72690 symbol=SetCollisionType_140B72690 status=cleaned name=SetCollisionType subsys=particles
 extern "C" DECOMP_NOINLINE void SetCollisionType_140B72690(Collision* self, int type)
 {
     if (self->type == type)

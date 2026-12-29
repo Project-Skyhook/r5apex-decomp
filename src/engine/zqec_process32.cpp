@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Reads and dispatches incoming bit-stream network messages until exhausted or overflowed.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -150,7 +151,7 @@ static FORCEINLINE bool ProcessControl(Channel* self, int type, BitReaderEC3* re
 }
 }
 
-// @decomp va=0x1402623a0 symbol=ProcessMessages_1402623A0 status=matched name=sub_1402623a0 subsys=engine_core
+// @decomp va=0x1402623a0 symbol=ProcessMessages_1402623A0 status=cleaned name=CNetChan::ProcessMessages subsys=engine_core
 extern "C" bool ProcessMessages_1402623A0(Channel* self, BitReaderEC3* reader)
 {
     self->stopped = false;

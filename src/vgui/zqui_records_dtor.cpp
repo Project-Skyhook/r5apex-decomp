@@ -1,3 +1,4 @@
+// Destroys VGUI RecordStorage by destroying records in reverse order and releasing auxiliary vectors.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -59,7 +60,7 @@ struct RecordStorage
 extern "C" void* Methods_141399878[];
 }
 
-// @decomp va=0x140524100 symbol=RecordStorage_Destroy_140524100 status=matched name=RecordStorage_Dtor subsys=vgui_and_input
+// @decomp va=0x140524100 symbol=RecordStorage_Destroy_140524100 status=cleaned name=RecordStorage_Dtor subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void RecordStorage_Destroy_140524100(RecordStorage* self)
 {
     auto& records = self->records;

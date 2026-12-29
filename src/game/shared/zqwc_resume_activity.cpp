@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Resumes a weapon activity state, updating kick, sequence selection, and finish time.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -82,7 +83,7 @@ static DECOMP_NOINLINE void SetFinish_140E85E50(byte* self, float value)
 }
 extern "C" void ApplyWeaponKick_141019B90(byte*, float);
 
-// @decomp va=0x141008b50 symbol=ResumeActivity_141008B50 status=matched name=ResumeActivity subsys=weapons_and_combat
+// @decomp va=0x141008b50 symbol=ResumeActivity_141008B50 status=cleaned name=ResumeActivity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ResumeActivity_141008B50(byte* self)
 {
     if (!Resolve(Field<unsigned>((byte*)_mm_cvtsi128_si64(_mm_cvtsi64_si128((s64)self)), 0x11f0)))

@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Qhull: renames a vertex across ridges and facets, updating neighbor links and cleaning extras.
 #include "tier0/platform.h"
 
 namespace
@@ -88,7 +89,7 @@ static DECOMP_NOINLINE void DeleteSorted_140583F90(Set* set, Vertex* v)
 }
 }
 
-// @decomp va=0x14057a7e0 symbol=qh_renamevertex status=matched name=qh_renamevertex subsys=physics
+// @decomp va=0x14057a7e0 symbol=qh_renamevertex status=cleaned name=qh_renamevertex subsys=physics
 extern "C" DECOMP_NOINLINE void qh_renamevertex(Vertex* from, Vertex* to, Set* ridges, Facet* oldfacet, Facet* neighbor)
 {
     int trace = 0;

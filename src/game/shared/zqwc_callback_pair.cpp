@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Prepares paired weapon event arguments, updates state, and dispatches the callback.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -130,7 +131,7 @@ static FORCEINLINE int Callback(Weapon* self, int method)
 
 extern "C" void SetState_141007750(Weapon*, int);
 
-// @decomp va=0x141020060 symbol=DispatchPair_141020060 status=matched name=DispatchPair subsys=weapons_and_combat
+// @decomp va=0x141020060 symbol=DispatchPair_141020060 status=cleaned name=DispatchPair subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int DispatchPair_141020060(Weapon* self, int method, void* first, void* second, const int* parameters)
 {
     int a = 0, b = 0;

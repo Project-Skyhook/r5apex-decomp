@@ -55,7 +55,7 @@ extern "C" void Apply_140CE7940(Entity*, Damage*);
 }
 using namespace BreakTouch;
 
-// @decomp va=0x140df2100 symbol=BreakTouch_140DF2100 status=matched name=sub_140df2100 subsys=server_and_world
+// @decomp va=0x140df2100 symbol=BreakTouch_140DF2100 status=cleaned name=CBreakable::Touch subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BreakTouch_140DF2100(Entity* self, Entity* other)
 {
     if (u8(self->spawnFlags >> 4) & 1)

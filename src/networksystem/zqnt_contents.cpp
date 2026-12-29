@@ -1,3 +1,4 @@
+// Writes a base64-encoded multipart HTTP form-data contents field into a buffer.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -59,7 +60,7 @@ extern "C" void EnsureByteCapacity_1401C78E0(Buffer*, ptrdiff_t);
 extern "C" void Base64Encode_1403174E0(const void*, int, byte*);
 extern "C" void AddNullTermination_14047F070(Buffer*, ptrdiff_t);
 
-// @decomp va=0x140328300 symbol=WriteFormContents_140328300 status=matched name=WriteFormContents subsys=network
+// @decomp va=0x140328300 symbol=WriteFormContents_140328300 status=cleaned name=WriteFormContents subsys=network
 extern "C" DECOMP_NOINLINE bool WriteFormContents_140328300(Buffer* buffer, const char*, const void* data, int bytes)
 {
     int length = ((bytes + 2) / 3) * 4;

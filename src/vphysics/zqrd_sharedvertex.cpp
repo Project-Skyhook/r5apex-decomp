@@ -1,3 +1,4 @@
+// Qhull: resolves a pinched vertex shared between two facets by renaming where valid.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -93,7 +94,7 @@ extern "C" Vertex* FindNew_140573E30(Vertex*, Set*, Set*);
 extern "C" void RenameVertex_14057A7E0(Vertex*, Vertex*, Set*, Facet*, Facet*);
 }
 
-// @decomp va=0x14057a140 symbol=qh_rename_sharedvertex status=matched name=qh_rename_sharedvertex subsys=physics
+// @decomp va=0x14057a140 symbol=qh_rename_sharedvertex status=cleaned name=qh_rename_sharedvertex subsys=physics
 extern "C" DECOMP_NOINLINE Vertex* qh_rename_sharedvertex(Vertex* v, Facet* f)
 {
     Facet* other = nullptr;

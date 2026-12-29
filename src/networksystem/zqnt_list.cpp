@@ -1,3 +1,4 @@
+// Parses a list of string IDs and dispatches a worker thread to process them when online.
 #include "tier0/platform.h"
 
 namespace
@@ -52,7 +53,7 @@ void* StartThread_140463010(unsigned (*)(Request*), Request*, size_t);
 }
 }
 
-// @decomp va=0x14032f8d0 symbol=QueueIdList_14032F8D0 status=matched name=QueueIdList subsys=network
+// @decomp va=0x14032f8d0 symbol=QueueIdList_14032F8D0 status=cleaned name=QueueIdList subsys=network
 extern "C" DECOMP_NOINLINE bool QueueIdList_14032F8D0(const char* const* strings, int count)
 {
     if (g_Ready_1634F1690 && !g_ErrorLevel_1634F16A8 && g_Owner_1634F16B0 && g_Enabled_1634F1695 &&

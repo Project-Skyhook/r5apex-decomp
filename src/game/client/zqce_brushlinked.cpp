@@ -1,3 +1,4 @@
+// Unregisters child entities in a brush group, converting their transforms back to world space.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -70,7 +71,7 @@ extern "C" void SetAngles_14061ECA0(Entity*, const Vector*);
 
 }
 
-// @decomp va=0x1406441a0 symbol=Unregister_1406441A0 status=matched name=UnregisterBrush subsys=client_entities
+// @decomp va=0x1406441a0 symbol=Unregister_1406441A0 status=cleaned name=UnregisterBrush subsys=client_entities
 extern "C" DECOMP_NOINLINE void Unregister_1406441A0(int group, Entity* parent)
 {
     auto& list = g_Entities_16434DC08;

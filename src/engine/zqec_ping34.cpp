@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Sends round-robin datacenter pings from a random start index and updates selection status.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -46,7 +47,7 @@ extern "C" void Report_140234980(const char*);
 extern "C" void Finish_140247520();
 }
 
-// @decomp va=0x140246eb0 symbol=PingCenters_140246EB0 status=matched name=sub_140246eb0 subsys=engine_core
+// @decomp va=0x140246eb0 symbol=PingCenters_140246EB0 status=cleaned name=Datacenter_PingCenters subsys=engine_core
 extern "C" void PingCenters_140246EB0()
 {
     Directory& dir = g_Directory_16068CCC0;

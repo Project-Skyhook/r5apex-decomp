@@ -1,3 +1,4 @@
+// Clears and initializes network session state from mode, name, and local identifier parameters.
 #include "tier0/platform.h"
 #include <string.h>
 namespace
@@ -57,7 +58,7 @@ static FORCEINLINE void CopyName(char* dest, const char* source)
 }
 }
 
-// @decomp va=0x140333150 symbol=InitSessionState_140333150 status=matched name=InitSessionState subsys=network
+// @decomp va=0x140333150 symbol=InitSessionState_140333150 status=cleaned name=InitSessionState subsys=network
 extern "C" DECOMP_NOINLINE bool InitSessionState_140333150(const char* name, int mode, const char* local)
 {
     State& state = g_State_1418510E8;

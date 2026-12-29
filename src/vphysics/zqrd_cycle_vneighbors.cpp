@@ -1,3 +1,4 @@
+// Qhull: updates vertex neighbor sets when merging a facet cycle into a horizon facet.
 #include "tier0/platform.h"
 
 namespace
@@ -138,7 +139,7 @@ __forceinline Set* BaseVertices(Facet* cycle)
 }
 }
 
-// @decomp va=0x140577700 symbol=qh_mergecycle_vneighbors status=matched name=qh_mergecycle_vneighbors subsys=physics
+// @decomp va=0x140577700 symbol=qh_mergecycle_vneighbors status=cleaned name=qh_mergecycle_vneighbors subsys=physics
 extern "C" DECOMP_NOINLINE void qh_mergecycle_vneighbors(Facet* cycle, Facet* merged)
 {
     if (qh_IStracing >= 4)

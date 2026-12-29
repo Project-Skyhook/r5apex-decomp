@@ -79,7 +79,7 @@ struct Mover
 };
 }
 
-// @decomp va=0x140c24510 symbol=FollowPath_140C24510 status=matched name=sub_140c24510 subsys=server_and_world
+// @decomp va=0x140c24510 symbol=FollowPath_140C24510 status=cleaned name=CScriptMover::FollowPath subsys=server_and_world
 extern "C" DECOMP_NOINLINE void FollowPath_140C24510(Mover* __restrict self, Node* node, float distance, float speed, float accel, float decel)
 {
     if (self->mode == 4 || self->mode == 5)

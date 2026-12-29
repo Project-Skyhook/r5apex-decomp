@@ -1,3 +1,4 @@
+// Qhull: writes Geomview sphere instances centered at each vertex in the given set.
 #include "tier0/platform.h"
 
 extern "C" int qh_fprintf(void*, const char*, ...);
@@ -44,7 +45,7 @@ struct Set
 extern "C" int qh_printed_14D4115B0;
 }
 
-// @decomp va=0x140570d70 symbol=PrintSpheres_140570D70 status=matched name=PrintSpheres subsys=physics
+// @decomp va=0x140570d70 symbol=PrintSpheres_140570D70 status=cleaned name=PrintSpheres subsys=physics
 extern "C" DECOMP_NOINLINE void PrintSpheres_140570D70(void* fp, Set* vertices, double radius)
 {
     if (!fp)

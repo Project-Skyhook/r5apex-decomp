@@ -1,3 +1,4 @@
+// Clears a client slot, loads userinfo KeyValues, sets name/datacenter, and notifies listeners.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -92,7 +93,7 @@ extern "C" int Format_14047CBE0(char*, ptrdiff_t, const char*, ...);
 extern "C" void Notify_140312A90();
 }
 
-// @decomp va=0x1403047f0 symbol=SetupClient_1403047F0 status=matched name=SetupClient subsys=network
+// @decomp va=0x1403047f0 symbol=SetupClient_1403047F0 status=cleaned name=SetupClient subsys=network
 extern "C" DECOMP_NOINLINE bool SetupClient_1403047F0(Client* client, const char* name, Channel* channel, bool fake,
     const void* info, char* reason, int reasonSize)
 {

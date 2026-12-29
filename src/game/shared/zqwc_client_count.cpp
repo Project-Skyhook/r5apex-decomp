@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Plays a client weapon count activity when the tracked counter increases and updates timing.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -82,7 +83,7 @@ static FORCEINLINE float Duration(Weapon* self, int sequence)
     return 0.1f;
 }
 
-// @decomp va=0x140a42460 symbol=ClientCount_140A42460 status=matched name=ClientCount subsys=weapons_and_combat
+// @decomp va=0x140a42460 symbol=ClientCount_140A42460 status=cleaned name=ClientCount subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClientCount_140A42460(Weapon* self)
 {
     int count = Count_140A50C50(self);

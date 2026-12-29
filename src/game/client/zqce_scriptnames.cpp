@@ -1,3 +1,4 @@
+// Squirrel binding collecting client entities matching a script name into a script array.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -75,7 +76,7 @@ static FORCEINLINE Entity* Next(const char* name, int& index)
 }
 }
 
-// @decomp va=0x140772e70 symbol=GetEntArrayByScriptName_140772E70 status=matched name=GetEntArrayByScriptName subsys=client_entities
+// @decomp va=0x140772e70 symbol=GetEntArrayByScriptName_140772E70 status=cleaned name=GetEntArrayByScriptName subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetEntArrayByScriptName_140772E70(VM* vm)
 {
     const char* name = nullptr;

@@ -1,3 +1,4 @@
+// Selects the matching CPU Level KeyValues preset from logical/physical core counts and clock speed.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -42,7 +43,7 @@ static FORCEINLINE bool IsCpuLevel(CpuLevelKey* key)
     return true;
 }
 
-// @decomp va=0x140366020 symbol=SelectCpuLevel_140366020 status=matched subsys=files_and_rpak
+// @decomp va=0x140366020 symbol=SelectCpuLevel_140366020 status=cleaned name=SelectCpuLevel subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void SelectCpuLevel_140366020(CpuLevelKey* settings, CpuLevelKey* output)
 {
     CpuInfo* info = GetCpuInfo_140463890();

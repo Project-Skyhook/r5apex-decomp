@@ -1,3 +1,4 @@
+// Frees previous title data, reads scripts/titles.txt via the filesystem, and parses title entries.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -95,7 +96,7 @@ extern "C" void ParseTitles_140280F30(char*, int);
 extern "C" void Sys_Error(const char*, ...);
 }
 
-// @decomp va=0x140281490 symbol=LoadTitles_140281490 status=matched name=sub_140281490 subsys=engine_core
+// @decomp va=0x140281490 symbol=LoadTitles_140281490 status=cleaned name=COM_LoadTitles subsys=engine_core
 extern "C" void LoadTitles_140281490()
 {
     if (g_Titles_14B383418)

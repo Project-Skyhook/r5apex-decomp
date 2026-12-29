@@ -1,3 +1,4 @@
+// Emits a PIN party group telemetry event with group ID, status, and member list.
 #include "tier0/platform.h"
 
 namespace GroupEvents
@@ -123,7 +124,7 @@ FORCEINLINE void PushIntInline(SQVM* v, s32 val)
     PushObj(v, obj);
 }
 
-// @decomp va=0x140275880 symbol=GroupEvent_140275880 status=matched name=sub_140275880 subsys=engine_core
+// @decomp va=0x140275880 symbol=GroupEvent_140275880 status=cleaned name=Telemetry_GroupEvent subsys=engine_core
 extern "C" void GroupEvent_140275880(const char* status, const char* group, const char** members, u32 count)
 {
     SQVM* vm = BeginEvent_140275750(status, group, "group");

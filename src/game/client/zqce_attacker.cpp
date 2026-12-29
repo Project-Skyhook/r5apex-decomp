@@ -1,3 +1,4 @@
+// Squirrel binding returning an attacker trace result table for a start/end vector pair.
 #include "vscript/script_instance.h"
 
 namespace
@@ -24,7 +25,7 @@ static FORCEINLINE Vector* GetVector(Value& slot)
 }
 }
 
-// @decomp va=0x1408ba4d0 symbol=GetAttackerTrace_1408BA4D0 status=matched name=GetAttackerTrace subsys=client_entities
+// @decomp va=0x1408ba4d0 symbol=GetAttackerTrace_1408BA4D0 status=cleaned name=GetAttackerTrace subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetAttackerTrace_1408BA4D0(VM* vm)
 {
     Value* args = vm->args;

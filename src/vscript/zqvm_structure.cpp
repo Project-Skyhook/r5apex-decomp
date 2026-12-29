@@ -1,3 +1,4 @@
+// Registers and pushes a Squirrel structure descriptor with optional alias and parent link.
 #include <new>
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -158,7 +159,7 @@ struct VM
 };
 }
 
-// @decomp va=0x141062cb0 symbol=PushStructure_141062CB0 status=matched name=sq_pushstructure subsys=squirrel_vm
+// @decomp va=0x141062cb0 symbol=PushStructure_141062CB0 status=cleaned name=sq_pushstructure subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE int PushStructure_141062CB0(VM* vm, const char* name, const char* alias, void* key, void* parent)
 {
     Structure item;

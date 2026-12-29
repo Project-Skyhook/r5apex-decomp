@@ -1,3 +1,4 @@
+// Allocates and initializes a client tracked entity with base, renderable, networkable, and thinkable vtables.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -92,7 +93,7 @@ static FORCEINLINE void Grow(TrackedEntityList& list, s64 extra)
 
 extern "C" TrackedEntityList g_Entities_1422D22B8;
 
-// @decomp va=0x1406de7f0 symbol=CreateTrackedEntity_1406DE7F0 status=matched name=CreateTrackedEntity subsys=client_entities
+// @decomp va=0x1406de7f0 symbol=CreateTrackedEntity_1406DE7F0 status=cleaned name=CreateTrackedEntity subsys=client_entities
 extern "C" void* CreateTrackedEntity_1406DE7F0(int indexIn, int serial)
 {
     auto* self = static_cast<TrackedEntity*>(Memory()->Alloc(sizeof(TrackedEntity)));

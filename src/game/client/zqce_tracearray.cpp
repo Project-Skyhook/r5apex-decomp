@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Squirrel binding tracing a line and returning an array of hit client entities.
 #include "vscript/script_instance.h"
 
 namespace
@@ -124,7 +125,7 @@ extern "C" void Append_1410621F0(VM*, int);
 extern "C" void Destroy_1408B66D0(Filter*);
 }
 
-// @decomp va=0x1408b6790 symbol=TraceEntities_1408B6790 status=matched name=TraceEntities subsys=client_entities
+// @decomp va=0x1408b6790 symbol=TraceEntities_1408B6790 status=cleaned name=TraceEntities subsys=client_entities
 extern "C" DECOMP_NOINLINE int TraceEntities_1408B6790(VM* vm)
 {
     int count = Count(vm);

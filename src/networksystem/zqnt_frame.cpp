@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Runs a server frame tick, handling dedicated wait/select sleep and client/network updates.
 #include "tier0/platform.h"
 
 namespace
@@ -57,7 +58,7 @@ void Client_Disconnect_1403049C0(Client*, int, const char*, ...);
 }
 }
 
-// @decomp va=0x140309cf0 symbol=ServerFrame_140309CF0 status=matched name=ServerFrame subsys=network
+// @decomp va=0x140309cf0 symbol=ServerFrame_140309CF0 status=cleaned name=ServerFrame subsys=network
 extern "C" DECOMP_NOINLINE void ServerFrame_140309CF0(bool update, bool simulate)
 {
     if (g_Active_162C61208 && g_Wait_1634F13E0)

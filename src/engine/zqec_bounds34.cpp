@@ -1,3 +1,4 @@
+// Updates transformed world bounding boxes for scene items from model view and hull bounds.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -84,7 +85,7 @@ static FORCEINLINE Vector Upper(const Vector& a, const Vector& b)
 }
 }
 
-// @decomp va=0x1402911d0 symbol=UpdateBounds_1402911D0 status=matched name=sub_1402911d0 subsys=engine_core
+// @decomp va=0x1402911d0 symbol=UpdateBounds_1402911D0 status=cleaned name=Scene_UpdateBounds subsys=engine_core
 extern "C" void UpdateBounds_1402911D0(Scene* scene)
 {
     for (u32 i = 0, count = scene->count; i < count; ++i)

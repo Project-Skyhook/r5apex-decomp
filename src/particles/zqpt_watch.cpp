@@ -1,3 +1,4 @@
+// Removes a Squirrel debugger watch entry by ID or sends an XML error if missing.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -93,7 +94,7 @@ static FORCEINLINE void Write(Server* self, const char (&text)[N])
 }
 }
 
-// @decomp va=0x140b28090 symbol=RemoveWatch_140B28090 status=matched name=RemoveWatch subsys=particles
+// @decomp va=0x140b28090 symbol=RemoveWatch_140B28090 status=cleaned name=RemoveWatch subsys=particles
 extern "C" DECOMP_NOINLINE void RemoveWatch_140B28090(Server* self, int id)
 {
     Watch key;

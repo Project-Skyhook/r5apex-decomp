@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Qhull: merges a cycle of coplanar facets into a horizon facet and updates topology.
 #include "tier0/platform.h"
 
 namespace
@@ -82,7 +83,7 @@ __forceinline void Prepend(Facet* f)
 }
 }
 
-// @decomp va=0x140576830 symbol=qh_mergecycle status=matched name=qh_mergecycle subsys=physics
+// @decomp va=0x140576830 symbol=qh_mergecycle status=cleaned name=qh_mergecycle subsys=physics
 extern "C" DECOMP_NOINLINE void qh_mergecycle(Facet* cycle, Facet* horizon)
 {
     int trace = 0, previous = 0;

@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
+// Iterates server clients and records/sends a network message to eligible states.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -155,7 +156,7 @@ struct Server
 };
 }
 
-// @decomp va=0x140312470 symbol=BroadcastMessage_140312470 status=matched name=BroadcastMessage subsys=network
+// @decomp va=0x140312470 symbol=BroadcastMessage_140312470 status=cleaned name=BroadcastMessage subsys=network
 extern "C" DECOMP_NOINLINE void BroadcastMessage_140312470(Server* server, Message* message, bool activeOnly, bool recordOnly)
 {
     for (int i = 0; i < server->count; ++i)

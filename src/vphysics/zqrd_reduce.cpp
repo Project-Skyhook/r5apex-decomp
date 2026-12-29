@@ -1,3 +1,4 @@
+// Qhull: removes redundant and shared vertices across newly created facets.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -96,7 +97,7 @@ __forceinline Vertex* Redundant(Vertex* v)
 }
 }
 
-// @decomp va=0x140579ac0 symbol=qh_reducevertices status=matched name=qh_reducevertices subsys=physics
+// @decomp va=0x140579ac0 symbol=qh_reducevertices status=cleaned name=qh_reducevertices subsys=physics
 extern "C" DECOMP_NOINLINE int qh_reducevertices()
 {
     int shared = 0, redundant = 0;

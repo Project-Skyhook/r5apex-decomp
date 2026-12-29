@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Steps a sustained weapon discharge interval, updating aim vectors and ending when inactive.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -113,7 +114,7 @@ extern "C" void Prepare_14100B0C0(Vector*, Vector*, bool, int, int);
 extern "C" void FinishActivity_14100B7C0(byte*);
 extern "C" void Release_141057590(void*, ScriptArg*);
 
-// @decomp va=0x14100bb00 symbol=UpdateDischarge_14100BB00 status=matched name=UpdateDischarge subsys=weapons_and_combat
+// @decomp va=0x14100bb00 symbol=UpdateDischarge_14100BB00 status=cleaned name=UpdateDischarge subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void UpdateDischarge_14100BB00(byte* self)
 {
     if (!(Field<float>(g_WeaponGlobals_14D4EC368, 0x28) >= Field<float>(self, 0x29c8)))

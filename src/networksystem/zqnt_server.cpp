@@ -1,3 +1,4 @@
+// Initializes the global server object, client slots, allocators, and synchronization primitives.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -79,7 +80,7 @@ static FORCEINLINE void InitQueue(byte *p)
 }
 }
 
-// @decomp va=0x14030c1a0 symbol=InitServer_14030C1A0 status=matched name=InitServer subsys=network
+// @decomp va=0x14030c1a0 symbol=InitServer_14030C1A0 status=cleaned name=InitServer subsys=network
 extern "C" DECOMP_NOINLINE byte *InitServer_14030C1A0()
 {
     Field<void *>(0x16073ae00) = g_ServerMethods_141348E40;

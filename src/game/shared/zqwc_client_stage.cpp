@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Advances a client weapon stage activity and sets playback rate and duration.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -72,7 +73,7 @@ extern "C" bool Ready_140A57D60(Weapon*);
 extern "C" int Lookup_140A582A0(Weapon*, int);
 extern "C" void SetRate_140A56DA0(Weapon*, float);
 
-// @decomp va=0x140a447d0 symbol=ClientStage_140A447D0 status=matched name=ClientStage subsys=weapons_and_combat
+// @decomp va=0x140a447d0 symbol=ClientStage_140A447D0 status=cleaned name=ClientStage subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ClientStage_140A447D0(Weapon* self)
 {
     if (!Resolve(self->Field<unsigned>(0x1300)))

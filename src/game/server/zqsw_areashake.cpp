@@ -52,7 +52,7 @@ static FORCEINLINE float Min(float a, float b)
 }
 using namespace Screens;
 
-// @decomp va=0x140e37a30 symbol=ShakeArea_140E37A30 status=matched name=sub_140e37a30 subsys=server_and_world
+// @decomp va=0x140e37a30 symbol=ShakeArea_140E37A30 status=cleaned name=UTIL_ScreenShake subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ShakeArea_140E37A30(const Vector& origin, float amplitude, float frequency, float duration, float radius, int command, bool airborne, Filter* filter, Player* source, float teamScale, u64 mask)
 {
     if (!enabled_1427B76F8->enabled)

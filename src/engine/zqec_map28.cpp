@@ -1,3 +1,4 @@
+// Loads map lump 35 records from the active BSP file handle into the global record vector.
 #include <cstring>
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -124,7 +125,7 @@ extern "C" char* Copy_1411BD6D0(char*, const char*, size_t);
 static TailVector<16> g_Records_160697CA8;
 }
 
-// @decomp va=0x140252cc0 symbol=LoadMapRecords_140252CC0 status=matched name=sub_140252cc0 subsys=engine_core
+// @decomp va=0x140252cc0 symbol=LoadMapRecords_140252CC0 status=cleaned name=Mod_LoadMapRecords subsys=engine_core
 extern "C" void LoadMapRecords_140252CC0()
 {
     MapLump* lump = g_LastMapLump_1666EC6CC >= 35 ? &g_MapLumps_1666EC6D0[35] : nullptr;

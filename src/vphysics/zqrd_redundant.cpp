@@ -1,3 +1,4 @@
+// Qhull: tests neighbors of a facet for degeneracy or containment relative to a deleted facet.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -124,7 +125,7 @@ __forceinline void TestFacet(Facet* f, Facet* parent)
 }
 }
 
-// @decomp va=0x1405739f0 symbol=qh_degen_redundant_neighbors status=matched name=qh_degen_redundant_neighbors subsys=physics
+// @decomp va=0x1405739f0 symbol=qh_degen_redundant_neighbors status=cleaned name=qh_degen_redundant_neighbors subsys=physics
 extern "C" DECOMP_NOINLINE void qh_degen_redundant_neighbors(Facet* f, Facet* deleted)
 {
     if (qh_IStracing >= 4)

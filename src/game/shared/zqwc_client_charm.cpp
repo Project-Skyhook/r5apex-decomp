@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Validates a charm model asset and viewmodel attachment before updating a client weapon charm.
 #include <emmintrin.h>
 #include "tier0/platform.h"
 
@@ -145,7 +146,7 @@ static DECOMP_NOINLINE const char* ViewName_140A50E50(byte* self)
 
 extern "C" void Refresh_140A3D190(byte*);
 
-// @decomp va=0x140a3d580 symbol=SetClientWeaponCharm_140A3D580 status=matched name=SetClientWeaponCharm subsys=weapons_and_combat
+// @decomp va=0x140a3d580 symbol=SetClientWeaponCharm_140A3D580 status=cleaned name=SetClientWeaponCharm subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetClientWeaponCharm_140A3D580(byte* self, const char* model, const char* attachment)
 {
     if (!model || !*model)

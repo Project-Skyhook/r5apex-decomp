@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Squirrel bindings writing MTX open-pack and craft-item user messages into reliable buffers.
 #include <intrin.h>
 #include "tier0/platform.h"
 namespace ClientMtx
@@ -90,7 +91,7 @@ extern "C" void Report_140787BF0(int, int, int);
 extern "C" bool GetItem_1408CACE0(VM*, int, u16*);
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 
-// @decomp va=0x140788490 symbol=MTX_OpenPack_140788490 status=matched name=MTX_OpenPack subsys=client_entities
+// @decomp va=0x140788490 symbol=MTX_OpenPack_140788490 status=cleaned name=MTX_OpenPack subsys=client_entities
 extern "C" DECOMP_NOINLINE int MTX_OpenPack_140788490(VM* vm)
 {
     VM** slot = &vm;
@@ -154,7 +155,7 @@ extern "C" DECOMP_NOINLINE int MTX_OpenPack_140788490(VM* vm)
     return -1;
 }
 
-// @decomp va=0x140787c70 symbol=MTX_CraftItem_140787C70 status=matched name=MTX_CraftItem subsys=client_entities
+// @decomp va=0x140787c70 symbol=MTX_CraftItem_140787C70 status=cleaned name=MTX_CraftItem subsys=client_entities
 extern "C" DECOMP_NOINLINE int MTX_CraftItem_140787C70(VM* vm)
 {
     VM** slot = &vm;

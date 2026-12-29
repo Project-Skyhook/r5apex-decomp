@@ -1,3 +1,4 @@
+// Reuses or allocates and initializes a CNetChan under the channel critical section.
 #include <cstring>
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -104,7 +105,7 @@ extern "C" void RemoveSocket_1402647B0(void**);
 extern "C" void Setup_14025F8B0(Channel*, int, const void*, const char*, void*);
 }
 
-// @decomp va=0x140264c90 symbol=CreateChannel_140264C90 status=matched name=sub_140264c90 subsys=engine_core
+// @decomp va=0x140264c90 symbol=CreateChannel_140264C90 status=cleaned name=NET_CreateNetChannel subsys=engine_core
 extern "C" Channel* CreateChannel_140264C90(int socket, const void* addr, const char* name, void* handler, bool force)
 {
     Channel* channel;

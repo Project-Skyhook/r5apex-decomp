@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
+// Records or dispatches a network message to a client or active demo recorder.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -105,7 +106,7 @@ static FORCEINLINE bool Write(Writer* writer, Message* message)
 }
 }
 
-// @decomp va=0x140302bc0 symbol=RecordMessage_140302BC0 status=matched name=RecordMessage subsys=network
+// @decomp va=0x140302bc0 symbol=RecordMessage_140302BC0 status=cleaned name=RecordMessage subsys=network
 extern "C" DECOMP_NOINLINE bool RecordMessage_140302BC0(Client* client, Message* message, bool recordOnly, bool reliable, bool voice)
 {
     if (g_Enabled_1417454F8->value && g_Recorder_1634DE408 && g_Recorder_1634DE408->active)

@@ -72,7 +72,7 @@ struct Mover
 };
 }
 
-// @decomp va=0x140c23810 symbol=RotateTo_140C23810 status=matched name=sub_140c23810 subsys=server_and_world
+// @decomp va=0x140c23810 symbol=RotateTo_140C23810 status=cleaned name=CScriptMover::RotateTo subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RotateTo_140C23810(Mover* __restrict self, const Vector& dest, float duration, float accel, float decel)
 {
     if (self->physics)

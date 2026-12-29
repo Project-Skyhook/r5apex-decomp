@@ -1,3 +1,4 @@
+// Qhull: finds extreme minimum and maximum input points along each dimension.
 #include <float.h>
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -39,7 +40,7 @@ extern "C"
 }
 }
 
-// @decomp va=0x14055f740 symbol=qh_maxmin status=matched name=qh_maxmin subsys=physics
+// @decomp va=0x14055f740 symbol=qh_maxmin status=cleaned name=qh_maxmin subsys=physics
 extern "C" DECOMP_NOINLINE Set* qh_maxmin(double* points, int count, int dim)
 {
     if (qh_zeroall_14D411168)

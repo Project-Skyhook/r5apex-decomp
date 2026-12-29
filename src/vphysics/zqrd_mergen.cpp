@@ -1,3 +1,4 @@
+// Qhull: merges neighbor lists of two facets and updates reciprocal references.
 #include "tier0/platform.h"
 
 namespace
@@ -94,7 +95,7 @@ __forceinline void Replace(Set* set, Facet* old, Facet* replacement)
 }
 }
 
-// @decomp va=0x140578410 symbol=qh_mergeneighbors status=matched name=qh_mergeneighbors subsys=physics
+// @decomp va=0x140578410 symbol=qh_mergeneighbors status=cleaned name=qh_mergeneighbors subsys=physics
 extern "C" DECOMP_NOINLINE void qh_mergeneighbors(Facet* a, Facet* b)
 {
     if (qh_IStracing >= 4)

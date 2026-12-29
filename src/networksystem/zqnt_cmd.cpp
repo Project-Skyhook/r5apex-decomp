@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Tokenizes and dispatches a client string command, ignoring demorestart and enforcing flags.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -93,7 +94,7 @@ void Execute_14020EB20(int, Command*, bool, int);
 }
 }
 
-// @decomp va=0x140306450 symbol=ClientStringCommand_140306450 status=matched name=CClient::ProcessStringCmd subsys=network
+// @decomp va=0x140306450 symbol=ClientStringCommand_140306450 status=cleaned name=CClient::ProcessStringCmd subsys=network
 extern "C" DECOMP_NOINLINE bool ClientStringCommand_140306450(Client* client, Message* msg)
 {
     const char* text = msg->text;

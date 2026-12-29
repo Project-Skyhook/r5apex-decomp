@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Resets a weapon activity state and selects an idle or alternate sequence when eligible.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -66,7 +67,7 @@ static FORCEINLINE void Clear(byte* self, int offset)
     }
 }
 
-// @decomp va=0x1410078b0 symbol=ResetActivity_1410078B0 status=matched name=ResetActivity subsys=weapons_and_combat
+// @decomp va=0x1410078b0 symbol=ResetActivity_1410078B0 status=cleaned name=ResetActivity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ResetActivity_1410078B0(byte* self)
 {
     byte* owner;

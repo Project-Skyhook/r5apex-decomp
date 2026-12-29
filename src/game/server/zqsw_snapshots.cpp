@@ -131,7 +131,7 @@ struct Snapshot { Entity* entity; Vector origin, angles; };
 }
 using namespace SnapshotList;
 
-// @decomp va=0x140cfcf00 symbol=SaveTransforms_140CFCF00 status=matched name=sub_140cfcf00 subsys=server_and_world
+// @decomp va=0x140cfcf00 symbol=SaveTransforms_140CFCF00 status=cleaned name=EntityHierarchy_SaveTransforms subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SaveTransforms_140CFCF00(Entity* __restrict self, CUtlVector<Snapshot>* out)
 {
     Snapshot item;

@@ -1,3 +1,4 @@
+// Squirrel thread_getstatus binding returning idle, running, suspended, or error.
 #include "tier0/platform.h"
 
 namespace
@@ -100,7 +101,7 @@ struct VM
 extern "C" int Throw_1410651E0(VM*, const char*);
 }
 
-// @decomp va=0x140b23c90 symbol=ThreadStatus_140B23C90 status=matched name=thread_getstatus subsys=particles
+// @decomp va=0x140b23c90 symbol=ThreadStatus_140B23C90 status=cleaned name=thread_getstatus subsys=particles
 extern "C" DECOMP_NOINLINE int ThreadStatus_140B23C90(VM* vm)
 {
     Thread* thread = reinterpret_cast<Thread*>(vm->base->ref);

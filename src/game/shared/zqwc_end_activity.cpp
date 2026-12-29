@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Ends an active weapon activity or grace window and refreshes weapon model visibility and slots.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -69,7 +70,7 @@ extern "C" void SetSlot_140BFBF50(byte*, int);
 extern "C" void Notify_141001750(byte*);
 extern "C" void Finish_140B4D550(byte*);
 
-// @decomp va=0x141001550 symbol=EndActivity_141001550 status=matched name=EndActivity subsys=weapons_and_combat
+// @decomp va=0x141001550 symbol=EndActivity_141001550 status=cleaned name=EndActivity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void EndActivity_141001550(byte* self)
 {
     int state = Field<int>(self, 0x1234);

@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Validates an optic appearance override name/index and updates the weapon bodygroup.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -65,7 +66,7 @@ extern "C" void SetGroup_140B4F520(byte*, int, int);
 extern "C" void Refresh_141001EF0(byte*);
 extern "C" void Update_140B69A90(byte*, byte*, Settings*, byte*);
 
-// @decomp va=0x141001ff0 symbol=SetOpticAppearanceOverride_141001FF0 status=matched name=SetOpticAppearanceOverride subsys=weapons_and_combat
+// @decomp va=0x141001ff0 symbol=SetOpticAppearanceOverride_141001FF0 status=cleaned name=SetOpticAppearanceOverride subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetOpticAppearanceOverride_141001FF0(byte* self, const char* name, int index)
 {
     if (!name || !name[0])

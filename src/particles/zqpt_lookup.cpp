@@ -1,3 +1,4 @@
+// Looks up a named Squirrel script object by scope, falling back to the VM root table.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -104,7 +105,7 @@ extern "C" int Get_141064850(VM*, int);
 extern "C" RefEntry* FindRef_140B34650(void*, Object*, void**, RefEntry**, bool);
 }
 
-// @decomp va=0x140b24f50 symbol=LookupScriptObject_140B24F50 status=matched name=LookupScriptObject subsys=particles
+// @decomp va=0x140b24f50 symbol=LookupScriptObject_140B24F50 status=cleaned name=LookupScriptObject subsys=particles
 extern "C" DECOMP_NOINLINE bool LookupScriptObject_140B24F50(Script* self, const char* name, Object* out, const char* scope)
 {
     if (Find_141063F90(self->vm, name, out, scope) < 0)

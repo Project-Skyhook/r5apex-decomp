@@ -1,3 +1,4 @@
+// Squirrel bindings returning client entities and NPCs within a given team, filter, and radius.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -53,7 +54,7 @@ static FORCEINLINE bool StringAt(VM* vm, int index, const char*& out, Value& typ
 
 }
 
-// @decomp va=0x1408cdc00 symbol=EntitiesInRange_1408CDC00 status=matched name=EntitiesInRange subsys=client_entities
+// @decomp va=0x1408cdc00 symbol=EntitiesInRange_1408CDC00 status=cleaned name=EntitiesInRange subsys=client_entities
 extern "C" DECOMP_NOINLINE int EntitiesInRange_1408CDC00(VM* vm)
 {
     const char* name = nullptr;
@@ -119,7 +120,7 @@ extern "C" DECOMP_NOINLINE int EntitiesInRange_1408CDC00(VM* vm)
     return 1;
 }
 
-// @decomp va=0x1408cd510 symbol=NpcsInRange_1408CD510 status=matched name=NpcsInRange subsys=client_entities
+// @decomp va=0x1408cd510 symbol=NpcsInRange_1408CD510 status=cleaned name=NpcsInRange subsys=client_entities
 extern "C" DECOMP_NOINLINE int NpcsInRange_1408CD510(VM* vm)
 {
     const char* name = nullptr;

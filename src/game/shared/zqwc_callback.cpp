@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Prepares weapon event arguments and dispatches a single-event script callback.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -138,7 +139,7 @@ static FORCEINLINE int Callback(Weapon* self, int method)
     return answer;
 }
 
-// @decomp va=0x14100b230 symbol=DispatchEvent_14100B230 status=matched name=DispatchEvent subsys=weapons_and_combat
+// @decomp va=0x14100b230 symbol=DispatchEvent_14100B230 status=cleaned name=DispatchEvent subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int DispatchEvent_14100B230(Weapon* self, Event* event)
 {
     Prepare_14100B0C0(event->first, event->second, event->mode, event->value, 0);

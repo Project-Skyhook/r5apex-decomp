@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Checks player eligibility and ammo stages before starting a weapon activity sequence.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -94,7 +95,7 @@ static FORCEINLINE float CurrentTime(byte* self)
     return time;
 }
 
-// @decomp va=0x1410095e0 symbol=TryStart_1410095E0 status=matched name=TryStart subsys=weapons_and_combat
+// @decomp va=0x1410095e0 symbol=TryStart_1410095E0 status=cleaned name=TryStart subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool TryStart_1410095E0(byte* self)
 {
     byte* player = Resolve(Field<unsigned>(self, 0x11f0));

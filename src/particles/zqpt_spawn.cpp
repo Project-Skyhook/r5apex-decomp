@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-remove-flags /fp:fast
 // @decomp-flags /fp:precise
+// Spawns an info_particle_system entity attached to an owner at the requested origin and angles.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -114,7 +115,7 @@ extern "C" void ActivateNetworkSlot_140D743F0(Entity*);
 extern "C" u8 CClientMgr_CheckAndSend(void*, int, int, int);
 }
 
-// @decomp va=0x140b826f0 symbol=SpawnEffect_140B826F0 status=matched name=SpawnEffect subsys=particles
+// @decomp va=0x140b826f0 symbol=SpawnEffect_140B826F0 status=cleaned name=SpawnEffect subsys=particles
 extern "C" DECOMP_NOINLINE Entity* SpawnEffect_140B826F0(Entity* owner, int index, int attachment, int parentSlot,
     const Vector& origin, const Vector& angles)
 {

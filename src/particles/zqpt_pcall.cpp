@@ -1,3 +1,4 @@
+// Squirrel thread_pcall binding calling a thread function with variadic args without propagating errors.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -101,7 +102,7 @@ extern "C" int Throw_1410651E0(VM*, const char*);
 extern "C" int Call_141065280(VM*, int, int, int);
 }
 
-// @decomp va=0x140b22ca0 symbol=ThreadProtectedCall_140B22CA0 status=matched name=thread_pcall subsys=particles
+// @decomp va=0x140b22ca0 symbol=ThreadProtectedCall_140B22CA0 status=cleaned name=thread_pcall subsys=particles
 extern "C" DECOMP_NOINLINE int ThreadProtectedCall_140B22CA0(VM* vm)
 {
     ObjectPtr obj(vm->base[0]);

@@ -1,3 +1,4 @@
+// Qhull: iteratively merges coplanar, concave, and degenerate facets from the merge set.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -60,7 +61,7 @@ extern "C" void CheckFlipped_14057E7D0(Facet*, int);
 extern "C" void PrintHull_140583670();
 }
 
-// @decomp va=0x1405730c0 symbol=qh_all_merges status=matched name=qh_all_merges subsys=physics
+// @decomp va=0x1405730c0 symbol=qh_all_merges status=cleaned name=qh_all_merges subsys=physics
 extern "C" DECOMP_NOINLINE void qh_all_merges(int reduce, int test)
 {
     int coplanar = 0, concave = 0, degenerate = 0, recent = 0;

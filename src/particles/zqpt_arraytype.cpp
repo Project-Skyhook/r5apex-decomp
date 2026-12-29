@@ -1,3 +1,4 @@
+// Resolves inferred element/return types for native Squirrel array methods.
 #include "tier0/platform.h"
 
 namespace
@@ -31,7 +32,7 @@ extern "C" int ArraySort_140B208F0(VM*);
 extern "C" Type* MakeClosureType_140B354A0(Shared*, void*, Type**, int, int, bool);
 }
 
-// @decomp va=0x140b21560 symbol=ArrayNativeType_140B21560 status=matched name=ArrayNativeType subsys=particles
+// @decomp va=0x140b21560 symbol=ArrayNativeType_140B21560 status=cleaned name=ArrayNativeType subsys=particles
 extern "C" DECOMP_NOINLINE Type* ArrayNativeType_140B21560(Shared* shared, Native function, void*,
     Type* __restrict array, Type** args, int* count, void*, bool* __restrict matched)
 {

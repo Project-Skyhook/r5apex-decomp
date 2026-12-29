@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Qhull: merges flipped facets into their best neighboring facets.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -122,7 +123,7 @@ extern "C" Facet* BestNeighbor_140574760(Facet*, double*, double*, double*);
 extern "C" int MergeDegenerate_140576190();
 }
 
-// @decomp va=0x140574a90 symbol=qh_flippedmerges status=matched name=qh_flippedmerges subsys=physics
+// @decomp va=0x140574a90 symbol=qh_flippedmerges status=cleaned name=qh_flippedmerges subsys=physics
 extern "C" DECOMP_NOINLINE void qh_flippedmerges(Facet* list, int* merged)
 {
     int count = 0;

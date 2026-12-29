@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Clears activity timers, invokes finish callbacks, and transitions the weapon to its next animation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -83,7 +84,7 @@ extern "C" float Rate_14101BE50(byte*);
 extern "C" bool IsSelected_140B52D20(void*, byte*);
 extern "C" void Select_141008170(byte*, bool);
 
-// @decomp va=0x14100b7c0 symbol=FinishActivity_14100B7C0 status=matched name=FinishActivity subsys=weapons_and_combat
+// @decomp va=0x14100b7c0 symbol=FinishActivity_14100B7C0 status=cleaned name=FinishActivity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void FinishActivity_14100B7C0(byte* self)
 {
     SetTime(self, 0x1230, 0.f);

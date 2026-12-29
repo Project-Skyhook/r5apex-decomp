@@ -1,3 +1,4 @@
+// Compares two Squirrel objects using either default ordering or a user-supplied comparator closure.
 #include "tier0/platform.h"
 
 namespace
@@ -78,7 +79,7 @@ extern "C" void Miles_SetStackSize_1410641B0(VM*, int);
 }
 
 // The array slot in the comparator ABI is unused. Only the two elements are read.
-// @decomp va=0x140b20340 symbol=SortCompare_140B20340 status=matched name=SortCompare subsys=particles
+// @decomp va=0x140b20340 symbol=SortCompare_140B20340 status=cleaned name=SortCompare subsys=particles
 extern "C" DECOMP_NOINLINE bool SortCompare_140B20340(VM* vm, void*, const ObjectPtr& a,
     const ObjectPtr& b, int index, int* result)
 {

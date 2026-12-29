@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Squirrel binding performing a client line trace and returning a hit result table.
 #include "vscript/script_instance.h"
 
 namespace
@@ -126,7 +127,7 @@ extern "C" void NewTable_141063280(VM*, int);
 extern "C" void WriteTraceResult_1408B47C0(VM*, Trace*);
 }
 
-// @decomp va=0x1408b5d00 symbol=ScriptTraceLine_1408B5D00 status=matched name=ScriptTraceLine subsys=client_entities
+// @decomp va=0x1408b5d00 symbol=ScriptTraceLine_1408B5D00 status=cleaned name=ScriptTraceLine subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptTraceLine_1408B5D00(VM* vm, int options)
 {
     int count = Count(vm);

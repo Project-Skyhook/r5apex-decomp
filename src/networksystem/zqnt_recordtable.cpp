@@ -1,3 +1,4 @@
+// Reads record entries from an async reader and swaps in a refreshed lookup table under lock.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -94,7 +95,7 @@ extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 }
 
-// @decomp va=0x14032ca20 symbol=RefreshRecordTable_14032CA20 status=matched name=RefreshRecordTable subsys=network
+// @decomp va=0x14032ca20 symbol=RefreshRecordTable_14032CA20 status=cleaned name=RefreshRecordTable subsys=network
 extern "C" DECOMP_NOINLINE int RefreshRecordTable_14032CA20(void*, void* reader, size_t count, size_t, int status)
 {
     if (!status)

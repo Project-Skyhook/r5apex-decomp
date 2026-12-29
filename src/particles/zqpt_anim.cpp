@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Copies model scale, model index, cycle, effects, and sequence state between animating entities.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -84,7 +85,7 @@ static FORCEINLINE void ClearEffect(Entity* self, unsigned bit)
 }
 }
 
-// @decomp va=0x140bdcd70 symbol=CopyAnimation_140BDCD70 status=matched name=CopyAnimation subsys=particles
+// @decomp va=0x140bdcd70 symbol=CopyAnimation_140BDCD70 status=cleaned name=CopyAnimation subsys=particles
 extern "C" DECOMP_NOINLINE void CopyAnimation_140BDCD70(Entity* self, const Entity* source)
 {
     float scale = source->scale;

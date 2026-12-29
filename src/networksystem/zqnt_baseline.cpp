@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Serializes server send tables and class infos into the baseline storage buffer.
 #include "tier0/platform.h"
 
 namespace
@@ -89,7 +90,7 @@ static DECOMP_NOINLINE void SendTable_ClearChangedFlags(Table* table)
 }
 }
 
-// @decomp va=0x140309240 symbol=CreateBaseline_140309240 status=matched name=SV_CreateBaseline subsys=network
+// @decomp va=0x140309240 symbol=CreateBaseline_140309240 status=cleaned name=SV_CreateBaseline subsys=network
 extern "C" DECOMP_NOINLINE bool CreateBaseline_140309240()
 {
     if (!g_Game_141732048)

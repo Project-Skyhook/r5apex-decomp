@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Inserts or replaces a Squirrel debugger line breakpoint and sends an XML acknowledgement.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -140,7 +141,7 @@ static FORCEINLINE void Write(Server* self, const char (&text)[N])
 }
 
 
-// @decomp va=0x140b27e60 symbol=AddLineBreakpoint_140B27E60 status=matched name=AddLineBreakpoint subsys=particles
+// @decomp va=0x140b27e60 symbol=AddLineBreakpoint_140B27E60 status=cleaned name=AddLineBreakpoint subsys=particles
 extern "C" DECOMP_NOINLINE void AddLineBreakpoint_140B27E60(Server* self, const Breakpoint* key)
 {
     {

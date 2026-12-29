@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Selects and plays the idle or alternate idle sequence for a client weapon.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -44,7 +45,7 @@ extern "C" int Sequence_1405FA240(Weapon*, int);
 extern "C" bool Alternate_14086B040(byte*);
 extern "C" bool TryPlay_140A58440(Weapon*, int);
 
-// @decomp va=0x140a439b0 symbol=ClientIdle_140A439B0 status=matched name=ClientIdle subsys=weapons_and_combat
+// @decomp va=0x140a439b0 symbol=ClientIdle_140A439B0 status=cleaned name=ClientIdle subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClientIdle_140A439B0(Weapon* self)
 {
     if (!self->Field<byte>(0x1e4c))

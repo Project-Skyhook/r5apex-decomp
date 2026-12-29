@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Clips a line segment against an axis-aligned bounding box with tolerance, returning hit interval info.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -16,7 +17,7 @@ static FORCEINLINE float Sign(float f)
 }
 }
 
-// @decomp va=0x1403194c0 symbol=ClipBox_1403194C0 status=matched name=ClipBox subsys=network
+// @decomp va=0x1403194c0 symbol=ClipBox_1403194C0 status=cleaned name=ClipBox subsys=network
 extern "C" DECOMP_NOINLINE bool ClipBox_1403194C0(const float* start, const float* delta, const float* mins, const float* maxs, float tolerance, Interval* hit)
 {
     float enter = 0, enterScale = 1, leave = 1, leaveScale = 1;

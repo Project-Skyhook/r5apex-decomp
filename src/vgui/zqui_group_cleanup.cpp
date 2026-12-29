@@ -1,3 +1,4 @@
+// Destroys a VGUI BuildGroup, disposing its dialog handle and owned name/storage allocations.
 #include <intrin.h>
 #include "tier1/utl_buffer_purge.h"
 
@@ -96,7 +97,7 @@ static FORCEINLINE void Free(void* pointer)
 }
 }
 
-// @decomp va=0x14048b8f0 symbol=BuildGroup_Destroy_14048B8F0 status=matched name=BuildGroup_Dtor subsys=vgui_and_input
+// @decomp va=0x14048b8f0 symbol=BuildGroup_Destroy_14048B8F0 status=cleaned name=BuildGroup_Dtor subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void BuildGroup_Destroy_14048B8F0(BuildGroup* self)
 {
     self->methods = Methods_14136E140;

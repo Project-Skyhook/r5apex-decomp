@@ -1,3 +1,4 @@
+// Qhull: replaces a vertex reference in a ridge, deleting the ridge if both endpoints match.
 #include <intrin.h>
 #include <stdlib.h>
 #include "tier0/platform.h"
@@ -103,7 +104,7 @@ __forceinline void CopyNonConvex(Ridge* r)
 }
 }
 
-// @decomp va=0x14057a540 symbol=qh_renameridgevertex status=matched name=qh_renameridgevertex subsys=physics
+// @decomp va=0x14057a540 symbol=qh_renameridgevertex status=cleaned name=qh_renameridgevertex subsys=physics
 extern "C" DECOMP_NOINLINE void qh_renameridgevertex(Ridge* r, Vertex* oldVertex, Vertex* newVertex)
 {
     int index = 0;

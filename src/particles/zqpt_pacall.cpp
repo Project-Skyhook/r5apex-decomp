@@ -1,3 +1,4 @@
+// Squirrel thread_pacall binding calling a thread function with array args without propagating errors.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -107,7 +108,7 @@ extern "C" int Call_141065280(VM*, int, int, int);
 extern "C" ObjectPtr g_Null_142348B20;
 }
 
-// @decomp va=0x140b22f30 symbol=ThreadProtectedArrayCall_140B22F30 status=matched name=thread_pacall subsys=particles
+// @decomp va=0x140b22f30 symbol=ThreadProtectedArrayCall_140B22F30 status=cleaned name=thread_pacall subsys=particles
 extern "C" DECOMP_NOINLINE int ThreadProtectedArrayCall_140B22F30(VM* vm)
 {
     ObjectPtr obj(vm->base[0]);

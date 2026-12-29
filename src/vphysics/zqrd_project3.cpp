@@ -1,3 +1,4 @@
+// Qhull: prints a 3D facet projected onto its plane with inner/outer offset geometry.
 #include <intrin.h>
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -101,7 +102,7 @@ struct Ridge
 };
 }
 
-// @decomp va=0x14056cd40 symbol=PrintProjectedFacet3_14056CD40 status=matched name=PrintProjectedFacet3 subsys=physics
+// @decomp va=0x14056cd40 symbol=PrintProjectedFacet3_14056CD40 status=cleaned name=PrintProjectedFacet3 subsys=physics
 extern "C" DECOMP_NOINLINE void PrintProjectedFacet3_14056CD40(void* fp, Facet* f, double* color)
 {
     double black[3] = {0, 0, 0};

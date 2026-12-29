@@ -141,7 +141,7 @@ static float next_14D4EA6B8;
 }
 using namespace EntityClusters;
 
-// @decomp va=0x140c07de0 symbol=UpdateClusters_140C07DE0 status=matched name=sub_140c07de0 subsys=server_and_world
+// @decomp va=0x140c07de0 symbol=UpdateClusters_140C07DE0 status=cleaned name=EntityClusters_Update subsys=server_and_world
 extern "C" DECOMP_NOINLINE void UpdateClusters_140C07DE0()
 {
     Refresh_140C07AB0();

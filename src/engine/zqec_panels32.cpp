@@ -1,3 +1,4 @@
+// Recursively collects VGUI popup panels whose names match a given prefix.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -64,7 +65,7 @@ static FORCEINLINE bool StartsWith(const char* text, const char* prefix, s64 n)
 }
 }
 
-// @decomp va=0x1402850d0 symbol=FindPanels_1402850D0 status=matched name=sub_1402850d0 subsys=engine_core
+// @decomp va=0x1402850d0 symbol=FindPanels_1402850D0 status=cleaned name=VGui_FindPanels subsys=engine_core
 extern "C" void FindPanels_1402850D0(List* list, const char* prefix)
 {
     Handle root = g_Surface_14D40B3B0->methods->Root(g_Surface_14D40B3B0);

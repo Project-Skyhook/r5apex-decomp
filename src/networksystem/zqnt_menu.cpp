@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Reads a SVC_Menu message type, length, and KeyValues payload from a bit-stream reader.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -244,7 +245,7 @@ struct MenuMessage
     int type, length;
 };
 
-// @decomp va=0x14035c390 symbol=ReadMenu_14035C390 status=matched name=SVC_Menu::ReadFromBuffer subsys=network
+// @decomp va=0x14035c390 symbol=ReadMenu_14035C390 status=cleaned name=SVC_Menu::ReadFromBuffer subsys=network
 extern "C" DECOMP_NOINLINE bool ReadMenu_14035C390(MenuMessage* msg, MessageReader* reader)
 {
     msg->type = short(reader->Read(16));

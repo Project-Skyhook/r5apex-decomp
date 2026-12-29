@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Qhull: projects degenerate input dimensions or lifts points to a paraboloid for Delaunay.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -37,7 +38,7 @@ extern "C" double *qh_lower_14D411188, *qh_upper_14D411180, *qh_points_14D410D40
 extern "C" void qh_projectpoints(signed char*, int, double*, int, int, double*, int);
 extern "C" void qh_setdelaunay(int, int, double*);
 
-// @decomp va=0x140560440 symbol=qh_projectinput status=matched name=qh_projectinput subsys=physics
+// @decomp va=0x140560440 symbol=qh_projectinput status=cleaned name=qh_projectinput subsys=physics
 extern "C" DECOMP_NOINLINE void qh_projectinput()
 {
     int dim = qh_input_14D410D34;

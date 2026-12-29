@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Draws a 16-segment debug overlay circle in client world space.
 #include "tier0/platform.h"
 #include <emmintrin.h>
 #include <math.h>
@@ -65,7 +66,7 @@ static FORCEINLINE void Line(const Vector& start, const Vector& end, int r, int 
 }
 }
 
-// @decomp va=0x140b78690 symbol=Circle_140B78690 status=matched name=NDebugOverlay_Client::Circle subsys=particles
+// @decomp va=0x140b78690 symbol=Circle_140B78690 status=cleaned name=NDebugOverlay_Client::Circle subsys=particles
 extern "C" DECOMP_NOINLINE void Circle_140B78690(const Vector& origin, const Vector& axisX, const Vector& axisY,
     float radius, int r, int g, int b, int alpha, bool noDepthTest, float duration)
 {

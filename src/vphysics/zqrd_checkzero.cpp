@@ -1,3 +1,4 @@
+// Qhull: verifies whether facets are clearly convex or require pre-merging.
 #include <float.h>
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -42,7 +43,7 @@ extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void DistPlane_14055B4F0(double*, Facet*, double*);
 }
 
-// @decomp va=0x1405733a0 symbol=qh_checkzero status=matched name=qh_checkzero subsys=physics
+// @decomp va=0x1405733a0 symbol=qh_checkzero status=cleaned name=qh_checkzero subsys=physics
 extern "C" DECOMP_NOINLINE int qh_checkzero(int all)
 {
     Facet* list;

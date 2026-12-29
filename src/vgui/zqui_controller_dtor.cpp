@@ -1,3 +1,4 @@
+// Destroys a VGUI AnimationController, freeing its sequences, panel buffers, and base panel.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -34,7 +35,7 @@ extern "C" void ClearPanelBuffers_140489ff0(List*);
 extern "C" void Panel_Destroy_1404C3050(AnimationController*);
 }
 
-// @decomp va=0x140484b60 symbol=DestroyObject_140484B60 status=matched name=AnimationController_Dtor subsys=vgui_and_input
+// @decomp va=0x140484b60 symbol=DestroyObject_140484B60 status=cleaned name=AnimationController_Dtor subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void DestroyObject_140484B60(AnimationController* self)
 {
     self->methods = &Methods_14136D7F8;

@@ -1,3 +1,4 @@
+// Squirrel thread_wakeup binding resuming a suspended thread with optional yield return value.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -112,7 +113,7 @@ extern "C" void Miles_SetStackSize_1410641B0(VM*, int);
 extern "C" ObjectPtr g_Null_142348B20;
 }
 
-// @decomp va=0x140b239f0 symbol=ThreadWakeup_140B239F0 status=matched name=thread_wakeup subsys=particles
+// @decomp va=0x140b239f0 symbol=ThreadWakeup_140B239F0 status=cleaned name=thread_wakeup subsys=particles
 extern "C" DECOMP_NOINLINE int ThreadWakeup_140B239F0(VM* vm)
 {
     struct WakeState

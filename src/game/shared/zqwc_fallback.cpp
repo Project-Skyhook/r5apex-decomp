@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Resets a weapon to its fallback/idle activity state when owner or ammo constraints prevent continuation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -79,7 +80,7 @@ static FORCEINLINE void SetValue(byte* self, int offset, T value)
     }
 }
 
-// @decomp va=0x141007ad0 symbol=Fallback_141007AD0 status=matched name=Fallback subsys=weapons_and_combat
+// @decomp va=0x141007ad0 symbol=Fallback_141007AD0 status=cleaned name=Fallback subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool Fallback_141007AD0(byte* self, bool force)
 {
     byte* owner = Resolve(Field<unsigned>(self, 0x11f0));

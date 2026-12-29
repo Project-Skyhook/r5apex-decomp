@@ -1,3 +1,4 @@
+// Qhull: deletes shared ridges and transfers remaining ridges from source to destination facet.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -114,7 +115,7 @@ __forceinline void DeleteRidge(Ridge* ridge)
 }
 }
 
-// @decomp va=0x140578790 symbol=qh_mergeridges status=matched name=qh_mergeridges subsys=physics
+// @decomp va=0x140578790 symbol=qh_mergeridges status=cleaned name=qh_mergeridges subsys=physics
 extern "C" DECOMP_NOINLINE void qh_mergeridges(Facet* src, Facet* dest)
 {
     if (qh_IStracing >= 4)

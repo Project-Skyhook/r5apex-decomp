@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Initializes a BaseAnimatingOverlay entity vtable, layer indices, and collision flags.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -60,7 +61,7 @@ static FORCEINLINE void Set(Entity* self, byte& dest, byte value)
 }
 }
 
-// @decomp va=0x140b69700 symbol=InitOverlay_140B69700 status=matched name=InitOverlay subsys=particles
+// @decomp va=0x140b69700 symbol=InitOverlay_140B69700 status=cleaned name=InitOverlay subsys=particles
 extern "C" DECOMP_NOINLINE Entity* InitOverlay_140B69700(Entity* self)
 {
     BaseAnimatingOverlay_Constructor_140CCDB60(self);

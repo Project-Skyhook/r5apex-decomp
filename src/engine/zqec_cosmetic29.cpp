@@ -1,3 +1,4 @@
+// Inserts an MTX cosmetic name into the type-selected RB-tree registry up to 4096 entries.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -130,7 +131,7 @@ extern "C" u16 NewNode_1401B5280(Tree*);
 extern "C" void Tree_InsertRebalanceShort_1402A7750(Tree*, u16);
 }
 
-// @decomp va=0x1402a7340 symbol=AddCosmetic_1402A7340 status=matched name=sub_1402a7340 subsys=engine_core
+// @decomp va=0x1402a7340 symbol=AddCosmetic_1402A7340 status=cleaned name=MTX_AddCosmetic subsys=engine_core
 extern "C" u16 AddCosmetic_1402A7340(const char* name, int type)
 {
     if (g_Count_141746D70 >= 4096)

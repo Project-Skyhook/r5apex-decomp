@@ -1,3 +1,4 @@
+// Qhull: deletes interior vertices and refreshes vertex neighbor lists.
 #include "tier0/platform.h"
 
 namespace
@@ -118,7 +119,7 @@ __forceinline void Update()
 }
 }
 
-// @decomp va=0x14057db10 symbol=qh_updatevertices status=matched name=qh_updatevertices subsys=physics
+// @decomp va=0x14057db10 symbol=qh_updatevertices status=cleaned name=qh_updatevertices subsys=physics
 extern "C" DECOMP_NOINLINE void qh_updatevertices()
 {
     if (qh_IStracing >= 3)

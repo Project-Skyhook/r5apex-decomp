@@ -1,4 +1,5 @@
 // @decomp-flags /d2Loop1
+// Enumerates host network adapter bind addresses via GetAdaptersInfo.
 #include <intrin.h>
 #include <cstring>
 #include "tier0/platform.h"
@@ -58,7 +59,7 @@ extern "C" void Set_14047FA30(Text*, const char*, size_t);
 extern "C" void Add_1402695E0(void*, Text*);
 extern "C" void Grow_1401E1080(Flags*, int);
 
-// @decomp va=0x1402673d0 symbol=BuildBindAddresses_1402673D0 status=matched name=sub_1402673d0 subsys=engine_core
+// @decomp va=0x1402673d0 symbol=BuildBindAddresses_1402673D0 status=cleaned name=BuildBindAddresses subsys=engine_core
 extern "C" void BuildBindAddresses_1402673D0(void* self, void* addresses, Flags* flags)
 {
     Adapter temp;

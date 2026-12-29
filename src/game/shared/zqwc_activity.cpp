@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Transitions a weapon into an activity state, invoking callbacks and scheduling fallback or animation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -74,7 +75,7 @@ static FORCEINLINE byte* Resolve(const unsigned& handle)
     return entry.serial == (handle >> 16) ? entry.entity : nullptr;
 }
 
-// @decomp va=0x1410087b0 symbol=StartActivity_1410087B0 status=matched name=StartActivity subsys=weapons_and_combat
+// @decomp va=0x1410087b0 symbol=StartActivity_1410087B0 status=cleaned name=StartActivity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool StartActivity_1410087B0(byte* self, bool alternate, bool special)
 {
     byte* owner = Resolve(Field<unsigned>(self, 0x11f0));

@@ -1,3 +1,4 @@
+// Destroys a VGUI ListViewPanel by marking item panels for deletion and releasing list/image buffers.
 #include <intrin.h>
 #include "tier1/utl_buffer_purge.h"
 
@@ -85,7 +86,7 @@ extern "C" void ClearItems_1404BA520(Items*);
 extern "C" void Panel_Destroy_1404C3050(ListViewPanel*);
 }
 
-// @decomp va=0x1404b81a0 symbol=ListViewPanel_Destroy_1404B81A0 status=matched name=ListViewPanel_Dtor subsys=vgui_and_input
+// @decomp va=0x1404b81a0 symbol=ListViewPanel_Destroy_1404B81A0 status=cleaned name=ListViewPanel_Dtor subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ListViewPanel_Destroy_1404B81A0(ListViewPanel* self)
 {
     self->methods = Methods_14137DAE0;

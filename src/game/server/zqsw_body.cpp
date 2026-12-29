@@ -131,7 +131,7 @@ struct Owner { byte pad[0x130]; CUtlVector<Summary> summaries; };
 }
 using namespace ImpactSummaries;
 
-// @decomp va=0x140d7a8a0 symbol=Add_140D7A8A0 status=matched name=sub_140d7a8a0 subsys=server_and_world
+// @decomp va=0x140d7a8a0 symbol=Add_140D7A8A0 status=cleaned name=PhysicsSummary_Add subsys=server_and_world
 extern "C" DECOMP_NOINLINE int Add_140D7A8A0(Owner* self, Body* body, float strength, const Vector* linear, const Vector* angular, bool includeOthers)
 {
     int index = self->summaries.AddToTail();

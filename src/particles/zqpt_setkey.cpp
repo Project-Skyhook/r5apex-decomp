@@ -1,3 +1,4 @@
+// Sets a particle key-value property, warning on model/texture keys that require dedicated setters.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -39,7 +40,7 @@ extern "C" const char* TypeName_140716240(int);
 extern "C" int Format_14047CBE0(char*, int, const char*, ...);
 }
 
-// @decomp va=0x140b5c010 symbol=SetKeyValue_140B5C010 status=matched name=SetKeyValue subsys=particles
+// @decomp va=0x140b5c010 symbol=SetKeyValue_140B5C010 status=cleaned name=SetKeyValue subsys=particles
 extern "C" DECOMP_NOINLINE bool SetKeyValue_140B5C010(Entity* self, const char* key, const Value& value)
 {
     if (strcmp(key, "model") == 0)

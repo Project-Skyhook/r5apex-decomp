@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Squirrel binding performing a hull trace and returning only the hit fraction.
 #include "vscript/script_instance.h"
 
 namespace
@@ -88,7 +89,7 @@ extern "C" void Warn_1408DDB70(const char*, ...);
 extern "C" void PushFloat_141061DA0(VM*, float);
 }
 
-// @decomp va=0x1408b45a0 symbol=Script_TraceHullFraction_1408B45A0 status=matched name=Script_TraceHullFraction subsys=client_entities
+// @decomp va=0x1408b45a0 symbol=Script_TraceHullFraction_1408B45A0 status=cleaned name=Script_TraceHullFraction subsys=client_entities
 extern "C" DECOMP_NOINLINE int Script_TraceHullFraction_1408B45A0(VM* vm)
 {
     int count = Count(vm);

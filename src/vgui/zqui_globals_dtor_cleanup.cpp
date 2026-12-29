@@ -1,3 +1,4 @@
+// Clears and releases the global VGUI registry data, index/name trees, and value lists.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -47,7 +48,7 @@ static FORCEINLINE void ReleaseTree(Tree& tree)
 }
 }
 
-// @decomp va=0x140535ce0 symbol=ReleaseRegistry_140535CE0 status=matched name=ReleaseRegistry subsys=vgui_and_input
+// @decomp va=0x140535ce0 symbol=ReleaseRegistry_140535CE0 status=cleaned name=ReleaseRegistry subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ReleaseRegistry_140535CE0()
 {
     ClearRegistry_140535F60();

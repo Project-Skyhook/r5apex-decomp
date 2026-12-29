@@ -1,3 +1,4 @@
+// Destroys a HUD option button, releasing its target, caption, label array, and option list.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -77,7 +78,7 @@ extern "C" void DeleteTarget_14117FCF0(void*, int);
 extern "C" void Button_Destroy_1404979A0(OptionButton*);
 }
 
-// @decomp va=0x140944ca0 symbol=OptionButton_Destroy_140944CA0 status=matched name=OptionButton_Dtor subsys=hud_and_rui
+// @decomp va=0x140944ca0 symbol=OptionButton_Destroy_140944CA0 status=cleaned name=OptionButton_Dtor subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void OptionButton_Destroy_140944CA0(OptionButton* self)
 {
     self->methods = Methods_141488110;

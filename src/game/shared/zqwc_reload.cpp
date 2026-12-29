@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Validates ammo capacity and state flags before initiating a weapon reload sequence.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -79,7 +80,7 @@ extern "C" bool CanStart_14101AB30(byte*);
 extern "C" bool TryReload_14100DD30(byte*, bool, byte, int);
 extern "C" void Animate_14100E1C0(byte*, bool);
 
-// @decomp va=0x14100de00 symbol=Reload_14100DE00 status=matched name=Reload subsys=weapons_and_combat
+// @decomp va=0x14100de00 symbol=Reload_14100DE00 status=cleaned name=Reload subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool Reload_14100DE00(byte* self)
 {
     SetFlag(self, 0x1297, 0);

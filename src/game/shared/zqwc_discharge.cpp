@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Invokes SustainedDischargeBegin on the shared weapon, consuming ammo or flagging completion.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -99,7 +100,7 @@ static FORCEINLINE int Invoke(Weapon* self)
     return answer;
 }
 
-// @decomp va=0x14100b5b0 symbol=BeginDischarge_14100B5B0 status=matched name=BeginDischarge subsys=weapons_and_combat
+// @decomp va=0x14100b5b0 symbol=BeginDischarge_14100B5B0 status=cleaned name=BeginDischarge subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool BeginDischarge_14100B5B0(Weapon* self)
 {
     if (!self->callbacks[13])

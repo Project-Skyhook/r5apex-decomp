@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Resets server signon state, cancels pending transfers, and rebuilds initial signon messages.
 #include "tier0/platform.h"
 
 namespace
@@ -86,7 +87,7 @@ static DECOMP_NOINLINE byte MgrList_SetFlag(void* self, byte val)
 }
 }
 
-// @decomp va=0x140309ae0 symbol=RestartSignon_140309AE0 status=matched name=RestartSignon subsys=network
+// @decomp va=0x140309ae0 symbol=RestartSignon_140309AE0 status=cleaned name=RestartSignon subsys=network
 extern "C" DECOMP_NOINLINE bool RestartSignon_140309AE0()
 {
     ((void (*)(Interface*, int, int))g_Events_141741310.methods[11])(&g_Events_141741310, 11, 0);

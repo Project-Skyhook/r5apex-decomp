@@ -1,3 +1,4 @@
+// Squirrel thread_call binding invoking a thread root function with variadic arguments.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -103,7 +104,7 @@ extern "C" int Call_141065280(VM*, int, int, int);
 extern "C" ObjectPtr g_Null_142348B20;
 }
 
-// @decomp va=0x140b23200 symbol=ThreadCall_140B23200 status=matched name=thread_call subsys=particles
+// @decomp va=0x140b23200 symbol=ThreadCall_140B23200 status=cleaned name=thread_call subsys=particles
 extern "C" DECOMP_NOINLINE int ThreadCall_140B23200(VM* vm)
 {
     ObjectPtr obj(vm->base[0]);

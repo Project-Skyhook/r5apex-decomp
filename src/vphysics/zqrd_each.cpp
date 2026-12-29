@@ -1,3 +1,4 @@
+// Qhull: iterates Voronoi ridges around a site vertex and invokes the output callback.
 #include "tier0/platform.h"
 
 namespace
@@ -115,7 +116,7 @@ __forceinline Set* Collect(Vertex* v)
 }
 }
 
-// @decomp va=0x140568a40 symbol=qh_eachvoronoi status=matched name=qh_eachvoronoi subsys=physics
+// @decomp va=0x140568a40 symbol=qh_eachvoronoi status=cleaned name=qh_eachvoronoi subsys=physics
 extern "C" DECOMP_NOINLINE int qh_eachvoronoi(void* fp, Callback output, Vertex* site, int count, int select, int order)
 {
     ++qh_vertex_visit_14D4115CC;

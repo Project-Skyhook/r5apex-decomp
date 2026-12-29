@@ -1,3 +1,4 @@
+// Updates a video options toggle button between enabled/disabled and unavailable states.
 #include <intrin.h>
 #include "tier1/utl_buffer_purge.h"
 
@@ -92,7 +93,7 @@ static FORCEINLINE void AddOption(OptionButton* button, const char (&label)[N])
 }
 }
 
-// @decomp va=0x1409ac890 symbol=UpdateToggle_1409AC890 status=matched name=VideoOptions_UpdateToggle subsys=hud_and_rui
+// @decomp va=0x1409ac890 symbol=UpdateToggle_1409AC890 status=cleaned name=VideoOptions_UpdateToggle subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void UpdateToggle_1409AC890(VideoOptions* self, bool enabled)
 {
     auto button = self->toggle;

@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Formats a human-readable entity description with class, weapon/player/NPC name, and origin.
 #include "vscript/script_instance.h"
 
 namespace
@@ -43,7 +44,7 @@ static DECOMP_NOINLINE const char* PlayerName_14068DB80(void*, int index)
 extern "C" void Format_14047CBE0(char*, u64, const char*, ...);
 }
 
-// @decomp va=0x1408d5130 symbol=DescribeEntity_1408D5130 status=matched name=DescribeEntity subsys=client_entities
+// @decomp va=0x1408d5130 symbol=DescribeEntity_1408D5130 status=cleaned name=DescribeEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE void DescribeEntity_1408D5130(Value* value, char* out, u64 size)
 {
     if (!size)

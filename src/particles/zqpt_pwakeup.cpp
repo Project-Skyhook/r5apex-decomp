@@ -1,3 +1,4 @@
+// Squirrel thread_pwakeup binding resuming a suspended thread without propagating errors.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -112,7 +113,7 @@ extern "C" void Miles_SetStackSize_1410641B0(VM*, int);
 extern "C" ObjectPtr* SQValue_Assign(ObjectPtr*, const ObjectPtr*);
 }
 
-// @decomp va=0x140b237b0 symbol=ThreadProtectedWakeup_140B237B0 status=matched name=thread_pwakeup subsys=particles
+// @decomp va=0x140b237b0 symbol=ThreadProtectedWakeup_140B237B0 status=cleaned name=thread_pwakeup subsys=particles
 extern "C" DECOMP_NOINLINE int ThreadProtectedWakeup_140B237B0(VM* vm)
 {
     struct WakeState

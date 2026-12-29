@@ -1,3 +1,4 @@
+// Collects ConVar names matching the command argument prefix for console autocomplete.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -60,7 +61,7 @@ static FORCEINLINE size_t MatchPrefix(const char* name, const char* prefix)
     return length;
 }
 
-// @decomp va=0x140213e00 symbol=CompleteConVar_140213E00 status=matched name=sub_140213e00 subsys=engine_core
+// @decomp va=0x140213e00 symbol=CompleteConVar_140213E00 status=cleaned name=Cmd_CompleteConVar subsys=engine_core
 extern "C" int CompleteConVar_140213E00(const char* input, char out[128][128])
 {
     const char* prefix = input;

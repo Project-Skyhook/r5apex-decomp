@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Squirrel binding performing a filtered hull trace and returning a result table.
 #include "vscript/script_instance.h"
 
 namespace
@@ -104,7 +105,7 @@ extern "C" void NewTable_141063280(VM*, int);
 extern "C" void WriteTraceResult_1408B47C0(VM*, Trace*);
 }
 
-// @decomp va=0x1408b7360 symbol=TraceHullFiltered_1408B7360 status=matched name=TraceHullFiltered subsys=client_entities
+// @decomp va=0x1408b7360 symbol=TraceHullFiltered_1408B7360 status=cleaned name=TraceHullFiltered subsys=client_entities
 extern "C" DECOMP_NOINLINE int TraceHullFiltered_1408B7360(VM* vm)
 {
     int count = Count(vm);

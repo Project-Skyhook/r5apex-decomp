@@ -1,3 +1,4 @@
+// Console command handler applying option flags to VGUI panels matching a name prefix.
 #include <stdlib.h>
 #include <intrin.h>
 #include <cstring>
@@ -71,7 +72,7 @@ struct Command
 };
 }
 
-// @decomp va=0x1402852b0 symbol=SetPanelOptions_1402852B0 status=matched name=sub_1402852b0 subsys=engine_core
+// @decomp va=0x1402852b0 symbol=SetPanelOptions_1402852B0 status=cleaned name=VGui_SetPanelOptions subsys=engine_core
 extern "C" void SetPanelOptions_1402852B0(const Command* cmd)
 {
     if (cmd->count < 2)

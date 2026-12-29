@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Builds a recipient filter and dispatches a server target event with optional reliability.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -151,7 +152,7 @@ static FORCEINLINE u8* Resolve(u32 handle)
 
 extern "C" void Event_140B81690(Owner*, int, int, int, Filter*);
 
-// @decomp va=0x140e3e080 symbol=Dispatch_140e3e080 status=matched name=sub_140e3e080 subsys=server_and_world
+// @decomp va=0x140e3e080 symbol=Dispatch_140e3e080 status=cleaned name=ServerEvent_DispatchToTarget subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Dispatch_140e3e080(Owner* owner, int a, int b, int c, bool reliable)
 {
     Filter filter;

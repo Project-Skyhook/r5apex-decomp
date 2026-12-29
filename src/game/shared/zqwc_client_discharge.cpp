@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Invokes SustainedDischargeBegin on the client weapon and consumes ammo pool if positive.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -86,7 +87,7 @@ static FORCEINLINE int Invoke(Weapon* self)
     return answer;
 }
 
-// @decomp va=0x140a468f0 symbol=BeginClientDischarge_140A468F0 status=matched name=BeginClientDischarge subsys=weapons_and_combat
+// @decomp va=0x140a468f0 symbol=BeginClientDischarge_140A468F0 status=cleaned name=BeginClientDischarge subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool BeginClientDischarge_140A468F0(Weapon* self)
 {
     if (!self->callbacks[13])

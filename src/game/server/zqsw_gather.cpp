@@ -132,7 +132,7 @@ extern "C" int NewEntry_1401B4970(CUtlVector<Snapshot>*);
 }
 using namespace PositionList;
 
-// @decomp va=0x140d7f6a0 symbol=Gather_140D7F6A0 status=matched name=sub_140d7f6a0 subsys=server_and_world
+// @decomp va=0x140d7f6a0 symbol=Gather_140D7F6A0 status=cleaned name=EntityHierarchy_GatherPositions subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Gather_140D7F6A0(void*, Entity* entity)
 {
     if (!entity)

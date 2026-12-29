@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
+// Advances an animation cycle using sequence playback rate, clamping or wrapping as flagged.
 #include "tier0/platform.h"
 #include <cstddef>
 #include <intrin.h>
@@ -62,7 +63,7 @@ extern "C" Sequence* GetSequence_1401D1F80(StudioHdr*, int);
 extern "C" float Mod_141201D94(float, float);
 }
 
-// @decomp va=0x140b42080 symbol=ComputeCycle_140B42080 status=matched name=ComputeCycle subsys=particles
+// @decomp va=0x140b42080 symbol=ComputeCycle_140B42080 status=cleaned name=ComputeCycle subsys=particles
 extern "C" DECOMP_NOINLINE float ComputeCycle_140B42080(float time, float cycle, float previous, float playback,
     StudioHdr* hdr, int sequence, float* pose, bool* wrapped)
 {

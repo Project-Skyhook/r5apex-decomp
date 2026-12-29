@@ -1,3 +1,4 @@
+// Qhull: identifies facets with duplicate ridges and queues them for merging.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -91,7 +92,7 @@ __forceinline bool HasNeighbor(Facet* n, Facet* f)
 }
 }
 
-// @decomp va=0x140575ad0 symbol=qh_mark_dupridges status=matched name=qh_mark_dupridges subsys=physics
+// @decomp va=0x140575ad0 symbol=qh_mark_dupridges status=cleaned name=qh_mark_dupridges subsys=physics
 extern "C" DECOMP_NOINLINE void qh_mark_dupridges(Facet* list)
 {
     int count = 0;

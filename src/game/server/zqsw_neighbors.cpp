@@ -47,7 +47,7 @@ static FORCEINLINE float DistanceSquared(const Vector& a, const Vector& b)
 }
 using namespace Nearby;
 
-// @decomp va=0x140cb6100 symbol=HasNeighbors_140CB6100 status=matched name=sub_140cb6100 subsys=server_and_world
+// @decomp va=0x140cb6100 symbol=HasNeighbors_140CB6100 status=cleaned name=Entity_HasFriendlyNeighbors subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool HasNeighbors_140CB6100(Entity* self, void*, float radius)
 {
     float limit = radius * radius;

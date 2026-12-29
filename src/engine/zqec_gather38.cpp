@@ -1,3 +1,4 @@
+// Gathers model LOD draw entries across body parts using skin remap indices and cached materials.
 #include "tier0/platform.h"
 
 namespace
@@ -17,7 +18,7 @@ struct Cache { void* unknown; Table* tables; byte pad[32]; Material** materials;
 struct Draw { Material* material; void* reserved; Strip* strip; byte* data; };
 }
 
-// @decomp va=0x140456430 symbol=GatherDraws_140456430 status=matched name=sub_140456430 subsys=engine_core
+// @decomp va=0x140456430 symbol=GatherDraws_140456430 status=cleaned name=Model_GatherDraws subsys=engine_core
 extern "C" unsigned GatherDraws_140456430(void*, Header* header, Cache* cache, int skin, int lod, int flag, Draw* output, unsigned capacity)
 {
     unsigned count = 0;

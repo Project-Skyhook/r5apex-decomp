@@ -1,3 +1,4 @@
+// Removes a network channel from active and queued lists, unlinks it, and optionally destroys it.
 #include <intrin.h>
 #include <cstring>
 #include "tier0/platform.h"
@@ -74,7 +75,7 @@ extern "C" void Unlink_14026C820(Queue*, u16);
 extern "C" void Destroy_14025F5D0(Channel*);
 extern "C" void Delete_14117FCF0(void*, size_t);
 
-// @decomp va=0x140264ed0 symbol=Close_140264ED0 status=matched name=sub_140264ed0 subsys=engine_core
+// @decomp va=0x140264ed0 symbol=Close_140264ED0 status=cleaned name=NET_CloseNetChannel subsys=engine_core
 extern "C" void Close_140264ED0(Channel* channel, bool destroy)
 {
     if (!channel)

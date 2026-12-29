@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Validates weapon state/timing guards and transitions to the requested primary or alternate activity.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -63,7 +64,7 @@ extern "C" void Cancel_141006870(byte*, bool);
 extern "C" void Notify_141001750(byte*);
 extern "C" void Clear_14101C950(byte*);
 
-// @decomp va=0x141008170 symbol=SelectActivity_141008170 status=matched name=SelectActivity subsys=weapons_and_combat
+// @decomp va=0x141008170 symbol=SelectActivity_141008170 status=cleaned name=SelectActivity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool SelectActivity_141008170(byte* self, bool alternate)
 {
     if (!Resolve(Field<unsigned>(self, 0x11f0)))

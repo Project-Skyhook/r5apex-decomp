@@ -1,3 +1,4 @@
+// Reads model path entries from a buffer and loads each into the pool array with progress ticks.
 #include <string.h>
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -106,7 +107,7 @@ extern "C" Pool g_Pool_14171C180;
 extern "C" Progress g_Progress_141741310;
 extern "C" Models g_Index_14173B210;
 
-// @decomp va=0x14028ff40 symbol=ReadModels_14028FF40 status=matched name=sub_14028ff40 subsys=engine_core
+// @decomp va=0x14028ff40 symbol=ReadModels_14028FF40 status=cleaned name=Mod_ReadModels subsys=engine_core
 extern "C" void** ReadModels_14028FF40(char* end, Buffer* b)
 {
     int count = ReadCount(b, end);

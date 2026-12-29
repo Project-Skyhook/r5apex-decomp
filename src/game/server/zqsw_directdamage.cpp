@@ -35,7 +35,7 @@ using namespace DirectDamage;
 extern "C" char nearWarning_141511A10[];
 extern "C" char farWarning_141511A40[];
 extern "C" char rangeWarning_141511A68[];
-// @decomp va=0x140d49f00 symbol=DirectDamage_140D49F00 status=matched name=sub_140d49f00 subsys=server_and_world
+// @decomp va=0x140d49f00 symbol=DirectDamage_140D49F00 status=cleaned name=RadiusDamage_Direct subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DirectDamage_140D49F00(const Vector& origin, void* attacker, void* inflictor, float amount, float minimum, float falloff, float radius, int flags, float value, float force, int damageFlags, int id)
 {
     if (0.f > falloff)

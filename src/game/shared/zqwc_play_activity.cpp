@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Resolves a weapon activity to a sequence (with fallback) and starts playback for the specified duration.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -51,7 +52,7 @@ extern "C" void Invalidate_140B5DFD0(byte*, int);
 extern "C" void StopSequence_140CCCCA0(byte*);
 extern "C" void Refresh_140B4E700(byte*);
 
-// @decomp va=0x140ffcd40 symbol=PlayActivity_140FFCD40 status=matched name=PlayActivity subsys=weapons_and_combat
+// @decomp va=0x140ffcd40 symbol=PlayActivity_140FFCD40 status=cleaned name=PlayActivity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void PlayActivity_140FFCD40(byte* self, int activity, float time)
 {
     int index = Field<int>(self, 0x1324);

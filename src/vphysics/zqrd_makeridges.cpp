@@ -1,3 +1,4 @@
+// Qhull: constructs ridge structures between a facet and its neighbors.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -74,7 +75,7 @@ extern "C" Ridge* NewRidge_14057D8B0();
 extern "C" Set* DeleteNth_140584280(Set*, int, int, int);
 }
 
-// @decomp va=0x140575840 symbol=qh_makeridges status=matched name=qh_makeridges subsys=physics
+// @decomp va=0x140575840 symbol=qh_makeridges status=cleaned name=qh_makeridges subsys=physics
 extern "C" DECOMP_NOINLINE void qh_makeridges(Facet* f)
 {
     Facet* const duplicate = reinterpret_cast<Facet*>(2);

@@ -1,3 +1,4 @@
+// Draws a client debug overlay cross oriented to the local player eye angles.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -67,7 +68,7 @@ static FORCEINLINE Player* LocalPlayer()
 }
 }
 
-// @decomp va=0x140b78b90 symbol=ScreenCross_140B78B90 status=matched name=NDebugOverlay_Client::Cross3DOriented subsys=particles
+// @decomp va=0x140b78b90 symbol=ScreenCross_140B78B90 status=cleaned name=NDebugOverlay_Client::Cross3DOriented subsys=particles
 extern "C" DECOMP_NOINLINE void ScreenCross_140B78B90(const Vector& origin, float size, int r, int g, int b,
     bool noDepthTest, float duration)
 {

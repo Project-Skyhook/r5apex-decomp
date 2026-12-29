@@ -1,3 +1,4 @@
+// Clones a Squirrel table, struct, array, or instance object into a new reference.
 #include <intrin.h>
 #include <new>
 #include "tier0/platform.h"
@@ -166,7 +167,7 @@ static FORCEINLINE RefCounted* CloneInstance(SharedState* state, Instance* sourc
 }
 }
 
-// @decomp va=0x1410a1ec0 symbol=Clone_1410A1EC0 status=matched name=SQVM::Clone subsys=squirrel_vm
+// @decomp va=0x1410a1ec0 symbol=Clone_1410A1EC0 status=cleaned name=SQVM::Clone subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Clone_1410A1EC0(VM* vm, const Object& source, ObjectPtr& output)
 {
     switch (int(source.type))

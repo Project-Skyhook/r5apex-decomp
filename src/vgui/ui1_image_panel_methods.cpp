@@ -55,7 +55,7 @@ extern "C" MemAlloc* g_MemAlloc_14D40B538;
 extern "C" MemAlloc* GetMemAlloc_140462930();
 extern "C" int Compare_140466D30(const char*, const char*);
 extern "C" char* Strncpy_1411BD6D0(char*, const char*, size_t);
-extern "C" void UtlVecAddU64_1401e97e0(void*, const void*);
+extern "C" int UtlVecAddU64_1401e97e0(void*, const void*);
 extern "C" void W13P_Panel_SetSize(void*, int, int);
 extern "C" void ApplyPanelScheme_1404C98C0(ImagePanel*, void*);
 }
@@ -117,3 +117,4 @@ extern "C" DECOMP_NOINLINE void ImagePanel_SetImageName_1404A93E0(ImagePanel* pa
         newName[size - 1] = 0;
     panel->methods->InvalidateLayout(panel, false, true);
 }
+

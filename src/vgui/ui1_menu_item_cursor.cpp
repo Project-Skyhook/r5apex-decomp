@@ -185,3 +185,9 @@ extern "C" DECOMP_NOINLINE void CvarToggleCheckButton_NotifyModified_14049E100(T
     if (button->methods->IsSelected(button) != button->originalValue)
         button->methods->PostAction(button, new KeyValues("ControlModified"));
 }
+
+// @decomp va=0x1404beba0 symbol=MessageBox_PostClose_1404BEBA0 status=matched name=vgui::GuiMessageBox::vfunc_315 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void MessageBox_PostClose_1404BEBA0(Frame* panel)
+{
+    panel->methods->PostMessage(panel, panel, new KeyValues("Close"), 0.0f);
+}

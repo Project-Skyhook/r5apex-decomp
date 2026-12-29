@@ -83,3 +83,14 @@ extern "C" DECOMP_NOINLINE bool TouchCacheItem_1401F68E0(CacheSection* section, 
     TouchByIndex(manager, index);
     return true;
 }
+
+// @decomp va=0x1401f5ec0 symbol=LockCount_1401F5EC0 status=matched name=sub_1401f5ec0 subsys=engine_core
+extern "C" DECOMP_NOINLINE int LockCount_1401F5EC0(Manager* manager, size_t handle)
+{
+    Guard guard(manager);
+    int count = 0;
+    const u16 index = manager->FromHandle(handle);
+    if (index != 0xffff)
+        count = manager->lists.entries[index].locks;
+    return count;
+}

@@ -11,7 +11,7 @@ extern "C" u32 g_PendingRenderJob_14D3FC4C0;
 extern "C" InterfaceObject* g_pD3D11Ctx_14d3f7f10;
 extern "C" InterfaceObject* g_PendingRenderResource_1671FB930;
 extern "C" void* g_PendingRenderStorage_14D3FC4B8;
-extern "C" void WaitForJob_14045BF20(u32, int, u64);
+extern "C" void WaitForJob_14045BF20(u32, u64, u64);
 }
 
 // @decomp va=0x140405690 symbol=FinishPendingRenderMapping_140405690 status=matched name=sub_140405690 subsys=rendering
@@ -40,4 +40,5 @@ extern "C" DECOMP_NOINLINE void FinishPendingRenderMapping_140405690()
     }
     g_PendingRenderStorage_14D3FC4B8 = nullptr;
 }
+
 

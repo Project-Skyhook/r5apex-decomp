@@ -26,13 +26,13 @@ struct RichText
 
 }
 
-extern "C" Input* g_Input_14D40B3A8;
+extern "C" Input* g_Input_14D40B3B8;
 
 // @decomp va=0x1404ddd50 symbol=EndRichSelectionDrag_1404DDD50 status=matched name=vgui::RichTextCommon::vfunc_112 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void EndRichSelectionDrag_1404DDD50(RichText* text)
 {
     text->dragging = false;
-    g_Input_14D40B3A8->methods->SetMouseCapture(g_Input_14D40B3A8, nullptr);
+    g_Input_14D40B3B8->methods->SetMouseCapture(g_Input_14D40B3B8, nullptr);
     alignas(16) int start;
     alignas(16) int end;
     if (text->methods->GetSelection(text, &start, &end))

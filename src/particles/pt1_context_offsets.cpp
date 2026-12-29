@@ -32,7 +32,7 @@ struct ParticleDefinition
     ParticleVector<s64> offsets[6];
 };
 
-extern "C" void GrowVector_1401EE690(ParticleVector<s64>*, int);
+extern "C" void UtlVecAddMult_1401ee690(ParticleVector<s64>*, int);
 }
 
 // @decomp va=0x140b12090 symbol=BuildParticleContextOffsets_140B12090 status=matched name=sub_140b12090 subsys=particles
@@ -63,7 +63,7 @@ extern "C" DECOMP_NOINLINE void BuildParticleContextOffsets_140B12090(ParticleDe
             for (; index < count; ++index)
             {
                 const int slot = contextOffsets->count;
-                GrowVector_1401EE690(contextOffsets, 1);
+                UtlVecAddMult_1401ee690(contextOffsets, 1);
                 contextOffsets->data[slot] = definition->contextSize;
                 ParticleOperator* op = ops->data[index];
                 const s64 fixedBytes = op->methods->GetFixedContextBytes(op);

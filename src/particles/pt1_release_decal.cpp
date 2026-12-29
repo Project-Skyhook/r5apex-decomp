@@ -28,7 +28,7 @@ struct RenderDecal
 
 extern "C" const void* g_MaterialSystem_14D40B378;
 extern "C" const byte RenderBaseMethods_1414BE6F0;
-extern "C" void PurgeDecalGeometry_140AFCC90(void* geometry);
+extern "C" void ObjAfcc_Purge4(u8* geometry);
 
 extern "C" void LoadDecalMaterials_140AFA990(RenderDecal*);
 
@@ -62,7 +62,7 @@ extern "C" DECOMP_NOINLINE void Destroy_140AFCB40(void* object)
     auto* op = static_cast<RenderDecal*>(object);
     ReleaseMaterials(op->fallbackMaterials);
     ReleaseMaterials(op->materials);
-    PurgeDecalGeometry_140AFCC90(op->cachedGeometry);
+    ObjAfcc_Purge4(reinterpret_cast<u8*>(op->cachedGeometry));
     op->methods = &RenderBaseMethods_1414BE6F0;
 }
 

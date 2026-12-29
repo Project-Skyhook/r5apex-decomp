@@ -30,13 +30,13 @@ struct Entry
     void (*callback)();
 };
 
-extern "C" void Reserve_140317430(Arguments*, int);
+extern "C" void Reserve_140317430(Arguments*, s64);
 extern "C" void Grow_1401E9C50(Arguments*, s64);
 extern "C" void Callback_140FE36F0();
 extern "C" void Callback_140FE3690();
 extern "C" void Callback_140FE3600();
 extern "C" void Callback_140FE3550();
-extern "C" void Register_141058EA0(void*, Entry*, void*, void*, bool);
+extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
 
 static FORCEINLINE void Append(Arguments& args, int value)
 {
@@ -70,7 +70,7 @@ extern "C" DECOMP_NOINLINE void GrappleAutoAim_RegisterScriptFunctions_140FA05C0
         Reserve_140317430(&entry.args, 1);
         Append(entry.args, 13);
         entry.callback = Callback_140FE36F0;
-        Register_141058EA0(vm, &entry, nullptr, nullptr, false);
+        Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
         static Entry entry;
@@ -89,7 +89,7 @@ extern "C" DECOMP_NOINLINE void GrappleAutoAim_RegisterScriptFunctions_140FA05C0
         Reserve_140317430(&entry.args, 1);
         Append(entry.args, 13);
         entry.callback = Callback_140FE3690;
-        Register_141058EA0(vm, &entry, nullptr, nullptr, false);
+        Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
         static Entry entry;
@@ -108,7 +108,7 @@ extern "C" DECOMP_NOINLINE void GrappleAutoAim_RegisterScriptFunctions_140FA05C0
         Reserve_140317430(&entry.args, 1);
         Append(entry.args, 13);
         entry.callback = Callback_140FE3600;
-        Register_141058EA0(vm, &entry, nullptr, nullptr, false);
+        Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
         static Entry entry;
@@ -127,6 +127,6 @@ extern "C" DECOMP_NOINLINE void GrappleAutoAim_RegisterScriptFunctions_140FA05C0
         Reserve_140317430(&entry.args, 1);
         Append(entry.args, 13);
         entry.callback = Callback_140FE3550;
-        Register_141058EA0(vm, &entry, nullptr, nullptr, false);
+        Register_141058EA0(vm, &entry, nullptr, false, false);
     }
 }

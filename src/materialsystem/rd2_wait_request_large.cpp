@@ -12,8 +12,8 @@ extern "C" bool g_LockHeld_167208B0C;
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId();
 extern "C" bool TryLock_14045C0A0(Lock*);
 extern "C" bool WaitForLock_14045C070(Lock*);
-extern "C" bool Help_14045BAC0(bool (*)(Lock*), Lock*, u64, int);
-extern "C" void HelpOrSleep_14045A1D0(bool (*)(Lock*), Lock*, u64, int, void*, bool);
+extern "C" bool Help_14045BAC0(bool (*)(Lock*), Lock*, u64, u64);
+extern "C" void HelpOrSleep_14045A1D0(bool (*)(Lock*), Lock*, u64, u64, void*, bool);
 extern "C" void Release_14045C1E0(Lock*);
 extern "C" void Update_140441220();
 

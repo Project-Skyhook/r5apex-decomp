@@ -31,7 +31,7 @@ struct Entry
 };
 
 extern "C" void* g_ServerVM_14D4EA680;
-extern "C" void Reserve_140317430(Arguments*, int);
+extern "C" void Reserve_140317430(Arguments*, s64);
 extern "C" void Grow_1401E9C50(Arguments*, s64);
 extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
 

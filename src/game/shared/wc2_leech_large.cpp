@@ -30,12 +30,12 @@ struct Entry
     void (*callback)();
 };
 
-extern "C" void Reserve_140317430(Arguments*, int);
+extern "C" void Reserve_140317430(Arguments*, s64);
 extern "C" void Grow_1401E9C50(Arguments*, s64);
 extern "C" void Callback_140FE34B0();
 extern "C" void Callback_140FE3450();
 extern "C" void Callback_140FE33F0();
-extern "C" void Register_141058EA0(void*, Entry*, void*, void*, bool);
+extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
 
 static FORCEINLINE void Append(Arguments& args, int value)
 {
@@ -69,7 +69,7 @@ extern "C" DECOMP_NOINLINE void Leech_RegisterScriptFunctions_140FA15C0(void* vm
         Reserve_140317430(&entry.args, 1);
         Append(entry.args, 13);
         entry.callback = Callback_140FE34B0;
-        Register_141058EA0(vm, &entry, nullptr, nullptr, false);
+        Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
         static Entry entry;
@@ -88,7 +88,7 @@ extern "C" DECOMP_NOINLINE void Leech_RegisterScriptFunctions_140FA15C0(void* vm
         Reserve_140317430(&entry.args, 1);
         Append(entry.args, 13);
         entry.callback = Callback_140FE3450;
-        Register_141058EA0(vm, &entry, nullptr, nullptr, false);
+        Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
         static Entry entry;
@@ -107,6 +107,6 @@ extern "C" DECOMP_NOINLINE void Leech_RegisterScriptFunctions_140FA15C0(void* vm
         Reserve_140317430(&entry.args, 1);
         Append(entry.args, 13);
         entry.callback = Callback_140FE33F0;
-        Register_141058EA0(vm, &entry, nullptr, nullptr, false);
+        Register_141058EA0(vm, &entry, nullptr, false, false);
     }
 }

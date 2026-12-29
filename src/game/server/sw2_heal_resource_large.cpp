@@ -31,7 +31,7 @@ struct Entry
     void (*callback)();
 };
 
-extern "C" void Reserve_140317430(Arguments*, int);
+extern "C" void Reserve_140317430(Arguments*, s64);
 extern "C" void Grow_1401E9C50(Arguments*, s64);
 extern "C" void Callback_140D12670();
 extern "C" void Callback_140D125F0();

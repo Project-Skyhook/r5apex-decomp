@@ -10,7 +10,7 @@ struct ScriptArray
     int count;
 };
 extern "C" bool SQArray_Remove_140B1D920(ScriptArray*, int);
-extern "C" int sq_throwerror_1410651e0(VM*, const char*);
+extern "C" int Miles_RaiseError_1410651E0(VM*, const char*);
 extern "C" const char g_IndexOutOfRange_1414D5708[];
 }
 
@@ -41,7 +41,7 @@ extern "C" DECOMP_NOINLINE int RemoveScriptArrayEntry_140B1FF10(VM* vm)
         code = 1;
     }
     else
-        code = sq_throwerror_1410651e0(vm, g_IndexOutOfRange_1414D5708);
+        code = Miles_RaiseError_1410651E0(vm, g_IndexOutOfRange_1414D5708);
 
     if ((tag & 0x08000000u) && --object->refs == 0)
         object->Release();

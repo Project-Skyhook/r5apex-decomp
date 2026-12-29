@@ -165,7 +165,7 @@ struct Entry
 extern "C" void Init_1401E9980(Args*, s64, s64);
 extern "C" void Reserve_140317430(Args*, s64);
 extern "C" void Grow_1401E9C50(Args*, s64);
-extern "C" void Register_141058EA0(ScriptVM*, Entry*, int, bool, bool);
+extern "C" void Register_141058EA0(ScriptVM*, Entry*, void*, bool, bool);
 
 struct DynamicEntry : Entry
 {
@@ -266,7 +266,7 @@ extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* scr
         e.name = "RegisterNetworkedVariable";
         e.native = "Script_RegisterNetworkedVariable";
         e.callback = Callback_140C7C9B0;
-        Register_141058EA0(script, &e, 0, true, false);
+        Register_141058EA0(script, &e, nullptr, true, false);
     }
     {
         static Entry e = { nullptr, nullptr, nullptr, nullptr, nullptr, 1, 0, 0, nullptr, 0, 33, { nullptr, 0, 0, 0 }, nullptr };
@@ -278,7 +278,7 @@ extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* scr
         e.name = "GetNetworkedVariableIndex";
         e.native = "Script_GetNetworkedVariableIndex";
         e.callback = Callback_140C7C9F0;
-        Register_141058EA0(script, &e, 0, true, false);
+        Register_141058EA0(script, &e, nullptr, true, false);
     }
     {
         static Entry e = { nullptr, nullptr, nullptr, nullptr, nullptr, 1, 0, 0, nullptr, 0, 33, { nullptr, 0, 0, 0 }, nullptr };
@@ -298,7 +298,7 @@ extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* scr
         Add(e.args, 34);
         Add(e.args, 6);
         e.callback = Callback_140C8A1A0;
-        Register_141058EA0(script, &e, 0, false, false);
+        Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
@@ -318,7 +318,7 @@ extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* scr
         Add(e.args, 34);
         Add(e.args, 5);
         e.callback = Callback_140C8A100;
-        Register_141058EA0(script, &e, 0, false, false);
+        Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
@@ -338,7 +338,7 @@ extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* scr
         Add(e.args, 34);
         Add(e.args, 1);
         e.callback = Callback_140C8A060;
-        Register_141058EA0(script, &e, 0, false, false);
+        Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
@@ -359,7 +359,7 @@ extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* scr
         Add(e.args, 1);
         Add(e.args, 1);
         e.callback = Callback_140C89FA0;
-        Register_141058EA0(script, &e, 0, false, false);
+        Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
@@ -379,7 +379,7 @@ extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* scr
         Add(e.args, 34);
         Add(e.args, 1);
         e.callback = Callback_140C89F30;
-        Register_141058EA0(script, &e, 0, false, false);
+        Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
@@ -399,7 +399,7 @@ extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* scr
         Add(e.args, 34);
         Add(e.args, 13);
         e.callback = Callback_140C89E80;
-        Register_141058EA0(script, &e, 0, false, false);
+        Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
@@ -418,7 +418,7 @@ extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* scr
         Reserve_140317430(&e.args, 1);
         Add(e.args, 34);
         e.callback = Callback_140C89E20;
-        Register_141058EA0(script, &e, 0, false, false);
+        Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
@@ -437,7 +437,7 @@ extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* scr
         Reserve_140317430(&e.args, 1);
         Add(e.args, 34);
         e.callback = Callback_140C89D40;
-        Register_141058EA0(script, &e, 0, false, false);
+        Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
@@ -456,7 +456,7 @@ extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* scr
         Reserve_140317430(&e.args, 1);
         Add(e.args, 34);
         e.callback = Callback_140C89C60;
-        Register_141058EA0(script, &e, 0, false, false);
+        Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
@@ -475,7 +475,7 @@ extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* scr
         Reserve_140317430(&e.args, 1);
         Add(e.args, 34);
         e.callback = Callback_140C89BC0;
-        Register_141058EA0(script, &e, 0, false, false);
+        Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
@@ -494,6 +494,6 @@ extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* scr
         Reserve_140317430(&e.args, 1);
         Add(e.args, 34);
         e.callback = Callback_140C89B60;
-        Register_141058EA0(script, &e, 0, false, false);
+        Register_141058EA0(script, &e, nullptr, false, false);
     }
 }

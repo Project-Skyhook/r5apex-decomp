@@ -52,7 +52,7 @@ struct RuntimeEntry : Entry
 };
 
 extern "C" void* g_Script_14D4D9700;
-extern "C" void Reserve_140317430(Arguments*, int);
+extern "C" void Reserve_140317430(Arguments*, s64);
 extern "C" void Grow_1401E9C50(Arguments*, s64);
 struct InlineEntry : Entry
 {

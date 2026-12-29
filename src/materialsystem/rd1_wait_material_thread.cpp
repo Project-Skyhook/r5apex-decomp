@@ -9,7 +9,7 @@ struct RenderThreadState
 };
 extern "C" RenderThreadState* g_RenderThreadState_141985BE8;
 extern "C" u32 g_RenderJob_14171A9D8;
-extern "C" void WaitForJob_14045BF20(u32, int, u64);
+extern "C" void WaitForJob_14045BF20(u32, u64, u64);
 struct RenderLock { void* state; };
 extern "C" RenderLock g_CS_16717fcc0;
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(RenderLock*);
@@ -30,3 +30,4 @@ extern "C" DECOMP_NOINLINE void WaitForMaterialThread_1403CA550(void*)
         return;
     }
 }
+

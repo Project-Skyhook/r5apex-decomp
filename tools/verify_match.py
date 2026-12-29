@@ -448,6 +448,18 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
         mask = bytearray(len(fn_bytes))
         fn_relocs = []
 
+        from capstone.x86 import (
+            X86_OP_REG,
+            X86_REG_RAX, X86_REG_RCX, X86_REG_RDX,
+            X86_REG_R8, X86_REG_R9, X86_REG_R10, X86_REG_R11,
+        )
+        _VOLATILE_REGS = {
+            X86_REG_RAX, X86_REG_RCX, X86_REG_RDX,
+            X86_REG_R8, X86_REG_R9, X86_REG_R10, X86_REG_R11,
+        }
+        imgbase_regs: set[int] = set()
+        used_imgbase = False
+
         for ins in md.disasm(fn_bytes, b):
             ins_off = ins.address - b
             # Check for RIP-relative memory operand (always disp32 in x64, even if Capstone reports disp_size==2)
@@ -462,6 +474,15 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
                 disp = struct.unpack_from("<i", ins.bytes, ins.disp_offset)[0]
                 target_rva = (ins.address + ins.size + disp) & 0xFFFFFFFF
                 rip_adj = ins.size - (ins.disp_offset + 4)
+
+                # Track registers loaded with __ImageBase (lea reg, [rip - cur_rva] -> target_rva == 0)
+                if ins.mnemonic == "lea" and len(ins.operands) >= 2 and ins.operands[0].type == X86_OP_REG:
+                    dst_reg = ins.operands[0].reg
+                    if target_rva == 0:
+                        imgbase_regs.add(dst_reg)
+                        used_imgbase = True
+                    else:
+                        imgbase_regs.discard(dst_reg)
 
                 sym_name, is_stub, stub_overlap = _resolve_map_symbol(target_rva, "rva")
                 const_bytes = None
@@ -503,6 +524,50 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
                     "is_stub": is_stub,
                     "stub_overlap": stub_overlap,
                 })
+            elif used_imgbase:
+                # Mask IMAGE_REL_AMD64_ADDR32NB (type=3) disp32 operands:
+                #   (a) memory op indexed off an active __ImageBase register with disp32 in a PE section, OR
+                #   (b) LEA with disp32 matching an exact linker .map symbol RVA (e.g. lea rdx, [rax*8 + rva_sym])
+                mem_op = next((op for op in ins.operands if op.type == X86_OP_MEM), None)
+                if mem_op is not None and ins.disp_offset > 0 and ins.disp_offset + 4 <= ins.size:
+                    disp32 = struct.unpack_from("<I", ins.bytes, ins.disp_offset)[0]
+                    is_base_rel = (
+                        mem_op.mem.base in imgbase_regs
+                        or (mem_op.mem.index in imgbase_regs and mem_op.mem.scale == 1)
+                    )
+                    in_any_sec = any(
+                        s.VirtualAddress <= disp32 < s.VirtualAddress + max(s.Misc_VirtualSize, s.SizeOfRawData)
+                        for s in pe.sections
+                    )
+                    is_exact_lea_sym = (ins.mnemonic == "lea" and disp32 in map_sym_by_rva)
+                    if (is_base_rel and in_any_sec) or is_exact_lea_sym:
+                        rel_off = ins_off + ins.disp_offset
+                        for bi in range(rel_off, min(rel_off + 4, len(mask))):
+                            mask[bi] = 1
+                        sym_name, is_stub, stub_overlap = _resolve_map_symbol(disp32, "rva")
+                        fn_relocs.append({
+                            "offset": rel_off,
+                            "size": 4,
+                            "type": 3,  # IMAGE_REL_AMD64_ADDR32NB
+                            "target": sym_name,
+                            "const_bytes": None,
+                            "verify_const": False,
+                            "check_len": None,
+                            "is_stub": is_stub,
+                            "stub_overlap": stub_overlap,
+                        })
+
+                # Propagate or invalidate __ImageBase register tracking
+                if ins.mnemonic == "call":
+                    imgbase_regs.difference_update(_VOLATILE_REGS)
+                elif ins.mnemonic == "mov" and len(ins.operands) == 2 and ins.operands[0].type == X86_OP_REG:
+                    if ins.operands[1].type == X86_OP_REG and ins.operands[1].reg in imgbase_regs:
+                        imgbase_regs.add(ins.operands[0].reg)
+                    else:
+                        imgbase_regs.discard(ins.operands[0].reg)
+                elif len(ins.operands) >= 1 and ins.operands[0].type == X86_OP_REG:
+                    if ins.mnemonic not in ("cmp", "test", "push"):
+                        imgbase_regs.discard(ins.operands[0].reg)
 
             # Mask external CALL / JMP rel32 displacements
             if ins.size == 5 and ins.bytes[0] in (0xE8, 0xE9):

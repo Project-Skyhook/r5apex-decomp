@@ -1,3 +1,4 @@
+// Server AI create senses.
 #include <new>
 #include "tier0/platform.h"
 
@@ -82,7 +83,7 @@ static FORCEINLINE Senses* Construct(Senses* s)
 }
 }
 
-// @decomp va=0x140eb8c10 symbol=CreateSenses_140EB8C10 status=matched name=shared_vfunc_eb8c10 subsys=ai_and_nav
+// @decomp va=0x140eb8c10 symbol=CreateSenses_140EB8C10 status=cleaned name=CreateSenses subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Senses* CreateSenses_140EB8C10(void* npc)
 {
     if (!g_Allocator_14D40B538)

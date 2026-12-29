@@ -1,3 +1,4 @@
+// Server update group.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -33,7 +34,7 @@ extern float elapsed_165D2CB8C;
 }
 using namespace ServerEvents;
 
-// @decomp va=0x140e218d0 symbol=UpdateGroup_140E218D0 status=matched name=sub_140e218d0 subsys=server_and_world
+// @decomp va=0x140e218d0 symbol=UpdateGroup_140E218D0 status=cleaned name=UpdateGroup subsys=server_and_world
 extern "C" DECOMP_NOINLINE void UpdateGroup_140E218D0(State* self, int index)
 {
     auto& group = self->groups[index];

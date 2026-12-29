@@ -1,3 +1,4 @@
+// Server destroy vector owner.
 #include "tier0/platform.h"
 
 namespace
@@ -56,7 +57,7 @@ extern "C" byte g_Methods_1414D92F8[];
 extern "C" void Unregister_140BBF470(void*);
 }
 
-// @decomp va=0x140d76fa0 symbol=DestroyVectorOwner_140D76FA0 status=matched name=sub_140d76fa0 subsys=server_and_world
+// @decomp va=0x140d76fa0 symbol=DestroyVectorOwner_140D76FA0 status=cleaned name=DestroyVectorOwner subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyVectorOwner_140D76FA0(VectorOwner* self)
 {
     self->vectors[2].Shutdown();

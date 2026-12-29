@@ -1,3 +1,4 @@
+// Server AI on play animation.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -93,7 +94,7 @@ struct Entity
 };
 }
 
-// @decomp va=0x140eb9860 symbol=OnPlayAnimation_140EB9860 status=matched name=sub_140eb9860 subsys=ai_and_nav
+// @decomp va=0x140eb9860 symbol=OnPlayAnimation_140EB9860 status=cleaned name=OnPlayAnimation subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void OnPlayAnimation_140EB9860(Entity* npc)
 {
     if (npc->animating)

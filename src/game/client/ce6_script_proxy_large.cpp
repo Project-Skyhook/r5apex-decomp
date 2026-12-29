@@ -1,5 +1,9 @@
 #include "game/shared/script_class_registration.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Script_RegisterClientFirstPersonProxyClassFuncs.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 using namespace ScriptClasses;
@@ -107,7 +111,7 @@ static DECOMP_FORCEINLINE void RegisterMethod(const char* name, const char* nati
 }
 }
 
-// @decomp va=0x1409c8430 symbol=Script_RegisterClientFirstPersonProxyClassFuncs status=matched name=Script_RegisterClientFirstPersonProxyClassFuncs subsys=client_entities
+// @decomp va=0x1409c8430 symbol=Script_RegisterClientFirstPersonProxyClassFuncs status=cleaned name=Script_RegisterClientFirstPersonProxyClassFuncs subsys=client_entities
 extern "C" DECOMP_NOINLINE void Script_RegisterClientFirstPersonProxyClassFuncs()
 {
     if (g_ProxyRegistered)

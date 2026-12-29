@@ -1,3 +1,4 @@
+// Source Engine engine: ClearLumps implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -107,7 +108,7 @@ static FORCEINLINE void Release(Lump* lump)
 }
 }
 
-// @decomp va=0x1402231c0 symbol=ClearLumps_1402231C0 status=matched name=sub_1402231c0 subsys=engine_core
+// @decomp va=0x1402231c0 symbol=ClearLumps_1402231C0 status=cleaned name=ClearLumps subsys=engine_core
 extern "C" DECOMP_NOINLINE void ClearLumps_1402231C0()
 {
     LumpList& list = g_Lumps_141730E50;

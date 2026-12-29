@@ -1,3 +1,4 @@
+// Source Engine tier1: AppendStringPair implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -110,7 +111,7 @@ static FORCEINLINE void CopyText(Text& dst, const Text& src)
 }
 }
 
-// @decomp va=0x14044f5e0 symbol=AppendStringPair status=matched name=sub_14044f5e0 subsys=engine_core
+// @decomp va=0x14044f5e0 symbol=AppendStringPair status=cleaned name=AppendStringPair subsys=engine_core
 extern "C" DECOMP_NOINLINE int AppendStringPair(UtlVectorEC3<sizeof(Pair)>* vec, const Pair* src)
 {
     int i = vec->m_Size;

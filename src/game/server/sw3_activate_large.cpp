@@ -1,3 +1,4 @@
+// Server activate player.
 #include <intrin.h>
 namespace PlayerActivation
 {
@@ -63,7 +64,7 @@ inline void Run(void*& script, Player* self)
 }
 using namespace PlayerActivation;
 
-// @decomp va=0x140dd81c0 symbol=ActivatePlayer status=matched name=sub_140dd81c0 subsys=server_and_world
+// @decomp va=0x140dd81c0 symbol=ActivatePlayer status=cleaned name=ActivatePlayer subsys=server_and_world
 extern "C" void ActivatePlayer(Player* self, bool stopVideos)
 {
     if (self->state)

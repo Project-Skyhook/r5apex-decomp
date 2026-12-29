@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine particles: C_OP_GraphVector::vfunc_1 (GraphVector_InitParams) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -40,7 +41,7 @@ extern "C" void* Samplers_14131ACF0[];
 extern "C" void CompileGraph_140AEC550(void*, const char*, int*, Point*, int*, const Vector&, const Vector&, bool);
 }
 
-// @decomp va=0x140acfa30 symbol=GraphVector_InitParams_140ACFA30 status=matched name=C_OP_GraphVector::vfunc_1 subsys=particles
+// @decomp va=0x140acfa30 symbol=GraphVector_InitParams_140ACFA30 status=cleaned name=C_OP_GraphVector::vfunc_1 subsys=particles
 extern "C" DECOMP_NOINLINE void GraphVector_InitParams_140ACFA30(Graph* op, const Definition* def)
 {
     op->count = 16;

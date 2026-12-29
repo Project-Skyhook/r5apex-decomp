@@ -1,3 +1,4 @@
+// Server CTriggerProximity datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -85,7 +86,7 @@ extern "C" void Input_140E2FBF0();
 }
 using namespace EntityFields_140E2F610;
 
-// @decomp va=0x140e2f610 symbol=GetCTriggerProximityDataMap status=matched name=sub_140e2f610 subsys=server_and_world
+// @decomp va=0x140e2f610 symbol=GetCTriggerProximityDataMap status=cleaned name=GetCTriggerProximityDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCTriggerProximityDataMap(char* storage)
 {
     static Names names = { "CTriggerProximity", 17, nullptr, 0, 0, 0 };

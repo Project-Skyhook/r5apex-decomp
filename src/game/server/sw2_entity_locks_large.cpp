@@ -1,3 +1,4 @@
+// Server allocate entity locks.
 #include "tier0/platform.h"
 
 namespace
@@ -48,7 +49,7 @@ static FORCEINLINE Lock* CreateLock()
 }
 }
 
-// @decomp va=0x140ce02b0 symbol=AllocateEntityLocks status=matched name=sub_140ce02b0 subsys=server_and_world
+// @decomp va=0x140ce02b0 symbol=AllocateEntityLocks status=cleaned name=AllocateEntityLocks subsys=server_and_world
 extern "C" DECOMP_NOINLINE void AllocateEntityLocks()
 {
     if (g_Locks_14D4EC350)

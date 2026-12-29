@@ -1,3 +1,4 @@
+// Source Engine gameui: CClientScriptHud::CreateHudElementWithinPanelByName implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -74,7 +75,7 @@ extern "C" void Report_1408DDB70(const char*, ...);
 extern "C" HudElement* CreateHudElement_14098DBA0(ScriptHud*, Panel*);
 }
 
-// @decomp va=0x14098dc90 symbol=CreateChild_14098DC90 status=matched name=CClientScriptHud::CreateHudElementWithinPanelByName subsys=hud_and_rui
+// @decomp va=0x14098dc90 symbol=CreateChild_14098DC90 status=cleaned name=CClientScriptHud::CreateHudElementWithinPanelByName subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE HudElement* CreateChild_14098DC90(ScriptHud* hud, Panel* panel, const char* name)
 {
     if (auto item = Find(panel, name))

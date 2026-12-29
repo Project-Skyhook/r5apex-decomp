@@ -1,3 +1,4 @@
+// Source Engine networksystem: Datacenters_UpdateSelection implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -41,7 +42,7 @@ extern "C" ConVar* g_MinSamples_141738D28;
 extern "C" int ChooseCenter_140246260(int, int);
 }
 
-// @decomp va=0x1402464a0 symbol=UpdateSelection_1402464A0 status=matched name=Datacenters_UpdateSelection subsys=network
+// @decomp va=0x1402464a0 symbol=UpdateSelection_1402464A0 status=cleaned name=Datacenters_UpdateSelection subsys=network
 extern "C" DECOMP_NOINLINE void UpdateSelection_1402464A0(int index)
 {
     Directory& dir = g_Centers_16068CCC0;

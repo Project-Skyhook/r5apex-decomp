@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: AddAxisCallback.
+// ---------------------------------------------------------------------------
+
 namespace ClientAxisCallback
 {
 using namespace ScriptBinding;
@@ -15,7 +19,7 @@ extern "C" Client* GetClient_140C44B60();
 extern "C" void ReportError_1408DDB70(const char*, ...);
 extern "C" int AddCallback_1407840A0(VM*, CallbackList*, Value*, bool, bool, const char*, int);
 
-// @decomp va=0x1407a6500 symbol=AddAxisCallback_1407A6500 status=matched name=sub_1407a6500 subsys=client_entities
+// @decomp va=0x1407a6500 symbol=AddAxisCallback_1407A6500 status=cleaned name=AddAxisCallback subsys=client_entities
 extern "C" DECOMP_NOINLINE int AddAxisCallback_1407A6500(VM* vm)
 {
     Value* args = vm->args;

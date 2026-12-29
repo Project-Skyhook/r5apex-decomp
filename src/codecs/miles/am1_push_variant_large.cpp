@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: Miles_PushVariant implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -35,7 +36,7 @@ extern "C" void PushObject_141065150(VM*, Value);
 extern "C" Value NullValue_142348B20;
 }
 
-// @decomp va=0x141059a60 symbol=Miles_PushVariant_141059A60 status=matched name=sub_141059a60 subsys=audio_and_miles
+// @decomp va=0x141059a60 symbol=Miles_PushVariant_141059A60 status=cleaned name=Miles_PushVariant subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_PushVariant_141059A60(VM* vm, const Variant* input)
 {
     switch (input->type)

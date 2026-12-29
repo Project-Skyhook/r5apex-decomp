@@ -1,3 +1,4 @@
+// Source Engine game/shared: LoadTurretSetting implementation.
 #include "tier0/platform.h"
 
 struct TurretSettings
@@ -11,7 +12,7 @@ extern "C" TurretSettings g_Settings_1696683F0[];
 extern "C" void Error_140464C60(const char*, ...);
 extern "C" void Load_140FBD980(TurretSettings*, const void*);
 
-// @decomp va=0x140fbdf90 symbol=LoadTurretSetting_140FBDF90 status=matched name=sub_140fbdf90 subsys=weapons_and_combat
+// @decomp va=0x140fbdf90 symbol=LoadTurretSetting_140FBDF90 status=cleaned name=LoadTurretSetting subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void LoadTurretSetting_140FBDF90(const void* data, const char* fileName)
 {
     if (g_SettingCount_14D4ED1EC >= 20)

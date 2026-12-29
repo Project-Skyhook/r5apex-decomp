@@ -1,11 +1,12 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: ClipSegmentEndpoint implementation.
 #include <cfloat>
 #include "tier0/platform.h"
 #include "mathlib/vector.h"
 #include <cmath>
 
-// @decomp va=0x140a919f0 symbol=ClipSegmentEndpoint_140A919F0 status=matched name=sub_140a919f0 subsys=weapons_and_combat
+// @decomp va=0x140a919f0 symbol=ClipSegmentEndpoint_140A919F0 status=cleaned name=ClipSegmentEndpoint subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ClipSegmentEndpoint_140A919F0(
     Vector* first, const Vector* second, float firstDistance, float secondDistance)
 {

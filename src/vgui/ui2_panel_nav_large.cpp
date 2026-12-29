@@ -1,3 +1,4 @@
+// Source Engine vgui: ResolveNavTarget implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -80,13 +81,13 @@ static FORCEINLINE Panel* Resolve(Panel* self)
 }
 }
 
-// @decomp va=0x1404d3930 symbol=ResolveNavTarget_1404D3930 status=matched name=sub_1404d3930 subsys=vgui_and_input
+// @decomp va=0x1404d3930 symbol=ResolveNavTarget_1404D3930 status=cleaned name=ResolveNavTarget subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* ResolveNavTarget_1404D3930(Panel* self)
 {
     return Resolve<0>(self);
 }
 
-// @decomp va=0x1404d3a90 symbol=ResolveNavTarget_1404D3A90 status=matched name=sub_1404d3a90 subsys=vgui_and_input
+// @decomp va=0x1404d3a90 symbol=ResolveNavTarget_1404D3A90 status=cleaned name=ResolveNavTarget subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* ResolveNavTarget_1404D3A90(Panel* self)
 {
     return Resolve<1>(self);

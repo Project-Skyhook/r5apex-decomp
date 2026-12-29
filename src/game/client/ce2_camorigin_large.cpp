@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <math.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SetOrigin.
+// ---------------------------------------------------------------------------
+
 struct Vec3
 {
     float x, y, z;
@@ -42,7 +46,7 @@ struct CameraPosition
 
 extern "C" void SetAbsOrigin_14061E9A0(CameraPosition*, const Vec3&);
 
-// @decomp va=0x14068fbe0 symbol=SetOrigin_14068FBE0 status=matched name=sub_14068fbe0 subsys=client_entities
+// @decomp va=0x14068fbe0 symbol=SetOrigin_14068FBE0 status=cleaned name=SetOrigin subsys=client_entities
 extern "C" void SetOrigin_14068FBE0(CameraPosition *camera, const Vec3& pos, bool interpolate, int easing, float duration)
 {
     if (interpolate)

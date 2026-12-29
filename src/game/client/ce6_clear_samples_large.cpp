@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClearSamples.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Sample
@@ -26,7 +30,7 @@ struct SampleState
 static_assert(offsetof(SampleState, count) == 0x1a0, "Sample state size");
 }
 
-// @decomp va=0x140898f30 symbol=ClearSamples_140898F30 status=matched name=sub_140898f30 subsys=client_entities
+// @decomp va=0x140898f30 symbol=ClearSamples_140898F30 status=cleaned name=ClearSamples subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClearSamples_140898F30(SampleState* state)
 {
     if (state->count)

@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: BaseModUI::GenericConfirmation::vfunc_128 (Confirmation_OnKeyCode).
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Confirmation;
 struct Surface;
@@ -60,7 +64,7 @@ static FORCEINLINE int BaseKeyCode(int code, int joystick) {
 }
 }
 
-// @decomp va=0x14093fe40 symbol=Confirmation_OnKeyCode status=matched name=BaseModUI::GenericConfirmation::vfunc_128 subsys=client_entities
+// @decomp va=0x14093fe40 symbol=Confirmation_OnKeyCode status=cleaned name=BaseModUI::GenericConfirmation::vfunc_128 subsys=client_entities
 extern "C" void Confirmation_OnKeyCode(Confirmation* panel, int code) {
     const int joystick = code - 115;
     const int inputSlot = InputSlot(code, joystick);

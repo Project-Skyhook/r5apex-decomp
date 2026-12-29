@@ -1,6 +1,10 @@
 // @decomp-ltcg
 #include <algorithm>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: std::_Partition_by_median_guess_unchecked<ClientOrder::Key,Less>.
+// ---------------------------------------------------------------------------
+
 namespace ClientOrder
 {
 struct Key { int index, priority; };
@@ -50,5 +54,5 @@ template<> __forceinline void _Guess_median_unchecked(ClientOrder::Key* first, C
 }
 }
 
-// @decomp va=0x14084b850 symbol=??$_Partition_by_median_guess_unchecked@PEAUKey@ClientOrder@@ULess@2@@std@@YA?AU?$pair@PEAUKey@ClientOrder@@PEAU12@@0@PEAUKey@ClientOrder@@0ULess@3@@Z status=matched name=sub_14084b850 subsys=client_entities
+// @decomp va=0x14084b850 symbol=??$_Partition_by_median_guess_unchecked@PEAUKey@ClientOrder@@ULess@2@@std@@YA?AU?$pair@PEAUKey@ClientOrder@@PEAU12@@0@PEAUKey@ClientOrder@@0ULess@3@@Z status=cleaned name=std::_Partition_by_median_guess_unchecked<ClientOrder::Key,Less> subsys=client_entities
 template std::pair<ClientOrder::Key*, ClientOrder::Key*> std::_Partition_by_median_guess_unchecked(ClientOrder::Key*, ClientOrder::Key*, ClientOrder::Less);

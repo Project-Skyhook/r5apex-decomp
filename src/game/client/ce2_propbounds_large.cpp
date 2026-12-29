@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetPropBounds.
+// ---------------------------------------------------------------------------
+
 namespace PropBounds
 {
 struct Vector
@@ -48,7 +52,7 @@ extern "C"
     void GetBaseBounds_1405F5650(Prop*, Vector&, Vector&);
 }
 
-// @decomp va=0x140692df0 symbol=GetPropBounds_140692DF0 status=matched name=shared_vfunc_692df0 subsys=client_entities
+// @decomp va=0x140692df0 symbol=GetPropBounds_140692DF0 status=cleaned name=GetPropBounds subsys=client_entities
 extern "C" void GetPropBounds_140692DF0(Prop *prop, Vector& mins, Vector& maxs)
 {
     if (!prop->useModelBounds || !prop->vt->GetModel(prop))

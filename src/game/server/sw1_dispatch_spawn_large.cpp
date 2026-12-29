@@ -1,3 +1,4 @@
+// Server script dispatch spawn.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "vscript/script_instance.h"
@@ -47,7 +48,7 @@ static DECOMP_NOINLINE bool ValidVector_1401F9060(const Vector& v)
 }
 using namespace ScriptDispatch;
 
-// @decomp va=0x140c46100 symbol=ScriptDispatchSpawn_140C46100 status=matched name=sub_140c46100 subsys=server_and_world
+// @decomp va=0x140c46100 symbol=ScriptDispatchSpawn_140C46100 status=cleaned name=ScriptDispatchSpawn subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptDispatchSpawn_140C46100(VM* vm)
 {
     Entity* entity;

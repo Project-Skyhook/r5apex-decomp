@@ -1,3 +1,4 @@
+// Server AI select schedule for condition10, select target schedule, select schedule after pair, and related helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -29,7 +30,7 @@ static FORCEINLINE const char* ScheduleName(int id)
     return g_AI_ScheduleNames[id];
 }
 
-// @decomp va=0x140ed9240 symbol=SelectScheduleForCondition10 status=matched subsys=ai_and_nav
+// @decomp va=0x140ed9240 symbol=SelectScheduleForCondition10 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectScheduleForCondition10(ScheduleState* self)
 {
     if (static_cast<byte>(self->conditions[0] >> 10) & 1)
@@ -40,7 +41,7 @@ extern "C" DECOMP_NOINLINE int SelectScheduleForCondition10(ScheduleState* self)
     return 0;
 }
 
-// @decomp va=0x140ed9680 symbol=SelectTargetSchedule status=matched subsys=ai_and_nav
+// @decomp va=0x140ed9680 symbol=SelectTargetSchedule status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectTargetSchedule(ScheduleState* self)
 {
     if ((static_cast<byte>(self->conditions[1] >> 21) & 1) && self->target)
@@ -48,7 +49,7 @@ extern "C" DECOMP_NOINLINE int SelectTargetSchedule(ScheduleState* self)
     return 0;
 }
 
-// @decomp va=0x140eda910 symbol=SelectScheduleAfterPair status=matched subsys=ai_and_nav
+// @decomp va=0x140eda910 symbol=SelectScheduleAfterPair status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectScheduleAfterPair(ScheduleState* self)
 {
     if (self->current && static_cast<unsigned>(self->current->id) - 47 <= 1)
@@ -56,7 +57,7 @@ extern "C" DECOMP_NOINLINE int SelectScheduleAfterPair(ScheduleState* self)
     return 0;
 }
 
-// @decomp va=0x140ef8e70 symbol=GetIdealScheduleName status=matched subsys=ai_and_nav
+// @decomp va=0x140ef8e70 symbol=GetIdealScheduleName status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE const char* GetIdealScheduleName(ScheduleState* self)
 {
     if (self->ideal)
@@ -64,7 +65,7 @@ extern "C" DECOMP_NOINLINE const char* GetIdealScheduleName(ScheduleState* self)
     return "SCHED_NONE";
 }
 
-// @decomp va=0x140ef8eb0 symbol=GetCurrentScheduleName status=matched subsys=ai_and_nav
+// @decomp va=0x140ef8eb0 symbol=GetCurrentScheduleName status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE const char* GetCurrentScheduleName(ScheduleState* self)
 {
     if (self->current)

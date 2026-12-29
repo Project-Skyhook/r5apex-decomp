@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ProjectAngle.
+// ---------------------------------------------------------------------------
+
 struct Viewport
 {
     struct Functions
@@ -15,7 +19,7 @@ extern "C" Viewport *g_Viewport_14D40B3B0;
 extern "C" float GetFov_140861560(void*);
 extern "C" float Tan_1412042B0(float);
 
-// @decomp va=0x14067afc0 symbol=ProjectAngle_14067AFC0 status=matched name=sub_14067afc0 subsys=client_entities
+// @decomp va=0x14067afc0 symbol=ProjectAngle_14067AFC0 status=cleaned name=ProjectAngle subsys=client_entities
 extern "C" float ProjectAngle_14067AFC0(void *player, float angle)
 {
     int width, height;

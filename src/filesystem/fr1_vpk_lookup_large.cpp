@@ -1,3 +1,4 @@
+// Source Engine filesystem: FindArchiveRecord implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -56,7 +57,7 @@ static FORCEINLINE u32 Hash(const char* name, u32 length)
 }
 }
 
-// @decomp va=0x140399b40 symbol=FindArchiveRecord_140399B40 status=matched name=sub_140399b40 subsys=files_and_rpak
+// @decomp va=0x140399b40 symbol=FindArchiveRecord_140399B40 status=cleaned name=FindArchiveRecord subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE Record* FindArchiveRecord_140399B40(Archive* archive, const char* name)
 {
     Compare compare;

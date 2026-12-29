@@ -1,3 +1,4 @@
+// Source Engine game/shared: CTurret::DestroyTurret implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -57,7 +58,7 @@ static FORCEINLINE void Unlink(TurretList& list, u16 index)
 }
 }
 
-// @decomp va=0x140fbcb00 symbol=DestroyTurret_140FBCB00 status=matched name=CTurret::vfunc_1 subsys=weapons_and_combat
+// @decomp va=0x140fbcb00 symbol=DestroyTurret_140FBCB00 status=cleaned name=CTurret::DestroyTurret subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE byte* DestroyTurret_140FBCB00(byte* self, int flags)
 {
     *reinterpret_cast<void***>(self) = g_TurretTable_1415A4978;

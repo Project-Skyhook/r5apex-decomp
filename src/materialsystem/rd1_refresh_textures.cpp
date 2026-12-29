@@ -1,3 +1,4 @@
+// Source Engine materialsystem: RefreshRegisteredTextures, DiscardRegisteredTextureData, ReloadRegisteredTargetData, and 4 more helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -144,7 +145,7 @@ FORCEINLINE u16 NextTexture(u16 index)
 }
 }
 
-// @decomp va=0x1403e5690 symbol=RefreshRegisteredTextures_1403E5690 status=matched name=sub_1403e5690 subsys=rendering
+// @decomp va=0x1403e5690 symbol=RefreshRegisteredTextures_1403E5690 status=cleaned name=RefreshRegisteredTextures subsys=rendering
 extern "C" DECOMP_NOINLINE void RefreshRegisteredTextures_1403E5690()
 {
     for (u32 cursor = Leftmost(static_cast<u16>(g_MaterialTree_141986B60.rootStorage)); cursor != 0xffff; cursor = NextTexture(static_cast<u16>(cursor)))
@@ -160,7 +161,7 @@ extern "C" DECOMP_NOINLINE void RefreshRegisteredTextures_1403E5690()
 }
 
 
-// @decomp va=0x1403e50d0 symbol=DiscardRegisteredTextureData_1403E50D0 status=matched name=sub_1403e5690 subsys=rendering
+// @decomp va=0x1403e50d0 symbol=DiscardRegisteredTextureData_1403E50D0 status=cleaned name=DiscardRegisteredTextureData subsys=rendering
 extern "C" DECOMP_NOINLINE void DiscardRegisteredTextureData_1403E50D0()
 {
     if (ContextMode_14171A9B4 < 2)
@@ -181,7 +182,7 @@ extern "C" DECOMP_NOINLINE void DiscardRegisteredTextureData_1403E50D0()
     }
 }
 
-// @decomp va=0x1403e54b0 symbol=ReloadRegisteredTargetData_1403E54B0 status=matched name=sub_1403e54b0 subsys=rendering
+// @decomp va=0x1403e54b0 symbol=ReloadRegisteredTargetData_1403E54B0 status=cleaned name=ReloadRegisteredTargetData subsys=rendering
 extern "C" DECOMP_NOINLINE void ReloadRegisteredTargetData_1403E54B0()
 {
     auto& materials = g_MaterialSystem_1635A6540;
@@ -201,7 +202,7 @@ extern "C" DECOMP_NOINLINE void ReloadRegisteredTargetData_1403E54B0()
     }
 }
 
-// @decomp va=0x1403e52a0 symbol=ReloadRegisteredTextureContents_1403E52A0 status=matched name=sub_1403e52a0 subsys=rendering
+// @decomp va=0x1403e52a0 symbol=ReloadRegisteredTextureContents_1403E52A0 status=cleaned name=ReloadRegisteredTextureContents subsys=rendering
 extern "C" DECOMP_NOINLINE void ReloadRegisteredTextureContents_1403E52A0(int mode, void (*flush)())
 {
     for (u32 cursor = Leftmost(static_cast<u16>(g_MaterialTree_141986B60.rootStorage)); cursor != 0xffff; cursor = NextTexture(static_cast<u16>(cursor)))
@@ -235,7 +236,7 @@ extern "C" DECOMP_NOINLINE void ReloadRegisteredTextureContents_1403E52A0(int mo
     }
 }
 
-// @decomp va=0x1403e63f0 symbol=RefreshRenderTargets_1403E63F0 status=matched name=sub_1403e63f0 subsys=rendering
+// @decomp va=0x1403e63f0 symbol=RefreshRenderTargets_1403E63F0 status=cleaned name=RefreshRenderTargets subsys=rendering
 extern "C" DECOMP_NOINLINE void RefreshRenderTargets_1403E63F0()
 {
     constexpr u16 invalid = 0xffff;
@@ -265,7 +266,7 @@ extern "C" DECOMP_NOINLINE void RefreshRenderTargets_1403E63F0()
     }
 }
 
-// @decomp va=0x1403e6620 symbol=RemoveRegisteredTexture_1403E6620 status=matched name=sub_1403e6620 subsys=rendering
+// @decomp va=0x1403e6620 symbol=RemoveRegisteredTexture_1403E6620 status=cleaned name=RemoveRegisteredTexture subsys=rendering
 extern "C" DECOMP_NOINLINE void RemoveRegisteredTexture_1403E6620(Texture* target)
 {
     auto* tree = &g_MaterialTree_141986B60;
@@ -302,7 +303,7 @@ extern "C" DECOMP_NOINLINE void RemoveRegisteredTexture_1403E6620(Texture* targe
     }
 }
 
-// @decomp va=0x1403e33b0 symbol=DestroyRegisteredRenderTargets_1403E33B0 status=matched name=sub_1403e33b0 subsys=rendering
+// @decomp va=0x1403e33b0 symbol=DestroyRegisteredRenderTargets_1403E33B0 status=cleaned name=DestroyRegisteredRenderTargets subsys=rendering
 extern "C" DECOMP_NOINLINE void DestroyRegisteredRenderTargets_1403E33B0()
 {
     W7Q_ShutdownMRTs();

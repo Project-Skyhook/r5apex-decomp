@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: BuildSawtooth.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct WaveParams
@@ -14,7 +18,7 @@ struct Samples
 };
 }
 
-// @decomp va=0x1406c5e80 symbol=BuildSawtooth_1406C5E80 status=matched name=sub_1406c5e80 subsys=client_entities
+// @decomp va=0x1406c5e80 symbol=BuildSawtooth_1406C5E80 status=cleaned name=BuildSawtooth subsys=client_entities
 extern "C" DECOMP_NOINLINE void BuildSawtooth_1406C5E80(Samples* output, const WaveParams* p)
 {
     int period = int(30.0f / p->frequency);

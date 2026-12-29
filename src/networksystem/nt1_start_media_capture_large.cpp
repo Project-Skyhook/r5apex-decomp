@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine networksystem: StartMediaCapture implementation.
 #include "tier0/platform.h"
 #include <emmintrin.h>
 #include <math.h>
@@ -51,7 +52,7 @@ extern "C" u16 g_CaptureHandle_14171A088;
 extern "C" char* CopyBoundedString_1411BD6D0(char*, const char*, size_t);
 }
 
-// @decomp va=0x1402c0180 symbol=StartMediaCapture_1402C0180 status=matched name=sub_1402c0180 subsys=network
+// @decomp va=0x1402c0180 symbol=StartMediaCapture_1402C0180 status=cleaned name=StartMediaCapture subsys=network
 extern "C" DECOMP_NOINLINE void StartMediaCapture_1402C0180(const char* file, unsigned flags, int width, int height, float rate, unsigned quality)
 {
     auto* captureRate = g_CaptureRate_14173D908;

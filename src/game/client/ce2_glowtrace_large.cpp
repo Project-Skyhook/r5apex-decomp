@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CTraceFilterGlow::vfunc_1 (ShouldHitGlow).
+// ---------------------------------------------------------------------------
+
 namespace GlowTrace
 {
 struct Collideable
@@ -29,7 +33,7 @@ struct Filter
 
 extern "C" bool TraceFilter_1408ADFF0(Entity*, Entity*, Entity*, int, int);
 
-// @decomp va=0x140649d80 symbol=ShouldHitGlow_140649D80 status=matched name=CTraceFilterGlow::vfunc_1 subsys=client_entities
+// @decomp va=0x140649d80 symbol=ShouldHitGlow_140649D80 status=cleaned name=CTraceFilterGlow::vfunc_1 subsys=client_entities
 extern "C" bool ShouldHitGlow_140649D80(Filter *filter, Entity *entity, int contents)
 {
     Collideable *collision = entity->vt->GetCollideable(entity);

@@ -1,3 +1,4 @@
+// Source Engine materialsystem: PurgeShaderTables implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -52,7 +53,7 @@ FORCEINLINE void Purge(ArrayStorage& storage)
 }
 }
 
-// @decomp va=0x140417f20 symbol=PurgeShaderTables_140417F20 status=matched name=sub_140417f20 subsys=rendering
+// @decomp va=0x140417f20 symbol=PurgeShaderTables_140417F20 status=cleaned name=PurgeShaderTables subsys=rendering
 extern "C" DECOMP_NOINLINE void PurgeShaderTables_140417F20(ShaderTables* tables)
 {
     tables->pixelCount = 0;

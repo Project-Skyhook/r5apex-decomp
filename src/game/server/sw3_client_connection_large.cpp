@@ -1,3 +1,4 @@
+// Server CServerGameClients helper: update client connection.
 #include <intrin.h>
 namespace ClientConnection
 {
@@ -35,7 +36,7 @@ extern void Notify_140D55D30();
 }
 using namespace ClientConnection;
 
-// @decomp va=0x140d5ee50 symbol=UpdateClientConnection status=matched name=CServerGameClients::vfunc_2 subsys=server_and_world
+// @decomp va=0x140d5ee50 symbol=UpdateClientConnection status=cleaned name=CServerGameClients::vfunc_2 subsys=server_and_world
 extern "C" void UpdateClientConnection(void*, short index, bool restore)
 {
     void* entity = index == -1 ? nullptr : gpGlobals_14D4EC368->edicts->entities[index];

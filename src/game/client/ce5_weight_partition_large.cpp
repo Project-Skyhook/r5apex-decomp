@@ -3,6 +3,10 @@
 // @decomp-remove-flags /fp:fast
 #include <algorithm>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: std::_Partition_by_median_guess_unchecked<ClientWeightOrder::Key,Less>.
+// ---------------------------------------------------------------------------
+
 namespace ClientWeightOrder
 {
 struct Key { unsigned int flags, index, reserved[2]; };
@@ -52,5 +56,5 @@ template<> __forceinline void _Guess_median_unchecked(ClientWeightOrder::Key* fi
 }
 }
 
-// @decomp va=0x1407b6110 symbol=??$_Partition_by_median_guess_unchecked@PEAUKey@ClientWeightOrder@@ULess@2@@std@@YA?AU?$pair@PEAUKey@ClientWeightOrder@@PEAU12@@0@PEAUKey@ClientWeightOrder@@0ULess@3@@Z status=matched name=sub_1407b6110 subsys=client_entities
+// @decomp va=0x1407b6110 symbol=??$_Partition_by_median_guess_unchecked@PEAUKey@ClientWeightOrder@@ULess@2@@std@@YA?AU?$pair@PEAUKey@ClientWeightOrder@@PEAU12@@0@PEAUKey@ClientWeightOrder@@0ULess@3@@Z status=cleaned name=std::_Partition_by_median_guess_unchecked<ClientWeightOrder::Key,Less> subsys=client_entities
 template std::pair<ClientWeightOrder::Key*, ClientWeightOrder::Key*> std::_Partition_by_median_guess_unchecked(ClientWeightOrder::Key*, ClientWeightOrder::Key*, ClientWeightOrder::Less);

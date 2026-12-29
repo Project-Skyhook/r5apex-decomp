@@ -1,3 +1,4 @@
+// Server AI ??$ sort unchecked@peau nav candidate@@u nav greater@@@std@@yaxpeau nav candidate@@0 ju nav greater@@@z.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -18,7 +19,7 @@ struct NavGreater
     }
 };
 
-// @decomp va=0x140f3ede0 symbol=??$_Sort_unchecked@PEAUNavCandidate@@UNavGreater@@@std@@YAXPEAUNavCandidate@@0_JUNavGreater@@@Z status=matched name=sub_140f3ede0 subsys=ai_and_nav
+// @decomp va=0x140f3ede0 symbol=??$_Sort_unchecked@PEAUNavCandidate@@UNavGreater@@@std@@YAXPEAUNavCandidate@@0_JUNavGreater@@@Z status=cleaned name=??$_Sort_unchecked@PEAUNavCandidate@@UNavGreater@@@std@@YAXPEAUNavCandidate@@0_JUNavGreater@@@Z subsys=ai_and_nav
 extern "C" void SortNavCandidates(NavCandidate* first, NavCandidate* last)
 {
     std::sort(first, last, NavGreater());

@@ -1,3 +1,4 @@
+// Server AI reset navigation links.
 #include "tier0/platform.h"
 
 namespace
@@ -19,7 +20,7 @@ struct LinkList
 extern "C" void FreeLink_14117FCF0(Link*, size_t);
 }
 
-// @decomp va=0x140f2a220 symbol=ResetNavigationLinks_140F2A220 status=matched subsys=ai_and_nav
+// @decomp va=0x140f2a220 symbol=ResetNavigationLinks_140F2A220 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ResetNavigationLinks_140F2A220(LinkList* list, Link* head, float time, int type, int index)
 {
     while (list->first)

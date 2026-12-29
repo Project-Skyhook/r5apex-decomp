@@ -1,3 +1,4 @@
+// Source Engine vscript: ReportError implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -99,7 +100,7 @@ static FORCEINLINE void GetString(VM* vm, const char*& message)
 }
 }
 
-// @decomp va=0x1410a0cd0 symbol=ReportError_1410A0CD0 status=matched name=sub_1410A0CD0 subsys=squirrel_vm
+// @decomp va=0x1410a0cd0 symbol=ReportError_1410A0CD0 status=cleaned name=ReportError subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void ReportError_1410A0CD0(VM* vm, const Object& error)
 {
     const char* message = nullptr;

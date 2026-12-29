@@ -1,3 +1,4 @@
+// Source Engine vphysics: ClearResources implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -49,7 +50,7 @@ struct Texture
 };
 }
 
-// @decomp va=0x1405a1570 symbol=ClearResources_1405A1570 status=matched name=sub_1405a1570 subsys=physics
+// @decomp va=0x1405a1570 symbol=ClearResources_1405A1570 status=cleaned name=ClearResources subsys=physics
 extern "C" DECOMP_NOINLINE void ClearResources_1405A1570(Texture* texture)
 {
     texture->count = 0;

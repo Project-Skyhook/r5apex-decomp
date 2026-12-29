@@ -1,3 +1,4 @@
+// Source Engine materialsystem: ProcessPending implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -18,7 +19,7 @@ extern "C" void Release_14045C1E0(Lock*);
 extern "C" void Update_140441220();
 }
 
-// @decomp va=0x140441400 symbol=ProcessPending_140441400 status=matched name=sub_140441400 subsys=rendering
+// @decomp va=0x140441400 symbol=ProcessPending_140441400 status=cleaned name=ProcessPending subsys=rendering
 extern "C" DECOMP_NOINLINE void ProcessPending_140441400()
 {
     if (!g_Pending_167ED7BC0 && g_Read_167ED7C6C == g_Write_167ED7C6E)

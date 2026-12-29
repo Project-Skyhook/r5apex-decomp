@@ -1,6 +1,10 @@
 // @decomp-ltcg
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: AddToRenderList.
+// ---------------------------------------------------------------------------
+
 namespace Breakable
 {
 constexpr u16 Invalid = 0xffff;
@@ -105,7 +109,7 @@ static FORCEINLINE u16 FindTexture(Surface *surface, int edge, int style)
     return Invalid;
 }
 
-// @decomp va=0x14063a220 symbol=AddToRenderList_14063A220 status=matched name=sub_14063a220 subsys=client_entities
+// @decomp va=0x14063a220 symbol=AddToRenderList_14063A220 status=cleaned name=AddToRenderList subsys=client_entities
 extern "C" void AddToRenderList_14063A220(Surface *surface, int x, int y, int side, int edge, int forced)
 {
     int old = FindPanel(surface, x, y, side);

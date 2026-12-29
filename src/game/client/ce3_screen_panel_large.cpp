@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DestroyPanel, CreatePanel.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Panel
@@ -56,7 +60,7 @@ extern "C" void ReleaseScript_14097CDE0(Script*);
 extern "C" PanelSystem* g_Panels_14D40B358;
 }
 
-// @decomp va=0x1406e2fd0 symbol=DestroyPanel_1406E2FD0 status=matched name=sub_1406e2fd0 subsys=client_entities
+// @decomp va=0x1406e2fd0 symbol=DestroyPanel_1406E2FD0 status=cleaned name=DestroyPanel subsys=client_entities
 extern "C" DECOMP_NOINLINE void DestroyPanel_1406E2FD0(Screen* screen)
 {
     Script* script = screen->script;
@@ -76,7 +80,7 @@ extern "C" DECOMP_NOINLINE void DestroyPanel_1406E2FD0(Screen* screen)
     }
 }
 
-// @decomp va=0x1406e2ea0 symbol=CreatePanel_1406E2EA0 status=matched name=sub_1406e2ea0 subsys=client_entities
+// @decomp va=0x1406e2ea0 symbol=CreatePanel_1406E2EA0 status=cleaned name=CreatePanel subsys=client_entities
 extern "C" DECOMP_NOINLINE void CreatePanel_1406E2EA0(Screen* screen, const char* name)
 {
     DestroyPanel_1406E2FD0(screen);

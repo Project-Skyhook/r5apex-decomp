@@ -3,6 +3,10 @@
 #include <intrin.h>
 #include <string.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_BaseViewModel__OnNewModel.
+// ---------------------------------------------------------------------------
+
 namespace ViewModelInit
 {
 struct Renderable
@@ -160,7 +164,7 @@ static DECOMP_NOINLINE int LookupPose_1405FA2B0(ViewModel*,void *studio,const ch
     return StudioPoseIndex(studio,name);
 }
 
-// @decomp va=0x140628660 symbol=OnNewModel_140628660 status=matched name=C_BaseViewModel__OnNewModel subsys=client_entities
+// @decomp va=0x140628660 symbol=OnNewModel_140628660 status=cleaned name=C_BaseViewModel__OnNewModel subsys=client_entities
 extern "C" void OnNewModel_140628660(ViewModel *self)
 {
     BaseChanged_1405FC7D0(self);

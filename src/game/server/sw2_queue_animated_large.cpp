@@ -1,3 +1,4 @@
+// Server queue animating.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -100,7 +101,7 @@ struct Animating { byte pad[0xb10]; byte queued; byte processed; };
 extern "C" CUtlVector<Animating*> g_Queue_1423A2F20;
 }
 
-// @decomp va=0x140cccca0 symbol=QueueAnimating_140CCCCA0 status=matched name=sub_140cccca0 subsys=server_and_world
+// @decomp va=0x140cccca0 symbol=QueueAnimating_140CCCCA0 status=cleaned name=QueueAnimating subsys=server_and_world
 extern "C" DECOMP_NOINLINE void QueueAnimating_140CCCCA0(Animating* self)
 {
     if (!self->queued)

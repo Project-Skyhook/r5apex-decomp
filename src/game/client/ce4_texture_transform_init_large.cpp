@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CTextureTransformProxy::vfunc_0 (TextureTransform_Init).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Material
@@ -27,7 +31,7 @@ static FORCEINLINE void InitVar(Material* material, void* keys, const char* name
 }
 }
 
-// @decomp va=0x140723180 symbol=TextureTransform_Init_140723180 status=matched name=CTextureTransformProxy::vfunc_0 subsys=client_entities
+// @decomp va=0x140723180 symbol=TextureTransform_Init_140723180 status=cleaned name=CTextureTransformProxy::vfunc_0 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool TextureTransform_Init_140723180(TextureTransformProxy* proxy, Material* material, void* keys)
 {
     proxy->center = proxy->scale = proxy->rotate = proxy->translate = 0xffff;

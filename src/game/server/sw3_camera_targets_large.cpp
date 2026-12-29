@@ -1,3 +1,4 @@
+// Server check camera targets.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 namespace CameraTargets
@@ -79,7 +80,7 @@ struct Entity
 }
 using namespace CameraTargets;
 
-// @decomp va=0x140deabf0 symbol=CheckCameraTargets status=matched name=sub_140deabf0 subsys=server_and_world
+// @decomp va=0x140deabf0 symbol=CheckCameraTargets status=cleaned name=CheckCameraTargets subsys=server_and_world
 extern "C" void CheckCameraTargets(Entity* self)
 {
     for (int i = self->count - 1; i >= 0; --i)

@@ -1,3 +1,4 @@
+// Source Engine vscript: RestoreTable implementation.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -58,7 +59,7 @@ extern "C" void RestoreObject_141097690(Object*, const Object*, const Object**, 
 extern "C" void Insert_140B37490(Table*, const Object*, const Object*);
 }
 
-// @decomp va=0x1410943c0 symbol=RestoreTable_1410943C0 status=matched name=sub_1410943c0 subsys=squirrel_vm
+// @decomp va=0x1410943c0 symbol=RestoreTable_1410943C0 status=cleaned name=RestoreTable subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void RestoreTable_1410943C0(Table* table, const Table* source,
                                                          const Object** cursor, int context)
 {

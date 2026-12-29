@@ -1,3 +1,4 @@
+// Server script validate data table.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -125,7 +126,7 @@ static FORCEINLINE void CopyPath(char* buffer, const char* name)
 }
 using namespace DataTableMessage;
 
-// @decomp va=0x140e49040 symbol=Script_ValidateDataTable_140E49040 status=matched name=sub_140e49040 subsys=server_and_world
+// @decomp va=0x140e49040 symbol=Script_ValidateDataTable_140E49040 status=cleaned name=Script_ValidateDataTable subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Script_ValidateDataTable_140E49040(byte* player, const char* name)
 {
     using IsPlayer = bool (*)(byte*);

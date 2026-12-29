@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: CheckTitanMoveGoal implementation.
 #include "tier0/platform.h"
 
 struct Vector { float x, y, z; };
@@ -15,7 +16,7 @@ struct Goal
 extern "C" float* g_Globals_14D4EC368;
 extern "C" void UpdatePosition_140D00790(byte*);
 
-// @decomp va=0x14102e410 symbol=CheckTitanMoveGoal_14102E410 status=matched name=sub_14102e410 subsys=weapons_and_combat
+// @decomp va=0x14102e410 symbol=CheckTitanMoveGoal_14102E410 status=cleaned name=CheckTitanMoveGoal subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int CheckTitanMoveGoal_14102E410(byte* self)
 {
     using GetGoal = Goal* (*)(byte*);

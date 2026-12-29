@@ -1,3 +1,4 @@
+// Source Engine game/shared: FindTreeString implementation.
 #include "tier1/utl_tree_ops.h"
 #include <emmintrin.h>
 
@@ -29,7 +30,7 @@ extern "C" void SetString_14047FA30(Temporary*, const char*, size_t);
 extern "C" Node* TreeLinks_140A25410(Tree*, u16);
 }
 
-// @decomp va=0x140a24b80 symbol=FindTreeString_140A24B80 status=matched name=sub_140a24b80 subsys=weapons_and_combat
+// @decomp va=0x140a24b80 symbol=FindTreeString_140A24B80 status=cleaned name=FindTreeString subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE u16 FindTreeString_140A24B80(Tree* tree, const String* key)
 {
     Temporary temporary;

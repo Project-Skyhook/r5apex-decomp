@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InitCombatCharacter.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 using Method = void (*)();
@@ -53,7 +57,7 @@ extern "C" Method g_VTable_1413DDFA0[];
 extern "C" Method g_VTable_1413E2988[];
 }
 
-// @decomp va=0x140602440 symbol=InitCombatCharacter_140602440 status=matched name=sub_140602440 subsys=client_entities
+// @decomp va=0x140602440 symbol=InitCombatCharacter_140602440 status=cleaned name=InitCombatCharacter subsys=client_entities
 extern "C" DECOMP_NOINLINE C_BaseCombatCharacter* InitCombatCharacter_140602440(C_BaseCombatCharacter* self)
 {
     InitOverlay_1405FCD60(self);

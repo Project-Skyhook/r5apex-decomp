@@ -1,3 +1,4 @@
+// Server stable sort records.
 #include "tier0/platform.h"
 
 namespace ServerRecords
@@ -11,7 +12,7 @@ extern void Merge_140D88130(Record*, Record*, Record*, s64, s64, Buffer&, ByPrio
 }
 using namespace ServerRecords;
 
-// @decomp va=0x140d879d0 symbol=StableSortRecords status=matched name=sub_140d879d0 subsys=server_and_world
+// @decomp va=0x140d879d0 symbol=StableSortRecords status=cleaned name=StableSortRecords subsys=server_and_world
 extern "C" DECOMP_NOINLINE void StableSortRecords(Record* first, Record* last, s64 count, Buffer& buffer, ByPriority pred)
 {
     if (count <= 32)

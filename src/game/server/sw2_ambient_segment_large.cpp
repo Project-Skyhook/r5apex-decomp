@@ -1,3 +1,4 @@
+// Server set ambient segment.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -42,7 +43,7 @@ static DECOMP_NOINLINE bool Valid_1401F9060(const Vector* pos)
 extern "C" void SetAbs_140D01340(u8*, const Vector*);
 extern "C" void Error_1408DDB70(const char*, ...);
 
-// @decomp va=0x140cbdde0 symbol=SetAmbientSegment_140CBDDE0 status=matched name=sub_140cbdde0 subsys=server_and_world
+// @decomp va=0x140cbdde0 symbol=SetAmbientSegment_140CBDDE0 status=cleaned name=SetAmbientSegment subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetAmbientSegment_140CBDDE0(u8* entity, const Vector* start, const Vector* end)
 {
     if (!Valid_1401F9060(start) || !Valid_1401F9060(end))

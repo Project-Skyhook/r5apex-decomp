@@ -4,6 +4,10 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CCvarSlider::vfunc_269 (CvarSlider_ApplyChanges).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ConVarBase
@@ -52,7 +56,7 @@ struct Slider
 };
 }
 
-// @decomp va=0x1409230f0 symbol=CvarSlider_ApplyChanges status=matched name=CCvarSlider::vfunc_269 subsys=client_entities
+// @decomp va=0x1409230f0 symbol=CvarSlider_ApplyChanges status=cleaned name=CCvarSlider::vfunc_269 subsys=client_entities
 extern "C" DECOMP_NOINLINE void CvarSlider_ApplyChanges(Slider* slider)
 {
     if (slider->modified || !slider->updateEnabled)

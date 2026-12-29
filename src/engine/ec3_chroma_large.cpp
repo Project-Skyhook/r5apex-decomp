@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine engine: RegisterChromaScriptFunctions implementation.
 #include "tier0/platform.h"
 
 namespace ChromaScript
@@ -186,7 +187,7 @@ extern "C" void Callback_1402BA1A0();
 extern "C" void Callback_1402BA1E0();
 }
 
-// @decomp va=0x1402b75d0 symbol=RegisterChromaScriptFunctions status=matched name=RegisterChromaScriptFunctions subsys=engine_core
+// @decomp va=0x1402b75d0 symbol=RegisterChromaScriptFunctions status=cleaned name=RegisterChromaScriptFunctions subsys=engine_core
 extern "C" DECOMP_NOINLINE void RegisterChromaScriptFunctions(ChromaScript::Script* script)
 {
     using namespace ChromaScript;

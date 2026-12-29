@@ -1,3 +1,4 @@
+// Source Engine vphysics: RotateFace implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -8,7 +9,7 @@ struct Vector3
 };
 }
 
-// @decomp va=0x1405a3f80 symbol=RotateFace_1405A3F80 status=matched name=sub_1405a3f80 subsys=physics
+// @decomp va=0x1405a3f80 symbol=RotateFace_1405A3F80 status=cleaned name=RotateFace subsys=physics
 extern "C" DECOMP_NOINLINE void RotateFace_1405A3F80(Vector3* dst, const Vector3* src, int face)
 {
     switch (face)

@@ -1,3 +1,4 @@
+// Server set script arguments.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -46,7 +47,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 
 using namespace ServerParameters;
 
-// @decomp va=0x140e5f250 symbol=SetScriptArguments_140E5F250 status=matched name=sub_140e5f250 subsys=server_and_world
+// @decomp va=0x140e5f250 symbol=SetScriptArguments_140E5F250 status=cleaned name=SetScriptArguments subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetScriptArguments_140E5F250(Entry* entry)
 {
     entry->type = 0;

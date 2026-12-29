@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::ListPanel::FindItemByUserData and vgui::ListPanel::ClearSelectionAndStopDrag helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ struct ListPanel
 };
 }
 
-// @decomp va=0x1404b0e60 symbol=ListPanel_FindItemByUserData_1404B0E60 status=matched name=vgui::ListPanel::vfunc_266 subsys=vgui_and_input
+// @decomp va=0x1404b0e60 symbol=ListPanel_FindItemByUserData_1404B0E60 status=cleaned name=vgui::ListPanel::FindItemByUserData subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int ListPanel_FindItemByUserData_1404B0E60(ListPanel* panel, u64 userData)
 {
     for (int item = panel->firstItem; item != -1; item = panel->items[item].next)
@@ -53,7 +54,7 @@ extern "C" DECOMP_NOINLINE int ListPanel_FindItemByUserData_1404B0E60(ListPanel*
     return panel->methods->InvalidItemId(panel);
 }
 
-// @decomp va=0x1404b1a60 symbol=ListPanel_ClearSelectionAndStopDrag_1404B1A60 status=matched name=vgui::ListPanel::vfunc_286 subsys=vgui_and_input
+// @decomp va=0x1404b1a60 symbol=ListPanel_ClearSelectionAndStopDrag_1404B1A60 status=cleaned name=vgui::ListPanel::ClearSelectionAndStopDrag subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ListPanel_ClearSelectionAndStopDrag_1404B1A60(ListPanel* panel)
 {
     panel->methods->ClearSelectedItems(panel);

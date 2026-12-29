@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::RadioButton::ApplySchemeSettings implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -56,7 +57,7 @@ struct RadioButton
 extern "C" void ApplyButtonScheme_1404986D0(RadioButton*, Scheme*);
 }
 
-// @decomp va=0x1404d91b0 symbol=RadioButton_ApplyScheme_1404D91B0 status=matched name=vgui::RadioButton::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x1404d91b0 symbol=RadioButton_ApplyScheme_1404D91B0 status=cleaned name=vgui::RadioButton::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void RadioButton_ApplyScheme_1404D91B0(RadioButton* button, Scheme* scheme)
 {
     ApplyButtonScheme_1404986D0(button, scheme);

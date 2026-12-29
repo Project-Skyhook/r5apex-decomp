@@ -1,3 +1,4 @@
+// Source Engine engine: CDataCacheSection::GetCacheItemData and CDataCacheSection::DispatchCacheSection helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -40,7 +41,7 @@ struct LockGuard
 };
 }
 
-// @decomp va=0x1401f6850 symbol=GetCacheItemData_1401F6850 status=matched name=CDataCacheSection::vfunc_11 subsys=engine_core
+// @decomp va=0x1401f6850 symbol=GetCacheItemData_1401F6850 status=cleaned name=CDataCacheSection::GetCacheItemData subsys=engine_core
 extern "C" DECOMP_NOINLINE void* GetCacheItemData_1401F6850(DataCacheSection* section, u64 handle)
 {
     if (handle)
@@ -52,7 +53,7 @@ extern "C" DECOMP_NOINLINE void* GetCacheItemData_1401F6850(DataCacheSection* se
     return nullptr;
 }
 
-// @decomp va=0x1401f6b90 symbol=DispatchCacheSection_1401F6B90 status=matched name=CDataCacheSection::vfunc_17 subsys=engine_core
+// @decomp va=0x1401f6b90 symbol=DispatchCacheSection_1401F6B90 status=cleaned name=CDataCacheSection::DispatchCacheSection subsys=engine_core
 extern "C" DECOMP_NOINLINE void DispatchCacheSection_1401F6B90(DataCacheSection* section, int value)
 {
     const auto* methods = section->owner->methods;

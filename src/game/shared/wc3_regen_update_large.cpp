@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: UpdateAmmoRegen implementation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -51,7 +52,7 @@ static FORCEINLINE void SetTime(byte* self, size_t offset, float value, byte*& g
     }
 }
 
-// @decomp va=0x14101d800 symbol=UpdateAmmoRegen_14101D800 status=matched name=sub_14101d800 subsys=weapons_and_combat
+// @decomp va=0x14101d800 symbol=UpdateAmmoRegen_14101D800 status=cleaned name=UpdateAmmoRegen subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int UpdateAmmoRegen_14101D800(byte* self)
 {
     if (Field<volatile float>(self, 0x1548) == -2.f)

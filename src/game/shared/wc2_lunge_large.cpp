@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: PlayerMelee_LungeConeTrace implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -28,7 +29,7 @@ extern "C" void Warning_1408DDB70(const char*, ...);
 extern "C" Entity* TraceCone_140FA2F60(Entity*, float, float, int);
 }
 
-// @decomp va=0x140fa3580 symbol=PlayerMelee_LungeConeTrace_140FA3580 status=matched name=sub_140fa3580 subsys=weapons_and_combat
+// @decomp va=0x140fa3580 symbol=PlayerMelee_LungeConeTrace_140FA3580 status=cleaned name=PlayerMelee_LungeConeTrace subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Entity* PlayerMelee_LungeConeTrace_140FA3580(Entity* player, Entity* entity, int callback)
 {
     if (!player || !player->methods->IsPlayer(player))

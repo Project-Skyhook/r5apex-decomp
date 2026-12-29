@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: ProjectedSegmentFraction implementation.
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 
@@ -21,7 +22,7 @@ struct Vector
 };
 }
 
-// @decomp va=0x1409dfc40 symbol=ProjectedSegmentFraction_1409DFC40 status=matched name=sub_1409dfc40 subsys=weapons_and_combat
+// @decomp va=0x1409dfc40 symbol=ProjectedSegmentFraction_1409DFC40 status=cleaned name=ProjectedSegmentFraction subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float ProjectedSegmentFraction_1409DFC40(
     float rangeBegin, float rangeEnd, const Vector* origin, const Vector* direction,
     float projectionLength, float firstSample, float lastSample, const Vector* firstPoint, const Vector* lastPoint)

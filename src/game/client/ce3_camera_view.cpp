@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CInput::CAM_ToFirstPerson.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Angles
@@ -80,7 +84,7 @@ static DECOMP_FORCEINLINE Player* GetCameraPlayer()
 }
 }
 
-// @decomp va=0x1406fcbf0 symbol=SetClientCameraView status=matched name=CInput::CAM_ToFirstPerson subsys=client_entities
+// @decomp va=0x1406fcbf0 symbol=SetClientCameraView status=cleaned name=CInput::CAM_ToFirstPerson subsys=client_entities
 extern "C" DECOMP_NOINLINE void SetClientCameraView(CameraInput* input)
 {
     Angles view;

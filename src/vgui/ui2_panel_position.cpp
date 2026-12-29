@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::VPanel::GetScaledPanelPosition implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -19,7 +20,7 @@ struct Panel
 extern "C" Surface* volatile g_pSurface_14D410958;
 }
 
-// @decomp va=0x14052adf0 symbol=GetScaledPanelPosition_14052ADF0 status=matched name=vgui::VPanel::vfunc_25 subsys=vgui_and_input
+// @decomp va=0x14052adf0 symbol=GetScaledPanelPosition_14052ADF0 status=cleaned name=vgui::VPanel::GetScaledPanelPosition subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void GetScaledPanelPosition_14052ADF0(Panel* panel, int& x, int& y)
 {
     x = panel->x;

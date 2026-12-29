@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: IsInlineBrushModel.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClientEntity
@@ -20,7 +24,7 @@ struct ModelInfo
 extern "C" ModelInfo* g_ModelInfo_14D413E20;
 }
 
-// @decomp va=0x14061cf40 symbol=IsInlineBrushModel_14061CF40 status=matched name=shared_vfunc_61cf40 subsys=client_entities
+// @decomp va=0x14061cf40 symbol=IsInlineBrushModel_14061CF40 status=cleaned name=IsInlineBrushModel subsys=client_entities
 extern "C" DECOMP_NOINLINE bool IsInlineBrushModel_14061CF40(const ClientEntity* entity)
 {
     if (entity->model && g_ModelInfo_14D413E20->methods->GetModelType(g_ModelInfo_14D413E20, entity->model) == 1

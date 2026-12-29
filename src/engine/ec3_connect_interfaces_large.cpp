@@ -1,3 +1,4 @@
+// Source Engine engine: CEngineAPI__Connect implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -63,7 +64,7 @@ FORCEINLINE Interface* CommandLine()
 }
 }
 
-// @decomp va=0x140342ba0 symbol=EngineAPI_Connect status=matched name=CEngineAPI__Connect subsys=engine_core
+// @decomp va=0x140342ba0 symbol=EngineAPI_Connect status=cleaned name=CEngineAPI__Connect subsys=engine_core
 extern "C" DECOMP_NOINLINE bool EngineAPI_Connect(void*, void* factory)
 {
     g_Factory_14B383530 = factory;

@@ -1,9 +1,10 @@
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
+// Source Engine materialsystem: GetScaledFrameTime implementation.
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
-// @decomp va=0x1403c3dd0 symbol=GetScaledFrameTime_1403C3DD0 status=matched name=sub_1403c3dd0 subsys=rendering
+// @decomp va=0x1403c3dd0 symbol=GetScaledFrameTime_1403C3DD0 status=cleaned name=GetScaledFrameTime subsys=rendering
 extern "C" DECOMP_NOINLINE double GetScaledFrameTime_1403C3DD0(const double* samples,
     const double* previous, unsigned index, unsigned previousIndex, float duration, float scale, float offset)
 {

@@ -1,3 +1,4 @@
+// Source Engine vgui: ClearPanelListSlots implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -48,7 +49,7 @@ struct ListNode
 
 }
 
-// @decomp va=0x1404d76b0 symbol=ClearPanelListSlots_1404D76B0 status=matched name=sub_1404d76b0 subsys=vgui_and_input
+// @decomp va=0x1404d76b0 symbol=ClearPanelListSlots_1404D76B0 status=cleaned name=ClearPanelListSlots subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ClearPanelListSlots_1404D76B0(LinkedSlots<ListNode>* slots)
 {
     slots->Clear();

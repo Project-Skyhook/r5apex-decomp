@@ -1,3 +1,4 @@
+// Server get player client flag.
 #include "tier0/platform.h"
 
 namespace ServerClientFlags
@@ -17,7 +18,7 @@ extern Client clients_16073B200[];
 }
 using namespace ServerClientFlags;
 
-// @decomp va=0x140e487c0 symbol=GetPlayerClientFlag_140E487C0 status=matched name=sub_140e487c0 subsys=server_and_world
+// @decomp va=0x140e487c0 symbol=GetPlayerClientFlag_140E487C0 status=cleaned name=GetPlayerClientFlag subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool GetPlayerClientFlag_140E487C0(Entity* entity)
 {
     if (!entity || !entity->methods->isPlayer(entity))
@@ -28,7 +29,7 @@ extern "C" DECOMP_NOINLINE bool GetPlayerClientFlag_140E487C0(Entity* entity)
     return client->data[0x5a4];
 }
 
-// @decomp va=0x140e48810 symbol=GetPlayerClientFlag_140E48810 status=matched name=sub_140e48810 subsys=server_and_world
+// @decomp va=0x140e48810 symbol=GetPlayerClientFlag_140E48810 status=cleaned name=GetPlayerClientFlag subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool GetPlayerClientFlag_140E48810(Entity* entity)
 {
     if (!entity || !entity->methods->isPlayer(entity))

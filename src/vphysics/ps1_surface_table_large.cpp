@@ -1,3 +1,4 @@
+// Source Engine vphysics: CVPhysicsParse::vfunc_6 (ParseSurfaceTable) implementation.
 #include "tier0/platform.h"
 #include <string.h>
 #include <stdlib.h>
@@ -56,7 +57,7 @@ extern "C" Surfaces* g_SurfaceProps_14171F278;
 extern "C" void NextBlock_140593410(Parser*);
 }
 
-// @decomp va=0x140594b30 symbol=ParseSurfaceTable_140594B30 status=matched name=CVPhysicsParse::vfunc_6 subsys=physics
+// @decomp va=0x140594b30 symbol=ParseSurfaceTable_140594B30 status=cleaned name=CVPhysicsParse::vfunc_6 subsys=physics
 extern "C" DECOMP_NOINLINE void ParseSurfaceTable_140594B30(Parser* parser, int* table)
 {
     TokenBuffer buffer;

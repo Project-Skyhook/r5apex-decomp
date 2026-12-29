@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClientPak_Unload.
+// ---------------------------------------------------------------------------
+
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 extern "C" int g_LoadedCount_14D41474C;
 extern "C" int g_LoadedPaks_167F508E0[20];
@@ -8,7 +12,7 @@ extern "C" const char* g_PakStatus_141319920[];
 extern "C" int GetPakStatus_140441A50(int);
 extern "C" void UnloadPak_140441ED0(int);
 
-// @decomp va=0x1406407f0 symbol=ClientPak_Unload status=matched name=sub_1406407f0 subsys=client_entities
+// @decomp va=0x1406407f0 symbol=ClientPak_Unload status=cleaned name=ClientPak_Unload subsys=client_entities
 extern "C" int ClientPak_Unload(int handle)
 {
     if (handle == -1)

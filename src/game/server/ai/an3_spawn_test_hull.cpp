@@ -1,3 +1,4 @@
+// Server AI CAI_TestHull helper: spawn test hull.
 #include "tier0/platform.h"
 
 namespace
@@ -40,7 +41,7 @@ extern "C" void SetMoveType_140CFA4A0(TestHull*, int, int);
 extern "C" void SetHullEffects_140B59DB0(TestHull*, int);
 }
 
-// @decomp va=0x140efecd0 symbol=SpawnTestHull_140EFECD0 status=matched name=CAI_TestHull::vfunc_23 subsys=ai_and_nav
+// @decomp va=0x140efecd0 symbol=SpawnTestHull_140EFECD0 status=cleaned name=CAI_TestHull::vfunc_23 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SpawnTestHull_140EFECD0(TestHull* hull)
 {
     PrecacheHull_140EB6500(hull);

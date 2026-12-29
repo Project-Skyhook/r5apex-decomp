@@ -1,3 +1,4 @@
+// Source Engine materialsystem: ReadOperator implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -28,7 +29,7 @@ extern "C" const Operator g_Operators_14171BB60[];
 extern "C" bool Error_140443880(Parser*, Token*, const char*, const char*, ...);
 }
 
-// @decomp va=0x140444000 symbol=ReadOperator_140444000 status=matched name=sub_140444000 subsys=rendering
+// @decomp va=0x140444000 symbol=ReadOperator_140444000 status=cleaned name=ReadOperator subsys=rendering
 extern "C" DECOMP_NOINLINE bool ReadOperator_140444000(Parser* parser, Token* token, const char* p)
 {
     if (static_cast<unsigned char>(*p) >= 127)

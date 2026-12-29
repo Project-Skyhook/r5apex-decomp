@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: SetTraceVolumeBounds implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -33,7 +34,7 @@ static FORCEINLINE void SetBound(byte* self, int offset, Vector value)
     }
 }
 
-// @decomp va=0x140fb20e0 symbol=SetTraceVolumeBounds_140FB20E0 status=matched name=sub_140fb20e0 subsys=weapons_and_combat
+// @decomp va=0x140fb20e0 symbol=SetTraceVolumeBounds_140FB20E0 status=cleaned name=SetTraceVolumeBounds subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetTraceVolumeBounds_140FB20E0(byte* self, const Vector& mins, const Vector& maxs)
 {
     if (mins.x <= maxs.x && mins.y <= maxs.y && mins.z <= maxs.z)

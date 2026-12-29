@@ -1,3 +1,4 @@
+// Source Engine filesystem: DestroyZipStorage implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -65,7 +66,7 @@ FORCEINLINE void Purge(void*& data, size_t& capacity, ptrdiff_t growth)
 }
 }
 
-// @decomp va=0x14038f530 symbol=DestroyZipStorage_14038F530 status=matched name=sub_14038f530 subsys=files_and_rpak
+// @decomp va=0x14038f530 symbol=DestroyZipStorage_14038F530 status=cleaned name=DestroyZipStorage subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void DestroyZipStorage_14038F530(void* opaque)
 {
     auto* storage = static_cast<ZipStorage*>(opaque);

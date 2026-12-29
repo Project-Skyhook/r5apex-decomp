@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: FlyoutMenu_Create.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 using Factory = void* (*)();
@@ -87,7 +91,7 @@ static bool g_AnimationsRegistered_1696E9899;
 static bool g_VariablesRegistered_1696E9B10;
 }
 
-// @decomp va=0x14093b610 symbol=FlyoutMenu_Create_14093B610 status=matched name=sub_14093b610 subsys=client_entities
+// @decomp va=0x14093b610 symbol=FlyoutMenu_Create_14093B610 status=cleaned name=FlyoutMenu_Create subsys=client_entities
 extern "C" DECOMP_NOINLINE Panel* FlyoutMenu_Create_14093B610()
 {
     if (!g_Allocator_14D40B538)

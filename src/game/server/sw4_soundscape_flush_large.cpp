@@ -1,3 +1,4 @@
+// Server soundscape flush.
 #include "tier0/platform.h"
 
 namespace FlushSoundscapes
@@ -52,7 +53,7 @@ static FORCEINLINE void Flush(byte* player)
 }
 using namespace FlushSoundscapes;
 
-// @decomp va=0x140e09c80 symbol=SoundscapeFlush_140E09C80 status=matched name=sub_140e09c80 subsys=server_and_world
+// @decomp va=0x140e09c80 symbol=SoundscapeFlush_140E09C80 status=cleaned name=SoundscapeFlush subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SoundscapeFlush_140E09C80()
 {
     byte* player = GetPlayer(g_globals_14D4EC368, commandClient_14D4ECBF4 + 1);

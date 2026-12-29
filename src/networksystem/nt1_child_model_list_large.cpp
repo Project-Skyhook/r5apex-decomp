@@ -1,3 +1,4 @@
+// Source Engine networksystem: InitializeChildModelList, GetChildModel, and GetModelGroupEntry implementations.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -52,7 +53,7 @@ extern "C" ModelCache* g_ModelCache_14D40B328;
 extern "C" int g_BadModelIndexCount;
 }
 
-// @decomp va=0x14033da20 symbol=InitializeChildModelList_14033DA20 status=matched name=sub_14033da20 subsys=network
+// @decomp va=0x14033da20 symbol=InitializeChildModelList_14033DA20 status=cleaned name=InitializeChildModelList subsys=network
 extern "C" DECOMP_NOINLINE Group* InitializeChildModelList_14033DA20(ModelList* list, Group* group)
 {
     if (group)
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE Group* InitializeChildModelList_14033DA20(ModelList* 
     return nullptr;
 }
 
-// @decomp va=0x14033dac0 symbol=GetChildModel_14033DAC0 status=matched name=sub_14033dac0 subsys=network
+// @decomp va=0x14033dac0 symbol=GetChildModel_14033DAC0 status=cleaned name=GetChildModel subsys=network
 extern "C" DECOMP_NOINLINE Model* GetChildModel_14033DAC0(ModelList* list, int i)
 {
     if (list->generation != *list->currentGeneration)
@@ -99,7 +100,7 @@ extern "C" DECOMP_NOINLINE Model* GetChildModel_14033DAC0(ModelList* list, int i
 
 
 
-// @decomp va=0x14033e180 symbol=GetModelGroupEntry_14033E180 status=matched name=sub_14033e180 subsys=network
+// @decomp va=0x14033e180 symbol=GetModelGroupEntry_14033E180 status=cleaned name=GetModelGroupEntry subsys=network
 extern "C" DECOMP_NOINLINE byte* GetModelGroupEntry_14033E180(ModelList* list, int index)
 {
     if (!list->group)

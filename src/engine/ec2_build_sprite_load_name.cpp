@@ -1,3 +1,4 @@
+// Source Engine engine: BuildSpriteLoadName implementation.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -50,7 +51,7 @@ extern "C" void V_StripExtension_14047D030(const char*, char*, ptrdiff_t);
 }
 
 // @decomp-ltcg
-// @decomp va=0x140253fa0 symbol=BuildSpriteLoadName_140253FA0 status=matched name=BuildSpriteLoadName subsys=engine_core
+// @decomp va=0x140253fa0 symbol=BuildSpriteLoadName_140253FA0 status=cleaned name=BuildSpriteLoadName subsys=engine_core
 extern "C" DECOMP_NOINLINE void BuildSpriteLoadName_140253FA0(
     const char* name, char* path, size_t, bool* avi, bool* bink)
 {

@@ -1,10 +1,11 @@
+// Source Engine vphysics: CMatSystemSurface::vfunc_199 (GetFontWidth) implementation.
 #include "tier0/platform.h"
 #include <stdarg.h>
 #include <stdio.h>
 
 extern "C" void GetCharABC_1405433B0(void*, int, int, int*, int*, int*);
 
-// @decomp va=0x140548400 symbol=GetFontWidth_140548400 status=matched name=CMatSystemSurface::vfunc_199 subsys=physics
+// @decomp va=0x140548400 symbol=GetFontWidth_140548400 status=cleaned name=CMatSystemSurface::vfunc_199 subsys=physics
 extern "C" DECOMP_NOINLINE int GetFontWidth_140548400(void* surface, int font, const char* format, ...)
 {
     char text[1024];

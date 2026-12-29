@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: RegisterEntityInterface.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct EntityInterface
@@ -26,7 +30,7 @@ struct Registry
 extern "C" Registry g_Registry_1417406D0;
 }
 
-// @decomp va=0x140617aa0 symbol=RegisterEntityInterface_140617AA0 status=matched name=shared_vfunc_617aa0 subsys=client_entities
+// @decomp va=0x140617aa0 symbol=RegisterEntityInterface_140617AA0 status=cleaned name=RegisterEntityInterface subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterEntityInterface_140617AA0(EntityInterface* entity)
 {
     int* handle = &entity->handle;

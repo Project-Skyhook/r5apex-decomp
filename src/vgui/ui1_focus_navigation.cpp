@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::FocusNavGroup::FindHotkey implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -35,7 +36,7 @@ extern "C" PanelManager* g_PanelManager_14D40B358;
 extern "C" char g_Module_167F4FAF0[];
 }
 
-// @decomp va=0x1404a1c70 symbol=FocusNavGroup_FindHotkey_1404A1C70 status=matched name=vgui::FocusNavGroup::vfunc_5 subsys=vgui_and_input
+// @decomp va=0x1404a1c70 symbol=FocusNavGroup_FindHotkey_1404A1C70 status=cleaned name=vgui::FocusNavGroup::FindHotkey subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* FocusNavGroup_FindHotkey_1404A1C70(FocusNavGroup* group, u16 key)
 {
     for (int index = 0; ; ++index)

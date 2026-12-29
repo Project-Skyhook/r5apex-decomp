@@ -1,3 +1,4 @@
+// Source Engine engine: CModelInfoClient::GetCachedModelData implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -29,7 +30,7 @@ extern "C" double g_ModelLookupTime_14B37D088;
 extern "C" double Plat_FloatTime_140466C00();
 }
 
-// @decomp va=0x140258740 symbol=GetCachedModelData_140258740 status=matched name=CModelInfoClient::vfunc_5 subsys=engine_core
+// @decomp va=0x140258740 symbol=GetCachedModelData_140258740 status=cleaned name=CModelInfoClient::GetCachedModelData subsys=engine_core
 extern "C" DECOMP_NOINLINE const void* GetCachedModelData_140258740(ModelInfo* info, int index)
 {
     if (index > 0)

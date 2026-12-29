@@ -1,3 +1,4 @@
+// Source Engine game/shared: ScriptRealtimeModAdd and ScriptRealtimeModRemove helpers.
 #include "tier0/platform.h"
 
 extern "C" __declspec(noalias) bool FindMod_140C77910(const char*, void*, int*);
@@ -6,7 +7,7 @@ extern "C" void Error_1408DDB70(const char*, ...);
 extern "C" void AddMod_1410019B0(byte*, int);
 extern "C" void RemoveMod_141001BB0(byte*, int);
 
-// @decomp va=0x141001db0 symbol=ScriptRealtimeModAdd_141001DB0 status=matched name=sub_141001db0 subsys=weapons_and_combat
+// @decomp va=0x141001db0 symbol=ScriptRealtimeModAdd_141001DB0 status=cleaned name=ScriptRealtimeModAdd subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ScriptRealtimeModAdd_141001DB0(byte* weapon, const char* name)
 {
     int index;
@@ -17,7 +18,7 @@ extern "C" DECOMP_NOINLINE void ScriptRealtimeModAdd_141001DB0(byte* weapon, con
     AddMod_1410019B0(weapon, index);
 }
 
-// @decomp va=0x141001e50 symbol=ScriptRealtimeModRemove_141001E50 status=matched name=sub_141001e50 subsys=weapons_and_combat
+// @decomp va=0x141001e50 symbol=ScriptRealtimeModRemove_141001E50 status=cleaned name=ScriptRealtimeModRemove subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ScriptRealtimeModRemove_141001E50(byte* weapon, const char* name)
 {
     int index;

@@ -1,3 +1,4 @@
+// Server CEntityFactory helper: create player tasklist.
 // @decomp-flags /volatile:ms /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -51,7 +52,7 @@ static FORCEINLINE void ClearField(byte* entity, size_t offset)
 }
 using namespace PlayerTasklistFactory;
 
-// @decomp va=0x140c7b930 symbol=CreatePlayerTasklist_140C7B930 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140c7b930 symbol=CreatePlayerTasklist_140C7B930 status=cleaned name=CEntityFactory::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CreatePlayerTasklist_140C7B930(void*, const char* name)
 {
     if (!allocator_14D40B538)

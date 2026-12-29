@@ -1,3 +1,4 @@
+// Server AI get assault behavior.
 namespace AssaultBehaviorList
 {
 struct Behavior
@@ -33,7 +34,7 @@ extern void* DynamicCast_14119FA5C(void*, int, void*, void*, int);
 }
 using namespace AssaultBehaviorList;
 
-// @decomp va=0x140d10580 symbol=AI_GetAssaultBehavior_140D10580 status=matched name=sub_140d10580 subsys=server_and_world
+// @decomp va=0x140d10580 symbol=AI_GetAssaultBehavior_140D10580 status=cleaned name=AI_GetAssaultBehavior subsys=server_and_world
 extern "C" __declspec(noinline) bool AI_GetAssaultBehavior_140D10580(NPC* self, Behavior** __restrict output)
 {
     Behavior** list = reinterpret_cast<List>(self->methods[415])(self);

@@ -3,6 +3,10 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CClientShadowMgr::vfunc_23 (GetShadowProjectionBounds).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vector
@@ -48,7 +52,7 @@ FORCEINLINE void ExtendBounds(Vector& minimum, Vector& maximum, const Vector& po
 }
 }
 
-// @decomp va=0x1405d1370 symbol=GetShadowProjectionBounds_1405D1370 status=matched name=CClientShadowMgr::vfunc_23 subsys=client_entities
+// @decomp va=0x1405d1370 symbol=GetShadowProjectionBounds_1405D1370 status=cleaned name=CClientShadowMgr::vfunc_23 subsys=client_entities
 extern "C" DECOMP_NOINLINE void GetShadowProjectionBounds_1405D1370(ShadowManager* manager, u16 id,
                                                                      Vector* minimum, Vector* maximum)
 {

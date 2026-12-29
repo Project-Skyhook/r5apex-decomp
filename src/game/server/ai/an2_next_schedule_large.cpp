@@ -1,3 +1,4 @@
+// Server AI select next schedule.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -27,7 +28,7 @@ struct NPC
 };
 }
 
-// @decomp va=0x140ef3fa0 symbol=SelectNextSchedule_140EF3FA0 status=matched name=sub_140ef3fa0 subsys=ai_and_nav
+// @decomp va=0x140ef3fa0 symbol=SelectNextSchedule_140EF3FA0 status=cleaned name=SelectNextSchedule subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectNextSchedule_140EF3FA0(NPC* npc)
 {
     switch (npc->stage)

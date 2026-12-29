@@ -1,11 +1,12 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine engine: RadialIntensity implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
 extern "C" float Sqrt_141203A58(float);
 
-// @decomp va=0x1402b3a10 symbol=RadialIntensity_1402B3A10 status=matched name=sub_1402b3a10 subsys=engine_core
+// @decomp va=0x1402b3a10 symbol=RadialIntensity_1402B3A10 status=cleaned name=RadialIntensity subsys=engine_core
 extern "C" DECOMP_NOINLINE float RadialIntensity_1402B3A10(const float* point, float time)
 {
     const float x = point[0] - 10.f;

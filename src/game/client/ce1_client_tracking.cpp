@@ -1,4 +1,9 @@
 #include "tier0/platform.h"
+
+// ---------------------------------------------------------------------------
+// Source Engine client entities: RemoveTrackedEntity.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClientEntity
@@ -11,7 +16,7 @@ extern "C" ClientEntity** g_TrackedEntities_164201428;
 extern "C" int g_TrackedCount_164201440;
 }
 
-// @decomp va=0x140616820 symbol=RemoveTrackedEntity_140616820 status=matched name=sub_140616820 subsys=client_entities
+// @decomp va=0x140616820 symbol=RemoveTrackedEntity_140616820 status=cleaned name=RemoveTrackedEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE void RemoveTrackedEntity_140616820(ClientEntity* entity)
 {
     if (g_TrackedCount_164201440 > 0)

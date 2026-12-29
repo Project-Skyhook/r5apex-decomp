@@ -1,3 +1,4 @@
+// Server AI get danger weapon, get follow target, set script bounds, and related helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -73,7 +74,7 @@ extern "C" void Refresh_140B75390(Collision*);
 extern "C" void TeleportBase_140CC7490(NPC*, Vector*, Vector*, Vector*, bool, bool, bool, bool);
 }
 
-// @decomp va=0x140ebce00 symbol=GetDangerWeapon_140EBCE00 status=matched name=sub_140ebce00 subsys=ai_and_nav
+// @decomp va=0x140ebce00 symbol=GetDangerWeapon_140EBCE00 status=cleaned name=GetDangerWeapon subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE const char* GetDangerWeapon_140EBCE00(NPC* npc)
 {
     DangerArea* danger = npc->danger;
@@ -89,7 +90,7 @@ extern "C" DECOMP_NOINLINE const char* GetDangerWeapon_140EBCE00(NPC* npc)
     return "";
 }
 
-// @decomp va=0x140ebd2f0 symbol=GetFollowTarget_140EBD2F0 status=matched name=sub_140ebd2f0 subsys=ai_and_nav
+// @decomp va=0x140ebd2f0 symbol=GetFollowTarget_140EBD2F0 status=cleaned name=GetFollowTarget subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* GetFollowTarget_140EBD2F0(NPC* npc)
 {
     Follow* follow;
@@ -107,7 +108,7 @@ extern "C" DECOMP_NOINLINE void* GetFollowTarget_140EBD2F0(NPC* npc)
     return g_Entities_14241F1A8[index].entity;
 }
 
-// @decomp va=0x140eba430 symbol=SetScriptBounds_140EBA430 status=matched name=sub_140eba430 subsys=ai_and_nav
+// @decomp va=0x140eba430 symbol=SetScriptBounds_140EBA430 status=cleaned name=SetScriptBounds subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetScriptBounds_140EBA430(NPC* npc, bool enabled)
 {
     Collision& collision = npc->collision;
@@ -127,7 +128,7 @@ extern "C" DECOMP_NOINLINE void SetScriptBounds_140EBA430(NPC* npc, bool enabled
     }
 }
 
-// @decomp va=0x140eba4c0 symbol=TeleportNPC_140EBA4C0 status=matched name=shared_vfunc_eba4c0 subsys=ai_and_nav
+// @decomp va=0x140eba4c0 symbol=TeleportNPC_140EBA4C0 status=cleaned name=TeleportNPC subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void TeleportNPC_140EBA4C0(NPC* npc, Vector* pos, Vector* angles, Vector* velocity,
     bool moveChildren, bool preserveVelocity, bool updatePhysics, bool notify)
 {

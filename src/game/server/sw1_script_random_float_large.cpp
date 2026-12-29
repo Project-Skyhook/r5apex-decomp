@@ -1,3 +1,4 @@
+// Server sq random float and sq random float range.
 #include "vscript/script_numeric.h"
 
 namespace ServerRandomFloat
@@ -33,14 +34,14 @@ static FORCEINLINE int PushRandom(VM* vm, float low, float high)
 }
 using namespace ServerRandomFloat;
 
-// @decomp va=0x140c80ba0 symbol=SQ_RandomFloat_140C80BA0 status=matched name=sub_140c80ba0 subsys=server_and_world
+// @decomp va=0x140c80ba0 symbol=SQ_RandomFloat_140C80BA0 status=cleaned name=SQ_RandomFloat subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_RandomFloat_140C80BA0(VM* vm)
 {
     float high = ReadFloat(vm->args[1]);
     return PushRandom(vm, 0, high);
 }
 
-// @decomp va=0x140c80c70 symbol=SQ_RandomFloatRange_140C80C70 status=matched name=sub_140c80c70 subsys=server_and_world
+// @decomp va=0x140c80c70 symbol=SQ_RandomFloatRange_140C80C70 status=cleaned name=SQ_RandomFloatRange subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_RandomFloatRange_140C80C70(VM* vm)
 {
     float low = ReadFloat(vm->args[1]);

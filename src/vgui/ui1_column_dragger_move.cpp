@@ -1,3 +1,4 @@
+// Source Engine vgui: Dragger::OnCursorMoved implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -101,7 +102,7 @@ static FORCEINLINE void SetInteger(KeyValues* message, const char* name, int num
 }
 }
 
-// @decomp va=0x1404ae840 symbol=Dragger_OnCursorMoved_1404AE840 status=matched name=Dragger::vfunc_107 subsys=vgui_and_input
+// @decomp va=0x1404ae840 symbol=Dragger_OnCursorMoved_1404AE840 status=cleaned name=Dragger::OnCursorMoved subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Dragger_OnCursorMoved_1404AE840(Dragger* dragger, int x, int y)
 {
     if (!dragger->dragging)

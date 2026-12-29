@@ -1,3 +1,4 @@
+// Source Engine engine: CMDLCache::DetachModelCache implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -24,7 +25,7 @@ extern "C" void ModelCallback_1401E3CD0();
 extern "C" void ModelCallback_1401E3CE0();
 }
 
-// @decomp va=0x1401e5800 symbol=DetachModelCache_1401E5800 status=matched name=CMDLCache::vfunc_2 subsys=engine_core
+// @decomp va=0x1401e5800 symbol=DetachModelCache_1401E5800 status=cleaned name=CMDLCache::DetachModelCache subsys=engine_core
 extern "C" DECOMP_NOINLINE void DetachModelCache_1401E5800(ModelCache* cache)
 {
     if (cache->flags & 2)

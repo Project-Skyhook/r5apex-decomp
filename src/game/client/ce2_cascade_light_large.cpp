@@ -3,6 +3,10 @@
 // @decomp-remove-flags /GT
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InitC_CascadeLightScriptDesc.
+// ---------------------------------------------------------------------------
+
 namespace ClientClassBindings
 {
 
@@ -196,7 +200,7 @@ extern "C" void Adapter_1406A61C0();
 } // namespace ClientClassBindings
 using namespace ClientClassBindings;
 
-// @decomp va=0x140632d10 symbol=Register_C_CascadeLight status=matched name=InitC_CascadeLightScriptDesc subsys=client_entities
+// @decomp va=0x140632d10 symbol=Register_C_CascadeLight status=cleaned name=InitC_CascadeLightScriptDesc subsys=client_entities
 extern "C" DECOMP_NOINLINE void Register_C_CascadeLight()
 {
     if (g_reg_16A295FE0)

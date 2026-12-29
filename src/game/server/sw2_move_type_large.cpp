@@ -1,3 +1,4 @@
+// Server CBaseEntity helper: set movement.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include <intrin.h>
@@ -171,7 +172,7 @@ static FORCEINLINE bool Pushable(byte type)
 }
 }
 
-// @decomp va=0x140cfa4a0 symbol=SetMovement_140CFA4A0 status=matched name=CBaseEntity::SetMoveType subsys=server_and_world
+// @decomp va=0x140cfa4a0 symbol=SetMovement_140CFA4A0 status=cleaned name=CBaseEntity::SetMoveType subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetMovement_140CFA4A0(Entity* self, int type, int collide)
 {
     if (self->moveType == type)

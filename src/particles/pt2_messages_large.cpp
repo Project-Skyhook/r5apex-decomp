@@ -1,3 +1,4 @@
+// Source Engine particles: RegisterUserMessages implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -7,7 +8,7 @@ using RegistryTag = float;
 extern "C" RegistryTag RegisterMessage_140C40C70(RegistryTag, const char*, int);
 }
 
-// @decomp va=0x140f7feb0 symbol=RegisterUserMessages_140F7FEB0 status=matched name=sub_140f7feb0 subsys=particles
+// @decomp va=0x140f7feb0 symbol=RegisterUserMessages_140F7FEB0 status=cleaned name=RegisterUserMessages subsys=particles
 extern "C" DECOMP_NOINLINE RegistryTag RegisterUserMessages_140F7FEB0(RegistryTag tag)
 {
     tag = RegisterMessage_140C40C70(tag, "Geiger", 1);

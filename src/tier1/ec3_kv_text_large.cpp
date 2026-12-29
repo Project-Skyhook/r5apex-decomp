@@ -1,3 +1,4 @@
+// Source Engine tier1: KeyValues__LoadFromBuffer implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -48,7 +49,7 @@ extern "C" int ConvertText_1405A05C0(const wchar_t*, char*, ptrdiff_t);
 extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned, unsigned, const wchar_t*, int, char*, int, const char*, int*);
 extern "C" bool LoadBuffer_140475DC0(void*, const char*, Buffer*, void*, const char*, void*, int);
 
-// @decomp va=0x1404763c0 symbol=KeyValues_LoadText status=matched name=KeyValues__LoadFromBuffer subsys=engine_core
+// @decomp va=0x1404763c0 symbol=KeyValues_LoadText status=cleaned name=KeyValues__LoadFromBuffer subsys=engine_core
 extern "C" DECOMP_NOINLINE bool KeyValues_LoadText(void* kv, const char* name, const char* text, void* fs, const char*, void*, int flags)
 {
     if (!text)

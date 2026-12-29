@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: VScriptUiFrame.
+// ---------------------------------------------------------------------------
+
 namespace ClientUiFrame
 {
 struct VM { byte data[0x30]; u32 tick; };
@@ -83,7 +87,7 @@ static FORCEINLINE void Dispatch()
     }
 }
 
-// @decomp va=0x1407a0cf0 symbol=VScriptUiFrame_1407A0CF0 status=matched name=sub_1407a0cf0 subsys=client_entities
+// @decomp va=0x1407a0cf0 symbol=VScriptUiFrame_1407A0CF0 status=cleaned name=VScriptUiFrame subsys=client_entities
 extern "C" DECOMP_NOINLINE void VScriptUiFrame_1407A0CF0()
 {
     if (!g_Initialized_14D415267)

@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CScreenSpaceEffectManager::InitScreenSpaceEffects.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Effect
@@ -37,7 +41,7 @@ extern "C" bool g_CommandLineReady_167208B0D;
 extern "C" Registration* g_Effects_14D44BBA8;
 }
 
-// @decomp va=0x1407449e0 symbol=InitScreenSpaceEffects_1407449E0 status=matched name=CScreenSpaceEffectManager::InitScreenSpaceEffects subsys=client_entities
+// @decomp va=0x1407449e0 symbol=InitScreenSpaceEffects_1407449E0 status=cleaned name=CScreenSpaceEffectManager::InitScreenSpaceEffects subsys=client_entities
 extern "C" DECOMP_NOINLINE void InitScreenSpaceEffects_1407449E0(Manager* self)
 {
     CommandLine* args = !g_CommandLineReady_167208B0D ? nullptr : &g_CommandLine_141F07600;

@@ -1,3 +1,4 @@
+// Server AI can advance navigation path, process navigation task, and select schedule within timed range.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -75,7 +76,7 @@ extern "C" float GetLastRangeTime_140EA47B0(NPC*);
 extern "C" void UpdateNavigation_140EC6810(NPC*);
 extern "C" byte RunNavigation_140EC7030(NPC*);
 
-// @decomp va=0x140ec65b0 symbol=CanAdvanceNavigationPath status=matched subsys=ai_and_nav
+// @decomp va=0x140ec65b0 symbol=CanAdvanceNavigationPath status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CanAdvanceNavigationPath(NPC* self)
 {
     Navigator* navigator = self->navigator;
@@ -90,7 +91,7 @@ extern "C" DECOMP_NOINLINE bool CanAdvanceNavigationPath(NPC* self)
     return false;
 }
 
-// @decomp va=0x140ec6520 symbol=ProcessNavigationTask status=matched subsys=ai_and_nav
+// @decomp va=0x140ec6520 symbol=ProcessNavigationTask status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool ProcessNavigationTask(NPC* self)
 {
     const int deferredTask = self->navigator->deferredTask;
@@ -110,7 +111,7 @@ extern "C" DECOMP_NOINLINE bool ProcessNavigationTask(NPC* self)
     return RunNavigation_140EC7030(self) != 0;
 }
 
-// @decomp va=0x140eda1a0 symbol=SelectScheduleWithinTimedRange status=matched subsys=ai_and_nav
+// @decomp va=0x140eda1a0 symbol=SelectScheduleWithinTimedRange status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectScheduleWithinTimedRange(NPC* self)
 {
     if (!self->rangeScheduleEnabled)

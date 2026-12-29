@@ -1,3 +1,4 @@
+// Server spawn trigger hurt, spawn trigger location, touch location, and related helpers.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -64,7 +65,7 @@ extern void Finish_140D649B0(Entity*);
 using namespace TriggerSpawns;
 extern "C" void TouchLocation_140E298C0(Entity*, Entity*);
 
-// @decomp va=0x140e28d00 symbol=SpawnTriggerHurt_140E28D00 status=matched name=CTriggerHurt::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e28d00 symbol=SpawnTriggerHurt_140E28D00 status=cleaned name=CTriggerHurt::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SpawnTriggerHurt_140E28D00(Entity* entity)
 {
     SpawnBase_140CFA810(entity);
@@ -74,7 +75,7 @@ extern "C" DECOMP_NOINLINE void SpawnTriggerHurt_140E28D00(Entity* entity)
     entity->think = nullptr;
 }
 
-// @decomp va=0x140e29810 symbol=SpawnTriggerLocation_140E29810 status=matched name=CTriggerLocationSP::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e29810 symbol=SpawnTriggerLocation_140E29810 status=cleaned name=CTriggerLocationSP::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SpawnTriggerLocation_140E29810(Entity* entity)
 {
     SpawnBase_140CFA810(entity);
@@ -84,14 +85,14 @@ extern "C" DECOMP_NOINLINE void SpawnTriggerLocation_140E29810(Entity* entity)
         entity->interval = 0.2f;
 }
 
-// @decomp va=0x140e298c0 symbol=TouchLocation_140E298C0 status=matched name=sub_140e298c0 subsys=server_and_world
+// @decomp va=0x140e298c0 symbol=TouchLocation_140E298C0 status=cleaned name=TouchLocation subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TouchLocation_140E298C0(Entity* entity, Entity* other)
 {
     if (entity->methods->passes(entity, other))
         entity->methods->touch(entity, other);
 }
 
-// @decomp va=0x140e318e0 symbol=ActivateHeavyCylinder_140E318E0 status=matched name=CTriggerCylinderHeavy::vfunc_21 subsys=server_and_world
+// @decomp va=0x140e318e0 symbol=ActivateHeavyCylinder_140E318E0 status=cleaned name=CTriggerCylinderHeavy::vfunc_21 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ActivateHeavyCylinder_140E318E0(Entity* entity)
 {
     Activate_140CFAA40(entity);
@@ -99,7 +100,7 @@ extern "C" DECOMP_NOINLINE void ActivateHeavyCylinder_140E318E0(Entity* entity)
     Finish_140D649B0(entity);
 }
 
-// @decomp va=0x140e26ee0 symbol=EnableTrigger_140E26EE0 status=matched name=sub_140e26ee0 subsys=server_and_world
+// @decomp va=0x140e26ee0 symbol=EnableTrigger_140E26EE0 status=cleaned name=EnableTrigger subsys=server_and_world
 extern "C" DECOMP_NOINLINE void EnableTrigger_140E26EE0(Entity* entity)
 {
     entity->disabled = false;
@@ -113,7 +114,7 @@ extern "C" DECOMP_NOINLINE void EnableTrigger_140E26EE0(Entity* entity)
     }
 }
 
-// @decomp va=0x140e26f40 symbol=DisableTrigger_140E26F40 status=matched name=sub_140e26f40 subsys=server_and_world
+// @decomp va=0x140e26f40 symbol=DisableTrigger_140E26F40 status=cleaned name=DisableTrigger subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DisableTrigger_140E26F40(Entity* entity)
 {
     entity->disabled = true;

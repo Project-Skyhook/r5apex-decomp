@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: IncreaseWeaponSpread implementation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -69,7 +70,7 @@ static FORCEINLINE void Increase(byte* self, byte* player, size_t offset)
     Assign(self, 0x1270 + offset, _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(maximum), _mm_set_ss(next))));
 }
 
-// @decomp va=0x141009030 symbol=IncreaseWeaponSpread_141009030 status=matched name=sub_141009030 subsys=weapons_and_combat
+// @decomp va=0x141009030 symbol=IncreaseWeaponSpread_141009030 status=cleaned name=IncreaseWeaponSpread subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void IncreaseWeaponSpread_141009030(byte* self, byte* player)
 {
     if (IsDisabled_1410189A0(self))

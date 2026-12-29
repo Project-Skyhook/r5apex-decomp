@@ -1,3 +1,4 @@
+// Server CPlayer helpers: damage self, player has passive, update player value, and related helpers.
 #include <intrin.h>
 #include <float.h>
 #include <math.h>
@@ -44,7 +45,7 @@ extern void AngleVectors_14042C150(const Vector&, Vector*);
 }
 using namespace PlayerHelpers;
 
-// @decomp va=0x140dc1f90 symbol=DamageSelf_140DC1F90 status=matched name=sub_140dc1f90 subsys=server_and_world
+// @decomp va=0x140dc1f90 symbol=DamageSelf_140DC1F90 status=cleaned name=DamageSelf subsys=server_and_world
 extern "C" void DamageSelf_140DC1F90(Player* self)
 {
     if (!self->lifeState)
@@ -59,7 +60,7 @@ extern "C" void DamageSelf_140DC1F90(Player* self)
     }
 }
 
-// @decomp va=0x140dd5860 symbol=PlayerHasPassive status=matched name=sub_140dd5860 subsys=server_and_world
+// @decomp va=0x140dd5860 symbol=PlayerHasPassive status=cleaned name=PlayerHasPassive subsys=server_and_world
 extern "C" bool PlayerHasPassive(Player* self, unsigned index)
 {
     if (index > 127)
@@ -68,7 +69,7 @@ extern "C" bool PlayerHasPassive(Player* self, unsigned index)
     return (self->passive[key >> 6] & (1ull << (index & 63))) != 0;
 }
 
-// @decomp va=0x140dd77a0 symbol=UpdatePlayerValue status=matched name=sub_140dd77a0 subsys=server_and_world
+// @decomp va=0x140dd77a0 symbol=UpdatePlayerValue status=cleaned name=UpdatePlayerValue subsys=server_and_world
 extern "C" void UpdatePlayerValue(Player* self, float value)
 {
     using Read = float (*)(Engine*, int);
@@ -79,7 +80,7 @@ extern "C" void UpdatePlayerValue(Player* self, float value)
         Update_140DBD0C0(self);
 }
 
-// @decomp va=0x140dd8140 symbol=PlayerForward2D status=matched name=CPlayer::vfunc_315 subsys=server_and_world
+// @decomp va=0x140dd8140 symbol=PlayerForward2D status=cleaned name=CPlayer::vfunc_315 subsys=server_and_world
 extern "C" Vector* PlayerForward2D(Player* self, Vector* out)
 {
     Vector angles;
@@ -92,7 +93,7 @@ extern "C" Vector* PlayerForward2D(Player* self, Vector* out)
     return out;
 }
 
-// @decomp va=0x140ddad80 symbol=PlayerUsesWiFi status=matched name=sub_140ddad80 subsys=server_and_world
+// @decomp va=0x140ddad80 symbol=PlayerUsesWiFi status=cleaned name=PlayerUsesWiFi subsys=server_and_world
 extern "C" int PlayerUsesWiFi(Player* self)
 {
     using Read = const char* (*)(Engine*, int, const char*);

@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine particles: LineClosestApproach implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -15,7 +16,7 @@ static FORCEINLINE float Dot(const Vector& a, const Vector& b)
 }
 }
 
-// @decomp va=0x140f70530 symbol=LineClosestApproach_140F70530 status=matched name=LineClosestApproach subsys=particles
+// @decomp va=0x140f70530 symbol=LineClosestApproach_140F70530 status=cleaned name=LineClosestApproach subsys=particles
 extern "C" DECOMP_NOINLINE void LineClosestApproach_140F70530(const Vector& pa, const Vector& ua,
     const Vector& pb, const Vector& ub, float* alpha, float* beta)
 {

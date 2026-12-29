@@ -1,3 +1,4 @@
+// Server PathTrack datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -63,7 +64,7 @@ extern "C" void Input_140D76810();
 }
 using namespace EntityFields_140D75EC0;
 
-// @decomp va=0x140d75ec0 symbol=GetPathTrackDataMap status=matched name=sub_140d75ec0 subsys=server_and_world
+// @decomp va=0x140d75ec0 symbol=GetPathTrackDataMap status=cleaned name=GetPathTrackDataMap subsys=server_and_world
 extern "C" Map* GetPathTrackDataMap(void* entity)
 {
     static Registration registration;

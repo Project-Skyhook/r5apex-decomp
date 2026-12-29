@@ -1,3 +1,4 @@
+// Server send init dt player tasklist.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -154,7 +155,7 @@ extern "C" Table SendTable_142390730;
 }
 using namespace Send_DT_PlayerTasklist;
 
-// @decomp va=0x140c03d10 symbol=SendInit_DT_PlayerTasklist status=matched name=sub_140c03d10 subsys=server_and_world
+// @decomp va=0x140c03d10 symbol=SendInit_DT_PlayerTasklist status=cleaned name=SendInit_DT_PlayerTasklist subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_PlayerTasklist()
 {
     static Property props[] = {

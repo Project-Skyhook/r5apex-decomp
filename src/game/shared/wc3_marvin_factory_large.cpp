@@ -1,4 +1,5 @@
 // @decomp-flags /volatile:iso
+// Source Engine game/shared: CEntityFactory::CreateMarvin implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -67,7 +68,7 @@ static FORCEINLINE void InitComponent(Entity::Component& c, byte* primary, byte*
 }
 using namespace MarvinFactory;
 
-// @decomp va=0x14102ceb0 symbol=CreateMarvin_14102CEB0 status=matched name=CEntityFactory::vfunc_0 subsys=weapons_and_combat
+// @decomp va=0x14102ceb0 symbol=CreateMarvin_14102CEB0 status=cleaned name=CEntityFactory::CreateMarvin subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CreateMarvin_14102CEB0(void*, const char* name)
 {
     if (!allocator_14D40B538)

@@ -1,3 +1,4 @@
+// Source Engine engine: CModelRender::SetInstanceRenderable implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ struct ModelRender
 };
 }
 
-// @decomp va=0x140244e60 symbol=SetInstanceRenderable_140244E60 status=matched name=CModelRender::vfunc_2 subsys=engine_core
+// @decomp va=0x140244e60 symbol=SetInstanceRenderable_140244E60 status=cleaned name=CModelRender::SetInstanceRenderable subsys=engine_core
 extern "C" DECOMP_NOINLINE bool SetInstanceRenderable_140244E60(ModelRender* render, unsigned index, Renderable* renderable)
 {
     if (index == ~0u || !renderable)

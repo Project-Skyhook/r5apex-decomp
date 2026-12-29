@@ -1,3 +1,4 @@
+// Server create simple physics.
 // @decomp-ltcg
 #include <intrin.h>
 namespace SimplePhysics
@@ -87,7 +88,7 @@ extern void InitNormal_140B5D850(Entity*, int, int, bool, void*, bool);
 }
 using namespace SimplePhysics;
 
-// @decomp va=0x140d8d760 symbol=CreateSimplePhysics status=matched name=sub_140d8d760 subsys=server_and_world
+// @decomp va=0x140d8d760 symbol=CreateSimplePhysics status=cleaned name=CreateSimplePhysics subsys=server_and_world
 extern "C" Entity* CreateSimplePhysics(Entity* self, bool asleep, bool debris)
 {
     int index = self->modelIndex;

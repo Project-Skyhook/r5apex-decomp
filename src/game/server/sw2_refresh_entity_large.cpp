@@ -1,3 +1,4 @@
+// Server refresh entity collision.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include <intrin.h>
@@ -134,7 +135,7 @@ static FORCEINLINE void Refresh(Collision* collision)
 }
 }
 
-// @decomp va=0x140cfa810 symbol=RefreshEntityCollision_140CFA810 status=matched name=shared_vfunc_cfa810 subsys=server_and_world
+// @decomp va=0x140cfa810 symbol=RefreshEntityCollision_140CFA810 status=cleaned name=RefreshEntityCollision subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RefreshEntityCollision_140CFA810(Entity* self)
 {
     self->lastUpdate = g_Server_14D4EC368->tick;

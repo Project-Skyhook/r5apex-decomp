@@ -1,6 +1,10 @@
 #include <intrin.h>
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GridButtonListPanel::vfunc_129 (GridList_OnKeyCodeTyped).
+// ---------------------------------------------------------------------------
+
 namespace GridKeyValuePair
 {
 struct System
@@ -100,7 +104,7 @@ static FORCEINLINE Key* NewSelectionChanged()
 }
 }
 
-// @decomp va=0x140930700 symbol=GridList_OnKeyCodeTyped status=matched name=GridButtonListPanel::vfunc_129 subsys=client_entities
+// @decomp va=0x140930700 symbol=GridList_OnKeyCodeTyped status=cleaned name=GridButtonListPanel::vfunc_129 subsys=client_entities
 extern "C" DECOMP_NOINLINE void GridList_OnKeyCodeTyped(GridList* list, int key)
 {
     if (static_cast<unsigned>(key) - 88 > 3)

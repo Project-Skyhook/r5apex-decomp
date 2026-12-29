@@ -1,3 +1,4 @@
+// Source Engine vscript: WriteData implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -161,7 +162,7 @@ struct Data
 
 }
 
-// @decomp va=0x14108f520 symbol=WriteData_14108F520 status=matched name=sub_14108f520 subsys=squirrel_vm
+// @decomp va=0x14108f520 symbol=WriteData_14108F520 status=cleaned name=WriteData subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void WriteData_14108F520(Data* src, Data* image, char** output)
 {
     image->refs[0] = nullptr;

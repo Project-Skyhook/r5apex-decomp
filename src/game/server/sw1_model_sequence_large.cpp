@@ -1,3 +1,4 @@
+// Server resolve sequence.
 #include <emmintrin.h>
 #include "tier0/platform.h"
 
@@ -126,7 +127,7 @@ extern "C" int SequenceSeed_140B388E0();
 }
 using namespace ModelLookup;
 
-// @decomp va=0x140c76ab0 symbol=ResolveSequence_140C76AB0 status=matched name=sub_140c76ab0 subsys=server_and_world
+// @decomp va=0x140c76ab0 symbol=ResolveSequence_140C76AB0 status=cleaned name=ResolveSequence subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool ResolveSequence_140C76AB0(int index, const char* name, int* result)
 {
     void* model = g_models_14D4EC360->methods->Find(g_models_14D4EC360, index);

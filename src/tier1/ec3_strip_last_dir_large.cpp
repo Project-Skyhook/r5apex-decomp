@@ -1,3 +1,4 @@
+// Source Engine tier1: V_StripLastDir implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -39,7 +40,7 @@ static DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right
 
 extern "C" ptrdiff_t V_snprintf_14047CBE0(char*, size_t, const char*, ...);
 
-// @decomp va=0x14047d180 symbol=V_StripLastDir status=matched name=V_StripLastDir subsys=engine_core
+// @decomp va=0x14047d180 symbol=V_StripLastDir status=cleaned name=V_StripLastDir subsys=engine_core
 extern "C" DECOMP_NOINLINE bool V_StripLastDir(char* path, size_t capacity)
 {
     if (!*path || !Compare_140466D30(path, "./") || !Compare_140466D30(path, ".\\"))

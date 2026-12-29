@@ -1,3 +1,4 @@
+// Server AI Actor datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -60,7 +61,7 @@ struct Registration
 }
 using namespace EntityFields_140E81930;
 
-// @decomp va=0x140e81930 symbol=GetActorDataMap status=matched name=sub_140e81930 subsys=ai_and_nav
+// @decomp va=0x140e81930 symbol=GetActorDataMap status=cleaned name=GetActorDataMap subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Map* GetActorDataMap(void* entity)
 {
     static Registration registration;

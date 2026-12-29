@@ -1,3 +1,4 @@
+// Source Engine tier1: ConCommandBase_Delete, ConCommand_Delete, ConCommandBase_SetText, and ConVar_SetText implementations.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -60,27 +61,27 @@ struct Variable
 };
 }
 
-// @decomp va=0x14046f360 symbol=ConCommandBase_Delete_14046F360 status=matched name=ConCommandBase_Delete subsys=engine_core
+// @decomp va=0x14046f360 symbol=ConCommandBase_Delete_14046F360 status=cleaned name=ConCommandBase_Delete subsys=engine_core
 extern "C" DECOMP_NOINLINE CommandBase* ConCommandBase_Delete_14046F360(CommandBase* self, unsigned flags)
 {
     self->Destroy(flags, 0x40);
     return self;
 }
 
-// @decomp va=0x14046f7d0 symbol=ConCommand_Delete_14046F7D0 status=matched name=ConCommand_Delete subsys=engine_core
+// @decomp va=0x14046f7d0 symbol=ConCommand_Delete_14046F7D0 status=cleaned name=ConCommand_Delete subsys=engine_core
 extern "C" DECOMP_NOINLINE CommandBase* ConCommand_Delete_14046F7D0(CommandBase* self, unsigned flags)
 {
     self->Destroy(flags, 0x68);
     return self;
 }
 
-// @decomp va=0x14046f4f0 symbol=ConCommandBase_SetText_14046F4F0 status=matched name=ConCommandBase_SetText subsys=engine_core
+// @decomp va=0x14046f4f0 symbol=ConCommandBase_SetText_14046F4F0 status=cleaned name=ConCommandBase_SetText subsys=engine_core
 extern "C" DECOMP_NOINLINE void ConCommandBase_SetText_14046F4F0(CommandBase* self, const char* value)
 {
     self->SetText(value);
 }
 
-// @decomp va=0x14046fee0 symbol=ConVar_SetText_14046FEE0 status=matched name=ConVar_SetText subsys=engine_core
+// @decomp va=0x14046fee0 symbol=ConVar_SetText_14046FEE0 status=cleaned name=ConVar_SetText subsys=engine_core
 extern "C" DECOMP_NOINLINE void ConVar_SetText_14046FEE0(Variable* self, const char* value)
 {
     self->parent->SetText(value);

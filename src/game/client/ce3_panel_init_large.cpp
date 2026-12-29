@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CVGuiScreenPanel::Init.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct KeyValues
@@ -80,7 +84,7 @@ static DECOMP_FORCEINLINE int GetInt(KeyValues* config, const char* name, int fa
 }
 }
 
-// @decomp va=0x1406e4e00 symbol=InitVGuiScreenPanel status=matched name=CVGuiScreenPanel::Init subsys=client_entities
+// @decomp va=0x1406e4e00 symbol=InitVGuiScreenPanel status=cleaned name=CVGuiScreenPanel::Init subsys=client_entities
 extern "C" DECOMP_NOINLINE bool InitVGuiScreenPanel(Panel* panel, KeyValues* config, Entity** owner)
 {
     const char* resourceName = GetString_140474AE0(config, "resfile", "");

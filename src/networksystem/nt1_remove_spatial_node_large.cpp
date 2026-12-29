@@ -1,3 +1,4 @@
+// Source Engine networksystem: RemoveSpatialNode implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -34,7 +35,7 @@ extern "C" u16 DetachSpatialNode_1402EE8C0(Tree*, u16);
 extern "C" void FreeSlot_140436450(Tree*, u16);
 }
 
-// @decomp va=0x1402ee9d0 symbol=RemoveSpatialNode_1402EE9D0 status=matched name=sub_1402ee9d0 subsys=network
+// @decomp va=0x1402ee9d0 symbol=RemoveSpatialNode_1402EE9D0 status=cleaned name=RemoveSpatialNode subsys=network
 extern "C" DECOMP_NOINLINE void RemoveSpatialNode_1402EE9D0(Tree* tree, u16 index)
 {
     Node& node = tree->nodes[index];

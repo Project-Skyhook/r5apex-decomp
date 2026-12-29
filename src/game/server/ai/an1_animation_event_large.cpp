@@ -1,3 +1,4 @@
+// Server AI handle anim event and stop gesture.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -68,7 +69,7 @@ __forceinline Weapon* Resolve(unsigned handle)
 }
 }
 
-// @decomp va=0x140e9ccc0 symbol=HandleAnimEvent_140E9CCC0 status=matched name=shared_vfunc_e9ccc0 subsys=ai_and_nav
+// @decomp va=0x140e9ccc0 symbol=HandleAnimEvent_140E9CCC0 status=cleaned name=HandleAnimEvent subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void HandleAnimEvent_140E9CCC0(NPC* npc, AnimEvent* event, int layer)
 {
     int id = event->type & 0x400 ? event->event : event->id;
@@ -85,7 +86,7 @@ extern "C" DECOMP_NOINLINE void HandleAnimEvent_140E9CCC0(NPC* npc, AnimEvent* e
     }
 }
 
-// @decomp va=0x140e9cb20 symbol=StopGesture_140E9CB20 status=matched name=shared_vfunc_e9cb20 subsys=ai_and_nav
+// @decomp va=0x140e9cb20 symbol=StopGesture_140E9CB20 status=cleaned name=StopGesture subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void StopGesture_140E9CB20(NPC* npc, void*, int activity, float blend)
 {
     int layer = FindLayer_140CCEBD0(npc, activity);

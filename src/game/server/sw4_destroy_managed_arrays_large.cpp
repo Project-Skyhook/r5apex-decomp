@@ -1,3 +1,4 @@
+// Server destroy managed entity arrays.
 #include "tier0/platform.h"
 
 namespace
@@ -50,7 +51,7 @@ extern "C" Vector arrays_165C56A00;
 extern "C" void Delete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x140e5de60 symbol=DestroyManagedEntityArrays_140E5DE60 status=matched name=sub_140e5de60 subsys=server_and_world
+// @decomp va=0x140e5de60 symbol=DestroyManagedEntityArrays_140E5DE60 status=cleaned name=DestroyManagedEntityArrays subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyManagedEntityArrays_140E5DE60()
 {
     for (int i = 0; i < arrays_165C56A00.count; ++i)

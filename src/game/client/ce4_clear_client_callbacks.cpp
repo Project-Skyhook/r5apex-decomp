@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClearClientCallbackQueue, ClearSecondaryClientCallbacks.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct CallbackEntry
@@ -16,7 +20,7 @@ extern "C" CallbackEntry g_SecondaryClientCallbacks_16447F930[];
 extern "C" void ClearClientCallback_140782C20(CallbackEntry*);
 }
 
-// @decomp va=0x140771f00 symbol=ClearClientCallbackQueue_140771F00 status=matched name=sub_140771f00 subsys=client_entities
+// @decomp va=0x140771f00 symbol=ClearClientCallbackQueue_140771F00 status=cleaned name=ClearClientCallbackQueue subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClearClientCallbackQueue_140771F00()
 {
     if (!IsClientActive_14061D440())
@@ -31,7 +35,7 @@ extern "C" DECOMP_NOINLINE void ClearClientCallbackQueue_140771F00()
 }
 
 
-// @decomp va=0x140782e80 symbol=ClearSecondaryClientCallbacks_140782E80 status=matched name=sub_140782e80 subsys=client_entities
+// @decomp va=0x140782e80 symbol=ClearSecondaryClientCallbacks_140782E80 status=cleaned name=ClearSecondaryClientCallbacks subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClearSecondaryClientCallbacks_140782E80()
 {
     if (!IsClientActive_14061D440())

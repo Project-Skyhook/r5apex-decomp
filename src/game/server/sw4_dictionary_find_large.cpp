@@ -1,3 +1,4 @@
+// Server CEntityFactoryDictionary helpers: find factory and get canonical factory name.
 #include "tier0/platform.h"
 
 namespace FactoryLookup
@@ -47,14 +48,14 @@ static FORCEINLINE u16 Find(Tree* tree, const char* name)
 }
 using namespace FactoryLookup;
 
-// @decomp va=0x140e36870 symbol=FindFactory_140E36870 status=matched name=CEntityFactoryDictionary::vfunc_3 subsys=server_and_world
+// @decomp va=0x140e36870 symbol=FindFactory_140E36870 status=cleaned name=CEntityFactoryDictionary::vfunc_3 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* FindFactory_140E36870(Dictionary* self, const char* name)
 {
     u16 i = Find(&self->tree, name);
     return i == invalid ? nullptr : self->tree.nodes[i].entry.factory;
 }
 
-// @decomp va=0x140e36ae0 symbol=GetCanonicalFactoryName_140E36AE0 status=matched name=CEntityFactoryDictionary::vfunc_4 subsys=server_and_world
+// @decomp va=0x140e36ae0 symbol=GetCanonicalFactoryName_140E36AE0 status=cleaned name=CEntityFactoryDictionary::vfunc_4 subsys=server_and_world
 extern "C" DECOMP_NOINLINE const char* GetCanonicalFactoryName_140E36AE0(Dictionary* self, const char* name)
 {
     u16 i;

@@ -1,3 +1,4 @@
+// Source Engine vscript: ResizeFrames implementation.
 #include <new>
 #include "tier0/platform.h"
 
@@ -62,7 +63,7 @@ struct Stack
 extern "C" Frame* Resize_14108D990(Frame*, u32, u32, int);
 }
 
-// @decomp va=0x1410a2820 symbol=ResizeFrames_1410A2820 status=matched name=sub_1410a2820 subsys=squirrel_vm
+// @decomp va=0x1410a2820 symbol=ResizeFrames_1410A2820 status=cleaned name=ResizeFrames subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void ResizeFrames_1410A2820(Stack* stack, u32 size, const Frame& value)
 {
     if (size > stack->capacity)

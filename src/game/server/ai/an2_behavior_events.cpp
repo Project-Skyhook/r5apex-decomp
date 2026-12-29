@@ -1,3 +1,4 @@
+// Server AI can follow without enemy, select path deadline schedule, and update behavior interrupts.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -65,7 +66,7 @@ struct ConVar
 extern "C" Globals* g_AI_ScheduleGlobals;
 extern "C" ConVar* g_AI_FollowEnabled;
 
-// @decomp va=0x140ee3cd0 symbol=CanFollowWithoutEnemy status=matched subsys=ai_and_nav
+// @decomp va=0x140ee3cd0 symbol=CanFollowWithoutEnemy status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CanFollowWithoutEnemy(FollowBehavior* self)
 {
     if (g_AI_FollowEnabled->enabled && !self->owner->methods->GetEnemy(self->owner) && self->followDistance != 0)
@@ -73,7 +74,7 @@ extern "C" DECOMP_NOINLINE bool CanFollowWithoutEnemy(FollowBehavior* self)
     return false;
 }
 
-// @decomp va=0x140eda7a0 symbol=SelectPathDeadlineSchedule status=matched subsys=ai_and_nav
+// @decomp va=0x140eda7a0 symbol=SelectPathDeadlineSchedule status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectPathDeadlineSchedule(NPC* self)
 {
     if (self->navigationQuery->query && ((1u << self->navigator->mode) & 0xe1))
@@ -81,7 +82,7 @@ extern "C" DECOMP_NOINLINE int SelectPathDeadlineSchedule(NPC* self)
     return 0;
 }
 
-// @decomp va=0x140ef3560 symbol=UpdateBehaviorInterrupts status=matched name=shared_vfunc_ef3560 subsys=ai_and_nav
+// @decomp va=0x140ef3560 symbol=UpdateBehaviorInterrupts status=cleaned name=UpdateBehaviorInterrupts subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void UpdateBehaviorInterrupts(NPC* self)
 {
     if (self->behavior)

@@ -1,3 +1,4 @@
+// Source Engine tier1: CUtlString::Append implementation.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -38,7 +39,7 @@ struct String
 };
 }
 
-// @decomp va=0x14047fcb0 symbol=Append_14047FCB0 status=matched name=sub_14047fcb0 subsys=engine_core
+// @decomp va=0x14047fcb0 symbol=Append_14047FCB0 status=cleaned name=CUtlString::Append subsys=engine_core
 extern "C" DECOMP_NOINLINE String* Append_14047FCB0(String* s, const char* text)
 {
     ptrdiff_t old = s->Length();

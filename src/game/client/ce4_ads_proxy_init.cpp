@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ADSFractionProxy::vfunc_0 (InitializeADSFractionProxy).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct KeyValues
@@ -51,7 +55,7 @@ FORCEINLINE int KeyInt(const KeyValues* value, int fallback)
 }
 }
 
-// @decomp va=0x14073c8f0 symbol=InitializeADSFractionProxy_14073C8F0 status=matched name=ADSFractionProxy::vfunc_0 subsys=client_entities
+// @decomp va=0x14073c8f0 symbol=InitializeADSFractionProxy_14073C8F0 status=cleaned name=ADSFractionProxy::vfunc_0 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool InitializeADSFractionProxy_14073C8F0(
     ADSFractionProxy* proxy, void* material, KeyValues* settings)
 {

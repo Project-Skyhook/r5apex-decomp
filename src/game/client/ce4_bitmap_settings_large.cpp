@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CBitmapPanel::vfunc_95 (BitmapPanel_ApplySettings).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Bitmap
@@ -38,7 +42,7 @@ extern "C" int Scan_1401DBD60(const char*, const char*, ...);
 extern "C" Bitmap* InitBitmap_140748320(void*, void*, const char*);
 }
 
-// @decomp va=0x1407489b0 symbol=BitmapPanel_ApplySettings_1407489B0 status=matched name=CBitmapPanel::vfunc_95 subsys=client_entities
+// @decomp va=0x1407489b0 symbol=BitmapPanel_ApplySettings_1407489B0 status=cleaned name=CBitmapPanel::vfunc_95 subsys=client_entities
 extern "C" DECOMP_NOINLINE void BitmapPanel_ApplySettings_1407489B0(Panel* panel, void* keys)
 {
     ApplySettings_1404CA510(panel, keys);

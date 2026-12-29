@@ -1,3 +1,4 @@
+// Source Engine game/shared: IconPanel_Create implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -76,7 +77,7 @@ static bool g_animationsRegistered_1696F4E19;
 static bool g_variablesRegistered_1696F4E18;
 static bool g_propertiesRegistered_1696F4E1B;
 
-// @decomp va=0x140a6de70 symbol=IconPanel_Create_140A6DE70 status=matched name=sub_140a6de70 subsys=weapons_and_combat
+// @decomp va=0x140a6de70 symbol=IconPanel_Create_140A6DE70 status=cleaned name=IconPanel_Create subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Panel* IconPanel_Create_140A6DE70()
 {
     if (!g_Allocator_14D40B538)

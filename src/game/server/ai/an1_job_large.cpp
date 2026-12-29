@@ -1,3 +1,4 @@
+// Server AI schedule NPC job.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 
@@ -80,7 +81,7 @@ extern "C" void Prepare_140CCB7C0(NPC*);
 extern "C" void RunJob_140E8AEF0(NPC*);
 }
 
-// @decomp va=0x140e8af60 symbol=ScheduleNPCJob_140E8AF60 status=matched name=sub_140e8af60 subsys=ai_and_nav
+// @decomp va=0x140e8af60 symbol=ScheduleNPCJob_140E8AF60 status=cleaned name=ScheduleNPCJob subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ScheduleNPCJob_140E8AF60(NPC* npc)
 {
     npc->pending = true;

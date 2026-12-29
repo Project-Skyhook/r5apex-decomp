@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: TreeNewNode.
+// ---------------------------------------------------------------------------
+
 namespace ClientTreeStorage
 {
 struct Allocator
@@ -77,7 +81,7 @@ using namespace ClientTreeStorage;
 extern "C" int g_GrowFailures_1696E31E8;
 extern "C" int g_IndexFailures_1696E26C0;
 
-// @decomp va=0x1407b3bd0 symbol=TreeNewNode_1407B3BD0 status=matched name=sub_1407b3bd0 subsys=client_entities
+// @decomp va=0x1407b3bd0 symbol=TreeNewNode_1407B3BD0 status=cleaned name=TreeNewNode subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_1407B3BD0(Tree<0x10>* __restrict tree)
 {
     u16 index;
@@ -116,7 +120,7 @@ extern "C" DECOMP_NOINLINE u16 TreeNewNode_1407B3BD0(Tree<0x10>* __restrict tree
 extern "C" int g_GrowFailures_1696E50B8;
 extern "C" int g_IndexFailures_1696E50B0;
 
-// @decomp va=0x14084af30 symbol=TreeNewNode_14084AF30 status=matched name=sub_14084af30 subsys=client_entities
+// @decomp va=0x14084af30 symbol=TreeNewNode_14084AF30 status=cleaned name=TreeNewNode subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_14084AF30(Tree<0x10>* __restrict tree)
 {
     u16 index;

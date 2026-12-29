@@ -1,3 +1,4 @@
+// Server util screen fade, util remove immediate, and util set model.
 #include "tier0/platform.h"
 
 namespace ServerUtilities
@@ -62,7 +63,7 @@ extern void SetModelIndex_140B61940(Entity*, int);
 }
 using namespace ServerUtilities;
 
-// @decomp va=0x140e38250 symbol=UTIL_ScreenFade_140E38250 status=matched name=sub_140e38250 subsys=server_and_world
+// @decomp va=0x140e38250 symbol=UTIL_ScreenFade_140E38250 status=cleaned name=UTIL_ScreenFade subsys=server_and_world
 extern "C" DECOMP_NOINLINE void UTIL_ScreenFade_140E38250(Player* player, const Color& color, float duration, float hold, int flags)
 {
     Fade fade;
@@ -71,7 +72,7 @@ extern "C" DECOMP_NOINLINE void UTIL_ScreenFade_140E38250(Player* player, const 
         SendFade_140E37D50(&fade, player);
 }
 
-// @decomp va=0x140e37170 symbol=UTIL_RemoveImmediate_140E37170 status=matched name=sub_140e37170 subsys=server_and_world
+// @decomp va=0x140e37170 symbol=UTIL_RemoveImmediate_140E37170 status=cleaned name=UTIL_RemoveImmediate subsys=server_and_world
 extern "C" DECOMP_NOINLINE void UTIL_RemoveImmediate_140E37170(Entity* entity)
 {
     if (!entity || *reinterpret_cast<byte*>(&entity->flags) & 1)
@@ -86,7 +87,7 @@ extern "C" DECOMP_NOINLINE void UTIL_RemoveImmediate_140E37170(Entity* entity)
     entity->methods->Destroy(entity, 1);
 }
 
-// @decomp va=0x140e38da0 symbol=UTIL_SetModel_140E38DA0 status=matched name=sub_140e38da0 subsys=server_and_world
+// @decomp va=0x140e38da0 symbol=UTIL_SetModel_140E38DA0 status=cleaned name=UTIL_SetModel subsys=server_and_world
 extern "C" DECOMP_NOINLINE void UTIL_SetModel_140E38DA0(Entity* entity, const char* model)
 {
     int index = modelInfo_14D4EC360->methods->GetModelIndex(modelInfo_14D4EC360, model);

@@ -1,3 +1,4 @@
+// Server move to.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -69,7 +70,7 @@ struct Mover
 };
 }
 
-// @decomp va=0x140c22d50 symbol=MoveTo_140C22D50 status=matched name=sub_140c22d50 subsys=server_and_world
+// @decomp va=0x140c22d50 symbol=MoveTo_140C22D50 status=cleaned name=MoveTo subsys=server_and_world
 extern "C" DECOMP_NOINLINE void MoveTo_140C22D50(Mover* __restrict self, const Vector& dest, float duration, float accel, float decel)
 {
     if (self->physics)

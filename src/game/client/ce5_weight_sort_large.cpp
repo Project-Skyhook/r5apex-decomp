@@ -3,6 +3,10 @@
 // @decomp-remove-flags /fp:fast
 #include <algorithm>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: std::_Sort_unchecked<ClientWeightSort::Key,Less>.
+// ---------------------------------------------------------------------------
+
 namespace ClientWeightSort
 {
 struct Key { unsigned int flags, index, reserved[2]; };
@@ -52,5 +56,5 @@ template<> __forceinline void _Guess_median_unchecked(ClientWeightSort::Key* fir
 }
 }
 
-// @decomp va=0x1407b3880 symbol=??$_Sort_unchecked@PEAUKey@ClientWeightSort@@ULess@2@@std@@YAXPEAUKey@ClientWeightSort@@0_JULess@2@@Z status=matched name=sub_1407b3880 subsys=client_entities
+// @decomp va=0x1407b3880 symbol=??$_Sort_unchecked@PEAUKey@ClientWeightSort@@ULess@2@@std@@YAXPEAUKey@ClientWeightSort@@0_JULess@2@@Z status=cleaned name=std::_Sort_unchecked<ClientWeightSort::Key,Less> subsys=client_entities
 template void std::_Sort_unchecked(ClientWeightSort::Key*, ClientWeightSort::Key*, ptrdiff_t, ClientWeightSort::Less);

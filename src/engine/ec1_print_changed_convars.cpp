@@ -1,3 +1,4 @@
+// Source Engine engine: PrintChangedConVars and PrintConVarsByFlag helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -67,7 +68,7 @@ extern "C" int Compare_140466D30(const char*, const char*);
 
 extern "C" void PrintConVarDescription_140470890(ConVar*);
 
-// @decomp va=0x140213d10 symbol=PrintChangedConVars_140213D10 status=matched name=sub_140213d10 subsys=engine_core
+// @decomp va=0x140213d10 symbol=PrintChangedConVars_140213D10 status=cleaned name=PrintChangedConVars subsys=engine_core
 extern "C" DECOMP_NOINLINE void PrintChangedConVars_140213D10()
 {
     constexpr int developmentOnly = 2;
@@ -103,7 +104,7 @@ struct FlagName
 extern "C" FlagName g_FlagNames_141716E60[16];
 }
 
-// @decomp va=0x140213ba0 symbol=PrintConVarsByFlag_140213BA0 status=matched name=sub_140213ba0 subsys=engine_core
+// @decomp va=0x140213ba0 symbol=PrintConVarsByFlag_140213BA0 status=cleaned name=PrintConVarsByFlag subsys=engine_core
 extern "C" DECOMP_NOINLINE void PrintConVarsByFlag_140213BA0(const CommandArgs* args)
 {
     if (args->argc < 2)

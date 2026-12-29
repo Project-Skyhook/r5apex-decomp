@@ -1,3 +1,4 @@
+// Server set rolling sound.
 // @decomp-flags /volatile:ms
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -63,7 +64,7 @@ static FORCEINLINE int GetSoundIndex(const char* name)
 }
 using namespace RollingSound;
 
-// @decomp va=0x140dfe3d0 symbol=SetRollingSound_140DFE3D0 status=matched name=sub_140dfe3d0 subsys=server_and_world
+// @decomp va=0x140dfe3d0 symbol=SetRollingSound_140DFE3D0 status=cleaned name=SetRollingSound subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetRollingSound_140DFE3D0(byte* self, const char* name)
 {
     if (!name || !*name)

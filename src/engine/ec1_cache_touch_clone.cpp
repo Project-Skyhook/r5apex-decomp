@@ -1,3 +1,4 @@
+// Source Engine engine: CDataCacheSection::TouchCacheItem and LockCount helpers.
 #include "tier0/platform.h"
 
 namespace DataManager
@@ -74,7 +75,7 @@ struct CacheSection
 };
 }
 
-// @decomp va=0x1401f68e0 symbol=TouchCacheItem_1401F68E0 status=matched name=CDataCacheSection::vfunc_14 subsys=engine_core
+// @decomp va=0x1401f68e0 symbol=TouchCacheItem_1401F68E0 status=cleaned name=CDataCacheSection::TouchCacheItem subsys=engine_core
 extern "C" DECOMP_NOINLINE bool TouchCacheItem_1401F68E0(CacheSection* section, size_t handle)
 {
     Manager* manager = section->pool;
@@ -84,7 +85,7 @@ extern "C" DECOMP_NOINLINE bool TouchCacheItem_1401F68E0(CacheSection* section, 
     return true;
 }
 
-// @decomp va=0x1401f5ec0 symbol=LockCount_1401F5EC0 status=matched name=sub_1401f5ec0 subsys=engine_core
+// @decomp va=0x1401f5ec0 symbol=LockCount_1401F5EC0 status=cleaned name=LockCount subsys=engine_core
 extern "C" DECOMP_NOINLINE int LockCount_1401F5EC0(Manager* manager, size_t handle)
 {
     Guard guard(manager);

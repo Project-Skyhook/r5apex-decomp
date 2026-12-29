@@ -1,3 +1,4 @@
+// Server AI is navigation position passable.
 #include "tier0/platform.h"
 
 // @decomp-flags /fp:precise
@@ -42,7 +43,7 @@ extern "C" Setting* g_navigationOverride_1427C2E28;
 extern "C" int TestNavigationPosition_140EF9AC0(int, int, const Vector&, int, Vector*);
 }
 
-// @decomp va=0x140f0afb0 symbol=IsNavigationPositionPassable_140F0AFB0 status=matched subsys=ai_and_nav
+// @decomp va=0x140f0afb0 symbol=IsNavigationPositionPassable_140F0AFB0 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool IsNavigationPositionPassable_140F0AFB0(const Movement* movement, const Vector& position, int flags)
 {
     Actor* actor = movement->actor;

@@ -1,3 +1,4 @@
+// Server PrioritizedEvent datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -55,7 +56,7 @@ struct Registration
 }
 using namespace EntityFields_140D0EE10;
 
-// @decomp va=0x140d0ee10 symbol=GetPrioritizedEventDataMap status=matched name=sub_140d0ee10 subsys=server_and_world
+// @decomp va=0x140d0ee10 symbol=GetPrioritizedEventDataMap status=cleaned name=GetPrioritizedEventDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetPrioritizedEventDataMap(void* entity)
 {
     static Registration registration;

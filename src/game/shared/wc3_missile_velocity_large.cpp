@@ -1,3 +1,4 @@
+// Source Engine game/shared: ScriptMissileVelocity implementation.
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;
 #include <intrin.h>
@@ -39,7 +40,7 @@ static FORCEINLINE float ReadNumber(const Value& value)
     return value.type == 0x05000004 ? value.number : float(value.integer);
 }
 
-// @decomp va=0x140fe0940 symbol=ScriptMissileVelocity_140FE0940 status=matched name=sub_140fe0940 subsys=weapons_and_combat
+// @decomp va=0x140fe0940 symbol=ScriptMissileVelocity_140FE0940 status=cleaned name=ScriptMissileVelocity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptMissileVelocity_140FE0940(VM* vm)
 {
     void* receiver;

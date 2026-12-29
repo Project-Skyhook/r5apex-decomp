@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SetCodeTopology, SetDrawGroup, PlayBinkChannel, and 1 more.
+// ---------------------------------------------------------------------------
+
 namespace ClientUiBindings
 {
 using namespace ScriptBinding;
@@ -31,7 +35,7 @@ static FORCEINLINE int FinishUI(VM* vm, int result)
     return result;
 }
 
-// @decomp va=0x1407a3f70 symbol=SetCodeTopology_1407A3F70 status=matched name=sub_1407a3f70 subsys=client_entities
+// @decomp va=0x1407a3f70 symbol=SetCodeTopology_1407A3F70 status=cleaned name=SetCodeTopology subsys=client_entities
 extern "C" DECOMP_NOINLINE int SetCodeTopology_1407A3F70(VM* vm)
 {
     void* topology = GetTopology_140720DC0(vm, 1);
@@ -55,7 +59,7 @@ extern "C" DECOMP_NOINLINE int SetCodeTopology_1407A3F70(VM* vm)
     return FinishUI(vm, result);
 }
 
-// @decomp va=0x1407a44b0 symbol=SetDrawGroup_1407A44B0 status=matched name=sub_1407a44b0 subsys=client_entities
+// @decomp va=0x1407a44b0 symbol=SetDrawGroup_1407A44B0 status=cleaned name=SetDrawGroup subsys=client_entities
 extern "C" DECOMP_NOINLINE int SetDrawGroup_1407A44B0(VM* vm)
 {
     unsigned handle = GetPanelHandle_140720A20(vm, 0);
@@ -77,7 +81,7 @@ extern "C" DECOMP_NOINLINE int SetDrawGroup_1407A44B0(VM* vm)
     return FinishUI(vm, result);
 }
 
-// @decomp va=0x1407aebb0 symbol=PlayBinkChannel_1407AEBB0 status=matched name=sub_1407aebb0 subsys=client_entities
+// @decomp va=0x1407aebb0 symbol=PlayBinkChannel_1407AEBB0 status=cleaned name=PlayBinkChannel subsys=client_entities
 extern "C" DECOMP_NOINLINE int PlayBinkChannel_1407AEBB0(VM* vm)
 {
     const Value* args = vm->args;
@@ -95,7 +99,7 @@ extern "C" DECOMP_NOINLINE int PlayBinkChannel_1407AEBB0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x1407afe30 symbol=HasEntitlement_1407AFE30 status=matched name=sub_1407afe30 subsys=client_entities
+// @decomp va=0x1407afe30 symbol=HasEntitlement_1407AFE30 status=cleaned name=HasEntitlement subsys=client_entities
 extern "C" DECOMP_NOINLINE int HasEntitlement_1407AFE30(VM* vm)
 {
     using Count = unsigned (*)(void*);

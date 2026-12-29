@@ -1,3 +1,4 @@
+// Source Engine engine: GrowFixedVector implementation.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -101,7 +102,7 @@ struct FixedVector
     s64 count;
 };
 
-// @decomp va=0x1402a42f0 symbol=GrowFixedVector_1402A42F0 status=matched name=sub_1402a42f0 subsys=engine_core
+// @decomp va=0x1402a42f0 symbol=GrowFixedVector_1402A42F0 status=cleaned name=GrowFixedVector subsys=engine_core
 extern "C" DECOMP_NOINLINE void GrowFixedVector_1402A42F0(FixedVector* __restrict self, s64 extra)
 {
     s64 need = self->count + extra - self->storage.m_nAllocationCount;

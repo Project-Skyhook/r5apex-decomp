@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InsertValue.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Node
@@ -66,7 +70,7 @@ static FORCEINLINE void LinkBefore(List* list, u16 before, u16 index)
 }
 }
 
-// @decomp va=0x1406b3030 symbol=InsertValue_1406B3030 status=matched name=sub_1406b3030 subsys=client_entities
+// @decomp va=0x1406b3030 symbol=InsertValue_1406B3030 status=cleaned name=InsertValue subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 InsertValue_1406B3030(List* list, u16 before, const u64& __restrict value)
 {
     u16 index = Allocate_1406B61B0(list);

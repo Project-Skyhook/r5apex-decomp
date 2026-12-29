@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CPrediction::UpdatePrediction.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClientGlobals
@@ -40,7 +44,7 @@ extern "C" Engine* g_Engine_14D415040;
 extern "C" ClientGlobals* g_ClientGlobals_14171F448;
 }
 
-// @decomp va=0x14071afd0 symbol=UpdatePrediction status=matched name=CPrediction::UpdatePrediction subsys=client_entities
+// @decomp va=0x14071afd0 symbol=UpdatePrediction status=cleaned name=CPrediction::UpdatePrediction subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdatePrediction(Prediction* prediction, bool valid, int tick, bool receivedWorld,
                                                int firstCommand, int lastCommand, int commandCount)
 {

@@ -2,6 +2,10 @@
 // @decomp-remove-flag /GT
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CreateGib.
+// ---------------------------------------------------------------------------
+
 namespace ClientGibs
 {
 struct Vector { float x,y,z; };
@@ -78,7 +82,7 @@ struct Gib
     }
 };
 
-// @decomp va=0x14063c0f0 symbol=CreateGib_14063C0F0 status=matched name=sub_14063c0f0 subsys=client_entities
+// @decomp va=0x14063c0f0 symbol=CreateGib_14063C0F0 status=cleaned name=CreateGib subsys=client_entities
 extern "C" Gib *CreateGib_14063C0F0(const char *model, const Vector &origin, const Vector &angles,
                                     const Vector &velocity, const Vector &angularVelocity, float lifetime)
 {

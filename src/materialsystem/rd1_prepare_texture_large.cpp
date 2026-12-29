@@ -1,3 +1,4 @@
+// Source Engine materialsystem: PrepareTextureCopy implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -60,7 +61,7 @@ static FORCEINLINE void CreateTexture(Job* job, void* data)
 }
 }
 
-// @decomp va=0x1403eff70 symbol=PrepareTextureCopy_1403EFF70 status=matched name=sub_1403eff70 subsys=rendering
+// @decomp va=0x1403eff70 symbol=PrepareTextureCopy_1403EFF70 status=cleaned name=PrepareTextureCopy subsys=rendering
 extern "C" DECOMP_NOINLINE void PrepareTextureCopy_1403EFF70(Job* job)
 {
     if (job->allocation)

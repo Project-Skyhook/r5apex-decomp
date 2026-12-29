@@ -1,3 +1,4 @@
+// Source Engine tier1: CBitRead__ReadLongLong implementation.
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -68,7 +69,7 @@ struct BitReaderEC3
     }
 };
 
-// @decomp va=0x14047a230 symbol=BitRead_ReadLongLong status=matched name=CBitRead__ReadLongLong subsys=engine_core
+// @decomp va=0x14047a230 symbol=BitRead_ReadLongLong status=cleaned name=CBitRead__ReadLongLong subsys=engine_core
 extern "C" DECOMP_NOINLINE s64 BitRead_ReadLongLong(BitReaderEC3* reader)
 {
     union

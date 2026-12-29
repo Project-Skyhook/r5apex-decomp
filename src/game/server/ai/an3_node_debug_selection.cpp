@@ -1,3 +1,4 @@
+// Server AI set node debug selection.
 #include "tier0/platform.h"
 #include <cstdlib>
 
@@ -15,7 +16,7 @@ extern "C" int g_firstNode_14172B810;
 extern "C" int g_secondNode_14172B1C8;
 }
 
-// @decomp va=0x140f1d580 symbol=SetNodeDebugSelection_140F1D580 status=matched subsys=ai_and_nav
+// @decomp va=0x140f1d580 symbol=SetNodeDebugSelection_140F1D580 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetNodeDebugSelection_140F1D580(const Command* __restrict command)
 {
     const char* empty = "";

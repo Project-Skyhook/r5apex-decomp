@@ -1,3 +1,4 @@
+// Source Engine materialsystem: CloseAsyncRequest implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ extern "C" void FS_CloseAsyncFile(u32);
 extern "C" void RFixedArray_FreeSlot(FixedArray*, u32);
 }
 
-// @decomp va=0x1404398b0 symbol=CloseAsyncRequest_1404398B0 status=matched name=sub_1404398b0 subsys=rendering
+// @decomp va=0x1404398b0 symbol=CloseAsyncRequest_1404398B0 status=cleaned name=CloseAsyncRequest subsys=rendering
 extern "C" DECOMP_NOINLINE void CloseAsyncRequest_1404398B0(u32 handle)
 {
     const s64 offset = static_cast<s64>(static_cast<u8>(handle)) * sizeof(AsyncRequest);

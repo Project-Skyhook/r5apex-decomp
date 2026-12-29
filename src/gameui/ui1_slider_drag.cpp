@@ -1,3 +1,4 @@
+// Source Engine gameui: BaseModUI::SliderControl::vfunc_206 (SliderControl_UpdateDrag) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -47,7 +48,7 @@ extern "C" s64 g_DraggingSlider_1417386C8;
 extern "C" void UpdateSlider_14094FA30(Slider*, bool);
 }
 
-// @decomp va=0x14094f600 symbol=SliderControl_UpdateDrag_14094F600 status=matched name=BaseModUI::SliderControl::vfunc_206 subsys=hud_and_rui
+// @decomp va=0x14094f600 symbol=SliderControl_UpdateDrag_14094F600 status=cleaned name=BaseModUI::SliderControl::vfunc_206 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void SliderControl_UpdateDrag_14094F600(Slider* slider)
 {
     if ((g_Input_14D40B3B8->methods->IsMouseDown(g_Input_14D40B3B8, 0x6c) ||

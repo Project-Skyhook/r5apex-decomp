@@ -1,3 +1,4 @@
+// Source Engine particles: SummarizeParticleOperators implementation.
 #include "tier0/platform.h"
 
 // @decomp-flags /fp:precise
@@ -86,7 +87,7 @@ struct OperatorList
 };
 }
 
-// @decomp va=0x140b115a0 symbol=SummarizeParticleOperators_140B115A0 status=matched name=sub_140b115a0 subsys=particles
+// @decomp va=0x140b115a0 symbol=SummarizeParticleOperators_140B115A0 status=cleaned name=SummarizeParticleOperators subsys=particles
 extern "C" DECOMP_NOINLINE void SummarizeParticleOperators_140B115A0(OperatorSummary* summary, int category, const OperatorList* operators)
 {
     const s64 count = operators->count;

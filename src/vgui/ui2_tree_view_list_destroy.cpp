@@ -1,3 +1,4 @@
+// Source Engine vgui: DeleteTreeViewList implementation.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -29,7 +30,7 @@ extern "C" void DestroyPanel_1404C3050(void*);
 extern "C" void Delete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x14050a920 symbol=DeleteTreeViewList_14050A920 status=matched name=sub_14050a920 subsys=vgui_and_input
+// @decomp va=0x14050a920 symbol=DeleteTreeViewList_14050A920 status=cleaned name=DeleteTreeViewList subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE TreeViewList* DeleteTreeViewList_14050A920(TreeViewList* list, unsigned flags)
 {
     list->selection.Destroy();

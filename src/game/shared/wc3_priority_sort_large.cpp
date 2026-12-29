@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
+// Source Engine game/shared: WeaponPriority::SortCandidates implementation.
 #include "tier0/platform.h"
 extern "C" __declspec(selectany) int _fltused = 0x9875;
 #include <algorithm>
@@ -66,5 +67,5 @@ struct Order
 using namespace WeaponPriority;
 using PriorityPredicate = std::_Ref_fn<Order>;
 
-// @decomp va=0x140fe42c0 symbol=??$_Sort_unchecked@PEAUCandidate@WeaponPriority@@U?$_Ref_fn@UOrder@WeaponPriority@@@std@@@std@@YAXPEAUCandidate@WeaponPriority@@0_JU?$_Ref_fn@UOrder@WeaponPriority@@@0@@Z status=matched name=sub_140fe42c0 subsys=weapons_and_combat
+// @decomp va=0x140fe42c0 symbol=??$_Sort_unchecked@PEAUCandidate@WeaponPriority@@U?$_Ref_fn@UOrder@WeaponPriority@@@std@@@std@@YAXPEAUCandidate@WeaponPriority@@0_JU?$_Ref_fn@UOrder@WeaponPriority@@@0@@Z status=cleaned name=WeaponPriority::SortCandidates subsys=weapons_and_combat
 template void std::_Sort_unchecked(Candidate*, Candidate*, ptrdiff_t, PriorityPredicate);

@@ -1,3 +1,4 @@
+// Server AI read schedule list.
 #include "tier0/platform.h"
 
 struct AN2ScheduleDefinition
@@ -79,7 +80,7 @@ static FORCEINLINE int ResolveScheduleName(const char* name)
     return definition ? definition->name : 0;
 }
 
-// @decomp va=0x140edefb0 symbol=ReadScheduleList status=matched name=sub_140EDEFB0 subsys=ai_and_nav
+// @decomp va=0x140edefb0 symbol=ReadScheduleList status=cleaned name=ReadScheduleList subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ReadScheduleList(ScheduleList* list, Reader* reader)
 {
     if (list->size)

@@ -1,3 +1,4 @@
+// Server CServerGameDLL helper: create server network string tables.
 #include "tier0/platform.h"
 #include <windows.h>
 
@@ -50,7 +51,7 @@ extern "C" Table* g_ScriptNames_14D4EC370;
 extern "C" Table* g_SettingsAssets_14D4EC4C8;
 static Table* g_SoundIDs_14D4ECC20;
 
-// @decomp va=0x140d58790 symbol=CreateServerNetworkStringTables status=matched name=CServerGameDLL::vfunc_16 subsys=server_and_world
+// @decomp va=0x140d58790 symbol=CreateServerNetworkStringTables status=cleaned name=CServerGameDLL::vfunc_16 subsys=server_and_world
 extern "C" void CreateServerNetworkStringTables()
 {
     g_ExtraParticleFilesTable_14D4ECC00 = g_Container_14D4ECBA0->CreateStringTable(true, "ExtraParticleFilesTable", 2048, 0, 0, 1);

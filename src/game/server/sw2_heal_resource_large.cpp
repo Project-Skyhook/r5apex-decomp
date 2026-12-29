@@ -1,3 +1,4 @@
+// Server script register healing functions.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -50,7 +51,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x140d0baf0 symbol=Script_RegisterHealingFunctions status=matched name=sub_140d0baf0 subsys=server_and_world
+// @decomp va=0x140d0baf0 symbol=Script_RegisterHealingFunctions status=cleaned name=Script_RegisterHealingFunctions subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Script_RegisterHealingFunctions()
 {
     using namespace HealingScript;

@@ -1,3 +1,4 @@
+// Server CFuncMoveLinear helper: spawn move linear.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 #include <math.h>
@@ -58,7 +59,7 @@ extern void SetSolid_140B72690(Collision*, int);
 }
 using namespace MoveLinear;
 
-// @decomp va=0x140d52f90 symbol=SpawnMoveLinear status=matched name=CFuncMoveLinear::vfunc_23 subsys=server_and_world
+// @decomp va=0x140d52f90 symbol=SpawnMoveLinear status=cleaned name=CFuncMoveLinear::vfunc_23 subsys=server_and_world
 extern "C" void SpawnMoveLinear(Brush* self)
 {
     Vector angles = {self->direction.x, self->direction.y, self->direction.z};

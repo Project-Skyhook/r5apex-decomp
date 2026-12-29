@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Source Engine filesystem: FileHandle_GetSectorSize implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -34,7 +35,7 @@ struct File
 };
 }
 
-// @decomp va=0x14038ceb0 symbol=FileHandle_GetSectorSize_14038CEB0 status=matched name=sub_14038ceb0 subsys=files_and_rpak
+// @decomp va=0x14038ceb0 symbol=FileHandle_GetSectorSize_14038CEB0 status=cleaned name=FileHandle_GetSectorSize subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE s64 FileHandle_GetSectorSize_14038CEB0(File* file)
 {
     if (file->native)

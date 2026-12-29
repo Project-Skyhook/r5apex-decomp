@@ -1,3 +1,4 @@
+// Server enable brush.
 #include <intrin.h>
 namespace BrushVisibility
 {
@@ -56,7 +57,7 @@ inline void RemoveSolidFlags(Collision* collision, unsigned flags)
 }
 using namespace BrushVisibility;
 
-// @decomp va=0x140d6ad00 symbol=EnableBrush status=matched name=sub_140d6ad00 subsys=server_and_world
+// @decomp va=0x140d6ad00 symbol=EnableBrush status=cleaned name=EnableBrush subsys=server_and_world
 extern "C" void EnableBrush(Brush* self)
 {
     if (static_cast<unsigned char>(~(self->effects >> 5)) & 1)

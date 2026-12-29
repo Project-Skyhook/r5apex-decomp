@@ -1,3 +1,4 @@
+// Source Engine networksystem: ResetSnapshotJob implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -38,7 +39,7 @@ extern "C" SnapshotDispatcher* g_SnapshotDispatcher_14B37DE78;
 extern "C" void SnapshotEntry_Clear(SnapshotEntry*);
 }
 
-// @decomp va=0x14030abd0 symbol=ResetSnapshotJob_14030ABD0 status=matched name=sub_14030abd0 subsys=network
+// @decomp va=0x14030abd0 symbol=ResetSnapshotJob_14030ABD0 status=cleaned name=ResetSnapshotJob subsys=network
 extern "C" DECOMP_NOINLINE void ResetSnapshotJob_14030ABD0(size_t index)
 {
     SnapshotJob& job = g_SnapshotJobs_1670F9EC0[index];

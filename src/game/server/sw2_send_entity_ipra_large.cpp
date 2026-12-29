@@ -1,3 +1,4 @@
+// Server send init dt base entity.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -213,7 +214,7 @@ extern "C" Table SendTable_1423A3C20;
 }
 using namespace Send_DT_BaseEntity;
 
-// @decomp va=0x140ce1530 symbol=SendInit_DT_BaseEntity status=matched name=sub_140ce1530 subsys=server_and_world
+// @decomp va=0x140ce1530 symbol=SendInit_DT_BaseEntity status=cleaned name=SendInit_DT_BaseEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_BaseEntity()
 {
     static Property props[] = {

@@ -1,3 +1,4 @@
+// Source Engine vgui: AllocListNode implementation.
 #include "tier0/platform.h"
 
 namespace VGuiLinkedList
@@ -133,7 +134,7 @@ struct LinkedList16
 extern "C" int g_ListGrowFailures_1696CCCB0;
 extern "C" int g_ListIndexFailures_1696CCCDC;
 
-// @decomp va=0x14052f030 symbol=AllocListNode_14052F030 status=matched name=sub_14052f030 subsys=vgui_and_input
+// @decomp va=0x14052f030 symbol=AllocListNode_14052F030 status=cleaned name=AllocListNode subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE u16 AllocListNode_14052F030(VGuiLinkedList::LinkedList16<40, 0x20, 0x22>* __restrict list)
 {
     return list->AllocInternal(g_ListGrowFailures_1696CCCB0, g_ListIndexFailures_1696CCCDC);
@@ -142,7 +143,7 @@ extern "C" DECOMP_NOINLINE u16 AllocListNode_14052F030(VGuiLinkedList::LinkedLis
 extern "C" int g_ListGrowFailures_1696CCD30;
 extern "C" int g_ListIndexFailures_1696CCD34;
 
-// @decomp va=0x14053a670 symbol=AllocListNode_14053A670 status=matched name=sub_14053a670 subsys=vgui_and_input
+// @decomp va=0x14053a670 symbol=AllocListNode_14053A670 status=cleaned name=AllocListNode subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE u16 AllocListNode_14053A670(VGuiLinkedList::LinkedList16<80, 0x48, 0x4A>* __restrict list)
 {
     return list->AllocInternal(g_ListGrowFailures_1696CCD30, g_ListIndexFailures_1696CCD34);
@@ -151,7 +152,7 @@ extern "C" DECOMP_NOINLINE u16 AllocListNode_14053A670(VGuiLinkedList::LinkedLis
 extern "C" int g_ListGrowFailures_1696CCCBC;
 extern "C" int g_ListIndexFailures_1696CCCC0;
 
-// @decomp va=0x14052ed70 symbol=AllocListNode_14052ED70 status=matched name=sub_14052ed70 subsys=vgui_and_input
+// @decomp va=0x14052ed70 symbol=AllocListNode_14052ED70 status=cleaned name=AllocListNode subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE u16 AllocListNode_14052ED70(VGuiLinkedList::LinkedList16<8, 4, 6>* __restrict list)
 {
     return list->AllocInternal(g_ListGrowFailures_1696CCCBC, g_ListIndexFailures_1696CCCC0);

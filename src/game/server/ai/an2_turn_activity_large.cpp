@@ -1,3 +1,4 @@
+// Server AI select turn activity.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -25,7 +26,7 @@ struct NPC
 extern "C" Settings* g_Settings_165E4B850;
 }
 
-// @decomp va=0x140ed5920 symbol=SelectTurnActivity_140ED5920 status=matched name=sub_140ed5920 subsys=ai_and_nav
+// @decomp va=0x140ed5920 symbol=SelectTurnActivity_140ED5920 status=cleaned name=SelectTurnActivity subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectTurnActivity_140ED5920(NPC* npc, float yaw)
 {
     float distance = float(fabs(double(yaw)));

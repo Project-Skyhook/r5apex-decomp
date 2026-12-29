@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CGameUI::OnLevelLoadingFinished.
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Registry;
 struct Engine;
@@ -78,7 +82,7 @@ static FORCEINLINE KeyValues* CreateMessage(const char* name, uint64 empty, int&
 
 struct SymbolScratch { int symbol; int reserved; };
 
-// @decomp va=0x140924d30 symbol=GameUI_OnLevelLoadingFinished status=matched name=CGameUI::OnLevelLoadingFinished subsys=client_entities
+// @decomp va=0x140924d30 symbol=GameUI_OnLevelLoadingFinished status=cleaned name=CGameUI::OnLevelLoadingFinished subsys=client_entities
 extern "C" void GameUI_OnLevelLoadingFinished(SymbolScratch scratch) {
     if (g_LoadingPanel_14D4DCFB0) {
         if (g_Engine_14D415040->methods->IsInGame(g_Engine_14D415040)) {

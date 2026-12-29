@@ -1,3 +1,4 @@
+// Source Engine particles: RemoveScriptArrayEntry implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -14,7 +15,7 @@ extern "C" int Miles_RaiseError_1410651E0(VM*, const char*);
 extern "C" const char g_IndexOutOfRange_1414D5708[];
 }
 
-// @decomp va=0x140b1ff10 symbol=RemoveScriptArrayEntry_140B1FF10 status=matched name=sub_140b1ff10 subsys=particles
+// @decomp va=0x140b1ff10 symbol=RemoveScriptArrayEntry_140B1FF10 status=cleaned name=RemoveScriptArrayEntry subsys=particles
 extern "C" DECOMP_NOINLINE int RemoveScriptArrayEntry_140B1FF10(VM* vm)
 {
     const volatile Value* args = vm->args;

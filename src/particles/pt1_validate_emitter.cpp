@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine particles: C_OP_ContinuousEmitter::vfunc_1 (ValidateContinuousEmitter) implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -12,7 +13,7 @@ struct ContinuousEmitter
 };
 }
 
-// @decomp va=0x140ac90d0 symbol=ValidateContinuousEmitter_140AC90D0 status=matched name=C_OP_ContinuousEmitter::vfunc_1 subsys=particles
+// @decomp va=0x140ac90d0 symbol=ValidateContinuousEmitter_140AC90D0 status=cleaned name=C_OP_ContinuousEmitter::vfunc_1 subsys=particles
 extern "C" DECOMP_NOINLINE void ValidateContinuousEmitter_140AC90D0(ContinuousEmitter* emitter)
 {
     float rate = emitter->emitRate;

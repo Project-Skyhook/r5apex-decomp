@@ -1,3 +1,4 @@
+// Source Engine networksystem: InsertSpatialLeaf implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -24,7 +25,7 @@ struct SpatialTree
 };
 }
 
-// @decomp va=0x1402ee730 symbol=InsertSpatialLeaf_1402EE730 status=matched name=sub_1402ee730 subsys=network
+// @decomp va=0x1402ee730 symbol=InsertSpatialLeaf_1402EE730 status=cleaned name=InsertSpatialLeaf subsys=network
 extern "C" DECOMP_NOINLINE void InsertSpatialLeaf_1402EE730(SpatialTree* tree, u16 leafIndex, u16 branchIndex)
 {
     u16 index = tree->root;

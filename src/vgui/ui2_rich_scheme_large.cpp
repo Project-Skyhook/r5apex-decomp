@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::RichTextCommon::ApplySchemeSettings implementation.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -49,7 +50,7 @@ extern "C" void ApplyPanelScheme_1404C98C0(RichText*, Scheme*);
 extern "C" int ParseInt_1411ADD80(const char*);
 }
 
-// @decomp va=0x1404dac80 symbol=RichText_ApplyScheme_1404DAC80 status=matched name=vgui::RichTextCommon::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x1404dac80 symbol=RichText_ApplyScheme_1404DAC80 status=cleaned name=vgui::RichTextCommon::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void RichText_ApplyScheme_1404DAC80(RichText* self, Scheme* scheme)
 {
     ApplyPanelScheme_1404C98C0(self, scheme);

@@ -1,3 +1,4 @@
+// Server insert server tree.
 // @decomp-ltcg
 // @decomp-flags /volatile:iso
 #include "tier1/utl_tree_ops.h"
@@ -109,7 +110,7 @@ static FORCEINLINE u16 Root(Tree* self)
     return u16(*reinterpret_cast<u64*>(&self->m_Root));
 }
 
-// @decomp va=0x140d294b0 symbol=InsertServerTree_140D294B0 status=matched name=sub_140d294b0 subsys=server_and_world
+// @decomp va=0x140d294b0 symbol=InsertServerTree_140D294B0 status=cleaned name=InsertServerTree subsys=server_and_world
 extern "C" DECOMP_NOINLINE void InsertServerTree_140D294B0(Tree*, u16 elem)
 {
     auto self = &tree_1423A3740;

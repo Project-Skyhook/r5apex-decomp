@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_NPC_SentryTurret::vfunc_232 (TurretEvent).
+// ---------------------------------------------------------------------------
+
 namespace Sentry
 {
 struct Inventory
@@ -49,7 +53,7 @@ extern "C"
     void Effect_140A00B50(Weapon*, const char*, const char*, int, int, int, bool, bool, int);
 }
 
-// @decomp va=0x140640510 symbol=TurretEvent_140640510 status=matched name=C_NPC_SentryTurret::vfunc_232 subsys=client_entities
+// @decomp va=0x140640510 symbol=TurretEvent_140640510 status=cleaned name=C_NPC_SentryTurret::vfunc_232 subsys=client_entities
 extern "C" void TurretEvent_140640510(Turret *turret, void *origin, void *angles, int event,
                                      const char *options, void *context, void *data)
 {

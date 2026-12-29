@@ -1,3 +1,4 @@
+// Server AI_TrackPather datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -66,7 +67,7 @@ struct Registration
 }
 using namespace EntityFields_140CAC490;
 
-// @decomp va=0x140cac490 symbol=GetAI_TrackPatherDataMap status=matched name=sub_140cac490 subsys=server_and_world
+// @decomp va=0x140cac490 symbol=GetAI_TrackPatherDataMap status=cleaned name=GetAI_TrackPatherDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetAI_TrackPatherDataMap(void* entity)
 {
     static Registration registration;

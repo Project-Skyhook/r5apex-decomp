@@ -1,3 +1,4 @@
+// Server CUtlVectorDataOps helper: AI restore handles.
 #include "game/shared/utl_vector_restore.h"
 
 using namespace VectorDataOps;
@@ -13,7 +14,7 @@ static DECOMP_FORCEINLINE void GrowIntegers(DynamicVector* v, int n)
     v->size += n;
 }
 
-// @decomp va=0x140d26850 symbol=AI_RestoreHandles_140D26850 status=matched name=CUtlVectorDataOps::vfunc_1 subsys=server_and_world
+// @decomp va=0x140d26850 symbol=AI_RestoreHandles_140D26850 status=cleaned name=CUtlVectorDataOps::vfunc_1 subsys=server_and_world
 extern "C" __declspec(noinline) void AI_RestoreHandles_140D26850(void*, DynamicVector** info, Restore* restore)
 {
     RestoreValues<13, 4, GrowIntegers>(info, restore);

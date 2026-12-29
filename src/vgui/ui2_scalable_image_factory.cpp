@@ -1,3 +1,4 @@
+// Source Engine vgui: ScalableImagePanel_Create implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -77,7 +78,7 @@ static bool g_AnimationsRegistered_1696CCAFC;
 static bool g_VariablesRegistered_1696CCAFB;
 }
 
-// @decomp va=0x1404e28b0 symbol=ScalableImagePanel_Create_1404E28B0 status=matched name=sub_1404e28b0 subsys=vgui_and_input
+// @decomp va=0x1404e28b0 symbol=ScalableImagePanel_Create_1404E28B0 status=cleaned name=ScalableImagePanel_Create subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* ScalableImagePanel_Create_1404E28B0()
 {
     if (!g_Allocator_14D40B538)

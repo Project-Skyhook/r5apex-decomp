@@ -1,3 +1,4 @@
+// Server start fade.
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -46,7 +47,7 @@ extern "C" Vector g_zeroAngles_167215070;
 }
 using namespace ServerFadeState;
 
-// @decomp va=0x140d03ee0 symbol=StartFade_140D03EE0 status=matched name=sub_140d03ee0 subsys=server_and_world
+// @decomp va=0x140d03ee0 symbol=StartFade_140D03EE0 status=cleaned name=StartFade subsys=server_and_world
 extern "C" DECOMP_NOINLINE void StartFade_140D03EE0(u8* entity, float delay, bool nonSolid)
 {
     *reinterpret_cast<void (**)(u8*)>(entity + 0x38) = FadeThink_140D04200;

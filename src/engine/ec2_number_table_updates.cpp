@@ -1,3 +1,4 @@
+// Source Engine engine: CNetworkU64Table::WriteNumberTableUpdates implementation.
 #include <cstring>
 #include "tier0/platform.h"
 
@@ -79,7 +80,7 @@ static FORCEINLINE void WriteIndex(BitWriter* writer, unsigned value, int bits)
 }
 }
 
-// @decomp va=0x14025b580 symbol=WriteNumberTableUpdates_14025B580 status=matched name=CNetworkU64Table::vfunc_20 subsys=engine_core
+// @decomp va=0x14025b580 symbol=WriteNumberTableUpdates_14025B580 status=cleaned name=CNetworkU64Table::WriteNumberTableUpdates subsys=engine_core
 extern "C" DECOMP_NOINLINE int WriteNumberTableUpdates_14025B580(
     NumberTable* table, TraceChannel* channel, BitWriter* writer, int tick)
 {

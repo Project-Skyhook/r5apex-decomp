@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetHappyHourStatus.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Engine
@@ -29,7 +33,7 @@ FORCEINLINE int RoundToInt(float value)
 }
 }
 
-// @decomp va=0x14078c480 symbol=GetHappyHourStatus_14078C480 status=matched name=sub_14078c480 subsys=client_entities
+// @decomp va=0x14078c480 symbol=GetHappyHourStatus_14078C480 status=cleaned name=GetHappyHourStatus subsys=client_entities
 extern "C" DECOMP_NOINLINE const char* GetHappyHourStatus_14078C480()
 {
     auto* engine = g_Engine_14D415040;

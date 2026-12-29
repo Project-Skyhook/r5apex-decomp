@@ -1,3 +1,4 @@
+// Source Engine particles: ShutdownParticleManager implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -99,7 +100,7 @@ FORCEINLINE void ReleaseBuffer(int handle)
 }
 }
 
-// @decomp va=0x140b1a260 symbol=ShutdownParticleManager_140B1A260 status=matched name=sub_140b1a260 subsys=particles
+// @decomp va=0x140b1a260 symbol=ShutdownParticleManager_140B1A260 status=cleaned name=ShutdownParticleManager subsys=particles
 extern "C" DECOMP_NOINLINE void ShutdownParticleManager_140B1A260()
 {
     g_ParticleManager_14D4E6D68 = nullptr;

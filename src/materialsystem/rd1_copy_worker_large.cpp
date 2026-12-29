@@ -1,5 +1,6 @@
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
+// Source Engine materialsystem: TextureCopyWorker implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -60,7 +61,7 @@ extern "C" volatile __int64 g_ThreadMask_14D40B3D8;
 extern "C" void PrepareTextureCopy_1403EFF70(CopyJob*);
 }
 
-// @decomp va=0x1403f0230 symbol=TextureCopyWorker_1403F0230 status=matched name=sub_1403f0230 subsys=rendering
+// @decomp va=0x1403f0230 symbol=TextureCopyWorker_1403F0230 status=cleaned name=TextureCopyWorker subsys=rendering
 extern "C" DECOMP_NOINLINE unsigned TextureCopyWorker_1403F0230(void*)
 {
     _InterlockedOr64(&g_ThreadMask_14D40B3D8, 1LL << 32);

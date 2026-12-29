@@ -1,3 +1,4 @@
+// Source Engine materialsystem: PrintCrashModuleRanges implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -47,7 +48,7 @@ static FORCEINLINE void RemoveFileExtension(char* name)
 }
 }
 
-// @decomp va=0x140447c10 symbol=PrintCrashModuleRanges_140447C10 status=matched name=sub_140447c10 subsys=rendering
+// @decomp va=0x140447c10 symbol=PrintCrashModuleRanges_140447C10 status=cleaned name=PrintCrashModuleRanges subsys=rendering
 extern "C" DECOMP_NOINLINE void PrintCrashModuleRanges_140447C10(DiagnosticOutput* output)
 {
     void* process = GetCurrentProcess();

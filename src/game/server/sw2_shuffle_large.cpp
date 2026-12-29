@@ -1,3 +1,4 @@
+// Server shuffle entities.
 // @decomp-remove-flags /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -10,7 +11,7 @@ struct Entity;
 using RandomRange = std::_Rng_from_urng<ptrdiff_t, std::mt19937>;
 }
 
-// @decomp va=0x140d27ca0 symbol=ShuffleEntities_140D27CA0 status=matched name=sub_140d27ca0 subsys=server_and_world
+// @decomp va=0x140d27ca0 symbol=ShuffleEntities_140D27CA0 status=cleaned name=ShuffleEntities subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ShuffleEntities_140D27CA0(Entity** first, Entity** last, RandomRange& random)
 {
     if (first == last)

@@ -2,6 +2,10 @@
 #include <intrin.h>
 #include <cstring>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DestroyCaptionPanel, DestroyHudElement.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Allocator
@@ -70,7 +74,7 @@ FORCEINLINE void PurgeStorage(Storage* storage)
 }
 }
 
-// @decomp va=0x1406f6410 symbol=DestroyCaptionPanel_1406F6410 status=matched name=sub_1406f6410 subsys=client_entities
+// @decomp va=0x1406f6410 symbol=DestroyCaptionPanel_1406F6410 status=cleaned name=DestroyCaptionPanel subsys=client_entities
 extern "C" void DestroyCaptionPanel_1406F6410(CaptionPanel* panel)
 {
     panel->primary = &g_CaptionPrimaryVTable_1413F6F38;
@@ -161,7 +165,7 @@ FORCEINLINE void RemoveRegistration(Registrations& registrations, const void* ta
 }
 }
 
-// @decomp va=0x1406f0b70 symbol=DestroyHudElement_1406F0B70 status=matched name=sub_1406f0b70 subsys=client_entities
+// @decomp va=0x1406f0b70 symbol=DestroyHudElement_1406F0B70 status=cleaned name=DestroyHudElement subsys=client_entities
 extern "C" void DestroyHudElement_1406F0B70(CaptionPanel* panel)
 {
     auto* hud = reinterpret_cast<HudElement*>(panel);

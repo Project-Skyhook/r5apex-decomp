@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_RecipientFilter::GetRecipientDistance.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vector
@@ -69,7 +73,7 @@ static DECOMP_FORCEINLINE Entity* GetPlayer(int index)
 }
 }
 
-// @decomp va=0x1406bdb40 symbol=GetRecipientDistance status=matched name=C_RecipientFilter::GetRecipientDistance subsys=client_entities
+// @decomp va=0x1406bdb40 symbol=GetRecipientDistance status=cleaned name=C_RecipientFilter::GetRecipientDistance subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetRecipientDistance(RecipientFilter* filter, int recipient, const Vector& point)
 {
     // Recipients are populated with live client players.

@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CDatacenterListPanel::vfunc_128 (DatacenterList_OnKeyCodePressed).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ParentPanel
@@ -24,7 +28,7 @@ extern "C" void ListPanel_OnKeyCodePressed_1404B40A0(DatacenterList*, int);
 extern "C" void T15_SlotPanel_TickB_92DEF0(DatacenterList*);
 }
 
-// @decomp va=0x14092df70 symbol=DatacenterList_OnKeyCodePressed status=matched name=CDatacenterListPanel::vfunc_128 subsys=client_entities
+// @decomp va=0x14092df70 symbol=DatacenterList_OnKeyCodePressed status=cleaned name=CDatacenterListPanel::vfunc_128 subsys=client_entities
 extern "C" DECOMP_NOINLINE void DatacenterList_OnKeyCodePressed(DatacenterList* panel, int key)
 {
     switch (key)

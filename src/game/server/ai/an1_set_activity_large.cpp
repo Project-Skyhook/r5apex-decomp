@@ -1,3 +1,4 @@
+// Server AI set activity.
 #include "tier0/platform.h"
 
 namespace
@@ -45,7 +46,7 @@ static FORCEINLINE void Select(NPC* npc, int act, int* sequence, int* translated
 
 }
 
-// @decomp va=0x140e96e60 symbol=SetActivity_140E96E60 status=matched name=shared_vfunc_e96e60 subsys=ai_and_nav
+// @decomp va=0x140e96e60 symbol=SetActivity_140E96E60 status=cleaned name=SetActivity subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetActivity_140E96E60(NPC* npc, int activity)
 {
     if (npc->activity == activity)

@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine engine: UpdateOverlayEndTimes implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -37,7 +38,7 @@ FORCEINLINE float GetNextOverlayTime()
 }
 }
 
-// @decomp va=0x140208510 symbol=UpdateOverlayEndTimes_140208510 status=matched name=sub_140208510 subsys=engine_core
+// @decomp va=0x140208510 symbol=UpdateOverlayEndTimes_140208510 status=cleaned name=UpdateOverlayEndTimes subsys=engine_core
 extern "C" DECOMP_NOINLINE void UpdateOverlayEndTimes_140208510()
 {
     EnterCriticalSection(g_OverlayLock_160676D40);

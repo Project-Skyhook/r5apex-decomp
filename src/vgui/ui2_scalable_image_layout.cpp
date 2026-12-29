@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::ScalableImagePanel::LayoutScalableImage implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ struct Panel
 };
 }
 
-// @decomp va=0x1404e3390 symbol=LayoutScalableImage_1404E3390 status=matched name=vgui::ScalableImagePanel::vfunc_139 subsys=vgui_and_input
+// @decomp va=0x1404e3390 symbol=LayoutScalableImage_1404E3390 status=cleaned name=vgui::ScalableImagePanel::LayoutScalableImage subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void LayoutScalableImage_1404E3390(Panel* panel)
 {
     if (panel->textureName)

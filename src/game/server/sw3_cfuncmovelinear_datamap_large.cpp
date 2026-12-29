@@ -1,3 +1,4 @@
+// Server CFuncMoveLinear datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -86,7 +87,7 @@ extern "C" void Input_140D536B0();
 extern "C" void Input_140D53790();
 extern "C" void Input_140D53930();
 
-// @decomp va=0x140d52ca0 symbol=GetFuncMoveLinearDataMap status=matched name=sub_140d52ca0 subsys=server_and_world
+// @decomp va=0x140d52ca0 symbol=GetFuncMoveLinearDataMap status=cleaned name=GetFuncMoveLinearDataMap subsys=server_and_world
 extern "C" Map* GetFuncMoveLinearDataMap(char* storage)
 {
     static Names names = { "CFuncMoveLinear", 15, nullptr, 0, 0, 0 };

@@ -1,3 +1,4 @@
+// Server remove server tree.
 // @decomp-ltcg
 // @decomp-flags /volatile:iso
 #include "tier1/utl_tree_alloc_rebalance.h"
@@ -88,7 +89,7 @@ static DECOMP_NOINLINE void RotateRight_140E7F0B0(Tree*, u16 elem)
             reinterpret_cast<u64>(static_cast<volatile Tree*>(tree)->m_pElements))->m_Parent = left;
     }
 }
-// @decomp va=0x140e7ddb0 symbol=RemoveServerTree_140E7DDB0 status=matched name=sub_140e7ddb0 subsys=server_and_world
+// @decomp va=0x140e7ddb0 symbol=RemoveServerTree_140E7DDB0 status=cleaned name=RemoveServerTree subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RemoveServerTree_140E7DDB0(Tree*, u16 elem)
 {
     auto self = &tree_1427BCB20;

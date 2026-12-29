@@ -1,3 +1,4 @@
+// Server AI CAI_SystemHook helper: reset navigation system.
 #include "tier0/platform.h"
 
 namespace
@@ -57,7 +58,7 @@ static FORCEINLINE void ReleaseBuffer(NavigationBuffer* __restrict buffer)
     }
 }
 
-// @decomp va=0x140ef8f40 symbol=ResetNavigationSystem status=matched name=CAI_SystemHook::vfunc_7 subsys=ai_and_nav
+// @decomp va=0x140ef8f40 symbol=ResetNavigationSystem status=cleaned name=CAI_SystemHook::vfunc_7 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ResetNavigationSystem()
 {
     const bool loaded = g_NavCachesLoaded;

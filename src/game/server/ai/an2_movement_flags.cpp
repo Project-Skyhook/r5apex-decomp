@@ -1,3 +1,4 @@
+// Server AI uses configured movement type.
 #include "tier0/platform.h"
 
 namespace
@@ -16,7 +17,7 @@ struct Settings
 }
 extern "C" Settings* g_AI_MovementSettings;
 
-// @decomp va=0x140ec1370 symbol=UsesConfiguredMovementType status=matched name=shared_vfunc_ec1370 subsys=ai_and_nav
+// @decomp va=0x140ec1370 symbol=UsesConfiguredMovementType status=cleaned name=UsesConfiguredMovementType subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool UsesConfiguredMovementType(NPC* self)
 {
     return ((1u << g_AI_MovementSettings[self->settings].type) & 0x18001) != 0;

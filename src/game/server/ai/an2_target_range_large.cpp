@@ -1,3 +1,4 @@
+// Server AI check target range.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -44,7 +45,7 @@ extern "C" Vector* GetPosition_140E9B940(NPC*, Vector*);
 extern "C" bool InRange_140EC8C30(NPC*, Target*, const Vector*, float, bool);
 }
 
-// @decomp va=0x140eda220 symbol=CheckTargetRange_140EDA220 status=matched name=sub_140eda220 subsys=ai_and_nav
+// @decomp va=0x140eda220 symbol=CheckTargetRange_140EDA220 status=cleaned name=CheckTargetRange subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int CheckTargetRange_140EDA220(NPC* npc)
 {
     Target* target = npc->methods->GetTarget(npc);

@@ -1,3 +1,4 @@
+// Server AI check assault navigation window.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -68,7 +69,7 @@ extern "C" bool CheckNavigationConnection_140F1D4C0(void*, int, int, Actor*);
 struct AI_ActorRangeVTable;
 extern "C" float CAI_BaseNPC_GetWeaponRange28(AI_ActorRangeVTable*);
 
-// @decomp va=0x140ee10f0 symbol=CheckAssaultNavigationWindow status=matched name=sub_140EE10F0 subsys=ai_and_nav
+// @decomp va=0x140ee10f0 symbol=CheckAssaultNavigationWindow status=cleaned name=CheckAssaultNavigationWindow subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CheckAssaultNavigationWindow(Behavior* behavior)
 {
     auto* enemy = behavior->owner->methods->Enemy(behavior->owner);

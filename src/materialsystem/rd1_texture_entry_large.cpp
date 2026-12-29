@@ -1,3 +1,4 @@
+// Source Engine materialsystem: LookupEntry implementation.
 #include <intrin.h>
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
@@ -31,7 +32,7 @@ struct Table
 };
 }
 
-// @decomp va=0x1403e7710 symbol=LookupEntry_1403E7710 status=matched name=sub_1403e7710 subsys=rendering
+// @decomp va=0x1403e7710 symbol=LookupEntry_1403E7710 status=cleaned name=LookupEntry subsys=rendering
 extern "C" DECOMP_NOINLINE TextureEntry* LookupEntry_1403E7710(Table* table, u16 index)
 {
     static TextureEntry empty;
@@ -40,7 +41,7 @@ extern "C" DECOMP_NOINLINE TextureEntry* LookupEntry_1403E7710(Table* table, u16
     return &empty;
 }
 
-// @decomp va=0x1403e7b80 symbol=LookupEntry_1403E7B80 status=matched name=sub_1403e7b80 subsys=rendering
+// @decomp va=0x1403e7b80 symbol=LookupEntry_1403E7B80 status=cleaned name=LookupEntry subsys=rendering
 extern "C" DECOMP_NOINLINE TextureEntry* LookupEntry_1403E7B80(Table* table, u16 index)
 {
     static TextureEntry empty;

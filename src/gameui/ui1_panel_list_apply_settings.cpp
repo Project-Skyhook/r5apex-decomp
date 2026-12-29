@@ -1,3 +1,4 @@
+// Source Engine gameui: BaseModUI::GenericPanelList::vfunc_95 (GenericPanelList_ApplySettings) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -83,7 +84,7 @@ static FORCEINLINE int ReadInt(Settings* value)
 }
 }
 
-// @decomp va=0x140942ff0 symbol=GenericPanelList_ApplySettings_140942FF0 status=matched name=BaseModUI::GenericPanelList::vfunc_95 subsys=hud_and_rui
+// @decomp va=0x140942ff0 symbol=GenericPanelList_ApplySettings_140942FF0 status=cleaned name=BaseModUI::GenericPanelList::vfunc_95 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void GenericPanelList_ApplySettings_140942FF0(GenericPanelList* panel, Settings* settings)
 {
     Panel_ApplySettings_1404CA510(panel, settings);

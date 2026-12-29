@@ -1,3 +1,4 @@
+// Source Engine materialsystem: Sys_VirtualSimple_Alloc implementation.
 #include "tier0/platform.h"
 
 #include <intrin.h>
@@ -27,7 +28,7 @@ extern "C" size_t g_SystemPageSize_167EDD928;
 extern "C" void* g_AllocationFailureMarker_167EDD920;
 }
 
-// @decomp va=0x14043c860 symbol=Sys_VirtualSimple_Alloc status=matched name=Sys_VirtualSimple_Alloc subsys=rendering
+// @decomp va=0x14043c860 symbol=Sys_VirtualSimple_Alloc status=cleaned name=Sys_VirtualSimple_Alloc subsys=rendering
 extern "C" DECOMP_NOINLINE void* Sys_VirtualSimple_Alloc(void*, size_t size)
 {
     void* memory;

@@ -1,3 +1,4 @@
+// Server CCascadeLight cascade light key value.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -44,7 +45,7 @@ extern void Parse_140C428D0(float*, int, const char*);
 extern void AngleVectors_14042C150(const Vector*, Vector*);
 extern bool KeyValue_140B5B2E0(Light*, const char*, const char*);
 
-// @decomp va=0x140d462a0 symbol=CascadeLightKeyValue_140D462A0 status=matched name=CCascadeLight::vfunc_27 subsys=server_and_world
+// @decomp va=0x140d462a0 symbol=CascadeLightKeyValue_140D462A0 status=cleaned name=CCascadeLight::vfunc_27 subsys=server_and_world
 extern "C" bool CascadeLightKeyValue_140D462A0(Light* light, const char* key, const char* value)
 {
     if (!Compare_140466D30(key, "color"))

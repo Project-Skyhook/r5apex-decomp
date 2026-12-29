@@ -1,3 +1,4 @@
+// Server remove server index.
 #include <string.h>
 
 namespace ServerIndices
@@ -7,7 +8,7 @@ extern List g_Indices_165C55A70;
 }
 using namespace ServerIndices;
 
-// @decomp va=0x140d856f0 symbol=RemoveServerIndex status=matched name=sub_140d856f0 subsys=server_and_world
+// @decomp va=0x140d856f0 symbol=RemoveServerIndex status=cleaned name=RemoveServerIndex subsys=server_and_world
 extern "C" void RemoveServerIndex(void*, int index)
 {
     List& list = g_Indices_165C55A70;

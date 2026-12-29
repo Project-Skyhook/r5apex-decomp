@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CBitmapButton::vfunc_37 (BitmapButton_Destroy).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct BitmapImage
@@ -47,7 +51,7 @@ extern "C" void Button_Destroy_1404979A0(BitmapButton*);
 extern "C" void SizedDelete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x140748020 symbol=BitmapButton_Destroy_140748020 status=matched name=CBitmapButton::vfunc_37 subsys=client_entities
+// @decomp va=0x140748020 symbol=BitmapButton_Destroy_140748020 status=cleaned name=CBitmapButton::vfunc_37 subsys=client_entities
 extern "C" DECOMP_NOINLINE BitmapButton* BitmapButton_Destroy_140748020(BitmapButton* button, unsigned flags)
 {
     void* settings = button->settings;

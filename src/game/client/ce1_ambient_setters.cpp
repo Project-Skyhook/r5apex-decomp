@@ -2,6 +2,10 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SetAmbientRadius, SetAmbientController.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vector3
@@ -31,7 +35,7 @@ struct ControllerEntity
 extern "C" void Warning_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x1405e2f00 symbol=SetAmbientRadius_1405E2F00 status=matched name=sub_1405e2f00 subsys=client_entities
+// @decomp va=0x1405e2f00 symbol=SetAmbientRadius_1405E2F00 status=cleaned name=SetAmbientRadius subsys=client_entities
 extern "C" DECOMP_NOINLINE void SetAmbientRadius_1405E2F00(AmbientEntity* entity, float radius)
 {
     if (radius < 0.0f)
@@ -41,7 +45,7 @@ extern "C" DECOMP_NOINLINE void SetAmbientRadius_1405E2F00(AmbientEntity* entity
     entity->radius = radius;
 }
 
-// @decomp va=0x1405e2f90 symbol=SetAmbientController_1405E2F90 status=matched name=sub_1405e2f90 subsys=client_entities
+// @decomp va=0x1405e2f90 symbol=SetAmbientController_1405E2F90 status=cleaned name=SetAmbientController subsys=client_entities
 extern "C" DECOMP_NOINLINE void SetAmbientController_1405E2F90(AmbientEntity* entity, const ControllerEntity* controller)
 {
     if (!controller)

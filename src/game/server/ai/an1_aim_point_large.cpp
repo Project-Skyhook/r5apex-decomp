@@ -1,3 +1,4 @@
+// Server AI get enemy aim point.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -52,7 +53,7 @@ extern "C" void LookupEyes_140B4D110(Entity*);
 extern "C" const Vector* GetPosition_140B38600(Entity*);
 }
 
-// @decomp va=0x140ea1fd0 symbol=GetEnemyAimPoint_140EA1FD0 status=matched name=sub_140ea1fd0 subsys=ai_and_nav
+// @decomp va=0x140ea1fd0 symbol=GetEnemyAimPoint_140EA1FD0 status=cleaned name=GetEnemyAimPoint subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void GetEnemyAimPoint_140EA1FD0(NPC* npc, Entity* enemy, unsigned flags, Vector* out)
 {
     if (enemy->methods->IsNPC(enemy))

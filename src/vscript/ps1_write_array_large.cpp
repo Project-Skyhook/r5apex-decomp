@@ -1,3 +1,4 @@
+// Source Engine vscript: WriteArray implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -140,7 +141,7 @@ extern "C" void WriteObject_1410925B0(Object*, Object*, byte**, int);
 
 }
 
-// @decomp va=0x14108dd80 symbol=WriteArray_14108DD80 status=matched name=sub_14108dd80 subsys=squirrel_vm
+// @decomp va=0x14108dd80 symbol=WriteArray_14108DD80 status=cleaned name=WriteArray subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void WriteArray_14108DD80(Array* source, ArrayImage* image, byte** cursor, int context)
 {
     auto data = reinterpret_cast<Object*>(*cursor);

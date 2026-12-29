@@ -1,3 +1,4 @@
+// Source Engine vphysics: CopySurface implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -31,7 +32,7 @@ extern "C" Allocator* CreateAllocator_140462930();
 extern "C" void Setup_14058AEB0(Shape*);
 }
 
-// @decomp va=0x14058afe0 symbol=CopySurface_14058AFE0 status=matched name=sub_14058afe0 subsys=physics
+// @decomp va=0x14058afe0 symbol=CopySurface_14058AFE0 status=cleaned name=CopySurface subsys=physics
 extern "C" DECOMP_NOINLINE void CopySurface_14058AFE0(Shape* shape, const void* src, unsigned length, int index)
 {
     unsigned size = length + 32;

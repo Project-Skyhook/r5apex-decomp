@@ -1,3 +1,4 @@
+// Server script trace fraction.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "vscript/script_instance.h"
@@ -112,7 +113,7 @@ extern "C" void Warn_1408DDB70(const char*, ...);
 extern "C" void PushFloat_141061DA0(VM*, float);
 }
 
-// @decomp va=0x140c7daa0 symbol=Script_TraceFraction_140C7DAA0 status=matched name=sub_140c7daa0 subsys=server_and_world
+// @decomp va=0x140c7daa0 symbol=Script_TraceFraction_140C7DAA0 status=cleaned name=Script_TraceFraction subsys=server_and_world
 extern "C" DECOMP_NOINLINE int Script_TraceFraction_140C7DAA0(VM* vm)
 {
     int count = Count(vm);

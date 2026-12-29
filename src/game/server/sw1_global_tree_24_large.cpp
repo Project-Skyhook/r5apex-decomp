@@ -1,3 +1,4 @@
+// Server alloc tree node.
 #include "tier0/platform.h"
 
 // ---------------------------------------------------------------------------
@@ -119,7 +120,7 @@ static __forceinline void Tree_Grow(ServerTree<Elem>* self, u16& limit, u16& las
 
 extern ServerTree<Node> g_Tree_142391230;
 
-// @decomp va=0x140c913a0 symbol=AllocTreeNode_140C913A0 status=matched name=sub_140c913a0 subsys=server_and_world
+// @decomp va=0x140c913a0 symbol=AllocTreeNode_140C913A0 status=cleaned name=AllocTreeNode subsys=server_and_world
 extern "C" DECOMP_NOINLINE u16 AllocTreeNode_140C913A0()
 {
     auto self = &g_Tree_142391230;

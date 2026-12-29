@@ -1,3 +1,4 @@
+// Source Engine vscript: AddConstant implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -79,7 +80,7 @@ extern "C" void Error_141084F60(Compiler*, const char*, ...);
 extern "C" void NameError_141084F90(Compiler*, const Object&, const char*, ...);
 }
 
-// @decomp va=0x1410882c0 symbol=AddConstant_1410882C0 status=matched name=sub_1410882c0 subsys=squirrel_vm
+// @decomp va=0x1410882c0 symbol=AddConstant_1410882C0 status=cleaned name=AddConstant subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void AddConstant_1410882C0(Compiler* state, const Object& name,
                                                    const Object& value, void* type)
 {

@@ -1,3 +1,4 @@
+// Source Engine engine: InitU64Table implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -47,7 +48,7 @@ static FORCEINLINE unsigned LeadingZeros(unsigned value)
 }
 }
 
-// @decomp va=0x14025b090 symbol=InitU64Table_14025B090 status=matched name=sub_14025b090 subsys=engine_core
+// @decomp va=0x14025b090 symbol=InitU64Table_14025B090 status=cleaned name=InitU64Table subsys=engine_core
 extern "C" DECOMP_NOINLINE Table* InitU64Table_14025B090(Table* table, bool indexed, int id, const char* name, int capacity)
 {
     table->methods = g_Methods_14132B660;

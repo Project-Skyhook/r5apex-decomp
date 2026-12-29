@@ -1,3 +1,4 @@
+// Server walk factories if present and walk factories.
 #include "tier0/platform.h"
 
 namespace EntityDictionary
@@ -48,7 +49,7 @@ static FORCEINLINE void Walk(Tree* tree)
 }
 using namespace EntityDictionary;
 
-// @decomp va=0x140e365f0 symbol=WalkFactoriesIfPresent_140E365F0 status=matched name=sub_140e365f0 subsys=server_and_world
+// @decomp va=0x140e365f0 symbol=WalkFactoriesIfPresent_140E365F0 status=cleaned name=WalkFactoriesIfPresent subsys=server_and_world
 extern "C" DECOMP_NOINLINE void WalkFactoriesIfPresent_140E365F0()
 {
     Dictionary* dictionary = GetDictionary_140E36520();
@@ -56,7 +57,7 @@ extern "C" DECOMP_NOINLINE void WalkFactoriesIfPresent_140E365F0()
         Walk(&dictionary->tree);
 }
 
-// @decomp va=0x140e36730 symbol=WalkFactories_140E36730 status=matched name=sub_140e36730 subsys=server_and_world
+// @decomp va=0x140e36730 symbol=WalkFactories_140E36730 status=cleaned name=WalkFactories subsys=server_and_world
 extern "C" DECOMP_NOINLINE void WalkFactories_140E36730()
 {
     Walk(&GetDictionary_140E36520()->tree);

@@ -1,3 +1,4 @@
+// Source Engine particles: ResolveParticleParentDefinition implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -72,7 +73,7 @@ FORCEINLINE void Relink(DefinitionLink* link, DefinitionList* list)
 }
 }
 
-// @decomp va=0x140b11f70 symbol=ResolveParticleParentDefinition_140B11F70 status=matched name=sub_140b11f70 subsys=particles
+// @decomp va=0x140b11f70 symbol=ResolveParticleParentDefinition_140B11F70 status=cleaned name=ResolveParticleParentDefinition subsys=particles
 extern "C" DECOMP_NOINLINE DefinitionList* ResolveParticleParentDefinition_140B11F70(ParticleDefinition* definition)
 {
     if (definition->lookupCount > 0)

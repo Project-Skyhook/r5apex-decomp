@@ -1,3 +1,4 @@
+// Source Engine vgui: DeleteImageList implementation.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -22,7 +23,7 @@ struct ImageList
 extern "C" void Delete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x1404afbb0 symbol=DeleteImageList_1404AFBB0 status=matched name=sub_1404afbb0 subsys=vgui_and_input
+// @decomp va=0x1404afbb0 symbol=DeleteImageList_1404AFBB0 status=cleaned name=DeleteImageList subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE ImageList* DeleteImageList_1404AFBB0(ImageList* list)
 {
     if (list->ownsImages)

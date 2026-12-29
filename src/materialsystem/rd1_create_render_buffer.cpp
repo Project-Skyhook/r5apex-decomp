@@ -1,3 +1,4 @@
+// Source Engine materialsystem: CreateRenderBuffer implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>
@@ -75,7 +76,7 @@ FORCEINLINE u32 AllocateBufferSlot()
 }
 }
 
-// @decomp va=0x140408020 symbol=CreateRenderBuffer_140408020 status=matched name=sub_140408020 subsys=rendering
+// @decomp va=0x140408020 symbol=CreateRenderBuffer_140408020 status=cleaned name=CreateRenderBuffer subsys=rendering
 extern "C" DECOMP_NOINLINE bool CreateRenderBuffer_140408020(
     int kind, u32 count, u32, u64 flags, void* input, void*, BufferState* state)
 {

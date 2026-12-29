@@ -1,3 +1,4 @@
+// Source Engine particles: SetParticlePaused implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -42,7 +43,7 @@ FORCEINLINE void ResetStartTime(ParticleCollection* collection, const ParticleCl
 }
 }
 
-// @decomp va=0x140b19220 symbol=SetParticlePaused_140B19220 status=matched name=sub_140b19220 subsys=particles
+// @decomp va=0x140b19220 symbol=SetParticlePaused_140B19220 status=cleaned name=SetParticlePaused subsys=particles
 extern "C" DECOMP_NOINLINE void SetParticlePaused_140B19220(ParticleCollection* collection, bool paused)
 {
     if (paused && collection->paused)

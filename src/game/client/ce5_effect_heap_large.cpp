@@ -1,4 +1,9 @@
 // @decomp-ltcg
+
+// ---------------------------------------------------------------------------
+// Source Engine client entities: PopEffectHeap.
+// ---------------------------------------------------------------------------
+
 extern "C" __declspec(selectany) int _fltused = 0x9875;
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
@@ -107,7 +112,7 @@ DECOMP_NOINLINE ElemB0& ElemB0::operator=(const ElemB0& other)
 
 using Compare = bool (*)(const ElemB0&, const ElemB0&);
 
-// @decomp va=0x1407b7790 symbol=PopEffectHeap_1407B7790 status=matched name=sub_1407b7790 subsys=client_entities
+// @decomp va=0x1407b7790 symbol=PopEffectHeap_1407B7790 status=cleaned name=PopEffectHeap subsys=client_entities
 extern "C" DECOMP_NOINLINE void PopEffectHeap_1407B7790(ElemB0* first, s64 hole, s64 count, ElemB0&& value, Compare less)
 {
     const s64 top = hole;

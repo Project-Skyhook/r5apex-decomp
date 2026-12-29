@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CreateVideoOptionsPanel.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Panel
@@ -59,7 +63,7 @@ static __forceinline Panel* AsScriptMenu(Panel* parent)
     return DynamicCast_14119FA5C(parent, 0, &g_PanelType_1428825B0, &g_ScriptMenuType_14288BCF0, 0);
 }
 
-// @decomp va=0x1407864a0 symbol=CreateVideoOptionsPanel_1407864A0 status=matched name=sub_1407864a0 subsys=client_entities
+// @decomp va=0x1407864a0 symbol=CreateVideoOptionsPanel_1407864A0 status=cleaned name=CreateVideoOptionsPanel subsys=client_entities
 extern "C" DECOMP_NOINLINE void* CreateVideoOptionsPanel_1407864A0(void* value, const char* name, const char* resource)
 {
     Panel* panel = GetPanel_1407861B0(value);

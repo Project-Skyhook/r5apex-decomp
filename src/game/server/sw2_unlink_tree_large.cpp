@@ -1,3 +1,4 @@
+// Server unlink server tree.
 // @decomp-ltcg
 // @decomp-flags /volatile:iso
 #include "tier1/utl_tree_ops.h"
@@ -214,7 +215,7 @@ static FORCEINLINE void Replace(u16 index, u16 replacement)
         tree.m_Root = replacement;
 }
 
-// @decomp va=0x140d27460 symbol=UnlinkServerTree_140D27460 status=matched name=sub_140d27460 subsys=server_and_world
+// @decomp va=0x140d27460 symbol=UnlinkServerTree_140D27460 status=cleaned name=UnlinkServerTree subsys=server_and_world
 extern "C" DECOMP_NOINLINE void UnlinkServerTree_140D27460(Tree*, u16 index)
 {
     constexpr u16 invalid = 0xffff;

@@ -1,3 +1,4 @@
+// Source Engine gameui: CClientScriptHudElement::GetListItem implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ extern "C" void Report_1408DDB70(const char*, ...);
 extern "C" HudElement* FindHudElement_14098E380(void*, void*);
 }
 
-// @decomp va=0x140984920 symbol=HudElement_GetListItem_140984920 status=matched name=CClientScriptHudElement::GetListItem subsys=hud_and_rui
+// @decomp va=0x140984920 symbol=HudElement_GetListItem_140984920 status=cleaned name=CClientScriptHudElement::GetListItem subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void* HudElement_GetListItem_140984920(HudElement* element, int index)
 {
     bool isList = element->panel->methods->IsList(element->panel);

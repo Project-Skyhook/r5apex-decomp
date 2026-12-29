@@ -1,3 +1,4 @@
+// Source Engine materialsystem: OpenInputReadHandle implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -46,7 +47,7 @@ extern "C" __declspec(dllimport) long HidP_GetCaps(void*, HidCaps*);
 extern "C" __declspec(dllimport) unsigned char HidD_FreePreparsedData(void*);
 }
 
-// @decomp va=0x14043a1f0 symbol=OpenInputReadHandle_14043A1F0 status=matched name=sub_14043a1f0 subsys=rendering
+// @decomp va=0x14043a1f0 symbol=OpenInputReadHandle_14043A1F0 status=cleaned name=OpenInputReadHandle subsys=rendering
 extern "C" DECOMP_NOINLINE void* OpenInputReadHandle_14043A1F0(char* path, RequiredSizeStorage required)
 {
     void* const invalid = reinterpret_cast<void*>(~uintptr_t{0});

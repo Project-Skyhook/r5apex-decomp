@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DetachEntityEffects.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ParticleCollection
@@ -33,7 +37,7 @@ extern "C" void RemoveEffect_14090D200(EffectList*, int);
 extern "C" void StopParticleEmission_140B18DF0(ParticleCollection*, bool, bool, bool, bool);
 }
 
-// @decomp va=0x14061e690 symbol=DetachEntityEffects_14061E690 status=matched name=shared_vfunc_61e690 subsys=client_entities
+// @decomp va=0x14061e690 symbol=DetachEntityEffects_14061E690 status=cleaned name=DetachEntityEffects subsys=client_entities
 extern "C" DECOMP_NOINLINE void DetachEntityEffects_14061E690(ClientEntity* entity)
 {
     for (int i = entity->effects.count - 1; i >= 0; --i)

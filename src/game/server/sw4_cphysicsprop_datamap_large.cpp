@@ -1,3 +1,4 @@
+// Server CPhysicsProp datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -90,7 +91,7 @@ extern "C" void Input_140DFF640();
 }
 using namespace EntityFields_140DFC500;
 
-// @decomp va=0x140dfc500 symbol=GetCPhysicsPropDataMap status=matched name=sub_140dfc500 subsys=server_and_world
+// @decomp va=0x140dfc500 symbol=GetCPhysicsPropDataMap status=cleaned name=GetCPhysicsPropDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCPhysicsPropDataMap(char* storage)
 {
     static Names names = { "CPhysicsProp", 12, nullptr, 0, 0, 0 };

@@ -1,3 +1,4 @@
+// Source Engine tier1: KeyValues__ProcessResolutionKeys implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -96,7 +97,7 @@ static DECOMP_NOINLINE void Remove_140474890(Key* parent, Key* key)
 }
 }
 
-// @decomp va=0x140477e90 symbol=ApplyResolutionSuffix status=matched name=KeyValues__ProcessResolutionKeys subsys=engine_core
+// @decomp va=0x140477e90 symbol=ApplyResolutionSuffix status=cleaned name=KeyValues__ProcessResolutionKeys subsys=engine_core
 extern "C" DECOMP_NOINLINE bool ApplyResolutionSuffix(Key* parent, const char* suffix)
 {
     if (!suffix)

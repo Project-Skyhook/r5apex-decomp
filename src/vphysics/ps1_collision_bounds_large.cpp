@@ -1,3 +1,4 @@
+// Source Engine vphysics: CPhysicsCollision::vfunc_8 (CollideBounds) implementation.
 #include "tier0/platform.h"
 #include <float.h>
 
@@ -79,7 +80,7 @@ struct Trace
 };
 }
 
-// @decomp va=0x14058c980 symbol=CollideBounds_14058C980 status=matched name=CPhysicsCollision::vfunc_8 subsys=physics
+// @decomp va=0x14058c980 symbol=CollideBounds_14058C980 status=cleaned name=CPhysicsCollision::vfunc_8 subsys=physics
 extern "C" DECOMP_NOINLINE void CollideBounds_14058C980(void*, Vector& mins, Vector& maxs,
                                                      Collision* collision, const void* transform)
 {

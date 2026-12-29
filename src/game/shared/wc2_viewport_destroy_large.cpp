@@ -1,3 +1,4 @@
+// Source Engine game/shared: BaseViewport_Destroy implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -81,7 +82,7 @@ extern "C" void PurgeTree_140A6D7F0(Tree*);
 extern "C" void DestroyBase_14049E930(Viewport*);
 }
 
-// @decomp va=0x140a6cc10 symbol=BaseViewport_Destroy_140A6CC10 status=matched name=sub_140a6cc10 subsys=weapons_and_combat
+// @decomp va=0x140a6cc10 symbol=BaseViewport_Destroy_140A6CC10 status=cleaned name=BaseViewport_Destroy subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void BaseViewport_Destroy_140A6CC10(Viewport* self)
 {
     self->methods = g_Methods_1414BC6E0;

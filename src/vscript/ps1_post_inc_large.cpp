@@ -1,3 +1,4 @@
+// Source Engine vscript: PostInc implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -75,7 +76,7 @@ extern "C" void Raise_1410833A0(VM*, const char*, ...);
 extern "C" void Set_1410A1C90(VM*, Object&, Object&, const Object&, bool);
 }
 
-// @decomp va=0x14109c500 symbol=PostInc_14109C500 status=matched name=sub_14109c500 subsys=squirrel_vm
+// @decomp va=0x14109c500 symbol=PostInc_14109C500 status=cleaned name=PostInc subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool PostInc_14109C500(VM* vm, ObjectPtr& original, Object& self, Object& key, int step)
 {
     ObjectPtr value;

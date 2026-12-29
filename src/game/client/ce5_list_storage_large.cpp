@@ -167,7 +167,7 @@ extern LinkedAlloc_List<LinkedAlloc_Elem16> g_list_142315370;
 extern int g_overflow_1696E3228;
 extern int g_invalid_1696E63C0;
 
-// @decomp va=0x14084b140 symbol=UtlLinkedList16_AllocGlobal_142315370 status=matched name=sub_14084b140 subsys=client_entities
+// @decomp va=0x14084b140 symbol=UtlLinkedList16_AllocGlobal_142315370 status=cleaned name=UtlLinkedList16_AllocGlobal subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 UtlLinkedList16_AllocGlobal_142315370()
 {
     return LinkedAlloc_AllocInternal<LinkedAlloc_Elem16, 2>(&g_list_142315370, g_overflow_1696E3228, g_invalid_1696E63C0);

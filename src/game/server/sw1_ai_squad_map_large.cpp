@@ -1,3 +1,4 @@
+// Server AISquad datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -61,7 +62,7 @@ struct Registration
 }
 using namespace EntityFields_140CA3810;
 
-// @decomp va=0x140ca3810 symbol=GetAISquadDataMap status=matched name=sub_140ca3810 subsys=server_and_world
+// @decomp va=0x140ca3810 symbol=GetAISquadDataMap status=cleaned name=GetAISquadDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetAISquadDataMap(void* entity)
 {
     static Registration registration;

@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::ListPanel::ApplySettings implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -86,7 +87,7 @@ static FORCEINLINE int ReadInt(KeyValues* value)
 }
 }
 
-// @decomp va=0x1404b5a50 symbol=ListPanel_ApplySettings_1404B5A50 status=matched name=vgui::ListPanel::vfunc_95 subsys=vgui_and_input
+// @decomp va=0x1404b5a50 symbol=ListPanel_ApplySettings_1404B5A50 status=cleaned name=vgui::ListPanel::ApplySettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ListPanel_ApplySettings_1404B5A50(ListPanel* panel, KeyValues* settings)
 {
     PanelSettings_1404CA510(panel, settings);

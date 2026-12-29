@@ -3,6 +3,10 @@
 // @decomp-remove-flags /GT
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Register_C_VGuiScreen.
+// ---------------------------------------------------------------------------
+
 namespace Bindings_C_VGuiScreen
 {
 
@@ -207,7 +211,7 @@ extern "C" void Adapter_14070BA20();
 } // namespace Bindings_C_VGuiScreen
 using namespace Bindings_C_VGuiScreen;
 
-// @decomp va=0x1406e1b80 symbol=Register_C_VGuiScreen_1406E1B80 status=matched name=sub_1406e1b80 subsys=client_entities
+// @decomp va=0x1406e1b80 symbol=Register_C_VGuiScreen_1406E1B80 status=cleaned name=Register_C_VGuiScreen subsys=client_entities
 extern "C" DECOMP_NOINLINE void Register_C_VGuiScreen_1406E1B80()
 {
     if (g_reg_16A2AC2D8)

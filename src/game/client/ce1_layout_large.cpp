@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClientModeShared::Layout.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Viewport
@@ -43,7 +47,7 @@ extern "C" Engine* g_Engine_14D40B3B0;
 extern "C" void SetBounds_1404C3930(Viewport*, int, int, int, int);
 }
 
-// @decomp va=0x1405cdb40 symbol=Layout_1405CDB40 status=matched name=ClientModeShared::Layout subsys=client_entities
+// @decomp va=0x1405cdb40 symbol=Layout_1405CDB40 status=cleaned name=ClientModeShared::Layout subsys=client_entities
 extern "C" DECOMP_NOINLINE void Layout_1405CDB40(ClientMode* mode, bool force)
 {
     void* parent = mode->viewport->methods->Parent(mode->viewport);

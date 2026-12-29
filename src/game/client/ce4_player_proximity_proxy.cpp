@@ -3,6 +3,10 @@
 #include <intrin.h>
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CPlayerProximityProxy::vfunc_1 (PlayerProximityProxy_Bind).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vector
@@ -58,7 +62,7 @@ extern "C" void MaterialProxy_SetFloat_1406E7A50(Proxy*, float);
 
 }
 
-// @decomp va=0x14073a980 symbol=PlayerProximityProxy_Bind_14073A980 status=matched name=CPlayerProximityProxy::vfunc_1 subsys=client_entities
+// @decomp va=0x14073a980 symbol=PlayerProximityProxy_Bind_14073A980 status=cleaned name=CPlayerProximityProxy::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void PlayerProximityProxy_Bind_14073A980(Proxy* proxy, MaterialBind* binding)
 {
     if (!binding)

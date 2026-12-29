@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: TitanTryAbility implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -47,7 +48,7 @@ extern "C" int CheckAbility_140E9BE10(Entity*, Entity*);
 extern "C" void UseWeapon_140B53910(Entity*, int, Entity*);
 extern "C" void Activate_14100E950(Entity*);
 
-// @decomp va=0x14102e080 symbol=TitanTryAbility_14102E080 status=matched name=sub_14102e080 subsys=weapons_and_combat
+// @decomp va=0x14102e080 symbol=TitanTryAbility_14102E080 status=cleaned name=TitanTryAbility subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int TitanTryAbility_14102E080(Entity* self)
 {
     Entity* target = Call<Entity*>(self, 0x480);

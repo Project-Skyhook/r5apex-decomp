@@ -1,3 +1,4 @@
+// Server reset query.
 #include "tier0/platform.h"
 #include <float.h>
 
@@ -67,7 +68,7 @@ struct Query
 extern "C" Vector g_Zero_167215060;
 }
 
-// @decomp va=0x140c96a90 symbol=ResetQuery_140C96A90 status=matched name=sub_140c96a90 subsys=server_and_world
+// @decomp va=0x140c96a90 symbol=ResetQuery_140C96A90 status=cleaned name=ResetQuery subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ResetQuery_140C96A90(Query* query)
 {
     Release_140CBCBB0(query->resource);

@@ -1,3 +1,4 @@
+// Server CServerGameDLL helper: shutdown server state.
 #include <string.h>
 namespace ServerShutdown
 {
@@ -65,7 +66,7 @@ extern void Cleanup_1403CC5E0(void*);
 }
 using namespace ServerShutdown;
 
-// @decomp va=0x140d55a20 symbol=ShutdownServerState status=matched name=CServerGameDLL::vfunc_10 subsys=server_and_world
+// @decomp va=0x140d55a20 symbol=ShutdownServerState status=cleaned name=CServerGameDLL::vfunc_10 subsys=server_and_world
 extern "C" void ShutdownServerState(void*)
 {
     memset(g_State_165E58260, 0, sizeof(g_State_165E58260));

@@ -1,3 +1,4 @@
+// Server AI is near assault goal.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -36,7 +37,7 @@ extern NavigationEntry* g_navigationEntries;
 extern "C" void RefreshNPCPosition_140D00790(NPC*);
 extern "C" const Position* GetAssaultGoalPosition_140EE0210(AssaultBehavior*);
 
-// @decomp va=0x140ee1040 symbol=IsNearAssaultGoal status=matched name=sub_140EE1040 subsys=ai_and_nav
+// @decomp va=0x140ee1040 symbol=IsNearAssaultGoal status=cleaned name=IsNearAssaultGoal subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool IsNearAssaultGoal(AssaultBehavior* self)
 {
     NPC* owner = self->owner;

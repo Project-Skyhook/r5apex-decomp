@@ -1,3 +1,4 @@
+// Source Engine game/shared: Weapon_AddReserve implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -25,7 +26,7 @@ struct Weapon
 }
 using namespace WeaponAmmo;
 
-// @decomp va=0x14101dbc0 symbol=Weapon_AddReserve_14101DBC0 status=matched name=sub_14101dbc0 subsys=weapons_and_combat
+// @decomp va=0x14101dbc0 symbol=Weapon_AddReserve_14101DBC0 status=cleaned name=Weapon_AddReserve subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE u32 Weapon_AddReserve_14101DBC0(Weapon* weapon, void*, u32 count)
 {
     u32 current = weapon->ammo;

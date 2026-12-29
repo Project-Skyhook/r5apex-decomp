@@ -1,3 +1,4 @@
+// Source Engine game/shared: PlayWeaponSounds implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -33,7 +34,7 @@ static FORCEINLINE void PlayStage(Weapon* w, int i)
 }
 }
 
-// @decomp va=0x141010e30 symbol=PlayWeaponSounds_141010E30 status=matched name=sub_141010e30 subsys=weapons_and_combat
+// @decomp va=0x141010e30 symbol=PlayWeaponSounds_141010E30 status=cleaned name=PlayWeaponSounds subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void PlayWeaponSounds_141010E30(Weapon* w, int stage)
 {
     Play(w, 0);

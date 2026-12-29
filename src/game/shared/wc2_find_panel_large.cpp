@@ -1,3 +1,4 @@
+// Source Engine game/shared: FullscreenViewport::ViewportFindPanel implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -43,7 +44,7 @@ static FORCEINLINE int Find(Tree& tree, const Pair& key)
 }
 }
 
-// @decomp va=0x140a6c510 symbol=ViewportFindPanel_140A6C510 status=matched name=FullscreenViewport::vfunc_5 subsys=weapons_and_combat
+// @decomp va=0x140a6c510 symbol=ViewportFindPanel_140A6C510 status=cleaned name=FullscreenViewport::ViewportFindPanel subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Panel* ViewportFindPanel_140A6C510(Viewport* self, const char* name)
 {
     if (name)

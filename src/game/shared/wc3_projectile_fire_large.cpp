@@ -1,3 +1,4 @@
+// Source Engine game/shared: FireWeaponProjectile implementation.
 #include "tier0/platform.h"
 
 struct RandomStream
@@ -16,7 +17,7 @@ extern "C" RandomStream g_Random_14241D000;
 extern "C" bool Predicted_140FFD790(void*);
 extern "C" void FireProjectile_140FC59C0(void*, void*, void*);
 
-// @decomp va=0x1410115d0 symbol=FireWeaponProjectile_1410115D0 status=matched name=sub_1410115d0 subsys=weapons_and_combat
+// @decomp va=0x1410115d0 symbol=FireWeaponProjectile_1410115D0 status=cleaned name=FireWeaponProjectile subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void FireWeaponProjectile_1410115D0(void* self, void* first, void* second)
 {
     if (!Predicted_140FFD790(self))

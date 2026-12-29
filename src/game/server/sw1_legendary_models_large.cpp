@@ -1,3 +1,4 @@
+// Server set legendary models.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -18,7 +19,7 @@ extern "C" void ReportError_1408DDB70(const char*, ...);
 }
 using namespace LegendaryModels;
 
-// @decomp va=0x140c68bb0 symbol=SetLegendaryModels_140C68BB0 status=matched name=sub_140c68bb0 subsys=server_and_world
+// @decomp va=0x140c68bb0 symbol=SetLegendaryModels_140C68BB0 status=cleaned name=SetLegendaryModels subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetLegendaryModels_140C68BB0(
     const char* weapon, int index, const char* view, const char* world)
 {

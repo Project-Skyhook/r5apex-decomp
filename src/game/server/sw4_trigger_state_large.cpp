@@ -1,3 +1,4 @@
+// Server gravity touch and set teleport target.
 #include "tier0/platform.h"
 
 namespace TriggerState
@@ -36,14 +37,14 @@ extern const char* GetString_140C947A0(void*);
 using namespace TriggerState;
 
 
-// @decomp va=0x140e2b2b0 symbol=GravityTouch_140E2B2B0 status=matched name=sub_140e2b2b0 subsys=server_and_world
+// @decomp va=0x140e2b2b0 symbol=GravityTouch_140E2B2B0 status=cleaned name=GravityTouch subsys=server_and_world
 extern "C" DECOMP_NOINLINE void GravityTouch_140E2B2B0(Entity* self, Entity* other)
 {
     if (other->methods->IsPlayer(other))
         other->gravity = self->methods->GetGravity(self);
 }
 
-// @decomp va=0x140e2ab10 symbol=SetTeleportTarget_140E2AB10 status=matched name=sub_140e2ab10 subsys=server_and_world
+// @decomp va=0x140e2ab10 symbol=SetTeleportTarget_140E2AB10 status=cleaned name=SetTeleportTarget subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetTeleportTarget_140E2AB10(Entity* self, Input* input)
 {
     const char* name = GetString_140C947A0(input->parameter);

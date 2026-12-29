@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: GetAmmoFraction implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ extern "C" int AmmoType_140A5A6A0(Weapon*);
 extern "C" unsigned Capacity_140A5A880(Weapon*, int);
 }
 
-// @decomp va=0x140a612e0 symbol=GetAmmoFraction_140A612E0 status=matched name=sub_140a612e0 subsys=weapons_and_combat
+// @decomp va=0x140a612e0 symbol=GetAmmoFraction_140A612E0 status=cleaned name=GetAmmoFraction subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float GetAmmoFraction_140A612E0(void* context)
 {
     Weapon* result;

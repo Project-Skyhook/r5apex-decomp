@@ -1,3 +1,4 @@
+// Source Engine gameui: HasChild implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -74,7 +75,7 @@ extern "C" void Report_1408DDB70(const char*, ...);
 extern "C" HudElement* CreateHudElement_14098DBA0(ScriptHud*, Panel*);
 }
 
-// @decomp va=0x14098dfb0 symbol=HasChild_14098DFB0 status=matched name=sub_14098dfb0 subsys=hud_and_rui
+// @decomp va=0x14098dfb0 symbol=HasChild_14098DFB0 status=cleaned name=HasChild subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE bool HasChild_14098DFB0(HudElement* element, const char* name)
 {
     return Find(element->panel, name) != nullptr;

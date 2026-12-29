@@ -1,3 +1,4 @@
+// Server destroy point template and destroy player move constraint.
 #include "tier0/platform.h"
 
 namespace
@@ -66,7 +67,7 @@ static FORCEINLINE void Release(byte* self, unsigned flags, size_t size)
 }
 }
 
-// @decomp va=0x140e609b0 symbol=DestroyPointTemplate_140E609B0 status=matched name=CPointTemplate::vfunc_1 subsys=server_and_world
+// @decomp va=0x140e609b0 symbol=DestroyPointTemplate_140E609B0 status=cleaned name=CPointTemplate::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyPointTemplate_140E609B0(byte* self, unsigned flags)
 {
     DestroyOutput_140D0D0C0(self + 0xbd0);
@@ -77,7 +78,7 @@ extern "C" DECOMP_NOINLINE void* DestroyPointTemplate_140E609B0(byte* self, unsi
     return self;
 }
 
-// @decomp va=0x140e60b90 symbol=DestroyPlayerMoveConstraint_140E60B90 status=matched name=CPointPlayerMoveConstraint::vfunc_1 subsys=server_and_world
+// @decomp va=0x140e60b90 symbol=DestroyPlayerMoveConstraint_140E60B90 status=cleaned name=CPointPlayerMoveConstraint::vfunc_1 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* DestroyPlayerMoveConstraint_140E60B90(byte* self, unsigned flags)
 {
     DestroyOutput_140D0D0C0(self + 0xb40);

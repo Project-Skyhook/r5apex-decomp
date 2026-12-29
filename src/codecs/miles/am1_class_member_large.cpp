@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: Miles_GetClassMember implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -28,7 +29,7 @@ extern "C" bool Get_140B373C0(void*, const Value*, Value*);
 extern "C" void Assign_140B1D2D0(Value*, const Value*);
 }
 
-// @decomp va=0x141061380 symbol=Miles_GetClassMember_141061380 status=matched name=sub_141061380 subsys=audio_and_miles
+// @decomp va=0x141061380 symbol=Miles_GetClassMember_141061380 status=cleaned name=Miles_GetClassMember subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE bool Miles_GetClassMember_141061380(Class* cls, const Value* key, Value* result)
 {
     if (!Get_140B373C0(cls->members, key, result))

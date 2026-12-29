@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::MenuItem::OnCursorEntered, vgui::MenuItem::OnCursorExited, vgui::MenuItem::PostKeyModeSet, and 4 more helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -130,20 +131,20 @@ static FORCEINLINE void PostCursorMessage(MenuItem* item, const char* name)
 }
 }
 
-// @decomp va=0x1404bcfa0 symbol=MenuItem_OnCursorEntered_1404BCFA0 status=matched name=vgui::MenuItem::vfunc_108 subsys=vgui_and_input
+// @decomp va=0x1404bcfa0 symbol=MenuItem_OnCursorEntered_1404BCFA0 status=cleaned name=vgui::MenuItem::OnCursorEntered subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void MenuItem_OnCursorEntered_1404BCFA0(MenuItem* item)
 {
     PostCursorMessage(item, "CursorEnteredMenuItem");
 }
 
-// @decomp va=0x1404bd0b0 symbol=MenuItem_OnCursorExited_1404BD0B0 status=matched name=vgui::MenuItem::vfunc_109 subsys=vgui_and_input
+// @decomp va=0x1404bd0b0 symbol=MenuItem_OnCursorExited_1404BD0B0 status=cleaned name=vgui::MenuItem::OnCursorExited subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void MenuItem_OnCursorExited_1404BD0B0(MenuItem* item)
 {
     PostCursorMessage(item, "CursorExitedMenuItem");
 }
 
 
-// @decomp va=0x1404bd810 symbol=MenuItem_PostKeyModeSet_1404BD810 status=matched name=vgui::MenuItem::vfunc_323 subsys=vgui_and_input
+// @decomp va=0x1404bd810 symbol=MenuItem_PostKeyModeSet_1404BD810 status=cleaned name=vgui::MenuItem::PostKeyModeSet subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void MenuItem_PostKeyModeSet_1404BD810(MenuItem* item)
 {
     auto message = new KeyValues("KeyModeSet");
@@ -154,7 +155,7 @@ extern "C" DECOMP_NOINLINE void MenuItem_PostKeyModeSet_1404BD810(MenuItem* item
     methods->PostMessage(vgui, parent, message, sender, 0.0f);
 }
 
-// @decomp va=0x1404b1ab0 symbol=ListPanel_ClearSelection_1404B1AB0 status=matched name=vgui::ListPanel::vfunc_287 subsys=vgui_and_input
+// @decomp va=0x1404b1ab0 symbol=ListPanel_ClearSelection_1404B1AB0 status=cleaned name=vgui::ListPanel::ClearSelection subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ListPanel_ClearSelection_1404B1AB0(ListPanel* panel)
 {
     int previousCount = panel->selectionCount;
@@ -167,7 +168,7 @@ extern "C" DECOMP_NOINLINE void ListPanel_ClearSelection_1404B1AB0(ListPanel* pa
 
 
 
-// @decomp va=0x1404a7cf0 symbol=Frame_DispatchHotkey_1404A7CF0 status=matched name=shared_vfunc_4a7cf0 subsys=vgui_and_input
+// @decomp va=0x1404a7cf0 symbol=Frame_DispatchHotkey_1404A7CF0 status=cleaned name=Frame_DispatchHotkey subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Frame_DispatchHotkey_1404A7CF0(Frame* frame, u16 hotkey)
 {
     auto map = frame->methods->GetHotkeyMap(frame);
@@ -179,14 +180,14 @@ extern "C" DECOMP_NOINLINE void Frame_DispatchHotkey_1404A7CF0(Frame* frame, u16
 }
 
 
-// @decomp va=0x14049e100 symbol=CvarToggleCheckButton_NotifyModified_14049E100 status=matched name=CvarToggleCheckButton::vfunc_326 subsys=vgui_and_input
+// @decomp va=0x14049e100 symbol=CvarToggleCheckButton_NotifyModified_14049E100 status=cleaned name=CvarToggleCheckButton::NotifyModified subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void CvarToggleCheckButton_NotifyModified_14049E100(ToggleButton* button)
 {
     if (button->methods->IsSelected(button) != button->originalValue)
         button->methods->PostAction(button, new KeyValues("ControlModified"));
 }
 
-// @decomp va=0x1404beba0 symbol=MessageBox_PostClose_1404BEBA0 status=matched name=vgui::GuiMessageBox::vfunc_315 subsys=vgui_and_input
+// @decomp va=0x1404beba0 symbol=MessageBox_PostClose_1404BEBA0 status=cleaned name=vgui::GuiMessageBox::MessageBox_PostClose subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void MessageBox_PostClose_1404BEBA0(Frame* panel)
 {
     panel->methods->PostMessage(panel, panel, new KeyValues("Close"), 0.0f);

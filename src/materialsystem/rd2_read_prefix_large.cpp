@@ -1,3 +1,4 @@
+// Source Engine materialsystem: ReadPrefix implementation.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -29,7 +30,7 @@ extern "C" bool Resume_1404425D0(Stream*, size_t&);
 extern "C" bool Continue_14043E2A0(Stream*, size_t&);
 }
 
-// @decomp va=0x140442630 symbol=ReadPrefix_140442630 status=matched name=sub_140442630 subsys=rendering
+// @decomp va=0x140442630 symbol=ReadPrefix_140442630 status=cleaned name=ReadPrefix subsys=rendering
 extern "C" DECOMP_NOINLINE bool ReadPrefix_140442630(Stream* stream, size_t& remaining)
 {
     size_t total = remaining;

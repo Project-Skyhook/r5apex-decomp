@@ -1,3 +1,4 @@
+// Server set player link flags.
 #include <intrin.h>
 namespace LinkFlags
 {
@@ -40,7 +41,7 @@ extern void Update_140DD4B30(Player*);
 }
 using namespace LinkFlags;
 
-// @decomp va=0x140dd4800 symbol=SetPlayerLinkFlags status=matched name=sub_140dd4800 subsys=server_and_world
+// @decomp va=0x140dd4800 symbol=SetPlayerLinkFlags status=cleaned name=SetPlayerLinkFlags subsys=server_and_world
 extern "C" void SetPlayerLinkFlags(Player* self, int enabled)
 {
     self->Set(self->enabled, static_cast<unsigned char>(enabled));

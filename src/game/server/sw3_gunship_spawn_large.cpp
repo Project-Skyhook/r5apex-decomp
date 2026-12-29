@@ -1,3 +1,4 @@
+// Server CNPC_Gunship helper: spawn gunship.
 #include <intrin.h>
 namespace GunshipSpawn
 {
@@ -27,7 +28,7 @@ extern void SetBounds_140CAD950(Ship*, float, float, float);
 }
 using namespace GunshipSpawn;
 
-// @decomp va=0x140d70540 symbol=SpawnGunship status=matched name=CNPC_Gunship::vfunc_23 subsys=server_and_world
+// @decomp va=0x140d70540 symbol=SpawnGunship status=cleaned name=CNPC_Gunship::vfunc_23 subsys=server_and_world
 extern "C" void SpawnGunship(Ship* self)
 {
     self->capabilities |= 0x200984;

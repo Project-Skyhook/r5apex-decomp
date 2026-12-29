@@ -1,3 +1,4 @@
+// Server status effect set new duration.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 // @decomp-ltcg
@@ -187,7 +188,7 @@ struct Effects
 using namespace StatusEffect;
 
 
-// @decomp va=0x140c33c90 symbol=StatusEffect_SetNewDuration_140C33C90 status=matched name=sub_140c33c90 subsys=server_and_world
+// @decomp va=0x140c33c90 symbol=StatusEffect_SetNewDuration_140C33C90 status=cleaned name=StatusEffect_SetNewDuration subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool StatusEffect_SetNewDuration_140C33C90(Entity* entity, u32 id, float duration)
 {
     if (!entity)

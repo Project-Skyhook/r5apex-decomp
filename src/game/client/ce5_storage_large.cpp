@@ -1,4 +1,9 @@
 #include "tier0/platform.h"
+
+// ---------------------------------------------------------------------------
+// Source Engine client entities: AppendVectorSlot, PurgePool.
+// ---------------------------------------------------------------------------
+
 namespace ClientEntityStorage
 {
 struct Vector { float x, y, z; };
@@ -93,7 +98,7 @@ struct VectorStorage
 
 };
 
-// @decomp va=0x140842ea0 symbol=AppendVectorSlot_140842EA0 status=matched name=sub_140842ea0 subsys=client_entities
+// @decomp va=0x140842ea0 symbol=AppendVectorSlot_140842EA0 status=cleaned name=AppendVectorSlot subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 AppendVectorSlot_140842EA0(VectorStorage<Vector>* vector)
 {
     return vector->AddUninitialized();
@@ -113,7 +118,7 @@ struct Pool
 };
 extern "C" Pool g_Pool_1422E8F60;
 
-// @decomp va=0x14084a7a0 symbol=PurgePool_14084A7A0 status=matched name=sub_14084a7a0 subsys=client_entities
+// @decomp va=0x14084a7a0 symbol=PurgePool_14084A7A0 status=cleaned name=PurgePool subsys=client_entities
 extern "C" DECOMP_NOINLINE void PurgePool_14084A7A0()
 {
     if (g_Pool_1422E8F60.m_nMax == 0xffff)

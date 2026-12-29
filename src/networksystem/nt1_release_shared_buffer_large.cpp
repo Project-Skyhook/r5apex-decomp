@@ -1,3 +1,4 @@
+// Source Engine networksystem: ReleaseSharedBuffer and ReleaseBufferStorage implementations.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -57,7 +58,7 @@ static FORCEINLINE void FreeHeapStorage(Buffer* buffer)
 }
 }
 
-// @decomp va=0x1403412b0 symbol=ReleaseSharedBuffer_1403412B0 status=matched name=sub_1403412b0 subsys=network
+// @decomp va=0x1403412b0 symbol=ReleaseSharedBuffer_1403412B0 status=cleaned name=ReleaseSharedBuffer subsys=network
 extern "C" DECOMP_NOINLINE void ReleaseSharedBuffer_1403412B0(Buffer* buffer)
 {
     while (_InterlockedCompareExchange(&buffer->lock, 1, 0) != 0)
@@ -76,7 +77,7 @@ extern "C" DECOMP_NOINLINE void ReleaseSharedBuffer_1403412B0(Buffer* buffer)
     _InterlockedExchange(&buffer->lock, 0);
 }
 
-// @decomp va=0x1403410e0 symbol=ReleaseBufferStorage_1403410E0 status=matched name=sub_1403410e0 subsys=network
+// @decomp va=0x1403410e0 symbol=ReleaseBufferStorage_1403410E0 status=cleaned name=ReleaseBufferStorage subsys=network
 extern "C" DECOMP_NOINLINE void ReleaseBufferStorage_1403410E0(Buffer* buffer)
 {
     while (_InterlockedCompareExchange(&buffer->lock, 1, 0) != 0)

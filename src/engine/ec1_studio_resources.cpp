@@ -1,3 +1,4 @@
+// Source Engine engine: CStudioVCollide::deleting_destructor, CStudioPhysicsGeoms::deleting_destructor, and CStudioHWDataRef::DestroyStudioHardwareRef helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -39,7 +40,7 @@ struct StudioHardwareRef
 };
 }
 
-// @decomp va=0x1401e3730 symbol=DestroyStudioCollision_1401E3730 status=matched name=CStudioVCollide::deleting_destructor subsys=engine_core
+// @decomp va=0x1401e3730 symbol=DestroyStudioCollision_1401E3730 status=cleaned name=CStudioVCollide::deleting_destructor subsys=engine_core
 extern "C" DECOMP_NOINLINE void* DestroyStudioCollision_1401E3730(StudioCollide* object, unsigned flags)
 {
     object->methods = g_CollideMethods_141324AD8;
@@ -50,7 +51,7 @@ extern "C" DECOMP_NOINLINE void* DestroyStudioCollision_1401E3730(StudioCollide*
     return object;
 }
 
-// @decomp va=0x1401e3790 symbol=DestroyStudioGeometries_1401E3790 status=matched name=CStudioPhysicsGeoms::deleting_destructor subsys=engine_core
+// @decomp va=0x1401e3790 symbol=DestroyStudioGeometries_1401E3790 status=cleaned name=CStudioPhysicsGeoms::deleting_destructor subsys=engine_core
 extern "C" DECOMP_NOINLINE void* DestroyStudioGeometries_1401E3790(StudioGeometry* object, unsigned flags)
 {
     object->methods = g_PhysicsGeometryMethods_141324D30;
@@ -61,7 +62,7 @@ extern "C" DECOMP_NOINLINE void* DestroyStudioGeometries_1401E3790(StudioGeometr
     return object;
 }
 
-// @decomp va=0x1401e3930 symbol=DestroyStudioHardwareRef_1401E3930 status=matched name=CStudioHWDataRef::vfunc_0 subsys=engine_core
+// @decomp va=0x1401e3930 symbol=DestroyStudioHardwareRef_1401E3930 status=cleaned name=CStudioHWDataRef::DestroyStudioHardwareRef subsys=engine_core
 extern "C" DECOMP_NOINLINE void* DestroyStudioHardwareRef_1401E3930(StudioHardwareRef* object, unsigned flags)
 {
     object->methods = g_StudioHardwareMethods_141324A60;

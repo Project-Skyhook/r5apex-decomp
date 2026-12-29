@@ -1,3 +1,4 @@
+// Source Engine materialsystem: CMaterialSystem::ReloadMaterialRenderState, CMaterialSystem::ReleaseMaterialRenderState, CMaterialSystem::ReloadResidentMaterials, and CMaterialSystem::PurgeUnusedMaterials helpers.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -125,7 +126,7 @@ FORCEINLINE u16 NextTexture(TextureTree* tree, u16 index)
 }
 }
 
-// @decomp va=0x1403c00d0 symbol=ReloadMaterialRenderState_1403C00D0 status=matched name=CMaterialSystem::vfunc_94 subsys=rendering
+// @decomp va=0x1403c00d0 symbol=ReloadMaterialRenderState_1403C00D0 status=cleaned name=CMaterialSystem::ReloadMaterialRenderState subsys=rendering
 extern "C" DECOMP_NOINLINE void ReloadMaterialRenderState_1403C00D0(MaterialSystem* self)
 {
     auto* reset = g_pfnReserve_14C1DF318(IssueQueuedCall_14026AA50, sizeof(&ResetDrawState_14041AAF0), sizeof(&ResetDrawState_14041AAF0) - 1);
@@ -147,7 +148,7 @@ extern "C" DECOMP_NOINLINE void ReloadMaterialRenderState_1403C00D0(MaterialSyst
     Commit_1403DF1B0(sizeof(ModeCommand));
 }
 
-// @decomp va=0x1403c02a0 symbol=ReleaseMaterialRenderState_1403C02A0 status=matched name=CMaterialSystem::vfunc_95 subsys=rendering
+// @decomp va=0x1403c02a0 symbol=ReleaseMaterialRenderState_1403C02A0 status=cleaned name=CMaterialSystem::ReleaseMaterialRenderState subsys=rendering
 extern "C" DECOMP_NOINLINE void ReleaseMaterialRenderState_1403C02A0(MaterialSystem* self)
 {
     auto* tree = &self->textures;
@@ -172,7 +173,7 @@ extern "C" DECOMP_NOINLINE void ReleaseMaterialRenderState_1403C02A0(MaterialSys
     RefreshRenderTargets_1403E63F0();
 }
 
-// @decomp va=0x1403c09f0 symbol=ReloadResidentMaterials_1403C09F0 status=matched name=CMaterialSystem::vfunc_98 subsys=rendering
+// @decomp va=0x1403c09f0 symbol=ReloadResidentMaterials_1403C09F0 status=cleaned name=CMaterialSystem::ReloadResidentMaterials subsys=rendering
 extern "C" DECOMP_NOINLINE void ReloadResidentMaterials_1403C09F0(MaterialSystem* self, void (*prepare)())
 {
     auto* tree = &self->textures;
@@ -204,7 +205,7 @@ FORCEINLINE void* operator new[](size_t bytes, MaterialSnapshotAllocation) noexc
     return reinterpret_cast<void* (*)(Allocator*, size_t)>(allocator->methods[1])(allocator, bytes);
 }
 
-// @decomp va=0x1403c04c0 symbol=PurgeUnusedMaterials_1403C04C0 status=matched name=CMaterialSystem::vfunc_96 subsys=rendering
+// @decomp va=0x1403c04c0 symbol=PurgeUnusedMaterials_1403C04C0 status=cleaned name=CMaterialSystem::PurgeUnusedMaterials subsys=rendering
 extern "C" DECOMP_NOINLINE void PurgeUnusedMaterials_1403C04C0(MaterialSystem* self)
 {
     auto* tree = &self->textures;

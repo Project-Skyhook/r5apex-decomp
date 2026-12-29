@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <string.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SpawnClientBrush.
+// ---------------------------------------------------------------------------
+
 namespace ClientBrush
 {
 struct Data { const char *text,*current,*next; };
@@ -86,7 +90,7 @@ static FORCEINLINE void ParseModel(Brush *self, const char *text)
     }
 }
 
-// @decomp va=0x140637f00 symbol=SpawnClientBrush_140637F00 status=matched name=sub_140637f00 subsys=client_entities
+// @decomp va=0x140637f00 symbol=SpawnClientBrush_140637F00 status=cleaned name=SpawnClientBrush subsys=client_entities
 extern "C" const char *SpawnClientBrush_140637F00(Data *data)
 {
     ++g_Creating_14D4138EC;

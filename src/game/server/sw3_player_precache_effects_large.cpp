@@ -1,3 +1,4 @@
+// Server CPlayer player precache effects.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ extern "C" StringTable* g_Effects_14D4ECBF8;
 extern "C" StringTable* g_Impacts_14D4EC398;
 }
 
-// @decomp va=0x140dc1850 symbol=Player_PrecacheEffects_140DC1850 status=matched name=CPlayer::vfunc_24 subsys=server_and_world
+// @decomp va=0x140dc1850 symbol=Player_PrecacheEffects_140DC1850 status=cleaned name=CPlayer::vfunc_24 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Player_PrecacheEffects_140DC1850(Player* __restrict player)
 {
     if (!g_PrecacheEnabled_14D4E6F1B)

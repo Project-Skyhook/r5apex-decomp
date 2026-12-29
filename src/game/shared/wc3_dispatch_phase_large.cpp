@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
+// Source Engine game/shared: DispatchByPhase implementation.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -175,7 +176,7 @@ static FORCEINLINE u8* Resolve(const u32& handle)
     return entry.serial == (handle >> 16) ? entry.entity : nullptr;
 }
 
-// @decomp va=0x14103eab0 symbol=DispatchByPhase_14103EAB0 status=matched name=sub_14103eab0 subsys=weapons_and_combat
+// @decomp va=0x14103eab0 symbol=DispatchByPhase_14103EAB0 status=cleaned name=DispatchByPhase subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float DispatchByPhase_14103EAB0(u8* self, const char* name)
 {
     u8* source = self;

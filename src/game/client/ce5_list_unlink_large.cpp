@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClientList_Unlink.
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Node {
     void* object;
@@ -14,7 +18,7 @@ struct ClientList {
 }
 extern "C" ClientList g_ClientList_142315370;
 
-// @decomp va=0x14084b7a0 symbol=ClientList_Unlink_84b7a0 status=matched name=sub_14084b7a0 subsys=client_entities
+// @decomp va=0x14084b7a0 symbol=ClientList_Unlink_84b7a0 status=cleaned name=ClientList_Unlink subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClientList_Unlink_84b7a0(void*, u16 index)
 {
     auto& list = g_ClientList_142315370;

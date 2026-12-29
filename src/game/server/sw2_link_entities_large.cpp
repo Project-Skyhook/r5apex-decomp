@@ -1,3 +1,4 @@
+// Server link entities.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -35,7 +36,7 @@ static FORCEINLINE void Append(unsigned& first, Entity* target)
 }
 }
 
-// @decomp va=0x140d0a240 symbol=LinkEntities_140D0A240 status=matched name=sub_140d0a240 subsys=server_and_world
+// @decomp va=0x140d0a240 symbol=LinkEntities_140D0A240 status=cleaned name=LinkEntities subsys=server_and_world
 extern "C" DECOMP_NOINLINE void LinkEntities_140D0A240(Entity* self, Entity* other)
 {
     if (IsLinked_140B61670(self, other))

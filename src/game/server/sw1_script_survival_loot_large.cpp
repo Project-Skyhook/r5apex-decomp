@@ -1,3 +1,4 @@
+// Server script loot nearby pos and script loot nearby player.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -15,7 +16,7 @@ static FORCEINLINE int ArgCount(VM* vm)
 }
 }
 
-// @decomp va=0x140c7fae0 symbol=ScriptLootNearbyPos_140C7FAE0 status=matched name=sub_140c7fae0 subsys=server_and_world
+// @decomp va=0x140c7fae0 symbol=ScriptLootNearbyPos_140C7FAE0 status=cleaned name=ScriptLootNearbyPos subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptLootNearbyPos_140C7FAE0(VM* vm)
 {
     int result;
@@ -34,7 +35,7 @@ extern "C" DECOMP_NOINLINE int ScriptLootNearbyPos_140C7FAE0(VM* vm)
     return Finish(vm, result);
 }
 
-// @decomp va=0x140c7fb70 symbol=ScriptLootNearbyPlayer_140C7FB70 status=matched name=sub_140c7fb70 subsys=server_and_world
+// @decomp va=0x140c7fb70 symbol=ScriptLootNearbyPlayer_140C7FB70 status=cleaned name=ScriptLootNearbyPlayer subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptLootNearbyPlayer_140C7FB70(VM* vm)
 {
     int result;

@@ -4,6 +4,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ViewModelPoses.
+// ---------------------------------------------------------------------------
+
 namespace ViewModelPoses
 {
 struct Header { byte pad[0x134]; int count; };
@@ -94,7 +98,7 @@ static FORCEINLINE void *Resolve(unsigned value)
     return entry.serial == value >> 16 ? entry.entity : nullptr;
 }
 
-// @decomp va=0x140628f20 symbol=ViewModelPoses_140628F20 status=matched name=sub_140628f20 subsys=client_entities
+// @decomp va=0x140628f20 symbol=ViewModelPoses_140628F20 status=cleaned name=ViewModelPoses subsys=client_entities
 extern "C" void ViewModelPoses_140628F20(ViewModel *self,Player *player)
 {
     Studio *studio = self->GetStudio();

@@ -1,3 +1,4 @@
+// Server get data desc map.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -57,7 +58,7 @@ struct Registration
 }
 using namespace EntityFields_140DEEA80;
 
-// @decomp va=0x140deea80 symbol=GetDataDescMap_140DEEA80 status=matched name=sub_140deea80 subsys=server_and_world
+// @decomp va=0x140deea80 symbol=GetDataDescMap_140DEEA80 status=cleaned name=GetDataDescMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetDataDescMap_140DEEA80(void* entity)
 {
     static Registration registration;

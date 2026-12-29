@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: OnGameMenuPanelClosed.
+// ---------------------------------------------------------------------------
+
 namespace {
 using PanelHandle = int64;
 constexpr PanelHandle InvalidPanel = -1;
@@ -79,7 +83,7 @@ static FORCEINLINE T* ResolvePanel(PanelHandle handle) {
 }
 }
 
-// @decomp va=0x14092b380 symbol=OnGameMenuPanelClosed status=matched name=sub_14092b380 subsys=client_entities
+// @decomp va=0x14092b380 symbol=OnGameMenuPanelClosed status=cleaned name=OnGameMenuPanelClosed subsys=client_entities
 extern "C" void OnGameMenuPanelClosed(GameUI* ui, int reason, int panel) {
     ui->handles[panel] = InvalidPanel;
     if (!ui->closing && reason > 2) {

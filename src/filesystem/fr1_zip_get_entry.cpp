@@ -1,3 +1,4 @@
+// Source Engine filesystem: CZip::vfunc_4 (Zip_GetEntry) implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>
@@ -96,7 +97,7 @@ FORCEINLINE void FreeEntry(Entry& entry)
 }
 }
 
-// @decomp va=0x140392140 symbol=Zip_GetEntry_140392140 status=matched name=CZip::vfunc_4 subsys=files_and_rpak
+// @decomp va=0x140392140 symbol=Zip_GetEntry_140392140 status=cleaned name=CZip::vfunc_4 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Zip_GetEntry_140392140(Zip* zip, const char* name, bool asText, ZipOutput* out)
 {
     char path[512];

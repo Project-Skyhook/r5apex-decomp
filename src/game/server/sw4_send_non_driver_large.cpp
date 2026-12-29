@@ -1,3 +1,4 @@
+// Server send init dt vehicle non driver exclusive.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -168,7 +169,7 @@ extern "C" Table SendTable_1427ADFB0;
 }
 using namespace Send_DT_VehicleNonDriverExclusive;
 
-// @decomp va=0x140e39e70 symbol=SendInit_DT_VehicleNonDriverExclusive status=matched name=sub_140e39e70 subsys=server_and_world
+// @decomp va=0x140e39e70 symbol=SendInit_DT_VehicleNonDriverExclusive status=cleaned name=SendInit_DT_VehicleNonDriverExclusive subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_VehicleNonDriverExclusive()
 {
     static Property props[] = {

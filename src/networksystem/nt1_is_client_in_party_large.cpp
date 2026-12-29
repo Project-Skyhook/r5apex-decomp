@@ -1,3 +1,4 @@
+// Source Engine networksystem: CVEngineServer::vfunc_110 (IsClientInParty) implementation.
 #include "tier0/platform.h"
 #include <stdlib.h>
 
@@ -29,7 +30,7 @@ extern "C" UserInfoEntry* FindKey_1404744E0(void*, const char*, bool);
 extern "C" const char* GetClientPartySub_140308240(const void*);
 }
 
-// @decomp va=0x1403158a0 symbol=IsClientInParty_1403158A0 status=matched name=CVEngineServer::vfunc_110 subsys=network
+// @decomp va=0x1403158a0 symbol=IsClientInParty_1403158A0 status=cleaned name=CVEngineServer::vfunc_110 subsys=network
 extern "C" DECOMP_NOINLINE bool IsClientInParty_1403158A0(void*, int slot)
 {
     const ptrdiff_t offset = static_cast<ptrdiff_t>(slot) * sizeof(Client);

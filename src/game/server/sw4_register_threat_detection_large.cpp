@@ -1,3 +1,4 @@
+// Server threat detection registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -53,7 +54,7 @@ extern "C" void Callback_140E5D790();
 extern "C" void Callback_140E5D7D0();
 extern "C" void Callback_140E5D980();
 
-// @decomp va=0x140e23af0 symbol=RegisterThreatDetection_140E23AF0 status=matched name=sub_140e23af0 subsys=server_and_world
+// @decomp va=0x140e23af0 symbol=RegisterThreatDetection_140E23AF0 status=cleaned name=RegisterThreatDetection subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterThreatDetection_140E23AF0()
 {
     using namespace ThreatDetectionScript;

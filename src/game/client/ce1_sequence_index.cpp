@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ResolveSequenceIndex.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Renderable
@@ -38,7 +42,7 @@ FORCEINLINE void EnsureStudioHeader(ClientAnimating* entity)
 }
 
 
-// @decomp va=0x1405f9d40 symbol=ResolveSequenceIndex_1405F9D40 status=matched name=sub_1405f9d40 subsys=client_entities
+// @decomp va=0x1405f9d40 symbol=ResolveSequenceIndex_1405F9D40 status=cleaned name=ResolveSequenceIndex subsys=client_entities
 extern "C" DECOMP_NOINLINE int ResolveSequenceIndex_1405F9D40(ClientAnimating* entity, int group, int sequence, SequenceCount count)
 {
     EnsureStudioHeader(entity);

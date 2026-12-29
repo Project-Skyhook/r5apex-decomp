@@ -1,3 +1,4 @@
+// Source Engine particles: NewArray implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -56,7 +57,7 @@ static FORCEINLINE void InitArray(Array* values, int context, int count)
     Resize_140B241F0(values, count, empty);
 }
 
-// @decomp va=0x140b1d460 symbol=NewArray_140B1D460 status=matched name=sub_140b1d460 subsys=particles
+// @decomp va=0x140b1d460 symbol=NewArray_140B1D460 status=cleaned name=NewArray subsys=particles
 extern "C" DECOMP_NOINLINE SQArray* NewArray_140B1D460(State* state, int count)
 {
     Bytes_14D4F3900[state->context] += sizeof(SQArray);

@@ -1,3 +1,4 @@
+// Server send init dt player resource.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -141,7 +142,7 @@ extern "C" Table SendTable_1427A13E0;
 }
 using namespace Send_DT_PlayerResource;
 
-// @decomp va=0x140de8d70 symbol=SendInit_DT_PlayerResource status=matched name=sub_140de8d70 subsys=server_and_world
+// @decomp va=0x140de8d70 symbol=SendInit_DT_PlayerResource status=cleaned name=SendInit_DT_PlayerResource subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_PlayerResource()
 {
     static Property props[] = {

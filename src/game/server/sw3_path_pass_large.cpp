@@ -1,3 +1,4 @@
+// Server path track input pass and forward pass.
 namespace ServerOutputs
 {
 struct Variant
@@ -29,14 +30,14 @@ extern void Fire_140D0D140(Output*, Variant, Entity*, Entity*, float);
 }
 using namespace ServerOutputs;
 
-// @decomp va=0x140d76810 symbol=PathTrackInputPass status=matched name=sub_140d76810 subsys=server_and_world
+// @decomp va=0x140d76810 symbol=PathTrackInputPass status=cleaned name=PathTrackInputPass subsys=server_and_world
 extern "C" void PathTrackInputPass(Entity* self, const Input& input)
 {
     Variant value;
     Fire_140D0D140(&self->onPass, value, input.activator, self, 0.0f);
 }
 
-// @decomp va=0x140d74a20 symbol=ForwardPass status=matched name=sub_140d74a20 subsys=server_and_world
+// @decomp va=0x140d74a20 symbol=ForwardPass status=cleaned name=ForwardPass subsys=server_and_world
 extern "C" void ForwardPass(Entity* self, const Input& input)
 {
     Variant value;

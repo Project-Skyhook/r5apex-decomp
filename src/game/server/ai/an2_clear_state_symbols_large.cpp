@@ -1,3 +1,4 @@
+// Server AI clear state symbols.
 #include "tier0/platform.h"
 
 namespace
@@ -43,7 +44,7 @@ extern "C" u16 g_Symbol_142371A5A;
 extern "C" u16 g_Symbol_142371A60;
 }
 
-// @decomp va=0x140ec0830 symbol=ClearStateSymbols_140EC0830 status=matched name=sub_140ec0830 subsys=ai_and_nav
+// @decomp va=0x140ec0830 symbol=ClearStateSymbols_140EC0830 status=cleaned name=ClearStateSymbols subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ClearStateSymbols_140EC0830(NPC* npc)
 {
     npc->mode = 0;

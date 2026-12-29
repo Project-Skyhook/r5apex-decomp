@@ -4,6 +4,9 @@
 #include "tier0/platform.h"
 #include <algorithm>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: std::_Partition_by_median_guess_unchecked<ClientRecordSort::ElemB0>.
+// ---------------------------------------------------------------------------
 
 namespace ClientRecordSort
 {
@@ -121,4 +124,4 @@ using Less = bool (*)(const ElemB0&, const ElemB0&);
 }
 using namespace ClientRecordSort;
 template std::pair<ElemB0*, ElemB0*> std::_Partition_by_median_guess_unchecked(ElemB0*, ElemB0*, Less);
-// @decomp va=0x1407b54c0 symbol=??$_Partition_by_median_guess_unchecked@PEAUElemB0@ClientRecordSort@@P6A_NAEBU12@0@Z@std@@YA?AU?$pair@PEAUElemB0@ClientRecordSort@@PEAU12@@0@PEAUElemB0@ClientRecordSort@@0P6A_NAEBU23@1@Z@Z status=matched name=sub_1407b54c0 subsys=client_entities
+// @decomp va=0x1407b54c0 symbol=??$_Partition_by_median_guess_unchecked@PEAUElemB0@ClientRecordSort@@P6A_NAEBU12@0@Z@std@@YA?AU?$pair@PEAUElemB0@ClientRecordSort@@PEAU12@@0@PEAUElemB0@ClientRecordSort@@0P6A_NAEBU23@1@Z@Z status=cleaned name=std::_Partition_by_median_guess_unchecked<ClientRecordSort::ElemB0> subsys=client_entities

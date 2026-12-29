@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: CTurret::SpawnTurret implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -63,7 +64,7 @@ extern "C" void SetModel_140B61AB0(byte*, const char*);
 extern "C" void SetupTurret_140FBCFC0(byte*);
 extern "C" void TurretThink_140FBCE30(byte*);
 
-// @decomp va=0x140fbccb0 symbol=SpawnTurret_140FBCCB0 status=matched name=CTurret::vfunc_23 subsys=weapons_and_combat
+// @decomp va=0x140fbccb0 symbol=SpawnTurret_140FBCCB0 status=cleaned name=CTurret::SpawnTurret subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SpawnTurret_140FBCCB0(byte* self)
 {
     const char* name = Field<const char*>(self, 0x5960);

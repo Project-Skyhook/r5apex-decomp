@@ -1,3 +1,4 @@
+// Source Engine filesystem: PointerVector_Remove implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -13,7 +14,7 @@ struct PointerVector
 extern "C" void MoveMemory_14119E100(void*, const void*, size_t);
 }
 
-// @decomp va=0x14038d5c0 symbol=PointerVector_Remove_14038D5C0 status=matched name=sub_14038d5c0 subsys=files_and_rpak
+// @decomp va=0x14038d5c0 symbol=PointerVector_Remove_14038D5C0 status=cleaned name=PointerVector_Remove subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void PointerVector_Remove_14038D5C0(PointerVector* vector, int index)
 {
     const ptrdiff_t item = index;

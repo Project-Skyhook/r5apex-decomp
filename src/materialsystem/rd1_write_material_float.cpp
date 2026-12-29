@@ -1,3 +1,4 @@
+// Source Engine materialsystem: WriteMaterialFloat implementation.
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 #include <cstring>
@@ -27,7 +28,7 @@ FORCEINLINE Allocator* GetAllocator()
 }
 }
 
-// @decomp va=0x1403db930 symbol=WriteMaterialFloat_1403DB930 status=matched name=sub_1403db930 subsys=rendering
+// @decomp va=0x1403db930 symbol=WriteMaterialFloat_1403DB930 status=cleaned name=WriteMaterialFloat subsys=rendering
 extern "C" DECOMP_NOINLINE unsigned WriteMaterialFloat_1403DB930(void*, Format* format, void* output, float value)
 {
     const __m128 splat = _mm_set1_ps(value);

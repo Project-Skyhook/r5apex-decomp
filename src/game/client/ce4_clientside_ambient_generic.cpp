@@ -1,6 +1,10 @@
 // @decomp-ltcg
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CreateClientSideAmbientGeneric.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vector
@@ -104,7 +108,7 @@ static DECOMP_NOINLINE int AppendAmbient_140698AE0(void*, Ambient* const* value)
 }
 extern "C" void ReportError_1408DDB70(const char*, ...);
 
-// @decomp va=0x140771aa0 symbol=CreateClientSideAmbientGeneric_140771AA0 status=matched name=sub_140771aa0 subsys=client_entities
+// @decomp va=0x140771aa0 symbol=CreateClientSideAmbientGeneric_140771AA0 status=cleaned name=CreateClientSideAmbientGeneric subsys=client_entities
 extern "C" DECOMP_NOINLINE Ambient* CreateClientSideAmbientGeneric_140771AA0(const Vector& origin, const char* soundName, float radius)
 {
     const Vector position = origin;

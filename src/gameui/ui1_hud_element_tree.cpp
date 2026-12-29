@@ -1,3 +1,4 @@
+// Source Engine gameui: RemoveHudElement and RemoveAllHudElements implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -54,7 +55,7 @@ static FORCEINLINE int DeleteElement(ScriptHud* hud, HudElement* element)
 }
 }
 
-// @decomp va=0x14098e480 symbol=RemoveHudElement_14098E480 status=matched name=sub_14098e480 subsys=hud_and_rui
+// @decomp va=0x14098e480 symbol=RemoveHudElement_14098E480 status=cleaned name=RemoveHudElement subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void RemoveHudElement_14098E480(ScriptHud* hud, HudElement* element)
 {
     int index = DeleteElement(hud, element);
@@ -66,7 +67,7 @@ extern "C" DECOMP_NOINLINE void RemoveHudElement_14098E480(ScriptHud* hud, HudEl
     }
 }
 
-// @decomp va=0x14098e560 symbol=RemoveAllHudElements_14098E560 status=matched name=sub_14098e560 subsys=hud_and_rui
+// @decomp va=0x14098e560 symbol=RemoveAllHudElements_14098E560 status=cleaned name=RemoveAllHudElements subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void RemoveAllHudElements_14098E560(ScriptHud* hud)
 {
     while (hud->count)

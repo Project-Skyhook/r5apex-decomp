@@ -1,3 +1,4 @@
+// Source Engine engine: Movie_ReleaseResources implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -50,7 +51,7 @@ static FORCEINLINE void ClearTexture(Texture*& texture)
 }
 }
 
-// @decomp va=0x1402aebf0 symbol=Movie_ReleaseResources status=matched name=sub_1402aebf0 subsys=engine_core
+// @decomp va=0x1402aebf0 symbol=Movie_ReleaseResources status=cleaned name=Movie_ReleaseResources subsys=engine_core
 extern "C" DECOMP_NOINLINE void Movie_ReleaseResources(MovieResources* movie)
 {
     if (movie->material && g_MaterialSystem_14D40B378)

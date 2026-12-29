@@ -1,3 +1,4 @@
+// Server send init dt status effect plugin.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -154,7 +155,7 @@ extern "C" Table SendTable_1423930A0;
 }
 using namespace Send_DT_StatusEffectPlugin;
 
-// @decomp va=0x140c37330 symbol=SendInit_DT_StatusEffectPlugin status=matched name=sub_140c37330 subsys=server_and_world
+// @decomp va=0x140c37330 symbol=SendInit_DT_StatusEffectPlugin status=cleaned name=SendInit_DT_StatusEffectPlugin subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_StatusEffectPlugin()
 {
     static Property props[] = {

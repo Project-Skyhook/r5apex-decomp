@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DrawIcon.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Icon
@@ -35,7 +39,7 @@ struct Surface
 extern "C" Surface* g_Surface_14D40B3B0;
 }
 
-// @decomp va=0x1406f1580 symbol=DrawIcon_1406F1580 status=matched name=sub_1406f1580 subsys=client_entities
+// @decomp va=0x1406f1580 symbol=DrawIcon_1406F1580 status=cleaned name=DrawIcon subsys=client_entities
 extern "C" DECOMP_NOINLINE void DrawIcon_1406F1580(const Icon* icon, int x, int y, int w, int h, const unsigned& color)
 {
     if (icon->useFont)

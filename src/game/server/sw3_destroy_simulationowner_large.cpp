@@ -1,3 +1,4 @@
+// Server destroy simulation owner.
 #include "tier0/platform.h"
 
 namespace
@@ -57,7 +58,7 @@ extern "C" __declspec(dllimport) void DeleteCriticalSection(void*);
 extern "C" void DestroyBase_140EB8230(void*);
 }
 
-// @decomp va=0x140d85af0 symbol=DestroySimulationOwner_140D85AF0 status=matched name=sub_140d85af0 subsys=server_and_world
+// @decomp va=0x140d85af0 symbol=DestroySimulationOwner_140D85AF0 status=cleaned name=DestroySimulationOwner subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroySimulationOwner_140D85AF0(SimulationOwner* self)
 {
     DestroyOutput_140D0D0C0(reinterpret_cast<byte*>(self) + 0x6718);

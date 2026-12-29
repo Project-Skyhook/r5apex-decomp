@@ -1,3 +1,4 @@
+// Server AI set NPC navigation state.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -35,7 +36,7 @@ static FORCEINLINE void SetFlags(NPC* self, unsigned before, unsigned after)
     }
 }
 
-// @decomp va=0x140ec1230 symbol=SetNPCNavigationState status=matched subsys=ai_and_nav
+// @decomp va=0x140ec1230 symbol=SetNPCNavigationState status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetNPCNavigationState(NPC* self, bool moving)
 {
     const unsigned flags = self->flags;

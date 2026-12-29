@@ -1,3 +1,4 @@
+// Source Engine networksystem: Atan2Turns implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -10,7 +11,7 @@ extern "C" const __m128d C15_1415BDE20, C13_1415BD6C0, C11_1415BDE90, C9_1415BD8
 extern "C" const __m128d C7_1415BDEA0, C5_1415BD8A0, C3_1415BDEC0, C1_1415BD8D0;
 }
 
-// @decomp va=0x1402fe780 symbol=Atan2Turns_1402FE780 status=matched name=sub_1402fe780 subsys=network
+// @decomp va=0x1402fe780 symbol=Atan2Turns_1402FE780 status=cleaned name=Atan2Turns subsys=network
 extern "C" DECOMP_NOINLINE __m128 Atan2Turns_1402FE780(const float* input)
 {
     __m128 y = _mm_loadu_ps(input);

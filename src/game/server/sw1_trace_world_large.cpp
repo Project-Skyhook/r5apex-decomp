@@ -1,3 +1,4 @@
+// Server script trace world.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "vscript/script_instance.h"
@@ -102,7 +103,7 @@ extern "C" void NewStruct_141063280(VM*, int);
 extern "C" void PushTrace_140C488F0(VM*, Trace*);
 }
 
-// @decomp va=0x140c7d940 symbol=Script_TraceWorld_140C7D940 status=matched name=sub_140c7d940 subsys=server_and_world
+// @decomp va=0x140c7d940 symbol=Script_TraceWorld_140C7D940 status=cleaned name=Script_TraceWorld subsys=server_and_world
 extern "C" DECOMP_NOINLINE int Script_TraceWorld_140C7D940(VM* vm)
 {
     Vector* start = VectorArg(vm->args[1]);

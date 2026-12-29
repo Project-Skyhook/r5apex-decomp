@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Source Engine engine: CloneNestedPropertyTables implementation.
 #include <intrin.h>
 #include <new>
 #include "tier0/platform.h"
@@ -125,7 +126,7 @@ static FORCEINLINE PropertyTable* CloneTable(const PropertyTable* source)
 }
 }
 
-// @decomp va=0x14021a850 symbol=CloneNestedPropertyTables_14021A850 status=matched name=sub_14021a850 subsys=engine_core
+// @decomp va=0x14021a850 symbol=CloneNestedPropertyTables_14021A850 status=cleaned name=CloneNestedPropertyTables subsys=engine_core
 extern "C" DECOMP_NOINLINE int CloneNestedPropertyTables_14021A850(PropertyTable* table, int index)
 {
     table->data.layout.index = index;

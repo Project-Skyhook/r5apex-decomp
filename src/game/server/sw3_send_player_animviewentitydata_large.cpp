@@ -1,3 +1,4 @@
+// Server send init dt player anim view entity data.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -141,7 +142,7 @@ extern "C" Table SendTable_1427AB940;
 }
 using namespace Send_DT_Player_AnimViewEntityData;
 
-// @decomp va=0x140dcaee0 symbol=SendInit_DT_Player_AnimViewEntityData status=matched name=sub_140dcaee0 subsys=server_and_world
+// @decomp va=0x140dcaee0 symbol=SendInit_DT_Player_AnimViewEntityData status=cleaned name=SendInit_DT_Player_AnimViewEntityData subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_Player_AnimViewEntityData()
 {
     static Property props[] = {

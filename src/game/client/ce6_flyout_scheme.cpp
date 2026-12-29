@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: BaseModUI::FlyoutMenu::vfunc_94 (FlyoutMenu_ApplySchemeSettings).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Panel
@@ -87,7 +91,7 @@ static FORCEINLINE void RefreshButtonPositions(Panel* panel)
 }
 }
 
-// @decomp va=0x14093c0c0 symbol=FlyoutMenu_ApplySchemeSettings status=matched name=BaseModUI::FlyoutMenu::vfunc_94 subsys=client_entities
+// @decomp va=0x14093c0c0 symbol=FlyoutMenu_ApplySchemeSettings status=cleaned name=BaseModUI::FlyoutMenu::vfunc_94 subsys=client_entities
 extern "C" DECOMP_NOINLINE void FlyoutMenu_ApplySchemeSettings(Panel* panel, const void* scheme)
 {
     if (scheme)

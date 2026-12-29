@@ -1,3 +1,4 @@
+// Source Engine particles: UnlinkNode implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -19,7 +20,7 @@ struct LinkList
 extern "C" LinkList* g_Lists_169587418;
 }
 
-// @decomp va=0x140f6a260 symbol=UnlinkNode_140F6A260 status=matched name=sub_140f6a260 subsys=particles
+// @decomp va=0x140f6a260 symbol=UnlinkNode_140F6A260 status=cleaned name=UnlinkNode subsys=particles
 extern "C" DECOMP_NOINLINE void UnlinkNode_140F6A260(Link* node)
 {
     if (node->next)

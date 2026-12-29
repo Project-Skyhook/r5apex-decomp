@@ -1,3 +1,4 @@
+// Source Engine engine: Host_ShouldRun implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -18,7 +19,7 @@ extern "C" int g_HostFrame_14B37D06C;
 extern "C" int g_LastHostFrame_1427D7C8C;
 }
 
-// @decomp va=0x140230f50 symbol=HostShouldRun_140230F50 status=matched name=Host_ShouldRun subsys=engine_core
+// @decomp va=0x140230f50 symbol=HostShouldRun_140230F50 status=cleaned name=Host_ShouldRun subsys=engine_core
 extern "C" DECOMP_NOINLINE bool HostShouldRun_140230F50()
 {
     if (!g_FrameControl_14173E938->value)

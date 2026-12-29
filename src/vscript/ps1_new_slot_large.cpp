@@ -1,3 +1,4 @@
+// Source Engine vscript: SQVM::NewSlot implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -116,7 +117,7 @@ extern "C" void ToString_14109AED0(VM*, const Object&, ObjectPtr&);
 extern "C" void Insert_140B37490(RefCounted*, const Object&, const Object&);
 }
 
-// @decomp va=0x1410a21c0 symbol=NewSlot_1410A21C0 status=matched name=SQVM::NewSlot subsys=squirrel_vm
+// @decomp va=0x1410a21c0 symbol=NewSlot_1410A21C0 status=cleaned name=SQVM::NewSlot subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool NewSlot_1410A21C0(VM* vm, Object& self, const Object& key, const Object& value, bool isStatic)
 {
     if (key.type == 0x01000001)

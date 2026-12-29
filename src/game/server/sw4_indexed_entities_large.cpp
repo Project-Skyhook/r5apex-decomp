@@ -1,3 +1,4 @@
+// Server apply indexed entity.
 #include "vscript/script_instance.h"
 using namespace ScriptBinding;
 
@@ -5,7 +6,7 @@ extern SQTypeTag g_entityClass_1423A29D0;
 extern void Apply_140E476F0(int, void*);
 extern void Apply_140E47630(int, void*);
 
-// @decomp va=0x140e640e0 symbol=ApplyIndexedEntity_140E640E0 status=matched name=sub_140e640e0 subsys=server_and_world
+// @decomp va=0x140e640e0 symbol=ApplyIndexedEntity_140E640E0 status=cleaned name=ApplyIndexedEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ApplyIndexedEntity_140E640E0(VM* vm)
 {
     Value arg = vm->args[2];
@@ -16,7 +17,7 @@ extern "C" DECOMP_NOINLINE int ApplyIndexedEntity_140E640E0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e64160 symbol=ApplyIndexedEntity_140E64160 status=matched name=sub_140e64160 subsys=server_and_world
+// @decomp va=0x140e64160 symbol=ApplyIndexedEntity_140E64160 status=cleaned name=ApplyIndexedEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ApplyIndexedEntity_140E64160(VM* vm)
 {
     Value arg = vm->args[2];

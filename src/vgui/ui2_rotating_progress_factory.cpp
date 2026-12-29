@@ -1,3 +1,4 @@
+// Source Engine vgui: RotatingProgressBar_Create implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -78,7 +79,7 @@ static bool g_AnimationsRegistered_1696CCAFA;
 static bool g_VariablesRegistered_1696CCAF8;
 }
 
-// @decomp va=0x1404e1e10 symbol=RotatingProgressBar_Create_1404E1E10 status=matched name=sub_1404e1e10 subsys=vgui_and_input
+// @decomp va=0x1404e1e10 symbol=RotatingProgressBar_Create_1404E1E10 status=cleaned name=RotatingProgressBar_Create subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* RotatingProgressBar_Create_1404E1E10()
 {
     if (!g_Allocator_14D40B538)

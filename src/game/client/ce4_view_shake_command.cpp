@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ViewEffects_ShakeCommand.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Command
@@ -26,7 +30,7 @@ extern "C" double ParseFloat_1411B2F0C(const char*);
 extern "C" void ViewEffects_ExecuteShakeCommand_140770390(ViewEffects*, const ShakeCommand*);
 }
 
-// @decomp va=0x14076f9f0 symbol=ViewEffects_ShakeCommand_14076F9F0 status=matched name=sub_14076f9f0 subsys=client_entities
+// @decomp va=0x14076f9f0 symbol=ViewEffects_ShakeCommand_14076F9F0 status=cleaned name=ViewEffects_ShakeCommand subsys=client_entities
 extern "C" DECOMP_NOINLINE void ViewEffects_ShakeCommand_14076F9F0(const Command* command)
 {
     const float x = float(ParseFloat_1411B2F0C(command->argc <= 1 ? g_EmptyString_141324120 : command->argv[1]));

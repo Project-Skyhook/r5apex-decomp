@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine particles: CheckTeamVisibility implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -44,7 +45,7 @@ extern "C" Server* g_Server_14D4EC368;
 extern "C" Client* g_Clients_165E4B850;
 }
 
-// @decomp va=0x140b3d7e0 symbol=CheckTeamVisibility_140B3D7E0 status=matched name=shared_vfunc_b3d7e0 subsys=particles
+// @decomp va=0x140b3d7e0 symbol=CheckTeamVisibility_140B3D7E0 status=cleaned name=CheckTeamVisibility subsys=particles
 extern "C" DECOMP_NOINLINE bool CheckTeamVisibility_140B3D7E0(
     const Player* source, const Player* viewer, const Settings* settings, int mode)
 {

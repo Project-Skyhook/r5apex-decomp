@@ -1,3 +1,4 @@
+// Server send init dt local player exclusive.
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
 #include "tier0/platform.h"
@@ -84,7 +85,7 @@ extern "C" Table g_Table_1427AA530;
 }
 using namespace LocalPlayerSend;
 
-// @decomp va=0x140dcc360 symbol=SendInit_DT_LocalPlayerExclusive status=matched name=sub_140dcc360 subsys=server_and_world
+// @decomp va=0x140dcc360 symbol=SendInit_DT_LocalPlayerExclusive status=cleaned name=SendInit_DT_LocalPlayerExclusive subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_LocalPlayerExclusive()
 {
     static Property props[] = {

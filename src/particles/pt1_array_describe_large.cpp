@@ -1,3 +1,4 @@
+// Source Engine particles: SQArray::Describe implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -15,7 +16,7 @@ extern "C" ptrdiff_t Format_14047CBE0(char*, ptrdiff_t, const char*, ...);
 extern "C" int DescribeValue_140B2BEE0(SharedState*, const Value*, char*, int, int, int);
 }
 
-// @decomp va=0x140b1d550 symbol=SQArray_Describe_140B1D550 status=matched name=SQArray::Describe subsys=particles
+// @decomp va=0x140b1d550 symbol=SQArray_Describe_140B1D550 status=cleaned name=SQArray::Describe subsys=particles
 extern "C" DECOMP_NOINLINE int SQArray_Describe_140B1D550(SQArray* array, char* output,
     int size, int maxDepth, int depth)
 {

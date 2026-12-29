@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <string.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_ColorCorrection::vfunc_1, C_CombatWeaponClone::vfunc_1, and 1 more.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Entity
@@ -97,7 +101,7 @@ extern "C" byte VTable_1413D5FC0[];
 extern "C" byte VTable_1413D7128[];
 }
 
-// @decomp va=0x14062c0b0 symbol=C_ColorCorrection_Destroy status=matched name=C_ColorCorrection::vfunc_1 subsys=client_entities
+// @decomp va=0x14062c0b0 symbol=C_ColorCorrection_Destroy status=cleaned name=C_ColorCorrection::vfunc_1 subsys=client_entities
 extern "C" Entity* C_ColorCorrection_Destroy(Entity* self, unsigned flags)
 {
     self->vtable[0] = VTable_1413D4FE8;
@@ -113,7 +117,7 @@ extern "C" Entity* C_ColorCorrection_Destroy(Entity* self, unsigned flags)
     return self;
 }
 
-// @decomp va=0x14062cb10 symbol=C_CombatWeaponClone_Destroy status=matched name=C_CombatWeaponClone::vfunc_1 subsys=client_entities
+// @decomp va=0x14062cb10 symbol=C_CombatWeaponClone_Destroy status=cleaned name=C_CombatWeaponClone::vfunc_1 subsys=client_entities
 extern "C" Entity* C_CombatWeaponClone_Destroy(Entity* self, unsigned flags)
 {
     self->vtable[0] = VTable_1413DFB70;
@@ -129,7 +133,7 @@ extern "C" Entity* C_CombatWeaponClone_Destroy(Entity* self, unsigned flags)
     return self;
 }
 
-// @decomp va=0x14063bfe0 symbol=C_Gib_Destroy status=matched name=C_Gib::vfunc_1 subsys=client_entities
+// @decomp va=0x14063bfe0 symbol=C_Gib_Destroy status=cleaned name=C_Gib::vfunc_1 subsys=client_entities
 extern "C" Entity* C_Gib_Destroy(Entity* self, unsigned flags)
 {
     self->vtable[0] = VTable_1413CF218;

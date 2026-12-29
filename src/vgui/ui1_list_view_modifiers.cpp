@@ -1,3 +1,4 @@
+// Source Engine vgui: ListView_SelectWithModifiers implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -36,7 +37,7 @@ extern "C" Input* g_Input_14D40B3B8;
 extern "C" void ToggleSelection_1404B9950(ListView*, int);
 }
 
-// @decomp va=0x1404b9e30 symbol=ListView_SelectWithModifiers_1404B9E30 status=matched name=sub_1404b9e30 subsys=vgui_and_input
+// @decomp va=0x1404b9e30 symbol=ListView_SelectWithModifiers_1404B9E30 status=cleaned name=ListView_SelectWithModifiers subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ListView_SelectWithModifiers_1404B9E30(ListView* view, int index)
 {
     if (g_Input_14D40B3B8->methods->IsKeyDown(g_Input_14D40B3B8, 0x4f) ||

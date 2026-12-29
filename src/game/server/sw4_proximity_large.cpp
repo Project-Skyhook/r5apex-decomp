@@ -1,3 +1,4 @@
+// Server measure proximity.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -50,7 +51,7 @@ static FORCEINLINE float Square(float v) { return v * v; }
 }
 using namespace TriggerProximity;
 
-// @decomp va=0x140e2fbf0 symbol=MeasureProximity_140E2FBF0 status=matched name=sub_140e2fbf0 subsys=server_and_world
+// @decomp va=0x140e2fbf0 symbol=MeasureProximity_140E2FBF0 status=cleaned name=MeasureProximity subsys=server_and_world
 extern "C" DECOMP_NOINLINE void MeasureProximity_140E2FBF0(byte* self)
 {
     Handle& target = Field<Handle>(self, 0xce0);

@@ -1,3 +1,4 @@
+// Source Engine engine: CBSPPack::BSPPackReset, CBSPPack::BSPPackAdd, and CBSPPack::BSPPackSave helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -27,19 +28,19 @@ FORCEINLINE IBSPPack* GetBSPPack(void* owner)
 }
 }
 
-// @decomp va=0x1401e0730 symbol=BSPPackReset_1401E0730 status=matched name=CBSPPack::vfunc_2 subsys=engine_core
+// @decomp va=0x1401e0730 symbol=BSPPackReset_1401E0730 status=cleaned name=CBSPPack::BSPPackReset subsys=engine_core
 extern "C" DECOMP_NOINLINE void BSPPackReset_1401E0730(void* owner)
 {
     GetBSPPack(owner)->Reset();
 }
 
-// @decomp va=0x1401e07b0 symbol=BSPPackAdd_1401E07B0 status=matched name=CBSPPack::vfunc_4 subsys=engine_core
+// @decomp va=0x1401e07b0 symbol=BSPPackAdd_1401E07B0 status=cleaned name=CBSPPack::BSPPackAdd subsys=engine_core
 extern "C" DECOMP_NOINLINE void BSPPackAdd_1401E07B0(void* owner, const char* name, const void* data, int length, bool text)
 {
     GetBSPPack(owner)->Add(name, data, length, text);
 }
 
-// @decomp va=0x1401e0810 symbol=BSPPackSave_1401E0810 status=matched name=CBSPPack::vfunc_5 subsys=engine_core
+// @decomp va=0x1401e0810 symbol=BSPPackSave_1401E0810 status=cleaned name=CBSPPack::BSPPackSave subsys=engine_core
 extern "C" DECOMP_NOINLINE void BSPPackSave_1401E0810(void* owner, const char* name)
 {
     GetBSPPack(owner)->Save(name);

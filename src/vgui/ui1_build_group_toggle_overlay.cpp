@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::BuildGroup::ToggleRulers implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -57,7 +58,7 @@ static FORCEINLINE Label* CreateRuler(BuildGroup* group)
 }
 }
 
-// @decomp va=0x14048bf00 symbol=BuildGroup_ToggleRulers_14048BF00 status=matched name=vgui::BuildGroup::vfunc_15 subsys=vgui_and_input
+// @decomp va=0x14048bf00 symbol=BuildGroup_ToggleRulers_14048BF00 status=cleaned name=vgui::BuildGroup::ToggleRulers subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void BuildGroup_ToggleRulers_14048BF00(BuildGroup* group)
 {
     group->showRulers = !group->showRulers;

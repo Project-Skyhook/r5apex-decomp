@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <math.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SetFOV.
+// ---------------------------------------------------------------------------
+
 struct CameraZoom
 {
     byte pad[0xA30];
@@ -13,7 +17,7 @@ struct CameraZoom
     float fov;
 };
 
-// @decomp va=0x14068fd80 symbol=SetFOV_14068FD80 status=matched name=sub_14068fd80 subsys=client_entities
+// @decomp va=0x14068fd80 symbol=SetFOV_14068FD80 status=cleaned name=SetFOV subsys=client_entities
 extern "C" void SetFOV_14068FD80(CameraZoom *camera, float fov, bool interpolate, int easing, float duration)
 {
     if (interpolate)

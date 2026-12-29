@@ -1,3 +1,4 @@
+// Server copy generic key values.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ struct EntityKV { byte pad[0x20]; u32 count; GenericKV* pairs; };
 extern "C" void ReportError_1408DDB70(const char*, ...);
 extern "C" void* CopyMemory_14119E100(void*, const void*, size_t);
 
-// @decomp va=0x140d07390 symbol=CopyGenericKeyValues_140D07390 status=matched name=sub_140d07390 subsys=server_and_world
+// @decomp va=0x140d07390 symbol=CopyGenericKeyValues_140D07390 status=cleaned name=CopyGenericKeyValues subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CopyGenericKeyValues_140D07390(EntityKV* self, const EntityKV* other)
 {
     if (!other)

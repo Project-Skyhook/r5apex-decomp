@@ -1,3 +1,4 @@
+// Server AI get walk activity, get movement activity, and get team name.
 #include "tier0/platform.h"
 
 namespace
@@ -40,13 +41,13 @@ __forceinline int WalkActivity(NPC* npc)
 }
 }
 
-// @decomp va=0x140ebc540 symbol=GetWalkActivity_140EBC540 status=matched name=sub_140ebc540 subsys=ai_and_nav
+// @decomp va=0x140ebc540 symbol=GetWalkActivity_140EBC540 status=cleaned name=GetWalkActivity subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int GetWalkActivity_140EBC540(NPC* npc)
 {
     return WalkActivity(npc);
 }
 
-// @decomp va=0x140ebc580 symbol=GetMovementActivity_140EBC580 status=matched name=sub_140ebc580 subsys=ai_and_nav
+// @decomp va=0x140ebc580 symbol=GetMovementActivity_140EBC580 status=cleaned name=GetMovementActivity subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int GetMovementActivity_140EBC580(NPC* npc)
 {
     if (g_Settings_165E4B850[npc->settings].allowWalk)
@@ -58,7 +59,7 @@ extern "C" DECOMP_NOINLINE int GetMovementActivity_140EBC580(NPC* npc)
     return 20;
 }
 
-// @decomp va=0x140eb65a0 symbol=GetTeamName_140EB65A0 status=matched name=sub_140eb65a0 subsys=ai_and_nav
+// @decomp va=0x140eb65a0 symbol=GetTeamName_140EB65A0 status=cleaned name=GetTeamName subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE const char** GetTeamName_140EB65A0(NPC* npc, const char** result)
 {
     const Settings& settings = g_Settings_165E4B850[npc->settings];

@@ -1,3 +1,4 @@
+// Server get player requested class name, script get player requested class name, and get player general class name.
 #include "vscript/script_instance.h"
 
 namespace PlayerAsset
@@ -26,7 +27,7 @@ static FORCEINLINE Asset* Lookup(u64 key)
 }
 using namespace PlayerAsset;
 
-// @decomp va=0x140e75670 symbol=GetPlayerRequestedClassName_140E75670 status=matched name=sub_140e75670 subsys=server_and_world
+// @decomp va=0x140e75670 symbol=GetPlayerRequestedClassName_140E75670 status=cleaned name=GetPlayerRequestedClassName subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetPlayerRequestedClassName_140E75670(VM* vm)
 {
     void* receiver;
@@ -42,7 +43,7 @@ extern "C" DECOMP_NOINLINE int GetPlayerRequestedClassName_140E75670(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e757f0 symbol=ScriptGetPlayerRequestedClassName_140E757F0 status=matched name=sub_140e757f0 subsys=server_and_world
+// @decomp va=0x140e757f0 symbol=ScriptGetPlayerRequestedClassName_140E757F0 status=cleaned name=ScriptGetPlayerRequestedClassName subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptGetPlayerRequestedClassName_140E757F0(VM* vm)
 {
     void* receiver;
@@ -56,7 +57,7 @@ extern "C" DECOMP_NOINLINE int ScriptGetPlayerRequestedClassName_140E757F0(VM* v
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e755c0 symbol=GetPlayerGeneralClassName_140E755C0 status=matched name=sub_140e755c0 subsys=server_and_world
+// @decomp va=0x140e755c0 symbol=GetPlayerGeneralClassName_140E755C0 status=cleaned name=GetPlayerGeneralClassName subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetPlayerGeneralClassName_140E755C0(VM* vm)
 {
     void* receiver;

@@ -1,3 +1,4 @@
+// Source Engine filesystem: Zip_ReadEntry implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>
@@ -122,7 +123,7 @@ FORCEINLINE void FreeEntry(Entry& entry)
 }
 }
 
-// @decomp va=0x140390f70 symbol=Zip_ReadEntry_140390F70 status=matched name=sub_140390f70 subsys=files_and_rpak
+// @decomp va=0x140390f70 symbol=Zip_ReadEntry_140390F70 status=cleaned name=Zip_ReadEntry subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Zip_ReadEntry_140390F70(Zip* zip, intptr_t file, const char* name, bool asText, ZipOutput* out)
 {
     char path[512];

@@ -1,3 +1,4 @@
+// Source Engine materialsystem: CreateVertexBuffer and CreateIndexBuffer helpers.
 #include "tier0/platform.h"
 #include <malloc.h>
 #include <string.h>
@@ -43,13 +44,13 @@ static FORCEINLINE void* CreateBuffer(unsigned size, unsigned bind)
 }
 }
 
-// @decomp va=0x1403efd20 symbol=CreateVertexBuffer_1403EFD20 status=matched name=sub_1403efd20 subsys=rendering
+// @decomp va=0x1403efd20 symbol=CreateVertexBuffer_1403EFD20 status=cleaned name=CreateVertexBuffer subsys=rendering
 extern "C" DECOMP_NOINLINE void* CreateVertexBuffer_1403EFD20(unsigned size)
 {
     return CreateBuffer(size, 0x81);
 }
 
-// @decomp va=0x1403efdd0 symbol=CreateIndexBuffer_1403EFDD0 status=matched name=sub_1403efdd0 subsys=rendering
+// @decomp va=0x1403efdd0 symbol=CreateIndexBuffer_1403EFDD0 status=cleaned name=CreateIndexBuffer subsys=rendering
 extern "C" DECOMP_NOINLINE void* CreateIndexBuffer_1403EFDD0(unsigned size)
 {
     return CreateBuffer(size, 0x82);

@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: RuiField_SetString, RuiField_SetFloat, RuiField_SetInt, and 1 more.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct RuiState
@@ -42,28 +46,28 @@ static FORCEINLINE Value* FindField(RuiState* state, void* panel, const char* na
 }
 }
 
-// @decomp va=0x1409386a0 symbol=RuiField_SetString status=matched name=sub_1409386a0 subsys=client_entities
+// @decomp va=0x1409386a0 symbol=RuiField_SetString status=cleaned name=RuiField_SetString subsys=client_entities
 extern "C" DECOMP_NOINLINE void RuiField_SetString(RuiState* state, void* panel, const char* name, const char* value)
 {
     if (void* field = FindField<void, 1>(state, panel, name))
         SetString_14071C3C0(field, value);
 }
 
-// @decomp va=0x140938730 symbol=RuiField_SetFloat status=matched name=sub_140938730 subsys=client_entities
+// @decomp va=0x140938730 symbol=RuiField_SetFloat status=cleaned name=RuiField_SetFloat subsys=client_entities
 extern "C" DECOMP_NOINLINE void RuiField_SetFloat(RuiState* state, void* panel, const char* name, float value)
 {
     if (float* field = FindField<float, 5>(state, panel, name))
         *field = value;
 }
 
-// @decomp va=0x1409387b0 symbol=RuiField_SetInt status=matched name=sub_1409387b0 subsys=client_entities
+// @decomp va=0x1409387b0 symbol=RuiField_SetInt status=cleaned name=RuiField_SetInt subsys=client_entities
 extern "C" DECOMP_NOINLINE void RuiField_SetInt(RuiState* state, void* panel, const char* name, int value)
 {
     if (int* field = FindField<int, 4>(state, panel, name))
         *field = value;
 }
 
-// @decomp va=0x140938830 symbol=RuiField_SetBool status=matched name=sub_140938830 subsys=client_entities
+// @decomp va=0x140938830 symbol=RuiField_SetBool status=cleaned name=RuiField_SetBool subsys=client_entities
 extern "C" DECOMP_NOINLINE void RuiField_SetBool(RuiState* state, void* panel, const char* name, bool value)
 {
     if (bool* field = FindField<bool, 3>(state, panel, name))

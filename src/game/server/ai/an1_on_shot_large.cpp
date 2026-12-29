@@ -1,3 +1,4 @@
+// Server AI on shot.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -87,7 +88,7 @@ FORCEINLINE Memory* Lookup(Enemies* enemies, Entity* enemy)
 }
 }
 
-// @decomp va=0x140e997a0 symbol=OnShot_140E997A0 status=matched name=sub_140e997a0 subsys=ai_and_nav
+// @decomp va=0x140e997a0 symbol=OnShot_140E997A0 status=cleaned name=OnShot subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void OnShot_140E997A0(NPC* npc)
 {
     npc->lastAttackTime = gpGlobals_14D4EC368->curtime;

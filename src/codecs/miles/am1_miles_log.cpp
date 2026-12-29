@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: CSOM_LogFunc implementation.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -6,7 +7,7 @@ extern bool g_MilesLogMuted_1655B9600;
 extern bool g_MilesBuildMismatch_1655B9618;
 extern "C" int FormatMilesLog_1402F33E0(char*, size_t, const char*, ...);
 
-// @decomp va=0x140952cf0 symbol=Miles_Log_140952CF0 status=matched name=CSOM_LogFunc subsys=audio_and_miles
+// @decomp va=0x140952cf0 symbol=Miles_Log_140952CF0 status=cleaned name=CSOM_LogFunc subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_Log_140952CF0(void*, const char* message)
 {
     if (std::strstr(message, "Build Tag mismatch") || std::strstr(message, "mismatched build tag"))

@@ -1,6 +1,10 @@
 // @decomp-ltcg
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Spawn.
+// ---------------------------------------------------------------------------
+
 namespace ClientGibSpawn
 {
 struct Vector { float x,y,z; };
@@ -83,7 +87,7 @@ extern "C" __declspec(dllexport) Physics *InitGibPhysics(Gib *self, int flags, i
     return self->physics = CreatePhysics_1407D7750(self,1,flags,asleep,solid);
 }
 
-// @decomp va=0x14063c6d0 symbol=Spawn_14063C6D0 status=matched name=sub_14063c6d0 subsys=client_entities
+// @decomp va=0x14063c6d0 symbol=Spawn_14063C6D0 status=cleaned name=Spawn subsys=client_entities
 extern "C" bool Spawn_14063C6D0(Gib *self, const char *model, const Vector &origin, const Vector &angles,
                                 const Vector &velocity, const Vector &angularVelocity, float lifetime)
 {

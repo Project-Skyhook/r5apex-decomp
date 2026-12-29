@@ -1,3 +1,4 @@
+// Server AnimationLayer datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -54,7 +55,7 @@ struct Registration
 }
 using namespace EntityFields_140CBDF80;
 
-// @decomp va=0x140cbdf80 symbol=GetAnimationLayerDataMap status=matched name=sub_140cbdf80 subsys=server_and_world
+// @decomp va=0x140cbdf80 symbol=GetAnimationLayerDataMap status=cleaned name=GetAnimationLayerDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetAnimationLayerDataMap(void* entity)
 {
     static Registration registration;

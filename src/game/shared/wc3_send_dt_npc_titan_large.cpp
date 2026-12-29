@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine game/shared: SendInit_DT_NPC_Titan implementation.
 #include "tier0/platform.h"
 
 namespace Send_DT_NPC_Titan
@@ -171,7 +172,7 @@ extern "C" Table SendTable_1427D53C0;
 }
 using namespace Send_DT_NPC_Titan;
 
-// @decomp va=0x1410320b0 symbol=SendInit_DT_NPC_Titan status=matched name=sub_1410320b0 subsys=weapons_and_combat
+// @decomp va=0x1410320b0 symbol=SendInit_DT_NPC_Titan status=cleaned name=SendInit_DT_NPC_Titan subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_NPC_Titan()
 {
     static Property props[] = {

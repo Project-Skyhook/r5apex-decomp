@@ -1,3 +1,4 @@
+// Source Engine game/shared: SampleKick implementation.
 #include "tier0/platform.h"
 
 struct Kick
@@ -25,7 +26,7 @@ struct RandomStream
 
 extern "C" RandomStream g_Random_14241D000;
 
-// @decomp va=0x14100d530 symbol=SampleKick_14100D530 status=matched name=sub_14100d530 subsys=weapons_and_combat
+// @decomp va=0x14100d530 symbol=SampleKick_14100D530 status=cleaned name=SampleKick subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SampleKick_14100D530(const KickPattern* pattern, float scale, int index, int seed, float* yaw, float* pitch)
 {
     const Kick kick = pattern->kicks[index];

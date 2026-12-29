@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Source Engine tier1: KeyValues_WriteSection implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -50,7 +51,7 @@ static DECOMP_NOINLINE void WriteIndent(KeyValues*, FileSystem* fs, void* file, 
 }
 
 
-// @decomp va=0x140473ba0 symbol=KeyValues_WriteSection status=matched name=sub_140473ba0 subsys=engine_core
+// @decomp va=0x140473ba0 symbol=KeyValues_WriteSection status=cleaned name=KeyValues_WriteSection subsys=engine_core
 extern "C" DECOMP_NOINLINE void KeyValues_WriteSection(KeyValues* self, FileSystem* fs, void* file, Buffer* buffer, int level)
 {
     WriteIndent(self, fs, file, buffer, level);

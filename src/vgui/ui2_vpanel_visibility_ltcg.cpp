@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Source Engine vgui: vgui::VPanel::SetVPanelVisible implementation.
 namespace
 {
 struct VPanel;
@@ -57,7 +58,7 @@ extern "C" __declspec(noinline) void UnlinkHiddenPanel_14052C2A0(VPanel* p) {
 
 }
 
-// @decomp va=0x14052ac00 symbol=SetVPanelVisible_14052AC00 status=matched name=vgui::VPanel::vfunc_37 subsys=vgui_and_input
+// @decomp va=0x14052ac00 symbol=SetVPanelVisible_14052AC00 status=cleaned name=vgui::VPanel::SetVPanelVisible subsys=vgui_and_input
 extern "C" void SetVPanelVisible_14052AC00(VPanel* panel, bool visible)
 {
     if (panel->visible == visible)

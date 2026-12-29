@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: BindCurrentView.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct CommandArgs
@@ -29,7 +33,7 @@ extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 extern "C" EngineClient* g_Engine_14D415040;
 }
 
-// @decomp va=0x1405d6700 symbol=BindCurrentView_1405D6700 status=matched name=sub_1405d6700 subsys=client_entities
+// @decomp va=0x1405d6700 symbol=BindCurrentView_1405D6700 status=cleaned name=BindCurrentView subsys=client_entities
 extern "C" DECOMP_NOINLINE void BindCurrentView_1405D6700(const CommandArgs* args)
 {
     Vector3 position, angles;

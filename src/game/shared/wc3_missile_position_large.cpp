@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: ScheduleMissilePosition implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -184,7 +185,7 @@ static DECOMP_NOINLINE void AngleVectors_14042C3A0(const Vector* a, Vector* forw
 
 extern "C" void MissilePositionThink_140FCA5F0(byte*);
 
-// @decomp va=0x140fcb780 symbol=ScheduleMissilePosition_140FCB780 status=matched name=sub_140fcb780 subsys=weapons_and_combat
+// @decomp va=0x140fcb780 symbol=ScheduleMissilePosition_140FCB780 status=cleaned name=ScheduleMissilePosition subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ScheduleMissilePosition_140FCB780(byte* self, const Vector* pos, const Vector* dir, int mode, bool flag, bool fixed)
 {
     Field<bool>(self, 0x24f2) = true;

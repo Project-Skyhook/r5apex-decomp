@@ -1,3 +1,4 @@
+// Server sq get player array of team and sq get player array of team alive.
 #include "tier0/platform.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
@@ -112,7 +113,7 @@ static FORCEINLINE bool MatchTeam(u32 team, u32 playerTeam)
     return team == 0xfffffffeu ? playerTeam != 1 : team == playerTeam;
 }
 
-// @decomp va=0x140c7ebf0 symbol=SQ_GetPlayerArrayOfTeam_SSN3 status=matched name=sub_140c7ebf0 subsys=server_and_world
+// @decomp va=0x140c7ebf0 symbol=SQ_GetPlayerArrayOfTeam_SSN3 status=cleaned name=SQ_GetPlayerArrayOfTeam_SSN3 subsys=server_and_world
 extern "C" s32 SQ_GetPlayerArrayOfTeam_SSN3(SQVM_SSN3* vm)
 {
     s32 team;
@@ -146,7 +147,7 @@ extern "C" s32 SQ_GetPlayerArrayOfTeam_SSN3(SQVM_SSN3* vm)
     return SQCheckError_SSN3(vm);
 }
 
-// @decomp va=0x140c7ef60 symbol=SQ_GetPlayerArrayOfTeamAlive_SSN3 status=matched name=sub_140c7ef60 subsys=server_and_world
+// @decomp va=0x140c7ef60 symbol=SQ_GetPlayerArrayOfTeamAlive_SSN3 status=cleaned name=SQ_GetPlayerArrayOfTeamAlive_SSN3 subsys=server_and_world
 extern "C" s32 SQ_GetPlayerArrayOfTeamAlive_SSN3(SQVM_SSN3* vm)
 {
     s32 team;

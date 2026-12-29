@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine game/shared: GetNPC_SentryTurretDataMap implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -90,7 +91,7 @@ extern "C" void Input_14103C820();
 }
 using namespace EntityFields_1410382C0;
 
-// @decomp va=0x1410382c0 symbol=GetNPC_SentryTurretDataMap status=matched name=sub_1410382c0 subsys=weapons_and_combat
+// @decomp va=0x1410382c0 symbol=GetNPC_SentryTurretDataMap status=cleaned name=GetNPC_SentryTurretDataMap subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Map* GetNPC_SentryTurretDataMap(char* storage)
 {
     static Names names = { "CNPC_SentryTurret", 17, nullptr, 0, 0, 0 };

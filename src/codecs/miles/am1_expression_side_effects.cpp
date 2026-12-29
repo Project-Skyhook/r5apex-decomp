@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: Miles_ExpressionHasSideEffects and Miles_RequireSideEffects implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -20,7 +21,7 @@ extern "C" const NodeProperties NodeProperties_1413201D1[];
 extern "C" __declspec(noreturn) void NodeError_141068FD0(Compiler*, const Node*, const char*, ...);
 }
 
-// @decomp va=0x14107a5c0 symbol=Miles_ExpressionHasSideEffects_14107A5C0 status=matched name=sub_14107a5c0 subsys=audio_and_miles
+// @decomp va=0x14107a5c0 symbol=Miles_ExpressionHasSideEffects_14107A5C0 status=cleaned name=Miles_ExpressionHasSideEffects subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE bool Miles_ExpressionHasSideEffects_14107A5C0(Compiler* compiler, const Node* node)
 {
     if (NodeProperties_1413201D1[node->kind].hasSideEffects)
@@ -33,7 +34,7 @@ extern "C" DECOMP_NOINLINE bool Miles_ExpressionHasSideEffects_14107A5C0(Compile
     return false;
 }
 
-// @decomp va=0x14107e7c0 symbol=Miles_RequireSideEffects_14107E7C0 status=matched name=sub_14107e7c0 subsys=audio_and_miles
+// @decomp va=0x14107e7c0 symbol=Miles_RequireSideEffects_14107E7C0 status=cleaned name=Miles_RequireSideEffects subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_RequireSideEffects_14107E7C0(Compiler* compiler, const Node* node)
 {
     const int kind = node->kind;

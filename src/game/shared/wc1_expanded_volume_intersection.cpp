@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: IntersectExpandedVolumes implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -12,7 +13,7 @@ extern "C" bool ComputeInterval_140318E00(const Vector*, const Vector*, const Ve
 
 }
 
-// @decomp va=0x1409fcc50 symbol=IntersectExpandedVolumes_1409FCC50 status=matched name=sub_1409fcc50 subsys=weapons_and_combat
+// @decomp va=0x1409fcc50 symbol=IntersectExpandedVolumes_1409FCC50 status=cleaned name=IntersectExpandedVolumes subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool IntersectExpandedVolumes_1409FCC50(
     const Vector* start, const Vector* direction, const Vector* center, float radius, float* entry)
 {

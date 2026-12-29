@@ -1,3 +1,4 @@
+// Source Engine game/shared: WeaponTargetFlag implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -41,7 +42,7 @@ static FORCEINLINE Entity* Target(Entity* entity)
     return entity;
 }
 
-// @decomp va=0x1410187c0 symbol=WeaponTargetFlag_1410187C0 status=matched name=sub_1410187c0 subsys=weapons_and_combat
+// @decomp va=0x1410187c0 symbol=WeaponTargetFlag_1410187C0 status=cleaned name=WeaponTargetFlag subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool WeaponTargetFlag_1410187C0(byte* self, Entity* target)
 {
     target = Target(target);

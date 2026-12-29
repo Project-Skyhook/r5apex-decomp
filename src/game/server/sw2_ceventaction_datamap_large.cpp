@@ -1,3 +1,4 @@
+// Server EventAction datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -54,7 +55,7 @@ struct Registration
 }
 using namespace EntityFields_140D0CA20;
 
-// @decomp va=0x140d0ca20 symbol=GetEventActionDataMap status=matched name=sub_140d0ca20 subsys=server_and_world
+// @decomp va=0x140d0ca20 symbol=GetEventActionDataMap status=cleaned name=GetEventActionDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetEventActionDataMap(void* entity)
 {
     static Registration registration;

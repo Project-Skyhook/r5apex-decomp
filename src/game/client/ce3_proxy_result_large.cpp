@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InitResultVar.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct KeyValues;
@@ -29,7 +33,7 @@ extern "C" int Parse_1411ADE3C(const char*, char**, int);
 extern "C" int Compare_140466D30(const char*, const char*);
 }
 
-// @decomp va=0x1406e7910 symbol=InitResultVar_1406E7910 status=matched name=shared_vfunc_6e7910 subsys=client_entities
+// @decomp va=0x1406e7910 symbol=InitResultVar_1406E7910 status=cleaned name=InitResultVar subsys=client_entities
 extern "C" DECOMP_NOINLINE bool InitResultVar_1406E7910(Proxy* proxy, Material* material, KeyValues* config)
 {
     const char* name = GetString_140474AE0(config, "resultVar", "");

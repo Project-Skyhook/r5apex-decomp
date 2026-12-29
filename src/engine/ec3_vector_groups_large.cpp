@@ -1,3 +1,4 @@
+// Source Engine engine: InsertRecordGroups implementation.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -118,7 +119,7 @@ struct RecordGroup
     RecordVector vectors[3];
 };
 
-// @decomp va=0x1402a9080 symbol=InsertRecordGroups_1402A9080 status=matched name=sub_1402a9080 subsys=engine_core
+// @decomp va=0x1402a9080 symbol=InsertRecordGroups_1402A9080 status=cleaned name=InsertRecordGroups subsys=engine_core
 extern "C" DECOMP_NOINLINE int InsertRecordGroups_1402A9080(EngineVector<96>* __restrict self, int index, int n)
 {
     if (!n)

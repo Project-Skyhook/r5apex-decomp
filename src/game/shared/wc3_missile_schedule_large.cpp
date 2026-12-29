@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: ScheduleMissileVelocity implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -70,7 +71,7 @@ extern "C" RandomStream g_Random_14241D000;
 
 extern "C" void MissileVelocityThink_140FCA470(byte*);
 
-// @decomp va=0x140fca7d0 symbol=ScheduleMissileVelocity_140FCA7D0 status=matched name=sub_140fca7d0 subsys=weapons_and_combat
+// @decomp va=0x140fca7d0 symbol=ScheduleMissileVelocity_140FCA7D0 status=cleaned name=ScheduleMissileVelocity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ScheduleMissileVelocity_140FCA7D0(byte* self, const float* first, const float* second)
 {
     self[0x24f0] = 1;

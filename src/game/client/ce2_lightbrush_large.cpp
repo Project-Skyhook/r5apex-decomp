@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_FuncBrushLightweight::vfunc_7 (BrushChanged).
+// ---------------------------------------------------------------------------
+
 namespace LightweightBrush
 {
 struct Entity
@@ -51,7 +55,7 @@ extern "C"
     extern float *g_Globals_14171F448;
 }
 
-// @decomp va=0x14063bba0 symbol=BrushChanged_14063BBA0 status=matched name=C_FuncBrushLightweight::vfunc_7 subsys=client_entities
+// @decomp va=0x14063bba0 symbol=BrushChanged_14063BBA0 status=cleaned name=C_FuncBrushLightweight::vfunc_7 subsys=client_entities
 extern "C" void BrushChanged_14063BBA0(byte *networkable, int type)
 {
     BaseChanged_14061DF10(networkable, type);

@@ -1,3 +1,4 @@
+// Server set survival prop name.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -43,7 +44,7 @@ extern "C" byte* g_Strict_14231B898;
 }
 using namespace SurvivalProps;
 
-// @decomp va=0x140c0fc70 symbol=SetSurvivalPropName_140C0FC70 status=matched name=sub_140c0fc70 subsys=server_and_world
+// @decomp va=0x140c0fc70 symbol=SetSurvivalPropName_140C0FC70 status=cleaned name=SetSurvivalPropName subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetSurvivalPropName_140C0FC70(u8* prop, const char* name)
 {
     if (!name || !*name)

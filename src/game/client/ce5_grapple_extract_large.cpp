@@ -1,6 +1,10 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GrappleExtractDecal.
+// ---------------------------------------------------------------------------
+
 namespace GrappleDecal
 {
 struct Player;
@@ -60,7 +64,7 @@ static FORCEINLINE void Add(Player* player, Trace& tr)
         hit->methods->AddDecal(hit, hit, &tr.start, &tr.end, &tr.normal, tr.surface, tr.hitbox, 2, decal, player, 0x400);
 }
 
-// @decomp va=0x14086c060 symbol=GrappleExtractDecal_14086C060 status=matched name=sub_14086c060 subsys=client_entities
+// @decomp va=0x14086c060 symbol=GrappleExtractDecal_14086C060 status=cleaned name=GrappleExtractDecal subsys=client_entities
 extern "C" DECOMP_NOINLINE void GrappleExtractDecal_14086C060(Player* player)
 {
     if (player->grapple.detached || !g_Enable_1423312F8 || !player->grapple.attached || !player->grapple.active)

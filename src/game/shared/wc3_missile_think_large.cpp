@@ -1,3 +1,4 @@
+// Source Engine game/shared: MissileThink implementation.
 #include "tier0/platform.h"
 
 struct RandomStream
@@ -22,7 +23,7 @@ extern "C" __declspec(noalias) void AngleVectors_14042C150(const Vector&, Vector
 extern "C" __declspec(noalias) void SetVelocity_140D01D90(byte*, const Vector&);
 extern "C" void SetNextThink_140B5CEC0(byte*, float, const char*);
 
-// @decomp va=0x140fc8720 symbol=MissileThink_140FC8720 status=matched name=sub_140fc8720 subsys=weapons_and_combat
+// @decomp va=0x140fc8720 symbol=MissileThink_140FC8720 status=cleaned name=MissileThink subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void MissileThink_140FC8720(byte* self)
 {
     float time = g_Globals_14D4EC368[4];

@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: SetZoomTransition implementation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -45,7 +46,7 @@ static FORCEINLINE void SetValue(byte* self, size_t offset, float value)
     }
 }
 
-// @decomp va=0x14101ec10 symbol=SetZoomTransition_14101EC10 status=matched name=sub_14101ec10 subsys=weapons_and_combat
+// @decomp va=0x14101ec10 symbol=SetZoomTransition_14101EC10 status=cleaned name=SetZoomTransition subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetZoomTransition_14101EC10(byte* self, float target, float duration)
 {
     using IsPlayer = bool(*)(byte*);

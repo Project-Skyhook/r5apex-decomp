@@ -1,3 +1,4 @@
+// Source Engine vscript: AddLocal implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -87,7 +88,7 @@ extern "C" void Error_141084F60(Compiler*, const char*, ...);
 extern "C" void NameError_141084F90(Compiler*, const Object&, const char*, ...);
 }
 
-// @decomp va=0x141088040 symbol=AddLocal_141088040 status=matched name=sub_141088040 subsys=squirrel_vm
+// @decomp va=0x141088040 symbol=AddLocal_141088040 status=cleaned name=AddLocal subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE int AddLocal_141088040(Compiler* state, const Object& name,
                                                 void* type, bool allowShadow)
 {

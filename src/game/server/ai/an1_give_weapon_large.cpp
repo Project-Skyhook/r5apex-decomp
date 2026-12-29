@@ -1,3 +1,4 @@
+// Server AI on give weapon.
 #include "tier0/platform.h"
 
 namespace
@@ -70,7 +71,7 @@ __forceinline Weapon* Resolve(unsigned handle)
 }
 }
 
-// @decomp va=0x140e93830 symbol=OnGiveWeapon_140E93830 status=matched name=sub_140e93830 subsys=ai_and_nav
+// @decomp va=0x140e93830 symbol=OnGiveWeapon_140E93830 status=cleaned name=OnGiveWeapon subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void OnGiveWeapon_140E93830(NPC* npc, Weapon* weapon)
 {
     if (!weapon)

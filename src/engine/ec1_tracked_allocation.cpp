@@ -1,3 +1,4 @@
+// Source Engine engine: AllocateTrackedBlock implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -22,7 +23,7 @@ extern "C" u32 g_AllocationCount_16705B9E8;
 extern "C" LumpAllocation g_Allocations_167043860[];
 }
 
-// @decomp va=0x14020fb50 symbol=AllocateTrackedBlock_14020FB50 status=matched name=sub_14020fb50 subsys=engine_core
+// @decomp va=0x14020fb50 symbol=AllocateTrackedBlock_14020FB50 status=cleaned name=AllocateTrackedBlock subsys=engine_core
 extern "C" DECOMP_NOINLINE void* AllocateTrackedBlock_14020FB50(void*, size_t size, ptrdiff_t alignment)
 {
     const u32 index = g_AllocationCount_16705B9E8++;

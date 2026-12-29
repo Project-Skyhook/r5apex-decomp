@@ -1,3 +1,4 @@
+// Source Engine particles: GetDamageDirection and GetDamagePosition implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -98,13 +99,13 @@ static FORCEINLINE int PushVector(VM* vm, const Vector& v)
 }
 }
 
-// @decomp va=0x140bc5040 symbol=GetDamageDirection_140BC5040 status=matched name=sub_140bc5040 subsys=particles
+// @decomp va=0x140bc5040 symbol=GetDamageDirection_140BC5040 status=cleaned name=GetDamageDirection subsys=particles
 extern "C" DECOMP_NOINLINE int GetDamageDirection_140BC5040(VM* vm)
 {
     return PushVector(vm, GetVector<&DamageInfo::direction>(vm));
 }
 
-// @decomp va=0x140bc59d0 symbol=GetDamagePosition_140BC59D0 status=matched name=sub_140bc59d0 subsys=particles
+// @decomp va=0x140bc59d0 symbol=GetDamagePosition_140BC59D0 status=cleaned name=GetDamagePosition subsys=particles
 extern "C" DECOMP_NOINLINE int GetDamagePosition_140BC59D0(VM* vm)
 {
     return PushVector(vm, GetVector<&DamageInfo::position>(vm));

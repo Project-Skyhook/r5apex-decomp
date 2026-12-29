@@ -1,6 +1,10 @@
 #include <string.h>
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ScriptBinding_IsValid.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ScriptEntity;
@@ -28,7 +32,7 @@ extern "C" EntitySlot g_ClientEntitySlots_141F33F58[];
 extern "C" void* GetScriptInstance_1407D9330(ScriptEntity*);
 }
 
-// @decomp va=0x140782ff0 symbol=ScriptBinding_IsValid_140782FF0 status=matched name=sub_140782ff0 subsys=client_entities
+// @decomp va=0x140782ff0 symbol=ScriptBinding_IsValid_140782FF0 status=cleaned name=ScriptBinding_IsValid subsys=client_entities
 extern "C" DECOMP_NOINLINE bool ScriptBinding_IsValid_140782FF0(const ScriptBinding* binding)
 {
     void* value = nullptr;

@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: RemoveEntry.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Node
@@ -58,7 +62,7 @@ extern "C" int Append_1406987A0(Request**);
 extern "C" void Unlink_1406B66E0(List*, u16);
 }
 
-// @decomp va=0x1405d6b40 symbol=RemoveEntry_1405D6B40 status=matched name=sub_1405d6b40 subsys=client_entities
+// @decomp va=0x1405d6b40 symbol=RemoveEntry_1405D6B40 status=cleaned name=RemoveEntry subsys=client_entities
 extern "C" DECOMP_NOINLINE void RemoveEntry_1405D6B40(Manager* mgr, u16 index)
 {
     if (index == 0xffff)

@@ -1,3 +1,4 @@
+// Server script trace entity and script query entity.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -19,7 +20,7 @@ static FORCEINLINE const float* VectorData(const Value& arg)
 }
 }
 
-// @decomp va=0x140c84040 symbol=ScriptTraceEntity_140C84040 status=matched name=sub_140c84040 subsys=server_and_world
+// @decomp va=0x140c84040 symbol=ScriptTraceEntity_140C84040 status=cleaned name=ScriptTraceEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptTraceEntity_140C84040(VM* vm)
 {
     Value arg = vm->args[8];
@@ -31,7 +32,7 @@ extern "C" DECOMP_NOINLINE int ScriptTraceEntity_140C84040(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140c85270 symbol=ScriptQueryEntity_140C85270 status=matched name=sub_140c85270 subsys=server_and_world
+// @decomp va=0x140c85270 symbol=ScriptQueryEntity_140C85270 status=cleaned name=ScriptQueryEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptQueryEntity_140C85270(VM* vm)
 {
     const Value* args = vm->args;

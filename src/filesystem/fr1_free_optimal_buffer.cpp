@@ -1,3 +1,4 @@
+// Source Engine filesystem: CFileSystem_Stdio::vfunc_71 (FileSystemStdio_FreeOptimalBuffer) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -17,7 +18,7 @@ extern "C" Allocator* InitAllocator_140462930();
 extern "C" void FreeAligned_1401D1D80(void*);
 }
 
-// @decomp va=0x14038df60 symbol=FileSystemStdio_FreeOptimalBuffer_14038DF60 status=matched name=CFileSystem_Stdio::vfunc_71 subsys=files_and_rpak
+// @decomp va=0x14038df60 symbol=FileSystemStdio_FreeOptimalBuffer_14038DF60 status=cleaned name=CFileSystem_Stdio::vfunc_71 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void FileSystemStdio_FreeOptimalBuffer_14038DF60(void*, void* memory)
 {
     if (!SupportsAlignedIo_14038DC60())

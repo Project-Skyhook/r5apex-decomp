@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::ProgressBar::PaintProgressBar implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -55,7 +56,7 @@ __forceinline int CountSegments(const ProgressBar* bar, int span)
 }
 }
 
-// @decomp va=0x1404d7f60 symbol=PaintProgressBar_1404D7F60 status=matched name=vgui::ProgressBar::vfunc_135 subsys=vgui_and_input
+// @decomp va=0x1404d7f60 symbol=PaintProgressBar_1404D7F60 status=cleaned name=vgui::ProgressBar::PaintProgressBar subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void PaintProgressBar_1404D7F60(ProgressBar* bar)
 {
     int width, height;

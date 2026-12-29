@@ -1,3 +1,4 @@
+// Server CVGuiScreen helper: spawn v gui screen.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -53,7 +54,7 @@ extern void SetActualSize_140E3FF50(byte*, float, float);
 }
 using namespace ServerScreen;
 
-// @decomp va=0x140e3fb30 symbol=SpawnVGuiScreen_140E3FB30 status=matched name=CVGuiScreen::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e3fb30 symbol=SpawnVGuiScreen_140E3FB30 status=cleaned name=CVGuiScreen::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SpawnVGuiScreen_140E3FB30(u8* self)
 {
     using Precache = void (*)(u8*);

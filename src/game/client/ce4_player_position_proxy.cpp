@@ -3,6 +3,10 @@
 #include <intrin.h>
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CPlayerSpeedProxy::vfunc_1, CPlayerPositionProxy::vfunc_1.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vector
@@ -73,7 +77,7 @@ static FORCEINLINE Player* GetLocalPlayer()
 }
 }
 
-// @decomp va=0x14073ae70 symbol=PlayerSpeedProxy_Bind_14073AE70 status=matched name=CPlayerSpeedProxy::vfunc_1 subsys=client_entities
+// @decomp va=0x14073ae70 symbol=PlayerSpeedProxy_Bind_14073AE70 status=cleaned name=CPlayerSpeedProxy::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void PlayerSpeedProxy_Bind_14073AE70(Proxy* proxy)
 {
     Player* player = GetLocalPlayer();
@@ -92,7 +96,7 @@ extern "C" DECOMP_NOINLINE void PlayerSpeedProxy_Bind_14073AE70(Proxy* proxy)
     }
 }
 
-// @decomp va=0x14073afa0 symbol=PlayerPositionProxy_Bind_14073AFA0 status=matched name=CPlayerPositionProxy::vfunc_1 subsys=client_entities
+// @decomp va=0x14073afa0 symbol=PlayerPositionProxy_Bind_14073AFA0 status=cleaned name=CPlayerPositionProxy::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void PlayerPositionProxy_Bind_14073AFA0(Proxy* proxy)
 {
     Player* player = GetLocalPlayer();

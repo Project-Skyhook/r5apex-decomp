@@ -1,3 +1,4 @@
+// Server AI limit shot rest.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -54,7 +55,7 @@ __forceinline Weapon* Resolve(unsigned handle)
 }
 }
 
-// @decomp va=0x140e99c40 symbol=LimitShotRest_140E99C40 status=matched name=sub_140e99c40 subsys=ai_and_nav
+// @decomp va=0x140e99c40 symbol=LimitShotRest_140E99C40 status=cleaned name=LimitShotRest subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void LimitShotRest_140E99C40(NPC* npc)
 {
     if (npc->resting && npc->nextShot > gpGlobals_14D4EC368->curtime)

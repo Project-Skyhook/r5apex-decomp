@@ -1,3 +1,4 @@
+// Server CSaveRestoreBlockSet helper: write block headers.
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
 #include "tier0/platform.h"
@@ -116,7 +117,7 @@ static FORCEINLINE void Write(Save* save, List<Block>& blocks)
 }
 }
 
-// @decomp va=0x140c11930 symbol=WriteBlockHeaders_140C11930 status=matched name=CSaveRestoreBlockSet::vfunc_3 subsys=server_and_world
+// @decomp va=0x140c11930 symbol=WriteBlockHeaders_140C11930 status=cleaned name=CSaveRestoreBlockSet::vfunc_3 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void WriteBlockHeaders_140C11930(BlockSet* set, Save* save)
 {
     int base = save->methods->Position(save);

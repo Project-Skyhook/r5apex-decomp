@@ -1,3 +1,4 @@
+// Server break glass and remove.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -158,7 +159,7 @@ extern void* g_methods_1414DC080[];
 }
 using namespace GlassEffects;
 
-// @decomp va=0x140d4db80 symbol=BreakGlassAndRemove_140D4DB80 status=matched subsys=server_and_world
+// @decomp va=0x140d4db80 symbol=BreakGlassAndRemove_140D4DB80 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BreakGlassAndRemove_140D4DB80(Glass* self)
 {
     Filter filter;

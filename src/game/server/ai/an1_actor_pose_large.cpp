@@ -1,3 +1,4 @@
+// Server AI actor on new model.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -72,7 +73,7 @@ FORCEINLINE int Lookup(NPC* npc, const char* name)
 }
 }
 
-// @decomp va=0x140e82600 symbol=ActorOnNewModel_140E82600 status=matched name=shared_vfunc_e82600 subsys=ai_and_nav
+// @decomp va=0x140e82600 symbol=ActorOnNewModel_140E82600 status=cleaned name=ActorOnNewModel subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ActorOnNewModel_140E82600(NPC* npc)
 {
     BaseOnNewModel_140CC9790(npc);

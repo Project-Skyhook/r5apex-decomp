@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Script_GetModelCacheHandle.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Model;
@@ -19,7 +23,7 @@ extern "C" ModelInfo* g_ModelInfo_14D413E20;
 extern "C" void Script_Error_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x140771020 symbol=Script_GetModelCacheHandle_140771020 status=matched name=sub_140771020 subsys=client_entities
+// @decomp va=0x140771020 symbol=Script_GetModelCacheHandle_140771020 status=cleaned name=Script_GetModelCacheHandle subsys=client_entities
 extern "C" DECOMP_NOINLINE unsigned short Script_GetModelCacheHandle_140771020(const char* caller, const char* modelName)
 {
     constexpr unsigned short InvalidHandle = 0xffff;

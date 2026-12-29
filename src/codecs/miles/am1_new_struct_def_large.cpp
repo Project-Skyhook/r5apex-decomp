@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: Miles_NewStructDef implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -52,7 +53,7 @@ extern "C" void* StructDefMethods_1414D61E8[];
 extern "C" RefCounted* NewTable_140B1D370(State*, int, int);
 }
 
-// @decomp va=0x141068cf0 symbol=Miles_NewStructDef_141068CF0 status=matched name=sub_141068cf0 subsys=audio_and_miles
+// @decomp va=0x141068cf0 symbol=Miles_NewStructDef_141068CF0 status=cleaned name=Miles_NewStructDef subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE SQStructDef* Miles_NewStructDef_141068CF0(State* state)
 {
     Bytes_14D4F3900[state->context] += sizeof(SQStructDef);

@@ -1,3 +1,4 @@
+// Server CTeam datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -73,7 +74,7 @@ struct Registration
 }
 using namespace EntityFields_140E12830;
 
-// @decomp va=0x140e12830 symbol=GetCTeamDataMap status=matched name=sub_140e12830 subsys=server_and_world
+// @decomp va=0x140e12830 symbol=GetCTeamDataMap status=cleaned name=GetCTeamDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCTeamDataMap(void* entity)
 {
     static Registration registration;

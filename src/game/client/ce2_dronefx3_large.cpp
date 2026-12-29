@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <string.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_NPC_Drone::vfunc_94 (DroneEffects).
+// ---------------------------------------------------------------------------
+
 namespace DroneEffects
 {
 struct Vector
@@ -85,7 +89,7 @@ FORCEINLINE Player *Handle::Get() const
     return entry.serial == value >> 16 ? entry.entity : nullptr;
 }
 
-// @decomp va=0x14063e340 symbol=DroneEffects_14063E340 status=matched name=C_NPC_Drone::vfunc_94 subsys=client_entities
+// @decomp va=0x14063e340 symbol=DroneEffects_14063E340 status=cleaned name=C_NPC_Drone::vfunc_94 subsys=client_entities
 extern "C" int DroneEffects_14063E340(Drone *self)
 {
     if (gpGlobals_14171F448->frameTime == 0.0f)

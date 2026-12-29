@@ -111,7 +111,7 @@ struct RecordVector
     }
 };
 
-// @decomp va=0x14050b4d0 symbol=InsertRecords_14050B4D0 status=matched name=sub_14050b4d0 subsys=vgui_and_input
+// @decomp va=0x14050b4d0 symbol=InsertRecords_14050B4D0 status=cleaned name=InsertRecords subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int InsertRecords_14050B4D0(RecordVector<20>* __restrict self, int index, int n)
 {
     if (!n)

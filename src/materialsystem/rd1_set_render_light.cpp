@@ -1,3 +1,4 @@
+// Source Engine materialsystem: CMatRenderContext::SetRenderLight implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -19,7 +20,7 @@ extern "C" RenderState g_RenderState_141989BE0;
 extern "C" void UpdateLight_1404097f0(LightState*, void*);
 }
 
-// @decomp va=0x1403d11f0 symbol=SetRenderLight_1403D11F0 status=matched name=CMatRenderContext::vfunc_36 subsys=rendering
+// @decomp va=0x1403d11f0 symbol=SetRenderLight_1403D11F0 status=cleaned name=CMatRenderContext::SetRenderLight subsys=rendering
 extern "C" DECOMP_NOINLINE void SetRenderLight_1403D11F0(void*, u16 index, void* data)
 {
     const u64 slot = _mm_cvtsi128_si64(_mm_cvtsi64_si128(static_cast<u64>(index)));

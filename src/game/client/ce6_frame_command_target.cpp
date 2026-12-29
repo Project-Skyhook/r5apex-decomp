@@ -4,6 +4,10 @@
 
 // @decomp-ltcg
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: BaseModFrame_SetCommandTarget.
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Panel;
 struct Surface;
@@ -82,7 +86,7 @@ static FORCEINLINE int ChildCount(Panel* parent) {
 }
 }
 
-// @decomp va=0x140928880 symbol=BaseModFrame_SetCommandTarget status=matched name=shared_vfunc_928880 subsys=client_entities
+// @decomp va=0x140928880 symbol=BaseModFrame_SetCommandTarget status=cleaned name=BaseModFrame_SetCommandTarget subsys=client_entities
 extern "C" void BaseModFrame_SetCommandTarget(Panel* panel, const char* childName) {
     Panel* child = nullptr;
     for (int index = 0; index < ChildCount(panel); ++index) {

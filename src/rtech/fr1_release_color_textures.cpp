@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Source Engine rtech: CColorCorrectionSystem::ReleaseTextures implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -41,7 +42,7 @@ extern "C" TextureSlot** g_TexturePages_167200588;
 extern "C" void* Clear_14119FFD0(void*, int, size_t);
 }
 
-// @decomp va=0x1403aa0a0 symbol=ReleaseColorCorrectionTextures_1403AA0A0 status=matched name=CColorCorrectionSystem::ReleaseTextures subsys=files_and_rpak
+// @decomp va=0x1403aa0a0 symbol=ReleaseColorCorrectionTextures_1403AA0A0 status=cleaned name=CColorCorrectionSystem::ReleaseTextures subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ReleaseColorCorrectionTextures_1403AA0A0(ColorCorrection* correction)
 {
     const u16 first = g_TextureFirst_141322DF8;

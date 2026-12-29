@@ -1,7 +1,8 @@
+// Server VScript binding for get index.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
-// @decomp va=0x140d19680 symbol=SQ_GetIndex status=matched name=sub_140d19680 subsys=server_and_world
+// @decomp va=0x140d19680 symbol=SQ_GetIndex status=cleaned name=SQ_GetIndex subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetIndex(VM* vm)
 {
     void* receiver;

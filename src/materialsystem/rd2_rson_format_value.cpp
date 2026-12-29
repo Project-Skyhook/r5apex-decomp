@@ -1,3 +1,4 @@
+// Source Engine materialsystem: RSON_FormatValue implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -28,7 +29,7 @@ extern "C" char* TLS_FormatAppend_140437D00(const char*, ...);
 extern "C" void RSON_FormatObject_140444F50(RsonNode*, int);
 }
 
-// @decomp va=0x140444fe0 symbol=RSON_FormatValue_140444FE0 status=matched name=RSON_FormatValue subsys=rendering
+// @decomp va=0x140444fe0 symbol=RSON_FormatValue_140444FE0 status=cleaned name=RSON_FormatValue subsys=rendering
 extern "C" DECOMP_NOINLINE void RSON_FormatValue_140444FE0(RsonValue* value, int depth)
 {
     switch (value->type)

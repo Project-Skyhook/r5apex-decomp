@@ -1,3 +1,4 @@
+// Source Engine vphysics: CMatSystemSurface::vfunc_203 (GetTextWidth) implementation.
 #include "tier0/platform.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -25,7 +26,7 @@ extern "C" void (*g_Measure_14D410AA0)(const char*, u16, float, int, float*, flo
 extern "C" void ConvertText_14053CB70(char*, const wchar_t*, int);
 }
 
-// @decomp va=0x1405482d0 symbol=GetTextWidth_1405482D0 status=matched name=CMatSystemSurface::vfunc_203 subsys=physics
+// @decomp va=0x1405482d0 symbol=GetTextWidth_1405482D0 status=cleaned name=CMatSystemSurface::vfunc_203 subsys=physics
 extern "C" DECOMP_NOINLINE int GetTextWidth_1405482D0(void*, u16 font, int size, const char* format, ...)
 {
     char text[1024];

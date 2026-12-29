@@ -1,3 +1,4 @@
+// Source Engine filesystem: Reader_ReleaseBuffers implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -48,7 +49,7 @@ FORCEINLINE void ReleaseBuffer(Buffer& buffer)
 }
 }
 
-// @decomp va=0x14037c990 symbol=Reader_ReleaseBuffers_14037C990 status=matched name=sub_14037c990 subsys=files_and_rpak
+// @decomp va=0x14037c990 symbol=Reader_ReleaseBuffers_14037C990 status=cleaned name=Reader_ReleaseBuffers subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Reader_ReleaseBuffers_14037C990(Reader* reader)
 {
     UtlResetObj_Clear(reader);

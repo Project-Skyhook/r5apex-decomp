@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Source Engine rtech: BindColorLookupTextures implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -34,7 +35,7 @@ extern "C" void SortTopLookupWeights_1403AAF50(u16*, u16*, u16*);
 extern "C" void BindLookupTexture_140411680(int, u16);
 }
 
-// @decomp va=0x1403aa780 symbol=BindColorLookupTextures_1403AA780 status=matched name=sub_1403aa780 subsys=files_and_rpak
+// @decomp va=0x1403aa780 symbol=BindColorLookupTextures_1403AA780 status=cleaned name=BindColorLookupTextures subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void BindColorLookupTextures_1403AA780()
 {
     u32 count = 0;

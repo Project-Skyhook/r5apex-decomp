@@ -1,3 +1,4 @@
+// Source Engine filesystem: NextPath implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -45,7 +46,7 @@ extern "C" u16 g_TemporaryPackId_14172DA2C;
 extern "C" bool VisitedPaths_CheckAndAdd_14037DCF0(VisitedPaths*, const int*);
 }
 
-// @decomp va=0x14038bf60 symbol=NextPath_14038BF60 status=matched name=sub_14038bf60 subsys=files_and_rpak
+// @decomp va=0x14038bf60 symbol=NextPath_14038BF60 status=cleaned name=NextPath subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE SearchPath* NextPath_14038BF60(Search* search)
 {
     ++search->index;

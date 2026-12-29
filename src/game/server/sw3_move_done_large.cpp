@@ -1,3 +1,4 @@
+// Server CFuncMoveLinear helper: move linear done.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 namespace LinearMotion
@@ -66,7 +67,7 @@ extern void UpdateMove_140B5D130(Entity*);
 }
 using namespace LinearMotion;
 
-// @decomp va=0x140d53290 symbol=MoveLinearDone status=matched name=CFuncMoveLinear::vfunc_43 subsys=server_and_world
+// @decomp va=0x140d53290 symbol=MoveLinearDone status=cleaned name=CFuncMoveLinear::vfunc_43 subsys=server_and_world
 extern "C" void MoveLinearDone(Entity* self)
 {
     self->think = StopSound_140D53230;

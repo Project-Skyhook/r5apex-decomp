@@ -4,6 +4,10 @@
 #include <emmintrin.h>
 #include <math.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities (4 functions): CEqualsProxy::vfunc_1, and 3 more.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Material
@@ -192,7 +196,7 @@ extern "C" void SetValue_1406E7A50(Proxy*, float);
 extern "C" void SetValue_1406E7C30(Proxy*, float, float, float, float);
 }
 
-// @decomp va=0x140708070 symbol=BindEqualsProxy status=matched name=CEqualsProxy::vfunc_1 subsys=client_entities
+// @decomp va=0x140708070 symbol=BindEqualsProxy status=cleaned name=CEqualsProxy::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void BindEqualsProxy(Proxy* proxy)
 {
     float value[4];
@@ -204,7 +208,7 @@ extern "C" DECOMP_NOINLINE void BindEqualsProxy(Proxy* proxy)
         SetValue_1406E7C30(proxy, value[0], value[1], value[2], value[3]);
 }
 
-// @decomp va=0x140708c30 symbol=BindAbsProxy status=matched name=CAbsProxy::vfunc_1 subsys=client_entities
+// @decomp va=0x140708c30 symbol=BindAbsProxy status=cleaned name=CAbsProxy::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void BindAbsProxy(Proxy* proxy)
 {
     float value[4];
@@ -222,7 +226,7 @@ extern "C" DECOMP_NOINLINE void BindAbsProxy(Proxy* proxy)
 
 
 
-// @decomp va=0x1406e76a0 symbol=ReadMaterialParam_1406E76A0 status=matched name=sub_1406e76a0 subsys=client_entities
+// @decomp va=0x1406e76a0 symbol=ReadMaterialParam_1406E76A0 status=cleaned name=ReadMaterialParam subsys=client_entities
 extern "C" DECOMP_NOINLINE float ReadMaterialParam_1406E76A0(MaterialParam* param)
 {
     if (param->id == -1)
@@ -238,7 +242,7 @@ extern "C" DECOMP_NOINLINE float ReadMaterialParam_1406E76A0(MaterialParam* para
 
 
 
-// @decomp va=0x1406e7c30 symbol=SetValue_1406E7C30 status=matched name=sub_1406e7c30 subsys=client_entities
+// @decomp va=0x1406e7c30 symbol=SetValue_1406E7C30 status=cleaned name=SetValue subsys=client_entities
 extern "C" DECOMP_NOINLINE void SetValue_1406E7C30(Proxy* proxy, float x, float y, float z, float w)
 {
     switch (proxy->resultType)

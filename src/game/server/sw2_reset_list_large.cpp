@@ -1,3 +1,4 @@
+// Server CEntityListSystem helper: reset entity list.
 #include "tier0/platform.h"
 
 namespace
@@ -89,7 +90,7 @@ static FORCEINLINE void Purge(Vector<void*>& entities)
     }
 }
 
-// @decomp va=0x140d38310 symbol=ResetEntityList_140D38310 status=matched name=CEntityListSystem::vfunc_7 subsys=server_and_world
+// @decomp va=0x140d38310 symbol=ResetEntityList_140D38310 status=cleaned name=CEntityListSystem::vfunc_7 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ResetEntityList_140D38310(void*)
 {
     RemoveListener(&g_Listener_14239EB78);

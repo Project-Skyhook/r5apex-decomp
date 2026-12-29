@@ -1,3 +1,4 @@
+// Server create dynamic entity.
 // @decomp-flags /volatile:ms /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -64,7 +65,7 @@ static FORCEINLINE void ClearField(byte* entity, size_t offset)
 }
 using namespace DynamicEntityFactory;
 
-// @decomp va=0x140c81c00 symbol=CreateDynamicEntity_140C81C00 status=matched name=sub_140c81c00 subsys=server_and_world
+// @decomp va=0x140c81c00 symbol=CreateDynamicEntity_140C81C00 status=cleaned name=CreateDynamicEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CreateDynamicEntity_140C81C00(void*, const char* name)
 {
     if (!allocator_14D40B538)

@@ -1,3 +1,4 @@
+// Server reset animating.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -57,7 +58,7 @@ extern void LoadStudio_140B4F170(Animating*);
 extern void Reset_140C2F740(void*);
 extern void QueueAnimating_140CCCCA0(Animating*);
 
-// @decomp va=0x140cc9790 symbol=ResetAnimating_140CC9790 status=matched name=shared_vfunc_cc9790 subsys=server_and_world
+// @decomp va=0x140cc9790 symbol=ResetAnimating_140CC9790 status=cleaned name=ResetAnimating subsys=server_and_world
 extern "C" void ResetAnimating_140CC9790(Animating* self)
 {
     Release_1401D2240(self->boneData);

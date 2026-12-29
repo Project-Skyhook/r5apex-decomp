@@ -1,3 +1,4 @@
+// Server AI script get squad position.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "vscript/script_numeric.h"
@@ -32,7 +33,7 @@ static FORCEINLINE void PushNull(VM* vm)
     ReplaceSlot(slot, g_sqNullValue_142348B20);
 }
 
-// @decomp va=0x140ebfc40 symbol=Script_GetSquadPosition_140EBFC40 status=matched name=sub_140ebfc40 subsys=ai_and_nav
+// @decomp va=0x140ebfc40 symbol=Script_GetSquadPosition_140EBFC40 status=cleaned name=Script_GetSquadPosition subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int Script_GetSquadPosition_140EBFC40(NPC* npc, VM* vm)
 {
     if (!npc->squad)

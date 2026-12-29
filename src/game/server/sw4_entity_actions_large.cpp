@@ -1,3 +1,4 @@
+// Server is locked by master and send proxy team player.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -31,7 +32,7 @@ extern bool IsMasterTriggered_140E38EB0(const char*, Entity*);
 }
 using namespace EntityActions;
 
-// @decomp va=0x140e10970 symbol=IsLockedByMaster_140E10970 status=matched name=shared_vfunc_e10970 subsys=server_and_world
+// @decomp va=0x140e10970 symbol=IsLockedByMaster_140E10970 status=cleaned name=IsLockedByMaster subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool IsLockedByMaster_140E10970(Toggle* self)
 {
     if (self->master)
@@ -49,7 +50,7 @@ extern "C" DECOMP_NOINLINE bool IsLockedByMaster_140E10970(Toggle* self)
     return false;
 }
 
-// @decomp va=0x140e12050 symbol=SendProxyTeamPlayer_140E12050 status=matched name=sub_140e12050 subsys=server_and_world
+// @decomp va=0x140e12050 symbol=SendProxyTeamPlayer_140E12050 status=cleaned name=SendProxyTeamPlayer subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SendProxyTeamPlayer_140E12050(void*, void*, Team* team, int* result, int i)
 {
     short index = team->players[i]->index;

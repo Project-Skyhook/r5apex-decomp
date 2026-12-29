@@ -1,3 +1,4 @@
+// Server AI select schedule, select fail schedule, and request schedule.
 #include "tier0/platform.h"
 
 namespace
@@ -55,7 +56,7 @@ extern "C" int SelectByState_140EDC5B0(NPC*);
 extern "C" void SelectByRule_140EDCD10(NPC*, Selection*, void*);
 }
 
-// @decomp va=0x140ec7b10 symbol=SelectSchedule_140EC7B10 status=matched name=shared_vfunc_ec7b10 subsys=ai_and_nav
+// @decomp va=0x140ec7b10 symbol=SelectSchedule_140EC7B10 status=cleaned name=SelectSchedule subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Schedule* SelectSchedule_140EC7B10(NPC* npc)
 {
     npc->selector = nullptr;
@@ -74,7 +75,7 @@ extern "C" DECOMP_NOINLINE Schedule* SelectSchedule_140EC7B10(NPC* npc)
     return &g_Schedules_165C4EF30[npc->methods->Translate(npc, id)];
 }
 
-// @decomp va=0x140ec7ba0 symbol=SelectFailSchedule_140EC7BA0 status=matched name=shared_vfunc_ec7ba0 subsys=ai_and_nav
+// @decomp va=0x140ec7ba0 symbol=SelectFailSchedule_140EC7BA0 status=cleaned name=SelectFailSchedule subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Schedule* SelectFailSchedule_140EC7BA0(NPC* npc)
 {
     Task* task = nullptr;
@@ -86,7 +87,7 @@ extern "C" DECOMP_NOINLINE Schedule* SelectFailSchedule_140EC7BA0(NPC* npc)
     return &g_Schedules_165C4EF30[npc->methods->Translate(npc, id)];
 }
 
-// @decomp va=0x140ec11d0 symbol=RequestSchedule_140EC11D0 status=matched name=sub_140ec11d0 subsys=ai_and_nav
+// @decomp va=0x140ec11d0 symbol=RequestSchedule_140EC11D0 status=cleaned name=RequestSchedule subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void RequestSchedule_140EC11D0(NPC* npc, const char* name)
 {
     if (!name || !*name)

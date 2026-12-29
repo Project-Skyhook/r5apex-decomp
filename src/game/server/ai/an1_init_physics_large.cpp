@@ -1,3 +1,4 @@
+// Server AI init NPC physics.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -65,7 +66,7 @@ __forceinline void Update(NPC* npc)
 }
 }
 
-// @decomp va=0x140e977d0 symbol=InitNPCPhysics_140E977D0 status=matched name=sub_140e977d0 subsys=ai_and_nav
+// @decomp va=0x140e977d0 symbol=InitNPCPhysics_140E977D0 status=cleaned name=InitNPCPhysics subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void InitNPCPhysics_140E977D0(NPC* npc)
 {
     if (npc->moveType == 7)

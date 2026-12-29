@@ -2,6 +2,10 @@
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: BuildSquareWave.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct WaveParams
@@ -16,7 +20,7 @@ struct Samples
 };
 }
 
-// @decomp va=0x1406c60b0 symbol=BuildSquareWave_1406C60B0 status=matched name=sub_1406c60b0 subsys=client_entities
+// @decomp va=0x1406c60b0 symbol=BuildSquareWave_1406C60B0 status=cleaned name=BuildSquareWave subsys=client_entities
 extern "C" DECOMP_NOINLINE void BuildSquareWave_1406C60B0(Samples* output, const WaveParams* p)
 {
     int halfPeriod = int(30.0f / (p->frequency * 2.0f));

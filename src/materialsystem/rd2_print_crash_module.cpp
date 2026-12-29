@@ -1,3 +1,4 @@
+// Source Engine materialsystem: PrintCrashModule implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -74,7 +75,7 @@ static FORCEINLINE void CacheModuleName(char* name)
 }
 }
 
-// @decomp va=0x140447630 symbol=PrintCrashModule_140447630 status=matched name=sub_140447630 subsys=rendering
+// @decomp va=0x140447630 symbol=PrintCrashModule_140447630 status=cleaned name=PrintCrashModule subsys=rendering
 extern "C" DECOMP_NOINLINE void PrintCrashModule_140447630(DiagnosticOutput* output, const char* address, bool cacheName)
 {
     Module* module;

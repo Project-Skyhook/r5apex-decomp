@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::vfunc_94 (BeginMapAccess) implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -66,7 +67,7 @@ extern "C" AsyncFile* OpenAsync_14038B050(FileSystem*, AsyncFile*, const char*);
 extern "C" void* TrackFile_14037F2C0(FileSystem*, const char*, const char*, void*);
 }
 
-// @decomp va=0x140383370 symbol=BeginMapAccess_140383370 status=matched name=CBaseFileSystem::vfunc_94 subsys=files_and_rpak
+// @decomp va=0x140383370 symbol=BeginMapAccess_140383370 status=cleaned name=CBaseFileSystem::vfunc_94 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void BeginMapAccess_140383370(FileSystem* fs)
 {
     if (fs->mapUsers++ != 0)

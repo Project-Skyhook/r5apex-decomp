@@ -2,6 +2,10 @@
 #include <intrin.h>
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DestroySurface.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Allocator
@@ -71,7 +75,7 @@ extern "C" void* g_Table_1413D6268[];
 extern "C" void* g_Table_1413DEF78[];
 }
 
-// @decomp va=0x1406391d0 symbol=DestroySurface_1406391D0 status=matched name=sub_1406391d0 subsys=client_entities
+// @decomp va=0x1406391d0 symbol=DestroySurface_1406391D0 status=cleaned name=DestroySurface subsys=client_entities
 extern "C" DECOMP_NOINLINE void DestroySurface_1406391D0(Surface* self)
 {
     self->table = g_Table_1413D3528;

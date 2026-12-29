@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Source Engine engine: DrawSkyBox implementation.
 #include <xmmintrin.h>
 #include "tier0/platform.h"
 
@@ -101,7 +102,7 @@ static DECOMP_NOINLINE void BuildSkyVertex_14022B3F0(float x, float y, int face,
 }
 }
 
-// @decomp va=0x14022b540 symbol=DrawSkyBox_14022B540 status=matched name=sub_14022b540 subsys=engine_core
+// @decomp va=0x14022b540 symbol=DrawSkyBox_14022B540 status=cleaned name=DrawSkyBox subsys=engine_core
 extern "C" void DrawSkyBox_14022B540(const float* origin)
 {
     MaterialSystem* materials = g_Materials_14D40B378;

@@ -1,3 +1,4 @@
+// Source Engine game/shared: InvokePointerFloat implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -17,7 +18,7 @@ struct ScriptArg
 extern "C" void InvokeCallback_141055BF0(void*, void*, ScriptArg*, int, void*, void*);
 }
 
-// @decomp va=0x140a1b090 symbol=InvokePointerFloat_140A1B090 status=matched name=sub_140a1b090 subsys=weapons_and_combat
+// @decomp va=0x140a1b090 symbol=InvokePointerFloat_140A1B090 status=cleaned name=InvokePointerFloat subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void InvokePointerFloat_140A1B090(
     void* vm, void* callback, ScriptArg*, int, void* result, void* object, float number)
 {

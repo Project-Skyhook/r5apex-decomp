@@ -1,3 +1,4 @@
+// Server EnvShake datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -73,7 +74,7 @@ struct Registration
 }
 using namespace EntityFields_140D44050;
 
-// @decomp va=0x140d44050 symbol=GetEnvShakeDataMap status=matched name=sub_140d44050 subsys=server_and_world
+// @decomp va=0x140d44050 symbol=GetEnvShakeDataMap status=cleaned name=GetEnvShakeDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetEnvShakeDataMap(void* entity)
 {
     static Registration registration;

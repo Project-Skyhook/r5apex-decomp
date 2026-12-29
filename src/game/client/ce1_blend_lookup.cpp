@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetBlend.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct BlendEnvelope
@@ -35,7 +39,7 @@ FORCEINLINE float EvaluateBlend(const BlendEnvelope& envelope, float time)
 }
 }
 
-// @decomp va=0x1405f1510 symbol=GetBlend_1405F1510 status=matched name=sub_1405f1510 subsys=client_entities
+// @decomp va=0x1405f1510 symbol=GetBlend_1405F1510 status=cleaned name=GetBlend subsys=client_entities
 extern "C" DECOMP_NOINLINE float GetBlend_1405F1510(const ClientEntity* entity)
 {
     const float time = g_Globals_14171F448->currentTime;

@@ -3,6 +3,10 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetEntityAxes.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vector3
@@ -26,7 +30,7 @@ FORCEINLINE void GetColumn(const ClientEntity* entity, Vector3* out, int column)
 }
 }
 
-// @decomp va=0x140617b60 symbol=GetEntityAxes_140617B60 status=matched name=shared_vfunc_617b60 subsys=client_entities
+// @decomp va=0x140617b60 symbol=GetEntityAxes_140617B60 status=cleaned name=GetEntityAxes subsys=client_entities
 extern "C" DECOMP_NOINLINE void GetEntityAxes_140617B60(ClientEntity* entity, Vector3* forward, Vector3* right, Vector3* up)
 {
     ComputeOrigin_14061F810(entity);

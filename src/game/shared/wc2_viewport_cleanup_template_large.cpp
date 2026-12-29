@@ -1,3 +1,4 @@
+// Source Engine game/shared: FullscreenViewport::RemovePanels implementation.
 #include "tier1/utl_tree_free_values.h"
 
 namespace
@@ -45,7 +46,7 @@ extern "C" void TreeRemoveAll_140A6D760(Tree*);
 extern "C" Manager* g_Panels_14D40B358;
 }
 
-// @decomp va=0x140a6c9e0 symbol=RemovePanels_140A6C9E0 status=matched name=FullscreenViewport::vfunc_264 subsys=weapons_and_combat
+// @decomp va=0x140a6c9e0 symbol=RemovePanels_140A6C9E0 status=cleaned name=FullscreenViewport::RemovePanels subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void RemovePanels_140A6C9E0(Viewport* viewport)
 {
     for (s32 index = 0; index < viewport->count; ++index)

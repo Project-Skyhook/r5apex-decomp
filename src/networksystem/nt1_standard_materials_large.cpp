@@ -1,5 +1,6 @@
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
+// Source Engine networksystem: InitializeStandardMaterials implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -63,7 +64,7 @@ __forceinline void* FindStandardMaterial()
 }
 }
 
-// @decomp va=0x1403367a0 symbol=InitializeStandardMaterials status=matched name=InitializeStandardMaterials subsys=network
+// @decomp va=0x1403367a0 symbol=InitializeStandardMaterials status=cleaned name=InitializeStandardMaterials subsys=network
 extern "C" DECOMP_NOINLINE void InitializeStandardMaterials()
 {
     static MaterialLock lock(4000);

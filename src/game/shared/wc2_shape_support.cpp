@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: UpdateShapeCollectionSupport implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ struct ShapeCollection
 
 extern "C" void UpdateShapeSupport_140A9C2F0(SweepShape*, f32, void*);
 
-// @decomp va=0x140a870e0 symbol=UpdateShapeCollectionSupport_140A870E0 status=matched name=sub_140a870e0 subsys=weapons_and_combat
+// @decomp va=0x140a870e0 symbol=UpdateShapeCollectionSupport_140A870E0 status=cleaned name=UpdateShapeCollectionSupport subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void UpdateShapeCollectionSupport_140A870E0(ShapeCollection** collection)
 {
     ShapeCollection* shapes = *collection;

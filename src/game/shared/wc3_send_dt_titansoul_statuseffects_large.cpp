@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine game/shared: SendInit_DT_TitanSoul_StatusEffects implementation.
 #include "tier0/platform.h"
 
 namespace Send_DT_TitanSoul_StatusEffects
@@ -153,7 +154,7 @@ extern "C" Table SendTable_1427D58D0;
 }
 using namespace Send_DT_TitanSoul_StatusEffects;
 
-// @decomp va=0x141034a30 symbol=SendInit_DT_TitanSoul_StatusEffects status=matched name=sub_141034a30 subsys=weapons_and_combat
+// @decomp va=0x141034a30 symbol=SendInit_DT_TitanSoul_StatusEffects status=cleaned name=SendInit_DT_TitanSoul_StatusEffects subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_TitanSoul_StatusEffects()
 {
     static Property props[] = {

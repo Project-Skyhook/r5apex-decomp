@@ -1,3 +1,4 @@
+// Server AI check navigation entity.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ extern "C" void UpdateAbsPosition_140D00790(Entity*);
 extern "C" bool CheckNavigationPosition_140EFE6A0(void*, const Vector&, float, float);
 }
 
-// @decomp va=0x140efe7b0 symbol=CheckNavigationEntity_140EFE7B0 status=matched subsys=ai_and_nav
+// @decomp va=0x140efe7b0 symbol=CheckNavigationEntity_140EFE7B0 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CheckNavigationEntity_140EFE7B0(void* navigation, Entity* entity)
 {
     Entity* actor = entity->methods->GetActor(entity);

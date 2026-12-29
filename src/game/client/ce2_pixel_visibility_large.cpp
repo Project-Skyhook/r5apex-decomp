@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CPixelVisibilitySystem::LevelShutdownPostEntity.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Allocator
@@ -56,7 +60,7 @@ static FORCEINLINE void Purge(List& list)
 }
 }
 
-// @decomp va=0x14064a550 symbol=LevelShutdownPostEntity_14064A550 status=matched name=CPixelVisibilitySystem::LevelShutdownPostEntity subsys=client_entities
+// @decomp va=0x14064a550 symbol=LevelShutdownPostEntity_14064A550 status=cleaned name=CPixelVisibilitySystem::LevelShutdownPostEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE void LevelShutdownPostEntity_14064A550()
 {
     VisibilitySystem& system = g_Visibility_1422B7DC0;

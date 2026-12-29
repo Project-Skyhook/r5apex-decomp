@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::MenuBar::DeleteMenuBar implementation.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -26,7 +27,7 @@ extern "C" void DestroyPanel_1404C3050(void*);
 extern "C" void Delete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x1404bab10 symbol=DeleteMenuBar_1404BAB10 status=matched name=vgui::MenuBar::vfunc_37 subsys=vgui_and_input
+// @decomp va=0x1404bab10 symbol=DeleteMenuBar_1404BAB10 status=cleaned name=vgui::MenuBar::DeleteMenuBar subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE MenuBar* DeleteMenuBar_1404BAB10(MenuBar* menu, unsigned flags)
 {
     menu->methods = g_MenuBarMethods_14137EC10;

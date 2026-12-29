@@ -1,3 +1,4 @@
+// Source Engine gameui: SetAutoTextVector and SetAutoTextEntity implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -88,14 +89,14 @@ static FORCEINLINE void Update(Element* item, const void* target, int type, cons
 }
 }
 
-// @decomp va=0x14097e390 symbol=SetAutoTextVector_14097E390 status=matched name=sub_14097e390 subsys=hud_and_rui
+// @decomp va=0x14097e390 symbol=SetAutoTextVector_14097E390 status=cleaned name=SetAutoTextVector subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void SetAutoTextVector_14097E390(Element* item, const void* target, int type, const char* format)
 {
     Update<0x58, InitVector_140972F70>(item, target, type, format,
         "SetAutoTextVector must be called with HATT_DISTANCE_METERS or HATT_DISTANCE_METERS_PRECISE");
 }
 
-// @decomp va=0x14097e680 symbol=SetAutoTextEntity_14097E680 status=matched name=sub_14097e680 subsys=hud_and_rui
+// @decomp va=0x14097e680 symbol=SetAutoTextEntity_14097E680 status=cleaned name=SetAutoTextEntity subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void SetAutoTextEntity_14097E680(Element* item, const void* target, int type, const char* format)
 {
     Update<0x50, InitEntity_140973290>(item, target, type, format,

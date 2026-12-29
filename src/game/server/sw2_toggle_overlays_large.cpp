@@ -1,3 +1,4 @@
+// Server toggle entity overlays.
 #include "tier0/platform.h"
 
 namespace
@@ -73,7 +74,7 @@ static FORCEINLINE const Point& Origin(Entity* entity)
 }
 }
 
-// @decomp va=0x140cfde40 symbol=ToggleEntityOverlays_140CFDE40 status=matched subsys=server_and_world
+// @decomp va=0x140cfde40 symbol=ToggleEntityOverlays_140CFDE40 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ToggleEntityOverlays_140CFDE40(const Command& args)
 {
     Point center = Origin(Player(client_14D4ECBF4 + 1));

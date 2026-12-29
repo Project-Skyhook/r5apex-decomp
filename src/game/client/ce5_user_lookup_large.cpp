@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ScriptFindUser.
+// ---------------------------------------------------------------------------
+
 namespace ClientUserLookup
 {
 using namespace ScriptBinding;
@@ -80,7 +84,7 @@ static FORCEINLINE int Lookup(VM* vm)
     return FindUser_14078D2D0(vm, hardware, id, g_Users_14D4E7368);
 }
 
-// @decomp va=0x1407a79c0 symbol=ScriptFindUser_1407A79C0 status=matched name=sub_1407a79c0 subsys=client_entities
+// @decomp va=0x1407a79c0 symbol=ScriptFindUser_1407A79C0 status=cleaned name=ScriptFindUser subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptFindUser_1407A79C0(VM* vm)
 {
     int result = Lookup(vm);

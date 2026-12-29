@@ -1,3 +1,4 @@
+// Server enter observer mode.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 namespace ObserverEnter
@@ -99,7 +100,7 @@ inline void MakeNonSolid(Collision* collision)
 }
 using namespace ObserverEnter;
 
-// @decomp va=0x140dbc760 symbol=EnterObserverMode status=matched name=sub_140dbc760 subsys=server_and_world
+// @decomp va=0x140dbc760 symbol=EnterObserverMode status=cleaned name=EnterObserverMode subsys=server_and_world
 extern "C" bool EnterObserverMode(Entity* self, int mode)
 {
     for (Handle& weapon : self->weapons)

@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine materialsystem: MatrixScale implementation.
 #include "tier0/platform.h"
 
 #include <intrin.h>
@@ -15,7 +16,7 @@ struct Matrix3x4
 };
 }
 
-// @decomp va=0x14042acf0 symbol=MatrixScale_14042ACF0 status=matched name=sub_14042acf0 subsys=rendering
+// @decomp va=0x14042acf0 symbol=MatrixScale_14042ACF0 status=cleaned name=MatrixScale subsys=rendering
 extern "C" DECOMP_NOINLINE float MatrixScale_14042ACF0(const Matrix3x4& matrix)
 {
     const float unitScale = g_UnitScale_1415BB7F4;

@@ -1,3 +1,4 @@
+// Source Engine tier0: PurgeBuffers implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -38,7 +39,7 @@ struct Storage
 };
 }
 
-// @decomp va=0x14044f540 symbol=PurgeBuffers_14044F540 status=matched name=sub_14044f540 subsys=engine_core
+// @decomp va=0x14044f540 symbol=PurgeBuffers_14044F540 status=cleaned name=PurgeBuffers subsys=engine_core
 extern "C" DECOMP_NOINLINE void PurgeBuffers_14044F540(Storage* buffers)
 {
     buffers[1].Purge();

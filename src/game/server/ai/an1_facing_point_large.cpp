@@ -1,3 +1,4 @@
+// Server AI facing point.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -20,7 +21,7 @@ extern "C" void UpdateLatchedValues_140E830F0(Actor*);
 extern "C" float g_MinLength_163FEA524;
 }
 
-// @decomp va=0x140e83380 symbol=FacingPoint_140E83380 status=matched name=sub_140e83380 subsys=ai_and_nav
+// @decomp va=0x140e83380 symbol=FacingPoint_140E83380 status=cleaned name=FacingPoint subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool FacingPoint_140E83380(Actor* actor, const Vector& point)
 {
     Vector forward;

@@ -1,3 +1,4 @@
+// Server AI force AI miss player.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -46,7 +47,7 @@ extern "C" void Invoke_141055BF0(void*, void*, Variant*, int, Variant*, void*);
 extern "C" void Warning_1408DDC70(const char*, ...);
 }
 
-// @decomp va=0x140ea2df0 symbol=ForceAIMissPlayer_140EA2DF0 status=matched name=sub_140ea2df0 subsys=ai_and_nav
+// @decomp va=0x140ea2df0 symbol=ForceAIMissPlayer_140EA2DF0 status=cleaned name=ForceAIMissPlayer subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool ForceAIMissPlayer_140EA2DF0(Entity* npc, Entity* target, Weapon* weapon)
 {
     float now = gpGlobals_14D4EC368->curtime;

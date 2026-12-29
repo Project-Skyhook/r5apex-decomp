@@ -1,3 +1,4 @@
+// Server AI select navigation group schedule.
 #include "tier0/platform.h"
 
 struct AN2FrameState
@@ -91,7 +92,7 @@ static FORCEINLINE NPC* ResolveTarget(unsigned id)
     return nullptr;
 }
 
-// @decomp va=0x140edc780 symbol=SelectNavigationGroupSchedule status=matched name=shared_vfunc_edc780 subsys=ai_and_nav
+// @decomp va=0x140edc780 symbol=SelectNavigationGroupSchedule status=cleaned name=SelectNavigationGroupSchedule subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectNavigationGroupSchedule(NPC* self, int requestedSchedule)
 {
     int alternate = self->alternateSchedule;

@@ -1,3 +1,4 @@
+// Source Engine materialsystem: TexOpenVtf implementation.
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
@@ -46,7 +47,7 @@ FORCEINLINE bool NativeFormat(int format)
 }
 }
 
-// @decomp va=0x1403d99f0 symbol=TexOpenVtf_1403D99F0 status=matched name=sub_1403d99f0 subsys=rendering
+// @decomp va=0x1403d99f0 symbol=TexOpenVtf_1403D99F0 status=cleaned name=TexOpenVtf subsys=rendering
 extern "C" DECOMP_NOINLINE Interface* TexOpenVtf_1403D99F0(Texture* texture, const Region* source, Region* destination)
 {
     ComputeTextureSize_1403D7080(texture, false, nullptr);

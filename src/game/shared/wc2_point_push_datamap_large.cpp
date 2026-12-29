@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine game/shared: GetPortal_PointPushDataMap implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -86,7 +87,7 @@ extern "C" void Input_140F826D0();
 }
 using namespace EntityFields_140F81760;
 
-// @decomp va=0x140f81760 symbol=GetPortal_PointPushDataMap status=matched name=sub_140f81760 subsys=weapons_and_combat
+// @decomp va=0x140f81760 symbol=GetPortal_PointPushDataMap status=cleaned name=GetPortal_PointPushDataMap subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Map* GetPortal_PointPushDataMap(char* storage)
 {
     static Names names = { "CPortal_PointPush", 17, nullptr, 0, 0, 0 };

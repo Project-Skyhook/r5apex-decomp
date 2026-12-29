@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SetMatchmakingPlaylist, GetPlaylistName, GetPlaylistVarString, and 7 more.
+// ---------------------------------------------------------------------------
+
 namespace ClientPlaylistValues
 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -53,7 +57,7 @@ extern "C" const char g_NotFound_14143F8A8[];
 
 extern "C" const char g_SetMatchmakingPlaylistError_141440180[];
 
-// @decomp va=0x14082d070 symbol=SetMatchmakingPlaylist_14082D070 status=matched name=sub_14082d070 subsys=client_entities
+// @decomp va=0x14082d070 symbol=SetMatchmakingPlaylist_14082D070 status=cleaned name=SetMatchmakingPlaylist subsys=client_entities
 extern "C" DECOMP_NOINLINE void SetMatchmakingPlaylist_14082D070(const char* playlist)
 {
     if (!CheckConnection(g_SetMatchmakingPlaylistError_141440180))
@@ -66,7 +70,7 @@ extern "C" DECOMP_NOINLINE void SetMatchmakingPlaylist_14082D070(const char* pla
 
 extern "C" const char g_GetPlaylistNameError_14143FAB8[];
 
-// @decomp va=0x14082ba60 symbol=GetPlaylistName_14082BA60 status=matched name=sub_14082ba60 subsys=client_entities
+// @decomp va=0x14082ba60 symbol=GetPlaylistName_14082BA60 status=cleaned name=GetPlaylistName subsys=client_entities
 extern "C" DECOMP_NOINLINE const char** GetPlaylistName_14082BA60(const char** output, int index)
 {
     if (!CheckConnection(g_GetPlaylistNameError_14143FAB8))
@@ -80,7 +84,7 @@ extern "C" DECOMP_NOINLINE const char** GetPlaylistName_14082BA60(const char** o
 
 extern "C" const char g_GetPlaylistVarStringError_14143FB68[];
 
-// @decomp va=0x14082bce0 symbol=GetPlaylistVarString_14082BCE0 status=matched name=sub_14082bce0 subsys=client_entities
+// @decomp va=0x14082bce0 symbol=GetPlaylistVarString_14082BCE0 status=cleaned name=GetPlaylistVarString subsys=client_entities
 extern "C" DECOMP_NOINLINE const char* GetPlaylistVarString_14082BCE0(const char* playlist, const char* key, const char* fallback)
 {
     if (!CheckConnection(g_GetPlaylistVarStringError_14143FB68))
@@ -91,7 +95,7 @@ extern "C" DECOMP_NOINLINE const char* GetPlaylistVarString_14082BCE0(const char
 
 extern "C" const char g_GetCurrentPlaylistVarStringError_14143FC90[];
 
-// @decomp va=0x14082c180 symbol=GetCurrentPlaylistVarString_14082C180 status=matched name=sub_14082c180 subsys=client_entities
+// @decomp va=0x14082c180 symbol=GetCurrentPlaylistVarString_14082C180 status=cleaned name=GetCurrentPlaylistVarString subsys=client_entities
 extern "C" DECOMP_NOINLINE const char* GetCurrentPlaylistVarString_14082C180(const char* key, const char* fallback)
 {
     if (!CheckConnection(g_GetCurrentPlaylistVarStringError_14143FC90))
@@ -102,7 +106,7 @@ extern "C" DECOMP_NOINLINE const char* GetCurrentPlaylistVarString_14082C180(con
 
 extern "C" const char g_GetCurrentPlaylistGamemodeByIndexError_14143F6C0[];
 
-// @decomp va=0x14082c7f0 symbol=GetCurrentPlaylistGamemodeByIndex_14082C7F0 status=matched name=sub_14082c7f0 subsys=client_entities
+// @decomp va=0x14082c7f0 symbol=GetCurrentPlaylistGamemodeByIndex_14082C7F0 status=cleaned name=GetCurrentPlaylistGamemodeByIndex subsys=client_entities
 extern "C" DECOMP_NOINLINE const char* GetCurrentPlaylistGamemodeByIndex_14082C7F0(int index)
 {
     if (!CheckConnection(g_GetCurrentPlaylistGamemodeByIndexError_14143F6C0))
@@ -116,7 +120,7 @@ extern "C" DECOMP_NOINLINE const char* GetCurrentPlaylistGamemodeByIndex_14082C7
 
 extern "C" const char g_GetPlaylistGamemodeByIndexError_14143F728[];
 
-// @decomp va=0x14082c8c0 symbol=GetPlaylistGamemodeByIndex_14082C8C0 status=matched name=sub_14082c8c0 subsys=client_entities
+// @decomp va=0x14082c8c0 symbol=GetPlaylistGamemodeByIndex_14082C8C0 status=cleaned name=GetPlaylistGamemodeByIndex subsys=client_entities
 extern "C" DECOMP_NOINLINE const char* GetPlaylistGamemodeByIndex_14082C8C0(const char* playlist, int index)
 {
     if (!CheckConnection(g_GetPlaylistGamemodeByIndexError_14143F728))
@@ -130,7 +134,7 @@ extern "C" DECOMP_NOINLINE const char* GetPlaylistGamemodeByIndex_14082C8C0(cons
 
 extern "C" const char g_GetPlaylistGamemodeByIndexVarError_14143F920[];
 
-// @decomp va=0x14082c9a0 symbol=GetPlaylistGamemodeByIndexVar_14082C9A0 status=matched name=sub_14082c9a0 subsys=client_entities
+// @decomp va=0x14082c9a0 symbol=GetPlaylistGamemodeByIndexVar_14082C9A0 status=cleaned name=GetPlaylistGamemodeByIndexVar subsys=client_entities
 extern "C" DECOMP_NOINLINE const char* GetPlaylistGamemodeByIndexVar_14082C9A0(const char* playlist, int index, const char* key)
 {
     if (!CheckConnection(g_GetPlaylistGamemodeByIndexVarError_14143F920))
@@ -144,7 +148,7 @@ extern "C" DECOMP_NOINLINE const char* GetPlaylistGamemodeByIndexVar_14082C9A0(c
 
 extern "C" const char g_GetCurrentPlaylistGamemodeByIndexVarError_14143F9A0[];
 
-// @decomp va=0x14082ca80 symbol=GetCurrentPlaylistGamemodeByIndexVar_14082CA80 status=matched name=sub_14082ca80 subsys=client_entities
+// @decomp va=0x14082ca80 symbol=GetCurrentPlaylistGamemodeByIndexVar_14082CA80 status=cleaned name=GetCurrentPlaylistGamemodeByIndexVar subsys=client_entities
 extern "C" DECOMP_NOINLINE const char* GetCurrentPlaylistGamemodeByIndexVar_14082CA80(int index, const char* key, bool required)
 {
     if (!CheckConnection(g_GetCurrentPlaylistGamemodeByIndexVarError_14143F9A0))
@@ -157,7 +161,7 @@ extern "C" DECOMP_NOINLINE const char* GetCurrentPlaylistGamemodeByIndexVar_1408
 
 extern "C" const char g_GetCurrentPlaylistGamemodeByIndexMapByIndexError_14143F860[];
 
-// @decomp va=0x14082ccb0 symbol=GetCurrentPlaylistGamemodeByIndexMapByIndex_14082CCB0 status=matched name=sub_14082ccb0 subsys=client_entities
+// @decomp va=0x14082ccb0 symbol=GetCurrentPlaylistGamemodeByIndexMapByIndex_14082CCB0 status=cleaned name=GetCurrentPlaylistGamemodeByIndexMapByIndex subsys=client_entities
 extern "C" DECOMP_NOINLINE const char* GetCurrentPlaylistGamemodeByIndexMapByIndex_14082CCB0(int index, int map)
 {
     if (!CheckConnection(g_GetCurrentPlaylistGamemodeByIndexMapByIndexError_14143F860))
@@ -171,7 +175,7 @@ extern "C" DECOMP_NOINLINE const char* GetCurrentPlaylistGamemodeByIndexMapByInd
 
 extern "C" const char g_GetPlaylistGamemodeByIndexMapByIndexError_14143F8E0[];
 
-// @decomp va=0x14082cda0 symbol=GetPlaylistGamemodeByIndexMapByIndex_14082CDA0 status=matched name=sub_14082cda0 subsys=client_entities
+// @decomp va=0x14082cda0 symbol=GetPlaylistGamemodeByIndexMapByIndex_14082CDA0 status=cleaned name=GetPlaylistGamemodeByIndexMapByIndex subsys=client_entities
 extern "C" DECOMP_NOINLINE const char* GetPlaylistGamemodeByIndexMapByIndex_14082CDA0(const char* playlist, int index, int map)
 {
     if (!CheckConnection(g_GetPlaylistGamemodeByIndexMapByIndexError_14143F8E0))

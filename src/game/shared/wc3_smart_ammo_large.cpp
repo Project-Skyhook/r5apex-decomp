@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine game/shared: RegisterSmartAmmoFunctions implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -51,7 +52,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x140fb9620 symbol=RegisterSmartAmmoFunctions status=matched name=sub_140fb9620 subsys=weapons_and_combat
+// @decomp va=0x140fb9620 symbol=RegisterSmartAmmoFunctions status=cleaned name=RegisterSmartAmmoFunctions subsys=weapons_and_combat
 extern "C" void RegisterSmartAmmoFunctions(void* vm)
 {
     using namespace SmartAmmoScript;

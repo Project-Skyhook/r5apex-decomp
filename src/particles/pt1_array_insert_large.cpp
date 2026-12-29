@@ -1,3 +1,4 @@
+// Source Engine particles: SQArray_Insert implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -44,7 +45,7 @@ static FORCEINLINE void Insert(Array& a, u32 index, const Value& value)
 }
 }
 
-// @decomp va=0x140b1d760 symbol=SQArray_Insert_140B1D760 status=matched name=sub_140b1d760 subsys=particles
+// @decomp va=0x140b1d760 symbol=SQArray_Insert_140B1D760 status=cleaned name=SQArray_Insert subsys=particles
 extern "C" DECOMP_NOINLINE bool SQArray_Insert_140B1D760(SQArray* array, int index, const Value& src)
 {
     if (index < 0 || index > int(array->values.size))

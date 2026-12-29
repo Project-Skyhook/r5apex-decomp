@@ -1,3 +1,4 @@
+// Source Engine vscript: InitFuncState implementation.
 #include <new>
 #include "tier0/platform.h"
 
@@ -178,7 +179,7 @@ struct FuncState
 static_assert(sizeof(FuncState) == 0x4560, "Compiler state");
 }
 
-// @decomp va=0x141084270 symbol=InitFuncState_141084270 status=matched name=sub_141084270 subsys=squirrel_vm
+// @decomp va=0x141084270 symbol=InitFuncState_141084270 status=cleaned name=InitFuncState subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE FuncState* InitFuncState_141084270(FuncState* self, SharedState* shared,
     FuncState* parent, void* error, void* target, void* lexer, int context)
 {

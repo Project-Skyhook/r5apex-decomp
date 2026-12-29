@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: IsModelAvailable, HasEngineModel.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClientEntity
@@ -37,14 +41,14 @@ extern "C" ModelInfo* g_ModelInfo_14D413E20;
 extern "C" EngineClient* g_EngineClient_14D412780;
 }
 
-// @decomp va=0x14061a3e0 symbol=IsModelAvailable_14061A3E0 status=matched name=shared_vfunc_61a3e0 subsys=client_entities
+// @decomp va=0x14061a3e0 symbol=IsModelAvailable_14061A3E0 status=cleaned name=IsModelAvailable subsys=client_entities
 extern "C" DECOMP_NOINLINE bool IsModelAvailable_14061A3E0(ClientEntity* entity)
 {
     return g_ModelInfo_14D413E20->methods->CheckModel(g_ModelInfo_14D413E20, entity->model)
         || entity->modelReady;
 }
 
-// @decomp va=0x14061a590 symbol=HasEngineModel_14061A590 status=matched name=shared_vfunc_61a590 subsys=client_entities
+// @decomp va=0x14061a590 symbol=HasEngineModel_14061A590 status=cleaned name=HasEngineModel subsys=client_entities
 extern "C" DECOMP_NOINLINE int HasEngineModel_14061A590(ClientEntity* entity)
 {
     const void* model = entity->methods->GetModel(entity);

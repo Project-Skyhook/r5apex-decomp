@@ -1,3 +1,4 @@
+// Server CTriggerViewProxy helper: spawn view proxy.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "vscript/script_instance.h"
@@ -185,7 +186,7 @@ static FORCEINLINE void SetByte(u8* self, int offset, byte value)
 }
 using namespace FireTargets;
 
-// @decomp va=0x140e2dc90 symbol=SpawnViewProxy_140E2DC90 status=matched name=CTriggerViewProxy::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e2dc90 symbol=SpawnViewProxy_140E2DC90 status=cleaned name=CTriggerViewProxy::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SpawnViewProxy_140E2DC90(u8* self)
 {
     Spawn_140CFA810(self);

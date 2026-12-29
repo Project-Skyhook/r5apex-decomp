@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::vfunc_15 (RemoveSearchPaths) implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -69,7 +70,7 @@ static FORCEINLINE void Release(Pack* pack)
 }
 }
 
-// @decomp va=0x140385240 symbol=RemoveSearchPaths_140385240 status=matched name=CBaseFileSystem::vfunc_15 subsys=files_and_rpak
+// @decomp va=0x140385240 symbol=RemoveSearchPaths_140385240 status=cleaned name=CBaseFileSystem::vfunc_15 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void RemoveSearchPaths_140385240(FileSystem* fs, const char* pathId)
 {
     Lock lock(fs->mutex);

@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CTextureScrollMaterialProxy::vfunc_0 (TextureScroll_Init).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Material
@@ -26,7 +30,7 @@ extern "C" const char* GetString_140474AE0(void*, const char*, const char*);
 extern "C" bool InitFloat_1406E74C0(FloatInput*, Material*, void*, const char*, bool, float);
 }
 
-// @decomp va=0x140747310 symbol=TextureScroll_Init_140747310 status=matched name=CTextureScrollMaterialProxy::vfunc_0 subsys=client_entities
+// @decomp va=0x140747310 symbol=TextureScroll_Init_140747310 status=cleaned name=CTextureScrollMaterialProxy::vfunc_0 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool TextureScroll_Init_140747310(ScrollProxy* proxy, Material* material, void* keys)
 {
     const char* name = GetString_140474AE0(keys, "textureScrollVar", "");

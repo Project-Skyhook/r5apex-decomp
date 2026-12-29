@@ -1,3 +1,4 @@
+// Server AI set enemy from script entity, select enemy condition schedule, and select schedule strafe dodge.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -38,7 +39,7 @@ extern "C" void SetEnemyTarget_140E94180(NPC*, Entity*, const float*, int, void*
 extern "C" void Error_1408DDB70(const char*, ...);
 extern "C" bool CheckEnemySchedule_140E91650(NPC*);
 
-// @decomp va=0x140ec0e90 symbol=SetEnemyFromScriptEntity status=matched subsys=ai_and_nav
+// @decomp va=0x140ec0e90 symbol=SetEnemyFromScriptEntity status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetEnemyFromScriptEntity(NPC* self, Entity* entity)
 {
     if (!entity)
@@ -52,7 +53,7 @@ extern "C" DECOMP_NOINLINE void SetEnemyFromScriptEntity(NPC* self, Entity* enti
     SetEnemyTarget_140E94180(self, entity, entity->origin, 7, nullptr);
 }
 
-// @decomp va=0x140ed8c90 symbol=SelectEnemyConditionSchedule status=matched subsys=ai_and_nav
+// @decomp va=0x140ed8c90 symbol=SelectEnemyConditionSchedule status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectEnemyConditionSchedule(NPC* self)
 {
     if (CheckEnemySchedule_140E91650(self) && (static_cast<byte>(self->conditions >> 1) & 1))
@@ -65,7 +66,7 @@ extern "C" DECOMP_NOINLINE int SelectEnemyConditionSchedule(NPC* self)
 }
 
 
-// @decomp va=0x140ed8c00 symbol=SelectSchedule_StrafeDodge_140ED8C00 status=matched subsys=ai_and_nav
+// @decomp va=0x140ed8c00 symbol=SelectSchedule_StrafeDodge_140ED8C00 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectSchedule_StrafeDodge_140ED8C00(NPC* self)
 {
     const bool canDodge = (static_cast<byte>(self->reactionConditions >> 18) & 1) && CheckEnemySchedule_140E91650(self);

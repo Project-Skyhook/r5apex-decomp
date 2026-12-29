@@ -1,3 +1,4 @@
+// Server CEntityListSystem helper: remove entity listener.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ extern "C" Vector<Listener*> g_Listeners_14279F208;
 extern "C" void* Move_14119E100(void*, const void*, size_t);
 }
 
-// @decomp va=0x140d38230 symbol=RemoveEntityListener_140D38230 status=matched name=CEntityListSystem::vfunc_6 subsys=server_and_world
+// @decomp va=0x140d38230 symbol=RemoveEntityListener_140D38230 status=cleaned name=CEntityListSystem::vfunc_6 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RemoveEntityListener_140D38230(void*)
 {
     auto& list = g_Listeners_14279F208;

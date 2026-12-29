@@ -1,3 +1,4 @@
+// Server purge server tree.
 #include "tier1/utl_tree_clear.h"
 
 namespace
@@ -19,7 +20,7 @@ extern RBNode<u16, 24>* Links_140E7DD00(CUtlRBTree<u16, 24>*, u16);
 }
 extern UtlTree::CUtlRBTree<u16, 24> tree_1427BCB20;
 
-// @decomp va=0x140e5ba90 symbol=PurgeServerTree_140E5BA90 status=matched name=sub_140e5ba90 subsys=server_and_world
+// @decomp va=0x140e5ba90 symbol=PurgeServerTree_140E5BA90 status=cleaned name=PurgeServerTree subsys=server_and_world
 extern "C" DECOMP_NOINLINE void PurgeServerTree_140E5BA90()
 {
     auto tree = &tree_1427BCB20;
@@ -40,7 +41,7 @@ extern "C" DECOMP_NOINLINE void PurgeServerTree_140E5BA90()
     tree->m_LastAlloc = 0xffff;
 }
 
-// @decomp va=0x140e5bc70 symbol=PurgeServerTree_140E5BC70 status=matched name=sub_140e5bc70 subsys=server_and_world
+// @decomp va=0x140e5bc70 symbol=PurgeServerTree_140E5BC70 status=cleaned name=PurgeServerTree subsys=server_and_world
 extern "C" DECOMP_NOINLINE void PurgeServerTree_140E5BC70(CUtlRBTree<u16, 12>* tree)
 {
     RemoveAll<u16, u16, 12, Links_140E7E3D0>(tree);

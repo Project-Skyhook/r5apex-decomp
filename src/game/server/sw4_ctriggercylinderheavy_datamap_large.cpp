@@ -1,3 +1,4 @@
+// Server CTriggerCylinderHeavy datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -85,7 +86,7 @@ extern "C" void Input_140E33810();
 }
 using namespace EntityFields_140E34570;
 
-// @decomp va=0x140e34570 symbol=GetCTriggerCylinderHeavyDataMap status=matched name=sub_140e34570 subsys=server_and_world
+// @decomp va=0x140e34570 symbol=GetCTriggerCylinderHeavyDataMap status=cleaned name=GetCTriggerCylinderHeavyDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCTriggerCylinderHeavyDataMap(char* storage)
 {
     static Names names = { "CTriggerCylinderHeavy", 21, nullptr, 0, 0, 0 };

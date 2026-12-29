@@ -1,3 +1,4 @@
+// Server AI should react, default mode, head yaw, and related helpers.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -69,27 +70,27 @@ __forceinline float CalcHeadYaw(NPC* npc, Vector& angles)
 }
 }
 
-// @decomp va=0x140e89220 symbol=ShouldReact_140E89220 status=matched name=sub_140e89220 subsys=ai_and_nav
+// @decomp va=0x140e89220 symbol=ShouldReact_140E89220 status=cleaned name=ShouldReact subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool ShouldReact_140E89220(NPC* npc, int chance)
 {
     return chance && gpGlobals_14D4EC368->curtime > g_Settings_165E4B850[npc->settings].reactInterval + npc->lastReactTime
         && npc->random.methods->RandomInt(&npc->random, 0, 100) < chance;
 }
 
-// @decomp va=0x140e89520 symbol=DefaultMode_140E89520 status=matched name=sub_140e89520 subsys=ai_and_nav
+// @decomp va=0x140e89520 symbol=DefaultMode_140E89520 status=cleaned name=DefaultMode subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int DefaultMode_140E89520(NPC*, void*, int mode)
 {
     return mode != -1 ? mode : 2;
 }
 
-// @decomp va=0x140e89e10 symbol=HeadYaw_140E89E10 status=matched name=sub_140e89e10 subsys=ai_and_nav
+// @decomp va=0x140e89e10 symbol=HeadYaw_140E89E10 status=cleaned name=HeadYaw subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE float HeadYaw_140E89E10(NPC* npc)
 {
     Vector angles;
     return CalcHeadYaw(npc, angles);
 }
 
-// @decomp va=0x140e89ed0 symbol=HeadDirection_140E89ED0 status=matched name=sub_140e89ed0 subsys=ai_and_nav
+// @decomp va=0x140e89ed0 symbol=HeadDirection_140E89ED0 status=cleaned name=HeadDirection subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* HeadDirection_140E89ED0(NPC* npc, Vector* out)
 {
     Vector angles;

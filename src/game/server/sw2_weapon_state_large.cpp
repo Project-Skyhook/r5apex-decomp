@@ -1,3 +1,4 @@
+// Server reset weapon state.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -76,7 +77,7 @@ static FORCEINLINE void Reset(unsigned handle)
 }
 }
 
-// @decomp va=0x140cdba20 symbol=ResetWeaponState_140CDBA20 status=matched name=sub_140cdba20 subsys=server_and_world
+// @decomp va=0x140cdba20 symbol=ResetWeaponState_140CDBA20 status=cleaned name=ResetWeaponState subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ResetWeaponState_140CDBA20(Character* player)
 {
     for (int i = 0; i < 9; ++i)

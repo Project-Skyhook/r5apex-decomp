@@ -1,3 +1,4 @@
+// Source Engine game/shared: CNPC_SentryTurret::SentryVisible implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -15,7 +16,7 @@ struct Blocker
 extern "C" __declspec(noalias) bool BaseVisible_140CD4190(void*, void*, int, Blocker**);
 extern "C" int Relationship_140CDB7F0(void*, Blocker*);
 
-// @decomp va=0x14103b2c0 symbol=SentryVisible_14103B2C0 status=matched name=CNPC_SentryTurret::vfunc_162 subsys=weapons_and_combat
+// @decomp va=0x14103b2c0 symbol=SentryVisible_14103B2C0 status=cleaned name=CNPC_SentryTurret::SentryVisible subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool SentryVisible_14103B2C0(void* self, void* target, int mask, Blocker** out)
 {
     Blocker* blocker = nullptr;

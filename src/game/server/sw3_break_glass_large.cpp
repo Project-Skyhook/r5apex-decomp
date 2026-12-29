@@ -1,3 +1,4 @@
+// Server break glass.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -184,7 +185,7 @@ extern void* g_methods_1414DC080[];
 }
 using namespace GlassEffects;
 
-// @decomp va=0x140d514d0 symbol=BreakGlass status=matched name=sub_140d514d0 subsys=server_and_world
+// @decomp va=0x140d514d0 symbol=BreakGlass status=cleaned name=BreakGlass subsys=server_and_world
 extern "C" void BreakGlass(Glass* self, const Vector& origin, const Vector& angles,
     const Vector& velocity, const Vector& force, float width, float height, int)
 {

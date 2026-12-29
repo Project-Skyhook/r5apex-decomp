@@ -1,3 +1,4 @@
+// Server AI has player child.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -39,7 +40,7 @@ struct Entity
 };
 }
 
-// @decomp va=0x140e9ed90 symbol=HasPlayerChild_140E9ED90 status=matched name=sub_140e9ed90 subsys=ai_and_nav
+// @decomp va=0x140e9ed90 symbol=HasPlayerChild_140E9ED90 status=cleaned name=HasPlayerChild subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool HasPlayerChild_140E9ED90(Entity* entity)
 {
     for (Entity* child = entity->child.Get(); child; child = child->sibling.Get())

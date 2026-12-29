@@ -1,3 +1,4 @@
+// Source Engine game/shared: WriteContactNormal and WriteContactPoint helpers.
 #include "tier0/platform.h"
 
 struct ContactOutput
@@ -9,7 +10,7 @@ struct ContactOutput
     f32 depth;
 };
 
-// @decomp va=0x140a802e0 symbol=WriteContactNormal_140A802E0 status=matched name=sub_140a802e0 subsys=weapons_and_combat
+// @decomp va=0x140a802e0 symbol=WriteContactNormal_140A802E0 status=cleaned name=WriteContactNormal subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void WriteContactNormal_140A802E0(
     u8** output, const f32* normal, f32 depth, const s32* stride)
 {
@@ -21,7 +22,7 @@ extern "C" DECOMP_NOINLINE void WriteContactNormal_140A802E0(
     *output += *stride;
 }
 
-// @decomp va=0x140a80320 symbol=WriteContactPoint_140A80320 status=matched name=sub_140a80320 subsys=weapons_and_combat
+// @decomp va=0x140a80320 symbol=WriteContactPoint_140A80320 status=cleaned name=WriteContactPoint subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void WriteContactPoint_140A80320(
     u8** output, const f32* position, const f32* normal, f32 depth, const s32* stride)
 {

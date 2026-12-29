@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine vscript: Multiply implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -77,7 +78,7 @@ static DECOMP_NOINLINE const char* TypeName_140B2BD50(s32 nType)
 }
 }
 
-// @decomp va=0x1410996f0 symbol=Multiply_1410996F0 status=matched name=sub_1410996F0 subsys=squirrel_vm
+// @decomp va=0x1410996f0 symbol=Multiply_1410996F0 status=cleaned name=Multiply subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Multiply_1410996F0(VM* vm, Object& result, const Object& a, const Object& b)
 {
     if (a.type & b.type & 0x04000000)

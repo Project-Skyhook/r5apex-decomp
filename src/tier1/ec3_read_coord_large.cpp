@@ -1,3 +1,4 @@
+// Source Engine tier1: CBitRead__ReadBitCoord implementation.
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -81,7 +82,7 @@ struct BitReaderEC3
     }
 };
 
-// @decomp va=0x14047aac0 symbol=BitRead_ReadCoord status=matched name=CBitRead__ReadBitCoord subsys=engine_core
+// @decomp va=0x14047aac0 symbol=BitRead_ReadCoord status=cleaned name=CBitRead__ReadBitCoord subsys=engine_core
 extern "C" DECOMP_NOINLINE float BitRead_ReadCoord(BitReaderEC3* reader)
 {
     float result = 0.f;

@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine particles: C_OP_GraphScalar::vfunc_1 (GraphScalar_InitParams) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -39,7 +40,7 @@ extern "C" void* Samplers_14131AD40[];
 extern "C" void CompileGraph_140AF0500(void*, const char*, int*, Point*, int*, float, float, bool);
 }
 
-// @decomp va=0x140acfc50 symbol=GraphScalar_InitParams_140ACFC50 status=matched name=C_OP_GraphScalar::vfunc_1 subsys=particles
+// @decomp va=0x140acfc50 symbol=GraphScalar_InitParams_140ACFC50 status=cleaned name=C_OP_GraphScalar::vfunc_1 subsys=particles
 extern "C" DECOMP_NOINLINE void GraphScalar_InitParams_140ACFC50(Graph* op, const Definition* def)
 {
     op->count = 16;

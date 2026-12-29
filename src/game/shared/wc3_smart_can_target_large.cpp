@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: SmartAmmoCanTarget implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -42,7 +43,7 @@ static FORCEINLINE T Call(Entity* entity, int offset, Args... args)
 
 extern "C" bool SameTeam_140BB6A40(int, int);
 
-// @decomp va=0x140fb7d80 symbol=SmartAmmoCanTarget_140FB7D80 status=matched name=sub_140fb7d80 subsys=weapons_and_combat
+// @decomp va=0x140fb7d80 symbol=SmartAmmoCanTarget_140FB7D80 status=cleaned name=SmartAmmoCanTarget subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool SmartAmmoCanTarget_140FB7D80(Entity* self, Entity* entity)
 {
     Entity* target = Call<Entity*>(entity, 0x488);

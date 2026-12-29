@@ -1,3 +1,4 @@
+// Source Engine vphysics: CPhysicsCollision::vfunc_14 (VCollideUnload) implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -45,7 +46,7 @@ static FORCEINLINE void Free(void* p)
 }
 }
 
-// @decomp va=0x14058d0e0 symbol=VCollideUnload_14058D0E0 status=matched name=CPhysicsCollision::vfunc_14 subsys=physics
+// @decomp va=0x14058d0e0 symbol=VCollideUnload_14058D0E0 status=cleaned name=CPhysicsCollision::vfunc_14 subsys=physics
 extern "C" DECOMP_NOINLINE void VCollideUnload_14058D0E0(void*, VCollide* data)
 {
     if (data->userData)

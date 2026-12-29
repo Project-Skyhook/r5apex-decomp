@@ -1,3 +1,4 @@
+// Source Engine vgui: CSchemeManager::IsDefaultSchemeLoaded implementation.
 #include "tier0/platform.h"
 
 namespace VGuiSchemes
@@ -55,7 +56,7 @@ static FORCEINLINE int Compare(const char* left, const char* right)
 }
 using namespace VGuiSchemes;
 
-// @decomp va=0x1405234f0 symbol=FindSchemeIndex_1405234F0 status=matched name=CSchemeManager::IsDefaultSchemeLoaded subsys=vgui_and_input
+// @decomp va=0x1405234f0 symbol=FindSchemeIndex_1405234F0 status=cleaned name=CSchemeManager::IsDefaultSchemeLoaded subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int FindSchemeIndex_1405234F0(const Manager* manager, const char* name)
 {
     for (int index = 1; index < manager->count; ++index)

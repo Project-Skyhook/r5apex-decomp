@@ -1,3 +1,4 @@
+// Server AI select alternate equipment schedule.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -79,7 +80,7 @@ static FORCEINLINE bool IsInRange(Entity* item, bool alternate, float distance)
     return distance > minRange && maxRange > distance;
 }
 
-// @decomp va=0x140ed9390 symbol=SelectAlternateEquipmentSchedule status=matched subsys=ai_and_nav
+// @decomp va=0x140ed9390 symbol=SelectAlternateEquipmentSchedule status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectAlternateEquipmentSchedule(NPC* self)
 {
     Entity* enemy = self->methods->GetEnemy(self);

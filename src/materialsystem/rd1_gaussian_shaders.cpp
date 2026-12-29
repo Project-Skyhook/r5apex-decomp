@@ -1,3 +1,4 @@
+// Source Engine materialsystem: ResolveGaussianBlurShaders implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -48,7 +49,7 @@ FORCEINLINE void* FindShader(const char* name)
 }
 }
 
-// @decomp va=0x1403ec530 symbol=ResolveGaussianBlurShaders_1403EC530 status=matched name=sub_1403ec530 subsys=rendering
+// @decomp va=0x1403ec530 symbol=ResolveGaussianBlurShaders_1403EC530 status=cleaned name=ResolveGaussianBlurShaders subsys=rendering
 extern "C" DECOMP_NOINLINE void ResolveGaussianBlurShaders_1403EC530()
 {
     if (IsRenderQueueActive())

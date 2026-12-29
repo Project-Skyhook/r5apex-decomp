@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ResetAnimatingModel.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Renderable
@@ -29,7 +33,7 @@ extern "C" void InitStudioHeader_1407CA870(ClientAnimating*);
 extern "C" void RebuildModelState_1406ED380(ClientAnimating*);
 }
 
-// @decomp va=0x1405ec360 symbol=ResetAnimatingModel_1405EC360 status=matched name=shared_vfunc_5ec360 subsys=client_entities
+// @decomp va=0x1405ec360 symbol=ResetAnimatingModel_1405EC360 status=cleaned name=ResetAnimatingModel subsys=client_entities
 extern "C" DECOMP_NOINLINE void ResetAnimatingModel_1405EC360(ClientAnimating* entity)
 {
     if (entity->studioHeader)

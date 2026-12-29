@@ -1,3 +1,4 @@
+// Source Engine vscript: CreateInstance implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -107,7 +108,7 @@ static DECOMP_NOINLINE void Lock_141067710(Class* type)
 extern "C" bool Lookup_141061380(Class*, const Object&, Object&);
 }
 
-// @decomp va=0x1410a0bd0 symbol=CreateInstance_1410A0BD0 status=matched name=sub_1410a0bd0 subsys=squirrel_vm
+// @decomp va=0x1410a0bd0 symbol=CreateInstance_1410A0BD0 status=cleaned name=CreateInstance subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool CreateInstance_1410A0BD0(VM* vm, Class* type, ObjectPtr& result, Object& constructor)
 {
     if (!type->locked)

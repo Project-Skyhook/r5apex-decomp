@@ -1,3 +1,4 @@
+// Source Engine game/shared: PushSelectedNames implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -28,7 +29,7 @@ extern "C" void PushString_141061A50(VM*, const char*, int);
 extern "C" void Append_1410621F0(VM*, int);
 }
 
-// @decomp va=0x1409e5680 symbol=PushSelectedNames_1409E5680 status=matched name=sub_1409e5680 subsys=weapons_and_combat
+// @decomp va=0x1409e5680 symbol=PushSelectedNames_1409E5680 status=cleaned name=PushSelectedNames subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int PushSelectedNames_1409E5680(NameSelection* selection, VM* vm)
 {
     NewArray_141062040(vm, 0);

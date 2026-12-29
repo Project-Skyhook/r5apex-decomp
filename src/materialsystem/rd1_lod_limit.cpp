@@ -1,3 +1,4 @@
+// Source Engine materialsystem: SetRenderLodLimit and SetClampedRenderLod helpers.
 #include "tier0/platform.h"
 namespace
 {
@@ -25,7 +26,7 @@ static FORCEINLINE void RefreshLodListeners()
     FinishLod_1403B38C0();
 }
 
-// @decomp va=0x1404142f0 symbol=SetRenderLodLimit_1404142F0 status=matched name=sub_1404142f0 subsys=rendering
+// @decomp va=0x1404142f0 symbol=SetRenderLodLimit_1404142F0 status=cleaned name=SetRenderLodLimit subsys=rendering
 extern "C" DECOMP_NOINLINE void SetRenderLodLimit_1404142F0(u8 value)
 {
     if (value != g_MaxLod_14D403224)
@@ -35,7 +36,7 @@ extern "C" DECOMP_NOINLINE void SetRenderLodLimit_1404142F0(u8 value)
     }
 }
 
-// @decomp va=0x140414280 symbol=SetClampedRenderLod_140414280 status=matched name=sub_140414280 subsys=rendering
+// @decomp va=0x140414280 symbol=SetClampedRenderLod_140414280 status=cleaned name=SetClampedRenderLod subsys=rendering
 extern "C" DECOMP_NOINLINE void SetClampedRenderLod_140414280(u32 value)
 {
     if (value != g_UserMaxLod_14D403220)

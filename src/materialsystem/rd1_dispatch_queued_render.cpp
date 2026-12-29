@@ -1,3 +1,4 @@
+// Source Engine materialsystem: DispatchQueuedRender implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -14,7 +15,7 @@ struct CommandBuffer
 extern "C" void Mat_AdvanceLinkCursor(CommandBuffer*);
 }
 
-// @decomp va=0x1403deb90 symbol=DispatchQueuedRender_1403DEB90 status=matched name=sub_1403deb90 subsys=rendering
+// @decomp va=0x1403deb90 symbol=DispatchQueuedRender_1403DEB90 status=cleaned name=DispatchQueuedRender subsys=rendering
 extern "C" DECOMP_NOINLINE void DispatchQueuedRender_1403DEB90(CommandBuffer* buffer)
 {
     using Playback = void (*)(CommandBuffer*);

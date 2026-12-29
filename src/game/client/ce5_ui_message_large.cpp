@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetClientMessage.
+// ---------------------------------------------------------------------------
+
 namespace ClientUiMessage
 {
 using namespace ScriptBinding;
@@ -18,7 +22,7 @@ extern "C" void SQ_NewStruct_141063280(VM*, int);
 extern "C" void SQ_SetField_1410633B0(VM*, int);
 extern "C" void SQ_PushString_141061A50(VM*, const char*, int);
 
-// @decomp va=0x1407a78b0 symbol=GetClientMessage_1407A78B0 status=matched name=sub_1407a78b0 subsys=client_entities
+// @decomp va=0x1407a78b0 symbol=GetClientMessage_1407A78B0 status=cleaned name=GetClientMessage subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetClientMessage_1407A78B0(VM* vm)
 {
     const char* text;

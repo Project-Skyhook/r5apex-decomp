@@ -1,3 +1,4 @@
+// Source Engine engine: WriteTgaToBuffer implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -39,7 +40,7 @@ static FORCEINLINE void PutHeaderByte(Buffer* buffer, byte value)
 }
 }
 
-// @decomp va=0x1401c7ff0 symbol=WriteTgaToBuffer_1401C7FF0 status=matched name=sub_1401c7ff0 subsys=engine_core
+// @decomp va=0x1401c7ff0 symbol=WriteTgaToBuffer_1401C7FF0 status=cleaned name=WriteTgaToBuffer subsys=engine_core
 extern "C" DECOMP_NOINLINE bool WriteTgaToBuffer_1401C7FF0(const void* pixels, Buffer* buffer, int width, int height, int inputFormat)
 {
     constexpr int BGR888 = 3;

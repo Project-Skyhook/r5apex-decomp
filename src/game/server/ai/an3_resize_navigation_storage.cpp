@@ -1,3 +1,4 @@
+// Server AI resize navigation storage.
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ struct Storage
 };
 }
 
-// @decomp va=0x140f36f70 symbol=ResizeNavigationStorage_140F36F70 status=matched subsys=ai_and_nav
+// @decomp va=0x140f36f70 symbol=ResizeNavigationStorage_140F36F70 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ResizeNavigationStorage_140F36F70(Storage* storage, unsigned capacity, unsigned count)
 {
     Allocator* allocator = storage->allocator;

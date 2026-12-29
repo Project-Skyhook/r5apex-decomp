@@ -1,3 +1,4 @@
+// Server CEnvLaser datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -88,7 +89,7 @@ extern "C" byte g_SaveOps_14238CE08[];
 }
 using namespace EntityFields_140D43080;
 
-// @decomp va=0x140d43080 symbol=GetEnvLaserDataMap status=matched name=sub_140d43080 subsys=server_and_world
+// @decomp va=0x140d43080 symbol=GetEnvLaserDataMap status=cleaned name=GetEnvLaserDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetEnvLaserDataMap(char* storage)
 {
     static Names names = { "CEnvLaser", 9, nullptr, 0, 0, 0 };

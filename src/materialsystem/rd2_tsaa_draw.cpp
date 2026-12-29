@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine materialsystem: TSAA::CShader::DrawTemporalAntialiasing implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -97,7 +98,7 @@ extern "C" bool Shader_SelectPS_1404189A0(int, int, u8*);
 extern "C" void Shader_BindTextures_1404132D0(const u16*, size_t);
 }
 
-// @decomp va=0x140424b20 symbol=DrawTemporalAntialiasing_140424B20 status=matched name=TSAA::CShader::vfunc_4 subsys=rendering
+// @decomp va=0x140424b20 symbol=DrawTemporalAntialiasing_140424B20 status=cleaned name=TSAA::CShader::DrawTemporalAntialiasing subsys=rendering
 extern "C" DECOMP_NOINLINE u32 DrawTemporalAntialiasing_140424B20(ShaderState* owner, int, const TemporalParameters* const* params, TemporalState* state)
 {
     const unsigned width = g_Width_14D3FC818;

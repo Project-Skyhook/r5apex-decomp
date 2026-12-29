@@ -1,3 +1,4 @@
+// Source Engine materialsystem: ReadInputReports implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ static FORCEINLINE byte ReadStopped(InputState* const* input)
 }
 }
 
-// @decomp va=0x14043a690 symbol=ReadInputReports_14043A690 status=matched name=sub_14043a690 subsys=rendering
+// @decomp va=0x14043a690 symbol=ReadInputReports_14043A690 status=cleaned name=ReadInputReports subsys=rendering
 extern "C" DECOMP_NOINLINE unsigned ReadInputReports_14043A690(InputThread* thread)
 {
     unsigned count = 0;

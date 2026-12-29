@@ -1,5 +1,6 @@
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
+// Source Engine engine: StartGameState and EndGameState helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -201,13 +202,13 @@ static FORCEINLINE void SaveState(bool running)
 }
 }
 
-// @decomp va=0x140233d50 symbol=StartGameState_140233D50 status=matched name=sub_140233d50 subsys=engine_core
+// @decomp va=0x140233d50 symbol=StartGameState_140233D50 status=cleaned name=StartGameState subsys=engine_core
 extern "C" DECOMP_NOINLINE void StartGameState_140233D50()
 {
     SaveState(true);
 }
 
-// @decomp va=0x140234190 symbol=EndGameState_140234190 status=matched name=sub_140234190 subsys=engine_core
+// @decomp va=0x140234190 symbol=EndGameState_140234190 status=cleaned name=EndGameState subsys=engine_core
 extern "C" DECOMP_NOINLINE void EndGameState_140234190()
 {
     SaveState(false);

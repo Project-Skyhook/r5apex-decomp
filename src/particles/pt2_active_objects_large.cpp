@@ -1,3 +1,4 @@
+// Source Engine particles: AddActiveObjects implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -22,7 +23,7 @@ extern "C" ActiveObjects* g_ActiveObjects_14172BFB0;
 extern "C" void QueueObjects_140F6B510(void*, Object* const*, int);
 }
 
-// @decomp va=0x140f6ae80 symbol=AddActiveObjects_140F6AE80 status=matched name=sub_140f6ae80 subsys=particles
+// @decomp va=0x140f6ae80 symbol=AddActiveObjects_140F6AE80 status=cleaned name=AddActiveObjects subsys=particles
 extern "C" DECOMP_NOINLINE void AddActiveObjects_140F6AE80(void*, Object* const* objects, int count)
 {
     ActiveObjects* active = g_ActiveObjects_14172BFB0;

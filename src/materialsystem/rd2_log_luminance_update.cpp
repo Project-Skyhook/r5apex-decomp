@@ -1,3 +1,4 @@
+// Source Engine materialsystem: Logluminance::CShader::UpdateLogLuminanceShader implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -66,7 +67,7 @@ extern "C" u16 g_FullFrameHandleBase_141322DF8;
 extern "C" TextureEntry** g_TexturePages_167200588;
 }
 
-// @decomp va=0x1404213d0 symbol=UpdateLogLuminanceShader_1404213D0 status=matched name=Logluminance::CShader::vfunc_11 subsys=rendering
+// @decomp va=0x1404213d0 symbol=UpdateLogLuminanceShader_1404213D0 status=cleaned name=Logluminance::CShader::UpdateLogLuminanceShader subsys=rendering
 extern "C" DECOMP_NOINLINE void UpdateLogLuminanceShader_1404213D0(void*, const Parameters* params, DrawState* __restrict state)
 {
     const u64 relative = static_cast<u32>(g_CurTex_14D3F7F30 - g_TexBase_141322F68);

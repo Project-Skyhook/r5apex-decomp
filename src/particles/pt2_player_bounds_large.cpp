@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine particles: GetPlayerMinBounds, GetPlayerMaxBounds, and CPlayer::vfunc_362 (GetPlayerBoundsHeight) implementations.
 #include "tier0/platform.h"
 #include <math.h>
 
@@ -30,7 +31,7 @@ extern "C" unsigned g_MaxOffset_142387E38;
 extern "C" unsigned g_BoundsOffset_1423864AC;
 }
 
-// @decomp va=0x140bf76c0 symbol=GetPlayerMinBounds_140BF76C0 status=matched name=sub_140bf76c0 subsys=particles
+// @decomp va=0x140bf76c0 symbol=GetPlayerMinBounds_140BF76C0 status=cleaned name=GetPlayerMinBounds subsys=particles
 extern "C" DECOMP_NOINLINE Vector* GetPlayerMinBounds_140BF76C0(Player* player)
 {
     if (player->type && player->type != 5)
@@ -40,7 +41,7 @@ extern "C" DECOMP_NOINLINE Vector* GetPlayerMinBounds_140BF76C0(Player* player)
     return &player->mins;
 }
 
-// @decomp va=0x140bf7710 symbol=GetPlayerMaxBounds_140BF7710 status=matched name=sub_140bf7710 subsys=particles
+// @decomp va=0x140bf7710 symbol=GetPlayerMaxBounds_140BF7710 status=cleaned name=GetPlayerMaxBounds subsys=particles
 extern "C" DECOMP_NOINLINE Vector* GetPlayerMaxBounds_140BF7710(Player* player)
 {
     if (player->type && player->type != 5)
@@ -50,7 +51,7 @@ extern "C" DECOMP_NOINLINE Vector* GetPlayerMaxBounds_140BF7710(Player* player)
     return &player->maxs;
 }
 
-// @decomp va=0x140bf7760 symbol=GetPlayerBoundsHeight_140BF7760 status=matched name=CPlayer::vfunc_362 subsys=particles
+// @decomp va=0x140bf7760 symbol=GetPlayerBoundsHeight_140BF7760 status=cleaned name=CPlayer::vfunc_362 subsys=particles
 extern "C" DECOMP_NOINLINE float GetPlayerBoundsHeight_140BF7760(Player* player)
 {
     const Vector* maxs;

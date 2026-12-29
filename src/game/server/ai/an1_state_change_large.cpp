@@ -1,3 +1,4 @@
+// Server AI set NPC state.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -75,7 +76,7 @@ __forceinline void SetIdealState(NPC* npc, int state)
 }
 }
 
-// @decomp va=0x140e8f860 symbol=SetNPCState_140E8F860 status=matched name=sub_140e8f860 subsys=ai_and_nav
+// @decomp va=0x140e8f860 symbol=SetNPCState_140E8F860 status=cleaned name=SetNPCState subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetNPCState_140E8F860(NPC* npc, int state)
 {
     if (npc->alwaysAlert && state == 1)

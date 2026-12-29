@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_VGuiScreen::vfunc_1 (DeleteVGuiScreen).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Material
@@ -74,7 +78,7 @@ static DECOMP_FORCEINLINE void ReleaseMaterial(MaterialRef& ref)
 }
 }
 
-// @decomp va=0x1406e2740 symbol=DeleteVGuiScreen status=matched name=C_VGuiScreen::vfunc_1 subsys=client_entities
+// @decomp va=0x1406e2740 symbol=DeleteVGuiScreen status=cleaned name=C_VGuiScreen::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE Screen* DeleteVGuiScreen(Screen* screen, unsigned flags)
 {
     screen->methods = &g_ScreenMethods_1413EBBF0;

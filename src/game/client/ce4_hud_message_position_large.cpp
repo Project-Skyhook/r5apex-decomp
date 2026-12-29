@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: HudMessage_XPosition, HudMessage_YPosition.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ScreenSize { int width, height; };
@@ -23,7 +27,7 @@ static FORCEINLINE int Dimension(int& width, int& height)
 }
 }
 
-// @decomp va=0x140725ef0 symbol=HudMessage_XPosition_140725EF0 status=matched name=sub_140725ef0 subsys=client_entities
+// @decomp va=0x140725ef0 symbol=HudMessage_XPosition_140725EF0 status=cleaned name=HudMessage_XPosition subsys=client_entities
 extern "C" DECOMP_NOINLINE int HudMessage_XPosition_140725EF0(ScreenSize scratch, float x, int width, int totalWidth)
 {
     int pos;
@@ -40,7 +44,7 @@ extern "C" DECOMP_NOINLINE int HudMessage_XPosition_140725EF0(ScreenSize scratch
     return pos < 0 ? 0 : pos;
 }
 
-// @decomp va=0x140726020 symbol=HudMessage_YPosition_140726020 status=matched name=sub_140726020 subsys=client_entities
+// @decomp va=0x140726020 symbol=HudMessage_YPosition_140726020 status=cleaned name=HudMessage_YPosition subsys=client_entities
 extern "C" DECOMP_NOINLINE int HudMessage_YPosition_140726020(ScreenSize scratch, float y, int height)
 {
     int pos;

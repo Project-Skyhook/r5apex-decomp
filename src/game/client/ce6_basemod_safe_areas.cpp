@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: BaseModUI::CBaseModFrame::vfunc_138 (BaseModFrame_PaintSafeAreas).
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Panel;
 struct PanelSurface;
@@ -43,7 +47,7 @@ static FORCEINLINE void DrawSafeArea(float ratio, int green, int& screenWidth, i
 }
 }
 
-// @decomp va=0x140928660 symbol=BaseModFrame_PaintSafeAreas status=matched name=BaseModUI::CBaseModFrame::vfunc_138 subsys=client_entities
+// @decomp va=0x140928660 symbol=BaseModFrame_PaintSafeAreas status=cleaned name=BaseModUI::CBaseModFrame::vfunc_138 subsys=client_entities
 extern "C" void BaseModFrame_PaintSafeAreas(Panel* panel) {
     if (!g_DrawSafeAreas_14D4DCFCD)
         return;

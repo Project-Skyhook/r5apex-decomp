@@ -1,7 +1,8 @@
+// Source Engine tier1: V_FixDoubleSlashes, V_UnqualifiedFileName, and V_AppendSlash implementations.
 #include "tier0/platform.h"
 #include <string.h>
 
-// @decomp va=0x14047d0f0 symbol=V_FixDoubleSlashes status=matched name=V_FixDoubleSlashes subsys=engine_core
+// @decomp va=0x14047d0f0 symbol=V_FixDoubleSlashes status=cleaned name=V_FixDoubleSlashes subsys=engine_core
 extern "C" DECOMP_NOINLINE void V_FixDoubleSlashes(char* path)
 {
     ptrdiff_t length = strlen(path);
@@ -16,7 +17,7 @@ extern "C" DECOMP_NOINLINE void V_FixDoubleSlashes(char* path)
     }
 }
 
-// @decomp va=0x14047d280 symbol=V_UnqualifiedFileName status=matched name=V_UnqualifiedFileName subsys=engine_core
+// @decomp va=0x14047d280 symbol=V_UnqualifiedFileName status=cleaned name=V_UnqualifiedFileName subsys=engine_core
 extern "C" DECOMP_NOINLINE const char* V_UnqualifiedFileName(const char* path)
 {
     if (!path || !*path)
@@ -29,7 +30,7 @@ extern "C" DECOMP_NOINLINE const char* V_UnqualifiedFileName(const char* path)
 
 extern "C" void Error_140464C60(const char*, ...);
 
-// @decomp va=0x14047d470 symbol=V_AppendSlash status=matched name=V_AppendSlash subsys=engine_core
+// @decomp va=0x14047d470 symbol=V_AppendSlash status=cleaned name=V_AppendSlash subsys=engine_core
 extern "C" DECOMP_NOINLINE void V_AppendSlash(char* path, ptrdiff_t capacity)
 {
     const ptrdiff_t length = strlen(path);

@@ -1,3 +1,4 @@
+// Server get player position.
 #include "vscript/script_instance.h"
 
 namespace ScriptView
@@ -23,7 +24,7 @@ static FORCEINLINE int PushVector(VM* vm, const Vector& direction)
 }
 using namespace ScriptView;
 
-// @decomp va=0x140e766c0 symbol=GetPlayerPosition_140E766C0 status=matched name=sub_140e766c0 subsys=server_and_world
+// @decomp va=0x140e766c0 symbol=GetPlayerPosition_140E766C0 status=cleaned name=GetPlayerPosition subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetPlayerPosition_140E766C0(VM* vm)
 {
     void* receiver;

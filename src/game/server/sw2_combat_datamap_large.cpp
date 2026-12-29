@@ -1,3 +1,4 @@
+// Server BaseCombatCharacter datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -70,7 +71,7 @@ struct Registration
 }
 using namespace EntityFields_140CCF530;
 
-// @decomp va=0x140ccf530 symbol=GetBaseCombatCharacterDataMap status=matched name=sub_140ccf530 subsys=server_and_world
+// @decomp va=0x140ccf530 symbol=GetBaseCombatCharacterDataMap status=cleaned name=GetBaseCombatCharacterDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetBaseCombatCharacterDataMap(void* entity)
 {
     static Registration registration;

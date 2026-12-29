@@ -1,3 +1,4 @@
+// Source Engine engine: CEngineVGui::DispatchVGuiInput implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -57,7 +58,7 @@ extern "C" const char* GetKeyBinding_140241F00(int, int);
 extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
 }
 
-// @decomp va=0x140283680 symbol=DispatchVGuiInput_140283680 status=matched name=CEngineVGui::vfunc_20 subsys=engine_core
+// @decomp va=0x140283680 symbol=DispatchVGuiInput_140283680 status=cleaned name=CEngineVGui::DispatchVGuiInput subsys=engine_core
 extern "C" DECOMP_NOINLINE bool DispatchVGuiInput_140283680(void*, const InputEvent* event)
 {
     const int code = event->code;

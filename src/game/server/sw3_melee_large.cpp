@@ -1,3 +1,4 @@
+// Server CNPC_MeleeOnly helper: melee only spawn.
 namespace MeleeOnly
 {
 struct Actor
@@ -20,7 +21,7 @@ extern void SetMoveType_140CFA4A0(Actor*, int, int);
 }
 using namespace MeleeOnly;
 
-// @decomp va=0x140d70930 symbol=MeleeOnlySpawn status=matched name=CNPC_MeleeOnly::vfunc_23 subsys=server_and_world
+// @decomp va=0x140d70930 symbol=MeleeOnlySpawn status=cleaned name=CNPC_MeleeOnly::vfunc_23 subsys=server_and_world
 extern "C" void MeleeOnlySpawn(Actor* actor)
 {
     using Method = void (*)(Actor*);

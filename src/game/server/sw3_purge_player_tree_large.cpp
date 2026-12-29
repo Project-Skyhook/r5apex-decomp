@@ -1,3 +1,4 @@
+// Server purge player tree.
 #include "tier0/platform.h"
 
 namespace
@@ -52,7 +53,7 @@ static FORCEINLINE u16 Next(u16 i)
 }
 }
 
-// @decomp va=0x140d8ef70 symbol=PurgePlayerTree_140D8EF70 status=matched name=sub_140d8ef70 subsys=server_and_world
+// @decomp va=0x140d8ef70 symbol=PurgePlayerTree_140D8EF70 status=cleaned name=PurgePlayerTree subsys=server_and_world
 extern "C" DECOMP_NOINLINE void PurgePlayerTree_140D8EF70()
 {
     for (int i = First(g_Tree_1427BCB20.root); i != Invalid; i = Next(i))

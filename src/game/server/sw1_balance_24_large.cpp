@@ -1,3 +1,4 @@
+// Server red-black tree rebalancing helper (24-byte nodes).
 // @decomp-ltcg
 // @decomp-remove-flag /GT
 // @decomp-flags /GA
@@ -70,7 +71,7 @@ static DECOMP_NOINLINE void RotateRight_140C92860(Context, IdxT x)
 }
 }
 
-// @decomp va=0x140c922b0 symbol=BalanceTree_140C922B0 status=matched name=sub_140c922b0 subsys=server_and_world
+// @decomp va=0x140c922b0 symbol=BalanceTree_140C922B0 status=cleaned name=BalanceTree subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BalanceTree_140C922B0(void*, IdxT elem)
 {
     Context self;

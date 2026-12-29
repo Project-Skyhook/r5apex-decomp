@@ -4,6 +4,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InitC_AmbientGenericScriptDesc.
+// ---------------------------------------------------------------------------
+
 namespace Bindings_C_AmbientGeneric
 {
 
@@ -200,7 +204,7 @@ extern "C" ScriptClassDesc g_BaseClass_141F30CF0;
 
 using namespace Bindings_C_AmbientGeneric;
 
-// @decomp va=0x1405e3020 symbol=InitC_AmbientGenericScriptDesc status=matched name=InitC_AmbientGenericScriptDesc subsys=client_entities
+// @decomp va=0x1405e3020 symbol=InitC_AmbientGenericScriptDesc status=cleaned name=InitC_AmbientGenericScriptDesc subsys=client_entities
 extern "C" DECOMP_NOINLINE void InitC_AmbientGenericScriptDesc()
 {
     if (g_Registered_16A297FC9)

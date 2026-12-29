@@ -1,3 +1,4 @@
+// Server CServerGameClients helper: set client info.
 #include <intrin.h>
 namespace GameClients
 {
@@ -22,7 +23,7 @@ extern Player* Cast_14119FA5C(void*, int, void*, void*, int);
 }
 using namespace GameClients;
 
-// @decomp va=0x140d5fad0 symbol=SetClientInfo status=matched name=CServerGameClients::vfunc_12 subsys=server_and_world
+// @decomp va=0x140d5fad0 symbol=SetClientInfo status=cleaned name=CServerGameClients::vfunc_12 subsys=server_and_world
 extern "C" void SetClientInfo(void*, short index, bool active, unsigned __int64 id)
 {
     void* entity = index == -1 ? nullptr : gpGlobals_14D4EC368->edicts->entities[index];

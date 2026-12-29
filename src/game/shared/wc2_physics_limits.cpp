@@ -1,3 +1,4 @@
+// Source Engine game/shared: C_PhysicsObject::SetPhysicsObjectNonnegativePair implementation.
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 
@@ -11,7 +12,7 @@ struct PhysicsObjectPair
 };
 }
 
-// @decomp va=0x140a892b0 symbol=SetPhysicsObjectNonnegativePair_140A892B0 status=matched name=C_PhysicsObject::vfunc_29 subsys=weapons_and_combat
+// @decomp va=0x140a892b0 symbol=SetPhysicsObjectNonnegativePair_140A892B0 status=cleaned name=C_PhysicsObject::SetPhysicsObjectNonnegativePair subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetPhysicsObjectNonnegativePair_140A892B0(
     PhysicsObjectPair* object, const f32* first, const f32* second)
 {

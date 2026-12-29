@@ -1,9 +1,10 @@
+// Server server query.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
 extern "C" int Query_140CDFB00(void*, const void*);
 
-// @decomp va=0x140d1e280 symbol=Server_Query_140D1E280 status=matched name=sub_140d1e280 subsys=server_and_world
+// @decomp va=0x140d1e280 symbol=Server_Query_140D1E280 status=cleaned name=Server_Query subsys=server_and_world
 extern "C" DECOMP_NOINLINE int Server_Query_140D1E280(VM* vm)
 {
     void* receiver;

@@ -1,3 +1,4 @@
+// Server AI hint script class registration.
 #include <intrin.h>
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
@@ -197,7 +198,7 @@ extern "C" void SetDisabled_140F382F0();
 }
 using namespace HintClassBindings;
 
-// @decomp va=0x140efc960 symbol=RegisterHintScriptClass_140EFC960 status=matched subsys=ai_and_nav
+// @decomp va=0x140efc960 symbol=RegisterHintScriptClass_140EFC960 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void RegisterHintScriptClass_140EFC960()
 {
     if (g_registered_16A351454)

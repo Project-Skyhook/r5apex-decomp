@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DisableAmbientThink, C_ClientRagdoll::vfunc_123 (StopRagdollThink).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 template <class Entity>
@@ -26,7 +30,7 @@ struct ClientRagdoll
 constexpr float kThinkNever = -1293.0f;
 }
 
-// @decomp va=0x1405e2c90 symbol=DisableAmbientThink_1405E2C90 status=matched name=sub_1405e2c90 subsys=client_entities
+// @decomp va=0x1405e2c90 symbol=DisableAmbientThink_1405E2C90 status=cleaned name=DisableAmbientThink subsys=client_entities
 extern "C" DECOMP_NOINLINE void DisableAmbientThink_1405E2C90(AmbientEntity* entity, bool enabled)
 {
     auto* methods = entity->methods;
@@ -34,7 +38,7 @@ extern "C" DECOMP_NOINLINE void DisableAmbientThink_1405E2C90(AmbientEntity* ent
     methods->SetNextThink(entity, kThinkNever);
 }
 
-// @decomp va=0x1405eb0d0 symbol=StopRagdollThink_1405EB0D0 status=matched name=C_ClientRagdoll::vfunc_123 subsys=client_entities
+// @decomp va=0x1405eb0d0 symbol=StopRagdollThink_1405EB0D0 status=cleaned name=C_ClientRagdoll::vfunc_123 subsys=client_entities
 extern "C" DECOMP_NOINLINE void StopRagdollThink_1405EB0D0(ClientRagdoll* entity)
 {
     auto* methods = entity->methods;

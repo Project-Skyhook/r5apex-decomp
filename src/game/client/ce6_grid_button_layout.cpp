@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GridButton::vfunc_135 (GridButton_Layout).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct RuiState
@@ -78,7 +82,7 @@ static FORCEINLINE void SetButtonText(Button* button, const char* text)
 }
 }
 
-// @decomp va=0x140938d80 symbol=GridButton_Layout status=matched name=GridButton::vfunc_135 subsys=client_entities
+// @decomp va=0x140938d80 symbol=GridButton_Layout status=cleaned name=GridButton::vfunc_135 subsys=client_entities
 extern "C" DECOMP_NOINLINE void GridButton_Layout(Button* button)
 {
     if (button->layoutMode == 3)

@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Source Engine materialsystem: RenderJobOrder::PartitionByMedianGuess implementation.
 #include "tier0/platform.h"
 #include <algorithm>
 
@@ -41,4 +42,4 @@ struct Less
 using namespace RenderJobOrder;
 template std::pair<Item**, Item**> std::_Partition_by_median_guess_unchecked(Item**, Item**, Less);
 
-// @decomp va=0x140442e60 symbol=??$_Partition_by_median_guess_unchecked@PEAPEAUItem@RenderJobOrder@@ULess@2@@std@@YA?AU?$pair@PEAPEAUItem@RenderJobOrder@@PEAPEAU12@@0@PEAPEAUItem@RenderJobOrder@@0ULess@3@@Z status=matched name=sub_140442e60 subsys=rendering
+// @decomp va=0x140442e60 symbol=??$_Partition_by_median_guess_unchecked@PEAPEAUItem@RenderJobOrder@@ULess@2@@std@@YA?AU?$pair@PEAPEAUItem@RenderJobOrder@@PEAPEAU12@@0@PEAPEAUItem@RenderJobOrder@@0ULess@3@@Z status=cleaned name=RenderJobOrder::PartitionByMedianGuess subsys=rendering

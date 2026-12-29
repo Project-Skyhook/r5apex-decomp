@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetDamageSymbol, HasDamageFlags.
+// ---------------------------------------------------------------------------
+
 namespace ClientDamage
 {
 using namespace ScriptBinding;
@@ -24,7 +28,7 @@ extern "C" u16 g_InvalidSymbol_14286B4D8;
 extern "C" Entry* g_Entries_142327DE8;
 extern "C" void SQ_PushString_141061A50(VM*, const char*, int);
 
-// @decomp va=0x140843840 symbol=GetDamageSymbol_140843840 status=matched name=sub_140843840 subsys=client_entities
+// @decomp va=0x140843840 symbol=GetDamageSymbol_140843840 status=cleaned name=GetDamageSymbol subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetDamageSymbol_140843840(VM* vm)
 {
     Value arg = vm->args[1];
@@ -48,7 +52,7 @@ extern "C" DECOMP_NOINLINE int GetDamageSymbol_140843840(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140843900 symbol=HasDamageFlags_140843900 status=matched name=sub_140843900 subsys=client_entities
+// @decomp va=0x140843900 symbol=HasDamageFlags_140843900 status=cleaned name=HasDamageFlags subsys=client_entities
 extern "C" DECOMP_NOINLINE int HasDamageFlags_140843900(VM* vm)
 {
     const Value* __restrict args = vm->args;

@@ -1,3 +1,4 @@
+// Source Engine vgui: Label_ResizeToText implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -58,7 +59,7 @@ static FORCEINLINE void SetSize(Label* label, const int& width, const int& heigh
 }
 }
 
-// @decomp va=0x1404ae230 symbol=Label_ResizeToText_1404AE230 status=matched name=sub_1404ae230 subsys=vgui_and_input
+// @decomp va=0x1404ae230 symbol=Label_ResizeToText_1404AE230 status=cleaned name=Label_ResizeToText subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Label_ResizeToText_1404AE230(Label* label)
 {
     if (label->resizeWidth)

@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CLoadingDisc::UpdateProgressBar.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ProgressBar
@@ -35,7 +39,7 @@ struct LoadingDisc
 };
 }
 
-// @decomp va=0x14074e1a0 symbol=LoadingDisc_UpdateProgressBar_14074E1A0 status=matched name=CLoadingDisc::UpdateProgressBar subsys=client_entities
+// @decomp va=0x14074e1a0 symbol=LoadingDisc_UpdateProgressBar_14074E1A0 status=cleaned name=CLoadingDisc::UpdateProgressBar subsys=client_entities
 extern "C" DECOMP_NOINLINE bool LoadingDisc_UpdateProgressBar_14074E1A0(LoadingDisc* disc, float progress)
 {
     LoadingPanel* panel = disc->panel;

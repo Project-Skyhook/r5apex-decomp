@@ -1,3 +1,4 @@
+// Source Engine tier1: IsRecordAfterIterator implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -19,7 +20,7 @@ struct Iterator
 };
 }
 
-// @decomp va=0x1402a0980 symbol=IsRecordAfterIterator_1402A0980 status=matched subsys=engine_core
+// @decomp va=0x1402a0980 symbol=IsRecordAfterIterator_1402A0980 status=cleaned name=IsRecordAfterIterator subsys=engine_core
 extern "C" DECOMP_NOINLINE bool IsRecordAfterIterator_1402A0980(void*, const Record* record, const Iterator& iterator)
 {
     Block* block = iterator.block;

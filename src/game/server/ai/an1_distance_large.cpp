@@ -1,3 +1,4 @@
+// Server AI hull distance.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -19,7 +20,7 @@ struct Entity
 };
 }
 
-// @decomp va=0x140e8f790 symbol=HullDistance_140E8F790 status=matched name=sub_140e8f790 subsys=ai_and_nav
+// @decomp va=0x140e8f790 symbol=HullDistance_140E8F790 status=cleaned name=HullDistance subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE float HullDistance_140E8F790(Entity* self, Entity* target, float distance)
 {
     distance -= self->methods->HullWidth(self) * 0.5f;

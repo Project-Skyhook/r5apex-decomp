@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine engine: CModelInfoClient::GetModelBounds implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -35,7 +36,7 @@ extern "C" ModelInfo g_ModelInfo_14173B210;
 extern "C" Vec g_ZeroVector_167215060;
 }
 
-// @decomp va=0x140257f20 symbol=GetModelBounds_140257F20 status=matched name=CModelInfoClient::vfunc_10 subsys=engine_core
+// @decomp va=0x140257f20 symbol=GetModelBounds_140257F20 status=cleaned name=CModelInfoClient::GetModelBounds subsys=engine_core
 extern "C" DECOMP_NOINLINE void GetModelBounds_140257F20(ModelInfo*, const Model* model, Vec* mins, Vec* maxs)
 {
     if (!model)

@@ -1,3 +1,4 @@
+// Server release entry.
 #include "tier0/platform.h"
 
 namespace
@@ -39,7 +40,7 @@ static FORCEINLINE void Release(void* ptr)
     MemAlloc()->Free(ptr);
 }
 
-// @decomp va=0x140cbe870 symbol=ReleaseEntry_140CBE870 status=matched name=sub_140cbe870 subsys=server_and_world
+// @decomp va=0x140cbe870 symbol=ReleaseEntry_140CBE870 status=cleaned name=ReleaseEntry subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ReleaseEntry_140CBE870(Entry* self)
 {
     Release(self->first);

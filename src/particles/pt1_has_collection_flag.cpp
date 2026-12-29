@@ -1,3 +1,4 @@
+// Source Engine particles: HasParticleCollectionFlag implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -21,7 +22,7 @@ struct ParticleSetting
 extern "C" const ParticleSetting* g_ParticleSetting_142348348;
 }
 
-// @decomp va=0x140b141c0 symbol=HasParticleCollectionFlag_140B141C0 status=matched name=sub_140b141c0 subsys=particles
+// @decomp va=0x140b141c0 symbol=HasParticleCollectionFlag_140B141C0 status=cleaned name=HasParticleCollectionFlag subsys=particles
 extern "C" DECOMP_NOINLINE bool HasParticleCollectionFlag_140B141C0(const ParticleCollection* collection, int offset, bool mode)
 {
     if (collection->activeCount && reinterpret_cast<const byte*>(collection)[offset])

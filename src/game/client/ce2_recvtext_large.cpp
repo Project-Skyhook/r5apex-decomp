@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: RecvProxy_PlayerText, RecvProxy_EntityText.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct TextProp
@@ -66,7 +70,7 @@ FORCEINLINE void ProcessText(const char* text, char* output)
 }
 }
 
-// @decomp va=0x14064a6c0 symbol=RecvProxy_PlayerText status=matched name=sub_14064a6c0 subsys=client_entities
+// @decomp va=0x14064a6c0 symbol=RecvProxy_PlayerText status=cleaned name=RecvProxy_PlayerText subsys=client_entities
 extern "C" void RecvProxy_PlayerText(const TextProxyData* data, void*, char* output)
 {
     auto entity = g_EntityList_1421B3FA8.vtable->get(&g_EntityList_1421B3FA8, data->object);
@@ -77,7 +81,7 @@ extern "C" void RecvProxy_PlayerText(const TextProxyData* data, void*, char* out
     CopyText(data, output);
 }
 
-// @decomp va=0x140693d20 symbol=RecvProxy_EntityText status=matched name=sub_140693d20 subsys=client_entities
+// @decomp va=0x140693d20 symbol=RecvProxy_EntityText status=cleaned name=RecvProxy_EntityText subsys=client_entities
 extern "C" void RecvProxy_EntityText(const TextProxyData* data, void*, char* output)
 {
     auto entity = g_EntityList_1421B3FA8.vtable->get(&g_EntityList_1421B3FA8, data->object);

@@ -1,9 +1,10 @@
+// Source Engine networksystem: LocalTimeOffset implementation.
 #include "tier0/platform.h"
 
 extern "C" __declspec(dllimport) void GetSystemTimeAsFileTime(u64*);
 extern "C" __declspec(dllimport) int FileTimeToLocalFileTime(const u64*, u64*);
 
-// @decomp va=0x14031e980 symbol=LocalTimeOffset_14031E980 status=matched name=sub_14031e980 subsys=network
+// @decomp va=0x14031e980 symbol=LocalTimeOffset_14031E980 status=cleaned name=LocalTimeOffset subsys=network
 extern "C" DECOMP_NOINLINE int LocalTimeOffset_14031E980()
 {
     u64 utc, local;

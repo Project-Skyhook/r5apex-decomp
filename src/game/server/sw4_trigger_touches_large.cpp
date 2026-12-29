@@ -1,3 +1,4 @@
+// Server trigger look start touch, trigger look end touch, trigger proximity start touch, and related helpers.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -57,7 +58,7 @@ extern bool PassesFilter_140E31690(Entity*, Entity*);
 }
 using namespace TriggerTouches;
 
-// @decomp va=0x140e29ba0 symbol=TriggerLookStartTouch_140E29BA0 status=matched name=CTriggerLook::vfunc_129 subsys=server_and_world
+// @decomp va=0x140e29ba0 symbol=TriggerLookStartTouch_140E29BA0 status=cleaned name=CTriggerLook::vfunc_129 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerLookStartTouch_140E29BA0(Entity* self, Entity* other)
 {
     StartTouch_140E27610(self, other);
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE void TriggerLookStartTouch_140E29BA0(Entity* self, En
     }
 }
 
-// @decomp va=0x140e29ce0 symbol=TriggerLookEndTouch_140E29CE0 status=matched name=CTriggerLook::vfunc_131 subsys=server_and_world
+// @decomp va=0x140e29ce0 symbol=TriggerLookEndTouch_140E29CE0 status=cleaned name=CTriggerLook::vfunc_131 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerLookEndTouch_140E29CE0(Entity* self, Entity* other)
 {
     EndTouch_140E27840(self, other);
@@ -82,7 +83,7 @@ extern "C" DECOMP_NOINLINE void TriggerLookEndTouch_140E29CE0(Entity* self, Enti
     }
 }
 
-// @decomp va=0x140e2fb30 symbol=TriggerProximityStartTouch_140E2FB30 status=matched name=CTriggerProximity::vfunc_129 subsys=server_and_world
+// @decomp va=0x140e2fb30 symbol=TriggerProximityStartTouch_140E2FB30 status=cleaned name=CTriggerProximity::vfunc_129 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerProximityStartTouch_140E2FB30(Entity* self, Entity* other)
 {
     StartTouch_140E27610(self, other);
@@ -94,7 +95,7 @@ extern "C" DECOMP_NOINLINE void TriggerProximityStartTouch_140E2FB30(Entity* sel
     }
 }
 
-// @decomp va=0x140e2fb90 symbol=TriggerProximityEndTouch_140E2FB90 status=matched name=CTriggerProximity::vfunc_131 subsys=server_and_world
+// @decomp va=0x140e2fb90 symbol=TriggerProximityEndTouch_140E2FB90 status=cleaned name=CTriggerProximity::vfunc_131 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerProximityEndTouch_140E2FB90(Entity* self, Entity* other)
 {
     EndTouch_140E27840(self, other);
@@ -105,7 +106,7 @@ extern "C" DECOMP_NOINLINE void TriggerProximityEndTouch_140E2FB90(Entity* self,
     }
 }
 
-// @decomp va=0x140e30760 symbol=TriggerWindStartTouch_140E30760 status=matched name=CTriggerWind::vfunc_129 subsys=server_and_world
+// @decomp va=0x140e30760 symbol=TriggerWindStartTouch_140E30760 status=cleaned name=CTriggerWind::vfunc_129 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerWindStartTouch_140E30760(Entity* self, Entity* other)
 {
     if (!PassesFilter_140E31690(self, other) || other->methods->IsPlayer(other))
@@ -118,7 +119,7 @@ extern "C" DECOMP_NOINLINE void TriggerWindStartTouch_140E30760(Entity* self, En
     }
 }
 
-// @decomp va=0x140e307c0 symbol=TriggerWindEndTouch_140E307C0 status=matched name=CTriggerWind::vfunc_131 subsys=server_and_world
+// @decomp va=0x140e307c0 symbol=TriggerWindEndTouch_140E307C0 status=cleaned name=CTriggerWind::vfunc_131 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerWindEndTouch_140E307C0(Entity* self, Entity* other)
 {
     if (!PassesFilter_140E31690(self, other) || other->methods->IsPlayer(other))

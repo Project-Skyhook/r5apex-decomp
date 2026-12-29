@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::AnimatingImagePanel::DeleteAnimatingImagePanel implementation.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -28,7 +29,7 @@ extern "C" void DestroyPanel_1404C3050(void*);
 extern "C" void Delete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x140483f90 symbol=DeleteAnimatingImagePanel_140483F90 status=matched name=vgui::AnimatingImagePanel::vfunc_37 subsys=vgui_and_input
+// @decomp va=0x140483f90 symbol=DeleteAnimatingImagePanel_140483F90 status=cleaned name=vgui::AnimatingImagePanel::DeleteAnimatingImagePanel subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE AnimatingImagePanel* DeleteAnimatingImagePanel_140483F90(AnimatingImagePanel* panel, unsigned flags)
 {
     panel->images.Clear();

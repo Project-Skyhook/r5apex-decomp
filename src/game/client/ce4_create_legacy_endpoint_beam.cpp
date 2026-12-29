@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CViewRenderBeams::vfunc_9 (CreateLegacyEndpointBeam).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Entity;
@@ -81,7 +85,7 @@ static FORCEINLINE Entity* GetEntity(int index)
 }
 }
 
-// @decomp va=0x14076aa80 symbol=CreateLegacyEndpointBeam_14076AA80 status=matched name=CViewRenderBeams::vfunc_9 subsys=client_entities
+// @decomp va=0x14076aa80 symbol=CreateLegacyEndpointBeam_14076AA80 status=cleaned name=CViewRenderBeams::vfunc_9 subsys=client_entities
 extern "C" DECOMP_NOINLINE void CreateLegacyEndpointBeam_14076AA80(
     ViewRenderBeams* renderer, int start, const Vec3* startPosition, int end,
     const Vec3* endPosition, int modelIndex, int haloIndex, float haloScale,

@@ -1,3 +1,4 @@
+// Server CEntityFactoryDictionary helper: install factory.
 #include "tier0/platform.h"
 
 namespace FactoryLookup
@@ -47,7 +48,7 @@ static FORCEINLINE u16 Find(Tree* tree, const char* name)
 }
 using namespace FactoryLookup;
 
-// @decomp va=0x140e36950 symbol=InstallFactory_140E36950 status=matched name=CEntityFactoryDictionary::vfunc_0 subsys=server_and_world
+// @decomp va=0x140e36950 symbol=InstallFactory_140E36950 status=cleaned name=CEntityFactoryDictionary::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void InstallFactory_140E36950(Dictionary* self, void* factory, const char* name, void* extra)
 {
     Entry key = { Duplicate_1401B3310(name), factory };

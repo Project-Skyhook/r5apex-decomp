@@ -1,3 +1,4 @@
+// Source Engine engine: CStaticPropMgr__Shutdown implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -46,7 +47,7 @@ extern "C" void* g_PropData_1666EDE38;
 extern "C" void* g_PropData_1666ED408;
 extern "C" void* g_AlignedProps_1666EDE90;
 
-// @decomp va=0x14028fda0 symbol=StaticPropMgr_Shutdown status=matched name=CStaticPropMgr__Shutdown subsys=engine_core
+// @decomp va=0x14028fda0 symbol=StaticPropMgr_Shutdown status=cleaned name=CStaticPropMgr__Shutdown subsys=engine_core
 extern "C" DECOMP_NOINLINE void StaticPropMgr_Shutdown(StaticPropManager* m)
 {
     if (!m->initialized)

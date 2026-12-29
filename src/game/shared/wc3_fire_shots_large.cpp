@@ -1,3 +1,4 @@
+// Source Engine game/shared: FireWeaponShots implementation.
 #include "tier0/platform.h"
 
 struct Vector { float x, y, z; };
@@ -7,7 +8,7 @@ extern "C" void* GetOwner_140B618B0(byte*);
 extern "C" void FireBullet_141014A00(byte*, const Vector*, const Vector*, float, bool, int, int, bool, int, bool, int);
 extern "C" void LaunchProjectile_141011E30(byte*, const Vector*, const Vector*, int, int, bool, bool, bool, bool, bool, bool, bool);
 
-// @decomp va=0x141015250 symbol=FireWeaponShots_141015250 status=matched name=sub_141015250 subsys=weapons_and_combat
+// @decomp va=0x141015250 symbol=FireWeaponShots_141015250 status=cleaned name=FireWeaponShots subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void FireWeaponShots_141015250(byte* weapon, const Vector* origin, const Vector* aim,
                                                         float scale, float spread, int damage, bool predicted)
 {

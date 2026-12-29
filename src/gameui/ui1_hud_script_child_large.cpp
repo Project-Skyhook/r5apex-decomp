@@ -1,3 +1,4 @@
+// Source Engine gameui: ScriptHasChild implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -77,7 +78,7 @@ extern "C" HudElement* CreateHudElement_14098DBA0(ScriptHud*, Panel*);
 extern "C" byte g_HudType_142337A70;
 extern "C" HudElement* GetNative_141056980(void*, void*, void*);
 
-// @decomp va=0x14098dea0 symbol=ScriptHasChild_14098DEA0 status=matched name=sub_14098dea0 subsys=hud_and_rui
+// @decomp va=0x14098dea0 symbol=ScriptHasChild_14098DEA0 status=cleaned name=ScriptHasChild subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE bool ScriptHasChild_14098DEA0(void* object, const char* name)
 {
     auto element = object ? GetNative_141056980(object, object, &g_HudType_142337A70) : nullptr;

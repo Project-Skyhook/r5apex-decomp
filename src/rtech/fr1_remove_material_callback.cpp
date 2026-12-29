@@ -1,3 +1,4 @@
+// Source Engine rtech: CMaterialSystem::vfunc_84 (MaterialSystem_RemoveCallback) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -21,7 +22,7 @@ struct MaterialSystem
 extern "C" void MoveMemory_14119E100(void*, const void*, size_t);
 }
 
-// @decomp va=0x1403bdf70 symbol=MaterialSystem_RemoveCallback_1403BDF70 status=matched name=CMaterialSystem::vfunc_84 subsys=files_and_rpak
+// @decomp va=0x1403bdf70 symbol=MaterialSystem_RemoveCallback_1403BDF70 status=cleaned name=CMaterialSystem::vfunc_84 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool MaterialSystem_RemoveCallback_1403BDF70(MaterialSystem* system, Callback callback, void* context)
 {
     int count = system->count;

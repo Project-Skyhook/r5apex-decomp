@@ -1,3 +1,4 @@
+// Server activate collision.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include <intrin.h>
@@ -126,7 +127,7 @@ static FORCEINLINE void Refresh(Collision* collision)
 }
 }
 
-// @decomp va=0x140d07510 symbol=ActivateCollision_140D07510 status=matched subsys=server_and_world
+// @decomp va=0x140d07510 symbol=ActivateCollision_140D07510 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ActivateCollision_140D07510(Entity* self)
 {
     unsigned previous = self->mask;

@@ -1,3 +1,4 @@
+// Server create item physics.
 // @decomp-flags /volatile:iso
 namespace ItemPhysics
 {
@@ -39,7 +40,7 @@ extern void DropToFloor_140E36C90(Item*, unsigned, Vector);
 }
 using namespace ItemPhysics;
 
-// @decomp va=0x140d66340 symbol=CreateItemPhysics status=matched name=sub_140d66340 subsys=server_and_world
+// @decomp va=0x140d66340 symbol=CreateItemPhysics status=cleaned name=CreateItemPhysics subsys=server_and_world
 extern "C" bool CreateItemPhysics(Item* self)
 {
     unsigned flags = self->collision.flags | (self->trigger ? 16 : 24);

@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: FlushPendingEffects.
+// ---------------------------------------------------------------------------
+
 namespace PendingEffects
 {
 struct Entry
@@ -54,7 +58,7 @@ static FORCEINLINE void *Resolve(unsigned handle)
     return slot.serial == (handle >> 16) ? slot.entity : nullptr;
 }
 
-// @decomp va=0x140644f10 symbol=FlushPendingEffects_140644F10 status=matched name=sub_140644f10 subsys=client_entities
+// @decomp va=0x140644f10 symbol=FlushPendingEffects_140644F10 status=cleaned name=FlushPendingEffects subsys=client_entities
 extern "C" void FlushPendingEffects_140644F10()
 {
     for (int i = 0; i < g_RequestCount_16432AAC0; ++i)

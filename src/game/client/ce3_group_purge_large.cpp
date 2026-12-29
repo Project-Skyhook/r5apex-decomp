@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: PurgeGroupList.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Item
@@ -53,7 +57,7 @@ FORCEINLINE void PurgeStorage(Storage<T>& storage)
 }
 }
 
-// @decomp va=0x14070add0 symbol=PurgeGroupList_14070ADD0 status=matched name=sub_14070add0 subsys=client_entities
+// @decomp va=0x14070add0 symbol=PurgeGroupList_14070ADD0 status=cleaned name=PurgeGroupList subsys=client_entities
 extern "C" void PurgeGroupList_14070ADD0(Storage<Group>* groups)
 {
     int index = 0;

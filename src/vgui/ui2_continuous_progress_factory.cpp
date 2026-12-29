@@ -1,3 +1,4 @@
+// Source Engine vgui: ContinuousProgressBar_Create implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -65,7 +66,7 @@ static bool g_AnimationsRegistered_1696CCA00;
 static bool g_VariablesRegistered_1696CC9F8;
 }
 
-// @decomp va=0x1404d83b0 symbol=ContinuousProgressBar_Create_1404D83B0 status=matched name=sub_1404d83b0 subsys=vgui_and_input
+// @decomp va=0x1404d83b0 symbol=ContinuousProgressBar_Create_1404D83B0 status=cleaned name=ContinuousProgressBar_Create subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* ContinuousProgressBar_Create_1404D83B0()
 {
     if (!g_Allocator_14D40B538)

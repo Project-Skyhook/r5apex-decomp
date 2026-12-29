@@ -1,3 +1,4 @@
+// Source Engine engine: CEngineVGui::EngineVGui_RunFrame implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -141,7 +142,7 @@ extern "C" WindowSystem* g_Windows_14D40B350;
 extern "C" void* g_Window_14D4108C0;
 }
 
-// @decomp va=0x140283950 symbol=EngineVGui_RunFrame_140283950 status=matched name=CEngineVGui::vfunc_8 subsys=engine_core
+// @decomp va=0x140283950 symbol=EngineVGui_RunFrame_140283950 status=cleaned name=CEngineVGui::EngineVGui_RunFrame subsys=engine_core
 extern "C" DECOMP_NOINLINE void EngineVGui_RunFrame_140283950(EngineVGui* self)
 {
     float time = float(Time_140466C00());

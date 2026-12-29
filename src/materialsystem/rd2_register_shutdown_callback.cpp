@@ -1,3 +1,4 @@
+// Source Engine materialsystem: RegisterShutdownCallback implementation.
 #include "tier0/platform.h"
 #include <functional>
 #include <new>
@@ -23,7 +24,7 @@ extern "C" Allocator* CreateGlobalMemAlloc_140462930();
 extern "C" Registration* g_ShutdownCallbacks_14D40B2B0;
 }
 
-// @decomp va=0x14043ac50 symbol=RegisterShutdownCallback_14043AC50 status=matched name=sub_14043ac50 subsys=rendering
+// @decomp va=0x14043ac50 symbol=RegisterShutdownCallback_14043AC50 status=cleaned name=RegisterShutdownCallback subsys=rendering
 extern "C" DECOMP_NOINLINE void RegisterShutdownCallback_14043AC50(void*, Callback callback)
 {
     Allocator* allocator = g_Allocator_14D40B538;

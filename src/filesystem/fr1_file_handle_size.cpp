@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::vfunc_7 (FileSystem_GetHandleSize) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -22,7 +23,7 @@ struct FileHandle
 };
 }
 
-// @decomp va=0x140387540 symbol=FileSystem_GetHandleSize_140387540 status=matched name=CBaseFileSystem::vfunc_7 subsys=files_and_rpak
+// @decomp va=0x140387540 symbol=FileSystem_GetHandleSize_140387540 status=cleaned name=CBaseFileSystem::vfunc_7 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE s64 FileSystem_GetHandleSize_140387540(void*, FileHandle* file)
 {
     if (!file)

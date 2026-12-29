@@ -1,3 +1,4 @@
+// Source Engine networksystem: UnloadCommonMap implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -24,7 +25,7 @@ extern "C" void (*g_ResetMapState)();
 extern "C" void FlushMapWork_1403420B0(int);
 }
 
-// @decomp va=0x140341650 symbol=UnloadCommonMap_140341650 status=matched name=sub_140341650 subsys=network
+// @decomp va=0x140341650 symbol=UnloadCommonMap_140341650 status=cleaned name=UnloadCommonMap subsys=network
 extern "C" DECOMP_NOINLINE void UnloadCommonMap_140341650()
 {
     if (!g_CommonMapHandle)

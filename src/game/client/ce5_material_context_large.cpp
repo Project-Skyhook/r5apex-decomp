@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SetContextEnabled.
+// ---------------------------------------------------------------------------
+
 namespace ClientMaterialContext
 {
 using namespace ScriptBinding;
@@ -26,7 +30,7 @@ struct AutoContext
 };
 extern "C" MaterialSystem* g_MaterialSystem_14D40B378;
 
-// @decomp va=0x1407b1590 symbol=SetContextEnabled_1407B1590 status=matched name=sub_1407b1590 subsys=client_entities
+// @decomp va=0x1407b1590 symbol=SetContextEnabled_1407B1590 status=cleaned name=SetContextEnabled subsys=client_entities
 extern "C" DECOMP_NOINLINE int SetContextEnabled_1407B1590(VM* vm)
 {
     int enabled = vm->args[2].integer;

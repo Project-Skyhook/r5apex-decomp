@@ -1,8 +1,9 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine particles: dQtoR implementation.
 #include "tier0/platform.h"
 
-// @decomp va=0x140f797a0 symbol=dQtoR_140F797A0 status=matched name=dQtoR subsys=particles
+// @decomp va=0x140f797a0 symbol=dQtoR_140F797A0 status=cleaned name=dQtoR subsys=particles
 extern "C" DECOMP_NOINLINE void dQtoR_140F797A0(const float* q, float* matrix)
 {
     float xx = 2.0f * q[1] * q[1];

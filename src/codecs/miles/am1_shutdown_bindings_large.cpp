@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: Miles_ShutdownBindings implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -54,7 +55,7 @@ extern "C" Allocator* Heap_14D40B538;
 extern "C" Allocator* GetHeap_140462930();
 }
 
-// @decomp va=0x141055290 symbol=Miles_ShutdownBindings_141055290 status=matched name=sub_141055290 subsys=audio_and_miles
+// @decomp va=0x141055290 symbol=Miles_ShutdownBindings_141055290 status=cleaned name=Miles_ShutdownBindings subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_ShutdownBindings_141055290(VmBindings* bindings)
 {
     if (bindings->vm)

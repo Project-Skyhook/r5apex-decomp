@@ -1,3 +1,4 @@
+// Source Engine gameui: CPlayerList::vfunc_270 (PlayerList_SelectPanel), FindFirstVisiblePlayer, FindLastVisiblePlayer, and 3 more helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -104,7 +105,7 @@ static FORCEINLINE bool IsVisible(PlayerList* list, PlayerRow* row, bool require
 }
 }
 
-// @decomp va=0x140942110 symbol=PlayerList_SelectPanel_140942110 status=matched name=CPlayerList::vfunc_270 subsys=hud_and_rui
+// @decomp va=0x140942110 symbol=PlayerList_SelectPanel_140942110 status=cleaned name=CPlayerList::vfunc_270 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE bool PlayerList_SelectPanel_140942110(PlayerList* list, void* panel)
 {
     for (int i = 0; i < list->count; ++i)
@@ -116,7 +117,7 @@ extern "C" DECOMP_NOINLINE bool PlayerList_SelectPanel_140942110(PlayerList* lis
 }
 
 
-// @decomp va=0x140943590 symbol=FindFirstVisiblePlayer_140943590 status=matched name=sub_140943590 subsys=hud_and_rui
+// @decomp va=0x140943590 symbol=FindFirstVisiblePlayer_140943590 status=cleaned name=FindFirstVisiblePlayer subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int FindFirstVisiblePlayer_140943590(PlayerList* list, bool requireFullyVisible)
 {
     for (int i = 0; i < list->count; ++i)
@@ -128,7 +129,7 @@ extern "C" DECOMP_NOINLINE int FindFirstVisiblePlayer_140943590(PlayerList* list
     return 0;
 }
 
-// @decomp va=0x140943710 symbol=FindLastVisiblePlayer_140943710 status=matched name=sub_140943710 subsys=hud_and_rui
+// @decomp va=0x140943710 symbol=FindLastVisiblePlayer_140943710 status=cleaned name=FindLastVisiblePlayer subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int FindLastVisiblePlayer_140943710(PlayerList* list, bool requireFullyVisible)
 {
     for (int i = list->count; i > 0; )
@@ -141,7 +142,7 @@ extern "C" DECOMP_NOINLINE int FindLastVisiblePlayer_140943710(PlayerList* list,
     return 0;
 }
 
-// @decomp va=0x140943470 symbol=PlayerList_UpdateVisibleRows_140943470 status=matched name=CPlayerList::vfunc_283 subsys=hud_and_rui
+// @decomp va=0x140943470 symbol=PlayerList_UpdateVisibleRows_140943470 status=cleaned name=CPlayerList::vfunc_283 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void PlayerList_UpdateVisibleRows_140943470(PlayerList* list)
 {
     int first = FindFirstVisiblePlayer_140943590(list, false);
@@ -177,7 +178,7 @@ extern "C" DECOMP_NOINLINE void PlayerList_UpdateVisibleRows_140943470(PlayerLis
 }
 
 
-// @decomp va=0x140943e60 symbol=PlayerList_SortRows_140943E60 status=matched name=CPlayerList::vfunc_272 subsys=hud_and_rui
+// @decomp va=0x140943e60 symbol=PlayerList_SortRows_140943E60 status=cleaned name=CPlayerList::vfunc_272 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void PlayerList_SortRows_140943E60(PlayerList* list, bool (*less)(PlayerRow*, PlayerRow*))
 {
     for (int pass = 0; pass < list->count - 1; ++pass)
@@ -197,7 +198,7 @@ extern "C" DECOMP_NOINLINE void PlayerList_SortRows_140943E60(PlayerList* list, 
 }
 
 
-// @decomp va=0x1409423e0 symbol=PlayerList_AddRow_1409423E0 status=matched name=CPlayerList::vfunc_264 subsys=hud_and_rui
+// @decomp va=0x1409423e0 symbol=PlayerList_AddRow_1409423E0 status=cleaned name=CPlayerList::vfunc_264 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE u16 PlayerList_AddRow_1409423E0(PlayerList* list, PlayerRow* row, bool immediate)
 {
     auto item = row;

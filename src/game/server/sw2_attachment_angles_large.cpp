@@ -1,3 +1,4 @@
+// Server VScript binding for attachment angles.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -8,7 +9,7 @@ extern const char g_AttachmentError_1413B2F08[];
 extern "C" bool GetAttachment_140CC8140(void*, int, Matrix*);
 extern "C" void MatrixAngles_14042AAA0(const Matrix*, Vector*);
 
-// @decomp va=0x140d247a0 symbol=SQ_AttachmentAngles_140D247A0 status=matched name=sub_140d247a0 subsys=server_and_world
+// @decomp va=0x140d247a0 symbol=SQ_AttachmentAngles_140D247A0 status=cleaned name=SQ_AttachmentAngles subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_AttachmentAngles_140D247A0(VM* vm)
 {
     void* entity;

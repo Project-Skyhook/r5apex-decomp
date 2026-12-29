@@ -1,3 +1,4 @@
+// Server CTriggerHurt datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -87,7 +88,7 @@ extern "C" void Input_140E29050();
 }
 using namespace EntityFields_140E28390;
 
-// @decomp va=0x140e28390 symbol=GetCTriggerHurtDataMap status=matched name=sub_140e28390 subsys=server_and_world
+// @decomp va=0x140e28390 symbol=GetCTriggerHurtDataMap status=cleaned name=GetCTriggerHurtDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCTriggerHurtDataMap(char* storage)
 {
     static Names names = { "CTriggerHurt", 12, nullptr, 0, 0, 0 };

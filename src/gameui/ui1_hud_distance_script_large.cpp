@@ -1,3 +1,4 @@
+// Source Engine gameui: ScriptSetAutoTextVector and ScriptSetAutoTextEntity implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -88,7 +89,7 @@ static FORCEINLINE void Update(Element* item, const void* target, int type, cons
 }
 }
 
-// @decomp va=0x14097e200 symbol=ScriptSetAutoTextVector_14097E200 status=matched name=sub_14097e200 subsys=hud_and_rui
+// @decomp va=0x14097e200 symbol=ScriptSetAutoTextVector_14097E200 status=cleaned name=ScriptSetAutoTextVector subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void ScriptSetAutoTextVector_14097E200(void* object, const void* target, int type, const char* format)
 {
     auto item = object ? GetNative_141056980(object, object, &g_HudType_142337A70) : nullptr;
@@ -101,7 +102,7 @@ extern "C" DECOMP_NOINLINE void ScriptSetAutoTextVector_14097E200(void* object, 
         "SetAutoTextVector must be called with HATT_DISTANCE_METERS or HATT_DISTANCE_METERS_PRECISE");
 }
 
-// @decomp va=0x14097e4f0 symbol=ScriptSetAutoTextEntity_14097E4F0 status=matched name=sub_14097e4f0 subsys=hud_and_rui
+// @decomp va=0x14097e4f0 symbol=ScriptSetAutoTextEntity_14097E4F0 status=cleaned name=ScriptSetAutoTextEntity subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void ScriptSetAutoTextEntity_14097E4F0(void* object, const void* target, int type, const char* format)
 {
     auto item = object ? GetNative_141056980(object, object, &g_HudType_142337A70) : nullptr;

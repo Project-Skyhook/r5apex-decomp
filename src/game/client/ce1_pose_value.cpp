@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetPoseValue.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Renderable
@@ -31,7 +35,7 @@ FORCEINLINE void EnsureStudioHeader(ClientAnimating* entity)
 }
 }
 
-// @decomp va=0x1405fa3c0 symbol=GetPoseValue_1405FA3C0 status=matched name=sub_1405fa3c0 subsys=client_entities
+// @decomp va=0x1405fa3c0 symbol=GetPoseValue_1405FA3C0 status=cleaned name=GetPoseValue subsys=client_entities
 extern "C" DECOMP_NOINLINE float GetPoseValue_1405FA3C0(ClientAnimating* entity, int index)
 {
     EnsureStudioHeader(entity);

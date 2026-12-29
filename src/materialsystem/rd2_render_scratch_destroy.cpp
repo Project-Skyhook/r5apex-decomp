@@ -1,3 +1,4 @@
+// Source Engine materialsystem: DestroyRenderScratch implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -61,7 +62,7 @@ struct RenderScratch
 extern "C" void ClearNestedStorage_1401E2E60(ScratchVector*);
 }
 
-// @decomp va=0x1404298b0 symbol=DestroyRenderScratch_1404298B0 status=matched name=sub_1404298b0 subsys=rendering
+// @decomp va=0x1404298b0 symbol=DestroyRenderScratch_1404298B0 status=cleaned name=DestroyRenderScratch subsys=rendering
 extern "C" DECOMP_NOINLINE void DestroyRenderScratch_1404298B0(RenderScratch* __restrict self)
 {
     self->vertices.count = 0;

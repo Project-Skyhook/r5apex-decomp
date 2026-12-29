@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: TurretThink implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -84,7 +85,7 @@ static FORCEINLINE Entity* Resolve(u32 handle)
 extern "C" void AdvanceAnimation_140B44880(byte*, float, bool);
 extern "C" void WeaponThink_141005120(Entity*);
 
-// @decomp va=0x140fbce30 symbol=TurretThink_140FBCE30 status=matched name=sub_140fbce30 subsys=weapons_and_combat
+// @decomp va=0x140fbce30 symbol=TurretThink_140FBCE30 status=cleaned name=TurretThink subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void TurretThink_140FBCE30(byte* self)
 {
     Reschedule(self, "TurretThink");

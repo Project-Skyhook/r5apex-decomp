@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_PointCamera::ScriptSetMonitorId, C_PointCamera::ScriptQueueMonitorSnapshot.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct PointCamera
@@ -35,7 +39,7 @@ FORCEINLINE bool IsClientOnly(PointCamera* camera)
 }
 }
 
-// @decomp va=0x14068f7d0 symbol=ScriptSetMonitorId status=matched name=C_PointCamera::ScriptSetMonitorId subsys=client_entities
+// @decomp va=0x14068f7d0 symbol=ScriptSetMonitorId status=cleaned name=C_PointCamera::ScriptSetMonitorId subsys=client_entities
 extern "C" void ScriptSetMonitorId(PointCamera* camera, int id)
 {
     if (!IsClientOnly(camera))
@@ -60,7 +64,7 @@ extern "C" void ScriptSetMonitorId(PointCamera* camera, int id)
     }
 }
 
-// @decomp va=0x14068f8e0 symbol=ScriptQueueMonitorSnapshot status=matched name=C_PointCamera::ScriptQueueMonitorSnapshot subsys=client_entities
+// @decomp va=0x14068f8e0 symbol=ScriptQueueMonitorSnapshot status=cleaned name=C_PointCamera::ScriptQueueMonitorSnapshot subsys=client_entities
 extern "C" void ScriptQueueMonitorSnapshot(PointCamera* camera, int id)
 {
     if (!IsClientOnly(camera))

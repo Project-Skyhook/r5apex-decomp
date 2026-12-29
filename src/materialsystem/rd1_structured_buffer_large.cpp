@@ -1,3 +1,4 @@
+// Source Engine materialsystem: CreateStructuredBuffer implementation.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -45,7 +46,7 @@ extern "C" void* g_Lock_167198960;
 extern "C" StructuredBuffer g_StructuredBuffers_167198980[2048];
 }
 
-// @decomp va=0x1403f0640 symbol=CreateStructuredBuffer_1403F0640 status=matched name=sub_1403f0640 subsys=rendering
+// @decomp va=0x1403f0640 symbol=CreateStructuredBuffer_1403F0640 status=cleaned name=CreateStructuredBuffer subsys=rendering
 extern "C" DECOMP_NOINLINE unsigned CreateStructuredBuffer_1403F0640(unsigned stride, unsigned count, const void* data, const char*, u16 flags)
 {
     AcquireSRWLockExclusive(&g_Lock_167198960);

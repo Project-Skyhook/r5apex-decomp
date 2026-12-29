@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Source Engine codecs/miles: Miles_DestroyClass implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -115,7 +116,7 @@ static FORCEINLINE void Purge(Array<Entry>& array)
 }
 }
 
-// @decomp va=0x141067e10 symbol=Miles_DestroyClass_141067E10 status=matched name=sub_141067e10 subsys=audio_and_miles
+// @decomp va=0x141067e10 symbol=Miles_DestroyClass_141067E10 status=cleaned name=Miles_DestroyClass subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_DestroyClass_141067E10(Class* self)
 {
     self->methods = ClassMethods_1415B6348;

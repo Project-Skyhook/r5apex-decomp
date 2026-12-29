@@ -1,3 +1,4 @@
+// Source Engine particles: C_OP_RenderDecal::~C_OP_RenderDecal and C_OP_RenderDecal::vfunc_45 (ReloadDecalMaterials) implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -56,7 +57,7 @@ FORCEINLINE void ReleaseMaterials(DecalMaterialRef (&items)[4])
 }
 }
 
-// @decomp va=0x140afcb40 symbol=Destroy_140AFCB40 status=matched name=C_OP_RenderDecal::~C_OP_RenderDecal subsys=particles
+// @decomp va=0x140afcb40 symbol=Destroy_140AFCB40 status=cleaned name=C_OP_RenderDecal::~C_OP_RenderDecal subsys=particles
 extern "C" DECOMP_NOINLINE void Destroy_140AFCB40(void* object)
 {
     auto* op = static_cast<RenderDecal*>(object);
@@ -67,7 +68,7 @@ extern "C" DECOMP_NOINLINE void Destroy_140AFCB40(void* object)
 }
 
 
-// @decomp va=0x140afac40 symbol=ReloadDecalMaterials_140AFAC40 status=matched name=C_OP_RenderDecal::vfunc_45 subsys=particles
+// @decomp va=0x140afac40 symbol=ReloadDecalMaterials_140AFAC40 status=cleaned name=C_OP_RenderDecal::vfunc_45 subsys=particles
 extern "C" DECOMP_NOINLINE void ReloadDecalMaterials_140AFAC40(RenderDecal* op)
 {
     for (int i = 0; i != op->materialCount; ++i)

@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: FindNearbyEntities.
+// ---------------------------------------------------------------------------
+
 namespace NearbyEntities
 {
 struct Vector
@@ -50,7 +54,7 @@ extern "C" byte g_Enumerator_14144A430[];
 extern "C" bool g_Enumerating_14D4D9655;
 extern "C" void EnumBox_1402F0FD0(byte*, u16, __m128*, bool, Enumerator*);
 
-// @decomp va=0x14083b6a0 symbol=FindNearbyEntities_14083B6A0 status=matched name=sub_14083b6a0 subsys=client_entities
+// @decomp va=0x14083b6a0 symbol=FindNearbyEntities_14083B6A0 status=cleaned name=FindNearbyEntities subsys=client_entities
 extern "C" DECOMP_NOINLINE int FindNearbyEntities_14083B6A0(Entity* entity, Entity** results, int capacity, float margin, u16 mask)
 {
     const Vector& origin = entity->methods->GetOrigin(entity);

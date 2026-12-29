@@ -1,3 +1,4 @@
+// Server AI script enemy memory.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -38,7 +39,7 @@ static FORCEINLINE void PushNull(VM* vm)
     ReplaceSlot(slot, g_sqNullValue_142348B20);
 }
 
-// @decomp va=0x140ebfa20 symbol=Script_EnemyMemory_140EBFA20 status=matched name=sub_140ebfa20 subsys=ai_and_nav
+// @decomp va=0x140ebfa20 symbol=Script_EnemyMemory_140EBFA20 status=cleaned name=Script_EnemyMemory subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* Script_EnemyMemory_140EBFA20(VM* vm, NPC* npc, int* result)
 {
     Value arg = vm->args[1];

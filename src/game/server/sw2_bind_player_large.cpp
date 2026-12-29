@@ -1,3 +1,4 @@
+// Server bind player.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>
@@ -60,7 +61,7 @@ extern void* g_VM_14D4EA680;
 }
 using namespace PlayerNetworkValues;
 
-// @decomp va=0x140d07440 symbol=BindPlayer_140D07440 status=matched name=sub_140d07440 subsys=server_and_world
+// @decomp va=0x140d07440 symbol=BindPlayer_140D07440 status=cleaned name=BindPlayer subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BindPlayer_140D07440(u8* entity, u8* player)
 {
     using Test = bool (*)(u8*);

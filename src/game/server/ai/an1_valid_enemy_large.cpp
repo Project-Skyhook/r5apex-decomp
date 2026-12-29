@@ -1,3 +1,4 @@
+// Server AI is valid enemy.
 #include "tier0/platform.h"
 
 namespace
@@ -22,7 +23,7 @@ extern "C" bool Friendly_140BB6A40(int, int);
 extern "C" bool Hostile_140BB6920(int, int);
 }
 
-// @decomp va=0x140e9a500 symbol=IsValidEnemy_140E9A500 status=matched name=shared_vfunc_e9a500 subsys=ai_and_nav
+// @decomp va=0x140e9a500 symbol=IsValidEnemy_140E9A500 status=cleaned name=IsValidEnemy subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool IsValidEnemy_140E9A500(Entity* self, Entity* target)
 {
     if (!target->targetable)

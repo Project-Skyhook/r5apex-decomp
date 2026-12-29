@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Source Engine materialsystem: UTF8_Validate implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -9,7 +10,7 @@ static FORCEINLINE bool IsContinuation(u8 byte)
 }
 }
 
-// @decomp va=0x140437e90 symbol=UTF8_Validate_140437E90 status=matched name=sub_140437e90 subsys=rendering
+// @decomp va=0x140437e90 symbol=UTF8_Validate_140437E90 status=cleaned name=UTF8_Validate subsys=rendering
 extern "C" DECOMP_NOINLINE bool UTF8_Validate_140437E90(const char* text)
 {
     for (;;)

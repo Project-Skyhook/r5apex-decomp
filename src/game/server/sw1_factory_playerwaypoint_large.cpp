@@ -1,3 +1,4 @@
+// Server create player waypoint.
 // @decomp-flags /volatile:ms /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -53,7 +54,7 @@ static FORCEINLINE void ClearField(byte* entity, size_t offset)
 }
 using namespace PlayerWaypointFactory;
 
-// @decomp va=0x140c81a00 symbol=CreatePlayerWaypoint_140C81A00 status=matched name=sub_140c81a00 subsys=server_and_world
+// @decomp va=0x140c81a00 symbol=CreatePlayerWaypoint_140C81A00 status=cleaned name=CreatePlayerWaypoint subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CreatePlayerWaypoint_140C81A00(void*, const char* name)
 {
     if (!allocator_14D40B538)

@@ -1,3 +1,4 @@
+// Source Engine vscript: Script_PrintFunc implementation.
 #include "tier0/platform.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -24,7 +25,7 @@ struct Output
 extern "C" Output g_Output_14D4F08F0[];
 }
 
-// @decomp va=0x141057fd0 symbol=Script_PrintFunc_141057FD0 status=matched name=Script_PrintFunc subsys=squirrel_vm
+// @decomp va=0x141057fd0 symbol=Script_PrintFunc_141057FD0 status=cleaned name=Script_PrintFunc subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Script_PrintFunc_141057FD0(VM* vm, const char* format, ...)
 {
     char text[2048];

@@ -1,3 +1,4 @@
+// Server trace line.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "vscript/script_instance.h"
@@ -109,7 +110,7 @@ struct Filter
 extern "C" void* g_FilterTable_1414F5BE0;
 }
  
-// @decomp va=0x140c41e00 symbol=TraceLine_140C41E00 status=matched name=sub_140c41e00 subsys=server_and_world
+// @decomp va=0x140c41e00 symbol=TraceLine_140C41E00 status=cleaned name=TraceLine subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TraceLine_140C41E00(Vector* start, Vector* end, int mask,
     void* ignore, int group, int flags, int type, Trace* trace, void* second)
 {

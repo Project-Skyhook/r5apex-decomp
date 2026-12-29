@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <string.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ComparePing.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Key
@@ -45,7 +49,7 @@ static FORCEINLINE int GetInt(Key* settings, const char* name)
 }
 }
 
-// @decomp va=0x14092dc70 symbol=ComparePing_14092DC70 status=matched name=sub_14092dc70 subsys=client_entities
+// @decomp va=0x14092dc70 symbol=ComparePing_14092DC70 status=cleaned name=ComparePing subsys=client_entities
 extern "C" DECOMP_NOINLINE int ComparePing_14092DC70(void*, Key* const* left, Key* const* right)
 {
     const int firstPing = GetInt(*left, "ping");

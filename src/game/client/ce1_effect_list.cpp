@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CEffectsList::vfunc_1, CEffectsList::vfunc_3, and 1 more.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Effect
@@ -22,7 +26,7 @@ struct EffectsList
 };
 }
 
-// @decomp va=0x1405d3120 symbol=AddEffect_1405D3120 status=matched name=CEffectsList::vfunc_1 subsys=client_entities
+// @decomp va=0x1405d3120 symbol=AddEffect_1405D3120 status=cleaned name=CEffectsList::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void AddEffect_1405D3120(EffectsList* list, Effect* effect)
 {
     if (effect && list->count < 1024)
@@ -33,7 +37,7 @@ extern "C" DECOMP_NOINLINE void AddEffect_1405D3120(EffectsList* list, Effect* e
 }
 
 
-// @decomp va=0x1405d3210 symbol=ClearEffects_1405D3210 status=matched name=CEffectsList::vfunc_3 subsys=client_entities
+// @decomp va=0x1405d3210 symbol=ClearEffects_1405D3210 status=cleaned name=CEffectsList::vfunc_3 subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClearEffects_1405D3210(EffectsList* list)
 {
     int i = list->count - 1;
@@ -57,7 +61,7 @@ extern "C" DECOMP_NOINLINE void ClearEffects_1405D3210(EffectsList* list)
     }
 }
 
-// @decomp va=0x1405d3140 symbol=UpdateEffects_1405D3140 status=matched name=CEffectsList::vfunc_2 subsys=client_entities
+// @decomp va=0x1405d3140 symbol=UpdateEffects_1405D3140 status=cleaned name=CEffectsList::vfunc_2 subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdateEffects_1405D3140(EffectsList* list, void* context, float delta)
 {
     for (int i = list->count - 1; i >= 0; --i)

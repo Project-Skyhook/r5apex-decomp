@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: Miles_RegisterNative implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -30,7 +31,7 @@ extern "C" void RegisterNative_1410987F0(u64, void*);
 extern "C" void Insert_140B37490(void*, Value*, Value*);
 }
 
-// @decomp va=0x141062ae0 symbol=Miles_RegisterNative_141062AE0 status=matched name=sub_141062ae0 subsys=audio_and_miles
+// @decomp va=0x141062ae0 symbol=Miles_RegisterNative_141062AE0 status=cleaned name=Miles_RegisterNative subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_RegisterNative_141062AE0(VM* vm, const char* name, void* function,
     int, bool flag, u64 id)
 {

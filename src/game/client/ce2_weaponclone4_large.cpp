@@ -5,6 +5,10 @@
 // @decomp-remove-flags /GT
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CreateWeaponClone.
+// ---------------------------------------------------------------------------
+
 namespace WeaponClones
 {
 
@@ -156,7 +160,7 @@ extern "C"
     void Think_1407D7290(Clone*,float,int);
 }
 
-// @decomp va=0x14062c860 symbol=CreateWeaponClone_14062C860 status=matched name=sub_14062c860 subsys=client_entities
+// @decomp va=0x14062c860 symbol=CreateWeaponClone_14062C860 status=cleaned name=CreateWeaponClone subsys=client_entities
 extern "C" Clone *CreateWeaponClone_14062C860(Clone *self, Weapon *weapon)
 {
     InitAnimating_1405EB5A0(self);

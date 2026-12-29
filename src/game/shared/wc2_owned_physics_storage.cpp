@@ -1,3 +1,4 @@
+// Source Engine game/shared: ReleaseOwnedPhysicsStorage implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -24,7 +25,7 @@ extern "C" void FreePhysicsBlock_140F6E800(void* block);
 extern "C" void ReleaseSizedAllocation_14117FCF0(void* block, u64 size);
 extern "C" void ReleasePhysicsBuffer_140AA69D0(void* buffer);
 
-// @decomp va=0x140a844a0 symbol=ReleaseOwnedPhysicsStorage_140A844A0 status=matched name=sub_140a844a0 subsys=weapons_and_combat
+// @decomp va=0x140a844a0 symbol=ReleaseOwnedPhysicsStorage_140A844A0 status=cleaned name=ReleaseOwnedPhysicsStorage subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ReleaseOwnedPhysicsStorage_140A844A0(OwnedPhysicsStorage* storage)
 {
     auto* auxiliary = storage->auxiliary;

@@ -1,3 +1,4 @@
+// Server fire button change.
 namespace OperatorSignals
 {
 struct Variant
@@ -32,7 +33,7 @@ using namespace OperatorSignals;
 
 struct OperatorSignals::Entity { char pad[0x11dc]; int buttons; };
 
-// @decomp va=0x140d626f0 symbol=FireButtonChange status=matched name=sub_140d626f0 subsys=server_and_world
+// @decomp va=0x140d626f0 symbol=FireButtonChange status=cleaned name=FireButtonChange subsys=server_and_world
 extern "C" void FireButtonChange(Entity* self, Entity* activator, int changed, int mask,
     Output* released, Output* pressed)
 {

@@ -1,3 +1,4 @@
+// Server trace world hull.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -63,7 +64,7 @@ extern "C" void DrawTrace_140B37D60(Trace*, Vector*);
 extern "C" void InitHullRay_140229510(Ray*, Vector*, Vector*, Vector*, Vector*, Vector*);
 }
 
-// @decomp va=0x140c41ed0 symbol=TraceWorldHull_140C41ED0 status=matched name=sub_140c41ed0 subsys=server_and_world
+// @decomp va=0x140c41ed0 symbol=TraceWorldHull_140C41ED0 status=cleaned name=TraceWorldHull subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TraceWorldHull_140C41ED0(Vector* start, Vector* end, Vector* mins, Vector* maxs,
     int mask, Trace* trace)
 {

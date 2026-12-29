@@ -1,3 +1,4 @@
+// Server enable box motion.
 namespace MotionSignals
 {
 struct Variant
@@ -41,7 +42,7 @@ struct MotionSignals::Entity
     Output onMotionEnabled;
 };
 
-// @decomp va=0x140d8bac0 symbol=EnableBoxMotion status=matched name=sub_140d8bac0 subsys=server_and_world
+// @decomp va=0x140d8bac0 symbol=EnableBoxMotion status=cleaned name=EnableBoxMotion subsys=server_and_world
 extern "C" void EnableBoxMotion(Entity* self)
 {
     Physics* physics = self->physics;

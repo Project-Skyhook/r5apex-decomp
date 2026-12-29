@@ -1,3 +1,4 @@
+// Server AI destroy navigation vectors.
 #include "tier0/platform.h"
 
 namespace NavVectorCleanup
@@ -57,7 +58,7 @@ extern "C" void* g_sharedStorage_165DAD7C8;
 }
 using namespace NavVectorCleanup;
 
-// @decomp va=0x140f243a0 symbol=DestroyNavigationVectors_140F243A0 status=matched subsys=ai_and_nav
+// @decomp va=0x140f243a0 symbol=DestroyNavigationVectors_140F243A0 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void DestroyNavigationVectors_140F243A0()
 {
     if (g_sharedCount_165DAD7C2 > 1)

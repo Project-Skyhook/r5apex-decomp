@@ -1,5 +1,9 @@
 #include "vscript/script_numeric.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: RemoveAxisCallback.
+// ---------------------------------------------------------------------------
+
 namespace ClientAxis
 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -56,7 +60,7 @@ static FORCEINLINE int Finish(VM* vm, int result)
     return result;
 }
 
-// @decomp va=0x1407a65d0 symbol=RemoveAxisCallback_1407A65D0 status=matched name=sub_1407a65d0 subsys=client_entities
+// @decomp va=0x1407a65d0 symbol=RemoveAxisCallback_1407A65D0 status=cleaned name=RemoveAxisCallback subsys=client_entities
 extern "C" DECOMP_NOINLINE int RemoveAxisCallback_1407A65D0(VM* vm)
 {
     InputState* input = GetInputState();

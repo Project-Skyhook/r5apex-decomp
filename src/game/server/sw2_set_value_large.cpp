@@ -1,3 +1,4 @@
+// Server VScript binding for set entity value.
 // @decomp-remove-flags /fp:fast
 // @decomp-flags /fp:precise
 #include "vscript/script_instance.h"
@@ -7,7 +8,7 @@ extern "C" void Invalidate_140B5DFD0(void*, int);
 extern "C" void Update_140CCCCA0(void*);
 extern "C" void Refresh_140B4E700(void*);
 
-// @decomp va=0x140d21b00 symbol=SQ_SetEntityValue_140D21B00 status=matched name=sub_140d21b00 subsys=server_and_world
+// @decomp va=0x140d21b00 symbol=SQ_SetEntityValue_140D21B00 status=cleaned name=SQ_SetEntityValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_SetEntityValue_140D21B00(VM* vm)
 {
     void* receiver;

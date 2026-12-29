@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine game/shared: RegisterWeaponDespawnFunctions implementation.
 #include "tier0/platform.h"
 
 namespace WeaponDespawnScript
@@ -49,7 +50,7 @@ static FORCEINLINE void* Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x140fea950 symbol=RegisterWeaponDespawnFunctions status=matched name=sub_140fea950 subsys=weapons_and_combat
+// @decomp va=0x140fea950 symbol=RegisterWeaponDespawnFunctions status=cleaned name=RegisterWeaponDespawnFunctions subsys=weapons_and_combat
 extern "C" void RegisterWeaponDespawnFunctions()
 {
     using namespace WeaponDespawnScript;

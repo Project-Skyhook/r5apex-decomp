@@ -1,3 +1,4 @@
+// Server status effect add timed.
 // @decomp-ltcg
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -119,7 +120,7 @@ static FORCEINLINE bool EnsurePlugin(Entity* entity)
 }
 using namespace StatusEffect;
 
-// @decomp va=0x140c33720 symbol=StatusEffect_AddTimed_140C33720 status=matched name=sub_140c33720 subsys=server_and_world
+// @decomp va=0x140c33720 symbol=StatusEffect_AddTimed_140C33720 status=cleaned name=StatusEffect_AddTimed subsys=server_and_world
 extern "C" DECOMP_NOINLINE int StatusEffect_AddTimed_140C33720(
     Entity* entity, int type, float severity, float duration, float easeOut)
 {

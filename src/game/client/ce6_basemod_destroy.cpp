@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: BaseModFrame_Destroy.
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Panel;
 struct Child;
@@ -71,7 +75,7 @@ static FORCEINLINE void DestroyBuffer(Buffer& buffer, int64 empty) {
 }
 }
 
-// @decomp va=0x140927660 symbol=BaseModFrame_Destroy status=matched name=sub_140927660 subsys=client_entities
+// @decomp va=0x140927660 symbol=BaseModFrame_Destroy status=cleaned name=BaseModFrame_Destroy subsys=client_entities
 extern "C" void BaseModFrame_Destroy(Panel* panel) {
     panel->vtable = g_DialogVtable_141485C48;
     if (Child* child = panel->child) {

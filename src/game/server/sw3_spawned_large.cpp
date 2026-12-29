@@ -1,3 +1,4 @@
+// Server fire on entity spawned.
 namespace TemplateSignals
 {
 struct Variant
@@ -32,7 +33,7 @@ using namespace TemplateSignals;
 
 struct TemplateSignals::Entity { char pad[0xbd0]; Output onSpawned; };
 
-// @decomp va=0x140dee5a0 symbol=FireOnEntitySpawned status=matched name=sub_140dee5a0 subsys=server_and_world
+// @decomp va=0x140dee5a0 symbol=FireOnEntitySpawned status=cleaned name=FireOnEntitySpawned subsys=server_and_world
 extern "C" void FireOnEntitySpawned(Entity* self)
 {
     Variant value;

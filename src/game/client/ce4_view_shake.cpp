@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ViewEffects_GetLongestShake.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Shake
@@ -19,7 +23,7 @@ struct ViewEffects
 };
 }
 
-// @decomp va=0x140770350 symbol=ViewEffects_GetLongestShake_140770350 status=matched name=sub_140770350 subsys=client_entities
+// @decomp va=0x140770350 symbol=ViewEffects_GetLongestShake_140770350 status=cleaned name=ViewEffects_GetLongestShake subsys=client_entities
 extern "C" DECOMP_NOINLINE Shake* ViewEffects_GetLongestShake_140770350(ViewEffects* effects)
 {
     const intptr_t count = effects->shakeCount;

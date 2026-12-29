@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::AnalogBar::ApplySettings implementation.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -25,7 +26,7 @@ extern "C" float GetFloat_140474A20(void*, const char*, float);
 extern "C" void ApplyPanelSettings_1404CA510(AnalogBar*, void*);
 }
 
-// @decomp va=0x1404837e0 symbol=AnalogBar_ApplySettings_1404837E0 status=matched name=vgui::AnalogBar::vfunc_95 subsys=vgui_and_input
+// @decomp va=0x1404837e0 symbol=AnalogBar_ApplySettings_1404837E0 status=cleaned name=vgui::AnalogBar::ApplySettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void AnalogBar_ApplySettings_1404837E0(AnalogBar* bar, void* settings)
 {
     bar->analogValue = GetFloat_140474A20(settings, "analogValue", 0.0f);

@@ -1,3 +1,4 @@
+// Source Engine particles: CBaseViewModel::vfunc_218 (QueryViewModelState) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -30,7 +31,7 @@ extern "C" Entry g_Entities_14241F1A8[];
 extern "C" bool QueryEntityState_140B5A030(ViewModel*, bool);
 }
 
-// @decomp va=0x140b6c3b0 symbol=QueryViewModelState_140B6C3B0 status=matched name=CBaseViewModel::vfunc_218 subsys=particles
+// @decomp va=0x140b6c3b0 symbol=QueryViewModelState_140B6C3B0 status=cleaned name=CBaseViewModel::vfunc_218 subsys=particles
 extern "C" DECOMP_NOINLINE bool QueryViewModelState_140B6C3B0(ViewModel* model, bool allowLead)
 {
     if (byte(model->flags >> 11) & 1)

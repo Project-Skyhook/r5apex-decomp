@@ -1,3 +1,4 @@
+// Source Engine engine: SetLaunchOptions implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -76,7 +77,7 @@ static KeyValues* g_LaunchOptions_14B37CA68;
 extern "C" const char* Format_140210860(const char*, ...);
 }
 
-// @decomp va=0x14023b600 symbol=SetLaunchOptions_14023B600 status=matched name=SetLaunchOptions subsys=engine_core
+// @decomp va=0x14023b600 symbol=SetLaunchOptions_14023B600 status=cleaned name=SetLaunchOptions subsys=engine_core
 extern "C" DECOMP_NOINLINE void SetLaunchOptions_14023B600(const Command* __restrict cmd)
 {
     KeyValues* old = g_LaunchOptions_14B37CA68;

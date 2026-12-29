@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ScriptCreateClientSideDynamicLight.
+// ---------------------------------------------------------------------------
+
 namespace DynamicLight
 {
 struct Allocator
@@ -21,7 +25,7 @@ extern "C"
     extern void *g_Thinkable_1413C9F60[], *g_Other_1413D8D68[];
 }
 
-// @decomp va=0x140630a20 symbol=ScriptCreateClientSideDynamicLight status=matched name=ScriptCreateClientSideDynamicLight subsys=client_entities
+// @decomp va=0x140630a20 symbol=ScriptCreateClientSideDynamicLight status=cleaned name=ScriptCreateClientSideDynamicLight subsys=client_entities
 extern "C" byte *ScriptCreateClientSideDynamicLight(const float *origin, const float *angles,
                                                   const float *color, float radius)
 {

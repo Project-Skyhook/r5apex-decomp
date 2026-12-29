@@ -1,3 +1,4 @@
+// Source Engine engine: DestroyEngineVGui implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -40,7 +41,7 @@ static FORCEINLINE void Purge(EngineVGui* engineVGui)
 }
 }
 
-// @decomp va=0x140282200 symbol=DestroyEngineVGui_140282200 status=matched name=sub_140282200 subsys=engine_core
+// @decomp va=0x140282200 symbol=DestroyEngineVGui_140282200 status=cleaned name=DestroyEngineVGui subsys=engine_core
 extern "C" DECOMP_NOINLINE void DestroyEngineVGui_140282200(EngineVGui* engineVGui)
 {
     engineVGui->methods = g_EngineVGuiMethods_14133BAB8;

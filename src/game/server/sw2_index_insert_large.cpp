@@ -1,3 +1,4 @@
+// Server insert server index.
 #include "tier0/platform.h"
 
 namespace ServerIndexTree
@@ -21,7 +22,7 @@ extern void Balance_140D28FF0(Tree*, u16);
 }
 using namespace ServerIndexTree;
 
-// @decomp va=0x140d10620 symbol=InsertServerIndex_140D10620 status=matched name=sub_140d10620 subsys=server_and_world
+// @decomp va=0x140d10620 symbol=InsertServerIndex_140D10620 status=cleaned name=InsertServerIndex subsys=server_and_world
 extern "C" DECOMP_NOINLINE u16 InsertServerIndex_140D10620(Tree* self, const u64& key)
 {
     u16 parent = 0xffff;

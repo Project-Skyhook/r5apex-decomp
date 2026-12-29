@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CDatacenterListPanel::ApplySettings.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Panel;
@@ -29,7 +33,7 @@ extern "C" void BaseApplySettings_1404B5A50(Panel*, void*);
 extern "C" int ComparePing_14092DC70(void*, void*, void*);
 }
 
-// @decomp va=0x14092de00 symbol=DatacenterApplySettings_14092DE00 status=matched name=CDatacenterListPanel::ApplySettings subsys=client_entities
+// @decomp va=0x14092de00 symbol=DatacenterApplySettings_14092DE00 status=cleaned name=CDatacenterListPanel::ApplySettings subsys=client_entities
 extern "C" DECOMP_NOINLINE void DatacenterApplySettings_14092DE00(Panel* panel, void* settings)
 {
     BaseApplySettings_1404B5A50(panel, settings);

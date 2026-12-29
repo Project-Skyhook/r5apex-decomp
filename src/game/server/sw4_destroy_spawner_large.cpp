@@ -1,3 +1,4 @@
+// Server destroy spawner.
 #include "tier1/utl_tree_ops.h"
 
 namespace
@@ -96,7 +97,7 @@ static FORCEINLINE void RemoveKeys(CUtlRBTree<Index, Size>* tree)
 }
 }
 
-// @decomp va=0x140e0c170 symbol=DestroySpawner_140E0C170 status=matched name=sub_140e0c170 subsys=server_and_world
+// @decomp va=0x140e0c170 symbol=DestroySpawner_140E0C170 status=cleaned name=DestroySpawner subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroySpawner_140E0C170(byte* self)
 {
     *reinterpret_cast<byte**>(self) = methods_1415460E0;

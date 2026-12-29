@@ -1,3 +1,4 @@
+// Source Engine game/shared: ReleasePhysicsScratch, ReleasePhysicsWorld, CreatePhysicsSpace, and 2 more helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -84,7 +85,7 @@ extern "C" s64 g_ScratchCapacity_165710CD0;
 extern "C" void* g_ScratchBuffer_165710CC0;
 extern "C" u64 g_ScratchUsed_165710CC8;
 
-// @decomp va=0x140aa7230 symbol=ReleasePhysicsScratch_140AA7230 status=matched name=sub_140aa7230 subsys=weapons_and_combat
+// @decomp va=0x140aa7230 symbol=ReleasePhysicsScratch_140AA7230 status=cleaned name=ReleasePhysicsScratch subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ReleasePhysicsScratch_140AA7230()
 {
     if (g_ScratchCapacity_165710CD0 >= 0)
@@ -101,7 +102,7 @@ extern "C" DECOMP_NOINLINE void ReleasePhysicsScratch_140AA7230()
     }
 }
 
-// @decomp va=0x140aa69d0 symbol=ReleasePhysicsWorld_140AA69D0 status=matched name=sub_140aa69d0 subsys=weapons_and_combat
+// @decomp va=0x140aa69d0 symbol=ReleasePhysicsWorld_140AA69D0 status=cleaned name=ReleasePhysicsWorld subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ReleasePhysicsWorld_140AA69D0(PhysicsWorldLinks* world)
 {
     auto* body = world->firstBody;
@@ -140,7 +141,7 @@ extern "C" DECOMP_NOINLINE void ReleasePhysicsWorld_140AA69D0(PhysicsWorldLinks*
 extern "C" const void* const PhysicsSpaceMethods_1414BE1C0[];
 extern "C" void InitializePhysicsSpace_140A81060(PhysicsSpace* space, void* parent, s32 flags);
 
-// @decomp va=0x140aa5b20 symbol=CreatePhysicsSpace_140AA5B20 status=matched name=sub_140aa5b20 subsys=weapons_and_combat
+// @decomp va=0x140aa5b20 symbol=CreatePhysicsSpace_140AA5B20 status=cleaned name=CreatePhysicsSpace subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE PhysicsSpace* CreatePhysicsSpace_140AA5B20()
 {
     if (!g_physicsAllocator)
@@ -163,7 +164,7 @@ extern "C" DECOMP_NOINLINE PhysicsSpace* CreatePhysicsSpace_140AA5B20()
 }
 
 
-// @decomp va=0x140aa6780 symbol=CreatePhysicsJoint_140AA6780 status=matched name=sub_140aa6780 subsys=weapons_and_combat
+// @decomp va=0x140aa6780 symbol=CreatePhysicsJoint_140AA6780 status=cleaned name=CreatePhysicsJoint subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE WorldJointLink* CreatePhysicsJoint_140AA6780(
     PhysicsWorldLinks* world, void*, const JointType* type)
 {
@@ -242,7 +243,7 @@ static FORCEINLINE void FreeGeometryStorage(void* memory)
 }
 }
 
-// @decomp va=0x140a8cbf0 symbol=ReleaseGeometryStorage_140A8CBF0 status=matched name=sub_140a8cbf0 subsys=weapons_and_combat
+// @decomp va=0x140a8cbf0 symbol=ReleaseGeometryStorage_140A8CBF0 status=cleaned name=ReleaseGeometryStorage subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ReleaseGeometryStorage_140A8CBF0(GeometryStorage* storage)
 {
     if (storage->releaseDirectly)

@@ -1,3 +1,4 @@
+// Source Engine game/shared: ScriptQuery implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -17,7 +18,7 @@ struct ScreenConfig
 extern "C" void LogWarning_1408ddb70(const char* fmt, ...);
 extern "C" const char g_InvalidScreenIndex_1414BADA8[];
 
-// @decomp va=0x140a61780 symbol=ScriptQuery_140A61780 status=matched name=sub_140a61780 subsys=weapons_and_combat
+// @decomp va=0x140a61780 symbol=ScriptQuery_140A61780 status=cleaned name=ScriptQuery subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE s32 ScriptQuery_140A61780(void* self, s32 index)
 {
     const auto* config = static_cast<const ScreenConfig*>(self);
@@ -37,7 +38,7 @@ extern "C" DECOMP_NOINLINE s32 ScriptQuery_140A61780(void* self, s32 index)
     return 0;
 }
 
-// @decomp va=0x140a617d0 symbol=ScriptQuery_140A617D0 status=matched name=sub_140a617d0 subsys=weapons_and_combat
+// @decomp va=0x140a617d0 symbol=ScriptQuery_140A617D0 status=cleaned name=ScriptQuery subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE f32 ScriptQuery_140A617D0(void* self, s32 index)
 {
     const auto* config = static_cast<const ScreenConfig*>(self);

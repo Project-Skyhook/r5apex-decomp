@@ -1,3 +1,4 @@
+// Server collect hierarchy.
 #include "tier0/platform.h"
 
 namespace HierarchyList
@@ -40,7 +41,7 @@ extern void Grow_1406B65D0(EntityList*, s64);
 }
 using namespace HierarchyList;
 
-// @decomp va=0x140d657b0 symbol=CollectHierarchy status=matched name=sub_140d657b0 subsys=server_and_world
+// @decomp va=0x140d657b0 symbol=CollectHierarchy status=cleaned name=CollectHierarchy subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CollectHierarchy(Entity* entity, EntityList* list)
 {
     if (entity)

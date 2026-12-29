@@ -1,3 +1,4 @@
+// Source Engine particles: GetDamageForce implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -104,7 +105,7 @@ static FORCEINLINE int PushVector(VM* vm, Object& value, const Vector& v)
 }
 
 
-// @decomp va=0x140bc5150 symbol=GetDamageForce_140BC5150 status=matched name=sub_140bc5150 subsys=particles
+// @decomp va=0x140bc5150 symbol=GetDamageForce_140BC5150 status=cleaned name=GetDamageForce subsys=particles
 extern "C" DECOMP_NOINLINE int GetDamageForce_140BC5150(VM* vm)
 {
     Object value;

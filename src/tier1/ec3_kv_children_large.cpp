@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Source Engine tier1: KeyValues__RecursiveSaveToFile implementation.
 #include "tier0/platform.h"
 #include <string.h>
 #define WIN32_LEAN_AND_MEAN
@@ -80,7 +81,7 @@ static DECOMP_NOINLINE void WriteWideName(KeyValues*, FileSystem* fs, void* file
         Put_14047EC90(buffer, text, length);
 }
 
-// @decomp va=0x140473d60 symbol=WriteChildren_140473D60 status=matched name=KeyValues__RecursiveSaveToFile subsys=engine_core
+// @decomp va=0x140473d60 symbol=WriteChildren_140473D60 status=cleaned name=KeyValues__RecursiveSaveToFile subsys=engine_core
 extern "C" DECOMP_NOINLINE void WriteChildren_140473D60(KeyValues* self, FileSystem* fs, void* file, Buffer* buffer, int level)
 {
     for (KeyValues* key = self->child; key; key = key->peer)

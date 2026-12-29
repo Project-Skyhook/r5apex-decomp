@@ -1,3 +1,4 @@
+// Source Engine game/shared: ScriptApplyInstancePairFlag and ScriptTestInstancesWithFloat helpers.
 #include "vscript/script_instance.h"
 
 namespace
@@ -14,7 +15,7 @@ FORCEINLINE float ReadFloat(const Value& value)
 }
 }
 
-// @decomp va=0x1409c3d90 symbol=ScriptApplyInstancePairFlag_1409C3D90 status=matched name=sub_1409c3d90 subsys=weapons_and_combat
+// @decomp va=0x1409c3d90 symbol=ScriptApplyInstancePairFlag_1409C3D90 status=cleaned name=ScriptApplyInstancePairFlag subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptApplyInstancePairFlag_1409C3D90(VM* vm)
 {
     Value* stack = vm->args;
@@ -28,7 +29,7 @@ extern "C" DECOMP_NOINLINE int ScriptApplyInstancePairFlag_1409C3D90(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140a1d300 symbol=ScriptTestInstancesWithFloat_140A1D300 status=matched name=sub_140a1d300 subsys=weapons_and_combat
+// @decomp va=0x140a1d300 symbol=ScriptTestInstancesWithFloat_140A1D300 status=cleaned name=ScriptTestInstancesWithFloat subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptTestInstancesWithFloat_140A1D300(VM* vm)
 {
     float value = ReadFloat(vm->args[3]);

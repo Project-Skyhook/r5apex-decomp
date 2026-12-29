@@ -1,6 +1,10 @@
 // @decomp-flags /d2SSAOptimizer-
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ScriptGetPlayerString.
+// ---------------------------------------------------------------------------
+
 using namespace ScriptBinding;
 
 namespace ClientHandleQuery
@@ -32,7 +36,7 @@ static FORCEINLINE Entity* CurrentPlayer()
 using namespace ClientHandleQuery;
 
 
-// @decomp va=0x1407aa5f0 symbol=ScriptGetPlayerString_1407AA5F0 status=matched name=sub_1407aa5f0 subsys=client_entities
+// @decomp va=0x1407aa5f0 symbol=ScriptGetPlayerString_1407AA5F0 status=cleaned name=ScriptGetPlayerString subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptGetPlayerString_1407AA5F0(VM* vm)
 {
     Entity* player = CurrentPlayer();

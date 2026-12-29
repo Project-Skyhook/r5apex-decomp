@@ -1,3 +1,4 @@
+// Server AI play activity.
 #include "tier0/platform.h"
 
 namespace
@@ -46,7 +47,7 @@ static FORCEINLINE void Select(NPC* npc, int act, int* sequence, int* translated
 
 }
 
-// @decomp va=0x140e96ff0 symbol=PlayActivity_140E96FF0 status=matched name=sub_140e96ff0 subsys=ai_and_nav
+// @decomp va=0x140e96ff0 symbol=PlayActivity_140E96FF0 status=cleaned name=PlayActivity subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool PlayActivity_140E96FF0(NPC* npc, int act, int event, int flags, void* params)
 {
     int sequence, translated, weapon;

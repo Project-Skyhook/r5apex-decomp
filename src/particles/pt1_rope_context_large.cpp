@@ -1,5 +1,6 @@
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
+// Source Engine particles: C_OP_RenderRope::vfunc_5 (InitParticleRopeContext) implementation.
 #include "tier0/platform.h"
 #include <cfloat>
 #include <intrin.h>
@@ -71,7 +72,7 @@ extern "C" const float g_ParticleRandomTable_14131BD50[4096];
 extern "C" const float g_One_1415BB7F4;
 }
 
-// @decomp va=0x140af6fc0 symbol=InitParticleRopeContext_140AF6FC0 status=matched name=C_OP_RenderRope::vfunc_5 subsys=particles
+// @decomp va=0x140af6fc0 symbol=InitParticleRopeContext_140AF6FC0 status=cleaned name=C_OP_RenderRope::vfunc_5 subsys=particles
 extern "C" DECOMP_NOINLINE void InitParticleRopeContext_140AF6FC0(RopeOperator* op, ParticleCollection* collection,
     RopeContext* context)
 {

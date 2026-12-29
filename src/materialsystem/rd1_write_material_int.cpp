@@ -1,3 +1,4 @@
+// Source Engine materialsystem: WriteMaterialInt implementation.
 #include "tier0/platform.h"
 #include <emmintrin.h>
 #include <cstring>
@@ -28,7 +29,7 @@ FORCEINLINE Allocator* GetAllocator()
 }
 }
 
-// @decomp va=0x1403db760 symbol=WriteMaterialInt_1403DB760 status=matched name=sub_1403db930 subsys=rendering
+// @decomp va=0x1403db760 symbol=WriteMaterialInt_1403DB760 status=cleaned name=WriteMaterialInt subsys=rendering
 extern "C" DECOMP_NOINLINE unsigned WriteMaterialInt_1403DB760(void*, Format* format, void* output, int value)
 {
     auto* numbers = static_cast<float*>(output);

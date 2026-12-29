@@ -1,3 +1,4 @@
+// Server AI delete assault task.
 #include "tier0/platform.h"
 
 namespace
@@ -25,7 +26,7 @@ extern "C" void SizedDelete_14117FCF0(void*, size_t);
 static Allocator* g_Allocator;
 }
 
-// @decomp va=0x140ee1700 symbol=DeleteAssaultTask status=matched subsys=ai_and_nav
+// @decomp va=0x140ee1700 symbol=DeleteAssaultTask status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE AssaultTask* DeleteAssaultTask(AssaultTask* self)
 {
     if (self->capacity > 1)

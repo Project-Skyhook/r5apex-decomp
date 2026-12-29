@@ -1,3 +1,4 @@
+// Server clear player target offset.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 namespace PlayerTargetReset
@@ -38,7 +39,7 @@ struct Player
 }
 using namespace PlayerTargetReset;
 
-// @decomp va=0x140dd42f0 symbol=ClearPlayerTargetOffset status=matched name=sub_140dd42f0 subsys=server_and_world
+// @decomp va=0x140dd42f0 symbol=ClearPlayerTargetOffset status=cleaned name=ClearPlayerTargetOffset subsys=server_and_world
 extern "C" void ClearPlayerTargetOffset(Player* self)
 {
     if (self->target.Get())

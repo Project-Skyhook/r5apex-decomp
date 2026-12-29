@@ -1,3 +1,4 @@
+// Source Engine engine: PurgeModelTables implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -62,7 +63,7 @@ static FORCEINLINE void Purge(Storage& memory)
 }
 }
 
-// @decomp va=0x1402451a0 symbol=PurgeModelTables_1402451A0 status=matched name=sub_1402451a0 subsys=engine_core
+// @decomp va=0x1402451a0 symbol=PurgeModelTables_1402451A0 status=cleaned name=PurgeModelTables subsys=engine_core
 extern "C" DECOMP_NOINLINE void PurgeModelTables_1402451A0()
 {
     g_List_160686860.count = 0;

@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <cstddef>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetBaseAnimation, GetLayerAnimation.
+// ---------------------------------------------------------------------------
+
 namespace ClientAnimation
 {
 struct Sequence
@@ -130,7 +134,7 @@ static FORCEINLINE void Update(Entity* entity, Record* record, Animation* out)
     out->activity = index >= 0 && index < hdr->Count() ? hdr->Get(index)->activity : 0;
 }
 
-// @decomp va=0x1407bf950 symbol=GetBaseAnimation_1407BF950 status=matched name=sub_1407bf950 subsys=client_entities
+// @decomp va=0x1407bf950 symbol=GetBaseAnimation_1407BF950 status=cleaned name=GetBaseAnimation subsys=client_entities
 extern "C" DECOMP_NOINLINE void GetBaseAnimation_1407BF950(Entity* entity, Record* record, Animation* out)
 {
     out->modelIndex = record->modelIndex;
@@ -146,7 +150,7 @@ extern "C" DECOMP_NOINLINE void GetBaseAnimation_1407BF950(Entity* entity, Recor
     Update(entity, record, out);
 }
 
-// @decomp va=0x1407bfb20 symbol=GetLayerAnimation_1407BFB20 status=matched name=sub_1407bfb20 subsys=client_entities
+// @decomp va=0x1407bfb20 symbol=GetLayerAnimation_1407BFB20 status=cleaned name=GetLayerAnimation subsys=client_entities
 extern "C" DECOMP_NOINLINE void GetLayerAnimation_1407BFB20(Entity* entity, Record* record, int index, Animation* out)
 {
     out->modelIndex = record->modelIndex;

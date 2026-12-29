@@ -1,3 +1,4 @@
+// Server CVScriptServerGameSystem helper: server map init.
 // @decomp-ltcg
 #include "vscript/script_numeric.h"
 
@@ -111,7 +112,7 @@ extern Manager* manager_14D40B328;
 }
 using namespace ServerMap;
 
-// @decomp va=0x140e51750 symbol=ServerMapInit_140E51750 status=matched name=CVScriptServerGameSystem::vfunc_4 subsys=server_and_world
+// @decomp va=0x140e51750 symbol=ServerMapInit_140E51750 status=cleaned name=CVScriptServerGameSystem::vfunc_4 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ServerMapInit_140E51750(System* self)
 {
     self->time = -3.402823466e38f;

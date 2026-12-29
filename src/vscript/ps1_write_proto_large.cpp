@@ -1,3 +1,4 @@
+// Source Engine vscript: WriteProto implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -90,7 +91,7 @@ static FORCEINLINE void WriteList(Proto* src, Proto* dst, List<Object>& list, by
 }
 }
 
-// @decomp va=0x14108e740 symbol=WriteProto_14108E740 status=matched name=sub_14108e740 subsys=squirrel_vm
+// @decomp va=0x14108e740 symbol=WriteProto_14108E740 status=cleaned name=WriteProto subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void WriteProto_14108E740(Proto* src, Proto* dst, byte** output, int flags)
 {
     WriteBase_14108E0B0(src, dst, output, flags);

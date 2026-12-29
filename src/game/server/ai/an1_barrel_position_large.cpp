@@ -1,3 +1,4 @@
+// Server AI get barrel position.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -31,7 +32,7 @@ __forceinline float TransformRow(const Vector& v, const float* row)
 }
 }
 
-// @decomp va=0x140ebc630 symbol=GetBarrelPosition_140EBC630 status=matched name=sub_140ebc630 subsys=ai_and_nav
+// @decomp va=0x140ebc630 symbol=GetBarrelPosition_140EBC630 status=cleaned name=GetBarrelPosition subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* GetBarrelPosition_140EBC630(NPC* npc, Vector* __restrict result)
 {
     Vector offset;

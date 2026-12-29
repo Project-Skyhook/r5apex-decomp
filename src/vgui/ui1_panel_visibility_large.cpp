@@ -1,3 +1,4 @@
+// Source Engine vgui: SetEnabled and SetVisible helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -64,14 +65,14 @@ static FORCEINLINE Panel* Find(Panel* panel, const char* name)
 }
 }
 
-// @decomp va=0x14049fbe0 symbol=SetEnabled_14049FBE0 status=matched name=shared_vfunc_49fbe0 subsys=vgui_and_input
+// @decomp va=0x14049fbe0 symbol=SetEnabled_14049FBE0 status=cleaned name=SetEnabled subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void SetEnabled_14049FBE0(Panel* panel, const char* name, bool value)
 {
     if (auto item = Find(panel, name))
         item->methods->SetEnabled(item, value);
 }
 
-// @decomp va=0x14049fcc0 symbol=SetVisible_14049FCC0 status=matched name=shared_vfunc_49fcc0 subsys=vgui_and_input
+// @decomp va=0x14049fcc0 symbol=SetVisible_14049FCC0 status=cleaned name=SetVisible subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void SetVisible_14049FCC0(Panel* panel, const char* name, bool value)
 {
     if (auto item = Find(panel, name))

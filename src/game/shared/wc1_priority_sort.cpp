@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
+// Source Engine game/shared: ClientPriority::SortCandidates implementation.
 #include "tier0/platform.h"
 #include <algorithm>
 
@@ -69,5 +70,5 @@ struct SortOrder : Order {};
 using namespace ClientPriority;
 using SortPredicate = std::_Ref_fn<SortOrder>;
 
-// @decomp va=0x140a1de90 symbol=??$_Sort_unchecked@PEAUCandidate@ClientPriority@@U?$_Ref_fn@USortOrder@ClientPriority@@@std@@@std@@YAXPEAUCandidate@ClientPriority@@0_JU?$_Ref_fn@USortOrder@ClientPriority@@@0@@Z status=matched name=sub_140a1de90 subsys=weapons_and_combat
+// @decomp va=0x140a1de90 symbol=??$_Sort_unchecked@PEAUCandidate@ClientPriority@@U?$_Ref_fn@USortOrder@ClientPriority@@@std@@@std@@YAXPEAUCandidate@ClientPriority@@0_JU?$_Ref_fn@USortOrder@ClientPriority@@@0@@Z status=cleaned name=ClientPriority::SortCandidates subsys=weapons_and_combat
 template void std::_Sort_unchecked(Candidate*, Candidate*, ptrdiff_t, SortPredicate);

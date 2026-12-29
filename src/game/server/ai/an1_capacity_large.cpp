@@ -1,3 +1,4 @@
+// Server AI should reload.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -47,7 +48,7 @@ struct NPC
 extern "C" bool UsesClip_14101DFA0(Weapon*);
 }
 
-// @decomp va=0x140e89460 symbol=ShouldReload_140E89460 status=matched name=sub_140e89460 subsys=ai_and_nav
+// @decomp va=0x140e89460 symbol=ShouldReload_140E89460 status=cleaned name=ShouldReload subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool ShouldReload_140E89460(NPC* npc, float fraction)
 {
     Weapon* weapon = npc->methods->GetInventory(npc)->active.Get();

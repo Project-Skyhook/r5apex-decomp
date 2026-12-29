@@ -1,3 +1,4 @@
+// Server CSprite datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -93,7 +94,7 @@ extern "C" void Input_140C327E0();
 }
 using namespace EntityFields_140C306A0;
 
-// @decomp va=0x140c306a0 symbol=GetSpriteDataMap status=matched name=sub_140c306a0 subsys=server_and_world
+// @decomp va=0x140c306a0 symbol=GetSpriteDataMap status=cleaned name=GetSpriteDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetSpriteDataMap(char* storage)
 {
     static Names names = { "CSprite", 7, nullptr, 0, 0, 0 };

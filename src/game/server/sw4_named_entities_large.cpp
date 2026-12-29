@@ -1,3 +1,4 @@
+// Server get ent array by name.
 #include "vscript/script_instance.h"
 
 namespace NamedEntities
@@ -64,7 +65,7 @@ static FORCEINLINE const char* Name(VM* vm, int index)
 }
 using namespace NamedEntities;
 
-// @decomp va=0x140e463e0 symbol=GetEntArrayByName_140E463E0 status=matched name=sub_140e463e0 subsys=server_and_world
+// @decomp va=0x140e463e0 symbol=GetEntArrayByName_140E463E0 status=cleaned name=GetEntArrayByName subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetEntArrayByName_140E463E0(VM* vm)
 {
     const char* name = Name(vm, 1);

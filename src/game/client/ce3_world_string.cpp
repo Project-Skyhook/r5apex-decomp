@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_World::vfunc_24 (UpdateWorldResource).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct WorldString
@@ -16,7 +20,7 @@ extern "C" u64 HashUnalignedResourceName_14046CD70(const char*);
 extern "C" void* Pak_HashTableLookup(void*);
 }
 
-// @decomp va=0x1406e70c0 symbol=UpdateWorldResource status=matched name=C_World::vfunc_24 subsys=client_entities
+// @decomp va=0x1406e70c0 symbol=UpdateWorldResource status=cleaned name=C_World::vfunc_24 subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdateWorldResource()
 {
     const char* name;

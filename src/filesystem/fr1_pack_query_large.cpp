@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::vfunc_106 (QueryPack) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -38,7 +39,7 @@ struct FileSystem
 };
 }
 
-// @decomp va=0x14038cc90 symbol=QueryPack_14038CC90 status=matched name=CBaseFileSystem::vfunc_106 subsys=files_and_rpak
+// @decomp va=0x14038cc90 symbol=QueryPack_14038CC90 status=cleaned name=CBaseFileSystem::vfunc_106 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool QueryPack_14038CC90(FileSystem* fs, int id, int index, void* data, void* size)
 {
     Lock lock(fs->mutex);

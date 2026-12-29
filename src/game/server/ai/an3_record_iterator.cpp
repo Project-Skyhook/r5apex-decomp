@@ -1,3 +1,4 @@
+// Server AI is record after iterator.
 #include "tier0/platform.h"
 
 namespace
@@ -19,7 +20,7 @@ struct Iterator
 };
 }
 
-// @decomp va=0x140f3f4e0 symbol=IsRecordAfterIterator_140F3F4E0 status=matched subsys=ai_and_nav
+// @decomp va=0x140f3f4e0 symbol=IsRecordAfterIterator_140F3F4E0 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool IsRecordAfterIterator_140F3F4E0(void*, const Record* record, const Iterator& iterator)
 {
     Block* block = iterator.block;

@@ -1,3 +1,4 @@
+// Source Engine vphysics: CMatSystemSurface::vfunc_110 (MovePopupToFront) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -125,7 +126,7 @@ static FORCEINLINE void* Modal()
 }
 }
 
-// @decomp va=0x140548570 symbol=MovePopupToFront_140548570 status=matched name=CMatSystemSurface::vfunc_110 subsys=physics
+// @decomp va=0x140548570 symbol=MovePopupToFront_140548570 status=cleaned name=CMatSystemSurface::vfunc_110 subsys=physics
 extern "C" DECOMP_NOINLINE void MovePopupToFront_140548570(Surface* self, void* panel)
 {
     int index = self->popups.Find(panel);

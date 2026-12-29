@@ -1,3 +1,4 @@
+// Source Engine networksystem: FindFontGlyph implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -19,7 +20,7 @@ struct Font
 extern "C" void ReportError_1401EAF50(int, const char*, ...);
 }
 
-// @decomp va=0x1402f4bc0 symbol=FindFontGlyph_1402F4BC0 status=matched name=sub_1402f4bc0 subsys=network
+// @decomp va=0x1402f4bc0 symbol=FindFontGlyph_1402F4BC0 status=cleaned name=FindFontGlyph subsys=network
 extern "C" DECOMP_NOINLINE u32 FindFontGlyph_1402F4BC0(const void* object, u32 codePoint)
 {
     const auto* font = static_cast<const Font*>(object);

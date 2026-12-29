@@ -1,3 +1,4 @@
+// Server AI set behavior selector and get crouch activity.
 #include "tier0/platform.h"
 
 namespace
@@ -32,7 +33,7 @@ extern "C" bool CheckTarget_140CB5D20(NPC*, void*);
 
 }
 
-// @decomp va=0x140e98090 symbol=SetBehaviorSelector_140E98090 status=matched name=sub_140e98090 subsys=ai_and_nav
+// @decomp va=0x140e98090 symbol=SetBehaviorSelector_140E98090 status=cleaned name=SetBehaviorSelector subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetBehaviorSelector_140E98090(NPC* npc, const char* name)
 {
     int selector = FindSelector_140CA0660(name);
@@ -42,7 +43,7 @@ extern "C" DECOMP_NOINLINE void SetBehaviorSelector_140E98090(NPC* npc, const ch
         npc->behaviorSelector = selector;
 }
 
-// @decomp va=0x140e96590 symbol=GetCrouchActivity_140E96590 status=matched name=sub_140e96590 subsys=ai_and_nav
+// @decomp va=0x140e96590 symbol=GetCrouchActivity_140E96590 status=cleaned name=GetCrouchActivity subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int GetCrouchActivity_140E96590(NPC* npc)
 {
     switch (npc->state)

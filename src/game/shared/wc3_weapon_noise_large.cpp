@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: EmitWeaponNoise implementation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -69,7 +70,7 @@ extern "C" bool Ignore_140B55BB0(byte*);
 extern "C" void UpdatePosition_140D00790(byte*);
 extern "C" void Emit_140E06BD0(int, byte*, int, float, byte*, int, void*);
 
-// @decomp va=0x141010fc0 symbol=EmitWeaponNoise_141010FC0 status=matched name=sub_141010fc0 subsys=weapons_and_combat
+// @decomp va=0x141010fc0 symbol=EmitWeaponNoise_141010FC0 status=cleaned name=EmitWeaponNoise subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void EmitWeaponNoise_141010FC0(byte* self, float radius, float duration, bool update)
 {
     RandomStream* stream = &g_Random_14241D000;

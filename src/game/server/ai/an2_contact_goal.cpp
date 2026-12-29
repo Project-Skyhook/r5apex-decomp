@@ -1,3 +1,4 @@
+// Server AI in range.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -55,7 +56,7 @@ extern "C" bool AI_GetContactTime_140F031B0(Memory*, Entity*, float*);
 extern "C" const Vector& GetGoalOrigin_140EA46A0(NPC*);
 extern "C" bool BuildContactGoal_140EF4750(const Vector*, const Vector&, float, Vector*, float*);
 
-// @decomp va=0x140ec8c30 symbol=InRange_140EC8C30 status=matched subsys=ai_and_nav
+// @decomp va=0x140ec8c30 symbol=InRange_140EC8C30 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool InRange_140EC8C30(NPC* self, Entity* target, const Vector* goal, float delay, bool force)
 {
     if (g_AI_ContactGoalEnabled->enabled && self->allowGoal && self->range)

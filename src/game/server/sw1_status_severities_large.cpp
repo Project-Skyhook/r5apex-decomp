@@ -1,3 +1,4 @@
+// Server status effect get severities.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 // @decomp-ltcg
@@ -243,7 +244,7 @@ static DECOMP_NOINLINE float TimedSeverity_140C347F0(const Timed* timed)
 }
 using namespace StatusEffect;
 
-// @decomp va=0x140c34dc0 symbol=StatusEffect_GetSeverities_140C34DC0 status=matched name=sub_140c34dc0 subsys=server_and_world
+// @decomp va=0x140c34dc0 symbol=StatusEffect_GetSeverities_140C34DC0 status=cleaned name=StatusEffect_GetSeverities subsys=server_and_world
 extern "C" DECOMP_NOINLINE void StatusEffect_GetSeverities_140C34DC0(Entity* entity, float* out)
 {
     do

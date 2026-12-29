@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Visibility_FindQuery.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Head
@@ -57,7 +61,7 @@ FORCEINLINE Query& GetQuery(u16 i)
 
 }
 
-// @decomp va=0x140649b00 symbol=Visibility_FindQuery status=matched name=sub_140649b00 subsys=client_entities
+// @decomp va=0x140649b00 symbol=Visibility_FindQuery status=cleaned name=Visibility_FindQuery subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 Visibility_FindQuery(List<20>::Node* set, void*, int view)
 {
     auto& queries = g_Visibility_1422B7DC0.queries;

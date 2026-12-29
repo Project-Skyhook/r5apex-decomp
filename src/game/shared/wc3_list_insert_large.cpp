@@ -1,3 +1,4 @@
+// Source Engine game/shared: AddWeaponToList implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -47,7 +48,7 @@ static FORCEINLINE void AddToHead(List& list, byte* value)
 }
 }
 
-// @decomp va=0x140feb250 symbol=AddWeaponToList_140FEB250 status=matched name=sub_140feb250 subsys=weapons_and_combat
+// @decomp va=0x140feb250 symbol=AddWeaponToList_140FEB250 status=cleaned name=AddWeaponToList subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void AddWeaponToList_140FEB250(void*, byte* value, bool primary)
 {
     if (primary)

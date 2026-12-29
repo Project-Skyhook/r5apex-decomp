@@ -165,7 +165,7 @@ extern EngineLinkedList<EngineList_Elem16> g_list_1422E8F60;
 extern int g_overflow_1696E50B4;
 extern int g_invalid_1696E6750;
 
-// @decomp va=0x14084ace0 symbol=UtlLinkedList16_AllocGlobal_1422E8F60 status=matched name=sub_14084ace0 subsys=client_entities
+// @decomp va=0x14084ace0 symbol=UtlLinkedList16_AllocGlobal_1422E8F60 status=cleaned name=UtlLinkedList16_AllocGlobal subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 UtlLinkedList16_AllocGlobal_1422E8F60()
 {
     return EngineList_AllocInternal<EngineList_Elem16, 2>(&g_list_1422E8F60, g_overflow_1696E50B4, g_invalid_1696E6750);

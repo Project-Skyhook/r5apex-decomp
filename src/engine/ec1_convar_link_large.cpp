@@ -1,3 +1,4 @@
+// Source Engine engine: CCvarQuery::AreConVarsLinkable implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -15,7 +16,7 @@ struct ConCommandBase
 extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 }
 
-// @decomp va=0x140211a30 symbol=AreConVarsLinkable_140211A30 status=matched name=CCvarQuery::AreConVarsLinkable subsys=engine_core
+// @decomp va=0x140211a30 symbol=AreConVarsLinkable_140211A30 status=cleaned name=CCvarQuery::AreConVarsLinkable subsys=engine_core
 extern "C" DECOMP_NOINLINE bool AreConVarsLinkable_140211A30(void*, const ConCommandBase* child, const ConCommandBase* parent)
 {
     char error[512];

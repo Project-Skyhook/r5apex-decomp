@@ -1,3 +1,4 @@
+// Server add soundscape file.
 #include "tier0/platform.h"
 
 namespace SoundscapeFiles
@@ -87,7 +88,7 @@ static FORCEINLINE const char* Name(Key* key)
 }
 using namespace SoundscapeFiles;
 
-// @decomp va=0x140e0a040 symbol=AddSoundscapeFile_140E0A040 status=matched name=sub_140e0a040 subsys=server_and_world
+// @decomp va=0x140e0a040 symbol=AddSoundscapeFile_140E0A040 status=cleaned name=AddSoundscapeFile subsys=server_and_world
 extern "C" DECOMP_NOINLINE void AddSoundscapeFile_140E0A040(Soundscapes* self, const char* file)
 {
     Key* root = new Key(file);

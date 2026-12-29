@@ -1,3 +1,4 @@
+// Server schedule player job.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 
@@ -98,7 +99,7 @@ extern "C" void SignalQueue_14045A700(byte, int);
 extern "C" void RunJob_140D08F60(void*);
 }
 
-// @decomp va=0x140d08f70 symbol=SchedulePlayerJob_140D08F70 status=matched subsys=server_and_world
+// @decomp va=0x140d08f70 symbol=SchedulePlayerJob_140D08F70 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SchedulePlayerJob_140D08F70()
 {
     if (!enabled_1423A42F8->value || !async_1423A3A18->value)

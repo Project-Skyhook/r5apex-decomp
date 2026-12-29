@@ -1,3 +1,4 @@
+// Server AI is node hull allowed.
 #include "tier0/platform.h"
 
 namespace
@@ -28,7 +29,7 @@ struct Navigator
 extern "C" Node g_defaultNode_1427C0300;
 }
 
-// @decomp va=0x140f16e40 symbol=IsNodeHullAllowed_140F16E40 status=matched subsys=ai_and_nav
+// @decomp va=0x140f16e40 symbol=IsNodeHullAllowed_140F16E40 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool IsNodeHullAllowed_140F16E40(const Navigator* navigator, int index)
 {
     Network* network = navigator->network;

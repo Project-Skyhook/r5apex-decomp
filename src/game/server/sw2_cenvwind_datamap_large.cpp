@@ -1,3 +1,4 @@
+// Server CEnvWind datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -86,7 +87,7 @@ extern "C" void Input_140D35130();
 }
 using namespace EntityFields_140D34490;
 
-// @decomp va=0x140d34490 symbol=GetEnvWindDataMap status=matched name=sub_140d34490 subsys=server_and_world
+// @decomp va=0x140d34490 symbol=GetEnvWindDataMap status=cleaned name=GetEnvWindDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetEnvWindDataMap(char* storage)
 {
     static Names names = { "CEnvWind", 8, nullptr, 0, 0, 0 };

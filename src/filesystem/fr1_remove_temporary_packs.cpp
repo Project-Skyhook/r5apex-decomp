@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::vfunc_105 (FileSystem_RemoveTemporaryPacks) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ struct ScopedLock
 };
 }
 
-// @decomp va=0x140382a80 symbol=FileSystem_RemoveTemporaryPacks_140382A80 status=matched name=CBaseFileSystem::vfunc_105 subsys=files_and_rpak
+// @decomp va=0x140382a80 symbol=FileSystem_RemoveTemporaryPacks_140382A80 status=cleaned name=CBaseFileSystem::vfunc_105 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void FileSystem_RemoveTemporaryPacks_140382A80(FileSystem* fs)
 {
     ScopedLock lock(fs->mutex);

@@ -1,3 +1,4 @@
+// Source Engine particles: RenderParticleEntries implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -48,7 +49,7 @@ extern "C" Batch* (*g_Allocate_14C1DF350)(u32, byte);
 extern "C" void FinishBatch_140B14B20(RenderEntry*, RenderEntry*, void*);
 }
 
-// @decomp va=0x140b1c4a0 symbol=RenderParticleEntries_140B1C4A0 status=matched name=sub_140b1c4a0 subsys=particles
+// @decomp va=0x140b1c4a0 symbol=RenderParticleEntries_140B1C4A0 status=cleaned name=RenderParticleEntries subsys=particles
 extern "C" DECOMP_NOINLINE void RenderParticleEntries_140B1C4A0(void*, void* context, int pass,
     RenderEntry* begin, RenderEntry* end)
 {

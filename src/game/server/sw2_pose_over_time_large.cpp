@@ -1,3 +1,4 @@
+// Server set pose parameter over time.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -89,7 +90,7 @@ static FORCEINLINE float Setting(Studio* studio, int parameter, float value)
     return 0;
 }
 
-// @decomp va=0x140cc88f0 symbol=SetPoseParameterOverTime_140CC88F0 status=matched subsys=server_and_world
+// @decomp va=0x140cc88f0 symbol=SetPoseParameterOverTime_140CC88F0 status=cleaned subsys=server_and_world
 extern "C" void SetPoseParameterOverTime_140CC88F0(Entity* self, int parameter, float value, float duration)
 {
     Studio* studio = GetStudio(self);

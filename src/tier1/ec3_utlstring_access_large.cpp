@@ -1,3 +1,4 @@
+// Source Engine tier1: StringInit, StringSet, and StringGet implementations.
 #include "tier0/platform.h"
 #include <string.h>
 #include <intrin.h>
@@ -40,7 +41,7 @@ struct String
 
 extern "C" void SetBytes_14047FA30(String*, const char*, ptrdiff_t);
 
-// @decomp va=0x14047fac0 symbol=StringInit_14047FAC0 status=matched name=sub_14047fac0 subsys=engine_core
+// @decomp va=0x14047fac0 symbol=StringInit_14047FAC0 status=cleaned name=StringInit subsys=engine_core
 extern "C" DECOMP_NOINLINE String* StringInit_14047FAC0(String* s, const char* text)
 {
     s->data = nullptr;
@@ -51,13 +52,13 @@ extern "C" DECOMP_NOINLINE String* StringInit_14047FAC0(String* s, const char* t
     return s;
 }
 
-// @decomp va=0x14047fb10 symbol=StringSet_14047FB10 status=matched name=sub_14047fb10 subsys=engine_core
+// @decomp va=0x14047fb10 symbol=StringSet_14047FB10 status=cleaned name=StringSet subsys=engine_core
 extern "C" DECOMP_NOINLINE void StringSet_14047FB10(String* s, const char* text)
 {
     SetBytes_14047FA30(s, text, text ? strlen(text) + 1 : 0);
 }
 
-// @decomp va=0x14047fb40 symbol=StringGet_14047FB40 status=matched name=sub_14047fb40 subsys=engine_core
+// @decomp va=0x14047fb40 symbol=StringGet_14047FB40 status=cleaned name=StringGet subsys=engine_core
 extern "C" DECOMP_NOINLINE char* StringGet_14047FB40(String* s)
 {
     return s->Get();

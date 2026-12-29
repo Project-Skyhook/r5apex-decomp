@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DropDownMenu_Create.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 using Factory = void* (*)();
@@ -85,7 +89,7 @@ static bool g_AnimationsRegistered_1696E98CD;
 static bool g_VariablesRegistered_1696E9B82;
 }
 
-// @decomp va=0x14093a880 symbol=DropDownMenu_Create_14093A880 status=matched name=sub_14093a880 subsys=client_entities
+// @decomp va=0x14093a880 symbol=DropDownMenu_Create_14093A880 status=cleaned name=DropDownMenu_Create subsys=client_entities
 extern "C" DECOMP_NOINLINE Panel* DropDownMenu_Create_14093A880()
 {
     if (!g_Allocator_14D40B538)

@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
+// Source Engine game/shared: DispatchAtPosition implementation.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -165,7 +166,7 @@ struct EventSystem
 extern "C" EventSystem* g_events_14D4EC4C0;
 extern "C" u8* g_state_1427D6EE8;
 
-// @decomp va=0x14103e900 symbol=DispatchAtPosition_14103E900 status=matched name=sub_14103e900 subsys=weapons_and_combat
+// @decomp va=0x14103e900 symbol=DispatchAtPosition_14103E900 status=cleaned name=DispatchAtPosition subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float DispatchAtPosition_14103E900(void*, const Vector* origin, u8* exclude, const char* name)
 {
     alignas(16) Filter filter;

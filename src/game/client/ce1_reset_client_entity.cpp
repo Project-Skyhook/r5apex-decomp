@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ResetClientEntityState.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct RenderSlot
@@ -72,7 +76,7 @@ extern "C" u16 AllocateRenderSlot_1405C86D0();
 extern "C" void UpdateRenderSlot_1405C5430(RenderSlot*, int, float, float);
 }
 
-// @decomp va=0x140616e80 symbol=ResetClientEntityState_140616E80 status=matched name=sub_140616e80 subsys=client_entities
+// @decomp va=0x140616e80 symbol=ResetClientEntityState_140616E80 status=cleaned name=ResetClientEntityState subsys=client_entities
 extern "C" DECOMP_NOINLINE void ResetClientEntityState_140616E80(ClientEntity* entity)
 {
     constexpr u16 invalidIndex = 0xffff;

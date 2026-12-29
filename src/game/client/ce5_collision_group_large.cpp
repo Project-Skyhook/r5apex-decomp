@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_ParticleSystemQuery::vfunc_20 (GetCollisionGroup).
+// ---------------------------------------------------------------------------
+
 namespace CollisionGroups
 {
 static FORCEINLINE int Compare(const char* left, const char* right)
@@ -47,7 +51,7 @@ struct CollisionGroup
 };
 extern "C" const CollisionGroup g_CollisionGroups_141722900[4];
 
-// @decomp va=0x14083f7f0 symbol=GetCollisionGroup_14083F7F0 status=matched name=C_ParticleSystemQuery::vfunc_20 subsys=client_entities
+// @decomp va=0x14083f7f0 symbol=GetCollisionGroup_14083F7F0 status=cleaned name=C_ParticleSystemQuery::vfunc_20 subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetCollisionGroup_14083F7F0(void*, const char* name)
 {
     for (unsigned i = 0; i < 4; ++i)

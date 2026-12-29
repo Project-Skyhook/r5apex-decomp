@@ -1,3 +1,4 @@
+// Server apply local offset.
 namespace OffsetPosition
 {
 struct Vector { float x, y, z; };
@@ -13,7 +14,7 @@ extern void Apply_140D80D50(Entity*, const Vector&, void*);
 }
 using namespace OffsetPosition;
 
-// @decomp va=0x140d80cc0 symbol=ApplyLocalOffset status=matched name=sub_140d80cc0 subsys=server_and_world
+// @decomp va=0x140d80cc0 symbol=ApplyLocalOffset status=cleaned name=ApplyLocalOffset subsys=server_and_world
 extern "C" void ApplyLocalOffset(Entity* self, const Vector& delta, void* context)
 {
     if (static_cast<unsigned char>(self->flags >> 11) & 1)

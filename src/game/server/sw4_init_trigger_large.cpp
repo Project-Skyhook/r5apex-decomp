@@ -1,3 +1,4 @@
+// Server init trigger.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -88,7 +89,7 @@ static FORCEINLINE void RemoveFlags(Collision* collision, unsigned flags)
 }
 using namespace TriggerInit;
 
-// @decomp va=0x140e271f0 symbol=InitTrigger_140E271F0 status=matched name=sub_140e271f0 subsys=server_and_world
+// @decomp va=0x140e271f0 symbol=InitTrigger_140E271F0 status=cleaned name=InitTrigger subsys=server_and_world
 extern "C" DECOMP_NOINLINE void InitTrigger_140E271F0(Trigger* self)
 {
     SetModel_140B61AB0(self, self->model ? self->model : "");

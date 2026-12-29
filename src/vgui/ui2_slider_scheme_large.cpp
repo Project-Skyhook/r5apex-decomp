@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::ScrollBarSlider::ApplySchemeSettings implementation.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -58,7 +59,7 @@ extern "C" SchemeManager* g_Schemes_14D40B3A8;
 extern "C" const char* g_BorderNames_141314F60[3];
 }
 
-// @decomp va=0x1404e5890 symbol=ScrollBarSlider_ApplyScheme_1404E5890 status=matched name=vgui::ScrollBarSlider::ApplySchemeSettings subsys=vgui_and_input
+// @decomp va=0x1404e5890 symbol=ScrollBarSlider_ApplyScheme_1404E5890 status=cleaned name=vgui::ScrollBarSlider::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ScrollBarSlider_ApplyScheme_1404E5890(Slider* self, Scheme* scheme)
 {
     ApplyPanelScheme_1404C98C0(self, scheme);

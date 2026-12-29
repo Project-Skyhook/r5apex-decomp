@@ -1,3 +1,4 @@
+// Source Engine materialsystem: FreeTextureStreamingBuffers implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -41,7 +42,7 @@ FORCEINLINE void FreeStreamMemory(void* memory)
 }
 }
 
-// @decomp va=0x1403e9720 symbol=FreeTextureStreamingBuffers_1403E9720 status=matched name=sub_1403e9720 subsys=rendering
+// @decomp va=0x1403e9720 symbol=FreeTextureStreamingBuffers_1403E9720 status=cleaned name=FreeTextureStreamingBuffers subsys=rendering
 extern "C" DECOMP_NOINLINE void FreeTextureStreamingBuffers_1403E9720()
 {
     AcquireSRWLockExclusive(&g_StreamLock_1635C7940);

@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_ParticleSystemQuery::vfunc_34 (ParticleActivityNumber).
+// ---------------------------------------------------------------------------
+
 namespace ClientParticleActivity
 {
 struct Allocator;
@@ -80,7 +84,7 @@ extern "C" void Random_1405A9A30();
 extern "C" int SelectWeightedSequence_140B405D0(void*, void(*)(), StudioHdr*, int, bool, void*, int, int);
 extern "C" void ReleaseMapping_14033F180(int, u64);
 
-// @decomp va=0x140841800 symbol=ParticleActivityNumber_140841800 status=matched name=C_ParticleSystemQuery::vfunc_34 subsys=client_entities
+// @decomp va=0x140841800 symbol=ParticleActivityNumber_140841800 status=cleaned name=C_ParticleSystemQuery::vfunc_34 subsys=client_entities
 extern "C" DECOMP_NOINLINE int ParticleActivityNumber_140841800(void*, void* model, const char* name)
 {
     if (model)

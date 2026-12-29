@@ -1,3 +1,4 @@
+// Source Engine materialsystem: RenderDispatch::SetTexture, RenderDispatch::SetMode, RenderDispatch::DispatchSlot44, and 3 more helpers.
 #include "tier0/platform.h"
 
 struct RenderDispatch
@@ -159,20 +160,20 @@ struct RenderDispatch
     virtual void Slot154(bool) = 0;
 };
 
-// @decomp va=0x1403cc3b0 symbol=??_9RenderDispatch@@$BBA@AA status=matched name=sub_1403cc3b0 subsys=rendering
+// @decomp va=0x1403cc3b0 symbol=??_9RenderDispatch@@$BBA@AA status=cleaned name=RenderDispatch::SetTexture subsys=rendering
 auto g_SetTextureDispatch = &RenderDispatch::SetTexture;
 
-// @decomp va=0x1403cc230 symbol=??_9RenderDispatch@@$BFI@AA status=matched name=sub_1403cc230 subsys=rendering
+// @decomp va=0x1403cc230 symbol=??_9RenderDispatch@@$BFI@AA status=cleaned name=RenderDispatch::SetMode subsys=rendering
 auto g_SetModeDispatch = &RenderDispatch::SetMode;
 
-// @decomp va=0x1403cc244 symbol=??_9RenderDispatch@@$BBGA@AA status=matched name=sub_1403cc244 subsys=rendering
+// @decomp va=0x1403cc244 symbol=??_9RenderDispatch@@$BBGA@AA status=cleaned name=RenderDispatch::DispatchSlot44 subsys=rendering
 auto g_Slot44Dispatch = &RenderDispatch::Slot44;
 
-// @decomp va=0x1403cc32c symbol=??_9RenderDispatch@@$BELI@AA status=matched name=sub_1403cc32c subsys=rendering
+// @decomp va=0x1403cc32c symbol=??_9RenderDispatch@@$BELI@AA status=cleaned name=RenderDispatch::DispatchSlot151 subsys=rendering
 auto g_Slot151Dispatch = &RenderDispatch::Slot151;
 
-// @decomp va=0x1403d0598 symbol=??_9RenderDispatch@@$BEJI@AA status=matched name=sub_1403d0598 subsys=rendering
+// @decomp va=0x1403d0598 symbol=??_9RenderDispatch@@$BEJI@AA status=cleaned name=RenderDispatch::DispatchSlot147 subsys=rendering
 auto g_Slot147Dispatch = &RenderDispatch::Slot147;
 
-// @decomp va=0x1403d0628 symbol=??_9RenderDispatch@@$BENA@AA status=matched name=sub_1403d0628 subsys=rendering
+// @decomp va=0x1403d0628 symbol=??_9RenderDispatch@@$BENA@AA status=cleaned name=RenderDispatch::DispatchSlot154 subsys=rendering
 auto g_Slot154Dispatch = &RenderDispatch::Slot154;

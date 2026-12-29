@@ -1,3 +1,4 @@
+// Server shake constants registration.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -111,7 +112,7 @@ FORCEINLINE void RegEnumInline(SQVM* v, const char* name, s32 val)
 }
 using namespace ShakeConstants;
 
-// @decomp va=0x140d44420 symbol=RegisterShakeConstants status=matched name=sub_140d44420 subsys=server_and_world
+// @decomp va=0x140d44420 symbol=RegisterShakeConstants status=cleaned name=RegisterShakeConstants subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterShakeConstants(SQVM* vm)
 {
     RegEnumInline(vm, "SF_SHAKE_EVERYONE", 1);

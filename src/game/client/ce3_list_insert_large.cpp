@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InsertBefore.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Node
@@ -67,7 +71,7 @@ static FORCEINLINE void LinkBefore(List* list, u16 before, u16 index)
 }
 }
 
-// @decomp va=0x1406b7920 symbol=InsertBefore_1406B7920 status=matched name=sub_1406b7920 subsys=client_entities
+// @decomp va=0x1406b7920 symbol=InsertBefore_1406B7920 status=cleaned name=InsertBefore subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 InsertBefore_1406B7920(List* list, u16 before)
 {
     u16 index = Allocate_1406BB000(list);
@@ -77,7 +81,7 @@ extern "C" DECOMP_NOINLINE u16 InsertBefore_1406B7920(List* list, u16 before)
     return index;
 }
 
-// @decomp va=0x1406b7ae0 symbol=InsertBefore_1406B7AE0 status=matched name=sub_1406b7ae0 subsys=client_entities
+// @decomp va=0x1406b7ae0 symbol=InsertBefore_1406B7AE0 status=cleaned name=InsertBefore subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 InsertBefore_1406B7AE0(List* list, u16 before)
 {
     u16 index = Allocate_1406BB220(list);

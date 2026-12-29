@@ -1,3 +1,4 @@
+// Source Engine engine: SetMaterialGamma implementation.
 #include "tier0/platform.h"
 #include <stdlib.h>
 
@@ -29,7 +30,7 @@ extern "C" const float g_MaxGamma_1415BBEB4;
 
 }
 
-// @decomp va=0x14024a290 symbol=SetMaterialGamma_14024A290 status=matched name=sub_14024a290 subsys=engine_core
+// @decomp va=0x14024a290 symbol=SetMaterialGamma_14024A290 status=cleaned name=SetMaterialGamma subsys=engine_core
 extern "C" DECOMP_NOINLINE void SetMaterialGamma_14024A290(const Command* command)
 {
     if (command->count < 2)

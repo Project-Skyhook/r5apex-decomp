@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CProxyIsNPC::vfunc_1 (BindIsNPCProxy).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Entity
@@ -40,7 +44,7 @@ extern "C" float ReadMaterialParam_1406E76A0(MaterialParam*);
 extern "C" void SetProxyValue_1406E7A50(void*, float);
 }
 
-// @decomp va=0x140707080 symbol=BindIsNPCProxy status=matched name=CProxyIsNPC::vfunc_1 subsys=client_entities
+// @decomp va=0x140707080 symbol=BindIsNPCProxy status=cleaned name=CProxyIsNPC::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void BindIsNPCProxy(IsNPCProxy* proxy, ClientRenderable* renderable)
 {
     if (!renderable)

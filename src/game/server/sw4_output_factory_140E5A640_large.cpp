@@ -1,3 +1,4 @@
+// Server entity factory instantiation (Output).
 // @decomp-flags /volatile:ms /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -52,7 +53,7 @@ extern Entity::Methods methods_141558F90;
 }
 using namespace EntityFactory_140E5A640;
 
-// @decomp va=0x140e5a640 symbol=CreateServerEntity_140E5A640 status=matched name=sub_140e5a640 subsys=server_and_world
+// @decomp va=0x140e5a640 symbol=CreateServerEntity_140E5A640 status=cleaned name=CreateServerEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CreateServerEntity_140E5A640(void*, const char* name)
 {
     if (!allocator_14D40B538)

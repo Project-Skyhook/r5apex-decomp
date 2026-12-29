@@ -2,6 +2,10 @@
 #include <string.h>
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: BuildVideoMediaPath.
+// ---------------------------------------------------------------------------
+
 extern "C" char* CopyPath_1411BD6D0(char*, const char*, size_t);
 extern "C" char* AppendPath_1411C1A80(char*, const char*, size_t);
 extern "C" void* CopyPathBytes_14119E100(void*, const void*, size_t);
@@ -31,7 +35,7 @@ static __forceinline void AppendPath(char* output, const char* source, size_t le
 }
 }
 
-// @decomp va=0x140752100 symbol=BuildVideoMediaPath_140752100 status=matched name=sub_140752100 subsys=client_entities
+// @decomp va=0x140752100 symbol=BuildVideoMediaPath_140752100 status=cleaned name=BuildVideoMediaPath subsys=client_entities
 extern "C" DECOMP_NOINLINE void BuildVideoMediaPath_140752100(const char* path, char* output)
 {
     CopyPath_1411BD6D0(output, "media/", PathCapacity);

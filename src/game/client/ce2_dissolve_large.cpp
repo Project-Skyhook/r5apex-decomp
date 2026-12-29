@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: EntityDissolve_Init.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 template<typename T>
@@ -18,7 +22,7 @@ extern "C" byte VTable_1413DF3B0[];
 extern "C" byte VTable_1413CB280[];
 }
 
-// @decomp va=0x140631ae0 symbol=EntityDissolve_Init status=matched name=sub_140631ae0 subsys=client_entities
+// @decomp va=0x140631ae0 symbol=EntityDissolve_Init status=cleaned name=EntityDissolve_Init subsys=client_entities
 extern "C" byte* EntityDissolve_Init(byte* self)
 {
     InitBaseEntity_1406161B0(self);

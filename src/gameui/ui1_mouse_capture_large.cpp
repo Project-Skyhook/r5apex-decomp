@@ -1,3 +1,4 @@
+// Source Engine gameui: CMouseMovementCapturePanel_Create implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -74,7 +75,7 @@ static bool g_AnimationsRegistered_1696E9C7A;
 static bool g_VariablesRegistered_1696E9BC6;
 }
 
-// @decomp va=0x140979c90 symbol=CMouseMovementCapturePanel_Create_140979C90 status=matched name=sub_140979c90 subsys=hud_and_rui
+// @decomp va=0x140979c90 symbol=CMouseMovementCapturePanel_Create_140979C90 status=cleaned name=CMouseMovementCapturePanel_Create subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE Panel* CMouseMovementCapturePanel_Create_140979C90()
 {
     if (!g_Allocator_14D40B538)

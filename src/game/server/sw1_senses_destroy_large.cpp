@@ -1,3 +1,4 @@
+// Server destroy senses.
 #include "tier0/platform.h"
 
 namespace
@@ -58,7 +59,7 @@ struct Senses
 };
 }
 
-// @decomp va=0x140ca0ef0 symbol=DestroySenses_140CA0EF0 status=matched name=sub_140ca0ef0 subsys=server_and_world
+// @decomp va=0x140ca0ef0 symbol=DestroySenses_140CA0EF0 status=cleaned name=DestroySenses subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroySenses_140CA0EF0(Senses* self)
 {
     DeleteCriticalSection(self->mutex);

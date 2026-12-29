@@ -1,3 +1,4 @@
+// Server send init dt script mover lightweight.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -169,7 +170,7 @@ static DECOMP_NOINLINE void ConstructTable_140350580(Table* table, Property* pro
 }
 using namespace Send_DT_ScriptMoverLightweight;
 
-// @decomp va=0x140c297d0 symbol=SendInit_DT_ScriptMoverLightweight status=matched name=sub_140c297d0 subsys=server_and_world
+// @decomp va=0x140c297d0 symbol=SendInit_DT_ScriptMoverLightweight status=cleaned name=SendInit_DT_ScriptMoverLightweight subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_ScriptMoverLightweight()
 {
     static Property props[] = {

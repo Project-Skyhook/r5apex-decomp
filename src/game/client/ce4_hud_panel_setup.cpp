@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CHudTextureHandleProperty::SetData, CCenterPrint::Create, CHudTextureHandleProperty::GetData.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct KeyValues;
@@ -45,7 +49,7 @@ extern "C" Allocator* CreateAllocator_140462930();
 extern "C" void* CenterStringLabel_Construct_140748D30(void*, uintptr_t);
 }
 
-// @decomp va=0x14074c140 symbol=HudTextureHandleProperty_SetData_14074C140 status=matched name=CHudTextureHandleProperty::SetData subsys=client_entities
+// @decomp va=0x14074c140 symbol=HudTextureHandleProperty_SetData_14074C140 status=cleaned name=CHudTextureHandleProperty::SetData subsys=client_entities
 extern "C" DECOMP_NOINLINE void HudTextureHandleProperty_SetData_14074C140(void*, void* panel, KeyValues* settings, PropertyMap* map)
 {
     HudTexture** texture = map->access(panel);
@@ -56,7 +60,7 @@ extern "C" DECOMP_NOINLINE void HudTextureHandleProperty_SetData_14074C140(void*
         *texture = nullptr;
 }
 
-// @decomp va=0x140749500 symbol=CenterPrint_Create_140749500 status=matched name=CCenterPrint::Create subsys=client_entities
+// @decomp va=0x140749500 symbol=CenterPrint_Create_140749500 status=cleaned name=CCenterPrint::Create subsys=client_entities
 extern "C" DECOMP_NOINLINE void CenterPrint_Create_140749500(CenterPrint* center, uintptr_t parent)
 {
     if (center->panel)
@@ -73,7 +77,7 @@ extern "C" DECOMP_NOINLINE void CenterPrint_Create_140749500(CenterPrint* center
         center->panel = nullptr;
 }
 
-// @decomp va=0x14074c0e0 symbol=HudTextureHandleProperty_GetData_14074C0E0 status=matched name=CHudTextureHandleProperty::GetData subsys=client_entities
+// @decomp va=0x14074c0e0 symbol=HudTextureHandleProperty_GetData_14074C0E0 status=cleaned name=CHudTextureHandleProperty::GetData subsys=client_entities
 extern "C" DECOMP_NOINLINE void HudTextureHandleProperty_GetData_14074C0E0(void*, void* panel, KeyValues* settings, PropertyMap* map)
 {
     HudTexture* texture = *map->access(panel);

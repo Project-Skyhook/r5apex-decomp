@@ -1,3 +1,4 @@
+// Source Engine vgui: Panel_GetParent, Panel_PostKeyTyped, vgui::MenuItem::CenterImage, and 2 more helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -68,7 +69,7 @@ extern "C" void* SetInt_140472FB0(void*, const char*, const char*, int);
 extern "C" void PostPanelMessage_1404C4FB0(Panel*, void*);
 }
 
-// @decomp va=0x1404c3a80 symbol=Panel_GetParent_1404C3A80 status=matched name=shared_vfunc_4c3a80 subsys=vgui_and_input
+// @decomp va=0x1404c3a80 symbol=Panel_GetParent_1404C3A80 status=cleaned name=Panel_GetParent subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* Panel_GetParent_1404C3A80(Panel* panel)
 {
     auto manager = g_PanelManager_14D40B358;
@@ -79,7 +80,7 @@ extern "C" DECOMP_NOINLINE Panel* Panel_GetParent_1404C3A80(Panel* panel)
     return nullptr;
 }
 
-// @decomp va=0x1404c7820 symbol=Panel_PostKeyTyped_1404C7820 status=matched name=shared_vfunc_4c7820 subsys=vgui_and_input
+// @decomp va=0x1404c7820 symbol=Panel_PostKeyTyped_1404C7820 status=cleaned name=Panel_PostKeyTyped subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_PostKeyTyped_1404C7820(Panel* panel, u16 character)
 {
     auto message = g_KeySystem_141F105C0.methods->Allocate(&g_KeySystem_141F105C0, 0x50);
@@ -88,7 +89,7 @@ extern "C" DECOMP_NOINLINE void Panel_PostKeyTyped_1404C7820(Panel* panel, u16 c
     PostPanelMessage_1404C4FB0(panel, message);
 }
 
-// @decomp va=0x1404bdb50 symbol=MenuItem_CenterImage_1404BDB50 status=matched name=vgui::MenuItem::vfunc_280 subsys=vgui_and_input
+// @decomp va=0x1404bdb50 symbol=MenuItem_CenterImage_1404BDB50 status=cleaned name=vgui::MenuItem::CenterImage subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void MenuItem_CenterImage_1404BDB50(MenuItem* item, int* x, int*, Image* image)
 {
     if (item->alignment == 4)
@@ -103,7 +104,7 @@ extern "C" DECOMP_NOINLINE void MenuItem_CenterImage_1404BDB50(MenuItem* item, i
 
 
 
-// @decomp va=0x1404cdaf0 symbol=Panel_PostMessage_1404CDAF0 status=matched name=shared_vfunc_4cdaf0 subsys=vgui_and_input
+// @decomp va=0x1404cdaf0 symbol=Panel_PostMessage_1404CDAF0 status=cleaned name=Panel_PostMessage subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_PostMessage_1404CDAF0(Panel* panel, void* target, void* message, float delay)
 {
     auto vgui = g_VGui_14D40B3C0;
@@ -111,7 +112,7 @@ extern "C" DECOMP_NOINLINE void Panel_PostMessage_1404CDAF0(Panel* panel, void* 
     methods->PostMessage(vgui, target, message, panel->methods->Handle(panel), delay);
 }
 
-// @decomp va=0x1404ac280 symbol=Label_SizeToContents_1404AC280 status=matched name=shared_vfunc_4ac280 subsys=vgui_and_input
+// @decomp va=0x1404ac280 symbol=Label_SizeToContents_1404AC280 status=cleaned name=Label_SizeToContents subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Label_SizeToContents_1404AC280(Label* label)
 {
     int height, width;

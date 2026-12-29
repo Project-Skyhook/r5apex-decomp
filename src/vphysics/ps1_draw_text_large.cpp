@@ -1,3 +1,4 @@
+// Source Engine vphysics: DrawTextV implementation.
 #include <stdio.h>
 #include "tier0/platform.h"
 
@@ -80,7 +81,7 @@ extern "C" void SetColor_140544AA0(Surface*, int, int, int, int);
 extern "C" void DrawText_1405450C0(Surface*, const wchar_t*, size_t);
 }
 
-// @decomp va=0x140547400 symbol=DrawTextV_140547400 status=matched name=sub_140547400 subsys=physics
+// @decomp va=0x140547400 symbol=DrawTextV_140547400 status=cleaned name=DrawTextV subsys=physics
 extern "C" DECOMP_NOINLINE void DrawTextV_140547400(Surface* surface, int font, int x, int y,
     int r, int g, int b, int a, const char* format, va_list args)
 {

@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::RichTextCommon::SetRichTextFormatName implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -10,7 +11,7 @@ struct RichText
 };
 }
 
-// @decomp va=0x1404deed0 symbol=SetRichTextFormatName_1404DEED0 status=matched name=vgui::RichTextCommon::vfunc_249 subsys=vgui_and_input
+// @decomp va=0x1404deed0 symbol=SetRichTextFormatName_1404DEED0 status=cleaned name=vgui::RichTextCommon::SetRichTextFormatName subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool SetRichTextFormatName_1404DEED0(RichText* text, const char* name)
 {
     if (strlen(name) >= sizeof(text->formatName))

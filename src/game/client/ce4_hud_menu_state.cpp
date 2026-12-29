@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CHudMenu::vfunc_6, CHudMenu::vfunc_106, and 2 more.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct MenuPanel
@@ -41,21 +45,21 @@ extern "C" bool g_MenuActive_14D46CBE0;
 extern "C" bool HudElement_ShouldDraw_1406F0D40(void*);
 }
 
-// @decomp va=0x140724830 symbol=HudMenu_Reset_140724830 status=matched name=CHudMenu::vfunc_6 subsys=client_entities
+// @decomp va=0x140724830 symbol=HudMenu_Reset_140724830 status=cleaned name=CHudMenu::vfunc_6 subsys=client_entities
 extern "C" DECOMP_NOINLINE void HudMenu_Reset_140724830(MenuPanel* menu)
 {
     g_MenuActive_14D46CBE0 = false;
     menu->selection = 0;
 }
 
-// @decomp va=0x140724850 symbol=HudMenu_UpdateHint_140724850 status=matched name=CHudMenu::vfunc_106 subsys=client_entities
+// @decomp va=0x140724850 symbol=HudMenu_UpdateHint_140724850 status=cleaned name=CHudMenu::vfunc_106 subsys=client_entities
 extern "C" DECOMP_NOINLINE void HudMenu_UpdateHint_140724850(MenuPanel* menu)
 {
     if (menu->showingHint && g_ClientTime_14171F448->currentTime - menu->hintStartTime > 5.0f)
         menu->showingHint = false;
 }
 
-// @decomp va=0x140724880 symbol=HudMenu_ShouldDraw_140724880 status=matched name=CHudMenu::vfunc_8 subsys=client_entities
+// @decomp va=0x140724880 symbol=HudMenu_ShouldDraw_140724880 status=cleaned name=CHudMenu::vfunc_8 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool HudMenu_ShouldDraw_140724880(MenuPanel* menu)
 {
     if (!HudElement_ShouldDraw_1406F0D40(menu) || !menu->displayed)
@@ -70,7 +74,7 @@ extern "C" DECOMP_NOINLINE bool HudMenu_ShouldDraw_140724880(MenuPanel* menu)
     return true;
 }
 
-// @decomp va=0x140726a00 symbol=HudMessage_ShouldDraw_140726A00 status=matched name=CHudMessage::vfunc_8 subsys=client_entities
+// @decomp va=0x140726a00 symbol=HudMessage_ShouldDraw_140726A00 status=cleaned name=CHudMessage::vfunc_8 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool HudMessage_ShouldDraw_140726A00(MessagePanel* panel)
 {
     if (HudElement_ShouldDraw_1406F0D40(panel) && (panel->hasMessages || panel->activeTitles))

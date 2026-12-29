@@ -1,3 +1,4 @@
+// Source Engine materialsystem: CreateRegisteredRenderTexture implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -12,7 +13,7 @@ extern "C" MaterialTree g_MaterialTree_141986B60;
 extern "C" void InsertTex_1403E6A30(MaterialTree*, const char*, Texture**);
 }
 
-// @decomp va=0x1403e5840 symbol=CreateRegisteredRenderTexture_1403E5840 status=matched name=sub_1403e5840 subsys=rendering
+// @decomp va=0x1403e5840 symbol=CreateRegisteredRenderTexture_1403E5840 status=cleaned name=CreateRegisteredRenderTexture subsys=rendering
 extern "C" DECOMP_NOINLINE Texture* CreateRegisteredRenderTexture_1403E5840(
     const char* name, int id, int width, int height, int, int format, int flags)
 {

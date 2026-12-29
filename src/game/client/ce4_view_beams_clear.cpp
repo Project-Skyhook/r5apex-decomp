@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CViewRenderBeams::vfunc_2, CViewRenderBeams::vfunc_23, and 1 more.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Beam
@@ -97,13 +101,13 @@ static FORCEINLINE void ReleaseBeams(ViewRenderBeams* beams)
 }
 }
 
-// @decomp va=0x140769fa0 symbol=ViewRenderBeams_Clear_140769FA0 status=matched name=CViewRenderBeams::vfunc_2 subsys=client_entities
+// @decomp va=0x140769fa0 symbol=ViewRenderBeams_Clear_140769FA0 status=cleaned name=CViewRenderBeams::vfunc_2 subsys=client_entities
 extern "C" DECOMP_NOINLINE void ViewRenderBeams_Clear_140769FA0(ViewRenderBeams* beams)
 {
     ReleaseBeams(beams);
 }
 
-// @decomp va=0x140769df0 symbol=ViewRenderBeams_Destroy_140769DF0 status=matched name=CViewRenderBeams::vfunc_23 subsys=client_entities
+// @decomp va=0x140769df0 symbol=ViewRenderBeams_Destroy_140769DF0 status=cleaned name=CViewRenderBeams::vfunc_23 subsys=client_entities
 extern "C" DECOMP_NOINLINE ViewRenderBeams* ViewRenderBeams_Destroy_140769DF0(ViewRenderBeams* beams, unsigned flags)
 {
     beams->methods = &g_ViewRenderBeamsMethods_141428870;
@@ -113,7 +117,7 @@ extern "C" DECOMP_NOINLINE ViewRenderBeams* ViewRenderBeams_Destroy_140769DF0(Vi
     return beams;
 }
 
-// @decomp va=0x140769ef0 symbol=ViewRenderBeams_Init_140769EF0 status=matched name=CViewRenderBeams::vfunc_0 subsys=client_entities
+// @decomp va=0x140769ef0 symbol=ViewRenderBeams_Init_140769EF0 status=cleaned name=CViewRenderBeams::vfunc_0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void ViewRenderBeams_Init_140769EF0(ViewRenderBeams* beams)
 {
     CommandLine* commandLine = &g_CommandLine_141F07600;

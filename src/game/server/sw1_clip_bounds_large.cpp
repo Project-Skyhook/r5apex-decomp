@@ -1,3 +1,4 @@
+// Server clip to bounds.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 // @decomp-ltcg
@@ -57,7 +58,7 @@ static DECOMP_NOINLINE bool ClipPlane_140430300(
 }
 using namespace WorldBounds;
 
-// @decomp va=0x140c425d0 symbol=ClipToBounds_140C425D0 status=matched name=sub_140c425d0 subsys=server_and_world
+// @decomp va=0x140c425d0 symbol=ClipToBounds_140C425D0 status=cleaned name=ClipToBounds subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool ClipToBounds_140C425D0(Vector& start, Vector& end, float low, float high)
 {
     if ((start.x < low) | (start.y < low) | (start.z < low) |

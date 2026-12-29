@@ -1,3 +1,4 @@
+// Source Engine vscript: SQVM::DeleteSlot implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -106,7 +107,7 @@ extern "C" void Remove_140B36B60(RefCounted*, const Object&);
 extern "C" void IndexError_1410834B0(VM*, const Object&, const Object&);
 }
 
-// @decomp va=0x1410a2380 symbol=DeleteSlot_1410A2380 status=matched name=SQVM::DeleteSlot subsys=squirrel_vm
+// @decomp va=0x1410a2380 symbol=DeleteSlot_1410A2380 status=cleaned name=SQVM::DeleteSlot subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool DeleteSlot_1410A2380(VM* vm, ObjectPtr self, ObjectPtr key, ObjectPtr& result)
 {
     switch (static_cast<int>(self.type))

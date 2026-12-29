@@ -1,3 +1,4 @@
+// Source Engine engine: CVEfx::DecalShootBrushModel_WithMaterial and DrawTransformedBrush helpers.
 #include <intrin.h>
 #include <new>
 #include "tier0/platform.h"
@@ -80,7 +81,7 @@ extern "C" void ShootDecal_14027C0B0(void*, int, const void*, const Vector*, con
 }
 
 // @decomp-ltcg
-// @decomp va=0x14027e760 symbol=DecalShootBrushModelWithMaterial_14027E760 status=matched name=CVEfx::DecalShootBrushModel_WithMaterial subsys=engine_core
+// @decomp va=0x14027e760 symbol=DecalShootBrushModelWithMaterial_14027E760 status=cleaned name=CVEfx::DecalShootBrushModel_WithMaterial subsys=engine_core
 extern "C" DECOMP_NOINLINE void DecalShootBrushModelWithMaterial_14027E760(
     void*, void* material, int entity, const void* model, const Vector* origin, const Vector* angles,
     const Vector* position, void* extra, int flags, float scale, const Vector* direction)
@@ -190,7 +191,7 @@ extern "C" void EndBrushOverlays_14027BB00();
 extern "C" void MaterialState_Reset_14022ED10(const MaterialState*);
 }
 
-// @decomp va=0x14022edc0 symbol=DrawTransformedBrush_14022EDC0 status=matched name=sub_14022edc0 subsys=engine_core
+// @decomp va=0x14022edc0 symbol=DrawTransformedBrush_14022EDC0 status=cleaned name=DrawTransformedBrush subsys=engine_core
 extern "C" DECOMP_NOINLINE void DrawTransformedBrush_14022EDC0(
     const Vector* view, const void* entity, const BrushModel* model, const Vector* origin, const Vector* angles, unsigned flags)
 {

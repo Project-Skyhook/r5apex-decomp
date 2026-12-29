@@ -1,3 +1,4 @@
+// Source Engine engine: GetCache implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -41,7 +42,7 @@ static FORCEINLINE void* Alloc(size_t size, unsigned alignment)
 }
 }
 
-// @decomp va=0x1402763c0 symbol=GetCache_1402763C0 status=matched name=sub_1402763c0 subsys=engine_core
+// @decomp va=0x1402763c0 symbol=GetCache_1402763C0 status=cleaned name=GetCache subsys=engine_core
 extern "C" DECOMP_NOINLINE Cache* GetCache_1402763C0()
 {
     if (!g_Enabled_141744268->value)

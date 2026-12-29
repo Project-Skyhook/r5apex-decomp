@@ -1,3 +1,4 @@
+// Source Engine particles: CParticleOperatorDefinition::vfunc_4 (C_INIT_ColorLitPerParticle_QueryAttributeMask), CParticleOperatorDefinition::vfunc_4 (C_OP_ControlpointLight_QueryAttributeMask), and CParticleOperatorDefinition::vfunc_4 (C_OP_ColorInterpolate_QueryAttributeMask) implementations.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -41,7 +42,7 @@ using namespace ParticleDefinition;
 
 extern "C" const Methods C_INIT_ColorLitPerParticle_Methods_1414C2760;
 
-// @decomp va=0x140ac5440 symbol=C_INIT_ColorLitPerParticle_QueryAttributeMask_140AC5440 status=matched name=CParticleOperatorDefinition::vfunc_4 subsys=particles
+// @decomp va=0x140ac5440 symbol=C_INIT_ColorLitPerParticle_QueryAttributeMask_140AC5440 status=cleaned name=CParticleOperatorDefinition::vfunc_4 subsys=particles
 extern "C" DECOMP_NOINLINE u32 C_INIT_ColorLitPerParticle_QueryAttributeMask_140AC5440()
 {
     struct Instance : Operator { u8 data[0xB0 - sizeof(Operator)]; };
@@ -54,7 +55,7 @@ extern "C" DECOMP_NOINLINE u32 C_INIT_ColorLitPerParticle_QueryAttributeMask_140
 
 extern "C" const Methods C_OP_ControlpointLight_Methods_1414CFA60;
 
-// @decomp va=0x140ae8360 symbol=C_OP_ControlpointLight_QueryAttributeMask_140AE8360 status=matched name=CParticleOperatorDefinition::vfunc_4 subsys=particles
+// @decomp va=0x140ae8360 symbol=C_OP_ControlpointLight_QueryAttributeMask_140AE8360 status=cleaned name=CParticleOperatorDefinition::vfunc_4 subsys=particles
 extern "C" DECOMP_NOINLINE u32 C_OP_ControlpointLight_QueryAttributeMask_140AE8360()
 {
     struct Instance : Operator { u8 data[0x310 - sizeof(Operator)]; };
@@ -73,7 +74,7 @@ extern "C" DECOMP_NOINLINE u32 C_OP_ControlpointLight_QueryAttributeMask_140AE83
 
 extern "C" const Methods C_OP_ColorInterpolate_Methods_1414CD2F0;
 
-// @decomp va=0x140ae88d0 symbol=C_OP_ColorInterpolate_QueryAttributeMask_140AE88D0 status=matched name=CParticleOperatorDefinition::vfunc_4 subsys=particles
+// @decomp va=0x140ae88d0 symbol=C_OP_ColorInterpolate_QueryAttributeMask_140AE88D0 status=cleaned name=CParticleOperatorDefinition::vfunc_4 subsys=particles
 extern "C" DECOMP_NOINLINE u32 C_OP_ColorInterpolate_QueryAttributeMask_140AE88D0()
 {
     struct Instance : Operator { u8 data[0x90 - sizeof(Operator)]; };

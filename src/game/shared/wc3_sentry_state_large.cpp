@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: SetSentryState implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -68,7 +69,7 @@ extern void Fire_140D0D140(Output*, Variant, byte*, byte*, float);
 }
 using namespace SentryOutputs;
 
-// @decomp va=0x14103ce20 symbol=SetSentryState_14103CE20 status=matched name=sub_14103ce20 subsys=weapons_and_combat
+// @decomp va=0x14103ce20 symbol=SetSentryState_14103CE20 status=cleaned name=SetSentryState subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetSentryState_14103CE20(byte* self, int state)
 {
     if (state == Field<int>(self, 0x6654))

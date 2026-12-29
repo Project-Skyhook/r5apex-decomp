@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetDamageFlag.
+// ---------------------------------------------------------------------------
+
 namespace ClientDamageFlag
 {
 using namespace ScriptBinding;
@@ -23,7 +27,7 @@ extern "C" const char g_InvalidDamageInfo_14143F260[];
 extern "C" u16 g_InvalidSymbol_14286B4D8;
 extern "C" Entry* g_Entries_142327DE8;
 
-// @decomp va=0x14082b190 symbol=GetDamageFlag_14082B190 status=matched name=sub_14082b190 subsys=client_entities
+// @decomp va=0x14082b190 symbol=GetDamageFlag_14082B190 status=cleaned name=GetDamageFlag subsys=client_entities
 extern "C" DECOMP_NOINLINE byte GetDamageFlag_14082B190(Value* arg)
 {
     void* instance;

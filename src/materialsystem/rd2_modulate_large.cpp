@@ -1,3 +1,4 @@
+// Source Engine materialsystem: Modulate::CShader::Modulate implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -46,7 +47,7 @@ struct Parameters
 extern "C" Context* g_Context_14D3F7F10;
 }
 
-// @decomp va=0x1404216e0 symbol=Modulate_1404216E0 status=matched name=Modulate::CShader::vfunc_11 subsys=rendering
+// @decomp va=0x1404216e0 symbol=Modulate_1404216E0 status=cleaned name=Modulate::CShader::Modulate subsys=rendering
 extern "C" DECOMP_NOINLINE void Modulate_1404216E0(void*, const Parameters* params, DrawState* __restrict state)
 {
     Texture* texture = params->texture;

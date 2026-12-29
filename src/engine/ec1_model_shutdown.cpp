@@ -1,3 +1,4 @@
+// Source Engine engine: CMDLCache::ShutdownModelCache implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -75,7 +76,7 @@ static FORCEINLINE u16 Next(Tree& tree, u16 i)
 }
 }
 
-// @decomp va=0x1401e5910 symbol=ShutdownModelCache_1401E5910 status=matched name=CMDLCache::vfunc_5 subsys=engine_core
+// @decomp va=0x1401e5910 symbol=ShutdownModelCache_1401E5910 status=cleaned name=CMDLCache::ShutdownModelCache subsys=engine_core
 extern "C" DECOMP_NOINLINE void ShutdownModelCache_1401E5910(Cache* cache)
 {
     if (!(cache->flags & 4))

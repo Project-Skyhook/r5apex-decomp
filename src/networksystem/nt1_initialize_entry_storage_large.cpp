@@ -1,3 +1,4 @@
+// Source Engine networksystem: InitializeNetworkEntryStorage implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ extern "C" void OuterVec_ClearPurge_1401D1990(EntryList*);
 extern "C" void OuterVec_AddMultiple_1401D1BE0(EntryList*, int, int);
 }
 
-// @decomp va=0x14033d720 symbol=InitializeNetworkEntryStorage_14033D720 status=matched name=sub_14033d720 subsys=network
+// @decomp va=0x14033d720 symbol=InitializeNetworkEntryStorage_14033D720 status=cleaned name=InitializeNetworkEntryStorage subsys=network
 extern "C" DECOMP_NOINLINE EntryStorage* InitializeNetworkEntryStorage_14033D720(EntryStorage* storage)
 {
     storage->data = nullptr;

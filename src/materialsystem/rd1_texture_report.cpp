@@ -1,3 +1,4 @@
+// Source Engine materialsystem: FormatTextureReport implementation.
 #include "tier0/platform.h"
 #include <new>
 
@@ -34,7 +35,7 @@ FORCEINLINE void* operator new[](size_t size, ReportAllocatorTag) noexcept
     return reinterpret_cast<void* (*)(Allocator*, size_t)>(allocator->methods[1])(allocator, size);
 }
 
-// @decomp va=0x140410e10 symbol=FormatTextureReport_140410E10 status=matched name=sub_140410e10 subsys=rendering
+// @decomp va=0x140410e10 symbol=FormatTextureReport_140410E10 status=cleaned name=FormatTextureReport subsys=rendering
 extern "C" DECOMP_NOINLINE void FormatTextureReport_140410E10()
 {
     TextureReport* rows = new (ReportAllocatorTag{}) TextureReport[g_RenderTextureCount_167200560];

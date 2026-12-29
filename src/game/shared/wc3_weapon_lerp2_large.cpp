@@ -1,3 +1,4 @@
+// Source Engine game/shared: InterpolateWeaponSetting implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -45,7 +46,7 @@ static FORCEINLINE float Interpolate(const byte* weapon, int offset, float fract
 extern "C" bool UsesWeaponTransition_14101C430(byte*);
 extern "C" float WeaponTransitionFraction_14101C4A0(byte*);
 
-// @decomp va=0x14101be50 symbol=InterpolateWeaponSetting_14101BE50 status=matched name=sub_14101be50 subsys=weapons_and_combat
+// @decomp va=0x14101be50 symbol=InterpolateWeaponSetting_14101BE50 status=cleaned name=InterpolateWeaponSetting subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float InterpolateWeaponSetting_14101BE50(byte* self)
 {
     Entity* owner = Resolve(*reinterpret_cast<u32*>(self + 0x11f0));

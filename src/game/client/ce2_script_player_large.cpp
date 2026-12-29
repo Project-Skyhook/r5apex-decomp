@@ -1,5 +1,9 @@
 #include "game/shared/script_class_registration.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Script_RegisterClientPlayerClassFuncs.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 using namespace ScriptClasses;
@@ -478,7 +482,7 @@ static DECOMP_FORCEINLINE void AddTypedMethod(Entry*& list, const char* name, co
 }
 }
 
-// @decomp va=0x140661d00 symbol=Script_RegisterClientPlayerClassFuncs status=matched name=Script_RegisterClientPlayerClassFuncs subsys=client_entities
+// @decomp va=0x140661d00 symbol=Script_RegisterClientPlayerClassFuncs status=cleaned name=Script_RegisterClientPlayerClassFuncs subsys=client_entities
 extern "C" void Script_RegisterClientPlayerClassFuncs()
 {
     if (g_Registered_16A2A6678)

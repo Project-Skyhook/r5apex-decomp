@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine engine: Host_CountRealTimePackets implementation.
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -92,7 +93,7 @@ extern "C"
 }
 }
 
-// @decomp va=0x140309fc0 symbol=Host_CountRealTimePackets status=matched name=Host_CountRealTimePackets subsys=engine_core
+// @decomp va=0x140309fc0 symbol=Host_CountRealTimePackets status=cleaned name=Host_CountRealTimePackets subsys=engine_core
 extern "C" __declspec(noinline) void Host_CountRealTimePackets()
 {
     static ConVarRef timescale("host_timescale");

@@ -1,3 +1,4 @@
+// Server set angles.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -31,7 +32,7 @@ extern "C" void Invalidate_140B5DFD0(u8*, int);
 }
 using namespace ServerLocalAngles;
 
-// @decomp va=0x140d02300 symbol=SetAngles_140D02300 status=matched name=sub_140d02300 subsys=server_and_world
+// @decomp va=0x140d02300 symbol=SetAngles_140D02300 status=cleaned name=SetAngles subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetAngles_140D02300(u8* entity, const Vector* value)
 {
     Vector local = *value;

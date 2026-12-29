@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine particles: SetHighlightParameterA, SetHighlightParameterB, and SetHighlightParameterC implementations.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -62,19 +63,19 @@ FORCEINLINE void SetParameter(Highlight* highlight, float value)
 }
 }
 
-// @decomp va=0x140b42670 symbol=SetHighlightParameterA_140B42670 status=matched name=sub_140b42670 subsys=particles
+// @decomp va=0x140b42670 symbol=SetHighlightParameterA_140B42670 status=cleaned name=SetHighlightParameterA subsys=particles
 extern "C" DECOMP_NOINLINE void SetHighlightParameterA_140B42670(Highlight* highlight, float value)
 {
     SetParameter<0x1498>(highlight, value);
 }
 
-// @decomp va=0x140b426e0 symbol=SetHighlightParameterB_140B426E0 status=matched name=sub_140b426e0 subsys=particles
+// @decomp va=0x140b426e0 symbol=SetHighlightParameterB_140B426E0 status=cleaned name=SetHighlightParameterB subsys=particles
 extern "C" DECOMP_NOINLINE void SetHighlightParameterB_140B426E0(Highlight* highlight, float value)
 {
     SetParameter<0x1504>(highlight, value);
 }
 
-// @decomp va=0x140b42750 symbol=SetHighlightParameterC_140B42750 status=matched name=sub_140b42750 subsys=particles
+// @decomp va=0x140b42750 symbol=SetHighlightParameterC_140B42750 status=cleaned name=SetHighlightParameterC subsys=particles
 extern "C" DECOMP_NOINLINE void SetHighlightParameterC_140B42750(Highlight* highlight, float value)
 {
     SetParameter<0x1528>(highlight, value);

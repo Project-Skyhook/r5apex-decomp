@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Beam_t::vfunc_24 (Beam_GetTransform), Beam_t::vfunc_19 (Beam_GetBounds).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vector
@@ -25,7 +29,7 @@ extern "C" Matrix g_BeamTransform_16A2CDB60;
 extern "C" const Vector* Beam_GetOrigin_140769900(RenderableBeam*);
 }
 
-// @decomp va=0x140769970 symbol=Beam_GetTransform_140769970 status=matched name=Beam_t::vfunc_24 subsys=client_entities
+// @decomp va=0x140769970 symbol=Beam_GetTransform_140769970 status=cleaned name=Beam_t::vfunc_24 subsys=client_entities
 extern "C" DECOMP_NOINLINE const Matrix* Beam_GetTransform_140769970(RenderableBeam* beam)
 {
     Matrix& transform = g_BeamTransform_16A2CDB60;
@@ -46,7 +50,7 @@ extern "C" DECOMP_NOINLINE const Matrix* Beam_GetTransform_140769970(RenderableB
     return &transform;
 }
 
-// @decomp va=0x140769a00 symbol=Beam_GetBounds_140769A00 status=matched name=Beam_t::vfunc_19 subsys=client_entities
+// @decomp va=0x140769a00 symbol=Beam_GetBounds_140769A00 status=cleaned name=Beam_t::vfunc_19 subsys=client_entities
 extern "C" DECOMP_NOINLINE void Beam_GetBounds_140769A00(const RenderableBeam* beam, Vector& mins, Vector& maxs)
 {
     mins.x = beam->mins.x;

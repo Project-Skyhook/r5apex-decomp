@@ -1,3 +1,4 @@
+// Source Engine materialsystem: ReleaseResource implementation.
 #include "tier0/platform.h"
 
 #include <intrin.h>
@@ -30,7 +31,7 @@ static FORCEINLINE u32& Slot(u32 index)
 }
 }
 
-// @decomp va=0x1404406c0 symbol=ReleaseResource_1404406C0 status=matched name=sub_1404406c0 subsys=rendering
+// @decomp va=0x1404406c0 symbol=ReleaseResource_1404406C0 status=cleaned name=ReleaseResource subsys=rendering
 extern "C" DECOMP_NOINLINE void ReleaseResource_1404406C0(Resource* resource, u32 handle)
 {
     auto release = g_Handlers_16723FB48[resource->type].release;

@@ -1,3 +1,4 @@
+// Source Engine game/shared: GetZiplineEndpoints implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -45,7 +46,7 @@ static FORCEINLINE const Vector& AbsOrigin(Entity* entity)
 }
 }
 
-// @decomp va=0x140fd3ec0 symbol=GetZiplineEndpoints_140FD3EC0 status=matched name=sub_140fd3ec0 subsys=weapons_and_combat
+// @decomp va=0x140fd3ec0 symbol=GetZiplineEndpoints_140FD3EC0 status=cleaned name=GetZiplineEndpoints subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void GetZiplineEndpoints_140FD3EC0(Zipline* line, Entity* other, Vector& start, Vector& end)
 {
     if (line->methods->HasPath(line))

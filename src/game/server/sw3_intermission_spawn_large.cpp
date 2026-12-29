@@ -1,3 +1,4 @@
+// Server CInfoIntermission helper: spawn intermission.
 namespace IntermissionSpawn
 {
 struct Entity { char pad[0x328]; char collision[1]; };
@@ -12,7 +13,7 @@ extern void SetNextThink_140B5CEC0(Entity*, float, const char*);
 }
 using namespace IntermissionSpawn;
 
-// @decomp va=0x140d65b40 symbol=SpawnIntermission status=matched name=CInfoIntermission::vfunc_23 subsys=server_and_world
+// @decomp va=0x140d65b40 symbol=SpawnIntermission status=cleaned name=CInfoIntermission::vfunc_23 subsys=server_and_world
 extern "C" void SpawnIntermission(Entity* self)
 {
     Spawn_140CFA810(self);

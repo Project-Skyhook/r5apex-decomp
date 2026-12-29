@@ -1,3 +1,4 @@
+// Source Engine filesystem: CZipPackFile::vfunc_8 (ZipPack_ReleaseHeader) implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -24,7 +25,7 @@ extern "C" Allocator* g_Allocator_14D40B538;
 extern "C" Allocator* InitAllocator_140462930();
 }
 
-// @decomp va=0x140381080 symbol=ZipPack_ReleaseHeader_140381080 status=matched name=CZipPackFile::vfunc_8 subsys=files_and_rpak
+// @decomp va=0x140381080 symbol=ZipPack_ReleaseHeader_140381080 status=cleaned name=CZipPackFile::vfunc_8 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ZipPack_ReleaseHeader_140381080(ZipPack* pack)
 {
     void* allocation = pack->header;

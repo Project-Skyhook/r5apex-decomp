@@ -1,3 +1,4 @@
+// Source Engine networksystem: CVmtTextEntry::vfunc_262 (OpenMaterialContextMenu) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -82,7 +83,7 @@ extern "C" Menu* TextEntry_GetPopupMenu_1404F5260(TextEntry*);
 extern "C" void TextEntry_OpenContextMenu(TextEntry*);
 }
 
-// @decomp va=0x1402c5460 symbol=OpenMaterialContextMenu_1402C5460 status=matched name=CVmtTextEntry::vfunc_262 subsys=network
+// @decomp va=0x1402c5460 symbol=OpenMaterialContextMenu_1402C5460 status=cleaned name=CVmtTextEntry::vfunc_262 subsys=network
 extern "C" DECOMP_NOINLINE void OpenMaterialContextMenu_1402C5460(TextEntry* entry)
 {
     auto* menu = TextEntry_GetPopupMenu_1404F5260(entry);

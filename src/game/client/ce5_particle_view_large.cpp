@@ -1,6 +1,10 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_ParticleSystemQuery::vfunc_50 (UpdateParticleView).
+// ---------------------------------------------------------------------------
+
 namespace ParticleQueryView
 {
 struct Vector
@@ -50,7 +54,7 @@ extern "C" Vector* GetVelocity_140858710(Entity*, Vector*, bool);
 extern "C" Vector* GetAngles_140856C10(Entity*, Vector*);
 extern "C" void AngleVectors_14042C3A0(Vector*, Vector*, Vector*, Vector*);
 
-// @decomp va=0x14083fa90 symbol=UpdateParticleView_14083FA90 status=matched name=C_ParticleSystemQuery::vfunc_50 subsys=client_entities
+// @decomp va=0x14083fa90 symbol=UpdateParticleView_14083FA90 status=cleaned name=C_ParticleSystemQuery::vfunc_50 subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdateParticleView_14083FA90(Query* q)
 {
     Entity* player = g_LocalPlayer_14172E9CC.Get();

@@ -1,3 +1,4 @@
+// Server AI choose enemy.
 #include "tier0/platform.h"
 
 namespace
@@ -75,7 +76,7 @@ FORCEINLINE bool IsLost(NPC* npc, Entity* enemy)
 }
 }
 
-// @decomp va=0x140ea4e20 symbol=ChooseEnemy_140EA4E20 status=matched name=sub_140ea4e20 subsys=ai_and_nav
+// @decomp va=0x140ea4e20 symbol=ChooseEnemy_140EA4E20 status=cleaned name=ChooseEnemy subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool ChooseEnemy_140EA4E20(NPC* npc)
 {
     Entity* oldEnemy = npc->methods->GetEnemy(npc);

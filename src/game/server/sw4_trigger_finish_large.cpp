@@ -1,3 +1,4 @@
+// Server fire trigger result.
 #include "tier0/platform.h"
 
 namespace TriggerResult
@@ -62,7 +63,7 @@ static FORCEINLINE void RemoveIfOnce(Entity* self)
     }
 }
 
-// @decomp va=0x140e2a000 symbol=FireTriggerResult_140E2A000 status=matched name=sub_140e2a000 subsys=server_and_world
+// @decomp va=0x140e2a000 symbol=FireTriggerResult_140E2A000 status=cleaned name=FireTriggerResult subsys=server_and_world
 extern "C" DECOMP_NOINLINE void FireTriggerResult_140E2A000(Entity* self, Entity* other, bool timeout)
 {
     if (timeout)

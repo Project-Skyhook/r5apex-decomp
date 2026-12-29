@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: GetWeaponPattern implementation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -68,7 +69,7 @@ static DECOMP_NOINLINE float Blend_14101A5C0(byte* self)
     return value < 0.f ? 0.f : value > 1.f ? 1.f : value;
 }
 
-// @decomp va=0x141019ec0 symbol=GetWeaponPattern_141019EC0 status=matched name=sub_141019EC0 subsys=weapons_and_combat
+// @decomp va=0x141019ec0 symbol=GetWeaponPattern_141019EC0 status=cleaned name=GetWeaponPattern subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool GetWeaponPattern_141019EC0(byte* self, float* out)
 {
     byte* player = Resolve(Field<u32>(self, 0x11f0));

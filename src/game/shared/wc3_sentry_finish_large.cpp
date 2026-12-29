@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: FinishSentryThink implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -49,7 +50,7 @@ extern "C" void SentryUpdate_14103AD00(byte*);
 extern "C" void StopSequence_140CCCCA0(byte*);
 extern "C" void Finish_140B4E700(byte*);
 
-// @decomp va=0x14103c820 symbol=FinishSentryThink_14103C820 status=matched name=sub_14103c820 subsys=weapons_and_combat
+// @decomp va=0x14103c820 symbol=FinishSentryThink_14103C820 status=cleaned name=FinishSentryThink subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void FinishSentryThink_14103C820(byte* self)
 {
     SetNextThink_140B5CEC0(self, g_ThinkGlobals_14D4EC368->time, nullptr);

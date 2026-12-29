@@ -1,3 +1,4 @@
+// Source Engine materialsystem: ExecuteRenderFlush implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -20,7 +21,7 @@ extern "C" bool D3D11_IsSyncQueryComplete();
 extern "C" bool Help_14045BAC0(bool (*)(), void*, u64, u64);
 }
 
-// @decomp va=0x1404079f0 symbol=ExecuteRenderFlush_1404079F0 status=matched name=sub_1404079f0 subsys=rendering
+// @decomp va=0x1404079f0 symbol=ExecuteRenderFlush_1404079F0 status=cleaned name=ExecuteRenderFlush subsys=rendering
 extern "C" DECOMP_NOINLINE void ExecuteRenderFlush_1404079F0()
 {
     void* query = g_Query_1671fc760;

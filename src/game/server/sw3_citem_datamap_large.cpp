@@ -1,3 +1,4 @@
+// Server CItem datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -84,7 +85,7 @@ extern "C" void Input_1404A81A4();
 extern "C" void Input_140D666F0();
 extern "C" void Input_140D66B00();
 
-// @decomp va=0x140d65d30 symbol=GetItemDataMap status=matched name=sub_140d65d30 subsys=server_and_world
+// @decomp va=0x140d65d30 symbol=GetItemDataMap status=cleaned name=GetItemDataMap subsys=server_and_world
 extern "C" Map* GetItemDataMap(char* storage)
 {
     static Names names = { "CItem", 5, nullptr, 0, 0, 0 };

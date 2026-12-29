@@ -1,3 +1,4 @@
+// Source Engine game/shared: PlayWeaponParticleEffect implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -8,7 +9,7 @@ extern "C" __declspec(noalias) bool LookupViewAttachment_140A00800(Weapon*, cons
 extern "C" bool PlayWeaponParticleEffectOnIdx_140A00B50(Weapon*, const char*, const char*, int, int, int, bool, bool, int);
 }
 
-// @decomp va=0x140a00a20 symbol=PlayWeaponParticleEffect_140A00A20 status=matched name=sub_140a00a20 subsys=weapons_and_combat
+// @decomp va=0x140a00a20 symbol=PlayWeaponParticleEffect_140A00A20 status=cleaned name=PlayWeaponParticleEffect subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool PlayWeaponParticleEffect_140A00A20(Weapon* weapon,
     const char* view, const char* world, const char* attachment, bool useOwner, bool persistent, int flags, int id)
 {

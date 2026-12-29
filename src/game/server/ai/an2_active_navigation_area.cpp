@@ -1,3 +1,4 @@
+// Server AI find active navigation area.
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ struct NPC
 extern "C" const Position* GetNavigationStart_140E900E0(NPC*, Position*);
 extern "C" unsigned FindNavigationArea_140EF9380(void*, void*, int, int, const Position*, Position*, unsigned*);
 
-// @decomp va=0x140ef9530 symbol=FindActiveNavigationArea status=matched name=sub_140EF9530 subsys=ai_and_nav
+// @decomp va=0x140ef9530 symbol=FindActiveNavigationArea status=cleaned name=FindActiveNavigationArea subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE unsigned FindActiveNavigationArea(NPC* self, int options, Position* end)
 {
     Position start;

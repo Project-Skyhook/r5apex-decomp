@@ -1,7 +1,8 @@
+// Source Engine tier1: V_strnicmp implementation.
 #include "tier0/platform.h"
 #include <ctype.h>
 
-// @decomp va=0x14047c3d0 symbol=CompareNoCaseN_14047C3D0 status=matched name=V_strnicmp subsys=engine_core
+// @decomp va=0x14047c3d0 symbol=CompareNoCaseN_14047C3D0 status=cleaned name=V_strnicmp subsys=engine_core
 extern "C" DECOMP_NOINLINE int CompareNoCaseN_14047C3D0(const char* a, const char* b, size_t n)
 {
     while (n--)

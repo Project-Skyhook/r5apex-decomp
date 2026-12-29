@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Source Engine engine: CModelLoader::UpdateBrushModelMaterialFlags implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -56,7 +57,7 @@ struct ModelLoader
 };
 }
 
-// @decomp va=0x140255790 symbol=UpdateBrushModelMaterialFlags_140255790 status=matched name=CModelLoader::vfunc_18 subsys=engine_core
+// @decomp va=0x140255790 symbol=UpdateBrushModelMaterialFlags_140255790 status=cleaned name=CModelLoader::UpdateBrushModelMaterialFlags subsys=engine_core
 extern "C" DECOMP_NOINLINE void UpdateBrushModelMaterialFlags_140255790(ModelLoader* loader, Model* world)
 {
     for (int modelIndex = 0; modelIndex < world->brushData->modelCount; ++modelIndex)

@@ -1,5 +1,6 @@
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
+// Source Engine particles: C_OP_RemapAverageScalarValuetoCP::vfunc_14 (RemapAverageScalarToControlPoint) implementation.
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 
@@ -35,7 +36,7 @@ FORCEINLINE float ReadScalar(const ParticleCollection* collection, int attribute
 }
 }
 
-// @decomp va=0x140ad26a0 symbol=RemapAverageScalarToControlPoint_140AD26A0 status=matched name=C_OP_RemapAverageScalarValuetoCP::vfunc_14 subsys=particles
+// @decomp va=0x140ad26a0 symbol=RemapAverageScalarToControlPoint_140AD26A0 status=cleaned name=C_OP_RemapAverageScalarValuetoCP::vfunc_14 subsys=particles
 extern "C" DECOMP_NOINLINE void RemapAverageScalarToControlPoint_140AD26A0(const RemapAverageScalar* op, ParticleCollection* collection)
 {
     const int count = collection->count;

@@ -1,3 +1,4 @@
+// Server AI fire navigation handle output.
 #include "tier0/platform.h"
 
 namespace
@@ -90,7 +91,7 @@ struct Output
 extern "C" void Fire_140D0D140(Output*, Variant, Entity*, Entity*, float);
 }
 
-// @decomp va=0x140f35ad0 symbol=FireNavigationHandleOutput_140F35AD0 status=matched subsys=ai_and_nav
+// @decomp va=0x140f35ad0 symbol=FireNavigationHandleOutput_140F35AD0 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void FireNavigationHandleOutput_140F35AD0(Output* output, const unsigned* handle, Entity* activator, Entity* caller)
 {
     output->value.type = 13;

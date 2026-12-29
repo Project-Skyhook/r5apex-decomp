@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: SQInstance::Describe implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -26,7 +27,7 @@ extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 extern "C" int DescribeValue_140B2BEE0(SharedState*, Value*, char*, int, int, int);
 }
 
-// @decomp va=0x141067a90 symbol=Miles_DescribeInstance_141067A90 status=matched name=SQInstance::Describe subsys=audio_and_miles
+// @decomp va=0x141067a90 symbol=Miles_DescribeInstance_141067A90 status=cleaned name=SQInstance::Describe subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_DescribeInstance_141067A90(Instance* inst, char* output, int size, int flags, int depth)
 {
     char* start = output;

@@ -1,3 +1,4 @@
+// Server apply radius.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -34,7 +35,7 @@ extern "C" void ApplyRadius_140D48BA0(const Vector*, Entity*, Entity*, float, fl
 
 }
 
-// @decomp va=0x140d49ae0 symbol=ApplyRadius_140D49AE0 status=matched name=sub_140d49ae0 subsys=server_and_world
+// @decomp va=0x140d49ae0 symbol=ApplyRadius_140D49AE0 status=cleaned name=ApplyRadius subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ApplyRadius_140D49AE0(const Vector* origin, Entity* attacker, Entity* inflictor,
     float damage, float outerDamage, float innerRadius, float outerRadius, int flags, Entity* ignore,
     float force, int type, int id, const char* effect)

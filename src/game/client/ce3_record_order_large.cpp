@@ -6,6 +6,10 @@
 #include <cstring>
 #include <algorithm>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: std::_Partition_by_median_guess_unchecked<ClientRecords::Record>, OrderThreeClientRecords.
+// ---------------------------------------------------------------------------
+
 namespace ClientRecords
 {
 struct Record;
@@ -27,7 +31,7 @@ static DECOMP_NOINLINE Record* CopyRecord_1406B9F50(Record* destination, const R
 }
 using Compare = bool (*)(const Record&, const Record&);
 
-// @decomp va=0x1406b9070 symbol=??$_Partition_by_median_guess_unchecked@PEAURecord@ClientRecords@@P6A_NAEBU12@0@Z@std@@YA?AU?$pair@PEAURecord@ClientRecords@@PEAU12@@0@PEAURecord@ClientRecords@@0P6A_NAEBU23@1@Z@Z status=matched name=sub_1406b9070 subsys=client_entities
+// @decomp va=0x1406b9070 symbol=??$_Partition_by_median_guess_unchecked@PEAURecord@ClientRecords@@P6A_NAEBU12@0@Z@std@@YA?AU?$pair@PEAURecord@ClientRecords@@PEAU12@@0@PEAURecord@ClientRecords@@0P6A_NAEBU23@1@Z@Z status=cleaned name=std::_Partition_by_median_guess_unchecked<ClientRecords::Record> subsys=client_entities
 auto g_KeepRecordPartition = &std::_Partition_by_median_guess_unchecked<Record*,Compare>;
 
 FORCEINLINE void SwapClientRecords(Record* first, Record* second)
@@ -37,7 +41,7 @@ FORCEINLINE void SwapClientRecords(Record* first, Record* second)
     CopyRecord_1406B9F50(first, &temporary);
 }
 
-// @decomp va=0x1406bcd20 symbol=OrderThreeClientRecords_1406BCD20 status=matched name=sub_1406bcd20 subsys=client_entities
+// @decomp va=0x1406bcd20 symbol=OrderThreeClientRecords_1406BCD20 status=cleaned name=OrderThreeClientRecords subsys=client_entities
 extern "C" void OrderThreeClientRecords_1406BCD20(Record* first, Record* middle,
     Record* last, bool (*less)(const Record*, const Record*))
 {

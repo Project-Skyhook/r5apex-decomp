@@ -1,3 +1,4 @@
+// Source Engine engine: CVRenderView::GetActiveClientStatus implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -19,7 +20,7 @@ struct ClientSlot
 extern "C" ClientSlot g_ClientSlots_14180A080[];
 }
 
-// @decomp va=0x140286750 symbol=GetActiveClientStatus_140286750 status=matched name=CVRenderView::vfunc_15 subsys=engine_core
+// @decomp va=0x140286750 symbol=GetActiveClientStatus_140286750 status=cleaned name=CVRenderView::GetActiveClientStatus subsys=engine_core
 extern "C" DECOMP_NOINLINE bool GetActiveClientStatus_140286750(void*, int* status)
 {
     const s64 index = g_ClientSlots_14180A080->methods->GetActiveSlot(g_ClientSlots_14180A080);

@@ -1,3 +1,4 @@
+// Source Engine filesystem: EntryBeforePath and PathBeforeEntry implementations.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -33,7 +34,7 @@ struct Compare
 };
 }
 
-// @decomp va=0x140399a20 symbol=EntryBeforePath_140399A20 status=matched name=sub_140399a20 subsys=files_and_rpak
+// @decomp va=0x140399a20 symbol=EntryBeforePath_140399A20 status=cleaned name=EntryBeforePath subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool EntryBeforePath_140399A20(Compare* cmp, const Record& record, const char* path)
 {
     const Entry& entry = cmp->entries[record.index];
@@ -43,7 +44,7 @@ extern "C" DECOMP_NOINLINE bool EntryBeforePath_140399A20(Compare* cmp, const Re
     return strcmp(cmp->first, path) > 0;
 }
 
-// @decomp va=0x140399ab0 symbol=PathBeforeEntry_140399AB0 status=matched name=sub_140399ab0 subsys=files_and_rpak
+// @decomp va=0x140399ab0 symbol=PathBeforeEntry_140399AB0 status=cleaned name=PathBeforeEntry subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool PathBeforeEntry_140399AB0(Compare* cmp, const char* path, const Record& record)
 {
     const Entry& entry = cmp->entries[record.index];

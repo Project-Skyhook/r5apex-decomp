@@ -1,3 +1,4 @@
+// Server AI get burst scale, get spread scale, get enemy memory, and related helpers.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -93,14 +94,14 @@ __forceinline Memory* Lookup(Enemies* enemies, Entity* enemy)
 }
 }
 
-// @decomp va=0x140ea2ac0 symbol=GetBurstScale_140EA2AC0 status=matched name=sub_140ea2ac0 subsys=ai_and_nav
+// @decomp va=0x140ea2ac0 symbol=GetBurstScale_140EA2AC0 status=cleaned name=GetBurstScale subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE float GetBurstScale_140EA2AC0(NPC* npc, Entity* enemy)
 {
     Memory* memory = Lookup(npc->enemies, enemy);
     return memory ? memory->burstScale : g_Settings_165E4B850[npc->settings].burstScale;
 }
 
-// @decomp va=0x140ea2b60 symbol=GetSpreadScale_140EA2B60 status=matched name=sub_140ea2b60 subsys=ai_and_nav
+// @decomp va=0x140ea2b60 symbol=GetSpreadScale_140EA2B60 status=cleaned name=GetSpreadScale subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE float GetSpreadScale_140EA2B60(NPC* npc)
 {
     float scale = npc->accuracy * npc->enemyAccuracy;
@@ -114,7 +115,7 @@ extern "C" DECOMP_NOINLINE float GetSpreadScale_140EA2B60(NPC* npc)
     return 1.0f / (0.00001f > scale ? 0.00001f : scale);
 }
 
-// @decomp va=0x140ea3dd0 symbol=GetEnemyMemory_140EA3DD0 status=matched name=sub_140ea3dd0 subsys=ai_and_nav
+// @decomp va=0x140ea3dd0 symbol=GetEnemyMemory_140EA3DD0 status=cleaned name=GetEnemyMemory subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Memory* GetEnemyMemory_140EA3DD0(NPC* npc)
 {
     Entity* enemy = npc->methods->GetEnemy(npc);
@@ -123,7 +124,7 @@ extern "C" DECOMP_NOINLINE Memory* GetEnemyMemory_140EA3DD0(NPC* npc)
     return Lookup(npc->enemies, enemy);
 }
 
-// @decomp va=0x140ea4420 symbol=EnemySerialChanged_140EA4420 status=matched name=sub_140ea4420 subsys=ai_and_nav
+// @decomp va=0x140ea4420 symbol=EnemySerialChanged_140EA4420 status=cleaned name=EnemySerialChanged subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool EnemySerialChanged_140EA4420(NPC* npc, Entity* target)
 {
     Entity* enemy = npc->methods->GetEnemy(npc);
@@ -132,7 +133,7 @@ extern "C" DECOMP_NOINLINE bool EnemySerialChanged_140EA4420(NPC* npc, Entity* t
     return false;
 }
 
-// @decomp va=0x140ea4a20 symbol=EnemyMemoryExpired_140EA4A20 status=matched name=sub_140ea4a20 subsys=ai_and_nav
+// @decomp va=0x140ea4a20 symbol=EnemyMemoryExpired_140EA4A20 status=cleaned name=EnemyMemoryExpired subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int EnemyMemoryExpired_140EA4A20(NPC* npc, float interval)
 {
     Memory* memory = GetEnemyMemory_140EA3DD0(npc);
@@ -143,7 +144,7 @@ extern "C" DECOMP_NOINLINE int EnemyMemoryExpired_140EA4A20(NPC* npc, float inte
     return gpGlobals_14D4EC368->curtime - memory->time > interval;
 }
 
-// @decomp va=0x140ea5050 symbol=UpdateMovementActivity_140EA5050 status=matched name=sub_140ea5050 subsys=ai_and_nav
+// @decomp va=0x140ea5050 symbol=UpdateMovementActivity_140EA5050 status=cleaned name=UpdateMovementActivity subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void UpdateMovementActivity_140EA5050(NPC* npc)
 {
     Path* path = npc->navigator->path;
@@ -154,7 +155,7 @@ extern "C" DECOMP_NOINLINE void UpdateMovementActivity_140EA5050(NPC* npc)
         SetIdealActivity_140E96F40(npc, translated);
 }
 
-// @decomp va=0x140ea5420 symbol=GetEnemyCombatCharacter_140EA5420 status=matched name=sub_140ea5420 subsys=ai_and_nav
+// @decomp va=0x140ea5420 symbol=GetEnemyCombatCharacter_140EA5420 status=cleaned name=GetEnemyCombatCharacter subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE CombatCharacter* GetEnemyCombatCharacter_140EA5420(NPC* npc)
 {
     if (!npc->methods->GetEnemy(npc))

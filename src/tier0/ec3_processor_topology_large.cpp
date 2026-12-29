@@ -1,3 +1,4 @@
+// Source Engine tier0: CreateProcessorTopology implementation.
 #include "tier0/platform.h"
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -65,7 +66,7 @@ FORCEINLINE bool CanSetAffinity()
 }
 }
 
-// @decomp va=0x140464a00 symbol=CreateProcessorTopology status=matched name=sub_140464a00 subsys=engine_core
+// @decomp va=0x140464a00 symbol=CreateProcessorTopology status=cleaned name=CreateProcessorTopology subsys=engine_core
 extern "C" DECOMP_NOINLINE void CreateProcessorTopology(Topology** current, DWORD bytes)
 {
     if (*current)

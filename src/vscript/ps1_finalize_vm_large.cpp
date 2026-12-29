@@ -1,3 +1,4 @@
+// Source Engine vscript: SQVM::Finalize implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -67,7 +68,7 @@ struct VM
 extern "C" void Resize_1410A2820(void*, unsigned, const CallInfo&);
 }
 
-// @decomp va=0x14109a420 symbol=FinalizeVM_14109A420 status=matched name=SQVM::Finalize subsys=squirrel_vm
+// @decomp va=0x14109a420 symbol=FinalizeVM_14109A420 status=cleaned name=SQVM::Finalize subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void FinalizeVM_14109A420(VM* vm)
 {
     vm->lastError.Null();

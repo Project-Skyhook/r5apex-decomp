@@ -1,3 +1,4 @@
+// Source Engine gameui: CClientScriptHudElement::SetPos implementation.
 #include <stdlib.h>
 #include "tier0/platform.h"
 
@@ -28,7 +29,7 @@ extern "C" void StopAnimation_140487C80(AnimationController*, Panel*, u16, u16);
 extern "C" void Report_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x140981580 symbol=HudElement_SetPos_140981580 status=matched name=CClientScriptHudElement::SetPos subsys=hud_and_rui
+// @decomp va=0x140981580 symbol=HudElement_SetPos_140981580 status=cleaned name=CClientScriptHudElement::SetPos subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElement_SetPos_140981580(HudElement* element, int x, int y)
 {
     const int limit = 32768;

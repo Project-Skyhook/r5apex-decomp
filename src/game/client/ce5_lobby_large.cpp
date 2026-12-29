@@ -1,6 +1,10 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DisplayBalancedTeams, GetLobbyType.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Base
@@ -59,7 +63,7 @@ static __forceinline bool EngineQuery(unsigned offset)
 }
 }
 
-// @decomp va=0x14082d300 symbol=DisplayBalancedTeams_14082D300 status=matched name=sub_14082d300 subsys=client_entities
+// @decomp va=0x14082d300 symbol=DisplayBalancedTeams_14082D300 status=cleaned name=DisplayBalancedTeams subsys=client_entities
 extern "C" __declspec(noinline) bool DisplayBalancedTeams_14082D300()
 {
     if (EngineQuery(0x350))
@@ -68,7 +72,7 @@ extern "C" __declspec(noinline) bool DisplayBalancedTeams_14082D300()
     return balanced.variable->value != 0;
 }
 
-// @decomp va=0x14082d400 symbol=GetLobbyType_14082D400 status=matched name=sub_14082d400 subsys=client_entities
+// @decomp va=0x14082d400 symbol=GetLobbyType_14082D400 status=cleaned name=GetLobbyType subsys=client_entities
 extern "C" __declspec(noinline) const char* GetLobbyType_14082D400()
 {
     static ConVarRef lobby("sv_lobbyType");

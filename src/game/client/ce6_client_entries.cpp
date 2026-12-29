@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClientState_ResetEntries.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClientEntity
@@ -30,7 +34,7 @@ extern "C" void UpdateClientEntity_14061F810(ClientEntity*);
 extern "C" void ResetClientEntry_14091E100(ClientState*, int);
 }
 
-// @decomp va=0x14091d8a0 symbol=ClientState_ResetEntries status=matched name=sub_14091d8a0 subsys=client_entities
+// @decomp va=0x14091d8a0 symbol=ClientState_ResetEntries status=cleaned name=ClientState_ResetEntries subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClientState_ResetEntries(ClientState* state)
 {
     state->entity->updated = false;

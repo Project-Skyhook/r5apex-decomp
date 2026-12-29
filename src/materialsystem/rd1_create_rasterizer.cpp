@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
+// Source Engine materialsystem: CreateRasterizerState implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -47,7 +48,7 @@ extern "C" ConsoleValue* g_SlopeFallback_141F04168;
 extern "C" ConsoleValue* g_ClampFallback_141F03C68;
 }
 
-// @decomp va=0x14041a5f0 symbol=CreateRasterizerState_14041A5F0 status=matched name=sub_14041a5f0 subsys=rendering
+// @decomp va=0x14041a5f0 symbol=CreateRasterizerState_14041A5F0 status=cleaned name=CreateRasterizerState subsys=rendering
 extern "C" DECOMP_NOINLINE void* CreateRasterizerState_14041A5F0(u16 flags)
 {
     RasterizerDesc desc;

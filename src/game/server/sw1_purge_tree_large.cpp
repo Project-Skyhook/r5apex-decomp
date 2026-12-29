@@ -1,3 +1,4 @@
+// Server purge tree.
 // @decomp-ltcg
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
@@ -71,7 +72,7 @@ static DECOMP_NOINLINE Node* TreeLinks_140C915A0(TreeType*, Index index)
 
 }
 
-// @decomp va=0x140c8dd10 symbol=PurgeTree_140C8DD10 status=matched name=sub_140c8dd10 subsys=server_and_world
+// @decomp va=0x140c8dd10 symbol=PurgeTree_140C8DD10 status=cleaned name=PurgeTree subsys=server_and_world
 extern "C" DECOMP_NOINLINE void PurgeTree_140C8DD10()
 {
     FreeGlobalValues<g_Tree_142391230, TreeClear_140C8FAD0>();

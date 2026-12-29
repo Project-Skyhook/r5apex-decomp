@@ -1,3 +1,4 @@
+// Server read weapon setting.
 #include "tier0/platform.h"
 
 namespace WeaponSettings
@@ -31,7 +32,7 @@ static FORCEINLINE void ReadEnum(KeyValues* data, Field* field, u8* dest)
 }
 using namespace WeaponSettings;
 
-// @decomp va=0x140c75290 symbol=ReadWeaponSetting_140C75290 status=matched name=sub_140c75290 subsys=server_and_world
+// @decomp va=0x140c75290 symbol=ReadWeaponSetting_140C75290 status=cleaned name=ReadWeaponSetting subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ReadWeaponSetting_140C75290(
     u16 id, KeyValues* data, Field* field, u8* dest, const char* weapon)
 {

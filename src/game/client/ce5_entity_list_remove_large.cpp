@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: EntList_RemoveSlotClient.
+// ---------------------------------------------------------------------------
+
 struct HandleSlotClient
 {
     void* m_pEnt;           // +0x00
@@ -32,7 +36,7 @@ struct HandleEntVtblClient
 };
 
 
-// @decomp va=0x140801d60 symbol=EntList_RemoveSlotClient status=matched name=sub_140801d60 subsys=client_entities
+// @decomp va=0x140801d60 symbol=EntList_RemoveSlotClient status=cleaned name=EntList_RemoveSlotClient subsys=client_entities
 extern "C" DECOMP_NOINLINE void EntList_RemoveSlotClient(EntListClient* pList, s32 nSlot)
 {
     HandleSlotClient* pInfo = &pList->m_Slots[nSlot];

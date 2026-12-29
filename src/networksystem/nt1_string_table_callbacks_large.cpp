@@ -1,3 +1,4 @@
+// Source Engine networksystem: InstallStringTableCallbacks implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -95,7 +96,7 @@ extern "C" void OnModelPrecache_1402C23D0(void*, Table*, int, const char*, const
 extern "C" void OnInstanceBaseline_1401B3280(void*, Table*, int, const char*, const void*);
 }
 
-// @decomp va=0x1402c2410 symbol=InstallStringTableCallbacks_1402C2410 status=matched name=sub_1402c2410 subsys=network
+// @decomp va=0x1402c2410 symbol=InstallStringTableCallbacks_1402C2410 status=cleaned name=InstallStringTableCallbacks subsys=network
 extern "C" DECOMP_NOINLINE void InstallStringTableCallbacks_1402C2410()
 {
     const int tableCount = g_ClientStringTables->methods->Count(g_ClientStringTables);

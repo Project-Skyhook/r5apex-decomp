@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: AssignClientEntityReference.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Entity
@@ -13,7 +17,7 @@ struct Entity
 extern "C" bool CanRelease_140B18CA0(Entity*);
 }
 
-// @decomp va=0x140709540 symbol=AssignClientEntityReference status=matched name=sub_140709540 subsys=client_entities
+// @decomp va=0x140709540 symbol=AssignClientEntityReference status=cleaned name=AssignClientEntityReference subsys=client_entities
 extern "C" DECOMP_NOINLINE Entity* AssignClientEntityReference(Entity** slot, Entity* replacement)
 {
     Entity* current = *slot;

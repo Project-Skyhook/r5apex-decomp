@@ -1,3 +1,4 @@
+// Server item touch.
 namespace PickupSignals
 {
 struct Variant
@@ -47,7 +48,7 @@ extern bool CanPickup_140D66730(Entity*, Entity*);
 extern void FireEvent_140D0D600(Output*, Entity*, Entity*, float);
 extern void ClearContext_140E37010(void*);
 
-// @decomp va=0x140d66b00 symbol=ItemTouch status=matched name=sub_140d66b00 subsys=server_and_world
+// @decomp va=0x140d66b00 symbol=ItemTouch status=cleaned name=ItemTouch subsys=server_and_world
 extern "C" void ItemTouch(Entity* self, Entity* other)
 {
     using IsPlayer = bool (*)(Entity*);

@@ -1,3 +1,4 @@
+// Server AI stop actor behavior.
 #include "tier0/platform.h"
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
@@ -42,7 +43,7 @@ extern "C" void ResetTimer_140CB7110(Timer*, int, bool);
 extern "C" void ClearActorBehavior_140ED2B20(Actor*);
 }
 
-// @decomp va=0x140f0c730 symbol=StopActorBehavior_140F0C730 status=matched subsys=ai_and_nav
+// @decomp va=0x140f0c730 symbol=StopActorBehavior_140F0C730 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void StopActorBehavior_140F0C730(Behavior* behavior)
 {
     if (!behavior->active)

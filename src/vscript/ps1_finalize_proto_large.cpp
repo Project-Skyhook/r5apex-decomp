@@ -1,3 +1,4 @@
+// Source Engine vscript: SQFunctionProto::Finalize implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -57,7 +58,7 @@ struct Proto
 };
 }
 
-// @decomp va=0x141083fe0 symbol=FinalizeProto_141083FE0 status=matched name=SQFunctionProto::Finalize subsys=squirrel_vm
+// @decomp va=0x141083fe0 symbol=FinalizeProto_141083FE0 status=cleaned name=SQFunctionProto::Finalize subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void FinalizeProto_141083FE0(Proto* proto)
 {
     for (int i = 0; i < proto->functionCount; ++i)

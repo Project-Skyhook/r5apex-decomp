@@ -1,3 +1,4 @@
+// Server CEnvExplosion datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -99,7 +100,7 @@ extern "C" void Input_140D47D90();
 }
 using namespace EntityFields_140D46BE0;
 
-// @decomp va=0x140d46be0 symbol=GetEnvExplosionDataMap status=matched name=sub_140d46be0 subsys=server_and_world
+// @decomp va=0x140d46be0 symbol=GetEnvExplosionDataMap status=cleaned name=GetEnvExplosionDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetEnvExplosionDataMap(char* storage)
 {
     static Names names = { "CEnvExplosion", 13, nullptr, 0, 0, 0 };

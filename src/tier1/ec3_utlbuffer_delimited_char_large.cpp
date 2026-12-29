@@ -1,3 +1,4 @@
+// Source Engine tier1: GetDelimitedChar implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -89,7 +90,7 @@ static FORCEINLINE void Skip(Buffer* b, ptrdiff_t delta)
         b->getOverflow(b, -1);
 }
 
-// @decomp va=0x14047e520 symbol=GetDelimitedChar_14047E520 status=matched name=sub_14047e520 subsys=engine_core
+// @decomp va=0x14047e520 symbol=GetDelimitedChar_14047E520 status=cleaned name=GetDelimitedChar subsys=engine_core
 extern "C" DECOMP_NOINLINE char GetDelimitedChar_14047E520(Buffer* b, Conversion* conversion)
 {
     char c = ReadByte(b);

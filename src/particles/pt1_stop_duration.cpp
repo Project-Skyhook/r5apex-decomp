@@ -1,3 +1,4 @@
+// Source Engine particles: C_OP_StopAfterCPDuration::vfunc_14 (StopAfterCPDuration) implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -25,7 +26,7 @@ struct ParticleControlPoints
 extern "C" void StopParticleEmission_140B18DF0(ParticleControlPoints*, bool, bool, bool, bool);
 }
 
-// @decomp va=0x140add6a0 symbol=StopAfterCPDuration_140ADD6A0 status=matched name=C_OP_StopAfterCPDuration::vfunc_14 subsys=particles
+// @decomp va=0x140add6a0 symbol=StopAfterCPDuration_140ADD6A0 status=cleaned name=C_OP_StopAfterCPDuration::vfunc_14 subsys=particles
 extern "C" DECOMP_NOINLINE void StopAfterCPDuration_140ADD6A0(const StopDurationOperator* op, ParticleControlPoints* particles)
 {
     if (particles->stopped)

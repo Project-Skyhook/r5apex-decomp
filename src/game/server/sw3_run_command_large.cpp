@@ -1,3 +1,4 @@
+// Server player run command.
 namespace PlayerCommands
 {
 struct Vector
@@ -117,7 +118,7 @@ extern void Update_140BF0600(Player*, Vector*, Vector*, Vector*, float);
 }
 using namespace PlayerCommands;
 
-// @decomp va=0x140dbeb70 symbol=PlayerRunCommand status=matched name=sub_140dbeb70 subsys=server_and_world
+// @decomp va=0x140dbeb70 symbol=PlayerRunCommand status=cleaned name=PlayerRunCommand subsys=server_and_world
 extern "C" void PlayerRunCommand(Player* self, Command* cmd, void* helper)
 {
     self->touched = false;

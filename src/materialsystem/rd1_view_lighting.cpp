@@ -1,4 +1,5 @@
 // @decomp-flags /favor:AMD64
+// Source Engine materialsystem: ResetViewLighting implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -44,7 +45,7 @@ extern "C" Vector3 g_ViewLightForward_1671FB8BC;
 extern "C" Vector3 g_ViewLightOrigin_1671FB8C8;
 }
 
-// @decomp va=0x1403f98e0 symbol=ResetViewLighting_1403F98E0 status=matched name=sub_1403f98e0 subsys=rendering
+// @decomp va=0x1403f98e0 symbol=ResetViewLighting_1403F98E0 status=cleaned name=ResetViewLighting subsys=rendering
 extern "C" DECOMP_NOINLINE void ResetViewLighting_1403F98E0(ViewLighting** lighting)
 {
     if (g_ClearLightingTarget_141987F58->enabled)

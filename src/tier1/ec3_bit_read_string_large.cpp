@@ -1,3 +1,4 @@
+// Source Engine tier1: CBitRead__ReadString implementation.
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -68,7 +69,7 @@ struct BitReaderEC3
     }
 };
 
-// @decomp va=0x140479fe0 symbol=BitRead_ReadString status=matched name=CBitRead__ReadString subsys=engine_core
+// @decomp va=0x140479fe0 symbol=BitRead_ReadString status=cleaned name=CBitRead__ReadString subsys=engine_core
 extern "C" DECOMP_NOINLINE bool BitRead_ReadString(BitReaderEC3* reader, char* output, int capacity, bool, int* length)
 {
     bool truncated = false;

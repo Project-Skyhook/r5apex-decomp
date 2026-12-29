@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine engine: InitLineRay implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -34,7 +35,7 @@ struct Ray
 #pragma pack(pop)
 }
 
-// @decomp va=0x1401d1eb0 symbol=InitLineRay_1401D1EB0 status=matched name=sub_1401d1eb0 subsys=engine_core
+// @decomp va=0x1401d1eb0 symbol=InitLineRay_1401D1EB0 status=cleaned name=InitLineRay subsys=engine_core
 extern "C" DECOMP_NOINLINE void InitLineRay_1401D1EB0(Ray* ray, const Vector* start, const Vector* end)
 {
     const float x = ray->delta.x = end->x - start->x;

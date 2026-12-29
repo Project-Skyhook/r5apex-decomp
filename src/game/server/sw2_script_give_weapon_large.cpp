@@ -1,3 +1,4 @@
+// Server script give weapon.
 #include "vscript/script_instance.h"
 
 namespace
@@ -55,7 +56,7 @@ static FORCEINLINE int Count(VM* vm)
 }
 }
 
-// @decomp va=0x140cd94d0 symbol=ScriptGiveWeapon_140CD94D0 status=matched subsys=server_and_world
+// @decomp va=0x140cd94d0 symbol=ScriptGiveWeapon_140CD94D0 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE Weapon* ScriptGiveWeapon_140CD94D0(Entity* self, VM* vm, void* context)
 {
     const char* name = Name(vm, 1);

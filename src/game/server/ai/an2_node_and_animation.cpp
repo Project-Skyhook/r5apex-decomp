@@ -1,3 +1,4 @@
+// Server AI get navigation target node and select animation reset schedule.
 #include "tier0/platform.h"
 
 namespace
@@ -50,7 +51,7 @@ struct NPC
 }
 extern "C" void UpdateAnimation_140BCF0E0(NPC*, int);
 
-// @decomp va=0x140ec09f0 symbol=GetNavigationTargetNode status=matched subsys=ai_and_nav
+// @decomp va=0x140ec09f0 symbol=GetNavigationTargetNode status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Node* GetNavigationTargetNode(NPC* self)
 {
     const unsigned target = self->target;
@@ -68,7 +69,7 @@ extern "C" DECOMP_NOINLINE Node* GetNavigationTargetNode(NPC* self)
     return nullptr;
 }
 
-// @decomp va=0x140ed6770 symbol=SelectAnimationResetSchedule status=matched subsys=ai_and_nav
+// @decomp va=0x140ed6770 symbol=SelectAnimationResetSchedule status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectAnimationResetSchedule(NPC* self)
 {
     if (!(static_cast<byte>(self->conditions >> 26) & 1))

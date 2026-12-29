@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <string.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClearParticleRecords.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ParticleRecord
@@ -39,7 +43,7 @@ static ParticleAllocator* g_Allocator_14D40B538;
 extern "C" ParticleAllocator* CreateAllocator_140462930();
 }
 
-// @decomp va=0x140645320 symbol=ClearParticleRecords status=matched name=sub_140645320 subsys=client_entities
+// @decomp va=0x140645320 symbol=ClearParticleRecords status=cleaned name=ClearParticleRecords subsys=client_entities
 extern "C" int ClearParticleRecords(const char* name)
 {
     unsigned count = g_ParticleList_142348AC0.count;

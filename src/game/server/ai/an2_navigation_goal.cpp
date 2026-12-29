@@ -1,3 +1,4 @@
+// Server AI select navigation goal schedule.
 #include "tier0/platform.h"
 
 namespace
@@ -33,7 +34,7 @@ struct Globals
 }
 extern "C" Globals* g_AI_NavigationGlobals;
 
-// @decomp va=0x140edb090 symbol=SelectNavigationGoalSchedule status=matched subsys=ai_and_nav
+// @decomp va=0x140edb090 symbol=SelectNavigationGoalSchedule status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectNavigationGoalSchedule(NPC* self)
 {
     if (static_cast<byte>(self->conditions >> 27) & 1)

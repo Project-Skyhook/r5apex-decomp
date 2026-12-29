@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::SectionedListPanel::FindSectionColumn implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -35,7 +36,7 @@ __forceinline int FindSection(const SectionList* list, int id)
 }
 }
 
-// @decomp va=0x1404ea700 symbol=FindSectionColumn_1404EA700 status=matched name=vgui::SectionedListPanel::vfunc_255 subsys=vgui_and_input
+// @decomp va=0x1404ea700 symbol=FindSectionColumn_1404EA700 status=cleaned name=vgui::SectionedListPanel::FindSectionColumn subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int FindSectionColumn_1404EA700(const SectionList* list, int id, const char* name)
 {
     const int section = FindSection(list, id);

@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine game/shared: GetVortexSphereDataMap implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -87,7 +88,7 @@ extern "C" void Input_140F826D0();
 }
 using namespace EntityFields_140FBE8E0;
 
-// @decomp va=0x140fbe8e0 symbol=GetVortexSphereDataMap status=matched name=sub_140fbe8e0 subsys=weapons_and_combat
+// @decomp va=0x140fbe8e0 symbol=GetVortexSphereDataMap status=cleaned name=GetVortexSphereDataMap subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Map* GetVortexSphereDataMap(char* storage)
 {
     static Names names = { "CVortexSphere", 13, nullptr, 0, 0, 0 };

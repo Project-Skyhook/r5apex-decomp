@@ -1,3 +1,4 @@
+// Server construct script mover.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -92,7 +93,7 @@ extern "C" void* g_controllerMethods_1414DA970[];
 }
 using namespace ScriptMoverCtor;
 
-// @decomp va=0x140c21900 symbol=ConstructScriptMover_140C21900 status=matched name=sub_140c21900 subsys=server_and_world
+// @decomp va=0x140c21900 symbol=ConstructScriptMover_140C21900 status=cleaned name=ConstructScriptMover subsys=server_and_world
 extern "C" DECOMP_NOINLINE CScriptMover* ConstructScriptMover_140C21900(CScriptMover* self)
 {
     ConstructBase_140DFB330(self);

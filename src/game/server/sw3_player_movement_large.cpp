@@ -1,3 +1,4 @@
+// Server ?movement@lag compensation@@qeaa?au vector@lag history@@peau player@3@@z.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 namespace LagHistory
@@ -28,7 +29,7 @@ extern float g_Time_14D4ED1E8;
 using namespace LagHistory;
 struct LagCompensation { Vector Movement(Player* p); };
 
-// @decomp va=0x140de4bd0 symbol=?Movement@LagCompensation@@QEAA?AUVector@LagHistory@@PEAUPlayer@3@@Z status=matched name=sub_140de4bd0 subsys=server_and_world
+// @decomp va=0x140de4bd0 symbol=?Movement@LagCompensation@@QEAA?AUVector@LagHistory@@PEAUPlayer@3@@Z status=cleaned name=?Movement@LagCompensation@@QEAA?AUVector@LagHistory@@PEAUPlayer@3@@Z subsys=server_and_world
 Vector LagCompensation::Movement(Player* p)
 {
     float time = p->cmd->time + g_Offset_1427B6DB8->ticks * gpGlobals_14D4EC368->interval;

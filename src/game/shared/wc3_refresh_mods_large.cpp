@@ -1,3 +1,4 @@
+// Source Engine game/shared: RefreshWeaponMods implementation.
 #include "tier0/platform.h"
 
 extern "C" int* g_Globals_14D4EC368;
@@ -5,7 +6,7 @@ extern "C" void ResetMods_1410105E0(byte*);
 extern "C" bool ApplyMods_140C76CE0(u32, void*, byte*, bool, bool, int);
 extern "C" void Rebuild_14101B2D0(byte*);
 
-// @decomp va=0x14101b6b0 symbol=RefreshWeaponMods_14101B6B0 status=matched name=sub_14101b6b0 subsys=weapons_and_combat
+// @decomp va=0x14101b6b0 symbol=RefreshWeaponMods_14101B6B0 status=cleaned name=RefreshWeaponMods subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool RefreshWeaponMods_14101B6B0(byte* weapon)
 {
     ResetMods_1410105E0(weapon);

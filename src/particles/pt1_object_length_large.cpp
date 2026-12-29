@@ -1,3 +1,4 @@
+// Source Engine particles: ObjectLength implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -25,7 +26,7 @@ static FORCEINLINE int Length(VM* vm, const Value& v)
 }
 }
 
-// @decomp va=0x140b1f360 symbol=ObjectLength_140B1F360 status=matched name=sub_140b1f360 subsys=particles
+// @decomp va=0x140b1f360 symbol=ObjectLength_140B1F360 status=cleaned name=ObjectLength subsys=particles
 extern "C" DECOMP_NOINLINE int ObjectLength_140B1F360(VM* vm)
 {
     int length = Length(vm, vm->args[0]);

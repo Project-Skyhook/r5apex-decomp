@@ -1,3 +1,4 @@
+// Source Engine game/shared: ScriptWeaponOwnerFlag implementation.
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;
 #include <intrin.h>
@@ -28,7 +29,7 @@ static FORCEINLINE Entity* Resolve(u32 handle)
     return nullptr;
 }
 
-// @decomp va=0x1410271e0 symbol=ScriptWeaponOwnerFlag_1410271E0 status=matched name=sub_1410271e0 subsys=weapons_and_combat
+// @decomp va=0x1410271e0 symbol=ScriptWeaponOwnerFlag_1410271E0 status=cleaned name=ScriptWeaponOwnerFlag subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptWeaponOwnerFlag_1410271E0(VM* vm)
 {
     void* receiver;

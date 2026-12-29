@@ -1,3 +1,4 @@
+// Source Engine vscript: Return implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -60,7 +61,7 @@ extern "C" void Assign_140B1D2D0(Object&, const Object&);
 extern "C" void ClearStack_141098D60(VM*, int);
 }
 
-// @decomp va=0x14109bfc0 symbol=Return_14109BFC0 status=matched name=sub_14109BFC0 subsys=squirrel_vm
+// @decomp va=0x14109bfc0 symbol=Return_14109BFC0 status=cleaned name=Return subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE int Return_14109BFC0(VM* vm, int arg, int index, Object& result)
 {
     Object* frame = vm->frame;

@@ -1,3 +1,4 @@
+// Server AI can shoot cover and check ground speed.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -78,7 +79,7 @@ extern "C" Globals* gpGlobals_14D4EC368;
 extern "C" float LastTime_140EA47B0(NPC*);
 }
 
-// @decomp va=0x140e8f650 symbol=CanShootCover_140E8F650 status=matched name=sub_140e8f650 subsys=ai_and_nav
+// @decomp va=0x140e8f650 symbol=CanShootCover_140E8F650 status=cleaned name=CanShootCover subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CanShootCover_140E8F650(NPC* npc, bool force)
 {
     float duration = g_Settings_165E4B850[npc->settings].coverTime;
@@ -99,7 +100,7 @@ extern "C" DECOMP_NOINLINE bool CanShootCover_140E8F650(NPC* npc, bool force)
     }
 }
 
-// @decomp va=0x140e8fc40 symbol=CheckGroundSpeed_140E8FC40 status=matched name=sub_140e8fc40 subsys=ai_and_nav
+// @decomp va=0x140e8fc40 symbol=CheckGroundSpeed_140E8FC40 status=cleaned name=CheckGroundSpeed subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CheckGroundSpeed_140E8FC40(NPC* npc)
 {
     if (npc->navigator->type != 0)

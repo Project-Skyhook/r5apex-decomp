@@ -1,3 +1,4 @@
+// Server send init dt portal non local player exclusive.
 // @decomp-ltcg
 // @decomp-remove-flag /GT
 // @decomp-flags /GA
@@ -188,7 +189,7 @@ extern "C" Table SendTable_1427ACAF0;
 }
 using namespace Send_DT_PortalNonLocalPlayerExclusive;
 
-// @decomp va=0x140dcf130 symbol=SendInit_DT_PortalNonLocalPlayerExclusive status=matched name=sub_140dcf130 subsys=server_and_world
+// @decomp va=0x140dcf130 symbol=SendInit_DT_PortalNonLocalPlayerExclusive status=cleaned name=SendInit_DT_PortalNonLocalPlayerExclusive subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_PortalNonLocalPlayerExclusive()
 {
     static Property props[] = {

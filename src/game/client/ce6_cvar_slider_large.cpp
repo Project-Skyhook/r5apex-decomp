@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CvarSlider_Init.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 using Factory = void* (*)();
@@ -97,7 +101,7 @@ static bool g_AnimationsRegistered_1696E97B6;
 static bool g_VariablesRegistered_1696E97B4;
 }
 
-// @decomp va=0x140922690 symbol=CvarSlider_Init_140922690 status=matched name=sub_140922690 subsys=client_entities
+// @decomp va=0x140922690 symbol=CvarSlider_Init_140922690 status=cleaned name=CvarSlider_Init subsys=client_entities
 extern "C" DECOMP_NOINLINE Slider* CvarSlider_Init_140922690(Slider* self)
 {
     Slider_Init_1404EC620(self, nullptr, nullptr);

@@ -1,3 +1,4 @@
+// Server CBaseEntity helper: set usable by group.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include <intrin.h>
@@ -209,7 +210,7 @@ static FORCEINLINE void SetMask(Entity* self, unsigned mask)
 }
 }
 
-// @decomp va=0x140d07dc0 symbol=SetUsableByGroup_140D07DC0 status=matched name=CBaseEntity::SetUsableByGroup subsys=server_and_world
+// @decomp va=0x140d07dc0 symbol=SetUsableByGroup_140D07DC0 status=cleaned name=CBaseEntity::SetUsableByGroup subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetUsableByGroup_140D07DC0(Entity* self, const char* groups)
 {
     unsigned previous = self->mask;

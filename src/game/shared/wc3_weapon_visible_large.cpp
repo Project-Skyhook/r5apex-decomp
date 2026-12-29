@@ -1,3 +1,4 @@
+// Source Engine game/shared: SetWeaponVisible implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -78,7 +79,7 @@ static FORCEINLINE Entity* ViewModel(Entity* weapon)
     return nullptr;
 }
 
-// @decomp va=0x141013a90 symbol=SetWeaponVisible_141013A90 status=matched name=sub_141013a90 subsys=weapons_and_combat
+// @decomp va=0x141013a90 symbol=SetWeaponVisible_141013A90 status=cleaned name=SetWeaponVisible subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetWeaponVisible_141013A90(Entity* weapon, bool visible)
 {
     Entity* view = ViewModel(weapon);

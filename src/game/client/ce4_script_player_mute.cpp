@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Script_MutePlayer, Script_MuteUser.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Player
@@ -62,7 +66,7 @@ static FORCEINLINE bool PlayMuteFeedback(Player* player)
 }
 }
 
-// @decomp va=0x1407727c0 symbol=Script_MutePlayer_1407727C0 status=matched name=sub_1407727c0 subsys=client_entities
+// @decomp va=0x1407727c0 symbol=Script_MutePlayer_1407727C0 status=cleaned name=Script_MutePlayer subsys=client_entities
 extern "C" DECOMP_NOINLINE bool Script_MutePlayer_1407727C0(PlayerView* view)
 {
     Player* player;
@@ -76,7 +80,7 @@ extern "C" DECOMP_NOINLINE bool Script_MutePlayer_1407727C0(PlayerView* view)
     return true;
 }
 
-// @decomp va=0x1407728c0 symbol=Script_MuteUser_1407728C0 status=matched name=sub_1407728c0 subsys=client_entities
+// @decomp va=0x1407728c0 symbol=Script_MuteUser_1407728C0 status=cleaned name=Script_MuteUser subsys=client_entities
 extern "C" DECOMP_NOINLINE bool Script_MuteUser_1407728C0(PlayerView* view)
 {
     Player* player;

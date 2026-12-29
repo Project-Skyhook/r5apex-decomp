@@ -1,3 +1,4 @@
+// Source Engine vphysics: DestroySolidBuilder implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -106,7 +107,7 @@ struct Builder
 };
 }
 
-// @decomp va=0x140557510 symbol=DestroySolidBuilder_140557510 status=matched name=sub_140557510 subsys=physics
+// @decomp va=0x140557510 symbol=DestroySolidBuilder_140557510 status=cleaned name=DestroySolidBuilder subsys=physics
 extern "C" DECOMP_NOINLINE void DestroySolidBuilder_140557510(Builder* self)
 {
     for (int i = self->result->last; i >= 0; --i)

@@ -1,3 +1,4 @@
+// Server AI CAI_BaseNPC datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -108,7 +109,7 @@ extern "C" Map g_Map_14172BAE0;
 }
 using namespace BaseNPCData;
 
-// @decomp va=0x140ea5940 symbol=GetBaseNPCDataMap status=matched name=sub_140ea5940 subsys=ai_and_nav
+// @decomp va=0x140ea5940 symbol=GetBaseNPCDataMap status=cleaned name=GetBaseNPCDataMap subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Map* GetBaseNPCDataMap(void* entity)
 {
     static Names names("CAI_BaseNPC");

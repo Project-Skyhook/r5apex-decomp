@@ -1,3 +1,4 @@
+// Server AI init navigation cache.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ extern "C" void InitNavigationStorageData_1401B4DE0(void*);
 extern "C" void* ClearNavigationData_14119FFD0(void*, int, size_t);
 }
 
-// @decomp va=0x140f0d4a0 symbol=InitNavigationCache_140F0D4A0 status=matched subsys=ai_and_nav
+// @decomp va=0x140f0d4a0 symbol=InitNavigationCache_140F0D4A0 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE NavigationCache* InitNavigationCache_140F0D4A0(NavigationCache* cache)
 {
     if (!g_pMemAlloc_14D40B538)

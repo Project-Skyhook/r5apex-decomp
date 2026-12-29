@@ -1,3 +1,4 @@
+// Source Engine tier1: DestroyResource implementation.
 #include "tier0/platform.h"
 
 struct IMemAlloc_EC3
@@ -72,7 +73,7 @@ extern "C" byte g_ResourceTable_14136BE00[];
 extern "C" byte g_SubTable_14136BBB0[];
 extern "C" byte g_BaseTable_14136BB38[];
 
-// @decomp va=0x14046fbf0 symbol=DestroyResource_14046FBF0 status=matched name=sub_14046fbf0 subsys=engine_core
+// @decomp va=0x14046fbf0 symbol=DestroyResource_14046FBF0 status=cleaned name=DestroyResource subsys=engine_core
 extern "C" DECOMP_NOINLINE void DestroyResource_14046FBF0(Resource* self)
 {
     self->vtable = g_ResourceTable_14136BE00;

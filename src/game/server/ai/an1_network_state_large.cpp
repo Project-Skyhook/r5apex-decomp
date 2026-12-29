@@ -1,3 +1,4 @@
+// Server AI set AI network flag, save script anim state, set activity sequence, and related helpers.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -77,7 +78,7 @@ extern "C" void ResetSequence_140B488B0(NPC*, int);
 extern "C" void Error_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x140e813c0 symbol=SetAINetworkFlag_140E813C0 status=matched name=sub_140e813c0 subsys=ai_and_nav
+// @decomp va=0x140e813c0 symbol=SetAINetworkFlag_140E813C0 status=cleaned name=SetAINetworkFlag subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetAINetworkFlag_140E813C0(NPC* npc, unsigned mask, bool enabled)
 {
     if (enabled)
@@ -86,7 +87,7 @@ extern "C" DECOMP_NOINLINE void SetAINetworkFlag_140E813C0(NPC* npc, unsigned ma
         npc->Set(npc->networkFlags, npc->networkFlags & ~mask);
 }
 
-// @decomp va=0x140eb9370 symbol=SaveScriptAnimState_140EB9370 status=matched name=shared_vfunc_eb9370 subsys=ai_and_nav
+// @decomp va=0x140eb9370 symbol=SaveScriptAnimState_140EB9370 status=cleaned name=SaveScriptAnimState subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SaveScriptAnimState_140EB9370(NPC* npc)
 {
     npc->savedCollisionGroup = npc->collisionGroup;
@@ -94,7 +95,7 @@ extern "C" DECOMP_NOINLINE void SaveScriptAnimState_140EB9370(NPC* npc)
     npc->Set(npc->networkFlags, npc->networkFlags | 0x100u);
 }
 
-// @decomp va=0x140e975d0 symbol=SetActivitySequence_140E975D0 status=matched name=sub_140e975d0 subsys=ai_and_nav
+// @decomp va=0x140e975d0 symbol=SetActivitySequence_140E975D0 status=cleaned name=SetActivitySequence subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetActivitySequence_140E975D0(NPC* npc, int sequence)
 {
     if (sequence > -1)
@@ -114,7 +115,7 @@ extern "C" DECOMP_NOINLINE void SetActivitySequence_140E975D0(NPC* npc, int sequ
         ResetSequence_140B488B0(npc, 0);
 }
 
-// @decomp va=0x140e99940 symbol=ExtendDeadline_140E99940 status=matched name=sub_140e99940 subsys=ai_and_nav
+// @decomp va=0x140e99940 symbol=ExtendDeadline_140E99940 status=cleaned name=ExtendDeadline subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ExtendDeadline_140E99940(NPC* npc, float duration)
 {
     Globals* clock = gpGlobals_14D4EC368;

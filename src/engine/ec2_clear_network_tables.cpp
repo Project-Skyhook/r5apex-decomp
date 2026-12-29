@@ -1,3 +1,4 @@
+// Source Engine engine: CNetworkStringTableContainer::RemoveAllTables implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -19,7 +20,7 @@ struct TableContainer
 };
 }
 
-// @decomp va=0x14025ee00 symbol=RemoveAllStringTables_14025EE00 status=matched name=CNetworkStringTableContainer::RemoveAllTables subsys=engine_core
+// @decomp va=0x14025ee00 symbol=RemoveAllStringTables_14025EE00 status=cleaned name=CNetworkStringTableContainer::RemoveAllTables subsys=engine_core
 extern "C" DECOMP_NOINLINE void RemoveAllStringTables_14025EE00(TableContainer* container)
 {
     while (container->count > 0)

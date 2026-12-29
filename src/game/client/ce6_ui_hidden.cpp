@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CGameUI::OnGameUIHidden.
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Shape;
 struct GameUI;
@@ -111,7 +115,7 @@ static FORCEINLINE KeyValues* CreateMessage(const char* name, uint64 empty) {
 }
 }
 
-// @decomp va=0x140923e70 symbol=GameUI_OnGameUIHidden status=matched name=CGameUI::OnGameUIHidden subsys=client_entities
+// @decomp va=0x140923e70 symbol=GameUI_OnGameUIHidden status=cleaned name=CGameUI::OnGameUIHidden subsys=client_entities
 extern "C" void GameUI_OnGameUIHidden(ClientState* client) {
     GameUI* ui = g_pGameUI_14D4DCFE8;
     const uint8 previous = client->state;

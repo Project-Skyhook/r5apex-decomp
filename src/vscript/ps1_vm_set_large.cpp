@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine vscript: SQVM::Set implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -138,7 +139,7 @@ static FORCEINLINE bool SetArray(Array* array, int i, const Object& value)
 }
 }
 
-// @decomp va=0x1410a1c90 symbol=Set_1410A1C90 status=matched name=SQVM::Set subsys=squirrel_vm
+// @decomp va=0x1410a1c90 symbol=Set_1410A1C90 status=cleaned name=SQVM::Set subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Set_1410A1C90(VM* vm, const Object& self, const Object& key, const Object& value, bool fallback)
 {
     switch (self.type)

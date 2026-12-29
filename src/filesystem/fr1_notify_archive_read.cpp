@@ -1,3 +1,4 @@
+// Source Engine filesystem: NotifyArchiveRead implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -16,7 +17,7 @@ extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(void*);
 extern "C" __declspec(dllimport) void WakeConditionVariable(void*);
 }
 
-// @decomp va=0x1403988d0 symbol=NotifyArchiveRead_1403988D0 status=matched name=sub_1403988d0 subsys=files_and_rpak
+// @decomp va=0x1403988d0 symbol=NotifyArchiveRead_1403988D0 status=cleaned name=NotifyArchiveRead subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void NotifyArchiveRead_1403988D0(ReadRequest* request, bool pending)
 {
     bool signal = false;

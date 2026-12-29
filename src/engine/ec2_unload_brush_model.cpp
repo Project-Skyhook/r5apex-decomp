@@ -1,3 +1,4 @@
+// Source Engine engine: UnloadBrushModel implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -28,7 +29,7 @@ struct ModelLoader
 };
 }
 
-// @decomp va=0x140255fc0 symbol=UnloadBrushModel_140255FC0 status=matched name=sub_140255fc0 subsys=engine_core
+// @decomp va=0x140255fc0 symbol=UnloadBrushModel_140255FC0 status=cleaned name=UnloadBrushModel subsys=engine_core
 extern "C" DECOMP_NOINLINE void UnloadBrushModel_140255FC0(ModelLoader* loader, Model* model)
 {
     if (model->flags & 4)

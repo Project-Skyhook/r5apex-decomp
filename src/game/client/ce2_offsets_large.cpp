@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Player_AddOffsets.
+// ---------------------------------------------------------------------------
+
 struct PlayerOffsetVector
 {
     float x, y, z;
@@ -18,7 +22,7 @@ struct PlayerOffsets
     PlayerOffsetVector rotation;
 };
 
-// @decomp va=0x14067c150 symbol=Player_AddOffsets status=matched name=sub_14067c150 subsys=client_entities
+// @decomp va=0x14067c150 symbol=Player_AddOffsets status=cleaned name=Player_AddOffsets subsys=client_entities
 extern "C" void Player_AddOffsets(PlayerOffsets* self, const PlayerOffsetVector& translation, const PlayerOffsetVector& rotation)
 {
     self->translation += translation;

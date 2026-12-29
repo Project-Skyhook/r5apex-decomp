@@ -4,6 +4,10 @@
 #include <cstring>
 #include <new>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClientSortRecord::ElemB0::ElemB0.
+// ---------------------------------------------------------------------------
+
 namespace ClientSortRecord
 {
 
@@ -59,7 +63,7 @@ struct ElemB0
 };
 static_assert(sizeof(ElemB0) == 0xB0, "ElemB0 must be 0xB0 bytes");
 
-// @decomp va=0x1407b6610 symbol=??0ElemB0@ClientSortRecord@@QEAA@AEBU01@@Z status=matched name=sub_1407b6610 subsys=client_entities
+// @decomp va=0x1407b6610 symbol=??0ElemB0@ClientSortRecord@@QEAA@AEBU01@@Z status=cleaned name=ClientSortRecord::ElemB0::ElemB0 subsys=client_entities
 DECOMP_NOINLINE ElemB0::ElemB0(const ElemB0& o)
 {
     f00 = o.f00;

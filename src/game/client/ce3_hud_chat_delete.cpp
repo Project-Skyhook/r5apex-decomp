@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CBaseHudChat::vfunc_37 (DeleteHudChat).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct HudChat
@@ -17,7 +21,7 @@ extern "C" void DestroyEditablePanel_14049E930(HudChat*);
 extern "C" void SizedDelete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x1406f31c0 symbol=DeleteHudChat status=matched name=CBaseHudChat::vfunc_37 subsys=client_entities
+// @decomp va=0x1406f31c0 symbol=DeleteHudChat status=cleaned name=CBaseHudChat::vfunc_37 subsys=client_entities
 extern "C" DECOMP_NOINLINE HudChat* DeleteHudChat(HudChat* chat, unsigned flags)
 {
     chat->methods = &g_HudChatMethods_1413EED80;

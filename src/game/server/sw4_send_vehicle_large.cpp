@@ -1,3 +1,4 @@
+// Server send init dt player vehicle.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -196,7 +197,7 @@ extern "C" Table SendTable_1427A8FE0;
 }
 using namespace Send_DT_PlayerVehicle;
 
-// @decomp va=0x140e3a300 symbol=SendInit_DT_PlayerVehicle status=matched name=sub_140e3a300 subsys=server_and_world
+// @decomp va=0x140e3a300 symbol=SendInit_DT_PlayerVehicle status=cleaned name=SendInit_DT_PlayerVehicle subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_PlayerVehicle()
 {
     static Property props[] = {

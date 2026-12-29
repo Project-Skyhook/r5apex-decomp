@@ -1,3 +1,4 @@
+// Source Engine game/shared: ScriptStringIndexInstance, ScriptInstanceVector, and ScriptInstanceVectorPair helpers.
 #include "vscript/script_instance.h"
 
 namespace
@@ -30,7 +31,7 @@ FORCEINLINE int ApplyVectorWithNumbers(VM* vm, Method method)
 }
 }
 
-// @decomp va=0x1409c2c50 symbol=ScriptStringIndexInstance_1409C2C50 status=matched name=sub_1409c2c50 subsys=weapons_and_combat
+// @decomp va=0x1409c2c50 symbol=ScriptStringIndexInstance_1409C2C50 status=cleaned name=ScriptStringIndexInstance subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptStringIndexInstance_1409C2C50(VM* vm)
 {
     void* object;
@@ -44,7 +45,7 @@ extern "C" DECOMP_NOINLINE int ScriptStringIndexInstance_1409C2C50(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140a1c0b0 symbol=ScriptInstanceVector_140A1C0B0 status=matched name=sub_140a1c0b0 subsys=weapons_and_combat
+// @decomp va=0x140a1c0b0 symbol=ScriptInstanceVector_140A1C0B0 status=cleaned name=ScriptInstanceVector subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptInstanceVector_140A1C0B0(VM* vm)
 {
     void* object;
@@ -57,13 +58,13 @@ extern "C" DECOMP_NOINLINE int ScriptInstanceVector_140A1C0B0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x1409c0410 symbol=ScriptInstanceVectorPair_1409C0410 status=matched name=sub_1409c0410 subsys=weapons_and_combat
+// @decomp va=0x1409c0410 symbol=ScriptInstanceVectorPair_1409C0410 status=cleaned name=ScriptInstanceVectorPair subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptInstanceVectorPair_1409C0410(VM* vm)
 {
     return ApplyVectorWithNumbers(vm, ApplyInstanceVectorPair_140983D40);
 }
 
-// @decomp va=0x1409c04d0 symbol=ScriptInstanceVectorPair_1409C04D0 status=matched name=sub_1409c04d0 subsys=weapons_and_combat
+// @decomp va=0x1409c04d0 symbol=ScriptInstanceVectorPair_1409C04D0 status=cleaned name=ScriptInstanceVectorPair subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int ScriptInstanceVectorPair_1409C04D0(VM* vm)
 {
     return ApplyVectorWithNumbers(vm, ApplyInstanceVectorPair_140983CB0);

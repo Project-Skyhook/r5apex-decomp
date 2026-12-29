@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::vfunc_11 (IsFileWritable) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -68,7 +69,7 @@ extern "C" char g_PathSymbols_1635A3C10;
 extern "C" const char* String_14033D690(void*, const u16*);
 extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 
-// @decomp va=0x1403885a0 symbol=IsFileWritable_1403885A0 status=matched name=CBaseFileSystem::vfunc_11 subsys=files_and_rpak
+// @decomp va=0x1403885a0 symbol=IsFileWritable_1403885A0 status=cleaned name=CBaseFileSystem::vfunc_11 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool IsFileWritable_1403885A0(byte* base, FileNameParameter input, const char* pathID)
 {
     FileStat stat;

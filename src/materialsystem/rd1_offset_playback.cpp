@@ -1,3 +1,4 @@
+// Source Engine materialsystem: ExecutePacket implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -14,7 +15,7 @@ struct Packet
 };
 }
 
-// @decomp va=0x1403cbd30 symbol=ExecutePacket_1403CBD30 status=matched name=sub_1403cbd30 subsys=rendering
+// @decomp va=0x1403cbd30 symbol=ExecutePacket_1403CBD30 status=cleaned name=ExecutePacket subsys=rendering
 extern "C" DECOMP_NOINLINE u8* ExecutePacket_1403CBD30(u8* input)
 {
     auto* packet = reinterpret_cast<Packet*>(input + (-static_cast<u32>(reinterpret_cast<uintptr_t>(input)) & 7));

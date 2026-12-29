@@ -1,3 +1,4 @@
+// Server set collision value.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -50,21 +51,21 @@ static FORCEINLINE void Set(float* field, float value)
 }
 using namespace CollisionFloat;
 
-// @decomp va=0x140def050 symbol=SetCollisionValue_140DEF050 status=matched name=sub_140def050 subsys=server_and_world
+// @decomp va=0x140def050 symbol=SetCollisionValue_140DEF050 status=cleaned name=SetCollisionValue subsys=server_and_world
 extern "C" void SetCollisionValue_140DEF050(Entity* self, float value)
 {
     Set<0x908, 0xd10>(&self->values[0], value);
     Update(&self->collision);
 }
 
-// @decomp va=0x140def0d0 symbol=SetCollisionValue_140DEF0D0 status=matched name=sub_140def0d0 subsys=server_and_world
+// @decomp va=0x140def0d0 symbol=SetCollisionValue_140DEF0D0 status=cleaned name=SetCollisionValue subsys=server_and_world
 extern "C" void SetCollisionValue_140DEF0D0(Entity* self, float value)
 {
     Set<0x920, 0xd14>(&self->values[1], value);
     Update(&self->collision);
 }
 
-// @decomp va=0x140def150 symbol=SetCollisionValue_140DEF150 status=matched name=sub_140def150 subsys=server_and_world
+// @decomp va=0x140def150 symbol=SetCollisionValue_140DEF150 status=cleaned name=SetCollisionValue subsys=server_and_world
 extern "C" void SetCollisionValue_140DEF150(Entity* self, float value)
 {
     Set<0x938, 0xd18>(&self->values[2], value);

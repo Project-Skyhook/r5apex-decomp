@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_GameMovement::ProcessMovement.
+// ---------------------------------------------------------------------------
+
 namespace ClientMovement
 {
 struct Vector
@@ -55,7 +59,7 @@ extern "C" void CalcAbsolutePosition_14061F810(Player*);
 extern "C" float GetMaxSpeed_140804AF0(Player*);
 extern "C" void PlayerMove_1408221B0(GameMovement*);
 
-// @decomp va=0x140805ee0 symbol=ProcessMovement_140805EE0 status=matched name=C_GameMovement::ProcessMovement subsys=client_entities
+// @decomp va=0x140805ee0 symbol=ProcessMovement_140805EE0 status=cleaned name=C_GameMovement::ProcessMovement subsys=client_entities
 extern "C" DECOMP_NOINLINE void ProcessMovement_140805EE0(GameMovement* self, Player* player, MoveData* mv)
 {
     if (g_Engine_14D415040->methods->skipMovement(g_Engine_14D415040))

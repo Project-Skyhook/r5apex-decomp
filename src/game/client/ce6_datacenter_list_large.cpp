@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DatacenterListPanel_Create.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 using Factory = void* (*)();
@@ -87,7 +91,7 @@ static bool g_AnimationsRegistered_1696E9B5B;
 static bool g_VariablesRegistered_1696E9B84;
 }
 
-// @decomp va=0x14092dae0 symbol=DatacenterListPanel_Create_14092DAE0 status=matched name=sub_14092dae0 subsys=client_entities
+// @decomp va=0x14092dae0 symbol=DatacenterListPanel_Create_14092DAE0 status=cleaned name=DatacenterListPanel_Create subsys=client_entities
 extern "C" DECOMP_NOINLINE Panel* DatacenterListPanel_Create_14092DAE0()
 {
     if (!g_Allocator_14D40B538)

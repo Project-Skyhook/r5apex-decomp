@@ -1,3 +1,4 @@
+// Server AI has navigation object.
 #include "tier0/platform.h"
 
 namespace
@@ -18,7 +19,7 @@ extern "C" void* FindNavigationObject_140B54880(Actor*);
 
 }
 
-// @decomp va=0x140f0b530 symbol=HasNavigationObject_140F0B530 status=matched subsys=ai_and_nav
+// @decomp va=0x140f0b530 symbol=HasNavigationObject_140F0B530 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool HasNavigationObject_140F0B530(Navigation* navigation)
 {
     Actor* actor = navigation->actor;

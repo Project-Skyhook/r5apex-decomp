@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <string.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CompleteCaptionEmitCommand.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct CaptionTable
@@ -46,7 +50,7 @@ static DECOMP_FORCEINLINE bool CaptionPrefixMatches(const char* name, const char
 }
 }
 
-// @decomp va=0x1406f9d70 symbol=CompleteCaptionEmitCommand status=matched name=sub_1406f9d70 subsys=client_entities
+// @decomp va=0x1406f9d70 symbol=CompleteCaptionEmitCommand status=cleaned name=CompleteCaptionEmitCommand subsys=client_entities
 extern "C" DECOMP_NOINLINE int CompleteCaptionEmitCommand(const char* query, char (*commands)[128])
 {
     int count = 0;

@@ -1,3 +1,4 @@
+// Source Engine materialsystem: ExpectedToken implementation.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -45,7 +46,7 @@ extern "C" void Format_140330E00(char*, const char*, ...);
 extern "C" void Format_1403F4910(char*, const char*, ...);
 }
 
-// @decomp va=0x140444710 symbol=ExpectedToken_140444710 status=matched name=sub_140444710 subsys=rendering
+// @decomp va=0x140444710 symbol=ExpectedToken_140444710 status=cleaned name=ExpectedToken subsys=rendering
 extern "C" DECOMP_NOINLINE bool ExpectedToken_140444710(Input* input, const char* expected)
 {
     char message[1024], found[64];

@@ -1,3 +1,4 @@
+// Server set local transform.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -44,7 +45,7 @@ static DECOMP_NOINLINE bool Valid_1401F9060(const Vector* pos)
     return Finite(pos->x) && Finite(pos->y) && Finite(pos->z);
 }
 
-// @decomp va=0x140d02400 symbol=SetLocalTransform_140D02400 status=matched name=sub_140d02400 subsys=server_and_world
+// @decomp va=0x140d02400 symbol=SetLocalTransform_140D02400 status=cleaned name=SetLocalTransform subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetLocalTransform_140D02400(u8* entity, const Vector* position, const Vector* value)
 {
     if (!Valid_1401F9060(position))

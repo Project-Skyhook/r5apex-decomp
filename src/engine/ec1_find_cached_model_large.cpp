@@ -1,3 +1,4 @@
+// Source Engine engine: CMDLCache__FindCachedMDL implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -29,7 +30,7 @@ struct Guard
 };
 }
 
-// @decomp va=0x1401e7670 symbol=FindCachedMDL_1401E7670 status=matched name=CMDLCache__FindCachedMDL subsys=engine_core
+// @decomp va=0x1401e7670 symbol=FindCachedMDL_1401E7670 status=cleaned name=CMDLCache__FindCachedMDL subsys=engine_core
 extern "C" DECOMP_NOINLINE void FindCachedMDL_1401E7670(void* cache, Entry* entry, ModelRef* ref)
 {
     if (!ref)

@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <math.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CSineProxy::vfunc_0 (InitSineProxy), CSineProxy::vfunc_1 (BindSineProxy).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Material;
@@ -34,7 +38,7 @@ extern "C" bool InitResultVar_1406E7910(void*, Material*, KeyValues*);
 extern "C" unsigned char InitMaterialParam_1406E74C0(MaterialParam*, Material*, KeyValues*, const char*, bool, float);
 }
 
-// @decomp va=0x140707e30 symbol=InitSineProxy status=matched name=CSineProxy::vfunc_0 subsys=client_entities
+// @decomp va=0x140707e30 symbol=InitSineProxy status=cleaned name=CSineProxy::vfunc_0 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool InitSineProxy(SineProxy* proxy, Material* material, KeyValues* config)
 {
     if (!InitResultVar_1406E7910(proxy, material, config))
@@ -49,7 +53,7 @@ extern "C" DECOMP_NOINLINE bool InitSineProxy(SineProxy* proxy, Material* materi
     return InitMaterialParam_1406E74C0(&proxy->timeOffset, material, config, "timeOffset", true, 0.0f) != 0;
 }
 
-// @decomp va=0x140707f20 symbol=BindSineProxy status=matched name=CSineProxy::vfunc_1 subsys=client_entities
+// @decomp va=0x140707f20 symbol=BindSineProxy status=cleaned name=CSineProxy::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void BindSineProxy(SineProxy* proxy)
 {
     const float offset = ReadMaterialParam_1406E76A0(&proxy->timeOffset);

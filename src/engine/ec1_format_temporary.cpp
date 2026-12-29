@@ -1,3 +1,4 @@
+// Source Engine engine: FormatTemporaryString and CEngineClient::FormatTemporaryClientString helpers.
 #include "tier0/platform.h"
 #include <stdarg.h>
 
@@ -11,7 +12,7 @@ static FORCEINLINE int FormatTemporary(const char* message, va_list arguments)
     return Vsnprintf_1411ABF48(options, buffer, sizeof(buffer), message, nullptr, arguments);
 }
 
-// @decomp va=0x1402159a0 symbol=FormatTemporaryString_1402159A0 status=matched name=sub_1402159a0 subsys=engine_core
+// @decomp va=0x1402159a0 symbol=FormatTemporaryString_1402159A0 status=cleaned name=FormatTemporaryString subsys=engine_core
 extern "C" DECOMP_NOINLINE int FormatTemporaryString_1402159A0(const char* format, ...)
 {
     const char* message = format;
@@ -25,7 +26,7 @@ extern "C" DECOMP_NOINLINE int FormatTemporaryString_1402159A0(const char* forma
     return count;
 }
 
-// @decomp va=0x1402044d0 symbol=FormatTemporaryClientString_1402044D0 status=matched name=CEngineClient::vfunc_202 subsys=engine_core
+// @decomp va=0x1402044d0 symbol=FormatTemporaryClientString_1402044D0 status=cleaned name=CEngineClient::FormatTemporaryClientString subsys=engine_core
 extern "C" DECOMP_NOINLINE int FormatTemporaryClientString_1402044D0(void*, uintptr_t, const char* format, ...)
 {
     const char* message = format;

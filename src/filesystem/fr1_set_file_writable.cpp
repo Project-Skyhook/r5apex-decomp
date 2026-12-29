@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::vfunc_12 (SetFileWritable) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -56,7 +57,7 @@ extern "C" char g_PathSymbols_1635A3C10;
 extern "C" const char* String_14033D690(void*, const u16*);
 extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 
-// @decomp va=0x1403887a0 symbol=SetFileWritable_1403887A0 status=matched name=CBaseFileSystem::vfunc_12 subsys=files_and_rpak
+// @decomp va=0x1403887a0 symbol=SetFileWritable_1403887A0 status=cleaned name=CBaseFileSystem::vfunc_12 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool SetFileWritable_1403887A0(byte* base, const char* name, bool writable, const char* pathID)
 {
     int mode = (writable + 2) << 7;

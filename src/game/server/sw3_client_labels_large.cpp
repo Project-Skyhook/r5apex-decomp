@@ -1,3 +1,4 @@
+// Server CServerGameDLL helper: set client labels.
 #include <intrin.h>
 namespace ClientNames
 {
@@ -53,7 +54,7 @@ struct Player
 }
 using namespace ClientNames;
 
-// @decomp va=0x140d58ee0 symbol=SetClientLabels status=matched name=CServerGameDLL::vfunc_56 subsys=server_and_world
+// @decomp va=0x140d58ee0 symbol=SetClientLabels status=cleaned name=CServerGameDLL::vfunc_56 subsys=server_and_world
 extern "C" void SetClientLabels(void*, short index, int mode, const char* secondary,
     const char* primary, unsigned char active, float time, const char* label)
 {

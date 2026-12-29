@@ -1,5 +1,6 @@
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
+// Source Engine particles: CullParticleSphere implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -45,7 +46,7 @@ extern "C" bool g_DisableParticleFrustum_142348AA0;
 extern "C" ParticleGlobals* g_ParticleGlobals_142348208;
 }
 
-// @decomp va=0x140b1ae20 symbol=CullParticleSphere_140B1AE20 status=matched name=sub_140b1ae20 subsys=particles
+// @decomp va=0x140b1ae20 symbol=CullParticleSphere_140B1AE20 status=cleaned name=CullParticleSphere subsys=particles
 extern "C" DECOMP_NOINLINE bool CullParticleSphere_140B1AE20(const ParticleFrusta* frusta,
     const ParticleView* config, const Vector* center)
 {

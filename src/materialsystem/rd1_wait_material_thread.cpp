@@ -1,3 +1,4 @@
+// Source Engine materialsystem: CMaterialSystem::WaitForMaterialThread implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -16,7 +17,7 @@ extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(RenderLock*);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(RenderLock*);
 }
 
-// @decomp va=0x1403ca550 symbol=WaitForMaterialThread_1403CA550 status=matched name=CMaterialSystem::vfunc_25 subsys=rendering
+// @decomp va=0x1403ca550 symbol=WaitForMaterialThread_1403CA550 status=cleaned name=CMaterialSystem::WaitForMaterialThread subsys=rendering
 extern "C" DECOMP_NOINLINE void WaitForMaterialThread_1403CA550(void*)
 {
     switch (g_RenderThreadState_141985BE8->mode)

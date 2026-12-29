@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Source Engine vphysics: CHLClient::InstallStringTableCallback implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -86,7 +87,7 @@ extern "C" void OnSettingsAssets_1405BD840(void*, StringTable*, int, const char*
 extern "C" StringTable* g_SoundIDs_14D415038;
 }
 
-// @decomp va=0x1405bd8a0 symbol=InstallCallbacks_1405BD8A0 status=matched name=CHLClient::InstallStringTableCallback subsys=physics
+// @decomp va=0x1405bd8a0 symbol=InstallCallbacks_1405BD8A0 status=cleaned name=CHLClient::InstallStringTableCallback subsys=physics
 extern "C" DECOMP_NOINLINE void InstallCallbacks_1405BD8A0(void*, const char* name)
 {
     if (!Compare_140466D30(name, "VguiScreen"))

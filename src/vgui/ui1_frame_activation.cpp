@@ -1,3 +1,4 @@
+// Source Engine vgui: Frame_Activate implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -43,7 +44,7 @@ extern "C" Surface* g_Surface_14D40B3B0;
 extern "C" PanelManager* g_PanelManager_14D40B358;
 }
 
-// @decomp va=0x1404a5130 symbol=Frame_Activate_1404A5130 status=matched name=shared_vfunc_4a5130 subsys=vgui_and_input
+// @decomp va=0x1404a5130 symbol=Frame_Activate_1404A5130 status=cleaned name=Frame_Activate subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Frame_Activate_1404A5130(Frame* frame)
 {
     if ((frame->methods->IsVisible(frame) && !frame->methods->ShouldActivate(frame)) ||

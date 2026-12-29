@@ -1,3 +1,4 @@
+// Server CUtlVectorDataOps helper: restore shared grenade weapons.
 #include "game/shared/utl_vector_restore.h"
 
 using namespace VectorDataOps;
@@ -5,7 +6,7 @@ using namespace VectorDataOps;
 struct FixedVector { u8 data[80]; s64 size; };
 extern "C" Map DataMap_14172AFC0;
 
-// @decomp va=0x140d26da0 symbol=RestoreSharedGrenadeWeapons_140D26DA0 status=matched name=CUtlVectorDataOps::vfunc_1 subsys=server_and_world
+// @decomp va=0x140d26da0 symbol=RestoreSharedGrenadeWeapons_140D26DA0 status=cleaned name=CUtlVectorDataOps::vfunc_1 subsys=server_and_world
 extern "C" __declspec(noinline) void RestoreSharedGrenadeWeapons_140D26DA0(void*, FixedVector** info, Restore* restore)
 {
     FixedVector* v = *info;

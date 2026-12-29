@@ -1,3 +1,4 @@
+// Server CBreakableProp datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -92,7 +93,7 @@ extern "C" void Input_140DF2C90();
 }
 using namespace EntityFields_140DF07D0;
 
-// @decomp va=0x140df07d0 symbol=GetCBreakablePropDataMap status=matched name=sub_140df07d0 subsys=server_and_world
+// @decomp va=0x140df07d0 symbol=GetCBreakablePropDataMap status=cleaned name=GetCBreakablePropDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCBreakablePropDataMap(char* storage)
 {
     static Names names = { "CBreakableProp", 14, nullptr, 0, 0, 0 };

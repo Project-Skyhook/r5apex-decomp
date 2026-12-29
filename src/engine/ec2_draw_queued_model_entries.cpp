@@ -1,3 +1,4 @@
+// Source Engine engine: CModelRender::DrawQueuedModelEntries implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -37,7 +38,7 @@ extern "C" int g_EntryCount_160676EB8;
 extern "C" double g_TimerScale_14D40BAC0;
 }
 
-// @decomp va=0x140244a60 symbol=DrawQueuedModelEntries_140244A60 status=matched name=CModelRender::vfunc_20 subsys=engine_core
+// @decomp va=0x140244a60 symbol=DrawQueuedModelEntries_140244A60 status=cleaned name=CModelRender::DrawQueuedModelEntries subsys=engine_core
 extern "C" DECOMP_NOINLINE void DrawQueuedModelEntries_140244A60(ModelRenderer* renderer, void* context)
 {
     if (!g_EntryCount_160676EB8)

@@ -1,3 +1,4 @@
+// Source Engine game/shared: C_Projectile::ProjectileVelocity implementation.
 #include <new>
 #include "tier0/platform.h"
 
@@ -43,7 +44,7 @@ extern "C" Vector* GetVelocity_1409E5110(Projectile*, Vector*, float, float);
 extern "C" void ComputeMotion_14084D0C0(const Vector&, float, float, float, Vector*, Vector*);
 }
 
-// @decomp va=0x1409e4bc0 symbol=ProjectileVelocity_1409E4BC0 status=matched name=C_Projectile::vfunc_265 subsys=weapons_and_combat
+// @decomp va=0x1409e4bc0 symbol=ProjectileVelocity_1409E4BC0 status=cleaned name=C_Projectile::ProjectileVelocity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Vector* ProjectileVelocity_1409E4BC0(Projectile* self, Vector* __restrict result, float time, float dt)
 {
     UpdateVelocity_140620060(self);

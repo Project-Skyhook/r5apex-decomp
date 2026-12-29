@@ -1,3 +1,4 @@
+// Source Engine game/shared: ClearWeaponSettings implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ extern "C" Allocator g_Allocator_141F105C0;
 extern "C" void DestroySettings_140473210(void*);
 }
 
-// @decomp va=0x140fe3dc0 symbol=ClearWeaponSettings_140FE3DC0 status=matched name=sub_140fe3dc0 subsys=weapons_and_combat
+// @decomp va=0x140fe3dc0 symbol=ClearWeaponSettings_140FE3DC0 status=cleaned name=ClearWeaponSettings subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClearWeaponSettings_140FE3DC0(SettingsList* list)
 {
     for (int i = list->count - 1; i >= 0; --i)

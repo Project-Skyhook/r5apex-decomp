@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ModelFX_EnableGroup, ModelFX_DisableGroup.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Links
@@ -64,7 +68,7 @@ static FORCEINLINE int FindGroup(ModelFX* fx, const char* name)
 }
 }
 
-// @decomp va=0x1406ee2e0 symbol=ModelFX_EnableGroup_1406EE2E0 status=matched name=sub_1406ee2e0 subsys=client_entities
+// @decomp va=0x1406ee2e0 symbol=ModelFX_EnableGroup_1406EE2E0 status=cleaned name=ModelFX_EnableGroup subsys=client_entities
 extern "C" DECOMP_NOINLINE void ModelFX_EnableGroup_1406EE2E0(Entity* entity, const char* name)
 {
     if (!entity)
@@ -86,7 +90,7 @@ extern "C" DECOMP_NOINLINE void ModelFX_EnableGroup_1406EE2E0(Entity* entity, co
     EnableGroup_1406EDFB0(entity, index);
 }
 
-// @decomp va=0x1406ee400 symbol=ModelFX_DisableGroup_1406EE400 status=matched name=sub_1406ee400 subsys=client_entities
+// @decomp va=0x1406ee400 symbol=ModelFX_DisableGroup_1406EE400 status=cleaned name=ModelFX_DisableGroup subsys=client_entities
 extern "C" DECOMP_NOINLINE void ModelFX_DisableGroup_1406EE400(Entity* entity, const char* name)
 {
     if (!entity)

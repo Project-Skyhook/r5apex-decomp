@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CHLClient::vfunc_37 (GetIndexedTransform).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Transform
@@ -29,7 +33,7 @@ struct EntityList
 extern "C" EntityList g_EntityList_16447AE00;
 }
 
-// @decomp va=0x1405c0cc0 symbol=GetIndexedTransform_1405C0CC0 status=matched name=CHLClient::vfunc_37 subsys=client_entities
+// @decomp va=0x1405c0cc0 symbol=GetIndexedTransform_1405C0CC0 status=cleaned name=CHLClient::vfunc_37 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool GetIndexedTransform_1405C0CC0(void*, int index, Transform* output)
 {
     if (index < 0 || index >= g_EntityList_16447AE00.count)

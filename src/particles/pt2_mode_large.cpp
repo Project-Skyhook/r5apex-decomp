@@ -1,3 +1,4 @@
+// Source Engine particles: GetScriptMode implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -61,7 +62,7 @@ static FORCEINLINE int GetMode()
 }
 }
 
-// @decomp va=0x140bc71f0 symbol=GetScriptMode_140BC71F0 status=matched name=sub_140bc71f0 subsys=particles
+// @decomp va=0x140bc71f0 symbol=GetScriptMode_140BC71F0 status=cleaned name=GetScriptMode subsys=particles
 extern "C" DECOMP_NOINLINE int GetScriptMode_140BC71F0(VM* vm)
 {
     int mode = GetMode();

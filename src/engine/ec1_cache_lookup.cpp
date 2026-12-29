@@ -1,3 +1,4 @@
+// Source Engine engine: Lookup implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ FORCEINLINE bool IsOccupied(const ItemPool::Node& node, u16 index)
 }
 }
 
-// @decomp va=0x1401f86a0 symbol=Lookup_1401F86A0 status=matched name=sub_1401f86a0 subsys=engine_core
+// @decomp va=0x1401f86a0 symbol=Lookup_1401F86A0 status=cleaned name=Lookup subsys=engine_core
 extern "C" DECOMP_NOINLINE void* Lookup_1401F86A0(ItemPool* pool, u64 handle)
 {
     pool->Lock();

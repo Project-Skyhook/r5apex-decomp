@@ -1,3 +1,4 @@
+// Server script play first and third person animation, set prediction enabled, and script set kill replay inflictor e handle.
 #include "vscript/script_instance.h"
 
 namespace PlayerCallbacks
@@ -18,7 +19,7 @@ extern Engine* engine_14D4EC388;
 }
 using namespace PlayerCallbacks;
 
-// @decomp va=0x140e61280 symbol=ScriptPlayFirstAndThirdPersonAnimation_140E61280 status=matched name=sub_140e61280 subsys=server_and_world
+// @decomp va=0x140e61280 symbol=ScriptPlayFirstAndThirdPersonAnimation_140E61280 status=cleaned name=ScriptPlayFirstAndThirdPersonAnimation subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptPlayFirstAndThirdPersonAnimation_140E61280(VM* vm)
 {
     Value* args = vm->args;
@@ -30,7 +31,7 @@ extern "C" DECOMP_NOINLINE int ScriptPlayFirstAndThirdPersonAnimation_140E61280(
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e701c0 symbol=SetPredictionEnabled_140E701C0 status=matched name=sub_140e701c0 subsys=server_and_world
+// @decomp va=0x140e701c0 symbol=SetPredictionEnabled_140E701C0 status=cleaned name=SetPredictionEnabled subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SetPredictionEnabled_140E701C0(VM* vm)
 {
     void* receiver;
@@ -42,7 +43,7 @@ extern "C" DECOMP_NOINLINE int SetPredictionEnabled_140E701C0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140e702b0 symbol=Script_SetKillReplayInflictorEHandle_140E702B0 status=matched name=sub_140e702b0 subsys=server_and_world
+// @decomp va=0x140e702b0 symbol=Script_SetKillReplayInflictorEHandle_140E702B0 status=cleaned name=Script_SetKillReplayInflictorEHandle subsys=server_and_world
 extern "C" DECOMP_NOINLINE int Script_SetKillReplayInflictorEHandle_140E702B0(VM* vm)
 {
     void* receiver;

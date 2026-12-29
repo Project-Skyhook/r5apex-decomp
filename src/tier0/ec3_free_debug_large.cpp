@@ -1,3 +1,4 @@
+// Source Engine tier0: CStdMemAlloc::vfunc_4 (CStdMemAlloc_FreeDebug) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -45,7 +46,7 @@ extern "C" void SBH1_Free(void*, void*);
 extern "C" void SBH2_Free(void*, void*);
 extern "C" void CRT_Free(void*);
 
-// @decomp va=0x1404620e0 symbol=CStdMemAlloc_FreeDebug status=matched name=CStdMemAlloc::vfunc_4 subsys=engine_core
+// @decomp va=0x1404620e0 symbol=CStdMemAlloc_FreeDebug status=cleaned name=CStdMemAlloc::vfunc_4 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CStdMemAlloc_FreeDebug(CStdMemAlloc* self, u8* pMem, const char*, int)
 {
     if (!pMem)

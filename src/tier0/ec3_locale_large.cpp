@@ -1,3 +1,4 @@
+// Source Engine tier0: LanguageFromLocale implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -54,7 +55,7 @@ FORCEINLINE const char* LanguageName(int id)
 }
 }
 
-// @decomp va=0x140464df0 symbol=LanguageFromLocale status=matched name=sub_140464df0 subsys=engine_core
+// @decomp va=0x140464df0 symbol=LanguageFromLocale status=cleaned name=LanguageFromLocale subsys=engine_core
 extern "C" DECOMP_NOINLINE const char* LanguageFromLocale(const char* locale)
 {
     long long length = 0;

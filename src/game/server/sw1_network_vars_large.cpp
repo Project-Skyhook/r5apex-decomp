@@ -1,3 +1,4 @@
+// Server network variables registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -211,7 +212,7 @@ extern "C" void Callback_140C89B60();
 }
 using namespace NetworkVariables;
 
-// @decomp va=0x140c19bb0 symbol=RegisterNetworkVariables_140C19BB0 status=matched name=sub_140c19bb0 subsys=server_and_world
+// @decomp va=0x140c19bb0 symbol=RegisterNetworkVariables_140C19BB0 status=cleaned name=RegisterNetworkVariables subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* script)
 {
     SQVM* v = script->vm;

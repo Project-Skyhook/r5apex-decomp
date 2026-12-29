@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CallEntityConsoleCallback.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ScriptEntity;
@@ -82,13 +86,13 @@ static FORCEINLINE void CallEntityConsoleCallback(const Command* command, void*&
 }
 }
 
-// @decomp va=0x140782aa0 symbol=CallEntityConsoleCallback_140782AA0 status=matched name=sub_140782aa0 subsys=client_entities
+// @decomp va=0x140782aa0 symbol=CallEntityConsoleCallback_140782AA0 status=cleaned name=CallEntityConsoleCallback subsys=client_entities
 extern "C" DECOMP_NOINLINE void CallEntityConsoleCallback_140782AA0(const Command* command)
 {
     CallEntityConsoleCallback(command, g_EntityConsoleCallbackA_141722568);
 }
 
-// @decomp va=0x140782b60 symbol=CallEntityConsoleCallback_140782B60 status=matched name=sub_140782b60 subsys=client_entities
+// @decomp va=0x140782b60 symbol=CallEntityConsoleCallback_140782B60 status=cleaned name=CallEntityConsoleCallback subsys=client_entities
 extern "C" DECOMP_NOINLINE void CallEntityConsoleCallback_140782B60(const Command* command)
 {
     CallEntityConsoleCallback(command, g_EntityConsoleCallbackB_141722708);

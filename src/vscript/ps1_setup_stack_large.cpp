@@ -1,3 +1,4 @@
+// Source Engine vscript: SetupStack implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -124,7 +125,7 @@ extern "C" void ResizeCalls_1410A2820(void*, unsigned, const CallInfo&);
 extern "C" void Register_140B1EE40(VM*);
 }
 
-// @decomp va=0x14109b6c0 symbol=SetupStack_14109B6C0 status=matched name=sub_14109b6c0 subsys=squirrel_vm
+// @decomp va=0x14109b6c0 symbol=SetupStack_14109B6C0 status=cleaned name=SetupStack subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool SetupStack_14109B6C0(VM* vm, VM* parent, unsigned count)
 {
     ResizeStack_140B241F0(&vm->context, count, Object{});

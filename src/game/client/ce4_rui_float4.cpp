@@ -1,5 +1,9 @@
 #include "vscript/script_numeric.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: RuiSetFloat4.
+// ---------------------------------------------------------------------------
+
 namespace ClientRuiFloat4
 {
 using namespace ScriptNumeric;
@@ -40,7 +44,7 @@ static FORCEINLINE bool Invalid(const float& value)
     return (*reinterpret_cast<const u32*>(&value) & 0x7f800000) == 0x7f800000;
 }
 
-// @decomp va=0x140722290 symbol=RuiSetFloat4_140722290 status=matched name=sub_140722290 subsys=client_entities
+// @decomp va=0x140722290 symbol=RuiSetFloat4_140722290 status=cleaned name=RuiSetFloat4 subsys=client_entities
 extern "C" DECOMP_NOINLINE int RuiSetFloat4_140722290(VM* vm)
 {
     const unsigned handle = GetPanelHandle_140720A20(vm, 0);

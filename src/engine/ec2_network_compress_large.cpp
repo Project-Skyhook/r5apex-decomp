@@ -1,3 +1,4 @@
+// Source Engine engine: NET_BufferToBufferCompress implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -30,7 +31,7 @@ static FORCEINLINE Allocator* GetAllocator()
 }
 }
 
-// @decomp va=0x140268220 symbol=CompressNetworkBuffer_140268220 status=matched name=NET_BufferToBufferCompress subsys=engine_core
+// @decomp va=0x140268220 symbol=CompressNetworkBuffer_140268220 status=cleaned name=NET_BufferToBufferCompress subsys=engine_core
 extern "C" DECOMP_NOINLINE bool CompressNetworkBuffer_140268220(void* out, size_t* outSize, const void* in, size_t inSize)
 {
     CompressionState state;

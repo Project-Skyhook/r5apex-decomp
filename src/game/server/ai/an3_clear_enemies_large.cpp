@@ -1,3 +1,4 @@
+// Server AI CAI_EnemiesListSaveRestoreOps helper: clear enemies.
 #include "tier0/platform.h"
 
 namespace
@@ -60,7 +61,7 @@ static FORCEINLINE byte Next(EnemyList* list, byte i)
 }
 }
 
-// @decomp va=0x140f02010 symbol=ClearEnemies_140F02010 status=matched name=CAI_EnemiesListSaveRestoreOps::vfunc_3 subsys=ai_and_nav
+// @decomp va=0x140f02010 symbol=ClearEnemies_140F02010 status=cleaned name=CAI_EnemiesListSaveRestoreOps::vfunc_3 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ClearEnemies_140F02010(void*, Field* field)
 {
     EnemyList* list = field->list;

@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine tier1: CBitRead__ReadBitNormal implementation.
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -83,7 +84,7 @@ struct BitReaderEC3
     }
 };
 
-// @decomp va=0x14047b6b0 symbol=BitRead_ReadNormal status=matched name=CBitRead__ReadBitNormal subsys=engine_core
+// @decomp va=0x14047b6b0 symbol=BitRead_ReadNormal status=cleaned name=CBitRead__ReadBitNormal subsys=engine_core
 extern "C" DECOMP_NOINLINE float BitRead_ReadNormal(BitReaderEC3* reader)
 {
     int negative = reader->One();

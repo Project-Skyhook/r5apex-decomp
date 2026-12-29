@@ -1,10 +1,11 @@
+// Source Engine game/shared: ResetWeaponEffects implementation.
 #include "tier0/platform.h"
 
 extern "C" void ResetProperty_140C79FD0(byte*, u16);
 extern "C" bool Predicted_140FFD790(byte*);
 extern "C" void UpdateEffects_141010310(byte*, const char*, const char*, bool);
 
-// @decomp va=0x1410105e0 symbol=ResetWeaponEffects_1410105E0 status=matched name=sub_1410105e0 subsys=weapons_and_combat
+// @decomp va=0x1410105e0 symbol=ResetWeaponEffects_1410105E0 status=cleaned name=ResetWeaponEffects subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ResetWeaponEffects_1410105E0(byte* weapon)
 {
     if (!weapon[0x1fb0])

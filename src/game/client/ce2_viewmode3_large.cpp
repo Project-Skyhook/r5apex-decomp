@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: PlayerViewMode.
+// ---------------------------------------------------------------------------
+
 namespace PlayerViewMode
 {
 struct Player;
@@ -66,7 +70,7 @@ FORCEINLINE Player *EntityHandle::Get() const
     return entry.serial == value >> 16 ? entry.entity : nullptr;
 }
 
-// @decomp va=0x140672250 symbol=PlayerViewMode_140672250 status=matched name=sub_140672250 subsys=client_entities
+// @decomp va=0x140672250 symbol=PlayerViewMode_140672250 status=cleaned name=PlayerViewMode subsys=client_entities
 extern "C" int PlayerViewMode_140672250(Player *self,int slot)
 {
     auto viewer = slot < 0 ? nullptr : GetPlayer_14074CD60(slot);

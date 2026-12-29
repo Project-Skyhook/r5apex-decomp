@@ -1,3 +1,4 @@
+// Server AI ActiveActModifiersDataOps helper: save act modifiers.
 #include "tier0/platform.h"
 
 namespace
@@ -21,7 +22,7 @@ struct Save
 extern "C" const char* GetName_14033E200(short*);
 }
 
-// @decomp va=0x140ea5460 symbol=SaveActModifiers_140EA5460 status=matched name=ActiveActModifiersDataOps::vfunc_0 subsys=ai_and_nav
+// @decomp va=0x140ea5460 symbol=SaveActModifiers_140EA5460 status=cleaned name=ActiveActModifiersDataOps::vfunc_0 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SaveActModifiers_140EA5460(void*, Field& field, Save* save)
 {
     Modifiers* mods = field.modifiers;

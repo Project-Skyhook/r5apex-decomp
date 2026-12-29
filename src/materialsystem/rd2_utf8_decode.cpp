@@ -1,3 +1,4 @@
+// Source Engine materialsystem: UTF8_DecodeMultibyte implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -8,7 +9,7 @@ static FORCEINLINE bool IsContinuation(u8 byte)
 }
 }
 
-// @decomp va=0x140437dd0 symbol=UTF8_DecodeMultibyte_140437DD0 status=matched name=sub_140437dd0 subsys=rendering
+// @decomp va=0x140437dd0 symbol=UTF8_DecodeMultibyte_140437DD0 status=cleaned name=UTF8_DecodeMultibyte subsys=rendering
 extern "C" DECOMP_NOINLINE u32 UTF8_DecodeMultibyte_140437DD0(const char** next, const char* text, u8 lead)
 {
     const u8 second = text[1];

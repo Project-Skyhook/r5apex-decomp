@@ -1,3 +1,4 @@
+// Server AI init sleep, weapon direction, set squad, and related helpers.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -66,7 +67,7 @@ extern "C" int AddLayer_140CCE1B0(NPC*, int, bool, int);
 extern "C" void UpdateLayer_140B439C0(NPC*, int);
 }
 
-// @decomp va=0x140e99ce0 symbol=InitSleep_140E99CE0 status=matched name=sub_140e99ce0 subsys=ai_and_nav
+// @decomp va=0x140e99ce0 symbol=InitSleep_140E99CE0 status=cleaned name=InitSleep subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void InitSleep_140E99CE0(NPC* npc)
 {
     npc->methods->Init(npc);
@@ -86,7 +87,7 @@ extern "C" DECOMP_NOINLINE void InitSleep_140E99CE0(NPC* npc)
     npc->lastRealThinkTime = gpGlobals_14D4EC368->curtime;
 }
 
-// @decomp va=0x140ea1f60 symbol=WeaponDirection_140EA1F60 status=matched name=sub_140ea1f60 subsys=ai_and_nav
+// @decomp va=0x140ea1f60 symbol=WeaponDirection_140EA1F60 status=cleaned name=WeaponDirection subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool WeaponDirection_140EA1F60(Weapon* weapon, Vector* out)
 {
     if (!weapon)
@@ -104,7 +105,7 @@ extern "C" DECOMP_NOINLINE bool WeaponDirection_140EA1F60(Weapon* weapon, Vector
     return true;
 }
 
-// @decomp va=0x140eb90b0 symbol=SetSquad_140EB90B0 status=matched name=sub_140eb90b0 subsys=ai_and_nav
+// @decomp va=0x140eb90b0 symbol=SetSquad_140EB90B0 status=cleaned name=SetSquad subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetSquad_140EB90B0(NPC* npc, const Input* input)
 {
     if (!(npc->capabilities & 0x40000))
@@ -122,7 +123,7 @@ extern "C" DECOMP_NOINLINE void SetSquad_140EB90B0(NPC* npc, const Input* input)
         npc->squad = JoinSquad_140E85C60(npc, npc, npc->squadName);
 }
 
-// @decomp va=0x140eb9a30 symbol=AddSequenceLayer_140EB9A30 status=matched name=sub_140eb9a30 subsys=ai_and_nav
+// @decomp va=0x140eb9a30 symbol=AddSequenceLayer_140EB9A30 status=cleaned name=AddSequenceLayer subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void AddSequenceLayer_140EB9A30(NPC* npc, const char* name, bool loop)
 {
     int seq = LookupSequence_140B48740(npc, name);
@@ -136,7 +137,7 @@ extern "C" DECOMP_NOINLINE void AddSequenceLayer_140EB9A30(NPC* npc, const char*
         UpdateLayer_140B439C0(npc, layer);
 }
 
-// @decomp va=0x140ebb090 symbol=CanPush_140EBB090 status=matched name=sub_140ebb090 subsys=ai_and_nav
+// @decomp va=0x140ebb090 symbol=CanPush_140EBB090 status=cleaned name=CanPush subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CanPush_140EBB090(NPC* npc)
 {
     if (npc->allowPushDuringAnim && npc->animating)

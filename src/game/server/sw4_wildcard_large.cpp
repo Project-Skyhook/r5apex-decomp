@@ -1,3 +1,4 @@
+// Server get ent array by name wild card.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "vscript/script_instance.h"
@@ -182,7 +183,7 @@ static FORCEINLINE const char* Name(VM* vm)
 }
 using namespace WildcardSearch;
 
-// @decomp va=0x140e46d50 symbol=GetEntArrayByNameWildCard_140E46D50 status=matched name=sub_140e46d50 subsys=server_and_world
+// @decomp va=0x140e46d50 symbol=GetEntArrayByNameWildCard_140E46D50 status=cleaned name=GetEntArrayByNameWildCard subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetEntArrayByNameWildCard_140E46D50(VM* vm)
 {
     const char* name = Name(vm);

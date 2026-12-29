@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::SectionedListPanel::GetListItemSection, CVGuiTree::IsTreeNodeExpanded, and vgui::SectionedListPanel::SelectItemByIndex helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -47,7 +48,7 @@ struct Tree
 };
 }
 
-// @decomp va=0x1404eb4d0 symbol=GetListItemSection_1404EB4D0 status=matched name=vgui::SectionedListPanel::vfunc_270 subsys=vgui_and_input
+// @decomp va=0x1404eb4d0 symbol=GetListItemSection_1404EB4D0 status=cleaned name=vgui::SectionedListPanel::GetListItemSection subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int GetListItemSection_1404EB4D0(const SectionedList* list, int index)
 {
     if (!list->slots.Contains(index))
@@ -55,7 +56,7 @@ extern "C" DECOMP_NOINLINE int GetListItemSection_1404EB4D0(const SectionedList*
     return list->slots.entries[index].element->section;
 }
 
-// @decomp va=0x140508ac0 symbol=IsTreeNodeExpanded_140508AC0 status=matched name=CVGuiTree::vfunc_272 subsys=vgui_and_input
+// @decomp va=0x140508ac0 symbol=IsTreeNodeExpanded_140508AC0 status=cleaned name=CVGuiTree::IsTreeNodeExpanded subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool IsTreeNodeExpanded_140508AC0(const Tree* tree, int index)
 {
     if (!tree->slots.Contains(index))
@@ -65,7 +66,7 @@ extern "C" DECOMP_NOINLINE bool IsTreeNodeExpanded_140508AC0(const Tree* tree, i
 
 extern "C" void SelectItem_1404EB0A0(SectionedList*, Item*);
 
-// @decomp va=0x1404eb440 symbol=SelectItemByIndex_1404EB440 status=matched name=vgui::SectionedListPanel::vfunc_265 subsys=vgui_and_input
+// @decomp va=0x1404eb440 symbol=SelectItemByIndex_1404EB440 status=cleaned name=vgui::SectionedListPanel::SelectItemByIndex subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void SelectItemByIndex_1404EB440(SectionedList* list, int index)
 {
     if (list->slots.Contains(index))

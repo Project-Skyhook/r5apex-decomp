@@ -1,3 +1,4 @@
+// Source Engine networksystem: RecordSpatialTraceHit implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -37,7 +38,7 @@ FORCEINLINE __m128 Broadcast(__m128 x)
 }
 }
 
-// @decomp va=0x1402def90 symbol=RecordSpatialTraceHit_1402DEF90 status=matched name=sub_1402def90 subsys=network
+// @decomp va=0x1402def90 symbol=RecordSpatialTraceHit_1402DEF90 status=cleaned name=RecordSpatialTraceHit subsys=network
 extern "C" DECOMP_NOINLINE void RecordSpatialTraceHit_1402DEF90(
     Trace* trace, const void* surface, const float* fraction, const float* normal)
 {

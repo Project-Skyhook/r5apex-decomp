@@ -1,3 +1,4 @@
+// Source Engine materialsystem: QueueReleaseStreamingSlots and ReleaseMaterialTree helpers.
 #include "tier0/platform.h"
 #include "tier1/utl_tree_ops.h"
 
@@ -25,7 +26,7 @@ extern "C" void PlayStreamingCommand_14026AA50(CommandBuffer*);
 extern "C" void StreamingSlots_ReleasePair();
 }
 
-// @decomp va=0x1403ff250 symbol=QueueReleaseStreamingSlots_1403FF250 status=matched name=sub_1403ff250 subsys=rendering
+// @decomp va=0x1403ff250 symbol=QueueReleaseStreamingSlots_1403FF250 status=cleaned name=QueueReleaseStreamingSlots subsys=rendering
 extern "C" DECOMP_NOINLINE void QueueReleaseStreamingSlots_1403FF250()
 {
     auto* shader = g_MaterialSystem_14D40B378;
@@ -59,7 +60,7 @@ extern "C" Allocator* CreateGlobalMemAlloc_140462930();
 extern "C" void TreeRemoveAll_1403E6EE0(UtlTree::CUtlRBTree<u16, 24>*);
 }
 
-// @decomp va=0x1403e70c0 symbol=ReleaseMaterialTree_1403E70C0 status=matched name=sub_1403e70c0 subsys=rendering
+// @decomp va=0x1403e70c0 symbol=ReleaseMaterialTree_1403E70C0 status=cleaned name=ReleaseMaterialTree subsys=rendering
 extern "C" DECOMP_NOINLINE void ReleaseMaterialTree_1403E70C0()
 {
     TreeRemoveAll_1403E6EE0(reinterpret_cast<UtlTree::CUtlRBTree<u16, 24>*>(&g_MaterialTree_141986B60));

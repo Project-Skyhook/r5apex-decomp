@@ -1,3 +1,4 @@
+// Server weapon enums registration.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -167,7 +168,7 @@ FORCEINLINE void Pop(SQVM* v)
 }
 using namespace WeaponEnums;
 
-// @decomp va=0x140c73cb0 symbol=RegisterWeaponEnums status=matched name=RegisterWeaponEnums subsys=server_and_world
+// @decomp va=0x140c73cb0 symbol=RegisterWeaponEnums status=cleaned name=RegisterWeaponEnums subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterWeaponEnums(ScriptVM* script)
 {
     SQVM* v = script->vm;

@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: RegisterSharedEvent, IndexEvents.
+// ---------------------------------------------------------------------------
+
 namespace ClientAnimationEvents
 {
 struct Event
@@ -67,7 +71,7 @@ static FORCEINLINE Event* AddEvent(const char* name, int id, int type, bool isPr
     return event;
 }
 
-// @decomp va=0x140803c20 symbol=RegisterSharedEvent_140803C20 status=matched name=sub_140803c20 subsys=client_entities
+// @decomp va=0x140803c20 symbol=RegisterSharedEvent_140803C20 status=cleaned name=RegisterSharedEvent subsys=client_entities
 extern "C" DECOMP_NOINLINE bool RegisterSharedEvent_140803C20(const char* name, int id, int type)
 {
     if (FindByName(name) || FindById(id))
@@ -83,7 +87,7 @@ static FORCEINLINE int RegisterPrivateEvent(const char* name)
     return AddEvent(name, g_HighestEvent_14D4D966C + 1, 0x10, true)->id;
 }
 
-// @decomp va=0x1407bf310 symbol=IndexEvents_1407BF310 status=matched name=sub_1407bf310 subsys=client_entities
+// @decomp va=0x1407bf310 symbol=IndexEvents_1407BF310 status=cleaned name=IndexEvents subsys=client_entities
 extern "C" DECOMP_NOINLINE void IndexEvents_1407BF310(Sequence* desc)
 {
     if (!desc->count)

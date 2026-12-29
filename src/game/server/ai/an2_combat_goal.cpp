@@ -1,3 +1,4 @@
+// Server AI select combat goal schedule.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -41,7 +42,7 @@ extern "C" bool CheckEnemyGoal_140CB5D20(NPC*, const Vector&);
 extern "C" bool OccupySquadSlotRange(NPC*, int, int);
 extern "C" int SelectPrimaryCombatSchedule_140EF38E0(NPC*);
 
-// @decomp va=0x140ef3e40 symbol=SelectCombatGoalSchedule status=matched subsys=ai_and_nav
+// @decomp va=0x140ef3e40 symbol=SelectCombatGoalSchedule status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectCombatGoalSchedule(NPC* self)
 {
     if ((static_cast<byte>(self->conditions[0] >> 10) & 1) ||

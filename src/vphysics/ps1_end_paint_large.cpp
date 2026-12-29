@@ -1,3 +1,4 @@
+// Source Engine vphysics: CMatSystemSurface::vfunc_192 (End3DPaint) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -69,7 +70,7 @@ struct Surface
 extern "C" void Restore_140546F40(Surface*, int, int, int, int, bool);
 }
 
-// @decomp va=0x140546e60 symbol=End3DPaint_140546E60 status=matched name=CMatSystemSurface::vfunc_192 subsys=physics
+// @decomp va=0x140546e60 symbol=End3DPaint_140546E60 status=cleaned name=CMatSystemSurface::vfunc_192 subsys=physics
 extern "C" DECOMP_NOINLINE void End3DPaint_140546E60(Surface* surface, bool copy)
 {
     surface->flags &= ~1;

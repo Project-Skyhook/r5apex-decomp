@@ -1,3 +1,4 @@
+// Source Engine vgui: CVGui::ActivateContext implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -54,7 +55,7 @@ extern "C" Input g_Input_1641E58D0;
 extern "C" void DispatchMessages_140528B40(VGui*);
 }
 
-// @decomp va=0x140528140 symbol=ActivateGuiContext_140528140 status=matched name=CVGui::ActivateContext subsys=vgui_and_input
+// @decomp va=0x140528140 symbol=ActivateGuiContext_140528140 status=cleaned name=CVGui::ActivateContext subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ActivateGuiContext_140528140(VGui* gui, int index)
 {
     if (gui->active == index)

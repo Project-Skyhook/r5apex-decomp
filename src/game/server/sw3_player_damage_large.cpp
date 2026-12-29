@@ -1,3 +1,4 @@
+// Server CPlayer helper: commit player suicide.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 namespace PlayerDamage
@@ -51,7 +52,7 @@ extern void TakeDamage_140CE7940(Player*, Damage*);
 }
 using namespace PlayerDamage;
 
-// @decomp va=0x140dc1dc0 symbol=CommitPlayerSuicide status=matched name=CPlayer::vfunc_68 subsys=server_and_world
+// @decomp va=0x140dc1dc0 symbol=CommitPlayerSuicide status=cleaned name=CPlayer::vfunc_68 subsys=server_and_world
 extern "C" void CommitPlayerSuicide(Player* self, const Vector& force, bool explode, bool bypass)
 {
     if (self->blocked || !self->enabled)

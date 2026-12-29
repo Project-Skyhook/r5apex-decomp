@@ -1,3 +1,4 @@
+// Source Engine engine: ClearBuffers implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -21,7 +22,7 @@ extern "C" Allocator* g_Allocator_14D40B538;
 extern "C" Allocator* CreateAllocator_140462930();
 }
 
-// @decomp va=0x1401fb480 symbol=ClearBuffers_1401FB480 status=matched name=sub_1401fb480 subsys=engine_core
+// @decomp va=0x1401fb480 symbol=ClearBuffers_1401FB480 status=cleaned name=ClearBuffers subsys=engine_core
 extern "C" DECOMP_NOINLINE void ClearBuffers_1401FB480(Buffer* buffers)
 {
     size_t remaining = 3;

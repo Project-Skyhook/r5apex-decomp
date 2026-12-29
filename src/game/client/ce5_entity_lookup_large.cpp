@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetActiveWeapon, ResolveEntity, CheckCollision.
+// ---------------------------------------------------------------------------
+
 namespace ClientEntityLookup
 {
 struct Entry { byte* entity; u32 serial; byte reserved[20]; };
@@ -18,7 +22,7 @@ static FORCEINLINE byte* Resolve(u32 handle)
     return nullptr;
 }
 
-// @decomp va=0x1407d0870 symbol=GetActiveWeapon_1407D0870 status=matched name=sub_1407d0870 subsys=client_entities
+// @decomp va=0x1407d0870 symbol=GetActiveWeapon_1407D0870 status=cleaned name=GetActiveWeapon subsys=client_entities
 extern "C" DECOMP_NOINLINE byte* GetActiveWeapon_1407D0870(byte* player)
 {
     struct Inventory { byte data[0x44]; u32 handles[3]; };
@@ -30,7 +34,7 @@ extern "C" DECOMP_NOINLINE byte* GetActiveWeapon_1407D0870(byte* player)
     return nullptr;
 }
 
-// @decomp va=0x1408019a0 symbol=ResolveEntity_1408019A0 status=matched name=sub_1408019a0 subsys=client_entities
+// @decomp va=0x1408019a0 symbol=ResolveEntity_1408019A0 status=cleaned name=ResolveEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE void* ResolveEntity_1408019A0(byte* object)
 {
     using Lookup = void* (*)(void*, int*);
@@ -42,7 +46,7 @@ extern "C" DECOMP_NOINLINE void* ResolveEntity_1408019A0(byte* object)
     return nullptr;
 }
 
-// @decomp va=0x140801be0 symbol=CheckCollision_140801BE0 status=matched name=sub_140801be0 subsys=client_entities
+// @decomp va=0x140801be0 symbol=CheckCollision_140801BE0 status=cleaned name=CheckCollision subsys=client_entities
 extern "C" DECOMP_NOINLINE bool CheckCollision_140801BE0(byte* entity, byte* other, int group, int mask)
 {
     using Query = bool (*)(byte*);

@@ -1,3 +1,4 @@
+// Source Engine engine: CVRenderView::GetRenderSettings implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -9,7 +10,7 @@ extern "C" volatile float g_RenderScale_141718568[3];
 
 }
 
-// @decomp va=0x140285f70 symbol=GetRenderSettings_140285F70 status=matched name=CVRenderView::vfunc_4 subsys=engine_core
+// @decomp va=0x140285f70 symbol=GetRenderSettings_140285F70 status=cleaned name=CVRenderView::GetRenderSettings subsys=engine_core
 extern "C" DECOMP_NOINLINE void GetRenderSettings_140285F70(void*, float* scale, float* distance, int* setting)
 {
     const float renderDistance = g_RenderDistance_14B37D97C;

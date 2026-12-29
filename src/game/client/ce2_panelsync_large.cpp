@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_BreakableSurface::vfunc_61 (BreakableSurface_Refresh).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Surface
@@ -29,7 +33,7 @@ extern "C" void BaseUpdate_140623780(Surface*);
 extern "C" void UpdatePanel_140639CC0(Surface*, int, int, int);
 }
 
-// @decomp va=0x140638310 symbol=BreakableSurface_Refresh status=matched name=C_BreakableSurface::vfunc_61 subsys=client_entities
+// @decomp va=0x140638310 symbol=BreakableSurface_Refresh status=cleaned name=C_BreakableSurface::vfunc_61 subsys=client_entities
 extern "C" void BreakableSurface_Refresh(Surface* self)
 {
     BaseUpdate_140623780(self);

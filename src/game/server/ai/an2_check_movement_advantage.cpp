@@ -1,3 +1,4 @@
+// Server AI check movement advantage.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -52,7 +53,7 @@ struct AI
 
 extern "C" AN2NavigationProfile* g_aiProfiles;
 
-// @decomp va=0x140edcb30 symbol=CheckMovementAdvantage status=matched name=sub_140EDCB30 subsys=ai_and_nav
+// @decomp va=0x140edcb30 symbol=CheckMovementAdvantage status=cleaned name=CheckMovementAdvantage subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CheckMovementAdvantage(AI* actor, AI* other)
 {
     auto* otherController = other->methods->Controller(other);

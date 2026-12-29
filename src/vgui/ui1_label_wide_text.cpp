@@ -1,3 +1,4 @@
+// Source Engine vgui: Label_SetWideText implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -31,7 +32,7 @@ struct Label
 extern "C" void SetTextImage_1404FEF80(TextImage*, const wchar_t*, bool, void*, void*);
 }
 
-// @decomp va=0x1404ab7f0 symbol=Label_SetWideText_1404AB7F0 status=matched name=sub_1404ab7f0 subsys=vgui_and_input
+// @decomp va=0x1404ab7f0 symbol=Label_SetWideText_1404AB7F0 status=cleaned name=Label_SetWideText subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Label_SetWideText_1404AB7F0(Label* label, const wchar_t* text, bool format)
 {
     label->currentX = label->baseX;

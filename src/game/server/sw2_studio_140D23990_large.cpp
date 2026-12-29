@@ -1,3 +1,4 @@
+// Server VScript binding for studio query.
 #include "vscript/script_numeric.h"
 
 namespace ServerStudio
@@ -33,7 +34,7 @@ extern "C" void PushBool_141061CD0(VM*, int);
 }
 using namespace ServerStudio;
 
-// @decomp va=0x140d23990 symbol=SQ_StudioQuery_140D23990 status=matched name=sub_140d23990 subsys=server_and_world
+// @decomp va=0x140d23990 symbol=SQ_StudioQuery_140D23990 status=cleaned name=SQ_StudioQuery subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_StudioQuery_140D23990(VM* vm)
 {
     void* receiver;

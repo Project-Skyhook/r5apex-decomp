@@ -1,3 +1,4 @@
+// Server CSaveRestoreBlockSet helper: restore block headers.
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
 #include "tier0/platform.h"
@@ -75,7 +76,7 @@ struct FieldOps
 
 }
 
-// @decomp va=0x140c11ce0 symbol=RestoreBlockHeaders_140C11CE0 status=matched name=CSaveRestoreBlockSet::vfunc_6 subsys=server_and_world
+// @decomp va=0x140c11ce0 symbol=RestoreBlockHeaders_140C11CE0 status=cleaned name=CSaveRestoreBlockSet::vfunc_6 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RestoreBlockHeaders_140C11CE0(BlockSet* set, Restore* restore)
 {
     int base = restore->methods->Position(restore);

@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <math.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CTempEnts::vfunc_10 (PlayTempEntityBounceSound).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct LocalTempEntity
@@ -34,7 +38,7 @@ extern "C" void Warn_1408DDB70(const char*, ...);
 extern "C" void EmitTeamSound_1409A7380(int, const void*, const char*);
 }
 
-// @decomp va=0x1406d6310 symbol=PlayTempEntityBounceSound status=matched name=CTempEnts::vfunc_10 subsys=client_entities
+// @decomp va=0x1406d6310 symbol=PlayTempEntityBounceSound status=cleaned name=CTempEnts::vfunc_10 subsys=client_entities
 extern "C" DECOMP_NOINLINE void PlayTempEntityBounceSound(void*, LocalTempEntity* entity)
 {
     const char* sound;

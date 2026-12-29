@@ -1,3 +1,4 @@
+// Source Engine engine: RecyclePendingEntries implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ extern "C" byte g_FreeSecondaryList_14D4F3D10[];
 extern "C" __declspec(dllimport) void* InterlockedPushEntrySList(void*, void*);
 }
 
-// @decomp va=0x1401d9ef0 symbol=RecyclePendingEntries_1401D9EF0 status=matched name=sub_1401d9ef0 subsys=engine_core
+// @decomp va=0x1401d9ef0 symbol=RecyclePendingEntries_1401D9EF0 status=cleaned name=RecyclePendingEntries subsys=engine_core
 extern "C" DECOMP_NOINLINE void RecyclePendingEntries_1401D9EF0(PendingEntries* queue)
 {
     for (int i = 0; i < queue->count; ++i)

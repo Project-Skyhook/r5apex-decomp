@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: DisableSentry implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -34,7 +35,7 @@ extern "C" void UpdateTransform_140D00790(byte*);
 extern "C" void ResetSentry_140E8F860(byte*, int);
 extern "C" void SetEnemy_140EA3E40(byte*, byte*, bool);
 
-// @decomp va=0x14103ccf0 symbol=DisableSentry_14103CCF0 status=matched name=sub_14103ccf0 subsys=weapons_and_combat
+// @decomp va=0x14103ccf0 symbol=DisableSentry_14103CCF0 status=cleaned name=DisableSentry subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void DisableSentry_14103CCF0(byte* self)
 {
     Field<volatile byte>(self, 0x6669) = 0;

@@ -1,3 +1,4 @@
+// Server collect spawn points and collect team spawn points.
 #include "vscript/script_instance.h"
 
 namespace SpawnLists
@@ -39,7 +40,7 @@ static FORCEINLINE void Append(VM* vm, u8* entity)
 using namespace SpawnLists;
 
 
-// @decomp va=0x140e19d00 symbol=CollectSpawnPoints_140E19D00 status=matched name=sub_140e19d00 subsys=server_and_world
+// @decomp va=0x140e19d00 symbol=CollectSpawnPoints_140E19D00 status=cleaned name=CollectSpawnPoints subsys=server_and_world
 extern "C" DECOMP_NOINLINE int CollectSpawnPoints_140E19D00(VM* vm, EntityList* list)
 {
     NewArray_141062040(vm, 0);
@@ -52,7 +53,7 @@ extern "C" DECOMP_NOINLINE int CollectSpawnPoints_140E19D00(VM* vm, EntityList* 
     return 1;
 }
 
-// @decomp va=0x140e19e10 symbol=CollectTeamSpawnPoints_140E19E10 status=matched name=sub_140e19e10 subsys=server_and_world
+// @decomp va=0x140e19e10 symbol=CollectTeamSpawnPoints_140E19E10 status=cleaned name=CollectTeamSpawnPoints subsys=server_and_world
 extern "C" DECOMP_NOINLINE int CollectTeamSpawnPoints_140E19E10(VM* vm, EntityList* list)
 {
     NewArray_141062040(vm, 0);

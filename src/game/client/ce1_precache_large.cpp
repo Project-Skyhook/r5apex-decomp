@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_WeaponX::SetWeaponName.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Weapon
@@ -40,7 +44,7 @@ extern "C" void Warning_1408DDB70(const char*, ...);
 extern "C" void Remove_1406207F0(Entity*);
 }
 
-// @decomp va=0x1405c37e0 symbol=PrecacheWeapon_1405C37E0 status=matched name=C_WeaponX::SetWeaponName subsys=client_entities
+// @decomp va=0x1405c37e0 symbol=PrecacheWeapon_1405C37E0 status=cleaned name=C_WeaponX::SetWeaponName subsys=client_entities
 extern "C" DECOMP_NOINLINE bool PrecacheWeapon_1405C37E0(const char* name)
 {
     ++g_Precaching_14D4138EC;

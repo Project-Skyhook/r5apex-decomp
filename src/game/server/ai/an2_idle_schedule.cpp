@@ -1,3 +1,4 @@
+// Server AI select schedule idle.
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ struct NPC
 extern "C" int SelectSchedule_ReactToSound_140EDBD10(NPC*);
 extern "C" bool ShouldPostponeIdle_140EC36E0(NPC*);
 
-// @decomp va=0x140edbeb0 symbol=SelectSchedule_Idle_140EDBEB0 status=matched subsys=ai_and_nav
+// @decomp va=0x140edbeb0 symbol=SelectSchedule_Idle_140EDBEB0 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectSchedule_Idle_140EDBEB0(NPC* self)
 {
     const int reaction = SelectSchedule_ReactToSound_140EDBD10(self);

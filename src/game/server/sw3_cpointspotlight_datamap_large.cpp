@@ -1,3 +1,4 @@
+// Server CPointSpotlight datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -86,7 +87,7 @@ extern "C" void Input_140DED990();
 extern "C" void Input_140DED9B0();
 extern "C" void Input_140DEDA10();
 
-// @decomp va=0x140deaf60 symbol=GetPointSpotlightDataMap status=matched name=sub_140deaf60 subsys=server_and_world
+// @decomp va=0x140deaf60 symbol=GetPointSpotlightDataMap status=cleaned name=GetPointSpotlightDataMap subsys=server_and_world
 extern "C" Map* GetPointSpotlightDataMap(char* storage)
 {
     static Names names = { "CPointSpotlight", 15, nullptr, 0, 0, 0 };

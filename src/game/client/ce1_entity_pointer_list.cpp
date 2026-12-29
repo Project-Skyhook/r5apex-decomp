@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: RemoveEntityPointer.
+// ---------------------------------------------------------------------------
+
 struct EntityPointerList {
     void** entries;
     byte reserved[16];
@@ -16,7 +20,7 @@ FORCEINLINE int FindEntityPointer(const EntityPointerList& list, const void* ent
     return -1;
 }
 
-// @decomp va=0x1405f5520 symbol=RemoveEntityPointer_1405F5520 status=matched name=sub_1405f5520 subsys=client_entities
+// @decomp va=0x1405f5520 symbol=RemoveEntityPointer_1405F5520 status=cleaned name=RemoveEntityPointer subsys=client_entities
 extern "C" void RemoveEntityPointer_1405F5520(void* entity) {
     const int index = FindEntityPointer(g_EntityPointers_16434DC40, entity);
     if (index != -1 && g_EntityPointers_16434DC40.count > 0) {

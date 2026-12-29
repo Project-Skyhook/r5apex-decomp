@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <float.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: StartRumble.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Channel
@@ -93,7 +97,7 @@ static FORCEINLINE Channel* FindAvailable()
 }
 }
 
-// @decomp va=0x1406c6da0 symbol=StartRumble_1406C6DA0 status=matched name=sub_1406c6da0 subsys=client_entities
+// @decomp va=0x1406c6da0 symbol=StartRumble_1406C6DA0 status=cleaned name=StartRumble subsys=client_entities
 extern "C" DECOMP_NOINLINE void StartRumble_1406C6DA0(void*, int, float time, int effect, byte data, byte flags)
 {
     if (!effect)

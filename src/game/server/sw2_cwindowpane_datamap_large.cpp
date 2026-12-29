@@ -1,3 +1,4 @@
+// Server CWindowPane datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -85,7 +86,7 @@ extern "C" void Input_140D4DB60();
 }
 using namespace EntityFields_140D4D6D0;
 
-// @decomp va=0x140d4d6d0 symbol=GetWindowPaneDataMap status=matched name=sub_140d4d6d0 subsys=server_and_world
+// @decomp va=0x140d4d6d0 symbol=GetWindowPaneDataMap status=cleaned name=GetWindowPaneDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetWindowPaneDataMap(char* storage)
 {
     static Names names = { "CWindowPane", 11, nullptr, 0, 0, 0 };

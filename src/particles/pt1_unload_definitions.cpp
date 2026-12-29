@@ -1,3 +1,4 @@
+// Source Engine particles: UnloadParticleDefinitions implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -51,7 +52,7 @@ FORCEINLINE ParticleDefinition* LookupParticle(ParticleDict* table, u16 index)
 
 }
 
-// @decomp va=0x140b1a8c0 symbol=UnloadParticleDefinitions_140B1A8C0 status=matched name=sub_140b1a8c0 subsys=particles
+// @decomp va=0x140b1a8c0 symbol=UnloadParticleDefinitions_140B1A8C0 status=cleaned name=UnloadParticleDefinitions subsys=particles
 extern "C" DECOMP_NOINLINE void UnloadParticleDefinitions_140B1A8C0()
 {
     ParticleManager* manager = g_ParticleManager_14D4E6D68;

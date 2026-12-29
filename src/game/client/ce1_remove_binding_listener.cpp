@@ -1,6 +1,10 @@
 // @decomp-flags /d2SSAOptimizer-
 #include "tier1/utl_tree_ops.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CKeyBindingListenerMgr::RemoveListener.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 using Tree = UtlTree::CUtlRBTree<int, 56>;
@@ -73,7 +77,7 @@ FORCEINLINE void RemoveOne(ListenerList& list, const void* listener)
 }
 }
 
-// @decomp va=0x1405c1350 symbol=RemoveKeyBindingListener_1405C1350 status=matched name=CKeyBindingListenerMgr::RemoveListener subsys=client_entities
+// @decomp va=0x1405c1350 symbol=RemoveKeyBindingListener_1405C1350 status=cleaned name=CKeyBindingListenerMgr::RemoveListener subsys=client_entities
 extern "C" DECOMP_NOINLINE void RemoveKeyBindingListener_1405C1350(KeyBindingListenerManager* manager, const void* listener)
 {
     ListenerList* list = manager->listeners;

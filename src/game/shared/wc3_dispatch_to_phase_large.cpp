@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
+// Source Engine game/shared: DispatchToPhase implementation.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -182,7 +183,7 @@ struct EventSystem
 extern "C" EventSystem* g_events_14D4EC4C0;
 extern "C" u8* g_state_1427D6EE8;
 
-// @decomp va=0x14103e640 symbol=DispatchToPhase_14103E640 status=matched name=sub_14103e640 subsys=weapons_and_combat
+// @decomp va=0x14103e640 symbol=DispatchToPhase_14103E640 status=cleaned name=DispatchToPhase subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float DispatchToPhase_14103E640(void*, const Vector* origin, const char* name, u64 phase)
 {
     alignas(16) Filter filter;

@@ -1,3 +1,4 @@
+// Server CEntityDissolve helper: activate dissolve.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -135,7 +136,7 @@ extern "C" void DissolveThink_140D36620(Entity*);
 extern "C" void SetNextThink_140B5CEC0(Entity*, float, const char*);
 }
 
-// @decomp va=0x140d36160 symbol=ActivateDissolve_140D36160 status=matched name=CEntityDissolve::Activate subsys=server_and_world
+// @decomp va=0x140d36160 symbol=ActivateDissolve_140D36160 status=cleaned name=CEntityDissolve::Activate subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ActivateDissolve_140D36160(Entity* self)
 {
     BaseActivate_140CFA810(self);

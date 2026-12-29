@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine game/shared: GetInfoPlacementHelperDataMap implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <stdlib.h>
@@ -57,7 +58,7 @@ struct Registration
 }
 using namespace EntityFields_140F80530;
 
-// @decomp va=0x140f80530 symbol=GetInfoPlacementHelperDataMap status=matched name=sub_140f80530 subsys=weapons_and_combat
+// @decomp va=0x140f80530 symbol=GetInfoPlacementHelperDataMap status=cleaned name=GetInfoPlacementHelperDataMap subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Map* GetInfoPlacementHelperDataMap(void* entity)
 {
     static Registration registration;

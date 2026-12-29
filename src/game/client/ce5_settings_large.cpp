@@ -1,5 +1,9 @@
 #include "vscript/script_numeric.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetJoyInvertY, SetSoundVolume, GetSoundVolume.
+// ---------------------------------------------------------------------------
+
 namespace ClientSettings
 {
 using namespace ScriptNumeric;
@@ -60,7 +64,7 @@ static FORCEINLINE int Finish(VM* vm, int result)
     return -1;
 }
 
-// @decomp va=0x1407b0fe0 symbol=GetJoyInvertY_1407B0FE0 status=matched name=sub_1407b0fe0 subsys=client_entities
+// @decomp va=0x1407b0fe0 symbol=GetJoyInvertY_1407B0FE0 status=cleaned name=GetJoyInvertY subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetJoyInvertY_1407B0FE0(VM* vm)
 {
     ConVarRef var("joy_inverty");
@@ -68,7 +72,7 @@ extern "C" DECOMP_NOINLINE int GetJoyInvertY_1407B0FE0(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x1407b10b0 symbol=SetSoundVolume_1407B10B0 status=matched name=sub_1407b10b0 subsys=client_entities
+// @decomp va=0x1407b10b0 symbol=SetSoundVolume_1407B10B0 status=cleaned name=SetSoundVolume subsys=client_entities
 extern "C" DECOMP_NOINLINE int SetSoundVolume_1407B10B0(VM* vm)
 {
     const Value& arg = vm->args[1];
@@ -78,7 +82,7 @@ extern "C" DECOMP_NOINLINE int SetSoundVolume_1407B10B0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x1407b11a0 symbol=GetSoundVolume_1407B11A0 status=matched name=sub_1407b11a0 subsys=client_entities
+// @decomp va=0x1407b11a0 symbol=GetSoundVolume_1407B11A0 status=cleaned name=GetSoundVolume subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetSoundVolume_1407B11A0(VM* vm)
 {
     ConVarRef var("sound_volume");

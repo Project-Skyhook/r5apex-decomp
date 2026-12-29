@@ -1,3 +1,4 @@
+// Server can push entity.
 #include "tier0/platform.h"
 
 namespace PushTrace
@@ -45,7 +46,7 @@ extern bool Test_140C41F70(Actor*, const Vector&, const Vector&, int, Filter*, T
 }
 using namespace PushTrace;
 
-// @decomp va=0x140d7e260 symbol=CanPushEntity status=matched name=sub_140d7e260 subsys=server_and_world
+// @decomp va=0x140d7e260 symbol=CanPushEntity status=cleaned name=CanPushEntity subsys=server_and_world
 extern "C" bool CanPushEntity(void*, Actor* entity)
 {
     Filter filter;

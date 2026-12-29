@@ -1,3 +1,4 @@
+// Server CMovieDisplay helper: spawn movie display.
 // @decomp-flags /fp:precise
 #include <cstring>
 #include <intrin.h>
@@ -72,7 +73,7 @@ inline const char* String(const char* text) { if (!text) return ""; return text;
 }
 using namespace MovieSpawn;
 
-// @decomp va=0x140d6dba0 symbol=SpawnMovieDisplay status=matched name=CMovieDisplay::vfunc_23 subsys=server_and_world
+// @decomp va=0x140d6dba0 symbol=SpawnMovieDisplay status=cleaned name=CMovieDisplay::vfunc_23 subsys=server_and_world
 extern "C" void SpawnMovieDisplay(Movie* self)
 {
     self->movie.Set(String(self->movieName));

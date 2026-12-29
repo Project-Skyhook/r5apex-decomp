@@ -1,3 +1,4 @@
+// Server script query.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -5,7 +6,7 @@ extern "C" void PushBool_141061CD0(VM*, int);
 extern "C" void ReportError_1408DDB70(const char*, ...);
 struct WeaponState { byte pad[0x16d8]; byte pending[2]; };
 
-// @decomp va=0x140d20400 symbol=ScriptQuery_140D20400 status=matched name=sub_140d20400 subsys=server_and_world
+// @decomp va=0x140d20400 symbol=ScriptQuery_140D20400 status=cleaned name=ScriptQuery subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptQuery_140D20400(VM* vm)
 {
     void* receiver;

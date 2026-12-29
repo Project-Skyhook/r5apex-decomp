@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::vfunc_63 (FileSystem_UpdatePacks) and CBaseFileSystem::vfunc_64 (FileSystem_ResetPacks) implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -57,13 +58,13 @@ FORCEINLINE void UpdatePacks(FileSystem* fs)
 }
 }
 
-// @decomp va=0x140387c10 symbol=FileSystem_UpdatePacks_140387C10 status=matched name=CBaseFileSystem::vfunc_63 subsys=files_and_rpak
+// @decomp va=0x140387c10 symbol=FileSystem_UpdatePacks_140387C10 status=cleaned name=CBaseFileSystem::vfunc_63 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void FileSystem_UpdatePacks_140387C10(FileSystem* fs)
 {
     UpdatePacks<false>(fs);
 }
 
-// @decomp va=0x140387c90 symbol=FileSystem_ResetPacks_140387C90 status=matched name=CBaseFileSystem::vfunc_64 subsys=files_and_rpak
+// @decomp va=0x140387c90 symbol=FileSystem_ResetPacks_140387C90 status=cleaned name=CBaseFileSystem::vfunc_64 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void FileSystem_ResetPacks_140387C90(FileSystem* fs)
 {
     UpdatePacks<true>(fs);

@@ -1,3 +1,4 @@
+// Source Engine vgui: AnimatingImagePanel_Init implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -86,7 +87,7 @@ static bool g_AnimationsRegistered_1696CC61A;
 static bool g_VariablesRegistered_1696CC619;
 }
 
-// @decomp va=0x140483e20 symbol=AnimatingImagePanel_Init_140483E20 status=matched name=sub_140483e20 subsys=vgui_and_input
+// @decomp va=0x140483e20 symbol=AnimatingImagePanel_Init_140483E20 status=cleaned name=AnimatingImagePanel_Init subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* AnimatingImagePanel_Init_140483E20(Panel* self)
 {
     Panel_Init_1404C1920(self, nullptr, nullptr);

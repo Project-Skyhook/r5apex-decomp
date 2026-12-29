@@ -3,6 +3,10 @@
 // @decomp-remove-flags /GT
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InitC_DynamicLightScriptDesc.
+// ---------------------------------------------------------------------------
+
 namespace ClientClassBindings
 {
 
@@ -197,7 +201,7 @@ extern "C" void Adapter_1406A6330();
 } // namespace ClientClassBindings
 using namespace ClientClassBindings;
 
-// @decomp va=0x14062f820 symbol=Register_C_DynamicLight status=matched name=InitC_DynamicLightScriptDesc subsys=client_entities
+// @decomp va=0x14062f820 symbol=Register_C_DynamicLight status=cleaned name=InitC_DynamicLightScriptDesc subsys=client_entities
 extern "C" DECOMP_NOINLINE void Register_C_DynamicLight()
 {
     if (g_reg_16A298F91)

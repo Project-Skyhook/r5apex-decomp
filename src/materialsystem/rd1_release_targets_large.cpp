@@ -1,5 +1,6 @@
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
+// Source Engine materialsystem: ReleaseRenderTargets implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ static FORCEINLINE void Clear(u16 slot, u16& handle)
 }
 }
 
-// @decomp va=0x1403c2060 symbol=ReleaseRenderTargets_1403C2060 status=matched name=sub_1403c2060 subsys=rendering
+// @decomp va=0x1403c2060 symbol=ReleaseRenderTargets_1403C2060 status=cleaned name=ReleaseRenderTargets subsys=rendering
 extern "C" DECOMP_NOINLINE void ReleaseRenderTargets_1403C2060(Targets* targets)
 {
     if (!targets->active)

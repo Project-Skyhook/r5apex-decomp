@@ -1,8 +1,9 @@
+// Source Engine game/shared: TranslateWeaponActivity implementation.
 #include "tier0/platform.h"
 
 extern "C" bool UsesAlternateActivities_14101AB30(void* weapon);
 
-// @decomp va=0x14101aba0 symbol=TranslateWeaponActivity_14101ABA0 status=matched name=sub_14101aba0 subsys=weapons_and_combat
+// @decomp va=0x14101aba0 symbol=TranslateWeaponActivity_14101ABA0 status=cleaned name=TranslateWeaponActivity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int TranslateWeaponActivity_14101ABA0(void* weapon, int activity)
 {
     if (UsesAlternateActivities_14101AB30(weapon))

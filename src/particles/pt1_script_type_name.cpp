@@ -1,3 +1,4 @@
+// Source Engine particles: PushScriptTypeName implementation.
 #include "vscript/script_numeric.h"
 #include <xmmintrin.h>
 
@@ -14,7 +15,7 @@ extern "C" const char* SQ_IdType2NameS1(s32 type);
 extern "C" ScriptString* CreateScriptString_140B34C60(void* strings, const char* text, int length);
 }
 
-// @decomp va=0x140b1ed00 symbol=PushScriptTypeName_140B1ED00 status=matched name=sub_140b1ed00 subsys=particles
+// @decomp va=0x140b1ed00 symbol=PushScriptTypeName_140B1ED00 status=cleaned name=PushScriptTypeName subsys=particles
 extern "C" DECOMP_NOINLINE int PushScriptTypeName_140B1ED00(VM* vm)
 {
     const char* typeName = SQ_IdType2NameS1(vm->args[1].type);

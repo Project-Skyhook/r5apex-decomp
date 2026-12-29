@@ -1,3 +1,4 @@
+// Source Engine vgui: Button_SetCurrentDefault and Button_SetDefault helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -115,13 +116,13 @@ static FORCEINLINE void SetDefault(Button* button, int state, const char* messag
 }
 }
 
-// @decomp va=0x140498ab0 symbol=Button_SetCurrentDefault_140498AB0 status=matched name=shared_vfunc_498ab0 subsys=vgui_and_input
+// @decomp va=0x140498ab0 symbol=Button_SetCurrentDefault_140498AB0 status=cleaned name=Button_SetCurrentDefault subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Button_SetCurrentDefault_140498AB0(Button* button, int state)
 {
     SetDefault(button, state, "CurrentDefaultButtonSet");
 }
 
-// @decomp va=0x140498c70 symbol=Button_SetDefault_140498C70 status=matched name=shared_vfunc_498c70 subsys=vgui_and_input
+// @decomp va=0x140498c70 symbol=Button_SetDefault_140498C70 status=cleaned name=Button_SetDefault subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Button_SetDefault_140498C70(Button* button, int state)
 {
     SetDefault(button, state, "DefaultButtonSet");

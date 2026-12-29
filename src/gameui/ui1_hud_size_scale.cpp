@@ -1,3 +1,4 @@
+// Source Engine gameui: HudElement::GetWidthScaleRatio and HudElement::GetHeightScaleRatio implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -32,7 +33,7 @@ static FORCEINLINE float Ratio(int size, int scale)
 }
 }
 
-// @decomp va=0x140985130 symbol=HudMethod_140985130 status=matched name=sub_140985130 subsys=hud_and_rui
+// @decomp va=0x140985130 symbol=HudMethod_140985130 status=cleaned name=HudElement::GetWidthScaleRatio subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE float HudMethod_140985130(HudElement* element)
 {
     auto panel = element->panel;
@@ -43,7 +44,7 @@ extern "C" DECOMP_NOINLINE float HudMethod_140985130(HudElement* element)
     return Ratio(width, element->panel->widthScale);
 }
 
-// @decomp va=0x1409851e0 symbol=HudMethod_1409851E0 status=matched name=sub_1409851e0 subsys=hud_and_rui
+// @decomp va=0x1409851e0 symbol=HudMethod_1409851E0 status=cleaned name=HudElement::GetHeightScaleRatio subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE float HudMethod_1409851E0(HudElement* element)
 {
     auto panel = element->panel;

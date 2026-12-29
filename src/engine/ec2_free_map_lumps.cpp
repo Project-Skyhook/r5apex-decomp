@@ -1,3 +1,4 @@
+// Source Engine engine: FreeMapLumpAllocations implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -31,7 +32,7 @@ extern "C" LumpAllocation g_Allocations_167043860[];
 
 }
 
-// @decomp va=0x140270210 symbol=FreeMapLumpAllocations_140270210 status=matched name=sub_140270210 subsys=engine_core
+// @decomp va=0x140270210 symbol=FreeMapLumpAllocations_140270210 status=cleaned name=FreeMapLumpAllocations subsys=engine_core
 extern "C" DECOMP_NOINLINE void FreeMapLumpAllocations_140270210()
 {
     unsigned count = g_AllocationCount_16705B9E8;

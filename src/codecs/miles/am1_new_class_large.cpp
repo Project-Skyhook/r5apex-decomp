@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Source Engine codecs/miles: Miles_NewClass implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -94,7 +95,7 @@ static FORCEINLINE void InitializeClass(Class* result, Class* parent, State* sta
 }
 }
 
-// @decomp va=0x1410611a0 symbol=Miles_NewClass_1410611A0 status=matched name=sub_1410611a0 subsys=audio_and_miles
+// @decomp va=0x1410611a0 symbol=Miles_NewClass_1410611A0 status=cleaned name=Miles_NewClass subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE Class* Miles_NewClass_1410611A0(State* state, Class* parent)
 {
     Bytes_14D4F3900[state->context] += sizeof(Class);

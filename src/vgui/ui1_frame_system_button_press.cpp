@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::FrameSystemButton::OnMouseDoublePressed implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -92,7 +93,7 @@ extern "C" char g_Module_167F4FAF0[];
 extern "C" int CompareNames_140466D30(const char*, const char*);
 }
 
-// @decomp va=0x1404a38b0 symbol=FrameSystemButton_OnMouseDoublePressed_1404A38B0 status=matched name=vgui::FrameSystemButton::vfunc_111 subsys=vgui_and_input
+// @decomp va=0x1404a38b0 symbol=FrameSystemButton_OnMouseDoublePressed_1404A38B0 status=cleaned name=vgui::FrameSystemButton::OnMouseDoublePressed subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void FrameSystemButton_OnMouseDoublePressed_1404A38B0(FrameSystemButton* button, int code)
 {
     if (!button->ready || code != 0x6c)

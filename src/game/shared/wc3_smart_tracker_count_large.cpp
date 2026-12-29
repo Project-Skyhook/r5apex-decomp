@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: SmartAmmoTrackerCount implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -38,7 +39,7 @@ struct Trackers
 extern "C" void Error_1408DDB70(const char*, ...);
 extern "C" float* g_Globals_14D4EC368;
 
-// @decomp va=0x140fbb8d0 symbol=SmartAmmoTrackerCount_140FBB8D0 status=matched name=sub_140fbb8d0 subsys=weapons_and_combat
+// @decomp va=0x140fbb8d0 symbol=SmartAmmoTrackerCount_140FBB8D0 status=cleaned name=SmartAmmoTrackerCount subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SmartAmmoTrackerCount_140FBB8D0(const Trackers* self, Entity* entity)
 {
     if (!self)

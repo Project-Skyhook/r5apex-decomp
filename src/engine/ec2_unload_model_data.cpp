@@ -1,3 +1,4 @@
+// Source Engine engine: CModelLoader::UnloadModelData implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -48,7 +49,7 @@ extern "C" ModelCache* g_ModelCache_14D40B328;
 extern "C" void UnloadBrushModel_140255FC0(ModelLoader*, Model*);
 }
 
-// @decomp va=0x140254380 symbol=UnloadModelData_140254380 status=matched name=CModelLoader::vfunc_11 subsys=engine_core
+// @decomp va=0x140254380 symbol=UnloadModelData_140254380 status=cleaned name=CModelLoader::UnloadModelData subsys=engine_core
 extern "C" DECOMP_NOINLINE void UnloadModelData_140254380(ModelLoader* loader)
 {
     u16 count = loader->count;

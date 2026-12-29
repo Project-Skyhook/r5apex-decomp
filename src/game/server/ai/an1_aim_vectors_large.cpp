@@ -1,3 +1,4 @@
+// Server AI get aim up and get aim right.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -20,7 +21,7 @@ extern "C" float Floor_141201848(float);
 extern "C" void AngleVectors_14042C3A0(const Vector&, Vector*, Vector*, Vector*);
 }
 
-// @decomp va=0x140e89cf0 symbol=GetAimUp_140E89CF0 status=matched name=sub_140e89cf0 subsys=ai_and_nav
+// @decomp va=0x140e89cf0 symbol=GetAimUp_140E89CF0 status=cleaned name=GetAimUp subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* GetAimUp_140E89CF0(NPC* self, Vector* result)
 {
     struct { Vector angles, base; } aim;
@@ -34,7 +35,7 @@ extern "C" DECOMP_NOINLINE Vector* GetAimUp_140E89CF0(NPC* self, Vector* result)
     return result;
 }
 
-// @decomp va=0x140e89d80 symbol=GetAimRight_140E89D80 status=matched name=sub_140e89d80 subsys=ai_and_nav
+// @decomp va=0x140e89d80 symbol=GetAimRight_140E89D80 status=cleaned name=GetAimRight subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* GetAimRight_140E89D80(NPC* self, Vector* result)
 {
     struct { Vector angles, base; } aim;

@@ -4,6 +4,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_Player::vfunc_75 (PlayerModelChanged).
+// ---------------------------------------------------------------------------
+
 namespace PlayerModel
 {
 struct Renderable
@@ -99,7 +103,7 @@ FORCEINLINE void Player::LookupPose(const char *name)
         PoseDesc_14033DD80(model,index);
 }
 
-// @decomp va=0x140680c60 symbol=PlayerModelChanged_140680C60 status=matched name=C_Player::vfunc_75 subsys=client_entities
+// @decomp va=0x140680c60 symbol=PlayerModelChanged_140680C60 status=cleaned name=C_Player::vfunc_75 subsys=client_entities
 extern "C" void PlayerModelChanged_140680C60(Player *self)
 {
     BaseChanged_1405FC7D0(self);

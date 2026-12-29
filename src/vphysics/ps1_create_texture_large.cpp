@@ -1,3 +1,4 @@
+// Source Engine vphysics: CreateTexture implementation.
 #include <new>
 #include "tier0/platform.h"
 #include <string.h>
@@ -93,7 +94,7 @@ FORCEINLINE Texture::Texture()
 }
 }
 
-// @decomp va=0x1405a0d00 symbol=CreateTexture_1405A0D00 status=matched name=sub_1405a0d00 subsys=physics
+// @decomp va=0x1405a0d00 symbol=CreateTexture_1405A0D00 status=cleaned name=CreateTexture subsys=physics
 extern "C" DECOMP_NOINLINE Texture* CreateTexture_1405A0D00()
 {
     Memory();

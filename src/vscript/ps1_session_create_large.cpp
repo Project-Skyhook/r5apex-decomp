@@ -1,3 +1,4 @@
+// Source Engine vscript: CreateSession implementation.
 #include <new>
 #include "tier0/platform.h"
 #include <string.h>
@@ -124,7 +125,7 @@ static FORCEINLINE Session* Create(void* vm)
 }
 }
 
-// @decomp va=0x14108da00 symbol=CreateSession_14108DA00 status=matched name=sub_14108da00 subsys=squirrel_vm
+// @decomp va=0x14108da00 symbol=CreateSession_14108DA00 status=cleaned name=CreateSession subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE Session* CreateSession_14108DA00(void* vm, int, void* address, int flags)
 {
     alignas(8) byte socketData[408];

@@ -1,3 +1,4 @@
+// Source Engine game/shared: SendWeaponOwnerData implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -36,7 +37,7 @@ static FORCEINLINE Entity* Resolve(u32 handle)
 
 extern "C" bool g_SendAll_14D4EBF4D;
 
-// @decomp va=0x140fed670 symbol=SendWeaponOwnerData_140FED670 status=matched name=sub_140fed670 subsys=weapons_and_combat
+// @decomp va=0x140fed670 symbol=SendWeaponOwnerData_140FED670 status=cleaned name=SendWeaponOwnerData subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE const byte* SendWeaponOwnerData_140FED670(void*, const byte* weapon, const byte* data, int* recipient)
 {
     if (g_SendAll_14D4EBF4D)

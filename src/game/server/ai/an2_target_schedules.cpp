@@ -1,3 +1,4 @@
+// Server AI select enemy approach schedule and select enemy memory schedule.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -65,7 +66,7 @@ extern "C" bool HasEnemyMemory_140CA1580(void*, Entity*);
 extern "C" bool CheckScheduleState_140EDB540(NPC*);
 extern "C" bool CheckAlternateSchedule_140EC36E0(NPC*);
 
-// @decomp va=0x140ed97e0 symbol=SelectEnemyApproachSchedule status=matched subsys=ai_and_nav
+// @decomp va=0x140ed97e0 symbol=SelectEnemyApproachSchedule status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectEnemyApproachSchedule(NPC* self)
 {
     if (self->methods->GetEnemy(self))
@@ -89,7 +90,7 @@ extern "C" DECOMP_NOINLINE int SelectEnemyApproachSchedule(NPC* self)
     return 0;
 }
 
-// @decomp va=0x140ed94f0 symbol=SelectEnemyMemorySchedule status=matched subsys=ai_and_nav
+// @decomp va=0x140ed94f0 symbol=SelectEnemyMemorySchedule status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectEnemyMemorySchedule(NPC* self)
 {
     const unsigned conditions = self->initialConditions;

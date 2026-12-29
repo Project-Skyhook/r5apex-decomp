@@ -1,3 +1,4 @@
+// Server flag names registration.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -77,7 +78,7 @@ extern "C" const char* g_FlagNames_169509720[];
 }
 using namespace ServerFlagEnums;
 
-// @decomp va=0x140c71410 symbol=RegisterFlagNames_140C71410 status=matched name=sub_140c71410 subsys=server_and_world
+// @decomp va=0x140c71410 symbol=RegisterFlagNames_140C71410 status=cleaned name=RegisterFlagNames subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterFlagNames_140C71410(u16 type, SQVM* v, int count)
 {
     for (int i = 0; i < count; ++i)

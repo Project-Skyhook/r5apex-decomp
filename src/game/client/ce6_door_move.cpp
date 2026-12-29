@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DoorMover_Client::vfunc_108 (DoorMover_Move).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct DoorMover
@@ -17,7 +21,7 @@ extern "C" int BaseMover_Move_1405F4D40(DoorMover*, float, void*, float);
 extern "C" void DoorMover_FinishMove_140A16380(DoorMover*);
 }
 
-// @decomp va=0x14088eb70 symbol=DoorMover_Move status=matched name=DoorMover_Client::vfunc_108 subsys=client_entities
+// @decomp va=0x14088eb70 symbol=DoorMover_Move status=cleaned name=DoorMover_Client::vfunc_108 subsys=client_entities
 extern "C" DECOMP_NOINLINE int DoorMover_Move(DoorMover* door, float frameTime, void* movement, float fraction)
 {
     if (door->moveMode == 3)

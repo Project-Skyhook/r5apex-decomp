@@ -1,3 +1,4 @@
+// Server AI is unreachable.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -82,7 +83,7 @@ struct NPC
 };
 }
 
-// @decomp va=0x140e9a340 symbol=IsUnreachable_140E9A340 status=matched name=sub_140e9a340 subsys=ai_and_nav
+// @decomp va=0x140e9a340 symbol=IsUnreachable_140E9A340 status=cleaned name=IsUnreachable subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool IsUnreachable_140E9A340(NPC* npc, Entity* enemy)
 {
     for (int i = npc->unreachable.count - 1; i >= 0; --i)

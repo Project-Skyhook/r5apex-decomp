@@ -1,3 +1,4 @@
+// Source Engine networksystem: GetClientPartySub implementation.
 #include "tier0/platform.h"
 #include <stdlib.h>
 #include <wchar.h>
@@ -29,7 +30,7 @@ extern "C" const char* GetString_140474AE0(void*, const char*, const char*);
 extern "C" KeyValue* FindKey_1404744E0(void*, const char*, bool);
 }
 
-// @decomp va=0x140308240 symbol=GetClientPartySub_140308240 status=matched name=sub_140308240 subsys=network
+// @decomp va=0x140308240 symbol=GetClientPartySub_140308240 status=cleaned name=GetClientPartySub subsys=network
 extern "C" DECOMP_NOINLINE const char* GetClientPartySub_140308240(const void* object)
 {
     const auto* client = static_cast<const ClientPartyInfo*>(object);

@@ -1,3 +1,4 @@
+// Source Engine game/shared: C_WeaponX::GetWeaponModel implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -73,7 +74,7 @@ static FORCEINLINE bool UseWeapon(Entity* weapon)
 }
 }
 
-// @decomp va=0x140a357d0 symbol=GetWeaponModel_140A357D0 status=matched name=C_WeaponX::vfunc_19 subsys=weapons_and_combat
+// @decomp va=0x140a357d0 symbol=GetWeaponModel_140A357D0 status=cleaned name=C_WeaponX::GetWeaponModel subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int GetWeaponModel_140A357D0(Entity* weapon)
 {
     Entity* view = ViewModel(weapon);

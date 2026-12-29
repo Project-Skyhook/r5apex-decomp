@@ -1,3 +1,4 @@
+// Server destroy prop and destroy soundscape system.
 #include "tier0/platform.h"
 
 namespace
@@ -63,7 +64,7 @@ extern "C" void DestroyMember_140C95F10(void*);
 extern "C" void ClearList_1401E2E60(Vector*);
 }
 
-// @decomp va=0x140df8620 symbol=DestroyProp_140DF8620 status=matched name=sub_140df8620 subsys=server_and_world
+// @decomp va=0x140df8620 symbol=DestroyProp_140DF8620 status=cleaned name=DestroyProp subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyProp_140DF8620(byte* self)
 {
     --propCount_14D4ECEF0;
@@ -78,7 +79,7 @@ extern "C" DECOMP_NOINLINE void DestroyProp_140DF8620(byte* self)
     DestroyPropBase_140CC5120(self);
 }
 
-// @decomp va=0x140e09e20 symbol=DestroySoundscapeSystem_140E09E20 status=matched name=sub_140e09e20 subsys=server_and_world
+// @decomp va=0x140e09e20 symbol=DestroySoundscapeSystem_140E09E20 status=cleaned name=DestroySoundscapeSystem subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroySoundscapeSystem_140E09E20(byte* self)
 {
     auto lists = reinterpret_cast<Vector*>(self + 0x50);

@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: SentryLowerThink implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -83,7 +84,7 @@ extern "C" void Finish_140B4E700(byte*);
 extern "C" void EmptyThink_1401B3280(byte*);
 extern "C" void SetSentryState_14103CE20(byte*, int);
 
-// @decomp va=0x14103b350 symbol=SentryLowerThink_14103B350 status=matched name=sub_14103b350 subsys=weapons_and_combat
+// @decomp va=0x14103b350 symbol=SentryLowerThink_14103B350 status=cleaned name=SentryLowerThink subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SentryLowerThink_14103B350(byte* self)
 {
     SetNextThink_140B5CEC0(self, g_ThinkGlobals_14D4EC368->time, nullptr);

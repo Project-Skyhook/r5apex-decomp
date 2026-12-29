@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: RuiDestroy, UpdateTopology, SetPanelVectorArg.
+// ---------------------------------------------------------------------------
+
 namespace ClientRuiTopology
 {
 using namespace ScriptBinding;
@@ -58,19 +62,19 @@ static FORCEINLINE int Destroy(VM* vm, int mode)
     return 0;
 }
 
-// @decomp va=0x1407a4560 symbol=RuiDestroy_1407A4560 status=matched name=sub_1407a4560 subsys=client_entities
+// @decomp va=0x1407a4560 symbol=RuiDestroy_1407A4560 status=cleaned name=RuiDestroy subsys=client_entities
 extern "C" DECOMP_NOINLINE int RuiDestroy_1407A4560(VM* vm)
 {
     return FinishUI(vm, Destroy(vm, 0));
 }
 
-// @decomp va=0x1407a45e0 symbol=RuiDestroy_1407A45E0 status=matched name=sub_1407a45e0 subsys=client_entities
+// @decomp va=0x1407a45e0 symbol=RuiDestroy_1407A45E0 status=cleaned name=RuiDestroy subsys=client_entities
 extern "C" DECOMP_NOINLINE int RuiDestroy_1407A45E0(VM* vm)
 {
     return FinishUI(vm, Destroy(vm, 1));
 }
 
-// @decomp va=0x1407a4000 symbol=UpdateTopology_1407A4000 status=matched name=sub_1407a4000 subsys=client_entities
+// @decomp va=0x1407a4000 symbol=UpdateTopology_1407A4000 status=cleaned name=UpdateTopology subsys=client_entities
 extern "C" DECOMP_NOINLINE int UpdateTopology_1407A4000(VM* vm)
 {
     Topology* topo = GetTopology_140720DC0(vm, 1);
@@ -89,7 +93,7 @@ extern "C" DECOMP_NOINLINE int UpdateTopology_1407A4000(VM* vm)
     return FinishUI(vm, result);
 }
 
-// @decomp va=0x1407a5730 symbol=SetPanelVectorArg_1407A5730 status=matched name=sub_1407a5730 subsys=client_entities
+// @decomp va=0x1407a5730 symbol=SetPanelVectorArg_1407A5730 status=cleaned name=SetPanelVectorArg subsys=client_entities
 extern "C" DECOMP_NOINLINE int SetPanelVectorArg_1407A5730(VM* vm)
 {
     unsigned handle = GetPanelHandle_140720A20(vm, 0);

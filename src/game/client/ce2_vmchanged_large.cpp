@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_BaseViewModel::vfunc_9 (ViewModelChanged).
+// ---------------------------------------------------------------------------
+
 namespace ViewChanges
 {
 struct Entry
@@ -53,7 +57,7 @@ static FORCEINLINE byte *Resolve(unsigned handle)
     return entry.serial == (handle >> 16) ? entry.entity : nullptr;
 }
 
-// @decomp va=0x140628ca0 symbol=ViewModelChanged_140628CA0 status=matched name=C_BaseViewModel::vfunc_9 subsys=client_entities
+// @decomp va=0x140628ca0 symbol=ViewModelChanged_140628CA0 status=cleaned name=C_BaseViewModel::vfunc_9 subsys=client_entities
 extern "C" void ViewModelChanged_140628CA0(byte *self)
 {
     BaseChange_1405F5FC0(self);

@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::BaseTooltip::DeleteBaseTooltip, vgui::VPanel::DeleteVPanel, and vgui::TreeNodeText::DeleteTreeNodeText helpers.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -48,7 +49,7 @@ extern "C" void DestroyTextEntry_1404EF9C0(void*);
 extern "C" void Delete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x140501df0 symbol=DeleteBaseTooltip_140501DF0 status=matched name=vgui::BaseTooltip::vfunc_0 subsys=vgui_and_input
+// @decomp va=0x140501df0 symbol=DeleteBaseTooltip_140501DF0 status=cleaned name=vgui::BaseTooltip::DeleteBaseTooltip subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE BaseTooltip* DeleteBaseTooltip_140501DF0(BaseTooltip* tooltip, unsigned flags)
 {
     tooltip->methods = g_TooltipMethods_14138FE00;
@@ -58,7 +59,7 @@ extern "C" DECOMP_NOINLINE BaseTooltip* DeleteBaseTooltip_140501DF0(BaseTooltip*
     return tooltip;
 }
 
-// @decomp va=0x14052a490 symbol=DeleteVPanel_14052A490 status=matched name=vgui::VPanel::vfunc_0 subsys=vgui_and_input
+// @decomp va=0x14052a490 symbol=DeleteVPanel_14052A490 status=cleaned name=vgui::VPanel::DeleteVPanel subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE VPanel* DeleteVPanel_14052A490(VPanel* panel, unsigned flags)
 {
     panel->methods = g_VPanelMethods_141398AE0;
@@ -68,7 +69,7 @@ extern "C" DECOMP_NOINLINE VPanel* DeleteVPanel_14052A490(VPanel* panel, unsigne
     return panel;
 }
 
-// @decomp va=0x1405045c0 symbol=DeleteTreeNodeText_1405045C0 status=matched name=vgui::TreeNodeText::vfunc_37 subsys=vgui_and_input
+// @decomp va=0x1405045c0 symbol=DeleteTreeNodeText_1405045C0 status=cleaned name=vgui::TreeNodeText::DeleteTreeNodeText subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE TreeNodeText* DeleteTreeNodeText_1405045C0(TreeNodeText* text, unsigned flags)
 {
     text->length = 0;

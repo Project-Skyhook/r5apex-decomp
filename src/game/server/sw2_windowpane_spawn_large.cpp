@@ -1,3 +1,4 @@
+// Server CWindowPane window pane spawn.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -45,7 +46,7 @@ extern "C" void SetMoveType_140CFA4A0(WindowPane*, int, int);
 extern "C" void SetModel_140B61AB0(WindowPane*, const char*);
 }
 
-// @decomp va=0x140d4d9a0 symbol=WindowPaneSpawn_140D4D9A0 status=matched name=CWindowPane::vfunc_23 subsys=server_and_world
+// @decomp va=0x140d4d9a0 symbol=WindowPaneSpawn_140D4D9A0 status=cleaned name=CWindowPane::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void WindowPaneSpawn_140D4D9A0(WindowPane* self)
 {
     self->methods->precache(self);

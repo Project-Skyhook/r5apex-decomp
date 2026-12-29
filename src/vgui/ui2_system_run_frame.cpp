@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine vgui: CSystem::RunFrame implementation.
 #include "tier0/platform.h"
 #include <stdlib.h>
 
@@ -31,7 +32,7 @@ struct Input
 extern "C" Input g_Input_1641E58D0;
 }
 
-// @decomp va=0x140511be0 symbol=RunSystemFrame_140511BE0 status=matched name=CSystem::RunFrame subsys=vgui_and_input
+// @decomp va=0x140511be0 symbol=RunSystemFrame_140511BE0 status=cleaned name=CSystem::RunFrame subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void RunSystemFrame_140511BE0(System* self)
 {
     self->frameTime = self->methods->GetTime(self);

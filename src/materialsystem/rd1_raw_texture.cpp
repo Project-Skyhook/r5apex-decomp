@@ -1,3 +1,4 @@
+// Source Engine materialsystem: CreateTexRaw implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -33,7 +34,7 @@ extern "C" const ImageFormat g_Formats_141716900[128];
 extern "C" void TexAlloc_1403D5A10(Texture*, int, int, int, int, int, int, int);
 }
 
-// @decomp va=0x1403d5620 symbol=CreateTexRaw_1403D5620 status=matched name=sub_1403d5620 subsys=rendering
+// @decomp va=0x1403d5620 symbol=CreateTexRaw_1403D5620 status=cleaned name=CreateTexRaw subsys=rendering
 extern "C" DECOMP_NOINLINE Texture* CreateTexRaw_1403D5620(
     const char* name, int id, int width, int height, int depth, int format, int flags)
 {

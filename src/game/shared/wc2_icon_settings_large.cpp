@@ -1,3 +1,4 @@
+// Source Engine game/shared: CIconPanel::IconPanel_Settings and CIconPanel::IconPanelApplyScheme helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -65,7 +66,7 @@ static FORCEINLINE int ReadInt(Key* key)
 }
 }
 
-// @decomp va=0x140a6e090 symbol=IconPanel_Settings_140A6E090 status=matched name=CIconPanel::vfunc_95 subsys=weapons_and_combat
+// @decomp va=0x140a6e090 symbol=IconPanel_Settings_140A6E090 status=cleaned name=CIconPanel::IconPanel_Settings subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void IconPanel_Settings_140A6E090(Panel* panel, Key* settings)
 {
     const char* name = GetString_140474AE0(settings, "icon", "");
@@ -77,7 +78,7 @@ extern "C" DECOMP_NOINLINE void IconPanel_Settings_140A6E090(Panel* panel, Key* 
 }
 
 
-// @decomp va=0x140a6e250 symbol=IconPanelApplyScheme_140A6E250 status=matched name=CIconPanel::vfunc_94 subsys=weapons_and_combat
+// @decomp va=0x140a6e250 symbol=IconPanelApplyScheme_140A6E250 status=cleaned name=CIconPanel::IconPanelApplyScheme subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void IconPanelApplyScheme_140A6E250(Panel* panel, Scheme* scheme)
 {
     ApplyScheme_1404C98C0(panel, scheme);

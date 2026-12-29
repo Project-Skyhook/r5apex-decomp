@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: Regex_AppendAtom implementation.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -21,7 +22,7 @@ struct Pattern
 extern "C" Atom* Grow_14108D990(Atom*, u32, u32, int);
 }
 
-// @decomp va=0x14105dfd0 symbol=Append_14105DFD0 status=matched name=Regex_AppendAtom subsys=audio_and_miles
+// @decomp va=0x14105dfd0 symbol=Append_14105DFD0 status=cleaned name=Regex_AppendAtom subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Append_14105DFD0(Pattern* pattern, int kind, int context)
 {
     Atom atom;

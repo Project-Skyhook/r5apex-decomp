@@ -4,6 +4,10 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CClientShadowMgr::vfunc_25 (GetShadowParams).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vector
@@ -58,7 +62,7 @@ extern "C" ShadowAtlas g_Atlases_164734D00[];
 extern "C" void GetTileRect_1407453A0(ShadowAtlas*, unsigned, unsigned*, unsigned*, unsigned*);
 }
 
-// @decomp va=0x1405d2790 symbol=GetShadowParams_1405D2790 status=matched name=CClientShadowMgr::vfunc_25 subsys=client_entities
+// @decomp va=0x1405d2790 symbol=GetShadowParams_1405D2790 status=cleaned name=CClientShadowMgr::vfunc_25 subsys=client_entities
 extern "C" DECOMP_NOINLINE void GetShadowParams_1405D2790(ShadowManager* manager, u16 handle, ShadowParams* out)
 {
     const Shadow& shadow = manager->shadows[handle];

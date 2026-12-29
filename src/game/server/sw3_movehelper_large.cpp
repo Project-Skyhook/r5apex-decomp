@@ -1,3 +1,4 @@
+// Server CMoveHelperServer helper: move helper console printf.
 #include <stdio.h>
 #include <stdarg.h>
 
@@ -11,7 +12,7 @@ extern Interface* g_Engine_14D4EC388;
 }
 using namespace ServerMoveHelper;
 
-// @decomp va=0x140d6b9c0 symbol=MoveHelperConsolePrintf status=matched name=CMoveHelperServer::vfunc_6 subsys=server_and_world
+// @decomp va=0x140d6b9c0 symbol=MoveHelperConsolePrintf status=cleaned name=CMoveHelperServer::vfunc_6 subsys=server_and_world
 extern "C" void MoveHelperConsolePrintf(void*, int index, const char* format, ...)
 {
     char text[8192];

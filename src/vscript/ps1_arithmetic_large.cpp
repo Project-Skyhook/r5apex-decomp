@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine vscript: Subtract, Divide, and Modulo implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -76,7 +77,7 @@ static DECOMP_NOINLINE const char* TypeName_140B2BD50(s32 nType)
 }
 }
 
-// @decomp va=0x141099580 symbol=Subtract_141099580 status=matched name=sub_141099580 subsys=squirrel_vm
+// @decomp va=0x141099580 symbol=Subtract_141099580 status=cleaned name=Subtract subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Subtract_141099580(VM* vm, Object& result, const Object& a, const Object& b)
 {
     if (a.type & b.type & 0x04000000)
@@ -111,7 +112,7 @@ extern "C" DECOMP_NOINLINE bool Subtract_141099580(VM* vm, Object& result, const
     return false;
 }
 
-// @decomp va=0x141099900 symbol=Divide_141099900 status=matched name=sub_141099900 subsys=squirrel_vm
+// @decomp va=0x141099900 symbol=Divide_141099900 status=cleaned name=Divide subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Divide_141099900(VM* vm, Object& result, const Object& a, const Object& b)
 {
     if (a.type & b.type & 0x04000000)
@@ -158,7 +159,7 @@ extern "C" DECOMP_NOINLINE bool Divide_141099900(VM* vm, Object& result, const O
     return false;
 }
 
-// @decomp va=0x141099aa0 symbol=Modulo_141099AA0 status=matched name=sub_141099AA0 subsys=squirrel_vm
+// @decomp va=0x141099aa0 symbol=Modulo_141099AA0 status=cleaned name=Modulo subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Modulo_141099AA0(VM* vm, Object& result, const Object& a, const Object& b)
 {
     if (a.type & b.type & 0x04000000)

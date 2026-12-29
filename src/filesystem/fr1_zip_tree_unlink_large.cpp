@@ -1,3 +1,4 @@
+// Source Engine filesystem: ZipTree_Unlink implementation.
 #include "tier1/utl_tree_ops.h"
 
 namespace
@@ -21,7 +22,7 @@ static FORCEINLINE void Replace(Tree* tree, int node, int replacement)
 }
 }
 
-// @decomp va=0x140392d20 symbol=ZipTree_Unlink_140392D20 status=matched name=sub_140392d20 subsys=files_and_rpak
+// @decomp va=0x140392d20 symbol=ZipTree_Unlink_140392D20 status=cleaned name=ZipTree_Unlink subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ZipTree_Unlink_140392D20(Tree* tree, int node)
 {
     if (node == -1)

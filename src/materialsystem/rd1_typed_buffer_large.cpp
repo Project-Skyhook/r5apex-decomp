@@ -1,3 +1,4 @@
+// Source Engine materialsystem: CreateTypedBuffer implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -41,7 +42,7 @@ extern "C" void* g_Lock_167198720;
 extern "C" TypedBuffer g_TypedBuffers_167198740[32];
 }
 
-// @decomp va=0x1403efe80 symbol=CreateTypedBuffer_1403EFE80 status=matched name=sub_1403efe80 subsys=rendering
+// @decomp va=0x1403efe80 symbol=CreateTypedBuffer_1403EFE80 status=cleaned name=CreateTypedBuffer subsys=rendering
 extern "C" DECOMP_NOINLINE unsigned CreateTypedBuffer_1403EFE80(void*, unsigned count, const void* data)
 {
     AcquireSRWLockExclusive(&g_Lock_167198720);

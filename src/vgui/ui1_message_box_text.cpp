@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::GuiMessageBox::MessageBox_SetText and vgui::GuiMessageBox::MessageBox_OnCommand helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -66,7 +67,7 @@ extern "C" Localize* g_Localize_14D40B388;
 extern "C" void SetTextImage_1404FEE10(void*, const char*, const char**, int);
 }
 
-// @decomp va=0x1404bec80 symbol=MessageBox_SetText_1404BEC80 status=matched name=vgui::GuiMessageBox::vfunc_313 subsys=vgui_and_input
+// @decomp va=0x1404bec80 symbol=MessageBox_SetText_1404BEC80 status=cleaned name=vgui::GuiMessageBox::MessageBox_SetText subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void MessageBox_SetText_1404BEC80(MessageBox* element, const char* text)
 {
     auto label = element->label;
@@ -90,7 +91,7 @@ extern "C" DECOMP_NOINLINE void MessageBox_SetText_1404BEC80(MessageBox* element
 
 
 
-// @decomp va=0x1404be1b0 symbol=MessageBox_OnCommand_1404BE1B0 status=matched name=vgui::GuiMessageBox::vfunc_101 subsys=vgui_and_input
+// @decomp va=0x1404be1b0 symbol=MessageBox_OnCommand_1404BE1B0 status=cleaned name=vgui::GuiMessageBox::MessageBox_OnCommand subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void MessageBox_OnCommand_1404BE1B0(MessageBox* box, const char* command)
 {
     auto input = g_Input_14D40B3B8;

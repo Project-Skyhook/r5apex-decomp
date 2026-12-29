@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: Miles_CompileBuffer implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -13,7 +14,7 @@ extern "C" void Begin_141068E60(void*, VM*, Input*, const char*);
 extern "C" bool Compile_141069520(void*, bool, void*, int, void*, int);
 }
 
-// @decomp va=0x141065fe0 symbol=Miles_CompileBuffer_141065FE0 status=matched name=sub_141065fe0 subsys=audio_and_miles
+// @decomp va=0x141065fe0 symbol=Miles_CompileBuffer_141065FE0 status=cleaned name=Miles_CompileBuffer subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_CompileBuffer_141065FE0(VM* vm, const char* buffer, int size, const char* filename)
 {
     Input input;

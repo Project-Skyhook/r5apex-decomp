@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: CopyValidContacts implementation.
 
 #include "tier0/platform.h"
 #include <cmath>
@@ -32,7 +33,7 @@ struct ContactRecord
 };
 }
 
-// @decomp va=0x140a91430 symbol=CopyValidContacts_140A91430 status=matched name=sub_140a91430 subsys=weapons_and_combat
+// @decomp va=0x140a91430 symbol=CopyValidContacts_140A91430 status=cleaned name=CopyValidContacts subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE s32 CopyValidContacts_140A91430(
     const ContactWorkspace* workspace, u8* output, s32 stride)
 {

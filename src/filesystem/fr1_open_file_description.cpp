@@ -1,3 +1,4 @@
+// Source Engine filesystem: OpenRecord_CopyDescription implementation.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -22,7 +23,7 @@ extern "C" Allocator* g_Allocator_14D40B538;
 extern "C" Allocator* CreateAllocator_140462930();
 }
 
-// @decomp va=0x14038be30 symbol=OpenRecord_CopyDescription_14038BE30 status=matched name=sub_14038be30 subsys=files_and_rpak
+// @decomp va=0x14038be30 symbol=OpenRecord_CopyDescription_14038BE30 status=cleaned name=OpenRecord_CopyDescription subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE OpenRecord* OpenRecord_CopyDescription_14038BE30(OpenRecord* destination, const OpenRecord* source)
 {
     size_t count = std::strlen(source->description) + 1;

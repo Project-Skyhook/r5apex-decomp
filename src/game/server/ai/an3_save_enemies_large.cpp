@@ -1,3 +1,4 @@
+// Server AI CAI_EnemiesListSaveRestoreOps helper: save enemies.
 #include "tier0/platform.h"
 
 namespace
@@ -75,7 +76,7 @@ struct Save
 extern "C" byte g_EnemyInfoMap_14172BD60[];
 }
 
-// @decomp va=0x140f01ca0 symbol=SaveEnemies_140F01CA0 status=matched name=CAI_EnemiesListSaveRestoreOps::vfunc_0 subsys=ai_and_nav
+// @decomp va=0x140f01ca0 symbol=SaveEnemies_140F01CA0 status=cleaned name=CAI_EnemiesListSaveRestoreOps::vfunc_0 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SaveEnemies_140F01CA0(void*, Field* field, Save* save)
 {
     EnemyList* list = field->list;

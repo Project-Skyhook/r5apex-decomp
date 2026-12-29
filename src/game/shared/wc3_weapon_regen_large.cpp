@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: ShouldRegenAmmo implementation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -11,7 +12,7 @@ static FORCEINLINE T& Field(byte* self, size_t offset)
     return *reinterpret_cast<T*>(self + offset);
 }
 
-// @decomp va=0x14101ce40 symbol=ShouldRegenAmmo_14101CE40 status=matched name=sub_14101ce40 subsys=weapons_and_combat
+// @decomp va=0x14101ce40 symbol=ShouldRegenAmmo_14101CE40 status=cleaned name=ShouldRegenAmmo subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ShouldRegenAmmo_14101CE40(byte* self)
 {
     if (Field<float>(self, 0x1b10) <= 0.f || Field<float>(self, 0x11f4) == 0.f)

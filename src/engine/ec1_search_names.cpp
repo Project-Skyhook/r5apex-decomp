@@ -1,3 +1,4 @@
+// Source Engine engine: FindNameIndex implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -65,7 +66,7 @@ static DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right
 }
 }
 
-// @decomp va=0x1401ee220 symbol=FindNameIndex_1401EE220 status=matched name=sub_1401ee220 subsys=engine_core
+// @decomp va=0x1401ee220 symbol=FindNameIndex_1401EE220 status=cleaned name=FindNameIndex subsys=engine_core
 extern "C" DECOMP_NOINLINE int FindNameIndex_1401EE220(const NameIndex* index, const char* name)
 {
     int first = 0;

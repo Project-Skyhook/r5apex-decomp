@@ -1,3 +1,4 @@
+// Server VScript binding for find weapon.
 #include "vscript/script_instance.h"
 
 namespace ServerWeaponQuery
@@ -45,7 +46,7 @@ static FORCEINLINE Weapon* Find(Entity* entity)
 }
 using namespace ServerWeaponQuery;
 
-// @decomp va=0x140d20f70 symbol=SQ_FindWeapon_140D20F70 status=matched name=sub_140d20f70 subsys=server_and_world
+// @decomp va=0x140d20f70 symbol=SQ_FindWeapon_140D20F70 status=cleaned name=SQ_FindWeapon subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_FindWeapon_140D20F70(VM* vm)
 {
     void* receiver;

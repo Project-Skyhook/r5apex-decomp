@@ -1,4 +1,5 @@
 // @decomp-flags /volatile:iso
+// Source Engine filesystem: std::_Sort_unchecked<VpkDirectorySort::Record> implementation.
 #include <algorithm>
 #include <string.h>
 
@@ -69,4 +70,4 @@ using namespace VpkDirectorySort;
 
 template void std::_Sort_unchecked(Record*, Record*, long long, Compare);
 
-// @decomp va=0x14039a5c0 symbol=??$_Sort_unchecked@PEAURecord@VpkDirectorySort@@UCompare@2@@std@@YAXPEAURecord@VpkDirectorySort@@0_JUCompare@2@@Z status=matched name=sub_14039a5c0 subsys=files_and_rpak
+// @decomp va=0x14039a5c0 symbol=??$_Sort_unchecked@PEAURecord@VpkDirectorySort@@UCompare@2@@std@@YAXPEAURecord@VpkDirectorySort@@0_JUCompare@2@@Z status=cleaned name=std::_Sort_unchecked<VpkDirectorySort::Record> subsys=files_and_rpak

@@ -1,3 +1,4 @@
+// Source Engine networksystem: PartySyncLocalRecord implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -49,7 +50,7 @@ extern "C" char g_PartyGroup_14B37C534[64];
 extern "C" char g_PartyMembers_14B37C574[6][64];
 }
 
-// @decomp va=0x140334170 symbol=PartySyncLocalRecord_140334170 status=matched name=sub_140334170 subsys=network
+// @decomp va=0x140334170 symbol=PartySyncLocalRecord_140334170 status=cleaned name=PartySyncLocalRecord subsys=network
 extern "C" DECOMP_NOINLINE void PartySyncLocalRecord_140334170(PartyClient* client)
 {
     auto& previous = client->previous;

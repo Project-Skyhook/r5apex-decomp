@@ -1,3 +1,4 @@
+// Server script entity query.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -67,7 +68,7 @@ extern "C" Variant* ReadEntity_140C352F0(Variant*, void*);
 extern "C" void* GetEntity_141056980(VM*, Argument*, void*);
 extern "C" byte g_EntityClass_1423A29D0;
 
-// @decomp va=0x140c87240 symbol=ScriptEntityQuery_140C87240 status=matched name=sub_140c87240 subsys=server_and_world
+// @decomp va=0x140c87240 symbol=ScriptEntityQuery_140C87240 status=cleaned name=ScriptEntityQuery subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptEntityQuery_140C87240(VM* vm)
 {
     Variant result;

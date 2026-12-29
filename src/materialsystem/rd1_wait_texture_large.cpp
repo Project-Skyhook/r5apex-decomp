@@ -1,3 +1,4 @@
+// Source Engine materialsystem: WaitTextureCopy implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -57,7 +58,7 @@ extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(void*);
 extern "C" __declspec(dllimport) int SleepConditionVariableSRW(void*, void*, unsigned, unsigned);
 }
 
-// @decomp va=0x1403f04c0 symbol=WaitTextureCopy_1403F04C0 status=matched name=sub_1403f04c0 subsys=rendering
+// @decomp va=0x1403f04c0 symbol=WaitTextureCopy_1403F04C0 status=cleaned name=WaitTextureCopy subsys=rendering
 extern "C" DECOMP_NOINLINE void WaitTextureCopy_1403F04C0(unsigned index)
 {
     auto& queue = g_Queue_14C1E13A0;

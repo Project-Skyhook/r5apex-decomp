@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <string.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: UpdatePlayerName.
+// ---------------------------------------------------------------------------
+
 namespace PlayerNames
 {
 struct PlayerInfo
@@ -49,7 +53,7 @@ static FORCEINLINE const char *Pool(const char *text)
     return *text ? Intern_14047BDA0(g_Pool_1647CCF48,text) : nullptr;
 }
 
-// @decomp va=0x14068d690 symbol=UpdatePlayerName_14068D690 status=matched name=sub_14068d690 subsys=client_entities
+// @decomp va=0x14068d690 symbol=UpdatePlayerName_14068D690 status=cleaned name=UpdatePlayerName subsys=client_entities
 extern "C" void UpdatePlayerName_14068D690(Resource *self,int index)
 {
     bool update = false;

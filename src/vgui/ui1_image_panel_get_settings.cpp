@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::ImagePanel::GetSettings implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -76,7 +77,7 @@ static FORCEINLINE void SetInteger(KeyValues* settings, const char* key, int num
 }
 }
 
-// @decomp va=0x1404a99c0 symbol=ImagePanel_GetSettings_1404A99C0 status=matched name=vgui::ImagePanel::vfunc_96 subsys=vgui_and_input
+// @decomp va=0x1404a99c0 symbol=ImagePanel_GetSettings_1404A99C0 status=cleaned name=vgui::ImagePanel::GetSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ImagePanel_GetSettings_1404A99C0(ImagePanel* panel, KeyValues* settings)
 {
     Panel_GetSettings_1404CBD80(panel, settings);

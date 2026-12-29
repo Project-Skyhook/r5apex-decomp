@@ -4,6 +4,10 @@
 #include "tier0/platform.h"
 #include <algorithm>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities (2 functions): std::_Partition_by_median_guess_unchecked<ClientRecordPartition::Record*,SecondaryDescendingKey>, and 1 more.
+// ---------------------------------------------------------------------------
+
 namespace ClientRecordPartition
 {
 struct Record {
@@ -34,9 +38,9 @@ _Partition_by_median_guess_unchecked<ClientRecordPointerArray, ClientRecordPoint
 }
 }
 
-// @decomp va=0x1406b8e70 symbol=??$_Partition_by_median_guess_unchecked@PEAPEAURecord@ClientRecordPartition@@USecondaryDescendingKey@2@@std@@YA?AU?$pair@PEAPEAURecord@ClientRecordPartition@@PEAPEAU12@@0@PEAPEAURecord@ClientRecordPartition@@0USecondaryDescendingKey@3@@Z status=matched name=sub_1406b8e70 subsys=client_entities
+// @decomp va=0x1406b8e70 symbol=??$_Partition_by_median_guess_unchecked@PEAPEAURecord@ClientRecordPartition@@USecondaryDescendingKey@2@@std@@YA?AU?$pair@PEAPEAURecord@ClientRecordPartition@@PEAPEAU12@@0@PEAPEAURecord@ClientRecordPartition@@0USecondaryDescendingKey@3@@Z status=cleaned name=std::_Partition_by_median_guess_unchecked<ClientRecordPartition::Record*,SecondaryDescendingKey> subsys=client_entities
 auto g_KeepClientRecordPartition = &std::_Partition_by_median_guess_unchecked<ClientRecordPointerArray, ClientRecordPointerCompare>;
 
-// @decomp va=0x1406b4210 symbol=??$_Sort_unchecked@PEAPEAURecord@ClientRecordPartition@@UDescendingKey@2@@std@@YAXPEAPEAURecord@ClientRecordPartition@@0_JUDescendingKey@2@@Z status=matched name=sub_1406b4210 subsys=client_entities
+// @decomp va=0x1406b4210 symbol=??$_Sort_unchecked@PEAPEAURecord@ClientRecordPartition@@UDescendingKey@2@@std@@YAXPEAPEAURecord@ClientRecordPartition@@0_JUDescendingKey@2@@Z status=cleaned name=std::_Sort_unchecked<ClientRecordPartition::Record*,DescendingKey> subsys=client_entities
 auto g_KeepClientRecordSort = &std::_Sort_unchecked<ClientRecordPointerArray, ClientRecordPointerCompare>;
 

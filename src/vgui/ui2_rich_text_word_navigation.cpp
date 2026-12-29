@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::RichTextCommon::MoveCursorNextWord and vgui::RichTextCommon::MoveCursorPrevWord helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -20,7 +21,7 @@ struct RichText
 extern "C" int IsSpace_1411BBE04(wchar_t);
 }
 
-// @decomp va=0x1404de220 symbol=RichTextCommon_1404DE220 status=matched name=vgui::RichTextCommon::vfunc_284 subsys=vgui_and_input
+// @decomp va=0x1404de220 symbol=RichTextCommon_1404DE220 status=cleaned name=vgui::RichTextCommon::MoveCursorNextWord subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void RichTextCommon_1404DE220(RichText* text)
 {
     while (++text->cursor < text->length)
@@ -34,7 +35,7 @@ extern "C" DECOMP_NOINLINE void RichTextCommon_1404DE220(RichText* text)
     text->methods->Repaint(text);
 }
 
-// @decomp va=0x1404de2e0 symbol=RichTextCommon_1404DE2E0 status=matched name=vgui::RichTextCommon::vfunc_285 subsys=vgui_and_input
+// @decomp va=0x1404de2e0 symbol=RichTextCommon_1404DE2E0 status=cleaned name=vgui::RichTextCommon::MoveCursorPrevWord subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void RichTextCommon_1404DE2E0(RichText* text)
 {
     if (text->cursor < 1)

@@ -1,3 +1,4 @@
+// Server AI CAI_FollowBehavior helper: get follow parameters.
 #include "tier0/platform.h"
 
 namespace
@@ -33,7 +34,7 @@ struct FollowParameters
 };
 }
 
-// @decomp va=0x140ee80f0 symbol=GetFollowParameters status=matched name=CAI_FollowBehavior::vfunc_5 subsys=ai_and_nav
+// @decomp va=0x140ee80f0 symbol=GetFollowParameters status=cleaned name=CAI_FollowBehavior::vfunc_5 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void GetFollowParameters(const FollowBehavior* self, FollowParameters* parameters)
 {
     const Goal* goal = self->owner->goal;

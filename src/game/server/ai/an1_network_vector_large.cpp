@@ -1,3 +1,4 @@
+// Server AI set network vector.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -42,7 +43,7 @@ static FORCEINLINE void Assign(Vector* value, const Vector& next)
 }
 }
 
-// @decomp va=0x140e9b750 symbol=SetNetworkVector_140E9B750 status=matched name=sub_140e9b750 subsys=ai_and_nav
+// @decomp va=0x140e9b750 symbol=SetNetworkVector_140E9B750 status=cleaned name=SetNetworkVector subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetNetworkVector_140E9B750(NPC* npc, const Vector& next, bool force)
 {
     const Settings& settings = g_Settings_165E4B850[npc->settings];

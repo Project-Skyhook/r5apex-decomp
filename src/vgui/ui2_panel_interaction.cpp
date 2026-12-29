@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::RichTextThreadSafe::SetRichTextGroup and FindDragSource helpers.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -40,7 +41,7 @@ struct Panel
 };
 }
 
-// @decomp va=0x1404e0160 symbol=SetRichTextGroup_1404E0160 status=matched name=vgui::RichTextThreadSafe::vfunc_249 subsys=vgui_and_input
+// @decomp va=0x1404e0160 symbol=SetRichTextGroup_1404E0160 status=cleaned name=vgui::RichTextThreadSafe::SetRichTextGroup subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool SetRichTextGroup_1404E0160(LockedRichText* panel, const char* name)
 {
     ScopedLock lock(panel->lock);
@@ -50,7 +51,7 @@ extern "C" DECOMP_NOINLINE bool SetRichTextGroup_1404E0160(LockedRichText* panel
     return true;
 }
 
-// @decomp va=0x1404d0380 symbol=FindDragSource_1404D0380 status=matched name=shared_vfunc_4d0380 subsys=vgui_and_input
+// @decomp va=0x1404d0380 symbol=FindDragSource_1404D0380 status=cleaned name=FindDragSource subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* FindDragSource_1404D0380(Panel* panel, const void* event)
 {
     if (panel->drag->draggable && panel->methods->CanStartDrag(panel))

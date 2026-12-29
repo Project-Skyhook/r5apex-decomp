@@ -1,3 +1,4 @@
+// Server AI can use navigation transition.
 #include "tier0/platform.h"
 
 namespace
@@ -17,7 +18,7 @@ struct NPC
 };
 }
 
-// @decomp va=0x140ec09c0 symbol=CanUseNavigationTransition status=matched name=sub_140EC09C0 subsys=ai_and_nav
+// @decomp va=0x140ec09c0 symbol=CanUseNavigationTransition status=cleaned name=CanUseNavigationTransition subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CanUseNavigationTransition(const NPC* self)
 {
     if (!(self->flags & 0x2000000))

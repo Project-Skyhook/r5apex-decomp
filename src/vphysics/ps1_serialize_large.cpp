@@ -1,3 +1,4 @@
+// Source Engine vphysics: SerializeImage implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -85,7 +86,7 @@ static FORCEINLINE void Put_14047EC90(Buffer* b, const void* data, ptrdiff_t siz
     }
 }
 
-// @decomp va=0x1405a2c70 symbol=SerializeImage_1405A2C70 status=matched name=sub_1405a2c70 subsys=physics
+// @decomp va=0x1405a2c70 symbol=SerializeImage_1405A2C70 status=cleaned name=SerializeImage subsys=physics
 extern "C" DECOMP_NOINLINE bool SerializeImage_1405A2C70(Texture* texture, Buffer* output)
 {
     for (int mip = texture->mips - 1; mip >= 0; --mip)

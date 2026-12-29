@@ -1,3 +1,4 @@
+// Source Engine vscript: AddParameter implementation.
 #include <new>
 #include "tier0/platform.h"
 
@@ -55,7 +56,7 @@ extern "C" ObjectPtr* Resize_14108D990(ObjectPtr*, u32, u32, int);
 extern "C" int RecordLocal_141088040(State*, const Object*, void*, int);
 }
 
-// @decomp va=0x141086220 symbol=AddParameter_141086220 status=matched name=sub_141086220 subsys=squirrel_vm
+// @decomp va=0x141086220 symbol=AddParameter_141086220 status=cleaned name=AddParameter subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void AddParameter_141086220(State* state, const Object* name, void* info)
 {
     PushLocal_141085F60(state, name, info);

@@ -1,3 +1,4 @@
+// Source Engine vgui: NewTreeNode implementation.
 #include <intrin.h>
 
 namespace
@@ -106,7 +107,7 @@ static __forceinline void Grow(Tree& list)
     }
 }
 
-// @decomp va=0x140538140 symbol=NewTreeNode_140538140 status=matched name=sub_140538140 subsys=vgui_and_input
+// @decomp va=0x140538140 symbol=NewTreeNode_140538140 status=cleaned name=NewTreeNode subsys=vgui_and_input
 extern "C" __declspec(noinline) Index NewTreeNode_140538140(Tree* tree)
 {
     Index index;

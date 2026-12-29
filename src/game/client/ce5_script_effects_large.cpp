@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ScriptGetGamemodeVar, ScriptSetEffectFlags, ScriptSetEffectTransform.
+// ---------------------------------------------------------------------------
+
 namespace ClientScriptEffects
 {
 using namespace ScriptBinding;
@@ -25,7 +29,7 @@ static FORCEINLINE const Vector& GetVector(const Value& value)
     return *reinterpret_cast<const Vector*>(reinterpret_cast<const byte*>(&value) + 4);
 }
 
-// @decomp va=0x1408487d0 symbol=ScriptGetGamemodeVar_1408487D0 status=matched name=sub_1408487d0 subsys=client_entities
+// @decomp va=0x1408487d0 symbol=ScriptGetGamemodeVar_1408487D0 status=cleaned name=ScriptGetGamemodeVar subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptGetGamemodeVar_1408487D0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -37,7 +41,7 @@ extern "C" DECOMP_NOINLINE int ScriptGetGamemodeVar_1408487D0(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x1408495a0 symbol=ScriptSetEffectFlags_1408495A0 status=matched name=sub_1408495a0 subsys=client_entities
+// @decomp va=0x1408495a0 symbol=ScriptSetEffectFlags_1408495A0 status=cleaned name=ScriptSetEffectFlags subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptSetEffectFlags_1408495A0(VM* vm)
 {
     const Value* __restrict args = vm->args;
@@ -48,7 +52,7 @@ extern "C" DECOMP_NOINLINE int ScriptSetEffectFlags_1408495A0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140849920 symbol=ScriptSetEffectTransform_140849920 status=matched name=sub_140849920 subsys=client_entities
+// @decomp va=0x140849920 symbol=ScriptSetEffectTransform_140849920 status=cleaned name=ScriptSetEffectTransform subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptSetEffectTransform_140849920(VM* vm)
 {
     const Value* __restrict args = vm->args;

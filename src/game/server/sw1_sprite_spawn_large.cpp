@@ -1,3 +1,4 @@
+// Server CSprite sprite spawn.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 // @decomp-ltcg
@@ -98,7 +99,7 @@ static DECOMP_NOINLINE void SetBrightness_140C324A0(Sprite* sprite, int value, f
 }
 using namespace ServerSprites;
 
-// @decomp va=0x140c31a90 symbol=SpriteSpawn_140C31A90 status=matched name=CSprite::vfunc_23 subsys=server_and_world
+// @decomp va=0x140c31a90 symbol=SpriteSpawn_140C31A90 status=cleaned name=CSprite::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SpriteSpawn_140C31A90(Sprite* sprite)
 {
     SetSolid_140B72690(sprite->collision, 0);

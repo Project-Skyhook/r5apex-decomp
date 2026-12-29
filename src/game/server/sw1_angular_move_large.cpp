@@ -1,3 +1,4 @@
+// Server start angular move.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -71,7 +72,7 @@ struct Mover
 };
 }
 
-// @decomp va=0x140c23ca0 symbol=StartAngularMove_140C23CA0 status=matched name=sub_140c23ca0 subsys=server_and_world
+// @decomp va=0x140c23ca0 symbol=StartAngularMove_140C23CA0 status=cleaned name=StartAngularMove subsys=server_and_world
 extern "C" DECOMP_NOINLINE void StartAngularMove_140C23CA0(Mover* __restrict self, const Vector& first, float speed)
 {
     if (self->physics)

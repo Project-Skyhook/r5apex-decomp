@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: Miles_IsTypeOperand implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -13,7 +14,7 @@ struct Node
 };
 }
 
-// @decomp va=0x14106c6d0 symbol=Miles_IsTypeOperand_14106C6D0 status=matched name=sub_14106c6d0 subsys=audio_and_miles
+// @decomp va=0x14106c6d0 symbol=Miles_IsTypeOperand_14106C6D0 status=cleaned name=Miles_IsTypeOperand subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE bool Miles_IsTypeOperand_14106C6D0(Compiler*, const Node* node)
 {
     for (;;)

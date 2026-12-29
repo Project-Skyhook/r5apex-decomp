@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SendTeamChatMessage.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Engine;
@@ -21,7 +25,7 @@ extern "C" Engine* g_Engine_14D415040;
 extern "C" void ChatWarning_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x140772c40 symbol=SendTeamChatMessage_140772C40 status=matched name=sub_140772c40 subsys=client_entities
+// @decomp va=0x140772c40 symbol=SendTeamChatMessage_140772C40 status=cleaned name=SendTeamChatMessage subsys=client_entities
 extern "C" DECOMP_NOINLINE void SendTeamChatMessage_140772C40(const char* message)
 {
     if (!message || !*message)

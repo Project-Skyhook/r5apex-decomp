@@ -1,3 +1,4 @@
+// Server AI CAI_Navigator helper: set path activity.
 #include "tier0/platform.h"
 
 namespace
@@ -29,7 +30,7 @@ struct Actor
 extern "C" int TranslateActivity_140E96610(Actor*, int, void*);
 }
 
-// @decomp va=0x140f145e0 symbol=SetPathActivity_140F145E0 status=matched name=CAI_Navigator::vfunc_3 subsys=ai_and_nav
+// @decomp va=0x140f145e0 symbol=SetPathActivity_140F145E0 status=cleaned name=CAI_Navigator::vfunc_3 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool SetPathActivity_140F145E0(void** secondary)
 {
     Actor* actor = static_cast<Actor*>(secondary[-1]);

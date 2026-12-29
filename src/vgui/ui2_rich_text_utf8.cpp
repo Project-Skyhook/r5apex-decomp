@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::RichTextCommon::GetRichTextUtf8 implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -13,7 +14,7 @@ struct RichText
 extern "C" __declspec(dllimport) int WideCharToMultiByte(unsigned, unsigned, const wchar_t*, int, char*, int, const char*, int*);
 }
 
-// @decomp va=0x1404ded50 symbol=GetRichTextUtf8_1404DED50 status=matched name=vgui::RichTextCommon::vfunc_241 subsys=vgui_and_input
+// @decomp va=0x1404ded50 symbol=GetRichTextUtf8_1404DED50 status=cleaned name=vgui::RichTextCommon::GetRichTextUtf8 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void GetRichTextUtf8_1404DED50(RichText* self, int start, char* output, int capacity)
 {
     wchar_t wide[4096];

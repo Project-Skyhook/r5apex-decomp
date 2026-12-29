@@ -1,3 +1,4 @@
+// Source Engine vgui: ContinuousAnalogBar_Create implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -75,7 +76,7 @@ static bool g_AnimationsRegistered_1696CC60B;
 static bool g_VariablesRegistered_1696CC606;
 }
 
-// @decomp va=0x1404839c0 symbol=ContinuousAnalogBar_Create_1404839C0 status=matched name=sub_1404839c0 subsys=vgui_and_input
+// @decomp va=0x1404839c0 symbol=ContinuousAnalogBar_Create_1404839C0 status=cleaned name=ContinuousAnalogBar_Create subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* ContinuousAnalogBar_Create_1404839C0()
 {
     if (!g_Allocator_14D40B538)

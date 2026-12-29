@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::RichTextCommon::SetTextColor, vgui::RichTextCommon::SetTextIndent, and vgui::RichTextCommon::ResetFormatAtOffset helpers.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -52,7 +53,7 @@ extern "C" int AppendRichTextFormat_1404E1AF0(RichText::Formats*, const Format*)
 extern "C" int FindRichTextFormat_1404DC3A0(RichText*, int);
 }
 
-// @decomp va=0x1404dc460 symbol=RichTextCommon_1404DC460 status=matched name=vgui::RichTextCommon::vfunc_268 subsys=vgui_and_input
+// @decomp va=0x1404dc460 symbol=RichTextCommon_1404DC460 status=cleaned name=vgui::RichTextCommon::SetTextColor subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void RichTextCommon_1404DC460(RichText* text, u32 color)
 {
     Format& last = (text->formats.entries + text->formats.count)[-1];
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE void RichTextCommon_1404DC460(RichText* text, u32 col
     }
 }
 
-// @decomp va=0x1404dc6e0 symbol=RichTextCommon_1404DC6E0 status=matched name=vgui::RichTextCommon::vfunc_269 subsys=vgui_and_input
+// @decomp va=0x1404dc6e0 symbol=RichTextCommon_1404DC6E0 status=cleaned name=vgui::RichTextCommon::SetTextIndent subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void RichTextCommon_1404DC6E0(RichText* text, int indent)
 {
     if (indent < 0)
@@ -92,7 +93,7 @@ extern "C" DECOMP_NOINLINE void RichTextCommon_1404DC6E0(RichText* text, int ind
     }
 }
 
-// @decomp va=0x1404dc2f0 symbol=RichTextCommon_1404DC2F0 status=matched name=vgui::RichTextCommon::vfunc_291 subsys=vgui_and_input
+// @decomp va=0x1404dc2f0 symbol=RichTextCommon_1404DC2F0 status=cleaned name=vgui::RichTextCommon::ResetFormatAtOffset subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void RichTextCommon_1404DC2F0(RichText* text, int offset)
 {
     if (!text->methods->CanEdit(text))

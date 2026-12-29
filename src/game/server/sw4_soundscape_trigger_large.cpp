@@ -1,3 +1,4 @@
+// Server CTriggerSoundscape trigger soundscape spawn.
 #include "tier0/platform.h"
 
 namespace SoundscapeTrigger
@@ -21,7 +22,7 @@ extern void SetNextThink_140B5CEC0(Trigger*, float, const char*);
 }
 using namespace SoundscapeTrigger;
 
-// @decomp va=0x140e09650 symbol=TriggerSoundscapeSpawn_140E09650 status=matched name=CTriggerSoundscape::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e09650 symbol=TriggerSoundscapeSpawn_140E09650 status=cleaned name=CTriggerSoundscape::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerSoundscapeSpawn_140E09650(Trigger* self)
 {
     Spawn_140CFA810(self);

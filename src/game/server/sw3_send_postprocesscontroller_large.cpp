@@ -1,3 +1,4 @@
+// Server send init dt post process controller.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -152,7 +153,7 @@ extern "C" Table SendTable_1427A18F0;
 }
 using namespace Send_DT_PostProcessController;
 
-// @decomp va=0x140def1f0 symbol=SendInit_DT_PostProcessController status=matched name=sub_140def1f0 subsys=server_and_world
+// @decomp va=0x140def1f0 symbol=SendInit_DT_PostProcessController status=cleaned name=SendInit_DT_PostProcessController subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_PostProcessController()
 {
     static Property props[] = {

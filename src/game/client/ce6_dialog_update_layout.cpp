@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: UpdateDialogLayout.
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Frame;
 struct Localize;
@@ -98,7 +102,7 @@ static FORCEINLINE Footer* GetFooter(GameUI* ui) {
 }
 }
 
-// @decomp va=0x140929960 symbol=UpdateDialogLayout_140929960 status=matched name=sub_140929960 subsys=client_entities
+// @decomp va=0x140929960 symbol=UpdateDialogLayout_140929960 status=cleaned name=UpdateDialogLayout subsys=client_entities
 extern "C" void UpdateDialogLayout_140929960(Frame* frame) {
     frame->childrenPositioned = false;
     Surface* drawSurface = g_Surface_14D40B3B0;

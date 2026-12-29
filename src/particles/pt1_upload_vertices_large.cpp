@@ -1,3 +1,4 @@
+// Source Engine particles: UploadParticleVertices and UploadParticleIndices implementations.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -108,7 +109,7 @@ FORCEINLINE void CopyGroups(byte* vertices, u32 stride, RenderEntry* entries, co
 }
 }
 
-// @decomp va=0x140af4650 symbol=UploadParticleVertices_140AF4650 status=matched name=sub_140af4650 subsys=particles
+// @decomp va=0x140af4650 symbol=UploadParticleVertices_140AF4650 status=cleaned name=UploadParticleVertices subsys=particles
 extern "C" DECOMP_NOINLINE void UploadParticleVertices_140AF4650(void* format, u32 stride,
     RenderEntry* entries, u32 count, u32 flags)
 {
@@ -135,7 +136,7 @@ extern "C" DECOMP_NOINLINE void UploadParticleVertices_140AF4650(void* format, u
 }
 
 
-// @decomp va=0x140af47e0 symbol=UploadParticleIndices_140AF47E0 status=matched name=sub_140af47e0 subsys=particles
+// @decomp va=0x140af47e0 symbol=UploadParticleIndices_140AF47E0 status=cleaned name=UploadParticleIndices subsys=particles
 extern "C" DECOMP_NOINLINE void UploadParticleIndices_140AF47E0(u32 stride, RenderEntry* entries, u32 count)
 {
     auto& state = g_ParticleBuildState_1694B44D8;

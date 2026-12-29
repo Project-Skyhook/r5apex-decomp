@@ -1,3 +1,4 @@
+// Source Engine vgui: FindTreeItem implementation.
 #include "tier0/platform.h"
 
 namespace VGuiTreeSearch
@@ -19,7 +20,7 @@ namespace VGuiTreeSearch
     extern "C" Node* RBTree_Links_14052e2c0(Tree*, u16);
 }
 
-// @decomp va=0x14052d0c0 symbol=FindTreeItem_14052D0C0 status=matched name=sub_14052d0c0 subsys=vgui_and_input
+// @decomp va=0x14052d0c0 symbol=FindTreeItem_14052D0C0 status=cleaned name=FindTreeItem subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE u16 FindTreeItem_14052D0C0(VGuiTreeSearch::Tree* self, const int& key)
 {
     u16 i = self->root;

@@ -1,3 +1,4 @@
+// Source Engine networksystem: Chroma_Init implementation.
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 #include <windows.h>
@@ -37,7 +38,7 @@ __forceinline bool Resolve(HMODULE module, const char* name, FARPROC& function)
 }
 }
 
-// @decomp va=0x1402b8b30 symbol=Chroma_Init status=matched name=Chroma_Init subsys=network
+// @decomp va=0x1402b8b30 symbol=Chroma_Init status=cleaned name=Chroma_Init subsys=network
 extern "C" DECOMP_NOINLINE void Chroma_Init()
 {
     g_ChromaAvailable_16705BA5B = false;

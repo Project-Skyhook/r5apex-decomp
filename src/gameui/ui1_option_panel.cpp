@@ -1,3 +1,4 @@
+// Source Engine gameui: OptionPanel_SetActiveOption implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -20,7 +21,7 @@ struct OptionPanel
 };
 }
 
-// @decomp va=0x140948b50 symbol=OptionPanel_SetActiveOption_140948B50 status=matched name=sub_140948b50 subsys=hud_and_rui
+// @decomp va=0x140948b50 symbol=OptionPanel_SetActiveOption_140948B50 status=cleaned name=OptionPanel_SetActiveOption subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void OptionPanel_SetActiveOption_140948B50(OptionPanel* panel, int option)
 {
     if (panel->activeOption == option)

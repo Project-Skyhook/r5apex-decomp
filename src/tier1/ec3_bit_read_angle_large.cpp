@@ -1,3 +1,4 @@
+// Source Engine tier1: CBitRead__ReadBitAngle implementation.
 #include "tier0/platform.h"
 
 static const u32 g_BitMasks_141314490[] = {
@@ -68,7 +69,7 @@ struct BitReaderEC3
     }
 };
 
-// @decomp va=0x14047a960 symbol=BitRead_ReadAngle status=matched name=CBitRead__ReadBitAngle subsys=engine_core
+// @decomp va=0x14047a960 symbol=BitRead_ReadAngle status=cleaned name=CBitRead__ReadBitAngle subsys=engine_core
 extern "C" DECOMP_NOINLINE float BitRead_ReadAngle(BitReaderEC3* reader)
 {
     return int(reader->Read(16)) * (360.0f / 65536.0f);

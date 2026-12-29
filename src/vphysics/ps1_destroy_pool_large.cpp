@@ -1,3 +1,4 @@
+// Source Engine vphysics: DestroyPool implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -68,7 +69,7 @@ struct Pool
 };
 }
 
-// @decomp va=0x14058e830 symbol=DestroyPool_14058E830 status=matched name=sub_14058e830 subsys=physics
+// @decomp va=0x14058e830 symbol=DestroyPool_14058E830 status=cleaned name=DestroyPool subsys=physics
 extern "C" DECOMP_NOINLINE void DestroyPool_14058E830(Pool* pool)
 {
     const u16 invalid = 0xffff;

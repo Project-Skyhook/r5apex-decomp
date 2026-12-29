@@ -1,3 +1,4 @@
+// Server spawn simple physics brush and spawn simple physics prop.
 #include <intrin.h>
 namespace SimplePhysics
 {
@@ -56,14 +57,14 @@ __forceinline void Init(Entity* self)
 }
 using namespace SimplePhysics;
 
-// @decomp va=0x140d8d450 symbol=SpawnSimplePhysicsBrush status=matched name=CSimplePhysicsBrush::vfunc_23 subsys=server_and_world
+// @decomp va=0x140d8d450 symbol=SpawnSimplePhysicsBrush status=cleaned name=CSimplePhysicsBrush::vfunc_23 subsys=server_and_world
 extern "C" void SpawnSimplePhysicsBrush(Entity* self)
 {
     SetModel_140B61AB0(self, self->model ? self->model : g_Empty_141324120);
     Init(self);
 }
 
-// @decomp va=0x140d8d550 symbol=SpawnSimplePhysicsProp status=matched name=CSimplePhysicsProp::vfunc_23 subsys=server_and_world
+// @decomp va=0x140d8d550 symbol=SpawnSimplePhysicsProp status=cleaned name=CSimplePhysicsProp::vfunc_23 subsys=server_and_world
 extern "C" void SpawnSimplePhysicsProp(Entity* self)
 {
     Spawn_140DEFA00(self);

@@ -1,3 +1,4 @@
+// Server CBaseCombatCharacter helper: in view cone.
 // @decomp-remove-flags /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -29,7 +30,7 @@ struct Entity
 }
 using namespace CombatVision;
 
-// @decomp va=0x140cd4840 symbol=InViewCone_140CD4840 status=matched name=CBaseCombatCharacter::vfunc_307 subsys=server_and_world
+// @decomp va=0x140cd4840 symbol=InViewCone_140CD4840 status=cleaned name=CBaseCombatCharacter::vfunc_307 subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool InViewCone_140CD4840(Entity* entity, const Vector& point)
 {
     Vector eye;

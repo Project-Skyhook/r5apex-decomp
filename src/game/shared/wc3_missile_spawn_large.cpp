@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: CMissile::SpawnMissile implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -46,7 +47,7 @@ static FORCEINLINE Fn Method(byte* self, int offset)
     return Field<Fn>(Field<byte*>(self, 0), offset);
 }
 
-// @decomp va=0x140fc83c0 symbol=SpawnMissile_140FC83C0 status=matched name=CMissile::vfunc_23 subsys=weapons_and_combat
+// @decomp va=0x140fc83c0 symbol=SpawnMissile_140FC83C0 status=cleaned name=CMissile::SpawnMissile subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SpawnMissile_140FC83C0(byte* self)
 {
     Method<Think>(self, 0xc0)(self);

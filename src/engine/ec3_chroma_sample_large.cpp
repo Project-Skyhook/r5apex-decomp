@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine engine: Chroma_Sample implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -14,7 +15,7 @@ using Curve = float (*)(const Point&, float);
 extern "C" const Point g_SampleOffsets_141300580[];
 }
 
-// @decomp va=0x1402b4c50 symbol=Chroma_Sample_1402B4C50 status=matched name=sub_1402b4c50 subsys=engine_core
+// @decomp va=0x1402b4c50 symbol=Chroma_Sample_1402B4C50 status=cleaned name=Chroma_Sample subsys=engine_core
 extern "C" DECOMP_NOINLINE void Chroma_Sample_1402B4C50(float time, byte* out, const Layout* layout, int count, Curve curve)
 {
     for (int i = 0; i < count; ++i)

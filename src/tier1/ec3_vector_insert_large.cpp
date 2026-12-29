@@ -1,3 +1,4 @@
+// Source Engine tier1: Vector_InsertBlock16 implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -95,7 +96,7 @@ struct UtlVectorEC3
     }
 };
 
-// @decomp va=0x1402a8f10 symbol=Vector_InsertBlock16_1402A8F10 status=matched name=sub_1402a8f10 subsys=engine_core
+// @decomp va=0x1402a8f10 symbol=Vector_InsertBlock16_1402A8F10 status=cleaned name=Vector_InsertBlock16 subsys=engine_core
 extern "C" DECOMP_NOINLINE int Vector_InsertBlock16_1402A8F10(UtlVectorEC3<16>* __restrict self, int index, int n)
 {
     if (!n)

@@ -1,3 +1,4 @@
+// Source Engine particles: C_OP_RenderSpritesTrail::vfunc_52 (RenderSpriteTrailBatch) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -36,7 +37,7 @@ extern "C" void PrepareView_1403FB040(void*);
 extern "C" void DrawTrailBatch_140AF6880(RenderEntry*, RenderEntry*, void*, u32, bool, RenderContext*);
 }
 
-// @decomp va=0x140af5cd0 symbol=RenderSpriteTrailBatch_140AF5CD0 status=matched name=C_OP_RenderSpritesTrail::vfunc_52 subsys=particles
+// @decomp va=0x140af5cd0 symbol=RenderSpriteTrailBatch_140AF5CD0 status=cleaned name=C_OP_RenderSpritesTrail::vfunc_52 subsys=particles
 extern "C" DECOMP_NOINLINE void RenderSpriteTrailBatch_140AF5CD0(void*, RenderEntry** current,
     RenderEntry* end, RenderContext* context)
 {

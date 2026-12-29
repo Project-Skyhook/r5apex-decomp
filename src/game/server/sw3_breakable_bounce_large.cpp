@@ -1,3 +1,4 @@
+// Server breakable bounce.
 #include <intrin.h>
 namespace BreakSound
 {
@@ -36,7 +37,7 @@ extern void EmitSound_14103EAB0(void*, const char*);
 }
 using namespace BreakSound;
 
-// @decomp va=0x140d634c0 symbol=BreakableBounce status=matched name=sub_140d634c0 subsys=server_and_world
+// @decomp va=0x140d634c0 symbol=BreakableBounce status=cleaned name=BreakableBounce subsys=server_and_world
 extern "C" void BreakableBounce(Entity* self)
 {
     if (self->object)

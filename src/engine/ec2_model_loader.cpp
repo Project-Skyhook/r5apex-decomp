@@ -1,3 +1,4 @@
+// Source Engine engine: CModelLoader::ClearModels and CModelLoader::PurgeUnusedModels helpers.
 #include "tier0/platform.h"
 
 struct PoolNode_GS;
@@ -28,7 +29,7 @@ extern "C" void UnloadModel_140256480(ModelLoader*, Model*);
 
 }
 
-// @decomp va=0x140253480 symbol=ClearModels_140253480 status=matched name=CModelLoader::vfunc_1 subsys=engine_core
+// @decomp va=0x140253480 symbol=ClearModels_140253480 status=cleaned name=CModelLoader::ClearModels subsys=engine_core
 extern "C" DECOMP_NOINLINE void ClearModels_140253480(ModelLoader* loader)
 {
     u16 count = loader->count;
@@ -48,7 +49,7 @@ extern "C" DECOMP_NOINLINE void ClearModels_140253480(ModelLoader* loader)
     Pool_FreeBlobs_140479530(reinterpret_cast<PoolNode_GS*>(loader->modelPool));
 }
 
-// @decomp va=0x140254460 symbol=PurgeUnusedModels_140254460 status=matched name=CModelLoader::vfunc_12 subsys=engine_core
+// @decomp va=0x140254460 symbol=PurgeUnusedModels_140254460 status=cleaned name=CModelLoader::PurgeUnusedModels subsys=engine_core
 extern "C" DECOMP_NOINLINE void PurgeUnusedModels_140254460(ModelLoader* loader)
 {
     u16 count = loader->count;

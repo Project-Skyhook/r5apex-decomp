@@ -1,3 +1,4 @@
+// Server beam think.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -49,7 +50,7 @@ extern void InitRay_1401D1EB0(Ray*, Vector*, Vector*);
 extern void Fire_140D0D600(void*, Entity*, Beam*, float);
 extern void Think_140B5CEC0(Beam*, float, const char*);
 
-// @decomp va=0x140d418a0 symbol=BeamThink_140D418A0 status=matched name=sub_140d418a0 subsys=server_and_world
+// @decomp va=0x140d418a0 symbol=BeamThink_140D418A0 status=cleaned name=BeamThink subsys=server_and_world
 extern "C" void BeamThink_140D418A0(Beam* beam)
 {
     alignas(16) Query query;

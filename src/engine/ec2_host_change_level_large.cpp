@@ -1,3 +1,4 @@
+// Source Engine engine: HostState_ChangeLevelMP implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -73,7 +74,7 @@ static FORCEINLINE const char* Level()
 }
 }
 
-// @decomp va=0x14023e680 symbol=ChangeLevelMP_14023E680 status=matched name=HostState_ChangeLevelMP subsys=engine_core
+// @decomp va=0x14023e680 symbol=ChangeLevelMP_14023E680 status=cleaned name=HostState_ChangeLevelMP subsys=engine_core
 extern "C" DECOMP_NOINLINE void ChangeLevelMP_14023E680(const char* level, const char* landmark)
 {
     WaitForJob(g_PendingJob_14C05F538);

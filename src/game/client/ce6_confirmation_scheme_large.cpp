@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: BaseModUI::GenericConfirmation::ApplySchemeSettings.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Color
@@ -69,7 +73,7 @@ extern "C" void UpdateText_140940290(Confirmation*);
 extern "C" void UpdateLayout_140940160(Confirmation*);
 }
 
-// @decomp va=0x14093fcb0 symbol=ConfirmationApplyScheme_14093FCB0 status=matched name=BaseModUI::GenericConfirmation::ApplySchemeSettings subsys=client_entities
+// @decomp va=0x14093fcb0 symbol=ConfirmationApplyScheme_14093FCB0 status=cleaned name=BaseModUI::GenericConfirmation::ApplySchemeSettings subsys=client_entities
 extern "C" DECOMP_NOINLINE void ConfirmationApplyScheme_14093FCB0(Confirmation* __restrict panel, Scheme* scheme)
 {
     ApplyBase_140928A40(panel, scheme);

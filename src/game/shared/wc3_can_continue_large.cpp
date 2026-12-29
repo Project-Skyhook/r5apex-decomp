@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: CanContinue implementation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -61,7 +62,7 @@ extern "C" byte* NextWeapon_140BF22E0(byte*, byte*, bool);
 extern "C" bool SwitchTo_140BE39E0(byte*, int, byte*);
 extern "C" bool Reload_14100DE00(byte*);
 
-// @decomp va=0x1410191b0 symbol=CanContinue_1410191B0 status=matched name=sub_1410191b0 subsys=weapons_and_combat
+// @decomp va=0x1410191b0 symbol=CanContinue_1410191B0 status=cleaned name=CanContinue subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool CanContinue_1410191B0(byte* self, byte* player, bool checkTime, bool alternate, bool partial)
 {
     if (checkTime && !(Field<float>(g_WeaponGlobals_14D4EC368, 0x28) >= Field<float>(self, 0x11f8)))

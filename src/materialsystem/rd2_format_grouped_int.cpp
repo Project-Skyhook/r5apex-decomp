@@ -1,8 +1,9 @@
+// Source Engine materialsystem: FormatGroupedInteger implementation.
 #include "tier0/platform.h"
 
 extern "C" void ReverseBytes_1411592CC(char*, char*);
 
-// @decomp va=0x140437180 symbol=FormatGroupedInteger_140437180 status=matched name=sub_140437180 subsys=rendering
+// @decomp va=0x140437180 symbol=FormatGroupedInteger_140437180 status=cleaned name=FormatGroupedInteger subsys=rendering
 extern "C" DECOMP_NOINLINE char* FormatGroupedInteger_140437180(char* out, s64 value)
 {
     *out = 0;

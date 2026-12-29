@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClientModeShared::ViewInput.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClientMode
@@ -56,7 +60,7 @@ static FORCEINLINE bool Invoke(void* function, float x, float y)
 }
 }
 
-// @decomp va=0x1405cd7d0 symbol=ViewInput_1405CD7D0 status=matched name=ClientModeShared::ViewInput subsys=client_entities
+// @decomp va=0x1405cd7d0 symbol=ViewInput_1405CD7D0 status=cleaned name=ClientModeShared::ViewInput subsys=client_entities
 extern "C" DECOMP_NOINLINE bool ViewInput_1405CD7D0(ClientMode* mode, float x, float y)
 {
     if (mode->inputDepth > 0 && g_Depth_1647B57A0)

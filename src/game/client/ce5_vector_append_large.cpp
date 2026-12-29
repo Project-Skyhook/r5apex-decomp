@@ -85,7 +85,7 @@ struct UtlVec64_Client20
 
 struct Elem20_Client20 { u32 data[5]; };
 
-// @decomp va=0x1407a1ea0 symbol=UtlVec20_AddToTail_7A1EA0 status=matched name=sub_1407a1ea0 subsys=client_entities
+// @decomp va=0x1407a1ea0 symbol=UtlVec20_AddToTail_7A1EA0 status=cleaned name=UtlVec20_AddToTail subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 UtlVec20_AddToTail_7A1EA0(UtlVec64_Client20<0x14>* pVec, const Elem20_Client20* __restrict pSrc)
 {
     s32 elem = pVec->m_Size;

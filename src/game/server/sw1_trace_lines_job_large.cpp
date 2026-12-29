@@ -1,3 +1,4 @@
+// Server trace lines job.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "vscript/script_instance.h"
@@ -116,7 +117,7 @@ extern "C" int g_Group_165C41B54;
 extern "C" void* g_Ignore_165C41B58;
 }
 
-// @decomp va=0x140c49b90 symbol=TraceLinesJob_140C49B90 status=matched name=sub_140c49b90 subsys=server_and_world
+// @decomp va=0x140c49b90 symbol=TraceLinesJob_140C49B90 status=cleaned name=TraceLinesJob subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TraceLinesJob_140C49B90(void* context)
 {
     int chunk = g_Count_165C41B28 / 2;

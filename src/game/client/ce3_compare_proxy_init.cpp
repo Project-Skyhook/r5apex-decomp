@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CLessOrEqualProxy::vfunc_0 (InitLessOrEqualProxy).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct KeyValues;
@@ -28,7 +32,7 @@ extern "C" const char* GetString_140474AE0(KeyValues*, const char*, const char*)
 extern "C" bool InitFunctionProxy_1406E7D10(void*, Material*, KeyValues*);
 }
 
-// @decomp va=0x140708df0 symbol=InitLessOrEqualProxy status=matched name=CLessOrEqualProxy::vfunc_0 subsys=client_entities
+// @decomp va=0x140708df0 symbol=InitLessOrEqualProxy status=cleaned name=CLessOrEqualProxy::vfunc_0 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool InitLessOrEqualProxy(LessOrEqualProxy* proxy, Material* material, KeyValues* config)
 {
     const char* name = GetString_140474AE0(config, "lessEqualVar", "");

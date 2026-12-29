@@ -1,3 +1,4 @@
+// Source Engine vgui: BuildGroup_ReloadControlSettings implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -108,7 +109,7 @@ static FORCEINLINE Panel* ResolveDialog(s64 handle)
 }
 }
 
-// @decomp va=0x14048efd0 symbol=BuildGroup_ReloadControlSettings_14048EFD0 status=matched name=sub_14048efd0 subsys=vgui_and_input
+// @decomp va=0x14048efd0 symbol=BuildGroup_ReloadControlSettings_14048EFD0 status=cleaned name=BuildGroup_ReloadControlSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void BuildGroup_ReloadControlSettings_14048EFD0(BuildGroup* group, const char* resource)
 {
     group->editState = 0;

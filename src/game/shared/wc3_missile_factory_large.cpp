@@ -1,4 +1,5 @@
 // @decomp-flags /volatile:iso
+// Source Engine game/shared: CEntityFactory::CreateMissile implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -36,7 +37,7 @@ template<class T> static FORCEINLINE T& Field(byte* p, size_t offset)
 }
 using namespace MissileFactory;
 
-// @decomp va=0x140fdf2d0 symbol=CreateMissile_140FDF2D0 status=matched name=CEntityFactory::vfunc_0 subsys=weapons_and_combat
+// @decomp va=0x140fdf2d0 symbol=CreateMissile_140FDF2D0 status=cleaned name=CEntityFactory::CreateMissile subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CreateMissile_140FDF2D0(void*, const char* name)
 {
     if (!allocator_14D40B538)

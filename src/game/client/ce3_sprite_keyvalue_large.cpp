@@ -1,6 +1,10 @@
 // @decomp-ltcg
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_SpriteOriented::vfunc_29 (SetOrientedSpriteKeyValue).
+// ---------------------------------------------------------------------------
+
 extern "C" __declspec(selectany) int _fltused = 0x9875;
 
 namespace
@@ -62,7 +66,7 @@ static DECOMP_NOINLINE int Compare_140466D30(const char* left, const char* right
 }
 }
 
-// @decomp va=0x1406cc150 symbol=SetOrientedSpriteKeyValue_1406CC150 status=matched name=C_SpriteOriented::vfunc_29 subsys=client_entities
+// @decomp va=0x1406cc150 symbol=SetOrientedSpriteKeyValue_1406CC150 status=cleaned name=C_SpriteOriented::vfunc_29 subsys=client_entities
 extern "C" bool SetOrientedSpriteKeyValue_1406CC150(Sprite* sprite, const char* key, const char* value)
 {
     if (Compare_140466D30(key, "scale") == 0) {

@@ -1,3 +1,4 @@
+// Server entities find by classname within.
 #include "vscript/script_instance.h"
 
 namespace EntitySearch
@@ -10,7 +11,7 @@ extern void* FindName_140D375E0(float, void*, const char*, const void*, float);
 }
 using namespace EntitySearch;
 
-// @decomp va=0x140e646a0 symbol=Entities_FindByClassnameWithin_140E646A0 status=matched name=sub_140e646a0 subsys=server_and_world
+// @decomp va=0x140e646a0 symbol=Entities_FindByClassnameWithin_140E646A0 status=cleaned name=Entities_FindByClassnameWithin subsys=server_and_world
 extern "C" DECOMP_NOINLINE int Entities_FindByClassnameWithin_140E646A0(VM* vm)
 {
     Value* args = vm->args;

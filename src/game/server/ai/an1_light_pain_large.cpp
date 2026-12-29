@@ -1,3 +1,4 @@
+// Server AI clear primary behavior, flinch, and can flinch.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -50,7 +51,7 @@ extern "C" void Flinch_140EDC250(NPC*, bool);
 
 }
 
-// @decomp va=0x140e86070 symbol=ClearPrimaryBehavior_140E86070 status=matched name=sub_140e86070 subsys=ai_and_nav
+// @decomp va=0x140e86070 symbol=ClearPrimaryBehavior_140E86070 status=cleaned name=ClearPrimaryBehavior subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool ClearPrimaryBehavior_140E86070(NPC* npc, Behavior* behavior, bool keep)
 {
     if (behavior != npc->primary || behavior->methods->IsRunning(behavior) || keep)
@@ -60,7 +61,7 @@ extern "C" DECOMP_NOINLINE bool ClearPrimaryBehavior_140E86070(NPC* npc, Behavio
     return true;
 }
 
-// @decomp va=0x140e87200 symbol=Flinch_140E87200 status=matched name=sub_140e87200 subsys=ai_and_nav
+// @decomp va=0x140e87200 symbol=Flinch_140E87200 status=cleaned name=Flinch subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int Flinch_140E87200(NPC* npc, const DamageInfo* damage)
 {
     if (gpGlobals_14D4EC368->curtime - npc->lastLightPainTime >= g_Settings_165E4B850[npc->settings].lightPainInterval)
@@ -68,7 +69,7 @@ extern "C" DECOMP_NOINLINE int Flinch_140E87200(NPC* npc, const DamageInfo* dama
     return 1;
 }
 
-// @decomp va=0x140e87450 symbol=CanFlinch_140E87450 status=matched name=sub_140e87450 subsys=ai_and_nav
+// @decomp va=0x140e87450 symbol=CanFlinch_140E87450 status=cleaned name=CanFlinch subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CanFlinch_140E87450(NPC* npc, const DamageInfo* damage)
 {
     if (gpGlobals_14D4EC368->curtime - npc->lastLightPainTime < g_Settings_165E4B850[npc->settings].lightPainInterval)

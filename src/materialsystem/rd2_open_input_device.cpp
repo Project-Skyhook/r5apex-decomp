@@ -1,3 +1,4 @@
+// Source Engine materialsystem: OpenInputDevice implementation.
 #include "tier0/platform.h"
 #include <string.h>
 #include <new>
@@ -61,7 +62,7 @@ static FORCEINLINE ThreadArguments* AllocateArguments()
 }
 }
 
-// @decomp va=0x14043aa30 symbol=OpenInputDevice_14043AA30 status=matched name=sub_14043aa30 subsys=rendering
+// @decomp va=0x14043aa30 symbol=OpenInputDevice_14043AA30 status=cleaned name=OpenInputDevice subsys=rendering
 extern "C" DECOMP_NOINLINE bool OpenInputDevice_14043AA30(InputDevice* device)
 {
     char path[256];

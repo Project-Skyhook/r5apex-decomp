@@ -1,3 +1,4 @@
+// Source Engine networksystem: ClearNetworkNodeList implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ extern "C" Allocator* g_Allocator_14D40B538;
 extern "C" Allocator* GetAllocator_140462930();
 }
 
-// @decomp va=0x1402da030 symbol=ClearNetworkNodeList_1402DA030 status=matched name=sub_1402da030 subsys=network
+// @decomp va=0x1402da030 symbol=ClearNetworkNodeList_1402DA030 status=cleaned name=ClearNetworkNodeList subsys=network
 extern "C" DECOMP_NOINLINE void ClearNetworkNodeList_1402DA030(List* list)
 {
     Node* node = list->head;

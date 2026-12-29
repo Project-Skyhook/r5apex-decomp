@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine game/shared: GetCrossbowBoltDataMap implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -86,7 +87,7 @@ extern "C" byte g_SaveOps_14238CE08[];
 }
 using namespace EntityFields_140FC3290;
 
-// @decomp va=0x140fc3290 symbol=GetCrossbowBoltDataMap status=matched name=sub_140fc3290 subsys=weapons_and_combat
+// @decomp va=0x140fc3290 symbol=GetCrossbowBoltDataMap status=cleaned name=GetCrossbowBoltDataMap subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Map* GetCrossbowBoltDataMap(char* storage)
 {
     static Names names = { "CCrossbowBolt", 13, nullptr, 0, 0, 0 };

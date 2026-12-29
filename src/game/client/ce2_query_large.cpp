@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Visibility_FreeSet.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Head
@@ -83,7 +87,7 @@ extern "C" Visibility g_Visibility_1422B7DC0;
 extern "C" void Unlink_14069B380(List<20>*, u16 list, u16 index);
 }
 
-// @decomp va=0x1406497c0 symbol=Visibility_FreeSet status=matched name=sub_1406497c0 subsys=client_entities
+// @decomp va=0x1406497c0 symbol=Visibility_FreeSet status=cleaned name=Visibility_FreeSet subsys=client_entities
 extern "C" void Visibility_FreeSet(u16 index)
 {
     auto& manager = g_Visibility_1422B7DC0;

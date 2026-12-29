@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: TryWeaponAction implementation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -45,7 +46,7 @@ extern "C" void StartActivity_14101B220(byte*, int);
 extern "C" float Duration_14100F5F0(byte*, int);
 extern "C" void SetState_141007750(byte*, int);
 
-// @decomp va=0x1410033c0 symbol=TryWeaponAction_1410033C0 status=matched name=sub_1410033c0 subsys=weapons_and_combat
+// @decomp va=0x1410033c0 symbol=TryWeaponAction_1410033C0 status=cleaned name=TryWeaponAction subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool TryWeaponAction_1410033C0(byte* self, byte* player)
 {
     if (!self[0x1961])

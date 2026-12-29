@@ -1,3 +1,4 @@
+// Server AI reset node hull flags.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -16,7 +17,7 @@ struct Network
 };
 }
 
-// @decomp va=0x140f222c0 symbol=ResetNodeHullFlags_140F222C0 status=matched subsys=ai_and_nav
+// @decomp va=0x140f222c0 symbol=ResetNodeHullFlags_140F222C0 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ResetNodeHullFlags_140F222C0(void*, Network* network)
 {
     ptrdiff_t count = network->count;

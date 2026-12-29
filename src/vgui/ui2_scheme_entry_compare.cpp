@@ -1,3 +1,4 @@
+// Source Engine vgui: CompareSchemeEntries implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -11,7 +12,7 @@ extern "C" const char* g_EmptyString_14D410970;
 extern "C" int Q_stricmp_140466D30(const char*, const char*);
 }
 
-// @decomp va=0x140522c20 symbol=CompareSchemeEntries_140522C20 status=matched name=sub_140522c20 subsys=vgui_and_input
+// @decomp va=0x140522c20 symbol=CompareSchemeEntries_140522C20 status=cleaned name=CompareSchemeEntries subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool CompareSchemeEntries_140522C20(StringEntry* const* lhs, StringEntry* const* rhs)
 {
     StringEntry* left = *lhs;

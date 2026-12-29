@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: Miles_FinalizeInstruction implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -24,7 +25,7 @@ struct Compiler
 extern "C" void Finish_1410856E0(Generator*);
 }
 
-// @decomp va=0x141078d40 symbol=Miles_FinalizeInstruction_141078D40 status=matched name=sub_141078d40 subsys=audio_and_miles
+// @decomp va=0x141078d40 symbol=Miles_FinalizeInstruction_141078D40 status=cleaned name=Miles_FinalizeInstruction subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_FinalizeInstruction_141078D40(Compiler* compiler)
 {
     Generator* generator = compiler->generator;

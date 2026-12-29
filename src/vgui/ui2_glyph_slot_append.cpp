@@ -1,3 +1,4 @@
+// Source Engine vgui: AppendGlyphSlot implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -91,7 +92,7 @@ struct VectorStorage
 
 };
 
-// @decomp va=0x140533710 symbol=AppendGlyphSlot_140533710 status=matched name=sub_140533710 subsys=vgui_and_input
+// @decomp va=0x140533710 symbol=AppendGlyphSlot_140533710 status=cleaned name=AppendGlyphSlot subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE s32 AppendGlyphSlot_140533710(VectorStorage<u64>* vector)
 {
     return vector->AddUninitialized();

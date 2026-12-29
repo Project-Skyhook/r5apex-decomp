@@ -1,6 +1,10 @@
 #include <intrin.h>
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: TreeUnlink.
+// ---------------------------------------------------------------------------
+
 namespace ClientTreeLinks
 {
 struct Node
@@ -50,7 +54,7 @@ static FORCEINLINE void ReplaceChild(Tree* tree, u16 oldIndex, u16 newIndex)
         tree->root = newIndex;
 }
 
-// @decomp va=0x1407b4570 symbol=TreeUnlink_1407B4570 status=matched name=sub_1407b4570 subsys=client_entities
+// @decomp va=0x1407b4570 symbol=TreeUnlink_1407B4570 status=cleaned name=TreeUnlink subsys=client_entities
 extern "C" DECOMP_NOINLINE void TreeUnlink_1407B4570(Tree* tree, u16 index)
 {
     if (index == Invalid)

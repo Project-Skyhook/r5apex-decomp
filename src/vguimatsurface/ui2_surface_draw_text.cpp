@@ -1,3 +1,4 @@
+// Source Engine vguimatsurface: CWin32Surface::vfunc_30 (DrawSurfaceText) implementation.
 #include "tier0/platform.h"
 
 
@@ -13,7 +14,7 @@ struct Surface
 };
 }
 
-// @decomp va=0x140515a70 symbol=DrawSurfaceText_140515A70 status=matched name=CWin32Surface::vfunc_30 subsys=vgui_and_input
+// @decomp va=0x140515a70 symbol=DrawSurfaceText_140515A70 status=cleaned name=CWin32Surface::vfunc_30 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void DrawSurfaceText_140515A70(Surface* surface, const wchar_t* text, intp length)
 {
     if (text)

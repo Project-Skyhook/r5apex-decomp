@@ -1,3 +1,4 @@
+// Source Engine particles: UpdateFirstChannel_A and UpdateFirstChannel_B implementations.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -39,14 +40,14 @@ extern "C" void Apply_140BC2800(float, float*, float*, float*);
 extern "C" void Apply_140BC28B0(float, float*, float*, float*);
 }
 
-// @decomp va=0x140b5a9d0 symbol=UpdateFirst_140B5A9D0 status=matched name=sub_140b5a9d0 subsys=particles
+// @decomp va=0x140b5a9d0 symbol=UpdateFirst_140B5A9D0 status=cleaned name=UpdateFirstChannel_A subsys=particles
 extern "C" DECOMP_NOINLINE void UpdateFirst_140B5A9D0(Entity* self, float value)
 {
     if (IsEnabled_140B5A1E0(self))
         Apply_140BC2800(value, reinterpret_cast<float*>(self->Modify(0)), reinterpret_cast<float*>(self->Modify(1)), reinterpret_cast<float*>(self->Modify(2)));
 }
 
-// @decomp va=0x140b5ab30 symbol=UpdateFirst_140B5AB30 status=matched name=sub_140b5ab30 subsys=particles
+// @decomp va=0x140b5ab30 symbol=UpdateFirst_140B5AB30 status=cleaned name=UpdateFirstChannel_B subsys=particles
 extern "C" DECOMP_NOINLINE void UpdateFirst_140B5AB30(Entity* self, float value)
 {
     if (IsEnabled_140B5A1E0(self))

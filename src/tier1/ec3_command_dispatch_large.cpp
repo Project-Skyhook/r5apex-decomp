@@ -1,3 +1,4 @@
+// Source Engine tier1: ConCommand::Dispatch implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -24,7 +25,7 @@ struct Command
 };
 }
 
-// @decomp va=0x14046f850 symbol=ConCommand_Dispatch status=matched name=ConCommand::Dispatch subsys=engine_core
+// @decomp va=0x14046f850 symbol=ConCommand_Dispatch status=cleaned name=ConCommand::Dispatch subsys=engine_core
 extern "C" DECOMP_NOINLINE void ConCommand_Dispatch(Command* cmd, int, const Args& args, bool notify)
 {
     if (cmd->flags & 2)

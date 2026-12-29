@@ -1,3 +1,4 @@
+// Source Engine game/shared: LookupViewAttachment and LookupWorldAttachment helpers.
 #include <emmintrin.h>
 #include "tier0/platform.h"
 
@@ -139,7 +140,7 @@ static FORCEINLINE int Lookup(const char* model, const char* attachment)
 }
 using namespace WeaponAttachmentLookup;
 
-// @decomp va=0x140ffd9d0 symbol=LookupViewAttachment_140FFD9D0 status=matched name=sub_140ffd9d0 subsys=weapons_and_combat
+// @decomp va=0x140ffd9d0 symbol=LookupViewAttachment_140FFD9D0 status=cleaned name=LookupViewAttachment subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int LookupViewAttachment_140FFD9D0(byte* weapon, const char* attachment)
 {
     int slot = *reinterpret_cast<int*>(weapon + 0x1324);
@@ -150,7 +151,7 @@ extern "C" DECOMP_NOINLINE int LookupViewAttachment_140FFD9D0(byte* weapon, cons
     return Lookup(model, attachment);
 }
 
-// @decomp va=0x140ffdbb0 symbol=LookupWorldAttachment_140FFDBB0 status=matched name=sub_140ffdbb0 subsys=weapons_and_combat
+// @decomp va=0x140ffdbb0 symbol=LookupWorldAttachment_140FFDBB0 status=cleaned name=LookupWorldAttachment subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int LookupWorldAttachment_140FFDBB0(byte* weapon, const char* attachment)
 {
     const char* data = *reinterpret_cast<const char**>(weapon + 0x15a8);

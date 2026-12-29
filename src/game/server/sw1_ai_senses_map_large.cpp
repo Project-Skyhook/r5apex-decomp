@@ -1,3 +1,4 @@
+// Server AISenses datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -51,7 +52,7 @@ struct Registration
 }
 using namespace EntityFields_140CA06D0;
 
-// @decomp va=0x140ca06d0 symbol=GetAISensesDataMap status=matched name=sub_140ca06d0 subsys=server_and_world
+// @decomp va=0x140ca06d0 symbol=GetAISensesDataMap status=cleaned name=GetAISensesDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetAISensesDataMap(void* entity)
 {
     static Registration registration;

@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
+// Source Engine particles: FinishBatch implementation.
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
@@ -133,7 +134,7 @@ FORCEINLINE void RestoreView(RenderContext* context, View* view)
 }
 }
 
-// @decomp va=0x140b14b20 symbol=FinishBatch_140B14B20 status=matched name=sub_140b14b20 subsys=particles
+// @decomp va=0x140b14b20 symbol=FinishBatch_140B14B20 status=cleaned name=FinishBatch subsys=particles
 extern "C" DECOMP_NOINLINE void FinishBatch_140B14B20(RenderEntry* begin, RenderEntry* end, RenderContext* context)
 {
     context->matrices->methods->Push(context->matrices, 0);

@@ -1,3 +1,4 @@
+// Server physics think tick.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 namespace PhysicsThink
@@ -44,7 +45,7 @@ extern void Finish_140CF8A70(Entity*, float);
 }
 using namespace PhysicsThink;
 
-// @decomp va=0x140d819e0 symbol=PhysicsThinkTick status=matched name=sub_140d819e0 subsys=server_and_world
+// @decomp va=0x140d819e0 symbol=PhysicsThinkTick status=cleaned name=PhysicsThinkTick subsys=server_and_world
 extern "C" void PhysicsThinkTick(Entity* self)
 {
     self->Changed();

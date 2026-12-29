@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SpawnGibs.
+// ---------------------------------------------------------------------------
+
 namespace GibBurst
 {
 struct Vector
@@ -49,7 +53,7 @@ static FORCEINLINE int RandomInt(int low,int high)
     return g_Random_141739BF8.vt->Int(&g_Random_141739BF8,low,high);
 }
 
-// @decomp va=0x14063c2e0 symbol=SpawnGibs_14063C2E0 status=matched name=sub_14063c2e0 subsys=client_entities
+// @decomp va=0x14063c2e0 symbol=SpawnGibs_14063C2E0 status=cleaned name=SpawnGibs subsys=client_entities
 extern "C" void SpawnGibs_14063C2E0(const char *model,const Vector& origin,const Vector& angles,
                                     const Vector& direction,const Vector& rotation,float lifetime)
 {

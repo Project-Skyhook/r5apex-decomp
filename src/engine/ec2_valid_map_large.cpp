@@ -1,3 +1,4 @@
+// Source Engine engine: CModelLoader__Map_IsValid implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -45,7 +46,7 @@ extern "C" void AppendCommand_14020D370(int, const char*, int);
 extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
 }
 
-// @decomp va=0x1402562f0 symbol=MapIsValid_1402562F0 status=matched name=CModelLoader__Map_IsValid subsys=engine_core
+// @decomp va=0x1402562f0 symbol=MapIsValid_1402562F0 status=cleaned name=CModelLoader__Map_IsValid subsys=engine_core
 extern "C" DECOMP_NOINLINE bool MapIsValid_1402562F0(void*, const char* map)
 {
     if (!map || !*map)

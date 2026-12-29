@@ -1,3 +1,4 @@
+// Source Engine vphysics: ReleaseEntries implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -53,7 +54,7 @@ static FORCEINLINE u16 Next(Tree* tree, u16 i)
 }
 }
 
-// @decomp va=0x1405bdea0 symbol=ReleaseEntries_1405BDEA0 status=matched name=sub_1405bdea0 subsys=physics
+// @decomp va=0x1405bdea0 symbol=ReleaseEntries_1405BDEA0 status=cleaned name=ReleaseEntries subsys=physics
 extern "C" DECOMP_NOINLINE void ReleaseEntries_1405BDEA0(Manager* manager)
 {
     for (int i = First(&manager->entries, manager->entries.root); i != 0xffff; i = Next(&manager->entries, u16(i)))

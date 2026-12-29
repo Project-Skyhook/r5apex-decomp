@@ -1,3 +1,4 @@
+// Source Engine vgui: InsertTreeEntry implementation.
 #include "tier0/platform.h"
 
 
@@ -19,7 +20,7 @@ extern "C" char* CopyString_1401B3310(const char*);
 extern "C" void Tree_InsertRebalanceShort_140530070(Tree*, u16);
 }
 
-// @decomp va=0x14052cdd0 symbol=InsertTreeEntry_14052CDD0 status=matched name=sub_14052cdd0 subsys=vgui_and_input
+// @decomp va=0x14052cdd0 symbol=InsertTreeEntry_14052CDD0 status=cleaned name=InsertTreeEntry subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE u16 InsertTreeEntry_14052CDD0(Tree* tree, const char* key, void* const* value)
 {
     constexpr u16 invalid = 0xffff;

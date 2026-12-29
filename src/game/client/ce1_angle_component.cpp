@@ -3,6 +3,10 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SetAngleComponent.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClientEntity
@@ -15,7 +19,7 @@ extern "C" float Mod_141201D94(float, float);
 extern "C" void InvalidatePhysics_1407D7E40(ClientEntity*, int);
 }
 
-// @decomp va=0x14061f350 symbol=SetAngleComponent_14061F350 status=matched name=sub_14061f350 subsys=client_entities
+// @decomp va=0x14061f350 symbol=SetAngleComponent_14061F350 status=cleaned name=SetAngleComponent subsys=client_entities
 extern "C" DECOMP_NOINLINE void SetAngleComponent_14061F350(ClientEntity* entity, int axis, float value)
 {
     float angle = Mod_141201D94(value, 360.0f);

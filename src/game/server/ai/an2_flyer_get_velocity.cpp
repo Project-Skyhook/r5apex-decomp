@@ -1,3 +1,4 @@
+// Server AI CNPC_Flyer helper: get flyer velocity.
 #include "tier0/platform.h"
 
 namespace
@@ -15,7 +16,7 @@ struct Flyer
 };
 }
 
-// @decomp va=0x140ec1f10 symbol=GetFlyerVelocity status=matched name=CNPC_Flyer::vfunc_158 subsys=ai_and_nav
+// @decomp va=0x140ec1f10 symbol=GetFlyerVelocity status=cleaned name=CNPC_Flyer::vfunc_158 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void GetFlyerVelocity(const Flyer* self, Position* linear, Position* angular)
 {
     if (linear)

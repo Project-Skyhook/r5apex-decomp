@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DropDown_GetFlyoutMenu.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Key;
@@ -30,7 +34,7 @@ extern "C" const byte g_PanelType_1428825B0[];
 extern "C" const byte g_FlyoutMenuType_14288DDB8[];
 }
 
-// @decomp va=0x14093af70 symbol=DropDown_GetFlyoutMenu status=matched name=sub_14093af70 subsys=client_entities
+// @decomp va=0x14093af70 symbol=DropDown_GetFlyoutMenu status=cleaned name=DropDown_GetFlyoutMenu subsys=client_entities
 extern "C" DECOMP_NOINLINE FlyoutMenu* DropDown_GetFlyoutMenu(DropDown* panel)
 {
     if (!panel->menu)

@@ -1,3 +1,4 @@
+// Source Engine vphysics: DestroyPartSet implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -71,7 +72,7 @@ extern "C" void* g_BaseMethods_1413A9938[];
 extern "C" void ReleaseData_1404800A0(void*);
 }
 
-// @decomp va=0x14058fb10 symbol=DestroyPartSet_14058FB10 status=matched name=sub_14058fb10 subsys=physics
+// @decomp va=0x14058fb10 symbol=DestroyPartSet_14058FB10 status=cleaned name=DestroyPartSet subsys=physics
 extern "C" DECOMP_NOINLINE void DestroyPartSet_14058FB10(PartSet* self)
 {
     self->methods = g_PartSetMethods_1413A9998;

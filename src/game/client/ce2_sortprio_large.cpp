@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SortByPriority.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct SortItem
@@ -34,7 +38,7 @@ static int CompareItems(SortItem* const* lhs, SortItem* const* rhs)
 extern "C" void Sort_1411BBEE0(SortItem**, size_t, size_t, int (*)(SortItem* const*, SortItem* const*));
 }
 
-// @decomp va=0x1406973f0 symbol=SortByPriority status=matched name=sub_1406973f0 subsys=client_entities
+// @decomp va=0x1406973f0 symbol=SortByPriority status=cleaned name=SortByPriority subsys=client_entities
 extern "C" void SortByPriority(ItemList* list)
 {
     if (list->count <= 1)

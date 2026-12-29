@@ -1,3 +1,4 @@
+// Server append damage record.
 #include <intrin.h>
 
 namespace
@@ -83,7 +84,7 @@ static __forceinline void Grow(DamageList& list, long long amount)
 }
 
 
-// @decomp va=0x140c7cdc0 symbol=AppendDamageRecord_140C7CDC0 status=matched name=sub_140c7cdc0 subsys=server_and_world
+// @decomp va=0x140c7cdc0 symbol=AppendDamageRecord_140C7CDC0 status=cleaned name=AppendDamageRecord subsys=server_and_world
 extern "C" int AppendDamageRecord_140C7CDC0()
 {
     DamageList& list = g_DamageList_165C4D0E0;

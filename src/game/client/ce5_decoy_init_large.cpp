@@ -1,4 +1,9 @@
 // @decomp-ltcg
+
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InitPlayerDecoy.
+// ---------------------------------------------------------------------------
+
 extern "C" __declspec(selectany) int _fltused = 0x9875;
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -89,7 +94,7 @@ static FORCEINLINE void Grow(DecoyVector& list, s64 extra)
     }
 }
 
-// @decomp va=0x140853a40 symbol=InitPlayerDecoy_140853A40 status=matched name=sub_140853a40 subsys=client_entities
+// @decomp va=0x140853a40 symbol=InitPlayerDecoy_140853A40 status=cleaned name=InitPlayerDecoy subsys=client_entities
 extern "C" DECOMP_NOINLINE Decoy* InitPlayerDecoy_140853A40(Decoy* self)
 {
     InitBase_1405EB5A0(self);

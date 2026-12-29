@@ -1,3 +1,4 @@
+// Source Engine game/shared: GetMissileVelocity implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -35,7 +36,7 @@ struct Vector
 extern "C" void UpdateVelocity_140D00F10(byte*);
 extern "C" __declspec(noalias) void ComputeVelocity_140FCA990(byte*, Vector*, float, float, float*);
 
-// @decomp va=0x140fcaec0 symbol=GetMissileVelocity_140FCAEC0 status=matched name=sub_140fcaec0 subsys=weapons_and_combat
+// @decomp va=0x140fcaec0 symbol=GetMissileVelocity_140FCAEC0 status=cleaned name=GetMissileVelocity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Vector* GetMissileVelocity_140FCAEC0(byte* self, Vector* result, float first, float second)
 {
     if (Resolve(*reinterpret_cast<u32*>(self + 0x24c8)))

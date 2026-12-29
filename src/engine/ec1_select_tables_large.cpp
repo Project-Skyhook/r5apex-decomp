@@ -1,3 +1,4 @@
+// Source Engine engine: SelectTables implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -16,7 +17,7 @@ extern "C" const byte g_Code19_1412FE690[], g_Code17_1412FD910[], g_Code9_1412FD
 extern "C" const byte g_Lookup19_1412FDC10[], g_Lookup17_1412FCA80[], g_Lookup9_1412FCE30[];
 }
 
-// @decomp va=0x1401c1440 symbol=SelectTables_1401C1440 status=matched name=sub_1401c1440 subsys=engine_core
+// @decomp va=0x1401c1440 symbol=SelectTables_1401C1440 status=cleaned name=SelectTables subsys=engine_core
 extern "C" DECOMP_NOINLINE unsigned SelectTables_1401C1440(Tables* t, unsigned index, unsigned mode, unsigned bits)
 {
     if (mode < 18)

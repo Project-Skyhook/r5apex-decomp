@@ -1,3 +1,4 @@
+// Server CBaseHelicopter helper: update helicopter enemy.
 #include "tier0/platform.h"
 
 namespace Helicopter
@@ -24,7 +25,7 @@ extern void ChangeState_140E8F860(Entity*, int);
 }
 using namespace Helicopter;
 
-// @decomp va=0x140d2f640 symbol=UpdateHelicopterEnemy_140D2F640 status=matched name=CBaseHelicopter::vfunc_484 subsys=server_and_world
+// @decomp va=0x140d2f640 symbol=UpdateHelicopterEnemy_140D2F640 status=cleaned name=CBaseHelicopter::vfunc_484 subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool UpdateHelicopterEnemy_140D2F640(Entity* entity)
 {
     void* enemy = ChooseEnemy_140E9A890(entity);

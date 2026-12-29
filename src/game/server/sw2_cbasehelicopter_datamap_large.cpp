@@ -1,3 +1,4 @@
+// Server CBaseHelicopter datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -92,7 +93,7 @@ extern "C" Map g_Map_14172BEA0;
 }
 using namespace EntityFields_140D2ACF0;
 
-// @decomp va=0x140d2acf0 symbol=GetBaseHelicopterDataMap status=matched name=sub_140d2acf0 subsys=server_and_world
+// @decomp va=0x140d2acf0 symbol=GetBaseHelicopterDataMap status=cleaned name=GetBaseHelicopterDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetBaseHelicopterDataMap(char* storage)
 {
     static Names names = { "CBaseHelicopter", 15, nullptr, 0, 0, 0 };

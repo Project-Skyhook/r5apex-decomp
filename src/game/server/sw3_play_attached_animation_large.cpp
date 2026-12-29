@@ -1,3 +1,4 @@
+// Server play attached animation.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 namespace AttachedAnimation
@@ -115,7 +116,7 @@ extern void Blend_140DD4C00(Player*, float);
 }
 using namespace AttachedAnimation;
 
-// @decomp va=0x140ddbe10 symbol=PlayAttachedAnimation status=matched name=sub_140ddbe10 subsys=server_and_world
+// @decomp va=0x140ddbe10 symbol=PlayAttachedAnimation status=cleaned name=PlayAttachedAnimation subsys=server_and_world
 extern "C" void PlayAttachedAnimation(Player* self, Player* parent, int attachment, const char* name, const char* playerName)
 {
     bool changed = true;

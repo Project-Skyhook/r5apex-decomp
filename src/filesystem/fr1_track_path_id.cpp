@@ -1,3 +1,4 @@
+// Source Engine filesystem: VisitedPaths_CheckAndAdd implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -13,7 +14,7 @@ struct VisitedPaths
 extern "C" void UtlMemGrow_1401e9c50(VisitedPaths*, ptrdiff_t);
 }
 
-// @decomp va=0x14037dcf0 symbol=VisitedPaths_CheckAndAdd_14037DCF0 status=matched name=sub_14037dcf0 subsys=files_and_rpak
+// @decomp va=0x14037dcf0 symbol=VisitedPaths_CheckAndAdd_14037DCF0 status=cleaned name=VisitedPaths_CheckAndAdd subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool VisitedPaths_CheckAndAdd_14037DCF0(VisitedPaths* paths, const int* id)
 {
     const int count = paths->count;

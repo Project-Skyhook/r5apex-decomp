@@ -1,3 +1,4 @@
+// Source Engine particles: C_OP_SetControlPointPositions::vfunc_1 (SetControlPointPositions_InitParams) implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -39,7 +40,7 @@ static FORCEINLINE void Clamp(Point& p)
 }
 }
 
-// @decomp va=0x140ad8690 symbol=SetControlPointPositions_InitParams_140AD8690 status=matched name=C_OP_SetControlPointPositions::vfunc_1 subsys=particles
+// @decomp va=0x140ad8690 symbol=SetControlPointPositions_InitParams_140AD8690 status=cleaned name=C_OP_SetControlPointPositions::vfunc_1 subsys=particles
 extern "C" DECOMP_NOINLINE void SetControlPointPositions_InitParams_140AD8690(SetControlPointPositions* op)
 {
     Clamp(op->points[0]);

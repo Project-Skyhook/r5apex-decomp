@@ -1,3 +1,4 @@
+// Server alloc list node.
 #include "tier0/platform.h"
 
 // ---------------------------------------------------------------------------
@@ -163,7 +164,7 @@ static __forceinline u16 EngineList_AllocInternal(EngineLinkedList<Elem>* self, 
 extern int g_overflow_16981D038;
 extern int g_invalid_16981D078;
 
-// @decomp va=0x140c8f5f0 symbol=AllocListNode_140C8F5F0 status=matched name=sub_140c8f5f0 subsys=server_and_world
+// @decomp va=0x140c8f5f0 symbol=AllocListNode_140C8F5F0 status=cleaned name=AllocListNode subsys=server_and_world
 extern "C" DECOMP_NOINLINE u16 AllocListNode_140C8F5F0(EngineLinkedList<ServerListElement>* __restrict list)
 {
     return EngineList_AllocInternal<ServerListElement, 4>(list, g_overflow_16981D038, g_invalid_16981D078);

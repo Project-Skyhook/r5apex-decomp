@@ -1,3 +1,4 @@
+// Source Engine vgui: FindIndexNode implementation.
 #include "tier0/platform.h"
 
 namespace VGuiIndexTree {
@@ -16,7 +17,7 @@ extern "C" Node* RBTree_Links32_14052e620(Tree*, int);
 }
 using namespace VGuiIndexTree;
 
-// @decomp va=0x14052d2c0 symbol=FindIndexNode_14052D2C0 status=matched name=sub_14052d2c0 subsys=vgui_and_input
+// @decomp va=0x14052d2c0 symbol=FindIndexNode_14052D2C0 status=cleaned name=FindIndexNode subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE int FindIndexNode_14052D2C0(Tree* tree, const Key* key)
 {
     int index = tree->root;

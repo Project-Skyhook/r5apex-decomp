@@ -1,3 +1,4 @@
+// Source Engine vphysics: CMatSystemSurface::vfunc_141 (PaintTraverseEx) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -93,7 +94,7 @@ extern "C" void BeginDrawing_14053EFC0(Surface*);
 extern "C" void PreparePanels_140546650(Surface*, void*, bool);
 }
 
-// @decomp va=0x140546a80 symbol=PaintTraverseEx_140546A80 status=matched name=CMatSystemSurface::vfunc_141 subsys=physics
+// @decomp va=0x140546a80 symbol=PaintTraverseEx_140546A80 status=cleaned name=CMatSystemSurface::vfunc_141 subsys=physics
 extern "C" DECOMP_NOINLINE void PaintTraverseEx_140546A80(Surface* surface, void* panel, bool paintPopups)
 {
     if (!g_Panels_14D40B358->methods->Visible(g_Panels_14D40B358, panel))

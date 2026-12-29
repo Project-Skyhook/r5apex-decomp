@@ -1,3 +1,4 @@
+// Server AI CAI_NetworkManager datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -79,7 +80,7 @@ extern "C" void RebuildThink_140F1DA50();
 }
 using namespace EntityFields_140F1D5F0;
 
-// @decomp va=0x140f1d5f0 symbol=GetNetworkManagerDataMap_140F1D5F0 status=matched subsys=ai_and_nav
+// @decomp va=0x140f1d5f0 symbol=GetNetworkManagerDataMap_140F1D5F0 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Map* GetNetworkManagerDataMap_140F1D5F0(char* storage)
 {
     static Names names = { "CAI_NetworkManager", 18, nullptr, 0, 0, 0 };

@@ -1,3 +1,4 @@
+// Source Engine engine: CNetworkStringTable::FindStringTableIndex and CNetworkStringTable::VisitStringTableIndices helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -30,7 +31,7 @@ struct StringTable
 };
 }
 
-// @decomp va=0x14025df30 symbol=FindStringTableIndex_14025DF30 status=matched name=CNetworkStringTable::vfunc_9 subsys=engine_core
+// @decomp va=0x14025df30 symbol=FindStringTableIndex_14025DF30 status=cleaned name=CNetworkStringTable::FindStringTableIndex subsys=engine_core
 extern "C" DECOMP_NOINLINE int FindStringTableIndex_14025DF30(StringTable* table, const char* value)
 {
     int index = table->names->methods->Find(table->names, value);
@@ -45,7 +46,7 @@ extern "C" DECOMP_NOINLINE int FindStringTableIndex_14025DF30(StringTable* table
     return 0xffff;
 }
 
-// @decomp va=0x14025dfd0 symbol=VisitStringTableIndices_14025DFD0 status=matched name=CNetworkStringTable::vfunc_22 subsys=engine_core
+// @decomp va=0x14025dfd0 symbol=VisitStringTableIndices_14025DFD0 status=cleaned name=CNetworkStringTable::VisitStringTableIndices subsys=engine_core
 extern "C" DECOMP_NOINLINE void VisitStringTableIndices_14025DFD0(StringTable* table)
 {
     for (int index = 0; index < table->names->methods->Count(table->names); ++index)

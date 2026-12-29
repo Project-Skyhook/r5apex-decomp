@@ -1,3 +1,4 @@
+// Server AI remove navigation pointer.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -30,7 +31,7 @@ struct PointerVector
 };
 }
 
-// @decomp va=0x140f363b0 symbol=RemoveNavigationPointer_140F363B0 status=matched subsys=ai_and_nav
+// @decomp va=0x140f363b0 symbol=RemoveNavigationPointer_140F363B0 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool RemoveNavigationPointer_140F363B0(PointerVector* vector, void* const& key)
 {
     int index = vector->Find(key);

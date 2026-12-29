@@ -1,3 +1,4 @@
+// Source Engine game/shared: SweepSpaceBatchAdd implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -25,7 +26,7 @@ struct SweepManager
 extern "C" u8* g_pSweepSpaceMgr_P5;
 extern "C" void SweepSpace_InsertRange_aa3740_P5(u8* sub, u8** geometries, s32 count);
 
-// @decomp va=0x140aa2fd0 symbol=SweepSpaceBatchAdd_140AA2FD0 status=matched name=sub_140aa2fd0 subsys=weapons_and_combat
+// @decomp va=0x140aa2fd0 symbol=SweepSpaceBatchAdd_140AA2FD0 status=cleaned name=SweepSpaceBatchAdd subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SweepSpaceBatchAdd_140AA2FD0(void*, u8** geometries, s32 count)
 {
     auto* manager = reinterpret_cast<SweepManager*>(g_pSweepSpaceMgr_P5);

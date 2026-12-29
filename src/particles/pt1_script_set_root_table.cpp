@@ -1,3 +1,4 @@
+// Source Engine particles: SetRootTableNative implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -6,7 +7,7 @@ using namespace ScriptNumeric;
 extern "C" int Miles_SetRootTable_1410638A0(VM*);
 }
 
-// @decomp va=0x140b1dd80 symbol=SetRootTableNative_140B1DD80 status=matched name=sub_140b1dd80 subsys=particles
+// @decomp va=0x140b1dd80 symbol=SetRootTableNative_140B1DD80 status=cleaned name=SetRootTableNative subsys=particles
 extern "C" DECOMP_NOINLINE int SetRootTableNative_140B1DD80(VM* vm)
 {
     const Value* args = vm->args;

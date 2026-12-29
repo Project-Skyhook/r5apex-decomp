@@ -1,3 +1,4 @@
+// Server set target value.
 // @decomp-flags /volatile:iso /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -38,7 +39,7 @@ static FORCEINLINE void Set(Entity* entity, T& field, const T& value)
 }
 using namespace ServerTargetValue;
 
-// @decomp va=0x140ccb280 symbol=SetTargetValue_140CCB280 status=matched name=sub_140ccb280 subsys=server_and_world
+// @decomp va=0x140ccb280 symbol=SetTargetValue_140CCB280 status=cleaned name=SetTargetValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetTargetValue_140CCB280(Entity* __restrict entity, float target, float delta)
 {
     if (delta <= 0)

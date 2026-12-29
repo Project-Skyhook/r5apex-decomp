@@ -1,3 +1,4 @@
+// Source Engine particles: IsParticleCollectionFinished implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -57,7 +58,7 @@ struct ParticleCollection
 };
 }
 
-// @decomp va=0x140b18ca0 symbol=IsParticleCollectionFinished_140B18CA0 status=matched name=sub_140b18ca0 subsys=particles
+// @decomp va=0x140b18ca0 symbol=IsParticleCollectionFinished_140B18CA0 status=cleaned name=IsParticleCollectionFinished subsys=particles
 extern "C" DECOMP_NOINLINE bool IsParticleCollectionFinished_140B18CA0(const ParticleCollection* collection)
 {
     if (collection->finished)

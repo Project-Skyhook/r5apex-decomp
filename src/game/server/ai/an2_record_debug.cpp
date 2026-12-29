@@ -1,3 +1,4 @@
+// Server AI record navigation debug position.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -36,7 +37,7 @@ extern NavigationDebugRecord g_navigationDebugRecords[16];
 extern FrameState* g_navigationDebugFrame;
 extern "C" void GetNavigationDebugPosition_140E9B940(NavigationDebugSource*, Position*);
 
-// @decomp va=0x140ef5cf0 symbol=RecordNavigationDebugPosition status=matched name=sub_140EF5CF0 subsys=ai_and_nav
+// @decomp va=0x140ef5cf0 symbol=RecordNavigationDebugPosition status=cleaned name=RecordNavigationDebugPosition subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void RecordNavigationDebugPosition(void*, NavigationDebugSource* source)
 {
     if (g_navigationDebugSettings->record != 0)

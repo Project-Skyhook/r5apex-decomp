@@ -1,3 +1,4 @@
+// Source Engine tier1: ConVar__RemoveChangeCallback implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -42,7 +43,7 @@ struct Variable
 extern "C" int AppendCallback_1403455A0(CallbackList*, const Callback*);
 }
 
-// @decomp va=0x14046fe00 symbol=ConVar_RemoveChangeCallback status=matched name=ConVar__RemoveChangeCallback subsys=engine_core
+// @decomp va=0x14046fe00 symbol=ConVar_RemoveChangeCallback status=cleaned name=ConVar__RemoveChangeCallback subsys=engine_core
 extern "C" DECOMP_NOINLINE void ConVar_RemoveChangeCallback(Variable* var, ChangeFn fn, void* context)
 {
     CallbackList& list = var->parent->callbacks;

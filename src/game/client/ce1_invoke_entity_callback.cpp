@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InvokeEntityCallback.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClientEntity;
@@ -22,7 +26,7 @@ extern "C" void* GetScriptInstance_1407D9330(ClientEntity*);
 extern "C" void CallScript_141055BF0(void*, void*, ScriptArgument*, int, void*, void*);
 }
 
-// @decomp va=0x1405f4c30 symbol=InvokeEntityCallback_1405F4C30 status=matched name=shared_vfunc_5f4c30 subsys=client_entities
+// @decomp va=0x1405f4c30 symbol=InvokeEntityCallback_1405F4C30 status=cleaned name=InvokeEntityCallback subsys=client_entities
 extern "C" DECOMP_NOINLINE void InvokeEntityCallback_1405F4C30(ClientEntity* entity, const char* reason)
 {
     void* callback = g_Callback_1417222E8;

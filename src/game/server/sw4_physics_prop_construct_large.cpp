@@ -1,3 +1,4 @@
+// Server construct physics prop.
 // @decomp-flags /volatile:ms /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -78,7 +79,7 @@ static FORCEINLINE void Dirty(Prop* prop)
 }
 using namespace PhysicsProp;
 
-// @decomp va=0x140dfe030 symbol=ConstructPhysicsProp_140DFE030 status=matched name=sub_140dfe030 subsys=server_and_world
+// @decomp va=0x140dfe030 symbol=ConstructPhysicsProp_140DFE030 status=cleaned name=ConstructPhysicsProp subsys=server_and_world
 extern "C" DECOMP_NOINLINE Prop* ConstructPhysicsProp_140DFE030(Prop* prop)
 {
     Construct_140DF1C80(prop);

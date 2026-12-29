@@ -2,6 +2,10 @@
 #include <malloc.h>
 #include <string.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CPanelMetaClassMgrImp::InstallPanelType.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct PanelType
@@ -63,7 +67,7 @@ FORCEINLINE void LowerName(char* text, size_t capacity)
 }
 }
 
-// @decomp va=0x14072b930 symbol=InstallPanelType_14072B930 status=matched name=CPanelMetaClassMgrImp::InstallPanelType subsys=client_entities
+// @decomp va=0x14072b930 symbol=InstallPanelType_14072B930 status=cleaned name=CPanelMetaClassMgrImp::InstallPanelType subsys=client_entities
 extern "C" DECOMP_NOINLINE void InstallPanelType_14072B930(
     PanelMetaClassManager* manager, const char* name, void* factory)
 {

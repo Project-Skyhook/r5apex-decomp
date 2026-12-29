@@ -1,3 +1,4 @@
+// Source Engine vgui: DestroyRichText implementation.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -42,7 +43,7 @@ extern "C" void* g_RichTextMethods_141387828[];
 extern "C" void DestroyPanel_1404C3050(void*);
 }
 
-// @decomp va=0x1404da920 symbol=DestroyRichText_1404DA920 status=matched name=sub_1404da920 subsys=vgui_and_input
+// @decomp va=0x1404da920 symbol=DestroyRichText_1404DA920 status=cleaned name=DestroyRichText subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void DestroyRichText_1404DA920(RichText* self)
 {
     void* scratch = self->scratch;

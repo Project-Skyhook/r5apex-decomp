@@ -1,6 +1,7 @@
+// Source Engine materialsystem: UTF8_TruncatePartial implementation.
 #include "tier0/platform.h"
 
-// @decomp va=0x140437f50 symbol=UTF8_TruncatePartial_140437F50 status=matched name=sub_140437f50 subsys=rendering
+// @decomp va=0x140437f50 symbol=UTF8_TruncatePartial_140437F50 status=cleaned name=UTF8_TruncatePartial subsys=rendering
 extern "C" DECOMP_NOINLINE char* UTF8_TruncatePartial_140437F50(size_t length, char* text)
 {
     if (text)

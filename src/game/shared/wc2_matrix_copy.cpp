@@ -1,3 +1,4 @@
+// Source Engine game/shared: CopyCompactMatrix implementation.
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 #include <cstring>
@@ -18,7 +19,7 @@ struct CompactMatrix
 
 extern "C" const CompactMatrix g_DefaultCompactMatrix_14131FD68;
 
-// @decomp va=0x140a700c0 symbol=CopyCompactMatrix_140A700C0 status=matched name=sub_140a700c0 subsys=weapons_and_combat
+// @decomp va=0x140a700c0 symbol=CopyCompactMatrix_140A700C0 status=cleaned name=CopyCompactMatrix subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE CompactMatrix* CopyCompactMatrix_140A700C0(
     CompactMatrix* output, const PaddedMatrix* source)
 {

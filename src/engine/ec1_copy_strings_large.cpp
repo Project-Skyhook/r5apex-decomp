@@ -1,3 +1,4 @@
+// Source Engine engine: CopyString and CopyStringContents helpers.
 #include "tier0/platform.h"
 #include <string.h>
 #include <type_traits>
@@ -45,7 +46,7 @@ static FORCEINLINE void Copy(String* dest, const String* source)
 }
 }
 
-// @decomp va=0x1401e1200 symbol=CopyString_1401E1200 status=matched name=sub_1401e1200 subsys=engine_core
+// @decomp va=0x1401e1200 symbol=CopyString_1401E1200 status=cleaned name=CopyString subsys=engine_core
 extern "C" DECOMP_NOINLINE String* CopyString_1401E1200(String* dest, const String* source)
 {
     dest->length = 0;
@@ -54,7 +55,7 @@ extern "C" DECOMP_NOINLINE String* CopyString_1401E1200(String* dest, const Stri
     return dest;
 }
 
-// @decomp va=0x1401e1570 symbol=CopyStringContents_1401E1570 status=matched name=sub_1401e1570 subsys=engine_core
+// @decomp va=0x1401e1570 symbol=CopyStringContents_1401E1570 status=cleaned name=CopyStringContents subsys=engine_core
 extern "C" DECOMP_NOINLINE void CopyStringContents_1401E1570(String* dest, const String* source)
 {
     Copy<true>(dest, source);

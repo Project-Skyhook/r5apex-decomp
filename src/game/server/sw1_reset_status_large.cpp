@@ -1,3 +1,4 @@
+// Server status effect reset.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 // @decomp-ltcg
@@ -193,7 +194,7 @@ struct Effects
 }
 using namespace StatusEffect;
 
-// @decomp va=0x140c36de0 symbol=StatusEffect_Reset_140C36DE0 status=matched name=sub_140c36de0 subsys=server_and_world
+// @decomp va=0x140c36de0 symbol=StatusEffect_Reset_140C36DE0 status=cleaned name=StatusEffect_Reset subsys=server_and_world
 extern "C" DECOMP_NOINLINE void StatusEffect_Reset_140C36DE0(Entity* entity)
 {
     Effects list;

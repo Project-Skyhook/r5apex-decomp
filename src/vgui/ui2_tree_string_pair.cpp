@@ -1,3 +1,4 @@
+// Source Engine vgui: InsertTreeTextPair implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -53,7 +54,7 @@ extern "C" u16 NewTreeNode_14052EA30(Tree*);
 extern "C" void RebalanceAfterInsert_14052FE20(Tree*, u16);
 }
 
-// @decomp va=0x14052d410 symbol=InsertTreeTextPair_14052D410 status=matched name=sub_14052d410 subsys=vgui_and_input
+// @decomp va=0x14052d410 symbol=InsertTreeTextPair_14052D410 status=cleaned name=InsertTreeTextPair subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE u16 InsertTreeTextPair_14052D410(Tree* tree, const Entry* entry)
 {
     constexpr u16 invalid = 0xffff;

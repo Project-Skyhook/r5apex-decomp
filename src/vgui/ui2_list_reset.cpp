@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::CTreeViewListControl::ResetTreeViewRows implementation.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -21,7 +22,7 @@ struct TreeViewList
 extern "C" int InsertRecords_14050B4D0(ListRows*, int, int);
 }
 
-// @decomp va=0x14050ab30 symbol=ResetTreeViewRows_14050AB30 status=matched name=vgui::CTreeViewListControl::vfunc_242 subsys=vgui_and_input
+// @decomp va=0x14050ab30 symbol=ResetTreeViewRows_14050AB30 status=cleaned name=vgui::CTreeViewListControl::ResetTreeViewRows subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ResetTreeViewRows_14050AB30(TreeViewList* list, int count)
 {
     ListRows& rows = list->rows;

@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <cstddef>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: LookupActivity.
+// ---------------------------------------------------------------------------
+
 namespace ClientActivity
 {
 struct Sequence
@@ -114,7 +118,7 @@ extern "C" void SetActivity_140B40390(StudioHdr*, int);
 extern "C" void IndexEvents_1407BF310(Sequence*);
 extern "C" void* GetMapping_14033EC70(StudioHdr*);
 
-// @decomp va=0x1407bf4f0 symbol=LookupActivity_1407BF4F0 status=matched name=sub_1407bf4f0 subsys=client_entities
+// @decomp va=0x1407bf4f0 symbol=LookupActivity_1407BF4F0 status=cleaned name=LookupActivity subsys=client_entities
 extern "C" DECOMP_NOINLINE int LookupActivity_1407BF4F0(StudioHdr* hdr, const char* name)
 {
     if (GetVersion_14033DF50(hdr) < g_ActivityVersion_141720678 && SequencesAvailable_14033D9C0(hdr))

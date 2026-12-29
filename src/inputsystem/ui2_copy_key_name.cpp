@@ -1,3 +1,4 @@
+// Source Engine inputsystem: CInputWin32::vfunc_3 (CopyKeyName) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -15,7 +16,7 @@ struct Keyboard
 };
 }
 
-// @decomp va=0x14051dfd0 symbol=CopyKeyName_14051DFD0 status=matched name=CInputWin32::vfunc_3 subsys=vgui_and_input
+// @decomp va=0x14051dfd0 symbol=CopyKeyName_14051DFD0 status=cleaned name=CInputWin32::vfunc_3 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void CopyKeyName_14051DFD0(Keyboard* keyboard, int index, char* output, int capacity)
 {
     if (!output)

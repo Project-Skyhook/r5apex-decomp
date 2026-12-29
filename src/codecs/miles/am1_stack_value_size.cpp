@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: Miles_GetStackValueSize implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -6,7 +7,7 @@ using namespace ScriptNumeric;
 extern "C" int GetSize_1410615D0(VM*, u32);
 }
 
-// @decomp va=0x141063a80 symbol=Miles_GetStackValueSize_141063A80 status=matched name=sub_141063a80 subsys=audio_and_miles
+// @decomp va=0x141063a80 symbol=Miles_GetStackValueSize_141063A80 status=cleaned name=Miles_GetStackValueSize subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int Miles_GetStackValueSize_141063A80(VM* vm, int index)
 {
     const Value* value;

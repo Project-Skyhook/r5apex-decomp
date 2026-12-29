@@ -1,3 +1,4 @@
+// Server send init dt TE physics prop.
 // @decomp-ltcg
 // @decomp-remove-flag /GT
 // @decomp-flags /GA
@@ -200,7 +201,7 @@ extern "C" Table SendTable_1427A4680;
 }
 using namespace Send_DT_TEPhysicsProp;
 
-// @decomp va=0x140e21170 symbol=SendInit_DT_TEPhysicsProp status=matched name=sub_140e21170 subsys=server_and_world
+// @decomp va=0x140e21170 symbol=SendInit_DT_TEPhysicsProp status=cleaned name=SendInit_DT_TEPhysicsProp subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_TEPhysicsProp()
 {
     static Property props[] = {

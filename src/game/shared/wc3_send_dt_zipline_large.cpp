@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine game/shared: SendInit_DT_Zipline implementation.
 #include "tier0/platform.h"
 
 namespace Send_DT_Zipline
@@ -166,7 +167,7 @@ extern "C" Table SendTable_1427CF3A0;
 }
 using namespace Send_DT_Zipline;
 
-// @decomp va=0x140fcdd80 symbol=SendInit_DT_Zipline status=matched name=sub_140fcdd80 subsys=weapons_and_combat
+// @decomp va=0x140fcdd80 symbol=SendInit_DT_Zipline status=cleaned name=SendInit_DT_Zipline subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_Zipline()
 {
     static Property props[] = {

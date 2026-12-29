@@ -1,3 +1,4 @@
+// Server get weapon info file key field asset global.
 // @decomp-flags /d2SSAOptimizer-
 #include "vscript/script_instance.h"
 
@@ -17,7 +18,7 @@ extern "C" void Warn_1408DDB70(const char*, ...);
 extern "C" void PushAsset_141061B50(VM*, const char*, int);
 }
 
-// @decomp va=0x140c82d30 symbol=GetWeaponInfoFileKeyFieldAsset_Global_140C82D30 status=matched name=sub_140c82d30 subsys=server_and_world
+// @decomp va=0x140c82d30 symbol=GetWeaponInfoFileKeyFieldAsset_Global_140C82D30 status=cleaned name=GetWeaponInfoFileKeyFieldAsset_Global subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetWeaponInfoFileKeyFieldAsset_Global_140C82D30(VM* vm)
 {
     const char* key = vm->args[2].stringObject;

@@ -1,3 +1,4 @@
+// Source Engine vgui: TreeNewNode implementation.
 #include "tier0/platform.h"
 
 namespace VGuiTreeStorage
@@ -77,7 +78,7 @@ using namespace VGuiTreeStorage;
 extern "C" int g_GrowFailures_1696CCCB4;
 extern "C" int g_IndexFailures_1696CCCA4;
 
-// @decomp va=0x14052f250 symbol=TreeNewNode_14052F250 status=matched name=sub_14052f250 subsys=vgui_and_input
+// @decomp va=0x14052f250 symbol=TreeNewNode_14052F250 status=cleaned name=TreeNewNode subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_14052F250(Tree* __restrict tree)
 {
     u16 index;

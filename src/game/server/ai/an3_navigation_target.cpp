@@ -1,3 +1,4 @@
+// Server AI get navigation target.
 #include "tier0/platform.h"
 
 namespace
@@ -33,7 +34,7 @@ struct Navigator
 };
 }
 
-// @decomp va=0x140f0de90 symbol=GetNavigationTarget_140F0DE90 status=matched subsys=ai_and_nav
+// @decomp va=0x140f0de90 symbol=GetNavigationTarget_140F0DE90 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void* GetNavigationTarget_140F0DE90(const Navigator* navigator)
 {
     const Path* path = navigator->path;

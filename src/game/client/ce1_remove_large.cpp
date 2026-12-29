@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: RemoveThinkable.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Node
@@ -81,7 +85,7 @@ static FORCEINLINE Target* GetThinkable(unsigned handle)
     return entity ? entity->methods->GetTarget(entity) : nullptr;
 }
 
-// @decomp va=0x1405d6c30 symbol=RemoveThinkable_1405D6C30 status=matched name=sub_1405d6c30 subsys=client_entities
+// @decomp va=0x1405d6c30 symbol=RemoveThinkable_1405D6C30 status=cleaned name=RemoveThinkable subsys=client_entities
 extern "C" DECOMP_NOINLINE void RemoveThinkable_1405D6C30(Manager* mgr, unsigned* handle)
 {
     Target* target = GetThinkable(*handle);

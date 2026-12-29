@@ -1,3 +1,4 @@
+// Server CEntityDataInstantiator helper: destroy entity data instantiator.
 #include "tier0/platform.h"
 
 struct IMemAlloc_EntityData
@@ -58,7 +59,7 @@ extern "C" void OuterVec_ClearPurge_1401D1990(UtlVec32_EntityData*);
 extern "C" void Delete_14117FCF0(void*, size_t);
 extern "C" void* g_table_1414F1688;
 
-// @decomp va=0x140c7bd80 symbol=DestroyEntityDataInstantiator_140C7BD80 status=matched name=CEntityDataInstantiator::vfunc_0 subsys=server_and_world
+// @decomp va=0x140c7bd80 symbol=DestroyEntityDataInstantiator_140C7BD80 status=cleaned name=CEntityDataInstantiator::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE EntityDataInstantiator* DestroyEntityDataInstantiator_140C7BD80(
     EntityDataInstantiator* inst, unsigned flags)
 {

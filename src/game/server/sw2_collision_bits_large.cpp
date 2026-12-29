@@ -1,3 +1,4 @@
+// Server clear collision bits.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include <intrin.h>
@@ -126,7 +127,7 @@ static FORCEINLINE void Refresh(Collision* collision)
 }
 }
 
-// @decomp va=0x140d07950 symbol=ClearCollisionBits_140D07950 status=matched subsys=server_and_world
+// @decomp va=0x140d07950 symbol=ClearCollisionBits_140D07950 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ClearCollisionBits_140D07950(Entity* self, unsigned bits)
 {
     if (!(self->mask & bits))

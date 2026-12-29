@@ -1,3 +1,4 @@
+// Server advance physics state.
 // @decomp-flags /fp:precise
 namespace PhysicsStep
 {
@@ -69,7 +70,7 @@ extern void Prepare_140BCEA50(Entity*, int);
 }
 using namespace PhysicsStep;
 
-// @decomp va=0x140d817d0 symbol=AdvancePhysicsState status=matched name=sub_140d817d0 subsys=server_and_world
+// @decomp va=0x140d817d0 symbol=AdvancePhysicsState status=cleaned name=AdvancePhysicsState subsys=server_and_world
 extern "C" void AdvancePhysicsState(Entity* self, float delay)
 {
     bool recording = self->Recording();

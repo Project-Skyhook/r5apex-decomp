@@ -1,3 +1,4 @@
+// Source Engine filesystem: Archive_FormatPath implementation.
 #include "tier0/platform.h"
 #include <cstdarg>
 #include <cstdio>
@@ -11,7 +12,7 @@ struct ArchivePath
 };
 }
 
-// @decomp va=0x14037e260 symbol=Archive_FormatPath_14037E260 status=matched name=sub_14037e260 subsys=files_and_rpak
+// @decomp va=0x14037e260 symbol=Archive_FormatPath_14037E260 status=cleaned name=Archive_FormatPath subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Archive_FormatPath_14037E260(ArchivePath* archive, const char* format, ...)
 {
     va_list args;

@@ -1,3 +1,4 @@
+// Server send init dt highlight settings.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -141,7 +142,7 @@ extern "C" Table SendTable_1423A5C20;
 }
 using namespace Send_DT_HighlightSettings;
 
-// @decomp va=0x140ce0e00 symbol=SendInit_DT_HighlightSettings status=matched name=sub_140ce0e00 subsys=server_and_world
+// @decomp va=0x140ce0e00 symbol=SendInit_DT_HighlightSettings status=cleaned name=SendInit_DT_HighlightSettings subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_HighlightSettings()
 {
     static Property props[] = {

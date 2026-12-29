@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::vfunc_88 (FileSystem_GetArchiveName) implementation.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -19,7 +20,7 @@ struct FileSystem
 extern "C" void NormalizeCase_1411C1878(char*);
 }
 
-// @decomp va=0x1403836d0 symbol=FileSystem_GetArchiveName_1403836D0 status=matched name=CBaseFileSystem::vfunc_88 subsys=files_and_rpak
+// @decomp va=0x1403836d0 symbol=FileSystem_GetArchiveName_1403836D0 status=cleaned name=CBaseFileSystem::vfunc_88 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool FileSystem_GetArchiveName_1403836D0(FileSystem* fs, int index, char* name, u32 capacity)
 {
     if (index >= fs->count)

@@ -1,3 +1,4 @@
+// Source Engine engine: PaintFrame implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -55,7 +56,7 @@ extern "C" void BeginPaint_14027AC00();
 extern "C" void EndPaint_14027AE80();
 }
 
-// @decomp va=0x140285b60 symbol=PaintFrame_140285B60 status=matched name=sub_140285b60 subsys=engine_core
+// @decomp va=0x140285b60 symbol=PaintFrame_140285B60 status=cleaned name=PaintFrame subsys=engine_core
 extern "C" DECOMP_NOINLINE void PaintFrame_140285B60()
 {
     Prepare_14024AE00();

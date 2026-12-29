@@ -1,3 +1,4 @@
+// Server CBaseTrigger datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -63,7 +64,7 @@ struct Registration
 }
 using namespace EntityFields_140E24930;
 
-// @decomp va=0x140e24930 symbol=GetCBaseTriggerDataMap status=matched name=sub_140e24930 subsys=server_and_world
+// @decomp va=0x140e24930 symbol=GetCBaseTriggerDataMap status=cleaned name=GetCBaseTriggerDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCBaseTriggerDataMap(void* entity)
 {
     static Registration registration;

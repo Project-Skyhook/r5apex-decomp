@@ -1,3 +1,4 @@
+// Source Engine filesystem: CZipPackFile::vfunc_6 (ZipPack_GetName) implementation.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -26,7 +27,7 @@ struct ZipPack
 };
 }
 
-// @decomp va=0x140380db0 symbol=ZipPack_GetName_140380DB0 status=matched name=CZipPackFile::vfunc_6 subsys=files_and_rpak
+// @decomp va=0x140380db0 symbol=ZipPack_GetName_140380DB0 status=cleaned name=CZipPackFile::vfunc_6 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool ZipPack_GetName_140380DB0(ZipPack* pack, int entry, char* name, ptrdiff_t capacity)
 {
     if (entry >= 0)

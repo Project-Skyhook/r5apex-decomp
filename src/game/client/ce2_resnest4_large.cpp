@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <new>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InitPlayerResource.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Color
@@ -39,7 +43,7 @@ extern "C" void* g_Table_1413D7950[];
 extern "C" void* g_Table_1413D84E0[];
 }
 
-// @decomp va=0x14068d1a0 symbol=InitPlayerResource_14068D1A0 status=matched name=sub_14068d1a0 subsys=client_entities
+// @decomp va=0x14068d1a0 symbol=InitPlayerResource_14068D1A0 status=cleaned name=InitPlayerResource subsys=client_entities
 extern "C" DECOMP_NOINLINE PlayerResource* InitPlayerResource_14068D1A0(PlayerResource* self)
 {
     InitBase_1406161B0(self);

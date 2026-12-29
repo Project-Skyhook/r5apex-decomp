@@ -1,3 +1,4 @@
+// Server server constants registration.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -120,7 +121,7 @@ struct ScriptVM
     SQVM* vm;
 };
 
-// @decomp va=0x140e53030 symbol=RegisterServerConstants_140E53030 status=matched name=sub_140e53030 subsys=server_and_world
+// @decomp va=0x140e53030 symbol=RegisterServerConstants_140E53030 status=cleaned name=RegisterServerConstants subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterServerConstants_140E53030(ScriptVM* context)
 {
     SQVM* vm = context->vm;

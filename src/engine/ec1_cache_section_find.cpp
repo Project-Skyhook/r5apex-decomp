@@ -1,3 +1,4 @@
+// Source Engine engine: FindCacheSectionIndex implementation.
 #include "tier0/platform.h"
 
 namespace CacheSections
@@ -55,7 +56,7 @@ static FORCEINLINE int Compare(const char* left, const char* right)
 }
 using namespace CacheSections;
 
-// @decomp va=0x1401f83c0 symbol=FindCacheSectionIndex_1401F83C0 status=matched name=sub_1401f83c0 subsys=engine_core
+// @decomp va=0x1401f83c0 symbol=FindCacheSectionIndex_1401F83C0 status=cleaned name=FindCacheSectionIndex subsys=engine_core
 extern "C" DECOMP_NOINLINE int FindCacheSectionIndex_1401F83C0(const Manager* manager, const char* name)
 {
     for (int index = 0; index < manager->count; ++index)

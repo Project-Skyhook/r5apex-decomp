@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine vphysics: LerpAngles implementation.
 #include "tier0/platform.h"
 #include <math.h>
 
@@ -26,7 +27,7 @@ static FORCEINLINE float LerpAngle(float t, float a, float b)
 }
 }
 
-// @decomp va=0x1405a8430 symbol=LerpAngles_1405A8430 status=matched name=sub_1405a8430 subsys=physics
+// @decomp va=0x1405a8430 symbol=LerpAngles_1405A8430 status=cleaned name=LerpAngles subsys=physics
 extern "C" DECOMP_NOINLINE QAngle LerpAngles_1405A8430(float t, const QAngle& a, const QAngle& b)
 {
     QAngle result;

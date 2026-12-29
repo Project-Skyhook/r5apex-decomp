@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Entity_ScriptSetAngles, Entity_ScriptSetLocalAngles, Entity_ScriptSetOrigin, and 3 more.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ScriptVector
@@ -66,7 +70,7 @@ FORCEINLINE bool HasParent(unsigned handle)
 }
 }
 
-// @decomp va=0x1406247d0 symbol=Entity_ScriptSetAngles status=matched name=sub_1406247d0 subsys=client_entities
+// @decomp va=0x1406247d0 symbol=Entity_ScriptSetAngles status=cleaned name=Entity_ScriptSetAngles subsys=client_entities
 extern "C" void Entity_ScriptSetAngles(ScriptEntity* entity, const ScriptVector& value)
 {
     ScriptVector angles = {value.x, value.y, value.z};
@@ -75,7 +79,7 @@ extern "C" void Entity_ScriptSetAngles(ScriptEntity* entity, const ScriptVector&
     SetAngles_14061ECA0(entity, angles);
 }
 
-// @decomp va=0x140624850 symbol=Entity_ScriptSetLocalAngles status=matched name=sub_140624850 subsys=client_entities
+// @decomp va=0x140624850 symbol=Entity_ScriptSetLocalAngles status=cleaned name=Entity_ScriptSetLocalAngles subsys=client_entities
 extern "C" void Entity_ScriptSetLocalAngles(ScriptEntity* entity, const ScriptVector& value)
 {
     ScriptVector angles = {value.x, value.y, value.z};
@@ -88,7 +92,7 @@ extern "C" void Entity_ScriptSetLocalAngles(ScriptEntity* entity, const ScriptVe
     }
 }
 
-// @decomp va=0x1406249f0 symbol=Entity_ScriptSetOrigin status=matched name=sub_1406249f0 subsys=client_entities
+// @decomp va=0x1406249f0 symbol=Entity_ScriptSetOrigin status=cleaned name=Entity_ScriptSetOrigin subsys=client_entities
 extern "C" void Entity_ScriptSetOrigin(ScriptEntity* entity, const ScriptVector& value)
 {
     if (!CheckOrigin_140624960(value))
@@ -98,7 +102,7 @@ extern "C" void Entity_ScriptSetOrigin(ScriptEntity* entity, const ScriptVector&
     SetOrigin_14061E9A0(entity, value);
 }
 
-// @decomp va=0x140624a70 symbol=Entity_ScriptSetLocalOrigin status=matched name=sub_140624a70 subsys=client_entities
+// @decomp va=0x140624a70 symbol=Entity_ScriptSetLocalOrigin status=cleaned name=Entity_ScriptSetLocalOrigin subsys=client_entities
 extern "C" void Entity_ScriptSetLocalOrigin(ScriptEntity* entity, const ScriptVector& value)
 {
     if (!CheckOrigin_140624960(value))
@@ -108,7 +112,7 @@ extern "C" void Entity_ScriptSetLocalOrigin(ScriptEntity* entity, const ScriptVe
     SetLocalOrigin_14061F270(entity, value);
 }
 
-// @decomp va=0x140624af0 symbol=Entity_ScriptSetParentOrigin status=matched name=sub_140624af0 subsys=client_entities
+// @decomp va=0x140624af0 symbol=Entity_ScriptSetParentOrigin status=cleaned name=Entity_ScriptSetParentOrigin subsys=client_entities
 extern "C" void Entity_ScriptSetParentOrigin(ScriptEntity* entity, const ScriptVector& value)
 {
     if (!IsClientOnly(entity))
@@ -119,7 +123,7 @@ extern "C" void Entity_ScriptSetParentOrigin(ScriptEntity* entity, const ScriptV
     entity->flags |= 0x800;
 }
 
-// @decomp va=0x140624ba0 symbol=Entity_ScriptSetParentAngles status=matched name=sub_140624ba0 subsys=client_entities
+// @decomp va=0x140624ba0 symbol=Entity_ScriptSetParentAngles status=cleaned name=Entity_ScriptSetParentAngles subsys=client_entities
 extern "C" void Entity_ScriptSetParentAngles(ScriptEntity* entity, const ScriptVector& value)
 {
     if (!IsClientOnly(entity))

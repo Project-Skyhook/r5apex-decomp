@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CHLClient::vfunc_155 (ClientCallback155).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ScriptArgument
@@ -30,7 +34,7 @@ extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 extern "C" void CallScript_141055BF0(void*, void*, ScriptArgument*, int, void*, void*);
 }
 
-// @decomp va=0x1405c35b0 symbol=ClientCallback155_1405C35B0 status=matched name=CHLClient::vfunc_155 subsys=client_entities
+// @decomp va=0x1405c35b0 symbol=ClientCallback155_1405C35B0 status=cleaned name=CHLClient::vfunc_155 subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClientCallback155_1405C35B0(void*, const ClientNotification* notification)
 {
     void* callback = g_Callback155_1417203A8;

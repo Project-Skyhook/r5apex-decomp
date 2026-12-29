@@ -1,3 +1,4 @@
+// Source Engine vphysics: CCvar::RegisterConCommand implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -80,7 +81,7 @@ static FORCEINLINE void Merge(Command* cmd, Command* existing)
 }
 }
 
-// @decomp va=0x140597fe0 symbol=RegisterConCommand_140597FE0 status=matched name=CCvar::RegisterConCommand subsys=physics
+// @decomp va=0x140597fe0 symbol=RegisterConCommand_140597FE0 status=cleaned name=CCvar::RegisterConCommand subsys=physics
 extern "C" DECOMP_NOINLINE void RegisterConCommand_140597FE0(Registry* registry, Command* cmd)
 {
     if (cmd->methods->IsRegistered(cmd))

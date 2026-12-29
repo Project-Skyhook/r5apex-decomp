@@ -1,3 +1,4 @@
+// Server break parser parse key value.
 #include "tier0/platform.h"
 
 namespace
@@ -74,7 +75,7 @@ static FORCEINLINE void CopyName(char (&dest)[512], const char* value)
 }
 }
 
-// @decomp va=0x140c0df20 symbol=BreakParser_ParseKeyValue_140C0DF20 status=matched name=sub_140c0df20 subsys=server_and_world
+// @decomp va=0x140c0df20 symbol=BreakParser_ParseKeyValue_140C0DF20 status=cleaned name=BreakParser_ParseKeyValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BreakParser_ParseKeyValue_140C0DF20(
     BreakParser* parser, BreakModel* model, const char* key, const char* value)
 {

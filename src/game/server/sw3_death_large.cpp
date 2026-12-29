@@ -1,3 +1,4 @@
+// Server CPlayer player death sound.
 namespace DeathSound
 {
 struct Angles { float pitch, yaw, roll; };
@@ -20,7 +21,7 @@ extern __declspec(noalias) void SetNextThink_140B5CEC0(Player*, float, const cha
 }
 using namespace DeathSound;
 
-// @decomp va=0x140dbb7e0 symbol=PlayerDeathSound status=matched name=CPlayer::vfunc_357 subsys=server_and_world
+// @decomp va=0x140dbb7e0 symbol=PlayerDeathSound status=cleaned name=CPlayer::vfunc_357 subsys=server_and_world
 extern "C" void PlayerDeathSound(Player* player)
 {
     {

@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SetLocalPlayerAbilityBinding.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Entity;
@@ -27,7 +31,7 @@ extern "C" void BindingWarning_1408DDB70(const char*, ...);
 extern "C" void SetAbilityBinding_140774780(int, int, const char*, const char*, int);
 }
 
-// @decomp va=0x140774880 symbol=SetLocalPlayerAbilityBinding_140774880 status=matched name=sub_140774880 subsys=client_entities
+// @decomp va=0x140774880 symbol=SetLocalPlayerAbilityBinding_140774880 status=cleaned name=SetLocalPlayerAbilityBinding subsys=client_entities
 extern "C" DECOMP_NOINLINE void SetLocalPlayerAbilityBinding_140774880(
     Entity* entity, int index, const char* binding, const char* alternate, const volatile unsigned type)
 {

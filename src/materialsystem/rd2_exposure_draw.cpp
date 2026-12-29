@@ -1,3 +1,4 @@
+// Source Engine materialsystem: ExposureAdaptation::CShader::DrawExposureAdaptation implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -54,7 +55,7 @@ extern "C" bool Shader_SelectPS_1404189A0(int, int, u8*);
 extern "C" void Shader_BindTextures_1404132D0(const u16*, size_t);
 }
 
-// @decomp va=0x140420e10 symbol=DrawExposureAdaptation_140420E10 status=matched name=ExposureAdaptation::CShader::vfunc_4 subsys=rendering
+// @decomp va=0x140420e10 symbol=DrawExposureAdaptation_140420E10 status=cleaned name=ExposureAdaptation::CShader::DrawExposureAdaptation subsys=rendering
 extern "C" DECOMP_NOINLINE u32 DrawExposureAdaptation_140420E10(void*, void*, void*, DrawState* state)
 {
     const u16 handle = g_ShaderRecords_163F18FCE[g_ActiveShaderRecord_163FE9008].handle;

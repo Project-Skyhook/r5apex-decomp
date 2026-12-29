@@ -1,3 +1,4 @@
+// Source Engine game/shared: C_OP_WorldTraceConstraint::InitializeTraceScratch and C_INIT_PositionWarp::InitializePositionWarpContext helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -46,7 +47,7 @@ struct PositionWarpContext
 
 extern "C" ParticleSystem* volatile g_ParticleSystem_14D4E6D68;
 
-// @decomp va=0x140aaa100 symbol=InitializeTraceScratch_140AAA100 status=matched name=C_OP_WorldTraceConstraint::vfunc_5 subsys=weapons_and_combat
+// @decomp va=0x140aaa100 symbol=InitializeTraceScratch_140AAA100 status=cleaned name=C_OP_WorldTraceConstraint::InitializeTraceScratch subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void InitializeTraceScratch_140AAA100(
     const TraceConstraint* constraint, const ParticleAllocation* collection, TraceScratch* scratch)
 {
@@ -68,7 +69,7 @@ extern "C" DECOMP_NOINLINE void InitializeTraceScratch_140AAA100(
     }
 }
 
-// @decomp va=0x140ab7640 symbol=InitializePositionWarpContext_140AB7640 status=matched name=C_INIT_PositionWarp::vfunc_5 subsys=weapons_and_combat
+// @decomp va=0x140ab7640 symbol=InitializePositionWarpContext_140AB7640 status=cleaned name=C_INIT_PositionWarp::InitializePositionWarpContext subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void InitializePositionWarpContext_140AB7640(
     const void*, const PositionWarpTiming* timing, PositionWarpContext* context)
 {

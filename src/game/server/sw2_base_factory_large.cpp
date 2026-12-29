@@ -1,3 +1,4 @@
+// Server entity factory instantiation helper.
 #include "tier0/platform.h"
 
 namespace ServerFactory
@@ -37,7 +38,7 @@ static FORCEINLINE void* Allocate(size_t size)
 using namespace ServerFactory;
 extern "C" Entity* ConstructEntity_140CE3770(void*, bool);
 
-// @decomp va=0x140d0fd50 symbol=CreateServerEntity_140D0FD50 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d0fd50 symbol=CreateServerEntity_140D0FD50 status=cleaned name=CEntityFactory::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CreateServerEntity_140D0FD50(void*, const char* name)
 {
     void* storage = Allocate(0xb10);

@@ -1,3 +1,4 @@
+// Server cnpc drone registration.
 #include <intrin.h>
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
@@ -195,7 +196,7 @@ extern "C" void Adapter_140D86840();
 }
 using namespace ServerClass_CNPC_Drone;
 
-// @decomp va=0x140d6ed50 symbol=Register_CNPC_Drone status=matched name=sub_140d6ed50 subsys=server_and_world
+// @decomp va=0x140d6ed50 symbol=Register_CNPC_Drone status=cleaned name=Register_CNPC_Drone subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Register_CNPC_Drone()
 {
     if (g_Registered_16A32D2B4)

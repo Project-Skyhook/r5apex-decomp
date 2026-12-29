@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ViewPunch.
+// ---------------------------------------------------------------------------
+
 namespace ClientViewPunch
 {
 struct RandomStream
@@ -50,7 +54,7 @@ static FORCEINLINE void Apply(Player* player, Vector value)
 
 extern "C" u32 g_EffectOffset_142387660;
 
-// @decomp va=0x140807080 symbol=ViewPunch_140807080 status=matched name=sub_140807080 subsys=client_entities
+// @decomp va=0x140807080 symbol=ViewPunch_140807080 status=cleaned name=ViewPunch subsys=client_entities
 extern "C" DECOMP_NOINLINE void ViewPunch_140807080(Player* player)
 {
     float x = Sample(0x76704A58);

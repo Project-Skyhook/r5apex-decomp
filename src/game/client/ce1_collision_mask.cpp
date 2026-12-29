@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetCollisionMask.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClientEntity
@@ -14,7 +18,7 @@ struct ClientEntity
 extern "C" bool HasSpecialCollision_1405F5580(ClientEntity*);
 }
 
-// @decomp va=0x1405dd820 symbol=GetCollisionMask_1405DD820 status=matched name=shared_vfunc_5dd820 subsys=client_entities
+// @decomp va=0x1405dd820 symbol=GetCollisionMask_1405DD820 status=cleaned name=GetCollisionMask subsys=client_entities
 extern "C" DECOMP_NOINLINE unsigned GetCollisionMask_1405DD820(ClientEntity* entity)
 {
     if (!HasSpecialCollision_1405F5580(entity))

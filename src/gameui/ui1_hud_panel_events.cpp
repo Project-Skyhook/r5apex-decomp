@@ -1,3 +1,4 @@
+// Source Engine gameui: CHudScriptElements::vfunc_5 (HudElements_ClearChildren) and GridButton::vfunc_295 (GridButton_Activate) implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -46,7 +47,7 @@ extern "C" char g_Module_167F4FAF0[];
 extern "C" void ActivateButton_140497E90(Panel*);
 }
 
-// @decomp va=0x14099ba90 symbol=HudElements_ClearChildren_14099BA90 status=matched name=CHudScriptElements::vfunc_5 subsys=hud_and_rui
+// @decomp va=0x14099ba90 symbol=HudElements_ClearChildren_14099BA90 status=cleaned name=CHudScriptElements::vfunc_5 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElements_ClearChildren_14099BA90(HudScriptElements* elements)
 {
     int index = 0;
@@ -65,7 +66,7 @@ extern "C" DECOMP_NOINLINE void HudElements_ClearChildren_14099BA90(HudScriptEle
     }
 }
 
-// @decomp va=0x140948440 symbol=GridButton_Activate_140948440 status=matched name=GridButton::vfunc_295 subsys=hud_and_rui
+// @decomp va=0x140948440 symbol=GridButton_Activate_140948440 status=cleaned name=GridButton::vfunc_295 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void GridButton_Activate_140948440(Panel* button)
 {
     if (!button->methods->HasFocus(button))

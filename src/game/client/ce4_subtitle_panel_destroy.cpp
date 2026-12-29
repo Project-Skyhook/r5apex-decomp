@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CSubtitlePanel::vfunc_37 (SubtitlePanel_Destroy).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct SubtitlePanel
@@ -25,7 +29,7 @@ extern "C" void Panel_Destroy_1404C3050(SubtitlePanel*);
 extern "C" void SizedDelete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x140746c80 symbol=SubtitlePanel_Destroy_140746C80 status=matched name=CSubtitlePanel::vfunc_37 subsys=client_entities
+// @decomp va=0x140746c80 symbol=SubtitlePanel_Destroy_140746C80 status=cleaned name=CSubtitlePanel::vfunc_37 subsys=client_entities
 extern "C" DECOMP_NOINLINE SubtitlePanel* SubtitlePanel_Destroy_140746C80(SubtitlePanel* panel, unsigned flags)
 {
     if (panel->growSize >= 0)

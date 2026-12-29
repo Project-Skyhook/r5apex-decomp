@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::BuildGroup::SetCapturing, vgui::BuildGroup::OnMouseReleased, and vgui::BuildGroup::OnKeyTyped helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -93,7 +94,7 @@ static FORCEINLINE BuildGroup* GetParentBuildGroup(Panel* panel)
 }
 }
 
-// @decomp va=0x14048be00 symbol=BuildGroup_SetCapturing_14048BE00 status=matched name=vgui::BuildGroup::vfunc_1 subsys=vgui_and_input
+// @decomp va=0x14048be00 symbol=BuildGroup_SetCapturing_14048BE00 status=cleaned name=vgui::BuildGroup::SetCapturing subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void BuildGroup_SetCapturing_14048BE00(BuildGroup* group, bool state)
 {
     if (group->capturing != state)
@@ -112,7 +113,7 @@ extern "C" DECOMP_NOINLINE void BuildGroup_SetCapturing_14048BE00(BuildGroup* gr
     }
 }
 
-// @decomp va=0x14048d930 symbol=BuildGroup_OnMouseReleased_14048D930 status=matched name=vgui::BuildGroup::vfunc_13 subsys=vgui_and_input
+// @decomp va=0x14048d930 symbol=BuildGroup_OnMouseReleased_14048D930 status=cleaned name=vgui::BuildGroup::OnMouseReleased subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool BuildGroup_OnMouseReleased_14048D930(BuildGroup* group, int button, Panel* panel)
 {
     if (ResolveDialog(group->dialogHandle))
@@ -129,7 +130,7 @@ extern "C" DECOMP_NOINLINE bool BuildGroup_OnMouseReleased_14048D930(BuildGroup*
     return false;
 }
 
-// @decomp va=0x14048da40 symbol=BuildGroup_OnKeyTyped_14048DA40 status=matched name=vgui::BuildGroup::vfunc_24 subsys=vgui_and_input
+// @decomp va=0x14048da40 symbol=BuildGroup_OnKeyTyped_14048DA40 status=cleaned name=vgui::BuildGroup::OnKeyTyped subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool BuildGroup_OnKeyTyped_14048DA40(BuildGroup* group, u16 key, Panel* panel)
 {
     if (ResolveDialog(group->dialogHandle))

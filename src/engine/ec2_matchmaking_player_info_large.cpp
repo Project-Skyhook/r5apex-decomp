@@ -1,3 +1,4 @@
+// Source Engine engine: FillInMatchmakingPlayerInfoWithClient implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -58,7 +59,7 @@ static FORCEINLINE void CopyPlayerText(char* out, const char* text, size_t lengt
 }
 }
 
-// @decomp va=0x140247d60 symbol=FillInMatchmakingPlayerInfoWithClient_140247D60 status=matched name=FillInMatchmakingPlayerInfoWithClient subsys=engine_core
+// @decomp va=0x140247d60 symbol=FillInMatchmakingPlayerInfoWithClient_140247D60 status=cleaned name=FillInMatchmakingPlayerInfoWithClient subsys=engine_core
 extern "C" DECOMP_NOINLINE void FillInMatchmakingPlayerInfoWithClient_140247D60(PlayerInfo* info, const Client* client)
 {
     info->present = true;

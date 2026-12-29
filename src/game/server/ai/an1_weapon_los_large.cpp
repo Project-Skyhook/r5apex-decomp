@@ -1,3 +1,4 @@
+// Server AI weapon LOS condition.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -96,7 +97,7 @@ extern "C" bool EntityInSpread_140E87730(NPC*, NPC*, Vector*, Vector*, Vector*, 
 extern "C" bool SquadInSpread_140EDD390(NPC*, Vector*, Vector*, float, float);
 }
 
-// @decomp va=0x140e93a70 symbol=WeaponLOSCondition_140E93A70 status=matched name=sub_140e93a70 subsys=ai_and_nav
+// @decomp va=0x140e93a70 symbol=WeaponLOSCondition_140E93A70 status=cleaned name=WeaponLOSCondition subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool WeaponLOSCondition_140E93A70(NPC* npc, Vector* start, Vector* target, bool trace, bool setConditions, Trace* result)
 {
     memset(result, 0, sizeof(*result));

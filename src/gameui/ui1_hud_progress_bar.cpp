@@ -1,3 +1,4 @@
+// Source Engine gameui: vgui::CHudProgressBar::vfunc_134 (HudProgressBar_PaintBackground) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -41,7 +42,7 @@ extern "C" Surface* g_Surface_14D40B3B0;
 extern "C" PanelManager* g_PanelManager_14D40B358;
 }
 
-// @decomp va=0x140977730 symbol=HudProgressBar_PaintBackground_140977730 status=matched name=vgui::CHudProgressBar::vfunc_134 subsys=hud_and_rui
+// @decomp va=0x140977730 symbol=HudProgressBar_PaintBackground_140977730 status=cleaned name=vgui::CHudProgressBar::vfunc_134 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudProgressBar_PaintBackground_140977730(ProgressBar* bar)
 {
     int height, width;

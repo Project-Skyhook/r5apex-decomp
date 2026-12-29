@@ -1,3 +1,4 @@
+// Server setup parents for spawn list.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "vscript/script_instance.h"
@@ -208,7 +209,7 @@ inline const char* Pooled(const char* text)
 }
 using namespace SpawnList;
 
-// @decomp va=0x140d670c0 symbol=SetupParentsForSpawnList status=matched name=sub_140d670c0 subsys=server_and_world
+// @decomp va=0x140d670c0 symbol=SetupParentsForSpawnList status=cleaned name=SetupParentsForSpawnList subsys=server_and_world
 extern "C" void SetupParentsForSpawnList(int count, Spawn* list)
 {
     for (int i = count - 1; i >= 0; --i)

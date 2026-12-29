@@ -1,3 +1,4 @@
+// Server AI BehaviorBase datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -63,7 +64,7 @@ static FORCEINLINE void* GetChannelOps()
 }
 using namespace EntityFields_140EDDB00;
 
-// @decomp va=0x140eddb00 symbol=GetBehaviorBaseDataMap status=matched name=sub_140eddb00 subsys=ai_and_nav
+// @decomp va=0x140eddb00 symbol=GetBehaviorBaseDataMap status=cleaned name=GetBehaviorBaseDataMap subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Map* GetBehaviorBaseDataMap(void* entity)
 {
     static Registration registration;

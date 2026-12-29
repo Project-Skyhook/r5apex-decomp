@@ -1,3 +1,4 @@
+// Source Engine vscript: DerefInc implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -69,7 +70,7 @@ extern "C" bool ArithOp_141098F20(VM*, int, ObjectPtr&, const Object&, const Obj
 extern "C" void Set_1410A1C90(VM*, Object&, Object&, const Object&, bool);
 }
 
-// @decomp va=0x14109c1a0 symbol=DerefInc_14109C1A0 status=matched name=sub_14109C1A0 subsys=squirrel_vm
+// @decomp va=0x14109c1a0 symbol=DerefInc_14109C1A0 status=cleaned name=DerefInc subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool DerefInc_14109C1A0(VM* vm, int op, Object& self, Object& key, const Object& rhs)
 {
     ObjectPtr value;

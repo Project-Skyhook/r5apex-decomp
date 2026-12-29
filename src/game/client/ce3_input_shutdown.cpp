@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CInput::Shutdown_All, CInput::CAM_IsThirdPerson, CInput::ClearStates.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Key
@@ -77,7 +81,7 @@ extern "C" IMemAlloc* CreateMemAlloc_140462930();
 extern "C" void SizedDelete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x140706020 symbol=ShutdownClientInput status=matched name=CInput::Shutdown_All subsys=client_entities
+// @decomp va=0x140706020 symbol=ShutdownClientInput status=cleaned name=CInput::Shutdown_All subsys=client_entities
 extern "C" DECOMP_NOINLINE void ShutdownClientInput(Input* input)
 {
     u64 zero;
@@ -111,7 +115,7 @@ extern "C" DECOMP_NOINLINE void ShutdownClientInput(Input* input)
 
 
 
-// @decomp va=0x1407064c0 symbol=CenterClientCursor status=matched name=CInput::CAM_IsThirdPerson subsys=client_entities
+// @decomp va=0x1407064c0 symbol=CenterClientCursor status=cleaned name=CInput::CAM_IsThirdPerson subsys=client_entities
 extern "C" DECOMP_NOINLINE void CenterClientCursor(Input* input)
 {
     if (!g_Engine_14D415040->methods->CanCenterCursor(g_Engine_14D415040))
@@ -129,7 +133,7 @@ extern "C" DECOMP_NOINLINE void CenterClientCursor(Input* input)
 }
 
 
-// @decomp va=0x140706430 symbol=RestoreClientMouse status=matched name=CInput::ClearStates subsys=client_entities
+// @decomp va=0x140706430 symbol=RestoreClientMouse status=cleaned name=CInput::ClearStates subsys=client_entities
 extern "C" DECOMP_NOINLINE void RestoreClientMouse(Input* input, bool keepCapture)
 {
     if (input->mouseActive && input->mouseInitialized)

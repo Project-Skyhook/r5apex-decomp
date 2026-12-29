@@ -1,3 +1,4 @@
+// Server AI start activity overlay.
 #include "tier0/platform.h"
 
 namespace
@@ -38,7 +39,7 @@ extern "C" int FindLayer_140CCEBD0(NPC*, int);
 extern "C" void RemoveLayer_140CCED40(NPC*, int, float, float);
 extern "C" void AddLayer_140CCE370(NPC*, int, int, bool, int);
 
-// @decomp va=0x140edc250 symbol=StartActivityOverlay status=matched subsys=ai_and_nav
+// @decomp va=0x140edc250 symbol=StartActivityOverlay status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void StartActivityOverlay(NPC* self, int context)
 {
     if (g_AI_ActivitySettings[self->settings].overlayEnabled && !(self->flags & 0x100000))

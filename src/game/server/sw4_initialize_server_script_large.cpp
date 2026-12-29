@@ -1,3 +1,4 @@
+// Server initialize server v script.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -376,7 +377,7 @@ extern "C" void Method_140DDD0A0();
 extern "C" void Callback_180_140E60E80();
 }
 
-// @decomp va=0x140e496c0 symbol=InitializeServerVScript_140E496C0 status=matched name=VScriptRegisterClientServerScriptFunctions_Client subsys=server_and_world
+// @decomp va=0x140e496c0 symbol=InitializeServerVScript_140E496C0 status=cleaned name=VScriptRegisterClientServerScriptFunctions_Client subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool InitializeServerVScript_140E496C0()
 {
     using namespace ServerVScript;

@@ -1,3 +1,4 @@
+// Server CTriggerMultiple datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -87,7 +88,7 @@ extern "C" void Input_140E29A60();
 }
 using namespace EntityFields_140E293E0;
 
-// @decomp va=0x140e293e0 symbol=GetCTriggerMultipleDataMap status=matched name=sub_140e293e0 subsys=server_and_world
+// @decomp va=0x140e293e0 symbol=GetCTriggerMultipleDataMap status=cleaned name=GetCTriggerMultipleDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCTriggerMultipleDataMap(char* storage)
 {
     static Names names = { "CTriggerMultiple", 16, nullptr, 0, 0, 0 };

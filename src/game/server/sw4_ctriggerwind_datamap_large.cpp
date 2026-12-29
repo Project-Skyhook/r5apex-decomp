@@ -1,3 +1,4 @@
+// Server CTriggerWind datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -99,7 +100,7 @@ extern "C" void Input_140E30C60();
 }
 using namespace EntityFields_140E30100;
 
-// @decomp va=0x140e30100 symbol=GetCTriggerWindDataMap status=matched name=sub_140e30100 subsys=server_and_world
+// @decomp va=0x140e30100 symbol=GetCTriggerWindDataMap status=cleaned name=GetCTriggerWindDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCTriggerWindDataMap(char* storage)
 {
     static Names names = { "CTriggerWind", 12, nullptr, 0, 0, 0 };

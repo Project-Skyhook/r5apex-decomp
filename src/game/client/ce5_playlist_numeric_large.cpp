@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetPlaylistVarBool, GetPlaylistVarInt, GetPlaylistVarFloat, and 3 more.
+// ---------------------------------------------------------------------------
+
 namespace ClientPlaylistNumeric
 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -62,7 +66,7 @@ extern "C" const char g_Name_14143F760[];
 
 extern "C" const char g_GetPlaylistVarBoolError_14143FA28[];
 
-// @decomp va=0x14082bdc0 symbol=GetPlaylistVarBool_14082BDC0 status=matched name=sub_14082bdc0 subsys=client_entities
+// @decomp va=0x14082bdc0 symbol=GetPlaylistVarBool_14082BDC0 status=cleaned name=GetPlaylistVarBool subsys=client_entities
 extern "C" DECOMP_NOINLINE bool GetPlaylistVarBool_14082BDC0(const char* playlist, const char* key, bool fallback)
 {
     if (!CheckConnection(g_GetPlaylistVarBoolError_14143FA28))
@@ -82,7 +86,7 @@ extern "C" DECOMP_NOINLINE bool GetPlaylistVarBool_14082BDC0(const char* playlis
 
 extern "C" const char g_GetPlaylistVarIntError_14143FA70[];
 
-// @decomp va=0x14082bf10 symbol=GetPlaylistVarInt_14082BF10 status=matched name=sub_14082bf10 subsys=client_entities
+// @decomp va=0x14082bf10 symbol=GetPlaylistVarInt_14082BF10 status=cleaned name=GetPlaylistVarInt subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetPlaylistVarInt_14082BF10(const char* playlist, const char* key, int fallback)
 {
     if (!CheckConnection(g_GetPlaylistVarIntError_14143FA70))
@@ -102,7 +106,7 @@ extern "C" DECOMP_NOINLINE int GetPlaylistVarInt_14082BF10(const char* playlist,
 
 extern "C" const char g_GetPlaylistVarFloatError_14143FC48[];
 
-// @decomp va=0x14082c040 symbol=GetPlaylistVarFloat_14082C040 status=matched name=sub_14082c040 subsys=client_entities
+// @decomp va=0x14082c040 symbol=GetPlaylistVarFloat_14082C040 status=cleaned name=GetPlaylistVarFloat subsys=client_entities
 extern "C" DECOMP_NOINLINE float GetPlaylistVarFloat_14082C040(const char* playlist, const char* key, float fallback)
 {
     if (!CheckConnection(g_GetPlaylistVarFloatError_14143FC48))
@@ -122,7 +126,7 @@ extern "C" DECOMP_NOINLINE float GetPlaylistVarFloat_14082C040(const char* playl
 
 extern "C" const char g_GetCurrentPlaylistVarBoolError_14143FCC8[];
 
-// @decomp va=0x14082c240 symbol=GetCurrentPlaylistVarBool_14082C240 status=matched name=sub_14082c240 subsys=client_entities
+// @decomp va=0x14082c240 symbol=GetCurrentPlaylistVarBool_14082C240 status=cleaned name=GetCurrentPlaylistVarBool subsys=client_entities
 extern "C" DECOMP_NOINLINE bool GetCurrentPlaylistVarBool_14082C240(const char* key, bool fallback)
 {
     if (!CheckConnection(g_GetCurrentPlaylistVarBoolError_14143FCC8))
@@ -143,7 +147,7 @@ extern "C" DECOMP_NOINLINE bool GetCurrentPlaylistVarBool_14082C240(const char* 
 
 extern "C" const char g_GetCurrentPlaylistVarIntError_14143FBB8[];
 
-// @decomp va=0x14082c390 symbol=GetCurrentPlaylistVarInt_14082C390 status=matched name=sub_14082c390 subsys=client_entities
+// @decomp va=0x14082c390 symbol=GetCurrentPlaylistVarInt_14082C390 status=cleaned name=GetCurrentPlaylistVarInt subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetCurrentPlaylistVarInt_14082C390(const char* key, int fallback)
 {
     if (!CheckConnection(g_GetCurrentPlaylistVarIntError_14143FBB8))
@@ -164,7 +168,7 @@ extern "C" DECOMP_NOINLINE int GetCurrentPlaylistVarInt_14082C390(const char* ke
 
 extern "C" const char g_GetCurrentPlaylistVarFloatError_14143FC10[];
 
-// @decomp va=0x14082c4c0 symbol=GetCurrentPlaylistVarFloat_14082C4C0 status=matched name=sub_14082c4c0 subsys=client_entities
+// @decomp va=0x14082c4c0 symbol=GetCurrentPlaylistVarFloat_14082C4C0 status=cleaned name=GetCurrentPlaylistVarFloat subsys=client_entities
 extern "C" DECOMP_NOINLINE float GetCurrentPlaylistVarFloat_14082C4C0(const char* key, float fallback)
 {
     if (!CheckConnection(g_GetCurrentPlaylistVarFloatError_14143FC10))

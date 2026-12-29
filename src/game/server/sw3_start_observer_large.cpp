@@ -1,3 +1,4 @@
+// Server start observer mode.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 namespace ObserverMode
@@ -45,7 +46,7 @@ inline const char* String(const char* name) { if (!name) return ""; return name;
 }
 using namespace ObserverMode;
 
-// @decomp va=0x140dd5f20 symbol=StartObserverMode status=matched name=sub_140dd5f20 subsys=server_and_world
+// @decomp va=0x140dd5f20 symbol=StartObserverMode status=cleaned name=StartObserverMode subsys=server_and_world
 extern "C" void StartObserverMode(Player* self, int mode)
 {
     if (mode < 1 || mode > 8)

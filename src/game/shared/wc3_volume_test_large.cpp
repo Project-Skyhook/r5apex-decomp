@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+// Source Engine game/shared: TraceVolumeTest implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ static FORCEINLINE const Vector& Position(byte* self)
     return Field<Vector>(self, 0x450);
 }
 
-// @decomp va=0x140fc0020 symbol=TraceVolumeTest_140FC0020 status=matched name=sub_140fc0020 subsys=weapons_and_combat
+// @decomp va=0x140fc0020 symbol=TraceVolumeTest_140FC0020 status=cleaned name=TraceVolumeTest subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool TraceVolumeTest_140FC0020(byte* self, void* ray, void* trace)
 {
     Vector center, up;

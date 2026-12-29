@@ -1,5 +1,9 @@
 #include "vscript/script_numeric.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetTeamStat.
+// ---------------------------------------------------------------------------
+
 using namespace ScriptNumeric;
 
 namespace
@@ -28,7 +32,7 @@ static FORCEINLINE Team* FindTeam(int number)
 }
 }
 
-// @decomp va=0x1407ac8b0 symbol=GetTeamStat_1407AC8B0 status=matched name=sub_1407ac8b0 subsys=client_entities
+// @decomp va=0x1407ac8b0 symbol=GetTeamStat_1407AC8B0 status=cleaned name=GetTeamStat subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetTeamStat_1407AC8B0(VM* vm)
 {
     const Value& arg = vm->args[1];

@@ -1,3 +1,4 @@
+// Source Engine particles: BuildCapsule and BuildCylinder implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -56,13 +57,13 @@ FORCEINLINE void BuildShape(AxisShape* shape, const Vector* origin, const float 
 }
 }
 
-// @decomp va=0x140f58710 symbol=BuildCapsule_140F58710 status=matched name=sub_140f58710 subsys=particles
+// @decomp va=0x140f58710 symbol=BuildCapsule_140F58710 status=cleaned name=BuildCapsule subsys=particles
 extern "C" DECOMP_NOINLINE void BuildCapsule_140F58710(AxisShape* shape, const Vector* origin, const float (*basis)[4], float length, float radius)
 {
     BuildShape<2, 1>(shape, origin, basis, length, radius);
 }
 
-// @decomp va=0x140f58b30 symbol=BuildCylinder_140F58B30 status=matched name=sub_140f58b30 subsys=particles
+// @decomp va=0x140f58b30 symbol=BuildCylinder_140F58B30 status=cleaned name=BuildCylinder subsys=particles
 extern "C" DECOMP_NOINLINE void BuildCylinder_140F58B30(AxisShape* shape, const Vector* origin, const float (*basis)[4], float length, float radius)
 {
     BuildShape<1, 2>(shape, origin, basis, length, radius);

@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClearShadowResources.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ShadowTexture
@@ -63,7 +67,7 @@ FORCEINLINE void ReleaseTexture(ShadowTexture*& material, void*& materialSystem,
 }
 
 
-// @decomp va=0x1405cfb90 symbol=ClearShadowResources_1405CFB90 status=matched name=sub_1405cfb90 subsys=client_entities
+// @decomp va=0x1405cfb90 symbol=ClearShadowResources_1405CFB90 status=cleaned name=ClearShadowResources subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClearShadowResources_1405CFB90(ClientShadowManager* manager)
 {
     for (uint16 index = manager->first; index != 0xffff; index = manager->entries[index].next)

@@ -1,3 +1,4 @@
+// Source Engine vphysics: DestroySurface implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -97,7 +98,7 @@ extern "C" void* g_SurfaceMethods_1413A9398[];
 extern "C" void* g_BaseMethods_1413A9330[];
 }
 
-// @decomp va=0x14058b0e0 symbol=DestroySurface_14058B0E0 status=matched name=sub_14058b0e0 subsys=physics
+// @decomp va=0x14058b0e0 symbol=DestroySurface_14058B0E0 status=cleaned name=DestroySurface subsys=physics
 extern "C" DECOMP_NOINLINE void DestroySurface_14058B0E0(Surface* self)
 {
     self->methods = g_SurfaceMethods_1413A9398;

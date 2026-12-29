@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: RuiPanel::vfunc_94 (RuiPanel_ApplySchemeSettings).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Panel
@@ -33,7 +37,7 @@ extern "C" int ParseInt_1411ADD80(const char*);
 extern "C" PanelSurface* g_PanelSurface_14D40B358;
 }
 
-// @decomp va=0x140938b50 symbol=RuiPanel_ApplySchemeSettings status=matched name=RuiPanel::vfunc_94 subsys=client_entities
+// @decomp va=0x140938b50 symbol=RuiPanel_ApplySchemeSettings status=cleaned name=RuiPanel::vfunc_94 subsys=client_entities
 extern "C" DECOMP_NOINLINE void RuiPanel_ApplySchemeSettings(Panel* panel, Scheme* scheme)
 {
     Panel_ApplySchemeSettings_1404C98C0(panel, scheme);

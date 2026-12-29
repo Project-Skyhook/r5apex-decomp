@@ -1,3 +1,4 @@
+// Source Engine materialsystem: FindCacheEntry implementation.
 #include "tier0/platform.h"
 
 #include <intrin.h>
@@ -41,7 +42,7 @@ static FORCEINLINE u32 HashKey(u64 key)
 }
 }
 
-// @decomp va=0x14043cf10 symbol=FindCacheEntry_14043CF10 status=matched name=sub_14043cf10 subsys=rendering
+// @decomp va=0x14043cf10 symbol=FindCacheEntry_14043CF10 status=cleaned name=FindCacheEntry subsys=rendering
 extern "C" DECOMP_NOINLINE CacheEntry* FindCacheEntry_14043CF10(u64 key)
 {
     const u32* indices = g_CacheIndices_167D57B78;

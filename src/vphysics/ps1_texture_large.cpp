@@ -1,3 +1,4 @@
+// Source Engine vphysics: CVTFTexture::vfunc_2 (InitTexture) and CVTFTexture::vfunc_14 (ImageFileInfo) implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -39,7 +40,7 @@ static FORCEINLINE bool IsPowerOfTwo(int n)
 }
 }
 
-// @decomp va=0x1405a1370 symbol=InitTexture_1405A1370 status=matched name=CVTFTexture::vfunc_2 subsys=physics
+// @decomp va=0x1405a1370 symbol=InitTexture_1405A1370 status=cleaned name=CVTFTexture::vfunc_2 subsys=physics
 extern "C" DECOMP_NOINLINE bool InitTexture_1405A1370(Texture* texture, int width, int height, int depth,
     int format, u32 flags, int frames, int mipCount)
 {
@@ -79,7 +80,7 @@ extern "C" DECOMP_NOINLINE bool InitTexture_1405A1370(Texture* texture, int widt
     return true;
 }
 
-// @decomp va=0x1405a17d0 symbol=ImageFileInfo_1405A17D0 status=matched name=CVTFTexture::vfunc_14 subsys=physics
+// @decomp va=0x1405a17d0 symbol=ImageFileInfo_1405A17D0 status=cleaned name=CVTFTexture::vfunc_14 subsys=physics
 extern "C" DECOMP_NOINLINE void ImageFileInfo_1405A17D0(Texture* texture, int frame, int face, int mip,
     int* offsetOut, int* sizeOut)
 {

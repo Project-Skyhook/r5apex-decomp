@@ -1,3 +1,4 @@
+// Server AI remember unreachable.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -104,7 +105,7 @@ __forceinline void Update(NPC* npc, int i, Entity* enemy, float duration)
 }
 }
 
-// @decomp va=0x140e9a170 symbol=RememberUnreachable_140E9A170 status=matched name=sub_140e9a170 subsys=ai_and_nav
+// @decomp va=0x140e9a170 symbol=RememberUnreachable_140E9A170 status=cleaned name=RememberUnreachable subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void RememberUnreachable_140E9A170(NPC* npc, Entity* enemy, float duration)
 {
     if (enemy == npc->methods->GetEnemy(npc))

@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: CNPC_SentryTurret::SentryCanTarget implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -96,7 +97,7 @@ extern "C" bool InArc_141039FC0(const Vector*, Entity*, float);
 extern "C" bool SameTeam_140BB6A40(int, int);
 extern "C" bool Hostile_140BB6920(int, int);
 
-// @decomp va=0x14103a080 symbol=SentryCanTarget_14103A080 status=matched name=CNPC_SentryTurret::vfunc_428 subsys=weapons_and_combat
+// @decomp va=0x14103a080 symbol=SentryCanTarget_14103A080 status=cleaned name=CNPC_SentryTurret::SentryCanTarget subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool SentryCanTarget_14103A080(Entity* self, Entity* target)
 {
     float arc = Field<float>(self, 0x6720);

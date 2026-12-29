@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_PointCamera::ScriptDequeueMonitorSnapshot.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct PointCamera
@@ -35,7 +39,7 @@ FORCEINLINE bool IsClientOnly(PointCamera* camera)
 }
 }
 
-// @decomp va=0x14068fa00 symbol=ScriptDequeueMonitorSnapshot status=matched name=C_PointCamera::ScriptDequeueMonitorSnapshot subsys=client_entities
+// @decomp va=0x14068fa00 symbol=ScriptDequeueMonitorSnapshot status=cleaned name=C_PointCamera::ScriptDequeueMonitorSnapshot subsys=client_entities
 extern "C" void ScriptDequeueMonitorSnapshot(PointCamera* camera)
 {
     if (!IsClientOnly(camera))

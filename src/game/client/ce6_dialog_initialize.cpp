@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Dialog_Initialize.
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Frame;
 struct Geometry;
@@ -60,7 +64,7 @@ static FORCEINLINE void GetSize(Frame* frame, int* width, int* height) {
 }
 }
 
-// @decomp va=0x140927990 symbol=Dialog_Initialize status=matched name=shared_vfunc_927990 subsys=client_entities
+// @decomp va=0x140927990 symbol=Dialog_Initialize status=cleaned name=Dialog_Initialize subsys=client_entities
 extern "C" void Dialog_Initialize(Frame* frame) {
     int childWidth, childHeight;
     Frame* child = frame->child;

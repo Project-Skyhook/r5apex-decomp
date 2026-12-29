@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine networksystem: EncodeSnapshotFloat implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -28,7 +29,7 @@ struct SnapshotWords
 extern "C" bool EncodeSpecialSnapshotFloat_140338B90(const Encoding*, int, float, SnapshotWords*);
 }
 
-// @decomp va=0x140338d70 symbol=EncodeSnapshotFloat_140338D70 status=matched name=sub_140338d70 subsys=network
+// @decomp va=0x140338d70 symbol=EncodeSnapshotFloat_140338D70 status=cleaned name=EncodeSnapshotFloat subsys=network
 extern "C" DECOMP_NOINLINE void EncodeSnapshotFloat_140338D70(const void* info, float value, void* buffer)
 {
     const auto* encoding = static_cast<const Encoding*>(info);

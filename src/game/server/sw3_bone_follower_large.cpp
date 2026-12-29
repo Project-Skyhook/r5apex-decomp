@@ -1,3 +1,4 @@
+// Server CBoneFollower helper: add bone follower shape.
 #include <intrin.h>
 namespace BoneFollower
 {
@@ -75,7 +76,7 @@ extern void AddShape_1402DCBF0(void*, ShapeInfo*, Matrix*, void*, int);
 }
 using namespace BoneFollower;
 
-// @decomp va=0x140d7c050 symbol=AddBoneFollowerShape status=matched name=CBoneFollower::vfunc_10 subsys=server_and_world
+// @decomp va=0x140d7c050 symbol=AddBoneFollowerShape status=cleaned name=CBoneFollower::vfunc_10 subsys=server_and_world
 extern "C" void AddBoneFollowerShape(Follower* self, void* output)
 {
     Entity* entity = self->owner.Get();

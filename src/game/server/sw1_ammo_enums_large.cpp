@@ -1,3 +1,4 @@
+// Server ammo tables registration.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -158,7 +159,7 @@ FORCEINLINE void Pop(SQVM* v)
 }
 using namespace AmmoEnums;
 
-// @decomp va=0x140c729b0 symbol=RegisterAmmoTables_140C729B0 status=matched name=sub_140c729b0 subsys=server_and_world
+// @decomp va=0x140c729b0 symbol=RegisterAmmoTables_140C729B0 status=cleaned name=RegisterAmmoTables subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterAmmoTables_140C729B0(ScriptVM* script)
 {
     InitWeaponTables_140C72720(script);

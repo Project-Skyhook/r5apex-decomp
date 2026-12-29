@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine vphysics: CTexture::ComputeMipLevelSubRect implementation.
 #include "tier0/platform.h"
 #include <math.h>
 
@@ -11,7 +12,7 @@ struct Rect
 };
 }
 
-// @decomp va=0x1405a3690 symbol=ComputeMipLevelSubRect_1405A3690 status=matched name=CTexture::ComputeMipLevelSubRect subsys=physics
+// @decomp va=0x1405a3690 symbol=ComputeMipLevelSubRect_1405A3690 status=cleaned name=CTexture::ComputeMipLevelSubRect subsys=physics
 extern "C" DECOMP_NOINLINE void ComputeMipLevelSubRect_1405A3690(void*, const Rect& src, int mip, Rect& dst)
 {
     if (mip == 0)

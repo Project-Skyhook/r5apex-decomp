@@ -1,3 +1,4 @@
+// Server script status effect is paused.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 // @decomp-ltcg
@@ -218,7 +219,7 @@ static FORCEINLINE bool IsPaused(Entity* entity, int id)
     return false;
 }
 
-// @decomp va=0x140c86db0 symbol=Script_StatusEffect_IsPaused_140C86DB0 status=matched name=sub_140c86db0 subsys=server_and_world
+// @decomp va=0x140c86db0 symbol=Script_StatusEffect_IsPaused_140C86DB0 status=cleaned name=Script_StatusEffect_IsPaused subsys=server_and_world
 extern "C" DECOMP_NOINLINE int Script_StatusEffect_IsPaused_140C86DB0(VM* vm)
 {
     const Value& index = vm->args[2];

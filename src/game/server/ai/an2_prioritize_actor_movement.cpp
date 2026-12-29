@@ -1,3 +1,4 @@
+// Server AI prioritize actor movement.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -59,7 +60,7 @@ extern "C" AN2NavigationProfile* g_aiProfiles;
 struct CBaseEntityEx;
 extern "C" int CBaseEntity_GetFieldAB8(CBaseEntityEx*);
 
-// @decomp va=0x140edc920 symbol=PrioritizeActorMovement status=matched name=sub_140EDC920 subsys=ai_and_nav
+// @decomp va=0x140edc920 symbol=PrioritizeActorMovement status=cleaned name=PrioritizeActorMovement subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool PrioritizeActorMovement(AI* actor, AI* other)
 {
     if (other->priority > actor->priority)

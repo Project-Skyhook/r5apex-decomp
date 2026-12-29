@@ -1,3 +1,4 @@
+// Source Engine rtech: FS_CloseAsyncFile implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -12,7 +13,7 @@ extern "C" void (*Release_141296968)(void*);
 extern "C" void FreeRequest_140436450(void*, int);
 }
 
-// @decomp va=0x140439400 symbol=ReleaseFile_140439400 status=matched name=FS_CloseAsyncFile subsys=files_and_rpak
+// @decomp va=0x140439400 symbol=ReleaseFile_140439400 status=cleaned name=FS_CloseAsyncFile subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ReleaseFile_140439400(int handle)
 {
     const size_t slot = 2 * static_cast<size_t>(handle & 0x3ff);

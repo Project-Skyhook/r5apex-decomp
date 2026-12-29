@@ -1,3 +1,4 @@
+// Source Engine vgui: AppendVectorValue implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -98,7 +99,7 @@ struct VectorStorage
     }
 };
 
-// @decomp va=0x1404d4880 symbol=AppendVectorValue_1404D4880 status=matched name=sub_1404d4880 subsys=vgui_and_input
+// @decomp va=0x1404d4880 symbol=AppendVectorValue_1404D4880 status=cleaned name=AppendVectorValue subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE s32 AppendVectorValue_1404D4880(VectorStorage<u32, 8>* vector, const u32* value)
 {
     return vector->AddToTail(*value);

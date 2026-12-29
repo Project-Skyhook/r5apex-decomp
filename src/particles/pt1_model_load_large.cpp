@@ -1,3 +1,4 @@
+// Source Engine particles: C_OP_RenderModels::vfunc_43 (RenderModels_LoadModel) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -37,7 +38,7 @@ static FORCEINLINE ModelInterface* Models()
 }
 }
 
-// @decomp va=0x140af9490 symbol=RenderModels_LoadModel_140AF9490 status=matched name=C_OP_RenderModels::vfunc_43 subsys=particles
+// @decomp va=0x140af9490 symbol=RenderModels_LoadModel_140AF9490 status=cleaned name=C_OP_RenderModels::vfunc_43 subsys=particles
 extern "C" DECOMP_NOINLINE void RenderModels_LoadModel_140AF9490(ModelRenderer* op)
 {
     op->model = Models()->methods->LoadModel(Models(), op->modelName);

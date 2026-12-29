@@ -1,3 +1,4 @@
+// Server restore sequence.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -78,7 +79,7 @@ static FORCEINLINE int FindTarget(int id)
 }
 }
 
-// @decomp va=0x140cc5200 symbol=RestoreSequence_140CC5200 status=matched name=shared_vfunc_cc5200 subsys=server_and_world
+// @decomp va=0x140cc5200 symbol=RestoreSequence_140CC5200 status=cleaned name=RestoreSequence subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RestoreSequence_140CC5200(Entity* self)
 {
     BaseRefresh_140CF9FD0(self);

@@ -1,3 +1,4 @@
+// Source Engine materialsystem: ExposureAdaptation::CShader::ExposureAdaptation implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -47,7 +48,7 @@ struct Parameters
 extern "C" Context* g_Context_14D3F7F10;
 }
 
-// @decomp va=0x140420d80 symbol=ExposureAdaptation_140420D80 status=matched name=ExposureAdaptation::CShader::vfunc_11 subsys=rendering
+// @decomp va=0x140420d80 symbol=ExposureAdaptation_140420D80 status=cleaned name=ExposureAdaptation::CShader::ExposureAdaptation subsys=rendering
 extern "C" DECOMP_NOINLINE void ExposureAdaptation_140420D80(void*, const Parameters* params, DrawState* __restrict state)
 {
     Texture* texture = params->texture;

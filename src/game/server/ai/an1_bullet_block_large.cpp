@@ -1,3 +1,4 @@
+// Server AI reset ground check, compare score, and can block bullets.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -50,7 +51,7 @@ extern "C" Settings* g_Settings_165E4B850;
 extern "C" void CheckOnGround_140E902D0(NPC*);
 }
 
-// @decomp va=0x140e902b0 symbol=ResetGroundCheck_140E902B0 status=matched name=sub_140e902b0 subsys=ai_and_nav
+// @decomp va=0x140e902b0 symbol=ResetGroundCheck_140E902B0 status=cleaned name=ResetGroundCheck subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ResetGroundCheck_140E902B0(NPC* npc)
 {
     npc->checkOnGroundTimer = -1.0f;
@@ -59,13 +60,13 @@ extern "C" DECOMP_NOINLINE void ResetGroundCheck_140E902B0(NPC* npc)
     CheckOnGround_140E902D0(npc);
 }
 
-// @decomp va=0x140e91530 symbol=CompareScore_140E91530 status=matched name=sub_140e91530 subsys=ai_and_nav
+// @decomp va=0x140e91530 symbol=CompareScore_140E91530 status=cleaned name=CompareScore subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int CompareScore_140E91530(const Candidate* a, const Candidate* b)
 {
     return b->score > a->score;
 }
 
-// @decomp va=0x140e91600 symbol=CanBlockBullets_140E91600 status=matched name=sub_140e91600 subsys=ai_and_nav
+// @decomp va=0x140e91600 symbol=CanBlockBullets_140E91600 status=cleaned name=CanBlockBullets subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CanBlockBullets_140E91600(NPC* npc)
 {
     return npc->allowBlockBullets && g_Settings_165E4B850[npc->settings].blockBullets > 0

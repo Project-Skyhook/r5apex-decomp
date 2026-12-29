@@ -1,3 +1,4 @@
+// Server AI select ideal state.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -102,7 +103,7 @@ __forceinline NPCState SelectAlertIdealState(NPC* npc)
 }
 }
 
-// @decomp va=0x140e93560 symbol=SelectIdealState_140E93560 status=matched name=sub_140e93560 subsys=ai_and_nav
+// @decomp va=0x140e93560 symbol=SelectIdealState_140E93560 status=cleaned name=SelectIdealState subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE NPCState SelectIdealState_140E93560(NPC* npc)
 {
     if (npc->grappled)

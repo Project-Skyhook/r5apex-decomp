@@ -5,6 +5,10 @@
 // @decomp-remove-flags /GT
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_ColorCorrection::vfunc_7 (CorrectionChanged).
+// ---------------------------------------------------------------------------
+
 namespace ColorCorrection
 {
 
@@ -143,7 +147,7 @@ static FORCEINLINE void StripExtension(const char *source, char *dest)
     }
 }
 
-// @decomp va=0x14062c1c0 symbol=CorrectionChanged_14062C1C0 status=matched name=C_ColorCorrection::vfunc_7 subsys=client_entities
+// @decomp va=0x14062c1c0 symbol=CorrectionChanged_14062C1C0 status=cleaned name=C_ColorCorrection::vfunc_7 subsys=client_entities
 extern "C" void CorrectionChanged_14062C1C0(Correction *self,int updateType)
 {
     BaseDataChanged_14061DF10(self,updateType);

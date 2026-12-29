@@ -1,7 +1,8 @@
+// Source Engine game/shared: FloatSortKey implementation.
 #include "tier0/platform.h"
 #include <cstring>
 
-// @decomp va=0x140a809b0 symbol=FloatSortKey_140A809B0 status=matched name=sub_140a809b0 subsys=weapons_and_combat
+// @decomp va=0x140a809b0 symbol=FloatSortKey_140A809B0 status=cleaned name=FloatSortKey subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE u32 FloatSortKey_140A809B0(f32 value)
 {
     s32 bits;

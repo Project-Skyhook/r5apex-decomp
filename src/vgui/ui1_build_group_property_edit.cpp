@@ -1,3 +1,4 @@
+// Source Engine vgui: BuildGroup_ApplyPropertyEdit and BuildGroup_ApplyPropertyEditAndSelect helpers.
 #include <new>
 #include "tier0/platform.h"
 
@@ -151,13 +152,13 @@ static FORCEINLINE void ApplyPropertyEdit(void* group, PropertyEdit* edit)
 
 }
 
-// @decomp va=0x1404885f0 symbol=BuildGroup_ApplyPropertyEdit_1404885F0 status=matched name=sub_1404885f0 subsys=vgui_and_input
+// @decomp va=0x1404885f0 symbol=BuildGroup_ApplyPropertyEdit_1404885F0 status=cleaned name=BuildGroup_ApplyPropertyEdit subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void BuildGroup_ApplyPropertyEdit_1404885F0(void* group, PropertyEdit* edit)
 {
     ApplyPropertyEdit(group, edit);
 }
 
-// @decomp va=0x1404883c0 symbol=BuildGroup_ApplyPropertyEditAndSelect_1404883C0 status=matched name=sub_1404883c0 subsys=vgui_and_input
+// @decomp va=0x1404883c0 symbol=BuildGroup_ApplyPropertyEditAndSelect_1404883C0 status=cleaned name=BuildGroup_ApplyPropertyEditAndSelect subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void BuildGroup_ApplyPropertyEditAndSelect_1404883C0(void* group, PropertyEdit* edit)
 {
     if (!ResolveTarget(edit->panelHandle))

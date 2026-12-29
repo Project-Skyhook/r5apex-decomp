@@ -1,3 +1,4 @@
+// Server AI select and set schedule, select timed navigation schedule, and init navigation bounds.
 #include "tier0/platform.h"
 
 namespace
@@ -47,7 +48,7 @@ extern "C" Schedule g_AI_Schedules[];
 extern "C" const Vector g_InvalidNavigationPoint;
 extern "C" void SetSchedule_140EC7720(NPC*, Schedule*);
 
-// @decomp va=0x140ec76e0 symbol=SelectAndSetSchedule status=matched subsys=ai_and_nav
+// @decomp va=0x140ec76e0 symbol=SelectAndSetSchedule status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool SelectAndSetSchedule(NPC* self)
 {
     Schedule* schedule = &g_AI_Schedules[self->methods->SelectSchedule(self)];
@@ -59,7 +60,7 @@ extern "C" DECOMP_NOINLINE bool SelectAndSetSchedule(NPC* self)
     return false;
 }
 
-// @decomp va=0x140edc560 symbol=SelectTimedNavigationSchedule status=matched subsys=ai_and_nav
+// @decomp va=0x140edc560 symbol=SelectTimedNavigationSchedule status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectTimedNavigationSchedule(NPC* self)
 {
     if (!(self->navigator->flags & 1) && (static_cast<byte>(self->conditionWord >> 7) & 1))
@@ -70,7 +71,7 @@ extern "C" DECOMP_NOINLINE int SelectTimedNavigationSchedule(NPC* self)
     return 0;
 }
 
-// @decomp va=0x140ec12e0 symbol=InitNavigationBounds status=matched subsys=ai_and_nav
+// @decomp va=0x140ec12e0 symbol=InitNavigationBounds status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE NavigationBounds* InitNavigationBounds(NavigationBounds* self)
 {
     self->entity = 0;

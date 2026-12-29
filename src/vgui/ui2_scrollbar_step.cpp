@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::ScrollBar::ScrollBarStep implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ struct ScrollBar
 };
 }
 
-// @decomp va=0x1404e4aa0 symbol=ScrollBarStep_1404E4AA0 status=matched name=vgui::ScrollBar::vfunc_259 subsys=vgui_and_input
+// @decomp va=0x1404e4aa0 symbol=ScrollBarStep_1404E4AA0 status=cleaned name=vgui::ScrollBar::ScrollBarStep subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ScrollBarStep_1404E4AA0(ScrollBar* bar, int steps)
 {
     if (bar->scrollEnabled)

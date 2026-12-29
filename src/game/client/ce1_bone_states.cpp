@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InvalidateBoneStates.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct BoneState
@@ -25,7 +29,7 @@ struct ClientAnimating
 };
 }
 
-// @decomp va=0x1405ee630 symbol=InvalidateBoneStates_1405EE630 status=matched name=shared_vfunc_5ee630 subsys=client_entities
+// @decomp va=0x1405ee630 symbol=InvalidateBoneStates_1405EE630 status=cleaned name=InvalidateBoneStates subsys=client_entities
 extern "C" DECOMP_NOINLINE void InvalidateBoneStates_1405EE630(ClientAnimating* entity)
 {
     entity->active = false;

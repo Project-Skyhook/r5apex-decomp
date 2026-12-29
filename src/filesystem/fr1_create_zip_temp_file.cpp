@@ -1,3 +1,4 @@
+// Source Engine filesystem: CreateZipTempFile implementation.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -68,7 +69,7 @@ FORCEINLINE void AppendPath(char (&out)[N], const char* name)
 }
 }
 
-// @decomp va=0x14038f110 symbol=CreateZipTempFile_14038F110 status=matched name=sub_14038f110 subsys=files_and_rpak
+// @decomp va=0x14038f110 symbol=CreateZipTempFile_14038F110 status=cleaned name=CreateZipTempFile subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE intptr_t CreateZipTempFile_14038F110(DirectoryName* directory, void* output)
 {
     char path[260];

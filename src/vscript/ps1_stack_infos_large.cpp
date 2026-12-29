@@ -1,3 +1,4 @@
+// Source Engine vscript: sq_stackinfos implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -59,7 +60,7 @@ struct StackInfos
 };
 }
 
-// @decomp va=0x1410832c0 symbol=StackInfos_1410832C0 status=matched name=sq_stackinfos subsys=squirrel_vm
+// @decomp va=0x1410832c0 symbol=StackInfos_1410832C0 status=cleaned name=sq_stackinfos subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE int StackInfos_1410832C0(VM* vm, int level, StackInfos* info, int depth)
 {
     memset(info, 0, sizeof(*info));

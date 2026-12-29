@@ -1,3 +1,4 @@
+// Server gib wait till land.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 namespace GibThink
@@ -87,7 +88,7 @@ inline void MakeNonSolid(Collision* collision)
 }
 using namespace GibThink;
 
-// @decomp va=0x140d631c0 symbol=GibWaitTillLand status=matched name=sub_140d631c0 subsys=server_and_world
+// @decomp va=0x140d631c0 symbol=GibWaitTillLand status=cleaned name=GibWaitTillLand subsys=server_and_world
 extern "C" void GibWaitTillLand(Entity* self)
 {
     if (!InWorld_140CF95F0(self))

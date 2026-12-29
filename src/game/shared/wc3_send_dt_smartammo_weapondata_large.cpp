@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine game/shared: SendInit_DT_SmartAmmo_WeaponData implementation.
 #include "tier0/platform.h"
 
 namespace Send_DT_SmartAmmo_WeaponData
@@ -141,7 +142,7 @@ extern "C" Table SendTable_1427CE8C0;
 }
 using namespace Send_DT_SmartAmmo_WeaponData;
 
-// @decomp va=0x140fb4570 symbol=SendInit_DT_SmartAmmo_WeaponData status=matched name=sub_140fb4570 subsys=weapons_and_combat
+// @decomp va=0x140fb4570 symbol=SendInit_DT_SmartAmmo_WeaponData status=cleaned name=SendInit_DT_SmartAmmo_WeaponData subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_SmartAmmo_WeaponData()
 {
     static Property props[] = {

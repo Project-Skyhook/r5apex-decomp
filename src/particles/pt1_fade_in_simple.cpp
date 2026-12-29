@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine particles: C_OP_FadeInSimple::vfunc_14 (COP_FadeInSimple_Operate) implementation.
 
 #include "tier0/platform.h"
 #include <xmmintrin.h>
@@ -36,7 +37,7 @@ struct COP_FadeSimple
 
 }
 
-// @decomp va=0x140acf520 symbol=COP_FadeInSimple_Operate status=matched name=C_OP_FadeInSimple::vfunc_14 subsys=particles
+// @decomp va=0x140acf520 symbol=COP_FadeInSimple_Operate status=cleaned name=C_OP_FadeInSimple::vfunc_14 subsys=particles
 extern "C" DECOMP_NOINLINE void COP_FadeInSimple_Operate(COP_FadeSimple* pOp, CParticleCollL2* pParticles)
 {
     size_t nCreateStep = pParticles->m_nFloatStrides[8] / 4;

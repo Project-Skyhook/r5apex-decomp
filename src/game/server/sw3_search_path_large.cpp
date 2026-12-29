@@ -1,3 +1,4 @@
+// Server CSearchPath helper: draw search path.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "vscript/script_instance.h"
@@ -195,7 +196,7 @@ inline void DrawLine(const Vector& start, const Vector& end, int depth)
 }
 using namespace SearchPath;
 
-// @decomp va=0x140d75a20 symbol=DrawSearchPath status=matched name=CSearchPath::vfunc_34 subsys=server_and_world
+// @decomp va=0x140d75a20 symbol=DrawSearchPath status=cleaned name=CSearchPath::vfunc_34 subsys=server_and_world
 extern "C" void DrawSearchPath(u8* self)
 {
     if (self[0x5e0] & 0x24)

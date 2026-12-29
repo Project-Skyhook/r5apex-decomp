@@ -1,3 +1,4 @@
+// Source Engine engine: RemoveAllMapLumps implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -25,7 +26,7 @@ struct LumpList
 extern "C" LumpList g_Lumps_141730E50;
 }
 
-// @decomp va=0x140223a70 symbol=RemoveAllMapLumps_140223A70 status=matched name=sub_140223a70 subsys=engine_core
+// @decomp va=0x140223a70 symbol=RemoveAllMapLumps_140223A70 status=cleaned name=RemoveAllMapLumps subsys=engine_core
 extern "C" DECOMP_NOINLINE void RemoveAllMapLumps_140223A70()
 {
     if (g_Lumps_141730E50.last == 0xffff)

@@ -1,3 +1,4 @@
+// Source Engine game/shared: ScriptMenu::FindIndexedPointers implementation.
 #include "tier1/utl_tree_ops.h"
 #include <emmintrin.h>
 #include <string.h>
@@ -34,7 +35,7 @@ extern "C" void SetString_14047FA30(String*, const char*, size_t);
 extern "C" u16 FindTreeString_140A24B80(Tree*, const String*);
 }
 
-// @decomp va=0x140a24a90 symbol=FindIndexedPointers_140A24A90 status=matched name=ScriptMenu::vfunc_238 subsys=weapons_and_combat
+// @decomp va=0x140a24a90 symbol=FindIndexedPointers_140A24A90 status=cleaned name=ScriptMenu::FindIndexedPointers subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int FindIndexedPointers_140A24A90(Table* table, const char* name, void*** result)
 {
     String key;

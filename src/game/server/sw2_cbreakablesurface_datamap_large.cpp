@@ -1,3 +1,4 @@
+// Server CBreakableSurface datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -86,7 +87,7 @@ extern "C" void Input_140D50850();
 }
 using namespace EntityFields_140D4DE50;
 
-// @decomp va=0x140d4de50 symbol=GetBreakableSurfaceDataMap status=matched name=sub_140d4de50 subsys=server_and_world
+// @decomp va=0x140d4de50 symbol=GetBreakableSurfaceDataMap status=cleaned name=GetBreakableSurfaceDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetBreakableSurfaceDataMap(char* storage)
 {
     static Names names = { "CBreakableSurface", 17, nullptr, 0, 0, 0 };

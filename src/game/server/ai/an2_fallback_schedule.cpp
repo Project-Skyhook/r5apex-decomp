@@ -1,3 +1,4 @@
+// Server AI get active or fallback schedule.
 #include "tier0/platform.h"
 
 namespace
@@ -35,7 +36,7 @@ struct NavigationEntry
 extern NavigationEntry* g_navigationEntries;
 extern "C" int ResolveFallbackSchedule_140B4C6F0(const NPC*, int, const byte*, int);
 
-// @decomp va=0x140ed6560 symbol=GetActiveOrFallbackSchedule status=matched name=sub_140ED6560 subsys=ai_and_nav
+// @decomp va=0x140ed6560 symbol=GetActiveOrFallbackSchedule status=cleaned name=GetActiveOrFallbackSchedule subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int GetActiveOrFallbackSchedule(const NPC* self)
 {
     const int schedule = self->navigator->state->schedule;

@@ -1,3 +1,4 @@
+// Server invalid map point.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -18,7 +19,7 @@ static DECOMP_NOINLINE bool Valid_1401F9060(const Vector* pos)
 extern "C" void Error_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x140cb2420 symbol=InvalidMapPoint_140CB2420 status=matched name=sub_140cb2420 subsys=server_and_world
+// @decomp va=0x140cb2420 symbol=InvalidMapPoint_140CB2420 status=cleaned name=InvalidMapPoint subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool InvalidMapPoint_140CB2420(const Vector* point)
 {
     if (Valid_1401F9060(point) &&

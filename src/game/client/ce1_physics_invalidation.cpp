@@ -3,6 +3,10 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SetOrigin, SetAngles, SetVelocity, and 1 more.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vector3
@@ -43,19 +47,19 @@ FORCEINLINE void SetVector(ClientEntity* entity, const Vector3& value)
 }
 }
 
-// @decomp va=0x14061f270 symbol=SetOrigin_14061F270 status=matched name=sub_14061f270 subsys=client_entities
+// @decomp va=0x14061f270 symbol=SetOrigin_14061F270 status=cleaned name=SetOrigin subsys=client_entities
 extern "C" DECOMP_NOINLINE void SetOrigin_14061F270(ClientEntity* entity, const Vector3& value)
 {
     SetVector<&ClientEntity::origin, 1>(entity, value);
 }
 
-// @decomp va=0x14061f2e0 symbol=SetAngles_14061F2E0 status=matched name=sub_14061f2e0 subsys=client_entities
+// @decomp va=0x14061f2e0 symbol=SetAngles_14061F2E0 status=cleaned name=SetAngles subsys=client_entities
 extern "C" DECOMP_NOINLINE void SetAngles_14061F2E0(ClientEntity* entity, const Vector3& value)
 {
     SetVector<&ClientEntity::angles, 2>(entity, value);
 }
 
-// @decomp va=0x14061f3e0 symbol=SetVelocity_14061F3E0 status=matched name=sub_14061f3e0 subsys=client_entities
+// @decomp va=0x14061f3e0 symbol=SetVelocity_14061F3E0 status=cleaned name=SetVelocity subsys=client_entities
 extern "C" DECOMP_NOINLINE void SetVelocity_14061F3E0(ClientEntity* entity, const Vector3& value)
 {
     SetVector<&ClientEntity::velocity, 4>(entity, value);
@@ -63,7 +67,7 @@ extern "C" DECOMP_NOINLINE void SetVelocity_14061F3E0(ClientEntity* entity, cons
 
 
 
-// @decomp va=0x14061f450 symbol=SetTransforms_14061F450 status=matched name=shared_vfunc_61f450 subsys=client_entities
+// @decomp va=0x14061f450 symbol=SetTransforms_14061F450 status=cleaned name=SetTransforms subsys=client_entities
 extern "C" DECOMP_NOINLINE void SetTransforms_14061F450(ClientEntity* entity, const Vector3* origin,
     const Vector3* networkAngles, const Vector3* velocity)
 {

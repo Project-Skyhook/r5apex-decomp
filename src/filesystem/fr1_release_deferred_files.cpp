@@ -1,3 +1,4 @@
+// Source Engine filesystem: ReleaseDeferredFileHandles implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ extern "C" __declspec(dllimport) DeferredFile* InterlockedFlushSList(void*);
 extern "C" __declspec(dllimport) int CloseHandle(void*);
 }
 
-// @decomp va=0x14038f080 symbol=ReleaseDeferredFileHandles_14038F080 status=matched name=sub_14038f080 subsys=files_and_rpak
+// @decomp va=0x14038f080 symbol=ReleaseDeferredFileHandles_14038F080 status=cleaned name=ReleaseDeferredFileHandles subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ReleaseDeferredFileHandles_14038F080()
 {
     for (DeferredFile* entry = InterlockedPopEntrySList(g_DeferredFiles_1635A3C80);

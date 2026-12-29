@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_World::vfunc_9 (UpdateClientWorldState).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct WorldState
@@ -33,7 +37,7 @@ extern "C" __m128 g_SecondWorldValues_142302FF0;
 extern "C" void WorldBaseChanged_14061B960(WorldState*, int, float, float);
 }
 
-// @decomp va=0x1406e7030 symbol=UpdateClientWorldState status=matched name=C_World::vfunc_9 subsys=client_entities
+// @decomp va=0x1406e7030 symbol=UpdateClientWorldState status=cleaned name=C_World::vfunc_9 subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdateClientWorldState(WorldState* self, int type, float previous, float current)
 {
     const u32 value = self->currentValue;

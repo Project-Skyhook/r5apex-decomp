@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CLoadingDisc::SetLoadingVisible, CLoadingDisc::SetPausedVisible.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct LoadingPanel
@@ -60,7 +64,7 @@ static FORCEINLINE LoadingPanel* CreatePanel(LoadingDisc* disc)
 }
 }
 
-// @decomp va=0x14074dfd0 symbol=LoadingDisc_SetLoadingVisible_14074DFD0 status=matched name=CLoadingDisc::SetLoadingVisible subsys=client_entities
+// @decomp va=0x14074dfd0 symbol=LoadingDisc_SetLoadingVisible_14074DFD0 status=cleaned name=CLoadingDisc::SetLoadingVisible subsys=client_entities
 extern "C" DECOMP_NOINLINE void LoadingDisc_SetLoadingVisible_14074DFD0(LoadingDisc* disc, bool visible)
 {
     if (visible && !disc->loading)
@@ -71,7 +75,7 @@ extern "C" DECOMP_NOINLINE void LoadingDisc_SetLoadingVisible_14074DFD0(LoadingD
         panel->methods->SetVisible(panel, visible);
 }
 
-// @decomp va=0x14074e0b0 symbol=LoadingDisc_SetPausedVisible_14074E0B0 status=matched name=CLoadingDisc::SetPausedVisible subsys=client_entities
+// @decomp va=0x14074e0b0 symbol=LoadingDisc_SetPausedVisible_14074E0B0 status=cleaned name=CLoadingDisc::SetPausedVisible subsys=client_entities
 extern "C" DECOMP_NOINLINE void LoadingDisc_SetPausedVisible_14074E0B0(LoadingDisc* disc, bool visible)
 {
     if (visible && !disc->paused)

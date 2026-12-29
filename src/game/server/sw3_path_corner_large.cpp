@@ -1,3 +1,4 @@
+// Server CPathCorner helper: draw path corner.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "vscript/script_instance.h"
@@ -195,7 +196,7 @@ inline void DrawLine(const Vector& start, const Vector& end, int depth, int gree
 }
 using namespace PathCorner;
 
-// @decomp va=0x140d74b80 symbol=DrawPathCorner status=matched name=CPathCorner::vfunc_34 subsys=server_and_world
+// @decomp va=0x140d74b80 symbol=DrawPathCorner status=cleaned name=CPathCorner::vfunc_34 subsys=server_and_world
 extern "C" void DrawPathCorner(u8* self)
 {
     if (self[0x5e0] & 0x24)

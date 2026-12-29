@@ -1,3 +1,4 @@
+// Server construct particle system.
 #include <intrin.h>
 namespace ParticleCreation
 {
@@ -54,7 +55,7 @@ extern bool g_DefaultActive_14D4EBF4D;
 }
 using namespace ParticleCreation;
 
-// @decomp va=0x140d73c40 symbol=ConstructParticleSystem status=matched name=sub_140d73c40 subsys=server_and_world
+// @decomp va=0x140d73c40 symbol=ConstructParticleSystem status=cleaned name=ConstructParticleSystem subsys=server_and_world
 extern "C" System* ConstructParticleSystem(System* self)
 {
     Construct_140CE3770(self, false);

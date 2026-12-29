@@ -1,3 +1,4 @@
+// Server AI save NPC.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -111,7 +112,7 @@ FORCEINLINE const char* Name(int id)
 }
 }
 
-// @decomp va=0x140eb6640 symbol=SaveNPC_140EB6640 status=matched name=shared_vfunc_eb6640 subsys=ai_and_nav
+// @decomp va=0x140eb6640 symbol=SaveNPC_140EB6640 status=cleaned name=SaveNPC subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SaveNPC_140EB6640(NPC* npc, Save* save)
 {
     State state;

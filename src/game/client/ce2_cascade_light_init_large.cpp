@@ -1,6 +1,10 @@
 #include <intrin.h>
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InitLight.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Entity
@@ -30,7 +34,7 @@ struct Light : Entity
 };
 }
 
-// @decomp va=0x1406333f0 symbol=InitLight_1406333F0 status=matched name=sub_1406333f0 subsys=client_entities
+// @decomp va=0x1406333f0 symbol=InitLight_1406333F0 status=cleaned name=InitLight subsys=client_entities
 extern "C" DECOMP_NOINLINE Light* InitLight_1406333F0(Light* self)
 {
     InitBase_1406161B0(self);

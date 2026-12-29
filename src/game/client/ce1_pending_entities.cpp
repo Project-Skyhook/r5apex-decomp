@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <windows.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: QueuePendingEntity.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClientNetworkable
@@ -29,7 +33,7 @@ extern "C" void GrowEntities_1406B65D0(List<ClientEntity*>*, s64);
 extern "C" void UpdatePendingEntity_140A6E650(ClientEntity*);
 }
 
-// @decomp va=0x14061e8e0 symbol=QueuePendingEntity_14061E8E0 status=matched name=shared_vfunc_61e8e0 subsys=client_entities
+// @decomp va=0x14061e8e0 symbol=QueuePendingEntity_14061E8E0 status=cleaned name=QueuePendingEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE void QueuePendingEntity_14061E8E0(ClientNetworkable* networkable)
 {
     if (!networkable->pending)

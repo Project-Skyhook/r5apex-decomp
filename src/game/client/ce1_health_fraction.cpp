@@ -4,6 +4,10 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetHealthFraction.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClientEntity
@@ -15,7 +19,7 @@ struct ClientEntity
 };
 }
 
-// @decomp va=0x140617b20 symbol=GetHealthFraction_140617B20 status=matched name=sub_140617b20 subsys=client_entities
+// @decomp va=0x140617b20 symbol=GetHealthFraction_140617B20 status=cleaned name=GetHealthFraction subsys=client_entities
 extern "C" DECOMP_NOINLINE float GetHealthFraction_140617B20(const ClientEntity* entity)
 {
     if (!entity->maxHealth)

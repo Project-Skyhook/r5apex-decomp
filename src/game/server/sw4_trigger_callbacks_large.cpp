@@ -1,3 +1,4 @@
+// Server trigger once spawn, trigger hurt think, trigger hurt end touch, and related helpers.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -69,13 +70,13 @@ static FORCEINLINE void SpawnOnce(Entity* self)
 }
 using namespace TriggerCallbacks;
 
-// @decomp va=0x140e29a70 symbol=TriggerOnceSpawn_140E29A70 status=matched name=CTriggerOnce::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e29a70 symbol=TriggerOnceSpawn_140E29A70 status=cleaned name=CTriggerOnce::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerOnceSpawn_140E29A70(Entity* self)
 {
     SpawnOnce(self);
 }
 
-// @decomp va=0x140e29050 symbol=TriggerHurtThink_140E29050 status=matched name=sub_140e29050 subsys=server_and_world
+// @decomp va=0x140e29050 symbol=TriggerHurtThink_140E29050 status=cleaned name=TriggerHurtThink subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerHurtThink_140E29050(Hurt* self)
 {
     if (HurtAllTouchers_140E29120(self, 0.5f) <= 0)
@@ -84,7 +85,7 @@ extern "C" DECOMP_NOINLINE void TriggerHurtThink_140E29050(Hurt* self)
         SetNextThink_140B5CEC0(self, gpGlobals_14D4EC368->curtime + 0.5f, nullptr);
 }
 
-// @decomp va=0x140e290a0 symbol=TriggerHurtEndTouch_140E290A0 status=matched name=CTriggerHurt::vfunc_131 subsys=server_and_world
+// @decomp va=0x140e290a0 symbol=TriggerHurtEndTouch_140E290A0 status=cleaned name=CTriggerHurt::vfunc_131 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerHurtEndTouch_140E290A0(Hurt* self, Entity* other)
 {
     if (self->methods->PassesFilter(self, other))
@@ -96,7 +97,7 @@ extern "C" DECOMP_NOINLINE void TriggerHurtEndTouch_140E290A0(Hurt* self, Entity
     EndTouch_140E27840(self, other);
 }
 
-// @decomp va=0x140e30720 symbol=TriggerWindOnRestore_140E30720 status=matched name=CTriggerWind::vfunc_40 subsys=server_and_world
+// @decomp va=0x140e30720 symbol=TriggerWindOnRestore_140E30720 status=cleaned name=CTriggerWind::vfunc_40 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TriggerWindOnRestore_140E30720(Wind* self)
 {
     Restore_140CF9FD0(self);

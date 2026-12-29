@@ -1,3 +1,4 @@
+// Server CPropSurvival helper: spawn survival prop.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -62,7 +63,7 @@ extern void Remove_140E37010(u8*);
 }
 using namespace SurvivalProp;
 
-// @decomp va=0x140e01120 symbol=SpawnSurvivalProp_140E01120 status=matched name=CPropSurvival::vfunc_23 subsys=server_and_world
+// @decomp va=0x140e01120 symbol=SpawnSurvivalProp_140E01120 status=cleaned name=CPropSurvival::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SpawnSurvivalProp_140E01120(u8* self)
 {
     Spawn_140CFA810(self);

@@ -1,3 +1,4 @@
+// Source Engine vphysics: CVTFTexture::vfunc_47 (OrientCubeMap) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -29,7 +30,7 @@ extern "C" bool FlipA_1401B8BD0(byte*, byte*, int, int, int);
 extern "C" bool FlipB_1401B8D00(byte*, byte*, int, int, int);
 }
 
-// @decomp va=0x1405a4640 symbol=OrientCubeMap_1405A4640 status=matched name=CVTFTexture::vfunc_47 subsys=physics
+// @decomp va=0x1405a4640 symbol=OrientCubeMap_1405A4640 status=cleaned name=CVTFTexture::vfunc_47 subsys=physics
 extern "C" DECOMP_NOINLINE void OrientCubeMap_1405A4640(Texture* texture)
 {
     if (!texture->methods->IsCubeMap(texture))

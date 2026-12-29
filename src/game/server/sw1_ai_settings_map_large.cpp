@@ -1,3 +1,4 @@
+// Server AISettings datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -62,7 +63,7 @@ struct Names
 }
 using namespace AISettingsFields;
 
-// @decomp va=0x140c98580 symbol=GetAISettingsDataMap status=matched name=sub_140c98580 subsys=server_and_world
+// @decomp va=0x140c98580 symbol=GetAISettingsDataMap status=cleaned name=GetAISettingsDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetAISettingsDataMap(void* entity)
 {
     static Names names("AISettings");

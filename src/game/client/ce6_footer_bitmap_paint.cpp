@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CFooterBitmapButton::vfunc_134 (FooterBitmapButton_Paint).
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Button;
 struct Geometry;
@@ -47,7 +51,7 @@ extern "C" Geometry* g_PanelSurface_14D40B358;
 extern "C" Surface* g_Surface_14D40B3B0;
 }
 
-// @decomp va=0x14093de00 symbol=FooterBitmapButton_Paint status=matched name=CFooterBitmapButton::vfunc_134 subsys=client_entities
+// @decomp va=0x14093de00 symbol=FooterBitmapButton_Paint status=cleaned name=CFooterBitmapButton::vfunc_134 subsys=client_entities
 extern "C" void FooterBitmapButton_Paint(Button* button) {
     int x, y, width, height;
     Geometry* geometry = g_PanelSurface_14D40B358;

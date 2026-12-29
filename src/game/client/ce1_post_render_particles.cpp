@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClientModeShared::PostRender.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ParticleEffect
@@ -24,7 +28,7 @@ struct ParticleManager
 extern "C" ParticleManager* ParticleMgr_Get();
 }
 
-// @decomp va=0x1405cce80 symbol=ClientModePostRender_1405CCE80 status=matched name=ClientModeShared::PostRender subsys=client_entities
+// @decomp va=0x1405cce80 symbol=ClientModePostRender_1405CCE80 status=cleaned name=ClientModeShared::PostRender subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClientModePostRender_1405CCE80(void*)
 {
     ParticleManager* manager = ParticleMgr_Get();

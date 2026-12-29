@@ -1,3 +1,4 @@
+// Source Engine engine: CMapLoadHelper__CMapLoadHelper implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -82,7 +83,7 @@ extern "C" bool UseExternalLump_140257CF0(int);
 extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 }
 
-// @decomp va=0x14024c4a0 symbol=InitMapLoadHelper_14024C4A0 status=matched name=CMapLoadHelper__CMapLoadHelper subsys=engine_core
+// @decomp va=0x14024c4a0 symbol=InitMapLoadHelper_14024C4A0 status=cleaned name=CMapLoadHelper__CMapLoadHelper subsys=engine_core
 extern "C" DECOMP_NOINLINE MapLoadHelper* InitMapLoadHelper_14024C4A0(MapLoadHelper* helper, int index)
 {
     g_EngineVGui_141741310.methods->Flush(&g_EngineVGui_141741310, -1, 0);

@@ -3,6 +3,10 @@
 #include <cmath>
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: TraceGround.
+// ---------------------------------------------------------------------------
+
 namespace GroundTest
 {
 struct Vector { float x,y,z; };
@@ -31,7 +35,7 @@ static FORCEINLINE float Dot(const Vector& a, const Vector& b)
     return a.x*b.x + a.y*b.y + a.z*b.z;
 }
 
-// @decomp va=0x140828b50 symbol=TraceGround_140828B50 status=matched name=sub_140828b50 subsys=client_entities
+// @decomp va=0x140828b50 symbol=TraceGround_140828B50 status=cleaned name=TraceGround subsys=client_entities
 extern "C" DECOMP_NOINLINE bool TraceGround_140828B50(Query* query, Trace* tr, const Vector& origin, float length)
 {
     Vector start = origin;

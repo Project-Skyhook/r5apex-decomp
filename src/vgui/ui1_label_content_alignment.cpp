@@ -1,3 +1,4 @@
+// Source Engine vgui: Label_CalculateContentBounds implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -33,7 +34,7 @@ struct Label
 };
 }
 
-// @decomp va=0x1404ab9f0 symbol=Label_CalculateContentBounds_1404AB9F0 status=matched name=shared_vfunc_4ab9f0 subsys=vgui_and_input
+// @decomp va=0x1404ab9f0 symbol=Label_CalculateContentBounds_1404AB9F0 status=cleaned name=Label_CalculateContentBounds subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Label_CalculateContentBounds_1404AB9F0(Label* label, int& x, int& y, int& right, int& bottom)
 {
     int width, height;

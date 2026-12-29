@@ -1,3 +1,4 @@
+// Source Engine filesystem: CZipPackFile::vfunc_0 (ZipPack_Delete) implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -67,7 +68,7 @@ FORCEINLINE void Purge(ZipPack* pack)
 }
 }
 
-// @decomp va=0x140381ae0 symbol=ZipPack_Delete_140381AE0 status=matched name=CZipPackFile::vfunc_0 subsys=files_and_rpak
+// @decomp va=0x140381ae0 symbol=ZipPack_Delete_140381AE0 status=cleaned name=CZipPackFile::vfunc_0 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE ZipPack* ZipPack_Delete_140381AE0(ZipPack* pack, unsigned flags)
 {
     pack->methods = g_ZipPackVTable_141356038;

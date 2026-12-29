@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine vphysics: CMatSystemSurface::vfunc_48 (SetDrawState) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -61,7 +62,7 @@ static FORCEINLINE float Angle(float value)
 }
 }
 
-// @decomp va=0x140544840 symbol=SetDrawState_140544840 status=matched name=CMatSystemSurface::vfunc_48 subsys=physics
+// @decomp va=0x140544840 symbol=SetDrawState_140544840 status=cleaned name=CMatSystemSurface::vfunc_48 subsys=physics
 extern "C" DECOMP_NOINLINE void SetDrawState_140544840(void*, const Settings& settings, int width, int height)
 {
     DrawState& state = g_Draw_167F507F8;

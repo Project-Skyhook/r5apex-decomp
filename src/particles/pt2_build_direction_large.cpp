@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine particles: BuildDirection implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <math.h>
@@ -20,7 +21,7 @@ extern "C" volatile Vector g_ZeroDirection_167215060;
 extern "C" const float g_One_1415BB7F4;
 }
 
-// @decomp va=0x140b38ac0 symbol=BuildDirection_140B38AC0 status=matched name=sub_140b38ac0 subsys=particles
+// @decomp va=0x140b38ac0 symbol=BuildDirection_140B38AC0 status=cleaned name=BuildDirection subsys=particles
 extern "C" DECOMP_NOINLINE void BuildDirection_140B38AC0(Direction* output, const Vector* input)
 {
     const float squared = input->x * input->x + input->y * input->y + input->z * input->z;

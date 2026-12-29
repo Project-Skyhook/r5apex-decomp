@@ -1,3 +1,4 @@
+// Server AI update motor actor value.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -33,7 +34,7 @@ extern "C" void RefreshActorMotion_140CCCCA0(Actor*);
 extern "C" void InvalidateActorMotion_140B4E700(Actor*);
 }
 
-// @decomp va=0x140f05560 symbol=UpdateMotorActorValue_140F05560 status=matched subsys=ai_and_nav
+// @decomp va=0x140f05560 symbol=UpdateMotorActorValue_140F05560 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void UpdateMotorActorValue_140F05560(Motor* motor, float value)
 {
     Actor* actor = motor->actor;

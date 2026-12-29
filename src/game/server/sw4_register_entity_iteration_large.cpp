@@ -1,3 +1,4 @@
+// Server entity iteration registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -64,7 +65,7 @@ extern "C" void Callback_140E647C0();
 extern "C" void Callback_140E64740();
 extern "C" void Callback_140E646A0();
 
-// @decomp va=0x140e40530 symbol=RegisterEntityIteration_140E40530 status=matched name=sub_140e40530 subsys=server_and_world
+// @decomp va=0x140e40530 symbol=RegisterEntityIteration_140E40530 status=cleaned name=RegisterEntityIteration subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterEntityIteration_140E40530()
 {
     using namespace EntityIterationScript;

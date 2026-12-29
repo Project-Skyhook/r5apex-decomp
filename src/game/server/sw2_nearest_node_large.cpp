@@ -1,3 +1,4 @@
+// Server find nearest node.
 // @decomp-remove-flags /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -20,7 +21,7 @@ extern Network* network_14D4ECF30;
 extern void Error_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x140cb51c0 symbol=FindNearestNode_140CB51C0 status=matched subsys=server_and_world
+// @decomp va=0x140cb51c0 symbol=FindNearestNode_140CB51C0 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE int FindNearestNode_140CB51C0(const Point& origin)
 {
     if (!network_14D4ECF30)

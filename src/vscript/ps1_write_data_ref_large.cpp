@@ -1,3 +1,4 @@
+// Source Engine vscript: WriteDataRef implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -162,7 +163,7 @@ struct Data
 extern "C" void WriteData_14108F520(Data*, char*, char**);
 }
 
-// @decomp va=0x14108f830 symbol=WriteDataRef_14108F830 status=matched name=sub_14108f830 subsys=squirrel_vm
+// @decomp va=0x14108f830 symbol=WriteDataRef_14108F830 status=cleaned name=WriteDataRef subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void WriteDataRef_14108F830(Data** src, int* offset, char** output)
 {
     if (!*src)

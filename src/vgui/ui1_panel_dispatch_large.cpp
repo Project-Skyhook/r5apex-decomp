@@ -1,3 +1,4 @@
+// Source Engine vgui: SetText and SetState helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -60,7 +61,7 @@ static FORCEINLINE Panel* Find(Panel* panel, const char* name)
 }
 }
 
-// @decomp va=0x14049ff30 symbol=SetText_14049FF30 status=matched name=shared_vfunc_49ff30 subsys=vgui_and_input
+// @decomp va=0x14049ff30 symbol=SetText_14049FF30 status=cleaned name=SetText subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void SetText_14049FF30(Panel* panel, const char* name, const char* value)
 {
     Panel* item = Find(panel, name);
@@ -71,7 +72,7 @@ extern "C" DECOMP_NOINLINE void SetText_14049FF30(Panel* panel, const char* name
     panel->methods->PostMessage(panel, item, message, 0.0f);
 }
 
-// @decomp va=0x1404a0060 symbol=SetState_1404A0060 status=matched name=shared_vfunc_4a0060 subsys=vgui_and_input
+// @decomp va=0x1404a0060 symbol=SetState_1404A0060 status=cleaned name=SetState subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void SetState_1404A0060(Panel* panel, const char* name, int value)
 {
     Panel* item = Find(panel, name);

@@ -1,3 +1,4 @@
+// Server send init dt current data local player.
 // @decomp-ltcg
 // @decomp-remove-flag /GT
 // @decomp-flags /GA
@@ -180,7 +181,7 @@ extern "C" Table SendTable_1427B6FC0;
 }
 using namespace Send_DT_CurrentData_LocalPlayer;
 
-// @decomp va=0x140dcbc80 symbol=SendInit_DT_CurrentData_LocalPlayer status=matched name=sub_140dcbc80 subsys=server_and_world
+// @decomp va=0x140dcbc80 symbol=SendInit_DT_CurrentData_LocalPlayer status=cleaned name=SendInit_DT_CurrentData_LocalPlayer subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_CurrentData_LocalPlayer()
 {
     static Property props[] = {

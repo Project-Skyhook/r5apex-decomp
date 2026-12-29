@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <float.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: UpdateDroneSound.
+// ---------------------------------------------------------------------------
+
 namespace DroneAudio
 {
 struct Vector { float x,y,z; };
@@ -60,7 +64,7 @@ FORCEINLINE Drone *Handle::Get() const
     return entry.serial == value >> 16 ? entry.entity : nullptr;
 }
 
-// @decomp va=0x14063e100 symbol=UpdateDroneSound_14063E100 status=matched name=sub_14063e100 subsys=client_entities
+// @decomp va=0x14063e100 symbol=UpdateDroneSound_14063E100 status=cleaned name=UpdateDroneSound subsys=client_entities
 extern "C" void UpdateDroneSound_14063E100(Drone *self)
 {
     if (g_Active_14173DAA4.Get() && g_Active_14173DAA4.Get() != self)

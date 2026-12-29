@@ -3,6 +3,10 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ApplyVelocityProxy.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vector3
@@ -25,7 +29,7 @@ struct ClientEntity
 extern "C" void InvalidatePhysics_1407D7E40(ClientEntity*, int);
 }
 
-// @decomp va=0x14060a010 symbol=ApplyVelocityProxy_14060A010 status=matched name=sub_14060a010 subsys=client_entities
+// @decomp va=0x14060a010 symbol=ApplyVelocityProxy_14060A010 status=cleaned name=ApplyVelocityProxy subsys=client_entities
 extern "C" DECOMP_NOINLINE void ApplyVelocityProxy_14060A010(const ProxyData* data, ClientEntity* entity)
 {
     const float z = data->value.z;

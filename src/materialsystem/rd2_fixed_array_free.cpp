@@ -1,3 +1,4 @@
+// Source Engine materialsystem: RFixedArray_FreeSlot implementation.
 #include "tier0/platform.h"
 
 #include <intrin.h>
@@ -27,7 +28,7 @@ static FORCEINLINE u32& Slot(FixedArray* array, u32 index)
 }
 }
 
-// @decomp va=0x140436450 symbol=RFixedArray_FreeSlot status=matched name=RFixedArray_FreeSlot subsys=rendering
+// @decomp va=0x140436450 symbol=RFixedArray_FreeSlot status=cleaned name=RFixedArray_FreeSlot subsys=rendering
 extern "C" DECOMP_NOINLINE void RFixedArray_FreeSlot(FixedArray* array, u32 handle)
 {
     const u32 capacity = array->capacity;

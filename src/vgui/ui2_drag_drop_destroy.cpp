@@ -1,3 +1,4 @@
+// Source Engine vgui: CDragDropHelperPanel::DeleteDragDropHelperPanel implementation.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -26,7 +27,7 @@ extern "C" void DestroyPanel_1404C3050(void*);
 extern "C" void Delete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x1404d1f80 symbol=DeleteDragDropHelperPanel_1404D1F80 status=matched name=CDragDropHelperPanel::vfunc_37 subsys=vgui_and_input
+// @decomp va=0x1404d1f80 symbol=DeleteDragDropHelperPanel_1404D1F80 status=cleaned name=CDragDropHelperPanel::DeleteDragDropHelperPanel subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE DragDropHelperPanel* DeleteDragDropHelperPanel_1404D1F80(DragDropHelperPanel* panel, unsigned flags)
 {
     panel->images.Clear();

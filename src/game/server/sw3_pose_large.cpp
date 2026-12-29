@@ -1,3 +1,4 @@
+// Server read pose.
 namespace ServerPose
 {
 struct Vector { float x, y, z; };
@@ -20,7 +21,7 @@ extern void AngleQuaternion_14042EB10(const Vector&, Quaternion&);
 }
 using namespace ServerPose;
 
-// @decomp va=0x140d81730 symbol=ReadPose_140D81730 status=matched name=sub_140d81730 subsys=server_and_world
+// @decomp va=0x140d81730 symbol=ReadPose_140D81730 status=cleaned name=ReadPose subsys=server_and_world
 extern "C" void ReadPose_140D81730(Entity* self, Pose* pose, int id)
 {
     using GetVector = Vector* (*)(Entity*, Vector*);

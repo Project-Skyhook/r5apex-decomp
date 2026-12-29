@@ -146,7 +146,7 @@ static FORCEINLINE s32 SearchFloatCol(DataTableDT* pTable, DataTableColDT* pCols
     return -1;
 }
 
-// @decomp va=0x140842320 symbol=SQ_ClientDataTable_FindRowBool status=matched name=sub_140842320 subsys=client_entities
+// @decomp va=0x140842320 symbol=SQ_ClientDataTable_FindRowBool status=cleaned name=SQ_ClientDataTable_FindRowBool subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowBool(HSQUIRRELVM_DT* v)
 {
     u32 col;
@@ -178,7 +178,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowBool(HSQUIRRELVM_DT* v)
     return FinishDT(v, nRet);
 }
 
-// @decomp va=0x140842420 symbol=SQ_ClientDataTable_FindRowIntEq status=matched name=sub_140842420 subsys=client_entities
+// @decomp va=0x140842420 symbol=SQ_ClientDataTable_FindRowIntEq status=cleaned name=SQ_ClientDataTable_FindRowIntEq subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowIntEq(HSQUIRRELVM_DT* v)
 {
     u32 col;
@@ -210,7 +210,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowIntEq(HSQUIRRELVM_DT* v
     return FinishDT(v, nRet);
 }
 
-// @decomp va=0x140842530 symbol=SQ_ClientDataTable_FindRowIntLE status=matched name=sub_140842530 subsys=client_entities
+// @decomp va=0x140842530 symbol=SQ_ClientDataTable_FindRowIntLE status=cleaned name=SQ_ClientDataTable_FindRowIntLE subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowIntLE(HSQUIRRELVM_DT* v)
 {
     u32 col;
@@ -242,7 +242,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowIntLE(HSQUIRRELVM_DT* v
     return FinishDT(v, nRet);
 }
 
-// @decomp va=0x140842640 symbol=SQ_ClientDataTable_FindRowIntGE status=matched name=sub_140842640 subsys=client_entities
+// @decomp va=0x140842640 symbol=SQ_ClientDataTable_FindRowIntGE status=cleaned name=SQ_ClientDataTable_FindRowIntGE subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowIntGE(HSQUIRRELVM_DT* v)
 {
     u32 col;
@@ -274,7 +274,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowIntGE(HSQUIRRELVM_DT* v
     return FinishDT(v, nRet);
 }
 
-// @decomp va=0x140842750 symbol=SQ_ClientDataTable_FindRowFloatEq status=matched name=sub_140842750 subsys=client_entities
+// @decomp va=0x140842750 symbol=SQ_ClientDataTable_FindRowFloatEq status=cleaned name=SQ_ClientDataTable_FindRowFloatEq subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowFloatEq(HSQUIRRELVM_DT* v)
 {
     u32 col;
@@ -306,7 +306,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowFloatEq(HSQUIRRELVM_DT*
     return FinishDT(v, nRet);
 }
 
-// @decomp va=0x140842870 symbol=SQ_ClientDataTable_FindRowFloatLE status=matched name=sub_140842870 subsys=client_entities
+// @decomp va=0x140842870 symbol=SQ_ClientDataTable_FindRowFloatLE status=cleaned name=SQ_ClientDataTable_FindRowFloatLE subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowFloatLE(HSQUIRRELVM_DT* v)
 {
     u32 col;
@@ -338,7 +338,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowFloatLE(HSQUIRRELVM_DT*
     return FinishDT(v, nRet);
 }
 
-// @decomp va=0x140842980 symbol=SQ_ClientDataTable_FindRowFloatGE status=matched name=sub_140842980 subsys=client_entities
+// @decomp va=0x140842980 symbol=SQ_ClientDataTable_FindRowFloatGE status=cleaned name=SQ_ClientDataTable_FindRowFloatGE subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowFloatGE(HSQUIRRELVM_DT* v)
 {
     u32 col;
@@ -384,7 +384,7 @@ static FORCEINLINE s32 SearchVecCol(DataTableDT* pTable, DataTableColDT* pCols, 
     return -1;
 }
 
-// @decomp va=0x140842a90 symbol=SQ_ClientDataTable_FindRowVectorEq status=matched name=sub_140842a90 subsys=client_entities
+// @decomp va=0x140842a90 symbol=SQ_ClientDataTable_FindRowVectorEq status=cleaned name=SQ_ClientDataTable_FindRowVectorEq subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowVectorEq(HSQUIRRELVM_DT* v)
 {
     u32 col;
@@ -415,7 +415,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowVectorEq(HSQUIRRELVM_DT
     return FinishDT(v, nRet);
 }
 
-// @decomp va=0x140842bb0 symbol=SQ_ClientDataTable_FindRowString status=matched name=sub_140842bb0 subsys=client_entities
+// @decomp va=0x140842bb0 symbol=SQ_ClientDataTable_FindRowString status=cleaned name=SQ_ClientDataTable_FindRowString subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowString(HSQUIRRELVM_DT* v)
 {
     u32 col;
@@ -445,7 +445,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowString(HSQUIRRELVM_DT* 
     return FinishDT(v, nRet);
 }
 
-// @decomp va=0x140842c80 symbol=SQ_ClientDataTable_FindRowAsset status=matched name=sub_140842c80 subsys=client_entities
+// @decomp va=0x140842c80 symbol=SQ_ClientDataTable_FindRowAsset status=cleaned name=SQ_ClientDataTable_FindRowAsset subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowAsset(HSQUIRRELVM_DT* v)
 {
     u32 col;

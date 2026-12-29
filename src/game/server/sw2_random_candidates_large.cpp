@@ -1,3 +1,4 @@
+// Server collect random entities.
 #include <algorithm>
 #include <random>
 #include "vscript/script_instance.h"
@@ -64,7 +65,7 @@ static FORCEINLINE void Append(VM* vm, u8* entity)
 }
 using namespace ScriptEntityList;
 
-// @decomp va=0x140cb8130 symbol=CollectRandomEntities_140CB8130 status=matched subsys=server_and_world
+// @decomp va=0x140cb8130 symbol=CollectRandomEntities_140CB8130 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE int CollectRandomEntities_140CB8130(VM* vm)
 {
     {

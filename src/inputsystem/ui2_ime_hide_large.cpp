@@ -1,3 +1,4 @@
+// Source Engine inputsystem: CInputWin32::vfunc_44 (HideIMECandidates) implementation.
 #include "tier0/platform.h"
 
 namespace InputMessage
@@ -117,7 +118,7 @@ static FORCEINLINE void HideCandidates(Input* input, const char* name)
 }
 
 
-// @decomp va=0x140521090 symbol=HideIMECandidates_140521090 status=matched name=CInputWin32::vfunc_44 subsys=vgui_and_input
+// @decomp va=0x140521090 symbol=HideIMECandidates_140521090 status=cleaned name=CInputWin32::vfunc_44 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void HideIMECandidates_140521090(Input* input)
 {
     HideCandidates(input, "DoHideIMECandidates");

@@ -1,3 +1,4 @@
+// Server get linked entities.
 // @decomp-ltcg
 #include "vscript/script_instance.h"
 
@@ -93,7 +94,7 @@ static FORCEINLINE const char* Name(VM* vm, int index)
 using namespace LinkedEntities;
 
 
-// @decomp va=0x140e46f20 symbol=GetLinkedEntities_140E46F20 status=matched name=sub_140e46f20 subsys=server_and_world
+// @decomp va=0x140e46f20 symbol=GetLinkedEntities_140E46F20 status=cleaned name=GetLinkedEntities subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetLinkedEntities_140E46F20(VM* vm)
 {
     const char* name = Name(vm, 1);

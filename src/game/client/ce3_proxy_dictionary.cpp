@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CMaterialProxyDict::vfunc_2 (RegisterMaterialProxy).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 using ProxyCreator = void* (*)();
@@ -23,7 +27,7 @@ extern "C" u16* AddSymbol_140480280(void*, u16*, const char*);
 extern "C" void GrowCreators_140226BF0(Creators*, int, int);
 }
 
-// @decomp va=0x140707160 symbol=RegisterMaterialProxy status=matched name=CMaterialProxyDict::vfunc_2 subsys=client_entities
+// @decomp va=0x140707160 symbol=RegisterMaterialProxy status=cleaned name=CMaterialProxyDict::vfunc_2 subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterMaterialProxy(ProxyDictionary* dictionary, const char* name, ProxyCreator creator)
 {
     auto* creators = &dictionary->creators;

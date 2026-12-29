@@ -1,3 +1,4 @@
+// Source Engine vphysics: CVTFTexture::vfunc_40 (PixelData) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -38,7 +39,7 @@ struct Format
 extern "C" const Format g_Formats_141716900[128];
 }
 
-// @decomp va=0x1405a3380 symbol=PixelData_1405A3380 status=matched name=CVTFTexture::vfunc_40 subsys=physics
+// @decomp va=0x1405a3380 symbol=PixelData_1405A3380 status=cleaned name=CVTFTexture::vfunc_40 subsys=physics
 extern "C" DECOMP_NOINLINE byte* PixelData_1405A3380(Texture* texture, int frame, int face, int mip, int x, int y, int z)
 {
     int slice = texture->methods->SliceSize(texture, mip);

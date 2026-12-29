@@ -1,3 +1,4 @@
+// Source Engine particles: SQArray_Remove implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -17,7 +18,7 @@ struct SQArray
 
 }
 
-// @decomp va=0x140b1d920 symbol=SQArray_Remove_140B1D920 status=matched name=sub_140b1d920 subsys=particles
+// @decomp va=0x140b1d920 symbol=SQArray_Remove_140B1D920 status=cleaned name=SQArray_Remove subsys=particles
 extern "C" DECOMP_NOINLINE bool SQArray_Remove_140B1D920(SQArray* array, int index)
 {
     Array& a = array->values;

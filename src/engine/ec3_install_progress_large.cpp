@@ -1,3 +1,4 @@
+// Source Engine engine: PollInstallProgress implementation.
 #include "tier0/platform.h"
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -26,7 +27,7 @@ extern "C"
 }
 }
 
-// @decomp va=0x1402952f0 symbol=PollInstallProgress status=matched name=sub_1402952f0 subsys=engine_core
+// @decomp va=0x1402952f0 symbol=PollInstallProgress status=cleaned name=PollInstallProgress subsys=engine_core
 extern "C" DECOMP_NOINLINE int PollInstallProgress(void*)
 {
     const int timeout = 15000;

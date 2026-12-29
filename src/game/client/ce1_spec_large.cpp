@@ -1,6 +1,10 @@
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClientModeShared::HandleSpectatorKeyInput.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Handle
@@ -55,7 +59,7 @@ static FORCEINLINE bool Spectating()
 }
 }
 
-// @decomp va=0x1405cd470 symbol=HandleSpectatorKeyInput_1405CD470 status=matched name=ClientModeShared::HandleSpectatorKeyInput subsys=client_entities
+// @decomp va=0x1405cd470 symbol=HandleSpectatorKeyInput_1405CD470 status=cleaned name=ClientModeShared::HandleSpectatorKeyInput subsys=client_entities
 extern "C" DECOMP_NOINLINE int HandleSpectatorKeyInput_1405CD470(void*, int down, int key, const char* binding)
 {
     if (!down)

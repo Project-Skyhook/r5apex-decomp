@@ -1,3 +1,4 @@
+// Server CPhysForce datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -100,7 +101,7 @@ extern "C" void Input_140D8E390();
 extern "C" void Input_140D8E3A0();
 extern "C" void Input_140D8E5A0();
 
-// @decomp va=0x140d8dce0 symbol=GetPhysForceDataMap status=matched name=sub_140d8dce0 subsys=server_and_world
+// @decomp va=0x140d8dce0 symbol=GetPhysForceDataMap status=cleaned name=GetPhysForceDataMap subsys=server_and_world
 extern "C" Map* GetPhysForceDataMap(char* storage)
 {
     static Names names = { "CPhysForce", 10, nullptr, 0, 0, 0 };

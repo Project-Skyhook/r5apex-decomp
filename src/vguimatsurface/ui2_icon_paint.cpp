@@ -1,3 +1,4 @@
+// Source Engine vguimatsurface: CIconImage::Paint implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -31,7 +32,7 @@ struct IconImage
 extern "C" ContextSource* g_ContextSource_1641E5598;
 extern "C" __declspec(dllimport) int DrawIconEx(void*, int, int, void*, int, int, unsigned, void*, unsigned);
 
-// @decomp va=0x140518d40 symbol=PaintIconImage_140518D40 status=matched name=CIconImage::Paint subsys=vgui_and_input
+// @decomp va=0x140518d40 symbol=PaintIconImage_140518D40 status=cleaned name=CIconImage::Paint subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void PaintIconImage_140518D40(IconImage* image)
 {
     if (image->icon && image->width && image->height)

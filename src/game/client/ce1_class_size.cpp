@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <string.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CClassMap::GetClassSize.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClassEntry
@@ -25,7 +29,7 @@ struct ClassMap
 };
 }
 
-// @decomp va=0x1405c53b0 symbol=GetClassSize_1405C53B0 status=matched name=CClassMap::GetClassSize subsys=client_entities
+// @decomp va=0x1405c53b0 symbol=GetClassSize_1405C53B0 status=cleaned name=CClassMap::GetClassSize subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetClassSize_1405C53B0(const ClassMap* map, const char* name)
 {
     for (ptrdiff_t i = 0; i < map->count; ++i)

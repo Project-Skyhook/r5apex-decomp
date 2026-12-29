@@ -1,3 +1,4 @@
+// Server get down vector, read player vector, read server value, and related helpers.
 #include "vscript/script_instance.h"
 
 namespace ScriptView
@@ -31,7 +32,7 @@ static FORCEINLINE int PushVector(VM* vm, const Vector& direction)
 }
 using namespace ScriptView;
 
-// @decomp va=0x140e6ab20 symbol=GetDownVector_140E6AB20 status=matched name=sub_140e6ab20 subsys=server_and_world
+// @decomp va=0x140e6ab20 symbol=GetDownVector_140E6AB20 status=cleaned name=GetDownVector subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetDownVector_140E6AB20(VM* vm)
 {
     void* entity;
@@ -44,7 +45,7 @@ extern "C" DECOMP_NOINLINE int GetDownVector_140E6AB20(VM* vm)
     return Push(vm, reinterpret_cast<const Value&>(value));
 }
 
-// @decomp va=0x140e6bc30 symbol=ReadPlayerVector_140E6BC30 status=matched name=sub_140e6bc30 subsys=server_and_world
+// @decomp va=0x140e6bc30 symbol=ReadPlayerVector_140E6BC30 status=cleaned name=ReadPlayerVector subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ReadPlayerVector_140E6BC30(VM* vm)
 {
     void* entity;
@@ -55,7 +56,7 @@ extern "C" DECOMP_NOINLINE int ReadPlayerVector_140E6BC30(VM* vm)
     return PushVector(vm, result);
 }
 
-// @decomp va=0x140e6fdf0 symbol=ReadServerValue_140E6FDF0 status=matched name=sub_140e6fdf0 subsys=server_and_world
+// @decomp va=0x140e6fdf0 symbol=ReadServerValue_140E6FDF0 status=cleaned name=ReadServerValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ReadServerValue_140E6FDF0(VM* vm)
 {
     void* receiver;
@@ -69,13 +70,13 @@ extern "C" DECOMP_NOINLINE int ReadServerValue_140E6FDF0(VM* vm)
     return Push(vm, value);
 }
 
-// @decomp va=0x140e76360 symbol=GetInvalidIndex_140E76360 status=matched name=sub_140e76360 subsys=server_and_world
+// @decomp va=0x140e76360 symbol=GetInvalidIndex_140E76360 status=cleaned name=GetInvalidIndex subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetInvalidIndex_140E76360(VM* vm)
 {
     return GetInt(vm, [](void*) { return -1; });
 }
 
-// @decomp va=0x140e6e180 symbol=ReadElapsedTime_140E6E180 status=matched name=sub_140e6e180 subsys=server_and_world
+// @decomp va=0x140e6e180 symbol=ReadElapsedTime_140E6E180 status=cleaned name=ReadElapsedTime subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ReadElapsedTime_140E6E180(VM* vm)
 {
     void* receiver;

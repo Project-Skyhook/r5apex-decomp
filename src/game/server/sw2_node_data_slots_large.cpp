@@ -1,3 +1,4 @@
+// Server script node data slots.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -29,7 +30,7 @@ static FORCEINLINE int ReadInt(const Value& arg)
 }
 }
 
-// @decomp va=0x140cb5690 symbol=ScriptNodeDataSlots_140CB5690 status=matched subsys=server_and_world
+// @decomp va=0x140cb5690 symbol=ScriptNodeDataSlots_140CB5690 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptNodeDataSlots_140CB5690(VM* vm)
 {
     if (!network_14D4ECF30)

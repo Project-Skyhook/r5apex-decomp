@@ -1,3 +1,4 @@
+// Source Engine filesystem: CZip::vfunc_19 (Zip_Delete) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -13,7 +14,7 @@ extern "C" void DestroyZipStorage_14038F530(void*);
 extern "C" void FreeStorage_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x140391e90 symbol=Zip_Delete_140391E90 status=matched name=CZip::vfunc_19 subsys=files_and_rpak
+// @decomp va=0x140391e90 symbol=Zip_Delete_140391E90 status=cleaned name=CZip::vfunc_19 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE Zip* Zip_Delete_140391E90(Zip* zip, unsigned flags)
 {
     zip->methods = g_ZipVTable_141356BE0;

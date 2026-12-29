@@ -2,6 +2,10 @@
 #include <cstring>
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InitTrackedClientEntity, C_Team::vfunc_1 (DestroyTrackedClientEntity).
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Entity {
     void* primary;
@@ -58,7 +62,7 @@ FORCEINLINE Allocator* GetAllocator()
 }
 }
 
-// @decomp va=0x1406cddc0 symbol=InitTrackedClientEntity_1406CDDC0 status=matched name=sub_1406cddc0 subsys=client_entities
+// @decomp va=0x1406cddc0 symbol=InitTrackedClientEntity_1406CDDC0 status=cleaned name=InitTrackedClientEntity subsys=client_entities
 extern "C" Entity* InitTrackedClientEntity_1406CDDC0(Entity* entity)
 {
     BaseCtor_1406161B0(entity);
@@ -148,7 +152,7 @@ FORCEINLINE void PurgeEntityItems(Entity* entity)
 }
 }
 
-// @decomp va=0x1406cdfa0 symbol=DestroyTrackedClientEntity_1406CDFA0 status=matched name=C_Team::vfunc_1 subsys=client_entities
+// @decomp va=0x1406cdfa0 symbol=DestroyTrackedClientEntity_1406CDFA0 status=cleaned name=C_Team::vfunc_1 subsys=client_entities
 extern "C" Entity* DestroyTrackedClientEntity_1406CDFA0(Entity* entity, unsigned flags)
 {
     entity->primary = &g_EntityPrimaryVtable_1413FE070;

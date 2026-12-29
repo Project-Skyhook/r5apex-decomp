@@ -1,3 +1,4 @@
+// Server CColorCorrection color correction spawn.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -59,7 +60,7 @@ static FORCEINLINE void SetThink(ColorCorrection* self, const char* context, voi
 }
 }
 
-// @decomp va=0x140d32800 symbol=ColorCorrectionSpawn_140D32800 status=matched name=CColorCorrection::vfunc_23 subsys=server_and_world
+// @decomp va=0x140d32800 symbol=ColorCorrectionSpawn_140D32800 status=cleaned name=CColorCorrection::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ColorCorrectionSpawn_140D32800(ColorCorrection* self)
 {
     self->methods->precache(self);

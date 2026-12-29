@@ -3,6 +3,10 @@
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: RegisterLandingMode.
+// ---------------------------------------------------------------------------
+
 namespace FreefallScript
 {
 struct Arguments
@@ -51,7 +55,7 @@ static FORCEINLINE void* Append(Arguments& args, int value)
 }
 
 
-// @decomp va=0x140871830 symbol=RegisterLandingMode_140871830 status=matched name=sub_140871830 subsys=client_entities
+// @decomp va=0x140871830 symbol=RegisterLandingMode_140871830 status=cleaned name=RegisterLandingMode subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterLandingMode_140871830()
 {
     using namespace FreefallScript;

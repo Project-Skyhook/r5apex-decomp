@@ -1,3 +1,4 @@
+// Server script test point, script test segment, script stop status effects, and related helpers.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -15,7 +16,7 @@ static FORCEINLINE const float* VectorData(const Value& value)
     return reinterpret_cast<const float*>(&value) + 1;
 }
 
-// @decomp va=0x140c84150 symbol=ScriptTestPoint_140C84150 status=matched name=sub_140c84150 subsys=server_and_world
+// @decomp va=0x140c84150 symbol=ScriptTestPoint_140C84150 status=cleaned name=ScriptTestPoint subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptTestPoint_140C84150(VM* vm)
 {
     const Value* args = vm->args;
@@ -25,7 +26,7 @@ extern "C" DECOMP_NOINLINE int ScriptTestPoint_140C84150(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140c86790 symbol=ScriptTestSegment_140C86790 status=matched name=sub_140c86790 subsys=server_and_world
+// @decomp va=0x140c86790 symbol=ScriptTestSegment_140C86790 status=cleaned name=ScriptTestSegment subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptTestSegment_140C86790(VM* vm)
 {
     const Value* args = vm->args;
@@ -35,7 +36,7 @@ extern "C" DECOMP_NOINLINE int ScriptTestSegment_140C86790(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140c874b0 symbol=ScriptStopStatusEffects_140C874B0 status=matched name=sub_140c874b0 subsys=server_and_world
+// @decomp va=0x140c874b0 symbol=ScriptStopStatusEffects_140C874B0 status=cleaned name=ScriptStopStatusEffects subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptStopStatusEffects_140C874B0(VM* vm)
 {
     Value arg = vm->args[1];
@@ -47,7 +48,7 @@ extern "C" DECOMP_NOINLINE int ScriptStopStatusEffects_140C874B0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140c88920 symbol=ScriptApplyEntity_140C88920 status=matched name=sub_140c88920 subsys=server_and_world
+// @decomp va=0x140c88920 symbol=ScriptApplyEntity_140C88920 status=cleaned name=ScriptApplyEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptApplyEntity_140C88920(VM* vm)
 {
     void* receiver;
@@ -61,7 +62,7 @@ extern "C" DECOMP_NOINLINE int ScriptApplyEntity_140C88920(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140c89ae0 symbol=ScriptApplyPoint_140C89AE0 status=matched name=sub_140c89ae0 subsys=server_and_world
+// @decomp va=0x140c89ae0 symbol=ScriptApplyPoint_140C89AE0 status=cleaned name=ScriptApplyPoint subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptApplyPoint_140C89AE0(VM* vm)
 {
     void* receiver;

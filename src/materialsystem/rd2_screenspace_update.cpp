@@ -1,3 +1,4 @@
+// Source Engine materialsystem: screenspace_general::CShader::UpdateScreenSpaceShader implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -52,7 +53,7 @@ struct Parameters
 extern "C" Context* g_Context_14D3F7F10;
 }
 
-// @decomp va=0x1404235d0 symbol=UpdateScreenSpaceShader_1404235D0 status=matched name=screenspace_general::CShader::vfunc_11 subsys=rendering
+// @decomp va=0x1404235d0 symbol=UpdateScreenSpaceShader_1404235D0 status=cleaned name=screenspace_general::CShader::UpdateScreenSpaceShader subsys=rendering
 extern "C" DECOMP_NOINLINE void UpdateScreenSpaceShader_1404235D0(void*, const Parameters* params, DrawState* __restrict state)
 {
     state->flags &= ~0xfull;

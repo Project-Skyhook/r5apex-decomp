@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine game/shared: Leech_RegisterScriptFunctions implementation.
 #include "tier0/platform.h"
 
 namespace ServerLeechScript
@@ -48,7 +49,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x140fa15c0 symbol=Leech_RegisterScriptFunctions_140FA15C0 status=matched name=sub_140fa15c0 subsys=weapons_and_combat
+// @decomp va=0x140fa15c0 symbol=Leech_RegisterScriptFunctions_140FA15C0 status=cleaned name=Leech_RegisterScriptFunctions subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Leech_RegisterScriptFunctions_140FA15C0(void* vm)
 {
     using namespace ServerLeechScript;

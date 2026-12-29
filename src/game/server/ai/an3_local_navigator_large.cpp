@@ -1,3 +1,4 @@
+// Server AI CAI_LocalNavigator helper: destroy local navigator.
 #include "tier0/platform.h"
 
 namespace
@@ -68,7 +69,7 @@ extern "C" void Delete_14117FCF0(void*, size_t);
 extern "C" void FreeSized_1401B3280(void*, size_t);
 }
 
-// @decomp va=0x140effba0 symbol=DestroyLocalNavigator_140EFFBA0 status=matched name=CAI_LocalNavigator::vfunc_1 subsys=ai_and_nav
+// @decomp va=0x140effba0 symbol=DestroyLocalNavigator_140EFFBA0 status=cleaned name=CAI_LocalNavigator::vfunc_1 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE LocalNavigator* DestroyLocalNavigator_140EFFBA0(LocalNavigator* nav, unsigned flags)
 {
     nav->methods = g_navMethods_141593148;

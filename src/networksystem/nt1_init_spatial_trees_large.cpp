@@ -1,3 +1,4 @@
+// Source Engine networksystem: InitSpatialTrees implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -57,7 +58,7 @@ static FORCEINLINE void Init(Tree* tree, int count)
 }
 }
 
-// @decomp va=0x1402ee4a0 symbol=InitSpatialTrees_1402EE4A0 status=matched name=sub_1402ee4a0 subsys=network
+// @decomp va=0x1402ee4a0 symbol=InitSpatialTrees_1402EE4A0 status=cleaned name=InitSpatialTrees subsys=network
 extern "C" DECOMP_NOINLINE void InitSpatialTrees_1402EE4A0()
 {
     Init(&g_ClientTree_14C01BAA0, g_ClientSize_1418409F8->value);

@@ -1,3 +1,4 @@
+// Source Engine materialsystem: CreateRT implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -34,7 +35,7 @@ FORCEINLINE const char* TextureName(Texture* texture)
 }
 }
 
-// @decomp va=0x1403e6240 symbol=CreateRT_1403E6240 status=matched name=sub_1403e6240 subsys=rendering
+// @decomp va=0x1403e6240 symbol=CreateRT_1403E6240 status=cleaned name=CreateRT subsys=rendering
 extern "C" DECOMP_NOINLINE Texture* CreateRT_1403E6240(
     const char* name, int width, int height, int sizeMode, u32 format, u32 depth, u32 flags, u32 mip)
 {

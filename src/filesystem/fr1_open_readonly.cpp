@@ -1,3 +1,4 @@
+// Source Engine filesystem: OpenReadOnlyFile implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -80,7 +81,7 @@ FORCEINLINE intptr_t OpenHandle(const char* path, u32 flags, u64& size, OpenPara
 }
 }
 
-// @decomp va=0x14038e8e0 symbol=OpenReadOnlyFile_14038E8E0 status=matched name=sub_14038e8e0 subsys=files_and_rpak
+// @decomp va=0x14038e8e0 symbol=OpenReadOnlyFile_14038E8E0 status=cleaned name=OpenReadOnlyFile subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE ReadOnlyFile* OpenReadOnlyFile_14038E8E0(const char* path, OpenParameter mode, u64* length)
 {
     u32 sectorSize = 0;

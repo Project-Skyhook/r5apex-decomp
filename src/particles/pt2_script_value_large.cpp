@@ -1,3 +1,4 @@
+// Source Engine particles: GetScriptValue implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -40,7 +41,7 @@ extern "C" void HandleError_141055B50(void*, VM*);
 extern "C" int GetValue_140BB5BB0(int, int);
 }
 
-// @decomp va=0x140bc6280 symbol=GetScriptValue_140BC6280 status=matched name=sub_140bc6280 subsys=particles
+// @decomp va=0x140bc6280 symbol=GetScriptValue_140BC6280 status=cleaned name=GetScriptValue subsys=particles
 extern "C" DECOMP_NOINLINE int GetScriptValue_140BC6280(VM* vm)
 {
     int second = vm->args[2].AsInt();

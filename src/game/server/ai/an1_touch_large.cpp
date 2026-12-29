@@ -1,3 +1,4 @@
+// Server AI NPC touch.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -55,7 +56,7 @@ extern "C" const Vector* GetPosition_140B38600(Entity*);
 extern "C" void MoveAway_140EBB540(NPC*, Player*, Vector);
 }
 
-// @decomp va=0x140ebb7b0 symbol=NPCTouch_140EBB7B0 status=matched name=shared_vfunc_ebb7b0 subsys=ai_and_nav
+// @decomp va=0x140ebb7b0 symbol=NPCTouch_140EBB7B0 status=cleaned name=NPCTouch subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void NPCTouch_140EBB7B0(NPC* npc, Entity* other)
 {
     BaseTouch_140CF8940(npc, other);

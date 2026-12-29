@@ -1,3 +1,4 @@
+// Server AI facing ideal.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -28,7 +29,7 @@ extern "C" float Floor_141201848(float);
 extern "C" float AngleDiff_14042FF30(float, float);
 }
 
-// @decomp va=0x140ea3d30 symbol=FacingIdeal_140EA3D30 status=matched name=sub_140ea3d30 subsys=ai_and_nav
+// @decomp va=0x140ea3d30 symbol=FacingIdeal_140EA3D30 status=cleaned name=FacingIdeal subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool FacingIdeal_140EA3D30(NPC* npc, float tolerance)
 {
     tolerance = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(tolerance), _mm_set_ss(0.006f)));

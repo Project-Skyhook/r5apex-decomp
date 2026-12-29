@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Dialog_ApplySettings.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Key
@@ -59,7 +63,7 @@ static FORCEINLINE int GetInt(Key* settings, const char* name)
 }
 }
 
-// @decomp va=0x140929160 symbol=Dialog_ApplySettings status=matched name=shared_vfunc_929160 subsys=client_entities
+// @decomp va=0x140929160 symbol=Dialog_ApplySettings status=cleaned name=Dialog_ApplySettings subsys=client_entities
 extern "C" DECOMP_NOINLINE void Dialog_ApplySettings(Dialog* dialog, Key* settings)
 {
     if (!dialog->width)

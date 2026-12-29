@@ -1,3 +1,4 @@
+// Source Engine game/shared: Zipline_ShouldHitEntity implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -30,7 +31,7 @@ struct Handle
 extern "C" bool ShouldHitEntity_1408AE4B0(void*, Handle*, int);
 }
 
-// @decomp va=0x140a0f700 symbol=Zipline_ShouldHitEntity_140A0F700 status=matched name=sub_140a0f700 subsys=weapons_and_combat
+// @decomp va=0x140a0f700 symbol=Zipline_ShouldHitEntity_140A0F700 status=cleaned name=Zipline_ShouldHitEntity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool Zipline_ShouldHitEntity_140A0F700(void* filter, Handle* handle, int mask)
 {
     Entity* entity = handle->methods->GetEntity(handle);

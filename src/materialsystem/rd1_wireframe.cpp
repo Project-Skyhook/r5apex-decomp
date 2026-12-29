@@ -1,3 +1,4 @@
+// Source Engine materialsystem: Basic::BasicForceWireframe::CShader::InitForceWireframeParameters and CShaderSystem::GetShaderSystemValue helpers.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -12,7 +13,7 @@ struct WireframeParameters
 };
 }
 
-// @decomp va=0x14041c180 symbol=InitForceWireframeParameters_14041C180 status=matched name=Basic::BasicForceWireframe::CShader::vfunc_6 subsys=rendering
+// @decomp va=0x14041c180 symbol=InitForceWireframeParameters_14041C180 status=cleaned name=Basic::BasicForceWireframe::CShader::InitForceWireframeParameters subsys=rendering
 extern "C" DECOMP_NOINLINE void InitForceWireframeParameters_14041C180(void*, WireframeParameters** params)
 {
     auto* shader = params[1];
@@ -35,7 +36,7 @@ extern "C" SymbolTable* SymbolTable_Init_14047FFF0(SymbolTable*, int, u16, bool)
 extern "C" void ClearSymbols_1404800A0(SymbolTable*);
 }
 
-// @decomp va=0x1403dfa80 symbol=GetShaderSystemValue_1403DFA80 status=matched name=CShaderSystem::vfunc_12 subsys=rendering
+// @decomp va=0x1403dfa80 symbol=GetShaderSystemValue_1403DFA80 status=cleaned name=CShaderSystem::GetShaderSystemValue subsys=rendering
 extern "C" DECOMP_NOINLINE int GetShaderSystemValue_1403DFA80(void*, int value)
 {
     alignas(8) SymbolTable table;

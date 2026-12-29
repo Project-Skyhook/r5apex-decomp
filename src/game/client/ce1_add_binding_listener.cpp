@@ -2,6 +2,10 @@
 #include <intrin.h>
 #include <emmintrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CKeyBindingListenerMgr::AddListenerForBinding.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 using Tree = UtlTree::CUtlRBTree<int, 56>;
@@ -115,7 +119,7 @@ FORCEINLINE int FindListener(const ListenerList& list, int count, const void* li
 }
 }
 
-// @decomp va=0x1405c10f0 symbol=AddListenerForBinding_1405C10F0 status=matched name=CKeyBindingListenerMgr::AddListenerForBinding subsys=client_entities
+// @decomp va=0x1405c10f0 symbol=AddListenerForBinding_1405C10F0 status=cleaned name=CKeyBindingListenerMgr::AddListenerForBinding subsys=client_entities
 extern "C" DECOMP_NOINLINE void AddListenerForBinding_1405C10F0(KeyBindingListenerManager* manager, void* listener, const char* name)
 {
     int index = -1;

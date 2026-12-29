@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: InitVortexSphere implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -78,7 +79,7 @@ static FORCEINLINE void ClearTarget(byte* self, int offset)
     }
 }
 
-// @decomp va=0x140fbf470 symbol=InitVortexSphere_140FBF470 status=matched name=sub_140fbf470 subsys=weapons_and_combat
+// @decomp va=0x140fbf470 symbol=InitVortexSphere_140FBF470 status=cleaned name=InitVortexSphere subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE byte* InitVortexSphere_140FBF470(byte* self)
 {
     BaseInit_140CE3770(self, false);

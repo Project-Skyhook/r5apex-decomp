@@ -1,3 +1,4 @@
+// Server play third person animation.
 #include <intrin.h>
 namespace ThirdPerson
 {
@@ -37,7 +38,7 @@ extern void Update_140CC91B0(Player*);
 }
 using namespace ThirdPerson;
 
-// @decomp va=0x140ddb7b0 symbol=PlayThirdPersonAnimation status=matched name=sub_140ddb7b0 subsys=server_and_world
+// @decomp va=0x140ddb7b0 symbol=PlayThirdPersonAnimation status=cleaned name=PlayThirdPersonAnimation subsys=server_and_world
 extern "C" void PlayThirdPersonAnimation(Player* self, const char* name)
 {
     if (!self || !self->methods->IsPlayer(self))

@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Script_SetBlurAmount.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct BlurMode
@@ -27,7 +31,7 @@ extern "C" ClientGlobals* g_ClientGlobals_14171F448;
 extern "C" void Script_Error_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x140771c60 symbol=Script_SetBlurAmount_140771C60 status=matched name=sub_140771c60 subsys=client_entities
+// @decomp va=0x140771c60 symbol=Script_SetBlurAmount_140771C60 status=cleaned name=Script_SetBlurAmount subsys=client_entities
 extern "C" DECOMP_NOINLINE void Script_SetBlurAmount_140771C60(float amount, float duration, int easing)
 {
     if (0.0f > amount || amount > 1.0f)

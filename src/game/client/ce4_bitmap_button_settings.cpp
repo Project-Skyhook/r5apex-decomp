@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CBitmapButton::ApplySettings, CBitmapPanel::vfunc_135, and 2 more.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct KeyValues;
@@ -61,7 +65,7 @@ extern "C" KeyValues* KeyValues_FindKey_1404744E0(KeyValues*, const char*, bool)
 extern "C" bool ImageSlot_Load_140748430(ImageSlot*, uintptr_t, KeyValues*);
 }
 
-// @decomp va=0x140748100 symbol=BitmapButton_ApplySettings_140748100 status=matched name=CBitmapButton::ApplySettings subsys=client_entities
+// @decomp va=0x140748100 symbol=BitmapButton_ApplySettings_140748100 status=cleaned name=CBitmapButton::ApplySettings subsys=client_entities
 extern "C" DECOMP_NOINLINE void BitmapButton_ApplySettings_140748100(BitmapButton* button, KeyValues* settings)
 {
     Button_ApplySettings_140499450(button, settings);
@@ -100,7 +104,7 @@ extern "C" DECOMP_NOINLINE void BitmapButton_ApplySettings_140748100(BitmapButto
     }
 }
 
-// @decomp va=0x140748b20 symbol=BitmapPanel_Paint_140748B20 status=matched name=CBitmapPanel::vfunc_135 subsys=client_entities
+// @decomp va=0x140748b20 symbol=BitmapPanel_Paint_140748B20 status=cleaned name=CBitmapPanel::vfunc_135 subsys=client_entities
 extern "C" DECOMP_NOINLINE void BitmapPanel_Paint_140748B20(BitmapPanel* panel)
 {
     Bitmap* bitmap = panel->bitmap;
@@ -120,7 +124,7 @@ extern "C" DECOMP_NOINLINE void BitmapPanel_Paint_140748B20(BitmapPanel* panel)
     }
 }
 
-// @decomp va=0x140748940 symbol=BitmapPanel_Destroy_140748940 status=matched name=CBitmapPanel::vfunc_37 subsys=client_entities
+// @decomp va=0x140748940 symbol=BitmapPanel_Destroy_140748940 status=cleaned name=CBitmapPanel::vfunc_37 subsys=client_entities
 extern "C" DECOMP_NOINLINE BitmapPanel* BitmapPanel_Destroy_140748940(BitmapPanel* panel, unsigned flags)
 {
     panel->methods = &g_BitmapPanelMethods_141426278;
@@ -136,7 +140,7 @@ extern "C" DECOMP_NOINLINE BitmapPanel* BitmapPanel_Destroy_140748940(BitmapPane
     return panel;
 }
 
-// @decomp va=0x140748270 symbol=BitmapButton_FireActionSignal_140748270 status=matched name=CBitmapButton::vfunc_111 subsys=client_entities
+// @decomp va=0x140748270 symbol=BitmapButton_FireActionSignal_140748270 status=cleaned name=CBitmapButton::vfunc_111 subsys=client_entities
 extern "C" DECOMP_NOINLINE void BitmapButton_FireActionSignal_140748270(BitmapButton* button)
 {
     Button_FireActionSignal_140499CE0(button);

@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: CVortexSphere::SpawnVortexSphere implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -37,7 +38,7 @@ extern "C" void UpdateCollision_140B75390(byte*);
 extern "C" void UpdateBounds_140B75090(byte*);
 extern "C" void UpdatePartition_140B74D70(byte*);
 
-// @decomp va=0x140fbf830 symbol=SpawnVortexSphere_140FBF830 status=matched name=CVortexSphere::vfunc_23 subsys=weapons_and_combat
+// @decomp va=0x140fbf830 symbol=SpawnVortexSphere_140FBF830 status=cleaned name=CVortexSphere::SpawnVortexSphere subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SpawnVortexSphere_140FBF830(byte* self)
 {
     BaseSpawnVortex_140CFA810(self);

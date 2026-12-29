@@ -1,3 +1,4 @@
+// Source Engine game/shared: ConvexPolyCopyFromGeom, ConvexPolyReleaseVertices, SetGeometryWorkspaceStorage, and ProcessConvexGeometry helpers.
 #include "tier0/platform.h"
 #include "mathlib/vector.h"
 #include <cstring>
@@ -31,7 +32,7 @@ struct ConvexPolyView
 
 }
 
-// @decomp va=0x140a7e170 symbol=ConvexPolyCopyFromGeom_140A7E170 status=matched name=sub_140a7e170 subsys=weapons_and_combat
+// @decomp va=0x140a7e170 symbol=ConvexPolyCopyFromGeom_140A7E170 status=cleaned name=ConvexPolyCopyFromGeom subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ConvexPolyCopyFromGeom_140A7E170(
     ConvexPolyView* copy, const volatile ConvexGeometryData* geometry)
 {
@@ -78,7 +79,7 @@ static GeometryAllocator* g_geometryAllocator;
 
 extern "C" GeometryAllocator* CreateGlobalMemAlloc();
 
-// @decomp va=0x140a7ef50 symbol=ConvexPolyReleaseVertices_140A7EF50 status=matched name=sub_140a7ef50 subsys=weapons_and_combat
+// @decomp va=0x140a7ef50 symbol=ConvexPolyReleaseVertices_140A7EF50 status=cleaned name=ConvexPolyReleaseVertices subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ConvexPolyReleaseVertices_140A7EF50(ConvexPolyView* view)
 {
     if (const void* vertices = view->vertices)
@@ -109,7 +110,7 @@ struct GeometryWorkspace
 };
 }
 
-// @decomp va=0x140a7fe70 symbol=SetGeometryWorkspaceStorage_140A7FE70 status=matched name=sub_140a7fe70 subsys=weapons_and_combat
+// @decomp va=0x140a7fe70 symbol=SetGeometryWorkspaceStorage_140A7FE70 status=cleaned name=SetGeometryWorkspaceStorage subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetGeometryWorkspaceStorage_140A7FE70(
     GeometryWorkspace* workspace, const void* storage, void*, s32 capacity)
 {
@@ -148,7 +149,7 @@ struct GeometryOperation
 extern "C" void ProcessConvexViews_140A77FA0(
     GeometryOperation* operation, ConvexPolyView* current, ConvexScratch* input);
 
-// @decomp va=0x140a912a0 symbol=ProcessConvexGeometry_140A912A0 status=matched name=sub_140a912a0 subsys=weapons_and_combat
+// @decomp va=0x140a912a0 symbol=ProcessConvexGeometry_140A912A0 status=cleaned name=ProcessConvexGeometry subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ProcessConvexGeometry_140A912A0(
     GeometryOperation* operation, const volatile ConvexGeometryData* geometry)
 {

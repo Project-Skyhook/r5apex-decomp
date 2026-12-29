@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InitModelAttachments.
+// ---------------------------------------------------------------------------
+
 namespace ClientAttachments
 {
 struct Renderable;
@@ -42,7 +46,7 @@ static_assert(sizeof(ModelAttachments) == 0x1ac8, "Model attachment layout");
 extern "C" ModelAttachments* g_Attachments_16570C5C0;
 extern "C" void LockStudioHdr_1407CA870(Entity*);
 
-// @decomp va=0x1407beb30 symbol=InitModelAttachments_1407BEB30 status=matched name=sub_1407beb30 subsys=client_entities
+// @decomp va=0x1407beb30 symbol=InitModelAttachments_1407BEB30 status=cleaned name=InitModelAttachments subsys=client_entities
 extern "C" DECOMP_NOINLINE void InitModelAttachments_1407BEB30(Entity* self)
 {
     if (!self->studioHdr && self->renderable.methods->model(&self->renderable))

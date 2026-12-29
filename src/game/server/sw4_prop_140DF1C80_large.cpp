@@ -1,3 +1,4 @@
+// Server construct prop.
 // @decomp-flags /volatile:ms /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -77,7 +78,7 @@ static FORCEINLINE void Dirty(Prop* prop)
 }
 using namespace ServerProp;
 
-// @decomp va=0x140df1c80 symbol=ConstructProp_140DF1C80 status=matched name=sub_140df1c80 subsys=server_and_world
+// @decomp va=0x140df1c80 symbol=ConstructProp_140DF1C80 status=cleaned name=ConstructProp subsys=server_and_world
 extern "C" DECOMP_NOINLINE Prop* ConstructProp_140DF1C80(Prop* prop)
 {
     Construct_140CC4A10(prop);

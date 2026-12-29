@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine networksystem: PointInCone implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -10,7 +11,7 @@ struct Vec3
 };
 }
 
-// @decomp va=0x1403190e0 symbol=PointInCone_1403190E0 status=matched name=sub_1403190e0 subsys=network
+// @decomp va=0x1403190e0 symbol=PointInCone_1403190E0 status=cleaned name=PointInCone subsys=network
 extern "C" DECOMP_NOINLINE bool PointInCone_1403190E0(
     const Vec3* point, const Vec3* origin, const Vec3* axis, float cosine, float height)
 {

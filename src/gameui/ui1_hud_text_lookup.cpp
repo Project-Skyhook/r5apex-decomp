@@ -1,3 +1,4 @@
+// Source Engine gameui: HudElement_GetTextBuffer implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -25,7 +26,7 @@ struct HudElement
 extern "C" void UtlBuffer_Grow_1401C8320(TextBuffer*, s64);
 }
 
-// @decomp va=0x14097e0b0 symbol=HudElement_GetTextBuffer_14097E0B0 status=matched name=sub_14097e0b0 subsys=hud_and_rui
+// @decomp va=0x14097e0b0 symbol=HudElement_GetTextBuffer_14097E0B0 status=cleaned name=HudElement_GetTextBuffer subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE const char* HudElement_GetTextBuffer_14097E0B0(HudElement* element)
 {
     auto& text = element->panel->text;

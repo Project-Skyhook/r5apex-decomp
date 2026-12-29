@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CMessageCharsPanel::vfunc_240 (MessageCharsPanel_GetTextSize).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct MessagePanel
@@ -45,7 +49,7 @@ extern "C" Surface* g_TextSurface_14D40B360;
 extern "C" Surface* g_Surface_14D40B3B0;
 }
 
-// @decomp va=0x14074e5d0 symbol=MessageCharsPanel_GetTextSize_14074E5D0 status=matched name=CMessageCharsPanel::vfunc_240 subsys=client_entities
+// @decomp va=0x14074e5d0 symbol=MessageCharsPanel_GetTextSize_14074E5D0 status=cleaned name=CMessageCharsPanel::vfunc_240 subsys=client_entities
 extern "C" DECOMP_NOINLINE void MessageCharsPanel_GetTextSize_14074E5D0(MessagePanel* panel, unsigned font, int& width, int& height, const wchar_t* text)
 {
     if (!font)

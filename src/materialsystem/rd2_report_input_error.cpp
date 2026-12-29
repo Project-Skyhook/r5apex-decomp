@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Source Engine materialsystem: ReportInputError implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -18,7 +19,7 @@ extern "C" void RSONLogWarning_1401EAF50(int, const char*, ...);
 extern "C" byte g_WarnEnabled_14D403A2B;
 }
 
-// @decomp va=0x140445c90 symbol=ReportInputError_140445C90 status=matched name=sub_140445c90 subsys=rendering
+// @decomp va=0x140445c90 symbol=ReportInputError_140445C90 status=cleaned name=ReportInputError subsys=rendering
 extern "C" DECOMP_NOINLINE bool ReportInputError_140445C90(const Parser* parser, const u32* tokenOffset, const char* message)
 {
     const int cursor = parser->cursor;

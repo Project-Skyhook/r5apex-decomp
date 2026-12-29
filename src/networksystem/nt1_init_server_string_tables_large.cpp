@@ -1,3 +1,4 @@
+// Source Engine networksystem: InitializeServerStringTables implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -38,7 +39,7 @@ extern "C" StringTable* g_ServerQueryInfoTable_16073AEE0;
 extern "C" int Format_14047CBE0(char*, int, const char*, ...);
 }
 
-// @decomp va=0x140313650 symbol=InitializeServerStringTables_140313650 status=matched name=sub_140313650 subsys=network
+// @decomp va=0x140313650 symbol=InitializeServerStringTables_140313650 status=cleaned name=InitializeServerStringTables subsys=network
 extern "C" DECOMP_NOINLINE void InitializeServerStringTables_140313650(u64 scratchStorage)
 {
     auto* tables = g_ServerStringTables_16073AEC0;

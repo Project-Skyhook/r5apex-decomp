@@ -1,3 +1,4 @@
+// Server get ent array by script name.
 // @decomp-ltcg
 #include "vscript/script_instance.h"
 
@@ -71,7 +72,7 @@ static FORCEINLINE void Append(VM* vm, u8* entity)
 }
 using namespace ScriptNames;
 
-// @decomp va=0x140e46620 symbol=GetEntArrayByScriptName_140E46620 status=matched name=sub_140e46620 subsys=server_and_world
+// @decomp va=0x140e46620 symbol=GetEntArrayByScriptName_140E46620 status=cleaned name=GetEntArrayByScriptName subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetEntArrayByScriptName_140E46620(VM* vm)
 {
     auto name = Name(vm, 1);

@@ -1,3 +1,4 @@
+// Server init script signature.
 #include "tier0/platform.h"
 
 namespace ScriptSignature
@@ -43,7 +44,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 
 using namespace ScriptSignature;
 
-// @decomp va=0x140e5ecb0 symbol=InitScriptSignature_140E5ECB0 status=matched name=sub_140e5ecb0 subsys=server_and_world
+// @decomp va=0x140e5ecb0 symbol=InitScriptSignature_140E5ECB0 status=cleaned name=InitScriptSignature subsys=server_and_world
 extern "C" DECOMP_NOINLINE void InitScriptSignature_140E5ECB0(Entry* entry)
 {
     entry->type = 0;

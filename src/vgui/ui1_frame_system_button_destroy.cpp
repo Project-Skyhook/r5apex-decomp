@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::FrameSystemButton::DeleteFrameSystemButton implementation.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -33,7 +34,7 @@ extern "C" void DestroyButton_1404979A0(void*);
 extern "C" void Delete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x1404a3a60 symbol=DeleteFrameSystemButton_1404A3A60 status=matched name=vgui::FrameSystemButton::vfunc_37 subsys=vgui_and_input
+// @decomp va=0x1404a3a60 symbol=DeleteFrameSystemButton_1404A3A60 status=cleaned name=vgui::FrameSystemButton::DeleteFrameSystemButton subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE FrameSystemButton* DeleteFrameSystemButton_1404A3A60(FrameSystemButton* button, unsigned flags)
 {
     button->images[1].Clear();

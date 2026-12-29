@@ -1,11 +1,15 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetUiValue.
+// ---------------------------------------------------------------------------
+
 namespace ClientUiValue
 {
 using namespace ScriptBinding;
 extern "C" Value g_UiValue_14D46CDE0;
 
-// @decomp va=0x1407a73a0 symbol=GetUiValue_1407A73A0 status=matched name=sub_1407a73a0 subsys=client_entities
+// @decomp va=0x1407a73a0 symbol=GetUiValue_1407A73A0 status=cleaned name=GetUiValue subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetUiValue_1407A73A0(VM* vm)
 {
     Value value = g_UiValue_14D46CDE0;

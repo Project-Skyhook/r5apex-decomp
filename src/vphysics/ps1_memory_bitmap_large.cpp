@@ -1,3 +1,4 @@
+// Source Engine vphysics: vgui::MemoryBitmap::vfunc_0 (PaintMemoryBitmap) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -156,7 +157,7 @@ static FORCEINLINE void Paint(int x, int y, int x1, int y1)
 }
 }
 
-// @decomp va=0x14054cc50 symbol=PaintMemoryBitmap_14054CC50 status=matched name=vgui::MemoryBitmap::vfunc_0 subsys=physics
+// @decomp va=0x14054cc50 symbol=PaintMemoryBitmap_14054CC50 status=cleaned name=vgui::MemoryBitmap::vfunc_0 subsys=physics
 extern "C" DECOMP_NOINLINE void PaintMemoryBitmap_14054CC50(Bitmap* bitmap)
 {
     if (!bitmap->valid)

@@ -1,3 +1,4 @@
+// Source Engine materialsystem: FreeValue implementation.
 #include "tier0/platform.h"
 
 #include <intrin.h>
@@ -42,7 +43,7 @@ static FORCEINLINE void Release(char* string)
 }
 extern "C" void FreeNodes_1404447E0(Node*&, Allocator*);
 
-// @decomp va=0x140444890 symbol=FreeValue_140444890 status=matched name=sub_140444890 subsys=rendering
+// @decomp va=0x140444890 symbol=FreeValue_140444890 status=cleaned name=FreeValue subsys=rendering
 extern "C" DECOMP_NOINLINE void FreeValue_140444890(Value* value, Allocator* allocator)
 {
     if (value->type & 0x1000)

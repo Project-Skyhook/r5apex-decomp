@@ -1,3 +1,4 @@
+// Source Engine materialsystem: ResetAndReleaseRenderTargets implementation.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -40,7 +41,7 @@ extern "C" const int g_ReleaseTargetIds_14135DF90[6];
 extern "C" MaterialTree g_MaterialTree_141986B60;
 }
 
-// @decomp va=0x1403e4ee0 symbol=ResetAndReleaseRenderTargets_1403E4EE0 status=matched name=sub_1403e4ee0 subsys=rendering
+// @decomp va=0x1403e4ee0 symbol=ResetAndReleaseRenderTargets_1403E4EE0 status=cleaned name=ResetAndReleaseRenderTargets subsys=rendering
 extern "C" DECOMP_NOINLINE void ResetAndReleaseRenderTargets_1403E4EE0()
 {
     for (int id : g_ResetTargetIds_14135DF70)

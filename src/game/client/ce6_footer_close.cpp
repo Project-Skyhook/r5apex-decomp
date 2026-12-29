@@ -1,3 +1,7 @@
+// ---------------------------------------------------------------------------
+// Source Engine client entities: BaseModUI::CBaseModFooterPanel::vfunc_110 (FooterPanel_OnClose).
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Panel;
 struct Flyout;
@@ -65,7 +69,7 @@ extern "C" void CloseFlyout_14093BD40(Flyout*, Panel*);
 extern "C" int GetMode_14092B210(void*);
 extern "C" void Panel_OnClose_1404A7610(Panel*, int);
 
-// @decomp va=0x14093fb00 symbol=FooterPanel_OnClose status=matched name=BaseModUI::CBaseModFooterPanel::vfunc_110 subsys=client_entities
+// @decomp va=0x14093fb00 symbol=FooterPanel_OnClose status=cleaned name=BaseModUI::CBaseModFooterPanel::vfunc_110 subsys=client_entities
 extern "C" void FooterPanel_OnClose(Panel* panel, int reason) {
     g_InputContext_1422D0710.methods->SetCapture(&g_InputContext_1422D0710, nullptr);
     if (panel->footerText) {

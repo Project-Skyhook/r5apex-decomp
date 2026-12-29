@@ -1,3 +1,4 @@
+// Source Engine engine: Sys_OutOfMemory implementation.
 #include "tier0/platform.h"
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -40,7 +41,7 @@ extern "C"
 }
 }
 
-// @decomp va=0x14045ea30 symbol=Sys_OutOfMemory status=matched name=sub_14045ea30 subsys=engine_core
+// @decomp va=0x14045ea30 symbol=Sys_OutOfMemory status=cleaned name=Sys_OutOfMemory subsys=engine_core
 extern "C" DECOMP_NOINLINE void Sys_OutOfMemory(size_t size, const char* info)
 {
     void* reserve = g_EmergencyMemory_167EDD918;

@@ -1,3 +1,4 @@
+// Server AI translate NPC schedule.
 #include "tier0/platform.h"
 
 namespace
@@ -15,7 +16,7 @@ struct NPC
 };
 }
 
-// @decomp va=0x140ef8e10 symbol=TranslateNPCSchedule status=matched name=shared_vfunc_ef8e10 subsys=ai_and_nav
+// @decomp va=0x140ef8e10 symbol=TranslateNPCSchedule status=cleaned name=TranslateNPCSchedule subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int TranslateNPCSchedule(NPC* self, int schedule)
 {
     switch (schedule)

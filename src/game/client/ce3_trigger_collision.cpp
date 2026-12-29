@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_TriggerCylinderHeavy::vfunc_92, C_TriggerPlayerMovement::vfunc_92, and 3 more.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct CollisionProperty
@@ -57,7 +61,7 @@ static DECOMP_FORCEINLINE void SetCollisionGroup(CollisionProperty* collision)
 }
 }
 
-// @decomp va=0x1406d7810 symbol=InitCylinderHeavyCollision status=matched name=C_TriggerCylinderHeavy::vfunc_92 subsys=client_entities
+// @decomp va=0x1406d7810 symbol=InitCylinderHeavyCollision status=cleaned name=C_TriggerCylinderHeavy::vfunc_92 subsys=client_entities
 extern "C" DECOMP_NOINLINE void InitCylinderHeavyCollision(Trigger* trigger)
 {
     if (!trigger->clientCollision)
@@ -65,7 +69,7 @@ extern "C" DECOMP_NOINLINE void InitCylinderHeavyCollision(Trigger* trigger)
     SetCollisionGroup<10>(&trigger->collision);
 }
 
-// @decomp va=0x1406d8ad0 symbol=InitPlayerMovementCollision status=matched name=C_TriggerPlayerMovement::vfunc_92 subsys=client_entities
+// @decomp va=0x1406d8ad0 symbol=InitPlayerMovementCollision status=cleaned name=C_TriggerPlayerMovement::vfunc_92 subsys=client_entities
 extern "C" DECOMP_NOINLINE void InitPlayerMovementCollision(Trigger* trigger)
 {
     if (!trigger->clientCollision)
@@ -73,13 +77,13 @@ extern "C" DECOMP_NOINLINE void InitPlayerMovementCollision(Trigger* trigger)
     SetCollisionGroup<2>(&trigger->collision);
 }
 
-// @decomp va=0x1406d8c30 symbol=InitClientTriggerCollision status=matched name=C_TriggerMultipleClientSide::vfunc_92 subsys=client_entities
+// @decomp va=0x1406d8c30 symbol=InitClientTriggerCollision status=cleaned name=C_TriggerMultipleClientSide::vfunc_92 subsys=client_entities
 extern "C" DECOMP_NOINLINE void InitClientTriggerCollision(Trigger* trigger)
 {
     SetCollisionGroup<2>(&trigger->collision);
 }
 
-// @decomp va=0x1406d8d70 symbol=InitNoZiplineCollision status=matched name=C_TriggerNoZipline::vfunc_92 subsys=client_entities
+// @decomp va=0x1406d8d70 symbol=InitNoZiplineCollision status=cleaned name=C_TriggerNoZipline::vfunc_92 subsys=client_entities
 extern "C" DECOMP_NOINLINE void InitNoZiplineCollision(Trigger* trigger)
 {
     if (!trigger->clientCollision)
@@ -88,7 +92,7 @@ extern "C" DECOMP_NOINLINE void InitNoZiplineCollision(Trigger* trigger)
 }
 
 
-// @decomp va=0x1406d6ea0 symbol=GetCylinderTriggerPlayer status=matched name=C_TriggerCylinderHeavy::vfunc_125 subsys=client_entities
+// @decomp va=0x1406d6ea0 symbol=GetCylinderTriggerPlayer status=cleaned name=C_TriggerCylinderHeavy::vfunc_125 subsys=client_entities
 extern "C" DECOMP_NOINLINE Entity* GetCylinderTriggerPlayer(Trigger*)
 {
     const u32 handle = g_LocalPlayer_141732B04.raw;

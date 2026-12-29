@@ -1,3 +1,4 @@
+// Server CPlayer player take damage alive.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include <intrin.h>
@@ -67,7 +68,7 @@ extern int TakeDamage_140CDB260(Player*, const Damage&);
 }
 using namespace DamageTaken;
 
-// @decomp va=0x140dbab50 symbol=PlayerTakeDamageAlive status=matched name=CPlayer::vfunc_352 subsys=server_and_world
+// @decomp va=0x140dbab50 symbol=PlayerTakeDamageAlive status=cleaned name=CPlayer::vfunc_352 subsys=server_and_world
 extern "C" int PlayerTakeDamageAlive(Player* self, const Damage& info)
 {
     self->damageBits |= info.type;

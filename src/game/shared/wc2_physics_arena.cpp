@@ -1,3 +1,4 @@
+// Source Engine game/shared: AllocatePhysicsArena implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -42,7 +43,7 @@ static FORCEINLINE void AlignArenaBlock(ArenaBlock* block)
     block->used = static_cast<s32>(((padded + base) & ~u32{15}) - base);
 }
 
-// @decomp va=0x140a8cd80 symbol=AllocatePhysicsArena_140A8CD80 status=matched name=sub_140a8cd80 subsys=weapons_and_combat
+// @decomp va=0x140a8cd80 symbol=AllocatePhysicsArena_140A8CD80 status=cleaned name=AllocatePhysicsArena subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* AllocatePhysicsArena_140A8CD80(PhysicsArena* arena, s32 bytes)
 {
     if (!arena->first)

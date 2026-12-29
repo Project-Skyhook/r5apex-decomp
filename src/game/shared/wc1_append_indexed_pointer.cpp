@@ -1,3 +1,4 @@
+// Source Engine game/shared: ScriptMenu::AppendIndexedPointer implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ struct RecordIndex
 extern "C" void GrowPointerArray_14029F440(PointerArray*);
 }
 
-// @decomp va=0x140a24870 symbol=AppendIndexedPointer_140A24870 status=matched name=ScriptMenu::vfunc_236 subsys=weapons_and_combat
+// @decomp va=0x140a24870 symbol=AppendIndexedPointer_140A24870 status=cleaned name=ScriptMenu::AppendIndexedPointer subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void AppendIndexedPointer_140A24870(RecordIndex* owner, u16 index, void* value)
 {
     PointerArray* pointers = owner->records[index].pointers;

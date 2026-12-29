@@ -1,3 +1,4 @@
+// Server send init dt base animating overlay.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -171,7 +172,7 @@ extern "C" Table SendTable_14239FCD0;
 }
 using namespace Send_DT_BaseAnimatingOverlay;
 
-// @decomp va=0x140cccea0 symbol=SendInit_DT_BaseAnimatingOverlay status=matched name=sub_140cccea0 subsys=server_and_world
+// @decomp va=0x140cccea0 symbol=SendInit_DT_BaseAnimatingOverlay status=cleaned name=SendInit_DT_BaseAnimatingOverlay subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_BaseAnimatingOverlay()
 {
     static Property props[] = {

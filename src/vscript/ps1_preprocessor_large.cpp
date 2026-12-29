@@ -1,3 +1,4 @@
+// Source Engine vscript: SQLexer::ReadPreprocessorKeyword implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -44,7 +45,7 @@ static FORCEINLINE bool Consume(Lexer* lexer, char c)
 }
 }
 
-// @decomp va=0x14108d780 symbol=ReadKeyword_14108D780 status=matched name=SQLexer::ReadPreprocessorKeyword subsys=squirrel_vm
+// @decomp va=0x14108d780 symbol=ReadKeyword_14108D780 status=cleaned name=SQLexer::ReadPreprocessorKeyword subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE int ReadKeyword_14108D780(Lexer* lexer)
 {
     if (lexer->current == 'i')

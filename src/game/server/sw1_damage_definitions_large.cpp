@@ -1,3 +1,4 @@
+// Server read damage definition.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -83,7 +84,7 @@ static FORCEINLINE int ExplosionFlag(const char* name)
 }
 using namespace DamageDefinitions;
 
-// @decomp va=0x140c38710 symbol=ReadDamageDefinition_140C38710 status=matched name=sub_140c38710 subsys=server_and_world
+// @decomp va=0x140c38710 symbol=ReadDamageDefinition_140C38710 status=cleaned name=ReadDamageDefinition subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ReadDamageDefinition_140C38710(KeyValues* data)
 {
     DamageDef& def = g_defs_165C4D0E0[NewDefinition_140C7CDC0()];

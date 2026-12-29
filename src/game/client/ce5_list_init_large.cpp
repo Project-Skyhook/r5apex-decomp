@@ -2,6 +2,10 @@
 #include <intrin.h>
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InitClientObject.
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Node {
     void* object;
@@ -118,7 +122,7 @@ static FORCEINLINE void Attach(ClientObject* self)
     list.nodes[index].object = self;
 }
 
-// @decomp va=0x140801f70 symbol=InitClientObject_140801F70 status=matched name=sub_140801f70 subsys=client_entities
+// @decomp va=0x140801f70 symbol=InitClientObject_140801F70 status=cleaned name=InitClientObject subsys=client_entities
 extern "C" DECOMP_NOINLINE ClientObject* InitClientObject_140801F70(ClientObject* self)
 {
     self->methods = g_ClientTable_141445B48;

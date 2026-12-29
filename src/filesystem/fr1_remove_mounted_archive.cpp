@@ -1,3 +1,4 @@
+// Source Engine filesystem: RemoveMountedArchive implementation.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -80,7 +81,7 @@ extern "C" char* NormalizeCase_1411C1878(char*);
 extern "C" void DestroyArchive_1403946C0(Archive*);
 extern "C" void FreeArchive_14117FCF0(Archive*, size_t);
 
-// @decomp va=0x14037fc20 symbol=RemoveMountedArchive_14037FC20 status=matched name=sub_14037fc20 subsys=files_and_rpak
+// @decomp va=0x14037fc20 symbol=RemoveMountedArchive_14037FC20 status=cleaned name=RemoveMountedArchive subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void RemoveMountedArchive_14037FC20(FileSystem* fs, const char* file)
 {
     char path[260];

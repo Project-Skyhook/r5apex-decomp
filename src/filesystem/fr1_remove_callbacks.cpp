@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::vfunc_56 (FileSystem_RemoveCallback) and CBaseFileSystem::vfunc_54 (FileSystem_RemoveCallback) implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -49,13 +50,13 @@ found:
 }
 }
 
-// @decomp va=0x14038c380 symbol=FileSystem_RemoveCallback_14038C380 status=matched name=CBaseFileSystem::vfunc_56 subsys=files_and_rpak
+// @decomp va=0x14038c380 symbol=FileSystem_RemoveCallback_14038C380 status=cleaned name=CBaseFileSystem::vfunc_56 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void FileSystem_RemoveCallback_14038C380(FileSystemCallbacks* fs, Callback callback)
 {
     RemoveCallback(fs->second, callback);
 }
 
-// @decomp va=0x14038c5b0 symbol=FileSystem_RemoveCallback_14038C5B0 status=matched name=CBaseFileSystem::vfunc_54 subsys=files_and_rpak
+// @decomp va=0x14038c5b0 symbol=FileSystem_RemoveCallback_14038C5B0 status=cleaned name=CBaseFileSystem::vfunc_54 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void FileSystem_RemoveCallback_14038C5B0(FileSystemCallbacks* fs, Callback callback)
 {
     RemoveCallback(fs->first, callback);

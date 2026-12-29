@@ -1,3 +1,4 @@
+// Source Engine materialsystem: TexAlloc implementation.
 #include "tier0/platform.h"
 #include <cstring>
 #include <emmintrin.h>
@@ -71,7 +72,7 @@ FORCEINLINE void* operator new[](size_t bytes, TextureHandleAllocation) noexcept
     return reinterpret_cast<void* (*)(Allocator*, size_t)>(allocator->methods[1])(allocator, bytes);
 }
 
-// @decomp va=0x1403d5a10 symbol=TexAlloc_1403D5A10 status=matched name=sub_1403d5a10 subsys=rendering
+// @decomp va=0x1403d5a10 symbol=TexAlloc_1403D5A10 status=cleaned name=TexAlloc subsys=rendering
 extern "C" DECOMP_NOINLINE void TexAlloc_1403D5A10(Texture* texture, int width, int height, int depth, int mips,
     int format, u32 flags, u32 handleCount)
 {

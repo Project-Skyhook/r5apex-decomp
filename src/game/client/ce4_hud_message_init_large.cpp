@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CHudMessage::VidInit.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Texture
@@ -54,7 +58,7 @@ static FORCEINLINE void* GetIcon(const char* name)
 }
 }
 
-// @decomp va=0x140725d20 symbol=HudMessage_VidInit_140725D20 status=matched name=CHudMessage::VidInit subsys=client_entities
+// @decomp va=0x140725d20 symbol=HudMessage_VidInit_140725D20 status=cleaned name=CHudMessage::VidInit subsys=client_entities
 extern "C" DECOMP_NOINLINE void HudMessage_VidInit_140725D20(HudMessage* hud)
 {
     hud->titleHalf = GetIcon("title_half");

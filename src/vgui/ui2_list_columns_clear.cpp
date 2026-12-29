@@ -1,3 +1,4 @@
+// Source Engine vgui: ClearColumns implementation.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -17,7 +18,7 @@ struct Columns
 };
 }
 
-// @decomp va=0x1404ec190 symbol=ClearColumns_1404EC190 status=matched name=sub_1404ec190 subsys=vgui_and_input
+// @decomp va=0x1404ec190 symbol=ClearColumns_1404EC190 status=cleaned name=ClearColumns subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ClearColumns_1404EC190(Columns* columns)
 {
     for (int index = columns->count - 1; index >= 0; --index)

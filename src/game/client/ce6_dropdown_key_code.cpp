@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: BaseModUI::DropDownMenu::vfunc_128 (Dropdown_OnKeyCode).
+// ---------------------------------------------------------------------------
+
 namespace {
 struct GameUI {
     byte pad000[0x34c];
@@ -40,7 +44,7 @@ static FORCEINLINE int BaseKeyCode(int code, int joystick) {
 }
 }
 
-// @decomp va=0x14093b3c0 symbol=Dropdown_OnKeyCode status=matched name=BaseModUI::DropDownMenu::vfunc_128 subsys=client_entities
+// @decomp va=0x14093b3c0 symbol=Dropdown_OnKeyCode status=cleaned name=BaseModUI::DropDownMenu::vfunc_128 subsys=client_entities
 extern "C" void Dropdown_OnKeyCode(Dropdown* panel, int code) {
     const int joystick = code - 115;
     const int inputSlot = InputSlot(code, joystick);

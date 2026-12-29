@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: CreateWeapon implementation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -56,7 +57,7 @@ static FORCEINLINE void SetInt(byte* self, size_t offset, int value)
     }
 }
 
-// @decomp va=0x140feaff0 symbol=CreateWeapon_140FEAFF0 status=matched name=sub_140feaff0 subsys=weapons_and_combat
+// @decomp va=0x140feaff0 symbol=CreateWeapon_140FEAFF0 status=cleaned name=CreateWeapon subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE byte* CreateWeapon_140FEAFF0(const char* name, int index,
     const Vector* origin, const Vector* angles, byte* owner, bool first, bool second)
 {

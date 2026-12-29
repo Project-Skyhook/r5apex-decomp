@@ -1,4 +1,5 @@
 // @decomp-flags /GA
+// Source Engine game/shared: SendInit_DT_ZiplinePhysicsExlusive implementation.
 #include "tier0/platform.h"
 
 namespace Send_DT_ZiplinePhysicsExlusive
@@ -152,7 +153,7 @@ extern "C" Table SendTable_1427C8520;
 }
 using namespace Send_DT_ZiplinePhysicsExlusive;
 
-// @decomp va=0x140fcce80 symbol=SendInit_DT_ZiplinePhysicsExlusive status=matched name=sub_140fcce80 subsys=weapons_and_combat
+// @decomp va=0x140fcce80 symbol=SendInit_DT_ZiplinePhysicsExlusive status=cleaned name=SendInit_DT_ZiplinePhysicsExlusive subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE int SendInit_DT_ZiplinePhysicsExlusive()
 {
     static Property props[] = {

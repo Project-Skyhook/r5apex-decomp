@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DestroyBrush.
+// ---------------------------------------------------------------------------
+
 namespace BrushCleanup
 {
 struct Allocator
@@ -89,7 +93,7 @@ extern "C"
     void DestroyBase_140616890(Entity*);
 }
 
-// @decomp va=0x14063b880 symbol=DestroyBrush_14063B880 status=matched name=sub_14063b880 subsys=client_entities
+// @decomp va=0x14063b880 symbol=DestroyBrush_14063B880 status=cleaned name=DestroyBrush subsys=client_entities
 extern "C" void DestroyBrush_14063B880(Entity *self)
 {
     self->slots[0] = g_Base_1413D0650;

@@ -1,3 +1,4 @@
+// Server AI select by state.
 #include "tier0/platform.h"
 
 namespace
@@ -57,7 +58,7 @@ static FORCEINLINE bool HasTarget(unsigned handle)
     return entry.serial == serial && entry.entity;
 }
 
-// @decomp va=0x140edc5b0 symbol=SelectByState_140EDC5B0 status=matched name=shared_vfunc_edc5b0 subsys=ai_and_nav
+// @decomp va=0x140edc5b0 symbol=SelectByState_140EDC5B0 status=cleaned name=SelectByState subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectByState_140EDC5B0(NPC* self)
 {
     if (static_cast<byte>(self->conditions >> 26) & 1)

@@ -1,3 +1,4 @@
+// Server ammo pool set capacity.
 #include <intrin.h>
 namespace PlayerAmmo
 {
@@ -24,7 +25,7 @@ extern void Warning_1408DDB70(const char*, ...);
 }
 using namespace PlayerAmmo;
 
-// @decomp va=0x140dc58c0 symbol=AmmoPool_SetCapacity status=matched name=sub_140dc58c0 subsys=server_and_world
+// @decomp va=0x140dc58c0 symbol=AmmoPool_SetCapacity status=cleaned name=AmmoPool_SetCapacity subsys=server_and_world
 extern "C" void AmmoPool_SetCapacity(Player* self, int capacity)
 {
     if (capacity < 0)

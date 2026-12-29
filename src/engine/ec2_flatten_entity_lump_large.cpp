@@ -1,3 +1,4 @@
+// Source Engine engine: MapEntityLump_Flatten implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -44,7 +45,7 @@ static FORCEINLINE Allocator* GetAllocator()
 }
 }
 
-// @decomp va=0x1402222d0 symbol=FlattenMapEntityLump_1402222D0 status=matched name=MapEntityLump_Flatten subsys=engine_core
+// @decomp va=0x1402222d0 symbol=FlattenMapEntityLump_1402222D0 status=cleaned name=MapEntityLump_Flatten subsys=engine_core
 extern "C" DECOMP_NOINLINE void FlattenMapEntityLump_1402222D0(EntityLump* lump)
 {
     if (lump->isFlat)

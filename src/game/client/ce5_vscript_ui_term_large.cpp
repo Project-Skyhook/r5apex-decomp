@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: VScriptUITerm.
+// ---------------------------------------------------------------------------
+
 namespace ClientUiShutdown
 {
 struct Allocator;
@@ -75,7 +79,7 @@ extern "C" byte g_Callbacks_14171FF30[];
 extern "C" int g_State_14D4D96B8[];
 extern "C" void* g_Ui_14D423B18;
 
-// @decomp va=0x1407a0b90 symbol=VScriptUITerm_1407A0B90 status=matched name=VScriptUITerm subsys=client_entities
+// @decomp va=0x1407a0b90 symbol=VScriptUITerm_1407A0B90 status=cleaned name=VScriptUITerm subsys=client_entities
 extern "C" DECOMP_NOINLINE void VScriptUITerm_1407A0B90(bool notify)
 {
     if (!g_UiVM_14D4151F0)

@@ -1,3 +1,4 @@
+// Source Engine vgui: GraphPanel_Create implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -92,7 +93,7 @@ static bool g_AnimationsRegistered_1696CC7B8;
 static bool g_VariablesRegistered_1696CC7B9;
 }
 
-// @decomp va=0x1404a82f0 symbol=GraphPanel_Create_1404A82F0 status=matched name=sub_1404a82f0 subsys=vgui_and_input
+// @decomp va=0x1404a82f0 symbol=GraphPanel_Create_1404A82F0 status=cleaned name=GraphPanel_Create subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* GraphPanel_Create_1404A82F0()
 {
     if (!g_Allocator_14D40B538)

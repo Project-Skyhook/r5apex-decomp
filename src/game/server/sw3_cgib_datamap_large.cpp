@@ -1,3 +1,4 @@
+// Server CGib datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -78,7 +79,7 @@ extern "C" void Input_140D631C0();
 extern "C" void Input_140D633F0();
 extern "C" void Input_140D634C0();
 
-// @decomp va=0x140d62da0 symbol=GetGibDataMap status=matched name=sub_140d62da0 subsys=server_and_world
+// @decomp va=0x140d62da0 symbol=GetGibDataMap status=cleaned name=GetGibDataMap subsys=server_and_world
 extern "C" Map* GetGibDataMap(char* storage)
 {
     static Names names = { "CGib", 4, nullptr, 0, 0, 0 };

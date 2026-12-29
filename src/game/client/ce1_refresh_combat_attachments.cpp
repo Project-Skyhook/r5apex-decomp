@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: RefreshCombatAttachments.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Renderable
@@ -56,7 +60,7 @@ FORCEINLINE int Lookup(Renderable& renderable, const char* name)
 }
 }
 
-// @decomp va=0x1406026a0 symbol=RefreshCombatAttachments_1406026A0 status=matched name=shared_vfunc_6026a0 subsys=client_entities
+// @decomp va=0x1406026a0 symbol=RefreshCombatAttachments_1406026A0 status=cleaned name=RefreshCombatAttachments subsys=client_entities
 extern "C" DECOMP_NOINLINE void RefreshCombatAttachments_1406026A0(CombatEntity* entity)
 {
     OnModelChanged_1405FC7D0(entity);

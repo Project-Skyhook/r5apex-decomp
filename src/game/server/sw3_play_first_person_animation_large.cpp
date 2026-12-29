@@ -1,3 +1,4 @@
+// Server play first person animation.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 namespace FirstPerson
@@ -82,7 +83,7 @@ extern void Attach_140BF55E0(Player*, Player*);
 }
 using namespace FirstPerson;
 
-// @decomp va=0x140ddb4c0 symbol=PlayFirstPersonAnimation status=matched name=sub_140ddb4c0 subsys=server_and_world
+// @decomp va=0x140ddb4c0 symbol=PlayFirstPersonAnimation status=cleaned name=PlayFirstPersonAnimation subsys=server_and_world
 extern "C" void PlayFirstPersonAnimation(Player* self, const char* name)
 {
     Prepare_140BF1500(self);

@@ -1,4 +1,5 @@
 // @decomp-flags /volatile:iso
+// Source Engine game/shared: CEntityFactory::CreateZiplineEnd implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -30,7 +31,7 @@ extern void Construct_140CE3770(Entity*, bool);
 }
 using namespace ZiplineEndFactory;
 
-// @decomp va=0x140fdf1e0 symbol=CreateZiplineEnd_140FDF1E0 status=matched name=CEntityFactory::vfunc_0 subsys=weapons_and_combat
+// @decomp va=0x140fdf1e0 symbol=CreateZiplineEnd_140FDF1E0 status=cleaned name=CEntityFactory::CreateZiplineEnd subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CreateZiplineEnd_140FDF1E0(void*, const char* name)
 {
     if (!allocator_14D40B538)

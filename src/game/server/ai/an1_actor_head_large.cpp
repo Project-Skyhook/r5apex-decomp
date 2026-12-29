@@ -1,3 +1,4 @@
+// Server AI eye direction 3D.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -33,7 +34,7 @@ extern "C" Vector g_Zero_167215060;
 extern "C" float g_MinLength_163FEA524;
 }
 
-// @decomp va=0x140e83e90 symbol=EyeDirection3D_140E83E90 status=matched name=shared_vfunc_e83e90 subsys=ai_and_nav
+// @decomp va=0x140e83e90 symbol=EyeDirection3D_140E83E90 status=cleaned name=EyeDirection3D subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* EyeDirection3D_140E83E90(Actor* actor, Vector* out)
 {
     UpdateLatchedValues_140E830F0(actor);

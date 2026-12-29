@@ -1,3 +1,4 @@
+// Source Engine inputsystem: CInputWin32::vfunc_85 (DispatchKeyTyped) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -37,7 +38,7 @@ extern "C" KeyValues* InitKeyValueInt_140472FB0(KeyValues*, const char*, const c
 extern "C" void PostIMEMessage_14051FC50(Input*, KeyValues*);
 }
 
-// @decomp va=0x14051f9b0 symbol=DispatchKeyTyped_14051F9B0 status=matched name=CInputWin32::vfunc_85 subsys=vgui_and_input
+// @decomp va=0x14051f9b0 symbol=DispatchKeyTyped_14051F9B0 status=cleaned name=CInputWin32::vfunc_85 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void DispatchKeyTyped_14051F9B0(Input* input, u16 code)
 {
     int index = input->activeContext;

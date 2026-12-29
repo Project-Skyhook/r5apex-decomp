@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Source Engine codecs/miles: Miles_CloseChannel implementation.
 
 #include "vscript/script_numeric.h"
 
@@ -115,7 +116,7 @@ static FORCEINLINE void Unlink(Channel* channel)
 }
 }
 
-// @decomp va=0x14104b940 symbol=Miles_CloseChannel_14104B940 status=matched name=sub_14104b940 subsys=audio_and_miles
+// @decomp va=0x14104b940 symbol=Miles_CloseChannel_14104B940 status=cleaned name=Miles_CloseChannel subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_CloseChannel_14104B940(VM* vm, Mixer* mixer, Channel* channel)
 {
     if (channel->closing)

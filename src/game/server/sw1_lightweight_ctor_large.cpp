@@ -1,3 +1,4 @@
+// Server construct script mover lightweight.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -63,7 +64,7 @@ extern "C" void* g_doorMethods_1414F6620[];
 }
 using namespace LightweightMover;
 
-// @decomp va=0x140c1eec0 symbol=ConstructScriptMoverLightweight_140C1EEC0 status=matched name=sub_140c1eec0 subsys=server_and_world
+// @decomp va=0x140c1eec0 symbol=ConstructScriptMoverLightweight_140C1EEC0 status=cleaned name=ConstructScriptMoverLightweight subsys=server_and_world
 extern "C" DECOMP_NOINLINE ScriptMoverLightweight* ConstructScriptMoverLightweight_140C1EEC0(ScriptMoverLightweight* self)
 {
     ConstructScriptMover_140C21900(self);

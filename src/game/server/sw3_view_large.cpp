@@ -1,3 +1,4 @@
+// Server set server view and reset server view.
 namespace ServerView
 {
 struct Vector
@@ -36,7 +37,7 @@ extern void CalcOrigin_140D00790(Player*);
 }
 using namespace ServerView;
 
-// @decomp va=0x140db85c0 symbol=SetServerView status=matched name=sub_140db85c0 subsys=server_and_world
+// @decomp va=0x140db85c0 symbol=SetServerView status=cleaned name=SetServerView subsys=server_and_world
 extern "C" __declspec(noinline) void SetServerView(Player* self, const Vector& angles)
 {
     self->mode = 1;
@@ -54,7 +55,7 @@ extern "C" __declspec(noinline) void SetServerView(Player* self, const Vector& a
     }
 }
 
-// @decomp va=0x140db8b50 symbol=ResetServerView status=matched name=sub_140db8b50 subsys=server_and_world
+// @decomp va=0x140db8b50 symbol=ResetServerView status=cleaned name=ResetServerView subsys=server_and_world
 extern "C" void ResetServerView(Player* self)
 {
     if (static_cast<unsigned char>(self->flags >> 11) & 1)

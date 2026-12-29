@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClientModeShared::MoveInput.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClientMode
@@ -56,7 +60,7 @@ static FORCEINLINE bool Invoke(void* function, float x, float y)
 }
 }
 
-// @decomp va=0x1405cd890 symbol=MoveInput_1405CD890 status=matched name=ClientModeShared::MoveInput subsys=client_entities
+// @decomp va=0x1405cd890 symbol=MoveInput_1405CD890 status=cleaned name=ClientModeShared::MoveInput subsys=client_entities
 extern "C" DECOMP_NOINLINE bool MoveInput_1405CD890(ClientMode* mode, float x, float y)
 {
     if (mode->inputDepth > 0 && g_Depth_1647B57A0)

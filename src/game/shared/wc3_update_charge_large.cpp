@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: UpdateCharge implementation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -62,7 +63,7 @@ static DECOMP_NOINLINE bool GraceWindow_140FEAB90(byte* self)
     return false;
 }
 
-// @decomp va=0x141005120 symbol=UpdateCharge_141005120 status=matched name=sub_141005120 subsys=weapons_and_combat
+// @decomp va=0x141005120 symbol=UpdateCharge_141005120 status=cleaned name=UpdateCharge subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void UpdateCharge_141005120(byte* self)
 {
     if (UpdateAmmoRegen_14101D800(self) == -1 && Field<float>(self, 0x1548) > -1.f)

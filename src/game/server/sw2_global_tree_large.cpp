@@ -1,3 +1,4 @@
+// Server new global node.
 #include <intrin.h>
 
 namespace
@@ -110,7 +111,7 @@ static __forceinline void Grow(Tree& list)
 
 static Tree g_Tree_1423A3740 = { nullptr, nullptr, 0, 0, 0xffff, 0, 0xffff, 0xffff, nullptr };
 
-// @decomp va=0x140d28190 symbol=NewGlobalNode_140D28190 status=matched name=sub_140d28190 subsys=server_and_world
+// @decomp va=0x140d28190 symbol=NewGlobalNode_140D28190 status=cleaned name=NewGlobalNode subsys=server_and_world
 extern "C" Index NewGlobalNode_140D28190()
 {
     Tree* tree = &g_Tree_1423A3740;

@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::vfunc_57 (FileSystem_DispatchCallbacks) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -13,7 +14,7 @@ struct FileSystemCallbacks
 };
 }
 
-// @decomp va=0x14038c400 symbol=FileSystem_DispatchCallbacks_14038C400 status=matched name=CBaseFileSystem::vfunc_57 subsys=files_and_rpak
+// @decomp va=0x14038c400 symbol=FileSystem_DispatchCallbacks_14038C400 status=cleaned name=CBaseFileSystem::vfunc_57 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void FileSystem_DispatchCallbacks_14038C400(FileSystemCallbacks* fs, const void* context, const char* path)
 {
     for (int i = 0; i < fs->count; ++i)

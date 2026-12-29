@@ -1,3 +1,4 @@
+// Source Engine materialsystem: FindNode implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -66,7 +67,7 @@ static FORCEINLINE bool Search(const void* address, const Value* value, const un
     return false;
 }
 
-// @decomp va=0x140444b50 symbol=FindNode_140444B50 status=matched name=sub_140444b50 subsys=rendering
+// @decomp va=0x140444b50 symbol=FindNode_140444B50 status=cleaned name=FindNode subsys=rendering
 extern "C" DECOMP_NOINLINE bool FindNode_140444B50(const void* address, const Node* node, const unsigned*& location)
 {
     for (; node; node = node->next)

@@ -1,3 +1,4 @@
+// Source Engine engine: CMDLCache__GetHardwareData, CMDLCache__GetPhysicsGeometry, CMDLCache::GetModelReferenceData, and 2 more helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -69,7 +70,7 @@ struct ModelStamp
 extern "C" ModelStamp g_ModelStamps_1660AD180[];
 }
 
-// @decomp va=0x1401e72d0 symbol=GetModelHardwareData_1401E72D0 status=matched name=CMDLCache__GetHardwareData subsys=engine_core
+// @decomp va=0x1401e72d0 symbol=GetModelHardwareData_1401E72D0 status=cleaned name=CMDLCache__GetHardwareData subsys=engine_core
 extern "C" DECOMP_NOINLINE void* GetModelHardwareData_1401E72D0(void*, u16 handle)
 {
     EnterCriticalSection(&g_ModelCacheLock_14172E0C8);
@@ -87,7 +88,7 @@ extern "C" DECOMP_NOINLINE void* GetModelHardwareData_1401E72D0(void*, u16 handl
     return nullptr;
 }
 
-// @decomp va=0x1401e6590 symbol=GetModelPhysicsGeometry_1401E6590 status=matched name=CMDLCache__GetPhysicsGeometry subsys=engine_core
+// @decomp va=0x1401e6590 symbol=GetModelPhysicsGeometry_1401E6590 status=cleaned name=CMDLCache__GetPhysicsGeometry subsys=engine_core
 extern "C" DECOMP_NOINLINE void* GetModelPhysicsGeometry_1401E6590(void*, u16 handle)
 {
     if (handle != u16(-1))
@@ -101,7 +102,7 @@ extern "C" DECOMP_NOINLINE void* GetModelPhysicsGeometry_1401E6590(void*, u16 ha
     return nullptr;
 }
 
-// @decomp va=0x1401e7c90 symbol=GetModelReferenceData_1401E7C90 status=matched name=CMDLCache::vfunc_22 subsys=engine_core
+// @decomp va=0x1401e7c90 symbol=GetModelReferenceData_1401E7C90 status=cleaned name=CMDLCache::GetModelReferenceData subsys=engine_core
 extern "C" DECOMP_NOINLINE void* GetModelReferenceData_1401E7C90(void* cache, u16 handle)
 {
     void* data = PrepareModel_1401E7900(cache, handle, nullptr);
@@ -113,7 +114,7 @@ extern "C" DECOMP_NOINLINE void* GetModelReferenceData_1401E7C90(void* cache, u1
     return model->reference->data;
 }
 
-// @decomp va=0x1401e5d50 symbol=ReleaseModelStream_1401E5D50 status=matched name=CMDLCache::vfunc_41 subsys=engine_core
+// @decomp va=0x1401e5d50 symbol=ReleaseModelStream_1401E5D50 status=cleaned name=CMDLCache::ReleaseModelStream subsys=engine_core
 extern "C" DECOMP_NOINLINE void ReleaseModelStream_1401E5D50(void*, u16 handle)
 {
     if (g_ModelCacheReady_165C4D15B)
@@ -130,7 +131,7 @@ extern "C" DECOMP_NOINLINE void ReleaseModelStream_1401E5D50(void*, u16 handle)
     }
 }
 
-// @decomp va=0x1401e7200 symbol=CheckModelState_1401E7200 status=matched name=CMDLCache::vfunc_16 subsys=engine_core
+// @decomp va=0x1401e7200 symbol=CheckModelState_1401E7200 status=cleaned name=CMDLCache::CheckModelState subsys=engine_core
 extern "C" DECOMP_NOINLINE bool CheckModelState_1401E7200(void*, u16 handle)
 {
     EnterCriticalSection(&g_ModelCacheLock_14172E0C8);

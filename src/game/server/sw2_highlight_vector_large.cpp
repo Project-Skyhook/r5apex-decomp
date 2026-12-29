@@ -1,10 +1,11 @@
+// Server script get highlight.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 extern const char g_HighlightError_141433EF0[];
 
-// @decomp va=0x140d15fb0 symbol=Script_GetHighlight_140D15FB0 status=matched name=sub_140d15fb0 subsys=server_and_world
+// @decomp va=0x140d15fb0 symbol=Script_GetHighlight_140D15FB0 status=cleaned name=Script_GetHighlight subsys=server_and_world
 extern "C" DECOMP_NOINLINE int Script_GetHighlight_140D15FB0(VM* vm)
 {
     void* entity;

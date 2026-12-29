@@ -1,3 +1,4 @@
+// Server script read weapon, script read setting, script smooth vector, and related helpers.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -71,7 +72,7 @@ using namespace ServerQueryObject;
 
 extern "C" Variant* ReadWeapon_140C48310(Variant*, const char*);
 
-// @decomp va=0x140c82e90 symbol=ScriptReadWeapon_140C82E90 status=matched name=sub_140c82e90 subsys=server_and_world
+// @decomp va=0x140c82e90 symbol=ScriptReadWeapon_140C82E90 status=cleaned name=ScriptReadWeapon subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptReadWeapon_140C82E90(VM* vm)
 {
     Variant result;
@@ -80,7 +81,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadWeapon_140C82E90(VM* vm)
 
 extern "C" Variant* ReadSetting_140C47B00(Variant*, const char*, const char*);
 
-// @decomp va=0x140c83170 symbol=ScriptReadSetting_140C83170 status=matched name=sub_140c83170 subsys=server_and_world
+// @decomp va=0x140c83170 symbol=ScriptReadSetting_140C83170 status=cleaned name=ScriptReadSetting subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptReadSetting_140C83170(VM* vm)
 {
     Variant result;
@@ -89,7 +90,7 @@ extern "C" DECOMP_NOINLINE int ScriptReadSetting_140C83170(VM* vm)
 
 extern "C" Variant* SmoothVector_140C5C300(Variant*, const void*, const void*, const void*, float, float);
 
-// @decomp va=0x140c837b0 symbol=ScriptSmoothVector_140C837B0 status=matched name=sub_140c837b0 subsys=server_and_world
+// @decomp va=0x140c837b0 symbol=ScriptSmoothVector_140C837B0 status=cleaned name=ScriptSmoothVector subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptSmoothVector_140C837B0(VM* vm)
 {
     Variant result;
@@ -99,7 +100,7 @@ extern "C" DECOMP_NOINLINE int ScriptSmoothVector_140C837B0(VM* vm)
 
 extern "C" Variant* SmoothFloat_140C5BF90(Variant*, float, float, float, float, float);
 
-// @decomp va=0x140c838b0 symbol=ScriptSmoothFloat_140C838B0 status=matched name=sub_140c838b0 subsys=server_and_world
+// @decomp va=0x140c838b0 symbol=ScriptSmoothFloat_140C838B0 status=cleaned name=ScriptSmoothFloat subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptSmoothFloat_140C838B0(VM* vm)
 {
     Variant result;

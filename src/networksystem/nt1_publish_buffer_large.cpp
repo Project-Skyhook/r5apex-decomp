@@ -1,3 +1,4 @@
+// Source Engine networksystem: PublishBinaryBuffer and PublishTextBuffer implementations.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -64,13 +65,13 @@ FORCEINLINE void PublishBuffer(Request* request)
 }
 }
 
-// @decomp va=0x140340c90 symbol=PublishBinaryBuffer_140340C90 status=matched name=sub_140340c90 subsys=network
+// @decomp va=0x140340c90 symbol=PublishBinaryBuffer_140340C90 status=cleaned name=PublishBinaryBuffer subsys=network
 extern "C" DECOMP_NOINLINE void PublishBinaryBuffer_140340C90(Request* request)
 {
     PublishBuffer<false>(request);
 }
 
-// @decomp va=0x1403411c0 symbol=PublishTextBuffer_1403411C0 status=matched name=sub_1403411c0 subsys=network
+// @decomp va=0x1403411c0 symbol=PublishTextBuffer_1403411C0 status=cleaned name=PublishTextBuffer subsys=network
 extern "C" DECOMP_NOINLINE void PublishTextBuffer_1403411C0(Request* request)
 {
     PublishBuffer<true>(request);

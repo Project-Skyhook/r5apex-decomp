@@ -1,3 +1,4 @@
+// Source Engine filesystem: WaitForMount implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -18,7 +19,7 @@ extern "C" bool HelpWithJobs_14045BAC0(Predicate, Mount*, u64, u64);
 extern "C" void HelpWithJobsOrSleep_14045A1D0(Predicate, Mount*, u64, u64, void*, bool);
 }
 
-// @decomp va=0x140399f00 symbol=WaitForMount_140399F00 status=matched name=sub_140399f00 subsys=files_and_rpak
+// @decomp va=0x140399f00 symbol=WaitForMount_140399F00 status=cleaned name=WaitForMount subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void WaitForMount_140399F00(Mount* mount)
 {
     g_WaitingForMounts_1671061C7 = true;

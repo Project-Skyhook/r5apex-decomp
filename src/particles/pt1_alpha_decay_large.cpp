@@ -1,3 +1,4 @@
+// Source Engine particles: C_OP_AlphaDecay::vfunc_14 (AlphaDecay_Operate) implementation.
 #include "tier0/platform.h"
 #include <float.h>
 #include <intrin.h>
@@ -29,7 +30,7 @@ struct Collection
 };
 }
 
-// @decomp va=0x140ad3f00 symbol=AlphaDecay_Operate_140AD3F00 status=matched name=C_OP_AlphaDecay::vfunc_14 subsys=particles
+// @decomp va=0x140ad3f00 symbol=AlphaDecay_Operate_140AD3F00 status=cleaned name=C_OP_AlphaDecay::vfunc_14 subsys=particles
 extern "C" DECOMP_NOINLINE void AlphaDecay_Operate_140AD3F00(AlphaDecay* op, Collection* particles)
 {
     int count = particles->blocks << 2;

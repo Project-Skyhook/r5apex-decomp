@@ -1,3 +1,4 @@
+// Server AI enable behavior.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -65,7 +66,7 @@ static FORCEINLINE void ClearSchedule(NPC* npc)
 }
 }
 
-// @decomp va=0x140ebce70 symbol=EnableBehavior_140EBCE70 status=matched name=sub_140ebce70 subsys=ai_and_nav
+// @decomp va=0x140ebce70 symbol=EnableBehavior_140EBCE70 status=cleaned name=EnableBehavior subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void EnableBehavior_140EBCE70(NPC* npc, const char* name)
 {
     for (int i = 0; i < npc->count; ++i)

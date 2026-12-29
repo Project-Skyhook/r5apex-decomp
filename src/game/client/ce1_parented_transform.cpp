@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SaveParentedTransform.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vector3
@@ -55,7 +59,7 @@ FORCEINLINE bool HasParent(unsigned handle)
 }
 }
 
-// @decomp va=0x14061aa40 symbol=SaveParentedTransform_14061AA40 status=matched name=sub_14061aa40 subsys=client_entities
+// @decomp va=0x14061aa40 symbol=SaveParentedTransform_14061AA40 status=cleaned name=SaveParentedTransform subsys=client_entities
 extern "C" DECOMP_NOINLINE void SaveParentedTransform_14061AA40(ClientEntity* entity)
 {
     if (HasParent(entity->parent))

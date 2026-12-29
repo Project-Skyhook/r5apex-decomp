@@ -1,3 +1,4 @@
+// Server status effect stop all.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 // @decomp-ltcg
@@ -193,7 +194,7 @@ struct Effects
 }
 using namespace StatusEffect;
 
-// @decomp va=0x140c34360 symbol=StatusEffect_StopAll_140C34360 status=matched name=sub_140c34360 subsys=server_and_world
+// @decomp va=0x140c34360 symbol=StatusEffect_StopAll_140C34360 status=cleaned name=StatusEffect_StopAll subsys=server_and_world
 extern "C" DECOMP_NOINLINE void StatusEffect_StopAll_140C34360(Entity* entity)
 {
     Effects list;

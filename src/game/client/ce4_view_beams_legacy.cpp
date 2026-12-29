@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CViewRenderBeams::vfunc_7, CViewRenderBeams::vfunc_13.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Entity;
@@ -79,7 +83,7 @@ static FORCEINLINE Entity* GetEntity(int index)
 }
 }
 
-// @decomp va=0x14076a730 symbol=ViewRenderBeams_CreateLegacyEntities_14076A730 status=matched name=CViewRenderBeams::vfunc_7 subsys=client_entities
+// @decomp va=0x14076a730 symbol=ViewRenderBeams_CreateLegacyEntities_14076A730 status=cleaned name=CViewRenderBeams::vfunc_7 subsys=client_entities
 extern "C" DECOMP_NOINLINE Beam* ViewRenderBeams_CreateLegacyEntities_14076A730(ViewRenderBeams* renderer,
     int start, int end, int modelIndex, int haloIndex, float haloScale, float life, float width,
     float endWidth, float fadeLength, float amplitude, float brightness, float speed, int frame,
@@ -116,7 +120,7 @@ extern "C" DECOMP_NOINLINE Beam* ViewRenderBeams_CreateLegacyEntities_14076A730(
     return renderer->methods->CreateEntities(renderer, &info);
 }
 
-// @decomp va=0x14076b6c0 symbol=ViewRenderBeams_CreateLegacyRing_14076B6C0 status=matched name=CViewRenderBeams::vfunc_13 subsys=client_entities
+// @decomp va=0x14076b6c0 symbol=ViewRenderBeams_CreateLegacyRing_14076B6C0 status=cleaned name=CViewRenderBeams::vfunc_13 subsys=client_entities
 extern "C" DECOMP_NOINLINE Beam* ViewRenderBeams_CreateLegacyRing_14076B6C0(ViewRenderBeams* renderer,
     int start, int end, int modelIndex, int haloIndex, float haloScale, float life, float width,
     float endWidth, float fadeLength, float amplitude, float brightness, float speed, int frame,

@@ -1,3 +1,4 @@
+// Server forward input.
 #include "tier0/platform.h"
 
 namespace ServerInputs
@@ -20,13 +21,13 @@ struct Entity
 }
 using namespace ServerInputs;
 
-// @decomp va=0x140e27530 symbol=ForwardInput_140E27530 status=matched name=shared_vfunc_e27530 subsys=server_and_world
+// @decomp va=0x140e27530 symbol=ForwardInput_140E27530 status=cleaned name=ForwardInput subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ForwardInput_140E27530(Entity* entity, const Input* input)
 {
     entity->methods->first(entity, input->caller);
 }
 
-// @decomp va=0x140e27540 symbol=ForwardInput_140E27540 status=matched name=shared_vfunc_e27540 subsys=server_and_world
+// @decomp va=0x140e27540 symbol=ForwardInput_140E27540 status=cleaned name=ForwardInput subsys=server_and_world
 extern "C" DECOMP_NOINLINE void ForwardInput_140E27540(Entity* entity, const Input* input)
 {
     entity->methods->second(entity, input->caller);

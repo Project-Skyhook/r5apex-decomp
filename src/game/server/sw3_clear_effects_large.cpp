@@ -1,3 +1,4 @@
+// Server clear player effects.
 #include <intrin.h>
 namespace ServerEffects
 {
@@ -40,7 +41,7 @@ inline void RemoveSolidFlags(Collision* collision, unsigned flags)
 }
 using namespace ServerEffects;
 
-// @decomp va=0x140dc65e0 symbol=ClearPlayerEffects status=matched name=sub_140dc65e0 subsys=server_and_world
+// @decomp va=0x140dc65e0 symbol=ClearPlayerEffects status=cleaned name=ClearPlayerEffects subsys=server_and_world
 extern "C" void ClearPlayerEffects(Player* self)
 {
     RemoveSolidFlags(&self->collision, 4);

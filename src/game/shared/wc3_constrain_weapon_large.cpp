@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: ConstrainWeapon implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -57,7 +58,7 @@ extern "C" void SetMoveType_140CFA4A0(byte*, int, int);
 extern "C" void SetSolid_140B72690(byte*, int);
 extern "C" void SetFlags_140B72A90(byte*, int);
 
-// @decomp va=0x140ffc740 symbol=ConstrainWeapon_140FFC740 status=matched name=sub_140ffc740 subsys=weapons_and_combat
+// @decomp va=0x140ffc740 symbol=ConstrainWeapon_140FFC740 status=cleaned name=ConstrainWeapon subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ConstrainWeapon_140FFC740(byte* self)
 {
     if (Resolve(Field<u32>(self, 0x11f0)) || Field<int>(self, 0x1220))

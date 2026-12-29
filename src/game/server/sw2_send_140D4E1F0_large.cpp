@@ -1,3 +1,4 @@
+// Server send init dt breakable surface.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -171,7 +172,7 @@ extern "C" Table SendTable_1423A6D20;
 }
 using namespace Send_DT_BreakableSurface;
 
-// @decomp va=0x140d4e1f0 symbol=SendInit_DT_BreakableSurface status=matched name=sub_140d4e1f0 subsys=server_and_world
+// @decomp va=0x140d4e1f0 symbol=SendInit_DT_BreakableSurface status=cleaned name=SendInit_DT_BreakableSurface subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_BreakableSurface()
 {
     static Property props[] = {

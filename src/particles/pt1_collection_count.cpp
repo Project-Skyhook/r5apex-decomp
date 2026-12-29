@@ -1,3 +1,4 @@
+// Source Engine particles: GetParticleCollectionCount implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -33,7 +34,7 @@ struct ParticleManager
 extern "C" const ParticleManager* g_ParticleManager_14D4E6D50;
 }
 
-// @decomp va=0x140b19920 symbol=GetParticleCollectionCount_140B19920 status=matched name=sub_140b19920 subsys=particles
+// @decomp va=0x140b19920 symbol=GetParticleCollectionCount_140B19920 status=cleaned name=GetParticleCollectionCount subsys=particles
 extern "C" DECOMP_NOINLINE int GetParticleCollectionCount_140B19920(const ParticleCollection* collection)
 {
     if (collection->definition && collection->definition->useSharedCount)

@@ -1,3 +1,4 @@
+// Server clear pair contexts.
 
 namespace PairSignals
 {
@@ -56,7 +57,7 @@ struct PairSignals::Entity
 };
 extern void ClearContext_140E37010(void*);
 
-// @decomp va=0x140ded2d0 symbol=ClearPairContexts status=matched name=sub_140ded2d0 subsys=server_and_world
+// @decomp va=0x140ded2d0 symbol=ClearPairContexts status=cleaned name=ClearPairContexts subsys=server_and_world
 extern "C" void ClearPairContexts(Entity* self)
 {
     if (self->first.Get())

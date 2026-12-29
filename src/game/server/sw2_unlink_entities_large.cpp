@@ -1,3 +1,4 @@
+// Server unlink entities.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -25,7 +26,7 @@ extern "C" void Report_1408DDB70(const char*, ...);
 extern "C" bool Remove_140D0B180(unsigned*, Entity*);
 }
 
-// @decomp va=0x140d0a340 symbol=UnlinkEntities_140D0A340 status=matched name=sub_140d0a340 subsys=server_and_world
+// @decomp va=0x140d0a340 symbol=UnlinkEntities_140D0A340 status=cleaned name=UnlinkEntities subsys=server_and_world
 extern "C" DECOMP_NOINLINE void UnlinkEntities_140D0A340(Entity* self, Entity* other)
 {
     if (IsLinked_140B61670(self, other))

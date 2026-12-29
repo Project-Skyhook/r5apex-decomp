@@ -1,3 +1,4 @@
+// Server AI check weapon condition.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -75,7 +76,7 @@ extern "C" float LastEnemyTime_140EA47B0(NPC*);
 extern "C" bool HasActivity_140B58FA0(NPC*, int);
 }
 
-// @decomp va=0x140e9bb90 symbol=CheckWeaponCondition_140E9BB90 status=matched name=sub_140e9bb90 subsys=ai_and_nav
+// @decomp va=0x140e9bb90 symbol=CheckWeaponCondition_140E9BB90 status=cleaned name=CheckWeaponCondition subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int CheckWeaponCondition_140E9BB90(NPC* npc, Weapon* weapon)
 {
     WeaponData* data = weapon->data;

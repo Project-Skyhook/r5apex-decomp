@@ -1,3 +1,4 @@
+// Source Engine materialsystem: CreateRenderQueries implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -15,7 +16,7 @@ union RenderQueryStorage
     u64 description;
 };
 
-// @decomp va=0x1403ddd10 symbol=CreateRenderQueries_1403DDD10 status=matched name=sub_1403ddd10 subsys=rendering
+// @decomp va=0x1403ddd10 symbol=CreateRenderQueries_1403DDD10 status=cleaned name=CreateRenderQueries subsys=rendering
 extern "C" DECOMP_NOINLINE void CreateRenderQueries_1403DDD10(void*, RenderQueryStorage storage)
 {
     auto* queries = storage.queries;

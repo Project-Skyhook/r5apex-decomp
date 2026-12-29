@@ -1,3 +1,4 @@
+// Server send init dt predicted anim event data.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -141,7 +142,7 @@ extern "C" Table SendTable_1423A21B0;
 }
 using namespace Send_DT_PredictedAnimEventData;
 
-// @decomp va=0x140cc0680 symbol=SendInit_DT_PredictedAnimEventData status=matched name=sub_140cc0680 subsys=server_and_world
+// @decomp va=0x140cc0680 symbol=SendInit_DT_PredictedAnimEventData status=cleaned name=SendInit_DT_PredictedAnimEventData subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_PredictedAnimEventData()
 {
     static Property props[] = {

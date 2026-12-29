@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CloseFlyout.
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Menu;
 struct Panel;
@@ -63,7 +67,7 @@ static FORCEINLINE int ChildCount(Menu* menu) {
 }
 }
 
-// @decomp va=0x14093bd40 symbol=CloseFlyout_14093BD40 status=matched name=CloseFlyout_14093BD40 subsys=client_entities
+// @decomp va=0x14093bd40 symbol=CloseFlyout_14093BD40 status=cleaned name=CloseFlyout subsys=client_entities
 extern "C" void CloseFlyout_14093BD40(Menu* menu, ParentPanel* parent) {
     g_ActiveFlyout_14D4DCFD8 = nullptr;
     for (int index = 0; index != ChildCount(menu); ++index) {

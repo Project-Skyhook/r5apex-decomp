@@ -1,3 +1,4 @@
+// Source Engine engine: Chroma_PlayWave implementation.
 #include <intrin.h>
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
@@ -49,7 +50,7 @@ static FORCEINLINE void PushColors(State* vm)
 }
 }
 
-// @decomp va=0x1402b6e70 symbol=Chroma_PlayWave status=matched name=sub_1402b6e70 subsys=engine_core
+// @decomp va=0x1402b6e70 symbol=Chroma_PlayWave status=cleaned name=Chroma_PlayWave subsys=engine_core
 extern "C" DECOMP_NOINLINE int Chroma_PlayWave(State* vm)
 {
     const auto* args = vm->args;

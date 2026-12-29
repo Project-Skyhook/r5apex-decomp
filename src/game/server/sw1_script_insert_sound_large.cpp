@@ -1,3 +1,4 @@
+// Server script insert sound.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -14,7 +15,7 @@ static FORCEINLINE int IntegerArgument(const Value& value)
     return value.type == 0x05000002 ? value.integer : int(value.number);
 }
 
-// @decomp va=0x140c84e50 symbol=ScriptInsertSound_140C84E50 status=matched name=sub_140c84e50 subsys=server_and_world
+// @decomp va=0x140c84e50 symbol=ScriptInsertSound_140C84E50 status=cleaned name=ScriptInsertSound subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptInsertSound_140C84E50(VM* vm)
 {
     const Value* args = vm->args;

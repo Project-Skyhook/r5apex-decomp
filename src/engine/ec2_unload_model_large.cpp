@@ -1,3 +1,4 @@
+// Source Engine engine: CModelLoader__UnloadModel implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -135,7 +136,7 @@ static FORCEINLINE Allocator* GetAllocator()
 }
 }
 
-// @decomp va=0x140256480 symbol=UnloadModel_140256480 status=matched name=CModelLoader__UnloadModel subsys=engine_core
+// @decomp va=0x140256480 symbol=UnloadModel_140256480 status=cleaned name=CModelLoader__UnloadModel subsys=engine_core
 extern "C" DECOMP_NOINLINE void UnloadModel_140256480(ModelLoader* loader, Model* model)
 {
     switch (model->type)

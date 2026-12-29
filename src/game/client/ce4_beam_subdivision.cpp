@@ -3,6 +3,10 @@
 #include <intrin.h>
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Beam_SubdivideNoise.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct RandomStream;
@@ -10,7 +14,7 @@ extern "C" RandomStream g_BeamRandomStream_141809528;
 extern "C" int RandomStream_Generate_14059FFD0(RandomStream*);
 }
 
-// @decomp va=0x140769120 symbol=Beam_SubdivideNoise_140769120 status=matched name=sub_140769120 subsys=client_entities
+// @decomp va=0x140769120 symbol=Beam_SubdivideNoise_140769120 status=cleaned name=Beam_SubdivideNoise subsys=client_entities
 extern "C" DECOMP_NOINLINE void Beam_SubdivideNoise_140769120(float* samples, int intervals, float scale)
 {
     while (intervals >= 2)

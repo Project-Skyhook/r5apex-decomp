@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SetEntityOption, SetEntityFlag, FindNamedEntity, and 1 more.
+// ---------------------------------------------------------------------------
+
 namespace ClientEntityBindings
 {
 using namespace ScriptBinding;
@@ -13,7 +17,7 @@ extern "C" const byte g_ParticleSystemClass_142888D08;
 extern "C" byte* DynamicCast_14119FA5C(void*, int, const void*, const void*, int);
 extern "C" void UpdateParticles_1406437E0(byte*);
 
-// @decomp va=0x1407b1c10 symbol=SetEntityOption_1407B1C10 status=matched name=sub_1407b1c10 subsys=client_entities
+// @decomp va=0x1407b1c10 symbol=SetEntityOption_1407B1C10 status=cleaned name=SetEntityOption subsys=client_entities
 extern "C" DECOMP_NOINLINE int SetEntityOption_1407B1C10(VM* vm)
 {
     Value arg = vm->args[1];
@@ -29,7 +33,7 @@ extern "C" DECOMP_NOINLINE int SetEntityOption_1407B1C10(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x1407b1c90 symbol=SetEntityFlag_1407B1C90 status=matched name=sub_1407b1c90 subsys=client_entities
+// @decomp va=0x1407b1c90 symbol=SetEntityFlag_1407B1C90 status=cleaned name=SetEntityFlag subsys=client_entities
 extern "C" DECOMP_NOINLINE int SetEntityFlag_1407B1C90(VM* vm)
 {
     Value arg = vm->args[1];
@@ -50,7 +54,7 @@ extern "C" DECOMP_NOINLINE int SetEntityFlag_1407B1C90(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x1407b1e40 symbol=FindNamedEntity_1407B1E40 status=matched name=sub_1407b1e40 subsys=client_entities
+// @decomp va=0x1407b1e40 symbol=FindNamedEntity_1407B1E40 status=cleaned name=FindNamedEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE int FindNamedEntity_1407B1E40(VM* vm)
 {
     Value arg = vm->args[1];
@@ -60,7 +64,7 @@ extern "C" DECOMP_NOINLINE int FindNamedEntity_1407B1E40(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x1408491d0 symbol=UpdateParticleSystem_1408491D0 status=matched name=sub_1408491d0 subsys=client_entities
+// @decomp va=0x1408491d0 symbol=UpdateParticleSystem_1408491D0 status=cleaned name=UpdateParticleSystem subsys=client_entities
 extern "C" DECOMP_NOINLINE int UpdateParticleSystem_1408491D0(VM* vm)
 {
     Value arg = vm->args[1];

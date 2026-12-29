@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: FindEntity, InsertEntity.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Entity
@@ -51,13 +55,13 @@ extern "C" void Grow_1406B65D0(List*, s64);
 extern "C" void* Move_14119E100(void*, const void*, size_t);
 }
 
-// @decomp va=0x140698620 symbol=FindEntity_140698620 status=matched name=sub_140698620 subsys=client_entities
+// @decomp va=0x140698620 symbol=FindEntity_140698620 status=cleaned name=FindEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE int FindEntity_140698620(const List* list, Entity* const& entity)
 {
     return Search<false>(list, entity);
 }
 
-// @decomp va=0x1406984d0 symbol=InsertEntity_1406984D0 status=matched name=sub_1406984d0 subsys=client_entities
+// @decomp va=0x1406984d0 symbol=InsertEntity_1406984D0 status=cleaned name=InsertEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE int InsertEntity_1406984D0(List* list, Entity* const& entity)
 {
     int index = Search<true>(list, entity) + 1;

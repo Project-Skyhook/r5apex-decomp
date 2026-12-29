@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::ListPanel::IsEditing implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -40,7 +41,7 @@ static FORCEINLINE void* ResolveEditPanel(ListPanel* panel)
 }
 }
 
-// @decomp va=0x1404b6190 symbol=ListPanel_IsEditing_1404B6190 status=matched name=vgui::ListPanel::vfunc_300 subsys=vgui_and_input
+// @decomp va=0x1404b6190 symbol=ListPanel_IsEditing_1404B6190 status=cleaned name=vgui::ListPanel::IsEditing subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool ListPanel_IsEditing_1404B6190(ListPanel* panel)
 {
     return ResolveEditPanel(panel) != nullptr;

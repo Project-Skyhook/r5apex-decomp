@@ -1,3 +1,4 @@
+// Server fire start touch all, fire end touch all, fire trigger output, and related helpers.
 #include "tier0/platform.h"
 
 namespace TriggerSignals
@@ -47,21 +48,21 @@ struct TriggerSignals::Entity
     int touchCount;
 };
 
-// @decomp va=0x140e27550 symbol=FireStartTouchAll_140E27550 status=matched name=shared_vfunc_e27550 subsys=server_and_world
+// @decomp va=0x140e27550 symbol=FireStartTouchAll_140E27550 status=cleaned name=FireStartTouchAll subsys=server_and_world
 extern "C" DECOMP_NOINLINE void FireStartTouchAll_140E27550(Entity* self, Entity* other)
 {
     Variant value;
     Fire_140D0D140(&self->startTouchAll, value, other, self, 0.0f);
 }
 
-// @decomp va=0x140e275b0 symbol=FireEndTouchAll_140E275B0 status=matched name=shared_vfunc_e275b0 subsys=server_and_world
+// @decomp va=0x140e275b0 symbol=FireEndTouchAll_140E275B0 status=cleaned name=FireEndTouchAll subsys=server_and_world
 extern "C" DECOMP_NOINLINE void FireEndTouchAll_140E275B0(Entity* self, Entity* other)
 {
     Variant value;
     Fire_140D0D140(&self->endTouchAll, value, other, self, 0.0f);
 }
 
-// @decomp va=0x140e29860 symbol=FireTriggerOutput_140E29860 status=matched name=shared_vfunc_e29860 subsys=server_and_world
+// @decomp va=0x140e29860 symbol=FireTriggerOutput_140E29860 status=cleaned name=FireTriggerOutput subsys=server_and_world
 extern "C" DECOMP_NOINLINE void FireTriggerOutput_140E29860(Entity* self, Input* input)
 {
     Variant value;
@@ -69,7 +70,7 @@ extern "C" DECOMP_NOINLINE void FireTriggerOutput_140E29860(Entity* self, Input*
     Fire_140D0D140(output, value, input->activator, self, 0.0f);
 }
 
-// @decomp va=0x140e26d50 symbol=TestTriggerTouch_140E26D50 status=matched name=shared_vfunc_e26d50 subsys=server_and_world
+// @decomp va=0x140e26d50 symbol=TestTriggerTouch_140E26D50 status=cleaned name=TestTriggerTouch subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TestTriggerTouch_140E26D50(Entity* self)
 {
     if (self->disabled)

@@ -1,3 +1,4 @@
+// Source Engine game/shared: CNPC_Titan::ClearTitanFlags implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -17,7 +18,7 @@ static FORCEINLINE void ClearFlag(byte* self, short mask)
     Refresh_140D649B0(self);
 }
 
-// @decomp va=0x14102d6e0 symbol=ClearTitanFlags_14102D6E0 status=matched name=CNPC_Titan::vfunc_21 subsys=weapons_and_combat
+// @decomp va=0x14102d6e0 symbol=ClearTitanFlags_14102D6E0 status=cleaned name=CNPC_Titan::ClearTitanFlags subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClearTitanFlags_14102D6E0(byte* self)
 {
     Init_140CFAA40(self);

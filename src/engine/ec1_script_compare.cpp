@@ -1,3 +1,4 @@
+// Source Engine engine: CScriptLib::CompareScriptFileTimes implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -18,7 +19,7 @@ struct ScriptFileSystem
 extern "C" ScriptFileSystem* g_ScriptFileSystem_14D40B390;
 }
 
-// @decomp va=0x1401e18b0 symbol=CompareScriptFileTimes_1401E18B0 status=matched name=CScriptLib::vfunc_5 subsys=engine_core
+// @decomp va=0x1401e18b0 symbol=CompareScriptFileTimes_1401E18B0 status=cleaned name=CScriptLib::CompareScriptFileTimes subsys=engine_core
 extern "C" DECOMP_NOINLINE int CompareScriptFileTimes_1401E18B0(void*, const char* first, const char* second)
 {
     auto* files = &g_ScriptFileSystem_14D40B390->files;

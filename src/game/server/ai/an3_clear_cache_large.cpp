@@ -1,3 +1,4 @@
+// Server AI clear cache.
 #include "tier0/platform.h"
 
 namespace
@@ -55,7 +56,7 @@ struct Cache
 };
 }
 
-// @decomp va=0x140efb380 symbol=ClearCache_140EFB380 status=matched name=sub_140efb380 subsys=ai_and_nav
+// @decomp va=0x140efb380 symbol=ClearCache_140EFB380 status=cleaned name=ClearCache subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ClearCache_140EFB380(Cache* cache)
 {
     cache->active.Purge();

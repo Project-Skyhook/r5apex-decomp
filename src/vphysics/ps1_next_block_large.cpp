@@ -1,3 +1,4 @@
+// Source Engine vphysics: NextBlock implementation.
 #include "tier0/platform.h"
 #include <string.h>
 #include <stdlib.h>
@@ -45,7 +46,7 @@ struct Parser
 };
 }
 
-// @decomp va=0x140593410 symbol=NextBlock_140593410 status=matched name=sub_140593410 subsys=physics
+// @decomp va=0x140593410 symbol=NextBlock_140593410 status=cleaned name=NextBlock subsys=physics
 extern "C" DECOMP_NOINLINE void NextBlock_140593410(Parser* parser)
 {
     TokenBuffer buffer;

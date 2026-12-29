@@ -1,3 +1,4 @@
+// Source Engine vscript: InitVM implementation.
 #include <new>
 #include "tier0/platform.h"
 
@@ -116,7 +117,7 @@ struct VM
 static_assert(sizeof(VM) == 0x160, "VM layout");
 }
 
-// @decomp va=0x14109a200 symbol=InitVM_14109A200 status=matched name=sub_14109a200 subsys=squirrel_vm
+// @decomp va=0x14109a200 symbol=InitVM_14109A200 status=cleaned name=InitVM subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE VM* InitVM_14109A200(VM* vm, SharedState* shared, int context)
 {
     return new (vm) VM(shared, context);

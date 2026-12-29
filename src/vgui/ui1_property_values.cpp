@@ -1,3 +1,4 @@
+// Source Engine vgui: CStringProperty::SetData and CTextureIdProperty::SetData helpers.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -25,7 +26,7 @@ struct Surface
 extern "C" Surface* g_Surface_14D40B3B0;
 }
 
-// @decomp va=0x1404cee10 symbol=StringProperty_SetData_1404CEE10 status=matched name=CStringProperty::SetData subsys=vgui_and_input
+// @decomp va=0x1404cee10 symbol=StringProperty_SetData_1404CEE10 status=cleaned name=CStringProperty::SetData subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void StringProperty_SetData_1404CEE10(void*, void* object, void* data, PropertyDescriptor* property)
 {
     auto target = static_cast<char*>(property->GetTarget(object));
@@ -34,7 +35,7 @@ extern "C" DECOMP_NOINLINE void StringProperty_SetData_1404CEE10(void*, void* ob
 }
 
 
-// @decomp va=0x1404cf120 symbol=TextureIdProperty_SetData_1404CF120 status=matched name=CTextureIdProperty::SetData subsys=vgui_and_input
+// @decomp va=0x1404cf120 symbol=TextureIdProperty_SetData_1404CF120 status=cleaned name=CTextureIdProperty::SetData subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void TextureIdProperty_SetData_1404CF120(void*, void* object, void* data, PropertyDescriptor* property)
 {
     auto textureId = static_cast<volatile int*>(property->GetTarget(object));

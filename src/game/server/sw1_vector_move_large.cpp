@@ -1,3 +1,4 @@
+// Server start vector move.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -68,7 +69,7 @@ struct Mover
 };
 }
 
-// @decomp va=0x140c23530 symbol=StartVectorMove_140C23530 status=matched name=sub_140c23530 subsys=server_and_world
+// @decomp va=0x140c23530 symbol=StartVectorMove_140C23530 status=cleaned name=StartVectorMove subsys=server_and_world
 extern "C" DECOMP_NOINLINE void StartVectorMove_140C23530(Mover* self, const Vector& first, const Vector& second)
 {
     if (self->physics)

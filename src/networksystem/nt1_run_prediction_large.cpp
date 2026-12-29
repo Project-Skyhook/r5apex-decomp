@@ -1,3 +1,4 @@
+// Source Engine networksystem: CL_RunPrediction implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -44,7 +45,7 @@ extern "C" int g_LastAcknowledged;
 extern "C" bool g_UpdatePending;
 }
 
-// @decomp va=0x1402c3100 symbol=CL_RunPrediction_1402C3100 status=matched name=CL_RunPrediction subsys=network
+// @decomp va=0x1402c3100 symbol=CL_RunPrediction_1402C3100 status=cleaned name=CL_RunPrediction subsys=network
 extern "C" DECOMP_NOINLINE void CL_RunPrediction_1402C3100()
 {
     if (g_SignonState != 8 || g_SnapshotPending || !g_ClientInitialized ||

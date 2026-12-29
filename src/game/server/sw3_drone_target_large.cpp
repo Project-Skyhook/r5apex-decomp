@@ -1,3 +1,4 @@
+// Server CNPC_Drone helper: drone target changed.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -214,7 +215,7 @@ inline void Emit(Drone* self, const char* name)
 }
 using namespace DroneSounds;
 
-// @decomp va=0x140d6f280 symbol=DroneTargetChanged status=matched name=CNPC_Drone::vfunc_425 subsys=server_and_world
+// @decomp va=0x140d6f280 symbol=DroneTargetChanged status=cleaned name=CNPC_Drone::vfunc_425 subsys=server_and_world
 extern "C" void DroneTargetChanged(Drone* self, Entity* previous, Entity* current)
 {
     if (!self->enabled)

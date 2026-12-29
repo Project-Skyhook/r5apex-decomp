@@ -1,3 +1,4 @@
+// Server flinch direction registration.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -129,7 +130,7 @@ FORCEINLINE void Pop(SQVM* v)
 }
 using namespace FlinchDirectionEnums;
 
-// @decomp va=0x140e45150 symbol=RegisterFlinchDirection_140E45150 status=matched name=sub_140e45150 subsys=server_and_world
+// @decomp va=0x140e45150 symbol=RegisterFlinchDirection_140E45150 status=cleaned name=RegisterFlinchDirection subsys=server_and_world
 extern "C" DECOMP_NOINLINE int RegisterFlinchDirection_140E45150(SQVM* v)
 {
     PushObj(v, v->m_pSharedState->m_Consts);

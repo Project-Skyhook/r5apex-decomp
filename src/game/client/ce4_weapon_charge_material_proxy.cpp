@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: WeaponChargeFractionProxy::vfunc_1 (BindWeaponChargeMaterialProxy).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Entity;
@@ -81,7 +85,7 @@ FORCEINLINE float CosineEase(float fraction)
 
 }
 
-// @decomp va=0x14073cd40 symbol=BindWeaponChargeMaterialProxy_14073CD40 status=matched name=WeaponChargeFractionProxy::vfunc_1 subsys=client_entities
+// @decomp va=0x14073cd40 symbol=BindWeaponChargeMaterialProxy_14073CD40 status=cleaned name=WeaponChargeFractionProxy::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void BindWeaponChargeMaterialProxy_14073CD40(Proxy* proxy, Source* source)
 {
     if (!source)

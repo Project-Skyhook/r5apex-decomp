@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: QueryList_InsertAfter.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 constexpr u16 Invalid = 0xFFFF;
@@ -69,7 +73,7 @@ struct QueryList
 extern "C" u16 Allocate_1406B3510(QueryList*);
 }
 
-// @decomp va=0x14069ad70 symbol=QueryList_InsertAfter status=matched name=sub_14069ad70 subsys=client_entities
+// @decomp va=0x14069ad70 symbol=QueryList_InsertAfter status=cleaned name=QueryList_InsertAfter subsys=client_entities
 extern "C" u16 QueryList_InsertAfter(QueryList* list, u16 previous)
 {
     u16 index = Allocate_1406B3510(list);

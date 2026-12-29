@@ -1,3 +1,4 @@
+// Source Engine engine: GetSpriteInfo implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -63,7 +64,7 @@ extern "C" MaterialSystem* g_Materials_14D40B378;
 extern "C" VGui g_EngineVGui_141741310;
 }
 
-// @decomp va=0x140256040 symbol=GetSpriteInfo_140256040 status=matched name=GetSpriteInfo subsys=engine_core
+// @decomp va=0x140256040 symbol=GetSpriteInfo_140256040 status=cleaned name=GetSpriteInfo subsys=engine_core
 extern "C" DECOMP_NOINLINE void GetSpriteInfo_140256040(const char* name, bool avi, bool bik, int* width, int* height, int* frames, Material** output)
 {
     Material* material = nullptr;

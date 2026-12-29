@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: PerformThinkFunction.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Node
@@ -81,7 +85,7 @@ static FORCEINLINE Target* GetThinkable(unsigned& handle)
     return entity ? entity->methods->GetTarget(entity) : nullptr;
 }
 
-// @decomp va=0x1405d6ca0 symbol=PerformThinkFunction_1405D6CA0 status=matched name=sub_1405d6ca0 subsys=client_entities
+// @decomp va=0x1405d6ca0 symbol=PerformThinkFunction_1405D6CA0 status=cleaned name=PerformThinkFunction subsys=client_entities
 extern "C" DECOMP_NOINLINE void PerformThinkFunction_1405D6CA0(Manager* mgr, Node* entry)
 {
     unsigned handle = entry->handle;

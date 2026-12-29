@@ -1,3 +1,4 @@
+// Source Engine filesystem: DestroyPack implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -52,7 +53,7 @@ extern "C" void MoveMemory_14119E100(void*, const void*, size_t);
 extern "C" __declspec(dllimport) void DeleteCriticalSection(void*);
 }
 
-// @decomp va=0x14037e130 symbol=DestroyPack_14037E130 status=matched name=sub_14037e130 subsys=files_and_rpak
+// @decomp va=0x14037e130 symbol=DestroyPack_14037E130 status=cleaned name=DestroyPack subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void DestroyPack_14037E130(PackFile* pack)
 {
     pack->methods = g_PackVTable_141355F40;

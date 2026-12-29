@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities (3 functions): C_BaseEntity::SetAlive, and 2 more.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClientEntity;
@@ -64,7 +68,7 @@ FORCEINLINE bool IsClientOnly(ClientEntity* entity)
 }
 }
 
-// @decomp va=0x1406253d0 symbol=ClientEntity_SetAlive status=matched name=C_BaseEntity::SetAlive subsys=client_entities
+// @decomp va=0x1406253d0 symbol=ClientEntity_SetAlive status=cleaned name=C_BaseEntity::SetAlive subsys=client_entities
 extern "C" void ClientEntity_SetAlive(ClientEntity* entity, bool alive)
 {
     if (!IsClientOnly(entity))
@@ -83,7 +87,7 @@ extern "C" void ClientEntity_SetAlive(ClientEntity* entity, bool alive)
     }
 }
 
-// @decomp va=0x140625460 symbol=ClientEntity_ScriptEnableRenderAlways status=matched name=sub_140625460 subsys=client_entities
+// @decomp va=0x140625460 symbol=ClientEntity_ScriptEnableRenderAlways status=cleaned name=ClientEntity_ScriptEnableRenderAlways subsys=client_entities
 extern "C" void ClientEntity_ScriptEnableRenderAlways(ClientEntity* entity)
 {
     if (!IsClientOnly(entity))
@@ -108,7 +112,7 @@ extern "C" void ClientEntity_ScriptEnableRenderAlways(ClientEntity* entity)
     }
 }
 
-// @decomp va=0x140625540 symbol=ClientEntity_ScriptDisableRenderAlways status=matched name=sub_140625540 subsys=client_entities
+// @decomp va=0x140625540 symbol=ClientEntity_ScriptDisableRenderAlways status=cleaned name=ClientEntity_ScriptDisableRenderAlways subsys=client_entities
 extern "C" void ClientEntity_ScriptDisableRenderAlways(ClientEntity* entity)
 {
     if (!IsClientOnly(entity))

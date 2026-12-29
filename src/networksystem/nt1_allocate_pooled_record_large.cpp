@@ -1,3 +1,4 @@
+// Source Engine networksystem: AllocatePooledRecord implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <windows.h>
@@ -35,7 +36,7 @@ __forceinline Allocator* GetRecordAllocator()
 }
 }
 
-// @decomp va=0x140317720 symbol=AllocatePooledRecord_140317720 status=matched name=sub_140317720 subsys=network
+// @decomp va=0x140317720 symbol=AllocatePooledRecord_140317720 status=cleaned name=AllocatePooledRecord subsys=network
 extern "C" DECOMP_NOINLINE PooledRecord* AllocatePooledRecord_140317720()
 {
     auto* storage = reinterpret_cast<byte*>(InterlockedPopEntrySList(&g_RecordFreeList_16073ADF0));

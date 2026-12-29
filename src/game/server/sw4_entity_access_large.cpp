@@ -1,3 +1,4 @@
+// Server auto crouch filter, get player flag, destroy by class, and related helpers.
 #include "tier0/platform.h"
 
 namespace ServerEntityAccess
@@ -72,7 +73,7 @@ struct Callback
 }
 using namespace ServerEntityAccess;
 
-// @decomp va=0x140e31800 symbol=AutoCrouchFilter_140E31800 status=matched name=CTriggerAutoCrouch::vfunc_281 subsys=server_and_world
+// @decomp va=0x140e31800 symbol=AutoCrouchFilter_140E31800 status=cleaned name=CTriggerAutoCrouch::vfunc_281 subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool AutoCrouchFilter_140E31800(void*, Player* other)
 {
     if (other && other->methods->isPlayer(other))
@@ -80,7 +81,7 @@ extern "C" DECOMP_NOINLINE bool AutoCrouchFilter_140E31800(void*, Player* other)
     return false;
 }
 
-// @decomp va=0x140e48340 symbol=GetPlayerFlag_140E48340 status=matched name=sub_140e48340 subsys=server_and_world
+// @decomp va=0x140e48340 symbol=GetPlayerFlag_140E48340 status=cleaned name=GetPlayerFlag subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool GetPlayerFlag_140E48340(Player* player)
 {
     if (!player || !player->methods->isPlayer(player))
@@ -88,7 +89,7 @@ extern "C" DECOMP_NOINLINE bool GetPlayerFlag_140E48340(Player* player)
     return player->flag;
 }
 
-// @decomp va=0x140e36c60 symbol=DestroyByClass_140E36C60 status=matched name=CEntityFactoryDictionary::vfunc_2 subsys=server_and_world
+// @decomp va=0x140e36c60 symbol=DestroyByClass_140E36C60 status=cleaned name=CEntityFactoryDictionary::vfunc_2 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void DestroyByClass_140E36C60(Dictionary* dict, const char* name, void* entity)
 {
     Factory* factory = dict->methods->find(dict, name);
@@ -96,13 +97,13 @@ extern "C" DECOMP_NOINLINE void DestroyByClass_140E36C60(Dictionary* dict, const
         factory->methods->destroy(factory, entity);
 }
 
-// @decomp va=0x140e7da30 symbol=InvokeMember_140E7DA30 status=matched name=CMemberFunctor3::vfunc_3 subsys=server_and_world
+// @decomp va=0x140e7da30 symbol=InvokeMember_140E7DA30 status=cleaned name=CMemberFunctor3::vfunc_3 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void InvokeMember_140E7DA30(Callback* fn)
 {
     fn->call(fn->object + fn->adjustment, fn->a, fn->b, fn->c);
 }
 
-// @decomp va=0x140e0afb0 symbol=GetSoundRecipients_140E0AFB0 status=matched name=CImportantOnEntSound::vfunc_22 subsys=server_and_world
+// @decomp va=0x140e0afb0 symbol=GetSoundRecipients_140E0AFB0 status=cleaned name=CImportantOnEntSound::vfunc_22 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void GetSoundRecipients_140E0AFB0(byte* entity, Mask* out)
 {
     Mask recipients = *reinterpret_cast<Mask*>(entity + 0xb20);
@@ -113,7 +114,7 @@ extern "C" DECOMP_NOINLINE void GetSoundRecipients_140E0AFB0(byte* entity, Mask*
     out->bits[1] &= clients->bits[1];
 }
 
-// @decomp va=0x140e13880 symbol=AddTeamPlayer_140E13880 status=matched name=CTeam::vfunc_279 subsys=server_and_world
+// @decomp va=0x140e13880 symbol=AddTeamPlayer_140E13880 status=cleaned name=CTeam::vfunc_279 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void AddTeamPlayer_140E13880(byte* team, Player* player)
 {
     auto roster = reinterpret_cast<TeamRoster*>(team + 0xb10);
@@ -122,7 +123,7 @@ extern "C" DECOMP_NOINLINE void AddTeamPlayer_140E13880(byte* team, Player* play
     roster->data[index] = player;
 }
 
-// @decomp va=0x140e55df0 symbol=RegisterLinkPage_140E55DF0 status=matched name=CEntityLinkPage::vfunc_40 subsys=server_and_world
+// @decomp va=0x140e55df0 symbol=RegisterLinkPage_140E55DF0 status=cleaned name=CEntityLinkPage::vfunc_40 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterLinkPage_140E55DF0(Page* page)
 {
     InitPage_140CF9FD0(page);

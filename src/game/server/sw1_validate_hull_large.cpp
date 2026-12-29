@@ -1,3 +1,4 @@
+// Server validate trace hull.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 
@@ -59,7 +60,7 @@ extern "C" const char* Format_140437B60(const char*, ...);
 extern "C" void Append_140437D00(const char*, ...);
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 
-// @decomp va=0x140c484f0 symbol=ValidateTraceHull_140C484F0 status=matched name=sub_140c484f0 subsys=server_and_world
+// @decomp va=0x140c484f0 symbol=ValidateTraceHull_140C484F0 status=cleaned name=ValidateTraceHull subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool ValidateTraceHull_140C484F0(const Vector& mins, const Vector& maxs)
 {
     static ConVarRef check("tracehull_height_error_check");

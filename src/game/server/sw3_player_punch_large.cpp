@@ -1,3 +1,4 @@
+// Server apply player punch.
 // @decomp-flags /fp:precise
 namespace PlayerPunch
 {
@@ -39,7 +40,7 @@ struct Player
 }
 using namespace PlayerPunch;
 
-// @decomp va=0x140db9b90 symbol=ApplyPlayerPunch status=matched name=sub_140db9b90 subsys=server_and_world
+// @decomp va=0x140db9b90 symbol=ApplyPlayerPunch status=cleaned name=ApplyPlayerPunch subsys=server_and_world
 extern "C" void ApplyPlayerPunch(Player* self, const Vector& direction, float impulse, float angle, float scale)
 {
     {

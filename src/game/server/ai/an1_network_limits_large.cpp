@@ -1,3 +1,4 @@
+// Server AI set lower limit and clear fireteam.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -66,7 +67,7 @@ __forceinline NPC* Resolve(unsigned handle)
 }
 }
 
-// @decomp va=0x140e85e50 symbol=SetLowerLimit_140E85E50 status=matched name=sub_140e85e50 subsys=ai_and_nav
+// @decomp va=0x140e85e50 symbol=SetLowerLimit_140E85E50 status=cleaned name=SetLowerLimit subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetLowerLimit_140E85E50(NPC* npc, float value)
 {
     npc->Set(npc->low, value);
@@ -75,7 +76,7 @@ extern "C" DECOMP_NOINLINE void SetLowerLimit_140E85E50(NPC* npc, float value)
         npc->Set(npc->high, upper);
 }
 
-// @decomp va=0x140ebcd60 symbol=ClearFireteam_140EBCD60 status=matched name=sub_140ebcd60 subsys=ai_and_nav
+// @decomp va=0x140ebcd60 symbol=ClearFireteam_140EBCD60 status=cleaned name=ClearFireteam subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ClearFireteam_140EBCD60(NPC* npc)
 {
     npc->Set(npc->fireteamSlot, 4);

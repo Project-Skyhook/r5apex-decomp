@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_BaseViewModel::vfunc_73 (ResetAppearance).
+// ---------------------------------------------------------------------------
+
 struct ViewModelAppearance
 {
     byte pad[0x520];
@@ -23,7 +27,7 @@ extern "C"
     extern int *g_Camos_14D40B2C0;
 }
 
-// @decomp va=0x1406285a0 symbol=ResetAppearance_1406285A0 status=matched name=C_BaseViewModel::vfunc_73 subsys=client_entities
+// @decomp va=0x1406285a0 symbol=ResetAppearance_1406285A0 status=cleaned name=C_BaseViewModel::vfunc_73 subsys=client_entities
 extern "C" void ResetAppearance_1406285A0(ViewModelAppearance *model)
 {
     ResetBase_1405EC2D0(model);

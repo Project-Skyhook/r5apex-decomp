@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SetMenuFlag.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Menu;
@@ -20,7 +24,7 @@ extern "C" Menu* GetMenu_1407861B0(ScriptBinding::Value*);
 extern "C" void* g_MenuType_14D4DCFE8;
 }
 
-// @decomp va=0x140786a40 symbol=SetMenuFlag_140786A40 status=matched name=sub_140786a40 subsys=client_entities
+// @decomp va=0x140786a40 symbol=SetMenuFlag_140786A40 status=cleaned name=SetMenuFlag subsys=client_entities
 extern "C" DECOMP_NOINLINE void SetMenuFlag_140786A40(ScriptBinding::Value* value, bool enabled)
 {
     auto* menu = GetMenu_1407861B0(value);

@@ -1,3 +1,4 @@
+// Server CTeamSpawnPoint datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -57,7 +58,7 @@ struct Registration
 }
 using namespace EntityFields_140E13D90;
 
-// @decomp va=0x140e13d90 symbol=GetCTeamSpawnPointDataMap status=matched name=sub_140e13d90 subsys=server_and_world
+// @decomp va=0x140e13d90 symbol=GetCTeamSpawnPointDataMap status=cleaned name=GetCTeamSpawnPointDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCTeamSpawnPointDataMap(void* entity)
 {
     static Registration registration;

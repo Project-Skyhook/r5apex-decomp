@@ -1,3 +1,4 @@
+// Source Engine vgui: MessageBox_Init implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -82,7 +83,7 @@ static bool variableMapRegistered;
 static bool shutdownRegistered;
 }
 
-// @decomp va=0x1404bdd30 symbol=MessageBox_Init_1404BDD30 status=matched name=sub_1404bdd30 subsys=vgui_and_input
+// @decomp va=0x1404bdd30 symbol=MessageBox_Init_1404BDD30 status=cleaned name=MessageBox_Init subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE MessageBox* MessageBox_Init_1404BDD30(MessageBox* self, const char* title, const char* text, void* parent)
 {
     Frame_Init_1404A3B70(self, parent, nullptr, false, true);

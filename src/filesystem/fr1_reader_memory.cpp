@@ -1,3 +1,4 @@
+// Source Engine filesystem: ReleaseReaderStorage and ReleaseTable implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ FORCEINLINE Allocator* GetAllocator()
 }
 }
 
-// @decomp va=0x14037a710 symbol=ReleaseReaderStorage_14037A710 status=matched name=sub_14037a710 subsys=files_and_rpak
+// @decomp va=0x14037a710 symbol=ReleaseReaderStorage_14037A710 status=cleaned name=ReleaseReaderStorage subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ReleaseReaderStorage_14037A710(void* memory)
 {
     if (memory)
@@ -39,7 +40,7 @@ extern "C" DECOMP_NOINLINE void ReleaseReaderStorage_14037A710(void* memory)
     }
 }
 
-// @decomp va=0x14037bc50 symbol=ReleaseTable_14037BC50 status=matched name=sub_14037bc50 subsys=files_and_rpak
+// @decomp va=0x14037bc50 symbol=ReleaseTable_14037BC50 status=cleaned name=ReleaseTable subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void ReleaseTable_14037BC50(void* table)
 {
     if (!table)

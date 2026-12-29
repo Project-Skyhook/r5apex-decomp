@@ -1,3 +1,4 @@
+// Server CBaseAnimating datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -88,7 +89,7 @@ extern "C" void Input_140CC67A0();
 }
 using namespace EntityFields_140CBF820;
 
-// @decomp va=0x140cbf820 symbol=GetBaseAnimatingDataMap status=matched name=sub_140cbf820 subsys=server_and_world
+// @decomp va=0x140cbf820 symbol=GetBaseAnimatingDataMap status=cleaned name=GetBaseAnimatingDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetBaseAnimatingDataMap(char* storage)
 {
     static Names names = { "CBaseAnimating", 14, nullptr, 0, 0, 0 };

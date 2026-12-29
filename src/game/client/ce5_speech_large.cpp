@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: QueueSpeech.
+// ---------------------------------------------------------------------------
+
 namespace ClientSpeech
 {
 using namespace ScriptBinding;
@@ -67,7 +71,7 @@ static FORCEINLINE void Submit(const char* text)
     g_Write_1693B4C88 = next;
 }
 
-// @decomp va=0x1407aeeb0 symbol=QueueSpeech_1407AEEB0 status=matched name=sub_1407aeeb0 subsys=client_entities
+// @decomp va=0x1407aeeb0 symbol=QueueSpeech_1407AEEB0 status=cleaned name=QueueSpeech subsys=client_entities
 extern "C" DECOMP_NOINLINE int QueueSpeech_1407AEEB0(VM* vm)
 {
     Submit(vm->args[1].stringObject + 0x40);

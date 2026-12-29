@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine game/shared: GrappleAutoAim_RegisterScriptFunctions implementation.
 #include "tier0/platform.h"
 
 namespace ServerGrappleAutoAimScript
@@ -49,7 +50,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x140fa05c0 symbol=GrappleAutoAim_RegisterScriptFunctions_140FA05C0 status=matched name=sub_140fa05c0 subsys=weapons_and_combat
+// @decomp va=0x140fa05c0 symbol=GrappleAutoAim_RegisterScriptFunctions_140FA05C0 status=cleaned name=GrappleAutoAim_RegisterScriptFunctions subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void GrappleAutoAim_RegisterScriptFunctions_140FA05C0(void* vm)
 {
     using namespace ServerGrappleAutoAimScript;

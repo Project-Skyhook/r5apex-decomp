@@ -1,3 +1,4 @@
+// Server AI choose navigation activity.
 #include "tier0/platform.h"
 
 namespace
@@ -32,7 +33,7 @@ struct Settings
 }
 extern "C" Settings* g_AI_NavigationAnimSettings;
 
-// @decomp va=0x140ec57a0 symbol=ChooseNavigationActivity status=matched subsys=ai_and_nav
+// @decomp va=0x140ec57a0 symbol=ChooseNavigationActivity status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int ChooseNavigationActivity(NPC* self)
 {
     if (self->activityOverride)

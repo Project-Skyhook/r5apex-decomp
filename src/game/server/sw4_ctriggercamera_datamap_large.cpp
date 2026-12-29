@@ -1,3 +1,4 @@
+// Server CTriggerCamera datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -94,7 +95,7 @@ extern "C" void Input_140E2D520();
 }
 using namespace EntityFields_140E2B3E0;
 
-// @decomp va=0x140e2b3e0 symbol=GetCTriggerCameraDataMap status=matched name=sub_140e2b3e0 subsys=server_and_world
+// @decomp va=0x140e2b3e0 symbol=GetCTriggerCameraDataMap status=cleaned name=GetCTriggerCameraDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCTriggerCameraDataMap(char* storage)
 {
     static Names names = { "CTriggerCamera", 14, nullptr, 0, 0, 0 };

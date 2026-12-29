@@ -1,3 +1,4 @@
+// Source Engine game/shared: ClearRecordArray implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -30,7 +31,7 @@ extern "C" void DestroyKeyValues_140473210(KeyValues*);
 extern "C" KeyValuesAllocator g_KeyValuesAllocator_141F105C0;
 }
 
-// @decomp va=0x140a1d9c0 symbol=ClearRecordArray_140A1D9C0 status=matched name=sub_140a1d9c0 subsys=weapons_and_combat
+// @decomp va=0x140a1d9c0 symbol=ClearRecordArray_140A1D9C0 status=cleaned name=ClearRecordArray subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClearRecordArray_140A1D9C0(RecordArray* array)
 {
     for (s64 index = array->size - 1; index >= 0; --index)

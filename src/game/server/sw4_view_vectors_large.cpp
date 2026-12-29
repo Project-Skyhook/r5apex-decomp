@@ -1,3 +1,4 @@
+// Server get view up, get view right, and get view forward.
 #include "vscript/script_instance.h"
 
 namespace ScriptView
@@ -21,7 +22,7 @@ static FORCEINLINE int PushVector(VM* vm, const Vector& direction)
 }
 using namespace ScriptView;
 
-// @decomp va=0x140e76420 symbol=GetViewUp_140E76420 status=matched name=sub_140e76420 subsys=server_and_world
+// @decomp va=0x140e76420 symbol=GetViewUp_140E76420 status=cleaned name=GetViewUp subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetViewUp_140E76420(VM* vm)
 {
     void* receiver;
@@ -36,7 +37,7 @@ extern "C" DECOMP_NOINLINE int GetViewUp_140E76420(VM* vm)
     return PushVector(vm, direction);
 }
 
-// @decomp va=0x140e76500 symbol=GetViewRight_140E76500 status=matched name=sub_140e76500 subsys=server_and_world
+// @decomp va=0x140e76500 symbol=GetViewRight_140E76500 status=cleaned name=GetViewRight subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetViewRight_140E76500(VM* vm)
 {
     void* receiver;
@@ -51,7 +52,7 @@ extern "C" DECOMP_NOINLINE int GetViewRight_140E76500(VM* vm)
     return PushVector(vm, direction);
 }
 
-// @decomp va=0x140e765e0 symbol=GetViewForward_140E765E0 status=matched name=sub_140e765e0 subsys=server_and_world
+// @decomp va=0x140e765e0 symbol=GetViewForward_140E765E0 status=cleaned name=GetViewForward subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetViewForward_140E765E0(VM* vm)
 {
     void* receiver;

@@ -1,3 +1,4 @@
+// Source Engine engine: Host_MemoryReport implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ static FORCEINLINE void BeginReport(Report* report, const char* map)
 }
 }
 
-// @decomp va=0x14023d010 symbol=Host_MemoryReport_14023D010 status=matched name=sub_14023d010 subsys=engine_core
+// @decomp va=0x14023d010 symbol=Host_MemoryReport_14023D010 status=cleaned name=Host_MemoryReport subsys=engine_core
 extern "C" DECOMP_NOINLINE void Host_MemoryReport_14023D010(const char* map)
 {
     if (!map || !*map)

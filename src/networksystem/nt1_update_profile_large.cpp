@@ -1,3 +1,4 @@
+// Source Engine networksystem: UpdateProfile implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -33,7 +34,7 @@ extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(Lock*);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(Lock*);
 }
 
-// @decomp va=0x140320d90 symbol=UpdateProfile_140320D90 status=matched name=sub_140320d90 subsys=network
+// @decomp va=0x140320d90 symbol=UpdateProfile_140320D90 status=cleaned name=UpdateProfile subsys=network
 extern "C" DECOMP_NOINLINE void UpdateProfile_140320D90(void* source)
 {
     Profile profile;

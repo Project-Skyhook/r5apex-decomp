@@ -1,3 +1,4 @@
+// Server AI CNodeFilter helper: accept node.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ struct Node
 };
 }
 
-// @decomp va=0x140f1adc0 symbol=AcceptNode_140F1ADC0 status=matched name=CNodeFilter::vfunc_0 subsys=ai_and_nav
+// @decomp va=0x140f1adc0 symbol=AcceptNode_140F1ADC0 status=cleaned name=CNodeFilter::vfunc_0 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AcceptNode_140F1ADC0(NodeFilter* filter, const Node* node)
 {
     int type = node->type;

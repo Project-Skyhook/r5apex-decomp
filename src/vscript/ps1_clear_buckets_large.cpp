@@ -1,3 +1,4 @@
+// Source Engine vscript: ClearBuckets implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -58,7 +59,7 @@ extern "C" Bucket* g_Buckets_1660AB280;
 extern "C" int g_Count_1660AB298;
 }
 
-// @decomp va=0x1410989f0 symbol=ClearBuckets_1410989F0 status=matched name=sub_1410989f0 subsys=squirrel_vm
+// @decomp va=0x1410989f0 symbol=ClearBuckets_1410989F0 status=cleaned name=ClearBuckets subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void ClearBuckets_1410989F0()
 {
     for (int i = g_Count_1660AB298 - 1; i >= 0; --i)

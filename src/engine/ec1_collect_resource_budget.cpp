@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine engine: CollectResourceRequestsWithinBudget implementation.
 #include <algorithm>
 #include <functional>
 #include <malloc.h>
@@ -34,7 +35,7 @@ extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(void*);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(void*);
 }
 
-// @decomp va=0x1401eb9e0 symbol=CollectResourceRequestsWithinBudget_1401EB9E0 status=matched name=sub_1401eb9e0 subsys=engine_core
+// @decomp va=0x1401eb9e0 symbol=CollectResourceRequestsWithinBudget_1401EB9E0 status=cleaned name=CollectResourceRequestsWithinBudget subsys=engine_core
 extern "C" DECOMP_NOINLINE ptrdiff_t CollectResourceRequestsWithinBudget_1401EB9E0(u16* requests, u64* begin)
 {
     AcquireSRWLockExclusive(g_RequestLock_15FA44BC0);

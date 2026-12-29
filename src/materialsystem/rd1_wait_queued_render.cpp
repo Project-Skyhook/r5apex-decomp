@@ -1,3 +1,4 @@
+// Source Engine materialsystem: WaitForQueuedRender implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -12,7 +13,7 @@ extern "C" u32 g_RenderWaitFinished_1635A7288;
 extern "C" u32 g_RenderWaitIssued_1635A728C;
 }
 
-// @decomp va=0x1403dee10 symbol=WaitForQueuedRender_1403DEE10 status=matched name=sub_1403dee10 subsys=rendering
+// @decomp va=0x1403dee10 symbol=WaitForQueuedRender_1403DEE10 status=cleaned name=WaitForQueuedRender subsys=rendering
 extern "C" DECOMP_NOINLINE void WaitForQueuedRender_1403DEE10()
 {
     if (g_RenderWaitIssued_1635A728C == g_RenderWaitFinished_1635A7288)

@@ -1,3 +1,4 @@
+// Server AI get max enemy distance.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -45,7 +46,7 @@ extern "C" Globals* gpGlobals_14D4EC368;
 extern "C" ConVar* g_RecentEnemyTime_1427BEF38;
 }
 
-// @decomp va=0x140e9a690 symbol=GetMaxEnemyDistance_140E9A690 status=matched name=sub_140e9a690 subsys=ai_and_nav
+// @decomp va=0x140e9a690 symbol=GetMaxEnemyDistance_140E9A690 status=cleaned name=GetMaxEnemyDistance subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool GetMaxEnemyDistance_140E9A690(NPC* npc, Entity* enemy, Memory* memory, float* range)
 {
     const Settings& settings = g_Settings_165E4B850[npc->settings];

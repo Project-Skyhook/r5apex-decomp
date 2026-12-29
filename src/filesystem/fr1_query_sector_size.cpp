@@ -1,3 +1,4 @@
+// Source Engine filesystem: QuerySectorSize implementation.
 #include "tier0/platform.h"
 #include <cstring>
 
@@ -71,7 +72,7 @@ FORCEINLINE void MakeAbsolutePath(char (&out)[N], const char* path)
 }
 }
 
-// @decomp va=0x14038e640 symbol=QuerySectorSize_14038E640 status=matched name=sub_14038e640 subsys=files_and_rpak
+// @decomp va=0x14038e640 symbol=QuerySectorSize_14038E640 status=cleaned name=QuerySectorSize subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE u32 QuerySectorSize_14038E640(const char* path)
 {
     if (!path[0] || !path[1] || (path[0] == '\\' && path[1] == '\\') ||

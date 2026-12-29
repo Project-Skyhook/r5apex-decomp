@@ -1,3 +1,4 @@
+// Source Engine networksystem: LocalizeText implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -17,7 +18,7 @@ struct Localization
 extern "C" Localization* g_Localize_14D40B388;
 }
 
-// @decomp va=0x14031e900 symbol=LocalizeText_14031E900 status=matched name=sub_14031e900 subsys=network
+// @decomp va=0x14031e900 symbol=LocalizeText_14031E900 status=cleaned name=LocalizeText subsys=network
 extern "C" DECOMP_NOINLINE void LocalizeText_14031E900(const char* key, char* out, int size)
 {
     wchar_t buffer[1024];

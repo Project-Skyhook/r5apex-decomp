@@ -1,3 +1,4 @@
+// Server AI CAI_FollowBehavior helpers: select schedule break enemy LOS if outside engage dist, select follow failure schedule, and select schedule take cover from unreachable enemy.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -50,7 +51,7 @@ static FORCEINLINE bool HasFollowTarget(unsigned handle)
     return entry->serial == serial && entry->entity;
 }
 
-// @decomp va=0x140ed96a0 symbol=SelectSchedule_BreakEnemyLosIfOutsideEngageDist_140ED96A0 status=matched subsys=ai_and_nav
+// @decomp va=0x140ed96a0 symbol=SelectSchedule_BreakEnemyLosIfOutsideEngageDist_140ED96A0 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectSchedule_BreakEnemyLosIfOutsideEngageDist_140ED96A0(NPC* self)
 {
     if (!self->methods->GetEnemy(self))
@@ -60,7 +61,7 @@ extern "C" DECOMP_NOINLINE int SelectSchedule_BreakEnemyLosIfOutsideEngageDist_1
     return !(static_cast<byte>(self->conditions >> 13) & 1) ? 14 : 29;
 }
 
-// @decomp va=0x140ee3980 symbol=SelectFollowFailureSchedule status=matched name=CAI_FollowBehavior::vfunc_30 subsys=ai_and_nav
+// @decomp va=0x140ee3980 symbol=SelectFollowFailureSchedule status=cleaned name=CAI_FollowBehavior::vfunc_30 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectFollowFailureSchedule(FollowBehavior* self, int schedule, int task)
 {
     if (schedule == 40 && task == 12)
@@ -72,7 +73,7 @@ extern "C" DECOMP_NOINLINE int SelectFollowFailureSchedule(FollowBehavior* self,
 }
 
 
-// @decomp va=0x140ed9610 symbol=SelectSchedule_TakeCoverFromUnreachableEnemy_140ED9610 status=matched subsys=ai_and_nav
+// @decomp va=0x140ed9610 symbol=SelectSchedule_TakeCoverFromUnreachableEnemy_140ED9610 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectSchedule_TakeCoverFromUnreachableEnemy_140ED9610(NPC* self)
 {
     void* enemy = self->methods->GetEnemy(self);

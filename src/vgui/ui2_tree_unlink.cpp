@@ -1,3 +1,4 @@
+// Source Engine vgui: UnlinkTreeNode implementation.
 #include "tier1/utl_tree_ops.h"
 
 namespace
@@ -21,7 +22,7 @@ static FORCEINLINE void Replace(Tree* tree, int node, int replacement)
 }
 }
 
-// @decomp va=0x14052dbd0 symbol=UnlinkTreeNode_14052DBD0 status=matched name=sub_14052dbd0 subsys=vgui_and_input
+// @decomp va=0x14052dbd0 symbol=UnlinkTreeNode_14052DBD0 status=cleaned name=UnlinkTreeNode subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void UnlinkTreeNode_14052DBD0(Tree* tree, int node)
 {
     if (node == -1)

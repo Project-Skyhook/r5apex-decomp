@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <float.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CGaussianNoiseProxy::vfunc_0, CExponentialProxy::vfunc_0, and 3 more.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Material;
@@ -60,7 +64,7 @@ extern "C" bool InitResultVar_1406E7910(void*, Material*, KeyValues*);
 extern "C" unsigned char InitMaterialParam_1406E74C0(MaterialParam*, Material*, KeyValues*, const char*, bool, float);
 }
 
-// @decomp va=0x140708720 symbol=InitGaussianNoiseProxy status=matched name=CGaussianNoiseProxy::vfunc_0 subsys=client_entities
+// @decomp va=0x140708720 symbol=InitGaussianNoiseProxy status=cleaned name=CGaussianNoiseProxy::vfunc_0 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool InitGaussianNoiseProxy(GaussianNoiseProxy* proxy, Material* material, KeyValues* config)
 {
     if (!InitResultVar_1406E7910(proxy, material, config))
@@ -74,7 +78,7 @@ extern "C" DECOMP_NOINLINE bool InitGaussianNoiseProxy(GaussianNoiseProxy* proxy
     return InitMaterialParam_1406E74C0(&proxy->maximum, material, config, "maxVal", true, FLT_MAX) != 0;
 }
 
-// @decomp va=0x1407088f0 symbol=InitExponentialProxy status=matched name=CExponentialProxy::vfunc_0 subsys=client_entities
+// @decomp va=0x1407088f0 symbol=InitExponentialProxy status=cleaned name=CExponentialProxy::vfunc_0 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool InitExponentialProxy(ExponentialProxy* proxy, Material* material, KeyValues* config)
 {
     if (!InitFunctionProxy_1406E7D10(proxy, material, config))
@@ -89,7 +93,7 @@ extern "C" DECOMP_NOINLINE bool InitExponentialProxy(ExponentialProxy* proxy, Ma
 }
 
 
-// @decomp va=0x140708820 symbol=BindGaussianNoiseProxy status=matched name=CGaussianNoiseProxy::vfunc_1 subsys=client_entities
+// @decomp va=0x140708820 symbol=BindGaussianNoiseProxy status=cleaned name=CGaussianNoiseProxy::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void BindGaussianNoiseProxy(GaussianNoiseProxy* proxy)
 {
     const float mean = ReadMaterialParam_1406E76A0(&proxy->mean);
@@ -111,7 +115,7 @@ extern "C" DECOMP_NOINLINE void BindGaussianNoiseProxy(GaussianNoiseProxy* proxy
 
 
 
-// @decomp va=0x140708460 symbol=InitLinearRampProxy status=matched name=CLinearRampProxy::vfunc_0 subsys=client_entities
+// @decomp va=0x140708460 symbol=InitLinearRampProxy status=cleaned name=CLinearRampProxy::vfunc_0 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool InitLinearRampProxy(LinearRampProxy* proxy, Material* material, KeyValues* config)
 {
     if (!InitResultVar_1406E7910(proxy, material, config))
@@ -121,7 +125,7 @@ extern "C" DECOMP_NOINLINE bool InitLinearRampProxy(LinearRampProxy* proxy, Mate
     return InitMaterialParam_1406E74C0(&proxy->initialValue, material, config, "initialValue", true, 0.0f) != 0;
 }
 
-// @decomp va=0x140708670 symbol=BindUniformNoiseProxy status=matched name=CUniformNoiseProxy::vfunc_1 subsys=client_entities
+// @decomp va=0x140708670 symbol=BindUniformNoiseProxy status=cleaned name=CUniformNoiseProxy::vfunc_1 subsys=client_entities
 extern "C" DECOMP_NOINLINE void BindUniformNoiseProxy(UniformNoiseProxy* proxy)
 {
     auto* methods = g_RandomStream_14D415020->methods;

@@ -1,3 +1,4 @@
+// Source Engine materialsystem: CopyTextureLevels implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -38,7 +39,7 @@ extern "C" unsigned g_Frame_14C1E13D0;
 extern "C" CopyJob g_QueuedCopies_14C1E13E8[8192];
 }
 
-// @decomp va=0x1403f00d0 symbol=CopyTextureLevels_1403F00D0 status=matched name=sub_1403f00d0 subsys=rendering
+// @decomp va=0x1403f00d0 symbol=CopyTextureLevels_1403F00D0 status=cleaned name=CopyTextureLevels subsys=rendering
 extern "C" DECOMP_NOINLINE void CopyTextureLevels_1403F00D0(CopyJob* job)
 {
     void* source = job->texture->resource;

@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: UpdateEdgeType.
+// ---------------------------------------------------------------------------
+
 namespace BreakablePanel
 {
 enum Side { Bottom, Right, Top, Left };
@@ -32,7 +36,7 @@ struct Surface
 
 extern "C" void AddToRenderList_14063A220(Surface*, int, int, Side, Edge, int);
 
-// @decomp va=0x140639cc0 symbol=UpdateEdgeType_140639CC0 status=matched name=sub_140639cc0 subsys=client_entities
+// @decomp va=0x140639cc0 symbol=UpdateEdgeType_140639CC0 status=cleaned name=UpdateEdgeType subsys=client_entities
 extern "C" void UpdateEdgeType_140639CC0(Surface *surface, int x, int y, int style)
 {
     if (!surface->Contains(x, y))

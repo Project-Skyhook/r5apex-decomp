@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine game/shared: PlayerMelee_RegisterScriptFunctions implementation.
 #include "tier0/platform.h"
 
 namespace ServerMeleeScript
@@ -52,7 +53,7 @@ static FORCEINLINE void Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x140fa53d0 symbol=PlayerMelee_RegisterScriptFunctions_140FA53D0 status=matched name=sub_140fa53d0 subsys=weapons_and_combat
+// @decomp va=0x140fa53d0 symbol=PlayerMelee_RegisterScriptFunctions_140FA53D0 status=cleaned name=PlayerMelee_RegisterScriptFunctions subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void PlayerMelee_RegisterScriptFunctions_140FA53D0(void* vm)
 {
     using namespace ServerMeleeScript;

@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InitLocalPlayer.
+// ---------------------------------------------------------------------------
+
 namespace LocalPlayerInit
 {
 struct Player { byte pad[0x38]; int index; };
@@ -60,7 +64,7 @@ static FORCEINLINE void Update()
         g_Engine_14D415040->vt->Update(g_Engine_14D415040);
 }
 
-// @decomp va=0x14067ae00 symbol=InitLocalPlayer_14067AE00 status=matched name=sub_14067ae00 subsys=client_entities
+// @decomp va=0x14067ae00 symbol=InitLocalPlayer_14067AE00 status=cleaned name=InitLocalPlayer subsys=client_entities
 extern "C" void InitLocalPlayer_14067AE00(Player *player)
 {
     if (g_Ready_1681A0A80[player->index-1] || !Ready_1407D93E0(player))

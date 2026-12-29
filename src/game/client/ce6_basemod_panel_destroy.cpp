@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: BaseModPanel_Destroy.
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Panel;
 struct Registry;
@@ -99,7 +103,7 @@ static FORCEINLINE void Clear(Buffer& buffer, uint64 empty) {
 }
 }
 
-// @decomp va=0x14092a870 symbol=BaseModPanel_Destroy status=matched name=sub_14092a870 subsys=client_entities
+// @decomp va=0x14092a870 symbol=BaseModPanel_Destroy status=cleaned name=BaseModPanel_Destroy subsys=client_entities
 extern "C" void BaseModPanel_Destroy(GameUI* ui) {
     ui->vtable = g_BaseModPanelMethods_1414878B8;
     const uint64 empty = 0;

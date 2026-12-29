@@ -1,3 +1,4 @@
+// Source Engine game/shared: BaseViewport_Construct implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -107,7 +108,7 @@ static bool g_messageMap;
 static bool g_animationMap;
 static bool g_variableMap;
 
-// @decomp va=0x140a6be80 symbol=BaseViewport_Construct_140A6BE80 status=matched name=sub_140a6be80 subsys=weapons_and_combat
+// @decomp va=0x140a6be80 symbol=BaseViewport_Construct_140A6BE80 status=cleaned name=BaseViewport_Construct subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Viewport* BaseViewport_Construct_140A6BE80(Viewport* viewport)
 {
     EditablePanel_Init_14049E5B0(viewport, nullptr, "CBaseViewport");

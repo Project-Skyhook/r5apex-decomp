@@ -1,3 +1,4 @@
+// Source Engine game/shared: SetWeaponScriptFields implementation.
 #include "vscript/script_numeric.h"
 using namespace ScriptNumeric;
 
@@ -30,7 +31,7 @@ static FORCEINLINE void PushInt(VM* vm, int n)
 }
 }
 
-// @decomp va=0x14100b0c0 symbol=SetWeaponScriptFields_14100B0C0 status=matched name=sub_14100b0c0 subsys=weapons_and_combat
+// @decomp va=0x14100b0c0 symbol=SetWeaponScriptFields_14100B0C0 status=cleaned name=SetWeaponScriptFields subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetWeaponScriptFields_14100B0C0(void* first, void* second, bool flag, int value, int count)
 {
     VM* vm = g_Script_14D4EA680->vm;

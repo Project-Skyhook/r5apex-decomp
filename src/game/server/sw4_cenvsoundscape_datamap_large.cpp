@@ -1,3 +1,4 @@
+// Server CEnvSoundscape datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -58,7 +59,7 @@ struct Registration
 }
 using namespace EntityFields_140E07140;
 
-// @decomp va=0x140e07140 symbol=GetCEnvSoundscapeDataMap status=matched name=sub_140e07140 subsys=server_and_world
+// @decomp va=0x140e07140 symbol=GetCEnvSoundscapeDataMap status=cleaned name=GetCEnvSoundscapeDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCEnvSoundscapeDataMap(void* entity)
 {
     static Registration registration;

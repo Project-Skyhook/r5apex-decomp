@@ -1,3 +1,4 @@
+// Server create blended motor.
 #include <string.h>
 // @decomp-flags /volatile:iso
 #include <intrin.h>
@@ -67,7 +68,7 @@ extern "C" void Init_140F03430(Motor*, void*);
 extern "C" byte g_Methods_1415290E8[];
 extern "C" byte g_Secondary_141520E78[];
 
-// @decomp va=0x140d53f90 symbol=CreateBlendedMotor status=matched name=shared_vfunc_d53f90 subsys=server_and_world
+// @decomp va=0x140d53f90 symbol=CreateBlendedMotor status=cleaned name=CreateBlendedMotor subsys=server_and_world
 extern "C" Motor* CreateBlendedMotor(void* owner)
 {
     Motor* motor = static_cast<Motor*>(Allocate(sizeof(Motor)));

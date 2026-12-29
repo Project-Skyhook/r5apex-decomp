@@ -1,3 +1,4 @@
+// Server allocate array slot.
 // @decomp-ltcg
 #include "tier0/platform.h"
 
@@ -96,7 +97,7 @@ static FORCEINLINE Array* CreateArray()
 }
 using namespace ServerArrays;
 
-// @decomp va=0x140e47410 symbol=AllocateArraySlot_140E47410 status=matched name=sub_140e47410 subsys=server_and_world
+// @decomp va=0x140e47410 symbol=AllocateArraySlot_140E47410 status=cleaned name=AllocateArraySlot subsys=server_and_world
 extern "C" DECOMP_NOINLINE int AllocateArraySlot_140E47410()
 {
     if (!table_165C56A00.size)

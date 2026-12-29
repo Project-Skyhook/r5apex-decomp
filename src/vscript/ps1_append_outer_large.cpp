@@ -1,3 +1,4 @@
+// Source Engine vscript: AppendOuter implementation.
 #include <new>
 #include "tier0/platform.h"
 
@@ -78,7 +79,7 @@ struct OuterList
 extern "C" Outer* Reallocate_14108D990(Outer*, u32, u32, u32);
 }
 
-// @decomp va=0x141088500 symbol=AppendOuter_141088500 status=matched name=sub_141088500 subsys=squirrel_vm
+// @decomp va=0x141088500 symbol=AppendOuter_141088500 status=cleaned name=AppendOuter subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE Outer* AppendOuter_141088500(OuterList* list, const Outer& value)
 {
     if (list->capacity <= list->count)

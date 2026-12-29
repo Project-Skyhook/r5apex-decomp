@@ -1,3 +1,4 @@
+// Server send init dt player waypoint.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -158,7 +159,7 @@ extern "C" Table SendTable_14238E4A0;
 }
 using namespace Send_DT_PlayerWaypoint;
 
-// @decomp va=0x140c081e0 symbol=SendInit_DT_PlayerWaypoint status=matched name=sub_140c081e0 subsys=server_and_world
+// @decomp va=0x140c081e0 symbol=SendInit_DT_PlayerWaypoint status=cleaned name=SendInit_DT_PlayerWaypoint subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_PlayerWaypoint()
 {
     static Property props[] = {

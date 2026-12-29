@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_Player::vfunc_12 (PlayerDrawModel).
+// ---------------------------------------------------------------------------
+
 namespace PlayerRender
 {
 struct Angles
@@ -30,7 +34,7 @@ static FORCEINLINE void SetAngles(Player *self, float pitch, float yaw, float ro
     }
 }
 
-// @decomp va=0x140681360 symbol=PlayerDrawModel_140681360 status=matched name=C_Player::vfunc_12 subsys=client_entities
+// @decomp va=0x140681360 symbol=PlayerDrawModel_140681360 status=cleaned name=C_Player::vfunc_12 subsys=client_entities
 extern "C" int PlayerDrawModel_140681360(byte *renderable, void *context, int flags, void *data)
 {
     auto self = reinterpret_cast<Player*>(renderable - 0x10);

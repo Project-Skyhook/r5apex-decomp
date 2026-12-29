@@ -1,3 +1,4 @@
+// Source Engine vscript: PreIncrement, PostIncrement, PreIncrementMember, and PostIncrementMember implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -91,7 +92,7 @@ struct Instance
 };
 }
 
-// @decomp va=0x14109c2b0 symbol=PreIncrement_14109C2B0 status=matched name=sub_14109C2B0 subsys=squirrel_vm
+// @decomp va=0x14109c2b0 symbol=PreIncrement_14109C2B0 status=cleaned name=PreIncrement subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool PreIncrement_14109C2B0(VM* vm, Object& result, Object& value, int step)
 {
     if (value.type == 0x05000002)
@@ -112,7 +113,7 @@ extern "C" DECOMP_NOINLINE bool PreIncrement_14109C2B0(VM* vm, Object& result, O
     return true;
 }
 
-// @decomp va=0x14109c360 symbol=PostIncrement_14109C360 status=matched name=sub_14109C360 subsys=squirrel_vm
+// @decomp va=0x14109c360 symbol=PostIncrement_14109C360 status=cleaned name=PostIncrement subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool PostIncrement_14109C360(VM* vm, Object& result, Object& value, int step)
 {
     if (value.type == 0x05000002)
@@ -131,7 +132,7 @@ extern "C" DECOMP_NOINLINE bool PostIncrement_14109C360(VM* vm, Object& result, 
     return false;
 }
 
-// @decomp va=0x14109c640 symbol=PreIncrementMember_14109C640 status=matched name=sub_14109C640 subsys=squirrel_vm
+// @decomp va=0x14109c640 symbol=PreIncrementMember_14109C640 status=cleaned name=PreIncrementMember subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool PreIncrementMember_14109C640(VM* vm, Object& result, Instance& self, int field, int step)
 {
     Object& value = self.record->members[self.base + field];
@@ -153,7 +154,7 @@ extern "C" DECOMP_NOINLINE bool PreIncrementMember_14109C640(VM* vm, Object& res
     return true;
 }
 
-// @decomp va=0x14109c700 symbol=PostIncrementMember_14109C700 status=matched name=sub_14109C700 subsys=squirrel_vm
+// @decomp va=0x14109c700 symbol=PostIncrementMember_14109C700 status=cleaned name=PostIncrementMember subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool PostIncrementMember_14109C700(VM* vm, Object& result, Instance& self, int field, int step)
 {
     Object& value = self.record->members[self.base + field];

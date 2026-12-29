@@ -1,3 +1,4 @@
+// Server AI select goal route schedule.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -42,7 +43,7 @@ extern "C" void CalcAbsolutePosition_140D00790(NPC*);
 extern "C" bool SetRoute_140EDB3F0(NPC*, const Vector&, int);
 extern "C" bool CheckRoute_140EDD150(NPC*, int, int);
 
-// @decomp va=0x140eda810 symbol=SelectGoalRouteSchedule status=matched subsys=ai_and_nav
+// @decomp va=0x140eda810 symbol=SelectGoalRouteSchedule status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectGoalRouteSchedule(NPC* self)
 {
     if (!(static_cast<byte>(self->conditions >> 6) & 1) || self->distance > 5000.0f)

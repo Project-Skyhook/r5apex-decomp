@@ -1,4 +1,9 @@
 #include "tier0/platform.h"
+
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetViewPosition.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 #pragma pack(push, 4)
@@ -65,7 +70,7 @@ FORCEINLINE void Copy(Vector3& to, const Vector3& from)
 }
 }
 
-// @decomp va=0x1405d6590 symbol=GetViewPosition_1405D6590 status=matched name=sub_1405d6590 subsys=client_entities
+// @decomp va=0x1405d6590 symbol=GetViewPosition_1405D6590 status=cleaned name=GetViewPosition subsys=client_entities
 extern "C" DECOMP_NOINLINE void GetViewPosition_1405D6590(Vector3* position, Vector3* angles)
 {
     Copy(*position, g_ViewOrigin_164323548);

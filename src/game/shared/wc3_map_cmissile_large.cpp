@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine game/shared: GetMissileDataMap implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -91,7 +92,7 @@ extern "C" void Input_140FC9BE0();
 }
 using namespace EntityFields_140FC7A80;
 
-// @decomp va=0x140fc7a80 symbol=GetMissileDataMap status=matched name=sub_140fc7a80 subsys=weapons_and_combat
+// @decomp va=0x140fc7a80 symbol=GetMissileDataMap status=cleaned name=GetMissileDataMap subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Map* GetMissileDataMap(char* storage)
 {
     static Names names = { "CMissile", 8, nullptr, 0, 0, 0 };

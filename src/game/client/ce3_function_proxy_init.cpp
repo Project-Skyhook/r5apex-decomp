@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InitFunctionProxy, InitBinaryFunctionProxy.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct KeyValues;
@@ -26,7 +30,7 @@ extern "C" const char* GetString_140474AE0(KeyValues*, const char*, const char*)
 extern "C" bool InitResultVar_1406E7910(void*, Material*, KeyValues*);
 }
 
-// @decomp va=0x1406e7d10 symbol=InitFunctionProxy_1406E7D10 status=matched name=shared_vfunc_6e7d10 subsys=client_entities
+// @decomp va=0x1406e7d10 symbol=InitFunctionProxy_1406E7D10 status=cleaned name=InitFunctionProxy subsys=client_entities
 extern "C" DECOMP_NOINLINE bool InitFunctionProxy_1406E7D10(FunctionProxy* proxy, Material* material, KeyValues* config)
 {
     if (!InitResultVar_1406E7910(proxy, material, config))
@@ -56,7 +60,7 @@ extern "C" DECOMP_NOINLINE bool InitFunctionProxy_1406E7D10(FunctionProxy* proxy
     return true;
 }
 
-// @decomp va=0x1407072d0 symbol=InitBinaryFunctionProxy status=matched name=shared_vfunc_7072d0 subsys=client_entities
+// @decomp va=0x1407072d0 symbol=InitBinaryFunctionProxy status=cleaned name=InitBinaryFunctionProxy subsys=client_entities
 extern "C" DECOMP_NOINLINE bool InitBinaryFunctionProxy(FunctionProxy* proxy, Material* material, KeyValues* config)
 {
     return InitFunctionProxy_1406E7D10(proxy, material, config) && proxy->source2 != -1;

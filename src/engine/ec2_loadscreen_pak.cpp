@@ -1,3 +1,4 @@
+// Source Engine engine: Mod_LoadLoadscreenPakForLevel implementation.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -16,7 +17,7 @@ extern "C" void LoadscreenPakCallback_1401B3280();
 extern "C" bool WaitForPak_140441520(int, void(*)());
 }
 
-// @decomp va=0x14023be30 symbol=LoadLoadscreenPakForLevel_14023BE30 status=matched name=Mod_LoadLoadscreenPakForLevel subsys=engine_core
+// @decomp va=0x14023be30 symbol=LoadLoadscreenPakForLevel_14023BE30 status=cleaned name=Mod_LoadLoadscreenPakForLevel subsys=engine_core
 extern "C" DECOMP_NOINLINE void LoadLoadscreenPakForLevel_14023BE30(const char* level)
 {
     char path[260];

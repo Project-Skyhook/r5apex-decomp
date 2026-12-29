@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ScriptUpdateMenu, ScriptSetMenuFlag, GetSelectedEntity, and 1 more.
+// ---------------------------------------------------------------------------
+
 namespace ClientScriptMenu
 {
 using namespace ScriptBinding;
@@ -26,7 +30,7 @@ static FORCEINLINE bool IsMenu(Menu* menu)
     return menu->methods->Type(menu) == expected;
 }
 
-// @decomp va=0x1407ada20 symbol=ScriptUpdateMenu_1407ADA20 status=matched name=sub_1407ada20 subsys=client_entities
+// @decomp va=0x1407ada20 symbol=ScriptUpdateMenu_1407ADA20 status=cleaned name=ScriptUpdateMenu subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptUpdateMenu_1407ADA20(VM* vm)
 {
     Value arg = vm->args[1];
@@ -40,7 +44,7 @@ extern "C" DECOMP_NOINLINE int ScriptUpdateMenu_1407ADA20(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x1407adc80 symbol=ScriptSetMenuFlag_1407ADC80 status=matched name=sub_1407adc80 subsys=client_entities
+// @decomp va=0x1407adc80 symbol=ScriptSetMenuFlag_1407ADC80 status=cleaned name=ScriptSetMenuFlag subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptSetMenuFlag_1407ADC80(VM* vm)
 {
     int enabled = vm->args[2].integer;
@@ -60,7 +64,7 @@ extern "C" int g_Selection_1422D08D0;
 extern "C" void** g_EntityList_1421B3FA8;
 extern "C" void PushEntity_1405A90B0(VM*, void*);
 
-// @decomp va=0x1407af9f0 symbol=GetSelectedEntity_1407AF9F0 status=matched name=sub_1407af9f0 subsys=client_entities
+// @decomp va=0x1407af9f0 symbol=GetSelectedEntity_1407AF9F0 status=cleaned name=GetSelectedEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetSelectedEntity_1407AF9F0(VM* vm)
 {
     using Lookup = void* (*)(void*, int*);
@@ -84,7 +88,7 @@ extern "C" DECOMP_NOINLINE int GetSelectedEntity_1407AF9F0(VM* vm)
 extern "C" u16 FindModel_140771020(const char*, const char*);
 extern "C" void* g_Models_14D40B328;
 
-// @decomp va=0x1407b2390 symbol=StreamModelIsResident_1407B2390 status=matched name=sub_1407b2390 subsys=client_entities
+// @decomp va=0x1407b2390 symbol=StreamModelIsResident_1407B2390 status=cleaned name=StreamModelIsResident subsys=client_entities
 extern "C" DECOMP_NOINLINE int StreamModelIsResident_1407B2390(VM* vm)
 {
     u16 model = FindModel_140771020("StreamModelIsResident", vm->args[1].stringObject + 0x40);

@@ -1,3 +1,4 @@
+// Server AI init assault behavior and get assault point.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -25,7 +26,7 @@ extern "C" void InitAssaultBehavior_140EBD560(NPC*, const Vector&, const Vector&
 extern "C" Vector* GetPoint_140EE0210(Assault*);
 }
 
-// @decomp va=0x140ebd4f0 symbol=InitAssaultBehavior_140EBD4F0 status=matched name=sub_140ebd4f0 subsys=ai_and_nav
+// @decomp va=0x140ebd4f0 symbol=InitAssaultBehavior_140EBD4F0 status=cleaned name=InitAssaultBehavior subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void InitAssaultBehavior_140EBD4F0(NPC* npc, const Vector& point)
 {
     Vector extents = g_Hulls_1427C2878[npc->hull].extents;
@@ -35,7 +36,7 @@ extern "C" DECOMP_NOINLINE void InitAssaultBehavior_140EBD4F0(NPC* npc, const Ve
     InitAssaultBehavior_140EBD560(npc, point, extents);
 }
 
-// @decomp va=0x140ebd960 symbol=GetAssaultPoint_140EBD960 status=matched name=sub_140ebd960 subsys=ai_and_nav
+// @decomp va=0x140ebd960 symbol=GetAssaultPoint_140EBD960 status=cleaned name=GetAssaultPoint subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* GetAssaultPoint_140EBD960(NPC* npc, Vector* result)
 {
     __declspec(align(16)) Assault* assault;

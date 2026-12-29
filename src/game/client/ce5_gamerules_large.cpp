@@ -3,6 +3,10 @@
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_GameRules::RegisterScriptFunctions.
+// ---------------------------------------------------------------------------
+
 namespace GameRulesScript
 {
 struct Arguments
@@ -146,7 +150,7 @@ static FORCEINLINE void* Append(Arguments& args, int value)
 }
 }
 
-// @decomp va=0x140834fe0 symbol=GameRules_RegisterScriptFunctions_140834FE0 status=matched name=C_GameRules::RegisterScriptFunctions subsys=client_entities
+// @decomp va=0x140834fe0 symbol=GameRules_RegisterScriptFunctions_140834FE0 status=cleaned name=C_GameRules::RegisterScriptFunctions subsys=client_entities
 extern "C" DECOMP_NOINLINE void GameRules_RegisterScriptFunctions_140834FE0(void* context)
 {
     using namespace GameRulesScript;

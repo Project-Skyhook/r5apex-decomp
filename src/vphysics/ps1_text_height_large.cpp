@@ -1,3 +1,4 @@
+// Source Engine vphysics: CMatSystemSurface::vfunc_198 (DrawTextHeight) implementation.
 #include "tier0/platform.h"
 #include <stdarg.h>
 #include <stdio.h>
@@ -7,7 +8,7 @@ extern "C" __declspec(noalias) void GetCharABC_1405433B0(void*, int, int, int*, 
 extern "C" int FontTall_140543280(void*, int);
 extern "C" __declspec(noalias) void FindBreak_140547BE0(void*, int, const char*, int&, int&);
 
-// @decomp va=0x140547e40 symbol=DrawTextHeight_140547E40 status=matched name=CMatSystemSurface::vfunc_198 subsys=physics
+// @decomp va=0x140547e40 symbol=DrawTextHeight_140547E40 status=cleaned name=CMatSystemSurface::vfunc_198 subsys=physics
 extern "C" DECOMP_NOINLINE void DrawTextHeight_140547E40(void* surface, int font, int width, int& height,
                                                           const char* format, ...)
 {

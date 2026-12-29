@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+// Source Engine rtech: MaterialTables_Destroy implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -65,7 +66,7 @@ FORCEINLINE void Purge(Tree<Index>& tree)
 }
 }
 
-// @decomp va=0x1403bb310 symbol=MaterialTables_Destroy_1403BB310 status=matched name=sub_1403bb310 subsys=files_and_rpak
+// @decomp va=0x1403bb310 symbol=MaterialTables_Destroy_1403BB310 status=cleaned name=MaterialTables_Destroy subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void MaterialTables_Destroy_1403BB310(MaterialTables* tables)
 {
     DeleteCriticalSection(tables->mutex);

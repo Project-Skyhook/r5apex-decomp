@@ -1,3 +1,4 @@
+// Source Engine engine: InitIntVectorStorage and FastRemoveModelPointer helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -30,7 +31,7 @@ FORCEINLINE int FindPointer(const VectorStorage<void*>& self, void* const& value
 
 }
 
-// @decomp va=0x1401e9980 symbol=InitIntVectorStorage_1401E9980 status=matched name=sub_1401e9980 subsys=engine_core
+// @decomp va=0x1401e9980 symbol=InitIntVectorStorage_1401E9980 status=cleaned name=InitIntVectorStorage subsys=engine_core
 extern "C" DECOMP_NOINLINE VectorStorage<int>* InitIntVectorStorage_1401E9980(VectorStorage<int>* __restrict self, int grow, ptrdiff_t capacity)
 {
     self->grow = grow;
@@ -47,7 +48,7 @@ extern "C" DECOMP_NOINLINE VectorStorage<int>* InitIntVectorStorage_1401E9980(Ve
 }
 
 
-// @decomp va=0x1401e9920 symbol=FastRemoveModelPointer_1401E9920 status=matched name=sub_1401e9920 subsys=engine_core
+// @decomp va=0x1401e9920 symbol=FastRemoveModelPointer_1401E9920 status=cleaned name=FastRemoveModelPointer subsys=engine_core
 extern "C" DECOMP_NOINLINE bool FastRemoveModelPointer_1401E9920(VectorStorage<void*>* self, void* const& value)
 {
     const int index = FindPointer(*self, value);

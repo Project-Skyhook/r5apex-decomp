@@ -1,3 +1,4 @@
+// Server send init dt TE break model.
 // @decomp-ltcg
 // @decomp-remove-flag /GT
 // @decomp-flags /GA
@@ -200,7 +201,7 @@ extern "C" Table SendTable_1427B7BE0;
 }
 using namespace Send_DT_TEBreakModel;
 
-// @decomp va=0x140e1e860 symbol=SendInit_DT_TEBreakModel status=matched name=sub_140e1e860 subsys=server_and_world
+// @decomp va=0x140e1e860 symbol=SendInit_DT_TEBreakModel status=cleaned name=SendInit_DT_TEBreakModel subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SendInit_DT_TEBreakModel()
 {
     static Property props[] = {

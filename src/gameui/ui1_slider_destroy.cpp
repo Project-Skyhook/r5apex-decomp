@@ -1,3 +1,4 @@
+// Source Engine gameui: BaseModUI::SliderControl::vfunc_37 (DeleteSliderControl) implementation.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -21,7 +22,7 @@ extern "C" void Delete_14117FCF0(void*, size_t);
 extern "C" void DestroyBase_14049E930(Slider*);
 }
 
-// @decomp va=0x14094dc20 symbol=DeleteSliderControl_14094DC20 status=matched name=BaseModUI::SliderControl::vfunc_37 subsys=hud_and_rui
+// @decomp va=0x14094dc20 symbol=DeleteSliderControl_14094DC20 status=cleaned name=BaseModUI::SliderControl::vfunc_37 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE Slider* DeleteSliderControl_14094DC20(Slider* slider, unsigned flags)
 {
     slider->methods = g_SliderMethods_14148D608;

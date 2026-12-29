@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CreateParticle.
+// ---------------------------------------------------------------------------
+
 namespace ParticleAttach
 {
 struct Vector { float x,y,z; };
@@ -101,7 +105,7 @@ static FORCEINLINE Particle *Create(void *owner,const char *name,Vector origin,u
     return nullptr;
 }
 
-// @decomp va=0x140643460 symbol=CreateParticle_140643460 status=matched name=sub_140643460 subsys=client_entities
+// @decomp va=0x140643460 symbol=CreateParticle_140643460 status=cleaned name=CreateParticle subsys=client_entities
 extern "C" void CreateParticle_140643460(System *self)
 {
     Matrix matrix;

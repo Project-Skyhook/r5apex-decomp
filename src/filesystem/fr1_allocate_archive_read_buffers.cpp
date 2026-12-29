@@ -1,3 +1,4 @@
+// Source Engine filesystem: AllocateArchiveReadBuffers implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -32,7 +33,7 @@ extern "C" Allocator* CreateAllocator_140462930();
 extern "C" void* Clear_14119FFD0(void*, int, size_t);
 }
 
-// @decomp va=0x140398950 symbol=AllocateArchiveReadBuffers_140398950 status=matched name=sub_140398950 subsys=files_and_rpak
+// @decomp va=0x140398950 symbol=AllocateArchiveReadBuffers_140398950 status=cleaned name=AllocateArchiveReadBuffers subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void AllocateArchiveReadBuffers_140398950(ArchiveReader* reader, u32 count)
 {
     Allocator* allocator = g_Allocator_14D40B538;

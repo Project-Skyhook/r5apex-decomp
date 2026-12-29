@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DynamicLight_SetColor, DynamicLight_SetExponent, DynamicLight_SetCockpitLight.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct DynamicLight
@@ -27,7 +31,7 @@ FORCEINLINE bool IsClientOnly(DynamicLight* light)
 }
 }
 
-// @decomp va=0x140630880 symbol=DynamicLight_SetColor status=matched name=sub_140630880 subsys=client_entities
+// @decomp va=0x140630880 symbol=DynamicLight_SetColor status=cleaned name=DynamicLight_SetColor subsys=client_entities
 extern "C" void DynamicLight_SetColor(DynamicLight* light, const float* color)
 {
     if (!IsClientOnly(light))
@@ -41,7 +45,7 @@ extern "C" void DynamicLight_SetColor(DynamicLight* light, const float* color)
 
 }
 
-// @decomp va=0x140630960 symbol=DynamicLight_SetExponent status=matched name=sub_140630960 subsys=client_entities
+// @decomp va=0x140630960 symbol=DynamicLight_SetExponent status=cleaned name=DynamicLight_SetExponent subsys=client_entities
 extern "C" void DynamicLight_SetExponent(DynamicLight* light, int exponent)
 {
     if (!IsClientOnly(light))
@@ -49,7 +53,7 @@ extern "C" void DynamicLight_SetExponent(DynamicLight* light, int exponent)
     light->exponent = exponent;
 }
 
-// @decomp va=0x1406309b0 symbol=DynamicLight_SetCockpitLight status=matched name=sub_1406309b0 subsys=client_entities
+// @decomp va=0x1406309b0 symbol=DynamicLight_SetCockpitLight status=cleaned name=DynamicLight_SetCockpitLight subsys=client_entities
 extern "C" void DynamicLight_SetCockpitLight(DynamicLight* light, bool enabled)
 {
     if (!IsClientOnly(light))

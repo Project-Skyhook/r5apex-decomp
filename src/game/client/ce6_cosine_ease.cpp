@@ -4,7 +4,11 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 
-// @decomp va=0x1408cc620 symbol=CosineEase status=matched name=sub_1408cc620 subsys=client_entities
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CosineEase.
+// ---------------------------------------------------------------------------
+
+// @decomp va=0x1408cc620 symbol=CosineEase status=cleaned name=CosineEase subsys=client_entities
 extern "C" DECOMP_NOINLINE float CosineEase(float fraction)
 {
     __m128 scaled = _mm_set1_ps(fraction * 3.1415927410125732f);

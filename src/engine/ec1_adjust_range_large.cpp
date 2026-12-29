@@ -1,9 +1,10 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine engine: AdjustRange implementation.
 #include "tier0/platform.h"
 #include <math.h>
 
-// @decomp va=0x1401b8880 symbol=AdjustRange_1401B8880 status=matched name=sub_1401b8880 subsys=engine_core
+// @decomp va=0x1401b8880 symbol=AdjustRange_1401B8880 status=cleaned name=AdjustRange subsys=engine_core
 extern "C" DECOMP_NOINLINE void AdjustRange_1401B8880(float* low, float* high, float steps)
 {
     float zero = -(*low / (*high - *low));

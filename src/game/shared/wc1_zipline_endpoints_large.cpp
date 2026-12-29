@@ -1,3 +1,4 @@
+// Source Engine game/shared: Zipline_GetEndpoints implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -34,7 +35,7 @@ static_assert(offsetof(Zipline, altPoints) == 0xe44, "alternate path");
 extern "C" bool UsePrimaryPath_140A0EDA0(Zipline*);
 }
 
-// @decomp va=0x140a0f5f0 symbol=Zipline_GetEndpoints_140A0F5F0 status=matched name=sub_140a0f5f0 subsys=weapons_and_combat
+// @decomp va=0x140a0f5f0 symbol=Zipline_GetEndpoints_140A0F5F0 status=cleaned name=Zipline_GetEndpoints subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Zipline_GetEndpoints_140A0F5F0(Zipline* line, Zipline* other, Vector* start, Vector* end)
 {
     if (line->methods->HasPath(line))

@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CHudSubtitles::vfunc_8 (ShouldDrawHudSubtitles).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct SubtitlePanel
@@ -35,7 +39,7 @@ extern "C" double Plat_FloatTime();
 extern "C" bool ShouldDrawHudElement_1406F0D40(HudSubtitles*);
 }
 
-// @decomp va=0x1406fa940 symbol=ShouldDrawHudSubtitles status=matched name=CHudSubtitles::vfunc_8 subsys=client_entities
+// @decomp va=0x1406fa940 symbol=ShouldDrawHudSubtitles status=cleaned name=CHudSubtitles::vfunc_8 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool ShouldDrawHudSubtitles(HudSubtitles* hud)
 {
     const bool paused = g_Engine_14D415040->methods->IsPaused(g_Engine_14D415040);

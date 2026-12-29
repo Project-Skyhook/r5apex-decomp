@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: SQUserData::vfunc_1 (Miles_ReleaseUserData) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -50,7 +51,7 @@ static FORCEINLINE void Free(Object* self)
 }
 }
 
-// @decomp va=0x141060f90 symbol=Miles_ReleaseUserData_141060F90 status=matched name=SQUserData::vfunc_1 subsys=audio_and_miles
+// @decomp va=0x141060f90 symbol=Miles_ReleaseUserData_141060F90 status=cleaned name=SQUserData::vfunc_1 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_ReleaseUserData_141060F90(UserData* self)
 {
     if (self->hook)

@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: UsePrimaryPath implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -33,7 +34,7 @@ static FORCEINLINE bool SamePoint(const Vector& a, const Vector& b)
 }
 }
 
-// @decomp va=0x140a0eda0 symbol=UsePrimaryPath_140A0EDA0 status=matched name=sub_140a0eda0 subsys=weapons_and_combat
+// @decomp va=0x140a0eda0 symbol=UsePrimaryPath_140A0EDA0 status=cleaned name=UsePrimaryPath subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool UsePrimaryPath_140A0EDA0(Zipline* line)
 {
     if (!line->count)

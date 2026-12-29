@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClientModeShared::HudElementKeyInput.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClientMode
@@ -62,7 +66,7 @@ static FORCEINLINE bool Invoke(void* function, int key)
 extern "C" ClientMode g_Fullscreen_141F29880;
 extern "C" byte __ImageBase;
 
-// @decomp va=0x1405cd6b0 symbol=HudElementKeyInput_1405CD6B0 status=matched name=ClientModeShared::HudElementKeyInput subsys=client_entities
+// @decomp va=0x1405cd6b0 symbol=HudElementKeyInput_1405CD6B0 status=cleaned name=ClientModeShared::HudElementKeyInput subsys=client_entities
 extern "C" DECOMP_NOINLINE int HudElementKeyInput_1405CD6B0(ClientMode* mode, bool down, int code, const char* binding)
 {
     if (&g_Fullscreen_141F29880 != mode &&

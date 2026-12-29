@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Source Engine game/shared: AllocateTreeRecord implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -101,7 +102,7 @@ struct Tree
 };
 }
 
-// @decomp va=0x140a25220 symbol=AllocateTreeRecord_140A25220 status=matched name=sub_140a25220 subsys=weapons_and_combat
+// @decomp va=0x140a25220 symbol=AllocateTreeRecord_140A25220 status=cleaned name=AllocateTreeRecord subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE u16 AllocateTreeRecord_140A25220(Tree* tree)
 {
     u16 index;

@@ -1,3 +1,4 @@
+// Server status effects registration.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -148,7 +149,7 @@ FORCEINLINE void Pop(SQVM* v)
 }
 using namespace StatusEnums;
 
-// @decomp va=0x140c32eb0 symbol=RegisterStatusEffects_140C32EB0 status=matched name=sub_140c32eb0 subsys=server_and_world
+// @decomp va=0x140c32eb0 symbol=RegisterStatusEffects_140C32EB0 status=cleaned name=RegisterStatusEffects subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterStatusEffects_140C32EB0(ScriptVM* script)
 {
     InitStatusEffects_140C329A0(script);

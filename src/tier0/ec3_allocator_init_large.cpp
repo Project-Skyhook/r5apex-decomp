@@ -1,3 +1,4 @@
+// Source Engine tier0: ConstructAllocator implementation.
 #include "tier0/platform.h"
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -123,7 +124,7 @@ struct MemoryAllocator
 };
 }
 
-// @decomp va=0x140461980 symbol=ConstructAllocator status=matched name=sub_140461980 subsys=engine_core
+// @decomp va=0x140461980 symbol=ConstructAllocator status=cleaned name=ConstructAllocator subsys=engine_core
 extern "C" DECOMP_NOINLINE MemoryAllocator* ConstructAllocator(MemoryAllocator* allocator)
 {
     allocator->methods = g_MemoryMethods_14136A7D0;

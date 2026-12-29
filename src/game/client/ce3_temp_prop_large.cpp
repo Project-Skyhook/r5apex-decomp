@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CTempEnts::vfunc_11 (SpawnTemporaryProp).
+// ---------------------------------------------------------------------------
+
 namespace {
 struct PhysicsProp;
 struct Vec3 { float x, y, z; };
@@ -86,7 +90,7 @@ extern "C" void InitStudioHeader_1407CA870(PhysicsProp*);
 extern "C" void SetPropBodygroup_1407CAC60(PhysicsProp*, int, int);
 }
 
-// @decomp va=0x1406d59f0 symbol=SpawnTemporaryProp_1406D59F0 status=matched name=CTempEnts::vfunc_11 subsys=client_entities
+// @decomp va=0x1406d59f0 symbol=SpawnTemporaryProp_1406D59F0 status=cleaned name=CTempEnts::vfunc_11 subsys=client_entities
 extern "C" void SpawnTemporaryProp_1406D59F0(void*, int modelIndex, int skin, const Vec3* position,
     const Vec3* angles, const Vec3* velocity, unsigned flags, unsigned color)
 {

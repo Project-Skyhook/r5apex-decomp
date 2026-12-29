@@ -1,3 +1,4 @@
+// Server finish pushed entities.
 #include "tier0/platform.h"
 
 namespace PushedEntities
@@ -29,7 +30,7 @@ extern void FinishPush_140B5E900(Entity*, const Vector*);
 }
 using namespace PushedEntities;
 
-// @decomp va=0x140d7ebe0 symbol=FinishPushedEntities status=matched name=sub_140d7ebe0 subsys=server_and_world
+// @decomp va=0x140d7ebe0 symbol=FinishPushedEntities status=cleaned name=FinishPushedEntities subsys=server_and_world
 extern "C" void FinishPushedEntities()
 {
     int count = g_Pushed_1423CAE30.count;

@@ -1,3 +1,4 @@
+// Source Engine materialsystem: Sky::CShader::UpdateSkyShader implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -54,7 +55,7 @@ extern "C" Context* g_Context_14D3F7F10;
 extern "C" u16 g_TextureHandleBase_141322DF8;
 }
 
-// @decomp va=0x140423bb0 symbol=UpdateSkyShader_140423BB0 status=matched name=Sky::CShader::vfunc_11 subsys=rendering
+// @decomp va=0x140423bb0 symbol=UpdateSkyShader_140423BB0 status=cleaned name=Sky::CShader::UpdateSkyShader subsys=rendering
 extern "C" DECOMP_NOINLINE void UpdateSkyShader_140423BB0(void*, const Parameters* params, DrawState* __restrict state)
 {
     {

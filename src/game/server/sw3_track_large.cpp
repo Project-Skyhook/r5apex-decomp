@@ -1,3 +1,4 @@
+// Server CPathTrack path track spawn.
 namespace PathTrack
 {
 struct Vector { float x, y, z; };
@@ -13,7 +14,7 @@ extern void SetBounds_140B73330(void*, const Vector&, const Vector&);
 }
 using namespace PathTrack;
 
-// @decomp va=0x140d763f0 symbol=PathTrackSpawn status=matched name=CPathTrack::vfunc_23 subsys=server_and_world
+// @decomp va=0x140d763f0 symbol=PathTrackSpawn status=cleaned name=CPathTrack::vfunc_23 subsys=server_and_world
 extern "C" void PathTrackSpawn(Track* track)
 {
     SetSolid_140B72690(track->collision, 0);

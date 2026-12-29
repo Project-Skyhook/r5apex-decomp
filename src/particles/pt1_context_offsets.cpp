@@ -1,3 +1,4 @@
+// Source Engine particles: BuildParticleContextOffsets implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -35,7 +36,7 @@ struct ParticleDefinition
 extern "C" void UtlVecAddMult_1401ee690(ParticleVector<s64>*, int);
 }
 
-// @decomp va=0x140b12090 symbol=BuildParticleContextOffsets_140B12090 status=matched name=sub_140b12090 subsys=particles
+// @decomp va=0x140b12090 symbol=BuildParticleContextOffsets_140B12090 status=cleaned name=BuildParticleContextOffsets subsys=particles
 extern "C" DECOMP_NOINLINE void BuildParticleContextOffsets_140B12090(ParticleDefinition* definition)
 {
     ParticleVector<ParticleOperator*>* operators[] = {

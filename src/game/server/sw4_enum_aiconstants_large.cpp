@@ -1,3 +1,4 @@
+// Server AI constants registration.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -129,7 +130,7 @@ FORCEINLINE void Pop(SQVM* v)
 }
 using namespace AIConstantsEnums;
 
-// @decomp va=0x140e43bd0 symbol=RegisterAIConstants_140E43BD0 status=matched name=sub_140e43bd0 subsys=server_and_world
+// @decomp va=0x140e43bd0 symbol=RegisterAIConstants_140E43BD0 status=cleaned name=RegisterAIConstants subsys=server_and_world
 extern "C" DECOMP_NOINLINE int RegisterAIConstants_140E43BD0(SQVM* v)
 {
     PushObj(v, v->m_pSharedState->m_Consts);

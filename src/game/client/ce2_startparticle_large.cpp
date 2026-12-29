@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_ParticleSystem::vfunc_2 (ParticleSystem_Start).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ParticleState
@@ -62,7 +66,7 @@ FORCEINLINE bool IsValid(unsigned handle)
 }
 }
 
-// @decomp va=0x140643680 symbol=ParticleSystem_Start status=matched name=C_ParticleSystem::vfunc_2 subsys=client_entities
+// @decomp va=0x140643680 symbol=ParticleSystem_Start status=cleaned name=C_ParticleSystem::vfunc_2 subsys=client_entities
 extern "C" void ParticleSystem_Start(ParticleState* state)
 {
     if (!state->active)

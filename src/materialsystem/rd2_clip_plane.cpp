@@ -1,5 +1,6 @@
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
+// Source Engine materialsystem: ClipPlane implementation.
 #include "tier0/platform.h"
 
 namespace RenderBounds
@@ -33,7 +34,7 @@ static FORCEINLINE void Intersect(Vector& destination, const Vector& source, flo
     destination = result;
 }
 
-// @decomp va=0x140430300 symbol=ClipPlane_140430300 status=matched name=sub_140430300 subsys=rendering
+// @decomp va=0x140430300 symbol=ClipPlane_140430300 status=cleaned name=ClipPlane subsys=rendering
 extern "C" DECOMP_NOINLINE bool ClipPlane_140430300(
     const Vector& normal, const Vector& origin, Vector& start, Vector& end, float tolerance)
 {

@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DestroyParticleManager.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Allocator
@@ -113,7 +117,7 @@ static FORCEINLINE void Clear(Tree* tree)
 }
 }
 
-// @decomp va=0x14072e490 symbol=DestroyParticleManager_14072E490 status=matched name=sub_14072e490 subsys=client_entities
+// @decomp va=0x14072e490 symbol=DestroyParticleManager_14072E490 status=cleaned name=DestroyParticleManager subsys=client_entities
 extern "C" DECOMP_NOINLINE void DestroyParticleManager_14072E490(Manager* self)
 {
     self->methods = g_ParticleMgrMethods_141429E80;

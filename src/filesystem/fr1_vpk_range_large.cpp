@@ -1,3 +1,4 @@
+// Source Engine filesystem: std::equal_range<VpkSearch::Record> implementation.
 #include <algorithm>
 #include "tier0/platform.h"
 #include <string.h>
@@ -58,4 +59,4 @@ using namespace VpkSearch;
 
 template std::pair<Record*, Record*> std::equal_range(Record*, Record*, const char* const&, Compare);
 
-// @decomp va=0x14039a350 symbol=??$equal_range@PEAURecord@VpkSearch@@PEBDUCompare@2@@std@@YA?AU?$pair@PEAURecord@VpkSearch@@PEAU12@@0@PEAURecord@VpkSearch@@0AEBQEBDUCompare@3@@Z status=matched name=sub_14039a350 subsys=files_and_rpak
+// @decomp va=0x14039a350 symbol=??$equal_range@PEAURecord@VpkSearch@@PEBDUCompare@2@@std@@YA?AU?$pair@PEAURecord@VpkSearch@@PEAU12@@0@PEAURecord@VpkSearch@@0AEBQEBDUCompare@3@@Z status=cleaned name=std::equal_range<VpkSearch::Record> subsys=files_and_rpak

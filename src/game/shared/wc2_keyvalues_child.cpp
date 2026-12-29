@@ -1,3 +1,4 @@
+// Source Engine game/shared: AppendKeyValuesChild implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ static_assert(sizeof(KeyNode) == 0x50, "KeyValues node size");
 
 extern "C" KeyRegistry g_KeyValues_141F105C0;
 
-// @decomp va=0x140a6d300 symbol=AppendKeyValuesChild_140A6D300 status=matched name=sub_140a6d300 subsys=weapons_and_combat
+// @decomp va=0x140a6d300 symbol=AppendKeyValuesChild_140A6D300 status=cleaned name=AppendKeyValuesChild subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void AppendKeyValuesChild_140A6D300(KeyNode* parent, const char* name)
 {
     KeyRegistry& registry = g_KeyValues_141F105C0;

@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ScriptCreateEffect, ScriptBindEffect.
+// ---------------------------------------------------------------------------
+
 namespace ClientParticleBindings
 {
 using namespace ScriptBinding;
@@ -13,7 +17,7 @@ static FORCEINLINE int Number(const Value& value)
     return value.type == 0x5000002 ? value.integer : int(value.number);
 }
 
-// @decomp va=0x1408496e0 symbol=ScriptCreateEffect_1408496E0 status=matched name=sub_1408496e0 subsys=client_entities
+// @decomp va=0x1408496e0 symbol=ScriptCreateEffect_1408496E0 status=cleaned name=ScriptCreateEffect subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptCreateEffect_1408496E0(VM* vm)
 {
     const Value* args = vm->args;
@@ -29,7 +33,7 @@ extern "C" DECOMP_NOINLINE int ScriptCreateEffect_1408496E0(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140849810 symbol=ScriptCreateEffect_140849810 status=matched name=sub_140849810 subsys=client_entities
+// @decomp va=0x140849810 symbol=ScriptCreateEffect_140849810 status=cleaned name=ScriptCreateEffect subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptCreateEffect_140849810(VM* vm)
 {
     const Value* args = vm->args;
@@ -45,7 +49,7 @@ extern "C" DECOMP_NOINLINE int ScriptCreateEffect_140849810(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140848bf0 symbol=ScriptBindEffect_140848BF0 status=matched name=sub_140848bf0 subsys=client_entities
+// @decomp va=0x140848bf0 symbol=ScriptBindEffect_140848BF0 status=cleaned name=ScriptBindEffect subsys=client_entities
 extern "C" DECOMP_NOINLINE int ScriptBindEffect_140848BF0(VM* vm)
 {
     const Value* args = vm->args;

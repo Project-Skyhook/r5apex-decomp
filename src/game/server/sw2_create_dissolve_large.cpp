@@ -1,3 +1,4 @@
+// Server CEntityDissolve helper: create dissolve.
 // @decomp-ltcg
 // @decomp-remove-flags /fp:fast
 // @decomp-flags /fp:precise
@@ -123,7 +124,7 @@ extern "C" void SetAngles_140D02300(Entity*, const Vector*);
 extern "C" void Start_140D36160(Entity*);
 }
 
-// @decomp va=0x140d36400 symbol=CreateDissolve_140D36400 status=matched name=CEntityDissolve::Create subsys=server_and_world
+// @decomp va=0x140d36400 symbol=CreateDissolve_140D36400 status=cleaned name=CEntityDissolve::Create subsys=server_and_world
 extern "C" DECOMP_NOINLINE Entity* CreateDissolve_140D36400(Entity* self, const char*, float time, int type, bool kill)
 {
     if (kill && self->methods->IsPlayer(self) && !self->dead)

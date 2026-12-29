@@ -1,3 +1,4 @@
+// Server AI select enemy goal schedule and set follow goal entity.
 #include "tier0/platform.h"
 
 namespace
@@ -34,7 +35,7 @@ extern "C" bool RegisterFollowGoal_140EFD750(Entity*, NPC*);
 extern "C" void UnregisterFollowGoal_140EFD7E0(Entity*, float);
 extern "C" void ClearFollowGoal_140E80FA0(unsigned*);
 
-// @decomp va=0x140ed91e0 symbol=SelectEnemyGoalSchedule status=matched subsys=ai_and_nav
+// @decomp va=0x140ed91e0 symbol=SelectEnemyGoalSchedule status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int SelectEnemyGoalSchedule(NPC* self)
 {
     if (((static_cast<byte>(self->conditions[0] >> 10) & 1) ||
@@ -45,7 +46,7 @@ extern "C" DECOMP_NOINLINE int SelectEnemyGoalSchedule(NPC* self)
     return 0;
 }
 
-// @decomp va=0x140ee41c0 symbol=SetFollowGoalEntity status=matched subsys=ai_and_nav
+// @decomp va=0x140ee41c0 symbol=SetFollowGoalEntity status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetFollowGoalEntity(FollowBehavior* self, Entity* goal)
 {
     if (goal)

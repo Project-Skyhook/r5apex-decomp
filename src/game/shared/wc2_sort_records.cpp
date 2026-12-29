@@ -1,3 +1,4 @@
+// Source Engine game/shared: SortThreePhysicsRecords implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -17,7 +18,7 @@ FORCEINLINE void SwapSortRecords(SortRecord* first, SortRecord* second)
 }
 }
 
-// @decomp va=0x140aa7600 symbol=SortThreePhysicsRecords_140AA7600 status=matched name=sub_140aa7600 subsys=weapons_and_combat
+// @decomp va=0x140aa7600 symbol=SortThreePhysicsRecords_140AA7600 status=cleaned name=SortThreePhysicsRecords subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SortThreePhysicsRecords_140AA7600(
     SortRecord* first, SortRecord* middle, SortRecord* last, RecordLess less)
 {

@@ -1,3 +1,4 @@
+// Source Engine materialsystem: LoadRegisteredRenderTexture implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -20,7 +21,7 @@ extern "C" void SetTextureSource_1403D6840(Texture*, const char*);
 extern "C" void InsertTex_1403E6A30(MaterialTree*, const char*, Texture**);
 }
 
-// @decomp va=0x1403e58c0 symbol=LoadRegisteredRenderTexture_1403E58C0 status=matched name=sub_1403e58c0 subsys=rendering
+// @decomp va=0x1403e58c0 symbol=LoadRegisteredRenderTexture_1403E58C0 status=cleaned name=LoadRegisteredRenderTexture subsys=rendering
 extern "C" DECOMP_NOINLINE Texture* LoadRegisteredRenderTexture_1403E58C0(
     const char* name, void*, int, int flags, void* callback)
 {

@@ -1,3 +1,4 @@
+// Server PointTemplate datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -79,7 +80,7 @@ extern "C" void Input_140DEE490();
 }
 using namespace EntityFields_140DEDA30;
 
-// @decomp va=0x140deda30 symbol=GetPointTemplateDataMap status=matched name=sub_140deda30 subsys=server_and_world
+// @decomp va=0x140deda30 symbol=GetPointTemplateDataMap status=cleaned name=GetPointTemplateDataMap subsys=server_and_world
 extern "C" Map* GetPointTemplateDataMap(void* entity)
 {
     static Registration registration;

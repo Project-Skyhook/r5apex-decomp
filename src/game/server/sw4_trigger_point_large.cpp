@@ -1,3 +1,4 @@
+// Server trigger contains point.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -105,7 +106,7 @@ extern "C" void Error_1408DDB70(const char*, ...);
 }
 using namespace TriggerPoint;
 
-// @decomp va=0x140e27b00 symbol=TriggerContainsPoint_140E27B00 status=matched name=sub_140e27b00 subsys=server_and_world
+// @decomp va=0x140e27b00 symbol=TriggerContainsPoint_140E27B00 status=cleaned name=TriggerContainsPoint subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool TriggerContainsPoint_140E27B00(Trigger* self, const Vector* pos)
 {
     if (!Valid_1401F9060(pos)

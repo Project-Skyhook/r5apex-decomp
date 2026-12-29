@@ -1,3 +1,4 @@
+// Server script pause status effect type and script pause status effect.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -6,7 +7,7 @@ extern "C" void Error_1408DDB70(const char*, ...);
 extern "C" int SetPauseState_140C34550(void*, u32, u32, bool);
 extern "C" void PushBool_141061CD0(VM*, int);
 
-// @decomp va=0x140c86fe0 symbol=ScriptPauseStatusEffectType_140C86FE0 status=matched name=sub_140c86fe0 subsys=server_and_world
+// @decomp va=0x140c86fe0 symbol=ScriptPauseStatusEffectType_140C86FE0 status=cleaned name=ScriptPauseStatusEffectType subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptPauseStatusEffectType_140C86FE0(VM* vm)
 {
     int pause = vm->args[3].integer;
@@ -30,7 +31,7 @@ extern "C" DECOMP_NOINLINE int ScriptPauseStatusEffectType_140C86FE0(VM* vm)
     return Push(vm, arg);
 }
 
-// @decomp va=0x140c870e0 symbol=ScriptPauseStatusEffect_140C870E0 status=matched name=sub_140c870e0 subsys=server_and_world
+// @decomp va=0x140c870e0 symbol=ScriptPauseStatusEffect_140C870E0 status=cleaned name=ScriptPauseStatusEffect subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptPauseStatusEffect_140C870E0(VM* vm)
 {
     int pause = vm->args[3].integer;

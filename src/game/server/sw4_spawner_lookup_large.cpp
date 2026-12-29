@@ -1,3 +1,4 @@
+// Server get spawner array by class name.
 #include "vscript/script_instance.h"
 
 namespace SpawnerSearch
@@ -32,7 +33,7 @@ extern s64 count_165DAD670;
 }
 using namespace SpawnerSearch;
 
-// @decomp va=0x140e5d0e0 symbol=GetSpawnerArrayByClassName_140E5D0E0 status=matched name=sub_140e5d0e0 subsys=server_and_world
+// @decomp va=0x140e5d0e0 symbol=GetSpawnerArrayByClassName_140E5D0E0 status=cleaned name=GetSpawnerArrayByClassName subsys=server_and_world
 extern "C" DECOMP_NOINLINE int GetSpawnerArrayByClassName_140E5D0E0(VM* vm)
 {
     const char* name = nullptr;

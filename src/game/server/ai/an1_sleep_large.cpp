@@ -1,3 +1,4 @@
+// Server AI sleep.
 #include "tier0/platform.h"
 
 namespace
@@ -43,7 +44,7 @@ extern "C" Schedule g_Schedules_165C4EF30[];
 extern "C" void SetSchedule_140EC7720(NPC*, Schedule*);
 }
 
-// @decomp va=0x140e8fb80 symbol=Sleep_140E8FB80 status=matched name=sub_140e8fb80 subsys=ai_and_nav
+// @decomp va=0x140e8fb80 symbol=Sleep_140E8FB80 status=cleaned name=Sleep subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void Sleep_140E8FB80(NPC* npc)
 {
     AddFlag_140B59DB0(npc, 0x20);

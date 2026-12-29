@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine engine: CIVDebugOverlay::ClearExpiredTextOverlays implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -63,7 +64,7 @@ static FORCEINLINE bool IsExpired(const TextOverlay* overlay)
 }
 }
 
-// @decomp va=0x140209230 symbol=ClearExpiredTextOverlays_140209230 status=matched name=CIVDebugOverlay::vfunc_18 subsys=engine_core
+// @decomp va=0x140209230 symbol=ClearExpiredTextOverlays_140209230 status=cleaned name=CIVDebugOverlay::ClearExpiredTextOverlays subsys=engine_core
 extern "C" DECOMP_NOINLINE void ClearExpiredTextOverlays_140209230(void*)
 {
     EnterCriticalSection(g_OverlayLock_160676D40);

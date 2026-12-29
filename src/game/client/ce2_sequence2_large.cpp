@@ -2,6 +2,10 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_Player::vfunc_74 (ResetPlayerSequence).
+// ---------------------------------------------------------------------------
+
 namespace PlayerSequence
 {
 struct Renderable
@@ -79,7 +83,7 @@ FORCEINLINE Studio *Player::GetStudio()
     return studio;
 }
 
-// @decomp va=0x140680ac0 symbol=ResetPlayerSequence_140680AC0 status=matched name=C_Player::vfunc_74 subsys=client_entities
+// @decomp va=0x140680ac0 symbol=ResetPlayerSequence_140680AC0 status=cleaned name=C_Player::vfunc_74 subsys=client_entities
 extern "C" void ResetPlayerSequence_140680AC0(Player *self)
 {
     BaseReset_1405EC360(self);

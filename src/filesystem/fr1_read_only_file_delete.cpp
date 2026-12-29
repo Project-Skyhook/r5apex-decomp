@@ -1,3 +1,4 @@
+// Source Engine filesystem: CWin32ReadOnlyFile::vfunc_0 (Win32ReadOnlyFile_Delete) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -14,7 +15,7 @@ extern "C" __declspec(dllimport) void DeleteCriticalSection(void*);
 extern "C" void FreeStorage_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x14038dc10 symbol=Win32ReadOnlyFile_Delete_14038DC10 status=matched name=CWin32ReadOnlyFile::vfunc_0 subsys=files_and_rpak
+// @decomp va=0x14038dc10 symbol=Win32ReadOnlyFile_Delete_14038DC10 status=cleaned name=CWin32ReadOnlyFile::vfunc_0 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE Win32ReadOnlyFile* Win32ReadOnlyFile_Delete_14038DC10(Win32ReadOnlyFile* file, unsigned flags)
 {
     DeleteCriticalSection(file->mutex);

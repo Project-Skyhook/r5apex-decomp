@@ -1,3 +1,4 @@
+// Server AI NPC fire bullets.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -41,7 +42,7 @@ extern "C" Bullseye* DynamicCast_14119FA5C(Entity*, int, void*, void*, int);
 extern "C" void FireBullets_140B56520(Entity*, const FireBulletsInfo*);
 }
 
-// @decomp va=0x140e88070 symbol=NPCFireBullets_140E88070 status=matched name=shared_vfunc_e88070 subsys=ai_and_nav
+// @decomp va=0x140e88070 symbol=NPCFireBullets_140E88070 status=cleaned name=NPCFireBullets subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void NPCFireBullets_140E88070(Entity* npc, const FireBulletsInfo* info)
 {
     FireBulletsInfo burst;

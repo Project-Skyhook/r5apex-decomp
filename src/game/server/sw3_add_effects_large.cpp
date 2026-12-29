@@ -1,3 +1,4 @@
+// Server add player effects.
 #include <intrin.h>
 namespace AddedEffects
 {
@@ -40,7 +41,7 @@ inline void AddSolidFlags(Collision* collision, unsigned flags)
 }
 using namespace AddedEffects;
 
-// @decomp va=0x140dc64e0 symbol=AddPlayerEffects status=matched name=sub_140dc64e0 subsys=server_and_world
+// @decomp va=0x140dc64e0 symbol=AddPlayerEffects status=cleaned name=AddPlayerEffects subsys=server_and_world
 extern "C" void AddPlayerEffects(Player* self)
 {
     AddSolidFlags(&self->collision, 4);

@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DestroyTimescale.
+// ---------------------------------------------------------------------------
+
 namespace ClientTimescale
 {
 struct Allocator;
@@ -53,7 +57,7 @@ extern "C" void Disconnect_14083B410(Timescale*);
 extern "C" void Clear_14047BEE0(SubscriptionMap*);
 extern "C" void RemoveAll_1404810A0(SubscriptionMap*);
 
-// @decomp va=0x140839340 symbol=DestroyTimescale_140839340 status=matched name=sub_140839340 subsys=client_entities
+// @decomp va=0x140839340 symbol=DestroyTimescale_140839340 status=cleaned name=DestroyTimescale subsys=client_entities
 extern "C" DECOMP_NOINLINE void DestroyTimescale_140839340(Timescale* self)
 {
     self->methods = g_Methods_141446068;

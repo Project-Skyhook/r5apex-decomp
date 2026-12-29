@@ -1,3 +1,4 @@
+// Source Engine networksystem: TileViewPanelEx_Construct implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -90,7 +91,7 @@ extern "C" void AddMessage_1402227B0(MessageMap*, PanelMessage*);
 extern "C" Allocator* GetAllocator_140462930();
 }
 
-// @decomp va=0x1402c3580 symbol=TileViewPanelEx_Construct_1402C3580 status=matched name=sub_1402c3580 subsys=network
+// @decomp va=0x1402c3580 symbol=TileViewPanelEx_Construct_1402C3580 status=cleaned name=TileViewPanelEx_Construct subsys=network
 extern "C" DECOMP_NOINLINE Panel* TileViewPanelEx_Construct_1402C3580(Panel* self, Panel* parent)
 {
     Panel_Init_1404C1920(self, parent, "View Panel");

@@ -2,6 +2,10 @@
 // @decomp-remove-flag /GT
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities (4 functions): ClientSettings_SetVolume, and 3 more.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Base
@@ -55,27 +59,27 @@ struct ConVarRef
 
 }
 
-// @decomp va=0x1407724f0 symbol=ClientSettings_SetVolume_1407724F0 status=matched name=sub_1407724f0 subsys=client_entities
+// @decomp va=0x1407724f0 symbol=ClientSettings_SetVolume_1407724F0 status=cleaned name=ClientSettings_SetVolume subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClientSettings_SetVolume_1407724F0(float volume)
 {
     ConVarRef var("sound_volume");
     var.object->SetFloat(volume);
 }
 
-// @decomp va=0x140772580 symbol=ClientSettings_SetJoyInvertY_140772580 status=matched name=sub_140772580 subsys=client_entities
+// @decomp va=0x140772580 symbol=ClientSettings_SetJoyInvertY_140772580 status=cleaned name=ClientSettings_SetJoyInvertY subsys=client_entities
 extern "C" DECOMP_NOINLINE void ClientSettings_SetJoyInvertY_140772580(bool invert)
 {
     ConVarRef var("joy_inverty");
     var.object->SetInt(invert);
 }
-// @decomp va=0x140772b60 symbol=ClientSettings_UsesSoftenedLocale_140772B60 status=matched name=sub_140772b60 subsys=client_entities
+// @decomp va=0x140772b60 symbol=ClientSettings_UsesSoftenedLocale_140772B60 status=cleaned name=ClientSettings_UsesSoftenedLocale subsys=client_entities
 extern "C" DECOMP_NOINLINE bool ClientSettings_UsesSoftenedLocale_140772B60()
 {
     static ConVarRef setting("cl_is_softened_locale");
     return setting.variable->value != 0;
 }
 #pragma float_control(precise, on, push)
-// @decomp va=0x1407714b0 symbol=ClientSettings_IsOverviewEnabled_1407714B0 status=matched name=sub_1407714b0 subsys=client_entities
+// @decomp va=0x1407714b0 symbol=ClientSettings_IsOverviewEnabled_1407714B0 status=cleaned name=ClientSettings_IsOverviewEnabled subsys=client_entities
 extern "C" DECOMP_NOINLINE bool ClientSettings_IsOverviewEnabled_1407714B0()
 {
     ConVarRef level("cl_leveloverview");

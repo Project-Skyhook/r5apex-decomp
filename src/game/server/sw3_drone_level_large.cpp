@@ -1,3 +1,4 @@
+// Server CNPC_Drone helper: update drone level.
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -237,7 +238,7 @@ using namespace DroneSounds;
 
 #include <float.h>
 
-// @decomp va=0x140d6f5e0 symbol=UpdateDroneLevel status=matched name=CNPC_Drone::vfunc_395 subsys=server_and_world
+// @decomp va=0x140d6f5e0 symbol=UpdateDroneLevel status=cleaned name=CNPC_Drone::vfunc_395 subsys=server_and_world
 extern "C" void UpdateDroneLevel(Drone* self)
 {
     if (self->enabled && !self->disabled)

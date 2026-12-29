@@ -1,3 +1,4 @@
+// Source Engine materialsystem: ResetExposureBuffers implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -35,7 +36,7 @@ struct Context
 extern "C" Context* g_Context_14D3F7F10;
 }
 
-// @decomp va=0x1403f11b0 symbol=ResetExposureBuffers_1403F11B0 status=matched name=sub_1403f11b0 subsys=rendering
+// @decomp va=0x1403f11b0 symbol=ResetExposureBuffers_1403F11B0 status=cleaned name=ResetExposureBuffers subsys=rendering
 extern "C" DECOMP_NOINLINE void ResetExposureBuffers_1403F11B0(Exposure* state)
 {
     for (int i = 0; i < 2; ++i)

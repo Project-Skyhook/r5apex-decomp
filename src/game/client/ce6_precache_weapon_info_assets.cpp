@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: PrecacheWeaponInfoAssets.
+// ---------------------------------------------------------------------------
+
 namespace {
 struct WeaponInfo;
 struct AssetEntry {
@@ -52,7 +56,7 @@ static FORCEINLINE const AssetEntry& AssetAt(const byte* table, uintp offset) {
 }
 }
 
-// @decomp va=0x1408ea130 symbol=PrecacheWeaponInfoAssets status=matched name=sub_1408ea130 subsys=client_entities
+// @decomp va=0x1408ea130 symbol=PrecacheWeaponInfoAssets status=cleaned name=PrecacheWeaponInfoAssets subsys=client_entities
 extern "C" void PrecacheWeaponInfoAssets(WeaponInfo* weapon) {
     if (weapon->precached)
         return;

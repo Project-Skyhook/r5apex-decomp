@@ -1,3 +1,4 @@
+// Source Engine engine: SetExecutablePath, GetFileSystemDLL, and LaunchVConfig helpers.
 #include <process.h>
 #include "tier0/platform.h"
 #define WIN32_LEAN_AND_MEAN
@@ -71,7 +72,7 @@ FORCEINLINE bool GetExecutableDir(char (&path)[MAX_PATH])
 }
 }
 
-// @decomp va=0x14044a440 symbol=SetExecutablePath status=matched name=sub_14044a440 subsys=engine_core
+// @decomp va=0x14044a440 symbol=SetExecutablePath status=cleaned name=SetExecutablePath subsys=engine_core
 extern "C" DECOMP_NOINLINE int SetExecutablePath(FileSystem* fs)
 {
     using Remove = void (*)(FileSystem*, const char*);
@@ -84,7 +85,7 @@ extern "C" DECOMP_NOINLINE int SetExecutablePath(FileSystem* fs)
     return 0;
 }
 
-// @decomp va=0x14044a680 symbol=GetFileSystemDLL status=matched name=sub_14044a680 subsys=engine_core
+// @decomp va=0x14044a680 symbol=GetFileSystemDLL status=cleaned name=GetFileSystemDLL subsys=engine_core
 extern "C" DECOMP_NOINLINE int GetFileSystemDLL(char* out, int capacity, bool* __restrict steam)
 {
     *steam = false;
@@ -97,7 +98,7 @@ extern "C" DECOMP_NOINLINE int GetFileSystemDLL(char* out, int capacity, bool* _
 
 extern "C" void Error_140464C60(const char*, ...);
 
-// @decomp va=0x140448b30 symbol=LaunchVConfig status=matched name=sub_140448b30 subsys=engine_core
+// @decomp va=0x140448b30 symbol=LaunchVConfig status=cleaned name=LaunchVConfig subsys=engine_core
 extern "C" DECOMP_NOINLINE void LaunchVConfig()
 {
     char path[MAX_PATH];

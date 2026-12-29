@@ -1,3 +1,4 @@
+// Server AI apply script AI instance vector.
 #include "vscript/script_instance.h"
 
 namespace
@@ -7,7 +8,7 @@ extern "C" SQTypeTag g_InstanceType_1423A29D0;
 extern "C" void ApplyAIInstanceVector_140EC0E50(void*, void*, const void*);
 }
 
-// @decomp va=0x140f3adf0 symbol=ApplyScriptAIInstanceVector_140F3ADF0 status=matched subsys=ai_and_nav
+// @decomp va=0x140f3adf0 symbol=ApplyScriptAIInstanceVector_140F3ADF0 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE int ApplyScriptAIInstanceVector_140F3ADF0(VM* vm)
 {
     void* object;

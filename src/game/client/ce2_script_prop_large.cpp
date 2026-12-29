@@ -3,6 +3,10 @@
 // @decomp-remove-flags /GT
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Register_C_ScriptProp.
+// ---------------------------------------------------------------------------
+
 namespace ClientClassBindings
 {
 
@@ -196,7 +200,7 @@ extern "C" void Adapter_14069CC00();
 } // namespace ClientClassBindings
 using namespace ClientClassBindings;
 
-// @decomp va=0x140694490 symbol=Register_C_ScriptProp status=matched name=sub_140694490 subsys=client_entities
+// @decomp va=0x140694490 symbol=Register_C_ScriptProp status=cleaned name=Register_C_ScriptProp subsys=client_entities
 extern "C" DECOMP_NOINLINE void Register_C_ScriptProp()
 {
     if (g_reg_16A295FE8)

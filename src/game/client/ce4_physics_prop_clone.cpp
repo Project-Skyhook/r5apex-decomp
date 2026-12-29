@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_PhysPropClientside::vfunc_261 (CreatePhysicsPropClone).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vec
@@ -82,7 +86,7 @@ extern "C" bool InitializePhysicsProp_140738D30(PhysicsProp*);
 extern "C" void SetPropSkin_1405F9DE0(PhysicsProp*, unsigned);
 }
 
-// @decomp va=0x1407395e0 symbol=CreatePhysicsPropClone_1407395E0 status=matched name=C_PhysPropClientside::vfunc_261 subsys=client_entities
+// @decomp va=0x1407395e0 symbol=CreatePhysicsPropClone_1407395E0 status=cleaned name=C_PhysPropClientside::vfunc_261 subsys=client_entities
 extern "C" DECOMP_NOINLINE void CreatePhysicsPropClone_1407395E0(PhysicsProp* parent, const Vec* velocity)
 {
     auto* clone = AllocatePhysicsProp_1407388A0();

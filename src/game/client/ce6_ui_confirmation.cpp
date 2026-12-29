@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CGameUI::IsGenericConfirmationScreenShowing.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Panel;
@@ -35,7 +39,7 @@ extern "C" BasePanel* g_BasePanel;
 extern "C" const char g_ClientModule[];
 }
 
-// @decomp va=0x140925020 symbol=GameUI_IsGenericConfirmationScreenShowing status=matched name=CGameUI::IsGenericConfirmationScreenShowing subsys=client_entities
+// @decomp va=0x140925020 symbol=GameUI_IsGenericConfirmationScreenShowing status=cleaned name=CGameUI::IsGenericConfirmationScreenShowing subsys=client_entities
 extern "C" DECOMP_NOINLINE bool GameUI_IsGenericConfirmationScreenShowing()
 {
     if (g_BasePanel)

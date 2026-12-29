@@ -1,8 +1,9 @@
+// Source Engine engine: WriteU32 implementation.
 #include "tier0/platform.h"
 
 extern "C" const char g_DigitPairs_141325FA0[200];
 
-// @decomp va=0x1401f3490 symbol=WriteU32_1401F3490 status=matched name=sub_1401f3490 subsys=engine_core
+// @decomp va=0x1401f3490 symbol=WriteU32_1401F3490 status=cleaned name=WriteU32 subsys=engine_core
 extern "C" DECOMP_NOINLINE char* WriteU32_1401F3490(u32 value, char* buffer)
 {
     const char* digits = g_DigitPairs_141325FA0;

@@ -1,3 +1,4 @@
+// Source Engine game/shared: ResolveZiplineEntity implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -27,7 +28,7 @@ static FORCEINLINE Entity* Resolve(u32 handle)
     return nullptr;
 }
 
-// @decomp va=0x140fd8910 symbol=ResolveZiplineEntity_140FD8910 status=matched name=sub_140fd8910 subsys=weapons_and_combat
+// @decomp va=0x140fd8910 symbol=ResolveZiplineEntity_140FD8910 status=cleaned name=ResolveZiplineEntity subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Entity* ResolveZiplineEntity_140FD8910(byte* entity)
 {
     using Check = bool (*)(byte*);

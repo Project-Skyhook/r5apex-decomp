@@ -1,3 +1,4 @@
+// Source Engine particles: StartParticleCollection implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -74,7 +75,7 @@ extern "C" const ParticleClock* g_ParticleClock_14D4E6D68;
 extern "C" byte* ReserveWrappedCommand_140AA87E0(CommandQueue*, u32**, u32);
 }
 
-// @decomp va=0x140b19080 symbol=StartParticleCollection_140B19080 status=matched name=sub_140b19080 subsys=particles
+// @decomp va=0x140b19080 symbol=StartParticleCollection_140B19080 status=cleaned name=StartParticleCollection subsys=particles
 extern "C" DECOMP_NOINLINE void StartParticleCollection_140B19080(ParticleCollection* collection, bool immediately)
 {
     if (!collection->definition)

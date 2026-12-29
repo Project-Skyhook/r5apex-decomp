@@ -1,3 +1,4 @@
+// Server CPointPlayerMoveConstraint datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -80,7 +81,7 @@ extern "C" void Input_140DEAAE0();
 extern "C" void Input_140DEABF0();
 extern "C" void* GetSaveOps_140D10520();
 
-// @decomp va=0x140dea4d0 symbol=GetPointPlayerMoveConstraintDataMap status=matched name=sub_140dea4d0 subsys=server_and_world
+// @decomp va=0x140dea4d0 symbol=GetPointPlayerMoveConstraintDataMap status=cleaned name=GetPointPlayerMoveConstraintDataMap subsys=server_and_world
 extern "C" Map* GetPointPlayerMoveConstraintDataMap(char* storage)
 {
     static Names names = { "CPointPlayerMoveConstraint", 26, nullptr, 0, 0, 0 };

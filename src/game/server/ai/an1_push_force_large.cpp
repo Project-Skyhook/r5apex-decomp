@@ -1,3 +1,4 @@
+// Server AI check push force.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -59,7 +60,7 @@ extern "C" int SelectSequence_140CC53A0(NPC*, int);
 extern "C" bool HasSequenceFlag_140B4C790(NPC*, int, int);
 }
 
-// @decomp va=0x140e86110 symbol=CheckPushForce_140E86110 status=matched name=sub_140e86110 subsys=ai_and_nav
+// @decomp va=0x140e86110 symbol=CheckPushForce_140E86110 status=cleaned name=CheckPushForce subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CheckPushForce_140E86110(NPC* npc, const Vector* force)
 {
     if (g_Settings_165E4B850[npc->settings].allowPush && npc->methods->IsMoving(npc)

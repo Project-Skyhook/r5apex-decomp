@@ -1,3 +1,4 @@
+// Source Engine vgui: Frame_ApplySettings implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -90,7 +91,7 @@ static FORCEINLINE int ReadInt(KeyValues* value)
 }
 }
 
-// @decomp va=0x1404a6cc0 symbol=Frame_ApplySettings_1404A6CC0 status=matched name=shared_vfunc_4a6cc0 subsys=vgui_and_input
+// @decomp va=0x1404a6cc0 symbol=Frame_ApplySettings_1404A6CC0 status=cleaned name=Frame_ApplySettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Frame_ApplySettings_1404A6CC0(Frame* frame, KeyValues* settings)
 {
     if (auto visibility = FindKey_1404744E0(settings, "visible", true))

@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
+// Source Engine engine: MeasureNormalizedPixelRange implementation.
 #include "tier0/platform.h"
 #include <math.h>
 #include <xmmintrin.h>
@@ -36,7 +37,7 @@ static FORCEINLINE float Max(float a, float b)
 }
 }
 
-// @decomp va=0x1401b86e0 symbol=MeasureNormalizedPixelRange_1401B86E0 status=matched name=sub_1401b86e0 subsys=engine_core
+// @decomp va=0x1401b86e0 symbol=MeasureNormalizedPixelRange_1401B86E0 status=cleaned name=MeasureNormalizedPixelRange subsys=engine_core
 extern "C" DECOMP_NOINLINE void MeasureNormalizedPixelRange_1401B86E0(const byte* pixels, u32 width, u32 height, PixelRange* range)
 {
     if (g_normalizedBytes_1660AB330[0] != -1.0f)

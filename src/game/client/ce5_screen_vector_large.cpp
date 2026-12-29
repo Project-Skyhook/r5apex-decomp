@@ -1,5 +1,9 @@
 #include "game/shared/script_vector_getters.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetPanelSize, GetPanelPosition.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 using namespace ScriptNumeric;
@@ -45,13 +49,13 @@ static FORCEINLINE int GetScreenVector(VM* vm)
 }
 }
 
-// @decomp va=0x1407a5810 symbol=GetPanelSize_1407A5810 status=matched name=sub_1407a5810 subsys=client_entities
+// @decomp va=0x1407a5810 symbol=GetPanelSize_1407A5810 status=cleaned name=GetPanelSize subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetPanelSize_1407A5810(VM* vm)
 {
     return GetScreenVector<0xee>(vm);
 }
 
-// @decomp va=0x1407a5900 symbol=GetPanelPosition_1407A5900 status=matched name=sub_1407a5900 subsys=client_entities
+// @decomp va=0x1407a5900 symbol=GetPanelPosition_1407A5900 status=cleaned name=GetPanelPosition subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetPanelPosition_1407A5900(VM* vm)
 {
     return GetScreenVector<0x44>(vm);

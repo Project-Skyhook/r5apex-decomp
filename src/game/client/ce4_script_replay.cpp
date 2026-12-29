@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: Script_IsInReplay.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct EngineClient
@@ -37,7 +41,7 @@ extern "C" EntitySlot g_ClientEntitySlots_141F33F58[];
 extern "C" unsigned char LocalPlayer_IsInReplay_14066CE30(Player*);
 }
 
-// @decomp va=0x140772630 symbol=Script_IsInReplay_140772630 status=matched name=sub_140772630 subsys=client_entities
+// @decomp va=0x140772630 symbol=Script_IsInReplay_140772630 status=cleaned name=Script_IsInReplay subsys=client_entities
 extern "C" DECOMP_NOINLINE bool Script_IsInReplay_140772630()
 {
     EngineClient* engine = g_EngineClient_14D415040;

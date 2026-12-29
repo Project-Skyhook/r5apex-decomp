@@ -1,3 +1,4 @@
+// Source Engine filesystem: SearchState_Clear implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -28,7 +29,7 @@ extern "C" Allocator* g_Allocator_14D40B538;
 extern "C" Allocator* CreateAllocator_140462930();
 }
 
-// @decomp va=0x14037dbb0 symbol=SearchState_Clear_14037DBB0 status=matched name=sub_14037dbb0 subsys=files_and_rpak
+// @decomp va=0x14037dbb0 symbol=SearchState_Clear_14037DBB0 status=cleaned name=SearchState_Clear subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void SearchState_Clear_14037DBB0(SearchState* state)
 {
     state->count = 0;

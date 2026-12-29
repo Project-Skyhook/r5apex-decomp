@@ -5,6 +5,10 @@
 #include <pmmintrin.h>
 #include <math.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: EaseOut.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vector { float x, y, z; };
@@ -47,7 +51,7 @@ static __forceinline __m128 FastSinCos(float x)
 
 }
 
-// @decomp va=0x1406b4ec0 symbol=EaseOut_1406B4EC0 status=matched name=sub_1406b4ec0 subsys=client_entities
+// @decomp va=0x1406b4ec0 symbol=EaseOut_1406B4EC0 status=cleaned name=EaseOut subsys=client_entities
 extern "C" DECOMP_NOINLINE Vector EaseOut_1406B4EC0(const Vector& start, const Vector& delta, float time, float duration)
 {
     __m128 sc = FastSinCos((time / duration) * 1.57079637f);

@@ -1,3 +1,4 @@
+// Source Engine materialsystem: FlushRenderBatches implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>
@@ -42,7 +43,7 @@ extern "C" void Play_1403F8B40(CommandBuffer*);
 extern "C" void Apply_1403F7A30(State*, unsigned, unsigned, int, int, int, int, bool);
 }
 
-// @decomp va=0x1403f7f00 symbol=FlushRenderBatches_1403F7F00 status=matched name=sub_1403f7f00 subsys=rendering
+// @decomp va=0x1403f7f00 symbol=FlushRenderBatches_1403F7F00 status=cleaned name=FlushRenderBatches subsys=rendering
 extern "C" DECOMP_NOINLINE void FlushRenderBatches_1403F7F00()
 {
     if (!g_Count_14C1DF3BC)

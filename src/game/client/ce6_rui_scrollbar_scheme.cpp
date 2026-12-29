@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: vgui::RuiScrollBar::vfunc_94 (RuiScrollBar_ApplySchemeSettings).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ScrollBar;
@@ -62,7 +66,7 @@ extern "C" int W13P_Panel_GetTall(ScrollBar*);
 extern "C" void W13P_Panel_SetSize(ScrollBar*, int, int);
 }
 
-// @decomp va=0x140939560 symbol=RuiScrollBar_ApplySchemeSettings status=matched name=vgui::RuiScrollBar::vfunc_94 subsys=client_entities
+// @decomp va=0x140939560 symbol=RuiScrollBar_ApplySchemeSettings status=cleaned name=vgui::RuiScrollBar::vfunc_94 subsys=client_entities
 extern "C" DECOMP_NOINLINE void RuiScrollBar_ApplySchemeSettings(ScrollBar* bar, Scheme* scheme)
 {
     Panel_ApplySchemeSettings_1404C98C0(bar, scheme);

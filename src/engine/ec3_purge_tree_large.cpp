@@ -1,3 +1,4 @@
+// Source Engine engine: PurgeTree implementation.
 #include "tier1/utl_tree_clear.h"
 
 namespace
@@ -17,7 +18,7 @@ using namespace UtlTree;
 extern "C" RBNode<u16, 76>* Links_1402A6900(CUtlRBTree<u16, 76>*, u16);
 }
 
-// @decomp va=0x1402a6630 symbol=PurgeTree_1402A6630 status=matched name=sub_1402a6630 subsys=engine_core
+// @decomp va=0x1402a6630 symbol=PurgeTree_1402A6630 status=cleaned name=PurgeTree subsys=engine_core
 extern "C" DECOMP_NOINLINE void PurgeTree_1402A6630(CUtlRBTree<u16, 76>* tree)
 {
     RemoveAll<u16, u16, 76, Links_1402A6900>(tree);

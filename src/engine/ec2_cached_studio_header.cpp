@@ -1,3 +1,4 @@
+// Source Engine engine: CModelInfoClient::GetCachedStudioHeader implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -15,7 +16,7 @@ struct StudioModelInfo
 extern "C" StudioModelInfo g_ModelInfo_14173B210;
 }
 
-// @decomp va=0x1402581a0 symbol=GetCachedStudioHeader_1402581A0 status=matched name=CModelInfoClient::vfunc_26 subsys=engine_core
+// @decomp va=0x1402581a0 symbol=GetCachedStudioHeader_1402581A0 status=cleaned name=CModelInfoClient::GetCachedStudioHeader subsys=engine_core
 extern "C" DECOMP_NOINLINE const void* GetCachedStudioHeader_1402581A0(void*, void*, const void** model, const char* name)
 {
     const void* cached = *model;

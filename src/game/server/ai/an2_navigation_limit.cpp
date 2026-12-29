@@ -1,3 +1,4 @@
+// Server AI check configured navigation limit.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -25,7 +26,7 @@ struct NavigationLimits
 }
 extern const NavigationLimits g_navigationLimits[];
 
-// @decomp va=0x140ec3930 symbol=CheckConfiguredNavigationLimit status=matched name=shared_vfunc_ec3930 subsys=ai_and_nav
+// @decomp va=0x140ec3930 symbol=CheckConfiguredNavigationLimit status=cleaned name=CheckConfiguredNavigationLimit subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CheckConfiguredNavigationLimit(NPC* self, const void* first, const void* second, const void* third)
 {
     const int navigationIndex = self->navigationIndex;

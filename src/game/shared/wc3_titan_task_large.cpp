@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: CNPC_Titan::TitanStartTask implementation.
 #include "tier0/platform.h"
 #include <cmath>
 #include <intrin.h>
@@ -30,7 +31,7 @@ extern "C" void Complete_140E9A020(byte*);
 extern "C" void ContinueTurn_140ED5AE0(byte*);
 extern "C" void BaseStart_140EF3320(byte*, int*);
 
-// @decomp va=0x14102e6a0 symbol=TitanStartTask_14102E6A0 status=matched name=CNPC_Titan::vfunc_401 subsys=weapons_and_combat
+// @decomp va=0x14102e6a0 symbol=TitanStartTask_14102E6A0 status=cleaned name=CNPC_Titan::TitanStartTask subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void TitanStartTask_14102E6A0(byte* self, int* task)
 {
     switch (*task)

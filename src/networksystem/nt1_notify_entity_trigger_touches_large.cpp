@@ -1,3 +1,4 @@
+// Source Engine networksystem: CVEngineServer::vfunc_117 (NotifyEntityTriggerTouches) implementation.
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
@@ -94,7 +95,7 @@ extern "C" void Enumerate_1402F0FD0(void*, unsigned short, __m128*, int, Trigger
 extern "C" void DestroyVectorOwner_140259FE0(byte*);
 }
 
-// @decomp va=0x140316480 symbol=NotifyEntityTriggerTouches_140316480 status=matched name=CVEngineServer::vfunc_117 subsys=network
+// @decomp va=0x140316480 symbol=NotifyEntityTriggerTouches_140316480 status=cleaned name=CVEngineServer::vfunc_117 subsys=network
 extern "C" DECOMP_NOINLINE void NotifyEntityTriggerTouches_140316480(void*, short edict)
 {
     Bounds bounds;

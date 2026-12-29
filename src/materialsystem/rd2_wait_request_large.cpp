@@ -1,3 +1,4 @@
+// Source Engine materialsystem: WaitForRequest implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -41,7 +42,7 @@ static FORCEINLINE void Process()
 }
 }
 
-// @decomp va=0x1404418a0 symbol=WaitForRequest_1404418A0 status=matched name=sub_1404418a0 subsys=rendering
+// @decomp va=0x1404418a0 symbol=WaitForRequest_1404418A0 status=cleaned name=WaitForRequest subsys=rendering
 extern "C" DECOMP_NOINLINE void WaitForRequest_1404418A0(unsigned handle)
 {
     Request& request = g_Requests_167D40B70[handle & 511];

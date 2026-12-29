@@ -1,3 +1,4 @@
+// Source Engine vscript: SQVM::BW_OP and SQVM::NEG_OP implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -73,7 +74,7 @@ static DECOMP_NOINLINE const char* TypeName_140B2BD50(s32 nType)
 }
 }
 
-// @decomp va=0x141098df0 symbol=Bitwise_141098DF0 status=matched name=SQVM::BW_OP subsys=squirrel_vm
+// @decomp va=0x141098df0 symbol=Bitwise_141098DF0 status=cleaned name=SQVM::BW_OP subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Bitwise_141098DF0(VM* vm, u32 op, Object& result, const Object& a, const Object& b)
 {
     int left = a.integer;
@@ -98,7 +99,7 @@ extern "C" DECOMP_NOINLINE bool Bitwise_141098DF0(VM* vm, u32 op, Object& result
     return false;
 }
 
-// @decomp va=0x14109a9f0 symbol=Negate_14109A9F0 status=matched name=SQVM::NEG_OP subsys=squirrel_vm
+// @decomp va=0x14109a9f0 symbol=Negate_14109A9F0 status=cleaned name=SQVM::NEG_OP subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool Negate_14109A9F0(VM* vm, Object& result, const Object& a)
 {
     switch (static_cast<int>(a.type))

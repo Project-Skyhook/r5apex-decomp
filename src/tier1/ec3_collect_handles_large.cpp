@@ -1,3 +1,4 @@
+// Source Engine tier1: CollectHandles_List0 and CollectHandles_List1 implementations.
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -123,13 +124,13 @@ FORCEINLINE void Collect(Registry* registry, UtlVectorEC3<8>* result)
 }
 }
 
-// @decomp va=0x140471a00 symbol=CollectHandles_140471A00 status=matched name=sub_140471a00 subsys=engine_core
+// @decomp va=0x140471a00 symbol=CollectHandles_140471A00 status=cleaned name=CollectHandles_List0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CollectHandles_140471A00(Registry* registry, UtlVectorEC3<8>* result)
 {
     Collect<0>(registry, result);
 }
 
-// @decomp va=0x140471ba0 symbol=CollectHandles_140471BA0 status=matched name=sub_140471ba0 subsys=engine_core
+// @decomp va=0x140471ba0 symbol=CollectHandles_140471BA0 status=cleaned name=CollectHandles_List1 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CollectHandles_140471BA0(Registry* registry, UtlVectorEC3<8>* result)
 {
     Collect<1>(registry, result);

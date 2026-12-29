@@ -1,3 +1,7 @@
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetMode.
+// ---------------------------------------------------------------------------
+
 namespace {
 struct ModePanel;
 struct Surface;
@@ -30,7 +34,7 @@ extern "C" PanelRegistry* g_VGui_14D40B3C0;
 extern "C" Surface* g_PanelSurface_14D40B358;
 extern "C" char g_Module_167F4FAF0[];
 
-// @decomp va=0x14092b210 symbol=GetMode_14092B210 status=matched name=GetMode_14092B210 subsys=client_entities
+// @decomp va=0x14092b210 symbol=GetMode_14092B210 status=cleaned name=GetMode subsys=client_entities
 extern "C" int GetMode_14092B210(void* object) {
     GameUI* ui = static_cast<GameUI*>(object);
     const int* modes = ui->modes + 7;

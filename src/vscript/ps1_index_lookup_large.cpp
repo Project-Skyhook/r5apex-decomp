@@ -1,3 +1,4 @@
+// Source Engine vscript: GetLiteralIndex and GetSymbolIndex implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -65,7 +66,7 @@ extern "C" bool Lookup_140B373C0(void*, const Object*, Object*);
 extern "C" void Insert_140B37490(void*, const Object*, const Object*);
 }
 
-// @decomp va=0x141084fe0 symbol=GetLiteralIndex_141084FE0 status=matched name=sub_141084fe0 subsys=squirrel_vm
+// @decomp va=0x141084fe0 symbol=GetLiteralIndex_141084FE0 status=cleaned name=GetLiteralIndex subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE int GetLiteralIndex_141084FE0(State* state, const Object* key)
 {
     ObjectPtr index;
@@ -78,7 +79,7 @@ extern "C" DECOMP_NOINLINE int GetLiteralIndex_141084FE0(State* state, const Obj
     return index.integer;
 }
 
-// @decomp va=0x1410850b0 symbol=GetSymbolIndex_1410850B0 status=matched name=sub_1410850b0 subsys=squirrel_vm
+// @decomp va=0x1410850b0 symbol=GetSymbolIndex_1410850B0 status=cleaned name=GetSymbolIndex subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE int GetSymbolIndex_1410850B0(State* state, const Object* key)
 {
     ObjectPtr index;

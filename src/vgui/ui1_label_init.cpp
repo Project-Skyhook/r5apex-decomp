@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::Label::Init implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -35,7 +36,7 @@ struct Label
 extern "C" void SetColorVariable_140496CA0(Label*, u32*, const char*);
 }
 
-// @decomp va=0x1404ab2c0 symbol=Label_Init_1404AB2C0 status=matched name=vgui::Label::Init subsys=vgui_and_input
+// @decomp va=0x1404ab2c0 symbol=Label_Init_1404AB2C0 status=cleaned name=vgui::Label::Init subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Label_Init_1404AB2C0(Label* label)
 {
     label->alignment = 3;

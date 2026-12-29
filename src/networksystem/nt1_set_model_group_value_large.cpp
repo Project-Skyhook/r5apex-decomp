@@ -1,3 +1,4 @@
+// Source Engine networksystem: SetModelGroupValue implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ struct Model
 extern "C" ModelCache* g_ModelCache_14D40B328;
 }
 
-// @decomp va=0x14033d790 symbol=SetModelGroupValue_14033D790 status=matched name=sub_14033d790 subsys=network
+// @decomp va=0x14033d790 symbol=SetModelGroupValue_14033D790 status=cleaned name=SetModelGroupValue subsys=network
 extern "C" DECOMP_NOINLINE void SetModelGroupValue_14033D790(Model* model, int value)
 {
     const int hasGroup = model->hasGroup;

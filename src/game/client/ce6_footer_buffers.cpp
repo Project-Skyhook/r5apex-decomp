@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: FooterBuffers_Destroy.
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Allocator;
 struct AllocatorMethods {
@@ -39,7 +43,7 @@ static FORCEINLINE void Clear(Buffer& buffer, uint64 empty) {
 }
 }
 
-// @decomp va=0x14093e430 symbol=FooterBuffers_Destroy status=matched name=FooterBuffers_Destroy subsys=client_entities
+// @decomp va=0x14093e430 symbol=FooterBuffers_Destroy status=cleaned name=FooterBuffers_Destroy subsys=client_entities
 extern "C" void FooterBuffers_Destroy(FooterBuffers* buffers) {
     const uint64 empty = 0;
     Clear(buffers->buffers[5], empty);

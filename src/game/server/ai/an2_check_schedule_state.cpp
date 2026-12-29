@@ -1,3 +1,4 @@
+// Server AI check schedule state.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -63,7 +64,7 @@ extern "C" ScheduleTarget* GetScheduleTarget_140EA46A0(NPC*);
 extern "C" bool HasMatchingScheduleTarget_140EDB3F0(NPC*, ScheduleTarget*, unsigned);
 extern "C" const Position* GetPosition_140B38600(NPC*);
 
-// @decomp va=0x140edb540 symbol=CheckScheduleState_140EDB540 status=matched name=sub_140EDB540 subsys=ai_and_nav
+// @decomp va=0x140edb540 symbol=CheckScheduleState_140EDB540 status=cleaned name=CheckScheduleState subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CheckScheduleState_140EDB540(NPC* self)
 {
     if ((self->flags & 0xc00) || !Interruptible_140ED66E0(self))

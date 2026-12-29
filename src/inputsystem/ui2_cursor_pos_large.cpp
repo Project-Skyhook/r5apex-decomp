@@ -1,3 +1,4 @@
+// Source Engine inputsystem: CInputWin32::vfunc_78 (SetCursorPosInternal) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -98,7 +99,7 @@ extern "C" Key* InitPair_140473140(Key*, const char*, const char*, int, const ch
 extern "C" Key* FindKey_1404744E0(Key*, const char*, bool);
 }
 
-// @decomp va=0x14051e0e0 symbol=SetCursorPosInternal_14051E0E0 status=matched name=CInputWin32::vfunc_78 subsys=vgui_and_input
+// @decomp va=0x14051e0e0 symbol=SetCursorPosInternal_14051E0E0 status=cleaned name=CInputWin32::vfunc_78 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool SetCursorPosInternal_14051E0E0(Input* input, int x, int y, bool force)
 {
     Key* memory = Allocate();

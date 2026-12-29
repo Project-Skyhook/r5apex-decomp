@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: C_INIT_RemapScalar::ValidateScalarRemap and C_INIT_RemapCPtoScalar::ValidateComponentRemap helpers.
 
 #include "tier0/platform.h"
 
@@ -43,13 +44,13 @@ FORCEINLINE void ClampNormalizedRange(volatile Remap* remap)
 }
 }
 
-// @decomp va=0x140ab8d50 symbol=ValidateScalarRemap_140AB8D50 status=matched name=C_INIT_RemapScalar::vfunc_1 subsys=weapons_and_combat
+// @decomp va=0x140ab8d50 symbol=ValidateScalarRemap_140AB8D50 status=cleaned name=C_INIT_RemapScalar::ValidateScalarRemap subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ValidateScalarRemap_140AB8D50(ScalarRemap* remap)
 {
     ClampNormalizedRange(remap);
 }
 
-// @decomp va=0x140abbb60 symbol=ValidateComponentRemap_140ABBB60 status=matched name=C_INIT_RemapCPtoScalar::vfunc_1 subsys=weapons_and_combat
+// @decomp va=0x140abbb60 symbol=ValidateComponentRemap_140ABBB60 status=cleaned name=C_INIT_RemapCPtoScalar::ValidateComponentRemap subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ValidateComponentRemap_140ABBB60(volatile ComponentRemap* remap)
 {
     s32 component = remap->component;

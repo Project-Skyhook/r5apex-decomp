@@ -1,3 +1,4 @@
+// Server player waypoint enums registration.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -146,7 +147,7 @@ FORCEINLINE void Pop(SQVM* v)
 }
 using namespace ScriptEnums;
 
-// @decomp va=0x140c06c20 symbol=RegisterPlayerWaypointEnums status=matched name=RegisterPlayerWaypointEnums subsys=server_and_world
+// @decomp va=0x140c06c20 symbol=RegisterPlayerWaypointEnums status=cleaned name=RegisterPlayerWaypointEnums subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterPlayerWaypointEnums(ScriptVM* script)
 {
     SQVM* v = script->vm;

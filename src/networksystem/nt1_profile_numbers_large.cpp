@@ -1,3 +1,4 @@
+// Source Engine networksystem: GetBool, GetInt, GetUnsigned, and 2 more helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -24,7 +25,7 @@ static FORCEINLINE const Value* Find(const Value* entry, const char* key)
 }
 }
 
-// @decomp va=0x14031e670 symbol=GetBool_14031E670 status=matched name=sub_14031e670 subsys=network
+// @decomp va=0x14031e670 symbol=GetBool_14031E670 status=cleaned name=GetBool subsys=network
 extern "C" DECOMP_NOINLINE bool GetBool_14031E670(const Value* values, const char* key, bool* out)
 {
     const Value* v = Find(values, key);
@@ -37,7 +38,7 @@ extern "C" DECOMP_NOINLINE bool GetBool_14031E670(const Value* values, const cha
     return false;
 }
 
-// @decomp va=0x14031e6f0 symbol=GetInt_14031E6F0 status=matched name=sub_14031e6f0 subsys=network
+// @decomp va=0x14031e6f0 symbol=GetInt_14031E6F0 status=cleaned name=GetInt subsys=network
 extern "C" DECOMP_NOINLINE bool GetInt_14031E6F0(const Value* values, const char* key, int* out)
 {
     const Value* v = Find(values, key);
@@ -50,7 +51,7 @@ extern "C" DECOMP_NOINLINE bool GetInt_14031E6F0(const Value* values, const char
     return false;
 }
 
-// @decomp va=0x14031e770 symbol=GetUnsigned_14031E770 status=matched name=sub_14031e770 subsys=network
+// @decomp va=0x14031e770 symbol=GetUnsigned_14031E770 status=cleaned name=GetUnsigned subsys=network
 extern "C" DECOMP_NOINLINE bool GetUnsigned_14031E770(const Value* values, const char* key, unsigned* out)
 {
     const Value* v = Find(values, key);
@@ -63,7 +64,7 @@ extern "C" DECOMP_NOINLINE bool GetUnsigned_14031E770(const Value* values, const
     return false;
 }
 
-// @decomp va=0x14031e7f0 symbol=GetInt64_14031E7F0 status=matched name=sub_14031e7f0 subsys=network
+// @decomp va=0x14031e7f0 symbol=GetInt64_14031E7F0 status=cleaned name=GetInt64 subsys=network
 extern "C" DECOMP_NOINLINE bool GetInt64_14031E7F0(const Value* values, const char* key, s64* out)
 {
     const Value* v = Find(values, key);
@@ -76,7 +77,7 @@ extern "C" DECOMP_NOINLINE bool GetInt64_14031E7F0(const Value* values, const ch
     return false;
 }
 
-// @decomp va=0x14031e870 symbol=GetUInt64_14031E870 status=matched name=sub_14031e870 subsys=network
+// @decomp va=0x14031e870 symbol=GetUInt64_14031E870 status=cleaned name=GetUInt64 subsys=network
 extern "C" DECOMP_NOINLINE bool GetUInt64_14031E870(const Value* values, const char* key, u64* out)
 {
     const Value* v = Find(values, key);

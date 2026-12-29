@@ -1,3 +1,4 @@
+// Source Engine engine: UnlinkMaterial implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -17,7 +18,7 @@ struct List
 };
 }
 
-// @decomp va=0x1402aca30 symbol=UnlinkMaterial_1402ACA30 status=matched name=sub_1402aca30 subsys=engine_core
+// @decomp va=0x1402aca30 symbol=UnlinkMaterial_1402ACA30 status=cleaned name=UnlinkMaterial subsys=engine_core
 extern "C" DECOMP_NOINLINE void UnlinkMaterial_1402ACA30(List* list, u16 index)
 {
     const u16 invalid = 0xffff;

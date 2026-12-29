@@ -1,3 +1,4 @@
+// Server Message datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -58,7 +59,7 @@ extern "C" void Input_140D6AE30();
 }
 using namespace EntityFields_140D6AE80;
 
-// @decomp va=0x140d6ae80 symbol=GetMessageDataMap status=matched name=sub_140d6ae80 subsys=server_and_world
+// @decomp va=0x140d6ae80 symbol=GetMessageDataMap status=cleaned name=GetMessageDataMap subsys=server_and_world
 extern "C" Map* GetMessageDataMap(void* entity)
 {
     static Registration registration;

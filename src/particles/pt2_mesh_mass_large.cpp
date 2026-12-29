@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine particles: SetMeshMass implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -15,7 +16,7 @@ extern "C" bool Integrate_140F78790(Mass*, const void*, int, const void*, int);
 extern "C" bool CheckMass_140F782F0(const Mass*);
 }
 
-// @decomp va=0x140f78eb0 symbol=SetMeshMass_140F78EB0 status=matched name=sub_140f78eb0 subsys=particles
+// @decomp va=0x140f78eb0 symbol=SetMeshMass_140F78EB0 status=cleaned name=SetMeshMass subsys=particles
 extern "C" DECOMP_NOINLINE bool SetMeshMass_140F78EB0(Mass* m, float density, const void* vertices,
     int vertexCount, const void* faces, int faceCount)
 {

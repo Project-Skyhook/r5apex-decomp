@@ -1,3 +1,4 @@
+// Source Engine vgui: UpdatePanelDrag implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -46,7 +47,7 @@ extern "C" VGui* g_VGui_14D40B3C0;
 extern "C" s64 g_DraggingSlider_1417386C8;
 }
 
-// @decomp va=0x1404d0460 symbol=UpdatePanelDrag_1404D0460 status=matched name=shared_vfunc_4d0460 subsys=vgui_and_input
+// @decomp va=0x1404d0460 symbol=UpdatePanelDrag_1404D0460 status=cleaned name=UpdatePanelDrag subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void UpdatePanelDrag_1404D0460(Slider* slider)
 {
     if ((g_Input_14D40B3B8->methods->IsMouseDown(g_Input_14D40B3B8, 0x6c) ||

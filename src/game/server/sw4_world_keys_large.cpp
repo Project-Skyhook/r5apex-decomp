@@ -1,3 +1,4 @@
+// Server CWorld world key value.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -66,7 +67,7 @@ static FORCEINLINE void SetBounds(byte* self, Vector& dest, const Vector& value)
 }
 using namespace WorldKeys;
 
-// @decomp va=0x140e55e40 symbol=WorldKeyValue_140E55E40 status=matched name=CWorld::vfunc_27 subsys=server_and_world
+// @decomp va=0x140e55e40 symbol=WorldKeyValue_140E55E40 status=cleaned name=CWorld::vfunc_27 subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool WorldKeyValue_140E55E40(byte* self, const char* key, const char* value)
 {
     if (!Compare_140466D30(key, "solid"))

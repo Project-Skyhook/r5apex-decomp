@@ -1,3 +1,4 @@
+// Server AI respond to damage.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -80,7 +81,7 @@ __forceinline float LastSeen(Enemies* enemies)
 }
 }
 
-// @decomp va=0x140e93330 symbol=RespondToDamage_140E93330 status=matched name=sub_140e93330 subsys=ai_and_nav
+// @decomp va=0x140e93330 symbol=RespondToDamage_140E93330 status=cleaned name=RespondToDamage subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool RespondToDamage_140E93330(NPC* npc)
 {
     if ((static_cast<byte>(npc->conditions >> 15) & 1) || (static_cast<byte>(npc->conditions >> 16) & 1) ||

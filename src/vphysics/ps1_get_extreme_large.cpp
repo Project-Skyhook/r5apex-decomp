@@ -1,3 +1,4 @@
+// Source Engine vphysics: CPhysicsCollision::vfunc_7 (GetExtreme) implementation.
 #include "tier0/platform.h"
 #include <float.h>
 
@@ -83,7 +84,7 @@ struct Trace
 };
 }
 
-// @decomp va=0x14058cb50 symbol=GetExtreme_14058CB50 status=matched name=CPhysicsCollision::vfunc_7 subsys=physics
+// @decomp va=0x14058cb50 symbol=GetExtreme_14058CB50 status=cleaned name=CPhysicsCollision::vfunc_7 subsys=physics
 extern "C" DECOMP_NOINLINE Vector* GetExtreme_14058CB50(void*, Vector* result, Collision* collision,
                                                      const Matrix& matrix, const Vector& direction)
 {

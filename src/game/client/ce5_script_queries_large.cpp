@@ -1,5 +1,9 @@
 #include "vscript/script_numeric.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetParticleSystemIndex.
+// ---------------------------------------------------------------------------
+
 namespace ClientScriptQueries
 {
 using namespace ScriptNumeric;
@@ -15,7 +19,7 @@ struct ParticleSystem
 extern "C" ParticleSystem* g_Particles_14D414768;
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 
-// @decomp va=0x140849b00 symbol=GetParticleSystemIndex_140849B00 status=matched name=sub_140849b00 subsys=client_entities
+// @decomp va=0x140849b00 symbol=GetParticleSystemIndex_140849B00 status=cleaned name=GetParticleSystemIndex subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetParticleSystemIndex_140849B00(VM* vm)
 {
     const char* name = vm->args[1].stringObject + 0x40;

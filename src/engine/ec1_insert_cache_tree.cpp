@@ -1,3 +1,4 @@
+// Source Engine engine: InsertCacheTreeEntry implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ extern "C" int NewNode_1401F88A0(Tree*);
 extern "C" void Rebalance_1401F8AE0(Tree*, int);
 }
 
-// @decomp va=0x1401f87a0 symbol=InsertCacheTreeEntry_1401F87A0 status=matched name=sub_1401f87a0 subsys=engine_core
+// @decomp va=0x1401f87a0 symbol=InsertCacheTreeEntry_1401F87A0 status=cleaned name=InsertCacheTreeEntry subsys=engine_core
 extern "C" DECOMP_NOINLINE int InsertCacheTreeEntry_1401F87A0(Tree* tree, const Entry* entry)
 {
     int parent = -1;

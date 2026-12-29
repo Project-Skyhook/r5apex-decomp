@@ -1,3 +1,4 @@
+// Source Engine materialsystem: Render_RegisterPathNames implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -15,7 +16,7 @@ extern "C" void PushString_141061A50(VM*, const char*, int);
 extern "C" int NewSlot_141064250(VM*, int);
 }
 
-// @decomp va=0x1404473a0 symbol=Render_RegisterPathNames_1404473A0 status=matched name=sub_1404473a0 subsys=rendering
+// @decomp va=0x1404473a0 symbol=Render_RegisterPathNames_1404473A0 status=cleaned name=Render_RegisterPathNames subsys=rendering
 extern "C" __declspec(noinline) void Render_RegisterPathNames_1404473A0(VM* vm)
 {
     Value result;

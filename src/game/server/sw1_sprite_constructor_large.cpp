@@ -1,3 +1,4 @@
+// Server construct sprite.
 // @decomp-flags /volatile:ms /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -44,7 +45,7 @@ static FORCEINLINE void Update(byte* entity, size_t offset, T value)
 }
 using namespace SpriteConstructor;
 
-// @decomp va=0x140c31900 symbol=ConstructSprite_140C31900 status=matched name=sub_140c31900 subsys=server_and_world
+// @decomp va=0x140c31900 symbol=ConstructSprite_140C31900 status=cleaned name=ConstructSprite subsys=server_and_world
 extern "C" DECOMP_NOINLINE byte* ConstructSprite_140C31900(byte* entity)
 {
     Construct_140CE3770(entity, 0);

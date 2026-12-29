@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: UpdateWeaponStage implementation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -75,7 +76,7 @@ extern "C" void OnStage_14100EF90(byte*);
 extern "C" float SequenceDuration_140CC5940(byte*, byte*, int);
 extern "C" void SetFinish_140E85E50(byte*, float);
 
-// @decomp va=0x141006250 symbol=UpdateWeaponStage_141006250 status=matched name=sub_141006250 subsys=weapons_and_combat
+// @decomp va=0x141006250 symbol=UpdateWeaponStage_141006250 status=cleaned name=UpdateWeaponStage subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void UpdateWeaponStage_141006250(byte* self)
 {
     int stage = GetStage_1410138A0(self);

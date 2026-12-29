@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GetNetworkVarFloat.
+// ---------------------------------------------------------------------------
+
 namespace ClientEntityNetworkVars
 {
 struct Entry { void* entity; u32 serial; byte reserved[20]; };
@@ -21,7 +25,7 @@ static FORCEINLINE void* Resolve(u32 handle)
     return nullptr;
 }
 
-// @decomp va=0x1407bf0c0 symbol=GetNetworkVarFloat_1407BF0C0 status=matched name=sub_1407bf0c0 subsys=client_entities
+// @decomp va=0x1407bf0c0 symbol=GetNetworkVarFloat_1407BF0C0 status=cleaned name=GetNetworkVarFloat subsys=client_entities
 extern "C" DECOMP_NOINLINE float GetNetworkVarFloat_1407BF0C0(Owner* owner, const char* name)
 {
     int index = FindVar_1408894E0(name, GetString_1407BEE60(), 3, -1, nullptr);

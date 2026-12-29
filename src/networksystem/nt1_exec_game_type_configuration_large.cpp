@@ -1,3 +1,4 @@
+// Source Engine networksystem: ExecGameTypeConfiguration implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -102,7 +103,7 @@ extern "C" ServerDLL* g_ServerDLL_141732048;
 extern "C" CommandList g_CommandList_141732B48;
 }
 
-// @decomp va=0x140312bd0 symbol=ExecGameTypeConfiguration_140312BD0 status=matched name=sub_140312bd0 subsys=network
+// @decomp va=0x140312bd0 symbol=ExecGameTypeConfiguration_140312BD0 status=cleaned name=ExecGameTypeConfiguration subsys=network
 extern "C" DECOMP_NOINLINE void ExecGameTypeConfiguration_140312BD0(void* session, const char* map)
 {
     auto* settings = new KeyValues("::ExecGameTypeCfg");

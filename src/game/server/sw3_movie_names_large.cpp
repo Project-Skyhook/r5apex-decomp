@@ -1,3 +1,4 @@
+// Server set movie display names.
 #include <intrin.h>
 namespace MovieDisplay
 {
@@ -27,7 +28,7 @@ template<int N> void Set(char (&dest)[N], const char* value)
 }
 using namespace MovieDisplay;
 
-// @decomp va=0x140d6e4c0 symbol=SetMovieDisplayNames status=matched name=sub_140d6e4c0 subsys=server_and_world
+// @decomp va=0x140d6e4c0 symbol=SetMovieDisplayNames status=cleaned name=SetMovieDisplayNames subsys=server_and_world
 extern "C" void SetMovieDisplayNames(Display* self, const char* movie, const char* group)
 {
     self->Changed();

@@ -1,3 +1,4 @@
+// Server AI parse NPC offset.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ extern "C" Settings* g_Settings_165E4B850;
 extern "C" double Strtod_1411B2848(const char*, char**);
 }
 
-// @decomp va=0x140e9cd90 symbol=ParseNPCOffset_140E9CD90 status=matched name=sub_140e9cd90 subsys=ai_and_nav
+// @decomp va=0x140e9cd90 symbol=ParseNPCOffset_140E9CD90 status=cleaned name=ParseNPCOffset subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* ParseNPCOffset_140E9CD90(Vector* out, NPC* npc, const char* text,
     bool alternate, bool center)
 {

@@ -1,3 +1,4 @@
+// Source Engine game/shared: C_WeaponX::Weapon_SetActive implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -43,7 +44,7 @@ extern "C" void Reset_140A440A0(Weapon*, int);
 extern "C" void SetEffectState_140B19220(Effect*, bool);
 }
 
-// @decomp va=0x140a3a320 symbol=Weapon_SetActive_140A3A320 status=matched name=C_WeaponX::vfunc_58 subsys=weapons_and_combat
+// @decomp va=0x140a3a320 symbol=Weapon_SetActive_140A3A320 status=cleaned name=C_WeaponX::Weapon_SetActive subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_SetActive_140A3A320(Weapon* weapon, bool active)
 {
     if (active && !Ready_140A3A8F0(weapon))

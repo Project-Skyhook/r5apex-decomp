@@ -1,3 +1,4 @@
+// Server CFuncBrush helper: spawn func brush.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 namespace BrushSpawn
@@ -61,7 +62,7 @@ struct Brush
 }
 using namespace BrushSpawn;
 
-// @decomp va=0x140d6a8d0 symbol=SpawnFuncBrush status=matched name=CFuncBrush::vfunc_23 subsys=server_and_world
+// @decomp va=0x140d6a8d0 symbol=SpawnFuncBrush status=cleaned name=CFuncBrush::vfunc_23 subsys=server_and_world
 extern "C" void SpawnFuncBrush(Brush* self)
 {
     self->maxDistance = 1000000.0f;

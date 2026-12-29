@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClientModeShared::EnableWithRootPanel.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Panel
@@ -43,7 +47,7 @@ struct ClientMode
 extern "C" Surface* g_Surface_14D40B3B0;
 }
 
-// @decomp va=0x1405cda70 symbol=EnableWithRootPanel_1405CDA70 status=matched name=ClientModeShared::EnableWithRootPanel subsys=client_entities
+// @decomp va=0x1405cda70 symbol=EnableWithRootPanel_1405CDA70 status=cleaned name=ClientModeShared::EnableWithRootPanel subsys=client_entities
 extern "C" DECOMP_NOINLINE void EnableWithRootPanel_1405CDA70(ClientMode* clientMode, Panel* root)
 {
     if (root)

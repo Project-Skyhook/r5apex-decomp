@@ -1,3 +1,4 @@
+// Server init server entity.
 // @decomp-flags /volatile:iso /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -44,7 +45,7 @@ static FORCEINLINE void Set(Entity* entity, T& field, T value)
 }
 using namespace ServerEntityInit;
 
-// @decomp va=0x140d324f0 symbol=InitServerEntity_140D324F0 status=matched name=sub_140d324f0 subsys=server_and_world
+// @decomp va=0x140d324f0 symbol=InitServerEntity_140D324F0 status=cleaned name=InitServerEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE Entity* InitServerEntity_140D324F0(Entity* entity)
 {
     Construct_140CE3770(entity, 0);

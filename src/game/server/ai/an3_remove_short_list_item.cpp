@@ -1,3 +1,4 @@
+// Server AI remove short list item.
 #include "tier0/platform.h"
 
 namespace
@@ -29,7 +30,7 @@ struct ShortList
 };
 }
 
-// @decomp va=0x140f36200 symbol=RemoveShortListItem_140F36200 status=matched subsys=ai_and_nav
+// @decomp va=0x140f36200 symbol=RemoveShortListItem_140F36200 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool RemoveShortListItem_140F36200(ShortList* list, const unsigned short& key)
 {
     ptrdiff_t index = list->Find(key);

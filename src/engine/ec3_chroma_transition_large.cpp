@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine engine: Chroma_PlayTransition implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -48,7 +49,7 @@ static FORCEINLINE void PushColors(State* vm)
 }
 }
 
-// @decomp va=0x1402b6c50 symbol=Chroma_PlayTransition status=matched name=sub_1402b6c50 subsys=engine_core
+// @decomp va=0x1402b6c50 symbol=Chroma_PlayTransition status=cleaned name=Chroma_PlayTransition subsys=engine_core
 extern "C" DECOMP_NOINLINE int Chroma_PlayTransition(State* vm)
 {
     int loop = Integer(vm->args[1]);

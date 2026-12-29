@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CvarToggle_Create.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 using Factory = void* (*)();
@@ -104,7 +108,7 @@ static bool g_AnimationsRegistered_1696E97C5;
 static bool g_VariablesRegistered_1696E9789;
 }
 
-// @decomp va=0x140923470 symbol=CvarToggle_Create_140923470 status=matched name=sub_140923470 subsys=client_entities
+// @decomp va=0x140923470 symbol=CvarToggle_Create_140923470 status=cleaned name=CvarToggle_Create subsys=client_entities
 extern "C" DECOMP_NOINLINE Toggle* CvarToggle_Create_140923470()
 {
     if (!g_Allocator_14D40B538)

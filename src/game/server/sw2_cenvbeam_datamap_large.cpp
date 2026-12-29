@@ -1,3 +1,4 @@
+// Server CEnvBeam datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -90,7 +91,7 @@ extern "C" void Input_140D40DC0();
 }
 using namespace EntityFields_140D40380;
 
-// @decomp va=0x140d40380 symbol=GetEnvBeamDataMap status=matched name=sub_140d40380 subsys=server_and_world
+// @decomp va=0x140d40380 symbol=GetEnvBeamDataMap status=cleaned name=GetEnvBeamDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetEnvBeamDataMap(char* storage)
 {
     static Names names = { "CEnvBeam", 8, nullptr, 0, 0, 0 };

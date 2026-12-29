@@ -1,3 +1,4 @@
+// Source Engine vgui: CreateButton implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -15,7 +16,7 @@ extern "C" MemAlloc* GetMemAlloc_140462930();
 extern "C" void* Button_Init_140496FF0(void*, void*, const char*, const char*, void*, const char*);
 }
 
-// @decomp va=0x140496f90 symbol=CreateButton_140496F90 status=matched name=sub_140496f90 subsys=vgui_and_input
+// @decomp va=0x140496f90 symbol=CreateButton_140496F90 status=cleaned name=CreateButton subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void* CreateButton_140496F90()
 {
     auto allocator = g_MemAlloc_14D40B538;

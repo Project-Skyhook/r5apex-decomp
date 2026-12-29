@@ -1,3 +1,4 @@
+// Source Engine vscript: WriteVM implementation.
 #include <string.h>
 
 namespace
@@ -152,7 +153,7 @@ extern "C" void SaveScheduler_141050840(char**, Thread*);
 extern "C" void WriteSharedState_141090810(State*, char*, char**, int);
 }
 
-// @decomp va=0x141093cc0 symbol=WriteVM_141093CC0 status=matched name=sub_141093cc0 subsys=squirrel_vm
+// @decomp va=0x141093cc0 symbol=WriteVM_141093CC0 status=cleaned name=WriteVM subsys=squirrel_vm
 extern "C" __declspec(noinline) void WriteVM_141093CC0(Thread* vm, char** output, int size)
 {
     int context = vm->state->index;

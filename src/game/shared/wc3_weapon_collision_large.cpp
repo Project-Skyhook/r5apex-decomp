@@ -1,3 +1,4 @@
+// Source Engine game/shared: SetWeaponCollision implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -17,7 +18,7 @@ static FORCEINLINE void MarkChanged(byte* self)
         _InterlockedOr16(g_Globals_14D4EC368->flags + 32 + index, 0x200);
 }
 
-// @decomp va=0x14101f1d0 symbol=SetWeaponCollision_14101F1D0 status=matched name=sub_14101f1d0 subsys=weapons_and_combat
+// @decomp va=0x14101f1d0 symbol=SetWeaponCollision_14101F1D0 status=cleaned name=SetWeaponCollision subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetWeaponCollision_14101F1D0(byte* weapon)
 {
     byte* collision = weapon + 0x328;

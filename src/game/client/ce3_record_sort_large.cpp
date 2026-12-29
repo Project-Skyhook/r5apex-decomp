@@ -3,6 +3,10 @@
 #include <algorithm>
 #include <xmmintrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: std::_Sort_unchecked<ClientHeapRecords::Record>.
+// ---------------------------------------------------------------------------
+
 namespace ClientHeapRecords
 {
 
@@ -27,7 +31,7 @@ struct Record
 using Compare = bool (*)(const Record&, const Record&);
 
 
-// @decomp va=0x1406b4aa0 symbol=??$_Sort_unchecked@PEAURecord@ClientHeapRecords@@P6A_NAEBU12@0@Z@std@@YAXPEAURecord@ClientHeapRecords@@0_JP6A_NAEBU12@2@Z@Z status=matched name=sub_1406b4aa0 subsys=client_entities
+// @decomp va=0x1406b4aa0 symbol=??$_Sort_unchecked@PEAURecord@ClientHeapRecords@@P6A_NAEBU12@0@Z@std@@YAXPEAURecord@ClientHeapRecords@@0_JP6A_NAEBU12@2@Z@Z status=cleaned name=std::_Sort_unchecked<ClientHeapRecords::Record> subsys=client_entities
 auto g_KeepSort = &std::_Sort_unchecked<Record*, Compare>;
 }
 

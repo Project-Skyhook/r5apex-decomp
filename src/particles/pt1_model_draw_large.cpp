@@ -1,3 +1,4 @@
+// Source Engine particles: DrawParticleModel implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -49,7 +50,7 @@ extern "C" ModelCache* g_ModelCache_14D40B328;
 extern "C" Renderer* g_Renderer_14D40B330;
 }
 
-// @decomp va=0x140b06ab0 symbol=DrawParticleModel_140B06AB0 status=matched name=sub_140b06ab0 subsys=particles
+// @decomp va=0x140b06ab0 symbol=DrawParticleModel_140B06AB0 status=cleaned name=DrawParticleModel subsys=particles
 extern "C" DECOMP_NOINLINE void DrawParticleModel_140B06AB0(const RenderData* data, const Matrix* matrix,
     const Matrix* bones, int flags, u16 instance)
 {

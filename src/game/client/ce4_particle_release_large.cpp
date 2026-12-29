@@ -1,6 +1,10 @@
 #include <intrin.h>
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ParticleManager_ReleaseMaterials.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Material
@@ -81,7 +85,7 @@ static FORCEINLINE u16 Next(Tree* tree, u16 index)
 }
 }
 
-// @decomp va=0x14072f880 symbol=ParticleManager_ReleaseMaterials_14072F880 status=matched name=sub_14072f880 subsys=client_entities
+// @decomp va=0x14072f880 symbol=ParticleManager_ReleaseMaterials_14072F880 status=cleaned name=ParticleManager_ReleaseMaterials subsys=client_entities
 extern "C" DECOMP_NOINLINE void ParticleManager_ReleaseMaterials_14072F880(Manager* self)
 {
     Reset_1407303A0(self);

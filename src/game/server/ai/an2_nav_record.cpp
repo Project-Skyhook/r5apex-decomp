@@ -1,3 +1,4 @@
+// Server AI expire navigation record.
 #include "tier0/platform.h"
 
 namespace
@@ -35,7 +36,7 @@ struct Globals
 extern "C" Globals* g_AI_RecordGlobals;
 extern "C" NavRecord g_AI_DefaultNavRecord;
 
-// @decomp va=0x140ec8bc0 symbol=ExpireNavigationRecord status=matched subsys=ai_and_nav
+// @decomp va=0x140ec8bc0 symbol=ExpireNavigationRecord status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void ExpireNavigationRecord(NPC* self)
 {
     const int index = self->record;

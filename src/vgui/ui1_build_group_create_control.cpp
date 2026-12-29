@@ -1,3 +1,4 @@
+// Source Engine vgui: BuildGroup_CreateControl implementation.
 #include <cstring>
 #include "tier0/platform.h"
 
@@ -94,7 +95,7 @@ extern "C" void AssignText_14047FA30(char**, const char*, size_t);
 extern "C" void ApplyControlSettings_1404CA3C0(Panel*, KeyValues*);
 }
 
-// @decomp va=0x14048f760 symbol=BuildGroup_CreateControl_14048F760 status=matched name=sub_14048f760 subsys=vgui_and_input
+// @decomp va=0x14048f760 symbol=BuildGroup_CreateControl_14048F760 status=cleaned name=BuildGroup_CreateControl subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* BuildGroup_CreateControl_14048F760(BuildGroup* group, KeyValues* settings)
 {
     const char* empty = "";

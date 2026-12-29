@@ -1,3 +1,4 @@
+// Source Engine networksystem: FindNetworkSymbol and GetNetworkSymbolName implementations.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -38,7 +39,7 @@ extern "C" void FindSymbol_140480280(void*, u16*, const char*);
 extern "C" const char g_EmptyName_141324120[];
 }
 
-// @decomp va=0x14033d610 symbol=FindNetworkSymbol_14033D610 status=matched name=sub_14033d610 subsys=network
+// @decomp va=0x14033d610 symbol=FindNetworkSymbol_14033D610 status=cleaned name=FindNetworkSymbol subsys=network
 extern "C" DECOMP_NOINLINE u16* FindNetworkSymbol_14033D610(SymbolTable* table, u16* result, const char* name)
 {
     auto& lock = table->lock;
@@ -52,7 +53,7 @@ extern "C" DECOMP_NOINLINE u16* FindNetworkSymbol_14033D610(SymbolTable* table, 
     return result;
 }
 
-// @decomp va=0x14033d690 symbol=GetNetworkSymbolName_14033D690 status=matched name=sub_14033d690 subsys=network
+// @decomp va=0x14033d690 symbol=GetNetworkSymbolName_14033D690 status=cleaned name=GetNetworkSymbolName subsys=network
 extern "C" DECOMP_NOINLINE const char* GetNetworkSymbolName_14033D690(SymbolTable* table, const u16* symbol)
 {
     auto& lock = table->lock;

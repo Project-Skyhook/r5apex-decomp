@@ -1,3 +1,4 @@
+// Server CScriptMover datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -98,7 +99,7 @@ extern "C" void Input_140C214D0();
 }
 using namespace EntityFields_140C1C320;
 
-// @decomp va=0x140c1c320 symbol=GetScriptMoverDataMap status=matched name=sub_140c1c320 subsys=server_and_world
+// @decomp va=0x140c1c320 symbol=GetScriptMoverDataMap status=cleaned name=GetScriptMoverDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetScriptMoverDataMap(char* storage)
 {
     static Names names = { "CScriptMover", 12, nullptr, 0, 0, 0 };

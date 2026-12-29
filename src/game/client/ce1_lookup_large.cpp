@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CClassMap::Lookup.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ClassInfo
@@ -53,7 +57,7 @@ static FORCEINLINE u16 Find(Tree& tree, const Entry& key)
 }
 }
 
-// @decomp va=0x1405c5200 symbol=Lookup_1405C5200 status=matched name=CClassMap::Lookup subsys=client_entities
+// @decomp va=0x1405c5200 symbol=Lookup_1405C5200 status=cleaned name=CClassMap::Lookup subsys=client_entities
 extern "C" DECOMP_NOINLINE const char* Lookup_1405C5200(ClassMap* map, const char* name)
 {
     if (name)

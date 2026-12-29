@@ -1,3 +1,4 @@
+// Server CEntityFactory helper: create entity.
 // @decomp-flags /volatile:iso
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -53,7 +54,7 @@ static FORCEINLINE volatile T& Field(Entity* entity, size_t offset)
 extern "C" Entity* ConstructEntity_140CE3770(void*, bool);
 extern "C" Entity::Methods g_methods_141520F88;
 
-// @decomp va=0x140d83ae0 symbol=CreateEntity_140D83AE0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d83ae0 symbol=CreateEntity_140D83AE0 status=cleaned name=CEntityFactory::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CreateEntity_140D83AE0(void*, const char* name)
 {
     void* storage = Allocate(0xd20);

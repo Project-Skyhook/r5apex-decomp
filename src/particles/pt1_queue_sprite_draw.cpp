@@ -1,3 +1,4 @@
+// Source Engine particles: QueueSpriteDraw implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -28,7 +29,7 @@ extern "C" CommandBuffer* (*g_TaskAlloc_14C1DF318)(void (*)(CommandBuffer*), u32
 extern "C" void (*g_TaskSubmit_14C1DF328)(u32);
 }
 
-// @decomp va=0x140b00be0 symbol=QueueSpriteDraw_140B00BE0 status=matched name=sub_140b00be0 subsys=particles
+// @decomp va=0x140b00be0 symbol=QueueSpriteDraw_140B00BE0 status=cleaned name=QueueSpriteDraw subsys=particles
 extern "C" DECOMP_NOINLINE void QueueSpriteDraw_140B00BE0(void*, void* particles, u32 count, void* view,
     u32 start, u32 flags)
 {

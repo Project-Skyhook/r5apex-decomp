@@ -1,3 +1,4 @@
+// Server AI CAI_Navigator helpers: discard pending waypoints, rebuild pending waypoints, and destroy navigator.
 #include "tier0/platform.h"
 
 namespace
@@ -93,7 +94,7 @@ extern "C" void Delete_14117FCF0(void*, size_t);
 extern "C" void FreeSized_1401B3280(void*, size_t);
 }
 
-// @decomp va=0x140f1a030 symbol=DiscardPendingWaypoints_140F1A030 status=matched subsys=ai_and_nav
+// @decomp va=0x140f1a030 symbol=DiscardPendingWaypoints_140F1A030 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void DiscardPendingWaypoints_140F1A030(Navigator* navigator)
 {
     Waypoint** pending = navigator->pending;
@@ -104,7 +105,7 @@ extern "C" DECOMP_NOINLINE void DiscardPendingWaypoints_140F1A030(Navigator* nav
     }
 }
 
-// @decomp va=0x140f1a070 symbol=RebuildPendingWaypoints_140F1A070 status=matched subsys=ai_and_nav
+// @decomp va=0x140f1a070 symbol=RebuildPendingWaypoints_140F1A070 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void RebuildPendingWaypoints_140F1A070(Navigator* navigator)
 {
     Waypoint** pending = navigator->pending;
@@ -120,7 +121,7 @@ extern "C" DECOMP_NOINLINE void RebuildPendingWaypoints_140F1A070(Navigator* nav
     }
 }
 
-// @decomp va=0x140f0d7c0 symbol=DestroyNavigator_140F0D7C0 status=matched name=CAI_Navigator::vfunc_1 subsys=ai_and_nav
+// @decomp va=0x140f0d7c0 symbol=DestroyNavigator_140F0D7C0 status=cleaned name=CAI_Navigator::vfunc_1 subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Navigator* DestroyNavigator_140F0D7C0(Navigator* navigator, unsigned flags)
 {
     navigator->methods = &g_navigatorMethods_141597900;

@@ -1,3 +1,4 @@
+// Source Engine vphysics: CMatSystemSurface::vfunc_197 (DrawColoredTextRect) implementation.
 #include "tier0/platform.h"
 #include <stdarg.h>
 #include <stdio.h>
@@ -32,7 +33,7 @@ extern "C" void SetColor_140544AA0(Surface*, int, int, int, int);
 extern "C" void PrintText_1405450C0(Surface*, const wchar_t*, int);
 }
 
-// @decomp va=0x140548040 symbol=DrawColoredTextRect_140548040 status=matched name=CMatSystemSurface::vfunc_197 subsys=physics
+// @decomp va=0x140548040 symbol=DrawColoredTextRect_140548040 status=cleaned name=CMatSystemSurface::vfunc_197 subsys=physics
 extern "C" DECOMP_NOINLINE void DrawColoredTextRect_140548040(Surface* surface, int font, int x, int y,
                                                               int width, int height, int r, int g, int b, int a,
                                                               const char* format, ...)

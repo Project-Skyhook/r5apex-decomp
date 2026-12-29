@@ -1,5 +1,6 @@
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
+// Source Engine vgui: GetTreeLinks implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -25,7 +26,7 @@ struct Tree
 };
 }
 
-// @decomp va=0x14052e050 symbol=GetTreeLinks_14052E050 status=matched name=sub_14052e050 subsys=vgui_and_input
+// @decomp va=0x14052e050 symbol=GetTreeLinks_14052E050 status=cleaned name=GetTreeLinks subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Links* GetTreeLinks_14052E050(Tree* tree, s32 index)
 {
     static Links sentinel;

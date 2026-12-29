@@ -1,3 +1,4 @@
+// Source Engine game/shared: NormalizeVector implementation.
 #include "tier0/platform.h"
 #include <xmmintrin.h>
 
@@ -14,7 +15,7 @@ static FORCEINLINE f32 LengthSquared(const Vector3& value)
 }
 }
 
-// @decomp va=0x140a6ee20 symbol=NormalizeVector_140A6EE20 status=matched name=sub_140a6ee20 subsys=weapons_and_combat
+// @decomp va=0x140a6ee20 symbol=NormalizeVector_140A6EE20 status=cleaned name=NormalizeVector subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE f32 NormalizeVector_140A6EE20(Vector3* vector)
 {
     const f32 length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(LengthSquared(*vector))));

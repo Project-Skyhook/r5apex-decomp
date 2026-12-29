@@ -2,7 +2,11 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
-// @decomp va=0x1405c4ca0 symbol=ClipScreenPositionToBox status=matched name=ClipScreenPositionToBox subsys=client_entities
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ClipScreenPositionToBox.
+// ---------------------------------------------------------------------------
+
+// @decomp va=0x1405c4ca0 symbol=ClipScreenPositionToBox status=cleaned name=ClipScreenPositionToBox subsys=client_entities
 extern "C" DECOMP_NOINLINE bool ClipScreenPositionToBox(int& x, int& y, int left, int right, int top, int bottom)
 {
     float centerX = (left + right) * 0.5f;

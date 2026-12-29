@@ -1,3 +1,4 @@
+// Source Engine codecs/miles: Miles_RemoveSignalChain implementation.
 #include "vscript/script_numeric.h"
 
 namespace
@@ -35,7 +36,7 @@ extern "C" void Notify_141049470(VM*, const Value*, const Value*);
 extern "C" void ReleaseShared_140B34440(void*, Value*);
 }
 
-// @decomp va=0x14104a3f0 symbol=Miles_RemoveSignalChain_14104A3F0 status=matched name=sub_14104a3f0 subsys=audio_and_miles
+// @decomp va=0x14104a3f0 symbol=Miles_RemoveSignalChain_14104A3F0 status=cleaned name=Miles_RemoveSignalChain subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE void Miles_RemoveSignalChain_14104A3F0(VM* vm, void*, Signal* signal, const Value* callback)
 {
     while (signal)

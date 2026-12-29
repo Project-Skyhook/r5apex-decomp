@@ -1,3 +1,4 @@
+// Source Engine materialsystem: FinishPendingRenderMapping implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -14,7 +15,7 @@ extern "C" void* g_PendingRenderStorage_14D3FC4B8;
 extern "C" void WaitForJob_14045BF20(u32, u64, u64);
 }
 
-// @decomp va=0x140405690 symbol=FinishPendingRenderMapping_140405690 status=matched name=sub_140405690 subsys=rendering
+// @decomp va=0x140405690 symbol=FinishPendingRenderMapping_140405690 status=cleaned name=FinishPendingRenderMapping subsys=rendering
 extern "C" DECOMP_NOINLINE void FinishPendingRenderMapping_140405690()
 {
     const u32 job = g_PendingRenderJob_14D3FC4C0;

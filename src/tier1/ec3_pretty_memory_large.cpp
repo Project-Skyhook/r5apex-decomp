@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine tier1: V_pretifymem implementation.
 #include "tier0/platform.h"
 #include <math.h>
 #include <string.h>
@@ -8,7 +9,7 @@ extern "C" ptrdiff_t Format_14047CBE0(char*, ptrdiff_t, const char*, ...);
 extern "C" size_t g_MemBufferIndex_16A289BB0;
 extern "C" char g_MemBuffers_16A289FC0[8][64];
 
-// @decomp va=0x14047cd00 symbol=V_pretifymem status=matched name=V_pretifymem subsys=engine_core
+// @decomp va=0x14047cd00 symbol=V_pretifymem status=cleaned name=V_pretifymem subsys=engine_core
 extern "C" DECOMP_NOINLINE char* V_pretifymem(float value, int decimals, bool binary)
 {
     const float kb = binary ? 1024.f : 1000.f;

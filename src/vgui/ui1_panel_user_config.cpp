@@ -1,3 +1,4 @@
+// Source Engine vgui: ReadChildUserConfig, WriteChildUserConfig, Panel_FindChildByName, and Panel_SetValueRecursive helpers.
 #include "tier0/platform.h"
 
 namespace
@@ -63,13 +64,13 @@ static FORCEINLINE void VisitUserConfig(Panel* self, void* config)
 }
 }
 
-// @decomp va=0x14049f3d0 symbol=ReadChildUserConfig_14049F3D0 status=matched name=shared_vfunc_49f3d0 subsys=vgui_and_input
+// @decomp va=0x14049f3d0 symbol=ReadChildUserConfig_14049F3D0 status=cleaned name=ReadChildUserConfig subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ReadChildUserConfig_14049F3D0(Panel* self, void* config)
 {
     VisitUserConfig<false>(self, config);
 }
 
-// @decomp va=0x14049f4c0 symbol=WriteChildUserConfig_14049F4C0 status=matched name=shared_vfunc_49f4c0 subsys=vgui_and_input
+// @decomp va=0x14049f4c0 symbol=WriteChildUserConfig_14049F4C0 status=cleaned name=WriteChildUserConfig subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void WriteChildUserConfig_14049F4C0(Panel* self, void* config)
 {
     VisitUserConfig<true>(self, config);
@@ -77,7 +78,7 @@ extern "C" DECOMP_NOINLINE void WriteChildUserConfig_14049F4C0(Panel* self, void
 
 
 
-// @decomp va=0x1404c4d30 symbol=Panel_FindChildByName_1404C4D30 status=matched name=sub_1404c4d30 subsys=vgui_and_input
+// @decomp va=0x1404c4d30 symbol=Panel_FindChildByName_1404C4D30 status=cleaned name=Panel_FindChildByName subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* Panel_FindChildByName_1404C4D30(Panel* panel, const char* name, bool recurse)
 {
     for (int index = 0; ; ++index)
@@ -103,7 +104,7 @@ extern "C" DECOMP_NOINLINE Panel* Panel_FindChildByName_1404C4D30(Panel* panel, 
     }
 }
 
-// @decomp va=0x1404c4b70 symbol=Panel_SetValueRecursive_1404C4B70 status=matched name=sub_1404c4b70 subsys=vgui_and_input
+// @decomp va=0x1404c4b70 symbol=Panel_SetValueRecursive_1404C4B70 status=cleaned name=Panel_SetValueRecursive subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_SetValueRecursive_1404C4B70(Panel* panel, int value)
 {
     auto manager = g_PanelManager_14D40B358;

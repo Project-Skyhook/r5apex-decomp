@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <algorithm>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities (3 functions): std::_Make_heap_unchecked<ClientDepth::Item,Closer>, and 2 more.
+// ---------------------------------------------------------------------------
+
 namespace ClientDepth
 {
 struct Point
@@ -46,9 +50,9 @@ struct Closer
     }
 };
 
-// @decomp va=0x1407109f0 symbol=??$_Make_heap_unchecked@PEAUItem@ClientDepth@@U?$_Ref_fn@UCloser@ClientDepth@@@std@@@std@@YAXPEAUItem@ClientDepth@@0U?$_Ref_fn@UCloser@ClientDepth@@@0@@Z status=matched name=sub_1407109f0 subsys=client_entities
-// @decomp va=0x140712830 symbol=??$_Pop_heap_hole_by_index@PEAUItem@ClientDepth@@U12@U?$_Ref_fn@UCloser@ClientDepth@@@std@@@std@@YAXPEAUItem@ClientDepth@@_J1$$QEAU12@U?$_Ref_fn@UCloser@ClientDepth@@@0@@Z status=matched name=sub_140712830 subsys=client_entities
-// @decomp va=0x140714200 symbol=??$_Push_heap_by_index@PEAUItem@ClientDepth@@U12@U?$_Ref_fn@UCloser@ClientDepth@@@std@@@std@@YAXPEAUItem@ClientDepth@@_J1$$QEAU12@U?$_Ref_fn@UCloser@ClientDepth@@@0@@Z status=matched name=sub_140714200 subsys=client_entities
+// @decomp va=0x1407109f0 symbol=??$_Make_heap_unchecked@PEAUItem@ClientDepth@@U?$_Ref_fn@UCloser@ClientDepth@@@std@@@std@@YAXPEAUItem@ClientDepth@@0U?$_Ref_fn@UCloser@ClientDepth@@@0@@Z status=cleaned name=std::_Make_heap_unchecked<ClientDepth::Item,Closer> subsys=client_entities
+// @decomp va=0x140712830 symbol=??$_Pop_heap_hole_by_index@PEAUItem@ClientDepth@@U12@U?$_Ref_fn@UCloser@ClientDepth@@@std@@@std@@YAXPEAUItem@ClientDepth@@_J1$$QEAU12@U?$_Ref_fn@UCloser@ClientDepth@@@0@@Z status=cleaned name=std::_Pop_heap_hole_by_index<ClientDepth::Item,Closer> subsys=client_entities
+// @decomp va=0x140714200 symbol=??$_Push_heap_by_index@PEAUItem@ClientDepth@@U12@U?$_Ref_fn@UCloser@ClientDepth@@@std@@@std@@YAXPEAUItem@ClientDepth@@_J1$$QEAU12@U?$_Ref_fn@UCloser@ClientDepth@@@0@@Z status=cleaned name=std::_Push_heap_by_index<ClientDepth::Item,Closer> subsys=client_entities
 void Sort(Item* first, Item* last, Closer compare)
 {
     std::sort(first, last, compare);

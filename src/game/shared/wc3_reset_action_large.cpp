@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: ResetWeaponAction implementation.
 #include "tier0/platform.h"
 
 extern "C" byte* g_WeaponGlobals_14D4EC368;
@@ -58,7 +59,7 @@ extern "C" void Trigger_14100ABE0(byte*, int);
 extern "C" bool Suppress_140FFD790(byte*);
 extern "C" void Reset_141008170(byte*, bool);
 
-// @decomp va=0x1410140a0 symbol=ResetWeaponAction_1410140A0 status=matched name=sub_1410140a0 subsys=weapons_and_combat
+// @decomp va=0x1410140a0 symbol=ResetWeaponAction_1410140A0 status=cleaned name=ResetWeaponAction subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ResetWeaponAction_1410140A0(byte* self)
 {
     Trigger_14100ABE0(self, 5);

@@ -1,3 +1,4 @@
+// Source Engine networksystem: AllocateSpatialNode implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -16,7 +17,7 @@ extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(void**);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(void**);
 }
 
-// @decomp va=0x1402ee960 symbol=AllocateSpatialNode_1402EE960 status=matched name=sub_1402ee960 subsys=network
+// @decomp va=0x1402ee960 symbol=AllocateSpatialNode_1402EE960 status=cleaned name=AllocateSpatialNode subsys=network
 extern "C" DECOMP_NOINLINE u16 AllocateSpatialNode_1402EE960(Tree* tree)
 {
     unsigned index = AllocateSlot_1404363F0(tree);

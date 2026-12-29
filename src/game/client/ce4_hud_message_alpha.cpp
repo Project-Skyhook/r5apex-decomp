@@ -3,6 +3,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: UpdateHudMessageAlpha.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct TextEffect
@@ -74,7 +78,7 @@ extern "C" RandomStream g_MessageRandom_141739BF8;
 extern "C" SchemeManager* g_SchemeManager_14D40B3A8;
 extern "C" FontSurface* g_FontSurface_14D474DF8;
 
-// @decomp va=0x140726150 symbol=UpdateHudMessageAlpha_140726150 status=matched name=sub_140726150 subsys=client_entities
+// @decomp va=0x140726150 symbol=UpdateHudMessageAlpha_140726150 status=cleaned name=UpdateHudMessageAlpha subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdateHudMessageAlpha_140726150(MessageRenderer* message)
 {
     const TextEffect* effect = message->effect;

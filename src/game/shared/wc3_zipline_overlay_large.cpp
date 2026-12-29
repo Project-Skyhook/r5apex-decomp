@@ -1,3 +1,4 @@
+// Source Engine game/shared: DrawZiplinePath implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ extern "C" Overlay* g_Overlay_14D4ECC50;
 extern "C" void DrawCross_140B78B90(const Vector&, float, int, int, int, bool, float);
 }
 
-// @decomp va=0x140fd2ba0 symbol=DrawZiplinePath_140FD2BA0 status=matched name=sub_140fd2ba0 subsys=weapons_and_combat
+// @decomp va=0x140fd2ba0 symbol=DrawZiplinePath_140FD2BA0 status=cleaned name=DrawZiplinePath subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void DrawZiplinePath_140FD2BA0(const Path* path, float duration)
 {
     const int count = path->count;

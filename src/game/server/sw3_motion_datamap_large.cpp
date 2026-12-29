@@ -1,3 +1,4 @@
+// Server Motion datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -69,7 +70,7 @@ struct Registration
 }
 using namespace EntityFields_140D89640;
 
-// @decomp va=0x140d89640 symbol=GetMotionDataMap_140D89640 status=matched name=sub_140d89640 subsys=server_and_world
+// @decomp va=0x140d89640 symbol=GetMotionDataMap_140D89640 status=cleaned name=GetMotionDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetMotionDataMap_140D89640(void* entity)
 {
     static Registration registration;

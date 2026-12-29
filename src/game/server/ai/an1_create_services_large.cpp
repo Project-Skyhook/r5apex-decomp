@@ -1,3 +1,4 @@
+// Server AI create move probe and create tactical services.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -42,7 +43,7 @@ static FORCEINLINE void* Allocate(size_t bytes)
 }
 }
 
-// @decomp va=0x140eb8e60 symbol=CreateMoveProbe_140EB8E60 status=matched name=shared_vfunc_eb8e60 subsys=ai_and_nav
+// @decomp va=0x140eb8e60 symbol=CreateMoveProbe_140EB8E60 status=cleaned name=CreateMoveProbe subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE MoveProbe* CreateMoveProbe_140EB8E60(void* owner)
 {
     MoveProbe* p = static_cast<MoveProbe*>(Allocate(sizeof(MoveProbe)));
@@ -58,7 +59,7 @@ extern "C" DECOMP_NOINLINE MoveProbe* CreateMoveProbe_140EB8E60(void* owner)
     return nullptr;
 }
 
-// @decomp va=0x140eb8f50 symbol=CreateTacticalServices_140EB8F50 status=matched name=shared_vfunc_eb8f50 subsys=ai_and_nav
+// @decomp va=0x140eb8f50 symbol=CreateTacticalServices_140EB8F50 status=cleaned name=CreateTacticalServices subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE TacticalServices* CreateTacticalServices_140EB8F50(void* owner)
 {
     TacticalServices* p = static_cast<TacticalServices*>(Allocate(sizeof(TacticalServices)));

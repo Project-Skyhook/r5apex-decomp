@@ -1,3 +1,4 @@
+// Source Engine materialsystem: Sky::CShader::DrawSkyShader implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -56,7 +57,7 @@ extern "C" bool Shader_SelectPS_1404189A0(int, int, u8*);
 extern "C" void Shader_BindTextures_1404132D0(const u16*, size_t);
 }
 
-// @decomp va=0x140423de0 symbol=DrawSkyShader_140423DE0 status=matched name=Sky::CShader::vfunc_4 subsys=rendering
+// @decomp va=0x140423de0 symbol=DrawSkyShader_140423DE0 status=cleaned name=Sky::CShader::DrawSkyShader subsys=rendering
 extern "C" DECOMP_NOINLINE u32 DrawSkyShader_140423DE0(void*, void*, void*, DrawState* state)
 {
     const u16 handle = g_ShaderRecords_163F18FCE[g_ActiveShaderRecord_163FE9008].handle;

@@ -1,3 +1,4 @@
+// Server script ent fire now and script ent fire.
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -6,7 +7,7 @@ extern "C" void Error_1408DDB70(const char*, ...);
 extern "C" void FireInput_140C46660(void*, const char*, const char*, float, void*, void*, bool);
 extern "C" void DoEntFireByInstanceHandle_140C46BB0(void*, const char*, const char*, float, void*, void*);
 
-// @decomp va=0x140c852f0 symbol=ScriptEntFireNow_140C852F0 status=matched name=sub_140c852f0 subsys=server_and_world
+// @decomp va=0x140c852f0 symbol=ScriptEntFireNow_140C852F0 status=cleaned name=ScriptEntFireNow subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptEntFireNow_140C852F0(VM* vm)
 {
     Value arg = vm->args[5];
@@ -24,7 +25,7 @@ extern "C" DECOMP_NOINLINE int ScriptEntFireNow_140C852F0(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x140c853f0 symbol=ScriptEntFire_140C853F0 status=matched name=sub_140c853f0 subsys=server_and_world
+// @decomp va=0x140c853f0 symbol=ScriptEntFire_140C853F0 status=cleaned name=ScriptEntFire subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptEntFire_140C853F0(VM* vm)
 {
     Value arg = vm->args[6];

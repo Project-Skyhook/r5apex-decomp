@@ -1,3 +1,4 @@
+// Server c breakable surface registration.
 #include <intrin.h>
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
@@ -195,7 +196,7 @@ extern "C" void Adapter_140D86D30();
 }
 using namespace ServerClass_CBreakableSurface;
 
-// @decomp va=0x140d529b0 symbol=Register_CBreakableSurface status=matched name=sub_140d529b0 subsys=server_and_world
+// @decomp va=0x140d529b0 symbol=Register_CBreakableSurface status=cleaned name=Register_CBreakableSurface subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Register_CBreakableSurface()
 {
     if (g_Registered_16A32B6CC)

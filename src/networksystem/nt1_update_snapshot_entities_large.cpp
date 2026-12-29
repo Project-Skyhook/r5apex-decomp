@@ -1,3 +1,4 @@
+// Source Engine networksystem: ActivateSnapshotEntities and UpdateSnapshotEntities implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -44,7 +45,7 @@ extern "C" int g_State_14B393750[];
 extern "C" byte g_Activated_14B38F750[];
 }
 
-// @decomp va=0x1402bb5b0 symbol=ActivateSnapshotEntities_1402BB5B0 status=matched name=sub_1402bb5b0 subsys=network
+// @decomp va=0x1402bb5b0 symbol=ActivateSnapshotEntities_1402BB5B0 status=cleaned name=ActivateSnapshotEntities subsys=network
 extern "C" DECOMP_NOINLINE void ActivateSnapshotEntities_1402BB5B0()
 {
     auto* scope = g_UpdateScope_14B37C3C0;
@@ -63,7 +64,7 @@ extern "C" DECOMP_NOINLINE void ActivateSnapshotEntities_1402BB5B0()
     scope->methods->End(scope);
 }
 
-// @decomp va=0x1402bb640 symbol=UpdateSnapshotEntities_1402BB640 status=matched name=sub_1402bb640 subsys=network
+// @decomp va=0x1402bb640 symbol=UpdateSnapshotEntities_1402BB640 status=cleaned name=UpdateSnapshotEntities subsys=network
 extern "C" DECOMP_NOINLINE void UpdateSnapshotEntities_1402BB640(size_t first)
 {
     unsigned start = static_cast<unsigned>(first);

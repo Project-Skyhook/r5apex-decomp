@@ -1,3 +1,4 @@
+// Server AI PressToInitiate datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -58,7 +59,7 @@ struct Registration
 }
 using namespace EntityFields_140EA5650;
 
-// @decomp va=0x140ea5650 symbol=GetPressToInitiateDataMap status=matched name=sub_140ea5650 subsys=ai_and_nav
+// @decomp va=0x140ea5650 symbol=GetPressToInitiateDataMap status=cleaned name=GetPressToInitiateDataMap subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Map* GetPressToInitiateDataMap(void* entity)
 {
     static Registration registration;

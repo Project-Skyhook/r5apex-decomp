@@ -1,3 +1,4 @@
+// Server CPhysBox datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -90,7 +91,7 @@ extern "C" void Input_140D8BB50();
 extern "C" void Input_140D8BB70();
 extern "C" void Input_140D8BBC0();
 
-// @decomp va=0x140d8a7e0 symbol=GetPhysBoxDataMap status=matched name=sub_140d8a7e0 subsys=server_and_world
+// @decomp va=0x140d8a7e0 symbol=GetPhysBoxDataMap status=cleaned name=GetPhysBoxDataMap subsys=server_and_world
 extern "C" Map* GetPhysBoxDataMap(char* storage)
 {
     static Names names = { "CPhysBox", 8, nullptr, 0, 0, 0 };

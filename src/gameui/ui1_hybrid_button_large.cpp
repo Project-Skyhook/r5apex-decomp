@@ -1,3 +1,4 @@
+// Source Engine gameui: BaseModHybridButton_Init implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -114,7 +115,7 @@ static bool g_AnimationsRegistered_1696E9BC0;
 static bool g_VariablesRegistered_1696E9B75;
 }
 
-// @decomp va=0x140944860 symbol=BaseModHybridButton_Init_140944860 status=matched name=sub_140944860 subsys=hud_and_rui
+// @decomp va=0x140944860 symbol=BaseModHybridButton_Init_140944860 status=cleaned name=BaseModHybridButton_Init subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE HybridButton* BaseModHybridButton_Init_140944860(HybridButton* self, Panel* parent, const char* name, const char* text)
 {
     Button_Init_140496FF0(self, parent, name, text, nullptr, nullptr);

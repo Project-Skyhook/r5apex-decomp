@@ -1,3 +1,4 @@
+// Source Engine vphysics: CreatePair implementation.
 #include "tier0/platform.h"
 #include <new>
 #include <string.h>
@@ -94,7 +95,7 @@ extern "C" void Link_140550630(Triangle*);
 extern "C" void Update_14054E940(Triangle*);
 }
 
-// @decomp va=0x140550750 symbol=CreatePair_140550750 status=matched name=sub_140550750 subsys=physics
+// @decomp va=0x140550750 symbol=CreatePair_140550750 status=cleaned name=CreatePair subsys=physics
 extern "C" DECOMP_NOINLINE Triangle* CreatePair_140550750(Vertex* a, Vertex* b, Vertex* c)
 {
     Triangle* front = Create();

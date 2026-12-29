@@ -1,3 +1,4 @@
+// Source Engine vgui: Panel_LoadUserConfig implementation.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -49,7 +50,7 @@ static FORCEINLINE MemAlloc* Allocator()
 }
 }
 
-// @decomp va=0x14049f230 symbol=Panel_LoadUserConfig_14049F230 status=matched name=shared_vfunc_49f230 subsys=vgui_and_input
+// @decomp va=0x14049f230 symbol=Panel_LoadUserConfig_14049F230 status=cleaned name=Panel_LoadUserConfig subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Panel_LoadUserConfig_14049F230(Panel* panel, const char* dialogName, int dialogId)
 {
     auto config = g_System_14D40B370->methods->GetUserConfigFileData(g_System_14D40B370, dialogName, dialogId);

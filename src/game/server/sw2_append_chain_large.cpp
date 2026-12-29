@@ -1,3 +1,4 @@
+// Server append chain.
 #include "tier0/platform.h"
 
 namespace
@@ -37,7 +38,7 @@ extern "C" Node* g_Free_1423A4440;
 extern "C" int g_Count_1423A442C;
 }
 
-// @decomp va=0x140cbcc10 symbol=AppendChain_140CBCC10 status=matched name=sub_140cbcc10 subsys=server_and_world
+// @decomp va=0x140cbcc10 symbol=AppendChain_140CBCC10 status=cleaned name=AppendChain subsys=server_and_world
 extern "C" DECOMP_NOINLINE void AppendChain_140CBCC10(Node* head, Node* other)
 {
     Node* tail = head->Tail();

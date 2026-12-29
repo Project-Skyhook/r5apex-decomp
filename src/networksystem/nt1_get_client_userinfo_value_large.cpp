@@ -1,3 +1,4 @@
+// Source Engine networksystem: GetClientUserInfoValue implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -23,7 +24,7 @@ extern "C" const char* GetString_140474AE0(void*, const char*, const char*);
 extern "C" KeyValue* FindKey_1404744E0(void*, const char*, bool);
 }
 
-// @decomp va=0x140302f20 symbol=GetClientUserInfoValue_140302F20 status=matched name=sub_140302f20 subsys=network
+// @decomp va=0x140302f20 symbol=GetClientUserInfoValue_140302F20 status=cleaned name=GetClientUserInfoValue subsys=network
 extern "C" DECOMP_NOINLINE const char* GetClientUserInfoValue_140302F20(const ClientUserInfo* client, const char* key)
 {
     if (!client->values || !key || !*key)

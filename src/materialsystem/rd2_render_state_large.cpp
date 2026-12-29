@@ -1,3 +1,4 @@
+// Source Engine materialsystem: UpdateRenderState implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -15,7 +16,7 @@ extern "C" void Release_14045C1E0(Lock*);
 extern "C" void Update_1404409A0();
 }
 
-// @decomp va=0x140441170 symbol=UpdateRenderState_140441170 status=matched name=sub_140441170 subsys=rendering
+// @decomp va=0x140441170 symbol=UpdateRenderState_140441170 status=cleaned name=UpdateRenderState subsys=rendering
 extern "C" DECOMP_NOINLINE void UpdateRenderState_140441170()
 {
     if (!TryLock_14045C0A0(&g_RenderLock_167ED7BE0) &&

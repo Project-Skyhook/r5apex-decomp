@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <string.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SetAbilityBinding.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct AbilityBindings;
@@ -23,7 +27,7 @@ extern "C" AbilityBindings g_AbilityBindings_1422D0710;
 extern "C" void BindingWarning_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x140774780 symbol=SetAbilityBinding_140774780 status=matched name=sub_140774780 subsys=client_entities
+// @decomp va=0x140774780 symbol=SetAbilityBinding_140774780 status=cleaned name=SetAbilityBinding subsys=client_entities
 extern "C" DECOMP_NOINLINE void SetAbilityBinding_140774780(
     int player, int index, const char* binding, const char* alternate, int flags)
 {

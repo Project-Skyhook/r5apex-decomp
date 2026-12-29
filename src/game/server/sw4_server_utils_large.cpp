@@ -1,3 +1,4 @@
+// Server CPrecacheOtherList helpers: dispatch trace impact and destroy precache other list.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -43,7 +44,7 @@ extern void Free_14117FCF0(void*, size_t);
 }
 using namespace GameUtils;
 
-// @decomp va=0x140e38f20 symbol=DispatchTraceImpact_140E38F20 status=matched name=sub_140e38f20 subsys=server_and_world
+// @decomp va=0x140e38f20 symbol=DispatchTraceImpact_140E38F20 status=cleaned name=DispatchTraceImpact subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool DispatchTraceImpact_140E38F20(Trace* trace, int, int type, void* source, void* context)
 {
     Entity* entity = trace->entity;
@@ -57,7 +58,7 @@ extern "C" DECOMP_NOINLINE bool DispatchTraceImpact_140E38F20(Trace* trace, int,
     return true;
 }
 
-// @decomp va=0x140e38ff0 symbol=DestroyPrecacheOtherList_140E38FF0 status=matched name=CPrecacheOtherList::vfunc_10 subsys=server_and_world
+// @decomp va=0x140e38ff0 symbol=DestroyPrecacheOtherList_140E38FF0 status=cleaned name=CPrecacheOtherList::vfunc_10 subsys=server_and_world
 extern "C" DECOMP_NOINLINE byte* DestroyPrecacheOtherList_140E38FF0(byte* self, unsigned flags)
 {
     DestroyList_1404800A0(self + 0x18);

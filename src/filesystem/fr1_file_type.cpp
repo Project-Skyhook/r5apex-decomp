@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::vfunc_67 (FileSystem_GetFileType) implementation.
 #include "tier0/platform.h"
 #include <cstring>
 #include <cwchar>
@@ -19,7 +20,7 @@ extern "C" void* Clear_14119FFD0(void*, int, size_t);
 extern "C" int FormatWide_14047CAC0(wchar_t*, size_t, const wchar_t*, ...);
 }
 
-// @decomp va=0x14038caf0 symbol=FileSystem_GetFileType_14038CAF0 status=matched name=CBaseFileSystem::vfunc_67 subsys=files_and_rpak
+// @decomp va=0x14038caf0 symbol=FileSystem_GetFileType_14038CAF0 status=cleaned name=CBaseFileSystem::vfunc_67 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool FileSystem_GetFileType_14038CAF0(void*, const char* path, wchar_t* out, size_t bytes)
 {
     wchar_t widePath[512];

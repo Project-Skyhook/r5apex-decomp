@@ -1,3 +1,4 @@
+// Source Engine filesystem: CBaseFileSystem::vfunc_41 (FileSystem_GetPathSymbol) implementation.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -36,7 +37,7 @@ extern "C" void LockSlow_1404630A0(SymbolLock*);
 extern "C" u16 InsertSymbol_14047C220(void*, const char*);
 }
 
-// @decomp va=0x14038c630 symbol=FileSystem_GetPathSymbol_14038C630 status=matched name=CBaseFileSystem::vfunc_41 subsys=files_and_rpak
+// @decomp va=0x14038c630 symbol=FileSystem_GetPathSymbol_14038C630 status=cleaned name=CBaseFileSystem::vfunc_41 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE u32 FileSystem_GetPathSymbol_14038C630(FileSystem* fs, const char* path)
 {
     auto& table = fs->symbols;

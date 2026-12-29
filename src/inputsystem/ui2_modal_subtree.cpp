@@ -1,3 +1,4 @@
+// Source Engine inputsystem: IsPanelInModalSubtree implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -42,7 +43,7 @@ struct Input
 };
 }
 
-// @decomp va=0x14051d8a0 symbol=IsPanelInModalSubtree_14051D8A0 status=matched name=sub_14051d8a0 subsys=vgui_and_input
+// @decomp va=0x14051d8a0 symbol=IsPanelInModalSubtree_14051D8A0 status=cleaned name=IsPanelInModalSubtree subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE bool IsPanelInModalSubtree_14051D8A0(Input* input, Panel* panel)
 {
     if (!panel)

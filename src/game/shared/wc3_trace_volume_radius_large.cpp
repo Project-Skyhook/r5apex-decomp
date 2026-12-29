@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: SetTraceVolumeRadius implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -19,7 +20,7 @@ static FORCEINLINE void MarkChanged(byte* self)
 
 extern "C" void UpdateVolume_140FB19F0(byte*);
 
-// @decomp va=0x140fb2060 symbol=SetTraceVolumeRadius_140FB2060 status=matched name=sub_140fb2060 subsys=weapons_and_combat
+// @decomp va=0x140fb2060 symbol=SetTraceVolumeRadius_140FB2060 status=cleaned name=SetTraceVolumeRadius subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetTraceVolumeRadius_140FB2060(byte* self, float radius)
 {
     int& type = *reinterpret_cast<int*>(self + 0xb10);

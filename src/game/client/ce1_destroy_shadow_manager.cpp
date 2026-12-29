@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DestroyClientShadowManager.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Allocator
@@ -57,7 +61,7 @@ FORCEINLINE void ReleaseTexture(ShadowTexture*& material, int change = -1)
 }
 }
 
-// @decomp va=0x1405cf100 symbol=DestroyClientShadowManager_1405CF100 status=matched name=sub_1405cf100 subsys=client_entities
+// @decomp va=0x1405cf100 symbol=DestroyClientShadowManager_1405CF100 status=cleaned name=DestroyClientShadowManager subsys=client_entities
 extern "C" DECOMP_NOINLINE void DestroyClientShadowManager_1405CF100(ClientShadowManager* owner)
 {
     VectorStorage& storage = owner->updates;

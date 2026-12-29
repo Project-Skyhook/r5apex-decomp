@@ -1,3 +1,4 @@
+// Source Engine networksystem: GetProfileString implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -27,7 +28,7 @@ static FORCEINLINE const Value* Find(const Value* entry, const char* key)
 #include <string.h>
 extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
 
-// @decomp va=0x14031e5e0 symbol=GetProfileString_14031E5E0 status=matched name=sub_14031e5e0 subsys=network
+// @decomp va=0x14031e5e0 symbol=GetProfileString_14031E5E0 status=cleaned name=GetProfileString subsys=network
 extern "C" DECOMP_NOINLINE bool GetProfileString_14031E5E0(
     const Value* values, const char* key, char* out, int size)
 {

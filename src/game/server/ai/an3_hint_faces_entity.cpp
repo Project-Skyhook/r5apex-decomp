@@ -1,3 +1,4 @@
+// Server AI AI hint faces entity.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 
@@ -55,7 +56,7 @@ extern "C" Vector* AI_HintDirection_140EFD320(Entity*, Vector*);
 extern "C" float g_NormalizeNumerator_1415BB7F4;
 extern "C" float g_MinLength_163FEA524;
 
-// @decomp va=0x140efd5a0 symbol=AI_HintFacesEntity_140EFD5A0 status=matched subsys=ai_and_nav
+// @decomp va=0x140efd5a0 symbol=AI_HintFacesEntity_140EFD5A0 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool AI_HintFacesEntity_140EFD5A0(Entity* self, Entity* subject)
 {
     struct { Vector origin; Vector scratch; } points;

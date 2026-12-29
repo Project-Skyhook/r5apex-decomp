@@ -1,3 +1,4 @@
+// Server stop camera.
 #include "tier0/platform.h"
 
 namespace TriggerCamera
@@ -66,7 +67,7 @@ using namespace TriggerCamera;
 
 
 
-// @decomp va=0x140e2e860 symbol=StopCamera_140E2E860 status=matched name=sub_140e2e860 subsys=server_and_world
+// @decomp va=0x140e2e860 symbol=StopCamera_140E2E860 status=cleaned name=StopCamera subsys=server_and_world
 extern "C" DECOMP_NOINLINE void StopCamera_140E2E860(byte* self)
 {
     Handle& owner = *reinterpret_cast<Handle*>(self + 0xb10);

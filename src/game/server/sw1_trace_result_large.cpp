@@ -1,3 +1,4 @@
+// Server write trace result.
 #include "vscript/script_numeric.h"
 
 namespace TraceResults
@@ -69,7 +70,7 @@ static FORCEINLINE void PushFloat(VM* vm, float n)
 }
 using namespace TraceResults;
 
-// @decomp va=0x140c488f0 symbol=WriteTraceResult_140C488F0 status=matched name=sub_140c488f0 subsys=server_and_world
+// @decomp va=0x140c488f0 symbol=WriteTraceResult_140C488F0 status=cleaned name=WriteTraceResult subsys=server_and_world
 extern "C" DECOMP_NOINLINE void WriteTraceResult_140C488F0(VM* vm, const Trace* trace)
 {
     bool sky = (trace->flags & 4) != 0;

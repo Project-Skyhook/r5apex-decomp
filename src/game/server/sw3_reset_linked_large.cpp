@@ -1,3 +1,4 @@
+// Server reset linked player.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 namespace PlayerDetach
@@ -60,7 +61,7 @@ extern void Finish_140DDCF50(Player*);
 }
 using namespace PlayerDetach;
 
-// @decomp va=0x140ddc420 symbol=ResetLinkedPlayer status=matched name=sub_140ddc420 subsys=server_and_world
+// @decomp va=0x140ddc420 symbol=ResetLinkedPlayer status=cleaned name=ResetLinkedPlayer subsys=server_and_world
 extern "C" void ResetLinkedPlayer(Player* self, bool keep)
 {
     Reset_140DC5320(self, keep);

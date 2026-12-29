@@ -1,3 +1,4 @@
+// Source Engine vgui: Divider_Init implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -64,7 +65,7 @@ static bool g_AnimationsRegistered_1696CC750;
 static bool g_VariablesRegistered_1696CC734;
 }
 
-// @decomp va=0x14049e3a0 symbol=Divider_Init_14049E3A0 status=matched name=sub_14049e3a0 subsys=vgui_and_input
+// @decomp va=0x14049e3a0 symbol=Divider_Init_14049E3A0 status=cleaned name=Divider_Init subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE Panel* Divider_Init_14049E3A0(Panel* self, Panel* parent, const char* name)
 {
     Panel_Init_1404C1920(self, parent, name);

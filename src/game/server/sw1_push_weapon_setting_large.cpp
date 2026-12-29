@@ -1,3 +1,4 @@
+// Server push weapon setting.
 #include "tier0/platform.h"
 
 namespace WeaponScript
@@ -40,7 +41,7 @@ static DECOMP_NOINLINE const char* TypeName_140C739D0(u8 type)
 }
 using namespace WeaponScript;
 
-// @decomp va=0x140c73a70 symbol=PushWeaponSetting_140C73A70 status=matched name=sub_140c73a70 subsys=server_and_world
+// @decomp va=0x140c73a70 symbol=PushWeaponSetting_140C73A70 status=cleaned name=PushWeaponSetting subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool PushWeaponSetting_140C73A70(
     VM* vm, void*, int index, const u8* settings, u8 expected)
 {

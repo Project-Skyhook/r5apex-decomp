@@ -1,9 +1,10 @@
+// Server VScript binding for get network index.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 extern const char g_NoIndex_14150A650[];
-// @decomp va=0x140d19730 symbol=SQ_GetNetworkIndex status=matched name=sub_140d19730 subsys=server_and_world
+// @decomp va=0x140d19730 symbol=SQ_GetNetworkIndex status=cleaned name=SQ_GetNetworkIndex subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetNetworkIndex(VM* vm)
 {
     void* receiver;

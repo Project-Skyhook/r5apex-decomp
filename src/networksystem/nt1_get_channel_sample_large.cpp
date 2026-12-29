@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine networksystem: GetGlyphAdvance implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -39,7 +40,7 @@ FORCEINLINE float FindKerningAdjustment(const FontAdvanceTable* font, const Glyp
 }
 }
 
-// @decomp va=0x1402f5060 symbol=GetGlyphAdvance_1402F5060 status=matched name=sub_1402f5060 subsys=network
+// @decomp va=0x1402f5060 symbol=GetGlyphAdvance_1402F5060 status=cleaned name=GetGlyphAdvance subsys=network
 extern "C" DECOMP_NOINLINE float GetGlyphAdvance_1402F5060(u32 previousCodePoint, u32 codePoint, u16 fontIndex)
 {
     const auto* font = g_Fonts[fontIndex];

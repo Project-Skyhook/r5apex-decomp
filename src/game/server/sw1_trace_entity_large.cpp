@@ -1,3 +1,4 @@
+// Server trace entity.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -38,7 +39,7 @@ extern "C" bool TraceCollision_140C41F70(byte*, Vector*, Vector*, int, void*, Tr
 extern "C" void CopyTrace_140220BF0(Trace*, const Trace*);
 }
 
-// @decomp va=0x140c423a0 symbol=TraceEntity_140C423A0 status=matched name=sub_140c423a0 subsys=server_and_world
+// @decomp va=0x140c423a0 symbol=TraceEntity_140C423A0 status=cleaned name=TraceEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE void TraceEntity_140C423A0(byte* entity, Vector* start, Vector* end,
     int mask, void* filter, Trace* result)
 {

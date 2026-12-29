@@ -1,3 +1,4 @@
+// Source Engine inputsystem: CInputWin32::vfunc_42 (ShowIMECandidates) and CInputWin32::vfunc_43 (UpdateIMECandidates) implementations.
 #include "tier0/platform.h"
 
 namespace InputMessage
@@ -116,13 +117,13 @@ static FORCEINLINE void UpdateCandidates(Input* input, const char* name)
 }
 }
 
-// @decomp va=0x140520f70 symbol=ShowIMECandidates_140520F70 status=matched name=CInputWin32::vfunc_42 subsys=vgui_and_input
+// @decomp va=0x140520f70 symbol=ShowIMECandidates_140520F70 status=cleaned name=CInputWin32::vfunc_42 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ShowIMECandidates_140520F70(Input* input)
 {
     UpdateCandidates(input, "DoShowIMECandidates");
 }
 
-// @decomp va=0x1405211b0 symbol=UpdateIMECandidates_1405211B0 status=matched name=CInputWin32::vfunc_43 subsys=vgui_and_input
+// @decomp va=0x1405211b0 symbol=UpdateIMECandidates_1405211B0 status=cleaned name=CInputWin32::vfunc_43 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void UpdateIMECandidates_1405211B0(Input* input)
 {
     UpdateCandidates(input, "DoUpdateIMECandidates");

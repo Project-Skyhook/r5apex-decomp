@@ -1,3 +1,4 @@
+// Server entry indices registration.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -91,7 +92,7 @@ extern "C" int g_Count_165C4D0F8;
 }
 using namespace ServerScriptEnums;
 
-// @decomp va=0x140c38c80 symbol=RegisterEntryIndices_140C38C80 status=matched name=sub_140c38c80 subsys=server_and_world
+// @decomp va=0x140c38c80 symbol=RegisterEntryIndices_140C38C80 status=cleaned name=RegisterEntryIndices subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterEntryIndices_140C38C80(ScriptVM* script)
 {
     Initialize_140C38980(script);

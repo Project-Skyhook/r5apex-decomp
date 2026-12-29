@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <string.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: FastRemove.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Record
@@ -15,7 +19,7 @@ struct List
 };
 }
 
-// @decomp va=0x140697f90 symbol=FastRemove_140697F90 status=matched name=sub_140697f90 subsys=client_entities
+// @decomp va=0x140697f90 symbol=FastRemove_140697F90 status=cleaned name=FastRemove subsys=client_entities
 extern "C" DECOMP_NOINLINE void FastRemove_140697F90(List* list, int index)
 {
     if (list->count > 0)

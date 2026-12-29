@@ -1,3 +1,4 @@
+// Server AI set navigation alert time.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -25,7 +26,7 @@ struct Globals
 extern "C" Globals* g_AI_AlertGlobals;
 extern "C" const TargetTime* GetTargetTime_140EA3DD0(NPC*);
 
-// @decomp va=0x140ec0930 symbol=SetNavigationAlertTime status=matched subsys=ai_and_nav
+// @decomp va=0x140ec0930 symbol=SetNavigationAlertTime status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetNavigationAlertTime(NPC* self, int state)
 {
     self->suppressUntil = g_AI_AlertGlobals->time + 2.0f;

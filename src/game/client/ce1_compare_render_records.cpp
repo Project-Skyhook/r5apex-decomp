@@ -3,6 +3,10 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CompareRenderRecords.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct RenderRecord
@@ -13,7 +17,7 @@ struct RenderRecord
 };
 }
 
-// @decomp va=0x1405ca730 symbol=CompareRenderRecords_1405CA730 status=matched name=sub_1405ca730 subsys=client_entities
+// @decomp va=0x1405ca730 symbol=CompareRenderRecords_1405CA730 status=cleaned name=CompareRenderRecords subsys=client_entities
 extern "C" DECOMP_NOINLINE int CompareRenderRecords_1405CA730(const RenderRecord* const* lhs, const RenderRecord* const* rhs)
 {
     const RenderRecord* left = *lhs;

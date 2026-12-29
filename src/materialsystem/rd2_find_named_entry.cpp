@@ -1,3 +1,4 @@
+// Source Engine materialsystem: FindNamedEntry implementation.
 #include "tier0/platform.h"
 
 #include <string.h>
@@ -19,7 +20,7 @@ struct NamedArray
 };
 }
 
-// @decomp va=0x140427480 symbol=FindNamedEntry_140427480 status=matched name=sub_140427480 subsys=rendering
+// @decomp va=0x140427480 symbol=FindNamedEntry_140427480 status=cleaned name=FindNamedEntry subsys=rendering
 extern "C" DECOMP_NOINLINE int FindNamedEntry_140427480(const NamedArray& array, const char* name)
 {
     for (int index = 0; index < array.count; ++index)

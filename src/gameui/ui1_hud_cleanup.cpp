@@ -1,3 +1,4 @@
+// Source Engine gameui: HudAutoText_LocalizedCountdown::ScalarDeletingDestructor, ClearLoadingProgress, BaseModUI::LoadingProgress::vfunc_37 (DeleteLoadingProgress), and 3 more helpers.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -178,7 +179,7 @@ extern "C" void Delete_14117FCF0(void*, size_t);
 extern "C" void Delete_1401B3280(void*, size_t);
 }
 
-// @decomp va=0x140971fb0 symbol=DeleteLocalizedCountdown_140971FB0 status=matched name=HudAutoText_LocalizedCountdown::ScalarDeletingDestructor subsys=hud_and_rui
+// @decomp va=0x140971fb0 symbol=DeleteLocalizedCountdown_140971FB0 status=cleaned name=HudAutoText_LocalizedCountdown::ScalarDeletingDestructor subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE LocalizedCountdown* DeleteLocalizedCountdown_140971FB0(LocalizedCountdown* timer, unsigned flags)
 {
     timer->values[2].Clear();
@@ -190,7 +191,7 @@ extern "C" DECOMP_NOINLINE LocalizedCountdown* DeleteLocalizedCountdown_140971FB
     return timer;
 }
 
-// @decomp va=0x14094afe0 symbol=ClearLoadingProgress_14094AFE0 status=matched name=sub_14094afe0 subsys=hud_and_rui
+// @decomp va=0x14094afe0 symbol=ClearLoadingProgress_14094AFE0 status=cleaned name=ClearLoadingProgress subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void ClearLoadingProgress_14094AFE0(LoadingProgress* panel)
 {
     for (int i = 0; i < panel->imageCount; ++i)
@@ -204,7 +205,7 @@ extern "C" DECOMP_NOINLINE void ClearLoadingProgress_14094AFE0(LoadingProgress* 
     panel->imagesLoaded = false;
 }
 
-// @decomp va=0x140949cb0 symbol=DeleteLoadingProgress_140949CB0 status=matched name=BaseModUI::LoadingProgress::vfunc_37 subsys=hud_and_rui
+// @decomp va=0x140949cb0 symbol=DeleteLoadingProgress_140949CB0 status=cleaned name=BaseModUI::LoadingProgress::vfunc_37 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE LoadingProgress* DeleteLoadingProgress_140949CB0(LoadingProgress* panel, unsigned flags)
 {
     panel->methods = g_LoadingProgressMethods_14148A740;
@@ -223,7 +224,7 @@ extern "C" DECOMP_NOINLINE LoadingProgress* DeleteLoadingProgress_140949CB0(Load
     return panel;
 }
 
-// @decomp va=0x14097a010 symbol=DeleteHudScriptElements_14097A010 status=matched name=CHudScriptElements::vfunc_0 subsys=hud_and_rui
+// @decomp va=0x14097a010 symbol=DeleteHudScriptElements_14097A010 status=cleaned name=CHudScriptElements::vfunc_0 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE ScriptElements* DeleteHudScriptElements_14097A010(ScriptElements* element, unsigned flags)
 {
     const void* methods = g_ScriptElementsMethods_141493860;
@@ -256,7 +257,7 @@ extern "C" DECOMP_NOINLINE ScriptElements* DeleteHudScriptElements_14097A010(Scr
 
 
 
-// @decomp va=0x140968160 symbol=DeleteCockpitMaterialProxy_140968160 status=matched name=CCockpitScreenMaterialProxy::vfunc_5 subsys=hud_and_rui
+// @decomp va=0x140968160 symbol=DeleteCockpitMaterialProxy_140968160 status=cleaned name=CCockpitScreenMaterialProxy::vfunc_5 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE CockpitMaterialProxy* DeleteCockpitMaterialProxy_140968160(CockpitMaterialProxy* proxy, unsigned flags)
 {
     proxy->methods = g_CockpitProxyMethods_141492FC8;
@@ -276,7 +277,7 @@ extern "C" DECOMP_NOINLINE CockpitMaterialProxy* DeleteCockpitMaterialProxy_1409
     return proxy;
 }
 
-// @decomp va=0x140979de0 symbol=HudScriptElements_Init_140979DE0 status=matched name=CHudScriptElements::CHudScriptElements subsys=hud_and_rui
+// @decomp va=0x140979de0 symbol=HudScriptElements_Init_140979DE0 status=cleaned name=CHudScriptElements::CHudScriptElements subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE ScriptElements* HudScriptElements_Init_140979DE0(ScriptElements* elements)
 {
     const char* name = "CHudScriptElements";

@@ -1,3 +1,4 @@
+// Server CStringTableSaveRestoreOps helpers: save table string and restore table string.
 #include <malloc.h>
 #include <string.h>
 
@@ -30,7 +31,7 @@ struct Restore
 }
 using namespace StringTableOps;
 
-// @decomp va=0x140d53c80 symbol=SaveTableString status=matched name=CStringTableSaveRestoreOps::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d53c80 symbol=SaveTableString status=cleaned name=CStringTableSaveRestoreOps::vfunc_0 subsys=server_and_world
 extern "C" void SaveTableString(Ops* ops, Field* field, Save** save)
 {
     const char* str = (*ops->table)->GetString(ops->table, *field->index);
@@ -39,7 +40,7 @@ extern "C" void SaveTableString(Ops* ops, Field* field, Save** save)
     (*save)->WriteString(save, str);
 }
 
-// @decomp va=0x140d53cf0 symbol=RestoreTableString status=matched name=CStringTableSaveRestoreOps::vfunc_1 subsys=server_and_world
+// @decomp va=0x140d53cf0 symbol=RestoreTableString status=cleaned name=CStringTableSaveRestoreOps::vfunc_1 subsys=server_and_world
 extern "C" void RestoreTableString(Ops* ops, Field* field, Restore** restore)
 {
     int* index = field->index;

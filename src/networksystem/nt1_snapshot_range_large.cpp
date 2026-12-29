@@ -1,3 +1,4 @@
+// Source Engine networksystem: UpdateSnapshotRange and UpdateSnapshotEntity implementations.
 #include "tier0/platform.h"
 
 namespace
@@ -48,7 +49,7 @@ extern "C" int g_LastTick_14B3B3760[];
 extern "C" int UpdateSnapshot_1402BCE20(void*, int, int, int, bool);
 }
 
-// @decomp va=0x1402d7f90 symbol=UpdateSnapshotRange_1402D7F90 status=matched name=sub_1402d7f90 subsys=network
+// @decomp va=0x1402d7f90 symbol=UpdateSnapshotRange_1402D7F90 status=cleaned name=UpdateSnapshotRange subsys=network
 extern "C" DECOMP_NOINLINE void UpdateSnapshotRange_1402D7F90(int start)
 {
     int end = start + g_BatchSize_1418401D8->value;
@@ -74,7 +75,7 @@ extern "C" DECOMP_NOINLINE void UpdateSnapshotRange_1402D7F90(int start)
     }
 }
 
-// @decomp va=0x1402d7ed0 symbol=UpdateSnapshotEntity_1402D7ED0 status=matched name=sub_1402d7ed0 subsys=network
+// @decomp va=0x1402d7ed0 symbol=UpdateSnapshotEntity_1402D7ED0 status=cleaned name=UpdateSnapshotEntity subsys=network
 extern "C" DECOMP_NOINLINE void UpdateSnapshotEntity_1402D7ED0(void* snapshot, int index, int tick)
 {
     auto* list = g_Entities_14B37BCA8;

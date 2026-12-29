@@ -1,3 +1,4 @@
+// Source Engine networksystem: RSON_TxtNextValue implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -45,7 +46,7 @@ extern "C" CommandRegistry* g_Cvar_14D40B348;
 extern "C" const char* FormatTemporary_140437C30(const char*, ...);
 }
 
-// @decomp va=0x140327dc0 symbol=RSON_TxtNextValue status=matched name=RSON_TxtNextValue subsys=network
+// @decomp va=0x140327dc0 symbol=RSON_TxtNextValue status=cleaned name=RSON_TxtNextValue subsys=network
 extern "C" DECOMP_NOINLINE void RSON_TxtNextValue(const RsonValue* value)
 {
     for (; value; value = value->next)

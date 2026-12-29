@@ -1,3 +1,4 @@
+// Source Engine game/shared: CZipline::DestroyZipline implementation.
 #include "tier0/platform.h"
 
 namespace ZiplineDelete
@@ -74,7 +75,7 @@ extern void ClearData_140FDFB60(Data*);
 extern void SizedDelete_1401B3280(void*, size_t);
 }
 
-// @decomp va=0x140fd1e00 symbol=DestroyZipline_140FD1E00 status=matched name=CZipline::vfunc_1 subsys=weapons_and_combat
+// @decomp va=0x140fd1e00 symbol=DestroyZipline_140FD1E00 status=cleaned name=CZipline::DestroyZipline subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Zipline* DestroyZipline_140FD1E00(Zipline* self, unsigned flags)
 {
     self->methods = methods_1415A19D0;

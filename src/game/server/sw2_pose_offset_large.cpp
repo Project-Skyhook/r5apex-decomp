@@ -1,3 +1,4 @@
+// Server limit pose offset.
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <cmath>
@@ -64,7 +65,7 @@ struct Parameter { int name, flags; float start, end, loop; };
 extern Parameter* Parameter_14033DD80(Studio*, int);
 extern float Hermite_14042F320(float, float, float, float, float);
 
-// @decomp va=0x140cc70c0 symbol=LimitPoseOffset_140CC70C0 status=matched subsys=server_and_world
+// @decomp va=0x140cc70c0 symbol=LimitPoseOffset_140CC70C0 status=cleaned subsys=server_and_world
 extern "C" float LimitPoseOffset_140CC70C0(Entity* self, int index, float offset, float current)
 {
     Studio* studio = GetStudio(self);

@@ -1,3 +1,4 @@
+// Server play linked animation.
 // @decomp-flags /fp:precise
 #include <intrin.h>
 namespace LinkedAnimation
@@ -108,7 +109,7 @@ extern void Blend_140DD4C00(Player*, float);
 }
 using namespace LinkedAnimation;
 
-// @decomp va=0x140ddb960 symbol=PlayLinkedAnimation status=matched name=sub_140ddb960 subsys=server_and_world
+// @decomp va=0x140ddb960 symbol=PlayLinkedAnimation status=cleaned name=PlayLinkedAnimation subsys=server_and_world
 extern "C" void PlayLinkedAnimation(Player* self, const char* name, const char* playerName)
 {
     switch (self->mode)

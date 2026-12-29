@@ -1,3 +1,4 @@
+// Server CEnvLaser helper: laser key value.
 // @decomp-ltcg
 // @decomp-remove-flags /fp:fast
 // @decomp-flags /fp:precise
@@ -108,7 +109,7 @@ extern "C" bool BaseKeyValue_140B5B2E0(Entity*, const char*, const char*);
 }
 
 
-// @decomp va=0x140d43870 symbol=LaserKeyValue_140D43870 status=matched name=CEnvLaser::KeyValue subsys=server_and_world
+// @decomp va=0x140d43870 symbol=LaserKeyValue_140D43870 status=cleaned name=CEnvLaser::KeyValue subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool LaserKeyValue_140D43870(Entity* self, const char* key, const char* value)
 {
     if (!Compare_140466D30(key, "width"))

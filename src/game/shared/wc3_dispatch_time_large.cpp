@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
+// Source Engine game/shared: DispatchAtTime implementation.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -175,7 +176,7 @@ static FORCEINLINE u8* Resolve(const u32& handle)
     return entry.serial == (handle >> 16) ? entry.entity : nullptr;
 }
 
-// @decomp va=0x14103f2c0 symbol=DispatchAtTime_14103F2C0 status=matched name=sub_14103f2c0 subsys=weapons_and_combat
+// @decomp va=0x14103f2c0 symbol=DispatchAtTime_14103F2C0 status=cleaned name=DispatchAtTime subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float DispatchAtTime_14103F2C0(u8* self, u8* exclude, float time, const char* name)
 {
     u8* source = self;

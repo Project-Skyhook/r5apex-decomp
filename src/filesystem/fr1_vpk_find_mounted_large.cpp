@@ -1,3 +1,4 @@
+// Source Engine filesystem: FindMountedEntry implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -37,7 +38,7 @@ extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 extern "C" Record* FindArchiveRecord_140399B40(Pack*, const char*);
 }
 
-// @decomp va=0x140399ce0 symbol=FindMountedEntry_140399CE0 status=matched name=sub_140399ce0 subsys=files_and_rpak
+// @decomp va=0x140399ce0 symbol=FindMountedEntry_140399CE0 status=cleaned name=FindMountedEntry subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool FindMountedEntry_140399CE0(const char* name, Result* result)
 {
     char directory[260], base[260], extension[260], path[260];

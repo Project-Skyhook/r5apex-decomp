@@ -1,3 +1,4 @@
+// Source Engine materialsystem: FindValue implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -26,7 +27,7 @@ struct Node
 extern "C" bool FindNode_140444B50(const void*, const Node*, const unsigned*&);
 extern "C" bool FindValue_140444CC0(const void*, const Value*, const unsigned*&);
 
-// @decomp va=0x140444cc0 symbol=FindValue_140444CC0 status=matched name=sub_140444cc0 subsys=rendering
+// @decomp va=0x140444cc0 symbol=FindValue_140444CC0 status=cleaned name=FindValue subsys=rendering
 extern "C" DECOMP_NOINLINE bool FindValue_140444CC0(const void* address, const Value* value, const unsigned*& location)
 {
     if (address == &value->bytes)

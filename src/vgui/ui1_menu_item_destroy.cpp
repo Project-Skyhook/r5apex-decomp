@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::MenuItem::DeleteMenuItem implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -45,7 +46,7 @@ extern "C" void DestroyButton_1404979A0(MenuItem*);
 extern "C" void Delete_14117FCF0(void*, size_t);
 }
 
-// @decomp va=0x1404bc910 symbol=DeleteMenuItem_1404BC910 status=matched name=vgui::MenuItem::vfunc_37 subsys=vgui_and_input
+// @decomp va=0x1404bc910 symbol=DeleteMenuItem_1404BC910 status=cleaned name=vgui::MenuItem::DeleteMenuItem subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE MenuItem* DeleteMenuItem_1404BC910(MenuItem* item, unsigned flags)
 {
     item->methods = g_MenuItemMethods_14137FF08;

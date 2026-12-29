@@ -1,4 +1,5 @@
 // @decomp-ltcg
+// Source Engine rtech: std::_Sort_unchecked<PakOrder::Item*> implementation.
 #include "tier0/platform.h"
 #include <algorithm>
 
@@ -41,5 +42,5 @@ struct Less
 using namespace PakOrder;
 template void std::_Sort_unchecked(Item**, Item**, long long, Less);
 
-// @decomp va=0x140442740 symbol=??$_Sort_unchecked@PEAPEAUItem@PakOrder@@ULess@2@@std@@YAXPEAPEAUItem@PakOrder@@0_JULess@2@@Z status=matched name=sub_140442740 subsys=files_and_rpak
+// @decomp va=0x140442740 symbol=??$_Sort_unchecked@PEAPEAUItem@PakOrder@@ULess@2@@std@@YAXPEAPEAUItem@PakOrder@@0_JULess@2@@Z status=cleaned name=std::_Sort_unchecked<PakOrder::Item*> subsys=files_and_rpak
 

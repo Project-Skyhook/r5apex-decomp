@@ -1,3 +1,4 @@
+// Server update player motion.
 // @decomp-flags /fp:precise
 namespace PlayerMotion
 {
@@ -40,7 +41,7 @@ extern void Apply_140BF06A0(Player*, const Vector&, const Vector&, unsigned);
 }
 using namespace PlayerMotion;
 
-// @decomp va=0x140dd3e50 symbol=UpdatePlayerMotion status=matched name=sub_140dd3e50 subsys=server_and_world
+// @decomp va=0x140dd3e50 symbol=UpdatePlayerMotion status=cleaned name=UpdatePlayerMotion subsys=server_and_world
 extern "C" void UpdatePlayerMotion(Player* self, const Vector& origin, const Vector& angles)
 {
     Update_140DD3F80(self, origin, angles);

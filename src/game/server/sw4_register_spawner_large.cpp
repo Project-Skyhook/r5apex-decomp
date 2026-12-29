@@ -1,3 +1,4 @@
+// Server spawner registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 #include "tier0/platform.h"
@@ -50,7 +51,7 @@ extern "C" void Callback_140E5D0E0();
 extern "C" void Callback_140E5D280();
 extern "C" void Callback_140E67F40();
 
-// @decomp va=0x140e0bde0 symbol=RegisterSpawner_140E0BDE0 status=matched name=sub_140e0bde0 subsys=server_and_world
+// @decomp va=0x140e0bde0 symbol=RegisterSpawner_140E0BDE0 status=cleaned name=RegisterSpawner subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RegisterSpawner_140E0BDE0()
 {
     using namespace SpawnerScript;

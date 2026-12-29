@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: BaseModUI::FlyoutMenu::vfunc_95 (FlyoutMenu_ApplySettings).
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Key
@@ -76,7 +80,7 @@ static FORCEINLINE int GetInt(Key* settings, const char* name)
 }
 }
 
-// @decomp va=0x14093be70 symbol=FlyoutMenu_ApplySettings status=matched name=BaseModUI::FlyoutMenu::vfunc_95 subsys=client_entities
+// @decomp va=0x14093be70 symbol=FlyoutMenu_ApplySettings status=cleaned name=BaseModUI::FlyoutMenu::vfunc_95 subsys=client_entities
 extern "C" DECOMP_NOINLINE void FlyoutMenu_ApplySettings(Flyout* menu, Key* settings)
 {
     Panel_ApplySettings_1404CA510(menu, settings);

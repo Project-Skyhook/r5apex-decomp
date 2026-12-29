@@ -2,9 +2,13 @@
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CheckOrigin.
+// ---------------------------------------------------------------------------
+
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 
-// @decomp va=0x140624960 symbol=CheckOrigin_140624960 status=matched name=sub_140624960 subsys=client_entities
+// @decomp va=0x140624960 symbol=CheckOrigin_140624960 status=cleaned name=CheckOrigin subsys=client_entities
 extern "C" bool CheckOrigin_140624960(const float* origin)
 {
     const char* axes[] = {"X", "Y", "Z"};

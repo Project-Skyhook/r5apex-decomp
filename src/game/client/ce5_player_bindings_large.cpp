@@ -1,5 +1,9 @@
 #include "vscript/script_instance.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: SetEntityVectors, GetPlayerValue, SetActiveParticleEntity.
+// ---------------------------------------------------------------------------
+
 namespace ClientPlayerBindings
 {
 using namespace ScriptBinding;
@@ -14,7 +18,7 @@ static FORCEINLINE byte* GetPlayer(void* entity)
     return (*static_cast<Method**>(entity))[0x550 / 8](entity);
 }
 
-// @decomp va=0x1407af980 symbol=SetEntityVectors_1407AF980 status=matched name=sub_1407af980 subsys=client_entities
+// @decomp va=0x1407af980 symbol=SetEntityVectors_1407AF980 status=cleaned name=SetEntityVectors subsys=client_entities
 extern "C" DECOMP_NOINLINE int SetEntityVectors_1407AF980(VM* vm)
 {
     const Value* args = vm->args;
@@ -25,7 +29,7 @@ extern "C" DECOMP_NOINLINE int SetEntityVectors_1407AF980(VM* vm)
     return Finish(vm, 0);
 }
 
-// @decomp va=0x1407afcc0 symbol=GetPlayerValue_1407AFCC0 status=matched name=sub_1407afcc0 subsys=client_entities
+// @decomp va=0x1407afcc0 symbol=GetPlayerValue_1407AFCC0 status=cleaned name=GetPlayerValue subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetPlayerValue_1407AFCC0(VM* vm)
 {
     Value arg = vm->args[1];
@@ -39,7 +43,7 @@ extern "C" DECOMP_NOINLINE int GetPlayerValue_1407AFCC0(VM* vm)
     return Push(vm, result);
 }
 
-// @decomp va=0x140849090 symbol=SetActiveParticleEntity_140849090 status=matched name=sub_140849090 subsys=client_entities
+// @decomp va=0x140849090 symbol=SetActiveParticleEntity_140849090 status=cleaned name=SetActiveParticleEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE int SetActiveParticleEntity_140849090(VM* vm)
 {
     Value arg = vm->args[1];

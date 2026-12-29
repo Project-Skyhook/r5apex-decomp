@@ -1,3 +1,4 @@
+// Server CUtlVectorDataOps helper: restore weapon anim events.
 #include "game/shared/utl_vector_restore.h"
 
 using namespace VectorDataOps;
@@ -5,7 +6,7 @@ using namespace VectorDataOps;
 struct FixedVector { u8 data[0x4100]; s64 size; };
 extern "C" Map DataMap_141727130;
 
-// @decomp va=0x140d21280 symbol=RestoreWeaponAnimEvents_140D21280 status=matched name=CUtlVectorDataOps::vfunc_1 subsys=server_and_world
+// @decomp va=0x140d21280 symbol=RestoreWeaponAnimEvents_140D21280 status=cleaned name=CUtlVectorDataOps::vfunc_1 subsys=server_and_world
 extern "C" __declspec(noinline) void RestoreWeaponAnimEvents_140D21280(void*, FixedVector** info, Restore* restore)
 {
     FixedVector* v = *info;

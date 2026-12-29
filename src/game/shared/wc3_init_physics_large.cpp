@@ -1,3 +1,4 @@
+// Source Engine game/shared: CWeaponX::WeaponInitPhysics implementation.
 #include "tier0/platform.h"
 
 struct PhysicsObject
@@ -44,7 +45,7 @@ static FORCEINLINE PhysicsObject* CreateObject(byte* weapon, int flags)
     return object;
 }
 
-// @decomp va=0x140ffdd90 symbol=WeaponInitPhysics_140FFDD90 status=matched name=CWeaponX::vfunc_173 subsys=weapons_and_combat
+// @decomp va=0x140ffdd90 symbol=WeaponInitPhysics_140FFDD90 status=cleaned name=CWeaponX::WeaponInitPhysics subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool WeaponInitPhysics_140FFDD90(byte* weapon)
 {
     DestroyPhysics_140B5D750(weapon);

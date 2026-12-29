@@ -1,3 +1,4 @@
+// Server AI get squad centroid, set script attack sequence, set script death activity, and related helpers.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -44,7 +45,7 @@ extern "C" const char* DebugName_140B61E30(NPC*);
 extern "C" __declspec(noalias) void Error_1408DDB70(const char*, ...);
 }
 
-// @decomp va=0x140ebf2e0 symbol=GetSquadCentroid_140EBF2E0 status=matched name=sub_140ebf2e0 subsys=ai_and_nav
+// @decomp va=0x140ebf2e0 symbol=GetSquadCentroid_140EBF2E0 status=cleaned name=GetSquadCentroid subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Vector* GetSquadCentroid_140EBF2E0(NPC* npc, Vector* __restrict out)
 {
     if (npc->squad)
@@ -57,7 +58,7 @@ extern "C" DECOMP_NOINLINE Vector* GetSquadCentroid_140EBF2E0(NPC* npc, Vector* 
     return out;
 }
 
-// @decomp va=0x140ec00a0 symbol=SetScriptAttackSequence_140EC00A0 status=matched name=sub_140ec00a0 subsys=ai_and_nav
+// @decomp va=0x140ec00a0 symbol=SetScriptAttackSequence_140EC00A0 status=cleaned name=SetScriptAttackSequence subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetScriptAttackSequence_140EC00A0(NPC* npc, const char* name)
 {
     if (!name)
@@ -72,7 +73,7 @@ extern "C" DECOMP_NOINLINE void SetScriptAttackSequence_140EC00A0(NPC* npc, cons
         npc->attackSequence = id;
 }
 
-// @decomp va=0x140ec0110 symbol=SetScriptDeathActivity_140EC0110 status=matched name=sub_140ec0110 subsys=ai_and_nav
+// @decomp va=0x140ec0110 symbol=SetScriptDeathActivity_140EC0110 status=cleaned name=SetScriptDeathActivity subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetScriptDeathActivity_140EC0110(NPC* npc, const char* name)
 {
     int index = LookupActivity_140C95E10(g_ActivityMap_1657895E0, name);
@@ -83,7 +84,7 @@ extern "C" DECOMP_NOINLINE void SetScriptDeathActivity_140EC0110(NPC* npc, const
         npc->deathActivity = act->id;
 }
 
-// @decomp va=0x140ebe1a0 symbol=SetAssaultRadius_140EBE1A0 status=matched name=sub_140ebe1a0 subsys=ai_and_nav
+// @decomp va=0x140ebe1a0 symbol=SetAssaultRadius_140EBE1A0 status=cleaned name=SetAssaultRadius subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetAssaultRadius_140EBE1A0(NPC* npc, float radius)
 {
     __declspec(align(16)) Assault* assault;
@@ -98,7 +99,7 @@ extern "C" DECOMP_NOINLINE void SetAssaultRadius_140EBE1A0(NPC* npc, float radiu
         assault->tolerance = assault->radius;
 }
 
-// @decomp va=0x140ebe230 symbol=SetAssaultTolerance_140EBE230 status=matched name=sub_140ebe230 subsys=ai_and_nav
+// @decomp va=0x140ebe230 symbol=SetAssaultTolerance_140EBE230 status=cleaned name=SetAssaultTolerance subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetAssaultTolerance_140EBE230(NPC* npc, float tolerance)
 {
     __declspec(align(16)) Assault* assault;
@@ -110,7 +111,7 @@ extern "C" DECOMP_NOINLINE void SetAssaultTolerance_140EBE230(NPC* npc, float to
     assault->tolerance = 16.0f > tolerance ? 16.0f : tolerance;
 }
 
-// @decomp va=0x140ebe3c0 symbol=SetAssaultDirection_140EBE3C0 status=matched name=sub_140ebe3c0 subsys=ai_and_nav
+// @decomp va=0x140ebe3c0 symbol=SetAssaultDirection_140EBE3C0 status=cleaned name=SetAssaultDirection subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetAssaultDirection_140EBE3C0(NPC* npc, const Vector& dir, bool enabled)
 {
     Assault* assault;

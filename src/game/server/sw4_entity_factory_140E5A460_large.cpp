@@ -1,3 +1,4 @@
+// Server entity factory instantiation (EntityList).
 // @decomp-flags /volatile:iso /fp:precise
 // @decomp-remove-flags /fp:fast
 #include "tier0/platform.h"
@@ -52,7 +53,7 @@ static FORCEINLINE void Set(Entity* entity, T& field, T value)
 }
 using namespace EntityFactory_140E5A460;
 
-// @decomp va=0x140e5a460 symbol=CreateServerEntity_140E5A460 status=matched name=sub_140e5a460 subsys=server_and_world
+// @decomp va=0x140e5a460 symbol=CreateServerEntity_140E5A460 status=cleaned name=CreateServerEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CreateServerEntity_140E5A460(void*, const char* name)
 {
     if (!allocator_14D40B538)

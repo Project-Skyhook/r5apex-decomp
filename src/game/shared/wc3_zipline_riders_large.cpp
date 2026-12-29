@@ -1,3 +1,4 @@
+// Source Engine game/shared: UpdateZiplineRiders implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -31,7 +32,7 @@ extern "C" void Update_140CF7B80(byte*);
 extern "C" void Detach_140F9E990(Entity*);
 extern "C" void Remove_14102BF40(byte*, Entity*);
 
-// @decomp va=0x140fd3980 symbol=UpdateZiplineRiders_140FD3980 status=matched name=sub_140fd3980 subsys=weapons_and_combat
+// @decomp va=0x140fd3980 symbol=UpdateZiplineRiders_140FD3980 status=cleaned name=UpdateZiplineRiders subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void UpdateZiplineRiders_140FD3980(byte* self)
 {
     Update_140CF7B80(self);

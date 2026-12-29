@@ -1,3 +1,4 @@
+// Server CTriggerBrush helpers: brush start touch and brush end touch.
 namespace BrushSignals
 {
 struct Variant
@@ -53,7 +54,7 @@ struct BrushSignals::Entity
 extern bool PassesFilter_140D6B530(Entity*, Entity*, int);
 extern void StartTouch_140CF88F0(Entity*, Entity*);
 
-// @decomp va=0x140d6b360 symbol=BrushStartTouch status=matched name=CTriggerBrush::vfunc_129 subsys=server_and_world
+// @decomp va=0x140d6b360 symbol=BrushStartTouch status=cleaned name=CTriggerBrush::vfunc_129 subsys=server_and_world
 extern "C" void BrushStartTouch(Entity* self, Entity* other)
 {
     if (PassesFilter_140D6B530(self, other, self->filter) && !(self->filter & 8))
@@ -65,7 +66,7 @@ extern "C" void BrushStartTouch(Entity* self, Entity* other)
     }
 }
 
-// @decomp va=0x140d6b400 symbol=BrushEndTouch status=matched name=CTriggerBrush::vfunc_131 subsys=server_and_world
+// @decomp va=0x140d6b400 symbol=BrushEndTouch status=cleaned name=CTriggerBrush::vfunc_131 subsys=server_and_world
 extern "C" void BrushEndTouch(Entity* self, Entity* other)
 {
     if (PassesFilter_140D6B530(self, other, self->filter) && !(self->filter & 8))

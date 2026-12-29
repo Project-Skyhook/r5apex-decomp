@@ -1,3 +1,4 @@
+// Server AI write schedule list.
 #include "tier0/platform.h"
 
 struct AN2ScheduleDefinition
@@ -83,7 +84,7 @@ static FORCEINLINE void WriteScheduleDefinition(int index, char (&out)[128])
     }
 }
 
-// @decomp va=0x140eded90 symbol=WriteScheduleList status=matched name=sub_140EDED90 subsys=ai_and_nav
+// @decomp va=0x140eded90 symbol=WriteScheduleList status=cleaned name=WriteScheduleList subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void WriteScheduleList(const ScheduleList* list, Writer* writer)
 {
     ScheduleRecord record;

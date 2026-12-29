@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: C_ParticleSystem::vfunc_2, C_ParticleSystem::vfunc_9.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct ParticleEntry
@@ -54,7 +58,7 @@ extern "C" void Stop_1406437E0(ParticleSystem*);
 extern "C" void Update_140642CD0(ParticleSystem*);
 }
 
-// @decomp va=0x140642c10 symbol=ParticleSystem_Release status=matched name=C_ParticleSystem::vfunc_2 subsys=client_entities
+// @decomp va=0x140642c10 symbol=ParticleSystem_Release status=cleaned name=C_ParticleSystem::vfunc_2 subsys=client_entities
 extern "C" void ParticleSystem_Release(byte* networkable)
 {
     auto self = reinterpret_cast<ParticleSystem*>(networkable - 0x18);
@@ -70,7 +74,7 @@ extern "C" void ParticleSystem_Release(byte* networkable)
     ReleaseBase_1406179B0(networkable);
 }
 
-// @decomp va=0x140643290 symbol=ParticleSystem_OnDataChanged status=matched name=C_ParticleSystem::vfunc_9 subsys=client_entities
+// @decomp va=0x140643290 symbol=ParticleSystem_OnDataChanged status=cleaned name=C_ParticleSystem::vfunc_9 subsys=client_entities
 extern "C" void ParticleSystem_OnDataChanged(byte* networkable, int type, float time)
 {
     BaseChanged_14061B960(networkable, type, time);

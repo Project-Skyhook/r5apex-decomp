@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: DestroyClientLeafSystem.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Allocator
@@ -72,7 +76,7 @@ FORCEINLINE void DestroyStorage(Storage& storage)
 }
 }
 
-// @decomp va=0x1405c6bb0 symbol=DestroyClientLeafSystem_1405C6BB0 status=matched name=sub_1405c6bb0 subsys=client_entities
+// @decomp va=0x1405c6bb0 symbol=DestroyClientLeafSystem_1405C6BB0 status=cleaned name=DestroyClientLeafSystem subsys=client_entities
 extern "C" DECOMP_NOINLINE void DestroyClientLeafSystem_1405C6BB0(LeafSystem* leafSystem)
 {
     leafSystem->methods = g_LeafSystemVTable_1413DD418;

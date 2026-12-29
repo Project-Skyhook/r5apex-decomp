@@ -1,3 +1,4 @@
+// Source Engine engine: CIVDebugOverlay::AddCoordFrameOverlay implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -21,7 +22,7 @@ extern "C" const RGB g_DefaultAxes_1427D7A20[3];
 extern "C" void AddLine_140207B90(const Vector*, const Vector*, int, int, int, int, bool, float);
 }
 
-// @decomp va=0x1402090e0 symbol=AddCoordFrameOverlay_1402090E0 status=matched name=CIVDebugOverlay::vfunc_14 subsys=engine_core
+// @decomp va=0x1402090e0 symbol=AddCoordFrameOverlay_1402090E0 status=cleaned name=CIVDebugOverlay::AddCoordFrameOverlay subsys=engine_core
 extern "C" DECOMP_NOINLINE void AddCoordFrameOverlay_1402090E0(void*, const Matrix* m, float scale, const RGB* colors)
 {
     EnterCriticalSection(g_OverlayLock_160676D40);

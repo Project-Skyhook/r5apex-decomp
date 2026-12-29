@@ -1,3 +1,4 @@
+// Server CHealthKit helper: materialize health kit.
 #include <intrin.h>
 namespace HealthKit
 {
@@ -21,7 +22,7 @@ extern void Touch_140D66B00(Kit*, void*);
 }
 using namespace HealthKit;
 
-// @decomp va=0x140d66ca0 symbol=MaterializeHealthKit status=matched name=CHealthKit::vfunc_304 subsys=server_and_world
+// @decomp va=0x140d66ca0 symbol=MaterializeHealthKit status=cleaned name=CHealthKit::vfunc_304 subsys=server_and_world
 extern "C" void MaterializeHealthKit(Kit* self)
 {
     CreatePhysics_140D66340(self);

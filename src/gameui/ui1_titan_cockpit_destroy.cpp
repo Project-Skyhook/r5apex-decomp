@@ -1,3 +1,4 @@
+// Source Engine gameui: C_Titan_Cockpit::vfunc_1 (DeleteTitanCockpit) implementation.
 #include "tier1/utl_buffer_purge.h"
 
 namespace
@@ -36,7 +37,7 @@ extern "C" void DestroyBase_140692980(TitanCockpit*);
 extern "C" void DeleteCockpit_1401B3280(void*, size_t);
 }
 
-// @decomp va=0x14096b640 symbol=DeleteTitanCockpit_14096B640 status=matched name=C_Titan_Cockpit::vfunc_1 subsys=hud_and_rui
+// @decomp va=0x14096b640 symbol=DeleteTitanCockpit_14096B640 status=cleaned name=C_Titan_Cockpit::vfunc_1 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE TitanCockpit* DeleteTitanCockpit_14096B640(TitanCockpit* cockpit, unsigned flags)
 {
     cockpit->primaryMethods = g_TitanCockpitPrimary_141493030;

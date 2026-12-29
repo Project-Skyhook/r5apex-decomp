@@ -1,3 +1,4 @@
+// Server CEntityFactory helper: create entity.
 // @decomp-flags /volatile:iso
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -69,7 +70,7 @@ extern "C" void Init_140B87100(void*);
 extern "C" void Init_140EDFC40(void*);
 extern "C" void Init_140EE1C50(void*);
 
-// @decomp va=0x140d82ea0 symbol=CreateEntity_140D82EA0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d82ea0 symbol=CreateEntity_140D82EA0 status=cleaned name=CEntityFactory::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CreateEntity_140D82EA0(void*, const char* name)
 {
     void* storage = Allocate(0xb40);
@@ -91,7 +92,7 @@ extern "C" DECOMP_NOINLINE void* CreateEntity_140D82EA0(void*, const char* name)
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d83550 symbol=CreateEntity_140D83550 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d83550 symbol=CreateEntity_140D83550 status=cleaned name=CEntityFactory::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CreateEntity_140D83550(void*, const char* name)
 {
     void* storage = Allocate(0x69d0);
@@ -117,7 +118,7 @@ extern "C" DECOMP_NOINLINE void* CreateEntity_140D83550(void*, const char* name)
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d83650 symbol=CreateEntity_140D83650 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d83650 symbol=CreateEntity_140D83650 status=cleaned name=CEntityFactory::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CreateEntity_140D83650(void*, const char* name)
 {
     void* storage = Allocate(0x69b0);
@@ -142,7 +143,7 @@ extern "C" DECOMP_NOINLINE void* CreateEntity_140D83650(void*, const char* name)
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d85080 symbol=CreateEntity_140D85080 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d85080 symbol=CreateEntity_140D85080 status=cleaned name=CEntityFactory::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CreateEntity_140D85080(void*, const char* name)
 {
     void* storage = Allocate(0xce0);
@@ -165,7 +166,7 @@ extern "C" DECOMP_NOINLINE void* CreateEntity_140D85080(void*, const char* name)
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d83bd0 symbol=CreateEntity_140D83BD0 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d83bd0 symbol=CreateEntity_140D83BD0 status=cleaned name=CEntityFactory::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CreateEntity_140D83BD0(void*, const char* name)
 {
     void* storage = Allocate(0xb90);
@@ -198,7 +199,7 @@ extern "C" DECOMP_NOINLINE void* CreateEntity_140D83BD0(void*, const char* name)
     return reinterpret_cast<u8*>(entity) + 0x40;
 }
 
-// @decomp va=0x140d84670 symbol=CreateEntity_140D84670 status=matched name=CEntityFactory::vfunc_0 subsys=server_and_world
+// @decomp va=0x140d84670 symbol=CreateEntity_140D84670 status=cleaned name=CEntityFactory::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CreateEntity_140D84670(void*, const char* name)
 {
     void* storage = Allocate(0xc20);

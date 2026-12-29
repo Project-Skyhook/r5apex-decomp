@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::AnimatingImagePanel::AddImage, vgui::ImagePanel::ApplySchemeSettings, and vgui::ImagePanel::SetImageName helpers.
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -60,7 +61,7 @@ extern "C" void W13P_Panel_SetSize(void*, int, int);
 extern "C" void ApplyPanelScheme_1404C98C0(ImagePanel*, void*);
 }
 
-// @decomp va=0x1404840a0 symbol=AnimatingImagePanel_AddImage_1404840A0 status=matched name=vgui::AnimatingImagePanel::vfunc_239 subsys=vgui_and_input
+// @decomp va=0x1404840a0 symbol=AnimatingImagePanel_AddImage_1404840A0 status=cleaned name=vgui::AnimatingImagePanel::AddImage subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void AnimatingImagePanel_AddImage_1404840A0(AnimatingImagePanel* panel, Image* image)
 {
     auto geometry = image;
@@ -73,7 +74,7 @@ extern "C" DECOMP_NOINLINE void AnimatingImagePanel_AddImage_1404840A0(Animating
     }
 }
 
-// @decomp va=0x1404aa350 symbol=ImagePanel_ApplySchemeSettings_1404AA350 status=matched name=vgui::ImagePanel::vfunc_94 subsys=vgui_and_input
+// @decomp va=0x1404aa350 symbol=ImagePanel_ApplySchemeSettings_1404AA350 status=cleaned name=vgui::ImagePanel::ApplySchemeSettings subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ImagePanel_ApplySchemeSettings_1404AA350(ImagePanel* panel, void* scheme)
 {
     ApplyPanelScheme_1404C98C0(panel, scheme);
@@ -90,7 +91,7 @@ extern "C" DECOMP_NOINLINE void ImagePanel_ApplySchemeSettings_1404AA350(ImagePa
 
 
 
-// @decomp va=0x1404a93e0 symbol=ImagePanel_SetImageName_1404A93E0 status=matched name=vgui::ImagePanel::vfunc_239 subsys=vgui_and_input
+// @decomp va=0x1404a93e0 symbol=ImagePanel_SetImageName_1404A93E0 status=cleaned name=vgui::ImagePanel::SetImageName subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ImagePanel_SetImageName_1404A93E0(ImagePanel* panel, const char* name)
 {
     if (name && panel->imageName && !Compare_140466D30(name, panel->imageName))

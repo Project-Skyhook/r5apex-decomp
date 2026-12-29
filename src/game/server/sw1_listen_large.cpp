@@ -1,3 +1,4 @@
+// Server listen.
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -77,7 +78,7 @@ struct Senses
 }
 using namespace ServerSenses;
 
-// @decomp va=0x140ca1290 symbol=Listen_140CA1290 status=matched name=sub_140ca1290 subsys=server_and_world
+// @decomp va=0x140ca1290 symbol=Listen_140CA1290 status=cleaned name=Listen subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Listen_140CA1290(Senses* self)
 {
     self->audible = -1;

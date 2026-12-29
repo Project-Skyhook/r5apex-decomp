@@ -1,10 +1,11 @@
+// Server VScript binding for get body group.
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
 extern "C" void ScriptError_1408DDB70(const char*, ...);
 extern const char g_NoBodyGroup_141432DF0[];
 extern "C" int GetBodyGroup_140B4F470(void*, const char*);
-// @decomp va=0x140d23eb0 symbol=SQ_GetBodyGroup status=matched name=sub_140d23eb0 subsys=server_and_world
+// @decomp va=0x140d23eb0 symbol=SQ_GetBodyGroup status=cleaned name=SQ_GetBodyGroup subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_GetBodyGroup(VM* vm)
 {
     void* receiver;

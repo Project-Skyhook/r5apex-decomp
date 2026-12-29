@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: GridButton::vfunc_187 (GridButton_RequestFocus).
+// ---------------------------------------------------------------------------
+
 namespace {
 struct Button;
 struct KeyValues;
@@ -54,7 +58,7 @@ extern "C" Flyout* DynamicCast_14119FA5C(Button*, int, const void*, const void*,
 
 }
 
-// @decomp va=0x14092ecb0 symbol=GridButton_RequestFocus status=matched name=GridButton::vfunc_187 subsys=client_entities
+// @decomp va=0x14092ecb0 symbol=GridButton_RequestFocus status=cleaned name=GridButton::vfunc_187 subsys=client_entities
 extern "C" void GridButton_RequestFocus(Button* button) {
     const bool visible = button->methods->IsVisible(button);
     const int initialCount = 0;

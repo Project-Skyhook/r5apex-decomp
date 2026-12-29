@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
+// Source Engine game/shared: CMissile::MissileTravelTime implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -40,7 +41,7 @@ extern "C" void UpdateVelocity_140D00F10(byte*);
 extern "C" byte* g_Globals_14D4EC368;
 extern "C" byte* g_MissileScale_142339ED8;
 
-// @decomp va=0x140fca2c0 symbol=MissileTravelTime_140FCA2C0 status=matched name=CMissile::vfunc_306 subsys=weapons_and_combat
+// @decomp va=0x140fca2c0 symbol=MissileTravelTime_140FCA2C0 status=cleaned name=CMissile::MissileTravelTime subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float MissileTravelTime_140FCA2C0(byte* self)
 {
     byte* data = *reinterpret_cast<byte**>(self + 0x1228);

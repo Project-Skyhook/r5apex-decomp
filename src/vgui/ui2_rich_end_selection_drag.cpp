@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::RichTextCommon::EndRichSelectionDrag implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -28,7 +29,7 @@ struct RichText
 
 extern "C" Input* g_Input_14D40B3B8;
 
-// @decomp va=0x1404ddd50 symbol=EndRichSelectionDrag_1404DDD50 status=matched name=vgui::RichTextCommon::vfunc_112 subsys=vgui_and_input
+// @decomp va=0x1404ddd50 symbol=EndRichSelectionDrag_1404DDD50 status=cleaned name=vgui::RichTextCommon::EndRichSelectionDrag subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void EndRichSelectionDrag_1404DDD50(RichText* text)
 {
     text->dragging = false;

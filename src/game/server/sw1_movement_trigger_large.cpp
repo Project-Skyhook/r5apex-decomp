@@ -1,3 +1,4 @@
+// Server CTriggerPlayerMovement helpers: movement start touch and movement end touch.
 #include "tier0/platform.h"
 
 namespace
@@ -39,13 +40,13 @@ static FORCEINLINE void UpdateMovement(byte* trigger, byte* player)
 }
 }
 
-// @decomp va=0x140c3aee0 symbol=MovementStartTouch_140C3AEE0 status=matched name=CTriggerPlayerMovement::vfunc_129 subsys=server_and_world
+// @decomp va=0x140c3aee0 symbol=MovementStartTouch_140C3AEE0 status=cleaned name=CTriggerPlayerMovement::vfunc_129 subsys=server_and_world
 extern "C" void MovementStartTouch_140C3AEE0(byte* trigger, byte* player)
 {
     UpdateMovement<true>(trigger, player);
 }
 
-// @decomp va=0x140c3af80 symbol=MovementEndTouch_140C3AF80 status=matched name=CTriggerPlayerMovement::vfunc_131 subsys=server_and_world
+// @decomp va=0x140c3af80 symbol=MovementEndTouch_140C3AF80 status=cleaned name=CTriggerPlayerMovement::vfunc_131 subsys=server_and_world
 extern "C" void MovementEndTouch_140C3AF80(byte* trigger, byte* player)
 {
     UpdateMovement<false>(trigger, player);

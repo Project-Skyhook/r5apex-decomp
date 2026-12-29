@@ -1,3 +1,4 @@
+// Server AI set random navigation delay.
 #include "tier0/platform.h"
 
 namespace
@@ -25,7 +26,7 @@ struct Random
 extern "C" Random random_14241D000;
 extern "C" FrameState* g_AI_AlertGlobals;
 
-// @decomp va=0x140ec07d0 symbol=SetRandomNavigationDelay status=matched name=sub_140EC07D0 subsys=ai_and_nav
+// @decomp va=0x140ec07d0 symbol=SetRandomNavigationDelay status=cleaned name=SetRandomNavigationDelay subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE void SetRandomNavigationDelay(NPC* self, bool extraDelay)
 {
     const int minimum = 2;

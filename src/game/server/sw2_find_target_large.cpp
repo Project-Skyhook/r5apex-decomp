@@ -1,3 +1,4 @@
+// Server find target.
 #include "tier0/platform.h"
 
 namespace
@@ -129,7 +130,7 @@ static FORCEINLINE bool Match(Entity* entity, const char* name)
 }
 }
 
-// @decomp va=0x140d304c0 symbol=FindTarget_140D304C0 status=matched name=sub_140d304c0 subsys=server_and_world
+// @decomp va=0x140d304c0 symbol=FindTarget_140D304C0 status=cleaned name=FindTarget subsys=server_and_world
 extern "C" DECOMP_NOINLINE Entity* FindTarget_140D304C0(Entity* player, const char* name, Entity* previous)
 {
     if (!Compare_140466D30(name, ""))

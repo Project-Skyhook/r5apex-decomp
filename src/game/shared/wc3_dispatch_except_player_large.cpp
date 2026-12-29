@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
+// Source Engine game/shared: DispatchExceptPlayer implementation.
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -175,7 +176,7 @@ static FORCEINLINE u8* Resolve(const u32& handle)
     return entry.serial == (handle >> 16) ? entry.entity : nullptr;
 }
 
-// @decomp va=0x14103f000 symbol=DispatchExceptPlayer_14103F000 status=matched name=sub_14103f000 subsys=weapons_and_combat
+// @decomp va=0x14103f000 symbol=DispatchExceptPlayer_14103F000 status=cleaned name=DispatchExceptPlayer subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE float DispatchExceptPlayer_14103F000(u8* self, u8* exclude, const char* name)
 {
     u8* source = self;

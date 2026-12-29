@@ -1,3 +1,4 @@
+// Source Engine tier0: Heap_MallInfo implementation.
 #include <stddef.h>
 #include "tier0/platform.h"
 
@@ -42,7 +43,7 @@ extern "C" void Lock_1401E2FB0(void*);
 extern "C" void Unlock_1401E30A0(void*);
 }
 
-// @decomp va=0x1404697f0 symbol=Heap_MallInfo status=matched name=sub_1404697f0 subsys=engine_core
+// @decomp va=0x1404697f0 symbol=Heap_MallInfo status=cleaned name=Heap_MallInfo subsys=engine_core
 extern "C" DECOMP_NOINLINE MallInfo Heap_MallInfo(Heap* heap)
 {
     MallInfo result = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };

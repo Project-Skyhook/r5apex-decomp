@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <string.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: InitMaterials.
+// ---------------------------------------------------------------------------
+
 namespace Shattered
 {
 
@@ -118,7 +122,7 @@ static FORCEINLINE Material *FindMaterial(const char *name, int group)
     return g_Materials_14D40B378->vt->Find(g_Materials_14D40B378, name, 6, group, true, nullptr);
 }
 
-// @decomp va=0x140638e00 symbol=InitMaterials_140638E00 status=matched name=sub_140638e00 subsys=client_entities
+// @decomp va=0x140638e00 symbol=InitMaterials_140638E00 status=cleaned name=InitMaterials subsys=client_entities
 extern "C" void InitMaterials_140638E00(Surface *self)
 {
     auto functions = g_ModelInfo_14D413E20->vt;

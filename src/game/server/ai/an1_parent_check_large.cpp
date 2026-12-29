@@ -1,3 +1,4 @@
+// Server AI check unreachable.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "tier0/platform.h"
@@ -33,7 +34,7 @@ extern "C" bool IsUnreachable_140E9A340(Entity*, Entity*);
 
 }
 
-// @decomp va=0x140e9a2e0 symbol=CheckUnreachable_140E9A2E0 status=matched name=sub_140e9a2e0 subsys=ai_and_nav
+// @decomp va=0x140e9a2e0 symbol=CheckUnreachable_140E9A2E0 status=cleaned name=CheckUnreachable subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CheckUnreachable_140E9A2E0(Entity* npc, Entity* target)
 {
     if (IsUnreachable_140E9A340(npc, target))

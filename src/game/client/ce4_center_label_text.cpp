@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: CCenterStringLabel::vfunc_283, CCenterStringLabel::vfunc_282.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct TextImage;
@@ -62,7 +66,7 @@ static FORCEINLINE void UpdateExpiration(CenterLabel* label)
 }
 }
 
-// @decomp va=0x140749200 symbol=CenterLabel_SetText_140749200 status=matched name=CCenterStringLabel::vfunc_283 subsys=client_entities
+// @decomp va=0x140749200 symbol=CenterLabel_SetText_140749200 status=cleaned name=CCenterStringLabel::vfunc_283 subsys=client_entities
 extern "C" DECOMP_NOINLINE void CenterLabel_SetText_140749200(CenterLabel* label, const char* text)
 {
     TextImage_SetPosition_1404FEE10(label->image, text, 0, 0);
@@ -80,7 +84,7 @@ extern "C" DECOMP_NOINLINE void CenterLabel_SetText_140749200(CenterLabel* label
     UpdateExpiration(label);
 }
 
-// @decomp va=0x1407492d0 symbol=CenterLabel_SetUnicodeText_1407492D0 status=matched name=CCenterStringLabel::vfunc_282 subsys=client_entities
+// @decomp va=0x1407492d0 symbol=CenterLabel_SetUnicodeText_1407492D0 status=cleaned name=CCenterStringLabel::vfunc_282 subsys=client_entities
 extern "C" DECOMP_NOINLINE void CenterLabel_SetUnicodeText_1407492D0(CenterLabel* label, const wchar_t* text)
 {
     CenterLabel_UpdateText_1404AB7F0(label, text, false);

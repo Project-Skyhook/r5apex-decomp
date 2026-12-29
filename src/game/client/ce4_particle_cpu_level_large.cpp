@@ -1,6 +1,10 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: ParticleCpuLevel.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Base
@@ -49,7 +53,7 @@ struct ConVarRef
 };
 }
 
-// @decomp va=0x140772a20 symbol=ParticleCpuLevel_140772A20 status=matched name=sub_140772a20 subsys=client_entities
+// @decomp va=0x140772a20 symbol=ParticleCpuLevel_140772A20 status=cleaned name=ParticleCpuLevel subsys=client_entities
 extern "C" __declspec(noinline) int ParticleCpuLevel_140772A20()
 {
     static ConVarRef cpuLevel("particle_cpu_level");

@@ -1,3 +1,4 @@
+// Server CCascadeLight cascade light spawn.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -38,7 +39,7 @@ extern "C" void Update_140D46650(CascadeLight*);
 extern "C" void Finish_140CFA810(CascadeLight*);
 }
 
-// @decomp va=0x140d465a0 symbol=CascadeLightSpawn_140D465A0 status=matched name=CCascadeLight::vfunc_23 subsys=server_and_world
+// @decomp va=0x140d465a0 symbol=CascadeLightSpawn_140D465A0 status=cleaned name=CCascadeLight::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CascadeLightSpawn_140D465A0(CascadeLight* self)
 {
     self->methods->precache(self);

@@ -1,3 +1,4 @@
+// Source Engine particles: SaveControlPointPositions implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -28,7 +29,7 @@ FORCEINLINE int ClampIndex(int index, int last)
 }
 }
 
-// @decomp va=0x140b15570 symbol=SaveControlPointPositions_140B15570 status=matched name=sub_140b15570 subsys=particles
+// @decomp va=0x140b15570 symbol=SaveControlPointPositions_140B15570 status=cleaned name=SaveControlPointPositions subsys=particles
 extern "C" DECOMP_NOINLINE void SaveControlPointPositions_140B15570(ParticleCollection* collection)
 {
     for (int index = 0; index <= collection->highestControlPoint; ++index)

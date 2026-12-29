@@ -1,3 +1,4 @@
+// Server entity dissolve registration.
 // @decomp-flags /GA
 #include "tier0/platform.h"
 
@@ -129,7 +130,7 @@ FORCEINLINE void Pop(SQVM* v)
 }
 using namespace EntityDissolveEnums;
 
-// @decomp va=0x140e44a80 symbol=RegisterEntityDissolve_140E44A80 status=matched name=sub_140e44a80 subsys=server_and_world
+// @decomp va=0x140e44a80 symbol=RegisterEntityDissolve_140E44A80 status=cleaned name=RegisterEntityDissolve subsys=server_and_world
 extern "C" DECOMP_NOINLINE int RegisterEntityDissolve_140E44A80(SQVM* v)
 {
     PushObj(v, v->m_pSharedState->m_Consts);

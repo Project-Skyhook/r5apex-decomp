@@ -1,3 +1,4 @@
+// Server AI has enabled node link.
 #include "tier0/platform.h"
 
 namespace
@@ -20,7 +21,7 @@ struct Node
 extern "C" Link** g_links_165DB18D0;
 }
 
-// @decomp va=0x140f28910 symbol=HasEnabledNodeLink_140F28910 status=matched subsys=ai_and_nav
+// @decomp va=0x140f28910 symbol=HasEnabledNodeLink_140F28910 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool HasEnabledNodeLink_140F28910(const Node* node, const Node* destination)
 {
     int linkCount = node->linkCount;

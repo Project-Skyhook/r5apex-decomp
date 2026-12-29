@@ -1,3 +1,4 @@
+// Server set weapon body groups.
 #include "tier0/platform.h"
 
 namespace ScriptBodyGroups
@@ -60,7 +61,7 @@ static FORCEINLINE Studio* GetStudio(Animating* entity)
 }
 using namespace ScriptBodyGroups;
 
-// @decomp va=0x140c47cd0 symbol=SetWeaponBodyGroups_140C47CD0 status=matched name=sub_140c47cd0 subsys=server_and_world
+// @decomp va=0x140c47cd0 symbol=SetWeaponBodyGroups_140C47CD0 status=cleaned name=SetWeaponBodyGroups subsys=server_and_world
 extern "C" DECOMP_NOINLINE void SetWeaponBodyGroups_140C47CD0(
     Entity* entity, const char* weapon, void* mods)
 {

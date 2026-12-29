@@ -1,3 +1,4 @@
+// Source Engine vgui: vgui::RichTextCommon::SetRichFontByName implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -24,7 +25,7 @@ struct RichText
 
 extern "C" Surface* g_Surface_14D40B3B0;
 
-// @decomp va=0x1404dee70 symbol=SetRichFontByName_1404DEE70 status=matched name=vgui::RichTextCommon::vfunc_244 subsys=vgui_and_input
+// @decomp va=0x1404dee70 symbol=SetRichFontByName_1404DEE70 status=cleaned name=vgui::RichTextCommon::SetRichFontByName subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void SetRichFontByName_1404DEE70(RichText* text, const char* name)
 {
     Surface* surface = g_Surface_14D40B3B0;

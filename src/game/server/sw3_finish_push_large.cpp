@@ -1,3 +1,4 @@
+// Server finish push.
 namespace PhysicsPush
 {
 struct Allocator
@@ -87,7 +88,7 @@ extern void Impact_140BCCF40(Entity*, Entity*, void*);
 }
 using namespace PhysicsPush;
 
-// @decomp va=0x140d7ee50 symbol=FinishPush status=matched name=sub_140d7ee50 subsys=server_and_world
+// @decomp va=0x140d7ee50 symbol=FinishPush status=cleaned name=FinishPush subsys=server_and_world
 extern "C" void FinishPush(Manager*, bool rotate, const Vector& angles)
 {
     Manager& manager = g_Manager_1423CADC0;

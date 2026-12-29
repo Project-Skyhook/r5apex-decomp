@@ -1,3 +1,4 @@
+// Server script entity.
 // @decomp-flags /fp:precise
 // @decomp-remove-flag /fp:fast
 #include "vscript/script_instance.h"
@@ -7,7 +8,7 @@ extern float GetFraction_140BF8FD0(void*);
 extern void PushBool_141061CD0(VM*, int);
 extern float* globals_14D4EC368;
 
-// @decomp va=0x140e6cf30 symbol=ScriptEntity_140E6CF30 status=matched name=sub_140e6cf30 subsys=server_and_world
+// @decomp va=0x140e6cf30 symbol=ScriptEntity_140E6CF30 status=cleaned name=ScriptEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptEntity_140E6CF30(VM* vm)
 {
     void* receiver;
@@ -17,7 +18,7 @@ extern "C" DECOMP_NOINLINE int ScriptEntity_140E6CF30(VM* vm)
     return Finish(vm, 1);
 }
 
-// @decomp va=0x140e6e4a0 symbol=ScriptEntity_140E6E4A0 status=matched name=sub_140e6e4a0 subsys=server_and_world
+// @decomp va=0x140e6e4a0 symbol=ScriptEntity_140E6E4A0 status=cleaned name=ScriptEntity subsys=server_and_world
 extern "C" DECOMP_NOINLINE int ScriptEntity_140E6E4A0(VM* vm)
 {
     void* receiver;

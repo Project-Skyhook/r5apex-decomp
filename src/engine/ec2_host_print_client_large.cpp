@@ -1,3 +1,4 @@
+// Source Engine engine: Host_Status_PrintClient implementation.
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -53,7 +54,7 @@ static FORCEINLINE const char* FormatTime(int seconds)
 }
 }
 
-// @decomp va=0x14023b760 symbol=HostStatusPrintClient_14023B760 status=matched name=Host_Status_PrintClient subsys=engine_core
+// @decomp va=0x14023b760 symbol=HostStatusPrintClient_14023B760 status=cleaned name=Host_Status_PrintClient subsys=engine_core
 extern "C" DECOMP_NOINLINE void HostStatusPrintClient_14023B760(Client* client, bool showAddress, Print print)
 {
     Channel* channel = client->channel;

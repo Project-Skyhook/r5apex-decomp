@@ -1,3 +1,4 @@
+// Source Engine vphysics: CMatSystemSurface::vfunc_191 (Begin3DPaint) implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -102,7 +103,7 @@ extern "C" Textures* g_Textures_14D40B378;
 extern "C" void SetTarget_14032C520(void**, void*);
 }
 
-// @decomp va=0x140546cc0 symbol=Begin3DPaint_140546CC0 status=matched name=CMatSystemSurface::vfunc_191 subsys=physics
+// @decomp va=0x140546cc0 symbol=Begin3DPaint_140546CC0 status=cleaned name=CMatSystemSurface::vfunc_191 subsys=physics
 extern "C" DECOMP_NOINLINE void Begin3DPaint_140546CC0(Surface* surface, int x0, int y0, int x1, int y1)
 {
     if (surface->flags & 2)

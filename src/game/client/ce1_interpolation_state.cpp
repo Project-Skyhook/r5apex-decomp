@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: UpdateInterpolationState.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Vector3
@@ -43,7 +47,7 @@ FORCEINLINE void CopyPosition(Vector3& destination, const Vector3& source)
 }
 }
 
-// @decomp va=0x14061b700 symbol=UpdateInterpolationState_14061B700 status=matched name=shared_vfunc_61b700 subsys=client_entities
+// @decomp va=0x14061b700 symbol=UpdateInterpolationState_14061B700 status=cleaned name=UpdateInterpolationState subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdateInterpolationState_14061B700(ClientEntity* entity, float time)
 {
     InterpolationState* updateState = entity->updateState;

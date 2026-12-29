@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: UpdateJoystickAxes.
+// ---------------------------------------------------------------------------
+
 namespace
 {
 struct Axis
@@ -59,7 +63,7 @@ static FORCEINLINE void Bind(Axis& axis, int value)
 }
 }
 
-// @decomp va=0x1406fcef0 symbol=UpdateJoystickAxes_1406FCEF0 status=matched name=sub_1406fcef0 subsys=client_entities
+// @decomp va=0x1406fcef0 symbol=UpdateJoystickAxes_1406FCEF0 status=cleaned name=UpdateJoystickAxes subsys=client_entities
 extern "C" DECOMP_NOINLINE void UpdateJoystickAxes_1406FCEF0(Input* input)
 {
     input->initialized = true;

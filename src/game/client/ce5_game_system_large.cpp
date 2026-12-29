@@ -1,6 +1,10 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 
+// ---------------------------------------------------------------------------
+// Source Engine client entities: AddGameSystem.
+// ---------------------------------------------------------------------------
+
 namespace ClientGameSystemSpawn
 {
 struct GameSystem;
@@ -83,7 +87,7 @@ static FORCEINLINE void Append(SystemVector& list, GameSystem* system)
     list.entries[index] = system;
 }
 
-// @decomp va=0x14083b150 symbol=AddGameSystem_14083B150 status=matched name=sub_14083b150 subsys=client_entities
+// @decomp va=0x14083b150 symbol=AddGameSystem_14083B150 status=cleaned name=AddGameSystem subsys=client_entities
 extern "C" DECOMP_NOINLINE void AddGameSystem_14083B150(GameSystem* system)
 {
     Append(g_Systems_142319240, system);

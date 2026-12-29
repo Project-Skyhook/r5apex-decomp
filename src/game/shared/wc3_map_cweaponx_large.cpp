@@ -1,5 +1,6 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+// Source Engine game/shared: GetWeaponXDataMap implementation.
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -94,7 +95,7 @@ extern "C" void Input_14101F1D0();
 }
 using namespace EntityFields_140FEB500;
 
-// @decomp va=0x140feb500 symbol=GetWeaponXDataMap status=matched name=sub_140feb500 subsys=weapons_and_combat
+// @decomp va=0x140feb500 symbol=GetWeaponXDataMap status=cleaned name=GetWeaponXDataMap subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE Map* GetWeaponXDataMap(char* storage)
 {
     static Names names = { "CWeaponX", 8, nullptr, 0, 0, 0 };

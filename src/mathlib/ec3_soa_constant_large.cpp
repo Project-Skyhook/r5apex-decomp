@@ -1,3 +1,4 @@
+// Source Engine mathlib: CSOAContainer__ConstantMemorySize implementation.
 #include "tier0/platform.h"
 
 namespace
@@ -31,7 +32,7 @@ static FORCEINLINE size_t AttributeBytes(Attributes* c, int i)
     return bytes;
 }
 
-// @decomp va=0x14047f8d0 symbol=SOA_ConstantSize status=matched name=CSOAContainer__ConstantMemorySize subsys=engine_core
+// @decomp va=0x14047f8d0 symbol=SOA_ConstantSize status=cleaned name=CSOAContainer__ConstantMemorySize subsys=engine_core
 extern "C" DECOMP_NOINLINE size_t SOA_ConstantSize(Attributes* c)
 {
     size_t total = 0;

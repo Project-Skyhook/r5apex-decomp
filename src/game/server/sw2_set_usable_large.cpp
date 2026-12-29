@@ -140,5 +140,5 @@ extern "C" DECOMP_NOINLINE void SetUsableValue_140D07B60(Entity* self, unsigned 
         Refresh(&self->collision);
     }
     else
-        Error_1408DDB70("SetUsableValue argument %d invalid", bits);
+        Error_1408DDB70("SetUsableValue argument %d invalid\n", bits);
 }

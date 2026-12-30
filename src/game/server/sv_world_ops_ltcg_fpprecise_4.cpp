@@ -961,6 +961,29 @@ extern "C" DECOMP_NOINLINE void PointCamera_SetActiveA_140DE9A90(u8* self)
     self[0xb1e] = 1;
 }
 
+// @decomp va=0x140de9b80 size=170 symbol=PointCamera_SetActiveB_140DE9B80 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void PointCamera_SetActiveB_140DE9B80(u8* self)
+{
+    CBaseEntity* cam = FindByClass_140D37170(nullptr, nullptr, "point_camera");
+    while (cam)
+    {
+        u8* c = reinterpret_cast<u8*>(cam);
+        if (c[0xb1d] != 0)
+        {
+            MarkEdictChanged(c);
+            c[0xb1d] = 0;
+        }
+        cam = FindByClass_140D37170(nullptr, cam, "point_camera");
+    }
+    self[0xb1e] = 1;
+    _ReadWriteBarrier();
+    if (self[0xb1d] != 1)
+    {
+        MarkEdictChanged(self);
+        self[0xb1d] = 1;
+    }
+}
+
 // @decomp va=0x140d376f0 symbol=FindEntityByClassnameNearest_140D376F0 status=cleaned name=sub_140d376f0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE CBaseEntity* FindEntityByClassnameNearest_140D376F0(void*, const char* name, const Vector* origin, float maxDist)
 {

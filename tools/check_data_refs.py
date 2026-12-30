@@ -43,7 +43,10 @@ def main():
                 kind = reloc["type"]
                 dest = symbols.get(name, set())
                 if not dest:
-                    suffix = re.search(r"_(?:0x)?(1[0-9a-fA-F]{8})$", name)
+                    # MSVC decorates a global C++ function as ?name@@Y<signature>.
+                    function = re.fullmatch(r"\?(\w+)@@Y.+", name)
+                    identifier = function[1] if function else name
+                    suffix = re.search(r"_(?:0x)?(1[0-9a-fA-F]{8})$", identifier)
                     if suffix:
                         dest = {int(suffix[1], 16)}
                 if len(dest) != 1 or not 4 <= kind <= 9:

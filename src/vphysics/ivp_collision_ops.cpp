@@ -346,7 +346,7 @@ extern "C" {
     extern s32 qh_hull_dim;
     extern s32 qh_num_points;
     extern f64* qh_first_point;
-    extern void* qh_fout;
+    extern void* qh_ferr_14D4114A8;
     extern f64* qh_interior_point;
     extern s32 qh_normal_size;
     extern s32 qh_center_size;
@@ -377,9 +377,9 @@ extern "C" {
     extern f64 qh_JOGGLEmax;
     extern s32 qh_num_good;
     extern qh_setT* qh_other_points;
-    extern s32 qhmem_totshort;
+    extern s32 qhmem_totshort_14D4116DC;
     extern s32 qhmem_totfree;
-    extern s32 qhmem_freesize;
+    extern s32 qhmem_freesize_14D411690;
     extern void** qhmem_freelists;
     extern s32* qhmem_indextable;
     extern qh_setT* qhmem_tempstack;
@@ -596,7 +596,7 @@ extern "C" DECOMP_NOINLINE void qh_removevertex_impl(qh_vertexT* vertex)
     qh_num_vertices--;
     if (qh_IStracing >= 4)
     {
-        PrintStream_1401DBCB0(qh_fout, "qh_removevertex: remove v%d from vertex_list\n", vertex->id_flags & 0xFFFFFFu);
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_removevertex: remove v%d from vertex_list\n", vertex->id_flags & 0xFFFFFFu);
     }
 }
 
@@ -616,7 +616,7 @@ extern "C" DECOMP_NOINLINE void qh_appendvertex_impl(qh_vertexT* vertex)
     qh_num_vertices++;
     if (qh_IStracing >= 4)
     {
-        PrintStream_1401DBCB0(qh_fout, "qh_appendvertex: append v%d to vertex_list\n", vertex->id_flags & 0xFFFFFFu);
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_appendvertex: append v%d to vertex_list\n", vertex->id_flags & 0xFFFFFFu);
     }
 }
 
@@ -636,7 +636,7 @@ extern "C" DECOMP_NOINLINE void qh_appendfacet(qh_facetT* facet)
     qh_num_facets++;
     if (qh_IStracing >= 4)
     {
-        PrintStream_1401DBCB0(qh_fout, "qh_appendfacet: append f%d to facet_list\n", facet->id);
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_appendfacet: append f%d to facet_list\n", facet->id);
     }
 }
 
@@ -661,7 +661,7 @@ extern "C" DECOMP_NOINLINE void qh_removefacet_impl(qh_facetT* facet)
     qh_num_facets--;
     if (qh_IStracing >= 4)
     {
-        PrintStream_1401DBCB0(qh_fout, "qh_removefacet: remove f%d from facet_list\n", facet->id);
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_removefacet: remove f%d from facet_list\n", facet->id);
     }
 }
 
@@ -688,7 +688,7 @@ extern "C" DECOMP_NOINLINE void qh_prependfacet_impl(qh_facetT* facet, qh_facetT
     qh_facetT* list = *facetlist;
     if (qh_IStracing >= 4)
     {
-        PrintStream_1401DBCB0(qh_fout, "qh_prependfacet: prepend f%d before f%d\n", facet->id, list->id);
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_prependfacet: prepend f%d before f%d\n", facet->id, list->id);
     }
     qh_facetT* prev = list->previous;
     facet->previous = prev;
@@ -727,7 +727,7 @@ extern "C" DECOMP_NOINLINE void qh_clearcenters(s32 type)
     }
     if (qh_IStracing >= 2)
     {
-        PrintStream_1401DBCB0(qh_fout, "qh_clearcenters: switched to center type %d\n", type);
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_clearcenters: switched to center type %d\n", type);
     }
 }
 
@@ -758,13 +758,13 @@ extern "C" DECOMP_NOINLINE qh_setT* qh_setnew_impl(s32 setsize)
         setsize = 1;
     s32 sizereq = sizeof(qh_setT) + setsize * static_cast<s32>(sizeof(void*));
     qh_setT* set;
-    if (static_cast<u32>(sizereq) <= static_cast<u32>(qhmem_freesize))
+    if (static_cast<u32>(sizereq) <= static_cast<u32>(qhmem_freesize_14D411690))
     {
         void** freelistp = &qhmem_freelists[qhmem_indextable[sizereq]];
         set = static_cast<qh_setT*>(*freelistp);
         if (set)
         {
-            qhmem_totshort++;
+            qhmem_totshort_14D4116DC++;
             *freelistp = *reinterpret_cast<void**>(*freelistp);
         }
         else

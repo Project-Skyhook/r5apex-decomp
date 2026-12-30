@@ -333,14 +333,14 @@ extern "C"
     extern const char g_szBoneMergeLockError0[];
     extern const char g_szBoneMergeLockError1[];
 
-    extern bool C_BaseCombatCharacter_CanUseSharedEnergy(C_BaseEntityAnim* pThis, s32 nAmount);
+    extern bool CombatChar_HasEnoughAmmoOrEnergy(C_BaseEntityAnim* pThis, s32 nAmount);
     extern void* C_BaseCombatCharacter_GetActiveWeaponInSlot(C_BaseEntityAnim* pThis, s32 nSlot);
-    extern bool C_BaseCombatCharacter_Weapon_IsUsingOffhand(C_BaseEntityAnim* pThis, s32 nSlot);
+    extern bool CheckSlotRange_1407CF5E0(C_BaseEntityAnim* pThis, s32 nSlot);
     extern void* C_BaseCombatCharacter_GetSelectedWeaponInSlot(C_BaseEntityAnim* pThis, s32 nSlot);
     extern bool C_BaseCombatCharacter_IsWeaponSlotDisabled(C_BaseEntityAnim* pThis, s32 nSlot);
     extern void C_BaseCombatCharacter_ClearOffhand(C_BaseEntityAnim* pThis, s32 nSlot);
     extern C_BaseEntityAnim* C_BaseCombatCharacter_GetActiveWeapon(C_BaseEntityAnim* pThis);
-    extern s32 C_BaseAnimating_FindBodygroupByName(C_BaseEntityAnim* pThis, const char* pName);
+    extern s32 BaseAnimating_FindBodygroupByName(C_BaseEntityAnim* pThis, const char* pName);
     extern const char* C_BaseEntity_GetDebugName(C_BaseEntityAnim* pThis);
     extern void C_BaseAnimating_SetLayerMode(C_BaseEntityAnim* pThis, s32 nLayer, s32 nMode);
     extern void C_BaseEntity_UpdateBoneCache(C_BaseEntityAnim* pThis, void* pArg, void* pBoneCache);
@@ -374,7 +374,7 @@ extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_CanUseSharedEnergy(
         DevWarning_8ddb70("Energy must be positive to use energy. Tried to use %i energy\n");
         return false;
     }
-    return C_BaseCombatCharacter_CanUseSharedEnergy(pThis, nAmount);
+    return CombatChar_HasEnoughAmmoOrEnergy(pThis, nAmount);
 }
 
 // @decomp va=0x1407cf480 symbol=C_BaseCombatCharacter_Script_GetActiveWeaponInSlot status=cleaned name=C_BaseCombatCharacter::Script_GetActiveWeaponInSlot subsys=animation
@@ -396,7 +396,7 @@ extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_Weapon_IsUsingOffha
         DevWarning_8ddb70("IsUsingOffhandWeapon: Invalid weapon slot specified: %d", nSlot);
         return false;
     }
-    return C_BaseCombatCharacter_Weapon_IsUsingOffhand(pThis, nSlot);
+    return CheckSlotRange_1407CF5E0(pThis, nSlot);
 }
 
 // @decomp va=0x1407cf790 symbol=C_BaseCombatCharacter_Script_GetSelectedWeapon status=cleaned name=C_BaseCombatCharacter::Script_GetSelectedWeapon subsys=animation
@@ -440,7 +440,7 @@ extern "C" DECOMP_NOINLINE s32 C_BaseAnimating_ScriptFindBodygroup(C_BaseEntityA
         DevWarning_8ddb70("Null string for body group name");
         return -1;
     }
-    return C_BaseAnimating_FindBodygroupByName(pThis, pName);
+    return BaseAnimating_FindBodygroupByName(pThis, pName);
 }
 
 // @decomp va=0x1407c17a0 symbol=C_BaseAnimating_ScriptSetDoFaceAnimations status=cleaned name=C_BaseAnimating::ScriptSetDoFaceAnimations subsys=animation

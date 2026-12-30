@@ -375,11 +375,11 @@ struct CMaterialSystemLayout
 
 extern "C"
 {
-    extern s32 g_nScreenWidth;
-    extern s32 g_nScreenHeight;
+    extern s32 g_nScreenWidth_14D3F7F50;
+    extern s32 g_nScreenHeight_14D3F7F54;
     extern s32 g_bMatRenderFlag;
     extern s32 g_nPresentCounter;
-    extern u32 g_nRenderStateFlags;
+    extern u32 g_nRenderStateFlags_141989D64;
     extern f32 g_flDepthBias;
     extern u32 g_nDepthWriteFlag;
     extern u32 g_nViewportSlots[];
@@ -476,8 +476,8 @@ extern "C" DECOMP_NOINLINE void BlankImage_GetContentSize(void* /*pThis*/, s32* 
 // @decomp va=0x1403ba090 symbol=CMaterialSystem_GetScreenSize status=cleaned name=CMaterialSystem::GetScreenSize subsys=rendering
 extern "C" DECOMP_NOINLINE void CMaterialSystem_GetScreenSize(void* /*pThis*/, s32* pWidth, s32* pHeight)
 {
-    *pWidth = g_nScreenWidth;
-    *pHeight = g_nScreenHeight;
+    *pWidth = g_nScreenWidth_14D3F7F50;
+    *pHeight = g_nScreenHeight_14D3F7F54;
 }
 
 // @decomp va=0x1403c00b0 symbol=CMaterialSystem_vfunc_130 status=cleaned name=CMaterialSystem::vfunc_130 subsys=rendering
@@ -731,7 +731,7 @@ extern "C" DECOMP_NOINLINE void CMatQueuedRenderContext_ReleaseRef(CMatRenderCon
 // @decomp va=0x1403d1880 symbol=CMatRenderContext_SetDepthBias status=cleaned name=CMatRenderContext::vfunc_25 subsys=rendering
 extern "C" DECOMP_NOINLINE void CMatRenderContext_SetDepthBias(void* /*pThis*/, f32 flDepthBias)
 {
-    g_nRenderStateFlags |= 4u;
+    g_nRenderStateFlags_141989D64 |= 4u;
     g_flDepthBias = flDepthBias;
 }
 
@@ -789,7 +789,7 @@ extern "C" DECOMP_NOINLINE void CMatRenderContext_SetCachedToggleState(void* /*p
     s32 nVal = bEnable;
     if (g_nCachedToggleState != nVal)
     {
-        g_nRenderStateFlags |= 4u;
+        g_nRenderStateFlags_141989D64 |= 4u;
         g_nCachedToggleState = nVal;
     }
 }

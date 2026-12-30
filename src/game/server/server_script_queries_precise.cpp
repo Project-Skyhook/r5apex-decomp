@@ -140,7 +140,7 @@ struct CGlobalVars
     f32 curtime; // +0x28
 };
 
-extern "C" CGlobalVars* g_pGlobals;
+extern "C" CGlobalVars* g_pServerGlobals_14D4EC368;
 extern "C" Vec3 g_OutVecSlot1;
 extern "C" Vec3 g_OutVecSlot2;
 extern "C" Vec3 g_OutVecSlot3;
@@ -212,7 +212,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Server_GetWindowElapsed(VM* vm)
     f32 val;
     if (!ent[0x499])
     {
-        f32 now = g_pGlobals->curtime;
+        f32 now = g_pServerGlobals_14D4EC368->curtime;
         f32 start = *reinterpret_cast<f32*>(ent + 0x15b4);
         f32 end = *reinterpret_cast<f32*>(ent + 0x15b8);
         if (now >= start && now <= end)
@@ -305,7 +305,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Server_GetWindowTimeLeft(VM* vm)
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
         return -1;
-    f32 now = g_pGlobals->curtime;
+    f32 now = g_pServerGlobals_14D4EC368->curtime;
     f32 end = *reinterpret_cast<f32*>(static_cast<u8*>(raw) + 0x15b8);
     f32 left;
     if (now > end)

@@ -1,21 +1,12 @@
 // Server networked entity byte and handle field refresh setters.
 #include "tier0/platform.h"
-#include <intrin.h>
+#include "game/server/weapon_clip_network.h"
 
 namespace NetworkScript
 {
-struct EntityList
-{
-    u8 reserved[0x78];
-    short* flags;
-};
-
-extern EntityList* g_entityList; // 0x14d4ec368
 static FORCEINLINE void NetworkStateChanged(u8* entity)
 {
-    int index = *reinterpret_cast<u16*>(entity + 0x58);
-    if ((short)index != -1)
-        _InterlockedOr16(g_entityList->flags + (short)index + 32, 0x200);
+    NetworkScript::MarkNetworkChange(entity + 0x58);
 }
 }
 

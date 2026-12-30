@@ -165,10 +165,10 @@ extern "C" IMemAlloc* CreateGlobalMemAlloc();
 
 extern "C" void C_Player_EyePositionInternal(C_Player* self, Vector* pOut, bool bUseViewOffset);
 extern "C" s32 V_snprintf(char* pDest, s64 nDestLen, const char* pszFmt, ...);
-extern "C" bool C_BaseCombatCharacter_CanUseSharedEnergy(C_BaseCombatCharacter* self, s32 nAmount);
-extern "C" bool C_BaseCombatCharacter_Weapon_IsUsingOffhand(C_BaseCombatCharacter* self, s32 nSlot);
+extern "C" bool CBaseEntity_CanTakeDamage(C_BaseCombatCharacter* self, s32 nAmount);
+extern "C" bool ArrEnt_CheckRange_140B531B0(C_BaseCombatCharacter* self, s32 nSlot);
 extern "C" bool C_BaseCombatCharacter_Weapon_IsSlotDisabled(C_BaseCombatCharacter* self, s32 nSlot);
-extern "C" s32 C_BaseAnimating_FindBodygroupByName(C_BaseAnimating* self, const char* pszName);
+extern "C" s32 CBaseAnimating_LookupAttachmentChecked(C_BaseAnimating* self, const char* pszName);
 extern "C" void C_BaseGrenade_DetonateInternal(C_BaseGrenade* self, const Vector* pNormal, s32 nFlags);
 extern "C" void C_BaseAnimating_Spawn(C_BaseAnimatingOverlay* self);
 extern "C" void C_BaseAnimatingOverlay_ResetLayer(C_BaseAnimatingOverlay* self, s32 nLayer);
@@ -201,7 +201,7 @@ extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_CanUseSharedEnergy_
         DevWarning_8ddb70("Energy must be positive to use energy. Tried to use %i energy\n", nEnergy);
         return false;
     }
-    return C_BaseCombatCharacter_CanUseSharedEnergy(self, nEnergy);
+    return CBaseEntity_CanTakeDamage(self, nEnergy);
 }
 
 // @decomp va=0x140b53210 symbol=C_BaseCombatCharacter_Script_Weapon_IsUsingOffhand_140B53210 status=cleaned name=C_BaseCombatCharacter::Script_Weapon_IsUsingOffhand subsys=particles
@@ -213,7 +213,7 @@ extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_Weapon_IsUsingOffha
         DevWarning_8ddb70("IsUsingOffhandWeapon: Invalid weapon slot specified: %d", nSlot);
         return false;
     }
-    return C_BaseCombatCharacter_Weapon_IsUsingOffhand(self, (s32)nSlot);
+    return ArrEnt_CheckRange_140B531B0(self, (s32)nSlot);
 }
 
 // @decomp va=0x140b550c0 symbol=C_BaseCombatCharacter_Script_Weapon_IsSlotDisabled status=cleaned name=C_BaseCombatCharacter::Script_Weapon_IsUsingOffhand subsys=particles
@@ -234,7 +234,7 @@ extern "C" DECOMP_NOINLINE s32 C_BaseAnimating_ScriptFindBodygroup_140B4F4F0(
 {
     if (pszName && pszName[0] != '\0')
     {
-        return C_BaseAnimating_FindBodygroupByName(self, pszName);
+        return CBaseAnimating_LookupAttachmentChecked(self, pszName);
     }
     DevWarning_8ddb70("Null string for body group name");
     return -1;

@@ -1,7 +1,7 @@
 // @decomp-flags /d2SSAOptimizer-
 // Server script bindings updating networked text and string table fields.
 #include "tier0/platform.h"
-#include <intrin.h>
+#include "game/server/weapon_clip_network.h"
 
 namespace NetworkScript
 {
@@ -26,13 +26,6 @@ struct VM
     SharedState* shared;
 };
 
-struct EntityList
-{
-    u8 reserved[0x78];
-    short* flags;
-};
-
-extern "C" EntityList* g_entityList_14D4EC368;
 extern "C" bool SQ_GetNetEntity_1410586E0(VM*, u8**);
 extern "C" void SQ_ReportNetError_141055B50(void*, VM*);
 

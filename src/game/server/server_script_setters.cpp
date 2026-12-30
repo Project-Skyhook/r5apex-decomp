@@ -64,7 +64,7 @@ struct CGlobalVars
     CEdictFlags* m_pEdicts; // +0x78
 };
 
-extern "C" CGlobalVars* g_pGlobals;
+extern "C" CGlobalVars* g_pServerGlobals_14D4EC368;
 extern "C" void*** g_pEdictServiceA;
 extern "C" void*** g_pEdictServiceB;
 extern "C" const char g_ErrBoundedInt4[];
@@ -74,7 +74,7 @@ static FORCEINLINE void MarkEdictChanged(u8* ent)
 {
     s16 idx = *reinterpret_cast<s16*>(ent + 0x58);
     if (idx != -1)
-        _InterlockedOr16(&g_pGlobals->m_pEdicts->m_Flags[idx], 0x200);
+        _InterlockedOr16(&g_pServerGlobals_14D4EC368->m_pEdicts->m_Flags[idx], 0x200);
 }
 
 static FORCEINLINE s32 PushInt(VM* vm, s32 v)

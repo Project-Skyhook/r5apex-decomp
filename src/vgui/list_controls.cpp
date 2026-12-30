@@ -901,7 +901,7 @@ extern void TreeNode_SetNodeExpanded(TreeNode* node, bool bExpand);
 extern void TreeNode_SetFont(TreeNode* node, uint32_t font);
 extern void TreeNode_PaintSelectBg(TreeNodeLabel* lbl, int arg);
 extern void TreeNode_PaintUnselectBg(TreeNodeLabel* lbl);
-extern void Panel_PaintBackgroundBase(void* self);
+extern void Panel_PaintBackground_1404C4590(void* self);
 extern void Panel_ApplySchemeSettingsBase(void* self, void* pScheme);
 extern void ImageList_Delete(TreeImageList* imgList);
 extern const char* KeyValues_GetString(KeyValues* kv, const char* key, const char* defVal);
@@ -936,7 +936,7 @@ void TreeNode_PaintBackground(TreeNode* self) {
         else
             TreeNode_PaintUnselectBg(self->m_pText);
     }
-    Panel_PaintBackgroundBase(self);
+    Panel_PaintBackground_1404C4590(self);
 }
 
 // @decomp va=0x140507b30 symbol=CVGuiTree_SetFont status=cleaned name=CVGuiTree::vfunc_249 subsys=vgui_and_input

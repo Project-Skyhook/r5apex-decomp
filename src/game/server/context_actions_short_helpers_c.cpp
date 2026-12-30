@@ -2,24 +2,11 @@
 // Server player context action state setters and clearers (vehicle, revive, battery, fastball).
 #include "tier0/platform.h"
 #include "vscript/script_diagnostics.h"
-#include <intrin.h>
-
-namespace NetworkScript
-{
-struct EntityList
-{
-    u8 reserved[0x78];
-    short* flags;
-};
-
-extern EntityList* g_entityList; // 0x14d4ec368
-}
+#include "game/server/weapon_clip_network.h"
 
 static FORCEINLINE void NetworkStateChanged(const u8* entity)
 {
-    int index = *reinterpret_cast<const u16*>(entity + 0x58);
-    if ((short)index != -1)
-        _InterlockedOr16(NetworkScript::g_entityList->flags + (short)index + 32, 0x200);
+    NetworkScript::MarkNetworkChange(entity + 0x58);
 }
 
 extern "C" const char* g_ContextActionNames_14131AF90[];

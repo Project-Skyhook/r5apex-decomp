@@ -2990,8 +2990,8 @@ FORCEINLINE void MarkDirty(BaseEntity* ent, GlobalsBase* globals)
 } // namespace
 
 extern "C" {
-extern EntityEntry g_EntityList[];             // 0x14241f1a8
-extern GlobalsBase* g_pGlobals;                // 0x14d4ec368
+extern EntityEntry g_EntityList_14241F1A8[];             // 0x14241f1a8
+extern GlobalsBase* g_pServerGlobals_14D4EC368;                // 0x14d4ec368
 extern ActivityMap* g_pActivityMap;            // 0x1657895e0
 extern ActivityEntry* g_pActivityEntries;      // 0x1657892e8
 extern s16 g_spawnTempId;                      // 0x141725748
@@ -3052,13 +3052,13 @@ extern "C" DECOMP_NOINLINE BaseEntity* Particle_SpawnInfoSystem_ag(BaseEntity* o
 
     if (ent->m_particleIndex != particleIndex)
     {
-        MarkDirty(ent, g_pGlobals);
+        MarkDirty(ent, g_pServerGlobals_14D4EC368);
         ent->m_particleIndex = particleIndex;
     }
 
     if (ent->m_controlPointType != 2)
     {
-        MarkDirty(ent, g_pGlobals);
+        MarkDirty(ent, g_pServerGlobals_14D4EC368);
         ent->m_controlPointType = 2;
     }
 
@@ -3066,7 +3066,7 @@ extern "C" DECOMP_NOINLINE BaseEntity* Particle_SpawnInfoSystem_ag(BaseEntity* o
 
     if (ent->m_attachmentIndex != attachment)
     {
-        MarkDirty(ent, g_pGlobals);
+        MarkDirty(ent, g_pServerGlobals_14D4EC368);
         ent->m_attachmentIndex = attachment;
     }
 
@@ -3154,14 +3154,14 @@ struct EHandleWrap
     {
         if (value == 0xffffffffu)
             return nullptr;
-        EntityEntry* e = &g_EntityList[value & 0xffffu];
+        EntityEntry* e = &g_EntityList_14241F1A8[value & 0xffffu];
         return (e->serial == (value >> 16)) ? reinterpret_cast<BaseEntity*>(e->ent) : nullptr;
     }
     FORCEINLINE BaseEntity* GetChecked() const
     {
         if (value == 0xffffffffu)
             return nullptr;
-        EntityEntry* e = &g_EntityList[GetEntryIndex()];
+        EntityEntry* e = &g_EntityList_14241F1A8[GetEntryIndex()];
         return (e->serial == (value >> 16)) ? reinterpret_cast<BaseEntity*>(e->ent) : nullptr;
     }
 };
@@ -3191,7 +3191,7 @@ static FORCEINLINE BaseEntity* EHandle_Get(u32 h)
 {
     if (h != 0xffffffffu)
     {
-        EntityEntry* entry = &g_EntityList[h & 0xffffu];
+        EntityEntry* entry = &g_EntityList_14241F1A8[h & 0xffffu];
         if (entry->serial == (h >> 16))
             return reinterpret_cast<BaseEntity*>(entry->ent);
     }

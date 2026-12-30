@@ -198,11 +198,11 @@ struct CBikSyncTable_t
 
 extern "C" {
 extern EngineSlot192_t g_EngineClientSlots[64];
-extern s32             g_nScreenWidth;
-extern s32             g_nScreenHeight;
+extern s32             g_nScreenWidth_14B37D964;
+extern s32             g_nScreenHeight_14B37D960;
 extern u32             g_nFlushCounter;
 extern u8              g_Msg8Payload[64];
-extern u8              g_bClientFlagA;
+extern u8              g_bClientFlagA_14C18A005;
 extern u8              g_bClientFlagB;
 extern void*           g_pClientChanTable;
 extern s32             g_nHostTickA;
@@ -348,8 +348,8 @@ extern "C" DECOMP_NOINLINE void CEngineClient_Forward113(void* /*self*/, void* a
 // @decomp va=0x1401ff250 symbol=CEngineClient_GetScreenSize status=cleaned name=CEngineClient::vfunc_186 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CEngineClient_GetScreenSize(void* /*self*/, s32* pOutW, s32* pOutH)
 {
-    *pOutW = g_nScreenWidth;
-    *pOutH = g_nScreenHeight;
+    *pOutW = g_nScreenWidth_14B37D964;
+    *pOutH = g_nScreenHeight_14B37D960;
 }
 
 // @decomp va=0x1401ff2f0 symbol=CEngineClient_FlushAndCount status=cleaned name=CEngineClient::vfunc_324 subsys=engine_core
@@ -406,7 +406,7 @@ extern "C" DECOMP_NOINLINE s32 CEngineClient_IsPlayerActiveRecent(void* /*self*/
 extern "C" DECOMP_NOINLINE void CEngineClient_ToggleFlag()
 {
     g_bClientFlagB = 1;
-    g_bClientFlagA = (g_bClientFlagA == 0);
+    g_bClientFlagA_14C18A005 = (g_bClientFlagA_14C18A005 == 0);
 }
 
 // @decomp va=0x140200b50 symbol=CEngineClient_ClearChatChannel status=cleaned name=CEngineClient::vfunc_400 subsys=engine_core

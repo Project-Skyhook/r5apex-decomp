@@ -3,11 +3,6 @@
 using CSQArgTypeVecSig = ScriptRegistration::ParamVec;
 using CSQFuncSignature = ScriptRegistration::ScriptFuncBinding;
 
-extern "C" {
-void EnsureCapacity_140317430(CSQArgTypeVecSig* pVec, s64 nCount);
-void UtlMem4_Grow(CSQArgTypeVecSig* pVec, s64 nDelta);
-}
-
 static FORCEINLINE void SQ_SigVec_Init(CSQFuncSignature* pSig, s32 nRetType, s32 nParamCount)
 {
     pSig->m_nReturnType = nRetType;

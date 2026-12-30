@@ -23,14 +23,14 @@ struct CGlobalVars
 
 struct Vec3 { f32 x, y, z; };
 
-extern "C" CGlobalVars* g_pGlobals;
+extern "C" CGlobalVars* g_pServerGlobals_14D4EC368;
 extern "C" u8* g_pWorldEntity;
 
 static FORCEINLINE void MarkNetworkChanged(u8* ent)
 {
     s16 idx = *reinterpret_cast<s16*>(ent + 0x58);
     if (idx != -1)
-        _InterlockedOr16(&g_pGlobals->m_pEdicts->m_Flags[idx], 0x200);
+        _InterlockedOr16(&g_pServerGlobals_14D4EC368->m_pEdicts->m_Flags[idx], 0x200);
 }
 
 static FORCEINLINE void MarkNetworkChangedWithGlobals(u8* ent, CGlobalVars* g)
@@ -82,14 +82,14 @@ extern "C" DECOMP_NOINLINE s32 SQ_World_SetNetBitB38(VM* vm)
     return FinishVoid(vm);
 }
 
-// Stamps g_pGlobals->curtime into networked float at entity+0xB10 if changed.
+// Stamps g_pServerGlobals_14D4EC368->curtime into networked float at entity+0xB10 if changed.
 // @decomp va=0x140c8c6d0 symbol=SQ_Server_StampCurTimeB10 status=cleaned name=SQ_Server_StampCurTimeB10 subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 SQ_Server_StampCurTimeB10(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
         return -1;
-    CGlobalVars* g = g_pGlobals;
+    CGlobalVars* g = g_pServerGlobals_14D4EC368;
     u8* ent = static_cast<u8*>(raw);
     f32 t = g->curtime;
     if (*reinterpret_cast<f32*>(ent + 0xb10) != t)
@@ -273,6 +273,6 @@ extern "C" DECOMP_NOINLINE s32 SQ_Server_SetNetFloatCurTime5CA0(VM* vm)
         return -1;
     const Value& arg = vm->args[1];
     f32 delta = (arg.type == 0x05000004) ? arg.number : static_cast<f32>(arg.integer);
-    SetNetworkFloatVal<0x5a90, 0x5ca0>(receiver, delta + g_pGlobals->curtime);
+    SetNetworkFloatVal<0x5a90, 0x5ca0>(receiver, delta + g_pServerGlobals_14D4EC368->curtime);
     return FinishVoid(vm);
 }

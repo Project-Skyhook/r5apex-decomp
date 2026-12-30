@@ -162,7 +162,7 @@ struct CInput
 extern "C" {
 extern IClientMode* g_pClientMode;
 extern ICameraManager* g_pCameraManager;
-extern IInputSystem* g_pInputSystem;
+extern IInputSystem* g_pInputSystem_14D413E30;
 extern ConVarRef* g_pCvarCameraThird;
 extern ConVarRef* g_pCvarScriptedInput;
 }
@@ -413,7 +413,7 @@ extern "C" DECOMP_NOINLINE void CInput_GetLookSpring(CInput* self)
         self->m_PerUser[0].m_nMouseAccumX = 0;
         self->m_PerUser[0].m_nMouseAccumY = 0;
         int x, y;
-        g_pInputSystem->GetCursorPos(&x, &y);
+        g_pInputSystem_14D413E30->GetCursorPos(&x, &y);
     }
 }
 

@@ -46,7 +46,7 @@ struct INetworkStateChangedStub {
 };
 
 extern "C" {
-extern GlobalVarsStub* g_pGlobals;
+extern GlobalVarsStub* g_pServerGlobals_14D4EC368;
 extern IEngineServerStub* g_pEngineServer;
 extern u8* g_pWeaponInfoTable;
 extern u32 g_nPlayerDataOffset_327;
@@ -251,7 +251,7 @@ void* CBaseEntity_GetObjInternal(void* pEnt);
 void CBaseAnimating_LockStudioHdrShared(void* self);
 s32 CStudioHdr_LookupSeqShared(void* pHdr, const char* pszName);
 const char* KeyValues_GetStrShared(void* pKV, const char* pszKey);
-extern IStringTableStub* g_pStringTable;
+extern IStringTableStub* g_pStringTable_14231FAF8;
 extern IDebugOverlayLineStub* g_pDebugOverlayLine;
 extern IEntityScriptToggleStub* g_pScriptToggle;
 extern IClientListStub* g_pClientList;
@@ -414,7 +414,7 @@ extern "C" Vec3* shared_vfunc_b61fb0(IEntityNotifyStub* self, Vec3* pOut) {
 
 // @decomp va=0x140b8ab20 symbol=CGameMovement_vfunc_11 status=cleaned name=CGameMovement::vfunc_11 subsys=particles
 extern "C" void CGameMovement_vfunc_11(u8* self, void* pPlayer) {
-    CGameMovement_CheckStuckHelper(pPlayer, self + 0x478, g_pGlobals->m_flFrameTime);
+    CGameMovement_CheckStuckHelper(pPlayer, self + 0x478, g_pServerGlobals_14D4EC368->m_flFrameTime);
 }
 
 
@@ -519,7 +519,7 @@ extern "C" void shared_vfunc_b44780(u8* self, u32 val) {
 
 // @decomp va=0x140bb51a0 symbol=Playlist_RecordName status=cleaned name=sub_140bb51a0 subsys=particles
 extern "C" void Playlist_RecordName(const char* pszName) {
-    g_pStringTable->AddString(pszName);
+    g_pStringTable_14231FAF8->AddString(pszName);
     char* pDst = g_arrPlaylistNames[g_nPlaylistHistoryIdx];
     V_strncpy_Shared(pDst, pszName, 0x41);
     pDst[0x40] = 0;

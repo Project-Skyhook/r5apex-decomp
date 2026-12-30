@@ -36,7 +36,7 @@ struct Server
 };
 
 extern "C" Server* g_pServer;
-extern "C" Entry g_EntityList[];
+extern "C" Entry g_EntityList_14241F1A8[];
 extern "C" Channel* g_pActiveChannels;
 
 __forceinline bool Linked(Channel* self, Channel* next)
@@ -75,7 +75,7 @@ __forceinline void ClearTarget(Channel* self, unsigned& target)
 {
     if (target != ~0u)
     {
-        const Entry& entry = g_EntityList[target & 0xffff];
+        const Entry& entry = g_EntityList_14241F1A8[target & 0xffff];
         if (entry.serial == target >> 16 && entry.entity)
         {
             Changed(self);

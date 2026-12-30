@@ -790,7 +790,7 @@ extern "C"
 {
     extern IPanelVGui* g_LayoutPanel_14D40B358;
     extern IPanelVGui* g_LayoutSurface_14D40B3B0;
-    extern ISurfaceDraw* g_pVGuiSurface;
+    extern ISurfaceDraw* g_pVGuiSurface_14D40B3B0;
     extern char g_szSharedTextBuf[512];
 
     int  zb_kv_get_int(void* kv, const char* key, int defVal);
@@ -874,7 +874,7 @@ extern "C" DECOMP_NOINLINE const char* VGuiPanel_GetSharedText(PanelBase* self, 
 // @decomp va=0x1404a8dd0 symbol=VGuiImage_DrawSetTextPos status=cleaned name=vgui::Image::DrawSetTextPos subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiImage_DrawSetTextPos(ImagePosObj* self, int x, int y)
 {
-    g_pVGuiSurface->DrawSetTextPos(x + self->m_nX, y + self->m_nY);
+    g_pVGuiSurface_14D40B3B0->DrawSetTextPos(x + self->m_nX, y + self->m_nY);
 }
 } // namespace VguiZeroBranchImpl
 
@@ -1107,7 +1107,7 @@ extern "C"
 {
     extern IPanelVGui* g_LayoutPanel_14D40B358;
     extern IInput* g_pVGuiInput;
-    extern ISurface* g_pVGuiSurface;
+    extern ISurface* g_pVGuiSurface_14D40B3B0;
     extern ISchemeManager* g_pSchemeManager;
 
     void vpf_Label_PerformLayout(ButtonStateObj* self);
@@ -1127,7 +1127,7 @@ extern "C" DECOMP_NOINLINE bool VGuiPanel_HasFocus(PanelBase* self)
 // @decomp va=0x1404a75d0 symbol=VGuiPanel_RequestFocus status=cleaned name=vgui::Panel::RequestFocus subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiPanel_RequestFocus(PanelBase* self)
 {
-    ISurface* s = g_pVGuiSurface;
+    ISurface* s = g_pVGuiSurface_14D40B3B0;
     s->SetModalPanel(self->GetVPanel(), true);
 }
 

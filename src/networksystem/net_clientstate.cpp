@@ -391,7 +391,7 @@ extern "C" IStringTableRaw* g_pUserInfoTable;
 extern "C" IStringTableContainerRaw* g_pServerStringTables;
 extern "C" int32 g_nPartyActive;
 extern "C" bool  g_bPartyConnected;
-extern "C" uint8 g_PartyState[0x200];
+extern "C" uint8 g_PartyState_1418604C0[0x200];
 extern "C" uint8 g_ClientStateEntityMgr[64];
 extern "C" ConVarIntRaw* g_pCvarRingBufSize;
 extern "C" uint8 g_NetRingCS[0x28];
@@ -463,8 +463,8 @@ extern "C" DECOMP_NOINLINE void CL_LeavePartyIfConnected()
 {
     if (g_nPartyActive && g_bPartyConnected)
     {
-        Net_LeaveParty(g_PartyState, 0);
-        *reinterpret_cast<int32*>(g_PartyState) = 0;
+        Net_LeaveParty(g_PartyState_1418604C0, 0);
+        *reinterpret_cast<int32*>(g_PartyState_1418604C0) = 0;
     }
 }
 

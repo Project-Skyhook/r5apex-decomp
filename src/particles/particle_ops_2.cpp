@@ -247,8 +247,8 @@ FORCEINLINE BaseEntity* GetEntityChecked(u32 h)
 } // namespace
 
 extern "C" {
-extern EntityEntry g_EntityList[];          // 0x14241f1a8
-extern GlobalsBase* g_pGlobals;             // 0x14d4ec368
+extern EntityEntry g_EntityList_14241F1A8[];          // 0x14241f1a8
+extern GlobalsBase* g_pServerGlobals_14D4EC368;             // 0x14d4ec368
 extern ParticleQuery* g_pParticleQuery;     // 0x14d4ec378
 extern s16 g_spawnTempId;                   // 0x141725748
 extern ItemTableEntry* g_pItemTable;        // 0x142391238
@@ -316,7 +316,7 @@ static FORCEINLINE BaseEntity* EHandleGet(u32 h)
 {
     if (h != 0xffffffffu)
     {
-        EntityEntry* e = &g_EntityList[h & 0xffffu];
+        EntityEntry* e = &g_EntityList_14241F1A8[h & 0xffffu];
         u32 ser = h >> 16;
         if (e->serial == ser)
         {
@@ -362,13 +362,13 @@ extern "C" DECOMP_NOINLINE BaseEntity* Particle_CreateAtOrigin_ag(s32 particleIn
 
     if (ent->m_particleIndex != particleIndex)
     {
-        MarkDirty(ent, g_pGlobals);
+        MarkDirty(ent, g_pServerGlobals_14D4EC368);
         ent->m_particleIndex = particleIndex;
     }
 
     if (ent->m_controlPtType != 2)
     {
-        MarkDirty(ent, g_pGlobals);
+        MarkDirty(ent, g_pServerGlobals_14D4EC368);
         ent->m_controlPtType = 2;
     }
 
@@ -718,7 +718,7 @@ struct ScriptDmgObj
 extern "C" {
 __declspec(dllimport) u32 __stdcall GetCurrentThreadId(void);
 
-extern GlobalsBase* g_pGlobals;         // 0x14d4ec368
+extern GlobalsBase* g_pServerGlobals_14D4EC368;         // 0x14d4ec368
 extern IModelInfo*  g_pModelInfo;       // 0x14d4ec360
 extern SQVM*        g_pServerVM;        // 0x14d4ea680
 extern SQVM*        g_pClientVM;        // 0x14d4d9700
@@ -797,16 +797,16 @@ extern "C" DECOMP_NOINLINE bool Entity_SetModelIndex_ag(BaseEntity* self, s32 id
         if (self->modelIndex != static_cast<s16>(idx))
         {
             if (self->edict != -1)
-                _InterlockedOr16(&g_pGlobals->dirty->flags[self->edict], 0x200);
+                _InterlockedOr16(&g_pServerGlobals_14D4EC368->dirty->flags[self->edict], 0x200);
             self->modelIndex = static_cast<s16>(idx);
         }
 
         if (self->edict != -1)
         {
             if (idx > 0)
-                _InterlockedOr16(&g_pGlobals->dirty->flags[self->edict], 0x80);
+                _InterlockedOr16(&g_pServerGlobals_14D4EC368->dirty->flags[self->edict], 0x80);
             else
-                _InterlockedAnd16(&g_pGlobals->dirty->flags[self->edict], static_cast<short>(0xff7f));
+                _InterlockedAnd16(&g_pServerGlobals_14D4EC368->dirty->flags[self->edict], static_cast<short>(0xff7f));
             sub_140d649b0(self);
         }
 
@@ -966,7 +966,7 @@ struct Vec3
 } // namespace
 
 extern "C" {
-extern EntityEntry   g_EntityList[];  // 0x14241f1a8
+extern EntityEntry   g_EntityList_14241F1A8[];  // 0x14241f1a8
 extern GlobalsEdict* g_pGlobalsEdict; // 0x14d4ec368
 
 s32  __fastcall SQVM_RaiseError(SQVM* v, const char* fmt, ...);                 // 0x1410833a0
@@ -1002,7 +1002,7 @@ static FORCEINLINE BaseEnt* GetEnt(u32 h)
 {
     if (h == 0xffffffffu)
         return nullptr;
-    EntityEntry* e = &g_EntityList[static_cast<u16>(h)];
+    EntityEntry* e = &g_EntityList_14241F1A8[static_cast<u16>(h)];
     if (e->serial != (h >> 16))
         return nullptr;
     return reinterpret_cast<BaseEnt*>(e->ent);
@@ -1326,7 +1326,7 @@ struct DamageInfo
 } // namespace
 
 extern "C" {
-extern EntityEntry      g_EntityList[];     // 0x14241f1a8
+extern EntityEntry      g_EntityList_14241F1A8[];     // 0x14241f1a8
 extern GlobalsEdict*    g_pGlobalsEdict;    // 0x14d4ec368
 extern IModelInfo*      g_pModelInfo;       // 0x14d4ec360
 extern AISettingsEntry* g_aiSettingsTable;  // 0x165e4b850
@@ -1349,7 +1349,7 @@ static FORCEINLINE BaseEnt* GetEnt(u32 h)
 {
     if (h == 0xffffffffu)
         return nullptr;
-    EntityEntry* e = &g_EntityList[static_cast<u16>(h)];
+    EntityEntry* e = &g_EntityList_14241F1A8[static_cast<u16>(h)];
     if (e->serial != (h >> 16))
         return nullptr;
     return reinterpret_cast<BaseEnt*>(e->ent);
@@ -1420,7 +1420,7 @@ extern "C" DECOMP_NOINLINE void Entity_SelectWeaponSeq_ag(BaseEnt* self, void* m
         return;
 
     u32 hw = self->hWeapon;
-    BaseEnt* weap = (hw != 0xffffffffu && g_EntityList[static_cast<u16>(hw)].serial == (hw >> 16)) ? reinterpret_cast<BaseEnt*>(g_EntityList[static_cast<u16>(hw)].ent) : nullptr;
+    BaseEnt* weap = (hw != 0xffffffffu && g_EntityList_14241F1A8[static_cast<u16>(hw)].serial == (hw >> 16)) ? reinterpret_cast<BaseEnt*>(g_EntityList_14241F1A8[static_cast<u16>(hw)].ent) : nullptr;
     s32 act;
     if (player->b5a61)
     {

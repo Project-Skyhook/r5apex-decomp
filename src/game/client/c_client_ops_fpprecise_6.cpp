@@ -328,7 +328,7 @@ static inline float MinFloat(float a, float b)
 }
 
 extern "C" {
-extern GlobalVarsBase* g_pGlobals;
+extern GlobalVarsBase* g_pClientGlobals_14171F448;
 extern ConVar* g_pConVarScale_1422DECD8;
 extern ConVar* g_pConVarTicks_1422D8F58;
 extern float g_flTimeStart_165710400;
@@ -351,7 +351,7 @@ extern void __cdecl Fn_1407D7E40(void* pSelf, int nDirtyFlags);
 // @decomp va=0x140737840 symbol=FrameStep_ComputeClamped_140737840 status=cleaned name=sub_140737840 subsys=client_entities
 float __cdecl FrameStep_ComputeClamped_140737840()
 {
-    float flBase = g_pConVarScale_1422DECD8->m_fValue * g_pGlobals->absframe;
+    float flBase = g_pConVarScale_1422DECD8->m_fValue * g_pClientGlobals_14171F448->absframe;
     int nTicks = g_pConVarTicks_1422D8F58->m_nValue;
     if (nTicks)
     {

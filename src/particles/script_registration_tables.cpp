@@ -14,43 +14,7 @@ namespace detail_reg_clean
 namespace W10RegClean
 {
 
-struct ParamVec
-{
-    int* m_pMemory;
-    s64  m_nCapacity;
-    s64  m_nGrowSize;
-    s32  m_Size;
-    s32  m_pad;
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-
-    FORCEINLINE ScriptFuncBinding() : m_pszFunction(nullptr), m_pszDescription(nullptr),
-        m_pszReturnType(nullptr), m_pszArgTypes(nullptr), m_b28(1), m_bIsStatic(0),
-        m_nFlags(0), m_pParamTypes(nullptr), m_nParamCount(0), m_nReturnType(0x21)
-    {
-        m_ParamVec.m_pMemory = nullptr;
-        m_ParamVec.m_nCapacity = 0;
-        m_ParamVec.m_nGrowSize = 0;
-        m_ParamVec.m_Size = 0;
-    }
-    ~ScriptFuncBinding();
-};
+using ScriptFuncBinding = ScriptRegistration::InitializedBinding;
 
 struct CSquirrelVM;
 
@@ -60,7 +24,6 @@ using namespace W10RegClean;
 
 extern "C"
 {
-    void w10_reg_func(CSquirrelVM* vm, ScriptFuncBinding* b, u32 r8, bool bServerOnly, bool bFlag);
     void w10_ad_140841ff0();
     void w10_ad_140847750();
     void w10_ad_140bc29f0();
@@ -103,7 +66,7 @@ extern "C" DECOMP_NOINLINE void RegisterInstallStateScriptFunctions(CSquirrelVM*
         s_bind_0.m_pszArgTypes = "";
         s_bind_0.m_nFlags = 0;
         s_bind_0.m_pAdapter = (void*)&w10_ad_140bc7500;
-        w10_reg_func(vm, &s_bind_0, 0, false, false);
+        Register_141058EA0(vm, &s_bind_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -119,7 +82,7 @@ extern "C" DECOMP_NOINLINE void RegisterInstallStateScriptFunctions(CSquirrelVM*
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 6;
         s_bind_1.m_pAdapter = (void*)&w10_ad_140bc74a0;
-        w10_reg_func(vm, &s_bind_1, 0, false, false);
+        Register_141058EA0(vm, &s_bind_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_2;
@@ -135,7 +98,7 @@ extern "C" DECOMP_NOINLINE void RegisterInstallStateScriptFunctions(CSquirrelVM*
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_nReturnType = 1;
         s_bind_2.m_pAdapter = (void*)&w10_ad_140bc7400;
-        w10_reg_func(vm, &s_bind_2, 0, false, false);
+        Register_141058EA0(vm, &s_bind_2, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_3;
@@ -151,7 +114,7 @@ extern "C" DECOMP_NOINLINE void RegisterInstallStateScriptFunctions(CSquirrelVM*
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 6;
         s_bind_3.m_pAdapter = (void*)&w10_ad_140847750;
-        w10_reg_func(vm, &s_bind_3, 0, false, false);
+        Register_141058EA0(vm, &s_bind_3, 0, false, false);
     }
 }
 
@@ -168,7 +131,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_0.m_pszScriptName = "GetDataTable";
         s_bind_0.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatable )";
         s_bind_0.m_pAdapter = (void*)&w10_ad_140841ff0;
-        w10_reg_func(vm, &s_bind_0, 0, true, false);
+        Register_141058EA0(vm, &s_bind_0, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -180,7 +143,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_1.m_pszScriptName = "GetDataTableColumnByName";
         s_bind_1.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableColumnByName )";
         s_bind_1.m_pAdapter = (void*)&w10_ad_140bc29f0;
-        w10_reg_func(vm, &s_bind_1, 0, true, false);
+        Register_141058EA0(vm, &s_bind_1, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_2;
@@ -192,7 +155,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_2.m_pszScriptName = "GetDatatableRowCount";
         s_bind_2.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowCount )";
         s_bind_2.m_pAdapter = (void*)&w10_ad_140bc2a30;
-        w10_reg_func(vm, &s_bind_2, 0, true, false);
+        Register_141058EA0(vm, &s_bind_2, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_3;
@@ -204,7 +167,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_3.m_pszScriptName = "GetDataTableBool";
         s_bind_3.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableBool )";
         s_bind_3.m_pAdapter = (void*)&w10_ad_140bc2a90;
-        w10_reg_func(vm, &s_bind_3, 0, true, false);
+        Register_141058EA0(vm, &s_bind_3, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_4;
@@ -216,7 +179,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_4.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableInt )";
         s_bind_4.m_nFlags = 0;
         s_bind_4.m_pAdapter = (void*)&w10_ad_140bc2af0;
-        w10_reg_func(vm, &s_bind_4, 0, true, false);
+        Register_141058EA0(vm, &s_bind_4, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_5;
@@ -228,7 +191,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_5.m_pszScriptName = "GetDataTableFloat";
         s_bind_5.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableFloat )";
         s_bind_5.m_pAdapter = (void*)&w10_ad_140bc2b60;
-        w10_reg_func(vm, &s_bind_5, 0, true, false);
+        Register_141058EA0(vm, &s_bind_5, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_6;
@@ -240,7 +203,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_6.m_pszScriptName = "GetDataTableVector";
         s_bind_6.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableVector )";
         s_bind_6.m_pAdapter = (void*)&w10_ad_140bc2bc0;
-        w10_reg_func(vm, &s_bind_6, 0, true, false);
+        Register_141058EA0(vm, &s_bind_6, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_7;
@@ -252,7 +215,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_7.m_pszScriptName = "GetDataTableString";
         s_bind_7.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableString )";
         s_bind_7.m_pAdapter = (void*)&w10_ad_140bc2c20;
-        w10_reg_func(vm, &s_bind_7, 0, true, false);
+        Register_141058EA0(vm, &s_bind_7, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_8;
@@ -264,7 +227,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_8.m_pszScriptName = "GetDataTableAsset";
         s_bind_8.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableAsset )";
         s_bind_8.m_pAdapter = (void*)&w10_ad_140bc2c80;
-        w10_reg_func(vm, &s_bind_8, 0, true, false);
+        Register_141058EA0(vm, &s_bind_8, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_9;
@@ -276,7 +239,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_9.m_pszScriptName = "GetDataTableRowMatchingBoolValue";
         s_bind_9.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowMatchingBoolValue )";
         s_bind_9.m_pAdapter = (void*)&w10_ad_140bc2ce0;
-        w10_reg_func(vm, &s_bind_9, 0, true, false);
+        Register_141058EA0(vm, &s_bind_9, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_10;
@@ -288,7 +251,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_10.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowMatchingIntValue )";
         s_bind_10.m_nFlags = 0;
         s_bind_10.m_pAdapter = (void*)&w10_ad_140bc2de0;
-        w10_reg_func(vm, &s_bind_10, 0, true, false);
+        Register_141058EA0(vm, &s_bind_10, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_11;
@@ -300,7 +263,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_11.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowLessThanOrEqualToIntValue )";
         s_bind_11.m_nFlags = 0;
         s_bind_11.m_pAdapter = (void*)&w10_ad_140bc2ef0;
-        w10_reg_func(vm, &s_bind_11, 0, true, false);
+        Register_141058EA0(vm, &s_bind_11, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_12;
@@ -312,7 +275,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_12.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowGreaterThanOrEqualToIntValue )";
         s_bind_12.m_nFlags = 0;
         s_bind_12.m_pAdapter = (void*)&w10_ad_140bc3000;
-        w10_reg_func(vm, &s_bind_12, 0, true, false);
+        Register_141058EA0(vm, &s_bind_12, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_13;
@@ -324,7 +287,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_13.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowMatchingFloatValue )";
         s_bind_13.m_nFlags = 0;
         s_bind_13.m_pAdapter = (void*)&w10_ad_140bc3110;
-        w10_reg_func(vm, &s_bind_13, 0, true, false);
+        Register_141058EA0(vm, &s_bind_13, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_14;
@@ -336,7 +299,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_14.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowLessThanOrEqualToFloatValue )";
         s_bind_14.m_nFlags = 0;
         s_bind_14.m_pAdapter = (void*)&w10_ad_140bc3230;
-        w10_reg_func(vm, &s_bind_14, 0, true, false);
+        Register_141058EA0(vm, &s_bind_14, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_15;
@@ -348,7 +311,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_15.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowGreaterThanOrEqualToFloatValue )";
         s_bind_15.m_nFlags = 0;
         s_bind_15.m_pAdapter = (void*)&w10_ad_140bc3340;
-        w10_reg_func(vm, &s_bind_15, 0, true, false);
+        Register_141058EA0(vm, &s_bind_15, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_16;
@@ -360,7 +323,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_16.m_pszScriptName = "GetDataTableRowMatchingVectorValue";
         s_bind_16.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowMatchingVectorValue )";
         s_bind_16.m_pAdapter = (void*)&w10_ad_140bc3450;
-        w10_reg_func(vm, &s_bind_16, 0, true, false);
+        Register_141058EA0(vm, &s_bind_16, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_17;
@@ -372,7 +335,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_17.m_pszScriptName = "GetDataTableRowMatchingStringValue";
         s_bind_17.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowMatchingStringValue )";
         s_bind_17.m_pAdapter = (void*)&w10_ad_140bc3570;
-        w10_reg_func(vm, &s_bind_17, 0, true, false);
+        Register_141058EA0(vm, &s_bind_17, 0, true, false);
     }
     {
         static ScriptFuncBinding s_bind_18;
@@ -384,7 +347,7 @@ extern "C" DECOMP_NOINLINE void RegisterDataTableScriptFunctions(CSquirrelVM* vm
         s_bind_18.m_pszScriptName = "GetDataTableRowMatchingAssetValue";
         s_bind_18.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowMatchingAssetValue )";
         s_bind_18.m_pAdapter = (void*)&w10_ad_140bc3640;
-        w10_reg_func(vm, &s_bind_18, 0, true, false);
+        Register_141058EA0(vm, &s_bind_18, 0, true, false);
     }
 }
 } // namespace detail_reg_clean
@@ -395,46 +358,9 @@ namespace detail_reg_dyn
 namespace W10RegDyn
 {
 
-struct ParamVec
+struct alignas(16) ScriptFuncBinding : ScriptRegistration::StaticBinding
 {
-    int* m_pMemory;
-    s64  m_nCapacity;
-    s64  m_nGrowSize;
-    s32  m_Size;
-    s32  m_pad;
-
-    FORCEINLINE void SetCount(int n) { m_nGrowSize = 1; Reserve(n); }
-    void Reserve(int n);
-    void Grow(s64 num);
-    FORCEINLINE void AddToTail(int v)
-    {
-        int elem = m_Size;
-        s64 num = (s64)(elem + 1) - m_nCapacity;
-        if (num > 0) Grow(num);
-        m_Size++;
-        m_pMemory[elem] = v;
-    }
-};
-
-struct alignas(16) ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-
     ScriptFuncBinding();
-    ~ScriptFuncBinding();
 };
 
 struct CSquirrelVM;
@@ -446,7 +372,6 @@ using namespace W10RegDyn;
 extern "C"
 {
     extern CSquirrelVM* g_pScriptVM_14D4EA680;
-    void w10a_reg_func(CSquirrelVM* vm, ScriptFuncBinding* b, u32 r8, bool bServerOnly, bool bFlag);
     void w10a_call_140bb6af0(CSquirrelVM* vm);
     void w10a_ad_1_140bc76f0();
     void w10a_ad_2_140bc7670();
@@ -456,13 +381,10 @@ extern "C"
     void w10a_ad_6_140bc7560();
 }
 
-void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
-void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
-
 ScriptFuncBinding::ScriptFuncBinding()
 {
-    _mm_store_si128(reinterpret_cast<__m128i*>(&m_ParamVec.m_pMemory), _mm_setzero_si128());
-    m_ParamVec.m_nGrowSize = 0;
+    _mm_store_si128(reinterpret_cast<__m128i*>(&m_ParamVec.m_Memory.m_pMemory), _mm_setzero_si128());
+    m_ParamVec.m_Memory.m_nGrowSize = 0;
     m_ParamVec.m_Size = 0;
     _mm_store_si128(reinterpret_cast<__m128i*>(&m_pszDescription), _mm_setzero_si128());
     m_pszFunction = nullptr;
@@ -492,11 +414,11 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistOverrideScriptFunctions()
         s_bind_0.m_pszReturnType = nullptr;
         s_bind_0.m_pszArgTypes = nullptr;
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_ParamVec.SetCount(2);
-        s_bind_0.m_ParamVec.AddToTail(34);
-        s_bind_0.m_ParamVec.AddToTail(34);
+        s_bind_0.m_ParamVec.ReserveParameters(2);
+        s_bind_0.m_ParamVec.AddParameter(34);
+        s_bind_0.m_ParamVec.AddParameter(34);
         s_bind_0.m_pAdapter = (void*)&w10a_ad_1_140bc76f0;
-        w10a_reg_func(pVM, &s_bind_0, 0, false, false);
+        Register_141058EA0(pVM, &s_bind_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_1;
@@ -512,7 +434,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistOverrideScriptFunctions()
         s_bind_1.m_pszReturnType = nullptr;
         s_bind_1.m_pszArgTypes = nullptr;
         s_bind_1.m_nFlags = 0;
-        w10a_reg_func(pVM, &s_bind_1, 0, false, false);
+        Register_141058EA0(pVM, &s_bind_1, 0, false, false);
     }
     ScriptNative::RegisterConstant(pVM, "MATCHVISIBILITY_PRIVATE", 2);
     ScriptNative::RegisterConstant(pVM, "MATCHVISIBILITY_LOCKED", 1);
@@ -537,7 +459,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlayerLookupScriptFunctions()
         s_bind_2.m_pszArgTypes = nullptr;
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_nReturnType = 34;
-        w10a_reg_func(pVM, &s_bind_2, 0, false, false);
+        Register_141058EA0(pVM, &s_bind_2, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_3;
@@ -552,10 +474,10 @@ extern "C" DECOMP_NOINLINE void RegisterPlayerLookupScriptFunctions()
         s_bind_3.m_pszArgTypes = nullptr;
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 13;
-        s_bind_3.m_ParamVec.SetCount(1);
-        s_bind_3.m_ParamVec.AddToTail(5);
+        s_bind_3.m_ParamVec.ReserveParameters(1);
+        s_bind_3.m_ParamVec.AddParameter(5);
         s_bind_3.m_pAdapter = (void*)&w10a_ad_4_140bc7300;
-        w10a_reg_func(pVM, &s_bind_3, 0, false, false);
+        Register_141058EA0(pVM, &s_bind_3, 0, false, false);
     }
 }
 } // namespace detail_reg_dyn
@@ -566,60 +488,11 @@ namespace detail_reg_fx
 namespace W10RegFx
 {
 
-struct ParamVec
-{
-    int* m_pMemory;
-    s64  m_nCapacity;
-    s64  m_nGrowSize;
-    s32  m_Size;
-    s32  m_pad;
-
-    FORCEINLINE void SetCount(int n) { m_nGrowSize = 1; Reserve(n); }
-    void Reserve(int n);
-    void Grow(s64 num);
-    FORCEINLINE void AddToTail(int v)
-    {
-        s64 elem = m_Size;
-        s64 num = (s64)(m_Size + 1) - m_nCapacity;
-        if (num > 0) Grow(num);
-        m_Size++;
-        m_pMemory[elem] = v;
-    }
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-
-    FORCEINLINE ScriptFuncBinding() : m_pszFunction(nullptr), m_pszDescription(nullptr),
-        m_pszReturnType(nullptr), m_pszArgTypes(nullptr), m_b28(1), m_bIsStatic(0),
-        m_nFlags(0), m_pParamTypes(nullptr), m_nParamCount(0), m_nReturnType(0x21)
-    {
-        m_ParamVec.m_pMemory = nullptr;
-        m_ParamVec.m_nCapacity = 0;
-        m_ParamVec.m_nGrowSize = 0;
-        m_ParamVec.m_Size = 0;
-    }
-    ~ScriptFuncBinding();
-};
+using ScriptFuncBinding = ScriptRegistration::InitializedBinding;
 
 struct alignas(16) ScriptFuncBindingDyn : ScriptFuncBinding
 {
     ScriptFuncBindingDyn();
-    ~ScriptFuncBindingDyn();
 };
 
 struct CSquirrelVM
@@ -634,7 +507,7 @@ using namespace W10RegFx;
 
 extern "C"
 {
-    void w10m_utlmem_init(ParamVec* v, int nGrow, s64 nInit);
+    void w10m_utlmem_init(ScriptRegistration::ParamVec* v, int nGrow, s64 nInit);
     void w10m_call_1407fbdf0(void* sqvm);
     void w10m_ad_10_140bc90a0();
     void w10m_ad_11_140bc8fe0();
@@ -657,9 +530,6 @@ extern "C"
     void w10m_ad_8_140bc92a0();
     void w10m_ad_9_140bc91c0();
 }
-
-void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
-void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
 
 ScriptFuncBindingDyn::ScriptFuncBindingDyn()
 {
@@ -691,8 +561,8 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_0.m_pszReturnType = "int";
         s_bind_0.m_pszArgTypes = "asset";
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_ParamVec.SetCount(1);
-        s_bind_0.m_ParamVec.AddToTail(34);
+        s_bind_0.m_ParamVec.ReserveParameters(1);
+        s_bind_0.m_ParamVec.AddParameter(34);
         s_bind_0.m_pAdapter = (void*)&w10m_ad_1_140bc96e0;
         Register_141058EA0(vm, &s_bind_0, 0, false, false);
     }
@@ -709,8 +579,8 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_1.m_pszArgTypes = "asset";
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 5;
-        s_bind_1.m_ParamVec.SetCount(1);
-        s_bind_1.m_ParamVec.AddToTail(34);
+        s_bind_1.m_ParamVec.ReserveParameters(1);
+        s_bind_1.m_ParamVec.AddParameter(34);
         s_bind_1.m_pAdapter = (void*)&w10m_ad_2_140bc9620;
         Register_141058EA0(vm, &s_bind_1, 0, false, false);
     }
@@ -727,8 +597,8 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_2.m_pszArgTypes = "int";
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_nReturnType = 34;
-        s_bind_2.m_ParamVec.SetCount(1);
-        s_bind_2.m_ParamVec.AddToTail(5);
+        s_bind_2.m_ParamVec.ReserveParameters(1);
+        s_bind_2.m_ParamVec.AddParameter(5);
         s_bind_2.m_pAdapter = (void*)&w10m_ad_3_140bc9580;
         Register_141058EA0(vm, &s_bind_2, 0, false, false);
     }
@@ -746,10 +616,10 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_3.m_pszReturnType = nullptr;
         s_bind_3.m_pszArgTypes = nullptr;
         s_bind_3.m_nFlags = 0;
-        s_bind_3.m_ParamVec.SetCount(3);
-        s_bind_3.m_ParamVec.AddToTail(5);
-        s_bind_3.m_ParamVec.AddToTail(3);
-        s_bind_3.m_ParamVec.AddToTail(3);
+        s_bind_3.m_ParamVec.ReserveParameters(3);
+        s_bind_3.m_ParamVec.AddParameter(5);
+        s_bind_3.m_ParamVec.AddParameter(3);
+        s_bind_3.m_ParamVec.AddParameter(3);
         s_bind_3.m_pAdapter = (void*)&w10m_ad_4_140bc9520;
         Register_141058EA0(vm, &s_bind_3, 0, false, false);
     }
@@ -766,11 +636,11 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_4.m_pszReturnType = nullptr;
         s_bind_4.m_pszArgTypes = nullptr;
         s_bind_4.m_nFlags = 0;
-        s_bind_4.m_ParamVec.SetCount(4);
-        s_bind_4.m_ParamVec.AddToTail(5);
-        s_bind_4.m_ParamVec.AddToTail(3);
-        s_bind_4.m_ParamVec.AddToTail(3);
-        s_bind_4.m_ParamVec.AddToTail(3);
+        s_bind_4.m_ParamVec.ReserveParameters(4);
+        s_bind_4.m_ParamVec.AddParameter(5);
+        s_bind_4.m_ParamVec.AddParameter(3);
+        s_bind_4.m_ParamVec.AddParameter(3);
+        s_bind_4.m_ParamVec.AddParameter(3);
         s_bind_4.m_pAdapter = (void*)&w10m_ad_5_140bc94c0;
         Register_141058EA0(vm, &s_bind_4, 0, false, false);
     }
@@ -787,10 +657,10 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_5.m_pszArgTypes = nullptr;
         s_bind_5.m_nFlags = 0;
         s_bind_5.m_nReturnType = 13;
-        s_bind_5.m_ParamVec.SetCount(3);
-        s_bind_5.m_ParamVec.AddToTail(5);
-        s_bind_5.m_ParamVec.AddToTail(3);
-        s_bind_5.m_ParamVec.AddToTail(3);
+        s_bind_5.m_ParamVec.ReserveParameters(3);
+        s_bind_5.m_ParamVec.AddParameter(5);
+        s_bind_5.m_ParamVec.AddParameter(3);
+        s_bind_5.m_ParamVec.AddParameter(3);
         s_bind_5.m_pAdapter = (void*)&w10m_ad_6_140bc9450;
         Register_141058EA0(vm, &s_bind_5, 0, false, false);
     }
@@ -807,11 +677,11 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_6.m_pszReturnType = nullptr;
         s_bind_6.m_pszArgTypes = nullptr;
         s_bind_6.m_nFlags = 0;
-        s_bind_6.m_ParamVec.SetCount(4);
-        s_bind_6.m_ParamVec.AddToTail(13);
-        s_bind_6.m_ParamVec.AddToTail(5);
-        s_bind_6.m_ParamVec.AddToTail(5);
-        s_bind_6.m_ParamVec.AddToTail(5);
+        s_bind_6.m_ParamVec.ReserveParameters(4);
+        s_bind_6.m_ParamVec.AddParameter(13);
+        s_bind_6.m_ParamVec.AddParameter(5);
+        s_bind_6.m_ParamVec.AddParameter(5);
+        s_bind_6.m_ParamVec.AddParameter(5);
         s_bind_6.m_pAdapter = (void*)&w10m_ad_7_140bc9390;
         Register_141058EA0(vm, &s_bind_6, 0, false, false);
     }
@@ -828,13 +698,13 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_7.m_pszReturnType = nullptr;
         s_bind_7.m_pszArgTypes = nullptr;
         s_bind_7.m_nFlags = 0;
-        s_bind_7.m_ParamVec.SetCount(6);
-        s_bind_7.m_ParamVec.AddToTail(13);
-        s_bind_7.m_ParamVec.AddToTail(5);
-        s_bind_7.m_ParamVec.AddToTail(5);
-        s_bind_7.m_ParamVec.AddToTail(5);
-        s_bind_7.m_ParamVec.AddToTail(5);
-        s_bind_7.m_ParamVec.AddToTail(5);
+        s_bind_7.m_ParamVec.ReserveParameters(6);
+        s_bind_7.m_ParamVec.AddParameter(13);
+        s_bind_7.m_ParamVec.AddParameter(5);
+        s_bind_7.m_ParamVec.AddParameter(5);
+        s_bind_7.m_ParamVec.AddParameter(5);
+        s_bind_7.m_ParamVec.AddParameter(5);
+        s_bind_7.m_ParamVec.AddParameter(5);
         s_bind_7.m_pAdapter = (void*)&w10m_ad_8_140bc92a0;
         Register_141058EA0(vm, &s_bind_7, 0, false, false);
     }
@@ -851,13 +721,13 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_8.m_pszReturnType = nullptr;
         s_bind_8.m_pszArgTypes = nullptr;
         s_bind_8.m_nFlags = 0;
-        s_bind_8.m_ParamVec.SetCount(6);
-        s_bind_8.m_ParamVec.AddToTail(13);
-        s_bind_8.m_ParamVec.AddToTail(5);
-        s_bind_8.m_ParamVec.AddToTail(5);
-        s_bind_8.m_ParamVec.AddToTail(5);
-        s_bind_8.m_ParamVec.AddToTail(3);
-        s_bind_8.m_ParamVec.AddToTail(3);
+        s_bind_8.m_ParamVec.ReserveParameters(6);
+        s_bind_8.m_ParamVec.AddParameter(13);
+        s_bind_8.m_ParamVec.AddParameter(5);
+        s_bind_8.m_ParamVec.AddParameter(5);
+        s_bind_8.m_ParamVec.AddParameter(5);
+        s_bind_8.m_ParamVec.AddParameter(3);
+        s_bind_8.m_ParamVec.AddParameter(3);
         s_bind_8.m_pAdapter = (void*)&w10m_ad_9_140bc91c0;
         Register_141058EA0(vm, &s_bind_8, 0, false, false);
     }
@@ -874,15 +744,15 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_9.m_pszReturnType = nullptr;
         s_bind_9.m_pszArgTypes = nullptr;
         s_bind_9.m_nFlags = 0;
-        s_bind_9.m_ParamVec.SetCount(8);
-        s_bind_9.m_ParamVec.AddToTail(13);
-        s_bind_9.m_ParamVec.AddToTail(5);
-        s_bind_9.m_ParamVec.AddToTail(5);
-        s_bind_9.m_ParamVec.AddToTail(5);
-        s_bind_9.m_ParamVec.AddToTail(3);
-        s_bind_9.m_ParamVec.AddToTail(3);
-        s_bind_9.m_ParamVec.AddToTail(5);
-        s_bind_9.m_ParamVec.AddToTail(5);
+        s_bind_9.m_ParamVec.ReserveParameters(8);
+        s_bind_9.m_ParamVec.AddParameter(13);
+        s_bind_9.m_ParamVec.AddParameter(5);
+        s_bind_9.m_ParamVec.AddParameter(5);
+        s_bind_9.m_ParamVec.AddParameter(5);
+        s_bind_9.m_ParamVec.AddParameter(3);
+        s_bind_9.m_ParamVec.AddParameter(3);
+        s_bind_9.m_ParamVec.AddParameter(5);
+        s_bind_9.m_ParamVec.AddParameter(5);
         s_bind_9.m_pAdapter = (void*)&w10m_ad_10_140bc90a0;
         Register_141058EA0(vm, &s_bind_9, 0, false, false);
     }
@@ -899,11 +769,11 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_10.m_pszArgTypes = nullptr;
         s_bind_10.m_nFlags = 0;
         s_bind_10.m_nReturnType = 13;
-        s_bind_10.m_ParamVec.SetCount(4);
-        s_bind_10.m_ParamVec.AddToTail(13);
-        s_bind_10.m_ParamVec.AddToTail(5);
-        s_bind_10.m_ParamVec.AddToTail(5);
-        s_bind_10.m_ParamVec.AddToTail(5);
+        s_bind_10.m_ParamVec.ReserveParameters(4);
+        s_bind_10.m_ParamVec.AddParameter(13);
+        s_bind_10.m_ParamVec.AddParameter(5);
+        s_bind_10.m_ParamVec.AddParameter(5);
+        s_bind_10.m_ParamVec.AddParameter(5);
         s_bind_10.m_pAdapter = (void*)&w10m_ad_11_140bc8fe0;
         Register_141058EA0(vm, &s_bind_10, 0, false, false);
     }
@@ -920,13 +790,13 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_11.m_pszArgTypes = nullptr;
         s_bind_11.m_nFlags = 0;
         s_bind_11.m_nReturnType = 13;
-        s_bind_11.m_ParamVec.SetCount(6);
-        s_bind_11.m_ParamVec.AddToTail(13);
-        s_bind_11.m_ParamVec.AddToTail(5);
-        s_bind_11.m_ParamVec.AddToTail(5);
-        s_bind_11.m_ParamVec.AddToTail(5);
-        s_bind_11.m_ParamVec.AddToTail(3);
-        s_bind_11.m_ParamVec.AddToTail(3);
+        s_bind_11.m_ParamVec.ReserveParameters(6);
+        s_bind_11.m_ParamVec.AddParameter(13);
+        s_bind_11.m_ParamVec.AddParameter(5);
+        s_bind_11.m_ParamVec.AddParameter(5);
+        s_bind_11.m_ParamVec.AddParameter(5);
+        s_bind_11.m_ParamVec.AddParameter(3);
+        s_bind_11.m_ParamVec.AddParameter(3);
         s_bind_11.m_pAdapter = (void*)&w10m_ad_12_140bc8ef0;
         Register_141058EA0(vm, &s_bind_11, 0, false, false);
     }
@@ -943,8 +813,8 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_12.m_pszReturnType = nullptr;
         s_bind_12.m_pszArgTypes = nullptr;
         s_bind_12.m_nFlags = 0;
-        s_bind_12.m_ParamVec.SetCount(1);
-        s_bind_12.m_ParamVec.AddToTail(13);
+        s_bind_12.m_ParamVec.ReserveParameters(1);
+        s_bind_12.m_ParamVec.AddParameter(13);
         s_bind_12.m_pAdapter = (void*)&w10m_ad_13_140bc8e50;
         Register_141058EA0(vm, &s_bind_12, 0, false, false);
     }
@@ -961,8 +831,8 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_13.m_pszReturnType = nullptr;
         s_bind_13.m_pszArgTypes = nullptr;
         s_bind_13.m_nFlags = 0;
-        s_bind_13.m_ParamVec.SetCount(1);
-        s_bind_13.m_ParamVec.AddToTail(13);
+        s_bind_13.m_ParamVec.ReserveParameters(1);
+        s_bind_13.m_ParamVec.AddParameter(13);
         s_bind_13.m_pAdapter = (void*)&w10m_ad_14_140bc8db0;
         Register_141058EA0(vm, &s_bind_13, 0, false, false);
     }
@@ -979,8 +849,8 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_14.m_pszReturnType = nullptr;
         s_bind_14.m_pszArgTypes = nullptr;
         s_bind_14.m_nFlags = 0;
-        s_bind_14.m_ParamVec.SetCount(1);
-        s_bind_14.m_ParamVec.AddToTail(13);
+        s_bind_14.m_ParamVec.ReserveParameters(1);
+        s_bind_14.m_ParamVec.AddParameter(13);
         s_bind_14.m_pAdapter = (void*)&w10m_ad_15_140bc8d10;
         Register_141058EA0(vm, &s_bind_14, 0, false, false);
     }
@@ -997,10 +867,10 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_15.m_pszReturnType = nullptr;
         s_bind_15.m_pszArgTypes = nullptr;
         s_bind_15.m_nFlags = 0;
-        s_bind_15.m_ParamVec.SetCount(3);
-        s_bind_15.m_ParamVec.AddToTail(13);
-        s_bind_15.m_ParamVec.AddToTail(5);
-        s_bind_15.m_ParamVec.AddToTail(3);
+        s_bind_15.m_ParamVec.ReserveParameters(3);
+        s_bind_15.m_ParamVec.AddParameter(13);
+        s_bind_15.m_ParamVec.AddParameter(5);
+        s_bind_15.m_ParamVec.AddParameter(3);
         s_bind_15.m_pAdapter = (void*)&w10m_ad_16_140bc8c90;
         Register_141058EA0(vm, &s_bind_15, 0, false, false);
     }
@@ -1017,10 +887,10 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_16.m_pszReturnType = nullptr;
         s_bind_16.m_pszArgTypes = nullptr;
         s_bind_16.m_nFlags = 0;
-        s_bind_16.m_ParamVec.SetCount(3);
-        s_bind_16.m_ParamVec.AddToTail(13);
-        s_bind_16.m_ParamVec.AddToTail(5);
-        s_bind_16.m_ParamVec.AddToTail(3);
+        s_bind_16.m_ParamVec.ReserveParameters(3);
+        s_bind_16.m_ParamVec.AddParameter(13);
+        s_bind_16.m_ParamVec.AddParameter(5);
+        s_bind_16.m_ParamVec.AddParameter(3);
         s_bind_16.m_pAdapter = (void*)&w10m_ad_17_140bc8c10;
         Register_141058EA0(vm, &s_bind_16, 0, false, false);
     }
@@ -1037,10 +907,10 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_17.m_pszReturnType = nullptr;
         s_bind_17.m_pszArgTypes = nullptr;
         s_bind_17.m_nFlags = 0;
-        s_bind_17.m_ParamVec.SetCount(3);
-        s_bind_17.m_ParamVec.AddToTail(13);
-        s_bind_17.m_ParamVec.AddToTail(5);
-        s_bind_17.m_ParamVec.AddToTail(13);
+        s_bind_17.m_ParamVec.ReserveParameters(3);
+        s_bind_17.m_ParamVec.AddParameter(13);
+        s_bind_17.m_ParamVec.AddParameter(5);
+        s_bind_17.m_ParamVec.AddParameter(13);
         s_bind_17.m_pAdapter = (void*)&w10m_ad_18_140bc8b70;
         Register_141058EA0(vm, &s_bind_17, 0, false, false);
     }
@@ -1057,10 +927,10 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_18.m_pszReturnType = nullptr;
         s_bind_18.m_pszArgTypes = nullptr;
         s_bind_18.m_nFlags = 0;
-        s_bind_18.m_ParamVec.SetCount(3);
-        s_bind_18.m_ParamVec.AddToTail(13);
-        s_bind_18.m_ParamVec.AddToTail(5);
-        s_bind_18.m_ParamVec.AddToTail(5);
+        s_bind_18.m_ParamVec.ReserveParameters(3);
+        s_bind_18.m_ParamVec.AddParameter(13);
+        s_bind_18.m_ParamVec.AddParameter(5);
+        s_bind_18.m_ParamVec.AddParameter(5);
         s_bind_18.m_pAdapter = (void*)&w10m_ad_19_140bc8ae0;
         Register_141058EA0(vm, &s_bind_18, 0, false, false);
     }
@@ -1077,12 +947,12 @@ extern "C" DECOMP_NOINLINE void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_bind_19.m_pszReturnType = nullptr;
         s_bind_19.m_pszArgTypes = nullptr;
         s_bind_19.m_nFlags = 0;
-        s_bind_19.m_ParamVec.SetCount(5);
-        s_bind_19.m_ParamVec.AddToTail(13);
-        s_bind_19.m_ParamVec.AddToTail(5);
-        s_bind_19.m_ParamVec.AddToTail(13);
-        s_bind_19.m_ParamVec.AddToTail(5);
-        s_bind_19.m_ParamVec.AddToTail(5);
+        s_bind_19.m_ParamVec.ReserveParameters(5);
+        s_bind_19.m_ParamVec.AddParameter(13);
+        s_bind_19.m_ParamVec.AddParameter(5);
+        s_bind_19.m_ParamVec.AddParameter(13);
+        s_bind_19.m_ParamVec.AddParameter(5);
+        s_bind_19.m_ParamVec.AddParameter(5);
         s_bind_19.m_pAdapter = (void*)&w10m_ad_20_140bc89f0;
         Register_141058EA0(vm, &s_bind_19, 0, false, false);
     }
@@ -1095,60 +965,11 @@ namespace detail_reg_playlist
 namespace W10RegPlaylist
 {
 
-struct ParamVec
-{
-    int* m_pMemory;
-    s64  m_nCapacity;
-    s64  m_nGrowSize;
-    s32  m_Size;
-    s32  m_pad;
-
-    FORCEINLINE void SetCount(int n) { m_nGrowSize = 1; Reserve(n); }
-    void Reserve(int n);
-    void Grow(s64 num);
-    FORCEINLINE void AddToTail(int v)
-    {
-        int elem = m_Size;
-        s64 num = (s64)(elem + 1) - m_nCapacity;
-        if (num > 0) Grow(num);
-        m_Size++;
-        m_pMemory[elem] = v;
-    }
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-
-    FORCEINLINE ScriptFuncBinding() : m_pszFunction(nullptr), m_pszDescription(nullptr),
-        m_pszReturnType(nullptr), m_pszArgTypes(nullptr), m_b28(1), m_bIsStatic(0),
-        m_nFlags(0), m_pParamTypes(nullptr), m_nParamCount(0), m_nReturnType(0x21)
-    {
-        m_ParamVec.m_pMemory = nullptr;
-        m_ParamVec.m_nCapacity = 0;
-        m_ParamVec.m_nGrowSize = 0;
-        m_ParamVec.m_Size = 0;
-    }
-    ~ScriptFuncBinding();
-};
+using ScriptFuncBinding = ScriptRegistration::InitializedBinding;
 
 struct alignas(16) ScriptFuncBindingDyn : ScriptFuncBinding
 {
     ScriptFuncBindingDyn();
-    ~ScriptFuncBindingDyn();
 };
 
 struct CSquirrelVM;
@@ -1159,7 +980,7 @@ using namespace W10RegPlaylist;
 
 extern "C"
 {
-    void w10m_utlmem_init(ParamVec* v, int nGrow, s64 nInit);
+    void w10m_utlmem_init(ScriptRegistration::ParamVec* v, int nGrow, s64 nInit);
     void w10m_ad_10_140bc8370();
     void w10m_ad_11_140bc82d0();
     void w10m_ad_12_140bc8220();
@@ -1193,9 +1014,6 @@ extern "C"
     void w10m_ad_8_140bc8480();
     void w10m_ad_9_140bc8400();
 }
-
-void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
-void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
 
 ScriptFuncBindingDyn::ScriptFuncBindingDyn()
 {
@@ -1243,8 +1061,8 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_1.m_pszArgTypes = nullptr;
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 5;
-        s_bind_1.m_ParamVec.SetCount(1);
-        s_bind_1.m_ParamVec.AddToTail(34);
+        s_bind_1.m_ParamVec.ReserveParameters(1);
+        s_bind_1.m_ParamVec.AddParameter(34);
         s_bind_1.m_pAdapter = (void*)&w10m_ad_2_140bc88a0;
         Register_141058EA0(vm, &s_bind_1, 0, false, false);
     }
@@ -1261,8 +1079,8 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_2.m_pszArgTypes = nullptr;
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_nReturnType = 34;
-        s_bind_2.m_ParamVec.SetCount(1);
-        s_bind_2.m_ParamVec.AddToTail(5);
+        s_bind_2.m_ParamVec.ReserveParameters(1);
+        s_bind_2.m_ParamVec.AddParameter(5);
         s_bind_2.m_pAdapter = (void*)&w10m_ad_3_140bc87e0;
         Register_141058EA0(vm, &s_bind_2, 0, false, false);
     }
@@ -1279,9 +1097,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_3.m_pszArgTypes = nullptr;
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 34;
-        s_bind_3.m_ParamVec.SetCount(2);
-        s_bind_3.m_ParamVec.AddToTail(34);
-        s_bind_3.m_ParamVec.AddToTail(5);
+        s_bind_3.m_ParamVec.ReserveParameters(2);
+        s_bind_3.m_ParamVec.AddParameter(34);
+        s_bind_3.m_ParamVec.AddParameter(5);
         s_bind_3.m_pAdapter = (void*)&w10m_ad_4_140bc8720;
         Register_141058EA0(vm, &s_bind_3, 0, false, false);
     }
@@ -1298,10 +1116,10 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_4.m_pszArgTypes = nullptr;
         s_bind_4.m_nFlags = 0;
         s_bind_4.m_nReturnType = 34;
-        s_bind_4.m_ParamVec.SetCount(3);
-        s_bind_4.m_ParamVec.AddToTail(34);
-        s_bind_4.m_ParamVec.AddToTail(5);
-        s_bind_4.m_ParamVec.AddToTail(34);
+        s_bind_4.m_ParamVec.ReserveParameters(3);
+        s_bind_4.m_ParamVec.AddParameter(34);
+        s_bind_4.m_ParamVec.AddParameter(5);
+        s_bind_4.m_ParamVec.AddParameter(34);
         s_bind_4.m_pAdapter = (void*)&w10m_ad_5_140bc86a0;
         Register_141058EA0(vm, &s_bind_4, 0, false, false);
     }
@@ -1318,10 +1136,10 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_5.m_pszArgTypes = nullptr;
         s_bind_5.m_nFlags = 0;
         s_bind_5.m_nReturnType = 34;
-        s_bind_5.m_ParamVec.SetCount(3);
-        s_bind_5.m_ParamVec.AddToTail(5);
-        s_bind_5.m_ParamVec.AddToTail(34);
-        s_bind_5.m_ParamVec.AddToTail(6);
+        s_bind_5.m_ParamVec.ReserveParameters(3);
+        s_bind_5.m_ParamVec.AddParameter(5);
+        s_bind_5.m_ParamVec.AddParameter(34);
+        s_bind_5.m_ParamVec.AddParameter(6);
         s_bind_5.m_pAdapter = (void*)&w10m_ad_6_140bc8600;
         Register_141058EA0(vm, &s_bind_5, 0, false, false);
     }
@@ -1338,8 +1156,8 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_6.m_pszArgTypes = nullptr;
         s_bind_6.m_nFlags = 0;
         s_bind_6.m_nReturnType = 5;
-        s_bind_6.m_ParamVec.SetCount(1);
-        s_bind_6.m_ParamVec.AddToTail(5);
+        s_bind_6.m_ParamVec.ReserveParameters(1);
+        s_bind_6.m_ParamVec.AddParameter(5);
         s_bind_6.m_pAdapter = (void*)&w10m_ad_7_140bc8540;
         Register_141058EA0(vm, &s_bind_6, 0, false, false);
     }
@@ -1356,9 +1174,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_7.m_pszArgTypes = nullptr;
         s_bind_7.m_nFlags = 0;
         s_bind_7.m_nReturnType = 5;
-        s_bind_7.m_ParamVec.SetCount(2);
-        s_bind_7.m_ParamVec.AddToTail(34);
-        s_bind_7.m_ParamVec.AddToTail(5);
+        s_bind_7.m_ParamVec.ReserveParameters(2);
+        s_bind_7.m_ParamVec.AddParameter(34);
+        s_bind_7.m_ParamVec.AddParameter(5);
         s_bind_7.m_pAdapter = (void*)&w10m_ad_8_140bc8480;
         Register_141058EA0(vm, &s_bind_7, 0, false, false);
     }
@@ -1375,9 +1193,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_8.m_pszArgTypes = nullptr;
         s_bind_8.m_nFlags = 0;
         s_bind_8.m_nReturnType = 34;
-        s_bind_8.m_ParamVec.SetCount(2);
-        s_bind_8.m_ParamVec.AddToTail(5);
-        s_bind_8.m_ParamVec.AddToTail(5);
+        s_bind_8.m_ParamVec.ReserveParameters(2);
+        s_bind_8.m_ParamVec.AddParameter(5);
+        s_bind_8.m_ParamVec.AddParameter(5);
         s_bind_8.m_pAdapter = (void*)&w10m_ad_9_140bc8400;
         Register_141058EA0(vm, &s_bind_8, 0, false, false);
     }
@@ -1394,10 +1212,10 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_9.m_pszArgTypes = nullptr;
         s_bind_9.m_nFlags = 0;
         s_bind_9.m_nReturnType = 34;
-        s_bind_9.m_ParamVec.SetCount(3);
-        s_bind_9.m_ParamVec.AddToTail(34);
-        s_bind_9.m_ParamVec.AddToTail(5);
-        s_bind_9.m_ParamVec.AddToTail(5);
+        s_bind_9.m_ParamVec.ReserveParameters(3);
+        s_bind_9.m_ParamVec.AddParameter(34);
+        s_bind_9.m_ParamVec.AddParameter(5);
+        s_bind_9.m_ParamVec.AddParameter(5);
         s_bind_9.m_pAdapter = (void*)&w10m_ad_10_140bc8370;
         Register_141058EA0(vm, &s_bind_9, 0, false, false);
     }
@@ -1430,8 +1248,8 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_11.m_pszArgTypes = nullptr;
         s_bind_11.m_nFlags = 0;
         s_bind_11.m_nReturnType = 5;
-        s_bind_11.m_ParamVec.SetCount(1);
-        s_bind_11.m_ParamVec.AddToTail(34);
+        s_bind_11.m_ParamVec.ReserveParameters(1);
+        s_bind_11.m_ParamVec.AddParameter(34);
         s_bind_11.m_pAdapter = (void*)&w10m_ad_12_140bc8220;
         Register_141058EA0(vm, &s_bind_11, 0, false, false);
     }
@@ -1512,10 +1330,10 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_16.m_pszArgTypes = nullptr;
         s_bind_16.m_nFlags = 0;
         s_bind_16.m_nReturnType = 34;
-        s_bind_16.m_ParamVec.SetCount(3);
-        s_bind_16.m_ParamVec.AddToTail(34);
-        s_bind_16.m_ParamVec.AddToTail(34);
-        s_bind_16.m_ParamVec.AddToTail(34);
+        s_bind_16.m_ParamVec.ReserveParameters(3);
+        s_bind_16.m_ParamVec.AddParameter(34);
+        s_bind_16.m_ParamVec.AddParameter(34);
+        s_bind_16.m_ParamVec.AddParameter(34);
         s_bind_16.m_pAdapter = (void*)&w10m_ad_17_140bc8080;
         Register_141058EA0(vm, &s_bind_16, 0, false, false);
     }
@@ -1548,8 +1366,8 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_18.m_pszArgTypes = nullptr;
         s_bind_18.m_nFlags = 0;
         s_bind_18.m_nReturnType = 42;
-        s_bind_18.m_ParamVec.SetCount(1);
-        s_bind_18.m_ParamVec.AddToTail(5);
+        s_bind_18.m_ParamVec.ReserveParameters(1);
+        s_bind_18.m_ParamVec.AddParameter(5);
         s_bind_18.m_pAdapter = (void*)&w10m_ad_19_140bc7f60;
         Register_141058EA0(vm, &s_bind_18, 0, false, false);
     }
@@ -1566,10 +1384,10 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_19.m_pszArgTypes = nullptr;
         s_bind_19.m_nFlags = 0;
         s_bind_19.m_nReturnType = 34;
-        s_bind_19.m_ParamVec.SetCount(3);
-        s_bind_19.m_ParamVec.AddToTail(34);
-        s_bind_19.m_ParamVec.AddToTail(34);
-        s_bind_19.m_ParamVec.AddToTail(34);
+        s_bind_19.m_ParamVec.ReserveParameters(3);
+        s_bind_19.m_ParamVec.AddParameter(34);
+        s_bind_19.m_ParamVec.AddParameter(34);
+        s_bind_19.m_ParamVec.AddParameter(34);
         s_bind_19.m_pAdapter = (void*)&w10m_ad_20_140bc7ed0;
         Register_141058EA0(vm, &s_bind_19, 0, false, false);
     }
@@ -1602,9 +1420,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_21.m_pszArgTypes = nullptr;
         s_bind_21.m_nFlags = 0;
         s_bind_21.m_nReturnType = 34;
-        s_bind_21.m_ParamVec.SetCount(2);
-        s_bind_21.m_ParamVec.AddToTail(34);
-        s_bind_21.m_ParamVec.AddToTail(34);
+        s_bind_21.m_ParamVec.ReserveParameters(2);
+        s_bind_21.m_ParamVec.AddParameter(34);
+        s_bind_21.m_ParamVec.AddParameter(34);
         s_bind_21.m_pAdapter = (void*)&w10m_ad_22_140bc7de0;
         Register_141058EA0(vm, &s_bind_21, 0, false, false);
     }
@@ -1621,10 +1439,10 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_22.m_pszArgTypes = nullptr;
         s_bind_22.m_nFlags = 0;
         s_bind_22.m_nReturnType = 34;
-        s_bind_22.m_ParamVec.SetCount(3);
-        s_bind_22.m_ParamVec.AddToTail(34);
-        s_bind_22.m_ParamVec.AddToTail(34);
-        s_bind_22.m_ParamVec.AddToTail(34);
+        s_bind_22.m_ParamVec.ReserveParameters(3);
+        s_bind_22.m_ParamVec.AddParameter(34);
+        s_bind_22.m_ParamVec.AddParameter(34);
+        s_bind_22.m_ParamVec.AddParameter(34);
         s_bind_22.m_pAdapter = (void*)&w10m_ad_23_140bc7d50;
         Register_141058EA0(vm, &s_bind_22, 0, false, false);
     }
@@ -1641,10 +1459,10 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_23.m_pszArgTypes = nullptr;
         s_bind_23.m_nFlags = 0;
         s_bind_23.m_nReturnType = 6;
-        s_bind_23.m_ParamVec.SetCount(3);
-        s_bind_23.m_ParamVec.AddToTail(34);
-        s_bind_23.m_ParamVec.AddToTail(34);
-        s_bind_23.m_ParamVec.AddToTail(6);
+        s_bind_23.m_ParamVec.ReserveParameters(3);
+        s_bind_23.m_ParamVec.AddParameter(34);
+        s_bind_23.m_ParamVec.AddParameter(34);
+        s_bind_23.m_ParamVec.AddParameter(6);
         s_bind_23.m_pAdapter = (void*)&w10m_ad_24_140bc7ce0;
         Register_141058EA0(vm, &s_bind_23, 0, false, false);
     }
@@ -1661,10 +1479,10 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_24.m_pszArgTypes = nullptr;
         s_bind_24.m_nFlags = 0;
         s_bind_24.m_nReturnType = 5;
-        s_bind_24.m_ParamVec.SetCount(3);
-        s_bind_24.m_ParamVec.AddToTail(34);
-        s_bind_24.m_ParamVec.AddToTail(34);
-        s_bind_24.m_ParamVec.AddToTail(5);
+        s_bind_24.m_ParamVec.ReserveParameters(3);
+        s_bind_24.m_ParamVec.AddParameter(34);
+        s_bind_24.m_ParamVec.AddParameter(34);
+        s_bind_24.m_ParamVec.AddParameter(5);
         s_bind_24.m_pAdapter = (void*)&w10m_ad_25_140bc7c20;
         Register_141058EA0(vm, &s_bind_24, 0, false, false);
     }
@@ -1681,10 +1499,10 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_25.m_pszArgTypes = nullptr;
         s_bind_25.m_nFlags = 0;
         s_bind_25.m_nReturnType = 1;
-        s_bind_25.m_ParamVec.SetCount(3);
-        s_bind_25.m_ParamVec.AddToTail(34);
-        s_bind_25.m_ParamVec.AddToTail(34);
-        s_bind_25.m_ParamVec.AddToTail(1);
+        s_bind_25.m_ParamVec.ReserveParameters(3);
+        s_bind_25.m_ParamVec.AddParameter(34);
+        s_bind_25.m_ParamVec.AddParameter(34);
+        s_bind_25.m_ParamVec.AddParameter(1);
         s_bind_25.m_pAdapter = (void*)&w10m_ad_26_140bc7b60;
         Register_141058EA0(vm, &s_bind_25, 0, false, false);
     }
@@ -1701,9 +1519,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_26.m_pszArgTypes = nullptr;
         s_bind_26.m_nFlags = 0;
         s_bind_26.m_nReturnType = 34;
-        s_bind_26.m_ParamVec.SetCount(2);
-        s_bind_26.m_ParamVec.AddToTail(34);
-        s_bind_26.m_ParamVec.AddToTail(34);
+        s_bind_26.m_ParamVec.ReserveParameters(2);
+        s_bind_26.m_ParamVec.AddParameter(34);
+        s_bind_26.m_ParamVec.AddParameter(34);
         s_bind_26.m_pAdapter = (void*)&w10m_ad_27_140bc7ad0;
         Register_141058EA0(vm, &s_bind_26, 0, false, false);
     }
@@ -1720,9 +1538,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_27.m_pszArgTypes = nullptr;
         s_bind_27.m_nFlags = 0;
         s_bind_27.m_nReturnType = 6;
-        s_bind_27.m_ParamVec.SetCount(2);
-        s_bind_27.m_ParamVec.AddToTail(34);
-        s_bind_27.m_ParamVec.AddToTail(6);
+        s_bind_27.m_ParamVec.ReserveParameters(2);
+        s_bind_27.m_ParamVec.AddParameter(34);
+        s_bind_27.m_ParamVec.AddParameter(6);
         s_bind_27.m_pAdapter = (void*)&w10m_ad_28_140bc7a70;
         Register_141058EA0(vm, &s_bind_27, 0, false, false);
     }
@@ -1739,9 +1557,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_28.m_pszArgTypes = nullptr;
         s_bind_28.m_nFlags = 0;
         s_bind_28.m_nReturnType = 5;
-        s_bind_28.m_ParamVec.SetCount(2);
-        s_bind_28.m_ParamVec.AddToTail(34);
-        s_bind_28.m_ParamVec.AddToTail(5);
+        s_bind_28.m_ParamVec.ReserveParameters(2);
+        s_bind_28.m_ParamVec.AddParameter(34);
+        s_bind_28.m_ParamVec.AddParameter(5);
         s_bind_28.m_pAdapter = (void*)&w10m_ad_29_140bc79c0;
         Register_141058EA0(vm, &s_bind_28, 0, false, false);
     }
@@ -1758,9 +1576,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_29.m_pszArgTypes = nullptr;
         s_bind_29.m_nFlags = 0;
         s_bind_29.m_nReturnType = 1;
-        s_bind_29.m_ParamVec.SetCount(2);
-        s_bind_29.m_ParamVec.AddToTail(34);
-        s_bind_29.m_ParamVec.AddToTail(1);
+        s_bind_29.m_ParamVec.ReserveParameters(2);
+        s_bind_29.m_ParamVec.AddParameter(34);
+        s_bind_29.m_ParamVec.AddParameter(1);
         s_bind_29.m_pAdapter = (void*)&w10m_ad_30_140bc7900;
         Register_141058EA0(vm, &s_bind_29, 0, false, false);
     }
@@ -1777,8 +1595,8 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_30.m_pszArgTypes = nullptr;
         s_bind_30.m_nFlags = 0;
         s_bind_30.m_nReturnType = 5;
-        s_bind_30.m_ParamVec.SetCount(1);
-        s_bind_30.m_ParamVec.AddToTail(34);
+        s_bind_30.m_ParamVec.ReserveParameters(1);
+        s_bind_30.m_ParamVec.AddParameter(34);
         s_bind_30.m_pAdapter = (void*)&w10m_ad_31_140bc7850;
         Register_141058EA0(vm, &s_bind_30, 0, false, false);
     }
@@ -1795,8 +1613,8 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistScriptFunctions(CSquirrelVM* vm)
         s_bind_31.m_pszArgTypes = nullptr;
         s_bind_31.m_nFlags = 0;
         s_bind_31.m_nReturnType = 5;
-        s_bind_31.m_ParamVec.SetCount(1);
-        s_bind_31.m_ParamVec.AddToTail(34);
+        s_bind_31.m_ParamVec.ReserveParameters(1);
+        s_bind_31.m_ParamVec.AddParameter(34);
         s_bind_31.m_pAdapter = (void*)&w10m_ad_32_140bc77a0;
         Register_141058EA0(vm, &s_bind_31, 0, false, false);
     }
@@ -3265,55 +3083,7 @@ namespace detail_reg_static
 namespace W10RegStatic
 {
 
-struct ParamVec
-{
-    int* m_pMemory;
-    s64  m_nCapacity;
-    s64  m_nGrowSize;
-    s32  m_Size;
-    s32  m_pad;
-
-    FORCEINLINE void SetCount(int n) { m_nGrowSize = 1; Reserve(n); }
-    void Reserve(int n);
-    void Grow(s64 num);
-    FORCEINLINE void AddToTail(int v)
-    {
-        int elem = m_Size;
-        s64 num = (s64)(elem + 1) - m_nCapacity;
-        if (num > 0) Grow(num);
-        m_Size++;
-        m_pMemory[elem] = v;
-    }
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-
-    FORCEINLINE ScriptFuncBinding() : m_pszFunction(nullptr), m_pszDescription(nullptr),
-        m_pszReturnType(nullptr), m_pszArgTypes(nullptr), m_b28(1), m_bIsStatic(0),
-        m_nFlags(0), m_pParamTypes(nullptr), m_nParamCount(0), m_nReturnType(0x21)
-    {
-        m_ParamVec.m_pMemory = nullptr;
-        m_ParamVec.m_nCapacity = 0;
-        m_ParamVec.m_nGrowSize = 0;
-        m_ParamVec.m_Size = 0;
-    }
-    ~ScriptFuncBinding();
-};
+using ScriptFuncBinding = ScriptRegistration::InitializedBinding;
 
 struct CSquirrelVM;
 
@@ -3324,13 +3094,9 @@ using namespace W10RegStatic;
 extern "C"
 {
     extern CSquirrelVM* g_pScriptVM_14D4EA680;
-    void w10a_reg_func(CSquirrelVM* vm, ScriptFuncBinding* b, u32 r8, bool bServerOnly, bool bFlag);
     void w10a_ad_2_140bc9b20();
     void w10a_ad_3_140bc9a10();
 }
-
-void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
-void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
 
 // @decomp va=0x140b71370 symbol=RegisterMatchScriptFunctions status=cleaned name=RegisterMatchScriptFunctions subsys=particles
 extern "C" DECOMP_NOINLINE void RegisterMatchScriptFunctions()
@@ -3349,12 +3115,12 @@ extern "C" DECOMP_NOINLINE void RegisterMatchScriptFunctions()
         s_bind_1.m_bIsStatic = 0;
         s_bind_1.m_pszReturnType = "void";
         s_bind_1.m_nFlags = 0;
-        s_bind_1.m_ParamVec.SetCount(3);
-        s_bind_1.m_ParamVec.AddToTail(5);
-        s_bind_1.m_ParamVec.AddToTail(34);
-        s_bind_1.m_ParamVec.AddToTail(34);
+        s_bind_1.m_ParamVec.ReserveParameters(3);
+        s_bind_1.m_ParamVec.AddParameter(5);
+        s_bind_1.m_ParamVec.AddParameter(34);
+        s_bind_1.m_ParamVec.AddParameter(34);
         s_bind_1.m_pAdapter = (void*)&w10a_ad_2_140bc9b20;
-        w10a_reg_func(pVM, &s_bind_1, 0, false, false);
+        Register_141058EA0(pVM, &s_bind_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_bind_2;
@@ -3369,16 +3135,16 @@ extern "C" DECOMP_NOINLINE void RegisterMatchScriptFunctions()
         s_bind_2.m_bIsStatic = 0;
         s_bind_2.m_pszReturnType = "void";
         s_bind_2.m_nFlags = 0;
-        s_bind_2.m_ParamVec.SetCount(7);
-        s_bind_2.m_ParamVec.AddToTail(13);
-        s_bind_2.m_ParamVec.AddToTail(5);
-        s_bind_2.m_ParamVec.AddToTail(5);
-        s_bind_2.m_ParamVec.AddToTail(3);
-        s_bind_2.m_ParamVec.AddToTail(5);
-        s_bind_2.m_ParamVec.AddToTail(5);
-        s_bind_2.m_ParamVec.AddToTail(5);
+        s_bind_2.m_ParamVec.ReserveParameters(7);
+        s_bind_2.m_ParamVec.AddParameter(13);
+        s_bind_2.m_ParamVec.AddParameter(5);
+        s_bind_2.m_ParamVec.AddParameter(5);
+        s_bind_2.m_ParamVec.AddParameter(3);
+        s_bind_2.m_ParamVec.AddParameter(5);
+        s_bind_2.m_ParamVec.AddParameter(5);
+        s_bind_2.m_ParamVec.AddParameter(5);
         s_bind_2.m_pAdapter = (void*)&w10a_ad_3_140bc9a10;
-        w10a_reg_func(pVM, &s_bind_2, 0, false, false);
+        Register_141058EA0(pVM, &s_bind_2, 0, false, false);
     }
     ScriptNative::RegisterConstant(pVM, "CSPUFLAG_SPAWN_POPUP", 1);
     ScriptNative::RegisterConstant(pVM, "CSPUFLAG_SPAWN_POPUPEXTRA", 2);

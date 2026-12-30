@@ -40,7 +40,7 @@ def allocator_target(name):
 
 
 def unit_conflicts(file, uses):
-    """Unresolved references in one object must agree after removing addends."""
+    """All uses of a symbol in the same linkage scope must agree on its base."""
     return [dict(file=file, symbol=name,
                  bases={hex(address): locations for address, locations in entries.items()})
             for name, entries in uses.items() if len(entries) > 1]
@@ -109,6 +109,17 @@ def reference_address(target, base, va, off, kind):
     raise ValueError(f"Unsupported COFF reference type {kind}")
 
 
+def record_external(uses, operand, code, target, base, va):
+    """Record a referenced COFF external independently of its inferred name or type."""
+    kind = operand["type"]
+    if not operand["undefined_external"] or not 3 <= kind <= 9:
+        return
+    offset = operand["offset"]
+    address = reference_address(target, base, va, offset, kind)
+    addend, = struct.unpack_from("<i", code, offset)
+    uses[operand["target"]][address - addend].append(f"{va:#x}+{offset:#x}")
+
+
 def expected_address(symbol, code, offset, linked):
     """Only unlinked COFF operands contain an addend relative to the symbol."""
     if linked:
@@ -142,7 +153,7 @@ def main():
     ap.add_argument("files", nargs="*", type=Path)
     ap.add_argument("--report", type=Path, help="Save every unresolved or mismatched reference")
     ap.add_argument("--conflict-report", type=Path,
-                    help="List unresolved names with conflicting bases across functions in a unit")
+                    help="List inconsistent symbol addresses within objects and across external references")
     ap.add_argument("--require-script-cleanup", action="store_true",
                     help="Require all script binding registrations and their generated exit callbacks")
     ap.add_argument("--va", action="append", type=lambda s: int(s, 0),
@@ -204,6 +215,7 @@ def main():
                 symbols["__imp_" + item.name.decode("ascii")].add(item.address)
                 imports[item.address] = item.name.decode("ascii")
     conflicts = []
+    externals = defaultdict(lambda: defaultdict(list))
     checked = 0
     check_bindings = args.require_script_cleanup or (
         not scan and not args.imports_only and not args.local_labels_only)
@@ -268,6 +280,8 @@ def main():
             unresolved_bases = {}
             for reloc in body["relocs"]:
                 name = reloc["target"]
+                if args.resolved_only:
+                    record_external(externals, reloc, body["bytes"], target, base, va)
                 if args.local_labels_only and not name.startswith("$LN"):
                     continue
                 if args.imports_only and not name.startswith("__imp_"):
@@ -345,10 +359,14 @@ def main():
     if validated_guards:
         count = len({addr for owner in validated_guards for addr in guards[owner]})
         print(f"Validated {count} distinct initialization guards in {len(validated_guards)} functions")
+    if args.resolved_only:
+        shared = unit_conflicts("External linkage", externals)
+        print(f"{len(shared)} conflicting external names across {len(externals)} COFF symbols")
+        conflicts.extend(shared)
     if args.conflict_report:
         conflicts.sort(key=lambda row: -sum(map(len, row["bases"].values())))
         args.conflict_report.write_text(json.dumps(conflicts, indent=2) + "\n", encoding="utf-8")
-        print(f"{len(conflicts)} unresolved names with different bases across functions in a unit")
+        print(f"{len(conflicts)} names with different bases in the same linkage scope")
     if requested - seen:
         ap.error("Missing functions " + ", ".join(map(hex, sorted(requested - seen))))
     mismatches = [message for message in failures if " unresolved " not in message]

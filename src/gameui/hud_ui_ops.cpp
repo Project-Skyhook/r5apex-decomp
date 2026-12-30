@@ -418,7 +418,7 @@ struct GlobalVars
 extern "C"
 {
     extern IMemAlloc*  g_pMemAlloc;
-    extern GlobalVars* g_pGlobals;
+    extern GlobalVars* g_pClientGlobals_14171F448;
 
     IMemAlloc*  CreateGlobalMemAlloc();
     SQRefEntry* SQRefTable_Add(void* table, SQObject* obj, void* outA, void* outB, bool bCreate);
@@ -480,7 +480,7 @@ extern "C" void CockpitModel_SetSequence(CockpitModel* self, const char* name)
         self->m_flCycle = 0.0f;
         NetworkStateChanged(self, 8);
     }
-    self->m_nAnimStartTime = g_pGlobals->m_nCurTimeBits;
+    self->m_nAnimStartTime = g_pClientGlobals_14171F448->m_nCurTimeBits;
     self->m_flAnimStartCycle = self->m_flCycle;
 }
 #pragma float_control(pop)
@@ -550,7 +550,7 @@ struct CHudProgressBar : PanelBase
 
 extern "C"
 {
-    extern ISurface*     g_pVGuiSurface;
+    extern ISurface*     g_pVGuiSurface_14D40B3B0;
     extern IHudCoordMgr* g_pHudCoordMgr;
 
     void Panel_ApplySchemeSettings_Base(PanelBase* self, IScheme* pScheme);
@@ -565,8 +565,8 @@ extern "C" void CHudProgressBar_ApplySchemeSettings(CHudProgressBar* self, ISche
         if (self->m_pszImages[i] && strlen(self->m_pszImages[i]) != 0)
         {
             if (self->m_iTexIDs[i] == -1)
-                self->m_iTexIDs[i] = g_pVGuiSurface->CreateNewTextureID(false);
-            g_pVGuiSurface->DrawSetTextureFile(self->m_iTexIDs[i], self->m_pszImages[i], 1, false);
+                self->m_iTexIDs[i] = g_pVGuiSurface_14D40B3B0->CreateNewTextureID(false);
+            g_pVGuiSurface_14D40B3B0->DrawSetTextureFile(self->m_iTexIDs[i], self->m_pszImages[i], 1, false);
         }
     }
     if (self->m_iTexIDs[0] == -1)

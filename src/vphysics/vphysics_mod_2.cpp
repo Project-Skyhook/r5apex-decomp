@@ -643,8 +643,8 @@ namespace
 extern "C" int qhmem_BUFsize, qhmem_BUFinit, qhmem_TABLEsize;
 extern "C" void** qhmem_freelists;
 extern "C" int* qhmem_sizetable;
-extern "C" int qhmem_freesize, qhmem_cntquick, qhmem_cntshort, qhmem_cntlong;
-extern "C" int qhmem_cntquickfree, qhmem_cntlongfree, qhmem_totshort;
+extern "C" int qhmem_freesize_14D4116C0, qhmem_cntquick, qhmem_cntshort, qhmem_cntlong;
+extern "C" int qhmem_cntquickfree, qhmem_cntlongfree, qhmem_totshort_14D4116F4;
 extern "C" int qhmem_totlong, qhmem_maxlong, qhmem_cntlarger, qhmem_totlarger;
 
 static FORCEINLINE int ListLength(void* node)
@@ -680,7 +680,7 @@ extern "C" DECOMP_NOINLINE void qh_memstatistics(void* fp)
         "%7d bytes of long memory in use (in %d pieces)\n"
         "%7d bytes per memory buffer (initially %d bytes)\n",
         qhmem_cntquick, qhmem_cntshort, qhmem_cntlong, qhmem_cntquickfree, qhmem_cntlongfree,
-        qhmem_totshort - qhmem_freesize - available, available, qhmem_maxlong, qhmem_totlong,
+        qhmem_totshort_14D4116F4 - qhmem_freesize_14D4116C0 - available, available, qhmem_maxlong, qhmem_totlong,
         qhmem_cntlong - qhmem_cntlongfree, qhmem_BUFsize, qhmem_BUFinit);
     if (qhmem_cntlarger)
     {
@@ -2271,10 +2271,10 @@ extern "C"
     extern int* qhmem_sizetable;
     extern byte* qhmem_curbuffer;
     extern byte* qhmem_freemem;
-    extern int qhmem_freesize;
+    extern int qhmem_freesize_14D4116C0;
     extern int qhmem_IStracing;
     extern int qhmem_cntquick, qhmem_cntshort, qhmem_cntlong, qhmem_curlong;
-    extern int qhmem_totshort, qhmem_totlong, qhmem_maxlong;
+    extern int qhmem_totshort_14D4116F4, qhmem_totlong, qhmem_maxlong;
     void QHull_PrintFunc(const char*, ...);
     void qh_errexit(int, void*, void*);
 }
@@ -2307,20 +2307,20 @@ extern "C" DECOMP_NOINLINE void* qh_memalloc(int size)
         }
         int bytes = qhmem_sizetable[index];
         ++qhmem_cntshort;
-        if (bytes > qhmem_freesize)
+        if (bytes > qhmem_freesize_14D4116C0)
         {
             int block = !qhmem_curbuffer ? qhmem_BUFinit : qhmem_BUFsize;
-            qhmem_totshort += block;
+            qhmem_totshort_14D4116F4 += block;
             byte* data = Allocate(static_cast<unsigned>(block));
             *reinterpret_cast<byte**>(data) = qhmem_curbuffer;
             qhmem_curbuffer = data;
             int offset = (8 + qhmem_ALIGNmask) & ~qhmem_ALIGNmask;
             qhmem_freemem = data + offset;
-            qhmem_freesize = block - offset;
+            qhmem_freesize_14D4116C0 = block - offset;
         }
         byte* result = qhmem_freemem;
         qhmem_freemem += bytes;
-        qhmem_freesize -= bytes;
+        qhmem_freesize_14D4116C0 -= bytes;
         return result;
     }
 

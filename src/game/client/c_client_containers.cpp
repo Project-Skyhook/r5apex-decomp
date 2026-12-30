@@ -1177,7 +1177,7 @@ struct CRuiButtonStub
 extern "C" {
 extern void* g_pIGameSystemVtblA;
 extern void* g_pIGameSystemVtblB;
-extern void GameSystem_Unregister(CGameSystemPerFrameStub* self);
+extern void GameSystem_Unregister_14083B410(CGameSystemPerFrameStub* self);
 
 extern void* g_pRuiButtonVtbl;
 extern void* g_pRuiPanelVtbl;
@@ -1197,9 +1197,9 @@ extern void DevWarning_Client1(const char* fmt, int arg1);
 static inline void* GameSys_DeletingDtorImpl(CGameSystemPerFrameStub* self, int flags, u64 size)
 {
     self->vtbl = &g_pIGameSystemVtblA;
-    GameSystem_Unregister(self);
+    GameSystem_Unregister_14083B410(self);
     self->vtbl = &g_pIGameSystemVtblB;
-    GameSystem_Unregister(self);
+    GameSystem_Unregister_14083B410(self);
     if (flags & 1)
     {
         operator_delete_sized(self, size);

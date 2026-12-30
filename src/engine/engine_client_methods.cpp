@@ -464,7 +464,7 @@ extern const char*           g_pszStrValue;
 extern CBaseClientStateArray g_ClientStates[];
 extern int                   g_nStateA;
 extern int                   g_nStateB;
-extern u8                    g_bClientFlagA;
+extern u8                    g_bClientFlagA_14B37BF85;
 extern int                   g_nClientSignonState;
 extern u8                    g_bOverlayFlagA;
 extern u8                    g_bOverlayFlagB;
@@ -621,7 +621,7 @@ extern "C" DECOMP_NOINLINE bool CEngineClient_vfunc_196(void* /*self*/)
 // @decomp va=0x140204780 symbol=CEngineClient_vfunc_216 status=cleaned name=CEngineClient::vfunc_216 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool CEngineClient_vfunc_216(void* /*self*/)
 {
-    return g_bClientFlagA || g_nClientSignonState == 1;
+    return g_bClientFlagA_14B37BF85 || g_nClientSignonState == 1;
 }
 
 // @decomp va=0x140204f30 symbol=CEngineClient_vfunc_257 status=cleaned name=CEngineClient::vfunc_257 subsys=engine_core

@@ -79,3 +79,30 @@ extern "C" DECOMP_NOINLINE void SortNameRecords_140714480(NameRecord* a, NameRec
             Swap(b, a);
     }
 }
+
+// @decomp va=0x140903010 symbol=PopClientNameHeap_140903010 status=cleaned name=PopClientNameHeap subsys=client_entities
+extern "C" DECOMP_NOINLINE void PopClientNameHeap_140903010(const char** first, s64 hole, s64 count, const char*& value)
+{
+    const s64 top = hole;
+    s64 child = hole;
+    const s64 last = (count - 1) >> 1;
+    while (child < last)
+    {
+        child = child * 2 + 2;
+        if (Compare_140466D30(first[child], first[child - 1]) < 0)
+            --child;
+        first[hole] = first[child];
+        hole = child;
+    }
+    if (child == last && count % 2 == 0)
+    {
+        first[hole] = first[count - 1];
+        hole = count - 1;
+    }
+    for (s64 parent = (hole - 1) >> 1; top < hole && Compare_140466D30(first[parent], value) < 0; parent = (hole - 1) >> 1)
+    {
+        first[hole] = first[parent];
+        hole = parent;
+    }
+    first[hole] = value;
+}

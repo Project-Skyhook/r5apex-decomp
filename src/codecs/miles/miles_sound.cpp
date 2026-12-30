@@ -67,7 +67,7 @@ extern "C" s32 V_snprintf_sq(char* pDest, s64 nSize, const char* pszFmt, ...);
 extern "C" s32 V_vsnprintf_fmt(char* pDest, s64 nSize, const char* pszFmt, va_list ap);
 extern "C" void V_FixupTruncatedString(char* pBuf, s32 nMaxLen);
 extern "C" s32 sq_throwerror(SQVM* pVM, const char* pszErr);
-extern "C" void SQTable_Clear(void* pTable);
+extern "C" void SQTable_ClearGS(void* pTable);
 extern "C" void SQTable_Rehash(void* pTable, bool bForce);
 extern "C" void SQObjectVec_Resize_SQ(void* pVec, u32 nSize, const SQObject* pFill);
 extern "C" void SQArray_ShrinkToFit(void* pArray);
@@ -211,7 +211,7 @@ extern "C" DECOMP_NOINLINE s32 sq_clear(SQVM* pVM)
     case 0xa000020U:
     {
         void* pTable = pObj->m_Val.pTable;
-        SQTable_Clear(pTable);
+        SQTable_ClearGS(pTable);
         SQTable_Rehash(pTable, true);
         return 0;
     }

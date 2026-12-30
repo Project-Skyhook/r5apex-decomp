@@ -176,7 +176,7 @@ struct CButtonVirtual
 
 extern "C"
 {
-    extern ISurface* g_pVGuiSurface;
+    extern ISurface* g_pVGuiSurface_14D40B3B0;
 
     void       Panel_GetSettings_Base(PanelBase* self, KeyValues* outResourceData);
     KeyValues* KeyValues_FindKey(KeyValues* self, const char* keyName, bool bCreate);
@@ -260,7 +260,7 @@ extern "C" void CBuildModeNavCombo_PerformLayout(CBuildModeNavCombo* self)
 
     u32 font = self->m_pButton->GetFont();
     if (font != 0)
-        btnTall = g_pVGuiSurface->GetFontTall(font);
+        btnTall = g_pVGuiSurface_14D40B3B0->GetFontTall(font);
 
     if (h < btnTall)
         btnTall = h;
@@ -508,7 +508,7 @@ struct SectionedListPanel : PanelBase
 
 extern "C"
 {
-    extern ISurface* g_pVGuiSurface;
+    extern ISurface* g_pVGuiSurface_14D40B3B0;
     extern IInput*   g_pVGuiInput;
     extern ISystem*  g_pVGuiSystem;
 
@@ -559,8 +559,8 @@ extern "C" void RotatingProgressBar_ApplySchemeSettings(RotatingProgressBar* __r
     if (self->m_pszImageName && strlen(self->m_pszImageName) != 0)
     {
         if (self->m_iTextureID == -1)
-            self->m_iTextureID = g_pVGuiSurface->CreateNewTextureID(false);
-        g_pVGuiSurface->DrawSetTextureFile(self->m_iTextureID, self->m_pszImageName, 1, false);
+            self->m_iTextureID = g_pVGuiSurface_14D40B3B0->CreateNewTextureID(false);
+        g_pVGuiSurface_14D40B3B0->DrawSetTextureFile(self->m_iTextureID, self->m_pszImageName, 1, false);
     }
 }
 
@@ -682,7 +682,7 @@ struct CaptionGripPanel : PanelBase
 extern "C"
 {
     extern IInput*   g_pVGuiInput;
-    extern ISurface* g_pVGuiSurface;
+    extern ISurface* g_pVGuiSurface_14D40B3B0;
 }
 
 // @decomp va=0x1404a2570 symbol=CaptionGripPanel_OnCursorMoved status=cleaned name=CaptionGripPanel::OnCursorMoved subsys=vgui_and_input
@@ -699,7 +699,7 @@ extern "C" void CaptionGripPanel_OnCursorMoved(CaptionGripPanel* self, s32 x, s3
 
     g_pVGuiInput->GetCursorPos(x, y);
     s32 wx, wy, ww, wh;
-    g_pVGuiSurface->GetWorkspaceBounds(wx, wy, ww, wh);
+    g_pVGuiSurface_14D40B3B0->GetWorkspaceBounds(wx, wy, ww, wh);
     s32 maxX = wx + ww - 1;
     if (x < wx)
         x = wx;
@@ -788,7 +788,7 @@ struct Slider : PanelBase
 
 extern "C"
 {
-    extern ISurface*  g_pVGuiSurface;
+    extern ISurface*  g_pVGuiSurface_14D40B3B0;
     extern IMemAlloc* g_pMemAlloc;
 
     IMemAlloc* CreateGlobalMemAlloc();
@@ -812,10 +812,10 @@ extern "C" void Slider_PaintTicks(Slider* self)
     s32 x = (s32)(nob * 0.5f + *(float*)&tx);
     s32 y = (s32)((float)c + nob);
     if (self->IsEnabled())
-        g_pVGuiSurface->DrawSetColor(self->m_TickColor);
+        g_pVGuiSurface_14D40B3B0->DrawSetColor(self->m_TickColor);
     else
-        g_pVGuiSurface->DrawSetColor(self->m_TickDisabledCol);
-    g_pVGuiSurface->DrawFilledRect(x, y, x + 1, y + 7);
+        g_pVGuiSurface_14D40B3B0->DrawSetColor(self->m_TickDisabledCol);
+    g_pVGuiSurface_14D40B3B0->DrawFilledRect(x, y, x + 1, y + 7);
 }
 
 // @decomp va=0x1404ed720 symbol=Slider_SetTickCaptionsA status=cleaned name=vgui::Slider::SetTickCaptionsA subsys=vgui_and_input
@@ -1015,7 +1015,7 @@ struct ScrollBar : PanelBase
 
 extern "C"
 {
-    extern ISurface* g_pVGuiSurface;
+    extern ISurface* g_pVGuiSurface_14D40B3B0;
     extern ISystem*  g_pVGuiSystem;
 
     void       EditablePanel_GetSettings_Base(PanelBase* self, KeyValues* outData);
@@ -1063,7 +1063,7 @@ extern "C" void ListViewPanel_SetFont(ListViewPanel* self, u32 font)
         return;
 
     self->m_hFont = font;
-    self->m_nRowHeight = g_pVGuiSurface->GetFontTall(font) + 1;
+    self->m_nRowHeight = g_pVGuiSurface_14D40B3B0->GetFontTall(font) + 1;
     for (s32 i = self->m_nFirstItem; i != -1; i = self->m_pItems[i].m_nNext)
     {
         self->m_pItems[i].m_pItem->SetFont(self->m_hFont);

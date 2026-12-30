@@ -654,6 +654,7 @@ def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
         })
 
     sym_names: dict[int, str] = {}
+    external_symbols = set()
     sym_data: dict[int, tuple[int, int]] = {}  # sym_idx -> (sec_num, val)
     symbols_by_sec: dict[int, list[tuple[int, str, int]]] = {}
     i = 0
@@ -661,6 +662,10 @@ def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
         off = symtab_off + i * 18
         name = read_name(data[off : off + 8])
         val, sec_num, sym_type, storage_cls, num_aux = struct.unpack_from("<IhHBB", data, off + 8)
+        # Undefined externals share a single identity across object files.
+        # Exclude common symbols, which encode their allocation size in val.
+        if storage_cls == 2 and sec_num == 0 and val == 0:
+            external_symbols.add(i)
         sym_names[i] = name
         sym_data[i] = (sec_num, val)
         if sec_num > 0 and storage_cls in (2, 3):
@@ -695,6 +700,7 @@ def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
                         "offset": rel_off,
                         "size": r_sz,
                         "type": r_type,
+                        "undefined_external": r_symidx in external_symbols,
                         "target": sym_names.get(r_symidx, f"sym#{r_symidx}"),
                         "local_offset": t_val - val if t_sec == sec_num and val <= t_val < end else None,
                         "const_bytes": const_bytes,

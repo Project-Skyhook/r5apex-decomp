@@ -496,7 +496,7 @@ extern "C" DECOMP_NOINLINE void* CAI_Path_ScalarDtor(u8* self, u32 flags)
     return self;
 }
 
-extern "C" void GameSystem_Unregister(void* self);
+extern "C" void GameSystem_Unregister_140BBF470(void* self);
 extern "C" void* g_vt_IGameSystemPerFrame;
 extern "C" void* g_vt_CVScriptServerGameSystem;
 
@@ -505,9 +505,9 @@ extern "C" void* g_vt_CVScriptServerGameSystem;
 extern "C" DECOMP_NOINLINE void* CVScriptServerGameSystem_ScalarDtor(void** self, u32 flags)
 {
     *self = &g_vt_CVScriptServerGameSystem;
-    GameSystem_Unregister(self);
+    GameSystem_Unregister_140BBF470(self);
     *self = &g_vt_IGameSystemPerFrame;
-    GameSystem_Unregister(self);
+    GameSystem_Unregister_140BBF470(self);
     if (flags & 1)
         operator_delete_sized(self, 0x20);
     return self;

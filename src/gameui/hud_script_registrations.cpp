@@ -4,7 +4,7 @@
 
 #include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
-#include "vscript/native_registration.h"
+#include "vscript/script_registration.h"
 #include "tier0/memalloc_init.h"
 
 // ---------------------------------------------------------------------------
@@ -14,38 +14,7 @@
 namespace DamageIndicatorScriptReg
 {
 
-struct ParamVec
-{
-    u32* m_pMemory;        // +0x00
-    s64  m_nCapacity;      // +0x08
-    s64  m_nCountAndGrow;  // +0x10
-    s32  m_nSize;          // +0x18
-    s32  m_nPad1c;         // +0x1c
-    ~ParamVec();
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-    ~ScriptFuncBinding();
-};
-
-} // namespace DamageIndicatorScriptReg
-
-namespace DamageIndicatorScriptReg {
+using ScriptFuncBinding = ScriptRegistration::StaticBinding;
 
 extern "C"
 {
@@ -55,28 +24,14 @@ extern "C"
     void ScriptAdapter_1409c3c70();
 }
 
-static __forceinline void ScriptParamVec_AddParam(ParamVec& v, u32 val)
-{
-    int index = v.m_nSize;
-    s64 required = s64(index + 1) - v.m_nCapacity;
-    int current = index;
-    if (required > 0)
-    {
-        UtlMem4_Grow(&v, required);
-        current = v.m_nSize;
-    }
-    v.m_nSize = current + 1;
-    v.m_pMemory[index] = val;
-}
-
 // @decomp va=0x140976810 symbol=RegisterDamageIndicatorScriptFunctions status=cleaned name=RegisterDamageIndicatorScriptFunctions subsys=hud_and_rui
 extern "C" void RegisterDamageIndicatorScriptFunctions()
 {
     void* vm = g_pClientScriptVM;
     {
         static ScriptFuncBinding s_dmg_0;
-        s_dmg_0.m_ParamVec.m_nCountAndGrow = 1;
-        s_dmg_0.m_ParamVec.m_nSize = 0;
+        s_dmg_0.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        s_dmg_0.m_ParamVec.m_Size = 0;
         s_dmg_0.m_pszDescription = "Creates a damage indicator with the specified vector and scale.";
         s_dmg_0.m_pParamTypes = nullptr;
         s_dmg_0.m_pszScriptName = "AddDamageIndicator";
@@ -88,14 +43,14 @@ extern "C" void RegisterDamageIndicatorScriptFunctions()
         s_dmg_0.m_pszArgTypes = nullptr;
         s_dmg_0.m_nFlags = 0;
         EnsureCapacity_140317430(&s_dmg_0.m_ParamVec, 2);
-        ScriptParamVec_AddParam(s_dmg_0.m_ParamVec, 3);
-        ScriptParamVec_AddParam(s_dmg_0.m_ParamVec, 1);
+        s_dmg_0.m_ParamVec.AddParameter(3);
+        s_dmg_0.m_ParamVec.AddParameter(1);
         s_dmg_0.m_pAdapter = (void*)&ScriptAdapter_1409c3e40;
         Register_141058EA0(vm, &s_dmg_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_dmg_1;
-        s_dmg_1.m_ParamVec.m_nSize = 0;
+        s_dmg_1.m_ParamVec.m_Size = 0;
         s_dmg_1.m_pszDescription = "Creates a grenade indicator with the specified entity and radius";
         s_dmg_1.m_pParamTypes = nullptr;
         s_dmg_1.m_pszScriptName = "AddGrenadeIndicator";
@@ -106,18 +61,17 @@ extern "C" void RegisterDamageIndicatorScriptFunctions()
         s_dmg_1.m_pszReturnType = nullptr;
         s_dmg_1.m_pszArgTypes = nullptr;
         s_dmg_1.m_nFlags = 0;
-        s_dmg_1.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_dmg_1.m_ParamVec, 4);
-        ScriptParamVec_AddParam(s_dmg_1.m_ParamVec, 0xd);
-        ScriptParamVec_AddParam(s_dmg_1.m_ParamVec, 1);
-        ScriptParamVec_AddParam(s_dmg_1.m_ParamVec, 1);
-        ScriptParamVec_AddParam(s_dmg_1.m_ParamVec, 6);
+        s_dmg_1.m_ParamVec.ReserveParameters(4);
+        s_dmg_1.m_ParamVec.AddParameter(0xd);
+        s_dmg_1.m_ParamVec.AddParameter(1);
+        s_dmg_1.m_ParamVec.AddParameter(1);
+        s_dmg_1.m_ParamVec.AddParameter(6);
         s_dmg_1.m_pAdapter = (void*)&ScriptAdapter_1409c3d90;
         Register_141058EA0(vm, &s_dmg_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_dmg_2;
-        s_dmg_2.m_ParamVec.m_nSize = 0;
+        s_dmg_2.m_ParamVec.m_Size = 0;
         s_dmg_2.m_pszDescription = "Removes the grenade indicator for the given entity";
         s_dmg_2.m_pParamTypes = nullptr;
         s_dmg_2.m_pszScriptName = "RemoveGrenadeIndicator";
@@ -128,9 +82,8 @@ extern "C" void RegisterDamageIndicatorScriptFunctions()
         s_dmg_2.m_pszReturnType = nullptr;
         s_dmg_2.m_pszArgTypes = nullptr;
         s_dmg_2.m_nFlags = 0;
-        s_dmg_2.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_dmg_2.m_ParamVec, 1);
-        ScriptParamVec_AddParam(s_dmg_2.m_ParamVec, 0xd);
+        s_dmg_2.m_ParamVec.ReserveParameters(1);
+        s_dmg_2.m_ParamVec.AddParameter(0xd);
         s_dmg_2.m_pAdapter = (void*)&ScriptAdapter_1409c3c70;
         Register_141058EA0(vm, &s_dmg_2, 0, false, false);
     }
@@ -203,10 +156,6 @@ struct ScriptClassDesc
     u8            pad_40[0x30];       // +0x40
     void*         m_pNext;            // +0x70
 };
-
-} // namespace CockpitLightsScriptDesc
-
-namespace CockpitLightsScriptDesc {
 
 extern "C"
 {
@@ -391,38 +340,7 @@ extern "C" void GetScriptDesc_CockpitLightsMaterialProxy()
 namespace ClientSoundScriptReg
 {
 
-struct ParamVec
-{
-    u32* m_pMemory;        // +0x00
-    s64  m_nCapacity;      // +0x08
-    s64  m_nCountAndGrow;  // +0x10
-    s32  m_nSize;          // +0x18
-    s32  m_nPad1c;         // +0x1c
-    ~ParamVec();
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-    ~ScriptFuncBinding();
-};
-
-} // namespace ClientSoundScriptReg
-
-namespace ClientSoundScriptReg {
+using ScriptFuncBinding = ScriptRegistration::StaticBinding;
 
 extern "C"
 {
@@ -446,20 +364,6 @@ extern "C"
     void ScriptAdapter_1409b6d60();
 }
 
-static __forceinline void ScriptParamVec_AddParam(ParamVec& v, u32 val)
-{
-    int index = v.m_nSize;
-    s64 required = s64(index + 1) - v.m_nCapacity;
-    int current = index;
-    if (required > 0)
-    {
-        UtlMem4_Grow(&v, required);
-        current = v.m_nSize;
-    }
-    v.m_nSize = current + 1;
-    v.m_pMemory[index] = val;
-}
-
 // @decomp va=0x1409a83a0 symbol=RegisterClientSoundFunctions status=cleaned name=RegisterClientSoundFunctions subsys=hud_and_rui
 extern "C" void RegisterClientSoundFunctions()
 {
@@ -467,7 +371,7 @@ extern "C" void RegisterClientSoundFunctions()
     {
         static ScriptFuncBinding s_snd_0;
         s_snd_0.m_nReturnType = 6;
-        s_snd_0.m_ParamVec.m_nSize = 0;
+        s_snd_0.m_ParamVec.m_Size = 0;
         s_snd_0.m_pszDescription = "Returns whether the given alias exists.";
         s_snd_0.m_pParamTypes = nullptr;
         s_snd_0.m_pszScriptName = "DoesAliasExist";
@@ -477,15 +381,14 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_0.m_pszReturnType = nullptr;
         s_snd_0.m_pszArgTypes = nullptr;
         s_snd_0.m_nFlags = 0;
-        s_snd_0.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_snd_0.m_ParamVec, 1);
-        ScriptParamVec_AddParam(s_snd_0.m_ParamVec, 0x22);
+        s_snd_0.m_ParamVec.ReserveParameters(1);
+        s_snd_0.m_ParamVec.AddParameter(0x22);
         s_snd_0.m_pAdapter = (void*)&ScriptAdapter_1409b6d60;
         Register_141058EA0(vm, &s_snd_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_snd_1;
-        s_snd_1.m_ParamVec.m_nSize = 0;
+        s_snd_1.m_ParamVec.m_Size = 0;
         s_snd_1.m_pszDescription = "Returns the duration of the given sound.";
         s_snd_1.m_pParamTypes = nullptr;
         s_snd_1.m_pszScriptName = "GetSoundDuration";
@@ -496,15 +399,14 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_1.m_pszArgTypes = nullptr;
         s_snd_1.m_nFlags = 0;
         s_snd_1.m_nReturnType = 1;
-        s_snd_1.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_snd_1.m_ParamVec, 1);
-        ScriptParamVec_AddParam(s_snd_1.m_ParamVec, 0x22);
+        s_snd_1.m_ParamVec.ReserveParameters(1);
+        s_snd_1.m_ParamVec.AddParameter(0x22);
         s_snd_1.m_pAdapter = (void*)&ScriptAdapter_1409b6c10;
         Register_141058EA0(vm, &s_snd_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_snd_2;
-        s_snd_2.m_ParamVec.m_nSize = 0;
+        s_snd_2.m_ParamVec.m_Size = 0;
         s_snd_2.m_pszDescription = "Given a sound meter index, gets filtered RMS amplitude of the sound coming from the attached bus.";
         s_snd_2.m_pParamTypes = nullptr;
         s_snd_2.m_pszScriptName = "QuerySoundMeter";
@@ -515,9 +417,8 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_2.m_pszArgTypes = nullptr;
         s_snd_2.m_nFlags = 0;
         s_snd_2.m_nReturnType = 1;
-        s_snd_2.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_snd_2.m_ParamVec, 1);
-        ScriptParamVec_AddParam(s_snd_2.m_ParamVec, 0x5);
+        s_snd_2.m_ParamVec.ReserveParameters(1);
+        s_snd_2.m_ParamVec.AddParameter(0x5);
         s_snd_2.m_pAdapter = (void*)&ScriptAdapter_1409b6b60;
         Register_141058EA0(vm, &s_snd_2, 0, false, false);
     }
@@ -749,38 +650,7 @@ extern "C" void RegisterClientSoundFunctions()
 namespace RumbleScriptReg
 {
 
-struct ParamVec
-{
-    u32* m_pMemory;        // +0x00
-    s64  m_nCapacity;      // +0x08
-    s64  m_nCountAndGrow;  // +0x10
-    s32  m_nSize;          // +0x18
-    s32  m_nPad1c;         // +0x1c
-    ~ParamVec();
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-    ~ScriptFuncBinding();
-};
-
-} // namespace RumbleScriptReg
-
-namespace RumbleScriptReg {
+using ScriptFuncBinding = ScriptRegistration::StaticBinding;
 
 extern "C"
 {
@@ -899,7 +769,7 @@ extern "C" void Rumble_RegisterScriptFunctions()
     {
         static ScriptFuncBinding s_b_8;
         s_b_8.m_pszDescription = "Play rumble with the given named rumble params and overrides";
-        s_b_8.m_ParamVec.m_nSize = 0;
+        s_b_8.m_ParamVec.m_Size = 0;
         s_b_8.m_nParamCount = 0;
         s_b_8.m_pParamTypes = ".st";
         s_b_8.m_bIsStatic = 0;
@@ -924,38 +794,7 @@ extern "C" void Rumble_RegisterScriptFunctions()
 namespace UISoundScriptReg
 {
 
-struct ParamVec
-{
-    u32* m_pMemory;        // +0x00
-    s64  m_nCapacity;      // +0x08
-    s64  m_nCountAndGrow;  // +0x10
-    s32  m_nSize;          // +0x18
-    s32  m_nPad1c;         // +0x1c
-    ~ParamVec();
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-    ~ScriptFuncBinding();
-};
-
-} // namespace UISoundScriptReg
-
-namespace UISoundScriptReg {
+using ScriptFuncBinding = ScriptRegistration::StaticBinding;
 
 extern "C"
 {
@@ -970,20 +809,6 @@ extern "C"
     void ScriptAdapter_1409b6c10();
 }
 
-static __forceinline void ScriptParamVec_AddParam(ParamVec& v, u32 val)
-{
-    int index = v.m_nSize;
-    s64 required = s64(index + 1) - v.m_nCapacity;
-    int current = index;
-    if (required > 0)
-    {
-        UtlMem4_Grow(&v, required);
-        current = v.m_nSize;
-    }
-    v.m_nSize = current + 1;
-    v.m_pMemory[index] = val;
-}
-
 // @decomp va=0x1409a9420 symbol=RegisterUISoundFunctions status=cleaned name=RegisterUISoundFunctions subsys=hud_and_rui
 extern "C" void RegisterUISoundFunctions()
 {
@@ -991,7 +816,7 @@ extern "C" void RegisterUISoundFunctions()
     {
         static ScriptFuncBinding s_b_0;
         s_b_0.m_nReturnType = 1;
-        s_b_0.m_ParamVec.m_nSize = 0;
+        s_b_0.m_ParamVec.m_Size = 0;
         s_b_0.m_pszDescription = "Returns the duration of the given sound.";
         s_b_0.m_pParamTypes = nullptr;
         s_b_0.m_pszScriptName = "GetSoundDuration";
@@ -1001,9 +826,8 @@ extern "C" void RegisterUISoundFunctions()
         s_b_0.m_pszReturnType = nullptr;
         s_b_0.m_pszArgTypes = nullptr;
         s_b_0.m_nFlags = 0;
-        s_b_0.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_b_0.m_ParamVec, 1);
-        ScriptParamVec_AddParam(s_b_0.m_ParamVec, 0x22);
+        s_b_0.m_ParamVec.ReserveParameters(1);
+        s_b_0.m_ParamVec.AddParameter(0x22);
         s_b_0.m_pAdapter = (void*)&ScriptAdapter_1409b6c10;
         Register_141058EA0(vm, &s_b_0, 0, false, false);
     }

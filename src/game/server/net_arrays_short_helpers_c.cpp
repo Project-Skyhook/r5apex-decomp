@@ -1,18 +1,7 @@
 // Server CScriptNetData networked integer and u16 element setters.
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "tier0/platform.h"
-#include <intrin.h>
-
-namespace NetworkScript
-{
-struct EntityList
-{
-    u8 reserved[0x78];
-    short* flags;
-};
-
-extern EntityList* g_entityList; // 0x14d4ec368
-}
+#include "game/server/weapon_clip_network.h"
 
 template<class T>
 static FORCEINLINE void NetworkStateChanged(const u8* entity, T& value)
@@ -20,7 +9,7 @@ static FORCEINLINE void NetworkStateChanged(const u8* entity, T& value)
     int index = *reinterpret_cast<const u16*>(entity + 0x58);
     if ((short)index != -1)
     {
-        _InterlockedOr16(NetworkScript::g_entityList->flags + (short)index + 32, 0x200);
+        _InterlockedOr16(NetworkScript::g_entityList_14D4EC368->flags + (short)index + 32, 0x200);
         // The setter reloads its argument after publishing the dirty flag.
         value = static_cast<const volatile T&>(value);
     }

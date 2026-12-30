@@ -557,7 +557,7 @@ static_assert(sizeof(NPCTypeInfo) == 0x1e10, "NPCTypeInfo size");
 
 extern "C" {
 extern EntityEntry g_EntityList[];             // 0x14241f1a8
-extern GlobalsBase* g_pGlobals;                // 0x14d4ec368
+extern GlobalsBase* g_pServerGlobals_14D4EC368;                // 0x14d4ec368
 extern u16 g_pathRoot;                         // 0x1427bf0f0
 extern s32 g_pathClearCount;                   // 0x1427c12d8
 extern PathEntry* g_pPathEntries;              // 0x1427bf0d8
@@ -647,7 +647,7 @@ extern "C" DECOMP_NOINLINE void shared_vfunc_ef3320(BaseNPC* self, const SchedEv
             return;
         }
 
-        float now = g_pGlobals->curtime;
+        float now = g_pServerGlobals_14D4EC368->curtime;
         if (now - self->lastAlert5d08 > 8.0f)
         {
             self->lastAlert5d08 = now;

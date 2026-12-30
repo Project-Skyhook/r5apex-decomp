@@ -439,7 +439,7 @@ struct C_TraceFilterSimple
 
 extern "C" {
 extern IVGuiContextMgr* g_pVGuiContextMgr;
-extern IVGuiSurface* g_pVGuiSurface;
+extern IVGuiSurface* g_pVGuiSurface_14D40B3B0;
 extern IEngineClient* g_pEngineClient;
 extern IInputLocalPlayer* g_pInputLocalPlayer;
 extern ConVarClient* g_pCvarGamepad;
@@ -513,7 +513,7 @@ extern "C" DECOMP_NOINLINE void ClientModeShared_VGui_Shutdown(ClientModeShared*
 // @decomp va=0x1405c0ec0 symbol=VGui_OnScreenSizeChanged status=cleaned name=VGui_OnScreenSizeChanged subsys=client_entities
 extern "C" DECOMP_NOINLINE void VGui_OnScreenSizeChanged()
 {
-    g_pVGuiSurface->GetScreenSize(g_nScreenWide, g_nScreenTall);
+    g_pVGuiSurface_14D40B3B0->GetScreenSize(g_nScreenWide, g_nScreenTall);
     VGui_OnScreenSizeChangedImpl();
 }
 

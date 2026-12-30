@@ -1,45 +1,18 @@
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
 #include "tier0/platform.h"
+#include "vscript/script_registration.h"
 
 namespace W10DataTableReg
 {
 
-struct ParamVec
-{
-    u32* m_pMemory;
-    s64  m_nCapacity;
-    s64  m_nCountAndGrow;
-    s32  m_nSize;
-    s32  m_nPad1c;
-    ~ParamVec();
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-    ~ScriptFuncBinding();
-};
+using ScriptFuncBinding = ScriptRegistration::StaticBinding;
 
 } // namespace W10DataTableReg
 using namespace W10DataTableReg;
 
 extern "C"
 {
-    void w10dt_reg_guts(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void w10dt_ad_140841ff0();
     void w10dt_ad_140842030();
     void w10dt_ad_140842070();
@@ -75,7 +48,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_0.m_pszScriptName = "GetDataTable";
         s_dt_0.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatable )";
         s_dt_0.m_pAdapter = (void*)&w10dt_ad_140841ff0;
-        w10dt_reg_guts(vm, &s_dt_0, 0, true, false);
+        Register_141058EA0(vm, &s_dt_0, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_1;
@@ -87,7 +60,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_1.m_pszScriptName = "GetDataTableColumnByName";
         s_dt_1.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableColumnByName )";
         s_dt_1.m_pAdapter = (void*)&w10dt_ad_140842030;
-        w10dt_reg_guts(vm, &s_dt_1, 0, true, false);
+        Register_141058EA0(vm, &s_dt_1, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_2;
@@ -99,7 +72,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_2.m_pszScriptName = "GetDatatableRowCount";
         s_dt_2.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowCount )";
         s_dt_2.m_pAdapter = (void*)&w10dt_ad_140842070;
-        w10dt_reg_guts(vm, &s_dt_2, 0, true, false);
+        Register_141058EA0(vm, &s_dt_2, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_3;
@@ -111,7 +84,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_3.m_pszScriptName = "GetDataTableBool";
         s_dt_3.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableBool )";
         s_dt_3.m_pAdapter = (void*)&w10dt_ad_1408420d0;
-        w10dt_reg_guts(vm, &s_dt_3, 0, true, false);
+        Register_141058EA0(vm, &s_dt_3, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_4;
@@ -123,7 +96,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_4.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableInt )";
         s_dt_4.m_nFlags = 0;
         s_dt_4.m_pAdapter = (void*)&w10dt_ad_140842130;
-        w10dt_reg_guts(vm, &s_dt_4, 0, true, false);
+        Register_141058EA0(vm, &s_dt_4, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_5;
@@ -135,7 +108,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_5.m_pszScriptName = "GetDataTableFloat";
         s_dt_5.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableFloat )";
         s_dt_5.m_pAdapter = (void*)&w10dt_ad_1408421a0;
-        w10dt_reg_guts(vm, &s_dt_5, 0, true, false);
+        Register_141058EA0(vm, &s_dt_5, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_6;
@@ -147,7 +120,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_6.m_pszScriptName = "GetDataTableVector";
         s_dt_6.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableVector )";
         s_dt_6.m_pAdapter = (void*)&w10dt_ad_140842200;
-        w10dt_reg_guts(vm, &s_dt_6, 0, true, false);
+        Register_141058EA0(vm, &s_dt_6, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_7;
@@ -159,7 +132,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_7.m_pszScriptName = "GetDataTableString";
         s_dt_7.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableString )";
         s_dt_7.m_pAdapter = (void*)&w10dt_ad_140842260;
-        w10dt_reg_guts(vm, &s_dt_7, 0, true, false);
+        Register_141058EA0(vm, &s_dt_7, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_8;
@@ -171,7 +144,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_8.m_pszScriptName = "GetDataTableAsset";
         s_dt_8.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableAsset )";
         s_dt_8.m_pAdapter = (void*)&w10dt_ad_1408422c0;
-        w10dt_reg_guts(vm, &s_dt_8, 0, true, false);
+        Register_141058EA0(vm, &s_dt_8, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_9;
@@ -183,7 +156,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_9.m_pszScriptName = "GetDataTableRowMatchingBoolValue";
         s_dt_9.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowMatchingBoolValue )";
         s_dt_9.m_pAdapter = (void*)&w10dt_ad_140842320;
-        w10dt_reg_guts(vm, &s_dt_9, 0, true, false);
+        Register_141058EA0(vm, &s_dt_9, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_10;
@@ -195,7 +168,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_10.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowMatchingIntValue )";
         s_dt_10.m_nFlags = 0;
         s_dt_10.m_pAdapter = (void*)&w10dt_ad_140842420;
-        w10dt_reg_guts(vm, &s_dt_10, 0, true, false);
+        Register_141058EA0(vm, &s_dt_10, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_11;
@@ -207,7 +180,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_11.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowLessThanOrEqualToIntValue )";
         s_dt_11.m_nFlags = 0;
         s_dt_11.m_pAdapter = (void*)&w10dt_ad_140842530;
-        w10dt_reg_guts(vm, &s_dt_11, 0, true, false);
+        Register_141058EA0(vm, &s_dt_11, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_12;
@@ -219,7 +192,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_12.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowGreaterThanOrEqualToIntValue )";
         s_dt_12.m_nFlags = 0;
         s_dt_12.m_pAdapter = (void*)&w10dt_ad_140842640;
-        w10dt_reg_guts(vm, &s_dt_12, 0, true, false);
+        Register_141058EA0(vm, &s_dt_12, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_13;
@@ -231,7 +204,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_13.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowMatchingFloatValue )";
         s_dt_13.m_nFlags = 0;
         s_dt_13.m_pAdapter = (void*)&w10dt_ad_140842750;
-        w10dt_reg_guts(vm, &s_dt_13, 0, true, false);
+        Register_141058EA0(vm, &s_dt_13, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_14;
@@ -243,7 +216,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_14.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowLessThanOrEqualToFloatValue )";
         s_dt_14.m_nFlags = 0;
         s_dt_14.m_pAdapter = (void*)&w10dt_ad_140842870;
-        w10dt_reg_guts(vm, &s_dt_14, 0, true, false);
+        Register_141058EA0(vm, &s_dt_14, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_15;
@@ -255,7 +228,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_15.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowGreaterThanOrEqualToFloatValue )";
         s_dt_15.m_nFlags = 0;
         s_dt_15.m_pAdapter = (void*)&w10dt_ad_140842980;
-        w10dt_reg_guts(vm, &s_dt_15, 0, true, false);
+        Register_141058EA0(vm, &s_dt_15, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_16;
@@ -267,7 +240,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_16.m_pszScriptName = "GetDataTableRowMatchingVectorValue";
         s_dt_16.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowMatchingVectorValue )";
         s_dt_16.m_pAdapter = (void*)&w10dt_ad_140842a90;
-        w10dt_reg_guts(vm, &s_dt_16, 0, true, false);
+        Register_141058EA0(vm, &s_dt_16, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_17;
@@ -279,7 +252,7 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_17.m_pszScriptName = "GetDataTableRowMatchingStringValue";
         s_dt_17.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowMatchingStringValue )";
         s_dt_17.m_pAdapter = (void*)&w10dt_ad_140842bb0;
-        w10dt_reg_guts(vm, &s_dt_17, 0, true, false);
+        Register_141058EA0(vm, &s_dt_17, 0, true, false);
     }
     {
         static ScriptFuncBinding s_dt_18;
@@ -291,6 +264,6 @@ extern "C" void RegisterDataTableScriptFunctions(void* vm)
         s_dt_18.m_pszScriptName = "GetDataTableRowMatchingAssetValue";
         s_dt_18.m_pszFunction = "SHARED_SCRIPT( Script_GetDatatableRowMatchingAssetValue )";
         s_dt_18.m_pAdapter = (void*)&w10dt_ad_140842c80;
-        w10dt_reg_guts(vm, &s_dt_18, 0, true, false);
+        Register_141058EA0(vm, &s_dt_18, 0, true, false);
     }
 }

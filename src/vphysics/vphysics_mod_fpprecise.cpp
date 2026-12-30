@@ -1682,7 +1682,7 @@ struct Set;
 extern "C" Set* qhmem_tempstack;
 extern "C" Facet* qh_facet_list;
 extern "C" void* qh_ferr;
-extern "C" void* qh_fout;
+extern "C" void* qh_fout_14D4114A0;
 extern "C" int qh_hull_dim, qh_normal_size, qh_PRINTout[28];
 extern "C" int qh_flag_14D410D00, qh_flag_14D410D28, qh_flag_14D410B58, qh_flag_14D410B64;
 extern "C" int qh_flag_14D410C6C, qh_flag_14D410BEC, qh_flag_14D410B80, qh_flag_14D410CAC;
@@ -1723,9 +1723,9 @@ extern "C" DECOMP_NOINLINE void qh_produce_output()
     if (qh_flag_14D410C6C)
         PrintSummary_14055A920(qh_ferr);
     else if (!qh_PRINTout[0])
-        PrintSummary_14055A920(qh_fout);
+        PrintSummary_14055A920(qh_fout_14D4114A0);
     for (int i = 0; i < 28; ++i)
-        PrintFacets_14056EC70(qh_fout, qh_PRINTout[i], qh_facet_list, nullptr, 0);
+        PrintFacets_14056EC70(qh_fout_14D4114A0, qh_PRINTout[i], qh_facet_list, nullptr, 0);
     for (int i = 194; i; )
         qh_stat_flags_14D412646[--i] = 0;
     if (qh_flag_14D410BEC && !qh_flag_14D410B80 && (qh_bound_14D411560 > DBL_MAX / 2 || qh_flag_14D410CAC))

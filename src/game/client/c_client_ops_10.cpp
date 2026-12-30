@@ -2,6 +2,7 @@
 #include "tier0/platform.h"
 #include <stdarg.h>
 #include <stdio.h>
+#include <wchar.h>
 #include "vscript/script_numeric.h"
 #include <intrin.h>
 #include <math.h>
@@ -100,11 +101,11 @@ using namespace AgW6kScanfRand;
 extern "C" {
 
 // @decomp va=0x1406bd950 symbol=sub_1406bd950 status=cleaned name=sub_1406bd950 subsys=client_entities
-DECOMP_NOINLINE s32 sub_1406bd950(const char* text, const char* fmt, ...)
+DECOMP_NOINLINE s32 sub_1406bd950(const wchar_t* text, const wchar_t* fmt, ...)
 {
     va_list args;
     va_start(args, fmt);
-    s32 ret = vsscanf(text, fmt, args);
+    s32 ret = vswscanf(text, fmt, args);
     va_end(args);
     return ret;
 }

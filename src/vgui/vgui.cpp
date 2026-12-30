@@ -130,7 +130,7 @@ extern "C"
 {
 extern void* g_pFocusChangedCallback;
 extern vgui::VGuiAppDependency g_VGuiDependencies[];
-extern vgui::IInputSystem* g_pInputSystem;
+extern vgui::IInputSystem* g_pInputSystem_14D40B380;
 extern u8 g_KeyValuesSystemVGui[];
 
 extern void CVGui_DispatchMessages(vgui::CVGui* self);
@@ -222,9 +222,9 @@ extern "C" DECOMP_NOINLINE bool CSystem_SetWatchForComputerUse(vgui::CSystem* se
 extern "C" DECOMP_NOINLINE int CSystem_KeyCode_VirtualKeyToVGUI(vgui::CSystem* self, int key)
 {
     (void)self;
-    if (!g_pInputSystem)
+    if (!g_pInputSystem_14D40B380)
         return 0;
-    return g_pInputSystem->VirtualKeyToButtonCode(key);
+    return g_pInputSystem_14D40B380->VirtualKeyToButtonCode(key);
 }
 
 // @decomp va=0x140511c70 symbol=CSystem_GetTimeMillis status=cleaned name=CSystem::GetTimeMillis subsys=vgui_and_input

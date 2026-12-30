@@ -401,7 +401,7 @@ struct Prediction
     }* methods;
 };
 
-extern "C" EngineState g_EngineState;
+extern "C" EngineState g_EngineState_141741310;
 extern "C" Prediction* g_Prediction;
 extern "C" int g_SignonState;
 extern "C" bool g_SnapshotPending;
@@ -421,7 +421,7 @@ extern "C" bool g_UpdatePending;
 extern "C" DECOMP_NOINLINE void CL_RunPrediction_1402C3100()
 {
     if (g_SignonState != 8 || g_SnapshotPending || !g_ClientInitialized ||
-        g_EngineState.methods->IsPaused(&g_EngineState))
+        g_EngineState_141741310.methods->IsPaused(&g_EngineState_141741310))
         return;
 
     const int deltaTick = g_DeltaTick;

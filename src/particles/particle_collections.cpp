@@ -267,7 +267,7 @@ struct CScriptDamageInfo
 
 extern "C" {
 extern IModelInfo* g_pModelInfo;
-extern CGlobalState* g_pGlobals;
+extern CGlobalState* g_pServerGlobals_14D4EC368;
 extern CAISettingsRec* g_pAISettings;
 extern CWeaponDefEntry* g_pWeaponDefs;
 extern CParticleScriptMgr* g_pParticleScriptMgr;
@@ -509,7 +509,7 @@ extern "C" DECOMP_NOINLINE bool CBaseEntity_IsInTimeWindow(const CBaseEntityEx* 
 {
     if (self->m_bDormant != 0)
         return false;
-    f32 flTime = g_pGlobals->m_flCurTime;
+    f32 flTime = g_pServerGlobals_14D4EC368->m_flCurTime;
     return flTime >= self->m_flWindowStart && flTime <= self->m_flWindowEnd;
 }
 

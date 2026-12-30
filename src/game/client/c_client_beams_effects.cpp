@@ -1390,10 +1390,10 @@ struct KickOwnerKW8
 
 extern "C"
 {
-    extern ConVarIntKW8*  g_pKickEnableA_KW8;
-    extern ConVarIntKW8*  g_pKickEnableB_KW8;
-    extern IViewStateKW8* g_pViewState_KW8;
-    extern ConVarFltKW8*  g_pKickDur_KW8;
+    extern ConVarIntKW8*  g_pKickEnableA_1422C12D8;
+    extern ConVarIntKW8*  g_pKickEnableB_1418095A8;
+    extern IViewStateKW8* g_pViewState_14D415040;
+    extern ConVarFltKW8*  g_pKickDur_1422B6948;
 }
 
 static __forceinline float MaxZeroKW8(float dt)
@@ -1419,17 +1419,41 @@ static __forceinline float SmoothStepInv4KW8(float dt)
 
 extern "C" {
 
+#pragma float_control(precise, on, push)
+// @decomp va=0x140679b10 symbol=AccumKickScalar_140679B10 status=cleaned name=AccumKickScalar subsys=client_entities
+DECOMP_NOINLINE float AccumKickScalar_140679B10(KickOwnerKW8* pThis, float flCurTime)
+{
+    float total = 0.0f;
+    if (g_pKickEnableA_1422C12D8->m_nVal && g_pKickEnableB_1418095A8->m_nVal &&
+        !g_pViewState_14D415040->vtbl->IsDisabled(g_pViewState_14D415040) &&
+        g_pViewState_14D415040->vtbl->IsActive(g_pViewState_14D415040))
+    {
+        for (s32 i = 0; i < 8; ++i)
+        {
+            float dt = flCurTime - pThis->m_Entries[i].m_flTime;
+            if (!(dt >= 0.25f))
+            {
+                float w = SmoothStepInv4KW8(dt);
+                total += w * pThis->m_Entries[i].m_flB;
+            }
+        }
+        return total;
+    }
+    return 0.0f;
+}
+#pragma float_control(pop)
+
 // @decomp va=0x140679680 symbol=AccumKickVec_679680 status=cleaned name=sub_140679680 subsys=client_entities
 void AccumKickVec_679680(KickOwnerKW8* pThis, Vec3KW8* pOut, float flCurTime)
 {
-    if (!g_pKickEnableA_KW8->m_nVal || !g_pKickEnableB_KW8->m_nVal)
+    if (!g_pKickEnableA_1422C12D8->m_nVal || !g_pKickEnableB_1418095A8->m_nVal)
         return;
-    if (g_pViewState_KW8->vtbl->IsDisabled(g_pViewState_KW8))
+    if (g_pViewState_14D415040->vtbl->IsDisabled(g_pViewState_14D415040))
         return;
-    if (!g_pViewState_KW8->vtbl->IsActive(g_pViewState_KW8))
+    if (!g_pViewState_14D415040->vtbl->IsActive(g_pViewState_14D415040))
         return;
 
-    float flDur = g_pKickDur_KW8->m_flVal;
+    float flDur = g_pKickDur_1422B6948->m_flVal;
     for (s32 i = 0; i < 8; ++i)
     {
         float dt = flCurTime - pThis->m_Entries[i].m_flTime;
@@ -1450,14 +1474,14 @@ void AccumKickVec_679680(KickOwnerKW8* pThis, Vec3KW8* pOut, float flCurTime)
 // @decomp va=0x14067a1c0 symbol=AccumKickPair_67A1C0 status=cleaned name=sub_14067a1c0 subsys=client_entities
 void AccumKickPair_67A1C0(KickOwnerKW8* pThis, float* pOutC, float* pOutD, float flCurTime)
 {
-    if (!g_pKickEnableA_KW8->m_nVal || !g_pKickEnableB_KW8->m_nVal)
+    if (!g_pKickEnableA_1422C12D8->m_nVal || !g_pKickEnableB_1418095A8->m_nVal)
         return;
-    if (g_pViewState_KW8->vtbl->IsDisabled(g_pViewState_KW8))
+    if (g_pViewState_14D415040->vtbl->IsDisabled(g_pViewState_14D415040))
         return;
-    if (!g_pViewState_KW8->vtbl->IsActive(g_pViewState_KW8))
+    if (!g_pViewState_14D415040->vtbl->IsActive(g_pViewState_14D415040))
         return;
 
-    float flDur = g_pKickDur_KW8->m_flVal;
+    float flDur = g_pKickDur_1422B6948->m_flVal;
     for (s32 i = 0; i < 8; ++i)
     {
         float dt = flCurTime - pThis->m_Entries[i].m_flTime;

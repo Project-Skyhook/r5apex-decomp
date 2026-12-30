@@ -785,7 +785,7 @@ namespace VguiStraightControlsImpl {
 
 extern "C"
 {
-    extern ISurface* g_pVGuiSurface;
+    extern ISurface* g_pVGuiSurface_14D40B358;
     extern void* g_vtable_FrameSysBtn;
     void vsc_button_ctor(FrameSysBtnObj* self, FrameSysBtnParent* parent, const char* name, void* a4, void* a5, void* a6);
     void vsc_register_color_prop(LabelObj* self, u32* pField, const char* name);
@@ -838,14 +838,14 @@ extern "C" DECOMP_NOINLINE void ListPanel_SetColumnText(ListPanelObj* self, int 
 // @decomp va=0x1404c8b90 symbol=VGuiPanel_ForwardVf0c0 status=cleaned name=shared_vfunc_4c8b90 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiPanel_ForwardVf0c0(PanelBase* self, void* a, void* b, void* c, void* d)
 {
-    ISurface* s = g_pVGuiSurface;
+    ISurface* s = g_pVGuiSurface_14D40B358;
     s->Vf0c0(self->GetVPanel(), a, b, c, d);
 }
 
 // @decomp va=0x1404c83c0 symbol=VGuiPanel_ForwardVf0b0 status=cleaned name=shared_vfunc_4c83c0 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiPanel_ForwardVf0b0(PanelBase* self, void* a, void* b, void* c, void* d)
 {
-    ISurface* s = g_pVGuiSurface;
+    ISurface* s = g_pVGuiSurface_14D40B358;
     s->Vf0b0(self->GetVPanel(), a, b, c, d);
 }
 } // namespace VguiStraightControlsImpl

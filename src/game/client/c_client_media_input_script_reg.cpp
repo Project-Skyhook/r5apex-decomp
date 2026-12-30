@@ -3,43 +3,14 @@
 // Media, video, DOF, gamepad, button-pair, pakfile, and class script bindings.
 #include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
-#include "vscript/native_registration.h"
+#include "vscript/script_registration.h"
 #include "vscript/script_constant.h"
 #include <emmintrin.h>
 
 // ===========================================================================
 namespace BinkScriptReg
 {
-struct ParamVec
-{
-    u32* m_pMemory;        // +0x00
-    s64  m_nCapacity;      // +0x08
-    s64  m_nCountAndGrow;  // +0x10
-    s32  m_nSize;          // +0x18
-    s32  m_nPad1c;         // +0x1c
-    ~ParamVec();
-};
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-    ~ScriptFuncBinding();
-};
-} // namespace BinkScriptReg
-namespace BinkScriptReg
-{
+using ScriptFuncBinding = ScriptRegistration::StaticBinding;
 
 extern "C"
 {
@@ -56,27 +27,13 @@ extern "C"
     void Adapter_StartVideoOnChannel();
 }
 
-static __forceinline void Script_AddParam(ParamVec& v, u32 val)
-{
-    int index = v.m_nSize;
-    s64 required = s64(index + 1) - v.m_nCapacity;
-    int current = index;
-    if (required > 0)
-    {
-        UtlMem4_Grow(&v, required);
-        current = v.m_nSize;
-    }
-    v.m_nSize = current + 1;
-    v.m_pMemory[index] = val;
-}
-
 // @decomp va=0x14077fec0 symbol=RegisterBinkScriptFunctions status=cleaned name=RegisterBinkScriptFunctions subsys=client_entities
 extern "C" void RegisterBinkScriptFunctions(void* vm)
 {
     {
         static ScriptFuncBinding s_binding_0;
-        s_binding_0.m_ParamVec.m_nCountAndGrow = 1;
-        s_binding_0.m_ParamVec.m_nSize = 0;
+        s_binding_0.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        s_binding_0.m_ParamVec.m_Size = 0;
         s_binding_0.m_pszDescription = "Start a video on a Bink channel";
         s_binding_0.m_pParamTypes = nullptr;
         s_binding_0.m_pszArgTypes = "int channelId, asset videoFile, bool isLooping, float startTimeDelay";
@@ -88,16 +45,16 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_0.m_pszReturnType = "void";
         s_binding_0.m_nFlags = 0;
         EnsureCapacity_140317430(&s_binding_0.m_ParamVec, 4);
-        Script_AddParam(s_binding_0.m_ParamVec, 0x5);
-        Script_AddParam(s_binding_0.m_ParamVec, 0x22);
-        Script_AddParam(s_binding_0.m_ParamVec, 0x6);
-        Script_AddParam(s_binding_0.m_ParamVec, 0x1);
+        s_binding_0.m_ParamVec.AddParameter(0x5);
+        s_binding_0.m_ParamVec.AddParameter(0x22);
+        s_binding_0.m_ParamVec.AddParameter(0x6);
+        s_binding_0.m_ParamVec.AddParameter(0x1);
         s_binding_0.m_pAdapter = (void*)&Adapter_StartVideoOnChannel;
         Register_141058EA0(vm, &s_binding_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_1;
-        s_binding_1.m_ParamVec.m_nSize = 0;
+        s_binding_1.m_ParamVec.m_Size = 0;
         s_binding_1.m_pszDescription = "Stop a video on a Bink channel";
         s_binding_1.m_pParamTypes = nullptr;
         s_binding_1.m_pszScriptName = "StopVideoOnChannel";
@@ -108,15 +65,14 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_1.m_pszReturnType = nullptr;
         s_binding_1.m_pszArgTypes = nullptr;
         s_binding_1.m_nFlags = 0;
-        s_binding_1.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_1.m_ParamVec, 1);
-        Script_AddParam(s_binding_1.m_ParamVec, 0x5);
+        s_binding_1.m_ParamVec.ReserveParameters(1);
+        s_binding_1.m_ParamVec.AddParameter(0x5);
         s_binding_1.m_pAdapter = (void*)&Adapter_StopVideoOnChannel;
         Register_141058EA0(vm, &s_binding_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_2;
-        s_binding_2.m_ParamVec.m_nSize = 0;
+        s_binding_2.m_ParamVec.m_Size = 0;
         s_binding_2.m_pszDescription = "Stop videos on all Bink channels";
         s_binding_2.m_pParamTypes = nullptr;
         s_binding_2.m_pszScriptName = "StopVideoOnAllChannels";
@@ -132,7 +88,7 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
     }
     {
         static ScriptFuncBinding s_binding_3;
-        s_binding_3.m_ParamVec.m_nSize = 0;
+        s_binding_3.m_ParamVec.m_Size = 0;
         s_binding_3.m_pszDescription = "Pause a video on a Bink channel";
         s_binding_3.m_pParamTypes = nullptr;
         s_binding_3.m_pszScriptName = "PauseVideoOnChannel";
@@ -143,15 +99,14 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_3.m_pszReturnType = nullptr;
         s_binding_3.m_pszArgTypes = nullptr;
         s_binding_3.m_nFlags = 0;
-        s_binding_3.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_3.m_ParamVec, 1);
-        Script_AddParam(s_binding_3.m_ParamVec, 0x5);
+        s_binding_3.m_ParamVec.ReserveParameters(1);
+        s_binding_3.m_ParamVec.AddParameter(0x5);
         s_binding_3.m_pAdapter = (void*)&Adapter_PauseVideoOnChannel;
         Register_141058EA0(vm, &s_binding_3, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_4;
-        s_binding_4.m_ParamVec.m_nSize = 0;
+        s_binding_4.m_ParamVec.m_Size = 0;
         s_binding_4.m_pszDescription = "Resume a paused video on a Bink channel";
         s_binding_4.m_pParamTypes = nullptr;
         s_binding_4.m_pszScriptName = "ResumeVideoOnChannel";
@@ -162,15 +117,14 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_4.m_pszReturnType = nullptr;
         s_binding_4.m_pszArgTypes = nullptr;
         s_binding_4.m_nFlags = 0;
-        s_binding_4.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_4.m_ParamVec, 1);
-        Script_AddParam(s_binding_4.m_ParamVec, 0x5);
+        s_binding_4.m_ParamVec.ReserveParameters(1);
+        s_binding_4.m_ParamVec.AddParameter(0x5);
         s_binding_4.m_pAdapter = (void*)&Adapter_ResumeVideoOnChannel;
         Register_141058EA0(vm, &s_binding_4, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_5;
-        s_binding_5.m_ParamVec.m_nSize = 0;
+        s_binding_5.m_ParamVec.m_Size = 0;
         s_binding_5.m_pszDescription = "Is a video currently assigned to this channel.";
         s_binding_5.m_pParamTypes = nullptr;
         s_binding_5.m_pszScriptName = "VideoChannelHasVideoAssigned";
@@ -181,15 +135,14 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_5.m_pszArgTypes = nullptr;
         s_binding_5.m_nFlags = 0;
         s_binding_5.m_nReturnType = 6;
-        s_binding_5.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_5.m_ParamVec, 1);
-        Script_AddParam(s_binding_5.m_ParamVec, 0x5);
+        s_binding_5.m_ParamVec.ReserveParameters(1);
+        s_binding_5.m_ParamVec.AddParameter(0x5);
         s_binding_5.m_pAdapter = (void*)&Adapter_VideoChannelHasVideoAssigned;
         Register_141058EA0(vm, &s_binding_5, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_6;
-        s_binding_6.m_ParamVec.m_nSize = 0;
+        s_binding_6.m_ParamVec.m_Size = 0;
         s_binding_6.m_pszDescription = "Is a video currently playing on this channel (false if no video assigned / stopped).";
         s_binding_6.m_pParamTypes = nullptr;
         s_binding_6.m_pszScriptName = "VideoChannelIsPlaying";
@@ -200,15 +153,14 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_6.m_pszArgTypes = nullptr;
         s_binding_6.m_nFlags = 0;
         s_binding_6.m_nReturnType = 6;
-        s_binding_6.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_6.m_ParamVec, 1);
-        Script_AddParam(s_binding_6.m_ParamVec, 0x5);
+        s_binding_6.m_ParamVec.ReserveParameters(1);
+        s_binding_6.m_ParamVec.AddParameter(0x5);
         s_binding_6.m_pAdapter = (void*)&Adapter_VideoChannelIsPlaying;
         Register_141058EA0(vm, &s_binding_6, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_7;
-        s_binding_7.m_ParamVec.m_nSize = 0;
+        s_binding_7.m_ParamVec.m_Size = 0;
         s_binding_7.m_pszDescription = "Is the video on this channel set to loop (false if no video assigned / stopped).";
         s_binding_7.m_pParamTypes = nullptr;
         s_binding_7.m_pszScriptName = "VideoChannelIsLooping";
@@ -219,15 +171,14 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_7.m_pszArgTypes = nullptr;
         s_binding_7.m_nFlags = 0;
         s_binding_7.m_nReturnType = 6;
-        s_binding_7.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_7.m_ParamVec, 1);
-        Script_AddParam(s_binding_7.m_ParamVec, 0x5);
+        s_binding_7.m_ParamVec.ReserveParameters(1);
+        s_binding_7.m_ParamVec.AddParameter(0x5);
         s_binding_7.m_pAdapter = (void*)&Adapter_VideoChannelIsLooping;
         Register_141058EA0(vm, &s_binding_7, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_8;
-        s_binding_8.m_ParamVec.m_nSize = 0;
+        s_binding_8.m_ParamVec.m_Size = 0;
         s_binding_8.m_pszDescription = "Is the video on this channel paused (false if no video assigned / stopped).";
         s_binding_8.m_pParamTypes = nullptr;
         s_binding_8.m_pszScriptName = "VideoChannelIsPaused";
@@ -238,15 +189,14 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_8.m_pszArgTypes = nullptr;
         s_binding_8.m_nFlags = 0;
         s_binding_8.m_nReturnType = 6;
-        s_binding_8.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_8.m_ParamVec, 1);
-        Script_AddParam(s_binding_8.m_ParamVec, 0x5);
+        s_binding_8.m_ParamVec.ReserveParameters(1);
+        s_binding_8.m_ParamVec.AddParameter(0x5);
         s_binding_8.m_pAdapter = (void*)&Adapter_VideoChannelIsPaused;
         Register_141058EA0(vm, &s_binding_8, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_9;
-        s_binding_9.m_ParamVec.m_nSize = 0;
+        s_binding_9.m_ParamVec.m_Size = 0;
         s_binding_9.m_pszDescription = "Is the video finished playing (false if no video assigned / stopped). Also false for looping videos.";
         s_binding_9.m_pParamTypes = nullptr;
         s_binding_9.m_pszScriptName = "VideoChannelIsFinished";
@@ -257,15 +207,14 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_9.m_pszArgTypes = nullptr;
         s_binding_9.m_nFlags = 0;
         s_binding_9.m_nReturnType = 6;
-        s_binding_9.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_9.m_ParamVec, 1);
-        Script_AddParam(s_binding_9.m_ParamVec, 0x5);
+        s_binding_9.m_ParamVec.ReserveParameters(1);
+        s_binding_9.m_ParamVec.AddParameter(0x5);
         s_binding_9.m_pAdapter = (void*)&Adapter_VideoChannelIsFinished;
         Register_141058EA0(vm, &s_binding_9, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_10;
-        s_binding_10.m_ParamVec.m_nSize = 0;
+        s_binding_10.m_ParamVec.m_Size = 0;
         s_binding_10.m_pszDescription = "Link a Bink channel to a material that allows video.";
         s_binding_10.m_pParamTypes = nullptr;
         s_binding_10.m_pszArgTypes = "int channelId, asset materialName";
@@ -276,10 +225,9 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_10.m_bIsStatic = 0;
         s_binding_10.m_pszReturnType = "void";
         s_binding_10.m_nFlags = 0;
-        s_binding_10.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_10.m_ParamVec, 2);
-        Script_AddParam(s_binding_10.m_ParamVec, 0x5);
-        Script_AddParam(s_binding_10.m_ParamVec, 0x22);
+        s_binding_10.m_ParamVec.ReserveParameters(2);
+        s_binding_10.m_ParamVec.AddParameter(0x5);
+        s_binding_10.m_ParamVec.AddParameter(0x22);
         s_binding_10.m_pAdapter = (void*)&Adapter_LinkVideoChannelToMaterial;
         Register_141058EA0(vm, &s_binding_10, 0, false, false);
     }
@@ -289,36 +237,7 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
 // ===========================================================================
 namespace VideoScriptReg
 {
-struct ParamVec
-{
-    u32* m_pMemory;        // +0x00
-    s64  m_nCapacity;      // +0x08
-    s64  m_nCountAndGrow;  // +0x10
-    s32  m_nSize;          // +0x18
-    s32  m_nPad1c;         // +0x1c
-    ~ParamVec();
-};
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-    ~ScriptFuncBinding();
-};
-} // namespace VideoScriptReg
-namespace VideoScriptReg
-{
+using ScriptFuncBinding = ScriptRegistration::StaticBinding;
 
 extern "C"
 {
@@ -335,27 +254,13 @@ extern "C"
     void Adapter_PlayVideo();
 }
 
-static __forceinline void Script_AddParam(ParamVec& v, u32 val)
-{
-    int index = v.m_nSize;
-    s64 required = s64(index + 1) - v.m_nCapacity;
-    int current = index;
-    if (required > 0)
-    {
-        UtlMem4_Grow(&v, required);
-        current = v.m_nSize;
-    }
-    v.m_nSize = current + 1;
-    v.m_pMemory[index] = val;
-}
-
 // @decomp va=0x140752bc0 symbol=RegisterVideoScriptFunctions status=cleaned name=RegisterVideoScriptFunctions subsys=client_entities
 extern "C" void RegisterVideoScriptFunctions(void* vm)
 {
     {
         static ScriptFuncBinding s_binding_0;
         s_binding_0.m_pszDescription = "Play a video";
-        s_binding_0.m_ParamVec.m_nSize = 0;
+        s_binding_0.m_ParamVec.m_Size = 0;
         s_binding_0.m_pszScriptName = "PlayVideo";
         s_binding_0.m_pszFunction = "Script_PlayVideo";
         s_binding_0.m_pParamTypes = nullptr;
@@ -370,7 +275,7 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
     }
     {
         static ScriptFuncBinding s_binding_1;
-        s_binding_1.m_ParamVec.m_nSize = 0;
+        s_binding_1.m_ParamVec.m_Size = 0;
         s_binding_1.m_pszDescription = "Plays a video at position using coordinates scaled relative to the base screen resolution";
         s_binding_1.m_pParamTypes = nullptr;
         s_binding_1.m_pszScriptName = "PlayVideoScaled";
@@ -386,7 +291,7 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
     }
     {
         static ScriptFuncBinding s_binding_2;
-        s_binding_2.m_ParamVec.m_nSize = 0;
+        s_binding_2.m_ParamVec.m_Size = 0;
         s_binding_2.m_pszDescription = "Pause all VGUI videos";
         s_binding_2.m_pParamTypes = nullptr;
         s_binding_2.m_pszScriptName = "PauseVideos";
@@ -397,15 +302,14 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
         s_binding_2.m_pszReturnType = nullptr;
         s_binding_2.m_pszArgTypes = nullptr;
         s_binding_2.m_nFlags = 0;
-        s_binding_2.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_2.m_ParamVec, 1);
-        Script_AddParam(s_binding_2.m_ParamVec, 0x5);
+        s_binding_2.m_ParamVec.ReserveParameters(1);
+        s_binding_2.m_ParamVec.AddParameter(0x5);
         s_binding_2.m_pAdapter = (void*)&Adapter_PauseVideos;
         Register_141058EA0(vm, &s_binding_2, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_3;
-        s_binding_3.m_ParamVec.m_nSize = 0;
+        s_binding_3.m_ParamVec.m_Size = 0;
         s_binding_3.m_pszDescription = "Unpause all VGUI videos";
         s_binding_3.m_pParamTypes = nullptr;
         s_binding_3.m_pszScriptName = "UnpauseVideos";
@@ -416,15 +320,14 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
         s_binding_3.m_pszReturnType = nullptr;
         s_binding_3.m_pszArgTypes = nullptr;
         s_binding_3.m_nFlags = 0;
-        s_binding_3.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_3.m_ParamVec, 1);
-        Script_AddParam(s_binding_3.m_ParamVec, 0x5);
+        s_binding_3.m_ParamVec.ReserveParameters(1);
+        s_binding_3.m_ParamVec.AddParameter(0x5);
         s_binding_3.m_pAdapter = (void*)&Adapter_UnpauseVideos;
         Register_141058EA0(vm, &s_binding_3, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_4;
-        s_binding_4.m_ParamVec.m_nSize = 0;
+        s_binding_4.m_ParamVec.m_Size = 0;
         s_binding_4.m_pszDescription = "Hide all VGUI videos";
         s_binding_4.m_pParamTypes = nullptr;
         s_binding_4.m_pszScriptName = "HideVideos";
@@ -435,15 +338,14 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
         s_binding_4.m_pszReturnType = nullptr;
         s_binding_4.m_pszArgTypes = nullptr;
         s_binding_4.m_nFlags = 0;
-        s_binding_4.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_4.m_ParamVec, 1);
-        Script_AddParam(s_binding_4.m_ParamVec, 0x5);
+        s_binding_4.m_ParamVec.ReserveParameters(1);
+        s_binding_4.m_ParamVec.AddParameter(0x5);
         s_binding_4.m_pAdapter = (void*)&Adapter_HideVideos;
         Register_141058EA0(vm, &s_binding_4, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_5;
-        s_binding_5.m_ParamVec.m_nSize = 0;
+        s_binding_5.m_ParamVec.m_Size = 0;
         s_binding_5.m_pszDescription = "Unhide all VGUI videos";
         s_binding_5.m_pParamTypes = nullptr;
         s_binding_5.m_pszScriptName = "ShowVideos";
@@ -454,15 +356,14 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
         s_binding_5.m_pszReturnType = nullptr;
         s_binding_5.m_pszArgTypes = nullptr;
         s_binding_5.m_nFlags = 0;
-        s_binding_5.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_5.m_ParamVec, 1);
-        Script_AddParam(s_binding_5.m_ParamVec, 0x5);
+        s_binding_5.m_ParamVec.ReserveParameters(1);
+        s_binding_5.m_ParamVec.AddParameter(0x5);
         s_binding_5.m_pAdapter = (void*)&Adapter_ShowVideos;
         Register_141058EA0(vm, &s_binding_5, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_6;
-        s_binding_6.m_ParamVec.m_nSize = 0;
+        s_binding_6.m_ParamVec.m_Size = 0;
         s_binding_6.m_pszDescription = "Stop video currently playing";
         s_binding_6.m_pParamTypes = nullptr;
         s_binding_6.m_pszScriptName = "StopVideos";
@@ -473,15 +374,14 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
         s_binding_6.m_pszReturnType = nullptr;
         s_binding_6.m_pszArgTypes = nullptr;
         s_binding_6.m_nFlags = 0;
-        s_binding_6.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_6.m_ParamVec, 1);
-        Script_AddParam(s_binding_6.m_ParamVec, 0x5);
+        s_binding_6.m_ParamVec.ReserveParameters(1);
+        s_binding_6.m_ParamVec.AddParameter(0x5);
         s_binding_6.m_pAdapter = (void*)&Adapter_StopVideos;
         Register_141058EA0(vm, &s_binding_6, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_7;
-        s_binding_7.m_ParamVec.m_nSize = 0;
+        s_binding_7.m_ParamVec.m_Size = 0;
         s_binding_7.m_pszDescription = "Returns true if there is a video currently playing";
         s_binding_7.m_pParamTypes = nullptr;
         s_binding_7.m_pszScriptName = "IsAnyVideoVisible";
@@ -497,7 +397,7 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
     }
     {
         static ScriptFuncBinding s_binding_8;
-        s_binding_8.m_ParamVec.m_nSize = 0;
+        s_binding_8.m_ParamVec.m_Size = 0;
         s_binding_8.m_pszDescription = "Returns true if there is a video currently playing with the given filename";
         s_binding_8.m_pParamTypes = nullptr;
         s_binding_8.m_pszScriptName = "IsPlayingVideo";
@@ -508,9 +408,8 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
         s_binding_8.m_pszArgTypes = nullptr;
         s_binding_8.m_nFlags = 0;
         s_binding_8.m_nReturnType = 6;
-        s_binding_8.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_8.m_ParamVec, 1);
-        Script_AddParam(s_binding_8.m_ParamVec, 0x22);
+        s_binding_8.m_ParamVec.ReserveParameters(1);
+        s_binding_8.m_ParamVec.AddParameter(0x22);
         s_binding_8.m_pAdapter = (void*)&Adapter_IsPlayingVideo;
         Register_141058EA0(vm, &s_binding_8, 0, false, false);
     }
@@ -520,36 +419,7 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
 // ===========================================================================
 namespace DoFScriptReg
 {
-struct ParamVec
-{
-    u32* m_pMemory;        // +0x00
-    s64  m_nCapacity;      // +0x08
-    s64  m_nCountAndGrow;  // +0x10
-    s32  m_nSize;          // +0x18
-    s32  m_nPad1c;         // +0x1c
-    ~ParamVec();
-};
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-    ~ScriptFuncBinding();
-};
-} // namespace DoFScriptReg
-namespace DoFScriptReg
-{
+using ScriptFuncBinding = ScriptRegistration::StaticBinding;
 
 extern "C"
 {
@@ -564,28 +434,14 @@ extern "C"
     void Adapter_DoF_SetNearDepth();
 }
 
-static __forceinline void Script_AddParam(ParamVec& v, u32 val)
-{
-    int index = v.m_nSize;
-    s64 required = s64(index + 1) - v.m_nCapacity;
-    int current = index;
-    if (required > 0)
-    {
-        UtlMem4_Grow(&v, required);
-        current = v.m_nSize;
-    }
-    v.m_nSize = current + 1;
-    v.m_pMemory[index] = val;
-}
-
 // @decomp va=0x14062e8c0 symbol=RegisterDoFScriptFunctions status=cleaned name=RegisterDoFScriptFunctions subsys=client_entities
 extern "C" void RegisterDoFScriptFunctions()
 {
     void* vm = g_pScriptVM;
     {
         static ScriptFuncBinding s_binding_0;
-        s_binding_0.m_ParamVec.m_nCountAndGrow = 1;
-        s_binding_0.m_ParamVec.m_nSize = 0;
+        s_binding_0.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        s_binding_0.m_ParamVec.m_Size = 0;
         s_binding_0.m_pszDescription = "Overrides the near DoF parameters immediately.";
         s_binding_0.m_pParamTypes = nullptr;
         s_binding_0.m_pszScriptName = "DoF_SetNearDepth";
@@ -597,14 +453,14 @@ extern "C" void RegisterDoFScriptFunctions()
         s_binding_0.m_pszArgTypes = nullptr;
         s_binding_0.m_nFlags = 0;
         EnsureCapacity_140317430(&s_binding_0.m_ParamVec, 2);
-        Script_AddParam(s_binding_0.m_ParamVec, 0x1);
-        Script_AddParam(s_binding_0.m_ParamVec, 0x1);
+        s_binding_0.m_ParamVec.AddParameter(0x1);
+        s_binding_0.m_ParamVec.AddParameter(0x1);
         s_binding_0.m_pAdapter = (void*)&Adapter_DoF_SetNearDepth;
         Register_141058EA0(vm, &s_binding_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_1;
-        s_binding_1.m_ParamVec.m_nSize = 0;
+        s_binding_1.m_ParamVec.m_Size = 0;
         s_binding_1.m_pszDescription = "Overrides the near DoF parameters over a period of time.";
         s_binding_1.m_pParamTypes = nullptr;
         s_binding_1.m_pszScriptName = "DoF_LerpNearDepth";
@@ -615,17 +471,16 @@ extern "C" void RegisterDoFScriptFunctions()
         s_binding_1.m_pszReturnType = nullptr;
         s_binding_1.m_pszArgTypes = nullptr;
         s_binding_1.m_nFlags = 0;
-        s_binding_1.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_1.m_ParamVec, 3);
-        Script_AddParam(s_binding_1.m_ParamVec, 0x1);
-        Script_AddParam(s_binding_1.m_ParamVec, 0x1);
-        Script_AddParam(s_binding_1.m_ParamVec, 0x1);
+        s_binding_1.m_ParamVec.ReserveParameters(3);
+        s_binding_1.m_ParamVec.AddParameter(0x1);
+        s_binding_1.m_ParamVec.AddParameter(0x1);
+        s_binding_1.m_ParamVec.AddParameter(0x1);
         s_binding_1.m_pAdapter = (void*)&Adapter_DoF_LerpNearDepth;
         Register_141058EA0(vm, &s_binding_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_2;
-        s_binding_2.m_ParamVec.m_nSize = 0;
+        s_binding_2.m_ParamVec.m_Size = 0;
         s_binding_2.m_pszDescription = "Overrides the far DoF parameters immediately.";
         s_binding_2.m_pParamTypes = nullptr;
         s_binding_2.m_pszScriptName = "DoF_SetFarDepth";
@@ -636,16 +491,15 @@ extern "C" void RegisterDoFScriptFunctions()
         s_binding_2.m_pszReturnType = nullptr;
         s_binding_2.m_pszArgTypes = nullptr;
         s_binding_2.m_nFlags = 0;
-        s_binding_2.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_2.m_ParamVec, 2);
-        Script_AddParam(s_binding_2.m_ParamVec, 0x1);
-        Script_AddParam(s_binding_2.m_ParamVec, 0x1);
+        s_binding_2.m_ParamVec.ReserveParameters(2);
+        s_binding_2.m_ParamVec.AddParameter(0x1);
+        s_binding_2.m_ParamVec.AddParameter(0x1);
         s_binding_2.m_pAdapter = (void*)&Adapter_DoF_SetFarDepth;
         Register_141058EA0(vm, &s_binding_2, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_3;
-        s_binding_3.m_ParamVec.m_nSize = 0;
+        s_binding_3.m_ParamVec.m_Size = 0;
         s_binding_3.m_pszDescription = "Overrides the far DoF parameters over a period of time.";
         s_binding_3.m_pParamTypes = nullptr;
         s_binding_3.m_pszScriptName = "DoF_LerpFarDepth";
@@ -656,17 +510,16 @@ extern "C" void RegisterDoFScriptFunctions()
         s_binding_3.m_pszReturnType = nullptr;
         s_binding_3.m_pszArgTypes = nullptr;
         s_binding_3.m_nFlags = 0;
-        s_binding_3.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_3.m_ParamVec, 3);
-        Script_AddParam(s_binding_3.m_ParamVec, 0x1);
-        Script_AddParam(s_binding_3.m_ParamVec, 0x1);
-        Script_AddParam(s_binding_3.m_ParamVec, 0x1);
+        s_binding_3.m_ParamVec.ReserveParameters(3);
+        s_binding_3.m_ParamVec.AddParameter(0x1);
+        s_binding_3.m_ParamVec.AddParameter(0x1);
+        s_binding_3.m_ParamVec.AddParameter(0x1);
         s_binding_3.m_pAdapter = (void*)&Adapter_DoF_LerpFarDepth;
         Register_141058EA0(vm, &s_binding_3, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_4;
-        s_binding_4.m_ParamVec.m_nSize = 0;
+        s_binding_4.m_ParamVec.m_Size = 0;
         s_binding_4.m_pszDescription = "Restores the near DoF parameters to their defaults immediately.";
         s_binding_4.m_pParamTypes = nullptr;
         s_binding_4.m_pszScriptName = "DoF_SetNearDepthToDefault";
@@ -682,7 +535,7 @@ extern "C" void RegisterDoFScriptFunctions()
     }
     {
         static ScriptFuncBinding s_binding_5;
-        s_binding_5.m_ParamVec.m_nSize = 0;
+        s_binding_5.m_ParamVec.m_Size = 0;
         s_binding_5.m_pszDescription = "Restores the near DoF parameters to their defaults over a period of time.";
         s_binding_5.m_pParamTypes = nullptr;
         s_binding_5.m_pszScriptName = "DoF_LerpNearDepthToDefault";
@@ -693,15 +546,14 @@ extern "C" void RegisterDoFScriptFunctions()
         s_binding_5.m_pszReturnType = nullptr;
         s_binding_5.m_pszArgTypes = nullptr;
         s_binding_5.m_nFlags = 0;
-        s_binding_5.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_5.m_ParamVec, 1);
-        Script_AddParam(s_binding_5.m_ParamVec, 0x1);
+        s_binding_5.m_ParamVec.ReserveParameters(1);
+        s_binding_5.m_ParamVec.AddParameter(0x1);
         s_binding_5.m_pAdapter = (void*)&Adapter_DoF_LerpNearDepthToDefault;
         Register_141058EA0(vm, &s_binding_5, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_6;
-        s_binding_6.m_ParamVec.m_nSize = 0;
+        s_binding_6.m_ParamVec.m_Size = 0;
         s_binding_6.m_pszDescription = "Restores the far DoF parameters to their defaults immediately.";
         s_binding_6.m_pParamTypes = nullptr;
         s_binding_6.m_pszScriptName = "DoF_SetFarDepthToDefault";
@@ -717,7 +569,7 @@ extern "C" void RegisterDoFScriptFunctions()
     }
     {
         static ScriptFuncBinding s_binding_7;
-        s_binding_7.m_ParamVec.m_nSize = 0;
+        s_binding_7.m_ParamVec.m_Size = 0;
         s_binding_7.m_pszDescription = "Restores the far DoF parameters to their defaults over a period of time.";
         s_binding_7.m_pParamTypes = nullptr;
         s_binding_7.m_pszScriptName = "DoF_LerpFarDepthToDefault";
@@ -728,9 +580,8 @@ extern "C" void RegisterDoFScriptFunctions()
         s_binding_7.m_pszReturnType = nullptr;
         s_binding_7.m_pszArgTypes = nullptr;
         s_binding_7.m_nFlags = 0;
-        s_binding_7.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_7.m_ParamVec, 1);
-        Script_AddParam(s_binding_7.m_ParamVec, 0x1);
+        s_binding_7.m_ParamVec.ReserveParameters(1);
+        s_binding_7.m_ParamVec.AddParameter(0x1);
         s_binding_7.m_pAdapter = (void*)&Adapter_DoF_LerpFarDepthToDefault;
         Register_141058EA0(vm, &s_binding_7, 0, false, false);
     }
@@ -740,36 +591,7 @@ extern "C" void RegisterDoFScriptFunctions()
 // ===========================================================================
 namespace ButtonPairScriptReg
 {
-struct ParamVec
-{
-    u32* m_pMemory;        // +0x00
-    s64  m_nCapacity;      // +0x08
-    s64  m_nCountAndGrow;  // +0x10
-    s32  m_nSize;          // +0x18
-    s32  m_nPad1c;         // +0x1c
-    ~ParamVec();
-};
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-    ~ScriptFuncBinding();
-};
-} // namespace ButtonPairScriptReg
-namespace ButtonPairScriptReg
-{
+using ScriptFuncBinding = ScriptRegistration::StaticBinding;
 
 extern "C"
 {
@@ -784,27 +606,13 @@ extern "C"
     void Adapter_LinkButtonPair();
 }
 
-static __forceinline void Script_AddParam(ParamVec& v, u32 val)
-{
-    int index = v.m_nSize;
-    s64 required = s64(index + 1) - v.m_nCapacity;
-    int current = index;
-    if (required > 0)
-    {
-        UtlMem4_Grow(&v, required);
-        current = v.m_nSize;
-    }
-    v.m_nSize = current + 1;
-    v.m_pMemory[index] = val;
-}
-
 // @decomp va=0x140702d30 symbol=RegisterButtonPairScriptFunctions status=cleaned name=RegisterButtonPairScriptFunctions subsys=client_entities
 extern "C" void RegisterButtonPairScriptFunctions(void* vm)
 {
     {
         static ScriptFuncBinding s_binding_0;
-        s_binding_0.m_ParamVec.m_nCountAndGrow = 1;
-        s_binding_0.m_ParamVec.m_nSize = 0;
+        s_binding_0.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        s_binding_0.m_ParamVec.m_Size = 0;
         s_binding_0.m_pszDescription = "Links a pair of buttons to an output";
         s_binding_0.m_pParamTypes = nullptr;
         s_binding_0.m_pszScriptName = "LinkButtonPair";
@@ -816,15 +624,15 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_0.m_pszArgTypes = nullptr;
         s_binding_0.m_nFlags = 0;
         EnsureCapacity_140317430(&s_binding_0.m_ParamVec, 3);
-        Script_AddParam(s_binding_0.m_ParamVec, 0x5);
-        Script_AddParam(s_binding_0.m_ParamVec, 0x5);
-        Script_AddParam(s_binding_0.m_ParamVec, 0x5);
+        s_binding_0.m_ParamVec.AddParameter(0x5);
+        s_binding_0.m_ParamVec.AddParameter(0x5);
+        s_binding_0.m_ParamVec.AddParameter(0x5);
         s_binding_0.m_pAdapter = (void*)&Adapter_LinkButtonPair;
         Register_141058EA0(vm, &s_binding_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_1;
-        s_binding_1.m_ParamVec.m_nSize = 0;
+        s_binding_1.m_ParamVec.m_Size = 0;
         s_binding_1.m_pszScriptName = "PingCommandQueueTrace";
         s_binding_1.m_pszDescription = "";
         s_binding_1.m_pszFunction = "Script_PingCommandQueueTrace";
@@ -842,7 +650,7 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         static ScriptFuncBinding s_binding_2;
         s_binding_2.m_pszDescription = "";
         s_binding_2.m_pszArgTypes = "int pingType, int userTicketId";
-        s_binding_2.m_ParamVec.m_nSize = 0;
+        s_binding_2.m_ParamVec.m_Size = 0;
         s_binding_2.m_pszScriptName = "PingCommandExecuteQueued";
         s_binding_2.m_pParamTypes = nullptr;
         s_binding_2.m_pszFunction = "Script_PingCommandExecuteQueued";
@@ -851,10 +659,9 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_2.m_bIsStatic = 0;
         s_binding_2.m_pszReturnType = "void";
         s_binding_2.m_nFlags = 0;
-        s_binding_2.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_2.m_ParamVec, 2);
-        Script_AddParam(s_binding_2.m_ParamVec, 0x5);
-        Script_AddParam(s_binding_2.m_ParamVec, 0x5);
+        s_binding_2.m_ParamVec.ReserveParameters(2);
+        s_binding_2.m_ParamVec.AddParameter(0x5);
+        s_binding_2.m_ParamVec.AddParameter(0x5);
         s_binding_2.m_pAdapter = (void*)&Adapter_PingCommandExecuteQueued;
         Register_141058EA0(vm, &s_binding_2, 0, false, false);
     }
@@ -862,7 +669,7 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         static ScriptFuncBinding s_binding_3;
         s_binding_3.m_pszDescription = "";
         s_binding_3.m_pszArgTypes = "int pingType, vector pingOrigin, entity pingEnt, int userTicketId";
-        s_binding_3.m_ParamVec.m_nSize = 0;
+        s_binding_3.m_ParamVec.m_Size = 0;
         s_binding_3.m_pszScriptName = "PingCommandExecuteUsePrompt";
         s_binding_3.m_pParamTypes = nullptr;
         s_binding_3.m_pszFunction = "Script_PingCommandExecuteUsePrompt";
@@ -871,12 +678,11 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_3.m_bIsStatic = 0;
         s_binding_3.m_pszReturnType = "void";
         s_binding_3.m_nFlags = 0;
-        s_binding_3.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_3.m_ParamVec, 4);
-        Script_AddParam(s_binding_3.m_ParamVec, 0x5);
-        Script_AddParam(s_binding_3.m_ParamVec, 0x3);
-        Script_AddParam(s_binding_3.m_ParamVec, 0xd);
-        Script_AddParam(s_binding_3.m_ParamVec, 0x5);
+        s_binding_3.m_ParamVec.ReserveParameters(4);
+        s_binding_3.m_ParamVec.AddParameter(0x5);
+        s_binding_3.m_ParamVec.AddParameter(0x3);
+        s_binding_3.m_ParamVec.AddParameter(0xd);
+        s_binding_3.m_ParamVec.AddParameter(0x5);
         s_binding_3.m_pAdapter = (void*)&Adapter_PingCommandExecuteUsePrompt;
         Register_141058EA0(vm, &s_binding_3, 0, false, false);
     }
@@ -884,7 +690,7 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         static ScriptFuncBinding s_binding_4;
         s_binding_4.m_pszDescription = "";
         s_binding_4.m_pszArgTypes = "entity ent, int userTicketId";
-        s_binding_4.m_ParamVec.m_nSize = 0;
+        s_binding_4.m_ParamVec.m_Size = 0;
         s_binding_4.m_pszScriptName = "PingCommandExecuteEnemySpotted";
         s_binding_4.m_pParamTypes = nullptr;
         s_binding_4.m_pszFunction = "Script_PingCommandExecuteEnemySpotted";
@@ -893,16 +699,15 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_4.m_bIsStatic = 0;
         s_binding_4.m_pszReturnType = "void";
         s_binding_4.m_nFlags = 0;
-        s_binding_4.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_4.m_ParamVec, 2);
-        Script_AddParam(s_binding_4.m_ParamVec, 0xd);
-        Script_AddParam(s_binding_4.m_ParamVec, 0x5);
+        s_binding_4.m_ParamVec.ReserveParameters(2);
+        s_binding_4.m_ParamVec.AddParameter(0xd);
+        s_binding_4.m_ParamVec.AddParameter(0x5);
         s_binding_4.m_pAdapter = (void*)&Adapter_PingCommandExecuteEnemySpotted;
         Register_141058EA0(vm, &s_binding_4, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_5;
-        s_binding_5.m_ParamVec.m_nSize = 0;
+        s_binding_5.m_ParamVec.m_Size = 0;
         s_binding_5.m_pszDescription = "Adds a mod to a weapon in the local player's inventory.";
         s_binding_5.m_pParamTypes = nullptr;
         s_binding_5.m_pszScriptName = "WeaponModCommand_Add";
@@ -913,16 +718,15 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_5.m_pszReturnType = "void";
         s_binding_5.m_pszArgTypes = "entity weapon, string modName";
         s_binding_5.m_nFlags = 0;
-        s_binding_5.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_5.m_ParamVec, 2);
-        Script_AddParam(s_binding_5.m_ParamVec, 0xd);
-        Script_AddParam(s_binding_5.m_ParamVec, 0x22);
+        s_binding_5.m_ParamVec.ReserveParameters(2);
+        s_binding_5.m_ParamVec.AddParameter(0xd);
+        s_binding_5.m_ParamVec.AddParameter(0x22);
         s_binding_5.m_pAdapter = (void*)&Adapter_WeaponModCommand_Add;
         Register_141058EA0(vm, &s_binding_5, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_6;
-        s_binding_6.m_ParamVec.m_nSize = 0;
+        s_binding_6.m_ParamVec.m_Size = 0;
         s_binding_6.m_pszDescription = "Removes a mod from a weapon in the local player's inventory.";
         s_binding_6.m_pParamTypes = nullptr;
         s_binding_6.m_pszScriptName = "WeaponModCommand_Remove";
@@ -933,16 +737,15 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_6.m_pszReturnType = "void";
         s_binding_6.m_pszArgTypes = "entity weapon, string modName";
         s_binding_6.m_nFlags = 0;
-        s_binding_6.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_6.m_ParamVec, 2);
-        Script_AddParam(s_binding_6.m_ParamVec, 0xd);
-        Script_AddParam(s_binding_6.m_ParamVec, 0x22);
+        s_binding_6.m_ParamVec.ReserveParameters(2);
+        s_binding_6.m_ParamVec.AddParameter(0xd);
+        s_binding_6.m_ParamVec.AddParameter(0x22);
         s_binding_6.m_pAdapter = (void*)&Adapter_WeaponModCommand_Remove;
         Register_141058EA0(vm, &s_binding_6, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_7;
-        s_binding_7.m_ParamVec.m_nSize = 0;
+        s_binding_7.m_ParamVec.m_Size = 0;
         s_binding_7.m_pszDescription = "Toggles a mod on the active weapon.";
         s_binding_7.m_pParamTypes = nullptr;
         s_binding_7.m_pszArgTypes = "string modName";
@@ -953,15 +756,14 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_7.m_bIsStatic = 0;
         s_binding_7.m_pszReturnType = "void";
         s_binding_7.m_nFlags = 0;
-        s_binding_7.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_7.m_ParamVec, 1);
-        Script_AddParam(s_binding_7.m_ParamVec, 0x22);
+        s_binding_7.m_ParamVec.ReserveParameters(1);
+        s_binding_7.m_ParamVec.AddParameter(0x22);
         s_binding_7.m_pAdapter = (void*)&Adapter_WeaponModCommand_Toggle;
         Register_141058EA0(vm, &s_binding_7, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_8;
-        s_binding_8.m_ParamVec.m_nSize = 0;
+        s_binding_8.m_ParamVec.m_Size = 0;
         s_binding_8.m_pszDescription = "Activates the specified offhand weapon.";
         s_binding_8.m_pParamTypes = nullptr;
         s_binding_8.m_pszArgTypes = "int offhandIndex";
@@ -972,9 +774,8 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_8.m_bIsStatic = 0;
         s_binding_8.m_pszReturnType = "void";
         s_binding_8.m_nFlags = 0;
-        s_binding_8.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_8.m_ParamVec, 1);
-        Script_AddParam(s_binding_8.m_ParamVec, 0x5);
+        s_binding_8.m_ParamVec.ReserveParameters(1);
+        s_binding_8.m_ParamVec.AddParameter(0x5);
         s_binding_8.m_pAdapter = (void*)&Adapter_ActivateOffhandWeaponByIndex;
         Register_141058EA0(vm, &s_binding_8, 0, false, false);
     }
@@ -984,36 +785,7 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
 // ===========================================================================
 namespace GamepadScriptReg
 {
-struct ParamVec
-{
-    u32* m_pMemory;        // +0x00
-    s64  m_nCapacity;      // +0x08
-    s64  m_nCountAndGrow;  // +0x10
-    s32  m_nSize;          // +0x18
-    s32  m_nPad1c;         // +0x1c
-    ~ParamVec();
-};
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-    ~ScriptFuncBinding();
-};
-} // namespace GamepadScriptReg
-namespace GamepadScriptReg
-{
+using ScriptFuncBinding = ScriptRegistration::StaticBinding;
 
 extern "C"
 {
@@ -1025,20 +797,6 @@ extern "C"
     void Adapter_IsGamepadEnabled();
 }
 
-static __forceinline void Script_AddParam(ParamVec& v, u32 val)
-{
-    int index = v.m_nSize;
-    s64 required = s64(index + 1) - v.m_nCapacity;
-    int current = index;
-    if (required > 0)
-    {
-        UtlMem4_Grow(&v, required);
-        current = v.m_nSize;
-    }
-    v.m_nSize = current + 1;
-    v.m_pMemory[index] = val;
-}
-
 // @decomp va=0x14077fa50 symbol=RegisterGamepadScriptFunctions status=cleaned name=RegisterGamepadScriptFunctions subsys=client_entities
 extern "C" void RegisterGamepadScriptFunctions(void* vm)
 {
@@ -1046,7 +804,7 @@ extern "C" void RegisterGamepadScriptFunctions(void* vm)
     {
         static ScriptFuncBinding s_binding_0;
         s_binding_0.m_nReturnType = 6;
-        s_binding_0.m_ParamVec.m_nSize = 0;
+        s_binding_0.m_ParamVec.m_Size = 0;
         s_binding_0.m_pszDescription = "Checks if gamepad is enabled (either through convar or playlist)";
         s_binding_0.m_pParamTypes = nullptr;
         s_binding_0.m_pszScriptName = "IsGamepadEnabled";
@@ -1061,7 +819,7 @@ extern "C" void RegisterGamepadScriptFunctions(void* vm)
     }
     {
         static ScriptFuncBinding s_binding_1;
-        s_binding_1.m_ParamVec.m_nSize = 0;
+        s_binding_1.m_ParamVec.m_Size = 0;
         s_binding_1.m_pszDescription = "Unbinds all gamepad buttons";
         s_binding_1.m_pParamTypes = nullptr;
         s_binding_1.m_pszScriptName = "UnbindAllGamepad";
@@ -1077,7 +835,7 @@ extern "C" void RegisterGamepadScriptFunctions(void* vm)
     }
     {
         static ScriptFuncBinding s_binding_2;
-        s_binding_2.m_ParamVec.m_nSize = 0;
+        s_binding_2.m_ParamVec.m_Size = 0;
         s_binding_2.m_pszDescription = "Checks if the current user should receive the EU version of the EULA or not";
         s_binding_2.m_pParamTypes = nullptr;
         s_binding_2.m_pszScriptName = "ShouldUserSeeEULAForEU";
@@ -1093,7 +851,7 @@ extern "C" void RegisterGamepadScriptFunctions(void* vm)
     }
     {
         static ScriptFuncBinding s_binding_3;
-        s_binding_3.m_ParamVec.m_nSize = 0;
+        s_binding_3.m_ParamVec.m_Size = 0;
         s_binding_3.m_pszDescription = "Shortens a number and make it pretty for display. Localizes for commas vs dot notation";
         s_binding_3.m_pParamTypes = nullptr;
         s_binding_3.m_pszScriptName = "ShortenNumber";
@@ -1104,9 +862,8 @@ extern "C" void RegisterGamepadScriptFunctions(void* vm)
         s_binding_3.m_pszArgTypes = nullptr;
         s_binding_3.m_nFlags = 0;
         s_binding_3.m_nReturnType = 34;
-        s_binding_3.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_3.m_ParamVec, 1);
-        Script_AddParam(s_binding_3.m_ParamVec, 0x22);
+        s_binding_3.m_ParamVec.ReserveParameters(1);
+        s_binding_3.m_ParamVec.AddParameter(0x22);
         s_binding_3.m_pAdapter = (void*)&Adapter_ShortenNumber;
         Register_141058EA0(vm, &s_binding_3, 0, false, false);
     }
@@ -1117,56 +874,13 @@ extern "C" void RegisterGamepadScriptFunctions(void* vm)
 // ===========================================================================
 namespace PakFileScriptReg
 {
-struct ParamVec
-{
-    u32* m_pMemory;        // +0x00
-    s64  m_nCapacity;      // +0x08
-    s64  m_nCountAndGrow;  // +0x10
-    s32  m_nSize;          // +0x18
-    s32  m_nPad1c;         // +0x1c
-    ~ParamVec();
-};
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-    ~ScriptFuncBinding();
-};
-} // namespace PakFileScriptReg
-namespace PakFileScriptReg
-{
+using ScriptFuncBinding = ScriptRegistration::StaticBinding;
 
 extern "C"
 {
     extern void* g_pScriptVM;
     void Adapter_ClientPakFile_Unload();
     void Adapter_ClientPakFile_RequestAsyncLoad();
-}
-
-static __forceinline void Script_AddParam(ParamVec& v, u32 val)
-{
-    int index = v.m_nSize;
-    s64 required = s64(index + 1) - v.m_nCapacity;
-    int current = index;
-    if (required > 0)
-    {
-        UtlMem4_Grow(&v, required);
-        current = v.m_nSize;
-    }
-    v.m_nSize = current + 1;
-    v.m_pMemory[index] = val;
 }
 
 // @decomp va=0x1406408c0 symbol=RegisterPakFileScriptFunctions status=cleaned name=RegisterPakFileScriptFunctions subsys=client_entities
@@ -1176,7 +890,7 @@ extern "C" void RegisterPakFileScriptFunctions()
     {
         static ScriptFuncBinding s_binding_0;
         s_binding_0.m_nReturnType = 5;
-        s_binding_0.m_ParamVec.m_nSize = 0;
+        s_binding_0.m_ParamVec.m_Size = 0;
         s_binding_0.m_pszDescription = "Start async load of an asset pakfile. Return the file handle or -1 if it fails. ClientCodeCallback_PakRequestFinished is called with the file status when load succeeds or fails.";
         s_binding_0.m_pParamTypes = nullptr;
         s_binding_0.m_pszArgTypes = "string rpakPath";
@@ -1186,15 +900,14 @@ extern "C" void RegisterPakFileScriptFunctions()
         s_binding_0.m_bIsStatic = 0;
         s_binding_0.m_pszReturnType = "int";
         s_binding_0.m_nFlags = 0;
-        s_binding_0.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_0.m_ParamVec, 1);
-        Script_AddParam(s_binding_0.m_ParamVec, 0x22);
+        s_binding_0.m_ParamVec.ReserveParameters(1);
+        s_binding_0.m_ParamVec.AddParameter(0x22);
         s_binding_0.m_pAdapter = (void*)&Adapter_ClientPakFile_RequestAsyncLoad;
         Register_141058EA0(vm, &s_binding_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_binding_1;
-        s_binding_1.m_ParamVec.m_nSize = 0;
+        s_binding_1.m_ParamVec.m_Size = 0;
         s_binding_1.m_pszDescription = "Unload a loaded asset pakfile. Returns an error code or PAK_STATUS_FREED on success.";
         s_binding_1.m_pParamTypes = nullptr;
         s_binding_1.m_pszArgTypes = "int pakId";
@@ -1205,9 +918,8 @@ extern "C" void RegisterPakFileScriptFunctions()
         s_binding_1.m_pszReturnType = "int";
         s_binding_1.m_nFlags = 0;
         s_binding_1.m_nReturnType = 5;
-        s_binding_1.m_ParamVec.m_nCountAndGrow = 1;
-        EnsureCapacity_140317430(&s_binding_1.m_ParamVec, 1);
-        Script_AddParam(s_binding_1.m_ParamVec, 0x5);
+        s_binding_1.m_ParamVec.ReserveParameters(1);
+        s_binding_1.m_ParamVec.AddParameter(0x5);
         s_binding_1.m_pAdapter = (void*)&Adapter_ClientPakFile_Unload;
         Register_141058EA0(vm, &s_binding_1, 0, false, false);
         ScriptNative::RegisterConstant(vm, "PAK_STATUS_FREED", 0);
@@ -1412,10 +1124,6 @@ extern "C" void Adapter_14069CB80();
 extern "C" void Adapter_1406A5F50();
 extern "C" void Adapter_1406A5FB0();
 
-} // namespace ClientClassScriptReg
-namespace ClientClassScriptReg
-{
-
 // @decomp va=0x140694aa0 symbol=Script_Register_C_DynamicProp_ClassFuncs status=cleaned name=Script_Register_C_DynamicProp_ClassFuncs subsys=client_entities
 extern "C" DECOMP_NOINLINE void Script_Register_C_DynamicProp_ClassFuncs()
 {
@@ -1531,68 +1239,17 @@ struct CSquirrelVM
     SQVM* m_hVM; // +0x08
 };
 
-struct ParamVec
-{
-    int* m_pMemory;
-    s64  m_nCapacity;
-    s64  m_nGrowSize;
-    s32  m_Size;
-    s32  m_pad;
-    FORCEINLINE void SetCount(int n) { m_nGrowSize = 1; Reserve(n); }
-    void Reserve(int n);
-    void Grow(s64 num);
-    FORCEINLINE void AddToTail(int v)
-    {
-        int elem = m_Size;
-        s64 num = (s64)(elem + 1) - m_nCapacity;
-        if (num > 0) Grow(num);
-        m_Size++;
-        m_pMemory[elem] = v;
-    }
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;
-    const char* m_pszFunction;
-    const char* m_pszDescription;
-    const char* m_pszReturnType;
-    const char* m_pszArgTypes;
-    u8          m_b28;
-    u8          m_bIsStatic;
-    u8          pad_2a[2];
-    s32         m_nFlags;
-    const char* m_pParamTypes;
-    s32         m_nParamCount;
-    s32         m_nReturnType;
-    ParamVec    m_ParamVec;
-    void*       m_pAdapter;
-    FORCEINLINE ScriptFuncBinding() : m_pszFunction(nullptr), m_pszDescription(nullptr),
-        m_pszReturnType(nullptr), m_pszArgTypes(nullptr), m_b28(1), m_bIsStatic(0),
-        m_nFlags(0), m_pParamTypes(nullptr), m_nParamCount(0), m_nReturnType(0x21)
-    {
-        m_ParamVec.m_pMemory = nullptr;
-        m_ParamVec.m_nCapacity = 0;
-        m_ParamVec.m_nGrowSize = 0;
-        m_ParamVec.m_Size = 0;
-    }
-    ~ScriptFuncBinding();
-};
+using ScriptFuncBinding = ScriptRegistration::InitializedBinding;
 struct alignas(16) ScriptFuncBindingDyn : ScriptFuncBinding
 {
     ScriptFuncBindingDyn();
-    ~ScriptFuncBindingDyn();
 };
-} // namespace ClientCommonInputReg
-
-namespace ClientCommonInputReg
-{
 
 extern "C"
 {
     SQString* SQ_CreateString(void* pTable, const char* s, s32 len);
     void SQ_NewSlot(SQVM* v, s32 idx);
-    void UtlMem_Init(ParamVec* v, int nGrow, s64 nInit);
+    void UtlMem_Init(ScriptRegistration::ParamVec* v, int nGrow, s64 nInit);
     extern CSquirrelVM* g_W12M_VM_14D4D9700;
     void RegisterInputScriptSubFuncs(CSquirrelVM* vm);
     void Adapter_SetInMenuForButtonCallbacks();
@@ -1627,8 +1284,6 @@ extern "C"
     void Adapter_GetGlobalNetBool();
 }
 
-void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
-void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
 FORCEINLINE ScriptFuncBindingDyn::ScriptFuncBindingDyn()
 {
     UtlMem_Init(&m_ParamVec, 0, 0);
@@ -1804,8 +1459,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
         s_bind_7.m_pszArgTypes = nullptr;
         s_bind_7.m_nFlags = 0;
         s_bind_7.m_nReturnType = 6;
-        s_bind_7.m_ParamVec.SetCount(1);
-        s_bind_7.m_ParamVec.AddToTail(34);
+        s_bind_7.m_ParamVec.ReserveParameters(1);
+        s_bind_7.m_ParamVec.AddParameter(34);
         s_bind_7.m_pAdapter = (void*)&Adapter_GetGlobalNetBool;
         Register_141058EA0(vm, &s_bind_7, 0, false, false);
     }
@@ -1822,8 +1477,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
         s_bind_8.m_pszArgTypes = nullptr;
         s_bind_8.m_nFlags = 0;
         s_bind_8.m_nReturnType = 5;
-        s_bind_8.m_ParamVec.SetCount(1);
-        s_bind_8.m_ParamVec.AddToTail(34);
+        s_bind_8.m_ParamVec.ReserveParameters(1);
+        s_bind_8.m_ParamVec.AddParameter(34);
         s_bind_8.m_pAdapter = (void*)&Adapter_GetGlobalNetInt;
         Register_141058EA0(vm, &s_bind_8, 0, false, false);
     }
@@ -1840,8 +1495,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
         s_bind_9.m_pszArgTypes = nullptr;
         s_bind_9.m_nFlags = 0;
         s_bind_9.m_nReturnType = 1;
-        s_bind_9.m_ParamVec.SetCount(1);
-        s_bind_9.m_ParamVec.AddToTail(34);
+        s_bind_9.m_ParamVec.ReserveParameters(1);
+        s_bind_9.m_ParamVec.AddParameter(34);
         s_bind_9.m_pAdapter = (void*)&Adapter_GetGlobalNetFloat;
         Register_141058EA0(vm, &s_bind_9, 0, false, false);
     }
@@ -1858,8 +1513,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
         s_bind_10.m_pszArgTypes = nullptr;
         s_bind_10.m_nFlags = 0;
         s_bind_10.m_nReturnType = 1;
-        s_bind_10.m_ParamVec.SetCount(1);
-        s_bind_10.m_ParamVec.AddToTail(34);
+        s_bind_10.m_ParamVec.ReserveParameters(1);
+        s_bind_10.m_ParamVec.AddParameter(34);
         s_bind_10.m_pAdapter = (void*)&Adapter_GetGlobalNetTime;
         Register_141058EA0(vm, &s_bind_10, 0, false, false);
     }
@@ -1876,8 +1531,8 @@ extern "C" DECOMP_NOINLINE void RegisterCommonScriptFuncsAndConsts_14088B690(CSq
         s_bind_11.m_pszArgTypes = nullptr;
         s_bind_11.m_nFlags = 0;
         s_bind_11.m_nReturnType = 13;
-        s_bind_11.m_ParamVec.SetCount(1);
-        s_bind_11.m_ParamVec.AddToTail(34);
+        s_bind_11.m_ParamVec.ReserveParameters(1);
+        s_bind_11.m_ParamVec.AddParameter(34);
         s_bind_11.m_pAdapter = (void*)&Adapter_GetGlobalNetEnt;
         Register_141058EA0(vm, &s_bind_11, 0, false, false);
     }
@@ -1900,8 +1555,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_0.m_pszReturnType = nullptr;
         s_in_0.m_pszArgTypes = nullptr;
         s_in_0.m_nFlags = 0;
-        s_in_0.m_ParamVec.SetCount(1);
-        s_in_0.m_ParamVec.AddToTail(5);
+        s_in_0.m_ParamVec.ReserveParameters(1);
+        s_in_0.m_ParamVec.AddParameter(5);
         s_in_0.m_pAdapter = (void*)&Adapter_InputIsButtonDown;
         Register_141058EA0(vm, &s_in_0, 0, false, false);
     }
@@ -1918,8 +1573,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_1.m_pszArgTypes = nullptr;
         s_in_1.m_nFlags = 0;
         s_in_1.m_nReturnType = 1;
-        s_in_1.m_ParamVec.SetCount(1);
-        s_in_1.m_ParamVec.AddToTail(5);
+        s_in_1.m_ParamVec.ReserveParameters(1);
+        s_in_1.m_ParamVec.AddParameter(5);
         s_in_1.m_pAdapter = (void*)&Adapter_InputGetAxis;
         Register_141058EA0(vm, &s_in_1, 0, false, false);
     }
@@ -2071,8 +1726,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_11.m_pszArgTypes = nullptr;
         s_in_11.m_nFlags = 0;
         s_in_11.m_nReturnType = 34;
-        s_in_11.m_ParamVec.SetCount(1);
-        s_in_11.m_ParamVec.AddToTail(5);
+        s_in_11.m_ParamVec.ReserveParameters(1);
+        s_in_11.m_ParamVec.AddParameter(5);
         s_in_11.m_pAdapter = (void*)&Adapter_GetKeyTappedBinding;
         Register_141058EA0(vm, &s_in_11, 0, false, false);
     }
@@ -2089,8 +1744,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_12.m_pszArgTypes = nullptr;
         s_in_12.m_nFlags = 0;
         s_in_12.m_nReturnType = 34;
-        s_in_12.m_ParamVec.SetCount(1);
-        s_in_12.m_ParamVec.AddToTail(5);
+        s_in_12.m_ParamVec.ReserveParameters(1);
+        s_in_12.m_ParamVec.AddParameter(5);
         s_in_12.m_pAdapter = (void*)&Adapter_GetKeyHeldBinding;
         Register_141058EA0(vm, &s_in_12, 0, false, false);
     }
@@ -2107,8 +1762,8 @@ extern "C" DECOMP_NOINLINE void RegisterInputScriptFuncs_140784ED0(CSquirrelVM* 
         s_in_13.m_pszArgTypes = nullptr;
         s_in_13.m_nFlags = 0;
         s_in_13.m_nReturnType = 5;
-        s_in_13.m_ParamVec.SetCount(1);
-        s_in_13.m_ParamVec.AddToTail(34);
+        s_in_13.m_ParamVec.ReserveParameters(1);
+        s_in_13.m_ParamVec.AddParameter(34);
         s_in_13.m_pAdapter = (void*)&Adapter_GetKeyCodeForBinding;
         Register_141058EA0(vm, &s_in_13, 0, false, false);
     }

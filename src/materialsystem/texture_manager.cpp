@@ -154,9 +154,9 @@ extern "C"
 {
     extern IReleaseTarget* g_pShaderStateSlots[0x20];
     extern bool g_bMathLibInitialized;
-    extern u8 g_ListCriticalSection[];
-    extern void (*g_pfnEnterCriticalSection)(void* pCS);
-    extern void (*g_pfnLeaveCriticalSection)(void* pCS);
+    extern u8 g_ListLock[];
+    __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void*);
+    __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void*);
     extern AsyncSlotEntry g_FSAsyncSlots[];
     extern u16 g_nDefaultTextureBase;
     extern TexturePoolManager* g_pTexturePoolMgr;
@@ -233,10 +233,10 @@ extern "C" DECOMP_NOINLINE void MathLib_Init()
 extern "C" DECOMP_NOINLINE void RenderList_PushFrontLocked(void* pKey, LinkedListNode* pNode)
 {
     LinkedListNode* pBucket = List_LookupBucket(pKey);
-    g_pfnEnterCriticalSection(g_ListCriticalSection);
+    AcquireSRWLockExclusive(g_ListLock);
     pNode->m_pNext = pBucket->m_pHead;
     pBucket->m_pHead = pNode;
-    g_pfnLeaveCriticalSection(g_ListCriticalSection);
+    ReleaseSRWLockExclusive(g_ListLock);
 }
 
 // @decomp va=0x140439820 symbol=FS_CheckAsyncSlot_140439820 status=cleaned name=sub_140439820 subsys=rendering

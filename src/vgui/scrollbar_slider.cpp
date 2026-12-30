@@ -1422,7 +1422,7 @@ extern u8 g_KeyValuesSystemSB[];
 extern vgui::IMemAllocSB* CreateGlobalMemAlloc();
 extern void* GetBasePanelClassRegistry();
 extern void* RegisterPanelClass(void* reg, const char* className);
-extern void Panel_PaintBackgroundBase(void* self);
+extern void Panel_PaintBackgroundBase_1404C91E0(void* self);
 extern void Panel_PaintBase(void* self);
 extern void Panel_GetSettingsBase(void* self, vgui::KeyValuesSB* outResourceData);
 extern void Panel_ApplySettingsBase(void* self, vgui::KeyValuesSB* inResourceData);
@@ -1645,7 +1645,7 @@ extern "C" DECOMP_NOINLINE bool ScrollBarSlider_HasFullRange(vgui::ScrollBarSlid
 extern "C" DECOMP_NOINLINE void ScrollBarSlider_PaintBackground(vgui::ScrollBarSliderLayout* self)
 {
     self->RecomputeNobPosFromValue();
-    Panel_PaintBackgroundBase(self);
+    Panel_PaintBackgroundBase_1404C91E0(self);
 }
 
 // @decomp va=0x1404e5f20 symbol=ScrollBarSlider_OnMouseReleased status=cleaned name=vgui::ScrollBarSlider::vfunc_112 subsys=vgui_and_input

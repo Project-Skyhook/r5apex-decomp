@@ -174,11 +174,11 @@ struct C_PushAwayEnumerator
 };
 
 extern "C" {
-extern CBaseEntityList g_EntityList;
+extern CBaseEntityList g_EntityList_141F33F50;
 extern u8 g_ClientEntityListRaw[8];
 extern ConVarPred* g_pCvarPrediction;
 extern void* g_pPhysProps;
-extern CGlobalVarsBase* g_pGlobals;
+extern CGlobalVarsBase* g_pClientGlobals_14171F448;
 
 void CPrediction_SetupMoveImpl(void* pPlayer, void* pCmd, void* pMoveHelper);
 void GameMovement_SetupBoundsImpl(void* pPlayer, void** ppTraceListData, float flInterval);
@@ -233,7 +233,7 @@ extern "C" DECOMP_NOINLINE bool CPrediction_IsEntityPredicted(CPrediction* self,
     IHandleEntity* pEnt;
     if (entnum <= -2)
     {
-        pEnt = g_EntityList.m_EntPtrArray[0x3ffe - entnum].m_pEntity;
+        pEnt = g_EntityList_141F33F50.m_EntPtrArray[0x3ffe - entnum].m_pEntity;
     }
     else
     {
@@ -241,7 +241,7 @@ extern "C" DECOMP_NOINLINE bool CPrediction_IsEntityPredicted(CPrediction* self,
         {
             goto fail;
         }
-        pEnt = g_EntityList.m_EntPtrArray[entnum].m_pEntity;
+        pEnt = g_EntityList_141F33F50.m_EntPtrArray[entnum].m_pEntity;
     }
     if (!pEnt)
     {
@@ -282,9 +282,9 @@ extern "C" DECOMP_NOINLINE bool CMoveHelperClient_IsWorldEntity(CMoveHelperClien
 {
     (void)self;
     u32 hWorld;
-    if (g_EntityList.m_EntPtrArray[0].m_pEntity)
+    if (g_EntityList_141F33F50.m_EntPtrArray[0].m_pEntity)
     {
-        hWorld = (u32)(g_EntityList.m_EntPtrArray[0].m_SerialNumber << 16);
+        hWorld = (u32)(g_EntityList_141F33F50.m_EntPtrArray[0].m_SerialNumber << 16);
     }
     else
     {
@@ -324,7 +324,7 @@ extern "C" DECOMP_NOINLINE C_BaseEntity* C_GameMovement_GetMovingPlayer(C_GameMo
 // @decomp va=0x140805e10 symbol=C_GameMovement_GameMovement_SetupMovementBounds status=cleaned name=C_GameMovement::GameMovement_SetupMovementBounds subsys=client_entities
 extern "C" DECOMP_NOINLINE void C_GameMovement_GameMovement_SetupMovementBounds(C_GameMovement* self, void* pPlayer)
 {
-    GameMovement_SetupBoundsImpl(pPlayer, &self->m_pTraceListData, g_pGlobals->m_flIntervalPerTick);
+    GameMovement_SetupBoundsImpl(pPlayer, &self->m_pTraceListData, g_pClientGlobals_14171F448->m_flIntervalPerTick);
 }
 
 // @decomp va=0x14081eb70 symbol=C_GameMovement_IsMovingPlayerStuck status=cleaned name=C_GameMovement::IsMovingPlayerStuck subsys=client_entities

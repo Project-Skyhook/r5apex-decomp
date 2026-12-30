@@ -29,7 +29,7 @@ from phase2_checkpoint import check_all_references, check_new_references, sdk_de
 from phase2_metrics import hint_usage, source_delta
 from registration_arrays import RegistrationArray, load_arrays
 from static_guards import RUNTIME_TARGETS, guard_targets, load_guards
-from script_cleanup import BindingAudit, REGISTRATIONS, relocate_cleanup
+from script_cleanup import BindingAudit, REGISTRATIONS, relocate_cleanup, static_bindings
 from ida_hint import validate_target
 from wip_dashboard import cache_keys
 
@@ -323,6 +323,38 @@ class MatchingTools(unittest.TestCase):
                        [dict(rel, target="other")], [dict(rel, size=2)]):
             with self.subTest(relocs=relocs), self.assertRaises(ValueError):
                 relocate_cleanup(dict(body, relocs=relocs), 0x1000, targets)
+
+    def test_inline_registration(self):
+        guard = "?$TSS0@?2??Register@@9@4HA"
+        name = "?binding@?2??Register@@9@4UStaticBinding@ScriptRegistration@@A"
+        callback = "??__Fbinding@?2??Register@@9@YAXXZ"
+        code = bytearray()
+        relocs = []
+        for opcode, target in (
+                ("48 8d 15", name), ("e8", "Register_141058EA0"),
+                ("48 8d 0d", guard), ("e8", "_Init_thread_header"),
+                ("8b 05", guard), ("48 8d 0d", callback), ("e8", "atexit"),
+                ("48 8d 0d", guard), ("e8", "_Init_thread_footer")):
+            code.extend(bytes.fromhex(opcode))
+            relocs.append(dict(target=target, offset=len(code), type=4, size=4))
+            code.extend(bytes(4))
+
+        def pairs(ops):
+            return list(static_bindings(0x14077FEC0, dict(bytes=code, relocs=ops)))
+
+        self.assertEqual(pairs(relocs), [(relocs[2], relocs[0], relocs[5])])
+        for index in range(len(relocs)):
+            with self.subTest(missing=index), self.assertRaises(ValueError):
+                pairs(relocs[:index] + relocs[index+1:])
+        for i, target in ((0, name.replace("binding", "other")), (4, guard + "x"),
+                          (5, callback.replace("?2", "?3")), (7, guard + "x")):
+            with self.subTest(swapped=i), self.assertRaises(ValueError):
+                pairs(relocs[:i] + [dict(relocs[i], target=target)] + relocs[i+1:])
+        with self.assertRaises(ValueError):
+            pairs([relocs[0]] + relocs)
+        code[relocs[6]["offset"]] = 1
+        with self.assertRaises(ValueError):
+            pairs(relocs)
 
     def test_script_storage(self):
         audit = BindingAudit.__new__(BindingAudit)
@@ -686,7 +718,7 @@ class MatchingTools(unittest.TestCase):
                                 get_data=lambda offset, size: bytes(size))
         config = dict(binary_path="sample.exe", paths=dict(src_dir="src", build_dir="."))
         directives = [dict(va="0x140001000", symbol="a"), dict(va="0x140001010", symbol="b")]
-        reloc = dict(target="state", const_bytes=None, offset=0, type=4)
+        reloc = dict(target="state", const_bytes=None, offset=0, type=4, undefined_external=False)
         bodies = {name: dict(bytes=bytes(4), relocs=[reloc]) for name in ("a", "b")}
         args = ["check_data_refs", "--all-coff", "--resolved-only", "--report", str(root / "log")]
         with (patch.object(vm, "ROOT", root), patch.object(vm, "load_config", return_value=config),
@@ -702,6 +734,20 @@ class MatchingTools(unittest.TestCase):
             bodies["b"]["bytes"] = (16).to_bytes(4, "little")
             check_data_refs.main()
 
+            # A second object may have independent local storage with the same
+            # name. An undefined external must agree across both objects.
+            source.with_name("other.cpp").touch()
+            obj.with_name("other.obj").touch()
+            bodies["b"]["bytes"] = bytes(4)
+            vm.parse_directives.side_effect = lambda path: (
+                [], [], False, [directives[int(path.name == "other.cpp")]])
+            check_data_refs.main()
+            reloc["undefined_external"] = True
+            with self.assertRaises(SystemExit) as error:
+                check_data_refs.main()
+            self.assertEqual(error.exception.code, 1)
+            self.assertIn("External linkage conflicting bases for state", out.getvalue())
+
     def test_inconsistent_unresolved_offsets(self):
         bases = {}
         code = bytes.fromhex("00 04 00 00 00 fc ff ff ff")
@@ -709,6 +755,28 @@ class MatchingTools(unittest.TestCase):
         self.assertIsNone(conflicting_base(bases, "state", 0xffc, code, 5))
         self.assertIsNone(conflicting_base(bases, "other", 0x1010, code, 1))
         self.assertEqual(conflicting_base(bases, "state", 0x1000, code, 5), (0x1000, 0x1004))
+
+    def test_external_linkage(self):
+        from collections import defaultdict
+
+        uses = defaultdict(lambda: defaultdict(list))
+
+        def add(va, address, addend, external=True):
+            operand = dict(offset=0, type=4, undefined_external=external, target="slot")
+            code = struct.pack("<i", addend)
+            target = struct.pack("<i", address + addend - va - 4)
+            check_data_refs.record_external(uses, operand, code, target, 0, va)
+
+        add(0x100, 0x300, 8)
+        add(0x200, 0x300, -4)
+        add(0x250, 0x400, 0, external=False)
+        self.assertEqual(uses["slot"][0x300], ["0x100+0x0", "0x200+0x0"])
+        self.assertFalse(check_data_refs.unit_conflicts("externals", uses))
+        add(0x280, 0x400, 8)
+        conflicts = check_data_refs.unit_conflicts("externals", uses)
+        self.assertEqual(len(conflicts), 1)
+        self.assertEqual(conflicts[0]["symbol"], "slot")
+        self.assertEqual(set(conflicts[0]["bases"]), {"0x300", "0x400"})
 
     def test_literal_targeting_writable_data(self):
         source = (vm.ROOT / "src/game/client/c_script_bindings_4.cpp").read_text()

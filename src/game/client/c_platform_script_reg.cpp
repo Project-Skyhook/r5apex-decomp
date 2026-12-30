@@ -62,60 +62,60 @@ extern "C"
     void PlatformScript_fn_14082D590();
     void PlatformScript_fn_14082D790();
     void PlatformScript_fn_14082D7B0();
-    void ScriptAdapter_0();
-    void ScriptAdapter_1();
-    void ScriptAdapter_2();
-    void ScriptAdapter_3();
-    void ScriptAdapter_4();
-    void ScriptAdapter_5();
-    void ScriptAdapter_6();
-    void ScriptAdapter_7();
-    void ScriptAdapter_8();
-    void ScriptAdapter_9();
-    void ScriptAdapter_10();
-    void ScriptAdapter_11();
-    void ScriptAdapter_12();
-    void ScriptAdapter_13();
-    void ScriptAdapter_14();
-    void ScriptAdapter_15();
-    void ScriptAdapter_16();
-    void ScriptAdapter_17();
-    void ScriptAdapter_18();
-    void ScriptAdapter_19();
-    void ScriptAdapter_20();
-    void ScriptAdapter_21();
-    void ScriptAdapter_22();
-    void ScriptAdapter_23();
-    void ScriptAdapter_29();
-    void ScriptAdapter_30();
-    void ScriptAdapter_31();
-    void ScriptAdapter_32();
-    void ScriptAdapter_33();
-    void ScriptAdapter_34();
-    void ScriptAdapter_35();
-    void ScriptAdapter_36();
-    void ScriptAdapter_37();
-    void ScriptAdapter_38();
-    void ScriptAdapter_39();
-    void ScriptAdapter_40();
-    void ScriptAdapter_41();
-    void ScriptAdapter_42();
-    void ScriptAdapter_43();
-    void ScriptAdapter_44();
-    void ScriptAdapter_45();
-    void ScriptAdapter_46();
-    void ScriptAdapter_47();
-    void ScriptAdapter_48();
-    void ScriptAdapter_49();
-    void ScriptAdapter_50();
-    void ScriptAdapter_51();
-    void ScriptAdapter_52();
-    void ScriptAdapter_53();
-    void ScriptAdapter_54();
-    void ScriptAdapter_55();
-    void ScriptAdapter_56();
-    void ScriptAdapter_57();
-    void ScriptAdapter_58();
+    void ScriptAdapter_0_1407AD660();
+    void SQ_Client_if_bool0_8476f0();
+    void SQ_Client_if_bool0_847690();
+    void SQ_Client_if_bool0_847630();
+    void SQ_ReadGlobal_140847590();
+    void SQ_Client_if_void0_847540();
+    void SQ_Client_if_void0_8474f0();
+    void SQ_Client_if_bool0_847490();
+    void SqHudSysCall528();
+    void SQ_Client_if_bool0_8473b0();
+    void SQ_Client_if_bool0_847350();
+    void SQ_Client_if_bool0_8472f0();
+    void SQ_Client_if_bool0_847290();
+    void SQ_Client_if_bool0_847230();
+    void SQ_Client_if_bool0_8471d0();
+    void SQ_Client_if_bool0_847170();
+    void SQ_Client_if_bool0_847110();
+    void SQ_ReadGlobal_140847070();
+    void SQ_Client_if_void0_847020();
+    void SQ_ReadGlobal_140846F80();
+    void SQ_Client_if_bool0_846f20();
+    void SQ_Client_if_bool0_846ec0();
+    void SQ_Client_if_bool0_846e60();
+    void SQ_Client_if_bool0_846e00();
+    void ScriptAdapter_29_1407AD660();
+    void SQ_Client_if_bool0_846da0();
+    void SQ_Client_if_str0_846d40();
+    void SQ_Client_if_void0_846cf0();
+    void SQ_Client_if_void0_846ca0();
+    void SQ_Client_if_bool0_846c40();
+    void SQ_Client_if_bool0_846be0();
+    void SQ_Client_if_bool0_846b80();
+    void SQ_Client_if_str0_846b20();
+    void SQ_Client_if_bool0_846ac0();
+    void SQ_ReadGlobal_140846A20();
+    void SQ_Client_if_void0_8469d0();
+    void SQ_Client_if_bool0_846970();
+    void SQ_CheckEngineReadyPair();
+    void SQ_Client_if_void0_8468b0();
+    void SQ_Client_if_bool0_846850();
+    void SQ_Client_if_bool0_8467f0();
+    void SQ_Client_if_bool0_846790();
+    void SQ_Client_if_void0_846740();
+    void SQ_Client_if_bool0_8466e0();
+    void SQ_Client_if_bool0_846680();
+    void SQ_Client4_gen_vcall_846600();
+    void SQ_Client4_gen_vcall_846540();
+    void GF_8464B0();
+    void GF_846420();
+    void SqHudSysCall4C8();
+    void SqHudSysGetFormattedStr();
+    void SQ_Client_if_bool0_8462a0();
+    void SQ_Client_if_bool0_846240();
+    void SQ_Client_if_void0_8461f0();
 }
 
 // @decomp va=0x1408310c0 symbol=RegisterPlatformScriptFuncs_1408310C0 status=cleaned name=Client_RegisterPlatformScriptFunctions subsys=client_entities
@@ -130,7 +130,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_IsPs4";
         b.m_pszFunction = "Ps4_IsPs4";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_0;
+        b.m_pAdapter = (void*)&ScriptAdapter_0_1407AD660;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -145,7 +145,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_CheckPlus_Schedule";
         b.m_pszFunction = "Ps4_CheckPlus_Schedule";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_1;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_8476f0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -161,7 +161,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_CheckPlus_Running";
         b.m_pszFunction = "Ps4_CheckPlus_Running";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_2;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_847690;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -177,7 +177,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_CheckPlus_Allowed";
         b.m_pszFunction = "Ps4_CheckPlus_Allowed";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_3;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_847630;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -193,7 +193,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_CheckPlus_GetLastRequestResults";
         b.m_pszFunction = "Ps4_CheckPlus_GetLastRequestResults";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_4;
+        b.m_pAdapter = (void*)&SQ_ReadGlobal_140847590;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -210,7 +210,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszFunction = "Plat_ShowChatRestrictionNotice";
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_5;
+        b.m_pAdapter = (void*)&SQ_Client_if_void0_847540;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -226,7 +226,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszFunction = "Plat_ShowUGCRestrictionNotice";
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_6;
+        b.m_pAdapter = (void*)&SQ_Client_if_void0_8474f0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -241,7 +241,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Plat_IsSystemMessageDialogOpen";
         b.m_pszFunction = "Plat_IsSystemMessageDialogOpen";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_7;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_847490;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -262,7 +262,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         PlatformScript_bind_140698290(&b, (void*)&PlatformScript_fn_14082D590);
-        b.m_pAdapter = (void*)&ScriptAdapter_8;
+        b.m_pAdapter = (void*)&SqHudSysCall528;
         Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
@@ -273,7 +273,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_ScreenPlusDialog_Schedule";
         b.m_pszFunction = "Ps4_ScreenPlusDialog_Schedule";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_9;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_8473b0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -289,7 +289,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_ScreenPlusDialog_Running";
         b.m_pszFunction = "Ps4_ScreenPlusDialog_Running";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_10;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_847350;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -305,7 +305,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_ScreenPlusDialog_Allowed";
         b.m_pszFunction = "Ps4_ScreenPlusDialog_Allowed";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_11;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_8472f0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -321,7 +321,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_LoginDialog_Schedule";
         b.m_pszFunction = "Ps4_LoginDialog_Schedule";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_12;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_847290;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -337,7 +337,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_LoginDialog_Running";
         b.m_pszFunction = "Ps4_LoginDialog_Running";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_13;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_847230;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -353,7 +353,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "Ps4_PSN_Is_Loggedin";
         b.m_pszFunction = "Ps4_PSN_Is_Loggedin";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_14;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_8471d0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -369,7 +369,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_isUserNetworkingResolved";
         b.m_pszFunction = "PS4_isUserNetworkingResolved";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_15;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_847170;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -385,7 +385,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_isUserNetworkingEnabled";
         b.m_pszFunction = "PS4_isUserNetworkingEnabled";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_16;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_847110;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -401,7 +401,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_getUserNetworkingResolution";
         b.m_pszFunction = "PS4_getUserNetworkingResolution";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_17;
+        b.m_pAdapter = (void*)&SQ_ReadGlobal_140847070;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -418,7 +418,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszFunction = "PS4_ScheduleUserNetworkingEnabledTest";
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_18;
+        b.m_pAdapter = (void*)&SQ_Client_if_void0_847020;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -433,7 +433,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_getUserNetworkingErrorStatus";
         b.m_pszFunction = "PS4_getUserNetworkingErrorStatus";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_19;
+        b.m_pAdapter = (void*)&SQ_ReadGlobal_140846F80;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -449,7 +449,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_isNetworkingDown";
         b.m_pszFunction = "PS4_isNetworkingDown";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_20;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_846f20;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -463,7 +463,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_canInviteFriends";
         b.m_pszFunction = "PS4_canInviteFriends";
         b.m_pszDescription = "Returns true if you are in a state where you can invite friends.";
-        b.m_pAdapter = (void*)&ScriptAdapter_21;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_846ec0;
         b.m_pParamTypes = nullptr;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
@@ -481,7 +481,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_is_NetworkStatusAgeRestriction";
         b.m_pszFunction = "PS4_is_NetworkStatusAgeRestriction";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_22;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_846e60;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -497,7 +497,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszScriptName = "PS4_is_NetworkStatusAgeRestrictionOther";
         b.m_pszFunction = "PS4_is_NetworkStatusAgeRestrictionOther";
         b.m_nParamCount = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_23;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_846e00;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
@@ -519,7 +519,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_IsDurango";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_29;
+        b.m_pAdapter = (void*)&ScriptAdapter_29_1407AD660;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -535,7 +535,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_InErrorScreen";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_30;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_846da0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -551,7 +551,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_GetErrorString";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_31;
+        b.m_pAdapter = (void*)&SQ_Client_if_str0_846d40;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -568,7 +568,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nReturnType = 0;
         b.m_pszFunction = "Script_Durango_ShowAccountPicker";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_32;
+        b.m_pAdapter = (void*)&SQ_Client_if_void0_846cf0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -584,7 +584,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nReturnType = 0;
         b.m_pszFunction = "Script_Durango_GoToSplashScreen";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_33;
+        b.m_pAdapter = (void*)&SQ_Client_if_void0_846ca0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -599,7 +599,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_InSplashScreen";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_34;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_846c40;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -615,7 +615,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_IsSigningIn";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_35;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_846be0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -631,7 +631,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Console_IsSignedIn";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_36;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_846b80;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -647,7 +647,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_GetGameDisplayName";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_37;
+        b.m_pAdapter = (void*)&SQ_Client_if_str0_846b20;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -663,7 +663,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Console_SkippedSignIn";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_38;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_846ac0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -679,7 +679,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_GetNumPartyMembers";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_39;
+        b.m_pAdapter = (void*)&SQ_ReadGlobal_140846A20;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -696,7 +696,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nReturnType = 0;
         b.m_pszFunction = "Script_Durango_CreatePartyOfOneIfRequired";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_40;
+        b.m_pAdapter = (void*)&SQ_Client_if_void0_8469d0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -709,7 +709,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_ParamVec.m_Size = 0;
         b.m_pszFunction = "Script_Durango_CanInviteFriends";
         b.m_pParamTypes = nullptr;
-        b.m_pAdapter = (void*)&ScriptAdapter_41;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_846970;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -727,7 +727,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_InviteFriends";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_42;
+        b.m_pAdapter = (void*)&SQ_CheckEngineReadyPair;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -744,7 +744,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nReturnType = 0;
         b.m_pszFunction = "Script_Durango_LeaveParty";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_43;
+        b.m_pAdapter = (void*)&SQ_Client_if_void0_8468b0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -759,7 +759,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_IsControllerDisconnected";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_44;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_846850;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -775,7 +775,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_IsSuspended";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_45;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_8467f0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -791,7 +791,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Console_IsOnline";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_46;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_846790;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -808,7 +808,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nReturnType = 0;
         b.m_pszFunction = "Script_Durango_VerifyMultiplayerPermissions";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_47;
+        b.m_pAdapter = (void*)&SQ_Client_if_void0_846740;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -823,7 +823,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Console_HasPermissionToPlayMultiplayer";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_48;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_8466e0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -839,7 +839,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_IsGuest";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_49;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_846680;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -859,7 +859,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         PlatformScript_bind_140698F10(&b, (void*)&PlatformScript_fn_14082D790);
-        b.m_pAdapter = (void*)&ScriptAdapter_50;
+        b.m_pAdapter = (void*)&SQ_Client4_gen_vcall_846600;
         Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
@@ -875,7 +875,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         PlatformScript_bind_1408432C0(&b, (void*)&PlatformScript_fn_14082D7B0);
-        b.m_pAdapter = (void*)&ScriptAdapter_51;
+        b.m_pAdapter = (void*)&SQ_Client4_gen_vcall_846540;
         Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
@@ -891,7 +891,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         PlatformScript_bind_1406993D0(&b, (void*)&Script_Durango_SetGameProgress);
-        b.m_pAdapter = (void*)&ScriptAdapter_52;
+        b.m_pAdapter = (void*)&GF_8464B0;
         Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
@@ -907,7 +907,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         PlatformScript_bind_1406993D0(&b, (void*)&Script_Durango_SetSpProgress);
-        b.m_pAdapter = (void*)&ScriptAdapter_53;
+        b.m_pAdapter = (void*)&GF_846420;
         Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
@@ -923,7 +923,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         PlatformScript_bind_140698290(&b, (void*)&Script_Durango_SetCollectiblesFound);
-        b.m_pAdapter = (void*)&ScriptAdapter_54;
+        b.m_pAdapter = (void*)&SqHudSysCall4C8;
         Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
@@ -935,7 +935,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_GetXUID";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_55;
+        b.m_pAdapter = (void*)&SqHudSysGetFormattedStr;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -951,7 +951,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_ShowHelpWindow";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_56;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_8462a0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -967,7 +967,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nParamCount = 0;
         b.m_pszFunction = "Script_Durango_IsJoinable";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_57;
+        b.m_pAdapter = (void*)&SQ_Client_if_bool0_846240;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
@@ -984,7 +984,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nReturnType = 0;
         b.m_pszFunction = "Script_Durango_OpenPartyApp";
         b.m_bIsStatic = 0;
-        b.m_pAdapter = (void*)&ScriptAdapter_58;
+        b.m_pAdapter = (void*)&SQ_Client_if_void0_8461f0;
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;

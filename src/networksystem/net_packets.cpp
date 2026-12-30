@@ -436,7 +436,7 @@ struct PartyStateRaw
 extern "C" uint8 g_bPartyBlock1;
 extern "C" int32 g_nPartyActiveState;
 extern "C" uint8 g_bPartyBlock2;
-extern "C" PartyStateRaw g_PartyState;
+extern "C" PartyStateRaw g_PartyState_1418510E8;
 extern "C" uint8 g_nPartyStringIdx;
 extern "C" const char* g_ppPartyStrings[16];
 extern "C" void* g_pPartyJoinCtx;
@@ -785,7 +785,7 @@ extern "C" DECOMP_NOINLINE bool CLC_PINTelemetryData_WriteToBuffer(CLC_PINTeleme
 
 // @decomp va=0x14034f7f0 symbol=SendProxy_AdjustRange status=cleaned name=SendProxy_AdjustRange subsys=network
 extern "C" __declspec(dllexport) inline void SendProxy_AdjustRange(float*, float*, int32, int32);
-#include "sendprop_range.h"
+#include "networksystem/sendprop_range.h"
 
 // @decomp va=0x1402bf870 symbol=Host_SetChangeLevel status=cleaned name=Host_SetChangeLevel subsys=network
 extern "C" DECOMP_NOINLINE void Host_SetChangeLevel(const char* mapName, int32 count)
@@ -814,8 +814,8 @@ extern "C" DECOMP_NOINLINE void Party_JoinPending()
 {
     if (g_bPartyBlock1 || !g_nPartyActiveState || g_bPartyBlock2)
         return;
-    if (g_PartyState.m_nCount > 0)
-        Party_LeaveParty(&g_PartyState, true);
+    if (g_PartyState_1418510E8.m_nCount > 0)
+        Party_LeaveParty(&g_PartyState_1418510E8, true);
     Party_JoinInternal(g_PartyMgrObj, 0, g_ppPartyStrings[g_nPartyStringIdx], g_pPartyJoinCtx);
 }
 

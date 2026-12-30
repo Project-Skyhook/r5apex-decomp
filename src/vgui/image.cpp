@@ -241,7 +241,7 @@ struct ImageBorder
 
 extern "C"
 {
-extern vgui::ISurface* g_pVGuiSurface;
+extern vgui::ISurface* g_pVGuiSurface_14D40B3B0;
 extern vgui::ILocalize* g_pVGuiLocalize;
 
 extern wchar_t* __cdecl wcsncpy(wchar_t* dst, const wchar_t* src, size_t count);
@@ -300,35 +300,35 @@ extern "C" DECOMP_NOINLINE void Image_SetBkColor(vgui::Image* self, vgui::Color 
 extern "C" DECOMP_NOINLINE void Image_DrawSetTextFont(vgui::Image* self, vgui::HFont font)
 {
     (void)self;
-    g_pVGuiSurface->DrawSetTextFont(font);
+    g_pVGuiSurface_14D40B3B0->DrawSetTextFont(font);
 }
 
 // @decomp va=0x1404a8d50 symbol=Image_DrawGetTextFont status=cleaned name=vgui::Image::DrawGetTextFont subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE vgui::HFont Image_DrawGetTextFont(vgui::Image* self)
 {
     (void)self;
-    return g_pVGuiSurface->DrawGetTextFont();
+    return g_pVGuiSurface_14D40B3B0->DrawGetTextFont();
 }
 
 // @decomp va=0x1404a8df0 symbol=Image_DrawPrintText status=cleaned name=vgui::Image::DrawPrintText subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Image_DrawPrintText(vgui::Image* self, const wchar_t* str, intp strlen)
 {
     (void)self;
-    g_pVGuiSurface->DrawPrintText(str, strlen);
+    g_pVGuiSurface_14D40B3B0->DrawPrintText(str, strlen);
 }
 
 // @decomp va=0x1404a8e60 symbol=Image_DrawPrintChar status=cleaned name=vgui::Image::DrawPrintChar subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Image_DrawPrintChar(vgui::Image* self, wchar_t ch)
 {
     (void)self;
-    g_pVGuiSurface->DrawPrintChar(ch);
+    g_pVGuiSurface_14D40B3B0->DrawPrintChar(ch);
 }
 
 // @decomp va=0x1404a8ec0 symbol=Image_DrawSetTexture status=cleaned name=vgui::Image::DrawSetTexture subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void Image_DrawSetTexture(vgui::Image* self, int id)
 {
     (void)self;
-    g_pVGuiSurface->DrawSetTexture(id);
+    g_pVGuiSurface_14D40B3B0->DrawSetTexture(id);
 }
 
 // @decomp va=0x1405009d0 symbol=TextImage_GetContentSize status=cleaned name=vgui::TextImage::GetContentSize subsys=vgui_and_input
@@ -360,7 +360,7 @@ extern "C" DECOMP_NOINLINE void TextImage_SetFont(vgui::TextImage* self, vgui::H
     self->m_font = font;
     if (font != 0)
     {
-        bool valid = g_pVGuiSurface->IsFontValid(font);
+        bool valid = g_pVGuiSurface_14D40B3B0->IsFontValid(font);
         self->m_flags |= 1;
         if (!valid)
             self->m_font = 0;

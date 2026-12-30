@@ -336,8 +336,8 @@ extern "C" {
     extern void (__fastcall* g_pfnMemLeakLog)(const char* fmt, s32 count);
 
     // Win32 / IAT function pointers
-    extern void (__fastcall* g_pfnEnterCriticalSection)(void* cs);
-    extern void (__fastcall* g_pfnLeaveCriticalSection)(void* cs);
+    extern void (__fastcall* EnterCriticalSection)(void* cs);
+    extern void (__fastcall* LeaveCriticalSection)(void* cs);
     extern void (__fastcall* g_pfnDeleteCriticalSection)(void* cs);
     extern s32 (__fastcall* g_pfnWriteFile)(void* h, const void* buf, u32 n, u32* written, void* ovl);
     extern s32 (__fastcall* g_pfnPeekNamedPipe)(void* h, void* buf, u32 sz, u32* read, u32* avail, u32* left);
@@ -472,9 +472,9 @@ extern "C" DECOMP_NOINLINE void CCvar_UnregisterConCommands(CCvarObj* self, s32 
 // @decomp va=0x14059ff90 symbol=CUniformRandomStream_SetSeed status=cleaned name=CUniformRandomStream::SetSeed subsys=physics
 extern "C" DECOMP_NOINLINE void CUniformRandomStream_SetSeed(CUniformRandomStreamObj* self, s32 seed)
 {
-    g_pfnEnterCriticalSection(self->m_CritSec);
+    EnterCriticalSection(self->m_CritSec);
     self->m_idum = seed;
-    g_pfnLeaveCriticalSection(self->m_CritSec);
+    LeaveCriticalSection(self->m_CritSec);
 }
 
 // ---------------------------------------------------------------------------

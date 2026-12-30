@@ -17,6 +17,7 @@
 #define VPAD32(n) VPAD16(n##_a) VPAD16(n##_b)
 
 namespace vgui {
+struct PanelMapData3;
 
 struct ISurface3 {
     // slots 0..53 (54 slots)
@@ -207,7 +208,7 @@ static_assert(sizeof(TextEntry3) == 0x768, "TextEntry3 size");
 extern "C" {
 extern vgui::ILocalize3* g_pVGuiLocalize3;
 
-void* Panel_FindDataMap3(const char* name);
+vgui::PanelMapData3* Panel_LookupDataMap(const char* name);
 vgui::IInput3* Vgui_Input3();
 vgui::ISurface3* Vgui_Surface3();
 int UtlVecWchar_Count3(vgui::UtlVecWchar3* v);
@@ -240,7 +241,7 @@ extern "C" {
 
 // @decomp va=0x1404ee1f0 symbol=TextEntry_GetDataMap status=cleaned name=vgui::TextEntry::vfunc_35 subsys=vgui_and_input
 void* TextEntry_GetDataMap(vgui::TextEntry3* self) {
-    return Panel_FindDataMap3("TextEntry");
+    return Panel_LookupDataMap("TextEntry");
 }
 
 // @decomp va=0x1404ee300 symbol=TextEntry_GetClassName status=cleaned name=TextEntry_GetClassName subsys=vgui_and_input

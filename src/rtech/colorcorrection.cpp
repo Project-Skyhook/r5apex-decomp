@@ -4,7 +4,7 @@
 // Source Engine Color Correction System & Related Subsystems
 // ============================================================================
 
-extern "C" void SQTable_Clear(void* tbl);
+extern "C" void LoadVideoDefaults_1403BA850(void* tbl);
 extern "C" void SQTable_Release(void* tbl, int flags);
 extern "C" void operator_delete_sized(void* ptr, size_t size);
 
@@ -111,7 +111,7 @@ extern "C" DECOMP_NOINLINE float CColorCorrectionSystem_GetLookupWeightByOrdered
 // @decomp va=0x1403bcec0 symbol=SQTable_Finalize status=cleaned name=SQTable::Finalize subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void SQTable_Finalize(void* self)
 {
-    SQTable_Clear(self);
+    LoadVideoDefaults_1403BA850(self);
     SQTable_Release(self, 0);
 }
 

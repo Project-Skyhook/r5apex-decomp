@@ -198,7 +198,7 @@ extern "C" void* g_pDisconnectPtr1;
 extern "C" void* g_pDisconnectPtr2;
 extern "C" IClientSystem* g_pClientSystem;
 extern "C" int32 g_nMaxSplitScreenPlayers;
-extern "C" GlobalEngineState g_EngineState;
+extern "C" GlobalEngineState g_EngineState_141741BA0;
 extern "C" uint8 g_CbufCritSec[64];
 extern "C" uint8 g_CbufCommandQueue[64];
 extern "C" uint8 g_CbufMainQueue[64];
@@ -316,7 +316,7 @@ extern "C" DECOMP_NOINLINE int Datacenters_SelectBestDatacenter_QSort(const int*
 // @decomp va=0x140343220 symbol=CEngineAPI_IsRunningSimulation status=cleaned name=CEngineAPI::IsRunningSimulation subsys=network
 extern "C" DECOMP_NOINLINE bool CEngineAPI_IsRunningSimulation()
 {
-    return g_EngineState.AsInterface()->GetState() == 1;
+    return g_EngineState_141741BA0.AsInterface()->GetState() == 1;
 }
 
 // @decomp va=0x1402c33c0 symbol=CSplitScreen_IsDisconnecting status=cleaned name=CSplitScreen::IsDisconnecting subsys=network

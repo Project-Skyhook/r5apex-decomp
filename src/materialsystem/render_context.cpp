@@ -243,7 +243,7 @@ struct ID3D11DeviceContextStub
 
 extern "C"
 {
-    extern u32 g_nRenderStateFlags;
+    extern u32 g_nRenderStateFlags_14D3FC740;
     extern RenderFrameStatsBlock* g_pRenderFrameStats;
     extern void* g_pDebugTextures[];
     extern f32 g_flClearColorR;
@@ -316,7 +316,7 @@ extern "C" DECOMP_NOINLINE void CMatRenderContext_vfunc_180(void* /*pThis*/, u32
 // @decomp va=0x1403d4400 symbol=CMatRenderContext_vfunc_72 status=cleaned name=CMatRenderContext::vfunc_72 subsys=rendering
 extern "C" DECOMP_NOINLINE void CMatRenderContext_vfunc_72(void* /*pThis*/, bool bEnable)
 {
-    g_nRenderStateFlags = (g_nRenderStateFlags & ~0x20u) | (static_cast<u32>(bEnable) << 5);
+    g_nRenderStateFlags_14D3FC740 = (g_nRenderStateFlags_14D3FC740 & ~0x20u) | (static_cast<u32>(bEnable) << 5);
 }
 
 // @decomp va=0x14041d430 symbol=DebugDrawEnvmapMask_CShader_vfunc_6 status=cleaned name=DebugDrawEnvmapMask::CShader::vfunc_6 subsys=rendering

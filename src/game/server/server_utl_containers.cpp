@@ -135,7 +135,7 @@ struct CGlobalVars
     f32 curtime; // +0x10
 };
 
-extern "C" CGlobalVars* g_pGlobals;
+extern "C" CGlobalVars* g_pServerGlobals_14D4EC368;
 extern "C" s32 g_CachedEntityDescOffset;
 extern "C" CUtlVectorPtr g_RegisteredEntityList;
 extern "C" void SetCollisionFlag(void* sub, s32 flag);
@@ -150,7 +150,7 @@ extern "C" DECOMP_NOINLINE void Entity_RegisterInGlobalList(u8* ent)
     SetCollisionFlag(ent + 0x328, 0);
     f32 delay = *reinterpret_cast<f32*>(ent + 0xb1c);
     if (delay > 0.0f)
-        SetNextThink(ent, delay + g_pGlobals->curtime, 0);
+        SetNextThink(ent, delay + g_pServerGlobals_14D4EC368->curtime, 0);
     InitEntityObj(ent);
     if (g_CachedEntityDescOffset == 0)
     {

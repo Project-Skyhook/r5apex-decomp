@@ -62,6 +62,8 @@ RUNTIME_TARGETS = {
     "strcmp": 0x1411C3A50,
     "strncmp": 0x1411BC620,
     "strstr": 0x14119E548,
+    "__stdio_common_vsscanf": 0x1411B8DE4,
+    "__stdio_common_vswscanf": 0x1411B8F2C,
     "_Wcrtomb": 0x14115F830,
 }
 

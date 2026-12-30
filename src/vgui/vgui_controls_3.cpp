@@ -1744,8 +1744,8 @@ void EditablePanel_OnDialogVarsChanged3(void* self);
 
 void* Panel_GetMsgMapMgr3();
 vgui::PanelMap3* Panel_FindMsgMap3(void* mgr, const char* name);
-void* Panel_GetDataMapMgr3();
-vgui::PanelMapData3* Panel_FindDataMap3(void* mgr, const char* name);
+void* GetAnimations_140489E10();
+vgui::PanelMapData3* FindAnimations_140489AF0(void* mgr, const char* name);
 void* Panel_GetKbMapMgr3();
 vgui::PanelMap3* Panel_FindKbMap3(void* mgr, const char* name);
 void Panel_RegisterMsgMapEntry3(vgui::PanelMap3* map, const vgui::PanelMsgEntry3* entry);
@@ -1795,7 +1795,7 @@ __declspec(dllimport) int MultiByteToWideChar(u32 cp, u32 flags, const char* src
 const char* sym() { return strLit; }
 
 #define DEFINE_GET_DATAMAP(sym, strLit) \
-vgui::PanelMapData3* sym(void* self) { return Panel_FindDataMap3(Panel_GetDataMapMgr3(), strLit); }
+vgui::PanelMapData3* sym(void* self) { return FindAnimations_140489AF0(GetAnimations_140489E10(), strLit); }
 
 #define INIT_VGUI_MAPS(clsName, baseName, fnRef) \
     do { \
@@ -1809,9 +1809,9 @@ vgui::PanelMapData3* sym(void* self) { return Panel_FindDataMap3(Panel_GetDataMa
         static bool s_dataInit = false; \
         if (!s_dataInit) { \
             s_dataInit = true; \
-            vgui::PanelMapData3* d = Panel_FindDataMap3(Panel_GetDataMapMgr3(), clsName); \
+            vgui::PanelMapData3* d = FindAnimations_140489AF0(GetAnimations_140489E10(), clsName); \
             d->m_pClassFn28 = (void*)&fnRef; \
-            d->m_pBase20 = Panel_FindDataMap3(Panel_GetDataMapMgr3(), baseName); \
+            d->m_pBase20 = FindAnimations_140489AF0(GetAnimations_140489E10(), baseName); \
         } \
         static bool s_kbInit = false; \
         if (!s_kbInit) { \
@@ -1925,17 +1925,17 @@ DEFINE_GET_CLASS_NAME(0x14050bf20, MenuSeparator_GetClassName, "MenuSeparator")
 // GetDataMap vfuncs (28B each) + map lookup helpers (30B each)
 // ---------------------------------------------------------------------------
 
-// @decomp va=0x140489ec0 symbol=Panel_LookupDataMap status=cleaned name=ImguiDevMenu_Rm subsys=vgui_and_input
+// @decomp va=0x140489ec0 symbol=Panel_LookupDataMap status=cleaned name=Panel_LookupDataMap subsys=vgui_and_input
 vgui::PanelMapData3* Panel_LookupDataMap(const char* name) {
-    return Panel_FindDataMap3(Panel_GetDataMapMgr3(), name);
+    return FindAnimations_140489AF0(GetAnimations_140489E10(), name);
 }
 
-// @decomp va=0x1404d47e0 symbol=Panel_LookupMessageMap status=cleaned name=ImguiDevMenu_Rm subsys=vgui_and_input
+// @decomp va=0x1404d47e0 symbol=Panel_LookupMessageMap status=cleaned name=Panel_LookupDataMap subsys=vgui_and_input
 vgui::PanelMap3* Panel_LookupMessageMap(const char* name) {
     return Panel_FindMsgMap3(Panel_GetMsgMapMgr3(), name);
 }
 
-// @decomp va=0x1404d4860 symbol=Panel_LookupKeyBindMap status=cleaned name=ImguiDevMenu_Rm subsys=vgui_and_input
+// @decomp va=0x1404d4860 symbol=Panel_LookupKeyBindMap status=cleaned name=Panel_LookupDataMap subsys=vgui_and_input
 vgui::PanelMap3* Panel_LookupKeyBindMap(const char* name) {
     return Panel_FindKbMap3(Panel_GetKbMapMgr3(), name);
 }

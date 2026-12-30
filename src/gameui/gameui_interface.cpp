@@ -249,7 +249,7 @@ void* DynamicCast_RTTI(void* pObj, int vfDelta, void* pSrcType, void* pDstType, 
 void* GameUI_GetBaseAnimMap();
 void* GameUI_FindOrCreateAnimMap(void* pBaseMap, const char* pszClassName);
 void BasePanel_OnCursorExited(IVGuiButton* self);
-void BasePanel_ApplySettings(IVGuiButton* self);
+void Layout_14049EBC0(IVGuiButton* self);
 void VideoOptions_Refresh(IVGuiButton* self);
 void SliderControl_BaseVFunc(IVGuiButton* self);
 void SliderControl_UpdateThumb(IVGuiButton* self, bool bForce);
@@ -398,7 +398,7 @@ extern "C" DECOMP_NOINLINE void BaseModPanel_OnCursorExited(IVGuiButton* self)
 // @decomp va=0x1409af590 symbol=VideoOptionsPanel_ApplySettings status=cleaned name=VideoOptionsPanel::vfunc_139 subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void VideoOptionsPanel_ApplySettings(IVGuiButton* self)
 {
-    BasePanel_ApplySettings(self);
+    Layout_14049EBC0(self);
     VideoOptions_Refresh(self);
 }
 

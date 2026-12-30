@@ -210,7 +210,7 @@ extern "C" void* g_vtable_ParticleOp_4[];
 extern "C" void* g_vtable_ParticleOp_5[];
 extern "C" void* g_vtable_RayGeom[];
 
-extern "C" void BasePanel_ApplySettings(void* self, KeyValues_Menu* inResourceData);
+extern "C" void Frame_ApplySettings_1404A6CC0(void* self, KeyValues_Menu* inResourceData);
 extern "C" s32 Crt_Atoi(const char* s);
 extern "C" s32 Crt_Wtoi(const wchar_t* s);
 extern "C" IMemAlloc_Combat* CreateGlobalMemAlloc();
@@ -265,7 +265,7 @@ static FORCEINLINE s32 KeyValues_ReadIntInline(KeyValues_Menu* kv, const char* k
 // @decomp va=0x140a241a0 symbol=ScriptMenu_ApplySettings status=cleaned name=ScriptMenu::ApplySettings subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ScriptMenu_ApplySettings(ScriptMenu_Combat* self, KeyValues_Menu* inResourceData)
 {
-    BasePanel_ApplySettings(self, inResourceData);
+    Frame_ApplySettings_1404A6CC0(self, inResourceData);
     self->m_bModal = KeyValues_ReadIntInline(inResourceData, "modal") != 0;
     self->m_bDisableDpad = KeyValues_ReadIntInline(inResourceData, "disableDpad") != 0;
     self->m_bDeathScreen = KeyValues_ReadIntInline(inResourceData, "deathScreen") != 0;

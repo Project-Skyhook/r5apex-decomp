@@ -24,13 +24,13 @@ struct CGlobalVars
     CEdictFlags* m_pEdicts; // +0x78
 };
 
-extern "C" CGlobalVars* g_pGlobals;
+extern "C" CGlobalVars* g_pServerGlobals_14D4EC368;
 
 static FORCEINLINE void MarkEdictChanged(u8* ent)
 {
     s16 idx = *reinterpret_cast<s16*>(ent + 0x58);
     if (idx != -1)
-        _InterlockedOr16(&g_pGlobals->m_pEdicts->m_Flags[idx], 0x200);
+        _InterlockedOr16(&g_pServerGlobals_14D4EC368->m_pEdicts->m_Flags[idx], 0x200);
 }
 
 static FORCEINLINE s32 FinishVoid(VM* vm)
@@ -140,7 +140,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_GetTickDeltaSec(VM* vm)
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
         return -1;
     u8* ent = static_cast<u8*>(raw);
-    CGlobalVars* g = g_pGlobals;
+    CGlobalVars* g = g_pServerGlobals_14D4EC368;
     f32 sec = static_cast<f32>(*reinterpret_cast<s32*>(ent + 0x23c4) - g->tickcount) * g->interval_per_tick;
     return PushFloat(vm, sec);
 }
@@ -190,14 +190,14 @@ static FORCEINLINE T* KeepPtr(T* p)
     return reinterpret_cast<T*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(p))));
 }
 
-// Stamps g_pGlobals->curtime into networked float at +0x144C and notifies the listener at +0x1340.
+// Stamps g_pServerGlobals_14D4EC368->curtime into networked float at +0x144C and notifies the listener at +0x1340.
 // @decomp va=0x141025ed0 symbol=SQ_Weapon_StampCurTime144C status=cleaned name=SQ_Weapon_StampCurTime144C subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE s32 SQ_Weapon_StampCurTime144C(VM* vm)
 {
     void* raw;
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
         return -1;
-    f32 now = g_pGlobals->curtime;
+    f32 now = g_pServerGlobals_14D4EC368->curtime;
     struct Entity { u8 reserved[0x144c]; f32 field; };
     auto* entity = static_cast<Entity*>(raw);
     if (entity->field != now)
@@ -397,7 +397,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_GetSubName1228(VM* vm)
     return FinishOne(vm);
 }
 
-extern "C" void*** g_pStringTable;
+extern "C" void*** g_pStringTable_14D4EC360;
 
 // Validates val in [0, 4], updates field +0x12C8, and notifies listener at +0x1258 if changed.
 // @decomp va=0x141022dd0 symbol=SQ_Weapon_SetBoundedListener12C8 status=cleaned name=SQ_Weapon_SetBoundedListener12C8 subsys=weapons_and_combat
@@ -426,7 +426,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetBoundedListener12C8(VM* vm)
     return FinishVoid(vm);
 }
 
-// Looks up the string associated with ID at +0x1328 via g_pStringTable vfunc +0x20 and pushes it.
+// Looks up the string associated with ID at +0x1328 via g_pStringTable_14D4EC360 vfunc +0x20 and pushes it.
 // @decomp va=0x141021ab0 symbol=SQ_Weapon_GetLookupString1328 status=cleaned name=SQ_Weapon_GetLookupString1328 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE s32 SQ_Weapon_GetLookupString1328(VM* vm)
 {
@@ -434,7 +434,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_GetLookupString1328(VM* vm)
     if (!SQ_GetReceiver_1410586E0(vm, &raw))
         return -1;
     s32 id = *reinterpret_cast<s32*>(static_cast<u8*>(raw) + 0x1328);
-    const char* s = reinterpret_cast<const char*(*)(void*, s32)>((*g_pStringTable)[0x20 / 8])(g_pStringTable, id);
+    const char* s = reinterpret_cast<const char*(*)(void*, s32)>((*g_pStringTable_14D4EC360)[0x20 / 8])(g_pStringTable_14D4EC360, id);
     SQ_PushString_141061A50(vm, s, -1);
     return FinishOne(vm);
 }
@@ -477,7 +477,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetNetVec3B30(VM* vm)
     {
         s16 idx = *reinterpret_cast<s16*>(ent + 0x58);
         if (idx != -1)
-            _InterlockedOr16(&g_pGlobals->m_pEdicts->m_Flags[idx], 0x200);
+            _InterlockedOr16(&g_pServerGlobals_14D4EC368->m_pEdicts->m_Flags[idx], 0x200);
         dst->x = x;
         dst->y = y;
         dst->z = z;
@@ -497,7 +497,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_GetState7Elapsed(VM* vm)
     f32 val;
     if (*reinterpret_cast<s32*>(ent + 0x1234) == 7)
     {
-        f32 now = g_pGlobals->curtime;
+        f32 now = g_pServerGlobals_14D4EC368->curtime;
         f32 end = *reinterpret_cast<f32*>(ent + 0x1568);
         if (end > now)
             val = now - (end - *reinterpret_cast<f32*>(ent + 0x1d58));

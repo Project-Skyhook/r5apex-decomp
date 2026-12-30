@@ -262,7 +262,7 @@ extern IMDLCache*          g_pMDLCache;
 extern ICvar*              g_pCVar;
 extern IGameUI*            g_pGameUI;
 extern IAudioSystem*       g_pAudioSystem;
-extern IVGuiSurface*       g_pVGuiSurface;
+extern IVGuiSurface*       g_pVGuiSurface_14D40B3B0;
 extern u8                  g_ModelLoader[64];
 extern u8                  g_EngineClient[64];
 extern u8                  g_EngineVGuiToolsState[];
@@ -481,7 +481,7 @@ extern "C" DECOMP_NOINLINE void CEngineVGui_ActivateGameUI(CEngineVGui* self)
     self->m_pGameUIPanel->SetVisible(true);
     self->m_pTransition->SetVisible(true);
     self->m_pStaticGameUI->SetKeyBoardInputEnabled(false);
-    g_pVGuiSurface->SetCursor(2);
+    g_pVGuiSurface_14D40B3B0->SetCursor(2);
     g_pGameUI->OnGameUIActivated();
 }
 

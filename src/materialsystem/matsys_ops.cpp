@@ -2061,7 +2061,7 @@ struct DepthWriteParams_w3e_rt {
 extern "C" {
     extern u32 g_MatDirtyMask_w3e_rt;
     extern u8 g_LightBase_w3e_rt[];
-    extern ShaderEntry_w3e_rt* g_ShaderList_w3e_rt[32];
+    extern ShaderEntry_w3e_rt* g_ShaderList_w3e_rt[29];
     extern D3DCtx_w3e_rt* g_pD3DCtx_w3e_rt;
 }
 
@@ -2108,7 +2108,7 @@ extern "C" DECOMP_NOINLINE void CMatRCtx_LoadIdentity_w3e(void*, s32 idx) {
 
 // @decomp va=0x1403df980 size=247 status=cleaned symbol=CShaderSystem_FindShader_w3e
 extern "C" DECOMP_NOINLINE ShaderEntry_w3e_rt* CShaderSystem_FindShader_w3e(void*, const char* name) {
-    for (s32 i = 0; i < 32; ++i) {
+    for (s32 i = 0; i < 29; ++i) {
         ShaderEntry_w3e_rt* sh = g_ShaderList_w3e_rt[i];
         if (!StrCaseCmp_w3e_rt(sh->GetName(), name)) {
             return sh;

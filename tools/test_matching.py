@@ -11,7 +11,7 @@ from unittest.mock import patch
 import verify_match as vm
 from auto_perm import store_orders
 from audit_relocs import _literal_bytes
-from check_data_refs import expected_address, local_label_target, reference_address
+from check_data_refs import conflicting_base, expected_address, local_label_target, reference_address
 from extract_functions import confirmed_import_jumps
 from find_easy_unmatched import repeated_windows
 from find_emitted_matches import candidates
@@ -220,6 +220,24 @@ class MatchingTools(unittest.TestCase):
         self.assertEqual(matches(), [])
         body["bytes"] = b"\xe9" + body["bytes"][1:-1]
         self.assertEqual(matches(), [])
+
+    def test_inconsistent_unresolved_offsets(self):
+        bases = {}
+        code = bytes.fromhex("00 04 00 00 00 fc ff ff ff")
+        self.assertIsNone(conflicting_base(bases, "state", 0x1004, code, 1))
+        self.assertIsNone(conflicting_base(bases, "state", 0xffc, code, 5))
+        self.assertIsNone(conflicting_base(bases, "other", 0x1010, code, 1))
+        self.assertEqual(conflicting_base(bases, "state", 0x1000, code, 5), (0x1000, 0x1004))
+
+    def test_literal_targeting_writable_data(self):
+        source = (vm.ROOT / "src/game/client/c_script_bindings_4.cpp").read_text()
+        self.assertIn("&g_ZeroAngles_167215070", source)
+        self.path.write_text(source.replace("&g_ZeroAngles_167215070",
+                                            'reinterpret_cast<const Vector*>("cmd")'))
+        self.assertEqual(self.tool("verify_match.py", "--check-only").returncode, 0)
+        run = self.tool("audit_relocs.py", "--compile", "--strict")
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn("PE@0x167215070", run.stdout)
 
     def test_runtime_call_identity(self):
         cases = [

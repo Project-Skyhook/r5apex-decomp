@@ -1770,13 +1770,16 @@ struct GlobalNode_vc {
     u8 pad08[0x18];
 }; // size 0x20
 
-struct GlobalList_vc {
-    GlobalNode_vc* m_pMem;       // +0x00
-    u32 m_nAlloc;                // +0x08
-    u8 pad0C[0x0C];
-    s32 m_nHead;                 // +0x18
-    s32 m_nCount;                // +0x1C
-    s32 m_nMaxAlloc;             // +0x20
+struct GlobalList_vc
+{
+    u8 pad00[8];
+    GlobalNode_vc* m_pMem;
+    u32 m_nAlloc;
+    u8 pad14[0x0C];
+    s32 m_nHead;
+    s32 m_nCount;
+    s32 m_nFirstFree;
+    s32 m_nMaxAlloc;
 };
 
 struct TreeNode_vc {
@@ -1962,9 +1965,9 @@ extern "C" DECOMP_NOINLINE void GlobalListA_RemoveAll_vc() {
         if (static_cast<u32>(i) < g_ListA_vc.m_nAlloc && i <= g_ListA_vc.m_nMaxAlloc) {
             GlobalNode_vc* n = FindNodeA_vc(&g_ListA_vc, i);
             if (n->m_nPrev != i) {
-                g_ListA_vc.m_pMem[i].m_nNext = g_ListA_vc.m_nHead;
+                g_ListA_vc.m_pMem[i].m_nNext = g_ListA_vc.m_nFirstFree;
                 g_ListA_vc.m_pMem[i].m_nPrev = i;
-                g_ListA_vc.m_nHead = i;
+                g_ListA_vc.m_nFirstFree = i;
             }
         }
         if (i == g_ListA_vc.m_nMaxAlloc) {
@@ -1973,7 +1976,7 @@ extern "C" DECOMP_NOINLINE void GlobalListA_RemoveAll_vc() {
         s32 next = i + 1;
         i = (static_cast<u32>(next) < g_ListA_vc.m_nAlloc) ? next : -1;
     }
-    g_ListA_vc.m_nMaxAlloc = -1;
+    g_ListA_vc.m_nHead = -1;
     g_ListA_vc.m_nCount = 0;
 }
 
@@ -1987,9 +1990,9 @@ extern "C" DECOMP_NOINLINE void GlobalListB_RemoveAll_vc() {
         if (static_cast<u32>(i) < g_ListB_vc.m_nAlloc && i <= g_ListB_vc.m_nMaxAlloc) {
             GlobalNode_vc* n = FindNodeB_vc(&g_ListB_vc, i);
             if (n->m_nPrev != i) {
-                g_ListB_vc.m_pMem[i].m_nNext = g_ListB_vc.m_nHead;
+                g_ListB_vc.m_pMem[i].m_nNext = g_ListB_vc.m_nFirstFree;
                 g_ListB_vc.m_pMem[i].m_nPrev = i;
-                g_ListB_vc.m_nHead = i;
+                g_ListB_vc.m_nFirstFree = i;
             }
         }
         if (i == g_ListB_vc.m_nMaxAlloc) {
@@ -1998,7 +2001,7 @@ extern "C" DECOMP_NOINLINE void GlobalListB_RemoveAll_vc() {
         s32 next = i + 1;
         i = (static_cast<u32>(next) < g_ListB_vc.m_nAlloc) ? next : -1;
     }
-    g_ListB_vc.m_nMaxAlloc = -1;
+    g_ListB_vc.m_nHead = -1;
     g_ListB_vc.m_nCount = 0;
 }
 
@@ -2012,9 +2015,9 @@ extern "C" DECOMP_NOINLINE void GlobalListC_RemoveAll_vc() {
         if (static_cast<u32>(i) < g_ListC_vc.m_nAlloc && i <= g_ListC_vc.m_nMaxAlloc) {
             GlobalNode_vc* n = FindNodeC_vc(g_ListC_vc.m_nMaxAlloc, i);
             if (n->m_nPrev != i) {
-                g_ListC_vc.m_pMem[i].m_nNext = g_ListC_vc.m_nHead;
+                g_ListC_vc.m_pMem[i].m_nNext = g_ListC_vc.m_nFirstFree;
                 g_ListC_vc.m_pMem[i].m_nPrev = i;
-                g_ListC_vc.m_nHead = i;
+                g_ListC_vc.m_nFirstFree = i;
             }
         }
         if (i == g_ListC_vc.m_nMaxAlloc) {
@@ -2023,7 +2026,7 @@ extern "C" DECOMP_NOINLINE void GlobalListC_RemoveAll_vc() {
         s32 next = i + 1;
         i = (static_cast<u32>(next) < g_ListC_vc.m_nAlloc) ? next : -1;
     }
-    g_ListC_vc.m_nMaxAlloc = -1;
+    g_ListC_vc.m_nHead = -1;
     g_ListC_vc.m_nCount = 0;
 }
 

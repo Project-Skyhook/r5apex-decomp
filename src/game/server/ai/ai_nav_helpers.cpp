@@ -15,7 +15,7 @@ struct IMemAlloc
 
 extern "C" IMemAlloc* g_pMemAlloc;
 extern "C" IMemAlloc* CreateGlobalMemAlloc();
-extern "C" void operator_delete_sized(void* ptr, size_t sz);
+extern "C" void EntityDelete_1401b3280(void* ptr, size_t sz);
 
 FORCEINLINE void FreeEntityMemory(void* self, u32 flags, size_t sz)
 {
@@ -29,7 +29,7 @@ FORCEINLINE void FreeEntityMemory(void* self, u32 flags, size_t sz)
         }
         else
         {
-            operator_delete_sized(self, sz);
+            EntityDelete_1401b3280(self, sz);
         }
     }
 }

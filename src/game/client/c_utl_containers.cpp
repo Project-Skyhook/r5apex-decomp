@@ -1,113 +1,68 @@
-#include "tier0/platform.h"
+#include "tier1/utl_tree_ops.h"
 
 // ---------------------------------------------------------------------------
 // Source Engine client CUtlRBTree template instantiations (client_entities)
 // ---------------------------------------------------------------------------
 
-template <typename IdxT, size_t NodeSize>
-struct RBNode_CL
-{
-    IdxT  m_Left;
-    IdxT  m_Right;
-    IdxT  m_Parent;
-    IdxT  m_Tag;
-    u8    m_pad[NodeSize - 4 * sizeof(IdxT)];
-};
-
-template <typename IdxT, size_t NodeSize>
-struct CUtlRBTree_CL
-{
-    bool (*m_LessFunc)(const void*, const void*); // +0x00
-    RBNode_CL<IdxT, NodeSize>* m_pElements;       // +0x08
-    s32                        m_nNumAllocated;   // +0x10
-    u8                         m_pad14[0x0C];
-    IdxT                       m_Root;            // +0x20
-    IdxT                       m_NumElements;     // +0x24
-    IdxT                       m_FirstFree;       // +0x28
-    IdxT                       m_LastAlloc;       // +0x2C
-};
-
-using RBNode32_20_CL     = RBNode_CL<s32, 0x20>;
-using CUtlRBTree32_20_CL = CUtlRBTree_CL<s32, 0x20>;
-using RBNode32_38_CL     = RBNode_CL<s32, 0x38>;
-using CUtlRBTree32_38_CL = CUtlRBTree_CL<s32, 0x38>;
+using RBNode32_20_CL     = UtlTree::RBNode<s32, 0x20>;
+using CUtlRBTree32_20_CL = UtlTree::CUtlRBTree<s32, 0x20>;
+using RBNode32_38_CL     = UtlTree::RBNode<s32, 0x38>;
+using CUtlRBTree32_38_CL = UtlTree::CUtlRBTree<s32, 0x38>;
 
 extern "C" {
-RBNode32_20_CL* RBTree32_20_Links_CL(CUtlRBTree32_20_CL* tree, s32 elem);
-void RBTree32_20_RotateLeft_CL(CUtlRBTree32_20_CL* tree, s32 elem);
-void RBTree32_20_RotateRight_CL(CUtlRBTree32_20_CL* tree, s32 elem);
+RBNode32_38_CL* TreeLinks_1406BA860_W8(CUtlRBTree32_38_CL*, s32);
+void RotateLeft_1406BCEE0(CUtlRBTree32_38_CL*, s32);
+void RotateRight_1406BCFF0(CUtlRBTree32_38_CL*, s32);
 
-RBNode32_38_CL* RBTree32_38_Links_CL(CUtlRBTree32_38_CL* tree, s32 elem);
-void RBTree32_38_RotateLeft_CL(CUtlRBTree32_38_CL* tree, s32 elem);
-void RBTree32_38_RotateRight_CL(CUtlRBTree32_38_CL* tree, s32 elem);
+RBNode32_20_CL* TreeLinks_14070FD20_W8(CUtlRBTree32_20_CL*, s32);
+void RotateLeft_140713920(CUtlRBTree32_20_CL*, s32);
+void RotateRight_140713A40(CUtlRBTree32_20_CL*, s32);
 
-extern void* g_RegTargets_CL[12];
-extern void* g_RegValues_CL[12];
-void RegisterClientTableEntry_CL(void* pTarget, void* pVal);
-}
+RBNode32_20_CL* TreeLinks_140711BF0_W8(CUtlRBTree32_20_CL*, s32);
+void RotateLeft_140714540(CUtlRBTree32_20_CL*, s32);
+void RotateRight_140714660(CUtlRBTree32_20_CL*, s32);
 
-template <typename TreeT, typename NodeT, typename IdxT,
-    NodeT* (*LinksFn)(TreeT*, IdxT),
-    void (*RotL)(TreeT*, IdxT),
-    void (*RotR)(TreeT*, IdxT)>
-static FORCEINLINE void RBTree_InsertRebalance_CL(TreeT* self, IdxT elem)
-{
-    while (elem != self->m_Root && LinksFn(self, LinksFn(self, elem)->m_Parent)->m_Tag == 0)
-    {
-        IdxT parent = LinksFn(self, elem)->m_Parent;
-        IdxT grandparent = LinksFn(self, parent)->m_Parent;
-        IdxT gpLeft = LinksFn(self, LinksFn(self, parent)->m_Parent)->m_Left;
-        NodeT* gpNode = LinksFn(self, grandparent);
-        if (gpLeft == parent)
-        {
-            IdxT uncle = gpNode->m_Right;
-            if (LinksFn(self, uncle)->m_Tag == 0)
-            {
-                self->m_pElements[parent].m_Tag = 1;
-                self->m_pElements[uncle].m_Tag = 1;
-                self->m_pElements[grandparent].m_Tag = 0;
-                elem = grandparent;
-            }
-            else
-            {
-                if (LinksFn(self, LinksFn(self, elem)->m_Parent)->m_Right == elem)
-                {
-                    elem = parent;
-                    RotL(self, elem);
-                    parent = LinksFn(self, elem)->m_Parent;
-                    grandparent = LinksFn(self, parent)->m_Parent;
-                }
-                self->m_pElements[parent].m_Tag = 1;
-                self->m_pElements[grandparent].m_Tag = 0;
-                RotR(self, grandparent);
-            }
-        }
-        else
-        {
-            IdxT uncle = gpNode->m_Left;
-            if (LinksFn(self, uncle)->m_Tag == 0)
-            {
-                self->m_pElements[parent].m_Tag = 1;
-                self->m_pElements[uncle].m_Tag = 1;
-                self->m_pElements[grandparent].m_Tag = 0;
-                elem = grandparent;
-            }
-            else
-            {
-                if (LinksFn(self, LinksFn(self, elem)->m_Parent)->m_Left == elem)
-                {
-                    elem = parent;
-                    RotR(self, elem);
-                    parent = LinksFn(self, elem)->m_Parent;
-                    grandparent = LinksFn(self, parent)->m_Parent;
-                }
-                self->m_pElements[parent].m_Tag = 1;
-                self->m_pElements[grandparent].m_Tag = 0;
-                RotL(self, grandparent);
-            }
-        }
-    }
-    self->m_pElements[self->m_Root].m_Tag = 1;
+RBNode32_20_CL* TreeLinks_140711EC0_W8(CUtlRBTree32_20_CL*, s32);
+void RotateLeft_1407149C0(CUtlRBTree32_20_CL*, s32);
+void RotateRight_140714AE0(CUtlRBTree32_20_CL*, s32);
+
+RBNode32_20_CL* TreeLinks_140711F50_W8(CUtlRBTree32_20_CL*, s32);
+void RotateLeft_140714C00(CUtlRBTree32_20_CL*, s32);
+void RotateRight_140714D20(CUtlRBTree32_20_CL*, s32);
+
+RBNode32_20_CL* TreeLinks_1407122B0_W8(CUtlRBTree32_20_CL*, s32);
+void RotateLeft_140715080(CUtlRBTree32_20_CL*, s32);
+void RotateRight_1407151A0(CUtlRBTree32_20_CL*, s32);
+
+RBNode32_20_CL* TreeLinks_1407127A0_W8(CUtlRBTree32_20_CL*, s32);
+void RotateLeft_1407152C0(CUtlRBTree32_20_CL*, s32);
+void RotateRight_1407153E0(CUtlRBTree32_20_CL*, s32);
+
+extern u8 g_ColorVar_1422da020[];
+extern u8 g_ColorVar_1422e3140[];
+extern u8 g_ColorVar_1422e0810[];
+extern u8 g_ColorVar_1422e0fe0[];
+extern u8 g_ColorVar_1422e3db0[];
+extern u8 g_ColorVar_1422dfab0[];
+extern u8 g_ColorVar_1422df130[];
+extern u8 g_ColorVar_1422d8950[];
+extern u8 g_ColorVar_1422da4f0[];
+extern u8 g_ColorVar_1422e2c00[];
+extern u8 g_ColorVar_1422d8560[];
+extern u8 g_ColorVar_1422dd4e0[];
+extern float g_Color_1647b5028[3];
+extern float g_Color_1647b5034[3];
+extern float g_Color_1647b5040[3];
+extern float g_Color_1647b504c[3];
+extern float g_Color_16447f8c0[3];
+extern float g_Color_16447f8cc[3];
+extern float g_Color_16447f8d8[3];
+extern float g_Color_16447f8e4[3];
+extern float g_Color_1647bede0[3];
+extern float g_Color_1647b57a8[3];
+extern float g_Color_16453b168[3];
+extern float g_Color_16447f7d0[3];
+void ReadColorVar_14073B6C0(const void* variable, float* color);
 }
 
 extern "C" {
@@ -115,60 +70,67 @@ extern "C" {
 // @decomp va=0x1406bc330 symbol=CUtlRBTree32_38_InsertRebalance_6bc330 status=cleaned name=sub_1406bc330 subsys=client_entities
 DECOMP_NOINLINE void CUtlRBTree32_38_InsertRebalance_6bc330(CUtlRBTree32_38_CL* self, s32 elem)
 {
-    RBTree_InsertRebalance_CL<CUtlRBTree32_38_CL, RBNode32_38_CL, s32, RBTree32_38_Links_CL, RBTree32_38_RotateLeft_CL, RBTree32_38_RotateRight_CL>(self, elem);
+    UtlTree::InsertRebalance<CUtlRBTree32_38_CL, RBNode32_38_CL, s32,
+        TreeLinks_1406BA860_W8, RotateLeft_1406BCEE0, RotateRight_1406BCFF0>(self, elem);
 }
 
 // @decomp va=0x140712340 symbol=CUtlRBTree32_20_InsertRebalance_712340 status=cleaned name=sub_140712340 subsys=client_entities
 DECOMP_NOINLINE void CUtlRBTree32_20_InsertRebalance_712340(CUtlRBTree32_20_CL* self, s32 elem)
 {
-    RBTree_InsertRebalance_CL<CUtlRBTree32_20_CL, RBNode32_20_CL, s32, RBTree32_20_Links_CL, RBTree32_20_RotateLeft_CL, RBTree32_20_RotateRight_CL>(self, elem);
+    UtlTree::InsertRebalance<CUtlRBTree32_20_CL, RBNode32_20_CL, s32,
+        TreeLinks_14070FD20_W8, RotateLeft_140713920, RotateRight_140713A40>(self, elem);
 }
 
 // @decomp va=0x140712cc0 symbol=CUtlRBTree32_20_InsertRebalance_712cc0 status=cleaned name=sub_140712cc0 subsys=client_entities
 DECOMP_NOINLINE void CUtlRBTree32_20_InsertRebalance_712cc0(CUtlRBTree32_20_CL* self, s32 elem)
 {
-    RBTree_InsertRebalance_CL<CUtlRBTree32_20_CL, RBNode32_20_CL, s32, RBTree32_20_Links_CL, RBTree32_20_RotateLeft_CL, RBTree32_20_RotateRight_CL>(self, elem);
+    UtlTree::InsertRebalance<CUtlRBTree32_20_CL, RBNode32_20_CL, s32,
+        TreeLinks_140711BF0_W8, RotateLeft_140714540, RotateRight_140714660>(self, elem);
 }
 
 // @decomp va=0x1407130d0 symbol=CUtlRBTree32_20_InsertRebalance_7130d0 status=cleaned name=sub_1407130d0 subsys=client_entities
 DECOMP_NOINLINE void CUtlRBTree32_20_InsertRebalance_7130d0(CUtlRBTree32_20_CL* self, s32 elem)
 {
-    RBTree_InsertRebalance_CL<CUtlRBTree32_20_CL, RBNode32_20_CL, s32, RBTree32_20_Links_CL, RBTree32_20_RotateLeft_CL, RBTree32_20_RotateRight_CL>(self, elem);
+    UtlTree::InsertRebalance<CUtlRBTree32_20_CL, RBNode32_20_CL, s32,
+        TreeLinks_140711EC0_W8, RotateLeft_1407149C0, RotateRight_140714AE0>(self, elem);
 }
 
 // @decomp va=0x1407132f0 symbol=CUtlRBTree32_20_InsertRebalance_7132f0 status=cleaned name=sub_1407132f0 subsys=client_entities
 DECOMP_NOINLINE void CUtlRBTree32_20_InsertRebalance_7132f0(CUtlRBTree32_20_CL* self, s32 elem)
 {
-    RBTree_InsertRebalance_CL<CUtlRBTree32_20_CL, RBNode32_20_CL, s32, RBTree32_20_Links_CL, RBTree32_20_RotateLeft_CL, RBTree32_20_RotateRight_CL>(self, elem);
+    UtlTree::InsertRebalance<CUtlRBTree32_20_CL, RBNode32_20_CL, s32,
+        TreeLinks_140711F50_W8, RotateLeft_140714C00, RotateRight_140714D20>(self, elem);
 }
 
 // @decomp va=0x140713700 symbol=CUtlRBTree32_20_InsertRebalance_713700 status=cleaned name=sub_140713700 subsys=client_entities
 DECOMP_NOINLINE void CUtlRBTree32_20_InsertRebalance_713700(CUtlRBTree32_20_CL* self, s32 elem)
 {
-    RBTree_InsertRebalance_CL<CUtlRBTree32_20_CL, RBNode32_20_CL, s32, RBTree32_20_Links_CL, RBTree32_20_RotateLeft_CL, RBTree32_20_RotateRight_CL>(self, elem);
+    UtlTree::InsertRebalance<CUtlRBTree32_20_CL, RBNode32_20_CL, s32,
+        TreeLinks_1407122B0_W8, RotateLeft_140715080, RotateRight_1407151A0>(self, elem);
 }
 
 // @decomp va=0x140713b60 symbol=CUtlRBTree32_20_InsertRebalance_713b60 status=cleaned name=sub_140713b60 subsys=client_entities
 DECOMP_NOINLINE void CUtlRBTree32_20_InsertRebalance_713b60(CUtlRBTree32_20_CL* self, s32 elem)
 {
-    RBTree_InsertRebalance_CL<CUtlRBTree32_20_CL, RBNode32_20_CL, s32, RBTree32_20_Links_CL, RBTree32_20_RotateLeft_CL, RBTree32_20_RotateRight_CL>(self, elem);
+    UtlTree::InsertRebalance<CUtlRBTree32_20_CL, RBNode32_20_CL, s32,
+        TreeLinks_1407127A0_W8, RotateLeft_1407152C0, RotateRight_1407153E0>(self, elem);
 }
 
 // @decomp va=0x14073b5d0 symbol=ClientTable_RegisterAll_73b5d0 status=cleaned name=sub_14073b5d0 subsys=client_entities
 DECOMP_NOINLINE void ClientTable_RegisterAll_73b5d0()
 {
-    RegisterClientTableEntry_CL(&g_RegTargets_CL[0], &g_RegValues_CL[0]);
-    RegisterClientTableEntry_CL(&g_RegTargets_CL[1], &g_RegValues_CL[1]);
-    RegisterClientTableEntry_CL(&g_RegTargets_CL[2], &g_RegValues_CL[2]);
-    RegisterClientTableEntry_CL(&g_RegTargets_CL[3], &g_RegValues_CL[3]);
-    RegisterClientTableEntry_CL(&g_RegTargets_CL[4], &g_RegValues_CL[4]);
-    RegisterClientTableEntry_CL(&g_RegTargets_CL[5], &g_RegValues_CL[5]);
-    RegisterClientTableEntry_CL(&g_RegTargets_CL[6], &g_RegValues_CL[6]);
-    RegisterClientTableEntry_CL(&g_RegTargets_CL[7], &g_RegValues_CL[7]);
-    RegisterClientTableEntry_CL(&g_RegTargets_CL[8], &g_RegValues_CL[8]);
-    RegisterClientTableEntry_CL(&g_RegTargets_CL[9], &g_RegValues_CL[9]);
-    RegisterClientTableEntry_CL(&g_RegTargets_CL[10], &g_RegValues_CL[10]);
-    RegisterClientTableEntry_CL(&g_RegTargets_CL[11], &g_RegValues_CL[11]);
+    ReadColorVar_14073B6C0(g_ColorVar_1422da020, g_Color_1647b5028);
+    ReadColorVar_14073B6C0(g_ColorVar_1422e3140, g_Color_1647b5034);
+    ReadColorVar_14073B6C0(g_ColorVar_1422e0810, g_Color_1647b5040);
+    ReadColorVar_14073B6C0(g_ColorVar_1422e0fe0, g_Color_1647b504c);
+    ReadColorVar_14073B6C0(g_ColorVar_1422e3db0, g_Color_16447f8c0);
+    ReadColorVar_14073B6C0(g_ColorVar_1422dfab0, g_Color_16447f8cc);
+    ReadColorVar_14073B6C0(g_ColorVar_1422df130, g_Color_16447f8d8);
+    ReadColorVar_14073B6C0(g_ColorVar_1422d8950, g_Color_16447f8e4);
+    ReadColorVar_14073B6C0(g_ColorVar_1422da4f0, g_Color_1647bede0);
+    ReadColorVar_14073B6C0(g_ColorVar_1422e2c00, g_Color_1647b57a8);
+    ReadColorVar_14073B6C0(g_ColorVar_1422d8560, g_Color_16453b168);
+    ReadColorVar_14073B6C0(g_ColorVar_1422dd4e0, g_Color_16447f7d0);
 }
 
 }

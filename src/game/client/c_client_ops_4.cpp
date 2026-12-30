@@ -341,20 +341,9 @@ namespace ag_u3 {
 
 namespace
 {
-struct Vec3
-{
-    f32 x, y, z;
-};
-
 struct ParticleData
 {
-    u8 pad00[0x0C];
-    Vec3 m_vMin;
-    u8 pad18[0x0C];
-    Vec3 m_vMax;
-    f32 m_fl30;
-    f32 m_fl34;
-    f32 m_fl38;
+    f32 m_Transform[3][4];
 };
 
 extern "C" {
@@ -373,18 +362,18 @@ static __forceinline T& FieldRef(void* p, size_t off)
 // @decomp va=0x1407161b0 size=121 status=cleaned symbol=CParticleEffect_vfunc_24
 extern "C" DECOMP_NOINLINE ParticleData* CParticleEffect_vfunc_24(u8* self)
 {
-    FieldRef<u64>(&g_PartEff_716, 0x30) = 0;
     FieldRef<u64>(&g_PartEff_716, 0x08) = 0;
-    FieldRef<u64>(&g_PartEff_716, 0x18) = 0;
+    FieldRef<u64>(&g_PartEff_716, 0x00) = 0;
     FieldRef<u64>(&g_PartEff_716, 0x10) = 0;
-    FieldRef<u64>(&g_PartEff_716, 0x20) = 0;
     FieldRef<u64>(&g_PartEff_716, 0x28) = 0;
-    g_PartEff_716.m_vMin.x = 1.0f;
-    g_PartEff_716.m_vMin.y = 1.0f;
-    g_PartEff_716.m_vMin.z = 1.0f;
-    g_PartEff_716.m_vMax.x = FieldRef<f32>(self, 0x44);
-    g_PartEff_716.m_vMax.y = FieldRef<f32>(self, 0x48);
-    g_PartEff_716.m_vMax.z = FieldRef<f32>(self, 0x4C);
+    FieldRef<u64>(&g_PartEff_716, 0x20) = 0;
+    FieldRef<u64>(&g_PartEff_716, 0x18) = 0;
+    g_PartEff_716.m_Transform[0][0] = 1.0f;
+    g_PartEff_716.m_Transform[1][1] = 1.0f;
+    g_PartEff_716.m_Transform[2][2] = 1.0f;
+    g_PartEff_716.m_Transform[0][3] = FieldRef<f32>(self, 0x44);
+    g_PartEff_716.m_Transform[1][3] = FieldRef<f32>(self, 0x48);
+    g_PartEff_716.m_Transform[2][3] = FieldRef<f32>(self, 0x4C);
     return &g_PartEff_716;
 }
 

@@ -469,7 +469,14 @@ extern "C" uint32 g_nFsTlsIndex;
 extern "C" void* g_pInputStackGlobal;
 extern "C" uint8 g_CommandLineObj[64];
 extern "C" uint8 g_bCommandLineInit;
-extern "C" void* g_ImeTextStore_vt[8];
+extern "C" void* g_ImeTextStore_vt_141357178[];
+extern "C" void* g_ImeTextStore_vt_141357050[];
+extern "C" void* g_ImeTextStore_vt_141356f20[];
+extern "C" void* g_ImeTextStore_vt_141356fa8[];
+extern "C" void* g_ImeTextStore_vt_141356ff0[];
+extern "C" void* g_ImeTextStore_vt_141356f80[];
+extern "C" void* g_ImeTextStore_vt_141357028[];
+extern "C" void* g_ImeTextStore_vt_141357098[];
 extern "C" IInputSystemFocus* g_pInputSystemFocus;
 extern "C" ID3D11DeviceCtxRaw* g_pD3D11ImmediateCtx;
 
@@ -750,14 +757,14 @@ extern "C" DECOMP_NOINLINE void* Material_FindPatchKV(const char* prefix, const 
 // @decomp va=0x14039c120 symbol=ImeTextStore_ScalarDeletingDtor status=cleaned name=ImeTextStore::ScalarDeletingDtor subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void* ImeTextStore_ScalarDeletingDtor(ImeTextStoreRaw* self, uint32 flags)
 {
-    self->m_vt[0] = &g_ImeTextStore_vt[0];
-    self->m_vt[1] = &g_ImeTextStore_vt[1];
-    self->m_vt[2] = &g_ImeTextStore_vt[2];
-    self->m_vt[3] = &g_ImeTextStore_vt[3];
-    self->m_vt[4] = &g_ImeTextStore_vt[4];
-    self->m_vt[5] = &g_ImeTextStore_vt[5];
-    self->m_vt[6] = &g_ImeTextStore_vt[6];
-    self->m_vt[7] = &g_ImeTextStore_vt[7];
+    self->m_vt[0] = g_ImeTextStore_vt_141357178;
+    self->m_vt[1] = g_ImeTextStore_vt_141357050;
+    self->m_vt[2] = g_ImeTextStore_vt_141356f20;
+    self->m_vt[3] = g_ImeTextStore_vt_141356fa8;
+    self->m_vt[4] = g_ImeTextStore_vt_141356ff0;
+    self->m_vt[5] = g_ImeTextStore_vt_141356f80;
+    self->m_vt[6] = g_ImeTextStore_vt_141357028;
+    self->m_vt[7] = g_ImeTextStore_vt_141357098;
     if (flags & 1)
         operator_delete_sized(self, 0x17F8);
     return self;

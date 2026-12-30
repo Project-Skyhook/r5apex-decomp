@@ -227,7 +227,7 @@ static FORCEINLINE IMemAllocPD* CreateGlobalMemAlloc()
 {
     return reinterpret_cast<IMemAllocPD*>(::CreateGlobalMemAlloc());
 }
-extern "C" void operator_delete_sized(void* ptr, size_t sz);
+extern "C" void EntityDelete_1401b3280(void* ptr, size_t sz);
 
 FORCEINLINE void FreeEntityPD(void* self, u32 flags, size_t sz)
 {
@@ -241,7 +241,7 @@ FORCEINLINE void FreeEntityPD(void* self, u32 flags, size_t sz)
         }
         else
         {
-            operator_delete_sized(self, sz);
+            EntityDelete_1401b3280(self, sz);
         }
     }
 }
@@ -481,7 +481,7 @@ static FORCEINLINE IMemAllocP* CreateGlobalMemAlloc()
     return reinterpret_cast<IMemAllocP*>(::CreateGlobalMemAlloc());
 }
 extern "C" void EntityBase_Dtor(void* self);
-extern "C" void operator_delete_sized(void* ptr, size_t sz);
+extern "C" void EntityDelete_1401b3280(void* ptr, size_t sz);
 
 extern "C" void* g_pVTable_CGameRulesProxy;
 extern "C" void* g_pGameRulesProxySingleton;
@@ -504,7 +504,7 @@ extern "C" DECOMP_NOINLINE void* CGameRulesProxy_ScalarDtor(void* self, u32 flag
         }
         else
         {
-            operator_delete_sized(self, 0xb10);
+            EntityDelete_1401b3280(self, 0xb10);
         }
     }
     return self;

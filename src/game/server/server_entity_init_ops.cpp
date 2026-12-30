@@ -21,7 +21,8 @@ struct CUtlVectorPtr_SEIO
     void** m_pElements;     // +0x00
     s32 m_nAllocationCount; // +0x08
     s32 m_nGrowSize;        // +0x0c
-    s32 m_nSize;            // +0x10
+    u8  pad10[8];
+    s32 m_nSize;            // +0x18
 };
 
 struct StringTriple_SEIO
@@ -158,6 +159,7 @@ extern "C" CUtlVectorPtr_SEIO g_VecSpawnB_SEIO;
 extern "C" CUtlVectorPtr_SEIO g_VecSpawnC_SEIO;
 extern "C" CUtlVectorPtr_SEIO g_VecSpawnD_SEIO;
 extern "C" CUtlVectorPtr_SEIO g_VecSpawnE_SEIO;
+extern "C" CUtlVectorPtr_SEIO g_VecSpawnF_SEIO;
 extern "C" u8* g_pScriptVM_SEIO;
 extern "C" u8* g_pScriptMgr_SEIO;
 extern "C" u8* g_pGameRules_SEIO;
@@ -602,9 +604,9 @@ extern "C" DECOMP_NOINLINE void CSpawnPointC_Spawn_0x140e19a40(u8* self)
     *(u8*)(self + 0xb38) = flag;
     if (flag != 0)
     {
-        s64 idx = g_VecSpawnD_SEIO.m_nSize;
-        CUtlVector_EnsureCount_SEIO(&g_VecSpawnD_SEIO, 1);
-        g_VecSpawnD_SEIO.m_pElements[idx] = self;
+        s64 idx = g_VecSpawnF_SEIO.m_nSize;
+        CUtlVector_EnsureCount_SEIO(&g_VecSpawnF_SEIO, 1);
+        g_VecSpawnF_SEIO.m_pElements[idx] = self;
     }
     else
     {
@@ -659,9 +661,9 @@ extern "C" DECOMP_NOINLINE void CSpawnPointC_PostSpawn_0x140e19ac0(u8* self)
     *(u8*)(self + 0xb38) = flag;
     if (flag != 0)
     {
-        s64 idx = g_VecSpawnD_SEIO.m_nSize;
-        CUtlVector_EnsureCount_SEIO(&g_VecSpawnD_SEIO, 1);
-        g_VecSpawnD_SEIO.m_pElements[idx] = self;
+        s64 idx = g_VecSpawnF_SEIO.m_nSize;
+        CUtlVector_EnsureCount_SEIO(&g_VecSpawnF_SEIO, 1);
+        g_VecSpawnF_SEIO.m_pElements[idx] = self;
     }
     else
     {

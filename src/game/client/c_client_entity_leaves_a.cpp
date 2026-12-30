@@ -2454,18 +2454,18 @@ struct Ent617_LZ10
 
 struct ShadowSlot_LZ10
 {
-    u8  pad_00[0x8028];
-    s32 m_nNext; // +0x8028
+    s32 m_nNext;
+    u8  pad_04[0x8024];
 };
 
 struct ShadowMgr_LZ10
 {
     s32             m_nFreeHead;   // +0x00
     s32             m_nCount;      // +0x04
-    ShadowSlot_LZ10* m_pSlots;     // +0x08
-    s32             m_n10;         // +0x10
-    s32             m_n14;         // +0x14
-    s32             m_nCap;        // +0x18
+    s32             m_nSlotSize;   // +0x08
+    s32             m_nCap;        // +0x0c
+    ShadowSlot_LZ10* m_pSlots;     // +0x10
+    s32             m_n18;         // +0x18
     u8              pad_1c[0x04];
     ShadowSlot_LZ10 m_Slots[16];   // +0x20
 };
@@ -2814,8 +2814,8 @@ bool CClientShadowMgr_vfunc1_W8()
         g_ShadowMgr_5CF.m_nFreeHead = 0;
         g_ShadowMgr_5CF.m_nCount = 15;
         g_ShadowMgr_5CF.m_pSlots = g_ShadowMgr_5CF.m_Slots;
-        g_ShadowMgr_5CF.m_n10 = 0;
-        g_ShadowMgr_5CF.m_n14 = 0x8028;
+        g_ShadowMgr_5CF.m_n18 = 0;
+        g_ShadowMgr_5CF.m_nSlotSize = 0x8028;
         g_ShadowMgr_5CF.m_nCap = 16;
         for (s32 i = 0; i < 16; ++i)
             g_ShadowMgr_5CF.m_Slots[i].m_nNext = i + 1;

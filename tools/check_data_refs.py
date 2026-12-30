@@ -1,5 +1,6 @@
 """Check COFF references and named imports in freshly verified units."""
 import argparse
+import json
 import re
 import struct
 from collections import defaultdict
@@ -12,6 +13,7 @@ from audit_relocs import RUNTIME_TARGETS
 
 # Global allocator references used by the platform and inlined container cleanup.
 ALLOCATOR_TARGETS = {
+    "g_entityAllocator": 0x14D40B538,
     "g_pMemAlloc": 0x14D40B538,
     "g_nMemAllocLock": 0x16721507C,
     "g_pGlobalMemAllocInstance": 0x16A27E000,
@@ -38,6 +40,13 @@ def expected_address(symbol, code, offset, linked):
     return symbol + struct.unpack_from("<i", code, offset)[0]
 
 
+def conflicting_base(bases, name, address, code, off):
+    """Track a single symbol base per function without treating it as verified."""
+    inferred = address - struct.unpack_from("<i", code, off)[0]
+    first = bases.setdefault(name, inferred)
+    return (first, inferred) if first != inferred else None
+
+
 def local_label_target(va, relocation):
     """A compiler label belongs to its enclosing COFF function, even when names repeat."""
     offset = relocation.get("local_offset")
@@ -48,6 +57,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("files", nargs="*", type=Path)
     ap.add_argument("--report", type=Path, help="Save every unresolved or mismatched reference")
+    ap.add_argument("--conflict-report", type=Path,
+                    help="List unresolved names with conflicting bases across functions in a unit")
     ap.add_argument("--va", action="append", type=lambda s: int(s, 0),
                     help="Audit a specific function in the supplied files, repeatable")
     scope = ap.add_mutually_exclusive_group()
@@ -74,6 +85,8 @@ def main():
         if args.local_labels_only:
             ap.error("Linked functions do not retain COFF labels")
         args.imports_only = True
+    if args.conflict_report and not args.resolved_only:
+        ap.error("--conflict-report requires --resolved-only")
     if args.resolved_only and not (args.all_coff and args.report):
         ap.error("--resolved-only requires --all-coff and --report")
     config = vm.load_config()
@@ -96,6 +109,7 @@ def main():
             if item.name:
                 symbols["__imp_" + item.name.decode("ascii")].add(item.address)
                 imports[item.address] = item.name.decode("ascii")
+    conflicts = []
     checked = 0
     failures = []
     units = 0
@@ -119,6 +133,7 @@ def main():
             data = vm.parse_ltcg_dll(dll, link_map)
         else:
             data = vm.parse_coff_obj(obj)
+        uses = defaultdict(lambda: defaultdict(list))
         for directive in directives:
             va = int(directive["va"], 16)
             if requested and va not in requested:
@@ -126,6 +141,7 @@ def main():
             seen.add(va)
             body = data[directive["symbol"]]
             target = pe.get_data(va - base, len(body["bytes"]))
+            unresolved_bases = {}
             for reloc in body["relocs"]:
                 name = reloc["target"]
                 if args.local_labels_only and not name.startswith("$LN"):
@@ -156,6 +172,17 @@ def main():
                     if suffix:
                         dest = {int(suffix[1], 16)}
                 if len(dest) != 1 or not 3 <= kind <= 9:
+                    # Even without a symbol map, every use within one COFF function
+                    # must resolve to the same base once the addend is removed.
+                    if not ltcg and 3 <= kind <= 9 and name and not dest:
+                        address = reference_address(target, base, va, off, kind)
+                        conflict = conflicting_base(unresolved_bases, name, address, body["bytes"], off)
+                        if args.conflict_report:
+                            uses[name][unresolved_bases[name]].append(f"{va:#x}+{off:#x}")
+                        if conflict:
+                            first, inferred = conflict
+                            failures.append(f"{va:#x}+{off:#x} conflicting bases for {name}: "
+                                            f"{first:#x} != {inferred:#x} in {path.name}")
                     failures.append(f"{va:#x}+{off:#x} unresolved {name}{detail}")
                     continue
                 expected = expected_address(next(iter(dest)), body["bytes"], off, ltcg)
@@ -163,6 +190,14 @@ def main():
                 if actual != expected:
                     failures.append(f"{va:#x}+{off:#x} {name} {expected:#x} != {actual:#x}{detail}")
                 checked += 1
+        for name, entries in uses.items():
+            if len(entries) > 1:
+                conflicts.append(dict(file=path.relative_to(src).as_posix(), symbol=name,
+                                      bases={hex(a): locations for a, locations in entries.items()}))
+    if args.conflict_report:
+        conflicts.sort(key=lambda row: -sum(map(len, row["bases"].values())))
+        args.conflict_report.write_text(json.dumps(conflicts, indent=2) + "\n", encoding="utf-8")
+        print(f"{len(conflicts)} unresolved names with different bases across functions in a unit")
     if requested - seen:
         ap.error("Missing functions " + ", ".join(map(hex, sorted(requested - seen))))
     mismatches = [message for message in failures if " unresolved " not in message]

@@ -15,7 +15,7 @@ struct IMemAlloc
 
 extern "C" IMemAlloc* g_pMemAlloc;
 extern "C" IMemAlloc* CreateGlobalMemAlloc();
-extern "C" void operator_delete_sized(void* ptr, size_t sz);
+extern "C" void EntityDelete_1401b3280(void* ptr, size_t sz);
 extern "C" void C_BaseEntity_Dtor(void* self);
 extern "C" void MarvinSubObj_Dtor(void* p);
 extern "C" void MarvinTail_Dtor(void* p);
@@ -35,7 +35,7 @@ FORCEINLINE void FreeEntityMemory(void* self, u32 flags, size_t sz)
         if ((flags & 4) == 0)
             GetMemAlloc()->Free(self);
         else
-            operator_delete_sized(self, sz);
+            EntityDelete_1401b3280(self, sz);
     }
 }
 
@@ -181,7 +181,7 @@ extern "C" DECOMP_NOINLINE void* CMissile_ScalarDtor(void* self, u32 flags)
         }
         else
         {
-            operator_delete_sized(self, 0x2560);
+            EntityDelete_1401b3280(self, 0x2560);
         }
     }
     return self;
@@ -208,7 +208,7 @@ extern "C" DECOMP_NOINLINE void* CTitanSoul_ScalarDtor(void* self, u32 flags)
         }
         else
         {
-            operator_delete_sized(self, 0xd10);
+            EntityDelete_1401b3280(self, 0xd10);
         }
     }
     return self;

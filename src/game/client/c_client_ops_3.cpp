@@ -2533,9 +2533,8 @@ struct Pair_71b5e0_le
 
 struct PairStore_71b5e0_le
 {
-    s32 pad00;
+    s32 pad00[2];
     s32 m_nCount;
-    s32 pad08;
     Pair_71b5e0_le m_arr[64];
 };
 

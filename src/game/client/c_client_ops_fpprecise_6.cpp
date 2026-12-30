@@ -928,11 +928,13 @@ static_assert(sizeof(GlobalNode_t1) == 0x20, "GlobalNode size");
 
 struct GlobalList_t1
 {
+    u8 pad00[8];
     GlobalNode_t1* m_pMem;
     u32 m_nAlloc;
-    u8 pad0C[0x0C];
+    u8 pad14[0x0C];
     s32 m_nHead;
     s32 m_nCount;
+    s32 m_nFirstFree;
     s32 m_nMaxAlloc;
 };
 
@@ -1006,10 +1008,10 @@ extern "C" DECOMP_NOINLINE void name() \
             GlobalNode_t1* n = findFn(list.m_nMaxAlloc, i); \
             if (n->m_nPrev != i) \
             { \
-                s32 h = list.m_nHead; \
+                s32 h = list.m_nFirstFree; \
                 list.m_pMem[i].m_nNext = h; \
                 list.m_pMem[i].m_nPrev = i; \
-                list.m_nHead = i; \
+                list.m_nFirstFree = i; \
             } \
         } \
         if (i == list.m_nMaxAlloc) \
@@ -1017,7 +1019,7 @@ extern "C" DECOMP_NOINLINE void name() \
         s32 next = i + 1; \
         i = (static_cast<u32>(next) < list.m_nAlloc) ? next : -1; \
     } \
-    list.m_nMaxAlloc = -1; \
+    list.m_nHead = -1; \
     list.m_nCount = 0; \
 }
 

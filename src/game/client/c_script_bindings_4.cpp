@@ -2574,7 +2574,8 @@ void Client_Call_45_1407DF490(void* a0, f32 a1, const char* a2);
 void* Client_Call_46_1408B19F0(s32 a0);
 void* Client_Call_46_1408B2890(s32 a0);
 void Client_Call_47_140B769C0(const Vector* a0, const char* a1, bool a2, f32 a3);
-void Client_Call_48_140B768A0(const Vector* a0, const Vector* a1, const Vector* a2, const char* a3, s32 a4, s32 a5, s32 a6, s32 a7, f32 a8);
+extern const Vector g_ZeroAngles_167215070;
+void Client_Call_48_140B768A0(const Vector* a0, const Vector* a1, const Vector* a2, const Vector* a3, s32 a4, s32 a5, s32 a6, s32 a7, f32 a8);
 bool Client_Call_49_1408B6DC0(const Vector* a0, const Vector* a1, const Vector* a2, const Vector* a3, const Vector* a4, const Vector* a5, f32 a6);
 void Client_Call_5_1407D52D0(void* a0, s32 a1, s32 a2, const Vector* a3);
 void Client_Call_6_1407D9B20(void* a0, const Vector* a1);
@@ -3490,7 +3491,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_8f94a0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_8f96e0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_48_140B768A0((const Vector*)&stack[1].m_flVecX, (const Vector*)&stack[2].m_flVecX, (const Vector*)&stack[3].m_flVecX, "cmd", SQ_ArgToInt_CSB4(&stack[4]), SQ_ArgToInt_CSB4(&stack[5]), SQ_ArgToInt_CSB4(&stack[6]), SQ_ArgToInt_CSB4(&stack[7]), SQ_ArgToFloat_CSB4(&stack[8]));
+    Client_Call_48_140B768A0((const Vector*)&stack[1].m_flVecX, (const Vector*)&stack[2].m_flVecX, (const Vector*)&stack[3].m_flVecX, &g_ZeroAngles_167215070, SQ_ArgToInt_CSB4(&stack[4]), SQ_ArgToInt_CSB4(&stack[5]), SQ_ArgToInt_CSB4(&stack[6]), SQ_ArgToInt_CSB4(&stack[7]), SQ_ArgToFloat_CSB4(&stack[8]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 

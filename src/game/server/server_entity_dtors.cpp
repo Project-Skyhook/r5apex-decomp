@@ -15,6 +15,7 @@ struct IMemAlloc
 extern "C" IMemAlloc* g_pMemAlloc;
 extern "C" IMemAlloc* CreateGlobalMemAlloc();
 extern "C" void operator_delete_sized(void* ptr, size_t sz);
+extern "C" void EntityDelete_1401b3280(void* ptr, size_t sz);
 extern "C" void CBaseEntity_Dtor(void* self);
 extern "C" void CBaseAnimating_Dtor(void* self);
 extern "C" void CTriggerBase_Dtor(void* self);
@@ -40,7 +41,7 @@ FORCEINLINE void FreeEntityMemory(void* self, u32 flags, size_t sz)
         if ((flags & 4) == 0)
             GetMemAlloc()->Free(self);
         else
-            operator_delete_sized(self, sz);
+            EntityDelete_1401b3280(self, sz);
     }
 }
 
@@ -495,7 +496,6 @@ extern "C" DECOMP_NOINLINE void* CAI_Path_ScalarDtor(u8* self, u32 flags)
     return self;
 }
 
-extern "C" void operator_delete_sized(void* p, size_t sz);
 extern "C" void GameSystem_Unregister(void* self);
 extern "C" void* g_vt_IGameSystemPerFrame;
 extern "C" void* g_vt_CVScriptServerGameSystem;

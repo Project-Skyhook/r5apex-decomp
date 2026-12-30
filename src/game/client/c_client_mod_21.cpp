@@ -54,6 +54,12 @@ extern "C" void ClientDispatch_925240()
     DispatchClientMethod<0x850>(g_ClientInterface_0x14d415040);
 }
 
+// @decomp va=0x140925260 symbol=ClientDispatch_925260 status=cleaned subsys=client_entities
+extern "C" void ClientDispatch_925260()
+{
+    DispatchClientMethod<0x858>(g_ClientInterface_0x14d415040);
+}
+
 // @decomp va=0x1407287e0 symbol=ClientDispatch_7287E0 status=cleaned subsys=client_entities
 extern "C" void ClientDispatch_7287E0(void* self)
 {

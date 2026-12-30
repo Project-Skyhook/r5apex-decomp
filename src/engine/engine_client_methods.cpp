@@ -168,9 +168,9 @@ struct EngineUidRecord60
 
 struct EnginePendingState
 {
-    u8  m_bActive;  // +0x00
-    u8  m_bPending; // +0x01
-    u8  pad_02[2];
+    u8  pad_00[2];
+    u8  m_bActive;  // +0x02
+    u8  m_bPending; // +0x03
     int m_nValue;   // +0x04
 };
 

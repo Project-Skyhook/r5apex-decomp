@@ -535,6 +535,7 @@ extern IBikAudioSourceHost* g_pBikAudioSourceHost;
 extern int                  g_nMatRenderFlagParam;
 extern u8                   g_bMaterialDirtyFlag;
 extern WorldPairHost        g_WorldPairHost;
+extern void*                g_pLevelClient_14b37da68;
 extern u8                   g_szServerMapHost[];
 extern int                  g_nServerStateHost;
 extern u8                   g_ServerBaseHost[];
@@ -712,7 +713,7 @@ extern "C" u8 Engine_FlushMaterialDevice()
     u8 prev = g_pMaterialSystemHost->SetRenderFlag(0, g_nMatRenderFlagParam);
     g_bMaterialDirtyFlag = 0;
     g_pRenderDeviceSub->FlushDevice();
-    if (g_WorldPairHost.m_pWorld && g_WorldPairHost.m_pClient)
+    if (g_WorldPairHost.m_pWorld && g_pLevelClient_14b37da68)
     {
         MaterialSystem_NotifyLevelChange(true);
     }

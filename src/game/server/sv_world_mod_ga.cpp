@@ -535,8 +535,8 @@ struct Property
     FORCEINLINE Property(const char* label, Table* base, int at, Proxy fn)
     {
         Reset();
-        table = base;
         name = label;
+        table = base;
         type = 10;
         offset = at;
         int options = flags;
@@ -570,12 +570,12 @@ extern "C" Property SendVector_14034FA00(const char*, int, int, int, int, float,
 extern "C" void Proxy_140CC48B0();
 extern "C" void Proxy_140CC4980();
 extern "C" void Proxy_140CC49D0();
-extern "C" Table Base_1413B0348;
-extern "C" Table Base_1413B0300;
+extern "C" Table Base_14239F240;
+extern "C" Table Base_14238B280;
 extern "C" void Proxy_140CBF660();
-extern "C" Table Base_1413B0648;
+extern "C" Table Base_1423A19E0;
 extern "C" void Proxy_140CBF5F0();
-extern "C" Table Base_1413B0610;
+extern "C" Table Base_1423A21B0;
 extern "C" void Proxy_140CBF6E0();
 extern "C" Table SendTable_1423A44F0;
 }
@@ -608,17 +608,17 @@ extern "C" DECOMP_NOINLINE int SendInit_DT_BaseAnimating()
         Property("m_flSkyScaleStartTime", 0xb4c, 4, 32, 0x0, nullptr, 9, 128),
         Property("m_flSkyScaleEndTime", 0xb50, 4, 32, 0x0, nullptr, 9, 128),
         Property("m_nNewSequenceParity", 0xda4, 4, 4, 0x1, Proxy_140CC49D0, 0, 64),
-        Property("serveranimdata", &Base_1413B0348, 0x0, Proxy_140CE0620),
-        Property("m_SequenceTransitioner", &Base_1413B0300, 0xb60, Proxy_140CBF660),
+        Property("serveranimdata", &Base_14239F240, 0x0, Proxy_140CE0620),
+        Property("m_SequenceTransitioner", &Base_14238B280, 0xb60, Proxy_140CBF660),
         Property("m_passDamageToParent", 0x4ac, 1, 1, 0x1, Proxy_14034F770),
         Property("m_flEstIkOffset", 0xce0, 4, 12, 0x8, nullptr, 1, 128, -85.0f, 84.95849609375f, 24.094118118286133f),
         Property("m_animActive", 0xdc0, 1, 1, 0x1, Proxy_14034F770),
         Property("m_animCollisionEnabled", 0xdc1, 1, 1, 0x1, Proxy_14034F770),
         Property("m_animPlantingEnabled", 0xdc2, 1, 1, 0x1, Proxy_14034F770),
         Property("m_animNetworkFlags", 0xdbc, 4, 17, 0x1, nullptr),
-        Property("m_animRelativeData", &Base_1413B0648, 0xe38, Proxy_140CBF5F0),
+        Property("m_animRelativeData", &Base_1423A19E0, 0xe38, Proxy_140CBF5F0),
         Property("m_syncingWithEntity", 0xec0, 4, 24, 0x1, Proxy_140E05E90, 0, 96),
-        Property("m_predictedAnimEventData", &Base_1413B0610, 0xec8, Proxy_140CBF6E0)
+        Property("m_predictedAnimEventData", &Base_1423A21B0, 0xec8, Proxy_140CBF6E0)
     };
     auto& table = SendTable_1423A44F0;
     table.data = nullptr;

@@ -718,9 +718,10 @@ extern const f32 g_flPhysMidHalfSim;
 extern CConVarSimStub* g_pConVarCollDrawTimeSim;
 extern const f32 g_flCollDrawThreshSim;
 extern const f32 g_flCollDrawScaleSim;
-extern f32 g_arrAttachMatBufSim[12];
+extern f32 g_AttachAxisMatrix_16a30cd40[12];
 extern Vec3Sim g_vecAttachAxisOutSim;
-extern Vec3Sim g_vecAttachPosOutSim;
+extern f32 g_AttachPosMatrix_16a30aa08[12];
+extern Vec3Sim g_AttachPosition_16a30b760;
 extern const char g_szAttachMatWarnSim[];
 extern u8 g_SQTypeTagSim[];
 extern u8 g_SQEntityTagSim[];
@@ -748,24 +749,24 @@ void MatrixAnglesSim(Matrix3x4Sim* pMat, Vec3Sim* pAng);
 
 // @decomp va=0x140b48690 symbol=CBaseAnimating_GetAttachmentAxis status=cleaned name=sub_140b48690 subsys=particles
 extern "C" Vec3Sim* CBaseAnimating_GetAttachmentAxis(void* self, s32 nAttach, s32 nAxis) {
-    if (!CBaseAnimating_GetAttachMatSim(self, nAttach, g_arrAttachMatBufSim)) {
+    if (!CBaseAnimating_GetAttachMatSim(self, nAttach, g_AttachAxisMatrix_16a30cd40)) {
         DevWarning_Sim(g_szAttachMatWarnSim, nAttach);
     }
-    g_vecAttachAxisOutSim.x = g_arrAttachMatBufSim[nAxis];
-    g_vecAttachAxisOutSim.y = g_arrAttachMatBufSim[nAxis + 4];
-    g_vecAttachAxisOutSim.z = g_arrAttachMatBufSim[nAxis + 8];
+    g_vecAttachAxisOutSim.x = g_AttachAxisMatrix_16a30cd40[nAxis];
+    g_vecAttachAxisOutSim.y = g_AttachAxisMatrix_16a30cd40[nAxis + 4];
+    g_vecAttachAxisOutSim.z = g_AttachAxisMatrix_16a30cd40[nAxis + 8];
     return &g_vecAttachAxisOutSim;
 }
 
 // @decomp va=0x140b485d0 symbol=CBaseAnimating_GetAttachmentPos status=cleaned name=sub_140b485d0 subsys=particles
 extern "C" Vec3Sim* CBaseAnimating_GetAttachmentPos(void* self, s32 nAttach) {
-    if (!CBaseAnimating_GetAttachMatSim(self, nAttach, g_arrAttachMatBufSim)) {
+    if (!CBaseAnimating_GetAttachMatSim(self, nAttach, g_AttachPosMatrix_16a30aa08)) {
         DevWarning_Sim(g_szAttachMatWarnSim, nAttach);
     }
-    g_vecAttachPosOutSim.x = g_arrAttachMatBufSim[3];
-    g_vecAttachPosOutSim.z = g_arrAttachMatBufSim[11];
-    g_vecAttachPosOutSim.y = g_arrAttachMatBufSim[7];
-    return &g_vecAttachPosOutSim;
+    g_AttachPosition_16a30b760.x = g_AttachPosMatrix_16a30aa08[3];
+    g_AttachPosition_16a30b760.y = g_AttachPosMatrix_16a30aa08[7];
+    g_AttachPosition_16a30b760.z = g_AttachPosMatrix_16a30aa08[11];
+    return &g_AttachPosition_16a30b760;
 }
 
 // --- Zero-Float Particle, Entity, Physics & Tree Helpers ---

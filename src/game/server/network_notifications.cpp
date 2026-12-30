@@ -4,27 +4,9 @@
 #include <intrin.h>
 #include <cstring>
 
-namespace NetworkScript
-{
-struct EntityList
-{
-    u8 reserved[0x78];
-    short* flags;
-};
+#include "weapon_clip_network.h"
 
-extern EntityList* g_entityList; // 0x14d4ec368
-}
-
-namespace
-{
-// The entity index is stored at a fixed displacement from each network variable.
-static FORCEINLINE void MarkNetworkChange(const u8* indexAddress)
-{
-    int index = *reinterpret_cast<const u16*>(indexAddress);
-    if ((short)index != -1)
-        _InterlockedOr16(NetworkScript::g_entityList->flags + (short)index + 32, 0x200);
-}
-}
+using NetworkScript::MarkNetworkChange;
 
 // @decomp va=0x140b38590 symbol=Net_MarkChanged_140b38590 status=cleaned name=Net_MarkChanged_140b38590 subsys=particles
 extern "C" DECOMP_NOINLINE void Net_MarkChanged_140b38590(const u8* entity)
@@ -799,14 +781,5 @@ extern "C" DECOMP_NOINLINE void Net_Set_140d8f170(u8* entity)
 // @decomp va=0x14101cbf0 symbol=Net_Set_14101cbf0 status=cleaned name=Net_Set_14101cbf0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Net_Set_14101cbf0(u8* entity, u32 limit)
 {
-    const int count = *reinterpret_cast<int*>(entity + 0x1ac8);
-    u32 value = count <= 0 ? 0 : count;
-    if (limit < value)
-        value = limit;
-    u32& current = *reinterpret_cast<u32*>(entity + 0x1224);
-    if (current != value)
-    {
-        MarkNetworkChange(entity + 0x58);
-        current = value;
-    }
+    NetworkScript::SetClip(entity, limit);
 }

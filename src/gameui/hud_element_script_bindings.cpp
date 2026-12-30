@@ -39,6 +39,7 @@ struct ScriptFuncBinding
 struct FuncVec
 {
     ScriptFuncBinding* m_pMemory;
+    u8 m_Storage[0x18];
     int AddToTail();
 };
 

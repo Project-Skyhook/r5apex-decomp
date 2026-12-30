@@ -125,7 +125,7 @@ extern "C" s32 g_nItemDefCount_SSN3;
 extern "C" void** g_ppWorldEntSlot_SSN3;
 extern "C" const char* g_pszStateNames_SSN3[];
 extern "C" CGameRules_SSN3* g_pGameRules_SSN3;
-extern "C" u32 g_FlagArray_SSN3[4];
+extern "C" u32 g_FlagArray_SSN3[5];
 extern "C" s32 g_nScriptPhase_SSN3;
 extern "C" u64 g_nPhaseCount_SSN3;
 extern "C" u32 g_nSeedA_SSN3;
@@ -762,7 +762,7 @@ extern "C" s32 SQEnt_IsAliveAndActive_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQ_AllFlagsCleared_SSN3(SQVM_SSN3* vm)
 {
     bool ok = true;
-    for (s32 i = 0; i < 4; ++i)
+    for (s32 i = 0; i < 5; ++i)
     {
         if (g_FlagArray_SSN3[i] & 2)
         {

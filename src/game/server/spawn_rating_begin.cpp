@@ -1,3 +1,5 @@
+// @decomp-ltcg
+#include "vscript/script_instance.h"
 #include "mathlib/vector.h"
 
 namespace
@@ -29,8 +31,10 @@ static inline u8* ResolveHandle(u32 h)
 }
 }
 
-// @decomp va=0x140e19f60 size=281 symbol=SpawnRating_Begin_140E19F60 status=cleaned name=SpawnRating_Begin subsys=server_and_world
-extern "C" DECOMP_NOINLINE void SpawnRating_Begin_140E19F60(u8* ent, float weight)
+using namespace ScriptBinding;
+extern "C" SQTypeTag g_EntityType_1423A29D0;
+
+static FORCEINLINE void BeginSpawnRating(u8* ent, float weight)
 {
     u8* player = (ent && (*reinterpret_cast<bool (**)(u8*)>(*reinterpret_cast<u8**>(ent) + 0x2e8))(ent)) ? ent : nullptr;
     if (g_bRatingSpawns_14D4ECC63)
@@ -40,10 +44,10 @@ extern "C" DECOMP_NOINLINE void SpawnRating_Begin_140E19F60(u8* ent, float weigh
     }
     g_flSpawnWeight_14172A658 = weight;
     g_bRatingSpawns_14D4ECC63 = true;
-    u8* target = nullptr;
     if (!player)
     {
         g_bHasSpawnPos_14D4ECC62 = false;
+        g_pSpawnEnt_14D4ECCC8 = nullptr;
     }
     else
     {
@@ -53,14 +57,34 @@ extern "C" DECOMP_NOINLINE void SpawnRating_Begin_140E19F60(u8* ent, float weigh
             g_bHasSpawnPos_14D4ECC62 = true;
             const Vector* pos = EntGetAbsOrigin_140B38600(ref);
             g_vecSpawnPos_165C56B30.x = pos->x;
+            _ReadWriteBarrier();
             g_vecSpawnPos_165C56B30.y = pos->y;
+            _ReadWriteBarrier();
             g_vecSpawnPos_165C56B30.z = pos->z;
         }
         else
         {
             g_bHasSpawnPos_14D4ECC62 = false;
         }
-        target = ResolveHandle(*reinterpret_cast<u32*>(player + 0x6d80));
+        g_pSpawnEnt_14D4ECCC8 = ResolveHandle(*reinterpret_cast<u32*>(player + 0x6d80));
     }
-    g_pSpawnEnt_14D4ECCC8 = target;
+}
+
+// @decomp va=0x140e19f60 size=281 symbol=SpawnRating_Begin_140E19F60 status=cleaned name=SpawnRating_Begin subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SpawnRating_Begin_140E19F60(u8* ent, float weight)
+{
+    BeginSpawnRating(ent, weight);
+}
+
+// @decomp va=0x140e63990 size=380 symbol=SQ_StartRatingSpawnPoints_140E63990 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE int SQ_StartRatingSpawnPoints_140E63990(VM* vm)
+{
+    const Value& weightArg = vm->args[2];
+    float weight = weightArg.type == 0x5000004 ? weightArg.number : static_cast<float>(weightArg.integer);
+    Value arg = vm->args[1];
+    u64 address;
+    _addcarry_u64(0, reinterpret_cast<u64>(&g_EntityType_1423A29D0), 0, &address);
+    u8* player = static_cast<u8*>(CastType(vm, &arg, reinterpret_cast<SQTypeTag*>(address)));
+    BeginSpawnRating(player, weight);
+    return Finish(vm, 0);
 }

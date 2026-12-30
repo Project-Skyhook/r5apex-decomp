@@ -44,6 +44,10 @@ MAX_STR_BYTES = 4096
 # Runtime entry points without game source annotations. The linker shares
 # the overlapping and non-overlapping copies in this executable.
 RUNTIME_TARGETS = {
+    "_Init_thread_header": 0x14117F8E4,
+    "_Init_thread_footer": 0x14117F884,
+    "operator_delete_sized": 0x14117FCF0,
+    "atexit": 0x14117FCD8,
     "__chkstk": 0x1411801F0,
     "memcpy": 0x14119E100,
     "memmove": 0x14119E100,
@@ -474,27 +478,30 @@ def main() -> None:
                         disp = struct.unpack_from("<i", target_bytes, ro)[0]
                         adj = max(0, rtype - 4)
                         tgt_rva = rva + ro + 4 + adj + disp
-                        if rdata_va <= tgt_rva < rdata_end:
+                        # A literal targeting a different section still needs a full check.
+                        if rdata_va <= tgt_rva and tgt_rva + len(str_bytes) <= rdata_end:
                             pe_off = rdata_raw + (tgt_rva - rdata_va)
-                            is_wide = bool(rel.get("str_wide"))
-                            # Include any characters after an embedded NUL. The final
-                            # terminator is part of str_bytes and must match too.
                             pe_str = raw[pe_off:pe_off + len(str_bytes)]
-                            checked_strings += 1
-                            if pe_str != str_bytes:
-                                string_mismatches.append({
-                                    "fn_va": f"0x{va:x}",
-                                    "fn_symbol": sym,
-                                    "file": rel_cpp,
-                                    "offset": f"+0x{ro:x}",
-                                    "encoding": "utf16" if is_wide else "ascii",
-                                    "pe_va": f"0x{img_base + tgt_rva:x}",
-                                    "compiled_len": len(str_bytes),
-                                    "pe_len": len(pe_str) if pe_str is not None else -1,
-                                    "compiled_preview": _preview_str(str_bytes, is_wide),
-                                    "pe_preview": _preview_str(pe_str, is_wide) if pe_str is not None else "<unterminated>",
-                                })
-
+                        else:
+                            section = pe.get_section_by_rva(tgt_rva)
+                            pe_str = section.get_data(tgt_rva, len(str_bytes)) if section else None
+                        is_wide = bool(rel.get("str_wide"))
+                        # Include any characters after an embedded NUL. The final
+                        # terminator is part of str_bytes and must match too.
+                        checked_strings += 1
+                        if pe_str != str_bytes:
+                            string_mismatches.append({
+                                "fn_va": f"0x{va:x}",
+                                "fn_symbol": sym,
+                                "file": rel_cpp,
+                                "offset": f"+0x{ro:x}",
+                                "encoding": "utf16" if is_wide else "ascii",
+                                "pe_va": f"0x{img_base + tgt_rva:x}",
+                                "compiled_len": len(str_bytes),
+                                "pe_len": len(pe_str) if pe_str is not None else -1,
+                                "compiled_preview": _preview_str(str_bytes, is_wide),
+                                "pe_preview": _preview_str(pe_str, is_wide) if pe_str is not None else "<unterminated>",
+                            })
     ambiguous_syms = sum(1 for vas in all_sym_to_vas.values() if len(vas) > 1)
     print(
         f"[audit_relocs] Audited {audited_units} units / {audited_funcs} funcs in {time.time() - t0:.2f}s "

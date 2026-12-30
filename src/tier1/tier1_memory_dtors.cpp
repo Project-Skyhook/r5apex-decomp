@@ -239,8 +239,8 @@ struct UtlRBTree16
     u64           m_q00;
     CUtlMemoryRaw m_Memory;  // +0x08
     u16           m_Head;    // +0x20
-    u16           m_Root;    // +0x22
-    u16           m_w24;     // +0x24
+    u16           m_w22;     // +0x22
+    u16           m_Root;    // +0x24
     u16           m_w26;     // +0x26
 };
 

@@ -236,7 +236,7 @@ extern "C"
     extern void MappedRegion_Commit(MappedRegion* r, u8* target);                   // 0x140479980
     extern void UtlStr_Append(void* str, const char* data, s32 len);                // 0x14047ec90
     extern void* memcpy(void* dst, const void* src, size_t n);                      // 0x14119e100
-    extern s32 tolower(s32 c);                                                      // 0x1411bc5d8
+    extern s32 toupper(s32 c);                                                      // 0x1411bc5d8
     extern s32 atoi(const char* s);                                                 // 0x1411add80
     extern s32 V_snprintf(char* buf, s32 size, const char* fmt, ...);               // 0x14047cbe0
     extern void* RecvTable_Open(u8* data);                                          // 0x140219c20
@@ -440,11 +440,11 @@ extern "C" DECOMP_NOINLINE u32 HashStringCaseless(const char* s)
     u32 h1 = 0;
     while (true)
     {
-        s32 c = tolower((u8)s[0]);
+        s32 c = toupper((u8)s[0]);
         if (!c)
             break;
         h0 = g_HashTable[(u32)c ^ h1];
-        c = tolower((u8)s[1]);
+        c = toupper((u8)s[1]);
         s += 2;
         if (!c)
             break;

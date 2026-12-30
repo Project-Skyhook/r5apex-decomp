@@ -1,5 +1,7 @@
 // @decomp-ltcg
 // Consolidated Source Engine decompilation unit.
+#include "tier0/dbg.h"
+#include "hud_script.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "tier0/platform.h"
@@ -98,17 +100,15 @@ struct VGuiInputVtbl {
 
 static s32 g_nDynCastWarned;
 
-extern u8 g_TypeHudElem_hd;
 extern u8 g_TypeHudOther_hd;
 extern DefaultSchemeVtbl** g_pDefaultSchemeMgr_hd;
 extern VGuiInputVtbl** g_pVGuiInput_hd;
 
 extern "C" {
-void ClientWarning_hd(const char* fmt, ...);
 void* Hud_GetActiveScheme_hd();
 void Hud_ApplyScheme_hd(void* scheme, HudPanel* panel, void* arg);
 void Sq_PushBool_hd(SqVM* vm, s32 val);
-void Sq_ThrowError_hd(void* err, SqVM* vm);
+bool CSquirrelVM_PopPendingError(void* err, SqVM* vm);
 void HudElem_Call7e4f0_hd(SqObject* obj, const char* str, s32 val, void* other);
 void HudElem_SetAutoText_hd(HudElementNode* elem, const char* a, const char* b, const char* c, s32 d, float e);
 void HudElem_Call867d0_hd(HudElementNode* elem, const char* str, float f3, float f4, float f5, s32 i6, float f7);
@@ -148,13 +148,13 @@ static DECOMP_NOINLINE void* Stub_Hud_DynamicCast(void* ctx, void* obj, void* ty
 static inline HudElementNode* DynCastHud(void* ctx, void* obj) {
     if (!obj)
         return nullptr;
-    return static_cast<HudElementNode*>(Stub_Hud_DynamicCast(ctx, obj, &g_TypeHudElem_hd));
+    return static_cast<HudElementNode*>(Stub_Hud_DynamicCast(ctx, obj, &g_HudElementType_142337A70));
 }
 
 static inline s32 SqReturn(SqVM* vm, s32 ret) {
     if (vm->m_pState->m_nErrFlag == 0)
         return ret;
-    Sq_ThrowError_hd(vm->m_pState->m_pErr, vm);
+    CSquirrelVM_PopPendingError(vm->m_pState->m_pErr, vm);
     return -1;
 }
 
@@ -184,7 +184,7 @@ extern "C" __declspec(dllexport) void* Keep_Hud_DynamicCast_hd5d(void* ctx, void
 extern "C" DECOMP_NOINLINE void HudScript_ApplyScheme_hd(void* obj, void* arg) {
     HudElementNode* elem = DynCastHud(obj, obj);
     if (!elem) {
-        ClientWarning_hd("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return;
     }
     HudPanel* panel = elem->m_pPanel;
@@ -199,7 +199,7 @@ extern "C" DECOMP_NOINLINE void HudScript_ApplyScheme_hd(void* obj, void* arg) {
 extern "C" DECOMP_NOINLINE void HudScript_SetPos_hd(void* obj, float x, float y) {
     HudElementNode* elem = DynCastHud(obj, obj);
     if (!elem) {
-        ClientWarning_hd("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return;
     }
     HudPanel* panel = elem->m_pPanel;
@@ -213,13 +213,13 @@ extern "C" DECOMP_NOINLINE void HudScript_SetPos_hd(void* obj, float x, float y)
 extern "C" DECOMP_NOINLINE s32 Sq_HudElem_IsSub158Active_hd(SqVM* vm) {
     SqObject arg1 = vm->m_pStack[1];
     if (arg1.m_type != 0x1000001) {
-        HudElementNode* elem = static_cast<HudElementNode*>(Stub_Hud_DynamicCast(vm, &arg1, &g_TypeHudElem_hd));
+        HudElementNode* elem = static_cast<HudElementNode*>(Stub_Hud_DynamicCast(vm, &arg1, &g_HudElementType_142337A70));
         if (elem) {
             Sq_PushBool_hd(vm, (elem->m_pSub158 && elem->m_pSub158->m_bFlag08) ? 1 : 0);
             goto done;
         }
     }
-    ClientWarning_hd("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     Sq_PushBool_hd(vm, 0);
 done:
     return SqReturn(vm, 1);
@@ -242,7 +242,7 @@ extern "C" DECOMP_NOINLINE s32 Sq_HudElem_Call7e4f0_hd(SqVM* vm) {
 extern "C" DECOMP_NOINLINE void HudScript_SetSliderOrDialogFlag_hd(void* obj, s32 flag) {
     HudElementNode* elem = DynCastHud(obj, obj);
     if (!elem) {
-        ClientWarning_hd("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return;
     }
     if (elem->m_pPanel->vtbl->IsSliderControl(elem->m_pPanel)) {
@@ -253,7 +253,7 @@ extern "C" DECOMP_NOINLINE void HudScript_SetSliderOrDialogFlag_hd(void* obj, s3
         elem->m_pPanel->m_bDialogFlag540 = static_cast<u8>(flag);
         return;
     }
-    ClientWarning_hd("Element %s is not a SliderControl or DialogListButton.", elem->m_pPanel->vtbl->GetName(elem->m_pPanel));
+    DevWarning_8ddb70("Element %s is not a SliderControl or DialogListButton.", elem->m_pPanel->vtbl->GetName(elem->m_pPanel));
 }
 
 // @decomp va=0x1409bdd10 size=223 status=cleaned symbol=Sq_HudElem_SetAutoTextSimple_hd
@@ -266,7 +266,7 @@ extern "C" DECOMP_NOINLINE s32 Sq_HudElem_SetAutoTextSimple_hd(SqVM* vm) {
     SqObject* pArg1 = (arg1.m_type == 0x1000001) ? nullptr : &arg1;
     HudElementNode* elem = DynCastHud(vm, pArg1);
     if (!elem) {
-        ClientWarning_hd("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
     } else {
         HudElem_SetAutoText_hd(elem, s, "", "", n, f);
     }
@@ -285,7 +285,7 @@ extern "C" DECOMP_NOINLINE s32 Sq_HudElem_SetAutoText_hd(SqVM* vm) {
     SqObject* pArg1 = (arg1.m_type == 0x1000001) ? nullptr : &arg1;
     HudElementNode* elem = DynCastHud(vm, pArg1);
     if (!elem) {
-        ClientWarning_hd("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
     } else {
         HudElem_SetAutoText_hd(elem, s1, s2, s3, n, f);
     }
@@ -301,7 +301,7 @@ extern "C" DECOMP_NOINLINE s32 Sq_HudElem_SetColor_hd(SqVM* vm) {
     s32 g = SqAsInt(stk[3]);
     s32 r = SqAsInt(stk[2]);
     if (arg1.m_type != 0x1000001) {
-        HudElementNode* elem = static_cast<HudElementNode*>(Stub_Hud_DynamicCast(vm, &arg1, &g_TypeHudElem_hd));
+        HudElementNode* elem = static_cast<HudElementNode*>(Stub_Hud_DynamicCast(vm, &arg1, &g_HudElementType_142337A70));
         if (elem) {
             elem->m_rgba[0] = static_cast<u8>(r);
             elem->m_rgba[1] = static_cast<u8>(g);
@@ -310,7 +310,7 @@ extern "C" DECOMP_NOINLINE s32 Sq_HudElem_SetColor_hd(SqVM* vm) {
             goto done;
         }
     }
-    ClientWarning_hd("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 done:
     return SqReturn(vm, 0);
 }
@@ -328,7 +328,7 @@ extern "C" DECOMP_NOINLINE s32 Sq_HudElem_Call867d0_hd(SqVM* vm) {
     SqObject* pArg1 = (arg1.m_type == 0x1000001) ? nullptr : &arg1;
     HudElementNode* elem = DynCastHud(vm, pArg1);
     if (!elem) {
-        ClientWarning_hd("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
     } else {
         HudElem_Call867d0_hd(elem, s2, f3, f4, f5, i6, f7);
     }
@@ -393,12 +393,11 @@ extern "C" {
     void Call_940160_hm(void* self);
     s32 g_nConfirmId_hm;
 
-    void ClientWarning_hm(const char* fmt, ...);
     void* g_pVGuiInput_hm;
     void Scale_3184d0_hm(float scale, float* b, float* a);
 
     u8 g_vtbl_SubVec_hm;
-    void Purge_9c4ae0_hm(void* vec);
+    void PurgeOwnedStorage_1409C4AE0(void* vec);
 }
 
 static __forceinline IMemAlloc_hm* EnsureMem_hm() {
@@ -412,7 +411,7 @@ static __forceinline IMemAlloc_hm* EnsureMem_hm() {
 
 struct UtlMem_hm {
     u8 m_mem[0x18];
-    ~UtlMem_hm() { Purge_9c4ae0_hm(this); }
+    ~UtlMem_hm() { PurgeOwnedStorage_1409C4AE0(this); }
 };
 
 struct UtlVec_hm {
@@ -421,7 +420,7 @@ struct UtlVec_hm {
     u32 pad24;
     ~UtlVec_hm() {
         m_nCount20 = 0;
-        Purge_9c4ae0_hm(&m_mem08);
+        PurgeOwnedStorage_1409C4AE0(&m_mem08);
     }
 };
 
@@ -472,7 +471,7 @@ extern "C" DECOMP_NOINLINE void HudElem_SetImageScale_hm(ImgElem_hm* self, float
     using SetScaleFn = void (__fastcall*)(void*, void*, float);
     if (!reinterpret_cast<IsImgFn>(self->m_pPanel->vtbl[0x628 / 8])(self->m_pPanel)) {
         ImgPanel_hm* p = self->m_pPanel;
-        ClientWarning_hm("No ImagePanel element with name '%s'.", reinterpret_cast<GetNameFn>(p->vtbl[0xC0 / 8])(p));
+        DevWarning_8ddb70("No ImagePanel element with name '%s'.", reinterpret_cast<GetNameFn>(p->vtbl[0xC0 / 8])(p));
         return;
     }
     ImgPanel_hm* p = self->m_pPanel;

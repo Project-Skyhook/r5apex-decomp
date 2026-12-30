@@ -26,17 +26,6 @@ static FORCEINLINE TreeLinks32* TreeSentinel()
 }
 }
 
-extern "C" u8* g_TreeNodes_14173CB98;
-
-// @decomp va=0x14026e7c0 symbol=Tree32_Links_26E7C0 status=cleaned name=UtlRBTree32::Unlink_26E7C0 subsys=engine_core
-extern "C" DECOMP_NOINLINE TreeLinks32* Tree32_Links_26E7C0(Tree32*, int index)
-{
-    TreeLinks32* nil = TreeSentinel<0x14026e7c0>();
-    if (index != -1)
-        return reinterpret_cast<TreeLinks32*>(g_TreeNodes_14173CB98 + ptrdiff_t(index) * 32);
-    return nil;
-}
-
 extern "C" u8* g_TreeNodes_141F0B0D8;
 
 // @decomp va=0x14053c220 symbol=Tree32_Links_53C220 status=cleaned name=UtlRBTree32::Unlink_53C220 subsys=vgui_and_input

@@ -231,6 +231,22 @@ def main():
     units = 0
     for path in sorted(src.rglob("*.cpp")) if scan else args.files:
         _, _, ltcg, directives = vm.parse_directives(path)
+        if args.all_coff and ltcg and guards:
+            owners = [d for d in directives if int(d["va"], 16) in guards]
+            if owners:
+                obj = audit_object_path(path, src, objects)
+                dll, link_map = obj.with_suffix(".ltcg.dll"), obj.with_suffix(".ltcg.map")
+                if min(f.stat().st_mtime_ns for f in (obj, dll, link_map)) < path.stat().st_mtime_ns:
+                    ap.error(f"Relink {path} before checking initialization guards")
+                linked = vm.parse_ltcg_dll(dll, link_map, directives)
+                with pefile.PE(str(dll), fast_load=True) as image:
+                    for d in owners:
+                        va = int(d["va"], 16)
+                        body = linked[d["symbol"]]
+                        target = pe.get_data(va - base, len(body["bytes"]))
+                        static_guards.linked_guard_targets(
+                            va, body, target, guards[va], link_map, d["symbol"], image)
+                        validated_guards.add(va)
         if scan and (not directives or bool(ltcg) != args.all_ltcg):
             continue
         if not directives or (ltcg and not args.imports_only):

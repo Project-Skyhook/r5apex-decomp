@@ -131,6 +131,7 @@ def main():
     run("audit_relocs", "--compile", "--strict", "--json", str(audit))
     run("verify_match", "--quiet")
     check_all_references()
+    run("audit_linked_refs", "--report", str(OUT / "linked_references.txt"))
     results = json.loads(Path("build/match_results.json").read_text())
     checked = json.loads(audit.read_text())
     if (results["compile_errors"] or checked["incomplete"] or

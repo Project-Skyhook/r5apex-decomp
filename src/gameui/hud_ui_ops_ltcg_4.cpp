@@ -1,5 +1,7 @@
 // @decomp-ltcg
 // Consolidated Source Engine decompilation unit.
+#include "tier0/dbg.h"
+#include "hud_script.h"
 #include "tier0/platform.h"
 #include "vscript/script_numeric.h"
 #include <stdint.h>
@@ -34,7 +36,6 @@ extern "C"
 {
     extern SoundParams g_SoundParams_1655B9640;
 
-    void        DevWarning_8ddb70(const char* fmt, ...);
     const char* Entity_GetDebugName_1407DC230(EntityObj* ent);
     u64         Sound_Dispatch_140956660(u16 arg);
 }
@@ -84,11 +85,7 @@ using namespace ScriptNumeric;
 
 namespace AgW5kHudLtcgSq
 {
-struct SQTypeTag
-{
-    u8         pad00[0x18];
-    SQTypeTag* m_pBase;
-};
+using ScriptBinding::SQTypeTag;
 
 struct SQClass
 {
@@ -111,10 +108,8 @@ struct HudElem
 
 extern "C"
 {
-    extern SQTypeTag g_HudElemTypeTag;
     extern SQTypeTag g_OtherTypeTag;
     extern s32       g_nNullUserDataWarnCount;
-    void DevWarning_8ddb70(const char* fmt, ...);
     void ScriptHud_AddKeyPressHandler(void* elem, const Value* fn);
 }
 
@@ -171,7 +166,7 @@ extern "C" DECOMP_NOINLINE s32 HudScript_AddKeyPressHandler_1409B7760(VM* vm)
     Value handler = args[2];
     Value first = args[1];
     const Value* pHandler = (handler.type == 0x01000001u) ? nullptr : &handler;
-    HudElem* elem = (first.type == 0x01000001u) ? nullptr : reinterpret_cast<HudElem*>(SQ_CastObject(vm, &first, &g_HudElemTypeTag));
+    HudElem* elem = (first.type == 0x01000001u) ? nullptr : reinterpret_cast<HudElem*>(SQ_CastObject(vm, &first, &g_HudElementType_142337A70));
     if (elem)
         ScriptHud_AddKeyPressHandler(elem, pHandler);
     else
@@ -190,7 +185,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudInvoke_1409B7A60(VM* vm)
     const Value* callback = handler.type == 0x01000001 ? nullptr : &handler;
     int key = args[2].type == 0x05000002 ? args[2].integer : int(args[2].number);
     void* instance;
-    if (arg.type != 0x01000001 && (instance = SQ_CastObject(vm, &arg, &g_HudElemTypeTag)))
+    if (arg.type != 0x01000001 && (instance = SQ_CastObject(vm, &arg, &g_HudElementType_142337A70)))
         HudMethod_140986D10(instance, key, callback);
     else
         DevWarning_8ddb70("First parameter is not a hud element");
@@ -208,7 +203,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudInvoke_1409B79A0(VM* vm)
     const Value* callback = handler.type == 0x01000001 ? nullptr : &handler;
     int key = args[2].type == 0x05000002 ? args[2].integer : int(args[2].number);
     void* instance;
-    if (arg.type != 0x01000001 && (instance = SQ_CastObject(vm, &arg, &g_HudElemTypeTag)))
+    if (arg.type != 0x01000001 && (instance = SQ_CastObject(vm, &arg, &g_HudElementType_142337A70)))
         HudMethod_140986E20(instance, key, callback);
     else
         DevWarning_8ddb70("First parameter is not a hud element");
@@ -230,11 +225,7 @@ static const u32 OT_INTEGER       = 0x05000002u;
 static const u32 OT_FLOAT         = 0x05000004u;
 static const u32 SQOBJECT_NUMERIC = 0x04000000u;
 
-struct SQTypeTag
-{
-    u8         pad_00[0x18];
-    SQTypeTag* m_pBase; // +0x18
-};
+using ScriptBinding::SQTypeTag;
 
 struct SQClass
 {
@@ -349,13 +340,11 @@ struct KeyValues
 
 extern "C"
 {
-    extern SQTypeTag        g_HudElemTypeTag;
     extern SQTypeTag        g_TargetTypeTag;
     extern s32              g_nNullUserDataWarnCount;
     extern IKeyValuesSystem g_KeyValuesSystem;
 
-    void SQ_CallErrorHandler(void* handler, SQVM* vm);
-    void Warning_Msg(const char* fmt, ...);
+    bool CSquirrelVM_PopPendingError(void* handler, SQVM* vm);
 
     void PanelSlot_Set180(void* panel, void* other);
     void PanelSlot_Set1A8(void* panel, void* other);
@@ -407,7 +396,7 @@ static __forceinline HudScriptElem* ResolveHudElem(const void* unused, const SQO
 {
     if (!obj)
         return nullptr;
-    return reinterpret_cast<HudScriptElem*>(SQ_CastObject(unused, obj, &g_HudElemTypeTag));
+    return reinterpret_cast<HudScriptElem*>(SQ_CastObject(unused, obj, &g_HudElementType_142337A70));
 }
 
 template <void (*SetFn)(void*, void*)>
@@ -416,7 +405,7 @@ static __forceinline void SetHudSiblingPanel(const SQObject* a, const SQObject* 
     HudScriptElem* elemA = ResolveHudElem(a, a);
     if (!elemA)
     {
-        Warning_Msg("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return;
     }
     HudScriptElem* elemB = ResolveHudElem(a, b);
@@ -441,13 +430,13 @@ extern "C" bool HudScript_ButtonAction8D8(const SQObject* obj)
     HudScriptElem* elem = ResolveHudElem(obj, obj);
     if (!elem)
     {
-        Warning_Msg("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return false;
     }
     ButtonPanel* panel = reinterpret_cast<ButtonPanel*>(elem->m_pPanel);
     if (!panel->IsButton())
     {
-        Warning_Msg("No Button element with name '%s'.", reinterpret_cast<ButtonPanel*>(elem->m_pPanel)->GetName());
+        DevWarning_8ddb70("No Button element with name '%s'.", reinterpret_cast<ButtonPanel*>(elem->m_pPanel)->GetName());
         return false;
     }
     return reinterpret_cast<ButtonPanel*>(elem->m_pPanel)->ButtonAction8D8();
@@ -459,13 +448,13 @@ extern "C" bool HudScript_ButtonAction8F8(const SQObject* obj)
     HudScriptElem* elem = ResolveHudElem(obj, obj);
     if (!elem)
     {
-        Warning_Msg("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return false;
     }
     ButtonPanel* panel = reinterpret_cast<ButtonPanel*>(elem->m_pPanel);
     if (!panel->IsButton())
     {
-        Warning_Msg("Hud element is not a button. (%s)", reinterpret_cast<ButtonPanel*>(elem->m_pPanel)->GetName());
+        DevWarning_8ddb70("Hud element is not a button. (%s)", reinterpret_cast<ButtonPanel*>(elem->m_pPanel)->GetName());
         return false;
     }
     return reinterpret_cast<ButtonPanel*>(elem->m_pPanel)->ButtonAction8F8();
@@ -477,13 +466,13 @@ static __forceinline bool HudScript_SetButtonState(const SQObject* obj)
     HudScriptElem* elem = ResolveHudElem(obj, obj);
     if (!elem)
     {
-        Warning_Msg("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return false;
     }
     ButtonPanel* panel = reinterpret_cast<ButtonPanel*>(elem->m_pPanel);
     if (!panel->IsButton())
     {
-        Warning_Msg("No Button element with name '%s'.", reinterpret_cast<ButtonPanel*>(elem->m_pPanel)->GetName());
+        DevWarning_8ddb70("No Button element with name '%s'.", reinterpret_cast<ButtonPanel*>(elem->m_pPanel)->GetName());
         return false;
     }
     reinterpret_cast<ButtonPanel*>(elem->m_pPanel)->SetButtonState8E0(State);
@@ -546,20 +535,20 @@ static __forceinline s32 SQ_HudStringAdapter(SQVM* vm)
 
     if (pElem)
     {
-        HudScriptElem* elem = reinterpret_cast<HudScriptElem*>(SQ_CastObject(vm, pElem, &g_HudElemTypeTag));
+        HudScriptElem* elem = reinterpret_cast<HudScriptElem*>(SQ_CastObject(vm, pElem, &g_HudElementType_142337A70));
         if (elem)
         {
             StrFn(elem, str + 0x40);
             goto done;
         }
     }
-    Warning_Msg("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 
 done:
     SQSharedState* ss = vm->_sharedstate;
     if (!ss->m_nErrorFlag)
         return 0;
-    SQ_CallErrorHandler(ss->m_pErrorHandler, vm);
+    CSquirrelVM_PopPendingError(ss->m_pErrorHandler, vm);
     return -1;
 }
 
@@ -601,20 +590,20 @@ static __forceinline s32 SQ_HudTargetAnimAdapter(SQVM* vm)
 
     if (elemObj._type != OT_NULL)
     {
-        HudScriptElem* elem = reinterpret_cast<HudScriptElem*>(SQ_CastObject(vm, &elemObj, &g_HudElemTypeTag));
+        HudScriptElem* elem = reinterpret_cast<HudScriptElem*>(SQ_CastObject(vm, &elemObj, &g_HudElementType_142337A70));
         if (elem)
         {
             HudElement_140983ab0(elem, target, reinterpret_cast<const float*>(&base[3]._pad), f4, f5, Mode);
             goto done;
         }
     }
-    Warning_Msg("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 
 done:
     SQSharedState* ss = vm->_sharedstate;
     if (!ss->m_nErrorFlag)
         return 0;
-    SQ_CallErrorHandler(ss->m_pErrorHandler, vm);
+    CSquirrelVM_PopPendingError(ss->m_pErrorHandler, vm);
     return -1;
 }
 
@@ -823,7 +812,6 @@ extern "C"
 {
     extern IMemAlloc*       g_pMemAlloc;           // 0x14d40b538
     extern IMemAlloc*       CreateMemAlloc_140462930();
-    extern void             Warning_1408ddb70(const char* fmt, ...);
     extern void             Hud_Anim_140985320(void* elem, s32 x, s32 y, float duration, s32 mode);
     extern GlobalHolder*    g_pDefaultFlagHolder;  // 0x1693c2a98
     extern HudNode*         Hud_FindNode_14098dc90(void* ctx, void* panel, const char* name);
@@ -929,7 +917,7 @@ extern "C" bool Hud_ButtonAction8F8(HudElemWrapper* elem)
 {
     if (!elem->m_pPanel->IsButton())
     {
-        Warning_1408ddb70("Hud element is not a button. (%s)", elem->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a button. (%s)", elem->m_pPanel->GetName());
         return false;
     }
     return elem->m_pPanel->ButtonAction8F8();
@@ -1143,7 +1131,6 @@ extern "C"
     extern ILocalizeIface*   g_pLocalize;          // 0x14d40b388
     extern u8                g_EntitySlotsBase[];  // 0x141f33f50
     extern EngineCheckIface* g_pEngineCheck;       // 0x14d415040
-    extern void              Warning_1408ddb70(const char* fmt, ...);
     extern void              HudButton_FinishSetSelected_140948760(HudButtonPanel* self);
     extern s32               KeyCode_ToButton_1402298b0(s32 code);
     extern bool              HudButton_HandleKey_140926900(HudButtonPanel* self, s32 btn, bool flag);
@@ -1230,7 +1217,7 @@ extern "C" void HudProgressBar_SetEntity(HudElemWrapper* elem, SoundEntRef* ent)
 {
     if (!elem->m_pPanel->IsProgressBar())
     {
-        Warning_1408ddb70("Hud element is not a progress bar. (%s)", elem->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a progress bar. (%s)", elem->m_pPanel->GetName());
         return;
     }
     if (ent)
@@ -1245,7 +1232,7 @@ extern "C" void HudElement_ClearBindingHandler(HudElemWrapper* elem)
     u32* binding = elem->m_pBinding;
     if (!binding)
     {
-        Warning_1408ddb70("Tried to clear binding handler on hud element that has no binding handler");
+        DevWarning_8ddb70("Tried to clear binding handler on hud element that has no binding handler");
         binding = elem->m_pBinding;
         if (!binding)
         {
@@ -2107,18 +2094,15 @@ extern IMemAlloc* g_pMemAlloc;
 extern void* g_CockpitTexVtable;
 extern void* g_CHudProgressBarVtable;
 extern IAudioSys* g_pAudioSys;
-extern u8 g_HudElemTypeDesc[];
-extern u8 g_HudElemTypeTag[];
 extern ILocalize* g_pLocalize;
 extern IKeyValuesSystem g_KeyValuesSystem;
 
 extern "C" {
 IMemAlloc* CreateMemAlloc();
-void Hud_ScriptError(const char* fmt, ...);
 void SQ_ReleaseObject(void* ss, SQObject* obj);
 void MemFreeSize(void* ptr, size_t size);
 void Panel_BaseDtor(void* self);
-CClientScriptHudElement* SQ_GetUserPointerByTag(void* vm, void* obj, void* tag);
+CClientScriptHudElement* SQUserData_CastType(void* vm, void* obj, void* tag);
 void* Sq_BindHandler10595e0(void* vm, void* fn);
 void TextCtx_Update1(void* ctx);
 void TextCtx_Update2(void* ctx);
@@ -2131,7 +2115,7 @@ static __forceinline IMemAlloc* GetMemAlloc() {
 }
 
 static __forceinline CClientScriptHudElement* UnwrapHudElem(void* obj) {
-    return obj ? SQ_GetUserPointerByTag(obj, obj, &g_HudElemTypeDesc) : nullptr;
+    return obj ? SQUserData_CastType(obj, obj, &g_HudElementType_142337A70) : nullptr;
 }
 
 extern "C" {
@@ -2150,7 +2134,7 @@ void AgW4b_HudElem_RemoveEventHandler(CClientScriptHudElement* self, s32 eventTy
             return;
         }
     }
-    Hud_ScriptError("This event handler not found on \"%s\"", self->m_pPanel->GetName());
+    DevWarning_8ddb70("This event handler not found on \"%s\"", self->m_pPanel->GetName());
 }
 
 // @decomp va=0x140968200 symbol=AgW4b_CockpitScreenMaterialProxy_Init status=cleaned name=CCockpitScreenMaterialProxy::Init subsys=hud_and_rui
@@ -2197,23 +2181,23 @@ CHudProgressBar* AgW4b_CHudProgressBar_ScalarDtor(CHudProgressBar* self, u32 fla
 // @decomp va=0x140984c30 symbol=AgW4b_Script_HudElem_ListGetCount status=cleaned name=Script_HudElem_ListGetCount subsys=hud_and_rui
 s32 AgW4b_Script_HudElem_ListGetCount(void* obj) {
     if (obj) {
-        CClientScriptHudElement* elem = SQ_GetUserPointerByTag(obj, obj, g_HudElemTypeTag);
+        CClientScriptHudElement* elem = SQUserData_CastType(obj, obj, &g_HudElementType_142337A70);
         if (elem) {
             if (!elem->m_pPanel->IsListPanel()) {
-                Hud_ScriptError("Hud element is not a listPanel. (%s)", elem->m_pPanel->GetName());
+                DevWarning_8ddb70("Hud element is not a listPanel. (%s)", elem->m_pPanel->GetName());
                 return -1;
             }
             return elem->m_pPanel->GetListCount();
         }
     }
-    Hud_ScriptError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return -1;
 }
 
 // @decomp va=0x140982bb0 symbol=AgW4b_Script_HudElem_GetAlpha status=cleaned name=Script_HudElem_GetAlpha subsys=hud_and_rui
 u32 AgW4b_Script_HudElem_GetAlpha(void* obj) {
     if (obj) {
-        CClientScriptHudElement* elem = SQ_GetUserPointerByTag(obj, obj, g_HudElemTypeTag);
+        CClientScriptHudElement* elem = SQUserData_CastType(obj, obj, &g_HudElementType_142337A70);
         if (elem) {
             if (elem->m_pPanel->IsImagePanel()) {
                 u32 c;
@@ -2224,14 +2208,14 @@ u32 AgW4b_Script_HudElem_GetAlpha(void* obj) {
             return (*pCol) >> 24;
         }
     }
-    Hud_ScriptError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
 // @decomp va=0x140986bb0 symbol=AgW4b_HudElem_SetBindingHandler status=cleaned name=CClientScriptHudElement::SetBindingHandler subsys=hud_and_rui
 void AgW4b_HudElem_SetBindingHandler(CClientScriptHudElement* self, void* handler) {
     if (self->m_pBindingHandler)
-        Hud_ScriptError("Tried to set binding handler on hud element that already has a binding handler");
+        DevWarning_8ddb70("Tried to set binding handler on hud element that already has a binding handler");
     void* vm = self->m_pOwner->m_pScriptVM;
     self->m_pBindingHandler = Sq_BindHandler10595e0(vm, handler);
 }
@@ -2240,11 +2224,11 @@ void AgW4b_HudElem_SetBindingHandler(CClientScriptHudElement* self, void* handle
 void AgW4b_Script_HudElem_SetSelectedIndex(void* obj, s32 idx) {
     CClientScriptHudElement* elem = UnwrapHudElem(obj);
     if (!elem) {
-        Hud_ScriptError("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return;
     }
     if (!elem->m_pPanel->IsDialogListButton()) {
-        Hud_ScriptError("No DialogListButton element with name '%s'.", elem->m_pPanel->GetName());
+        DevWarning_8ddb70("No DialogListButton element with name '%s'.", elem->m_pPanel->GetName());
         return;
     }
     HudElemPanel* p = elem->m_pPanel;
@@ -2261,7 +2245,7 @@ void AgW4b_Script_HudElem_SetSelectedIndex(void* obj, s32 idx) {
 // @decomp va=0x140984ad0 symbol=AgW4b_Script_HudElem_ListGetSelectedKey status=cleaned name=Script_HudElem_ListGetSelectedKey subsys=hud_and_rui
 const char* AgW4b_Script_HudElem_ListGetSelectedKey(CClientScriptHudElement* self) {
     if (!self->m_pPanel->IsListPanel()) {
-        Hud_ScriptError("Hud element is not a listPanel. (%s)", self->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a listPanel. (%s)", self->m_pPanel->GetName());
         return "";
     }
     HudElemPanel* p = self->m_pPanel;
@@ -2285,11 +2269,11 @@ const char* AgW4b_Script_HudElem_ListGetSelectedKey(CClientScriptHudElement* sel
 const char* AgW4b_Script_HudElem_GetSelectedOptionName(void* obj) {
     CClientScriptHudElement* elem = UnwrapHudElem(obj);
     if (!elem) {
-        Hud_ScriptError("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return "";
     }
     if (!elem->m_pPanel->IsDialogListButton()) {
-        Hud_ScriptError("No DialogListButton element with name '%s'.", elem->m_pPanel->GetName());
+        DevWarning_8ddb70("No DialogListButton element with name '%s'.", elem->m_pPanel->GetName());
         return "";
     }
     HudElemPanel* p = elem->m_pPanel;
@@ -2302,7 +2286,7 @@ const char* AgW4b_Script_HudElem_GetSelectedOptionName(void* obj) {
 // @decomp va=0x140986990 symbol=AgW4b_HudElem_SetLabelImage status=cleaned name=CClientScriptHudElement::SetLabelImage subsys=hud_and_rui
 void AgW4b_HudElem_SetLabelImage(CClientScriptHudElement* self, const char* text, bool raw) {
     if (!self->m_pPanel->IsLabel()) {
-        Hud_ScriptError("SetLabelImage() - Not valid on non-label element '%s'.", self->m_pPanel->GetName());
+        DevWarning_8ddb70("SetLabelImage() - Not valid on non-label element '%s'.", self->m_pPanel->GetName());
         return;
     }
     HudElemPanel* p = self->m_pPanel;

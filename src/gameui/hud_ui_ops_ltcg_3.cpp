@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // Consolidated Source Engine decompilation unit.
+#include "tier0/dbg.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "tier0/platform.h"
@@ -23,11 +24,11 @@ struct UtlMem_hm {
     s64 m_nGrowSize;
 
     ~UtlMem_hm() {
-        Purge_9c4ae0_hm(this);
-        Purge_9c4ae0_hm(this);
+        PurgeStorage(this);
+        PurgeStorage(this);
     }
 
-    static void Purge_9c4ae0_hm(UtlMem_hm* self);
+    static void PurgeStorage(UtlMem_hm* self);
 };
 
 struct DmgEntry_hm {
@@ -75,12 +76,12 @@ extern "C" {
     u8 g_vtbl_DmgInd_hm;
     void* g_pDmgInd_hm;
     void Dtor_8ad630_ext_hm(void* p);
-    void Purge_9c4ae0_ext_hm(void* p);
+    void PurgeOwnedStorage_1409C4AE0(void* p);
     void BaseDtor_4c3050_hm(void* self);
 }
 
-inline void UtlMem_hm::Purge_9c4ae0_hm(UtlMem_hm* self) {
-    Purge_9c4ae0_ext_hm(self);
+inline void UtlMem_hm::PurgeStorage(UtlMem_hm* self) {
+    PurgeOwnedStorage_1409C4AE0(self);
 }
 
 inline void DmgEntry_hm::Dtor_8ad630_hm(void* p) {
@@ -88,7 +89,7 @@ inline void DmgEntry_hm::Dtor_8ad630_hm(void* p) {
 }
 
 inline void DmgVec_hm::Purge_9c4ae0_hm_fn(void* self) {
-    Purge_9c4ae0_ext_hm(self);
+    PurgeOwnedStorage_1409C4AE0(self);
 }
 
 } // namespace AgW5eHudMem
@@ -167,7 +168,6 @@ extern "C" {
     void Panel_SetBounds_4c3930_w5f_h(u8* self, s32 x, s32 y, s32 w, s32 h);
     void HudElem_Reset_98d980_w5f_h(u8* elem);
     u8* Sq_GetUserData_impl_1056980_w5f(void* obj, void* tag);
-    void HudLog_8ddb70_w5f(const char* fmt, ...);
 }
 
 static FORCEINLINE void** VT(void* p) {
@@ -286,7 +286,7 @@ extern "C" DECOMP_NOINLINE void HudGridButtonList_SelectButton_987e10_w5f(void* 
         if (!reinterpret_cast<bool (*)(VirtualObj*)>(gridPanel->vtbl[0x660 / 8])(gridPanel)) {
             VirtualObj* gp = *reinterpret_cast<VirtualObj**>(gridElem + 0x28);
             const char* name = reinterpret_cast<const char* (*)(VirtualObj*)>(gp->vtbl[0xC0 / 8])(gp);
-            HudLog_8ddb70_w5f("No GridButtonListPanel element with name '%s'.", name);
+            DevWarning_8ddb70("No GridButtonListPanel element with name '%s'.", name);
             return;
         }
         u8* btnElem;
@@ -295,7 +295,7 @@ extern "C" DECOMP_NOINLINE void HudGridButtonList_SelectButton_987e10_w5f(void* 
             if (!reinterpret_cast<bool (*)(VirtualObj*)>(btnPanel->vtbl[0x610 / 8])(btnPanel)) {
                 VirtualObj* bp = *reinterpret_cast<VirtualObj**>(btnElem + 0x28);
                 const char* name = reinterpret_cast<const char* (*)(VirtualObj*)>(bp->vtbl[0xC0 / 8])(bp);
-                HudLog_8ddb70_w5f("No Button element with name '%s'.\n", name);
+                DevWarning_8ddb70("No Button element with name '%s'.\n", name);
                 return;
             }
             struct UtlVec {
@@ -315,15 +315,15 @@ extern "C" DECOMP_NOINLINE void HudGridButtonList_SelectButton_987e10_w5f(void* 
                 if (gp->m_buttons.m_pData[i] == bp) break;
             }
             if (i == gp->m_buttons.m_nCount) {
-                HudLog_8ddb70_w5f("Button not found to scroll to\n");
+                DevWarning_8ddb70("Button not found to scroll to\n");
                 return;
             }
             reinterpret_cast<void (*)(GridPanel*, s32)>(gp->vtbl[0x848 / 8])(gp, i);
         } else {
-            HudLog_8ddb70_w5f("Second parameter is not a hud element\n");
+            DevWarning_8ddb70("Second parameter is not a hud element\n");
         }
     } else {
-        HudLog_8ddb70_w5f("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
     }
 }
 } // namespace ag_u1
@@ -374,7 +374,6 @@ extern "C" {
     void Str_Set_47fa30_w5g(UtlStr* s, const char* p, size_t len);
     void Slider_Base139_49ebc0_w5g(u8* self);
     void Slider_Post139_94e240_w5g(u8* self);
-    void LogMsg_8ddb70_w5g(const char* fmt, ...);
     u8* Hud_GetRoot_4847a0_w5g(u8* self);
     void Hud_ApplyColor_487c80_w5g(u8* root, u8* panel, u16 sym, u16 invalid);
     void* KeyValues_CtorInt2_473140_w5g(
@@ -462,7 +461,7 @@ extern "C" DECOMP_NOINLINE void ProgressBar_SetWidth_97fe10_w5g(u8* self, s32 va
     if (!reinterpret_cast<bool (*)(void*)>(VT(panel)[0x630 / 8])(panel)) {
         VirtualObj* p = *reinterpret_cast<VirtualObj**>(self + 0x28);
         const char* name = reinterpret_cast<const char* (*)(void*)>(VT(p)[0xC0 / 8])(p);
-        LogMsg_8ddb70_w5g("Hud element is not a progress bar. (%s)", name);
+        DevWarning_8ddb70("Hud element is not a progress bar. (%s)", name);
         return;
     }
     VirtualObj* p = *reinterpret_cast<VirtualObj**>(self + 0x28);
@@ -480,7 +479,7 @@ extern "C" DECOMP_NOINLINE void ProgressBar_SetHeight_97fef0_w5g(u8* self, s32 v
     if (!reinterpret_cast<bool (*)(void*)>(VT(panel)[0x630 / 8])(panel)) {
         VirtualObj* p = *reinterpret_cast<VirtualObj**>(self + 0x28);
         const char* name = reinterpret_cast<const char* (*)(void*)>(VT(p)[0xC0 / 8])(p);
-        LogMsg_8ddb70_w5g("Hud element is not a progress bar. (%s)", name);
+        DevWarning_8ddb70("Hud element is not a progress bar. (%s)", name);
         return;
     }
     VirtualObj* p = *reinterpret_cast<VirtualObj**>(self + 0x28);

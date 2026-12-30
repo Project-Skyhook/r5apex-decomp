@@ -1462,7 +1462,7 @@ extern "C" SectorCacheEntry g_SectorCache_1699EE470[4];
 extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
 extern "C" char* Append_1411C1A80(char*, const char*, size_t);
 extern "C" char* Cwd_1411BA754(char*, ptrdiff_t);
-extern "C" int ToUpper_1411BC5AC(int);
+extern "C" int ToLower_1411BC5AC(int);
 extern "C" bool V_RemoveDotSlashes_14047D2E0(char*, char);
 extern "C" void Error_140464C60(const char*, ...);
 extern "C" __declspec(dllimport) int GetDiskFreeSpaceA(const char*, u32*, u32*, u32*, u32*);
@@ -1533,7 +1533,7 @@ extern "C" DECOMP_NOINLINE u32 QuerySectorSize_14038E640(const char* path)
         path = absolute;
     }
     u32 sectorSize = 1;
-    char drive = static_cast<char>(ToUpper_1411BC5AC(path[0]));
+    char drive = static_cast<char>(ToLower_1411BC5AC(path[0]));
     int index = 0;
     for (; static_cast<unsigned>(index) < 4; ++index)
     {

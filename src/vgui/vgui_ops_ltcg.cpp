@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // Consolidated Source Engine decompilation unit.
+#include "tier0/dbg.h"
 #include <string.h>
 #include "tier0/platform.h"
 #include <stdint.h>
@@ -176,14 +177,12 @@ extern "C"
     extern u16   (*g_LookupFontId_14D410AB8)(const char* unused, const char* name);
     extern void  (*g_MeasureText_14D410AA0)(const char* text, u16 fontId, float scale, s32 flags, float* outW, float* outH);
 
-    void          Warning_Msg(const char* fmt, ...);
     Win32Texture* Win32Surface_FindTexture(CWin32Surface* self, s32 id);
     Win32Texture* Win32Surface_AllocTexture(CWin32Surface* self, s32 id);
     void          MatSurface_FormatText(char* dst, const u16* src, s32 maxBytes);
     float         CRT_ceilf(float x);
     IMemAlloc*    GetMemAlloc_140462930();
     const char*   GetLocaleString_140465100();
-    void          CRT_strncpy(char* dst, const char* src, size_t count);
     void          CheckButton_ApplySettings(CvarToggleCheckButton* self, void* resourceData);
     const char*   KeyValues_GetString(void* kv, const char* key, const char* defaultValue);
     void          ConVarRef_Init(ConVarRef* ref, const char* name);
@@ -248,7 +247,7 @@ static DECOMP_NOINLINE void* Win32Surface_CreateDIB(s32 wide, s32 tall, void* hD
 
     void* hBmp = __imp_CreateDIBSection(hDC, &bmi, 0, outBits, nullptr, 0);
     if (!hBmp)
-        Warning_Msg("staticCreateBitmapHandle: can't create DIB");
+        DevWarning_8ddb70("staticCreateBitmapHandle: can't create DIB");
     return hBmp;
 }
 
@@ -345,9 +344,9 @@ extern "C" void Win32Surface_SetEmbeddedPanel(CWin32Surface* self, void* panel)
     __imp_LeaveCriticalSection(g_LocaleLock);
 
     char tmp[0x40];
-    CRT_strncpy(tmp, loc, 0x40);
+    strncpy(tmp, loc, 0x40);
     tmp[0x3F] = '\0';
-    CRT_strncpy(g_szLocaleName, tmp, 0x40);
+    strncpy(g_szLocaleName, tmp, 0x40);
     g_szLocaleName[0x3F] = '\0';
 }
 
@@ -575,7 +574,6 @@ extern s32 g_nNextStrId;
 extern "C" {
 IMemAlloc* CreateGlobalMemAlloc();
 SurfaceFontInfo* Surface_FindFont(void* self, s32 hFont);
-void CRT_strncpy(char* dst, const char* src, size_t maxLen);
 void ListPanel_NotifyCol(ListPanel* self, s32 col);
 }
 
@@ -617,7 +615,7 @@ extern "C" DECOMP_NOINLINE bool CWin32Surface__vfunc_39(void* self, s32 hFont, c
     if (!info)
         return false;
     size_t len = static_cast<size_t>(bufLen);
-    CRT_strncpy(buf, info->m_pName, len);
+    strncpy(buf, info->m_pName, len);
     if (static_cast<s64>(len) > 0)
         buf[len - 1] = '\0';
     return true;

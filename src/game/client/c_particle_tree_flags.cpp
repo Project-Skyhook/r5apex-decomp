@@ -51,3 +51,49 @@ extern "C" DECOMP_NOINLINE void SetActiveTreeFlags_140904850(FlagTreeList* list)
         }
     }
 }
+
+namespace
+{
+extern "C" void FlagTree_ClearBits_1407368D0(FlagTreeNode*, u32);
+extern "C" void SetParticlePaused_140B19220(FlagTreeNode*, bool);
+extern "C" void Client_PropagateEntityFlag(FlagTreeNode*, bool);
+}
+
+// @decomp va=0x140736920 symbol=ApplyParticleFlag_140736920 status=cleaned name=ApplyParticleFlag subsys=client_entities
+extern "C" DECOMP_NOINLINE void ApplyParticleFlag_140736920(FlagTreeNode* node, u32 flag, bool state, u32 bits)
+{
+    byte& flags = reinterpret_cast<byte*>(node)[0x7a0];
+    switch (flag)
+    {
+    case 1:
+        Client_PropagateEntityFlag(node, state);
+        break;
+    case 2:
+        flags &= ~4u;
+        flags |= byte(state << 2);
+        break;
+    case 4:
+        if (state)
+            flags |= 0x20;
+        break;
+    case 8:
+        SetParticlePaused_140B19220(node, state);
+        break;
+    case 0x100:
+        node->m_bFlag8E0 = state;
+        break;
+    case 0x200:
+        node->m_fFlags |= bits;
+        for (auto* child = node->m_pFirstChild; child; child = child->m_pNext)
+            FlagTree_SetBits_140736880(child, bits);
+        break;
+    case 0x400:
+        FlagTree_ClearBits_1407368D0(node, bits);
+        break;
+    case 0x800:
+        flags &= ~3u;
+        flags |= byte(bits & 1);
+        flags |= byte(((bits >> 1) & 1) << 1);
+        break;
+    }
+}

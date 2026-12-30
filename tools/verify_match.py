@@ -172,11 +172,24 @@ def collect_live_src_symbols(src_dir: Path) -> dict[int, tuple[str, str]]:
 _LTCG_DATA_STUB_STRIDE = 0x10000  # 64 KB per synthetic data stub to avoid addend overlap
 
 
+@functools.lru_cache(maxsize=1)
+def verified_epoch_offset():
+    """Resolve the CRT thread epoch from the TLS template and both initializer routines."""
+    from check_data_refs import thread_epoch_offset
+    image = ROOT / load_config()["binary_path"]
+    with pefile.PE(str(image), fast_load=True) as pe:
+        pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_TLS"]])
+        return thread_epoch_offset(pe, pe.OPTIONAL_HEADER.ImageBase)
+
+
 def _make_stub_coff(syms: list[str], out_path: Path) -> None:
     """Write a minimal native AMD64 COFF .obj with .text (code) and .bss (spaced data) stubs for LTCG."""
     code_syms: list[str] = []
     data_syms: list[str] = []
+    epoch = "_Init_thread_epoch" in syms
     for s in syms:
+        if s == "_Init_thread_epoch":
+            continue
         if s in ("_fltused", "_tls_index") or s.startswith("g_") or "@@3" in s:
             data_syms.append(s)
         else:
@@ -202,16 +215,24 @@ def _make_stub_coff(syms: list[str], out_path: Path) -> None:
     for idx, s in enumerate(data_syms):
         _add_sym(s, idx * _LTCG_DATA_STUB_STRIDE, 2)
 
+    # SECREL uses the offset in the TLS section, independent of code symbol
+    # order. Keep the resulting immediate in the strict byte comparison.
+    sec_tls = b""
+    if epoch:
+        offset = verified_epoch_offset()
+        _add_sym("_Init_thread_epoch", offset, 3)
+        sec_tls = b".tls\0\0\0\0" + struct.pack("<IIIIIIHHI", 0, 0, offset + 4, 0, 0, 0, 0, 0, 0xC0000080)
     struct.pack_into("<I", strtab, 0, len(strtab))
-    raw_ptr_text = 20 + 2 * 40
+    section_count = 2 + int(epoch)
+    raw_ptr_text = 20 + section_count * 40
     sym_ptr = raw_ptr_text + len(text_data)
-    total_syms = len(code_syms) + len(data_syms)
+    total_syms = len(code_syms) + len(data_syms) + int(epoch)
 
-    hdr = struct.pack("<HHIIIHH", 0x8664, 2, 0, sym_ptr, total_syms, 0, 0)
+    hdr = struct.pack("<HHIIIHH", 0x8664, section_count, 0, sym_ptr, total_syms, 0, 0)
     sec_text = b".text\x00\x00\x00" + struct.pack("<IIIIIIHHI", 0, 0, len(text_data), raw_ptr_text, 0, 0, 0, 0, 0x60000020)
     # Use uninitialized .bss (PointerToRawData=0) so 64 KB spacing per data stub costs 0 disk bytes
     sec_bss = b".bss\x00\x00\x00\x00" + struct.pack("<IIIIIIHHI", 0, 0, bss_size, 0, 0, 0, 0, 0, 0xC0000080)
-    out_path.write_bytes(hdr + sec_text + sec_bss + text_data + sym_recs + strtab)
+    out_path.write_bytes(hdr + sec_text + sec_bss + sec_tls + text_data + sym_recs + strtab)
 
 
 def _extract_unresolved_symbols(link_out: str) -> list[str]:
@@ -646,22 +667,37 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path, directives=()) -> dict[str, d
             "frag_count": frag_count,
         }
     if internal:
-        # Require a real, direct call or jump from an annotated exported function.
-        # compare_bytes also checks the displacement in the original image.
+        # Every private body must have a direct, image-checked path from an
+        # annotated export. A named private parent must itself be reachable.
         owners = {d["symbol"] for d in directives if d["symbol"] in roots}
-        references = set()
-        for owner in owners:
+        references = collections.defaultdict(set)
+        for owner in owners | internal.keys():
             body = result[owner]
             for rel in body["relocs"]:
                 pos = rel["offset"]
                 if ("expected_disp" in rel and not rel["is_stub"] and rel["type"] == 4 and pos > 0 and
                         body["bytes"][pos - 1] in (0xe8, 0xe9)):
                     disp, = struct.unpack_from("<i", body["bytes"], pos)
-                    references.add((roots[owner] + pos + 4 + disp, rel["target"]))
-        for key, pair in internal.items():
-            if pair not in references or key not in result:
-                raise ValueError(f"Missing direct reference to private function: {key}")
+                    references[owner].add((functions[owner] + pos + 4 + disp, rel["target"]))
+        check_private_callers(directives, internal, owners, references)
     return result
+
+
+def check_private_callers(directives, internal, owners, references):
+    parents = {d["symbol"]: d.get("caller") for d in directives}
+    reached = set(owners)
+    remaining = set(internal)
+    while remaining:
+        ready = set()
+        for key in remaining:
+            parent = parents[key]
+            candidates = {parent} & reached if parent else owners
+            if any(internal[key] in references.get(owner, ()) for owner in candidates):
+                ready.add(key)
+        if not ready:
+            raise ValueError(f"Missing direct reference to private function: {sorted(remaining)}")
+        reached.update(ready)
+        remaining.difference_update(ready)
 
 
 def parse_coff_obj(obj_path: Path) -> dict[str, dict]:

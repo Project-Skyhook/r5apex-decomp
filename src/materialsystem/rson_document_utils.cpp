@@ -1,6 +1,7 @@
 // RSON tree formatting/cleanup, JSON type names, and TLS/process utility helpers.
 
 #include "tier0/platform.h"
+#include "rson_type_name.h"
 #include <string.h>
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -267,33 +268,6 @@ using namespace JsonTypeNames;
 // @decomp va=0x1404449e0 symbol=Json_GetTypeName status=cleaned name=Json_GetTypeName subsys=rendering
 extern "C" DECOMP_NOINLINE const char* Json_GetTypeName(u32 mask)
 {
-    unsigned long idx;
-    u32 scalar = mask & ~(1u << 12);
-    u32 pos = _BitScanReverse(&idx, scalar) ? static_cast<u32>(idx) : ~0u;
-    const char* singleNames[9] = {
-        "a null",
-        "a string",
-        "a value",
-        "an object",
-        "a bool",
-        "an integer",
-        "a signed integer",
-        "an unsigned integer",
-        "a double"
-    };
-    const char* arrayNames[9] = {
-        "an array of nulls",
-        "an array of strings",
-        "an array of values",
-        "an array of objects",
-        "an array of bools",
-        "an array of integers",
-        "an array of signed integers",
-        "an array of unsigned integers",
-        "an array of doubles"
-    };
-    const char** table = ((mask >> 12) & 1) ? arrayNames : singleNames;
-    return table[static_cast<s64>(pos)];
+    return Rson::TypeName(mask);
 }
 } // namespace detail_ren_math
-

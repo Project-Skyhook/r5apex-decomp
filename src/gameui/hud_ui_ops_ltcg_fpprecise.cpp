@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 // HUD element progress bar speed and range setters.
 
+#include "tier0/dbg.h"
 #include <math.h>
 #include "tier0/platform.h"
 
@@ -48,7 +49,6 @@ struct CGlobalVarsBase
 extern "C"
 {
     extern CGlobalVarsBase* g_pGlobals;
-    void Warning_Msg(const char* fmt, ...);
 }
 
 // @decomp va=0x14097fa60 symbol=HudElement_ProgressBar_SetSpeed status=cleaned name=HudElement::ProgressBar_SetSpeed subsys=hud_and_rui
@@ -56,7 +56,7 @@ extern "C" void HudElement_ProgressBar_SetSpeed(HudElementWrap* self, float targ
 {
     if (!self->m_pPanel->IsProgressBar())
     {
-        Warning_Msg("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
         return;
     }
     PanelBase* panel = self->m_pPanel;
@@ -80,7 +80,7 @@ extern "C" void HudElement_ProgressBar_SetRange(HudElementWrap* self, float star
 {
     if (!self->m_pPanel->IsProgressBar())
     {
-        Warning_Msg("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
         return;
     }
 

@@ -1,4 +1,5 @@
-"""Audit x64 function-local initialization guards in unlinked objects."""
+"""Audit x64 function-local initialization guards in object files and linked units."""
+import re
 import struct
 from collections import Counter, defaultdict
 
@@ -48,7 +49,7 @@ def runtime_call(decoder, va, code, start, calls):
     raise ValueError(f"Missing guard runtime call after {va + start:#x}")
 
 
-def guard_targets(va, body, code, addresses):
+def guard_targets(va, body, code, addresses, *, linked_addresses=None):
     """Bind each local guard to its recorded address and require matching entry and exit calls."""
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     decoder.detail = True
@@ -60,9 +61,13 @@ def guard_targets(va, body, code, addresses):
         if not name.startswith("?$TSS"):
             continue
         off = rel["offset"]
-        if (not name.endswith("@4HA") or rel["const_bytes"] is not None or rel["size"] != 4
-                or body["bytes"][off:off + 4] != bytes(4) or off < 2 or off + 4 > len(code)):
+        if not name.endswith("@4HA") or rel["size"] != 4 or off < 2 or off + 4 > len(code):
             raise ValueError(f"Invalid guard operand for {name} at {va:#x}")
+        if linked_addresses is None:
+            if rel["const_bytes"] is not None or body["bytes"][off:off + 4] != bytes(4):
+                raise ValueError(f"Invalid guard operand for {name} at {va:#x}")
+        elif linked_addresses.get(off) != name:
+            raise ValueError(f"Unverified linked guard at {va + off:#x}")
         if rel["type"] == 4 and code[off - 3:off] == b"\x48\x8d\x0d":
             role = runtime_call(decoder, va, code, off + 4, calls)
             if role == "_Init_thread_header" and name not in names:
@@ -84,3 +89,41 @@ def guard_targets(va, body, code, addresses):
                 or count["read"] + count["test"] != 2 * entries):
             raise ValueError(f"Incomplete guard sequence for {name} at {va:#x}")
     return names
+
+
+def linked_guard_targets(va, body, code, addresses, link_map, symbol, image):
+    """Verify zero-initialized storage and exact symbol identity before checking guard uses."""
+    entries = defaultdict(list)
+    for line in link_map.read_text(errors="replace").splitlines():
+        match = re.match(r"^\s*([0-9A-Fa-f]{4}):\w+\s+(\S+)\s+([0-9A-Fa-f]{8,16})\s+", line)
+        if match and ".ltcg_stubs.obj" not in line:
+            entries[match[2]].append((int(match[1], 16), int(match[3], 16)))
+    owners = [addr for name, locs in entries.items() for section, addr in locs
+              if section == 1 and (name == symbol or name.startswith("?" + symbol + "@"))]
+    if len(owners) != 1:
+        raise ValueError(f"Missing or ambiguous linked guard owner {symbol}")
+    verified = {}
+    for rel in body["relocs"]:
+        name = rel["target"]
+        if not name.startswith("?$TSS"):
+            continue
+        off = rel["offset"]
+        if len(entries[name]) != 1 or rel["is_stub"] or rel["type"] not in (4, 5):
+            raise ValueError(f"Invalid linked guard symbol {name}")
+        section, address = entries[name][0]
+        storage = image.sections[section - 1]
+        offset = address - image.OPTIONAL_HEADER.ImageBase - storage.VirtualAddress
+        disp, = struct.unpack_from("<i", body["bytes"], off)
+        if (address != owners[0] + off + rel["type"] + disp or address % 4
+                or not storage.Characteristics & 0x80000000
+                or not storage.SizeOfRawData <= offset <= storage.Misc_VirtualSize - 4):
+            raise ValueError(f"Wrong linked guard base or storage for {name}")
+        verified[off] = name
+    targets = guard_targets(va, body, code, addresses, linked_addresses=verified)
+    for rel in body["relocs"]:
+        if rel["target"] in targets:
+            off = rel["offset"]
+            disp, = struct.unpack_from("<i", code, off)
+            if va + off + rel["type"] + disp != targets[rel["target"]]:
+                raise ValueError(f"Wrong image guard address at {va + off:#x}")
+    return targets

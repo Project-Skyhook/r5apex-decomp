@@ -501,7 +501,7 @@ struct Ent_cl { EntVtbl_cl* vtbl; };
 
 extern "C" {
     extern GlobalVars_cl* g_pGlobals_cl;
-    extern EntInfo_cl g_EntList_cl[0x4000];
+    extern EntInfo_cl g_ClientEntities_141F33F58[];
     extern void* g_pCacheMgr_cl;
     extern const char* g_strSink_cl(s32 idx);
     extern DECOMP_NOINLINE const char* GetCachedStr_14068db80(void* unused, s32 idx)
@@ -517,9 +517,9 @@ static __forceinline Ent_cl* GetClientEntity_cl(s32 i)
     {
         s64 idx = static_cast<s64>(i);
         if (idx <= -2)
-            return static_cast<Ent_cl*>(g_EntList_cl[0x3FFF - idx].m_pEntity);
+            return static_cast<Ent_cl*>(g_ClientEntities_141F33F58[0x3FFE - idx].m_pEntity);
         else if (idx >= 0)
-            return static_cast<Ent_cl*>(g_EntList_cl[idx].m_pEntity);
+            return static_cast<Ent_cl*>(g_ClientEntities_141F33F58[idx].m_pEntity);
     }
     return nullptr;
 }

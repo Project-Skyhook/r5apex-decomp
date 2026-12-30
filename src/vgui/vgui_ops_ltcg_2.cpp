@@ -3,25 +3,7 @@
 
 #include <string.h>
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef unsigned long long u64;
-typedef signed char s8;
-typedef short s16;
-typedef int s32;
-typedef long long s64;
-
-#define DECOMP_NOINLINE __declspec(noinline)
-
-struct IMemAlloc_vm {
-    virtual void v0() = 0;
-    virtual void* Alloc(size_t sz) = 0;
-    virtual void v2() = 0;
-    virtual void* Realloc(void* p, size_t sz) = 0;
-    virtual void v4() = 0;
-    virtual void Free(void* p) = 0;
-};
+#include "tier0/memalloc.h"
 
 struct IKVSys_vm {
     virtual void v0() = 0;
@@ -50,58 +32,47 @@ struct ILocalize_vm {
 };
 
 extern "C" {
-    IMemAlloc_vm* g_pMemAlloc_vm;
-    IMemAlloc_vm* CreateGlobalMemAlloc_vm();
-    void CRT_free_vm(void* p, size_t sz);
-    void V_snprintf_vm(char* dst, size_t sz, const char* fmt, ...);
+    void operator_delete_sized(void* p, size_t sz);
+    void V_snprintf_14047CBE0(char* dst, size_t sz, const char* fmt, ...);
 
-    void* Ctor_502070_vm(void* self, void* owner);
-    void* Ctor_48b690_vm(void* self, void* a, void* b);
-    void Call_48e710_vm(void* self, void* owner);
-    void BaseDtor_4c3050_vm(void* self);
-    void BaseDtor_4c8f60_vm(void* self, s32 flags);
-    void BaseDtor_4ab150_vm(void* self);
-    void Call_4e6a50_vm(void* self, s32 val);
-    void BaseApplySettings_4ad440_vm(void* self, void* kv);
-    const char* KV_GetString_vm(void* kv, const char* key, const char* defVal);
-    void URLLabel_SetURL_vm(void* self, const char* url);
-    void Dtor_480600_vm(void* self);
-    void Dtor_4812b0_vm(void* self);
-    void KV_Dtor_vm(void* kv);
+    void* Ctor_140502070(void* self, void* owner);
+    void* Ctor_14048B690(void* self, void* a, void* b);
+    void Call_14048E710(void* self, void* owner);
+    void BaseDtor_1404C3050(void* self);
+    void BaseDtor_1404C8F60(void* self, s32 flags);
+    void BaseDtor_1404AB150(void* self);
+    void Call_1404E6A50(void* self, s32 val);
+    void BaseApplySettings_1404AD440(void* self, void* kv);
+    const char* KV_GetString_140474AE0(void* kv, const char* key, const char* defVal);
+    void URLLabel_SetURL_14050B980(void* self, const char* url);
+    void Dtor_140480600(void* self);
+    void Dtor_1404812B0(void* self);
+    void DestroyKeyValues_140473210(void* kv);
 
-    void* g_pMatSurface_vm;
-    ISurface_vm* g_pVGuiSurface_vm;
-    ILocalize_vm* g_pVGuiLocalize_vm;
-    void* g_pKVSystem_vm;
+    extern void* g_pMatSurface_14D410958;
+    extern ISurface_vm* g_pVGuiSurface_14D40B3B0;
+    extern ILocalize_vm* g_pVGuiLocalize_14D40B388;
+    extern void* g_pKVSystem_141F105C0;
 
-    u8 g_vtbl_FontRegen_vm;
-    u8 g_vtbl_FontRegenBase_vm;
-    u8 g_vtbl_Bitmap_vm;
-    u8 g_vtbl_BitmapBase_vm;
-    u8 g_vtbl_ScalableBorder_vm;
-    u8 g_vtbl_ImageBorder_vm;
-    u8 g_vtbl_Border_vm;
-    u8 g_vtbl_BorderBase_vm;
-    u8 g_vtbl_ScalablePanel_vm;
-    u8 g_vtbl_RotatingBar_vm;
-    u8 g_vtbl_ProgressBar_vm;
-    u8 g_vtbl_4a9310_vm;
-    u8 g_vtbl_49e930_vm;
-    u8 g_vtbl_49e930_sub_vm;
-    u8 g_vtbl_ItemButton_vm;
-}
-
-static __forceinline IMemAlloc_vm* EnsureMemAlloc_vm() {
-    IMemAlloc_vm* p = g_pMemAlloc_vm;
-    if (!p) {
-        p = CreateGlobalMemAlloc_vm();
-        g_pMemAlloc_vm = p;
-    }
-    return p;
+    extern u8 g_vtbl_FontRegen_141399CB0;
+    extern u8 g_vtbl_FontRegenBase_14133C6D8;
+    extern u8 g_vtbl_Bitmap_141398948;
+    extern u8 g_vtbl_BitmapBase_141379F00;
+    extern u8 g_vtbl_ScalableBorder_141398E30;
+    extern u8 g_vtbl_ImageBorder_141398A20;
+    extern u8 g_vtbl_Border_141399490;
+    extern u8 g_vtbl_BorderBase_141398A80;
+    extern u8 g_vtbl_ScalablePanel_141389458;
+    extern u8 g_vtbl_RotatingBar_141388BD0;
+    extern u8 g_vtbl_ProgressBar_141384738;
+    extern u8 g_vtbl_4a9310_14137A100;
+    extern u8 g_vtbl_49e930_141375858;
+    extern u8 g_vtbl_49e930_sub_141376200;
+    extern u8 g_vtbl_ItemButton_14138CE58;
 }
 
 static __forceinline void MemFree_Pre_vm(void* ptr) {
-    EnsureMemAlloc_vm()->Free(ptr);
+    MemAlloc_Get()->FreeImpl(ptr);
 }
 
 struct UtlMem_vm {
@@ -112,14 +83,14 @@ struct UtlMem_vm {
     void Purge() {
         if (m_nGrowSize >= 0) {
             if (m_pMemory) {
-                IMemAlloc_vm* pAlloc = g_pMemAlloc_vm;
+                IMemAlloc* pAlloc = g_pMemAlloc_14D40B538;
                 void* pMem = m_pMemory;
                 if (!pAlloc) {
-                    pAlloc = CreateGlobalMemAlloc_vm();
-                    g_pMemAlloc_vm = pAlloc;
+                    pAlloc = CreateGlobalMemAlloc_140462930();
+                    g_pMemAlloc_14D40B538 = pAlloc;
                     pMem = m_pMemory;
                 }
-                pAlloc->Free(pMem);
+                pAlloc->FreeImpl(pMem);
                 m_pMemory = nullptr;
             }
             m_nAllocCount = 0;
@@ -129,14 +100,14 @@ struct UtlMem_vm {
     ~UtlMem_vm() {
         if (m_nGrowSize >= 0) {
             if (m_pMemory) {
-                IMemAlloc_vm* pAlloc = g_pMemAlloc_vm;
+                IMemAlloc* pAlloc = g_pMemAlloc_14D40B538;
                 void* pMem = m_pMemory;
                 if (!pAlloc) {
-                    pAlloc = CreateGlobalMemAlloc_vm();
-                    g_pMemAlloc_vm = pAlloc;
+                    pAlloc = CreateGlobalMemAlloc_140462930();
+                    g_pMemAlloc_14D40B538 = pAlloc;
                     pMem = m_pMemory;
                 }
-                pAlloc->Free(pMem);
+                pAlloc->FreeImpl(pMem);
             }
         }
     }
@@ -144,8 +115,8 @@ struct UtlMem_vm {
 
 static __forceinline void DeleteKV_vm(void* kv) {
     if (kv) {
-        KV_Dtor_vm(kv);
-        reinterpret_cast<IKVSys_vm*>(&g_pKVSystem_vm)->Free(kv);
+        DestroyKeyValues_140473210(kv);
+        reinterpret_cast<IKVSys_vm*>(&g_pKVSystem_141F105C0)->Free(kv);
     }
 }
 
@@ -161,8 +132,8 @@ struct Holder_cdf60_vm {
 extern "C" DECOMP_NOINLINE u8* Holder_EnsureObj40(Holder_cdf60_vm* self) {
     u8* obj = self->m_pObj;
     if (!obj) {
-        void* mem = EnsureMemAlloc_vm()->Alloc(0x40);
-        obj = mem ? static_cast<u8*>(Ctor_502070_vm(mem, self)) : nullptr;
+        void* mem = MemAlloc_Get()->AllocImpl(0x40);
+        obj = mem ? static_cast<u8*>(Ctor_140502070(mem, self)) : nullptr;
         self->m_pObj = obj;
         self->m_bFlag48 = 0;
         if (self->m_flags108 & 8) {
@@ -183,14 +154,14 @@ struct ExtBuf_vm {
 extern "C" DECOMP_NOINLINE void ExtBuf_SetExternal(ExtBuf_vm* self, void* ptr, s64 cap) {
     if (self->m_nFlags >= 0) {
         if (self->m_pMem) {
-            IMemAlloc_vm* pAlloc = g_pMemAlloc_vm;
+            IMemAlloc* pAlloc = g_pMemAlloc_14D40B538;
             void* pMem = self->m_pMem;
             if (!pAlloc) {
-                pAlloc = CreateGlobalMemAlloc_vm();
-                g_pMemAlloc_vm = pAlloc;
+                pAlloc = CreateGlobalMemAlloc_140462930();
+                g_pMemAlloc_14D40B538 = pAlloc;
                 pMem = self->m_pMem;
             }
-            pAlloc->Free(pMem);
+            pAlloc->FreeImpl(pMem);
             self->m_pMem = nullptr;
         }
         self->m_nCap = 0;
@@ -211,13 +182,13 @@ struct Owner_49e8b0_vm {
 
 // @decomp va=0x14049e8b0 size=122 status=cleaned symbol=Owner_InitChild49e8b0
 extern "C" DECOMP_NOINLINE void Owner_InitChild49e8b0(Owner_49e8b0_vm* self) {
-    void* mem = EnsureMemAlloc_vm()->Alloc(0x148);
-    void* child = mem ? Ctor_48b690_vm(mem, self, self) : nullptr;
+    void* mem = MemAlloc_Get()->AllocImpl(0x148);
+    void* child = mem ? Ctor_14048B690(mem, self, self) : nullptr;
     self->m_pChild = child;
     self->m_pad2C0 = 0;
     self->m_nVal2C8 = 0;
     self->m_pKV = nullptr;
-    Call_48e710_vm(child, self);
+    Call_14048E710(child, self);
 }
 
 struct FontRegen_vm {
@@ -229,19 +200,19 @@ struct FontRegen_vm {
 // @decomp va=0x1405395a0 size=132 status=cleaned symbol=CFontTextureRegen__DeletingDtor
 extern "C" DECOMP_NOINLINE FontRegen_vm* CFontTextureRegen__DeletingDtor(FontRegen_vm* self, u32 flags) {
     void* pMem = self->m_pBuf;
-    self->vtbl = &g_vtbl_FontRegen_vm;
+    self->vtbl = &g_vtbl_FontRegen_141399CB0;
     if (pMem) {
-        IMemAlloc_vm* pAlloc = g_pMemAlloc_vm;
+        IMemAlloc* pAlloc = g_pMemAlloc_14D40B538;
         if (!pAlloc) {
-            pAlloc = CreateGlobalMemAlloc_vm();
-            g_pMemAlloc_vm = pAlloc;
+            pAlloc = CreateGlobalMemAlloc_140462930();
+            g_pMemAlloc_14D40B538 = pAlloc;
         }
-        pAlloc->Free(pMem);
+        pAlloc->FreeImpl(pMem);
         self->m_pBuf = nullptr;
     }
-    self->vtbl = &g_vtbl_FontRegenBase_vm;
+    self->vtbl = &g_vtbl_FontRegenBase_14133C6D8;
     if (flags & 1) {
-        CRT_free_vm(self, 0x18);
+        operator_delete_sized(self, 0x18);
     }
     return self;
 }
@@ -255,23 +226,23 @@ struct Bitmap_vm {
 
 // @decomp va=0x140529cf0 size=139 status=cleaned symbol=Bitmap__DeletingDtor
 extern "C" DECOMP_NOINLINE Bitmap_vm* Bitmap__DeletingDtor(Bitmap_vm* self, u32 flags) {
-    self->vtbl = &g_vtbl_Bitmap_vm;
+    self->vtbl = &g_vtbl_Bitmap_141398948;
     if (self->m_nTexID != -1) {
-        static_cast<ISurface_vm*>(g_pMatSurface_vm)->DeleteTextureByID(self->m_nTexID);
+        static_cast<ISurface_vm*>(g_pMatSurface_14D410958)->DeleteTextureByID(self->m_nTexID);
     }
     if (self->m_pBuf) {
-        IMemAlloc_vm* pAlloc = g_pMemAlloc_vm;
+        IMemAlloc* pAlloc = g_pMemAlloc_14D40B538;
         void* pMem = self->m_pBuf;
         if (!pAlloc) {
-            pAlloc = CreateGlobalMemAlloc_vm();
-            g_pMemAlloc_vm = pAlloc;
+            pAlloc = CreateGlobalMemAlloc_140462930();
+            g_pMemAlloc_14D40B538 = pAlloc;
             pMem = self->m_pBuf;
         }
-        pAlloc->Free(pMem);
+        pAlloc->FreeImpl(pMem);
     }
-    self->vtbl = &g_vtbl_BitmapBase_vm;
+    self->vtbl = &g_vtbl_BitmapBase_141379F00;
     if (flags & 1) {
-        CRT_free_vm(self, 0x40);
+        operator_delete_sized(self, 0x40);
     }
     return self;
 }
@@ -287,15 +258,15 @@ struct ScalableBorder_vm {
 // @decomp va=0x140522410 size=165 status=cleaned symbol=ScalableImageBorder__DeletingDtor
 extern "C" DECOMP_NOINLINE ScalableBorder_vm* ScalableImageBorder__DeletingDtor(ScalableBorder_vm* self, u32 flags) {
     void* p18 = self->m_pBuf18;
-    self->vtbl = &g_vtbl_ScalableBorder_vm;
+    self->vtbl = &g_vtbl_ScalableBorder_141398E30;
     MemFree_Pre_vm(p18);
     void* p40 = self->m_pBuf40;
     if (p40) {
         MemFree_Pre_vm(p40);
     }
-    self->vtbl = &g_vtbl_BorderBase_vm;
+    self->vtbl = &g_vtbl_BorderBase_141398A80;
     if (flags & 1) {
-        CRT_free_vm(self, 0x50);
+        operator_delete_sized(self, 0x50);
     }
     return self;
 }
@@ -310,14 +281,14 @@ struct Obj_4a9310_vm {
 
 // @decomp va=0x1404a9310 size=173 status=cleaned symbol=Obj_4a9310_Dtor
 extern "C" DECOMP_NOINLINE void Obj_4a9310_Dtor(Obj_4a9310_vm* self) {
-    self->vtbl = &g_vtbl_4a9310_vm;
+    self->vtbl = &g_vtbl_4a9310_14137A100;
     void* p288 = self->m_pBuf288;
     MemFree_Pre_vm(p288);
     void* p290 = self->m_pBuf290;
     MemFree_Pre_vm(p290);
     void* p298 = self->m_pBuf298;
     MemFree_Pre_vm(p298);
-    BaseDtor_4c3050_vm(self);
+    BaseDtor_1404C3050(self);
 }
 
 struct ImageBorder_vm {
@@ -332,17 +303,17 @@ struct ImageBorder_vm {
 
 // @decomp va=0x14051abb0 size=189 status=cleaned symbol=ImageBorder__DeletingDtor
 extern "C" DECOMP_NOINLINE ImageBorder_vm* ImageBorder__DeletingDtor(ImageBorder_vm* self, u32 flags) {
-    self->vtbl = &g_vtbl_ImageBorder_vm;
+    self->vtbl = &g_vtbl_ImageBorder_141398A20;
     if (self->m_nTexID != -1) {
-        static_cast<ISurface_vm*>(g_pMatSurface_vm)->DeleteTextureByID(self->m_nTexID);
+        static_cast<ISurface_vm*>(g_pMatSurface_14D410958)->DeleteTextureByID(self->m_nTexID);
     }
     MemFree_Pre_vm(self->m_pszName);
     if (self->m_pBuf30) {
         MemFree_Pre_vm(self->m_pBuf30);
     }
-    self->vtbl = &g_vtbl_BorderBase_vm;
+    self->vtbl = &g_vtbl_BorderBase_141398A80;
     if (flags & 1) {
-        CRT_free_vm(self, 0x40);
+        operator_delete_sized(self, 0x40);
     }
     return self;
 }
@@ -358,15 +329,15 @@ struct ScalablePanel_vm {
 
 // @decomp va=0x1404e2a40 size=191 status=cleaned symbol=ScalableImagePanel__vfunc_37
 extern "C" DECOMP_NOINLINE ScalablePanel_vm* ScalableImagePanel__vfunc_37(ScalablePanel_vm* self, u32 flags) {
-    self->vtbl = &g_vtbl_ScalablePanel_vm;
+    self->vtbl = &g_vtbl_ScalablePanel_141389458;
     if (self->m_nTexID != -1) {
-        g_pVGuiSurface_vm->DeleteTextureByID(self->m_nTexID);
+        g_pVGuiSurface_14D40B3B0->DeleteTextureByID(self->m_nTexID);
     }
     MemFree_Pre_vm(self->m_pBuf298);
     MemFree_Pre_vm(self->m_pBuf2A0);
-    BaseDtor_4c3050_vm(self);
+    BaseDtor_1404C3050(self);
     if (flags & 1) {
-        CRT_free_vm(self, 0x2B0);
+        operator_delete_sized(self, 0x2B0);
     }
     return self;
 }
@@ -382,16 +353,16 @@ struct RotatingBar_vm {
 
 // @decomp va=0x1404e1fa0 size=201 status=cleaned symbol=RotatingProgressBar__vfunc_37
 extern "C" DECOMP_NOINLINE RotatingBar_vm* RotatingProgressBar__vfunc_37(RotatingBar_vm* self, u32 flags) {
-    self->vtbl = &g_vtbl_RotatingBar_vm;
+    self->vtbl = &g_vtbl_RotatingBar_141388BD0;
     if (self->m_nTexID != -1) {
-        g_pVGuiSurface_vm->DeleteTextureByID(self->m_nTexID);
+        g_pVGuiSurface_14D40B3B0->DeleteTextureByID(self->m_nTexID);
     }
     MemFree_Pre_vm(self->m_pBuf2A8);
-    self->vtbl = &g_vtbl_ProgressBar_vm;
+    self->vtbl = &g_vtbl_ProgressBar_141384738;
     MemFree_Pre_vm(self->m_pBuf298);
-    BaseDtor_4c3050_vm(self);
+    BaseDtor_1404C3050(self);
     if (flags & 1) {
-        CRT_free_vm(self, 0x2E0);
+        operator_delete_sized(self, 0x2E0);
     }
     return self;
 }
@@ -411,14 +382,14 @@ struct Border_vm {
 
 // @decomp va=0x14051a290 size=203 status=cleaned symbol=Border__DeletingDtor
 extern "C" DECOMP_NOINLINE Border_vm* Border__DeletingDtor(Border_vm* self, u32 flags) {
-    self->vtbl = &g_vtbl_Border_vm;
+    self->vtbl = &g_vtbl_Border_141399490;
     MemFree_Pre_vm(self->m_pName);
     for (s32 i = 0; i < 4; ++i) {
         MemFree_Pre_vm(self->m_sides[i].m_pName);
     }
-    self->vtbl = &g_vtbl_BorderBase_vm;
+    self->vtbl = &g_vtbl_BorderBase_141398A80;
     if (flags & 1) {
-        CRT_free_vm(self, 0x68);
+        operator_delete_sized(self, 0x68);
     }
     return self;
 }
@@ -434,7 +405,7 @@ extern "C" DECOMP_NOINLINE void Obj_50b980_SetText(Obj_50b980_vm* self, const ch
     s64 len = static_cast<s64>(strlen(text));
     if (len > static_cast<s64>(self->m_nLen) || !self->m_pszText) {
         MemFree_Pre_vm(self->m_pszText);
-        self->m_pszText = static_cast<char*>(EnsureMemAlloc_vm()->Alloc(len + 1));
+        self->m_pszText = static_cast<char*>(MemAlloc_Get()->AllocImpl(len + 1));
     }
     char* dst = self->m_pszText;
     const char* src = text;
@@ -456,11 +427,11 @@ struct Obj_4800a0_vm {
 
 // @decomp va=0x1404800a0 size=225 status=cleaned symbol=Obj_4800a0_Dtor
 extern "C" DECOMP_NOINLINE void Obj_4800a0_Dtor(Obj_4800a0_vm* self) {
-    Dtor_480600_vm(self);
+    Dtor_140480600(self);
     self->m_nCount58 = 0;
     self->m_mem40.Purge();
     self->m_mem40.Purge();
-    Dtor_4812b0_vm(self);
+    Dtor_1404812B0(self);
     self->m_mem08.Purge();
 }
 
@@ -477,9 +448,9 @@ extern "C" DECOMP_NOINLINE void ScalableImagePanel__vfunc_239(ScalablePanel239_v
     if (*name != '\0') {
         s32 len = static_cast<s32>(strlen(name)) + 1;
         MemFree_Pre_vm(nullptr);
-        char* buf = static_cast<char*>(EnsureMemAlloc_vm()->Alloc(static_cast<s64>(len)));
+        char* buf = static_cast<char*>(MemAlloc_Get()->AllocImpl(static_cast<s64>(len)));
         self->m_pszImage = buf;
-        V_snprintf_vm(buf, static_cast<s64>(len), "%s", name);
+        V_snprintf_14047CBE0(buf, static_cast<s64>(len), "%s", name);
         using LoadFn = void (__fastcall*)(void*, s32, s32);
         reinterpret_cast<LoadFn>(self->vtbl[0x240 / 8])(self, 0, 0);
     }
@@ -504,7 +475,7 @@ extern "C" DECOMP_NOINLINE void Obj_4b1430_Delete(void* unused, Obj_4b1430_vm* o
     obj->m_nCount48 = 0;
     obj->m_mem30.Purge();
     obj->m_mem30.Purge();
-    CRT_free_vm(obj, 0x60);
+    operator_delete_sized(obj, 0x60);
 }
 
 struct Obj_49e930_vm {
@@ -519,8 +490,8 @@ struct Obj_49e930_vm {
 
 // @decomp va=0x14049e930 size=168 status=cleaned symbol=Obj_49e930_Dtor
 extern "C" DECOMP_NOINLINE void Obj_49e930_Dtor(Obj_49e930_vm* self) {
-    self->vtbl = &g_vtbl_49e930_vm;
-    BaseDtor_4c8f60_vm(self, 0);
+    self->vtbl = &g_vtbl_49e930_141375858;
+    BaseDtor_1404C8F60(self, 0);
     MemFree_Pre_vm(self->m_pBuf2C0);
     void* child = self->m_pChild280;
     if (child) {
@@ -529,11 +500,11 @@ extern "C" DECOMP_NOINLINE void Obj_49e930_Dtor(Obj_49e930_vm* self) {
     }
     void* kv = self->m_pKV2B8;
     if (kv) {
-        KV_Dtor_vm(kv);
-        reinterpret_cast<IKVSys_vm*>(&g_pKVSystem_vm)->Free(kv);
+        DestroyKeyValues_140473210(kv);
+        reinterpret_cast<IKVSys_vm*>(&g_pKVSystem_141F105C0)->Free(kv);
     }
-    self->m_vtbl288 = &g_vtbl_49e930_sub_vm;
-    BaseDtor_4c3050_vm(self);
+    self->m_vtbl288 = &g_vtbl_49e930_sub_141376200;
+    BaseDtor_1404C3050(self);
 }
 
 struct ItemButton_vm {
@@ -547,15 +518,15 @@ struct ItemButton_vm {
 
 // @decomp va=0x1404e7fd0 size=293 status=cleaned symbol=CItemButton__vfunc_37
 extern "C" DECOMP_NOINLINE ItemButton_vm* CItemButton__vfunc_37(ItemButton_vm* self, u32 flags) {
-    self->vtbl = &g_vtbl_ItemButton_vm;
+    self->vtbl = &g_vtbl_ItemButton_14138CE58;
     DeleteKV_vm(self->m_pKV);
-    Call_4e6a50_vm(self, -1);
+    Call_1404E6A50(self, -1);
     self->m_nCount = 0;
     self->m_mem.Purge();
     self->m_mem.Purge();
-    BaseDtor_4ab150_vm(self);
+    BaseDtor_1404AB150(self);
     if (flags & 1) {
-        CRT_free_vm(self, 0x398);
+        operator_delete_sized(self, 0x398);
     }
     return self;
 }
@@ -569,7 +540,7 @@ struct URLLabel_vm {
         s64 len = static_cast<s64>(strlen(url));
         if (len > static_cast<s64>(m_nURLLen) || !m_pszURL) {
             MemFree_Pre_vm(m_pszURL);
-            m_pszURL = static_cast<char*>(EnsureMemAlloc_vm()->Alloc(len + 1));
+            m_pszURL = static_cast<char*>(MemAlloc_Get()->AllocImpl(len + 1));
         }
         const char* src = url;
         char* dst = m_pszURL;
@@ -584,20 +555,20 @@ struct URLLabel_vm {
 
 // @decomp va=0x14050ba90 size=340 status=cleaned symbol=URLLabel__vfunc_95
 extern "C" DECOMP_NOINLINE void URLLabel__vfunc_95(URLLabel_vm* self, void* kv) {
-    BaseApplySettings_4ad440_vm(self, kv);
-    const char* url = KV_GetString_vm(kv, "URLText", nullptr);
+    BaseApplySettings_1404AD440(self, kv);
+    const char* url = KV_GetString_140474AE0(kv, "URLText", nullptr);
     if (!url) {
         return;
     }
     if (*url == '#') {
-        void* uni = g_pVGuiLocalize_vm->Find(url + 1);
+        void* uni = g_pVGuiLocalize_14D40B388->Find(url + 1);
         if (!uni) {
             return;
         }
         char buf[0x200];
-        g_pVGuiLocalize_vm->ConvertUnicodeToANSI(uni, buf, sizeof(buf));
+        g_pVGuiLocalize_14D40B388->ConvertUnicodeToANSI(uni, buf, sizeof(buf));
         self->SetURL(buf);
     } else {
-        URLLabel_SetURL_vm(self, url);
+        URLLabel_SetURL_14050B980(self, url);
     }
 }

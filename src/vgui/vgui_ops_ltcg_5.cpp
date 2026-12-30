@@ -95,9 +95,10 @@ struct CVGuiTreeObj {
 };
 
 extern "C" {
-    extern VirtualObj* g_pVGuiPanel_vl2g;
+    extern VirtualObj* g_PanelHandles_14D40B3C0;
+    extern VirtualObj* g_PanelInterface_14D40B358;
     extern IKeyValuesSystem g_KeyValuesSystem_vl2g;
-    extern void* g_panelMap_vl2g;
+    extern void* g_PanelMap_167F4FAF0;
     extern u64 g_hGlobalPanel_vl2g;
 
     s32 KV_FindKey_4748f0_w5g(void* kv, const char* name, bool create);
@@ -146,10 +147,10 @@ static FORCEINLINE void PurgeList(UtlLinked* list) {
 static FORCEINLINE VirtualObj* HandleToPanel(u64 h) {
     if (h != 0xFFFFFFFFFFFFFFFFULL) {
         void* vp = reinterpret_cast<void* (*)(void*, u64)>(
-            VT(g_pVGuiPanel_vl2g)[0x98 / 8])(g_pVGuiPanel_vl2g, h);
+            VT(g_PanelHandles_14D40B3C0)[0x98 / 8])(g_PanelHandles_14D40B3C0, h);
         if (vp) {
             return reinterpret_cast<VirtualObj* (*)(void*, void*, void*)>(
-                VT(g_pVGuiPanel_vl2g)[0x270 / 8])(g_pVGuiPanel_vl2g, vp, &g_panelMap_vl2g);
+                VT(g_PanelInterface_14D40B358)[0x270 / 8])(g_PanelInterface_14D40B358, vp, &g_PanelMap_167F4FAF0);
         }
     }
     return nullptr;

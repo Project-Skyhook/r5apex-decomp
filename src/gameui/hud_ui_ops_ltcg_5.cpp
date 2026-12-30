@@ -1,5 +1,7 @@
 // @decomp-ltcg
 // Consolidated Source Engine decompilation unit.
+#include "tier0/dbg.h"
+#include "hud_script.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "tier0/platform.h"
@@ -80,7 +82,6 @@ extern u32 g_SoundQueueIds[8];
 
 extern "C" {
 IMemAlloc* CreateGlobalMemAlloc();
-void ClientWarning(const char* fmt, ...);
 void RemoteFunctionCall();
 void RemoteUntypedFunctionCall();
 void RemoteFunctionCallsChecksum();
@@ -129,7 +130,7 @@ extern "C" DECOMP_NOINLINE void CHudScriptElements__RegisterRemoteCalls(void* re
 // @decomp va=0x1409695f0 size=74 status=cleaned symbol=SetScreenLightPosition
 extern "C" DECOMP_NOINLINE void SetScreenLightPosition(ScreenLightObj* self, s32 lightIndex, float x, float y) {
     if (lightIndex < 0 || lightIndex > 3) {
-        ClientWarning("SetScreenLightPosition called with invalid lightIndex %d\n", lightIndex);
+        DevWarning_8ddb70("SetScreenLightPosition called with invalid lightIndex %d\n", lightIndex);
         return;
     }
     float pos[2] = { x, y };
@@ -238,13 +239,11 @@ struct HudDefaultSchemeVtbl {
 
 static s32 g_nDynCastWarned;
 
-extern u8 g_TypeHudElement;
 extern u8 g_TypeHudOther;
 extern void* g_pHudRootObj;
 extern HudDefaultSchemeVtbl** g_pDefaultSchemeMgr;
 
 extern "C" {
-void ClientWarning(const char* fmt, ...);
 void HudAnim_Start(HudElementNode* node, void* arg1, void* arg2, float arg3, float duration, s32 mode);
 HudElementNode* CClientScriptHud__CreateHudElementWithinPanelByName(HudOwner* owner, HudPanel* parent, const char* name);
 void* Hud_GetActiveScheme();
@@ -290,7 +289,7 @@ static DECOMP_NOINLINE void* Stub_Hud_DynamicCast(void* ctx, void* obj, void* ty
 static inline HudElementNode* DynamicCastHud(void* ctx, void* obj) {
     if (!obj)
         return nullptr;
-    return static_cast<HudElementNode*>(Stub_Hud_DynamicCast(ctx, obj, &g_TypeHudElement));
+    return static_cast<HudElementNode*>(Stub_Hud_DynamicCast(ctx, obj, &g_HudElementType_142337A70));
 }
 
 static inline HudPanel* GetOwnerRootPanel(HudOwner* owner) {
@@ -319,7 +318,7 @@ extern "C" __declspec(dllexport) void* Keep_Hud_DynamicCast_hi5c(void* ctx, void
 extern "C" DECOMP_NOINLINE void HudScript_TargetAnimMode1(void* obj, void* arg1, void* arg2, float arg3, float duration) {
     HudElementNode* elem = DynamicCastHud(obj, obj);
     if (!elem) {
-        ClientWarning("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return;
     }
     HudAnim_Start(elem, arg1, arg2, arg3, duration, 1);
@@ -329,7 +328,7 @@ extern "C" DECOMP_NOINLINE void HudScript_TargetAnimMode1(void* obj, void* arg1,
 extern "C" DECOMP_NOINLINE void HudScript_TargetAnimMode2(void* obj, void* arg1, void* arg2, float arg3, float duration) {
     HudElementNode* elem = DynamicCastHud(obj, obj);
     if (!elem) {
-        ClientWarning("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return;
     }
     HudAnim_Start(elem, arg1, arg2, arg3, duration, 2);
@@ -353,7 +352,7 @@ extern "C" DECOMP_NOINLINE void HudOwner_ApplyScheme(HudOwner* self, void* arg1)
 extern "C" DECOMP_NOINLINE void* HudScript_CreateChildElement(void* obj, const char* name) {
     HudElementNode* parent = DynamicCastHud(obj, obj);
     if (!parent) {
-        ClientWarning("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return nullptr;
     }
     HudElementNode* child = CClientScriptHud__CreateHudElementWithinPanelByName(parent->m_pOwner, parent->m_pPanel, name);
@@ -373,14 +372,14 @@ extern "C" DECOMP_NOINLINE void* HudScript_CreateChildElement(void* obj, const c
 extern "C" DECOMP_NOINLINE void HudScript_SetDrawTextRui(void* obj, const char* text) {
     HudElementNode* elem = DynamicCastHud(obj, obj);
     if (!elem) {
-        ClientWarning("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return;
     }
     if (!elem->m_pPanel->vtbl->IsRichText(elem->m_pPanel))
-        ClientWarning("DrawTextRui can only be set on RichText elements.");
+        DevWarning_8ddb70("DrawTextRui can only be set on RichText elements.");
     HudPanel* panel = elem->m_pPanel;
     if (!panel->vtbl->SetDrawTextRui(panel, text))
-        ClientWarning("Could not set DrawTextRui for RichText Element: %s - the rui's name (%s) must be shorter than 32 characters.", panel->vtbl->GetName(panel), text);
+        DevWarning_8ddb70("Could not set DrawTextRui for RichText Element: %s - the rui's name (%s) must be shorter than 32 characters.", panel->vtbl->GetName(panel), text);
 }
 
 // @decomp va=0x1409bab00 size=157 status=cleaned symbol=Sq_HudElem_SetOther
@@ -389,13 +388,13 @@ extern "C" DECOMP_NOINLINE s32 Sq_HudElem_SetOther(SqVM* vm) {
     SqObject arg2 = vm->m_pStack[2];
     void* other = Stub_Hud_DynamicCast(vm, &arg2, &g_TypeHudOther);
     if (arg1.m_type != 0x1000001) {
-        HudElementNode* elem = static_cast<HudElementNode*>(Stub_Hud_DynamicCast(vm, &arg1, &g_TypeHudElement));
+        HudElementNode* elem = static_cast<HudElementNode*>(Stub_Hud_DynamicCast(vm, &arg1, &g_HudElementType_142337A70));
         if (elem) {
             HudElem_SetOther(elem, other);
             return SqReturn(vm, 0);
         }
     }
-    ClientWarning("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return SqReturn(vm, 0);
 }
 
@@ -403,7 +402,7 @@ extern "C" DECOMP_NOINLINE s32 Sq_HudElem_SetOther(SqVM* vm) {
 extern "C" DECOMP_NOINLINE const char* HudScript_GetPanelStr258(void* obj) {
     HudElementNode* elem = DynamicCastHud(obj, obj);
     if (!elem) {
-        ClientWarning("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return g_szEmpty_hi;
     }
     HudStrBuf* s = &elem->m_pPanel->m_str258;

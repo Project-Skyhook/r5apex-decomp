@@ -2,7 +2,7 @@
 // Consolidated Source Engine decompilation unit.
 #include <stdint.h>
 #include <stddef.h>
-#include "tier0/platform.h"
+#include "tier0/memalloc.h"
 #include <string.h>
 
 // --- Merged from vgui_ops_ltcg_13.cpp ---
@@ -17,15 +17,6 @@ typedef int64_t s64;
 
 namespace AgW5eVguiMem {
 
-struct IMemAlloc_vm {
-    virtual void v0() = 0;
-    virtual void* Alloc(size_t sz) = 0;
-    virtual void v2() = 0;
-    virtual void* Realloc(void* p, size_t sz) = 0;
-    virtual void v4() = 0;
-    virtual void Free(void* p) = 0;
-};
-
 struct IKVSys_vm {
     virtual void v0() = 0;
     virtual void v1() = 0;
@@ -33,30 +24,18 @@ struct IKVSys_vm {
 };
 
 extern "C" {
-    IMemAlloc_vm* g_pMemAlloc_vm;
-    IMemAlloc_vm* CreateGlobalMemAlloc_vm();
-    void* memcpy_vm(void* dst, const void* src, size_t n);
-    void GrowVecInt_1e9c50_vm(void* vec, s64 count);
-    void PushVecPtr_1e97e0_vm(void* vec, void** elem);
-    void* Ctor_50bf30_vm(void* mem, void* owner);
-    void KV_Dtor_473210_vm(void* kv);
-    void* KV_MakeCopy_475760_vm(void* kv);
-    void* g_pKVSystem_vm;
-}
-
-static FORCEINLINE IMemAlloc_vm* EnsureMem_vm() {
-    IMemAlloc_vm* p = g_pMemAlloc_vm;
-    if (!p) {
-        p = CreateGlobalMemAlloc_vm();
-        g_pMemAlloc_vm = p;
-    }
-    return p;
+    void GrowVecInt_1401E9C50(void* vec, s64 count);
+    void PushVecPtr_1401E97E0(void* vec, void** elem);
+    void* Ctor_14050BF30(void* mem, void* owner);
+    void DestroyKeyValues_140473210(void* kv);
+    void* KV_MakeCopy_140475760(void* kv);
+    extern void* g_pKVSystem_141F105C0;
 }
 
 static FORCEINLINE void DeleteKV_vm(void* kv) {
     if (kv) {
-        KV_Dtor_473210_vm(kv);
-        reinterpret_cast<IKVSys_vm*>(&g_pKVSystem_vm)->Free(kv);
+        DestroyKeyValues_140473210(kv);
+        reinterpret_cast<IKVSys_vm*>(&g_pKVSystem_141F105C0)->Free(kv);
     }
 }
 
@@ -97,10 +76,10 @@ struct UtlMem_vm {
         }
         m_nAllocCount = nNew;
         if (m_pMemory) {
-            m_pMemory = static_cast<T*>(EnsureMem_vm()->Realloc(m_pMemory, m_nAllocCount * static_cast<s64>(sizeof(T))));
+            m_pMemory = static_cast<T*>(MemAlloc_Get()->ReallocImpl(m_pMemory, m_nAllocCount * static_cast<s64>(sizeof(T))));
         } else {
             size_t nBytes = m_nAllocCount * static_cast<s64>(sizeof(T));
-            m_pMemory = static_cast<T*>(EnsureMem_vm()->Alloc(nBytes));
+            m_pMemory = static_cast<T*>(MemAlloc_Get()->AllocImpl(nBytes));
         }
     }
 };
@@ -143,7 +122,7 @@ struct UtlVecInt_vm {
         s32 idx = m_nSize;
         s64 need = static_cast<s64>(idx + 1) - m_nAllocCount;
         if (need > 0) {
-            GrowVecInt_1e9c50_vm(this, need);
+            GrowVecInt_1401E9C50(this, need);
         }
         ++m_nSize;
         m_pMemory[idx] = val;
@@ -236,9 +215,9 @@ extern "C" DECOMP_NOINLINE void Menu__vfunc_263_vm(Menu_vm* self, s32 val) {
     UtlVecInt_vm* vec = &self->m_vec310;
     vec->AddToTail(val);
 
-    void* mem = EnsureMem_vm()->Alloc(0x280);
-    void* obj = mem ? Ctor_50bf30_vm(mem, self) : nullptr;
-    PushVecPtr_1e97e0_vm(&self->m_vec330, &obj);
+    void* mem = MemAlloc_Get()->AllocImpl(0x280);
+    void* obj = mem ? Ctor_14050BF30(mem, self) : nullptr;
+    PushVecPtr_1401E97E0(&self->m_vec330, &obj);
 }
 
 // @decomp va=0x1405113d0 size=179 status=cleaned symbol=Menu__vfunc_262_vm
@@ -247,9 +226,9 @@ extern "C" DECOMP_NOINLINE void Menu__vfunc_262_vm(Menu_vm* self) {
     UtlVecInt_vm* vec = &self->m_vec310;
     vec->AddToTail(val);
 
-    void* mem = EnsureMem_vm()->Alloc(0x280);
-    void* obj = mem ? Ctor_50bf30_vm(mem, self) : nullptr;
-    PushVecPtr_1e97e0_vm(&self->m_vec330, &obj);
+    void* mem = MemAlloc_Get()->AllocImpl(0x280);
+    void* obj = mem ? Ctor_14050BF30(mem, self) : nullptr;
+    PushVecPtr_1401E97E0(&self->m_vec330, &obj);
 }
 
 // @decomp va=0x1404bac00 size=361 status=cleaned symbol=MenuBar__vfunc_239_vm
@@ -296,7 +275,7 @@ extern "C" DECOMP_NOINLINE void Holder_SetKV4A0_vm(Holder_4bd910_vm* self, void*
         self->m_pKV4A0 = nullptr;
     }
     if (kv) {
-        self->m_pKV4A0 = KV_MakeCopy_475760_vm(kv);
+        self->m_pKV4A0 = KV_MakeCopy_140475760(kv);
     }
 }
 
@@ -311,7 +290,7 @@ extern "C" DECOMP_NOINLINE void BuildModeDialog__vfunc_316_vm(BuildModeDialog_vm
     self->m_pKV440 = reinterpret_cast<GetKVFn>(self->vtbl[0x9A8 / 8])(self);
     const char* name = reinterpret_cast<GetStrFn>(self->m_pCtrl3C8[0][0xC8 / 8])(self->m_pCtrl3C8);
     char* dst = self->m_szName;
-    memcpy_vm(dst, name, 0xFF);
+    strncpy(dst, name, 0xFF);
     dst[0xFE] = '\0';
 }
 } // namespace ag_u0
@@ -450,26 +429,27 @@ struct LabelHolder {
 };
 
 extern "C" {
-    VirtualObj* g_pVGuiInput_w5f;
-    VirtualObj* g_pVGuiPanel_w5f;
-    VirtualObj* g_pVGuiLocalize_w5f;
+    extern VirtualObj* g_PanelHandles_14D40B3C0;
+    extern VirtualObj* g_pVGuiInput_14D40B3B8;
+    extern VirtualObj* g_pVGuiPanel_14D40B358;
+    extern VirtualObj* g_Localize_14D40B388;
     u8 g_surfaceTexBuf_w5f[0x100];
-    KeySymTable g_keySyms_w5f;
+    extern KeySymTable g_keySyms_141F105C0;
     const char g_empty_w5f[] = "";
 
-    void BaseButton_OnCursorMoved_4c6fd0_w5f(void* p, s32 x, s32 y);
-    void* Win32Surf_CreateTex_532b60_w5f(void* buf, const void* rgba, s32 w, s32 h, s32 fmt, s32 a, s32 b);
+    void BaseButton_OnCursorMoved_1404C6FD0(void* p, s32 x, s32 y);
+    void* Win32Surf_CreateTex_140532B60(void* buf, const void* rgba, s32 w, s32 h, s32 fmt, s32 a, s32 b);
     void Win32Surf_BindTex_impl_531600_w5f(void* slot, void* tex, u16 b);
-    bool DragAccept_51d8a0_w5f(u8* self, VirtualObj* target);
-    s32 StrICmp_466d30_w5f(const char* a, const char* b);
-    void KV_SetString_4750f0_w5f(KeyValues* kv, const char* key, const char* val);
-    bool BaseOnMsg_4cdca0_w5f(LabelHolder* self, KeyValues* kv);
-    void MemMove_119e100_w5f(void* dst, const void* src, size_t n);
-    void FrameSysBtn_Toggle_4bbbc0_w5f(void* btn);
-    KeyValues* KV_FindKey_4744e0_w5f(KeyValues* kv, const char* name, bool create);
-    KeyValues* KV_Copy_475760_w5f(KeyValues* kv);
-    void KV_FreeTree_473210_w5f(KeyValues* kv);
-    void Panel_Unlink_480f00_w5f(PanelTree* t, u16 parent, u16 child);
+    bool DragAccept_14051D8A0(u8* self, VirtualObj* target);
+    s32 StrICmp_140466D30(const char* a, const char* b);
+    void KV_SetString_1404750F0(KeyValues* kv, const char* key, const char* val);
+    bool BaseOnMsg_1404CDCA0(LabelHolder* self, KeyValues* kv);
+    void MemMove_14119E100(void* dst, const void* src, size_t n);
+    void FrameSysBtn_Toggle_1404BBBC0(void* btn);
+    KeyValues* KV_FindKey_1404744E0(KeyValues* kv, const char* name, bool create);
+    KeyValues* KV_Copy_140475760(KeyValues* kv);
+    void KV_FreeTree_140473210(KeyValues* kv);
+    void Panel_Unlink_140480F00(PanelTree* t, u16 parent, u16 child);
 }
 
 static FORCEINLINE void** VT(void* p) {
@@ -477,14 +457,14 @@ static FORCEINLINE void** VT(void* p) {
 }
 
 static FORCEINLINE void PanelGetSize_w5f(void* panel, s32& w, s32& h) {
-    VirtualObj* ip = g_pVGuiPanel_w5f;
+    VirtualObj* ip = g_pVGuiPanel_14D40B358;
     void** ipv = ip->vtbl;
     u64 vp = reinterpret_cast<u64 (*)(void*)>(VT(panel)[0])(panel);
     reinterpret_cast<void (*)(void*, u64, s32&, s32&)>(ipv[0x60 / 8])(ip, vp, w, h);
 }
 
 static FORCEINLINE void PanelGetPos_w5f(void* panel, s32& x, s32& y) {
-    VirtualObj* ip = g_pVGuiPanel_w5f;
+    VirtualObj* ip = g_pVGuiPanel_14D40B358;
     void** ipv = ip->vtbl;
     u64 vp = reinterpret_cast<u64 (*)(void*)>(VT(panel)[0])(panel);
     reinterpret_cast<void (*)(void*, u64, s32&, s32&)>(ipv[0x98 / 8])(ip, vp, x, y);
@@ -505,7 +485,7 @@ using namespace AgW5fVguiLtcg;
 // @decomp va=0x14048e520 size=225 status=cleaned symbol=BuildGroup__vfunc_25_w5f
 extern "C" DECOMP_NOINLINE s32 BuildGroup__vfunc_25_w5f(BuildGroup* self, void* panel) {
     s32 mx, my;
-    reinterpret_cast<void (*)(void*, s32&, s32&)>(g_pVGuiInput_w5f->vtbl[0x40 / 8])(g_pVGuiInput_w5f, mx, my);
+    reinterpret_cast<void (*)(void*, s32&, s32&)>(g_pVGuiInput_14D40B3B8->vtbl[0x40 / 8])(g_pVGuiInput_14D40B3B8, mx, my);
 
     s32 px, py;
     PanelGetPos_w5f(panel, px, py);
@@ -529,7 +509,7 @@ extern "C" DECOMP_NOINLINE s32 BuildGroup__vfunc_25_w5f(BuildGroup* self, void* 
 
 // @decomp va=0x1404bc220 size=198 status=cleaned symbol=FrameSystemButton__vfunc_107_w5f
 extern "C" DECOMP_NOINLINE void FrameSystemButton__vfunc_107_w5f(FrameSystemButton* self, s32 x, s32 y) {
-    BaseButton_OnCursorMoved_4c6fd0_w5f(self, x, y);
+    BaseButton_OnCursorMoved_1404C6FD0(self, x, y);
     if (self->m_flags480 & 1) {
         s32 imgW, imgH;
         reinterpret_cast<void (*)(void*, s32&, s32&)>(VT(self->m_pImage)[0x10 / 8])(self->m_pImage, imgW, imgH);
@@ -552,7 +532,7 @@ extern "C" DECOMP_NOINLINE bool BuildMode_SnapPanel_4a2fb0_w5f(
     s32 bx1 = bx + bw;
     s32 by1 = by + bh;
 
-    VirtualObj* ip = g_pVGuiPanel_w5f;
+    VirtualObj* ip = g_pVGuiPanel_14D40B358;
     void** ipv = ip->vtbl;
     u64 vp = reinterpret_cast<u64 (*)(void*)>(VT(self->m_pPanel)[0])(self->m_pPanel);
     s32 pw, ph;
@@ -600,7 +580,7 @@ extern "C" DECOMP_NOINLINE bool CWin32Surface__vfunc_86_w5f(
         slot->m_nRef = 0;
         slot->m_pBuf = nullptr;
     }
-    void* tex = Win32Surf_CreateTex_532b60_w5f(g_surfaceTexBuf_w5f, rgba, w, h, fmt, a, b);
+    void* tex = Win32Surf_CreateTex_140532B60(g_surfaceTexBuf_w5f, rgba, w, h, fmt, a, b);
     (*reinterpret_cast<SurfSlot**>(g_surfaceTexBuf_w5f))[id].m_w = w;
     if (!tex) {
         return false;
@@ -635,7 +615,7 @@ extern "C" DECOMP_NOINLINE void shared_vfunc_4c8df0_w5f(void* self, s32* x, s32*
 // @decomp va=0x1404cdef0 size=112 status=cleaned symbol=Panel_ToHandle_4cdef0_w5f
 extern "C" DECOMP_NOINLINE u64* Panel_ToHandle_4cdef0_w5f(u64* out, void* panel) {
     if (panel) {
-        VirtualObj* inp = g_pVGuiInput_w5f;
+        VirtualObj* inp = g_PanelHandles_14D40B3C0;
         void** inv = inp->vtbl;
         u64 vp = reinterpret_cast<u64 (*)(void*)>(VT(panel)[0])(panel);
         *out = reinterpret_cast<u64 (*)(void*, u64)>(inv[0x90 / 8])(inp, vp);
@@ -656,19 +636,19 @@ extern "C" DECOMP_NOINLINE bool Drag_CanDrop_51d930_w5f(u8* self, VirtualObj* ta
         return false;
     if (!commit)
         return true;
-    return DragAccept_51d8a0_w5f(self, target);
+    return DragAccept_14051D8A0(self, target);
 }
 
 // @decomp va=0x1404ac490 size=175 status=cleaned symbol=shared_vfunc_4ac490_w5f
 extern "C" DECOMP_NOINLINE bool shared_vfunc_4ac490_w5f(LabelHolder* self, KeyValues* kv) {
-    const char* name = kv ? g_keySyms_w5f.GetString((static_cast<s32>(kv->m_iKeyNameHi) << 8) | kv->m_iKeyNameLo) : g_empty_w5f;
-    if (StrICmp_466d30_w5f(name, "GetText") == 0) {
+    const char* name = kv ? g_keySyms_141F105C0.GetString((static_cast<s32>(kv->m_iKeyNameHi) << 8) | kv->m_iKeyNameLo) : g_empty_w5f;
+    if (StrICmp_140466D30(name, "GetText") == 0) {
         char buf[0x200];
         reinterpret_cast<void (*)(VirtualObj*, char*, s32)>(self->m_pText->vtbl[0x110 / 8])(self->m_pText, buf, 0xFF);
-        KV_SetString_4750f0_w5f(kv, "text", buf);
+        KV_SetString_1404750F0(kv, "text", buf);
         return true;
     }
-    return BaseOnMsg_4cdca0_w5f(self, kv);
+    return BaseOnMsg_1404CDCA0(self, kv);
 }
 
 // @decomp va=0x140511ee0 size=184 status=cleaned symbol=CSystem__GetClipboardText_w5f
@@ -682,7 +662,7 @@ extern "C" DECOMP_NOINLINE s64 CSystem__GetClipboardText_w5f(void*, s64 offset, 
                 copied = (outLen < avail) ? outLen : avail;
                 char* ptr = static_cast<char*>(GlobalLock(hData));
                 if (ptr) {
-                    MemMove_119e100_w5f(out, ptr + offset, copied);
+                    MemMove_14119E100(out, ptr + offset, copied);
                     GlobalUnlock(hData);
                 }
             }
@@ -698,14 +678,14 @@ extern "C" DECOMP_NOINLINE void MenuBar__vfunc_243_w5f(u8* self, void* msg) {
         VirtualObj* b = reinterpret_cast<VirtualObj**>(*reinterpret_cast<void**>(self + 0x280))[i];
         if (reinterpret_cast<bool (*)(VirtualObj*)>(b->vtbl[0x8D8 / 8])(b)) {
             for (s32 j = 0; j < *reinterpret_cast<s32*>(self + 0x298); ++j) {
-                VirtualObj* ip = g_pVGuiPanel_w5f;
+                VirtualObj* ip = g_pVGuiPanel_14D40B358;
                 void** iv = ip->vtbl;
                 u64 mod = reinterpret_cast<u64 (*)(u8*)>(VT(self)[0x100 / 8])(self);
                 void* p = reinterpret_cast<void* (*)(VirtualObj*, void*, u64)>(iv[0x270 / 8])(ip, msg, mod);
                 void** arr = *reinterpret_cast<void***>(self + 0x280);
                 if (p == arr[j] && j != i) {
-                    FrameSysBtn_Toggle_4bbbc0_w5f(arr[i]);
-                    FrameSysBtn_Toggle_4bbbc0_w5f(p);
+                    FrameSysBtn_Toggle_1404BBBC0(arr[i]);
+                    FrameSysBtn_Toggle_1404BBBC0(p);
                 }
             }
         }
@@ -715,25 +695,25 @@ extern "C" DECOMP_NOINLINE void MenuBar__vfunc_243_w5f(u8* self, void* msg) {
 // @decomp va=0x1404c8870 size=374 status=cleaned symbol=shared_vfunc_4c8870_w5f
 extern "C" DECOMP_NOINLINE void shared_vfunc_4c8870_w5f(u8* self, KeyValues* kv) {
     if (!(self[0x108] & 4)) {
-        KeyValues* pk = KV_FindKey_4744e0_w5f(kv, "panel", true);
+        KeyValues* pk = KV_FindKey_1404744E0(kv, "panel", true);
         if (pk) {
             pk->m_pValue = self;
             pk->m_iDataType = 4;
         }
         s32 i = *reinterpret_cast<s32*>(self + 0xB8) - 1;
         for (; i > 0; --i) {
-            u64 target = reinterpret_cast<u64 (*)(VirtualObj*, u64)>(g_pVGuiInput_w5f->vtbl[0x98 / 8])(g_pVGuiInput_w5f, (*reinterpret_cast<u64**>(self + 0xA0))[i]);
+            u64 target = reinterpret_cast<u64 (*)(VirtualObj*, u64)>(g_PanelHandles_14D40B3C0->vtbl[0x98 / 8])(g_PanelHandles_14D40B3C0, (*reinterpret_cast<u64**>(self + 0xA0))[i]);
             if (target) {
-                VirtualObj* ip = g_pVGuiPanel_w5f;
+                VirtualObj* ip = g_PanelHandles_14D40B3C0;
                 void** iv = ip->vtbl;
                 u64 vp = reinterpret_cast<u64 (*)(u8*)>(VT(self)[0])(self);
-                reinterpret_cast<void (*)(VirtualObj*, u64, KeyValues*, u64, float)>(iv[0xB8 / 8])(ip, target, KV_Copy_475760_w5f(kv), vp, 0.0f);
+                reinterpret_cast<void (*)(VirtualObj*, u64, KeyValues*, u64, float)>(iv[0xB8 / 8])(ip, target, KV_Copy_140475760(kv), vp, 0.0f);
             }
         }
         if (i == 0) {
-            u64 target = reinterpret_cast<u64 (*)(VirtualObj*, u64)>(g_pVGuiInput_w5f->vtbl[0x98 / 8])(g_pVGuiInput_w5f, (*reinterpret_cast<u64**>(self + 0xA0))[0]);
+            u64 target = reinterpret_cast<u64 (*)(VirtualObj*, u64)>(g_PanelHandles_14D40B3C0->vtbl[0x98 / 8])(g_PanelHandles_14D40B3C0, (*reinterpret_cast<u64**>(self + 0xA0))[0]);
             if (target) {
-                VirtualObj* ip = g_pVGuiPanel_w5f;
+                VirtualObj* ip = g_PanelHandles_14D40B3C0;
                 void** iv = ip->vtbl;
                 u64 vp = reinterpret_cast<u64 (*)(u8*)>(VT(self)[0])(self);
                 reinterpret_cast<void (*)(VirtualObj*, u64, KeyValues*, u64, float)>(iv[0xB8 / 8])(ip, target, kv, vp, 0.0f);
@@ -742,14 +722,14 @@ extern "C" DECOMP_NOINLINE void shared_vfunc_4c8870_w5f(u8* self, KeyValues* kv)
         }
     }
     if (kv) {
-        KV_FreeTree_473210_w5f(kv);
-        g_keySyms_w5f.FreeKV(kv);
+        KV_FreeTree_140473210(kv);
+        g_keySyms_141F105C0.FreeKV(kv);
     }
 }
 
 // @decomp va=0x140481700 size=242 status=cleaned symbol=PanelTree_InsertChild_481700_w5f
 extern "C" DECOMP_NOINLINE void PanelTree_InsertChild_481700_w5f(PanelTree* self, u16 parent, u16 before, u16 child) {
-    Panel_Unlink_480f00_w5f(self, parent, child);
+    Panel_Unlink_140480F00(self, parent, child);
     PanelChildLink* link = &self->children[child];
     link->prev = before;
     if (before == 0xFFFF) {
@@ -774,9 +754,9 @@ extern "C" DECOMP_NOINLINE void PanelTree_InsertChild_481700_w5f(PanelTree* self
 // @decomp va=0x1404db030 size=155 status=cleaned symbol=RichTextCommon__vfunc_283_w5f
 extern "C" DECOMP_NOINLINE const wchar_t* RichTextCommon__vfunc_283_w5f(void*, const char* text, wchar_t* out, u64 outBytes) {
     if (text[0] == '#') {
-        s32 idx = reinterpret_cast<s32 (*)(VirtualObj*, const char*)>(g_pVGuiLocalize_w5f->vtbl[0x78 / 8])(g_pVGuiLocalize_w5f, text + 1);
+        s32 idx = reinterpret_cast<s32 (*)(VirtualObj*, const char*)>(g_Localize_14D40B388->vtbl[0x78 / 8])(g_Localize_14D40B388, text + 1);
         if (idx != -1) {
-            return reinterpret_cast<const wchar_t* (*)(VirtualObj*, s32)>(g_pVGuiLocalize_w5f->vtbl[0xA8 / 8])(g_pVGuiLocalize_w5f, idx);
+            return reinterpret_cast<const wchar_t* (*)(VirtualObj*, s32)>(g_Localize_14D40B388->vtbl[0xA8 / 8])(g_Localize_14D40B388, idx);
         }
     }
     out[0] = 0;
@@ -897,37 +877,38 @@ struct IKeyValuesSystemVL2 {
 };
 
 extern "C" {
-    IKeyValuesSystemVL2 g_KeyValuesSystem_vl2;
-    VirtualObj g_VGuiMsg_vl2;
-    VirtualObj* g_pVGuiInput_vl2;
-    VirtualObj* g_pVGuiPanel_vl2;
-    VirtualObj* g_pVGuiSurface_vl2;
-    void* g_pSymTable_vl2;
-    void* g_vtable_BuildModeDialog_vl2;
-    UtlVecPtrVL2 g_BuildModeDialogs_vl2;
+    extern IKeyValuesSystemVL2 g_KeyValuesSystem_141F105C0;
+    extern VirtualObj g_VGuiMsg_1641E5740;
+    extern VirtualObj* g_pVGuiInput_14D40B3B8;
+    extern VirtualObj* g_pVGuiPanel_14D40B358;
+    extern VirtualObj* g_MaterialSurface_14D410958;
+    extern VirtualObj* g_Surface_14D40B3B0;
+    extern void* g_pSymTable_14D40E7D0;
+    extern void* g_vtable_BuildModeDialog_14136F5F0;
+    extern UtlVecPtrVL2 g_BuildModeDialogs_1641E4F70;
 
-    u16 Hash_472550_vl2(const char*);
-    u16 Hash_472500_vl2(const char*);
-    bool Sym_Cmp_47ff00_vl2(Tree16*, const s32*, const s32*);
-    TreeNode* Sym_Node_481fc0_vl2(Tree16*, u16);
-    void SymTable_Init_47fdc0_vl2();
-    const char* SymTable_String_33d690_vl2(void* tbl, const u16* sym);
-    s32 V_stricmp_466d30_vl2(const char* a, const char* b);
-    void Panel_PostActionSignal_4c4fb0_vl2(void* self, void* kv);
-    void Base_OnKeyCodePressed_4c76a0_vl2(void* self, s32 code);
-    void KeyValues_DeleteThis_473210_vl2(void* kv);
-    void Base_Dtor_4a4cd0_vl2(void* self);
-    void FreeMem_117fcf0_vl2(void* p, size_t sz);
-    void* KeyValues_CtorStr_472dc0_vl2(void* mem, const char* name, const char* key, const char* val);
-    void Input_OnCursorMoved_51d3c0_vl2(void* self, s32 x, s32 y);
-    bool Input_51d8a0_vl2(void* self, void* target);
-    void Bitmap_Load_52a150_vl2(void* self);
+    u16 Hash_140472550(const char*);
+    u16 Hash_140472500(const char*);
+    bool Sym_Cmp_14047FF00(Tree16*, const s32*, const s32*);
+    TreeNode* Sym_Node_140481FC0(Tree16*, u16);
+    void SymTable_Init_14047FDC0();
+    const char* SymbolString_14033D690(void* tbl, const u16* sym);
+    s32 V_stricmp_140466D30(const char* a, const char* b);
+    void Panel_PostActionSignal_1404C4FB0(void* self, void* kv);
+    void Base_OnKeyCodePressed_1404C76A0(void* self, s32 code);
+    void KeyValues_DeleteThis_140473210(void* kv);
+    void Base_Dtor_1404A4CD0(void* self);
+    void FreeMem_14117FCF0(void* p, size_t sz);
+    void* KeyValues_CtorStr_140472DC0(void* mem, const char* name, const char* key, const char* val);
+    void Input_OnCursorMoved_14051D3C0(void* self, s32 x, s32 y);
+    bool Input_14051D8A0(void* self, void* target);
+    void Bitmap_Load_14052A150(void* self);
 }
 
 static FORCEINLINE void KV_Free_vl2(void* kv) {
     if (kv) {
-        KeyValues_DeleteThis_473210_vl2(kv);
-        g_KeyValuesSystem_vl2.FreeKeyValuesMemory(kv);
+        KeyValues_DeleteThis_140473210(kv);
+        g_KeyValuesSystem_141F105C0.FreeKeyValuesMemory(kv);
     }
 }
 
@@ -961,14 +942,14 @@ struct KeyValuesVL2 {
         m_wsValue = nullptr;
         m_pPeer = nullptr;
         s32 hash = -1;
-        s32 sym = g_KeyValuesSystem_vl2.GetSymbolForString(&hash, name, true);
+        s32 sym = g_KeyValuesSystem_141F105C0.GetSymbolForString(&hash, name, true);
         m_iKeyName = (m_iKeyName & 0xFF000000u) | static_cast<u32>(hash & 0x00FFFFFF);
         reinterpret_cast<u8*>(&m_iKeyName)[3] = static_cast<u8>(sym);
         m_iKeyNameCaseSensitive2 = static_cast<int16_t>(sym >> 8);
     }
 
     FORCEINLINE static void* operator new(size_t sz) {
-        return g_KeyValuesSystem_vl2.AllocKeyValuesMemory(static_cast<s32>(sz));
+        return g_KeyValuesSystem_141F105C0.AllocKeyValuesMemory(static_cast<s32>(sz));
     }
 };
 
@@ -988,15 +969,15 @@ struct RadioBtnVL2 {
 };
 
 extern "C" {
-    void FrameSysBtn_4bbbc0_vl2(void* btn);
-    void Shared_GetSettings_4acf90_vl2(void* self, void* kv);
-    const char* KV_GetString_474ae0_vl2(void* kv, const char* name, const char* def);
-    KeyValuesVL2* KV_FindKey_4744e0_vl2(KeyValuesVL2* kv, const char* name, bool create);
-    void KV_SetStringVal_474fd0_vl2(KeyValuesVL2* kv, const char* val);
+    void FrameSysBtn_1404BBBC0(void* btn);
+    void Shared_GetSettings_1404ACF90(void* self, void* kv);
+    const char* KV_GetString_140474AE0(void* kv, const char* name, const char* def);
+    KeyValuesVL2* FindKeyVL_1404744E0(KeyValuesVL2* kv, const char* name, bool create);
+    void KV_SetStringVal_140474FD0(KeyValuesVL2* kv, const char* val);
 }
 
 static FORCEINLINE void KV_SetInt_vl2(KeyValuesVL2* kv, const char* name, s32 v) {
-    KeyValuesVL2* k = KV_FindKey_4744e0_vl2(kv, name, true);
+    KeyValuesVL2* k = FindKeyVL_1404744E0(kv, name, true);
     if (k) {
         k->m_iValue = v;
         k->m_iDataType = 2;
@@ -1012,10 +993,10 @@ static FORCEINLINE u16 Tree16_Find_vl2(Tree16* self, const s32& key) {
     u16 cur = self->root;
     while (cur != invalid) {
         const s32* elem = reinterpret_cast<const s32*>(self->base + static_cast<size_t>(cur) * 0x0C + 8);
-        if (Sym_Cmp_47ff00_vl2(self, &key, elem)) {
-            cur = Sym_Node_481fc0_vl2(self, cur)->left;
-        } else if (Sym_Cmp_47ff00_vl2(self, elem, &key)) {
-            cur = Sym_Node_481fc0_vl2(self, cur)->right;
+        if (Sym_Cmp_14047FF00(self, &key, elem)) {
+            cur = Sym_Node_140481FC0(self, cur)->left;
+        } else if (Sym_Cmp_14047FF00(self, elem, &key)) {
+            cur = Sym_Node_140481FC0(self, cur)->right;
         } else {
             break;
         }
@@ -1047,9 +1028,9 @@ extern "C" DECOMP_NOINLINE u16* sub_140480190_w5f(Tree16* self, u16* out, const 
     }
     self->key38 = str;
     if (self->flag30) {
-        self->len32 = Hash_472550_vl2(str);
+        self->len32 = Hash_140472550(str);
     } else {
-        self->len32 = Hash_472500_vl2(str);
+        self->len32 = Hash_140472500(str);
     }
     s32 dummy = -1;
     *out = Tree16_Find_vl2(self, dummy);
@@ -1068,13 +1049,13 @@ extern "C" DECOMP_NOINLINE void AnimatingImagePanel__vfunc_134_w5f(u8* self) {
     if (!img) {
         return;
     }
-    reinterpret_cast<void (*)(void*, s32, s32, s32, s32)>(g_pVGuiSurface_vl2->vtbl[0x70 / 8])(
-        g_pVGuiSurface_vl2, 255, 255, 255, 255);
+    reinterpret_cast<void (*)(void*, s32, s32, s32, s32)>(g_Surface_14D40B3B0->vtbl[0x70 / 8])(
+        g_Surface_14D40B3B0, 255, 255, 255, 255);
     reinterpret_cast<void (*)(void*, s32, s32)>(VT(img)[0x08 / 8])(img, 0, 0);
     if (self[0x2B2]) {
         s32 ow, oh;
         reinterpret_cast<void (*)(void*, s32&, s32&)>(VT(img)[0x18 / 8])(img, ow, oh);
-        VirtualObj* ip = g_pVGuiPanel_vl2;
+        VirtualObj* ip = g_pVGuiPanel_14D40B358;
         void** ipv = ip->vtbl;
         u64 vp = reinterpret_cast<u64 (*)(void*)>(VT(self)[0])(self);
         s32 pw, ph;
@@ -1096,9 +1077,9 @@ extern "C" DECOMP_NOINLINE bool CFont__IsEqualTo_w5f(
     s32 reqFlags = NormalizeFontFlags_vl2(flags, weight);
     s32 myFlags = NormalizeFontFlags_vl2(self->m_iFlags, self->m_iWeight);
     u16 sym = self->m_Name;
-    SymTable_Init_47fdc0_vl2();
-    const char* myName = SymTable_String_33d690_vl2(g_pSymTable_vl2, &sym);
-    return (V_stricmp_466d30_vl2(name, myName) == 0 &&
+    SymTable_Init_14047FDC0();
+    const char* myName = SymbolString_14033D690(g_pSymTable_14D40E7D0, &sym);
+    return (V_stricmp_140466D30(name, myName) == 0 &&
             self->m_iTall == tall &&
             self->m_iBlur == blur &&
             myFlags == reqFlags);
@@ -1110,7 +1091,7 @@ extern "C" DECOMP_NOINLINE void ColumnButton__vfunc_110_w5f(u8* self, s32 code) 
         return;
     }
     if (code == 0x6D) {
-        Panel_PostActionSignal_4c4fb0_vl2(self, new KeyValuesVL2("OpenColumnChoiceMenu"));
+        Panel_PostActionSignal_1404C4FB0(self, new KeyValuesVL2("OpenColumnChoiceMenu"));
         return;
     }
     if (!reinterpret_cast<bool (*)(void*, s32)>(VT(self)[0x950 / 8])(self, code)) {
@@ -1121,7 +1102,7 @@ extern "C" DECOMP_NOINLINE void ColumnButton__vfunc_110_w5f(u8* self, s32 code) 
     }
     reinterpret_cast<void (*)(void*, bool)>(VT(self)[0x8F0 / 8])(self, true);
     reinterpret_cast<void (*)(void*)>(VT(self)[0x28 / 8])(self);
-    VirtualObj* inp = g_pVGuiInput_vl2;
+    VirtualObj* inp = g_pVGuiInput_14D40B3B8;
     void** inv = inp->vtbl;
     u64 vp = reinterpret_cast<u64 (*)(void*)>(VT(self)[0])(self);
     reinterpret_cast<void (*)(void*, u64)>(inv[0x10 / 8])(inp, vp);
@@ -1133,24 +1114,24 @@ extern "C" DECOMP_NOINLINE void shared_vfunc_49ea60_w5f(u8* self, s32 code) {
         void* helper = reinterpret_cast<void* (*)(void*)>(VT(self)[0x818 / 8])(self);
         void* target = reinterpret_cast<void* (*)(void*)>(VT(helper)[0x20 / 8])(helper);
         if (target &&
-            reinterpret_cast<bool (*)(void*, void*)>(g_pVGuiPanel_vl2->vtbl[0xF8 / 8])(g_pVGuiPanel_vl2, target) &&
-            reinterpret_cast<bool (*)(void*, void*)>(g_pVGuiPanel_vl2->vtbl[0x278 / 8])(g_pVGuiPanel_vl2, target) &&
+            reinterpret_cast<bool (*)(void*, void*)>(g_pVGuiPanel_14D40B358->vtbl[0xF8 / 8])(g_pVGuiPanel_14D40B358, target) &&
+            reinterpret_cast<bool (*)(void*, void*)>(g_pVGuiPanel_14D40B358->vtbl[0x278 / 8])(g_pVGuiPanel_14D40B358, target) &&
             !(self[0x108] & 8)) {
             KeyValuesVL2* kv = new KeyValuesVL2("Hotkey");
             reinterpret_cast<void (*)(void*, void*, KeyValuesVL2*, float)>(VT(self)[0x160 / 8])(
                 self, target, kv, 0.0f);
             return;
         }
-        Base_OnKeyCodePressed_4c76a0_vl2(self, 0x40);
+        Base_OnKeyCodePressed_1404C76A0(self, 0x40);
         return;
     }
-    Base_OnKeyCodePressed_4c76a0_vl2(self, code);
+    Base_OnKeyCodePressed_1404C76A0(self, code);
 }
 
 // @decomp va=0x140490fb0 size=327 status=cleaned symbol=BuildModeDialog__vfunc_37_w5f
 extern "C" DECOMP_NOINLINE void* BuildModeDialog__vfunc_37_w5f(u8* self, u32 flags) {
-    *reinterpret_cast<void**>(self) = &g_vtable_BuildModeDialog_vl2;
-    g_BuildModeDialogs_vl2.FindAndRemove(self);
+    *reinterpret_cast<void**>(self) = &g_vtable_BuildModeDialog_14136F5F0;
+    g_BuildModeDialogs_1641E4F70.FindAndRemove(self);
     u8* sub = *reinterpret_cast<u8**>(self + 0x3F0);
     void* kv = *reinterpret_cast<void**>(sub + 0x20);
     if (kv) {
@@ -1161,23 +1142,23 @@ extern "C" DECOMP_NOINLINE void* BuildModeDialog__vfunc_37_w5f(u8* self, u32 fla
     reinterpret_cast<void (*)(void*)>(VT(p28)[0x798 / 8])(p28);
     KV_Free_vl2(*reinterpret_cast<void**>(self + 0x438));
     KV_Free_vl2(*reinterpret_cast<void**>(self + 0x440));
-    Base_Dtor_4a4cd0_vl2(self);
+    Base_Dtor_1404A4CD0(self);
     if (flags & 1) {
-        FreeMem_117fcf0_vl2(self, 0x578);
+        FreeMem_14117FCF0(self, 0x578);
     }
     return self;
 }
 
 // @decomp va=0x14051faf0 size=345 status=cleaned symbol=CInputWin32__vfunc_87_w5f
 extern "C" DECOMP_NOINLINE bool CInputWin32__vfunc_87_w5f(u8* self, const char* cmd) {
-    void* mem = g_KeyValuesSystem_vl2.AllocKeyValuesMemory(0x50);
-    void* kv = mem ? KeyValues_CtorStr_472dc0_vl2(mem, "CommandEvent", "command", cmd) : nullptr;
+    void* mem = g_KeyValuesSystem_141F105C0.AllocKeyValuesMemory(0x50);
+    void* kv = mem ? KeyValues_CtorStr_140472DC0(mem, "CommandEvent", "command", cmd) : nullptr;
     s32 idx = *reinterpret_cast<s32*>(self + 0x940);
     u8* ctx = (idx == -1) ? (self + 0x368) : (*reinterpret_cast<u8**>(self + 0x948) + static_cast<s64>(idx) * 0x5E0);
-    Input_OnCursorMoved_51d3c0_vl2(self, *reinterpret_cast<s32*>(ctx + 0x538), *reinterpret_cast<s32*>(ctx + 0x53C));
+    Input_OnCursorMoved_14051D3C0(self, *reinterpret_cast<s32*>(ctx + 0x538), *reinterpret_cast<s32*>(ctx + 0x53C));
     void* target = *reinterpret_cast<void**>(ctx + 0x510);
-    reinterpret_cast<void (*)(void*, void*, void*, u64, float)>(g_VGuiMsg_vl2.vtbl[0xB8 / 8])(
-        &g_VGuiMsg_vl2, target, kv, 0, 0.0f);
+    reinterpret_cast<void (*)(void*, void*, void*, u64, float)>(g_VGuiMsg_1641E5740.vtbl[0xB8 / 8])(
+        &g_VGuiMsg_1641E5740, target, kv, 0, 0.0f);
     void* focus = *reinterpret_cast<void**>(ctx + 0x510);
     if (focus) {
         s32 idx2 = *reinterpret_cast<s32*>(self + 0x940);
@@ -1186,14 +1167,14 @@ extern "C" DECOMP_NOINLINE bool CInputWin32__vfunc_87_w5f(u8* self, const char* 
         if (cap && !reinterpret_cast<bool (*)(void*, void*)>(VT(focus)[0x180 / 8])(focus, cap)) {
             goto done;
         }
-        if (!Input_51d8a0_vl2(self, focus)) {
+        if (!Input_14051D8A0(self, focus)) {
             goto done;
         }
     }
-    reinterpret_cast<void (*)(void*, void*)>(g_pVGuiPanel_vl2->vtbl[0x2A0 / 8])(
-        g_pVGuiPanel_vl2, *reinterpret_cast<void**>(ctx + 0x510));
+    reinterpret_cast<void (*)(void*, void*)>(g_MaterialSurface_14D410958->vtbl[0x2A0 / 8])(
+        g_MaterialSurface_14D410958, *reinterpret_cast<void**>(ctx + 0x510));
 done:
-    reinterpret_cast<void (*)(void*)>(g_VGuiMsg_vl2.vtbl[0xC0 / 8])(&g_VGuiMsg_vl2);
+    reinterpret_cast<void (*)(void*)>(g_VGuiMsg_1641E5740.vtbl[0xC0 / 8])(&g_VGuiMsg_1641E5740);
     return true;
 }
 
@@ -1204,15 +1185,15 @@ extern "C" DECOMP_NOINLINE void Bitmap__vfunc_12_w5f(u8* self, float dx, float d
     }
     if (*reinterpret_cast<s32*>(self + 0x08) == -1) {
         *reinterpret_cast<s32*>(self + 0x08) = reinterpret_cast<s32 (*)(void*, bool)>(
-            g_pVGuiSurface_vl2->vtbl[0x1A0 / 8])(g_pVGuiSurface_vl2, false);
+            g_MaterialSurface_14D410958->vtbl[0x1A0 / 8])(g_MaterialSurface_14D410958, false);
     }
     if (!self[0x0C]) {
-        Bitmap_Load_52a150_vl2(self);
+        Bitmap_Load_14052A150(self);
     }
-    reinterpret_cast<void (*)(void*, s32, s32, s32, s32)>(g_pVGuiSurface_vl2->vtbl[0x70 / 8])(
-        g_pVGuiSurface_vl2, self[0x20], self[0x21], self[0x22], self[0x23]);
-    reinterpret_cast<void (*)(void*, s32)>(g_pVGuiSurface_vl2->vtbl[0x158 / 8])(
-        g_pVGuiSurface_vl2, *reinterpret_cast<s32*>(self + 0x08));
+    reinterpret_cast<void (*)(void*, s32, s32, s32, s32)>(g_MaterialSurface_14D410958->vtbl[0x70 / 8])(
+        g_MaterialSurface_14D410958, self[0x20], self[0x21], self[0x22], self[0x23]);
+    reinterpret_cast<void (*)(void*, s32)>(g_MaterialSurface_14D410958->vtbl[0x158 / 8])(
+        g_MaterialSurface_14D410958, *reinterpret_cast<s32*>(self + 0x08));
     s32 w = *reinterpret_cast<s32*>(self + 0x28);
     if (!w) {
         reinterpret_cast<void (*)(void*, s32*, s32*)>(VT(self)[0x18 / 8])(
@@ -1233,7 +1214,7 @@ extern "C" DECOMP_NOINLINE void Bitmap__vfunc_12_w5f(u8* self, float dx, float d
     float rx = c * dx - s * dy;
     float ry = s * dx + c * dy;
     reinterpret_cast<void (*)(void*, s32, s32, s32, s32, float, float)>(
-        g_pVGuiSurface_vl2->vtbl[0x170 / 8])(g_pVGuiSurface_vl2, x0, y0, x1, y1, rx, ry);
+        g_MaterialSurface_14D410958->vtbl[0x170 / 8])(g_MaterialSurface_14D410958, x0, y0, x1, y1, rx, ry);
 }
 
 // @decomp va=0x1404bae00 size=297 status=cleaned symbol=MenuBar__vfunc_129_w5f
@@ -1243,8 +1224,8 @@ extern "C" DECOMP_NOINLINE void MenuBar__vfunc_129_w5f(u8* self, s32 code) {
         for (s32 i = 1; i < *reinterpret_cast<s32*>(self + 0x298); ++i) {
             void* btn = (*reinterpret_cast<void***>(self + 0x280))[i];
             if (reinterpret_cast<bool (*)(void*)>(VT(btn)[0x8D8 / 8])(btn)) {
-                FrameSysBtn_4bbbc0_vl2((*reinterpret_cast<void***>(self + 0x280))[i]);
-                FrameSysBtn_4bbbc0_vl2((*reinterpret_cast<void***>(self + 0x280))[i - 1]);
+                FrameSysBtn_1404BBBC0((*reinterpret_cast<void***>(self + 0x280))[i]);
+                FrameSysBtn_1404BBBC0((*reinterpret_cast<void***>(self + 0x280))[i - 1]);
                 break;
             }
         }
@@ -1253,8 +1234,8 @@ extern "C" DECOMP_NOINLINE void MenuBar__vfunc_129_w5f(u8* self, s32 code) {
         for (s32 i = 0; i < *reinterpret_cast<s32*>(self + 0x298) - 1; ++i) {
             void* btn = (*reinterpret_cast<void***>(self + 0x280))[i];
             if (reinterpret_cast<bool (*)(void*)>(VT(btn)[0x8D8 / 8])(btn)) {
-                FrameSysBtn_4bbbc0_vl2((*reinterpret_cast<void***>(self + 0x280))[i]);
-                FrameSysBtn_4bbbc0_vl2((*reinterpret_cast<void***>(self + 0x280))[i + 1]);
+                FrameSysBtn_1404BBBC0((*reinterpret_cast<void***>(self + 0x280))[i]);
+                FrameSysBtn_1404BBBC0((*reinterpret_cast<void***>(self + 0x280))[i + 1]);
                 break;
             }
         }
@@ -1264,13 +1245,13 @@ extern "C" DECOMP_NOINLINE void MenuBar__vfunc_129_w5f(u8* self, s32 code) {
 
 // @decomp va=0x1404d9730 size=288 status=cleaned symbol=RadioButton__vfunc_96_w5f
 extern "C" DECOMP_NOINLINE void RadioButton__vfunc_96_w5f(u8* self, KeyValuesVL2* out) {
-    Shared_GetSettings_4acf90_vl2(self, out);
+    Shared_GetSettings_1404ACF90(self, out);
     void* cmdKv = *reinterpret_cast<void**>(self + 0x328);
     if (cmdKv) {
-        const char* cmd = KV_GetString_474ae0_vl2(cmdKv, "command", "");
-        KeyValuesVL2* k = KV_FindKey_4744e0_vl2(out, "command", true);
+        const char* cmd = KV_GetString_140474AE0(cmdKv, "command", "");
+        KeyValuesVL2* k = FindKeyVL_1404744E0(out, "command", true);
         if (k) {
-            KV_SetStringVal_474fd0_vl2(k, cmd);
+            KV_SetStringVal_140474FD0(k, cmd);
         }
     }
     KV_SetInt_vl2(out, "default", reinterpret_cast<RadioBtnVL2*>(self)->IsDefault());
@@ -1341,18 +1322,18 @@ struct MsgMap {
 };
 
 extern "C" {
-    extern void* g_convarUnset_w5g;
-    extern void* g_pSymTable_w5g;
-    extern VirtualObj* g_pVGuiPanel_w5g;
-    extern IKeyValuesSystem g_KeyValuesSystem_w5g;
+    extern void* g_convarUnset_141F0A3A0;
+    extern void* g_pSymTable_14D40E7D0;
+    extern VirtualObj* g_pVGuiPanel_14D40B358;
+    extern IKeyValuesSystem g_KeySymbols_141F105C0;
 
     u8* Find_4bf040_impl_w5g(s32 id);
-    void SymTable_Init_47fdc0_w5g();
-    const char* SymTable_String_33d690_w5g(void* tbl, const u16* sym);
-    KeyValues* KeyValues_FindKey_4744e0_w5g(void* kv, const char* name, bool bCreate);
-    void KeyValues_Dtor_473210_w5g(void* kv);
-    void RichText_Grow_1e9c50_w5g(void* vec);
-    void* Panel_FindHandler_4c5f10_w5g(u8* self, void* fn);
+    void SymTable_Init_14047FDC0();
+    const char* SymTable_String_14033D690(void* tbl, const u16* sym);
+    KeyValues* KeyValues_FindKey_1404744E0(void* kv, const char* name, bool bCreate);
+    void KeyValues_Dtor_140473210(void* kv);
+    void RichText_Grow_1401E9C50(void* vec);
+    void* Panel_FindHandler_1404C5F10(u8* self, void* fn);
 }
 
 static DECOMP_NOINLINE u8* Find_4bf040_w5g(void* /*self*/, s32 id) {
@@ -1382,7 +1363,7 @@ using namespace AgW5gVguiLtcg;
 
 // @decomp va=0x14049e0b0 size=72 status=cleaned symbol=CvarToggleCheckButton__vfunc_325_w5g
 extern "C" DECOMP_NOINLINE void CvarToggleCheckButton__vfunc_325_w5g(u8* self) {
-    if (*reinterpret_cast<void**>(self + 0x498) != &g_convarUnset_w5g) {
+    if (*reinterpret_cast<void**>(self + 0x498) != &g_convarUnset_141F0A3A0) {
         bool selected = reinterpret_cast<bool (*)(void*)>(VT(self)[0x8F8 / 8])(self);
         self[0x4A8] = selected;
         VirtualObj* cv = *reinterpret_cast<VirtualObj**>(self + 0x498);
@@ -1397,7 +1378,7 @@ extern "C" DECOMP_NOINLINE void ListPanel__vfunc_279_w5g(u8* self, s32 idx, bool
     }
     ListSlot* mem = *reinterpret_cast<ListSlot**>(self + 0x2F8);
     void* kv = *reinterpret_cast<void**>(mem[idx].data);
-    KeyValues* key = KeyValues_FindKey_4744e0_w5g(kv, "disabled", true);
+    KeyValues* key = KeyValues_FindKey_1404744E0(kv, "disabled", true);
     if (key) {
         key->m_iValue = disabled ? 1 : 0;
         key->m_iDataType = 2;
@@ -1407,7 +1388,7 @@ extern "C" DECOMP_NOINLINE void ListPanel__vfunc_279_w5g(u8* self, s32 idx, bool
 // @decomp va=0x1404c4fb0 size=162 status=cleaned symbol=Panel_PostActionSignal_4c4fb0_w5g
 extern "C" DECOMP_NOINLINE void Panel_PostActionSignal_4c4fb0_w5g(u8* self, void* kv) {
     if (reinterpret_cast<void* (*)(void*)>(VT(self)[0x178 / 8])(self)) {
-        VirtualObj* mgr = g_pVGuiPanel_w5g;
+        VirtualObj* mgr = g_pVGuiPanel_14D40B358;
         void** mgrVt = VT(mgr);
         void* vp = reinterpret_cast<void* (*)(void*)>(VT(self)[0])(self);
         void* target = reinterpret_cast<void* (*)(void*)>(VT(self)[0x178 / 8])(self);
@@ -1415,8 +1396,8 @@ extern "C" DECOMP_NOINLINE void Panel_PostActionSignal_4c4fb0_w5g(u8* self, void
             mgr, target, kv, vp);
     }
     if (kv) {
-        KeyValues_Dtor_473210_w5g(kv);
-        g_KeyValuesSystem_w5g.FreeKeyValuesMemory(kv);
+        KeyValues_Dtor_140473210(kv);
+        g_KeySymbols_141F105C0.FreeKeyValuesMemory(kv);
     }
 }
 
@@ -1428,7 +1409,7 @@ extern "C" DECOMP_NOINLINE void* Panel_FindHandler_4c6040_w5g(u8* self, s32 msg,
         for (s32 i = 0; i < count; ++i) {
             MsgEntry* e = &map->entries[i];
             if (e->msg == msg && e->sub == sub) {
-                void* res = Panel_FindHandler_4c5f10_w5g(self, e->fn);
+                void* res = Panel_FindHandler_1404C5F10(self, e->fn);
                 if (res) {
                     return res;
                 }
@@ -1445,8 +1426,8 @@ extern "C" DECOMP_NOINLINE const char* shared_vfunc_4c6160_w5g(u8* self) {
     u8* entry = Find_4bf040_w5g(self, id);
     if (entry) {
         u16 sym = *reinterpret_cast<u16*>(entry + 4);
-        SymTable_Init_47fdc0_w5g();
-        return SymTable_String_33d690_w5g(g_pSymTable_w5g, &sym);
+        SymTable_Init_14047FDC0();
+        return SymTable_String_14033D690(g_pSymTable_14D40E7D0, &sym);
     }
     return "";
 }
@@ -1457,8 +1438,8 @@ extern "C" DECOMP_NOINLINE const char* shared_vfunc_4c61b0_w5g(u8* self) {
     u8* entry = Find_4bf040_w5g(self, id);
     if (entry) {
         u16 sym = *reinterpret_cast<u16*>(entry + 6);
-        SymTable_Init_47fdc0_w5g();
-        return SymTable_String_33d690_w5g(g_pSymTable_w5g, &sym);
+        SymTable_Init_14047FDC0();
+        return SymTable_String_14033D690(g_pSymTable_14D40E7D0, &sym);
     }
     return nullptr;
 }
@@ -1470,7 +1451,7 @@ extern "C" DECOMP_NOINLINE void RichTextCommon__vfunc_299_w5g(u8* self) {
     s32 sz = *reinterpret_cast<s32*>(vec + 0x18);
     s64 need = static_cast<s64>(sz + 1) - *reinterpret_cast<s64*>(vec + 8);
     if (need > 0) {
-        RichText_Grow_1e9c50_w5g(vec);
+        RichText_Grow_1401E9C50(vec);
     }
     *reinterpret_cast<s32*>(vec + 0x18) += 1;
     s32* data = *reinterpret_cast<s32**>(vec);

@@ -13,6 +13,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import check_data_refs
+import audit_linked_refs
 import export_dashboard_data
 import pefile
 import verify_match as vm
@@ -28,7 +29,7 @@ from find_shared_blocks import choose_sources, coverage, shape
 from phase2_checkpoint import check_all_references, check_merges, check_new_references, sdk_delta
 from phase2_metrics import hint_usage, source_delta
 from registration_arrays import RegistrationArray, load_arrays
-from static_guards import RUNTIME_TARGETS, guard_targets, load_guards
+from static_guards import RUNTIME_TARGETS, guard_targets, linked_guard_targets, load_guards
 from script_cleanup import BindingAudit, REGISTRATIONS, relocate_cleanup, static_bindings
 from ida_hint import validate_target
 from wip_dashboard import cache_keys
@@ -793,6 +794,61 @@ class MatchingTools(unittest.TestCase):
         result = vm.compare_bytes(body, body[:-1] + b"X", body)
         self.assertFalse(result["exact"])
         self.assertEqual(result["match_pct"], 99.99)
+
+    def test_moving_link_targets(self):
+        old = {"block": 0x1000, "neighbor": 0x11000}
+        new = {"block": 0x11000, "neighbor": 0x1000}
+        movement = audit_linked_refs.movement_index(old, new)
+        # The same large addend crosses a symbol boundary in the first image.
+        a, b = old["block"] + 0x18000, new["block"] + 0x18000
+        self.assertEqual(movement[b - a], "block")
+        with self.assertRaises(ValueError):
+            audit_linked_refs.movement_index(old, old)
+        with self.assertRaisesRegex(ValueError, "Ambiguous movement"):
+            audit_linked_refs.movement_index(old, {k: v + 16 for k, v in old.items()})
+        validate = audit_linked_refs.validate
+        rows = [("state", 0x140001000, "read"), ("state", 0x140001001, "write")]
+        with self.assertRaises(ValueError):
+            validate(rows, {})
+        with self.assertRaises(ValueError):
+            validate(rows, {"state": 0x140001000})
+        self.assertEqual(validate(rows[:1], {"state": 0x140001000})[0], 1)
+        self.assertEqual(validate(rows[:1], {})[0], 0)
+
+    def test_private_caller_chain(self):
+        ds = [dict(symbol="outer"), dict(symbol="inner", caller="outer")]
+        private = {"outer": (16, "?outer"), "inner": (32, "?inner")}
+        refs = {"root": {private["outer"]}, "outer": {private["inner"]}}
+        vm.check_private_callers(ds, private, {"root"}, refs)
+        with self.assertRaises(ValueError):
+            vm.check_private_callers(ds, private, {"root"}, {"outer": refs["outer"]})
+        ds[0]["caller"] = "inner"
+        with self.assertRaises(ValueError):
+            vm.check_private_callers(ds, private, {"root"}, dict(refs, inner=refs["root"]))
+
+    def test_linked_tree_guard(self):
+        self.path.write_text((vm.ROOT / "src/engine/engine_name_tree.cpp").read_text())
+        self.assertEqual(self.tool("verify_match.py", "--check-only").returncode, 0)
+        self.assertEqual(self.tool("audit_relocs.py", "--compile", "--strict").returncode, 0)
+        obj = audit_object_path(self.path, vm.ROOT / "src", vm.ROOT / "build/obj")
+        dll, link_map = obj.with_suffix(".ltcg.dll"), obj.with_suffix(".ltcg.map")
+        ds = vm.parse_directives(self.path)[3]
+        name = "TreeLinks_14026E7C0"
+        va = 0x14026E7C0
+        body = vm.parse_ltcg_dll(dll, link_map, ds)[name]
+        with pefile.PE(str(vm.ROOT / vm.load_config()["binary_path"]), fast_load=True) as target:
+            code = target.get_data(va - target.OPTIONAL_HEADER.ImageBase, len(body["bytes"]))
+        with pefile.PE(str(dll), fast_load=True) as image:
+            def check(data, guard):
+                return linked_guard_targets(va, data, code, [guard], link_map, name, image)
+            self.assertEqual(list(check(body, 0x16992CFFC).values()), [0x16992CFFC])
+            with self.assertRaises(ValueError):
+                check(body, 0x16992CFF8)
+            damaged = bytearray(body["bytes"])
+            offset = next(r["offset"] for r in body["relocs"] if r["target"].startswith("?$TSS"))
+            damaged[offset] ^= 1
+            with self.assertRaises(ValueError):
+                check(dict(body, bytes=damaged), 0x16992CFFC)
 
     def test_private_cpp_calls(self):
         source = (vm.ROOT / "src/game/client/client_record_sort.cpp").read_text()

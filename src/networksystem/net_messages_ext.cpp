@@ -800,7 +800,7 @@ extern "C" void* g_Auto2_Fn2(void*, void*);
 extern "C" void* g_Auto2_Fn2U(void*, uint32);
 extern "C" void* g_Auto2_Fn3(void*, void*, void*);
 extern "C" void* g_Auto2_Fn3U(uint32, void*, void*);
-extern "C" __declspec(dllimport) void __stdcall g_Auto2_ImpFn1(uint32);
+extern "C" void (*g_NotifyValue_14C119A98)(uint32);
 extern "C" char g_Auto2_Str[16];
 extern "C" int32 g_Auto2_Int;
 extern "C" uint8 g_Auto2_Byte;
@@ -855,13 +855,13 @@ extern "C" DECOMP_NOINLINE int32 Auto2_net_1402ee260(int32 a, int32 b)
 // @decomp va=0x1402f3860 symbol=Auto2_net_1402f3860 status=cleaned name=sub_1402f3860 subsys=network
 extern "C" DECOMP_NOINLINE void Auto2_net_1402f3860(const uint8* self)
 {
-    g_Auto2_ImpFn1(*reinterpret_cast<const uint32*>(self + 0x28));
+    g_NotifyValue_14C119A98(*reinterpret_cast<const uint32*>(self + 0x28));
 }
 
 // @decomp va=0x1402f39b0 symbol=Auto2_net_1402f39b0 status=cleaned name=sub_1402f39b0 subsys=network
 extern "C" DECOMP_NOINLINE void Auto2_net_1402f39b0(const uint8* self)
 {
-    g_Auto2_ImpFn1(*reinterpret_cast<const uint32*>(self + 0x40));
+    g_NotifyValue_14C119A98(*reinterpret_cast<const uint32*>(self + 0x40));
 }
 
 // @decomp va=0x1402fc420 symbol=Auto2_net_1402fc420 status=cleaned name=sub_1402fc420 subsys=network

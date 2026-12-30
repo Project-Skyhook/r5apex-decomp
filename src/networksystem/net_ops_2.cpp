@@ -248,8 +248,8 @@ struct SyncSlotTable
 
 extern SyncSlotTable g_SyncSlots; // 0x14c01bb80
 extern "C" void __fastcall SyncSlot_Prepare_1402FD9A0(u16 idx, u8 flag); // 0x1402fd9a0
-extern "C" __declspec(dllimport) u32 __stdcall SyncSlot_Query(u16 idx, u8 flag); // 0x14c119af8
-extern "C" __declspec(dllimport) void __stdcall SyncSlot_Apply(void* handle, u32 cmd, u32 val); // 0x14c119b00
+extern "C" u32 (*g_QuerySlot_14C119AF8)(u16 idx, u8 flag); // 0x14c119af8
+extern "C" void (*g_ApplySlot_14C119B00)(void* handle, u32 cmd, u32 val); // 0x14c119b00
 
 extern "C" void RefreshSurfaceSizes_1402FDF80();
 extern "C" void FinishUIStage_1402FDA10(u16);
@@ -263,8 +263,8 @@ extern "C" DECOMP_NOINLINE void Net_SyncSlotFull(u16 idx, u8 flag)
     RefreshSurfaceSizes_1402FDF80();
     if (item->count != 0)
     {
-        u32 val = SyncSlot_Query(idx, flag);
-        SyncSlot_Apply(g_SyncSlots.handles[idx], 11, val);
+        u32 val = g_QuerySlot_14C119AF8(idx, flag);
+        g_ApplySlot_14C119B00(g_SyncSlots.handles[idx], 11, val);
         const StageItem* data = item->Items();
         ProcessStageRange_1402FDB60(idx, data, 0, item->count);
     }
@@ -278,8 +278,8 @@ extern "C" DECOMP_NOINLINE void Net_SyncSlot(u16 idx, u8 flag)
     SyncSlotItem* item = g_SyncSlots.items[flag & 1][idx];
     if (item->count != 0)
     {
-        u32 val = SyncSlot_Query(idx, flag);
-        SyncSlot_Apply(g_SyncSlots.handles[idx], 11, val);
+        u32 val = g_QuerySlot_14C119AF8(idx, flag);
+        g_ApplySlot_14C119B00(g_SyncSlots.handles[idx], 11, val);
     }
 }
 
@@ -936,7 +936,7 @@ struct CRegistryObj
 };
 
 extern char g_RegStrBuf[0x200];
-extern "C" __declspec(dllimport) s32 __stdcall RegQueryValueExA_Imp(void* hkey, const char* name, void* reserved, u32* type, char* data, u32* cbData);
+extern "C" __declspec(dllimport) s32 __stdcall RegQueryValueExA(void* hkey, const char* name, void* reserved, u32* type, char* data, u32* cbData);
 
 // @decomp va=0x140336600 symbol=CRegistry_ReadString status=cleaned name=CRegistry::ReadString subsys=network
 extern "C" DECOMP_NOINLINE const char* __fastcall CRegistry_ReadString(CRegistryObj* self, const char* keyName, const char* defaultVal)
@@ -946,7 +946,7 @@ extern "C" DECOMP_NOINLINE const char* __fastcall CRegistry_ReadString(CRegistry
     if (!self->valid)
         return defaultVal;
     u32 type;
-    if (RegQueryValueExA_Imp(self->hkey, keyName, nullptr, &type, g_RegStrBuf, &cbData) != 0)
+    if (RegQueryValueExA(self->hkey, keyName, nullptr, &type, g_RegStrBuf, &cbData) != 0)
         return defaultVal;
     if (type != 1)
         return defaultVal;

@@ -226,6 +226,30 @@ struct Candidate
 extern "C" unsigned g_Active_14B37BD20;
 extern "C" Source g_Sources_16073A2C0[];
 
+static FORCEINLINE void InsertCandidate(Candidate* candidates, unsigned& count, unsigned index, float d)
+{
+    candidates[count].index = index;
+    candidates[count].distance = d;
+    if (count < 4)
+    {
+        ++count;
+        return;
+    }
+    for (size_t i = 1; i < 5; ++i)
+    {
+        if (candidates[i].distance >= candidates[i - 1].distance)
+            continue;
+        Candidate item = candidates[i];
+        size_t j = i;
+        do
+        {
+            candidates[j] = candidates[j - 1];
+            --j;
+        } while (j && candidates[j - 1].distance > item.distance);
+        candidates[j] = item;
+    }
+}
+
 // @decomp va=0x1402434e0 symbol=SelectNearest_1402434E0 status=cleaned name=sub_1402434e0 subsys=engine_core
 extern "C" void SelectNearest_1402434E0(const Vector* origin, float radius, Result* result, unsigned required, unsigned excluded)
 {
@@ -247,26 +271,33 @@ extern "C" void SelectNearest_1402434E0(const Vector* origin, float radius, Resu
         float range = radius + source.radius;
         if (d > range * range)
             continue;
-        candidates[count].index = index;
-        candidates[count].distance = d;
-        if (count < 4)
-        {
-            ++count;
+        InsertCandidate(candidates, count, index, d);
+    }
+    unsigned packed = 0;
+    for (unsigned i = 0; i < count; ++i)
+        packed = (packed << 8) | candidates[i].index | 0x80;
+    result->packed = packed;
+}
+
+// @decomp va=0x140201630 symbol=SelectContainingSources_140201630 status=cleaned subsys=engine_core
+extern "C" void SelectContainingSources_140201630(const Vector* origin, Result* result)
+{
+    Candidate candidates[5];
+    unsigned count = 0;
+    unsigned mask = g_Active_14B37BD20;
+    while (mask)
+    {
+        unsigned long index;
+        _BitScanForward(&index, mask);
+        mask &= ~(1u << index);
+        float dx = g_Sources_16073A2C0[int(index)].center.x - origin->x;
+        float dy = g_Sources_16073A2C0[int(index)].center.y - origin->y;
+        float dz = g_Sources_16073A2C0[int(index)].center.z - origin->z;
+        float d = dx * dx + dy * dy + dz * dz;
+        float range = g_Sources_16073A2C0[int(index)].radius;
+        if (d > range * range)
             continue;
-        }
-        for (size_t i = 1; i < 5; ++i)
-        {
-            if (candidates[i].distance >= candidates[i - 1].distance)
-                continue;
-            Candidate item = candidates[i];
-            size_t j = i;
-            do
-            {
-                candidates[j] = candidates[j - 1];
-                --j;
-            } while (j && candidates[j - 1].distance > item.distance);
-            candidates[j] = item;
-        }
+        InsertCandidate(candidates, count, index, d);
     }
     unsigned packed = 0;
     for (unsigned i = 0; i < count; ++i)

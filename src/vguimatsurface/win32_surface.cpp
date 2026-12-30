@@ -430,7 +430,7 @@ extern void CWin32Surface_ShowPopupWindow(CWin32Surface* self, IVPanelW32* panel
 extern char* strncpy_w32(char* dst, const char* src, size_t count);
 extern int MonitorEnumProcW32(void* hMonitor, void* hdcMonitor, RectW32* lprcMonitor, intp dwData);
 
-__declspec(dllimport) int __stdcall BringWindowToTop(void* hwnd);
+__declspec(dllimport) int __stdcall SetForegroundWindow(void* hwnd);
 __declspec(dllimport) u32 __stdcall SetDCBrushColor(void* hdc, u32 color);
 __declspec(dllimport) u32 __stdcall GetDCBrushColor(void* hdc);
 __declspec(dllimport) u32 __stdcall SetTextColor(void* hdc, u32 color);
@@ -570,7 +570,7 @@ extern "C" DECOMP_NOINLINE void CWin32Surface_BringToFront(vgui::CWin32Surface* 
     if (!panel)
         return;
     if (panel->Plat())
-        vgui::BringWindowToTop(panel->Plat()->hwnd);
+        vgui::SetForegroundWindow(panel->Plat()->hwnd);
 }
 
 // @decomp va=0x140517210 symbol=CWin32Surface_IsMinimized status=cleaned name=CWin32Surface::IsMinimized subsys=vgui_and_input

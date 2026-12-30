@@ -198,3 +198,39 @@ extern "C" DECOMP_NOINLINE void VisitDebugEntities_140CFEA30(const Command& args
     {
     }
 }
+
+namespace
+{
+using EntityCallback = void (*)(void*);
+
+extern "C" void ForEachDebugEntity_140D78150(EntityCallback);
+extern "C" void ApplyEntityCommand_140D788B0(const Command&, EntityCallback);
+extern "C" void ShowDebugOverlays_140D78220(void*);
+extern "C" void EmptyCallback_1401B3280(void*);
+extern "C" void DescribeEntity_140D78740(void*);
+extern "C" void Entity_TogglePhysFlag8000_140D78850(void*);
+}
+
+// @decomp va=0x140d78230 symbol=ShowEntityOverlays_140D78230 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void ShowEntityOverlays_140D78230()
+{
+    ForEachDebugEntity_140D78150(ShowDebugOverlays_140D78220);
+}
+
+// @decomp va=0x140d78240 symbol=VisitDebugEntities_140D78240 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void VisitDebugEntities_140D78240()
+{
+    ForEachDebugEntity_140D78150(EmptyCallback_1401B3280);
+}
+
+// @decomp va=0x140d78d20 symbol=DescribeEntityCommand_140D78D20 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void DescribeEntityCommand_140D78D20(const Command& args)
+{
+    ApplyEntityCommand_140D788B0(args, DescribeEntity_140D78740);
+}
+
+// @decomp va=0x140d78d30 symbol=ToggleEntityPhysicsCommand_140D78D30 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void ToggleEntityPhysicsCommand_140D78D30(const Command& args)
+{
+    ApplyEntityCommand_140D788B0(args, Entity_TogglePhysFlag8000_140D78850);
+}

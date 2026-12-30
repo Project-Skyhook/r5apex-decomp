@@ -2293,7 +2293,7 @@ extern "C" u16* T5_9015C0(T5_TreeNode* nodes, u16 idx);
 extern "C" __declspec(dllimport) s32 T5_CoCreate(void* clsid, void* unk, u32 ctx, void* iid, void** out);
 extern "C" void T5_91D210(const char* s);
 extern "C" void T5_11BD6D0(char* dst, const char* src, s64 cap);
-extern "C" __declspec(dllimport) u32 T5_GetCurrentThreadId(void);
+extern "C" __declspec(dllimport) u32 GetCurrentThreadId(void);
 extern "C" void T5_109AED0(void* v, void* obj, T5_SQObj* out);
 extern "C" void T5_10833A0(void* v, const char* fmt, const char* exp, const char* got);
 extern "C" void T5_1061A50(T5_VM* v, const char* s, s32 len);
@@ -2378,7 +2378,7 @@ extern "C" DECOMP_NOINLINE void T5_923A40(void)
     typedef void (__fastcall* VoidFn)(void*, s32, s32);
     if (T5_752AB0())
         return;
-    if (T5_GetCurrentThreadId() != g_nT5_MainThreadId)
+    if (GetCurrentThreadId() != g_nT5_MainThreadId)
         return;
     if (!g_pT5_InputA)
         return;
@@ -2564,8 +2564,8 @@ extern const char g_szT10_Empty[];
 
 extern "C" __declspec(dllimport) void T10_EnterCS(void* cs);
 extern "C" __declspec(dllimport) void T10_LeaveCS(void* cs);
-extern "C" __declspec(dllimport) void T10_Lock(void* l);
-extern "C" __declspec(dllimport) void T10_Unlock(void* l);
+extern "C" __declspec(dllimport) void EnterCriticalSection(void* l);
+extern "C" __declspec(dllimport) void LeaveCriticalSection(void* l);
 extern "C" __declspec(dllimport) s32 T10_CoCreate(void* c, void* u, u32 ctx, void* iid, void** out);
 extern "C" __declspec(dllimport) u32 T10_GetCurrentThreadId(void);
 extern "C" bool T10_8CACE0(T10_VM* v, s32 idx, u16* out);
@@ -2629,9 +2629,9 @@ extern "C" DECOMP_NOINLINE bool T10_8590B0(void* unused, const char* cls, const 
 // @decomp va=0x1407ab0b0 symbol=T10_7AB0B0 status=cleaned name=sub_1407ab0b0 subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 T10_7AB0B0(T10_VM* v)
 {
-    T10_Lock(g_T10_Lock_7AB);
+    EnterCriticalSection(g_T10_Lock_7AB);
     const char* s = T10_465100();
-    T10_Unlock(g_T10_Lock_7AB);
+    LeaveCriticalSection(g_T10_Lock_7AB);
     T10_1061A50(v, s, -1);
     T10_Shared* sh = v->m_pShared;
     if (!sh->m_nError)

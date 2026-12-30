@@ -2447,7 +2447,7 @@ extern "C" {
     void* KeyValues_FindKey(void* kv, const char* key, bool create);              // 0x1404744e0
     u32 strtoul_11ade6c(const char* s, char** end, s32 radix);                    // 0x1411ade6c
     void EngineClient_SetCmd(void* dst, bool flag, const char* empty, u32 val);   // 0x1403338c0
-    __declspec(dllimport) s32 CloseFileHandle(void* h);                           // 0x141296928
+    __declspec(dllimport) s32 CloseHandle(void* h);                           // 0x141296928
 }
 
 extern s32 g_ObjA_Enabled;            // 0x141860638
@@ -2791,7 +2791,7 @@ extern "C" DECOMP_NOINLINE void AsyncObj_Close(AsyncObj1f1660* self)
     if (self->callback && (self->state == 1 || self->state == 3))
         self->callback(self->code, self->data);
     HandleSlot1f1660* s = self->slot;
-    CloseFileHandle(s->handle);
+    CloseHandle(s->handle);
     s->handle = (void*)-1;
     s->valid = 0;
     self->state = 0;

@@ -1179,9 +1179,9 @@ const char* strchr(const char* s, s32 c);
 const char* strstr(const char* a, const char* b);
 char* strncpy(char* dst, const char* src, u64 n);
 void StdStr_AssignSim5(void* pStr, const char* pszSrc, u64 nLen);
-__declspec(dllimport) void* FindWindowASim5(void* a, const char* b);
-__declspec(dllimport) void SetForegroundWindowSim5(void* h);
-__declspec(dllimport) void SleepSim5(u32 ms);
+__declspec(dllimport) void* FindWindowA(const char* a, const char* b);
+__declspec(dllimport) int SetForegroundWindow(void* h);
+__declspec(dllimport) void Sleep(u32 ms);
 void SQDbg_ProcessLoopSim5(void* self);
 f64 strtod(const char* s, char** end);
 s32 strtol(const char* s, char** end, s32 base);
@@ -1234,9 +1234,9 @@ extern "C" void SQDbg_BreakLoop(u8* self) {
         pfn(1);
     }
     *(u32*)(self + 0xa28) = 4;
-    void* hWnd = FindWindowASim5(0, g_szDbgWinNameSim5);
+    void* hWnd = FindWindowA(0, g_szDbgWinNameSim5);
     if (hWnd) {
-        SetForegroundWindowSim5(hWnd);
+        SetForegroundWindow(hWnd);
     }
     while (*(u32*)(self + 0xa28) == 4) {
         if (self[0xa78] != 0) {
@@ -1244,7 +1244,7 @@ extern "C" void SQDbg_BreakLoop(u8* self) {
         } else {
             *(u32*)(self + 0xa28) = 0;
         }
-        SleepSim5(10);
+        Sleep(10);
     }
     CbFn pfn2 = *(CbFn*)(*(u8**)(*(u8**)(self + 0xa10) + 0x60) + 0x43a8);
     if (pfn2) {

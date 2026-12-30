@@ -24,7 +24,7 @@ extern "C" __declspec(dllimport) int CloseHandle(void* hObject);
 extern "C" __declspec(dllimport) uint32 WaitForSingleObject(void* hHandle, uint32 dwMilliseconds);
 extern "C" __declspec(dllimport) void EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void* cs);
-extern "C" __declspec(dllimport) int CreateDirectoryA(const char* lpPathName);
+extern "C" __declspec(dllimport) int FindClose(void* search);
 extern "C" __declspec(dllimport) void VariantInit(void* pvarg);
 
 #define VPAD4(n) virtual void vp_##n##_0()=0; virtual void vp_##n##_1()=0; virtual void vp_##n##_2()=0; virtual void vp_##n##_3()=0;
@@ -582,9 +582,9 @@ extern "C" DECOMP_NOINLINE void CBaseFileSystem_vfunc_74(FsPathTableObj* self, i
 }
 
 // @decomp va=0x14038e400 symbol=CFileSystem_Stdio_vfunc_125 status=cleaned name=CFileSystem_Stdio::vfunc_125 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE bool CFileSystem_Stdio_vfunc_125(void* self, const char* path)
+extern "C" DECOMP_NOINLINE bool CFileSystem_Stdio_vfunc_125(void* self, void* search)
 {
-    return CreateDirectoryA(path) != 0;
+    return FindClose(search) != 0;
 }
 
 // @decomp va=0x1403a5da0 symbol=CLocalize_vfunc_20 status=cleaned name=CLocalize::vfunc_20 subsys=files_and_rpak

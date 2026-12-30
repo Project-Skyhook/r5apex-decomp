@@ -69,7 +69,7 @@ struct EngineSubObject
 
 extern "C" {
 extern void EngineSubObject_ReleaseInterface(void* p);
-extern void __declspec(dllimport) __stdcall DeleteCriticalSection_Lock(void* pLock);
+extern void __declspec(dllimport) __stdcall DeleteCriticalSection(void* pLock);
 extern void EngineSubObject_DestroySub20(void* p);
 extern void* g_vtable_SubBase08;
 extern void* g_vtable_SubBase08Alt;
@@ -87,7 +87,7 @@ void EngineSubObject_Dtor(EngineSubObject* self)
         EngineSubObject_ReleaseInterface(&self->m_pVtable08);
         self->m_wFlags86 |= 1;
     }
-    DeleteCriticalSection_Lock(self->m_Lock88);
+    DeleteCriticalSection(self->m_Lock88);
     self->m_pVtable08 = &g_vtable_SubBase08Alt;
     EngineSubObject_DestroySub20(self->m_Sub20);
     self->m_pVtable00 = &g_vtable_SubBase00;
@@ -123,7 +123,7 @@ struct CSOAContainer
 };
 
 extern "C" {
-extern void __declspec(dllimport) __stdcall DeleteCriticalSection_Ent(void* pLock);
+extern void __declspec(dllimport) __stdcall DeleteCriticalSection(void* pLock);
 extern u8            g_EntitlementsLock[0x28];
 extern CUtlVectorRaw g_EntVec1;
 extern CUtlVectorRaw g_EntVec2;
@@ -137,7 +137,7 @@ extern CUtlVectorRaw g_EntVec7;
 // @decomp va=0x14022f210 symbol=Entitlements_Destroy status=cleaned name=Entitlements_Destroy subsys=network
 void Entitlements_Destroy()
 {
-    DeleteCriticalSection_Ent(g_EntitlementsLock);
+    DeleteCriticalSection(g_EntitlementsLock);
     g_EntVec1.ClearAndPurge();
     g_EntVec2.ClearAndPurge();
     g_EntVec3.ClearAndPurge();

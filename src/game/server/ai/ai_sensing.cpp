@@ -3846,7 +3846,7 @@ extern "C"
     extern void AI_BaseNPCCtor_B10(u8* pThis);
     extern void AI_FlyerSubCtor_B10(u8* pSub);
     extern void AI_FollowBehavCtor_B10(u8* pSub);
-    extern __declspec(dllimport) void __stdcall AI_InitCritSecSpin_B10(void* pCs, u32 nSpin);
+    extern __declspec(dllimport) int __stdcall InitializeCriticalSectionAndSpinCount(void* pCs, u32 nSpin);
     extern void* g_AIFlyerVt0_B10[];
     extern void* g_AIFlyerVt1_B10[];
     extern void* g_AIFlyerVt2_B10[];
@@ -3883,7 +3883,7 @@ extern "C" DECOMP_NOINLINE u8* CAI_BaseCombatant_Ctor_B10(u8* pThis)
     *(void* volatile*)(pThis) = g_AICombatVt0_B10;
     *(void* volatile*)(pThis + 0x5960) = g_AICombatVt1_B10;
     *(void* volatile*)(pThis + 0x5968) = g_AICombatVt2_B10;
-    AI_InitCritSecSpin_B10(pThis + 0x6680, 0xFA0u);
+    InitializeCriticalSectionAndSpinCount(pThis + 0x6680, 0xFA0u);
     *(volatile u32*)(pThis + 0x66CC) = 0xFFFFFFFFu;
     *(volatile u64*)(pThis + 0x66D0) = 0;
     *(volatile u64*)(pThis + 0x66D8) = 0;

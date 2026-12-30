@@ -265,7 +265,7 @@ f32 Miles_EmitSoundExceptPlayerUnpred(CBaseEntityMiles* pEnt, CBaseEntityMiles* 
 s32 C_isdigit(s32 ch);
 __declspec(noreturn) void SQLexer_ThrowError(SQLexerReader* pLex, const char* pszMsg);
 void SQDbgServer_Dtor(void* pDbg);
-void __declspec(dllimport) WSACleanup_Import();
+int __declspec(dllimport) WSACleanup();
 void SmartAmmo_SetFractionEntry(void* pWeapon, void* pTarget, f32 flLockTime);
 s32 SmartAmmo_FindFractionEntry(void* pWeapon, void* pTarget);
 f32 Math_RemapValClamped(f32 flVal, f32 flA, f32 flB, f32 flC, f32 flD);
@@ -502,7 +502,7 @@ extern "C" DECOMP_NOINLINE void CSquirrelVM_DestroyDebugger(CSquirrelVMEx* self)
         self->m_bFieldC0 = 0;
         SQDbgServer_Dtor(pDbg);
         Mem_FreeSized(pDbg, 0x1318);
-        WSACleanup_Import();
+        WSACleanup();
         self->m_pDbgServer = nullptr;
         self->m_pVM->m_pShared->m_pDebugger = nullptr;
     }

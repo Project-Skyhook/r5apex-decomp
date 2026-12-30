@@ -2547,7 +2547,7 @@ struct IKVSys_vc {
 };
 
 extern "C" {
-    __declspec(dllimport) unsigned long GetNearestColor(void*, unsigned long);
+    __declspec(dllimport) unsigned long SetBkColor(void*, unsigned long);
     void UtlVecInt_Ensure_317430_vc(UtlVecInt_vc* vec, s64 count);
     void UtlVecInt_Grow_1e9c50_vc(UtlVecInt_vc* vec, s64 count);
     bool Check_4c5740_vc(void* vp);
@@ -2605,7 +2605,7 @@ extern "C" DECOMP_NOINLINE unsigned long CWin32Surface__vfunc_14_vc(Win32Surface
         (static_cast<unsigned long>(static_cast<u8>(b)) << 16)
     );
     ContextSource_vc* src = surface->contextSource;
-    return GetNearestColor(src->vtbl->GetContext(src)->device, color);
+    return SetBkColor(src->vtbl->GetContext(src)->device, color);
 }
 
 // @decomp va=0x1405087e0 size=157 status=cleaned symbol=CVGuiTree__vfunc_261_vc

@@ -635,7 +635,7 @@ extern "C" void SQC_PushBool(SQC_VM* v, u32 val);
 extern "C" void SQC_Call1055BF0(void* a1, void* a2, SQC_Object* args, int nArgs);
 extern "C" SQC_VObj* SQC_GetEntity(SQC_VM* v, SQC_Object* slot, void* pTypeInfo);
 extern "C" __declspec(dllimport) int SQC_GetCurThreadSlot(void);
-extern "C" __declspec(dllimport) bool SQC_CheckEntFlag(void* pEnt);
+extern "C" bool (*g_CheckEntityFlag_14D410A80)(void* pEnt);
 
 extern void* g_pSQCEntTypeInfo;
 extern SQC_VObj* g_pSQCEngine;
@@ -750,7 +750,7 @@ extern "C" DECOMP_NOINLINE int SQN_7A9C80(SQC_VM* v)
 // @decomp va=0x1407af8d0 symbol=SQN_7AF8D0 status=cleaned name=sub_1407af8d0 subsys=client_entities
 extern "C" DECOMP_NOINLINE int SQN_7AF8D0(SQC_VM* v)
 {
-    bool bVal = SQC_CheckEntFlag((u8*)v->_stackbase[1]._u64 + 0x40);
+    bool bVal = g_CheckEntityFlag_14D410A80((u8*)v->_stackbase[1]._u64 + 0x40);
     SQC_PushBool(v, bVal ? 1 : 0);
     return SQC_Finish(v, 1);
 }

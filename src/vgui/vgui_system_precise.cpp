@@ -308,13 +308,13 @@ extern "C"
     extern IInput g_Input_w8sys;
     extern u8* g_pFileSystem_w8sys;
 
-    __declspec(dllimport) void* w8sys_GetDesktopWindow();
-    __declspec(dllimport) int w8sys_OpenClipboard(void* hWnd);
-    __declspec(dllimport) void* w8sys_GetClipboardData(unsigned int uFormat);
-    __declspec(dllimport) s64 w8sys_GlobalSize(void* hMem);
-    __declspec(dllimport) void* w8sys_GlobalLock(void* hMem);
-    __declspec(dllimport) int w8sys_GlobalUnlock(void* hMem);
-    __declspec(dllimport) int w8sys_CloseClipboard();
+    __declspec(dllimport) void* GetDesktopWindow();
+    __declspec(dllimport) int OpenClipboard(void* hWnd);
+    __declspec(dllimport) void* GetClipboardData(unsigned int uFormat);
+    __declspec(dllimport) s64 GlobalSize(void* hMem);
+    __declspec(dllimport) void* GlobalLock(void* hMem);
+    __declspec(dllimport) int GlobalUnlock(void* hMem);
+    __declspec(dllimport) int CloseClipboard();
     __declspec(dllimport) int w8sys_GetDiskFreeSpaceExA(const char* dir, u64* freeBytesAvail, u64* totalBytes, u64* totalFree);
     char* w8sys_strstr(char* haystack, const char* needle);
     const char* w8sys_strstr_c(const char* haystack, const char* needle);
@@ -344,27 +344,27 @@ extern "C" DECOMP_NOINLINE s64 W8_CSystem_GetClipboardTextW(CSystem* self, s64 o
     s64 count = 0;
     if (buf && bufLen > 0)
     {
-        if (w8sys_OpenClipboard(w8sys_GetDesktopWindow()))
+        if (OpenClipboard(GetDesktopWindow()))
         {
-            void* hMem = w8sys_GetClipboardData(13);
+            void* hMem = GetClipboardData(13);
             if (hMem)
             {
-                s64 avail = w8sys_GlobalSize(hMem) - offset;
+                s64 avail = GlobalSize(hMem) - offset;
                 if (avail > 0)
                 {
                     if (bufLen < avail)
                         avail = bufLen;
-                    void* ptr = w8sys_GlobalLock(hMem);
+                    void* ptr = GlobalLock(hMem);
                     if (ptr)
                     {
                         w8sys_memcpy(buf, static_cast<wchar_t*>(ptr) + offset, avail);
                         count = static_cast<u64>(avail) >> 1;
-                        w8sys_GlobalUnlock(hMem);
+                        GlobalUnlock(hMem);
                     }
                 }
             }
         }
-        w8sys_CloseClipboard();
+        CloseClipboard();
     }
     return count;
 }

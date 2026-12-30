@@ -212,9 +212,9 @@ extern GlobalVarsHud2* g_pGlobalsHud2;
 extern int             g_nHudFlagCount2;
 extern bool            g_bHudFlags2[64];
 
-extern __declspec(dllimport) void __stdcall MilesEventQueue_Send(void* hQueue, const char* pszCmd);
-extern __declspec(dllimport) int  __stdcall Miles_PollStatus();
-extern __declspec(dllimport) void __stdcall SetEvent_Hud2(void* hEvent);
+extern "C" __declspec(dllimport) void __stdcall MilesQueueEventRun(void* hQueue, const char* pszCmd);
+extern "C" __declspec(dllimport) int  __stdcall MilesServiceDrivers();
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
 
 extern void  Hud_Sub9524D0();
 extern void  Panel_BaseApplyScheme2(void* self);
@@ -656,7 +656,7 @@ int HudSort_CompareScoreDesc(const HudSortElem2* a, const HudSortElem2* b)
 // @decomp va=0x14095b990 symbol=Sound_StopNowAndReset status=cleaned name=Sound_StopNowAndReset subsys=hud_and_rui
 void Sound_StopNowAndReset()
 {
-    MilesEventQueue_Send(g_pMilesHandle2, "STOPNOW");
+    MilesQueueEventRun(g_pMilesHandle2, "STOPNOW");
     Hud_Sub9524D0();
 }
 
@@ -670,8 +670,8 @@ void CMouseMovementCapturePanel_ApplyScheme(IVGuiPanelHud2* self)
 // @decomp va=0x1409594d0 symbol=Sound_PollStatusAndSignal status=cleaned name=Sound_PollStatusAndSignal subsys=hud_and_rui
 void Sound_PollStatusAndSignal()
 {
-    g_bSoundPollFlag2 = (Miles_PollStatus() != 0);
-    SetEvent_Hud2(g_pSoundEvent2);
+    g_bSoundPollFlag2 = (MilesServiceDrivers() != 0);
+    SetEvent(g_pSoundEvent2);
 }
 
 // @decomp va=0x14097ae80 symbol=Hud_LerpColorA_Default status=cleaned name=Hud_LerpColorA_Default subsys=hud_and_rui

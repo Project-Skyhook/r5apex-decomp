@@ -78,3 +78,73 @@ extern "C" DECOMP_NOINLINE void ListViewPanel_AddSelectedItem(u8* self, s32 item
     KeyValues* kv = new KeyValues("ListViewItemSelected");
     reinterpret_cast<void (*)(void*, KeyValues*)>(VT(self)[0x1C0 / 8])(self, kv);
 }
+
+namespace
+{
+struct ListItemSlot {
+    u8* p;
+    s32 prev;
+    s32 next;
+}; // 0x10
+}
+
+// @decomp va=0x14050f420 size=366 symbol=Menu_DispatchHotkey status=cleaned name=Menu_DispatchHotkey subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void Menu_DispatchHotkey(u8* self, u16 ch) {
+    s32 cur = *reinterpret_cast<s32*>(self + 0x2B0);
+    while (cur != -1) {
+        VirtualObj* item = reinterpret_cast<VirtualObj*>((*reinterpret_cast<ListItemSlot**>(self + 0x298))[cur].p);
+        if (reinterpret_cast<bool (*)(VirtualObj*)>(item->vtbl[0x138 / 8])(item)) {
+            void* match = reinterpret_cast<void* (*)(VirtualObj*, u16)>(item->vtbl[0x2C0 / 8])(item, ch);
+            if (match) {
+                KeyValues* kv = new KeyValues("Hotkey");
+                reinterpret_cast<void (*)(u8*, void*, KeyValues*, float)>(VT(self)[0x158 / 8])(self, match, kv, 0.0f);
+                return;
+            }
+            VirtualObj* sub = *reinterpret_cast<VirtualObj**>(reinterpret_cast<u8*>(item) + 0x470);
+            if (sub && reinterpret_cast<bool (*)(VirtualObj*)>(sub->vtbl[0x138 / 8])(sub)) {
+                reinterpret_cast<void (*)(VirtualObj*, u16)>(sub->vtbl[0x410 / 8])(sub, ch);
+            }
+        }
+        cur = (*reinterpret_cast<ListItemSlot**>(self + 0x298))[cur].next;
+    }
+}
+
+// @decomp va=0x14049ef00 size=298 symbol=Panel_SetCurrentDefault status=cleaned name=Panel_SetCurrentDefault subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void Panel_SetCurrentDefault(u8* self, void* btn) {
+    VirtualObj* nav = reinterpret_cast<VirtualObj*>(self + 0x288);
+    reinterpret_cast<void (*)(void*, void*, bool)>(VT(nav)[0x58 / 8])(nav, btn, false);
+    if (!reinterpret_cast<void* (*)(void*)>(VT(self)[0x178 / 8])(self)) {
+        return;
+    }
+    KeyValues* kv = new KeyValues("CurrentDefaultButtonSet");
+    u64 h = reinterpret_cast<u64 (*)(void*, void*)>(VT(g_pVGuiMsg_14D40B3C0)[0x90 / 8])(
+        g_pVGuiMsg_14D40B3C0, btn);
+    KeyValues* k = KeyValues_FindKey_1404744E0(kv, "button", true);
+    if (k) {
+        memcpy(&k->m_pPeer, &h, sizeof(s32));
+        *reinterpret_cast<u8*>(&k->info) = 2;
+    }
+    auto methods = VT(self);
+    void* parent = reinterpret_cast<void* (*)(void*)>(VT(self)[0x178 / 8])(self);
+    reinterpret_cast<void (*)(void*, void*, KeyValues*, float)>(
+        methods[0x160 / 8])(self, parent, kv, 0.0f);
+}
+
+// @decomp va=0x14049f0a0 size=301 symbol=Panel_FindDefaultButton status=cleaned name=Panel_FindDefaultButton subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void Panel_FindDefaultButton(u8* self) {
+    VirtualObj* holder = reinterpret_cast<VirtualObj*>(self + 0x288);
+    void* cur = reinterpret_cast<void* (*)(VirtualObj*)>(holder->vtbl[0x18 / 8])(holder);
+    if (cur) {
+        auto commands = holder->vtbl;
+        void* p = reinterpret_cast<void* (*)(VirtualObj*)>(holder->vtbl[0x18 / 8])(holder);
+        reinterpret_cast<void (*)(VirtualObj*, void*, bool)>(commands[0x58 / 8])(holder, p, true);
+        return;
+    }
+    VirtualObj* selfP = reinterpret_cast<VirtualObj*>(self);
+    if (reinterpret_cast<u64 (*)(VirtualObj*)>(selfP->vtbl[0x178 / 8])(selfP)) {
+        KeyValues* kv = new KeyValues("FindDefaultButton");
+        auto methods = selfP->vtbl;
+        u64 to = reinterpret_cast<u64 (*)(VirtualObj*)>(selfP->vtbl[0x178 / 8])(selfP);
+        reinterpret_cast<void (*)(VirtualObj*, u64, KeyValues*, float)>(methods[0x160 / 8])(selfP, to, kv, 0.0f);
+    }
+}

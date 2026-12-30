@@ -232,7 +232,7 @@ struct SoundVoiceStateRui2
 {
     u8    m_pad00[0x10];
     float m_flPos[3]; // +0x10
-    float m_flVel[6]; // +0x1c..+0x30
+    float m_flOrientation[6]; // +0x1c..+0x30
 };
 
 struct SoundVoiceEntryRui2
@@ -940,8 +940,8 @@ extern __declspec(dllimport) void __stdcall Miles_VoiceStop2(void* pDrv, u64 h);
 extern __declspec(dllimport) void __stdcall Miles_VoiceFade2(void* pDrv, u64 h);
 extern __declspec(dllimport) void __stdcall Miles_QueueEvent2(void* pDrv, const char* psz);
 
-extern __declspec(dllimport) void __stdcall Miles_SetVoicePos2(void* pObj, u64 h, float x, float y, float z);
-extern __declspec(dllimport) void __stdcall Miles_SetVoiceVel2(void* pObj, u64 h, float a, float b, float c, float d, float e, float f);
+extern "C" __declspec(dllimport) void __stdcall MilesQueueUpdateEvent3DPosition(void* pObj, u64 h, float x, float y, float z);
+extern "C" __declspec(dllimport) void __stdcall MilesQueueUpdateEvent3DOrientation(void* pObj, u64 h, float a, float b, float c, float d, float e, float f);
 
 extern void*                 VGui_GetMsgMapMgrRui();
 extern VGuiMsgMapEntryRui*   VGui_FindOrCreateMsgMapRui(void* pMgr, const char* pszName);
@@ -1051,9 +1051,9 @@ void Sound_UpdateVoicePosVel(const SoundVoiceStateRui2* pState, const SoundVoice
 {
     u64 h = pEntry->m_nHandle;
     if (nMask & 1)
-        Miles_SetVoicePos2(g_pMilesListenerObj2, h, pState->m_flPos[0], pState->m_flPos[1], pState->m_flPos[2]);
+        MilesQueueUpdateEvent3DPosition(g_pMilesListenerObj2, h, pState->m_flPos[0], pState->m_flPos[1], pState->m_flPos[2]);
     if ((nMask & 2) && (pEntry->m_nFlags & 1))
-        Miles_SetVoiceVel2(g_pMilesListenerObj2, h, pState->m_flVel[0], pState->m_flVel[1], pState->m_flVel[2], pState->m_flVel[3], pState->m_flVel[4], pState->m_flVel[5]);
+        MilesQueueUpdateEvent3DOrientation(g_pMilesListenerObj2, h, pState->m_flOrientation[0], pState->m_flOrientation[1], pState->m_flOrientation[2], pState->m_flOrientation[3], pState->m_flOrientation[4], pState->m_flOrientation[5]);
 }
 
 // @decomp va=0x14097ade0 symbol=Hud_BuildBoundsTable status=cleaned name=Hud_BuildBoundsTable subsys=hud_and_rui

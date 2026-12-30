@@ -954,8 +954,8 @@ namespace detail_particles_dirty_w8c
 // Entity/particle MarkDirty setters and helpers.
 
 
-extern "C" __declspec(dllimport) void LockCritDWC(void* pCrit);
-extern "C" __declspec(dllimport) void UnlockCritDWC(void* pCrit);
+extern "C" __declspec(dllimport) void EnterCriticalSection(void* pCrit);
+extern "C" __declspec(dllimport) void LeaveCriticalSection(void* pCrit);
 extern "C" void CopyStrNDWC(char* dst, const char* src, size_t n);
 extern "C" void* GetFactoryDWC();
 extern "C" void RegisterEntDWC(void* pEnt, void* pEnt2);
@@ -1161,9 +1161,9 @@ void Ent_OnModelChangedDWC(void* /*pUnused*/, EntDWC* pEnt)
     pEnt->m_nF30 = -1;
     pEnt->m_nF34 = -1;
     u8* pMgr = g_pModeDWC->m_bFlag6c ? g_MgrADWC : g_MgrBDWC;
-    LockCritDWC(pMgr + 0x80);
+    EnterCriticalSection(pMgr + 0x80);
     ReleaseHandleDWC(pMgr, pHandle);
-    UnlockCritDWC(pMgr + 0x80);
+    LeaveCriticalSection(pMgr + 0x80);
     pEnt->m_pDB0 = nullptr;
 
     pEnt->vftable->V948(pEnt);

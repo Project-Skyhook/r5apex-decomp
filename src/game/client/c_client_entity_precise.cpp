@@ -738,7 +738,7 @@ extern const char g_szCL4MsgName[];
 extern "C" void CL4_Warning(const char* fmt, ...);
 extern "C" void CL4_Call_84C570(void* p);
 extern "C" void CL4_Call_93BD40(u8* pFlyout, void* ctx);
-extern "C" void __declspec(dllimport) InitializeCriticalSection(void* lpCS);
+extern "C" void __declspec(dllimport) InitializeSRWLock(void* lpCS);
 extern "C" void __declspec(dllimport) EnterCriticalSection(void* lpCS);
 extern "C" void __declspec(dllimport) LeaveCriticalSection(void* lpCS);
 
@@ -906,12 +906,12 @@ extern "C" DECOMP_NOINLINE u8* CL4_8ACC20(u8* self)
     u8* it = base + 0x224;
     for (int i = 0; i < 0x2000; ++i)
     {
-        InitializeCriticalSection(it - 0x1e4);
+        InitializeSRWLock(it - 0x1e4);
         *(u64*)(it + 0) = 0xFFFFFFFFFFFFFFFFull;
         *(u64*)(it + 8) = 0xFFFFFFFFFFFFFFFFull;
         it += 0x240;
     }
-    InitializeCriticalSection(self + 0x490060);
+    InitializeSRWLock(self + 0x490060);
     *(u32*)(self + 0x490044) = 0x1fff;
     *(u32*)(self + 0x490040) = 0;
     *(u32*)(self + 0x490058) = 0;

@@ -1307,8 +1307,8 @@ extern void*     g_pT2Overlay;
 
 extern "C" void T2_9125F0(u8* p);
 extern "C" void T2_912780(void);
-extern "C" void __declspec(dllimport) T2_EnterCS(void* cs);
-extern "C" void __declspec(dllimport) T2_LeaveCS(void* cs);
+extern "C" void __declspec(dllimport) AcquireSRWLockExclusive(void* cs);
+extern "C" void __declspec(dllimport) ReleaseSRWLockExclusive(void* cs);
 extern "C" void T2_8ACD80(T2_Slot* slot);
 extern "C" void* T2_7861B0(void* obj);
 extern "C" void T2_47FA30(u8* dst, const char* src, s64 len);
@@ -1338,13 +1338,13 @@ extern "C" DECOMP_NOINLINE void T2_8AD4B0(u64 base, u64 start, u64 count)
         T2_Slot* s = &g_T2Slots[h & 0x1fff];
         if (s->id == h && s->state == 1)
         {
-            T2_EnterCS(s->cs);
+            AcquireSRWLockExclusive(s->cs);
             if (s->id == h && s->state == 1)
             {
                 T2_8ACD80(s);
                 s->state = 2;
             }
-            T2_LeaveCS(s->cs);
+            ReleaseSRWLockExclusive(s->cs);
         }
     }
 }

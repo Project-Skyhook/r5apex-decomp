@@ -1210,7 +1210,7 @@ extern u8 g_MenuGlobal2Vgui[];
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
-extern "C" __declspec(dllimport) int __stdcall EnableWindow(void* hWnd, u8 bEnable);
+extern "C" __declspec(dllimport) int __stdcall FlashWindow(void* hWnd, int invert);
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(void* hWnd, int nCmdShow);
 extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* hWnd, PointVgui* lpPoint);
 extern "C" __declspec(dllimport) int __stdcall PlaySoundA(const char* pszSound, void* hmod, u32 fdwSound);
@@ -1349,13 +1349,13 @@ void* Label_HasHotkeyVgui(u8* self, wchar_t key)
     return nullptr;
 }
 
-// @decomp va=0x140517180 symbol=Win32Surface_EnableWindowVgui status=cleaned name=CWin32Surface::vfunc_61 subsys=vgui_and_input
-void Win32Surface_EnableWindowVgui(void* self, IPlatWrapperVgui* pPanel, bool bEnable)
+// @decomp va=0x140517180 symbol=Win32Surface_FlashWindowVgui status=cleaned name=CWin32Surface::vfunc_61 subsys=vgui_and_input
+void Win32Surface_FlashWindowVgui(void* self, IPlatWrapperVgui* pPanel, bool invert)
 {
     (void)self;
     if (pPanel->GetPlat())
     {
-        EnableWindow(*pPanel->GetPlat(), bEnable);
+        FlashWindow(*pPanel->GetPlat(), invert);
     }
 }
 

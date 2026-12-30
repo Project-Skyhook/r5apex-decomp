@@ -1,6 +1,7 @@
 // Server-side entity property helpers, functor destructors, player queries, and spawn zone ratings.
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 
@@ -86,9 +87,7 @@ extern "C" void* g_FunctorVTable_141548E90[];
 extern "C" void* g_FunctorVTable_141329A98[];
 extern "C" CGlobalVars_SEH* g_pGlobals_SEH;
 extern "C" u32 g_nMaxTeams_SEH;
-extern "C" void sq_pushstring_SEH(SQVM_SEH* vm, const char* s, s32 len);
 extern "C" void sq_pushentity_SEH(SQVM_SEH* vm, void* ent);
-extern "C" void ServerObj_DeleteSized_SEH(void* p, u64 sz);
 extern "C" void ClearCollisionBits_140D07950(void* ent, s32 val);
 extern "C" void AddCollisionBits_140D07730(void* ent, s32 val);
 extern "C" void* GetWeaponBySlot_140B53310(void* ent, s32 slot);
@@ -121,7 +120,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d2a330(void** self, u3
 {
     *self = g_FunctorVTable_14151D620;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0x10);
+        operator_delete_sized(self, 0x10);
     return self;
 }
 
@@ -130,7 +129,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d36c80(void** self, u3
 {
     *self = g_FunctorVTable_14151AA28;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0x10);
+        operator_delete_sized(self, 0x10);
     return self;
 }
 
@@ -139,7 +138,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d637e0(void** self, u3
 {
     *self = g_FunctorVTable_141510598;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0x28);
+        operator_delete_sized(self, 0x28);
     return self;
 }
 
@@ -148,7 +147,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d88b70(void** self, u3
 {
     *self = g_FunctorVTable_14155AB00;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0x20);
+        operator_delete_sized(self, 0x20);
     return self;
 }
 
@@ -157,7 +156,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d88d80(void** self, u3
 {
     *self = g_FunctorVTable_141541490;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0x90);
+        operator_delete_sized(self, 0x90);
     return self;
 }
 
@@ -166,7 +165,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d89570(void** self, u3
 {
     *self = g_FunctorVTable_141548E90;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0x28);
+        operator_delete_sized(self, 0x28);
     return self;
 }
 
@@ -175,7 +174,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d8f4c0(void** self, u3
 {
     *self = g_FunctorVTable_141329A98;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0x20);
+        operator_delete_sized(self, 0x20);
     return self;
 }
 
@@ -184,7 +183,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140dd9090(void** self, u3
 {
     *self = g_FunctorVTable_141329A98;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0x10);
+        operator_delete_sized(self, 0x10);
     return self;
 }
 
@@ -193,7 +192,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1c000(void** self, u3
 {
     *self = g_FunctorVTable_141510598;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0x58);
+        operator_delete_sized(self, 0x58);
     return self;
 }
 
@@ -202,7 +201,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1c9c0(void** self, u3
 {
     *self = g_FunctorVTable_141510598;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0x78);
+        operator_delete_sized(self, 0x78);
     return self;
 }
 
@@ -211,7 +210,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1d180(void** self, u3
 {
     *self = g_FunctorVTable_141510598;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0x60);
+        operator_delete_sized(self, 0x60);
     return self;
 }
 
@@ -220,7 +219,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1d4b0(void** self, u3
 {
     *self = g_FunctorVTable_141510598;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0x70);
+        operator_delete_sized(self, 0x70);
     return self;
 }
 
@@ -229,7 +228,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1e2c0(void** self, u3
 {
     *self = g_FunctorVTable_141510598;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0xe0);
+        operator_delete_sized(self, 0xe0);
     return self;
 }
 
@@ -238,7 +237,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1ee70(void** self, u3
 {
     *self = g_FunctorVTable_141510598;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0xa0);
+        operator_delete_sized(self, 0xa0);
     return self;
 }
 
@@ -247,7 +246,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e21130(void** self, u3
 {
     *self = g_FunctorVTable_141510598;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0x50);
+        operator_delete_sized(self, 0x50);
     return self;
 }
 
@@ -256,7 +255,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e216a0(void** self, u3
 {
     *self = g_FunctorVTable_141510598;
     if (flags & 1)
-        ServerObj_DeleteSized_SEH(self, 0x38);
+        operator_delete_sized(self, 0x38);
     return self;
 }
 
@@ -414,7 +413,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetStrPtr_0x140d19910(SQVM_SEH* vm)
     if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     const char* s = *(const char**)(ent + 0x618);
-    sq_pushstring_SEH(vm, s ? s : "", -1);
+    ScriptNative::PushString(vm, s ? s : "", -1);
     return SQCheckError_SEH(vm, 1);
 }
 
@@ -425,7 +424,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetStrPtr_0x140d1c970(SQVM_SEH* vm)
     if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     const char* s = *(const char**)(ent + 0x238);
-    sq_pushstring_SEH(vm, s ? s : "", -1);
+    ScriptNative::PushString(vm, s ? s : "", -1);
     return SQCheckError_SEH(vm, 1);
 }
 
@@ -436,7 +435,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetStrPtr_0x140d1ca00(SQVM_SEH* vm)
     if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     const char* s = *(const char**)(ent + 0x5c8);
-    sq_pushstring_SEH(vm, s ? s : "", -1);
+    ScriptNative::PushString(vm, s ? s : "", -1);
     return SQCheckError_SEH(vm, 1);
 }
 
@@ -447,7 +446,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetStrPtr_0x140d1ca90(SQVM_SEH* vm)
     if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     const char* s = *(const char**)(ent + 0x78);
-    sq_pushstring_SEH(vm, s ? s : "", -1);
+    ScriptNative::PushString(vm, s ? s : "", -1);
     return SQCheckError_SEH(vm, 1);
 }
 

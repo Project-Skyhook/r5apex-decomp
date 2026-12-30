@@ -1,6 +1,7 @@
 // Server game DLL, game rules, save/restore handlers, soundscape, player move, and Squirrel bindings.
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
@@ -197,7 +198,6 @@ extern "C" void* g_vtable_FunctorSub[];
 
 extern "C" void V_strncpy_Raw(char* dst, const char* src, size_t n);
 extern "C" void Crt_Strlwr(char* s);
-extern "C" void sq_pushstring(HSQUIRRELVM_GR* vm, const char* str, s32 len);
 extern "C" void ServerScript_ActionStrA(const char* str);
 extern "C" void ServerScript_ActionPoolStr(void* pool, const char* str);
 extern "C" s32 ServerScript_DispatchMode(HSQUIRRELVM_GR* vm, HSQUIRRELVM_GR* vm2, u8 bFlagA, u8 bFlagB);
@@ -208,7 +208,6 @@ extern "C" void* Crt_RTDynamicCastGR(void* ptr, s32 vfDelta, void* srcType, void
 extern "C" void PhysicsHook_InitCallbacks();
 extern "C" void CSoundscapeBuf_Free(void* pBuf);
 extern "C" void CSoundscapeSystem_LevelInit(void* pState);
-extern "C" void Crt_OperatorDeleteSized(void* ptr, size_t sz);
 extern "C" void Script_DumpErrorLog(void* self, char* outBuf);
 
 // @decomp va=0x140d54f40 symbol=CServerRandomStream_RandomFloatExp status=cleaned name=CServerRandomStream::vfunc_4 subsys=server_and_world
@@ -273,14 +272,14 @@ static FORCEINLINE s32 SQ_FinishBinding(HSQUIRRELVM_GR* vm, s32 retVal)
 // @decomp va=0x140c821e0 symbol=Script_GetPlaylistNameA status=cleaned name=Script_GetPlaylistNameA subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 Script_GetPlaylistNameA(HSQUIRRELVM_GR* vm)
 {
-    sq_pushstring(vm, g_PlaylistNamesA[g_nPlaylistIndex], -1);
+    ScriptNative::PushString(vm, g_PlaylistNamesA[g_nPlaylistIndex], -1);
     return SQ_FinishBinding(vm, 1);
 }
 
 // @decomp va=0x140c82240 symbol=Script_GetPlaylistNameB status=cleaned name=Script_GetPlaylistNameB subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 Script_GetPlaylistNameB(HSQUIRRELVM_GR* vm)
 {
-    sq_pushstring(vm, g_PlaylistNamesB[g_nPlaylistIndex], -1);
+    ScriptNative::PushString(vm, g_PlaylistNamesB[g_nPlaylistIndex], -1);
     return SQ_FinishBinding(vm, 1);
 }
 
@@ -490,7 +489,7 @@ extern "C" DECOMP_NOINLINE CSingleVTableObj_GR* CVoiceGameMgr_ScalarDeletingDtor
     self->vtable = g_vtable_VoiceGameMgr;
     if (flags & 1)
     {
-        Crt_OperatorDeleteSized(self, 0x18);
+        operator_delete_sized(self, 0x18);
     }
     return self;
 }
@@ -501,7 +500,7 @@ extern "C" DECOMP_NOINLINE CSingleVTableObj_GR* CBaseTempEntity_ScalarDeletingDt
     self->vtable = g_vtable_BaseTempEntity;
     if (flags & 1)
     {
-        Crt_OperatorDeleteSized(self, 0x18);
+        operator_delete_sized(self, 0x18);
     }
     return self;
 }
@@ -513,7 +512,7 @@ extern "C" DECOMP_NOINLINE CDualVTableObj_GR* CFunctor3_ScalarDeletingDtor(CDual
     self->vtable0 = g_vtable_FunctorBase;
     if (flags & 1)
     {
-        Crt_OperatorDeleteSized(self, 0x48);
+        operator_delete_sized(self, 0x48);
     }
     return self;
 }
@@ -525,7 +524,7 @@ extern "C" DECOMP_NOINLINE CDualVTableObj_GR* CMemberFunctor3_ScalarDeletingDtor
     self->vtable0 = g_vtable_FunctorBase;
     if (flags & 1)
     {
-        Crt_OperatorDeleteSized(self, 0x60);
+        operator_delete_sized(self, 0x60);
     }
     return self;
 }

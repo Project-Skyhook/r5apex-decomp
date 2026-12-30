@@ -1,5 +1,6 @@
 // Client entity, HUD panel, and Squirrel table destructors and cleanup helpers.
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <string.h>
 
 struct IMemAlloc
@@ -642,7 +643,6 @@ static __forceinline void D1_FreeDirect(void* pMem)
     a->Free(pMem);
 }
 
-extern "C" void D1_DeleteSized(void* p, size_t sz);
 
 struct D1_EntInfo
 {
@@ -746,7 +746,7 @@ extern "C" DECOMP_NOINLINE void SQTable_ReleaseEntries8DDEF0(D1_SQHandleHost* ho
         {
             if (pObj->m_uiType & 0x08000000u)
                 D1_SQRelease((D1_SQSharedState*)&host->m_pVM->_sharedstate->m_gcState, pObj);
-            D1_DeleteSized(pObj, 0x10);
+            operator_delete_sized(pObj, 0x10);
         }
         entries[i].m_pObj = nullptr;
     }
@@ -765,7 +765,7 @@ extern "C" DECOMP_NOINLINE void SQTable_ReleaseGlobalEntries8DE080(void)
         {
             if (pObj->m_uiType & 0x08000000u)
                 D1_SQRelease((D1_SQSharedState*)&host->m_pVM->_sharedstate->m_gcState, pObj);
-            D1_DeleteSized(pObj, 0x10);
+            operator_delete_sized(pObj, 0x10);
         }
         g_D1GlobalEntries[i].m_pObj = nullptr;
     }
@@ -823,7 +823,7 @@ extern "C" DECOMP_NOINLINE void* vgui_URLButton_vfunc37(u8* self, u32 flags)
     }
     D1_DestroyButtonBase(self);
     if (flags & 1)
-        D1_DeleteSized(self, 0x340);
+        operator_delete_sized(self, 0x340);
     return self;
 }
 
@@ -836,7 +836,7 @@ extern "C" DECOMP_NOINLINE void* VControlsListPanel_vfunc37(u8* self, u32 flags)
     (*(Fn*)((u8*)pChild->vtbl + 0x2b0))(pChild);
     D1_DestroySectionedListBase(self);
     if (flags & 1)
-        D1_DeleteSized(self, 0x3c8);
+        operator_delete_sized(self, 0x3c8);
     return self;
 }
 
@@ -857,7 +857,7 @@ extern "C" DECOMP_NOINLINE void* CPlayerList_vfunc37(u8* self, u32 flags)
     }
     D1_DestroyPlayerListBase(self);
     if (flags & 1)
-        D1_DeleteSized(self, 0x3f0);
+        operator_delete_sized(self, 0x3f0);
     return self;
 }
 
@@ -869,7 +869,7 @@ extern "C" DECOMP_NOINLINE void* BaseModUI_FlyoutMenu_vfunc37(u8* self, u32 flag
         g_pD1ActiveFlyout = nullptr;
     D1_DestroyFlyoutBase(self);
     if (flags & 1)
-        D1_DeleteSized(self, 0x510);
+        operator_delete_sized(self, 0x510);
     return self;
 }
 
@@ -885,7 +885,7 @@ extern "C" DECOMP_NOINLINE void* BaseModUI_FooterPanel_vfunc37(u8* self, u32 fla
     }
     D1_DestroyFooterBase(self);
     if (flags & 1)
-        D1_DeleteSized(self, 0xa10);
+        operator_delete_sized(self, 0xa10);
     return self;
 }
 

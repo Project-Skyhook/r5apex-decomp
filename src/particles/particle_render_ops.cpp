@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
 #include <xmmintrin.h>
 
@@ -73,7 +74,6 @@ extern CMatrix4x4Rows g_DefaultParticleViewMatClient;
 extern CMatrix4x4Rows g_DefaultParticleViewMatServer;
 
 void AnimStateCE8_Destruct(void* pObj);
-void OperatorDeleteRender(void* pMem, size_t nSize);
 }
 
 // @decomp va=0x140af3d50 symbol=C_OP_RenderSprites_GetRenderInfo status=cleaned name=C_OP_RenderSprites::GetRenderInfo subsys=particles
@@ -144,7 +144,7 @@ extern "C" void CBaseAnimating_DestroyAnimStateCE8(CBaseAnimatingRender* pThis)
     if (pObj)
     {
         AnimStateCE8_Destruct(pObj);
-        OperatorDeleteRender(pObj, 0x15a0);
+        operator_delete_sized(pObj, 0x15a0);
         pThis->m_pAnimStateCE8 = nullptr;
     }
 }

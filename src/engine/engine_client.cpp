@@ -2,6 +2,7 @@
 // DebugOverlay, Cbuf, CAvi, MaterialSystem init, Engine lifecycle, MDLCache & MixerControls
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
 #include <cstring>
 
@@ -444,7 +445,6 @@ extern IGameUI*             g_pGameUI;
 extern IClientDLL*          g_pClientDLL;
 extern void*                CreateInterfaceInternal_Ref(const char* pName, int* pReturnCode);
 extern void*                CL_AllocDlight_Internal(int key);
-extern void                 SizedDelete_Engine(void* ptr, size_t size);
 extern void                 AddLineOverlayAlpha_Internal(const Vector& origin, const Vector& dest, int r, int g, int b, int a, bool noDepthTest, float flDuration);
 
 extern ICvarEngine*         g_pCVarEngine;
@@ -617,7 +617,7 @@ extern "C" DECOMP_NOINLINE void CNetConsoleMgr_OnSocketClosed(void* /*self*/, in
 {
     if (pContext)
     {
-        SizedDelete_Engine(pContext, 0x810);
+        operator_delete_sized(pContext, 0x810);
     }
 }
 
@@ -1024,7 +1024,7 @@ extern "C" DECOMP_NOINLINE void CEngineAPI_Shutdown(void* /*self*/)
 
     if (g_pEngineAPISubObj)
     {
-        SizedDelete_Engine(g_pEngineAPISubObj, 0x28);
+        operator_delete_sized(g_pEngineAPISubObj, 0x28);
         g_pEngineAPISubObj = NULL;
     }
 

@@ -103,3 +103,52 @@ extern "C" DECOMP_NOINLINE void UpdateSlider_14094FA30(Slider* slider, bool begi
             slider->dragging = true;
     }
 }
+
+extern "C" void BaseMouseRelease_1404D0540(Slider*);
+
+// @decomp va=0x14094f710 symbol=EndSliderDrag_14094F710 status=cleaned name=EndSliderDrag subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void EndSliderDrag_14094F710(Slider* slider)
+{
+    BaseMouseRelease_1404D0540(slider);
+    if (!slider->dragging)
+        return;
+    int x;
+    struct
+    {
+        int y, parentX, parentY, width, cursorX, cursorY, height;
+    } pos;
+    auto input = g_Input_14D40B3B8;
+    slider->dragging = false;
+    input->methods->GetCursorPosition(input, pos.cursorX, pos.cursorY);
+    auto track = slider->track;
+    if (!track)
+        return;
+
+    auto manager = g_PanelManager_14D40B358;
+    auto methods = manager->methods;
+    methods->GetPosition(manager, track->methods->Handle(track), x, pos.y);
+
+    manager = g_PanelManager_14D40B358;
+    methods = manager->methods;
+    methods->GetAbsolutePosition(manager, slider->methods->Handle(slider), pos.parentX, pos.parentY);
+    x += pos.parentX;
+    track = slider->track;
+    _ReadBarrier();
+    pos.y += pos.parentY;
+
+    manager = g_PanelManager_14D40B358;
+    methods = manager->methods;
+    methods->GetSize(manager, track->methods->Handle(track), pos.width, pos.height);
+    const int trackWidth = pos.width;
+
+    manager = g_PanelManager_14D40B358;
+    methods = manager->methods;
+    track = slider->track;
+    int& trackHeight = pos.parentY;
+    methods->GetSize(manager, track->methods->Handle(track), pos.parentX, trackHeight);
+    if (pos.cursorX < x || pos.cursorX > x + trackWidth || pos.cursorY < pos.y || pos.cursorY > pos.y + trackHeight)
+    {
+        using Leave = void (*)(Slider*);
+        (*reinterpret_cast<Leave**>(slider))[0x368 / 8](slider);
+    }
+}

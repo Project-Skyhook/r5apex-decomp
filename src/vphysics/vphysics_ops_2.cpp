@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "tier0/print_stream.h"
 
 // --- Merged from vphysics_ops_5.cpp ---
@@ -164,7 +165,6 @@ extern "C" {
     void* Phys_Dispatch3(void* a, void* b, void* c);     // 0x140556a10
     void* Phys_DispatchOther(void* obj);                 // 0x140555970
     s32 ColorCorr_PollHandle(void* mgr, void* handle);   // 0x1405aae20
-    void ColorCorr_LogWarn(const char* msg);             // 0x1408ddb70
     void* Phys_GetSystem_72b670();                       // 0x14072b670
 }
 
@@ -254,7 +254,7 @@ extern "C" DECOMP_NOINLINE bool ColorCorr_PollAsync(void* self, s32 idx)
         slot->ready = 1;
         return true;
     case 2:
-        ColorCorr_LogWarn("CColorCorrectionMgr::ScriptColorCorrection_PollAsync: Got AsyncResult_Error.");
+        DevWarning_8ddb70("CColorCorrectionMgr::ScriptColorCorrection_PollAsync: Got AsyncResult_Error.");
         break;
     }
     return true;

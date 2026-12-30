@@ -1367,7 +1367,6 @@ extern "C" bool Weapon_CanUseByPlayer_Sv_141004770(u8* self, u8* player);
 extern "C" bool Weapon_CanUseByPlayer_Cl_140a3f890(u8* self, u8* player);
 extern "C" const char* Ent_GetDebugName_Sv_b61e30_B1(u8* ent);
 extern "C" const char* Ent_GetDebugName_Cl_7dc230_B1(u8* ent);
-extern "C" void ScriptWarnFmtS_B1(const char* fmt, const char* str);
 
 // @decomp va=0x141003830 symbol=Weapon_CanUseByEnt_Sv_141003830 status=cleaned name=sub_141003830 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool Weapon_CanUseByEnt_Sv_141003830(u8* self, u8* ent)
@@ -1375,7 +1374,7 @@ extern "C" DECOMP_NOINLINE bool Weapon_CanUseByEnt_Sv_141003830(u8* self, u8* en
     if (!ent || !((ISvPlayerCheck_B1*)ent)->IsPlayer())
     {
         const char* name = ent ? Ent_GetDebugName_Sv_b61e30_B1(ent) : "<NULL>";
-        ScriptWarnFmtS_B1("entity %s is not a player", name);
+        DevWarning_8ddb70("entity %s is not a player", name);
         return false;
     }
     u8* player = ((ISvPlayerCheck_B1*)ent)->IsPlayer() ? ent : nullptr;
@@ -1388,7 +1387,7 @@ extern "C" DECOMP_NOINLINE bool Weapon_CanUseByEnt_Cl_140a3e560(u8* self, u8* en
     if (!ent || !((IClPlayerCheck_B1*)ent)->IsPlayer())
     {
         const char* name = ent ? Ent_GetDebugName_Cl_7dc230_B1(ent) : "<NULL>";
-        ScriptWarnFmtS_B1("entity %s is not a player", name);
+        DevWarning_8ddb70("entity %s is not a player", name);
         return false;
     }
     u8* player = ((IClPlayerCheck_B1*)ent)->AsPlayer();
@@ -1424,7 +1423,7 @@ extern "C" DECOMP_NOINLINE bool Weapon_SetClassname_Sv_140fac390(u8* self, const
     s32 idx = g_pWeaponClassLookup_B1->FindClassIndex(clsName);
     if (idx == 0xFFFF || !clsName || !*clsName)
     {
-        ScriptWarnFmtS_B1("Invalid weapon classname: '%s'", clsName ? clsName : "null");
+        DevWarning_8ddb70("Invalid weapon classname: '%s'", clsName ? clsName : "null");
         return false;
     }
     Weapon_InitFromClassIdx_faae10_B1(self, idx, 0);

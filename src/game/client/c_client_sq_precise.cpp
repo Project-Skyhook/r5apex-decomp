@@ -774,7 +774,6 @@ extern SQC_StrBuf g_SQCStrBuf;
 
 
 
-extern "C" void SQC_Warning(const char* fmt, ...);
 
 
 struct SQC_NetVarDesc
@@ -819,7 +818,7 @@ extern "C" DECOMP_NOINLINE bool NetVar_GetLocalFloat_889BA0(const char* name, in
         return true;
     }
     default:
-        SQC_Warning("Network var \"%s\" is not a float", name);
+        DevWarning_8ddb70("Network var \"%s\" is not a float", name);
         return false;
     }
 }
@@ -883,7 +882,6 @@ struct SQD_VM
     SQD_SharedState* _sharedstate;
 };
 
-extern "C" void SQD_PushString(SQD_VM* v, const char* s, s32 len);
 extern "C" void SQD_Call1055BF0(void* a1, void* a2, void* a3, u32 nArgs, u64 z1, u64 z2);
 extern "C" __declspec(dllimport) int SQD_GetCurThreadSlot(void);
 
@@ -928,7 +926,7 @@ extern "C" DECOMP_NOINLINE int SQN_8F7A70(SQD_VM* v)
     SQD_VObj* pCmd = !g_bSQDCmdLineReady ? nullptr : &g_SQDCmdLine;
     typedef const char* (__fastcall* ParmValFn)(SQD_VObj*, const char*, const char*);
     const char* val = (*(ParmValFn*)((u8*)pCmd->vtbl + 0x48))(pCmd, name, g_szSQDEmpty);
-    SQD_PushString(v, val, -1);
+    ScriptNative::PushString(v, val, -1);
     return SQD_Finish(v, 1);
 }
 

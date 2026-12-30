@@ -1,6 +1,7 @@
 // Source Engine: AVI & Bink video material/channel subsystem (CAvi, CAVIMaterial, CBik)
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 // ============================================================================
 // Interfaces & Data Structures
@@ -170,7 +171,6 @@ extern IBikInterface*   g_pBikGlobal;
 extern bool             g_bBinkNoDevice;
 extern void*            g_ITextureRegeneratorVtable;
 
-extern void SizedDelete(void* ptr, size_t size);
 extern void BikRuiSlot_Unbind(CBikRuiSlot* pSlot);
 extern void BikRuiSlot_Bind(CBikRuiSlot* pSlot);
 extern void BikChannel_Stop(BinkChannel_t* pChannel);
@@ -209,7 +209,7 @@ extern "C" DECOMP_NOINLINE void* ITextureRegenerator_VectorDtor(void** self, u32
     *self = &g_ITextureRegeneratorVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -220,7 +220,7 @@ extern "C" DECOMP_NOINLINE void* CCheckerboardTexture_VectorDtor(void** self, u3
     *self = &g_ITextureRegeneratorVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 0x18);
+        operator_delete_sized(self, 0x18);
     }
     return self;
 }
@@ -245,7 +245,7 @@ extern "C" DECOMP_NOINLINE void* CAVIMaterial_VectorDtor(CAVIMaterial* self, u32
     self->m_vtable = &g_ITextureRegeneratorVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 0x98);
+        operator_delete_sized(self, 0x98);
     }
     return self;
 }

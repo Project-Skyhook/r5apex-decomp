@@ -1,6 +1,7 @@
 // HUD auto-text element destructors.
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 // ---------------------------------------------------------------------------
 // HudAutoText_* scalar deleting destructors (free CUtlVector buffer + base)
@@ -35,7 +36,6 @@ namespace HudAutoTextDtors {
 extern "C"
 {
     IMemAlloc* CreateGlobalMemAlloc_hat();
-    void FreeObj_hat(void* ptr, size_t sz);
 
     void HudAutoText_TopCompetitorName_DtorBase(HudAutoTextBase* self);
     void HudAutoText_LocDistVec_DtorBase(HudAutoTextBase* self);
@@ -68,7 +68,7 @@ static __forceinline HudAutoTextBase* HudAutoText_ScalarDtor(HudAutoTextBase* __
     }
     BaseDtor(self);
     if (flags & 1)
-        FreeObj_hat(self, ObjSize);
+        operator_delete_sized(self, ObjSize);
     return self;
 }
 
@@ -115,7 +115,6 @@ namespace HudAutoTextWeaponDtors {
 extern "C"
 {
     IMemAlloc* CreateGlobalMemAlloc_hat2();
-    void FreeObj_hat2(void* ptr, size_t sz);
     void HudAutoText_DtorBase_hat2(HudAutoTextDtorBase* self);
 }
 
@@ -145,7 +144,7 @@ static __forceinline HudAutoTextDtorBase* HudAutoText_ScalarDtor(HudAutoTextDtor
     }
     HudAutoText_DtorBase_hat2(self);
     if (flags & 1)
-        FreeObj_hat2(self, ObjSize);
+        operator_delete_sized(self, ObjSize);
     return self;
 }
 

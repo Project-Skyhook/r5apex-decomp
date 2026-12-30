@@ -1,6 +1,7 @@
 // VPhysics, IVP, QHull set/poly/mem, CPhysicsSurfaceProps, and CVPhysicsPackedParser operations
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "tier0/print_stream.h"
 #include <float.h>
 
@@ -386,7 +387,6 @@ extern "C" {
     extern s32 qhmem_IStracing;
     extern qh_stat_block qh_stat;
 
-    void Physics_OperatorDelete(void* ptr, size_t size);
     void* IVP_Tri_Check3(void* a, void* b, void* c);
     void* IVP_Tri_CheckN(IVP_U_VectorBase* vec);
     void IVP_VHash_Dtor(void* self);
@@ -445,7 +445,7 @@ extern "C" DECOMP_NOINLINE void* IVP_Triangle_ScalarDtor(IVP_TriangleBase* self,
     self->vftable = &g_IVP_Triangle_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x140);
+        operator_delete_sized(self, 0x140);
     }
     return self;
 }
@@ -461,7 +461,7 @@ extern "C" DECOMP_NOINLINE void* MemoryBitmap_ScalarDtor(CMemoryBitmapObj* self,
     self->vftable = &g_IBitmap_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x30);
+        operator_delete_sized(self, 0x30);
     }
     return self;
 }

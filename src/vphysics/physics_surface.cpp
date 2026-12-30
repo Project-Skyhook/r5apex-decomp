@@ -1,6 +1,7 @@
 // VPhysics surface properties, ConVar, event system, VTF texture, and client proxy helpers
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 // ---------------------------------------------------------------------------
 // External runtime / engine interfaces & symbols
@@ -335,7 +336,6 @@ struct CGamepadPanelObj
 };
 
 extern "C" {
-    void Physics_OperatorDelete(void* ptr, size_t size);
     const char* CUtlSymbolTable_String(void* table, const u16* sym);
     s32 CCvar_QueuedSet_AddToTail(void* vec);
     void EventQueue_Dispatch14(void* target, void* ev, void* cb);
@@ -482,7 +482,7 @@ extern "C" DECOMP_NOINLINE void* IPhysicsSurfaceProps_ScalarDtor(void** self, u3
     *self = &g_IPhysicsSurfaceProps_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -493,7 +493,7 @@ extern "C" DECOMP_NOINLINE void* CSurface_ScalarDtor(void** self, u32 flags)
     *self = &g_IVP_Material_vftable_surf;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, sizeof(CSurface));
+        operator_delete_sized(self, sizeof(CSurface));
     }
     return self;
 }
@@ -529,7 +529,7 @@ extern "C" DECOMP_NOINLINE void* CIVPMaterialManager_ScalarDtor(void** self, u32
     *self = &g_IVP_Material_Manager_vftable_surf;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x118);
+        operator_delete_sized(self, 0x118);
     }
     return self;
 }
@@ -561,7 +561,7 @@ extern "C" DECOMP_NOINLINE void* IVPhysicsKeyParser_ScalarDtor(void** self, u32 
     *self = &g_IVPhysicsKeyParser_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -572,7 +572,7 @@ extern "C" DECOMP_NOINLINE void* CVPhysicsParse_ScalarDtor(void** self, u32 flag
     *self = &g_IVPhysicsKeyParser_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x410);
+        operator_delete_sized(self, 0x410);
     }
     return self;
 }
@@ -583,7 +583,7 @@ extern "C" DECOMP_NOINLINE void* CVPhysicsPackedParser_ScalarDtor(void** self, u
     *self = &g_IVPhysicsKeyParser_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x30);
+        operator_delete_sized(self, 0x30);
     }
     return self;
 }
@@ -598,7 +598,7 @@ extern "C" DECOMP_NOINLINE void* ICVarIteratorInternal_ScalarDtor(void** self, u
     *self = &g_ICVarIteratorInternal_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -609,7 +609,7 @@ extern "C" DECOMP_NOINLINE void* CCVarIteratorInternal_ScalarDtor(void** self, u
     *self = &g_ICVarIteratorInternal_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x28);
+        operator_delete_sized(self, 0x28);
     }
     return self;
 }
@@ -675,7 +675,7 @@ extern "C" DECOMP_NOINLINE void* IVTFTexture_ScalarDtor(void** self, u32 flags)
     *self = &g_IVTFTexture_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -719,7 +719,7 @@ extern "C" DECOMP_NOINLINE void* IClientRenderable_ScalarDtor(void** self, u32 f
     *self = &g_IClientRenderable_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -730,7 +730,7 @@ extern "C" DECOMP_NOINLINE void* IClientNetworkable_ScalarDtor(void** self, u32 
     *self = &g_IClientNetworkable_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -808,7 +808,7 @@ extern "C" DECOMP_NOINLINE void* GamepadCurvePanel_ScalarDtor(CGamepadPanelObj* 
     HudPanel_Dtor(self);
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x290);
+        operator_delete_sized(self, 0x290);
     }
     return self;
 }
@@ -834,7 +834,7 @@ extern "C" DECOMP_NOINLINE void* GamepadDeadzonesPanel_ScalarDtor(CGamepadPanelO
     HudPanel_Dtor(self);
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x290);
+        operator_delete_sized(self, 0x290);
     }
     return self;
 }
@@ -845,7 +845,7 @@ extern "C" DECOMP_NOINLINE void* IMaterialProxy_ScalarDtor(void** self, u32 flag
     *self = &g_IMaterialProxy_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -867,7 +867,7 @@ extern "C" DECOMP_NOINLINE void* CAnimatedEntityTextureProxy_ScalarDtor(CAnimate
     self->m_nFrameIndex = -1;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x20);
+        operator_delete_sized(self, 0x20);
     }
     return self;
 }
@@ -880,7 +880,7 @@ extern "C" DECOMP_NOINLINE void* CAnimatedOffsetTextureProxy_ScalarDtor(CAnimate
     self->m_nFrameIndex = -1;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x28);
+        operator_delete_sized(self, 0x28);
     }
     return self;
 }
@@ -901,7 +901,7 @@ extern "C" DECOMP_NOINLINE void* IEffectsList_ScalarDtor(void** self, u32 flags)
     *self = &g_IEffectsList_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }

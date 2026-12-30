@@ -568,7 +568,6 @@ extern const char g_szCL2Name_3FE[];
 extern const char g_szCL2Case0[], g_szCL2Case1[], g_szCL2Case2[];
 
 extern "C" void CL2_Msg_1057610(void* pObj, const char* fmt, ...);
-extern "C" void CL2_Warning(const char* fmt, ...);
 extern "C" void CL2_Call_9A8250(int idx);
 extern "C" void CL2_Call_945050(u8* self, int key);
 
@@ -655,7 +654,7 @@ extern "C" DECOMP_NOINLINE void CL2_869F40(u8* self, u8* pEnt)
     u8* pSub = (*(Fn*)(*(u8**)pEnt + 0x110))(pEnt);
     if (!pSub)
     {
-        CL2_Warning(g_szCL2WarnB);
+        DevWarning_8ddb70(g_szCL2WarnB);
         return;
     }
     *(u32*)(self + 0x2860) = *(u32*)(pSub + 0x08);
@@ -1475,11 +1474,9 @@ struct ES1_HashSlot
 };
 
 extern "C" void ES1_PushInt(ES1_VM* v, s32 val);
-extern "C" void ES1_PushString(ES1_VM* v, const char* s, s32 len);
 extern "C" void ES1_NewTable(ES1_VM* v, s32 initialCapacity);
 extern "C" void ES1_ArrayAppend(ES1_VM* v, s32 idx);
 extern "C" void* ES1_GetEntity(ES1_VM* v, ES1_Object* slot, void* pTypeInfo);
-extern "C" void ES1_Warning(const char* fmt, ...);
 extern "C" void ES1_Error(const char* fmt, ...);
 extern "C" void ES1_Call_8CE600(void* pObj, int a, int b, int c, int d, float e, float f, int g);
 extern "C" void ES1_Call_7FB800(int a, int b, void* pObj, int c, int d, const float* pVec);
@@ -1542,14 +1539,14 @@ static __forceinline float ES1_AsFloat(const ES1_Object* o)
 // @decomp va=0x1407acd90 symbol=ES1_7ACD90 status=cleaned name=sub_1407acd90 subsys=client_entities
 extern "C" DECOMP_NOINLINE int ES1_7ACD90(ES1_VM* v)
 {
-    ES1_PushString(v, g_szES1StrA, -1);
+    ScriptNative::PushString(v, g_szES1StrA, -1);
     return ES1_Finish(v, 1);
 }
 
 // @decomp va=0x1407acde0 symbol=ES1_7ACDE0 status=cleaned name=sub_1407acde0 subsys=client_entities
 extern "C" DECOMP_NOINLINE int ES1_7ACDE0(ES1_VM* v)
 {
-    ES1_PushString(v, g_szES1StrB, -1);
+    ScriptNative::PushString(v, g_szES1StrB, -1);
     return ES1_Finish(v, 1);
 }
 
@@ -1611,7 +1608,7 @@ extern "C" DECOMP_NOINLINE int ES1_8FA0B0(ES1_VM* v)
     u8 b;
     if (!g_bES1Flag22b)
     {
-        ES1_Warning(g_szES1Warn2);
+        DevWarning_8ddb70(g_szES1Warn2);
         b = 1;
     }
     else

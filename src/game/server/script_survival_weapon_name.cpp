@@ -1,5 +1,6 @@
 #include "vscript/script_numeric.h"
 #include "vscript/native_calls.h"
+#include "vscript/script_diagnostics.h"
 
 using namespace ScriptNumeric;
 
@@ -14,8 +15,6 @@ struct WeaponNames
     }* methods;
 };
 extern "C" WeaponNames* g_WeaponNames_14D4EC3A0;
-extern "C" void DevWarning_8ddb70(const char*, ...);
-extern "C" void SQ_PushString(VM*, const char*, int);
 }
 
 // @decomp va=0x140e69850 size=182 symbol=SQ_GetSurvivalPropWeaponName_140E69850 status=cleaned name=sub_140e69850 subsys=server_and_world

@@ -1,5 +1,7 @@
 #include <intrin.h>
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
+#include "vscript/native_calls.h"
 
 // ---------------------------------------------------------------------------
 // Source Engine GameUI / HUD Element Helpers & Squirrel VM Script Bindings
@@ -221,13 +223,10 @@ extern void  Panel_BaseApplyScheme2(void* self);
 extern void  Hud_ColorLerp97AEB0(void* a, void* b, void* c, float d, float e);
 extern void  Hud_ColorLerp97B140(void* a, void* b, void* c, float d, float e);
 extern void  TitanCockpit_BaseV101(void* self);
-extern void  Hud_ScriptErr2(const char* pszFmt, ...);
 
-extern void  Script_ThrowVMErrorHud2(void* pCtx, HSQUIRRELVM_Hud2* vm);
 extern bool  sq_getentity_hud2(HSQUIRRELVM_Hud2* vm, void** ppEnt);
 extern void  sq_pushbool_hud2(HSQUIRRELVM_Hud2* vm, bool bVal);
 extern void  sq_pushbool_u32_hud2(HSQUIRRELVM_Hud2* vm, u32 bVal);
-extern void  sq_pushstring_hud2(HSQUIRRELVM_Hud2* vm, const char* psz, int nLen);
 extern void  Script_PushEntityHud2(HSQUIRRELVM_Hud2* vm, void* pEnt);
 extern void  Script_PushVariantHud2(HSQUIRRELVM_Hud2* vm, ScriptVariantHud2* pVar);
 extern void  Script_ReleaseRefTableEntryHud2(void* pRefTable, void* pObj);
@@ -315,7 +314,7 @@ static __forceinline int HudVM_CheckErrorRet0(HSQUIRRELVM_Hud2* vm)
     SQSharedStateHud2* pShared = vm->m_pShared;
     if (pShared->m_nErrorFlag == 0)
         return 0;
-    Script_ThrowVMErrorHud2(pShared->m_pErrorCtx, vm);
+    ScriptNative::PopPendingError(pShared->m_pErrorCtx, vm);
     return -1;
 }
 
@@ -324,7 +323,7 @@ static __forceinline int HudVM_CheckErrorRet1(HSQUIRRELVM_Hud2* vm)
     SQSharedStateHud2* pShared = vm->m_pShared;
     if (pShared->m_nErrorFlag == 0)
         return 1;
-    Script_ThrowVMErrorHud2(pShared->m_pErrorCtx, vm);
+    ScriptNative::PopPendingError(pShared->m_pErrorCtx, vm);
     return -1;
 }
 
@@ -398,7 +397,7 @@ static __forceinline int HudVM_StrObjThunk(HSQUIRRELVM_Hud2* vm, const char* (*p
 {
     SQObjectHud2 arg = vm->m_pStackBase[1];
     const char* psz = pfn(arg.m_nType == 0x01000001u ? nullptr : &arg);
-    sq_pushstring_hud2(vm, psz, -1);
+    ScriptNative::PushString(vm, psz, -1);
     return HudVM_CheckErrorRet1(vm);
 }
 
@@ -411,7 +410,7 @@ static __forceinline int HudVM_EntVMThunk(HSQUIRRELVM_Hud2* vm, int (*pfn)(void*
     SQSharedStateHud2* pShared = vm->m_pShared;
     if (pShared->m_nErrorFlag != 0)
     {
-        Script_ThrowVMErrorHud2(pShared->m_pErrorCtx, vm);
+        ScriptNative::PopPendingError(pShared->m_pErrorCtx, vm);
         return -1;
     }
     return nRet;
@@ -423,7 +422,7 @@ static __forceinline int HudVM_VMOnlyThunk(HSQUIRRELVM_Hud2* vm, int (*pfn)(HSQU
     SQSharedStateHud2* pShared = vm->m_pShared;
     if (pShared->m_nErrorFlag != 0)
     {
-        Script_ThrowVMErrorHud2(pShared->m_pErrorCtx, vm);
+        ScriptNative::PopPendingError(pShared->m_pErrorCtx, vm);
         return -1;
     }
     return nRet;
@@ -435,7 +434,7 @@ static __forceinline int HudVM_VMIntThunk(HSQUIRRELVM_Hud2* vm, int nVal, int (*
     SQSharedStateHud2* pShared = vm->m_pShared;
     if (pShared->m_nErrorFlag != 0)
     {
-        Script_ThrowVMErrorHud2(pShared->m_pErrorCtx, vm);
+        ScriptNative::PopPendingError(pShared->m_pErrorCtx, vm);
         return -1;
     }
     return nRet;
@@ -505,12 +504,12 @@ static __forceinline int HudVM_StrEntThunk2(HSQUIRRELVM_Hud2* vm, const char* (*
         return -1;
     const char* psz = pfn(pEnt);
     int nRet = -1;
-    sq_pushstring_hud2(vm, psz, nRet);
+    ScriptNative::PushString(vm, psz, nRet);
     SQSharedStateHud2* pShared = vm->m_pShared;
     if (pShared->m_nErrorFlag == 0)
         nRet = 1;
     else
-        Script_ThrowVMErrorHud2(pShared->m_pErrorCtx, vm);
+        ScriptNative::PopPendingError(pShared->m_pErrorCtx, vm);
     return nRet;
 }
 
@@ -724,7 +723,7 @@ float C_Titan_Cockpit_GetElapsedTime(TitanCockpit2* self)
             }
         }
     }
-    Hud_ScriptErr2("Cockpit has no owner.\n");
+    DevWarning_8ddb70("Cockpit has no owner.\n");
     return 0.0f;
 }
 
@@ -824,7 +823,7 @@ static __forceinline bool Hud_DoesSoundEventExistImpl(const char* psz)
     u8 ch = (u8)*psz;
     if (ch == '\0')
     {
-        Hud_ScriptErr2("%s: Sound name was empty string!\n", "ScriptDoesAliasExist_Client");
+        DevWarning_8ddb70("%s: Sound name was empty string!\n", "ScriptDoesAliasExist_Client");
         return false;
     }
     u64 hash = 0xcbf29ce484222325ull;

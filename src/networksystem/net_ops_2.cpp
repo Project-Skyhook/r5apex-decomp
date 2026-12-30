@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <string.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -599,7 +600,6 @@ extern "C" DECOMP_NOINLINE const char* SVC_CrosshairAngle_ToString(SVC_Crosshair
 namespace ag_u2 {
 // Source Engine: Network server queries, persistence field accessors, client state, registry, and event trace helpers.
 
-extern "C" void __fastcall Engine_FreeSized(void* ptr, size_t size); // 0x14117fcf0
 
 // =============================================================================
 // 0x1403456e0 sprintf_s<256>
@@ -753,7 +753,7 @@ extern "C" DECOMP_NOINLINE void* __fastcall CTextureListPanel_vfunc_37(void* sel
     *reinterpret_cast<void***>(self) = g_TextureListPanelVtbl;
     Panel_Destroy(self);
     if (flags & 1)
-        Engine_FreeSized(self, 0x430);
+        operator_delete_sized(self, 0x430);
     return self;
 }
 

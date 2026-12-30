@@ -79,7 +79,6 @@ void  B1X_7B4FF1(void* a, void* b, void* c, s32 d, float e);    // 0x1407221c0
 void  B1X_8CED50(void* a, void* b, void* c, void* d, s32 e, s32 f, s32 g, s32 h, float i); // 0x140b768a0
 void  B1X_8B3522(void* out, void* b, void* c, B1X_Vec* v);      // 0x1408ed2e0
 s32   B1X_91E849(void* ent, s32 val);                           // 0x1405fa690
-void  B1X_Warning(const char* fmt, ...);                        // 0x1408ddb70
 void  B1X_85FB40(u8* self, s32 g, s32* outA, s32* outB, bool flag); // 0x14089d7c0
 float B1X_856E82(void* ent);                                    // 0x140865d90
 u64*  B1X_8D4DE9(u64* out);                                     // 0x1411bbd44
@@ -150,7 +149,7 @@ bool B1X_91E810(u8* self, s32 lo, s32 hi, float t) {
 // @decomp va=0x1408cc130 symbol=B1X_8CC130 status=cleaned name=sub_1408cc130 subsys=client_entities
 float B1X_8CC130(void) {
     if (!g_b1xTimerStarted) {
-        B1X_Warning(s_b1xTimerNotStart);
+        DevWarning_8ddb70(s_b1xTimerNotStart);
         return 0.0f;
     }
     u64 now = __rdtsc();
@@ -1750,7 +1749,6 @@ extern "C" void T1_222240(void* a, const char* fmt, va_list ap);
 extern "C" void T1_88A9C0(void* p);
 extern "C" void T1_61E720(void* p);
 extern "C" u8   T1_8B1740(void* p);
-extern "C" void T1_Warning(const char* fmt, ...);
 extern "C" void T1_78E990(u8 a, u8 b);
 extern "C" void T1_8AE380(u8* self);
 extern "C" void T1_8FE730(u8* vec);
@@ -1824,7 +1822,7 @@ extern "C" DECOMP_NOINLINE void T1_7915D0(s32 id)
 {
     typedef bool (__fastcall* Fn)(void*, s32);
     if (!(*(Fn*)(*(u8**)g_pT1_791 + 0xdd8))(g_pT1_791, id))
-        T1_Warning("Unable to execute this message");
+        DevWarning_8ddb70("Unable to execute this message");
 }
 
 // @decomp va=0x140936580 symbol=T1_936580 status=cleaned name=CHorizontalCommunityChatRoomList::vfunc_104 subsys=client_entities
@@ -2290,7 +2288,6 @@ extern "C" void T5_11BD6D0(char* dst, const char* src, s64 cap);
 extern "C" __declspec(dllimport) u32 GetCurrentThreadId(void);
 extern "C" void T5_109AED0(void* v, void* obj, T5_SQObj* out);
 extern "C" void T5_10833A0(void* v, const char* fmt, const char* exp, const char* got);
-extern "C" void T5_1061A50(T5_VM* v, const char* s, s32 len);
 extern "C" u16 T5_771020(const char* tag, const char* name);
 extern "C" void T5_1061CD0(T5_VM* v, s32 b);
 extern "C" void* T5_4744E0(void* kv, const char* key, bool create);
@@ -2338,7 +2335,7 @@ extern "C" DECOMP_NOINLINE s32 T5_7AE4E0(T5_VM* v)
         DevWarning_8ddb70("Invalid button ID: %d", btn);
         s = g_szT5_Empty;
     }
-    T5_1061A50(v, s, -1);
+    ScriptNative::PushString(v, s, -1);
     T5_Shared* sh = v->m_pShared;
     if (!sh->m_nError)
         return 1;
@@ -2567,7 +2564,6 @@ extern "C" void T10_1061CD0(T10_VM* v, s32 b);
 extern "C" u64 T10_FB3590(const char* s);
 extern "C" bool T10_FB35F0(u64 h, const char* mod, void* out);
 extern "C" const char* T10_465100(void);
-extern "C" void T10_1061A50(T10_VM* v, const char* s, s32 len);
 extern "C" void T10_91D210(const char* s);
 extern "C" void T10_11BD6D0(char* dst, const char* src, s64 cap);
 extern "C" u8* T10_720DC0(T10_VM* v, s32 idx);
@@ -2624,7 +2620,7 @@ extern "C" DECOMP_NOINLINE s32 T10_7AB0B0(T10_VM* v)
     EnterCriticalSection(g_T10_Lock_7AB);
     const char* s = T10_465100();
     LeaveCriticalSection(g_T10_Lock_7AB);
-    T10_1061A50(v, s, -1);
+    ScriptNative::PushString(v, s, -1);
     T10_Shared* sh = v->m_pShared;
     if (!sh->m_nError)
         return 1;
@@ -3398,14 +3394,12 @@ extern VCB2_CheckMgr* g_vcb2CheckMgr;   // 0x14d415040
 VCB2_Alloc* VCB2_CreateAlloc(void);                             // 0x140462930
 void VCB2_RegCmd(const char* name, void* cb);                   // 0x1408aca20
 VCB2_Menu* VCB2_GetPanel(void* obj);                            // 0x1407861b0
-void VCB2_Warning(const char* fmt, ...);                        // 0x1408ddb70
 bool VCB2_MenuActive(void* type);                               // 0x14092b0e0
 void VCB2_MenuPush(VCB2_Menu*** arr, VCB2_Menu** p);            // 0x1401e97e0
 void VCB2_MenuClose(VCB2_Menu* m);                              // 0x140786720
 u16* VCB2_LookupWep(const char* name);                          // 0x1408e3b70
 void VCB2_Unlink(u8* ent);                                      // 0x14084c690
 void VCB2_ClearList(u8* ent, s32 flag);                         // 0x14084c500
-void VCB2_PushStr(VCB2_VM* v, const char* s, s32 len);          // 0x141061a50
 void VCB2_FreeBuf(void* p, s64 cap);                            // 0x1401c8320
 void VCB2_GrowVec(VCB2_FilterVec* v, s64 add);                  // 0x1406b65d0
 s32  VCB2_GetRuiHandle(VCB2_VM* v, s32 idx);                    // 0x140720a20
@@ -3430,10 +3424,10 @@ s32 VCB2_7AE430(VCB2_VM* v) {
     if (id <= 0x8a) {
         name = g_vcb2Input->vtbl->GetBtnName(g_vcb2Input, g_vcb2BtnCodes[(s64)(s32)id * 9], 1);
     } else {
-        VCB2_Warning(s_vcb2BadBtn, id);
+        DevWarning_8ddb70(s_vcb2BadBtn, id);
         name = s_vcb2Empty;
     }
-    VCB2_PushStr(v, name, -1);
+    ScriptNative::PushString(v, name, -1);
     if (!v->m_pShared->m_nError)
         return 1;
     ScriptNative::PopPendingError(v->m_pShared->m_pErr, v);

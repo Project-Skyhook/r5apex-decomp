@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <math.h>
 
 // --- Merged from engine_ops_fpprecise.cpp ---
@@ -136,7 +137,6 @@ extern f32 g_TickInterval222;
 extern "C" void __fastcall MsgQueue_Enqueue(u8* queue, f32 time); // 0x1402c2f20
 extern "C" void __fastcall MsgNode_Dispatch(void* payload, void* buf, void* userData, s32 byteCount); // 0x1402c2ca0
 extern "C" void __fastcall MsgQueue_Unlink(u8* queue, MsgNode222* node); // 0x1402a1230
-extern "C" void __fastcall Engine_FreeSized222(void* ptr, size_t size); // 0x14117fcf0
 extern "C" void __fastcall MsgNode_Reset(void* cleanup); // 0x1401fb5b0
 
 // @decomp va=0x140204850 symbol=CEngineClient_vfunc_222 status=cleaned name=CEngineClient::vfunc_222 subsys=engine_core
@@ -165,7 +165,7 @@ extern "C" DECOMP_NOINLINE void __fastcall CEngineClient_vfunc_222(void* /*self*
         {
             MsgQueue_Unlink(g_MsgQueue222, node);
             if (node->payload)
-                Engine_FreeSized222(node->payload, 1);
+                operator_delete_sized(node->payload, 1);
             MsgNode_Reset(node->cleanup);
             node->next = g_pFreeMsgHead;
             g_pFreeMsgHead = node;
@@ -187,7 +187,7 @@ extern "C" DECOMP_NOINLINE void __fastcall CEngineClient_vfunc_222(void* /*self*
             }
             MsgQueue_Unlink(g_MsgQueue222, node);
             if (node->payload)
-                Engine_FreeSized222(node->payload, 1);
+                operator_delete_sized(node->payload, 1);
             MsgNode_Reset(node->cleanup);
             node->next = g_pFreeMsgHead;
             g_pFreeMsgHead = node;

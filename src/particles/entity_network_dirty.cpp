@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -771,7 +772,6 @@ extern "C" void SetEntPosDWB(void* pEnt, const f32* pPos);
 extern "C" void SetEntAngDWB(void* pEnt, const f32* pAng);
 extern "C" void ErrorDWB(const char* fmt, ...);
 extern "C" void SendEvtDWB(const char* pszName, const void* pEvt);
-extern "C" void FreeSizedDWB(void* pMem, size_t nBytes);
 extern "C" void MemSetDWB(void* dst, s32 val, size_t n);
 extern "C" void SprintfDWB(char* dst, const char* fmt, ...);
 extern "C" void AddSub1DWB(void* pEnt, const char* pszName, s32 nFlag);
@@ -918,7 +918,7 @@ void ViewModel_ResetSubDWB(ViewModelDWB* pVM, bool bClearFirst)
     {
         for (s32 i = pVM->m_nFreeCount1198 - 1; i >= 0; --i)
         {
-            FreeSizedDWB(pVM->m_pFree1118[i], 0x31c);
+            operator_delete_sized(pVM->m_pFree1118[i], 0x31c);
             pVM->m_pFree1118[i] = pVM->m_pFree1118[--pVM->m_nFreeCount1198];
             pVM->m_pFree1118[pVM->m_nFreeCount1198] = nullptr;
         }
@@ -933,7 +933,7 @@ void ViewModel_ResetSubDWB(ViewModelDWB* pVM, bool bClearFirst)
     }
     for (s32 i = pVM->m_nFreeCount10C8 - 1; i >= 0; --i)
     {
-        FreeSizedDWB(pVM->m_pFree1048[i], 0x31c);
+        operator_delete_sized(pVM->m_pFree1048[i], 0x31c);
         pVM->m_pFree1048[i] = pVM->m_pFree1048[--pVM->m_nFreeCount10C8];
         pVM->m_pFree1048[pVM->m_nFreeCount10C8] = nullptr;
     }

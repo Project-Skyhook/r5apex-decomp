@@ -2468,6 +2468,44 @@ extern "C" DECOMP_NOINLINE int GetPersistentVar_1408CDF20(VM* vm, void* key, voi
     }
     return -1;
 }
+
+// @decomp va=0x1408ce230 symbol=GetPersistentVarAsInt_1408CE230 status=cleaned name=GetPersistentVarAsInt subsys=client_entities
+extern "C" DECOMP_NOINLINE int GetPersistentVarAsInt_1408CE230(VM* vm, Value* slot, int value, int client)
+{
+    if (Disallowed_142320238->value && Globals_14171F448->mode == 3 && Current_140C44B60()->singlePlayer > 0)
+    {
+        Warn_1408DDB70("ScriptDisallowedToUsePersistenceOnSP is set ( call not allowed ).\n");
+        return 0;
+    }
+    if (!Call<0xac8, bool>(Engine_14D415040, client))
+    {
+        Warn_1408DDB70("Persistent data not available for client #%d.\n", client);
+        return -1;
+    }
+    slot = nullptr;
+    const char* name = nullptr;
+    if (Read_141061510(vm, 2, 0x8000010, &slot))
+        name = slot->stringObject + 0x40;
+    // The ".s" binding requires a string in slot 2.
+    if (!*name)
+    {
+        Warn_1408DDB70("Blank var name not allowed.\n");
+        return -1;
+    }
+    void* key;
+    if (!Call<0xad0, bool>(Engine_14D415040, client, name, &key))
+    {
+        Warn_1408DDB70("Invalid var name '%s'.\n", name);
+        return -1;
+    }
+    if (!Call<0xb08, bool>(Engine_14D415040, client, key, &value))
+    {
+        Warn_1408DDB70("Invalid var to retrieve as int: '%s'\n", name);
+        return -1;
+    }
+    Integer_141061C70(vm, value);
+    return 1;
+}
 } // namespace src_m19
 
 // --- Merged from zqsp_releasepanel.cpp ---

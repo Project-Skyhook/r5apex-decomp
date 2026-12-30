@@ -1,6 +1,7 @@
 // Supporting engine utility, ConVar, KeyValues, RNG, and client-interface methods (physics module range)
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 // ---------------------------------------------------------------------------
 // External runtime / engine interfaces & symbols
@@ -218,7 +219,6 @@ extern "C" {
     void* g_pMaterialSystemConfig;
     extern u8 g_ClientRenderTargets[8];
 
-    void Support_OperatorDelete(void* ptr, size_t size);
     ConCommandBase* CCvar_FindCommandBaseInternal(void* list, const char* name);
     void VoiceMgr_WarnNull();
     float C_Player_GetAirSlowMoScale(void* player);
@@ -555,7 +555,7 @@ extern "C" DECOMP_NOINLINE s32 CVTFTexture_ComputeTotalSize(CVTFTexture* self)
 extern "C" DECOMP_NOINLINE void* IClassMap_VectorDtor(void** self, u32 flags)
 {
     *self = &g_IClassMap_vftable;
-    if (flags & 1) Support_OperatorDelete(self, 8);
+    if (flags & 1) operator_delete_sized(self, 8);
     return self;
 }
 
@@ -563,7 +563,7 @@ extern "C" DECOMP_NOINLINE void* IClassMap_VectorDtor(void** self, u32 flags)
 extern "C" DECOMP_NOINLINE void* IHandleEntity_ScalarDtor(void** self, u32 flags)
 {
     *self = &g_IHandleEntity_vftable;
-    if (flags & 1) Support_OperatorDelete(self, 0x10);
+    if (flags & 1) operator_delete_sized(self, 0x10);
     return self;
 }
 
@@ -571,7 +571,7 @@ extern "C" DECOMP_NOINLINE void* IHandleEntity_ScalarDtor(void** self, u32 flags
 extern "C" DECOMP_NOINLINE void* IClientModelRenderable_VectorDtor(void** self, u32 flags)
 {
     *self = &g_IClientModelRenderable_vftable;
-    if (flags & 1) Support_OperatorDelete(self, 8);
+    if (flags & 1) operator_delete_sized(self, 8);
     return self;
 }
 
@@ -579,7 +579,7 @@ extern "C" DECOMP_NOINLINE void* IClientModelRenderable_VectorDtor(void** self, 
 extern "C" DECOMP_NOINLINE void* IClientThinkable_VectorDtor(void** self, u32 flags)
 {
     *self = &g_IClientThinkable_vftable;
-    if (flags & 1) Support_OperatorDelete(self, 8);
+    if (flags & 1) operator_delete_sized(self, 8);
     return self;
 }
 
@@ -587,7 +587,7 @@ extern "C" DECOMP_NOINLINE void* IClientThinkable_VectorDtor(void** self, u32 fl
 extern "C" DECOMP_NOINLINE void* IClientMode_VectorDtor(void** self, u32 flags)
 {
     *self = &g_IClientMode_vftable;
-    if (flags & 1) Support_OperatorDelete(self, 8);
+    if (flags & 1) operator_delete_sized(self, 8);
     return self;
 }
 
@@ -595,7 +595,7 @@ extern "C" DECOMP_NOINLINE void* IClientMode_VectorDtor(void** self, u32 flags)
 extern "C" DECOMP_NOINLINE void* C_PlayerState_ScalarDtor(void** self, u32 flags)
 {
     *self = &g_C_PlayerState_vftable;
-    if (flags & 1) Support_OperatorDelete(self, 0x80);
+    if (flags & 1) operator_delete_sized(self, 0x80);
     return self;
 }
 
@@ -603,7 +603,7 @@ extern "C" DECOMP_NOINLINE void* C_PlayerState_ScalarDtor(void** self, u32 flags
 extern "C" DECOMP_NOINLINE void* C_BaseEntityClassList_ScalarDtor(void** self, u32 flags)
 {
     *self = &g_C_BaseEntityClassList_vftable;
-    if (flags & 1) Support_OperatorDelete(self, 0x10);
+    if (flags & 1) operator_delete_sized(self, 0x10);
     return self;
 }
 

@@ -14,6 +14,8 @@ extern "C" bool SQ_GetReceiver_1410586E0(VM*, void**);
 extern "C" void SQ_PushBool_141061CD0(VM*, int);
 }
 
+extern "C" void SQ_PushString(ScriptNumeric::VM*, const char*, int);
+
 namespace ScriptNative
 {
 // Native bindings use different views of the same VM and error handler.
@@ -26,6 +28,11 @@ FORCEINLINE bool PopPendingError(void* handler, void* vm)
 {
     return CSquirrelVM_PopPendingError(static_cast<CSquirrelVMEx*>(handler),
                                        static_cast<SQVMMiles*>(vm));
+}
+
+FORCEINLINE void PushString(void* vm, const char* text, int length)
+{
+    SQ_PushString(static_cast<ScriptNumeric::VM*>(vm), text, length);
 }
 
 FORCEINLINE void PushBool(void* vm, int value)

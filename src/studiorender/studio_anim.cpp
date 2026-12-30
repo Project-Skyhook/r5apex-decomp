@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
@@ -324,7 +325,6 @@ extern "C"
     extern void CombatChar_OnWeaponHolsterStateChanged(C_BaseAnimatingEnt* pThis, bool bImmediate);
     extern void Anim_SetModelIndexInternal(C_BaseAnimatingEnt* pThis, s32 nIndex);
     extern void BoneMergeCache_Dtor(void* pCache);
-    extern void Anim_MemFreeSized(void* pPtr, u64 nSize);
     extern void Anim_DispatchEvent(void* pHandler, void* a1, void* a2, void* a3, u32 a4);
     extern void Anim_InvalidateBoneCache(void* pEnt, u32 nFlags);
 }
@@ -642,7 +642,7 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_DestroyBoneMergeCache(C_BaseAnimat
     if (pCache)
     {
         BoneMergeCache_Dtor(pCache);
-        Anim_MemFreeSized(pCache, 0x15A0u);
+        operator_delete_sized(pCache, 0x15A0u);
         pThis->m_pBoneMergeCache = nullptr;
     }
 }

@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 // ---------------------------------------------------------------------------
 // Source Engine client entity overrides: C_PropData, C_BaseViewModel, CClientEntityList, and C_GameTimescale.
@@ -16,7 +17,6 @@ extern "C" void*** g_scriptService_14D415040;
 extern "C" void KeyValues_Destroy(void*);
 extern "C" u8 g_KeyValuesSystemVGui[];
 extern "C" void* g_IMaterialProxy_vftable;
-extern "C" void Physics_OperatorDelete(void*, size_t);
 
 // @decomp va=0x140880e90 symbol=C_PropData_LevelShutdownPostEntity status=cleaned name=C_PropData::LevelShutdownPostEntity subsys=client_entities
 extern "C" DECOMP_NOINLINE void C_PropData_LevelShutdownPostEntity(u8* self)
@@ -108,7 +108,7 @@ extern "C" DECOMP_NOINLINE void* CBaseToggleTextureProxy_ScalarDtor(ToggleTextur
     self->vtable = &g_IMaterialProxy_vftable;
     self->frame = -1;
     if (flags & 1)
-        Physics_OperatorDelete(self, sizeof(*self));
+        operator_delete_sized(self, sizeof(*self));
     return self;
 }
 

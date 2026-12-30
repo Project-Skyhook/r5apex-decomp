@@ -1,6 +1,8 @@
 // Shared projectile, missile, crossbow bolt, grapple hook, physics object, and particle operator methods.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
+#include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
 
@@ -135,7 +137,6 @@ extern "C" void C_CrossbowBolt_PostThink_PM(CCrossbowBolt_PM* self);
 extern "C" void UTIL_Remove_PM(void* networkable);
 extern "C" void CCrossbowBolt_PostThink_PM(CCrossbowBolt_PM* self);
 extern "C" void PhysicsCallback_Release_PM(void* pData);
-extern "C" void OperatorDeleteSized_PM(void* ptr, size_t sz);
 extern "C" void CBaseAnimating_Spawn_PM(CGrappleHook_PM* self);
 extern "C" void CBaseEntity_SetModel_PM(CGrappleHook_PM* self, const char* pszModel);
 extern "C" void CCollisionProperty_SetSolid_PM(void* coll, s32 solidType);
@@ -143,7 +144,6 @@ extern "C" void CBaseEntity_SetMoveType_PM(CGrappleHook_PM* self, s32 moveType, 
 extern "C" void CCollisionProperty_SetSolidFlags_PM(void* coll, u32 flags);
 extern "C" void CCollisionProperty_MarkSurroundingBoundsDirty_PM(void* coll);
 extern "C" void CCollisionProperty_UpdatePartition_PM(void* coll);
-extern "C" void Script_RaiseError_PM(const char* fmt, ...);
 extern "C" void ModelPrecache_RegisterIndex_PM(s32 modelIdx);
 extern "C" void Crt_Strncpy_PM(char* dst, const char* src, size_t n);
 extern "C" void C_INIT_CreateSequentialPath_BaseV5_PM(void* self, void* ctx);
@@ -232,7 +232,7 @@ extern "C" DECOMP_NOINLINE C_PhysicsObjectRaw_PM* C_PhysicsObject_ScalarDeleting
     PhysicsCallback_Release_PM(self->m_CallbackData);
     self->vtable = g_vtable_PhysicsObject_PM;
     if (flags & 1)
-        OperatorDeleteSized_PM(self, 0xa0);
+        operator_delete_sized(self, 0xa0);
     return self;
 }
 
@@ -304,7 +304,7 @@ extern "C" DECOMP_NOINLINE void CGrappleHook_Precache()
     {
         if (!g_bAllowLatePrecache_PM && g_pStrictPrecache_PM->m_nValue != 0)
         {
-            Script_RaiseError_PM(
+            DevWarning_8ddb70(
                 "Attempted to use \"%s\" which has not been precached. Call %s( $\"%s\" ) during level load",
                 pszModel,
                 "PrecacheModel",

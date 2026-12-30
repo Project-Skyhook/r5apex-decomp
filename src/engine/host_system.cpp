@@ -2,6 +2,7 @@
 // EngineClient, VRenderView, EngineTrace, ClientState & engine destructors
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* lock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* lock);
@@ -292,7 +293,6 @@ extern void*               g_CVEfxVtable;
 extern void*               g_CVoiceServerVtable;
 extern void*               g_CPrecacheSystemVtable;
 
-extern void   SizedDelete(void* ptr, size_t size);
 extern double Plat_FloatTime();
 extern void   DebugOverlay_DebugDebugOverlays(const void* a, u16 b, int c, float d);
 
@@ -310,7 +310,7 @@ extern "C" DECOMP_NOINLINE void* CVEfx_VectorDtor(void** self, u32 flags)
     *self = &g_CVEfxVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -321,7 +321,7 @@ extern "C" DECOMP_NOINLINE void* CVoiceServer_ScalarDtor(void** self, u32 flags)
     *self = &g_CVoiceServerVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -332,7 +332,7 @@ extern "C" DECOMP_NOINLINE void* CPrecacheSystem_ScalarDtor(void** self, u32 fla
     *self = &g_CPrecacheSystemVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 0x28);
+        operator_delete_sized(self, 0x28);
     }
     return self;
 }
@@ -938,7 +938,7 @@ extern "C" DECOMP_NOINLINE void* IEntityEnumerator_ScalarDtor(void** self, u32 f
     *self = &g_IEntityEnumeratorVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -949,7 +949,7 @@ extern "C" DECOMP_NOINLINE void* IRecipientFilter_VectorDtor(void** self, u32 fl
     *self = &g_IRecipientFilterVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -960,7 +960,7 @@ extern "C" DECOMP_NOINLINE void* CEntityListAlongRay_VectorDtor(void** self, u32
     *self = &g_IEntityEnumeratorVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 0x2010);
+        operator_delete_sized(self, 0x2010);
     }
     return self;
 }
@@ -971,7 +971,7 @@ extern "C" DECOMP_NOINLINE void* CTouchLinksClient_ScalarDtor(void** self, u32 f
     *self = &g_IEntityEnumeratorVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 0xD320);
+        operator_delete_sized(self, 0xD320);
     }
     return self;
 }
@@ -982,7 +982,7 @@ extern "C" DECOMP_NOINLINE void* CEngineClient_ScalarDtor(void** self, u32 flags
     *self = &g_CEngineClientVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }

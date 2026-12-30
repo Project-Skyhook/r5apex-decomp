@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
 #include <string.h>
 
@@ -347,7 +348,6 @@ extern char g_szURLButtonScratchA[0x400];
 extern char g_szURLButtonScratchB[0x400];
 extern void (*g_pfnSteamInitCallback)(int);
 
-void FreeSizedBM(void* pMem, size_t nSize);
 void* PanelFactory_GetRegistry();
 void* PanelFactory_FindOrCreate(void* pRegistry, const char* pszClassName);
 void BaseModPanel_OnGameUIActivated(CVGuiPanelBM* pPanel);
@@ -378,7 +378,7 @@ extern "C" DECOMP_NOINLINE void* IGameUI_ScalarDeletingDtor(void** self, u32 fla
     *self = &g_IGameUIVftable;
     if (flags & 1)
     {
-        FreeSizedBM(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -396,7 +396,7 @@ extern "C" DECOMP_NOINLINE void* CGameUI_ScalarDeletingDtor(void** self, u32 fla
     *self = &g_IGameUIVftable;
     if (flags & 1)
     {
-        FreeSizedBM(self, 0x1a0);
+        operator_delete_sized(self, 0x1a0);
     }
     return self;
 }

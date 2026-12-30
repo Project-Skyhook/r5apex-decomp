@@ -1,6 +1,7 @@
 // Source Engine inputsystem & vgui2: CInputWin32, CWin32Surface, CSystem, CScheme, CVGui, VPanel
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <stdarg.h>
 #include <string.h>
 
@@ -424,7 +425,6 @@ extern double g_flMsPerSec3;
 char* strncpy_in3(char* dst, const char* src, u64 n);
 u16* wcsncpy_in3(u16* dst, const u16* src, u64 n);
 const char* strstr_in3(const char* hay, const char* needle);
-void Input_FreeIn3(void* p, u64 sz);
 int CtxList_AllocNode3(void* list);
 void CtxList_UnlinkFree3(void* list, int idx);
 void CInputWin32_InitContext3(s64 unusedIdx, input3::InputContext3* ctx);
@@ -550,7 +550,7 @@ int Win32Surface_MonitorEnumProc(void* hMon, void* hdc, const input3::Rect4* lpr
 void* IBorder_ScalarDeletingDtor(void** self, u32 flags) {
     *self = &g_Vtbl_IBorder3;
     if (flags & 1) {
-        Input_FreeIn3(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }

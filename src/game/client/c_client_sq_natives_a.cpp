@@ -1,5 +1,6 @@
 // Client Squirrel native bindings and team statistic queries (part A).
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 
 // ===========================================================================
@@ -218,7 +219,6 @@ extern int g_nConVarSlot;
 extern bool (*g_pfnCheckStr)(const char* s);
 extern void sq_pushinteger_W7(SQVMClient* vm, int v);
 extern void sq_pushfloat_W7(SQVMClient* vm, float v);
-extern void sq_pushstring_W7(SQVMClient* vm, const char* s, int len);
 extern void sq_pushstring_w_W7(SQVMClient* vm, const void* s, int len);
 extern void sq_pushvec_W7(SQVMClient* vm, const void* v);
 extern void* GetScriptSetting_W7(SQVMClient* vm, int type, int extra);
@@ -277,7 +277,7 @@ extern "C" DECOMP_NOINLINE int SqEngineCallTwoStrCF0(SQVMClient* vm)
 // @decomp va=0x1407ab340 symbol=SqPushStateName status=cleaned name=SqPushStateName subsys=client_entities
 extern "C" DECOMP_NOINLINE int SqPushStateName(SQVMClient* vm)
 {
-    sq_pushstring_W7(vm, g_pszStateNames[g_byStateIdx], -1);
+    ScriptNative::PushString(vm, g_pszStateNames[g_byStateIdx], -1);
     return FinishSqOne(vm);
 }
 
@@ -286,7 +286,7 @@ extern "C" DECOMP_NOINLINE int SqPushSlotName(SQVMClient* vm)
 {
     int idx = g_nCurSlotIdx;
     const char* psz = (idx == -1) ? "" : g_SlotEntries[idx].m_szName;
-    sq_pushstring_W7(vm, psz, -1);
+    ScriptNative::PushString(vm, psz, -1);
     return FinishSqOne(vm);
 }
 
@@ -411,7 +411,7 @@ extern "C" DECOMP_NOINLINE int SqGetSettingString(SQVMClient* vm)
     }
     else
     {
-        sq_pushstring_W7(vm, *ppVal, -1);
+        ScriptNative::PushString(vm, *ppVal, -1);
         ret = 1;
     }
     SQSharedStateClient* ss = vm->_shared;
@@ -586,8 +586,6 @@ extern IVFuncObjW7* g_pPoolMgrW7;
 extern IVFuncObjW7 g_EventMgrW7;
 extern u8 g_bEventMgrReadyW7;
 
-extern void sq_throwerror_w7(SQObjectW7* pErr, SQVMW7* vm);
-extern void Warning_w7(const char* fmt, ...);
 extern void LogNotReady_w7(const char* fmt, ...);
 extern void* LookupVecEnt_w7(const char* pName, const void* pA, const void* pB);
 extern s32 PushEnt_w7(SQVMW7* vm, void* pEnt);
@@ -602,7 +600,7 @@ inline s32 SqEpilogue(SQVMW7* vm, s32 ret)
     SQSharedStateW7* ss = vm->_sharedstate;
     if (ss->_hasError == 0)
         return ret;
-    sq_throwerror_w7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -703,7 +701,7 @@ extern "C" s32 SqSetStateFlagActive(SQVMW7* vm)
 {
     CStateFlagObjW7* p = g_pStateFlagW7;
     if (!p)
-        Warning_w7("ModelFX_HideFromLocalPlayer: group is not set");
+        DevWarning_8ddb70("ModelFX_HideFromLocalPlayer: group is not set");
     else
         p->m_bActive = 1;
     return SqEpilogue(vm, 0);
@@ -713,7 +711,7 @@ extern "C" s32 SqSetStateFlagActive(SQVMW7* vm)
 extern "C" s32 SqDecrementRefCount(SQVMW7* vm)
 {
     if (g_nRefCountW7 == 0)
-        Warning_w7("PopLockFOV called more often than PushLockFOV. This could also be caused by calling PushLockFOV before level init.\n");
+        DevWarning_8ddb70("PopLockFOV called more often than PushLockFOV. This could also be caused by calling PushLockFOV before level init.\n");
     else
         --g_nRefCountW7;
     return SqEpilogue(vm, 0);
@@ -728,7 +726,7 @@ extern "C" s32 SqVObjCall58(SQVMW7* vm)
     --g_nDepthW7;
     if (ss->_hasError == 0)
         return 0;
-    sq_throwerror_w7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -793,7 +791,7 @@ extern "C" s32 SqEnableTimeMode(SQVMW7* vm)
 extern "C" s32 SqShutdownSysObj(SQVMW7* vm)
 {
     if (!g_bReadyFlagW7)
-        Warning_w7("LiveStream_Suspend called when live stream was disabled.\n");
+        DevWarning_8ddb70("LiveStream_Suspend called when live stream was disabled.\n");
     else
     {
         reinterpret_cast<void(*)(IVFuncObjW7*)>(g_pSysObjW7->vftable[0x8a8 / 8])(g_pSysObjW7);
@@ -817,7 +815,7 @@ extern "C" s32 SqSetQualityMode(SQVMW7* vm)
     if (static_cast<u32>(mode) <= 2u)
         g_nQualityModeW7 = mode;
     else
-        Warning_w7("Enum state value %d does not index CROSSHAIR_STATE_COUNT");
+        DevWarning_8ddb70("Enum state value %d does not index CROSSHAIR_STATE_COUNT");
     return SqEpilogue(vm, 0);
 }
 
@@ -943,10 +941,7 @@ struct CFloat2W7
     float y;
 };
 
-extern void sq_throwerror_w7(SQObjectW7* pErr, SQVMW7* vm);
-extern void Warning_w7(const char* fmt, ...);
 extern void sq_pushbool_w7(SQVMW7* vm, bool bVal);
-extern void sq_pushstring_w7(SQVMW7* vm, const char* pszStr, s32 len);
 extern void sq_pushasset_w7(SQVMW7* vm, const char* pszStr, s32 len);
 extern bool sq_getentity_w7(SQVMW7* vm, void** ppEnt);
 extern void SetSlotFlag_w7(void* pObj, s32 slot);
@@ -982,7 +977,7 @@ inline s32 SqEpilogue(SQVMW7* vm, s32 ret)
     SQSharedStateW7* ss = vm->_sharedstate;
     if (ss->_hasError == 0)
         return ret;
-    sq_throwerror_w7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -1012,7 +1007,7 @@ extern "C" s32 SqSetSlotFlagChecked(SQVMW7* vm)
     if (static_cast<u32>(slot) <= 0x1fu)
         SetSlotFlag_w7(g_SlotTableW7, slot);
     else
-        Warning_w7("ScriptColorCorrection_Release: Invalid colorcorrection index: %d\n");
+        DevWarning_8ddb70("ScriptColorCorrection_Release: Invalid colorcorrection index: %d\n");
     return SqEpilogue(vm, 0);
 }
 
@@ -1034,7 +1029,7 @@ extern "C" s32 SqCheckClientSysDD8(SQVMW7* vm)
 {
     s32 idx = sq_getint_arg(vm, 1);
     if (!reinterpret_cast<bool(*)(IVFuncObjW7*, s32)>(g_pClientSysW7->vftable[0xdd8 / 8])(g_pClientSysW7, idx))
-        Warning_w7("Unable to execute this message");
+        DevWarning_8ddb70("Unable to execute this message");
     return SqEpilogue(vm, 0);
 }
 
@@ -1055,7 +1050,7 @@ extern "C" s32 SqDispatchHashC48(SQVMW7* vm)
 {
     CStringObjW7* sObj = static_cast<CStringObjW7*>(vm->_stackbase[1]._pPtr);
     if (sObj->m_szValue[0] == '\0')
-        Warning_w7("userIdString cannot be an empty string");
+        DevWarning_8ddb70("userIdString cannot be an empty string");
     else
     {
         void* h = HashString_w7(sObj->m_szValue);
@@ -1069,7 +1064,7 @@ extern "C" s32 SqDispatchHashC20(SQVMW7* vm)
 {
     CStringObjW7* sObj = static_cast<CStringObjW7*>(vm->_stackbase[1]._pPtr);
     if (sObj->m_szValue[0] == '\0')
-        Warning_w7("userIdString cannot be an empty string");
+        DevWarning_8ddb70("userIdString cannot be an empty string");
     else
     {
         void* h = HashString_w7(sObj->m_szValue);
@@ -1083,7 +1078,7 @@ extern "C" s32 SqDispatchHash5E8(SQVMW7* vm)
 {
     CStringObjW7* sObj = static_cast<CStringObjW7*>(vm->_stackbase[1]._pPtr);
     if (sObj->m_szValue[0] == '\0')
-        Warning_w7("userIdString cannot be an empty string");
+        DevWarning_8ddb70("userIdString cannot be an empty string");
     else
     {
         void* h = HashString_w7(sObj->m_szValue);
@@ -1097,7 +1092,7 @@ extern "C" s32 SqHudSysCall4C8(SQVMW7* vm)
 {
     s32 idx = sq_getint_arg(vm, 1);
     if (idx < 0)
-        Warning_w7("Count must be >= 0 (%d)");
+        DevWarning_8ddb70("Count must be >= 0 (%d)");
     else
         reinterpret_cast<void(*)(IVFuncObjW7*, s32)>(g_pHudSysW7->vftable[0x4c8 / 8])(g_pHudSysW7, idx);
     return SqEpilogue(vm, 0);
@@ -1108,7 +1103,7 @@ extern "C" s32 SqHudSysCall528(SQVMW7* vm)
 {
     s32 idx = sq_getint_arg(vm, 1);
     if (idx < 0)
-        Warning_w7("achievementId CANNOT be negative");
+        DevWarning_8ddb70("achievementId CANNOT be negative");
     else
         reinterpret_cast<void(*)(IVFuncObjW7*, s32)>(g_pHudSysW7->vftable[0x528 / 8])(g_pHudSysW7, idx);
     return SqEpilogue(vm, 0);
@@ -1139,7 +1134,7 @@ extern "C" s32 SqSetConfigMode(SQVMW7* vm)
     if (static_cast<u32>(mode) <= 5u)
         reinterpret_cast<void(*)(IVFuncObjW7*, s32)>(g_ConfigObjW7.vftable[0x238 / 8])(&g_ConfigObjW7, mode);
     else
-        Warning_w7("ActivateOffhandWeaponByIndex: Invalid offhand weapon index specified.");
+        DevWarning_8ddb70("ActivateOffhandWeaponByIndex: Invalid offhand weapon index specified.");
     return SqEpilogue(vm, 0);
 }
 
@@ -1148,7 +1143,7 @@ extern "C" s32 SqGetClientSysStr270(SQVMW7* vm)
 {
     s32 idx = sq_getint_arg(vm, 1);
     const char* s = reinterpret_cast<const char*(*)(IVFuncObjW7*, s64)>(g_pClientSysW7->vftable[0x270 / 8])(g_pClientSysW7, idx);
-    sq_pushstring_w7(vm, s, -1);
+    ScriptNative::PushString(vm, s, -1);
     return SqEpilogue(vm, 1);
 }
 
@@ -1157,7 +1152,7 @@ extern "C" s32 SqInitClientSys8B0(SQVMW7* vm)
 {
     reinterpret_cast<void(*)(IVFuncObjW7*)>(g_pClientSysW7->vftable[0x8b0 / 8])(g_pClientSysW7);
     if (g_bSysInitializedW7)
-        Warning_w7("LiveStream_Resume called when live stream wasn't disabled.\n");
+        DevWarning_8ddb70("LiveStream_Resume called when live stream wasn't disabled.\n");
     else
     {
         reinterpret_cast<void(*)(IVFuncObjW7*)>(g_pClientSysW7->vftable[0x8b0 / 8])(g_pClientSysW7);
@@ -1170,7 +1165,7 @@ extern "C" s32 SqInitClientSys8B0(SQVMW7* vm)
 extern "C" s32 SqGetSlotDescName(SQVMW7* vm)
 {
     s32 idx = sq_getint_arg(vm, 1);
-    sq_pushstring_w7(vm, g_pSlotDescsW7[idx].m_pszName, -1);
+    ScriptNative::PushString(vm, g_pSlotDescsW7[idx].m_pszName, -1);
     return SqEpilogue(vm, 1);
 }
 
@@ -1179,7 +1174,7 @@ extern "C" s32 SqGetClientSysStrD58(SQVMW7* vm)
 {
     CStrResultW7* res = reinterpret_cast<CStrResultW7*(*)(IVFuncObjW7*)>(g_pClientSysW7->vftable[0xd58 / 8])(g_pClientSysW7);
     const char* psz = (res && res->m_bValid && res->m_nLen >= 1) ? res->m_szText : g_szEmptyW7;
-    sq_pushstring_w7(vm, psz, -1);
+    ScriptNative::PushString(vm, psz, -1);
     return SqEpilogue(vm, 1);
 }
 } // namespace Sec_w7_client_sq_natives_3
@@ -1265,10 +1260,7 @@ struct IVFuncObjW7
     void** vftable;
 };
 
-extern void sq_throwerror_w7(SQObjectW7* pErr, SQVMW7* vm);
-extern void Warning_w7(const char* fmt, ...);
 extern void sq_pushbool_w7(SQVMW7* vm, bool bVal);
-extern void sq_pushstring_w7(SQVMW7* vm, const char* pszStr, s32 len);
 extern bool sq_getentity_w7(SQVMW7* vm, void** ppEnt);
 extern void* GetCtx_w7();
 extern void SetCtxValue_w7(void* pCtx, void* pKey, const char* pszVal);
@@ -1316,7 +1308,7 @@ inline s32 SqEpilogue(SQVMW7* vm, s32 ret)
     SQSharedStateW7* ss = vm->_sharedstate;
     if (ss->_hasError == 0)
         return ret;
-    sq_throwerror_w7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -1365,7 +1357,7 @@ extern "C" s32 SqGetClientSysStr220(SQVMW7* vm)
 {
     CStringObjW7* sObj = static_cast<CStringObjW7*>(vm->_stackbase[1]._pPtr);
     const char* res = reinterpret_cast<const char*(*)(IVFuncObjW7*, const char*, const char*)>(g_pClientSysW7->vftable[0x220 / 8])(g_pClientSysW7, sObj->m_szValue, g_szConstArgW7);
-    sq_pushstring_w7(vm, res ? res : g_szEmptyW7, -1);
+    ScriptNative::PushString(vm, res ? res : g_szEmptyW7, -1);
     return SqEpilogue(vm, 1);
 }
 
@@ -1503,10 +1495,7 @@ struct CFloat3W7
     float z;
 };
 
-extern void sq_throwerror_w7(SQObjectW7* pErr, SQVMW7* vm);
-extern void Warning_w7(const char* fmt, ...);
 extern void sq_pushbool_w7(SQVMW7* vm, bool bVal);
-extern void sq_pushstring_w7(SQVMW7* vm, const char* pszStr, s32 len);
 extern bool sq_getentity_w7(SQVMW7* vm, void** ppEnt);
 extern void PushEnt_w7(SQVMW7* vm, void* pEnt);
 extern void* HashString_w7(const char* pszStr);
@@ -1571,7 +1560,7 @@ inline s32 SqEpilogue(SQVMW7* vm, s32 ret)
     SQSharedStateW7* ss = vm->_sharedstate;
     if (ss->_hasError == 0)
         return ret;
-    sq_throwerror_w7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -1657,7 +1646,7 @@ extern "C" s32 SqCheckHashC50(SQVMW7* vm)
     bool res;
     if (sObj->m_szValue[0] == '\0')
     {
-        Warning_w7("userIdString cannot be an empty string");
+        DevWarning_8ddb70("userIdString cannot be an empty string");
         res = false;
     }
     else
@@ -1676,7 +1665,7 @@ extern "C" s32 SqCheckHashC28(SQVMW7* vm)
     bool res;
     if (sObj->m_szValue[0] == '\0')
     {
-        Warning_w7("userIdString cannot be an empty string");
+        DevWarning_8ddb70("userIdString cannot be an empty string");
         res = false;
     }
     else
@@ -1750,13 +1739,13 @@ extern "C" s32 SqSetSlotObj0(SQVMW7* vm)
     }
     else
     {
-        Warning_w7("Invalid button ID %d\n");
+        DevWarning_8ddb70("Invalid button ID %d\n");
         ret = -1;
     }
     SQSharedStateW7* ss = vm->_sharedstate;
     if (ss->_hasError == 0)
         return ret;
-    sq_throwerror_w7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -1775,13 +1764,13 @@ extern "C" s32 SqSetSlotObj1(SQVMW7* vm)
     }
     else
     {
-        Warning_w7("Invalid button ID %d\n");
+        DevWarning_8ddb70("Invalid button ID %d\n");
         ret = -1;
     }
     SQSharedStateW7* ss = vm->_sharedstate;
     if (ss->_hasError == 0)
         return ret;
-    sq_throwerror_w7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -1807,11 +1796,11 @@ extern "C" s32 SqValidateMatSysKey(SQVMW7* vm)
     if (psz && psz[0] != '\0')
     {
         if (!reinterpret_cast<s32(*)(IVFuncObjW7*, const char*)>(g_pMatSysW7->vftable[0x10 / 8])(g_pMatSysW7, psz))
-            Warning_w7("Couldn't precache '%s'.\n", psz);
+            DevWarning_8ddb70("Couldn't precache '%s'.\n", psz);
     }
     else
     {
-        Warning_w7("Empty model name.\n");
+        DevWarning_8ddb70("Empty model name.\n");
     }
     return SqEpilogue(vm, 0);
 }
@@ -1874,7 +1863,7 @@ extern "C" s32 SqHudSysGetFormattedStr(SQVMW7* vm)
         FormatStr_w7(g_szBufW7, sizeof(g_szBufW7), g_szFmtShortW7, s);
         out = g_szBufW7;
     }
-    sq_pushstring_w7(vm, out, -1);
+    ScriptNative::PushString(vm, out, -1);
     return SqEpilogue(vm, 1);
 }
 } // namespace Sec_w7_client_sq_natives_5
@@ -2021,10 +2010,7 @@ struct CGlobalEntryW7
     u8    pad_10[0xc];
 };
 
-extern void sq_throwerror_w7(SQObjectW7* pErr, SQVMW7* vm);
-extern void Warning_w7(const char* fmt, ...);
 extern void sq_pushbool_w7(SQVMW7* vm, bool bVal);
-extern void sq_pushstring_w7(SQVMW7* vm, const char* pszStr, s32 len);
 extern bool sq_getentity_w7(SQVMW7* vm, void** ppEnt);
 extern void PushEnt_w7(SQVMW7* vm, void* pEnt);
 extern double GetDoubleVal_w7();
@@ -2083,7 +2069,7 @@ inline s32 SqEpilogue(SQVMW7* vm, s32 ret)
     SQSharedStateW7* ss = vm->_sharedstate;
     if (ss->_hasError == 0)
         return ret;
-    sq_throwerror_w7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 

@@ -2,6 +2,7 @@
 // Server entity state setters, timers, pooled slots, and intrusive list helpers.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <intrin.h>
 
 struct CEdictChangeInfo
@@ -25,7 +26,6 @@ struct CBaseEntityNet
 };
 
 extern "C" CGlobalVarsServer* g_pGlobalsServer;
-extern "C" void Script_RaiseError(const char* fmt, ...);
 
 FORCEINLINE void NetworkStateChanged(CBaseEntityNet* ent)
 {
@@ -217,7 +217,7 @@ extern "C" DECOMP_NOINLINE void Entity_SetUsablePriority(CUsableEntityNet* self,
 {
     if (priority < 0 || priority > 4)
     {
-        Script_RaiseError("Usable priority not in range 0 to %i", 4);
+        DevWarning_8ddb70("Usable priority not in range 0 to %i", 4);
         return;
     }
     if (self->m_nUsablePriority != priority)

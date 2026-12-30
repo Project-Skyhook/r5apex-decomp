@@ -2,6 +2,7 @@
 // entity factory wrappers, trigger helpers, and scalar deleting destructors.
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
@@ -373,7 +374,6 @@ void AdvanceFrame_SEO2(void* ent, f32 dt);
 void Call6Args_SEO2(void* a1, void* a2, void* a3, void* a4, void* a5, s32 a6, s32 a7);
 void StrCopyN_SEO2(char* dst, const char* src, size_t n);
 void TraceRayWrap_SEO2(u32 mask, void* a2, s32 a3, f32 a4, void* a5, s32 a6, void* a7);
-void OperatorDelete_SEO2(void* ptr, size_t sz);
 void ThinkTarget_SEO2();
 void SubCleanup_SEO2(void* ptr);
 }
@@ -1317,7 +1317,7 @@ extern "C" DECOMP_NOINLINE void* CServerGameEnts_ScalarDtor_SEO2(void* self, u32
 {
     *(void**)self = g_vtable_A_141522678;
     if (flags & 1)
-        OperatorDelete_SEO2(self, 8);
+        operator_delete_sized(self, 8);
     return self;
 }
 
@@ -1326,7 +1326,7 @@ extern "C" DECOMP_NOINLINE void* CPlayerMove_ScalarDtor_SEO2(void* self, u32 fla
 {
     *(void**)self = g_vtable_A_141564958;
     if (flags & 1)
-        OperatorDelete_SEO2(self, 8);
+        operator_delete_sized(self, 8);
     return self;
 }
 

@@ -1,6 +1,7 @@
 // Server AI sensing, behavior initialization, motor, navigator, and memory routines.
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
@@ -1466,7 +1467,6 @@ extern "C"
     extern void AI_EquipWeapon(void* pActor, void* pWeapon);
     extern void AI_ComputeAbsOrigin(void* pEnt);
     extern void AI_UpdateEnemyMemory(void* pActor, void* pEnemy, Vector* pOrigin, s32 nPriority, void* pZero);
-    extern void AI_FreeSized(void* pMem, u64 nSize);
     extern void AI_DestroySubObjC0(void* pSub);
     extern void AI_DestroyBehaviorBase(void* pThis);
     extern void* g_pAIFollowVTable0;
@@ -1489,7 +1489,6 @@ extern "C"
     extern void* AI_CreateInventoryWeapon(void* pActor, void* pInv, u8 nSlot, const char* pszName, u8 bA, u8 bB, u8 bC, s32 nZero);
     extern void AI_SetWeaponOwner(void* pWeapon, void* pActor);
     extern void AI_SetWeaponSlotInternal(void* pActor, void* pArg2, s32 nSlot);
-    extern void AI_ScriptErrorStr(const char* pszFmt, const char* pszArg);
     extern void AI_ScriptErrorMsg(const char* pszMsg);
     extern AI_ErrBuf272* AI_FormatErrBuf(AI_ErrBuf272* pBuf, const char* pszFmt, ...);
     extern void AI_RaiseScriptError(void* pVM, const char* pszMsg);
@@ -1756,7 +1755,7 @@ extern "C" DECOMP_NOINLINE void CAI_FollowBehavior_Destroy(u8* pThis)
         {
             SQ_ReleaseObjRef((u8*)g_pAIScriptEnv->m_pVM08->m_pShared + 0x4050, pObj);
         }
-        AI_FreeSized(pObj, 0x10);
+        operator_delete_sized(pObj, 0x10);
         *(SQObjectAI_S**)(pThis + 0x98) = 0;
     }
     AI_DestroySubObjC0(pThis + 0xC0);
@@ -3059,7 +3058,7 @@ extern "C" DECOMP_NOINLINE s32 CAI_BaseNPC_GiveWeaponByName_B6(u8* pActor, const
     if (!pHdr || !*(void**)(pHdr + 8))
     {
         const char* pszClass = *(const char**)(pActor + 0x78);
-        AI_ScriptErrorStr("Can't give weapon to AI %s with no model", pszClass ? pszClass : "");
+        DevWarning_8ddb70("Can't give weapon to AI %s with no model", pszClass ? pszClass : "");
         return 0;
     }
     void* pWpn = AI_CreateWeaponByName_B6(pActor, pszName, pActor + 0x1688);

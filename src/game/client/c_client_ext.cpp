@@ -83,10 +83,11 @@ struct Allocator
 
 extern "C" Allocator* g_pMemAlloc;
 extern "C" Allocator* CreateGlobalMemAlloc();
-extern "C" Links* TreeLinks_1406BA860(Tree*, int);
+extern "C" Links* TreeLinks_1406BA860_W8(Tree*, int);
 extern "C" char* CopyString_1401B3310(const char*);
-extern "C" int InsertNamedBinding_1406B3300(Tree*, const Binding&);
-extern "C" void GrowListenerList_1401EE690(ListenerList*, int);
+extern "C" int NewTreeNode_1406BA540(Tree*);
+extern "C" void CUtlRBTree32_38_InsertRebalance_6bc330(Tree*, int);
+extern "C" void UtlVec8_AddMultipleToTail(ListenerList*, int);
 
 FORCEINLINE void InitializeBinding(Binding& binding, const char* name)
 {
@@ -107,9 +108,9 @@ FORCEINLINE int FindBinding(Tree& tree, const Binding& value)
     while (index != -1)
     {
         if (tree.m_LessFunc(&value, &NodeBinding(tree, index)))
-            index = TreeLinks_1406BA860(&tree, index)->m_Left;
+            index = TreeLinks_1406BA860_W8(&tree, index)->m_Left;
         else if (tree.m_LessFunc(&NodeBinding(tree, index), &value))
-            index = TreeLinks_1406BA860(&tree, index)->m_Right;
+            index = TreeLinks_1406BA860_W8(&tree, index)->m_Right;
         else
             break;
     }
@@ -160,6 +161,72 @@ FORCEINLINE int FindListener(const ListenerList& list, int count, const void* li
 }
 }
 
+// @decomp va=0x1406b3300 symbol=InsertNamedBinding_1406B3300 status=cleaned name=CKeyBindingListenerMgr::InsertNamedBinding subsys=client_entities
+extern "C" DECOMP_NOINLINE int InsertNamedBinding_1406B3300(Tree* tree, const Binding& key)
+{
+    int index = tree->m_Root;
+    int parent = -1;
+    bool left = false;
+    while (index != -1)
+    {
+        parent = index;
+        bool less = tree->m_LessFunc(&key, tree->m_pElements[index].m_pad);
+        auto* links = TreeLinks_1406BA860_W8(tree, index);
+        if (less)
+        {
+            index = links->m_Left;
+            left = true;
+        }
+        else
+        {
+            index = links->m_Right;
+            left = false;
+        }
+    }
+
+    int inserted = NewTreeNode_1406BA540(tree);
+    auto& node = tree->m_pElements[inserted];
+    node.m_Parent = parent;
+    node.m_Left = -1;
+    node.m_Right = -1;
+    node.m_Tag = 0;
+    if (parent != -1)
+    {
+        Links* owner = &tree->m_pElements[parent];
+        if (left)
+            owner->m_Left = inserted;
+        else
+            owner->m_Right = inserted;
+    }
+    else
+        tree->m_Root = inserted;
+
+    CUtlRBTree32_38_InsertRebalance_6bc330(tree, inserted);
+    ++tree->m_NumElements;
+    auto* value = reinterpret_cast<Binding*>(tree->m_pElements[inserted].m_pad);
+    value->name = key.name;
+    auto& items = value->listeners;
+    items.entries = nullptr;
+    items.capacity = 0;
+    items.growth = 0;
+    items.count = 0;
+
+    const int count = key.listeners.count;
+    void* const* data = key.listeners.entries;
+    _ReadBarrier();
+    items.count = 0;
+    if (count)
+    {
+        UtlVec8_AddMultipleToTail(&items, count);
+        const s64 tail = items.count - count;
+        if (tail > 0 && count > 0)
+            memmove(items.entries + count, items.entries, tail * sizeof(void*));
+        for (int i = 0; i < count; ++i)
+            items.entries[i] = data[i];
+    }
+    return inserted;
+}
+
 // @decomp va=0x1405c10f0 symbol=AddListenerForBinding_1405C10F0 status=cleaned name=CKeyBindingListenerMgr::AddListenerForBinding subsys=client_entities
 extern "C" DECOMP_NOINLINE void AddListenerForBinding_1405C10F0(KeyBindingListenerManager* manager, void* listener, const char* name)
 {
@@ -193,7 +260,7 @@ extern "C" DECOMP_NOINLINE void AddListenerForBinding_1405C10F0(KeyBindingListen
     const int count = list.count;
     if (FindListener(list, count, listener) == -1)
     {
-        GrowListenerList_1401EE690(&list, 1);
+        UtlVec8_AddMultipleToTail(&list, 1);
         list.entries[count] = listener;
     }
 }

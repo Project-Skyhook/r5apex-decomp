@@ -1,6 +1,7 @@
 // Source Engine: Model, Data Cache, ModelLoader & StudioRenderContext subsystem
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
 
@@ -161,7 +162,6 @@ extern void* g_CDataManagerBaseVtable;
 extern void* g_CDataManagerVtable1;
 extern void* g_CDataManagerVtable2;
 
-extern void             SizedDelete(void* ptr, size_t size);
 extern StudioMDLData_t* CMDLCache__FindMDL(CMDLCache* self, u16 hMDL, MDLCacheLinkedItem_t* pItem);
 extern StudioHdr_t*     CMDLCache__FindUncachedMDL(CMDLCache* self, u16 hMDL, MDLCacheEntry_t* pEntry, MDLCacheLinkedItem_t* pItem);
 extern void             CMDLCache__FindCachedMDL(CMDLCache* self, MDLCacheEntry_t* pEntry, MDLCacheLinkedItem_t* pItem);
@@ -228,7 +228,7 @@ extern "C" DECOMP_NOINLINE void* CDataManager_VectorDtor1(CDataManagerBase* self
     DataManagerBase_DestroyMemory(self->m_Mem);
     if (flags & 1)
     {
-        SizedDelete(self, 0xA8);
+        operator_delete_sized(self, 0xA8);
     }
     return self;
 }
@@ -247,7 +247,7 @@ extern "C" DECOMP_NOINLINE void* CDataManager_VectorDtor2(CDataManagerBase* self
     DataManagerBase_DestroyMemory(self->m_Mem);
     if (flags & 1)
     {
-        SizedDelete(self, 0xA8);
+        operator_delete_sized(self, 0xA8);
     }
     return self;
 }
@@ -608,7 +608,7 @@ extern "C" DECOMP_NOINLINE void* CStudioRenderContext_ScalarDtor(void** self, u3
     *self = &g_CStudioRenderContextVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 0x158);
+        operator_delete_sized(self, 0x158);
     }
     return self;
 }

@@ -1,6 +1,7 @@
 #include <intrin.h>
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
@@ -220,7 +221,6 @@ extern "C"
     extern u8 g_SpatialPartitionMgr[];
     extern IUniformRandomStream* g_pUniformRandomStream;
 
-    extern void Spatial_MemFreeSized(void* pPtr, u64 nSize);
     extern void C_CollisionProperty_CollisionToWorldSpace(C_CollisionPropFull* pThis, const Vector* pLocalPt, Vector* pOutWorld);
     extern void SpatialPartition_DestroyHandle(void* pMgr, u16 hPart);
     extern const char* C_BaseEntity_GetDebugName(C_EntityWithKeyValue* pThis);
@@ -253,7 +253,7 @@ extern "C" DECOMP_NOINLINE C_CollisionPropFull* C_CollisionProperty_vfunc_36(C_C
     }
     if (nFlags & 1u)
     {
-        Spatial_MemFreeSized(pThis, 0x80u);
+        operator_delete_sized(pThis, 0x80u);
     }
     return pThis;
 }

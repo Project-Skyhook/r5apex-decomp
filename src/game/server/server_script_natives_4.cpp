@@ -195,7 +195,6 @@ extern const char g_szErrMode_SSN4[];
 extern const char g_szErrIdx_SSN4[];
 
 void sq_pushentity_SSN4(SQVM_SSN4* vm, void* ent);
-void sq_pushstring_SSN4(SQVM_SSN4* vm, const char* s, s32 len);
 void sq_pushasset_SSN4(SQVM_SSN4* vm, const char* s, s32 len);
 void sq_pushvector_SSN4(SQVM_SSN4* vm, const Vector* v);
 void sq_pushinteger_SSN4(SQVM_SSN4* vm, s32 val);
@@ -382,7 +381,7 @@ extern "C" DECOMP_NOINLINE s32 SQWorld_EngineQuery1A0_SSN4(SQVM_SSN4* vm)
 // @decomp va=0x140e61810 symbol=SQWorld_GetServerStr4E8_SSN4 status=cleaned name=sub_140e61810 subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 SQWorld_GetServerStr4E8_SSN4(SQVM_SSN4* vm)
 {
-    sq_pushstring_SSN4(vm, g_pEngineServer_SSN4->GetServerStr4E8(), -1);
+    ScriptNative::PushString(vm, g_pEngineServer_SSN4->GetServerStr4E8(), -1);
     return SQCheckError_SSN4(vm, 1);
 }
 

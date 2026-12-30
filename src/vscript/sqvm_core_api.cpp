@@ -3,6 +3,7 @@
 
 #include "vscript/script_constant.h"
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include <stdarg.h>
 
 // Squirrel VM stack pop, cache rollback, and hash insert helpers
@@ -320,7 +321,6 @@ namespace SquirrelApiImpl
     void SQCompiler_Init(void* compiler, SQVM* v, const char* buf, u64 size);
     bool SQCompiler_Compile(void* compiler, bool b, SQObject* o, s32 err, SQVM* v, s32 raise);
     SQRefCounted* SQClosure_Create(SQSharedState* ss, SQObject* funcproto);
-    void sq_pushstring(SQVM* v, const char* s, s32 len);
     void sq_newslot(SQVM* v, s32 idx);
 
     // @decomp va=0x1410618a0 symbol=sq_compilebuffer status=cleaned name=sq_compilebuffer subsys=squirrel_vm
@@ -369,7 +369,7 @@ namespace SquirrelApiImpl
     {
         SQVM* v = self->m_v;
         v->Push(v->_shared->_consts);
-        sq_pushstring(self->m_v, name, -1);
+        ScriptNative::PushString(self->m_v, name, -1);
         SQObject iv;
         iv._type = 0x05000002u;
         iv._pad = 0;

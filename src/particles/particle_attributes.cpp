@@ -2,6 +2,7 @@
 // Particle operator attribute queries, parameter initialization, and SIMD simulation operators.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <stddef.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -805,7 +806,6 @@ void CGameStringPool_DtorAttr2(void* self);
 void CCopyableUtlVector_DtorAttr2(void* self);
 void PhysObjMgr_DtorAttr2(void* self);
 void dxSpace_DtorAttr2(void* self);
-void ErrorMsgAttr2(const char* pszMsg);
 void Entity_HandleSlotAttr2(void* self, u32 nSlot);
 s32 CBaseEntity_TakeDamageAttr2(void* self, void* pInfo);
 extern const char g_szSlotErrAttr2[];
@@ -972,7 +972,7 @@ extern "C" void Entity_CheckSlot2(void* self, u32 nSlot) {
         Entity_HandleSlotAttr2(self, nSlot);
         return;
     }
-    ErrorMsgAttr2(g_szSlot2ErrAttr2);
+    DevWarning_8ddb70(g_szSlot2ErrAttr2);
 }
 
 // @decomp va=0x140bd5dc0 symbol=CPhysObjSaveRestoreOps_vfunc_2 status=cleaned name=CPhysObjSaveRestoreOps::vfunc_2 subsys=particles

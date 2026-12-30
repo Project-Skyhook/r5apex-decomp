@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 #include <string.h>
@@ -240,7 +241,6 @@ void CInput_UpdateThirdPersonCamera();
 int C_Player_GetObserverMode(C_PlayerEntity* self, int nUnused);
 int ComparePredictedHandles(const void* a, const void* b);
 void QSortPlayer(void* base, s64 num, s64 width, int (*cmp)(const void*, const void*));
-void FreeSizedPlayer(void* pMem, size_t nSize);
 void GameMovement_BuildTraceParams(C_PlayerEntity* pPlayer, void* pCollide, void* pOutParams);
 void GameMovement_RunTrace(void* pParams, const Vector* pStart, const Vector* pEnd, float flRadius, void* pTrace, bool bFlag, void* pUnused0, void* pUnused1);
 bool TraceEntity_TryFastPath(C_PlayerEntity* pEnt, const Vector* pStart, const Vector* pEnd, u32 nMask, void* pFilter, void* pTrace);
@@ -556,7 +556,7 @@ extern "C" DECOMP_NOINLINE void* C_GameMovement_VectorDeletingDtor(C_GameMovemen
     self->vftable = &g_IGameMovementVftablePlayer;
     if (flags & 1)
     {
-        FreeSizedPlayer(self, 0x630);
+        operator_delete_sized(self, 0x630);
     }
     return self;
 }

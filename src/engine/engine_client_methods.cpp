@@ -1,6 +1,7 @@
 // Source Engine: CEngineClient, CClientState, CEngine, and CEngineVGui methods
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
 #include <cstring>
 #include <cstdlib>
@@ -559,7 +560,6 @@ extern u8                    g_bCmdCharTableInit;
 extern u8                    g_CmdBreakChars[0x100];
 extern IEngineClientSelf     g_EngineClientSelf;
 
-extern void            EngineSizedDelete(void* ptr, size_t size);
 extern bool            Key_CodeForBinding(const char* pBinding, void* a2, void* a3, int a4, int a5, int a6);
 extern void            EngineSubCleanup(void* pSub);
 extern bool            Engine_QuerySlotInfo(int idx, EngineQueryBuffer* out);
@@ -759,7 +759,7 @@ extern "C" DECOMP_NOINLINE CEngineObj* CEngine_vfunc_0(CEngineObj* self, u32 fla
 {
     self->m_vtable = g_CEngineVTable;
     if (flags & 1)
-        EngineSizedDelete(self, 0x40);
+        operator_delete_sized(self, 0x40);
     return self;
 }
 

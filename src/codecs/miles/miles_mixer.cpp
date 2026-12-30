@@ -4,6 +4,7 @@
 
 #include "vscript/script_cast.h"
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
@@ -258,7 +259,6 @@ void SQCompiler_InitStructDefaults(SQCompilerEx* pComp, const SQTypeStrideNode* 
 void SQThread_RemoveFromWaitList(void* a1, SQThreadMgr* pMgr, void* pState, void* pWaitList);
 void SQRefTable_Release(void* pRefTable, SQObjectEx* pObj);
 SQRefEntry* SQRefTable_AddRef(void* pRefTable, SQObjectEx* pObj, void* pOutA, void* pOutB, u8 bFlag);
-void Mem_FreeSized(void* pPtr, size_t nSize);
 SQObjectEx* CSquirrelVM_FindFunction(CSquirrelVMEx* pVM, const char* pszName, const char* pszSig, s32 nFlags);
 void CSquirrelVM_CallFunc(CSquirrelVMEx* pVM, SQObjectEx* pFunc, void* a3, void* a4, void* a5, void* a6);
 f32 Miles_EmitSoundExceptPlayer(CBaseEntityMiles* pEnt, CBaseEntityMiles* pPlayer, const char* pszSound);
@@ -409,7 +409,7 @@ extern "C" DECOMP_NOINLINE bool CSquirrelVM_CallVoidFunction(CSquirrelVMEx* self
     {
         SQRefTable_Release(self->m_pVM->m_pShared->m_RefTable, pFunc);
     }
-    Mem_FreeSized(pFunc, 0x10);
+    operator_delete_sized(pFunc, 0x10);
     return true;
 }
 
@@ -502,7 +502,7 @@ extern "C" DECOMP_NOINLINE void CSquirrelVM_DestroyDebugger(CSquirrelVMEx* self)
         self->m_nFieldD0 = 0;
         self->m_bFieldC0 = 0;
         SQDbgServer_Dtor(pDbg);
-        Mem_FreeSized(pDbg, 0x1318);
+        operator_delete_sized(pDbg, 0x1318);
         WSACleanup();
         self->m_pDbgServer = nullptr;
         self->m_pVM->m_pShared->m_pDebugger = nullptr;

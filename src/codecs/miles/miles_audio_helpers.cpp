@@ -3,6 +3,7 @@
 // Squirrel VM class, string, type, allocator, math, and free-variable helpers.
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <intrin.h>
 #include <math.h>
 
@@ -248,7 +249,6 @@ extern "C" DECOMP_NOINLINE s32 sq_setnativeclosuredevonly(SQVM* v, s32 idx, cons
     return sq_throwerror(v, "the object is not a nativeclosure");
 }
 
-extern "C" void DeleteSized(void* p, u64 sz);
 extern "C" __declspec(noreturn) void InvalidParamNoInfoNoReturn();
 
 // Deallocates count 8-byte elements, unwinding over-aligned header for allocations >= 4 KB.
@@ -266,7 +266,7 @@ extern "C" DECOMP_NOINLINE void StdDeallocate8(void* /*alloc*/, void* p, u64 cou
             InvalidParamNoInfoNoReturn();
         p = reinterpret_cast<void*>(raw);
     }
-    DeleteSized(p, bytes);
+    operator_delete_sized(p, bytes);
 }
 
 struct SQRefPtrHolder

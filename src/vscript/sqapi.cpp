@@ -2,6 +2,7 @@
 // Squirrel VM object truthiness, handle lookup, and runtime helper routines
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 // ---------------------------------------------------------------------------
 // External runtime / engine interfaces & symbols
@@ -33,7 +34,6 @@ public:
 
 extern "C" {
     extern SQHashPair g_SQPtrToHandleTable[0x2000];
-    void Script_OperatorDelete(void* ptr, size_t size);
 }
 
 // ---------------------------------------------------------------------------
@@ -82,7 +82,7 @@ extern "C" DECOMP_NOINLINE void SQPtrHolder_Destroy(void** self)
     void* ptr = *self;
     if (ptr)
     {
-        Script_OperatorDelete(ptr, 8);
+        operator_delete_sized(ptr, 8);
     }
 }
 

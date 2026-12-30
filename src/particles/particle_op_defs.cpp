@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
@@ -133,7 +134,6 @@ extern void* g_vtable_CParticleOp[];
 extern IMemAllocOp* g_pMemAllocOp;
 
 IMemAllocOp* GetMemAllocOp();
-void OperatorDeleteSized(void* pMem, size_t nSize);
 void VectorDeleteOp(void* pMem, u32 nSize);
 void ParticleStr_Assign(void* pDst, const char* pSrc, size_t nLen);
 void ParticleObj_Destroy(void* pObj);
@@ -306,25 +306,25 @@ extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyRenderDecal(void* pSelf, SRen
 // @decomp va=0x140b2a470 symbol=SQPool_FreeNode_30 status=cleaned name=SQPool_FreeNode_30 subsys=particles
 extern "C" DECOMP_NOINLINE void SQPool_FreeNode_30(void* pSelf, void* pNode)
 {
-    OperatorDeleteSized(pNode, 0x30);
+    operator_delete_sized(pNode, 0x30);
 }
 
 // @decomp va=0x140b2a480 symbol=SQPool_FreeNode_78 status=cleaned name=SQPool_FreeNode_78 subsys=particles
 extern "C" DECOMP_NOINLINE void SQPool_FreeNode_78(void* pSelf, void* pNode)
 {
-    OperatorDeleteSized(pNode, 0x78);
+    operator_delete_sized(pNode, 0x78);
 }
 
 // @decomp va=0x140b2a490 symbol=SQPool_FreeNode_60 status=cleaned name=SQPool_FreeNode_60 subsys=particles
 extern "C" DECOMP_NOINLINE void SQPool_FreeNode_60(void* pSelf, void* pNode)
 {
-    OperatorDeleteSized(pNode, 0x60);
+    operator_delete_sized(pNode, 0x60);
 }
 
 // @decomp va=0x140b2a4a0 symbol=SQPool_FreeNode_68 status=cleaned name=SQPool_FreeNode_68 subsys=particles
 extern "C" DECOMP_NOINLINE void SQPool_FreeNode_68(void* pSelf, void* pNode)
 {
-    OperatorDeleteSized(pNode, 0x68);
+    operator_delete_sized(pNode, 0x68);
 }
 
 // @decomp va=0x140b8a200 symbol=CTraceFilterGameMovement_DeletingDtor status=cleaned name=CTraceFilterGameMovement::vfunc_0 subsys=particles
@@ -338,7 +338,7 @@ extern "C" DECOMP_NOINLINE void* CTraceFilterGameMovement_DeletingDtor(STraceFil
     ParticleObj_Destroy(pThis);
     if (nFlags & 1)
     {
-        OperatorDeleteSized(pThis, 0xe0);
+        operator_delete_sized(pThis, 0xe0);
     }
     return pThis;
 }
@@ -353,11 +353,11 @@ extern "C" DECOMP_NOINLINE void* dxGeomPlaceholder_DeletingDtor(SDxGeomBase* pTh
     }
     if (pThis->m_pAABB)
     {
-        OperatorDeleteSized(pThis->m_pAABB, 0xa0);
+        operator_delete_sized(pThis->m_pAABB, 0xa0);
     }
     if (nFlags & 1)
     {
-        OperatorDeleteSized(pThis, 0x2e90);
+        operator_delete_sized(pThis, 0x2e90);
     }
     return pThis;
 }
@@ -372,11 +372,11 @@ extern "C" DECOMP_NOINLINE void* dxPlane_DeletingDtor(SDxGeomBase* pThis, u32 nF
     }
     if (pThis->m_pAABB)
     {
-        OperatorDeleteSized(pThis->m_pAABB, 0xa0);
+        operator_delete_sized(pThis->m_pAABB, 0xa0);
     }
     if (nFlags & 1)
     {
-        OperatorDeleteSized(pThis, 0x2ea0);
+        operator_delete_sized(pThis, 0x2ea0);
     }
     return pThis;
 }
@@ -393,11 +393,11 @@ extern "C" DECOMP_NOINLINE void* dxConvex_DeletingDtor(SDxGeomBase* pThis, u32 n
     }
     if (pThis->m_pAABB)
     {
-        OperatorDeleteSized(pThis->m_pAABB, 0xa0);
+        operator_delete_sized(pThis->m_pAABB, 0xa0);
     }
     if (nFlags & 1)
     {
-        OperatorDeleteSized(pThis, 0x2ef0);
+        operator_delete_sized(pThis, 0x2ef0);
     }
     return pThis;
 }

@@ -2,6 +2,8 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
+#include "tier0/sized_delete.h"
 #include <intrin.h>
 #include <string.h>
 
@@ -493,7 +495,6 @@ namespace detail_particles_gold_noxmm2
 extern "C" void WarnGN2(const char* fmt, ...);
 extern "C" s32 StrCmpGN2(const char* a, const char* b);
 extern "C" void DtorNodeGN2(void* pNode);
-extern "C" void FreeSizedGN2(void* pMem, size_t nBytes);
 extern "C" void* GetListHeadGN2(void* pSys, void* pEnt);
 extern "C" void OnUnlinkGN2(void* pEnt, void* pOther);
 extern "C" void ClearListGN2(void* pEnt, s32 nZero);
@@ -591,7 +592,7 @@ void Tree78_EraseSubtreeGN2(void* pTree, TreeNode78GN2* pNode)
         Tree78_EraseSubtreeGN2(pTree, pCur->right);
         pCur = pCur->left;
         DtorNodeGN2(pNode->data);
-        FreeSizedGN2(pNode, 0x78);
+        operator_delete_sized(pNode, 0x78);
     }
 }
 
@@ -876,7 +877,6 @@ extern "C" void LockSlowNX1(volatile s32* pLock);
 extern "C" u8 CheckArgNX1(void* pObj, s32 nArg, void* pType);
 extern "C" s32 ThrowErrNX1(void* pVM, const char* pszMsg);
 extern "C" void Dtor70NX1(void* pElem);
-extern "C" void FreeSizedNX1(void* pMem, size_t nBytes);
 extern "C" u8 IsValidHdrNX1(void* pWrap);
 extern "C" void* GetEntryDescNX1(void* pWrap, s32 nIdx);
 extern "C" s32 FindOrAddSymNX1(void* pTable, const char* pszName);
@@ -1020,7 +1020,7 @@ void Tree30_EraseSubtreeNX1(TreeHead30NX1* pTree, TreeNode30NX1* pRoot)
     {
         Tree30_EraseSubtreeNX1(pTree, pCur->right);
         pCur = pCur->left;
-        FreeSizedNX1(pRoot, 0x30);
+        operator_delete_sized(pRoot, 0x30);
     }
 }
 
@@ -1241,7 +1241,7 @@ void* SList_FreeAllAndDeleteNX1(SListNodeNX1** ppHead)
         (*(AllocVtblNX1**)pAlloc)->Free(pAlloc, pCur);
         pCur = pNext;
     }
-    FreeSizedNX1(ppHead, 0x20);
+    operator_delete_sized(ppHead, 0x20);
     return ppHead;
 }
 
@@ -1850,7 +1850,6 @@ namespace detail_particles_int_sweep1
 // Clean integer particle, entity-handle, and helper functions.
 
 
-extern "C" void ErrorIS1(const char* fmt, ...);
 extern "C" int Q_stricmpIS1(const char* a, const char* b);
 extern "C" void* MemMoveIS1(void* dst, const void* src, size_t n);
 extern "C" void FreeListCleanupIS1(void* pObj, void* pEnt);
@@ -2547,7 +2546,7 @@ extern s32 g_HistoryGridIS1[100][161]; // 0xa1 = 161
 s32 HistoryGrid_GetIS1(s32 nCol, s32 nAgo)
 {
     if (nAgo < 0)
-        ErrorIS1("Invalid howManyAgo: %i\n");
+        DevWarning_8ddb70("Invalid howManyAgo: %i\n");
     u32 row = (u32)(g_nTickIS1 - nAgo + 100) % 100u;
     return g_HistoryGridIS1[row][nCol];
 }

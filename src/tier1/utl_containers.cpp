@@ -2,6 +2,7 @@
 // CDataManagerBase, CNetworkU64Table & NetworkStringTable Helpers
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <cstdarg>
 #include <intrin.h>
 
@@ -356,7 +357,6 @@ extern s32       g_nHostTempFmtIdx;
 extern char      g_szHostTempFmtBuf[8][512];
 extern const u32 g_BitWriteMasks[32][33];
 
-extern void         SizedDelete(void* ptr, size_t size);
 extern KeyValues_t* KeyValues_FindKey(KeyValues_t* self, const char* keyName, bool bCreate);
 extern s32          CNetworkU64Table_WriteEntries(CNetworkU64Table_t* self, s32 nStart, void* pBuf, s32 nCount);
 extern void         ConVar_Create(ConVarFull_t* self, const char* pName, const char* pDefault, s32 flags, const char* pHelp, bool bMin, float fMin, bool bMax, float fMax, void* pCb, const char* pUsage);
@@ -409,7 +409,7 @@ extern "C" DECOMP_NOINLINE void* INetworkStringTableContainer_VectorDtor(void** 
     *self = &g_INetworkStringTableContainerVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -420,7 +420,7 @@ extern "C" DECOMP_NOINLINE void* INetworkStringDict_VectorDtor(void** self, u32 
     *self = &g_INetworkStringDictVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -510,7 +510,7 @@ extern "C" DECOMP_NOINLINE void* INetMessage_VectorDtor(void** self, u32 flags)
     *self = &g_INetMessageVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }

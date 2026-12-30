@@ -1,6 +1,7 @@
 // Source Engine: Model Render, ModelInfo, StaticPropMgr, VRenderView, MDLCache, EngineVGui, Trace, and DataCache helpers
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <xmmintrin.h>
 
 // ============================================================================
@@ -16,7 +17,6 @@ extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(RTL_CRITICAL_SECTION_OPAQUE* cs);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(RTL_CRITICAL_SECTION_OPAQUE* cs);
 
-void  RenderSizedDelete(void* ptr, size_t size);
 void* CreateGlobalMemAlloc();
 }
 
@@ -722,7 +722,7 @@ extern "C" DECOMP_NOINLINE CStaticPropMgrObj* CStaticPropMgr_vfunc_7(CStaticProp
     self->m_vtable0 = g_StaticPropMgrVTable0;
     self->m_vtable1 = g_StaticPropMgrVTable1;
     if (flags & 1)
-        RenderSizedDelete(self, 0x280);
+        operator_delete_sized(self, 0x280);
     return self;
 }
 
@@ -820,7 +820,7 @@ extern "C" SimpleObjRender* IVModelInfo_vfunc_0(SimpleObjRender* self, u32 flags
 {
     self->m_vtable = g_IVModelInfoVTable;
     if (flags & 1)
-        RenderSizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     return self;
 }
 
@@ -829,7 +829,7 @@ extern "C" SimpleObjRender* INetworkStringTable_vfunc_0(SimpleObjRender* self, u
 {
     self->m_vtable = g_INetworkStringTableVTable;
     if (flags & 1)
-        RenderSizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     return self;
 }
 
@@ -838,7 +838,7 @@ extern "C" SimpleObjRender* CTouchLinks_Server_vfunc_0(SimpleObjRender* self, u3
 {
     self->m_vtable = g_CTouchLinksServerVTable;
     if (flags & 1)
-        RenderSizedDelete(self, 0x76D0);
+        operator_delete_sized(self, 0x76D0);
     return self;
 }
 

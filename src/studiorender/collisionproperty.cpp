@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
 
 // ============================================================================
@@ -59,7 +60,6 @@ extern "C"
     extern void C_CollisionProperty_WorldSpaceSurroundingBoundsVec(C_CollisionProperty* pThis, Vector* pMins, Vector* pMaxs);
     extern void C_CollisionProperty_WorldSpaceBounds_Box(C_CollisionProperty* pThis, Bounds4D* pBounds);
     extern void C_CollisionProperty_WorldSpaceBounds_Pair(C_CollisionProperty* pThis, Vector* pMins, Vector* pMaxs);
-    extern void Mem_FreeSized(void* pPtr, u64 nSize);
 }
 
 // ============================================================================
@@ -145,7 +145,7 @@ extern "C" DECOMP_NOINLINE DoorTraceEnumerator_Client* DoorTraceEnumerator_Clien
     pThis->m_pVTable = g_DoorTraceEnumeratorVTable;
     if (nFlags & 1u)
     {
-        Mem_FreeSized(pThis, 0x58);
+        operator_delete_sized(pThis, 0x58);
     }
     return pThis;
 }
@@ -157,7 +157,7 @@ extern "C" DECOMP_NOINLINE C_TEScriptParticleSystemBase* C_TEScriptParticleSyste
     pThis->m_pPrimaryVTable = g_ScriptParticlePrimaryVTable;
     if (nFlags & 1u)
     {
-        Mem_FreeSized(pThis, 0x50);
+        operator_delete_sized(pThis, 0x50);
     }
     return pThis;
 }
@@ -169,7 +169,7 @@ extern "C" DECOMP_NOINLINE C_TEScriptParticleSystemBase* C_TEScriptParticleSyste
     pThis->m_pPrimaryVTable = g_ScriptParticlePrimaryVTable;
     if (nFlags & 1u)
     {
-        Mem_FreeSized(pThis, 0x40);
+        operator_delete_sized(pThis, 0x40);
     }
     return pThis;
 }
@@ -181,7 +181,7 @@ extern "C" DECOMP_NOINLINE C_TEScriptParticleSystemBase* C_TEScriptParticleSyste
     pThis->m_pPrimaryVTable = g_ScriptParticlePrimaryVTable;
     if (nFlags & 1u)
     {
-        Mem_FreeSized(pThis, 0x58);
+        operator_delete_sized(pThis, 0x58);
     }
     return pThis;
 }

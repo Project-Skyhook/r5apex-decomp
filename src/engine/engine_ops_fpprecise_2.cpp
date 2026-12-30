@@ -2,6 +2,7 @@
 // @decomp-remove-flags /fp:fast
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <math.h>
 #include <string.h>
 #include <windows.h>
@@ -173,7 +174,6 @@ extern Vec3 g_DefaultAngle_2040c0;      // 0x167215070
 extern "C" {
     f64 Crt_atof(const char* s);                                                                              // 0x1411b2f0c
     void sub_14022ab50();                                                                                     // 0x14022ab50
-    void Crt_delete_sized(void* p, size_t sz);                                                                // 0x14117fcf0
     f64 Plat_FloatTime();                                                                                     // 0x140466c00
     void sub_1401d5d00(StudioWeightCtx* ctx, const void* item, s32 idx, void* p, WeightItem** items, f32* weights); // 0x1401d5d00
     void sub_14047ed80(void* outList, const char* name);                                                      // 0x14047ed80
@@ -203,11 +203,11 @@ extern "C" DECOMP_NOINLINE void DebugOverlay_FreeItem(OverlayBase* item)
     {
     case 2:
         item->type = 8;
-        Crt_delete_sized(item, 0x50);
+        operator_delete_sized(item, 0x50);
         break;
     case 3:
         item->type = 8;
-        Crt_delete_sized(item, 0x1838);
+        operator_delete_sized(item, 0x1838);
         break;
     case 4:
         item->type = 8;
@@ -215,20 +215,20 @@ extern "C" DECOMP_NOINLINE void DebugOverlay_FreeItem(OverlayBase* item)
         return;
     case 0:
         item->type = 8;
-        Crt_delete_sized(item, 0x80);
+        operator_delete_sized(item, 0x80);
         break;
     case 1:
         item->type = 8;
-        Crt_delete_sized(item, 0x48);
+        operator_delete_sized(item, 0x48);
         break;
     case 6:
         item->type = 8;
-        Crt_delete_sized(item, 0x70);
+        operator_delete_sized(item, 0x70);
         break;
     case 5:
     case 7:
         item->type = 8;
-        Crt_delete_sized(item, 0x58);
+        operator_delete_sized(item, 0x58);
         break;
     default:
         break;

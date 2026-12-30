@@ -152,7 +152,6 @@ extern u64 g_uRemoteRegLevelSlot;
 extern int g_nHudVisGroupCount;
 extern bool g_bHudVisGroupVisible[];
 
-void sq_pushstring_bind(SQVMBind_t* sqvm, const char* pszStr, int nLen);
 void sq_pushhudobj_bind(SQVMBind_t* sqvm, void* pObj);
 
 // Hud element impl targets
@@ -284,7 +283,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b7380(SQVMBind_t* sqvm)
     DevWarning_8ddb70("First parameter is not a hud element");
     pszRes = "";
 push_res:
-    sq_pushstring_bind(sqvm, pszRes, -1);
+    ScriptNative::PushString(sqvm, pszRes, -1);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -387,7 +386,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b80e0(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     SQObjBind_t* pObj = (obj.m_nType == 0x1000001u) ? nullptr : &obj;
     const char* pszRes = Bind_Impl_983550(pObj);
-    sq_pushstring_bind(sqvm, pszRes, -1);
+    ScriptNative::PushString(sqvm, pszRes, -1);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -408,7 +407,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b94f0(SQVMBind_t* sqvm)
     DevWarning_8ddb70("First parameter is not a hud element");
     pszRes = nullptr;
 push_res:
-    sq_pushstring_bind(sqvm, pszRes, -1);
+    ScriptNative::PushString(sqvm, pszRes, -1);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -651,7 +650,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bddf0(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     SQObjBind_t* pObj = (obj.m_nType == 0x1000001u) ? nullptr : &obj;
     const char* pszRes = Bind_Impl_97e020(pObj);
-    sq_pushstring_bind(sqvm, pszRes, -1);
+    ScriptNative::PushString(sqvm, pszRes, -1);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -672,7 +671,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bde70(SQVMBind_t* sqvm)
     DevWarning_8ddb70("First parameter is not a hud element");
     pszRes = "";
 push_res:
-    sq_pushstring_bind(sqvm, pszRes, -1);
+    ScriptNative::PushString(sqvm, pszRes, -1);
     return SQ_ReturnOneOrErr(sqvm);
 }
 

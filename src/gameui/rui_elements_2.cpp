@@ -1,4 +1,7 @@
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
+#include "vscript/native_calls.h"
+#include "tier0/sized_delete.h"
 #include <string.h>
 #include <stdarg.h>
 #include <math.h>
@@ -959,8 +962,6 @@ extern void                  Script_PushArrayElemRui(void* pVM, u64 arrVal, Scri
 extern HudAnimCtrlRui2*      Hud_GetAnimCtrlRui();
 extern void                  HudAnim_CancelRui(HudAnimCtrlRui2* pAnim, void* pPanel, u16 sym, u16 tag);
 extern void                  HudAnim_RunFloatRui(HudAnimCtrlRui2* pAnim, void* pPanel, const char* pszProp, float flVal, float flDelay, float flDur, int nInterp, float flExtra);
-extern void                  Hud_ScriptErrRui(const char* pszFmt, ...);
-extern void                  Rui_OpDelete(void* pMem, u64 nSize);
 extern void                  V_strncpyRui(char* pDst, const char* pSrc, int nMax);
 extern void                  HudLabel_BindCbRui(void* pPanel, void* pLabel, void* pElem);
 extern void                  HudLabel_OnTextChangedCb();
@@ -991,7 +992,6 @@ extern void                  KeyBind_BaseOnKeyRui(void* self, int nKey);
 extern void                  SqRefTable_ReleaseRui(void* pTbl, void* pObj);
 extern void                  HudEvent_PreFireRui();
 extern void                  Script_InvokeCbRui2(void* pVM, void* pCb, ScriptArgElemRui2* pArgs, int nArgs, void* pRet, void* pCtx);
-extern void                  SqVm_ThrowErrorRui2(void* pErrMgr, SqVmCtxRui2* pVm);
 extern void                  SqVm_PushBoolRui2(SqVmCtxRui2* pVm, u32 bVal);
 extern bool                  HudSq_ParseSoundHandleRui(const char* pszFn, SqVmCtxRui2* pVm, u64* pOutHandle);
 extern void                  HudDamage_SubDtorRui(void* pSub);
@@ -1103,7 +1103,7 @@ CockpitLightsProxyRui2* CCockpitLightsMaterialProxy_ScalarDeletingDtor(CockpitLi
     self->m_pVftable = g_CockpitLightsBaseVft2;
     self->m_pMaterial = nullptr;
     if (nFlags & 1)
-        Rui_OpDelete(self, sizeof(CockpitLightsProxyRui2));
+        operator_delete_sized(self, sizeof(CockpitLightsProxyRui2));
     return self;
 }
 
@@ -1147,13 +1147,13 @@ int HudSq_GetGlobalFlag(SqVmCtxRui2* v)
     }
     else
     {
-        Hud_ScriptErrRui("Invalid visGroupID %d", idx);
+        DevWarning_8ddb70("Invalid visGroupID %d", idx);
         val = false;
     }
     SqVm_PushBoolRui2(v, val);
     if (v->m_pShared60->m_nErrFlag4438 == 0)
         return 1;
-    SqVm_ThrowErrorRui2(v->m_pShared60->m_pErrMgr4428, v);
+    ScriptNative::PopPendingError(v->m_pShared60->m_pErrMgr4428, v);
     return -1;
 }
 
@@ -1169,11 +1169,11 @@ int HudSq_SetGlobalFlag(SqVmCtxRui2* v)
     }
     else
     {
-        Hud_ScriptErrRui("Invalid visGroupID %d", idx);
+        DevWarning_8ddb70("Invalid visGroupID %d", idx);
     }
     if (v->m_pShared60->m_nErrFlag4438 == 0)
         return 0;
-    SqVm_ThrowErrorRui2(v->m_pShared60->m_pErrMgr4428, v);
+    ScriptNative::PopPendingError(v->m_pShared60->m_pErrMgr4428, v);
     return -1;
 }
 

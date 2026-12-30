@@ -48,4 +48,29 @@ struct CUtlBufferLite
         }
     }
 };
+
+extern "C" int Format_14047CBE0(char*, size_t, const char*, ...);
+extern "C" u8* g_FileSystem_14D40B390;
+
+static FORCEINLINE void ResetSharedBuffer(CUtlBufferLite& buf)
+{
+    buf.m_get = 0;
+    buf.m_put = 0;
+    buf.m_error = 0;
+    buf.m_offset = 0;
+    buf.m_maxPut = -1;
+    buf.Terminate(0);
+}
+
+static FORCEINLINE bool WriteSharedBuffer(CUtlBufferLite& buf, const char* path)
+{
+    char filename[256];
+    Format_14047CBE0(filename, sizeof(filename), "%s", path);
+    u8* fs = g_FileSystem_14D40B390 + 8;
+    using Write = bool (*)(u8*, const char*, const char*, CUtlBufferLite*);
+    if (!(*reinterpret_cast<Write**>(fs))[0x78 / 8](fs, filename, nullptr, &buf))
+        return false;
+    ResetSharedBuffer(buf);
+    return true;
+}
 }

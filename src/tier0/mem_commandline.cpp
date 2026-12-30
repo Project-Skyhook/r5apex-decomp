@@ -1,6 +1,7 @@
 // Source Engine Tier0: CStdMemAlloc, CCommandLine & ICpuTopology
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 // ============================================================================
 // Interfaces & Data Structures
@@ -89,7 +90,6 @@ extern void*      g_ICpuTopologyVtable;
 extern u8         g_CommandLineLock[0x28];
 extern IMemAlloc* g_pGlobalMemAlloc;
 
-extern void       SizedDelete(void* ptr, size_t size);
 extern IMemAlloc* CreateGlobalMemAlloc();
 extern void       AllocFailedCallback(size_t nSize, const char* pszReason);
 extern void       SBH1_Compact(void* pHeap, bool bForce);
@@ -115,7 +115,7 @@ extern "C" DECOMP_NOINLINE void* ICpuTopology_VectorDtor(void** self, u32 flags)
     *self = &g_ICpuTopologyVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }

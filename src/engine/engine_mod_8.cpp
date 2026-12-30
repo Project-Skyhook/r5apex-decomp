@@ -1290,7 +1290,6 @@ extern "C" Surface* g_Surface_14D40B3B0;
 extern "C" Manager* g_PanelManager_14D40B358;
 extern "C" char g_Module_167F4FAF0[];
 extern "C" void UtlVec8_AddToTail(List*);
-extern "C" void FindChildren_140284F70(List*, Handle, const char*);
 
 static FORCEINLINE bool StartsWith(const char* text, const char* prefix, s64 n)
 {
@@ -1307,6 +1306,34 @@ static FORCEINLINE bool StartsWith(const char* text, const char* prefix, s64 n)
     }
     return true;
 }
+}
+
+// @decomp va=0x140284f70 symbol=FindChildren_140284F70 status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE void FindChildren_140284F70(List* list, Handle root, const char* prefix)
+{
+    Panel* panel = g_PanelManager_14D40B358->methods->GetPanel(g_PanelManager_14D40B358, root, "ENGINE");
+    if (!panel)
+        return;
+    s64 n = strlen(prefix);
+    if (StartsWith(panel->methods->Name(panel), prefix, n))
+    {
+        Handle item = panel->methods->GetHandle(panel);
+        int index = list->count;
+        UtlVec8_AddToTail(list);
+        list->data[index] = item;
+    }
+    Manager* manager = g_PanelManager_14D40B358;
+    int count = manager ? manager->methods->ChildCount(manager, panel->methods->GetHandle(panel)) : 0;
+    manager = g_PanelManager_14D40B358;
+    for (int j = 0; j < count; )
+    {
+        Panel* child = manager->methods->GetPanel(manager,
+            manager->methods->Child(manager, panel->methods->GetHandle(panel), j), g_Module_167F4FAF0);
+        FindChildren_140284F70(list, child->methods->GetHandle(child), prefix);
+        if (++j >= count)
+            break;
+        manager = g_PanelManager_14D40B358;
+    }
 }
 
 // @decomp va=0x1402850d0 symbol=FindPanels_1402850D0 status=cleaned name=VGui_FindPanels subsys=engine_core

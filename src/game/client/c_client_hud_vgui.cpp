@@ -1,5 +1,6 @@
 // Client HUD, VGUI panel, chat scheme, menu, and UI helper methods.
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include <stdint.h>
@@ -1289,7 +1290,6 @@ struct F2_VecInt
 extern F2_EntInfo g_F2EntList[];
 extern F2_VecInt g_F2PropList;
 
-extern "C" void F2_DeleteSized(void* p, size_t sz);
 extern "C" void F2_DestroyHL2RootBase(void* p);
 extern "C" void F2_DestroyCvarChkBase(void* p);
 extern "C" void F2_DestroyGridListBase(void* p);
@@ -1336,7 +1336,7 @@ extern "C" DECOMP_NOINLINE void* CCvarToggleCheckButton_vfunc37(u8* self, u32 fl
     }
     F2_DestroyCvarChkBase(self);
     if (flags & 1)
-        F2_DeleteSized(self, 0x4a8);
+        operator_delete_sized(self, 0x4a8);
     return self;
 }
 

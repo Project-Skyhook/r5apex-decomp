@@ -2,6 +2,7 @@
 // CUtlString, CUtlSymbol, ConVar & CvarQuery
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 // ============================================================================
 // Interfaces & Data Structures
@@ -87,7 +88,6 @@ extern void* g_ICvarQueryVtable;
 extern u8    g_KeyValuesSystem[64];
 extern void* g_pUtlSymbolTable;
 
-extern void         SizedDelete(void* ptr, size_t size);
 extern KeyValues_t* KeyValues_FindKey(KeyValues_t* self, const char* keyName, bool bCreate);
 extern void         KeyValues_RemoveEverything(KeyValues_t* self);
 extern KeyValues_t* KeyValues_MakeCopy(const KeyValues_t* self);
@@ -114,7 +114,7 @@ extern "C" DECOMP_NOINLINE void* CDefaultCvarQuery_ScalarDtor(void** self, u32 f
     *self = &g_ICvarQueryVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -125,7 +125,7 @@ extern "C" DECOMP_NOINLINE void* CCvarQuery_VectorDtor(void** self, u32 flags)
     *self = &g_ICvarQueryVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 0x10);
+        operator_delete_sized(self, 0x10);
     }
     return self;
 }

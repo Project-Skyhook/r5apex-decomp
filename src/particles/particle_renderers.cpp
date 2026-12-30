@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
@@ -377,7 +378,6 @@ extern const char g_szPlayerStateErr[];
 extern const char g_szEntNullErr[];
 extern const char g_szEntNotPlayerErr[];
 
-void OperatorDeleteSized(void* pMem, size_t nSize);
 bool CPlayer_BaseCheck378(CPlayerEnt* pPlayer);
 bool CPlayer_BaseCheck379(CPlayerEnt* pPlayer);
 bool CPlayer_BaseCheck380(CPlayerEnt* pPlayer);
@@ -448,7 +448,7 @@ extern "C" DECOMP_NOINLINE void* CTEScriptParticleSystem_Delete(void** self, u32
 {
     *self = &g_pTEParticleVTable;
     if (nFlags & 1)
-        OperatorDeleteSized(self, 0x40);
+        operator_delete_sized(self, 0x40);
     return self;
 }
 
@@ -457,7 +457,7 @@ extern "C" DECOMP_NOINLINE void* CTEScriptParticleSystemOnEntity_Delete(void** s
 {
     *self = &g_pTEParticleVTable;
     if (nFlags & 1)
-        OperatorDeleteSized(self, 0x30);
+        operator_delete_sized(self, 0x30);
     return self;
 }
 
@@ -466,7 +466,7 @@ extern "C" DECOMP_NOINLINE void* CTEScriptParticleSystemOnEntityWithPos_Delete(v
 {
     *self = &g_pTEParticleVTable;
     if (nFlags & 1)
-        OperatorDeleteSized(self, 0x48);
+        operator_delete_sized(self, 0x48);
     return self;
 }
 
@@ -475,7 +475,7 @@ extern "C" DECOMP_NOINLINE void* IGameMovement_Delete(void** self, u32 nFlags)
 {
     *self = &g_pIGameMovementVTable;
     if (nFlags & 1)
-        OperatorDeleteSized(self, 0x08);
+        operator_delete_sized(self, 0x08);
     return self;
 }
 
@@ -484,7 +484,7 @@ extern "C" DECOMP_NOINLINE void* IEntityDataInstantiator_Delete(void** self, u32
 {
     *self = &g_pIEntityDataInstVTable;
     if (nFlags & 1)
-        OperatorDeleteSized(self, 0x08);
+        operator_delete_sized(self, 0x08);
     return self;
 }
 
@@ -493,7 +493,7 @@ extern "C" DECOMP_NOINLINE void* JustThisEntityTraceFilter_Delete(void** self, u
 {
     *self = &g_pTraceFilterVTable;
     if (nFlags & 1)
-        OperatorDeleteSized(self, 0x18);
+        operator_delete_sized(self, 0x18);
     return self;
 }
 
@@ -502,7 +502,7 @@ extern "C" DECOMP_NOINLINE void* IPhysSaveRestoreManager_Delete(void** self, u32
 {
     *self = &g_pPhysSaveMgrVTable;
     if (nFlags & 1)
-        OperatorDeleteSized(self, 0x08);
+        operator_delete_sized(self, 0x08);
     return self;
 }
 
@@ -511,7 +511,7 @@ extern "C" DECOMP_NOINLINE void* FindOrdanceNearBy_Delete(void** self, u32 nFlag
 {
     *self = &g_pPartitionEnumVTable;
     if (nFlags & 1)
-        OperatorDeleteSized(self, 0x238);
+        operator_delete_sized(self, 0x238);
     return self;
 }
 
@@ -526,7 +526,7 @@ extern "C" DECOMP_NOINLINE void* SQRefCounted_Delete(CSQRefCountedObj* self, u32
         self->m_pWeakRef->m_pVal = nullptr;
     }
     if (nFlags & 1)
-        OperatorDeleteSized(self, 0x28);
+        operator_delete_sized(self, 0x28);
     return self;
 }
 
@@ -541,7 +541,7 @@ extern "C" DECOMP_NOINLINE void* SQWeakRef_Delete(CSQRefCountedObj* self, u32 nF
         self->m_pWeakRef->m_pVal = nullptr;
     }
     if (nFlags & 1)
-        OperatorDeleteSized(self, 0x38);
+        operator_delete_sized(self, 0x38);
     return self;
 }
 
@@ -556,7 +556,7 @@ extern "C" DECOMP_NOINLINE void* SQString_Delete(CSQRefCountedObj* self, u32 nFl
         self->m_pWeakRef->m_pVal = nullptr;
     }
     if (nFlags & 1)
-        OperatorDeleteSized(self, 0x48);
+        operator_delete_sized(self, 0x48);
     return self;
 }
 
@@ -568,7 +568,7 @@ extern "C" DECOMP_NOINLINE void* CGameMovement_Delete(CGameMovementOwner* self, 
         g_pEngineMoveHelper->ReleaseHandle(self->m_pHandle);
     self->m_vtable = &g_pIGameMovementVTable;
     if (nFlags & 1)
-        OperatorDeleteSized(self, 0x630);
+        operator_delete_sized(self, 0x630);
     return self;
 }
 

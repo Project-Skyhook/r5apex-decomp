@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_cast.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
@@ -213,10 +214,8 @@ extern s32 g_nTeamCount;
 extern IEnginePlaylistCheck* g_pEnginePlaylistCheck;
 
 void sq_pushinteger(HSQUIRRELVM_Dmg* v, s32 nVal);
-void sq_pushstring(HSQUIRRELVM_Dmg* v, const char* pszStr, s32 nLen);
 s32* SQ_GetEntityPropPtr(HSQUIRRELVM_Dmg* v);
 void CRBTreeScript_EraseSubtree(CRBTreeScript* pTree, CRBTreeNodeScript* pRoot);
-void OperatorDeleteScript(void* pMem, size_t nSize);
 CSQStructNode* CSQStructBuilder_AllocNode(CSQStructBuilder* pBuilder, CSQStructNode* pPrev);
 void CBaseEntity_GetScriptInstance(CBaseEntScriptInst* pEnt);
 u8 ScriptHandle_IsValid(s64* pHandle);
@@ -239,7 +238,7 @@ extern "C" void SQ_RBTree_Destroy(CRBTreeScript* pTree)
     pTree->m_pHead->m_pLeft = pTree->m_pHead;
     pTree->m_pHead->m_pRight = pTree->m_pHead;
     pTree->m_nSize = 0;
-    OperatorDeleteScript(pTree->m_pHead, 0x68);
+    operator_delete_sized(pTree->m_pHead, 0x68);
 }
 
 // @decomp va=0x140b5ed60 symbol=CBaseEntity_EnsureScriptInstance status=cleaned name=CBaseEntity::EnsureScriptInstance subsys=particles
@@ -405,7 +404,7 @@ extern "C" s32 SQ_ScriptDamageInfo_GetDamageSourceName(HSQUIRRELVM_Dmg* v)
     DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     pszName = g_szEmptyDmgStr;
 push_str:
-    sq_pushstring(v, pszName, -1);
+    ScriptNative::PushString(v, pszName, -1);
     return SQ_FinishDamageReturn(v, 1);
 }
 

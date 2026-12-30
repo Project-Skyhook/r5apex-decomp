@@ -1,6 +1,7 @@
 // @decomp-flags /d2SSAOptimizer-
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 // --- Merged from vphysics_ops_nossa.cpp ---
 namespace ag_u0 {
@@ -41,7 +42,6 @@ struct PhysContainer_54d7e0
 extern "C" void Phys_CleanupItem(void* item);
 extern "C" void Phys_CleanupSub(void* sub);
 extern "C" void Phys_DestroyExtra(void* extra);
-extern "C" void Phys_FreeSized(void* ptr, size_t size);
 
 // @decomp va=0x14054d7e0 symbol=PhysContainer_Destroy status=cleaned name=sub_14054d7e0 subsys=physics
 extern "C" DECOMP_NOINLINE void PhysContainer_Destroy(AgNm1Physics::PhysContainer_54d7e0* self)
@@ -58,14 +58,14 @@ extern "C" DECOMP_NOINLINE void PhysContainer_Destroy(AgNm1Physics::PhysContaine
     if (extra)
     {
         Phys_DestroyExtra(extra);
-        Phys_FreeSized(extra, 0x18);
+        operator_delete_sized(extra, 0x18);
     }
     self->extra = nullptr;
 
     for (s32 i = 0; i < self->count; ++i)
     {
         u64 off = (u64)i * sizeof(void*);
-        Phys_FreeSized(*(void**)(off + (u8*)self->rawItems), 0x10);
+        operator_delete_sized(*(void**)(off + (u8*)self->rawItems), 0x10);
     }
 
     Phys_CleanupSub(self->subB);

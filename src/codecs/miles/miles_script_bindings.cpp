@@ -2,6 +2,7 @@
 // Source Engine codecs/miles & script dispatch layer
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/native_calls.h"
 #include <stdarg.h>
 #include <string.h>
@@ -877,7 +878,6 @@ extern "C"
     extern void Miles_SetSoundNameB_M7(void* pEnt, const char* pszName);
     extern void SQ_ReportMilesErr_M7(void* pHandler, SQVMErr_M7* pVM);
     extern s32 SQ_FormatPrintArg_M7(SQVMErr_M7* pVM, s32 nArg, s32 nZero, s32* pOutLen, const char** ppOutStr);
-    extern void SQ_PushStrLen_M7(SQVMErr_M7* pVM, const char* pszStr, s32 nLen);
     extern void* g_apSQLookupTables_M7[];
     extern bool SQ_HasKeyInTable_M7(SQVMErr_M7* pVM, void* pTable, SQMathSlot16_M6* pKey);
     extern void SQ_PushBool_M7(SQVMErr_M7* pVM, u32 bVal);
@@ -891,7 +891,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_BuiltinFormatStr_M7(SQVMErr_M7* pVM, s32 nArg)
     nArg = 0;
     if (SQ_FormatPrintArg_M7(pVM, nIdx, 0, &nArg, &pszOut) < 0)
         return -1;
-    SQ_PushStrLen_M7(pVM, pszOut, nArg);
+    ScriptNative::PushString(pVM, pszOut, nArg);
     return 1;
 }
 
@@ -922,7 +922,6 @@ struct MilesVec16_M8
 extern "C"
 {
     extern MilesVec16_M8 g_MilesDefaultRange_M8;
-    extern void Miles_FreeNode32_M8(void* pMem, u64 nSize);
 }
 
 // @decomp va=0x141048a30 symbol=Miles_InitChannelBank_M8 status=cleaned name=Miles_InitChannelBank_M8 subsys=audio_and_miles
@@ -985,7 +984,7 @@ extern "C" DECOMP_NOINLINE u8* Miles_InitChannelBank_M8(u8* pBank, u32 nMode)
 extern "C" DECOMP_NOINLINE void Miles_FreeListNode_M8(void* pUnused, void* pNode)
 {
     (void)pUnused;
-    Miles_FreeNode32_M8(pNode, 0x20);
+    operator_delete_sized(pNode, 0x20);
 }
 
 

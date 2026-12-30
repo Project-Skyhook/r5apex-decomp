@@ -1,5 +1,7 @@
 // Client container, linked-list, CUtlMemory, CUtlVector, and destructor templates.
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
+#include "tier0/sized_delete.h"
 #include "vscript/native_calls.h"
 #include "vscript/script_instance.h"
 #include <string.h>
@@ -1176,7 +1178,6 @@ extern "C" {
 extern void* g_pIGameSystemVtblA;
 extern void* g_pIGameSystemVtblB;
 extern void GameSystem_Unregister(CGameSystemPerFrameStub* self);
-extern void operator_delete_Sized_Client(void* pMem, u64 size);
 
 extern void* g_pRuiButtonVtbl;
 extern void* g_pRuiPanelVtbl;
@@ -1190,7 +1191,6 @@ extern u8 g_bTeamOverrideEnabled[4];
 extern int g_nTeamOverrideValues[4][6]; // stride 0x18 (24 bytes)
 
 extern IClientFeatureFlags* g_pClientFeatureFlags;
-extern void DevWarning_Client(const char* fmt, int arg1, int arg2);
 extern void DevWarning_Client1(const char* fmt, int arg1);
 }
 
@@ -1202,7 +1202,7 @@ static inline void* GameSys_DeletingDtorImpl(CGameSystemPerFrameStub* self, int 
     GameSystem_Unregister(self);
     if (flags & 1)
     {
-        operator_delete_Sized_Client(self, size);
+        operator_delete_sized(self, size);
     }
     return self;
 }
@@ -1246,7 +1246,7 @@ extern "C" DECOMP_NOINLINE void* GridButton_DeletingDtor(CRuiButtonStub* self, i
     RuiButton_BaseDtor(self);
     if (flags & 1)
     {
-        operator_delete_Sized_Client(self, 0x780);
+        operator_delete_sized(self, 0x780);
     }
     return self;
 }
@@ -1277,7 +1277,7 @@ extern "C" DECOMP_NOINLINE void* RuiPanel_DeletingDtor(CRuiPanelStub* self, int 
     RuiPanel_BaseDtor(self);
     if (flags & 1)
     {
-        operator_delete_Sized_Client(self, 0x310);
+        operator_delete_sized(self, 0x310);
     }
     return self;
 }
@@ -1297,7 +1297,7 @@ extern "C" DECOMP_NOINLINE void* RuiButton_DeletingDtor(CRuiButtonStub* self, in
     RuiButton_BaseDtor(self);
     if (flags & 1)
     {
-        operator_delete_Sized_Client(self, 0x770);
+        operator_delete_sized(self, 0x770);
     }
     return self;
 }
@@ -1336,7 +1336,7 @@ static inline int SqQueryFlagByIdx(SQVMStub* vm)
     bool bVal;
     if (static_cast<u32>(idx) > 9)
     {
-        DevWarning_Client("Bink channel %i invalid. ID must be in the range 0 - %u\n", idx, 9);
+        DevWarning_8ddb70("Bink channel %i invalid. ID must be in the range 0 - %u\n", idx, 9);
         bVal = false;
     }
     else
@@ -2216,7 +2216,6 @@ extern "C"
     void VecCleanup_6B3190(void* p);
     void BaseDtor_801CE0(void* pThis);
 
-    void FreeSized_117FCF0(void* p, size_t sz);
 
     void Unreg_33F180(s32 id, void* pArg);
 
@@ -2265,7 +2264,7 @@ void* DestroyObj_5EBE90(Obj5EB_UD4* pThis)
     if (pThis->m_pNode)
         pThis->m_pNode->vtbl->Unregister(pThis->m_pNode, pThis);
     pThis->m_Vec.Destroy();
-    FreeSized_117FCF0(pThis, 0x890);
+    operator_delete_sized(pThis, 0x890);
     return pThis;
 }
 

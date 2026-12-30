@@ -1,3 +1,4 @@
+#include "networksystem/client_state_copy.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -2332,6 +2333,41 @@ static FORCEINLINE Community* GetGroup(int id)
 }
 }
 
+namespace
+{
+struct BrowseEntry { byte data[104]; };
+extern "C" BrowseEntry g_BrowseEntries_1418465D0[17];
+extern "C" unsigned g_BrowseCount_1418465CC;
+extern "C" int g_BrowseStart_141846CB8;
+extern "C" int g_BrowseEnd_141846CBC;
+extern "C" int g_BrowseTotal_141846CC0;
+extern "C" bool ReadBrowseEntry_140325870(BrowseEntry*, const Value*);
+}
+
+// @decomp va=0x140325cd0 symbol=ReadBrowseCommunities status=cleaned subsys=network
+extern "C" DECOMP_NOINLINE void ReadBrowseCommunities(const Value* root)
+{
+    g_BrowseCount_1418465CC = 0;
+    int start, end, total;
+    ReadInt(root->children, "start", &start);
+    ReadInt(root->children, "end", &end);
+    ReadInt(root->children, "total", &total);
+    g_BrowseStart_141846CB8 = start;
+    g_BrowseEnd_141846CBC = end;
+    g_BrowseTotal_141846CC0 = total;
+    if (end < start && total > 0)
+        return;
+    for (const Value* item = root->children; item; item = item->next)
+    {
+        if (item->type != 8)
+            continue;
+        if (g_BrowseCount_1418465CC >= 17)
+            break;
+        if (ReadBrowseEntry_140325870(&g_BrowseEntries_1418465D0[g_BrowseCount_1418465CC], item->children))
+            ++g_BrowseCount_1418465CC;
+    }
+}
+
 // @decomp va=0x140321580 symbol=ReadCommunities_140321580 status=cleaned name=ReadCommunities subsys=network
 extern "C" DECOMP_NOINLINE void ReadCommunities_140321580(const Value* root)
 {
@@ -2429,68 +2465,12 @@ extern "C" DECOMP_NOINLINE void ReadCommunities_140321580(const Value* root)
 
 // --- Merged from zqsl_copystate.cpp ---
 namespace src_m21 {
-namespace
-{
-template<size_t Size>
-struct Block
-{
-    int first, second;
-    byte rest[Size - 8];
-
-    static FORCEINLINE void Copy(Block* destination, const Block* source)
-    {
-        if (source)
-        {
-            int a = destination->first;
-            int b = destination->second;
-            *destination = *source;
-            destination->first = a;
-            destination->second = b;
-        }
-    }
-};
-struct State
-{
-    byte header[0x70];
-    Block<76>* a;
-    Block<136>* b;
-    Block<152>* c;
-    Block<416>* d;
-    Block<20>* e;
-    Block<40>* f;
-    Block<204>* g;
-};
-}
+using NetworkState::State;
+using NetworkState::Block;
 
 // @decomp va=0x1402d01d0 symbol=CopyState_1402D01D0 status=cleaned name=CopyState subsys=network
 extern "C" DECOMP_NOINLINE void CopyState_1402D01D0(State* __restrict dst, const State* src)
-{
-    // Retain the destination storage when copying the state header.
-    auto* __restrict a = dst->a;
-    auto* __restrict b = dst->b;
-    auto* __restrict c = dst->c;
-    auto* __restrict d = dst->d;
-    auto* __restrict e = dst->e;
-    auto* __restrict f = dst->f;
-    auto* __restrict g = dst->g;
-
-    *dst = *src;
-    if (src->a) *a = *src->a;
-    if (src->b) *b = *src->b;
-    Block<152>::Copy(c, src->c);
-    Block<416>::Copy(d, src->d);
-    Block<40>::Copy(f, src->f);
-    Block<20>::Copy(e, src->e);
-    Block<204>::Copy(g, src->g);
-
-    dst->a = a;
-    dst->b = b;
-    dst->c = c;
-    dst->d = d;
-    dst->e = e;
-    dst->f = f;
-    dst->g = g;
-}
+#include "networksystem/client_state_copy.inl"
 } // namespace src_m21
 
 // --- Merged from zqsl_group.cpp ---

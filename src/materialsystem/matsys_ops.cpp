@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* lock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* lock);
@@ -656,7 +657,6 @@ struct WString {
 };
 
 extern "C" {
-void __fastcall EngineString_Free_14117FCF0_w3l(void* ptr, size_t bytes);
 __declspec(noreturn) void __cdecl EngineString_InvalidParameter_1411BABF4_w3l();
 }
 
@@ -679,7 +679,7 @@ extern "C" DECOMP_NOINLINE void WString_Tidy_w3l(WString* self) {
             }
             p = raw;
         }
-        EngineString_Free_14117FCF0_w3l(p, bytes);
+        operator_delete_sized(p, bytes);
     }
     self->res = 7;
     self->size = 0;

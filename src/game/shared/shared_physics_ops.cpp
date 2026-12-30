@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 #include <math.h>
 #include <xmmintrin.h>
@@ -879,9 +880,6 @@ extern "C" void* g_pPredictionSystem_P1;
 extern "C" GlobalVars_P1* g_pGlobals_Cl_P1;
 extern "C" GlobalVars_P1* g_pGlobals_Sv_P1;
 extern "C" IEngineClient_P1* g_pEngineClient_P1;
-extern "C" void ScriptWarn_P1(const char* msg);
-extern "C" void ScriptWarnFmt1_P1(const char* fmt, s32 a1, s32 a2);
-extern "C" void ScriptWarnFmtVal_P1(const char* fmt, s32 val);
 
 // @decomp va=0x140a54e90 symbol=Weapon_RecordPredTime_Cl_140a54e90 status=cleaned name=sub_140a54e90 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_RecordPredTime_Cl_140a54e90(u8* self)
@@ -892,7 +890,7 @@ extern "C" DECOMP_NOINLINE void Weapon_RecordPredTime_Cl_140a54e90(u8* self)
         return;
     }
     if (!g_pEngineClient_P1->IsPlayingDemo())
-        ScriptWarn_P1("Cannot be called from non-predicted client script");
+        DevWarning_8ddb70("Cannot be called from non-predicted client script");
 }
 
 // --- 0x140faa670 (91B): Sv copy origin if dirty + tail-call ---
@@ -1120,7 +1118,7 @@ extern "C" DECOMP_NOINLINE void Weapon_SetEnergyCost_Cl_140a50c30(u8* self, s32 
 {
     if (cost < 0)
     {
-        ScriptWarnFmtVal_P1("Can't set weapon energy cost to %i. Negative not allowed\n", cost);
+        DevWarning_8ddb70("Can't set weapon energy cost to %i. Negative not allowed\n", cost);
         return;
     }
     if (g_bInPred_P1)
@@ -1147,7 +1145,7 @@ extern "C" DECOMP_NOINLINE void Weapon_SetProScreenIndex_Cl_140a5b150(u8* self, 
         *(u32*)(self + 0x13d8) = idx;
         return;
     }
-    ScriptWarnFmt1_P1("Invalid index #%d. Must be within [0,%d).", (s32)idx, 5);
+    DevWarning_8ddb70("Invalid index #%d. Must be within [0,%d).", (s32)idx, 5);
 }
 
 // --- 0x140f81350 (30B): CInfoPlacementHelper::vfunc_40 ---

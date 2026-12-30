@@ -1,6 +1,7 @@
 // Source Engine: Host Systems, CEngine, CGame, Voice, Matchmaking/Party, Job Sync, and CBik helpers
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <intrin.h>
 
 // ============================================================================
@@ -12,7 +13,6 @@ __declspec(dllimport) void* __stdcall GetWindowLongPtrW(void* hWnd, int nIndex);
 __declspec(dllimport) void* __stdcall SetWindowLongPtrW(void* hWnd, int nIndex, void* dwNewLong);
 __declspec(dllimport) void  __stdcall SetLastError(u32 dwErrCode);
 
-void   EngineHost_SizedDelete(void* ptr, size_t size);
 int    V_stricmp(const char* s1, const char* s2);
 double Plat_FloatTime();
 void   Error(const char* fmt, ...);
@@ -609,7 +609,7 @@ extern "C" SimpleVTableObj* IEngine_vfunc_0(SimpleVTableObj* self, u32 flags)
 {
     self->m_vtable = g_IEngineVTable;
     if (flags & 1)
-        EngineHost_SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     return self;
 }
 
@@ -618,7 +618,7 @@ extern "C" SimpleVTableObj* IEngineVGui_vfunc_0(SimpleVTableObj* self, u32 flags
 {
     self->m_vtable = g_IEngineVGuiVTable;
     if (flags & 1)
-        EngineHost_SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     return self;
 }
 

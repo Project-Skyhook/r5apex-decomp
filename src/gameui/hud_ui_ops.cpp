@@ -1,6 +1,8 @@
 // Consolidated Source Engine decompilation unit.
 #include <string.h>
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
+#include "tier0/sized_delete.h"
 #include <stdint.h>
 #include "vscript/script_numeric.h"
 
@@ -171,7 +173,6 @@ extern "C"
     extern void*               g_KeyboardBindingsVtable;
 
     IMemAlloc* CreateGlobalMemAlloc();
-    void       FreeObj(void* ptr, size_t size);
     KeyValues* KeyValues_FindKey(KeyValues* kv, const char* name, bool bCreate);
     void       KeyValues_SetStringValue(KeyValues* kv, const char* value);
     void       Popup_Close(PanelBase* pPopup, s32 code);
@@ -295,7 +296,7 @@ extern "C" KeyboardBindingsPanelFull* KeyboardBindingsPanel_ScalarDtor(KeyboardB
     } while (count != 0);
     KeyboardBindingsPanel_DtorBase(self);
     if (flags & 1)
-        FreeObj(self, sizeof(KeyboardBindingsPanelFull));
+        operator_delete_sized(self, sizeof(KeyboardBindingsPanelFull));
     return self;
 }
 
@@ -420,7 +421,6 @@ extern "C"
     extern GlobalVars* g_pGlobals;
 
     IMemAlloc*  CreateGlobalMemAlloc();
-    void        ClientWarning(const char* fmt, ...);
     SQRefEntry* SQRefTable_Add(void* table, SQObject* obj, void* outA, void* outB, bool bCreate);
     s32         LookupSequence(CockpitModel* self, const char* name);
     void        LockStudioHdr(CockpitModel* self);
@@ -440,7 +440,7 @@ extern "C" void ScriptHud_AddKeyPressHandler(ClientScriptHudElement* self, SQObj
     }
     if (i >= 4)
     {
-        ClientWarning("Too many keypress handlers on \"%s\"", self->m_pPanel->GetName());
+        DevWarning_8ddb70("Too many keypress handlers on \"%s\"", self->m_pPanel->GetName());
         return;
     }
 
@@ -469,7 +469,7 @@ extern "C" void CockpitModel_SetSequence(CockpitModel* self, const char* name)
             LockStudioHdr(self);
         StudioHdrRaw* raw = self->m_pStudioHdr->m_pRawHdr;
         const char* modelName = raw->m_nNameOffset ? (const char*)raw + raw->m_nNameOffset : nullptr;
-        ClientWarning("cockpit Sequence '%s' not found in model '%s' (LookupSequence returned %d)!", name, modelName, seq);
+        DevWarning_8ddb70("cockpit Sequence '%s' not found in model '%s' (LookupSequence returned %d)!", name, modelName, seq);
         return;
     }
 

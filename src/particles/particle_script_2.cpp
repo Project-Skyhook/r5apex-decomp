@@ -263,7 +263,6 @@ void* DamageInfo_GetWeaponEnt(const SQObject2* pObj);
 void* DamageInfo_GetInflictorEnt(const SQObject2* pObj);
 void* DamageInfo_GetAttackerEnt(const SQObject2* pObj);
 void SQ_PushEntity(HSQUIRRELVM2* v, void* pEnt);
-void sq_pushstring2(HSQUIRRELVM2* v, const char* pszStr, s32 nLen);
 void Script_OnStringAndEntity(const char* pszStr, void* pEnt);
 
 s32 DataTable_SetActiveHelper(HSQUIRRELVM2* v);
@@ -424,7 +423,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetHistoryNameB(HSQUIRRELVM2* v)
         DevWarning_8ddb70("Invalid howManyAgo: %i\n", nAgo);
     }
     u32 nIdx = (u32)(g_nHistoryHeadIdx - nAgo + 100) % 100u;
-    sq_pushstring2(v, g_HistoryEntries[nIdx].m_szNameB, -1);
+    ScriptNative::PushString(v, g_HistoryEntries[nIdx].m_szNameB, -1);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -437,7 +436,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetHistoryNameA(HSQUIRRELVM2* v)
         DevWarning_8ddb70("Invalid howManyAgo: %i\n", nAgo);
     }
     u32 nIdx = (u32)(g_nHistoryHeadIdx - nAgo + 100) % 100u;
-    sq_pushstring2(v, g_HistoryEntries[nIdx].m_szNameA, -1);
+    ScriptNative::PushString(v, g_HistoryEntries[nIdx].m_szNameA, -1);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -501,7 +500,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetTeamName(HSQUIRRELVM2* v)
     {
         pszName = g_ppTeams2[nTeamIdx]->GetTeamName();
     }
-    sq_pushstring2(v, pszName, -1);
+    ScriptNative::PushString(v, pszName, -1);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -558,7 +557,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetGlobalFlag8021(HSQUIRRELVM2* v)
 extern "C" DECOMP_NOINLINE s32 SQ_Script_GetString660(HSQUIRRELVM2* v)
 {
     const char* pszStr = Script_GetString660();
-    sq_pushstring2(v, pszStr, -1);
+    ScriptNative::PushString(v, pszStr, -1);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -592,7 +591,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetPlaylistVarA(HSQUIRRELVM2* v)
     SQObject2* pBase = v->m_pStackBase;
     const char* pszDefault = (const char*)(pBase[3].ptr + 0x40);
     const char* pszVal = g_pEnginePlaylist->GetPlaylistVarA((const char*)(pBase[1].ptr + 0x40), (const char*)(pBase[2].ptr + 0x40));
-    sq_pushstring2(v, pszVal ? pszVal : pszDefault, -1);
+    ScriptNative::PushString(v, pszVal ? pszVal : pszDefault, -1);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -602,7 +601,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetPlaylistVarB(HSQUIRRELVM2* v)
     SQObject2* pBase = v->m_pStackBase;
     const char* pszDefault = (const char*)(pBase[3].ptr + 0x40);
     const char* pszVal = g_pEnginePlaylist->GetPlaylistVarB((const char*)(pBase[1].ptr + 0x40), (const char*)(pBase[2].ptr + 0x40));
-    sq_pushstring2(v, pszVal ? pszVal : pszDefault, -1);
+    ScriptNative::PushString(v, pszVal ? pszVal : pszDefault, -1);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -611,7 +610,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetPlaylistNameByIndex(HSQUIRRELVM2* v)
 {
     s32 nIdx = SQ_ArgToInt(v->m_pStackBase[1]);
     const char* pszName = g_pEnginePlaylist->GetPlaylistNameByIndex(nIdx);
-    sq_pushstring2(v, pszName, -1);
+    ScriptNative::PushString(v, pszName, -1);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -621,7 +620,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetPlaylistVarC(HSQUIRRELVM2* v)
     SQObject2* pBase = v->m_pStackBase;
     const char* pszDefault = (const char*)(pBase[3].ptr + 0x40);
     const char* pszVal = g_pEnginePlaylist->GetPlaylistVarC((const char*)(pBase[1].ptr + 0x40), (const char*)(pBase[2].ptr + 0x40));
-    sq_pushstring2(v, pszVal ? pszVal : pszDefault, -1);
+    ScriptNative::PushString(v, pszVal ? pszVal : pszDefault, -1);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -648,7 +647,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetStrByStrTwoInts(HSQUIRRELVM2* v)
     s32 b = SQ_ArgToInt(pBase[3]);
     s32 a = SQ_ArgToInt(pBase[2]);
     const char* pszRes = Script_GetStrByStrTwoInts((const char*)(pBase[1].ptr + 0x40), a, b);
-    sq_pushstring2(v, pszRes, -1);
+    ScriptNative::PushString(v, pszRes, -1);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -659,7 +658,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetStrByTwoInts(HSQUIRRELVM2* v)
     s32 b = SQ_ArgToInt(pBase[2]);
     s32 a = SQ_ArgToInt(pBase[1]);
     const char* pszRes = Script_GetStrByTwoInts(a, b);
-    sq_pushstring2(v, pszRes, -1);
+    ScriptNative::PushString(v, pszRes, -1);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -670,7 +669,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetStrByStrIntStr(HSQUIRRELVM2* v)
     const char* pszC = (const char*)(pBase[3].ptr + 0x40);
     s32 nB = SQ_ArgToInt(pBase[2]);
     const char* pszRes = Script_GetStrByStrIntStr((const char*)(pBase[1].ptr + 0x40), nB, pszC);
-    sq_pushstring2(v, pszRes, -1);
+    ScriptNative::PushString(v, pszRes, -1);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -686,7 +685,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetPlaylistGamemode(HSQUIRRELVM2* v)
         DevWarning_8ddb70("Can't find playlist '%s' gamemodes[%d]", (const char*)(pNameObj + 0x40), nIdx);
         pszMode = g_szDefaultEmptyStr;
     }
-    sq_pushstring2(v, pszMode, -1);
+    ScriptNative::PushString(v, pszMode, -1);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -701,7 +700,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetCurrentPlaylistGamemode(HSQUIRRELVM2
         DevWarning_8ddb70("Can't find playlist '%s' gamemodes[%d]", pszCur, nIdx);
         pszMode = g_szDefaultEmptyStr;
     }
-    sq_pushstring2(v, pszMode, -1);
+    ScriptNative::PushString(v, pszMode, -1);
     return SQ_FinishReturn(v, 1);
 }
 

@@ -3,6 +3,7 @@
 // MixerControls, VoiceRecord & RenderState Helpers
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <cstdarg>
 #include <cstring>
 
@@ -459,7 +460,6 @@ extern u8 g_RuiFn16[1]; extern u8 g_RuiFn17[1]; extern u8 g_RuiFn18[1]; extern u
 extern u8 g_RuiFn20[1]; extern u8 g_RuiFn21[1]; extern u8 g_RuiFn22[1]; extern u8 g_RuiFn23[1];
 extern u8 g_RuiFn24[1]; extern u8 g_RuiFn25[1]; extern u8 g_RuiFn26[1];
 
-extern void               SizedDelete(void* ptr, size_t size);
 extern void               Host_SetReasonString(const char* psz);
 extern bool               NetAdr_Compare(void* pA, void* pB, bool bCheckPort);
 extern void               COM_ExplainDisconnection(s32 bPrint, const char* pszFmt, ...);
@@ -789,7 +789,7 @@ extern "C" DECOMP_NOINLINE void* IMixerControls_VectorDtor(void** self, u32 flag
     *self = &g_IMixerControlsVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -800,7 +800,7 @@ extern "C" DECOMP_NOINLINE void* IVoiceRecord_VectorDtor(void** self, u32 flags)
     *self = &g_IVoiceRecordVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }

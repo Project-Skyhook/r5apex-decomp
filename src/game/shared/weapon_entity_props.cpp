@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "vscript/script_diagnostics.h"
 #include "weapon_recoil_decay.h"
 #include "mathlib/vector.h"
@@ -65,7 +66,6 @@ extern "C" void NPC_InitShared_WEP(void* self);
 extern "C" void NPC_SetModel_WEP(void* self, const char* szModel);
 extern "C" void CAI_Combatant_Spawn_WEP(void* self);
 extern "C" void sq_newarray_WEP(void* vm, s32 sz);
-extern "C" void sq_pushstring_WEP(void* vm, const char* s, s32 len);
 extern "C" void sq_arrayappend_WEP(void* vm, s32 idx);
 
 // =========================================================================
@@ -124,7 +124,7 @@ static __forceinline s32 Weapon_PushModNames_Impl_WEP(u8* self, void* vm, const 
         if (*(u32*)(self + BitsOff) & (1u << i))
         {
             s16 nameIdx = ((ModEntry_WEP*)(info + EntriesOff))[i].m_nNameIdx;
-            sq_pushstring_WEP(vm, modNames[nameIdx], -1);
+            ScriptNative::PushString(vm, modNames[nameIdx], -1);
             sq_arrayappend_WEP(vm, -2);
         }
     }

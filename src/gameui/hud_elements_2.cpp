@@ -1,4 +1,6 @@
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
+#include "tier0/sized_delete.h"
 #include <stdarg.h>
 
 // ---------------------------------------------------------------------------
@@ -562,7 +564,6 @@ extern u8 g_RttiTargetDialog[];
 extern u8* g_pClientModeViewport;
 
 extern void KeyboardBindings_Refresh(void* pSelf);
-extern void Hud_ScriptError(const char* pszFmt, ...);
 extern u64 Hud_EmitSoundInternal(int nEnt, void* pPos, const char* pszSound);
 extern void HudOverlay_ResetA(void* pMgr);
 extern void HudOverlay_ResetB(void* pMgr);
@@ -624,7 +625,7 @@ u64 Hud_EmitSoundAtPositionForLocalPlayer(void* pPos, const char* pszSound)
 {
     if (pszSound[0] == '\0')
     {
-        Hud_ScriptError(g_szSoundErrFmt, "EmitSoundAtPositionForLocalPlayer");
+        DevWarning_8ddb70(g_szSoundErrFmt, "EmitSoundAtPositionForLocalPlayer");
         return 0x11cb22cb33cb4402ull;
     }
     return Hud_EmitSoundInternal(0, pPos, pszSound);
@@ -650,7 +651,7 @@ void HudElem_SelectAllText(CClientScriptHudElement* self)
 {
     if (!self->m_pPanel->IsTextEntry())
     {
-        Hud_ScriptError("No text entry element with name '%s'.", self->m_pPanel->GetName());
+        DevWarning_8ddb70("No text entry element with name '%s'.", self->m_pPanel->GetName());
         return;
     }
     TextEntry_SelectAll(self->m_pPanel, true);
@@ -661,7 +662,7 @@ int HudElem_GetListItemCount(CClientScriptHudElement* self)
 {
     if (!self->m_pPanel->IsList())
     {
-        Hud_ScriptError("Hud element is not a list. (%s)", self->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a list. (%s)", self->m_pPanel->GetName());
         return 0;
     }
     return self->m_pPanel->m_nListCount;
@@ -672,7 +673,7 @@ int HudElem_GetTextWidth(CClientScriptHudElement* self)
 {
     if (!self->m_pPanel->IsLabel())
     {
-        Hud_ScriptError("GetTextWidth() - Not valid on non-label element '%s'.", self->m_pPanel->GetName());
+        DevWarning_8ddb70("GetTextWidth() - Not valid on non-label element '%s'.", self->m_pPanel->GetName());
         return 0;
     }
     return self->m_pPanel->m_pTextInfo->m_nTextWidth;
@@ -707,7 +708,7 @@ bool HudElem_IsButtonFlag6(CClientScriptHudElement* self)
 {
     if (!self->m_pPanel->IsButton())
     {
-        Hud_ScriptError("Hud element is not a button. (%s)", self->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a button. (%s)", self->m_pPanel->GetName());
         return false;
     }
     return (self->m_pPanel->m_nButtonBits >> 6) & 1;
@@ -718,7 +719,7 @@ bool HudElem_IsButtonFlag5(CClientScriptHudElement* self)
 {
     if (!self->m_pPanel->IsButton())
     {
-        Hud_ScriptError("Hud element is not a button. (%s)", self->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a button. (%s)", self->m_pPanel->GetName());
         return false;
     }
     return (self->m_pPanel->m_nButtonBits >> 5) & 1;
@@ -761,7 +762,7 @@ void HudElem_SetProgressBarValue(CClientScriptHudElement* self, float flVal)
 {
     if (!self->m_pPanel->IsProgressBar())
     {
-        Hud_ScriptError("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
         return;
     }
     self->m_pPanel->m_flProgress = flVal;
@@ -772,7 +773,7 @@ void HudElem_InitGridButtons(CClientScriptHudElement* self, int nCount)
 {
     if (!self->m_pPanel->IsGridButtonList())
     {
-        Hud_ScriptError("No GridButtonListPanel element with name '%s'.", self->m_pPanel->GetName());
+        DevWarning_8ddb70("No GridButtonListPanel element with name '%s'.", self->m_pPanel->GetName());
         return;
     }
     GridButtonList_InitButtons(self->m_pPanel, nCount, 0, 0);
@@ -791,7 +792,7 @@ void HudElem_SetProgressBarMode(CClientScriptHudElement* self, u32 nMode)
 {
     if (!self->m_pPanel->IsProgressBar())
     {
-        Hud_ScriptError("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
         return;
     }
     self->m_pPanel->m_nProgressMode = (nMode < 4) ? (int)nMode : 0;
@@ -802,7 +803,7 @@ void HudElem_SetProgressBarStyle(CClientScriptHudElement* self, u32 nStyle)
 {
     if (!self->m_pPanel->IsProgressBar())
     {
-        Hud_ScriptError("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
         return;
     }
     self->m_pPanel->m_nProgressStyle = (nStyle < 3) ? (int)nStyle : 0;
@@ -829,7 +830,7 @@ void* HudElem_GetListActiveItem(CClientScriptHudElement* self)
 {
     if (!self->m_pPanel->IsList())
     {
-        Hud_ScriptError("Hud element is not a list. (%s)", self->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a list. (%s)", self->m_pPanel->GetName());
         return nullptr;
     }
     void* pItem = self->m_pPanel->m_pActiveListItem;
@@ -934,9 +935,9 @@ void Hud_StopSoundOnEntityForLocalPlayer(HudEntityIdObj* pEnt, const char* pszSo
     if (pszSound[0] == '\0')
     {
         if (pEnt)
-            Hud_ScriptError(g_szStopSoundErrEnt, "StopSoundOnEntityForLocalPlayer", Entity_GetDebugNameHud(pEnt));
+            DevWarning_8ddb70(g_szStopSoundErrEnt, "StopSoundOnEntityForLocalPlayer", Entity_GetDebugNameHud(pEnt));
         else
-            Hud_ScriptError(g_szStopSoundErrNull, "StopSoundOnEntityForLocalPlayer");
+            DevWarning_8ddb70(g_szStopSoundErrNull, "StopSoundOnEntityForLocalPlayer");
         return;
     }
     g_nSoundCmdType = 3;
@@ -1377,8 +1378,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(u32 ms);
 extern "C" __declspec(dllimport) u32 __stdcall Som_NextSlotHud2(void* ctx);
 
 extern CClientScriptHudElement* HudScript_FindElemHud2(void* owner, void* root, const char* name);
-extern void HudError_Hud2(const char* fmt, ...);
-extern void HudOpDelete_Hud2(void* p, u64 sz);
 extern void PortalPush_BaseOnDataChangedHud2(void* self, int updateType);
 extern void TitanCockpit_BaseEnterHud2(void* self);
 extern void TitanCockpit_SetAnimFlagHud2(void* self, u16 idx, bool bFlag);
@@ -1493,7 +1492,7 @@ void CockpitLights_SetIntensityHud2(u8* self, float flVal)
 {
     if (0.0f > flVal || flVal > 1.0f)
     {
-        HudError_Hud2("Self illum scale (%f) needs to be between 0 and 1.\n", (double)flVal);
+        DevWarning_8ddb70("Self illum scale (%f) needs to be between 0 and 1.\n", (double)flVal);
         return;
     }
     (*(ICockpitMatHud2**)(self + 0x20))->SetFloatParam3b8(*(u16*)(self + 8), flVal);
@@ -1576,7 +1575,7 @@ void* HudScriptRoot_DestroyHud2(u8* self)
     *(int*)(self + 0xfa48) = 0;
     HudScriptRoot_PurgeVecHud2(self + 0xfa30);
     HudScriptRoot_PurgeVecHud2(self + 0xfa30);
-    HudOpDelete_Hud2(self, 0xfa50);
+    operator_delete_sized(self, 0xfa50);
     return self;
 }
 

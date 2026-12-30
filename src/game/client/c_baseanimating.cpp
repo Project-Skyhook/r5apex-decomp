@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
@@ -201,7 +202,6 @@ extern const char g_szFlaggedEnumOverflowFmt[];
 void KeyBindingVec_EnsureCapacity(void* pVec, int num);
 void CSOM_AddEventToQueue(const char* pszSound);
 void CSOM_DispatchQueuedEvents(int nCount);
-void FreeSizedAnim(void* pMem, size_t nSize);
 const char* C_BaseEntity_GetClassName(C_BaseEntityAnim* self);
 void CascadeLight_OnRestore();
 int TriggerTouching_Find(void* pList, u32* pHandle);
@@ -302,7 +302,7 @@ extern "C" DECOMP_NOINLINE void* IPredictionSystem_Client_ScalarDeletingDtor(Gen
     self->vftable = &g_IPredictionSystemVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0x28);
+        operator_delete_sized(self, 0x28);
     }
     return self;
 }
@@ -313,7 +313,7 @@ extern "C" DECOMP_NOINLINE void* IInput_VectorDeletingDtor(GenericVTableObj* sel
     self->vftable = &g_IInputVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0x08);
+        operator_delete_sized(self, 0x08);
     }
     return self;
 }
@@ -336,7 +336,7 @@ extern "C" DECOMP_NOINLINE void* CRagdollEnumerator_VectorDeletingDtor(GenericVT
     self->vftable = &g_IPartitionEnumVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0x1b60);
+        operator_delete_sized(self, 0x1b60);
     }
     return self;
 }
@@ -347,7 +347,7 @@ extern "C" DECOMP_NOINLINE void* IPrediction_VectorDeletingDtor(GenericVTableObj
     self->vftable = &g_IPredictionVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0x08);
+        operator_delete_sized(self, 0x08);
     }
     return self;
 }
@@ -358,7 +358,7 @@ extern "C" DECOMP_NOINLINE void* IPanelMetaClassMgr_VectorDeletingDtor(GenericVT
     self->vftable = &g_IPanelMetaClassMgrVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0x08);
+        operator_delete_sized(self, 0x08);
     }
     return self;
 }
@@ -369,7 +369,7 @@ extern "C" DECOMP_NOINLINE void* IForEachEnt_Client_ScalarDeletingDtor(GenericVT
     self->vftable = &g_IForEachEntVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0x08);
+        operator_delete_sized(self, 0x08);
     }
     return self;
 }
@@ -380,7 +380,7 @@ extern "C" DECOMP_NOINLINE void* IGameMovement_Client_ScalarDeletingDtor(Generic
     self->vftable = &g_IGameMovementVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0x08);
+        operator_delete_sized(self, 0x08);
     }
     return self;
 }
@@ -391,7 +391,7 @@ extern "C" DECOMP_NOINLINE void* C_PushAwayEnumerator_ScalarDeletingDtor(Generic
     self->vftable = &g_IPartitionEnumVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0x18);
+        operator_delete_sized(self, 0x18);
     }
     return self;
 }
@@ -402,7 +402,7 @@ extern "C" DECOMP_NOINLINE void* TitanAdder_Client_ScalarDeletingDtor(GenericVTa
     self->vftable = &g_IForEachEntVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0x48);
+        operator_delete_sized(self, 0x48);
     }
     return self;
 }
@@ -413,7 +413,7 @@ extern "C" DECOMP_NOINLINE void* IEntityDataInstantiator_Client_VectorDeletingDt
     self->vftable = &g_IEntityDataInstVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0x08);
+        operator_delete_sized(self, 0x08);
     }
     return self;
 }
@@ -424,7 +424,7 @@ extern "C" DECOMP_NOINLINE void* C_SimplePushableEntityEnum_VectorDeletingDtor(G
     self->vftable = &g_IPartitionEnumVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0x810);
+        operator_delete_sized(self, 0x810);
     }
     return self;
 }
@@ -435,7 +435,7 @@ extern "C" DECOMP_NOINLINE void* FindUseCandidates_PartitionEnumerator_Client_Ve
     self->vftable = &g_IPartitionEnumVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0x658);
+        operator_delete_sized(self, 0x658);
     }
     return self;
 }
@@ -498,7 +498,7 @@ extern "C" DECOMP_NOINLINE void* C_FlaggedEntitiesEnum_VectorDeletingDtor(Generi
     self->vftable = &g_IPartitionEnumVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0x28);
+        operator_delete_sized(self, 0x28);
     }
     return self;
 }
@@ -533,7 +533,7 @@ extern "C" DECOMP_NOINLINE void* VisibleEntsInCone_PartitionEnumerator_Client_Sc
     self->vftable = &g_IPartitionEnumVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0xa18);
+        operator_delete_sized(self, 0xa18);
     }
     return self;
 }
@@ -545,7 +545,7 @@ extern "C" DECOMP_NOINLINE void* CVoiceStatus_VectorDeletingDtor(GenericVTableOb
     self->vftable = &g_CVoiceStatusVftable;
     if (flags & 1)
     {
-        FreeSizedAnim(self, 0x20);
+        operator_delete_sized(self, 0x20);
     }
     return self;
 }

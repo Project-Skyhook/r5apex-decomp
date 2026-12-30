@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
 #include <math.h>
 #include <stdio.h>
@@ -775,7 +776,6 @@ extern int JT_AllocateJob();
 extern void* Client_GetVoicePanel();
 extern IMemAllocClient* CreateGlobalMemAlloc();
 extern void Rui_Destroy(int hRui);
-extern void Mem_DeleteSized(void* p, size_t sz);
 extern void HudElem_DestroyFlag(void* pElem, bool bFlag);
 extern void Client_DispatchScriptEvent2(void* unused, void* pCallback, void* pArg1, void* pArg2, void* pArg3, void* pArg4);
 extern void Script_CallCallback(void* pVM, void* pFunc, CSQObjectArg* pArgs, int nArgs, void* pRet, void* pCtx);
@@ -882,7 +882,7 @@ void CHLClient_vfunc_90(void* self, CRuiObjectSlot* pSlot)
     pSlot->m_nRef = 0;
     pSlot->m_pAsset = nullptr;
     pSlot->m_bFlag80 = 0;
-    Mem_DeleteSized(pSlot, sizeof(CRuiObjectSlot));
+    operator_delete_sized(pSlot, sizeof(CRuiObjectSlot));
 }
 
 // @decomp va=0x1405c19c0 symbol=CHLClient_vfunc_99 status=cleaned name=CHLClient::vfunc_99 subsys=client_entities

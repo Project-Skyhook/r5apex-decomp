@@ -1,4 +1,6 @@
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
+#include "vscript/native_calls.h"
 #include "vscript/script_cast.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
@@ -179,10 +181,8 @@ extern CVtableObjCli g_CommandLineCli;
 extern u8 g_bCommandLineInitCli;
 
 // Extern functions
-extern void SQ_RaiseVMError(void* pHandler, CSQVMCli* sqvm);
 extern void sq_pushinteger(CSQVMCli* sqvm, int val);
 extern void sq_pushbool(CSQVMCli* sqvm, int val);
-extern void sq_pushstring(CSQVMCli* sqvm, const char* str, int len);
 extern void sq_pushasset(CSQVMCli* sqvm, const char* str, int len);
 
 extern int SQ_Helper_8b5d00(CSQVMCli* sqvm, int mode);
@@ -212,7 +212,6 @@ extern const char** SQ_Helper_8b3690(const char** pOut, const char* s1, const ch
 extern const char** SQ_Helper_8b3530(const char** pOut, const char* s1, const char* s2);
 extern bool SQ_Helper_8ecd80(const char* s1, const char* s2);
 extern const char** SQ_Helper_8b3880(const char** pOut, int idx);
-extern void SQ_Error_8ddb70(const char* msg);
 extern bool SQ_Helper_8d4f40();
 extern bool SQ_Helper_8d4ec0();
 extern bool SQ_Helper_8d4e40();
@@ -224,7 +223,7 @@ static __forceinline int SQ_CheckErrCli(CSQVMCli* sqvm, int ret)
     CSQSharedStateCli* ss = sqvm->m_pShared;
     if (!ss->m_nErrorFlag)
         return ret;
-    SQ_RaiseVMError(ss->m_pErrorHandler, sqvm);
+    ScriptNative::PopPendingError(ss->m_pErrorHandler, sqvm);
     return -1;
 }
 
@@ -233,7 +232,7 @@ static __forceinline int SQ_CheckErrDyn(CSQVMCli* sqvm, int ret)
     CSQSharedStateCli* ss = sqvm->m_pShared;
     if (ss->m_nErrorFlag)
     {
-        SQ_RaiseVMError(ss->m_pErrorHandler, sqvm);
+        ScriptNative::PopPendingError(ss->m_pErrorHandler, sqvm);
         return -1;
     }
     return ret;
@@ -411,7 +410,7 @@ int SQ_Client_8f4e60(CSQVMCli* sqvm)
 int SQ_Client_8f5000(CSQVMCli* sqvm)
 {
     const char* s = SQ_Helper_8d4630(sqvm->m_pStack[1].m_pString->m_szText);
-    sq_pushstring(sqvm, s, -1);
+    ScriptNative::PushString(sqvm, s, -1);
     return SQ_CheckErrCli(sqvm, 1);
 }
 
@@ -446,7 +445,7 @@ int SQ_Client_8f5330(CSQVMCli* sqvm)
     CSQStackSlotCli* stack = sqvm->m_pStack;
     int idx = SQ_SlotToInt(&stack[2]);
     const char* s = SQ_Helper_8d43e0(stack[1].m_pString->m_szText, idx);
-    sq_pushstring(sqvm, s, -1);
+    ScriptNative::PushString(sqvm, s, -1);
     return SQ_CheckErrCli(sqvm, 1);
 }
 
@@ -489,7 +488,7 @@ int SQ_Client_8f6f20(CSQVMCli* sqvm)
 {
     if (g_bTimerStartedCli)
     {
-        SQ_Error_8ddb70("Timer already started.");
+        DevWarning_8ddb70("Timer already started.");
     }
     else
     {

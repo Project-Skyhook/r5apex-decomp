@@ -1,6 +1,7 @@
 // Source Engine Media, Cache, ModelLoader, UtlBuffer, KeyValues & Core Operations
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <cstring>
 #include <intrin.h>
 
@@ -649,7 +650,6 @@ extern void*               g_NetStrTableVTable_MC[];
 extern void*               g_NetStrTableBaseVTable_MC[];
 extern IMemAllocMC*        g_pMemAlloc_MC;
 extern void*               CreateGlobalMemAlloc();
-extern void                SizedDelete_MC(void* p, u64 sz);
 
 extern RTL_CS_MC           g_TlsSlotLock_MC;
 extern u8                  g_TlsSlotUsed_MC[128];
@@ -825,7 +825,7 @@ extern "C" DECOMP_NOINLINE CNetworkStringTableObjMC* CNetworkStringTable_vfunc_0
         self->m_pDictB->Destroy(1);
     self->m_vtable = g_NetStrTableBaseVTable_MC;
     if (nFlags & 1)
-        SizedDelete_MC(self, 0x58);
+        operator_delete_sized(self, 0x58);
     return self;
 }
 
@@ -1200,7 +1200,6 @@ extern void  MDL_UnlockEntry_F1(void* pLock);
 extern u8    g_MDLSRW_F1[8];
 extern u32   g_MDLResults_F1[65536 * 4];
 extern void  MDL_MarkDone_F1(u16 idx, bool bFlag);
-extern void  SizedDelete_F1(void* p, u64 sz);
 
 extern u8              g_ClearBufA_F1[0x1F0480];
 extern u8              g_ClearBufB_F1[0x7800];
@@ -1271,7 +1270,7 @@ extern "C" DECOMP_NOINLINE void MDLCache_CompleteAsyncLoad(MDLAsyncReq_F1* pReq)
     g_MDLResults_F1[static_cast<u64>(h) * 4] = res;
     MDL_MarkDone_F1(h, true);
     ReleaseSRWLockExclusive(g_MDLSRW_F1);
-    SizedDelete_F1(pReq, 0x20);
+    operator_delete_sized(pReq, 0x20);
     if (!bNoLock)
         MDL_UnlockEntry_F1(pEntry->m_Lock80);
 }

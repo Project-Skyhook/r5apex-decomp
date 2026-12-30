@@ -2,6 +2,7 @@
 // CPU Topology, Chunk Allocator, Platform Process & Thread Helpers
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <cstdarg>
 #include <intrin.h>
 
@@ -140,7 +141,6 @@ extern char            g_szTempFmtBuf[8][512];
 extern u32             g_dwTlsRefSlot;
 extern u64             g_nChunkPageGranularity;
 
-extern void            SizedDelete(void* ptr, size_t size);
 extern void*           CRT_acrt_iob_func(u32 idx);
 extern s32             CRT_fflush(void* pStream);
 extern const char*     EbisuSDK_GetLanguage();
@@ -217,7 +217,7 @@ extern "C" DECOMP_NOINLINE void* IMemAlloc_VectorDtor(void** self, u32 flags)
     *self = &g_IMemAllocVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -258,7 +258,7 @@ extern "C" DECOMP_NOINLINE void* CpuidImpl_VectorDtor(void** self, u32 flags)
     *self = &g_CpuidImplVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 0x58);
+        operator_delete_sized(self, 0x58);
     }
     return self;
 }

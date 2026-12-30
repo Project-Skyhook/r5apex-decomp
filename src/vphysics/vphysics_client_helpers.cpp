@@ -1,6 +1,8 @@
 // Client entity, VGUI MatSystemSurface, CHLClient, MaterialProxy, and ColorCorrection helpers (physics module range)
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
+#include "tier0/sized_delete.h"
 #include <stdarg.h>
 
 // ---------------------------------------------------------------------------
@@ -694,7 +696,6 @@ extern "C" {
 
     bool CMatSystemSurface_BeginPaintRecord(CMatSystemSurfaceState* self, u64 panel, CMatSurfacePaintRecord* rec);
     void CMatSystemSurface_EndPaintRecord(CMatSystemSurfaceState* self, CMatSurfacePaintRecord* rec);
-    void Client_WarnMissingString(const char* fmt, const char* name);
     void Client_LoadStudioHdr(CBaseAnimatingLazy* self);
     void Client_Vec16_Grow(CClientVec16* vec, s32 delta);
     void Client_ConvertWideToUTF8(char* dst, const void* src, s32 maxBytes);
@@ -720,7 +721,6 @@ extern "C" {
     void Client_ResetListItem(void* item);
     void** COM_GetPrintMessageBuffer();
     void Speex_VPrintf(void* stream, const char* fmt, const char* extra, s32 zero, va_list args);
-    void Client_FreeSized(void* ptr, size_t size);
     void* Client_HashLookupAligned(const char* name);
     void* Client_HashLookupUnaligned(const char* name);
     void* Client_ResolveAsset(void* handle);
@@ -856,7 +856,7 @@ extern "C" DECOMP_NOINLINE s32 Client_FindStringInTable(const char* str)
     s32 idx = g_pClientStringTable->FindStringIndex(str);
     if (idx == 0xFFFF)
     {
-        Client_WarnMissingString("Client: Missing precache for particle system \"%s\"!\n", str);
+        DevWarning_8ddb70("Client: Missing precache for particle system \"%s\"!\n", str);
         return 0;
     }
     return idx;
@@ -1101,10 +1101,10 @@ extern "C" DECOMP_NOINLINE void Client_FreeVariantData(CClientVariant* self)
         {
         case 0x22:
         case 0x29:
-            Client_FreeSized(self->m_pData, 1);
+            operator_delete_sized(self->m_pData, 1);
             break;
         case 0x23:
-            Client_FreeSized(self->m_pData, 8);
+            operator_delete_sized(self->m_pData, 8);
             break;
         default:
             break;

@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <math.h>
 #include <string.h>
 
@@ -1225,7 +1226,6 @@ extern void Panel_ScreenToLocal4c7f00(void* self, int x, int y);
 extern void TextEntry_BaseApplyScheme4efaf0(void* self, void* pScheme);
 extern void Label_SetText4ab7f0(void* pTextImg, const char* text, int flags);
 extern void Vgui_Helper14119fa5c(void* parent, int a, void* g1, void* g2, int b);
-extern void Vgui_OperatorDelete(void* pMem, u64 size);
 extern void Panel_PostMessageVgui(void* self, void* kv);
 extern void UtlVector_GrowVgui(UtlVectorRawVgui* self, s64 num);
 extern void UtlString_GrowVgui(UtlStringRawVgui* self, s64 num);
@@ -1889,7 +1889,7 @@ void* FocusNavGroup_ScalarDtorVgui(void** self, u8 flags)
 {
     *self = g_VtblFocusNavGroupVgui;
     if (flags & 1)
-        Vgui_OperatorDelete(self, 0x30);
+        operator_delete_sized(self, 0x30);
     return self;
 }
 
@@ -1898,7 +1898,7 @@ void* IImage_ScalarDtorVgui(void** self, u8 flags)
 {
     *self = g_VtblIImageVgui;
     if (flags & 1)
-        Vgui_OperatorDelete(self, 0x08);
+        operator_delete_sized(self, 0x08);
     return self;
 }
 
@@ -1907,7 +1907,7 @@ void* Image_ScalarDtorVgui(void** self, u8 flags)
 {
     *self = g_VtblIImageVgui;
     if (flags & 1)
-        Vgui_OperatorDelete(self, 0x20);
+        operator_delete_sized(self, 0x20);
     return self;
 }
 
@@ -1916,7 +1916,7 @@ void* RadioImage_ScalarDtorVgui(void** self, u8 flags)
 {
     *self = g_VtblIImageVgui;
     if (flags & 1)
-        Vgui_OperatorDelete(self, 0x40);
+        operator_delete_sized(self, 0x40);
     return self;
 }
 
@@ -1925,7 +1925,7 @@ void* VguiBase_ScalarDtor511b20Vgui(void** self, u8 flags)
 {
     *self = g_VtblShared511b20Vgui;
     if (flags & 1)
-        Vgui_OperatorDelete(self, 0x08);
+        operator_delete_sized(self, 0x08);
     return self;
 }
 

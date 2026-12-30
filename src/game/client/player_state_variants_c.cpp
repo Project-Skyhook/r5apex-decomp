@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 
 // ---------------------------------------------------------------------------
 // Source Engine client player state helpers: stats, flags, ammo pool count, and state queries.
@@ -38,7 +39,6 @@ extern "C" void ClientStateGet_1408EB7C0(void*, void*, void*, void*);
 extern "C" void* ClientStateQuery_1408EB900(void*, void*);
 extern "C" void* ClientStateQuery_1408EB870(void*, void*);
 extern "C" u64 CPlayer_LookupFlagBit(const char*);
-extern "C" void ScriptError(const char*, ...);
 
 // @decomp va=0x140861820 symbol=ClientPlayer_CheckStatExceeded status=cleaned name=ClientPlayer_CheckStatExceeded subsys=client_entities
 extern "C" DECOMP_NOINLINE bool ClientPlayer_CheckStatExceeded(const ClientPlayerState* self)
@@ -73,7 +73,7 @@ extern "C" DECOMP_NOINLINE int ClientPlayer_AmmoPoolGetCount(const ClientPlayerS
 {
     if (u32(type) >= 8)
     {
-        ScriptError("AmmoPool_GetCount: Invalid ammo pool type %d", type);
+        DevWarning_8ddb70("AmmoPool_GetCount: Invalid ammo pool type %d", type);
         return 0;
     }
     return self->ammoPool[type];

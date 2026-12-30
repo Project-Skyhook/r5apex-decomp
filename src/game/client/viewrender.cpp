@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
 
 // ---------------------------------------------------------------------------
@@ -376,7 +377,6 @@ extern IMemAllocView* g_pMemAllocView;
 extern IViewportClientSystemTarget* g_pViewportTarget;
 extern CGlobalVarsView* g_pGlobalVarsView;
 
-void FreeSizedView(void* pMem, size_t nSize);
 void ColorCorrectionEntry_Destroy(ColorCorrectionEntry_t* pEntry);
 void* Panel_GetBaseAnimMap();
 void* Panel_FindOrAddAnimMap(void* pBase, const char* pszClassName);
@@ -399,7 +399,7 @@ extern "C" DECOMP_NOINLINE void* ClientModeShared_ScalarDeletingDtor(ClientModeS
     self->vftable = &g_ClientModeSharedVftable;
     if (flags & 1)
     {
-        FreeSizedView(self, 0x38);
+        operator_delete_sized(self, 0x38);
     }
     return self;
 }
@@ -436,7 +436,7 @@ extern "C" DECOMP_NOINLINE void* ClientModeFullscreen_ScalarDeletingDtor(ClientM
     self->vftable = &g_ClientModeSharedVftable;
     if (flags & 1)
     {
-        FreeSizedView(self, 0x40);
+        operator_delete_sized(self, 0x40);
     }
     return self;
 }
@@ -589,7 +589,7 @@ extern "C" DECOMP_NOINLINE void* BitmapImage_VectorDeletingDtor(BitmapImageRaw* 
     self->vftable = &g_VGuiImageVftable;
     if (flags & 1)
     {
-        FreeSizedView(self, 0x58);
+        operator_delete_sized(self, 0x58);
     }
     return self;
 }

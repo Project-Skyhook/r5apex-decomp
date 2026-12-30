@@ -4,6 +4,7 @@
 
 #include <stdint.h>
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 
 typedef uint8_t u8;
 
@@ -28,7 +29,6 @@ struct HudElement_hf {
     ProgressBar_hf* m_pPanel;
 };
 
-extern "C" void HudWarn_8ddb70_hf(const char* fmt, ...);
 
 } // namespace AgW5eHudFp
 
@@ -40,7 +40,7 @@ extern "C" DECOMP_NOINLINE void CHudElement__SetProgressRange_hf(
 ) {
     if (!self->m_pPanel->vtbl->IsProgressBar(self->m_pPanel)) {
         ProgressBar_hf* panel = self->m_pPanel;
-        HudWarn_8ddb70_hf("Hud element is not a progress bar. (%s)", panel->vtbl->GetName(panel));
+        DevWarning_8ddb70("Hud element is not a progress bar. (%s)", panel->vtbl->GetName(panel));
     } else {
         ProgressBar_hf* panel = self->m_pPanel;
         panel->m_flStart = start;

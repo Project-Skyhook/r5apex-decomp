@@ -1,6 +1,7 @@
 // Source Engine Client, SplitScreen, Trace, NetworkStringTable & VGui Operations
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <cmath>
 #include <cstdarg>
 #include <cstring>
@@ -438,7 +439,6 @@ struct EngineListItem_CO
 
 extern "C" {
 extern void VGui_CheckButton_SetSelected_CO(ConVarCheckBtn_CO* self, bool bSel);
-extern void SizedDelete_CO(void* p, u64 sz);
 
 extern void* g_MonitorDefaultVtbl_CO[];
 extern void* g_ConVarCheckBtnVtbl_CO[];
@@ -559,7 +559,7 @@ extern "C" DECOMP_NOINLINE MonitorDefaultObj_CO* MonitorDefaultChanges_vfunc_8(M
         self->m_pClient = nullptr;
     }
     if (nFlags & 1)
-        SizedDelete_CO(self, 0x18);
+        operator_delete_sized(self, 0x18);
     return self;
 }
 
@@ -578,7 +578,7 @@ extern "C" DECOMP_NOINLINE ConVarCheckBtn_CO* CConVarCheckButton_vfunc_37(ConVar
         self->m_pSub478->Destroy30(1);
     VGui_CheckButton_Dtor_CO(self);
     if (nFlags & 1)
-        SizedDelete_CO(self, 0x498);
+        operator_delete_sized(self, 0x498);
     return self;
 }
 

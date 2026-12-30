@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <float.h>
 #include <math.h>
 #include <xmmintrin.h>
@@ -286,7 +287,6 @@ struct Vec3 {
 
 extern "C" {
 extern Vec3 g_VecZero_1427215060_w3juo;
-void __cdecl Warn_1408DDB70_w3juo(const char* fmt, ...);
 void __fastcall UpdateOrigin_140D00790_w3juo(u8* self);
 }
 
@@ -307,7 +307,7 @@ extern "C" DECOMP_NOINLINE Vec3* Wpn_GetPlayerOrigin_w3j(void*, Vec3* out, u8* p
         EnsureOrigin(player);
         res = *reinterpret_cast<Vec3*>(player + 0x450);
     } else {
-        Warn_1408DDB70_w3juo("No player given");
+        DevWarning_8ddb70("No player given");
         res = g_VecZero_1427215060_w3juo;
     }
     *out = res;

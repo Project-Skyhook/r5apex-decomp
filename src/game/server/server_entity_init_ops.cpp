@@ -1,6 +1,7 @@
 // Server-side entity destructors, copy operators, trace helpers, and initialization routines.
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 #include <string.h>
@@ -246,7 +247,6 @@ extern "C" const char* StringPool_Intern_SEIO(void* pool, const char* s);
 extern "C" void StringTable_OverflowError_SEIO(const char* msg);
 extern "C" void EntSub_Cleanup_SEIO(void* sub);
 extern "C" void EntOwned_Dtor_SEIO(void* sub);
-extern "C" void EntOwned_Delete_SEIO(void* sub, u64 size);
 extern "C" void EntOwned_Free_SEIO(void* sub);
 extern "C" void EntSub_PostCleanup_SEIO(void* self);
 extern "C" void CBaseAnimating_Dtor_SEIO(void* self);
@@ -537,7 +537,7 @@ extern "C" DECOMP_NOINLINE void CEntityCC5120_Dtor_0x140cc5120(u8* self)
     if (owned != NULL)
     {
         EntOwned_Dtor_SEIO(owned);
-        EntOwned_Delete_SEIO(owned, 0x15a0);
+        operator_delete_sized(owned, 0x15a0);
         *(void**)(self + 0xce8) = NULL;
     }
     void* aux = *(void**)(self + 0xfd8);

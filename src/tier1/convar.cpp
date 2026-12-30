@@ -1,6 +1,7 @@
 // Source Engine Tier1: ConVar / ConCommand, CVarQuery, CUtlConversion, CExpressionEvaluator, and KeyValues
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 // ============================================================================
 // External engine interfaces & globals
@@ -64,7 +65,6 @@ extern ICvar*                   g_pCVar;
 extern IConCommandBaseAccessor* s_pAccessor;
 extern int                      s_nDLLIdentifier;
 extern void                     CvarQuery_GlobalChangeCallback();
-extern void                     SizedDelete(void* ptr, size_t size);
 extern KeyValues*               KeyValues_FindKey(KeyValues* self, const char* keyName, bool bCreate);
 extern void                     KeyValues_SetStringValue(KeyValues* self, const char* value);
 extern void                     UtlBuffer_Put(CUtlBuffer* self, const void* pMem, size_t size);
@@ -223,7 +223,7 @@ extern "C" DECOMP_NOINLINE void CExpressionEvaluator_FreeTree(void* self, ExprNo
 
     CExpressionEvaluator_FreeTree(self, pNode->left);
     CExpressionEvaluator_FreeTree(self, pNode->right);
-    SizedDelete(pNode, sizeof(ExprNode));
+    operator_delete_sized(pNode, sizeof(ExprNode));
     pNode = NULL;
 }
 

@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_cast.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
@@ -130,7 +131,6 @@ extern void* g_ScriptHudProxyVftable;
 extern void* g_CockpitScreenRegeneratorVftable;
 extern u8 g_HudElementTypeTag[];
 
-void FreeSizedRui(void* pMem, size_t nSize);
 void Panel_SetFlagsHud(CScriptVGuiPanel* pPanel, int nArg, u8 bFlag119, u8 bFlag118);
 void sq_pushhudobj_rui(SQVMHandleRui_t* sqvm, void* pObj);
 
@@ -198,7 +198,7 @@ extern "C" DECOMP_NOINLINE void* IScriptPanel_ScalarDeletingDtor(void** self, u3
     *self = &g_IScriptPanelVftable;
     if (flags & 1)
     {
-        FreeSizedRui(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -209,7 +209,7 @@ extern "C" DECOMP_NOINLINE void* ScriptHudProxy_ScalarDeletingDtor(void** self, 
     *self = &g_ScriptHudProxyVftable;
     if (flags & 1)
     {
-        FreeSizedRui(self, 0x18);
+        operator_delete_sized(self, 0x18);
     }
     return self;
 }
@@ -220,7 +220,7 @@ extern "C" DECOMP_NOINLINE void* CockpitScreenRegenerator_ScalarDeletingDtor(voi
     *self = &g_CockpitScreenRegeneratorVftable;
     if (flags & 1)
     {
-        FreeSizedRui(self, 0x50);
+        operator_delete_sized(self, 0x50);
     }
     return self;
 }

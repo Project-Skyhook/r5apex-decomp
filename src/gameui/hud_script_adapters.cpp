@@ -1,6 +1,7 @@
 // Squirrel HUD element method, handle, and native commit adapters.
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_cast.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
@@ -43,7 +44,6 @@ extern "C"
 {
     void  SQ_PushHandle_hea(SQVM* vm, SQTempHandle* h);
     void  SQ_ReleaseRef_hea(void* pool, void* obj);
-    void  SQ_Free_hea(void* p, u64 size);
 
     SQTempHandle* HudElement_GetSize_hea(void* ent, SQTempHandle* out);
     SQTempHandle* HudElement_GetPos_hea(void* ent, SQTempHandle* out);
@@ -61,7 +61,7 @@ static __forceinline void PushHandleAndRelease(SQVM* vm, SQTempHandle val)
             if (*pRef & 0x08000000u)
                 SQ_ReleaseRef_hea(vm->m_pSharedState->m_FreeList, pRef);
             if (val.m_nFlags & 1)
-                SQ_Free_hea(pRef, 8);
+                operator_delete_sized(pRef, 8);
         }
     }
 }
@@ -340,8 +340,6 @@ struct CStringObjW7
     char m_szValue[1];
 };
 
-extern void sq_throwerror_w7(SQObjectW7* pErr, SQVMW7* vm);
-extern void Warning_w7(const char* fmt, ...);
 extern void HudSetObjMode_w7(const SQObjectW7* pObj, bool bFlag);
 extern void HudDispatchStrInt_w7(const SQObjectW7* pObj, const char* pszStr, s32 val, const void* pVec);
 
@@ -358,7 +356,7 @@ inline s32 SqEpilogue(SQVMW7* vm, s32 ret)
     SQSharedStateW7* ss = vm->_sharedstate;
     if (ss->_hasError == 0)
         return ret;
-    sq_throwerror_w7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -368,9 +366,9 @@ inline s32 SqEpilogue(SQVMW7* vm, s32 ret)
 extern "C" s32 SqHudCommitStage3(SQVMW7* vm)
 {
     if (g_nHudStageW7 < 2)
-        Warning_w7("Haven't finished registering common functions.");
+        DevWarning_8ddb70("Haven't finished registering common functions.");
     else if (g_nHudStageW7 > 2)
-        Warning_w7("Already called this function.");
+        DevWarning_8ddb70("Already called this function.");
     else
     {
         g_HudSequence_1656057E0 = g_HudBaseSequence_1656057DC;
@@ -384,9 +382,9 @@ extern "C" s32 SqHudCommitStage3(SQVMW7* vm)
 extern "C" s32 SqHudCommitStage4(SQVMW7* vm)
 {
     if (g_nHudStageW7 < 3)
-        Warning_w7("Can't end - Never called BeginRegisteringLevelFunctions().");
+        DevWarning_8ddb70("Can't end - Never called BeginRegisteringLevelFunctions().");
     else if (g_nHudStageW7 > 3)
-        Warning_w7("Already called EndRegisteringLevelFunctions().");
+        DevWarning_8ddb70("Already called EndRegisteringLevelFunctions().");
     else
     {
         u32 v = ~g_uHudSeedW7;
@@ -400,9 +398,9 @@ extern "C" s32 SqHudCommitStage4(SQVMW7* vm)
 extern "C" s32 SqHudCommitStage2(SQVMW7* vm)
 {
     if (g_nHudStageW7 < 1)
-        Warning_w7("Can't end - Never called BeginRegisteringFunctions().");
+        DevWarning_8ddb70("Can't end - Never called BeginRegisteringFunctions().");
     else if (g_nHudStageW7 > 1)
-        Warning_w7("Already called EndRegisteringFunctions().");
+        DevWarning_8ddb70("Already called EndRegisteringFunctions().");
     else
     {
         s32 seq = g_HudSequence_1656057E0;
@@ -701,8 +699,7 @@ static inline s32 sq_retH3(SQVMH3* vm, s32 n)
 {
     if (vm->_sharedstate->_hasError == 0)
         return n;
-    extern void h3_throw(void* pErr, SQVMH3* vm);
-    h3_throw(vm->_sharedstate->_lasterror, vm);
+    ScriptNative::PopPendingError(vm->_sharedstate->_lasterror, vm);
     return -1;
 }
 
@@ -710,8 +707,6 @@ extern "C"
 {
     extern s32 g_nHudCounterH3;
     extern const char g_szHudLimitErrH3[];
-    void h3_throw(void* pErr, SQVMH3* vm);
-    void h3_warn(const char* fmt, ...);
     void h3_fn_97e7e0(SQObjectH3* pOpt, const char* s, float f1, float f2, float f3);
     float h3_fn_9a81d0(s32 idx);
 }
@@ -725,7 +720,7 @@ s32 SqHud_9BE790(SQVMH3* vm)
     s32 next = cur + 1;
     g_nHudCounterH3 = next;
     if (next > 0x40)
-        h3_warn(g_szHudLimitErrH3);
+        DevWarning_8ddb70(g_szHudLimitErrH3);
     SQObjectH3 ret;
     ret._pPtr = nullptr;
     ret._type = 0x5000002u;

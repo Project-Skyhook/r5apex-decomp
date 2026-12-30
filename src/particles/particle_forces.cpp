@@ -225,7 +225,6 @@ extern CEntityListNodePart* g_pEntityNodeFreeList;
 extern s32 g_nEntityNodeAllocCount;
 
 void CParticleStr_Assign(void* pDst, const char* pszSrc, u64 nLen);
-void sq_pushstring(SQVMPart* v, const char* pszStr, s32 nLen);
 bool sq_getentity(SQVMPart* v, CScriptEntityPart** ppEnt);
 void sq_pushentity(SQVMPart* v, void* pEnt);
 void Script_FuncB80E30(s32 nVal, void* pA, void* pB);
@@ -534,7 +533,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EngineNotify6A8(SQVMPart* v)
 // @decomp va=0x140bc61e0 symbol=SQBind_EngineGetString560 status=cleaned name=SQBind::EngineGetString560 subsys=particles
 extern "C" DECOMP_NOINLINE s32 SQBind_EngineGetString560(SQVMPart* v)
 {
-    sq_pushstring(v, g_pEngineServerSQ->GetString560(), -1);
+    ScriptNative::PushString(v, g_pEngineServerSQ->GetString560(), -1);
     if (!v->m_pShared->m_bHasError)
         return 1;
     ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
@@ -544,7 +543,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EngineGetString560(SQVMPart* v)
 // @decomp va=0x140bc6e10 symbol=SQBind_EngineGetString2C0 status=cleaned name=SQBind::EngineGetString2C0 subsys=particles
 extern "C" DECOMP_NOINLINE s32 SQBind_EngineGetString2C0(SQVMPart* v)
 {
-    sq_pushstring(v, g_pEngineServerSQ->GetString2C0(), -1);
+    ScriptNative::PushString(v, g_pEngineServerSQ->GetString2C0(), -1);
     if (!v->m_pShared->m_bHasError)
         return 1;
     ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
@@ -554,7 +553,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EngineGetString2C0(SQVMPart* v)
 // @decomp va=0x140bc7e70 symbol=SQBind_EngineGetString2D8 status=cleaned name=SQBind::EngineGetString2D8 subsys=particles
 extern "C" DECOMP_NOINLINE s32 SQBind_EngineGetString2D8(SQVMPart* v)
 {
-    sq_pushstring(v, g_pEngineServerSQ->GetString2D8(), -1);
+    ScriptNative::PushString(v, g_pEngineServerSQ->GetString2D8(), -1);
     if (!v->m_pShared->m_bHasError)
         return 1;
     ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);

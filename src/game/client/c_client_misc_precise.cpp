@@ -1,5 +1,6 @@
 // Client UI panels, heap/sort helpers, status effects, and misc operations (float_control precise).
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #pragma float_control(precise, on)
 #include <string.h>
@@ -410,7 +411,6 @@ struct GF_VM { u8 pad[0x58]; GF_SQObj* m_pArgs; u8* m_pShared; u8 pad2[0x10]; in
 struct GF_Shared { u8 pad[0x4428]; void* m_pErrState; u8 pad2[0x08]; int m_nError; };
 struct GF_Str { u8 pad[0x40]; char m_sz[1]; };
 
-extern "C" void GF_Warning(const char* fmt, ...);
 extern "C" void* GF_SQGetEntity(GF_VM* v, GF_SQObj* o, void* pType);
 extern "C" float GF_Call_8743C0(void* pEnt, float a, float b, float c, float d);
 extern "C" float GF_Call_8D4770(const char* s);
@@ -520,7 +520,7 @@ extern "C" DECOMP_NOINLINE int GF_846420(GF_VM* v)
     float val = GF_GetFloat(&v->m_pArgs[1]);
     if (val < 0.0f || val > g_fGFMax_846A)
     {
-        GF_Warning(g_szGFWarn_846A, (double)val);
+        DevWarning_8ddb70(g_szGFWarn_846A, (double)val);
     }
     else
     {
@@ -536,7 +536,7 @@ extern "C" DECOMP_NOINLINE int GF_8464B0(GF_VM* v)
     float val = GF_GetFloat(&v->m_pArgs[1]);
     if (val < 0.0f || val > g_fGFMax_846B)
     {
-        GF_Warning(g_szGFWarn_846B, (double)val);
+        DevWarning_8ddb70(g_szGFWarn_846B, (double)val);
     }
     else
     {
@@ -629,7 +629,6 @@ struct GF2_Shared { u8 pad[0x4428]; void* m_pErrState; u8 pad2[0x08]; int m_nErr
 struct GF2_Str { u8 pad[0x40]; char m_sz[1]; };
 struct GF2_VObj { void** vtbl; };
 
-extern "C" void  GF2_Warning(const char* fmt, ...);
 extern "C" void  GF2_Call_869210_check(void);
 extern "C" bool  GF2_Call_869210(u8* self);
 extern "C" u8    GF2_Call_86B040(u8* self);
@@ -731,7 +730,7 @@ extern "C" DECOMP_NOINLINE void GF2_869120(u8* self, float val)
 {
     if (!GF2_Call_869210(self))
     {
-        GF2_Warning(g_szGF2Warn_869A);
+        DevWarning_8ddb70(g_szGF2Warn_869A);
         return;
     }
     *(float*)(self + 0x3b18) = val;
@@ -742,7 +741,7 @@ extern "C" DECOMP_NOINLINE void GF2_869170(u8* self, float val)
 {
     if (!GF2_Call_869210(self))
     {
-        GF2_Warning(g_szGF2Warn_869B);
+        DevWarning_8ddb70(g_szGF2Warn_869B);
         return;
     }
     *(float*)(self + 0x3b1c) = val;
@@ -753,7 +752,7 @@ extern "C" DECOMP_NOINLINE void GF2_8691C0(u8* self, float val)
 {
     if (!GF2_Call_869210(self))
     {
-        GF2_Warning(g_szGF2Warn_869C);
+        DevWarning_8ddb70(g_szGF2Warn_869C);
         return;
     }
     *(float*)(self + 0x3b20) = val;
@@ -1310,7 +1309,6 @@ extern "C" void T2_8ACD80(T2_Slot* slot);
 extern "C" void* T2_7861B0(void* obj);
 extern "C" void T2_47FA30(u8* dst, const char* src, s64 len);
 extern "C" u8*  T2_FB3E00(void* tbl, const char* name);
-extern "C" void T2_Warning(const char* fmt, ...);
 extern "C" s32  T2_466D30(const void* a, const void* b);
 extern "C" void* T2_4847A0(void);
 extern "C" void T2_487680(void* a, void* b, const char* c);
@@ -1356,7 +1354,7 @@ extern "C" DECOMP_NOINLINE void* T2_787260(void* obj)
     u8* p = (u8*)T2_7861B0(obj);
     if (!p)
     {
-        T2_Warning("Argument is not a panel");
+        DevWarning_8ddb70("Argument is not a panel");
         return nullptr;
     }
     void* key = *(void**)(p + 0x238);
@@ -1538,7 +1536,6 @@ extern "C" bool T3_7F16F0(void *self);
 extern "C" const float *T3_7EF950(void *self, float *outMat);
 
 
-extern "C" void T3_8DDB70(const char *fmt, ...);
 extern "C" void T3_42AFD0(const T3_Vec3 *in, const T3_Vec3 *axis, float radians, T3_Vec3 *out);
 
 
@@ -1578,7 +1575,7 @@ extern "C" bool T3_8BA680(void *ent, const T3_Vec3 *end, const T3_Vec3 *start)
 {
     if (!ent)
     {
-        T3_8DDB70("Must have a valid entity to check pass through direction\n");
+        DevWarning_8ddb70("Must have a valid entity to check pass through direction\n");
         return false;
     }
     T3_TraceParams p;
@@ -1674,7 +1671,7 @@ extern "C" float T3_890BF0(u8 *self)
         return T3_891F60(self, g_pT3Globals->curtime);
     if (state != 0)
     {
-        T3_8DDB70("Mover %s is not stopped or moving to a train node\n", T3_7DC230(self));
+        DevWarning_8ddb70("Mover %s is not stopped or moving to a train node\n", T3_7DC230(self));
         return 0.0f;
     }
     return *(float *)(self + 0x14b0);
@@ -2028,7 +2025,6 @@ extern "C" __declspec(dllimport) void T7_LeaveCS(void* cs);
 extern "C" s32 T7_4363F0(void* pool);
 extern "C" void T7_8AD590(u8* slot);
 extern "C" __declspec(dllimport) u32 T7_GetCurrentThreadId(void);
-extern "C" void T7_Warning(const char* fmt, ...);
 extern "C" void* T7_B34650(void* tbl, const T7_SQObj* obj, void* outA, void* outB, bool flag);
 extern "C" void T7_919A50(void* a, void* b, void* c);
 extern "C" void T7_9190F0(s32 tid, void* a, void* b, float f0, float f1, s32 i0, bool flag, void* p0);
@@ -2102,12 +2098,12 @@ extern "C" DECOMP_NOINLINE float T7_890A40(u8* self)
 {
     if (*(s32*)(self + 0x1444) != 4)
     {
-        T7_Warning("Mover %s is not moving to a train node\n", T7_7DC230(self));
+        DevWarning_8ddb70("Mover %s is not moving to a train node\n", T7_7DC230(self));
         return 0.0f;
     }
     if (!T7_LookupEnt(*(u32*)(self + 0x1498)))
     {
-        T7_Warning("Mover %s has no train node to move to anymore\n", T7_7DC230(self));
+        DevWarning_8ddb70("Mover %s has no train node to move to anymore\n", T7_7DC230(self));
         return 0.0f;
     }
     return (float)fabs((double)(*(float*)(self + 0x14a4) - *(float*)(self + 0x14a0))) / *(float*)(self + 0x14a8);
@@ -2118,12 +2114,12 @@ extern "C" DECOMP_NOINLINE float T7_890AE0(u8* self)
 {
     if (*(s32*)(self + 0x1444) != 4)
     {
-        T7_Warning("Mover %s is not moving to a train node\n", T7_7DC230(self));
+        DevWarning_8ddb70("Mover %s is not moving to a train node\n", T7_7DC230(self));
         return 0.0f;
     }
     if (!T7_LookupEnt(*(u32*)(self + 0x1498)))
     {
-        T7_Warning("Mover %s has no train node to move to anymore\n", T7_7DC230(self));
+        DevWarning_8ddb70("Mover %s has no train node to move to anymore\n", T7_7DC230(self));
         return 0.0f;
     }
     return T7_8920A0(self, g_pT7Globals->curtime);
@@ -2134,12 +2130,12 @@ extern "C" DECOMP_NOINLINE float T7_8909C0(u8* self)
 {
     if (*(s32*)(self + 0x1444) != 4)
     {
-        T7_Warning("Mover %s is not moving to a train node\n", T7_7DC230(self));
+        DevWarning_8ddb70("Mover %s is not moving to a train node\n", T7_7DC230(self));
         return 0.0f;
     }
     if (!T7_LookupEnt(*(u32*)(self + 0x1498)))
     {
-        T7_Warning("Mover %s has no train node to move to anymore\n", T7_7DC230(self));
+        DevWarning_8ddb70("Mover %s has no train node to move to anymore\n", T7_7DC230(self));
         return 0.0f;
     }
     return *(float*)(self + 0x14a4);
@@ -2720,7 +2716,6 @@ extern u8 g_T11_90C_Tbl[];
 
 extern "C" void T11_47CBE0(char* dst, s32 cap, const char* fmt, ...);
 extern "C" void T11_11BD6D0(char* dst, const char* src, s64 cap);
-extern "C" void T11_Warning(const char* fmt, ...);
 extern "C" void T11_1061CD0(T11_VM* v, s32 b);
 extern "C" void T11_SQThrow(void* err, T11_VM* v);
 extern "C" const char* T11_474AE0(void* kv, const char* key, const char* def);
@@ -2837,7 +2832,7 @@ extern "C" DECOMP_NOINLINE void T11_8744D0(u8* ent, float a, float b, float c, f
             return;
         }
     }
-    T11_Warning("First argument was not a player\n");
+    DevWarning_8ddb70("First argument was not a player\n");
 }
 
 // @decomp va=0x1408743c0 symbol=T11_8743C0 status=cleaned name=sub_1408743c0 subsys=client_entities
@@ -2854,7 +2849,7 @@ extern "C" DECOMP_NOINLINE float T11_8743C0(u8* ent, float a, float b, float c, 
             return T11_872630(a, b, c, d, data, flag);
         }
     }
-    T11_Warning("First argument was not a player\n");
+    DevWarning_8ddb70("First argument was not a player\n");
     return a;
 }
 
@@ -3800,7 +3795,6 @@ void T16_SQPushStr(T16_SQVM* vm, const char* s, s32 len);
 void T16_ThrowError(void* err, T16_SQVM* vm);
 
 T16_BaseObj* T16_EntityFactory();
-void T16_Warning(const char* fmt, ...);
 void T16_SetName(void* ent, const char* name);
 void T16_SetOrigin(void* ent, const float* pos);
 void T16_PostSpawn(void* ent);
@@ -3854,7 +3848,7 @@ extern "C" s32 T16_StatusEffectAddTimed_89CD60(T16_BaseObj* self, s32 idx, float
         return -1;
     if (idx < 0 || idx >= g_t16MaxStatusEff)
     {
-        T16_Warning(s_t16StatusBadIdx, idx, s_t16StatusEnumName);
+        DevWarning_8ddb70(s_t16StatusBadIdx, idx, s_t16StatusEnumName);
         return -1;
     }
     typedef bool (__fastcall *FnBool)(T16_BaseObj*);
@@ -3865,7 +3859,7 @@ extern "C" s32 T16_StatusEffectAddTimed_89CD60(T16_BaseObj* self, s32 idx, float
     {
         typedef const char* (__fastcall *FnName)(T16_BaseObj*);
         const char* cls = ((FnName)self->vtbl[0x450 / 8])(self);
-        T16_Warning(s_t16StatusCantAdd, cls);
+        DevWarning_8ddb70(s_t16StatusCantAdd, cls);
         return -1;
     }
     return T16_StatusAddImpl(self, idx, a, b, c);

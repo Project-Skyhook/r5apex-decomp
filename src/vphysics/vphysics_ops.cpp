@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "tier0/print_stream.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -244,7 +245,6 @@ CommandBuffer* __fastcall Reserve_1403DE660_w3hcc(Playback, u32 bytes, u32 align
 void __fastcall Commit_1403DF1B0_w3hcc(u32 bytes);
 void __fastcall Play_140223EB0_w3hcc(CommandBuffer*);
 void __fastcall Exec_1403AAA40_w3hcc();
-void __fastcall RemoveCCError_w3hcc(const char* fmt, ...);
 void __fastcall RemoveCCPrep_w3hcc(void* self, u64 handle, u8 flag);
 extern void* g_pMatSys_w3hcc;
 }
@@ -292,7 +292,7 @@ struct ColorCorrSlot {
 
 static __forceinline void RemoveColorCorrectionImpl(void* self, u64 handle) {
     if (!handle) {
-        RemoveCCError_w3hcc("RemoveColorCorrection called on INVALID_CLIENT_CCHANDLE");
+        DevWarning_8ddb70("RemoveColorCorrection called on INVALID_CLIENT_CCHANDLE");
         return;
     }
     RemoveCCPrep_w3hcc(self, handle, 1);
@@ -346,7 +346,6 @@ CommandBuffer* __fastcall Reserve_1403DE660_w3icc(Playback, u32 bytes, u32 align
 void __fastcall Commit_1403DF1B0_w3icc(u32 bytes);
 void __fastcall Play_140223EB0_w3icc(CommandBuffer*);
 void __fastcall Exec_1403AAA40_w3icc();
-void __fastcall RemoveCCError_w3icc(const char* fmt, ...);
 void __fastcall RemoveCCPrep_w3icc(void* self, u64 handle, u8 flag);
 extern void* g_pMatSys_w3icc;
 }
@@ -407,7 +406,7 @@ extern "C" DECOMP_NOINLINE void CColorCorrectionMgr_ScriptRelease_w3i(ColorCorrM
     }
     for (s32 i = 0; i < 3; ++i) {
         if (index == self->monitorIndices[i]) {
-            RemoveCCError_w3icc(
+            DevWarning_8ddb70(
                 "CColorCorrectionMgr::ScriptRelease: Cannot release index %i. It is in use by monitor %i.\n",
                 index,
                 i);
@@ -416,7 +415,7 @@ extern "C" DECOMP_NOINLINE void CColorCorrectionMgr_ScriptRelease_w3i(ColorCorrM
     }
     u64 handle = slot->handle;
     if (!handle) {
-        RemoveCCError_w3icc("RemoveColorCorrection called on INVALID_CLIENT_CCHANDLE");
+        DevWarning_8ddb70("RemoveColorCorrection called on INVALID_CLIENT_CCHANDLE");
     } else {
         RemoveCCPrep_w3icc(self, handle, 1);
         CMatRenderContextPtr ctx;

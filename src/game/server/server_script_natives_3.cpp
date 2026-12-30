@@ -153,7 +153,6 @@ extern "C" u64 g_nTimerStartTsc_SSN3;
 extern "C" void sq_newarray_SSN3(SQVM_SSN3* vm, s32 size);
 extern "C" void sq_pushobject_SSN3(SQVM_SSN3* vm, SQObject_SSN3 obj);
 extern "C" void sq_arrayappend_SSN3(SQVM_SSN3* vm, s32 idx);
-extern "C" void sq_pushstring_SSN3(SQVM_SSN3* vm, const char* s, s32 len);
 extern "C" void sq_pushasset_SSN3(SQVM_SSN3* vm, const char* s, s32 len);
 extern "C" void sq_pushfloat_SSN3(SQVM_SSN3* vm, f32 val);
 extern "C" void sq_pushvector_SSN3(SQVM_SSN3* vm, const Vector* v);
@@ -228,7 +227,7 @@ static __forceinline s32 SQCheckErrorVoid_SSN3(SQVM_SSN3* vm)
 static __forceinline s32 SQPushStringAndCheck_SSN3(SQVM_SSN3* vm, const char* s)
 {
     s32 ret = -1;
-    sq_pushstring_SSN3(vm, s, ret);
+    ScriptNative::PushString(vm, s, ret);
     SQSharedState_SSN3* shared = vm->m_pShared;
     if (shared->m_bHasError == 0)
         ret = 1;
@@ -535,7 +534,7 @@ extern "C" s32 SQ_LookupTableStr_SSN3(SQVM_SSN3* vm)
     SQObject_SSN3* base = vm->m_pStackBase;
     s32 idx = SQGetIntArg_SSN3(&base[2]);
     const char* s = LookupTableStr_SSN3(base[1].m_pStr->m_szVal, idx);
-    sq_pushstring_SSN3(vm, s, -1);
+    ScriptNative::PushString(vm, s, -1);
     return SQCheckError_SSN3(vm);
 }
 
@@ -546,7 +545,7 @@ extern "C" s32 SQ_GetItemDefName_SSN3(SQVM_SSN3* vm)
     const char* s = g_pItemDefs_SSN3[idx].m_pszName;
     if (!s)
         s = "";
-    sq_pushstring_SSN3(vm, s, -1);
+    ScriptNative::PushString(vm, s, -1);
     return SQCheckError_SSN3(vm);
 }
 
@@ -1047,7 +1046,7 @@ extern "C" s32 SQ_GetItemDefSubName_SSN3(SQVM_SSN3* vm)
     {
         item = &g_pItemDefs_SSN3[idx];
     }
-    sq_pushstring_SSN3(vm, item->m_szSubName, -1);
+    ScriptNative::PushString(vm, item->m_szSubName, -1);
     return SQCheckError_SSN3(vm);
 }
 
@@ -1515,7 +1514,7 @@ extern "C" s32 CPlayer_PushStringHistoryArray_SSN3(u8* self, SQVM_SSN3* vm)
         const char* p = (const char*)(self + 0x6fc8);
         do
         {
-            sq_pushstring_SSN3(vm, p, -1);
+            ScriptNative::PushString(vm, p, -1);
             sq_arrayappend_SSN3(vm, -2);
             ++i;
             p += 0x40;

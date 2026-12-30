@@ -1,6 +1,7 @@
 // BaseModUI panels, HUD surface ordering, options panel, and cockpit controls.
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 // ---------------------------------------------------------------------------
 // HUD panel/IPanel forwarders and command buffer dispatch helper
@@ -151,7 +152,6 @@ extern "C"
 
     void TitanCockpit_SetFlag_hc(TitanCockpit* self, u16 idx, bool val);
     void UtlVector_Purge_hc(void* vec);
-    void FreeObj_hc(void* p, size_t sz);
 }
 
 // Marks cockpit active, clears reset flag, updates entity flag bit 0x2000000.
@@ -175,7 +175,7 @@ extern "C" DECOMP_NOINLINE CopyableUtlVector* CopyableUtlVector_ScalarDtor(Copya
     UtlVector_Purge_hc(self->m_vec);
     UtlVector_Purge_hc(self->m_vec);
     if (flags & 1)
-        FreeObj_hc(self, 0x28);
+        operator_delete_sized(self, 0x28);
     return self;
 }
 } // namespace HudControlHelpers
@@ -760,7 +760,6 @@ extern "C"
     extern void* g_pVideoOptionsSingleton_hp;
     extern u8 g_VideoOptionsVtbl_hp[];
 
-    void DeleteObj_hp(void* ptr, size_t sz);
     void Panel_OnCommand_hp(VGuiPanel* self, const u32* kv, void* arg);
     void VideoOptions_CallbackA_hp();
     void VideoOptions_CallbackB_hp();
@@ -790,7 +789,7 @@ extern "C" DECOMP_NOINLINE void* VideoOptionsPanel_ScalarDtor(VideoOptionsPanel*
     g_pVideoOptionsSingleton_hp = nullptr;
     Panel_BaseDtor_hp(self);
     if (flags & 1)
-        DeleteObj_hp(self, 0x7b0);
+        operator_delete_sized(self, 0x7b0);
     return self;
 }
 

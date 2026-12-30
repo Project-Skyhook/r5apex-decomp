@@ -1,6 +1,7 @@
 // Server AI behavior, condition flags, settings accessors, and navigator helpers.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
 struct CAI_BaseActor;
@@ -137,7 +138,6 @@ struct CAI_BaseActor
 extern "C" {
 extern CAI_SettingsRecord* g_pAISettingsTable;
 extern const char* g_pszAIStateNames[8];
-void AI_ScriptError(const char* fmt, ...);
 void AI_ResetGoalInternal(CAI_BaseActor* pActor);
 }
 
@@ -216,7 +216,7 @@ extern "C" DECOMP_NOINLINE void CAI_ScriptSetGoalEnt(CAI_BaseActor* self, const 
 {
     if (!pGoalEnt)
     {
-        AI_ScriptError("ScriptSetGoalEnt: argument is not a valid entity");
+        DevWarning_8ddb70("ScriptSetGoalEnt: argument is not a valid entity");
         return;
     }
     self->m_hScriptGoalEnt = pGoalEnt->m_hEntity;

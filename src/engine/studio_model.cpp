@@ -2,6 +2,7 @@
 // Source Engine: MDLCache, Studio Physics, DataCache, SendTable & EngineClient Helpers
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <cstdarg>
 #include "studio_draw_queue.h"
 
@@ -443,7 +444,6 @@ extern float            g_flStudioDbgX;
 extern float            g_flStudioDbgY;
 extern float            g_flStudioDbgZ;
 
-extern void             SizedDelete(void* ptr, size_t size);
 extern void             Sub1401E9980(void* self, void* pArg1, s64 nArg2);
 extern s32              Sub1411590E0(void* pObj);
 extern void             Sub141158BA8(s32 nCode);
@@ -490,7 +490,7 @@ extern "C" DECOMP_NOINLINE void* CRefCountServiceBase_VectorDtor(void** self, u3
     *self = &g_CRefCountBaseVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 0x10);
+        operator_delete_sized(self, 0x10);
     }
     return self;
 }
@@ -519,7 +519,7 @@ extern "C" DECOMP_NOINLINE void* IDataCacheSection_VectorDtor(void** self, u32 f
     *self = &g_IDataCacheSectionVtable;
     if (flags & 1)
     {
-        SizedDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -530,7 +530,7 @@ extern "C" DECOMP_NOINLINE void* SharedVfunc1F9940_VectorDtor(void** self, u32 f
     *self = &g_SharedVfunc1F9940Vtable;
     if (flags & 1)
     {
-        SizedDelete(self, 0x10);
+        operator_delete_sized(self, 0x10);
     }
     return self;
 }

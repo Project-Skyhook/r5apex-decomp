@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
 
@@ -659,7 +660,6 @@ extern "C"
     extern ITextureQueryVTable* Mat_FindTextureByName(const char* pName);
     extern ITextureQueryVTable* Mat_GetPrimaryRenderTarget();
     extern void Mat_PopMatrixMode(s32 nMode);
-    extern void Mat_FreeSized(void* pPtr, u64 nSize);
     extern void Mat_Callback0();
     extern void Mat_Callback1();
     extern void Mat_Callback2();
@@ -754,7 +754,7 @@ extern "C" DECOMP_NOINLINE void* ITextureInternal_vfunc_45(void** pThis, u32 nFl
 {
     *pThis = &g_pVTableITextureInternal;
     if (nFlags & 1u)
-        Mat_FreeSized(pThis, 8ull);
+        operator_delete_sized(pThis, 8ull);
     return pThis;
 }
 
@@ -763,7 +763,7 @@ extern "C" DECOMP_NOINLINE void* CReferenceToHandleTexture_vfunc_45(void** pThis
 {
     *pThis = &g_pVTableITextureInternal;
     if (nFlags & 1u)
-        Mat_FreeSized(pThis, 0x18ull);
+        operator_delete_sized(pThis, 0x18ull);
     return pThis;
 }
 
@@ -772,7 +772,7 @@ extern "C" DECOMP_NOINLINE void* StdFacetBase_vfunc_0(void** pThis, u32 nFlags)
 {
     *pThis = &g_pVTableStdFacet;
     if (nFlags & 1u)
-        Mat_FreeSized(pThis, 8ull);
+        operator_delete_sized(pThis, 8ull);
     return pThis;
 }
 
@@ -781,7 +781,7 @@ extern "C" DECOMP_NOINLINE void* Codecvt_vfunc_0(void** pThis, u32 nFlags)
 {
     *pThis = &g_pVTableStdFacet;
     if (nFlags & 1u)
-        Mat_FreeSized(pThis, 0x40ull);
+        operator_delete_sized(pThis, 0x40ull);
     return pThis;
 }
 
@@ -790,7 +790,7 @@ extern "C" DECOMP_NOINLINE void* CPolyhedron_vfunc_0(void** pThis, u32 nFlags)
 {
     *pThis = &g_pVTablePolyhedron;
     if (nFlags & 1u)
-        Mat_FreeSized(pThis, 0x30ull);
+        operator_delete_sized(pThis, 0x30ull);
     return pThis;
 }
 

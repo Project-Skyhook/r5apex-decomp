@@ -78,7 +78,6 @@ extern "C" void C_srand(u32 nSeed);
 extern "C" f32 C_sqrtf(f32 flVal);
 extern "C" s32 C_isspace(s32 ch);
 extern "C" void sq_pushfloat(SQVM* pVM, f32 flVal);
-extern "C" void sq_pushstring(SQVM* pVM, const char* pszStr, s32 nLen);
 extern "C" s32 sqstd_format(SQVM* pVM, s32 nFmtIdx, s32 nOffset, s32* pOutLen, char** ppOutStr);
 extern "C" s32 SQScript_ExecStep(SQVM* pVM);
 extern "C" void SQScript_ExecBound(void* pArg1, const char* pszArg2);
@@ -170,7 +169,7 @@ extern "C" DECOMP_NOINLINE s32 sqstd_string_lstrip(SQVM* pVM)
     {
         ++pszStr;
     }
-    sq_pushstring(pVM, pszStr, -1);
+    ScriptNative::PushString(pVM, pszStr, -1);
     return 1;
 }
 

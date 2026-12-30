@@ -1,6 +1,7 @@
 // IVP physics core, collision surfaces, compact surface helpers, and point hash comparison
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 // ---------------------------------------------------------------------------
 // External runtime / engine symbols
@@ -96,7 +97,6 @@ struct IVP_PointKey
 };
 
 extern "C" {
-    void Physics_OperatorDelete(void* ptr, size_t size);
     void* IVP_Compact_Ledge_GetRoot(void* ledgeTreeRoot);
     void* VPhysicsKeyParserCreate(const char* pKeyData, bool isPacked);
 
@@ -132,7 +132,7 @@ extern "C" DECOMP_NOINLINE void* IVP_BetterDebugmanager_ScalarDtor(void** self, 
     *self = &g_IVP_BetterDebugmanager_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x2010);
+        operator_delete_sized(self, 0x2010);
     }
     return self;
 }
@@ -143,7 +143,7 @@ extern "C" DECOMP_NOINLINE void* IVP_Material_ScalarDtor(void** self, u32 flags)
     *self = &g_IVP_Material_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x10);
+        operator_delete_sized(self, 0x10);
     }
     return self;
 }
@@ -154,7 +154,7 @@ extern "C" DECOMP_NOINLINE void* IVP_Material_Manager_ScalarDtor(void** self, u3
     *self = &g_IVP_Material_Manager_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x10);
+        operator_delete_sized(self, 0x10);
     }
     return self;
 }
@@ -165,7 +165,7 @@ extern "C" DECOMP_NOINLINE void* IVP_Material_Simple_ScalarDtor(void** self, u32
     *self = &g_IVP_Material_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x28);
+        operator_delete_sized(self, 0x28);
     }
     return self;
 }
@@ -176,7 +176,7 @@ extern "C" DECOMP_NOINLINE void* IVP_SurfaceManager_ScalarDtor(void** self, u32 
     *self = &g_IVP_SurfaceManager_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -187,7 +187,7 @@ extern "C" DECOMP_NOINLINE void* IVP_SurfaceManager_Polygon_ScalarDtor(void** se
     *self = &g_IVP_SurfaceManager_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 0x10);
+        operator_delete_sized(self, 0x10);
     }
     return self;
 }
@@ -198,7 +198,7 @@ extern "C" DECOMP_NOINLINE void* IPhysicsCollision_ScalarDtor(void** self, u32 f
     *self = &g_IPhysicsCollision_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -209,7 +209,7 @@ extern "C" DECOMP_NOINLINE void* IPhysCollide_ScalarDtor(void** self, u32 flags)
     *self = &g_IPhysCollide_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }

@@ -1,6 +1,7 @@
 // VPhysics collision sets, object pair hashes, and IVP hash tables
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 // ---------------------------------------------------------------------------
 // External runtime / engine interfaces & symbols
@@ -22,7 +23,6 @@ extern "C" {
     IMemAlloc* g_pMemAlloc;
     IMemAlloc* CreateGlobalMemAlloc();
 
-    void Physics_OperatorDelete(void* ptr, size_t size);
     const char* CUtlSymbolTable_String(void* table, const u16* sym);
     void* IVP_CFEP_Hash_FindElem(void* hash, const void* elem);
     void IVP_Collision_Filter_Exclusive_Pair_Disable(void* filter, void* obj0, void* obj1);
@@ -174,7 +174,7 @@ extern "C" DECOMP_NOINLINE void* IPhysicsCollisionSet_ScalarDtor(void** self, u3
     *self = &g_IPhysicsCollisionSet_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -185,7 +185,7 @@ extern "C" DECOMP_NOINLINE void* CPhysicsCollisionSet_ScalarDtor(void** self, u3
     *self = &g_IPhysicsCollisionSet_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, sizeof(CPhysicsCollisionSet));
+        operator_delete_sized(self, sizeof(CPhysicsCollisionSet));
     }
     return self;
 }
@@ -200,7 +200,7 @@ extern "C" DECOMP_NOINLINE void* IVP_Collision_Filter_ScalarDtor(void** self, u3
     *self = &g_IVP_Collision_Filter_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -243,7 +243,7 @@ extern "C" DECOMP_NOINLINE void* CVoidPairHash_VectorDtor(IVP_Collision_Filter_E
     self->vftable = &g_IVP_Collision_Filter_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, sizeof(IVP_Collision_Filter_Exclusive_Pair));
+        operator_delete_sized(self, sizeof(IVP_Collision_Filter_Exclusive_Pair));
     }
     return self;
 }
@@ -258,7 +258,7 @@ extern "C" DECOMP_NOINLINE void* IPhysicsObjectPairHash_ScalarDtor(void** self, 
     *self = &g_IPhysicsObjectPairHash_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -301,7 +301,7 @@ extern "C" DECOMP_NOINLINE void* CObjectPairHash_VectorDtor(CObjectPairHash* sel
     self->vftable = &g_IPhysicsObjectPairHash_vftable;
     if (flags & 1)
     {
-        Physics_OperatorDelete(self, sizeof(CObjectPairHash));
+        operator_delete_sized(self, sizeof(CObjectPairHash));
     }
     return self;
 }

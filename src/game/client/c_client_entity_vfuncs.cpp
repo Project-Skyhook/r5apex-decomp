@@ -1,5 +1,6 @@
 // Client entity virtual methods, pixel visibility init, and EHANDLE resolution.
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <emmintrin.h>
@@ -853,7 +854,6 @@ struct CHashMapW7
     void* m_pBuckets;
 };
 
-extern void WarnInvalidHandle_W7(const char* fmt, ...);
 extern void CleanupChild_W7(void* pChild);
 extern void* GetActiveWeapon_W7(void* pPlayer);
 extern s32 FindHashKey_W7(void* pMap, const void* pKey);
@@ -904,7 +904,7 @@ extern "C" void* CEntity_GetTarget2c84(CEntityWith2c7c* pThis)
 {
     if (!pThis->m_bFlag2c7c && pThis->m_nCount2c90 <= 0)
     {
-        WarnInvalidHandle_W7("CPlayer::PlayerMelee_GetAttackHitEntity: Called while not in a melee attack");
+        DevWarning_8ddb70("CPlayer::PlayerMelee_GetAttackHitEntity: Called while not in a melee attack");
         return nullptr;
     }
     return ResolveHandle(pThis->m_hEntity2c84);

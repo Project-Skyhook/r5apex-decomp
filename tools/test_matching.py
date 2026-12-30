@@ -35,6 +35,16 @@ from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_sized_delete_forwarder(self):
+        binary = vm.ROOT / vm.load_config()["binary_path"]
+        if not binary.is_file():
+            self.skipTest("Requires the target binary")
+        address = RUNTIME_TARGETS["??3@YAXPEAX_K@Z"]
+        self.assertEqual(address, RUNTIME_TARGETS["operator_delete_sized"])
+        with pefile.PE(str(binary), fast_load=True) as pe:
+            body = pe.get_data(address - pe.OPTIONAL_HEADER.ImageBase, 5)
+        self.assertEqual(body, b"\xe9" + struct.pack("<i", 0x1402B01C0 - address - 5))
+
     def test_sdk_matches_keep_game_denominator(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(
                 export_dashboard_data, "ROOT", Path(folder)):

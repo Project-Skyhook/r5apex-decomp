@@ -701,7 +701,6 @@ extern "C" {
     extern ServerEntEntry_w3f_wd g_ServerEntList_w3f_wd[];
 
     bool __fastcall sq_getentity_w3f_wd(SQVM_w3f_wd* vm, u8** outEnt);
-    void __fastcall sq_handleerr_w3f_wd(void* err, SQVM_w3f_wd* vm);
 }
 
 static __forceinline void* ResolveServerEnt_w3f_wd(u32 h) {
@@ -737,7 +736,7 @@ static __forceinline s32 SqFinish_w3f_wd(SQVM_w3f_wd* vm, s32 ret) {
     if (!s->hasErr) {
         return ret;
     }
-    sq_handleerr_w3f_wd(s->err, vm);
+    ScriptNative::PopPendingError(s->err, vm);
     return -1;
 }
 
@@ -909,7 +908,6 @@ void __fastcall Wep_ResetSlot_w3h(u8* wep, s32 zero);
 void __fastcall Wep_UpdateHidden_w3h(u8* wep);
 void __fastcall VM_Refresh_w3h(u8* vm);
 s32 __fastcall MatStrCmp_w3h(const char* a, const char* b);
-void __fastcall EntityWarn_w3h(const char* msg);
 bool __fastcall Wep_Base102_w3h(u8* wep, s32 arg);
 }
 
@@ -926,7 +924,7 @@ static __forceinline u8* LookupClientEnt_w3h(u32 h) {
 
 static __forceinline bool IsClientOnly_w3h(u8* ent) {
     if (!ent) {
-        EntityWarn_w3h("IsClientOnly called on a null entity.\n");
+        DevWarning_8ddb70("IsClientOnly called on a null entity.\n");
         return false;
     }
     return ent[0x520] != 0;
@@ -1310,7 +1308,6 @@ extern ClEntInfo g_clEntList_141f33f58_w3l[];
 
 bool __fastcall CheckPlayerStatus_140BF6880_w3l(u8* ent);
 bool __fastcall ValidateAmmo_140A5A950_w3l(u8* weapon, s32 type, const char* fnName);
-void __cdecl DevWarning_1408DDB70_w3l(const char* fmt, ...);
 bool __fastcall SmartAmmoCanTarget_140FB7D80_w3l(u8* weapon, u8* target);
 }
 
@@ -1426,21 +1423,21 @@ extern "C" DECOMP_NOINLINE u8* Client_GetActiveHandleEnt_w3l(ActiveEntObj* self)
 // @decomp va=0x140fb5960 size=178 status=cleaned symbol=SmartAmmo_ValidateTarget_Sv_w3l
 extern "C" DECOMP_NOINLINE bool SmartAmmo_ValidateTarget_Sv_w3l(u8* entity, u8* target) {
     if (!entity) {
-        DevWarning_1408DDB70_w3l("SmartAmmo_IsValidTarget(): No weapon entity given.\n");
+        DevWarning_8ddb70("SmartAmmo_IsValidTarget(): No weapon entity given.\n");
         return false;
     }
     using QueryFn = u8*(__fastcall*)(u8*);
     u8* weapon = (*reinterpret_cast<QueryFn**>(entity))[0x250 / 8](entity);
     if (!weapon) {
-        DevWarning_1408DDB70_w3l("SmartAmmo_IsValidTarget(): Weapon entity given is not a WeaponX.\n");
+        DevWarning_8ddb70("SmartAmmo_IsValidTarget(): Weapon entity given is not a WeaponX.\n");
         return false;
     }
     if (!ResolveSvHandleCheck(*reinterpret_cast<u32*>(weapon + 0x11f0))) {
-        DevWarning_1408DDB70_w3l("SmartAmmo_IsValidTarget(): Weapon has no owner.\n");
+        DevWarning_8ddb70("SmartAmmo_IsValidTarget(): Weapon has no owner.\n");
         return false;
     }
     if (!target) {
-        DevWarning_1408DDB70_w3l("SmartAmmo_IsValidTarget(): No entity given.\n");
+        DevWarning_8ddb70("SmartAmmo_IsValidTarget(): No entity given.\n");
         return false;
     }
     return SmartAmmoCanTarget_140FB7D80_w3l(weapon, target);
@@ -1548,7 +1545,6 @@ extern "C" {
     extern ClientEntInfo_we g_ClientEntList_we[];
     extern ServerEntInfo_we g_ServerEntList_we[];
     extern ServerGlobals_we* g_Globals_we;
-    void Warning_8ddb70(const char* msg);
 }
 
 static FORCEINLINE void* GetCliSlot_we(WepCliSlots_we* self, u32 idx)
@@ -1578,7 +1574,7 @@ extern "C" DECOMP_NOINLINE s32 ClientWep_GetAmmo_a5a880(WepCliAmmo_we* self, s32
 extern "C" DECOMP_NOINLINE void ServerWep_ForceRelease_101aa70(WepForceRel_we* self)
 {
     if (static_cast<u32>(self->state - 1) > 4u)
-        return Warning_8ddb70("Calling ForceRelease() only makes sense for offhand weapons right now.");
+        return DevWarning_8ddb70("Calling ForceRelease() only makes sense for offhand weapons right now.");
     if (self->forceRel != 1)
     {
         if (self->edictIndex != -1)

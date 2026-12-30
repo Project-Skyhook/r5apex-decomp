@@ -1,6 +1,8 @@
 // Server AI task helpers, trace enumerators, behavior thinkers, and motor utilities.
 // Server AI task selection, schedule queries, condition checks, and script bindings
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
+#include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
 #include "vscript/script_instance.h"
 #include <intrin.h>
@@ -59,7 +61,6 @@ extern "C"
     extern void* g_pActModDataOpsVTable_AT;
     extern void* g_pMoveDeflectVTable_AT;
 
-    extern void AI_OperatorDelete_AT(void* pMem, u64 nSize);
     extern void AI_BaseThink_AT(void* pThis);
 
     extern void SQ_PushString(VM* vm, const char* pszStr, s32 nLen);
@@ -109,7 +110,7 @@ extern "C" DECOMP_NOINLINE void* CTriggerTraceEnum_ScalarDtor_AT(void** pThis, u
 {
     *pThis = &g_pTriggerTraceVTable_AT;
     if (nFlags & 1)
-        AI_OperatorDelete_AT(pThis, 0x1F40);
+        operator_delete_sized(pThis, 0x1F40);
     return pThis;
 }
 
@@ -118,7 +119,7 @@ extern "C" DECOMP_NOINLINE void* ActiveActModDataOps_ScalarDtor_AT(void** pThis,
 {
     *pThis = &g_pActModDataOpsVTable_AT;
     if (nFlags & 1)
-        AI_OperatorDelete_AT(pThis, 8);
+        operator_delete_sized(pThis, 8);
     return pThis;
 }
 
@@ -127,7 +128,7 @@ extern "C" DECOMP_NOINLINE void* MoveDeflectEnum_ScalarDtor_AT(void** pThis, u32
 {
     *pThis = &g_pMoveDeflectVTable_AT;
     if (nFlags & 1)
-        AI_OperatorDelete_AT(pThis, 0x128);
+        operator_delete_sized(pThis, 0x128);
     return pThis;
 }
 
@@ -1441,7 +1442,6 @@ extern "C"
     extern u32 g_aTailBitMasks_AT[32];
 
     extern bool AI_FindAssaultObj_AT(void* pThis, void** ppOut);
-    extern void AI_ScriptError1_AT(const char* pszFmt, const char* pszArg);
     extern void AI_SquadRemoveMemberEx_AT(void* pSquad, void* pMember, s32 nZero);
     extern void AI_ReleaseHintObj_AT(void* pThis, f32 flDelay);
     extern void AI_ClearVecHelper_AT(void* pVec, s32 nZero);
@@ -1456,7 +1456,7 @@ extern "C" DECOMP_NOINLINE void CAI_SetSquadName_AT(u8* pThis, const char* pszNa
 {
     if ((*(u32*)(pThis + 0x5BF8) & 0x40000u) == 0)
     {
-        AI_ScriptError1_AT("SetSquad Input received for NPC %s, but that NPC can't use squads.\n", AI_GetEntDebugName_AT(pThis));
+        DevWarning_8ddb70("SetSquad Input received for NPC %s, but that NPC can't use squads.\n", AI_GetEntDebugName_AT(pThis));
         return;
     }
     const char* pszFinal = (pszName && *pszName != 0) ? pszName : 0;

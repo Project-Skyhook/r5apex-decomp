@@ -95,7 +95,6 @@ extern "C" CGlobalVars_WSS* g_pGlobals_WSS;
 
 extern "C" void SQVM_PushEntObjNull_5a90b0(HSquirrelVM_WSS* v, void* pEnt);
 extern "C" void SQVM_PushEntObjNullGS(HSquirrelVM_WSS* v, void* pEnt);
-extern "C" void SQ_PushString_WSS(HSquirrelVM_WSS* v, const char* psz, s32 len);
 extern "C" void SQ_PushAsset_WSS(HSquirrelVM_WSS* v, const char* psz, s32 len);
 
 extern "C" s32 FindMeleeTargets_1408BA1E0(HSquirrelVM_WSS* v);
@@ -401,7 +400,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_get_settings_str_141024270(HSquirrel
         return -1;
     u8* pSettings = *(u8**)((u8*)ent + 0x15a8);
     const char* psz = (const char*)(pSettings + 0x6f8 + *(u16*)(pSettings + 0x25a));
-    SQ_PushString_WSS(v, psz, -1);
+    ScriptNative::PushString(v, psz, -1);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -411,7 +410,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_get_inline_str_1410252f0(HSquirrelVM
     void* ent;
     if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
-    SQ_PushString_WSS(v, (const char*)((u8*)ent + 0x15b0), -1);
+    ScriptNative::PushString(v, (const char*)((u8*)ent + 0x15b0), -1);
     return SQ_Finish_WSS(v, 1);
 }
 

@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 
 // Straight-line and low-branch VGUI panel, tree, menu, scrollbar, and control helpers.
 
@@ -1579,7 +1580,6 @@ extern "C"
     extern ISystem* g_pVGuiSystem;
 
     void vsc_TextEntry_Dtor(ComboBoxObj* self);
-    void vsc_Free(void* p, size_t sz);
     int vsc_stricmp(const char* a, const char* b);
     void vsc_BuildMode_ApplyProperty(BuildModeDialogObj* self, const char* prop, int x, int y);
     void vsc_Button_PaintBg(MenuItemObj* self);
@@ -1608,7 +1608,7 @@ static __forceinline ComboBoxObj* ComboBox_ScalarDtor(ComboBoxObj* self, u32 fla
     self->m_pChild778->Destroy();
     vsc_TextEntry_Dtor(self);
     if (flags & 1)
-        vsc_Free(self, ObjSize);
+        operator_delete_sized(self, ObjSize);
     return self;
 }
 

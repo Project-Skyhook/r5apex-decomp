@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/native_calls.h"
 #include <emmintrin.h>
 
@@ -160,7 +161,6 @@ extern "C"
     void CSquirrelVM_RegisterFunctionGuts_2(CSquirrelVM_2* self, ScriptMethodDesc_2* pMethod, ScriptClassDesc_2* pDesc, u8 bStatic, u8 bFlag);
 
     void SQRefTable_Release_2(void* pRefTable, SQObject_2* pObj);
-    void OperatorDeleteSized_2(void* pPtr, u64 nSize);
 
     void* Miles_ResolveSoundEvent_2(const char* pszName, void** ppOutHandle, f32* pOutDur);
     void SoundFilter_Populate_2(SoundFilter_2* pFilter, const void* pPos, void* pEvent);
@@ -262,10 +262,10 @@ extern "C" DECOMP_NOINLINE void CSquirrelVM_ReleaseVariant_2(CSquirrelVM_2* self
         {
         case 0x22:
         case 0x29:
-            OperatorDeleteSized_2(pVar->m_pPtr, 1);
+            operator_delete_sized(pVar->m_pPtr, 1);
             break;
         case 0x23:
-            OperatorDeleteSized_2(pVar->m_pPtr, 8);
+            operator_delete_sized(pVar->m_pPtr, 8);
             break;
         default:
             break;

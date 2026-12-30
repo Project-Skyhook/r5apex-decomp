@@ -1,5 +1,6 @@
 // Squirrel bindings returning linked server entity handles.
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 
 namespace ServerHandleBindings
 {
@@ -27,7 +28,6 @@ struct EntityEntry
 extern EntityEntry g_entities[65536]; // 0x14241f1a8
 extern bool GetEntity(VM* vm, u8** entity); // 0x1410586e0
 extern void PushEntity(VM* vm, void* entity); // 0x140b38440
-extern bool PopPendingError(void* handler, VM* vm); // 0x141055b50
 
 template<size_t Offset>
 static FORCEINLINE int GetLinkedEntity(VM* vm)
@@ -46,7 +46,7 @@ static FORCEINLINE int GetLinkedEntity(VM* vm)
     SharedState* shared = vm->shared;
     if (!shared->hasError)
         return 1;
-    PopPendingError(shared->errorHandler, vm);
+    ScriptNative::PopPendingError(shared->errorHandler, vm);
     return -1;
 }
 }

@@ -117,8 +117,6 @@ struct CNode30W7
     s32 m_nFlag;
 };
 
-extern void sq_throwerror_w7(SQObjectW7* pErr, SQVMW7* vm);
-extern void Warning_w7(const char* fmt, ...);
 extern void sq_pushbool_w7(SQVMW7* vm, bool bVal);
 extern void sq_pushint_w7(SQVMW7* vm, s32 val);
 extern bool sq_getentity_w7(SQVMW7* vm, void** ppEnt);
@@ -177,7 +175,7 @@ inline s32 SqEpilogue(SQVMW7* vm, s32 ret)
     SQSharedStateW7* ss = vm->_sharedstate;
     if (ss->_hasError == 0)
         return ret;
-    sq_throwerror_w7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -353,7 +351,7 @@ extern "C" s32 SqPushClientSys648Checked(SQVMW7* vm)
     s32 val;
     if (!reinterpret_cast<bool(*)(IVFuncObjW7*)>(g_pClientSysW7->vftable[0x628 / 8])(g_pClientSysW7))
     {
-        Warning_w7("GetTeam(): not connected to a server");
+        DevWarning_8ddb70("GetTeam(): not connected to a server");
         val = 0;
     }
     else
@@ -403,7 +401,7 @@ extern "C" s32 SqCreateNode720b40(SQVMW7* vm)
     SQSharedStateW7* ss = vm->_sharedstate;
     if (ss->_hasError == 0)
         return ret;
-    sq_throwerror_w7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 } // namespace Sec_w7_client_sq_natives_7
@@ -547,8 +545,6 @@ struct SQReturnValW7
     u16         m_wTag;
 };
 
-extern void sq_throwerror_w7(SQObjectW7* pErr, SQVMW7* vm);
-extern void Warning_w7(const char* fmt, ...);
 extern void sq_pushasset_w7(SQVMW7* vm, const char* pszStr, s32 len);
 extern void PushEnt_w7(SQVMW7* vm, void* pEnt);
 extern bool sq_checkarg_w7(SQVMW7* vm, s32 idx, u32 expectedType, SQObjectW7** ppOut);
@@ -587,7 +583,7 @@ inline s32 SqEpilogue(SQVMW7* vm, s32 ret)
     SQSharedStateW7* ss = vm->_sharedstate;
     if (ss->_hasError == 0)
         return ret;
-    sq_throwerror_w7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -869,8 +865,7 @@ static inline s32 sq_ret9(SQVMW9* vm, s32 n)
 {
     if (vm->_sharedstate->_hasError == 0)
         return n;
-    extern void sq9_throw(void* pErr, SQVMW9* vm);
-    sq9_throw(vm->_sharedstate->_lasterror, vm);
+    ScriptNative::PopPendingError(vm->_sharedstate->_lasterror, vm);
     return -1;
 }
 
@@ -885,9 +880,7 @@ extern "C"
     extern u32 g_nSavedIdW9;
     extern Vec3W9 g_vDefaultW9;
 
-    void sq9_throw(void* pErr, SQVMW9* vm);
     void sq9_pushbool(SQVMW9* vm, bool bVal);
-    void sq9_pushstr(SQVMW9* vm, const char* s, s32 len);
     bool sq9_getctx(SQVMW9* vm, void** ppOut);
 
     void fn_702cc0(void* pEnt, s32 a);
@@ -953,7 +946,7 @@ s32 SqClient_849150(SQVMW9* vm)
 {
     SQObjectW9 obj = vm->_stackbase[1];
     const char* s = fn_7fa250(ScriptNative::Cast<void>(vm, &obj, g_ClientEntityTag_141F30CF0));
-    sq9_pushstr(vm, s, -1);
+    ScriptNative::PushString(vm, s, -1);
     return sq_ret9(vm, 1);
 }
 
@@ -1139,8 +1132,7 @@ static inline s32 sq_ret10(SQVMW10* vm, s32 n)
 {
     if (vm->_sharedstate->_hasError == 0)
         return n;
-    extern void sq10_throw(void* pErr, SQVMW10* vm);
-    sq10_throw(vm->_sharedstate->_lasterror, vm);
+    ScriptNative::PopPendingError(vm->_sharedstate->_lasterror, vm);
     return -1;
 }
 
@@ -1165,7 +1157,6 @@ extern "C"
     extern void* g_pGlobalArgW10;
 
     void* sq10_cast(void* unused, SQObjectW10* pObj, void* pTag);
-    void sq10_throw(void* pErr, SQVMW10* vm);
     void sq10_warn(const char* fmt, ...);
 
     void fn_7529b0(const char* s1, s32 a, s32 b, s32 c, s32 d, s32 e, const char* s2, s32 f, bool g, bool h, bool i);
@@ -1412,8 +1403,7 @@ static inline s32 sq_ret11(SQVMW11* vm, s32 n)
 {
     if (vm->_sharedstate->_hasError == 0)
         return n;
-    extern void sq11_throw(void* pErr, SQVMW11* vm);
-    sq11_throw(vm->_sharedstate->_lasterror, vm);
+    ScriptNative::PopPendingError(vm->_sharedstate->_lasterror, vm);
     return -1;
 }
 
@@ -1466,7 +1456,6 @@ extern "C"
     extern CPlayerSlotW11* g_pCompareW11;
     extern u8 g_bFlagsTableW11[];
 
-    void sq11_throw(void* pErr, SQVMW11* vm);
     void sq11_pushbool(SQVMW11* vm, bool bVal);
     u32 sq11_getid();
     float fn_8cc1a0(float a, float b, float c);
@@ -1690,8 +1679,7 @@ static inline s32 sq_ret12(SQVMW12* vm, s32 n)
 {
     if (vm->_sharedstate->_hasError == 0)
         return n;
-    extern void sq12_throw(void* pErr, SQVMW12* vm);
-    sq12_throw(vm->_sharedstate->_lasterror, vm);
+    ScriptNative::PopPendingError(vm->_sharedstate->_lasterror, vm);
     return -1;
 }
 
@@ -1744,7 +1732,6 @@ extern "C"
     extern u8* g_pPlayers7A6W12[];
     extern const char g_szTag7A6W12[];
 
-    void sq12_throw(void* pErr, SQVMW12* vm);
     void sq12_warn(const char* fmt, ...);
     void sq12_pushbool(SQVMW12* vm, bool bVal);
     void sq12_pushint(SQVMW12* vm, s32 v);
@@ -2077,7 +2064,6 @@ extern "C"
     extern s32       g_CCLayerSlots_A1[3];
     extern u8        g_Tag_69CFC0[];
 
-    void  sq_a1_warn(const char* fmt, ...);
 
     void* CC_FindSlot_A1(CCMgr_A1* pMgr, const char* pszFmt, const char* pszName, s32 zero);
     s32   CC_Activate_A1(CCMgr_A1* pMgr, void* pSlot, bool bFlag);
@@ -2113,7 +2099,7 @@ s32 CC_ScriptRegisterPhaseShift_W8(SQVM_A1* vm)
     const char* pszName = static_cast<SQStr_A1*>(vm->_stackbase[1]._pPtr)->m_szValue;
     if (g_pPhaseShift_A1)
     {
-        sq_a1_warn("PhaseShift colorcorrection has already been registered.\n");
+        DevWarning_8ddb70("PhaseShift colorcorrection has already been registered.\n");
         ScriptNative::PushBool(vm, 0);
     }
     else

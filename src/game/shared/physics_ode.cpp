@@ -1,6 +1,7 @@
 // Shared ODE physics geometry, space, motion controller, and particle operator methods.
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
 
 struct dxSpace;
@@ -272,7 +273,6 @@ extern "C" u8 g_ClientEntityListStorage[];
 extern "C" Vector g_ParticleDefaultColor;
 extern "C" s32 g_SweepSortAxis;
 
-extern "C" void OperatorDeleteSized(void* ptr, u64 size);
 extern "C" void dxConvex_Cleanup(dxGeom* geom);
 
 // @decomp va=0x140aa4a10 symbol=dxSweepSpace_Client_getSizeInBytes status=cleaned name=dxSweepSpace_Client::getSizeInBytes subsys=weapons_and_combat
@@ -288,7 +288,7 @@ extern "C" DECOMP_NOINLINE void* AllZiplineEntitiesEnumerator_Client_vdtor(AllZi
     self->vtable = &g_pAllZiplineEntitiesEnumeratorVTable;
     if (flags & 1)
     {
-        OperatorDeleteSized(self, 0x1010);
+        operator_delete_sized(self, 0x1010);
     }
     return self;
 }
@@ -299,7 +299,7 @@ extern "C" DECOMP_NOINLINE void* IPhysicsMotionController_vdtor(void** self, u32
     *self = &g_pIPhysicsMotionControllerVTable;
     if (flags & 1)
     {
-        OperatorDeleteSized(self, 8);
+        operator_delete_sized(self, 8);
     }
     return self;
 }
@@ -355,11 +355,11 @@ extern "C" DECOMP_NOINLINE void* dxGeomPlaceholder_Client_sdtor(dxGeom* self, u3
     }
     if (self->posr)
     {
-        OperatorDeleteSized(self->posr, 0xa0);
+        operator_delete_sized(self->posr, 0xa0);
     }
     if (flags & 1)
     {
-        OperatorDeleteSized(self, 0x2e90);
+        operator_delete_sized(self, 0x2e90);
     }
     return self;
 }
@@ -374,11 +374,11 @@ extern "C" DECOMP_NOINLINE void* dxPlane_Client_vdtor(dxGeom* self, u32 flags)
     }
     if (self->posr)
     {
-        OperatorDeleteSized(self->posr, 0xa0);
+        operator_delete_sized(self->posr, 0xa0);
     }
     if (flags & 1)
     {
-        OperatorDeleteSized(self, 0x2ea0);
+        operator_delete_sized(self, 0x2ea0);
     }
     return self;
 }
@@ -395,11 +395,11 @@ extern "C" DECOMP_NOINLINE void* dxConvex_Client_vdtor(dxGeom* self, u32 flags)
     }
     if (self->posr)
     {
-        OperatorDeleteSized(self->posr, 0xa0);
+        operator_delete_sized(self->posr, 0xa0);
     }
     if (flags & 1)
     {
-        OperatorDeleteSized(self, 0x2ef0);
+        operator_delete_sized(self, 0x2ef0);
     }
     return self;
 }

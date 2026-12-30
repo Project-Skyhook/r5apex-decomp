@@ -1,5 +1,6 @@
 // Client entity leaf accessors, flag mutators, and slot helpers (part A).
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include <intrin.h>
 #include <string.h>
@@ -2756,7 +2757,6 @@ extern "C"
     extern void* g_Vt_736_0[];
     extern void* g_Vt_736B_0[];
     void PartSubDtor_72CA20(void* pSub);
-    void Free_117FCF0(void* pMem, size_t sz);
 }
 
 #define SET_VTBLS_LZ10(p, tag) \
@@ -2873,7 +2873,7 @@ void* CLegacyParticleEffect_vfunc0_W8(Particle736_LZ10* pThis, u32 flags)
     PartSubDtor_72CA20(reinterpret_cast<u8*>(pThis) + 0x10);
     pThis->vtbl = g_Vt_736B_0;
     if (flags & 1)
-        Free_117FCF0(pThis, 0x158);
+        operator_delete_sized(pThis, 0x158);
     return pThis;
 }
 
@@ -3083,7 +3083,6 @@ extern "C"
     extern void* g_Vt_736SB_0_141426CB8[];
     extern void* g_Vt_736SB_0_141401200[];
     void PartSubDtor_72CA20(void* pSub);
-    void Free_117FCF0(void* pMem, size_t sz);
 
     extern IMatSys759_LZ11 g_MatSys_759;
     extern void* g_Arr_759[18];
@@ -3209,7 +3208,7 @@ void* CSimpleEmitter_vfunc0_W8(SimpleEmitter_LZ11* pThis, u32 flags)
     PartSubDtor_72CA20(reinterpret_cast<u8*>(pThis) + 0x10);
     pThis->vtbl = g_Vt_736SB_0_141426CB8;
     if (flags & 1)
-        Free_117FCF0(pThis, 0x168);
+        operator_delete_sized(pThis, 0x168);
     return pThis;
 }
 
@@ -3308,7 +3307,7 @@ void* CMaterialProxyDict_vfunc1_W8(ProxyDict_LZ11* pThis, u32 flags)
     DictDtor_2B00D0(reinterpret_cast<u8*>(pThis) + 8);
     pThis->vtbl = g_Vt_736SB_0_141401200;
     if (flags & 1)
-        Free_117FCF0(pThis, 0x88);
+        operator_delete_sized(pThis, 0x88);
     return pThis;
 }
 
@@ -3703,7 +3702,6 @@ extern "C"
 
     extern void* g_pHost_5F4;
     void Dtor5F4_1DAE20(void* pObj);
-    void Free_117FCF0(void* pMem, size_t sz);
 
     void Base5DD_5F81D0(void* pThis);
     void Sub5DD_7C6660(void* pBase);
@@ -3855,7 +3853,7 @@ void FreeSub5F4_5F4CE0(u8* pThis)
     if (p)
     {
         Dtor5F4_1DAE20(p);
-        Free_117FCF0(p, 0x15a0);
+        operator_delete_sized(p, 0x15a0);
         *reinterpret_cast<void**>(pThis + 0xe68) = nullptr;
     }
 }

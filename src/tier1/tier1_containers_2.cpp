@@ -2,6 +2,7 @@
 // Thread Slots, ConCommandBase, MD5, TLS, Pearson Hash & String Utilities
 
 #include "tier0/platform.h"
+#include "tier0/sized_delete.h"
 #include <cstdarg>
 #include <intrin.h>
 
@@ -546,7 +547,6 @@ struct StudioRes18_M1
 };
 
 extern "C" {
-extern void  SizedDelete_M1(void* p, u64 sz);
 extern void  Dtor_M1(void* self);
 extern void  DtorSub_M1(void* pSub);
 extern void* g_VtblBase_M1[];
@@ -602,7 +602,7 @@ extern "C" DECOMP_NOINLINE StudioRes18_M1* CStudioVertices_ScalarDelDtor(StudioR
     pAlloc->Free28(self->m_pData10);
     self->m_vtable = g_VtblBase_M1;
     if (nFlags & 1)
-        SizedDelete_M1(self, 0x18);
+        operator_delete_sized(self, 0x18);
     return self;
 }
 
@@ -619,7 +619,7 @@ extern "C" DECOMP_NOINLINE StudioRes18_M1* CStudioAssetRef_ScalarDelDtor(StudioR
     pAlloc->Free28(self->m_pData10);
     self->m_vtable = g_VtblBase_M1;
     if (nFlags & 1)
-        SizedDelete_M1(self, 0x18);
+        operator_delete_sized(self, 0x18);
     return self;
 }
 
@@ -636,7 +636,7 @@ extern "C" DECOMP_NOINLINE StudioRes18_M1* CStudioBoneWeightsExtra_ScalarDelDtor
     pAlloc->Free28(self->m_pData10);
     self->m_vtable = g_VtblBase_M1;
     if (nFlags & 1)
-        SizedDelete_M1(self, 0x18);
+        operator_delete_sized(self, 0x18);
     return self;
 }
 

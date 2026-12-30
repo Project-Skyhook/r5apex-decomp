@@ -157,7 +157,10 @@ static FORCEINLINE OverlayEntity* Next(OverlayEntity* previous)
 {
     Entry* entry;
     if (!previous)
+    {
         entry = g_first_14271F1A8;
+        return entry ? entry->entity : nullptr;
+    }
     else
     {
         u32 index = previous->handle == ~0u ? 0xffffu : previous->handle & 0xffffu;
@@ -182,5 +185,16 @@ extern "C" DECOMP_NOINLINE void UpdateSolidOverlays_140CF9500()
             entity->overlays |= 0x80u;
         else
             entity->overlays &= ~0x80u;
+    }
+}
+
+// @decomp va=0x140cfea30 size=85 symbol=VisitDebugEntities_140CFEA30 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void VisitDebugEntities_140CFEA30(const Command& args)
+{
+    if (args.count < 2)
+        return;
+    OverlayEntity* entity = nullptr;
+    while ((entity = Next(entity)) != nullptr)
+    {
     }
 }

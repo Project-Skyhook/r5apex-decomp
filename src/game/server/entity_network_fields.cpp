@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
+#include "mathlib/vector.h"
 
 namespace
 {
@@ -352,9 +353,18 @@ struct Animating : Entity
 
 struct Player : Entity
 {
-    byte pad[0x6368 - 0x5a8];
+    byte pad[0x62a4 - 0x5a8];
+    float m_observerModeStaticFOVOverride;
+    byte gapFOV[0x62ec - 0x62a8];
+    Vector m_vecSmoothedVelocity;
+    byte gapVelocity[0x6368 - 0x62f8];
     float m_nextTitanRespawnAvailable;
-    byte gap[0x78ec - 0x636c];
+    byte gap[0x6674 - 0x636c];
+    float m_wallrunFrictionScale;
+    float m_groundFrictionScale;
+    byte gapFriction[0x6910 - 0x667c];
+    bool m_highSpeedViewmodelAnims;
+    byte gapAnims[0x78ec - 0x6911];
     float m_minimapTargetZoomScale;
     float m_minimapTargetLerpTime;
 };
@@ -413,4 +423,109 @@ extern "C" DECOMP_NOINLINE void SetMinimapTargetZoom_140DDD0F0(Player* player, f
 {
     UpdateField(player, player->m_minimapTargetZoomScale, scale);
     UpdateField(player, player->m_minimapTargetLerpTime, duration + g_server_14D4EC368->curtime);
+}
+
+// @decomp va=0x140d74570 size=55 symbol=ClearEntityModeFlag_140D74570 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void ClearEntityModeFlag_140D74570(Entity* entity)
+{
+    auto& flag = *(reinterpret_cast<byte*>(entity) + 0xb21);
+    UpdateField(entity, flag, byte(0));
+}
+
+// @decomp va=0x140d88f30 size=25 symbol=GetSmoothedVelocity_140D88F30 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE Vector* GetSmoothedVelocity_140D88F30(Player* player, Vector* result)
+{
+    Vector velocity = player->m_vecSmoothedVelocity;
+    *result = velocity;
+    return result;
+}
+
+// @decomp va=0x140d88f50 size=53 symbol=SetHighSpeedViewmodelAnims_140D88F50 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetHighSpeedViewmodelAnims_140D88F50(Player* player, bool value)
+{
+    UpdateField(player, player->m_highSpeedViewmodelAnims, value);
+}
+
+// @decomp va=0x140d891d0 size=66 symbol=SetGroundFrictionScale_140D891D0 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetGroundFrictionScale_140D891D0(Player* player, float value)
+{
+    UpdateField(player, player->m_groundFrictionScale, value);
+}
+
+// @decomp va=0x140d89220 size=66 symbol=SetWallrunFrictionScale_140D89220 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetWallrunFrictionScale_140D89220(Player* player, float value)
+{
+    UpdateField(player, player->m_wallrunFrictionScale, value);
+}
+
+// @decomp va=0x140d89190 size=49 symbol=AccessPlayAnimationNext_140D89190 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE int* AccessPlayAnimationNext_140D89190(int* entries, int slot)
+{
+    auto* player = reinterpret_cast<Player*>(reinterpret_cast<byte*>(entries) - 0x691c);
+    player->MarkChanged();
+    return &entries[slot];
+}
+
+namespace
+{
+struct EntitySlot
+{
+    Entity* entity;
+    u32 serial;
+    byte pad[0x24];
+};
+extern "C" EntitySlot g_entries_14241F1A8[];
+
+static FORCEINLINE Entity* Lookup(u32 handle)
+{
+    u32 copy;
+    _addcarry_u32(0, handle, 0, &copy);
+    if (handle == ~0u)
+        return nullptr;
+    EntitySlot& entry = g_entries_14241F1A8[u16(copy)];
+    return entry.serial == handle >> 16 ? entry.entity : nullptr;
+}
+}
+
+// @decomp va=0x140dcfb30 size=71 symbol=SendMoveParent_140DCFB30 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE Entity* SendMoveParent_140DCFB30(void*, byte* entity, void*, int* out)
+{
+    Entity* parent = Lookup(*reinterpret_cast<u32*>(entity + 0x310));
+    *out = parent != nullptr;
+    return parent;
+}
+
+// @decomp va=0x140e05e90 size=75 symbol=SendEntityHandle_140E05E90 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SendEntityHandle_140E05E90(void*, void*, const u32* handle, u32* out)
+{
+    if (handle)
+    {
+        u32 value = *handle;
+        if (value != ~0u)
+        {
+            u32 serial;
+            _addcarry_u32(0, value >> 16, 0, &serial);
+            EntitySlot& entry = g_entries_14241F1A8[u16(value)];
+            if (entry.serial == serial && entry.entity)
+            {
+                *out = u16(*handle) | ((serial & 0x3ff) << 14);
+                return;
+            }
+        }
+    }
+    *out = 0xffffff;
+}
+
+// @decomp va=0x140e06000 size=21 symbol=SendOptionalString_140E06000 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SendOptionalString_140E06000(void*, void*, const char* const* value, const char** out)
+{
+    *out = *value ? *value : "";
+}
+
+// @decomp va=0x140f85490 size=51 symbol=IsHandleNull_140F85490 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE bool IsHandleNull_140F85490(void*, const u32** handle)
+{
+    if (Lookup(**handle))
+        return false;
+    return true;
 }

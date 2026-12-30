@@ -57,3 +57,16 @@ extern "C" DECOMP_NOINLINE s32 CEngineUniformRandomStream_RandomIntZeroMax()
 {
     return g_Random_141739BF8.methods->RandomInt(&g_Random_141739BF8, 0, 0x7fff);
 }
+
+extern "C" int g_OverlayState_14B37BD04;
+extern "C" int g_OverlaySaved_14B37BCC4;
+extern "C" int g_OverlayFrame_14B37C504;
+extern "C" int g_ServerState_16073AE08;
+extern "C" int g_DefaultFrame_141809DA8;
+
+// @decomp va=0x140209810 symbol=CIVDebugOverlay_vfunc_22 status=cleaned name=CIVDebugOverlay::vfunc_22 subsys=engine_core
+extern "C" DECOMP_NOINLINE void CIVDebugOverlay_vfunc_22(void*)
+{
+    g_OverlaySaved_14B37BCC4 = g_OverlayState_14B37BD04;
+    g_OverlayFrame_14B37C504 = g_ServerState_16073AE08 != 3 ? g_DefaultFrame_141809DA8 : g_OverlayFrame_14B37C504;
+}

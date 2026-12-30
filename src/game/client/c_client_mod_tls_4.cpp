@@ -1,6 +1,8 @@
 // @decomp-ltcg
 // @decomp-remove-flag /GT
-// @decomp-flags /GA
+// @decomp-flags /GA /fp:precise
+#include <intrin.h>
+#include <cstring>
 #include "tier0/platform.h"
 
 // The engine reserves the first 64 bytes of TLS before the static initialization epoch.
@@ -114,3 +116,172 @@ extern "C" __declspec(noinline) void WaterSetup_140917B00(Water* self)
     self->flags &= ~2;
 }
 
+namespace
+{
+struct Object { void** methods; };
+template<int Offset, class Ret, class... Args>
+static FORCEINLINE Ret Call(Object* obj, Args... args)
+{
+    using Fn = Ret (*)(Object*, Args...);
+    return reinterpret_cast<Fn>(obj->methods[Offset / 8])(obj, args...);
+}
+struct Vec
+{
+    float x, y, z;
+    void operator=(const Vec& other)
+    {
+        x = other.x;
+        y = other.y;
+        z = other.z;
+    }
+};
+struct Particle
+{
+    char header[0x18];
+    u16 handle;
+    char pad[0x4a];
+    Vec mins, maxs, lastMins, lastMaxs;
+    char state[12];
+    Object* owner;
+    void* extra;
+    unsigned flags;
+};
+struct Node
+{
+    Particle* effect;
+    u16 prev, next;
+};
+struct Manager
+{
+    char header[0x6a];
+    bool updating;
+    Node* nodes;
+    char pad[16];
+    u16 head;
+};
+struct Config
+{
+    char header[0x2a4];
+    volatile u32 fallbackBaseBits;
+    float multiplier;
+    float nearDist;
+    float farDist;
+    int cpu, detail;
+
+    void Update(u32 b, float m, float n, float f)
+    {
+        multiplier = m;
+        nearDist = n;
+        farDist = f;
+        fallbackBaseBits = b;
+    }
+    void SetLevel(int cpuLevel, int detailLevel)
+    {
+        cpu = cpuLevel;
+        detail = detailLevel;
+    }
+};
+struct Entity
+{
+    unsigned data, flags;
+    void* ptr;
+};
+struct EntityList
+{
+    char pad[0x2c40];
+    Entity entities[65536];
+    char data[0x126cc8 - 0x102c40];
+    u16 dirty[8192];
+    long count;
+};
+extern "C" EntityList g_Entities_16434FF20;
+extern "C" Object g_Frame_1423170F0, *g_Queue_14D414730;
+extern "C" Config* g_Config_14D4E6D68;
+extern "C" ConVar *g_Near_1422E2FA8, * volatile g_Far_1422D8E18, * volatile g_Detail_1422E3D38;
+extern "C" bool g_Fixed_14D46CBDA;
+extern "C" bool Check_14072E240(Particle*);
+extern "C" void Tick_14072D0E0(Particle*, float);
+extern "C" void Simulate_140730810(Manager*, float, bool);
+extern "C" void Remove_14072F3B0(Manager*, Particle*);
+static FORCEINLINE bool Different(const Vec& a, const Vec& b)
+{
+    return a.x != b.x || a.y != b.y || a.z != b.z;
+}
+static FORCEINLINE void UpdateBounds(Particle* particle, EntityList& list)
+{
+    u16 handle = particle->handle;
+    if (handle == 0xffff)
+        return;
+    if (Different(particle->lastMins, particle->mins) || Different(particle->lastMaxs, particle->maxs))
+    {
+        unsigned& flags = list.entities[handle].flags;
+        if (!(flags & 0x200000))
+        {
+            flags |= 0x200000;
+            long index = _InterlockedExchangeAdd(&g_Entities_16434FF20.count, 1);
+            g_Entities_16434FF20.dirty[index] = handle;
+        }
+        particle->lastMins = particle->mins;
+        particle->lastMaxs = particle->maxs;
+    }
+}
+}
+
+// @decomp va=0x140731b00 symbol=AdvanceParticles_140731B00 status=cleaned name=AdvanceParticles subsys=client_entities
+extern "C" DECOMP_NOINLINE void AdvanceParticles_140731B00(Manager* self, float dt, bool skip)
+{
+    self->updating = true;
+    Call<0x130, void>(&g_Frame_1423170F0);
+    static ConVarRef cpu("particle_cpu_level");
+    static ConVarRef base("cl_particle_fallback_base");
+    static ConVarRef multiplier("cl_particle_fallback_multiplier");
+    dt = 0.1f < dt ? 0.1f : dt;
+    const float farDistance = g_Far_1422D8E18->number;
+    auto* config = g_Config_14D4E6D68;
+    const float nearDistance = g_Near_1422E2FA8->number;
+    const float scale = static_cast<const volatile ConVar*>(multiplier.variable)->number;
+    u32 baseBits;
+    std::memcpy(&baseBits, &base.variable->number, sizeof(baseBits));
+    config->Update(baseBits, scale, nearDistance, farDistance);
+
+    config->SetLevel(cpu.variable->value, g_Detail_1422E3D38->value);
+    if (!skip)
+    {
+        for (u16 i = self->head; i != 0xffff; i = self->nodes[i].next)
+        {
+            Particle* particle = self->nodes[i].effect;
+            if (particle->flags & 1)
+                continue;
+            if ((particle->flags & 4) && (!(particle->flags & 8) || Check_14072E240(particle)))
+                particle->flags &= ~4;
+            particle->flags &= ~32;
+            Call<8, void>(particle->owner, dt);
+            if (particle->flags & 0x800)
+                particle->flags &= ~0x800;
+            else
+                Tick_14072D0E0(particle, dt);
+            auto& list = *reinterpret_cast<EntityList*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128((u64)&g_Entities_16434FF20)));
+            UpdateBounds(particle, list);
+        }
+    }
+    if (g_Fixed_14D46CBDA)
+    {
+        for (float time = 0; time <= dt; time += 0.01f)
+            Simulate_140730810(self, 0.01f, skip);
+    }
+    else
+        Simulate_140730810(self, dt, skip);
+    self->updating = false;
+    if (!skip)
+    {
+        for (unsigned i = self->head; i != 0xffff; )
+        {
+            Particle* particle = self->nodes[i].effect;
+            i = self->nodes[i].next;
+            if (particle->flags & 1)
+                Remove_14072F3B0(self, particle);
+        }
+        Call<0x138, void>(&g_Frame_1423170F0);
+        Call<8, void>(g_Queue_14D414730);
+    }
+}

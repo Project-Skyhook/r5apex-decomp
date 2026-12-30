@@ -57,6 +57,12 @@ extern "C" DECOMP_NOINLINE u8 CInputWin32_ReadState5F8(InputContextTable* self, 
     return ReadInputState<0x5f8>(self, key);
 }
 
+// @decomp va=0x14051dbf0 symbol=CInputWin32_ReadState4C2 status=cleaned name=CInputWin32::vfunc_19 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE u8 CInputWin32_ReadState4C2(InputContextTable* self, int key)
+{
+    return ReadInputState<0x4c2>(self, key);
+}
+
 // @decomp va=0x14051dc30 symbol=CInputWin32_ReadState72E status=cleaned name=CInputWin32::vfunc_20 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE u8 CInputWin32_ReadState72E(InputContextTable* self, int key)
 {

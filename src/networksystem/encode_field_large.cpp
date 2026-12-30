@@ -8,13 +8,14 @@ struct NetField
 
 struct NetWriter
 {
-    byte pad[12];
-    int position;
+    u32* words;
+    int capacity;
+    u32 position;
 };
 
 struct EncodeStats
 {
-    int field;
+    int isZero;
     int bits;
 };
 
@@ -49,4 +50,24 @@ extern "C" DECOMP_NOINLINE void EncodeNetField_1403393C0(void* context, const vo
     int start = writer->position;
     encoders[field->type](context, data, field, writer, index, stats);
     stats->bits = writer->position - start;
+}
+
+// @decomp va=0x140338b30 symbol=Encode_140338B30 status=cleaned name=EncodeWord subsys=network
+extern "C" DECOMP_NOINLINE void Encode_140338B30(void*, const void* data, NetField*, NetWriter* writer, int, EncodeStats* stats)
+{
+    const u32* value = static_cast<const u32*>(data);
+    writer->words[writer->position] = *value;
+    ++writer->position;
+    stats->isZero = *value == 0;
+}
+
+// @decomp va=0x140338b50 symbol=Encode_140338B50 status=cleaned name=EncodeDoubleWord subsys=network
+extern "C" DECOMP_NOINLINE void Encode_140338B50(void*, const void* data, NetField*, NetWriter* writer, int, EncodeStats* stats)
+{
+    const u64* value = static_cast<const u64*>(data);
+    u64 bits = *value;
+    writer->words[writer->position] = u32(bits);
+    writer->words[writer->position + 1] = u32(bits >> 32);
+    writer->position += 2;
+    stats->isZero = *value == 0;
 }

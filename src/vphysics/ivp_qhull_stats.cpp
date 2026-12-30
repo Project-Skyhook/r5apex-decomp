@@ -10,7 +10,7 @@ struct QhStat {
     u8 type[0xC2];           // +0xE74
     u8 pad1[0x10A];          // +0xF36 .. +0x1040
     int next;                // +0x1040
-    int pad2;                // +0x1044
+    int precisionStart;      // +0x1044
     int voff;                // +0x1048
 };
 static_assert(__builtin_offsetof(QhStat, id) == 0x610, "id");
@@ -30,6 +30,61 @@ extern "C" QhStat g_qhstat_14d411710;
 
 #define ZZINC_(i) \
     g_qhstat_14d411710.id[g_qhstat_14d411710.next++] = (i);
+
+// @decomp va=0x140584970 symbol=qh_initstat_precision status=cleaned name=qh_initstat_precision subsys=physics
+extern "C" DECOMP_NOINLINE void qh_initstat_precision()
+{
+    ZDEF_(0, 0x39, "precision statistics", -1)
+    ZDEF_(1, 0x7d, nullptr, -1)
+    ZDEF_(6, 0x7e, "ave. distance of a new vertex to a facet (not 0s)", 125)
+    ZDEF_(7, 0x7f, "max. distance of a new vertex to a facet", -1)
+    ZDEF_(7, 0xb6, "max. distance of an output vertex to a facet", -1)
+    ZDEF_(8, 0xb7, "min. distance of an output vertex to a facet", -1)
+    ZDEF_(8, 0x73, "min. denominator in hyperplane computation", -1)
+    g_qhstat_14d411710.precisionStart = g_qhstat_14d411710.next;
+    ZDEF_(0, 0x3a, "precision problems", -1)
+    ZDEF_(1, 0x21, "coplanar half ridges in output", -1)
+    ZDEF_(1, 0x17, "concave half ridges in output", -1)
+    ZDEF_(1, 0x4f, "flipped facets", -1)
+    ZDEF_(1, 0x1e, "coplanar horizon facets for new vertices", -1)
+    ZDEF_(1, 0x20, "coplanar points during partitioning", -1)
+    ZDEF_(1, 0x75, "degenerate hyperplanes recomputed with gaussian elimination", -1)
+    ZDEF_(1, 0x77, "nearly singular or axis-parallel hyperplanes", -1)
+    ZDEF_(1, 0xe, "zero divisors during back substitute", -1)
+    ZDEF_(1, 0x50, "zero divisors during gaussian elimination", -1)
+    ZDEF_(1, 0x76, "ridges with multiple neighbors", -1)
+}
+
+// @decomp va=0x140584d40 symbol=qh_initstat_summary status=cleaned name=qh_initstat_summary subsys=physics
+extern "C" DECOMP_NOINLINE void qh_initstat_summary()
+{
+    ZDEF_(0, 0x38, "summary information", -1)
+    ZDEF_(1, 0xbb, "number of vertices in output", -1)
+    ZDEF_(1, 0x84, "number of facets in output", -1)
+    ZDEF_(2, 0x88, "average number of ridges per facet", 132)
+    ZDEF_(2, 0x88, "average number of ridges per facet", 132)
+    ZDEF_(3, 0x5f, "maximum number of ridges", -1)
+    ZDEF_(2, 0x87, "average number of neighbors per facet", 132)
+    ZDEF_(3, 0x5c, "maximum number of neighbors", -1)
+    ZDEF_(2, 0x89, "average number of vertices per facet", 132)
+    ZDEF_(3, 0x61, "maximum number of vertices", -1)
+    ZDEF_(2, 0x8b, "average number of neighbors per vertex", 187)
+    ZDEF_(3, 0x62, "maximum number of neighbors", -1)
+    ZDEF_(6, 0x22, "cpu seconds for qhull after input", -1)
+    ZDEF_(1, 0xb4, "vertices created altogether", -1)
+    ZDEF_(1, 0xac, "facets created altogether", -1)
+    ZDEF_(1, 0xb3, "ridges created altogether", -1)
+    ZDEF_(1, 0x95, "facets before post merge", -1)
+    ZDEF_(2, 0x86, "average merges per facet (at most 511)", 132)
+    ZDEF_(3, 0x85, "  maximum merges for a facet (at most 511)", -1)
+    ZDEF_(1, 0x3, nullptr, -1)
+    ZDEF_(6, 0x4, "average angle (cosine) for all ridges", 3)
+    ZDEF_(7, 0x5, "  maximum angle (cosine) of a ridge", -1)
+    ZDEF_(8, 0x6, "  minimum angle (cosine) of a ridge", -1)
+    ZDEF_(6, 0x8, "total area of facets", -1)
+    ZDEF_(7, 0x9, "  maximum facet area", -1)
+    ZDEF_(8, 0xa, "  minimum facet area", -1)
+}
 
 // @decomp va=0x1405852b0 symbol=qh_initstat_build status=cleaned name=qh_initstat_build subsys=physics
 extern "C" DECOMP_NOINLINE void qh_initstat_build()
@@ -169,6 +224,36 @@ extern "C" DECOMP_NOINLINE void qh_initstat_merge_reasons()
     ZDEF_(7, 0x47, "  maximum merge distance", -1)
 }
 
+// @decomp va=0x140586a90 symbol=qh_initstat_vertex_memory status=cleaned name=qh_initstat_vertex_memory subsys=physics
+extern "C" DECOMP_NOINLINE void qh_initstat_vertex_memory()
+{
+    ZDEF_(0, 0x3f, "renamed vertex statistics", -1)
+    ZDEF_(1, 0x9c, "renamed vertices shared by two facets", -1)
+    ZDEF_(1, 0x9b, "renamed vertices in a pinched facet", -1)
+    ZDEF_(1, 0x9a, "renamed vertices shared by multiple facets", -1)
+    ZDEF_(1, 0x4b, "rename failures due to duplicated ridges", -1)
+    ZDEF_(1, 0x49, "  duplicate ridges detected", -1)
+    ZDEF_(1, 0x2c, "deleted ridges due to renamed vertices", -1)
+    ZDEF_(1, 0x44, "dropped neighbors due to renamed vertices", -1)
+    ZDEF_(1, 0x43, "degenerate facets due to dropped neighbors", -1)
+    ZDEF_(1, 0x2b, "  facets deleted because of no neighbors", -1)
+    ZDEF_(1, 0x98, "vertices removed from facets due to no ridges", -1)
+    ZDEF_(1, 0x99, "  deleted", -1)
+    ZDEF_(1, 0x5a, "vertex intersections for locating redundant vertices", -1)
+    ZDEF_(1, 0x58, "intersections failed to find a redundant vertex", -1)
+    ZDEF_(1, 0x57, "intersections found redundant vertices", -1)
+    ZDEF_(2, 0x5b, "   ave. number found per vertex", 87)
+    ZDEF_(3, 0x59, "   max. found for a vertex", -1)
+    ZDEF_(1, 0xb8, nullptr, -1)
+    ZDEF_(2, 0xb9, "  ave. number of ridges per tested vertex", 184)
+    ZDEF_(3, 0xba, "  max. number of ridges per tested vertex", -1)
+    ZDEF_(0, 0x41, "memory usage statistics (in bytes)", -1)
+    ZDEF_(2, 0x63, "for facets and their normals, neighbor and vertex sets", -1)
+    ZDEF_(2, 0x66, "for vertices and their neighbor sets", -1)
+    ZDEF_(2, 0x64, "for input points and outside and coplanar sets", -1)
+    ZDEF_(2, 0x65, "for ridges and their vertex sets", -1)
+}
+
 // @decomp va=0x140586fd0 symbol=qh_initstat_voronoi status=cleaned name=qh_initstat_voronoi subsys=physics
 extern "C" DECOMP_NOINLINE void qh_initstat_voronoi()
 {
@@ -207,26 +292,26 @@ namespace QHullPointImpl
         setelemT e[1];
     };
 
-    extern s32 g_qhNumPoints;
-    extern s32 g_qhNormalSize;
-    extern u64* g_qhFirstPoint;
-    extern setT* g_qhOtherPoints;
+    extern "C" s32 g_qhNumPoints_14D410D38;
+    extern "C" s32 g_qhHullDim_14D410D30;
+    extern "C" double* g_qhFirstPoint_14D410D40;
+    extern "C" setT* g_qhOtherPoints_14D4115F0;
 
     extern "C" s32 qh_setsize(setT* set);
-    extern "C" s32 qh_pointid(void* point);
-    extern "C" void qh_errprint_msg(const char* fmt, ...);
-    extern "C" void qh_errexit(s32 exitcode, void* facet, void* ridge);
+    extern "C" s32 qh_pointid_w3k(double* point);
+    extern "C" void QHull_PrintFunc(const char* fmt, ...);
+    extern "C" void QHullError_140588280(s32 exitcode, void* facet, void* ridge);
 
     // @decomp va=0x140583280 symbol=qh_point status=cleaned name=qh_point subsys=physics
     extern "C" DECOMP_NOINLINE void* qh_point(s32 id)
     {
         if (id < 0)
             return nullptr;
-        if (id < g_qhNumPoints)
-            return reinterpret_cast<void*>(reinterpret_cast<u8*>(g_qhFirstPoint) + static_cast<s64>(id * g_qhNormalSize) * 8);
-        id -= g_qhNumPoints;
-        if (id < qh_setsize(g_qhOtherPoints))
-            return g_qhOtherPoints->e[id].p;
+        if (id < g_qhNumPoints_14D410D38)
+            return reinterpret_cast<void*>(reinterpret_cast<u8*>(g_qhFirstPoint_14D410D40) + static_cast<s64>(id * g_qhHullDim_14D410D30) * 8);
+        id -= g_qhNumPoints_14D410D38;
+        if (id < qh_setsize(g_qhOtherPoints_14D4115F0))
+            return g_qhOtherPoints_14D4115F0->e[id].p;
         return nullptr;
     }
 
@@ -236,15 +321,15 @@ namespace QHullPointImpl
         s32 maxsize = set->maxsize;
         s32 last = set->e[maxsize].i;
         s32 size = last ? last - 1 : maxsize;
-        s32 id = qh_pointid(point);
+        s32 id = qh_pointid_w3k(static_cast<double*>(point));
         if (id < 0)
         {
-            qh_errprint_msg("qhull internal warning (point_add): unknown point %p id %d\n", point, id);
+            QHull_PrintFunc("qhull internal warning (point_add): unknown point %p id %d\n", point, id);
         }
         else if (id >= size)
         {
-            qh_errprint_msg("qhull internal error (point_add): point p%d is out of bounds (%d)\n", id, size);
-            qh_errexit(5, nullptr, nullptr);
+            QHull_PrintFunc("qhull internal error (point_add): point p%d is out of bounds (%d)\n", id, size);
+            QHullError_140588280(5, nullptr, nullptr);
         }
         else
         {

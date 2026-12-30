@@ -153,7 +153,8 @@ static FORCEINLINE Team* Find(int id)
 // @decomp va=0x140970360 symbol=Hud_Friendly_140970360 status=cleaned name=HudAutoText::UpdateFriendlyTeamScore subsys=hud_and_rui
 extern "C" void Hud_Friendly_140970360(Hud* self)
 {
-    unsigned handle = *reinterpret_cast<unsigned*>(&local_14172E9CC);
+    unsigned handle;
+    memcpy(&handle, &local_14172E9CC, sizeof(handle));
     if (handle == ~0u)
         return;
     auto& entry = entries_141F33F58[u16(handle)];
@@ -183,6 +184,42 @@ extern "C" void Hud_Friendly_140970360(Hud* self)
         const char* arg = text;
         Update(self->label, "#HudAutoText_FriendlyTeamScore", &arg, 1);
     }
+}
+
+template<bool Alternate>
+FORCEINLINE float GetLocalScore()
+{
+    u32 handle;
+    memcpy(&handle, &local_14172E9CC, sizeof(handle));
+    if (handle == ~0u)
+        return 0.0f;
+    auto& entry = entries_141F33F58[u16(handle)];
+    if (entry.serial != static_cast<volatile Handle&>(local_14172E9CC).serial || !entry.player)
+        return 0.0f;
+
+    // A local player in the match has an entry in the team list.
+    const int localTeam = entry.player->team;
+    Team* team = Find(localTeam);
+    int id = team->id;
+    int slot = _mm_cvtsi128_si32(_mm_cvtsi32_si128(id));
+    int score;
+    if (unsigned(id) <= 3 && active_168590B18[slot])
+        score = Alternate ? scores_1681A0F30[slot].alternate : scores_1681A0F30[slot].score;
+    else
+        score = Alternate ? team->alternate : team->score;
+    return _mm_cvtss_f32(_mm_cvtepi32_ps(_mm_cvtsi32_si128(score)));
+}
+
+// @decomp va=0x140905b30 symbol=LocalTeamScore status=cleaned name=LocalTeamScore subsys=client_entities
+extern "C" float LocalTeamScore()
+{
+    return GetLocalScore<false>();
+}
+
+// @decomp va=0x140905c00 symbol=LocalTeamAlternateScore status=cleaned name=LocalTeamAlternateScore subsys=client_entities
+extern "C" float LocalTeamAlternateScore()
+{
+    return GetLocalScore<true>();
 }
 } // namespace src_m1
 

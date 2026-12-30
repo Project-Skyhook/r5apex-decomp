@@ -82,15 +82,21 @@ def ingest(db, verified):
 
 
 def retry_queue(db, verified):
+    catalog = json.loads(Path("config/functions.json").read_text())["functions"]
+    sizes = {address(f["va"]): f["size"] for f in catalog if f["status"] == "unmatched"}
     matched = dict(db.execute("SELECT va,recorded FROM matched"))
     wins = [(at, json.loads(payload)) for at, payload in db.execute(
         "SELECT recorded,payload FROM events WHERE won=1") if address(json.loads(payload)["va"]) in verified]
     queue = []
     for va, last, total in db.execute("SELECT va,max(recorded),max(total) FROM events WHERE won=0 GROUP BY va"):
-        if va in verified:
+        if va in verified or va not in sizes:
             continue
-        payload, snapshot, headers = db.execute(
-            "SELECT payload,snapshot,headers FROM events WHERE va=? AND won=0 ORDER BY pct DESC,recorded DESC LIMIT 1",
+        payload, snapshot, worker = db.execute(
+            "SELECT payload,snapshot,worker FROM events WHERE va=? AND won=0 ORDER BY pct DESC,recorded DESC,rowid DESC LIMIT 1",
+            (va,)).fetchone()
+        # A lower-scoring retry can already have tested newer headers.
+        headers, = db.execute(
+            "SELECT headers FROM events WHERE va=? AND won=0 ORDER BY recorded DESC,rowid DESC LIMIT 1",
             (va,)).fetchone()
         row = json.loads(payload)
         reasons = []
@@ -99,8 +105,9 @@ def retry_queue(db, verified):
             if match and matched.get(address(match[1]), 0) > last:
                 reasons.append(f"matched {name}")
         for name, old in json.loads(headers).items():
-            if Path(name).exists() and digest(Path(name).read_bytes()) != old:
+            if not Path(name).is_file() or digest(Path(name).read_bytes()) != old:
                 reasons.append(f"changed {name}")
+        dependency_changed = bool(reasons)
         if len(verified) >= total + 250:
             reasons.append("250 more matches")
         keywords = set(re.findall(r"[a-z]{5,}", str(row["cause"]).lower()))
@@ -109,8 +116,12 @@ def retry_queue(db, verified):
                 reasons.append(f"technique from {win['va']}")
         if reasons:
             queue.append(dict(va=va, pct=row["pct"], file=row["file"], snapshot=snapshot,
+                              worker=worker, target_bytes=sizes[va], dependency_changed=dependency_changed,
                               reasons=sorted(set(reasons))))
-    queue.sort(key=lambda r: -r["pct"])
+    # Within each trigger group, prefer larger functions with fewer remaining differences.
+    queue.sort(key=lambda r: (not r["dependency_changed"],
+                              -r["target_bytes"] / (1 + r["target_bytes"] * (100 - r["pct"]) / 100),
+                              -r["pct"], r["va"]))
     (WORK / "retries.json").write_text(json.dumps(queue, indent=2))
     return queue
 
@@ -130,7 +141,7 @@ def main():
         if args.restore:
             va = address(args.restore)
             record = db.execute("""SELECT data,hash FROM events JOIN snapshots ON hash=snapshot
-                                   WHERE va=? ORDER BY pct DESC,recorded DESC LIMIT 1""", (va,)).fetchone()
+                                   WHERE va=? ORDER BY pct DESC,recorded DESC,events.rowid DESC LIMIT 1""", (va,)).fetchone()
             if not record:
                 ap.error(f"No archived draft for {va}")
             target = WORK / "restored" / f"{va}_{record[1][:12]}.cpp"

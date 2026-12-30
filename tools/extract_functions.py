@@ -306,6 +306,30 @@ def is_empty_or_trivial_stub(code: bytes) -> bool:
     return False
 
 
+def confirmed_operand_sites(pe, image_base, path):
+    """Exclude E8 bytes proven to lie inside instructions at both ends of a false edge."""
+    import capstone
+
+    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    sites = set()
+    for line in path.read_text(encoding="ascii").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        source, site, start, interior, end = (int(v, 16) for v in line.split())
+        raw = pe.get_data(site - image_base, 5)
+        if raw != b"\xe8" + struct.pack("<i", interior - site - 5):
+            raise ValueError(f"Stale operand evidence at {site:#x}")
+        for first, pos, stop in ((source, site, site + 15), (start, interior, end)):
+            data = pe.get_data(first - image_base, stop - first)
+            ins = list(decoder.disasm_lite(data, first))
+            if not any(ip < pos < ip + size for ip, size, _, _ in ins):
+                raise ValueError(f"Expected instruction interior at {pos:#x}")
+        if ins[-1][0] + ins[-1][1] != end or ins[-1][2] not in ("ret", "jmp"):
+            raise ValueError(f"Incomplete leaf at {start:#x}")
+        sites.add(site - image_base)
+    return sites
+
+
 def confirmed_leaf_entries(pe, image_base, path):
     """Validate observed references before using them to divide leaf ranges."""
     starts = set()
@@ -499,6 +523,7 @@ def main():
     # Collect known entry points outside .pdata (direct CALL targets, vtable targets, initterm, exports, iat thunks, sdk_names)
     # Fast scan for E8 rel32 direct CALL targets in .text
     call_targets: set[int] = set()
+    operands = confirmed_operand_sites(pe, img_base, ROOT / "config/operand_sites.tsv")
     pos = 0
     while True:
         idx = text_bytes.find(b"\xe8", pos)
@@ -506,7 +531,7 @@ def main():
             break
         disp = struct.unpack_from("<i", text_bytes, idx + 1)[0]
         tgt = text_va + idx + 5 + disp
-        if text_va <= tgt < text_end:
+        if text_va <= tgt < text_end and text_va + idx not in operands:
             call_targets.add(tgt)
         pos = idx + 1
 

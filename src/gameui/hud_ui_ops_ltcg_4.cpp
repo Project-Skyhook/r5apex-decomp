@@ -182,6 +182,42 @@ extern "C" DECOMP_NOINLINE s32 HudScript_AddKeyPressHandler_1409B7760(VM* vm)
         DevWarning_8ddb70("First parameter is not a hud element");
     return Finish(vm, 0);
 }
+
+extern "C" void HudMethod_140986D10(void*, int, const Value*);
+
+// @decomp va=0x1409b7a60 symbol=SQ_HudInvoke_1409B7A60 status=cleaned subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE int SQ_HudInvoke_1409B7A60(VM* vm)
+{
+    const Value* __restrict args = vm->args;
+    Value handler = args[3];
+    Value arg = args[1];
+    const Value* callback = handler.type == 0x01000001 ? nullptr : &handler;
+    int key = args[2].type == 0x05000002 ? args[2].integer : int(args[2].number);
+    void* instance;
+    if (arg.type != 0x01000001 && (instance = SQ_CastObject(vm, &arg, &g_HudElemTypeTag)))
+        HudMethod_140986D10(instance, key, callback);
+    else
+        DevWarning_8ddb70("First parameter is not a hud element");
+    return Finish(vm, 0);
+}
+
+extern "C" void HudMethod_140986E20(void*, int, const Value*);
+
+// @decomp va=0x1409b79a0 symbol=SQ_HudInvoke_1409B79A0 status=cleaned subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE int SQ_HudInvoke_1409B79A0(VM* vm)
+{
+    const Value* __restrict args = vm->args;
+    Value handler = args[3];
+    Value arg = args[1];
+    const Value* callback = handler.type == 0x01000001 ? nullptr : &handler;
+    int key = args[2].type == 0x05000002 ? args[2].integer : int(args[2].number);
+    void* instance;
+    if (arg.type != 0x01000001 && (instance = SQ_CastObject(vm, &arg, &g_HudElemTypeTag)))
+        HudMethod_140986E20(instance, key, callback);
+    else
+        DevWarning_8ddb70("First parameter is not a hud element");
+    return Finish(vm, 0);
+}
 } // namespace ag_u1
 
 // --- Merged from hud_ui_ops_ltcg_2.cpp ---

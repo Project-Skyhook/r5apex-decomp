@@ -77,13 +77,11 @@ extern "C" int g_ClientCount_165C56478;
 extern "C" Engine* g_Engine_14D4EC388;
 }
 
-static FORCEINLINE void SubmitStats(int result)
+static FORCEINLINE void SubmitScores(int* scores, int* values1, int* values2, float* averages)
 {
     g_Pending_142364EB8 = false;
     if (g_Config_14236EA68->enabled)
     {
-        int scores[128], values1[128], values2[128];
-        float averages[128];
         int total = 0;
         for (int i = 0; i < g_ClientCount_165C56478; ++i)
         {
@@ -98,6 +96,23 @@ static FORCEINLINE void SubmitStats(int result)
         if (total || count <= 1)
             g_Engine_14D4EC388->methods->Submit(g_Engine_14D4EC388, scores, values1, values2, averages, g_ClientCount_165C56478);
     }
+}
+
+// @decomp va=0x140bb5400 symbol=SubmitStats_140BB5400 status=cleaned subsys=particles
+extern "C" DECOMP_NOINLINE void SubmitStats_140BB5400(int result)
+{
+    int scores[128], values1[128], values2[128];
+    float averages[128];
+    SubmitScores(scores, values1, values2, averages);
+    Engine* engine = g_Engine_14D4EC388;
+    engine->methods->Finish(engine, result);
+}
+
+static FORCEINLINE void SubmitStats(int result)
+{
+    int scores[128], values1[128], values2[128];
+    float averages[128];
+    SubmitScores(scores, values1, values2, averages);
     Engine* engine = g_Engine_14D4EC388;
     auto* methods = engine->methods;
     // This call leaves the method table in R8. Its use by the callee is unconfirmed.

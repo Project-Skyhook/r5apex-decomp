@@ -10,13 +10,32 @@ from pathlib import Path
 import verify_match as vm
 from auto_perm import store_orders
 from audit_relocs import _literal_bytes
+from check_data_refs import reference_address
 from find_easy_unmatched import repeated_windows
 from find_emitted_matches import candidates
 from find_src_clones import instruction_bag
+from find_shared_blocks import coverage, shape
 from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_inline_block_ranking(self):
+        self.assertEqual(coverage([(8, 16), (0, 12), (2, 4), (20, 25)]), 21)
+        self.assertEqual(coverage([]), 0)
+        self.assertEqual(shape("call", "0x140012340"), shape("call", "0x140023456"))
+        self.assertNotEqual(shape("call", "rax"), shape("call", "0x140012340"))
+        self.assertNotEqual(shape("mov", "rcx, rax"), shape("mov", "rax, rcx"))
+
+    def test_reference_bases(self):
+        base = 0x140000000
+        va = base + 0x1100
+        data = b"\x00\xfc\xff\xff\xff"
+        self.assertEqual(reference_address(data, base, va, 1, 3), base + 0xfffffffc)
+        self.assertEqual(reference_address(data, base, va, 1, 4), va + 1)
+        self.assertEqual(reference_address(data, base, va, 1, 9), va + 6)
+        with self.assertRaises(ValueError):
+            reference_address(data, base, va, 1, 2)
+
     def setUp(self):
         work = vm.ROOT / "build" / "wip"
         work.mkdir(parents=True, exist_ok=True)

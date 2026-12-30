@@ -10,6 +10,15 @@ import verify_match as vm
 from audit_relocs import RUNTIME_TARGETS
 
 
+def reference_address(target, base, va, off, kind):
+    """Decode an image-relative jump table entry or a PC-relative displacement."""
+    if kind == 3:  # IMAGE_REL_AMD64_ADDR32NB
+        return base + struct.unpack_from("<I", target, off)[0]
+    if 4 <= kind <= 9:
+        return va + off + kind + struct.unpack_from("<i", target, off)[0]
+    raise ValueError(f"Unsupported COFF reference type {kind}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("files", nargs="+", type=Path)
@@ -20,6 +29,7 @@ def main():
     pe = pefile.PE(str(vm.ROOT / config["binary_path"]), fast_load=True)
     base = pe.OPTIONAL_HEADER.ImageBase
     symbols = defaultdict(set)
+    symbols["__ImageBase"].add(base)
     for va, (name, _) in vm.collect_live_src_symbols(src).items():
         symbols[name].add(va)
     for name, va in RUNTIME_TARGETS.items():
@@ -50,21 +60,23 @@ def main():
                 off = reloc["offset"]
                 kind = reloc["type"]
                 dest = symbols.get(name, set())
+                if name.startswith("$LN") and reloc.get("local_offset") is not None:
+                    dest = {va + reloc["local_offset"]}
                 # Specializations of the local script binding helper share one entry point.
                 if not dest and name.startswith("??$CastType@") and "@ScriptBinding@@YA" in name:
                     dest = symbols.get("SQUserData_CastType", set())
                 if not dest:
-                    # Include namespace scopes on free functions with an address suffix.
-                    function = re.fullmatch(r"\?(\w+)@(?:\w+@)*@Y.+", name)
-                    identifier = function[1] if function else name
+                    # Free functions and globals may be nested in anonymous namespaces.
+                    decorated = re.fullmatch(r"\?(\w+)@(?:(?:\w+|\?A0x[0-9a-fA-F]+)@)*@[Y3].+", name)
+                    identifier = decorated[1] if decorated else name
                     suffix = re.search(r"_(?:0x)?(1[0-9a-fA-F]{8})$", identifier)
                     if suffix:
                         dest = {int(suffix[1], 16)}
-                if len(dest) != 1 or not 4 <= kind <= 9:
+                if len(dest) != 1 or not 3 <= kind <= 9:
                     failures.append(f"{va:#x}+{off:#x} unresolved {name}")
                     continue
                 expected = next(iter(dest)) + struct.unpack_from("<i", body["bytes"], off)[0]
-                actual = va + off + kind + struct.unpack_from("<i", target, off)[0]
+                actual = reference_address(target, base, va, off, kind)
                 if actual != expected:
                     failures.append(f"{va:#x}+{off:#x} {name} {expected:#x} != {actual:#x}")
                 checked += 1

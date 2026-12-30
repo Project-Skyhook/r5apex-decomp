@@ -142,6 +142,9 @@ extern "C" void Exec_1403d0610();
 extern "C" void Exec_1403d0628();
 extern "C" void Exec_140408020();
 
+extern "C" void Play_1403D04B0(CommandBuffer*);
+extern "C" void Exec_140404720();
+
 } // namespace W8QueuedA
 using namespace W8QueuedA;
 
@@ -179,6 +182,72 @@ extern "C" DECOMP_NOINLINE u8 CMatQueuedRenderContext_vfunc_77(void* self, int a
     Flush_1403DF090();
     return result;
 }
+// @decomp va=0x1403cfc30 symbol=CMatQueuedRenderContext_vfunc_27 status=cleaned name=CMatQueuedRenderContext::vfunc_27 subsys=rendering
+extern "C" DECOMP_NOINLINE void CMatQueuedRenderContext_vfunc_27(void*, int x, int y, int w, int h, void* pixels, u32 format, bool invert)
+{
+    struct Command
+    {
+        void (*execute)();
+        int x, y, w, h;
+        void* pixels;
+        u32 format;
+        bool invert;
+    };
+    Command* cmd = Reserve<Command>(Play_1403D04B0);
+    std::memset(&cmd->x, 0, 8);
+    std::memset(&cmd->w, 0, 8);
+    std::memset(&cmd->format, 0, 8);
+    cmd->execute = Exec_140404720;
+    cmd->x = x;
+    cmd->y = y;
+    cmd->w = w;
+    cmd->h = h;
+    cmd->pixels = pixels;
+    cmd->format = format;
+    cmd->invert = invert;
+    Commit_1403DF1B0(sizeof(Command));
+    Flush_1403DF090();
+}
+
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(s64*);
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(s64*);
+extern "C" volatile s64 g_LastCounter_1427D7CE8;
+extern "C" double g_CounterInterval_1427D7CE0;
+
+// @decomp va=0x1403cf430 symbol=CMatQueuedRenderContext_vfunc_141 status=cleaned name=CMatQueuedRenderContext::vfunc_141 subsys=rendering
+extern "C" DECOMP_NOINLINE u8 CMatQueuedRenderContext_vfunc_141(QueuedCtx* self, void* a, void* b, u16 index, u8 flags)
+{
+    s64 now, freq;
+    QueryPerformanceCounter(&now);
+    s64 current = now;
+    s64 prev = g_LastCounter_1427D7CE8;
+    QueryPerformanceFrequency(&freq);
+    double elapsed = static_cast<double>(static_cast<u64>(current) - static_cast<u64>(prev)) / static_cast<double>(freq);
+    if (!(g_CounterInterval_1427D7CE0 > elapsed))
+        _InterlockedCompareExchange64(&g_LastCounter_1427D7CE8, current, prev);
+
+    struct Command
+    {
+        void (*execute)();
+        void* target;
+        void* a;
+        void* b;
+        u16 index;
+        u8 flags;
+    };
+    void* target = self->immediate;
+    Command* cmd = Reserve<Command>(Play_1403d0410);
+    std::memset(&cmd->index, 0, 8);
+    cmd->execute = Exec_1403d055c;
+    cmd->target = target;
+    cmd->a = a;
+    cmd->b = b;
+    cmd->index = index;
+    cmd->flags = flags;
+    Commit_1403DF1B0(sizeof(Command));
+    return true;
+}
+
 } // namespace detail_queued_a
 
 // --- queued_b ---

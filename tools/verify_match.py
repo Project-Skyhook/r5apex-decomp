@@ -696,6 +696,7 @@ def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
                         "size": r_sz,
                         "type": r_type,
                         "target": sym_names.get(r_symidx, f"sym#{r_symidx}"),
+                        "local_offset": t_val - val if t_sec == sec_num and val <= t_val < end else None,
                         "const_bytes": const_bytes,
                     })
             result[name] = {

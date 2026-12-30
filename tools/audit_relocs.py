@@ -44,6 +44,7 @@ MAX_STR_BYTES = 4096
 # Runtime entry points without game source annotations. The linker shares
 # the overlapping and non-overlapping copies in this executable.
 RUNTIME_TARGETS = {
+    "__chkstk": 0x1411801F0,
     "memcpy": 0x14119E100,
     "memmove": 0x14119E100,
     "memset": 0x14119FFD0,

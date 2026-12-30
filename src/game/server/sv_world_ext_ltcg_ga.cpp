@@ -2,7 +2,7 @@
 // @decomp-ltcg
 // @decomp-remove-flags /GT
 // Consolidated Source Engine decompilation unit.
-#include "tier1/utl_tree_ops.h"
+#include "entity_tree_clear.h"
 #include <intrin.h>
 #include "tier1/utl_tree_free_values.h"
 
@@ -457,21 +457,52 @@ static FORCEINLINE void FreeGlobalValues()
 }
 
 extern "C" TreeType g_Tree_142391230;
-extern "C" void TreeClear_140C8FAD0();
 
 static DECOMP_NOINLINE Node* TreeLinks_140C915A0(TreeType*, Index index)
 {
-    struct Invalid
-    {
-        Index left, right, parent, tag;
-        Invalid() { _ReadWriteBarrier(); left = right = parent = 0xffff; tag = 1; }
-    };
-    static Invalid nil;
-    if (index == 0xffff)
-        return reinterpret_cast<Node*>(&nil);
-    return &g_Tree_142391230.m_pElements[index];
+    static ServerTree::InvalidLinks nil;
+    if (index != 0xffff)
+        return &g_Tree_142391230.m_pElements[index];
+    return reinterpret_cast<Node*>(&nil);
 }
 
+}
+
+// @decomp va=0x140c72f60 size=197 symbol=FindWeaponInfo_140C72F60 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void* FindWeaponInfo_140C72F60(const char* name)
+{
+    if (name != nullptr)
+    {
+        TreeType& tree = g_Tree_142391230;
+        struct Key
+        {
+            const char* name;
+            void* info;
+        } key;
+        key.name = name;
+
+        u16 index = tree.m_Root;
+        while (index != 0xffff)
+        {
+            if (tree.m_LessFunc(&key, tree.m_pElements[index].m_pad))
+                index = TreeLinks_140C915A0(&tree, index)->m_Left;
+            else if (tree.m_LessFunc(tree.m_pElements[index].m_pad, &key))
+                index = TreeLinks_140C915A0(&tree, index)->m_Right;
+            else
+                break;
+        }
+        if (index != 0xffff)
+            return *reinterpret_cast<void**>(tree.m_pElements[index].m_pad + 8);
+    }
+    return nullptr;
+}
+
+// @decomp va=0x140c8fad0 size=201 symbol=TreeClear_140C8FAD0 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void TreeClear_140C8FAD0()
+{
+    ServerTree::Clear<24, g_Tree_142391230>(
+        [](TreeType* tree, u16 i) { return TreeLinks_140C915A0(tree, i); },
+        [](TreeType*, u16) {});
 }
 
 // @decomp va=0x140c8dd10 symbol=PurgeTree_140C8DD10 status=cleaned name=PurgeTree subsys=server_and_world

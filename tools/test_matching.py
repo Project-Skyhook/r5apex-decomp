@@ -35,6 +35,20 @@ from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_stack_cookie_targets(self):
+        binary = vm.ROOT / vm.load_config()["binary_path"]
+        if not binary.is_file():
+            self.skipTest("Requires the target binary")
+        address = RUNTIME_TARGETS["__security_check_cookie"]
+        with pefile.PE(str(binary), fast_load=True) as pe:
+            pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_LOAD_CONFIG"]])
+            cookie = pe.DIRECTORY_ENTRY_LOAD_CONFIG.struct.SecurityCookie
+            body = pe.get_data(address - pe.OPTIONAL_HEADER.ImageBase, 7)
+        self.assertEqual(cookie, RUNTIME_TARGETS["__security_cookie"])
+        # The runtime check starts by comparing RCX with the configured cookie.
+        self.assertEqual(body[:3], b"\x48\x3b\x0d")
+        self.assertEqual(address + 7 + struct.unpack_from("<i", body, 3)[0], cookie)
+
     def test_sized_delete_forwarder(self):
         binary = vm.ROOT / vm.load_config()["binary_path"]
         if not binary.is_file():

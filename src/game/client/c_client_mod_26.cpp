@@ -1,5 +1,5 @@
 // Consolidated Source Engine decompilation unit.
-#include "tier0/platform.h"
+#include "tier0/memalloc.h"
 #include <string.h>
 #include <intrin.h>
 #include "vscript/script_numeric.h"
@@ -264,7 +264,7 @@ struct Tree
 extern "C" const Node* GetNode_1409C51E0(Tree*, u16);
 extern "C" u16 AllocateNode_1409C4FA0(Tree*);
 extern "C" void Rebalance_1409C5D90(Tree*, u16);
-extern "C" void CopyString_14047FA30(String*, const char*, u64);
+extern "C" void CUtlString_SetDirect(String*, const char*, u64);
 extern "C" void CopyArray_1409B4950(Array*, void*, int);
 extern "C" void* g_ListTable_141491C58[];
 
@@ -278,6 +278,46 @@ static FORCEINLINE void Copy(List& dst, const List& src)
     dst.vtable = g_ListTable_141491C58;
     CopyArray_1409B4950(array, src.array.data, src.array.count);
 }
+
+extern "C" void FourVecs_Dtor_hm(List*);
+
+static FORCEINLINE void InitializeList(List& list)
+{
+    list.array.data = nullptr;
+    list.array.capacity = 0;
+    list.array.grow = 0;
+    list.array.count = 0;
+    list.vtable = g_ListTable_141491C58;
+}
+}
+
+// @decomp va=0x1409b05b0 symbol=FindHudRecord_1409B05B0 status=cleaned name=FindHudRecord subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE u16 FindHudRecord_1409B05B0(Tree* tree, const String* key)
+{
+    alignas(16) Record record;
+    _mm_store_si128(reinterpret_cast<__m128i*>(&record.name), _mm_setzero_si128());
+    _mm_store_si128(reinterpret_cast<__m128i*>(&record.name.grow), _mm_castps_si128(_mm_setzero_ps()));
+    InitializeList(record.lists[0]);
+    InitializeList(record.lists[1]);
+    InitializeList(record.lists[2]);
+    InitializeList(record.lists[3]);
+    CUtlString_SetDirect(&record.name, key->data, key->size);
+    u16 index = tree->root;
+    while (index != 0xffff)
+    {
+        if (tree->less(&record, &tree->nodes[index].record))
+            index = GetNode_1409C51E0(tree, index)->left;
+        else if (tree->less(&tree->nodes[index].record, &record))
+            index = GetNode_1409C51E0(tree, index)->right;
+        else
+            break;
+    }
+
+    FourVecs_Dtor_hm(record.lists);
+    record.name.size = 0;
+    if (s64(record.name.grow) >= 0 && record.name.data)
+        MemAlloc_Get()->FreeImpl(const_cast<char*>(record.name.data));
+    return index;
 }
 
 // @decomp va=0x1409b4a90 symbol=InsertHudRecord_1409B4A90 status=cleaned name=InsertHudRecord subsys=hud_and_rui
@@ -322,7 +362,7 @@ extern "C" DECOMP_NOINLINE u16 InsertHudRecord_1409B4A90(Tree* tree, const Recor
     dst.name.grow = 0;
     dst.name.size = 0;
     const char* text = !value->name.size ? "" : value->name.data;
-    CopyString_14047FA30(&dst.name, text, text ? strlen(text) + 1 : 0);
+    CUtlString_SetDirect(&dst.name, text, text ? strlen(text) + 1 : 0);
     Copy(dst.lists[0], value->lists[0]);
     Copy(dst.lists[1], value->lists[1]);
     Copy(dst.lists[2], value->lists[2]);

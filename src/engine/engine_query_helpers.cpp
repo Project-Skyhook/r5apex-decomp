@@ -64,13 +64,6 @@ struct ClientInfoEntry
     s32  m_nValue;  // +0x04
 };
 
-struct RatioStats
-{
-    u8  m_pad00[0xE60];
-    u64 m_nTotal; // +0xE60
-    u8  m_padE68[0xC18];
-    s32 m_nCount; // +0x1A80
-};
 
 extern "C" {
 extern u64              g_nClientCountA;
@@ -115,12 +108,9 @@ s32 CEngineClient_FindClientValueB(void*, s32 nVal)
 
 // Returns count / (total + count), or 0.0f when both counters are zero.
 // @decomp va=0x1402635c0 symbol=RatioStats_GetRatio status=cleaned name=RatioStats::GetRatio subsys=engine_core
-f32 RatioStats_GetRatio(const RatioStats* p)
-{
-    if (p->m_nTotal == 0 && p->m_nCount == 0)
-        return 0.0f;
-    return (f32)p->m_nCount / (f32)(p->m_nTotal + (u64)(s64)p->m_nCount);
-}
+#define RATIO_STATS_IMPLEMENTATION
+#include "ratio_stats.h"
+#undef RATIO_STATS_IMPLEMENTATION
 
 // Outputs the cached view coordinates and whether the target handle's state is not 2.
 // @decomp va=0x140200c90 symbol=CEngineClient_GetViewCoordsAndTargetReady status=cleaned name=CEngineClient::GetViewCoordsAndTargetReady subsys=engine_core

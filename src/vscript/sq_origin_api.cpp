@@ -13,7 +13,6 @@ extern "C" {
     void Origin_Log(u32 level, const char* msg);
     bool Origin_IsInitialized();
     OriginSDK* Origin_GetInstance();
-    s32 Origin_ReportError(u32 err, const char* desc, const char* file, s32 line, const char* func);
 
     s32 OriginSDK_AcceptInviteSync(OriginSDK* sdk, u64 user, const char* other, u32 timeout);
     s32 OriginSDK_AddRecentPlayersSync(OriginSDK* sdk, u64 user, const void* list, u64 count, u32 timeout);
@@ -96,7 +95,7 @@ extern "C" DECOMP_NOINLINE s32 OriginAcceptInviteSync(u64 user, const char* othe
     {
         return OriginSDK_AcceptInviteSync(Origin_GetInstance(), user, other, timeout);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_AcceptInviteSync + 7, "OriginAcceptInviteSync");
 }
 
@@ -108,7 +107,7 @@ extern "C" DECOMP_NOINLINE s32 OriginAddRecentPlayersSync(u64 user, const void* 
     {
         return OriginSDK_AddRecentPlayersSync(Origin_GetInstance(), user, list, count, timeout);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_AddRecentPlayersSync + 7, "OriginAddRecentPlayersSync");
 }
 
@@ -120,7 +119,7 @@ extern "C" DECOMP_NOINLINE s32 OriginCheckOnline(u64 user)
     {
         return OriginSDK_CheckOnline(Origin_GetInstance(), user);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_CheckOnline + 7, "OriginCheckOnline");
 }
 
@@ -132,7 +131,7 @@ extern "C" DECOMP_NOINLINE s32 OriginDestroyHandle(void* handle)
     {
         return OriginSDK_DestroyHandle(Origin_GetInstance(), handle);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_DestroyHandle + 7, "OriginDestroyHandle");
 }
 
@@ -144,7 +143,7 @@ extern "C" DECOMP_NOINLINE s32 OriginGetAllGameInfoSync(void* info, u64 size)
     {
         return OriginSDK_GetAllGameInfoSync(Origin_GetInstance(), info, size);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_GetAllGameInfoSync + 7, "OriginGetAllGameInfoSync");
 }
 
@@ -156,7 +155,7 @@ extern "C" DECOMP_NOINLINE s32 OriginGetGameInfo(u32 infoId, char* buf, size_t* 
     {
         return OriginSDK_GetGameInfo(Origin_GetInstance(), infoId, buf, bufSize);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_GetGameInfo + 7, "OriginGetGameInfo");
 }
 
@@ -168,7 +167,7 @@ extern "C" DECOMP_NOINLINE s32 OriginGetProfile(u32 userIndex, u32 timeout, void
     {
         return OriginSDK_GetProfile(Origin_GetInstance(), userIndex, timeout, callback, pContext);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_GetProfile + 7, "OriginGetProfile");
 }
 
@@ -180,7 +179,7 @@ extern "C" DECOMP_NOINLINE s32 OriginGetSetting(u32 settingId, char* buf, size_t
     {
         return OriginSDK_GetSetting(Origin_GetInstance(), settingId, buf, bufSize);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_GetSetting + 7, "OriginGetSetting");
 }
 
@@ -192,7 +191,7 @@ extern "C" DECOMP_NOINLINE s32 OriginGetSettingSync(u32 settingId, char* buf, si
     {
         return OriginSDK_GetSettingSync(Origin_GetInstance(), settingId, buf, bufSize);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_GetSettingSync + 7, "OriginGetSettingSync");
 }
 
@@ -204,7 +203,7 @@ extern "C" DECOMP_NOINLINE s32 OriginGetVoipStatus(u64 user, void* status, u32 t
     {
         return OriginSDK_GetVoipStatus(Origin_GetInstance(), user, status, timeout);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_GetVoipStatus + 7, "OriginGetVoipStatus");
 }
 
@@ -216,7 +215,7 @@ extern "C" DECOMP_NOINLINE s32 OriginGrantAchievement(u64 user, const char* setI
     {
         return OriginSDK_GrantAchievement(Origin_GetInstance(), user, setId, achId, progress, extra, timeout, callback, pContext);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_GrantAchievement + 7, "OriginGrantAchievement");
 }
 
@@ -228,7 +227,7 @@ extern "C" DECOMP_NOINLINE s32 OriginIsProgressiveInstallationAvailableSync(cons
     {
         return OriginSDK_IsProgressiveInstallationAvailableSync(Origin_GetInstance(), itemId, avail, timeout);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_IsProgressiveInstallationAvailableSync + 7, "OriginIsProgressiveInstallationAvailableSync");
 }
 
@@ -240,7 +239,7 @@ extern "C" DECOMP_NOINLINE s32 OriginQueryBlockedUsers(u64 user, void* callback,
     {
         return OriginSDK_QueryBlockedUsers(Origin_GetInstance(), user, callback, pContext, timeout, handle);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_QueryBlockedUsers + 7, "OriginQueryBlockedUsers");
 }
 
@@ -252,7 +251,7 @@ extern "C" DECOMP_NOINLINE s32 OriginQueryChunkStatusSync(const char* itemId, vo
     {
         return OriginSDK_QueryChunkStatusSync(Origin_GetInstance(), itemId, status, timeout, extra);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_QueryChunkStatusSync + 7, "OriginQueryChunkStatusSync");
 }
 
@@ -264,7 +263,7 @@ extern "C" DECOMP_NOINLINE s32 OriginQueryEntitlements(u64 user, const void* off
     {
         return OriginSDK_QueryEntitlements(Origin_GetInstance(), user, offers, offerCount, items, itemCount, groups, groupCount, callback, pContext, extra, timeout, handle);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_QueryEntitlements + 7, "OriginQueryEntitlements");
 }
 
@@ -276,7 +275,7 @@ extern "C" DECOMP_NOINLINE s32 OriginQueryFriends(u64 user, void* callback, void
     {
         return OriginSDK_QueryFriends(Origin_GetInstance(), user, callback, pContext, timeout, handle);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_QueryFriends + 7, "OriginQueryFriends");
 }
 
@@ -288,7 +287,7 @@ extern "C" DECOMP_NOINLINE s32 OriginQueryOffers(u64 user, const void* categorie
     {
         return OriginSDK_QueryOffers(Origin_GetInstance(), user, categories, catCount, 0, 0, offers, offerCount, callback, pContext, timeout, handle);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_QueryOffers + 7, "OriginQueryOffers");
 }
 
@@ -300,7 +299,7 @@ extern "C" DECOMP_NOINLINE s32 OriginQueryPresence(u64 user, const u64* others, 
     {
         return OriginSDK_QueryPresence(Origin_GetInstance(), user, others, count, callback, pContext, timeout, handle);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_QueryPresence + 7, "OriginQueryPresence");
 }
 
@@ -312,7 +311,7 @@ extern "C" DECOMP_NOINLINE s32 OriginReadEnumeration(void* handle, void* buf, u6
     {
         return OriginSDK_ReadEnumeration(Origin_GetInstance(), handle, buf, bufSize, index, count, callback);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_ReadEnumeration + 7, "OriginReadEnumeration");
 }
 
@@ -324,7 +323,7 @@ extern "C" DECOMP_NOINLINE s32 OriginReadEnumerationSync(void* handle, void* buf
     {
         return OriginSDK_ReadEnumerationSync(Origin_GetInstance(), handle, buf, bufSize, index, count, pCount);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_ReadEnumerationSync + 7, "OriginReadEnumerationSync");
 }
 
@@ -336,7 +335,7 @@ extern "C" DECOMP_NOINLINE s32 OriginRegisterEventCallback(u32 eventId, void* ca
     {
         return OriginSDK_RegisterEventCallback(Origin_GetInstance(), eventId, callback, pContext);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_RegisterEventCallback + 7, "OriginRegisterEventCallback");
 }
 
@@ -348,7 +347,7 @@ extern "C" DECOMP_NOINLINE s32 OriginRequestAuthCode(u64 user, const char* clien
     {
         return OriginSDK_RequestAuthCode(Origin_GetInstance(), user, clientId, pContext, buf, bufSize, timeout);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_RequestAuthCode + 7, "OriginRequestAuthCode");
 }
 
@@ -360,7 +359,7 @@ extern "C" DECOMP_NOINLINE s32 OriginRequestFriend(u64 user, u64 other, u32 time
     {
         return OriginSDK_RequestFriend(Origin_GetInstance(), user, other, timeout, callback, pContext);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_RequestFriend + 7, "OriginRequestFriend");
 }
 
@@ -372,7 +371,7 @@ extern "C" DECOMP_NOINLINE s32 OriginSendInviteSync(u64 user, const u64* others,
     {
         return OriginSDK_SendInviteSync(Origin_GetInstance(), user, others, count, msg, timeout);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_SendInviteSync + 7, "OriginSendInviteSync");
 }
 
@@ -384,7 +383,7 @@ extern "C" DECOMP_NOINLINE s32 OriginSetDownloadUtilizationSync(f32 util, u32 ti
     {
         return OriginSDK_SetDownloadUtilizationSync(Origin_GetInstance(), util, timeout);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_SetDownloadUtilizationSync + 7, "OriginSetDownloadUtilizationSync");
 }
 
@@ -396,7 +395,7 @@ extern "C" DECOMP_NOINLINE s32 OriginSetPresence(u64 user, u32 presence, const c
     {
         return OriginSDK_SetPresence(Origin_GetInstance(), user, presence, richPresence, gamePresence, session);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_SetPresence + 7, "OriginSetPresence");
 }
 
@@ -408,7 +407,7 @@ extern "C" DECOMP_NOINLINE s32 OriginSetPresenceVisibility(u64 user, bool visibl
     {
         return OriginSDK_SetPresenceVisibility(Origin_GetInstance(), user, visible);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_SetPresenceVisibility + 7, "OriginSetPresenceVisibility");
 }
 
@@ -420,7 +419,7 @@ extern "C" DECOMP_NOINLINE s32 OriginShowBrowserUI(u32 flags, const char* url, v
     {
         return OriginSDK_ShowBrowserUI(Origin_GetInstance(), 15, flags, url, callback, pContext);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_ShowBrowserUI + 7, "OriginShowBrowserUI");
 }
 
@@ -432,7 +431,7 @@ extern "C" DECOMP_NOINLINE s32 OriginShowCheckoutUI(u64 user, const void* offers
     {
         return OriginSDK_ShowCheckoutUI(Origin_GetInstance(), user, offers, offerCount, callback, pContext);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_ShowCheckoutUI + 7, "OriginShowCheckoutUI");
 }
 
@@ -444,7 +443,7 @@ extern "C" DECOMP_NOINLINE s32 OriginShowFriendsProfileUISync(u64 user, u64 targ
     {
         return OriginSDK_ShowFriendsProfileUISync(Origin_GetInstance(), 2, user, target);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_ShowFriendsProfileUISync + 7, "OriginShowFriendsProfileUISync");
 }
 
@@ -456,7 +455,7 @@ extern "C" DECOMP_NOINLINE s32 OriginShowInviteUISync(u64 user, const u64* other
     {
         return OriginSDK_ShowInviteUISync(Origin_GetInstance(), 9, user, others, count, msg);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_ShowInviteUISync + 7, "OriginShowInviteUISync");
 }
 
@@ -468,7 +467,7 @@ extern "C" DECOMP_NOINLINE s32 OriginShutdown()
     {
         return OriginSDK_Release(Origin_GetInstance());
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_Shutdown + 7, "OriginShutdown");
 }
 
@@ -480,7 +479,7 @@ extern "C" DECOMP_NOINLINE s32 OriginSubscribePresence(u64 user, const u64* othe
     {
         return OriginSDK_SubscribePresence(Origin_GetInstance(), user, others, count);
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_SubscribePresence + 7, "OriginSubscribePresence");
 }
 
@@ -492,7 +491,7 @@ extern "C" DECOMP_NOINLINE s32 OriginUpdate()
     {
         return OriginSDK_Update(Origin_GetInstance());
     }
-    return Origin_ReportError(0xA0010000u, Origin_GetErrorString(0xA0010000u),
+    return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_Update + 7, "OriginUpdate");
 }
 
@@ -538,7 +537,7 @@ extern "C" DECOMP_NOINLINE s32 OriginSDK_GetGameInfoBuildRequest(void* self, u32
         return static_cast<s32>(0xA2000004u);
     }
     *pOutId = infoId;
-    return Origin_ReportError(0, Origin_GetErrorString(0),
+    return OriginReport_1410E8560(0, Origin_GetErrorString(0),
         kOriginSdkImplFile, g_OriginLine_GetGameInfoBuildRequest + 6, "Origin::OriginSDK::GetGameInfoBuildRequest");
 }
 
@@ -550,7 +549,7 @@ extern "C" DECOMP_NOINLINE s32 OriginSDK_GetGameInfoConvertData(
     (void)req;
     *pOutStr = pSrc->c_str();
     *pOutSize = pSrc->size;
-    return Origin_ReportError(0, Origin_GetErrorString(0),
+    return OriginReport_1410E8560(0, Origin_GetErrorString(0),
         kOriginSdkImplFile, g_OriginLine_GetGameInfoConvertData + 4, "Origin::OriginSDK::GetGameInfoConvertData");
 }
 
@@ -563,7 +562,7 @@ extern "C" DECOMP_NOINLINE s32 OriginSDK_GetSettingBuildRequest(void* self, u32*
         return static_cast<s32>(0xA2000004u);
     }
     *pOutId = settingId;
-    return Origin_ReportError(0, Origin_GetErrorString(0),
+    return OriginReport_1410E8560(0, Origin_GetErrorString(0),
         kOriginSdkImplFile, g_OriginLine_GetSettingBuildRequest + 6, "Origin::OriginSDK::GetSettingBuildRequest");
 }
 
@@ -575,7 +574,7 @@ extern "C" DECOMP_NOINLINE s32 OriginSDK_GetSettingConvertData(
     (void)req;
     *pOutStr = pSrc->c_str();
     *pOutSize = pSrc->size;
-    return Origin_ReportError(0, Origin_GetErrorString(0),
+    return OriginReport_1410E8560(0, Origin_GetErrorString(0),
         kOriginSdkImplFile, g_OriginLine_GetSettingConvertData + 4, "Origin::OriginSDK::GetSettingConvertData");
 }
 
@@ -587,7 +586,7 @@ extern "C" DECOMP_NOINLINE s32 OriginSDK_RequestAuthCodeConvertData(
     (void)req;
     *pOutStr = pSrc->c_str();
     *pOutSize = pSrc->size;
-    return Origin_ReportError(0, Origin_GetErrorString(0),
+    return OriginReport_1410E8560(0, Origin_GetErrorString(0),
         kOriginSdkImplFile, g_OriginLine_RequestAuthCodeConvertData + 4, "Origin::OriginSDK::RequestAuthCodeConvertData");
 }
 
@@ -595,6 +594,6 @@ extern "C" DECOMP_NOINLINE s32 OriginSDK_RequestAuthCodeConvertData(
 extern "C" DECOMP_NOINLINE s32 OriginSDK_SendXml(void* self, const OriginStdStringApi* pXml)
 {
     OriginSDK_SendXmlRaw(self, pXml->c_str());
-    return Origin_ReportError(0, Origin_GetErrorString(0),
+    return OriginReport_1410E8560(0, Origin_GetErrorString(0),
         kOriginSdkImplFile, g_OriginLine_SendXml + 2, "Origin::OriginSDK::SendXml");
 }

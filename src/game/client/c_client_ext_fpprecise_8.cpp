@@ -1130,6 +1130,8 @@ struct ViewRenderBeams
         Beam* (*CreateEntities)(ViewRenderBeams*, BeamInfo*);
         void* slots[5];
         Beam* (*CreateRing)(ViewRenderBeams*, BeamInfo*);
+        void* slots15[5];
+        Beam* (*CreateFollow)(ViewRenderBeams*, BeamInfo*);
     }* methods;
 };
 
@@ -1177,6 +1179,37 @@ extern "C" DECOMP_NOINLINE Beam* ViewRenderBeams_CreateLegacyEntities_14076A730(
     info.endAttachment = (end >> 12) & 0xf;
     info.modelIndex = modelIndex;
     return renderer->methods->CreateEntities(renderer, &info);
+}
+
+// @decomp va=0x14076b270 symbol=ViewRenderBeams_CreateLegacyFollow_14076B270 status=cleaned name=CViewRenderBeams::vfunc_19 subsys=client_entities
+extern "C" DECOMP_NOINLINE Beam* ViewRenderBeams_CreateLegacyFollow_14076B270(ViewRenderBeams* renderer,
+    int start, int modelIndex, int haloIndex, float haloScale, float life, float width,
+    float endWidth, float fadeLength, float r, float g, float b, float brightness)
+{
+    BeamInfo info;
+    info.segments = -1;
+    info.type = 0;
+    info.modelName = nullptr;
+    info.haloName = nullptr;
+    info.modelIndex = -1;
+    info.haloIndex = -1;
+    info.renderable = true;
+    info.flags = 0;
+    info.startEntity = GetEntity(start);
+    info.startAttachment = (start >> 12) & 0xf;
+    info.haloScale = haloScale;
+    info.life = life;
+    info.width = width;
+    info.endWidth = endWidth;
+    info.fadeLength = fadeLength;
+    info.brightness = brightness;
+    info.color.x = r;
+    info.color.y = g;
+    info.color.z = b;
+    info.modelIndex = modelIndex;
+    info.haloIndex = haloIndex;
+    info.amplitude = life;
+    return renderer->methods->CreateFollow(renderer, &info);
 }
 
 // @decomp va=0x14076b6c0 symbol=ViewRenderBeams_CreateLegacyRing_14076B6C0 status=cleaned name=CViewRenderBeams::vfunc_13 subsys=client_entities

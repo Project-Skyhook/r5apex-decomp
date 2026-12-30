@@ -31,7 +31,6 @@ struct LSXRequest : Request
     u8 result[8];
 };
 
-extern "C" s32 Origin_ReportError(u32, const char*, const char*, s32, const char*);
 extern "C" const char RequestHeader_1412A7B30[];
 
 template<class T>
@@ -53,7 +52,7 @@ static FORCEINLINE s32 DoCallback(T* self, s32 (*invoke)(Request*), const char* 
         }
         invoke(self);
     }
-    return Origin_ReportError(0, Origin_GetErrorString(0), RequestHeader_1412A7B30, 209, functionName);
+    return OriginReport_1410E8560(0, Origin_GetErrorString(0), RequestHeader_1412A7B30, 209, functionName);
 }
 
 extern "C" s32 Invoke_1410AA450(Request*);

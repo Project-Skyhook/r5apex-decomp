@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include <cstdarg>
 
 namespace vgui
@@ -399,7 +400,6 @@ extern vgui::IMaterialSystemSurface* g_pMatSysForSurface;
 extern vgui::IInputSystemSurface* g_pInputSysForSurface;
 
 extern void KeyValues_DestroySurface(vgui::KeyValues* kv);
-extern vgui::KeyValues* KeyValues_FindKeySurface(vgui::KeyValues* kv, const char* keyName, bool bCreate);
 extern vgui::TextureInfo* CWin32Surface_FindTexture(vgui::CWin32Surface* self, int id);
 extern int CMatSystemSurface_DrawColoredTextInternal(void* self, vgui::HFont font, int x, int y, int r, int g, int b, int a, int unk, float unk2, const char* fmt, va_list args);
 extern void CMatSystemSurface_CursorCallback();
@@ -414,7 +414,7 @@ extern "C" DECOMP_NOINLINE s32 CSurfaceDragDropTarget_Drop(vgui::CSurfaceDragDro
     *pdwEffect = 0;
     if (self->m_pDragData && reinterpret_cast<vgui::IVGuiDragDrop*>(g_VGuiDragDrop)->IsRunning())
     {
-        vgui::KeyValues* acceptKey = KeyValues_FindKeySurface(self->m_pDragData, "AcceptPanel", false);
+        vgui::KeyValues* acceptKey = KeyValueTree::FindKey<vgui::KeyValues>(self->m_pDragData, "AcceptPanel", false);
         if (acceptKey && acceptKey->m_iDataType == 4)
         {
             void* acceptPanel = acceptKey->m_pValue;

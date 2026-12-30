@@ -1,6 +1,7 @@
 // Source Engine Tier1: ConVar / ConCommand, CVarQuery, CUtlConversion, CExpressionEvaluator, and KeyValues
 
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include "tier0/sized_delete.h"
 
 // ============================================================================
@@ -65,7 +66,6 @@ extern ICvar*                   g_pCVar;
 extern IConCommandBaseAccessor* s_pAccessor;
 extern int                      s_nDLLIdentifier;
 extern void                     CvarQuery_GlobalChangeCallback();
-extern KeyValues*               KeyValues_FindKey(KeyValues* self, const char* keyName, bool bCreate);
 extern void                     KeyValues_SetStringValue(KeyValues* self, const char* value);
 extern void                     UtlBuffer_Put(CUtlBuffer* self, const void* pMem, size_t size);
 }
@@ -254,7 +254,7 @@ extern "C" DECOMP_NOINLINE void KeyValues_InternalWrite(
 // @decomp va=0x1404750c0 symbol=KeyValues_SetString status=cleaned name=KeyValues::SetString subsys=engine_core
 extern "C" DECOMP_NOINLINE void KeyValues_SetString(KeyValues* self, const char* keyName, const char* value)
 {
-    KeyValues* dat = KeyValues_FindKey(self, keyName, true);
+    KeyValues* dat = KeyValueTree::FindKey<KeyValues>(self, keyName, true);
     if (dat)
     {
         KeyValues_SetStringValue(dat, value);

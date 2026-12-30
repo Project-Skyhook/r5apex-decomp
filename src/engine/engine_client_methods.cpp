@@ -1,6 +1,7 @@
 // Source Engine: CEngineClient, CClientState, CEngine, and CEngineVGui methods
 
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
 #include <cstring>
@@ -573,7 +574,6 @@ extern void            OriginShowFriendsProfileUISync(void* pClient, void* pUser
 extern bool            Origin_IsReady();
 extern void            Origin_InitStep1();
 extern void            EbisuSDK_Tier0_Init();
-extern void*           KeyValues_FindKey(void* kv, const char* name, bool bCreate);
 extern int             OriginShowCheckoutUI(void* pClient, const char** ppProducts, int count, int flags, void* pCb);
 extern void            Origin_LogError(const char* fmt, const char* fnName, int errCode);
 extern void            Party_CancelSearch();
@@ -1031,7 +1031,7 @@ extern "C" DECOMP_NOINLINE void* CEngineClient_vfunc_96(void* /*self*/, const ch
 {
     if (!keyName || !keyName[0])
         return nullptr;
-    void* kv = KeyValues_FindKey(g_pKeyValuesRoot, keyName, false);
+    void* kv = KeyValueTree::FindKey(g_pKeyValuesRoot, keyName, false);
     if (!kv)
         return nullptr;
     EngineItemRef* p = Engine_GetItemRefA2(kv, bFlag);

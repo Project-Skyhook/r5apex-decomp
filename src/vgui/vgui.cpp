@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 
 namespace vgui
 {
@@ -135,7 +136,6 @@ extern u8 g_KeyValuesSystemVGui[];
 extern void CVGui_DispatchMessages(vgui::CVGui* self);
 extern int V_snprintf_vgui(char* dest, int destLen, const char* fmt, ...);
 extern void KeyValues_Destroy(vgui::KeyValues* kv);
-extern vgui::KeyValues* KeyValues_FindKey(vgui::KeyValues* kv, const char* name, bool bCreate);
 extern char* strstr(const char* str, const char* substr);
 
 __declspec(dllimport) void* __stdcall ShellExecuteA(void* hwnd, const char* op, const char* file, const char* params, const char* dir, int nShowCmd);
@@ -290,7 +290,7 @@ extern "C" DECOMP_NOINLINE vgui::KeyValues* CSystem_GetUserConfigFileData(vgui::
         dialogName = buf;
         kv = self->m_pUserConfigData;
     }
-    return KeyValues_FindKey(kv, dialogName, true);
+    return KeyValueTree::FindKey<vgui::KeyValues>(kv, dialogName, true);
 }
 
 // @decomp va=0x140512a50 symbol=CSystem_GetCurrentTimeAndDate status=cleaned name=CSystem::GetCurrentTimeAndDate subsys=vgui_and_input

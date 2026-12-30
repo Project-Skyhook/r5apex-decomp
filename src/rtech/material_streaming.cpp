@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 
 #include <cstring>
 
@@ -467,7 +468,6 @@ extern "C" void CInputSystem_ClearAnalog(void* self, int32 first, int32 last);
 extern "C" void CInputSystem_ResetMouse(void* self, int32 a);
 extern "C" int32 crt_ftell(void* f);
 extern "C" void UtlBuf64_Grow(void* buf, int64 delta);
-extern "C" void* KeyValues_FindKey_fs(void* kv, const char* name, bool bCreate);
 extern "C" void Material_ApplyPatchKV(void* mat, void* kv, bool bReplace);
 extern "C" void SearchPathVec_EnsureGrow(void* vec, int32 delta);
 extern "C" void SearchPathEntry_Construct(void* elem);
@@ -676,8 +676,8 @@ extern "C" DECOMP_NOINLINE DisplayAspectInfo* CMaterialSystem_GetDisplayAspect(v
 // @decomp va=0x1403af780 symbol=Material_ApplyKeyValuesPatch status=cleaned name=Material_ApplyKeyValuesPatch subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Material_ApplyKeyValuesPatch(void* mat, void* kv)
 {
-    void* pInsert = KeyValues_FindKey_fs(kv, "insert", false);
-    void* pReplace = KeyValues_FindKey_fs(kv, "replace", false);
+    void* pInsert = KeyValueTree::FindKey(kv, "insert", false);
+    void* pReplace = KeyValueTree::FindKey(kv, "replace", false);
     if (pInsert)
         Material_ApplyPatchKV(mat, pInsert, false);
     if (pReplace)

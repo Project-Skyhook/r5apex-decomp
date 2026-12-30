@@ -1,6 +1,7 @@
 // Physics, collision, qhull, VTF, cvar, and surface operations.
 
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include "tier0/print_stream.h"
 #include <string.h>
 #include <stdarg.h>
@@ -2628,7 +2629,6 @@ struct B6_Obj553930
 
 extern "C" {
 extern B6_IMemAlloc* g_pB6MemAlloc;
-B6_IMemAlloc* B6_CreateGlobalMemAlloc();
 }
 
 static __forceinline B6_IMemAlloc* B6_GetMemAlloc()
@@ -2636,7 +2636,7 @@ static __forceinline B6_IMemAlloc* B6_GetMemAlloc()
     B6_IMemAlloc* p = g_pB6MemAlloc;
     if (!p)
     {
-        p = B6_CreateGlobalMemAlloc();
+        p = MemAlloc_CreateAs<B6_IMemAlloc>();
         g_pB6MemAlloc = p;
     }
     return p;

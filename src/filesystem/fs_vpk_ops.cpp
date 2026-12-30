@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise
 // Source Engine filesystem: VPK/controller slot initialization, KeyValues copy, material refcount, and QueryInterface helpers.
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include <string.h>
 #include <intrin.h>
 #include <stdarg.h>
@@ -149,7 +150,6 @@ struct KVNode_Vpk
 };
 extern "C" uint8 g_KVSystem_VpkRaw[16];
 extern "C" const char* KV_GetString_Vpk(KVNode_Vpk* kv, const char* key, const char* defVal);
-extern "C" KVNode_Vpk* KV_FindKey_Vpk(KVNode_Vpk* kv, const char* key, bool bCreate);
 extern "C" void        KV_SetString_Vpk(KVNode_Vpk* kv, const char* val);
 
 // @decomp va=0x140365f70 symbol=KV_CopySubkeyStrings status=cleaned name=KV_CopySubkeyStrings subsys=files_and_rpak
@@ -162,7 +162,7 @@ extern "C" DECOMP_NOINLINE void KV_CopySubkeyStrings(KVNode_Vpk* src, KVNode_Vpk
         int32 sym = ((int32)sub->wSymHigh2A << 8) | sub->bSymLow03;
         const char* name = ((IKeyValuesSystem_Vpk*)g_KVSystem_VpkRaw)->GetStringForSymbol20(sym);
         const char* val = KV_GetString_Vpk(sub, nullptr, "");
-        KVNode_Vpk* out = KV_FindKey_Vpk(dst, name, true);
+        KVNode_Vpk* out = KeyValueTree::FindKey<KVNode_Vpk>(dst, name, true);
         if (out)
             KV_SetString_Vpk(out, val);
     }

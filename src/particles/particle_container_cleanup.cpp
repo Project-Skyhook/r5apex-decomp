@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include "vscript/script_diagnostics.h"
 #include "tier0/sized_delete.h"
 #include <intrin.h>
@@ -885,7 +886,6 @@ extern "C" void StrMapLookupNX1(void* pMap, u16* pOut, const char* pszKey);
 extern "C" void GrowArrNX1(void* pArr, s32 nCur, s32 nAdd);
 extern "C" void* LookupTableNX1(void* pCtx, const void* pKey, void* pTable);
 extern "C" void ErrorNX1(const char* fmt, ...);
-extern "C" void* GetMemAllocNX1();
 extern "C" u16 FindBucketKeyNX1(void* pTbl);
 extern "C" void* PoolAllocNX1(void* pPool, u32 nBytes);
 extern "C" void* MemSetNX1(void* dst, s32 val, size_t n);
@@ -1219,7 +1219,7 @@ __forceinline void* GetAllocNX1()
     void* p = g_pMemAllocNX1;
     if (!p)
     {
-        p = GetMemAllocNX1();
+        p = MemAlloc_CreateAs<void>();
         g_pMemAllocNX1 = p;
     }
     return p;

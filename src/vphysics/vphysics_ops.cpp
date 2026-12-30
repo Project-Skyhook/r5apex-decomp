@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include "vscript/script_diagnostics.h"
 #include "tier0/print_stream.h"
 #include <stddef.h>
@@ -712,7 +713,6 @@ struct IVP_Hash {
 };
 
 extern "C" {
-IMemAlloc* __fastcall CreateGlobalMemAlloc_140462930_w3kivp2();
 extern u32 g_crc32_table_141315020_w3kivp2[256];
 extern IMemAlloc* g_pMemAlloc_14d40b538_w3kivp2;
 }
@@ -737,7 +737,7 @@ extern "C" DECOMP_NOINLINE void IVP_Hash_add_elem_w3k(IVP_Hash* self, const u8* 
     u32 allocSize = static_cast<u32>(self->size_key + 0x18);
     IMemAlloc* a = g_pMemAlloc_14d40b538_w3kivp2;
     if (!a) {
-        a = CreateGlobalMemAlloc_140462930_w3kivp2();
+        a = MemAlloc_CreateAs<IMemAlloc>();
         g_pMemAlloc_14d40b538_w3kivp2 = a;
     }
     IVP_HashEntry* entry = static_cast<IVP_HashEntry*>(
@@ -966,7 +966,6 @@ s32 __fastcall qh_setindex_140584080_w3kqh2(setT* set, void* elem);
 void* __fastcall qh_setdel_140583F90_w3kqh2(setT* set, void* elem);
 void __fastcall qh_setlarger_1405840D0_w3kqh2(setT** setp);
 void __fastcall IVP_VHash_add_elem_14058A570_w3kqh2(IVP_VHash* self, void* elem, u32 hash);
-IMemAlloc* __fastcall CreateGlobalMemAlloc_140462930_w3kqh2();
 
 extern void* g_qh_fout_14d4114a8_w3kqh2;
 extern s32 g_qh_IStracing_14d410b54_w3kqh2;
@@ -1056,7 +1055,7 @@ extern "C" DECOMP_NOINLINE void IVP_VHash_rehash_w3k(IVP_VHash* self, s32 new_si
     s32 byte_size = new_size * static_cast<s32>(sizeof(IVP_VHashElem));
     IMemAlloc* a = g_pMemAlloc_14d40b538_w3kqh2;
     if (!a) {
-        a = CreateGlobalMemAlloc_140462930_w3kqh2();
+        a = MemAlloc_CreateAs<IMemAlloc>();
         g_pMemAlloc_14d40b538_w3kqh2 = a;
     }
     IVP_VHashElem* new_elems = static_cast<IVP_VHashElem*>(
@@ -1075,7 +1074,7 @@ extern "C" DECOMP_NOINLINE void IVP_VHash_rehash_w3k(IVP_VHash* self, s32 new_si
     if (!(self->nelems & 0xFF000000) && old_elems) {
         IMemAlloc* fa = g_pMemAlloc_14d40b538_w3kqh2;
         if (!fa) {
-            fa = CreateGlobalMemAlloc_140462930_w3kqh2();
+            fa = MemAlloc_CreateAs<IMemAlloc>();
             g_pMemAlloc_14d40b538_w3kqh2 = fa;
         }
         reinterpret_cast<void(__fastcall*)(IMemAlloc*, void*)>(fa->vtbl[5])(fa, old_elems);
@@ -1219,7 +1218,6 @@ namespace ag_u11 {
 
 extern "C" {
     void* g_pMemAlloc;              // 0x14d40b538
-    void* MemAlloc_Init_p_s4i();    // 0x140462930
 }
 
 struct IMemAllocVtbl_p_s4i
@@ -1301,7 +1299,7 @@ extern "C" DECOMP_NOINLINE void CProcessPipeRead_Read(CProcessPipeReadObj_s4i* s
                 IMemAllocObj_p_s4i* ma = (IMemAllocObj_p_s4i*)g_pMemAlloc;
                 if (!ma)
                 {
-                    ma = (IMemAllocObj_p_s4i*)MemAlloc_Init_p_s4i();
+                    ma = (IMemAllocObj_p_s4i*)MemAlloc_CreateAs<void>();
                     g_pMemAlloc = ma;
                 }
                 ma->vtbl->Free(ma, tmp.mem);

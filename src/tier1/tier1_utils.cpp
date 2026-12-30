@@ -2,6 +2,7 @@
 // CUtlString, CUtlSymbol, ConVar & CvarQuery
 
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include "tier0/sized_delete.h"
 
 // ============================================================================
@@ -88,7 +89,6 @@ extern void* g_ICvarQueryVtable;
 extern u8    g_KeyValuesSystem[64];
 extern void* g_pUtlSymbolTable;
 
-extern KeyValues_t* KeyValues_FindKey(KeyValues_t* self, const char* keyName, bool bCreate);
 extern void         KeyValues_RemoveEverything(KeyValues_t* self);
 extern KeyValues_t* KeyValues_MakeCopy(const KeyValues_t* self);
 extern void         UtlSymbolTable_EnsureInit();
@@ -230,7 +230,7 @@ extern "C" DECOMP_NOINLINE void KeyValues_SetName(KeyValues_t* self, const char*
 // @decomp va=0x140475210 symbol=KeyValues_SetInt status=cleaned name=KeyValues::SetInt subsys=engine_core
 extern "C" DECOMP_NOINLINE void KeyValues_SetInt(KeyValues_t* self, const char* keyName, int value)
 {
-    KeyValues_t* pKey = KeyValues_FindKey(self, keyName, true);
+    KeyValues_t* pKey = KeyValueTree::FindKey<KeyValues_t>(self, keyName, true);
     if (pKey)
     {
         pKey->m_iValue = value;
@@ -241,7 +241,7 @@ extern "C" DECOMP_NOINLINE void KeyValues_SetInt(KeyValues_t* self, const char* 
 // @decomp va=0x1404748f0 symbol=KeyValues_GetInt status=cleaned name=KeyValues::GetInt subsys=engine_core
 extern "C" DECOMP_NOINLINE int KeyValues_GetInt(KeyValues_t* self, const char* keyName, int defaultValue)
 {
-    KeyValues_t* dat = KeyValues_FindKey(self, keyName, false);
+    KeyValues_t* dat = KeyValueTree::FindKey<KeyValues_t>(self, keyName, false);
     if (dat)
     {
         switch (dat->m_iDataType)

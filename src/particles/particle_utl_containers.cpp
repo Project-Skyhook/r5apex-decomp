@@ -1,10 +1,10 @@
 // Particle memory pool, linked list, red-black tree, and CUtlVector helpers.
 
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include <string.h>
 #include <intrin.h>
 
-extern "C" void* CreateGlobalMemAlloc();
 
 // --- particles_clones ---
 namespace detail_particles_clones
@@ -138,7 +138,6 @@ struct LinkedAlloc_IMemAlloc_W11
 };
 
 extern LinkedAlloc_IMemAlloc_W11* g_pMemAlloc_W11L;
-extern "C" LinkedAlloc_IMemAlloc_W11* CreateGlobalMemAlloc_W11L(void);
 
 struct LinkedAlloc_Iter_W11
 {
@@ -223,14 +222,14 @@ static __forceinline void LinkedAlloc_Grow_W11(LinkedAlloc_List_W11<Elem>* self)
     if (self->m_pMemory)
     {
         if (!g_pMemAlloc_W11L)
-            g_pMemAlloc_W11L = CreateGlobalMemAlloc_W11L();
+            g_pMemAlloc_W11L = MemAlloc_CreateAs<LinkedAlloc_IMemAlloc_W11>();
         self->m_pMemory = (Elem*)g_pMemAlloc_W11L->Realloc(self->m_pMemory, (size_t)self->m_nAllocationCount * sizeof(Elem));
     }
     else
     {
         size_t bytes = nNewAlloc * sizeof(Elem);
         if (!g_pMemAlloc_W11L)
-            g_pMemAlloc_W11L = CreateGlobalMemAlloc_W11L();
+            g_pMemAlloc_W11L = MemAlloc_CreateAs<LinkedAlloc_IMemAlloc_W11>();
         self->m_pMemory = (Elem*)g_pMemAlloc_W11L->Alloc(bytes);
     }
 }
@@ -291,7 +290,7 @@ static LinkedAlloc_IMemAlloc_W11* g_pMemAlloc_VecW11;
 static FORCEINLINE LinkedAlloc_IMemAlloc_W11* GetMemAlloc_VecW11()
 {
     if (!g_pMemAlloc_VecW11)
-        g_pMemAlloc_VecW11 = CreateGlobalMemAlloc_W11L();
+        g_pMemAlloc_VecW11 = MemAlloc_CreateAs<LinkedAlloc_IMemAlloc_W11>();
     return g_pMemAlloc_VecW11;
 }
 

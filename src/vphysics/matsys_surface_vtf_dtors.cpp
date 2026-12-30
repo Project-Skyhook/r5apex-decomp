@@ -1,6 +1,7 @@
 // Material system surface state/text helpers and VTF texture reset/destruction.
 
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include <string.h>
 #include <malloc.h>
 
@@ -18,7 +19,6 @@ struct IMemAllocW10
 };
 
 extern "C" IMemAllocW10* g_pMemAllocW10;
-extern "C" IMemAllocW10* CreateGlobalMemAllocW10();
 
 struct CVTFTextureW10
 {
@@ -100,7 +100,7 @@ struct CVTFTextureW10
         if (pLow)
         {
             if (!g_pMemAllocW10)
-                g_pMemAllocW10 = CreateGlobalMemAllocW10();
+                g_pMemAllocW10 = MemAlloc_CreateAs<IMemAllocW10>();
             g_pMemAllocW10->Free(pLow);
             m_pLowResData = nullptr;
         }

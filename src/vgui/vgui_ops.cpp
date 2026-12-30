@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include "tier1/utl_tree_clear.h"
 #include "vgui/panel_lookup.h"
 #include "tier1/stricmp.h"
@@ -1931,7 +1932,6 @@ extern "C" {
     void* g_KVSystem_vc;
 
     void SecList_Base141_vc(void* self, bool flag);
-    void* KV_FindKey_vc(void* kv, const char* name, bool create);
     void KV_SetString_vc(void* kv, const char* val);
     void KV_Dtor_vc(void* kv);
     void TreeNodeText_Base134_vc(void* self);
@@ -2118,7 +2118,7 @@ extern "C" DECOMP_NOINLINE void CHFontProperty__GetData_vc(void* self, void* pan
     }
     const char* fontKey = desc->GetStr(panel);
     const char* fontName = reinterpret_cast<GetFontNameFn>((*reinterpret_cast<void***>(scheme))[0x20 / 8])(scheme, fontKey);
-    void* sub = KV_FindKey_vc(kv, desc->m_pszName, true);
+    void* sub = KeyValueTree::FindKey(kv, desc->m_pszName, true);
     if (sub) {
         KV_SetString_vc(sub, fontName);
     }

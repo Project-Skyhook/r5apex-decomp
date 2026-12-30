@@ -6,6 +6,7 @@ struct WeaponInventory
 {
     byte pad[8];
     u32 handles[9];
+    u32 secondaryHandles[6];
 };
 
 struct WeaponInfo
@@ -17,7 +18,7 @@ struct WeaponInfo
 struct Weapon
 {
     byte pad[0x1238];
-    bool canSelect;
+    s8 canSelect;
     byte pad1239[0x15a8 - 0x1239];
     WeaponInfo* info;
     byte pad15b0[0x2750 - 0x15b0];
@@ -30,14 +31,23 @@ struct Character
     {
         void* pad[0x2e8 / 8];
         bool (*IsPlayer)(Character*);
-        void* pad2f0[(0xa58 - 0x2f0) / 8];
+        void* pad2f0[(0xa40 - 0x2f0) / 8];
+        void (*SetSlot)(Character*, int, Weapon*);
+        void* padA48[2];
         WeaponInventory* (*GetInventory)(Character*);
+        void* padA60[(0xb68 - 0xa60) / 8];
+        void (*ClearPending)(Character*, s8*);
     }* methods;
-    byte pad[0x1690 - 8];
-    u32 handles[9];
-    byte pad16b4[0x16ec - 0x16b4];
+    byte pad[0x1688 - 8];
+    WeaponInventory inventory;
+    u32 current[4];
+    u32 previous[4];
     s8 activeSlots[2];
+    s8 pendingSlots[2];
 };
+
+static_assert(offsetof(Character, inventory) == 0x1688, "Weapon inventory offset");
+static_assert(offsetof(Character, pendingSlots) == 0x16ee, "Pending weapon slots");
 
 static FORCEINLINE Weapon* ResolveWeapon(const u32& ref)
 {
@@ -50,6 +60,7 @@ static FORCEINLINE Weapon* ResolveWeapon(const u32& ref)
     return nullptr;
 }
 
+extern "C" bool HandleList_Contains_140B51F80(WeaponInventory*, Weapon*);
 extern "C" bool IsSelected_140B52D20(WeaponInventory*, Weapon*);
 }
 
@@ -62,7 +73,7 @@ extern "C" DECOMP_NOINLINE Weapon* CombatChar_GetActiveWeapon_140B537C0(Characte
         const s8 index = player->activeSlots[slot];
         if (index != -1 && u8(index) < 9)
         {
-            auto weapon = ResolveWeapon(player->handles[index]);
+            auto weapon = ResolveWeapon(player->inventory.handles[index]);
             _ReadBarrier();
             if (weapon && weapon->canSelect)
                 return weapon;
@@ -87,4 +98,38 @@ extern "C" DECOMP_NOINLINE Weapon* CombatChar_GetActiveWeapon_140B537C0(Characte
         }
     }
     return best;
+}
+
+// @decomp va=0x140b539d0 symbol=CombatChar_RestoreWeaponSlot status=cleaned name=CombatChar_RestoreWeaponSlot subsys=particles
+extern "C" void CombatChar_RestoreWeaponSlot(Character* self, int slot)
+{
+    if (u32(slot) < 2)
+    {
+        Weapon* weapon = CombatChar_GetActiveWeapon_140B537C0(self, slot);
+        if (!weapon)
+        {
+            weapon = ResolveWeapon(self->previous[slot]);
+            if (!weapon || !weapon->canSelect || ResolveWeapon(self->current[slot]) == weapon)
+                goto empty;
+        }
+        if (!HandleList_Contains_140B51F80(&self->inventory, weapon) ||
+            IsSelected_140B52D20(&self->inventory, weapon))
+            goto empty;
+        self->methods->SetSlot(self, slot, weapon);
+        goto clearPending;
+    }
+
+empty:
+    self->methods->SetSlot(self, slot, nullptr);
+
+clearPending:
+    // The caller supplies a valid pending slot for the final notification.
+    auto* base = &self->pendingSlots;
+    s8* pending = &(*base)[slot];
+    if (*pending != -1)
+    {
+        auto* owner = reinterpret_cast<Character*>(reinterpret_cast<byte*>(base) - offsetof(Character, pendingSlots));
+        owner->methods->ClearPending(owner, pending);
+        *pending = -1;
+    }
 }

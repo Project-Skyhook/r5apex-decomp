@@ -4,6 +4,7 @@
 
 #include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 
 // ---------------------------------------------------------------------------
 // Damage and grenade indicator script function registrations
@@ -210,7 +211,6 @@ namespace CockpitLightsScriptDesc {
 extern "C"
 {
     extern IMemAlloc* g_pMemAlloc_cl;
-    IMemAlloc* CreateGlobalMemAlloc_cl(void);
     void Adapter_SetScreenLightColor(void);
     void Adapter_SetScreenLightPosition(void);
     void Adapter_SetCockpitSelfIllumScale(void);
@@ -260,7 +260,7 @@ static FORCEINLINE void GrowFuncVec(ScriptFuncVec* vec, int num)
     if (vec->m_pMemory)
     {
         if (!g_pMemAlloc_cl)
-            g_pMemAlloc_cl = CreateGlobalMemAlloc_cl();
+            g_pMemAlloc_cl = MemAlloc_CreateAs<IMemAlloc>();
         vec->m_pMemory = (ScriptFuncBinding*)g_pMemAlloc_cl->Realloc(
             vec->m_pMemory, (size_t)vec->m_nAllocationCount * sizeof(ScriptFuncBinding));
     }
@@ -268,7 +268,7 @@ static FORCEINLINE void GrowFuncVec(ScriptFuncVec* vec, int num)
     {
         size_t bytes = (size_t)nNewAlloc * sizeof(ScriptFuncBinding);
         if (!g_pMemAlloc_cl)
-            g_pMemAlloc_cl = CreateGlobalMemAlloc_cl();
+            g_pMemAlloc_cl = MemAlloc_CreateAs<IMemAlloc>();
         vec->m_pMemory = (ScriptFuncBinding*)g_pMemAlloc_cl->Alloc(bytes);
     }
 }

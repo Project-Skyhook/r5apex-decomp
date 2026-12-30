@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise
 // Source Engine networksystem: net stream init, Stryder stitch request, adjustor thunks, and sequence lookups.
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include <string.h>
 #include <intrin.h>
 #include <stdarg.h>
@@ -98,7 +99,6 @@ extern "C" void*  g_pStryderKVNet3;
 extern "C" uint64 g_nStryderIdNet3;
 extern "C" uint32 g_nCvarBuildFlagsNet3;
 extern "C" ConVarStr58Net3* g_pCvarBuildNet3;
-extern "C" KVValNet3*  Net3_KVFindKey(void* kv, const char* name, bool bCreate);
 extern "C" int32       Net3_Atoi(const char* s);
 extern "C" int32       Net3_Wtoi(const uint16* s);
 extern "C" void        Net3_BufPrintf(NetJsonBuf3* buf, const char* fmt, ...);
@@ -113,7 +113,7 @@ extern "C" DECOMP_NOINLINE void Stryder_StitchRequest(NetJsonBuf3* buf)
     int32 val;
     if (g_pStryderKVNet3)
     {
-        KVValNet3* kv = Net3_KVFindKey(g_pStryderKVNet3, "versionNum", false);
+        KVValNet3* kv = KeyValueTree::FindKey<KVValNet3>(g_pStryderKVNet3, "versionNum", false);
         if (kv)
         {
             switch (kv->m_nType28)

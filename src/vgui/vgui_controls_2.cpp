@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include "tier0/sized_delete.h"
 #include <math.h>
 #include <string.h>
@@ -1247,7 +1248,6 @@ extern void BuildModeDialog_BaseCloseVgui(void* self);
 extern void MenuItem_BaseKillFocusVgui(void* self);
 extern void* Win32Surface_FindFontVgui(void* self, u64 font);
 extern char* Vgui_strncpy(char* dst, const char* src, s64 count);
-extern KeyValuesFloatVgui* KeyValues_FindKeyVgui(void* kv, const char* key, bool bCreate);
 extern void KeyValues_SetStringVgui(void* kv, const char* val);
 extern const char* KeyValues_GetStringVgui(void* kv, const char* key, const char* defVal);
 extern int KeyValues_GetIntVgui(void* kv, const char* key, int defVal);
@@ -1558,7 +1558,7 @@ void AnimatingImagePanel_GetSettingsVgui(u8* self, void* kv)
     const char* pImg = *(const char**)(self + 0x2a8);
     if (pImg)
     {
-        void* pKey = KeyValues_FindKeyVgui(kv, "image", true);
+        void* pKey = KeyValueTree::FindKey<KeyValuesFloatVgui>(kv, "image", true);
         if (pKey)
         {
             KeyValues_SetStringVgui(pKey, pImg);
@@ -1581,7 +1581,7 @@ void URLLabel_GetSettingsVgui(u8* self, void* kv)
     const char* pUrl = *(const char**)(self + 0x320);
     if (pUrl)
     {
-        void* pKey = KeyValues_FindKeyVgui(kv, "URLText", true);
+        void* pKey = KeyValueTree::FindKey<KeyValuesFloatVgui>(kv, "URLText", true);
         if (pKey)
         {
             KeyValues_SetStringVgui(pKey, pUrl);
@@ -1593,7 +1593,7 @@ void URLLabel_GetSettingsVgui(u8* self, void* kv)
 void EditablePanel_SetDialogVariableFloatVgui(void* self, const char* varName, float value)
 {
     void* pVars = EditablePanel_GetDialogVarsVgui(self);
-    KeyValuesFloatVgui* pKey = KeyValues_FindKeyVgui(pVars, varName, true);
+    KeyValuesFloatVgui* pKey = KeyValueTree::FindKey<KeyValuesFloatVgui>(pVars, varName, true);
     if (pKey)
     {
         pKey->m_flValue = value;

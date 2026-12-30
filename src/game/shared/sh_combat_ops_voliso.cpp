@@ -2,6 +2,7 @@
 // Weapon entity factory helper.
 #include <intrin.h>
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 
 namespace WeaponFactoryW3J {
 
@@ -22,14 +23,13 @@ struct Entity {
 extern "C" {
 extern Allocator* g_pMemAlloc_w3jwf;
 extern Entity::Methods g_methods_14159D1D8_w3jwf;
-Allocator* CreateGlobalMemAlloc_140462930_w3jwf();
 void* FactoryMemset_14119FFD0_w3jwf(void*, int, size_t);
 Entity* ConstructEntity_140CE3770_w3jwf(void*, bool);
 }
 
 static FORCEINLINE void* Allocate(size_t size) {
     if (!g_pMemAlloc_w3jwf)
-        g_pMemAlloc_w3jwf = CreateGlobalMemAlloc_140462930_w3jwf();
+        g_pMemAlloc_w3jwf = MemAlloc_CreateAs<Allocator>();
     void* storage = g_pMemAlloc_w3jwf->Allocate(size);
     FactoryMemset_14119FFD0_w3jwf(storage, 0, size);
     return storage;

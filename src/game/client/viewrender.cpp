@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
 
@@ -382,7 +383,6 @@ void* Panel_GetBaseAnimMap();
 void* Panel_FindOrAddAnimMap(void* pBase, const char* pszClassName);
 void* KeyValues_FindKeyView(void* pKV, const char* pszKeyName, bool bCreate);
 void BitmapImage_DoPaint(BitmapImageView* self, void* pPanel, float flYaw, float flAlphaModulate);
-IMemAllocView* CreateGlobalMemAllocView();
 void* CFPSPanel_Construct(void* pMem, void* pParent);
 void CViewEffects_PerformFade(CViewEffectsView* self);
 void CViewRender_ApplyViewData(CViewRenderState* self, void* pViewData);
@@ -707,7 +707,7 @@ extern "C" DECOMP_NOINLINE void CFPS_Create(CFPSView* self, void* pParent)
     IMemAllocView* pAlloc = g_pMemAllocView;
     if (!pAlloc)
     {
-        pAlloc = CreateGlobalMemAllocView();
+        pAlloc = MemAlloc_CreateAs<IMemAllocView>();
         g_pMemAllocView = pAlloc;
     }
     void* pMem = pAlloc->Alloc(0x468);

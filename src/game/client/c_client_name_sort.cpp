@@ -54,3 +54,28 @@ extern "C" DECOMP_NOINLINE bool ParseClientBoolean_1408E4940(const char* text, b
     }
     return false;
 }
+
+namespace
+{
+struct NameRecord { const char* name; u64 data[2]; };
+
+FORCEINLINE void Swap(NameRecord* left, NameRecord* right)
+{
+    NameRecord temp = *left;
+    *left = *right;
+    *right = temp;
+}
+}
+
+// @decomp va=0x140714480 symbol=SortNameRecords_140714480 status=cleaned name=SortNameRecords subsys=client_entities
+extern "C" DECOMP_NOINLINE void SortNameRecords_140714480(NameRecord* a, NameRecord* b, NameRecord* c)
+{
+    if (Compare_140466D30(b->name, a->name) < 0)
+        Swap(b, a);
+    if (Compare_140466D30(c->name, b->name) < 0)
+    {
+        Swap(c, b);
+        if (Compare_140466D30(b->name, a->name) < 0)
+            Swap(b, a);
+    }
+}

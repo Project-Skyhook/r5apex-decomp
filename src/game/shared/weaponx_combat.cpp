@@ -1,6 +1,7 @@
 // Shared weapon combat, menu settings, particle operator factories, and physics geometry utilities.
 
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include "mathlib/vector.h"
 
 struct CTriangleEdges
@@ -210,7 +211,6 @@ extern "C" void* g_vtable_ParticleOp_5[];
 extern "C" void* g_vtable_RayGeom[];
 
 extern "C" void BasePanel_ApplySettings(void* self, KeyValues_Menu* inResourceData);
-extern "C" KeyValues_Menu* KeyValues_FindKey(KeyValues_Menu* kv, const char* keyName, bool bCreate);
 extern "C" s32 Crt_Atoi(const char* s);
 extern "C" s32 Crt_Wtoi(const wchar_t* s);
 extern "C" IMemAlloc_Combat* CreateGlobalMemAlloc();
@@ -242,7 +242,7 @@ extern "C" DECOMP_NOINLINE void computeEdges(CTriangleEdges* tri)
 
 static FORCEINLINE s32 KeyValues_ReadIntInline(KeyValues_Menu* kv, const char* keyName)
 {
-    KeyValues_Menu* dat = KeyValues_FindKey(kv, keyName, false);
+    KeyValues_Menu* dat = KeyValueTree::FindKey<KeyValues_Menu>(kv, keyName, false);
     if (dat)
     {
         switch (dat->m_iDataType)

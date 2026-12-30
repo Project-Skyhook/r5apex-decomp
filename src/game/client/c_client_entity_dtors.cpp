@@ -1,5 +1,6 @@
 // Client entity, HUD panel, and Squirrel table destructors and cleanup helpers.
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include "tier0/sized_delete.h"
 #include <string.h>
 
@@ -905,12 +906,11 @@ struct FF_IMemAlloc
 };
 
 extern FF_IMemAlloc* g_pFFMemAlloc;
-extern "C" FF_IMemAlloc* FF_CreateGlobalMemAlloc(void);
 
 static __forceinline void FF_FreeDirect(void* pMem)
 {
     if (!g_pFFMemAlloc)
-        g_pFFMemAlloc = FF_CreateGlobalMemAlloc();
+        g_pFFMemAlloc = MemAlloc_CreateAs<FF_IMemAlloc>();
     g_pFFMemAlloc->Free(pMem);
 }
 
@@ -924,7 +924,7 @@ static __forceinline void FF_PurgeMemory(void** ppMem, s64* pAllocCnt, s64 growS
             FF_IMemAlloc* a = g_pFFMemAlloc;
             if (!a)
             {
-                a = FF_CreateGlobalMemAlloc();
+                a = MemAlloc_CreateAs<FF_IMemAlloc>();
                 p = *ppMem;
                 g_pFFMemAlloc = a;
             }
@@ -1073,7 +1073,6 @@ struct MP_IMemAlloc
 };
 
 extern MP_IMemAlloc* g_pMPMemAlloc;
-extern "C" MP_IMemAlloc* MP_CreateGlobalMemAlloc(void);
 
 static __forceinline void MP_PurgeMemory(void** ppMem, s64* pAllocCnt, s64 growSize)
 {
@@ -1085,7 +1084,7 @@ static __forceinline void MP_PurgeMemory(void** ppMem, s64* pAllocCnt, s64 growS
             MP_IMemAlloc* a = g_pMPMemAlloc;
             if (!a)
             {
-                a = MP_CreateGlobalMemAlloc();
+                a = MemAlloc_CreateAs<MP_IMemAlloc>();
                 p = *ppMem;
                 g_pMPMemAlloc = a;
             }

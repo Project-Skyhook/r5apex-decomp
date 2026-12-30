@@ -1,3 +1,4 @@
+#include "tier0/memalloc_init.h"
 // @decomp-flags /fp:precise
 // Shared entity, movement, collision, and physics helper virtual methods.
 
@@ -1089,7 +1090,6 @@ u64 strlen(const char* s);
 bool BufWriter_FlushSh4(void* self, const char* pData, u32 nLen);
 void* memmove(void* dst, const void* src, u64 n);
 s32 V_stricmpSh4(const char* a, const char* b);
-IMemAllocSh4* CreateMemAllocSh4();
 void dxSpace_CtorSh4(void* self, void* a1, void* a2);
 void* AnimObj_InitSh4(void* pMem, void* pArg);
 
@@ -1125,7 +1125,7 @@ extern "C" void CBaseEntityList_DtorImpl(u8* self) {
 static __forceinline IMemAllocSh4* GetMemAllocSh4() {
     IMemAllocSh4* p = g_pMemAllocSh4;
     if (!p) {
-        p = CreateMemAllocSh4();
+        p = MemAlloc_CreateAs<IMemAllocSh4>();
         g_pMemAllocSh4 = p;
     }
     return p;

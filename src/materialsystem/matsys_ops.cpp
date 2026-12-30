@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include "tier0/sized_delete.h"
 
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* lock);
@@ -122,7 +123,6 @@ extern IMemAlloc_w3g_rh* g_pMemAlloc_w3g_rh;
 
 void* __fastcall PoolAlloc_w3g_rh(u32 sz, u32 z, u32 two);
 void* __fastcall PoolAlloc2_w3g_rh(u32 sz, u32 z, u32 two);
-IMemAlloc_w3g_rh* __fastcall CreateGlobalMemAlloc_w3g_rh();
 }
 
 // @decomp va=0x14043e2a0 size=330 status=cleaned symbol=RingStream_Consume_w3g
@@ -201,7 +201,7 @@ extern "C" DECOMP_NOINLINE u16 PoolMgr2_AllocSlot_w3g() {
 extern "C" DECOMP_NOINLINE AllocObj_w3g_rh* AllocObj_Create_w3g(u16 n1, u16 n2, u16 n3, u16 n4) {
     IMemAlloc_w3g_rh* mem = g_pMemAlloc_w3g_rh;
     if (!mem) {
-        mem = CreateGlobalMemAlloc_w3g_rh();
+        mem = MemAlloc_CreateAs<IMemAlloc_w3g_rh>();
         g_pMemAlloc_w3g_rh = mem;
     }
     size_t words = static_cast<size_t>(n1) * 3 + n2 + n3 + static_cast<size_t>(n4) * 4 + 12;
@@ -354,7 +354,6 @@ void __fastcall Commit_1403DF1B0_w3it(u32 bytes);
 void __fastcall Wait_1403DF090_w3it();
 void __fastcall Play_1403CB500_w3it(CommandBuffer*);
 void __fastcall ExecReleaseTex_1403D6EC0_w3it();
-IMemAlloc* __fastcall GetMemAlloc_140462930_w3it();
 void* __fastcall TexCtor_1403D5890_w3it(void* p);
 const char* __fastcall FormatTexName_1403D5380_w3it(const char* name, char* buf);
 void __fastcall AssignTexName_14047FE40_w3it(void* dst, const char* src);
@@ -377,7 +376,7 @@ static __forceinline void ClearSlot(void* command, size_t offset) {
 static __forceinline IMemAlloc* MemAlloc() {
     IMemAlloc* p = g_pMemAlloc_w3it;
     if (!p) {
-        p = GetMemAlloc_140462930_w3it();
+        p = MemAlloc_CreateAs<IMemAlloc>();
         g_pMemAlloc_w3it = p;
     }
     return p;
@@ -563,7 +562,6 @@ extern void* g_RenderDev_w3jrf;
 CommandBuffer* __fastcall Reserve_1403DE660_w3jcb(Playback, u32 bytes, u32 alignmentMask);
 void __fastcall Commit_1403DF1B0_w3jcb(u32 bytes);
 void __fastcall Wait_1403DF090_w3jcb();
-IMemAlloc* __fastcall GetMemAlloc_140462930_w3jcb();
 extern IMemAlloc* g_pMemAlloc_w3jcb;
 void __fastcall Play_140223ED0_w3jcb(CommandBuffer*);
 void __fastcall Exec_1404117C0_w3jcb();
@@ -579,7 +577,7 @@ static FORCEINLINE Command* Reserve(Playback playback) {
 static FORCEINLINE IMemAlloc* MemAlloc() {
     IMemAlloc* p = g_pMemAlloc_w3jcb;
     if (!p) {
-        p = GetMemAlloc_140462930_w3jcb();
+        p = MemAlloc_CreateAs<IMemAlloc>();
         g_pMemAlloc_w3jcb = p;
     }
     return p;
@@ -626,7 +624,7 @@ extern "C" DECOMP_NOINLINE void RendCmd_DestroyBuf3CC640_w3j(u8* self) {
         void* p10 = *reinterpret_cast<void**>(self + 0x10);
         *reinterpret_cast<void**>(self + 0x08) = nullptr;
         if (!m) {
-            m = GetMemAlloc_140462930_w3jcb();
+            m = MemAlloc_CreateAs<IMemAlloc>();
             g_pMemAlloc_w3jcb = m;
         }
         m->Free(p10);
@@ -695,7 +693,6 @@ struct MemAlloc_w6cr { void (**vtable)(); };
 
 extern "C" {
     extern MemAlloc_w6cr* g_pMemAlloc_14d40b538;
-    DECOMP_NOINLINE MemAlloc_w6cr* CreateGlobalMemAlloc_462930();
 }
 
 // @decomp va=0x1403dadc0 symbol=AllocStrDup_3dadc0 status=cleaned name=sub_1403dadc0 subsys=rendering
@@ -704,7 +701,7 @@ extern "C" DECOMP_NOINLINE char* AllocStrDup_3dadc0(const char* src)
     MemAlloc_w6cr* alloc = g_pMemAlloc_14d40b538;
     if (!alloc)
     {
-        alloc = CreateGlobalMemAlloc_462930();
+        alloc = MemAlloc_CreateAs<MemAlloc_w6cr>();
         g_pMemAlloc_14d40b538 = alloc;
     }
     typedef void* (*AllocFn)(MemAlloc_w6cr*, u64);
@@ -1650,7 +1647,6 @@ struct RenderObj_4017d0
 
 extern IMemAlloc_4017d0* g_pMemAlloc_4017d0; // 0x14d40b538
 extern "C" {
-    IMemAlloc_4017d0* CreateGlobalMemAlloc_4017d0(); // 0x140462930
     void RenderObj_InitDtor_115f654(void* self);     // 0x14115f654
     void RenderSub_Dtor_402db0(void* sub);           // 0x140402db0
     void RenderObj_EndDtor_1159648(void* self);      // 0x141159648
@@ -1667,7 +1663,7 @@ struct RenderMemVec_4017d0
         if (p)
         {
             if (!g_pMemAlloc_4017d0)
-                g_pMemAlloc_4017d0 = CreateGlobalMemAlloc_4017d0();
+                g_pMemAlloc_4017d0 = MemAlloc_CreateAs<IMemAlloc_4017d0>();
             g_pMemAlloc_4017d0->vtbl->Free(g_pMemAlloc_4017d0, p);
         }
         mem = nullptr;
@@ -1900,7 +1896,6 @@ struct MatDesc_w3d_ms {
 
 extern "C" {
     IMemAlloc_w3d_ms* g_pMemAlloc_w3d_ms;
-    IMemAlloc_w3d_ms* CreateGlobalMemAlloc_w3d_ms();
 
     u32 g_frameTimeIdx_w3d_ms;
     double g_frameTimeCur_w3d_ms;
@@ -1980,7 +1975,7 @@ extern "C" DECOMP_NOINLINE CUtlString_w3d_ms* CUtlString_Set_w3d(CUtlString_w3d_
             size_t len = static_cast<size_t>(p - s) + 1;
             IMemAlloc_w3d_ms* pAlloc = g_pMemAlloc_w3d_ms;
             if (!pAlloc) {
-                pAlloc = CreateGlobalMemAlloc_w3d_ms();
+                pAlloc = MemAlloc_CreateAs<IMemAlloc_w3d_ms>();
                 g_pMemAlloc_w3d_ms = pAlloc;
             }
             char* buf = static_cast<char*>(pAlloc->Alloc(len));

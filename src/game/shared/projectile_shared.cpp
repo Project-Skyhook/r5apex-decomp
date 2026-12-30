@@ -1,3 +1,4 @@
+#include "tier1/keyvalues_lookup.h"
 // Shared projectile, ODE physics geometry, particle operator, and weapon script helpers.
 
 #include "vscript/script_receiver.h"
@@ -90,7 +91,6 @@ extern "C" void* g_vtable_IPhysicsObject_PS[];
 
 extern "C" void OperatorDeleteSized_PS(void* ptr, size_t sz);
 extern "C" void Script_RaiseError_PS(const char* fmt, ...);
-extern "C" void* KeyValues_FindKey_PS(void* kv, const char* key, bool bCreate);
 extern "C" void KeyValues_ReadOut_PS(void* kv, CProjectileKeyOut_PS* out);
 extern "C" void CPhysicsWorld_BeginStep_PS(CPhysicsWorld_PS* self, s32 arg2, s32 worldId);
 extern "C" s32 CPhysicsWorld_EndStep_PS(CPhysicsWorld_PS* self, s32 token);
@@ -141,7 +141,7 @@ extern "C" DECOMP_NOINLINE CProjectileKeyOut_PS* C_BaseProjectile_FindKeyData(
     u8* info = self->m_pWeaponInfo;
     out->m_nFlags = 0;
     out->m_qFirst = 0;
-    void* kv = KeyValues_FindKey_PS(*(void**)(info + 0x4560), keyName, false);
+    void* kv = KeyValueTree::FindKey(*(void**)(info + 0x4560), keyName, false);
     if (kv)
         KeyValues_ReadOut_PS(kv, out);
     return out;

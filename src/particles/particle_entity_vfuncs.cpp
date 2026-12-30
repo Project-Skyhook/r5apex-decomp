@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
@@ -574,7 +575,6 @@ extern "C" {
     extern const char g_szKeyA_TB1[];
     extern const char g_szKeyB_TB1[];
 
-    extern IMemAllocTB1* CreateMemAllocTB1();
     extern void  OperatorDeleteTB1(void* pPtr, size_t nSize);
     extern void  WarnTB1(const char* fmt, ...);
     extern void  UpdateBoundsTB1(u8* pEnt);
@@ -656,7 +656,7 @@ extern "C" s32 SQTB1_OpMatch1(u8* pVM) {
 extern "C" void* AllocTB1_Call(s32 nSize) {
     IMemAllocTB1* a = g_pMemAllocTB1;
     if (!a) {
-        a = CreateMemAllocTB1();
+        a = MemAlloc_CreateAs<IMemAllocTB1>();
         g_pMemAllocTB1 = a;
     }
     return a->Alloc(nSize);

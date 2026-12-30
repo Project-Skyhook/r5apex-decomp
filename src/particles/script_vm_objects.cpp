@@ -3,6 +3,7 @@
 
 #include "vscript/script_numeric.h"
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include "vscript/script_diagnostics.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -522,7 +523,6 @@ extern "C" {
     extern s32 g_nOffMaxsCV2;
     extern s32 g_nOffExtCV2;
 
-    extern IMemAllocCV2* CreateMemAllocCV2();
     extern void UpdateBoundsCV2(u8* pEnt);
     extern TreeNodeCV2* GetTreeNodeCV2(void* pTree, u16 nIdx);
     extern bool IsBoxRotatedCV2(u8* pCol);
@@ -553,7 +553,7 @@ static __forceinline void ReleaseSQSharedCV2(SQObjBaseCV2* pObj, size_t nSize) {
     g_nMemByBucketCV2[pSS->m_nBucket] -= nSize;
     IMemAllocCV2* a = g_pMemAllocCV2;
     if (!a) {
-        a = CreateMemAllocCV2();
+        a = MemAlloc_CreateAs<IMemAllocCV2>();
         g_pMemAllocCV2 = a;
     }
     a->Free(pObj);
@@ -567,7 +567,7 @@ static __forceinline void ReleaseSQDirectCV2(SQObjBaseCV2* pObj, size_t nSize) {
     *pBucket -= nSize;
     IMemAllocCV2* a = g_pMemAllocCV2;
     if (!a) {
-        a = CreateMemAllocCV2();
+        a = MemAlloc_CreateAs<IMemAllocCV2>();
         g_pMemAllocCV2 = a;
     }
     a->Free(pObj);
@@ -743,7 +743,6 @@ struct SQVec28SQC {
 
 extern "C" {
     extern IMemAllocSQC* g_pMemAllocSQC;
-    extern IMemAllocSQC* CreateGlobalMemAllocSQC();
     extern u64 g_nMemTotalSQC;
     extern u64 g_nMemByBucketSQC[];
     extern const char g_szErrOOBSQC[];
@@ -772,7 +771,7 @@ extern "C" {
 static __forceinline IMemAllocSQC* GetAllocSQC() {
     IMemAllocSQC* a = g_pMemAllocSQC;
     if (!a) {
-        a = CreateGlobalMemAllocSQC();
+        a = MemAlloc_CreateAs<IMemAllocSQC>();
         g_pMemAllocSQC = a;
     }
     return a;

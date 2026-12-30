@@ -1,6 +1,7 @@
 // VGUI panel property getters, setters, and default initializers.
 
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 
 // ---------------------------------------------------------------------------
 // VGUI BuildGroup property descriptors (Float, Int, Color, Bool, String, HFont, TextureId)
@@ -101,7 +102,6 @@ extern "C"
     extern ISchemeManager* g_pSchemeManager;
     extern ISurfaceTex* g_pSurface;
 
-    KeyValuesNode* pr_KV_FindKey(void* kv, const char* key, bool create);
     float pr_KV_GetFloat(void* kv, const char* key, float defaultVal);
     const char* pr_KV_GetString(void* kv, const char* key, const char* defaultVal);
     Color32 pr_KV_GetColor(void* kv, const char* key, const Color32& defaultVal);
@@ -116,7 +116,7 @@ extern "C" DECOMP_NOINLINE void FloatProperty_GetData(void* self, void* obj, voi
 {
     (void)self;
     float val = *reinterpret_cast<float*>(prop->GetTarget(obj));
-    KeyValuesNode* k = pr_KV_FindKey(kv, prop->name, true);
+    KeyValuesNode* k = KeyValueTree::FindKey<KeyValuesNode>(kv, prop->name, true);
     if (k)
     {
         k->m_flValue = val;
@@ -145,7 +145,7 @@ extern "C" DECOMP_NOINLINE void IntProperty_GetData(void* self, void* obj, void*
 {
     (void)self;
     int val = *reinterpret_cast<int*>(prop->GetTarget(obj));
-    KeyValuesNode* k = pr_KV_FindKey(kv, prop->name, true);
+    KeyValuesNode* k = KeyValueTree::FindKey<KeyValuesNode>(kv, prop->name, true);
     if (k)
     {
         k->m_iValue = val;
@@ -160,7 +160,7 @@ extern "C" DECOMP_NOINLINE void ProportionalIntProperty_GetData(void* self, Pane
     int val = *reinterpret_cast<int*>(prop->GetTarget(obj));
     ISchemeManager* sm = g_pSchemeManager;
     int scaled = sm->GetProportionalNormalizedValueEx(obj->GetScheme(), val);
-    KeyValuesNode* k = pr_KV_FindKey(kv, prop->name, true);
+    KeyValuesNode* k = KeyValueTree::FindKey<KeyValuesNode>(kv, prop->name, true);
     if (k)
     {
         k->m_iValue = scaled;
@@ -186,7 +186,7 @@ extern "C" DECOMP_NOINLINE void BoolProperty_GetData(void* self, void* obj, void
 {
     (void)self;
     int val = *reinterpret_cast<bool*>(prop->GetTarget(obj)) ? 1 : 0;
-    KeyValuesNode* k = pr_KV_FindKey(kv, prop->name, true);
+    KeyValuesNode* k = KeyValueTree::FindKey<KeyValuesNode>(kv, prop->name, true);
     if (k)
     {
         k->m_iValue = val;
@@ -199,7 +199,7 @@ extern "C" DECOMP_NOINLINE void StringProperty_GetData(void* self, void* obj, vo
 {
     (void)self;
     const char* s = reinterpret_cast<const char*>(prop->GetTarget(obj));
-    KeyValuesNode* k = pr_KV_FindKey(kv, prop->name, true);
+    KeyValuesNode* k = KeyValueTree::FindKey<KeyValuesNode>(kv, prop->name, true);
     if (k)
         pr_KV_SetString(k, s);
 }
@@ -240,13 +240,13 @@ extern "C" DECOMP_NOINLINE void TextureIdProperty_GetData(void* self, void* obj,
     int id = *reinterpret_cast<int*>(prop->GetTarget(obj));
     if (id != -1 && g_pSurface->DrawGetTextureFile(id, buf, sizeof(buf)))
     {
-        KeyValuesNode* k = pr_KV_FindKey(kv, prop->name, true);
+        KeyValuesNode* k = KeyValueTree::FindKey<KeyValuesNode>(kv, prop->name, true);
         if (k)
             pr_KV_SetString(k, buf);
     }
     else
     {
-        KeyValuesNode* k = pr_KV_FindKey(kv, prop->name, true);
+        KeyValuesNode* k = KeyValueTree::FindKey<KeyValuesNode>(kv, prop->name, true);
         if (k)
             pr_KV_SetString(k, "");
     }

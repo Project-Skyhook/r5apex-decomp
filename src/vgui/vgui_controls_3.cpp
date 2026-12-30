@@ -1,6 +1,7 @@
 // Source Engine vgui_controls: Panel constructors, GetDataMap, getters/setters, layout & paint helpers
 
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 
 #define VPAD1(n) virtual void _vp_##n() = 0;
 #define VPAD4(n) VPAD1(n##_0) VPAD1(n##_1) VPAD1(n##_2) VPAD1(n##_3)
@@ -1729,7 +1730,6 @@ void CUtlSymbol_AssignCtrl3(void* sym, const char* name);
 void ImageList_DestroyCtrl3(void* list);
 void Vec_GrowByCtrl3(void* vec, s64 delta);
 void DLList_UnlinkCtrl3(void* list, vgui::DLNode3* node);
-vgui::KVValNode3* KV_FindKeyCtrl3(void* kv, const char* name, bool create);
 void AnimImg_PushCtrl3(void* vec, void** pImg);
 void Panel_SetSizeCtrl3(void* self, int w, int h);
 u16* RBTree_GetNodeCtrl3(void* tree, u16 idx);
@@ -2611,19 +2611,19 @@ vgui::SchemeMgrCtor3* CSchemeManager_Ctor(vgui::SchemeMgrCtor3* self) {
 void PanelListPanel_GetSettings(vgui::PanelListSettings3* self, void* kv) {
     Panel_GetSettingsCtrl3(self, kv);
     bool b0 = self->m_b300;
-    vgui::KVValNode3* k0 = KV_FindKeyCtrl3(kv, "showScrollBar", true);
+    vgui::KVValNode3* k0 = KeyValueTree::FindKey<vgui::KVValNode3>(kv, "showScrollBar", true);
     if (k0) {
         k0->m_iDataType28 = 2;
         k0->m_iVal = b0 ? 1 : 0;
     }
     bool b1 = self->m_b300;
-    vgui::KVValNode3* k1 = KV_FindKeyCtrl3(kv, "allowMouseWheel", true);
+    vgui::KVValNode3* k1 = KeyValueTree::FindKey<vgui::KVValNode3>(kv, "allowMouseWheel", true);
     if (k1) {
         k1->m_iDataType28 = 2;
         k1->m_iVal = b1 ? 1 : 0;
     }
     bool b2 = self->m_b302;
-    vgui::KVValNode3* k2 = KV_FindKeyCtrl3(kv, "overrideChildPanelWidth", true);
+    vgui::KVValNode3* k2 = KeyValueTree::FindKey<vgui::KVValNode3>(kv, "overrideChildPanelWidth", true);
     if (k2) {
         k2->m_iDataType28 = 2;
         k2->m_iVal = b2 ? 1 : 0;
@@ -2643,7 +2643,7 @@ void EditablePanel_LoadControlSettingsAndUserConfig(vgui::IEditableLoad3* self, 
 // @decomp va=0x1404a0550 symbol=EditablePanel_SetDialogVarStr status=cleaned name=EditablePanel_SetDialogVarStr subsys=vgui_and_input
 void EditablePanel_SetDialogVarStr(void* self, const char* varName, const char* val) {
     void* vars = EditablePanel_GetDialogVars3(self);
-    vgui::KVValNode3* node = KV_FindKeyCtrl3(vars, varName, true);
+    vgui::KVValNode3* node = KeyValueTree::FindKey<vgui::KVValNode3>(vars, varName, true);
     if (node) {
         KV_SetStringValCtrl3(node, val);
     }
@@ -2653,7 +2653,7 @@ void EditablePanel_SetDialogVarStr(void* self, const char* varName, const char* 
 // @decomp va=0x1404a0600 symbol=EditablePanel_SetDialogVarInt status=cleaned name=EditablePanel_SetDialogVarInt subsys=vgui_and_input
 void EditablePanel_SetDialogVarInt(void* self, const char* varName, int val) {
     void* vars = EditablePanel_GetDialogVars3(self);
-    vgui::KVValNode3* node = KV_FindKeyCtrl3(vars, varName, true);
+    vgui::KVValNode3* node = KeyValueTree::FindKey<vgui::KVValNode3>(vars, varName, true);
     if (node) {
         node->m_iVal = val;
         node->m_iDataType28 = 2;

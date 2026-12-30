@@ -1,6 +1,7 @@
 // Source Engine Core, Client, Cache, Job, Memory & Utility Operations
 
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include <cstdarg>
 #include <cstring>
 #include <intrin.h>
@@ -381,7 +382,6 @@ extern s32   CRT_atoi_SO(const char* s);
 extern void  TSList_SetThreads_SO(s32 n);
 extern void  TSList_RunAll_SO();
 extern const char* Engine_GetBuildString_SO();
-extern KeyValNode_SO* KeyValues_FindKey_SO(void* pKV, const char* pszKey, bool bCreate);
 extern void  KeyVal_SetStringVal_SO(KeyValNode_SO* pNode, const char* pszVal);
 extern const char* KeyVal_GetString_SO(void* pKV, const char* pszKey, const char* pszDef);
 extern void  Matchmaking_AbortSearchHandle_SO(s32 hSearch);
@@ -616,18 +616,18 @@ extern "C" DECOMP_NOINLINE u64 MemHeap_CompactLargeBins(MemHeapPool_SO* self, bo
 extern "C" DECOMP_NOINLINE void Engine_WriteStateKeyValues(void* pKV)
 {
     const char* pszBuild = Engine_GetBuildString_SO();
-    KeyValNode_SO* pK1 = KeyValues_FindKey_SO(pKV, "state.buildString", true);
+    KeyValNode_SO* pK1 = KeyValueTree::FindKey<KeyValNode_SO>(pKV, "state.buildString", true);
     if (pK1)
         KeyVal_SetStringVal_SO(pK1, pszBuild);
     s32 nMaps = g_nMapsConnected_SO;
-    KeyValNode_SO* pK2 = KeyValues_FindKey_SO(pKV, "state.totalMapsFullyConnectedTo", true);
+    KeyValNode_SO* pK2 = KeyValueTree::FindKey<KeyValNode_SO>(pKV, "state.totalMapsFullyConnectedTo", true);
     if (pK2)
     {
         pK2->m_nInt18 = nMaps;
         pK2->m_nType28 = 2;
     }
     s32 nMins = (s32)(g_flLastTimestampSec_SO / 60.0);
-    KeyValNode_SO* pK3 = KeyValues_FindKey_SO(pKV, "state.lastTimeStampInMinutes", true);
+    KeyValNode_SO* pK3 = KeyValueTree::FindKey<KeyValNode_SO>(pKV, "state.lastTimeStampInMinutes", true);
     if (pK3)
     {
         pK3->m_nInt18 = nMins;

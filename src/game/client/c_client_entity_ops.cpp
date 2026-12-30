@@ -1,5 +1,6 @@
 // Client entity ConVar, team, prediction copy, KeyValues, and utility operations.
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include <stdint.h>
@@ -2292,7 +2293,6 @@ extern "C" u16 T5_771020(const char* tag, const char* name);
 extern "C" void T5_1061CD0(T5_VM* v, s32 b);
 extern "C" void* T5_4744E0(void* kv, const char* key, bool create);
 extern "C" const char* T5_474AE0(void* kv, const char* key, const char* def);
-extern "C" void* T5_462930(void);
 extern "C" void T5_Memset(void* p, s32 v, s64 n);
 extern "C" void* T5_90CB20(void* p);
 extern "C" u8* T5_7D8850(u8* ent);
@@ -2349,7 +2349,7 @@ extern "C" DECOMP_NOINLINE s32 T5_7AE4E0(T5_VM* v)
 extern "C" DECOMP_NOINLINE u8* T5_90CAA0(void)
 {
     if (!g_pT5_Alloc)
-        g_pT5_Alloc = T5_462930();
+        g_pT5_Alloc = MemAlloc_CreateAs<void>();
     typedef void* (__fastcall* Fn)(void*, s64);
     void* raw = (*(Fn*)(*(u8**)g_pT5_Alloc + 8))(g_pT5_Alloc, 0xb40);
     T5_Memset(raw, 0, 0xb40);
@@ -2992,7 +2992,6 @@ extern "C" bool  VC1A_FindNetVarSimple(const char* name, s32* outIdx);
 extern "C" void  VC1A_Warning(const char* fmt, ...);
 extern "C" bool  VC1A_RuiValid(void* r);
 extern "C" void  VC1A_RuiSetStr(void* slot, const char* s);
-extern "C" VC1A_Alloc* VC1A_CreateAlloc(void);
 extern "C" void  VC1A_UnlinkSlot(VC1A_Pool* p, u16 idx);
 extern "C" void  VC1A_Call_93DAB0(void* p);
 extern "C" s32   VC1A_Call_229970(s32 a, s32 b);
@@ -3029,7 +3028,7 @@ static __forceinline u8* VC1A_Resolve(u32 h)
 extern "C" DECOMP_NOINLINE void VC1A_7A1FF0(VC1A_Pool* pPool, u16 idx)
 {
     if (!g_pVc1aAlloc)
-        g_pVc1aAlloc = VC1A_CreateAlloc();
+        g_pVc1aAlloc = MemAlloc_CreateAs<VC1A_Alloc>();
     g_pVc1aAlloc->vtbl->Free(g_pVc1aAlloc, pPool->m_pMem[idx].m_pPtr);
     if (idx != 0xffffu)
     {

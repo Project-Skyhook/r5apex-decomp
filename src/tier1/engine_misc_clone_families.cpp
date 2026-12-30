@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 
 struct IKeyValuesSystem_MF
 {
@@ -124,7 +125,6 @@ struct QueuedBuf_MF
 };
 
 extern "C" IMemAlloc_MF* g_pMemAlloc_MF;
-extern "C" IMemAlloc_MF* CreateGlobalMemAlloc_MF();
 extern "C" u8 g_MatQueue_1403CBAF0;
 extern "C" QueuedBuf_MF* MatQueue_Alloc_1403DE660(void* q, int size, int id);
 extern "C" void MatQueue_Submit_1403DF1B0(u32 bytes);
@@ -141,7 +141,7 @@ static FORCEINLINE void FreeList_ClearImpl(FreeNode_MF*& head, FreeNode_MF*& tai
             cur = cur->m_pNext;
             if (!alloc)
             {
-                alloc = CreateGlobalMemAlloc_MF();
+                alloc = MemAlloc_CreateAs<IMemAlloc_MF>();
                 g_pMemAlloc_MF = alloc;
             }
             alloc->Free(prev);

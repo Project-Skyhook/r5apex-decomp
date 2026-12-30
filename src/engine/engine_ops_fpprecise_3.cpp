@@ -3,6 +3,7 @@
 // Source Engine: Engine core panel traversal, active-panel lookup, video playback sync, heap sift-down, memory stats printing, CThread destructor, and Ebisu language helpers (/fp:precise).
 
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* lock);
 extern "C" __declspec(dllimport) unsigned char __stdcall TryAcquireSRWLockExclusive(void* lock);
@@ -97,7 +98,6 @@ extern "C"
     extern VGui_S2J* g_pVGui_S2J;                                                       // 0x14d40b3c0
     extern IMemAlloc_S2J* g_pMemAlloc_S2J;                                              // 0x14d40b538
     extern s64 g_nActivePanel_S2J;                                                      // 0x141731f08
-    extern IMemAlloc_S2J* __fastcall MemAlloc_Init_S2J(void);                           // 0x140462930
     extern KeyValues_S2J* __fastcall KV_FindKey_S2J(void* kv, const char* name, bool create); // 0x1404744e0
 
     // Video playback tick (0x1402afde0)
@@ -218,7 +218,7 @@ static __forceinline void UtlVecInt_Purge_S2J(UtlVecInt_S2J* vec)
         if (vec->m_pMemory)
         {
             if (!g_pMemAlloc_S2J)
-                g_pMemAlloc_S2J = MemAlloc_Init_S2J();
+                g_pMemAlloc_S2J = MemAlloc_CreateAs<IMemAlloc_S2J>();
             g_pMemAlloc_S2J->vtbl->Free(g_pMemAlloc_S2J, vec->m_pMemory);
             vec->m_pMemory = nullptr;
         }

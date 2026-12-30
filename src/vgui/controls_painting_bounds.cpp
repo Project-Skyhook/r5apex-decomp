@@ -1,6 +1,7 @@
 // VGUI control bounds, painting, initialization, and scheme manager property helpers.
 
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 
 // ---------------------------------------------------------------------------
 // VGUI controls: Panel initialization, settings, scheme, and selection logic
@@ -443,7 +444,6 @@ extern "C"
     extern IMemAlloc* g_pMemAlloc_w8v;
     extern IKeyValuesSystem g_KVSystem_w8v;
 
-    IMemAlloc* w8v_create_memalloc();
     void w8v_add_color_override(PanelBase* pPanel, Color32* pColor, const char* name);
     void w8v_apply_settings_base(PanelBase* pPanel, KVLayout* pKV);
     void w8v_button_apply_scheme(PanelBase* pPanel, IScheme* pScheme);
@@ -467,7 +467,7 @@ static inline IMemAlloc* w8v_memalloc()
     IMemAlloc* p = g_pMemAlloc_w8v;
     if (!p)
     {
-        p = w8v_create_memalloc();
+        p = MemAlloc_CreateAs<IMemAlloc>();
         g_pMemAlloc_w8v = p;
     }
     return p;

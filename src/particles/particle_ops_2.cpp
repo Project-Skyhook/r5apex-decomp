@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include <cmath>
 #include <cstring>
 #include <intrin.h>
@@ -1338,7 +1339,6 @@ s32  __fastcall sub_140cc8660(BaseEnt* self, s32 seq, s32 desired);             
 void __fastcall sub_140b488b0(BaseEnt* self, s32 seq);                               // 0x140b488b0
 const char* __fastcall sub_140b61e30(BaseEnt* self);                                 // 0x140b61e30
 void __cdecl    sub_1408ddb70(const char* fmt, ...);                                 // 0x1408ddb70
-KVNode* __fastcall KeyValues__FindKey(void* kv, const char* name, bool create);      // 0x1404744e0
 const char* __fastcall sub_140474ae0(KVNode* kv, const char* name, const char* def); // 0x140474ae0
 void __fastcall sub_140bda150(BaseEnt* self, DamageInfo* info);                      // 0x140bda150
 void __fastcall sub_140bb4c90(void* a1, BaseEnt* self, DamageInfo* info);            // 0x140bb4c90
@@ -1466,7 +1466,7 @@ extern "C" DECOMP_NOINLINE const char** AI_GetAssetSetting_ag(BaseEnt* self, con
         return outVal;
     }
 
-    KVNode* node = KeyValues__FindKey(kv, key, false);
+    KVNode* node = KeyValueTree::FindKey<KVNode>(kv, key, false);
     if (!node)
     {
         *outVal = g_emptyStr;

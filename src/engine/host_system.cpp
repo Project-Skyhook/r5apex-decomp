@@ -2,6 +2,7 @@
 // EngineClient, VRenderView, EngineTrace, ClientState & engine destructors
 
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include "tier0/sized_delete.h"
 
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* lock);
@@ -924,7 +925,6 @@ extern void  Error(const char* fmt, ...);
 extern void  ClientState_OnPersistLoaded();
 extern void  ClientState_Call459(void* pState);
 extern void* Playlist_QueryKV(void* pKV, void* pFilter, const char* pKey, bool bFlag);
-extern void* KeyValues_FindKey(void* pKV, const char* pKey, bool bCreate);
 extern bool  Playlist_GetBool94(void* pKV);
 extern bool  Playlist_GetBool104(void* pKV);
 extern bool  Playlist_GetBool100(void* pKV, bool bDefault);
@@ -1121,7 +1121,7 @@ extern "C" DECOMP_NOINLINE float CEngineClient_GetDemoTime(void* /*self*/)
 // @decomp va=0x1401fe2c0 symbol=CEngineClient_PlaylistQuery68 status=cleaned name=CEngineClient::vfunc_68 subsys=engine_core
 extern "C" DECOMP_NOINLINE void* CEngineClient_PlaylistQuery68(void* /*self*/, const char* pSection, const char* pKey)
 {
-    void* pKV = KeyValues_FindKey(g_pPlaylistKV, pSection, false);
+    void* pKV = KeyValueTree::FindKey(g_pPlaylistKV, pSection, false);
     if (!pKV)
         return NULL;
     return Playlist_QueryKV(pKV, g_pPlaylistFilter, pKey, true);
@@ -1130,7 +1130,7 @@ extern "C" DECOMP_NOINLINE void* CEngineClient_PlaylistQuery68(void* /*self*/, c
 // @decomp va=0x1401fe300 symbol=CEngineClient_PlaylistQuery69 status=cleaned name=CEngineClient::vfunc_69 subsys=engine_core
 extern "C" DECOMP_NOINLINE void* CEngineClient_PlaylistQuery69(void* /*self*/, const char* pSection, const char* pKey)
 {
-    void* pKV = KeyValues_FindKey(g_pPlaylistKV, pSection, false);
+    void* pKV = KeyValueTree::FindKey(g_pPlaylistKV, pSection, false);
     if (!pKV)
         return NULL;
     return Playlist_QueryKV(pKV, g_pPlaylistFilter, pKey, false);
@@ -1149,7 +1149,7 @@ extern "C" DECOMP_NOINLINE void* CEngineClient_PlaylistQuery87(void* /*self*/, c
 {
     if (!g_pPlaylistActive)
         return NULL;
-    void* pSubKV = KeyValues_FindKey(g_pPlaylistRoot, pSub, false);
+    void* pSubKV = KeyValueTree::FindKey(g_pPlaylistRoot, pSub, false);
     return Playlist_QueryKV(g_pPlaylistActive, pSubKV, pKey, true);
 }
 
@@ -1166,7 +1166,7 @@ extern "C" DECOMP_NOINLINE bool CEngineClient_PlaylistBool94(void* /*self*/, con
 {
     if (!pKey || !pKey[0])
         return false;
-    void* pKV = KeyValues_FindKey(g_pPlaylistKV, pKey, false);
+    void* pKV = KeyValueTree::FindKey(g_pPlaylistKV, pKey, false);
     if (!pKV)
         return false;
     return Playlist_GetBool94(pKV);
@@ -1177,7 +1177,7 @@ extern "C" DECOMP_NOINLINE bool CEngineClient_PlaylistBool100(void* /*self*/, co
 {
     if (!pKey || !pKey[0])
         return false;
-    void* pKV = KeyValues_FindKey(g_pPlaylistKV, pKey, false);
+    void* pKV = KeyValueTree::FindKey(g_pPlaylistKV, pKey, false);
     if (!pKV)
         return false;
     return Playlist_GetBool100(pKV, bDefault);
@@ -1188,7 +1188,7 @@ extern "C" DECOMP_NOINLINE bool CEngineClient_PlaylistBool104(void* /*self*/, co
 {
     if (!pKey || !pKey[0])
         return false;
-    void* pKV = KeyValues_FindKey(g_pPlaylistKV, pKey, false);
+    void* pKV = KeyValueTree::FindKey(g_pPlaylistKV, pKey, false);
     if (!pKV)
         return false;
     return Playlist_GetBool104(pKV);

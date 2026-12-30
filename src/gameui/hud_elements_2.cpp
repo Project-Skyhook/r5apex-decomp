@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include "vscript/script_diagnostics.h"
 #include "tier0/sized_delete.h"
 #include <stdarg.h>
@@ -571,7 +572,6 @@ extern void TextEntry_SelectAll(void* pPanel, bool bSelect);
 extern HudAnimCtrl* Hud_GetUIScheme();
 extern void Hud_ApplyScheme(void* pScheme, void* pPanel, void* pArg);
 extern void Panel_GetSettingsHud(void* pSelf, void* pKV);
-extern void* KeyValues_FindKeyHud(void* pKV, const char* pszKey, bool bCreate);
 extern void KeyValues_SetStringHud(void* pKV, const char* pszVal);
 extern void HudScript_CreateTable(void* pVM, HudTableRet* pOut, bool bFlag);
 extern void HudScript_PopulatePinTable(void* pVM, HudTableRet* pOut, void* pPinData);
@@ -697,7 +697,7 @@ void VideoOptionsPanel_GetSettings(VideoOptionsPanelState* self, void* pKV)
     Panel_GetSettingsHud(self, pKV);
     if (self->m_szControlSettingsFile[0] != '\0')
     {
-        void* pKey = KeyValues_FindKeyHud(pKV, "controlSettingsFile", true);
+        void* pKey = KeyValueTree::FindKey(pKV, "controlSettingsFile", true);
         if (pKey)
             KeyValues_SetStringHud(pKey, self->m_szControlSettingsFile);
     }

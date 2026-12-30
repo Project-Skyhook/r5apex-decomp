@@ -24,7 +24,7 @@ from extract_functions import confirmed_import_jumps, confirmed_operand_sites, j
 from find_easy_unmatched import repeated_windows
 from find_emitted_matches import candidates
 from find_src_clones import instruction_bag
-from find_shared_blocks import coverage, shape
+from find_shared_blocks import choose_sources, coverage, shape
 from phase2_checkpoint import check_new_references, sdk_delta
 from phase2_metrics import hint_usage, source_delta
 from registration_arrays import RegistrationArray, load_arrays
@@ -436,6 +436,15 @@ class MatchingTools(unittest.TestCase):
         self.assertEqual(shape("call", "0x140012340"), shape("call", "0x140023456"))
         self.assertNotEqual(shape("call", "rax"), shape("call", "0x140012340"))
         self.assertNotEqual(shape("mov", "rcx, rax"), shape("mov", "rax, rcx"))
+
+    def test_complementary_sources(self):
+        ranges = {2: [(i, i + 10) for i in range(4)],
+                  1: [(i, i + 10) for i in range(4)],
+                  3: [(i, i + 5) for i in range(10, 14)],
+                  4: [(1, 40)]}
+        self.assertEqual(list(choose_sources(ranges, 3)), [(1, 13), (3, 5)])
+        self.assertEqual(list(choose_sources(ranges, 1)), [(1, 13)])
+        self.assertEqual(list(choose_sources({}, 3)), [])
 
     def test_reference_bases(self):
         base = 0x140000000

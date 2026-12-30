@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "game/shared/dx_geom_move.h"
@@ -201,7 +202,6 @@ extern "C" {
     void SQ_ReleaseTable_w3e_ws(void* tbl, u64 val);
     void Mem_Free_w3e_ws(u64 ptr, s32 sz);
 
-    IMemAlloc_w3e_ws* __fastcall CreateGlobalMemAlloc_w3e_ws();
     u8* __fastcall SrvEntCtor_ff9850_w3e_ws(u8* p);
     bool __fastcall SrvEntInit_ce4cd0_w3e_ws(u8* p, void* name);
     void __fastcall SrvEntDtor_ffad20_w3e_ws(u8* p);
@@ -383,7 +383,7 @@ extern "C" DECOMP_NOINLINE bool Script_CheckPair_Client_w3e(void* entA, void* en
 // @decomp va=0x141020c60 size=198 status=cleaned symbol=CEntityFactory_1020c60_w3e
 extern "C" DECOMP_NOINLINE void* CEntityFactory_1020c60_w3e(void*, void* name) {
     if (!g_pMemAlloc_w3e_ws) {
-        g_pMemAlloc_w3e_ws = CreateGlobalMemAlloc_w3e_ws();
+        g_pMemAlloc_w3e_ws = MemAlloc_CreateAs<IMemAlloc_w3e_ws>();
     }
     u8* raw = static_cast<u8*>(g_pMemAlloc_w3e_ws->Allocate(0x2a80));
     std::memset(raw, 0, 0x2a80);
@@ -392,7 +392,7 @@ extern "C" DECOMP_NOINLINE void* CEntityFactory_1020c60_w3e(void*, void* name) {
         if (ent) {
             SrvEntDtor_ffad20_w3e_ws(ent);
             if (!g_pMemAlloc_w3e_ws) {
-                g_pMemAlloc_w3e_ws = CreateGlobalMemAlloc_w3e_ws();
+                g_pMemAlloc_w3e_ws = MemAlloc_CreateAs<IMemAlloc_w3e_ws>();
             }
             g_pMemAlloc_w3e_ws->Free(ent);
             return nullptr;
@@ -408,7 +408,7 @@ extern "C" DECOMP_NOINLINE void* CEntityFactory_1020c60_w3e(void*, void* name) {
 // @decomp va=0x140fdf610 size=166 status=cleaned symbol=CEntityFactory_fdf610_w3e
 extern "C" DECOMP_NOINLINE void* CEntityFactory_fdf610_w3e(void*, const char* name) {
     if (!g_pMemAlloc_w3e_ws) {
-        g_pMemAlloc_w3e_ws = CreateGlobalMemAlloc_w3e_ws();
+        g_pMemAlloc_w3e_ws = MemAlloc_CreateAs<IMemAlloc_w3e_ws>();
     }
     void* storage = g_pMemAlloc_w3e_ws->Allocate(0x59c0);
     FactoryMemset_119ffd0_w3e_ws(storage, 0, 0x59c0);
@@ -496,7 +496,7 @@ extern "C" DECOMP_NOINLINE s32 Server_GetWeaponPrimaryAmmoCount_w3e(u8* weapon, 
 // @decomp va=0x140f815c0 size=394 status=cleaned symbol=CEntityFactory_f815c0_w3e
 extern "C" DECOMP_NOINLINE void* CEntityFactory_f815c0_w3e(void*, const char* name) {
     if (!g_pMemAlloc_w3e_ws) {
-        g_pMemAlloc_w3e_ws = CreateGlobalMemAlloc_w3e_ws();
+        g_pMemAlloc_w3e_ws = MemAlloc_CreateAs<IMemAlloc_w3e_ws>();
     }
     void* storage = g_pMemAlloc_w3e_ws->Allocate(0xb80);
     FactoryMemset_119ffd0_w3e_ws(storage, 0, 0xb80);
@@ -2348,7 +2348,6 @@ struct CZipline_w3d_ws {
 
 extern "C" {
     IMemAlloc_w3d_ws* g_pMemAlloc_w3d_ws;
-    IMemAlloc_w3d_ws* CreateGlobalMemAlloc_w3d_ws();
     u8 g_vtbl_vec_w3d_ws;
 
     ClientEntInfo_w3d_ws g_clientEntList_w3d_ws[0x10000];
@@ -2369,7 +2368,7 @@ static __forceinline void PurgeVec_w3d_ws(CUtlMem_w3d_ws* v) {
             void* pMem = v->m_pMemory;
             IMemAlloc_w3d_ws* pAlloc = g_pMemAlloc_w3d_ws;
             if (!pAlloc) {
-                pAlloc = CreateGlobalMemAlloc_w3d_ws();
+                pAlloc = MemAlloc_CreateAs<IMemAlloc_w3d_ws>();
                 pMem = v->m_pMemory;
                 g_pMemAlloc_w3d_ws = pAlloc;
             }

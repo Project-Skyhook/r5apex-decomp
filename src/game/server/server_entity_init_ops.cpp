@@ -1,6 +1,7 @@
 // Server-side entity destructors, copy operators, trace helpers, and initialization routines.
 
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
@@ -229,7 +230,6 @@ extern "C" s32 StudioLookup_SEIO(void* hdr, s32 idx, s32 flag);
 extern "C" void BasePoint_Spawn_SEIO(void* self);
 extern "C" void Elem1DC_Ctor_SEIO(void* elem);
 extern "C" s32 LookupAssetIndex_SEIO(const char* name);
-extern "C" void* KeyValues_FindKey_SEIO(void* kv, const char* key, bool create);
 extern "C" void KeyValues_ParseOut_SEIO(void* kv, void* out);
 extern "C" void EntryPrep_SEIO(void* self, void* ent, void* a3, void* outTmp, void* a5);
 extern "C" bool EntryProcess_SEIO(void* self, void* entry, void* tmp, bool flag, void* a5);
@@ -932,7 +932,7 @@ extern "C" DECOMP_NOINLINE u8* CAssetTable_LookupKeyValues_0x140c47b00(u8* outVa
         DevWarning_8ddb70("AI setting not loaded for '%s'", assetName);
         return outVal;
     }
-    void* sub = KeyValues_FindKey_SEIO(kv, keyName, false);
+    void* sub = KeyValueTree::FindKey(kv, keyName, false);
     if (sub != NULL)
         KeyValues_ParseOut_SEIO(sub, outVal);
     return outVal;

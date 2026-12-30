@@ -1,5 +1,6 @@
 // Client UI panels, heap/sort helpers, status effects, and misc operations (float_control precise).
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #pragma float_control(precise, on)
@@ -3016,7 +3017,6 @@ extern "C" __declspec(dllimport) u32 T13_GetCurrentThreadId();
 extern "C" bool T13_7832D0(s32 id);
 extern "C" void T13_7840A0(T13_VM* v, void* list, void* cb, bool flag, const char* fmt, s32 id);
 extern "C" s32 T13_9C6CE0(const char* name);
-extern "C" T13_KeyVal* T13_4744E0(void* kv, const char* name, bool create);
 extern "C" const char* T13_474AE0(void* kv, const char* name, const char* def);
 extern "C" void T13_4A70D0(void* self, const char* cmd);
 extern "C" void T13_47CBE0(char* dst, s32 cap, const char* fmt, ...);
@@ -3128,7 +3128,7 @@ extern "C" DECOMP_NOINLINE const char** T13_8B3A50(const char** out, const char*
         *out = g_szT13_Empty;
         return out;
     }
-    T13_KeyVal* entry = T13_4744E0(kv, key, false);
+    T13_KeyVal* entry = KeyValueTree::FindKey<T13_KeyVal>(kv, key, false);
     if (!entry)
     {
         *out = g_szT13_Empty;
@@ -3161,7 +3161,7 @@ extern "C" DECOMP_NOINLINE const char** T13_7BEA50(u8* self, const char** out, c
         *out = g_szT13_Empty;
         return out;
     }
-    T13_KeyVal* entry = T13_4744E0(kv, key, false);
+    T13_KeyVal* entry = KeyValueTree::FindKey<T13_KeyVal>(kv, key, false);
     if (!entry)
     {
         *out = g_szT13_Empty;
@@ -3356,7 +3356,6 @@ extern "C" s32 T14_841F60(T14_GroupList* list, s32 a, const char* name);
 extern "C" void T14_A4DE10(u8* self, const char* name);
 extern "C" void T14_4AD440(u8* self, T14_KeyVal* kv);
 extern "C" const char* T14_474AE0(T14_KeyVal* kv, const char* name, const char* def);
-extern "C" T14_KeyVal* T14_4744E0(T14_KeyVal* kv, const char* name, bool create);
 extern "C" void T14_B34440(void* gc, void* obj);
 extern "C" void T14_117FCF0(void* p, u64 size);
 extern "C" s32 T14_466D30(const char* a, const char* b);
@@ -3420,7 +3419,7 @@ extern "C" DECOMP_NOINLINE void T14_926060(u8* self, T14_KeyVal* kv)
     const char* cmd = T14_474AE0(kv, "command", g_szT14_Empty);
     if (*cmd)
         (*(CmdFn*)(*(u8**)self + 0x958))(self, cmd);
-    T14_KeyVal* entry = T14_4744E0(kv, "selected", false);
+    T14_KeyVal* entry = KeyValueTree::FindKey<T14_KeyVal>(kv, "selected", false);
     if (entry)
     {
         s32 val;

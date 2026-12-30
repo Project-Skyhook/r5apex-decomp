@@ -1,6 +1,7 @@
 // Source Engine: KeyValues::FindKey child lookup by symbol with optional node creation.
 
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 
 namespace KeyValueTree
 {

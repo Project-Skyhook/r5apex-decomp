@@ -1,14 +1,13 @@
 // Source Engine Tier0: Platform time, memory allocator bootstrap, virtual memory commit, logging & exception handling
 
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include <intrin.h>
 #include <stdarg.h>
 
 // ============================================================================
 // External platform APIs & globals
 // ============================================================================
-
-struct IMemAlloc;
 
 struct VirtualSpan_t
 {

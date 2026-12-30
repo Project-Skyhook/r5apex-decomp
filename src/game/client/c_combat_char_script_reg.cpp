@@ -1,4 +1,4 @@
-#include "tier0/platform.h"
+#include "vscript/server_script_binding.h"
 
 // ---------------------------------------------------------------------------
 // Script_RegisterClientCombatCharacterClassFuncs
@@ -7,42 +7,9 @@
 namespace CombatCharScriptReg
 {
 
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    u8          m_ParamVec[0x20];  // +0x40
-    void*       m_pAdapter;        // +0x60
-};
-
-struct ScriptFuncVec
-{
-    ScriptFuncBinding* m_pMemory;  // +0x00
-    u8                 m_pad[0x18];
-    s32 AddToTail();
-};
-
-struct ScriptClassDesc
-{
-    const char*      m_pszScriptName;   // +0x00
-    const char*      m_pszClassName;    // +0x08
-    const char*      m_pszDescription;  // +0x10
-    ScriptClassDesc* m_pBaseClass;      // +0x18
-    ScriptFuncVec    m_Functions;       // +0x20
-    ScriptFuncVec    m_ManualFunctions; // +0x40
-    u8               m_pad60[0x10];     // +0x60
-    void*            m_pNext;           // +0x70
-};
+using ServerScriptBinding::ScriptFuncBinding;
+using ServerScriptBinding::ScriptClassDesc;
+using ScriptFuncVec = ServerScriptBinding::CUtlVector<ScriptFuncBinding>;
 
 struct MemFnPtr
 {
@@ -61,7 +28,6 @@ extern "C"
     extern bool g_w10cc_registered;
     extern ScriptClassDesc g_w10cc_class;
     extern ScriptClassDesc g_w10cc_base_class;
-    s32 ScriptVec_AddToTail(ScriptFuncVec* vec);
     void ScriptBinding_Deduce_140698220(ScriptFuncBinding* b, s32 flags, MemFnPtr fn);
     void ScriptBinding_Deduce_140698290(ScriptFuncBinding* b, s32 flags, MemFnPtr fn);
     void ScriptBinding_Deduce_140698d50(ScriptFuncBinding* b, s32 flags, MemFnPtr fn);
@@ -174,7 +140,7 @@ extern "C"
 
 static __forceinline ScriptFuncBinding& ScriptMem_Alloc(ScriptFuncVec& vec)
 {
-    return vec.m_pMemory[ScriptVec_AddToTail(&vec)];
+    return vec.m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(&vec)];
 }
 
 // @decomp va=0x140605de0 symbol=Script_RegisterClientCombatCharacterClassFuncs status=cleaned name=Script_RegisterClientCombatCharacterClassFuncs subsys=client_entities
@@ -195,7 +161,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "GetActiveWeapon";
         b.m_pszFunction = "Script_GetActiveWeapon";
         b.m_pszDescription = "Returns the active weapon.";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -224,7 +190,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Returns the anti titan weapon.";
         b.m_pszScriptName = "GetAntiTitanWeapon";
         b.m_pszFunction = "Script_GetAntiTitanWeapon";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -239,7 +205,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszFunction = "Script_GetSidearmWeapon";
         b.m_pAdapter = (void*)&Adapter_GetSidearmWeapon;
         b.m_pszDescription = "Returns the active weapon.";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -252,7 +218,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Returns the last primary weapon used";
         b.m_pszScriptName = "GetLatestPrimaryWeapon";
         b.m_pszFunction = "Script_GetLatestPrimaryWeapon";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -270,7 +236,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "GetLatestPrimaryWeaponForIndexZeroOrOne";
         b.m_pszFunction = "Script_GetLatestPrimaryWeaponForIndexZeroOrOne";
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -299,7 +265,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Get the offhand weapon in the specified slot.";
         b.m_pszScriptName = "GetOffhandWeapon";
         b.m_pszFunction = "Script_Weapon_GetOffhand";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -317,7 +283,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Get the normal weapon in the specified slot.";
         b.m_pszScriptName = "GetNormalWeapon";
         b.m_pszFunction = "Script_Weapon_GetNormal";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -335,7 +301,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Set the selected offhand weapon.";
         b.m_pszScriptName = "SetSelectedOffhand";
         b.m_pszFunction = "Script_Weapon_SetSelectedOffhand";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -364,7 +330,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Returns the selected weapon.";
         b.m_pszScriptName = "GetSelectedWeapon";
         b.m_pszFunction = "Script_GetSelectedWeapon";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -382,7 +348,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Returns true if the weapon slot is disabled";
         b.m_pszScriptName = "IsWeaponSlotDisabled";
         b.m_pszFunction = "Script_Weapon_IsSlotDisabled";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -401,7 +367,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "GetWeaponDisableFlags";
         b.m_pszFunction = "Script_Weapon_GetDisableFlags";
         b.m_pAdapter = (void*)&Adapter_GetWeaponDisableFlags;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -414,7 +380,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Returns true if player is using an offhand weapon in the active slot.";
         b.m_pszScriptName = "IsUsingOffhandWeapon";
         b.m_pszFunction = "Script_Weapon_IsUsingOffhand";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -432,7 +398,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Clear the player's offhand ability";
         b.m_pszScriptName = "ClearOffhand";
         b.m_pszFunction = "Script_Weapon_ClearOffhand";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -450,7 +416,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Returns true if the player is switching weapons in the specified slot.";
         b.m_pszScriptName = "IsSwitching";
         b.m_pszFunction = "Script_Weapon_IsSwitching";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -469,7 +435,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_IsActive";
         b.m_pszFunction = "ContextAction_IsActive";
         b.m_pAdapter = (void*)&Adapter_ContextAction_IsActive;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -483,7 +449,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_IsBusy";
         b.m_pszFunction = "ContextAction_IsBusy";
         b.m_pAdapter = (void*)&Adapter_ContextAction_IsBusy;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -497,7 +463,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_IsLeeching";
         b.m_pszFunction = "ContextAction_IsLeeching";
         b.m_pAdapter = (void*)&Adapter_ContextAction_IsLeeching;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -511,7 +477,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_IsMeleeExecution";
         b.m_pszFunction = "ContextAction_IsMeleeExecution";
         b.m_pAdapter = (void*)&Adapter_ContextAction_IsMeleeExecution;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -525,7 +491,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_IsMeleeExecutionAttacker";
         b.m_pszFunction = "ContextAction_IsMeleeExecutionAttacker";
         b.m_pAdapter = (void*)&Adapter_ContextAction_IsMeleeExecutionAttacker;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -535,7 +501,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
     }
     {
         ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_pszDescription = "Returns true if the entity is a target in the middle of a melee execution context action";
         b.m_pszScriptName = "ContextAction_IsMeleeExecutionTarget";
         b.m_pszFunction = "ContextAction_IsMeleeExecutionTarget";
@@ -553,7 +519,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_IsRequisitionBattery";
         b.m_pszFunction = "ContextAction_IsRequisitionBattery";
         b.m_pAdapter = (void*)&Adapter_ContextAction_IsRequisitionBattery;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -567,7 +533,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_IsRodeo";
         b.m_pszFunction = "ContextAction_IsRodeo";
         b.m_pAdapter = (void*)&Adapter_ContextAction_IsRodeo;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -581,7 +547,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_IsInVehicle";
         b.m_pszFunction = "ContextAction_IsInVehicle";
         b.m_pAdapter = (void*)&Adapter_ContextAction_IsInVehicle;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -592,7 +558,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
     {
         ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
         b.m_pszDescription = "Returns whether the player is in a zipline context action";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -609,7 +575,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_IsFastball";
         b.m_pszFunction = "ContextAction_IsFastball";
         b.m_pAdapter = (void*)&Adapter_ContextAction_IsFastball;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -623,7 +589,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_IsReviving";
         b.m_pszFunction = "ContextAction_IsReviving";
         b.m_pAdapter = (void*)&Adapter_ContextAction_IsReviving;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -637,7 +603,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_IsBeingRevived";
         b.m_pszFunction = "ContextAction_IsBeingRevived";
         b.m_pAdapter = (void*)&Adapter_ContextAction_IsBeingRevived;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -650,7 +616,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Marks the entity as in the middle of a busy context action (so other things don't interrupt them)";
         b.m_pszScriptName = "ContextAction_SetBusy";
         b.m_pszFunction = "ContextAction_SetBusy";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
         b.m_bIsStatic = 0;
@@ -665,7 +631,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_ClearBusy";
         b.m_pszFunction = "ContextAction_ClearBusy";
         b.m_pAdapter = (void*)&Adapter_ContextAction_ClearBusy;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
         b.m_bIsStatic = 0;
@@ -679,7 +645,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_SetInVehicle";
         b.m_pszFunction = "ContextAction_SetInVehicle";
         b.m_pAdapter = (void*)&Adapter_ContextAction_SetInVehicle;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
         b.m_bIsStatic = 0;
@@ -693,7 +659,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_ClearInVehicle";
         b.m_pszFunction = "ContextAction_ClearInVehicle";
         b.m_pAdapter = (void*)&Adapter_ContextAction_ClearInVehicle;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
         b.m_bIsStatic = 0;
@@ -707,7 +673,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_SetFastball";
         b.m_pszFunction = "ContextAction_SetFastball";
         b.m_pAdapter = (void*)&Adapter_ContextAction_SetFastball;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
         b.m_bIsStatic = 0;
@@ -721,7 +687,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_ClearFastball";
         b.m_pszFunction = "ContextAction_ClearFastball";
         b.m_pAdapter = (void*)&Adapter_ContextAction_ClearFastball;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
         b.m_bIsStatic = 0;
@@ -735,7 +701,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_SetReviving";
         b.m_pszFunction = "ContextAction_SetReviving";
         b.m_pAdapter = (void*)&Adapter_ContextAction_SetReviving;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
         b.m_bIsStatic = 0;
@@ -749,7 +715,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_ClearReviving";
         b.m_pszFunction = "ContextAction_ClearReviving";
         b.m_pAdapter = (void*)&Adapter_ContextAction_ClearReviving;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
         b.m_bIsStatic = 0;
@@ -763,7 +729,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "ContextAction_SetBeingRevived";
         b.m_pszFunction = "ContextAction_SetBeingRevived";
         b.m_pAdapter = (void*)&Adapter_ContextAction_SetBeingRevived;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
         b.m_bIsStatic = 0;
@@ -776,7 +742,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Marks the entity as no longer being revived";
         b.m_pszScriptName = "ContextAction_ClearBeingRevived";
         b.m_pszFunction = "ContextAction_ClearBeingRevived";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
         b.m_bIsStatic = 0;
@@ -790,7 +756,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Returns position that has been offset relative to the view";
         b.m_pszScriptName = "OffsetPositionFromView";
         b.m_pszFunction = "OffsetPositionFromView_Script";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -808,7 +774,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Returns angles that has been offset relative to the view";
         b.m_pszScriptName = "OffsetFromViewAngles";
         b.m_pszFunction = "OffsetFromViewAngles_Script";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -826,7 +792,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Get the amount of currently loaded ammo in the active weapon.";
         b.m_pszScriptName = "GetActiveWeaponPrimaryAmmoLoaded";
         b.m_pszFunction = "Script_GetActiveWeaponPrimaryAmmoLoaded";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -845,7 +811,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "TraceToLocalPlayerSimple";
         b.m_pszFunction = "Script_TraceToLocalPlayerSimple";
         b.m_pAdapter = (void*)&Adapter_TraceToLocalPlayerSimple;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -869,7 +835,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Let script tell code a melee attack has started (for the attacker)";
         b.m_pszScriptName = "PlayerMelee_ExecutionStartAttacker";
         b.m_pszFunction = "PlayerMelee_ExecutionStartAttacker";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -887,7 +853,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "Let script tell code a melee attack has started (for the target/victim)";
         b.m_pszScriptName = "PlayerMelee_ExecutionStartTarget";
         b.m_pszFunction = "PlayerMelee_ExecutionStartTarget";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -906,7 +872,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "PlayerMelee_ExecutionEndAttacker";
         b.m_pszFunction = "PlayerMelee_ExecutionEndAttacker";
         b.m_pAdapter = (void*)&Adapter_PlayerMelee_ExecutionEndAttacker;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -920,7 +886,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "PlayerMelee_ExecutionEndTarget";
         b.m_pszFunction = "PlayerMelee_ExecutionEndTarget";
         b.m_pAdapter = (void*)&Adapter_PlayerMelee_ExecutionEndTarget;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -931,7 +897,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
     {
         ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
         b.m_pszDescription = "Gets the titanSoul for this entity";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -948,7 +914,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszFunction = "Script_IsPhaseShiftedOrPending";
         b.m_pAdapter = (void*)&Adapter_IsPhaseShiftedOrPending;
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -961,7 +927,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "PhaseShiftBegin";
         b.m_pszFunction = "Script_PhaseShiftBegin";
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -980,7 +946,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszFunction = "Script_EnablePhaseShiftFlags";
         b.m_pAdapter = (void*)&Adapter_EnablePhaseShiftFlags;
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
         b.m_bIsStatic = 0;
@@ -994,7 +960,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "DisablePhaseShiftFlags";
         b.m_pszFunction = "Script_DisablePhaseShiftFlags";
         b.m_pAdapter = (void*)&Adapter_DisablePhaseShiftFlags;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
         b.m_bIsStatic = 0;
@@ -1008,7 +974,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszFunction = "Script_PhaseShiftCancel";
         b.m_pAdapter = (void*)&Adapter_PhaseShiftCancel;
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_nReturnType = 0;
         b.m_bIsStatic = 0;
@@ -1022,7 +988,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "PhaseShiftTimeRemaining";
         b.m_pszFunction = "Script_PhaseShiftTimeRemaining";
         b.m_pAdapter = (void*)&Adapter_PhaseShiftTimeRemaining;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -1036,7 +1002,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszFunction = "PhaseShiftTimePassed";
         b.m_pAdapter = (void*)&Adapter_PhaseShiftTimePassed;
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -1047,7 +1013,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
     {
         ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
         b.m_pszDescription = "Gets the entity you are about to phase shift into";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -1064,7 +1030,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "GetPlayerOrNPCViewVector";
         b.m_pszFunction = "ScriptGetPlayerOrNPCViewVector";
         b.m_pAdapter = (void*)&Adapter_GetPlayerOrNPCViewVector;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -1078,7 +1044,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "GetLastFiredTime";
         b.m_pszFunction = "GetLastFiredTime";
         b.m_pAdapter = (void*)&Adapter_GetLastFiredTime;
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -1091,7 +1057,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "AddSharedEnergy";
         b.m_pszFunction = "Script_AddSharedEnergy";
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -1109,7 +1075,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "TakeSharedEnergy";
         b.m_pszFunction = "Script_TakeSharedEnergy";
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -1127,7 +1093,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "CanUseSharedEnergy";
         b.m_pszFunction = "Script_CanUseSharedEnergy";
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -1146,7 +1112,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszFunction = "Script_GetSharedEnergyCount";
         b.m_pAdapter = (void*)&Adapter_GetSharedEnergyCount;
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -1159,7 +1125,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszDescription = "";
         b.m_pszScriptName = "SetSharedEnergyTotal";
         b.m_pszFunction = "Script_SetSharedEnergyTotal";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -1178,7 +1144,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszFunction = "Script_GetSharedEnergyTotal";
         b.m_pAdapter = (void*)&Adapter_GetSharedEnergyTotal;
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -1191,7 +1157,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "SetSharedEnergyRegenRate";
         b.m_pszFunction = "Script_SetSharedEnergyRegenRate";
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -1207,7 +1173,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
     {
         ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszScriptName = "GetSharedEnergyRegenRate";
@@ -1223,7 +1189,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "SetSharedEnergyRegenDelay";
         b.m_pszFunction = "Script_SetSharedEnergyRegenDelay";
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -1242,7 +1208,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszFunction = "Script_GetSharedEnergyRegenDelay";
         b.m_pAdapter = (void*)&Adapter_GetSharedEnergyRegenDelay;
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = nullptr;
@@ -1256,7 +1222,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "SetSharedEnergyPenaltyDuration";
         b.m_pszFunction = "Script_SetSharedEnergyPenaltyDuration";
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = "void";
@@ -1274,7 +1240,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pszScriptName = "SetSharedEnergyLockoutThreshold";
         b.m_pszFunction = "Script_SetSharedEnergyLockoutThreshold";
         b.m_pszDescription = "";
-        b.m_pParamTypes = nullptr;
+        b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
         b.m_bIsStatic = 0;
         b.m_pszReturnType = "void";

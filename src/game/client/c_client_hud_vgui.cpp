@@ -1,5 +1,6 @@
 // Client HUD, VGUI panel, chat scheme, menu, and UI helper methods.
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
@@ -1231,14 +1232,13 @@ struct F2_IMemAlloc
 };
 
 extern F2_IMemAlloc* g_pF2MemAlloc;
-extern "C" F2_IMemAlloc* F2_CreateGlobalMemAlloc(void);
 
 static __forceinline void F2_FreeDirect(void* pMem)
 {
     F2_IMemAlloc* a = g_pF2MemAlloc;
     if (!a)
     {
-        a = F2_CreateGlobalMemAlloc();
+        a = MemAlloc_CreateAs<F2_IMemAlloc>();
         g_pF2MemAlloc = a;
     }
     a->Free(pMem);
@@ -1254,7 +1254,7 @@ static __forceinline void F2_PurgeMemory(void** ppMem, s64* pAllocCnt, s64 growS
             F2_IMemAlloc* a = g_pF2MemAlloc;
             if (!a)
             {
-                a = F2_CreateGlobalMemAlloc();
+                a = MemAlloc_CreateAs<F2_IMemAlloc>();
                 p = *ppMem;
                 g_pF2MemAlloc = a;
             }
@@ -1321,7 +1321,7 @@ extern "C" DECOMP_NOINLINE void* CCvarToggleCheckButton_vfunc37(u8* self, u32 fl
         F2_IMemAlloc* a = g_pF2MemAlloc;
         if (!a)
         {
-            a = F2_CreateGlobalMemAlloc();
+            a = MemAlloc_CreateAs<F2_IMemAlloc>();
             pBuf = *(void**)(self + 0x498);
             g_pF2MemAlloc = a;
         }

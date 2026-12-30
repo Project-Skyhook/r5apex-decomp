@@ -238,6 +238,60 @@ extern "C" DECOMP_NOINLINE void Func_1402A9780(AviRecorderState_t* self, AviPara
         { char errorMsg[512]; CopyAviError(errorMsg, GetAviErrorString(hr)); }
     }
 }
+
+struct AviPlayback
+{
+    byte pad00[0x20];
+    void* file;
+    void* stream;
+    void* frames;
+    int width;
+    int height;
+    byte pad40[8];
+    int start;
+    void* context;
+    void* bitmap;
+    BitmapInfoHeader_t header;
+    byte pad88[8];
+    BitmapInfoHeader_t* info;
+};
+
+extern "C" __declspec(dllimport) s32 __stdcall AVIFileGetStream(void*, void**, u32, int);
+extern "C" __declspec(dllimport) s32 __stdcall AVIStreamStart(void*);
+extern "C" __declspec(dllimport) void* __stdcall AVIStreamGetFrameOpen(void*, BitmapInfoHeader_t*);
+
+// @decomp va=0x1402aad90 symbol=AviPlayback_OpenVideo status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE void AviPlayback_OpenVideo(AviPlayback* self)
+{
+    DibSection_t dib;
+    void* bits;
+    s32 hr = AVIFileGetStream(self->file, &self->stream, 0x73646976, 0);
+    if (hr != 0)
+    {
+        char error[512];
+        CopyAviError(error, GetAviErrorString(hr));
+        return;
+    }
+    self->start = AVIStreamStart(self->stream);
+    void* screen = GetDC(GetDesktopWindow());
+    self->context = CreateCompatibleDC(screen);
+    ReleaseDC(GetDesktopWindow(), screen);
+    self->info = &self->header;
+    self->info->biSize = sizeof(BitmapInfoHeader_t);
+    self->info->biWidth = self->width;
+    self->info->biHeight = self->height;
+    self->info->biPlanes = 1;
+    self->info->biBitCount = 32;
+    self->info->biCompression = 0;
+    self->info->biSizeImage = ((self->info->biWidth * self->info->biBitCount / 8 + 3) & ~3) * self->info->biHeight;
+    self->info->biXPelsPerMeter = 10000;
+    self->info->biYPelsPerMeter = 10000;
+    self->info->biClrUsed = 0;
+    self->info->biClrImportant = 0;
+    self->bitmap = CreateDIBSection(self->context, self->info, 0, &bits, nullptr, 0);
+    GetObjectA(self->bitmap, sizeof(dib), &dib);
+    self->frames = AVIStreamGetFrameOpen(self->stream, &dib.dsBmih);
+}
 } // namespace src_m0
 
 // --- Merged from fe7_avi_add_frame.cpp ---

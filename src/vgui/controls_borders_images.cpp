@@ -1,3 +1,4 @@
+#include "tier0/memalloc_init.h"
 // VGUI borders, RadioImage, ScrollBar, Bitmap, and texture dictionary helpers.
 
 #include <stdint.h>
@@ -364,7 +365,6 @@ struct IMemAllocUC
 };
 
 extern "C" IMemAllocUC* g_pMemAllocUC;
-extern "C" IMemAllocUC* CreateGlobalMemAllocUC();
 
 struct FontRegenUC
 {
@@ -381,7 +381,7 @@ extern "C" void CFontTextureRegen_Release(FontRegenUC* self)
         IMemAllocUC* alloc = g_pMemAllocUC;
         if (!alloc)
         {
-            alloc = CreateGlobalMemAllocUC();
+            alloc = MemAlloc_CreateAs<IMemAllocUC>();
             g_pMemAllocUC = alloc;
         }
         alloc->Free(buf);

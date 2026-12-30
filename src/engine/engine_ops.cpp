@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include <string.h>
 #include <intrin.h>
 #include <windows.h>
@@ -927,7 +928,6 @@ extern "C" {
     void Engine_ResetObj(void* self);                                     // 0x1402a4930
     void* Mem_FreeSized(void* ptr, u64 size);                             // 0x14117fcf0
     void* Engine_Memset_119ffd0(void* dst, s32 v, u64 size);              // 0x14119ffd0
-    IMemAlloc* MemAlloc_Init();                                           // 0x140462930
     void* Engine_FindByName(void* sys, const char* name, s32 zero);       // 0x1404744e0
     void* Engine_ApplyNameAction(void* obj, u8 a, u8 b);                  // 0x140279730
     void Audio_InitSystem();                                              // 0x1402a1ff0
@@ -1018,7 +1018,7 @@ extern "C" DECOMP_NOINLINE void Engine_DrainPoolList(EngPoolDrain* self)
         IMemAlloc* alloc = g_pMemAlloc;
         if (!alloc)
         {
-            alloc = MemAlloc_Init();
+            alloc = MemAlloc_CreateAs<IMemAlloc>();
             g_pMemAlloc = alloc;
         }
         alloc->vtbl->Free(alloc, p);
@@ -1037,7 +1037,7 @@ extern "C" DECOMP_NOINLINE void Engine_AllocAndPushSList(void* unused, s32 tag)
     IMemAlloc* mem = g_pMemAlloc;
     if (!mem)
     {
-        mem = MemAlloc_Init();
+        mem = MemAlloc_CreateAs<IMemAlloc>();
         g_pMemAlloc = mem;
     }
     void* raw = mem->vtbl->Alloc(mem, 0x37);
@@ -1112,7 +1112,6 @@ struct IMemAlloc
 };
 
 extern IMemAlloc* g_pMemAlloc; // 0x14d40b538
-extern "C" IMemAlloc* __fastcall GetMemAlloc(void); // 0x140462930
 
 // =============================================================================
 // 0x140215840 AstGroupA_LinkPrev
@@ -1292,7 +1291,7 @@ extern "C" DECOMP_NOINLINE void Engine_ResetMapAlloc(void)
     }
 
     if (!g_pMemAlloc)
-        g_pMemAlloc = GetMemAlloc();
+        g_pMemAlloc = MemAlloc_CreateAs<IMemAlloc>();
     g_pMemAlloc->vtbl->Compact(g_pMemAlloc);
 }
 
@@ -1460,7 +1459,7 @@ extern "C" DECOMP_NOINLINE void GrowBuf_EnsureAndAppend(GrowBuf* self, const voi
         if (sz)
         {
             if (!g_pMemAlloc)
-                g_pMemAlloc = GetMemAlloc();
+                g_pMemAlloc = MemAlloc_CreateAs<IMemAlloc>();
             void* mem = g_pMemAlloc->vtbl->Alloc(g_pMemAlloc, (size_t)sz);
             memcpy(mem, self->data, (size_t)sz);
             self->data = mem;
@@ -1524,7 +1523,7 @@ extern "C" DECOMP_NOINLINE void CStudioRenderContext_DestroyArray(void* self, Ob
     }
     items = arr->items;
     if (!g_pMemAlloc)
-        g_pMemAlloc = GetMemAlloc();
+        g_pMemAlloc = MemAlloc_CreateAs<IMemAlloc>();
     g_pMemAlloc->vtbl->Free(g_pMemAlloc, items);
     arr->items = nullptr;
 }

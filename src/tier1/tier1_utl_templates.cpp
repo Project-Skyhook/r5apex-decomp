@@ -1,6 +1,7 @@
 // Source Engine Tier0/Tier1/Engine Core Batch A (Clean Linear, Loop, Math & Direct-Call Functions)
 
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include <cstdarg>
 #include <cstring>
 #include <intrin.h>
@@ -1391,7 +1392,6 @@ extern NetSlotTables_U1     g_NetSlotTables_U1;
 extern INetSlotReset_U1*    g_pNetSlotReset_U1;
 extern void*                (*g_pfnStrDupAlloc_U1)(u32 nBytes, s32 nAlign);
 
-extern KeyValPL_U1*         KV_FindKey_U1(KeyValPL_U1* pKV, const char* pszKey, bool bCreate);
 extern const char*          KV_GetString_U1(KeyValPL_U1* pKV, const char* pszKey, const char* pszDef);
 extern const char*          KV_GetNameCall_U1(KeyValPL_U1* pKV);
 extern PlaylistOverride_U1* Playlists_FindOverride_U1(const char* pszVar);
@@ -1478,16 +1478,16 @@ static __forceinline s64 Playlists_GetMaxTeamsFromKV_U1(KeyValPL_U1* pKV)
     if (!pKV)
         return 2;
     KeyValPL_U1* pDef = g_pDefaultsKV_U1;
-    KeyValPL_U1* pVars = KV_FindKey_U1(pKV, "vars", false);
-    KeyValPL_U1* pKey = pVars ? KV_FindKey_U1(pVars, "max_teams", false) : nullptr;
+    KeyValPL_U1* pVars = KeyValueTree::FindKey<KeyValPL_U1>(pKV, "vars", false);
+    KeyValPL_U1* pKey = pVars ? KeyValueTree::FindKey<KeyValPL_U1>(pVars, "max_teams", false) : nullptr;
     if (!pKey)
     {
         if (pDef)
         {
-            KeyValPL_U1* pDefVars = KV_FindKey_U1(pDef, "vars", false);
+            KeyValPL_U1* pDefVars = KeyValueTree::FindKey<KeyValPL_U1>(pDef, "vars", false);
             if (!pDefVars)
                 return 2;
-            pKey = KV_FindKey_U1(pDefVars, "max_teams", false);
+            pKey = KeyValueTree::FindKey<KeyValPL_U1>(pDefVars, "max_teams", false);
         }
         if (!pKey)
             return 2;
@@ -1514,7 +1514,7 @@ static __forceinline s64 Playlists_GetMaxTeamsFromKV_U1(KeyValPL_U1* pKV)
 // @decomp va=0x140279a20 symbol=Playlists_GetMinMaxPlayers status=cleaned name=sub_140279a20 subsys=engine_core
 extern "C" DECOMP_NOINLINE u8 Playlists_GetMinMaxPlayers(const char* pszPlaylist)
 {
-    KeyValPL_U1* pPL = KV_FindKey_U1(g_pPlaylistsRoot_U1, pszPlaylist, false);
+    KeyValPL_U1* pPL = KeyValueTree::FindKey<KeyValPL_U1>(g_pPlaylistsRoot_U1, pszPlaylist, false);
     if (!pPL)
         return 2;
     s32 nMin = 0x80;
@@ -1535,7 +1535,7 @@ extern "C" DECOMP_NOINLINE u8 Playlists_GetMinMaxPlayers(const char* pszPlaylist
 // @decomp va=0x140279ac0 symbol=Playlists_GetMinMaxTeams status=cleaned name=sub_140279ac0 subsys=engine_core
 extern "C" DECOMP_NOINLINE u8 Playlists_GetMinMaxTeams(const char* pszPlaylist)
 {
-    KeyValPL_U1* pPL = KV_FindKey_U1(g_pPlaylistsRoot_U1, pszPlaylist, false);
+    KeyValPL_U1* pPL = KeyValueTree::FindKey<KeyValPL_U1>(g_pPlaylistsRoot_U1, pszPlaylist, false);
     if (!pPL)
         return 2;
     s32 nMin = 0x80;

@@ -1,6 +1,7 @@
 // HUD auto-text element destructors.
 
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include "tier0/sized_delete.h"
 
 // ---------------------------------------------------------------------------
@@ -35,7 +36,6 @@ namespace HudAutoTextDtors {
 
 extern "C"
 {
-    IMemAlloc* CreateGlobalMemAlloc_hat();
 
     void HudAutoText_TopCompetitorName_DtorBase(HudAutoTextBase* self);
     void HudAutoText_LocDistVec_DtorBase(HudAutoTextBase* self);
@@ -57,7 +57,7 @@ static __forceinline HudAutoTextBase* HudAutoText_ScalarDtor(HudAutoTextBase* __
             void* pMem = self->m_pMemory;
             if (!pAlloc)
             {
-                pAlloc = CreateGlobalMemAlloc_hat();
+                pAlloc = MemAlloc_CreateAs<IMemAlloc>();
                 g_pMemAlloc_hat = pAlloc;
                 pMem = self->m_pMemory;
             }
@@ -114,7 +114,6 @@ namespace HudAutoTextWeaponDtors {
 
 extern "C"
 {
-    IMemAlloc* CreateGlobalMemAlloc_hat2();
     void HudAutoText_DtorBase_hat2(HudAutoTextDtorBase* self);
 }
 
@@ -133,7 +132,7 @@ static __forceinline HudAutoTextDtorBase* HudAutoText_ScalarDtor(HudAutoTextDtor
             void* pMem = self->m_pMemory;
             if (!pAlloc)
             {
-                pAlloc = CreateGlobalMemAlloc_hat2();
+                pAlloc = MemAlloc_CreateAs<IMemAlloc>();
                 g_pMemAlloc_hat2 = pAlloc;
                 pMem = self->m_pMemory;
             }

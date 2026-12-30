@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 
 namespace vgui
 {
@@ -1428,7 +1429,6 @@ extern void Panel_ApplySettingsBase(void* self, vgui::KeyValuesSB* inResourceDat
 extern void Panel_ApplySchemeSettingsBase(void* self, vgui::ISchemeSB* pScheme);
 extern void Panel_OnKeyCodeTypedBase(void* self, int code);
 extern vgui::KeyValuesSB* KeyValues_CtorInt(vgui::KeyValuesSB* mem, const char* name, const char* key, int value);
-extern vgui::KeyValuesSB* KeyValues_FindKey(vgui::KeyValuesSB* kv, const char* name, bool bCreate);
 extern void KeyValues_SetStringVal(vgui::KeyValuesSB* kv, const char* value);
 extern const char* KeyValues_GetString(vgui::KeyValuesSB* kv, const char* key, const char* defVal);
 extern int __cdecl atoi(const char* s);
@@ -1839,7 +1839,7 @@ extern "C" DECOMP_NOINLINE void Slider_SendSliderMovedMessage(vgui::SliderLayout
     vgui::IKeyValuesSystemSB* kvSys = reinterpret_cast<vgui::IKeyValuesSystemSB*>(g_KeyValuesSystemSB);
     vgui::KeyValuesSB* mem = static_cast<vgui::KeyValuesSB*>(kvSys->AllocKeyValuesMemory(sizeof(vgui::KeyValuesSB)));
     vgui::KeyValuesSB* kv = mem ? KeyValues_CtorInt(mem, "SliderMoved", "position", self->m_nValue) : nullptr;
-    vgui::KeyValuesSB* sub = KeyValues_FindKey(kv, "panel", true);
+    vgui::KeyValuesSB* sub = KeyValueTree::FindKey<vgui::KeyValuesSB>(kv, "panel", true);
     if (sub)
     {
         sub->m_pValue = self;
@@ -1854,7 +1854,7 @@ extern "C" DECOMP_NOINLINE void Slider_SendSliderDragStartMessage(vgui::SliderLa
     vgui::IKeyValuesSystemSB* kvSys = reinterpret_cast<vgui::IKeyValuesSystemSB*>(g_KeyValuesSystemSB);
     vgui::KeyValuesSB* mem = static_cast<vgui::KeyValuesSB*>(kvSys->AllocKeyValuesMemory(sizeof(vgui::KeyValuesSB)));
     vgui::KeyValuesSB* kv = mem ? KeyValues_CtorInt(mem, "SliderDragStart", "position", self->m_nValue) : nullptr;
-    vgui::KeyValuesSB* sub = KeyValues_FindKey(kv, "panel", true);
+    vgui::KeyValuesSB* sub = KeyValueTree::FindKey<vgui::KeyValuesSB>(kv, "panel", true);
     if (sub)
     {
         sub->m_pValue = self;
@@ -1869,7 +1869,7 @@ extern "C" DECOMP_NOINLINE void Slider_SendSliderDragEndMessage(vgui::SliderLayo
     vgui::IKeyValuesSystemSB* kvSys = reinterpret_cast<vgui::IKeyValuesSystemSB*>(g_KeyValuesSystemSB);
     vgui::KeyValuesSB* mem = static_cast<vgui::KeyValuesSB*>(kvSys->AllocKeyValuesMemory(sizeof(vgui::KeyValuesSB)));
     vgui::KeyValuesSB* kv = mem ? KeyValues_CtorInt(mem, "SliderDragEnd", "position", self->m_nValue) : nullptr;
-    vgui::KeyValuesSB* sub = KeyValues_FindKey(kv, "panel", true);
+    vgui::KeyValuesSB* sub = KeyValueTree::FindKey<vgui::KeyValuesSB>(kv, "panel", true);
     if (sub)
     {
         sub->m_pValue = self;
@@ -1887,7 +1887,7 @@ extern "C" DECOMP_NOINLINE void Slider_GetSettings(vgui::SliderLayout* self, vgu
     if (self->m_pLeftCaption)
     {
         self->m_pLeftCaption->GetText(buf, sizeof(buf));
-        vgui::KeyValuesSB* sub = KeyValues_FindKey(outResourceData, "leftText", true);
+        vgui::KeyValuesSB* sub = KeyValueTree::FindKey<vgui::KeyValuesSB>(outResourceData, "leftText", true);
         if (sub)
             KeyValues_SetStringVal(sub, buf);
     }
@@ -1895,7 +1895,7 @@ extern "C" DECOMP_NOINLINE void Slider_GetSettings(vgui::SliderLayout* self, vgu
     if (self->m_pRightCaption)
     {
         self->m_pRightCaption->GetText(buf, sizeof(buf));
-        vgui::KeyValuesSB* sub = KeyValues_FindKey(outResourceData, "rightText", true);
+        vgui::KeyValuesSB* sub = KeyValueTree::FindKey<vgui::KeyValuesSB>(outResourceData, "rightText", true);
         if (sub)
             KeyValues_SetStringVal(sub, buf);
     }
@@ -1909,7 +1909,7 @@ extern "C" DECOMP_NOINLINE void Slider_ApplySettings(vgui::SliderLayout* self, v
     const char* left = KeyValues_GetString(inResourceData, "leftText", nullptr);
     const char* right = KeyValues_GetString(inResourceData, "rightText", nullptr);
 
-    vgui::KeyValuesSB* thumb = KeyValues_FindKey(inResourceData, "thumbwidth", false);
+    vgui::KeyValuesSB* thumb = KeyValueTree::FindKey<vgui::KeyValuesSB>(inResourceData, "thumbwidth", false);
     if (thumb)
     {
         int thumbWidth = 0;

@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 
 #include <cstring>
 #include <intrin.h>
@@ -34,7 +35,6 @@ extern "C" void CBaseFileSystem_Dtor(void* self);
 extern "C" void CInputStack_UpdateFocus(void* self);
 extern "C" void CZip_DtorInner(void* inner);
 extern "C" void Localize_InitHelper(int32 a, int32 b);
-extern "C" void* KeyValues_FindKey(void* kv, const char* name, bool bCreate);
 extern "C" int32 Q_snprintf_fs(char* dst, int32 maxLen, const char* fmt, ...);
 extern "C" void* MatSys_FindTexture(const char* name);
 extern "C" void* MatSys_CreateTextureFallback(const char* name, int32 a, int32 b, int32 c, void* d);
@@ -746,12 +746,12 @@ extern "C" DECOMP_NOINLINE int32 CLocalize_Init(CLocalizeRaw* self)
 // @decomp va=0x1403abf90 symbol=Material_FindPatchKV status=cleaned name=Material_FindPatchKV subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void* Material_FindPatchKV(const char* prefix, const char* name, void* kv)
 {
-    void* found = KeyValues_FindKey(kv, name, false);
+    void* found = KeyValueTree::FindKey(kv, name, false);
     if (found)
         return found;
     char buf[0x100];
     Q_snprintf_fs(buf, sizeof(buf), "%s_%s", prefix, name);
-    return KeyValues_FindKey(kv, buf, false);
+    return KeyValueTree::FindKey(kv, buf, false);
 }
 
 // @decomp va=0x14039c120 symbol=ImeTextStore_ScalarDeletingDtor status=cleaned name=ImeTextStore::ScalarDeletingDtor subsys=files_and_rpak

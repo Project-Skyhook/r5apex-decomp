@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 
 namespace vgui
 {
@@ -92,7 +93,6 @@ extern vgui::ISurfaceScheme* g_pSchemeSurface;
 extern u8 g_KeyValuesSystem[];
 
 extern const char* KeyValues_GetString(vgui::KeyValues* kv, const char* keyName, const char* defaultValue);
-extern vgui::KeyValues* KeyValues_FindKey(vgui::KeyValues* kv, const char* keyName, bool bCreate);
 extern float roundf(float x);
 extern int CSchemeManager_GetProportionalScaledValueInternal(vgui::CSchemeManager* self, vgui::CScheme* scheme, int normalizedValue);
 extern const char* CScheme_LookupSchemeSetting(vgui::CScheme* self, const char* settingName);
@@ -156,7 +156,7 @@ extern "C" DECOMP_NOINLINE vgui::KeyValues* CScheme_GetInheritableProperties(vgu
 {
     if (!self->m_pInheritable)
         return nullptr;
-    return KeyValues_FindKey(self->m_pInheritable, name, false);
+    return KeyValueTree::FindKey<vgui::KeyValues>(self->m_pInheritable, name, false);
 }
 
 // @decomp va=0x140526cd0 symbol=CScheme_GetBorder status=cleaned name=CScheme::GetBorder subsys=vgui_and_input

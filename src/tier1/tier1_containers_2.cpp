@@ -2,6 +2,7 @@
 // Thread Slots, ConCommandBase, MD5, TLS, Pearson Hash & String Utilities
 
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include "tier0/sized_delete.h"
 #include <cstdarg>
 #include <intrin.h>
@@ -554,7 +555,6 @@ extern void* g_VtblDer_M1_141324D18[];
 extern void* g_VtblDer_M1_141324AC0[];
 extern void* g_VtblDer_M1_141324CD0[];
 extern IMemAlloc_M1*      g_pMemAlloc_M1;
-extern void*              CreateGlobalMemAlloc_M1();
 extern ICollideFree70_M1* g_pPhysCollide_M1;
 extern ICollideFree70_M1* g_pStudioRender_M1;
 extern s32                V_vsnprintf_M1(char* pDst, u64 nMaxLen, const char* pszFmt, va_list ap);
@@ -596,7 +596,7 @@ extern "C" DECOMP_NOINLINE StudioRes18_M1* CStudioVertices_ScalarDelDtor(StudioR
     IMemAlloc_M1* pAlloc = g_pMemAlloc_M1;
     if (!pAlloc)
     {
-        pAlloc = static_cast<IMemAlloc_M1*>(CreateGlobalMemAlloc_M1());
+        pAlloc = static_cast<IMemAlloc_M1*>(MemAlloc_CreateAs<void>());
         g_pMemAlloc_M1 = pAlloc;
     }
     pAlloc->Free28(self->m_pData10);
@@ -613,7 +613,7 @@ extern "C" DECOMP_NOINLINE StudioRes18_M1* CStudioAssetRef_ScalarDelDtor(StudioR
     IMemAlloc_M1* pAlloc = g_pMemAlloc_M1;
     if (!pAlloc)
     {
-        pAlloc = static_cast<IMemAlloc_M1*>(CreateGlobalMemAlloc_M1());
+        pAlloc = static_cast<IMemAlloc_M1*>(MemAlloc_CreateAs<void>());
         g_pMemAlloc_M1 = pAlloc;
     }
     pAlloc->Free28(self->m_pData10);
@@ -630,7 +630,7 @@ extern "C" DECOMP_NOINLINE StudioRes18_M1* CStudioBoneWeightsExtra_ScalarDelDtor
     IMemAlloc_M1* pAlloc = g_pMemAlloc_M1;
     if (!pAlloc)
     {
-        pAlloc = static_cast<IMemAlloc_M1*>(CreateGlobalMemAlloc_M1());
+        pAlloc = static_cast<IMemAlloc_M1*>(MemAlloc_CreateAs<void>());
         g_pMemAlloc_M1 = pAlloc;
     }
     pAlloc->Free28(self->m_pData10);

@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include "vscript/script_cast.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
@@ -106,7 +107,6 @@ extern "C" void Entity_EnableLeech_140FA14E0(void* ent);
 extern "C" void RemoveGrappleTarget_140FA0B80(void* ent);
 extern "C" void AddGrappleTarget_140FA0AD0(void* ent);
 extern "C" void Global_HudVecF_WSS(void* mgr, const Vector* v1, f32 f2);
-extern "C" void* Global_FindKey_WSS(void* kv, const char* name, bool bCreate);
 extern "C" const char* Global_GetKVStr_WSS(void* kv, const char* key, const char* defVal);
 extern "C" void Global_EntAction_WSS();
 extern "C" void* Ent_LookupPtr_WSS_1409D91D0(void* ent);
@@ -361,7 +361,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_get_asset_kv_140a6ecc0(HSquirrelV
     const char* pszVal;
     if (keyName && *keyName)
     {
-        void* pSub = Global_FindKey_WSS(g_pAssetsKV_WSS, "assets", false);
+        void* pSub = KeyValueTree::FindKey(g_pAssetsKV_WSS, "assets", false);
         pszVal = pSub ? Global_GetKVStr_WSS(pSub, keyName, "") : "";
     }
     else

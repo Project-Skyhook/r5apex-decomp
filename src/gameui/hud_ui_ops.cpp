@@ -1,6 +1,7 @@
 // Consolidated Source Engine decompilation unit.
 #include <string.h>
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include "vscript/script_diagnostics.h"
 #include "tier0/sized_delete.h"
 #include <stdint.h>
@@ -173,7 +174,6 @@ extern "C"
     extern void*               g_KeyboardBindingsVtable;
 
     IMemAlloc* CreateGlobalMemAlloc();
-    KeyValues* KeyValues_FindKey(KeyValues* kv, const char* name, bool bCreate);
     void       KeyValues_SetStringValue(KeyValues* kv, const char* value);
     void       Popup_Close(PanelBase* pPopup, s32 code);
     void       GenericConfirmation_PostOpen(GenericConfirmation* self);
@@ -225,7 +225,7 @@ extern "C" void GenericPanelList_OnSliderMoved(PanelBase* self)
         kv->m_iKeyName = (kv->m_iKeyName & 0xFF000000u) | (caseInsensitive & 0x00FFFFFFu);
         *(u8*)((u8*)kv + 3) = (u8)sym;
         *(u16*)((u8*)kv + 0x2A) = (u16)(sym >> 8);
-        KeyValues* dat = KeyValues_FindKey(kv, "Command", true);
+        KeyValues* dat = KeyValueTree::FindKey<KeyValues>(kv, "Command", true);
         if (dat)
             KeyValues_SetStringValue(dat, "PanelListSliderMoved");
         msg = kv;

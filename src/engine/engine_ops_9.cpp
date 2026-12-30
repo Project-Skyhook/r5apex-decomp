@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include <string.h>
 #include <stdlib.h>
 #include <windows.h>
@@ -303,7 +304,6 @@ extern SockSlot24* g_pExtraSocks_2672a0;        // 0x160686880
 
 extern "C" {
     s32 Q_stricmp(const char* a, const char* b);                         // 0x140466d30
-    IMemAlloc* MemAlloc_Init();                                          // 0x140462930
     void sub_140467e60(s32 b);                                           // 0x140467e60
     void sub_140469280();                                                // 0x140469280
     void* sub_14025d0f0(CallbackObj* self, s32 idx);                     // 0x14025d0f0
@@ -320,7 +320,7 @@ static DECOMP_FORCEINLINE IMemAlloc* GetMemAlloc()
     IMemAlloc* m = g_pMemAlloc;
     if (!m)
     {
-        m = MemAlloc_Init();
+        m = MemAlloc_CreateAs<IMemAlloc>();
         g_pMemAlloc = m;
     }
     return m;

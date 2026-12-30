@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include "tier0/sized_delete.h"
 #include <string.h>
 #include <xmmintrin.h>
@@ -134,7 +135,6 @@ struct IMemAlloc
 };
 
 extern IMemAlloc* g_pMemAlloc; // 0x14d40b538
-extern "C" IMemAlloc* __fastcall GetMemAlloc(void); // 0x140462930
 
 // =============================================================================
 // 0x1402fc5b0 Net_PackTimeSeed
@@ -524,10 +524,10 @@ extern "C" DECOMP_NOINLINE void* HttpReqNode_Destroy(HttpReqNode* node)
             Http_CancelConn(node->pMgr, node->pBuf, node->pConn, 0, 10000);
         void* buf = node->pBuf;
         if (!g_pMemAlloc)
-            g_pMemAlloc = GetMemAlloc();
+            g_pMemAlloc = MemAlloc_CreateAs<IMemAlloc>();
         g_pMemAlloc->vtbl->Free(g_pMemAlloc, buf);
         if (!g_pMemAlloc)
-            g_pMemAlloc = GetMemAlloc();
+            g_pMemAlloc = MemAlloc_CreateAs<IMemAlloc>();
         g_pMemAlloc->vtbl->Free(g_pMemAlloc, node);
     }
     return nullptr;

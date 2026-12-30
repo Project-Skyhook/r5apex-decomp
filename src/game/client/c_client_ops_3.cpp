@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include <intrin.h>
 #include <math.h>
 #include <string.h>
@@ -2025,7 +2026,6 @@ struct UtlMem_ex
 
 extern "C" {
     extern IMemAlloc_ex* g_pMemAlloc_ex;
-    IMemAlloc_ex* CreateGlobalMemAlloc_ex();
 
     void sub_1406b7a60(void* self);
     void sub_1405cf4f0();
@@ -2054,7 +2054,7 @@ static __forceinline IMemAlloc_ex* EnsureAlloc_ex()
     IMemAlloc_ex* p = g_pMemAlloc_ex;
     if (!p)
     {
-        p = CreateGlobalMemAlloc_ex();
+        p = MemAlloc_CreateAs<IMemAlloc_ex>();
         g_pMemAlloc_ex = p;
     }
     return p;
@@ -2154,7 +2154,7 @@ struct DissolveEnt_ex
 extern "C" DECOMP_NOINLINE void RBTreePurge_6b3840(Obj_6b3840_ex* self)
 {
     sub_1406b7a60(self);
-    self->m_mem.Purge(g_pMemAlloc_ex, CreateGlobalMemAlloc_ex);
+    self->m_mem.Purge(g_pMemAlloc_ex, MemAlloc_CreateAs<IMemAlloc_ex>);
     self->m_w20 = 0;
     self->m_w22 = 0xFFFF;
     self->m_w1C = 0xFFFF;
@@ -2169,7 +2169,7 @@ extern "C" DECOMP_NOINLINE void CClientShadowMgr_vfunc_3(ShadowMgr_ex* self)
     sub_1405cfb90(self);
     ShadowTree_ex* tree = &self->m_tree;
     sub_1406b3480(tree);
-    tree->m_mem.Purge(g_pMemAlloc_ex, CreateGlobalMemAlloc_ex);
+    tree->m_mem.Purge(g_pMemAlloc_ex, MemAlloc_CreateAs<IMemAlloc_ex>);
     tree->m_w20 = 0;
     tree->m_w22 = 0xFFFF;
     tree->m_w1C = 0xFFFF;
@@ -2203,8 +2203,8 @@ extern "C" DECOMP_NOINLINE void EnsureSubObj_5ef5b0(Ent5ef5b0_ex* self)
 extern "C" DECOMP_NOINLINE void Dtor_880cf0(Obj_880cf0_ex* self)
 {
     sub_140489ff0(&self->m_mem);
-    self->m_mem.Purge(g_pMemAlloc_ex, CreateGlobalMemAlloc_ex);
-    self->m_mem.Purge(g_pMemAlloc_ex, CreateGlobalMemAlloc_ex);
+    self->m_mem.Purge(g_pMemAlloc_ex, MemAlloc_CreateAs<IMemAlloc_ex>);
+    self->m_mem.Purge(g_pMemAlloc_ex, MemAlloc_CreateAs<IMemAlloc_ex>);
     self->vtbl = &g_vtbl_880cf0_ex;
     sub_14083b410(self);
 }
@@ -2314,7 +2314,6 @@ struct CHandle_eb1
 
 extern "C" {
     extern IMemAlloc_eb1* g_pMemAlloc_eb1;
-    IMemAlloc_eb1* CreateGlobalMemAlloc_eb1();
     extern void* g_vtbl_5c4e40_eb1;
     extern struct Iface_eb1* g_pSys_61a420_eb1;
     extern EntInfo_eb1 g_EntList_eb1[1];
@@ -2328,7 +2327,7 @@ static __forceinline IMemAlloc_eb1* EnsureAlloc_eb1()
     IMemAlloc_eb1* p = g_pMemAlloc_eb1;
     if (!p)
     {
-        p = CreateGlobalMemAlloc_eb1();
+        p = MemAlloc_CreateAs<IMemAlloc_eb1>();
         g_pMemAlloc_eb1 = p;
     }
     return p;
@@ -2353,7 +2352,7 @@ struct RBTree_5c4e40_eb1
     {
         sub_1406b7120(this);
         sub_1406b7120(this);
-        m_mem.Purge(g_pMemAlloc_eb1, CreateGlobalMemAlloc_eb1);
+        m_mem.Purge(g_pMemAlloc_eb1, MemAlloc_CreateAs<IMemAlloc_eb1>);
     }
 };
 
@@ -2442,7 +2441,7 @@ extern "C" DECOMP_NOINLINE void PurgePtrList_8394a0(Obj_8394a0_eb1* self)
             void* pMem = self->m_pMemory;
             if (!pAlloc)
             {
-                pAlloc = CreateGlobalMemAlloc_eb1();
+                pAlloc = MemAlloc_CreateAs<IMemAlloc_eb1>();
                 pMem = self->m_pMemory;
                 g_pMemAlloc_eb1 = pAlloc;
             }
@@ -2624,7 +2623,6 @@ struct SmartPtr_ro
 
 extern "C" {
     extern IMemAlloc_ro* g_pMemAlloc_ro;
-    IMemAlloc_ro* CreateGlobalMemAlloc_ro();
     void sub_140736a10(void* p);
     extern void* g_vt_736_ro;
 }
@@ -2634,7 +2632,7 @@ extern "C" {
 extern "C" DECOMP_NOINLINE SmartPtr_ro* CreateRefObj_736c00(SmartPtr_ro* out)
 {
     if (!g_pMemAlloc_ro)
-        g_pMemAlloc_ro = CreateGlobalMemAlloc_ro();
+        g_pMemAlloc_ro = MemAlloc_CreateAs<IMemAlloc_ro>();
     RefObj_ro* p = static_cast<RefObj_ro*>(g_pMemAlloc_ro->Alloc(0x168));
     if (p)
     {
@@ -2747,7 +2745,6 @@ struct List_5ebf70_rm
 extern "C" {
     extern GlobalList_709c60_rm g_List709c60_rm;
     extern IMemAlloc_rm* g_pMemAlloc_rm;
-    IMemAlloc_rm* CreateGlobalMemAlloc_rm();
     void sub_14117fcf0(void* p, size_t sz);
 }
 } // namespace
@@ -2812,7 +2809,7 @@ extern "C" DECOMP_NOINLINE void* DestroyList_5ebf70(UtlList_rm<Node_64_60_rm>* s
             void* pMem = self->m_pMemory;
             if (!pAlloc)
             {
-                pAlloc = CreateGlobalMemAlloc_rm();
+                pAlloc = MemAlloc_CreateAs<IMemAlloc_rm>();
                 pMem = self->m_pMemory;
                 g_pMemAlloc_rm = pAlloc;
             }
@@ -2844,13 +2841,12 @@ struct IMemAlloc_vb
 
 extern "C" {
     extern IMemAlloc_vb* g_pMemAlloc_vb;
-    IMemAlloc_vb* CreateGlobalMemAlloc_vb();
 }
 
 static __forceinline IMemAlloc_vb* MemAlloc_vb()
 {
     if (!g_pMemAlloc_vb)
-        g_pMemAlloc_vb = CreateGlobalMemAlloc_vb();
+        g_pMemAlloc_vb = MemAlloc_CreateAs<IMemAlloc_vb>();
     return g_pMemAlloc_vb;
 }
 

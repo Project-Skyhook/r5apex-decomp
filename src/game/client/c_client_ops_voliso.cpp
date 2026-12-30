@@ -1,6 +1,7 @@
 // @decomp-flags /volatile:iso
 // Client entity factory constructor for prop_survival.
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include <intrin.h>
 
 namespace
@@ -29,7 +30,6 @@ struct EntBase_fv
 
 extern "C" {
     extern IMemAlloc_fv* g_pMemAlloc_fv;
-    IMemAlloc_fv* CreateGlobalMemAlloc_fv();
     void* sub_14119ffd0(void* p, s32 v, size_t n);
     void* sub_1405eb5a0(void* p);
 
@@ -41,7 +41,7 @@ extern "C" {
 static __forceinline void* AllocZero_fv(size_t size)
 {
     if (!g_pMemAlloc_fv)
-        g_pMemAlloc_fv = CreateGlobalMemAlloc_fv();
+        g_pMemAlloc_fv = MemAlloc_CreateAs<IMemAlloc_fv>();
     void* mem = g_pMemAlloc_fv->Alloc(size);
     sub_14119ffd0(mem, 0, size);
     return mem;

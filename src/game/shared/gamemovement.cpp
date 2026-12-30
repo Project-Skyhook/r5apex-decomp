@@ -1,6 +1,7 @@
 // Shared movement, window hint, wallrun curve, projectile, weapon, and particle initializer methods.
 
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include "mathlib/vector.h"
 
 struct CGlobalVars_GM
@@ -362,7 +363,6 @@ extern "C" void CBaseGrenade_InitBoundsServer(void* self, s32 arg);
 extern "C" void C_BaseAnimating_UpdateAttachments(void* self, void* a2, void* a3);
 extern "C" f32 C_WeaponX_ComputeSpreadTime(C_WeaponX_GM* self);
 extern "C" void C_WeaponX_FireEventInternal(void* self, s32 a2, void* a3, s32 a4, u32 a5, s32 a6, u8 a7, u8 a8, s32 a9);
-extern "C" void* KeyValues_FindKeyGM(void* kv, const char* keyName, bool bCreate);
 extern "C" void KeyValues_ReadFieldToOut(void* kv, KeyFieldOut_GM* outVal);
 extern "C" void C_WeaponX_UpdateOwnerSlot(void* adjustedSelf, u16 slot);
 extern "C" void BaseViewport_OnModeChanged(FullscreenViewport_GM* self, void* arg);
@@ -477,7 +477,7 @@ extern "C" DECOMP_NOINLINE KeyFieldOut_GM* C_WeaponX_GetWeaponInfoKeyFieldClient
     u8* info = self->m_pWeaponInfo;
     outVal->m_uType = 0;
     outVal->m_qValue = 0;
-    void* kv = KeyValues_FindKeyGM(*(void**)(info + 0x4560), keyName, false);
+    void* kv = KeyValueTree::FindKey(*(void**)(info + 0x4560), keyName, false);
     if (kv)
     {
         KeyValues_ReadFieldToOut(kv, outVal);
@@ -494,7 +494,7 @@ extern "C" DECOMP_NOINLINE KeyFieldOut_GM* CWeaponX_GetWeaponInfoKeyFieldServer(
     u8* info = self->m_pWeaponInfo;
     outVal->m_uType = 0;
     outVal->m_qValue = 0;
-    void* kv = KeyValues_FindKeyGM(*(void**)(info + 0x4578), keyName, false);
+    void* kv = KeyValueTree::FindKey(*(void**)(info + 0x4578), keyName, false);
     if (kv)
     {
         KeyValues_ReadFieldToOut(kv, outVal);

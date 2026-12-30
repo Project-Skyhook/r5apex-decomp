@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "tier0/platform.h"
+#include "tier0/memalloc_init.h"
 #include "tier0/sized_delete.h"
 
 // Straight-line and low-branch VGUI panel, tree, menu, scrollbar, and control helpers.
@@ -24,7 +25,6 @@ struct IMemAllocG
 };
 
 extern "C" IMemAllocG* g_pMemAllocG;
-extern "C" IMemAllocG* CreateGlobalMemAllocG();
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 
@@ -33,7 +33,7 @@ static __forceinline IMemAllocG* GetMemAllocG()
     IMemAllocG* a = g_pMemAllocG;
     if (!a)
     {
-        a = CreateGlobalMemAllocG();
+        a = MemAlloc_CreateAs<IMemAllocG>();
         g_pMemAllocG = a;
     }
     return a;

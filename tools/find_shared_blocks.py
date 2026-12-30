@@ -30,16 +30,45 @@ def shape(mnemonic, operands):
     return mnemonic, operands
 
 
+def choose_sources(ranges, limit):
+    """Greedily choose helpers by previously uncovered target bytes."""
+    candidates = {k: v for k, v in ranges.items() if len(v) >= 4}
+    covered = []
+    used = 0
+    for _ in range(limit):
+        if not candidates:
+            break
+        source = max(candidates, key=lambda k: (coverage(covered + candidates[k]), -k))
+        covered.extend(candidates.pop(source))
+        total = coverage(covered)
+        if total == used:
+            break
+        yield source, total - used
+        used = total
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--min-size", type=int, default=350)
     parser.add_argument("--window", type=int, default=12)
     parser.add_argument("--min-coverage", type=float, default=0.3)
     parser.add_argument("--limit", type=int, default=30)
+    parser.add_argument("--combine", type=int, metavar="N",
+                        help="Rank each target once using up to N complementary sources")
+    parser.add_argument("--claims", type=Path, help="Skip VAs claimed in this directory")
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
     if args.window < 4 or not 0 <= args.min_coverage <= 1:
         parser.error("Expected window >= 4 and coverage in [0, 1]")
+    if args.combine is not None and args.combine < 1:
+        parser.error("--combine requires a positive source count")
+    if args.claims and not args.claims.is_dir():
+        parser.error("--claims requires an existing directory")
+    claimed = set()
+    if args.claims:
+        for path in args.claims.iterdir():
+            if path.is_file() and re.fullmatch(r"(?:0[xX])?[a-fA-F0-9]+", path.name):
+                claimed.add(int(path.name, 16))
 
     base, rva, text = _load_text_section()
     md = _make_disassembler()
@@ -65,7 +94,7 @@ def main():
         if fn.get("status") in ("library", "sdk"):
             continue
         if va not in sources:
-            if size >= args.min_size:
+            if size >= args.min_size and va not in claimed:
                 pending.append((va, size))
             continue
         for key, start, _ in windows(va, size, 4):
@@ -84,6 +113,18 @@ def main():
                 for src, pos in hits.items():
                     ranges[src].append((start, end))
                     first.setdefault(src, (start, pos))
+        if args.combine:
+            helpers = []
+            for src, gain in choose_sources(ranges, args.combine):
+                name, path = sources[src]
+                helpers.append(dict(source=hex(src), symbol=name, file=str(path),
+                                    offsets=first[src], added=gain))
+            count = sum(h["added"] for h in helpers)
+            if helpers and count >= size * args.min_coverage:
+                primary = {k: v for k, v in helpers[0].items() if k != "added"}
+                rows.append(dict(target=hex(va), size=size, shared=count,
+                                 helpers=helpers, **primary))
+            continue
         for src, intervals in ranges.items():
             count = coverage(intervals)
             if count < size * args.min_coverage or len(intervals) < 4:
@@ -95,7 +136,12 @@ def main():
     if args.json:
         args.json.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf8")
     for row in rows[:args.limit]:
-        print("{target} {shared}/{size} B  {symbol}  {file}".format(**row))
+        if not args.combine:
+            print("{target} {shared}/{size} B  {symbol}  {file}".format(**row))
+            continue
+        print("{target} {shared}/{size} B".format(**row))
+        for helper in row["helpers"]:
+            print("    +{added} B  {symbol}  {file}".format(**helper))
 
 
 if __name__ == "__main__":

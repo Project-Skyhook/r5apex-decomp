@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "game/client/client_list_clear.h"
 #include "tier0/memalloc_init.h"
 #include <intrin.h>
 #include <math.h>
@@ -2676,45 +2677,12 @@ struct IMemAlloc_rm
 
 struct Node_10_08_rm { u8 pad[0x08]; u16 m_Prev; u16 m_Next; u32 pad0C; };
 struct Node_0A_06_rm { u8 pad[0x06]; u16 m_Prev; u16 m_Next; };
-struct Node_10_0C_rm { u8 pad[0x0C]; u16 m_Prev; u16 m_Next; };
+using ClientLists::Node_10_0C_rm;
 struct Node_140_130_rm { u8 pad[0x130]; u16 m_Prev; u16 m_Next; u8 pad134[0x0C]; };
 struct Node_18_10_rm { u8 pad[0x10]; u16 m_Prev; u16 m_Next; u32 pad14; };
 struct Node_64_60_rm { u8 pad[0x60]; u16 m_Prev; u16 m_Next; };
 
-template <typename Node>
-struct UtlList_rm
-{
-    Node* m_pMemory;
-    s64   m_nAllocCount;
-    s64   m_nGrowSize;
-    u16   m_Head;
-    u16   m_Tail;
-    u16   m_FirstFree;
-    u16   m_Count;
-    u16   m_w20;
-    u16   m_w22;
-
-    void RemoveAll()
-    {
-        if (m_w22 != 0xFFFFu)
-        {
-            u16 i = m_Head;
-            while (i != 0xFFFFu)
-            {
-                u16 next = m_pMemory[i].m_Next;
-                Node& elem = m_pMemory[i];
-                elem.m_Prev = i;
-                elem.m_Next = (next == 0xFFFFu) ? m_FirstFree : next;
-                i = next;
-            }
-            if (m_Head != 0xFFFFu)
-                m_FirstFree = m_Head;
-            m_Head = 0xFFFFu;
-            m_Tail = 0xFFFFu;
-            m_Count = 0;
-        }
-    }
-};
+using ClientLists::UtlList_rm;
 
 struct GlobalList_709c60_rm
 {

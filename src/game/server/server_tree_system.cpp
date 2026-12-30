@@ -27,3 +27,30 @@ extern "C" DECOMP_NOINLINE void DestroyTreeGameSystem_140CFD440(TreeGameSystem* 
     self->methods = g_GameSystemMethods_1414D92F8;
     GameSystem_Unregister_140bbf470(self);
 }
+
+namespace
+{
+using EntityTree = UtlTree::CUtlRBTree<u16, 24>;
+using EntityNodes = CUtlMemory<UtlTree::RBNode<u16, 24>>;
+struct EntityTreeSystem
+{
+    const void* methods;
+    u8 pad[0x10];
+    EntityTree tree;
+};
+}
+
+extern "C" void ClearNodes_140E5CF50(EntityTree*);
+
+// @decomp va=0x140e00c20 size=207 symbol=DestroyEntityTreeSystem_140E00C20 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void DestroyEntityTreeSystem_140E00C20(EntityTreeSystem* self)
+{
+    EntityTree* tree = &self->tree;
+    ClearNodes_140E5CF50(tree);
+    tree->m_FirstFree = 0xffff;
+    reinterpret_cast<EntityNodes*>(&tree->m_pElements)->Purge();
+    tree->m_LastAlloc = 0xffff;
+    reinterpret_cast<EntityNodes*>(&tree->m_pElements)->Purge();
+    self->methods = g_GameSystemMethods_1414D92F8;
+    GameSystem_Unregister_140bbf470(self);
+}

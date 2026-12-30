@@ -2,53 +2,15 @@
 // @decomp-flags /GA
 // Squirrel function registration for PlayerMelee lunge and cone-visibility traces.
 #include "tier0/platform.h"
+#include "vscript/script_registration.h"
 
 namespace CombatScript
 {
-struct Arguments
-{
-    int* memory;
-    s64 capacity;
-    s64 growth;
-    int count;
-    ~Arguments();
-};
-
-struct Entry
-{
-    const char* name;
-    const char* native;
-    const char* help;
-    const char* returnType;
-    const char* params;
-    byte flags;
-    byte optional;
-    int paramCount;
-    void* signature;
-    int code;
-    int type;
-    Arguments args;
-    void (*callback)();
-};
-
 extern "C" void Constant_1410572A0(void*, const char*, int);
-extern "C" void Reserve_140317430(Arguments*, int);
-extern "C" void Grow_1401E9C50(Arguments*, s64);
 extern "C" void Callback_140A1D3B0();
 extern "C" void Callback_140A1AD60();
 extern "C" void Callback_140A1ADA0();
 extern "C" void Callback_140A1D300();
-extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
-
-static FORCEINLINE void Append(Arguments& args, int value)
-{
-    int index = args.count;
-    s64 extra = s64(index + 1) - args.capacity;
-    if (extra > 0)
-        Grow_1401E9C50(&args, extra);
-    args.count++;
-    args.memory[index] = value;
-}
 }
 
 // @decomp va=0x1409dd1a0 symbol=PlayerMelee_RegisterScriptFunctions_1409DD1A0 status=cleaned name=PlayerMelee_RegisterScriptFunctions_1409DD1A0 subsys=weapons_and_combat
@@ -56,69 +18,67 @@ extern "C" DECOMP_NOINLINE void PlayerMelee_RegisterScriptFunctions_1409DD1A0(vo
 {
     using namespace CombatScript;
     {
-        static Entry entry;
-        entry.type = 13;
-        entry.args.count = 0;
-        entry.help = "Do a lunge cone trace returning the target closest to center of screen";
-        entry.returnType = "entity";
-        entry.params = "entity player, entity meleeWeapon, int callback";
-        entry.name = "PlayerMelee_LungeConeTrace";
-        entry.native = "PlayerMelee_LungeConeTrace";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.paramCount = 0;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 3);
-        Append(entry.args, 13);
-        Append(entry.args, 13);
-        Append(entry.args, 5);
-        entry.callback = Callback_140A1D3B0;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Do a lunge cone trace returning the target closest to center of screen";
+        entry.m_pszReturnType = "entity";
+        entry.m_pszArgTypes = "entity player, entity meleeWeapon, int callback";
+        entry.m_pszScriptName = "PlayerMelee_LungeConeTrace";
+        entry.m_pszFunction = "PlayerMelee_LungeConeTrace";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_nFlags = 0;
+        entry.m_ParamVec.ReserveParameters(3);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(5);
+        entry.m_pAdapter = (void*)&Callback_140A1D3B0;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.flags = 0;
-        entry.help = "Returns an array of entities that are inside a cone and visible to the player";
-        entry.returnType = "array< VisibleEntityInCone >";
-        entry.params = "entity playerTitan, entity meleeWeapon";
-        entry.name = "PlayerMelee_FindVisibleEntitiesInCone";
-        entry.native = "SHARED_SCRIPT( PlayerMelee_FindVisibleEntitiesInCone )";
-        entry.paramCount = 0;
-        entry.callback = Callback_140A1AD60;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_b28 = 0;
+        entry.m_pszDescription = "Returns an array of entities that are inside a cone and visible to the player";
+        entry.m_pszReturnType = "array< VisibleEntityInCone >";
+        entry.m_pszArgTypes = "entity playerTitan, entity meleeWeapon";
+        entry.m_pszScriptName = "PlayerMelee_FindVisibleEntitiesInCone";
+        entry.m_pszFunction = "SHARED_SCRIPT( PlayerMelee_FindVisibleEntitiesInCone )";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_140A1AD60;
         Register_141058EA0(vm, &entry, nullptr, true, false);
     }
     {
-        static Entry entry;
-        entry.flags = 0;
-        entry.help = "Do a trace for potential melee targets in front of player. Returns a table with keys 'entity' and 'position', which is the hit entity and position";
-        entry.returnType = "table";
-        entry.params = "entity player, float range, bool functionref( entity attacker, entity target ) isValidTargetFunc";
-        entry.name = "PlayerMelee_AttackTrace";
-        entry.native = "SHARED_SCRIPT( Script_PlayerMelee_AttackTrace )";
-        entry.paramCount = 0;
-        entry.callback = Callback_140A1ADA0;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_b28 = 0;
+        entry.m_pszDescription = "Do a trace for potential melee targets in front of player. Returns a table with keys 'entity' and 'position', which is the hit entity and position";
+        entry.m_pszReturnType = "table";
+        entry.m_pszArgTypes = "entity player, float range, bool functionref( entity attacker, entity target ) isValidTargetFunc";
+        entry.m_pszScriptName = "PlayerMelee_AttackTrace";
+        entry.m_pszFunction = "SHARED_SCRIPT( Script_PlayerMelee_AttackTrace )";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_140A1ADA0;
         Register_141058EA0(vm, &entry, nullptr, true, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Casts a slightly smaller version of the player's bounding box to see if they can reach target";
-        entry.name = "PlayerMelee_IsExecutionReachable";
-        entry.native = "Client_Script_PlayerMelee_IsExecutionReachable";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 6;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 3);
-        Append(entry.args, 13);
-        Append(entry.args, 13);
-        Append(entry.args, 1);
-        entry.callback = Callback_140A1D300;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Casts a slightly smaller version of the player's bounding box to see if they can reach target";
+        entry.m_pszScriptName = "PlayerMelee_IsExecutionReachable";
+        entry.m_pszFunction = "Client_Script_PlayerMelee_IsExecutionReachable";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 6;
+        entry.m_ParamVec.ReserveParameters(3);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(1);
+        entry.m_pAdapter = (void*)&Callback_140A1D300;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
 

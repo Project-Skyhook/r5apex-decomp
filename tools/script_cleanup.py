@@ -4,7 +4,41 @@ import struct
 
 # These bindings are initialized in place. Their address is passed as the
 # second argument to the registration routine, without a constructor call.
+DEFAULT_REGISTRATIONS = {
+    0x1405AC130: 9,
+    0x14087FEB0: 5,
+    0x1409F6A30: 5,
+    0x140C01EE0: 7,
+    0x140C06B20: 1,
+    0x140C0BB80: 4,
+    0x140C29420: 1,
+    0x140C35460: 15,
+    0x140C4CC80: 20,
+    0x140D0BAF0: 3,
+    0x140E0BDE0: 3,
+    0x140E23AF0: 5,
+    0x140E40530: 16,
+    0x140FBD4F0: 2,
+    0x1410464A0: 3,
+}
+
+INITIALIZED_REGISTRATIONS = {
+    0x1407A01E0: 5,
+    0x140830850: 5,
+    0x140830D20: 4,
+    0x140833EA0: 11,
+    0x140834A00: 7,
+    0x140874880: 7,
+    0x140893C30: 2,
+    0x14089EC20: 16,
+    0x1408A36D0: 5,
+}
+
 INLINE_REGISTRATIONS = {
+    0x1402B75D0: 5,
+    0x140C38D80: 5,
+    **INITIALIZED_REGISTRATIONS,
+    **DEFAULT_REGISTRATIONS,
     0x1407FDBC0: 33,
     0x1407F1F80: 19,
     0x14077FEC0: 11,
@@ -29,6 +63,21 @@ INLINE_REGISTRATIONS = {
     0x140871830: 1,
     0x140834FE0: 50,
     0x140C19BB0: 13,
+    0x1409D8DA0: 2,
+    0x1409D9910: 1,
+    0x1409DD1A0: 4,
+    0x140FA05C0: 4,
+    0x140FA15C0: 3,
+    0x140FA53D0: 6,
+    0x140FB9620: 5,
+    0x140FEA950: 1,
+    0x140BFEAB0: 1,
+    0x140BB9B40: 2,
+    0x140E48370: 1,
+    0x140CB8EF0: 47,
+    0x141042340: 21,
+    0x14082DA70: 32,
+    0x1408BA710: 27,
 }
 
 # The registration routines construct distinct local statics. Their exit
@@ -110,6 +159,9 @@ def static_bindings(va, body):
     plain = "StaticBinding@ScriptRegistration@@A"
     initialized = "InitializedBinding@ScriptRegistration@@A"
     dynamic = "ScriptFuncBinding@W10RegDyn@detail_reg_dyn@@A"
+    default = "DefaultBinding@ScriptRegistration@@A"
+    runtime = "RuntimeBinding@ScriptRegistration@@A"
+    client = "ScriptFuncBindingDyn@ClientScriptRegistration@@A"
     types = {
         0x1407FDBC0: (plain, "ScriptFuncBindingCtor@W10ParticleReg@@A"),
         0x14088B690: (initialized, "ScriptFuncBindingDyn@ClientCommonInputReg@@A"),
@@ -125,7 +177,20 @@ def static_bindings(va, body):
         0x140834FE0: ("Entry@ClientScript@@A", "RuntimeEntry@GameRulesScript@src_u2@@A",
                       "InlineEntry@GameRulesScript@src_u2@@A"),
         0x140C19BB0: ("Entry@NetworkVariables@src_u5@@A", "DynamicEntry@NetworkVariables@src_u5@@A"),
+        0x140BFEAB0: ("Entry@ServerFreefallScript@src_m4@@A",),
+        0x140BB9B40: ("ScriptFuncBinding@TrainingBindings@src_m7@@A",),
+        0x140E48370: ("Entry@FileNotificationsScript@@A",),
+        0x140CB8EF0: (default, runtime),
+        0x141042340: (default, runtime),
+        0x1402B75D0: (runtime,),
+        0x140C38D80: ("RuntimeEntry@DamageDefScript@@A",),
+        0x14082DA70: (initialized, client),
+        0x1408BA710: (initialized, client),
     }.get(va, (plain,))
+    if va in INITIALIZED_REGISTRATIONS:
+        types = (initialized,)
+    if va in DEFAULT_REGISTRATIONS:
+        types = (default,)
     for lock, local, cleanup in initializers:
         candidates = ["?" + local + "4U" + kind for kind in types]
         matches = [symbol for symbol in candidates if symbol in arguments]

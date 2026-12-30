@@ -2145,6 +2145,12 @@ extern "C" DECOMP_NOINLINE void* C_TriggerSlip_AdjustDtor_1409038b0(void* self, 
 
 extern "C" void* ScalarDeletingDtor_14090cb90(void* self, u32 flags); // 0x14090cb90
 
+// @decomp va=0x14090d844 symbol=C_BaseParticleEntity_AdjustDtor_14090d844 status=cleaned name=C_BaseParticleEntity::vfunc_0 subsys=client_entities
+extern "C" DECOMP_NOINLINE void* C_BaseParticleEntity_AdjustDtor_14090d844(void* self, u32 flags)
+{
+    return ScalarDeletingDtor_14090cb90(AdjustThis<void>(self, 0x10), flags);
+}
+
 // @decomp va=0x14090d820 symbol=C_BaseParticleEntity_AdjustDtor_14090d820 status=cleaned name=C_BaseParticleEntity::vfunc_0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* C_BaseParticleEntity_AdjustDtor_14090d820(void* self, u32 flags)
 {

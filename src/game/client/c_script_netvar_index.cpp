@@ -1,8 +1,9 @@
-#include "vscript/script_numeric.h"
+#include "game/shared/script_netvar_lookup.h"
+
+using namespace ScriptNetVars;
 
 namespace
 {
-using namespace ScriptNumeric;
 struct Entity
 {
     struct Methods
@@ -13,50 +14,11 @@ struct Entity
         int (*ScriptType)(Entity*);
     }* methods;
 };
-extern "C" void SQ_TypeName_14109AED0(VM*, Value*, Value*);
-extern "C" void SQ_ThrowError_1410833A0(VM*, const char*, ...);
 extern "C" const char* Ent_DebugName_1407DC230(void*);
 extern "C" int FindVar_1408894E0(const char*, const char*, int, int, void*);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-extern "C" unsigned long g_MainThread_1641E443C;
-extern "C" int g_Top_14D4EE8B8[2];
-extern "C" void* g_Stack_14D4EE8B8[2][512];
-extern "C" void* g_MainVM_14D4D9700;
-extern "C" void* g_WorkerVM_14D4EA680;
-extern "C" void ScriptError_1408DDB70(const char*, ...);
-
-static FORCEINLINE void* GetVM()
-{
-    unsigned index = GetCurrentThreadId() != g_MainThread_1641E443C;
-    int top = g_Top_14D4EE8B8[index];
-    if (top)
-    {
-        void* vm = g_Stack_14D4EE8B8[index][top];
-        if (vm)
-            return vm;
-    }
-    return index == 0 ? g_MainVM_14D4D9700 : g_WorkerVM_14D4EA680;
 }
 
-static FORCEINLINE bool StringAt(VM* vm, int index, const char*& out, Value& type)
-{
-    Value* arg = vm->args + index;
-    if (arg->type != 0x08000010)
-    {
-        type.tag = 0x01000001;
-        type.object = nullptr;
-        SQ_TypeName_14109AED0(vm, arg, &type);
-        SQ_ThrowError_1410833A0(vm, "wrong argument type, expected '%s' got '%.50s'", "string", type.stringObject + 0x40);
-        if ((type.type & 0x08000000) && --type.object->refs == 0)
-            type.object->Release();
-        return false;
-    }
-    out = *reinterpret_cast<const char* const*>(arg->stringObject + 0x38);
-    return true;
-}
-}
-
-// @decomp va=0x1407dcaa0 symbol=GetScriptNetVarIndex status=cleaned subsys=animation
+// @decomp va=0x1407dcaa0 size=395 symbol=GetScriptNetVarIndex status=cleaned subsys=animation
 extern "C" DECOMP_NOINLINE int GetScriptNetVarIndex(Entity* self, const char* name)
 {
     void* script = GetVM();
@@ -76,4 +38,27 @@ extern "C" DECOMP_NOINLINE int GetScriptNetVarIndex(Entity* self, const char* na
         return -1;
     }
     return FindVar_1408894E0(name, key, index, -1, nullptr);
+}
+
+extern "C" void* g_GlobalVars_16859E480;
+
+// @decomp va=0x14088adf0 size=331 symbol=GetGlobalNetVarIndex_14088ADF0 status=cleaned subsys=client_entities
+extern "C" DECOMP_NOINLINE bool GetGlobalNetVarIndex_14088ADF0(const char* name, int* out)
+{
+    void* script = GetVM();
+    VM* root = reinterpret_cast<VM**>(script)[1];
+    VM* vm = *reinterpret_cast<VM**>(root->shared->pad + 0x4250);
+    // The second argument must be a string. A script type error leaves key unset.
+    const char* key;
+    Value type;
+    StringAt(vm, 1, key, type);
+    *out = FindVar_1408894E0(name, key, 0, -1, nullptr);
+    if (*out < 0)
+        return false;
+    if (!g_GlobalVars_16859E480)
+    {
+        ScriptError_1408DDB70("Cannot use global net vars before entity creation");
+        return false;
+    }
+    return true;
 }

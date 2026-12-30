@@ -3,6 +3,7 @@
 // Consolidated Source Engine decompilation unit.
 #include <intrin.h>
 #include "tier0/platform.h"
+#include "vscript/script_binding_entry.h"
 #include <new>
 
 // --- Merged from zq2c_trigger_heavy.cpp ---
@@ -1269,57 +1270,28 @@ extern "C" void RegisterHudScriptBindings()
 namespace src_m3 {
 namespace WaypointScript
 {
-struct Arguments
-{
-    int* memory;
-    s64 capacity;
-    s64 growth;
-    int count;
-    ~Arguments();
-};
-
-struct Entry
-{
-    const char* name;
-    const char* native;
-    const char* help;
-    const char* returnType;
-    const char* params;
-    byte flags = 1;
-    byte optional;
-    int paramCount;
-    void* signature;
-    int code;
-    int type = 0x21;
-    Arguments args;
-    void (*callback)();
-};
-
 
 struct VM { void* methods; void* vm; };
 extern "C" VM* g_Script_14D4D9700;
 extern "C" byte g_Waypoint_1423204B0[];
 extern "C" byte g_Entity_141F30CF0[];
 extern "C" void RegisterClass_141062CB0(void*, const char*, const char*, void*, void*);
-extern "C" void Register_141058EA0(VM*, Entry*, void*, bool, bool);
-extern "C" void Reserve_140317430(Arguments*, s64);
-extern "C" void Grow_1401E9C50(Arguments*, s64);
 extern "C" void Callback_1408FC510();
 extern "C" void Callback_1408FC470();
 extern "C" void Callback_1408FC430();
 extern "C" void Callback_1408EBA50();
 extern "C" void Callback_1408FC3F0();
 
-static FORCEINLINE void Append(Arguments& args, int type)
+static FORCEINLINE void Append(ScriptRegistration::ParamVec& args, int type)
 {
-    int index = args.count;
-    s64 growth = s64(index + 1) - args.capacity;
+    int index = args.m_Size;
+    s64 growth = s64(index + 1) - args.m_Memory.m_nAllocationCount;
     if (growth > 0)
-        Grow_1401E9C50(&args, growth);
+        UtlMem4_Grow(&args, growth);
     u64 slot;
     _addcarry_u64(0, (s64)index, 0, &slot);
-    ++args.count;
-    args.memory[slot] = type;
+    ++args.m_Size;
+    args.m_Memory[slot] = type;
 }
 }
 
@@ -1330,82 +1302,81 @@ extern "C" DECOMP_NOINLINE void Client_RegisterPlayerWaypointScript()
     VM* vm = g_Script_14D4D9700;
     RegisterClass_141062CB0(vm->vm, "ClientPlayerWaypoint", "wp", g_Waypoint_1423204B0, g_Entity_141F30CF0);
     {
-        static Entry entry;
-        entry.type = 13;
-        entry.returnType = "entity";
-        entry.args.count = 0;
-        entry.help = "";
-        entry.name = "GetFocusedWaypointEnt";
-        entry.native = "Script_GetFocusedWaypointEnt";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.params = "";
-        entry.paramCount = 0;
-        entry.callback = Callback_1408FC510;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_nReturnType = 13;
+        entry.m_pszReturnType = "entity";
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "";
+        entry.m_pszScriptName = "GetFocusedWaypointEnt";
+        entry.m_pszFunction = "Script_GetFocusedWaypointEnt";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszArgTypes = "";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_1408FC510;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.help = "";
-        entry.params = "entity wp";
-        entry.args.count = 0;
-        entry.name = "SetFocusedWaypointForced";
-        entry.native = "Script_SetFocusedWaypointForced";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = "void";
-        entry.paramCount = 0;
-        entry.type = 0;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        Append(entry.args, 13);
-        entry.callback = Callback_1408FC470;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_pszDescription = "";
+        entry.m_pszArgTypes = "entity wp";
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszScriptName = "SetFocusedWaypointForced";
+        entry.m_pszFunction = "Script_SetFocusedWaypointForced";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = "void";
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 0;
+        entry.m_ParamVec.ReserveParameters(1);
+        Append(entry.m_ParamVec, 13);
+        entry.m_pAdapter = (void*)&Callback_1408FC470;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.help = "";
-        entry.args.count = 0;
-        entry.name = "SetFocusedWaypointForcedClear";
-        entry.native = "Script_SetFocusedWaypointForcedClear";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = "void";
-        entry.params = "";
-        entry.paramCount = 0;
-        entry.type = 0;
-        entry.callback = Callback_1408FC430;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_pszDescription = "";
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszScriptName = "SetFocusedWaypointForcedClear";
+        entry.m_pszFunction = "Script_SetFocusedWaypointForcedClear";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = "void";
+        entry.m_pszArgTypes = "";
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 0;
+        entry.m_pAdapter = (void*)&Callback_1408FC430;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.help = "Gets all the poi player waypoints within range of the player";
-        entry.params = "";
-        entry.returnType = "array< entity >";
-        entry.flags = 0;
-        entry.name = "GetNearbyPlayerWaypointPOIs";
-        entry.native = "Script_GetNearbyPlayerWaypointPOIs";
-        entry.paramCount = 0;
-        entry.callback = Callback_1408EBA50;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_pszDescription = "Gets all the poi player waypoints within range of the player";
+        entry.m_pszArgTypes = "";
+        entry.m_pszReturnType = "array< entity >";
+        entry.m_b28 = 0;
+        entry.m_pszScriptName = "GetNearbyPlayerWaypointPOIs";
+        entry.m_pszFunction = "Script_GetNearbyPlayerWaypointPOIs";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_1408EBA50;
         Register_141058EA0(vm, &entry, nullptr, true, false);
     }
     {
-        static Entry entry;
-        entry.help = "Resets all the poi player waypoints to not visible";
-        entry.args.count = 0;
-        entry.name = "ResetWaypointVisibilities";
-        entry.native = "Script_ResetWaypointVisibilities";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 0;
-        entry.callback = Callback_1408FC3F0;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_pszDescription = "Resets all the poi player waypoints to not visible";
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszScriptName = "ResetWaypointVisibilities";
+        entry.m_pszFunction = "Script_ResetWaypointVisibilities";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 0;
+        entry.m_pAdapter = (void*)&Callback_1408FC3F0;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
 }

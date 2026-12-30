@@ -1,148 +1,23 @@
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
 // Static client Squirrel script function registration tables.
-#include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
-#include "vscript/native_registration.h"
+#include "vscript/script_registration.h"
 #include <emmintrin.h>
 
-// ===========================================================================
-namespace ClientStaticScriptRegA
+namespace ClientScriptRegistration
 {
-struct ParamVec
-{
-    int* m_pMemory;
-    s64  m_nCapacity;
-    s64  m_nGrowSize;
-    s32  m_Size;
-    s32  m_pad;
-
-    FORCEINLINE void SetCount(int n) { m_nGrowSize = 1; Reserve(n); }
-    void Reserve(int n);
-    void Grow(s64 num);
-    FORCEINLINE void AddToTail(int v)
-    {
-        int elem = m_Size;
-        s64 num = (s64)(elem + 1) - m_nCapacity;
-        if (num > 0) Grow(num);
-        m_Size++;
-        m_pMemory[elem] = v;
-    }
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-
-    FORCEINLINE ScriptFuncBinding() : m_pszFunction(nullptr), m_pszDescription(nullptr),
-        m_pszReturnType(nullptr), m_pszArgTypes(nullptr), m_b28(1), m_bIsStatic(0),
-        m_nFlags(0), m_pParamTypes(nullptr), m_nParamCount(0), m_nReturnType(0x21)
-    {
-        m_ParamVec.m_pMemory = nullptr;
-        m_ParamVec.m_nCapacity = 0;
-        m_ParamVec.m_nGrowSize = 0;
-        m_ParamVec.m_Size = 0;
-    }
-    ~ScriptFuncBinding();
-};
+using ScriptFuncBinding = ScriptRegistration::InitializedBinding;
+extern "C" void* InitIntVectorStorage_1401E9980(ScriptRegistration::ParamVec* v, int nGrow, s64 nInit);
 
 struct alignas(16) ScriptFuncBindingDyn : ScriptFuncBinding
 {
     ScriptFuncBindingDyn();
-    ~ScriptFuncBindingDyn();
 };
-
-} // namespace ClientStaticScriptRegA
-
-namespace ClientStaticScriptRegA
-{
-
-extern "C"
-{
-    extern void* g_W11RegStatus_VM_14D4151F0;
-    extern void* g_W11RegStatus_VM_14D4D9700;
-    void UtlMem_Init(ParamVec* v, int nGrow, s64 nInit);
-    void Adapter_ClientIsPreCaching();
-    void Adapter_SetLevelNameForLoading();
-    void Adapter_PreCacheLevelDuringVideo();
-    void Adapter_ClientPreCacheLevel();
-    void Adapter_VPKNotifyFile();
-    void Adapter_Origin_ShowInviteFriendsDialog();
-    void Adapter_Origin_IsOverlayAvailable();
-    void Adapter_Origin_IsJoinable();
-    void Adapter_Origin_IsReady();
-    void Adapter_Origin_IsOnline();
-    void Adapter_Origin_IsUpToDate();
-    void Adapter_Origin_IsEnabled();
-    void Adapter_DoInviteToBeFriend();
-    void Adapter_DoInviteToParty();
-    void Adapter_GetTotalPendingPlayersLoading();
-    void Adapter_GetTotalPendingPlayersConnecting();
-    void Adapter_GetTotalPendingPlayersReserved();
-    void Adapter_GetTeamPendingPlayersLoading();
-    void Adapter_GetTeamPendingPlayersConnecting();
-    void Adapter_GetTeamPendingPlayersReserved();
-    void Adapter_IsPartyMember();
-    void Adapter_AmIPartyLeader();
-    void Adapter_GetLobbyType();
-    void Adapter_HasNonFullyInstalledAssetsLoaded();
-    void Adapter_GetGameFullyInstalledProgress();
-    void Adapter_IsGamePartiallyInstalled();
-    void Adapter_IsGameFullyInstalled();
-    void Adapter_SetMatchmakingPlaylist();
-    void Adapter_AreWeMatchmaking();
-    void Adapter_CancelMatchmaking();
-    void Adapter_StopMatchmaking();
-    void Adapter_StartMatchmaking();
-    void Adapter_Dev_DamageDef_GetSettingByKeyField();
-    void Adapter_DamageDef_GetDeathProtection();
-    void Adapter_DamageDef_GetObituary();
-    void Adapter_DamageDef_GetName();
-    void Adapter_DamageDef_GetCount();
-    void Adapter_StatusEffect_RegisterDisabledCallback();
-    void Adapter_StatusEffect_RegisterEnabledCallback();
-    void Adapter_StatusEffect_GetTimeRemaining_IgnorePaused();
-    void Adapter_StatusEffect_GetSeverity_IgnorePaused();
-    void Adapter_StatusEffect_IsPaused();
-    void Adapter_StatusEffect_SetPauseStateForAllOfType();
-    void Adapter_StatusEffect_SetPauseState();
-    void Adapter_StatusEffect_SetDuration();
-    void Adapter_StatusEffect_GetAllSeverity();
-    void Adapter_StatusEffect_GetTimeRemaining();
-    void Adapter_StatusEffect_GetSeverity();
-    void Adapter_StatusEffect_StopAll();
-    void Adapter_StatusEffect_StopAllOfType();
-    void Adapter_StatusEffect_Stop();
-    void Adapter_StatusEffect_AddEndless();
-    void Adapter_StatusEffect_AddTimed();
-    void Adapter_Skydive_CalculateVelocity();
-    void Adapter_Skydive_UpdatePoseParameters();
-    void Adapter_Skydive_UpdatePoseParameterTargets();
-    void Adapter_Skydive_CalculateStrafeAngle();
-    void Adapter_Skydive_CalculateSpeed();
-    void Adapter_Skydive_CalculateYaw();
-    void Adapter_Skydive_CalculatePitch();
-}
-
-void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
-void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
 
 ScriptFuncBindingDyn::ScriptFuncBindingDyn()
 {
-    UtlMem_Init(&m_ParamVec, 0, 0);
+    InitIntVectorStorage_1401E9980(&m_ParamVec, 0, 0);
     m_ParamVec.m_Size = 0;
     _mm_store_si128(reinterpret_cast<__m128i*>(&m_pszDescription), _mm_setzero_si128());
     m_pszFunction = nullptr;
@@ -152,6 +27,78 @@ ScriptFuncBindingDyn::ScriptFuncBindingDyn()
     m_nReturnType = 0x21;
     m_pParamTypes = nullptr;
     m_nParamCount = 0;
+}
+
+}
+
+namespace ClientStaticScriptRegA
+{
+using namespace ClientScriptRegistration;
+
+extern "C"
+{
+    extern void* g_W11RegStatus_VM_14D4151F0;
+    extern void* g_W11RegStatus_VM_14D4D9700;
+    void CheckSystemState_1407A7F70();
+    void SqValidateAndRegisterStr();
+    void SqFormatAndRegisterStr();
+    void SQ_ClientGlobal_str1_7a8110();
+    void H1_7AEC60();
+    void SQ_Client_if_bool0_845180();
+    void SQ_Client_if_bool0_8451e0();
+    void SQ_Client_if_bool0_845240();
+    void SQ_Client_if_bool0_8452a0();
+    void SQ_Client_if_bool0_845300();
+    void SQ_Client_if_bool0_845360();
+    void SQ_Client_if_bool0_8453c0();
+    void SQ_RequestFriend_140845420();
+    void Adapter_DoInviteToParty_1408454C0();
+    void Adapter_GetTotalPendingPlayersLoading_140845530();
+    void Adapter_GetTotalPendingPlayersConnecting_140845810();
+    void Adapter_GetTotalPendingPlayersReserved_140845AF0();
+    void SqTeam_GetStatB40();
+    void SqTeam_GetStatB3C();
+    void SqTeam_GetStatB38();
+    void SQ_Client_ent_bool_8460a0();
+    void SqIsLevelActiveAndValid();
+    void SQ_ClientGlobal_str0_846190();
+    void ES1_847750();
+    void SQ_ClientReadFloat_8477A0();
+    void SQ_Client_if_bool0_847840();
+    void SQ_Client_if_bool0_8478a0();
+    void SQ_ClientGlobal_str1_847900();
+    void SQ_ClientGlobal_bool0_847950();
+    void SQ_ClientGlobal_void0_8479a0();
+    void SQ_ClientGlobal_void0_8479e0();
+    void SQ_ClientGlobal_str1_847a20();
+    void Adapter_Dev_DamageDef_GetSettingByKeyField_1408FA3D0();
+    void SQ_Client_GetDamageDefFlag();
+    void SQ_Client_GetDamageDefName();
+    void SqGetSlotDescName();
+    void SQ_ClientReadInt_8FA730();
+    void SqDoSlotActionA();
+    void SqDoSlotActionB();
+    void SQ_TypedReadIndexedFloat_1408FA8E0();
+    void SQ_TypedReadIndexedFloat_1408FA9B0();
+    void Script_StatusEffect_IsPaused_1408FAA80();
+    void SQ_ClientReadInt_8FAC10();
+    void sub_1408facf0();
+    void SQStatusEffect_SetNewDuration_1408FAD80();
+    void ScriptEntityQuery_1408FAE20();
+    void SQ_TypedReadIndexedFloat_1408FAEF0();
+    void SQ_TypedReadIndexedFloat_1408FAFC0();
+    void Adapter_StatusEffect_StopAll_1408FB090();
+    void Adapter_StatusEffect_StopAllOfType_1408FB250();
+    void sub_1408fb4b0();
+    void SQStatusEffect_AddEndless_1408FB540();
+    void SQ_StartStatusEffect_1408FB620();
+    void SQ_QueryEntityVector_1408FDEF0();
+    void SQEntity_ApplyFloat_1408FE0F0();
+    void SQ_ApplyEntityValues_1408FE170();
+    void SQ_ClientReadFloat_8FE240();
+    void SQ_QueryEntityValue_1408FE340();
+    void SQ_QueryEntityValue_1408FE460();
+    void SQ_QueryVector_1408FE580();
 }
 
 // @decomp va=0x14089ec20 symbol=RegisterStatusEffectScriptFuncs_14089EC20 status=cleaned name=RegisterStatusEffectScriptFuncs subsys=client_entities
@@ -170,13 +117,13 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_0.m_pszFunction = "Script_StatusEffect_AddTimed";
         s_bind_0.m_pszReturnType = "int";
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_ParamVec.SetCount(5);
-        s_bind_0.m_ParamVec.AddToTail(13);
-        s_bind_0.m_ParamVec.AddToTail(5);
-        s_bind_0.m_ParamVec.AddToTail(1);
-        s_bind_0.m_ParamVec.AddToTail(1);
-        s_bind_0.m_ParamVec.AddToTail(1);
-        s_bind_0.m_pAdapter = (void*)&Adapter_StatusEffect_AddTimed;
+        s_bind_0.m_ParamVec.ReserveParameters(5);
+        s_bind_0.m_ParamVec.AddParameter(13);
+        s_bind_0.m_ParamVec.AddParameter(5);
+        s_bind_0.m_ParamVec.AddParameter(1);
+        s_bind_0.m_ParamVec.AddParameter(1);
+        s_bind_0.m_ParamVec.AddParameter(1);
+        s_bind_0.m_pAdapter = (void*)&SQ_StartStatusEffect_1408FB620;
         Register_141058EA0(vm, &s_bind_0, 0, false, false);
     }
     {
@@ -192,11 +139,11 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_1.m_pszReturnType = "int";
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 5;
-        s_bind_1.m_ParamVec.SetCount(3);
-        s_bind_1.m_ParamVec.AddToTail(13);
-        s_bind_1.m_ParamVec.AddToTail(5);
-        s_bind_1.m_ParamVec.AddToTail(1);
-        s_bind_1.m_pAdapter = (void*)&Adapter_StatusEffect_AddEndless;
+        s_bind_1.m_ParamVec.ReserveParameters(3);
+        s_bind_1.m_ParamVec.AddParameter(13);
+        s_bind_1.m_ParamVec.AddParameter(5);
+        s_bind_1.m_ParamVec.AddParameter(1);
+        s_bind_1.m_pAdapter = (void*)&SQStatusEffect_AddEndless_1408FB540;
         Register_141058EA0(vm, &s_bind_1, 0, false, false);
     }
     {
@@ -212,10 +159,10 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_2.m_pszReturnType = "bool";
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_nReturnType = 6;
-        s_bind_2.m_ParamVec.SetCount(2);
-        s_bind_2.m_ParamVec.AddToTail(13);
-        s_bind_2.m_ParamVec.AddToTail(5);
-        s_bind_2.m_pAdapter = (void*)&Adapter_StatusEffect_Stop;
+        s_bind_2.m_ParamVec.ReserveParameters(2);
+        s_bind_2.m_ParamVec.AddParameter(13);
+        s_bind_2.m_ParamVec.AddParameter(5);
+        s_bind_2.m_pAdapter = (void*)&sub_1408fb4b0;
         Register_141058EA0(vm, &s_bind_2, 0, false, false);
     }
     {
@@ -231,10 +178,10 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_3.m_pszArgTypes = "entity ent, int eStatusEffect";
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 5;
-        s_bind_3.m_ParamVec.SetCount(2);
-        s_bind_3.m_ParamVec.AddToTail(13);
-        s_bind_3.m_ParamVec.AddToTail(5);
-        s_bind_3.m_pAdapter = (void*)&Adapter_StatusEffect_StopAllOfType;
+        s_bind_3.m_ParamVec.ReserveParameters(2);
+        s_bind_3.m_ParamVec.AddParameter(13);
+        s_bind_3.m_ParamVec.AddParameter(5);
+        s_bind_3.m_pAdapter = (void*)&Adapter_StatusEffect_StopAllOfType_1408FB250;
         Register_141058EA0(vm, &s_bind_3, 0, false, false);
     }
     {
@@ -249,9 +196,9 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_4.m_pszFunction = "Script_StatusEffect_StopAll";
         s_bind_4.m_pszArgTypes = "entity ent";
         s_bind_4.m_nFlags = 0;
-        s_bind_4.m_ParamVec.SetCount(1);
-        s_bind_4.m_ParamVec.AddToTail(13);
-        s_bind_4.m_pAdapter = (void*)&Adapter_StatusEffect_StopAll;
+        s_bind_4.m_ParamVec.ReserveParameters(1);
+        s_bind_4.m_ParamVec.AddParameter(13);
+        s_bind_4.m_pAdapter = (void*)&Adapter_StatusEffect_StopAll_1408FB090;
         Register_141058EA0(vm, &s_bind_4, 0, false, false);
     }
     {
@@ -267,10 +214,10 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_5.m_pszArgTypes = "entity ent, int eStatusEffect";
         s_bind_5.m_nFlags = 0;
         s_bind_5.m_nReturnType = 1;
-        s_bind_5.m_ParamVec.SetCount(2);
-        s_bind_5.m_ParamVec.AddToTail(13);
-        s_bind_5.m_ParamVec.AddToTail(5);
-        s_bind_5.m_pAdapter = (void*)&Adapter_StatusEffect_GetSeverity;
+        s_bind_5.m_ParamVec.ReserveParameters(2);
+        s_bind_5.m_ParamVec.AddParameter(13);
+        s_bind_5.m_ParamVec.AddParameter(5);
+        s_bind_5.m_pAdapter = (void*)&SQ_TypedReadIndexedFloat_1408FAFC0;
         Register_141058EA0(vm, &s_bind_5, 0, false, false);
     }
     {
@@ -286,10 +233,10 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_6.m_pszArgTypes = "entity ent, int eStatusEffect";
         s_bind_6.m_nFlags = 0;
         s_bind_6.m_nReturnType = 1;
-        s_bind_6.m_ParamVec.SetCount(2);
-        s_bind_6.m_ParamVec.AddToTail(13);
-        s_bind_6.m_ParamVec.AddToTail(5);
-        s_bind_6.m_pAdapter = (void*)&Adapter_StatusEffect_GetTimeRemaining;
+        s_bind_6.m_ParamVec.ReserveParameters(2);
+        s_bind_6.m_ParamVec.AddParameter(13);
+        s_bind_6.m_ParamVec.AddParameter(5);
+        s_bind_6.m_pAdapter = (void*)&SQ_TypedReadIndexedFloat_1408FAEF0;
         Register_141058EA0(vm, &s_bind_6, 0, false, false);
     }
     {
@@ -305,9 +252,9 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_7.m_pszArgTypes = "entity ent";
         s_bind_7.m_nFlags = 0;
         s_bind_7.m_nReturnType = 36;
-        s_bind_7.m_ParamVec.SetCount(1);
-        s_bind_7.m_ParamVec.AddToTail(13);
-        s_bind_7.m_pAdapter = (void*)&Adapter_StatusEffect_GetAllSeverity;
+        s_bind_7.m_ParamVec.ReserveParameters(1);
+        s_bind_7.m_ParamVec.AddParameter(13);
+        s_bind_7.m_pAdapter = (void*)&ScriptEntityQuery_1408FAE20;
         Register_141058EA0(vm, &s_bind_7, 0, false, false);
     }
     {
@@ -323,11 +270,11 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_8.m_pszReturnType = "bool";
         s_bind_8.m_nFlags = 0;
         s_bind_8.m_nReturnType = 6;
-        s_bind_8.m_ParamVec.SetCount(3);
-        s_bind_8.m_ParamVec.AddToTail(13);
-        s_bind_8.m_ParamVec.AddToTail(5);
-        s_bind_8.m_ParamVec.AddToTail(1);
-        s_bind_8.m_pAdapter = (void*)&Adapter_StatusEffect_SetDuration;
+        s_bind_8.m_ParamVec.ReserveParameters(3);
+        s_bind_8.m_ParamVec.AddParameter(13);
+        s_bind_8.m_ParamVec.AddParameter(5);
+        s_bind_8.m_ParamVec.AddParameter(1);
+        s_bind_8.m_pAdapter = (void*)&SQStatusEffect_SetNewDuration_1408FAD80;
         Register_141058EA0(vm, &s_bind_8, 0, false, false);
     }
     {
@@ -343,11 +290,11 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_9.m_pszReturnType = "bool";
         s_bind_9.m_nFlags = 0;
         s_bind_9.m_nReturnType = 6;
-        s_bind_9.m_ParamVec.SetCount(3);
-        s_bind_9.m_ParamVec.AddToTail(13);
-        s_bind_9.m_ParamVec.AddToTail(5);
-        s_bind_9.m_ParamVec.AddToTail(6);
-        s_bind_9.m_pAdapter = (void*)&Adapter_StatusEffect_SetPauseState;
+        s_bind_9.m_ParamVec.ReserveParameters(3);
+        s_bind_9.m_ParamVec.AddParameter(13);
+        s_bind_9.m_ParamVec.AddParameter(5);
+        s_bind_9.m_ParamVec.AddParameter(6);
+        s_bind_9.m_pAdapter = (void*)&sub_1408facf0;
         Register_141058EA0(vm, &s_bind_9, 0, false, false);
     }
     {
@@ -363,11 +310,11 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_10.m_bIsStatic = 0;
         s_bind_10.m_nFlags = 0;
         s_bind_10.m_nReturnType = 5;
-        s_bind_10.m_ParamVec.SetCount(3);
-        s_bind_10.m_ParamVec.AddToTail(13);
-        s_bind_10.m_ParamVec.AddToTail(5);
-        s_bind_10.m_ParamVec.AddToTail(6);
-        s_bind_10.m_pAdapter = (void*)&Adapter_StatusEffect_SetPauseStateForAllOfType;
+        s_bind_10.m_ParamVec.ReserveParameters(3);
+        s_bind_10.m_ParamVec.AddParameter(13);
+        s_bind_10.m_ParamVec.AddParameter(5);
+        s_bind_10.m_ParamVec.AddParameter(6);
+        s_bind_10.m_pAdapter = (void*)&SQ_ClientReadInt_8FAC10;
         Register_141058EA0(vm, &s_bind_10, 0, false, false);
     }
     {
@@ -383,10 +330,10 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_11.m_pszReturnType = "bool";
         s_bind_11.m_nFlags = 0;
         s_bind_11.m_nReturnType = 6;
-        s_bind_11.m_ParamVec.SetCount(2);
-        s_bind_11.m_ParamVec.AddToTail(13);
-        s_bind_11.m_ParamVec.AddToTail(5);
-        s_bind_11.m_pAdapter = (void*)&Adapter_StatusEffect_IsPaused;
+        s_bind_11.m_ParamVec.ReserveParameters(2);
+        s_bind_11.m_ParamVec.AddParameter(13);
+        s_bind_11.m_ParamVec.AddParameter(5);
+        s_bind_11.m_pAdapter = (void*)&Script_StatusEffect_IsPaused_1408FAA80;
         Register_141058EA0(vm, &s_bind_11, 0, false, false);
     }
     {
@@ -402,10 +349,10 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_12.m_pszArgTypes = "entity ent, int eStatusEffect";
         s_bind_12.m_nFlags = 0;
         s_bind_12.m_nReturnType = 1;
-        s_bind_12.m_ParamVec.SetCount(2);
-        s_bind_12.m_ParamVec.AddToTail(13);
-        s_bind_12.m_ParamVec.AddToTail(5);
-        s_bind_12.m_pAdapter = (void*)&Adapter_StatusEffect_GetSeverity_IgnorePaused;
+        s_bind_12.m_ParamVec.ReserveParameters(2);
+        s_bind_12.m_ParamVec.AddParameter(13);
+        s_bind_12.m_ParamVec.AddParameter(5);
+        s_bind_12.m_pAdapter = (void*)&SQ_TypedReadIndexedFloat_1408FA9B0;
         Register_141058EA0(vm, &s_bind_12, 0, false, false);
     }
     {
@@ -421,10 +368,10 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_13.m_pszArgTypes = "entity ent, int eStatusEffect";
         s_bind_13.m_nFlags = 0;
         s_bind_13.m_nReturnType = 1;
-        s_bind_13.m_ParamVec.SetCount(2);
-        s_bind_13.m_ParamVec.AddToTail(13);
-        s_bind_13.m_ParamVec.AddToTail(5);
-        s_bind_13.m_pAdapter = (void*)&Adapter_StatusEffect_GetTimeRemaining_IgnorePaused;
+        s_bind_13.m_ParamVec.ReserveParameters(2);
+        s_bind_13.m_ParamVec.AddParameter(13);
+        s_bind_13.m_ParamVec.AddParameter(5);
+        s_bind_13.m_pAdapter = (void*)&SQ_TypedReadIndexedFloat_1408FA8E0;
         Register_141058EA0(vm, &s_bind_13, 0, false, false);
     }
     {
@@ -439,10 +386,10 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_14.m_pszReturnType = "void";
         s_bind_14.m_pszArgTypes = "int eStatusEffect, void functionref( entity ent, int eStatusEffect, bool actuallyChanged )";
         s_bind_14.m_nFlags = 0;
-        s_bind_14.m_ParamVec.SetCount(2);
-        s_bind_14.m_ParamVec.AddToTail(5);
-        s_bind_14.m_ParamVec.AddToTail(35);
-        s_bind_14.m_pAdapter = (void*)&Adapter_StatusEffect_RegisterEnabledCallback;
+        s_bind_14.m_ParamVec.ReserveParameters(2);
+        s_bind_14.m_ParamVec.AddParameter(5);
+        s_bind_14.m_ParamVec.AddParameter(35);
+        s_bind_14.m_pAdapter = (void*)&SqDoSlotActionB;
         Register_141058EA0(vm, &s_bind_14, 0, false, false);
     }
     {
@@ -457,10 +404,10 @@ extern "C" DECOMP_NOINLINE void RegisterStatusEffectScriptFuncs_14089EC20(void* 
         s_bind_15.m_pszReturnType = "void";
         s_bind_15.m_pszArgTypes = "int eStatusEffect, void functionref( entity ent, int eStatusEffect, bool actuallyChanged )";
         s_bind_15.m_nFlags = 0;
-        s_bind_15.m_ParamVec.SetCount(2);
-        s_bind_15.m_ParamVec.AddToTail(5);
-        s_bind_15.m_ParamVec.AddToTail(35);
-        s_bind_15.m_pAdapter = (void*)&Adapter_StatusEffect_RegisterDisabledCallback;
+        s_bind_15.m_ParamVec.ReserveParameters(2);
+        s_bind_15.m_ParamVec.AddParameter(5);
+        s_bind_15.m_ParamVec.AddParameter(35);
+        s_bind_15.m_pAdapter = (void*)&SqDoSlotActionA;
         Register_141058EA0(vm, &s_bind_15, 0, false, false);
     }
 }
@@ -481,12 +428,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
         s_bind_0.m_pszArgTypes = nullptr;
         s_bind_0.m_pszFunction = "Client_Skydive_CalculatePitch_Script";
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_ParamVec.SetCount(4);
-        s_bind_0.m_ParamVec.AddToTail(13);
-        s_bind_0.m_ParamVec.AddToTail(3);
-        s_bind_0.m_ParamVec.AddToTail(1);
-        s_bind_0.m_ParamVec.AddToTail(1);
-        s_bind_0.m_pAdapter = (void*)&Adapter_Skydive_CalculatePitch;
+        s_bind_0.m_ParamVec.ReserveParameters(4);
+        s_bind_0.m_ParamVec.AddParameter(13);
+        s_bind_0.m_ParamVec.AddParameter(3);
+        s_bind_0.m_ParamVec.AddParameter(1);
+        s_bind_0.m_ParamVec.AddParameter(1);
+        s_bind_0.m_pAdapter = (void*)&SQ_QueryVector_1408FE580;
         Register_141058EA0(vm, &s_bind_0, 0, false, false);
     }
     {
@@ -502,13 +449,13 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
         s_bind_1.m_pszArgTypes = nullptr;
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 1;
-        s_bind_1.m_ParamVec.SetCount(5);
-        s_bind_1.m_ParamVec.AddToTail(13);
-        s_bind_1.m_ParamVec.AddToTail(1);
-        s_bind_1.m_ParamVec.AddToTail(1);
-        s_bind_1.m_ParamVec.AddToTail(1);
-        s_bind_1.m_ParamVec.AddToTail(1);
-        s_bind_1.m_pAdapter = (void*)&Adapter_Skydive_CalculateYaw;
+        s_bind_1.m_ParamVec.ReserveParameters(5);
+        s_bind_1.m_ParamVec.AddParameter(13);
+        s_bind_1.m_ParamVec.AddParameter(1);
+        s_bind_1.m_ParamVec.AddParameter(1);
+        s_bind_1.m_ParamVec.AddParameter(1);
+        s_bind_1.m_ParamVec.AddParameter(1);
+        s_bind_1.m_pAdapter = (void*)&SQ_QueryEntityValue_1408FE460;
         Register_141058EA0(vm, &s_bind_1, 0, false, false);
     }
     {
@@ -524,13 +471,13 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
         s_bind_2.m_pszArgTypes = nullptr;
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_nReturnType = 1;
-        s_bind_2.m_ParamVec.SetCount(5);
-        s_bind_2.m_ParamVec.AddToTail(13);
-        s_bind_2.m_ParamVec.AddToTail(1);
-        s_bind_2.m_ParamVec.AddToTail(1);
-        s_bind_2.m_ParamVec.AddToTail(1);
-        s_bind_2.m_ParamVec.AddToTail(1);
-        s_bind_2.m_pAdapter = (void*)&Adapter_Skydive_CalculateSpeed;
+        s_bind_2.m_ParamVec.ReserveParameters(5);
+        s_bind_2.m_ParamVec.AddParameter(13);
+        s_bind_2.m_ParamVec.AddParameter(1);
+        s_bind_2.m_ParamVec.AddParameter(1);
+        s_bind_2.m_ParamVec.AddParameter(1);
+        s_bind_2.m_ParamVec.AddParameter(1);
+        s_bind_2.m_pAdapter = (void*)&SQ_QueryEntityValue_1408FE340;
         Register_141058EA0(vm, &s_bind_2, 0, false, false);
     }
     {
@@ -546,12 +493,12 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
         s_bind_3.m_pszArgTypes = nullptr;
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 1;
-        s_bind_3.m_ParamVec.SetCount(4);
-        s_bind_3.m_ParamVec.AddToTail(13);
-        s_bind_3.m_ParamVec.AddToTail(1);
-        s_bind_3.m_ParamVec.AddToTail(1);
-        s_bind_3.m_ParamVec.AddToTail(1);
-        s_bind_3.m_pAdapter = (void*)&Adapter_Skydive_CalculateStrafeAngle;
+        s_bind_3.m_ParamVec.ReserveParameters(4);
+        s_bind_3.m_ParamVec.AddParameter(13);
+        s_bind_3.m_ParamVec.AddParameter(1);
+        s_bind_3.m_ParamVec.AddParameter(1);
+        s_bind_3.m_ParamVec.AddParameter(1);
+        s_bind_3.m_pAdapter = (void*)&SQ_ClientReadFloat_8FE240;
         Register_141058EA0(vm, &s_bind_3, 0, false, false);
     }
     {
@@ -566,13 +513,13 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
         s_bind_4.m_pszReturnType = nullptr;
         s_bind_4.m_pszArgTypes = nullptr;
         s_bind_4.m_nFlags = 0;
-        s_bind_4.m_ParamVec.SetCount(5);
-        s_bind_4.m_ParamVec.AddToTail(13);
-        s_bind_4.m_ParamVec.AddToTail(1);
-        s_bind_4.m_ParamVec.AddToTail(1);
-        s_bind_4.m_ParamVec.AddToTail(1);
-        s_bind_4.m_ParamVec.AddToTail(1);
-        s_bind_4.m_pAdapter = (void*)&Adapter_Skydive_UpdatePoseParameterTargets;
+        s_bind_4.m_ParamVec.ReserveParameters(5);
+        s_bind_4.m_ParamVec.AddParameter(13);
+        s_bind_4.m_ParamVec.AddParameter(1);
+        s_bind_4.m_ParamVec.AddParameter(1);
+        s_bind_4.m_ParamVec.AddParameter(1);
+        s_bind_4.m_ParamVec.AddParameter(1);
+        s_bind_4.m_pAdapter = (void*)&SQ_ApplyEntityValues_1408FE170;
         Register_141058EA0(vm, &s_bind_4, 0, false, false);
     }
     {
@@ -587,10 +534,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
         s_bind_5.m_pszReturnType = nullptr;
         s_bind_5.m_pszArgTypes = nullptr;
         s_bind_5.m_nFlags = 0;
-        s_bind_5.m_ParamVec.SetCount(2);
-        s_bind_5.m_ParamVec.AddToTail(13);
-        s_bind_5.m_ParamVec.AddToTail(1);
-        s_bind_5.m_pAdapter = (void*)&Adapter_Skydive_UpdatePoseParameters;
+        s_bind_5.m_ParamVec.ReserveParameters(2);
+        s_bind_5.m_ParamVec.AddParameter(13);
+        s_bind_5.m_ParamVec.AddParameter(1);
+        s_bind_5.m_pAdapter = (void*)&SQEntity_ApplyFloat_1408FE0F0;
         Register_141058EA0(vm, &s_bind_5, 0, false, false);
     }
     {
@@ -606,17 +553,17 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140874880(void* vm)
         s_bind_6.m_pszArgTypes = nullptr;
         s_bind_6.m_nFlags = 0;
         s_bind_6.m_nReturnType = 3;
-        s_bind_6.m_ParamVec.SetCount(9);
-        s_bind_6.m_ParamVec.AddToTail(13);
-        s_bind_6.m_ParamVec.AddToTail(1);
-        s_bind_6.m_ParamVec.AddToTail(1);
-        s_bind_6.m_ParamVec.AddToTail(1);
-        s_bind_6.m_ParamVec.AddToTail(1);
-        s_bind_6.m_ParamVec.AddToTail(1);
-        s_bind_6.m_ParamVec.AddToTail(1);
-        s_bind_6.m_ParamVec.AddToTail(1);
-        s_bind_6.m_ParamVec.AddToTail(1);
-        s_bind_6.m_pAdapter = (void*)&Adapter_Skydive_CalculateVelocity;
+        s_bind_6.m_ParamVec.ReserveParameters(9);
+        s_bind_6.m_ParamVec.AddParameter(13);
+        s_bind_6.m_ParamVec.AddParameter(1);
+        s_bind_6.m_ParamVec.AddParameter(1);
+        s_bind_6.m_ParamVec.AddParameter(1);
+        s_bind_6.m_ParamVec.AddParameter(1);
+        s_bind_6.m_ParamVec.AddParameter(1);
+        s_bind_6.m_ParamVec.AddParameter(1);
+        s_bind_6.m_ParamVec.AddParameter(1);
+        s_bind_6.m_ParamVec.AddParameter(1);
+        s_bind_6.m_pAdapter = (void*)&SQ_QueryEntityVector_1408FDEF0;
         Register_141058EA0(vm, &s_bind_6, 0, false, false);
     }
 }
@@ -637,7 +584,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_0.m_pszReturnType = nullptr;
         s_bind_0.m_pszArgTypes = nullptr;
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_pAdapter = (void*)&Adapter_GetLobbyType;
+        s_bind_0.m_pAdapter = (void*)&SQ_ClientGlobal_str0_846190;
         Register_141058EA0(vm, &s_bind_0, 0, false, false);
     }
     {
@@ -653,7 +600,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_1.m_pszArgTypes = nullptr;
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 6;
-        s_bind_1.m_pAdapter = (void*)&Adapter_AmIPartyLeader;
+        s_bind_1.m_pAdapter = (void*)&SqIsLevelActiveAndValid;
         Register_141058EA0(vm, &s_bind_1, 0, false, false);
     }
     {
@@ -669,9 +616,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_2.m_pszArgTypes = nullptr;
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_nReturnType = 6;
-        s_bind_2.m_ParamVec.SetCount(1);
-        s_bind_2.m_ParamVec.AddToTail(13);
-        s_bind_2.m_pAdapter = (void*)&Adapter_IsPartyMember;
+        s_bind_2.m_ParamVec.ReserveParameters(1);
+        s_bind_2.m_ParamVec.AddParameter(13);
+        s_bind_2.m_pAdapter = (void*)&SQ_Client_ent_bool_8460a0;
         Register_141058EA0(vm, &s_bind_2, 0, false, false);
     }
     {
@@ -687,9 +634,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_3.m_pszArgTypes = nullptr;
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 5;
-        s_bind_3.m_ParamVec.SetCount(1);
-        s_bind_3.m_ParamVec.AddToTail(5);
-        s_bind_3.m_pAdapter = (void*)&Adapter_GetTeamPendingPlayersReserved;
+        s_bind_3.m_ParamVec.ReserveParameters(1);
+        s_bind_3.m_ParamVec.AddParameter(5);
+        s_bind_3.m_pAdapter = (void*)&SqTeam_GetStatB38;
         Register_141058EA0(vm, &s_bind_3, 0, false, false);
     }
     {
@@ -705,9 +652,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_4.m_pszArgTypes = nullptr;
         s_bind_4.m_nFlags = 0;
         s_bind_4.m_nReturnType = 5;
-        s_bind_4.m_ParamVec.SetCount(1);
-        s_bind_4.m_ParamVec.AddToTail(5);
-        s_bind_4.m_pAdapter = (void*)&Adapter_GetTeamPendingPlayersConnecting;
+        s_bind_4.m_ParamVec.ReserveParameters(1);
+        s_bind_4.m_ParamVec.AddParameter(5);
+        s_bind_4.m_pAdapter = (void*)&SqTeam_GetStatB3C;
         Register_141058EA0(vm, &s_bind_4, 0, false, false);
     }
     {
@@ -723,9 +670,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_5.m_pszArgTypes = nullptr;
         s_bind_5.m_nFlags = 0;
         s_bind_5.m_nReturnType = 5;
-        s_bind_5.m_ParamVec.SetCount(1);
-        s_bind_5.m_ParamVec.AddToTail(5);
-        s_bind_5.m_pAdapter = (void*)&Adapter_GetTeamPendingPlayersLoading;
+        s_bind_5.m_ParamVec.ReserveParameters(1);
+        s_bind_5.m_ParamVec.AddParameter(5);
+        s_bind_5.m_pAdapter = (void*)&SqTeam_GetStatB40;
         Register_141058EA0(vm, &s_bind_5, 0, false, false);
     }
     {
@@ -741,7 +688,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_6.m_pszArgTypes = nullptr;
         s_bind_6.m_nFlags = 0;
         s_bind_6.m_nReturnType = 5;
-        s_bind_6.m_pAdapter = (void*)&Adapter_GetTotalPendingPlayersReserved;
+        s_bind_6.m_pAdapter = (void*)&Adapter_GetTotalPendingPlayersReserved_140845AF0;
         Register_141058EA0(vm, &s_bind_6, 0, false, false);
     }
     {
@@ -757,7 +704,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_7.m_pszArgTypes = nullptr;
         s_bind_7.m_nFlags = 0;
         s_bind_7.m_nReturnType = 5;
-        s_bind_7.m_pAdapter = (void*)&Adapter_GetTotalPendingPlayersConnecting;
+        s_bind_7.m_pAdapter = (void*)&Adapter_GetTotalPendingPlayersConnecting_140845810;
         Register_141058EA0(vm, &s_bind_7, 0, false, false);
     }
     {
@@ -773,7 +720,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_8.m_pszArgTypes = nullptr;
         s_bind_8.m_nFlags = 0;
         s_bind_8.m_nReturnType = 5;
-        s_bind_8.m_pAdapter = (void*)&Adapter_GetTotalPendingPlayersLoading;
+        s_bind_8.m_pAdapter = (void*)&Adapter_GetTotalPendingPlayersLoading_140845530;
         Register_141058EA0(vm, &s_bind_8, 0, false, false);
     }
     {
@@ -789,9 +736,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_9.m_bIsStatic = 0;
         s_bind_9.m_nFlags = 0;
         s_bind_9.m_nReturnType = 6;
-        s_bind_9.m_ParamVec.SetCount(1);
-        s_bind_9.m_ParamVec.AddToTail(35);
-        s_bind_9.m_pAdapter = (void*)&Adapter_DoInviteToParty;
+        s_bind_9.m_ParamVec.ReserveParameters(1);
+        s_bind_9.m_ParamVec.AddParameter(35);
+        s_bind_9.m_pAdapter = (void*)&Adapter_DoInviteToParty_1408454C0;
         Register_141058EA0(vm, &s_bind_9, 0, false, false);
     }
     {
@@ -807,9 +754,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140833EA0(void* vm)
         s_bind_10.m_pszArgTypes = nullptr;
         s_bind_10.m_nFlags = 0;
         s_bind_10.m_nReturnType = 6;
-        s_bind_10.m_ParamVec.SetCount(1);
-        s_bind_10.m_ParamVec.AddToTail(34);
-        s_bind_10.m_pAdapter = (void*)&Adapter_DoInviteToBeFriend;
+        s_bind_10.m_ParamVec.ReserveParameters(1);
+        s_bind_10.m_ParamVec.AddParameter(34);
+        s_bind_10.m_pAdapter = (void*)&SQ_RequestFriend_140845420;
         Register_141058EA0(vm, &s_bind_10, 0, false, false);
     }
 }
@@ -831,7 +778,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408A36D0()
         s_bind_0.m_pszReturnType = nullptr;
         s_bind_0.m_pszArgTypes = nullptr;
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_pAdapter = (void*)&Adapter_DamageDef_GetCount;
+        s_bind_0.m_pAdapter = (void*)&SQ_ClientReadInt_8FA730;
         Register_141058EA0(vm, &s_bind_0, 0, false, false);
     }
     {
@@ -847,9 +794,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408A36D0()
         s_bind_1.m_pszArgTypes = nullptr;
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 34;
-        s_bind_1.m_ParamVec.SetCount(1);
-        s_bind_1.m_ParamVec.AddToTail(5);
-        s_bind_1.m_pAdapter = (void*)&Adapter_DamageDef_GetName;
+        s_bind_1.m_ParamVec.ReserveParameters(1);
+        s_bind_1.m_ParamVec.AddParameter(5);
+        s_bind_1.m_pAdapter = (void*)&SqGetSlotDescName;
         Register_141058EA0(vm, &s_bind_1, 0, false, false);
     }
     {
@@ -865,9 +812,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408A36D0()
         s_bind_2.m_pszArgTypes = nullptr;
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_nReturnType = 34;
-        s_bind_2.m_ParamVec.SetCount(1);
-        s_bind_2.m_ParamVec.AddToTail(5);
-        s_bind_2.m_pAdapter = (void*)&Adapter_DamageDef_GetObituary;
+        s_bind_2.m_ParamVec.ReserveParameters(1);
+        s_bind_2.m_ParamVec.AddParameter(5);
+        s_bind_2.m_pAdapter = (void*)&SQ_Client_GetDamageDefName;
         Register_141058EA0(vm, &s_bind_2, 0, false, false);
     }
     {
@@ -883,9 +830,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408A36D0()
         s_bind_3.m_pszArgTypes = nullptr;
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 6;
-        s_bind_3.m_ParamVec.SetCount(1);
-        s_bind_3.m_ParamVec.AddToTail(5);
-        s_bind_3.m_pAdapter = (void*)&Adapter_DamageDef_GetDeathProtection;
+        s_bind_3.m_ParamVec.ReserveParameters(1);
+        s_bind_3.m_ParamVec.AddParameter(5);
+        s_bind_3.m_pAdapter = (void*)&SQ_Client_GetDamageDefFlag;
         Register_141058EA0(vm, &s_bind_3, 0, false, false);
     }
     {
@@ -901,10 +848,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1408A36D0()
         s_bind_4.m_pszArgTypes = nullptr;
         s_bind_4.m_nFlags = 0;
         s_bind_4.m_nReturnType = 36;
-        s_bind_4.m_ParamVec.SetCount(2);
-        s_bind_4.m_ParamVec.AddToTail(5);
-        s_bind_4.m_ParamVec.AddToTail(34);
-        s_bind_4.m_pAdapter = (void*)&Adapter_Dev_DamageDef_GetSettingByKeyField;
+        s_bind_4.m_ParamVec.ReserveParameters(2);
+        s_bind_4.m_ParamVec.AddParameter(5);
+        s_bind_4.m_ParamVec.AddParameter(34);
+        s_bind_4.m_pAdapter = (void*)&Adapter_Dev_DamageDef_GetSettingByKeyField_1408FA3D0;
         Register_141058EA0(vm, &s_bind_4, 0, false, false);
     }
 }
@@ -925,7 +872,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
         s_bind_0.m_pszReturnType = nullptr;
         s_bind_0.m_pszArgTypes = nullptr;
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_pAdapter = (void*)&Adapter_Origin_IsEnabled;
+        s_bind_0.m_pAdapter = (void*)&SQ_Client_if_bool0_8453c0;
         Register_141058EA0(vm, &s_bind_0, 0, false, false);
     }
     {
@@ -941,7 +888,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
         s_bind_1.m_pszArgTypes = nullptr;
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 6;
-        s_bind_1.m_pAdapter = (void*)&Adapter_Origin_IsUpToDate;
+        s_bind_1.m_pAdapter = (void*)&SQ_Client_if_bool0_845360;
         Register_141058EA0(vm, &s_bind_1, 0, false, false);
     }
     {
@@ -957,7 +904,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
         s_bind_2.m_pszArgTypes = nullptr;
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_nReturnType = 6;
-        s_bind_2.m_pAdapter = (void*)&Adapter_Origin_IsOnline;
+        s_bind_2.m_pAdapter = (void*)&SQ_Client_if_bool0_845300;
         Register_141058EA0(vm, &s_bind_2, 0, false, false);
     }
     {
@@ -973,7 +920,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
         s_bind_3.m_pszArgTypes = nullptr;
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 6;
-        s_bind_3.m_pAdapter = (void*)&Adapter_Origin_IsReady;
+        s_bind_3.m_pAdapter = (void*)&SQ_Client_if_bool0_8452a0;
         Register_141058EA0(vm, &s_bind_3, 0, false, false);
     }
     {
@@ -989,7 +936,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
         s_bind_4.m_pszArgTypes = nullptr;
         s_bind_4.m_nFlags = 0;
         s_bind_4.m_nReturnType = 6;
-        s_bind_4.m_pAdapter = (void*)&Adapter_Origin_IsJoinable;
+        s_bind_4.m_pAdapter = (void*)&SQ_Client_if_bool0_845240;
         Register_141058EA0(vm, &s_bind_4, 0, false, false);
     }
     {
@@ -1005,7 +952,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
         s_bind_5.m_pszArgTypes = nullptr;
         s_bind_5.m_nFlags = 0;
         s_bind_5.m_nReturnType = 6;
-        s_bind_5.m_pAdapter = (void*)&Adapter_Origin_IsOverlayAvailable;
+        s_bind_5.m_pAdapter = (void*)&SQ_Client_if_bool0_8451e0;
         Register_141058EA0(vm, &s_bind_5, 0, false, false);
     }
     {
@@ -1021,7 +968,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140834A00(void* vm)
         s_bind_6.m_pszArgTypes = nullptr;
         s_bind_6.m_nFlags = 0;
         s_bind_6.m_nReturnType = 6;
-        s_bind_6.m_pAdapter = (void*)&Adapter_Origin_ShowInviteFriendsDialog;
+        s_bind_6.m_pAdapter = (void*)&SQ_Client_if_bool0_845180;
         Register_141058EA0(vm, &s_bind_6, 0, false, false);
     }
 }
@@ -1042,9 +989,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1407A01E0()
         s_bind_0.m_pszScriptName = "ClientPreCacheLevel";
         s_bind_0.m_pszFunction = "ClientPreCacheLevel";
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_ParamVec.SetCount(1);
-        s_bind_0.m_ParamVec.AddToTail(34);
-        s_bind_0.m_pAdapter = (void*)&Adapter_ClientPreCacheLevel;
+        s_bind_0.m_ParamVec.ReserveParameters(1);
+        s_bind_0.m_ParamVec.AddParameter(34);
+        s_bind_0.m_pAdapter = (void*)&SQ_ClientGlobal_str1_7a8110;
         Register_141058EA0(vm, &s_bind_0, 0, false, false);
     }
     {
@@ -1059,9 +1006,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1407A01E0()
         s_bind_1.m_pszReturnType = nullptr;
         s_bind_1.m_pszArgTypes = nullptr;
         s_bind_1.m_nFlags = 0;
-        s_bind_1.m_ParamVec.SetCount(1);
-        s_bind_1.m_ParamVec.AddToTail(34);
-        s_bind_1.m_pAdapter = (void*)&Adapter_PreCacheLevelDuringVideo;
+        s_bind_1.m_ParamVec.ReserveParameters(1);
+        s_bind_1.m_ParamVec.AddParameter(34);
+        s_bind_1.m_pAdapter = (void*)&SqFormatAndRegisterStr;
         Register_141058EA0(vm, &s_bind_1, 0, false, false);
     }
     {
@@ -1076,9 +1023,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1407A01E0()
         s_bind_2.m_pszReturnType = nullptr;
         s_bind_2.m_pszArgTypes = nullptr;
         s_bind_2.m_nFlags = 0;
-        s_bind_2.m_ParamVec.SetCount(1);
-        s_bind_2.m_ParamVec.AddToTail(34);
-        s_bind_2.m_pAdapter = (void*)&Adapter_SetLevelNameForLoading;
+        s_bind_2.m_ParamVec.ReserveParameters(1);
+        s_bind_2.m_ParamVec.AddParameter(34);
+        s_bind_2.m_pAdapter = (void*)&SqValidateAndRegisterStr;
         Register_141058EA0(vm, &s_bind_2, 0, false, false);
     }
     {
@@ -1094,7 +1041,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1407A01E0()
         s_bind_3.m_pszArgTypes = nullptr;
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 6;
-        s_bind_3.m_pAdapter = (void*)&Adapter_ClientIsPreCaching;
+        s_bind_3.m_pAdapter = (void*)&CheckSystemState_1407A7F70;
         Register_141058EA0(vm, &s_bind_3, 0, false, false);
     }
     {
@@ -1109,9 +1056,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_1407A01E0()
         s_bind_4.m_pszReturnType = nullptr;
         s_bind_4.m_pszArgTypes = nullptr;
         s_bind_4.m_nFlags = 0;
-        s_bind_4.m_ParamVec.SetCount(1);
-        s_bind_4.m_ParamVec.AddToTail(34);
-        s_bind_4.m_pAdapter = (void*)&Adapter_VPKNotifyFile;
+        s_bind_4.m_ParamVec.ReserveParameters(1);
+        s_bind_4.m_ParamVec.AddParameter(34);
+        s_bind_4.m_pAdapter = (void*)&H1_7AEC60;
         Register_141058EA0(vm, &s_bind_4, 0, false, false);
     }
 }
@@ -1131,9 +1078,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830850(void* vm)
         s_bind_0.m_pszScriptName = "StartMatchmaking";
         s_bind_0.m_pszFunction = "StartMatchmaking";
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_ParamVec.SetCount(1);
-        s_bind_0.m_ParamVec.AddToTail(34);
-        s_bind_0.m_pAdapter = (void*)&Adapter_StartMatchmaking;
+        s_bind_0.m_ParamVec.ReserveParameters(1);
+        s_bind_0.m_ParamVec.AddParameter(34);
+        s_bind_0.m_pAdapter = (void*)&SQ_ClientGlobal_str1_847a20;
         Register_141058EA0(vm, &s_bind_0, 0, false, false);
     }
     {
@@ -1148,7 +1095,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830850(void* vm)
         s_bind_1.m_pszReturnType = nullptr;
         s_bind_1.m_pszArgTypes = nullptr;
         s_bind_1.m_nFlags = 0;
-        s_bind_1.m_pAdapter = (void*)&Adapter_StopMatchmaking;
+        s_bind_1.m_pAdapter = (void*)&SQ_ClientGlobal_void0_8479e0;
         Register_141058EA0(vm, &s_bind_1, 0, false, false);
     }
     {
@@ -1163,7 +1110,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830850(void* vm)
         s_bind_2.m_pszReturnType = nullptr;
         s_bind_2.m_pszArgTypes = nullptr;
         s_bind_2.m_nFlags = 0;
-        s_bind_2.m_pAdapter = (void*)&Adapter_CancelMatchmaking;
+        s_bind_2.m_pAdapter = (void*)&SQ_ClientGlobal_void0_8479a0;
         Register_141058EA0(vm, &s_bind_2, 0, false, false);
     }
     {
@@ -1179,7 +1126,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830850(void* vm)
         s_bind_3.m_pszArgTypes = nullptr;
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 6;
-        s_bind_3.m_pAdapter = (void*)&Adapter_AreWeMatchmaking;
+        s_bind_3.m_pAdapter = (void*)&SQ_ClientGlobal_bool0_847950;
         Register_141058EA0(vm, &s_bind_3, 0, false, false);
     }
     {
@@ -1194,9 +1141,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830850(void* vm)
         s_bind_4.m_pszReturnType = nullptr;
         s_bind_4.m_pszArgTypes = nullptr;
         s_bind_4.m_nFlags = 0;
-        s_bind_4.m_ParamVec.SetCount(1);
-        s_bind_4.m_ParamVec.AddToTail(34);
-        s_bind_4.m_pAdapter = (void*)&Adapter_SetMatchmakingPlaylist;
+        s_bind_4.m_ParamVec.ReserveParameters(1);
+        s_bind_4.m_ParamVec.AddParameter(34);
+        s_bind_4.m_pAdapter = (void*)&SQ_ClientGlobal_str1_847900;
         Register_141058EA0(vm, &s_bind_4, 0, false, false);
     }
 }
@@ -1217,7 +1164,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830D20(void* vm)
         s_bind_0.m_pszReturnType = "bool";
         s_bind_0.m_pszArgTypes = "";
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_pAdapter = (void*)&Adapter_IsGameFullyInstalled;
+        s_bind_0.m_pAdapter = (void*)&SQ_Client_if_bool0_8478a0;
         Register_141058EA0(vm, &s_bind_0, 0, false, false);
     }
     {
@@ -1233,7 +1180,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830D20(void* vm)
         s_bind_1.m_pszArgTypes = "";
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 6;
-        s_bind_1.m_pAdapter = (void*)&Adapter_IsGamePartiallyInstalled;
+        s_bind_1.m_pAdapter = (void*)&SQ_Client_if_bool0_847840;
         Register_141058EA0(vm, &s_bind_1, 0, false, false);
     }
     {
@@ -1249,7 +1196,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830D20(void* vm)
         s_bind_2.m_pszArgTypes = "";
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_nReturnType = 1;
-        s_bind_2.m_pAdapter = (void*)&Adapter_GetGameFullyInstalledProgress;
+        s_bind_2.m_pAdapter = (void*)&SQ_ClientReadFloat_8477A0;
         Register_141058EA0(vm, &s_bind_2, 0, false, false);
     }
     {
@@ -1265,117 +1212,19 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140830D20(void* vm)
         s_bind_3.m_pszArgTypes = "";
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 6;
-        s_bind_3.m_pAdapter = (void*)&Adapter_HasNonFullyInstalledAssetsLoaded;
+        s_bind_3.m_pAdapter = (void*)&ES1_847750;
         Register_141058EA0(vm, &s_bind_3, 0, false, false);
     }
 }
 } // namespace ClientStaticScriptRegA
 
-// ===========================================================================
 namespace ClientStaticScriptRegB
 {
-struct ParamVec
-{
-    int* m_pMemory;
-    s64  m_nCapacity;
-    s64  m_nGrowSize;
-    s32  m_Size;
-    s32  m_pad;
-
-    FORCEINLINE void SetCount(int n) { m_nGrowSize = 1; Reserve(n); }
-    void Reserve(int n);
-    void Grow(s64 num);
-    FORCEINLINE void AddToTailRef(int v) { int tmp = v; _AddToTailRef(&tmp); }
-    void _AddToTailRef(const int* v);
-    FORCEINLINE void AddToTail(int v)
-    {
-        int elem = m_Size;
-        s64 num = (s64)(elem + 1) - m_nCapacity;
-        if (num > 0) Grow(num);
-        m_Size++;
-        m_pMemory[elem] = v;
-    }
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-
-    FORCEINLINE ScriptFuncBinding() : m_pszFunction(nullptr), m_pszDescription(nullptr),
-        m_pszReturnType(nullptr), m_pszArgTypes(nullptr), m_b28(1), m_bIsStatic(0),
-        m_nFlags(0), m_pParamTypes(nullptr), m_nParamCount(0), m_nReturnType(0x21)
-    {
-        m_ParamVec.m_pMemory = nullptr;
-        m_ParamVec.m_nCapacity = 0;
-        m_ParamVec.m_nGrowSize = 0;
-        m_ParamVec.m_Size = 0;
-    }
-    ~ScriptFuncBinding();
-};
-
-struct alignas(16) ScriptFuncBindingInline
-{
-    const char* m_pszScriptName;
-    const char* m_pszFunction;
-    const char* m_pszDescription;
-    const char* m_pszReturnType;
-    const char* m_pszArgTypes;
-    u8          m_b28;
-    u8          m_bIsStatic;
-    u8          pad_2a[2];
-    s32         m_nFlags;
-    const char* m_pParamTypes;
-    s32         m_nParamCount;
-    s32         m_nReturnType;
-    ParamVec    m_ParamVec;
-    void*       m_pAdapter;
-
-    FORCEINLINE ScriptFuncBindingInline()
-    {
-        m_ParamVec.m_nGrowSize = 0;
-        _mm_store_si128(reinterpret_cast<__m128i*>(&m_ParamVec.m_pMemory), _mm_setzero_si128());
-        _mm_store_si128(reinterpret_cast<__m128i*>(&m_pszDescription), _mm_setzero_si128());
-        m_ParamVec.m_Size = 0;
-        m_pszFunction = nullptr;
-        m_pszArgTypes = nullptr;
-        m_b28 = 1;
-        m_bIsStatic = 0;
-        m_nReturnType = 0x21;
-        m_pParamTypes = nullptr;
-        m_nParamCount = 0;
-    }
-    ~ScriptFuncBindingInline();
-};
-
-struct alignas(16) ScriptFuncBindingDyn : ScriptFuncBinding
-{
-    ScriptFuncBindingDyn();
-    ~ScriptFuncBindingDyn();
-};
-
-} // namespace ClientStaticScriptRegB
-
-namespace ClientStaticScriptRegB
-{
+using namespace ClientScriptRegistration;
 
 extern "C"
 {
     extern void* g_W11RegClient_VM_14D4D9700;
-    void UtlMem_Init(ParamVec* v, int nGrow, s64 nInit);
-    void ScriptVec_AddRef(ParamVec* v, const int& val);
     void ClientRegSub_82DA70(void* vm);
     void ClientRegSub_830850(void* vm);
     void ClientRegSub_833EA0(void* vm);
@@ -1388,8 +1237,8 @@ extern "C"
     void ClientAdapter_Unused_1407AA450();
     void ClientAdapter_Unused_1407AA4D0();
     void ClientAdapter_Unused_1407AA580();
-    void Adapter_DevLobbyIsFrozen();
-    void Adapter_DoTraceCoordCheck();
+    void ES1_7AD660();
+    void H1_7AEC60();
     void ClientAdapter_Unused_7AEC60_b();
     void ClientAdapter_Unused_140843750();
     void ClientAdapter_Unused_843750_b();
@@ -1432,81 +1281,63 @@ extern "C"
     void ClientAdapter_Unused_140845030();
     void ClientAdapter_Unused_1408450B0();
     void ClientAdapter_Unused_140845130();
-    void Adapter_GetMaxTeamsForPlaylistName();
-    void Adapter_GetMaxPlayersForPlaylistName();
-    void Adapter_GetCurrentPlaylistVarFloat();
-    void Adapter_GetCurrentPlaylistVarInt();
-    void Adapter_GetCurrentPlaylistVarBool();
-    void Adapter_GetCurrentPlaylistVarString();
-    void Adapter_GetPlaylistVarFloat();
-    void Adapter_GetPlaylistVarInt();
-    void Adapter_GetPlaylistVarBool();
-    void Adapter_GetPlaylistVarString();
-    void Adapter_GetCurrentPlaylistVarOrUseValueOriginal();
-    void Adapter_GetCurrentPlaylistName();
-    void Adapter_GetPlaylistVarOrUseValueOriginal();
-    void Adapter_GetPlaylistName();
-    void Adapter_GetPlaylistCount();
-    void Adapter_GetGamemodeVarOrUseValue();
-    void Adapter_GetLobbyTeamsShowAsBalanced();
-    void Adapter_IsCoopMatch();
-    void Adapter_IsPrivateMatch();
-    void Adapter_GetPlaylistMapsCount();
-    void Adapter_GetCurrentPlaylistMapsCount();
-    void Adapter_GetPlaylistGamemodeByIndexMapByIndex();
-    void Adapter_GetCurrentPlaylistGamemodeByIndexMapByIndex();
-    void Adapter_GetPlaylistGamemodeByIndexMapsCount();
-    void Adapter_GetCurrentPlaylistGamemodeByIndexMapsCount();
-    void Adapter_GetCurrentPlaylistGamemodeByIndexVar();
-    void Adapter_GetPlaylistGamemodeByIndexVar();
-    void Adapter_GetPlaylistGamemodeByIndex();
-    void Adapter_GetCurrentPlaylistGamemodeByIndex();
-    void Adapter_GetPlaylistGamemodesCount();
-    void Adapter_GetCurrentPlaylistGamemodesCount();
-    void Adapter_TraceLOSMultiple();
-    void Adapter_TraceLine();
-    void Adapter_TraceLineHighDetail();
-    void Adapter_TraceHull();
-    void Adapter_TraceHullEntsOnly();
-    void Adapter_TraceLineNoEnts();
-    void Adapter_PingTraceForPlayer();
-    void Adapter_TraceLineSimple();
-    void Adapter_TraceHullSimple();
-    void Adapter_TraceGetEntsAlongLine();
-    void Adapter_GetDistanceAlongPath();
-    void Adapter_GetPointAtDistanceAlongPath();
-    void Adapter_GetPathLength();
-    void Adapter_DeferredTraceLine();
-    void Adapter_DeferredTraceLineHighDetail();
-    void Adapter_DeferredTraceLineSimple();
-    void Adapter_DeferredTraceHull();
-    void Adapter_IsDeferredTraceFinished();
-    void Adapter_GetDeferredTraceResultFraction();
-    void Adapter_GetDeferredTraceResult();
-    void Adapter_FindVisibleEntitiesInCone();
-    void Adapter_VortexBulletHitCheck();
-    void Adapter_IsPointInFrontofLine();
-    void Adapter_CheckPassThroughDir();
-    void Adapter_OBBIntersectsOBB();
-    void Adapter_AABBIntersectsAABB();
-}
-
-void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
-void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
-void ParamVec::_AddToTailRef(const int* v) { ScriptVec_AddRef(this, *v); }
-
-ScriptFuncBindingDyn::ScriptFuncBindingDyn()
-{
-    UtlMem_Init(&m_ParamVec, 0, 0);
-    m_ParamVec.m_Size = 0;
-    _mm_store_si128(reinterpret_cast<__m128i*>(&m_pszDescription), _mm_setzero_si128());
-    m_pszFunction = nullptr;
-    m_pszArgTypes = nullptr;
-    m_b28 = 1;
-    m_bIsStatic = 0;
-    m_nReturnType = 0x21;
-    m_pParamTypes = nullptr;
-    m_nParamCount = 0;
+    void SQ_ClientReadInt_847A70();
+    void SQ_ClientReadInt_847B20();
+    void SQ_ClientReadFloat_847BD0();
+    void SQ_ClientReadInt_847C90();
+    void ES1_847D40();
+    void SQ_Client4_gen_call_847da0();
+    void SQ_ClientReadFloat_847E10();
+    void SQ_ClientReadInt_847ED0();
+    void SQ_Vec2Bool_140847F90();
+    void SQ_Client4_gen_call_848000();
+    void SQ_Client4_gen_call_848070();
+    void SQ_ClientGlobal_str0_8480e0();
+    void SQ_Client4_gen_call_848140();
+    void Client_SQ_LookupString_1408481B0();
+    void SQ_ReadGlobal_140848220();
+    void SQ_Client4_gen_call_8482b0();
+    void SQ_ClientGlobal_bool0_848320();
+    void SQ_Client_if_bool0_848370();
+    void SQ_Client_if_bool0_8483d0();
+    void Script_ReadNamedValue_140848430();
+    void SQ_ReadGlobal_1408484D0();
+    void SQ_Client4_gen_call_848560();
+    void SQ_Client4_gen_call_8485f0();
+    void SQ_ClientReadInt_848670();
+    void SQ_ReadIndexed_140848720();
+    void ScriptGetGamemodeVar_1408487D0();
+    void Client_SQ_GetStringByKey_140848850();
+    void SQ_Client4_gen_call_8488d0();
+    void SQ_Client4_gen_call_848940();
+    void Script_ReadNamedValue_1408489B0();
+    void SQ_ReadGlobal_140848A50();
+    void SQ_ClientGlobal_vm_call_8ed4e0();
+    void SQ_Client_8ed520();
+    void SQ_Client_8ed560();
+    void SQ_ClientGlobal_vm_call_8ed5a0();
+    void SQ_ClientGlobal_vm_call_8ed5e0();
+    void Script_TraceWorld_1408ED620();
+    void SQ_ClientGlobal_vm_call_8ed740();
+    void Script_TraceFraction_1408ED780();
+    void SQ_ClientGlobal_vm_call_8ed950();
+    void SQ_ClientGlobal_vm_call_8ed990();
+    void SQ_ClientGlobal_vm_call_8ed9d0();
+    void SQ_ClientGlobal_vm_call_8eda10();
+    void SQ_ClientGlobal_vm_call_8eda50();
+    void EntityNode_UpdateAndRemove_1408EDA90();
+    void Sq_PushPairAndCheck_1408EDAD0();
+    void Adapter_DeferredTraceLineSimple_1408EDB10();
+    void SQ_ClientGlobal_vm_call_8edc20();
+    void SQ_ClientGlobal_vm_call_8edc60();
+    void SQ_ClientGlobal_vm_call_8edca0();
+    void SQ_ClientGlobal_vm_call_8edce0();
+    void SQ_ClientGlobal_vm_call_8edd20();
+    void SQ_ClientGlobal_vm_call_8edd60();
+    void SQN_8FA170();
+    void ScriptTestSegment_1408FA200();
+    void SqPushCall8b6f00();
+    void SQ_Client4_gen_call_8fa340();
 }
 
 // @decomp va=0x14082da70 symbol=RegisterClientExtraScriptFuncs_14082DA70 status=cleaned name=RegisterClientExtraScriptFuncs subsys=client_entities
@@ -1525,7 +1356,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_0.m_pszReturnType = nullptr;
         s_bind_0.m_pszArgTypes = nullptr;
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistGamemodesCount;
+        s_bind_0.m_pAdapter = (void*)&SQ_ReadGlobal_140848A50;
         Register_141058EA0(vm, &s_bind_0, 0, false, false);
     }
     {
@@ -1541,9 +1372,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_1.m_pszArgTypes = nullptr;
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 5;
-        s_bind_1.m_ParamVec.SetCount(1);
-        s_bind_1.m_ParamVec.AddToTail(34);
-        s_bind_1.m_pAdapter = (void*)&Adapter_GetPlaylistGamemodesCount;
+        s_bind_1.m_ParamVec.ReserveParameters(1);
+        s_bind_1.m_ParamVec.AddParameter(34);
+        s_bind_1.m_pAdapter = (void*)&Script_ReadNamedValue_1408489B0;
         Register_141058EA0(vm, &s_bind_1, 0, false, false);
     }
     {
@@ -1559,9 +1390,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_2.m_pszArgTypes = nullptr;
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_nReturnType = 34;
-        s_bind_2.m_ParamVec.SetCount(1);
-        s_bind_2.m_ParamVec.AddToTail(5);
-        s_bind_2.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistGamemodeByIndex;
+        s_bind_2.m_ParamVec.ReserveParameters(1);
+        s_bind_2.m_ParamVec.AddParameter(5);
+        s_bind_2.m_pAdapter = (void*)&SQ_Client4_gen_call_848940;
         Register_141058EA0(vm, &s_bind_2, 0, false, false);
     }
     {
@@ -1577,10 +1408,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_3.m_pszArgTypes = nullptr;
         s_bind_3.m_nFlags = 0;
         s_bind_3.m_nReturnType = 34;
-        s_bind_3.m_ParamVec.SetCount(2);
-        s_bind_3.m_ParamVec.AddToTail(34);
-        s_bind_3.m_ParamVec.AddToTail(5);
-        s_bind_3.m_pAdapter = (void*)&Adapter_GetPlaylistGamemodeByIndex;
+        s_bind_3.m_ParamVec.ReserveParameters(2);
+        s_bind_3.m_ParamVec.AddParameter(34);
+        s_bind_3.m_ParamVec.AddParameter(5);
+        s_bind_3.m_pAdapter = (void*)&SQ_Client4_gen_call_8488d0;
         Register_141058EA0(vm, &s_bind_3, 0, false, false);
     }
     {
@@ -1596,11 +1427,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_4.m_pszArgTypes = nullptr;
         s_bind_4.m_nFlags = 0;
         s_bind_4.m_nReturnType = 34;
-        s_bind_4.m_ParamVec.SetCount(3);
-        s_bind_4.m_ParamVec.AddToTail(34);
-        s_bind_4.m_ParamVec.AddToTail(5);
-        s_bind_4.m_ParamVec.AddToTail(34);
-        s_bind_4.m_pAdapter = (void*)&Adapter_GetPlaylistGamemodeByIndexVar;
+        s_bind_4.m_ParamVec.ReserveParameters(3);
+        s_bind_4.m_ParamVec.AddParameter(34);
+        s_bind_4.m_ParamVec.AddParameter(5);
+        s_bind_4.m_ParamVec.AddParameter(34);
+        s_bind_4.m_pAdapter = (void*)&Client_SQ_GetStringByKey_140848850;
         Register_141058EA0(vm, &s_bind_4, 0, false, false);
     }
     {
@@ -1616,11 +1447,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_5.m_pszArgTypes = nullptr;
         s_bind_5.m_nFlags = 0;
         s_bind_5.m_nReturnType = 34;
-        s_bind_5.m_ParamVec.SetCount(3);
-        s_bind_5.m_ParamVec.AddToTail(5);
-        s_bind_5.m_ParamVec.AddToTail(34);
-        s_bind_5.m_ParamVec.AddToTail(6);
-        s_bind_5.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistGamemodeByIndexVar;
+        s_bind_5.m_ParamVec.ReserveParameters(3);
+        s_bind_5.m_ParamVec.AddParameter(5);
+        s_bind_5.m_ParamVec.AddParameter(34);
+        s_bind_5.m_ParamVec.AddParameter(6);
+        s_bind_5.m_pAdapter = (void*)&ScriptGetGamemodeVar_1408487D0;
         Register_141058EA0(vm, &s_bind_5, 0, false, false);
     }
     {
@@ -1636,9 +1467,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_6.m_pszArgTypes = nullptr;
         s_bind_6.m_nFlags = 0;
         s_bind_6.m_nReturnType = 5;
-        s_bind_6.m_ParamVec.SetCount(1);
-        s_bind_6.m_ParamVec.AddToTail(5);
-        s_bind_6.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistGamemodeByIndexMapsCount;
+        s_bind_6.m_ParamVec.ReserveParameters(1);
+        s_bind_6.m_ParamVec.AddParameter(5);
+        s_bind_6.m_pAdapter = (void*)&SQ_ReadIndexed_140848720;
         Register_141058EA0(vm, &s_bind_6, 0, false, false);
     }
     {
@@ -1654,10 +1485,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_7.m_pszArgTypes = nullptr;
         s_bind_7.m_nFlags = 0;
         s_bind_7.m_nReturnType = 5;
-        s_bind_7.m_ParamVec.SetCount(2);
-        s_bind_7.m_ParamVec.AddToTail(34);
-        s_bind_7.m_ParamVec.AddToTail(5);
-        s_bind_7.m_pAdapter = (void*)&Adapter_GetPlaylistGamemodeByIndexMapsCount;
+        s_bind_7.m_ParamVec.ReserveParameters(2);
+        s_bind_7.m_ParamVec.AddParameter(34);
+        s_bind_7.m_ParamVec.AddParameter(5);
+        s_bind_7.m_pAdapter = (void*)&SQ_ClientReadInt_848670;
         Register_141058EA0(vm, &s_bind_7, 0, false, false);
     }
     {
@@ -1673,10 +1504,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_8.m_pszArgTypes = nullptr;
         s_bind_8.m_nFlags = 0;
         s_bind_8.m_nReturnType = 34;
-        s_bind_8.m_ParamVec.SetCount(2);
-        s_bind_8.m_ParamVec.AddToTail(5);
-        s_bind_8.m_ParamVec.AddToTail(5);
-        s_bind_8.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistGamemodeByIndexMapByIndex;
+        s_bind_8.m_ParamVec.ReserveParameters(2);
+        s_bind_8.m_ParamVec.AddParameter(5);
+        s_bind_8.m_ParamVec.AddParameter(5);
+        s_bind_8.m_pAdapter = (void*)&SQ_Client4_gen_call_8485f0;
         Register_141058EA0(vm, &s_bind_8, 0, false, false);
     }
     {
@@ -1692,11 +1523,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_9.m_pszArgTypes = nullptr;
         s_bind_9.m_nFlags = 0;
         s_bind_9.m_nReturnType = 34;
-        s_bind_9.m_ParamVec.SetCount(3);
-        s_bind_9.m_ParamVec.AddToTail(34);
-        s_bind_9.m_ParamVec.AddToTail(5);
-        s_bind_9.m_ParamVec.AddToTail(5);
-        s_bind_9.m_pAdapter = (void*)&Adapter_GetPlaylistGamemodeByIndexMapByIndex;
+        s_bind_9.m_ParamVec.ReserveParameters(3);
+        s_bind_9.m_ParamVec.AddParameter(34);
+        s_bind_9.m_ParamVec.AddParameter(5);
+        s_bind_9.m_ParamVec.AddParameter(5);
+        s_bind_9.m_pAdapter = (void*)&SQ_Client4_gen_call_848560;
         Register_141058EA0(vm, &s_bind_9, 0, false, false);
     }
     {
@@ -1712,7 +1543,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_10.m_pszArgTypes = nullptr;
         s_bind_10.m_nFlags = 0;
         s_bind_10.m_nReturnType = 5;
-        s_bind_10.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistMapsCount;
+        s_bind_10.m_pAdapter = (void*)&SQ_ReadGlobal_1408484D0;
         Register_141058EA0(vm, &s_bind_10, 0, false, false);
     }
     {
@@ -1728,9 +1559,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_11.m_pszArgTypes = nullptr;
         s_bind_11.m_nFlags = 0;
         s_bind_11.m_nReturnType = 5;
-        s_bind_11.m_ParamVec.SetCount(1);
-        s_bind_11.m_ParamVec.AddToTail(34);
-        s_bind_11.m_pAdapter = (void*)&Adapter_GetPlaylistMapsCount;
+        s_bind_11.m_ParamVec.ReserveParameters(1);
+        s_bind_11.m_ParamVec.AddParameter(34);
+        s_bind_11.m_pAdapter = (void*)&Script_ReadNamedValue_140848430;
         Register_141058EA0(vm, &s_bind_11, 0, false, false);
     }
     {
@@ -1746,7 +1577,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_12.m_pszArgTypes = nullptr;
         s_bind_12.m_nFlags = 0;
         s_bind_12.m_nReturnType = 6;
-        s_bind_12.m_pAdapter = (void*)&Adapter_IsPrivateMatch;
+        s_bind_12.m_pAdapter = (void*)&SQ_Client_if_bool0_8483d0;
         Register_141058EA0(vm, &s_bind_12, 0, false, false);
     }
     {
@@ -1762,7 +1593,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_13.m_pszArgTypes = nullptr;
         s_bind_13.m_nFlags = 0;
         s_bind_13.m_nReturnType = 6;
-        s_bind_13.m_pAdapter = (void*)&Adapter_IsCoopMatch;
+        s_bind_13.m_pAdapter = (void*)&SQ_Client_if_bool0_848370;
         Register_141058EA0(vm, &s_bind_13, 0, false, false);
     }
     {
@@ -1778,7 +1609,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_14.m_pszArgTypes = nullptr;
         s_bind_14.m_nFlags = 0;
         s_bind_14.m_nReturnType = 6;
-        s_bind_14.m_pAdapter = (void*)&Adapter_GetLobbyTeamsShowAsBalanced;
+        s_bind_14.m_pAdapter = (void*)&SQ_ClientGlobal_bool0_848320;
         Register_141058EA0(vm, &s_bind_14, 0, false, false);
     }
     {
@@ -1794,7 +1625,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_15.m_pszArgTypes = nullptr;
         s_bind_15.m_nFlags = 0;
         s_bind_15.m_nReturnType = 6;
-        s_bind_15.m_pAdapter = (void*)&Adapter_DevLobbyIsFrozen;
+        s_bind_15.m_pAdapter = (void*)&ES1_7AD660;
         Register_141058EA0(vm, &s_bind_15, 0, false, false);
     }
     {
@@ -1810,11 +1641,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_16.m_pszArgTypes = nullptr;
         s_bind_16.m_nFlags = 0;
         s_bind_16.m_nReturnType = 34;
-        s_bind_16.m_ParamVec.SetCount(3);
-        s_bind_16.m_ParamVec.AddToTail(34);
-        s_bind_16.m_ParamVec.AddToTail(34);
-        s_bind_16.m_ParamVec.AddToTail(34);
-        s_bind_16.m_pAdapter = (void*)&Adapter_GetGamemodeVarOrUseValue;
+        s_bind_16.m_ParamVec.ReserveParameters(3);
+        s_bind_16.m_ParamVec.AddParameter(34);
+        s_bind_16.m_ParamVec.AddParameter(34);
+        s_bind_16.m_ParamVec.AddParameter(34);
+        s_bind_16.m_pAdapter = (void*)&SQ_Client4_gen_call_8482b0;
         Register_141058EA0(vm, &s_bind_16, 0, false, false);
     }
     {
@@ -1830,7 +1661,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_17.m_pszArgTypes = nullptr;
         s_bind_17.m_nFlags = 0;
         s_bind_17.m_nReturnType = 5;
-        s_bind_17.m_pAdapter = (void*)&Adapter_GetPlaylistCount;
+        s_bind_17.m_pAdapter = (void*)&SQ_ReadGlobal_140848220;
         Register_141058EA0(vm, &s_bind_17, 0, false, false);
     }
     {
@@ -1846,9 +1677,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_18.m_pszArgTypes = nullptr;
         s_bind_18.m_nFlags = 0;
         s_bind_18.m_nReturnType = 42;
-        s_bind_18.m_ParamVec.SetCount(1);
-        s_bind_18.m_ParamVec.AddToTail(5);
-        s_bind_18.m_pAdapter = (void*)&Adapter_GetPlaylistName;
+        s_bind_18.m_ParamVec.ReserveParameters(1);
+        s_bind_18.m_ParamVec.AddParameter(5);
+        s_bind_18.m_pAdapter = (void*)&Client_SQ_LookupString_1408481B0;
         Register_141058EA0(vm, &s_bind_18, 0, false, false);
     }
     {
@@ -1864,11 +1695,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_19.m_pszArgTypes = nullptr;
         s_bind_19.m_nFlags = 0;
         s_bind_19.m_nReturnType = 34;
-        s_bind_19.m_ParamVec.SetCount(3);
-        s_bind_19.m_ParamVec.AddToTail(34);
-        s_bind_19.m_ParamVec.AddToTail(34);
-        s_bind_19.m_ParamVec.AddToTail(34);
-        s_bind_19.m_pAdapter = (void*)&Adapter_GetPlaylistVarOrUseValueOriginal;
+        s_bind_19.m_ParamVec.ReserveParameters(3);
+        s_bind_19.m_ParamVec.AddParameter(34);
+        s_bind_19.m_ParamVec.AddParameter(34);
+        s_bind_19.m_ParamVec.AddParameter(34);
+        s_bind_19.m_pAdapter = (void*)&SQ_Client4_gen_call_848140;
         Register_141058EA0(vm, &s_bind_19, 0, false, false);
     }
     {
@@ -1884,7 +1715,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_20.m_pszArgTypes = nullptr;
         s_bind_20.m_nFlags = 0;
         s_bind_20.m_nReturnType = 34;
-        s_bind_20.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistName;
+        s_bind_20.m_pAdapter = (void*)&SQ_ClientGlobal_str0_8480e0;
         Register_141058EA0(vm, &s_bind_20, 0, false, false);
     }
     {
@@ -1900,10 +1731,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_21.m_pszArgTypes = nullptr;
         s_bind_21.m_nFlags = 0;
         s_bind_21.m_nReturnType = 34;
-        s_bind_21.m_ParamVec.SetCount(2);
-        s_bind_21.m_ParamVec.AddToTail(34);
-        s_bind_21.m_ParamVec.AddToTail(34);
-        s_bind_21.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistVarOrUseValueOriginal;
+        s_bind_21.m_ParamVec.ReserveParameters(2);
+        s_bind_21.m_ParamVec.AddParameter(34);
+        s_bind_21.m_ParamVec.AddParameter(34);
+        s_bind_21.m_pAdapter = (void*)&SQ_Client4_gen_call_848070;
         Register_141058EA0(vm, &s_bind_21, 0, false, false);
     }
     {
@@ -1919,11 +1750,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_22.m_pszArgTypes = nullptr;
         s_bind_22.m_nFlags = 0;
         s_bind_22.m_nReturnType = 34;
-        s_bind_22.m_ParamVec.SetCount(3);
-        s_bind_22.m_ParamVec.AddToTail(34);
-        s_bind_22.m_ParamVec.AddToTail(34);
-        s_bind_22.m_ParamVec.AddToTail(34);
-        s_bind_22.m_pAdapter = (void*)&Adapter_GetPlaylistVarString;
+        s_bind_22.m_ParamVec.ReserveParameters(3);
+        s_bind_22.m_ParamVec.AddParameter(34);
+        s_bind_22.m_ParamVec.AddParameter(34);
+        s_bind_22.m_ParamVec.AddParameter(34);
+        s_bind_22.m_pAdapter = (void*)&SQ_Client4_gen_call_848000;
         Register_141058EA0(vm, &s_bind_22, 0, false, false);
     }
     {
@@ -1939,11 +1770,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_23.m_pszArgTypes = nullptr;
         s_bind_23.m_nFlags = 0;
         s_bind_23.m_nReturnType = 6;
-        s_bind_23.m_ParamVec.SetCount(3);
-        s_bind_23.m_ParamVec.AddToTail(34);
-        s_bind_23.m_ParamVec.AddToTail(34);
-        s_bind_23.m_ParamVec.AddToTail(6);
-        s_bind_23.m_pAdapter = (void*)&Adapter_GetPlaylistVarBool;
+        s_bind_23.m_ParamVec.ReserveParameters(3);
+        s_bind_23.m_ParamVec.AddParameter(34);
+        s_bind_23.m_ParamVec.AddParameter(34);
+        s_bind_23.m_ParamVec.AddParameter(6);
+        s_bind_23.m_pAdapter = (void*)&SQ_Vec2Bool_140847F90;
         Register_141058EA0(vm, &s_bind_23, 0, false, false);
     }
     {
@@ -1959,11 +1790,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_24.m_pszArgTypes = nullptr;
         s_bind_24.m_nFlags = 0;
         s_bind_24.m_nReturnType = 5;
-        s_bind_24.m_ParamVec.SetCount(3);
-        s_bind_24.m_ParamVec.AddToTail(34);
-        s_bind_24.m_ParamVec.AddToTail(34);
-        s_bind_24.m_ParamVec.AddToTail(5);
-        s_bind_24.m_pAdapter = (void*)&Adapter_GetPlaylistVarInt;
+        s_bind_24.m_ParamVec.ReserveParameters(3);
+        s_bind_24.m_ParamVec.AddParameter(34);
+        s_bind_24.m_ParamVec.AddParameter(34);
+        s_bind_24.m_ParamVec.AddParameter(5);
+        s_bind_24.m_pAdapter = (void*)&SQ_ClientReadInt_847ED0;
         Register_141058EA0(vm, &s_bind_24, 0, false, false);
     }
     {
@@ -1979,11 +1810,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_25.m_pszArgTypes = nullptr;
         s_bind_25.m_nFlags = 0;
         s_bind_25.m_nReturnType = 1;
-        s_bind_25.m_ParamVec.SetCount(3);
-        s_bind_25.m_ParamVec.AddToTail(34);
-        s_bind_25.m_ParamVec.AddToTail(34);
-        s_bind_25.m_ParamVec.AddToTail(1);
-        s_bind_25.m_pAdapter = (void*)&Adapter_GetPlaylistVarFloat;
+        s_bind_25.m_ParamVec.ReserveParameters(3);
+        s_bind_25.m_ParamVec.AddParameter(34);
+        s_bind_25.m_ParamVec.AddParameter(34);
+        s_bind_25.m_ParamVec.AddParameter(1);
+        s_bind_25.m_pAdapter = (void*)&SQ_ClientReadFloat_847E10;
         Register_141058EA0(vm, &s_bind_25, 0, false, false);
     }
     {
@@ -1999,10 +1830,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_26.m_pszArgTypes = nullptr;
         s_bind_26.m_nFlags = 0;
         s_bind_26.m_nReturnType = 34;
-        s_bind_26.m_ParamVec.SetCount(2);
-        s_bind_26.m_ParamVec.AddToTail(34);
-        s_bind_26.m_ParamVec.AddToTail(34);
-        s_bind_26.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistVarString;
+        s_bind_26.m_ParamVec.ReserveParameters(2);
+        s_bind_26.m_ParamVec.AddParameter(34);
+        s_bind_26.m_ParamVec.AddParameter(34);
+        s_bind_26.m_pAdapter = (void*)&SQ_Client4_gen_call_847da0;
         Register_141058EA0(vm, &s_bind_26, 0, false, false);
     }
     {
@@ -2018,10 +1849,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_27.m_pszArgTypes = nullptr;
         s_bind_27.m_nFlags = 0;
         s_bind_27.m_nReturnType = 6;
-        s_bind_27.m_ParamVec.SetCount(2);
-        s_bind_27.m_ParamVec.AddToTail(34);
-        s_bind_27.m_ParamVec.AddToTail(6);
-        s_bind_27.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistVarBool;
+        s_bind_27.m_ParamVec.ReserveParameters(2);
+        s_bind_27.m_ParamVec.AddParameter(34);
+        s_bind_27.m_ParamVec.AddParameter(6);
+        s_bind_27.m_pAdapter = (void*)&ES1_847D40;
         Register_141058EA0(vm, &s_bind_27, 0, false, false);
     }
     {
@@ -2037,10 +1868,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_28.m_pszArgTypes = nullptr;
         s_bind_28.m_nFlags = 0;
         s_bind_28.m_nReturnType = 5;
-        s_bind_28.m_ParamVec.SetCount(2);
-        s_bind_28.m_ParamVec.AddToTail(34);
-        s_bind_28.m_ParamVec.AddToTail(5);
-        s_bind_28.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistVarInt;
+        s_bind_28.m_ParamVec.ReserveParameters(2);
+        s_bind_28.m_ParamVec.AddParameter(34);
+        s_bind_28.m_ParamVec.AddParameter(5);
+        s_bind_28.m_pAdapter = (void*)&SQ_ClientReadInt_847C90;
         Register_141058EA0(vm, &s_bind_28, 0, false, false);
     }
     {
@@ -2056,10 +1887,10 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_29.m_pszArgTypes = nullptr;
         s_bind_29.m_nFlags = 0;
         s_bind_29.m_nReturnType = 1;
-        s_bind_29.m_ParamVec.SetCount(2);
-        s_bind_29.m_ParamVec.AddToTail(34);
-        s_bind_29.m_ParamVec.AddToTail(1);
-        s_bind_29.m_pAdapter = (void*)&Adapter_GetCurrentPlaylistVarFloat;
+        s_bind_29.m_ParamVec.ReserveParameters(2);
+        s_bind_29.m_ParamVec.AddParameter(34);
+        s_bind_29.m_ParamVec.AddParameter(1);
+        s_bind_29.m_pAdapter = (void*)&SQ_ClientReadFloat_847BD0;
         Register_141058EA0(vm, &s_bind_29, 0, false, false);
     }
     {
@@ -2075,9 +1906,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_30.m_pszArgTypes = nullptr;
         s_bind_30.m_nFlags = 0;
         s_bind_30.m_nReturnType = 5;
-        s_bind_30.m_ParamVec.SetCount(1);
-        s_bind_30.m_ParamVec.AddToTail(34);
-        s_bind_30.m_pAdapter = (void*)&Adapter_GetMaxPlayersForPlaylistName;
+        s_bind_30.m_ParamVec.ReserveParameters(1);
+        s_bind_30.m_ParamVec.AddParameter(34);
+        s_bind_30.m_pAdapter = (void*)&SQ_ClientReadInt_847B20;
         Register_141058EA0(vm, &s_bind_30, 0, false, false);
     }
     {
@@ -2093,9 +1924,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientExtraScriptFuncs_14082DA70(void* v
         s_bind_31.m_pszArgTypes = nullptr;
         s_bind_31.m_nFlags = 0;
         s_bind_31.m_nReturnType = 5;
-        s_bind_31.m_ParamVec.SetCount(1);
-        s_bind_31.m_ParamVec.AddToTail(34);
-        s_bind_31.m_pAdapter = (void*)&Adapter_GetMaxTeamsForPlaylistName;
+        s_bind_31.m_ParamVec.ReserveParameters(1);
+        s_bind_31.m_ParamVec.AddParameter(34);
+        s_bind_31.m_pAdapter = (void*)&SQ_ClientReadInt_847A70;
         Register_141058EA0(vm, &s_bind_31, 0, false, false);
     }
 }
@@ -2116,15 +1947,15 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_0.m_pszArgTypes = nullptr;
         s_bind_0.m_pszFunction = "Client_ScriptAABBIntersectsAABB";
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_ParamVec.SetCount(7);
-        s_bind_0.m_ParamVec.AddToTail(3);
-        s_bind_0.m_ParamVec.AddToTail(3);
-        s_bind_0.m_ParamVec.AddToTail(3);
-        s_bind_0.m_ParamVec.AddToTail(3);
-        s_bind_0.m_ParamVec.AddToTail(3);
-        s_bind_0.m_ParamVec.AddToTail(3);
-        s_bind_0.m_ParamVec.AddToTail(1);
-        s_bind_0.m_pAdapter = (void*)&Adapter_AABBIntersectsAABB;
+        s_bind_0.m_ParamVec.ReserveParameters(7);
+        s_bind_0.m_ParamVec.AddParameter(3);
+        s_bind_0.m_ParamVec.AddParameter(3);
+        s_bind_0.m_ParamVec.AddParameter(3);
+        s_bind_0.m_ParamVec.AddParameter(3);
+        s_bind_0.m_ParamVec.AddParameter(3);
+        s_bind_0.m_ParamVec.AddParameter(3);
+        s_bind_0.m_ParamVec.AddParameter(1);
+        s_bind_0.m_pAdapter = (void*)&SQ_Client4_gen_call_8fa340;
         Register_141058EA0(vm, &s_bind_0, 0, false, false);
     }
     {
@@ -2140,17 +1971,17 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_1.m_pszArgTypes = nullptr;
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 6;
-        s_bind_1.m_ParamVec.SetCount(9);
-        s_bind_1.m_ParamVec.AddToTail(3);
-        s_bind_1.m_ParamVec.AddToTail(3);
-        s_bind_1.m_ParamVec.AddToTail(3);
-        s_bind_1.m_ParamVec.AddToTail(3);
-        s_bind_1.m_ParamVec.AddToTail(3);
-        s_bind_1.m_ParamVec.AddToTail(3);
-        s_bind_1.m_ParamVec.AddToTail(3);
-        s_bind_1.m_ParamVec.AddToTail(3);
-        s_bind_1.m_ParamVec.AddToTail(1);
-        s_bind_1.m_pAdapter = (void*)&Adapter_OBBIntersectsOBB;
+        s_bind_1.m_ParamVec.ReserveParameters(9);
+        s_bind_1.m_ParamVec.AddParameter(3);
+        s_bind_1.m_ParamVec.AddParameter(3);
+        s_bind_1.m_ParamVec.AddParameter(3);
+        s_bind_1.m_ParamVec.AddParameter(3);
+        s_bind_1.m_ParamVec.AddParameter(3);
+        s_bind_1.m_ParamVec.AddParameter(3);
+        s_bind_1.m_ParamVec.AddParameter(3);
+        s_bind_1.m_ParamVec.AddParameter(3);
+        s_bind_1.m_ParamVec.AddParameter(1);
+        s_bind_1.m_pAdapter = (void*)&SqPushCall8b6f00;
         Register_141058EA0(vm, &s_bind_1, 0, false, false);
     }
     {
@@ -2166,7 +1997,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_2.m_nFlags = 0;
         s_bind_2.m_pszScriptName = "TraceLOSMultiple";
         s_bind_2.m_pszFunction = "SHARED_SCRIPT( ScriptTraceLOSMultiple )";
-        s_bind_2.m_pAdapter = (void*)&Adapter_TraceLOSMultiple;
+        s_bind_2.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8ed4e0;
         Register_141058EA0(vm, &s_bind_2, 0, true, false);
     }
     {
@@ -2178,7 +2009,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_3.m_pszArgTypes = "vector startPos, vector endPos, var ignoreEntOrArrayOfEnts = null, int traceMask = 0, int collisionGroup = 0, entity tracingEntity = null";
         s_bind_3.m_pszFunction = "SHARED_SCRIPT( ScriptTraceLine )";
         s_bind_3.m_nFlags = 0;
-        s_bind_3.m_pAdapter = (void*)&Adapter_TraceLine;
+        s_bind_3.m_pAdapter = (void*)&SQ_Client_8ed520;
         Register_141058EA0(vm, &s_bind_3, 0, true, false);
     }
     {
@@ -2190,7 +2021,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_4.m_b28 = 0;
         s_bind_4.m_pszFunction = "SHARED_SCRIPT( ScriptTraceLineHighDetail )";
         s_bind_4.m_nFlags = 0;
-        s_bind_4.m_pAdapter = (void*)&Adapter_TraceLineHighDetail;
+        s_bind_4.m_pAdapter = (void*)&SQ_Client_8ed560;
         Register_141058EA0(vm, &s_bind_4, 0, true, false);
     }
     {
@@ -2202,7 +2033,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_5.m_pszArgTypes = "vector startPos, vector endPos, vector hullMins, vector hullMaxs, var ignoreEntOrArrayOfEnts = null, int traceMask = 0, int collisionGroup = 0, vector upDir = null, entity tracingEntity = null";
         s_bind_5.m_b28 = 0;
         s_bind_5.m_nFlags = 0;
-        s_bind_5.m_pAdapter = (void*)&Adapter_TraceHull;
+        s_bind_5.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8ed5a0;
         Register_141058EA0(vm, &s_bind_5, 0, true, false);
     }
     {
@@ -2214,7 +2045,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_6.m_pszArgTypes = "vector startPos, vector endPos, vector hullMins, vector hullMaxs, var ignoreEntOrArrayOfEnts = null, int traceMask = 0, int collisionGroup = 0, vector upDir = null, entity tracingEntity = null";
         s_bind_6.m_b28 = 0;
         s_bind_6.m_nFlags = 0;
-        s_bind_6.m_pAdapter = (void*)&Adapter_TraceHullEntsOnly;
+        s_bind_6.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8ed5e0;
         Register_141058EA0(vm, &s_bind_6, 0, true, false);
     }
     {
@@ -2226,7 +2057,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_7.m_nFlags = 0;
         s_bind_7.m_pszScriptName = "TraceLineNoEnts";
         s_bind_7.m_pszFunction = "SHARED_SCRIPT( ScriptTraceLineNoEnts )";
-        s_bind_7.m_pAdapter = (void*)&Adapter_TraceLineNoEnts;
+        s_bind_7.m_pAdapter = (void*)&Script_TraceWorld_1408ED620;
         Register_141058EA0(vm, &s_bind_7, 0, true, false);
     }
     {
@@ -2238,7 +2069,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_8.m_nFlags = 0;
         s_bind_8.m_pszScriptName = "PingTraceForPlayer";
         s_bind_8.m_pszFunction = "SHARED_SCRIPT( ScriptPingTraceForPlayer )";
-        s_bind_8.m_pAdapter = (void*)&Adapter_PingTraceForPlayer;
+        s_bind_8.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8ed740;
         Register_141058EA0(vm, &s_bind_8, 0, true, false);
     }
     {
@@ -2250,7 +2081,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_9.m_pszReturnType = "float";
         s_bind_9.m_pszFunction = "SHARED_SCRIPT( ScriptTraceLineSimple )";
         s_bind_9.m_nFlags = 0;
-        s_bind_9.m_pAdapter = (void*)&Adapter_TraceLineSimple;
+        s_bind_9.m_pAdapter = (void*)&Script_TraceFraction_1408ED780;
         Register_141058EA0(vm, &s_bind_9, 0, true, false);
     }
     {
@@ -2262,7 +2093,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_10.m_b28 = 0;
         s_bind_10.m_pszFunction = "SHARED_SCRIPT( ScriptTraceHullSimple )";
         s_bind_10.m_nFlags = 0;
-        s_bind_10.m_pAdapter = (void*)&Adapter_TraceHullSimple;
+        s_bind_10.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8ed950;
         Register_141058EA0(vm, &s_bind_10, 0, true, false);
     }
     {
@@ -2277,9 +2108,9 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_11.m_pszReturnType = nullptr;
         s_bind_11.m_pszArgTypes = nullptr;
         s_bind_11.m_nFlags = 0;
-        s_bind_11.m_ParamVec.SetCount(1);
-        s_bind_11.m_ParamVec.AddToTail(6);
-        s_bind_11.m_pAdapter = (void*)&Adapter_DoTraceCoordCheck;
+        s_bind_11.m_ParamVec.ReserveParameters(1);
+        s_bind_11.m_ParamVec.AddParameter(6);
+        s_bind_11.m_pAdapter = (void*)&H1_7AEC60;
         Register_141058EA0(vm, &s_bind_11, 0, false, false);
     }
     {
@@ -2291,7 +2122,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_12.m_pszArgTypes = "vector startPos, vector endPos, int traceMask = 0, int collisionGroup = 0, entity tracingEntity = null";
         s_bind_12.m_pszScriptName = "TraceGetEntsAlongLine";
         s_bind_12.m_pszFunction = "SHARED_SCRIPT( ScriptTraceGetEntsAlongLine )";
-        s_bind_12.m_pAdapter = (void*)&Adapter_TraceGetEntsAlongLine;
+        s_bind_12.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8ed990;
         Register_141058EA0(vm, &s_bind_12, 0, true, false);
     }
     {
@@ -2307,11 +2138,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_13.m_pszArgTypes = nullptr;
         s_bind_13.m_nFlags = 0;
         s_bind_13.m_nReturnType = 6;
-        s_bind_13.m_ParamVec.SetCount(3);
-        s_bind_13.m_ParamVec.AddToTail(13);
-        s_bind_13.m_ParamVec.AddToTail(3);
-        s_bind_13.m_ParamVec.AddToTail(3);
-        s_bind_13.m_pAdapter = (void*)&Adapter_CheckPassThroughDir;
+        s_bind_13.m_ParamVec.ReserveParameters(3);
+        s_bind_13.m_ParamVec.AddParameter(13);
+        s_bind_13.m_ParamVec.AddParameter(3);
+        s_bind_13.m_ParamVec.AddParameter(3);
+        s_bind_13.m_pAdapter = (void*)&ScriptTestSegment_1408FA200;
         Register_141058EA0(vm, &s_bind_13, 0, false, false);
     }
     {
@@ -2327,11 +2158,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_14.m_pszArgTypes = nullptr;
         s_bind_14.m_nFlags = 0;
         s_bind_14.m_nReturnType = 6;
-        s_bind_14.m_ParamVec.SetCount(3);
-        s_bind_14.m_ParamVec.AddToTail(3);
-        s_bind_14.m_ParamVec.AddToTail(3);
-        s_bind_14.m_ParamVec.AddToTail(3);
-        s_bind_14.m_pAdapter = (void*)&Adapter_IsPointInFrontofLine;
+        s_bind_14.m_ParamVec.ReserveParameters(3);
+        s_bind_14.m_ParamVec.AddParameter(3);
+        s_bind_14.m_ParamVec.AddParameter(3);
+        s_bind_14.m_ParamVec.AddParameter(3);
+        s_bind_14.m_pAdapter = (void*)&SQN_8FA170;
         Register_141058EA0(vm, &s_bind_14, 0, false, false);
     }
     {
@@ -2343,7 +2174,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_15.m_nFlags = 0;
         s_bind_15.m_pszScriptName = "GetDistanceAlongPath";
         s_bind_15.m_pszFunction = "SHARED_SCRIPT( ScriptGetDistanceAlongPath )";
-        s_bind_15.m_pAdapter = (void*)&Adapter_GetDistanceAlongPath;
+        s_bind_15.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8ed9d0;
         Register_141058EA0(vm, &s_bind_15, 0, true, false);
     }
     {
@@ -2355,7 +2186,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_16.m_pszArgTypes = "array< vector > points, float dist";
         s_bind_16.m_pszScriptName = "GetPointAtDistanceAlongPath";
         s_bind_16.m_pszFunction = "SHARED_SCRIPT( ScriptGetPointAtDistanceAlongPath )";
-        s_bind_16.m_pAdapter = (void*)&Adapter_GetPointAtDistanceAlongPath;
+        s_bind_16.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8eda10;
         Register_141058EA0(vm, &s_bind_16, 0, true, false);
     }
     {
@@ -2367,7 +2198,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_17.m_nFlags = 0;
         s_bind_17.m_pszScriptName = "GetPathLength";
         s_bind_17.m_pszFunction = "SHARED_SCRIPT( ScriptGetPathLength )";
-        s_bind_17.m_pAdapter = (void*)&Adapter_GetPathLength;
+        s_bind_17.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8eda50;
         Register_141058EA0(vm, &s_bind_17, 0, true, false);
     }
     {
@@ -2379,7 +2210,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_18.m_pszReturnType = "var";
         s_bind_18.m_pszArgTypes = "vector startPos, vector endPos, var ignoreEnt = null, int traceMask = 0, int collisionGroup = 0";
         s_bind_18.m_nFlags = 0;
-        s_bind_18.m_pAdapter = (void*)&Adapter_DeferredTraceLine;
+        s_bind_18.m_pAdapter = (void*)&EntityNode_UpdateAndRemove_1408EDA90;
         Register_141058EA0(vm, &s_bind_18, 0, true, false);
     }
     {
@@ -2391,7 +2222,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_19.m_pszFunction = "DeferredTraceLineHighDetail";
         s_bind_19.m_b28 = 0;
         s_bind_19.m_nFlags = 0;
-        s_bind_19.m_pAdapter = (void*)&Adapter_DeferredTraceLineHighDetail;
+        s_bind_19.m_pAdapter = (void*)&Sq_PushPairAndCheck_1408EDAD0;
         Register_141058EA0(vm, &s_bind_19, 0, true, false);
     }
     {
@@ -2403,7 +2234,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_20.m_nFlags = 0;
         s_bind_20.m_pszScriptName = "DeferredTraceLineSimple";
         s_bind_20.m_pszFunction = "DeferredTraceLineSimple";
-        s_bind_20.m_pAdapter = (void*)&Adapter_DeferredTraceLineSimple;
+        s_bind_20.m_pAdapter = (void*)&Adapter_DeferredTraceLineSimple_1408EDB10;
         Register_141058EA0(vm, &s_bind_20, 0, true, false);
     }
     {
@@ -2415,7 +2246,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_21.m_pszFunction = "DeferredTraceHull";
         s_bind_21.m_b28 = 0;
         s_bind_21.m_nFlags = 0;
-        s_bind_21.m_pAdapter = (void*)&Adapter_DeferredTraceHull;
+        s_bind_21.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8edc20;
         Register_141058EA0(vm, &s_bind_21, 0, true, false);
     }
     {
@@ -2427,7 +2258,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_22.m_nFlags = 0;
         s_bind_22.m_pszScriptName = "IsDeferredTraceFinished";
         s_bind_22.m_pszFunction = "IsDeferredTraceFinished";
-        s_bind_22.m_pAdapter = (void*)&Adapter_IsDeferredTraceFinished;
+        s_bind_22.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8edc60;
         Register_141058EA0(vm, &s_bind_22, 0, true, false);
     }
     {
@@ -2439,7 +2270,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_23.m_pszFunction = "GetDeferredTraceResultFraction";
         s_bind_23.m_b28 = 0;
         s_bind_23.m_nFlags = 0;
-        s_bind_23.m_pAdapter = (void*)&Adapter_GetDeferredTraceResultFraction;
+        s_bind_23.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8edca0;
         Register_141058EA0(vm, &s_bind_23, 0, true, false);
     }
     {
@@ -2451,7 +2282,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_24.m_pszFunction = "GetDeferredTraceResult";
         s_bind_24.m_b28 = 0;
         s_bind_24.m_nFlags = 0;
-        s_bind_24.m_pAdapter = (void*)&Adapter_GetDeferredTraceResult;
+        s_bind_24.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8edce0;
         Register_141058EA0(vm, &s_bind_24, 0, true, false);
     }
     {
@@ -2463,7 +2294,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_25.m_pszArgTypes = "vector coneApex, vector coneAxis, float coneHeight, float coneAngleToAxis, array< entity > ignoredEntities, int traceMask, int flags, entity antilagPlayer, entity weapon = null";
         s_bind_25.m_pszScriptName = "FindVisibleEntitiesInCone";
         s_bind_25.m_pszFunction = "SHARED_SCRIPT( FindVisibleEntitiesInCone_Script )";
-        s_bind_25.m_pAdapter = (void*)&Adapter_FindVisibleEntitiesInCone;
+        s_bind_25.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8edd20;
         Register_141058EA0(vm, &s_bind_25, 0, true, false);
     }
     {
@@ -2475,100 +2306,22 @@ extern "C" DECOMP_NOINLINE void RegisterClientSharedScriptFuncs_1408BA710(void* 
         s_bind_26.m_pszArgTypes = "entity attacker, vector startPos, vector endPos";
         s_bind_26.m_pszScriptName = "VortexBulletHitCheck";
         s_bind_26.m_pszFunction = "SHARED_SCRIPT( ScriptVortexBulletHitCheck )";
-        s_bind_26.m_pAdapter = (void*)&Adapter_VortexBulletHitCheck;
+        s_bind_26.m_pAdapter = (void*)&SQ_ClientGlobal_vm_call_8edd60;
         Register_141058EA0(vm, &s_bind_26, 0, true, false);
     }
 }
 } // namespace ClientStaticScriptRegB
 
-// ===========================================================================
 namespace ClientStaticScriptRegC
 {
-struct ParamVec
-{
-    int* m_pMemory;
-    s64  m_nCapacity;
-    s64  m_nGrowSize;
-    s32  m_Size;
-    s32  m_pad;
-
-    FORCEINLINE void SetCount(int n) { m_nGrowSize = 1; Reserve(n); }
-    void Reserve(int n);
-    void Grow(s64 num);
-    FORCEINLINE void AddToTail(int v)
-    {
-        s64 elem = m_Size;
-        s64 num = (s64)(m_Size + 1) - m_nCapacity;
-        if (num > 0) Grow(num);
-        m_Size++;
-        m_pMemory[elem] = v;
-    }
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-
-    FORCEINLINE ScriptFuncBinding() : m_pszFunction(nullptr), m_pszDescription(nullptr),
-        m_pszReturnType(nullptr), m_pszArgTypes(nullptr), m_b28(1), m_bIsStatic(0),
-        m_nFlags(0), m_pParamTypes(nullptr), m_nParamCount(0), m_nReturnType(0x21)
-    {
-        m_ParamVec.m_pMemory = nullptr;
-        m_ParamVec.m_nCapacity = 0;
-        m_ParamVec.m_nGrowSize = 0;
-        m_ParamVec.m_Size = 0;
-    }
-    ~ScriptFuncBinding();
-};
-
-struct alignas(16) ScriptFuncBindingDyn : ScriptFuncBinding
-{
-    ScriptFuncBindingDyn();
-    ~ScriptFuncBindingDyn();
-};
-
-} // namespace ClientStaticScriptRegC
-
-namespace ClientStaticScriptRegC
-{
+using namespace ClientScriptRegistration;
 
 extern "C"
 {
     extern void* g_W11RegStaticC_VM_14D4D9700;
-    void UtlMem_Init(ParamVec* v, int nGrow, s64 nInit);
-    void Adapter_ScriptMover_UseNewTrain();
-    void Adapter_CreateClientsideScriptMover();
+    void ES1_7AD660();
+    void SqFindEntityByVec();
     void ClientAdapter_Unused_1408FE670();
-}
-
-void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
-void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
-
-ScriptFuncBindingDyn::ScriptFuncBindingDyn()
-{
-    UtlMem_Init(&m_ParamVec, 0, 0);
-    m_ParamVec.m_Size = 0;
-    _mm_store_si128(reinterpret_cast<__m128i*>(&m_pszDescription), _mm_setzero_si128());
-    m_pszFunction = nullptr;
-    m_pszArgTypes = nullptr;
-    m_b28 = 1;
-    m_bIsStatic = 0;
-    m_nReturnType = 0x21;
-    m_pParamTypes = nullptr;
-    m_nParamCount = 0;
 }
 
 // @decomp va=0x140893c30 symbol=RegisterClientScriptFuncs_140893C30 status=cleaned name=RegisterClientScriptFuncs_893C30 subsys=client_entities
@@ -2587,7 +2340,7 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140893C30(void* vm)
         s_bind_0.m_pszReturnType = nullptr;
         s_bind_0.m_pszArgTypes = nullptr;
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_pAdapter = (void*)&Adapter_ScriptMover_UseNewTrain;
+        s_bind_0.m_pAdapter = (void*)&ES1_7AD660;
         Register_141058EA0(vm, &s_bind_0, 0, false, false);
     }
     {
@@ -2603,11 +2356,11 @@ extern "C" DECOMP_NOINLINE void RegisterClientScriptFuncs_140893C30(void* vm)
         s_bind_1.m_bIsStatic = 0;
         s_bind_1.m_nFlags = 0;
         s_bind_1.m_nReturnType = 13;
-        s_bind_1.m_ParamVec.SetCount(3);
-        s_bind_1.m_ParamVec.AddToTail(34);
-        s_bind_1.m_ParamVec.AddToTail(3);
-        s_bind_1.m_ParamVec.AddToTail(3);
-        s_bind_1.m_pAdapter = (void*)&Adapter_CreateClientsideScriptMover;
+        s_bind_1.m_ParamVec.ReserveParameters(3);
+        s_bind_1.m_ParamVec.AddParameter(34);
+        s_bind_1.m_ParamVec.AddParameter(3);
+        s_bind_1.m_ParamVec.AddParameter(3);
+        s_bind_1.m_pAdapter = (void*)&SqFindEntityByVec;
         Register_141058EA0(vm, &s_bind_1, 0, false, false);
     }
 }

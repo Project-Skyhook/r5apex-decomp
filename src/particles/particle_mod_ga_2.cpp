@@ -2,6 +2,7 @@
 // @decomp-remove-flags /GT
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/script_registration.h"
 #include <string.h>
 #include <intrin.h>
 #include <new>
@@ -545,47 +546,29 @@ namespace src_m4 {
 
 namespace ServerFreefallScript
 {
-struct Arguments
-{
-    int* memory;
-    s64 capacity;
-    s64 growth;
-    int count;
-    ~Arguments();
-};
+using Arguments = ScriptRegistration::ParamVec;
 
-struct Entry
+struct Entry : ScriptRegistration::StaticBinding
 {
-    const char* name;
-    const char* native;
-    const char* help;
-    const char* returnType;
-    const char* params;
-    byte flags = 1;
-    byte optional;
-    int paramCount;
-    void* signature;
-    int code;
-    int type = 0x21;
-    Arguments args;
-    void (*callback)();
+    Entry()
+    {
+        m_b28 = 1;
+        m_nReturnType = 0x21;
+    }
 };
 
 extern "C" void* g_Script_14D4EA680;
-extern "C" void Reserve_140317430(Arguments*, s64);
-extern "C" void Grow_1401E9C50(Arguments*, s64);
-extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
 extern "C" void Callback_140C8CFB0();
 
 static FORCEINLINE void* Append(Arguments& args, int value)
 {
-    int index = args.count;
-    s64 extra = s64(index + 1) - args.capacity;
+    int index = args.m_Size;
+    s64 extra = s64(index + 1) - args.m_Memory.m_nAllocationCount;
     if (extra > 0)
-        Grow_1401E9C50(&args, extra);
-    args.count++;
+        UtlMem4_Grow(&args, extra);
+    args.m_Size++;
     void* vm = g_Script_14D4EA680;
-    args.memory[index] = value;
+    args.m_Memory[index] = value;
     return vm;
 }
 }
@@ -596,24 +579,23 @@ extern "C" DECOMP_NOINLINE void RegisterLandingMode_140BFEAB0()
 {
     using namespace ServerFreefallScript;
     static Entry entry;
-    entry.help = "";
-    entry.args.count = 0;
-    entry.name = "Freefall_ShouldBeInLandingMode";
-    entry.native = "Freefall_ShouldBeInLandingMode_Script";
-    entry.signature = nullptr;
-    entry.code = 0;
-    entry.optional = 0;
-    entry.returnType = nullptr;
-    entry.params = nullptr;
-    entry.paramCount = 0;
-    entry.type = 6;
-    entry.args.growth = 1;
-    Reserve_140317430(&entry.args, 4);
-    Append(entry.args, 13);
-    Append(entry.args, 1);
-    Append(entry.args, 1);
-    void* vm = Append(entry.args, 1);
-    entry.callback = Callback_140C8CFB0;
+    entry.m_pszDescription = "";
+    entry.m_ParamVec.m_Size = 0;
+    entry.m_pszScriptName = "Freefall_ShouldBeInLandingMode";
+    entry.m_pszFunction = "Freefall_ShouldBeInLandingMode_Script";
+    entry.m_pParamTypes = nullptr;
+    entry.m_nParamCount = 0;
+    entry.m_bIsStatic = 0;
+    entry.m_pszReturnType = nullptr;
+    entry.m_pszArgTypes = nullptr;
+    entry.m_nFlags = 0;
+    entry.m_nReturnType = 6;
+    entry.m_ParamVec.ReserveParameters(4);
+    Append(entry.m_ParamVec, 13);
+    Append(entry.m_ParamVec, 1);
+    Append(entry.m_ParamVec, 1);
+    void* vm = Append(entry.m_ParamVec, 1);
+    entry.m_pAdapter = (void*)&Callback_140C8CFB0;
     Register_141058EA0(vm, &entry, nullptr, false, false);
 }
 } // namespace src_m4
@@ -836,74 +818,30 @@ namespace src_m7 {
 
 namespace TrainingBindings
 {
-namespace ScriptBindings
+struct alignas(16) ScriptFuncBinding : ScriptRegistration::StaticBinding
 {
+    ScriptFuncBinding();
 
-struct ParamVec
-{
-    int* m_pMemory;
-    s64  m_nCapacity;
-    s64  m_nGrowSize;
-    s32  m_Size;
-    s32  m_pad;
-
-    FORCEINLINE void SetCount(int n) { m_nGrowSize = 1; Reserve(n); }
-    void Reserve(int n);
-    void Grow(s64 num);
-    FORCEINLINE void AddToTail(int v)
+    FORCEINLINE void Append(int value)
     {
-        s64 elem = m_Size;
-        s64 num = (s64)(s32)(elem + 1) - m_nCapacity;
-        if (num > 0) Grow(num);
-        m_Size++;
-        m_pMemory[elem] = v;
+        s64 index = m_ParamVec.m_Size;
+        s64 growth = s64(s32(index + 1)) - m_ParamVec.m_Memory.m_nAllocationCount;
+        if (growth > 0)
+            UtlMem4_Grow(&m_ParamVec, growth);
+        ++m_ParamVec.m_Size;
+        m_ParamVec.m_Memory[index] = value;
     }
 };
 
-struct alignas(16) ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-
-    ScriptFuncBinding();
-    ~ScriptFuncBinding();
-};
-
 struct CSquirrelVM;
-
-} // namespace ScriptBindings
-
-using namespace ScriptBindings;
-
-extern "C"
-{
-    extern CSquirrelVM* g_pScriptVM_14D4EA680;
-    void Reserve_140317430(ParamVec* v, int n);
-    void Grow_1401E9C50(ParamVec* v, s64 num);
-    void Register_141058EA0(CSquirrelVM* vm, ScriptFuncBinding* b, u32 r8, bool bServerOnly, bool bFlag);
-    void SendTrainingStats_140BC75C0();
-    void IsMatchmaking_140BC7560();
-}
-
-void ParamVec::Reserve(int n) { Reserve_140317430(this, n); }
-void ParamVec::Grow(s64 num) { Grow_1401E9C50(this, num); }
+extern "C" CSquirrelVM* g_pScriptVM_14D4EA680;
+extern "C" void SendTrainingStats_140BC75C0();
+extern "C" void IsMatchmaking_140BC7560();
 
 ScriptFuncBinding::ScriptFuncBinding()
 {
-    _mm_store_si128(reinterpret_cast<__m128i*>(&m_ParamVec.m_pMemory), _mm_setzero_si128());
-    m_ParamVec.m_nGrowSize = 0;
+    _mm_store_si128(reinterpret_cast<__m128i*>(&m_ParamVec.m_Memory.m_pMemory), _mm_setzero_si128());
+    m_ParamVec.m_Memory.m_nGrowSize = 0;
     m_ParamVec.m_Size = 0;
     _mm_store_si128(reinterpret_cast<__m128i*>(&m_pszDescription), _mm_setzero_si128());
     m_pszFunction = nullptr;
@@ -932,11 +870,11 @@ extern "C" DECOMP_NOINLINE void RegisterTrainingFunctions()
         s_bind_0.m_pszReturnType = nullptr;
         s_bind_0.m_pszArgTypes = nullptr;
         s_bind_0.m_nFlags = 0;
-        s_bind_0.m_ParamVec.SetCount(4);
-        s_bind_0.m_ParamVec.AddToTail(13);
-        s_bind_0.m_ParamVec.AddToTail(5);
-        s_bind_0.m_ParamVec.AddToTail(5);
-        s_bind_0.m_ParamVec.AddToTail(1);
+        s_bind_0.m_ParamVec.ReserveParameters(4);
+        s_bind_0.Append(13);
+        s_bind_0.Append(5);
+        s_bind_0.Append(5);
+        s_bind_0.Append(1);
         s_bind_0.m_pAdapter = (void*)&SendTrainingStats_140BC75C0;
         Register_141058EA0(pVM, &s_bind_0, 0, false, false);
     }

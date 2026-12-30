@@ -5,6 +5,7 @@
 #include "tier0/platform.h"
 #include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
+#include "vphysics/joint_limit_motor.h"
 
 struct C_Player;
 struct C_BaseCombatCharacter;
@@ -39,16 +40,6 @@ struct CTriggerBounds
     Vector m_vecMins;            // +0x00
     f32 _pad0c;                  // +0x0c
     Vector m_vecMaxs;            // +0x10
-};
-
-struct dxJointLimitMotor
-{
-    u8 _pad00[0x08];
-    f32 m_flLoStop;              // +0x08
-    f32 m_flHiStop;              // +0x0c
-    u8 _pad10[0x14];
-    s32 m_nLimit;                // +0x24
-    f32 m_flLimitErr;            // +0x28
 };
 
 struct SQString
@@ -163,23 +154,23 @@ extern "C" s64 g_nSQMemByAllocType[16];
 extern "C" IMemAlloc* g_pMemAlloc;
 extern "C" IMemAlloc* CreateGlobalMemAlloc();
 
-extern "C" void C_Player_EyePositionInternal(C_Player* self, Vector* pOut, bool bUseViewOffset);
-extern "C" s32 V_snprintf(char* pDest, s64 nDestLen, const char* pszFmt, ...);
+extern "C" void EyePosition_140BE1970(C_Player* self, Vector* pOut, bool bUseViewOffset);
+extern "C" ptrdiff_t Format_14047CBE0(char* pDest, ptrdiff_t nDestLen, const char* pszFmt, ...);
 extern "C" bool CBaseEntity_CanTakeDamage(C_BaseCombatCharacter* self, s32 nAmount);
 extern "C" bool ArrEnt_CheckRange_140B531B0(C_BaseCombatCharacter* self, s32 nSlot);
-extern "C" bool C_BaseCombatCharacter_Weapon_IsSlotDisabled(C_BaseCombatCharacter* self, s32 nSlot);
+extern "C" bool OwnerCheck_Server_140B55030(C_BaseCombatCharacter* self, s32 nSlot);
 extern "C" s32 CBaseAnimating_LookupAttachmentChecked(C_BaseAnimating* self, const char* pszName);
 extern "C" void C_BaseGrenade_DetonateInternal(C_BaseGrenade* self, const Vector* pNormal, s32 nFlags);
-extern "C" void C_BaseAnimating_Spawn(C_BaseAnimatingOverlay* self);
-extern "C" void C_BaseAnimatingOverlay_ResetLayer(C_BaseAnimatingOverlay* self, s32 nLayer);
-extern "C" void C_BaseAnimatingOverlay_ResetGesture(C_BaseAnimatingOverlay* self, s32 nGesture);
-extern "C" void C_CollisionProperty_WorldToCollisionSpace(C_CollisionProperty* self, const Vector* pWorldPt, Vector* pOutLocal);
+extern "C" void RefreshEntityCollision_140CFA810(C_BaseAnimatingOverlay* self);
+extern "C" void ResetSlotA_140B43590(C_BaseAnimatingOverlay* self, s32 nLayer);
+extern "C" void AnimEnt_ResetChannel_140B43F00(C_BaseAnimatingOverlay* self, s32 nGesture);
+extern "C" void WorldToLocal_140B380F0(C_CollisionProperty* self, const Vector* pWorldPt, Vector* pOutLocal);
 extern "C" void C_CollisionProperty_CollisionToWorldSpace(C_CollisionProperty* self, const Vector* pLocalPt, Vector* pOutWorld);
 extern "C" void CCollisionProperty_WorldSpaceBounds_140B73520(C_CollisionProperty* self, Vector* pMins, Vector* pMaxs);
-extern "C" void C_CollisionProperty_WorldSpaceSurroundingBoundsBox(C_CollisionProperty* self, CTriggerBounds* pBounds);
-extern "C" f32 dxJointLimitMotor_NormalizeAngle(f32 flAngle);
-extern "C" void SQObjectVec_Resize(void* pVec, u32 nNewSize, const SQObject* pFill);
-extern "C" bool SQTable_Get(void* pTable, const SQObject* pKey, SQObject* pOut);
+extern "C" void CCollisionProperty_WorldSpaceAABB(C_CollisionProperty* self, CTriggerBounds* pBounds);
+extern "C" f32 AngleNormalizeRad_140F79BE0(f32 flAngle);
+extern "C" void SQVec_ResizeGS(void* pVec, u32 nNewSize, const SQObject& fill);
+extern "C" bool Lookup_140B373C0(void* pTable, const SQObject* pKey, SQObject* pOut);
 extern "C" void SQTable_ClearNodes(SQTable* self);
 
 extern "C" s32 (__stdcall *__imp_send)(u64 s, const char* buf, s32 len, s32 flags);
@@ -188,7 +179,7 @@ extern "C" s32 (__stdcall *__imp_WSAGetLastError)();
 // @decomp va=0x140be1dd0 symbol=C_Player_EyePosition_140BE1DD0 status=cleaned name=C_Player::EyePosition subsys=particles
 extern "C" DECOMP_NOINLINE Vector* C_Player_EyePosition_140BE1DD0(C_Player* self, Vector* pOut)
 {
-    C_Player_EyePositionInternal(self, pOut, true);
+    EyePosition_140BE1970(self, pOut, true);
     return pOut;
 }
 
@@ -225,7 +216,7 @@ extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_Weapon_IsSlotDisabl
         DevWarning_8ddb70("IsWeaponSlotDisabled: invalid active slot specified: %d", nSlot);
         return false;
     }
-    return C_BaseCombatCharacter_Weapon_IsSlotDisabled(self, (s32)nSlot);
+    return OwnerCheck_Server_140B55030(self, (s32)nSlot);
 }
 
 // @decomp va=0x140b4f4f0 symbol=C_BaseAnimating_ScriptFindBodygroup_140B4F4F0 status=cleaned name=C_BaseAnimating::ScriptFindBodygroup subsys=particles
@@ -243,14 +234,14 @@ extern "C" DECOMP_NOINLINE s32 C_BaseAnimating_ScriptFindBodygroup_140B4F4F0(
 // @decomp va=0x140b43ea0 symbol=C_BaseAnimatingOverlay_Spawn status=cleaned name=C_BaseAnimatingOverlay::Spawn subsys=particles
 extern "C" DECOMP_NOINLINE void C_BaseAnimatingOverlay_Spawn(C_BaseAnimatingOverlay* self)
 {
-    C_BaseAnimating_Spawn(self);
+    RefreshEntityCollision_140CFA810(self);
     for (s32 i = 0; i < 9; ++i)
     {
-        C_BaseAnimatingOverlay_ResetLayer(self, i);
+        ResetSlotA_140B43590(self, i);
     }
     for (s32 j = 0; j < 4; ++j)
     {
-        C_BaseAnimatingOverlay_ResetGesture(self, j);
+        AnimEnt_ResetChannel_140B43F00(self, j);
     }
 }
 
@@ -261,13 +252,13 @@ extern "C" DECOMP_NOINLINE s32 dxJointLimitMotor_testRotationalLimit(
     if (self->m_flLoStop >= flAngle)
     {
         self->m_nLimit = 1;
-        self->m_flLimitErr = dxJointLimitMotor_NormalizeAngle(flAngle - self->m_flLoStop);
+        self->m_flLimitErr = AngleNormalizeRad_140F79BE0(flAngle - self->m_flLoStop);
         return 1;
     }
     if (flAngle >= self->m_flHiStop)
     {
         self->m_nLimit = 2;
-        self->m_flLimitErr = dxJointLimitMotor_NormalizeAngle(flAngle - self->m_flHiStop);
+        self->m_flLimitErr = AngleNormalizeRad_140F79BE0(flAngle - self->m_flHiStop);
         return 1;
     }
     self->m_nLimit = 0;
@@ -279,7 +270,7 @@ extern "C" DECOMP_NOINLINE bool C_CollisionProperty_IsPointInBounds(
     C_CollisionProperty* self, const Vector* pWorldPt)
 {
     Vector vecLocal;
-    C_CollisionProperty_WorldToCollisionSpace(self, pWorldPt, &vecLocal);
+    WorldToLocal_140B380F0(self, pWorldPt, &vecLocal);
     return (vecLocal.x >= self->m_vecMins.x && self->m_vecMaxs.x >= vecLocal.x)
         && (vecLocal.y >= self->m_vecMins.y && self->m_vecMaxs.y >= vecLocal.y)
         && (vecLocal.z >= self->m_vecMins.z && self->m_vecMaxs.z >= vecLocal.z);
@@ -289,7 +280,7 @@ extern "C" DECOMP_NOINLINE bool C_CollisionProperty_IsPointInBounds(
 extern "C" DECOMP_NOINLINE void C_CollisionProperty_WorldSpaceTriggerBoundsBox(
     C_CollisionProperty* self, CTriggerBounds* pBounds)
 {
-    C_CollisionProperty_WorldSpaceSurroundingBoundsBox(self, pBounds);
+    CCollisionProperty_WorldSpaceAABB(self, pBounds);
     if (self->m_usSolidFlags & 0x80)
     {
         f32 flPad = (f32)self->m_nSurroundType;
@@ -343,14 +334,14 @@ extern "C" DECOMP_NOINLINE bool SQDbgServer_BlockingSend(
 extern "C" DECOMP_NOINLINE s32 SQStructDef_Describe(
     SQStructDef* self, char* pBuf, s32 nBufSize)
 {
-    return V_snprintf(pBuf, (s64)nBufSize, "/*structdef*/ %s", self->m_pName->m_szVal);
+    return Format_14047CBE0(pBuf, (s64)nBufSize, "/*structdef*/ %s", self->m_pName->m_szVal);
 }
 
 // @decomp va=0x140b2ea00 symbol=SQClosure_Describe status=cleaned name=SQClosure::Describe subsys=particles
 extern "C" DECOMP_NOINLINE s32 SQClosure_Describe(
     SQClosure* self, char* pBuf, s32 nBufSize)
 {
-    return V_snprintf(pBuf, (s64)nBufSize, "%s", self->m_pFunction->m_pName->m_szVal);
+    return Format_14047CBE0(pBuf, (s64)nBufSize, "%s", self->m_pFunction->m_pName->m_szVal);
 }
 
 // @decomp va=0x140b2ea30 symbol=SQNativeClosure_Describe status=cleaned name=SQNativeClosure::Describe subsys=particles
@@ -360,7 +351,7 @@ extern "C" DECOMP_NOINLINE s32 SQNativeClosure_Describe(
     const char* pszName = (self->m_Name.m_nType == 0x8000010U)
         ? self->m_Name.m_Val.pString->m_szVal
         : "null /*unnamed code function*/";
-    return V_snprintf(pBuf, (s64)nBufSize, "%s", pszName);
+    return Format_14047CBE0(pBuf, (s64)nBufSize, "%s", pszName);
 }
 
 // @decomp va=0x140b1d680 symbol=SQArray_Finalize status=cleaned name=SQArray::Finalize subsys=particles
@@ -370,7 +361,7 @@ extern "C" DECOMP_NOINLINE void SQArray_Finalize(SQArray* self)
     nullObj.m_nType = 0x1000001U;
     nullObj.m_nPad = 0;
     nullObj.m_Val.pPtr = nullptr;
-    SQObjectVec_Resize(&self->m_Values, 0, &nullObj);
+    SQVec_ResizeGS(&self->m_Values, 0, nullObj);
 }
 
 // @decomp va=0x140b2bce0 symbol=SQClosure_Finalize status=cleaned name=SQClosure::Finalize subsys=particles
@@ -380,7 +371,7 @@ extern "C" DECOMP_NOINLINE void SQClosure_Finalize(SQClosure* self)
     nullObj.m_nType = 0x1000001U;
     nullObj.m_nPad = 0;
     nullObj.m_Val.pPtr = nullptr;
-    SQObjectVec_Resize(&self->m_OuterValues, 0, &nullObj);
+    SQVec_ResizeGS(&self->m_OuterValues, 0, nullObj);
 }
 
 // @decomp va=0x140b2d730 symbol=SQDelegable_GetMetaMethod status=cleaned name=SQDelegable::GetMetaMethod subsys=particles
@@ -389,7 +380,7 @@ extern "C" DECOMP_NOINLINE bool SQDelegable_GetMetaMethod(
 {
     if (self->m_pDelegate)
     {
-        return SQTable_Get(
+        return Lookup_140B373C0(
             self->m_pDelegate,
             &pVM->m_pSharedState->m_pMetaMethods->m_pVals[nMetaMethod],
             pOut);

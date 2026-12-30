@@ -2,6 +2,7 @@
 // @decomp-remove-flags /GT
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/script_binding_entry.h"
 #include <intrin.h>
 #include <windows.h>
 
@@ -226,52 +227,6 @@ namespace src_u1 {
 
 namespace ChromaScript
 {
-struct Arguments
-{
-    int* memory;
-    s64 capacity;
-    s64 growth;
-    int count;
-    ~Arguments();
-};
-
-struct Entry
-{
-    const char* name;
-    const char* native;
-    const char* help;
-    const char* returnType;
-    const char* params;
-    byte flags = 1;
-    byte optional;
-    int paramCount;
-    void* signature;
-    int code;
-    int type = 0x21;
-    Arguments args;
-    void (*callback)();
-};
-
-extern "C" void InitArguments_1401E9980(Arguments*, int, int);
-
-struct RuntimeEntry : Entry
-{
-    RuntimeEntry()
-    {
-        InitArguments_1401E9980(&args, 0, 0);
-        args.count = 0;
-        native = nullptr;
-        help = nullptr;
-        returnType = nullptr;
-        params = nullptr;
-        flags = 1;
-        optional = 0;
-        type = 0x21;
-        signature = nullptr;
-        code = 0;
-    }
-};
-
 struct SQRefCounted
 {
     virtual void Dtor0() = 0;
@@ -400,7 +355,6 @@ struct Script
     SQVM* vm;
 };
 
-extern "C" void Register_141058EA0(Script*, Entry*, void*, bool, bool);
 extern "C" void Callback_1402BA0E0();
 extern "C" void Callback_1402BA120();
 extern "C" void Callback_1402BA160();
@@ -448,67 +402,67 @@ extern "C" DECOMP_NOINLINE void RegisterChromaScriptFunctions(ChromaScript::Scri
     Pop_1410A2750(v, 1);
 
     {
-        static RuntimeEntry entry;
-        entry.help = "Sets the base layer animation for chroma hardware. gradient maps values 0-1 to colors.";
-        entry.returnType = "void";
-        entry.params = "int CHROMALOOP_anim, int CHROMATRANS_transition, table< float, vector > gradient, float transitionTime, float animRate = 1.0";
-        entry.flags = 0;
-        entry.name = "Chroma_SetBaseLayer";
-        entry.native = "Script_Chroma_SetBaseLayer";
-        entry.paramCount = 0;
-        entry.callback = Callback_1402BA0E0;
+        static ScriptRegistration::RuntimeBinding entry;
+        entry.m_pszDescription = "Sets the base layer animation for chroma hardware. gradient maps values 0-1 to colors.";
+        entry.m_pszReturnType = "void";
+        entry.m_pszArgTypes = "int CHROMALOOP_anim, int CHROMATRANS_transition, table< float, vector > gradient, float transitionTime, float animRate = 1.0";
+        entry.m_b28 = 0;
+        entry.m_pszScriptName = "Chroma_SetBaseLayer";
+        entry.m_pszFunction = "Script_Chroma_SetBaseLayer";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_1402BA0E0;
         Register_141058EA0(script, &entry, nullptr, true, false);
     }
 
     {
-        static RuntimeEntry entry;
-        entry.help = "Adds a temporary animated overlay on chroma hardware. gradient maps values 0-1 to colors.";
-        entry.returnType = "void";
-        entry.params = "int CHROMALOOP_anim, int CHROMAWAVE_alpha, table< float, vector > gradient, float duration, float animRate = 1.0";
-        entry.flags = 0;
-        entry.name = "Chroma_AddOverlay";
-        entry.native = "Script_Chroma_AddOverlay";
-        entry.paramCount = 0;
-        entry.callback = Callback_1402BA120;
+        static ScriptRegistration::RuntimeBinding entry;
+        entry.m_pszDescription = "Adds a temporary animated overlay on chroma hardware. gradient maps values 0-1 to colors.";
+        entry.m_pszReturnType = "void";
+        entry.m_pszArgTypes = "int CHROMALOOP_anim, int CHROMAWAVE_alpha, table< float, vector > gradient, float duration, float animRate = 1.0";
+        entry.m_b28 = 0;
+        entry.m_pszScriptName = "Chroma_AddOverlay";
+        entry.m_pszFunction = "Script_Chroma_AddOverlay";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_1402BA120;
         Register_141058EA0(script, &entry, nullptr, true, false);
     }
 
     {
-        static RuntimeEntry entry;
-        entry.help = "Adds an animated overlay on chroma hardware. Returns a handle to be passed into Chroma_RemovePersistentOverlay. gradient maps values 0-1 to colors.";
-        entry.returnType = "int";
-        entry.params = "int CHROMALOOP_anim, int CHROMALOOP_alpha, int CHROMATRANS_transition, table< float, vector > gradient, float transitionTime, float animRate = 1.0, float alphaRate = 1.0";
-        entry.flags = 0;
-        entry.name = "Chroma_AddPersistentOverlay";
-        entry.native = "Script_Chroma_AddPersistentOverlay";
-        entry.paramCount = 0;
-        entry.callback = Callback_1402BA160;
+        static ScriptRegistration::RuntimeBinding entry;
+        entry.m_pszDescription = "Adds an animated overlay on chroma hardware. Returns a handle to be passed into Chroma_RemovePersistentOverlay. gradient maps values 0-1 to colors.";
+        entry.m_pszReturnType = "int";
+        entry.m_pszArgTypes = "int CHROMALOOP_anim, int CHROMALOOP_alpha, int CHROMATRANS_transition, table< float, vector > gradient, float transitionTime, float animRate = 1.0, float alphaRate = 1.0";
+        entry.m_b28 = 0;
+        entry.m_pszScriptName = "Chroma_AddPersistentOverlay";
+        entry.m_pszFunction = "Script_Chroma_AddPersistentOverlay";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_1402BA160;
         Register_141058EA0(script, &entry, nullptr, true, false);
     }
 
     {
-        static RuntimeEntry entry;
-        entry.help = "Removes an animated overlay previously added with Chroma_AddPersistentOverlay.";
-        entry.returnType = "void";
-        entry.params = "int handle, int CHROMATRANS_transition, float transitionTime";
-        entry.flags = 0;
-        entry.name = "Chroma_RemovePersistentOverlay";
-        entry.native = "Script_Chroma_RemovePersistentOverlay";
-        entry.paramCount = 0;
-        entry.callback = Callback_1402BA1A0;
+        static ScriptRegistration::RuntimeBinding entry;
+        entry.m_pszDescription = "Removes an animated overlay previously added with Chroma_AddPersistentOverlay.";
+        entry.m_pszReturnType = "void";
+        entry.m_pszArgTypes = "int handle, int CHROMATRANS_transition, float transitionTime";
+        entry.m_b28 = 0;
+        entry.m_pszScriptName = "Chroma_RemovePersistentOverlay";
+        entry.m_pszFunction = "Script_Chroma_RemovePersistentOverlay";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_1402BA1A0;
         Register_141058EA0(script, &entry, nullptr, true, false);
     }
 
     {
-        static RuntimeEntry entry;
-        entry.help = "Sets the overall opacity of a persistent chroma overlay.";
-        entry.returnType = "void";
-        entry.params = "int handle, float alpha";
-        entry.flags = 0;
-        entry.name = "Chroma_SetPersistentOverlayAlpha";
-        entry.native = "Script_Chroma_SetPersistentOverlayAlpha";
-        entry.paramCount = 0;
-        entry.callback = Callback_1402BA1E0;
+        static ScriptRegistration::RuntimeBinding entry;
+        entry.m_pszDescription = "Sets the overall opacity of a persistent chroma overlay.";
+        entry.m_pszReturnType = "void";
+        entry.m_pszArgTypes = "int handle, float alpha";
+        entry.m_b28 = 0;
+        entry.m_pszScriptName = "Chroma_SetPersistentOverlayAlpha";
+        entry.m_pszFunction = "Script_Chroma_SetPersistentOverlayAlpha";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_1402BA1E0;
         Register_141058EA0(script, &entry, nullptr, true, false);
     }
 }

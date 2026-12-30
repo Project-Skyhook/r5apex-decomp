@@ -1,6 +1,7 @@
 // @decomp-flags /d2SSAOptimizer-
-#include "tier0/platform.h"
-#include <new>
+#include "game/shared/entity_link.h"
+
+using namespace EntityLinks;
 
 namespace
 {
@@ -16,7 +17,6 @@ struct Entity
     u32 links;
 };
 struct Slot { Entity* entity; u32 serial; byte pad[20]; };
-struct Node { u32 handle; Node* next; Node* previous; };
 struct Manager
 {
     struct Methods
@@ -44,45 +44,7 @@ static FORCEINLINE Node* FindList(Entity* self)
     return g_Manager_142322CE8->methods->Find(g_Manager_142322CE8, self);
 }
 
-struct Block { Block* next; };
-struct Pool
-{
-    int blockSize;
-    int capacity;
-    int grow;
-    int used;
-    int peak;
-    u16 alignment;
-    u16 blobs;
-    u8 reserved[8];
-    Block* free;
-};
-
 extern "C" Pool g_Pool_14232B470;
-extern "C" void AddBlob_1404795B0(Pool*);
-
-static FORCEINLINE Node* AllocateNode()
-{
-    Pool& pool = g_Pool_14232B470;
-    Block* block;
-    if (sizeof(Node) > size_t(pool.blockSize))
-        goto failed;
-    if (!pool.free)
-    {
-        if (!pool.grow && pool.blobs > 0)
-            goto failed;
-        AddBlob_1404795B0(&pool);
-        if (!pool.free)
-            goto failed;
-    }
-    ++pool.used;
-    pool.peak = pool.peak <= pool.used ? pool.used : pool.peak;
-    block = pool.free;
-    pool.free = block->next;
-    return ::new (block) Node;
-failed:
-    return nullptr;
-}
 }
 
 // @decomp va=0x14084c6e0 symbol=LinkEntity_14084C6E0 status=cleaned name=LinkEntity subsys=client_entities
@@ -108,7 +70,7 @@ extern "C" DECOMP_NOINLINE Node* LinkEntity_14084C6E0(Entity* self, Entity* targ
         list->previous = list;
     }
 
-    Node* node = AllocateNode();
+    Node* node = AllocateNode<g_Pool_14232B470, nullptr>();
     if (!node)
         return nullptr;
     node->handle = target->handle;

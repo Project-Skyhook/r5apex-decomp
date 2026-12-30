@@ -2,6 +2,7 @@
 // @decomp-remove-flags /GT
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/script_registration.h"
 #include <intrin.h>
 #include <stdlib.h>
 #include <string.h>
@@ -12,49 +13,10 @@ namespace src_u0 {
 
 namespace ServerGrappleAutoAimScript
 {
-struct Arguments
-{
-    int* memory;
-    s64 capacity;
-    s64 growth;
-    int count;
-    ~Arguments();
-};
-
-struct Entry
-{
-    const char* name;
-    const char* native;
-    const char* help;
-    const char* returnType;
-    const char* params;
-    byte flags;
-    byte optional;
-    int paramCount;
-    void* signature;
-    int code;
-    int type;
-    Arguments args;
-    void (*callback)();
-};
-
-extern "C" void Reserve_140317430(Arguments*, s64);
-extern "C" void Grow_1401E9C50(Arguments*, s64);
 extern "C" void Callback_140FE36F0();
 extern "C" void Callback_140FE3690();
 extern "C" void Callback_140FE3600();
 extern "C" void Callback_140FE3550();
-extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
-
-static FORCEINLINE void Append(Arguments& args, int value)
-{
-    int index = args.count;
-    s64 extra = s64(index + 1) - args.capacity;
-    if (extra > 0)
-        Grow_1401E9C50(&args, extra);
-    args.count++;
-    args.memory[index] = value;
-}
 }
 
 // @decomp va=0x140fa05c0 symbol=GrappleAutoAim_RegisterScriptFunctions_140FA05C0 status=cleaned name=GrappleAutoAim_RegisterScriptFunctions subsys=weapons_and_combat
@@ -62,79 +24,75 @@ extern "C" DECOMP_NOINLINE void GrappleAutoAim_RegisterScriptFunctions_140FA05C0
 {
     using namespace ServerGrappleAutoAimScript;
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Mark given entity as a target for grapple auto-aim.";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.type = 0;
-        entry.optional = 0;
-        entry.returnType = "void";
-        entry.params = "entity target";
-        entry.name = "GrappleAutoAim_AddTarget";
-        entry.native = "GrappleAutoAim_AddTarget";
-        entry.paramCount = 0;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        Append(entry.args, 13);
-        entry.callback = Callback_140FE36F0;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Mark given entity as a target for grapple auto-aim.";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_nReturnType = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = "void";
+        entry.m_pszArgTypes = "entity target";
+        entry.m_pszScriptName = "GrappleAutoAim_AddTarget";
+        entry.m_pszFunction = "GrappleAutoAim_AddTarget";
+        entry.m_nFlags = 0;
+        entry.m_ParamVec.ReserveParameters(1);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_pAdapter = (void*)&Callback_140FE36F0;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Unmark given entity as a target for grapple auto-aim.";
-        entry.signature = nullptr;
-        entry.name = "GrappleAutoAim_RemoveTarget";
-        entry.native = "GrappleAutoAim_RemoveTarget";
-        entry.code = 0;
-        entry.type = 0;
-        entry.optional = 0;
-        entry.returnType = "void";
-        entry.params = "entity target";
-        entry.paramCount = 0;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        Append(entry.args, 13);
-        entry.callback = Callback_140FE3690;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Unmark given entity as a target for grapple auto-aim.";
+        entry.m_pParamTypes = nullptr;
+        entry.m_pszScriptName = "GrappleAutoAim_RemoveTarget";
+        entry.m_pszFunction = "GrappleAutoAim_RemoveTarget";
+        entry.m_nParamCount = 0;
+        entry.m_nReturnType = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = "void";
+        entry.m_pszArgTypes = "entity target";
+        entry.m_nFlags = 0;
+        entry.m_ParamVec.ReserveParameters(1);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_pAdapter = (void*)&Callback_140FE3690;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Returns true if the given entity is marked as a grapple auto-aim target.";
-        entry.signature = nullptr;
-        entry.returnType = "bool";
-        entry.code = 0;
-        entry.name = "GrappleAutoAim_IsTarget";
-        entry.native = "GrappleAutoAim_IsTarget";
-        entry.optional = 0;
-        entry.params = "entity target";
-        entry.paramCount = 0;
-        entry.type = 6;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        Append(entry.args, 13);
-        entry.callback = Callback_140FE3600;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Returns true if the given entity is marked as a grapple auto-aim target.";
+        entry.m_pParamTypes = nullptr;
+        entry.m_pszReturnType = "bool";
+        entry.m_nParamCount = 0;
+        entry.m_pszScriptName = "GrappleAutoAim_IsTarget";
+        entry.m_pszFunction = "GrappleAutoAim_IsTarget";
+        entry.m_bIsStatic = 0;
+        entry.m_pszArgTypes = "entity target";
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 6;
+        entry.m_ParamVec.ReserveParameters(1);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_pAdapter = (void*)&Callback_140FE3600;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Searches for the closest, grapple auto-aim target. Returns null if not found.";
-        entry.signature = nullptr;
-        entry.returnType = "entity";
-        entry.code = 0;
-        entry.params = "entity player";
-        entry.name = "GrappleAutoAim_FindTarget";
-        entry.native = "GrappleAutoAim_FindTargetScript";
-        entry.optional = 0;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        Append(entry.args, 13);
-        entry.callback = Callback_140FE3550;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Searches for the closest, grapple auto-aim target. Returns null if not found.";
+        entry.m_pParamTypes = nullptr;
+        entry.m_pszReturnType = "entity";
+        entry.m_nParamCount = 0;
+        entry.m_pszArgTypes = "entity player";
+        entry.m_pszScriptName = "GrappleAutoAim_FindTarget";
+        entry.m_pszFunction = "GrappleAutoAim_FindTargetScript";
+        entry.m_bIsStatic = 0;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(1);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_pAdapter = (void*)&Callback_140FE3550;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
 }
@@ -146,48 +104,9 @@ namespace src_u1 {
 
 namespace ServerLeechScript
 {
-struct Arguments
-{
-    int* memory;
-    s64 capacity;
-    s64 growth;
-    int count;
-    ~Arguments();
-};
-
-struct Entry
-{
-    const char* name;
-    const char* native;
-    const char* help;
-    const char* returnType;
-    const char* params;
-    byte flags;
-    byte optional;
-    int paramCount;
-    void* signature;
-    int code;
-    int type;
-    Arguments args;
-    void (*callback)();
-};
-
-extern "C" void Reserve_140317430(Arguments*, s64);
-extern "C" void Grow_1401E9C50(Arguments*, s64);
 extern "C" void Callback_140FE34B0();
 extern "C" void Callback_140FE3450();
 extern "C" void Callback_140FE33F0();
-extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
-
-static FORCEINLINE void Append(Arguments& args, int value)
-{
-    int index = args.count;
-    s64 extra = s64(index + 1) - args.capacity;
-    if (extra > 0)
-        Grow_1401E9C50(&args, extra);
-    args.count++;
-    args.memory[index] = value;
-}
 }
 
 // @decomp va=0x140fa15c0 symbol=Leech_RegisterScriptFunctions_140FA15C0 status=cleaned name=Leech_RegisterScriptFunctions subsys=weapons_and_combat
@@ -195,60 +114,57 @@ extern "C" DECOMP_NOINLINE void Leech_RegisterScriptFunctions_140FA15C0(void* vm
 {
     using namespace ServerLeechScript;
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.name = "Leech_IsLeechable";
-        entry.help = "Mark the entity as able to be leeched";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.native = "Leech_IsLeechable_Script";
-        entry.paramCount = 0;
-        entry.type = 6;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        Append(entry.args, 13);
-        entry.callback = Callback_140FE34B0;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszScriptName = "Leech_IsLeechable";
+        entry.m_pszDescription = "Mark the entity as able to be leeched";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_pszFunction = "Leech_IsLeechable_Script";
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 6;
+        entry.m_ParamVec.ReserveParameters(1);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_pAdapter = (void*)&Callback_140FE34B0;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.help = "Mark the entity as able to be leeched";
-        entry.name = "Leech_SetLeechable";
-        entry.args.count = 0;
-        entry.native = "Leech_SetLeechable_Script";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.type = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        Append(entry.args, 13);
-        entry.callback = Callback_140FE3450;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_pszDescription = "Mark the entity as able to be leeched";
+        entry.m_pszScriptName = "Leech_SetLeechable";
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszFunction = "Leech_SetLeechable_Script";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_nReturnType = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_ParamVec.ReserveParameters(1);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_pAdapter = (void*)&Callback_140FE3450;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Clear the flag that makes this entity leechable";
-        entry.signature = nullptr;
-        entry.name = "Leech_ClearLeechable";
-        entry.code = 0;
-        entry.type = 0;
-        entry.native = "Leech_ClearLeechable_Script";
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        Append(entry.args, 13);
-        entry.callback = Callback_140FE33F0;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Clear the flag that makes this entity leechable";
+        entry.m_pParamTypes = nullptr;
+        entry.m_pszScriptName = "Leech_ClearLeechable";
+        entry.m_nParamCount = 0;
+        entry.m_nReturnType = 0;
+        entry.m_pszFunction = "Leech_ClearLeechable_Script";
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_ParamVec.ReserveParameters(1);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_pAdapter = (void*)&Callback_140FE33F0;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
 }
@@ -260,52 +176,13 @@ namespace src_u2 {
 
 namespace ServerMeleeScript
 {
-struct Arguments
-{
-    int* memory;
-    s64 capacity;
-    s64 growth;
-    int count;
-    ~Arguments();
-};
-
-struct Entry
-{
-    const char* name;
-    const char* native;
-    const char* help;
-    const char* returnType;
-    const char* params;
-    byte flags;
-    byte optional;
-    int paramCount;
-    void* signature;
-    int code;
-    int type;
-    Arguments args;
-    void (*callback)();
-};
-
 extern "C" void Constant_1410572A0(void*, const char*, int);
-extern "C" void Reserve_140317430(Arguments*, s64);
-extern "C" void Grow_1401E9C50(Arguments*, s64);
 extern "C" void Callback_140FE3340();
 extern "C" void Callback_140FDFBC0();
 extern "C" void Callback_140FDFC00();
 extern "C" void Callback_140FE3290();
 extern "C" void Callback_140FE3200();
 extern "C" void Callback_140FE3170();
-extern "C" void Register_141058EA0(void*, Entry*, const void*, bool, bool);
-
-static FORCEINLINE void Append(Arguments& args, int value)
-{
-    int index = args.count;
-    s64 extra = s64(index + 1) - args.capacity;
-    if (extra > 0)
-        Grow_1401E9C50(&args, extra);
-    args.count++;
-    args.memory[index] = value;
-}
 }
 
 // @decomp va=0x140fa53d0 symbol=PlayerMelee_RegisterScriptFunctions_140FA53D0 status=cleaned name=PlayerMelee_RegisterScriptFunctions subsys=weapons_and_combat
@@ -313,69 +190,67 @@ extern "C" DECOMP_NOINLINE void PlayerMelee_RegisterScriptFunctions_140FA53D0(vo
 {
     using namespace ServerMeleeScript;
     {
-        static Entry entry;
-        entry.type = 13;
-        entry.args.count = 0;
-        entry.help = "Do a lunge cone trace returning the target closest to center of screen";
-        entry.returnType = "entity";
-        entry.params = "entity player, entity meleeWeapon, int callback";
-        entry.name = "PlayerMelee_LungeConeTrace";
-        entry.native = "PlayerMelee_LungeConeTrace";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.paramCount = 0;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 3);
-        Append(entry.args, 13);
-        Append(entry.args, 13);
-        Append(entry.args, 5);
-        entry.callback = Callback_140FE3340;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Do a lunge cone trace returning the target closest to center of screen";
+        entry.m_pszReturnType = "entity";
+        entry.m_pszArgTypes = "entity player, entity meleeWeapon, int callback";
+        entry.m_pszScriptName = "PlayerMelee_LungeConeTrace";
+        entry.m_pszFunction = "PlayerMelee_LungeConeTrace";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_nFlags = 0;
+        entry.m_ParamVec.ReserveParameters(3);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(5);
+        entry.m_pAdapter = (void*)&Callback_140FE3340;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.flags = 0;
-        entry.help = "Returns an array of entities that are inside a cone and visible to the player";
-        entry.returnType = "array< VisibleEntityInCone >";
-        entry.params = "entity playerTitan, entity meleeWeapon";
-        entry.name = "PlayerMelee_FindVisibleEntitiesInCone";
-        entry.native = "SHARED_SCRIPT( PlayerMelee_FindVisibleEntitiesInCone )";
-        entry.paramCount = 0;
-        entry.callback = Callback_140FDFBC0;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_b28 = 0;
+        entry.m_pszDescription = "Returns an array of entities that are inside a cone and visible to the player";
+        entry.m_pszReturnType = "array< VisibleEntityInCone >";
+        entry.m_pszArgTypes = "entity playerTitan, entity meleeWeapon";
+        entry.m_pszScriptName = "PlayerMelee_FindVisibleEntitiesInCone";
+        entry.m_pszFunction = "SHARED_SCRIPT( PlayerMelee_FindVisibleEntitiesInCone )";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_140FDFBC0;
         Register_141058EA0(vm, &entry, nullptr, true, false);
     }
     {
-        static Entry entry;
-        entry.flags = 0;
-        entry.help = "Do a trace for potential melee targets in front of player. Returns a table with keys 'entity' and 'position', which is the hit entity and position";
-        entry.returnType = "table";
-        entry.params = "entity player, float range, bool functionref( entity attacker, entity target ) isValidTargetFunc";
-        entry.name = "PlayerMelee_AttackTrace";
-        entry.native = "SHARED_SCRIPT( Script_PlayerMelee_AttackTrace )";
-        entry.paramCount = 0;
-        entry.callback = Callback_140FDFC00;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_b28 = 0;
+        entry.m_pszDescription = "Do a trace for potential melee targets in front of player. Returns a table with keys 'entity' and 'position', which is the hit entity and position";
+        entry.m_pszReturnType = "table";
+        entry.m_pszArgTypes = "entity player, float range, bool functionref( entity attacker, entity target ) isValidTargetFunc";
+        entry.m_pszScriptName = "PlayerMelee_AttackTrace";
+        entry.m_pszFunction = "SHARED_SCRIPT( Script_PlayerMelee_AttackTrace )";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_140FDFC00;
         Register_141058EA0(vm, &entry, nullptr, true, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Casts a slightly smaller version of the player's bounding box to see if they can reach target";
-        entry.name = "PlayerMelee_IsExecutionReachable";
-        entry.native = "Script_PlayerMelee_IsExecutionReachable";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 6;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 3);
-        Append(entry.args, 13);
-        Append(entry.args, 13);
-        Append(entry.args, 1);
-        entry.callback = Callback_140FE3290;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Casts a slightly smaller version of the player's bounding box to see if they can reach target";
+        entry.m_pszScriptName = "PlayerMelee_IsExecutionReachable";
+        entry.m_pszFunction = "Script_PlayerMelee_IsExecutionReachable";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 6;
+        entry.m_ParamVec.ReserveParameters(3);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(1);
+        entry.m_pAdapter = (void*)&Callback_140FE3290;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
 
@@ -395,43 +270,41 @@ extern "C" DECOMP_NOINLINE void PlayerMelee_RegisterScriptFunctions_140FA53D0(vo
     Constant_1410572A0(vm, "SHARED_CB_IS_VALID_MELEE_ATTACK_TARGET", 34);
 
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Start lag compensation for a specific target only";
-        entry.signature = nullptr;
-        entry.name = "PlayerMelee_StartLagCompensateTarget";
-        entry.native = "PlayerMelee_StartLagCompensateTarget";
-        entry.code = 0;
-        entry.type = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 2);
-        Append(entry.args, 13);
-        Append(entry.args, 13);
-        entry.callback = Callback_140FE3200;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Start lag compensation for a specific target only";
+        entry.m_pParamTypes = nullptr;
+        entry.m_pszScriptName = "PlayerMelee_StartLagCompensateTarget";
+        entry.m_pszFunction = "PlayerMelee_StartLagCompensateTarget";
+        entry.m_nParamCount = 0;
+        entry.m_nReturnType = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_ParamVec.ReserveParameters(2);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_pAdapter = (void*)&Callback_140FE3200;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
 
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "End lag compensation";
-        entry.signature = nullptr;
-        entry.name = "PlayerMelee_FinishLagCompensateTarget";
-        entry.native = "PlayerMelee_FinishLagCompensateTarget";
-        entry.code = 0;
-        entry.type = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        Append(entry.args, 13);
-        entry.callback = Callback_140FE3170;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "End lag compensation";
+        entry.m_pParamTypes = nullptr;
+        entry.m_pszScriptName = "PlayerMelee_FinishLagCompensateTarget";
+        entry.m_pszFunction = "PlayerMelee_FinishLagCompensateTarget";
+        entry.m_nParamCount = 0;
+        entry.m_nReturnType = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_ParamVec.ReserveParameters(1);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_pAdapter = (void*)&Callback_140FE3170;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
 }
@@ -1504,50 +1377,22 @@ namespace src_u11 {
 
 namespace SmartAmmoScript
 {
-struct Arguments
-{
-    int* memory;
-    s64 capacity;
-    s64 growth;
-    int count;
-    ~Arguments();
-};
-
-struct Entry
-{
-    const char* name;
-    const char* native;
-    const char* help;
-    const char* returnType;
-    const char* params;
-    byte flags = 1;
-    byte optional;
-    int paramCount;
-    void* signature;
-    int code;
-    int type = 0x21;
-    Arguments args;
-    void (*callback)();
-};
-
-extern "C" void Reserve_140317430(Arguments*, int);
-extern "C" void Grow_1401E9C50(Arguments*, s64);
 extern "C" void Callback_140FE1FE0();
 extern "C" void Callback_140FE1F00();
 extern "C" void Callback_140FE1E20();
 extern "C" void Callback_140FE1D90();
 extern "C" void Callback_140FE1D00();
-extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
 
-static FORCEINLINE void Append(Arguments& args, int value)
+static FORCEINLINE void Append(ScriptRegistration::ParamVec& args, int value)
 {
-    int index = args.count;
-    s64 extra = s64(index + 1) - args.capacity;
+    int index = args.m_Size;
+    s64 extra = s64(index + 1) - args.m_Memory.m_nAllocationCount;
     if (extra > 0)
-        Grow_1401E9C50(&args, extra);
-    args.count++;
-    args.memory[_mm_cvtsi128_si32(_mm_cvtsi32_si128(index))] = value;
+        UtlMem4_Grow(&args, extra);
+    args.m_Size++;
+    args.m_Memory[_mm_cvtsi128_si32(_mm_cvtsi32_si128(index))] = value;
 }
+
 }
 
 // @decomp va=0x140fb9620 symbol=RegisterSmartAmmoFunctions status=cleaned name=RegisterSmartAmmoFunctions subsys=weapons_and_combat
@@ -1555,102 +1400,97 @@ extern "C" void RegisterSmartAmmoFunctions(void* vm)
 {
     using namespace SmartAmmoScript;
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Returns maximum bursts to fire on a single target";
-        entry.name = "SmartAmmo_GetMaxTargetedBurst";
-        entry.native = "SmartAmmo_GetMaxTargetedBurst_Script";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 5;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        Append(entry.args, 13);
-        entry.callback = Callback_140FE1FE0;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Returns maximum bursts to fire on a single target";
+        entry.m_pszScriptName = "SmartAmmo_GetMaxTargetedBurst";
+        entry.m_pszFunction = "SmartAmmo_GetMaxTargetedBurst_Script";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 5;
+        entry.m_ParamVec.ReserveParameters(1);
+        Append(entry.m_ParamVec, 13);
+        entry.m_pAdapter = (void*)&Callback_140FE1FE0;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Returns time it will take to lock onto given target";
-        entry.name = "SmartAmmo_GetTargetingTime";
-        entry.native = "SmartAmmo_GetTargetingTime_Script";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 1;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 2);
-        Append(entry.args, 13);
-        Append(entry.args, 13);
-        entry.callback = Callback_140FE1F00;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Returns time it will take to lock onto given target";
+        entry.m_pszScriptName = "SmartAmmo_GetTargetingTime";
+        entry.m_pszFunction = "SmartAmmo_GetTargetingTime_Script";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 1;
+        entry.m_ParamVec.ReserveParameters(2);
+        Append(entry.m_ParamVec, 13);
+        Append(entry.m_ParamVec, 13);
+        entry.m_pAdapter = (void*)&Callback_140FE1F00;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Returns maximum value the lock \"fraction\" can have";
-        entry.name = "SmartAmmo_GetTargetMaxLocks";
-        entry.native = "SmartAmmo_GetTargetMaxLocks_Script";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 1;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 2);
-        Append(entry.args, 13);
-        Append(entry.args, 13);
-        entry.callback = Callback_140FE1E20;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Returns maximum value the lock \"fraction\" can have";
+        entry.m_pszScriptName = "SmartAmmo_GetTargetMaxLocks";
+        entry.m_pszFunction = "SmartAmmo_GetTargetMaxLocks_Script";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 1;
+        entry.m_ParamVec.ReserveParameters(2);
+        Append(entry.m_ParamVec, 13);
+        Append(entry.m_ParamVec, 13);
+        entry.m_pAdapter = (void*)&Callback_140FE1E20;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Returns whether the given weapon is tracking the given entity";
-        entry.name = "SmartAmmo_IsTrackingEntity";
-        entry.native = "SmartAmmo_IsTrackingEntity_Script";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 6;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 2);
-        Append(entry.args, 13);
-        Append(entry.args, 13);
-        entry.callback = Callback_140FE1D90;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Returns whether the given weapon is tracking the given entity";
+        entry.m_pszScriptName = "SmartAmmo_IsTrackingEntity";
+        entry.m_pszFunction = "SmartAmmo_IsTrackingEntity_Script";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 6;
+        entry.m_ParamVec.ReserveParameters(2);
+        Append(entry.m_ParamVec, 13);
+        Append(entry.m_ParamVec, 13);
+        entry.m_pAdapter = (void*)&Callback_140FE1D90;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Returns true if this is a valid smart ammo target";
-        entry.name = "SmartAmmo_IsValidTarget";
-        entry.native = "SmartAmmo_IsValidTarget_Script";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 6;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 2);
-        Append(entry.args, 13);
-        Append(entry.args, 13);
-        entry.callback = Callback_140FE1D00;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Returns true if this is a valid smart ammo target";
+        entry.m_pszScriptName = "SmartAmmo_IsValidTarget";
+        entry.m_pszFunction = "SmartAmmo_IsValidTarget_Script";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 6;
+        entry.m_ParamVec.ReserveParameters(2);
+        Append(entry.m_ParamVec, 13);
+        Append(entry.m_ParamVec, 13);
+        entry.m_pAdapter = (void*)&Callback_140FE1D00;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
 }
@@ -1662,47 +1502,18 @@ namespace src_u12 {
 
 namespace WeaponDespawnScript
 {
-struct Arguments
-{
-    int* memory;
-    s64 capacity;
-    s64 growth;
-    int count;
-    ~Arguments();
-};
-
-struct Entry
-{
-    const char* name;
-    const char* native;
-    const char* help;
-    const char* returnType;
-    const char* params;
-    byte flags = 1;
-    byte optional;
-    int paramCount;
-    void* signature;
-    int code;
-    int type = 0x21;
-    Arguments args;
-    void (*callback)();
-};
-
 extern "C" void* g_Script_14D4EA680;
-extern "C" void Reserve_140317430(Arguments*, int);
-extern "C" void Grow_1401E9C50(Arguments*, s64);
 extern "C" void Callback_1410291B0();
-extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
 
-static FORCEINLINE void* Append(Arguments& args, int value)
+static FORCEINLINE void* Append(ScriptRegistration::ParamVec& args, int value)
 {
-    int index = args.count;
-    s64 extra = s64(index + 1) - args.capacity;
+    int index = args.m_Size;
+    s64 extra = s64(index + 1) - args.m_Memory.m_nAllocationCount;
     if (extra > 0)
-        Grow_1401E9C50(&args, extra);
-    args.count++;
+        UtlMem4_Grow(&args, extra);
+    args.m_Size++;
     void* vm = g_Script_14D4EA680;
-    args.memory[index] = value;
+    args.m_Memory[index] = value;
     return vm;
 }
 }
@@ -1712,22 +1523,21 @@ extern "C" void RegisterWeaponDespawnFunctions()
 {
     using namespace WeaponDespawnScript;
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Dropped weapons disappear after this much time";
-        entry.name = "Weapon_SetDespawnTime";
-        entry.native = "Weapon_SetDespawnTime";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 0;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        void* vm = Append(entry.args, 1);
-        entry.callback = Callback_1410291B0;
+        static ScriptRegistration::StaticBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Dropped weapons disappear after this much time";
+        entry.m_pszScriptName = "Weapon_SetDespawnTime";
+        entry.m_pszFunction = "Weapon_SetDespawnTime";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 0;
+        entry.m_ParamVec.ReserveParameters(1);
+        void* vm = Append(entry.m_ParamVec, 1);
+        entry.m_pAdapter = (void*)&Callback_1410291B0;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
 }

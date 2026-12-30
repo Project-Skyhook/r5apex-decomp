@@ -2,6 +2,7 @@
 // @decomp-remove-flags /GT
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/script_binding_entry.h"
 #include "vscript/script_registration.h"
 #include <intrin.h>
 #include <stdlib.h>
@@ -4022,46 +4023,8 @@ namespace src_u13 {
 
 namespace EntityIterationScript
 {
-struct Arguments
-{
-    int* memory;
-    s64 capacity;
-    s64 growth;
-    int count;
-    ~Arguments();
-};
-
-struct Entry
-{
-    const char* name;
-    const char* native;
-    const char* help;
-    const char* returnType;
-    const char* params;
-    byte flags = 1;
-    byte optional;
-    int paramCount;
-    void* signature;
-    int code;
-    int type = 33;
-    Arguments args;
-    void (*callback)();
-};
-
 extern "C" void* g_ServerVM_14D4EA680;
-extern "C" void Reserve_140317430(Arguments*, s64);
-extern "C" void Grow_1401E9C50(Arguments*, s64);
-extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
 
-static FORCEINLINE void Append(Arguments& args, int value)
-{
-    int index = args.count;
-    s64 extra = s64(index + 1) - args.capacity;
-    if (extra > 0)
-        Grow_1401E9C50(&args, extra);
-    args.count++;
-    args.memory[index] = value;
-}
 }
 
 extern "C" void Constant_1410572A0(void*, const char*, int);
@@ -4088,307 +4051,294 @@ extern "C" DECOMP_NOINLINE void RegisterEntityIteration_140E40530()
     using namespace EntityIterationScript;
     void* vm = g_ServerVM_14D4EA680;
     {
-        static Entry entry;
-        entry.type = 13;
-        entry.args.count = 0;
-        entry.help = "Begin an iteration over the list of entities";
-        entry.name = "Entities_First";
-        entry.native = "Entities_First";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.callback = Callback_140E64F40;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Begin an iteration over the list of entities";
+        entry.m_pszScriptName = "Entities_First";
+        entry.m_pszFunction = "Entities_First";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_140E64F40;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Continue an iteration over the list of entities, providing reference to a previously found entity";
-        entry.name = "Entities_Next";
-        entry.native = "Entities_Next";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        Append(entry.args, 13);
-        entry.callback = Callback_140E64E90;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Continue an iteration over the list of entities, providing reference to a previously found entity";
+        entry.m_pszScriptName = "Entities_Next";
+        entry.m_pszFunction = "Entities_Next";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(1);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_pAdapter = (void*)&Callback_140E64E90;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Creates an entity by classname but does not spawn it.  Call DispatchSpawn( ent ) to spawn the entity into the level.";
-        entry.name = "Entities_CreateByClassname";
-        entry.native = "Entities_CreateByClassname";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        Append(entry.args, 34);
-        entry.callback = Callback_140E64E30;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Creates an entity by classname but does not spawn it.  Call DispatchSpawn( ent ) to spawn the entity into the level.";
+        entry.m_pszScriptName = "Entities_CreateByClassname";
+        entry.m_pszFunction = "Entities_CreateByClassname";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(1);
+        entry.m_ParamVec.AddParameter(34);
+        entry.m_pAdapter = (void*)&Callback_140E64E30;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "";
-        entry.name = "Entities_CreateProjectileByClassname";
-        entry.native = "Entities_CreateProjectileByClassname";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 2);
-        Append(entry.args, 34);
-        Append(entry.args, 34);
-        entry.callback = Callback_140E64DD0;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "";
+        entry.m_pszScriptName = "Entities_CreateProjectileByClassname";
+        entry.m_pszFunction = "Entities_CreateProjectileByClassname";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(2);
+        entry.m_ParamVec.AddParameter(34);
+        entry.m_ParamVec.AddParameter(34);
+        entry.m_pAdapter = (void*)&Callback_140E64DD0;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Create an entity based on the named template.  If no template found, returns null.";
-        entry.name = "Entities_CreateByTemplate";
-        entry.native = "Entities_CreateByTemplate";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        Append(entry.args, 34);
-        entry.callback = Callback_140E64C70;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Create an entity based on the named template.  If no template found, returns null.";
+        entry.m_pszScriptName = "Entities_CreateByTemplate";
+        entry.m_pszFunction = "Entities_CreateByTemplate";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(1);
+        entry.m_ParamVec.AddParameter(34);
+        entry.m_pAdapter = (void*)&Callback_140E64C70;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.help = "Create zero or more entities from templates that match the given string, and return them as an array. Wildcards allowed.";
-        entry.returnType = "array< entity >";
-        entry.params = "string pointTemplate";
-        entry.flags = 0;
-        entry.name = "Entities_CreateByTemplateMultiple";
-        entry.native = "Entities_CreateByTemplateMultiple";
-        entry.paramCount = 0;
-        entry.callback = Callback_140E5DC30;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_pszDescription = "Create zero or more entities from templates that match the given string, and return them as an array. Wildcards allowed.";
+        entry.m_pszReturnType = "array< entity >";
+        entry.m_pszArgTypes = "string pointTemplate";
+        entry.m_b28 = 0;
+        entry.m_pszScriptName = "Entities_CreateByTemplateMultiple";
+        entry.m_pszFunction = "Entities_CreateByTemplateMultiple";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_140E5DC30;
         Register_141058EA0(vm, &entry, nullptr, true, false);
     }
     {
-        static Entry entry;
-        entry.help = "Create zero or more entities from point-templates that match the given string, and return them as an array. Wildcards allowed.";
-        entry.returnType = "array< entity >";
-        entry.params = "string pointTemplate, vector origin, vector angles";
-        entry.flags = 0;
-        entry.name = "Entities_CreateByPointTemplates";
-        entry.native = "Entities_CreateByPointTemplates";
-        entry.paramCount = 0;
-        entry.callback = Callback_140E5DCA0;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_pszDescription = "Create zero or more entities from point-templates that match the given string, and return them as an array. Wildcards allowed.";
+        entry.m_pszReturnType = "array< entity >";
+        entry.m_pszArgTypes = "string pointTemplate, vector origin, vector angles";
+        entry.m_b28 = 0;
+        entry.m_pszScriptName = "Entities_CreateByPointTemplates";
+        entry.m_pszFunction = "Entities_CreateByPointTemplates";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_140E5DCA0;
         Register_141058EA0(vm, &entry, nullptr, true, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Find entities by class name. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search";
-        entry.name = "Entities_FindByClassname";
-        entry.native = "Entities_FindByClassname";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 2);
-        Append(entry.args, 13);
-        Append(entry.args, 34);
-        entry.callback = Callback_140E64BF0;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Find entities by class name. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search";
+        entry.m_pszScriptName = "Entities_FindByClassname";
+        entry.m_pszFunction = "Entities_FindByClassname";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(2);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(34);
+        entry.m_pAdapter = (void*)&Callback_140E64BF0;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Find entities by name. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search";
-        entry.name = "Entities_FindByName";
-        entry.native = "Entities_FindByName";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 2);
-        Append(entry.args, 13);
-        Append(entry.args, 34);
-        entry.callback = Callback_140E64B60;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Find entities by name. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search";
+        entry.m_pszScriptName = "Entities_FindByName";
+        entry.m_pszFunction = "Entities_FindByName";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(2);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(34);
+        entry.m_pAdapter = (void*)&Callback_140E64B60;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Find entities within a radius. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search";
-        entry.name = "Entities_FindInSphere";
-        entry.native = "Entities_FindInSphere";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 3);
-        Append(entry.args, 13);
-        Append(entry.args, 3);
-        Append(entry.args, 1);
-        entry.callback = Callback_140E64AD0;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Find entities within a radius. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search";
+        entry.m_pszScriptName = "Entities_FindInSphere";
+        entry.m_pszFunction = "Entities_FindInSphere";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(3);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(3);
+        entry.m_ParamVec.AddParameter(1);
+        entry.m_pAdapter = (void*)&Callback_140E64AD0;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Find entities by targetname. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search";
-        entry.name = "Entities_FindByTarget";
-        entry.native = "Entities_FindByTarget";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 2);
-        Append(entry.args, 13);
-        Append(entry.args, 34);
-        entry.callback = Callback_140E649E0;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Find entities by targetname. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search";
+        entry.m_pszScriptName = "Entities_FindByTarget";
+        entry.m_pszFunction = "Entities_FindByTarget";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(2);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(34);
+        entry.m_pAdapter = (void*)&Callback_140E649E0;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Find entities by model name. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search";
-        entry.name = "Entities_FindByModel";
-        entry.native = "Entities_FindByModel";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 2);
-        Append(entry.args, 13);
-        Append(entry.args, 34);
-        entry.callback = Callback_140E648E0;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Find entities by model name. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search";
+        entry.m_pszScriptName = "Entities_FindByModel";
+        entry.m_pszFunction = "Entities_FindByModel";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(2);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(34);
+        entry.m_pAdapter = (void*)&Callback_140E648E0;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Find entities by name nearest to a point.";
-        entry.name = "Entities_FindByNameNearest";
-        entry.native = "Entities_FindByNameNearest";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 3);
-        Append(entry.args, 34);
-        Append(entry.args, 3);
-        Append(entry.args, 1);
-        entry.callback = Callback_140E64860;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Find entities by name nearest to a point.";
+        entry.m_pszScriptName = "Entities_FindByNameNearest";
+        entry.m_pszFunction = "Entities_FindByNameNearest";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(3);
+        entry.m_ParamVec.AddParameter(34);
+        entry.m_ParamVec.AddParameter(3);
+        entry.m_ParamVec.AddParameter(1);
+        entry.m_pAdapter = (void*)&Callback_140E64860;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Find entities by name within a radius. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search";
-        entry.name = "Entities_FindByNameWithin";
-        entry.native = "Entities_FindByNameWithin";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 4);
-        Append(entry.args, 13);
-        Append(entry.args, 34);
-        Append(entry.args, 3);
-        Append(entry.args, 1);
-        entry.callback = Callback_140E647C0;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Find entities by name within a radius. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search";
+        entry.m_pszScriptName = "Entities_FindByNameWithin";
+        entry.m_pszFunction = "Entities_FindByNameWithin";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(4);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(34);
+        entry.m_ParamVec.AddParameter(3);
+        entry.m_ParamVec.AddParameter(1);
+        entry.m_pAdapter = (void*)&Callback_140E647C0;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Find entities by class name nearest to a point.";
-        entry.name = "Entities_FindByClassnameNearest";
-        entry.native = "Entities_FindByClassnameNearest";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 3);
-        Append(entry.args, 34);
-        Append(entry.args, 3);
-        Append(entry.args, 1);
-        entry.callback = Callback_140E64740;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Find entities by class name nearest to a point.";
+        entry.m_pszScriptName = "Entities_FindByClassnameNearest";
+        entry.m_pszFunction = "Entities_FindByClassnameNearest";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(3);
+        entry.m_ParamVec.AddParameter(34);
+        entry.m_ParamVec.AddParameter(3);
+        entry.m_ParamVec.AddParameter(1);
+        entry.m_pAdapter = (void*)&Callback_140E64740;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Find entities by class name within a radius. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search";
-        entry.name = "Entities_FindByClassnameWithin";
-        entry.native = "Entities_FindByClassnameWithin";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 4);
-        Append(entry.args, 13);
-        Append(entry.args, 34);
-        Append(entry.args, 3);
-        Append(entry.args, 1);
-        entry.callback = Callback_140E646A0;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Find entities by class name within a radius. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search";
+        entry.m_pszScriptName = "Entities_FindByClassnameWithin";
+        entry.m_pszFunction = "Entities_FindByClassnameWithin";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(4);
+        entry.m_ParamVec.AddParameter(13);
+        entry.m_ParamVec.AddParameter(34);
+        entry.m_ParamVec.AddParameter(3);
+        entry.m_ParamVec.AddParameter(1);
+        entry.m_pAdapter = (void*)&Callback_140E646A0;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
 }
@@ -4400,46 +4350,8 @@ namespace src_u14 {
 
 namespace SpawnerScript
 {
-struct Arguments
-{
-    int* memory;
-    s64 capacity;
-    s64 growth;
-    int count;
-    ~Arguments();
-};
-
-struct Entry
-{
-    const char* name;
-    const char* native;
-    const char* help;
-    const char* returnType;
-    const char* params;
-    byte flags = 1;
-    byte optional;
-    int paramCount;
-    void* signature;
-    int code;
-    int type = 33;
-    Arguments args;
-    void (*callback)();
-};
-
 extern "C" void* g_ServerVM_14D4EA680;
-extern "C" void Reserve_140317430(Arguments*, s64);
-extern "C" void Grow_1401E9C50(Arguments*, s64);
-extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
 
-static FORCEINLINE void Append(Arguments& args, int value)
-{
-    int index = args.count;
-    s64 extra = s64(index + 1) - args.capacity;
-    if (extra > 0)
-        Grow_1401E9C50(&args, extra);
-    args.count++;
-    args.memory[index] = value;
-}
 }
 
 extern "C" void Callback_140E5D0E0();
@@ -4452,46 +4364,45 @@ extern "C" DECOMP_NOINLINE void RegisterSpawner_140E0BDE0()
     using namespace SpawnerScript;
     void* vm = g_ServerVM_14D4EA680;
     {
-        static Entry entry;
-        entry.flags = 0;
-        entry.help = "Get array of spawners matching a class name";
-        entry.returnType = "array< entity >";
-        entry.params = "string name";
-        entry.name = "GetSpawnerArrayByClassName";
-        entry.native = "GetSpawnerArrayByClassName";
-        entry.paramCount = 0;
-        entry.callback = Callback_140E5D0E0;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_b28 = 0;
+        entry.m_pszDescription = "Get array of spawners matching a class name";
+        entry.m_pszReturnType = "array< entity >";
+        entry.m_pszArgTypes = "string name";
+        entry.m_pszScriptName = "GetSpawnerArrayByClassName";
+        entry.m_pszFunction = "GetSpawnerArrayByClassName";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_140E5D0E0;
         Register_141058EA0(vm, &entry, nullptr, true, false);
     }
     {
-        static Entry entry;
-        entry.help = "Get array of spawners matching a script name";
-        entry.returnType = "array< entity >";
-        entry.params = "string name";
-        entry.flags = 0;
-        entry.name = "GetSpawnerArrayByScriptName";
-        entry.native = "GetSpawnerArrayByScriptName";
-        entry.paramCount = 0;
-        entry.callback = Callback_140E5D280;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_pszDescription = "Get array of spawners matching a script name";
+        entry.m_pszReturnType = "array< entity >";
+        entry.m_pszArgTypes = "string name";
+        entry.m_b28 = 0;
+        entry.m_pszScriptName = "GetSpawnerArrayByScriptName";
+        entry.m_pszFunction = "GetSpawnerArrayByScriptName";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_140E5D280;
         Register_141058EA0(vm, &entry, nullptr, true, false);
     }
     {
-        static Entry entry;
-        entry.args.count = 0;
-        entry.help = "Get spawner matching the given script name. It will script error if no spawner is found or more than one entity is found.";
-        entry.name = "GetSpawnerByScriptName";
-        entry.native = "GetSpawnerByScriptName";
-        entry.signature = nullptr;
-        entry.code = 0;
-        entry.optional = 0;
-        entry.returnType = nullptr;
-        entry.params = nullptr;
-        entry.paramCount = 0;
-        entry.type = 13;
-        entry.args.growth = 1;
-        Reserve_140317430(&entry.args, 1);
-        Append(entry.args, 34);
-        entry.callback = Callback_140E67F40;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_ParamVec.m_Size = 0;
+        entry.m_pszDescription = "Get spawner matching the given script name. It will script error if no spawner is found or more than one entity is found.";
+        entry.m_pszScriptName = "GetSpawnerByScriptName";
+        entry.m_pszFunction = "GetSpawnerByScriptName";
+        entry.m_pParamTypes = nullptr;
+        entry.m_nParamCount = 0;
+        entry.m_bIsStatic = 0;
+        entry.m_pszReturnType = nullptr;
+        entry.m_pszArgTypes = nullptr;
+        entry.m_nFlags = 0;
+        entry.m_nReturnType = 13;
+        entry.m_ParamVec.ReserveParameters(1);
+        entry.m_ParamVec.AddParameter(34);
+        entry.m_pAdapter = (void*)&Callback_140E67F40;
         Register_141058EA0(vm, &entry, nullptr, false, false);
     }
 }
@@ -4503,46 +4414,8 @@ namespace src_u15 {
 
 namespace ThreatDetectionScript
 {
-struct Arguments
-{
-    int* memory;
-    s64 capacity;
-    s64 growth;
-    int count;
-    ~Arguments();
-};
-
-struct Entry
-{
-    const char* name;
-    const char* native;
-    const char* help;
-    const char* returnType;
-    const char* params;
-    byte flags = 1;
-    byte optional;
-    int paramCount;
-    void* signature;
-    int code;
-    int type = 33;
-    Arguments args;
-    void (*callback)();
-};
-
 extern "C" void* g_ServerVM_14D4EA680;
-extern "C" void Reserve_140317430(Arguments*, s64);
-extern "C" void Grow_1401E9C50(Arguments*, s64);
-extern "C" void Register_141058EA0(void*, Entry*, void*, bool, bool);
 
-static FORCEINLINE void Append(Arguments& args, int value)
-{
-    int index = args.count;
-    s64 extra = s64(index + 1) - args.capacity;
-    if (extra > 0)
-        Grow_1401E9C50(&args, extra);
-    args.count++;
-    args.memory[index] = value;
-}
 }
 
 extern "C" void Constant_1410572A0(void*, const char*, int);
@@ -4558,63 +4431,63 @@ extern "C" DECOMP_NOINLINE void RegisterThreatDetection_140E23AF0()
     using namespace ThreatDetectionScript;
     void* vm = g_ServerVM_14D4EA680;
     {
-        static Entry entry;
-        entry.help = "Start monitoring a player for threat against them and generating script callbacks when threatened. If exclusiveThreatTypes array is empty then consider all threats, otherwise only consider the threat types in the array";
-        entry.returnType = "void";
-        entry.params = "entity player, array< int > exclusiveThreatTypes";
-        entry.flags = 0;
-        entry.name = "ThreatDetection_StartMonitoringPlayer";
-        entry.native = "StartMonitoringPlayer";
-        entry.paramCount = 0;
-        entry.callback = Callback_140E5D5C0;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_pszDescription = "Start monitoring a player for threat against them and generating script callbacks when threatened. If exclusiveThreatTypes array is empty then consider all threats, otherwise only consider the threat types in the array";
+        entry.m_pszReturnType = "void";
+        entry.m_pszArgTypes = "entity player, array< int > exclusiveThreatTypes";
+        entry.m_b28 = 0;
+        entry.m_pszScriptName = "ThreatDetection_StartMonitoringPlayer";
+        entry.m_pszFunction = "StartMonitoringPlayer";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_140E5D5C0;
         Register_141058EA0(vm, &entry, nullptr, true, false);
     }
     {
-        static Entry entry;
-        entry.help = "";
-        entry.returnType = "void";
-        entry.params = "entity player";
-        entry.flags = 0;
-        entry.name = "ThreatDetection_StopMonitoringPlayer";
-        entry.native = "StopMonitoringPlayer";
-        entry.paramCount = 0;
-        entry.callback = Callback_140E5D600;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_pszDescription = "";
+        entry.m_pszReturnType = "void";
+        entry.m_pszArgTypes = "entity player";
+        entry.m_b28 = 0;
+        entry.m_pszScriptName = "ThreatDetection_StopMonitoringPlayer";
+        entry.m_pszFunction = "StopMonitoringPlayer";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_140E5D600;
         Register_141058EA0(vm, &entry, nullptr, true, false);
     }
     {
-        static Entry entry;
-        entry.help = "If lifespan is 0 then it must be removed manually";
-        entry.returnType = "int";
-        entry.params = "int threatType, vector origin, float height, float radius, float durationUntilActive, float decayScalar, int team, float lifespan, entity owner";
-        entry.flags = 0;
-        entry.name = "ThreatDetection_CreateThreatZoneCylinder";
-        entry.native = "CreateThreatZoneCylinder";
-        entry.paramCount = 0;
-        entry.callback = Callback_140E5D790;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_pszDescription = "If lifespan is 0 then it must be removed manually";
+        entry.m_pszReturnType = "int";
+        entry.m_pszArgTypes = "int threatType, vector origin, float height, float radius, float durationUntilActive, float decayScalar, int team, float lifespan, entity owner";
+        entry.m_b28 = 0;
+        entry.m_pszScriptName = "ThreatDetection_CreateThreatZoneCylinder";
+        entry.m_pszFunction = "CreateThreatZoneCylinder";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_140E5D790;
         Register_141058EA0(vm, &entry, nullptr, true, false);
     }
     {
-        static Entry entry;
-        entry.help = "";
-        entry.returnType = "void";
-        entry.params = "int zoneID, vector origin";
-        entry.flags = 0;
-        entry.name = "ThreatDetection_UpdateThreatZoneOrigin";
-        entry.native = "UpdateThreatZoneOrigin";
-        entry.paramCount = 0;
-        entry.callback = Callback_140E5D7D0;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_pszDescription = "";
+        entry.m_pszReturnType = "void";
+        entry.m_pszArgTypes = "int zoneID, vector origin";
+        entry.m_b28 = 0;
+        entry.m_pszScriptName = "ThreatDetection_UpdateThreatZoneOrigin";
+        entry.m_pszFunction = "UpdateThreatZoneOrigin";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_140E5D7D0;
         Register_141058EA0(vm, &entry, nullptr, true, false);
     }
     {
-        static Entry entry;
-        entry.help = "Can only remove zones with 0 lifespan";
-        entry.returnType = "void";
-        entry.params = "int zoneID";
-        entry.flags = 0;
-        entry.name = "ThreatDetection_RemoveThreatZone";
-        entry.native = "RemoveThreatZone";
-        entry.paramCount = 0;
-        entry.callback = Callback_140E5D980;
+        static ScriptRegistration::DefaultBinding entry;
+        entry.m_pszDescription = "Can only remove zones with 0 lifespan";
+        entry.m_pszReturnType = "void";
+        entry.m_pszArgTypes = "int zoneID";
+        entry.m_b28 = 0;
+        entry.m_pszScriptName = "ThreatDetection_RemoveThreatZone";
+        entry.m_pszFunction = "RemoveThreatZone";
+        entry.m_nFlags = 0;
+        entry.m_pAdapter = (void*)&Callback_140E5D980;
         Register_141058EA0(vm, &entry, nullptr, true, false);
     }
     Constant_1410572A0(vm, "TDT_INVALID", 4294967295);
@@ -4651,64 +4524,36 @@ namespace src_u16 {
 
 namespace ServerParameters
 {
-struct Arguments
+static FORCEINLINE void Append(ScriptRegistration::ParamVec& args, int value)
 {
-    int* memory;
-    s64 capacity;
-    s64 growth;
-    int count;
-    ~Arguments();
-};
-
-struct Entry
-{
-    const char* name;
-    const char* native;
-    const char* help;
-    const char* returnType;
-    const char* params;
-    byte flags = 1;
-    byte optional;
-    int paramCount;
-    void* signature;
-    int code;
-    int type = 0x21;
-    Arguments args;
-    void (*callback)();
-};
-
-extern "C" void Reserve_140317430(Arguments*, s64);
-extern "C" void Grow_1401E9C50(Arguments*, s64);
-static FORCEINLINE void Append(Arguments& args, int value)
-{
-    int index = args.count;
-    s64 extra = s64(index + 1) - args.capacity;
+    int index = args.m_Size;
+    s64 extra = s64(index + 1) - args.m_Memory.m_nAllocationCount;
     if (extra > 0)
-        Grow_1401E9C50(&args, extra);
-    args.count++;
-    args.memory[index] = value;
+        UtlMem4_Grow(&args, extra);
+    args.m_Size++;
+    args.m_Memory[index] = value;
 }
 }
 
 using namespace ServerParameters;
 
 // @decomp va=0x140e5f250 symbol=SetScriptArguments_140E5F250 status=cleaned name=SetScriptArguments subsys=server_and_world
-extern "C" DECOMP_NOINLINE void SetScriptArguments_140E5F250(Entry* entry)
+extern "C" DECOMP_NOINLINE void SetScriptArguments_140E5F250(ScriptRegistration::DefaultBinding* entry)
 {
-    entry->type = 0;
-    entry->args.growth = 1;
-    Reserve_140317430(&entry->args, 12);
-    Append(entry->args, 3);
-    Append(entry->args, 13);
-    Append(entry->args, 13);
-    Append(entry->args, 1);
-    Append(entry->args, 1);
-    Append(entry->args, 1);
-    Append(entry->args, 1);
-    Append(entry->args, 5);
-    Append(entry->args, 1);
-    Append(entry->args, 1);
-    Append(entry->args, 5);
-    Append(entry->args, 5);
+    entry->m_nReturnType = 0;
+    entry->m_ParamVec.m_Memory.m_nGrowSize = 1;
+    EnsureCapacity_140317430(&entry->m_ParamVec, 12);
+    Append(entry->m_ParamVec, 3);
+    Append(entry->m_ParamVec, 13);
+    Append(entry->m_ParamVec, 13);
+    Append(entry->m_ParamVec, 1);
+    Append(entry->m_ParamVec, 1);
+    Append(entry->m_ParamVec, 1);
+    Append(entry->m_ParamVec, 1);
+    Append(entry->m_ParamVec, 5);
+    Append(entry->m_ParamVec, 1);
+    Append(entry->m_ParamVec, 1);
+    Append(entry->m_ParamVec, 5);
+    Append(entry->m_ParamVec, 5);
 }
 } // namespace src_u16

@@ -550,7 +550,9 @@ extern void  SizedDelete_M1(void* p, u64 sz);
 extern void  Dtor_M1(void* self);
 extern void  DtorSub_M1(void* pSub);
 extern void* g_VtblBase_M1[];
-extern void* g_VtblDer_M1[];
+extern void* g_VtblDer_M1_141324D18[];
+extern void* g_VtblDer_M1_141324AC0[];
+extern void* g_VtblDer_M1_141324CD0[];
 extern IMemAlloc_M1*      g_pMemAlloc_M1;
 extern void*              CreateGlobalMemAlloc_M1();
 extern ICollideFree70_M1* g_pPhysCollide_M1;
@@ -590,7 +592,7 @@ extern s32                V_vsnprintf_M1(char* pDst, u64 nMaxLen, const char* ps
 // @decomp va=0x1401e37e0 symbol=CStudioVertices_ScalarDelDtor status=cleaned name=CStudioVertices::vfunc_0 subsys=engine_core
 extern "C" DECOMP_NOINLINE StudioRes18_M1* CStudioVertices_ScalarDelDtor(StudioRes18_M1* self, u32 nFlags)
 {
-    self->m_vtable = g_VtblDer_M1;
+    self->m_vtable = g_VtblDer_M1_141324D18;
     IMemAlloc_M1* pAlloc = g_pMemAlloc_M1;
     if (!pAlloc)
     {
@@ -607,7 +609,7 @@ extern "C" DECOMP_NOINLINE StudioRes18_M1* CStudioVertices_ScalarDelDtor(StudioR
 // @decomp va=0x1401e3850 symbol=CStudioAssetRef_ScalarDelDtor status=cleaned name=CStudioAssetRef::vfunc_0 subsys=engine_core
 extern "C" DECOMP_NOINLINE StudioRes18_M1* CStudioAssetRef_ScalarDelDtor(StudioRes18_M1* self, u32 nFlags)
 {
-    self->m_vtable = g_VtblDer_M1;
+    self->m_vtable = g_VtblDer_M1_141324AC0;
     IMemAlloc_M1* pAlloc = g_pMemAlloc_M1;
     if (!pAlloc)
     {
@@ -624,7 +626,7 @@ extern "C" DECOMP_NOINLINE StudioRes18_M1* CStudioAssetRef_ScalarDelDtor(StudioR
 // @decomp va=0x1401e38c0 symbol=CStudioBoneWeightsExtra_ScalarDelDtor status=cleaned name=CStudioBoneWeightsExtra::vfunc_0 subsys=engine_core
 extern "C" DECOMP_NOINLINE StudioRes18_M1* CStudioBoneWeightsExtra_ScalarDelDtor(StudioRes18_M1* self, u32 nFlags)
 {
-    self->m_vtable = g_VtblDer_M1;
+    self->m_vtable = g_VtblDer_M1_141324CD0;
     IMemAlloc_M1* pAlloc = g_pMemAlloc_M1;
     if (!pAlloc)
     {

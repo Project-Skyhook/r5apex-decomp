@@ -102,8 +102,6 @@ struct CPhysAsyncQueueState
 };
 
 extern "C" {
-extern const char g_szPlayerNullErr[];
-extern const char g_szPlayerTypeErr[];
 extern CPhysAsyncQueueState* g_pPhysAsyncState;
 extern u8 g_bPhysAsyncEnabled;
 extern u8 g_PhysAsyncQueueObj[64];
@@ -198,12 +196,12 @@ extern "C" bool Script_CheckPlayer_BFD220(CBaseEntCheckSim* pEnt)
 {
     if (!pEnt)
     {
-        ScriptErrorSim(g_szPlayerNullErr);
+        ScriptErrorSim("IsPlayingFirstPersonAnimation(): No entity given\n");
         return false;
     }
     if (!pEnt->IsPlayer())
     {
-        ScriptErrorSim(g_szPlayerTypeErr);
+        ScriptErrorSim("IsPlayingFirstPersonAnimation(): Given entity is not a player\n");
         return false;
     }
     return PlayerHelper_BFD270(pEnt);
@@ -214,12 +212,12 @@ extern "C" bool Script_CheckPlayer_BFD340(CBaseEntCheckSim* pEnt)
 {
     if (!pEnt)
     {
-        ScriptErrorSim(g_szPlayerNullErr);
+        ScriptErrorSim("IsPlayingFirstAndThirdPersonAnimation(): No entity given\n");
         return false;
     }
     if (!pEnt->IsPlayer())
     {
-        ScriptErrorSim(g_szPlayerTypeErr);
+        ScriptErrorSim("IsPlayingFirstAndThirdPersonAnimation(): Given entity is not a player\n");
         return false;
     }
     return PlayerHelper_BFD390(pEnt);
@@ -230,12 +228,12 @@ extern "C" bool Script_CheckPlayer_BFD400(CBaseEntCheckSim* pEnt)
 {
     if (!pEnt)
     {
-        ScriptErrorSim(g_szPlayerNullErr);
+        ScriptErrorSim("IsPlayingParentedFirstAndThirdPersonAnimation(): No entity given\n");
         return false;
     }
     if (!pEnt->IsPlayer())
     {
-        ScriptErrorSim(g_szPlayerTypeErr);
+        ScriptErrorSim("IsPlayingParentedFirstAndThirdPersonAnimation(): Given entity is not a player\n");
         return false;
     }
     return PlayerHelper_BFD450(pEnt);

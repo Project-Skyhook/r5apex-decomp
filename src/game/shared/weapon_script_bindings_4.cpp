@@ -48,11 +48,14 @@ extern "C" void Ent_Call_s1_i1_f1_WSB4(void* ent, const char* s1, s32 i2, f32 f3
 extern "C" void Ent_Call_f5_WSB4(void* ent, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5);
 extern "C" void Ent_Call_f6_WSB4(void* ent, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6);
 extern "C" void Ent_Call_i1_f3_WSB4(void* ent, s32 i1, f32 f2, f32 f3, f32 f4);
-extern "C" void Ent_Call_v2_f4_v1_b1_WSB4(void* ent, const Vector* v1, const Vector* v2, f32 f1, f32 f2, f32 f3, f32 f4, const Vector* v3, bool b);
+extern "C" void CMissile_SetVelocityThinkEx_Cl_140a07450(void* ent, const Vector* v1, const Vector* v2, f32 f1, f32 f2, f32 f3, f32 f4, const Vector* v3, bool b);
+extern "C" void ConfigureMissileVelocity_140FCAF60(void* ent, const Vector* v1, const Vector* v2, f32 f1, f32 f2, f32 f3, f32 f4, const Vector* v3, bool b);
 extern "C" void Ent_Call_v2_f7_WSB4(void* ent, const Vector* v1, const Vector* v2, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);
-extern "C" void Ent_Call_b2_WSB4(void* ent, bool b1, bool b2);
+extern "C" void ResetWeaponSlots_140A55430(void* ent, bool b1, bool b2);
+extern "C" void Ent_Call_b2_WSB4_141018470(void* ent, bool b1, bool b2);
 extern "C" void Ent_Call_v2_i2_WSB4(void* ent, const Vector* v1, const Vector* v2, s32 i3, s32 i4);
-extern "C" void Ent_Call_void_WSB4(void* ent);
+extern "C" void FinishActivity_14100B7C0(void* ent);
+extern "C" void Weapon_ClearNetHandles12B0_w3l(void* ent);
 extern "C" void Ent_Call_int_WSB4(void* ent, s32 v);
 extern "C" s32 Ent_Call_vm_b1_WSB4(void* ent, HSquirrelVM_WSB4* v, bool b);
 extern "C" void Ent_Call_f2_WSB4(void* ent, f32 f1, f32 f2);
@@ -63,7 +66,8 @@ extern "C" u8 Ent_Check_i1_s1_WSB4(void* ent, s32 a1, const char* s);
 extern "C" void Ent_Call_i1_b2_WSB4(void* ent, s32 i1, bool b2, bool b3);
 extern "C" void Ent_Call_v2_i2_b7_WSB4(void* ent, const Vector* v1, const Vector* v2, s32 i3, s32 i4, bool b1, bool b2, bool b3, bool b4, bool b5, bool b6, bool b7);
 extern "C" void Ent_Call_f2_b1_WSB4(void* ent, f32 f1, f32 f2, bool b3);
-extern "C" void Ent_Call_s1_b1_WSB4(void* ent, const char* s1, bool b2);
+extern "C" void Ent_Call_s1_b1_WSB4_141010BA0(void* ent, const char* s1, bool b2);
+extern "C" void Ent_Call_s1_b1_WSB4_141036010(void* ent, const char* s1, bool b2);
 extern "C" void Ent_Call_s1_WSB4(void* ent, const char* s1);
 extern "C" void Ent_Call_s2_b1_WSB4(void* ent, const char* s1, const char* s2, bool b3);
 extern "C" void Ent_Call_s1_f2_WSB4(void* ent, const char* s1, f32 f2, f32 f3);
@@ -553,7 +557,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_v2_f4_v1_b1_140a1bc50(HSquirrelVM_WS
     f32 f2 = SQ_ReadFloat_WSB4(base, 0x40);
     f32 f1 = SQ_ReadFloat_WSB4(base, 0x30);
     bool b = (*(s32*)(base + 0x88) != 0);
-    Ent_Call_v2_f4_v1_b1_WSB4(ent, (const Vector*)(base + 0x14), (const Vector*)(base + 0x24), f1, f2, f3, f4, (const Vector*)(base + 0x74), b);
+    CMissile_SetVelocityThinkEx_Cl_140a07450(ent, (const Vector*)(base + 0x14), (const Vector*)(base + 0x24), f1, f2, f3, f4, (const Vector*)(base + 0x74), b);
     return SQ_Finish_WSB4(v, 0);
 }
 
@@ -569,7 +573,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_v2_f4_v1_b1_140fe0ab0(HSquirrelVM_WS
     f32 f2 = SQ_ReadFloat_WSB4(base, 0x40);
     f32 f1 = SQ_ReadFloat_WSB4(base, 0x30);
     bool b = (*(s32*)(base + 0x88) != 0);
-    Ent_Call_v2_f4_v1_b1_WSB4(ent, (const Vector*)(base + 0x14), (const Vector*)(base + 0x24), f1, f2, f3, f4, (const Vector*)(base + 0x74), b);
+    ConfigureMissileVelocity_140FCAF60(ent, (const Vector*)(base + 0x14), (const Vector*)(base + 0x24), f1, f2, f3, f4, (const Vector*)(base + 0x74), b);
     return SQ_Finish_WSB4(v, 0);
 }
 
@@ -598,7 +602,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_b2_140a65920(HSquirrelVM_WSB4* v)
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
     u8* base = v->m_pStackBase;
-    Ent_Call_b2_WSB4(ent, *(s32*)(base + 0x18) != 0, *(s32*)(base + 0x28) != 0);
+    ResetWeaponSlots_140A55430(ent, *(s32*)(base + 0x18) != 0, *(s32*)(base + 0x28) != 0);
     return SQ_Finish_WSB4(v, 0);
 }
 
@@ -609,7 +613,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_b2_141025a50(HSquirrelVM_WSB4* v)
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
     u8* base = v->m_pStackBase;
-    Ent_Call_b2_WSB4(ent, *(s32*)(base + 0x18) != 0, *(s32*)(base + 0x28) != 0);
+    Ent_Call_b2_WSB4_141018470(ent, *(s32*)(base + 0x18) != 0, *(s32*)(base + 0x28) != 0);
     return SQ_Finish_WSB4(v, 0);
 }
 
@@ -684,7 +688,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_cond_time_void_141022cb0(HSquirrelVM
         return -1;
     u8* e = (u8*)ent;
     if (*(s32*)(e + 0x1234) == 7 && *(f32*)(e + 0x1568) > g_pGlobals_WSB4->m_flCurTime)
-        Ent_Call_void_WSB4(e);
+        FinishActivity_14100B7C0(e);
     return SQ_Finish_WSB4(v, 0);
 }
 #pragma float_control(precise, off)
@@ -698,7 +702,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_check_valid_void_141024700(HSquirrel
     if (*(s32*)((u8*)ent + 0x1244) == -1)
         Script_RaiseError_WSB4("Weapon is not in a custom activity");
     else
-        Ent_Call_void_WSB4(ent);
+        Weapon_ClearNetHandles12B0_w3l(ent);
     return SQ_Finish_WSB4(v, 0);
 }
 
@@ -815,7 +819,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_str_nonempty_b1_141028a20(HSquirrelV
         return -1;
     const char* s = SQ_ReadStr_WSB4(v->m_pStackBase, 0x10);
     if (s && *s)
-        Ent_Call_s1_b1_WSB4(ent, s, true);
+        Ent_Call_s1_b1_WSB4_141010BA0(ent, s, true);
     else
         Script_RaiseError_WSB4("Null string for sound");
     return SQ_Finish_WSB4(v, 0);
@@ -866,7 +870,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_s1_b1_141036f80(HSquirrelVM_WSB4* v)
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
     u8* base = v->m_pStackBase;
-    Ent_Call_s1_b1_WSB4(ent, SQ_ReadStr_WSB4(base, 0x10), *(s32*)(base + 0x28) != 0);
+    Ent_Call_s1_b1_WSB4_141036010(ent, SQ_ReadStr_WSB4(base, 0x10), *(s32*)(base + 0x28) != 0);
     return SQ_Finish_WSB4(v, 0);
 }
 

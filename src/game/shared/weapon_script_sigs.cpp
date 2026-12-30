@@ -84,7 +84,8 @@ struct IServerValidCheck_WSS
     virtual u8 IsValidEnt() = 0; // +0x2e8 (slot 93)
 };
 
-extern "C" void* g_EntityClassDesc_WSS;
+extern "C" void* g_EntityClassDesc_WSS_1423A29D0;
+extern "C" void* g_EntityClassDesc_WSS_141F30CF0;
 extern "C" void* g_pHudMgr_WSS;
 extern "C" void* g_pAssetsKV_WSS;
 extern "C" CGlobalVars_WSS* g_pGlobals_WSS;
@@ -93,18 +94,26 @@ extern "C" u8 SQ_GetEntity_WSS(HSquirrelVM_WSS* v, void** ppEnt);
 extern "C" void* SQ_GetTypedEntity_WSS(HSquirrelVM_WSS* v, SQObject_WSS* pObj, void* pDesc);
 extern "C" void SQ_ReportError_WSS(void* pErrCtx, HSquirrelVM_WSS* v);
 extern "C" void SQ_PushBool_WSS(HSquirrelVM_WSS* v, u32 bVal);
-extern "C" void SQ_PushEntity_WSS(HSquirrelVM_WSS* v, void* pEnt);
+extern "C" void SQVM_PushEntObjNull_5a90b0(HSquirrelVM_WSS* v, void* pEnt);
+extern "C" void SQVM_PushEntObjNullGS(HSquirrelVM_WSS* v, void* pEnt);
 extern "C" void SQ_PushString_WSS(HSquirrelVM_WSS* v, const char* psz, s32 len);
 extern "C" void SQ_PushAsset_WSS(HSquirrelVM_WSS* v, const char* psz, s32 len);
 extern "C" void Script_RaiseError_WSS(const char* fmt, ...);
 
-extern "C" s32 Global_VMCall_WSS(HSquirrelVM_WSS* v);
-extern "C" void Global_EntCall_WSS(void* ent);
+extern "C" s32 FindMeleeTargets_1408BA1E0(HSquirrelVM_WSS* v);
+extern "C" s32 Global_VMCall_WSS_1409DBD20(HSquirrelVM_WSS* v);
+extern "C" s32 FindMeleeTargets_140C4C730(HSquirrelVM_WSS* v);
+extern "C" s32 Global_VMCall_WSS_140FA3EA0(HSquirrelVM_WSS* v);
+extern "C" void Entity_DisableLeech_140FA1550(void* ent);
+extern "C" void Entity_EnableLeech_140FA14E0(void* ent);
+extern "C" void RemoveGrappleTarget_140FA0B80(void* ent);
+extern "C" void AddGrappleTarget_140FA0AD0(void* ent);
 extern "C" void Global_HudVecF_WSS(void* mgr, const Vector* v1, f32 f2);
 extern "C" void* Global_FindKey_WSS(void* kv, const char* name, bool bCreate);
 extern "C" const char* Global_GetKVStr_WSS(void* kv, const char* key, const char* defVal);
 extern "C" void Global_EntAction_WSS();
-extern "C" void* Ent_LookupPtr_WSS(void* ent);
+extern "C" void* Ent_LookupPtr_WSS_1409D91D0(void* ent);
+extern "C" void* Ent_LookupPtr_WSS_140FA0C70(void* ent);
 
 static __forceinline f32 SQ_ReadFloat_WSS(u8* base, s32 offset)
 {
@@ -134,7 +143,7 @@ static __forceinline s32 SQ_Finish_WSS(HSquirrelVM_WSS* v, s32 retVal)
 // @decomp va=0x140a1ad60 symbol=SQ_WeaponGlobal_vmcall_140a1ad60 status=cleaned name=SQ_WeaponGlobal_vmcall_140a1ad60 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_vmcall_140a1ad60(HSquirrelVM_WSS* v)
 {
-    s32 ret = Global_VMCall_WSS(v);
+    s32 ret = FindMeleeTargets_1408BA1E0(v);
     SQSharedState_WSS* ss = v->m_pSharedState;
     if (ss->m_nErrorFlag != 0)
     {
@@ -147,7 +156,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_vmcall_140a1ad60(HSquirrelVM_WSS*
 // @decomp va=0x140a1ada0 symbol=SQ_WeaponGlobal_vmcall_140a1ada0 status=cleaned name=SQ_WeaponGlobal_vmcall_140a1ada0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_vmcall_140a1ada0(HSquirrelVM_WSS* v)
 {
-    s32 ret = Global_VMCall_WSS(v);
+    s32 ret = Global_VMCall_WSS_1409DBD20(v);
     SQSharedState_WSS* ss = v->m_pSharedState;
     if (ss->m_nErrorFlag != 0)
     {
@@ -160,7 +169,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_vmcall_140a1ada0(HSquirrelVM_WSS*
 // @decomp va=0x140fdfbc0 symbol=SQ_WeaponGlobal_vmcall_140fdfbc0 status=cleaned name=SQ_WeaponGlobal_vmcall_140fdfbc0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_vmcall_140fdfbc0(HSquirrelVM_WSS* v)
 {
-    s32 ret = Global_VMCall_WSS(v);
+    s32 ret = FindMeleeTargets_140C4C730(v);
     SQSharedState_WSS* ss = v->m_pSharedState;
     if (ss->m_nErrorFlag != 0)
     {
@@ -173,7 +182,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_vmcall_140fdfbc0(HSquirrelVM_WSS*
 // @decomp va=0x140fdfc00 symbol=SQ_WeaponGlobal_vmcall_140fdfc00 status=cleaned name=SQ_WeaponGlobal_vmcall_140fdfc00 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_vmcall_140fdfc00(HSquirrelVM_WSS* v)
 {
-    s32 ret = Global_VMCall_WSS(v);
+    s32 ret = Global_VMCall_WSS_140FA3EA0(v);
     SQSharedState_WSS* ss = v->m_pSharedState;
     if (ss->m_nErrorFlag != 0)
     {
@@ -187,8 +196,8 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_vmcall_140fdfc00(HSquirrelVM_WSS*
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_tent0_140fe33f0(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    void* ent = SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS);
-    Global_EntCall_WSS(ent);
+    void* ent = SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
+    Entity_DisableLeech_140FA1550(ent);
     return SQ_Finish_WSS(v, 0);
 }
 
@@ -196,8 +205,8 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_tent0_140fe33f0(HSquirrelVM_WSS* 
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_tent0_140fe3450(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    void* ent = SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS);
-    Global_EntCall_WSS(ent);
+    void* ent = SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
+    Entity_EnableLeech_140FA14E0(ent);
     return SQ_Finish_WSS(v, 0);
 }
 
@@ -215,7 +224,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_hud_vec_f1_1409c3e40(HSquirrelVM_
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_is_leeched_cl_140a1d460(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    IClientNpcCheck_WSS* ent = (IClientNpcCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS);
+    IClientNpcCheck_WSS* ent = (IClientNpcCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_141F30CF0);
     u32 bRes;
     if (!ent->IsNPC())
     {
@@ -234,7 +243,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_is_leeched_cl_140a1d460(HSquirrel
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_is_leeched_sv_140fe34b0(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    IServerNpcCheck_WSS* ent = (IServerNpcCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS);
+    IServerNpcCheck_WSS* ent = (IServerNpcCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
     u32 bRes;
     if (!ent->IsNPC())
     {
@@ -253,21 +262,21 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_is_leeched_sv_140fe34b0(HSquirrel
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_get_target_cl_140a1d500(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    IClientParentCheck_WSS* ent = (IClientParentCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS);
+    IClientParentCheck_WSS* ent = (IClientParentCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_141F30CF0);
     void* pRes;
     if (ent)
     {
         void* pSub = ent->GetTargetObj();
         if (pSub)
         {
-            pRes = Ent_LookupPtr_WSS(pSub);
+            pRes = Ent_LookupPtr_WSS_1409D91D0(pSub);
             goto push_ent;
         }
     }
     Script_RaiseError_WSS("GrappleAutoAim_FindTarget(): Given entity is not a player.\n");
     pRes = nullptr;
 push_ent:
-    SQ_PushEntity_WSS(v, pRes);
+    SQVM_PushEntObjNull_5a90b0(v, pRes);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -275,18 +284,18 @@ push_ent:
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_get_target_sv_140fe3550(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    IServerValidCheck_WSS* ent = (IServerValidCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS);
+    IServerValidCheck_WSS* ent = (IServerValidCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
     void* pRes;
     if (ent && ent->IsValidEnt())
     {
-        pRes = Ent_LookupPtr_WSS(ent);
+        pRes = Ent_LookupPtr_WSS_140FA0C70(ent);
     }
     else
     {
         Script_RaiseError_WSS("GrappleAutoAim_FindTarget(): Given entity is not a player.\n");
         pRes = nullptr;
     }
-    SQ_PushEntity_WSS(v, pRes);
+    SQVM_PushEntObjNullGS(v, pRes);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -294,7 +303,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_get_target_sv_140fe3550(HSquirrel
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_flag11_cl_140a1d5a0(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    u8* ent = (u8*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS);
+    u8* ent = (u8*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_141F30CF0);
     u32 bRes;
     if (!ent)
     {
@@ -313,7 +322,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_flag11_cl_140a1d5a0(HSquirrel
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_flag11_sv_140fe3600(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    u8* ent = (u8*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS);
+    u8* ent = (u8*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
     u32 bRes;
     if (!ent)
     {
@@ -332,7 +341,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_flag11_sv_140fe3600(HSquirrel
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_valid_action_140fe3170(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    IServerValidCheck_WSS* ent = (IServerValidCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS);
+    IServerValidCheck_WSS* ent = (IServerValidCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
     if (!ent)
     {
         Script_RaiseError_WSS("Passed in player is null\n");
@@ -608,8 +617,8 @@ static __forceinline s32 SQ_ReadInt_WSS(u8* base, s32 offset)
 extern "C" DECOMP_NOINLINE s32 SQ_TypedEnt_void_140fe3690(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    void* ent = SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS);
-    Global_EntCall_WSS(ent);
+    void* ent = SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
+    RemoveGrappleTarget_140FA0B80(ent);
     return SQ_Finish_WSS(v, 0);
 }
 
@@ -617,8 +626,8 @@ extern "C" DECOMP_NOINLINE s32 SQ_TypedEnt_void_140fe3690(HSquirrelVM_WSS* v)
 extern "C" DECOMP_NOINLINE s32 SQ_TypedEnt_void_140fe36f0(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    void* ent = SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS);
-    Global_EntCall_WSS(ent);
+    void* ent = SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
+    AddGrappleTarget_140FA0AD0(ent);
     return SQ_Finish_WSS(v, 0);
 }
 
@@ -783,7 +792,7 @@ static __forceinline s32 SQ_Ent_GetSvHandle_Impl_WSS(HSquirrelVM_WSS* v)
     if (!SQ_GetEntity_WSS(v, &ent))
         return -1;
     void* target = ResolveSvEHandle_WSS(*(u32*)((u8*)ent + HandleOff));
-    SQ_PushEntity_WSS(v, target);
+    SQVM_PushEntObjNullGS(v, target);
     return SQ_Finish_WSS(v, 1);
 }
 

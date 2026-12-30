@@ -69,7 +69,8 @@ extern "C" void sq_pushentity_SSQ2(SQVM_SSQ2* vm, void* ent);
 extern "C" void sq_pushvector_SSQ2(SQVM_SSQ2* vm, const Vector* v);
 extern "C" void sq_pushstring_SSQ2(SQVM_SSQ2* vm, const char* s, s32 len);
 
-extern "C" void* SQWorld_GetEnt0_SSQ2();
+extern "C" void* CreatePlayerTaskList_140C06AA0();
+extern "C" void* FindFirstActiveEntity_140CB4DD0();
 extern "C" void* SQWorld_StrVecStrIntEnt_SSQ2(const char* s1, const Vector* v, const char* s2, s32 a);
 extern "C" void* SQWorld_StrVec2Ent_SSQ2(const char* s, const Vector* v1, const Vector* v2);
 extern "C" bool SQEnt_BoolToBool_SSQ2(void* ent, bool b);
@@ -864,14 +865,14 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntIntToBool_0x140e7a930(SQVM_SSQ2* vm)
 // @decomp va=0x140c8b8b0 symbol=SQ_WorldGetEnt0_0x140c8b8b0 status=cleaned name=sub_140c8b8b0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 SQ_WorldGetEnt0_0x140c8b8b0(SQVM_SSQ2* vm)
 {
-    sq_pushentity_SSQ2(vm, SQWorld_GetEnt0_SSQ2());
+    sq_pushentity_SSQ2(vm, CreatePlayerTaskList_140C06AA0());
     return SQCheckError_SSQ2(vm, 1);
 }
 
 // @decomp va=0x140d260c0 symbol=SQ_WorldGetEnt0_0x140d260c0 status=cleaned name=sub_140d260c0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 SQ_WorldGetEnt0_0x140d260c0(SQVM_SSQ2* vm)
 {
-    sq_pushentity_SSQ2(vm, SQWorld_GetEnt0_SSQ2());
+    sq_pushentity_SSQ2(vm, FindFirstActiveEntity_140CB4DD0());
     return SQCheckError_SSQ2(vm, 1);
 }
 

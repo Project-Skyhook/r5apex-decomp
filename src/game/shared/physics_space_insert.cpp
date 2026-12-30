@@ -29,3 +29,72 @@ extern "C" DECOMP_NOINLINE void Phys_SweepSpaceAdd(u8* space, u8* item) {
     MarkSpaceMoved_140A816D0(reinterpret_cast<Geometry*>(space));
     *reinterpret_cast<s32*>(item + 0x14) = -1;
 }
+
+namespace
+{
+struct SpaceElement
+{
+    void** vtbl;
+    uint8_t pad_0008[0x18];
+    SpaceElement* next;  // 0x20
+    SpaceElement** prev; // 0x28
+    void* owner;     // 0x30
+};
+
+struct SweepSpace
+{
+    void** vtbl;
+    uint8_t pad_0008[0x28];
+    void* m_pMgr;           // 0x30
+    uint8_t pad_0038[0x88];
+    void* m_pBuf;           // 0xc0
+    uint8_t pad_00c8[0x2dc8];
+    int32_t m_count;        // 0x2e90
+    uint8_t pad_2e94[0x4];
+    SpaceElement* m_head;       // 0x2e98
+    int32_t m_bDelete;      // 0x2ea0
+    uint8_t pad_2ea4[0x4];
+    void* m_pCached;        // 0x2ea8
+};
+extern "C" void* g_VtblA_1414BDEB8;
+extern "C" void* g_VtblB_1414BE238;
+extern "C" void MemFree_14117FCF0(void*, size_t);
+}
+
+// @decomp va=0x140a817a0 size=232 symbol=Client_SweepSpaceDtor_140A817A0 status=cleaned name=sub_140a817a0 subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void Client_SweepSpaceDtor_140A817A0(SweepSpace* self)
+{
+    self->vtbl = &g_VtblA_1414BDEB8;
+    SpaceElement* cur = self->m_head;
+    if (self->m_bDelete)
+    {
+        while (cur)
+        {
+            SpaceElement* next = cur->next;
+            reinterpret_cast<void (*)(void*, int32_t)>(cur->vtbl[0])(cur, 1);
+            cur = next;
+        }
+    }
+    else
+    {
+        while (cur)
+        {
+            SpaceElement* next = cur->next;
+            if (cur->next)
+                cur->next->prev = cur->prev;
+            *cur->prev = cur->next;
+            --self->m_count;
+            cur->next = nullptr;
+            cur->prev = nullptr;
+            cur->owner = nullptr;
+            self->m_pCached = nullptr;
+            MarkSpaceMoved_140A816D0(reinterpret_cast<Geometry*>(self));
+            cur = next;
+        }
+    }
+    self->vtbl = &g_VtblB_1414BE238;
+    if (self->m_pMgr)
+        reinterpret_cast<void (*)(void*, void*)>((*reinterpret_cast<void***>(self->m_pMgr))[0x28 / 8])(self->m_pMgr, self);
+    if (self->m_pBuf)
+        MemFree_14117FCF0(self->m_pBuf, 0xa0);
+}

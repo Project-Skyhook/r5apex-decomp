@@ -264,7 +264,8 @@ extern bool  HudBind_BoolEntStr(void* pEnt, const char* psz);
 extern void* HudBind_EntEnt(void* pEnt);
 extern void* HudBind_EntEntStr(void* pEnt, const char* psz);
 extern void* HudBind_EntEntInt(void* pEnt, int nVal);
-extern const char* HudBind_StrEnt(void* pEnt);
+extern const char* HudBind_StrEnt_140987670(void* pEnt);
+extern const char* AgW4b_Script_HudElem_ListGetSelectedKey(void* pEnt);
 extern int   HudBind_IntEnt(void* pEnt);
 extern float HudBind_FloatEnt(void* pEnt);
 extern void  HudBind_VoidEnt(void* pEnt);
@@ -792,10 +793,10 @@ float C_Titan_Cockpit_GetElapsedTime(TitanCockpit2* self)
 // ---------------------------------------------------------------------------
 
 // @decomp va=0x1409beb30 symbol=HudSq_StrEnt_0x1409beb30 status=cleaned name=HudSq_StrEnt_0x1409beb30 subsys=hud_and_rui
-int HudSq_StrEnt_0x1409beb30(HSQUIRRELVM_Hud2* vm) { return HudVM_StrEntThunk2(vm, HudBind_StrEnt); }
+int HudSq_StrEnt_0x1409beb30(HSQUIRRELVM_Hud2* vm) { return HudVM_StrEntThunk2(vm, HudBind_StrEnt_140987670); }
 
 // @decomp va=0x1409bfb30 symbol=HudSq_StrEnt_0x1409bfb30 status=cleaned name=HudSq_StrEnt_0x1409bfb30 subsys=hud_and_rui
-int HudSq_StrEnt_0x1409bfb30(HSQUIRRELVM_Hud2* vm) { return HudVM_StrEntThunk2(vm, HudBind_StrEnt); }
+int HudSq_StrEnt_0x1409bfb30(HSQUIRRELVM_Hud2* vm) { return HudVM_StrEntThunk2(vm, AgW4b_Script_HudElem_ListGetSelectedKey); }
 
 // ---------------------------------------------------------------------------
 // Single-Instance Clean Squirrel Thunks

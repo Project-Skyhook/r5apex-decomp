@@ -17,7 +17,8 @@ extern "C" {
     void MatSystemSurface_VFunc141(void* self, s32 a2, s32 a3);
     void MatSystemSurface_AdjTarget(void* self);
     void CPrediction_PredictedServerEventHandler(void* a1, void* a2, void* a3);
-    void CHLClient_ForwardTarget(void* arg);
+    void CHLClient_ForwardTarget_1406F0130(void* arg);
+    void CHLClient_ForwardTarget_14091A230(void* arg);
     void CHLClient_ForwardR9Target(void* a1, void* a2, void* a3);
 }
 
@@ -183,10 +184,10 @@ extern "C" DECOMP_NOINLINE const char* ClientModeShared_GetName() { return "Clie
 extern "C" DECOMP_NOINLINE void Client_ForwardPredictedEvent(void* a1, void* a2) { CPrediction_PredictedServerEventHandler(a1, a2, a1); }
 
 // @decomp va=0x1405bac80 symbol=CHLClient_VFunc98 status=cleaned name=CHLClient::vfunc_98 subsys=physics
-extern "C" DECOMP_NOINLINE void CHLClient_VFunc98(void* unused, void* arg) { (void)unused; CHLClient_ForwardTarget(arg); }
+extern "C" DECOMP_NOINLINE void CHLClient_VFunc98(void* unused, void* arg) { (void)unused; CHLClient_ForwardTarget_1406F0130(arg); }
 
 // @decomp va=0x1405bb500 symbol=CHLClient_InitPvsThunk status=cleaned name=CHLClient::vfunc_7 subsys=physics
-extern "C" DECOMP_NOINLINE void CHLClient_InitPvsThunk(void* unused, void* arg) { (void)unused; CHLClient_ForwardTarget(arg); }
+extern "C" DECOMP_NOINLINE void CHLClient_InitPvsThunk(void* unused, void* arg) { (void)unused; CHLClient_ForwardTarget_14091A230(arg); }
 
 // @decomp va=0x1405bd520 symbol=Client_ForwardR9Thunk status=cleaned name=Client_ForwardR9Thunk subsys=physics
 extern "C" DECOMP_NOINLINE void Client_ForwardR9Thunk(void* a1, void* unused, void* a3, void* a4) { (void)unused; CHLClient_ForwardR9Target(a1, a4, a3); }

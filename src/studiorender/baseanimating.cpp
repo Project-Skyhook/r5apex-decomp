@@ -324,7 +324,6 @@ extern "C"
 {
     extern CGlobalVarsBase* g_pGlobalVars;
     extern CEntityListEntry g_ClientEntityList[];
-    extern const char g_szNegativeSharedEnergyError[];
     extern const char g_szSharedEnergyAddError[];
     extern const char g_szSharedEnergyRateError[];
     extern const char g_szInvalidFlagSlotError[];
@@ -372,7 +371,7 @@ extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_CanUseSharedEnergy(
 {
     if (nAmount < 0)
     {
-        Script_RaiseError(g_szNegativeSharedEnergyError);
+        Script_RaiseError("Energy must be positive to use energy. Tried to use %i energy\n");
         return false;
     }
     return C_BaseCombatCharacter_CanUseSharedEnergy(pThis, nAmount);
@@ -780,7 +779,7 @@ extern "C" DECOMP_NOINLINE void C_BaseCombatCharacter_SetSharedEnergyMax(C_BaseE
 {
     if (nMax < 0)
     {
-        Script_RaiseError(g_szNegativeSharedEnergyError);
+        Script_RaiseError("Total Energy must be positive. Gave %i energy\n");
         return;
     }
     pThis->m_nSharedEnergyMax = nMax;

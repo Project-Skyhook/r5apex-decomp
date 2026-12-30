@@ -2529,7 +2529,10 @@ extern "C"
     extern CmdQueueRingM2* (*g_pfnCmdAllocInd_M2)(void*, u32, u32);
     extern void (*g_pfnCmdCommitInd_M2)(u32);
     extern u8 g_CmdTag_M2[8];
-    extern u8 g_CmdHandler_M2[8];
+    void RenderCommand_1401B3280();
+    void RenderCommand_1403FEA80();
+    void FinishPendingRenderMapping_140405690();
+    void ShutdownResources_140406BA0();
     extern u8 g_QueryGlobalCtx_M2[8];
     extern s32 g_nMatrixStackDepth_M2;
     extern u32 g_MatrixStackVals_M2[64];
@@ -2655,7 +2658,7 @@ extern "C" DECOMP_NOINLINE u32 Black_DrawPass_M2(void* pThis, void* pA, void* pB
 extern "C" DECOMP_NOINLINE void CmdQueue_EnqueueZeroArgA_M2()
 {
     CmdQueueRingM2* pRing = g_pfnCmdAllocInd_M2(g_CmdTag_M2, 8, 7);
-    *(void**)(pRing->m_pBase08 + pRing->m_nWriteOff10) = g_CmdHandler_M2;
+    *(void**)(pRing->m_pBase08 + pRing->m_nWriteOff10) = reinterpret_cast<void*>(&RenderCommand_1401B3280);
     g_pfnCmdCommitInd_M2(8);
 }
 
@@ -2664,7 +2667,7 @@ extern "C" DECOMP_NOINLINE void CmdQueue_EnqueueZeroArgA_M2()
 extern "C" DECOMP_NOINLINE void CmdQueue_EnqueueZeroArgB_M2()
 {
     CmdQueueRingM2* pRing = g_pfnCmdAllocInd_M2(g_CmdTag_M2, 8, 7);
-    *(void**)(pRing->m_pBase08 + pRing->m_nWriteOff10) = g_CmdHandler_M2;
+    *(void**)(pRing->m_pBase08 + pRing->m_nWriteOff10) = reinterpret_cast<void*>(&RenderCommand_1403FEA80);
     g_pfnCmdCommitInd_M2(8);
 }
 
@@ -2673,7 +2676,7 @@ extern "C" DECOMP_NOINLINE void CmdQueue_EnqueueZeroArgB_M2()
 extern "C" DECOMP_NOINLINE void CMatQueuedRenderContext_SyncFlush_M2()
 {
     CmdQueueRingM2* pRing = g_pfnCmdAllocInd_M2(g_CmdTag_M2, 8, 7);
-    *(void**)(pRing->m_pBase08 + pRing->m_nWriteOff10) = g_CmdHandler_M2;
+    *(void**)(pRing->m_pBase08 + pRing->m_nWriteOff10) = reinterpret_cast<void*>(&FinishPendingRenderMapping_140405690);
     g_pfnCmdCommitInd_M2(8);
     CmdQueue_FlushSync_M2();
 }
@@ -3087,7 +3090,7 @@ extern "C"
 extern "C" DECOMP_NOINLINE void CShaderSystem_FlushAndSync_M2()
 {
     CmdQueueRingM2* pRing = g_pfnCmdAllocInd_M2(g_CmdTag_M2, 8, 7);
-    *(void**)(pRing->m_pBase08 + pRing->m_nWriteOff10) = g_CmdHandler_M2;
+    *(void**)(pRing->m_pBase08 + pRing->m_nWriteOff10) = reinterpret_cast<void*>(&ShutdownResources_140406BA0);
     g_pfnCmdCommitInd_M2(8);
     CmdQueue_FlushSync_M2();
 }

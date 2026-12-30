@@ -186,7 +186,8 @@ extern "C"
 
     extern f32 QMat_FModF(f32 x, f32 y);
     extern void QMat_CopyStateBlob(void* pDst, const void* pSrc, u32 nBytes);
-    extern void QMat_BindTexHandle(u32 nStage, u16 nHandle);
+    extern void ShaderAPI_BindTextureHandleSRV(u32 nStage, u16 nHandle);
+    extern void QMat_BindTexHandle_1404131A0(u32 nStage, u16 nHandle);
     extern s32 QMat_FSCheckAsync(QAsyncReqEntry64* pReq);
     extern void QMat_DrawCall96(void* pA, void* pB, s32 nNegOne, u32 nZero);
     extern void QMat_DrawCall100(void* pA, void* pB, s32 nNegOne, u32 nZero);
@@ -300,13 +301,13 @@ extern "C" DECOMP_NOINLINE void CMatQueuedRenderContext_vfunc_137(void* /*pThis*
 // @decomp va=0x1403d1e50 symbol=CMatRenderContext_vfunc_159 status=cleaned name=CMatRenderContext::vfunc_159 subsys=rendering
 extern "C" DECOMP_NOINLINE void CMatRenderContext_vfunc_159(void* /*pThis*/)
 {
-    QMat_BindTexHandle(0x3Cu, static_cast<u16>(g_nQTexBaseHandle + 2u));
+    ShaderAPI_BindTextureHandleSRV(0x3Cu, static_cast<u16>(g_nQTexBaseHandle + 2u));
 }
 
 // @decomp va=0x1403d1e70 symbol=CMatRenderContext_vfunc_160 status=cleaned name=CMatRenderContext::vfunc_160 subsys=rendering
 extern "C" DECOMP_NOINLINE void CMatRenderContext_vfunc_160(void* /*pThis*/)
 {
-    QMat_BindTexHandle(0x3Cu, static_cast<u16>(g_nQTexBaseHandle + 0x23u));
+    ShaderAPI_BindTextureHandleSRV(0x3Cu, static_cast<u16>(g_nQTexBaseHandle + 0x23u));
 }
 
 // @decomp va=0x1403d1ea0 symbol=CMatRenderContext_vfunc_166 status=cleaned name=CMatRenderContext::vfunc_166 subsys=rendering
@@ -407,7 +408,7 @@ extern "C" DECOMP_NOINLINE void CReferenceToHandleTexture_vfunc_34(const QRefHan
 {
     if (g_bQTexBindEnabled != 0)
     {
-        QMat_BindTexHandle(nStage, pThis->m_nHandle10);
+        QMat_BindTexHandle_1404131A0(nStage, pThis->m_nHandle10);
     }
 }
 

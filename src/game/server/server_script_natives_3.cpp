@@ -131,8 +131,12 @@ extern "C" u64 g_nPhaseCount_SSN3;
 extern "C" u32 g_nSeedA_SSN3;
 extern "C" u32 g_nSeedB_SSN3;
 extern "C" u32 g_nPhaseHash_SSN3;
-extern "C" f32 g_flParam0_SSN3;
-extern "C" f32 g_flParam1_SSN3;
+extern "C" f32 g_flParam0_SSN3_14D4EBF38;
+extern "C" f32 g_flParam0_SSN3_14D4EBF44;
+extern "C" f32 g_flParam0_SSN3_14D4EBF28;
+extern "C" f32 g_flParam1_SSN3_14D4EBF3C;
+extern "C" f32 g_flParam1_SSN3_14D4EBF48;
+extern "C" f32 g_flParam1_SSN3_14D4ECEF4;
 extern "C" f32 g_flParam2_SSN3;
 extern "C" CSlotVecPair_SSN3 g_SlotVecs_SSN3[];
 extern "C" u8* g_pActiveObj_SSN3;
@@ -193,7 +197,8 @@ extern "C" void EntSetOptObj_SSN3(void* ent, const SQObject_SSN3* obj);
 extern "C" void EntApplyOp_SSN3(void* ent);
 extern "C" void* EntGetChildA_SSN3(void* ent);
 extern "C" void* EntGetChildB_SSN3(void* ent);
-extern "C" void EntSetModeInt_SSN3(void* ent, s32 mode);
+extern "C" void EntSetModeInt_SSN3_140B60A40(void* ent, s32 mode);
+extern "C" void EntDB3_SubAmmoAndStamp(void* ent, s32 mode);
 extern "C" void EntSetVecParam_SSN3(void* ent, const Vector* v);
 extern "C" void EntRefreshScript_SSN3(void* ent);
 extern "C" void SQPushUInt64_SSN3(SQVM_SSN3* vm, u64 val);
@@ -1117,8 +1122,8 @@ extern "C" s32 SQ_SetThreeFloatParams_SSN3(SQVM_SSN3* vm)
     f32 f3 = SQGetFloatArg_SSN3(&base[3]);
     f32 f2 = SQGetFloatArg_SSN3(&base[2]);
     f32 f1 = SQGetFloatArg_SSN3(&base[1]);
-    g_flParam0_SSN3 = f1;
-    g_flParam1_SSN3 = f2;
+    g_flParam0_SSN3_14D4EBF38 = f1;
+    g_flParam1_SSN3_14D4EBF3C = f2;
     g_flParam2_SSN3 = f3;
     return SQCheckErrorVoid_SSN3(vm);
 }
@@ -1247,7 +1252,7 @@ extern "C" s32 SQEnt_SetMode0To2_SSN3(SQVM_SSN3* vm)
         return -1;
     s32 mode = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     if ((u32)mode <= 2u)
-        EntSetModeInt_SSN3(rawEnt, mode);
+        EntSetModeInt_SSN3_140B60A40(rawEnt, mode);
     else
         SQScript_RaiseError_SSN3("SetTakeDamageType(): Invalid take damage type '%d'");
     return SQCheckErrorVoid_SSN3(vm);
@@ -1276,7 +1281,7 @@ extern "C" s32 SQEnt_CallNonNegIndex_SSN3(SQVM_SSN3* vm)
     if (idx < 0)
         SQScript_RaiseError_SSN3("Energy must be positive to take energy. Tried to take %i energy\n");
     else
-        EntSetModeInt_SSN3(rawEnt, idx);
+        EntDB3_SubAmmoAndStamp(rawEnt, idx);
     return SQCheckErrorVoid_SSN3(vm);
 }
 
@@ -1300,8 +1305,8 @@ extern "C" s32 SQ_SetTwoFloatsDirect_SSN3(SQVM_SSN3* vm)
     SQObject_SSN3* base = vm->m_pStackBase;
     f32 f2 = SQGetFloatArg_SSN3(&base[2]);
     f32 f1 = SQGetFloatArg_SSN3(&base[1]);
-    g_flParam0_SSN3 = f1;
-    g_flParam1_SSN3 = f2;
+    g_flParam0_SSN3_14D4EBF44 = f1;
+    g_flParam1_SSN3_14D4EBF48 = f2;
     return SQCheckErrorVoid_SSN3(vm);
 }
 
@@ -1481,7 +1486,7 @@ extern "C" s32 SQ_SetGlobalFloatA_SSN3(SQVM_SSN3* vm)
         v = stack[1].m_flFloat;
     else
         v = (f32)stack[1].m_nInt;
-    g_flParam0_SSN3 = v;
+    g_flParam0_SSN3_14D4EBF28 = v;
     return SQCheckErrorVoid_SSN3(vm);
 }
 
@@ -1495,7 +1500,7 @@ extern "C" s32 SQ_SetGlobalFloatB_SSN3(SQVM_SSN3* vm)
     else
         v = (f32)stack[1].m_nInt;
     SQSharedState_SSN3* shared = vm->m_pShared;
-    g_flParam1_SSN3 = v;
+    g_flParam1_SSN3_14D4ECEF4 = v;
     if (shared->m_bHasError == 0)
         return 0;
     SQScript_ReportError_SSN3(shared->m_pErrorHandler, vm);

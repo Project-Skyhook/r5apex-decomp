@@ -602,4 +602,139 @@ extern "C" DECOMP_NOINLINE bool Entity_FindAndCheckTarget_140D69590(u8* self, u8
     }
     return true;
 }
+
+extern "C" const char* LookupKey_14047BDA0(void*, const char*);
+extern "C" u8 g_Dict1_1657893A8[];
+extern "C" const char* GetEntDebugName_140B61E30(void*);
+extern "C" void FatalError_140464C60(const char*, ...);
+extern "C" const char* FindCharacter_14119E744(const char*, int);
+
+static FORCEINLINE u8* LookupNamedParent(const char* name)
+{
+    if (FindCharacter_14119E744(name, ','))
+    {
+        char buf[0x100];
+        char* dst = buf;
+        if (*name)
+        {
+            while (*name != ',' && *name)
+                *dst++ = *name++;
+            *dst = 0;
+        }
+        else
+            buf[0] = 0;
+        if (buf[0])
+        {
+            const char* found = LookupKey_14047BDA0(g_Dict1_1657893A8, buf);
+            name = (found && found[0]) ? found : nullptr;
+        }
+        else
+        {
+            name = nullptr;
+        }
+    }
+    return FindByName_140D37240(g_entities_14241F1A8, nullptr, name ? name : "", nullptr, nullptr, nullptr, nullptr);
+}
+
+// @decomp va=0x140d66e40 size=286 symbol=Entity_GetParentDepth_140D66E40 status=cleaned name=sub_140d66e40 subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 Entity_GetParentDepth_140D66E40(u8* self)
+{
+    if (!self)
+        return 1;
+    const char* name = *reinterpret_cast<const char**>(self + 0x478);
+    if (name)
+    {
+        u8* parent = LookupNamedParent(name);
+        if (parent)
+        {
+            if (parent == self)
+                FatalError_140464C60("LEVEL DESIGN ERROR: Entity %s is parented to itself!\n", GetEntDebugName_140B61E30(self));
+            else
+                return Entity_GetParentDepth_140D66E40(parent) + 1;
+        }
+    }
+    return 1;
+}
+
+struct ParentEntry
+{
+    u8* pEnt;
+    int nDepth;
+    u8 reserved[20];
+};
+
+// @decomp va=0x140d66f60 size=343 symbol=Entity_ComputeParentDepths_140D66F60 status=cleaned name=sub_140d66f60 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void Entity_ComputeParentDepths_140D66F60(s32 count, ParentEntry* entries)
+{
+    for (s32 i = 0; i < count; ++i)
+    {
+        u8* ent = entries[i].pEnt;
+        if (ent && !(u8(*reinterpret_cast<u32*>(ent + 0x230) >> 1) & 1))
+        {
+            const char* name = *reinterpret_cast<const char**>(ent + 0x478);
+            if (name)
+            {
+                u8* parent = LookupNamedParent(name);
+                if (parent)
+                {
+                    if (parent == ent)
+                        FatalError_140464C60("LEVEL DESIGN ERROR: Entity %s is parented to itself!\n", GetEntDebugName_140B61E30(ent));
+                    else
+                    {
+                        entries[i].nDepth = Entity_GetParentDepth_140D66E40(parent) + 1;
+                        continue;
+                    }
+                }
+            }
+        }
+        entries[i].nDepth = 1;
+    }
+}
+
+extern "C" u8 g_TrackType_1428986B8[];
+
+static FORCEINLINE const char* AlternateTrackName(u8* track)
+{
+    auto name = *reinterpret_cast<const char**>(track + 0xb30);
+    return reinterpret_cast<const char*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<s64>(name))));
+}
+
+// @decomp va=0x140d76470 size=318 symbol=CPathTrack_Activate_140D76470 status=cleaned name=CPathTrack::vfunc_29 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void CPathTrack_Activate_140D76470(u8* self)
+{
+    if (!*reinterpret_cast<const char**>(self + 0x238))
+        return;
+    const char* nextName = *reinterpret_cast<const char**>(self + 0xd0);
+    if (nextName)
+    {
+        u8* ent = FindByName_140D37240(g_entities_14241F1A8, nullptr, nextName, nullptr, nullptr, nullptr, nullptr);
+        if (ent != self && ent)
+        {
+            u8* next = reinterpret_cast<u8*>(CastPathCorner_14119FA5C(ent, 0, g_BaseEntityType_142895798, g_TrackType_1428986B8, 0));
+            *reinterpret_cast<u8**>(self + 0xb10) = next;
+            if (next)
+            {
+                const char* a = *reinterpret_cast<const char**>(self + 0x238);
+                const char* b = AlternateTrackName(next);
+                if (Compare_140466D30(a ? a : "", b ? b : "") != 0)
+                    *reinterpret_cast<u8**>(next + 0xb18) = self;
+            }
+        }
+    }
+    const char* altName = *reinterpret_cast<const char**>(self + 0xb30);
+    if (altName)
+    {
+        u8* ent = FindByName_140D37240(g_entities_14241F1A8, nullptr, altName, nullptr, nullptr, nullptr, nullptr);
+        if (ent)
+        {
+            u8* alt = reinterpret_cast<u8*>(CastPathCorner_14119FA5C(ent, 0, g_BaseEntityType_142895798, g_TrackType_1428986B8, 0));
+            *reinterpret_cast<u8**>(self + 0xb20) = alt;
+            const char* b = AlternateTrackName(alt);
+            if (!b) b = "";
+            const char* a = *reinterpret_cast<const char**>(self + 0x238);
+            if (Compare_140466D30(a ? a : "", b) != 0)
+                *reinterpret_cast<u8**>(alt + 0xb18) = self;
+        }
+    }
+}
 } // namespace src_u2

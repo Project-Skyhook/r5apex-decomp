@@ -795,14 +795,16 @@ public:
 extern "C" void g_Auto2_Fn0();
 extern "C" void* g_Auto2_Fn1(void*);
 extern "C" void g_Auto2_Fn1V(void*);
-extern "C" void* g_Auto2_Fn1U(uint32);
+extern "C" void* g_Auto2_Fn1U_14027A450(uint32);
+extern "C" void* g_Auto2_Fn1U_140274200(uint32);
 extern "C" void* g_Auto2_Fn2(void*, void*);
 extern "C" void* g_Auto2_Fn2U(void*, uint32);
 extern "C" void* g_Auto2_Fn3(void*, void*, void*);
 extern "C" void* g_Auto2_Fn3U(uint32, void*, void*);
 extern "C" void (*g_NotifyValue_14C119A98)(uint32);
 extern "C" char g_Auto2_Str[16];
-extern "C" int32 g_Auto2_Int;
+extern "C" int32 g_Auto2_Int_1634423C0;
+extern "C" int32 g_Auto2_Int_16073AE08;
 extern "C" uint8 g_Auto2_Byte;
 extern "C" int32 g_Auto2_IntArr[256];
 
@@ -900,13 +902,13 @@ extern "C" DECOMP_NOINLINE uint8* Auto2_net_1403085b0(const uint8* self)
 // @decomp va=0x140314140 symbol=Auto2_net_140314140 status=cleaned name=CVEngineServer::vfunc_19 subsys=network
 extern "C" DECOMP_NOINLINE void* Auto2_net_140314140(void* self, uint16 v)
 {
-    return g_Auto2_Fn1U((uint32)v);
+    return g_Auto2_Fn1U_14027A450((uint32)v);
 }
 
 // @decomp va=0x1403141b0 symbol=Auto2_net_1403141b0 status=cleaned name=CVEngineServer::vfunc_21 subsys=network
 extern "C" DECOMP_NOINLINE bool Auto2_net_1403141b0()
 {
-    return g_Auto2_Int < 16383;
+    return g_Auto2_Int_1634423C0 < 16383;
 }
 
 // @decomp va=0x1403149d0 symbol=Auto2_net_1403149d0 status=cleaned name=CVEngineServer::vfunc_35 subsys=network
@@ -918,19 +920,19 @@ extern "C" DECOMP_NOINLINE uint32 Auto2_net_1403149d0(void* self, uint16 v)
 // @decomp va=0x140315270 symbol=Auto2_net_140315270 status=cleaned name=CVEngineServer::vfunc_122 subsys=network
 extern "C" DECOMP_NOINLINE bool Auto2_net_140315270()
 {
-    return g_Auto2_Int == 3;
+    return g_Auto2_Int_16073AE08 == 3;
 }
 
 // @decomp va=0x140315830 symbol=Auto2_net_140315830 status=cleaned name=CVEngineServer::vfunc_108 subsys=network
 extern "C" DECOMP_NOINLINE void* Auto2_net_140315830()
 {
-    return g_Auto2_Fn1U(1);
+    return g_Auto2_Fn1U_140274200(1);
 }
 
 // @decomp va=0x140316380 symbol=Auto2_net_140316380 status=cleaned name=CVEngineServer::vfunc_206 subsys=network
 extern "C" DECOMP_NOINLINE bool Auto2_net_140316380()
 {
-    return g_Auto2_Int == 1;
+    return g_Auto2_Int_16073AE08 == 1;
 }
 
 // @decomp va=0x140356750 symbol=Auto2_net_140356750 status=cleaned name=SVC_MatchmakingETAs::ToString subsys=network

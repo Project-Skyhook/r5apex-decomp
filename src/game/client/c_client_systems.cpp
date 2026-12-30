@@ -53,8 +53,12 @@ struct ConVarParent_CCS
 
 extern "C" {
 extern IVGuiSurface_CCS* g_pSurface_CCS;
-extern u32 g_nCvarFlags_CCS;
-extern ConVarParent_CCS* g_pCvarParent_CCS;
+extern u32 g_nCvarFlags_CCS_141742E58;
+extern u32 g_nCvarFlags_CCS_141742478;
+extern u32 g_nCvarFlags_CCS_141840448;
+extern ConVarParent_CCS* g_pCvarParent_CCS_141742E68;
+extern ConVarParent_CCS* g_pCvarParent_CCS_141742488;
+extern ConVarParent_CCS* g_pCvarParent_CCS_141840458;
 
 void Anim_Shutdown1_CCS(u8* pEnt, bool bFlag);
 void Anim_Shutdown2_CCS(u8* pEnt);
@@ -112,27 +116,27 @@ do_change:
 // @decomp va=0x1406861a0 symbol=ConVar_GetString_6861a0 status=cleaned name=sub_1406861a0 subsys=client_entities
 DECOMP_NOINLINE const char* ConVar_GetString_6861a0()
 {
-    if (g_nCvarFlags_CCS & 0x1000u)
+    if (g_nCvarFlags_CCS_141742E58 & 0x1000u)
         return s_szNeverAsString_CCS;
-    const char* s = g_pCvarParent_CCS->m_pszString;
+    const char* s = g_pCvarParent_CCS_141742E68->m_pszString;
     return s ? s : s_szEmptyStr_CCS;
 }
 
 // @decomp va=0x1406861d0 symbol=ConVar_GetString_6861d0 status=cleaned name=sub_1406861d0 subsys=client_entities
 DECOMP_NOINLINE const char* ConVar_GetString_6861d0()
 {
-    if (g_nCvarFlags_CCS & 0x1000u)
+    if (g_nCvarFlags_CCS_141742478 & 0x1000u)
         return s_szNeverAsString_CCS;
-    const char* s = g_pCvarParent_CCS->m_pszString;
+    const char* s = g_pCvarParent_CCS_141742488->m_pszString;
     return s ? s : s_szEmptyStr_CCS;
 }
 
 // @decomp va=0x140686200 symbol=ConVar_GetString_686200 status=cleaned name=sub_140686200 subsys=client_entities
 DECOMP_NOINLINE const char* ConVar_GetString_686200()
 {
-    if (g_nCvarFlags_CCS & 0x1000u)
+    if (g_nCvarFlags_CCS_141840448 & 0x1000u)
         return s_szNeverAsString_CCS;
-    const char* s = g_pCvarParent_CCS->m_pszString;
+    const char* s = g_pCvarParent_CCS_141840458->m_pszString;
     return s ? s : s_szEmptyStr_CCS;
 }
 

@@ -115,7 +115,8 @@ struct C_INIT_CreateFromPlaneCache_PM
 
 typedef u32 (*GetCurrentThreadIdFn_PM)();
 
-extern "C" CGlobalVars_PM* g_pGlobals_PM;
+extern "C" CGlobalVars_PM* g_pServerGlobals_PM_14D4EC368;
+extern "C" CGlobalVars_PM* g_pClientGlobals_PM_14171F448;
 extern "C" void* g_vtable_PhysicsObject_PM[];
 extern "C" Vector g_vecZeroDefault_PM;
 extern "C" IModelPrecache_PM* g_pModelPrecache_PM;
@@ -160,7 +161,7 @@ extern "C" DECOMP_NOINLINE void CMissile_ThinkUpdate(CMissile_PM* self)
 {
     CBaseGrenade_Think_PM(self);
     s32 armTick = self->m_nArmTick;
-    if ((armTick > 0 && g_pGlobals_PM->m_flCurTime >= (f32)armTick * g_pGlobals_PM->m_flTickInterval) ||
+    if ((armTick > 0 && g_pServerGlobals_PM_14D4EC368->m_flCurTime >= (f32)armTick * g_pServerGlobals_PM_14D4EC368->m_flTickInterval) ||
         CMissile_CanDetonate_PM(self))
     {
         if (self->m_bArmed)
@@ -209,7 +210,7 @@ extern "C" DECOMP_NOINLINE void C_INIT_CreateFromPlaneCache_InitializeParams(C_I
 extern "C" DECOMP_NOINLINE void C_CrossbowBolt_CheckExpire(CCrossbowBolt_PM* self)
 {
     s32 tick = self->m_nClientExpireTick;
-    if (tick > 0 && g_pGlobals_PM->m_nTickCount >= tick)
+    if (tick > 0 && g_pClientGlobals_PM_14171F448->m_nTickCount >= tick)
         C_CrossbowBolt_DestroyClient_PM(self);
     C_CrossbowBolt_PostThink_PM(self);
 }
@@ -218,7 +219,7 @@ extern "C" DECOMP_NOINLINE void C_CrossbowBolt_CheckExpire(CCrossbowBolt_PM* sel
 extern "C" DECOMP_NOINLINE void CCrossbowBolt_CheckExpire(CCrossbowBolt_PM* self)
 {
     s32 tick = self->m_nServerExpireTick;
-    if (tick > 0 && g_pGlobals_PM->m_nTickCount >= tick)
+    if (tick > 0 && g_pServerGlobals_PM_14D4EC368->m_nTickCount >= tick)
         UTIL_Remove_PM(self->m_Networkable);
     CCrossbowBolt_PostThink_PM(self);
 }

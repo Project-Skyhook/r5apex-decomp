@@ -55,7 +55,8 @@ struct ModEntry_WEP
 };
 
 extern "C" const char g_szEmpty_WEP[];
-extern "C" const char** g_ModNames_WEP;
+extern "C" const char** g_ClientModNames_164C7C978;
+extern "C" const char** g_ServerModNames_165C4D1B8;
 extern "C" s32 WindowHint_Impl_Cl_WEP(void* pEnt, u32 nMask, f32 f1, f32 f2, f32 f3, void* pA, void* pB, f32 f4, f32 f5, bool bFlag, void* pA2, void* pB2, f32 f90a, f32 f90b, f32 f90c, f32 f2b, void* pOut1, void* pOut2, void* pNull);
 extern "C" s32 WindowHint_Impl_Sv_WEP(void* pEnt, u32 nMask, f32 f1, f32 f2, f32 f3, void* pA, void* pB, f32 f4, f32 f5, bool bFlag, void* pA2, void* pB2, f32 f90a, f32 f90b, f32 f90c, f32 f2b, void* pOut1, void* pOut2, void* pNull);
 extern "C" void NPC_BasePrecache_WEP(void* self);
@@ -113,7 +114,7 @@ extern "C" DECOMP_NOINLINE void CNPC_Pilot_Spawn_14102d140(C_NPC_WEP* self)
 }
 
 template <u32 InfoOff, u32 BitsOff, u32 EntriesOff, u32 CountOff>
-static __forceinline s32 Weapon_PushModNames_Impl_WEP(u8* self, void* vm)
+static __forceinline s32 Weapon_PushModNames_Impl_WEP(u8* self, void* vm, const char**& modNames)
 {
     sq_newarray_WEP(vm, 0);
     u8* info = *(u8**)(self + InfoOff);
@@ -122,7 +123,7 @@ static __forceinline s32 Weapon_PushModNames_Impl_WEP(u8* self, void* vm)
         if (*(u32*)(self + BitsOff) & (1u << i))
         {
             s16 nameIdx = ((ModEntry_WEP*)(info + EntriesOff))[i].m_nNameIdx;
-            sq_pushstring_WEP(vm, g_ModNames_WEP[nameIdx], -1);
+            sq_pushstring_WEP(vm, modNames[nameIdx], -1);
             sq_arrayappend_WEP(vm, -2);
         }
     }
@@ -130,9 +131,9 @@ static __forceinline s32 Weapon_PushModNames_Impl_WEP(u8* self, void* vm)
 }
 
 // @decomp va=0x140a58ac0 symbol=Weapon_PushModNames_Cl_140a58ac0 status=cleaned name=sub_140a58ac0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 Weapon_PushModNames_Cl_140a58ac0(u8* self, void* vm) { return Weapon_PushModNames_Impl_WEP<0x16b8, 0x168c, 0x2438, 0x4538>(self, vm); }
+extern "C" DECOMP_NOINLINE s32 Weapon_PushModNames_Cl_140a58ac0(u8* self, void* vm) { return Weapon_PushModNames_Impl_WEP<0x16b8, 0x168c, 0x2438, 0x4538>(self, vm, g_ClientModNames_164C7C978); }
 // @decomp va=0x14101bb40 symbol=Weapon_PushModNames_Sv_14101bb40 status=cleaned name=sub_14101bb40 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 Weapon_PushModNames_Sv_14101bb40(u8* self, void* vm) { return Weapon_PushModNames_Impl_WEP<0x15a8, 0x157c, 0x2450, 0x4550>(self, vm); }
+extern "C" DECOMP_NOINLINE s32 Weapon_PushModNames_Sv_14101bb40(u8* self, void* vm) { return Weapon_PushModNames_Impl_WEP<0x15a8, 0x157c, 0x2450, 0x4550>(self, vm, g_ServerModNames_165C4D1B8); }
 
 // =========================================================================
 // FP_FAM 00: Target sorting comparator by view-cone dot (2x 432B)
@@ -1187,7 +1188,8 @@ extern "C" s32 Weapon_GetAmmoMax_a5a880_W3(u8* wpn, s32 pool);
 // --- 0x140a49d30 (189B): Recoil pattern step ---
 extern "C" s32 g_nPatternCount_W3;
 extern "C" u8 g_PatternArray_W3[0x10000];
-extern "C" void Pattern_Eval_a49c20_W3(u8* pat, f32 scale, s32 step, u32 flag, f32* outX, f32* outY);
+extern "C" void SampleKick_Client_w3e(u8* pat, f32 scale, s32 step, u32 flag, f32* outX, f32* outY);
+extern "C" void SampleKick_14100D530(u8* pat, f32 scale, s32 step, u32 flag, f32* outX, f32* outY);
 
 // @decomp va=0x140a49d30 symbol=Weapon_StepRecoilPattern_Cl_140a49d30 status=cleaned name=sub_140a49d30 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Weapon_StepRecoilPattern_Cl_140a49d30(u8* self)
@@ -1204,7 +1206,7 @@ extern "C" DECOMP_NOINLINE void Weapon_StepRecoilPattern_Cl_140a49d30(u8* self)
     u8* pat = (patIdx >= 0 && patIdx < g_nPatternCount_W3) ? (g_PatternArray_W3 + s64(patIdx) * 0x124) : nullptr;
     if (pat)
     {
-        Pattern_Eval_a49c20_W3(pat, *(f32*)(self + 0x1b48), *(s8*)(self + 0x2a64), *(u8*)(self + 0x1681), pX, pY);
+        SampleKick_Client_w3e(pat, *(f32*)(self + 0x1b48), *(s8*)(self + 0x2a64), *(u8*)(self + 0x1681), pX, pY);
         *(s8*)(self + 0x2a64) = (s8)((*(s8*)(self + 0x2a64) + 1) % *(s32*)(pat + 0x20));
     }
     else
@@ -1246,7 +1248,7 @@ extern "C" DECOMP_NOINLINE void Weapon_StepRecoilPattern_Sv_14100d650(u8* self)
     u8* pat = (patIdx >= 0 && patIdx < g_nPatternCount_W3) ? (g_PatternArray_W3 + s64(patIdx) * 0x124) : nullptr;
     if (pat)
     {
-        Pattern_Eval_a49c20_W3(pat, *(f32*)(self + 0x1ab8), *(s8*)(self + 0x29d4), *(u8*)(self + 0x1571), pX, pY);
+        SampleKick_14100D530(pat, *(f32*)(self + 0x1ab8), *(s8*)(self + 0x29d4), *(u8*)(self + 0x1571), pX, pY);
         *(s8*)(self + 0x29d4) = (s8)((*(s8*)(self + 0x29d4) + 1) % *(s32*)(pat + 0x20));
     }
     else
@@ -2153,7 +2155,8 @@ struct GlobalMoveState_B7P
     Vector b;
 };
 
-extern "C" GlobalVars_B7P* g_pGlobals_B7P;
+extern "C" GlobalVars_B7P* g_pClientGlobals_B7P_14171F448;
+extern "C" GlobalVars_B7P* g_pServerGlobals_B7P_14D4EC368;
 extern "C" GlobalVars_B7P* g_pConVar_B7P;
 extern "C" void ScriptWarn_B7P(const char* fmt, ...);
 extern "C" void Titan_BaseNotify_B7P(void* self, void* a2, void* a3);
@@ -2232,7 +2235,7 @@ extern "C" DECOMP_NOINLINE bool Weapon_HasChargeFire_140a434e0(const u8* wpn)
 extern "C" DECOMP_NOINLINE bool Weapon_IsChargeReady_140a507a0(const u8* wpn)
 {
     f32 t = *(const f32*)(wpn + 0x165c);
-    return t == -1.0f || t > g_pGlobals_B7P->m_flCurTime;
+    return t == -1.0f || t > g_pClientGlobals_B7P_14171F448->m_flCurTime;
 }
 
 // @decomp va=0x140a507d0 symbol=Weapon_IsFullChargeHeld_140a507d0 status=cleaned name=sub_140a507d0 subsys=weapons_and_combat
@@ -2327,7 +2330,7 @@ static __forceinline bool Target_CompareDistance_Impl_B7P(const Vector** pOrigin
 }
 
 // --- REP[11]: 2x 278B = 556B Weapon_CanRefireBurst ---
-template <u32 Off1ba0, u32 Off1304, u32 Off18a4, u32 Off27e0, u32 Off19f1, u32 Off2a4c, u32 Off1310, u32 Off189c, u32 Off1b87, u32 Off1334, u32 Off1b58, u32 Off1bb0, u32 Off1ba4, u32 Off1e64, u32 Off1670, u32 Off26fc, u32 Off134a, u32 Off13fc>
+template <u32 Off1ba0, u32 Off1304, u32 Off18a4, u32 Off27e0, u32 Off19f1, u32 Off2a4c, u32 Off1310, u32 Off189c, u32 Off1b87, u32 Off1334, u32 Off1b58, u32 Off1bb0, u32 Off1ba4, u32 Off1e64, u32 Off1670, u32 Off26fc, u32 Off134a, u32 Off13fc, GlobalVars_B7P*& globals>
 static __forceinline bool Weapon_CanRefireBurst_Impl_B7P(u8* wpn)
 {
     if (!(*(f32*)(wpn + Off1ba0) > 0.0f))
@@ -2335,7 +2338,7 @@ static __forceinline bool Weapon_CanRefireBurst_Impl_B7P(u8* wpn)
     f32 lastTime = *(f32*)(wpn + Off1304);
     if (lastTime == 0.0f)
         return false;
-    f32 curTime = g_pGlobals_B7P->m_flCurTime;
+    f32 curTime = globals->m_flCurTime;
     s32 burstCnt = *(s32*)(wpn + Off18a4);
     if ((burstCnt > 0 || (*(s32*)(wpn + Off27e0) == 0 && wpn[Off19f1] == 0)) && *(s32*)(wpn + Off2a4c) > 0)
         curTime = *(f32*)(wpn + Off1310);
@@ -2485,10 +2488,10 @@ static __forceinline f32 Weapon_SmoothstepFrac_Impl_B7P(const u8* wpn, f32 curTi
 }
 
 // --- REP[44]: 2x 90B = 180B Weapon_GetNextAttackDelay ---
-template <u32 Off18a4, u32 Off27e0, u32 Off19f1, u32 Off2a4c, u32 Off1310, u32 Off1308, u32 Off130c>
+template <u32 Off18a4, u32 Off27e0, u32 Off19f1, u32 Off2a4c, u32 Off1310, u32 Off1308, u32 Off130c, GlobalVars_B7P*& globals>
 static __forceinline f32 Weapon_GetNextAttackDelay_Impl_B7P(const u8* wpn)
 {
-    f32 curTime = g_pGlobals_B7P->m_flCurTime;
+    f32 curTime = globals->m_flCurTime;
     if ((*(const s32*)(wpn + Off18a4) > 0 || (*(const s32*)(wpn + Off27e0) == 0 && wpn[Off19f1] == 0)) && *(const s32*)(wpn + Off2a4c) > 0)
         curTime = *(const f32*)(wpn + Off1310);
     f32 t1 = *(const f32*)(wpn + Off1308);
@@ -2510,9 +2513,9 @@ static __forceinline f32 Weapon_GetClampedChargeFrac_Impl_B7P(u8* wpn)
 
 // --- REP[48]: 2x 58B = 116B Weapon_GetEffectiveCurTime ---
 template <u32 Off18a4, u32 Off27e0, u32 Off19f1, u32 Off2a4c, u32 Off1310>
-static __forceinline f32 Weapon_GetEffectiveCurTime_Impl_B7P(const u8* wpn)
+static __forceinline f32 Weapon_GetEffectiveCurTime_Impl_B7P(const u8* wpn, GlobalVars_B7P*& globalVars)
 {
-    GlobalVars_B7P* gv = g_pGlobals_B7P;
+    GlobalVars_B7P* gv = globalVars;
     if ((*(const s32*)(wpn + Off18a4) > 0 || (*(const s32*)(wpn + Off27e0) == 0 && wpn[Off19f1] == 0)) && *(const s32*)(wpn + Off2a4c) > 0)
         return *(const f32*)(wpn + Off1310);
     return gv->m_flCurTime;
@@ -2523,7 +2526,7 @@ extern "C" bool Weapon_CanCancel_B7P(void* wpn);
 extern "C" void Weapon_Cancel_B7P(void* wpn, s32 flag);
 
 // --- REP[27]: 2x 154B = 308B Weapon_CheckState ---
-template <u32 SlotOff, u32 FlagOff, u32 StateOff, u32 OwnerStateOff, u32 TimeOff, u32 ActOff>
+template <u32 SlotOff, u32 FlagOff, u32 StateOff, u32 OwnerStateOff, u32 TimeOff, u32 ActOff, GlobalVars_B7P*& globals>
 static __forceinline bool Weapon_CheckState_Impl_B7P(u8* wpn, u8* owner)
 {
     if (!Owner_CheckSlot_B7P(owner, *(s32*)(wpn + SlotOff)))
@@ -2535,7 +2538,7 @@ static __forceinline bool Weapon_CheckState_Impl_B7P(u8* wpn, u8* owner)
     case 2:
     case 4:
     case 11:
-        if (*(s32*)(owner + OwnerStateOff) != 4 && *(f32*)(wpn + TimeOff) > g_pGlobals_B7P->m_flCurTime)
+        if (*(s32*)(owner + OwnerStateOff) != 4 && *(f32*)(wpn + TimeOff) > globals->m_flCurTime)
             return true;
         break;
     }
@@ -2545,9 +2548,9 @@ static __forceinline bool Weapon_CheckState_Impl_B7P(u8* wpn, u8* owner)
 }
 
 // @decomp va=0x140a3e670 symbol=Weapon_GetEffectiveCurTime_Cl_140a3e670 status=cleaned name=sub_140a3e670 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE f32 Weapon_GetEffectiveCurTime_Cl_140a3e670(const u8* wpn) { return Weapon_GetEffectiveCurTime_Impl_B7P<0x18a4, 0x27e0, 0x19f1, 0x2a4c, 0x1310>(wpn); }
+extern "C" DECOMP_NOINLINE f32 Weapon_GetEffectiveCurTime_Cl_140a3e670(const u8* wpn) { return Weapon_GetEffectiveCurTime_Impl_B7P<0x18a4, 0x27e0, 0x19f1, 0x2a4c, 0x1310>(wpn, g_pClientGlobals_B7P_14171F448); }
 // @decomp va=0x1410038b0 symbol=Weapon_GetEffectiveCurTime_Sv_1410038b0 status=cleaned name=sub_1410038b0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE f32 Weapon_GetEffectiveCurTime_Sv_1410038b0(const u8* wpn) { return Weapon_GetEffectiveCurTime_Impl_B7P<0x1814, 0x2750, 0x1961, 0x29bc, 0x1200>(wpn); }
+extern "C" DECOMP_NOINLINE f32 Weapon_GetEffectiveCurTime_Sv_1410038b0(const u8* wpn) { return Weapon_GetEffectiveCurTime_Impl_B7P<0x1814, 0x2750, 0x1961, 0x29bc, 0x1200>(wpn, g_pServerGlobals_B7P_14D4EC368); }
 
 // ============================================================================
 // Batch 8: Zero-Callee-Save & Low-Push FP Entity Functions (/fp:precise)

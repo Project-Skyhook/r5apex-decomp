@@ -3536,7 +3536,8 @@ extern "C" bool Weapon_BuildSettings_B7T(u32 mask, void* file, void* dst, bool i
 extern "C" void Weapon_PostRebuild_B7T(void* wpn);
 extern "C" bool Owner_ContainsWpn_B7T(void* list, void* wpn);
 extern "C" void* Owner_GetSlotWpn_B7T(void* owner, s32 slot);
-extern "C" IModelInfoB7T* g_pModelInfo_B7T;
+extern "C" IModelInfoB7T* g_ClientModelInfo_14D413E20;
+extern "C" IModelInfoB7T* g_ServerModelInfo_14D4EC360;
 extern "C" IMDLCacheB7T* g_pMDLCache_B7T;
 extern "C" bool Proj_BaseSurfaceCheck_B7T(void* self, void* a2, s32 surf);
 
@@ -3913,23 +3914,23 @@ struct IEntCheck2e8Alias_B7T
 };
 
 // --- REP[45]: 2x 88B = 176B Model_LookupStudioHdr ---
-static __forceinline void* Model_LookupStudioHdr_Impl_B7T(s32 idx)
+static __forceinline void* Model_LookupStudioHdr_Impl_B7T(s32 idx, IModelInfoB7T*& info)
 {
     if (idx <= 0)
         return nullptr;
-    void* mdl = g_pModelInfo_B7T->GetModel(idx);
+    void* mdl = info->GetModel(idx);
     if (!mdl)
         return nullptr;
-    u16 h = g_pModelInfo_B7T->GetModelHandle(mdl);
+    u16 h = info->GetModelHandle(mdl);
     if (h == 0xffffu)
         return nullptr;
     return g_pMDLCache_B7T->GetStudioHdr(h, 0);
 }
 
 // @decomp va=0x140a39f00 symbol=Model_LookupStudioHdr_Cl_140a39f00 status=cleaned name=sub_140a39f00 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void* Model_LookupStudioHdr_Cl_140a39f00(s32 idx) { return Model_LookupStudioHdr_Impl_B7T(idx); }
+extern "C" DECOMP_NOINLINE void* Model_LookupStudioHdr_Cl_140a39f00(s32 idx) { return Model_LookupStudioHdr_Impl_B7T(idx, g_ClientModelInfo_14D413E20); }
 // @decomp va=0x140ffd970 symbol=Model_LookupStudioHdr_Sv_140ffd970 status=cleaned name=sub_140ffd970 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void* Model_LookupStudioHdr_Sv_140ffd970(s32 idx) { return Model_LookupStudioHdr_Impl_B7T(idx); }
+extern "C" DECOMP_NOINLINE void* Model_LookupStudioHdr_Sv_140ffd970(s32 idx) { return Model_LookupStudioHdr_Impl_B7T(idx, g_ServerModelInfo_14D4EC360); }
 
 // --- REP[51]: 2x 39B = 78B Projectile_ShouldIgnoreSurface ---
 static __forceinline bool Proj_ShouldIgnoreSurface_Impl_B7T(void* self, void* a2, s32 surf)

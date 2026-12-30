@@ -485,7 +485,8 @@ extern IEngineMgrConcrete    g_EngineMgr;
 extern int                   g_nCommunityCount;
 extern CommunityInfo         g_Communities[];
 extern EngineHostObj*        g_pEngineHostObj;
-extern IMaterialSystemExt*   g_pMaterialSystemExt;
+extern IMaterialSystemExt*   g_pMaterialSystemExt_14D40B330;
+extern IMaterialSystemExt*   g_pMaterialSystemExt_14D40B378;
 extern EngineDescriptorSlot  g_DescriptorTable[];
 extern u64                   g_EventListACount;
 extern EngineEventItem*      g_EventListA[];
@@ -794,7 +795,7 @@ extern "C" DECOMP_NOINLINE void CEngineClient_vfunc_327(void* /*self*/)
 {
     if (g_pEngineHostObj && g_pEngineHostObj->m_pSubObj)
         EngineSubCleanup(g_pEngineHostObj->m_pSubObj);
-    g_pMaterialSystemExt->VFunc1F();
+    g_pMaterialSystemExt_14D40B330->VFunc1F();
 }
 
 // @decomp va=0x1401ff800 symbol=CEngineClient_vfunc_347 status=cleaned name=CEngineClient::vfunc_347 subsys=engine_core
@@ -1061,7 +1062,7 @@ extern "C" DECOMP_NOINLINE float CEngineClient_vfunc_264(void* /*self*/, int wid
     float flVal = g_pAspectConVar->m_flValue;
     if (flVal > 0.0f)
         return flVal;
-    const float* cfg = g_pMaterialSystemExt->GetDisplayConfig();
+    const float* cfg = g_pMaterialSystemExt_14D40B378->GetDisplayConfig();
     if (height != 0)
         return ((float)width / (float)height) * cfg[3];
     return 1.0f;

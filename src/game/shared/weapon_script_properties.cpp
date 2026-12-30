@@ -183,7 +183,6 @@ extern "C" void ScriptLogWarning(const char* fmt, ...);
 extern "C" const char g_ErrBoundedMax[];
 extern "C" const char g_ErrNonNegInt[];
 extern "C" const char g_ErrByteRange[];
-extern "C" const char g_ErrBoundedInt4[];
 
 template<typename T>
 static FORCEINLINE T* KeepPtr(T* p)
@@ -302,7 +301,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetBoundedInt4_1214(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0 || val > 4)
     {
-        ScriptLogWarning(g_ErrBoundedInt4, 4);
+        ScriptLogWarning("Index must be in the range of [0,%d]", 4);
     }
     else
     {
@@ -411,7 +410,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetBoundedListener12C8(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0 || val > 4)
     {
-        ScriptLogWarning(g_ErrBoundedInt4, val, 5);
+        ScriptLogWarning("Invalid index #%d. Must be within [0,%d).", val, 5);
     }
     else
     {

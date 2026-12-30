@@ -88,7 +88,8 @@ struct CTraceResult_SEO
 };                              // sizeof = 0x180
 
 extern "C" IVguiSurface_SEO* g_pVguiSurface_SEO;
-extern "C" CGlobalVars_SEO* g_pGlobals_SEO;
+extern "C" CGlobalVars_SEO* g_pServerGlobals_SEO_14D4EC368;
+extern "C" CGlobalVars_SEO* g_pClientGlobals_SEO_14171F448;
 
 extern "C" void VguiPanel_SetBounds_SEO(void* self, s32 x, s32 y, s32 w, s32 h);
 extern "C" void VguiFrame_PerformLayout_SEO(void* self);
@@ -101,9 +102,14 @@ extern "C" void VguiBase_SetVisible_SEO(CFullscreenViewport_SEO* self, u8 bVisib
 extern "C" void CPortal_PointPush_PushThink_SEO();
 extern "C" void CBaseEntity_SetNextThink_SEO(void* self, f32 flTime, const char* pszContext);
 extern "C" void Script_RaiseError_SEO(const char* fmt, ...);
-extern "C" f32 CombatState_EvalTarget_SEO(void* state, void* target);
-extern "C" void WeaponTrace_Run_SEO(void* pObj, f32 flStart, f32 flEnd, CTraceResult_SEO* pTrace);
-extern "C" void WeaponTrace_OnClear_SEO(void* self, void* a2, s32 a3, void* a4, s32 a5);
+extern "C" f32 Weapon_ComputeClipCount_Client_1409F5F60(void* state, void* target);
+extern "C" f32 TargetingTime_1409F60A0(void* state, void* target);
+extern "C" f32 Weapon_ComputeClipCount_Server_140FB88E0(void* state, void* target);
+extern "C" f32 TargetingTime_140FB8A20(void* state, void* target);
+extern "C" float TraceVertical_1408AF220(void* pObj, f32 flStart, f32 flEnd, CTraceResult_SEO* pTrace);
+extern "C" float TraceVertical_140C427D0(void* pObj, f32 flStart, f32 flEnd, CTraceResult_SEO* pTrace);
+extern "C" void MissileImpact_140A54400(void* self, void* a2, s32 a3, void* a4, s32 a5);
+extern "C" void MissileImpact_141017800(void* self, void* a2, s32 a3, void* a4, s32 a5);
 
 // @decomp va=0x140a6bdd0 symbol=CBackGroundPanel_PerformLayout status=cleaned name=CBaseViewport::CBackGroundPanel::vfunc_139 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CBackGroundPanel_PerformLayout(void* self)
@@ -119,7 +125,7 @@ extern "C" DECOMP_NOINLINE void CBackGroundPanel_PerformLayout(void* self)
 extern "C" DECOMP_NOINLINE void FullscreenViewport_OnThink(CFullscreenViewport_SEO* self)
 {
     IViewportHud_SEO* hud = self->m_pHud;
-    hud->m_uLastThinkTime = *(u32*)&g_pGlobals_SEO->m_flCurTime;
+    hud->m_uLastThinkTime = *(u32*)&g_pClientGlobals_SEO_14171F448->m_flCurTime;
     if (Hud_ShouldUpdate_SEO(hud) && hud->m_nActiveCount != 0)
     {
         Hud_SetActiveA_SEO(hud, 1);
@@ -146,33 +152,35 @@ extern "C" DECOMP_NOINLINE void CPortal_PointPush_Activate(CPortal_PointPush_SEO
     if (self->m_bEnabled)
     {
         self->m_pThinkFunc = (void*)&CPortal_PointPush_PushThink_SEO;
-        CBaseEntity_SetNextThink_SEO(self, g_pGlobals_SEO->m_flCurTime + 0.05f, NULL);
+        CBaseEntity_SetNextThink_SEO(self, g_pServerGlobals_SEO_14D4EC368->m_flCurTime + 0.05f, NULL);
     }
 }
 
 #pragma float_control(precise, on)
+template <float (*Run)(void*, f32, f32, CTraceResult_SEO*), void (*OnClear)(void*, void*, s32, void*, s32)>
 static __forceinline void WeaponTrace_CheckClear_SEO(u8* self, void* a2, s32 a3, void* a4, s32 a5)
 {
     CTraceResult_SEO tr;
     f32 t = *(f32*)(self + 0x18);
-    WeaponTrace_Run_SEO(self + 0x10, t, t + 100.0f, &tr);
+    Run(self + 0x10, t, t + 100.0f, &tr);
     if (tr.m_flFraction == 1.0f)
-        WeaponTrace_OnClear_SEO(self, a2, a3, a4, a5);
+        OnClear(self, a2, a3, a4, a5);
 }
 
 // @decomp va=0x140a546e0 symbol=ClientWeaponTrace_CheckClear status=cleaned name=ClientWeaponTrace_CheckClear subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ClientWeaponTrace_CheckClear(u8* self, void* a2, s32 a3, void* a4, s32 a5)
 {
-    WeaponTrace_CheckClear_SEO(self, a2, a3, a4, a5);
+    WeaponTrace_CheckClear_SEO<TraceVertical_1408AF220, MissileImpact_140A54400>(self, a2, a3, a4, a5);
 }
 
 // @decomp va=0x141017b00 symbol=ServerWeaponTrace_CheckClear status=cleaned name=ServerWeaponTrace_CheckClear subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void ServerWeaponTrace_CheckClear(u8* self, void* a2, s32 a3, void* a4, s32 a5)
 {
-    WeaponTrace_CheckClear_SEO(self, a2, a3, a4, a5);
+    WeaponTrace_CheckClear_SEO<TraceVertical_140C427D0, MissileImpact_141017800>(self, a2, a3, a4, a5);
 }
 #pragma float_control(precise, off)
 
+template <f32 (*Evaluate)(void*, void*)>
 static __forceinline f32 ClientCombatState_Eval_SEO(IClientStateOwner_SEO* ent, void* target, const char* msgNoEnt, const char* msgNotWeapon, const char* msgNoTarget)
 {
     if (!ent)
@@ -191,9 +199,10 @@ static __forceinline f32 ClientCombatState_Eval_SEO(IClientStateOwner_SEO* ent, 
         Script_RaiseError_SEO(msgNoTarget);
         return 1.0f;
     }
-    return CombatState_EvalTarget_SEO(state, target);
+    return Evaluate(state, target);
 }
 
+template <f32 (*Evaluate)(void*, void*)>
 static __forceinline f32 ServerCombatState_Eval_SEO(IServerStateOwner_SEO* ent, void* target, const char* msgNoEnt, const char* msgNotWeapon, const char* msgNoTarget)
 {
     if (!ent)
@@ -212,13 +221,13 @@ static __forceinline f32 ServerCombatState_Eval_SEO(IServerStateOwner_SEO* ent, 
         Script_RaiseError_SEO(msgNoTarget);
         return 1.0f;
     }
-    return CombatState_EvalTarget_SEO(state, target);
+    return Evaluate(state, target);
 }
 
 // @decomp va=0x1409f2e90 symbol=ClientCombatState_EvalA status=cleaned name=ClientCombatState_EvalA subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE f32 ClientCombatState_EvalA(IClientStateOwner_SEO* ent, void* target)
 {
-    return ClientCombatState_Eval_SEO(
+    return ClientCombatState_Eval_SEO<Weapon_ComputeClipCount_Client_1409F5F60>(
         ent,
         target,
         "SmartAmmo_GetTargetMaxLocks: Weapon given is not an entity\n",
@@ -229,7 +238,7 @@ extern "C" DECOMP_NOINLINE f32 ClientCombatState_EvalA(IClientStateOwner_SEO* en
 // @decomp va=0x1409f35d0 symbol=ClientCombatState_EvalB status=cleaned name=ClientCombatState_EvalB subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE f32 ClientCombatState_EvalB(IClientStateOwner_SEO* ent, void* target)
 {
-    return ClientCombatState_Eval_SEO(
+    return ClientCombatState_Eval_SEO<TargetingTime_1409F60A0>(
         ent,
         target,
         "SmartAmmo_GetTargetingTime: Weapon given is not an entity\n",
@@ -240,7 +249,7 @@ extern "C" DECOMP_NOINLINE f32 ClientCombatState_EvalB(IClientStateOwner_SEO* en
 // @decomp va=0x140fb5870 symbol=ServerCombatState_EvalA status=cleaned name=ServerCombatState_EvalA subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE f32 ServerCombatState_EvalA(IServerStateOwner_SEO* ent, void* target)
 {
-    return ServerCombatState_Eval_SEO(
+    return ServerCombatState_Eval_SEO<Weapon_ComputeClipCount_Server_140FB88E0>(
         ent,
         target,
         "SmartAmmo_GetTargetMaxLocks: Weapon given is not an entity\n",
@@ -251,7 +260,7 @@ extern "C" DECOMP_NOINLINE f32 ServerCombatState_EvalA(IServerStateOwner_SEO* en
 // @decomp va=0x140fb5fd0 symbol=ServerCombatState_EvalB status=cleaned name=ServerCombatState_EvalB subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE f32 ServerCombatState_EvalB(IServerStateOwner_SEO* ent, void* target)
 {
-    return ServerCombatState_Eval_SEO(
+    return ServerCombatState_Eval_SEO<TargetingTime_140FB8A20>(
         ent,
         target,
         "SmartAmmo_GetTargetingTime: Weapon given is not an entity\n",

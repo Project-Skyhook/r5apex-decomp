@@ -3082,7 +3082,8 @@ struct Ent5DD_LZ11
 extern "C"
 {
     extern void* g_Vt_736S_0[];
-    extern void* g_Vt_736SB_0[];
+    extern void* g_Vt_736SB_0_141426CB8[];
+    extern void* g_Vt_736SB_0_141401200[];
     void PartSubDtor_72CA20(void* pSub);
     void Free_117FCF0(void* pMem, size_t sz);
 
@@ -3209,7 +3210,7 @@ void* CSimpleEmitter_vfunc0_W8(SimpleEmitter_LZ11* pThis, u32 flags)
     pThis->vtbl = g_Vt_736S_0;
     pThis->m_n14C = 0;
     PartSubDtor_72CA20(reinterpret_cast<u8*>(pThis) + 0x10);
-    pThis->vtbl = g_Vt_736SB_0;
+    pThis->vtbl = g_Vt_736SB_0_141426CB8;
     if (flags & 1)
         Free_117FCF0(pThis, 0x168);
     return pThis;
@@ -3308,7 +3309,7 @@ void* CHLClient_vfunc89_W8()
 void* CMaterialProxyDict_vfunc1_W8(ProxyDict_LZ11* pThis, u32 flags)
 {
     DictDtor_2B00D0(reinterpret_cast<u8*>(pThis) + 8);
-    pThis->vtbl = g_Vt_736SB_0;
+    pThis->vtbl = g_Vt_736SB_0_141401200;
     if (flags & 1)
         Free_117FCF0(pThis, 0x88);
     return pThis;

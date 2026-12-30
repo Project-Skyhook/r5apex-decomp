@@ -348,8 +348,8 @@ extern void HudSetObjMode_w7(const SQObjectW7* pObj, bool bFlag);
 extern void HudDispatchStrInt_w7(const SQObjectW7* pObj, const char* pszStr, s32 val, const void* pVec);
 
 extern s32 g_nHudStageW7;
-extern s32 g_nHudNextSeqW7;
-extern s32 g_nHudCurSeqW7;
+extern s32 g_HudBaseSequence_1656057DC;
+extern s32 g_HudSequence_1656057E0;
 extern u64 g_uHudPendingW7;
 extern u32 g_uHudSeedW7;
 extern u32 g_uHudSaltAW7;
@@ -375,7 +375,7 @@ extern "C" s32 SqHudCommitStage3(SQVMW7* vm)
         Warning_w7("Already called this function.");
     else
     {
-        g_nHudCurSeqW7 = g_nHudNextSeqW7;
+        g_HudSequence_1656057E0 = g_HudBaseSequence_1656057DC;
         g_uHudPendingW7 = 0;
         g_nHudStageW7 = 3;
     }
@@ -407,8 +407,8 @@ extern "C" s32 SqHudCommitStage2(SQVMW7* vm)
         Warning_w7("Already called EndRegisteringFunctions().");
     else
     {
-        s32 seq = g_nHudNextSeqW7;
-        g_nHudCurSeqW7 = seq;
+        s32 seq = g_HudSequence_1656057E0;
+        g_HudBaseSequence_1656057DC = seq;
         g_uHudSeedW7 = ((~static_cast<u32>(seq)) ^ g_uHudSaltAW7) ^ g_uHudSaltBW7;
         g_nHudStageW7 = 2;
     }
@@ -518,7 +518,6 @@ extern "C"
     extern void* g_pHudVGuiH2;
     extern void* g_pHudFallbackH2;
     extern const char g_szHudErrH2[];
-    extern const char g_szHudWarnFmtH2[];
     extern const char g_szEmptyH2[];
 
     void* h2_cast(SQVMH2* vm, SQObjectH2* pObj, void* pTag);
@@ -558,7 +557,7 @@ void Hud_SetMinValW2(SQObjectH2* pObj, float val)
             {
                 vtbl = *reinterpret_cast<void***>(p->m_pPanel);
                 const char* name = reinterpret_cast<const char* (*)(void*)>(vtbl[0xc0 / 8])(p->m_pPanel);
-                h2_warn(g_szHudWarnFmtH2, name);
+                h2_warn("Element %s is not a SliderControl.", name);
             }
             float cur = *reinterpret_cast<float*>(p->m_pPanel + 0x320);
             *reinterpret_cast<float*>(p->m_pPanel + 0x318) = val;
@@ -582,7 +581,7 @@ void Hud_SetMaxValW2(SQObjectH2* pObj, float val)
             {
                 vtbl = *reinterpret_cast<void***>(p->m_pPanel);
                 const char* name = reinterpret_cast<const char* (*)(void*)>(vtbl[0xc0 / 8])(p->m_pPanel);
-                h2_warn(g_szHudWarnFmtH2, name);
+                h2_warn("Element %s is not a SliderControl.", name);
             }
             float cur = *reinterpret_cast<float*>(p->m_pPanel + 0x320);
             *reinterpret_cast<float*>(p->m_pPanel + 0x31c) = val;
@@ -615,7 +614,7 @@ void Hud_SetPanelTextW2(SQObjectH2* pObj, const char* s)
             }
             vtbl = *reinterpret_cast<void***>(p->m_pPanel);
             const char* name = reinterpret_cast<const char* (*)(void*)>(vtbl[0xc0 / 8])(p->m_pPanel);
-            h2_warn(g_szHudWarnFmtH2, name);
+            h2_warn("Element %s is not a SliderControl or DialogListButton.", name);
             return;
         }
     }

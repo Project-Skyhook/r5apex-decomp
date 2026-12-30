@@ -35,8 +35,10 @@ struct ClientListEntry {
 };
 
 extern "C" {
-    extern void (__fastcall* EnterCriticalSection_imp)(void* cs); // 0x1412969c0
-    extern void (__fastcall* LeaveCriticalSection_imp)(void* cs); // 0x1412969b0
+    extern void (__fastcall* AcquireSRWLockExclusive_141296960)(void* lock);
+    extern void (__fastcall* ReleaseSRWLockExclusive_141296968)(void* lock);
+    extern void (__fastcall* EnterCriticalSection_1412969C0)(void* cs);
+    extern void (__fastcall* LeaveCriticalSection_1412969B0)(void* cs);
 
     extern CacheState* g_pSt_14172dab8;    // 0x14172dab8
     extern CacheBucket g_bktA_14d4f3b90;   // 0x14d4f3b90
@@ -45,7 +47,7 @@ extern "C" {
     extern const char g_empty_141324120[]; // 0x141324120
     extern u8 g_csLog_15fa75eb8[];         // 0x15fa75eb8
     extern u8 g_logBuf_15fa82b10[];        // 0x15fa82b10
-    extern u8 g_csClient_14c063640[];             // 0x14c063640
+    extern u8 g_srwClient_14c063640[];             // 0x14c063640
     extern s32 g_clientCount_167105c90;           // 0x167105c90
     extern ClientListEntry* g_clients_167105ca0[];// 0x167105ca0
     extern long long g_maxClient_167105c80;       // 0x167105c80
@@ -57,8 +59,14 @@ extern "C" {
 
 struct CAutoLock {
     void* m_cs;
-    __forceinline CAutoLock(void* cs) : m_cs(cs) { EnterCriticalSection_imp(m_cs); }
-    __forceinline ~CAutoLock() { LeaveCriticalSection_imp(m_cs); }
+    __forceinline CAutoLock(void* cs) : m_cs(cs) { EnterCriticalSection_1412969C0(m_cs); }
+    __forceinline ~CAutoLock() { LeaveCriticalSection_1412969B0(m_cs); }
+};
+
+struct CExclusiveLock {
+    void* m_lock;
+    __forceinline CExclusiveLock(void* cs) : m_lock(cs) { AcquireSRWLockExclusive_141296960(m_lock); }
+    __forceinline ~CExclusiveLock() { ReleaseSRWLockExclusive_141296968(m_lock); }
 };
 
 extern "C" {
@@ -84,7 +92,7 @@ void __fastcall sub_140212a20(StrRef* self) {
 // @decomp va=0x1402013b0 size=126 status=cleaned symbol=CEngineClient_vfunc457
 void __fastcall CEngineClient_vfunc457(void* /*self*/, s32 id) {
     {
-        CAutoLock lock(g_csClient_14c063640);
+        CExclusiveLock lock(g_srwClient_14c063640);
         long long n = g_clientCount_167105c90;
         if (n > 0) {
             long long i = 0;

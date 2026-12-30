@@ -306,6 +306,30 @@ def is_empty_or_trivial_stub(code: bytes) -> bool:
     return False
 
 
+def confirmed_import_jumps(pe, image_base, path, thunks):
+    """Identify FF 25 matches inside seven-byte, REX-prefixed tail jumps."""
+    import capstone
+
+    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    interiors = {}
+    for line in path.read_text(encoding="ascii").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        leaf, site, name = line.split()
+        start = int(leaf, 16) - image_base
+        jump = int(site, 16) - image_base
+        interior = jump + 1
+        if start > jump or interior in interiors or thunks.get(interior) != "__imp_" + name:
+            raise ValueError(f"Invalid import jump evidence {line}")
+        code = pe.get_data(start, jump + 7 - start)
+        decoded = list(decoder.disasm_lite(code, start))
+        if (code[-7:-4] != b"\x48\xff\x25" or not decoded
+                or decoded[-1][:3] != (jump, 7, "jmp")):
+            raise ValueError(f"Expected complete import jump at {site}")
+        interiors[interior] = start
+    return interiors
+
+
 def confirmed_operand_sites(pe, image_base, path):
     """Exclude embedded E8 bytes whose apparent targets lie inside a known leaf."""
     import capstone
@@ -566,6 +590,9 @@ def main():
 
     # Confirmed leaf entries with no ordinary direct CALL or named vtable slot.
     extra_entries = confirmed_leaf_entries(pe, img_base, ROOT / "config/leaf_entries.tsv")
+    interiors = confirmed_import_jumps(pe, img_base, ROOT / "config/import_jumps.tsv", iat_thunks)
+    for interior in interiors:
+        del iat_thunks[interior]
 
     known_starts = (
         set(exports.keys())
@@ -578,6 +605,8 @@ def main():
         | extra_entries
     )
 
+    if known_starts.intersection(interiors):
+        raise ValueError("Unexpected independent entry at an import jump interior")
     starts = sorted(known_starts)
     leaf_funcs: dict[int, dict] = {}
     gap_ranges: list[tuple[int, int]] = []
@@ -623,6 +652,10 @@ def main():
                 "chunks": [(c_rva, c_rva + sz)],
                 "source": "leaf",
             }
+
+    for interior, start in interiors.items():
+        if start not in leaf_funcs or leaf_funcs[start]["end"] < interior + 6:
+            raise ValueError(f"Import jump outside expected leaf {img_base + start:#x}")
 
     print(f"[extract] Recovered {len(leaf_funcs)} leaf/thunk functions from .pdata gaps")
 

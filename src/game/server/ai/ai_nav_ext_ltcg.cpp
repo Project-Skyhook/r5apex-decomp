@@ -26,7 +26,9 @@ struct NPC
     Studio* studio;
     byte pad3[0x178c - 0xfe0];
     int propGun, propGunAlt;
-    byte pad4[0x63f0 - 0x1794];
+    byte pad4[0x59d8 - 0x1794];
+    int pitch, yaw, moveYaw, sprintTilt;
+    byte padPose[0x63f0 - 0x59e8];
     bool initialized;
     byte pad5[0x6758 - 0x63f1];
     int headFocus, chestFocus, offset;
@@ -70,11 +72,21 @@ DECOMP_NOINLINE int LookupPose(NPC*, Studio* studio, const char* name)
 
 FORCEINLINE int Lookup(NPC* npc, const char* name)
 {
-    if (!npc->studio && g_Models_14D4EC360->methods->GetModel(g_Models_14D4EC360, npc->modelIndex))
+    const int index = npc->modelIndex;
+    if (!npc->studio && g_Models_14D4EC360->methods->GetModel(g_Models_14D4EC360, index))
         LockStudio_140B4F170(npc);
     Studio* studio = npc->studio;
     return LookupPose(npc, studio && studio->header ? studio : nullptr, name);
 }
+}
+
+// @decomp va=0x140e8a0e0 symbol=InitPoseParameters_140E8A0E0 status=cleaned name=shared_vfunc_e8a0e0 subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE void InitPoseParameters_140E8A0E0(NPC* npc)
+{
+    npc->pitch = Lookup(npc, "aim_pitch");
+    npc->yaw = Lookup(npc, "aim_yaw");
+    npc->moveYaw = Lookup(npc, "move_yaw");
+    npc->sprintTilt = Lookup(npc, "sprinttilt");
 }
 
 // @decomp va=0x140e82600 symbol=ActorOnNewModel_140E82600 status=cleaned name=ActorOnNewModel subsys=ai_and_nav

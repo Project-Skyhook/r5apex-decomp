@@ -647,6 +647,67 @@ extern "C" DECOMP_NOINLINE int ResumeSoundOnEntityByName_1409B5A80(VM* vm)
     }
     return result;
 }
+
+extern "C" volatile int flags_1655B9648;
+static FORCEINLINE int RunUISoundCommand(VM* vm, const char* function, int action)
+{
+    int count = int(vm->top) - *reinterpret_cast<int*>(vm->pad + 0x54);
+    if (count - 1 != 1)
+    {
+        DevWarning_8ddb70("%s: Wrong number of arguments (wanted %d, got %d.)\n", function, 1, count - 1);
+        return -1;
+    }
+    Value arg;
+    const char* sound;
+    StringArgument(vm, &vm->args[1], &sound, arg);
+    if (!*sound)
+    {
+        DevWarning_8ddb70("%s: Sound name was empty string!\n", function);
+        return -1;
+    }
+    mode_1655B9644 = 2;
+    if (action == 4)
+        flags_1655B9648 = 8;
+    SoundName_14095B480(sound);
+    Dispatch_140956660(action);
+    return 0;
+}
+
+// @decomp va=0x1409b6690 symbol=StopUISoundByName_1409B6690 status=cleaned name=Script::StopUISoundByName subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE int StopUISoundByName_1409B6690(VM* vm)
+{
+    int result = RunUISoundCommand(vm, "StopUISoundByName", 2);
+    if (vm->shared->hasError)
+    {
+        CSquirrelVM_PopPendingError(vm->shared->errorHandler, vm);
+        return -1;
+    }
+    return result;
+}
+
+// @decomp va=0x1409b68f0 symbol=PauseUISoundByName_1409B68F0 status=cleaned name=Script::PauseUISoundByName subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE int PauseUISoundByName_1409B68F0(VM* vm)
+{
+    int result = RunUISoundCommand(vm, "PauseUISoundByName", 3);
+    if (vm->shared->hasError)
+    {
+        CSquirrelVM_PopPendingError(vm->shared->errorHandler, vm);
+        return -1;
+    }
+    return result;
+}
+
+// @decomp va=0x1409b6a20 symbol=ResumeUISoundByName_1409B6A20 status=cleaned name=Script::ResumeUISoundByName subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE int ResumeUISoundByName_1409B6A20(VM* vm)
+{
+    int result = RunUISoundCommand(vm, "ResumeUISoundByName", 4);
+    if (vm->shared->hasError)
+    {
+        CSquirrelVM_PopPendingError(vm->shared->errorHandler, vm);
+        return -1;
+    }
+    return result;
+}
 } // namespace src_m4
 
 // --- Merged from zq2e_hud_enemy.cpp ---

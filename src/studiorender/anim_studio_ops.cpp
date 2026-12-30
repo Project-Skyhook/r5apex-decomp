@@ -301,14 +301,13 @@ extern "C" DECOMP_NOINLINE void TEParticleOnEnt_Dispatch_1407FD9D0(ParticleTE_7f
 
 // =============================================================================
 // 0x1407ee150: Anim_UnlockCollision_1407EE150 (72 B)
-// Releases the thread-local collision recursion count and critical section.
+// Releases the thread-local collision recursion count and shared lock.
 // =============================================================================
 extern "C" void Coll_Fn_1407EE4E0(s32 a, s32 b);
-extern "C" __declspec(dllimport) void LeaveCriticalSection(void* cs);
 extern "C" u8 g_collTlsCount_142302A28[];
-extern "C" u8 g_collLock_142302A20;
+extern "C" SRWLOCK g_collLock_142302A20;
 
-static FORCEINLINE u32 GetAnimTlsSlot_7ee150()
+static FORCEINLINE u32 GetCollisionThreadIndex()
 {
     auto* slots = reinterpret_cast<u64*>(__readgsqword(0x58));
     u64 off = _mm_cvtsi128_si64(_mm_cvtsi64_si128(0x08));
@@ -319,12 +318,29 @@ static FORCEINLINE u32 GetAnimTlsSlot_7ee150()
 extern "C" DECOMP_NOINLINE void Anim_UnlockCollision_1407EE150()
 {
     Coll_Fn_1407EE4E0(0, 0x1ff);
-    u32 slot = GetAnimTlsSlot_7ee150();
+    u32 slot = GetCollisionThreadIndex();
     g_collTlsCount_142302A28[slot] -= 2;
     if (g_collTlsCount_142302A28[slot] == 0)
     {
-        LeaveCriticalSection(&g_collLock_142302A20);
+        ReleaseSRWLockShared(&g_collLock_142302A20);
     }
+}
+
+extern "C" u8 g_spatialDepths_142364ae8[];
+extern "C" SRWLOCK g_spatialLock_142364ae0;
+
+// @decomp va=0x1407eeda0 symbol=Anim_ReleaseCollisionRead_1407EEDA0 status=cleaned subsys=animation
+extern "C" DECOMP_NOINLINE void Anim_ReleaseCollisionRead_1407EEDA0()
+{
+    if ((g_collTlsCount_142302A28[GetCollisionThreadIndex()] -= 2) == 0)
+        ReleaseSRWLockShared(&g_collLock_142302A20);
+}
+
+// @decomp va=0x140b71e50 symbol=Spatial_ReleaseRead_140B71E50 status=cleaned subsys=particles
+extern "C" DECOMP_NOINLINE void Spatial_ReleaseRead_140B71E50()
+{
+    if ((g_spatialDepths_142364ae8[GetCollisionThreadIndex()] -= 2) == 0)
+        ReleaseSRWLockShared(&g_spatialLock_142364ae0);
 }
 } // namespace ag_u0
 

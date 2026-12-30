@@ -1433,7 +1433,15 @@ namespace src_m13 {
 struct AviClip
 {
     bool active;
-    byte pad[55];
+    byte pad[15];
+    void* file;
+    u16 format, channels;
+    u32 samplesPerSecond;
+    u32 bytesPerSecond;
+    u16 blockAlign;
+    u16 bitsPerSample;
+    u16 extraSize;
+    byte reserved[0x38 - 0x2a];
     void *audio;
     byte pad2[20];
     int samples;
@@ -1447,6 +1455,79 @@ struct AviSystem
 };
 
 extern "C" __declspec(dllimport) long AVIStreamWrite(void *, long, long, void *, long, unsigned long, long *, long *);
+
+struct StreamInfo
+{
+    u32 type;
+    byte reserved[16];
+    u32 scale, rate;
+    byte timing[16];
+    u32 quality;
+    u32 sampleSize;
+    byte tail[88];
+};
+static_assert(sizeof(StreamInfo) == 0x8c, "Stream information layout");
+extern "C" __declspec(dllimport) long AVIFileCreateStreamA(void*, void**, StreamInfo*);
+extern "C" __declspec(dllimport) long AVIStreamSetFormat(void*, long, void*, long);
+
+static FORCEINLINE void FormatError(long result)
+{
+    const char *message = "unknown avi result code";
+    switch (result)
+    {
+    case long(0x80040154): message = "REGDB_E_CLASSNOTREG: file type not recognised"; break;
+    case long(0x80044065): message = "AVIERR_UNSUPPORTED: compression is not supported for this type of data"; break;
+    case long(0x80044066): message = "AVIERR_BADFORMAT: corrupt file or unrecognized format"; break;
+    case long(0x80044067): message = "AVIERR_MEMORY: insufficient memory"; break;
+    case long(0x8004406d): message = "AVIERR_FILEREAD: disk error while reading file"; break;
+    case long(0x8004406f): message = "AVIERR_FILEOPEN: disk error while opening file"; break;
+    case long(0x80044072): message = "AVIERR_READONLY: file is read-only"; break;
+    case long(0x80044071): message = "AVIERR_NOCOMPRESSOR: a suitable compressor could not be found"; break;
+    case long(0x80044068): message = "AVIERR_INTERNAL: internal error"; break;
+    case long(0x80044069): message = "AVIERR_BADFLAGS"; break;
+    case long(0x8004406a): message = "AVIERR_BADPARAM"; break;
+    case long(0x8004406b): message = "AVIERR_BADSIZE"; break;
+    case long(0x8004406c): message = "AVIERR_BADHANDLE"; break;
+    case long(0x8004406e): message = "AVIERR_FILEWRITE: disk error while writing file"; break;
+    case long(0x80044070): message = "AVIERR_COMPRESSOR"; break;
+    case long(0x80044073): message = "AVIERR_READONLY"; break;
+    case long(0x80044074): message = "AVIERR_BUFFERTOOSMALL"; break;
+    case long(0x80044075): message = "AVIERR_CANTCOMPRESS"; break;
+    case long(0x800440c6): message = "AVIERR_USERABORT"; break;
+    case long(0x800440c7): message = "AVIERR_ERROR"; break;
+    case long(0x0): message = "AVIERR_OK"; break;
+    }
+    char error[512];
+    unsigned length = unsigned(strlen(message));
+    if (length + 1 > sizeof(error))
+        length = sizeof(error) - 1;
+    strncpy(error, message, length);
+    error[length] = 0;
+}
+
+// @decomp va=0x1402a9fb0 symbol=CAvi_CreateAudioStream_1402A9FB0 status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE void CAvi_CreateAudioStream_1402A9FB0(AviClip* clip)
+{
+    StreamInfo info = {};
+    info.type = 0x73647561;
+    info.scale = clip->blockAlign;
+    info.rate = clip->samplesPerSecond * clip->blockAlign;
+    info.quality = ~0u;
+    info.sampleSize = clip->blockAlign;
+    long result = AVIFileCreateStreamA(clip->file, &clip->audio, &info);
+    if (result)
+    {
+        clip->active = false;
+        FormatError(result);
+        return;
+    }
+    result = AVIStreamSetFormat(clip->audio, 0, &clip->format, 18);
+    if (result)
+    {
+        clip->active = false;
+        FormatError(result);
+    }
+}
 
 // @decomp va=0x1402abf80 symbol=CAvi_AppendMovieSound_1402ABF80 status=cleaned name=CAvi::AppendMovieSound subsys=engine_core
 extern "C" DECOMP_NOINLINE void CAvi_AppendMovieSound_1402ABF80(AviSystem *self, u16 index, void *data, size_t size)
@@ -1463,37 +1544,7 @@ extern "C" DECOMP_NOINLINE void CAvi_AppendMovieSound_1402ABF80(AviSystem *self,
     if (result)
     {
         clip.active = false;
-        const char *message = "unknown avi result code";
-        switch (result)
-        {
-        case long(0x80040154): message = "REGDB_E_CLASSNOTREG: file type not recognised"; break;
-        case long(0x80044065): message = "AVIERR_UNSUPPORTED: compression is not supported for this type of data"; break;
-        case long(0x80044066): message = "AVIERR_BADFORMAT: corrupt file or unrecognized format"; break;
-        case long(0x80044067): message = "AVIERR_MEMORY: insufficient memory"; break;
-        case long(0x8004406d): message = "AVIERR_FILEREAD: disk error while reading file"; break;
-        case long(0x8004406f): message = "AVIERR_FILEOPEN: disk error while opening file"; break;
-        case long(0x80044072): message = "AVIERR_READONLY: file is read-only"; break;
-        case long(0x80044071): message = "AVIERR_NOCOMPRESSOR: a suitable compressor could not be found"; break;
-        case long(0x80044068): message = "AVIERR_INTERNAL: internal error"; break;
-        case long(0x80044069): message = "AVIERR_BADFLAGS"; break;
-        case long(0x8004406a): message = "AVIERR_BADPARAM"; break;
-        case long(0x8004406b): message = "AVIERR_BADSIZE"; break;
-        case long(0x8004406c): message = "AVIERR_BADHANDLE"; break;
-        case long(0x8004406e): message = "AVIERR_FILEWRITE: disk error while writing file"; break;
-        case long(0x80044070): message = "AVIERR_COMPRESSOR"; break;
-        case long(0x80044073): message = "AVIERR_READONLY"; break;
-        case long(0x80044074): message = "AVIERR_BUFFERTOOSMALL"; break;
-        case long(0x80044075): message = "AVIERR_CANTCOMPRESS"; break;
-        case long(0x800440c6): message = "AVIERR_USERABORT"; break;
-        case long(0x800440c7): message = "AVIERR_ERROR"; break;
-        case long(0x0): message = "AVIERR_OK"; break;
-        }
-        char error[512];
-        unsigned length = unsigned(strlen(message));
-        if (length + 1 > sizeof(error))
-            length = sizeof(error) - 1;
-        strncpy(error, message, length);
-        error[length] = 0;
+        FormatError(result);
     }
     else
         clip.samples += samples;

@@ -51,6 +51,7 @@ struct SentinelHolder
 
 extern "C" void* PoolAlloc_140A8CD80(void* heap, s32 size);
 extern "C" SentinelHolder* g_pSentinel_14172C018;
+extern "C" SentinelHolder* g_pSentinel_1417242E8;
 extern "C" u8 g_ItemType_14172C118[];
 
 struct ChunkLink
@@ -59,15 +60,14 @@ struct ChunkLink
     ChunkBody* m_pBody;
 };
 
-// @decomp va=0x140f65bf0 symbol=ChunkNode_Alloc_140F65BF0 status=cleaned name=ChunkNode_Alloc subsys=particles
-extern "C" DECOMP_NOINLINE ChunkBody* ChunkNode_Alloc_140F65BF0(
+static FORCEINLINE ChunkBody* AllocateChunk(SentinelHolder*& sentinel,
     ChunkListOwner* ownerA,
     ChunkListOwner* ownerB,
     void* p00,
     void* p10,
     ChunkStat* stat,
     ChunkPoolCtx* poolCtx,
-    s32 /*unused*/,
+    s32 unused,
     s32 count)
 {
     const __m128i owner = _mm_cvtsi64_si128(reinterpret_cast<s64>(ownerA));
@@ -95,7 +95,7 @@ extern "C" DECOMP_NOINLINE ChunkBody* ChunkNode_Alloc_140F65BF0(
         linkA->m_pNext = static_cast<ChunkLink*>(ownerA->m_pHead);
         ownerA->m_pHead = linkA;
     }
-    if (ownerB && ownerB->m_pTag != g_pSentinel_14172C018->m_pSentinel)
+    if (ownerB && ownerB->m_pTag != sentinel->m_pSentinel)
     {
         linkB->m_pNext = static_cast<ChunkLink*>(ownerB->m_pHead);
         ownerB->m_pHead = linkB;
@@ -109,4 +109,32 @@ extern "C" DECOMP_NOINLINE ChunkBody* ChunkNode_Alloc_140F65BF0(
         item->m_nActive = 1;
     }
     return body;
+}
+
+// @decomp va=0x140f65bf0 symbol=ChunkNode_Alloc_140F65BF0 status=cleaned name=ChunkNode_Alloc subsys=particles
+extern "C" DECOMP_NOINLINE ChunkBody* ChunkNode_Alloc_140F65BF0(
+    ChunkListOwner* ownerA,
+    ChunkListOwner* ownerB,
+    void* p00,
+    void* p10,
+    ChunkStat* stat,
+    ChunkPoolCtx* poolCtx,
+    s32 unused,
+    s32 count)
+{
+    return AllocateChunk(g_pSentinel_14172C018, ownerA, ownerB, p00, p10, stat, poolCtx, unused, count);
+}
+
+// @decomp va=0x140a8d1a0 symbol=ChunkNode_Alloc_140A8D1A0 status=cleaned name=ChunkNode_Alloc subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE ChunkBody* ChunkNode_Alloc_140A8D1A0(
+    ChunkListOwner* ownerA,
+    ChunkListOwner* ownerB,
+    void* p00,
+    void* p10,
+    ChunkStat* stat,
+    ChunkPoolCtx* poolCtx,
+    s32 unused,
+    s32 count)
+{
+    return AllocateChunk(g_pSentinel_1417242E8, ownerA, ownerB, p00, p10, stat, poolCtx, unused, count);
 }

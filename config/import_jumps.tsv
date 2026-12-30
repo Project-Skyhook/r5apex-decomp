@@ -1,0 +1,23 @@
+# LeafStart	JumpVA	Import
+0x1401d7230	0x1401d7234	KERNEL32.dll!LeaveCriticalSection
+0x1401d7260	0x1401d7264	KERNEL32.dll!EnterCriticalSection
+0x1401e2f90	0x1401e2f9d	KERNEL32.dll!CloseHandle
+0x14024a0b0	0x14024a0c6	KERNEL32.dll!GetProcAddress
+0x140336780	0x14033678e	ADVAPI32.dll!RegCloseKey
+0x14038c230	0x14038c238	KERNEL32.dll!FreeLibrary
+0x1403a1420	0x1403a143e	USER32.dll!SetCursor
+0x1403a1420	0x1403a1447	USER32.dll!SetCursor
+0x1403a1450	0x1403a1467	USER32.dll!SetCursor
+0x1403a1450	0x1403a1470	USER32.dll!SetCursor
+0x14043c940	0x14043c972	KERNEL32.dll!VirtualFree
+0x140442140	0x140442161	KERNEL32.dll!GetProcAddress
+0x14044b850	0x14044b850	ole32.dll!CoUninitialize
+0x1405126a0	0x1405126a3	KERNEL32.dll!GetLogicalDriveStringsA
+0x140512a20	0x140512a20	KERNEL32.dll!GetCommandLineA
+0x140518270	0x14051829a	USER32.dll!SetCursor
+0x140520150	0x140520152	USER32.dll!GetKeyboardLayout
+0x1407eeda0	0x1407eedc8	KERNEL32.dll!ReleaseSRWLockShared
+0x14091d200	0x14091d200	KERNEL32.dll!InitializeCriticalSectionEx
+0x14095b7f0	0x14095b84d	mileswin64.dll!MilesQueueUpdateEventVolume
+0x14095b860	0x14095b8c0	mileswin64.dll!MilesQueueEventSignal
+0x140b71e50	0x140b71e78	KERNEL32.dll!ReleaseSRWLockShared

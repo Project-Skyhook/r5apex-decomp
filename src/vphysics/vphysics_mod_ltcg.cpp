@@ -474,7 +474,8 @@ struct Facet
 };
 struct Vertex
 {
-    byte pad[0x10];
+    Vertex* next;
+    byte pad[8];
     void* point;
     Set* neighbors;
     int visit;
@@ -565,6 +566,20 @@ extern "C" DECOMP_NOINLINE void PrintExtremeIds_14056C4F0(void* fp, Facet* list,
                 qh_fprintf(fp, "%d\n", index);
         FreeTemp(points);
     }
+}
+
+extern "C" Vertex* g_VertexList_14D411510;
+extern "C" void qh_point_add(Set*, void*, void*);
+
+// @decomp va=0x140583380 symbol=qh_pointvertex status=cleaned name=qh_pointvertex subsys=physics
+extern "C" DECOMP_NOINLINE Set* qh_pointvertex()
+{
+    int total = SetSize_1405845C0(qh_other_14D4115F0) + qh_num_points;
+    Set* points = SetTemp_140584640(total);
+    SetZero_1405848F0(points, 0, total);
+    for (Vertex* vertex = g_VertexList_14D411510; vertex && vertex->next; vertex = vertex->next)
+        qh_point_add(points, vertex->point, vertex);
+    return points;
 }
 } // namespace src_m4
 

@@ -83,6 +83,60 @@ extern "C" DECOMP_NOINLINE void PurgeAndDeleteTree_14070D540()
 {
     FreeTree_1422D3B30<false>();
 }
+
+namespace
+{
+struct KeyValuesPool
+{
+    struct Methods
+    {
+        void* reserved[2];
+        void (*Free)(KeyValuesPool*, void*);
+    }* methods;
+};
+extern "C" KeyValuesPool g_KeyValuesPool_141F105C0;
+extern "C" void DestroyKeyValues_140473210(void*);
+extern "C" void PurgeTree_14070D6C0();
+}
+
+// @decomp va=0x1406e15b0 symbol=ClearKeyValuesTree_1406E15B0 status=cleaned name=ClearKeyValuesTree subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClearKeyValuesTree_1406E15B0()
+{
+    constexpr s32 invalid = -1;
+    s32 i = g_Tree_1422D3B30.m_Root;
+    while (TreeLinks_140711E40(nullptr, i)->m_Left != invalid)
+        i = TreeLinks_140711E40(nullptr, i)->m_Left;
+
+    while (i != invalid)
+    {
+        void* settings = *reinterpret_cast<void**>(g_Tree_1422D3B30.m_pElements[i].m_pad + 8);
+        if (settings)
+        {
+            DestroyKeyValues_140473210(settings);
+            g_KeyValuesPool_141F105C0.methods->Free(&g_KeyValuesPool_141F105C0, settings);
+        }
+        if (TreeLinks_140711E40(nullptr, i)->m_Right != invalid)
+        {
+            i = TreeLinks_140711E40(nullptr, i)->m_Right;
+            while (TreeLinks_140711E40(nullptr, i)->m_Left != invalid)
+                i = TreeLinks_140711E40(nullptr, i)->m_Left;
+        }
+        else
+        {
+            s32 parent = TreeLinks_140711E40(nullptr, i)->m_Parent;
+            while (TreeLinks_140711E40(nullptr, TreeLinks_140711E40(nullptr, i)->m_Parent)->m_Right == i)
+            {
+                i = parent;
+                if (parent == invalid)
+                    break;
+                parent = TreeLinks_140711E40(nullptr, i)->m_Parent;
+            }
+            i = parent;
+        }
+    }
+    PurgeAndDeleteTree_14070D540();
+    PurgeTree_14070D6C0();
+}
 } // namespace ag_u0
 
 // --- Merged from c_client_ops_ltcg_ga_10.cpp ---

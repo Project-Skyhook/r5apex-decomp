@@ -1311,4 +1311,17 @@ extern "C" __declspec(noinline) const char* GetLobbyType_14082D400()
     default: return "";
     }
 }
+
+// @decomp va=0x140860f40 symbol=GetFovScale_140860F40 status=cleaned name=GetFovScale subsys=client_entities
+extern "C" DECOMP_NOINLINE float GetFovScale_140860F40()
+{
+    if (EngineQuery(0x6a0))
+        return 1.0f;
+    if (g_FovOverride_14D4D96E4 > 0)
+        return 1.0f;
+    static ConVarRef scale("cl_fovScale");
+    float value = scale.variable->number;
+    float lower = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(value), _mm_set_ss(1.0f)));
+    return _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(lower), _mm_set_ss(1.7f)));
+}
 } // namespace src_u3

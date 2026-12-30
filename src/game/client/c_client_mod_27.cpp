@@ -676,6 +676,26 @@ extern "C" int Hud_Apply_140986150(void* self, VM* vm)
     Apply_140986330(self, a, b, c, d, x, y, mode);
     return 0;
 }
+
+extern "C" void ApplyPair_140986540(void*, int, float, float, int);
+
+// @decomp va=0x140986400 symbol=Hud_ApplyPair_140986400 status=cleaned name=HudWidget::ScriptApplyPair subsys=hud_and_rui
+extern "C" int Hud_ApplyPair_140986400(void* self, VM* vm)
+{
+    int index;
+    float x, y;
+    int mode = 0;
+    Read(vm->args[1], index);
+    Read(vm->args[2], x);
+    Read(vm->args[3], y);
+    if (int(vm->top) - *reinterpret_cast<int*>(vm->pad + 0x54) >= 5)
+    {
+        Read(vm->args[4], mode);
+        Pop(vm);
+    }
+    ApplyPair_140986540(self, index, x, y, mode);
+    return 0;
+}
 } // namespace src_m4
 
 // --- Merged from zqui_hud_bindings.cpp ---

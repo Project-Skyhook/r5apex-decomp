@@ -11,6 +11,7 @@ import verify_match as vm
 from auto_perm import store_orders
 from audit_relocs import _literal_bytes
 from check_data_refs import reference_address
+from extract_functions import confirmed_import_jumps
 from find_easy_unmatched import repeated_windows
 from find_emitted_matches import candidates
 from find_src_clones import instruction_bag
@@ -19,6 +20,20 @@ from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_import_jump_boundaries(self):
+        class Image:
+            def get_data(self, start, size):
+                return bytes.fromhex("90 48 ff 25 00 00 00 00")[:size]
+
+        self.path.write_text("1000 1001 Release\n")
+        check = lambda names: confirmed_import_jumps(Image(), 0x1000, self.path, names)
+        self.assertEqual(check({2: "__imp_Release"}), {2: 0})
+        with self.assertRaises(ValueError):
+            check({2: "__imp_Other"})
+        self.path.write_text("1000 1000 Release\n")
+        with self.assertRaises(ValueError):
+            check({1: "__imp_Release"})
+
     def test_inline_block_ranking(self):
         self.assertEqual(coverage([(8, 16), (0, 12), (2, 4), (20, 25)]), 21)
         self.assertEqual(coverage([]), 0)

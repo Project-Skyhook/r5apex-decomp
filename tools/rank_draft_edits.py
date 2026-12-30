@@ -1,0 +1,126 @@
+"""Rank compiled drafts by insertion/deletion distance for manual comparison.
+
+This is a search index only. A zero distance still requires recompilation,
+exact verification, and relocation and data checks before promotion.
+"""
+import argparse
+import collections
+import json
+from pathlib import Path
+import struct
+
+import pefile
+
+import verify_match as vm
+from wip_dashboard import draft_object
+
+
+def edit_cost(target, code, reloc_mask):
+    """Byte insertions plus deletions from a bit-parallel longest common subsequence."""
+    if len(code) != len(reloc_mask):
+        raise ValueError("Wrong relocation mask length")
+    positions = collections.defaultdict(int)
+    for i, value in enumerate(target):
+        positions[value] |= 1 << i
+    # Each set bit marks an increase in the current LCS row. Relocation
+    # slots can align to any byte but must still consume one position.
+    all_bits = (1 << len(target)) - 1
+    row = 0
+    for value, reloc in zip(code, reloc_mask):
+        choices = row | (all_bits if reloc else positions[value])
+        row = choices & ~(choices - ((row << 1) | 1))
+    return len(target) + len(code) - 2 * row.bit_count()
+
+
+def scan(build, report, image, claimed, args):
+    work = build / "wip"
+    rows = {int(d["va"], 16): d for d in report["candidates"]
+            if args.min_size <= d["target_size"] <= args.max_size
+            and d["match_pct"] <= args.max_pct
+            and (not args.subsystem or d["subsystem"] in args.subsystem)
+            and int(d["va"], 16) not in claimed}
+    paths = (work.rglob("*.cpp") if args.all_variants else
+             sorted({work / d["file"] for d in rows.values()}))
+    best = {}
+    scanned = skipped = 0
+    image_base = image.OPTIONAL_HEADER.ImageBase
+    seen = set()
+    for cpp in paths:
+        try:
+            version = cpp.stat().st_mtime_ns
+            _, _, ltcg, directives = vm.parse_directives(cpp)
+            selected = [(int(d["va"], 16), d["symbol"]) for d in directives
+                        if int(d["va"], 16) in rows]
+            if not selected:
+                continue
+            rel = cpp.relative_to(work).as_posix()
+            obj = draft_object(build, cpp, rel, report.get("incremental", False))
+            if obj.stat().st_mtime_ns < version:
+                skipped += 1
+                continue
+            if ltcg:
+                dll, link_map = obj.with_suffix(".ltcg.dll"), obj.with_suffix(".ltcg.map")
+                if min(dll.stat().st_mtime_ns, link_map.stat().st_mtime_ns) < version:
+                    skipped += 1
+                    continue
+                syms = vm.parse_ltcg_dll(dll, link_map, directives)
+            else:
+                syms = vm.parse_coff_obj(obj)
+            if cpp.stat().st_mtime_ns != version:
+                skipped += 1
+                continue
+        except (OSError, ValueError, KeyError, IndexError, pefile.PEFormatError, struct.error):
+            # A concurrent draft refresh can temporarily leave an incomplete object.
+            skipped += 1
+            continue
+        for va, sym in selected:
+            if sym not in syms:
+                continue
+            d = rows[va]
+            size = d["target_size"]
+            body = syms[sym]
+            code, mask = body["bytes"], body["reloc_mask"]
+            if abs(len(code) - size) > args.max_edits:
+                continue
+            key = (va, code, bytes(mask))
+            if key in seen:
+                continue
+            seen.add(key)
+            target = image.get_data(va - image_base, size)
+            cost = edit_cost(target, code, mask)
+            scanned += 1
+            if cost > args.max_edits or (va in best and best[va]["edits"] <= cost):
+                continue
+            best[va] = dict(va=hex(va), size=size, edits=cost, delta=len(code)-size,
+                            subsystem=d["subsystem"], symbol=sym, file=rel,
+                            best_report_pct=d["match_pct"])
+    print(f"Compared {scanned} distinct bodies, skipped {skipped} unavailable units")
+    return sorted(best.values(), key=lambda d: ((1 + d["edits"]) / d["size"], d["va"]))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--min-size", type=int, default=200)
+    ap.add_argument("--max-size", type=int, default=10000)
+    ap.add_argument("--max-edits", type=int, default=80)
+    ap.add_argument("--max-pct", type=float, default=100.0,
+                    help="Filter by the best strict percentage in the draft report")
+    ap.add_argument("--subsystem", action="append", help="Restrict to a named subsystem (repeatable)")
+    ap.add_argument("--all-variants", action="store_true", help="Include alternate cached sources for each draft address")
+    ap.add_argument("--json", type=Path)
+    args = ap.parse_args()
+    cfg = vm.load_config()
+    build = vm.ROOT / cfg["paths"]["build_dir"]
+    src = vm.ROOT / cfg["paths"]["src_dir"]
+    report = json.loads((build / "wip_report.json").read_text(encoding="utf-8"))
+    with pefile.PE(str(vm.ROOT / cfg["binary_path"]), fast_load=True) as image:
+        ranked = scan(build, report, image, vm.collect_live_src_symbols(src), args)
+    for d in ranked[:20]:
+        print(f"{d['va']} {d['size']:5} B {d['edits']:3} edits {d['delta']:+4} B "
+              f"{d['subsystem']:<20} {d['file']}")
+    if args.json:
+        args.json.write_text(json.dumps(ranked, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

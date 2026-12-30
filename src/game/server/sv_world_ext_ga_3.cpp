@@ -2,6 +2,7 @@
 // @decomp-remove-flags /GT
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/script_registration.h"
 #include <intrin.h>
 #include <stdlib.h>
 #include <string.h>
@@ -1086,63 +1087,36 @@ FORCEINLINE void Pop(SQVM* v)
 }
 
 
-struct Args
+using Args = ScriptRegistration::ParamVec;
+
+struct Entry : ScriptRegistration::StaticBinding
 {
-    int* data;
-    s64 capacity;
-    s64 grow;
-    int count;
-};
-struct Entry
-{
-    const char* name;
-    const char* native;
-    const char* help;
-    const char* returnType;
-    const char* params;
-    byte flags;
-    byte optional;
-    int paramCount;
-    void* signature;
-    int code;
-    int type;
-    Args args;
-    void (*callback)();
-    ~Entry();
+    Entry()
+    {
+        m_b28 = 1;
+        m_nReturnType = 33;
+    }
 };
 
 extern "C" void Init_1401E9980(Args*, s64, s64);
-extern "C" void Reserve_140317430(Args*, s64);
-extern "C" void Grow_1401E9C50(Args*, s64);
-extern "C" void Register_141058EA0(ScriptVM*, Entry*, void*, bool, bool);
 
 struct DynamicEntry : Entry
 {
     FORCEINLINE DynamicEntry()
     {
-        Init_1401E9980(&args, 0, 0);
-        args.count = 0;
-        native = nullptr;
-        help = nullptr;
-        returnType = nullptr;
-        params = nullptr;
-        flags = 1;
-        optional = false;
-        type = 33;
-        signature = nullptr;
-        code = 0;
+        Init_1401E9980(&m_ParamVec, 0, 0);
+        m_ParamVec.m_Size = 0;
+        m_pszFunction = nullptr;
+        m_pszDescription = nullptr;
+        m_pszReturnType = nullptr;
+        m_pszArgTypes = nullptr;
+        m_b28 = 1;
+        m_bIsStatic = false;
+        m_nReturnType = 33;
+        m_pParamTypes = nullptr;
+        m_nParamCount = 0;
     }
 };
-
-FORCEINLINE void Add(Args& args, int type)
-{
-    int index = args.count;
-    s64 growth = s64(index + 1) - args.capacity;
-    if (growth > 0)
-        Grow_1401E9C50(&args, growth);
-    ++args.count;
-    args.data[index] = type;
-}
 
 extern "C" void Callback_140C7C9B0();
 extern "C" void Callback_140C7C9F0();
@@ -1206,243 +1180,243 @@ extern "C" DECOMP_NOINLINE void RegisterNetworkVariables_140C19BB0(ScriptVM* scr
     SQ_NewSlot_141064250(v, -3);
     Pop(v);
     {
-        static Entry e = { nullptr, nullptr, nullptr, nullptr, nullptr, 1, 0, 0, nullptr, 0, 33, { nullptr, 0, 0, 0 }, nullptr };
-        e.flags = 0;
-        e.help = "Registers a named networked variable.";
-        e.returnType = "void";
-        e.paramCount = 0;
-        e.params = "string name, int SNDC_category, int SNVT_type, var defaultValue = 0, float rangemin = 0, float rangemax = 0";
-        e.name = "RegisterNetworkedVariable";
-        e.native = "Script_RegisterNetworkedVariable";
-        e.callback = Callback_140C7C9B0;
+        static Entry e;
+        e.m_b28 = 0;
+        e.m_pszDescription = "Registers a named networked variable.";
+        e.m_pszReturnType = "void";
+        e.m_nFlags = 0;
+        e.m_pszArgTypes = "string name, int SNDC_category, int SNVT_type, var defaultValue = 0, float rangemin = 0, float rangemax = 0";
+        e.m_pszScriptName = "RegisterNetworkedVariable";
+        e.m_pszFunction = "Script_RegisterNetworkedVariable";
+        e.m_pAdapter = (void*)&Callback_140C7C9B0;
         Register_141058EA0(script, &e, nullptr, true, false);
     }
     {
-        static Entry e = { nullptr, nullptr, nullptr, nullptr, nullptr, 1, 0, 0, nullptr, 0, 33, { nullptr, 0, 0, 0 }, nullptr };
-        e.flags = 0;
-        e.help = "Gets the internal index used to reference a scripted network variable. For use with FX_PATTACH_SCRIPT_NETWORK_VAR.";
-        e.returnType = "int";
-        e.paramCount = 0;
-        e.params = "string name";
-        e.name = "GetNetworkedVariableIndex";
-        e.native = "Script_GetNetworkedVariableIndex";
-        e.callback = Callback_140C7C9F0;
+        static Entry e;
+        e.m_b28 = 0;
+        e.m_pszDescription = "Gets the internal index used to reference a scripted network variable. For use with FX_PATTACH_SCRIPT_NETWORK_VAR.";
+        e.m_pszReturnType = "int";
+        e.m_nFlags = 0;
+        e.m_pszArgTypes = "string name";
+        e.m_pszScriptName = "GetNetworkedVariableIndex";
+        e.m_pszFunction = "Script_GetNetworkedVariableIndex";
+        e.m_pAdapter = (void*)&Callback_140C7C9F0;
         Register_141058EA0(script, &e, nullptr, true, false);
     }
     {
-        static Entry e = { nullptr, nullptr, nullptr, nullptr, nullptr, 1, 0, 0, nullptr, 0, 33, { nullptr, 0, 0, 0 }, nullptr };
-        e.args.count = 0;
-        e.help = "Sets a global bool network variable (see RegisterNetworkedVariable)";
-        e.name = "SetGlobalNetBool";
-        e.native = "Script_SetGlobalNetBool";
-        e.signature = nullptr;
-        e.code = 0;
-        e.optional = false;
-        e.returnType = nullptr;
-        e.params = nullptr;
-        e.paramCount = 0;
-        e.type = 0;
-        e.args.grow = 1;
-        Reserve_140317430(&e.args, 2);
-        Add(e.args, 34);
-        Add(e.args, 6);
-        e.callback = Callback_140C8A1A0;
+        static Entry e;
+        e.m_ParamVec.m_Size = 0;
+        e.m_pszDescription = "Sets a global bool network variable (see RegisterNetworkedVariable)";
+        e.m_pszScriptName = "SetGlobalNetBool";
+        e.m_pszFunction = "Script_SetGlobalNetBool";
+        e.m_pParamTypes = nullptr;
+        e.m_nParamCount = 0;
+        e.m_bIsStatic = false;
+        e.m_pszReturnType = nullptr;
+        e.m_pszArgTypes = nullptr;
+        e.m_nFlags = 0;
+        e.m_nReturnType = 0;
+        e.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        EnsureCapacity_140317430(&e.m_ParamVec, 2);
+        e.m_ParamVec.AddParameter(34);
+        e.m_ParamVec.AddParameter(6);
+        e.m_pAdapter = (void*)&Callback_140C8A1A0;
         Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
-        e.args.count = 0;
-        e.help = "Sets a global int network variable (see RegisterNetworkedVariable)";
-        e.name = "SetGlobalNetInt";
-        e.native = "Script_SetGlobalNetInt";
-        e.signature = nullptr;
-        e.code = 0;
-        e.optional = false;
-        e.returnType = nullptr;
-        e.params = nullptr;
-        e.paramCount = 0;
-        e.type = 0;
-        e.args.grow = 1;
-        Reserve_140317430(&e.args, 2);
-        Add(e.args, 34);
-        Add(e.args, 5);
-        e.callback = Callback_140C8A100;
+        e.m_ParamVec.m_Size = 0;
+        e.m_pszDescription = "Sets a global int network variable (see RegisterNetworkedVariable)";
+        e.m_pszScriptName = "SetGlobalNetInt";
+        e.m_pszFunction = "Script_SetGlobalNetInt";
+        e.m_pParamTypes = nullptr;
+        e.m_nParamCount = 0;
+        e.m_bIsStatic = false;
+        e.m_pszReturnType = nullptr;
+        e.m_pszArgTypes = nullptr;
+        e.m_nFlags = 0;
+        e.m_nReturnType = 0;
+        e.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        EnsureCapacity_140317430(&e.m_ParamVec, 2);
+        e.m_ParamVec.AddParameter(34);
+        e.m_ParamVec.AddParameter(5);
+        e.m_pAdapter = (void*)&Callback_140C8A100;
         Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
-        e.args.count = 0;
-        e.help = "Sets a global float network variable (see RegisterNetworkedVariable)";
-        e.name = "SetGlobalNetFloat";
-        e.native = "Script_SetGlobalNetFloat";
-        e.signature = nullptr;
-        e.code = 0;
-        e.optional = false;
-        e.returnType = nullptr;
-        e.params = nullptr;
-        e.paramCount = 0;
-        e.type = 0;
-        e.args.grow = 1;
-        Reserve_140317430(&e.args, 2);
-        Add(e.args, 34);
-        Add(e.args, 1);
-        e.callback = Callback_140C8A060;
+        e.m_ParamVec.m_Size = 0;
+        e.m_pszDescription = "Sets a global float network variable (see RegisterNetworkedVariable)";
+        e.m_pszScriptName = "SetGlobalNetFloat";
+        e.m_pszFunction = "Script_SetGlobalNetFloat";
+        e.m_pParamTypes = nullptr;
+        e.m_nParamCount = 0;
+        e.m_bIsStatic = false;
+        e.m_pszReturnType = nullptr;
+        e.m_pszArgTypes = nullptr;
+        e.m_nFlags = 0;
+        e.m_nReturnType = 0;
+        e.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        EnsureCapacity_140317430(&e.m_ParamVec, 2);
+        e.m_ParamVec.AddParameter(34);
+        e.m_ParamVec.AddParameter(1);
+        e.m_pAdapter = (void*)&Callback_140C8A060;
         Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
-        e.args.count = 0;
-        e.help = "Sets a global float network variable gradually over time from its current value to the specified new value (see RegisterNetworkedVariable)";
-        e.name = "SetGlobalNetFloatOverTime";
-        e.native = "Script_SetGlobalNetFloatOverTime";
-        e.signature = nullptr;
-        e.code = 0;
-        e.optional = false;
-        e.returnType = nullptr;
-        e.params = nullptr;
-        e.paramCount = 0;
-        e.type = 0;
-        e.args.grow = 1;
-        Reserve_140317430(&e.args, 3);
-        Add(e.args, 34);
-        Add(e.args, 1);
-        Add(e.args, 1);
-        e.callback = Callback_140C89FA0;
+        e.m_ParamVec.m_Size = 0;
+        e.m_pszDescription = "Sets a global float network variable gradually over time from its current value to the specified new value (see RegisterNetworkedVariable)";
+        e.m_pszScriptName = "SetGlobalNetFloatOverTime";
+        e.m_pszFunction = "Script_SetGlobalNetFloatOverTime";
+        e.m_pParamTypes = nullptr;
+        e.m_nParamCount = 0;
+        e.m_bIsStatic = false;
+        e.m_pszReturnType = nullptr;
+        e.m_pszArgTypes = nullptr;
+        e.m_nFlags = 0;
+        e.m_nReturnType = 0;
+        e.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        EnsureCapacity_140317430(&e.m_ParamVec, 3);
+        e.m_ParamVec.AddParameter(34);
+        e.m_ParamVec.AddParameter(1);
+        e.m_ParamVec.AddParameter(1);
+        e.m_pAdapter = (void*)&Callback_140C89FA0;
         Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
-        e.args.count = 0;
-        e.help = "Sets a global time (float) network variable (see RegisterNetworkedVariable)";
-        e.name = "SetGlobalNetTime";
-        e.native = "Script_SetGlobalNetTime";
-        e.signature = nullptr;
-        e.code = 0;
-        e.optional = false;
-        e.returnType = nullptr;
-        e.params = nullptr;
-        e.paramCount = 0;
-        e.type = 0;
-        e.args.grow = 1;
-        Reserve_140317430(&e.args, 2);
-        Add(e.args, 34);
-        Add(e.args, 1);
-        e.callback = Callback_140C89F30;
+        e.m_ParamVec.m_Size = 0;
+        e.m_pszDescription = "Sets a global time (float) network variable (see RegisterNetworkedVariable)";
+        e.m_pszScriptName = "SetGlobalNetTime";
+        e.m_pszFunction = "Script_SetGlobalNetTime";
+        e.m_pParamTypes = nullptr;
+        e.m_nParamCount = 0;
+        e.m_bIsStatic = false;
+        e.m_pszReturnType = nullptr;
+        e.m_pszArgTypes = nullptr;
+        e.m_nFlags = 0;
+        e.m_nReturnType = 0;
+        e.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        EnsureCapacity_140317430(&e.m_ParamVec, 2);
+        e.m_ParamVec.AddParameter(34);
+        e.m_ParamVec.AddParameter(1);
+        e.m_pAdapter = (void*)&Callback_140C89F30;
         Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
-        e.args.count = 0;
-        e.help = "Sets a global entity network variable (see RegisterNetworkedVariable)";
-        e.name = "SetGlobalNetEnt";
-        e.native = "Script_SetGlobalNetEnt";
-        e.signature = nullptr;
-        e.code = 0;
-        e.optional = false;
-        e.returnType = nullptr;
-        e.params = nullptr;
-        e.paramCount = 0;
-        e.type = 0;
-        e.args.grow = 1;
-        Reserve_140317430(&e.args, 2);
-        Add(e.args, 34);
-        Add(e.args, 13);
-        e.callback = Callback_140C89E80;
+        e.m_ParamVec.m_Size = 0;
+        e.m_pszDescription = "Sets a global entity network variable (see RegisterNetworkedVariable)";
+        e.m_pszScriptName = "SetGlobalNetEnt";
+        e.m_pszFunction = "Script_SetGlobalNetEnt";
+        e.m_pParamTypes = nullptr;
+        e.m_nParamCount = 0;
+        e.m_bIsStatic = false;
+        e.m_pszReturnType = nullptr;
+        e.m_pszArgTypes = nullptr;
+        e.m_nFlags = 0;
+        e.m_nReturnType = 0;
+        e.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        EnsureCapacity_140317430(&e.m_ParamVec, 2);
+        e.m_ParamVec.AddParameter(34);
+        e.m_ParamVec.AddParameter(13);
+        e.m_pAdapter = (void*)&Callback_140C89E80;
         Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
-        e.args.count = 0;
-        e.help = "Gets a global bool network variable (see RegisterNetworkedVariable)";
-        e.name = "GetGlobalNetBool";
-        e.native = "Script_GetGlobalNetBool";
-        e.signature = nullptr;
-        e.code = 0;
-        e.optional = false;
-        e.returnType = nullptr;
-        e.params = nullptr;
-        e.paramCount = 0;
-        e.type = 6;
-        e.args.grow = 1;
-        Reserve_140317430(&e.args, 1);
-        Add(e.args, 34);
-        e.callback = Callback_140C89E20;
+        e.m_ParamVec.m_Size = 0;
+        e.m_pszDescription = "Gets a global bool network variable (see RegisterNetworkedVariable)";
+        e.m_pszScriptName = "GetGlobalNetBool";
+        e.m_pszFunction = "Script_GetGlobalNetBool";
+        e.m_pParamTypes = nullptr;
+        e.m_nParamCount = 0;
+        e.m_bIsStatic = false;
+        e.m_pszReturnType = nullptr;
+        e.m_pszArgTypes = nullptr;
+        e.m_nFlags = 0;
+        e.m_nReturnType = 6;
+        e.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        EnsureCapacity_140317430(&e.m_ParamVec, 1);
+        e.m_ParamVec.AddParameter(34);
+        e.m_pAdapter = (void*)&Callback_140C89E20;
         Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
-        e.args.count = 0;
-        e.help = "Gets an global int network variable (see RegisterNetworkedVariable)";
-        e.name = "GetGlobalNetInt";
-        e.native = "Script_GetGlobalNetInt";
-        e.signature = nullptr;
-        e.code = 0;
-        e.optional = false;
-        e.returnType = nullptr;
-        e.params = nullptr;
-        e.paramCount = 0;
-        e.type = 5;
-        e.args.grow = 1;
-        Reserve_140317430(&e.args, 1);
-        Add(e.args, 34);
-        e.callback = Callback_140C89D40;
+        e.m_ParamVec.m_Size = 0;
+        e.m_pszDescription = "Gets an global int network variable (see RegisterNetworkedVariable)";
+        e.m_pszScriptName = "GetGlobalNetInt";
+        e.m_pszFunction = "Script_GetGlobalNetInt";
+        e.m_pParamTypes = nullptr;
+        e.m_nParamCount = 0;
+        e.m_bIsStatic = false;
+        e.m_pszReturnType = nullptr;
+        e.m_pszArgTypes = nullptr;
+        e.m_nFlags = 0;
+        e.m_nReturnType = 5;
+        e.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        EnsureCapacity_140317430(&e.m_ParamVec, 1);
+        e.m_ParamVec.AddParameter(34);
+        e.m_pAdapter = (void*)&Callback_140C89D40;
         Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
-        e.args.count = 0;
-        e.help = "Gets a global float network variable (see RegisterNetworkedVariable)";
-        e.name = "GetGlobalNetFloat";
-        e.native = "Script_GetGlobalNetFloat";
-        e.signature = nullptr;
-        e.code = 0;
-        e.optional = false;
-        e.returnType = nullptr;
-        e.params = nullptr;
-        e.paramCount = 0;
-        e.type = 1;
-        e.args.grow = 1;
-        Reserve_140317430(&e.args, 1);
-        Add(e.args, 34);
-        e.callback = Callback_140C89C60;
+        e.m_ParamVec.m_Size = 0;
+        e.m_pszDescription = "Gets a global float network variable (see RegisterNetworkedVariable)";
+        e.m_pszScriptName = "GetGlobalNetFloat";
+        e.m_pszFunction = "Script_GetGlobalNetFloat";
+        e.m_pParamTypes = nullptr;
+        e.m_nParamCount = 0;
+        e.m_bIsStatic = false;
+        e.m_pszReturnType = nullptr;
+        e.m_pszArgTypes = nullptr;
+        e.m_nFlags = 0;
+        e.m_nReturnType = 1;
+        e.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        EnsureCapacity_140317430(&e.m_ParamVec, 1);
+        e.m_ParamVec.AddParameter(34);
+        e.m_pAdapter = (void*)&Callback_140C89C60;
         Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
-        e.args.count = 0;
-        e.help = "Gets a global time (float) network variable (see RegisterNetworkedVariable)";
-        e.name = "GetGlobalNetTime";
-        e.native = "Script_GetGlobalNetTime";
-        e.signature = nullptr;
-        e.code = 0;
-        e.optional = false;
-        e.returnType = nullptr;
-        e.params = nullptr;
-        e.paramCount = 0;
-        e.type = 1;
-        e.args.grow = 1;
-        Reserve_140317430(&e.args, 1);
-        Add(e.args, 34);
-        e.callback = Callback_140C89BC0;
+        e.m_ParamVec.m_Size = 0;
+        e.m_pszDescription = "Gets a global time (float) network variable (see RegisterNetworkedVariable)";
+        e.m_pszScriptName = "GetGlobalNetTime";
+        e.m_pszFunction = "Script_GetGlobalNetTime";
+        e.m_pParamTypes = nullptr;
+        e.m_nParamCount = 0;
+        e.m_bIsStatic = false;
+        e.m_pszReturnType = nullptr;
+        e.m_pszArgTypes = nullptr;
+        e.m_nFlags = 0;
+        e.m_nReturnType = 1;
+        e.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        EnsureCapacity_140317430(&e.m_ParamVec, 1);
+        e.m_ParamVec.AddParameter(34);
+        e.m_pAdapter = (void*)&Callback_140C89BC0;
         Register_141058EA0(script, &e, nullptr, false, false);
     }
     {
         static DynamicEntry e;
-        e.args.count = 0;
-        e.help = "Gets a global entity network variable (see RegisterNetworkedVariable)";
-        e.name = "GetGlobalNetEnt";
-        e.native = "Script_GetGlobalNetEnt";
-        e.signature = nullptr;
-        e.code = 0;
-        e.optional = false;
-        e.returnType = nullptr;
-        e.params = nullptr;
-        e.paramCount = 0;
-        e.type = 13;
-        e.args.grow = 1;
-        Reserve_140317430(&e.args, 1);
-        Add(e.args, 34);
-        e.callback = Callback_140C89B60;
+        e.m_ParamVec.m_Size = 0;
+        e.m_pszDescription = "Gets a global entity network variable (see RegisterNetworkedVariable)";
+        e.m_pszScriptName = "GetGlobalNetEnt";
+        e.m_pszFunction = "Script_GetGlobalNetEnt";
+        e.m_pParamTypes = nullptr;
+        e.m_nParamCount = 0;
+        e.m_bIsStatic = false;
+        e.m_pszReturnType = nullptr;
+        e.m_pszArgTypes = nullptr;
+        e.m_nFlags = 0;
+        e.m_nReturnType = 13;
+        e.m_ParamVec.m_Memory.m_nGrowSize = 1;
+        EnsureCapacity_140317430(&e.m_ParamVec, 1);
+        e.m_ParamVec.AddParameter(34);
+        e.m_pAdapter = (void*)&Callback_140C89B60;
         Register_141058EA0(script, &e, nullptr, false, false);
     }
 }

@@ -28,6 +28,7 @@ INLINE_REGISTRATIONS = {
     0x140B71370: 2,
     0x140871830: 1,
     0x140834FE0: 50,
+    0x140C19BB0: 13,
 }
 
 # The registration routines construct distinct local statics. Their exit
@@ -123,6 +124,7 @@ def static_bindings(va, body):
         0x140871830: ("Entry@ClientScript@@A",),
         0x140834FE0: ("Entry@ClientScript@@A", "RuntimeEntry@GameRulesScript@src_u2@@A",
                       "InlineEntry@GameRulesScript@src_u2@@A"),
+        0x140C19BB0: ("Entry@NetworkVariables@src_u5@@A", "DynamicEntry@NetworkVariables@src_u5@@A"),
     }.get(va, (plain,))
     for lock, local, cleanup in initializers:
         candidates = ["?" + local + "4U" + kind for kind in types]

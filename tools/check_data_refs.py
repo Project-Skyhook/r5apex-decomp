@@ -162,8 +162,10 @@ def conflicting_base(bases, name, address, code, off):
 
 
 def is_local_label(name):
-    # Switch tables can contain several entries pointing to one default case.
-    return name.startswith(("$LN", "$base$"))
+    # Switch tables may also point to a named C++ label. MSVC appends
+    # a decimal discriminator. Its address must still be inside this body.
+    return (name.startswith(("$LN", "$base$")) or
+            re.fullmatch(r"\$[A-Za-z_]\w*\$[0-9]+", name, re.ASCII) is not None)
 
 
 def local_label_target(va, relocation):

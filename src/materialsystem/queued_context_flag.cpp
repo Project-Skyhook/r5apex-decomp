@@ -1,41 +1,18 @@
-#include "tier0/platform.h"
-#include <intrin.h>
+#include "materialsystem/render_command_buffer.h"
 #include <cstring>
 
 namespace
 {
-struct CommandBuffer
-{
-    void* reserved;
-    u8* data;
-    u32 writeOffset;
-};
+using namespace RenderCommands;
 
-using Playback = void (*)(CommandBuffer*);
-
-extern "C"
-{
-CommandBuffer* __fastcall Reserve_1403DE660(Playback, u32 bytes, u32 alignmentMask);
-void __fastcall Commit_1403DF1B0(u32 bytes);
-void __fastcall Play_1403CB500(CommandBuffer*);
-void __fastcall Exec_1403D0628();
-}
-
-template<class Command>
-static __forceinline Command* Reserve(Playback playback)
-{
-    u32 size;
-    _addcarry_u32(0, sizeof(Command), 0, &size);
-    CommandBuffer* buffer = Reserve_1403DE660(playback, size, alignof(Command) - 1);
-    u64 address;
-    _addcarry_u64(0, buffer->writeOffset, reinterpret_cast<u64>(buffer->data), &address);
-    return reinterpret_cast<Command*>(address);
-}
+extern "C" void Play_1403CB500(CommandBuffer*);
+extern "C" void Exec_1403D0628();
 
 static __forceinline void ClearSlot(void* command, size_t offset)
 {
     std::memset(static_cast<u8*>(command) + offset, 0, sizeof(u64));
 }
+
 struct CmdSetFlag
 {
     void (*execute)();

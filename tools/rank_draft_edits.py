@@ -7,6 +7,7 @@ import argparse
 import collections
 from contextlib import suppress
 import hashlib
+import heapq
 from importlib.metadata import version
 import json
 from pathlib import Path
@@ -105,7 +106,8 @@ def scan(build, report, image, claimed, args, *, cache_dir=None):
             and int(d["va"], 16) not in claimed}
     paths = (work.rglob("*.cpp") if args.all_variants else
              sorted({work / d["file"] for d in rows.values()}))
-    best = {}
+    best = collections.defaultdict(list)
+    per_address = getattr(args, "per_address", 1)
     scanned = skipped = 0
     image_base = image.OPTIONAL_HEADER.ImageBase
     parser_version = ltcg_cache_version() if cache_dir is not None else None
@@ -157,13 +159,24 @@ def scan(build, report, image, claimed, args, *, cache_dir=None):
             target = image.get_data(va - image_base, size)
             cost = edit_cost(target, code, mask)
             scanned += 1
-            if cost > args.max_edits or (va in best and best[va]["edits"] <= cost):
+            if cost > args.max_edits:
                 continue
-            best[va] = dict(va=hex(va), size=size, edits=cost, delta=len(code)-size,
-                            subsystem=d["subsystem"], symbol=sym, file=rel,
-                            best_report_pct=d["match_pct"])
+            variants = best[va]
+            if len(variants) == per_address and cost >= -variants[0][0]:
+                continue
+            row = dict(va=hex(va), size=size, edits=cost, delta=len(code)-size,
+                       subsystem=d["subsystem"], symbol=sym, file=rel,
+                       best_report_pct=d["match_pct"])
+            # Keep the worst candidate at the root, preferring earlier sources on ties.
+            entry = (-cost, -scanned, row)
+            if len(variants) == per_address:
+                heapq.heapreplace(variants, entry)
+            else:
+                heapq.heappush(variants, entry)
     print(f"Compared {scanned} distinct bodies, skipped {skipped} unavailable units")
-    return sorted(best.values(), key=lambda d: ((1 + d["edits"]) / d["size"], d["va"]))
+    ranked = (entry for variants in best.values() for entry in variants)
+    return [row for _, _, row in sorted(
+        ranked, key=lambda entry: ((1 - entry[0]) / entry[2]["size"], entry[2]["va"], -entry[1]))]
 
 
 def main():
@@ -175,8 +188,14 @@ def main():
                     help="Filter by the best strict percentage in the draft report")
     ap.add_argument("--subsystem", action="append", help="Restrict to a named subsystem (repeatable)")
     ap.add_argument("--all-variants", action="store_true", help="Include alternate cached sources for each draft address")
+    ap.add_argument("--per-address", type=int, default=1, metavar="K",
+                    help="Keep up to K distinct variants per address (default 1; K > 1 requires --all-variants)")
     ap.add_argument("--json", type=Path)
     args = ap.parse_args()
+    if args.per_address < 1:
+        ap.error("--per-address must be positive")
+    if args.per_address > 1 and not args.all_variants:
+        ap.error("--per-address greater than 1 requires --all-variants")
     cfg = vm.load_config()
     build = vm.ROOT / cfg["paths"]["build_dir"]
     src = vm.ROOT / cfg["paths"]["src_dir"]

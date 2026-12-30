@@ -1,3 +1,6 @@
+#include "mathlib/atan2_turns.h"
+extern "C" int ParseWideInt_1411ADD54(const wchar_t*);
+extern "C" int ParseInt_1411ADD80(const char*);
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -106,42 +109,11 @@ extern "C" DECOMP_NOINLINE u16 AllocateSpatialNode_1402EE960(Tree* tree)
 }
 } // namespace src_u1
 
-// --- Merged from nt1_atan2_turns_large.cpp ---
-namespace src_u2 {
-// Source Engine networksystem: Atan2Turns implementation.
-
-namespace
-{
-extern "C" const __m128 g_Sign_141312B70;
-extern "C" const __m128 g_Quarter_141312C50;
-extern "C" const __m128 g_Eighth_1415BD340;
-extern "C" const __m128d C15_1415BDE20, C13_1415BD6C0, C11_1415BDE90, C9_1415BD890;
-extern "C" const __m128d C7_1415BDEA0, C5_1415BD8A0, C3_1415BDEC0, C1_1415BD8D0;
-}
-
 // @decomp va=0x1402fe780 symbol=Atan2Turns_1402FE780 status=cleaned name=Atan2Turns subsys=network
 extern "C" DECOMP_NOINLINE __m128 Atan2Turns_1402FE780(const float* input)
 {
-    __m128 y = _mm_loadu_ps(input);
-    __m128 x = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_castps_si128(y), 0x4e));
-    __m128 signY = _mm_and_ps(g_Sign_141312B70, y);
-    __m128 sign = _mm_xor_ps(_mm_and_ps(g_Sign_141312B70, x), signY);
-    x = _mm_xor_ps(sign, x);
-    __m128d t = _mm_cvtps_pd(_mm_div_ps(_mm_sub_ps(y, x), _mm_add_ps(x, y)));
-    __m128d t2 = _mm_mul_pd(t, t);
-    __m128d t4 = _mm_mul_pd(t2, t2);
-    __m128d t8 = _mm_mul_pd(t4, t4);
-    __m128d a = _mm_add_pd(_mm_mul_pd(C15_1415BDE20, t2), C13_1415BD6C0);
-    __m128d b = _mm_add_pd(_mm_mul_pd(C11_1415BDE90, t2), C9_1415BD890);
-    __m128d c = _mm_add_pd(_mm_mul_pd(C7_1415BDEA0, t2), C5_1415BD8A0);
-    __m128d d = _mm_add_pd(_mm_mul_pd(C3_1415BDEC0, t2), C1_1415BD8D0);
-    __m128d hi = _mm_add_pd(_mm_mul_pd(a, t4), b);
-    __m128d lo = _mm_add_pd(_mm_mul_pd(c, t4), d);
-    __m128d value = _mm_mul_pd(_mm_add_pd(_mm_mul_pd(hi, t8), lo), t);
-    __m128 angle = _mm_sub_ps(_mm_cvtpd_ps(value), g_Eighth_1415BD340);
-    return _mm_add_ps(_mm_xor_ps(angle, sign), _mm_xor_ps(g_Quarter_141312C50, signY));
+    return MathLib::Atan2Turns(input);
 }
-} // namespace src_u2
 
 // --- Merged from nt1_child_model_list_large.cpp ---
 namespace src_u3 {
@@ -195,7 +167,7 @@ struct ModelCache
 
 extern "C" void InsertModels_140226BF0(ChildCache*, int, int);
 extern "C" ModelCache* g_ModelCache_14D40B328;
-extern "C" int g_BadModelIndexCount;
+extern "C" int g_BadModelIndexCount_1696A9E78;
 }
 
 // @decomp va=0x14033da20 symbol=InitializeChildModelList_14033DA20 status=cleaned name=InitializeChildModelList subsys=network
@@ -227,8 +199,8 @@ extern "C" DECOMP_NOINLINE Model* GetChildModel_14033DAC0(ModelList* list, int i
 
     if (i < 0 || i >= list->cache.count)
     {
-        if (g_BadModelIndexCount < 5)
-            ++g_BadModelIndexCount;
+        if (g_BadModelIndexCount_1696A9E78 < 5)
+            ++g_BadModelIndexCount_1696A9E78;
         return list->fallback;
     }
 
@@ -416,7 +388,7 @@ struct KeyValue
     signed char type;
 };
 
-extern "C" const char g_EmptyString[];
+extern "C" const char g_EmptyString_141324120[];
 extern "C" const char* GetString_140474AE0(void*, const char*, const char*);
 extern "C" KeyValue* FindKey_1404744E0(void*, const char*, bool);
 }
@@ -425,7 +397,7 @@ extern "C" KeyValue* FindKey_1404744E0(void*, const char*, bool);
 extern "C" DECOMP_NOINLINE const char* GetClientPartySub_140308240(const void* object)
 {
     const auto* client = static_cast<const ClientPartyInfo*>(object);
-    const char* sub = GetString_140474AE0(client->userInfo, "match_partySub", g_EmptyString);
+    const char* sub = GetString_140474AE0(client->userInfo, "match_partySub", g_EmptyString_141324120);
     const auto* key = FindKey_1404744E0(client->userInfo, "match_partySize", false);
     if (key)
     {
@@ -433,16 +405,16 @@ extern "C" DECOMP_NOINLINE const char* GetClientPartySub_140308240(const void* o
         switch (key->type)
         {
         case 1:
-            count = atoi(key->text);
+            count = ParseInt_1411ADD80(key->text);
             break;
         case 3:
             count = static_cast<int>(key->value.real);
             break;
         case 5:
-            count = _wtoi(key->wideText);
+            count = ParseWideInt_1411ADD54(key->wideText);
             break;
         case 7:
-            return g_EmptyString;
+            return g_EmptyString_141324120;
         default:
             count = key->value.integer;
             break;
@@ -451,7 +423,7 @@ extern "C" DECOMP_NOINLINE const char* GetClientPartySub_140308240(const void* o
         if (count && sub && count > 1)
             return sub;
     }
-    return g_EmptyString;
+    return g_EmptyString_141324120;
 }
 } // namespace src_u6
 
@@ -742,7 +714,7 @@ struct KeyValue
     byte type;
 };
 
-extern "C" const char g_EmptyString[];
+extern "C" const char g_EmptyString_141324120[];
 extern "C" const char* GetString_140474AE0(void*, const char*, const char*);
 extern "C" KeyValue* FindKey_1404744E0(void*, const char*, bool);
 }
@@ -751,14 +723,14 @@ extern "C" KeyValue* FindKey_1404744E0(void*, const char*, bool);
 extern "C" DECOMP_NOINLINE const char* GetClientUserInfoValue_140302F20(const ClientUserInfo* client, const char* key)
 {
     if (!client->values || !key || !*key)
-        return g_EmptyString;
+        return g_EmptyString_141324120;
 
-    const char* value = GetString_140474AE0(client->values, key, g_EmptyString);
+    const char* value = GetString_140474AE0(client->values, key, g_EmptyString_141324120);
     if (!*value)
     {
         const auto* entry = FindKey_1404744E0(client->values, key, false);
         if ((!entry || !entry->type) && !client->isFake && !client->isLocal)
-            return g_EmptyString;
+            return g_EmptyString_141324120;
     }
     return value;
 }
@@ -1071,9 +1043,9 @@ struct UserInfoEntry
     bool hasValue;
 };
 
-extern "C" Client g_Clients[];
-extern "C" const char g_PartySizeKey[];
-extern "C" const char g_EmptyString[];
+extern "C" Client g_Clients_16073AE00[];
+extern "C" const char g_PartySizeKey_141328BB0[];
+extern "C" const char g_EmptyString_141324120[];
 extern "C" const char* GetString_140474AE0(void*, const char*, const char*);
 extern "C" UserInfoEntry* FindKey_1404744E0(void*, const char*, bool);
 extern "C" const char* GetClientPartySub_140308240(const void*);
@@ -1086,20 +1058,20 @@ extern "C" DECOMP_NOINLINE bool IsClientInParty_1403158A0(void*, int slot)
     const auto info = [&]()
     {
         return *reinterpret_cast<void* const*>(
-            reinterpret_cast<const byte*>(&g_Clients->userInfo) + offset);
+            reinterpret_cast<const byte*>(&g_Clients_16073AE00->userInfo) + offset);
     };
 
     const char* text;
-    if (info() && *g_PartySizeKey)
+    if (info() && *g_PartySizeKey_141328BB0)
     {
-        text = g_EmptyString;
-        const char* setting = GetString_140474AE0(info(), g_PartySizeKey, text);
+        text = g_EmptyString_141324120;
+        const char* setting = GetString_140474AE0(info(), g_PartySizeKey_141328BB0, text);
         if (!*setting)
         {
-            const auto* key = FindKey_1404744E0(info(), g_PartySizeKey, false);
+            const auto* key = FindKey_1404744E0(info(), g_PartySizeKey_141328BB0, false);
             if ((key && key->hasValue) ||
-                *reinterpret_cast<const bool*>(reinterpret_cast<const byte*>(&g_Clients->isFake) + offset) ||
-                *reinterpret_cast<const bool*>(reinterpret_cast<const byte*>(&g_Clients->isLocal) + offset))
+                *reinterpret_cast<const bool*>(reinterpret_cast<const byte*>(&g_Clients_16073AE00->isFake) + offset) ||
+                *reinterpret_cast<const bool*>(reinterpret_cast<const byte*>(&g_Clients_16073AE00->isLocal) + offset))
                 text = setting;
         }
         else
@@ -1109,11 +1081,11 @@ extern "C" DECOMP_NOINLINE bool IsClientInParty_1403158A0(void*, int slot)
     }
     else
     {
-        text = g_EmptyString;
+        text = g_EmptyString_141324120;
     }
 
-    const int partySize = atoi(text);
-    return *GetClientPartySub_140308240(g_Clients->partyInfo + offset) && partySize > 1;
+    const int partySize = ParseInt_1411ADD80(text);
+    return *GetClientPartySub_140308240(g_Clients_16073AE00->partyInfo + offset) && partySize > 1;
 }
 } // namespace src_u15
 
@@ -1392,7 +1364,7 @@ struct PartyClient
 #pragma pack(pop)
 
 extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
-extern "C" void Party_UpdatePartyPlaylist(const char*);
+extern "C" void UpdatePartyPlaylist_140332070(const char*);
 extern "C" void NotifyPlaylist_1402790C0(const char*);
 extern "C" void Party_UpdatePartyServerInfo_1403326E0(const char*, u16, const char*, int, int);
 extern "C" char g_PartyGroup_14B37C534[64];
@@ -1410,7 +1382,7 @@ extern "C" DECOMP_NOINLINE void PartySyncLocalRecord_140334170(PartyClient* clie
         if (client->leader)
         {
             if (previous.playlist[0])
-                Party_UpdatePartyPlaylist(previous.playlist);
+                UpdatePartyPlaylist_140332070(previous.playlist);
         }
         else
         {

@@ -153,6 +153,14 @@ class MatchingTools(unittest.TestCase):
                 self.assertNotEqual(run.returncode, 0)
                 self.assertIn("PE dst " + address, run.stdout)
 
+    def test_permuter_stops_after_verified_batch(self):
+        source = vm.ROOT / "src/game/client/rui_set_float.cpp"
+        self.path.write_bytes(source.read_bytes())
+        run = self.tool("auto_perm.py", "--flags-only", "--jobs", "2")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("Tested 2 unique variants", run.stdout)
+        self.assertIn("EXACT!", run.stdout)
+
     def test_mixed_variant(self):
         self.path.write_text("""// @decomp va=0x1402702d0 symbol=Sum
 struct Lump { unsigned reserved[2], size, tail[3]; };

@@ -236,33 +236,38 @@ def main() -> None:
         for name, code in variants:
             unique.setdefault(code, name)
         tasks = [(name, code, tmp_dir) for code, name in unique.items()]
-        with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as ex:
-            results = list(ex.map(search.evaluate, tasks))
-        base = results[0]
+        tested = 0
+        base = None
         valid = []
         protected = {}
-        if base:
-            for va, errors in base["errors"].items():
-                if search.focus is None and errors == 0:
-                    protected[va] = 0
-                elif search.focus is not None and va != search.focus:
-                    protected[va] = errors
-        winner = False
-        for row in results:
-            if row is None:
-                continue
-            if any(row["errors"][va] > n for va, n in protected.items()):
-                continue
-            if row["exact"]:
-                if winner or not passes_gates(row["path"]):
-                    continue
-                winner = True
-            valid.append(row)
+        # Keep the baseline first. A target-only hit in a mixed unit cannot end the search.
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as ex:
+            for start in range(0, len(tasks), args.jobs):
+                results = list(ex.map(search.evaluate, tasks[start:start + args.jobs]))
+                tested += len(results)
+                if start == 0:
+                    base = results[0]
+                    if base:
+                        for va, errors in base["errors"].items():
+                            if search.focus is None and errors == 0:
+                                protected[va] = 0
+                            elif search.focus is not None and va != search.focus:
+                                protected[va] = errors
+                for row in results:
+                    if row is None or any(row["errors"][va] > n for va, n in protected.items()):
+                        continue
+                    if row["exact"] and not passes_gates(row["path"]):
+                        continue
+                    valid.append(row)
+                    if row["exact"]:
+                        break
+                if valid and valid[-1]["exact"]:
+                    break
     valid.sort(key=lambda r: (not r["exact"], -r["pct"], r["size_delta"]))
     dt = time.time() - t0
 
     base_pct = base["pct"] if base else -1.0
-    print(f"[auto_perm] Tested {len(tasks)} unique variants in {dt:.2f}s | Baseline: {base_pct:.2f}%")
+    print(f"[auto_perm] Tested {tested} unique variants in {dt:.2f}s | Baseline: {base_pct:.2f}%")
     if not valid:
         raise SystemExit("No usable variants")
     for r in valid[:12]:

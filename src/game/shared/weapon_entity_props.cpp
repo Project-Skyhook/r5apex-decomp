@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "weapon_recoil_decay.h"
 #include "mathlib/vector.h"
 #include <string.h>
 #include <math.h>
@@ -1877,38 +1878,16 @@ static DECOMP_FORCEINLINE f32 Weapon_GetSpreadDecay_W5(u8* self, s32 ads)
 }
 
 // --- 0x140a57480 (126B) & 0x14101a210 (126B): Weapon_GetRecoilDecay ---
-template <GlobalsW5*& G, u32 ValOff, u32 BurstOff, u32 AltOff, u32 FlagOff, u32 CountOff, u32 FreezeOff, u32 LastOff, u32 DelayOff, u32 RateOff>
-static DECOMP_FORCEINLINE f32 Weapon_GetRecoilDecay_W5(u8* self)
-{
-    f32 v = *(f32*)(self + ValOff);
-    if (v < 1.1920928955078125e-07f)
-        return 0.0f;
-    f32 now = G->simtime;
-    if ((*(s32*)(self + BurstOff) > 0 || (*(s32*)(self + AltOff) == 0 && *(u8*)(self + FlagOff) == 0)) &&
-        *(s32*)(self + CountOff) > 0)
-    {
-        now = *(f32*)(self + FreezeOff);
-    }
-    f32 elapsed = (now - *(f32*)(self + LastOff)) - *(f32*)(self + DelayOff);
-    if (!(elapsed <= 0.0f))
-    {
-        v -= elapsed * *(f32*)(self + RateOff);
-        if (v <= 0.0f)
-            return 0.0f;
-    }
-    return v;
-}
-
 // @decomp va=0x140a57480 symbol=Weapon_GetRecoilDecay_Cl_140a57480 status=cleaned name=sub_140a57480 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE f32 Weapon_GetRecoilDecay_Cl_140a57480(u8* self)
 {
-    return Weapon_GetRecoilDecay_W5<g_pGlobalsCl_W5, 0x1394, 0x18a4, 0x27e0, 0x19f1, 0x2a4c, 0x1310, 0x1304, 0x1f24, 0x1f28>(self);
+    return WeaponRecoilDecay<GlobalsW5, g_pGlobalsCl_W5, 0x1394, 0x18a4, 0x27e0, 0x19f1, 0x2a4c, 0x1310, 0x1304, 0x1f24, 0x1f28>(self);
 }
 
 // @decomp va=0x14101a210 symbol=Weapon_GetRecoilDecay_Sv_14101a210 status=cleaned name=sub_14101a210 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE f32 Weapon_GetRecoilDecay_Sv_14101a210(u8* self)
 {
-    return Weapon_GetRecoilDecay_W5<g_pGlobalsSv_W5, 0x1284, 0x1814, 0x2750, 0x1961, 0x29bc, 0x1200, 0x11f4, 0x1e94, 0x1e98>(self);
+    return WeaponRecoilDecay<GlobalsW5, g_pGlobalsSv_W5, 0x1284, 0x1814, 0x2750, 0x1961, 0x29bc, 0x1200, 0x11f4, 0x1e94, 0x1e98>(self);
 }
 
 // --- 0x1409ebf10 (104B): C_Projectile_CheckTouchTimer_Cl ---

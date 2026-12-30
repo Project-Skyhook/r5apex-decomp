@@ -210,6 +210,25 @@ static __forceinline void PushObjValGS(SQVMGS* v, SQObjPtrGS src)
 }
 
 
+// @decomp va=0x140b208f0 symbol=SQArray_Sort_140B208F0 status=cleaned name=SQArray_Sort subsys=particles
+extern "C" DECOMP_NOINLINE int SQArray_Sort_140B208F0(SQVMGS* vm)
+{
+    int result = -1;
+    SQObjPtrGS array(vm->m_pStackBase[0]);
+    SQObjPtrGS compare(vm->m_pStackBase[1]);
+    int size = static_cast<SQArrayGS*>(array.m_Obj.m_pRef)->m_nSize;
+    if (size > 1)
+    {
+        u32 type = compare.m_Obj.m_nType;
+        int mode = ((type - 0x08000100) & ~0x100u) == 0 ? 2 : -1;
+        if (SQArray_Slice_140b20560(vm, &array.m_Obj, 0, size - 1, mode))
+            result = 0;
+    }
+    else
+        result = 0;
+    return _mm_cvtsi128_si32(_mm_cvtsi32_si128(result));
+}
+
 // @decomp va=0x140b38440 symbol=SQVM_PushEntObjNullGS status=cleaned name=sub_140b38440 subsys=particles
 extern "C" void SQVM_PushEntObjNullGS(SQVMGS* v, void* pEnt)
 {
@@ -1672,4 +1691,3 @@ extern "C" void SQNativeClosure_MarkGS4(SQNativeClosureGS4* pObj, SQCollectableG
     MoveToMarkChainGS4(pObj, ppChain);
 }
 } // namespace detail_particles_gold_sq4
-

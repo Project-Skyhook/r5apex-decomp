@@ -1,3 +1,4 @@
+#include "network_value.h"
 #include "mathlib/atan2_turns.h"
 extern "C" int ParseWideInt_1411ADD54(const wchar_t*);
 extern "C" int ParseInt_1411ADD80(const char*);
@@ -1451,13 +1452,7 @@ namespace src_u21 {
 
 namespace
 {
-struct Value
-{
-    const char* key;
-    unsigned type;
-    s64 number;
-    const Value* next;
-};
+using NetworkValues::Value;
 
 extern "C" int Compare_1411BE9F4(const char*, const char*);
 

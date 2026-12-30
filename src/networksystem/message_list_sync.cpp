@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include <intrin.h>
 
 namespace
@@ -21,7 +22,6 @@ struct MsgListOwner
     u8 bDirty;    // +0x368
 };
 
-extern "C" void* __fastcall FindKey_1404744E0(void* table, const char* name, u8 create); // 0x1404744e0
 extern "C" void __fastcall SetString_140474FD0(void* entry, const char* val); // 0x140474fd0
 }
 
@@ -33,7 +33,7 @@ extern "C" DECOMP_NOINLINE void MsgList_SyncTable(MsgListOwner* self, MsgListVec
     for (s32 i = 0; i < vec->count; ++i)
     {
         MsgListEntry* e = reinterpret_cast<MsgListEntry*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<s64>(&list->items[i]))));
-        void* row = FindKey_1404744E0(owner->pTable, e->name, 1);
+        void* row = ::KeyValueTree::FindKey(owner->pTable, e->name, true);
         if (row)
             SetString_140474FD0(row, e->val);
     }

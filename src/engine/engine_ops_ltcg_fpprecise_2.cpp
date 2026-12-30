@@ -3,6 +3,7 @@
 // @decomp-remove-flags /fp:fast
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include <math.h>
 #include <xmmintrin.h>
 
@@ -222,9 +223,9 @@ extern "C"
     extern IMemAlloc* MemAlloc_Init();                                              // 0x140462930
     extern void* MemAlloc_Aligned(size_t size, size_t align);                       // 0x1401cb0b0
     extern u32 __stdcall ThreadTrampoline(void* param);                             // 0x140462d70
-    extern KeyValues* KV_FindKey(KeyValues* kv, const char* name, bool create);     // 0x1404744e0
     extern const char* KV_GetString(KeyValues* kv, const char* key, const char* def); // 0x140474ae0
     extern KeyValues* KV_GetCurrentRoot();                                          // 0x140279430
+    extern KeyValues* KV_FindKey(KeyValues* kv, const char* name, bool create);     // 0x1404744e0
     extern KeyValues* KV_FindOrCreateChild(KeyValues* kv, const char* name);        // 0x140474790
     extern void UtlBuf_SetError(CUtlBuffer* buf, s32 err);                          // 0x140269550
     extern void UtlBuf_Grow(CUtlBuffer* buf, s32 count);                            // 0x1401c8320
@@ -295,13 +296,13 @@ extern "C" DECOMP_NOINLINE void MemAlloc_FlushFreeList()
 // @decomp va=0x140279050 symbol=KV_LookupVarString status=cleaned name=sub_140279050 subsys=engine_core
 extern "C" DECOMP_NOINLINE const char* KV_LookupVarString(const char* sectionName, const char* varName)
 {
-    KeyValues* kv = KV_FindKey(g_pRootKV, sectionName, false);
+    KeyValues* kv = ::KeyValueTree::FindKey<KeyValues>(g_pRootKV, sectionName, false);
     if (!kv)
         return nullptr;
-    kv = KV_FindKey(kv, "vars", false);
+    kv = ::KeyValueTree::FindKey<KeyValues>(kv, "vars", false);
     if (!kv)
         return nullptr;
-    kv = KV_FindKey(kv, varName, false);
+    kv = ::KeyValueTree::FindKey<KeyValues>(kv, varName, false);
     if (!kv)
         return nullptr;
     return KV_GetString(kv, nullptr, "");
@@ -578,7 +579,6 @@ extern "C"
 {
     struct KeyValues;
     extern u8* __fastcall KV_FindGlobalVar(const char* name);                               // 0x140276500
-    extern KeyValues* __fastcall KV_FindKey(KeyValues* kv, const char* name, bool create);  // 0x1404744e0
     extern const char* __fastcall KV_GetString(KeyValues* kv, const char* key, const char* defVal);
 
     struct HashCtx
@@ -601,14 +601,14 @@ extern "C" DECOMP_NOINLINE const char* KV_FindVarValue(KeyValues* primary, KeyVa
         if (g)
             return (const char*)(g + 0x80);
     }
-    KeyValues* found = KV_FindKey(primary, "vars", false);
+    KeyValues* found = ::KeyValueTree::FindKey<KeyValues>(primary, "vars", false);
     if (found)
-        found = KV_FindKey(found, varName, false);
+        found = ::KeyValueTree::FindKey<KeyValues>(found, varName, false);
     if (!found && fallback)
     {
-        found = KV_FindKey(fallback, "vars", false);
+        found = ::KeyValueTree::FindKey<KeyValues>(fallback, "vars", false);
         if (found)
-            found = KV_FindKey(found, varName, false);
+            found = ::KeyValueTree::FindKey<KeyValues>(found, varName, false);
     }
     if (!found)
         return nullptr;

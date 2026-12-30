@@ -1,4 +1,7 @@
-#include "networksystem/polygon_indices.h"
+#include "networksystem/network_value.h"
+#include "tier0/pointer_bits.h"
+#include "tier1/stricmp.h"
+#include "networksystem/polygon_transform.h"
 #include "networksystem/client_state_copy.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
@@ -1391,14 +1394,14 @@ struct ThreadState
     u16 flags;
 };
 
-extern "C" int g_nMaxSplitScreenPlayers;
+extern "C" int g_SplitCount_141740D64;
 extern "C" ThreadState* GetThreadState_1402C31F0(SplitScreen*, const char*, int);
 }
 
 // @decomp va=0x1402c3360 symbol=IsSlotActive_1402C3360 status=cleaned name=IsSlotActive subsys=network
 extern "C" DECOMP_NOINLINE bool IsSlotActive_1402C3360(SplitScreen* self, int slot)
 {
-    if (slot < 0 || slot >= g_nMaxSplitScreenPlayers)
+    if (slot < 0 || slot >= g_SplitCount_141740D64)
         return false;
     return self->slots[slot].active;
 }
@@ -1406,7 +1409,7 @@ extern "C" DECOMP_NOINLINE bool IsSlotActive_1402C3360(SplitScreen* self, int sl
 // @decomp va=0x1402c3380 symbol=NextActiveSlot_1402C3380 status=cleaned name=NextActiveSlot subsys=network
 extern "C" DECOMP_NOINLINE int NextActiveSlot_1402C3380(SplitScreen* self, int slot)
 {
-    for (++slot; slot < g_nMaxSplitScreenPlayers; ++slot)
+    for (++slot; slot < g_SplitCount_141740D64; ++slot)
         if (self->slots[slot].active)
             return slot;
     return -1;
@@ -1612,7 +1615,7 @@ extern "C" DECOMP_NOINLINE void* InitializeClientStorage_14030C660(byte* client)
     Field<u64>(client, 0x186d8) = 0;
     if (first)
     {
-        
+
         memset(first, 0, 8);
     }
 
@@ -1656,7 +1659,7 @@ extern "C" DECOMP_NOINLINE void* InitializeClientStorage_14030C660(byte* client)
     auto* tail = reinterpret_cast<u64*>(client + 0x4a404);
     if (tail)
     {
-        
+
         memset(tail, 0, 8);
         memset(tail + 1, 0, 8);
     }
@@ -2231,13 +2234,7 @@ extern "C" DECOMP_NOINLINE bool HandleVersionResponse_14035CCF0(Transaction *tra
 namespace src_m20 {
 namespace
 {
-struct Value
-{
-    const char* key;
-    unsigned type;
-    union { s64 number; double real; const Value* children; const char* text; };
-    const Value* next;
-};
+using NetworkValues::Value;
 struct Community
 {
     int id;
@@ -2336,13 +2333,69 @@ static FORCEINLINE Community* GetGroup(int id)
 
 namespace
 {
-struct BrowseEntry { byte data[104]; };
+struct BrowseEntry
+{
+    int id, users;
+    char name[64], tag[16];
+    byte membership;
+    bool pending, verified;
+    byte hardware;
+    s64 creator;
+};
+static_assert(sizeof(BrowseEntry) == 104, "Community browse entry stride");
+extern "C" const char* g_Names_1412FF740[8];
 extern "C" BrowseEntry g_BrowseEntries_1418465D0[17];
 extern "C" unsigned g_BrowseCount_1418465CC;
 extern "C" int g_BrowseStart_141846CB8;
 extern "C" int g_BrowseEnd_141846CBC;
 extern "C" int g_BrowseTotal_141846CC0;
-extern "C" bool ReadBrowseEntry_140325870(BrowseEntry*, const Value*);
+
+// @decomp va=0x140325870 symbol=ReadBrowseEntry_140325870 status=cleaned name=ReadBrowseEntry subsys=network
+extern "C" DECOMP_NOINLINE bool ReadBrowseEntry_140325870(BrowseEntry* entry, const Value* values)
+{
+    ReadInt(values, "id", &entry->id);
+    ReadText(values, "name", entry->name);
+    ReadText(values, "clantag", entry->tag);
+    char hardware[16];
+    ReadText(values, "creatorHardware", hardware);
+    byte platform;
+    for (unsigned index = 0; index < 8; ++index)
+    {
+        if (!V_stricmp_Unrolled(g_Names_1412FF740[index], hardware))
+        {
+            platform = static_cast<byte>(index);
+            goto found;
+        }
+    }
+    _ReadWriteBarrier();
+    platform = 8;
+found:
+    entry->hardware = platform;
+    GetInt64_14031E7F0(values, "creatorUID", &entry->creator);
+    ReadInt(values, "users", &entry->users);
+    char membership[32];
+    ReadText(values, "membership", membership);
+    int mode = 0;
+    if (*g_Open_14171A580[0])
+    {
+        u64 idx = 0;
+        do
+        {
+            if (!strcmp(g_Open_14171A580[idx], membership))
+                break;
+            ++mode;
+            ++idx;
+        } while (*g_Open_14171A580[idx]);
+    }
+    entry->membership = static_cast<byte>(mode);
+    int verified;
+    ReadInt(PointerOps::ThroughCarry(values), "verified", &verified);
+    entry->verified = verified != 0;
+    if (entry->name[0] == '#')
+        LocalizeText_14031E900(entry->name, entry->name, sizeof(entry->name));
+    entry->pending = false;
+    return true;
+}
 }
 
 // @decomp va=0x140325cd0 symbol=ReadBrowseCommunities status=cleaned subsys=network
@@ -2501,7 +2554,6 @@ using PolygonDraw::ProjectFirst_1402FE870;
 using PolygonDraw::ProjectSecond_1402FEBE0;
 extern "C" __declspec(noalias) void PolygonCoverage_1402FF0B0(const Polygon*, u16*, u16*);
 extern "C" Polygon* ClipPolygon_1402FF270(const Polygon*, const Quad*, Polygon*);
-extern "C" int DrawPolygon_1402FEF50(Item*, void*, Polygon*, void*, Project);
 
 static FORCEINLINE Polygon* Unpack(const Quad* quad, Polygon* poly)
 {
@@ -2547,7 +2599,7 @@ extern "C" DECOMP_NOINLINE int DrawGroup_1402FF7A0(Group* group, void* context, 
             if (clipped)
             {
                 result = 1;
-                if (!DrawPolygon_1402FEF50(&group->items[i], context, clipped, target, project))
+                if (!SimdBatch_Transform_1402FEF50(reinterpret_cast<const __m128*>(&group->items[i]), context, clipped, static_cast<PolygonDraw::IndexBuffer*>(target), project))
                     return 0;
             }
         } while (++i < layout->count);

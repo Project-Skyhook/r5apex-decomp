@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include <intrin.h>
 #include <cstring>
 #include <string.h>
@@ -900,12 +901,11 @@ static FORCEINLINE Key* NewKey(const char* name)
 }
 
 
-extern "C" Key* FindKey_1404744E0(Key*, const char*, bool);
 extern "C" void CopyMaterialValues_1403AF800(Key*, Key*);
 
 static FORCEINLINE Key* EnsurePatchSection(Key* parent, const char* name)
 {
-    Key* node = FindKey_1404744E0(parent, name, false);
+    Key* node = ::KeyValueTree::FindKey<Key>(parent, name, false);
     if (!node)
     {
         node = NewKey(name);
@@ -927,9 +927,9 @@ extern "C" DECOMP_NOINLINE void MergeMaterialPatchSections(Key* source, Key* des
 {
     Key* insert = EnsurePatchSection(dest, "insert");
     Key* replace = EnsurePatchSection(dest, "replace");
-    if (Key* from = FindKey_1404744E0(source, "insert", false))
+    if (Key* from = ::KeyValueTree::FindKey<Key>(source, "insert", false))
         CopyMaterialValues_1403AF800(from, insert);
-    if (Key* from = FindKey_1404744E0(source, "replace", false))
+    if (Key* from = ::KeyValueTree::FindKey<Key>(source, "replace", false))
         CopyMaterialValues_1403AF800(from, replace);
 }
 } // namespace src_m10
@@ -1006,7 +1006,6 @@ struct KeyValues
     FORCEINLINE ~KeyValues();
 };
 
-extern "C" KeyValues* FindKey_1404744E0(KeyValues*, const char*, bool);
 extern "C" void ClearKeyValues_140473210(KeyValues*);
 FORCEINLINE KeyValues::~KeyValues()
 {

@@ -39,6 +39,14 @@ struct Owner
 {
     u8 reserved[0x49c];
     u32 handle;
+
+    Entity* GetEntity() const
+    {
+        if (handle == 0xffffffff)
+            return nullptr;
+        Entry* entry = &g_Entries_14241F1A8[handle & 0xffffu];
+        return entry->serial == (handle >> 16) ? entry->entity : nullptr;
+    }
 };
 }
 using namespace ServerHandle;
@@ -73,4 +81,14 @@ extern "C" DECOMP_NOINLINE void ForwardValue_140D0C320(Owner* self, void* key, f
     int index = Hold(LookupIndex_140B62790(self, key));
     if (index >= 0)
         SetIndexedValue_140C19290(Resolve(Hold(self->handle)), key, index, value);
+}
+
+extern "C" void SetIndexedValue_140C193C0(Entity*, void*, int, float, float);
+
+// @decomp va=0x140d0c390 symbol=ForwardValue_140D0C390 status=cleaned name=ForwardValue subsys=server_and_world
+extern "C" DECOMP_NOINLINE void ForwardValue_140D0C390(Owner* self, void* key, float target, float duration)
+{
+    int index = LookupIndex_140B62790(self, key);
+    if (_mm_cvtsi128_si32(_mm_cvtsi32_si128(index)) >= 0)
+        SetIndexedValue_140C193C0(self->GetEntity(), key, index, target, duration);
 }

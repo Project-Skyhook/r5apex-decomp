@@ -2,6 +2,7 @@
 // @decomp-ltcg
 // Source Engine: Network message ReadFromBuffer implementations.
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 #include <string.h>
 
 namespace
@@ -136,7 +137,6 @@ static DECOMP_NOINLINE void __fastcall ReadTickPayload_140358150(bf_read_tick* b
 } // namespace
 
 extern "C" void* g_pPlaylists;
-extern "C" void* __fastcall Playlists_Find(void* mgr, const char* name, s32 flag); // 0x1404744e0
 extern "C" void __fastcall Playlist_SetVarOverride(const char* key, const char* val); // 0x140276600
 
 // @decomp va=0x1403587b0 symbol=SVC_ServerTick_vfunc_4 status=cleaned name=SVC_ServerTick::vfunc_4 subsys=network
@@ -189,7 +189,7 @@ extern "C" DECOMP_NOINLINE bool __fastcall CLC_ClientSayText_ReadFromBuffer(CLC_
 extern "C" DECOMP_NOINLINE bool __fastcall SVC_PlaylistChange_ReadFromBuffer(SVC_PlaylistChangeObj* msg, MessageReader* reader)
 {
     ReadString_140479FE0(reader, msg->name, 0x40, false, nullptr);
-    if (strlen(msg->name) >= 1 && Playlists_Find(g_pPlaylists, msg->name, 0) != nullptr)
+    if (strlen(msg->name) >= 1 && ::KeyValueTree::FindKey(g_pPlaylists, msg->name, false) != nullptr)
         return true;
     return false;
 }

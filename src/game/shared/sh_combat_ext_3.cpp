@@ -1,3 +1,4 @@
+#include "game/shared/random_stream.h"
 // Consolidated Source Engine decompilation unit.
 #include "vscript/script_numeric.h"
 #include <intrin.h>
@@ -192,18 +193,8 @@ extern "C" DECOMP_NOINLINE void PlayWeaponSounds_141010E30(Weapon* w, int stage)
 namespace src_u3 {
 // Source Engine game/shared: FireWeaponProjectile implementation.
 
-struct RandomStream
-{
-    struct Methods
-    {
-        void (*Seed)(RandomStream*, int);
-        int (*GetSeed)(RandomStream*);
-        float (*RandomFloat)(RandomStream*, float, float);
-        int (*RandomInt)(RandomStream*, int, int);
-    }* methods;
-};
-
-extern "C" RandomStream g_Random_14241D000;
+using GameRandom::RandomStream;
+using GameRandom::g_Random_14241D000;
 
 extern "C" bool Predicted_140FFD790(void*);
 extern "C" void FireProjectile_140FC59C0(void*, void*, void*);
@@ -337,18 +328,8 @@ struct KickPattern
     Kick kicks[1];
 };
 
-struct RandomStream
-{
-    struct Methods
-    {
-        void (*Seed)(RandomStream*, int);
-        void* unused;
-        float (*RandomFloat)(RandomStream*, float, float);
-        int (*RandomInt)(RandomStream*, int, int);
-    }* methods;
-};
-
-extern "C" RandomStream g_Random_14241D000;
+using GameRandom::RandomStream;
+using GameRandom::g_Random_14241D000;
 
 // @decomp va=0x14100d530 symbol=SampleKick_14100D530 status=cleaned name=SampleKick subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SampleKick_14100D530(const KickPattern* pattern, float scale, int index, int seed, float* yaw, float* pitch)

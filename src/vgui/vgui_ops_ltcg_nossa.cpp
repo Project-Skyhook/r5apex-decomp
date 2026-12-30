@@ -5,6 +5,7 @@
 
 #include <stdint.h>
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 
 namespace AgW5cVguiNames {
 
@@ -204,7 +205,6 @@ void Error(const char* fmt, ...);
 void Panel_BaseOnCommand(VPanel* self, const char* cmd);
 void* Scheme_CopyStr(const char* s);
 void SchemeOverrideVec_Grow(SchemeOverrideVec* vec, s64 delta);
-KeyValues* KeyValues__FindKey(KeyValues* kv, const char* key, bool create);
 const char* KeyValues_GetString(KeyValues* kv, const char* key, const char* def);
 s32 FileList_SortFallback_1404A0900(void* ctx, ListItemRef* a, ListItemRef* b);
 }
@@ -229,7 +229,7 @@ static inline IMemAlloc* EnsureMemAlloc() {
 }
 
 static inline s32 KVGetInt(KeyValues* kv, const char* key) {
-    KeyValues* dat = KeyValues__FindKey(kv, key, false);
+    KeyValues* dat = ::KeyValueTree::FindKey<KeyValues>(kv, key, false);
     if (dat) {
         switch (dat->m_iDataType) {
         case 1: return CRT_atoi(dat->m_sValue);

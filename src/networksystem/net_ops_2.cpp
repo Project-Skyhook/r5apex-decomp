@@ -1,4 +1,4 @@
-#include "networksystem/polygon_indices.h"
+#include "networksystem/polygon_transform.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include "tier0/memalloc_init.h"
@@ -321,7 +321,6 @@ struct BatchRunOut
 };
 
 extern "C" void* __fastcall SimdBatch_Build(void* src, const __m128* cfg, BatchRunOut* out); // 0x1402ff270
-extern "C" s32 __fastcall SimdBatch_Transform(const void* a, void* b, void* built, void* dst, PolygonDraw::Project fn); // 0x1402fef50
 
 // @decomp va=0x1402ff710 symbol=SimdBatch_Run status=cleaned name=SimdBatch_Run subsys=network
 extern "C" DECOMP_NOINLINE s32 SimdBatch_Run(const u8* self, void* dst, void* src, void* out)
@@ -334,7 +333,7 @@ extern "C" DECOMP_NOINLINE s32 SimdBatch_Run(const u8* self, void* dst, void* sr
     void* built = SimdBatch_Build(src, cfg, &buf);
     if (!built)
         return 2;
-    return SimdBatch_Transform(self + 0x10, dst, built, out, PolygonDraw::ProjectFirst_1402FE870);
+    return SimdBatch_Transform_1402FEF50(reinterpret_cast<const __m128*>(self + 0x10), dst, built, static_cast<PolygonDraw::IndexBuffer*>(out), PolygonDraw::ProjectFirst_1402FE870);
 }
 
 // =============================================================================

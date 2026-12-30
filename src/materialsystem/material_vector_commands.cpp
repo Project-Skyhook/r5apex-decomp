@@ -173,3 +173,44 @@ extern "C" DECOMP_NOINLINE void CMaterial_SetVec4_1403B12B0(MaterialObj* self, s
     cmd->idx = idx;
     sub_1403df1b0(sizeof(CmdSetVec4));
 }
+
+// @decomp va=0x1403b1520 symbol=CMaterial_SetVec4_1403B1520 status=cleaned name=CMaterial_SetVec4 subsys=files_and_rpak
+extern "C" DECOMP_NOINLINE void CMaterial_SetVec4_1403B1520(MaterialObj* self, s16 idx, const float* vec)
+{
+    const float w = vec[3];
+    const float z = vec[2];
+    const float y = vec[1];
+    const float x = vec[0];
+    const s32 mode = g_MaterialVectorMode;
+    unsigned iBits;
+    _addcarry_u32(0, idx, 0, &iBits);
+    s32 i = static_cast<s32>(iBits);
+    float* dst = reinterpret_cast<float*>(self->data[mode] + self->params38[i].offset);
+    u64 address;
+    _addcarry_u64(0, 0, reinterpret_cast<u64>(self), &address);
+    self = reinterpret_cast<MaterialObj*>(address);
+    if (dst[0] == x && dst[1] == y && dst[2] == z && dst[3] == w)
+        return;
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    dst[3] = w;
+    if (mode == 1)
+    {
+        self->changeCount124 += (static_cast<u8>(self->params38[i].flags) & 1);
+        return;
+    }
+    CommandBuffer* buf = sub_1403de660(sub_1403b1f70, sizeof(CmdSetVec4), 7);
+    CmdSetVec4* cmd = reinterpret_cast<CmdSetVec4*>(buf->data + buf->writeOffset);
+    cmd->z0 = 0;
+    cmd->z1 = 0;
+    cmd->z2 = 0;
+    cmd->fn = reinterpret_cast<void*>(&sub_1403b208c);
+    cmd->x = x;
+    cmd->y = y;
+    cmd->z = z;
+    cmd->w = w;
+    cmd->mat = self;
+    cmd->idx = idx;
+    sub_1403df1b0(sizeof(CmdSetVec4));
+}

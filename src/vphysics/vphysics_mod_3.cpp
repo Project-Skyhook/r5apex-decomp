@@ -1,5 +1,6 @@
+#include "physics_text_parser.h"
 // Consolidated Source Engine decompilation unit.
-#include "qhull_state.h"
+#include "vphysics/qhull_state.h"
 #include <intrin.h>
 #include "tier0/platform.h"
 #include "tier0/print_stream.h"
@@ -1871,39 +1872,33 @@ namespace
 {
 extern "C" const char* ParseToken_140328120(const char*, char*, int);
 
-struct Parser
-{
-    void** methods;
-    const char* current;
-    char block[1024];
+using Parser = PhysicsTextParser::State;
 
-    FORCEINLINE void Read(char* key, char* value)
+static FORCEINLINE void ReadTokenPair(Parser* parser, char* key, char* value)
+{
+    char token[1024];
+    const char* next = ParseToken_140328120(parser->current, token, sizeof(token));
+    if (ptrdiff_t(strlen(token)) < 1024)
     {
-        char token[1024];
-        const char* next = ParseToken_140328120(current, token, sizeof(token));
+        strncpy(key, token, 1024);
+        key[1023] = 0;
+        _strlwr(key);
+    }
+    if (strcmp(key, "}") == 0)
+        *value = 0;
+    else
+    {
+        next = ParseToken_140328120(next, token, sizeof(token));
         if (ptrdiff_t(strlen(token)) < 1024)
         {
-            strncpy(key, token, 1024);
-            key[1023] = 0;
-            _strlwr(key);
+            strncpy(value, token, 1024);
+            value[1023] = 0;
+            _strlwr(value);
         }
-        if (strcmp(key, "}") == 0)
-            *value = 0;
-        else
-        {
-            next = ParseToken_140328120(next, token, sizeof(token));
-            if (ptrdiff_t(strlen(token)) < 1024)
-            {
-                strncpy(value, token, 1024);
-                value[1023] = 0;
-                _strlwr(value);
-            }
-        }
-        current = next;
     }
-};
+    parser->current = next;
+}
 
-extern "C" void NextBlock_140593410(Parser*);
 extern "C" int Scan_1401DBD60(const char*, const char*, ...);
 struct Handler
 {
@@ -1989,7 +1984,7 @@ extern "C" DECOMP_NOINLINE void ParseConstraint_140593D30(Parser* parser, Constr
     constraint->active = true;
     while (parser->current)
     {
-        parser->Read(key, value);
+        ReadTokenPair(parser, key, value);
         if (*key == '}')
         {
             NextBlock_140593410(parser);
@@ -2053,7 +2048,7 @@ extern "C" DECOMP_NOINLINE void ParseAnimatedFriction_140595590(Parser* parser, 
     *key = 0;
     while (parser->current)
     {
-        parser->Read(key, value);
+        ReadTokenPair(parser, key, value);
         if (*key == '}')
         {
             NextBlock_140593410(parser);
@@ -2098,7 +2093,7 @@ extern "C" DECOMP_NOINLINE void ParseContents_140595250(Parser* parser, Contents
     *key = 0;
     while (parser->current)
     {
-        parser->Read(key, value);
+        ReadTokenPair(parser, key, value);
         if (*key == '}')
         {
             NextBlock_140593410(parser);
@@ -2389,39 +2384,33 @@ namespace
 {
 extern "C" const char* ParseToken_140328120(const char*, char*, int);
 
-struct Parser
-{
-    void** methods;
-    const char* current;
-    char block[1024];
+using Parser = PhysicsTextParser::State;
 
-    FORCEINLINE void Read(char* key, char* value)
+static FORCEINLINE void ReadTokenPair(Parser* parser, char* key, char* value)
+{
+    char token[1024];
+    const char* next = ParseToken_140328120(parser->current, token, sizeof(token));
+    if (ptrdiff_t(strlen(token)) < 1024)
     {
-        char token[1024];
-        const char* next = ParseToken_140328120(current, token, sizeof(token));
+        strncpy(key, token, 1024);
+        key[1023] = 0;
+        _strlwr(key);
+    }
+    if (strcmp(key, "}") == 0)
+        *value = 0;
+    else
+    {
+        next = ParseToken_140328120(next, token, sizeof(token));
         if (ptrdiff_t(strlen(token)) < 1024)
         {
-            strncpy(key, token, 1024);
-            key[1023] = 0;
-            _strlwr(key);
+            strncpy(value, token, 1024);
+            value[1023] = 0;
+            _strlwr(value);
         }
-        if (strcmp(key, "}") == 0)
-            *value = 0;
-        else
-        {
-            next = ParseToken_140328120(next, token, sizeof(token));
-            if (ptrdiff_t(strlen(token)) < 1024)
-            {
-                strncpy(value, token, 1024);
-                value[1023] = 0;
-                _strlwr(value);
-            }
-        }
-        current = next;
     }
-};
+    parser->current = next;
+}
 
-extern "C" void NextBlock_140593410(Parser*);
 extern "C" int Scan_1401DBD60(const char*, const char*, ...);
 struct Handler
 {
@@ -2516,7 +2505,7 @@ extern "C" DECOMP_NOINLINE void ParseSolid_1405935C0(Parser* parser, Solid* soli
     solid->collisionsEnabled = false;
     while (parser->current)
     {
-        parser->Read(key, value);
+        ReadTokenPair(parser, key, value);
         if (*key == '}')
         {
             NextBlock_140593410(parser);
@@ -2583,7 +2572,7 @@ extern "C" DECOMP_NOINLINE void ParseFluid_140594470(Parser* parser, Fluid* flui
     }
     while (parser->current)
     {
-        parser->Read(key, value);
+        ReadTokenPair(parser, key, value);
         if (*key == '}')
         {
             NextBlock_140593410(parser);

@@ -1,3 +1,4 @@
+#include "physics_text_parser.h"
 // @decomp-flags /d2SSAOptimizer-
 // CPhysicsCollision storage allocator and destruction helpers
 #include "tier0/platform.h"
@@ -14,7 +15,7 @@ struct AllocMethods
 };
 struct Allocator { AllocMethods* methods; };
 struct Block { u8 reserved[24]; void* data; };
-struct Parser { void* methods; const char* input; u8 state[1024]; };
+using Parser = PhysicsTextParser::State;
 struct Array { u32 capacity; int count; void** entries; };
 struct Shape;
 struct ShapeMethods
@@ -30,7 +31,6 @@ struct Store { u8 reserved[16]; void* data; void* fixed; };
 extern "C" Allocator* Allocator_14D40B538;
 extern "C" Allocator* GetAllocator_140462930();
 extern "C" void* ParserMethods_1413A9DB8[];
-extern "C" void Read_140593410(Parser*);
 extern "C" void Delete_14117FCF0(void*, size_t);
 
 static FORCEINLINE Allocator* Mem()
@@ -97,8 +97,8 @@ extern "C" DECOMP_NOINLINE Parser* PhysicsStorage_CreateParser(void*, const char
     if (parser)
     {
         parser->methods = ParserMethods_1413A9DB8;
-        parser->input = input;
-        Read_140593410(parser);
+        parser->current = input;
+        NextBlock_140593410(parser);
         return parser;
     }
     return nullptr;

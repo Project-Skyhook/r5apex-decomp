@@ -1,7 +1,7 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
 // Consolidated Source Engine decompilation unit.
-#include "tier0/platform.h"
+#include "tier0/job_types.h"
 #include <intrin.h>
 #include <string.h>
 #include <random>
@@ -11,21 +11,9 @@
 namespace src_m0 {
 namespace
 {
-using Callback = void (*)();
-struct JobType
-{
-    Callback run;
-    void* data;
-    void* context;
-    u64 stack;
-    const char* label;
-    u64 flags;
-    unsigned count;
-    bool serial;
-    byte pad[11];
-    u64 budget;
-    byte tail[56];
-};
+using EngineJobs::Callback;
+using EngineJobs::JobType;
+using EngineJobs::JobSystem;
 
 struct CommandLine
 {
@@ -41,15 +29,6 @@ extern "C"
     extern byte g_GatherProps_14B383390;
     extern byte g_SecondPass_14B383394;
     extern byte g_ShadowPass_14B383395;
-    struct JobSystem
-    {
-        byte data[0x44ec];
-        struct Limits
-        {
-            unsigned minimum, maximum;
-            byte rest[120];
-        } limits[64];
-    };
     extern JobSystem g_Jobs_167EDD940;
     extern unsigned g_Threads_167EDD948;
     void GatherLegacy_14029BEF0();

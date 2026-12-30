@@ -14,10 +14,13 @@ extern "C" EntSlot g_entList_141f33f58[];
 template<bool PreserveHandle = false>
 static FORCEINLINE u8* ResolveClientHandle(u32 h)
 {
-    if (PreserveHandle ? !EntityHandles::IsAssigned(h) : h == 0xffffffffu)
-        return nullptr;
-    EntSlot* e = &g_entList_141f33f58[static_cast<u16>(h)];
-    return (e->serial == (h >> 16)) ? e->ent : nullptr;
+    if (PreserveHandle ? EntityHandles::IsAssigned(h) : h != ~0u)
+    {
+        EntSlot& entry = g_entList_141f33f58[u16(h)];
+        if (entry.serial == h >> 16)
+            return entry.ent;
+    }
+    return nullptr;
 }
 }
 
@@ -52,5 +55,35 @@ extern "C" DECOMP_NOINLINE u8* GetNetworkEntity_1407DCFB0(u8* self, const char* 
     }
     else if (g_Variables_1685A01A0[index].type != 7)
         Warning_1408DDB70("Network var \"%s\" is not an entity", name);
+    return result;
+}
+
+namespace
+{
+struct Owner { byte pad[0xa08]; u32 handle; };
+extern "C" const char* GetString_1407BEE60(Owner*);
+extern "C" int FindVar_1408894E0(const char*, const char*, int, int, void*);
+}
+
+// @decomp va=0x1407bf220 symbol=GetNetworkVarEntity_1407BF220 status=cleaned name=GetNetworkVarEntity subsys=client_entities
+extern "C" DECOMP_NOINLINE void* GetNetworkVarEntity_1407BF220(Owner* __restrict owner, const char* __restrict name)
+{
+    int index = FindVar_1408894E0(name, GetString_1407BEE60(owner), 3, -1, nullptr);
+    if (index < 0)
+        return nullptr;
+    void* result = nullptr;
+    unsigned ownerHandle;
+    _addcarry_u32(0, owner->handle, 0, &ownerHandle);
+    unsigned handleValue;
+    _addcarry_u32(0, ownerHandle, 0, &handleValue);
+    void* entity = ResolveClientHandle(handleValue);
+    if (g_Variables_1685A01A0[index].type != 7)
+        Warning_1408DDB70("Network var \"%s\" is not an entity", name);
+    else
+    {
+        using Read = const u32* (*)(void*, u32*, int);
+        u32 handle;
+        result = ResolveClientHandle(*reinterpret_cast<Read>((*reinterpret_cast<void***>(entity))[0x768 / 8])(entity, &handle, g_Variables_1685A01A0[index].slot));
+    }
     return result;
 }

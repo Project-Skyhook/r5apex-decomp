@@ -623,6 +623,128 @@ def pointer_receivers(src: str, target_va: str | None = None,
     return results
 
 
+_SCALAR_TYPE = r"(?:int|(?:unsigned|signed)(?:[ \t]+int)?)"
+_SCALAR_NAME = r"[A-Za-z_]\w*"
+_SCALAR_DECL = rf"(?:(?P<const>const)[ \t]+)?(?P<type>{_SCALAR_TYPE})[ \t]+(?P<name>{_SCALAR_NAME})"
+_SCALAR_LOCAL = re.compile(rf"{_SCALAR_DECL}(?:[ \t]*=[ \t]*(?P<expr>[^;]+))?[ \t]*;")
+_SCALAR_RETURN_TYPE = re.compile(rf"\b(?:{_SCALAR_TYPE}|bool)[ \t]+(?:{_SCALAR_NAME}::)*{_SCALAR_NAME}$")
+_SCALAR_TEST = re.compile(r"(?:if|while|switch)[ \t]*\([ \t]*(?P<expr>[^()]*)\)")
+_SCALAR_RETURN = re.compile(r"return[ \t]+(?P<expr>[^;]+);")
+_SCALAR_NUMBER = r"(?:0[xX][0-9a-fA-F]+|0[bB][01]+|[0-9]+)[uU]?"
+_SCALAR_OPERAND = rf"(?:{_SCALAR_NAME}|{_SCALAR_NUMBER})"
+_SCALAR_EXPRESSION = re.compile(
+    rf"(?:[!~+-][ \t]*)?(?P<left>{_SCALAR_OPERAND})"
+    rf"(?:[ \t]*(?:==|!=|<=|>=|<<|>>|&&|\|\||[+*/%<>&|^-])[ \t]*(?P<right>{_SCALAR_OPERAND}))?"
+)
+_UNSIGNED_CARRY_HELPER = """namespace AutoPermScalarUse
+{
+static __forceinline unsigned CarryUnsigned(unsigned value)
+{
+    unsigned result;
+    _addcarry_u32(0, value, 0, &result);
+    return result;
+}
+}
+"""
+
+
+def _scalar_expression_uses(expression, offset, bindings):
+    """Identify operands of a single builtin operation or a by-value read."""
+    match = _SCALAR_EXPRESSION.fullmatch(expression.rstrip())
+    if match is None:
+        return []
+    uses = []
+    for operand in ("left", "right"):
+        word = match[operand]
+        if word is None or re.fullmatch(_SCALAR_NUMBER, word):
+            continue
+        if word not in bindings:
+            return []
+        uses.append((word, bindings[word], offset + match.start(operand), offset + match.end(operand)))
+    return uses
+
+
+def _scalar_use_sites(body, params, macros, allow_return):
+    bindings = {name: kind for name, kind in params.items() if name not in macros}
+    sites = []
+    cursor = 0
+    previous = ""
+    braces = parens = brackets = 0
+    for line in body.splitlines(keepends=True):
+        code = line.lstrip(" \t").rstrip()
+        start = cursor + len(line) - len(line.lstrip(" \t"))
+        cursor += len(line)
+        if not (braces or parens or brackets) and previous in ("", ";", "}"):
+            declaration = _SCALAR_LOCAL.fullmatch(code)
+            statement = _SCALAR_TEST.match(code)
+            if allow_return and statement is None:
+                statement = _SCALAR_RETURN.fullmatch(code)
+            if declaration and not declaration["const"]:
+                statement = declaration
+            if statement and statement["expr"] is not None:
+                expr = statement["expr"]
+                offset = start + statement.start("expr") + len(expr) - len(expr.lstrip())
+                sites.extend(_scalar_expression_uses(expr.lstrip(), offset, bindings))
+            if declaration and declaration["name"] not in macros:
+                bindings[declaration["name"]] = declaration["type"].startswith("unsigned")
+        braces += code.count("{") - code.count("}")
+        parens += code.count("(") - code.count(")")
+        brackets += code.count("[") - code.count("]")
+        if code:
+            previous = code[-1]
+    return sites if not (braces or parens or brackets) else []
+
+
+def scalar_uses(src: str, target_va: str | None = None, max_variants: int = 24) -> list[tuple[str, str]]:
+    """Try one typed transfer in simple, top-level reads of builtin 32-bit integers."""
+    selected = _select_argument_definition(src, target_va, "--scalar-uses")
+    if selected is None or max_variants <= 0:
+        return []
+    code, annotation_end, signature, body_start, body_end = selected
+    params = {}
+    for part in signature["params"].split(","):
+        declaration = re.fullmatch(_SCALAR_DECL, part.strip())
+        if declaration:
+            params[declaration["name"]] = declaration["type"].startswith("unsigned")
+    macros = set(re.findall(r"(?m)^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)", src))
+    if macros.intersection({"if", "while", "switch", "return", "int", "signed", "unsigned",
+                            "_mm_cvtsi128_si32", "_mm_cvtsi32_si128", "_mm_cvtsi128_si64", "_mm_cvtsi64_si128"}):
+        return []
+    body = code[body_start:body_end]
+    if re.search(r"\\\r?\n|<%|%>|%:", body):
+        return []
+    sites = _scalar_use_sites(body, params, macros, bool(_SCALAR_RETURN_TYPE.search(signature["head"].strip())))
+    include = "#include <intrin.h>\n"
+    for match in _INTRIN_INCLUDE.finditer(code, 0, annotation_end):
+        prefix = code[:match.start()]
+        if prefix.count("{") == prefix.count("}"):
+            include = ""
+            break
+    allow_carry = "AutoPermScalarUse" not in src and "_addcarry_u32" not in macros
+    results = []
+    for name, unsigned, start, end in sites:
+        if name.isupper():
+            continue
+        if unsigned:
+            # Every unsigned int fits in the signed 64-bit SIMD input without wrapping.
+            simd = f"static_cast<unsigned>(_mm_cvtsi128_si64(_mm_cvtsi64_si128({name})))"
+        else:
+            simd = f"_mm_cvtsi128_si32(_mm_cvtsi32_si128({name}))"
+        options = [("simd", include, simd)]
+        if unsigned and allow_carry:
+            options.append(("carry", include + _UNSIGNED_CARRY_HELPER, f"AutoPermScalarUse::CarryUnsigned({name})"))
+        start += body_start
+        end += body_start
+        line = src.count("\n", 0, start) + 1
+        column = start - src.rfind("\n", 0, start)
+        for mode, header, expr in options:
+            if len(results) >= min(max_variants, 24):
+                return results
+            tag = f"scalar_uses_{mode}_{name}_{line}_{column}"
+            results.append((tag, header + src[:start] + expr + src[end:]))
+    return results
+
+
 def store_orders(src: str, span: str) -> list[tuple[str, str]]:
     """Try orders of 2-6 adjacent stores the caller has checked for independence."""
     lines = src.splitlines(keepends=True)
@@ -772,6 +894,8 @@ def main() -> None:
                       help="Test carry and SIMD transfers near later uses of annotated function arguments")
     mode.add_argument("--pointer-receivers", action="store_true",
                       help="Test carry and SIMD transfers at annotated pointer receiver uses")
+    mode.add_argument("--scalar-uses", action="store_true",
+                      help="Test carry and SIMD transfers at simple by-value integer reads")
     mode.add_argument("--order-lines", metavar="FIRST-LAST",
                       help="Only reorder 2-6 adjacent stores you have checked for independence")
     ap.add_argument("--jobs", "-j", type=int, default=8, help="Parallel compile workers (default 8)")
@@ -786,6 +910,8 @@ def main() -> None:
         generator = materialize_late_args
     elif args.pointer_receivers:
         generator = pointer_receivers
+    elif args.scalar_uses:
+        generator = scalar_uses
     materializing = args.materialize or args.materialize_simd or generator is not None
 
     src_path = Path(args.file).resolve()

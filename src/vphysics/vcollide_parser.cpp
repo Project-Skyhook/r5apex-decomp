@@ -1,5 +1,6 @@
 #include "tier0/pointer_bits.h"
 #include "tier0/memalloc.h"
+#include "physics_text_parser.h"
 
 namespace
 {
@@ -32,15 +33,14 @@ struct PackedParser : ParserBase
 };
 struct TextParser : ParserBase
 {
-    void** methods;
-    Header* data;
-    char token[1024];
+    PhysicsTextParser::State state;
     FORCEINLINE TextParser(Header* header);
 };
+static_assert(offsetof(TextParser, state) == 0 && sizeof(TextParser) == sizeof(PhysicsTextParser::State),
+              "Text parser allocation layout");
 extern "C" void* g_PackedMethods_1413A9CD0[];
 extern "C" void* g_TextMethods_1413A9DB8[];
 extern "C" void Error_140464C60(const char*, ...);
-extern "C" void NextBlock_140593410(TextParser*);
 
 PackedParser::PackedParser(Header* header)
 {
@@ -67,9 +67,9 @@ PackedParser::PackedParser(Header* header)
 
 TextParser::TextParser(Header* header)
 {
-    methods = g_TextMethods_1413A9DB8;
-    data = header;
-    NextBlock_140593410(this);
+    state.methods = g_TextMethods_1413A9DB8;
+    state.current = reinterpret_cast<const char*>(header);
+    NextBlock_140593410(&state);
 }
 }
 

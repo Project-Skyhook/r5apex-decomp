@@ -1,3 +1,4 @@
+#include "tier0/pointer_bits.h"
 #include "vgui/panel_dispatch.h"
 // @decomp-ltcg
 #include "tier0/platform.h"
@@ -124,6 +125,13 @@ static FORCEINLINE int Count(Panel* owner)
 static FORCEINLINE bool IsRoot(Panel* owner)
 {
     return owner->methods->Parent(owner) == surface_14D40B3B0->methods->Root(surface_14D40B3B0);
+}
+static FORCEINLINE bool Previous(Panel* owner)
+{
+    auto* parent = PanelDispatch::Receiver(owner);
+    auto panels = panels_14D40B358;
+
+    return panels->methods->Previous(panels, parent->methods->Parent(parent), owner->methods->Handle(owner));
 }
 static FORCEINLINE bool Next(Panel* owner)
 {
@@ -270,5 +278,81 @@ extern "C" DECOMP_NOINLINE bool Focus_Next_1404A1570(Focus* self, void* current)
             self->methods->SetDefault(self, found->methods->Handle(found), true);
     }
     --depth_1696CC760;
+    return result;
+}
+
+// @decomp va=0x1404a11a0 symbol=Focus_Previous_1404A11A0 status=cleaned name=vgui::FocusNavGroup::RequestFocusPrevious subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE bool Focus_Previous_1404A11A0(Focus* self, void* current)
+{
+    if (!current)
+        return false;
+    int tab = panels_14D40B358->methods->TabPosition(panels_14D40B358, current);
+    bool result = false;
+    Panel* found = nullptr;
+    bool first = true;
+    for (;;)
+    {
+        if (--tab > 0)
+        {
+            int best = 0;
+            for (int i = 0; i < Count(self->owner); ++i)
+            {
+                Panel* panel = Child(self->owner, i);
+                if (!panel || !panel->methods->Visible(panel) || !panel->methods->Enabled(panel) || !panel->methods->TabPosition(panel))
+                    continue;
+                int pos = panel->methods->TabPosition(panel);
+                if (pos == tab)
+                {
+                    found = panel;
+                    break;
+                }
+                if (pos < tab && pos > best)
+                {
+                    best = pos;
+                    found = panel;
+                }
+            }
+
+            if (!first)
+                break;
+            if (found)
+                goto select;
+        }
+        if (!self->wrap && self->owner->methods->Parent(self->owner) &&
+            !IsRoot(self->owner) &&
+            Previous(self->owner))
+        {
+            result = true;
+            self->methods->SetDefault(self, nullptr, result);
+            break;
+        }
+        tab = 9999999;
+        first = false;
+    }
+select:
+    if (found)
+    {
+        auto handle = found->methods->Handle(found);
+        self->selected = handle ? vgui_14D40B3C0->methods->MakeHandle(vgui_14D40B3C0, handle) : -1;
+        found->methods->RequestFocus(found, -1);
+        result = true;
+        if (!IsDefault_1404A20C0(self, found->methods->Handle(found)))
+        {
+            if (self->Default())
+                self->methods->SetDefault(self, self->Default(), true);
+            else
+            {
+                self->methods->SetDefault(self, nullptr, true);
+                if (self->owner->methods->Parent(self->owner))
+                {
+                    auto message = new KeyValues("FindDefaultButton");
+                    auto vgui = vgui_14D40B3C0;
+                    vgui->methods->Post(vgui, self->owner->methods->Parent(self->owner), message, nullptr, 0.0f);
+                }
+            }
+        }
+        else
+            self->methods->SetDefault(self, found->methods->Handle(found), true);
+    }
     return result;
 }

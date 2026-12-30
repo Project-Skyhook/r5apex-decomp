@@ -1,3 +1,4 @@
+#include "physics_text_parser.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include <string.h>
@@ -80,37 +81,32 @@ struct TokenBuffer
     char key[1024];
 };
 
-struct Parser
-{
-    void** methods;
-    const char* current;
-    char block[1024];
+using Parser = PhysicsTextParser::State;
 
-    FORCEINLINE void Read(char* key, char* value)
+static FORCEINLINE void ReadTokenPair(Parser* parser, char* key, char* value)
+{
+    char token[1024];
+    const char* next = ParseToken_140328120(parser->current, token, sizeof(token));
+    if (ptrdiff_t(strlen(token)) < 1024)
     {
-        char token[1024];
-        const char* next = ParseToken_140328120(current, token, sizeof(token));
+        strncpy(key, token, 1024);
+        key[1023] = 0;
+        LowerCase_1411C1878(key);
+    }
+    if (strcmp(key, "}") == 0)
+        *value = 0;
+    else
+    {
+        next = ParseToken_140328120(next, token, sizeof(token));
         if (ptrdiff_t(strlen(token)) < 1024)
         {
-            strncpy(key, token, 1024);
-            key[1023] = 0;
-            LowerCase_1411C1878(key);
+            strncpy(value, token, 1024);
+            value[1023] = 0;
+            LowerCase_1411C1878(value);
         }
-        if (strcmp(key, "}") == 0)
-            *value = 0;
-        else
-        {
-            next = ParseToken_140328120(next, token, sizeof(token));
-            if (ptrdiff_t(strlen(token)) < 1024)
-            {
-                strncpy(value, token, 1024);
-                value[1023] = 0;
-                LowerCase_1411C1878(value);
-            }
-        }
-        current = next;
     }
-};
+    parser->current = next;
+}
 
 struct Surfaces
 {
@@ -121,7 +117,6 @@ struct Surfaces
     }* methods;
 };
 extern "C" Surfaces* g_SurfaceProps_14171F278;
-extern "C" void NextBlock_140593410(Parser*);
 }
 
 // @decomp va=0x140594b30 symbol=ParseSurfaceTable_140594B30 status=cleaned name=CVPhysicsParse::vfunc_6 subsys=physics
@@ -133,7 +128,7 @@ extern "C" DECOMP_NOINLINE void ParseSurfaceTable_140594B30(Parser* parser, int*
     *key = 0;
     while (parser->current)
     {
-        parser->Read(key, value);
+        ReadTokenPair(parser, key, value);
         if (*key == '}')
         {
             NextBlock_140593410(parser);

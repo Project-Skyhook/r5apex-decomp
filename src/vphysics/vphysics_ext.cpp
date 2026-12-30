@@ -1,6 +1,7 @@
 #include <intrin.h>
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "physics_text_parser.h"
 #include <float.h>
 #include <new>
 #include <string.h>
@@ -1414,48 +1415,41 @@ struct TokenBuffer
     char key[1024];
 };
 
-struct Parser
+static FORCEINLINE void ReadTokenPair(PhysicsTextParser::State* parser, char* key, char* value)
 {
-    void** methods;
-    const char* current;
-    char block[1024];
-
-    FORCEINLINE void Read(char* key, char* value)
+    char token[1024];
+    const char* next = ParseToken_140328120(parser->current, token, sizeof(token));
+    if (ptrdiff_t(strlen(token)) < 1024)
     {
-        char token[1024];
-        const char* next = ParseToken_140328120(current, token, sizeof(token));
+        strncpy(key, token, 1024);
+        key[1023] = 0;
+        _strlwr(key);
+    }
+    if (strcmp(key, "}") == 0)
+        *value = 0;
+    else
+    {
+        next = ParseToken_140328120(next, token, sizeof(token));
         if (ptrdiff_t(strlen(token)) < 1024)
         {
-            strncpy(key, token, 1024);
-            key[1023] = 0;
-            _strlwr(key);
+            strncpy(value, token, 1024);
+            value[1023] = 0;
+            _strlwr(value);
         }
-        if (strcmp(key, "}") == 0)
-            *value = 0;
-        else
-        {
-            next = ParseToken_140328120(next, token, sizeof(token));
-            if (ptrdiff_t(strlen(token)) < 1024)
-            {
-                strncpy(value, token, 1024);
-                value[1023] = 0;
-                _strlwr(value);
-            }
-        }
-        current = next;
     }
-};
+    parser->current = next;
+}
 }
 
 // @decomp va=0x140593410 symbol=NextBlock_140593410 status=cleaned name=NextBlock subsys=physics
-extern "C" DECOMP_NOINLINE void NextBlock_140593410(Parser* parser)
+extern "C" DECOMP_NOINLINE void NextBlock_140593410(PhysicsTextParser::State* parser)
 {
     TokenBuffer buffer;
     char value[1024];
     char* key = buffer.key;
     while (parser->current)
     {
-        parser->Read(key, value);
+        ReadTokenPair(parser, key, value);
         if (!strcmp(value, "{"))
         {
             strcpy(parser->block, key);

@@ -10,6 +10,18 @@ import verify_match as vm
 from audit_relocs import RUNTIME_TARGETS
 
 
+# Global allocator references used by the platform and inlined container cleanup.
+ALLOCATOR_TARGETS = {
+    "g_pMemAlloc": 0x14D40B538,
+    "g_nMemAllocLock": 0x16721507C,
+    "g_pGlobalMemAllocInstance": 0x16A27E000,
+    "g_bTimePeriodSet": 0x1696CC5B9,
+    "g_GlobalMemAllocStorage": 0x167F4D240,
+    "InitGlobalMemAllocStorage": 0x140461980,
+    "CreateGlobalMemAlloc": 0x140462930,
+}
+
+
 def reference_address(target, base, va, off, kind):
     """Decode an image-relative jump table entry or a PC-relative displacement."""
     if kind == 3:  # IMAGE_REL_AMD64_ADDR32NB
@@ -33,6 +45,8 @@ def main():
     for va, (name, _) in vm.collect_live_src_symbols(src).items():
         symbols[name].add(va)
     for name, va in RUNTIME_TARGETS.items():
+        symbols[name].add(va)
+    for name, va in ALLOCATOR_TARGETS.items():
         symbols[name].add(va)
     pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
     for library in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []):
@@ -69,6 +83,8 @@ def main():
                     # Free functions and globals may be nested in anonymous namespaces.
                     decorated = re.fullmatch(r"\?(\w+)@(?:(?:\w+|\?A0x[0-9a-fA-F]+)@)*@[Y3].+", name)
                     identifier = decorated[1] if decorated else name
+                    if decorated and name.startswith(f"?{identifier}@BufferCleanup@@") and identifier in ALLOCATOR_TARGETS:
+                        dest = symbols[identifier]
                     suffix = re.search(r"_(?:0x)?(1[0-9a-fA-F]{8})$", identifier)
                     if suffix:
                         dest = {int(suffix[1], 16)}

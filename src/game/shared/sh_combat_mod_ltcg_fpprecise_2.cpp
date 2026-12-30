@@ -802,6 +802,38 @@ static DECOMP_NOINLINE void Transform_140A6FE90(byte* geom)
     Multiply_140A6FCF0(*Field<Matrix*>(geom,0x78),*Field<Matrix*>(offset,0x90),Field<Matrix>(offset,0x50));
 }
 
+// @decomp va=0x140a81410 symbol=UpdateGeomPosition_140A81410 status=cleaned name=UpdateGeomPosition subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void UpdateGeomPosition_140A81410(byte* geom)
+{
+    Invalidate_140A816D0(geom);
+    if (Field<byte*>(geom,0xc0))
+    {
+        Transform_140A6FE90(geom);
+        CopyPosition(geom);
+        const Vector& p = *Field<Vector*>(geom,0x80);
+        float zPos = p.z;
+        float yPos = p.y;
+        Field<float>(geom,0x90) = p.x;
+        Field<float>(geom,0x94) = yPos;
+        Field<float>(geom,0x98) = zPos;
+    }
+    if (Field<int>(geom,0x10)==4)
+    {
+        const Vector& v = Field<Vector>(geom,0x2e90);
+        float offx = v.x;
+        const Vector& p = *Field<Vector*>(geom,0x80);
+        const Matrix& m = *Field<Matrix*>(geom,0x78);
+        Vector& center = Field<Vector>(geom,0x2e9c);
+        center.x = offx*m.m[0][0]+m.m[0][1]*v.y+m.m[0][2]*v.z+p.x;
+        center.y = m.m[1][0]*v.x+m.m[1][1]*v.y+m.m[1][2]*v.z+p.y;
+        center.z = m.m[2][0]*v.x+m.m[2][1]*v.y+m.m[2][2]*v.z+p.z;
+        const Vector tmp = {center.x,center.y,center.z};
+        Field<float>(geom,0x90) = tmp.x;
+        Field<float>(geom,0x94) = tmp.y;
+        Field<float>(geom,0x98) = tmp.z;
+    }
+}
+
 // @decomp va=0x140aa6020 symbol=SetBodyPosition_140AA6020 status=cleaned name=SetBodyPosition subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void SetBodyPosition_140AA6020(byte* body,float x,float y,float z,bool reset,bool update)
 {

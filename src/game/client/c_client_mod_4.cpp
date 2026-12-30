@@ -43,6 +43,8 @@ struct VideoOptionsPanel_t
     void* m_pValueEntry;  // 0x440
     u8 m_pad448[0x68];
     TextLabel_t* m_pWarn; // 0x4B0
+    u8 m_pad4B8[0x7A6 - 0x4B8];
+    bool updating;
 };
 
 extern "C" void sub_1401E1300(SimpleString* dst, const char* src, size_t len);
@@ -201,4 +203,26 @@ extern "C" DECOMP_NOINLINE void Func_1409ABE20(VideoOptionsPanel_t* self, void* 
     ((FnTwoInt)warn->vtbl[0x240 / 8])(warn, 0, 0);
     ((FnNoArg)warn->vtbl[0x28 / 8])(warn);
     ((FnNoArg)(*(void***)self->m_pWarn)[0x878 / 8])(self->m_pWarn);
+}
+
+extern "C" void UpdateWarning_1409AC350(VideoOptionsPanel_t*, bool);
+
+// @decomp va=0x1409acbf0 symbol=VideoOptions_ValueChanged_1409ACBF0 status=cleaned name=VideoOptionsPanel::ValueChanged subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void VideoOptions_ValueChanged_1409ACBF0(VideoOptionsPanel_t* self)
+{
+    if (self->updating)
+        return;
+    self->updating = true;
+    float value = self->m_pSlider->m_flValue;
+    bool enabled = static_cast<unsigned>(value) != 0;
+    char buffer[21];
+    SimpleString str;
+    IntToString(str, static_cast<int>(value), buffer);
+    using SetText = void (*)(void*, const char*);
+    void* entry = self->m_pValueEntry;
+    const char* text = str.m_Cap >= 16 ? str.m_Ptr : str.m_Buf;
+    reinterpret_cast<SetText>((*reinterpret_cast<void***>(entry))[0x778 / 8])(entry, text);
+    str.Destroy();
+    UpdateWarning_1409AC350(self, enabled);
+    self->updating = false;
 }

@@ -1195,21 +1195,23 @@ static FORCEINLINE void Skip(Buffer* b, ptrdiff_t n, ptrdiff_t capacity)
         return;
     }
     b->error &= ~2;
-    if (pos < b->offset || pos + 1 > b->offset + b->capacity)
+    if (pos < b->offset || pos + 1 > b->capacity + b->offset)
         b->getOverflow(b, -1);
 }
 
 extern "C" ptrdiff_t PeekLineLength_14047E0E0(Buffer*);
 
+template<bool Direct>
 static FORCEINLINE void ReadLineBytes(Buffer* b, void* output, ptrdiff_t size)
 {
     if (size > 0 && CheckLine(b, size))
     {
-        memcpy(output, Cursor(b->data - b->offset) + b->get, size);
+        memcpy(output, (Direct ? b->data - b->offset : Cursor(b->data - b->offset)) + b->get, size);
         b->get += size;
     }
 }
 
+template<bool Direct = false>
 static FORCEINLINE void GetLine(Buffer* b, char* output, ptrdiff_t capacity)
 {
     if (b->error)
@@ -1225,12 +1227,12 @@ static FORCEINLINE void GetLine(Buffer* b, char* output, ptrdiff_t capacity)
     }
     else if (n <= capacity)
     {
-        ReadLineBytes(b, output, n - 1);
+        ReadLineBytes<Direct>(b, output, n - 1);
         output[n - 1] = 0;
     }
     else
     {
-        ReadLineBytes(b, output, capacity - 1);
+        ReadLineBytes<Direct>(b, output, capacity - 1);
         output[capacity - 1] = 0;
         Skip(b, n, capacity);
     }
@@ -1240,11 +1242,18 @@ static FORCEINLINE int FoldLower(int character) {
     return static_cast<unsigned int>(character - 'A') <= ('Z' - 'A') ? character + ('a' - 'A') : character;
 }
 
+static FORCEINLINE const byte* Step(const byte* p, u64 offset)
+{
+    u64 next;
+    _addcarry_u64(0, reinterpret_cast<u64>(p), offset, &next);
+    return reinterpret_cast<const byte*>(next);
+}
+
 template<bool Advance>
 static FORCEINLINE int CompareType(const unsigned char* rhs, const unsigned char* lhs) {
     for (;;) {
         int left = lhs[0], right = rhs[0];
-        if (Advance) lhs = Cursor(lhs + 1);
+        if (Advance) lhs = Cursor(Step(lhs, 1));
         if (left == right) {
             if (left == 0)
                 return 0;
@@ -1260,8 +1269,8 @@ static FORCEINLINE int CompareType(const unsigned char* rhs, const unsigned char
         }
         left = lhs[Advance ? 0 : 1];
         right = rhs[1];
-        lhs = Cursor(lhs + (Advance ? 1 : 2));
-        rhs = Cursor(rhs + 2);
+        lhs = Cursor(Step(lhs, Advance ? 1 : 2));
+        rhs = Step(rhs, 2);
         if (left == right) {
             if (left == 0)
                 return 0;
@@ -1393,6 +1402,104 @@ extern "C" DECOMP_NOINLINE void LoadPullClasses_1408E1150()
     g_Loaded_14D4E6F5B = true;
     if (buffer.grow >= 0 && buffer.data)
         Memory()->Free(buffer.data);
+}
+
+struct CurvePoint
+{
+    int type;
+    float x, y;
+};
+struct ResponseCurve
+{
+    int transform;
+    int count;
+    CurvePoint points[20];
+};
+
+// @decomp va=0x1405b18a0 symbol=LoadResponseCurve_1405B18A0 status=cleaned subsys=client_entities
+extern "C" DECOMP_NOINLINE bool LoadResponseCurve_1405B18A0(const char* filename, ResponseCurve* curve)
+{
+    curve->transform = 0;
+    curve->count = 0;
+    alignas(16) Buffer buffer;
+    _mm_store_si128(reinterpret_cast<__m128i*>(&buffer.data), _mm_setzero_si128());
+    buffer.grow = 0;
+    buffer.flags = 1;
+    buffer.get = 0;
+    buffer.put = 0;
+    buffer.error = 0;
+    buffer.tabs = 0;
+    buffer.offset = 0;
+    buffer.maxPut = 0;
+    buffer.getOverflow = GetOverflow_1401F9930;
+    buffer.putOverflow = PutOverflow_14047F000;
+    buffer.swap = buffer.bigEndian = 0;
+
+    FileSystem* fs = g_FS_14D40B390 + 1;
+    auto* methods = fs->table;
+    bool success;
+    if (!methods->Read(fs, filename, nullptr, &buffer, 0, 0, nullptr))
+        goto failed;
+    char line[260];
+    for (;;)
+    {
+        do
+        {
+            SkipSpaces(&buffer);
+        } while (SkipComment_14047DD40(&buffer));
+        GetLine<true>(&buffer, line, sizeof(line));
+        if (!*line)
+            break;
+
+        byte transform[260];
+        if (Scan_1401DBD60(line, "TRANSFORM: %255s", transform) == 1)
+        {
+            if (!CompareType<true>((const byte*)"linear", transform))
+                curve->transform = 0;
+            else if (!CompareType<true>((const byte*)"squared", transform))
+                curve->transform = 1;
+            else if (!CompareType<true>((const byte*)"cubed", transform))
+                curve->transform = 2;
+            else if (!CompareType<true>((const byte*)"quad", transform))
+                curve->transform = 3;
+            else
+                goto failed;
+            continue;
+        }
+
+        byte name[260];
+        float x, y;
+        if (Scan_1401DBD60(line, "%255s %f %f", name, &x, &y) != 3)
+            goto failed;
+        int type = 0;
+        if (CompareType<true>((const byte*)"LINEAR", name) && !CompareType<true>((const byte*)"FLAT", name))
+            type = 1;
+        if (curve->count >= 20)
+            goto failed;
+        auto& point = curve->points[curve->count];
+        point.type = type;
+        point.x = x;
+        point.y = y;
+        if (point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1)
+            goto failed;
+        if (curve->count > 0 && curve->points[curve->count - 1].x > point.x)
+            goto failed;
+        ++curve->count;
+    }
+    success = true;
+    goto done;
+
+failed:
+    success = false;
+    curve->count = 1;
+    curve->transform = 0;
+    curve->points[0].x = 1;
+    curve->points[0].y = 1;
+    curve->points[0].type = 0;
+done:
+    if (buffer.grow >= 0 && buffer.data)
+        Memory()->Free(buffer.data);
+    return success;
 }
 } // namespace src_m11
 

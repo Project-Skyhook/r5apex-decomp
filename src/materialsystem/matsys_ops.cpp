@@ -1,5 +1,9 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+
+extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* lock);
+extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* lock);
+
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
@@ -1273,7 +1277,7 @@ extern "C" DECOMP_NOINLINE void CmdQueue_Drain_1403CAE90(CmdQueue_3cae90* self)
         u32 off = self->readOffset;
         CmdFunc_3cae90 fn = *reinterpret_cast<CmdFunc_3cae90*>(chunk->data + off);
         u8* end = fn(chunk->data + off + 8);
-        EnterCriticalSection(self->lock);
+        AcquireSRWLockExclusive(self->lock);
         u32 newOff = static_cast<u32>(end - self->head->data);
         CmdChunk_3cae90* cur = self->head;
         if (newOff < cur->size)
@@ -1291,7 +1295,7 @@ extern "C" DECOMP_NOINLINE void CmdQueue_Drain_1403CAE90(CmdQueue_3cae90* self)
             cur->size = 0;
             self->readOffset = 0;
         }
-        LeaveCriticalSection(self->lock);
+        ReleaseSRWLockExclusive(self->lock);
     }
 }
 } // namespace ag_u9
@@ -1719,9 +1723,9 @@ extern "C" DECOMP_NOINLINE void RenderTriple_Release(s32 handle)
     entry->b->vtbl->Release(entry->b);
     if (entry->c)
         entry->c->vtbl->Release(entry->c);
-    EnterCriticalSection(g_renderTripleCS_3f07d0);
+    AcquireSRWLockExclusive(g_renderTripleCS_3f07d0);
     RFixedArray_FreeSlot(g_renderTripleArr_3f07d0, handle);
-    LeaveCriticalSection(g_renderTripleCS_3f07d0);
+    ReleaseSRWLockExclusive(g_renderTripleCS_3f07d0);
 }
 
 // =============================================================================

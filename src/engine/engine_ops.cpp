@@ -220,8 +220,8 @@ namespace ag_u1 {
 // lookup, processor affinity query, proxy factory, AVI connect, and handle batch.
 
 extern "C" {
-    __declspec(dllimport) void AcquireSRWLockExclusive(void* lock);                       // 0x1412969c0
-    __declspec(dllimport) void ReleaseSRWLockExclusive(void* lock);                       // 0x1412969b0
+    __declspec(dllimport) void EnterCriticalSection(void* lock);                       // 0x1412969c0
+    __declspec(dllimport) void LeaveCriticalSection(void* lock);                       // 0x1412969b0
     __declspec(dllimport) void* GetCurrentProcess();                                      // 0x1412968e0
     __declspec(dllimport) s32 GetProcessAffinityMask(void* h, u64* procMask, u64* sysMask); // 0x1412964c8
 }
@@ -405,7 +405,7 @@ extern u8 g_CmdLineLock; // 0x1481e4400
 // @decomp va=0x14045dde0 symbol=CCommandLine_CheckParm status=cleaned name=CCommandLine::vfunc_4 subsys=engine_core
 extern "C" DECOMP_NOINLINE const char* CCommandLine_CheckParm(CmdLineObj* self, const char* psz, const char** ppszValue)
 {
-    AcquireSRWLockExclusive(&g_CmdLineLock);
+    EnterCriticalSection(&g_CmdLineLock);
     const char* res = nullptr;
     if (ppszValue)
         *ppszValue = nullptr;
@@ -421,7 +421,7 @@ extern "C" DECOMP_NOINLINE const char* CCommandLine_CheckParm(CmdLineObj* self, 
         }
         res = self->argv[i];
     }
-    ReleaseSRWLockExclusive(&g_CmdLineLock);
+    LeaveCriticalSection(&g_CmdLineLock);
     return res;
 }
 
@@ -485,9 +485,9 @@ extern u32 g_ClientBits[];  // 0x14182e610
 extern "C" DECOMP_NOINLINE bool CEngineClient_vfunc30(void* self, s32 idx)
 {
     (void)self;
-    AcquireSRWLockExclusive(&g_ClientBitsLock);
+    EnterCriticalSection(&g_ClientBitsLock);
     bool res = (g_ClientBits[(s64)idx >> 5] & (1u << (idx & 31))) != 0;
-    ReleaseSRWLockExclusive(&g_ClientBitsLock);
+    LeaveCriticalSection(&g_ClientBitsLock);
     return res;
 }
 
@@ -575,10 +575,10 @@ extern HandleEntry24* g_HandleArr_1e3c60; // 0x14172e0a0
 // @decomp va=0x1401e3c60 symbol=HandleArr_ResolveBatch status=cleaned name=sub_1401e3c60 subsys=engine_core
 extern "C" DECOMP_NOINLINE void HandleArr_ResolveBatch(void** out, const u16* indices, s32 count)
 {
-    AcquireSRWLockExclusive(&g_HandleArrLock_1e3c60);
+    EnterCriticalSection(&g_HandleArrLock_1e3c60);
     for (s32 i = 0; i < count; ++i)
         out[i] = g_HandleArr_1e3c60[indices[i]].ptr;
-    ReleaseSRWLockExclusive(&g_HandleArrLock_1e3c60);
+    LeaveCriticalSection(&g_HandleArrLock_1e3c60);
 }
 } // namespace ag_u1
 
@@ -1598,7 +1598,7 @@ struct BikMgr2
     u16 head;         // +0x20
 };
 
-extern "C" __declspec(dllimport) void __stdcall Bik_SetPaused(BikStreamState2* state, s32 paused);
+extern "C" __declspec(dllimport) int __stdcall BinkSetSoundOnOff(BikStreamState2* state, s32 enabled);
 
 // @decomp va=0x1402b29b0 symbol=CBik_vfunc_71 status=cleaned name=CBik::vfunc_71 subsys=engine_core
 extern "C" DECOMP_NOINLINE void __fastcall CBik_vfunc_71(BikMgr2* self)
@@ -1607,7 +1607,7 @@ extern "C" DECOMP_NOINLINE void __fastcall CBik_vfunc_71(BikMgr2* self)
     {
         BikItem2* item = self->items[(size_t)idx * 2];
         if (item && item->state)
-            Bik_SetPaused(item->state, 1);
+            BinkSetSoundOnOff(item->state, 1);
     }
 }
 
@@ -1618,7 +1618,7 @@ extern "C" DECOMP_NOINLINE void __fastcall CBik_vfunc_72(BikMgr2* self)
     {
         BikItem2* item = self->items[(size_t)idx * 2];
         if (item && item->state)
-            Bik_SetPaused(item->state, 0);
+            BinkSetSoundOnOff(item->state, 0);
     }
 }
 

@@ -27,7 +27,7 @@ __declspec(dllimport) void  __stdcall AcquireSRWLockExclusive(RTL_SRW_SYS* srw);
 __declspec(dllimport) void  __stdcall ReleaseSRWLockExclusive(RTL_SRW_SYS* srw);
 __declspec(dllimport) void* __stdcall GetCurrentThread();
 __declspec(dllimport) int   __stdcall SetThreadPriority(void* hThread, int nPriority);
-__declspec(dllimport) u64   __stdcall GetTickCount64();
+__declspec(dllimport) void* __stdcall GetForegroundWindow();
 __declspec(dllimport) u32   __stdcall timeBeginPeriod(u32 uPeriod);
 __declspec(dllimport) void  __stdcall Sleep(u32 dwMilliseconds);
 }
@@ -889,7 +889,7 @@ extern void*                   g_pTelemetrySessionSys;
 extern u8                      g_bTelemetryOptBusySys;
 extern void                  (*g_pfnBikSetPropSys)(void* h, int prop, void* val);
 extern StaticAllocObjSys       g_StaticAllocSys;
-extern u64                     g_nWatchdogLastTimeSys;
+extern void*                   g_WatchdogForegroundWindow;
 extern u8                      g_bWatchdogInitSys;
 extern IStudioBoneCacheSys*    g_pStudioBoneCacheSys;
 extern IMatSysVideoSys*        g_pMatSysVideoSys;
@@ -1241,7 +1241,7 @@ extern "C" void Watchdog_ThreadLoop()
     SetThreadPriority(GetCurrentThread(), -1);
     for (;;)
     {
-        g_nWatchdogLastTimeSys = GetTickCount64();
+        g_WatchdogForegroundWindow = GetForegroundWindow();
         if (!g_bWatchdogInitSys)
         {
             g_bWatchdogInitSys = 1;

@@ -1,6 +1,10 @@
 // Source Engine networksystem: snapshot/relay helpers, CVEngineServer queries, movie capture, and presence updates.
 #include "tier0/platform.h"
 
+extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* lock);
+extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* lock);
+
+
 #include <cstring>
 #include <cstdarg>
 #include <intrin.h>
@@ -687,16 +691,16 @@ extern "C" DECOMP_NOINLINE void NetRelay_ResetAllState()
     uint32 t = BatchC_PlatMSTime();
     memset(g_BatchC_RelayBlock, 0, sizeof(g_BatchC_RelayBlock));
     *reinterpret_cast<uint64*>(g_BatchC_RelayBlock + 0x20) = t;
-    EnterCriticalSection(g_BatchC_ConnCS);
+    AcquireSRWLockExclusive(g_BatchC_ConnCS);
     g_pBatchC_ConnHead = 0;
-    LeaveCriticalSection(g_BatchC_ConnCS);
-    EnterCriticalSection(g_BatchC_FlagCS);
+    ReleaseSRWLockExclusive(g_BatchC_ConnCS);
+    AcquireSRWLockExclusive(g_BatchC_FlagCS);
     g_nBatchC_FlagA = 0;
     g_bBatchC_FlagB = 0;
     g_nBatchC_FlagC = 0;
     g_BatchC_FlagPair[0] = 2;
     g_BatchC_FlagPair[1] = 2;
-    LeaveCriticalSection(g_BatchC_FlagCS);
+    ReleaseSRWLockExclusive(g_BatchC_FlagCS);
     BatchC_ClearPeerTable();
 }
 
@@ -974,7 +978,7 @@ extern "C" DECOMP_NOINLINE void Net_StartMovieCapture(const char* path)
 // @decomp va=0x140321d00 symbol=NetPres_SetStatusString status=cleaned name=NetPres_SetStatusString subsys=network
 extern "C" DECOMP_NOINLINE void NetPres_SetStatusString(const char* str)
 {
-    EnterCriticalSection(g_BatchG_PresCS);
+    AcquireSRWLockExclusive(g_BatchG_PresCS);
     if (NetInlineStrncmpNeq(g_szBatchG_PresStr, str, 0x200))
     {
         BatchG_Strncpy(g_szBatchG_PresStr, str, 0x200);
@@ -986,7 +990,7 @@ extern "C" DECOMP_NOINLINE void NetPres_SetStatusString(const char* str)
             val = 1;
         g_bBatchG_PresFlagA = val;
     }
-    LeaveCriticalSection(g_BatchG_PresCS);
+    ReleaseSRWLockExclusive(g_BatchG_PresCS);
 }
 
 // @decomp va=0x1402d0070 symbol=NetPool_ClearList status=cleaned name=NetPool_ClearList subsys=network
@@ -1126,7 +1130,7 @@ extern "C" int32 g_nBatchJ_MovieRate;
 // @decomp va=0x14034dfa0 symbol=NetRelay_SendPacket3E status=cleaned name=NetRelay_SendPacket3E subsys=network
 extern "C" DECOMP_NOINLINE void NetRelay_SendPacket3E(uint64 payload)
 {
-    EnterCriticalSection(g_BatchJ_RingCS);
+    AcquireSRWLockExclusive(g_BatchJ_RingCS);
     if (g_BatchJ_Ring.m_nPos + 1 < 0x5140)
     {
         g_BatchJ_Ring.m_Buf[g_BatchJ_Ring.m_nPos] = 0xFF;
@@ -1142,13 +1146,13 @@ extern "C" DECOMP_NOINLINE void NetRelay_SendPacket3E(uint64 payload)
         *reinterpret_cast<uint64*>(&g_BatchJ_Ring.m_Buf[g_BatchJ_Ring.m_nPos]) = payload;
         g_BatchJ_Ring.m_nPos += 8;
     }
-    LeaveCriticalSection(g_BatchJ_RingCS);
+    ReleaseSRWLockExclusive(g_BatchJ_RingCS);
 }
 
 // @decomp va=0x14034df10 symbol=NetRelay_SendPacket3D status=cleaned name=NetRelay_SendPacket3D subsys=network
 extern "C" DECOMP_NOINLINE void NetRelay_SendPacket3D(uint64 payload)
 {
-    EnterCriticalSection(g_BatchJ_RingCS);
+    AcquireSRWLockExclusive(g_BatchJ_RingCS);
     if (g_BatchJ_Ring.m_nPos + 1 < 0x5140)
     {
         g_BatchJ_Ring.m_Buf[g_BatchJ_Ring.m_nPos] = 0xFF;
@@ -1164,7 +1168,7 @@ extern "C" DECOMP_NOINLINE void NetRelay_SendPacket3D(uint64 payload)
         *reinterpret_cast<uint64*>(&g_BatchJ_Ring.m_Buf[g_BatchJ_Ring.m_nPos]) = payload;
         g_BatchJ_Ring.m_nPos += 8;
     }
-    LeaveCriticalSection(g_BatchJ_RingCS);
+    ReleaseSRWLockExclusive(g_BatchJ_RingCS);
 }
 
 // @decomp va=0x1402d9df0 symbol=Net_RefreshOriginState status=cleaned name=Net_RefreshOriginState subsys=network
@@ -1274,11 +1278,11 @@ extern "C" DECOMP_NOINLINE void NetRelay_SendFlush34()
         g_BatchJ_Ring.m_Buf[g_BatchJ_Ring.m_nPos] = 0x34;
         ++g_BatchJ_Ring.m_nPos;
     }
-    EnterCriticalSection(g_BatchJ_RingCS);
+    AcquireSRWLockExclusive(g_BatchJ_RingCS);
     BatchK_RingFlush();
     g_BatchJ_Ring.m_nMeta = 0;
     g_BatchJ_Ring.m_nPos = 0;
-    LeaveCriticalSection(g_BatchJ_RingCS);
+    ReleaseSRWLockExclusive(g_BatchJ_RingCS);
 }
 
 // @decomp va=0x140315720 symbol=CVEngineServer_SetMapDesc status=cleaned name=CVEngineServer::SetMapDesc subsys=network

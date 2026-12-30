@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* lock);
+extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* lock);
+
+
 #include <cstring>
 #include <intrin.h>
 
@@ -930,15 +934,15 @@ extern "C" DECOMP_NOINLINE void CMaterial_ReleaseShaderSlots(uint8* self)
         BatchI_ReleaseShader(shB);
     if ((self[0x88] & 0x40) && *reinterpret_cast<uint16*>(self + 0x11C) != 0x3FFFu)
     {
-        EnterCriticalSection(g_BatchI_SlotCSA);
+        AcquireSRWLockExclusive(g_BatchI_SlotCSA);
         uint32 idxA = *reinterpret_cast<uint16*>(self + 0x11C);
         g_BatchI_SlotBitsA[idxA >> 6] &= ~(1ULL << (idxA & 0x3F));
-        LeaveCriticalSection(g_BatchI_SlotCSA);
+        ReleaseSRWLockExclusive(g_BatchI_SlotCSA);
     }
-    EnterCriticalSection(g_BatchI_SlotCSB);
+    AcquireSRWLockExclusive(g_BatchI_SlotCSB);
     uint32 idxB = *reinterpret_cast<uint16*>(self + 0x11E);
     g_BatchI_SlotBitsB[idxB >> 6] &= ~(1ULL << (idxB & 0x3F));
     BatchI_OnSlotFreed();
-    LeaveCriticalSection(g_BatchI_SlotCSB);
+    ReleaseSRWLockExclusive(g_BatchI_SlotCSB);
 }
 

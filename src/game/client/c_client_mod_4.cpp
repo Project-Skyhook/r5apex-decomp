@@ -226,3 +226,52 @@ extern "C" DECOMP_NOINLINE void VideoOptions_ValueChanged_1409ACBF0(VideoOptions
     UpdateWarning_1409AC350(self, enabled);
     self->updating = false;
 }
+
+
+extern "C" VideoOptionsPanel_t* FindMenu_1407861B0(void*);
+extern "C" unsigned long ParseUnsigned_1411ADE6C(const char*, char**, int);
+
+static FORCEINLINE void FormatLimit(SimpleString& out, unsigned value, char* buffer)
+{
+    char* end = buffer + 21;
+    char* p = end;
+    do
+    {
+        *--p = static_cast<char>('0' + value % 10);
+        value /= 10;
+    } while (value);
+    out.m_Buf[0] = 0;
+    _mm_storeu_si128(reinterpret_cast<__m128i*>(&out.m_Size), _mm_set_epi64x(15, 0));
+    if (p != end)
+        sub_1401E1300(&out, p, end - p);
+}
+
+// @decomp va=0x1407891b0 symbol=VideoOptions_TextChanged_1407891B0 status=cleaned name=VideoOptionsPanel::TextChanged subsys=client_entities
+extern "C" DECOMP_NOINLINE void VideoOptions_TextChanged_1407891B0(void* panel)
+{
+    auto self = FindMenu_1407861B0(panel);
+    if (self->updating)
+        return;
+    self->updating = true;
+    using GetText = void (*)(void*, char*, int);
+    char text[16];
+    void* entry = self->m_pValueEntry;
+    reinterpret_cast<GetText>((*reinterpret_cast<void***>(entry))[0x790 / 8])(entry, text, sizeof(text));
+    unsigned value = ParseUnsigned_1411ADE6C(text, nullptr, 10);
+    unsigned limit = static_cast<unsigned>(self->m_pSlider->m_flMax);
+    if (value > limit)
+    {
+        value = limit;
+        char buffer[21];
+        SimpleString str;
+        FormatLimit(str, limit, buffer);
+        using SetText = void (*)(void*, const char*);
+        entry = self->m_pValueEntry;
+        const char* corrected = str.m_Cap >= 16 ? str.m_Ptr : str.m_Buf;
+        reinterpret_cast<SetText>((*reinterpret_cast<void***>(entry))[0x778 / 8])(entry, corrected);
+        str.Destroy();
+    }
+    UpdateWarning_1409AC350(self, value != 0);
+    sub_14094DD90(self->m_pSlider, static_cast<float>(value), false);
+    self->updating = false;
+}

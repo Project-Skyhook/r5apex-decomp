@@ -1033,7 +1033,7 @@ struct EventSlot34c
     u8 pad08[0xd0];
 };
 
-extern CRITICAL_SECTION g_EventCS34c;
+extern SRWLOCK g_EventCS34c;
 extern EventSlot34c g_EventSlots34c[];
 extern "C" u32 __fastcall Plat_MSTime34c(void); // 0x140466c70
 
@@ -1041,8 +1041,8 @@ extern "C" u32 __fastcall Plat_MSTime34c(void); // 0x140466c70
 extern "C" DECOMP_NOINLINE void __fastcall EventTrace_StampSlot(s32 idx)
 {
     u64 t = Plat_MSTime34c();
-    EnterCriticalSection(&g_EventCS34c);
+    AcquireSRWLockExclusive(&g_EventCS34c);
     g_EventSlots34c[idx].timestamp = t;
-    LeaveCriticalSection(&g_EventCS34c);
+    ReleaseSRWLockExclusive(&g_EventCS34c);
 }
 } // namespace ag_u2

@@ -1362,10 +1362,11 @@ extern "C" DECOMP_NOINLINE void __fastcall Server_UpdateVisFlag(ServerVis30d* se
 }
 
 // =============================================================================
-// 0x1402daaa0 - Clear NetConsole items and close handles
+// 0x1402daaa0 - Clear NetConsole items and close sockets
 // =============================================================================
-struct NetConsoleItem2da { HANDLE handle; u8 data[0x18]; void* ctx; };
-struct NetConsoleCb2da { u64 pad00; u64 pad08; void (__fastcall* OnClose)(void* self, HANDLE h, void* data, void* ctx); };
+extern "C" __declspec(dllimport) int __stdcall closesocket(u64 socket);
+struct NetConsoleItem2da { u64 socket; u8 data[0x18]; void* ctx; };
+struct NetConsoleCb2da { u64 pad00; u64 pad08; void (__fastcall* OnClose)(void* self, u64 socket, void* data, void* ctx); };
 struct NetConsoleList2da { NetConsoleCb2da** cb; NetConsoleItem2da* items; u8 pad10[0x10]; s32 count; };
 
 // @decomp va=0x1402daaa0 symbol=NetConsole_ClearItems status=cleaned name=sub_1402daaa0 subsys=network
@@ -1376,8 +1377,8 @@ extern "C" DECOMP_NOINLINE void __fastcall NetConsole_ClearItems(NetConsoleList2
     {
         NetConsoleItem2da* it = &self->items[i];
         if (self->cb)
-            (*self->cb)->OnClose(self->cb, it->handle, it->data, it->ctx);
-        CloseHandle(it->handle);
+            (*self->cb)->OnClose(self->cb, it->socket, it->data, it->ctx);
+        closesocket(it->socket);
     }
     self->count = 0;
 }
@@ -1954,8 +1955,8 @@ namespace ag_u18 {
 // dispatch loop, and reference-counted handle wrappers.
 
 extern "C" {
-    __declspec(dllimport) void AcquireSRWLockExclusive(void* lock); // 0x1412969c0
-    __declspec(dllimport) void ReleaseSRWLockExclusive(void* lock); // 0x1412969b0
+    __declspec(dllimport) void EnterCriticalSection(void* lock); // 0x1412969c0
+    __declspec(dllimport) void LeaveCriticalSection(void* lock); // 0x1412969b0
     __declspec(dllimport) s32 RegQueryValueExA(
         void* hKey, const char* name, u32* reserved, u32* type, void* data, u32* size); // 0x141296060
 }
@@ -1978,14 +1979,14 @@ struct NetListOwner
 // @decomp va=0x1402cfab0 symbol=NetList_GetTail status=cleaned name=sub_1402cfab0 subsys=network
 extern "C" DECOMP_NOINLINE NetListNode* NetList_GetTail(NetListOwner* self)
 {
-    AcquireSRWLockExclusive(&g_NetListLock);
+    EnterCriticalSection(&g_NetListLock);
     NetListNode* cur = self->head;
     if (cur)
     {
         while (cur->next)
             cur = cur->next;
     }
-    ReleaseSRWLockExclusive(&g_NetListLock);
+    LeaveCriticalSection(&g_NetListLock);
     return cur;
 }
 

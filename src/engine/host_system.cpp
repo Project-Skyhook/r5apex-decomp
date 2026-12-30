@@ -2,6 +2,10 @@
 // EngineClient, VRenderView, EngineTrace, ClientState & engine destructors
 
 #include "tier0/platform.h"
+
+extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* lock);
+extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* lock);
+
 #include "mathlib/vector.h"
 
 // ============================================================================
@@ -1308,82 +1312,82 @@ extern "C" DECOMP_NOINLINE int CEngineClient_GetDemoTick(void* /*self*/)
 // @decomp va=0x140200d40 symbol=CEngineClient_GetMatchDiff status=cleaned name=CEngineClient::vfunc_435 subsys=engine_core
 extern "C" DECOMP_NOINLINE int CEngineClient_GetMatchDiff(void* /*self*/)
 {
-    EnterCriticalSection(g_MatchLock);
+    AcquireSRWLockExclusive(g_MatchLock);
     int val = g_nMatchVal3 - g_nMatchVal4;
-    LeaveCriticalSection(g_MatchLock);
+    ReleaseSRWLockExclusive(g_MatchLock);
     return val;
 }
 
 // @decomp va=0x140200d80 symbol=CEngineClient_ConsumeMatchFlag6 status=cleaned name=CEngineClient::vfunc_436 subsys=engine_core
 extern "C" DECOMP_NOINLINE u8 CEngineClient_ConsumeMatchFlag6(void* /*self*/)
 {
-    EnterCriticalSection(g_MatchLock);
+    AcquireSRWLockExclusive(g_MatchLock);
     u8 val = g_bMatchFlag6;
     g_bMatchFlag6 = 0;
-    LeaveCriticalSection(g_MatchLock);
+    ReleaseSRWLockExclusive(g_MatchLock);
     return val;
 }
 
 // @decomp va=0x140200dc0 symbol=CEngineClient_GetMatchFlag1 status=cleaned name=CEngineClient::vfunc_437 subsys=engine_core
 extern "C" DECOMP_NOINLINE u8 CEngineClient_GetMatchFlag1(void* /*self*/)
 {
-    EnterCriticalSection(g_MatchLock);
+    AcquireSRWLockExclusive(g_MatchLock);
     u8 val = g_bMatchFlag1;
-    LeaveCriticalSection(g_MatchLock);
+    ReleaseSRWLockExclusive(g_MatchLock);
     return val;
 }
 
 // @decomp va=0x140201050 symbol=CEngineClient_GetMatchVal1 status=cleaned name=CEngineClient::vfunc_444 subsys=engine_core
 extern "C" DECOMP_NOINLINE int CEngineClient_GetMatchVal1(void* /*self*/)
 {
-    EnterCriticalSection(g_MatchLock);
+    AcquireSRWLockExclusive(g_MatchLock);
     int val = g_nMatchVal1;
-    LeaveCriticalSection(g_MatchLock);
+    ReleaseSRWLockExclusive(g_MatchLock);
     return val;
 }
 
 // @decomp va=0x140201080 symbol=CEngineClient_GetMatchFlag2 status=cleaned name=CEngineClient::vfunc_445 subsys=engine_core
 extern "C" DECOMP_NOINLINE u8 CEngineClient_GetMatchFlag2(void* /*self*/)
 {
-    EnterCriticalSection(g_MatchLock);
+    AcquireSRWLockExclusive(g_MatchLock);
     u8 val = g_bMatchFlag2;
-    LeaveCriticalSection(g_MatchLock);
+    ReleaseSRWLockExclusive(g_MatchLock);
     return val;
 }
 
 // @decomp va=0x1402010b0 symbol=CEngineClient_GetMatchFlag3 status=cleaned name=CEngineClient::vfunc_446 subsys=engine_core
 extern "C" DECOMP_NOINLINE u8 CEngineClient_GetMatchFlag3(void* /*self*/)
 {
-    EnterCriticalSection(g_MatchLock);
+    AcquireSRWLockExclusive(g_MatchLock);
     u8 val = g_bMatchFlag3;
-    LeaveCriticalSection(g_MatchLock);
+    ReleaseSRWLockExclusive(g_MatchLock);
     return val;
 }
 
 // @decomp va=0x140201250 symbol=CEngineClient_GetMatchVal2 status=cleaned name=CEngineClient::vfunc_451 subsys=engine_core
 extern "C" DECOMP_NOINLINE int CEngineClient_GetMatchVal2(void* /*self*/)
 {
-    EnterCriticalSection(g_MatchLock);
+    AcquireSRWLockExclusive(g_MatchLock);
     int val = g_nMatchVal2;
-    LeaveCriticalSection(g_MatchLock);
+    ReleaseSRWLockExclusive(g_MatchLock);
     return val;
 }
 
 // @decomp va=0x140201280 symbol=CEngineClient_GetMatchFlag4 status=cleaned name=CEngineClient::vfunc_452 subsys=engine_core
 extern "C" DECOMP_NOINLINE u8 CEngineClient_GetMatchFlag4(void* /*self*/)
 {
-    EnterCriticalSection(g_MatchLock);
+    AcquireSRWLockExclusive(g_MatchLock);
     u8 val = g_bMatchFlag4;
-    LeaveCriticalSection(g_MatchLock);
+    ReleaseSRWLockExclusive(g_MatchLock);
     return val;
 }
 
 // @decomp va=0x1402012b0 symbol=CEngineClient_GetMatchFlag5 status=cleaned name=CEngineClient::vfunc_453 subsys=engine_core
 extern "C" DECOMP_NOINLINE u8 CEngineClient_GetMatchFlag5(void* /*self*/)
 {
-    EnterCriticalSection(g_MatchLock);
+    AcquireSRWLockExclusive(g_MatchLock);
     u8 val = g_bMatchFlag5;
-    LeaveCriticalSection(g_MatchLock);
+    ReleaseSRWLockExclusive(g_MatchLock);
     return val;
 }
 

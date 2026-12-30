@@ -2533,7 +2533,7 @@ struct BikFlagObj_Q1
 extern "C" {
 extern __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* pLock);
 extern __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* pLock);
-extern __declspec(dllimport) u16  __stdcall RtlHashOrSlot_Q1(void* pPtr);
+extern __declspec(dllimport) u16  __stdcall QueryDepthSList(void* pPtr);
 
 extern u8 g_KeyValSysBuf_Q1[16];
 extern void KV_SetValA_Q1(KeyValuesObj_Q1* self, void* a2, void* a3);
@@ -2599,8 +2599,8 @@ extern u8   g_StudioRenderObj_Q1[16];
 extern "C" DECOMP_NOINLINE s32 MemBin_CompareA(const s32* pA, const s32* pB)
 {
     u8* pBase = MemPool_GetA_Q1();
-    s32 nA = RtlHashOrSlot_Q1(pBase + 0x70 + (s64)(*pA) * 64);
-    nA -= RtlHashOrSlot_Q1(pBase + 0x70 + (s64)(*pB) * 64);
+    s32 nA = QueryDepthSList(pBase + 0x70 + (s64)(*pA) * 64);
+    nA -= QueryDepthSList(pBase + 0x70 + (s64)(*pB) * 64);
     return nA;
 }
 
@@ -2608,8 +2608,8 @@ extern "C" DECOMP_NOINLINE s32 MemBin_CompareA(const s32* pA, const s32* pB)
 extern "C" DECOMP_NOINLINE s32 MemBin_CompareB(const s32* pA, const s32* pB)
 {
     u8* pBase = MemPool_GetB_Q1();
-    s32 nA = RtlHashOrSlot_Q1(pBase + 0x70 + (s64)(*pA) * 64);
-    nA -= RtlHashOrSlot_Q1(pBase + 0x70 + (s64)(*pB) * 64);
+    s32 nA = QueryDepthSList(pBase + 0x70 + (s64)(*pA) * 64);
+    nA -= QueryDepthSList(pBase + 0x70 + (s64)(*pB) * 64);
     return nA;
 }
 

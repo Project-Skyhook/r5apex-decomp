@@ -429,7 +429,7 @@ extern "C" void ScrollBar_SetButtonsEnabled(ScrollBarCP* self, bool bState)
 extern "C" __declspec(dllimport) void* __stdcall GetClipboardData(uint32_t format);
 extern "C" __declspec(dllimport) int __stdcall OpenClipboard(void* hwnd);
 extern "C" __declspec(dllimport) int __stdcall CloseClipboard();
-extern "C" __declspec(dllimport) void* __stdcall GetActiveWindow();
+extern "C" __declspec(dllimport) void* __stdcall GetDesktopWindow();
 extern "C" __declspec(dllimport) size_t __stdcall GlobalSize(void* hMem);
 
 // @decomp va=0x140511e90 symbol=CSystem_GetClipboardTextCount status=cleaned name=CSystem::GetClipboardTextCount subsys=vgui_and_input
@@ -437,7 +437,7 @@ extern "C" size_t CSystem_GetClipboardTextCount(void* self)
 {
     (void)self;
     size_t count = 0;
-    if (OpenClipboard(GetActiveWindow()))
+    if (OpenClipboard(GetDesktopWindow()))
     {
         void* hMem = GetClipboardData(1);
         if (hMem)

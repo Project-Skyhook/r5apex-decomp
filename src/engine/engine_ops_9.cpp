@@ -2118,9 +2118,9 @@ struct SRWLOCK_EC
 };
 
 extern "C" {
-    __declspec(dllimport) void EnterCriticalSection(void* cs); // 0x141296960
-    __declspec(dllimport) void LeaveCriticalSection(void* cs); // 0x141296968
-    __declspec(dllimport) void InitHelper_12960d8();           // 0x1412960d8
+    __declspec(dllimport) void AcquireSRWLockExclusive(void* cs); // 0x141296960
+    __declspec(dllimport) void ReleaseSRWLockExclusive(void* cs); // 0x141296968
+    __declspec(dllimport) void AVIFileInit();           // 0x1412960d8
 }
 
 // =============================================================================
@@ -2312,7 +2312,7 @@ extern "C" DECOMP_NOINLINE s32 CAvi_Init(void* self)
     ConnectTier_46f2a0(8, 0);
     if (g_pCVar_2abd10)
         ConnectTier_46f2a0(0, 0);
-    InitHelper_12960d8();
+    AVIFileInit();
     return 1;
 }
 
@@ -2381,13 +2381,13 @@ extern IResMgr_4566f0* g_pResMgr_4566f0; // 0x14d40b320
 // @decomp va=0x1404566f0 symbol=ResMgr_RegisterItem status=cleaned name=sub_1404566f0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void ResMgr_RegisterItem(ResDesc_4566f0* desc)
 {
-    EnterCriticalSection(g_resCS_4566f0);
+    AcquireSRWLockExclusive(g_resCS_4566f0);
     IResItem_4566f0* item = g_pResMgr_4566f0->vtbl->Register(
         g_pResMgr_4566f0, desc, desc->flag110, 3, true, desc->extra108);
     *desc->out = item;
     if (!g_pResMgr_4566f0->vtbl->IsDeferred(g_pResMgr_4566f0))
         (*desc->out)->vtbl->OnRegistered(*desc->out);
-    LeaveCriticalSection(g_resCS_4566f0);
+    ReleaseSRWLockExclusive(g_resCS_4566f0);
 }
 
 // =============================================================================

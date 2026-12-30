@@ -167,7 +167,7 @@ struct CBik
 extern "C" {
 extern IMaterialSystem* g_pMaterialSystem;
 extern IBikInterface*   g_pBikGlobal;
-extern bool             g_bBinkAudioNull;
+extern bool             g_bBinkNoDevice;
 extern void*            g_ITextureRegeneratorVtable;
 
 extern void SizedDelete(void* ptr, size_t size);
@@ -177,9 +177,9 @@ extern void BikChannel_Stop(BinkChannel_t* pChannel);
 extern void BikMaterial_UpdateVolume(CBikMaterial* pMat);
 
 extern __declspec(dllimport) int  __stdcall BinkSetSoundSystem(void* openFn, void* param);
-extern __declspec(dllimport) void __stdcall BinkOpenNull();
-extern __declspec(dllimport) void __stdcall BinkOpenMiles();
+extern __declspec(dllimport) void __stdcall BinkOpenWaveOut();
 extern __declspec(dllimport) void __stdcall BinkOpenDirectSound();
+extern __declspec(dllimport) void __stdcall BinkOpenMiles();
 extern __declspec(dllimport) void __stdcall BinkOpenXAudio2();
 }
 
@@ -492,23 +492,23 @@ extern "C" DECOMP_NOINLINE u32 CBik_GetAPitch(CBik* self, u16 hMaterial)
     return pMat->m_Buffers[pMat->m_nCurrentBuffer].m_nAPitch;
 }
 
-// @decomp va=0x1402b20e0 symbol=CBik_SetMilesSoundDevice status=cleaned name=CBik::vfunc_55 subsys=engine_core
-extern "C" DECOMP_NOINLINE bool CBik_SetMilesSoundDevice(CBik* /*self*/, void* pDevice)
+// @decomp va=0x1402b20e0 symbol=CBik_SetDirectSoundDevice status=cleaned name=CBik::vfunc_55 subsys=engine_core
+extern "C" DECOMP_NOINLINE bool CBik_SetDirectSoundDevice(CBik* /*self*/, void* pDevice)
 {
-    g_bBinkAudioNull = false;
-    return BinkSetSoundSystem((void*)BinkOpenMiles, pDevice) != 0;
+    g_bBinkNoDevice = false;
+    return BinkSetSoundSystem((void*)BinkOpenDirectSound, pDevice) != 0;
 }
 
-// @decomp va=0x1402b2110 symbol=CBik_SetDirectSoundDevice status=cleaned name=CBik::vfunc_56 subsys=engine_core
-extern "C" DECOMP_NOINLINE bool CBik_SetDirectSoundDevice(CBik* /*self*/, void* pDevice)
+// @decomp va=0x1402b2110 symbol=CBik_SetMilesSoundDevice status=cleaned name=CBik::vfunc_56 subsys=engine_core
+extern "C" DECOMP_NOINLINE bool CBik_SetMilesSoundDevice(CBik* /*self*/, void* pDevice)
 {
     if (!pDevice)
     {
-        g_bBinkAudioNull = true;
-        return BinkSetSoundSystem((void*)BinkOpenNull, NULL) != 0;
+        g_bBinkNoDevice = true;
+        return BinkSetSoundSystem((void*)BinkOpenWaveOut, NULL) != 0;
     }
-    g_bBinkAudioNull = false;
-    return BinkSetSoundSystem((void*)BinkOpenDirectSound, pDevice) != 0;
+    g_bBinkNoDevice = false;
+    return BinkSetSoundSystem((void*)BinkOpenMiles, pDevice) != 0;
 }
 
 // @decomp va=0x1402b2160 symbol=CBik_SetXAudio2Device status=cleaned name=CBik::vfunc_57 subsys=engine_core
@@ -516,10 +516,10 @@ extern "C" DECOMP_NOINLINE bool CBik_SetXAudio2Device(CBik* /*self*/, void* pDev
 {
     if (!pDevice)
     {
-        g_bBinkAudioNull = true;
-        return BinkSetSoundSystem((void*)BinkOpenNull, NULL) != 0;
+        g_bBinkNoDevice = true;
+        return BinkSetSoundSystem((void*)BinkOpenWaveOut, NULL) != 0;
     }
-    g_bBinkAudioNull = false;
+    g_bBinkNoDevice = false;
     return BinkSetSoundSystem((void*)BinkOpenXAudio2, pDevice) != 0;
 }
 

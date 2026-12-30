@@ -291,7 +291,7 @@ extern __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* pLock)
 extern __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* pLock);
 extern __declspec(dllimport) void __stdcall QueryPerformanceFrequency(s64* lpFreq);
 extern __declspec(dllimport) void __stdcall QueryPerformanceCounter(s64* lpCount);
-extern __declspec(dllimport) void __stdcall GetSystemInfo(void* lpSysInfo);
+extern __declspec(dllimport) void __stdcall GlobalMemoryStatus(void* status);
 }
 
 // ============================================================================
@@ -627,11 +627,11 @@ extern "C" DECOMP_NOINLINE void Render_SwapFrameId(s32 nNewId)
     g_nCurFrameId = nNewId;
 }
 
-// @decomp va=0x140296b90 symbol=Sys_QuerySystemInfoStub status=cleaned name=Sys_QuerySystemInfoStub subsys=engine_core
-extern "C" DECOMP_NOINLINE void Sys_QuerySystemInfoStub()
+// @decomp va=0x140296b90 symbol=Sys_QueryMemoryStatus status=cleaned name=Sys_QueryMemoryStatus subsys=engine_core
+extern "C" DECOMP_NOINLINE void Sys_QueryMemoryStatus()
 {
-    u8 sysInfo[0x40];
-    GetSystemInfo(sysInfo);
+    alignas(8) u8 memoryStatus[0x40];
+    GlobalMemoryStatus(memoryStatus);
 }
 
 // @decomp va=0x1402aefd0 symbol=BikMaterial_SetParams status=cleaned name=BikMaterial_SetParams subsys=engine_core

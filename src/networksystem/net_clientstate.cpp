@@ -1,5 +1,9 @@
 #include "tier0/platform.h"
 
+extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* lock);
+extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* lock);
+
+
 #include <cstring>
 
 // ============================================================================
@@ -619,9 +623,9 @@ extern "C" DECOMP_NOINLINE void CL_UpdateStringTableEntry(void* unused, IStringT
 extern "C" DECOMP_NOINLINE void Net_ResizeRingFromConVar()
 {
     int32 size = g_pCvarRingBufSize->m_nValue;
-    EnterCriticalSection(g_NetRingCS);
+    AcquireSRWLockExclusive(g_NetRingCS);
     Net_ResizeRingBuf(g_NetRingBuf, size * 2, true);
-    LeaveCriticalSection(g_NetRingCS);
+    ReleaseSRWLockExclusive(g_NetRingCS);
 }
 
 // ============================================================================
@@ -679,9 +683,9 @@ extern "C" DECOMP_NOINLINE const char* CLC_VoiceData_ToString(CLC_VoiceDataNamed
 extern "C" DECOMP_NOINLINE void Net_ResizeRingFromConVar2()
 {
     int32 size = g_pCvarRingBufSize2->m_nValue;
-    EnterCriticalSection(g_NetRingCS2);
+    AcquireSRWLockExclusive(g_NetRingCS2);
     Net_ResizeRingBuf(g_NetRingBuf2, size * 2, true);
-    LeaveCriticalSection(g_NetRingCS2);
+    ReleaseSRWLockExclusive(g_NetRingCS2);
 }
 
 // @decomp va=0x140330d10 symbol=NetVec_Init256 status=cleaned name=NetVec_Init256 subsys=network

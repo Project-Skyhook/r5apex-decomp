@@ -14,7 +14,7 @@ struct TrackedEntry200
     s32 value;
 };
 
-extern CRITICAL_SECTION g_TrackedCS200;
+extern SRWLOCK g_TrackedCS200;
 extern s64 g_nTrackedCount200;
 extern TrackedEntry200* g_TrackedEntries200[];
 extern s64 g_nMaxTrackedVal200;
@@ -22,7 +22,7 @@ extern s64 g_nMaxTrackedVal200;
 // @decomp va=0x140200fa0 symbol=CEngineClient_vfunc_441 status=cleaned name=CEngineClient::vfunc_441 subsys=engine_core
 extern "C" DECOMP_NOINLINE void __fastcall CEngineClient_vfunc_441(void* /*self*/, s32 val)
 {
-    EnterCriticalSection(&g_TrackedCS200);
+    AcquireSRWLockExclusive(&g_TrackedCS200);
     s64 count = g_nTrackedCount200;
     for (s32 i = 0; i < (s32)count; ++i)
     {
@@ -34,7 +34,7 @@ extern "C" DECOMP_NOINLINE void __fastcall CEngineClient_vfunc_441(void* /*self*
             break;
         }
     }
-    LeaveCriticalSection(&g_TrackedCS200);
+    ReleaseSRWLockExclusive(&g_TrackedCS200);
 }
 } // namespace ag_u0
 
@@ -89,7 +89,7 @@ namespace ag_u2 {
 // 0x1402011d0 - CEngineClient::vfunc_450
 // =============================================================================
 struct CommItem201 { u8 active; u8 pad01[3]; s32 id; };
-extern CRITICAL_SECTION g_CommLock201;    // 0x14c063640
+extern SRWLOCK g_CommLock201;    // 0x14c063640
 extern s64 g_CommMaxA201;                 // 0x167105c08
 extern s64 g_CommCountA201;               // 0x167105c18
 extern CommItem201* g_CommItemsA201[];    // 0x167105c28
@@ -98,7 +98,7 @@ extern "C" void __fastcall Comm_Notify201(s32 kind, s32 id); // 0x14031d460
 // @decomp va=0x1402011d0 symbol=CEngineClient_vfunc_450 status=cleaned name=CEngineClient::vfunc_450 subsys=engine_core
 extern "C" DECOMP_NOINLINE void __fastcall CEngineClient_vfunc_450(void* /*self*/, s32 id)
 {
-    EnterCriticalSection(&g_CommLock201);
+    AcquireSRWLockExclusive(&g_CommLock201);
     for (s32 i = 0; i < (s32)g_CommCountA201; ++i)
     {
         CommItem201* item = g_CommItemsA201[i];
@@ -109,7 +109,7 @@ extern "C" DECOMP_NOINLINE void __fastcall CEngineClient_vfunc_450(void* /*self*
             break;
         }
     }
-    LeaveCriticalSection(&g_CommLock201);
+    ReleaseSRWLockExclusive(&g_CommLock201);
     Comm_Notify201(1, id);
 }
 } // namespace ag_u2

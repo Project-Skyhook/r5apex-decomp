@@ -1,5 +1,9 @@
 // Source Engine networksystem: string/peer/PData tables, CVEngineServer queries, user messages, and relay heartbeats.
 #include "tier0/platform.h"
+
+extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* lock);
+extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* lock);
+
 #include <string.h>
 #include <stdarg.h>
 #include <intrin.h>
@@ -442,14 +446,14 @@ extern "C" DECOMP_NOINLINE const char* Net_GetSignonStateName(int32 state)
 // @decomp va=0x14034c200 symbol=NetRelay_GetPeerInfo status=cleaned name=NetRelay_GetPeerInfo subsys=network
 extern "C" DECOMP_NOINLINE bool NetRelay_GetPeerInfo(int32 idx, NetRelayInfoBlock* out)
 {
-    EnterCriticalSection(g_NetRelayLock);
+    AcquireSRWLockExclusive(g_NetRelayLock);
     if (idx >= g_nNetRelayPeerCount)
     {
-        LeaveCriticalSection(g_NetRelayLock);
+        ReleaseSRWLockExclusive(g_NetRelayLock);
         return false;
     }
     *out = *g_pNetRelayPeers[idx];
-    LeaveCriticalSection(g_NetRelayLock);
+    ReleaseSRWLockExclusive(g_NetRelayLock);
     return true;
 }
 
@@ -468,13 +472,13 @@ extern "C" DECOMP_NOINLINE int32 TextureList_CompareSize(void* unused, void** a,
 // @decomp va=0x14034bff0 symbol=NetRelay_ClearPeerTable status=cleaned name=NetRelay_ClearPeerTable subsys=network
 extern "C" DECOMP_NOINLINE void NetRelay_ClearPeerTable()
 {
-    EnterCriticalSection(g_NetRelayLock);
+    AcquireSRWLockExclusive(g_NetRelayLock);
     g_nNetRelayPeerCount = 0;
     memset(g_NetRelayHeader, 0, sizeof(g_NetRelayHeader));
     memset(g_NetRelayPeerTable, 0, sizeof(g_NetRelayPeerTable));
     for (uint32 i = 0; i < 0x800; ++i)
         g_NetRelayPeerTable[i].m_nIndex = i;
-    LeaveCriticalSection(g_NetRelayLock);
+    ReleaseSRWLockExclusive(g_NetRelayLock);
 }
 
 // @decomp va=0x14035d7b0 symbol=PData_AllocItemDefs status=cleaned name=PData_AllocItemDefs subsys=network
@@ -1534,13 +1538,13 @@ extern "C" DECOMP_NOINLINE void NetRelay_SendHeartbeat(uint8 arg)
     g_nBatchI_LastHbTime = now;
     if (g_BatchI_Ring.m_nPos + 0x67 >= 0x4DE)
     {
-        EnterCriticalSection(g_BatchI_RingCS);
+        AcquireSRWLockExclusive(g_BatchI_RingCS);
         BatchI_RingFlush();
         g_BatchI_Ring.m_nMeta = 0;
         g_BatchI_Ring.m_nPos = 0;
-        LeaveCriticalSection(g_BatchI_RingCS);
+        ReleaseSRWLockExclusive(g_BatchI_RingCS);
     }
-    EnterCriticalSection(g_BatchI_RingCS);
+    AcquireSRWLockExclusive(g_BatchI_RingCS);
     if (g_BatchI_Ring.m_nPos + 1 < 0x5140)
     {
         g_BatchI_Ring.m_Buf[g_BatchI_Ring.m_nPos] = 0xFF;
@@ -1556,7 +1560,7 @@ extern "C" DECOMP_NOINLINE void NetRelay_SendHeartbeat(uint8 arg)
         g_BatchI_Ring.m_Buf[g_BatchI_Ring.m_nPos] = arg;
         ++g_BatchI_Ring.m_nPos;
     }
-    LeaveCriticalSection(g_BatchI_RingCS);
+    ReleaseSRWLockExclusive(g_BatchI_RingCS);
 }
 
 // @decomp va=0x1402bf650 symbol=Net_AdvanceDemoQueue status=cleaned name=Net_AdvanceDemoQueue subsys=network

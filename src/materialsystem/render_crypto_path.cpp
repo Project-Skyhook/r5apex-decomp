@@ -1,6 +1,10 @@
 // IceKey cipher schedule/decrypt, path normalization, and async file open helpers.
 
 #include "tier0/platform.h"
+
+extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* lock);
+extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* lock);
+
 #include <cstring>
 #include <intrin.h>
 
@@ -102,9 +106,9 @@ extern "C" u32 FS_OpenAsyncHandle_140439300(const char* path, int unusedFlags, s
     if (handle == reinterpret_cast<void*>(-1))
         return 0xFFFFFFFFu;
 
-    EnterCriticalSection(g_FileArrayCS_16721D220);
+    AcquireSRWLockExclusive(g_FileArrayCS_16721D220);
     u32 slot = RFixedArray_FindSlot_1404363F0(g_FileArray_16721D200);
-    LeaveCriticalSection(g_FileArrayCS_16721D220);
+    ReleaseSRWLockExclusive(g_FileArrayCS_16721D220);
 
     if (outSize)
     {

@@ -3,6 +3,10 @@
 // Source Engine: Engine core panel traversal, active-panel lookup, video playback sync, heap sift-down, memory stats printing, CThread destructor, and Ebisu language helpers (/fp:precise).
 
 #include "tier0/platform.h"
+
+extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* lock);
+extern "C" __declspec(dllimport) unsigned char __stdcall TryAcquireSRWLockExclusive(void* lock);
+
 #include <intrin.h>
 
 extern "C"
@@ -305,7 +309,7 @@ extern "C" DECOMP_NOINLINE void Bik_UpdatePlaybackState(BikPlayer_S2J* self)
 {
     if (!self)
         return;
-    if (!TryEnterCriticalSection(self->m_cs))
+    if (!TryAcquireSRWLockExclusive(self->m_cs))
         return;
     if (self->m_hMaterial != 0xffff && !self->m_bClosed)
     {
@@ -316,7 +320,7 @@ extern "C" DECOMP_NOINLINE void Bik_UpdatePlaybackState(BikPlayer_S2J* self)
                 g_pBik_S2J->vtbl->Pause(g_pBik_S2J, self->m_hMaterial);
                 self->m_flPauseStart = Sys_FloatTime_S2J();
             }
-            LeaveCriticalSection(self->m_cs);
+            ReleaseSRWLockExclusive(self->m_cs);
             return;
         }
         if (self->m_flPauseStart >= 0.0)
@@ -330,7 +334,7 @@ extern "C" DECOMP_NOINLINE void Bik_UpdatePlaybackState(BikPlayer_S2J* self)
         {
             if (self->m_bLooping)
             {
-                LeaveCriticalSection(self->m_cs);
+                ReleaseSRWLockExclusive(self->m_cs);
                 return;
             }
             if (Sys_FloatTime_S2J() - self->m_flStartTime >= (f64)self->m_flDuration)
@@ -349,7 +353,7 @@ extern "C" DECOMP_NOINLINE void Bik_UpdatePlaybackState(BikPlayer_S2J* self)
             }
         }
     }
-    LeaveCriticalSection(self->m_cs);
+    ReleaseSRWLockExclusive(self->m_cs);
 }
 
 // @decomp va=0x14044d3b0 symbol=Startup_RunWithGuardAndExit status=cleaned name=sub_14044d3b0 subsys=engine_core

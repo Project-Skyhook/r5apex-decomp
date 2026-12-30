@@ -403,7 +403,7 @@ extern "C" {
 __declspec(dllimport) uint32_t __stdcall SetBkColor(HDC, uint32_t);
 __declspec(dllimport) uint32_t __stdcall GetBkColor(HDC);
 __declspec(dllimport) uint32_t __stdcall SetTextColor(HDC, uint32_t);
-__declspec(dllimport) BOOL __stdcall ExtTextOutW(HDC, int, int, uint32_t, const RECT*, const wchar_t*, uint32_t, const int*);
+__declspec(dllimport) BOOL __stdcall ExtTextOutA(HDC, int, int, uint32_t, const RECT*, const char*, uint32_t, const int*);
 __declspec(dllimport) BOOL __stdcall Polygon(HDC, const POINT*, int);
 __declspec(dllimport) BOOL __stdcall EnableWindow(HWND, BOOL);
 __declspec(dllimport) BOOL __stdcall ShowWindow(HWND, int);
@@ -537,7 +537,7 @@ void Win32Surface_DrawFilledRect(CWin32Surface* self, int x0, int y0, int x1, in
     rc.top = y0;
     rc.right = x1;
     rc.bottom = y1;
-    ExtTextOutW(self->m_pCurrentPanel->Plat()->hdc, 0, 0, 2, &rc, nullptr, 0, nullptr);
+    ExtTextOutA(self->m_pCurrentPanel->Plat()->hdc, 0, 0, 2, &rc, nullptr, 0, nullptr);
 }
 
 extern void MatSystemSurface_DrawSetTexture(CMatSystemSurface* self, int id);

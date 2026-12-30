@@ -1,5 +1,9 @@
 // Consolidated Source Engine decompilation unit.
 #include <stddef.h>
+
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lock);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lock);
+
 #include "tier0/platform.h"
 
 // --- Merged from engine_ops_19.cpp ---
@@ -140,8 +144,8 @@ extern "C" DECOMP_NOINLINE void Bik_SyncFrameCount(AgNm1EngineCore::BikObj_2aded
     struct ScopedSRWLock
     {
         AgNm1EngineCore::SRWLOCK_EC* p;
-        ScopedSRWLock(AgNm1EngineCore::SRWLOCK_EC* x) : p(x) { AcquireSRWLockExclusive(p); }
-        ~ScopedSRWLock() { ReleaseSRWLockExclusive(p); }
+        ScopedSRWLock(AgNm1EngineCore::SRWLOCK_EC* x) : p(x) { EnterCriticalSection(p); }
+        ~ScopedSRWLock() { LeaveCriticalSection(p); }
     };
     ScopedSRWLock a(&self->lockA);
     ScopedSRWLock b(&self->lockB);

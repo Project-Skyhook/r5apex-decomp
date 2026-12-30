@@ -8,8 +8,8 @@
 // ============================================================================
 
 extern "C" {
-__declspec(dllimport) void* __stdcall GetWindowLongPtrA(void* hWnd, int nIndex);
-__declspec(dllimport) void* __stdcall SetWindowLongPtrA(void* hWnd, int nIndex, void* dwNewLong);
+__declspec(dllimport) void* __stdcall GetWindowLongPtrW(void* hWnd, int nIndex);
+__declspec(dllimport) void* __stdcall SetWindowLongPtrW(void* hWnd, int nIndex, void* dwNewLong);
 __declspec(dllimport) void  __stdcall SetLastError(u32 dwErrCode);
 
 void   EngineHost_SizedDelete(void* ptr, size_t size);
@@ -640,9 +640,9 @@ extern "C" void CGame_AttachToWindow()
     if (!g_hGameWindow)
         return;
 
-    g_pfnOldWndProc = GetWindowLongPtrA(g_hGameWindow, -4);
+    g_pfnOldWndProc = GetWindowLongPtrW(g_hGameWindow, -4);
     SetLastError(0);
-    SetWindowLongPtrA(g_hGameWindow, -4, reinterpret_cast<void*>(Engine_WindowProc));
+    SetWindowLongPtrW(g_hGameWindow, -4, reinterpret_cast<void*>(Engine_WindowProc));
 
     if (g_pInputSystemHost)
     {
@@ -679,7 +679,7 @@ extern "C" DECOMP_NOINLINE void CGame_DetachFromWindow()
     }
 
     SetLastError(0);
-    SetWindowLongPtrA(g_hGameWindow, -4, g_pfnOldWndProc);
+    SetWindowLongPtrW(g_hGameWindow, -4, g_pfnOldWndProc);
 }
 
 // @decomp va=0x140299500 symbol=CGame_ShutdownWindow status=cleaned name=CGame::ShutdownWindow subsys=engine_core

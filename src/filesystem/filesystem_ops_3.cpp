@@ -1,5 +1,9 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lock);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lock);
+
 #include <intrin.h>
 #include <cstring>
 
@@ -38,12 +42,12 @@ extern "C" DECOMP_NOINLINE void CInputSystem_vfunc42(InputSysObj* self, s32* out
 {
     void* ms = g_MatSys_3a1510;
     reinterpret_cast<void(*)(void*)>((*reinterpret_cast<void***>(ms))[0xc8 / 8])(ms);
-    AcquireSRWLockExclusive(self->lock);
+    EnterCriticalSection(self->lock);
     *outX = self->dx;
     *outY = self->dy;
     self->dx = 0;
     self->dy = 0;
-    ReleaseSRWLockExclusive(self->lock);
+    LeaveCriticalSection(self->lock);
     if (*reinterpret_cast<s32*>(g_FrameFlags_3a1510 + 0x6c) != 0)
     {
         MatCtxGuard ctx(reinterpret_cast<void*(*)(void*)>(

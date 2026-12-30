@@ -1,6 +1,6 @@
 // @decomp-ltcg
 #include "vscript/script_instance.h"
-#include "weapon_clip_network.h"
+#include "game/server/weapon_clip_network.h"
 
 using namespace ScriptBinding;
 namespace
@@ -9,8 +9,6 @@ struct Entity
 {
     void** vtable;
     u32 handle;
-    u8 pad[0xb2c - 12];
-    u32 effect;
 };
 
 struct Slot
@@ -33,8 +31,15 @@ static FORCEINLINE Entity* Lookup(u32 handle)
 }
 }
 
-// @decomp va=0x140fe1880 size=245 symbol=SQ_SetParticleEffectEntity_140FE1880 status=cleaned subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE int SQ_SetParticleEffectEntity_140FE1880(VM* vm)
+template<size_t Offset>
+struct LinkOwner
+{
+    u8 pad[Offset];
+    u32 link;
+};
+
+template<size_t Offset>
+static FORCEINLINE int SetEntityLink(VM* vm, const char* error)
 {
     void* receiver;
     if (!SQ_GetReceiver_1410586E0(vm, &receiver))
@@ -42,13 +47,25 @@ extern "C" DECOMP_NOINLINE int SQ_SetParticleEffectEntity_140FE1880(VM* vm)
     u64 address = _mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(&g_EntityType_1423A29D0)));
     Value arg = vm->args[1];
     Entity* target = static_cast<Entity*>(CastType(arg.tagLane, &arg, reinterpret_cast<SQTypeTag*>(address)));
-    Entity* entity = static_cast<Entity*>(receiver);
+    LinkOwner<Offset>* entity = static_cast<LinkOwner<Offset>*>(receiver);
     if (!target)
-        DevWarning_8ddb70("Invalid entity; must specify a particle effect.");
-    else if (Lookup(entity->effect) != target)
+        DevWarning_8ddb70(error);
+    else if (Lookup(entity->link) != target)
     {
         NetworkScript::MarkNetworkChange(reinterpret_cast<u8*>(entity) + 0x58);
-        entity->effect = target->handle;
+        entity->link = target->handle;
     }
     return Finish(vm, 0);
+}
+
+// @decomp va=0x140fe1880 size=245 symbol=SQ_SetParticleEffectEntity_140FE1880 status=cleaned subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE int SQ_SetParticleEffectEntity_140FE1880(VM* vm)
+{
+    return SetEntityLink<0xb2c>(vm, "Invalid entity; must specify a particle effect.");
+}
+
+// @decomp va=0x140e67690 size=245 symbol=SQ_SetTerminalEntity_140E67690 status=cleaned name=SetTerminalEntity subsys=server_and_world
+extern "C" DECOMP_NOINLINE int SQ_SetTerminalEntity_140E67690(VM* vm)
+{
+    return SetEntityLink<0xb38>(vm, "Terminal entity is null.\n");
 }

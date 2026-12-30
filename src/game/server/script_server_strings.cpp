@@ -116,3 +116,26 @@ extern "C" DECOMP_NOINLINE int SQ_QueryPlayerString_140E762C0(VM* vm)
     PushString_141061A50(vm, value, -1);
     return Finish(vm, 1);
 }
+
+extern "C" const char g_EmptyStr_141324120[];
+extern "C" void* CreatePlayerDecoy_140BD6D50(
+    int unused, u8* owner, const char* name, const char* model, int first, int second,
+    float duration, bool enabled, bool alternate);
+
+// @decomp va=0x140e77940 size=220 symbol=SQ_CreatePlayerDecoy_140E77940 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE int SQ_CreatePlayerDecoy_140E77940(VM* vm)
+{
+    u8* owner;
+    if (!SQ_GetNetEntity_1410586E0(vm, &owner))
+        return -1;
+
+    Value* args = vm->args;
+    int enabled = args[6].integer;
+    float duration = args[5].type == 0x5000004 ? args[5].number : static_cast<float>(args[5].integer);
+    int second = args[4].type == 0x5000002 ? args[4].integer : static_cast<int>(args[4].number);
+    int first = args[3].type == 0x5000002 ? args[3].integer : static_cast<int>(args[3].number);
+    void* decoy = CreatePlayerDecoy_140BD6D50(first, owner, g_EmptyStr_141324120,
+        String(args[2]), first, second, duration, enabled != 0, false);
+    PushEntity_140B38440(vm, decoy);
+    return Finish(vm, 1);
+}

@@ -1198,6 +1198,30 @@ extern "C" DECOMP_NOINLINE void ResetBoneCacheAndUpdate_140CC7490(
     PostUpdate_140B4A6F0(self);
 }
 
+// @decomp va=0x140c94d80 size=119 symbol=EnvLight_TurnOn_140C94D80 status=cleaned name=sub_140c94d80 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void EnvLight_TurnOn_140C94D80(u8* self)
+{
+    using namespace AgS2BWorldScript;
+    const char* name = *reinterpret_cast<const char**>(self + 0xb18);
+    void* eng = g_pStringMgr_14D4EC388;
+    s32 index = *reinterpret_cast<s32*>(self + 0xb10);
+    void** methods = *reinterpret_cast<void***>(eng);
+    if (!name)
+    {
+        _ReadBarrier();
+        name = "m";
+    }
+    reinterpret_cast<void (*)(void*, s32, const char*)>(methods[0xd8 / 8])(
+        eng, index, name);
+    u32* p = reinterpret_cast<u32*>(self + 0x5b4);
+    u32 next = *p & ~1u;
+    if (*p != next)
+    {
+        NetworkStateChanged_0200(self);
+        *p = next;
+    }
+}
+
 // @decomp va=0x140c94e00 symbol=CommitStringAAndSetFlag_140C94E00 status=cleaned name=sub_140c94e00 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CommitStringAAndSetFlag_140C94E00(u8* self)
 {

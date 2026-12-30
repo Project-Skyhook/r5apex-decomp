@@ -673,6 +673,43 @@ static FORCEINLINE int RunUISoundCommand(VM* vm, const char* function, int actio
     return 0;
 }
 
+extern "C" void PushSound_1409A7890(const char*, int, VM*, const char*, u64);
+
+static FORCEINLINE int EmitUI(VM* vm, const char* function)
+{
+    int count = int(vm->top) - *reinterpret_cast<int*>(vm->pad + 0x54);
+    if (count - 1 != 1)
+    {
+        DevWarning_8ddb70("%s: Wrong number of arguments (wanted %d, got %d.)\n", function, 1, count - 1);
+        return -1;
+    }
+    Value arg;
+    const char* sound;
+    StringArgument(vm, &vm->args[1], &sound, arg);
+    if (!*sound)
+    {
+        DevWarning_8ddb70("%s: Sound name was empty string!\n", function);
+        return -1;
+    }
+    mode_1655B9644 = 2;
+    SoundName_14095B480(sound);
+    flags_1655B9648 = 8;
+    PushSound_1409A7890(function, 0, vm, sound, Dispatch_140956660(1));
+    return 1;
+}
+
+// @decomp va=0x1409b6530 symbol=EmitUISound_1409B6530 status=cleaned name=Script::EmitUISound subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE int EmitUISound_1409B6530(VM* vm)
+{
+    int result = EmitUI(vm, "EmitUISound");
+    if (vm->shared->hasError)
+    {
+        CSquirrelVM_PopPendingError(vm->shared->errorHandler, vm);
+        return -1;
+    }
+    return result;
+}
+
 // @decomp va=0x1409b6690 symbol=StopUISoundByName_1409B6690 status=cleaned name=Script::StopUISoundByName subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int StopUISoundByName_1409B6690(VM* vm)
 {

@@ -398,7 +398,7 @@ extern "C"
     extern IMemAlloc* g_pMemAlloc_14D40B538;
 
     void Warning_1408DDB70(const char* fmt, ...);
-    void GetEntityCenter_140E457B0(Vector* outVec, u8* ent);
+    void GetEntityCenter_140E457B0(Vector* outVec, u8* ent, const Vector* mins, const Vector* maxs);
     void ResetState_140D649B0(u8* self);
     void DoorThinkLoop_140C321B0(u8* self);
     void EntSetNextThink_140B5CEC0(u8* self, float time, const char* ctx);
@@ -446,7 +446,7 @@ static __forceinline void PurgeMem(CUtlMemory* mem)
 }
 
 // @decomp va=0x140e45d30 symbol=Script_GetEntCenter_140E45D30 status=cleaned name=sub_140e45d30 subsys=server_and_world
-extern "C" DECOMP_NOINLINE Vector* Script_GetEntCenter_140E45D30(Vector* outVec, u8* ent)
+extern "C" DECOMP_NOINLINE Vector* Script_GetEntCenter_140E45D30(Vector* outVec, u8* ent, const Vector* mins, const Vector* maxs)
 {
     if (!ent)
     {
@@ -455,7 +455,7 @@ extern "C" DECOMP_NOINLINE Vector* Script_GetEntCenter_140E45D30(Vector* outVec,
         return outVec;
     }
     Vector tmp;
-    GetEntityCenter_140E457B0(&tmp, ent);
+    GetEntityCenter_140E457B0(&tmp, ent, mins, maxs);
     *outVec = tmp;
     return outVec;
 }

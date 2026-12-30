@@ -42,4 +42,49 @@ static FORCEINLINE void RemoveAll(CUtlRBTree<Index, Size>* tree)
     tree->m_Root = invalid;
     tree->m_NumElements = 0;
 }
+
+template <size_t NodeSize, size_t ValueOffset, class LinksFn, class ReleaseFn>
+static DECOMP_FORCEINLINE void ClearTreeValues(CUtlRBTree<u16, NodeSize>* tree,
+    LinksFn getLinks, ReleaseFn releaseValue)
+{
+    constexpr u16 invalid = static_cast<u16>(-1);
+    if (tree->m_LastAlloc == invalid)
+        return;
+
+    u16 index = 0;
+    index = static_cast<u16>(index) >= static_cast<u16>(tree->m_nNumAllocated) ? invalid : index;
+    while (index != invalid)
+    {
+        if (static_cast<u16>(index) < static_cast<u16>(tree->m_nNumAllocated)
+            && index <= tree->m_LastAlloc && getLinks(tree, index)->m_Left != index)
+        {
+            auto* node = &tree->m_pElements[index];
+            releaseValue(node->m_pad + ValueOffset);
+            tree->m_pElements[index].m_Right = tree->m_FirstFree;
+            tree->m_pElements[index].m_Left = index;
+            tree->m_FirstFree = index;
+        }
+
+        if (index == tree->m_LastAlloc)
+            break;
+        u16 candidate = index + 1;
+        u16 next = invalid;
+        if (candidate < static_cast<u16>(tree->m_nNumAllocated))
+            next = candidate;
+        index = next;
+    }
+    tree->m_Root = invalid;
+    tree->m_NumElements = 0;
+}
+
+template <size_t NodeSize, class LinksFn, class ReleaseFn, class PurgeFn>
+static DECOMP_FORCEINLINE void PurgeTreeValues(CUtlRBTree<u16, NodeSize>* tree,
+    LinksFn getLinks, ReleaseFn releaseValue, PurgeFn purge)
+{
+    constexpr u16 invalid = static_cast<u16>(-1);
+    ClearTreeValues<NodeSize, 0>(tree, getLinks, releaseValue);
+    tree->m_FirstFree = invalid;
+    purge(&tree->m_pElements);
+    tree->m_LastAlloc = invalid;
+}
 }

@@ -677,6 +677,25 @@ extern "C" int Hud_Apply_140986150(void* self, VM* vm)
     return 0;
 }
 
+extern "C" void ApplyVector_140985CB0(void*, float, float, float, int);
+
+// @decomp va=0x140985b60 symbol=Hud_ApplyVector_140985B60 status=cleaned name=HudWidget::ScriptApplyVector subsys=hud_and_rui
+extern "C" int Hud_ApplyVector_140985B60(void* self, VM* vm)
+{
+    float x, y, z;
+    int mode = 0;
+    Read(vm->args[1], x);
+    Read(vm->args[2], y);
+    Read(vm->args[3], z);
+    if (int(vm->top) - *reinterpret_cast<int*>(vm->pad + 0x54) >= 5)
+    {
+        Read(vm->args[4], mode);
+        Pop(vm);
+    }
+    ApplyVector_140985CB0(self, x, y, z, mode);
+    return 0;
+}
+
 extern "C" void ApplyPair_140986540(void*, int, float, float, int);
 
 // @decomp va=0x140986400 symbol=Hud_ApplyPair_140986400 status=cleaned name=HudWidget::ScriptApplyPair subsys=hud_and_rui

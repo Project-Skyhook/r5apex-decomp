@@ -15,13 +15,14 @@ struct CollisionState
 
 struct DirtyList
 {
-    u8 pad[0x10400];
+    u32 handles[0x4100];
     u16 groups[0x4100];
     u32 boundaries[8];
     volatile s16 masks[8];
     volatile s16 combined;
     u16 reserved;
-    s32 count;
+    s32 boundaryCount;
+    volatile long queuedCount;
 };
 template<class Collision>
 static FORCEINLINE void UpdateGroup(DirtyList& list, Collision* self, u16 mask)
@@ -37,7 +38,7 @@ static FORCEINLINE void UpdateGroup(DirtyList& list, Collision* self, u16 mask)
     if (!added)
         return;
     _InterlockedOr16(&list.combined, mask);
-    s32 i = list.count - 1;
+    s32 i = list.boundaryCount - 1;
     while (i >= 0)
     {
         u32 cur = list.boundaries[i];

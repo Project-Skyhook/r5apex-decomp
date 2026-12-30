@@ -132,3 +132,40 @@ extern "C" DECOMP_NOINLINE int SQ_CollectActiveEntities_140C7FFC0(VM* vm)
     }
     return Finish(vm, 1);
 }
+
+extern "C" bool MatchesGroup_140BB6920(int filter, int state);
+
+// @decomp va=0x140c5b7d0 symbol=SQ_CollectLinkedEntities_140C5B7D0 status=cleaned name=SQ_CollectLinkedEntitiesByState subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_CollectLinkedEntities_140C5B7D0(VM* vm, int filter, bool useGroup)
+{
+    NewArray_141062040(vm, 0);
+    s32 count = g_entities_165C19898.count;
+    for (s32 i = 0; i < count; ++i)
+    {
+        u8* owner = g_entities_165C19898.items[i];
+        if (!(u8(~owner[0x230]) & 1))
+            continue;
+        u8* entity = Resolve(*reinterpret_cast<u32*>(owner + 0xd00));
+        if (!entity || !(u8(~entity[0x230]) & 1))
+            continue;
+        const s32 state = *reinterpret_cast<s32*>(entity + 0x594);
+        bool matches;
+        if (useGroup)
+            matches = MatchesGroup_140BB6920(filter, state);
+        else if (filter == -1)
+            matches = true;
+        else if (filter == -2)
+            matches = state != 1;
+        else
+            matches = filter == state;
+        if (!matches || entity[0x499] != 0)
+            continue;
+        if (Value* instance = GetInstance_140B5EB70(entity))
+        {
+            alignas(16) Value copy = *instance;
+            PushObject_141065150(vm, &copy);
+            Append_1410621F0(vm, -2);
+        }
+    }
+    return 1;
+}

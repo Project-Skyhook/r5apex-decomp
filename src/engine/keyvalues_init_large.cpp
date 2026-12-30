@@ -77,3 +77,10 @@ extern "C" DECOMP_NOINLINE Key* InitKeyValueUint64_140472F10(Key* key, const cha
     SetUint64_140475240(key, field, value);
     return key;
 }
+
+// @decomp va=0x140472d40 symbol=KeyValues_InitName status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE Key* KeyValues_InitName(Key* key, const char* name)
+{
+    key->Init(name);
+    return key;
+}

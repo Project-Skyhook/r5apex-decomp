@@ -39,6 +39,12 @@ ROOT = vm.ROOT
 VA_RE = re.compile(r"@decomp\b[^\n]*?\bva=(0x[0-9a-fA-F]{9,16})\b")
 
 
+def draft_object(build, cpp, rel_wip, incremental):
+    key = (hashlib.sha256(os.fsencode(cpp)).hexdigest()[:16] if incremental
+           else hashlib.md5(rel_wip.encode("utf-8")).hexdigest()[:8])
+    return build / "obj" / "_wip_dash" / f"{key}_{cpp.stem}.obj"
+
+
 def fingerprint(paths):
     h = hashlib.sha256()
     for path in paths:
@@ -174,7 +180,6 @@ def main() -> None:
     src_vas = collect_src_vas(src_dir)
     default_flags = list(cfg["expected_compiler"]["default_flags"])
     include_dirs = [src_dir, src_dir / "common", src_dir / "public"]
-    dash_obj_root = build_dir / "obj" / "_wip_dash"
     cache_key = cache_keys(cl_path, msvc_env, include_dirs) if args.incremental else None
     reused = set()
 
@@ -204,9 +209,7 @@ def main() -> None:
             continue
         remove_set = set(remove_flags)
         unit_flags = [f for f in default_flags if f not in remove_set] + extra_flags
-        h = (hashlib.sha256(os.fsencode(cpp)).hexdigest()[:16] if cache_key
-             else hashlib.md5(rel_wip.encode("utf-8")).hexdigest()[:8])
-        obj_path = dash_obj_root / f"{h}_{cpp.stem}.obj"
+        obj_path = draft_object(build_dir, cpp, rel_wip, args.incremental)
         draft_versions[cpp] = before
         work_items.append((cpp, rel_wip, obj_path, unit_flags, use_ltcg, directives))
 
@@ -259,7 +262,7 @@ def main() -> None:
                 compile_failed += 1
                 continue
             try:
-                obj_syms = vm.parse_ltcg_dll(dll_path, map_path) if use_ltcg else vm.parse_coff_obj(obj_path)
+                obj_syms = vm.parse_ltcg_dll(dll_path, map_path, directives) if use_ltcg else vm.parse_coff_obj(obj_path)
             except Exception:
                 compile_failed += 1
                 continue
@@ -398,6 +401,7 @@ def main() -> None:
             "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "compiler": cl_label,
             "wip_dir": str(wip_dir),
+            "incremental": args.incremental,
             "sweet_spot_count": len(sweet_spot),
             "sweet_spot_recoverable_bytes": sum(e["recoverable_bytes"] for e in sweet_spot),
             "candidates": deduped,

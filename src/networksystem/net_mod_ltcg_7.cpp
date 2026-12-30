@@ -25,6 +25,7 @@ struct BitWriter
     }
 };
 extern "C" void BitWriter_WriteUBitLong_1403380C0(BitWriter *, unsigned, int);
+// @decomp va=0x1401f95e0 symbol=WriteOneBit_1401F95E0 status=cleaned name=WriteOneBit subsys=engine_core linkage=internal
 static DECOMP_NOINLINE void WriteOneBit_1401F95E0(BitWriter *out, unsigned value)
 {
     out->Put(value);

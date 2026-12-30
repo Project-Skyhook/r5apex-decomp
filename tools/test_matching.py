@@ -756,6 +756,32 @@ class MatchingTools(unittest.TestCase):
         self.assertIsNone(conflicting_base(bases, "other", 0x1010, code, 1))
         self.assertEqual(conflicting_base(bases, "state", 0x1000, code, 5), (0x1000, 0x1004))
 
+    def test_private_function_identity(self):
+        d = dict(va="0x1401f95e0", symbol="WriteOneBit_1401F95E0", linkage="internal")
+        decorated = "?WriteOneBit_1401F95E0@?A0x465de1cd@src_m0@@YAXPEAUBitWriter@12@I@Z"
+        entry = (0x1020, 1, decorated, False)
+        roots = {"Pack": 0x1000}
+        self.assertEqual(vm.linked_internal_entries([d], [entry], roots),
+                         {d["symbol"]: (entry[0], decorated)})
+        self.assertEqual(named_function_address(decorated), int(d["va"], 16))
+        for entries in ([], [entry, entry], [(0x1000, 1, decorated, False)],
+                        [(0x1020, 1, decorated, True)], [(0x1020, 2, decorated, False)]):
+            with self.subTest(entries=entries), self.assertRaises(ValueError):
+                vm.linked_internal_entries([d], entries, roots)
+        with self.assertRaises(ValueError):
+            vm.linked_internal_entries([dict(d, va="0x1401f95e1")], [entry], roots)
+
+    def test_private_activity_writer(self):
+        source = (vm.ROOT / "src/engine/activity.cpp").read_text()
+        self.assertIn("linkage=internal", source)
+        self.path.write_text(source)
+        self.assertEqual(self.tool("verify_match.py", "--check-only").returncode, 0)
+        self.assertEqual(self.tool("audit_relocs.py", "--compile", "--strict").returncode, 0)
+        self.path.write_text(source.replace("buffer + 0x4000", "buffer + 0x3000"))
+        self.assertNotEqual(self.tool("verify_match.py", "--check-only").returncode, 0)
+        self.path.write_text(source.replace("Mtx_Lock_141159080", "Mtx_Lock_1411590E0"))
+        self.assertNotEqual(self.tool("audit_relocs.py", "--compile", "--strict").returncode, 0)
+
     def test_external_linkage(self):
         from collections import defaultdict
 

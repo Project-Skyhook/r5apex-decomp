@@ -228,6 +228,7 @@ static FORCEINLINE void SkipSpace(Stream& src)
         ++copy.cursor;
 }
 
+// @decomp va=0x1401f1e70 symbol=SkipSpace_1401F1E70 status=cleaned name=SkipSpace subsys=engine_core linkage=internal
 static DECOMP_NOINLINE void SkipSpace_1401F1E70(Reader*, Stream* src)
 {
     SkipSpace(*src);

@@ -248,7 +248,7 @@ def main():
                 ap.error(f"Relink {path} before auditing")
             if not requested and b"__imp_" not in link_map.read_bytes():
                 continue
-            data = vm.parse_ltcg_dll(dll, link_map)
+            data = vm.parse_ltcg_dll(dll, link_map, directives)
         else:
             data = vm.parse_coff_obj(obj)
         uses = defaultdict(lambda: defaultdict(list))

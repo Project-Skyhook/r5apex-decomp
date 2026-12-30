@@ -161,7 +161,7 @@ class Search:
                 self.cl, path, obj, flags, self.includes, directives, env=self.env)
             if not ok:
                 return None
-            syms = vm.parse_ltcg_dll(dll, link_map)
+            syms = vm.parse_ltcg_dll(dll, link_map, directives)
         else:
             ok, _ = vm.compile_unit(self.cl, None, path, obj, flags, self.includes, env=self.env)
             if not ok:

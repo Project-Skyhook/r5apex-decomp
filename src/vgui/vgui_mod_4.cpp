@@ -1048,11 +1048,10 @@ extern "C" KeyValues* CopyAction_140475760(KeyValues*);
 extern "C" int Format_14047CBE0(char*, size_t, const char*, ...);
 extern "C" void* _alloca(size_t);
 
-static FORCEINLINE bool UrlPrefix(const char* text)
+static FORCEINLINE bool UrlPrefix(const char* text, size_t left = 4)
 {
     const char* prefix = "url ";
     size_t offset = size_t(text) - size_t(prefix);
-    size_t left = 4;
     do
     {
         int a = *reinterpret_cast<const char*>(size_t(prefix) + offset);
@@ -1102,6 +1101,27 @@ extern "C" DECOMP_NOINLINE void Button_FireActionSignal_140498F70(Button* self)
                 self->methods->PostAction(self, copy);
                 return;
             }
+        }
+    }
+    self->methods->PostAction(self, CopyAction_140475760(self->command));
+}
+
+// @decomp va=0x140925cc0 symbol=FireClientButtonAction_140925CC0 status=cleaned name=FireClientButtonAction subsys=client_entities
+extern "C" DECOMP_NOINLINE void FireClientButtonAction_140925CC0(Button* self)
+{
+    auto kv = self->command;
+    if (!kv)
+        return;
+    auto name = g_KeySystem_141F105C0.methods->Name(&g_KeySystem_141F105C0, (kv->high << 8) | kv->low);
+    if (!Compare_140466D30(name, "command"))
+    {
+        size_t limit = 4;
+        if (UrlPrefix(GetString_140474AE0(self->command, "command", ""), limit) &&
+            Find_14119E548(GetString_140474AE0(self->command, "command", ""), "://"))
+        {
+            auto system = g_System_14D40B370;
+            auto methods = system->methods;
+            methods->Execute(system, "open", GetString_140474AE0(self->command, "command", "      ") + 4);
         }
     }
     self->methods->PostAction(self, CopyAction_140475760(self->command));

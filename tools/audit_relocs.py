@@ -225,9 +225,9 @@ def parse_coff_with_strings(obj_path: Path) -> dict[str, dict]:
     return result
 
 
-def parse_ltcg_with_strings(dll_path: Path, map_path: Path) -> dict[str, dict]:
+def parse_ltcg_with_strings(dll_path: Path, map_path: Path, directives=()) -> dict[str, dict]:
     """Wrap verify_match.parse_ltcg_dll and attach full NUL-terminated .rdata string payloads."""
-    syms = vm.parse_ltcg_dll(dll_path, map_path)
+    syms = vm.parse_ltcg_dll(dll_path, map_path, directives)
     pe = pefile.PE(str(dll_path), fast_load=True)
     rdata_secs = [
         s for s in pe.sections
@@ -401,7 +401,7 @@ def main() -> None:
                 return rel_cpp, directives, use_ltcg, None, "compile_failed"
 
         try:
-            syms = parse_ltcg_with_strings(dll_path, map_path) if use_ltcg else parse_coff_with_strings(obj_path)
+            syms = parse_ltcg_with_strings(dll_path, map_path, directives) if use_ltcg else parse_coff_with_strings(obj_path)
             return rel_cpp, directives, use_ltcg, syms, None
         except Exception as exc:
             return rel_cpp, directives, use_ltcg, None, f"parse_error: {exc}"

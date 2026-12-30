@@ -241,7 +241,9 @@ def compile_ltcg_unit(
         return False, out, dll_path, map_path
 
     link_path = cl_path.parent / "link.exe"
-    exports = [f"/EXPORT:{d['symbol']}" for d in directives]
+    # Keep private helpers in their original calling convention. The linker
+    # must retain them through real references from the annotated roots.
+    exports = [f"/EXPORT:{d['symbol']}" for d in directives if d.get("linkage") != "internal"]
     base_cmd = [
         str(link_path), "/nologo", "/LTCG", "/DLL", "/NOENTRY", "/NODEFAULTLIB",
         "/OPT:REF", "/OPT:NOICF", f"/MAP:{map_path}", f"/OUT:{dll_path}",
@@ -277,8 +279,28 @@ def compile_ltcg_unit(
     return False, last_out, dll_path, map_path
 
 
-def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
-    """Extract exported functions (following chained unwind fragments), reloc masks, and .rdata constants."""
+def linked_internal_entries(directives, entries, roots):
+    """Resolve private functions uniquely in the code section of the link map."""
+    occupied = set(roots.values())
+    result = {}
+    for d in directives:
+        if d.get("linkage") != "internal":
+            continue
+        name = d["symbol"]
+        suffix = re.fullmatch(r"\w+_(1[0-9A-Fa-f]{8})", name)
+        if not suffix or int(suffix[1], 16) != int(d["va"], 16):
+            raise ValueError(f"Private symbol needs a matching address suffix: {name}")
+        matches = [(rva, symbol) for rva, section, symbol, stub in entries
+                   if section == 1 and not stub and symbol.startswith("?" + name + "@")]
+        if len(matches) != 1 or name in roots or matches[0][0] in occupied:
+            raise ValueError(f"Missing, folded or ambiguous private function: {name}")
+        result[name] = matches[0]
+        occupied.add(matches[0][0])
+    return result
+
+
+def parse_ltcg_dll(dll_path: Path, map_path: Path, directives=()) -> dict[str, dict]:
+    """Extract exported and annotated private functions, relocation masks and constants."""
     import capstone
     from capstone.x86 import X86_OP_MEM, X86_REG_RIP
 
@@ -429,11 +451,12 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
     if not hasattr(pe, "DIRECTORY_ENTRY_EXPORT"):
         return result
 
-    for exp in pe.DIRECTORY_ENTRY_EXPORT.symbols:
-        if not exp.name:
-            continue
-        name = exp.name.decode("latin1")
-        b = exp.address
+    roots = {exp.name.decode("latin1"): exp.address
+             for exp in pe.DIRECTORY_ENTRY_EXPORT.symbols if exp.name}
+    internal = linked_internal_entries(directives, map_sorted_entries, roots)
+    functions = dict(roots)
+    functions.update({name: rva for name, (rva, _) in internal.items()})
+    for name, b in functions.items():
         frag_count = 1
 
         if b in pdata_by_begin:
@@ -609,6 +632,22 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
             "section": ".text",
             "frag_count": frag_count,
         }
+    if internal:
+        # Require a real, direct call or jump from an annotated exported function.
+        # The ordinary relocation audit checks the destination against the image.
+        owners = {d["symbol"] for d in directives if d["symbol"] in roots}
+        references = set()
+        for owner in owners:
+            body = result[owner]
+            for rel in body["relocs"]:
+                pos = rel["offset"]
+                if (not rel["is_stub"] and rel["type"] == 4 and pos > 0 and
+                        body["bytes"][pos - 1] in (0xe8, 0xe9)):
+                    disp, = struct.unpack_from("<i", body["bytes"], pos)
+                    references.add((roots[owner] + pos + 4 + disp, rel["target"]))
+        for key, pair in internal.items():
+            if pair not in references or key not in result:
+                raise ValueError(f"Missing direct reference to private function: {key}")
     return result
 
 
@@ -1117,7 +1156,7 @@ def main():
             print(f"[verify] COMPILE FAILED: {rel_cpp}\n{out}")
             continue
 
-        obj_syms = parse_ltcg_dll(dll_path, map_path) if use_ltcg else parse_coff_obj(obj_path)
+        obj_syms = parse_ltcg_dll(dll_path, map_path, directives) if use_ltcg else parse_coff_obj(obj_path)
         for d in directives:
             total_checked += 1
             va = int(d["va"], 16)

@@ -11,7 +11,6 @@ Serves static assets from decomp/dashboard/ and exposes live API endpoints:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import subprocess
 import sys
@@ -50,6 +49,7 @@ CACHE: BinaryCache | None = None
 def draft_diff(cache: BinaryCache, rva: int, size: int, scan: str):
     """Read a local scan object without compiling or serving draft source."""
     import verify_match as vm
+    from wip_dashboard import draft_object
 
     build = ROOT / cache.cfg["paths"]["build_dir"]
     report = json.loads((build / "wip_report.json").read_text(encoding="utf-8"))
@@ -60,12 +60,20 @@ def draft_diff(cache: BinaryCache, rva: int, size: int, scan: str):
     if not entry or entry["target_size"] != size:
         return None
     rel = entry["file"]
-    key = hashlib.md5(rel.encode("utf-8")).hexdigest()[:8]
-    obj = build / "obj" / "_wip_dash" / f"{key}_{Path(rel).stem}.obj"
+    root = Path(report["wip_dir"]).resolve()
+    cpp = root / rel
+    if not root.is_relative_to((build / "wip").resolve()) or not cpp.resolve().is_relative_to(root):
+        return None
+    if not cpp.is_file() or int(cpp.stat().st_mtime) != entry["updated"]:
+        return None
+    obj = draft_object(build, cpp, rel, report.get("incremental", False))
     if entry["ltcg"]:
-        symbols = vm.parse_ltcg_dll(obj.with_suffix(".ltcg.dll"), obj.with_suffix(".ltcg.map"))
+        symbols = vm.parse_ltcg_dll(obj.with_suffix(".ltcg.dll"), obj.with_suffix(".ltcg.map"),
+                                    vm.parse_directives(cpp)[3])
     else:
         symbols = vm.parse_coff_obj(obj)
+    if entry["symbol"] not in symbols:
+        return None
     compiled = symbols[entry["symbol"]]["bytes"]
     offset = cache.pe.get_offset_from_rva(rva)
     return vm.format_asm_diff(va, cache.raw[offset:offset + size], compiled)

@@ -92,7 +92,7 @@ def measure_sources(ref, files, syms):
             missing.append(file)
             continue
         if ltcg:
-            data = vm.parse_ltcg_dll(obj.with_suffix(".ltcg.dll"), obj.with_suffix(".ltcg.map"))
+            data = vm.parse_ltcg_dll(obj.with_suffix(".ltcg.dll"), obj.with_suffix(".ltcg.map"), directives)
         else:
             data = vm.parse_coff_obj(obj)
         for d in directives:

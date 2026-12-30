@@ -18,15 +18,18 @@ extern "C" Node* GetNode_14054C540(Tree*, u16);
 extern "C" u16 Allocate_14052E0E0(Tree*);
 extern "C" u16 FindEntry_140549E60(Tree*, const Entry*);
 extern "C" void Tree_InsertRebalanceShort_14054C5F0(Tree*, u16);
-}
+struct Win32Surface { byte state[0x1d0]; Tree tree; };
+extern "C" Node* GetNode_14052E2C0(Tree*, u16);
+extern "C" u16 FindEntry_14052D0C0(Tree*, const Entry*);
+extern "C" void Tree_InsertRebalanceShort_14052F750(Tree*, u16);
 
-// @decomp va=0x1405497c0 symbol=SetSurfaceEntry_1405497C0 status=cleaned name=SetSurfaceEntry subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void SetSurfaceEntry_1405497C0(Surface* self, int key, int x, int y)
+template<class Owner, u16 (*Find)(Tree*, const Entry*), Node* (*Get)(Tree*, u16), void (*Rebalance)(Tree*, u16)>
+static FORCEINLINE void StoreEntry(Owner* self, int key, int x, int y)
 {
     Tree* tree = &self->tree;
     constexpr u16 invalid = 0xffff;
     Entry entry = { key, 0, 0 };
-    u32 index = FindEntry_140549E60(tree, &entry);
+    u32 index = Find(tree, &entry);
     if (index == invalid)
     {
         u16 parent = invalid;
@@ -39,7 +42,7 @@ extern "C" DECOMP_NOINLINE void SetSurfaceEntry_1405497C0(Surface* self, int key
         {
             parent = i;
             const bool less = tree->less(&entry, &tree->nodes[i].entry);
-            Node* links = GetNode_14054C540(tree, i);
+            Node* links = Get(tree, i);
             if (less)
             {
                 i = links->left;
@@ -65,7 +68,7 @@ extern "C" DECOMP_NOINLINE void SetSurfaceEntry_1405497C0(Surface* self, int key
         }
         else
             tree->root = i;
-        Tree_InsertRebalanceShort_14054C5F0(tree, i);
+        Rebalance(tree, i);
         ++tree->count;
         tree->nodes[i].entry = entry;
         index = i;
@@ -73,4 +76,17 @@ extern "C" DECOMP_NOINLINE void SetSurfaceEntry_1405497C0(Surface* self, int key
     Entry& result = self->tree.nodes[index].entry;
     result.x = x;
     result.y = y;
+}
+}
+
+// @decomp va=0x1405497c0 symbol=SetSurfaceEntry_1405497C0 status=cleaned name=SetSurfaceEntry subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void SetSurfaceEntry_1405497C0(Surface* self, int key, int x, int y)
+{
+    StoreEntry<Surface, FindEntry_140549E60, GetNode_14054C540, Tree_InsertRebalanceShort_14054C5F0>(self, key, x, y);
+}
+
+// @decomp va=0x140518b50 symbol=SetWin32SurfaceEntry_140518B50 status=cleaned name=SetWin32SurfaceEntry subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void SetWin32SurfaceEntry_140518B50(Win32Surface* self, int key, int x, int y)
+{
+    StoreEntry<Win32Surface, FindEntry_14052D0C0, GetNode_14052E2C0, Tree_InsertRebalanceShort_14052F750>(self, key, x, y);
 }

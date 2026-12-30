@@ -76,6 +76,15 @@ extern "C" DECOMP_NOINLINE RuiButtonPanel* AllocateRuiButton_140937DF0()
     return nullptr;
 }
 
+// @decomp va=0x140944790 symbol=AllocateHybridButton_140944790 status=cleaned name=AllocateHybridButton subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE HybridButton* AllocateHybridButton_140944790()
+{
+    auto* panel = static_cast<HybridButton*>(MemAlloc_Get()->AllocImpl(sizeof(HybridButton)));
+    if (panel)
+        return BaseModHybridButton_Init_140944860(panel, nullptr, nullptr, "HybridButton", nullptr, nullptr);
+    return nullptr;
+}
+
 namespace GridUI
 {
 namespace

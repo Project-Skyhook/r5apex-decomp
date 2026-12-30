@@ -97,7 +97,10 @@ struct HybridButton : Panel
     size_t capacity, growSize;
     int count;
     Item items[10];
+    byte tail[0x18];
 };
+static_assert(sizeof(HybridButton) == 0x6c0, "HybridButton size");
+
 extern "C" Panel::Methods g_BaseModHybridButtonMethods_141488110;
 extern "C" void* ClientEnt_lea_global_926ce0();
 extern "C" bool g_MessagesRegistered_1696E97FD;

@@ -1151,6 +1151,7 @@ struct Manager
     Methods* methods;
     List<Pusher> pushers;
     List<Pushed> pushed;
+    int current;
 };
 struct Globals { char pad[16]; float time; char gap[28]; float interval; };
 extern Globals* gpGlobals_14D4EC368;
@@ -1185,6 +1186,22 @@ extern "C" void FinishPush(Manager*, bool rotate, const Vector& angles)
         if (rotate)
             manager.methods->Rotate(&manager, entity, angles);
     }
+}
+
+// @decomp va=0x140d7f0a0 symbol=GetPushBlocker_140D7F0A0 status=cleaned name=GetPushBlocker subsys=server_and_world
+extern "C" DECOMP_NOINLINE Entity* GetPushBlocker_140D7F0A0()
+{
+    Manager& manager = g_Manager_1423CADC0;
+    Pushed& item = manager.pushed.data[manager.current];
+    if (item.hit)
+    {
+        unsigned hitFlags = item.hit->flags;
+        unsigned flags;
+        _addcarry_u32(0, item.entity->flags, 0, &flags);
+        if (!(hitFlags & 0x800000) && !(flags & 0x800000))
+            Impact_140BCCF40(item.entity, item.hit, item.trace);
+    }
+    return item.entity;
 }
 } // namespace src_u15
 

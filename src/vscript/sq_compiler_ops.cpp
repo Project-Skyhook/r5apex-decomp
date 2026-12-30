@@ -327,7 +327,7 @@ extern "C" {
     extern s32 g_OriginSDKRefCount;
     extern void* g_OriginSDKRefs[64];
 
-    __declspec(noreturn) void Util_Abort();
+    __declspec(noreturn) void Util_Abort_1411C3A14();
     s32 sqstd_format(void* v, void* arg2, s32 nformatstringidx, s32* outlen, char** output);
     void* Util_AllocBytes(size_t n);
     void* Util_memcpy(void* dst, const void* src, size_t n);
@@ -341,7 +341,7 @@ extern "C" {
     void SQGenerator_InitBase(SQGeneratorObj* self, void* shared);
     void SQObject_AssignRef(SQObject* dst, const SQObject* src, void* a3, s32 a4);
     void SQCallStack_Resize(void* vec, u32 newSize, const SQCallInfo* fill);
-    const char* IdType2Name(u32 type);
+    const char* SQ_IdType2NameS1(s32 type);
     void SQVM_RaiseError(SQVMObj* vm, const char* fmt, ...);
     void SQObject_Copy(SQObject* dst, const SQObject* src);
 }
@@ -355,7 +355,7 @@ extern "C" DECOMP_NOINLINE void SQ_CheckAbort(const TermCheckObj* self)
 {
     if (self->f08 != 0)
     {
-        Util_Abort();
+        Util_Abort_1411C3A14();
     }
 }
 
@@ -391,35 +391,41 @@ static DECOMP_FORCEINLINE u32 LSXRequest_DispatchCallbackImpl(void* pObj)
 // ---------------------------------------------------------------------------
 
 extern "C" {
-    extern void* g_OriginEventVftable;
-    void SQ_DeallocThunkTarget(void* p);
+    extern void* g_OriginEventVftable_1412A73B0;
+    void OriginFree_1410E8670(void* p);
+    void Origin_SSO3_Dtor_a7380(u8* p);
+    void Origin_SSO2_Dtor_bbe30(u8* p);
+    void Origin_SSO8_Dtor(u8* p);
+    void Origin_SSO2_Dtor_a7c40(u8* p);
+    void Origin_SSO3_Dtor_a7a70(u8* p);
+    void Origin_SSO4_Dtor_bc260(u8* p);
     void EventHandler_VFunc0_Target(void* p);
-    __declspec(noreturn) void Util_ThrowLengthError(const char* msg);
+    __declspec(noreturn) void Util_ThrowLengthError_141158A70(const char* msg);
 }
 
 // @decomp va=0x1410b1dd0 symbol=SQ_DeallocThunk_b1dd0 status=cleaned name=SQ_DeallocThunk_b1dd0 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b1dd0(void* unused, void* p) { (void)unused; SQ_DeallocThunkTarget(p); }
+extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b1dd0(void* unused, void* p) { (void)unused; OriginFree_1410E8670(p); }
 
 // @decomp va=0x1410b4be0 symbol=SQ_DeallocThunk_b4be0 status=cleaned name=SQ_DeallocThunk_b4be0 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b4be0(void* unused, void* p) { (void)unused; SQ_DeallocThunkTarget(p); }
+extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b4be0(void* unused, void* p) { (void)unused; Origin_SSO3_Dtor_a7380(static_cast<u8*>(p)); }
 
 // @decomp va=0x1410b4bf0 symbol=SQ_DeallocThunk_b4bf0 status=cleaned name=SQ_DeallocThunk_b4bf0 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b4bf0(void* unused, void* p) { (void)unused; SQ_DeallocThunkTarget(p); }
+extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b4bf0(void* unused, void* p) { (void)unused; Origin_SSO2_Dtor_bbe30(static_cast<u8*>(p)); }
 
 // @decomp va=0x1410b4c20 symbol=SQ_DeallocThunk_b4c20 status=cleaned name=SQ_DeallocThunk_b4c20 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b4c20(void* unused, void* p) { (void)unused; SQ_DeallocThunkTarget(p); }
+extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b4c20(void* unused, void* p) { (void)unused; Origin_SSO8_Dtor(static_cast<u8*>(p)); }
 
 // @decomp va=0x1410b4c30 symbol=SQ_DeallocThunk_b4c30 status=cleaned name=SQ_DeallocThunk_b4c30 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b4c30(void* unused, void* p) { (void)unused; SQ_DeallocThunkTarget(p); }
+extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b4c30(void* unused, void* p) { (void)unused; Origin_SSO2_Dtor_a7c40(static_cast<u8*>(p)); }
 
 // @decomp va=0x1410b4c60 symbol=SQ_DeallocThunk_b4c60 status=cleaned name=SQ_DeallocThunk_b4c60 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b4c60(void* unused, void* p) { (void)unused; SQ_DeallocThunkTarget(p); }
+extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b4c60(void* unused, void* p) { (void)unused; Origin_SSO3_Dtor_a7a70(static_cast<u8*>(p)); }
 
 // @decomp va=0x1410b4c70 symbol=SQ_DeallocThunk_b4c70 status=cleaned name=SQ_DeallocThunk_b4c70 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b4c70(void* unused, void* p) { (void)unused; SQ_DeallocThunkTarget(p); }
+extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b4c70(void* unused, void* p) { (void)unused; Origin_SSO4_Dtor_bc260(static_cast<u8*>(p)); }
 
 // @decomp va=0x1410a7d30 symbol=OriginEvent_SetVftable status=cleaned name=OriginEvent_SetVftable subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void OriginEvent_SetVftable(void** self) { *self = &g_OriginEventVftable; }
+extern "C" DECOMP_NOINLINE void OriginEvent_SetVftable(void** self) { *self = &g_OriginEventVftable_1412A73B0; }
 
 // @decomp va=0x1410ae5e0 symbol=LSXEvent_HasCallback_198 status=cleaned name=LSXEvent::vfunc_7 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool LSXEvent_HasCallback_198(const u8* self) { return *reinterpret_cast<void* const*>(self + 0x198) != nullptr; }
@@ -443,7 +449,7 @@ extern "C" DECOMP_NOINLINE bool LSXRequest_HasCallback_1E0(const u8* self) { ret
 extern "C" DECOMP_NOINLINE bool LSXRequest_HasCallback_1C8(const u8* self) { return *reinterpret_cast<void* const*>(self + 0x1C8) != nullptr; }
 
 // @decomp va=0x1410b1cd0 symbol=SQ_ThrowDequeTooLong status=cleaned name=SQ_ThrowDequeTooLong subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQ_ThrowDequeTooLong() { Util_ThrowLengthError("deque<T> too long"); }
+extern "C" DECOMP_NOINLINE void SQ_ThrowDequeTooLong() { Util_ThrowLengthError_141158A70("deque<T> too long"); }
 
 // ---------------------------------------------------------------------------
 // Squirrel VM arithmetic, comparison, stack info, table & LSX request ops
@@ -543,8 +549,8 @@ struct SQTableObj
 typedef s32 (__fastcall* FnLSXDispatch)(void* ctx, void* req, void* a3, void* a4, void* a5);
 
 extern "C" {
-    extern SQObject g_sqTrueObj;
-    extern SQObject g_sqFalseObj;
+    extern SQObject g_sqTrueObj_142348B40;
+    extern SQObject g_sqFalseObj_142348B30;
 
     void* Origin_GetLogger(s32 id);
     s32 Origin_LogErrorMsg(s32 id, void* logger, const char* file, s32 line, const char* msg);
@@ -560,15 +566,15 @@ extern "C" {
     bool LSXResp_ParseBody3(ILSXXmlReader* reader, void* self);
     bool LSXResp_ParseBody4(ILSXXmlReader* reader, void* self);
 
-    bool SQVM_GetSlot(SQVMObj* vm, void* obj, void* key, SQObject* dest, bool raw, bool raiseError);
-    void sqstd_aux_badlogic(SQVMObj* vm, void* obj, void* key);
-    void SQVM_SetSlot(SQVMObj* vm, void* obj, void* key, SQObject* val, bool raw);
-    const char* IdType2Name(u32 type);
+    bool Get_1410A1780(SQVMObj* vm, void* obj, void* key, SQObject* dest, bool raw, bool raiseError);
+    void IndexError_1410834B0(SQVMObj* vm, void* obj, void* key);
+    bool Set_1410A1C90(SQVMObj* vm, void* obj, void* key, SQObject* val, bool raw);
+    const char* SQ_IdType2NameS1(s32 type);
     void SQObject_AssignInt(SQObject* dest, s32 val);
     void SQObject_AssignFloat(SQObject* dest, f32 val);
-    void SQObject_AssignObj(SQObject* dest, const SQObject* src);
+    SQObject* SQValue_Assign(SQObject* dest, const SQObject* src);
     f64 Util_fmod(f64 a, f64 b);
-    bool SQVM_ObjCmp(SQVMObj* vm, void* lhs, void* rhs, s32* res);
+    bool SQVM_ObjCmp_14109AAE0(SQVMObj* vm, void* lhs, void* rhs, s32* res);
     void SQTable_SerializeHeader(SQTableObj* tbl, void* dst, void** cursor, s32 flags);
     void SQObject_Serialize(SQObject* src, SQObject* dst, void** cursor, s32 flags);
 }
@@ -608,9 +614,9 @@ static __forceinline s32 LSXRequest_DispatchImpl(u8* self, const char* errMsg)
 // @decomp va=0x14109c430 symbol=SQVM_IncDec status=cleaned name=SQVM::INC subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE bool SQVM_IncDec(SQVMObj* vm, SQObject* dest, void* obj, void* key, s32 delta)
 {
-    if (!SQVM_GetSlot(vm, obj, key, dest, false, true))
+    if (!Get_1410A1780(vm, obj, key, dest, false, true))
     {
-        sqstd_aux_badlogic(vm, obj, key);
+        IndexError_1410834B0(vm, obj, key);
         return false;
     }
     if (dest->_type == 0x05000002u)
@@ -623,10 +629,10 @@ extern "C" DECOMP_NOINLINE bool SQVM_IncDec(SQVMObj* vm, SQObject* dest, void* o
     }
     else
     {
-        SQVM_RaiseError(vm, "Cannot increment or decrement %s", IdType2Name(dest->_type));
+        SQVM_RaiseError(vm, "Cannot increment or decrement %s", SQ_IdType2NameS1(dest->_type));
         return false;
     }
-    SQVM_SetSlot(vm, obj, key, dest, true);
+    Set_1410A1C90(vm, obj, key, dest, true);
     return true;
 }
 
@@ -634,21 +640,21 @@ extern "C" DECOMP_NOINLINE bool SQVM_IncDec(SQVMObj* vm, SQObject* dest, void* o
 extern "C" DECOMP_NOINLINE bool SQVM_CMP_OP(SQVMObj* vm, s32 op, void* lhs, void* rhs, SQObject* dest)
 {
     s32 res;
-    if (SQVM_ObjCmp(vm, lhs, rhs, &res))
+    if (SQVM_ObjCmp_14109AAE0(vm, lhs, rhs, &res))
     {
         switch (op)
         {
         case 0:
-            SQObject_AssignObj(dest, (res > 0) ? &g_sqTrueObj : &g_sqFalseObj);
+            SQValue_Assign(dest, (res > 0) ? &g_sqTrueObj_142348B40 : &g_sqFalseObj_142348B30);
             return true;
         case 2:
-            SQObject_AssignObj(dest, (res >= 0) ? &g_sqTrueObj : &g_sqFalseObj);
+            SQValue_Assign(dest, (res >= 0) ? &g_sqTrueObj_142348B40 : &g_sqFalseObj_142348B30);
             return true;
         case 3:
-            SQObject_AssignObj(dest, (res < 0) ? &g_sqTrueObj : &g_sqFalseObj);
+            SQValue_Assign(dest, (res < 0) ? &g_sqTrueObj_142348B40 : &g_sqFalseObj_142348B30);
             return true;
         case 4:
-            SQObject_AssignObj(dest, (res <= 0) ? &g_sqTrueObj : &g_sqFalseObj);
+            SQValue_Assign(dest, (res <= 0) ? &g_sqTrueObj_142348B40 : &g_sqFalseObj_142348B30);
             return true;
         }
     }
@@ -714,19 +720,19 @@ struct SQCompileErrorState
 };
 
 extern "C" {
-    extern const char* g_sqErrFile0;
-    extern const char* g_sqErrSource;
-    extern const char* g_sqErrLineStr;
-    extern const char* g_sqErrMsg;
-    extern s32 g_sqErrCode;
-    extern s32 g_sqErrLine;
-    extern const char* g_sqErrExtra;
-    extern u8 g_sqInCompileError;
+    extern const char* g_sqErrFile0_14D4F08C0;
+    extern const char* g_sqErrSource_14D4F08C8;
+    extern const char* g_sqErrLineStr_14D4F08D0;
+    extern const char* g_sqErrMsg_14D4F08D8;
+    extern s32 g_sqErrCode_14D4F08E0;
+    extern s32 g_sqErrLine_14D4F08E4;
+    extern const char* g_sqErrExtra_14D4F08E8;
+    extern u8 g_sqInCompileError_14D4EE8B1;
 
-    void SQVM_LogCompileContext(const char* ctx, bool flag);
-    void SQVM_GetErrorLine(const char* source, s32 line, char* outBuf, s32 maxLen);
-    void V_snprintf_sq(char* dst, s32 maxLen, const char* fmt, ...);
-    void SQVM_ReportCompileError(SQVMFullObj* vm, const char* ctx, bool flag);
+    void Miles_ResetContextBuffer_14105B780(const char* ctx, bool flag);
+    void SQVM_GetErrorLine_14105BB60(const char* source, s32 line, char* outBuf, s32 maxLen);
+    ptrdiff_t Format_14047CBE0(char* dst, ptrdiff_t maxLen, const char* fmt, ...);
+    void SQVM_ReportCompileError_14105B8B0(SQVMFullObj* vm, const char* ctx, bool flag);
     void SQVM_Destruct(void* self);
     void Util_FreeSized(void* p, size_t size);
 }
@@ -736,9 +742,9 @@ extern "C" DECOMP_NOINLINE void SQVM_CompileError(
     SQVMFullObj* vm, const char* desc, const char* source, s32 line, s32 column)
 {
     void (__fastcall* printFunc)(void*, const char*, ...) = vm->_shared->_printFunc;
-    SQVM_LogCompileContext(vm->_shared->_contextName, true);
+    Miles_ResetContextBuffer_14105B780(vm->_shared->_contextName, true);
     char lineBuf[0x100];
-    SQVM_GetErrorLine(source, line, lineBuf, 0xFF);
+    SQVM_GetErrorLine_14105BB60(source, line, lineBuf, 0xFF);
     if (printFunc)
     {
         printFunc(vm, "%s SCRIPT COMPILE ERROR: %s\n", vm->_shared->_contextName, desc);
@@ -746,18 +752,18 @@ extern "C" DECOMP_NOINLINE void SQVM_CompileError(
         printFunc(vm, "%s line [%d] column [%d]\n", source, line, column);
     }
     char msgBuf[0x100];
-    V_snprintf_sq(msgBuf, 0xFF, "%s SCRIPT COMPILE ERROR: %s", vm->_shared->_contextName, desc);
+    Format_14047CBE0(msgBuf, 0xFF, "%s SCRIPT COMPILE ERROR: %s", vm->_shared->_contextName, desc);
     const char* ctx = vm->_shared->_contextName;
-    g_sqErrMsg = msgBuf;
-    g_sqErrCode = 2;
-    g_sqErrFile0 = "";
-    g_sqErrExtra = "";
-    g_sqErrSource = source;
-    g_sqErrLineStr = lineBuf;
-    g_sqErrLine = line;
-    g_sqInCompileError = 1;
-    SQVM_ReportCompileError(vm, ctx, true);
-    g_sqInCompileError = 0;
+    g_sqErrMsg_14D4F08D8 = msgBuf;
+    g_sqErrCode_14D4F08E0 = 2;
+    g_sqErrFile0_14D4F08C0 = "";
+    g_sqErrExtra_14D4F08E8 = "";
+    g_sqErrSource_14D4F08C8 = source;
+    g_sqErrLineStr_14D4F08D0 = lineBuf;
+    g_sqErrLine_14D4F08E4 = line;
+    g_sqInCompileError_14D4EE8B1 = 1;
+    SQVM_ReportCompileError_14105B8B0(vm, ctx, true);
+    g_sqInCompileError_14D4EE8B1 = 0;
 }
 
 

@@ -2,6 +2,7 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include <stddef.h>
+#include <stdlib.h>
 
 // --- Merged from engine_ops_ltcg.cpp ---
 namespace ag_u0 {
@@ -272,11 +273,8 @@ extern ConVarF32Shadow* g_cvShadowQuality; // 0x141731f88
 extern s32 g_ShadowQualityVal;             // 0x14b37bd58
 extern f32 g_ShadowQualityCached;          // 0x14b37bf74
 
-// @decomp va=0x1401fd710 symbol=Shadow_ApplyQuality status=cleaned name=sub_1401fd710 subsys=engine_core
-extern "C" DECOMP_NOINLINE void __fastcall Shadow_ApplyQuality(s32 quality)
+static FORCEINLINE void UpdateShadowQuality(s32 quality)
 {
-    if (quality <= 0)
-        quality = 2;
     g_ShadowQualityVal = quality;
     ConVarF32Shadow* cv = g_cvShadowQuality;
     f32 prev = cv->value;
@@ -284,6 +282,42 @@ extern "C" DECOMP_NOINLINE void __fastcall Shadow_ApplyQuality(s32 quality)
     g_ShadowQualityCached = prev;
     typedef void (__fastcall* SetFloatFn)(ConVarF32Shadow*, f32);
     ((SetFloatFn*)vt)[0x78 / 8](cv, 0.0f);
+}
+
+// @decomp va=0x1401fd710 symbol=Shadow_ApplyQuality status=cleaned name=sub_1401fd710 subsys=engine_core
+extern "C" DECOMP_NOINLINE void __fastcall Shadow_ApplyQuality(s32 quality)
+{
+    if (quality <= 0)
+        quality = 2;
+    UpdateShadowQuality(quality);
+}
+
+struct ShadowCommand
+{
+    u32 pad;
+    s32 argc;
+    u8 pad8[0x408];
+    const char* argv[2];
+};
+
+// @decomp va=0x1401fd740 symbol=Shadow_SetQuality status=cleaned name=sub_1401fd740 subsys=engine_core
+extern "C" DECOMP_NOINLINE void Shadow_SetQuality(const ShadowCommand* args)
+{
+    if (args->argc == 1)
+    {
+        UpdateShadowQuality(2);
+    }
+    else if (args->argc == 2 && atoi(args->argv[1]) > 0)
+    {
+        const char* value = "";
+        if (args->argc > 1) value = args->argv[1];
+        if (atoi(value) < 5)
+        {
+            const char* text = "";
+            if (args->argc > 1) text = args->argv[1];
+            Shadow_ApplyQuality(atoi(text));
+        }
+    }
 }
 } // namespace ag_u4
 

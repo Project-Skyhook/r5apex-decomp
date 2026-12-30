@@ -626,6 +626,18 @@ class MatchingTools(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_merges("HEAD", old, files, owners)
 
+    def test_checkpoint_detects_overwritten_source_and_allows_moves(self):
+        from phase2_checkpoint import check_modified_units
+
+        old = "src/game/server/entity.cpp"
+        new = "src/game/server/target.cpp"
+        previous = "// @decomp va=0x100 symbol=Entity\n"
+        with patch("phase2_checkpoint.git", side_effect=[old, previous]):
+            with self.assertRaisesRegex(ValueError, "0x100.*entity.cpp"):
+                check_modified_units("HEAD", [old], {0x200: Path(old)})
+        with patch("phase2_checkpoint.git", side_effect=[old, previous]):
+            check_modified_units("HEAD", [old, new], {0x100: Path(new), 0x200: Path(old)})
+
     def test_checkpoint_reference_failures(self):
         scans = [
             ["--all-coff", "--imports-only"],

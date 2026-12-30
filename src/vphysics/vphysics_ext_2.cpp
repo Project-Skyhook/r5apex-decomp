@@ -183,6 +183,30 @@ struct TypeEntry
 extern "C" TypeEntry g_PackedTypes_14171F280[];
 }
 
+static FORCEINLINE void AdvanceSection(PackedParser* self)
+{
+    while (self->cur < self->header->count)
+    {
+        int next = self->cur;
+        u16 token = self->tokens[next].kind;
+        self->cur = next + 1;
+        if (token == 1)
+        {
+            self->saved = next;
+            return;
+        }
+    }
+}
+
+// @decomp va=0x140595e00 symbol=CVPhysicsPackedParser_NextSection status=cleaned name=CVPhysicsPackedParser::vfunc_8 subsys=physics
+extern "C" DECOMP_NOINLINE void CVPhysicsPackedParser_NextSection(PackedParser* selfInput)
+{
+    u64 selfBits;
+    _addcarry_u64(0, reinterpret_cast<u64>(selfInput), 0, &selfBits);
+    PackedParser* self = reinterpret_cast<PackedParser*>(selfBits);
+    AdvanceSection(self);
+}
+
 // @decomp va=0x140595ff0 symbol=ReadSurfaceTable_140595FF0 status=cleaned name=ReadSurfaceTable subsys=physics
 extern "C" DECOMP_NOINLINE void ReadSurfaceTable_140595FF0(PackedParser* self, int* destination)
 {
@@ -214,17 +238,7 @@ extern "C" DECOMP_NOINLINE void ReadSurfaceTable_140595FF0(PackedParser* self, i
         else if (kind == 2)
         {
             self->cur = i + 1;
-            while (self->cur < self->header->count)
-            {
-                int next = self->cur;
-                u16 token = self->tokens[next].kind;
-                self->cur = next + 1;
-                if (token == 1)
-                {
-                    self->saved = next;
-                    return;
-                }
-            }
+            AdvanceSection(self);
             return;
         }
     }

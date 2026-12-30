@@ -46,6 +46,17 @@ def check_merges(head, merged, files, owners):
                 raise ValueError(f"Missing merge destination for {d['va']} from {path}")
 
 
+def check_modified_units(head, files, owners):
+    """Catch an overwritten unit before compiling the entire project."""
+    modified = git("diff", "--name-only", "--no-renames", "--diff-filter=M",
+                   head, "--", "src").splitlines()
+    for path in sorted(set(modified).intersection(files)):
+        previous = vm.parse_source_directives(git("show", f"{head}:{path}"))[3]
+        for item in previous:
+            if int(item["va"], 16) not in owners:
+                raise ValueError(f"Missing previous function {item['va']} from modified file {path}")
+
+
 def check_all_references():
     """Read the freshly verified objects concurrently. Only the resolved scan writes reports."""
     scans = [
@@ -128,6 +139,7 @@ def main():
                 raise ValueError(f"Duplicate {va:#x} in {file} and {owners[va]}")
             owners[va] = file
     check_merges(head, removed, files, owners)
+    check_modified_units(head, files, owners)
     audit = OUT / "audit.json"
     run("audit_relocs", "--compile", "--strict", "--json", str(audit))
     run("verify_match", "--quiet")

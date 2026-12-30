@@ -24,6 +24,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from typing import NamedTuple
 
 import pefile
 import verify_match as vm
@@ -97,15 +98,18 @@ _CPP_NONCODE = re.compile(
     r'|//(?:\\\n|[^\n])*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'',
     re.DOTALL,
 )
+_INTRIN_INCLUDE = re.compile(r'(?m)^[ \t]*#[ \t]*include[ \t]*(?:<intrin\.h>|"intrin\.h")[ \t\r]*$')
 
 
-def _materialize_code(src: str, *, keep_annotations: bool = False) -> str:
+def _materialize_code(src: str, *, keep_annotations: bool = False, keep_intrin: bool = False) -> str:
     """Mask non-code and conditional preprocessor regions without moving offsets."""
     def blank(text):
         return re.sub(r"[^\n]", " ", text)
 
     def mask(match):
         if keep_annotations and re.fullmatch(r"// @decomp [^\n]*", match[0]):
+            return match[0]
+        if keep_intrin and match[0] == '"intrin.h"':
             return match[0]
         return blank(match[0])
 
@@ -117,7 +121,9 @@ def _materialize_code(src: str, *, keep_annotations: bool = False) -> str:
         directive = re.match(r"\s*#\s*(\w+)", line) if not continued else None
         if directive and directive[1] in ("if", "ifdef", "ifndef"):
             depth += 1
-        lines.append(blank(line) if continued or depth or directive else line)
+        intrin = keep_intrin and directive and _INTRIN_INCLUDE.fullmatch(line.rstrip("\n"))
+        preserve = not (continued or depth) and (not directive or intrin)
+        lines.append(line if preserve else blank(line))
         if directive and directive[1] == "endif":
             depth = max(depth - 1, 0)
         continued = bool(continued or directive) and line.rstrip().endswith("\\")
@@ -206,16 +212,23 @@ _ARG_POINTER = re.compile(
 )
 
 
-def materialize_args(src: str, target_va: str | None = None, max_variants: int = 32) -> list[tuple[str, str]]:
-    """Try carry and SIMD transfers for one typed parameter of a direct definition."""
-    code = _materialize_code(src, keep_annotations=True)
+class _MaterializeArg(NamedTuple):
+    declared: str
+    name: str
+    name_end: int
+    pointer: bool
+    narrow: bool
+
+
+def _materialize_arg_candidates(src, target_va, option) -> tuple[int, str, list[_MaterializeArg]]:
+    code = _materialize_code(src, keep_annotations=True, keep_intrin=True)
     annotations = []
     for line in re.finditer(r"(?m)^[ \t]*// @decomp [^\n]*", code):
         entries = vm.parse_source_directives(line[0])[3]
         if entries:
             annotations.append((line.end(), int(entries[0]["va"], 16)))
     if target_va is None and len(annotations) > 1:
-        raise ValueError("--materialize-args requires --va when more than one function is annotated")
+        raise ValueError(f"{option} requires --va when more than one function is annotated")
     if target_va is not None:
         try:
             address = int(target_va, 16)
@@ -223,7 +236,7 @@ def materialize_args(src: str, target_va: str | None = None, max_variants: int =
             raise ValueError("--va must be a hexadecimal address") from None
         annotations = [(end, va) for end, va in annotations if va == address]
     if len(annotations) != 1:
-        raise ValueError("--materialize-args requires exactly one selected active annotation")
+        raise ValueError(f"{option} requires exactly one selected active annotation")
     annotation_end = annotations[0][0]
     signature = re.match(
         r"\s*(?P<head>[A-Za-z_][A-Za-z_0-9:\s*&]+)\("
@@ -231,13 +244,13 @@ def materialize_args(src: str, target_va: str | None = None, max_variants: int =
         code[annotation_end:],
     )
     if not signature or len(signature["head"].split()) < 2:
-        return []
+        return 0, "", []
     if re.search(r"\b(?:constexpr|consteval|volatile)\b", signature["head"]):
-        return []
+        return 0, "", []
     body_start = annotation_end + signature.end()
     signature_source = src[annotation_end:body_start]
     if re.search(r"(?m)^[ \t]*#|/\*|//|\\\r?\n", signature_source):
-        return []
+        return 0, "", []
 
     depth = 1
     for brace in re.finditer(r"[{}]", code[body_start:]):
@@ -245,13 +258,13 @@ def materialize_args(src: str, target_va: str | None = None, max_variants: int =
         if depth == 0:
             break
     if depth:
-        return []
+        return 0, "", []
     body_end = body_start + brace.start()
     if re.search(r"(?m)^[ \t]*#", src[body_start:body_end]):
-        return []
+        return 0, "", []
 
     params_start = annotation_end + signature.start("params")
-    results = []
+    candidates = []
     for segment in re.finditer(r"[^,]+", signature["params"]):
         text = segment[0]
         start = params_start + segment.start() + len(text) - len(text.lstrip())
@@ -271,16 +284,56 @@ def materialize_args(src: str, target_va: str | None = None, max_variants: int =
         narrow = not pointer and " ".join(declared.split()) in (
             "unsigned", "unsigned int", "signed", "signed int", "int", "u32", "s32",
         )
-        for simd in (False, True):
-            if len(results) >= max_variants:
+        candidates.append(_MaterializeArg(declared, name, name_end, bool(pointer), narrow))
+    include = "#include <intrin.h>\n"
+    for existing in _INTRIN_INCLUDE.finditer(code, 0, annotation_end):
+        prefix = code[:existing.start()]
+        if prefix.count("{") == prefix.count("}"):
+            include = ""
+            break
+    return body_start, include, candidates
+
+
+def _materialize_arg_source(src, body_start, include, transfers):
+    fragments = [include]
+    cursor = 0
+    lines = []
+    for arg, simd in transfers:
+        fragments.extend((src[cursor:arg.name_end], "Input"))
+        cursor = arg.name_end
+        lines.extend(_materialize_bits(arg.declared, arg.name, pointer=arg.pointer, narrow=arg.narrow, simd=simd))
+    suffix = src[body_start:]
+    separator = "" if suffix.startswith(("\n", "\r\n")) else "\n"
+    fragments.extend((src[cursor:body_start], "\n", "\n".join("    " + line for line in lines), separator, suffix))
+    return "".join(fragments)
+
+
+def materialize_args(src: str, target_va: str | None = None, max_variants: int = 32) -> list[tuple[str, str]]:
+    """Try carry and SIMD transfers for one typed parameter of a direct definition."""
+    body_start, include, candidates = _materialize_arg_candidates(src, target_va, "--materialize-args")
+    results = []
+    for arg, (mode, simd) in itertools.product(candidates, (("carry", False), ("simd", True))):
+        if len(results) >= max_variants:
+            break
+        tag = f"materialize_args_{mode}_{arg.name}"
+        results.append((tag, _materialize_arg_source(src, body_start, include, ((arg, simd),))))
+    return results
+
+
+def materialize_pairs(src: str, target_va: str | None = None, max_variants: int = 24) -> list[tuple[str, str]]:
+    """Try at most 24 carry/SIMD combinations for pairs in declaration order."""
+    body_start, include, candidates = _materialize_arg_candidates(src, target_va, "--materialize-pairs")
+    results = []
+    modes = (("carry", False), ("simd", True))
+    for (i, first), (j, second) in itertools.combinations(enumerate(candidates, 1), 2):
+        if first.name == second.name:
+            continue
+        for (first_mode, first_simd), (second_mode, second_simd) in itertools.product(modes, repeat=2):
+            if len(results) >= min(max_variants, 24):
                 return results
-            lines = _materialize_bits(declared, name, pointer=bool(pointer), narrow=narrow, simd=simd)
-            transfer = "\n" + "\n".join("    " + line for line in lines)
-            if not src[body_start:].startswith(("\n", "\r\n")):
-                transfer += "\n"
-            variant = "#include <intrin.h>\n" + src[:name_end] + "Input" + src[name_end:body_start]
-            tag = f"materialize_args_{'simd' if simd else 'carry'}_{name}"
-            results.append((tag, variant + transfer + src[body_start:]))
+            tag = f"materialize_pairs_{i}_{first_mode}_{j}_{second_mode}"
+            transfers = ((first, first_simd), (second, second_simd))
+            results.append((tag, _materialize_arg_source(src, body_start, include, transfers)))
     return results
 
 
@@ -312,10 +365,14 @@ def store_orders(src: str, span: str) -> list[tuple[str, str]]:
     ]
 
 
-class Search:
-    """Share immutable target bytes and compiler setup across independent builds."""
+class SearchContext:
+    """Load the compiler, function catalog and target once for a batch of drafts.
 
-    def __init__(self, path: Path, target_va: str | None):
+    Create a fresh context when changing the target or project configuration.
+    No compiler outputs, annotations or verification results are shared.
+    """
+
+    def __init__(self):
         cfg = vm.load_config()
         self.flags = cfg["expected_compiler"]["default_flags"]
         src = ROOT / cfg["paths"]["src_dir"]
@@ -324,6 +381,24 @@ class Search:
         if not self.cl:
             raise SystemExit("MSVC compiler unavailable")
         self.env = vm.capture_vcvars_env(vc)
+        catalog = ROOT / cfg["paths"]["functions_db"]
+        self.sizes = {int(f["va"], 16): f["size"] for f in json.loads(catalog.read_bytes())["functions"]}
+        self.raw = (ROOT / cfg["binary_path"]).read_bytes()
+        self.image = pefile.PE(data=self.raw, fast_load=True)
+        self.base = self.image.OPTIONAL_HEADER.ImageBase
+        self.sections = {s.Name.rstrip(b"\0").decode("latin1"): s for s in self.image.sections}
+
+    def targets_for(self, vas: list[int]) -> dict[int, bytes]:
+        missing = [hex(v) for v in vas if v not in self.sizes]
+        if missing:
+            raise ValueError(f"Annotated addresses absent from function catalog: {', '.join(missing)}")
+        return {v: self.image.get_data(v - self.base, self.sizes[v]) for v in vas}
+
+
+class Search:
+    """Compile and score variants of one unit with its own annotations."""
+
+    def __init__(self, path: Path, target_va: str | None, *, context: SearchContext | None = None):
         self.directives = vm.parse_directives(path)[3]
         vas = [int(d["va"], 16) for d in self.directives]
         if not vas or len(vas) != len(set(vas)):
@@ -331,13 +406,16 @@ class Search:
         self.focus = int(target_va, 16) if target_va else None
         if self.focus is not None and self.focus not in vas:
             raise SystemExit("--va is absent from this unit")
-        catalog = ROOT / cfg["paths"]["functions_db"]
-        sizes = {int(f["va"], 16): f["size"] for f in json.loads(catalog.read_bytes())["functions"]}
-        self.raw = (ROOT / cfg["binary_path"]).read_bytes()
-        pe = pefile.PE(data=self.raw, fast_load=True)
-        self.base = pe.OPTIONAL_HEADER.ImageBase
-        self.sections = {s.Name.rstrip(b"\0").decode("latin1"): s for s in pe.sections}
-        self.targets = {v: pe.get_data(v - self.base, sizes[v]) for v in vas}
+        if context is None:
+            context = SearchContext()
+        self.targets = context.targets_for(vas)
+        self.flags = list(context.flags)
+        self.includes = list(context.includes)
+        self.cl = context.cl
+        self.env = context.env.copy() if context.env is not None else None
+        self.raw = context.raw
+        self.base = context.base
+        self.sections = context.sections.copy()
 
     def evaluate(self, task):
         name, code, folder = task
@@ -402,12 +480,14 @@ def main() -> None:
                       help="Test separate integer and pointer results via SIMD intrinsics")
     mode.add_argument("--materialize-args", action="store_true",
                       help="Test carry and SIMD transfers for annotated function arguments")
+    mode.add_argument("--materialize-pairs", action="store_true",
+                      help="Test up to 24 carry and SIMD combinations for pairs of annotated function arguments")
     mode.add_argument("--order-lines", metavar="FIRST-LAST",
                       help="Only reorder 2-6 adjacent stores you have checked for independence")
     ap.add_argument("--jobs", "-j", type=int, default=8, help="Parallel compile workers (default 8)")
     ap.add_argument("--out", help="Optional path to write best winning variant")
     args = ap.parse_args()
-    materializing = args.materialize or args.materialize_simd or args.materialize_args
+    materializing = args.materialize or args.materialize_simd or args.materialize_args or args.materialize_pairs
 
     src_path = Path(args.file).resolve()
     src = src_path.read_text(encoding="utf-8", errors="ignore")
@@ -415,9 +495,10 @@ def main() -> None:
     variants: list[tuple[str, str]] = []
     if materializing:
         variants.append(("baseline", src))
-        if args.materialize_args:
+        if args.materialize_args or args.materialize_pairs:
+            generator = materialize_pairs if args.materialize_pairs else materialize_args
             try:
-                variants.extend(materialize_args(src, args.va))
+                variants.extend(generator(src, args.va))
             except ValueError as error:
                 ap.error(str(error))
         else:
@@ -435,7 +516,10 @@ def main() -> None:
             variants.extend(generate_local_decl_swaps(src))
 
     t0 = time.time()
-    search = Search(src_path, args.va)
+    try:
+        search = Search(src_path, args.va)
+    except ValueError as error:
+        ap.error(str(error))
     perm_root = ROOT / "build" / "wip" / "_perm_tmp"
     perm_root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="p_", dir=str(perm_root)) as td:

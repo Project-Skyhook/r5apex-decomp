@@ -5,9 +5,13 @@ exact verification, and relocation and data checks before promotion.
 """
 import argparse
 import collections
+from contextlib import suppress
+import hashlib
+from importlib.metadata import version
 import json
 from pathlib import Path
 import struct
+import tempfile
 
 import pefile
 
@@ -38,7 +42,61 @@ def current_drafts(candidates, functions):
     return [d for d in candidates if sizes.get(int(d["va"], 16)) == d["target_size"]]
 
 
-def scan(build, report, image, claimed, args):
+def ltcg_cache_version():
+    parser = hashlib.sha256(Path(vm.__file__).read_bytes()).hexdigest()
+    return ("1", parser, version("pefile"), version("capstone"))
+
+
+def ltcg_fingerprint(dll, link_map, directives, parser_version):
+    metadata = json.dumps([parser_version, directives], sort_keys=True)
+    key = hashlib.sha256(metadata.encode("utf-8"))
+    for path in (dll, link_map):
+        key.update(hashlib.sha256(path.read_bytes()).digest())
+    return key.hexdigest()
+
+
+def cached_ltcg_bodies(cache_dir, parser_version, dll, link_map, directives):
+    cache_name = hashlib.sha256(str(dll).encode("utf-8")).hexdigest()
+    cache_path = cache_dir / (cache_name + ".json")
+    key = ltcg_fingerprint(dll, link_map, directives, parser_version)
+    try:
+        saved_key, bodies = json.loads(cache_path.read_text(encoding="utf-8"))
+        if saved_key == key:
+            syms = {}
+            for name, (code, mask) in bodies.items():
+                code, mask = bytes.fromhex(code), bytes.fromhex(mask)
+                if len(code) != len(mask):
+                    raise ValueError("Wrong cached relocation mask length")
+                syms[name] = {"bytes": code, "reloc_mask": mask}
+            return syms
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass
+    syms = vm.parse_ltcg_dll(dll, link_map, directives)
+    # A refresh during extraction must not populate the cache under the old key.
+    if key != ltcg_fingerprint(dll, link_map, directives, parser_version):
+        raise ValueError(f"LTCG inputs changed during extraction: {dll}")
+    bodies = {name: (syms[name]["bytes"].hex(), bytes(syms[name]["reloc_mask"]).hex())
+              for name in {d["symbol"] for d in directives} if name in syms}
+    tmp = None
+    try:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8",
+                                         dir=cache_dir, delete=False) as output:
+            tmp = Path(output.name)
+            json.dump([key, bodies], output)
+        tmp.replace(cache_path)
+        tmp = None
+    except OSError:
+        # The cache is optional, including during concurrent scans.
+        pass
+    finally:
+        if tmp is not None:
+            with suppress(OSError):
+                tmp.unlink()
+    return syms
+
+
+def scan(build, report, image, claimed, args, *, cache_dir=None):
     work = build / "wip"
     rows = {int(d["va"], 16): d for d in report["candidates"]
             if args.min_size <= d["target_size"] <= args.max_size
@@ -50,6 +108,7 @@ def scan(build, report, image, claimed, args):
     best = {}
     scanned = skipped = 0
     image_base = image.OPTIONAL_HEADER.ImageBase
+    parser_version = ltcg_cache_version() if cache_dir is not None else None
     seen = set()
     for cpp in paths:
         try:
@@ -69,7 +128,10 @@ def scan(build, report, image, claimed, args):
                 if min(dll.stat().st_mtime_ns, link_map.stat().st_mtime_ns) < version:
                     skipped += 1
                     continue
-                syms = vm.parse_ltcg_dll(dll, link_map, directives)
+                if cache_dir is None:
+                    syms = vm.parse_ltcg_dll(dll, link_map, directives)
+                else:
+                    syms = cached_ltcg_bodies(cache_dir, parser_version, dll, link_map, directives)
             else:
                 syms = vm.parse_coff_obj(obj)
             if cpp.stat().st_mtime_ns != version:
@@ -123,7 +185,9 @@ def main():
     report["candidates"] = current_drafts(
         report["candidates"], json.loads(functions.read_text(encoding="utf-8"))["functions"])
     with pefile.PE(str(vm.ROOT / cfg["binary_path"]), fast_load=True) as image:
-        ranked = scan(build, report, image, vm.collect_live_src_symbols(src), args)
+        cache_dir = build / "rank_draft_ltcg" if report.get("incremental") else None
+        ranked = scan(build, report, image, vm.collect_live_src_symbols(src), args,
+                      cache_dir=cache_dir)
     for d in ranked[:20]:
         print(f"{d['va']} {d['size']:5} B {d['edits']:3} edits {d['delta']:+4} B "
               f"{d['subsystem']:<20} {d['file']}")

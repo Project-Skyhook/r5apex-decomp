@@ -1,10 +1,10 @@
 // @decomp-flags /d2SSAOptimizer-
 // @decomp-flags /fp:precise
-#include "mathlib/vector.h"
+#include "game/shared/controller_bounds.h"
 
 namespace
 {
-struct Matrix { float row[3][4]; };
+using ControllerBounds::Matrix;
 struct Controller
 {
     byte pad[0x230];
@@ -42,12 +42,5 @@ extern "C" DECOMP_NOINLINE byte ContainsControllerPoint_140BE47E0(const Vector* 
     const float maxY = factor * self->maxs.y;
     const float maxZ = factor * self->maxs.z;
     Update(self);
-    const auto& m = self->matrix.row;
-    const float x = point->x - m[0][3];
-    const float y = point->y - m[1][3];
-    const float z = point->z - m[2][3];
-    const float localX = y * m[1][0] + x * m[0][0] + z * m[2][0];
-    const float localY = y * m[1][1] + x * m[0][1] + z * m[2][1];
-    const float localZ = y * m[1][2] + x * m[0][2] + z * m[2][2];
-    return localX >= minX && maxX >= localX && localY >= minY && maxY >= localY && localZ >= minZ && maxZ >= localZ;
+    return ControllerBounds::Contains(point, self->matrix, minX, minY, minZ, maxX, maxY, maxZ);
 }

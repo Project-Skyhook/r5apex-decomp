@@ -1,3 +1,4 @@
+#include <intrin.h>
 #include "tier0/platform.h"
 
 namespace
@@ -41,4 +42,27 @@ extern "C" DECOMP_NOINLINE void ScriptCallEntityThreeInts_140E5CCF0(
     args[2].i = b;
     args[3].i = c;
     ScriptCall_141055BF0(vm, cb, args, 4, nullptr, nullptr);
+}
+
+extern "C" void* g_sqCallback_141725F78;
+extern "C" void* GetScriptInstance_140B5EB70(u8*);
+extern "C" void Error_140464C60(const char*, ...);
+
+// @decomp va=0x140c6fea0 size=143 symbol=DispatchEntityMessage_140C6FEA0 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void DispatchEntityMessage_140C6FEA0(u8* entity, const char* message)
+{
+    void* callback = g_sqCallback_141725F78;
+    if (callback)
+    {
+        SQVal args[2];
+        void* instance = entity ? GetScriptInstance_140B5EB70(entity)
+                                : reinterpret_cast<void*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(0)));
+        args[0].type = 0x230000;
+        args[1].type = 0x220000;
+        args[0].p = instance;
+        args[1].p = const_cast<char*>(message);
+        ScriptCall_141055BF0(g_pScriptVM_14D4EA680, callback, args, 2, nullptr, nullptr);
+    }
+    else
+        Error_140464C60(message);
 }

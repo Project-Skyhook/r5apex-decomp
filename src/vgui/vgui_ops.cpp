@@ -4,6 +4,8 @@
 #include <string.h>
 #include "tier0/platform.h"
 #include "tier1/utl_tree_clear.h"
+#include "vgui/panel_lookup.h"
+#include "tier1/stricmp.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
@@ -3447,35 +3449,6 @@ static FORCEINLINE bool StrEqN(const char* a, const char* b, s64 n)
     return true;
 }
 
-static FORCEINLINE s32 StricmpUnrolled(const char* left, const char* right)
-{
-    auto* a = reinterpret_cast<const u8*>(left);
-    auto* b = reinterpret_cast<const u8*>(right);
-    for (;;)
-    {
-        s32 x = *a++;
-        s32 y = *b++;
-        if (x == y) { if (!x) return 0; }
-        else
-        {
-            if (!y) return x - y;
-            if (x >= 'A' && x <= 'Z') x += 32;
-            if (y >= 'A' && y <= 'Z') y += 32;
-            if (x != y) return x - y;
-        }
-        x = *a++;
-        y = *b++;
-        if (x == y) { if (!x) return 0; }
-        else
-        {
-            if (!y) return x - y;
-            if (x >= 'A' && x <= 'Z') x += 32;
-            if (y >= 'A' && y <= 'Z') y += 32;
-            if (x != y) return x - y;
-        }
-    }
-}
-
 static FORCEINLINE bool IsFlagBit3(const FlagObj* o)
 {
     return (o->d98 & 8u) != 0;
@@ -3560,7 +3533,7 @@ extern "C" DECOMP_NOINLINE s32 ListPanel_FindColumnByName_1404B0A30(const ListPa
     for (s32 i = 0; i < self->colCount; ++i)
     {
         Panel* col = self->cols[self->order[i]].panel;
-        if (!StricmpUnrolled(name, col->methods->GetName(col)))
+        if (!V_stricmp_Unrolled(name, col->methods->GetName(col)))
             return i;
     }
     return -1;
@@ -3599,6 +3572,94 @@ extern "C" DECOMP_NOINLINE bool Vgui_CheckBit3AndFF_1404C4920(FlagObj* self)
 {
     return self->Check() && IsFlagBit3(self) && self->bE7 == 0xffu;
 }
+
+// @decomp va=0x14053d7d0 symbol=MatSystemSurface_QueryInterface status=cleaned subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void* MatSystemSurface_QueryInterface(byte* self, const char* name)
+{
+    if (StrEqN(name, "MatSystemSurface006", 20))
+        return self;
+    if (StrEqN(name, "VGUI_Surface031", 16))
+        return self;
+    if (StrEqN(name, "SchemeSurface001", 17))
+        return self ? self + 8 : nullptr;
+    return nullptr;
+}
+
+namespace
+{
+struct Scheme
+{
+    struct Methods
+    {
+        void* pad00[7];
+        const char* (*GetPath)(Scheme*);
+    }* methods;
+};
+struct SchemeManager
+{
+    byte pad00[0x8];
+    Scheme** schemes;
+    byte pad10[0x10];
+    int count;
+};
+extern "C" char* Copy_1411BD6D0(char*, const char*, size_t);
+}
+
+// @decomp va=0x140523100 symbol=SchemeManager_FindByPath status=cleaned subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE int SchemeManager_FindByPath(SchemeManager* self, const char* name)
+{
+    char path[260];
+    Copy_1411BD6D0(path, name, sizeof(path));
+    path[sizeof(path) - 1] = 0;
+    for (char* p = path; *p; ++p)
+    {
+        if (*p == '/' || *p == '\\')
+            *p = '\\';
+    }
+    for (int i = 1; i < self->count; ++i)
+    {
+        Scheme* scheme = self->schemes[i];
+        if (!V_stricmp_Unrolled(scheme->methods->GetPath(scheme), path))
+            return i;
+    }
+    return 0;
+}
+
+
+namespace SiblingLookup
+{
+using namespace PanelLookup;
+struct Control
+{
+    struct Methods
+    {
+        void* pad00[47];
+        void* (*GetParent)(Control*);
+    }* methods;
+};
+
+// @decomp va=0x1404c4e20 symbol=Control_FindSiblingByName status=cleaned subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE PanelLookup::Panel* Control_FindSiblingByName(Control* self, const char* name)
+{
+    if (!self->methods->GetParent(self))
+        return nullptr;
+    PanelSystem* system = g_PanelSystem_14D40B358;
+    auto* methods = system->methods;
+    int count = methods->GetChildCount(system, self->methods->GetParent(self));
+    for (int index = 0; index < count; ++index)
+    {
+        system = g_PanelSystem_14D40B358;
+        methods = system->methods;
+        auto child = methods->GetChild(system, self->methods->GetParent(self), index);
+        system = g_PanelSystem_14D40B358;
+        PanelLookup::Panel* panel = system->methods->GetPanel(system, child, g_ModuleName_167F4FAF0);
+        if (!V_stricmp_Unrolled(panel->methods->GetName(panel), name))
+            return panel;
+    }
+    return nullptr;
+}
+}
+
 } // namespace ag_u12
 
 // --- Merged from vgui_ops_9.cpp ---

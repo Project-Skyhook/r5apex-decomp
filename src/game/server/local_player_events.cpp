@@ -14,7 +14,9 @@ namespace
 {
 struct GlobalVarsPlayer
 {
-    u8 pad_00[0x34];
+    u8 pad_00[0x10];
+    float curtime;
+    u8 pad_14[0x20];
     s32 maxClients;         // +0x34
     u8 pad_38[0x40];
     u8* edictBase;          // +0x78
@@ -24,8 +26,8 @@ struct GlobalVarsPlayer
 extern "C" GlobalVarsPlayer* g_pGlobals_14d4ec368;
 extern "C" s32 g_activeClientIdx_14d4ecbf4;
 
-// @decomp va=0x140d000b0 size=119 symbol=Ent_CancelLocalPlayerEvents_140D000B0 status=cleaned name=sub_140d000b0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE void Ent_CancelLocalPlayerEvents_140D000B0()
+template <typename Action>
+static FORCEINLINE void WithActivePlayer(Action action)
 {
     s32 idx = g_activeClientIdx_14d4ecbf4 + 1;
     if (idx <= 0)
@@ -44,5 +46,23 @@ extern "C" DECOMP_NOINLINE void Ent_CancelLocalPlayerEvents_140D000B0()
     if (!player)
         return;
     if (reinterpret_cast<bool (*)(u8*)>((*reinterpret_cast<void***>(player))[0x2e8 / 8])(player))
+        action(player);
+}
+
+// @decomp va=0x140d000b0 size=119 symbol=Ent_CancelLocalPlayerEvents_140D000B0 status=cleaned name=sub_140d000b0 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void Ent_CancelLocalPlayerEvents_140D000B0()
+{
+    WithActivePlayer([](u8* player) {
         CancelEvents_140D0E990(nullptr, reinterpret_cast<Entity*>(player));
+    });
+}
+
+// @decomp va=0x140d31670 size=130 symbol=ClampLocalPlayerTime_140D31670 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void ClampLocalPlayerTime_140D31670()
+{
+    WithActivePlayer([](u8* player) {
+        float& timer = *reinterpret_cast<float*>(player + 0x6c2c);
+        float now = g_pGlobals_14d4ec368->curtime;
+        timer = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(timer), _mm_set_ss(now)));
+    });
 }

@@ -6,6 +6,76 @@
 // Client_RegisterSharedClientAndUIScriptFunctions
 // ---------------------------------------------------------------------------
 
+extern "C" void*** g_scriptService_14D415040;
+
+// @decomp va=0x140772df0 symbol=NotifyCharacterSelectBeginEnd status=cleaned name=NotifyCharacterSelectBeginEnd subsys=client_entities
+extern "C" DECOMP_NOINLINE void NotifyCharacterSelectBeginEnd(bool active)
+{
+    using Setter = void (*)(void*, bool);
+    reinterpret_cast<Setter>((*g_scriptService_14D415040)[0x6b8 / sizeof(void*)])(g_scriptService_14D415040, active);
+}
+
+// @decomp va=0x140772e10 symbol=RequireVolumetricLighting status=cleaned name=RequireVolumetricLighting subsys=client_entities
+extern "C" DECOMP_NOINLINE void RequireVolumetricLighting(bool required)
+{
+    using Setter = void (*)(void*, bool);
+    reinterpret_cast<Setter>((*g_scriptService_14D415040)[0x6a8 / sizeof(void*)])(g_scriptService_14D415040, required);
+}
+
+// @decomp va=0x140772e30 symbol=LevelInfo_SetPlaneHeight status=cleaned name=LevelInfo_SetPlaneHeight subsys=client_entities
+extern "C" DECOMP_NOINLINE void LevelInfo_SetPlaneHeight(float height)
+{
+    using Setter = void (*)(void*, float);
+    reinterpret_cast<Setter>((*g_scriptService_14D415040)[0x6d0 / sizeof(void*)])(g_scriptService_14D415040, height);
+}
+
+// @decomp va=0x140772e50 symbol=LevelInfo_SetSeaHeight status=cleaned name=LevelInfo_SetSeaHeight subsys=client_entities
+extern "C" DECOMP_NOINLINE void LevelInfo_SetSeaHeight(float height)
+{
+    using Setter = void (*)(void*, float);
+    reinterpret_cast<Setter>((*g_scriptService_14D415040)[0x6d8 / sizeof(void*)])(g_scriptService_14D415040, height);
+}
+
+extern "C" float g_MinExposureMultiplier_14171FB2C;
+
+// @decomp va=0x1407720c0 symbol=ScriptAutoExposureSetMinExposureMultiplier status=cleaned name=ScriptAutoExposureSetMinExposureMultiplier subsys=client_entities
+extern "C" DECOMP_NOINLINE void ScriptAutoExposureSetMinExposureMultiplier(float value)
+{
+    g_MinExposureMultiplier_14171FB2C = value;
+}
+
+extern "C" float g_MaxExposureMultiplier_141720634;
+
+// @decomp va=0x1407720d0 symbol=ScriptAutoExposureSetMaxExposureMultiplier status=cleaned name=ScriptAutoExposureSetMaxExposureMultiplier subsys=client_entities
+extern "C" DECOMP_NOINLINE void ScriptAutoExposureSetMaxExposureMultiplier(float value)
+{
+    g_MaxExposureMultiplier_141720634 = value;
+}
+
+extern "C" float g_ExposureCompensation_14D474E0C;
+
+// @decomp va=0x1407720e0 symbol=ScriptAutoExposureSetExposureCompensation status=cleaned name=ScriptAutoExposureSetExposureCompensation subsys=client_entities
+extern "C" DECOMP_NOINLINE void ScriptAutoExposureSetExposureCompensation(float value)
+{
+    g_ExposureCompensation_14D474E0C = value;
+}
+
+extern "C" float g_ExposureCompensationBias_14D415298;
+
+// @decomp va=0x1407720f0 symbol=ScriptAutoExposureSetExposureCompensationBias status=cleaned name=ScriptAutoExposureSetExposureCompensationBias subsys=client_entities
+extern "C" DECOMP_NOINLINE void ScriptAutoExposureSetExposureCompensationBias(float value)
+{
+    g_ExposureCompensationBias_14D415298 = value;
+}
+
+extern "C" bool g_DoFDilateInfocus_14D46CBDB;
+
+// @decomp va=0x140772100 symbol=ScriptDoFSetDilateInfocus status=cleaned name=ScriptDoFSetDilateInfocus subsys=client_entities
+extern "C" DECOMP_NOINLINE void ScriptDoFSetDilateInfocus(bool enabled)
+{
+    g_DoFDilateInfocus_14D46CBDB = enabled;
+}
+
 namespace SharedClientUIScriptRegistration
 {
 
@@ -117,11 +187,6 @@ extern "C"
     void SharedClientUI_fn_140771f70();
     void SharedClientUI_fn_140771fe0();
     void SharedClientUI_fn_140772070();
-    void SharedClientUI_fn_1407720c0();
-    void SharedClientUI_fn_1407720d0();
-    void SharedClientUI_fn_1407720e0();
-    void SharedClientUI_fn_1407720f0();
-    void SharedClientUI_fn_140772100();
     void SharedClientUI_fn_1407724f0();
     void SharedClientUI_fn_140772580();
     void SharedClientUI_fn_140772610();
@@ -142,10 +207,6 @@ extern "C"
     void SharedClientUI_fn_140772c40();
     void SharedClientUI_fn_140772cf0();
     void SharedClientUI_fn_140772d20();
-    void SharedClientUI_fn_140772df0();
-    void SharedClientUI_fn_140772e10();
-    void SharedClientUI_fn_140772e30();
-    void SharedClientUI_fn_140772e50();
     void SharedClientUI_fn_1407733c0();
     void SharedClientUI_fn_140773700();
     void SharedClientUI_fn_140774720();
@@ -753,7 +814,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_26.m_pszReturnType = nullptr;
         s_sh_26.m_pszArgTypes = nullptr;
         s_sh_26.m_nFlags = 0;
-        SharedClientUI_deduce_1406993d0(&s_sh_26, (void*)&SharedClientUI_fn_1407720c0);
+        SharedClientUI_deduce_1406993d0(&s_sh_26, (void*)&ScriptAutoExposureSetMinExposureMultiplier);
         s_sh_26.m_pAdapter = (void*)&ScriptAdapter_1407b1530;
         ScriptVM_RegisterFunction(vm, &s_sh_26, false);
     }
@@ -769,7 +830,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_27.m_pszReturnType = nullptr;
         s_sh_27.m_pszArgTypes = nullptr;
         s_sh_27.m_nFlags = 0;
-        SharedClientUI_deduce_1406993d0(&s_sh_27, (void*)&SharedClientUI_fn_1407720d0);
+        SharedClientUI_deduce_1406993d0(&s_sh_27, (void*)&ScriptAutoExposureSetMaxExposureMultiplier);
         s_sh_27.m_pAdapter = (void*)&ScriptAdapter_1407b14d0;
         ScriptVM_RegisterFunction(vm, &s_sh_27, false);
     }
@@ -785,7 +846,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_28.m_pszReturnType = nullptr;
         s_sh_28.m_pszArgTypes = nullptr;
         s_sh_28.m_nFlags = 0;
-        SharedClientUI_deduce_1406993d0(&s_sh_28, (void*)&SharedClientUI_fn_1407720e0);
+        SharedClientUI_deduce_1406993d0(&s_sh_28, (void*)&ScriptAutoExposureSetExposureCompensation);
         s_sh_28.m_pAdapter = (void*)&ScriptAdapter_1407b1470;
         ScriptVM_RegisterFunction(vm, &s_sh_28, false);
     }
@@ -801,7 +862,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_29.m_pszReturnType = nullptr;
         s_sh_29.m_pszArgTypes = nullptr;
         s_sh_29.m_nFlags = 0;
-        SharedClientUI_deduce_1406993d0(&s_sh_29, (void*)&SharedClientUI_fn_1407720f0);
+        SharedClientUI_deduce_1406993d0(&s_sh_29, (void*)&ScriptAutoExposureSetExposureCompensationBias);
         s_sh_29.m_pAdapter = (void*)&ScriptAdapter_1407b1410;
         ScriptVM_RegisterFunction(vm, &s_sh_29, false);
     }
@@ -833,7 +894,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_31.m_pszReturnType = nullptr;
         s_sh_31.m_pszArgTypes = nullptr;
         s_sh_31.m_nFlags = 0;
-        SharedClientUI_deduce_140698ea0(&s_sh_31, (void*)&SharedClientUI_fn_140772100);
+        SharedClientUI_deduce_140698ea0(&s_sh_31, (void*)&ScriptDoFSetDilateInfocus);
         s_sh_31.m_pAdapter = (void*)&ScriptAdapter_1407b1390;
         ScriptVM_RegisterFunction(vm, &s_sh_31, false);
     }
@@ -1705,7 +1766,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_86.m_pszReturnType = nullptr;
         s_sh_86.m_pszArgTypes = nullptr;
         s_sh_86.m_nFlags = 0;
-        SharedClientUI_deduce_140698ea0(&s_sh_86, (void*)&SharedClientUI_fn_140772df0);
+        SharedClientUI_deduce_140698ea0(&s_sh_86, (void*)&NotifyCharacterSelectBeginEnd);
         s_sh_86.m_pAdapter = (void*)&ScriptAdapter_1407afbc0;
         ScriptVM_RegisterFunction(vm, &s_sh_86, false);
     }
@@ -1721,7 +1782,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_87.m_pszReturnType = nullptr;
         s_sh_87.m_pszArgTypes = nullptr;
         s_sh_87.m_nFlags = 0;
-        SharedClientUI_deduce_140698ea0(&s_sh_87, (void*)&SharedClientUI_fn_140772e10);
+        SharedClientUI_deduce_140698ea0(&s_sh_87, (void*)&RequireVolumetricLighting);
         s_sh_87.m_pAdapter = (void*)&ScriptAdapter_1407afb60;
         ScriptVM_RegisterFunction(vm, &s_sh_87, false);
     }
@@ -1737,7 +1798,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_88.m_pszReturnType = nullptr;
         s_sh_88.m_pszArgTypes = nullptr;
         s_sh_88.m_nFlags = 0;
-        SharedClientUI_deduce_1406993d0(&s_sh_88, (void*)&SharedClientUI_fn_140772e30);
+        SharedClientUI_deduce_1406993d0(&s_sh_88, (void*)&LevelInfo_SetPlaneHeight);
         s_sh_88.m_pAdapter = (void*)&ScriptAdapter_1407afaf0;
         ScriptVM_RegisterFunction(vm, &s_sh_88, false);
     }
@@ -1753,7 +1814,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_89.m_pszReturnType = nullptr;
         s_sh_89.m_pszArgTypes = nullptr;
         s_sh_89.m_nFlags = 0;
-        SharedClientUI_deduce_1406993d0(&s_sh_89, (void*)&SharedClientUI_fn_140772e50);
+        SharedClientUI_deduce_1406993d0(&s_sh_89, (void*)&LevelInfo_SetSeaHeight);
         s_sh_89.m_pAdapter = (void*)&ScriptAdapter_1407afa80;
         ScriptVM_RegisterFunction(vm, &s_sh_89, false);
     }

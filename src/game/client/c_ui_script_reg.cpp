@@ -17,6 +17,72 @@ FORCEINLINE Result ClientService(Args... args)
 }
 }
 
+// @decomp va=0x14078c640 symbol=UIScript_AreWeInCommunity status=cleaned name=UIScript_AreWeInCommunity subsys=client_entities
+extern "C" DECOMP_NOINLINE bool UIScript_AreWeInCommunity(int community)
+{
+    return ClientService<0xd28, bool>(community);
+}
+
+// @decomp va=0x14078c660 symbol=UIScript_JoinCommunity status=cleaned name=UIScript_JoinCommunity subsys=client_entities
+extern "C" DECOMP_NOINLINE void UIScript_JoinCommunity(int community)
+{
+    ClientService<0xd18, void>(community);
+}
+
+// @decomp va=0x14078c680 symbol=UIScript_Communities_SubscribeToChatroomPartyChannel status=cleaned name=UIScript_Communities_SubscribeToChatroomPartyChannel subsys=client_entities
+extern "C" DECOMP_NOINLINE void UIScript_Communities_SubscribeToChatroomPartyChannel(const char* accessToken, const char* fromId)
+{
+    ClientService<0xcf0, void>(accessToken, fromId);
+}
+
+// @decomp va=0x14078c6a0 symbol=UIScript_LeaveCommunity status=cleaned name=UIScript_LeaveCommunity subsys=client_entities
+extern "C" DECOMP_NOINLINE void UIScript_LeaveCommunity(int community)
+{
+    ClientService<0xd20, void>(community);
+}
+
+// @decomp va=0x14078c6c0 symbol=UIScript_SetActiveCommunity status=cleaned name=UIScript_SetActiveCommunity subsys=client_entities
+extern "C" DECOMP_NOINLINE bool UIScript_SetActiveCommunity(int community)
+{
+    return ClientService<0xd30, bool>(community);
+}
+
+// @decomp va=0x14078c6e0 symbol=UIScript_ReportCommunity status=cleaned name=UIScript_ReportCommunity subsys=client_entities
+extern "C" DECOMP_NOINLINE void UIScript_ReportCommunity(int community, int reason)
+{
+    ClientService<0xd40, void>(community, reason);
+}
+
+// @decomp va=0x14078c700 symbol=UIScript_ReportInboxMessage status=cleaned name=UIScript_ReportInboxMessage subsys=client_entities
+extern "C" DECOMP_NOINLINE void UIScript_ReportInboxMessage(int message, int reason)
+{
+    ClientService<0xd48, void>(message, reason);
+}
+
+// @decomp va=0x14078c720 symbol=UIScript_RequestFaction status=cleaned name=UIScript_RequestFaction subsys=client_entities
+extern "C" DECOMP_NOINLINE void UIScript_RequestFaction(const char* faction)
+{
+    ClientService<0xc90, void>(faction);
+}
+
+// @decomp va=0x140790900 symbol=UIScript_Inbox_GetMessageIdByIndex status=cleaned name=UIScript_Inbox_GetMessageIdByIndex subsys=client_entities
+extern "C" DECOMP_NOINLINE int UIScript_Inbox_GetMessageIdByIndex(int index)
+{
+    return ClientService<0xdb0, int>(index);
+}
+
+// @decomp va=0x140790920 symbol=UIScript_Inbox_GetNextMessageId status=cleaned name=UIScript_Inbox_GetNextMessageId subsys=client_entities
+extern "C" DECOMP_NOINLINE int UIScript_Inbox_GetNextMessageId(int id)
+{
+    return ClientService<0xdb8, int>(id);
+}
+
+// @decomp va=0x140790940 symbol=UIScript_Inbox_GetPrevMessageId status=cleaned name=UIScript_Inbox_GetPrevMessageId subsys=client_entities
+extern "C" DECOMP_NOINLINE int UIScript_Inbox_GetPrevMessageId(int id)
+{
+    return ClientService<0xdc0, int>(id);
+}
+
 // @decomp va=0x140791600 symbol=UIScript_Inbox_MarkMessageRead status=cleaned name=UIScript_Inbox_MarkMessageRead subsys=client_entities
 extern "C" DECOMP_NOINLINE void UIScript_Inbox_MarkMessageRead(int id)
 {
@@ -222,21 +288,10 @@ extern "C"
     void ui_fn_140789700();
     void ui_fn_140789DE0();
     void ui_fn_140789EB0();
-    void ui_fn_14078C640();
-    void ui_fn_14078C660();
-    void ui_fn_14078C680();
-    void ui_fn_14078C6A0();
-    void ui_fn_14078C6C0();
-    void ui_fn_14078C6E0();
-    void ui_fn_14078C700();
-    void ui_fn_14078C720();
     void ui_fn_14078D040();
     void ui_fn_14078D120();
     void ui_fn_14078D260();
     void ui_fn_14078DEA0();
-    void ui_fn_140790900();
-    void ui_fn_140790920();
-    void ui_fn_140790940();
     void ui_fn_1407915B0();
     void ui_fn_1407915D0();
     void ui_fn_140791780();
@@ -3081,7 +3136,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698E30(&b, (void*)&ui_fn_14078C720);
+        ui_bind_140698E30(&b, (void*)&UIScript_RequestFaction);
         b.m_pAdapter = (void*)&ui_ad_180;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3133,7 +3188,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_14069C2C0(&b, (void*)&ui_fn_14078C680);
+        ui_bind_14069C2C0(&b, (void*)&UIScript_Communities_SubscribeToChatroomPartyChannel);
         b.m_pAdapter = (void*)&ui_ad_184;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3309,7 +3364,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698220(&b, (void*)&ui_fn_14078C640);
+        ui_bind_140698220(&b, (void*)&UIScript_AreWeInCommunity);
         b.m_pAdapter = (void*)&ui_ad_195;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3325,7 +3380,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698220(&b, (void*)&ui_fn_14078C6C0);
+        ui_bind_140698220(&b, (void*)&UIScript_SetActiveCommunity);
         b.m_pAdapter = (void*)&ui_ad_196;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3341,7 +3396,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698F10(&b, (void*)&ui_fn_14078C6E0);
+        ui_bind_140698F10(&b, (void*)&UIScript_ReportCommunity);
         b.m_pAdapter = (void*)&ui_ad_197;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3357,7 +3412,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698F10(&b, (void*)&ui_fn_14078C700);
+        ui_bind_140698F10(&b, (void*)&UIScript_ReportInboxMessage);
         b.m_pAdapter = (void*)&ui_ad_198;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3373,7 +3428,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698290(&b, (void*)&ui_fn_14078C660);
+        ui_bind_140698290(&b, (void*)&UIScript_JoinCommunity);
         b.m_pAdapter = (void*)&ui_ad_199;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3389,7 +3444,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698290(&b, (void*)&ui_fn_14078C6A0);
+        ui_bind_140698290(&b, (void*)&UIScript_LeaveCommunity);
         b.m_pAdapter = (void*)&ui_ad_200;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3581,7 +3636,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698D50(&b, (void*)&ui_fn_140790900);
+        ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetMessageIdByIndex);
         b.m_pAdapter = (void*)&ui_ad_224;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3597,7 +3652,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698D50(&b, (void*)&ui_fn_140790920);
+        ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetNextMessageId);
         b.m_pAdapter = (void*)&ui_ad_225;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3613,7 +3668,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698D50(&b, (void*)&ui_fn_140790940);
+        ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetPrevMessageId);
         b.m_pAdapter = (void*)&ui_ad_226;
         ui_reg_func_141056040(vm, &b, false);
     }

@@ -26,6 +26,19 @@ union Handle
 extern "C" volatile Handle g_LocalPlayer_14172E9CC;
 extern "C" Entry g_EntitySlots_141F33F58[];
 
+struct EntityHandle
+{
+    u32 value;
+
+    FORCEINLINE void* Get() const
+    {
+        if (value == ~0u)
+            return nullptr;
+        const Entry& slot = g_EntitySlots_141F33F58[u16(value)];
+        return slot.serial == (value >> 16) ? slot.entity : nullptr;
+    }
+};
+
 static FORCEINLINE C_Player* LocalPlayer()
 {
     u32 handle = g_LocalPlayer_14172E9CC.value;
@@ -63,4 +76,11 @@ extern "C" DECOMP_NOINLINE bool HasPromptEntity_14071BF00()
 extern "C" DECOMP_NOINLINE bool HasInteractionGroup_14071BE70(C_Player* player, u32 group)
 {
     return (player->m_InteractMask & (1ULL << group)) != 0;
+}
+
+// @decomp va=0x14089e2a0 symbol=EqualEntityHandles_14089E2A0 status=cleaned name=EqualEntityHandles subsys=client_entities
+extern "C" DECOMP_NOINLINE bool EqualEntityHandles_14089E2A0(const EntityHandle& a, const EntityHandle& b)
+{
+    void* right = b.Get();
+    return a.Get() == right;
 }

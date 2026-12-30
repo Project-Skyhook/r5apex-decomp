@@ -3,7 +3,94 @@
 #include "tier0/platform.h"
 #include "mathlib/vector.h"
 
-extern "C" u8 g_StaticTable_SCO[];
+extern "C" u8 g_StaticTable_1413ABFC0[];
+extern "C" u8 g_StaticTable_1414B2A28[];
+extern "C" u8 g_StaticTable_141723990[];
+extern "C" u8 g_StaticTable_141723A90[];
+extern "C" u8 g_StaticTable_141723AD0[];
+extern "C" u8 g_StaticTable_141723B10[];
+extern "C" u8 g_StaticTable_141723B50[];
+extern "C" u8 g_StaticTable_141723B90[];
+extern "C" u8 g_StaticTable_141723BD0[];
+extern "C" u8 g_StaticTable_141723C10[];
+extern "C" u8 g_StaticTable_141723C50[];
+extern "C" u8 g_StaticTable_141723CD0[];
+extern "C" u8 g_StaticTable_141723D50[];
+extern "C" u8 g_StaticTable_141723E50[];
+extern "C" u8 g_StaticTable_14172C230[];
+extern "C" u8 g_StaticTable_14172C270[];
+extern "C" u8 g_StaticTable_14172C330[];
+extern "C" u8 g_StaticTable_14172C3F0[];
+extern "C" u8 g_StaticTable_14172C4B0[];
+extern "C" u8 g_StaticTable_14172C4F0[];
+extern "C" u8 g_StaticTable_14172C570[];
+extern "C" u8 g_StaticTable_14172C5F0[];
+extern "C" u8 g_StaticTable_14172C670[];
+extern "C" u8 g_StaticTable_14172C6F0[];
+extern "C" u8 g_StaticTable_14172C730[];
+extern "C" u8 g_StaticTable_14172C770[];
+extern "C" u8 g_StaticTable_14172C830[];
+extern "C" u8 g_StaticTable_14172C870[];
+extern "C" u8 g_StaticTable_14172C8B0[];
+extern "C" u8 g_StaticTable_14172C8F0[];
+extern "C" u8 g_StaticTable_14172CD70[];
+extern "C" u8 g_StaticTable_14172CDB0[];
+extern "C" u8 g_StaticTable_14172CDF0[];
+extern "C" u8 g_StaticTable_14172CE30[];
+extern "C" u8 g_StaticTable_14172CE70[];
+extern "C" u8 g_StaticTable_14172CEF0[];
+extern "C" u8 g_StaticTable_14172CF30[];
+extern "C" u8 g_StaticTable_141985E38[];
+extern "C" u8 g_StaticTable_141986338[];
+extern "C" u8 g_StaticTable_1419868D8[];
+extern "C" u8 g_StaticTable_1419875D8[];
+extern "C" u8 g_StaticTable_141987CF8[];
+extern "C" u8 g_StaticTable_1419897D8[];
+extern "C" u8 g_StaticTable_141F035B8[];
+extern "C" u8 g_StaticTable_141F03828[];
+extern "C" u8 g_StaticTable_141F07FE8[];
+extern "C" u8 g_StaticTable_141F0AAF8[];
+extern "C" u8 g_StaticTable_141F0AFA8[];
+extern "C" u8 g_StaticTable_141F0B108[];
+extern "C" u8 g_StaticTable_14233ACD0[];
+extern "C" u8 g_StaticTable_14233B4B0[];
+extern "C" u8 g_StaticTable_14233BC90[];
+extern "C" u8 g_StaticTable_1423404B0[];
+extern "C" u8 g_StaticTable_142340530[];
+extern "C" u8 g_StaticTable_142340D50[];
+extern "C" u8 g_StaticTable_142341E50[];
+extern "C" u8 g_StaticTable_142342DD0[];
+extern "C" u8 g_StaticTable_1427D0FC0[];
+extern "C" u8 g_StaticTable_1427D1040[];
+extern "C" u8 g_StaticTable_1427D10C0[];
+extern "C" u8 g_StaticTable_1427D1140[];
+extern "C" u8 g_StaticTable_1427D11C0[];
+extern "C" u8 g_StaticTable_1427D1240[];
+extern "C" u8 g_StaticTable_1427D12C0[];
+extern "C" u8 g_StaticTable_1427D1340[];
+extern "C" u8 g_StaticTable_1427D13C0[];
+extern "C" u8 g_StaticTable_1427D4840[];
+extern "C" u8 g_StaticTable_1427D6790[];
+extern "C" u8 g_StaticTable_1427D6810[];
+extern "C" u8 g_StaticTable_1427D6DE0[];
+extern "C" u8 g_StaticTable_165E4A498[];
+extern "C" u8 g_StaticTable_165E4A4D8[];
+extern "C" u8 g_StaticTable_165E4A500[];
+extern "C" u8 g_StaticTable_165E4A528[];
+extern "C" u8 g_StaticTable_165E4A550[];
+extern "C" u8 g_StaticTable_165E4A5A0[];
+extern "C" u8 g_StaticTable_165E4A610[];
+extern "C" u8 g_StaticTable_165E4A638[];
+extern "C" u8 g_StaticTable_165E4B710[];
+extern "C" u8 g_StaticTable_165E4B738[];
+extern "C" u8 g_StaticTable_165E4B7B0[];
+extern "C" u8 g_StaticTable_165E4B810[];
+extern "C" u8 g_StaticTable_165E580A0[];
+extern "C" u8 g_StaticTable_165E580C8[];
+extern "C" u8 g_StaticTable_165E580F8[];
+extern "C" u8 g_StaticTable_165E58180[];
+extern "C" u8 g_StaticTable_165E581D8[];
+extern "C" u8 g_StaticTable_165E58220[];
 extern "C" void* g_pGlobalPtr_SCO;
 extern "C" u32 g_uGlobalU32_SCO;
 extern "C" f32 g_flGlobalF32_SCO;
@@ -31,25 +118,25 @@ extern "C" DECOMP_NOINLINE f32 CombatLeaf_1409c6cd0(u8* self)
 // @decomp va=0x1409c82c0 symbol=C_FirstPersonProxy_vfunc_3_1409c82c0 status=cleaned name=C_FirstPersonProxy::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_FirstPersonProxy_vfunc_3_1409c82c0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141F035B8;
 }
 
 // @decomp va=0x1409c8370 symbol=C_PredictedFirstPersonProxy_vfunc_3_1409c8370 status=cleaned name=C_PredictedFirstPersonProxy::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_PredictedFirstPersonProxy_vfunc_3_1409c8370()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141987CF8;
 }
 
 // @decomp va=0x1409c8420 symbol=C_PredictedFirstPersonProxy_vfunc_16_1409c8420 status=cleaned name=C_PredictedFirstPersonProxy::vfunc_16 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_PredictedFirstPersonProxy_vfunc_16_1409c8420()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_142340530;
 }
 
 // @decomp va=0x1409c8820 symbol=C_PredictedFirstPersonProxy_vfunc_14_1409c8820 status=cleaned name=C_PredictedFirstPersonProxy::vfunc_14 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_PredictedFirstPersonProxy_vfunc_14_1409c8820()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141723CD0;
 }
 
 // @decomp va=0x1409c94b0 symbol=C_PredictedFirstPersonProxy_vfunc_252_1409c94b0 status=cleaned name=C_PredictedFirstPersonProxy::vfunc_252 subsys=weapons_and_combat
@@ -61,13 +148,13 @@ extern "C" DECOMP_NOINLINE void C_PredictedFirstPersonProxy_vfunc_252_1409c94b0(
 // @decomp va=0x1409cb1b0 symbol=C_WindowHint_vfunc_12_1409cb1b0 status=cleaned name=C_WindowHint::vfunc_12 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_WindowHint_vfunc_12_1409cb1b0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141723990;
 }
 
 // @decomp va=0x1409cb630 symbol=C_WindowHint_vfunc_16_1409cb630 status=cleaned name=C_WindowHint::vfunc_16 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_WindowHint_vfunc_16_1409cb630()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14233BC90;
 }
 
 // @decomp va=0x1409cbfc0 symbol=CombatLeaf_1409cbfc0 status=cleaned name=sub_1409cbfc0 subsys=weapons_and_combat
@@ -85,7 +172,7 @@ extern "C" DECOMP_NOINLINE f32 CombatLeaf_1409cbfd0(u8* self)
 // @decomp va=0x1409cd250 symbol=C_WallrunCurve_vfunc_12_1409cd250 status=cleaned name=C_WallrunCurve::vfunc_12 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_WallrunCurve_vfunc_12_1409cd250()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141723C10;
 }
 
 // @decomp va=0x1409cfa30 symbol=CombatLeaf_1409cfa30 status=cleaned name=sub_1409cfa30 subsys=weapons_and_combat
@@ -97,13 +184,13 @@ extern "C" DECOMP_NOINLINE u32 CombatLeaf_1409cfa30(u8* self)
 // @decomp va=0x1409d63a0 symbol=C_GrappleHook_vfunc_3_1409d63a0 status=cleaned name=C_GrappleHook::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_GrappleHook_vfunc_3_1409d63a0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141F0AAF8;
 }
 
 // @decomp va=0x1409d6ae0 symbol=C_GrappleHook_vfunc_14_1409d6ae0 status=cleaned name=C_GrappleHook::vfunc_14 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_GrappleHook_vfunc_14_1409d6ae0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141723AD0;
 }
 
 // @decomp va=0x1409dfaf0 symbol=CombatLeaf_1409dfaf0 status=cleaned name=sub_1409dfaf0 subsys=weapons_and_combat
@@ -133,19 +220,19 @@ extern "C" DECOMP_NOINLINE void CombatLeaf_1409dfc30(u8* self)
 // @decomp va=0x1409dfdf0 symbol=C_Projectile_vfunc_16_1409dfdf0 status=cleaned name=C_Projectile::vfunc_16 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_Projectile_vfunc_16_1409dfdf0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14233B4B0;
 }
 
 // @decomp va=0x1409e1820 symbol=C_BaseGrenade_vfunc_12_1409e1820 status=cleaned name=C_BaseGrenade::vfunc_12 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_BaseGrenade_vfunc_12_1409e1820()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141723B10;
 }
 
 // @decomp va=0x1409e3010 symbol=C_Projectile_vfunc_3_1409e3010 status=cleaned name=C_Projectile::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_Projectile_vfunc_3_1409e3010()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141986338;
 }
 
 // @decomp va=0x1409e3fe0 symbol=CombatLeaf_1409e3fe0 status=cleaned name=sub_1409e3fe0 subsys=weapons_and_combat
@@ -207,13 +294,13 @@ extern "C" DECOMP_NOINLINE f32 shared_vfunc_9edc20_1409edc20(u8* self)
 // @decomp va=0x1409edc40 symbol=C_ScriptTraceVolume_vfunc_3_1409edc40 status=cleaned name=C_ScriptTraceVolume::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_ScriptTraceVolume_vfunc_3_1409edc40()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141985E38;
 }
 
 // @decomp va=0x1409f2030 symbol=SmartAmmo_WeaponData_Client_vfunc_0_1409f2030 status=cleaned name=SmartAmmo_WeaponData_Client::vfunc_0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* SmartAmmo_WeaponData_Client_vfunc_0_1409f2030()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141723B90;
 }
 
 // @decomp va=0x1409f9220 symbol=C_Turret_vfunc_216_1409f9220 status=cleaned name=C_Turret::vfunc_216 subsys=weapons_and_combat
@@ -225,25 +312,25 @@ extern "C" DECOMP_NOINLINE void* C_Turret_vfunc_216_1409f9220(u8* self)
 // @decomp va=0x1409f9230 symbol=C_Turret_vfunc_3_1409f9230 status=cleaned name=C_Turret::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_Turret_vfunc_3_1409f9230()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141F03828;
 }
 
 // @decomp va=0x1409f9740 symbol=C_Turret_vfunc_14_1409f9740 status=cleaned name=C_Turret::vfunc_14 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_Turret_vfunc_14_1409f9740()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141723BD0;
 }
 
 // @decomp va=0x1409fa790 symbol=C_VortexSphere_vfunc_3_1409fa790 status=cleaned name=C_VortexSphere::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_VortexSphere_vfunc_3_1409fa790()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141F0AFA8;
 }
 
 // @decomp va=0x1409fae90 symbol=C_VortexSphere_vfunc_12_1409fae90 status=cleaned name=C_VortexSphere::vfunc_12 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_VortexSphere_vfunc_12_1409fae90()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141723D50;
 }
 
 // @decomp va=0x1409fddd0 symbol=CombatLeaf_1409fddd0 status=cleaned name=sub_1409fddd0 subsys=weapons_and_combat
@@ -255,25 +342,25 @@ extern "C" DECOMP_NOINLINE u32 CombatLeaf_1409fddd0(u8* self)
 // @decomp va=0x1409fdde0 symbol=C_VortexSphere_vfunc_16_1409fdde0 status=cleaned name=C_VortexSphere::vfunc_16 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_VortexSphere_vfunc_16_1409fdde0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_142340D50;
 }
 
 // @decomp va=0x1409fe200 symbol=C_CrossbowBolt_vfunc_12_1409fe200 status=cleaned name=C_CrossbowBolt::vfunc_12 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_CrossbowBolt_vfunc_12_1409fe200()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141723C50;
 }
 
 // @decomp va=0x1409fe980 symbol=C_CrossbowBolt_vfunc_16_1409fe980 status=cleaned name=C_CrossbowBolt::vfunc_16 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_CrossbowBolt_vfunc_16_1409fe980()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1423404B0;
 }
 
 // @decomp va=0x1409fec00 symbol=C_CrossbowBolt_vfunc_3_1409fec00 status=cleaned name=C_CrossbowBolt::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_CrossbowBolt_vfunc_3_1409fec00()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141F07FE8;
 }
 
 // @decomp va=0x1409ff430 symbol=CombatLeaf_1409ff430 status=cleaned name=sub_1409ff430 subsys=weapons_and_combat
@@ -291,49 +378,49 @@ extern "C" DECOMP_NOINLINE u32 C_CrossbowBolt_vfunc_145_1409ffcf0()
 // @decomp va=0x140a011d0 symbol=C_Missile_vfunc_3_140a011d0 status=cleaned name=C_Missile::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_Missile_vfunc_3_140a011d0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1419868D8;
 }
 
 // @decomp va=0x140a012e0 symbol=C_Missile_vfunc_16_140a012e0 status=cleaned name=C_Missile::vfunc_16 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_Missile_vfunc_16_140a012e0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14233ACD0;
 }
 
 // @decomp va=0x140a03b90 symbol=C_Missile_vfunc_12_140a03b90 status=cleaned name=C_Missile::vfunc_12 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_Missile_vfunc_12_140a03b90()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141723B50;
 }
 
 // @decomp va=0x140a09020 symbol=C_ZiplineEnd_vfunc_3_140a09020 status=cleaned name=C_ZiplineEnd::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_ZiplineEnd_vfunc_3_140a09020()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1419875D8;
 }
 
 // @decomp va=0x140a090d0 symbol=C_Zipline_vfunc_3_140a090d0 status=cleaned name=C_Zipline::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_Zipline_vfunc_3_140a090d0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1419897D8;
 }
 
 // @decomp va=0x140a0bce0 symbol=C_Zipline_vfunc_16_140a0bce0 status=cleaned name=C_Zipline::vfunc_16 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_Zipline_vfunc_16_140a0bce0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_142341E50;
 }
 
 // @decomp va=0x140a0c450 symbol=C_Zipline_vfunc_14_140a0c450 status=cleaned name=C_Zipline::vfunc_14 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_Zipline_vfunc_14_140a0c450()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141723A90;
 }
 
 // @decomp va=0x140a23d50 symbol=CombatLeaf_140a23d50 status=cleaned name=sub_140a23d50 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CombatLeaf_140a23d50()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1414B2A28;
 }
 
 // @decomp va=0x140a25db0 symbol=CombatLeaf_140a25db0 status=cleaned name=sub_140a25db0 subsys=weapons_and_combat
@@ -375,19 +462,19 @@ extern "C" DECOMP_NOINLINE void* CombatLeaf_140a26530(u8* self)
 // @decomp va=0x140a26540 symbol=C_WeaponX_vfunc_3_140a26540 status=cleaned name=C_WeaponX::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_WeaponX_vfunc_3_140a26540()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141F0B108;
 }
 
 // @decomp va=0x140a2c5f0 symbol=C_WeaponX_vfunc_14_140a2c5f0 status=cleaned name=C_WeaponX::vfunc_14 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_WeaponX_vfunc_14_140a2c5f0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_141723E50;
 }
 
 // @decomp va=0x140a2ed40 symbol=C_WeaponX_vfunc_16_140a2ed40 status=cleaned name=C_WeaponX::vfunc_16 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* C_WeaponX_vfunc_16_140a2ed40()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_142342DD0;
 }
 
 // @decomp va=0x140a396b0 symbol=CombatLeaf_140a396b0 status=cleaned name=sub_140a396b0 subsys=weapons_and_combat
@@ -719,7 +806,7 @@ extern "C" DECOMP_NOINLINE u32 CombatLeaf_140a5c8a0(u8* self)
 // @decomp va=0x140a6bc90 symbol=CombatLeaf_140a6bc90 status=cleaned name=sub_140a6bc90 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CombatLeaf_140a6bc90()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1413ABFC0;
 }
 
 // @decomp va=0x140a6c9d0 symbol=FullscreenViewport_vfunc_6_140a6c9d0 status=cleaned name=FullscreenViewport::vfunc_6 subsys=weapons_and_combat
@@ -1031,85 +1118,85 @@ extern "C" DECOMP_NOINLINE u32 C_INIT_RemapSpeedToScalar_vfunc_8_140abf3b0(u8* s
 // @decomp va=0x140f80520 symbol=CEntityFactory_vfunc_3_140f80520 status=cleaned name=CEntityFactory::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CEntityFactory_vfunc_3_140f80520()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C230;
 }
 
 // @decomp va=0x140f80ba0 symbol=CInfoPlacementHelper_vfunc_3_140f80ba0 status=cleaned name=CInfoPlacementHelper::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CInfoPlacementHelper_vfunc_3_140f80ba0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E4A498;
 }
 
 // @decomp va=0x140f81750 symbol=CPortal_PointPush_vfunc_5_140f81750 status=cleaned name=CPortal_PointPush::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CPortal_PointPush_vfunc_5_140f81750()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C270;
 }
 
 // @decomp va=0x140f81ce0 symbol=CPortal_PointPush_vfunc_3_140f81ce0 status=cleaned name=CPortal_PointPush::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CPortal_PointPush_vfunc_3_140f81ce0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E4A4D8;
 }
 
 // @decomp va=0x140f926b0 symbol=CFirstPersonProxy_vfunc_3_140f926b0 status=cleaned name=CFirstPersonProxy::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CFirstPersonProxy_vfunc_3_140f926b0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E4A5A0;
 }
 
 // @decomp va=0x140f926c0 symbol=CPredictedFirstPersonProxy_vfunc_3_140f926c0 status=cleaned name=CPredictedFirstPersonProxy::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CPredictedFirstPersonProxy_vfunc_3_140f926c0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E4A610;
 }
 
 // @decomp va=0x140f92df0 symbol=CPredictedFirstPersonProxy_vfunc_6_140f92df0 status=cleaned name=CPredictedFirstPersonProxy::vfunc_6 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CPredictedFirstPersonProxy_vfunc_6_140f92df0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1427D1340;
 }
 
 // @decomp va=0x140f93220 symbol=CEntityFactory_vfunc_3_140f93220 status=cleaned name=CEntityFactory::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CEntityFactory_vfunc_3_140f93220()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C4F0;
 }
 
 // @decomp va=0x140f93230 symbol=CPredictedFirstPersonProxy_vfunc_5_140f93230 status=cleaned name=CPredictedFirstPersonProxy::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CPredictedFirstPersonProxy_vfunc_5_140f93230()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C670;
 }
 
 // @decomp va=0x140f93990 symbol=CWindowHint_vfunc_5_140f93990 status=cleaned name=CWindowHint::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CWindowHint_vfunc_5_140f93990()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C770;
 }
 
 // @decomp va=0x140f939a0 symbol=CWindowHint_vfunc_6_140f939a0 status=cleaned name=CWindowHint::vfunc_6 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CWindowHint_vfunc_6_140f939a0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1427D0FC0;
 }
 
 // @decomp va=0x140f95e90 symbol=CEntityFactory_vfunc_3_140f95e90 status=cleaned name=CEntityFactory::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CEntityFactory_vfunc_3_140f95e90()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C8B0;
 }
 
 // @decomp va=0x140f9de70 symbol=CGrappleHook_vfunc_3_140f9de70 status=cleaned name=CGrappleHook::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CGrappleHook_vfunc_3_140f9de70()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E580A0;
 }
 
 // @decomp va=0x140f9e850 symbol=CEntityFactory_vfunc_3_140f9e850 status=cleaned name=CEntityFactory::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CEntityFactory_vfunc_3_140f9e850()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C570;
 }
 
 // @decomp va=0x140fa6b30 symbol=CMissile_vfunc_147_140fa6b30 status=cleaned name=CMissile::vfunc_147 subsys=weapons_and_combat
@@ -1133,19 +1220,19 @@ extern "C" DECOMP_NOINLINE f32 CCrossbowBolt_vfunc_147_140fa6c30(u8* self)
 // @decomp va=0x140fa6c40 symbol=CProjectile_vfunc_6_140fa6c40 status=cleaned name=CProjectile::vfunc_6 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CProjectile_vfunc_6_140fa6c40()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1427D11C0;
 }
 
 // @decomp va=0x140fa8970 symbol=CProjectile_vfunc_5_140fa8970 status=cleaned name=CProjectile::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CProjectile_vfunc_5_140fa8970()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C330;
 }
 
 // @decomp va=0x140fa8fd0 symbol=CProjectile_vfunc_3_140fa8fd0 status=cleaned name=CProjectile::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CProjectile_vfunc_3_140fa8fd0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E4A550;
 }
 
 // @decomp va=0x140faa920 symbol=shared_vfunc_faa920_140faa920 status=cleaned name=shared_vfunc_faa920 subsys=weapons_and_combat
@@ -1157,7 +1244,7 @@ extern "C" DECOMP_NOINLINE f32 shared_vfunc_faa920_140faa920(u8* self)
 // @decomp va=0x140fac960 symbol=CTEProjectileTrail_vfunc_0_140fac960 status=cleaned name=CTEProjectileTrail::vfunc_0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CTEProjectileTrail_vfunc_0_140fac960()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E4B710;
 }
 
 // @decomp va=0x140fb1390 symbol=shared_vfunc_fb1390_140fb1390 status=cleaned name=shared_vfunc_fb1390 subsys=weapons_and_combat
@@ -1171,121 +1258,121 @@ extern "C" DECOMP_NOINLINE f32 shared_vfunc_fb1390_140fb1390(u8* self)
 // @decomp va=0x140fb13b0 symbol=CScriptTraceVolume_vfunc_3_140fb13b0 status=cleaned name=CScriptTraceVolume::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CScriptTraceVolume_vfunc_3_140fb13b0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E4B7B0;
 }
 
 // @decomp va=0x140fb2280 symbol=CScriptTraceVolume_vfunc_6_140fb2280 status=cleaned name=CScriptTraceVolume::vfunc_6 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CScriptTraceVolume_vfunc_6_140fb2280()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1427D1140;
 }
 
 // @decomp va=0x140fb2780 symbol=CScriptTraceVolume_vfunc_5_140fb2780 status=cleaned name=CScriptTraceVolume::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CScriptTraceVolume_vfunc_5_140fb2780()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C5F0;
 }
 
 // @decomp va=0x140fbbf00 symbol=CTurret_vfunc_3_140fbbf00 status=cleaned name=CTurret::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CTurret_vfunc_3_140fbbf00()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E4A500;
 }
 
 // @decomp va=0x140fbc4e0 symbol=CTurret_vfunc_5_140fbc4e0 status=cleaned name=CTurret::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CTurret_vfunc_5_140fbc4e0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C3F0;
 }
 
 // @decomp va=0x140fbc4f0 symbol=CTurret_vfunc_6_140fbc4f0 status=cleaned name=CTurret::vfunc_6 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CTurret_vfunc_6_140fbc4f0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1427D1040;
 }
 
 // @decomp va=0x140fbe050 symbol=CVortexSphere_vfunc_3_140fbe050 status=cleaned name=CVortexSphere::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CVortexSphere_vfunc_3_140fbe050()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E4B738;
 }
 
 // @decomp va=0x140fbe8d0 symbol=CEntityFactory_vfunc_3_140fbe8d0 status=cleaned name=CEntityFactory::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CEntityFactory_vfunc_3_140fbe8d0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C830;
 }
 
 // @decomp va=0x140fc1d30 symbol=CVortexSphere_vfunc_6_140fc1d30 status=cleaned name=CVortexSphere::vfunc_6 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CVortexSphere_vfunc_6_140fc1d30()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1427D12C0;
 }
 
 // @decomp va=0x140fc3280 symbol=CEntityFactory_vfunc_3_140fc3280 status=cleaned name=CEntityFactory::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CEntityFactory_vfunc_3_140fc3280()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C730;
 }
 
 // @decomp va=0x140fc3720 symbol=CCrossbowBolt_vfunc_6_140fc3720 status=cleaned name=CCrossbowBolt::vfunc_6 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CCrossbowBolt_vfunc_6_140fc3720()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1427D1240;
 }
 
 // @decomp va=0x140fc39e0 symbol=CCrossbowBolt_vfunc_3_140fc39e0 status=cleaned name=CCrossbowBolt::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CCrossbowBolt_vfunc_3_140fc39e0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E580C8;
 }
 
 // @decomp va=0x140fc6070 symbol=CMissile_vfunc_3_140fc6070 status=cleaned name=CMissile::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CMissile_vfunc_3_140fc6070()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E4A638;
 }
 
 // @decomp va=0x140fc6400 symbol=CMissile_vfunc_6_140fc6400 status=cleaned name=CMissile::vfunc_6 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CMissile_vfunc_6_140fc6400()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1427D13C0;
 }
 
 // @decomp va=0x140fc7a70 symbol=CMissile_vfunc_5_140fc7a70 status=cleaned name=CMissile::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CMissile_vfunc_5_140fc7a70()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C6F0;
 }
 
 // @decomp va=0x140fccdf0 symbol=CZiplineEnd_vfunc_3_140fccdf0 status=cleaned name=CZiplineEnd::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CZiplineEnd_vfunc_3_140fccdf0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E4A528;
 }
 
 // @decomp va=0x140fcce00 symbol=CZipline_vfunc_3_140fcce00 status=cleaned name=CZipline::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CZipline_vfunc_3_140fcce00()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E4B810;
 }
 
 // @decomp va=0x140fceaf0 symbol=CZipline_vfunc_6_140fceaf0 status=cleaned name=CZipline::vfunc_6 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CZipline_vfunc_6_140fceaf0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1427D10C0;
 }
 
 // @decomp va=0x140fcfb10 symbol=CZiplineEnd_vfunc_5_140fcfb10 status=cleaned name=CZiplineEnd::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CZiplineEnd_vfunc_5_140fcfb10()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C870;
 }
 
 // @decomp va=0x140fcfb20 symbol=CZipline_vfunc_5_140fcfb20 status=cleaned name=CZipline::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CZipline_vfunc_5_140fcfb20()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C4B0;
 }
 
 // @decomp va=0x140fdf130 symbol=CEntityFactory_vfunc_2_140fdf130 status=cleaned name=CEntityFactory::vfunc_2 subsys=weapons_and_combat
@@ -1321,25 +1408,25 @@ extern "C" DECOMP_NOINLINE u32 CEntityFactory_vfunc_2_140fdfa90()
 // @decomp va=0x140feb440 symbol=CWeaponX_vfunc_3_140feb440 status=cleaned name=CWeaponX::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CWeaponX_vfunc_3_140feb440()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E580F8;
 }
 
 // @decomp va=0x140feb4f0 symbol=CWeaponX_vfunc_5_140feb4f0 status=cleaned name=CWeaponX::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CWeaponX_vfunc_5_140feb4f0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172C8F0;
 }
 
 // @decomp va=0x140fef900 symbol=CWeaponX_NetworkVar_m_playerData_vfunc_2_140fef900 status=cleaned name=CWeaponX::NetworkVar_m_playerData::vfunc_2 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CWeaponX_NetworkVar_m_playerData_vfunc_2_140fef900()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172CD70;
 }
 
 // @decomp va=0x140ff22b0 symbol=CWeaponX_vfunc_6_140ff22b0 status=cleaned name=CWeaponX::vfunc_6 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CWeaponX_vfunc_6_140ff22b0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1427D4840;
 }
 
 // @decomp va=0x141020c50 symbol=CEntityFactory_vfunc_2_141020c50 status=cleaned name=CEntityFactory::vfunc_2 subsys=weapons_and_combat
@@ -1351,7 +1438,7 @@ extern "C" DECOMP_NOINLINE u32 CEntityFactory_vfunc_2_141020c50()
 // @decomp va=0x14102ccf0 symbol=CNPC_Marvin_vfunc_5_14102ccf0 status=cleaned name=CNPC_Marvin::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CNPC_Marvin_vfunc_5_14102ccf0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172CDB0;
 }
 
 // @decomp va=0x14102cea0 symbol=CEntityFactory_vfunc_2_14102cea0 status=cleaned name=CEntityFactory::vfunc_2 subsys=weapons_and_combat
@@ -1363,13 +1450,13 @@ extern "C" DECOMP_NOINLINE u32 CEntityFactory_vfunc_2_14102cea0()
 // @decomp va=0x14102d130 symbol=CNPC_Soldier_vfunc_5_14102d130 status=cleaned name=CNPC_Soldier::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CNPC_Soldier_vfunc_5_14102d130()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172CE30;
 }
 
 // @decomp va=0x14102d3f0 symbol=CNPC_Pilot_vfunc_5_14102d3f0 status=cleaned name=CNPC_Pilot::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CNPC_Pilot_vfunc_5_14102d3f0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172CDF0;
 }
 
 // @decomp va=0x14102d770 symbol=CNPC_Titan_vfunc_350_14102d770 status=cleaned name=CNPC_Titan::vfunc_350 subsys=weapons_and_combat
@@ -1399,37 +1486,37 @@ extern "C" DECOMP_NOINLINE u32 CombatLeaf_14102d7e0(u8* self)
 // @decomp va=0x141031a20 symbol=CNPC_Titan_vfunc_6_141031a20 status=cleaned name=CNPC_Titan::vfunc_6 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CNPC_Titan_vfunc_6_141031a20()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1427D6810;
 }
 
 // @decomp va=0x1410320a0 symbol=CNPC_Titan_vfunc_3_1410320a0 status=cleaned name=CNPC_Titan::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CNPC_Titan_vfunc_3_1410320a0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E581D8;
 }
 
 // @decomp va=0x1410327a0 symbol=CTitanSoul_vfunc_6_1410327a0 status=cleaned name=CTitanSoul::vfunc_6 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CTitanSoul_vfunc_6_1410327a0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1427D6790;
 }
 
 // @decomp va=0x141034d80 symbol=CTitanSoul_vfunc_3_141034d80 status=cleaned name=CTitanSoul::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CTitanSoul_vfunc_3_141034d80()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E58180;
 }
 
 // @decomp va=0x1410363f0 symbol=CTitanSoul_vfunc_5_1410363f0 status=cleaned name=CTitanSoul::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CTitanSoul_vfunc_5_1410363f0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172CEF0;
 }
 
 // @decomp va=0x141036400 symbol=CEntityFactory_vfunc_3_141036400 status=cleaned name=CEntityFactory::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CEntityFactory_vfunc_3_141036400()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172CE70;
 }
 
 // @decomp va=0x141036560 symbol=CEntityFactory_vfunc_2_141036560 status=cleaned name=CEntityFactory::vfunc_2 subsys=weapons_and_combat
@@ -1441,19 +1528,19 @@ extern "C" DECOMP_NOINLINE u32 CEntityFactory_vfunc_2_141036560()
 // @decomp va=0x1410382b0 symbol=CNPC_SentryTurret_vfunc_5_1410382b0 status=cleaned name=CNPC_SentryTurret::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CNPC_SentryTurret_vfunc_5_1410382b0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_14172CF30;
 }
 
 // @decomp va=0x141038c00 symbol=CNPC_SentryTurret_vfunc_3_141038c00 status=cleaned name=CNPC_SentryTurret::vfunc_3 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CNPC_SentryTurret_vfunc_3_141038c00()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_165E58220;
 }
 
 // @decomp va=0x1410390b0 symbol=CNPC_SentryTurret_vfunc_6_1410390b0 status=cleaned name=CNPC_SentryTurret::vfunc_6 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CNPC_SentryTurret_vfunc_6_1410390b0()
 {
-    return g_StaticTable_SCO;
+    return g_StaticTable_1427D6DE0;
 }
 
 // @decomp va=0x14103ce10 symbol=CombatLeaf_14103ce10 status=cleaned name=sub_14103ce10 subsys=weapons_and_combat
@@ -1470,19 +1557,19 @@ extern "C" DECOMP_NOINLINE u32 CEntityFactory_vfunc_2_14103d060()
 
 // === AUTO-APPENDED SMALL LEAVES & THUNKS ===
 
-extern "C" bool TitanCheck_10314b0(void* self);
-extern "C" f32 g_flTable_a6ebe0[];
+extern "C" bool TitanCheck_10314b0_1410314B0(void* self);
+extern "C" f32 g_flTable_a6ebe0_142346BF8[];
 extern "C" struct GlobalObj_a242f0 g_MenuObj_a242f0;
-extern "C" u8 BaseCheck_7d22c0(void* self);
-extern "C" u8 g_bTableUsed_a6ebe0;
+extern "C" u8 BaseCheck_7d22c0_1407D22C0(void* self);
+extern "C" u8 g_bTableUsed_a6ebe0_142346C3C;
 extern "C" u8* g_pCvar_102f6d0;
-extern "C" void EvalPos_9e5330(void* self, void* out);
-extern "C" void EvalPos_fabbe0(void* self, void* out);
-extern "C" void OpDefV2_aac9c0(u8* a1, void* a2);
-extern "C" void PanelKeyBase_4a7930(void* self, s32 key);
-extern "C" void PhysCall_a9ed20(void* p, u32 a, u32 b);
-extern "C" void ScriptWarn_a504f0(const char* msg);
-extern "C" void SetCPPos_aaee10(void* pSys, s32 cp, void* pVec);
+extern "C" void EvalPos_9e5330_1409E5330(void* self, void* out);
+extern "C" void EvalPos_fabbe0_140FABBE0(void* self, void* out);
+extern "C" void OpDefV2_aac9c0_140AAC9C0(u8* a1, void* a2);
+extern "C" void PanelKeyBase_4a7930_1404A7930(void* self, s32 key);
+extern "C" void PhysCall_a9ed20_140A9ED20(void* p, u32 a, u32 b);
+extern "C" void ScriptWarn_a504f0_1408DDB70(const char* msg);
+extern "C" void SetCPPos_aaee10_140AAEE10(void* pSys, s32 cp, void* pVec);
 extern "C" void SubCall_5eecd0(u8* sub);
 extern "C" void SubCall_5eed60(void* sub);
 extern "C" void SubCall_5eede0(void* sub);
@@ -1515,7 +1602,7 @@ extern "C" void ThunkTarget_1406207F0(u8* self, void* a2, void* a3, void* a4);
 extern "C" void ThunkTarget_1407EFF80(u8* self, void* a2, void* a3, void* a4);
 extern "C" void ThunkTarget_140B73520(u8* self, void* a2, void* a3, void* a4);
 extern "C" void ThunkTarget_141020D30(u8* self, void* a2, void* a3, void* a4);
-extern "C" void* g_pViewport_a6cdb0;
+extern "C" void* g_pViewport_a6cdb0_1693EF480;
 extern "C" void*** g_pMdlInfo_a3d4e0;
 struct GlobalObj_a242f0 { void** vtbl; };
 
@@ -1542,7 +1629,7 @@ extern "C" DECOMP_NOINLINE void CombatSmall_1409cfa10(u8* self) { if (*(s32*)(se
 extern "C" DECOMP_NOINLINE void CombatSmall_1409dfad0(u8* self, f32 a, f32 b) { *(f32*)(self + 0x2850) = a; *(f32*)(self + 0x2854) = b; }
 
 // @decomp va=0x1409e4cf0 symbol=CombatSmall_1409e4cf0 status=cleaned name=shared_vfunc_9e4cf0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void* CombatSmall_1409e4cf0(void* self, void* out) { EvalPos_9e5330(self, out); return out; }
+extern "C" DECOMP_NOINLINE void* CombatSmall_1409e4cf0(void* self, void* out) { EvalPos_9e5330_1409E5330(self, out); return out; }
 
 // @decomp va=0x1409e5660 symbol=CombatSmall_1409e5660 status=cleaned name=sub_1409e5660 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE s32 CombatSmall_1409e5660(u8* self) { if (!self[0x2490]) return 0; return *(s32*)(self + 0x16d8); }
@@ -1560,7 +1647,7 @@ extern "C" DECOMP_NOINLINE void CombatSmall_1409ee1f0(u8* self, void* a2, void* 
 }
 
 // @decomp va=0x1409f9ca0 symbol=CombatSmall_1409f9ca0 status=cleaned name=C_Turret::vfunc_4 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE bool CombatSmall_1409f9ca0(void* self) { return BaseCheck_7d22c0(self) != 0; }
+extern "C" DECOMP_NOINLINE bool CombatSmall_1409f9ca0(void* self) { return BaseCheck_7d22c0_1407D22C0(self) != 0; }
 
 // @decomp va=0x140a00400 symbol=CombatSmall_140a00400 status=cleaned name=sub_140a00400 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a00400(void* a1, void* a2, void* a3, void* a4)
@@ -1584,7 +1671,7 @@ extern "C" DECOMP_NOINLINE void CombatSmall_140a04f50(void* a1)
 extern "C" DECOMP_NOINLINE bool CombatSmall_140a0eb40(u8* self) { if (self[0xd54]) return true; return *(s32*)(self + 0xa0c) == 1; }
 
 // @decomp va=0x140a24600 symbol=CombatSmall_140a24600 status=cleaned name=ScriptMenu::vfunc_129 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void CombatSmall_140a24600(void* self, s32 key) { if (key != 0x46) PanelKeyBase_4a7930(self, key); }
+extern "C" DECOMP_NOINLINE void CombatSmall_140a24600(void* self, s32 key) { if (key != 0x46) PanelKeyBase_4a7930_1404A7930(self, key); }
 
 // @decomp va=0x140a393c0 symbol=CombatSmall_140a393c0 status=cleaned name=sub_140a393c0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a393c0(void* a1, void* a2, void* a3, void* a4)
@@ -1641,7 +1728,7 @@ extern "C" DECOMP_NOINLINE void CombatSmall_140a504a0(void* a1, void* a2)
 }
 
 // @decomp va=0x140a504f0 symbol=CombatSmall_140a504f0 status=cleaned name=sub_140a504f0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void CombatSmall_140a504f0(u8* self, s32 n) { if (n < 0) { ScriptWarn_a504f0("Cannot set lifetime shots to a number less than 0."); return; } *(s32*)(self + 0x133c) = n; }
+extern "C" DECOMP_NOINLINE void CombatSmall_140a504f0(u8* self, s32 n) { if (n < 0) { ScriptWarn_a504f0_1408DDB70("Cannot set lifetime shots to a number less than 0."); return; } *(s32*)(self + 0x133c) = n; }
 
 // @decomp va=0x140a50c20 symbol=CombatSmall_140a50c20 status=cleaned name=sub_140a50c20 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a50c20(u8* self) { *(u32*)(self + 0x1690) = *(u32*)(self + 0x1bd8); }
@@ -1677,16 +1764,16 @@ extern "C" DECOMP_NOINLINE bool CombatSmall_140a5ae40(u8* self) { return *(s32*)
 extern "C" DECOMP_NOINLINE void CombatSmall_140a5b430(u8* self) { ++*(s32*)(self + 0x134c); }
 
 // @decomp va=0x140a6cdb0 symbol=CombatSmall_140a6cdb0 status=cleaned name=CBaseViewport::vfunc_277 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void CombatSmall_140a6cdb0(u8* self) { g_pViewport_a6cdb0 = self ? (self + 0x2d0) : nullptr; }
+extern "C" DECOMP_NOINLINE void CombatSmall_140a6cdb0(u8* self) { g_pViewport_a6cdb0_1693EF480 = self ? (self + 0x2d0) : nullptr; }
 
 // @decomp va=0x140a6cf40 symbol=CombatSmall_140a6cf40 status=cleaned name=FullscreenViewport::vfunc_271 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool CombatSmall_140a6cf40(u8* self) { return *(void**)(self + 0x350) == nullptr; }
 
 // @decomp va=0x140a6ebe0 symbol=CombatSmall_140a6ebe0 status=cleaned name=sub_140a6ebe0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE f32 CombatSmall_140a6ebe0(void* self, s32 idx) { g_bTableUsed_a6ebe0 = 1; return g_flTable_a6ebe0[idx]; }
+extern "C" DECOMP_NOINLINE f32 CombatSmall_140a6ebe0(void* self, s32 idx) { g_bTableUsed_a6ebe0_142346C3C = 1; return g_flTable_a6ebe0_142346BF8[idx]; }
 
 // @decomp va=0x140a85220 symbol=CombatSmall_140a85220 status=cleaned name=sub_140a85220 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void CombatSmall_140a85220(u8* self) { PhysCall_a9ed20(*(void**)self, *(u32*)(self + 8), *(u32*)(self + 0xc)); }
+extern "C" DECOMP_NOINLINE void CombatSmall_140a85220(u8* self) { PhysCall_a9ed20_140A9ED20(*(void**)self, *(u32*)(self + 8), *(u32*)(self + 0xc)); }
 
 // @decomp va=0x140a87020 symbol=CombatSmall_140a87020 status=cleaned name=sub_140a87020 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a87020(void** self, void* a2)
@@ -1707,7 +1794,7 @@ extern "C" DECOMP_NOINLINE u32 CombatSmall_140aa8ad0(void* a1, void* a2, void* a
 extern "C" DECOMP_NOINLINE u32 CombatSmall_140aaa0f0(u8* self) { return *(s32*)(self + 0x70) == 0 ? 0x20u : 0u; }
 
 // @decomp va=0x140aac400 symbol=CombatSmall_140aac400 status=cleaned name=CParticleOperatorDefinition::vfunc_2 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void CombatSmall_140aac400(void* self, u8* pObj, void* a3) { OpDefV2_aac9c0(pObj + 0x70, a3); }
+extern "C" DECOMP_NOINLINE void CombatSmall_140aac400(void* self, u8* pObj, void* a3) { OpDefV2_aac9c0_140AAC9C0(pObj + 0x70, a3); }
 
 // @decomp va=0x140aaf7d0 symbol=CombatSmall_140aaf7d0 status=cleaned name=shared_vfunc_aaf7d0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140aaf7d0(void* a1, void* a2, u32* pOut) { *pOut = 0; }
@@ -1761,7 +1848,7 @@ extern "C" DECOMP_NOINLINE void CombatSmall_140ab9170(u8* self) { s32 v = *(s32*
 extern "C" DECOMP_NOINLINE void CombatSmall_140abc420(u8* self, u8* pSys) { if (*(s32*)(self + 0x78) == *(s32*)(self + 0x7c)) *(s32*)(self + 0x7c) = -1; pSys[0x3d8] |= 0x10; }
 
 // @decomp va=0x140abc600 symbol=CombatSmall_140abc600 status=cleaned name=C_INIT_SetCPPosition::vfunc_36 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void CombatSmall_140abc600(u8* self, void* pSys) { s32 cp = *(s32*)(self + 0x78); if (cp >= 0) SetCPPos_aaee10(pSys, cp, self + 0x7c); }
+extern "C" DECOMP_NOINLINE void CombatSmall_140abc600(u8* self, void* pSys) { s32 cp = *(s32*)(self + 0x78); if (cp >= 0) SetCPPos_aaee10_140AAEE10(pSys, cp, self + 0x7c); }
 
 // @decomp va=0x140abc630 symbol=CombatSmall_140abc630 status=cleaned name=C_INIT_ChaoticAttractor::vfunc_5 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140abc630(void* a1, void* a2, u8* pOut) { *(u64*)pOut = 0; *(u32*)(pOut + 8) = 0; }
@@ -1779,7 +1866,7 @@ extern "C" DECOMP_NOINLINE u64 CombatSmall_140f85da0(u64 n) { return (n + 0x11) 
 extern "C" DECOMP_NOINLINE s32 CombatSmall_140fa6c20(u8* self) { return *(s32*)(self + 0x488) - 0x14; }
 
 // @decomp va=0x140fab670 symbol=CombatSmall_140fab670 status=cleaned name=CBaseGrenade::vfunc_311 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void* CombatSmall_140fab670(void* self, void* out) { EvalPos_fabbe0(self, out); return out; }
+extern "C" DECOMP_NOINLINE void* CombatSmall_140fab670(void* self, void* out) { EvalPos_fabbe0_140FABBE0(self, out); return out; }
 
 // @decomp va=0x140faef60 symbol=CombatSmall_140faef60 status=cleaned name=sub_140faef60 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140faef60(void* a1)
@@ -1839,7 +1926,7 @@ extern "C" DECOMP_NOINLINE void CombatSmall_141020640(void* a1, f32 a2)
 }
 
 // @decomp va=0x14102e060 symbol=CombatSmall_14102e060 status=cleaned name=sub_14102e060 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 CombatSmall_14102e060(void* self) { return TitanCheck_10314b0(self) ? 0x65 : 0; }
+extern "C" DECOMP_NOINLINE s32 CombatSmall_14102e060(void* self) { return TitanCheck_10314b0_1410314B0(self) ? 0x65 : 0; }
 
 // @decomp va=0x141032090 symbol=CombatSmall_141032090 status=cleaned name=sub_141032090 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void* CombatSmall_141032090(void* self, u8* a2, void* a3) { return a2[0x6b68] ? a3 : nullptr; }
@@ -1985,19 +2072,19 @@ struct ClEntEntry_B7
     u64 m_qPad2;
 };
 
-extern "C" GlobalTime_B7* g_pTime_B7;
+extern "C" GlobalTime_B7* g_pTime_B7_14171F448;
 extern "C" GlobalTime_B7* g_pTimeSv_B7;
 extern "C" GlobalTime_B7* g_pConVar_B7;
-extern "C" IEnginePred_B7* g_pPred_B7;
+extern "C" IEnginePred_B7* g_pPred_B7_14D415040;
 extern "C" ClEntEntry_B7 g_ClEntList_B7[];
 extern "C" u8 g_bPredFlag1_B7;
 extern "C" u8 g_bPredFlag2_B7;
-extern "C" void* g_pPredObj_B7;
+extern "C" void* g_pPredObj_B7_14D4138E0;
 extern "C" const char g_szNullEntWarn_B7[];
 extern "C" void Phys_SetPos_B7(void* body, void* a2, void* a3, void* a4, void* a5, u8 flag);
-extern "C" void Phys_Simple_B7(void* body);
+extern "C" void Phys_Simple_B7_140A88CF0(void* body);
 extern "C" void Vortex_AltThink_B7(void* ent);
-extern "C" void ScriptWarn_B7(const char* fmt, ...);
+extern "C" void ScriptWarn_B7_1408DDB70(const char* fmt, ...);
 extern "C" void Titan_BaseNotify_B7(void* self, void* a2, void* a3);
 extern "C" s32 StrCmp_B7(const char* a, const char* b);
 extern "C" void ClEnt_Release_B7(void* ent);
@@ -2006,7 +2093,7 @@ extern "C" bool Weapon_IsAltCharging_Sv_B7(void* wpn);
 extern "C" void Weapon_StopCharge_Cl_B7(void* wpn, bool a2, bool a3);
 extern "C" void Weapon_StopCharge_Sv_B7(void* wpn, bool a2, bool a3);
 extern "C" bool Weapon_ShouldReset_Sv_B7(void* wpn);
-extern "C" bool Weapon_IsPredClient_B7(void* wpn);
+extern "C" bool Weapon_IsPredClient_B7_140A386C0(void* wpn);
 extern "C" void ThunkTarget_B7(u8* self);
 
 // --- 49x 9B Virtual Base Adjuster Thunks (441B) ---
@@ -2048,7 +2135,7 @@ extern "C" DECOMP_NOINLINE void CPhysObj_vfunc44_140a6f130(IPhysObj44_B7* self)
 // @decomp va=0x140a6f2d0 symbol=CPhysObj_vfunc39_140a6f2d0 status=cleaned name=C_PhysicsObject::vfunc_39 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CPhysObj_vfunc39_140a6f2d0(u8* self)
 {
-    Phys_Simple_B7(*(void**)(self + 8));
+    Phys_Simple_B7_140A88CF0(*(void**)(self + 8));
 }
 
 // moved to weapon_entity_props.cpp (/fp:precise)
@@ -2059,15 +2146,15 @@ extern "C" DECOMP_NOINLINE void Weapon_StartSustainedDischarge_140a436c0(u8* wpn
     f32 dur = *(f32*)(wpn + 0x1de8);
     if (dur <= 0.0f)
     {
-        ScriptWarn_B7("Weapon does not have a sustained discharge fire mode");
+        ScriptWarn_B7_1408DDB70("Weapon does not have a sustained discharge fire mode");
         return;
     }
     if (wpn[0x7fc] == 0)
     {
-        ScriptWarn_B7("Cannot be called on nonpredicted weapons from client script");
+        ScriptWarn_B7_1408DDB70("Cannot be called on nonpredicted weapons from client script");
         return;
     }
-    *(f32*)(wpn + 0x1678) = dur * frac + g_pTime_B7->m_flCurTime;
+    *(f32*)(wpn + 0x1678) = dur * frac + g_pTime_B7_14171F448->m_flCurTime;
 }
 
 // moved to weapon_entity_props.cpp (/fp:precise)
@@ -2078,7 +2165,7 @@ extern "C" DECOMP_NOINLINE f32 Weapon_GetSustainedElapsed_140a43570(const u8* wp
     if (*(const s32*)(wpn + 0x1344) == 7)
     {
         f32 endTime = *(const f32*)(wpn + 0x1678);
-        f32 curTime = g_pTime_B7->m_flCurTime;
+        f32 curTime = g_pTime_B7_14171F448->m_flCurTime;
         if (endTime > curTime)
             return curTime - (endTime - *(const f32*)(wpn + 0x1de8));
     }
@@ -2098,7 +2185,7 @@ extern "C" DECOMP_NOINLINE bool PartOp_ShouldRun_140aaedb0(const u8* self, bool 
 // @decomp va=0x140a54ef0 symbol=Weapon_GetPredFloat155c_140a54ef0 status=cleaned name=sub_140a54ef0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE f32 Weapon_GetPredFloat155c_140a54ef0(u8* wpn)
 {
-    if ((!Weapon_IsPredClient_B7(wpn) || !g_pPredObj_B7) && !g_pPred_B7->IsInPrediction())
-        ScriptWarn_B7("Cannot be called from non-predicted client script");
+    if ((!Weapon_IsPredClient_B7_140A386C0(wpn) || !g_pPredObj_B7_14D4138E0) && !g_pPred_B7_14D415040->IsInPrediction())
+        ScriptWarn_B7_1408DDB70("Cannot be called from non-predicted client script");
     return *(f32*)(wpn + 0x155c);
 }

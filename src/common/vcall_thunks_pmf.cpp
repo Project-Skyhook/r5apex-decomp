@@ -474,50 +474,73 @@ struct CVCallThunkTable
 // @decomp va=0x140d2a0e4 symbol=??_9CVCallThunkTable@@$BLOI@AA status=cleaned name=sub_140d2a0e4 subsys=server_and_world
 // @decomp va=0x140f43434 symbol=??_9CVCallThunkTable@@$BNFI@AA status=cleaned name=sub_140f43434 subsys=particles
 
+// @decomp va=0x140229290 symbol=??_9CVCallThunkTable@@$BIGA@AA status=cleaned name=CVCallThunkTable::Slot_268
+// @decomp va=0x1402a1790 symbol=??_9CVCallThunkTable@@$BJJI@AA status=cleaned name=CVCallThunkTable::Slot_307
+// @decomp va=0x1403d05a4 symbol=??_9CVCallThunkTable@@$BENI@AA status=cleaned name=CVCallThunkTable::Slot_155
+// @decomp va=0x1403d05b0 symbol=??_9CVCallThunkTable@@$BBPA@AA status=cleaned name=CVCallThunkTable::Slot_62
+// @decomp va=0x1404ae3c4 symbol=??_9CVCallThunkTable@@$BIJI@AA status=cleaned name=CVCallThunkTable::Slot_275
+// @decomp va=0x1404ae3d0 symbol=??_9CVCallThunkTable@@$BIKI@AA status=cleaned name=CVCallThunkTable::Slot_277
+// @decomp va=0x1404e1c84 symbol=??_9CVCallThunkTable@@$BIMI@AA status=cleaned name=CVCallThunkTable::Slot_281
+// @decomp va=0x1404e1c90 symbol=??_9CVCallThunkTable@@$BIAA@AA status=cleaned name=CVCallThunkTable::Slot_256
+// @decomp va=0x1404fe494 symbol=??_9CVCallThunkTable@@$BIHA@AA status=cleaned name=CVCallThunkTable::Slot_270
+// @decomp va=0x1404fe4a0 symbol=??_9CVCallThunkTable@@$BIIA@AA status=cleaned name=CVCallThunkTable::Slot_272
+
 using PMF = void (CVCallThunkTable::*)();
+static PMF s_CallThunks[] =
+{
+    &CVCallThunkTable::Slot_3,
+    &CVCallThunkTable::Slot_5,
+    &CVCallThunkTable::Slot_6,
+    &CVCallThunkTable::Slot_7,
+    &CVCallThunkTable::Slot_14,
+    &CVCallThunkTable::Slot_16,
+    &CVCallThunkTable::Slot_62,
+    &CVCallThunkTable::Slot_77,
+    &CVCallThunkTable::Slot_79,
+    &CVCallThunkTable::Slot_87,
+    &CVCallThunkTable::Slot_88,
+    &CVCallThunkTable::Slot_93,
+    &CVCallThunkTable::Slot_94,
+    &CVCallThunkTable::Slot_104,
+    &CVCallThunkTable::Slot_132,
+    &CVCallThunkTable::Slot_133,
+    &CVCallThunkTable::Slot_152,
+    &CVCallThunkTable::Slot_155,
+    &CVCallThunkTable::Slot_167,
+    &CVCallThunkTable::Slot_179,
+    &CVCallThunkTable::Slot_196,
+    &CVCallThunkTable::Slot_200,
+    &CVCallThunkTable::Slot_212,
+    &CVCallThunkTable::Slot_216,
+    &CVCallThunkTable::Slot_226,
+    &CVCallThunkTable::Slot_245,
+    &CVCallThunkTable::Slot_256,
+    &CVCallThunkTable::Slot_258,
+    &CVCallThunkTable::Slot_267,
+    &CVCallThunkTable::Slot_268,
+    &CVCallThunkTable::Slot_270,
+    &CVCallThunkTable::Slot_271,
+    &CVCallThunkTable::Slot_272,
+    &CVCallThunkTable::Slot_273,
+    &CVCallThunkTable::Slot_275,
+    &CVCallThunkTable::Slot_277,
+    &CVCallThunkTable::Slot_281,
+    &CVCallThunkTable::Slot_282,
+    &CVCallThunkTable::Slot_291,
+    &CVCallThunkTable::Slot_298,
+    &CVCallThunkTable::Slot_307,
+    &CVCallThunkTable::Slot_326,
+    &CVCallThunkTable::Slot_327,
+    &CVCallThunkTable::Slot_336,
+    &CVCallThunkTable::Slot_344,
+    &CVCallThunkTable::Slot_345,
+    &CVCallThunkTable::Slot_346,
+    &CVCallThunkTable::Slot_377,
+    &CVCallThunkTable::Slot_381,
+    &CVCallThunkTable::Slot_427,
+};
+
 extern "C" void KeepVCallThunks(void** out)
 {
-    volatile int k = 0;
-    PMF p[64];
-    p[k++] = &CVCallThunkTable::Slot_3;
-    p[k++] = &CVCallThunkTable::Slot_5;
-    p[k++] = &CVCallThunkTable::Slot_6;
-    p[k++] = &CVCallThunkTable::Slot_7;
-    p[k++] = &CVCallThunkTable::Slot_14;
-    p[k++] = &CVCallThunkTable::Slot_16;
-    p[k++] = &CVCallThunkTable::Slot_77;
-    p[k++] = &CVCallThunkTable::Slot_79;
-    p[k++] = &CVCallThunkTable::Slot_87;
-    p[k++] = &CVCallThunkTable::Slot_88;
-    p[k++] = &CVCallThunkTable::Slot_93;
-    p[k++] = &CVCallThunkTable::Slot_94;
-    p[k++] = &CVCallThunkTable::Slot_104;
-    p[k++] = &CVCallThunkTable::Slot_132;
-    p[k++] = &CVCallThunkTable::Slot_133;
-    p[k++] = &CVCallThunkTable::Slot_152;
-    p[k++] = &CVCallThunkTable::Slot_167;
-    p[k++] = &CVCallThunkTable::Slot_179;
-    p[k++] = &CVCallThunkTable::Slot_196;
-    p[k++] = &CVCallThunkTable::Slot_200;
-    p[k++] = &CVCallThunkTable::Slot_212;
-    p[k++] = &CVCallThunkTable::Slot_216;
-    p[k++] = &CVCallThunkTable::Slot_226;
-    p[k++] = &CVCallThunkTable::Slot_245;
-    p[k++] = &CVCallThunkTable::Slot_258;
-    p[k++] = &CVCallThunkTable::Slot_267;
-    p[k++] = &CVCallThunkTable::Slot_271;
-    p[k++] = &CVCallThunkTable::Slot_273;
-    p[k++] = &CVCallThunkTable::Slot_282;
-    p[k++] = &CVCallThunkTable::Slot_291;
-    p[k++] = &CVCallThunkTable::Slot_298;
-    p[k++] = &CVCallThunkTable::Slot_326;
-    p[k++] = &CVCallThunkTable::Slot_327;
-    p[k++] = &CVCallThunkTable::Slot_336;
-    p[k++] = &CVCallThunkTable::Slot_344;
-    p[k++] = &CVCallThunkTable::Slot_345;
-    p[k++] = &CVCallThunkTable::Slot_346;
-    p[k++] = &CVCallThunkTable::Slot_377;
-    p[k++] = &CVCallThunkTable::Slot_381;
-    p[k++] = &CVCallThunkTable::Slot_427;
-    *out = (void*)&p[0];
+    *out = s_CallThunks;
 }

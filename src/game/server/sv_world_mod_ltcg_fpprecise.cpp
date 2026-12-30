@@ -311,31 +311,6 @@ extern "C" DECOMP_NOINLINE void Func_140F98610(void* unused, u8* ent, void* a3, 
 }
 } // namespace src_m4
 
-// --- Merged from sr12_pack_handle_7db520.cpp ---
-namespace src_m5 {
-struct CPackedHandle
-{
-    u32 m_Index;
-
-    int GetEntryIndex() const
-    {
-        return (m_Index == 0xFFFFFFFFu) ? 0xFFFF : static_cast<int>(m_Index & 0xFFFFu);
-    }
-
-    int GetSerialNumber() const
-    {
-        return static_cast<int>(m_Index >> 16);
-    }
-};
-
-// @decomp va=0x1407db520 symbol=PackEntityHandle_1407DB520 status=cleaned name=PackEntityHandle subsys=animation
-extern "C" DECOMP_NOINLINE u32 PackEntityHandle_1407DB520(const u8* ent)
-{
-    CPackedHandle h = { ent ? *reinterpret_cast<const u32*>(ent + 8) : 0xFFFFFFFFu };
-    return h.GetEntryIndex() | ((h.GetSerialNumber() & 0x3FF) << 14);
-}
-} // namespace src_m5
-
 // --- Merged from sr12_player_anim_stop_gesture.cpp ---
 namespace src_m6 {
 struct CGlobalVarsBase

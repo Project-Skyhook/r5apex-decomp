@@ -1448,12 +1448,16 @@ struct Panel
     struct Methods
     {
         void* (*Handle)(Panel*);
-        void* slots0[38];
+        void* slots0[21];
+        int (*GetTabPosition)(Panel*);
+        void* unused[16];
         bool (*IsVisible)(Panel*);
         void* slots1[23];
         bool (*IsEnabled)(Panel*);
         void* slots2[24];
         Panel* (*FindHotkey)(Panel*, u16);
+        void* slots3[116];
+        Panel* (*GetFocusTarget)(Panel*);
     }* methods;
 };
 struct FocusNavGroup
@@ -1473,6 +1477,10 @@ struct PanelManager
     }* methods;
 };
 extern "C" PanelManager* g_PanelManager_14D40B358;
+extern "C" Panel* GetNavDown_1404D3A90(Panel*);
+extern "C" Panel* GetNavUp_1404D3930(Panel*);
+extern "C" Panel* GetNavRight_1404D3E40(Panel*, int);
+extern "C" Panel* GetNavLeft_1404D3BF0(Panel*, int);
 extern "C" char g_Module_167F4FAF0[];
 }
 
@@ -1503,6 +1511,47 @@ extern "C" DECOMP_NOINLINE Panel* FocusNavGroup_FindHotkey_1404A1C70(FocusNavGro
             if (target && target->methods->IsVisible(target) && target->methods->IsEnabled(target))
                 return target;
         }
+    }
+}
+
+// @decomp va=0x1404a1d70 symbol=FocusNavGroup_FindFirstTarget status=cleaned subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE Panel* FocusNavGroup_FindFirstTarget(FocusNavGroup* group)
+{
+    for (int index = 0; ; ++index)
+    {
+        auto manager = g_PanelManager_14D40B358;
+        auto panel = group->panel;
+        int count;
+        if (manager)
+        {
+            count = manager->methods->GetChildCount(manager, panel->methods->Handle(panel));
+            manager = g_PanelManager_14D40B358;
+        }
+        else
+            count = 0;
+        if (index >= count)
+            return nullptr;
+        panel = group->panel;
+        auto methods = manager->methods;
+        auto handle = methods->GetChild(manager, panel->methods->Handle(panel), index);
+        auto child = methods->Resolve(manager, handle, g_Module_167F4FAF0);
+        if (!child || child->methods->GetTabPosition(child) != 1)
+            continue;
+        if (!child->methods->IsVisible(child) || !child->methods->IsEnabled(child))
+        {
+            Panel* next = GetNavDown_1404D3A90(child);
+            if (!next)
+                next = GetNavUp_1404D3930(child);
+            if (!next)
+                next = GetNavRight_1404D3E40(child, 0);
+            if (!next)
+                next = GetNavLeft_1404D3BF0(child, 0);
+            if (!next)
+                continue;
+            child = next;
+        }
+        auto target = child->methods->GetFocusTarget(child);
+        return target ? target : child;
     }
 }
 } // namespace src_u13

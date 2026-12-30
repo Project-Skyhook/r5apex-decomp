@@ -1842,6 +1842,12 @@ static FORCEINLINE void Submit(const char* text)
     g_Write_1693B4C88 = next;
 }
 
+// @decomp va=0x140791780 symbol=SubmitSpeech_140791780 status=cleaned name=SubmitSpeech subsys=client_entities
+extern "C" DECOMP_NOINLINE void SubmitSpeech_140791780(const char* text)
+{
+    Submit(text);
+}
+
 // @decomp va=0x1407aeeb0 symbol=QueueSpeech_1407AEEB0 status=cleaned name=QueueSpeech subsys=client_entities
 extern "C" DECOMP_NOINLINE int QueueSpeech_1407AEEB0(VM* vm)
 {

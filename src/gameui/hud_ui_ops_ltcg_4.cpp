@@ -4,6 +4,7 @@
 #include "vscript/script_numeric.h"
 #include <stdint.h>
 #include <string.h>
+#include "codecs/miles/sound_event_lookup.h"
 
 // --- Merged from hud_ui_ops_ltcg_17.cpp ---
 namespace ag_u0 {
@@ -38,14 +39,9 @@ extern "C"
     u64         Sound_Dispatch_140956660(u16 arg);
 }
 
-static volatile u64 g_soundNameHash_w5i;
-
 static DECOMP_NOINLINE void Sound_SetName_14095B480(const char* name)
 {
-    u64 h = 0;
-    while (*name)
-        h = h * 31 + static_cast<u8>(*name++);
-    g_soundNameHash_w5i = h;
+    SoundEvents::SetName(name);
 }
 } // namespace
 

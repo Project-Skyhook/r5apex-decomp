@@ -16,7 +16,7 @@ from auto_perm import store_orders
 from audit_relocs import _literal_bytes, named_function_address
 from check_data_refs import (conflicting_base, expected_address, local_label_target,
                              reference_address, thread_epoch_offset)
-from extract_functions import confirmed_import_jumps, join_epilogue_returns
+from extract_functions import confirmed_import_jumps, confirmed_operand_sites, join_epilogue_returns
 from find_easy_unmatched import repeated_windows
 from find_emitted_matches import candidates
 from find_src_clones import instruction_bag
@@ -29,6 +29,22 @@ from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_operand_inside_loop(self):
+        # A MOV immediate resembles a call to the second arm of a loop.
+        raw = bytearray.fromhex("b8 e8 0e 00 00 00") + bytearray(10)
+        raw.extend(bytes.fromhex("75 02 eb 01 90 75 f9 c3"))
+        pe = SimpleNamespace(get_data=lambda off, size: raw[off:off + size])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "sites.tsv"
+            path.write_text("1000 1001 1010 1014 1018 loop\n", encoding="ascii")
+            self.assertEqual(confirmed_operand_sites(pe, 0x1000, path), {1})
+            for offset, value in [(1, 0x90), (0x11, 0), (0x16, 0xfd), (0x17, 0x90)]:
+                original = raw[offset]
+                raw[offset] = value
+                with self.subTest(offset=offset), self.assertRaises(ValueError):
+                    confirmed_operand_sites(pe, 0x1000, path)
+                raw[offset] = original
+
     def test_cpp_call_targets(self):
         for name in ("GetTransform_140A88CF0", "?GetTransform_140A88CF0@@YAXPEAX@Z",
                      "?GetTransform_0x140a88cf0@Physics@?A0xabcdef12@@YAXPEAX@Z"):

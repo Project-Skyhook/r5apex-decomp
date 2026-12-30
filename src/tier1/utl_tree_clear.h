@@ -4,7 +4,8 @@
 namespace UtlTree
 {
 template<typename Index, typename Count, size_t Size,
-    RBNode<Index, Size>* (*Links)(CUtlRBTree<Index, Size>*, Index)>
+    RBNode<Index, Size>* (*Links)(CUtlRBTree<Index, Size>*, Index),
+    typename NextIndex = Index>
 static FORCEINLINE void RemoveAll(CUtlRBTree<Index, Size>* tree)
 {
     constexpr Index invalid = static_cast<Index>(-1);
@@ -31,7 +32,7 @@ static FORCEINLINE void RemoveAll(CUtlRBTree<Index, Size>* tree)
         Index candidate = index + 1;
         if (sizeof(Index) == 2)
         {
-            Index next = invalid;
+            NextIndex next = static_cast<NextIndex>(invalid);
             if (static_cast<Count>(candidate) < static_cast<Count>(tree->m_nNumAllocated))
                 next = candidate;
             index = next;

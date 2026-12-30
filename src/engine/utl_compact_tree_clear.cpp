@@ -16,3 +16,11 @@ extern "C" DECOMP_NOINLINE void TreeRemoveAll_140269D60(CUtlRBTree<u16, 24>* tre
 {
     RemoveAll<u16, u16, 24, TreeLinks_14026B9C0>(tree);
 }
+
+extern "C" RBNode<s16, 24>* TreeLinks_1401EEC70(CUtlRBTree<s16, 24>*, s16);
+
+// @decomp va=0x1401ef120 symbol=TreeRemoveAll_1401EF120 status=cleaned name=sub_1401ef120 subsys=engine_core
+extern "C" DECOMP_NOINLINE void TreeRemoveAll_1401EF120(CUtlRBTree<s16, 24>* tree)
+{
+    RemoveAll<s16, u16, 24, TreeLinks_1401EEC70, u16>(tree);
+}

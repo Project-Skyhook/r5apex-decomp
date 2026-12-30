@@ -975,18 +975,18 @@ struct AnimPickupList
 
 extern "C"
 {
-    extern AnimEntSlot32 g_ClientEntList[];
-    extern AnimGlobalVars* g_pClientGlobals;
-    extern AnimWeaponTableEntry* g_pWeaponInfoTable;
+    extern AnimEntSlot32 g_ClientEntList_141F33F58[];
+    extern AnimGlobalVars* g_pClientGlobals_14171F448;
+    extern AnimWeaponTableEntry* g_pWeaponInfoTable_142327DE8;
     extern AnimConVarFloat* g_pConVarCycleTol;
-    extern IAnimPhysMgr* g_pPhysMgr;
-    extern AnimPhysQueue* g_pPhysQueue;
-    extern u8 g_bPhysDeferA;
-    extern u8 g_bPhysDeferB;
-    extern u8 g_PhysDeferList[8];
-    extern u8 g_DoorStringPool[8];
-    extern Vector g_vecAnimZero;
-    extern Vector g_vecAnimZeroOrig;
+    extern IAnimPhysMgr* g_pPhysMgr_14D4D96F0;
+    extern AnimPhysQueue* g_pPhysQueue_1417242E8;
+    extern u8 g_bPhysDeferA_14D4DD016;
+    extern u8 g_bPhysDeferB_14D4DD017;
+    extern u8 g_PhysDeferList_1657152A8[8];
+    extern u8 g_DoorStringPool_1647CCF48[8];
+    extern Vector g_vecAnimZero_167215070;
+    extern Vector g_vecAnimZeroOrig_167215060;
     extern void* g_pAnimFinishCallback;
     extern void* g_pAnimScriptVM;
     extern IAnimMemAlloc* g_pGlobalMemAlloc;
@@ -1003,25 +1003,25 @@ extern "C"
     extern void* g_pVtPickupBase;
     extern u8 g_SQEntTypeTag[8];
 
-    extern void Anim_ScriptError(const char* pszFmt, ...);
-    extern void Anim_UpdateAbsOrigin(AnimBaseEntity* pThis);
-    extern bool Anim_ColProp_IsOriented(AnimCollisionProp* pCol);
-    extern bool Anim_PropDoor_IsOpen(AnimBaseEntity* pThis);
-    extern void* Anim_InternString(void* pPool, const char* pszStr);
-    extern bool Anim_Weapon_Check1(AnimBaseEntity* pWep);
-    extern s32 Anim_FindNormalWeaponSlot(AnimBaseEntity* pOwner, AnimBaseEntity* pWep);
-    extern void Anim_MarkDirty7D7E40(AnimBaseEntity* pThis, s32 nFlags);
-    extern void Anim_FreePhysNow(IAnimPhysObj* pPhys);
-    extern void Anim_DeferPhysFree(void* pList, IAnimPhysObj** ppPhys);
-    extern void Anim_SetParentInternal(AnimBaseEntity* pThis, AnimBaseEntity* pParent, u8 bFlag, s32 nAttach);
-    extern void Anim_ResetLocalPose(AnimBaseEntity* pThis, const Vector* pOrig, const Vector* pAng);
-    extern void* Anim_FindParticleSystem(AnimBaseEntity* pEnt, s32 nIdx);
-    extern void Anim_LockStudioHdr(AnimBaseEntity* pThis);
+    extern void DevWarning_8ddb70(const char* pszFmt, ...);
+    extern void Anim_UpdateAbsOrigin_140620060(AnimBaseEntity* pThis);
+    extern bool Collision_CheckKind_1407F16F0(AnimCollisionProp* pCol);
+    extern bool Anim_PropDoor_IsOpen_1407F6B60(AnimBaseEntity* pThis);
+    extern void* Anim_InternString_14047BDA0(void* pPool, const char* pszStr);
+    extern bool ClientWeapon_CheckFloat1A28_140A5C6F0(AnimBaseEntity* pWep);
+    extern s32 FindHandleIn16B8_7d0800(AnimBaseEntity* pOwner, AnimBaseEntity* pWep);
+    extern void Anim_MarkDirty7D7E40_1407D7E40(AnimBaseEntity* pThis, s32 nFlags);
+    extern void Anim_FreePhysNow_140A87DA0(IAnimPhysObj* pPhys);
+    extern void AppendPhysicsPointer_140AA6BA0(void* pList, IAnimPhysObj** ppPhys);
+    extern void Anim_SetParentInternal_14061AE90(AnimBaseEntity* pThis, AnimBaseEntity* pParent, u8 bFlag, s32 nAttach);
+    extern void Bounds_SetMinMax_14061F1A0(AnimBaseEntity* pThis, const Vector* pOrig, const Vector* pAng);
+    extern void* CParticleSystemMgr_GetPrecachedDef_140b1afc0(AnimBaseEntity* pEnt, s32 nIdx);
+    extern void Anim_LockStudioHdr_1407CA870(AnimBaseEntity* pThis);
     extern void Anim_OnBodyChanged(AnimBaseEntity* pThis);
     extern void* Anim_GetScriptInstance(AnimBaseEntity* pThis);
     extern void Anim_SQCall1055BF0(void* pVM, void* pFn, AnimSQArg16* pArgs, s32 nArgCount, void* pA, void* pB);
-    extern const Vector* Anim_Beam_GetEndPos(AnimBaseEntity* pThis);
-    extern const Vector* Anim_Beam_GetStartPos(AnimBaseEntity* pThis);
+    extern const Vector* Anim_Beam_GetEndPos_1407EB410(AnimBaseEntity* pThis);
+    extern const Vector* Anim_Beam_GetStartPos_1407EB330(AnimBaseEntity* pThis);
     extern void Anim_ColProp_WorldToLocal(AnimCollisionProp* pCol, const Vector* pWorld, Vector* pLocal);
     extern void Anim_ColProp_LocalToWorld(AnimCollisionProp* pCol, const Vector* pLocal, Vector* pWorld);
     extern void Anim_UpdateRgfl(AnimBaseEntity* pThis);
@@ -1047,20 +1047,20 @@ extern "C"
     extern AnimNpcSettings* g_pNpcSettingsTable;
     extern char g_szKeyValueBuf[0x100];
 
-    extern void Anim_ColProp_MarkDirty(AnimCollisionProp* pCol);
+    extern void Anim_ColProp_MarkDirty_1407F12F0(AnimCollisionProp* pCol);
     extern void Anim_StrNCpy(char* pszDst, const char* pszSrc, s32 nMaxLen);
     extern bool Anim_PropDoor_CheckInternal(AnimBaseEntity* pDoor, void* pArg);
     extern const char* Anim_GetEntityDesc(AnimBaseEntity* pEnt);
-    extern const char* Anim_GetEntDebugName(AnimBaseEntity* pEnt);
+    extern const char* C_BaseEntity_GetEntityOrModelName(AnimBaseEntity* pEnt);
     extern bool Anim_BaseViewModel_GetAttachment(AnimBaseEntity* pThis, s32 nAttach, AnimMatrix3x4* pMat);
     extern void Anim_TransformViewPos(void* pCtx, Vector* pPos, s32 nFlag);
     extern s32 Anim_FindBodygroupPart(AnimCStudioHdr* pHdr, s32 nGroup, const char* pszName);
     extern void Anim_SetBodygroupInternal(AnimBaseEntity* pThis, s32 nGroup, s32 nModel);
     extern void Anim_SetModelByIndex(AnimBaseEntity* pThis, s32 nModelIdx);
-    extern void Anim_FreeActEntry(void* pEntry, s32 nSize);
-    extern void Anim_Sprintf(char* pszBuf, const char* pszFmt, ...);
-    extern void Anim_AddActivityEntry(AnimBaseEntity* pThis, const char* pszEntry, s32 nFlag);
-    extern AnimGlobalCheck34* g_pGlobalCheck34;
+    extern void Anim_FreeActEntry_14117FCF0(void* pEntry, s32 nSize);
+    extern void FormatCount_256(char* pszBuf, const char* pszFmt, ...);
+    extern void Anim_AddActivityEntry_1407CD110(AnimBaseEntity* pThis, const char* pszEntry, s32 nFlag);
+    extern AnimGlobalCheck34* g_pGlobalCheck34_14D4D9700;
     extern u8 g_EventTable[8];
     extern AnimEventInfo12* g_pEventInfoTable;
     extern AnimConVarInt* g_pConVarBeamDraw;
@@ -1070,29 +1070,29 @@ extern "C"
     extern void* g_pLastDataTableVal;
     extern AnimDataTableHashMap g_DataTableMap;
 
-    extern AnimCStudioHdr* Anim_GetModelPtr(AnimBaseEntity* pThis);
-    extern f32 Anim_ComputeCycleAtTime(AnimBaseEntity* pThis, f32 flTime);
-    extern bool Anim_ShouldUpdatePose(AnimBaseEntity* pThis);
-    extern void Anim_CalcAnimPose(AnimBaseEntity* pThis, f32 flCycle, u8 bFlag, f32 flCurTime, Vector* pOutPos, Vector* pOutAng);
-    extern void Anim_SetLocalOrigin(AnimBaseEntity* pThis, const Vector* pOrigin);
-    extern void Anim_SetLocalAngles(AnimBaseEntity* pThis, const Vector* pAngles);
-    extern s32 Anim_LookupSequence(AnimBaseEntity* pThis, const char* pszName);
-    extern void Anim_StartSequence(AnimBaseEntity* pThis, s32 nSeq, f32 flBlend, u8 bLoop);
-    extern s32 Anim_GetSeqFlags(AnimCStudioHdr* pHdr, s32 nSeq);
+    extern AnimCStudioHdr* CBaseAnimating_GetModelPtr(AnimBaseEntity* pThis);
+    extern f32 ComputeCycle_1407C3970(AnimBaseEntity* pThis, f32 flTime);
+    extern bool CheckEntityFlagsA28_7c3310(AnimBaseEntity* pThis);
+    extern void Anim_CalcAnimPose_1407C1AD0(AnimBaseEntity* pThis, f32 flCycle, u8 bFlag, f32 flCurTime, Vector* pOutPos, Vector* pOutAng);
+    extern void Anim_SetLocalOrigin_14061E9A0(AnimBaseEntity* pThis, const Vector* pOrigin);
+    extern void Anim_SetLocalAngles_14061ECA0(AnimBaseEntity* pThis, const Vector* pAngles);
+    extern s32 BaseAnimating_LookupActivityByName(AnimBaseEntity* pThis, const char* pszName);
+    extern void Anim_StartSequence_1407C3650(AnimBaseEntity* pThis, s32 nSeq, f32 flBlend, u8 bLoop);
+    extern s32 StudioModel_GetEntryField0C_140B416E0(AnimCStudioHdr* pHdr, s32 nSeq);
     extern s32 Anim_LookupEventIndex(void* pTable, const char* pszName);
     extern s32 Anim_NextSeqEvent(AnimCStudioHdr* pHdr, s32 nSeq, AnimSeqEvent* pOut, f32 flStart, f32 flEnd, s32 nCursor);
     extern s32 Anim_StrICmp(const char* a, const char* b);
     extern void Anim_SetSeqInternal(AnimBaseEntity* pThis, s32 nSeq);
     extern void Anim_ResetPoseState(void* pState);
     extern void Anim_ResetLayer(AnimBaseEntity* pTarget, s32 nLayer);
-    extern AnimBaseEntity* Anim_PlayerFindWep(void* pCtx, s32 nArg);
-    extern bool Anim_IsWeaponBlocked(AnimWeaponInv* pInv, AnimBaseEntity* pWep);
+    extern AnimBaseEntity* GetValidHandle_867ba0(void* pCtx, s32 nArg);
+    extern bool Anim_IsWeaponBlocked_1407CF1D0(AnimWeaponInv* pInv, AnimBaseEntity* pWep);
     extern AnimBaseEntity* Anim_GetActiveWep(AnimBaseEntity* pThis, s32 nSlot);
     extern bool Anim_InvHasWep(AnimWeaponInv* pInv, AnimBaseEntity* pWep);
     extern void Anim_SetActiveOffhand(AnimBaseEntity* pThis, s32 nSlot, AnimBaseEntity* pWep);
     extern u8 Anim_CheckRecentlyUpdated(AnimBaseEntity* pEnt);
     extern s32 Anim_GetSequenceActivity(AnimCStudioHdr* pHdr, s32 nSeq);
-    extern void Anim_SetAbsOrigin(AnimBaseEntity* pThis, const Vector* pOrigin);
+    extern void Anim_SetAbsOrigin_14061EF30(AnimBaseEntity* pThis, const Vector* pOrigin);
     extern void Anim_SQTypeToStr(AnimSQVMStack* pVM, AnimSQObj16* pObj, AnimSQObj16* pOut);
     extern void Anim_SQThrowError(AnimSQVMStack* pVM, const char* pszFmt, const char* pszExpected, const char* pszGot);
     extern u8 g_bViewModelAnimEnabled;
@@ -1159,12 +1159,12 @@ extern "C"
     extern void Anim_WepOffhandDeployA43B60(void* pWep, u8 bFast);
     extern void Anim_WepSetStateA43910(AnimBaseEntity* pWep, s32 nState);
     extern bool Anim_WepCheckA3DDB0(AnimBaseEntity* pWep);
-    extern void Anim_SwitchBack7CF820(AnimBaseEntity* pThis, s32 nSlot, AnimBaseEntity* pWep, u8 nMode);
+    extern void Anim_SwitchBack7CF820_1407CF820(AnimBaseEntity* pThis, s32 nSlot, AnimBaseEntity* pWep, u8 nMode);
 
     // Batch 11 externs
-    extern void (*g_pfnEnterCriticalSection)(void* pCS);
-    extern void (*g_pfnLeaveCriticalSection)(void* pCS);
-    extern u8 g_ParticleCS[40];
+    extern void (*g_pfnEnterCriticalSection_1412969C0)(void* pCS);
+    extern void (*g_pfnLeaveCriticalSection_1412969B0)(void* pCS);
+    extern u8 g_ParticleCS_16432BFC8[40];
     extern u8 g_bParticleQueueActive;
     extern AnimConVarInt* g_pConVarParticleQueue;
     extern s32 g_nParticleCmdCount;
@@ -1177,7 +1177,7 @@ extern "C"
     extern void Anim_SetRealmMask7DC660(AnimBaseEntity* pThis, u64 nMask);
     extern void Anim_SetParentScript7D9F90(AnimBaseEntity* pThis, AnimBaseEntity* pParent, u8 bKeepLocal, f32 flBlend, u8 bByIdx, const char* pszAttach, s32 nAttachIdx);
     extern bool Anim_ValidateBodygroup7CA9F0(AnimCStudioHdr* pHdr, s32 nGroup, s32 nVal);
-    extern u16 Anim_GetInvalidWepIdxC73030();
+    extern u16 Server_GetInvalidId_140C73030();
     extern u32 Anim_AttachParticleInternal7F9D20(AnimBaseEntity* pEnt, s32 nIdx, s32 nAttachType, s32 nAttachIdx, const Vector* pPos, AnimMatrix3x4* pMat, s32 nA, s32 nB, u8 bFlag);
     extern void Anim_AnglesToMatrix42CFC0(const Vector* pAng, AnimMatrix3x4* pOut);
     extern void* Anim_SQGetDataTable7F1B40(AnimSQVMStack* pVM);
@@ -1204,7 +1204,7 @@ extern "C"
     extern volatile long g_nDirtyEntCount;
     extern void* g_DirtyEntList[];
 
-    extern void Anim_ParticleStopB18DF0(void* pEff, s32 nZeroA, u8 bFlagA, s32 nZeroB, u8 bFlagB);
+    extern void Anim_ParticleStopB18DF0_140B18DF0(void* pEff, s32 nZeroA, u8 bFlagA, s32 nZeroB, u8 bFlagB);
     extern void Anim_ColProp_SetBounds7EFEA0(AnimCollisionProp* pCol, const Vector* pMins, const Vector* pMaxs);
     extern void Anim_ColProp_CalcWorldAABB7F18B0(void* pCol, Vector* pOutMin);
     extern void Anim_PartitionUpdate2EEA50(void* pPart, u16 wHandle, Vector* pMin, Vector* pMax);
@@ -1260,9 +1260,9 @@ extern "C"
     extern void Anim_Snprintf47CBE0(char* pszBuf, s32 nSize, const char* pszFmt, ...);
     extern void Anim_Error464C60(const char* pszMsg);
     extern void* Anim_SQCreateInst1056680(void* pVM, void* pDesc, void* pThis, u32 nFlags);
-    extern void Anim_GrenadeThinkFn3B2080();
-    extern AnimThinkFn24 Anim_SetThink7D7180(AnimBaseEntity* pThis, AnimThinkFn24 fn, f32 flTime, void* pCtx);
-    extern void Anim_SetNextThink7D7290(AnimBaseEntity* pThis, f32 flTime, s32 nZero);
+    extern void Anim_GrenadeThinkFn3B2080_1403B2080();
+    extern AnimThinkFn24 Anim_SetThink7D7180_1407D7180(AnimBaseEntity* pThis, AnimThinkFn24 fn, f32 flTime, void* pCtx);
+    extern void FadeEnt_SetTick_1407D7290(AnimBaseEntity* pThis, f32 flTime, s32 nZero);
     extern void Anim_PropDoor_BasePostData5F5FC0(void* pNet, s32 nType, s32 a3, f32 flArg);
     extern void* Anim_GrenadeFind81160(void* pThis, Vector* pAngles, u32 nFlags);
     extern void Anim_GrenadeCalc14B0(AnimBaseEntity* pThis, Vector* pOut, void* pNode, f32 flArg4);
@@ -1270,9 +1270,9 @@ extern "C"
     extern void Anim_GrenadeArc84D0C0(Vector* pOrigin, f32 flSpeed, f32 flRange, f32 flArg4, Vector* pOutDelta, Vector* pOutVel);
 
     extern AnimConVarInt* g_pConVarUniqueScope;
-    extern AnimConVarInt* g_pConVarGrenadeDormant;
+    extern AnimConVarInt* g_pConVarGrenadeDormant_142302C88;
     extern AnimConVarFloat* g_pConVarGrenadeGravity;
-    extern f32 g_flGrenadeCurTime;
+    extern f32 g_flGrenadeCurTime_142331660;
     extern u8 g_ScriptKeyPool[8];
     extern s32 g_nDoorTickCount;
     extern u32 g_hLocalPlayerHandle;
@@ -1392,7 +1392,7 @@ static inline bool Anim_IsClientOnly(AnimBaseEntity* pThis)
 {
     if (!pThis)
     {
-        Anim_ScriptError("IsClientOnly called on a null entity.\n");
+        DevWarning_8ddb70("IsClientOnly called on a null entity.\n");
         return false;
     }
     return pThis->m_bClientOnly520 != 0;
@@ -1403,8 +1403,8 @@ static inline AnimBaseEntity* Anim_ResolveHandle(const u32& rh)
     u32 h = rh;
     if (h != 0xFFFFFFFFu)
     {
-        if (g_ClientEntList[(u16)h].m_nSerial == (h >> 16))
-            return (AnimBaseEntity*)g_ClientEntList[(u16)h].m_pEntity;
+        if (g_ClientEntList_141F33F58[(u16)h].m_nSerial == (h >> 16))
+            return (AnimBaseEntity*)g_ClientEntList_141F33F58[(u16)h].m_pEntity;
     }
     return 0;
 }
@@ -1434,16 +1434,16 @@ extern "C" DECOMP_NOINLINE bool BaseEnt_HasOwner(AnimBaseEntity* pThis)
 // @decomp va=0x1407dc3b0 symbol=?GetAbsOriginCopy@AnimBaseEntity@@QEAA?AUVector@@XZ status=cleaned name=AnimBaseEntity::GetAbsOriginCopy subsys=animation
 DECOMP_NOINLINE Vector AnimBaseEntity::GetAbsOriginCopy()
 {
-    Anim_UpdateAbsOrigin(this);
+    Anim_UpdateAbsOrigin_140620060(this);
     return m_vecAbsOrigin140;
 }
 
 // @decomp va=0x1407ef900 symbol=?GetCollisionAngles@AnimCollisionProp@@QEAA?AUVector@@XZ status=cleaned name=C_CollisionProperty::vfunc_16 subsys=animation
 DECOMP_NOINLINE Vector AnimCollisionProp::GetCollisionAngles()
 {
-    if (Anim_ColProp_IsOriented(this))
+    if (Collision_CheckKind_1407F16F0(this))
         return *((IAnimPoseTarget*)m_pOuter08)->GetAbsAngles();
-    return g_vecAnimZero;
+    return g_vecAnimZero_167215070;
 }
 
 // @decomp va=0x1407d5030 symbol=?GetHighlightColor@AnimBaseEntity@@QEAA?AUVector@@II@Z status=cleaned name=AnimBaseEntity::GetHighlightColor subsys=animation
@@ -1454,7 +1454,7 @@ DECOMP_NOINLINE Vector AnimBaseEntity::GetHighlightColor(u32 nCtx, u32 nSlot)
         result = m_HighlightColors1B8[nCtx * 2u + nSlot];
     else
     {
-        Anim_ScriptError("Highlight: context ID should be >= 0 and < %d. Actual value is %d.\n", 8);
+        DevWarning_8ddb70("Highlight: context ID should be >= 0 and < %d. Actual value is %d.\n", 8);
         memset(&result, 0, sizeof(result));
     }
     return result;
@@ -1468,7 +1468,7 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_SetParentedFlag(AnimBaseEntity* pT
         pThis->m_nParentedFlagB20 = 1;
         return;
     }
-    Anim_ScriptError("Valid only if parented.");
+    DevWarning_8ddb70("Valid only if parented.");
 }
 
 // @decomp va=0x1407d9dc0 symbol=BaseEnt_IsFollowingParent status=cleaned name=BaseEnt_IsFollowingParent subsys=animation
@@ -1494,7 +1494,7 @@ extern "C" DECOMP_NOINLINE void C_PropDoor_vfunc_217(AnimBaseEntity* pThis)
     {
         pszPrompt = "#SURVIVAL_LOCKED_DOOR";
     }
-    else if (Anim_PropDoor_IsOpen(pThis))
+    else if (Anim_PropDoor_IsOpen_1407F6B60(pThis))
     {
         pszPrompt = "#SURVIVAL_OPEN_DOOR";
     }
@@ -1502,7 +1502,7 @@ extern "C" DECOMP_NOINLINE void C_PropDoor_vfunc_217(AnimBaseEntity* pThis)
     {
         pszPrompt = "#SURVIVAL_CLOSE_DOOR";
     }
-    void* pInterned = Anim_InternString(&g_DoorStringPool, pszPrompt);
+    void* pInterned = Anim_InternString_14047BDA0(&g_DoorStringPool_1647CCF48, pszPrompt);
     pThis->m_pUsePromptA6B0 = pInterned;
     pThis->m_pUsePromptB6B8 = pInterned;
 }
@@ -1513,7 +1513,7 @@ extern "C" DECOMP_NOINLINE s32 C_BaseViewModel_vfunc_19(AnimBaseEntity* pThis)
     AnimBaseEntity* pWep = Anim_ResolveHandle(pThis->m_hViewWep1AC4);
     if (pWep)
     {
-        if (Anim_Weapon_Check1(pWep))
+        if (ClientWeapon_CheckFloat1A28_140A5C6F0(pWep))
         {
             s32 nRes = pThis->m_nSlotMapB1AD0[pWep->m_nModType1430];
             if (nRes)
@@ -1531,9 +1531,9 @@ extern "C" DECOMP_NOINLINE bool Weapon_IsCategory2(AnimBaseEntity* pThis)
     if (nMode != 0)
         return nMode == 3;
     AnimBaseEntity* pOwner = Anim_ResolveHandle(pThis->m_hWeaponOwner1300);
-    if (pOwner && Anim_FindNormalWeaponSlot(pOwner, pThis) == 1)
+    if (pOwner && FindHandleIn16B8_7d0800(pOwner, pThis) == 1)
         return true;
-    return g_pWeaponInfoTable[pThis->m_wWeaponIdx29D8].m_pInfo10->m_nCategory264 == 2;
+    return g_pWeaponInfoTable_142327DE8[pThis->m_wWeaponIdx29D8].m_pInfo10->m_nCategory264 == 2;
 }
 
 // @decomp va=0x1407da5e0 symbol=BaseEnt_SetMoveType status=cleaned name=BaseEnt_SetMoveType subsys=animation
@@ -1542,38 +1542,38 @@ extern "C" DECOMP_NOINLINE void BaseEnt_SetMoveType(AnimBaseEntity* pThis, s32 n
     if ((u32)nType <= 0x10u)
     {
         if (Anim_ResolveHandle(pThis->m_hMoveParent118))
-            Anim_ScriptError("Can't change movetype of an entity that is parented to another entity.");
+            DevWarning_8ddb70("Can't change movetype of an entity that is parented to another entity.");
         pThis->m_nMoveType452 = (u8)nType;
         pThis->m_nMoveCollide453 = 0;
         return;
     }
-    Anim_ScriptError("type(%d) must be in interval [0, %d)", nType, 0x11);
+    DevWarning_8ddb70("type(%d) must be in interval [0, %d)", nType, 0x11);
 }
 
 // @decomp va=0x1407f92e0 symbol=Particle_ValidateAttachParams status=cleaned name=Particle_ValidateAttachParams subsys=animation
 extern "C" DECOMP_NOINLINE bool Particle_ValidateAttachParams(
     AnimBaseEntity* pEnt, s32 nIdx, s32 nAttachType, s32 nAttachIdx)
 {
-    if (!Anim_FindParticleSystem(pEnt, nIdx))
+    if (!CParticleSystemMgr_GetPrecachedDef_140b1afc0(pEnt, nIdx))
     {
-        Anim_ScriptError("Invalid particle system index %d", nIdx);
+        DevWarning_8ddb70("Invalid particle system index %d", nIdx);
         return false;
     }
     if (!pEnt)
     {
-        Anim_ScriptError("Entity is null");
+        DevWarning_8ddb70("Entity is null");
         return false;
     }
     if ((u32)nAttachType <= 0x37u)
     {
         if (nAttachIdx <= 0 && (u32)(nAttachType - 6) <= 1u)
         {
-            Anim_ScriptError("Invalid attachmentIndex '%d' for attachment type '%d'.", nAttachIdx, nAttachType);
+            DevWarning_8ddb70("Invalid attachmentIndex '%d' for attachment type '%d'.", nAttachIdx, nAttachType);
             return false;
         }
         return true;
     }
-    Anim_ScriptError("Invalid attach type '%d'.", nAttachType);
+    DevWarning_8ddb70("Invalid attach type '%d'.", nAttachType);
     return false;
 }
 
@@ -1583,7 +1583,7 @@ extern "C" DECOMP_NOINLINE void BaseEnt_SetParent(
 {
     if (!pThis)
     {
-        Anim_ScriptError("IsClientOnly called on a null entity.\n");
+        DevWarning_8ddb70("IsClientOnly called on a null entity.\n");
     }
     else if (pThis->m_bClientOnly520)
     {
@@ -1591,16 +1591,16 @@ extern "C" DECOMP_NOINLINE void BaseEnt_SetParent(
     }
     if (!((IAnimEntityVTable*)pThis)->IsClientCreated3C0())
     {
-        Anim_ScriptError("You cannot change the parent of a server entity in client script");
+        DevWarning_8ddb70("You cannot change the parent of a server entity in client script");
         return;
     }
 do_set:
     pThis->m_nMoveType452 = 0;
     pThis->m_nMoveCollide453 = 0;
     s32 nEffAttach = bFlag ? nAttach : (nAttach >= 0 ? nAttach : 0);
-    Anim_SetParentInternal(pThis, pParent, bFlag, nEffAttach);
+    Anim_SetParentInternal_14061AE90(pThis, pParent, bFlag, nEffAttach);
     if (!bKeepLocal)
-        Anim_ResetLocalPose(pThis, &g_vecAnimZeroOrig, &g_vecAnimZero);
+        Bounds_SetMinMax_14061F1A0(pThis, &g_vecAnimZeroOrig_167215060, &g_vecAnimZero_167215070);
     ((IAnimEntityVTable*)pThis)->OnStateChanged328();
 }
 
@@ -1611,14 +1611,14 @@ extern "C" DECOMP_NOINLINE void BaseEnt_DestroyVPhysics(AnimBaseEntity* pThis)
     if (!pPhys)
         return;
     pPhys->SetGameData68(0);
-    g_pPhysMgr->Destroy20(pPhys);
+    g_pPhysMgr_14D4D96F0->Destroy20(pPhys);
     if (pThis->m_nEntFlags58 & 1)
-        g_pPhysMgr->Destroy20(pThis);
+        g_pPhysMgr_14D4D96F0->Destroy20(pThis);
     IAnimPhysObj* pDefer = pPhys;
-    if (!((g_pPhysQueue && g_pPhysQueue->m_pA00 && g_pPhysQueue->m_pB08 && g_bPhysDeferA) || g_bPhysDeferB))
-        Anim_FreePhysNow(pPhys);
+    if (!((g_pPhysQueue_1417242E8 && g_pPhysQueue_1417242E8->m_pA00 && g_pPhysQueue_1417242E8->m_pB08 && g_bPhysDeferA_14D4DD016) || g_bPhysDeferB_14D4DD017))
+        Anim_FreePhysNow_140A87DA0(pPhys);
     else
-        Anim_DeferPhysFree(g_PhysDeferList, &pDefer);
+        AppendPhysicsPointer_140AA6BA0(g_PhysDeferList_1657152A8, &pDefer);
     pThis->m_pPhysObj778 = 0;
 }
 
@@ -1629,8 +1629,8 @@ extern "C" DECOMP_NOINLINE void BaseEnt_DestroyVPhysics(AnimBaseEntity* pThis)
 // @decomp va=0x1407e88f0 symbol=?GetBeamMidpoint@AnimBaseEntity@@QEAA?AUVector@@XZ status=cleaned name=C_Beam::vfunc_78 subsys=animation
 DECOMP_NOINLINE Vector AnimBaseEntity::GetBeamMidpoint()
 {
-    const Vector* pEnd = Anim_Beam_GetEndPos(this);
-    const Vector* pStart = Anim_Beam_GetStartPos(this);
+    const Vector* pEnd = Anim_Beam_GetEndPos_1407EB410(this);
+    const Vector* pStart = Anim_Beam_GetStartPos_1407EB330(this);
     Vector out;
     out.x = (pStart->x + pEnd->x) * 0.5f;
     out.y = (pStart->y + pEnd->y) * 0.5f;
@@ -1651,7 +1651,7 @@ extern "C" DECOMP_NOINLINE void Anim_RebuildActivityList(AnimBaseEntity* pThis, 
     {
         for (s32 i = pThis->m_nActCount12A0 - 1; i >= 0; --i)
         {
-            Anim_FreeActEntry(pThis->m_pActList1220[i], 0x31C);
+            Anim_FreeActEntry_14117FCF0(pThis->m_pActList1220[i], 0x31C);
             s32 nLast = pThis->m_nActCount12A0 - 1;
             pThis->m_nActCount12A0 = nLast;
             pThis->m_pActList1220[i] = pThis->m_pActList1220[nLast];
@@ -1663,8 +1663,8 @@ extern "C" DECOMP_NOINLINE void Anim_RebuildActivityList(AnimBaseEntity* pThis, 
         AnimActSrc* pSrc = pThis->m_pSrcList11D8[i];
         char szBuf[0x100];
         memset(szBuf, 0, sizeof(szBuf));
-        Anim_Sprintf(szBuf, "%s %s %s", pSrc->m_szC140, pSrc->m_szA00, pSrc->m_szB40);
-        Anim_AddActivityEntry(pThis, szBuf, 0);
+        FormatCount_256(szBuf, "%s %s %s", pSrc->m_szC140, pSrc->m_szA00, pSrc->m_szB40);
+        Anim_AddActivityEntry_1407CD110(pThis, szBuf, 0);
     }
     pThis->m_bListBuilt12A4 = 1;
 }
@@ -1673,31 +1673,31 @@ extern "C" DECOMP_NOINLINE void Anim_RebuildActivityList(AnimBaseEntity* pThis, 
 extern "C" DECOMP_NOINLINE void BaseAnimating_PlayScriptedAnim(AnimBaseEntity* pThis, const char* pszAnim)
 {
     if (!pThis->m_pStudioHdr10E0 && ((IAnimRenderable*)((u8*)pThis + 0x10))->GetModel58())
-        Anim_LockStudioHdr(pThis);
+        Anim_LockStudioHdr_1407CA870(pThis);
     AnimCStudioHdr* pWrap = pThis->m_pStudioHdr10E0;
-    if (g_pGlobalCheck34->m_nVal34 > 0 && !pWrap)
+    if (g_pGlobalCheck34_14D4D9700->m_nVal34 > 0 && !pWrap)
     {
-        Anim_ScriptError("Tried to play an animation '%s' on an entity with no model(%s)\n",
-            pszAnim, Anim_GetEntDebugName(pThis));
+        DevWarning_8ddb70("Tried to play an animation '%s' on an entity with no model(%s)\n",
+            pszAnim, C_BaseEntity_GetEntityOrModelName(pThis));
         return;
     }
-    s32 nSeq = Anim_LookupSequence(pThis, pszAnim);
+    s32 nSeq = BaseAnimating_LookupActivityByName(pThis, pszAnim);
     if (nSeq == -1)
     {
         AnimStudioHdr* pHdr = pWrap->m_pStudioHdr08;
         if (pHdr->m_nNameOffset0C)
-            Anim_ScriptError("Anim Sequence '%s' not found for model '%s'",
+            DevWarning_8ddb70("Anim Sequence '%s' not found for model '%s'",
                 pszAnim, (const char*)pHdr + pHdr->m_nNameOffset0C);
         else
-            Anim_ScriptError("Anim Sequence '%s' not found for model '%s'", pszAnim, (const char*)0);
+            DevWarning_8ddb70("Anim Sequence '%s' not found for model '%s'", pszAnim, (const char*)0);
         return;
     }
-    Anim_StartSequence(pThis, nSeq, 0.0f, 1);
+    Anim_StartSequence_1407C3650(pThis, nSeq, 0.0f, 1);
     if (strncmp(pszAnim, "ACT_", 4) == 0)
     {
         if (!pThis->m_pStudioHdr10E0 && ((IAnimRenderable*)((u8*)pThis + 0x10))->GetModel58())
-            Anim_LockStudioHdr(pThis);
-        if (Anim_GetSeqFlags(pThis->m_pStudioHdr10E0, nSeq) & 1)
+            Anim_LockStudioHdr_1407CA870(pThis);
+        if (StudioModel_GetEntryField0C_140B416E0(pThis->m_pStudioHdr10E0, nSeq) & 1)
             pThis->m_nAnimStateFlagsA28 |= 0x4000u;
     }
 }
@@ -1706,31 +1706,31 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_PlayScriptedAnim(AnimBaseEntity* p
 extern "C" DECOMP_NOINLINE void BaseAnimating_PlayScriptedAnimNoLoop(AnimBaseEntity* pThis, const char* pszAnim)
 {
     if (!pThis->m_pStudioHdr10E0 && ((IAnimRenderable*)((u8*)pThis + 0x10))->GetModel58())
-        Anim_LockStudioHdr(pThis);
+        Anim_LockStudioHdr_1407CA870(pThis);
     AnimCStudioHdr* pWrap = pThis->m_pStudioHdr10E0;
-    if (g_pGlobalCheck34->m_nVal34 > 0 && !pWrap)
+    if (g_pGlobalCheck34_14D4D9700->m_nVal34 > 0 && !pWrap)
     {
-        Anim_ScriptError("Tried to play an animation '%s' on an entity with no model(%s)\n",
-            pszAnim, Anim_GetEntDebugName(pThis));
+        DevWarning_8ddb70("Tried to play an animation '%s' on an entity with no model(%s)\n",
+            pszAnim, C_BaseEntity_GetEntityOrModelName(pThis));
         return;
     }
-    s32 nSeq = Anim_LookupSequence(pThis, pszAnim);
+    s32 nSeq = BaseAnimating_LookupActivityByName(pThis, pszAnim);
     if (nSeq == -1)
     {
         AnimStudioHdr* pHdr = pWrap->m_pStudioHdr08;
         if (pHdr->m_nNameOffset0C)
-            Anim_ScriptError("Anim Sequence '%s' not found for model '%s'",
+            DevWarning_8ddb70("Anim Sequence '%s' not found for model '%s'",
                 pszAnim, (const char*)pHdr + pHdr->m_nNameOffset0C);
         else
-            Anim_ScriptError("Anim Sequence '%s' not found for model '%s'", pszAnim, (const char*)0);
+            DevWarning_8ddb70("Anim Sequence '%s' not found for model '%s'", pszAnim, (const char*)0);
         return;
     }
-    Anim_StartSequence(pThis, nSeq, 0.0f, 0);
+    Anim_StartSequence_1407C3650(pThis, nSeq, 0.0f, 0);
     if (strncmp(pszAnim, "ACT_", 4) == 0)
     {
         if (!pThis->m_pStudioHdr10E0 && ((IAnimRenderable*)((u8*)pThis + 0x10))->GetModel58())
-            Anim_LockStudioHdr(pThis);
-        if (Anim_GetSeqFlags(pThis->m_pStudioHdr10E0, nSeq) & 1)
+            Anim_LockStudioHdr_1407CA870(pThis);
+        if (StudioModel_GetEntryField0C_140B416E0(pThis->m_pStudioHdr10E0, nSeq) & 1)
             pThis->m_nAnimStateFlagsA28 |= 0x4000u;
     }
 }
@@ -1740,34 +1740,73 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_SetStartTime(AnimBaseEntity* pThis
 {
     if (flTime < 0.0f)
     {
-        Anim_ScriptError("Anim_SetStartTime: Time given needs to be positive");
+        DevWarning_8ddb70("Anim_SetStartTime: Time given needs to be positive");
         return;
     }
     if (!pThis->m_bAnimActiveA2E)
     {
-        Anim_ScriptError("Anim_SetStartTime: Not playing a scripted animation");
+        DevWarning_8ddb70("Anim_SetStartTime: Not playing a scripted animation");
         return;
     }
-    if (!Anim_GetModelPtr(pThis))
+    if (!CBaseAnimating_GetModelPtr(pThis))
     {
-        Anim_ScriptError("Anim_SetStartTime: No model pointer on this entity");
+        DevWarning_8ddb70("Anim_SetStartTime: No model pointer on this entity");
         return;
     }
-    AnimGlobalVars* pGlobals = g_pClientGlobals;
+    AnimGlobalVars* pGlobals = g_pClientGlobals_14171F448;
     pThis->m_flAnimEndTimeF18 = flTime;
-    f32 flCycle = Anim_ComputeCycleAtTime(pThis, pGlobals->m_flCurTime10);
+    f32 flCycle = ComputeCycle_1407C3970(pThis, pGlobals->m_flCurTime10);
     if (pThis->m_flCycleC4 != flCycle)
     {
         pThis->m_flCycleC4 = flCycle;
-        Anim_MarkDirty7D7E40(pThis, 8);
+        Anim_MarkDirty7D7E40_1407D7E40(pThis, 8);
     }
-    if (Anim_ShouldUpdatePose(pThis))
+    if (CheckEntityFlagsA28_7c3310(pThis))
     {
         Vector vecPos, vecAng;
-        Anim_CalcAnimPose(pThis, flCycle, 1, g_pClientGlobals->m_flCurTime10, &vecPos, &vecAng);
-        Anim_SetLocalOrigin(pThis, &vecPos);
-        Anim_SetLocalAngles(pThis, &vecAng);
+        Anim_CalcAnimPose_1407C1AD0(pThis, flCycle, 1, g_pClientGlobals_14171F448->m_flCurTime10, &vecPos, &vecAng);
+        Anim_SetLocalOrigin_14061E9A0(pThis, &vecPos);
+        Anim_SetLocalAngles_14061ECA0(pThis, &vecAng);
     }
+}
+
+// @decomp va=0x1407cf4b0 symbol=CombatChar_FindSlotWeapon status=cleaned name=CombatChar_FindSlotWeapon subsys=animation
+extern "C" DECOMP_NOINLINE AnimBaseEntity* CombatChar_FindSlotWeapon(AnimBaseEntity* pThis, u32 nArg)
+{
+    if (nArg >= 3)
+    {
+        DevWarning_8ddb70("Invalid active slot specified %d", nArg);
+        return nullptr;
+    }
+    AnimBaseEntity* pBest;
+    if (((IAnimEntityVTable*)pThis)->IsPlayer4B8())
+    {
+        void* pCtx = ((IAnimEntityVTable*)pThis)->OnFlagsChanged550();
+        pBest = Anim_ResolveHandle(reinterpret_cast<u32*>(static_cast<u8*>(pCtx) + 0x170c)[nArg]);
+        if (pBest)
+            goto done;
+    }
+    pBest = nullptr;
+    {
+        AnimWeaponInv* pInv = ((IAnimEntityVTable*)pThis)->GetWeaponInventoryA();
+        for (s64 i = 0; i <= 1; ++i)
+        {
+            if ((u32)i < 9u)
+            {
+                AnimBaseEntity* pWep = Anim_ResolveHandle(pInv->m_hNormalWeapons08[(s32)i]);
+                if (pWep
+                    && (u32)(((AnimWeaponView*)pWep)->m_nMode27E0 - 1) > 4u
+                    && ((AnimWeaponView*)pWep)->m_pWeaponInfo16B8->m_nCategory264 != 2
+                    && ((AnimWeaponView*)pWep)->m_bCanSelect1348
+                    && !Anim_IsWeaponBlocked_1407CF1D0(pInv, pWep))
+                {
+                    pBest = pWep;
+                }
+            }
+        }
+    }
+done:
+    return pBest;
 }
 
 // @decomp va=0x1407cf9c0 symbol=CombatChar_FindBestWeapon status=cleaned name=CombatChar_FindBestWeapon subsys=animation
@@ -1776,7 +1815,7 @@ extern "C" DECOMP_NOINLINE AnimBaseEntity* CombatChar_FindBestWeapon(AnimBaseEnt
     if (((IAnimEntityVTable*)pThis)->IsPlayer4B8())
     {
         void* pCtx = ((IAnimEntityVTable*)pThis)->OnFlagsChanged550();
-        AnimBaseEntity* pRes = Anim_PlayerFindWep(pCtx, nArg);
+        AnimBaseEntity* pRes = GetValidHandle_867ba0(pCtx, nArg);
         if (pRes)
             return pRes;
     }
@@ -1791,7 +1830,7 @@ extern "C" DECOMP_NOINLINE AnimBaseEntity* CombatChar_FindBestWeapon(AnimBaseEnt
                 && (u32)(((AnimWeaponView*)pWep)->m_nMode27E0 - 1) > 4u
                 && ((AnimWeaponView*)pWep)->m_pWeaponInfo16B8->m_nCategory264 != 2
                 && ((AnimWeaponView*)pWep)->m_bCanSelect1348
-                && !Anim_IsWeaponBlocked(pInv, pWep))
+                && !Anim_IsWeaponBlocked_1407CF1D0(pInv, pWep))
             {
                 pBest = pWep;
             }
@@ -1811,37 +1850,37 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_ResetLayer(AnimLayerResetView* pTh
     {
         pThis->m_bLayerActive15E0[nLayer] = 0;
         if (!pThis->m_bSuppressNotifyEE8)
-            Anim_MarkDirty7D7E40((AnimBaseEntity*)pThis, 8);
+            Anim_MarkDirty7D7E40_1407D7E40((AnimBaseEntity*)pThis, 8);
     }
     if (pThis->m_nLayerSeq15F4[nLayer])
     {
         pThis->m_nLayerSeq15F4[nLayer] = 0;
         if (!pThis->m_bSuppressNotifyEE8)
-            Anim_MarkDirty7D7E40((AnimBaseEntity*)pThis, 0x28);
+            Anim_MarkDirty7D7E40_1407D7E40((AnimBaseEntity*)pThis, 0x28);
     }
     if (pThis->m_flLayerRate1614[nLayer] != 1.0f)
     {
         pThis->m_flLayerRate1614[nLayer] = 1.0f;
         if (!pThis->m_bSuppressNotifyEE8)
-            Anim_MarkDirty7D7E40((AnimBaseEntity*)pThis, 8);
+            Anim_MarkDirty7D7E40_1407D7E40((AnimBaseEntity*)pThis, 8);
     }
     if (pThis->m_flLayerWeight1604[nLayer] != 0.0f)
     {
         pThis->m_flLayerWeight1604[nLayer] = 0.0f;
         if (!pThis->m_bSuppressNotifyEE8)
-            Anim_MarkDirty7D7E40((AnimBaseEntity*)pThis, 8);
+            Anim_MarkDirty7D7E40_1407D7E40((AnimBaseEntity*)pThis, 8);
     }
     if (pThis->m_flLayerBlendIn1624[nLayer] != 0.2f)
     {
         pThis->m_flLayerBlendIn1624[nLayer] = 0.2f;
         if (!pThis->m_bSuppressNotifyEE8)
-            Anim_MarkDirty7D7E40((AnimBaseEntity*)pThis, 8);
+            Anim_MarkDirty7D7E40_1407D7E40((AnimBaseEntity*)pThis, 8);
     }
     if (pThis->m_flLayerBlendOut1634[nLayer] != 0.2f)
     {
         pThis->m_flLayerBlendOut1634[nLayer] = 0.2f;
         if (!pThis->m_bSuppressNotifyEE8)
-            Anim_MarkDirty7D7E40((AnimBaseEntity*)pThis, 8);
+            Anim_MarkDirty7D7E40_1407D7E40((AnimBaseEntity*)pThis, 8);
     }
 }
 
@@ -1871,25 +1910,25 @@ extern "C" DECOMP_NOINLINE void CombatChar_SetSelectedOffhand(
 {
     if (nSlot >= 3u)
     {
-        Anim_ScriptError("SetSelectedOffhand(): Invalid weapon slot specified: %d", nSlot);
+        DevWarning_8ddb70("SetSelectedOffhand(): Invalid weapon slot specified: %d", nSlot);
         return;
     }
     AnimWeaponOffhandCheckView* pWep = pEnt ? (AnimWeaponOffhandCheckView*)((IAnimEntityVTable*)pEnt)->GetModData608() : nullptr;
     if (!pWep)
     {
-        Anim_ScriptError("SetSelectedOffhand(): Entity was not a weapon or null.");
+        DevWarning_8ddb70("SetSelectedOffhand(): Entity was not a weapon or null.");
         return;
     }
     if ((u32)(pWep->m_nMode27E0 - 1) > 4u)
     {
         const u16 index = pWep->m_wWeaponIdx29D8;
-        if (index == Anim_GetInvalidWepIdxC73030())
-            Anim_ScriptError("SetSelectedOffhand(): Weapon %s is not an offhand.", "");
+        if (index == Server_GetInvalidId_140C73030())
+            DevWarning_8ddb70("SetSelectedOffhand(): Weapon %s is not an offhand.", "");
         else
-            Anim_ScriptError("SetSelectedOffhand(): Weapon %s is not an offhand.", pWep->m_pInfo16B8->m_szName06);
+            DevWarning_8ddb70("SetSelectedOffhand(): Weapon %s is not an offhand.", pWep->m_pInfo16B8->m_szName06);
         return;
     }
-    Anim_SwitchBack7CF820(pThis, (s32)nSlot, (AnimBaseEntity*)pWep, 0);
+    Anim_SwitchBack7CF820_1407CF820(pThis, (s32)nSlot, (AnimBaseEntity*)pWep, 0);
 }
 
 struct AnimParticleLink24
@@ -1924,7 +1963,7 @@ static_assert(sizeof(AnimParticleSlot40) == 0x28, "AnimParticleSlot40 size");
 
 extern "C"
 {
-    extern AnimParticleSlot40 g_ParticleSlots[0x4B0];
+    extern AnimParticleSlot40 g_ParticleSlots_1647CCFD0[0x4B0];
 }
 
 // @decomp va=0x1407fa1e0 symbol=Particle_IsEffectActive status=cleaned name=Particle_IsEffectActive subsys=animation
@@ -1932,11 +1971,11 @@ extern "C" DECOMP_NOINLINE bool Particle_IsEffectActive(u32 hEff)
 {
     if (hEff == 0xFFFFFFFFu)
         return false;
-    g_pfnEnterCriticalSection(g_ParticleCS);
+    g_pfnEnterCriticalSection_1412969C0(g_ParticleCS_16432BFC8);
     u32 nIdx = hEff & 0xFFFFu;
     bool bActive;
-    if (nIdx < 0x4B0u && g_ParticleSlots[nIdx].m_hHandle00 == hEff
-        && (g_ParticleSlots[nIdx].m_Link10.m_pEffect10 || g_ParticleSlots[nIdx].m_bPending08))
+    if (nIdx < 0x4B0u && g_ParticleSlots_1647CCFD0[nIdx].m_hHandle00 == hEff
+        && (g_ParticleSlots_1647CCFD0[nIdx].m_Link10.m_pEffect10 || g_ParticleSlots_1647CCFD0[nIdx].m_bPending08))
     {
         bActive = true;
     }
@@ -1944,7 +1983,7 @@ extern "C" DECOMP_NOINLINE bool Particle_IsEffectActive(u32 hEff)
     {
         bActive = false;
     }
-    g_pfnLeaveCriticalSection(g_ParticleCS);
+    g_pfnLeaveCriticalSection_1412969B0(g_ParticleCS_16432BFC8);
     return bActive;
 }
 
@@ -1954,13 +1993,13 @@ extern "C" DECOMP_NOINLINE void Particle_StopEffectNow(u32 hEff, u8 bFlagA, u8 b
     u32 nIdx = hEff & 0xFFFFu;
     if (nIdx >= 0x4B0u)
         return;
-    AnimParticleSlot40* pSlot = &g_ParticleSlots[nIdx];
+    AnimParticleSlot40* pSlot = &g_ParticleSlots_1647CCFD0[nIdx];
     if (pSlot->m_hHandle00 != hEff)
         return;
     AnimParticleEffectView* pEff = (AnimParticleEffectView*)pSlot->m_Link10.m_pEffect10;
     if (!pEff)
         return;
-    Anim_ParticleStopB18DF0(pEff, 0, bFlagA, 0, bFlagB);
+    Anim_ParticleStopB18DF0_140B18DF0(pEff, 0, bFlagA, 0, bFlagB);
     if (bFlagA)
         pEff->m_nFlags7A0 |= 0x20u;
     AnimParticleSlot40* pCur = (pSlot->m_hHandle00 == hEff) ? pSlot : 0;
@@ -2000,7 +2039,7 @@ extern "C" DECOMP_NOINLINE void BaseEnt_SetHighlightColor(
         && !((IAnimEntityVTable*)pThis)->IsSpecial140()
         && !((IAnimEntityVTable*)pThis)->IsSpecial138())
     {
-        Anim_ScriptError("Server entity should be managed from server script.\n");
+        DevWarning_8ddb70("Server entity should be managed from server script.\n");
         return;
     }
     if (nCtx <= 7u)
@@ -2011,7 +2050,7 @@ extern "C" DECOMP_NOINLINE void BaseEnt_SetHighlightColor(
             pDst->x = pColor->x;
             pDst->y = pColor->y;
             pDst->z = pColor->z;
-            pThis->m_nHighlightTime2EC = g_pClientGlobals->m_nCurTimeBits10;
+            pThis->m_nHighlightTime2EC = g_pClientGlobals_14171F448->m_nCurTimeBits10;
             if (nCtx == pThis->m_nCurHighlightCtx310)
             {
                 pThis->m_nHighlightCache2D0 = 0;
@@ -2021,12 +2060,12 @@ extern "C" DECOMP_NOINLINE void BaseEnt_SetHighlightColor(
         }
         else
         {
-            Anim_ScriptError("Highlight: function parameter id should be >= 0 and < %d. Actual value is %d.\n", 2, nParamIdx);
+            DevWarning_8ddb70("Highlight: function parameter id should be >= 0 and < %d. Actual value is %d.\n", 2, nParamIdx);
         }
     }
     else
     {
-        Anim_ScriptError("Highlight: context ID should be >= 0 and < %d. Actual value is %d.\n", 8, nCtx);
+        DevWarning_8ddb70("Highlight: context ID should be >= 0 and < %d. Actual value is %d.\n", 8, nCtx);
     }
 }
 
@@ -2038,10 +2077,10 @@ extern "C" DECOMP_NOINLINE void BaseEnt_SetHighlightColor(
 extern "C" DECOMP_NOINLINE void C_BaseGrenade_Detonate(AnimBaseEntity* pThis)
 {
     AnimThinkFn24 fn;
-    fn.m_pFn00 = (void*)&Anim_GrenadeThinkFn3B2080;
+    fn.m_pFn00 = (void*)&Anim_GrenadeThinkFn3B2080_1403B2080;
     fn.m_nPad08 = 0;
     fn.m_nOffset10 = 0;
-    Anim_SetThink7D7180(pThis, fn, 0.0f, 0);
+    Anim_SetThink7D7180_1407D7180(pThis, fn, 0.0f, 0);
     AnimThinkFn24 clear;
     clear.m_pFn00 = 0;
     clear.m_nPad08 = 0;
@@ -2049,18 +2088,18 @@ extern "C" DECOMP_NOINLINE void C_BaseGrenade_Detonate(AnimBaseEntity* pThis)
     *(AnimThinkFn24*)pThis->m_ThinkData718 = clear;
     if (*((u8*)pThis + 0x484) != 0)
     {
-        Anim_ColProp_MarkDirty(&pThis->m_ColProp458);
+        Anim_ColProp_MarkDirty_1407F12F0(&pThis->m_ColProp458);
         *((u8*)pThis + 0x484) = 0;
     }
     u32 nDorm = pThis->m_nDormantFlags3EC;
-    if ((nDorm & 0x24u) != 0x24u || g_pConVarGrenadeDormant->m_nInt6C == 0)
+    if ((nDorm & 0x24u) != 0x24u || g_pConVarGrenadeDormant_142302C88->m_nInt6C == 0)
     {
         pThis->m_nDormantFlags3EC = nDorm | 0x24u;
         ((IAnimEntityVTable*)pThis)->OnFlagsChanged550();
         ((IAnimEntityVTable*)pThis)->OnStateChanged328();
     }
-    Anim_SetAbsOrigin(pThis, &g_vecAnimZeroOrig);
-    Anim_SetNextThink7D7290(pThis, g_flGrenadeCurTime + 0.016f, 0);
+    Anim_SetAbsOrigin_14061EF30(pThis, &g_vecAnimZeroOrig_167215060);
+    FadeEnt_SetTick_1407D7290(pThis, g_flGrenadeCurTime_142331660 + 0.016f, 0);
 }
 
 // ============================================================================
@@ -2074,10 +2113,10 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_SetCycle7CE500(AnimBaseEntity* pTh
     if (flCur != flCycle)
     {
         pThis->m_flCycleC4 = flCycle;
-        Anim_MarkDirty7D7E40(pThis, 8);
+        Anim_MarkDirty7D7E40_1407D7E40(pThis, 8);
         flCur = pThis->m_flCycleC4;
     }
-    s32 nCurTime = g_pClientGlobals->m_nCurTimeBits10;
+    s32 nCurTime = g_pClientGlobals_14171F448->m_nCurTimeBits10;
     pThis->m_flPrevCycleF1C = flCur;
     *(s32*)((u8*)pThis + 0xF18) = nCurTime;
 }

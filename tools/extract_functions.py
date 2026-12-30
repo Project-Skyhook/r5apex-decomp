@@ -341,7 +341,7 @@ def confirmed_operand_sites(pe, image_base, path):
             continue
         fields = line.split()
         source, site, start, interior, end = (int(v, 16) for v in fields[:5])
-        if fields[5:] not in ([], ["fallthrough"], ["condition"]):
+        if fields[5:] not in ([], ["fallthrough"], ["condition"], ["loop"]):
             raise ValueError(f"Invalid operand evidence {line}")
         raw = pe.get_data(site - image_base, 5)
         if raw != b"\xe8" + struct.pack("<i", interior - site - 5):
@@ -349,6 +349,17 @@ def confirmed_operand_sites(pe, image_base, path):
         for first, pos, stop in ((source, site, site + 15), (start, interior, end)):
             data = pe.get_data(first - image_base, stop - first)
             ins = list(decoder.disasm_lite(data, first))
+            if pos == interior and fields[5:] == ["loop"]:
+                # The apparent entry is a branch destination within a single loop.
+                offsets = {ip for ip, _, _, _ in ins}
+                branches = [(ip, int(dest, 16)) for ip, _, op, dest in ins
+                            if op.startswith("j") and op != "jmp" and dest.startswith("0x")]
+                if (pos in offsets and any(ip < pos and target == pos for ip, target in branches)
+                        and any(ip > pos and target in offsets and start <= target < pos
+                                for ip, target in branches)
+                        and not any(op == "int3" for _, _, op, _ in ins)):
+                    continue
+                raise ValueError(f"Expected internal loop at {pos:#x}")
             if pos == interior and fields[5:] == ["condition"]:
                 # A displacement inside CMP can resemble a call to the branch using its flags.
                 if any(ip + size == pos and mnemonic == "cmp" and ip2 == pos

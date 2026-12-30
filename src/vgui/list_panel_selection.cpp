@@ -1,6 +1,37 @@
 // @decomp-flags /d2SSAOptimizer-
 #include "panel_action_messages.h"
 
+namespace
+{
+struct ListPanel
+{
+    byte pad00[0x2f8];
+    ListElem* items;
+    u32 capacity;
+    byte pad304[0x20];
+    int last;
+    byte pad328[0x68];
+    UtlVecInt selected;
+};
+}
+
+// @decomp va=0x1404b1bc0 symbol=ListPanel_IsItemSelected status=cleaned subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE bool ListPanel_IsItemSelected(ListPanel* panel, int item)
+{
+    if (u32(item) >= panel->capacity || item > panel->last)
+        return false;
+    if (panel->items[item].next == item && panel->items[item].prev != item)
+        return false;
+    for (int i = 0; i < panel->selected.m_Size; ++i)
+        if (panel->selected.m_pMemory[i] == item)
+        {
+            if (i >= 0)
+                return true;
+            break;
+        }
+    return false;
+}
+
 // @decomp va=0x1404b1c30 size=365 symbol=ListPanel_SelectItem status=cleaned name=ListPanel_SelectItem subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void ListPanel_SelectItem(u8* self, s32 itemID) {
     if (static_cast<u32>(itemID) >= static_cast<u32>(*reinterpret_cast<s32*>(self + 0x300)) ||

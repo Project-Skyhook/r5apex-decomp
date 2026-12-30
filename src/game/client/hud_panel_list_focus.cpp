@@ -9,6 +9,8 @@ struct Item {
         void (*Focus)(Item*, int);
         void* slots16[13];
         void (*Remove)(Item*);
+        void* slots30[0x5e0 / 8 - 30];
+        void (*Deselect)(Item*);
     }* methods;
 };
 struct Listener {
@@ -57,6 +59,7 @@ struct PanelSystem {
 };
 extern "C" VGui* vgui_14D40B3C0;
 extern "C" PanelSystem* panels_14D40B358;
+extern "C" void Sub_1404D34D0(void* self);
 extern "C" void BaseFocus_14049F920(List*);
 }
 
@@ -135,6 +138,44 @@ extern "C" void List_Clear_1409419D0(List* self)
     static_cast<volatile int&>(self->count) = 0;
     self->selected = nullptr;
     static_cast<List::Methods* volatile&>(self->methods)->InvalidateLayout(self, false, false);
+
+    if (--self->depth <= 0)
+    {
+        void* handle = vgui_14D40B3C0->methods->Resolve(vgui_14D40B3C0, self->saved);
+        Item* previous = !handle ? nullptr : panels_14D40B358->methods->GetPanel(panels_14D40B358, handle, "ClientDLL");
+        if (self->selected != previous)
+        {
+            for (int i = 0; i < 2; ++i)
+            {
+                auto listener = self->listeners[i];
+                if (listener)
+                    listener->methods->Notify(listener, 3);
+            }
+        }
+    }
+}
+
+// @decomp va=0x140943d60 symbol=List_Deselect_140943D60 status=cleaned name=PanelList::Deselect subsys=hud_and_rui
+extern "C" void List_Deselect_140943D60(List* self)
+{
+    if (self->depth++ < 1)
+    {
+        s64 saved;
+        if (!self->selected)
+            saved = -1;
+        else
+        {
+            void* handle = self->selected->methods->Handle(self->selected);
+            saved = vgui_14D40B3C0->methods->MakeHandle(vgui_14D40B3C0, handle);
+        }
+        self->saved = saved;
+    }
+    if (self->selected)
+    {
+        self->selected->methods->Deselect(self->selected);
+        self->selected = nullptr;
+    }
+    Sub_1404D34D0(self);
 
     if (--self->depth <= 0)
     {

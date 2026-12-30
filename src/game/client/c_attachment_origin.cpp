@@ -84,3 +84,38 @@ extern "C" DECOMP_NOINLINE int CheckRenderableModel_1405EC120(u8* self)
         result = 1;
     return result;
 }
+
+namespace
+{
+struct CachedAnimating
+{
+    void* methods;
+    u8 pad08[0x10b0];
+    Attachment* attachments;
+    u8 pad10C0[0x10];
+    int count;
+    u8 pad10D4[4];
+    bool ready;
+};
+extern "C" void* CBaseAnimating_GetModelPtr(CachedAnimating*);
+extern "C" void UpdateAttachments_1405EEA00(CachedAnimating*, void*);
+}
+
+// @decomp va=0x1405eee70 symbol=GetCachedAttachmentVelocity_1405EEE70 status=cleaned name=GetCachedAttachmentVelocity subsys=client_entities
+extern "C" DECOMP_NOINLINE bool GetCachedAttachmentVelocity_1405EEE70(CachedAnimating* self, int index, Vector* out, Quaternion* angular)
+{
+    using Prepare = bool (*)(CachedAnimating*);
+    if (index < 0 || index >= self->count || !(*reinterpret_cast<Prepare**>(self))[0x800 / 8](self))
+        return false;
+    if (!self->ready)
+        UpdateAttachments_1405EEA00(self, CBaseAnimating_GetModelPtr(self));
+    const Vector& velocity = self->attachments[index].velocity;
+    out->x = velocity.x;
+    out->y = velocity.y;
+    out->z = velocity.z;
+    angular->x = 0;
+    angular->y = 0;
+    angular->z = 0;
+    angular->w = 0;
+    return true;
+}

@@ -35,7 +35,8 @@ extern "C" bool Check_140BEEF90(Entity*, float, float);
 extern "C" ConVarValue* g_Var_1427AA338;
 extern "C" ConVarValue* g_Var_142370FE8;
 
-static FORCEINLINE Entity* Resolve(u32 handle)
+template<class Handle = u32>
+static FORCEINLINE Entity* Resolve(Handle handle)
 {
     if (handle == ~0u)
         return nullptr;
@@ -43,7 +44,33 @@ static FORCEINLINE Entity* Resolve(u32 handle)
     return entry.serial == handle >> 16 ? entry.entity : nullptr;
 }
 
-template<bool materialize = false>
+template<class Handle>
+static FORCEINLINE int ModelIndex(Entity* self)
+{
+    return self->model;
+}
+
+template<>
+FORCEINLINE int ModelIndex<const u32&>(Entity* self)
+{
+    // Read the model field as a word before extending the signed index.
+    u64 raw;
+    _addcarry_u64(0, u16(self->model), 0, &raw);
+    return s16(raw);
+}
+
+// Preserve the network field reference through slot and serial validation.
+template<>
+FORCEINLINE Entity* Resolve<const u32&>(const u32& handle)
+{
+    if (handle == ~0u)
+        return nullptr;
+    int index = handle == ~0u ? 65535 : int(handle & 65535);
+    Entry& entry = g_entries_14241F1A8[index];
+    return entry.serial == handle >> 16 ? entry.entity : nullptr;
+}
+
+template<bool materialize = false, class Handle = u32>
 static FORCEINLINE u32 ObjectCaps(Entity* self)
 {
     using GetModel = void* (*)(Models*, int);
@@ -51,7 +78,7 @@ static FORCEINLINE u32 ObjectCaps(Entity* self)
     using Check = bool (*)(Entity*);
     using GetCaps = u32 (*)(Entity*);
 
-    int modelIndex = self->model;
+    int modelIndex = ModelIndex<Handle>(self);
     u32 caps = 0;
     if (self->toggle)
         caps |= 1;
@@ -67,7 +94,7 @@ static FORCEINLINE u32 ObjectCaps(Entity* self)
         _addcarry_u64(0, reinterpret_cast<u64>(self), 0, &address);
         entity = reinterpret_cast<Entity*>(address);
     }
-    Entity* parent = Resolve(entity->parent);
+    Entity* parent = Resolve<Handle>(entity->parent);
     if (parent && !reinterpret_cast<Check>(entity->methods[93])(entity))
     {
         u32 inherited = reinterpret_cast<GetCaps>(parent->methods[32])(parent);
@@ -210,4 +237,12 @@ extern "C" DECOMP_NOINLINE u32 AI_TestHull_ObjectCaps_140E81800(Entity* self)
 extern "C" DECOMP_NOINLINE u32 ObjectCaps_140B38C20(Entity* self)
 {
     return ObjectCaps<true>(self) & ~0x80u;
+}
+
+// @decomp va=0x140d34260 size=494 symbol=ObjectCaps_140D34260 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE u32 ObjectCaps_140D34260(Entity* self)
+{
+    if (u8(self->flags >> 1) & 1)
+        return ObjectCaps<false, const u32&>(self);
+    return ObjectCaps<false, const u32&>(self) | 1u;
 }

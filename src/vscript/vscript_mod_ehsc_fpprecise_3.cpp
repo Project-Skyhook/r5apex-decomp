@@ -224,6 +224,9 @@ namespace OriginQuery
         byte pad[0x4c0];
         Text* service;
     };
+    template<int Kind> struct ResponseType { using Type = Text; };
+    template<> struct ResponseType<2> { using Type = byte; };
+
     template<int Kind>
     struct Request
     {
@@ -238,8 +241,8 @@ namespace OriginQuery
         virtual int error();
         byte pad[8];
         byte body[0x70];
-        Text response;
-        byte tail[0x168];
+        typename ResponseType<Kind>::Type response;
+        byte tail[Kind == 2 ? 0x16f : 0x168];
 
         bool execute(int);
     };
@@ -256,6 +259,85 @@ namespace OriginQuery
         }
         ~Ref() { if (ptr) ptr->release(); }
     };
+
+    extern "C" int g_Line_141710090;
+    struct Instance;
+    extern "C" Instance* g_Current_14289F880;
+    extern "C" int g_Count_14289F888;
+    extern "C" Instance* g_Instances_14289F890[];
+    extern "C" int Shutdown_1410AFFA0(Instance*);
+    extern void Destroy_1410A7D40(Instance*);
+    extern void OriginFree_1410E8670(void*);
+    extern "C" void* MoveBytes_14119E100(void*, const void*, size_t);
+
+    struct Instance
+    {
+        volatile long refs;
+        ~Instance() noexcept(false) { Destroy_1410A7D40(this); }
+        static void operator delete(void* p) noexcept { OriginFree_1410E8670(p); }
+    };
+
+    // @decomp va=0x1410af590 symbol=OriginRelease status=cleaned name=OriginSDK::Release subsys=squirrel_vm
+    extern "C" int OriginRelease(Instance* sdk)
+    {
+        constexpr auto method = "Origin::OriginSDK::Release";
+        if (_InterlockedExchangeAdd(&sdk->refs, -1) == 1)
+        {
+            for (int i = 0; i < g_Count_14289F888; ++i)
+            {
+                if (g_Instances_14289F890[i] == sdk)
+                {
+                    g_Instances_14289F890[i] = nullptr;
+                    int remaining = g_Count_14289F888 - i - 1;
+                    if (remaining > 0)
+                        MoveBytes_14119E100(g_Instances_14289F890 + i, g_Instances_14289F890 + i + 1, remaining * sizeof(Instance*));
+                    --g_Count_14289F888;
+                    break;
+                }
+            }
+            g_Current_14289F880 = sdk == g_Current_14289F880 ? nullptr : g_Current_14289F880;
+            int code = Shutdown_1410AFFA0(sdk);
+            delete sdk;
+            return OriginReport_1410E8560(code, OriginErrorText_1410E8530(code), source, g_Line_141710090 + 14, method);
+        }
+        return OriginReport_1410E8560(0x42010002, OriginErrorText_1410E8530(0x42010002), source, g_Line_141710090 + 17, method);
+    }
+
+    extern "C" int g_Line_1417100C4;
+    extern "C" bool IsConnected_1410E8C80(void*);
+    extern "C" Request<2>* Init_1410A66D0(void*, const char*, SDK*);
+    extern "C" bool Execute_1410AB1B0(Request<2>*, int);
+    static_assert(sizeof(Request<2>) == 0x1f0, "CheckOnline request size");
+
+    // @decomp va=0x1410a8f80 symbol=OriginCheckOnline status=cleaned name=OriginSDK::CheckOnline subsys=squirrel_vm
+    extern "C" int OriginCheckOnline(SDK* sdk, byte* online)
+    {
+        constexpr auto method = "Origin::OriginSDK::CheckOnline";
+        if (!online)
+            return OriginReport_1410E8560(0xa2000004, OriginErrorText_1410E8530(0xa2000004), source, g_Line_1417100C4 + 2, method);
+        if (IsConnected_1410E8C80(sdk->pad + 0x1b0))
+        {
+            int code = 0;
+            void* storage = Allocate_1410E8660(sizeof(Request<2>));
+            void* volatile allocation = storage;
+            Request<2>* result;
+            if (storage)
+            {
+                memset(storage, 0, sizeof(Request<2>));
+                result = Init_1410A66D0(storage, sdk->service[9].c_str(), sdk);
+            }
+            else
+                result = nullptr;
+
+            Ref<2> ref(result);
+            if (Execute_1410AB1B0(result, 15000))
+                *online = result->response;
+            else
+                code = result->error();
+            return OriginReport_1410E8560(code, OriginErrorText_1410E8530(code), source, g_Line_1417100C4 + 21, method);
+        }
+        return OriginReport_1410E8560(0xa0020000, OriginErrorText_1410E8530(0xa0020000), source, g_Line_1417100C4 + 25, method);
+    }
 
     extern Request<0>* Init_1410A6500(void*, const char*, SDK*);
     extern int SetInfo_1410AC480(SDK*, void*, int);

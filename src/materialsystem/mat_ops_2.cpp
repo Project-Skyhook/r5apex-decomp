@@ -2,6 +2,7 @@
 // MaterialSystem rendering, shader state, D3D11 resource, mathlib, and utility helpers.
 #include "tier0/platform.h"
 #include "mathlib/vector.h"
+#include "mathlib/line_projection.h"
 #include <intrin.h>
 #include <malloc.h>
 #include <math.h>
@@ -2059,18 +2060,7 @@ extern "C"
 // @decomp va=0x14042f970 symbol=CalcLineParam_Impl_M2 status=cleaned name=CalcLineParam_Impl subsys=rendering
 extern "C" DECOMP_NOINLINE f32 CalcLineParam_Impl_M2(const Vector* pPt, const Vector* pA, const Vector* pB, Vector* pDir)
 {
-    f32 dx = pB->x - pA->x;
-    pDir->x = dx;
-    f32 dy = pB->y - pA->y;
-    pDir->y = dy;
-    f32 dz = pB->z - pA->z;
-    pDir->z = dz;
-    f32 flLenSq = dy * dy + dx * dx + dz * dz;
-    if (flLenSq < 1e-5f)
-        return 0.0f;
-    f32 flDotP = dy * pPt->y + dx * pPt->x + dz * pPt->z;
-    f32 flDotA = dy * pA->y + dx * pA->x + dz * pA->z;
-    return (flDotP - flDotA) / flLenSq;
+    return MathLib::LineParameter(pPt, pA, pB, pDir);
 }
 
 // B8-19. 0x14042fe50 (220B)

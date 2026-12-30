@@ -4,6 +4,7 @@ import hashlib
 import json
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import verify_match as vm
@@ -29,6 +30,30 @@ def changes():
 def snapshot():
     return {p: hashlib.sha256(Path(p).read_bytes()).digest() for p in changes()
             if p not in (PROGRESS, "dashboard/data/drafts.json") and Path(p).is_file()}
+
+
+def check_all_references():
+    """Read the freshly verified objects concurrently. Only the resolved scan writes reports."""
+    scans = [
+        ("--all-coff", "--imports-only"),
+        ("--all-coff", "--local-labels-only"),
+        ("--all-coff", "--resolved-only", "--require-script-cleanup",
+         "--report", str(OUT / "references.txt"), "--conflict-report", str(OUT / "conflicts.json")),
+        ("--all-ltcg",),
+    ]
+
+    def scan(options):
+        return subprocess.run([sys.executable, "tools/check_data_refs.py", *options],
+                              capture_output=True)
+
+    with ThreadPoolExecutor(max_workers=len(scans)) as pool:
+        results = list(pool.map(scan, scans))
+    # Preserve command order and show diagnostics from every scan before raising.
+    for result in results:
+        sys.stdout.buffer.write(result.stdout)
+        sys.stderr.buffer.write(result.stderr)
+    for result in results:
+        result.check_returncode()
 
 
 def check_new_references(added, owners):
@@ -88,12 +113,7 @@ def main():
     audit = OUT / "audit.json"
     run("audit_relocs", "--compile", "--strict", "--json", str(audit))
     run("verify_match", "--quiet")
-    run("check_data_refs", "--all-coff", "--imports-only")
-    run("check_data_refs", "--all-coff", "--local-labels-only")
-    run("check_data_refs", "--all-coff", "--resolved-only", "--require-script-cleanup",
-        "--report", str(OUT / "references.txt"),
-        "--conflict-report", str(OUT / "conflicts.json"))
-    run("check_data_refs", "--all-ltcg")
+    check_all_references()
     results = json.loads(Path("build/match_results.json").read_text())
     checked = json.loads(audit.read_text())
     if (results["compile_errors"] or checked["incomplete"] or

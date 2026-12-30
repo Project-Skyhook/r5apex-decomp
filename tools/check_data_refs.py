@@ -76,6 +76,30 @@ def thread_epoch_offset(pe, base):
     return offset
 
 
+def material_mode_offset(pe, base):
+    """Verify the queued material data index in two independent parameter readers."""
+    tls = pe.DIRECTORY_ENTRY_TLS.struct
+    start = tls.StartAddressOfRawData
+    offset = 0x20
+    if (tls.EndAddressOfRawData - start < offset + 4 or
+            pe.get_data(start - base + offset, 4) != bytes(4)):
+        raise ValueError("Unexpected material mode in the TLS template")
+
+    # Check the block load, offset, signed index and indexed material data access.
+    for va, block, index, slot, load, access, select in (
+        (0x1403B0620, 0x35, 0x2B, 0x3E, 0x41, "49 63 04 09", "48 03 4c c3 40"),
+        (0x1403B0990, 0x23, 0x30, 0x36, 0x3D, "4d 63 0c 09", "4e 03 54 cb 40"),
+    ):
+        code = pe.get_data(va - base, 0x50)
+        if (code[block:block + 9] != bytes.fromhex("65 48 8b 04 25 58 00 00 00") or
+                code[index:index + 6] != b"\x41\xb9" + struct.pack("<I", offset) or
+                code[slot:slot + 3] != bytes.fromhex("48 8b 08") or
+                code[load:load + 4] != bytes.fromhex(access) or
+                code[0x4B:0x50] != bytes.fromhex(select)):
+            raise ValueError(f"Unexpected material TLS access at {va:#x}")
+    return offset
+
+
 def reference_address(target, base, va, off, kind):
     """Decode an image-relative jump table entry or a PC-relative displacement."""
     if kind == 3:  # IMAGE_REL_AMD64_ADDR32NB
@@ -170,7 +194,9 @@ def main():
         pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"],
         pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_TLS"],
     ])
-    epoch = None
+    tls_symbols = {"_Init_thread_epoch": thread_epoch_offset,
+                   "g_MaterialMode": material_mode_offset}
+    tls_offsets = {}
     imports = {}
     for library in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []):
         for item in library.imports:
@@ -250,11 +276,11 @@ def main():
                     continue
                 off = reloc["offset"]
                 kind = reloc["type"]
-                if kind == 11 and name == "_Init_thread_epoch" and not ltcg:
+                if kind == 11 and name in tls_symbols and not ltcg:
                     # IMAGE_REL_AMD64_SECREL stores an offset, not an image address.
-                    if epoch is None:
-                        epoch = thread_epoch_offset(pe, base)
-                    expected = expected_address(epoch, body["bytes"], off, False)
+                    if name not in tls_offsets:
+                        tls_offsets[name] = tls_symbols[name](pe, base)
+                    expected = expected_address(tls_offsets[name], body["bytes"], off, False)
                     actual = struct.unpack_from("<I", target, off)[0]
                     if actual != expected:
                         failures.append(f"{va:#x}+{off:#x} {name} {expected:#x} != {actual:#x}")

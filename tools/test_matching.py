@@ -25,7 +25,7 @@ from find_easy_unmatched import repeated_windows
 from find_emitted_matches import candidates
 from find_src_clones import instruction_bag
 from find_shared_blocks import choose_sources, coverage, shape
-from phase2_checkpoint import check_new_references, sdk_delta
+from phase2_checkpoint import check_all_references, check_new_references, sdk_delta
 from phase2_metrics import hint_usage, source_delta
 from registration_arrays import RegistrationArray, load_arrays
 from static_guards import RUNTIME_TARGETS, guard_targets, load_guards
@@ -372,6 +372,33 @@ class MatchingTools(unittest.TestCase):
         self.assertNotIn(actual, local_label_target(va, dict(label, local_offset=0x40)))
         self.assertFalse(local_label_target(va, dict(label, local_offset=None)))
 
+    def test_checkpoint_reference_failures(self):
+        scans = [
+            ["--all-coff", "--imports-only"],
+            ["--all-coff", "--local-labels-only"],
+            ["--all-coff", "--resolved-only", "--require-script-cleanup",
+             "--report", str(Path("build/phase2/references.txt")),
+             "--conflict-report", str(Path("build/phase2/conflicts.json"))],
+            ["--all-ltcg"],
+        ]
+
+        def simulate(cmd, **kwargs):
+            self.assertEqual(cmd[:2], [sys.executable, "tools/check_data_refs.py"])
+            index = scans.index(cmd[2:])
+            return subprocess.CompletedProcess(cmd, 1 if index == failed else 0,
+                                               str(index).encode(), b"error" if index == failed else b"")
+
+        for failed in range(len(scans)):
+            out, err = io.BytesIO(), io.BytesIO()
+            with self.subTest(failed=failed), patch("phase2_checkpoint.subprocess.run", simulate), \
+                    patch("sys.stdout", SimpleNamespace(buffer=out)), \
+                    patch("sys.stderr", SimpleNamespace(buffer=err)):
+                with self.assertRaises(subprocess.CalledProcessError) as raised:
+                    check_all_references()
+                self.assertEqual(raised.exception.cmd[2:], scans[failed])
+                self.assertEqual(out.getvalue(), b"0123")
+                self.assertEqual(err.getvalue(), b"error")
+
     def test_checkpoint_reference_scope(self):
         other = self.path.with_name("linked.cpp")
         other.write_text("// @decomp-ltcg\n")
@@ -592,6 +619,28 @@ class MatchingTools(unittest.TestCase):
         self.assertEqual(matches(), [])
         body["bytes"] = b"\xe9" + body["bytes"][1:-1]
         self.assertEqual(matches(), [])
+
+    def test_material_mode_requires_template_and_both_readers(self):
+        tls = SimpleNamespace(StartAddressOfRawData=0x1000, EndAddressOfRawData=0x1100)
+        first = bytes(0x2B) + bytes.fromhex(
+            "41 b9 20 00 00 00 4c 8d 04 40 65 48 8b 04 25 58 00 00 00 48 8b 08 "
+            "49 63 04 09 42 0f b7 4c 42 02 48 03 4c c3 40")
+        second = bytes(0x23) + bytes.fromhex(
+            "65 48 8b 04 25 58 00 00 00 48 8b 53 38 41 b9 20 00 00 00 48 8b 08 "
+            "48 0f bf c7 4d 63 0c 09 4c 8d 04 40 46 0f b7 54 42 02 4e 03 54 cb 40")
+        data = {0x1020: bytes(4), 0x3B0620: first, 0x3B0990: second}
+        image = SimpleNamespace(DIRECTORY_ENTRY_TLS=SimpleNamespace(struct=tls),
+                                get_data=lambda rva, size: data[rva][:size])
+        base = 0x140000000
+        tls.StartAddressOfRawData += base
+        tls.EndAddressOfRawData += base
+        self.assertEqual(check_data_refs.material_mode_offset(image, base), 0x20)
+        for rva, off in ((0x1020, 0), (0x3B0620, 0x2D), (0x3B0990, 0x32),
+                         (0x3B0620, 0x41), (0x3B0990, 0x4F)):
+            changed = bytearray(data[rva])
+            changed[off] ^= 1
+            with patch.dict(data, {rva: bytes(changed)}), self.assertRaises(ValueError):
+                check_data_refs.material_mode_offset(image, base)
 
     def test_thread_epoch_requires_both_runtime_writers(self):
         tls = SimpleNamespace(StartAddressOfRawData=0x1000, EndAddressOfRawData=0x1100)

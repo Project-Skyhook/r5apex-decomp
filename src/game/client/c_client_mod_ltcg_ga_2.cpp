@@ -3,6 +3,7 @@
 // @decomp-remove-flags /GT
 // Consolidated Source Engine decompilation unit.
 #include "tier1/utl_tree_ops.h"
+#include "tier1/utl_tree_clear.h"
 #include <intrin.h>
 #include "tier0/platform.h"
 #include "tier1/utl_tree_free_values.h"
@@ -324,9 +325,9 @@ static DECOMP_NOINLINE Node* TreeLinks_1409015C0(TreeType*, Index index)
         Invalid() { _ReadWriteBarrier(); left = right = parent = 0xffff; tag = 1; }
     };
     static Invalid nil;
-    if (index == 0xffff)
-        return reinterpret_cast<Node*>(&nil);
-    return &g_Tree_142327DE0.m_pElements[index];
+    if (index != 0xffff)
+        return &g_Tree_142327DE0.m_pElements[index];
+    return reinterpret_cast<Node*>(&nil);
 }
 
 }
@@ -335,6 +336,43 @@ static DECOMP_NOINLINE Node* TreeLinks_1409015C0(TreeType*, Index index)
 extern "C" DECOMP_NOINLINE void PurgeTree_1408FEA10()
 {
     FreeGlobalValues<g_Tree_142327DE0, TreeClear_140900000>();
+}
+
+// @decomp va=0x1408e3b70 size=197 symbol=FindWeaponInfo_1408E3B70 status=cleaned subsys=client_entities
+extern "C" DECOMP_NOINLINE void* FindWeaponInfo_1408E3B70(const char* name)
+{
+    if (name != nullptr)
+    {
+        TreeType& tree = g_Tree_142327DE0;
+        struct Key
+        {
+            const char* name;
+            void* info;
+        } key;
+        key.name = name;
+
+        u16 index = tree.m_Root;
+        while (index != 0xffff)
+        {
+            if (tree.m_LessFunc(&key, tree.m_pElements[index].m_pad))
+                index = TreeLinks_1409015C0(&tree, index)->m_Left;
+            else if (tree.m_LessFunc(tree.m_pElements[index].m_pad, &key))
+                index = TreeLinks_1409015C0(&tree, index)->m_Right;
+            else
+                break;
+        }
+        if (index != 0xffff)
+            return *reinterpret_cast<void**>(tree.m_pElements[index].m_pad + 8);
+    }
+    return nullptr;
+}
+
+// @decomp va=0x140900000 size=201 symbol=TreeClear_140900000 status=cleaned subsys=client_entities
+extern "C" DECOMP_NOINLINE void TreeClear_140900000()
+{
+    UtlTree::Clear<24, g_Tree_142327DE0>(
+        [](TreeType* tree, u16 i) { return TreeLinks_1409015C0(tree, i); },
+        [](TreeType*, u16) {});
 }
 } // namespace src_m2
 

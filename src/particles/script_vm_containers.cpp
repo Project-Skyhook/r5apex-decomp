@@ -154,8 +154,8 @@ struct SQObjPtrGS
 };
 
 extern "C" {
-extern const SQObjGS g_SQNullObj_141948b18;
-extern const char g_szExpectClosure_140fd5608[];
+extern const SQObjGS g_SQNullObj_142348B20;
+extern const char g_szExpectClosure_1414D5608[];
 extern const char g_szArrayEmpty_140fd5708[];
 extern const char g_szWeakRefFmt_1415b5d40[];
 extern const char g_szTypeErr_141325e28[];
@@ -219,7 +219,7 @@ extern "C" void SQVM_PushEntObjNullGS(SQVMGS* v, void* pEnt)
         PushObjValGS(v, SQObjPtrGS(*pObj));
         return;
     }
-    PushObjGS(v, g_SQNullObj_141948b18);
+    PushObjGS(v, g_SQNullObj_142348B20);
 }
 
 // @decomp va=0x140b37b00 symbol=SQTable_ClearGS status=cleaned name=sub_140b37b00 subsys=particles
@@ -228,8 +228,8 @@ extern "C" void SQTable_ClearGS(SQTableGS* pTab)
     s32 i = pTab->m_nIterHead;
     while (i != -1)
     {
-        AssignObjGS(pTab->m_pNodes[i].m_Val, g_SQNullObj_141948b18);
-        AssignObjGS(pTab->m_pNodes[i].m_Key, g_SQNullObj_141948b18);
+        AssignObjGS(pTab->m_pNodes[i].m_Val, g_SQNullObj_142348B20);
+        AssignObjGS(pTab->m_pNodes[i].m_Key, g_SQNullObj_142348B20);
         pTab->m_pNodes[i].m_nNext = -1;
         s32 nNext = pTab->m_pNodes[i].m_nIterNext;
         if (nNext == i)
@@ -247,7 +247,7 @@ extern "C" s32 SQVM_SetSlotGS(SQVMGS* v)
 {
     SQObjPtrGS obj(v->m_pStackBase[1]);
     if (obj.m_Obj.m_nType != 0x8001000u)
-        return sq_throwerror_1410651e0(v, g_szExpectClosure_140fd5608);
+        return sq_throwerror_1410651e0(v, g_szExpectClosure_1414D5608);
     SQObjPtrGS val(v->m_pStackBase[2]);
     u8* pTarget = reinterpret_cast<u8*>(obj.m_Obj.m_pRef);
     *reinterpret_cast<s32*>(pTarget + 0x14c) = 1;
@@ -264,7 +264,7 @@ extern "C" void SQVM_PushEntObjGS(SQVMGS* v, void* pEnt)
         PushObjValGS(v, SQObjPtrGS(*EntGetObj_140b5eb70(pEnt)));
         return;
     }
-    PushObjGS(v, g_SQNullObj_141948b18);
+    PushObjGS(v, g_SQNullObj_142348B20);
 }
 
 
@@ -625,7 +625,7 @@ struct SQVec70GS2
 };
 
 extern "C" {
-extern const SQObjGS2 g_SQNullObj_141948b18;
+extern const SQObjGS2 g_SQNullObj_142348B20;
 extern IMemAllocGS2* g_pMemAlloc_14d40b538;
 extern u64 g_nMemByBucket_14d4f3900[];
 extern u64 g_nMemTotal_14d4f38f8;
@@ -1102,8 +1102,8 @@ extern const char g_szType0_140fd5b60[];
 extern const char g_szCmpErr_140fd56d0[];
 extern const char g_szWrongRange_140fd57b8[];
 extern const char g_szOutRange_140fd57a0[];
-extern const char g_szTypeFmt_141325d40[];
-extern const char g_szTypeStr_140fb33e8[];
+extern const char g_szTypeFmt_1415B5D40[];
+extern const char g_szTypeStr_1413533EC[];
 
 IMemAllocGS3* CreateGlobalMemAlloc_140462930();
 s32 sq_throwerror_1410651e0(SQVMGS3* v, const char* pszMsg);
@@ -1254,7 +1254,7 @@ extern "C" s32 SQVM_RingLogGS3(SQVMGS3* v)
         tmp.m_Obj.m_nPad04 = 0;
         tmp.m_Obj.m_uVal = 0;
         SQVM_Throw_14109aed0(v, pTop, &tmp.m_Obj);
-        SQVM_RaiseFmt_1410833a0(v, g_szTypeFmt_141325d40, g_szTypeStr_140fb33e8, reinterpret_cast<SQStringGS3*>(tmp.m_Obj.m_pRef)->m_szData);
+        SQVM_RaiseFmt_1410833a0(v, g_szTypeFmt_1415B5D40, g_szTypeStr_1413533EC, reinterpret_cast<SQStringGS3*>(tmp.m_Obj.m_pRef)->m_szData);
     }
     else
     {
@@ -1490,7 +1490,7 @@ struct CMsgStructGS4
 };
 
 extern "C" {
-extern const SQObjGS4 g_SQNullObj_141948b18;
+extern const SQObjGS4 g_SQNullObj_142348B20;
 extern IMemAllocGS4* g_pMemAlloc_14d40b538;
 extern u64 g_nMemByBucket_14d4f3900[];
 extern u64 g_nMemTotal_14d4f38f8;

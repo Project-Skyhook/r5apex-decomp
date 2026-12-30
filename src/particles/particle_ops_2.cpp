@@ -1510,8 +1510,8 @@ struct List250_w4j
 } // namespace
 
 extern "C" {
-extern u8  g_ringBuf_169903df0[];
-extern s32 g_ringIdx_16981cfe0;
+extern u8  g_ringBuf_16A303DF0[];
+extern s32 g_ringIdx_16981CFF4;
 s32 __fastcall ProcessItem_140f65700(void* ptr, void* data);
 void* __fastcall RingInit_140b2bd50(s32 idx);
 void __fastcall RingFill_140b2cda0(void* self, void* dst, u32 bytes);
@@ -1557,9 +1557,9 @@ extern "C" DECOMP_NOINLINE void* RingGetSlot_140B2D120(u8* self)
 {
     if (*reinterpret_cast<s32*>(self) == 0)
         return RingInit_140b2bd50(*reinterpret_cast<s32*>(self + 8));
-    g_ringIdx_16981cfe0 = static_cast<s32>(static_cast<u32>(g_ringIdx_16981cfe0 + 1) % 3u);
-    RingFill_140b2cda0(self, g_ringBuf_169903df0 + static_cast<s64>(g_ringIdx_16981cfe0) * 0x100, 0x100);
-    return g_ringBuf_169903df0 + static_cast<s64>(g_ringIdx_16981cfe0) * 0x100;
+    g_ringIdx_16981CFF4 = static_cast<s32>(static_cast<u32>(g_ringIdx_16981CFF4 + 1) % 3u);
+    RingFill_140b2cda0(self, g_ringBuf_16A303DF0 + static_cast<s64>(g_ringIdx_16981CFF4) * 0x100, 0x100);
+    return g_ringBuf_16A303DF0 + static_cast<s64>(g_ringIdx_16981CFF4) * 0x100;
 }
 
 // @decomp va=0x140b7a540 symbol=CPropDoor_vfunc_134 status=cleaned name=CPropDoor::vfunc_134 subsys=particles

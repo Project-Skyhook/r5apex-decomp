@@ -1,3 +1,4 @@
+#include <intrin.h>
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include <float.h>
@@ -2115,11 +2116,12 @@ extern "C" DECOMP_NOINLINE void RotateFace_1405A3F80(Vector3* dst, const Vector3
         dst->y = -src->z;
         dst->z = src->y;
         break;
-    case 4:
-        break;
     case 5:
         dst->x = -src->x;
         dst->z = -src->z;
+        // Fall through.
+    case 4:
+        _ReadWriteBarrier();
         break;
     default:
         __assume(0);

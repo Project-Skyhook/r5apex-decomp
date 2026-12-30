@@ -1,4 +1,4 @@
-// Source Engine: Case-insensitive name-length record heap construction and sift-down helpers.
+// Source Engine: Record introsort by name length, then case-insensitive name.
 
 #include "tier0/platform.h"
 #include <algorithm>
@@ -12,7 +12,7 @@ struct Record
     byte data[24];
 };
 
-static int Compare_14047C3D0(const char* a, const char* b, size_t n)
+static int CompareInline(const char* a, const char* b, size_t n)
 {
     while (n--)
     {
@@ -38,12 +38,42 @@ struct Less
         size_t right = strlen(b.name);
         if (left != right)
             return left < right;
-        return Compare_14047C3D0(a.name, b.name, left) < 0;
+        return CompareInline(a.name, b.name, left) < 0;
     }
 };
- }
+}
 using namespace StringOrder;
+
+extern "C" void InsertionSort_14026E1B0(Record*, Record*);
+__declspec(noalias) std::pair<Record*, Record*> Partition_14026D650(Record*, Record*, Less);
 
 // @decomp va=0x14026deb0 symbol=??$_Make_heap_unchecked@PEAURecord@StringOrder@@ULess@2@@std@@YAXPEAURecord@StringOrder@@0ULess@2@@Z status=cleaned name=StringOrder::MakeHeapUnchecked subsys=engine_core
 // @decomp va=0x14026eef0 symbol=??$_Pop_heap_hole_by_index@PEAURecord@StringOrder@@U12@ULess@2@@std@@YAXPEAURecord@StringOrder@@_J1$$QEAU12@ULess@2@@Z status=cleaned name=StringOrder::PopHeapHoleByIndex subsys=engine_core
-template void std::_Sort_unchecked(Record*, Record*, ptrdiff_t, Less);
+// @decomp va=0x14026acc0 symbol=NameOrder_Sort status=cleaned name=StringOrder::Sort subsys=engine_core
+extern "C" DECOMP_NOINLINE void NameOrder_Sort(Record* first, Record* last, ptrdiff_t limit, Less pred)
+{
+    ptrdiff_t count;
+    while ((count = last - first) > 32 && limit > 0)
+    {
+        auto equal = Partition_14026D650(first, last, pred);
+        limit = (limit >> 1) + (limit >> 2);
+        if (equal.first - first < last - equal.second)
+        {
+            NameOrder_Sort(first, equal.first, limit, pred);
+            first = equal.second;
+        }
+        else
+        {
+            NameOrder_Sort(equal.second, last, limit, pred);
+            last = equal.first;
+        }
+    }
+    if (count > 32)
+    {
+        std::_Make_heap_unchecked(first, last, pred);
+        std::_Sort_heap_unchecked(first, last, pred);
+        return;
+    }
+    else if (count >= 2)
+        InsertionSort_14026E1B0(first, last);
+}

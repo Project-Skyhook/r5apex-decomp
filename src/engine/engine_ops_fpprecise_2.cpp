@@ -205,11 +205,10 @@ extern "C" DECOMP_NOINLINE void DebugOverlay_FreeItem(OverlayBase* item)
         item->type = 8;
         Crt_delete_sized(item, 0x50);
         break;
-    case 7:
+    case 3:
         item->type = 8;
         Crt_delete_sized(item, 0x1838);
         break;
-    case 3:
     case 4:
         item->type = 8;
         LeaveCriticalSection(&g_OverlayLock);
@@ -227,6 +226,7 @@ extern "C" DECOMP_NOINLINE void DebugOverlay_FreeItem(OverlayBase* item)
         Crt_delete_sized(item, 0x70);
         break;
     case 5:
+    case 7:
         item->type = 8;
         Crt_delete_sized(item, 0x58);
         break;
@@ -466,23 +466,23 @@ extern "C"
         PanelVtbl* vtbl;
     };
 
-    extern u8 g_bVGuiDisabled;  // 0x162c61208
+    extern u8 g_bVGuiDisabled_162C61208;  // 0x162c61208
 }
 
 // @decomp va=0x140282db0 symbol=CEngineVGui_vfunc_2 status=cleaned name=CEngineVGui__vfunc_2 subsys=engine_core
 extern "C" DECOMP_NOINLINE void* CEngineVGui_vfunc_2(CEngineVGui* self, s32 id)
 {
-    if (g_bVGuiDisabled)
+    if (g_bVGuiDisabled_162C61208)
         return nullptr;
     switch (id)
     {
-    case 1: return self->m_pPanel1;
-    case 2: return self->m_pPanel2;
+    case 2: return self->m_pPanel1;
+    case 1: return self->m_pPanel2;
     case 3: return self->m_pPanel3;
-    case 4: return self->m_pPanel4;
-    case 5: return self->m_pPanel5;
-    case 6: return self->m_pPanel6;
-    case 7: return self->m_pPanel7;
+    case 5: return self->m_pPanel4;
+    case 6: return self->m_pPanel5;
+    case 7: return self->m_pPanel6;
+    case 8: return self->m_pPanel7;
     case 9: return self->m_pPanel8;
     default: return self->m_pDefault;
     }
@@ -490,17 +490,17 @@ extern "C" DECOMP_NOINLINE void* CEngineVGui_vfunc_2(CEngineVGui* self, s32 id)
 
 static inline void* CEngineVGui_GetPanel(CEngineVGui* self, s32 id)
 {
-    if (g_bVGuiDisabled)
+    if (g_bVGuiDisabled_162C61208)
         return nullptr;
     switch (id)
     {
-    case 1: return self->m_pPanel1;
-    case 2: return self->m_pPanel2;
+    case 2: return self->m_pPanel1;
+    case 1: return self->m_pPanel2;
     case 3: return self->m_pPanel3;
-    case 4: return self->m_pPanel4;
-    case 5: return self->m_pPanel5;
-    case 6: return self->m_pPanel6;
-    case 7: return self->m_pPanel7;
+    case 5: return self->m_pPanel4;
+    case 6: return self->m_pPanel5;
+    case 7: return self->m_pPanel6;
+    case 8: return self->m_pPanel7;
     case 9: return self->m_pPanel8;
     default: return self->m_pDefault;
     }
@@ -518,7 +518,8 @@ extern "C" DECOMP_NOINLINE const char* GetRatingBoardForRegion(s32 regionId)
 {
     switch (regionId)
     {
-    case 0x0c: return "ESRB";
+    case 0x27:
+    case 0xf4: return "ESRB";
     case 0x0e:
     case 0x15:
     case 0x3d:
@@ -537,6 +538,11 @@ extern "C" DECOMP_NOINLINE const char* GetRatingBoardForRegion(s32 regionId)
     case 0xdd:
     case 0xdf:
     case 0xf2: return "PEGI";
+    case 0x5e: return "USK";
+    case 0x7a: return "CERO";
+    case 0x86: return "GRAC";
+    case 0x0c: return "ACB";
+    case 0xb7: return "OFLC";
     case 0x20:
     case 0x2d:
     case 0x2e:
@@ -547,13 +553,7 @@ extern "C" DECOMP_NOINLINE const char* GetRatingBoardForRegion(s32 regionId)
     case 0xa6:
     case 0xd1:
     case 0xd7:
-    case 0xed: return "USK";
-    case 0x27:
-    case 0xf4: return "CERO";
-    case 0x5e: return "GRAC";
-    case 0x7a: return "ACB";
-    case 0x86: return "OFLC";
-    case 0xb7: return "";
+    case 0xed: return "";
     default: return nullptr;
     }
 }

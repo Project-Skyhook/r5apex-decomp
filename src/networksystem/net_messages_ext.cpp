@@ -338,21 +338,21 @@ extern "C" DECOMP_NOINLINE bool CLC_PersistenceRequestSave_ReadEmpty(void* self,
 // Additional Verified Helpers
 // ============================================================================
 
-extern "C" uint32 g_set_140316310;
-extern "C" uint32 g_val_140313d30;
-extern "C" uint32 g_val_140313e60;
-extern "C" uint32 g_val_140314d20;
-extern "C" uint32 g_val_140315520;
-extern "C" uint32 g_val_1403159a0;
-extern "C" uint64 g_val_140313dc0;
-extern "C" uint64 g_val_140315530;
-extern "C" uint8 g_ptr_140315250[16];
-extern "C" uint8 g_ptr_1403159c0[16];
-extern "C" uint8 g_ptr_140342b90[16];
-extern "C" uint8 g_ptr_1403454e0[16];
-extern "C" uint8 g_val_140313db0;
-extern "C" uint8 g_val_140315260;
-extern "C" uint8 g_val_1403159b0;
+extern "C" uint32 g_set_16073AFB0;
+extern "C" uint32 g_val_16073B1B8;
+extern "C" uint32 g_val_1634423C0;
+extern "C" uint32 g_val_16073B1BC;
+extern "C" uint32 g_val_14173638C;
+extern "C" uint32 g_val_1634DE458;
+extern "C" uint64 g_val_14B37CA68;
+extern "C" uint64 g_val_16073B1C8;
+extern "C" uint8 g_ptr_1634423B0[16];
+extern "C" uint8 g_ptr_16073AF30[16];
+extern "C" uint8 g_ptr_141874C40[16];
+extern "C" uint8 g_ptr_1417332A8[16];
+extern "C" uint8 g_val_162C61208;
+extern "C" uint8 g_val_16073AEEB;
+extern "C" uint8 g_val_14B37C844;
 extern "C" void fn_tgt_1404A4F10();
 extern "C" void fn_tgt_1402C91B0();
 extern "C" void fn_tgt_1402C39B0();
@@ -515,37 +515,37 @@ extern "C" DECOMP_NOINLINE void CClient__vfunc_7_1403087f0(uint8* self) { *reint
 // @decomp va=0x14030c190 symbol=sub_14030c190_14030c190 status=cleaned name=sub_14030c190 subsys=network
 extern "C" DECOMP_NOINLINE void sub_14030c190_14030c190() { fn_tgt_140312A90(); }
 // @decomp va=0x140313d30 symbol=CVEngineServer__vfunc_0_140313d30 status=cleaned name=CVEngineServer::vfunc_0 subsys=network
-extern "C" DECOMP_NOINLINE uint32 CVEngineServer__vfunc_0_140313d30() { return g_val_140313d30; }
+extern "C" DECOMP_NOINLINE uint32 CVEngineServer__vfunc_0_140313d30() { return g_val_16073B1B8; }
 // @decomp va=0x140313db0 symbol=CVEngineServer__vfunc_3_140313db0 status=cleaned name=CVEngineServer::vfunc_3 subsys=network
-extern "C" DECOMP_NOINLINE uint8 CVEngineServer__vfunc_3_140313db0() { return g_val_140313db0; }
+extern "C" DECOMP_NOINLINE uint8 CVEngineServer__vfunc_3_140313db0() { return g_val_162C61208; }
 // @decomp va=0x140313dc0 symbol=CVEngineServer__vfunc_6_140313dc0 status=cleaned name=CVEngineServer::vfunc_6 subsys=network
-extern "C" DECOMP_NOINLINE uint64 CVEngineServer__vfunc_6_140313dc0() { return g_val_140313dc0; }
+extern "C" DECOMP_NOINLINE uint64 CVEngineServer__vfunc_6_140313dc0() { return g_val_14B37CA68; }
 // @decomp va=0x140313e60 symbol=CVEngineServer__vfunc_9_140313e60 status=cleaned name=CVEngineServer::vfunc_9 subsys=network
-extern "C" DECOMP_NOINLINE uint32 CVEngineServer__vfunc_9_140313e60() { return g_val_140313e60; }
+extern "C" DECOMP_NOINLINE uint32 CVEngineServer__vfunc_9_140313e60() { return g_val_1634423C0; }
 // @decomp va=0x140314310 symbol=CVEngineServer__vfunc_25_140314310 status=cleaned name=CVEngineServer::vfunc_25 subsys=network
 extern "C" DECOMP_NOINLINE void CVEngineServer__vfunc_25_140314310() { fn_tgt_14020D5C0(); }
 // @decomp va=0x140314cd0 symbol=CVEngineServer__vfunc_42_140314cd0 status=cleaned name=CVEngineServer::vfunc_42 subsys=network
 extern "C" DECOMP_NOINLINE void CVEngineServer__vfunc_42_140314cd0() { fn_tgt_14025E1E0(); }
 // @decomp va=0x140314d20 symbol=CVEngineServer__vfunc_44_140314d20 status=cleaned name=CVEngineServer::vfunc_44 subsys=network
-extern "C" DECOMP_NOINLINE uint32 CVEngineServer__vfunc_44_140314d20() { return g_val_140314d20; }
+extern "C" DECOMP_NOINLINE uint32 CVEngineServer__vfunc_44_140314d20() { return g_val_16073B1BC; }
 // @decomp va=0x140315030 symbol=CVEngineServer__vfunc_64_140315030 status=cleaned name=CVEngineServer::vfunc_64 subsys=network
 extern "C" DECOMP_NOINLINE void CVEngineServer__vfunc_64_140315030() { fn_tgt_140466C70(); }
 // @decomp va=0x140315250 symbol=CVEngineServer__vfunc_120_140315250 status=cleaned name=CVEngineServer::vfunc_120 subsys=network
-extern "C" DECOMP_NOINLINE void* CVEngineServer__vfunc_120_140315250() { return g_ptr_140315250; }
+extern "C" DECOMP_NOINLINE void* CVEngineServer__vfunc_120_140315250() { return g_ptr_1634423B0; }
 // @decomp va=0x140315260 symbol=CVEngineServer__vfunc_121_140315260 status=cleaned name=CVEngineServer::vfunc_121 subsys=network
-extern "C" DECOMP_NOINLINE uint8 CVEngineServer__vfunc_121_140315260() { return g_val_140315260; }
+extern "C" DECOMP_NOINLINE uint8 CVEngineServer__vfunc_121_140315260() { return g_val_16073AEEB; }
 // @decomp va=0x140315520 symbol=CVEngineServer__vfunc_163_140315520 status=cleaned name=CVEngineServer::vfunc_163 subsys=network
-extern "C" DECOMP_NOINLINE uint32 CVEngineServer__vfunc_163_140315520() { return g_val_140315520; }
+extern "C" DECOMP_NOINLINE uint32 CVEngineServer__vfunc_163_140315520() { return g_val_14173638C; }
 // @decomp va=0x140315530 symbol=CVEngineServer__vfunc_164_140315530 status=cleaned name=CVEngineServer::vfunc_164 subsys=network
-extern "C" DECOMP_NOINLINE uint64 CVEngineServer__vfunc_164_140315530() { return g_val_140315530; }
+extern "C" DECOMP_NOINLINE uint64 CVEngineServer__vfunc_164_140315530() { return g_val_16073B1C8; }
 // @decomp va=0x1403159a0 symbol=CVEngineServer__vfunc_167_1403159a0 status=cleaned name=CVEngineServer::vfunc_167 subsys=network
-extern "C" DECOMP_NOINLINE uint32 CVEngineServer__vfunc_167_1403159a0() { return g_val_1403159a0; }
+extern "C" DECOMP_NOINLINE uint32 CVEngineServer__vfunc_167_1403159a0() { return g_val_1634DE458; }
 // @decomp va=0x1403159b0 symbol=CVEngineServer__vfunc_169_1403159b0 status=cleaned name=CVEngineServer::vfunc_169 subsys=network
-extern "C" DECOMP_NOINLINE uint8 CVEngineServer__vfunc_169_1403159b0() { return g_val_1403159b0; }
+extern "C" DECOMP_NOINLINE uint8 CVEngineServer__vfunc_169_1403159b0() { return g_val_14B37C844; }
 // @decomp va=0x1403159c0 symbol=CVEngineServer__vfunc_172_1403159c0 status=cleaned name=CVEngineServer::vfunc_172 subsys=network
-extern "C" DECOMP_NOINLINE void* CVEngineServer__vfunc_172_1403159c0() { return g_ptr_1403159c0; }
+extern "C" DECOMP_NOINLINE void* CVEngineServer__vfunc_172_1403159c0() { return g_ptr_16073AF30; }
 // @decomp va=0x140316310 symbol=CVEngineServer__vfunc_203_140316310 status=cleaned name=CVEngineServer::vfunc_203 subsys=network
-extern "C" DECOMP_NOINLINE void CVEngineServer__vfunc_203_140316310(void* self, uint32 v) { g_set_140316310 = v; }
+extern "C" DECOMP_NOINLINE void CVEngineServer__vfunc_203_140316310(void* self, uint32 v) { g_set_16073AFB0 = v; }
 // @decomp va=0x14031dbe0 symbol=sub_14031dbe0_14031dbe0 status=cleaned name=sub_14031dbe0 subsys=network
 extern "C" DECOMP_NOINLINE void sub_14031dbe0_14031dbe0() { fn_tgt_14031D8E0(); }
 // @decomp va=0x140326600 symbol=sub_140326600_140326600 status=cleaned name=sub_140326600 subsys=network
@@ -553,9 +553,9 @@ extern "C" DECOMP_NOINLINE void sub_140326600_140326600() { fn_tgt_140326300(); 
 // @decomp va=0x140331560 symbol=sub_140331560_140331560 status=cleaned name=sub_140331560 subsys=network
 extern "C" DECOMP_NOINLINE void sub_140331560_140331560() { fn_tgt_1403311E0(); }
 // @decomp va=0x140342b90 symbol=sub_140342b90_140342b90 status=cleaned name=sub_140342b90 subsys=network
-extern "C" DECOMP_NOINLINE void* sub_140342b90_140342b90() { return g_ptr_140342b90; }
+extern "C" DECOMP_NOINLINE void* sub_140342b90_140342b90() { return g_ptr_141874C40; }
 // @decomp va=0x1403454e0 symbol=sub_1403454e0_1403454e0 status=cleaned name=sub_1403454e0 subsys=network
-extern "C" DECOMP_NOINLINE void* sub_1403454e0_1403454e0() { return g_ptr_1403454e0; }
+extern "C" DECOMP_NOINLINE void* sub_1403454e0_1403454e0() { return g_ptr_1417332A8; }
 // @decomp va=0x140350dd0 symbol=CLC_CmdKeyValues__vfunc_8_140350dd0 status=cleaned name=CLC_CmdKeyValues::GetType subsys=network
 extern "C" DECOMP_NOINLINE uint32 CLC_CmdKeyValues__vfunc_8_140350dd0() { return 0x3Bu; }
 // @decomp va=0x140350e10 symbol=SVC_CmdKeyValues__vfunc_8_140350e10 status=cleaned name=SVC_CmdKeyValues::GetType subsys=network

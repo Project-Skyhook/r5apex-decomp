@@ -91,14 +91,14 @@ namespace ScriptDamageInfoType_W14
 struct SqTypeDesc
 {
     const char* name;    // +0x00
-    const char* doc;     // +0x08
-    const char* clsName; // +0x10
+    const char* clsName; // +0x08
+    const char* doc;     // +0x10
     u64 field18;         // +0x18
-    u8 pad20[0x48];
-    u64 field68;         // +0x68
+    u8 pad20[0x50];
+    u64 field70;         // +0x70
 };
 
-extern "C" u8 g_SqTypeInited_14A30B7E8;
+extern "C" u8 g_SqTypeInited_16A30B7E8;
 extern "C" SqTypeDesc g_ScriptDamageInfoDesc_142348D70;
 
 extern "C" void RegisterSqType_1410987F0(u64 hash, SqTypeDesc* desc);
@@ -110,16 +110,16 @@ using namespace ScriptDamageInfoType_W14;
 // @decomp va=0x140bb2b50 symbol=RegisterScriptDamageInfoType_140BB2B50 status=cleaned name=sub_140bb2b50 subsys=particles
 extern "C" DECOMP_NOINLINE void RegisterScriptDamageInfoType_140BB2B50()
 {
-    if (g_SqTypeInited_14A30B7E8)
+    if (g_SqTypeInited_16A30B7E8)
         return;
 
-    g_SqTypeInited_14A30B7E8 = 1;
+    g_SqTypeInited_16A30B7E8 = 1;
     const char* cls = "CScriptDamageInfo";
     g_ScriptDamageInfoDesc_142348D70.doc = "Damage info";
     g_ScriptDamageInfoDesc_142348D70.name = cls;
     g_ScriptDamageInfoDesc_142348D70.clsName = cls;
     g_ScriptDamageInfoDesc_142348D70.field18 = 0;
-    g_ScriptDamageInfoDesc_142348D70.field68 = 0;
+    g_ScriptDamageInfoDesc_142348D70.field70 = 0;
 
     u64 h = 0;
     for (const char* p = cls; *p != '\0'; ++p)
@@ -163,7 +163,7 @@ struct DeathPkgEntry
 static_assert(sizeof(DeathPkgEntry) == 0x18, "DeathPkgEntry size");
 
 extern "C" u8 g_ScriptDamageInfoType_142348D70;
-extern "C" DeathPkgEntry* g_DeathPkgTable_142391248;
+extern "C" DeathPkgEntry* g_DeathPkgTable_142391238;
 
 extern "C" ScriptDamageInfoHandle* SqGetUserData_141056980(void* vm, void* obj, void* typeTag);
 extern "C" void SqThrowError_1408DDB70(const char* fmt, ...);
@@ -197,7 +197,7 @@ extern "C" DECOMP_NOINLINE u8 ScriptDamageInfo_GetDeathPkgFlag_140BB32D0(void* o
         u16 id = info->deathPackage;
         if (id != GetInvalidDeathPkg_140C73030())
         {
-            const char* p = g_DeathPkgTable_142391248[id].data;
+            const char* p = g_DeathPkgTable_142391238[id].data;
             if (p)
                 return static_cast<u8>(p[0x26D]);
         }
@@ -320,7 +320,7 @@ static FORCEINLINE IMemAlloc_PD3* CreateGlobalMemAlloc()
 }
 extern "C" void operator_delete_14117fcf0(void* p, size_t sz);
 extern "C" void GameSystem_Unregister_140bbf470(void* self);
-extern "C" void* g_vt_IGameSystemPerFrame_1414d92d0;
+extern "C" void* g_vt_IGameSystemPerFrame_1414D92F8;
 extern "C" void* g_vt_GameSystemDerived_1414da7e0;
 extern "C" void* g_vt_MotionCtrl_14159c5f0;
 extern "C" void* g_vt_MotionCtrlBase_1414be250;
@@ -342,7 +342,7 @@ extern "C" DECOMP_NOINLINE void* CGameTimescale_ScalarDtor(void** self, u32 flag
 {
     *self = &g_vt_GameSystemDerived_1414da7e0;
     GameSystem_Unregister_140bbf470(self);
-    *self = &g_vt_IGameSystemPerFrame_1414d92d0;
+    *self = &g_vt_IGameSystemPerFrame_1414D92F8;
     GameSystem_Unregister_140bbf470(self);
     if (flags & 1)
         operator_delete_14117fcf0(self, 0x38);
@@ -355,7 +355,7 @@ extern "C" DECOMP_NOINLINE void* CAutoGameSystemPerFrame_ScalarDtor(void** self,
 {
     *self = &g_vt_GameSystemDerived_1414da7e0;
     GameSystem_Unregister_140bbf470(self);
-    *self = &g_vt_IGameSystemPerFrame_1414d92d0;
+    *self = &g_vt_IGameSystemPerFrame_1414D92F8;
     GameSystem_Unregister_140bbf470(self);
     if (flags & 1)
         operator_delete_14117fcf0(self, 0x18);
@@ -368,7 +368,7 @@ extern "C" DECOMP_NOINLINE void* IGameSystemPerFrame_ScalarDtor(void** self, u32
 {
     *self = &g_vt_GameSystemDerived_1414da7e0;
     GameSystem_Unregister_140bbf470(self);
-    *self = &g_vt_IGameSystemPerFrame_1414d92d0;
+    *self = &g_vt_IGameSystemPerFrame_1414D92F8;
     GameSystem_Unregister_140bbf470(self);
     if (flags & 1)
         operator_delete_14117fcf0(self, 0x08);

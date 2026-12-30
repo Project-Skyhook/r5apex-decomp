@@ -1009,9 +1009,9 @@ extern u8** g_TexPool_167200588;
 
 // 0x140430ea0
 extern volatile long g_SlotFlags_167214fe0[];
-extern u8 g_SlotWarned_1696cc57b;
-extern void (__fastcall* g_Sleep_141296ee0)(u32 ms);
-extern void (__fastcall* g_SwitchThread_1412969f8)(u32 ms);
+extern u8 g_TimerPeriodSet_1696CC5B9;
+extern u32 (__fastcall* g_TimeBeginPeriod_141296DE0)(u32 ms);
+extern void (__fastcall* g_Sleep_1412968F8)(u32 ms);
 
 // 0x1404134d0
 extern s16 g_TexBaseH2_141322fa8;
@@ -1116,12 +1116,12 @@ extern "C" DECOMP_NOINLINE s32 __fastcall sub_140430ea0()
                     return i;
             }
         }
-        if (!g_SlotWarned_1696cc57b)
+        if (!g_TimerPeriodSet_1696CC5B9)
         {
-            g_SlotWarned_1696cc57b = 1;
-            g_Sleep_141296ee0(1);
+            g_TimerPeriodSet_1696CC5B9 = 1;
+            g_TimeBeginPeriod_141296DE0(1);
         }
-        g_SwitchThread_1412969f8(0);
+        g_Sleep_1412968F8(0);
     }
 }
 
@@ -1313,6 +1313,7 @@ struct CopyDstJ
 extern "C"
 {
 extern ShaderApiObjJ* g_pShaderAPI_14d3f7f10;
+extern ShaderApiObjJ* g_pViewDevice_14D3F7F08;
 extern MemAllocObjJ* g_pMemAlloc_14d40b538;
 extern MemAllocObjJ* __fastcall CreateGlobalMemAlloc_140462930();
 extern void (__fastcall* g_EnterCS_141296960)(void*);
@@ -1395,7 +1396,7 @@ extern s32 __fastcall EncodeUtf8_14115f830(char* dst, u16 ch, void* mb, void* ct
 extern s32 __fastcall DecodeUtf8_1411593a8(u16* out, const char* src, size_t len, void* mb, void* ctx);
 
 // 0x140436340
-extern char g_ExeDir_16e184820[];
+extern char g_ExeDir_16A184820[];
 extern u32 (__fastcall* g_GetModuleFileNameA_1412968f0)(void* mod, char* buf, u32 size);
 extern void __fastcall NormalizeExeDir_140436280();
 }
@@ -1453,7 +1454,7 @@ extern "C" DECOMP_NOINLINE void __fastcall sub_1403cd5c0(CopyDstJ* dst, const Co
 // @decomp va=0x140436340 symbol=sub_140436340 status=cleaned name=GetExecutableDir subsys=rendering
 extern "C" DECOMP_NOINLINE char* __fastcall sub_140436340()
 {
-    if (!g_ExeDir_16e184820[0])
+    if (!g_ExeDir_16A184820[0])
     {
         char buf[0x400];
         g_GetModuleFileNameA_1412968f0(nullptr, buf, 0x400);
@@ -1465,11 +1466,11 @@ extern "C" DECOMP_NOINLINE char* __fastcall sub_140436340()
                 end = p + 1;
         }
         size_t len = static_cast<size_t>(end - buf);
-        std::memcpy(g_ExeDir_16e184820, buf, len);
-        g_ExeDir_16e184820[len] = '\0';
+        std::memcpy(g_ExeDir_16A184820, buf, len);
+        g_ExeDir_16A184820[len] = '\0';
         NormalizeExeDir_140436280();
     }
-    return g_ExeDir_16e184820;
+    return g_ExeDir_16A184820;
 }
 
 // Creates a raw R32_TYPELESS/FLOAT SRV (view dim 1) if the buffer has bind flag 0x20.
@@ -1487,7 +1488,7 @@ extern "C" DECOMP_NOINLINE void __fastcall sub_140407f00(ComObjJ* buf, void* out
         view[2] = 0;
         view[3] = desc[0] >> 2;
         view[4] = 1;
-        g_pShaderAPI_14d3f7f10->vtbl->CreateView40(g_pShaderAPI_14d3f7f10, buf, view, outView);
+        g_pViewDevice_14D3F7F08->vtbl->CreateView40(g_pViewDevice_14D3F7F08, buf, view, outView);
     }
 }
 
@@ -1506,7 +1507,7 @@ extern "C" DECOMP_NOINLINE void __fastcall sub_140407f90(ComObjJ* buf, void* out
         view[2] = 0;
         view[3] = desc[0] >> 2;
         view[4] = 1;
-        g_pShaderAPI_14d3f7f10->vtbl->CreateView38(g_pShaderAPI_14d3f7f10, buf, view, outView);
+        g_pViewDevice_14D3F7F08->vtbl->CreateView38(g_pViewDevice_14D3F7F08, buf, view, outView);
     }
 }
 } // namespace detail_fresh_j

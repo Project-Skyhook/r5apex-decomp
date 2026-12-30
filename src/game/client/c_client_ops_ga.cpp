@@ -81,7 +81,7 @@ extern "C" void Proxy_140744890();
 extern "C" void Proxy_1405A8010();
 extern "C" const char* g_ElemNames_141315840[];
 extern "C" RecvTable g_RecvTable_14232DF40;
-extern "C" RecvTable g_RecvTable_14232CFC0;
+extern "C" RecvTable g_RecvTable_14232D9C0;
 extern "C" RecvTable g_RecvTable_14232A210;
 extern "C" s32 g_ClassSize_14232A6CC;
 } // namespace RecvStatusEffectPlugin
@@ -95,7 +95,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_StatusEffectPlugin() {
         RecvProp("should_never_see_this"),
         RecvProp(RecvProp::TInt(), "m_hOwnerEntity", 0x43c, Proxy_140744890),
         RecvProp::MakeArr("m_statusEffectsTimedPluginNV", 0xa00, 29, RecvProp(RecvProp::TDT(), "m_statusEffectsTimedPluginNV", &g_RecvTable_14232DF40, Proxy_1405A8010), Proxy_1405A8010, g_ElemNames_141315840),
-        RecvProp::MakeArr("m_statusEffectsEndlessPluginNV", 0xa18, 31, RecvProp(RecvProp::TDT(), "m_statusEffectsEndlessPluginNV", &g_RecvTable_14232CFC0, Proxy_1405A8010), Proxy_1405A8010, g_ElemNames_141315840),
+        RecvProp::MakeArr("m_statusEffectsEndlessPluginNV", 0xa18, 31, RecvProp(RecvProp::TDT(), "m_statusEffectsEndlessPluginNV", &g_RecvTable_14232D9C0, Proxy_1405A8010), Proxy_1405A8010, g_ElemNames_141315840),
     };
     InitRecvTable_1405A7AA0(&g_RecvTable_14232A210, props + 1, 3, "DT_StatusEffectPlugin");
     return 1;

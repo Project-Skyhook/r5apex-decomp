@@ -39,9 +39,9 @@ using namespace SpawnAssets;
 extern "C" DECOMP_NOINLINE Vector* ReadSpawnVector_140E162E0(SpawnPoint* self, Vector* result)
 {
     Asset* asset = Lookup(self->methods->GetAsset(self));
-    u8* data = asset->data + vector_142388368;
+    u8* data = asset->data + section_142387CAC;
 
-    u8* value = data + section_142387CAC;
+    u8* value = data + vector_142388368;
     auto xy = _mm_load_sd(reinterpret_cast<const double*>(value));
     u32 z;
     memcpy(&z, value + 8, 4);

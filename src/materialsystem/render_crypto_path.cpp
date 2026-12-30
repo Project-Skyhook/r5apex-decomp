@@ -265,7 +265,7 @@ struct IceKey
     IceSubkey* keys;
 };
 
-extern "C" u32 g_IceSBox_167210bf0[4][1024];
+extern "C" u32 g_IceSBox_167210BC0[4][1024];
 
 } // namespace RenderIceDecrypt
 using namespace RenderIceDecrypt;
@@ -279,10 +279,10 @@ static FORCEINLINE u32 IceRoundF(u32 p, const IceSubkey* sk)
     al ^= tl;
     al ^= sk->k[0];
     ar ^= sk->k[1];
-    return g_IceSBox_167210bf0[0][al >> 10]
-         | g_IceSBox_167210bf0[1][al & 0x3FFu]
-         | g_IceSBox_167210bf0[2][ar >> 10]
-         | g_IceSBox_167210bf0[3][ar & 0x3FFu];
+    return g_IceSBox_167210BC0[0][al >> 10]
+         | g_IceSBox_167210BC0[1][al & 0x3FFu]
+         | g_IceSBox_167210BC0[2][ar >> 10]
+         | g_IceSBox_167210BC0[3][ar & 0x3FFu];
 }
 
 // Decrypts a single 64-bit block using the ICE Feistel cipher in reverse round order.

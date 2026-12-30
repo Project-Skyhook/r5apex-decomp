@@ -154,8 +154,8 @@ struct RecvProp
         m_pVarName = name;
         m_RecvType = type;
         m_nBits = bits;
-        m_pDataTable = table;
         m_DataTableProxyFn = dtProxy;
+        m_pDataTable = table;
     }
 };
 

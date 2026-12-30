@@ -303,16 +303,16 @@ struct ElemList
     s32 m_nCount;        // +0x18
 };
 
-extern "C" ElemList g_ElemList_1647B4FA8;
+extern "C" ElemList g_ElemList_1647B4FB8;
 extern "C" void VideoElem_Call_140751680(ElemObj*, bool);
 extern "C" void VideoElem_Format_140752100(void*, char*);
-extern "C" u8 g_bVideoLoop_1414152CD;
-extern "C" u8 g_bVideoFlag_14B37D938;
-extern "C" f32 g_flVideoSleep_14B37D93C;
-extern "C" u64 g_pVideoCheck_141740D20;
-extern "C" s32 g_nVideoTick_141717B8C;
-extern "C" void* g_pObj_14140B348;
-extern "C" void* g_pObj_14140B300;
+extern "C" u8 g_bVideoLoop_14D4152BD;
+extern "C" u8 g_bVideoFlag_14B37D968;
+extern "C" f32 g_flVideoSleep_14B37D96C;
+extern "C" u64 g_pVideoCheck_141740D50;
+extern "C" s32 g_nVideoTick_141717BBC;
+extern "C" void* g_pObj_14D40B378;
+extern "C" void* g_pObj_14D40B330;
 extern "C" void* g_pObj_14140B348_2;
 extern "C" void* g_pObj_14140B358;
 extern "C" void* g_pObj_141414FE0;
@@ -327,7 +327,7 @@ extern "C" void VideoCall_141055BF0(void*, void*, void*, void*, void*, void*);
 extern "C" void VideoFn_14020BE30();
 extern "C" void VideoFn_1402FE5F0();
 extern "C" void VideoFn_140229A90();
-extern "C" void (*g_pfnSleep_14B2968C8)(u32);
+extern "C" void (*g_pfnSleep_1412968F8)(u32);
 
 struct GlobalVars
 {
@@ -372,9 +372,9 @@ extern "C" {
 DECOMP_NOINLINE void VideoElemList_Deactivate(s32 team)
 {
     typedef void (*Fn)(ElemObj*, bool);
-    for (s32 i = g_ElemList_1647B4FA8.m_nCount - 1; i >= 0; --i)
+    for (s32 i = g_ElemList_1647B4FB8.m_nCount - 1; i >= 0; --i)
     {
-        ElemObj* p = g_ElemList_1647B4FA8.m_pMemory[i];
+        ElemObj* p = g_ElemList_1647B4FB8.m_pMemory[i];
         if (!p)
             continue;
         if (p->m_iTeam == team || p->m_iTeam == 0 || team == 0)
@@ -386,9 +386,9 @@ DECOMP_NOINLINE void VideoElemList_Deactivate(s32 team)
 DECOMP_NOINLINE void VideoElemList_Activate(s32 team)
 {
     typedef void (*Fn)(ElemObj*, bool);
-    for (s32 i = g_ElemList_1647B4FA8.m_nCount - 1; i >= 0; --i)
+    for (s32 i = g_ElemList_1647B4FB8.m_nCount - 1; i >= 0; --i)
     {
-        ElemObj* p = g_ElemList_1647B4FA8.m_pMemory[i];
+        ElemObj* p = g_ElemList_1647B4FB8.m_pMemory[i];
         if (!p)
             continue;
         if (p->m_iTeam == team || p->m_iTeam == 0 || team == 0)
@@ -400,9 +400,9 @@ DECOMP_NOINLINE void VideoElemList_Activate(s32 team)
 DECOMP_NOINLINE bool VideoElemList_AnyActive()
 {
     typedef bool (*Fn)(ElemObj*);
-    for (s32 i = 0; i < g_ElemList_1647B4FA8.m_nCount; ++i)
+    for (s32 i = 0; i < g_ElemList_1647B4FB8.m_nCount; ++i)
     {
-        ElemObj* p = g_ElemList_1647B4FA8.m_pMemory[i];
+        ElemObj* p = g_ElemList_1647B4FB8.m_pMemory[i];
         if (p && reinterpret_cast<Fn>(p->vtbl[0x138 / 8])(p))
             return true;
     }
@@ -412,9 +412,9 @@ DECOMP_NOINLINE bool VideoElemList_AnyActive()
 // @decomp va=0x1407504e0 symbol=VideoElemList_Invoke status=cleaned name=VideoElemList::Invoke subsys=client_entities
 DECOMP_NOINLINE void VideoElemList_Invoke(s32 team)
 {
-    for (s32 i = g_ElemList_1647B4FA8.m_nCount - 1; i >= 0; --i)
+    for (s32 i = g_ElemList_1647B4FB8.m_nCount - 1; i >= 0; --i)
     {
-        ElemObj* p = g_ElemList_1647B4FA8.m_pMemory[i];
+        ElemObj* p = g_ElemList_1647B4FB8.m_pMemory[i];
         if (!p)
             continue;
         if (p->m_iTeam == team || p->m_iTeam == 0 || team == 0)
@@ -427,9 +427,9 @@ DECOMP_NOINLINE bool VideoElemList_FindByPath(void* ctx)
 {
     char path[260];
     VideoElem_Format_140752100(ctx, path);
-    for (s32 i = 0; i < g_ElemList_1647B4FA8.m_nCount; ++i)
+    for (s32 i = 0; i < g_ElemList_1647B4FB8.m_nCount; ++i)
     {
-        u8* p = reinterpret_cast<u8*>(g_ElemList_1647B4FA8.m_pMemory[i]);
+        u8* p = reinterpret_cast<u8*>(g_ElemList_1647B4FB8.m_pMemory[i]);
         if (!p)
             continue;
         if (*reinterpret_cast<u16*>(p + 0x2d4) == 0xffff)
@@ -464,24 +464,24 @@ DECOMP_NOINLINE u32 VideoThreadProc(void*)
 {
     typedef void (*FnF)(void*, f32);
     typedef void (*FnV)(void*);
-    if (g_bVideoLoop_1414152CD)
+    if (g_bVideoLoop_14D4152BD)
     {
         do
         {
-            reinterpret_cast<FnF>((*reinterpret_cast<void***>(g_pObj_14140B348))[0x220 / 8])(g_pObj_14140B348, g_flVideoSleep_14B37D93C);
-            if (g_pVideoCheck_141740D20)
+            reinterpret_cast<FnF>((*reinterpret_cast<void***>(g_pObj_14D40B378))[0x220 / 8])(g_pObj_14D40B378, g_flVideoSleep_14B37D96C);
+            if (g_pVideoCheck_141740D50)
             {
-                ++g_nVideoTick_141717B8C;
-                if (g_bVideoFlag_14B37D938)
+                ++g_nVideoTick_141717BBC;
+                if (g_bVideoFlag_14B37D968)
                     VideoFn_14020BE30();
             }
-            reinterpret_cast<FnV>((*reinterpret_cast<void***>(g_pObj_14140B300))[0x40 / 8])(g_pObj_14140B300);
+            reinterpret_cast<FnV>((*reinterpret_cast<void***>(g_pObj_14D40B330))[0x40 / 8])(g_pObj_14D40B330);
             VideoFn_1402FE5F0();
             reinterpret_cast<FnV>((*reinterpret_cast<void***>(g_pObj_14140B348_2))[0x258 / 8])(g_pObj_14140B348_2);
             VideoFn_140229A90();
             reinterpret_cast<FnV>((*reinterpret_cast<void***>(g_pObj_14140B348_2))[0x228 / 8])(g_pObj_14140B348_2);
-            g_pfnSleep_14B2968C8(16);
-        } while (g_bVideoLoop_1414152CD);
+            g_pfnSleep_1412968F8(16);
+        } while (g_bVideoLoop_14D4152BD);
     }
     return 0;
 }

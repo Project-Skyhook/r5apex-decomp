@@ -377,7 +377,7 @@ struct RandomStream
 extern "C" {
 extern EntEntry       g_Entities_14241f1a8[];
 extern Globals*       g_pGlobals_14d4ec368;
-extern EventSettings* g_Settings_1417bf038;
+extern EventSettings* g_Settings_1427BF078;
 extern RandomStream   g_Random_14241d000;
 extern Vec3           g_InvalidPt_141f06de0;
 
@@ -484,7 +484,7 @@ extern "C" DECOMP_NOINLINE s32 sub_140edc4a0(ReactNPC* self)
             }
             const s32 event = 5;
             sub_140edd150(self, event, event);
-            sub_140ca4660(self->group, event, g_Settings_1417bf038->duration);
+            sub_140ca4660(self->group, event, g_Settings_1427BF078->duration);
         }
         return 97;
     }

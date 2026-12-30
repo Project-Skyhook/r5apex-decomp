@@ -409,25 +409,24 @@ extern "C" DECOMP_NOINLINE void CMaterialSubRect__vfunc_102(CMatSubRectProxy* se
 // Additional Verified Helpers
 // ============================================================================
 
-extern "C" uint32 g_val_140380080;
-extern "C" uint32 g_val_1403bd300;
-extern "C" uint32 g_val_1403bd590;
-extern "C" uint32 g_val_1403bd5a0;
-extern "C" uint64 g_set_140380220;
-extern "C" uint64 g_val_1403bedc0;
-extern "C" uint8 g_ptr_1403842b0[16];
-extern "C" uint8 g_ptr_14039e480[16];
-extern "C" uint8 g_ptr_1403b3710[16];
-extern "C" uint8 g_ptr_1403b4860[16];
-extern "C" uint8 g_ptr_1403ba780[16];
-extern "C" uint8 g_ptr_1403bd740[16];
-extern "C" uint8 g_set_14037ff80;
-extern "C" uint8 g_set_14037ff90;
-extern "C" uint8 g_set_140380230;
-extern "C" uint8 g_set_1403aaf40;
-extern "C" uint8 g_set_1403bca10;
-extern "C" uint8 g_val_1403bca20;
-extern "C" uint8 g_val_1403bd540;
+extern "C" uint32 g_val_14171A9B0;
+extern "C" uint32 g_val_163F0F324;
+extern "C" uint32 g_val_163F0F320;
+extern "C" uint32 g_val_163F0F328;
+extern "C" uint64 g_set_167170C88;
+extern "C" uint64 g_val_1671FC8B8;
+extern "C" uint8 g_ptr_1635A3FC0[16];
+extern "C" uint8 g_ptr_14171A9B8[16];
+extern "C" uint8 g_ptr_1696A9F60[16];
+extern "C" uint8 g_ptr_1635A6390[16];
+extern "C" uint8 g_ptr_1635A6508[16];
+extern "C" uint8 g_ptr_14C1DB068[16];
+extern "C" uint8 g_set_1671061C6;
+extern "C" uint8 g_set_14C198A9A;
+extern "C" uint8 g_set_14C19A625;
+extern "C" uint8 g_set_141718B1A;
+extern "C" uint8 g_val_141718B1A;
+extern "C" uint8 g_val_14D3F143C;
 extern "C" void fn_tgt_140399E10();
 extern "C" void fn_tgt_140384330();
 extern "C" void fn_tgt_140385980();
@@ -459,21 +458,21 @@ extern "C" void fn_tgt_1403B3720();
 extern "C" void fn_tgt_1403B20E0(uint8*);
 
 // @decomp va=0x14037ff80 symbol=CBaseFileSystem__vfunc_78_14037ff80 status=cleaned name=CBaseFileSystem::vfunc_78 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void CBaseFileSystem__vfunc_78_14037ff80() { g_set_14037ff80 = (uint8)0x1ULL; }
+extern "C" DECOMP_NOINLINE void CBaseFileSystem__vfunc_78_14037ff80() { g_set_1671061C6 = (uint8)0x1ULL; }
 // @decomp va=0x14037ff90 symbol=CBaseFileSystem__vfunc_79_14037ff90 status=cleaned name=CBaseFileSystem::vfunc_79 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void CBaseFileSystem__vfunc_79_14037ff90() { g_set_14037ff90 = (uint8)0x2ULL; }
+extern "C" DECOMP_NOINLINE void CBaseFileSystem__vfunc_79_14037ff90() { g_set_1671061C6 = (uint8)0x2ULL; }
 // @decomp va=0x140380070 symbol=CBaseFileSystem__vfunc_87_140380070 status=cleaned name=CBaseFileSystem::vfunc_87 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CBaseFileSystem__vfunc_87_140380070() { fn_tgt_140399E10(); }
 // @decomp va=0x140380080 symbol=CBaseFileSystem__vfunc_100_140380080 status=cleaned name=CBaseFileSystem::vfunc_100 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE uint32 CBaseFileSystem__vfunc_100_140380080() { return g_val_140380080; }
+extern "C" DECOMP_NOINLINE uint32 CBaseFileSystem__vfunc_100_140380080() { return g_val_14171A9B0; }
 // @decomp va=0x140380220 symbol=CBaseFileSystem__vfunc_86_140380220 status=cleaned name=CBaseFileSystem::vfunc_86 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void CBaseFileSystem__vfunc_86_140380220(void* self, uint64 v) { g_set_140380220 = v; }
+extern "C" DECOMP_NOINLINE void CBaseFileSystem__vfunc_86_140380220(void* self, uint64 v) { g_set_167170C88 = v; }
 // @decomp va=0x140380230 symbol=CBaseFileSystem__vfunc_84_140380230 status=cleaned name=CBaseFileSystem::vfunc_84 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void CBaseFileSystem__vfunc_84_140380230(void* self, uint8 v) { g_set_140380230 = v; }
+extern "C" DECOMP_NOINLINE void CBaseFileSystem__vfunc_84_140380230(void* self, uint8 v) { g_set_14C198A9A = v; }
 // @decomp va=0x140381980 symbol=CZipPackFile__vfunc_10_140381980 status=cleaned name=CZipPackFile::vfunc_10 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE uint32 CZipPackFile__vfunc_10_140381980(const uint8* self) { return *reinterpret_cast<const uint32*>(self + 0x144); }
 // @decomp va=0x1403842b0 symbol=CBaseFileSystem__vfunc_97_1403842b0 status=cleaned name=CBaseFileSystem::vfunc_97 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* CBaseFileSystem__vfunc_97_1403842b0() { return g_ptr_1403842b0; }
+extern "C" DECOMP_NOINLINE void* CBaseFileSystem__vfunc_97_1403842b0() { return g_ptr_1635A3FC0; }
 // @decomp va=0x140384790 symbol=CBaseFileSystem__vfunc_12_140384790 status=cleaned name=CBaseFileSystem::vfunc_12 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CBaseFileSystem__vfunc_12_140384790() { fn_tgt_140384330(); }
 // @decomp va=0x140387a90 symbol=CBaseFileSystem__vfunc_60_140387a90 status=cleaned name=CBaseFileSystem::vfunc_60 subsys=files_and_rpak
@@ -497,7 +496,7 @@ extern "C" DECOMP_NOINLINE uint16 ImeTextStore__vfunc_2_14039c630(const uint8* s
 // @decomp va=0x14039cfa0 symbol=ImeTextStore__vfunc_8_14039cfa0 status=cleaned name=ImeTextStore::vfunc_8 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE uint32 ImeTextStore__vfunc_8_14039cfa0() { return 0x80004001u; }
 // @decomp va=0x14039e480 symbol=CInputStackSystem__vfunc_6_14039e480 status=cleaned name=CInputStackSystem::vfunc_6 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* CInputStackSystem__vfunc_6_14039e480() { return g_ptr_14039e480; }
+extern "C" DECOMP_NOINLINE void* CInputStackSystem__vfunc_6_14039e480() { return g_ptr_14171A9B8; }
 // @decomp va=0x14039f100 symbol=CInputSystem__vfunc_10_14039f100 status=cleaned name=CInputSystem::vfunc_10 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CInputSystem__vfunc_10_14039f100(uint8* self, uint8 v) { *reinterpret_cast<uint8*>(self + 0x18) = v; }
 // @decomp va=0x14039f110 symbol=CInputSystem__vfunc_11_14039f110 status=cleaned name=CInputSystem::vfunc_11 subsys=files_and_rpak
@@ -517,7 +516,7 @@ extern "C" DECOMP_NOINLINE void CLocalize__vfunc_31_1403a3dc0(uint8* self, uint6
 // @decomp va=0x1403a6140 symbol=shared_vfunc_3a6140_1403a6140 status=cleaned name=GetU32Field_0xD8 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE uint32 shared_vfunc_3a6140_1403a6140(const uint8* self) { return *reinterpret_cast<const uint32*>(self + 0xD8); }
 // @decomp va=0x1403aaf40 symbol=sub_1403aaf40_1403aaf40 status=cleaned name=CMaterial::SetGlobalFlag subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void sub_1403aaf40_1403aaf40(uint8 v) { g_set_1403aaf40 = v; }
+extern "C" DECOMP_NOINLINE void sub_1403aaf40_1403aaf40(uint8 v) { g_set_14C19A625 = v; }
 // @decomp va=0x1403ab470 symbol=CMaterial__vfunc_83_1403ab470 status=cleaned name=CMaterial::vfunc_83 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterial__vfunc_83_1403ab470() { fn_tgt_1403AB3C0(); }
 // @decomp va=0x1403ab4d0 symbol=CMaterial__vfunc_150_1403ab4d0 status=cleaned name=CMaterial::vfunc_150 subsys=files_and_rpak
@@ -529,7 +528,7 @@ extern "C" DECOMP_NOINLINE void CMaterial__vfunc_133_1403ae040(uint8* self, uint
 // @decomp va=0x1403ae050 symbol=CMaterial__vfunc_16_1403ae050 status=cleaned name=CMaterial::vfunc_16 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE uint16 CMaterial__vfunc_16_1403ae050(const uint8* self) { return *reinterpret_cast<const uint16*>(self + 0x24); }
 // @decomp va=0x1403b3710 symbol=CShaderGlue__vfunc_2_1403b3710 status=cleaned name=CShaderGlue::vfunc_2 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* CShaderGlue__vfunc_2_1403b3710() { return g_ptr_1403b3710; }
+extern "C" DECOMP_NOINLINE void* CShaderGlue__vfunc_2_1403b3710() { return g_ptr_1696A9F60; }
 // @decomp va=0x1403b4190 symbol=CMaterialGlue__vfunc_1_1403b4190 status=cleaned name=CMaterialGlue::vfunc_1 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE uint8 CMaterialGlue__vfunc_1_1403b4190(const uint8* self) { return *reinterpret_cast<const uint8*>(self + 0xF2); }
 // @decomp va=0x1403b4230 symbol=CMaterialGlue__vfunc_5_1403b4230 status=cleaned name=CMaterialGlue::vfunc_5 subsys=files_and_rpak
@@ -543,7 +542,7 @@ extern "C" DECOMP_NOINLINE uint64 CMaterialGlue__vfunc_8_1403b4260(const uint8* 
 // @decomp va=0x1403b4660 symbol=CMaterialGlue__vfunc_90_1403b4660 status=cleaned name=CMaterialGlue::vfunc_90 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE const char* CMaterialGlue__vfunc_90_1403b4660() { return "Uber"; }
 // @decomp va=0x1403b4860 symbol=CMaterialGlue__vfunc_114_1403b4860 status=cleaned name=CMaterialGlue::vfunc_114 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* CMaterialGlue__vfunc_114_1403b4860() { return g_ptr_1403b4860; }
+extern "C" DECOMP_NOINLINE void* CMaterialGlue__vfunc_114_1403b4860() { return g_ptr_1635A6390; }
 // @decomp va=0x1403b4870 symbol=CMaterialGlue__vfunc_138_1403b4870 status=cleaned name=CMaterialGlue::vfunc_138 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE uint64 CMaterialGlue__vfunc_138_1403b4870(const uint8* self) { return *reinterpret_cast<const uint64*>(self + 0x58); }
 // @decomp va=0x1403b51a0 symbol=sub_1403b51a0_1403b51a0 status=cleaned name=CMaterialSubRect::ForwardThunk subsys=files_and_rpak
@@ -573,27 +572,27 @@ extern "C" DECOMP_NOINLINE uint32 CMaterialSystem__vfunc_144_1403ba4f0(const uin
 // @decomp va=0x1403ba560 symbol=CMaterialSystem__vfunc_182_1403ba560 status=cleaned name=CMaterialSystem::vfunc_182 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE uint64 CMaterialSystem__vfunc_182_1403ba560(const uint8* self) { return *reinterpret_cast<const uint64*>(self + 0x788); }
 // @decomp va=0x1403ba780 symbol=CMaterialSystem__vfunc_29_1403ba780 status=cleaned name=CMaterialSystem::vfunc_29 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* CMaterialSystem__vfunc_29_1403ba780() { return g_ptr_1403ba780; }
+extern "C" DECOMP_NOINLINE void* CMaterialSystem__vfunc_29_1403ba780() { return g_ptr_1635A6508; }
 // @decomp va=0x1403bca10 symbol=CMaterialSystem__vfunc_11_1403bca10 status=cleaned name=CMaterialSystem::vfunc_11 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void CMaterialSystem__vfunc_11_1403bca10(void* self, uint8 v) { g_set_1403bca10 = v; }
+extern "C" DECOMP_NOINLINE void CMaterialSystem__vfunc_11_1403bca10(void* self, uint8 v) { g_set_141718B1A = v; }
 // @decomp va=0x1403bca20 symbol=CMaterialSystem__vfunc_12_1403bca20 status=cleaned name=CMaterialSystem::vfunc_12 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE uint8 CMaterialSystem__vfunc_12_1403bca20() { return g_val_1403bca20; }
+extern "C" DECOMP_NOINLINE uint8 CMaterialSystem__vfunc_12_1403bca20() { return g_val_141718B1A; }
 // @decomp va=0x1403bcee0 symbol=CMaterialSystem__vfunc_17_1403bcee0 status=cleaned name=CMaterialSystem::vfunc_17 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void CMaterialSystem__vfunc_17_1403bcee0(uint8* self) { *reinterpret_cast<uint64*>(self + 0x918) = (uint64)0x0ULL; }
 // @decomp va=0x1403bd300 symbol=CMaterialSystem__vfunc_34_1403bd300 status=cleaned name=CMaterialSystem::vfunc_34 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE uint32 CMaterialSystem__vfunc_34_1403bd300() { return g_val_1403bd300; }
+extern "C" DECOMP_NOINLINE uint32 CMaterialSystem__vfunc_34_1403bd300() { return g_val_163F0F324; }
 // @decomp va=0x1403bd4e0 symbol=CMaterialSystem__vfunc_90_1403bd4e0 status=cleaned name=CMaterialSystem::vfunc_90 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE uint64 CMaterialSystem__vfunc_90_1403bd4e0(const uint8* self) { return *reinterpret_cast<const uint64*>(self + 0x918); }
 // @decomp va=0x1403bd540 symbol=CMaterialSystem__vfunc_143_1403bd540 status=cleaned name=CMaterialSystem::vfunc_143 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE uint8 CMaterialSystem__vfunc_143_1403bd540() { return g_val_1403bd540; }
+extern "C" DECOMP_NOINLINE uint8 CMaterialSystem__vfunc_143_1403bd540() { return g_val_14D3F143C; }
 // @decomp va=0x1403bd590 symbol=CMaterialSystem__vfunc_32_1403bd590 status=cleaned name=CMaterialSystem::vfunc_32 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE uint32 CMaterialSystem__vfunc_32_1403bd590() { return g_val_1403bd590; }
+extern "C" DECOMP_NOINLINE uint32 CMaterialSystem__vfunc_32_1403bd590() { return g_val_163F0F320; }
 // @decomp va=0x1403bd5a0 symbol=CMaterialSystem__vfunc_33_1403bd5a0 status=cleaned name=CMaterialSystem::vfunc_33 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE uint32 CMaterialSystem__vfunc_33_1403bd5a0() { return g_val_1403bd5a0; }
+extern "C" DECOMP_NOINLINE uint32 CMaterialSystem__vfunc_33_1403bd5a0() { return g_val_163F0F328; }
 // @decomp va=0x1403bd740 symbol=CMaterialSystem__vfunc_48_1403bd740 status=cleaned name=CMaterialSystem::vfunc_48 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* CMaterialSystem__vfunc_48_1403bd740() { return g_ptr_1403bd740; }
+extern "C" DECOMP_NOINLINE void* CMaterialSystem__vfunc_48_1403bd740() { return g_ptr_14C1DB068; }
 // @decomp va=0x1403bedc0 symbol=CMaterialSystem__vfunc_119_1403bedc0 status=cleaned name=CMaterialSystem::vfunc_119 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE uint64 CMaterialSystem__vfunc_119_1403bedc0() { return g_val_1403bedc0; }
+extern "C" DECOMP_NOINLINE uint64 CMaterialSystem__vfunc_119_1403bedc0() { return g_val_1671FC8B8; }
 
 // ============================================================================
 // Additional Verified Leaf Helpers, Bitfield Accessors & VCall Thunks

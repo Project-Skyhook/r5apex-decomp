@@ -106,7 +106,7 @@ struct FreefallTraceFilter
 };
 
 extern "C" bool Entity_ShouldIgnore_140BABC00(void* owner, CBaseEntity* ent);
-extern "C" bool ConeFilter_ShouldHitEntity_140C410C0(FreefallTraceFilter* self, CBaseEntity* ent, s32 mask);
+extern "C" bool ConeFilter_ShouldHitEntity_140C41580(FreefallTraceFilter* self, CBaseEntity* ent, s32 mask);
 } // namespace AgW4nPartFreefall
 
 using namespace AgW4nPartFreefall;
@@ -125,7 +125,7 @@ extern "C" DECOMP_NOINLINE bool FreefallTraceFilter_ShouldHitEntity_140BFF400(
     {
         _ReadWriteBarrier();
         if (!ent || Entity_ShouldIgnore_140BABC00(self->m_pOwner, ent))
-            return ConeFilter_ShouldHitEntity_140C410C0(self, ent, contentsMask);
+            return ConeFilter_ShouldHitEntity_140C41580(self, ent, contentsMask);
     }
     return false;
 }

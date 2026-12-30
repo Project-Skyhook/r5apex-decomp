@@ -234,13 +234,13 @@ extern "C"
     extern uint8_t g_DatamapRef_167215060[];
     extern MemAlloc* g_PickupMgr_14D4EC388;
     extern uint8_t g_PickupValid_1694FE770[];
-    extern MemAlloc* g_TurretPool_14D413E20;
+    extern MemAlloc* g_TurretPool_14D4EC360;
     extern uint32_t g_StringBase_142385CC8;
-    extern uint8_t g_bFlag_14D475397;
+    extern uint8_t g_bFlag_14D4E6F1B;
     extern MemAlloc* g_pMemAlloc_14D40B538;
     extern int32_t g_AlignTbl_14131FE48[];
     extern char g_EmptyStr_141324120[1];
-    extern Vec3 g_ProxyVec_167215068;
+    extern Vec3 g_ProxyVec_167215070;
 
     void Warning_1408DDB70(const char* fmt, ...);
     void Error_1408DDB70(const char* fmt, ...);
@@ -363,15 +363,15 @@ extern "C" DECOMP_NOINLINE void Server_DispatchName_140F93440(void* self, const 
 {
     const char* name = nullptr;
     if (arg->m_nameId > 0)
-        name = reinterpret_cast<const char* (*)(void*, int32_t)>(g_TurretPool_14D413E20->vtbl[0x20 / 8])(g_TurretPool_14D413E20, arg->m_nameId);
+        name = reinterpret_cast<const char* (*)(void*, int32_t)>(g_TurretPool_14D4EC360->vtbl[0x20 / 8])(g_TurretPool_14D4EC360, arg->m_nameId);
     if (!name || *name == '\0')
         name = *reinterpret_cast<const char* const*>(static_cast<uintptr_t>(g_StringBase_142385CC8) + arg->m_nameOff);
     if (name && *name != '\0')
     {
-        uint8_t prev = g_bFlag_14D475397;
-        g_bFlag_14D475397 = 1;
+        uint8_t prev = g_bFlag_14D4E6F1B;
+        g_bFlag_14D4E6F1B = 1;
         DispatchStr_140CFDCC0(name);
-        g_bFlag_14D475397 = prev;
+        g_bFlag_14D4E6F1B = prev;
     }
     DispatchEnd_140B61AB0(self, name);
 }
@@ -536,9 +536,9 @@ extern "C" DECOMP_NOINLINE void CPredictedFirstPersonProxy_vfunc_23_140F932C0(Pr
     Sub_140B72690(self->m_sub328, 0);
     Sub_140CFA4A0(self, 0, 0);
     Sub_140B59DB0(self, 0x10);
-    self->m_v11f4.x = g_ProxyVec_167215068.x;
-    self->m_v11f4.y = g_ProxyVec_167215068.y;
-    self->m_v11f4.z = g_ProxyVec_167215068.z;
+    self->m_v11f4.x = g_ProxyVec_167215070.x;
+    self->m_v11f4.y = g_ProxyVec_167215070.y;
+    self->m_v11f4.z = g_ProxyVec_167215070.z;
     int32_t* pVal = &self->m_val4c4;
     if (*pVal != 0)
     {

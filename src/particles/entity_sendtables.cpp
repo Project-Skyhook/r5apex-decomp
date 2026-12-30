@@ -980,11 +980,11 @@ extern "C" DECOMP_NOINLINE int SendInit_DT_InfoTargetGravity()
     table.name = "DT_InfoTargetGravity";
     table.precalc = nullptr;
     table.state = 0;
-    table.storage[0] = 0;
     table.storage[1] = 0;
+    table.storage[0] = 0;
     table.storage[2] = 0;
-    table.storage[3] = 0;
     table.storage[4] = 0;
+    table.storage[3] = 0;
     table.storage[5] = 0;
     props[1].owner = &table;
     props[2].owner = &table;

@@ -912,7 +912,8 @@ extern "C"
     extern u8                g_CursorActive_1422c75d9;
     extern ConVarInt*        g_CursorCvar_1422cce88;
     extern u8                g_CursorState_14d4108bc;
-    extern u8                g_CursorBlocked_14d4108fd;
+    extern u8                g_CursorDisabled_14D410873;
+    extern u8                g_CursorBlocked_14D4108BD;
     extern float             g_CursorTime_1422c7634;
     extern void*             g_CursorCtx_1422c7620;
     extern u8                g_CursorFlagA_1422c7638;
@@ -1372,7 +1373,7 @@ extern "C" DECOMP_NOINLINE s32 FindClientBySteamID_1405C20B0(void* /*self*/, u64
 // @decomp va=0x1405c18c0 symbol=ActivateCursorMode_1405C18C0 status=cleaned name=sub_1405c18c0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void ActivateCursorMode_1405C18C0()
 {
-    if (g_CursorActive_1422c75d9 || !g_CursorCvar_1422cce88->m_nValue || g_CursorState_14d4108bc || g_CursorBlocked_14d4108fd)
+    if (g_CursorActive_1422c75d9 || !g_CursorCvar_1422cce88->m_nValue || g_CursorDisabled_14D410873 || g_CursorBlocked_14D4108BD)
         return;
     g_CursorActive_1422c75d9 = 1;
     g_CursorTime_1422c7634 = static_cast<float>(g_Globals_14171f448->m_dblCurTime);

@@ -166,7 +166,7 @@ struct PackedHandle20
 };
 
 extern "C" u8 __ImageBase;
-extern "C" void ThunkTarget_1405CC6F0(u8* self, void* a, void* b);
+extern "C" void ThunkTarget_1405C66F0(u8* self, void* a, void* b);
 extern "C" void Player_NotifyTarget_14066CFF0(TargetPlayer* player);
 
 } // namespace AgW1cNoSSA
@@ -196,7 +196,7 @@ extern "C" DECOMP_NOINLINE void Shared_Vfunc_140715C30(u8* self, void* a, void* 
 {
     if (!(self - 0x10))
         self = nullptr;
-    ThunkTarget_1405CC6F0(self, a, b);
+    ThunkTarget_1405C66F0(self, a, b);
 }
 
 // @decomp va=0x1406787f0 symbol=Player_SetTargetFromPacked_1406787F0 status=cleaned name=sub_1406787f0 subsys=client_entities

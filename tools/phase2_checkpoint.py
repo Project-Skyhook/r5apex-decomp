@@ -73,6 +73,8 @@ def main():
     run("audit_relocs", "--compile", "--strict", "--json", str(audit))
     run("verify_match", "--quiet")
     run("check_data_refs", "--all-coff", "--imports-only")
+    run("check_data_refs", "--all-coff", "--local-labels-only")
+    run("check_data_refs", "--all-coff", "--resolved-only", "--report", str(OUT / "references.txt"))
     run("check_data_refs", "--all-ltcg")
     results = json.loads(Path("build/match_results.json").read_text())
     checked = json.loads(audit.read_text())

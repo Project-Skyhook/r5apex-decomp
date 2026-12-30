@@ -802,7 +802,7 @@ extern "C"
 {
     extern GlobalsFp* g_pGlobals_14171F448;
     extern ConVarFloat* g_pLightConVar_1422C83B8;
-    extern bool g_bGridDisabled_167A10873;
+    extern bool g_bGridDisabled_14D410873;
 
     float Angle_ModSource_14042FE50(float angle);
     void Warning_1408DDB70(const char* fmt, ...);
@@ -869,7 +869,7 @@ extern "C" DECOMP_NOINLINE void LightEnt_SetDistance_1406DE130(LightEnt* self, f
 // @decomp va=0x140930860 symbol=GridButtonListPanel_vfunc114_140930860 status=cleaned name=GridButtonListPanel::vfunc_114 subsys=client_entities
 extern "C" DECOMP_NOINLINE void GridButtonListPanel_vfunc114_140930860(GridButtonPanel* self, s32 code, s32 value)
 {
-    if (code != 3 || g_bGridDisabled_167A10873)
+    if (code != 3 || g_bGridDisabled_14D410873)
         return;
     float norm = ((static_cast<float>(value) - -32768.0f) * 2.0f) / 65535.0f - 1.0f;
     self->axis = norm;

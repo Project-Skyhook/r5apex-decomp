@@ -11,7 +11,7 @@ from unittest.mock import patch
 import verify_match as vm
 from auto_perm import store_orders
 from audit_relocs import _literal_bytes
-from check_data_refs import expected_address, reference_address
+from check_data_refs import expected_address, local_label_target, reference_address
 from extract_functions import confirmed_import_jumps
 from find_easy_unmatched import repeated_windows
 from find_emitted_matches import candidates
@@ -22,6 +22,17 @@ from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_switch_table_uses_function_local_destinations(self):
+        base = 0x140000000
+        va = base + 0x1200
+        entry = (0x1238).to_bytes(4, "little")
+        actual = reference_address(entry, base, va, 0, 3)
+        label = {"target": "$LN5", "local_offset": 0x38}
+        self.assertEqual(local_label_target(va, label), {actual})
+        self.assertNotIn(actual, local_label_target(va + 16, label))
+        self.assertNotIn(actual, local_label_target(va, dict(label, local_offset=0x40)))
+        self.assertFalse(local_label_target(va, dict(label, local_offset=None)))
+
     def test_checkpoint_reference_scope(self):
         other = self.path.with_name("linked.cpp")
         other.write_text("// @decomp-ltcg\n")

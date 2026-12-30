@@ -1219,14 +1219,16 @@ static DECOMP_FORCEINLINE void DeallocateStringBuffer(void* ptr, size_t bytes)
 // ---------------------------------------------------------------------------
 struct MapRenderBuffer
 {
+    u8 header[8];
     void* data;
-    u8 reserved[0x18];
+    u8 reserved[0x10];
 };
 
 struct MapVertexData
 {
+    u8 header[0x18];
     void* handle;
-    u8 reserved[0x28];
+    u8 reserved[0x10];
 };
 
 struct MapVertexStream
@@ -1279,11 +1281,12 @@ struct CMatRenderContextPtr
 };
 
 extern "C" IMaterialSystem* g_pMaterialSystem_14D40B378;
-extern "C" MapVertexData g_MapVertexData_14B37BD40;
-extern "C" MapRenderBuffer g_MapVertexBuffer_14B37BD68;
+extern "C" IMaterialSystem* g_pAllocatorSystem_14D40B390;
+extern "C" MapVertexData g_MapVertexData_14B37BD28;
+extern "C" MapRenderBuffer g_MapVertexBuffer_14B37BD60;
 extern "C" MapVertexStream g_MapVertexStreams_14B37BD80[4];
-extern "C" MapVertexData g_MapInstancedData_14B37C3A8;
-extern "C" MapVertexData g_MapOverlayData_14B37C4C8;
+extern "C" MapVertexData g_MapInstancedData_14B37C390;
+extern "C" MapVertexData g_MapOverlayData_14B37C4B0;
 extern "C" u32 g_MapBufferCount_14B37BF80;
 extern "C" MapBufferEntry* g_pMapBuffers_14B37BF88;
 extern "C" void* g_pMapBufferStorage_14B37BCB8;
@@ -1422,11 +1425,11 @@ extern "C" DECOMP_NOINLINE void EngineString_Reset(EngineString* dest)
 extern "C" DECOMP_NOINLINE void Map_ClearMaterialData()
 {
     CMatRenderContextPtr renderCtx(g_pMaterialSystem_14D40B378->methods->GetRenderContext(g_pMaterialSystem_14D40B378));
-    if (g_MapVertexBuffer_14B37BD68.data)
-        renderCtx.ctx->methods->ClearBuffer(renderCtx.ctx, &g_MapVertexBuffer_14B37BD68);
-    if (g_MapVertexData_14B37BD40.handle)
-        renderCtx.ctx->methods->ClearVertexData(renderCtx.ctx, &g_MapVertexData_14B37BD40);
-    const bool transient = g_pMaterialSystem_14D40B378->methods->GetTransientAllocator(g_pMaterialSystem_14D40B378, 0) != nullptr;
+    if (g_MapVertexBuffer_14B37BD60.data)
+        renderCtx.ctx->methods->ClearBuffer(renderCtx.ctx, &g_MapVertexBuffer_14B37BD60);
+    if (g_MapVertexData_14B37BD28.handle)
+        renderCtx.ctx->methods->ClearVertexData(renderCtx.ctx, &g_MapVertexData_14B37BD28);
+    const bool transient = g_pAllocatorSystem_14D40B390->methods->GetTransientAllocator(g_pAllocatorSystem_14D40B390, 0) != nullptr;
     for (u32 i = 0; i < 4; ++i)
     {
         if (g_MapVertexStreams_14B37BD80[i].handle)
@@ -1444,10 +1447,10 @@ extern "C" DECOMP_NOINLINE void Map_ClearMaterialData()
 extern "C" DECOMP_NOINLINE void Map_FreeMaterialData()
 {
     CMatRenderContextPtr renderCtx(g_pMaterialSystem_14D40B378->methods->GetRenderContext(g_pMaterialSystem_14D40B378));
-    if (g_MapInstancedData_14B37C3A8.handle)
-        renderCtx.ctx->methods->ClearVertexData(renderCtx.ctx, &g_MapInstancedData_14B37C3A8);
-    if (g_MapOverlayData_14B37C4C8.handle)
-        renderCtx.ctx->methods->ClearVertexData(renderCtx.ctx, &g_MapOverlayData_14B37C4C8);
+    if (g_MapInstancedData_14B37C390.handle)
+        renderCtx.ctx->methods->ClearVertexData(renderCtx.ctx, &g_MapInstancedData_14B37C390);
+    if (g_MapOverlayData_14B37C4B0.handle)
+        renderCtx.ctx->methods->ClearVertexData(renderCtx.ctx, &g_MapOverlayData_14B37C4B0);
     if (g_pMapBuffers_14B37BF88)
     {
         for (u32 i = 0; i < g_MapBufferCount_14B37BF80; ++i)

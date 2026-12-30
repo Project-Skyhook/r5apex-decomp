@@ -253,12 +253,12 @@ extern "C" DECOMP_NOINLINE bool CMaterialGlue_CheckFlag(MaterialGlueCheckObj* se
 {
     switch (flagType)
     {
-    case 0: return (self->m_nFlags88 >> 29) & 1;
-    case 1: return true;
-    case 2: return false;
-    case 3: return ((uint8)self->m_pAsset->m_nFlags >> 4) & 1;
-    case 4: return (self->m_pAsset->m_nFlags & 0xF00000000ULL) != 0;
-    case 5: return false;
+    case 0:
+    case 1: return (self->m_nFlags88 >> 29) & 1;
+    case 2: return true;
+    case 3: return false;
+    case 4: return ((uint8)self->m_pAsset->m_nFlags >> 4) & 1;
+    case 5: return (self->m_pAsset->m_nFlags & 0xF00000000ULL) != 0;
     case 6: return (self->m_nFlags88 >> 10) & 1;
     default: return false;
     }

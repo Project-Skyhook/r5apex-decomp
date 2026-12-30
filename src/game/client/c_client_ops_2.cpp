@@ -1582,15 +1582,15 @@ struct SoundEnt
 using namespace ClientEntityHelpersD;
 
 extern "C" EntInfoAlt g_EntInfo_141F33F50[];
-extern "C" EngineClient* g_pEngineClient_14CE15040;
+extern "C" EngineClient* g_pEngineClient_14D415040;
 extern "C" u8 g_StringPool_1647148A8[];
-extern "C" Sampler* g_pSampler_14CE15020;
+extern "C" Sampler* g_pSampler_14D415020;
 extern "C" WeaponCmdMgr g_WeaponCmdMgr_1422D0710;
 extern "C" ConVar* g_pPlayerModeConVar_1422D04F8;
 extern "C" u32 g_PlayerStateOff_1423880E0;
-extern "C" PanelNode* g_pPanelHead_14CE15190;
-extern "C" void* g_pModelFxGroup_14CE15130;
-extern "C" ModelFxMgr* g_pModelFxMgr_14CE15058;
+extern "C" PanelNode* g_pPanelHead_14D415190;
+extern "C" void* g_pModelFxGroup_14D415130;
+extern "C" ModelFxMgr* g_pModelFxMgr_14D415058;
 extern "C" KeyValRoot* g_pKeyValRoot_167F508D8;
 extern "C" u32 g_hLocalPlayer_14172E9CC;
 
@@ -1641,7 +1641,7 @@ extern "C" DECOMP_NOINLINE void ChildEnt_TryUpdate_14061CF90(ChildEnt* self, boo
 // @decomp va=0x140672090 symbol=Ent_GetLocalResult_140672090 status=cleaned name=sub_140672090 subsys=client_entities
 extern "C" DECOMP_NOINLINE void* Ent_GetLocalResult_140672090()
 {
-    s32 idx = g_pEngineClient_14CE15040->vtbl->GetLocalPlayer(g_pEngineClient_14CE15040, 0);
+    s32 idx = g_pEngineClient_14D415040->vtbl->GetLocalPlayer(g_pEngineClient_14D415040, 0);
     if (idx == 0)
         return nullptr;
     EntityObj* ent;
@@ -1696,11 +1696,11 @@ extern "C" DECOMP_NOINLINE void StringPool_Replace_14071C3C0(const char** dst, c
 // @decomp va=0x1406bd9b0 symbol=Sampler_SampleVec3_1406BD9B0 status=cleaned name=sub_1406bd9b0 subsys=client_entities
 extern "C" DECOMP_NOINLINE void Sampler_SampleVec3_1406BD9B0(Vec3* out, float a, float b)
 {
-    float x = g_pSampler_14CE15020->vtbl->Sample(g_pSampler_14CE15020, a, b);
-    Sampler* s = g_pSampler_14CE15020;
+    float x = g_pSampler_14D415020->vtbl->Sample(g_pSampler_14D415020, a, b);
+    Sampler* s = g_pSampler_14D415020;
     out->x = x;
     float y = s->vtbl->Sample(s, a, b);
-    s = g_pSampler_14CE15020;
+    s = g_pSampler_14D415020;
     out->y = y;
     out->z = s->vtbl->Sample(s, a, b);
 }
@@ -1774,7 +1774,7 @@ extern "C" DECOMP_NOINLINE bool Player_CheckMode_140703A00(PlayerEnt* self)
 // @decomp va=0x1406f4ce0 symbol=Panel_HasReady_1406F4CE0 status=cleaned name=sub_1406f4ce0 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool Panel_HasReady_1406F4CE0()
 {
-    for (PanelNode* node = g_pPanelHead_14CE15190; node; node = node->m_pNext)
+    for (PanelNode* node = g_pPanelHead_14D415190; node; node = node->m_pNext)
     {
         if (node->vtbl->IsMatch(node))
             return node->m_nActive && node->m_pSub->m_pCheck->vtbl->IsReady(node->m_pSub->m_pCheck);
@@ -1816,18 +1816,18 @@ extern "C" DECOMP_NOINLINE s32 LazyObj_GetMinCount_1406226D0(LazyObj* self)
 // @decomp va=0x1406eba20 symbol=ModelFxGroup_Bind_1406EBA20 status=cleaned name=sub_1406eba20 subsys=client_entities
 extern "C" DECOMP_NOINLINE void ModelFxGroup_Bind_1406EBA20()
 {
-    void* group = g_pModelFxGroup_14CE15130;
+    void* group = g_pModelFxGroup_14D415130;
     if (!group)
     {
         Warning_1408DDB70("Model fx group not set");
         return;
     }
-    ModelFxMgr* mgr = g_pModelFxMgr_14CE15058;
+    ModelFxMgr* mgr = g_pModelFxMgr_14D415058;
     if (mgr->m_pGroup && mgr->m_pGroup != group)
     {
         Warning_1408DDB70("ModelFX_AddTagBreakFX: only one group should have body group fx.");
-        group = g_pModelFxGroup_14CE15130;
-        mgr = g_pModelFxMgr_14CE15058;
+        group = g_pModelFxGroup_14D415130;
+        mgr = g_pModelFxMgr_14D415058;
     }
     mgr->m_pGroup = group;
 }
@@ -1917,7 +1917,7 @@ extern "C" DECOMP_NOINLINE void CHudCloseCaption_vfunc4_1406F6610(CloseCaption* 
 {
     CloseCaption_CreateFonts_1406F8310(self);
     CloseCaption_InitSub_14070AD40(self->m_sub2E0);
-    EngineClient* engine = g_pEngineClient_14CE15040;
+    EngineClient* engine = g_pEngineClient_14D415040;
     self->m_bInitialized = 1;
     const char* mapName = engine->vtbl->GetMapName(engine);
     self->m_bIsTimeshift = (Str_StrStr_14047C870(mapName, "sp_timeshift") != nullptr);
@@ -2206,10 +2206,11 @@ using namespace ClientEntitySmallD;
 
 extern "C" EntInfo g_EntInfo_141F33F58[];
 extern "C" GlobalVarsBase* g_pGlobals_14171F448;
-extern "C" EngineClient* g_pEngineClient_14CE15040;
+extern "C" EngineClient* g_pEngineClient_14D415040;
+extern "C" EngineClient* g_ModelCache_14D40B328;
 extern "C" SlotInfo* g_pSlotTable_16570C5C0;
 extern "C" ConVar* g_pStatueConVar_141F334B8;
-extern "C" void* g_pEntryTable_14CE14740;
+extern "C" void* g_pEntryTable_14D414740;
 extern "C" s32 g_nBoundsMode_14232F64C;
 extern "C" void (*g_pPreResetFn_14C1DF330)();
 
@@ -2274,7 +2275,7 @@ extern "C" DECOMP_NOINLINE bool StateObj_IsActive_14083B680()
 // @decomp va=0x14066d600 symbol=EntryIndex_GetName_14066D600 status=cleaned name=sub_14066d600 subsys=client_entities
 extern "C" DECOMP_NOINLINE const char* EntryIndex_GetName_14066D600(EntryIndexHolder* self)
 {
-    if (g_pEntryTable_14CE14740)
+    if (g_pEntryTable_14D414740)
         return EntryTable_GetName_14068DB80(self, self->m_nIndex);
     return "";
 }
@@ -2411,7 +2412,7 @@ extern "C" DECOMP_NOINLINE void CachedOrigin_SetValid_140871030(CachedOriginEnt*
 // @decomp va=0x14066d670 symbol=SpecOwner_MatchesCurrent_14066D670 status=cleaned name=sub_14066d670 subsys=client_entities
 extern "C" DECOMP_NOINLINE bool SpecOwner_MatchesCurrent_14066D670(SpecOwner* self)
 {
-    SpecInfo* info = g_pEngineClient_14CE15040->vtbl->GetSpecInfo(g_pEngineClient_14CE15040);
+    SpecInfo* info = g_pEngineClient_14D415040->vtbl->GetSpecInfo(g_pEngineClient_14D415040);
     if (!info || !info->m_bActive || !info->m_nState)
         return false;
     return info->m_pTarget == self->m_pTarget;
@@ -2457,7 +2458,7 @@ extern "C" DECOMP_NOINLINE void FlagTree_SetBits_140736880(FlagTreeNode* node, u
 extern "C" DECOMP_NOINLINE bool Model_IsResident_140771120(const char* name)
 {
     u16 handle = Model_FindByName_140771020("StreamModelIsResident", name);
-    if (handle != 0xFFFF && !g_pEngineClient_14CE15040->vtbl->IsModelResident(g_pEngineClient_14CE15040, handle))
+    if (handle != 0xFFFF && !g_ModelCache_14D40B328->vtbl->IsModelResident(g_ModelCache_14D40B328, handle))
         return false;
     return true;
 }
@@ -10115,7 +10116,7 @@ extern "C" DECOMP_NOINLINE s32 sub_1405c22a0()
         {
             s64 idx = (s64)i;
             if (idx <= -2)
-                e = (Ent5C2*)g_EntityList_141f33f58[0x3FFF - idx].m_pEntity;
+                e = (Ent5C2*)g_EntityList_141f33f58[0x3FFE - idx].m_pEntity;
             else if (idx >= 0)
                 e = (Ent5C2*)g_EntityList_141f33f58[idx].m_pEntity;
         }
@@ -11214,7 +11215,7 @@ extern "C" DECOMP_NOINLINE void* EntVar_GetFieldPtrA_14086BC40(EntVarBase* ent)
             return ent->m_data2650;
         return ent->m_data2638;
     }
-    return ent->m_pNetData + g_nEntFieldOffA_142387D60 + g_nEntFieldBase_1423864AC;
+    return ent->m_pNetData + g_nEntFieldBase_1423864AC + g_nEntFieldOffA_142387D60;
 }
 
 // @decomp va=0x14086bca0 symbol=EntVar_GetFieldPtrB_14086BCA0 status=cleaned subsys=client_entities
@@ -11228,7 +11229,7 @@ extern "C" DECOMP_NOINLINE void* EntVar_GetFieldPtrB_14086BCA0(EntVarBase* ent)
             return ent->m_data265C;
         return ent->m_data2644;
     }
-    return ent->m_pNetData + g_nEntFieldOffB_142387E38 + g_nEntFieldBase_1423864AC;
+    return ent->m_pNetData + g_nEntFieldBase_1423864AC + g_nEntFieldOffB_142387E38;
 }
 
 // @decomp va=0x1408ce4a0 symbol=Pers_GetGen_1408CE4A0 status=cleaned subsys=client_entities

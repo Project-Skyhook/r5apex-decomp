@@ -441,14 +441,14 @@ extern "C" DECOMP_NOINLINE const char* CL1_92D7B0(int idx)
 {
     switch (idx)
     {
-    case 0: return g_szCL1Ret0;
+    case 4: return g_szCL1Ret0;
     case 1: return g_szCL1Ret1;
-    case 2: return g_szCL1Ret2;
-    case 3: return g_szCL1Ret3;
-    case 4: return g_szCL1Ret4;
-    case 5: return g_szCL1Ret5;
-    case 6: return g_szCL1Ret6;
-    case 7: return nullptr;
+    case 6: return g_szCL1Ret2;
+    case 5: return g_szCL1Ret3;
+    case 2: return g_szCL1Ret4;
+    case 0: return g_szCL1Ret5;
+    case 7: return g_szCL1Ret6;
+    case 3: return nullptr;
     }
     __assume(0);
 }

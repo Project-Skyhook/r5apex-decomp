@@ -187,6 +187,7 @@ extern "C"
 {
     extern EntInfo          g_EntityList_141f33f58[];
     extern s32              g_DatacenterEtaFlag_16069273c;
+    extern s32              g_RankedDatacenter_160692740;
     extern IVTableObj*      g_pGameUI_14d415040;
     extern bool             g_BtnState_14d4752f0[];
     extern InputModeObj*    g_pBtnMode_1422c1858;
@@ -257,7 +258,7 @@ extern "C" DECOMP_NOINLINE s32 UIScript_GetMatchmakingCurrentRankedDatacenterETA
     else
     {
         EtaResult tmp;
-        SqPushEta_140787660(vm, *GetDatacenterEta_140247C40(&tmp, name, g_DatacenterEtaFlag_16069273c));
+        SqPushEta_140787660(vm, *GetDatacenterEta_140247C40(&tmp, name, g_RankedDatacenter_160692740));
         ret = 1;
     }
     return CheckSqError(vm, ret);

@@ -73,11 +73,11 @@ static FORCEINLINE bool Simulate(CMoveData* md, void* a2, CBaseEntity* ent, u64 
     if (player)
     {
         float x = g_Global_1427C4ED0;
-        float y = g_Global_1427C4ED4;
-        g_Global_1427C4E84 = x;
         float z = g_Global_1427C4ED8;
-        g_Global_1427C4E8C = z;
+        g_Global_1427C4E84 = x;
+        float y = g_Global_1427C4ED4;
         g_Global_1427C4E88 = y;
+        g_Global_1427C4E8C = z;
         player->m_nZero67C0 = 0;
     }
 

@@ -1862,7 +1862,7 @@ namespace AgS2FSmall3
 {
 extern "C"
 {
-    const char* g_PrefNames_14131B670[5];
+    extern const char* g_PrefNames_14131B670[4];
 }
 
 
@@ -1870,7 +1870,7 @@ extern "C"
 extern "C" DECOMP_NOINLINE bool CPrefDataOps_Parse_140D74EA0(u8* self, s32** ppOut, const char* str)
 {
     s32* out = *ppOut;
-    for (s32 i = 0; i < 5; ++i)
+    for (s32 i = 0; i < 4; ++i)
     {
         if (strcmp(str, g_PrefNames_14131B670[i]) == 0)
         {
@@ -2149,6 +2149,7 @@ struct CBaseEntity
 struct UtlVecFlush
 {
     void** m_pMemory;
+    u8 reserved[8];
     s32 m_nAllocationCount;
     s32 m_nGrowSize;
     s32 m_Size;
@@ -2646,25 +2647,25 @@ extern "C" DECOMP_NOINLINE void CPrecacheHandler_Precache_140C0C3D0(
             *outHandle = idx;
         }
         break;
-    case 1:
+    case 4:
         if (outHandle)
             *outHandle = 0;
         break;
-    case 2:
+    case 1:
     {
         s32 r = PrecacheParticle_140CFDCC0(name);
         if (outHandle)
             *outHandle = r;
         break;
     }
-    case 3:
+    case 2:
         (*reinterpret_cast<void (**)(u8*, bool, const char*, s32, s64)>(
             *reinterpret_cast<u8**>(g_pPrecacheSys_14D4EC378) + 0x40))(
             g_pPrecacheSys_14D4EC378, true, name, -1, 0);
         if (outHandle)
             *outHandle = FindPrecacheSlot_140D5ABB0(name);
         break;
-    case 4:
+    case 3:
         PrecacheDecal_140E39050(name);
         break;
     case 5:

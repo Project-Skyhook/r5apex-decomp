@@ -1074,13 +1074,13 @@ struct RecvProp
             bits = 0;
             return;
         }
-        table = base;
+        tableProxy = fn;
         offset = at;
         flags = 0;
         name = label;
         type = 10;
         bits = 0;
-        tableProxy = fn;
+        table = base;
     }
 };
 }

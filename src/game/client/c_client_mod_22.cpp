@@ -939,6 +939,7 @@ namespace src_m7 {
 namespace
 {
 using Factory = void* (*)();
+extern "C" void* ClientEnt_lea_global_92e9f0();
 
 struct Messages
 {
@@ -1046,7 +1047,7 @@ extern "C" bool g_ButtonSelectedRegistered_1696E98A3;
 extern "C" DECOMP_NOINLINE GridButton* GridButton_Create(GridButton* button, void* parent, const char* name, int index, bool placeholder) {
     RuiButton_Create_140938BD0(button, parent, name, g_EmptyString_141324120);
     button->methods = g_GridButtonMethods_141484800;
-    const Factory factory = reinterpret_cast<Factory>(GridButton_Create);
+    const Factory factory = ClientEnt_lea_global_92e9f0;
     if (!g_MessagesRegistered_1696E98A2) {
         g_MessagesRegistered_1696E98A2 = true;
         auto entry = FindMessages_1404D4190(GetMessages_1404D4770(), "GridButton");

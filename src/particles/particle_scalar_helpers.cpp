@@ -740,15 +740,15 @@ extern EntHandleEntryS1 g_EntList_14241f1a8[];
 extern CNetGlobalsS1* g_pNetGlobals_14d4ec368;
 extern CEngineIfS1* g_pEngine_14d4ec388;
 extern CConVarIntS1* g_pCvarInt_14236eb08;
-extern const char g_szGetPlaylistVarInt_14143f9b8[];
-extern const char g_szPlaylistErrFmt_14143f3a8[];
+extern const char g_szGetPlaylistVarInt_14143FAA0[];
+extern const char g_szPlaylistErrFmt_14143F490[];
 extern u32 g_nOffStr_142386118;
 extern const char g_szGrappleNotActive_14145ac38[];
 extern CLeafB74Globals g_B74Globals_14234c4a0;
 extern volatile s16 g_nB74Mask_142364ad0;
 extern s32 g_nB74Count_142364ad4;
 extern CAISettingEntryS1* g_pAISettings_165e4b850;
-extern const char g_szAISettingFmt_141431e90[];
+extern const char g_szAISettingFmt_141431E40[];
 extern CGlobalVecS1 g_VecF63_165db2540;
 extern CActEntryS1* g_pActArr_1657892e8;
 extern s32 g_nActCount_165789300;
@@ -813,7 +813,7 @@ extern "C" DECOMP_NOINLINE s32 GetPlaylistVarInt(const char* pPlaylist, const ch
     s32 nVal = strtol_1411ade3c(pStr, &pEnd, 10);
     if (g_pCvarInt_14236eb08->m_nValue != 0 && *pEnd != '\0')
     {
-        Msg_1408ddb70(g_szPlaylistErrFmt_14143f3a8, g_szGetPlaylistVarInt_14143f9b8, pVar, nDefault, pStr);
+        Msg_1408ddb70(g_szPlaylistErrFmt_14143F490, g_szGetPlaylistVarInt_14143FAA0, pVar, nDefault, pStr);
         return nDefault;
     }
     return nVal;
@@ -838,7 +838,7 @@ extern "C" DECOMP_NOINLINE void* EntB3d_GetAISetting(CEntB3d* pSelf, u32* pOut, 
     if (!pKV)
     {
         s32 nIdx = (pSelf->m_nNetIndex != -1) ? pSelf->m_nNetIndex : 0;
-        Msg_1408ddb70(g_szAISettingFmt_141431e90, B3dName_140b61e30(pSelf), nIdx);
+        Msg_1408ddb70(g_szAISettingFmt_141431E40, B3dName_140b61e30(pSelf), nIdx);
         return pOut;
     }
     void* pKey = KeyValues_FindKey_1404744e0(pKV, pName, false);
@@ -1255,7 +1255,7 @@ extern u64 g_nMemTotal_14d4f38f8;
 extern EntHandleEntryS2 g_EntList_14241f1a8[];
 extern CNetGlobalsS2* g_pNetGlobals_14d4ec368;
 extern CModelInfoS2* g_pModelInfo_14d4ec360;
-extern const char g_szNoModel_141434240[];
+extern const char g_szNoModel_141434258[];
 extern const char g_szNotFound_141432730[];
 extern const char g_szNoModelStr_141432720[];
 extern const char g_szUnknown_1412fbcc0[];
@@ -1424,7 +1424,7 @@ extern "C" DECOMP_NOINLINE s32 EntB5e_PushModelTable(CObjB5e* pSelf, void* v)
     if (!pModel)
     {
         s32 nIdx = (pSelf->m_nNetIndex != -1) ? pSelf->m_nNetIndex : 0;
-        Msg_1408ddb70(g_szNoModel_141434240, nIdx);
+        Msg_1408ddb70(g_szNoModel_141434258, nIdx);
         return 0;
     }
     sq_newtable_141061fb0(v);

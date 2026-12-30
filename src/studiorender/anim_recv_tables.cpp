@@ -31,7 +31,7 @@ extern "C" void Proxy_1407EF2C0();
 extern "C" void Proxy_1407EF2E0();
 extern "C" void Proxy_1407EF330();
 
-extern "C" RecvTable Recv_1422E5E00; // DT_InfoTarget
+extern "C" RecvTable Recv_1422E5DD0; // DT_InfoTarget
 extern "C" RecvTable Recv_1422E77A0; // DT_TEScriptParticleSystem
 extern "C" RecvTable Recv_142315CB0; // DT_TEScriptParticleSystemOnEntity
 extern "C" RecvTable Recv_1423177C0; // DT_BaseGrenade
@@ -122,13 +122,13 @@ struct RecvProp
             bits = 0;
             return;
         }
-        table = base;
+        tableProxy = fn;
         offset = at;
         flags = 0;
         name = label;
         type = 10;
         bits = 0;
-        tableProxy = fn;
+        table = base;
     }
 };
 }
@@ -219,7 +219,7 @@ extern "C" DECOMP_NOINLINE int Init_DT_BaseGrenade()
 // @decomp va=0x1407ec110 symbol=Init_DT_InfoTarget status=cleaned name=ClientClassInit<DT_InfoTarget> subsys=animation
 extern "C" DECOMP_NOINLINE int Init_DT_InfoTarget()
 {
-    Recv_1422E5E00.m_nClassSize = 0xa00;
+    Recv_1422E5DD0.m_nClassSize = 0xa00;
     static RecvProp props[] = {
         { "should_never_see_this", 0, 0x0, 4 },
         { "m_cellX", 0, 0x48, 4, nullptr, 16 },
@@ -241,6 +241,6 @@ extern "C" DECOMP_NOINLINE int Init_DT_InfoTarget()
         { "m_firstChildEntityLink", 0, 0x9e0, 4 },
         { "m_firstParentEntityLink", 0, 0x9e4, 4 },
     };
-    InitRecvTable_1405A7AA0(&Recv_1422E5E00, props + 1, 18, "DT_InfoTarget");
+    InitRecvTable_1405A7AA0(&Recv_1422E5DD0, props + 1, 18, "DT_InfoTarget");
     return 1;
 }

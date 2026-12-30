@@ -755,8 +755,8 @@ extern "C" void FinishPushedEntities()
         if (Entity* entity = g_Others_1423CAE50.data[i])
             entity->Update(gpGlobals_14D4EC368->interval);
     }
-    g_Others_1423CAE50.count = 0;
     g_Pushed_1423CAE30.count = 0;
+    g_Others_1423CAE50.count = 0;
 }
 } // namespace src_u11
 

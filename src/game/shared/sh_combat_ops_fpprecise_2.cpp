@@ -417,7 +417,7 @@ extern "C"
     extern uint8_t g_bPredFlag_1423312F8;
     extern ClientGlobals* gpGlobals_Client_14171F448;
     extern EntFlagsTable* g_EntFlags_141720698;
-    extern ClientTableElem* g_ClientTable_165D0C5C0;
+    extern ClientTableElem* g_ClientTable_16570C5C0;
     extern void* g_AllocOwner_14D4E6D50;
     extern AllocSlot* (*g_pfnAlloc_14C1DF318)(void* key, int32_t size, int32_t align);
     extern void (*g_pfnAllocFinish_14C1DF328)(int32_t size);
@@ -576,7 +576,7 @@ extern "C" DECOMP_NOINLINE bool Client_CanAttack_1409DC7A0(PlayerDc7a0* a, Playe
     if (reinterpret_cast<bool (*)(void*)>(b->vtbl[0x598 / 8])(b))
     {
         PlayerDc7a0* p = reinterpret_cast<bool (*)(void*)>(b->vtbl[0x598 / 8])(b) ? b : nullptr;
-        if (!g_ClientTable_165D0C5C0[p->m_idx1a34].m_flag16fe)
+        if (!g_ClientTable_16570C5C0[p->m_idx1a34].m_flag16fe)
             return false;
     }
     return true;

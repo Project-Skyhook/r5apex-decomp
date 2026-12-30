@@ -337,7 +337,7 @@ struct ID3D11Device
     void** vtbl;
 };
 
-extern "C" ID3D11Device* g_pD3D11Device_14D3F7668;
+extern "C" ID3D11Device* g_pD3D11Device_14D3F7F08;
 
 struct D3D11_RENDER_TARGET_BLEND_DESC
 {
@@ -387,7 +387,7 @@ extern "C" DECOMP_NOINLINE void* CreateBlendState_140419EA0(const u32* packed)
 
     void* state;
     typedef void (*CreateBlendStateFn)(ID3D11Device*, const D3D11_BLEND_DESC*, void**);
-    ((CreateBlendStateFn)g_pD3D11Device_14D3F7668->vtbl[0xa0 / 8])(g_pD3D11Device_14D3F7668, &desc, &state);
+    ((CreateBlendStateFn)g_pD3D11Device_14D3F7F08->vtbl[0xa0 / 8])(g_pD3D11Device_14D3F7F08, &desc, &state);
     return state;
 }
 } // namespace detail_matsys_batch1

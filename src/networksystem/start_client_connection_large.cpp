@@ -58,6 +58,7 @@ extern "C" void ResetClient_1402D4C90(Client*, int);
 extern "C" void Refresh_140267B80();
 extern "C" void Reset_14022A4A0(int);
 extern "C" Manager g_Manager_14180A080;
+extern "C" Manager g_ConnectionManager_14180A090;
 extern "C" Client g_Clients_14180A090[];
 extern "C" void (*g_Prepare_14C1DF330)();
 extern "C" int g_LoadDepth_14B37CA24;
@@ -116,6 +117,6 @@ extern "C" DECOMP_NOINLINE void StartClientConnection_1402BE6F0(const char** add
     unsigned long capacity = sizeof(host);
     if ((*address)[0] == '.' && !(*address)[1] && GetComputerNameA(host, &capacity))
         *address = host;
-    g_Manager_14180A080.methods->connect(&g_Manager_14180A080, address);
+    g_ConnectionManager_14180A090.methods->connect(&g_ConnectionManager_14180A090, address);
     g_Connecting_14B383391 = false;
 }

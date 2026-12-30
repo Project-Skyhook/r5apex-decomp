@@ -11,9 +11,8 @@ struct Vec3 {
 };
 
 extern "C" {
-    extern u8 g_bFlag_14b37bfc0;   // 0x14b37bfc0
-    extern u8 g_bState_14b37bfc1;  // 0x14b37bfc1
-    extern u32 g_val_1422b6bd0;    // 0x1422b6bd0
+    extern u8 g_bState_14B37BF85;
+    extern u32 g_val_1422B6BCC;
 }
 
 // @decomp va=0x1401c21e0 size=49 status=cleaned symbol=?Add@Vec3@@QEBA?AU1@AEBU1@@Z
@@ -39,11 +38,13 @@ extern "C" {
 // @decomp va=0x140204750 size=35 status=cleaned symbol=sub_140204750
 void __fastcall sub_140204750(void* self, bool val) {
     (void)self;
-    g_bState_14b37bfc1 = val;
-    if (g_bFlag_14b37bfc0) {
-        if (!val)
-            g_val_1422b6bd0 = 0u;
+    if (!g_bState_14B37BF85) {
+        g_bState_14B37BF85 = val;
+        return;
     }
+    g_bState_14B37BF85 = val;
+    if (!val)
+        g_val_1422B6BCC = 0u;
 }
 
 } // extern "C"

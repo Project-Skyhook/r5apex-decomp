@@ -178,3 +178,12 @@ extern "C" DECOMP_NOINLINE u32 ObjectCaps_140DFF210(Entity* self)
         caps |= 0x20;
     return caps;
 }
+
+// @decomp va=0x140f803d0 size=327 symbol=ObjectCaps_140F803D0 status=cleaned name=ObjectCaps_F803D0 subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE u32 ObjectCaps_140F803D0(Entity* self)
+{
+    u32 handle = *reinterpret_cast<const u32*>(reinterpret_cast<const byte*>(self) + 0x3a0);
+    u32 extra = Resolve(handle) ? 0x80000000u : 0u;
+    u32 caps = ObjectCaps<true>(self);
+    return (caps & ~0x80u) | extra;
+}

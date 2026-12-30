@@ -36,6 +36,8 @@ static bool g_MsgReg_1696CCC64;
 static bool g_AnimReg_1696CCC48;
 static bool g_VarReg_1696CCC6C;
 
+extern "C" const char* Panel_GetName_14050b780(void*);
+
 struct CURLLabel
 {
     void* methods;
@@ -56,7 +58,7 @@ struct CURLLabel
         {
             g_MsgReg_1696CCC64 = true;
             auto entry = FindMessages_1404D4190(GetMessages_1404D4770(), "URLLabel");
-            entry->factory = reinterpret_cast<void*>(&Factory);
+            entry->factory = reinterpret_cast<void*>(&Panel_GetName_14050b780);
             entry->base = FindMessages_1404D4190(GetMessages_1404D4770(), "Label");
         }
 
@@ -64,7 +66,7 @@ struct CURLLabel
         {
             g_AnimReg_1696CCC48 = true;
             auto entry = FindAnimations_140489AF0(GetAnimations_140489E10(), "URLLabel");
-            entry->factory = reinterpret_cast<void*>(&Factory);
+            entry->factory = reinterpret_cast<void*>(&Panel_GetName_14050b780);
             entry->base = FindAnimations_140489AF0(GetAnimations_140489E10(), "Label");
         }
 
@@ -72,7 +74,7 @@ struct CURLLabel
         {
             g_VarReg_1696CCC6C = true;
             auto entry = FindVariables_1404D4540(GetVariables_1404D4800(), "URLLabel");
-            entry->factory = reinterpret_cast<void*>(&Factory);
+            entry->factory = reinterpret_cast<void*>(&Panel_GetName_14050b780);
             entry->base = FindVariables_1404D4540(GetVariables_1404D4800(), "Label");
         }
 

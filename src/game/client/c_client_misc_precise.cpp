@@ -1046,14 +1046,13 @@ extern "C" DECOMP_NOINLINE L0_NetVarVal* NetVar_ReadVal_889FF0(u8* self, L0_NetV
     }
     case 1:
     case 2:
-    case 3:
+    case 4:
     {
         typedef u16 (__fastcall* Fn)(u8*, int);
         *(u16*)out = (*(Fn*)(*(u8**)self + 0x750))(self, desc->m_nOffset);
         break;
     }
-    case 4:
-    case 5:
+    case 3:
     {
         typedef int (__fastcall* Fn)(u8*, int);
         *(int*)out = (*(Fn*)(*(u8**)self + 0x758))(self, desc->m_nOffset);

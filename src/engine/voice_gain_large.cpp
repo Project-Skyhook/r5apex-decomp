@@ -66,8 +66,8 @@ extern "C" DECOMP_NOINLINE void SetVoiceLevel_1402A3350(int channel, float level
             voice.rate = rate;
             voice.gain = gain;
             voice.samples = 128;
-            voice.state[0] = voice.state[1] = voice.state[2] = 0;
-            voice.left = voice.right = 1.0f;
+            voice.state[2] = voice.state[1] = voice.state[0] = 0;
+            voice.right = voice.left = 1.0f;
             voice.block = 128;
             voice.offset = 0;
         }

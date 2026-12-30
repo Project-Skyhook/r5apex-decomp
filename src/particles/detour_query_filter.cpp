@@ -43,7 +43,7 @@ struct OwnedBuf
     void* ptr;
 };
 
-extern "C" IMemAlloc* g_pMemAlloc_14D40B520;
+extern "C" IMemAlloc* g_pMemAlloc_14D40B538;
 extern "C" IMemAlloc* GetMemAlloc_140462930();
 
 } // namespace DetourFilter_W14
@@ -70,11 +70,11 @@ extern "C" DECOMP_NOINLINE OwnedBuf* OwnedBuf_Dtor_140F452A0(OwnedBuf* self)
     void* p = self->ptr;
     if (p)
     {
-        IMemAlloc* alloc = g_pMemAlloc_14D40B520;
+        IMemAlloc* alloc = g_pMemAlloc_14D40B538;
         if (!alloc)
         {
             alloc = GetMemAlloc_140462930();
-            g_pMemAlloc_14D40B520 = alloc;
+            g_pMemAlloc_14D40B538 = alloc;
         }
         alloc->Free(p);
     }

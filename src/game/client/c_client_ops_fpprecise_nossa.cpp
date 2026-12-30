@@ -48,7 +48,7 @@ extern "C"
 {
     StrOut* StrQueryA_1408B3690(StrOut* out, const char* a, const char* b);
     StrOut* StrQueryB_1408B3530(StrOut* out, const char* a, const char* b);
-    bool CheckTwoStrings_1408B4130(const char* a, const char* b);
+    bool CheckTwoStrings_1408ECD80(const char* a, const char* b);
     void SqPushString_141061B50(SQVM* vm, const char* str, s32 len);
     void SqPushBool_141061CD0(SQVM* vm, u32 val);
     void SqThrowError_141055B50(void* ctx, SQVM* vm);
@@ -89,7 +89,7 @@ DECOMP_NOINLINE s32 SQ_StrQueryB_1408F5E50(SQVM* vm)
 DECOMP_NOINLINE s32 SQ_CheckTwoStrings_1408F6290(SQVM* vm)
 {
     SQObject* args = vm->m_pStack->m_args;
-    SqPushBool_141061CD0(vm, CheckTwoStrings_1408B4130(args[0].m_pStr->m_szVal, args[1].m_pStr->m_szVal));
+    SqPushBool_141061CD0(vm, CheckTwoStrings_1408ECD80(args[0].m_pStr->m_szVal, args[1].m_pStr->m_szVal));
     if (vm->m_pSS->m_nError == 0)
         return 1;
     SqThrowError_141055B50(vm->m_pSS->m_pErrCtx, vm);

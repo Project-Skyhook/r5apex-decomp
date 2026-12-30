@@ -38,14 +38,25 @@ def expected_address(symbol, code, offset, linked):
     return symbol + struct.unpack_from("<i", code, offset)[0]
 
 
+def local_label_target(va, relocation):
+    """A compiler label belongs to its enclosing COFF function, even when names repeat."""
+    offset = relocation.get("local_offset")
+    return set() if offset is None else {va + offset}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("files", nargs="*", type=Path)
     ap.add_argument("--report", type=Path, help="Save every unresolved or mismatched reference")
     ap.add_argument("--va", action="append", type=lambda s: int(s, 0),
                     help="Audit a specific function in the supplied files, repeatable")
-    ap.add_argument("--imports-only", action="store_true",
-                    help="Check only imported symbols, reporting every discrepancy")
+    scope = ap.add_mutually_exclusive_group()
+    scope.add_argument("--imports-only", action="store_true",
+                       help="Check only imported symbols, reporting every discrepancy")
+    scope.add_argument("--local-labels-only", action="store_true",
+                       help="Check COFF function-local labels, including switch table entries")
+    scope.add_argument("--resolved-only", action="store_true",
+                       help="Check all known COFF addresses and record unresolved names in --report")
     group = ap.add_mutually_exclusive_group()
     group.add_argument("--all-coff", action="store_true",
                        help="Use all annotated non-LTCG units from a full verification")
@@ -60,7 +71,11 @@ def main():
     if bool(args.files) == scan:
         ap.error("Supply files, --all-coff or --all-ltcg")
     if args.all_ltcg:
+        if args.local_labels_only:
+            ap.error("Linked functions do not retain COFF labels")
         args.imports_only = True
+    if args.resolved_only and not (args.all_coff and args.report):
+        ap.error("--resolved-only requires --all-coff and --report")
     config = vm.load_config()
     src = vm.ROOT / config["paths"]["src_dir"]
     objects = vm.ROOT / config["paths"]["build_dir"] / "obj"
@@ -99,7 +114,7 @@ def main():
             link_map = obj.with_suffix(".ltcg.map")
             if min(dll.stat().st_mtime_ns, link_map.stat().st_mtime_ns) < path.stat().st_mtime_ns:
                 ap.error(f"Relink {path} before auditing")
-            if b"__imp_" not in link_map.read_bytes():
+            if not requested and b"__imp_" not in link_map.read_bytes():
                 continue
             data = vm.parse_ltcg_dll(dll, link_map)
         else:
@@ -113,6 +128,8 @@ def main():
             target = pe.get_data(va - base, len(body["bytes"]))
             for reloc in body["relocs"]:
                 name = reloc["target"]
+                if args.local_labels_only and not name.startswith("$LN"):
+                    continue
                 if args.imports_only and not name.startswith("__imp_"):
                     continue
                 if reloc["const_bytes"] is not None:
@@ -124,8 +141,8 @@ def main():
                     address = reference_address(target, base, va, off, kind)
                     detail = f" in {path.name}, target {imports.get(address, hex(address))}"
                 dest = symbols.get(name, set())
-                if name.startswith("$LN") and reloc.get("local_offset") is not None:
-                    dest = {va + reloc["local_offset"]}
+                if name.startswith("$LN"):
+                    dest = local_label_target(va, reloc)
                 # Specializations of the local script binding helper share one entry point.
                 if not dest and name.startswith("??$CastType@") and "@ScriptBinding@@YA" in name:
                     dest = symbols.get("SQUserData_CastType", set())
@@ -148,15 +165,17 @@ def main():
                 checked += 1
     if requested - seen:
         ap.error("Missing functions " + ", ".join(map(hex, sorted(requested - seen))))
-    unresolved = sum(" unresolved " in message for message in failures)
-    print(f"{checked} resolved nonconstant references checked, {len(failures) - unresolved} mismatched, "
+    mismatches = [message for message in failures if " unresolved " not in message]
+    unresolved = len(failures) - len(mismatches)
+    print(f"{checked} resolved nonconstant references checked, {len(mismatches)} mismatched, "
           f"{unresolved} unresolved across {units} units")
     if args.report:
         with args.report.open("w", encoding="utf-8") as report:
             report.writelines(message + "\n" for message in failures)
-    for msg in failures if args.imports_only else failures[:20]:
+    errors = mismatches if args.resolved_only else failures
+    for msg in errors if args.imports_only else errors[:20]:
         print(msg)
-    if failures:
+    if errors:
         raise SystemExit(1)
 
 

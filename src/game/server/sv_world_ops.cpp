@@ -1009,14 +1009,14 @@ extern "C" DECOMP_NOINLINE const char* GetModTypeName_140C739D0(u8 type)
 {
     switch (type)
     {
-    case 1: return "float";
-    case 2: return "int";
-    case 3: return "enum";
-    case 4: return "bool";
-    case 5: return "string";
-    case 6: return "asset";
-    case 7: return "vector";
-    case 8: return "weapon_string";
+    case 2: return "float";
+    case 1: return "int";
+    case 8: return "enum";
+    case 3: return "bool";
+    case 4: return "string";
+    case 5: return "asset";
+    case 6: return "vector";
+    case 7: return "weapon_string";
     case 9: return "<special>";
     default: return "";
     }

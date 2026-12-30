@@ -48,7 +48,7 @@ extern __declspec(thread) u32 g_tlsJobId_w2he2;
 extern JobEntry g_jobs_167ee3e00[];     // 0x167ee3e00
 extern s32 g_cnt_1666ed41c;             // 0x1666ed41c
 extern TlsState g_tlsStates_167f4ca58[];// 0x167f4ca58
-extern SlotCb g_slotCbs_167ee1e00[];    // 0x167ee1e00
+extern SlotCb g_slotCbs_167EE1E08[];
 
 bool __fastcall sub_14045bac0(void* cb, u64 key, u64 mask, u64 zero); // 0x14045bac0
 void __fastcall sub_14022cb20(void* self);                             // 0x14022cb20
@@ -81,10 +81,10 @@ void __fastcall sub_14045b430(u8 newSlot) {
     u8 oldSlot = g_tlsStates_167f4ca58[idx].m_slot;
     if (newSlot != oldSlot) {
         g_tlsStates_167f4ca58[idx].m_slot = newSlot;
-        if (oldSlot && g_slotCbs_167ee1e00[oldSlot].m_exit)
-            g_slotCbs_167ee1e00[oldSlot].m_exit();
-        if (g_slotCbs_167ee1e00[newSlot].m_enter)
-            g_slotCbs_167ee1e00[newSlot].m_enter();
+        if (oldSlot && g_slotCbs_167EE1E08[oldSlot].m_exit)
+            g_slotCbs_167EE1E08[oldSlot].m_exit();
+        if (g_slotCbs_167EE1E08[newSlot].m_enter)
+            g_slotCbs_167EE1E08[newSlot].m_enter();
     }
 }
 

@@ -527,8 +527,8 @@ struct RecvProp
             m_pVarName = name;
             m_RecvType = 10;
             m_nBits = bits;
-            m_pDataTable = table;
             m_DataTableProxyFn = dtProxy;
+            m_pDataTable = table;
             return;
         }
         if (type == 4)
@@ -1118,7 +1118,7 @@ struct RecvProp {
 };
 extern "C" void InitRecvTable_1405A7AA0(RecvTable*, RecvProp*, s32, const char*);
 extern "C" void Proxy_1405A7B90();
-extern "C" RecvTable g_RecvTable_16A28F198;
+extern "C" RecvTable g_RecvTable_141F22440;
 extern "C" s32 g_ClassSize_141F228FC;
 } 
 namespace RecvPlayerTeamShared
@@ -1134,7 +1134,7 @@ extern "C" DECOMP_NOINLINE s32 ClientClassInit_PlayerTeamShared() {
         RecvProp(RecvProp::T0(), "m_lastTimeDidDamageToNPC", 9, 0x2aec, 0x0, 4, 0, 8, 0, 1, s32(0xffffffff), 0, nullptr, nullptr, Proxy_1405A7B90, nullptr),
         RecvProp(RecvProp::T1(), "m_healResources_healthTarget", 0, 0x21a4, 0x0, 4, 0, 0, 0, 1, s32(0xffffffff), 0, nullptr, nullptr, nullptr, nullptr),
     };
-    InitRecvTable_1405A7AA0(&g_RecvTable_16A28F198, props + 1, 5, "DT_PlayerTeamShared");
+    InitRecvTable_1405A7AA0(&g_RecvTable_141F22440, props + 1, 5, "DT_PlayerTeamShared");
     return 1;
 }
 } // namespace RecvPlayerTeamShared
@@ -1349,8 +1349,8 @@ struct RecvProp
             m_pVarName = name;
             m_RecvType = 10;
             m_nBits = bits;
-            m_pDataTable = table;
             m_DataTableProxyFn = dtProxy;
+            m_pDataTable = table;
             return;
         }
         if (type == 4)

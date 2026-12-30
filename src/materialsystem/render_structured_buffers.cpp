@@ -170,8 +170,8 @@ static FORCEINLINE s32 AllocSlot_1404363F0(void* pool) { return ::AllocSlot_1404
 extern "C" DeviceObj* g_D3DDevice_14D3F7E88;
 extern "C" BufPair g_SrvBufs_167198720[32];
 
-extern "C" CmdBuf* (__fastcall* g_CmdAlloc_1411DF288)(void* fn, u32 bytes, u32 align);
-extern "C" void (__fastcall* g_CmdSubmit_1411DF290)(u32 sz);
+extern "C" CmdBuf* (__fastcall* g_CmdAlloc_14C1DF318)(void* fn, u32 bytes, u32 align);
+extern "C" void (__fastcall* g_CmdSubmit_14C1DF328)(u32 sz);
 extern "C" void CmdTarget_140223EB0();
 extern "C" void CmdTarget_14026AA10();
 extern "C" s32 g_BitQHead_1635A70B8;
@@ -398,25 +398,25 @@ struct Pool10 { u32 next; u8 pad[0x0c]; };
 struct Pool40 { u32 next; u8 pad[0x3c]; };
 
 // Globals for 0x140439d90
-extern "C" void (__fastcall* g_InitCS_141296990)(void* cs);
+extern "C" void (__fastcall* g_InitializeSRWLock_141296970)(void* cs);
 extern "C" void (__fastcall* g_InitCS_1412969B0)(void* cs);
-extern "C" void (__fastcall* g_InitEvt_1412969A8)(void* evt);
-extern "C" void* (__fastcall* g_CreateSem_141296748)(void*, s32, s32, void*, u32, u32);
+extern "C" void (__fastcall* g_InitializeConditionVariable_141296738)(void* evt);
+extern "C" void* (__fastcall* g_CreateSemaphoreExW_1412966E8)(void*, s32, s32, void*, u32, u32);
 extern "C" void* (__fastcall* g_CreateThr_1412967D0)(void*, size_t, void*, void*, u32, u32*);
 extern "C" u8 g_Cs1_16721D220[];
-extern "C" u8 g_Cs2_16721D2D0[];
+extern "C" u8 g_Cs2_16721D260[];
 extern "C" u8 g_Cs3_16721D280[];
 extern "C" u8 g_Cs4_16721D2C0[];
 extern "C" u8 g_Evt1_16721D300[];
-extern "C" FreeList g_Free1_16721D270;
-extern "C" FreeList g_Free2_16721D2B8;
-extern "C" Pool10 g_Pool1_1672151E0[0x400];
-extern "C" Pool40 g_Pool2_1672191E0[0x100];
+extern "C" FreeList g_Free1_16721D200;
+extern "C" FreeList g_Free2_16721D240;
+extern "C" Pool10 g_Pool1_167215200[0x400];
+extern "C" Pool40 g_Pool2_167219200[0x100];
 extern "C" u64 g_SemVal_16721D318;
 extern "C" u64 g_SemPadA_16721D320;
 extern "C" u64 g_SemPadB_16721D328;
-extern "C" void* g_Sem_16721D310;
-extern "C" void* g_Thr_16721D328;
+extern "C" void* g_Sem_16721D308;
+extern "C" void* g_Thr_16721D310;
 extern "C" u64 g_InitFlags_16721D330[6];
 extern "C" Node38 g_ListA_16721D360[19];
 extern "C" Node38 g_ListB_16721D750[15];
@@ -425,15 +425,15 @@ extern "C" u8 g_ByteB_16721DA69;
 extern "C" void Worker_140439B90();
 
 // Globals for 0x140410bb0
-extern "C" ContextObj* g_Ctx_14D3F7F08;
-extern "C" void* g_NullSrvsA_14D403140[16];
-extern "C" void* g_NullSrvsB_14D403120[16];
-extern "C" u32 g_DirtySrvs_14D403268;
+extern "C" ContextObj* g_Ctx_14D3F7F10;
+extern "C" void* g_NullSrvsA_14D403150[16];
+extern "C" void* g_NullSrvsB_14D4030D0[16];
+extern "C" u32 g_DirtySrvs_14D403214;
 
 // Globals for 0x1403d98a0
 extern "C" void TexAlloc_1403D5A10(TexObj* tex, u32 w, u32 h, u32 d, u32 a5, u32 fmt, u32 mips, u32 flags);
 extern "C" void TexFinish_1403D8C80(TexObj* tex, ImgObj* img);
-extern "C" TexRegObj* g_TexReg_141986CC0;
+extern "C" TexRegObj* g_TexReg_141986DC8;
 
 // Globals for 0x1403c2670
 extern "C" __declspec(thread) MatSysObj* t_matSys;
@@ -454,12 +454,12 @@ extern "C" void ConvertPixels_1401B7510(void* dst, s32 fmt, const void* outBuf, 
 
 // Globals for 0x1403fbba0
 extern "C" void PreCmd_1403DF090();
-extern "C" s32 g_CmdEnabled_14171AC60;
-extern "C" CmdBuf* (__fastcall* g_CmdAlloc_1411DF288)(void* fn, u32 sz, u32 align);
-extern "C" void (__fastcall* g_CmdSubmit_1411DF290)(u32 sz);
-extern "C" void CmdTargetA_14026AA10();
-extern "C" void CmdCbA_1403FBB00();
-extern "C" void CmdCbB_1403FB500();
+extern "C" s32 g_CmdEnabled_14171AC64;
+extern "C" CmdBuf* (__fastcall* g_CmdAlloc_14C1DF318)(void* fn, u32 sz, u32 align);
+extern "C" void (__fastcall* g_CmdSubmit_14C1DF328)(u32 sz);
+extern "C" void CmdTargetA_14026AA50();
+extern "C" void CmdCbA_1403FBB20();
+extern "C" void CmdCbB_1403FB510();
 
 // Globals for 0x140439300
 extern "C" void* (__fastcall* g_CreateFileA_1412967F8)(const char*, u32, u32, void*, u32, u32, void*);
@@ -482,14 +482,14 @@ using namespace W8FreshM;
 // @decomp va=0x140439d90 symbol=InitAsyncSystem_140439D90 status=cleaned name=InitAsyncIOSystem subsys=rendering
 extern "C" DECOMP_NOINLINE void InitAsyncSystem_140439D90()
 {
-    g_InitCS_141296990(g_Cs1_16721D220);
-    g_Free1_16721D270.tail = 0x3ff;
-    Pool10* p1 = g_Pool1_1672151E0;
-    g_Free1_16721D270.head = 0;
-    g_Free1_16721D270.base = p1;
-    g_Free1_16721D270.count = 0;
-    g_Free1_16721D270.stride = 0x10;
-    g_Free1_16721D270.capacity = 0x400;
+    g_InitializeSRWLock_141296970(g_Cs1_16721D220);
+    g_Free1_16721D200.tail = 0x3ff;
+    Pool10* p1 = g_Pool1_167215200;
+    g_Free1_16721D200.head = 0;
+    g_Free1_16721D200.base = p1;
+    g_Free1_16721D200.count = 0;
+    g_Free1_16721D200.stride = 0x10;
+    g_Free1_16721D200.capacity = 0x400;
     u32 i1 = 0;
     do
     {
@@ -499,14 +499,14 @@ extern "C" DECOMP_NOINLINE void InitAsyncSystem_140439D90()
     } while (i1 < 0x3ff);
     p1->next = 0x400;
 
-    g_InitCS_141296990(g_Cs2_16721D2D0);
-    Pool40* p2 = g_Pool2_1672191E0;
-    g_Free2_16721D2B8.head = 0;
-    g_Free2_16721D2B8.base = p2;
-    g_Free2_16721D2B8.tail = 0xff;
-    g_Free2_16721D2B8.stride = 0x40;
-    g_Free2_16721D2B8.capacity = 0x100;
-    g_Free2_16721D2B8.count = 0;
+    g_InitializeSRWLock_141296970(g_Cs2_16721D260);
+    Pool40* p2 = g_Pool2_167219200;
+    g_Free2_16721D240.head = 0;
+    g_Free2_16721D240.base = p2;
+    g_Free2_16721D240.tail = 0xff;
+    g_Free2_16721D240.stride = 0x40;
+    g_Free2_16721D240.capacity = 0x100;
+    g_Free2_16721D240.count = 0;
     u32 i2 = 0;
     do
     {
@@ -519,25 +519,26 @@ extern "C" DECOMP_NOINLINE void InitAsyncSystem_140439D90()
     g_SemVal_16721D318 = 2;
     g_SemPadA_16721D320 = 0;
     g_SemPadB_16721D328 = 0;
-    g_Sem_16721D310 = g_CreateSem_141296748(nullptr, 0, 0x7fffffff, nullptr, 0, 0x1f0003);
-    g_InitCS_141296990(g_Cs3_16721D280);
-    g_InitCS_141296990(g_Cs4_16721D2C0);
-    g_InitEvt_1412969A8(g_Evt1_16721D300);
+    g_Sem_16721D308 = g_CreateSemaphoreExW_1412966E8(nullptr, 0, 0x7fffffff, nullptr, 0, 0x1f0003);
+    g_InitializeSRWLock_141296970(g_Cs3_16721D280);
+    g_InitializeSRWLock_141296970(g_Cs4_16721D2C0);
+    g_InitializeConditionVariable_141296738(g_Evt1_16721D300);
 
     g_ByteA_16721DA68 = 0;
     for (int i = 1; i < 19; ++i)
         g_ListA_16721D360[i].next = &g_ListA_16721D360[i - 1];
     for (int i = 0; i < 6; ++i)
         g_InitFlags_16721D330[i] = ~0ULL;
+    g_ListA_16721D360[0].data = 0;
     g_ListA_16721D360[0].next = nullptr;
-    for (int i = 0; i < 19; ++i)
+    for (int i = 1; i < 19; ++i)
         g_ListA_16721D360[i].data = 0;
     for (int i = 1; i < 15; ++i)
         g_ListB_16721D750[i].next = &g_ListB_16721D750[i - 1];
     for (int i = 1; i < 14; ++i)
         g_ListB_16721D750[i].data = 0;
 
-    g_Thr_16721D328 = g_CreateThr_1412967D0(nullptr, 0, (void*)Worker_140439B90, nullptr, 0, nullptr);
+    g_Thr_16721D310 = g_CreateThr_1412967D0(nullptr, 0, (void*)Worker_140439B90, nullptr, 0, nullptr);
     g_ByteB_16721DA69 = 1;
 }
 
@@ -545,13 +546,13 @@ extern "C" DECOMP_NOINLINE void InitAsyncSystem_140439D90()
 // @decomp va=0x140410bb0 symbol=ClearAllSRVs_140410BB0 status=cleaned name=ClearAllSRVs subsys=rendering
 extern "C" DECOMP_NOINLINE void ClearAllSRVs_140410BB0()
 {
-    g_Ctx_14D3F7F08->vtbl->SetSRV40(g_Ctx_14D3F7F08, 0, 16, g_NullSrvsA_14D403140);
-    g_Ctx_14D3F7F08->vtbl->SetSRV50(g_Ctx_14D3F7F08, 0, 16, g_NullSrvsB_14D403120);
-    g_Ctx_14D3F7F08->vtbl->SetSRVc8(g_Ctx_14D3F7F08, 0, 16, g_NullSrvsA_14D403140);
-    g_Ctx_14D3F7F08->vtbl->SetSRVd0(g_Ctx_14D3F7F08, 0, 16, g_NullSrvsB_14D403120);
-    g_Ctx_14D3F7F08->vtbl->SetSRVf8(g_Ctx_14D3F7F08, 0, 16, g_NullSrvsA_14D403140);
-    g_Ctx_14D3F7F08->vtbl->SetSRV100(g_Ctx_14D3F7F08, 0, 16, g_NullSrvsB_14D403120);
-    g_DirtySrvs_14D403268 = 0;
+    g_Ctx_14D3F7F10->vtbl->SetSRV40(g_Ctx_14D3F7F10, 0, 16, g_NullSrvsA_14D403150);
+    g_Ctx_14D3F7F10->vtbl->SetSRV50(g_Ctx_14D3F7F10, 0, 16, g_NullSrvsB_14D4030D0);
+    g_Ctx_14D3F7F10->vtbl->SetSRVc8(g_Ctx_14D3F7F10, 0, 16, g_NullSrvsA_14D403150);
+    g_Ctx_14D3F7F10->vtbl->SetSRVd0(g_Ctx_14D3F7F10, 0, 16, g_NullSrvsB_14D4030D0);
+    g_Ctx_14D3F7F10->vtbl->SetSRVf8(g_Ctx_14D3F7F10, 0, 16, g_NullSrvsA_14D403150);
+    g_Ctx_14D3F7F10->vtbl->SetSRV100(g_Ctx_14D3F7F10, 0, 16, g_NullSrvsB_14D4030D0);
+    g_DirtySrvs_14D403214 = 0;
 }
 
 // Initializes texture allocation/dimensions from an image object, binds it, and marks it loaded.
@@ -569,7 +570,7 @@ extern "C" DECOMP_NOINLINE ImgObj* LoadTexFromImg_1403D98A0(TexObj* tex, ImgObj*
     tex->w = (u16)img->vtbl->GetW(img);
     tex->h = (u16)img->vtbl->GetH(img);
     tex->d = 1;
-    g_TexReg_141986CC0->vtbl->BindTex(g_TexReg_141986CC0, tex, img, 0);
+    g_TexReg_141986DC8->vtbl->BindTex(g_TexReg_141986DC8, tex, img, 0);
     TexFinish_1403D8C80(tex, img);
     tex->flags &= ~0x800u;
     tex->state |= 1u;
@@ -584,9 +585,9 @@ extern "C" DECOMP_NOINLINE void ReadbackCapture_140404640(u32 x, u32 y, u32 w, u
     if (res)
     {
         MappedSubres mapped;
-        g_Ctx_14D3F7F08->vtbl->Map(g_Ctx_14D3F7F08, res, 0, 1, 0, &mapped);
+        g_Ctx_14D3F7F10->vtbl->Map(g_Ctx_14D3F7F10, res, 0, 1, 0, &mapped);
         ConvertPixels_1401B7510(mapped.pData, flag ? 0x18 : 0, outBuf, outFmt, w, h, mapped.rowPitch, dstPitch);
-        g_Ctx_14D3F7F08->vtbl->Unmap(g_Ctx_14D3F7F08, res, 0);
+        g_Ctx_14D3F7F10->vtbl->Unmap(g_Ctx_14D3F7F10, res, 0);
         ((void (__fastcall*)(void*))res->vtbl[2])(res);
     }
 }
@@ -596,14 +597,14 @@ extern "C" DECOMP_NOINLINE void ReadbackCapture_140404640(u32 x, u32 y, u32 w, u
 extern "C" DECOMP_NOINLINE void QueueDoubleCmd_1403FBBA0()
 {
     PreCmd_1403DF090();
-    if (g_CmdEnabled_14171AC60 > 0)
+    if (g_CmdEnabled_14171AC64 > 0)
     {
-        CmdBuf* c1 = g_CmdAlloc_1411DF288((void*)CmdTargetA_14026AA10, 8, 7);
-        *(void**)(c1->base + c1->offset) = (void*)CmdCbA_1403FBB00;
-        g_CmdSubmit_1411DF290(8);
-        CmdBuf* c2 = g_CmdAlloc_1411DF288((void*)CmdTargetA_14026AA10, 8, 7);
-        *(void**)(c2->base + c2->offset) = (void*)CmdCbB_1403FB500;
-        g_CmdSubmit_1411DF290(8);
+        CmdBuf* c1 = g_CmdAlloc_14C1DF318((void*)CmdTargetA_14026AA50, 8, 7);
+        *(void**)(c1->base + c1->offset) = (void*)CmdCbA_1403FBB20;
+        g_CmdSubmit_14C1DF328(8);
+        CmdBuf* c2 = g_CmdAlloc_14C1DF318((void*)CmdTargetA_14026AA50, 8, 7);
+        *(void**)(c2->base + c2->offset) = (void*)CmdCbB_1403FB510;
+        g_CmdSubmit_14C1DF328(8);
     }
 }
 } // namespace detail_fresh_m
@@ -769,7 +770,7 @@ struct MatSysObj
 extern "C" MemAllocObj* g_pMemAlloc_14D40B538;
 extern "C" MemAllocObj* GetMemAlloc_140462930();
 extern "C" void* Clear_14119FFD0(void*, int, size_t);
-extern "C" DeviceObj* g_D3DDevice_14D3F7B08;
+extern "C" DeviceObj* g_D3DDevice_14D3F7F08;
 
 extern "C" u32 g_BaseW_14D3F7F90;
 extern "C" u32 g_BaseH_14D3F7F94;
@@ -824,7 +825,7 @@ static FORCEINLINE void CreateBufWithStaging(u32 byteWidth, u32 stride, const vo
     sub.pSysMem = data;
     sub.sysMemPitch = 0;
     sub.sysMemSlicePitch = 0;
-    g_D3DDevice_14D3F7B08->vtbl->CreateBuffer(g_D3DDevice_14D3F7B08, &bd, &sub, outBuf);
+    g_D3DDevice_14D3F7F08->vtbl->CreateBuffer(g_D3DDevice_14D3F7F08, &bd, &sub, outBuf);
     if (outStaging)
     {
         bd.usage = 3;
@@ -832,7 +833,7 @@ static FORCEINLINE void CreateBufWithStaging(u32 byteWidth, u32 stride, const vo
         bd.cpuAccessFlags = 0x20000;
         bd.miscFlags = 0x40;
         bd.structureByteStride = stride;
-        g_D3DDevice_14D3F7B08->vtbl->CreateBuffer(g_D3DDevice_14D3F7B08, &bd, nullptr, outStaging);
+        g_D3DDevice_14D3F7F08->vtbl->CreateBuffer(g_D3DDevice_14D3F7F08, &bd, nullptr, outStaging);
     }
 }
 
@@ -854,11 +855,11 @@ extern "C" DECOMP_NOINLINE void InitTbl_1403F1A10(u32 count, u32 stride, u32 unu
         sub.pSysMem = initData;
         sub.sysMemPitch = 0;
         sub.sysMemSlicePitch = 0;
-        g_D3DDevice_14D3F7B08->vtbl->CreateBuffer(g_D3DDevice_14D3F7B08, &bd, &sub, outBuf);
+        g_D3DDevice_14D3F7F08->vtbl->CreateBuffer(g_D3DDevice_14D3F7F08, &bd, &sub, outBuf);
     }
     else
     {
-        g_D3DDevice_14D3F7B08->vtbl->CreateBuffer(g_D3DDevice_14D3F7B08, &bd, nullptr, outBuf);
+        g_D3DDevice_14D3F7F08->vtbl->CreateBuffer(g_D3DDevice_14D3F7F08, &bd, nullptr, outBuf);
     }
 
     if (outStaging)
@@ -866,7 +867,7 @@ extern "C" DECOMP_NOINLINE void InitTbl_1403F1A10(u32 count, u32 stride, u32 unu
         bd.usage = 3;
         bd.bindFlags = 0;
         bd.cpuAccessFlags = 0x20000;
-        g_D3DDevice_14D3F7B08->vtbl->CreateBuffer(g_D3DDevice_14D3F7B08, &bd, nullptr, outStaging);
+        g_D3DDevice_14D3F7F08->vtbl->CreateBuffer(g_D3DDevice_14D3F7F08, &bd, nullptr, outStaging);
     }
 
     if (outSrv)
@@ -877,7 +878,7 @@ extern "C" DECOMP_NOINLINE void InitTbl_1403F1A10(u32 count, u32 stride, u32 unu
         srv.firstElement = 0;
         srv.numElements = count;
         srv.pad10 = 0;
-        g_D3DDevice_14D3F7B08->vtbl->CreateSRV(g_D3DDevice_14D3F7B08, *outBuf, &srv, outSrv);
+        g_D3DDevice_14D3F7F08->vtbl->CreateSRV(g_D3DDevice_14D3F7F08, *outBuf, &srv, outSrv);
     }
 
     if (outUav)
@@ -888,7 +889,7 @@ extern "C" DECOMP_NOINLINE void InitTbl_1403F1A10(u32 count, u32 stride, u32 unu
         uav.firstElement = 0;
         uav.numElements = count;
         uav.flags = 0;
-        g_D3DDevice_14D3F7B08->vtbl->CreateUAV(g_D3DDevice_14D3F7B08, *outBuf, &uav, outUav);
+        g_D3DDevice_14D3F7F08->vtbl->CreateUAV(g_D3DDevice_14D3F7F08, *outBuf, &uav, outUav);
     }
 }
 
@@ -1098,13 +1099,13 @@ struct BitMapInfoHeader
     u32 bmiColors;
 };
 
-extern "C" DeviceObj* g_D3DDevice_14D3F7E98;
-extern "C" CtxObj* g_Ctx_14D3F7EA0;
+extern "C" DeviceObj* g_Device_14D3F7F08;
+extern "C" CtxObj* g_DeviceContext_14D3F7F10;
 extern "C" void* AllocHlBuf_1403EF6E0(u32 sz, u32 z, u32 cnt);
 extern "C" void* MemCpy_14119E100(void* dst, const void* src, size_t n);
 extern "C" void FreeBufSet_1403F2140(BufSet3f1* set);
 extern "C" void EnsureGlobalBufs_1403F1B30(void* global);
-extern "C" u8* g_GlobalSys_1421DF470;
+extern "C" u8* g_GlobalSys_14C1DF458;
 
 extern "C" void (__fastcall* g_LockCS_141296920)(void* cs);
 extern "C" void (__fastcall* g_UnlockCS_141296928)(void* cs);
@@ -1125,22 +1126,22 @@ extern "C" void FlushState_14040D520();
 extern "C" u16 g_BoundTex5_141CFB058;
 extern "C" void SetTexSlot_140413580(u32 slot, u32 tex, u32 a3);
 
-extern "C" void* g_Hwnd_1671FC5B0;
-extern "C" u32 g_CapW_1671FB878;
-extern "C" u32 g_CapH_1671FB87C;
-extern "C" u32 g_CapX_1671FB868;
-extern "C" u32 g_CapY_1671FB86C;
-extern "C" void* g_CapDstBuf_1671FB870;
-extern "C" void* (__fastcall* g_GetDC_141296DB0)(void* hwnd);
-extern "C" void* (__fastcall* g_CreateCompatDC_141295770)(void* hdc);
-extern "C" void* (__fastcall* g_CreateCompatBmp_141295758)(void* hdc, s32 w, s32 h);
-extern "C" void* (__fastcall* g_SelectObject_141295750)(void* hdc, void* obj);
-extern "C" s32 (__fastcall* g_SetStretchBltMode_141295730)(void* hdc, s32 mode);
-extern "C" s32 (__fastcall* g_StretchBlt_141295720)(void*, s32, s32, s32, s32, void*, s32, s32, s32, s32, u32);
-extern "C" s32 (__fastcall* g_GetDIBits_141295728)(void*, void*, u32, u32, void*, void*, u32);
-extern "C" s32 (__fastcall* g_ReleaseDC_141296C88)(void*, void*);
-extern "C" s32 (__fastcall* g_DeleteDC_141295778)(void*);
-extern "C" s32 (__fastcall* g_DeleteObject_141295790)(void*);
+extern "C" void* g_Hwnd_1671FC580;
+extern "C" u32 g_CapW_1671FB948;
+extern "C" u32 g_CapH_1671FB94C;
+extern "C" u32 g_CapX_1671FB938;
+extern "C" u32 g_CapY_1671FB93C;
+extern "C" void* g_CapDstBuf_1671FB940;
+extern "C" void* (__fastcall* g_GetDC_141296C78)(void* hwnd);
+extern "C" void* (__fastcall* g_CreateCompatDC_141296238)(void* hdc);
+extern "C" void* (__fastcall* g_CreateCompatBmp_141296228)(void* hdc, s32 w, s32 h);
+extern "C" void* (__fastcall* g_SelectObject_141296230)(void* hdc, void* obj);
+extern "C" s32 (__fastcall* g_SetStretchBltMode_141296200)(void* hdc, s32 mode);
+extern "C" s32 (__fastcall* g_StretchBlt_1412961E8)(void*, s32, s32, s32, s32, void*, s32, s32, s32, s32, u32);
+extern "C" s32 (__fastcall* g_GetDIBits_1412961F8)(void*, void*, u32, u32, void*, void*, u32);
+extern "C" s32 (__fastcall* g_ReleaseDC_141296AB8)(void*, void*);
+extern "C" s32 (__fastcall* g_DeleteDC_141296248)(void*);
+extern "C" s32 (__fastcall* g_DeleteObject_141296260)(void*);
 }
 using namespace W8FreshP;
 
@@ -1157,18 +1158,18 @@ static FORCEINLINE void CreateStructBuf(u32 count, u32 stride, const void* initD
     if (initData)
     {
         SubresData sub = { initData, 0, 0 };
-        g_D3DDevice_14D3F7E98->vtbl->CreateBuffer(g_D3DDevice_14D3F7E98, &bd, &sub, outBuf);
+        g_Device_14D3F7F08->vtbl->CreateBuffer(g_Device_14D3F7F08, &bd, &sub, outBuf);
     }
     else
     {
-        g_D3DDevice_14D3F7E98->vtbl->CreateBuffer(g_D3DDevice_14D3F7E98, &bd, nullptr, outBuf);
+        g_Device_14D3F7F08->vtbl->CreateBuffer(g_Device_14D3F7F08, &bd, nullptr, outBuf);
     }
     if (outStaging)
     {
         bd.usage = 3;
         bd.bindFlags = 0;
         bd.cpuAccessFlags = 0x20000;
-        g_D3DDevice_14D3F7E98->vtbl->CreateBuffer(g_D3DDevice_14D3F7E98, &bd, nullptr, outStaging);
+        g_Device_14D3F7F08->vtbl->CreateBuffer(g_Device_14D3F7F08, &bd, nullptr, outStaging);
     }
     if (outSrv)
     {
@@ -1178,7 +1179,7 @@ static FORCEINLINE void CreateStructBuf(u32 count, u32 stride, const void* initD
         srv.firstElement = 0;
         srv.numElements = count;
         srv.pad10 = 0;
-        g_D3DDevice_14D3F7E98->vtbl->CreateSRV(g_D3DDevice_14D3F7E98, *outBuf, &srv, outSrv);
+        g_Device_14D3F7F08->vtbl->CreateSRV(g_Device_14D3F7F08, *outBuf, &srv, outSrv);
     }
     if (outUav)
     {
@@ -1188,7 +1189,7 @@ static FORCEINLINE void CreateStructBuf(u32 count, u32 stride, const void* initD
         uav.firstElement = 0;
         uav.numElements = count;
         uav.flags = 0;
-        g_D3DDevice_14D3F7E98->vtbl->CreateUAV(g_D3DDevice_14D3F7E98, *outBuf, &uav, outUav);
+        g_Device_14D3F7F08->vtbl->CreateUAV(g_Device_14D3F7F08, *outBuf, &uav, outUav);
     }
 }
 
@@ -1226,13 +1227,13 @@ extern "C" DECOMP_NOINLINE void InitBufSet3_1403F1EB0(BufSet3f1* out, const SrcD
 // @decomp va=0x1403f21e0 symbol=UpdateHolder_1403F21E0 status=cleaned name=UpdateStructuredBufferHolder subsys=rendering
 extern "C" DECOMP_NOINLINE void UpdateHolder_1403F21E0(void* unused, Holder3f2* h, u16 slotIdx)
 {
-    void* glob = g_GlobalSys_1421DF470;
+    void* glob = g_GlobalSys_14C1DF458;
     if (!h->src->uploaded)
     {
         MappedSubres mapped;
-        g_Ctx_14D3F7EA0->vtbl->Map(g_Ctx_14D3F7EA0, h->src->gpuBuf, 0, 4, 0, &mapped);
+        g_DeviceContext_14D3F7F10->vtbl->Map(g_DeviceContext_14D3F7F10, h->src->gpuBuf, 0, 4, 0, &mapped);
         MemCpy_14119E100(mapped.pData, h->src->srcData, h->src->byteSize);
-        g_Ctx_14D3F7EA0->vtbl->Unmap(g_Ctx_14D3F7EA0, h->src->gpuBuf, 0);
+        g_DeviceContext_14D3F7F10->vtbl->Unmap(g_DeviceContext_14D3F7F10, h->src->gpuBuf, 0);
         h->src->uploaded = 1;
     }
     if (!h->src->staging)
@@ -1252,7 +1253,7 @@ extern "C" DECOMP_NOINLINE void UpdateHolder_1403F21E0(void* unused, Holder3f2* 
             u32 data[10] = {};
             data[0] = h->src->count;
             void** ptrs = *(void***)((u8*)glob + 8);
-            g_Ctx_14D3F7EA0->vtbl->UpdateSubres(g_Ctx_14D3F7EA0, ptrs[0], 0, &box, data, 0, 0);
+            g_DeviceContext_14D3F7F10->vtbl->UpdateSubres(g_DeviceContext_14D3F7F10, ptrs[0], 0, &box, data, 0, 0);
         }
         {
             u32 base = idx * 0x1c;
@@ -1263,7 +1264,7 @@ extern "C" DECOMP_NOINLINE void UpdateHolder_1403F21E0(void* unused, Holder3f2* 
             row.c = 1;
             row.d = 1;
             void** ptrs = *(void***)((u8*)glob + 8);
-            g_Ctx_14D3F7EA0->vtbl->UpdateSubres(g_Ctx_14D3F7EA0, ptrs[1], 0, &box, &row, 0, 0);
+            g_DeviceContext_14D3F7F10->vtbl->UpdateSubres(g_DeviceContext_14D3F7F10, ptrs[1], 0, &box, &row, 0, 0);
         }
         *(u32*)(h->dirtyObj + 0x10) = 0;
         h->lastGen = h->src->gen;
@@ -1274,29 +1275,29 @@ extern "C" DECOMP_NOINLINE void UpdateHolder_1403F21E0(void* unused, Holder3f2* 
 // @decomp va=0x140404ed0 symbol=CaptureGdiScreen_140404ED0 status=cleaned name=CaptureGdiScreen subsys=rendering
 extern "C" DECOMP_NOINLINE void CaptureGdiScreen_140404ED0()
 {
-    void* hdc = g_GetDC_141296DB0(g_Hwnd_1671FC5B0);
-    s32 w = (s32)g_CapW_1671FB878;
-    s32 h = (s32)g_CapH_1671FB87C;
-    void* memDc = g_CreateCompatDC_141295770(hdc);
-    void* bmp = g_CreateCompatBmp_141295758(hdc, w, h);
-    g_SelectObject_141295750(memDc, bmp);
-    g_SetStretchBltMode_141295730(memDc, 3);
-    g_StretchBlt_141295720(memDc, 0, 0, w, h, hdc, 0, 0, (s32)g_CapX_1671FB868, (s32)g_CapY_1671FB86C, 0xcc0020u);
+    void* hdc = g_GetDC_141296C78(g_Hwnd_1671FC580);
+    s32 w = (s32)g_CapW_1671FB948;
+    s32 h = (s32)g_CapH_1671FB94C;
+    void* memDc = g_CreateCompatDC_141296238(hdc);
+    void* bmp = g_CreateCompatBmp_141296228(hdc, w, h);
+    g_SelectObject_141296230(memDc, bmp);
+    g_SetStretchBltMode_141296200(memDc, 3);
+    g_StretchBlt_1412961E8(memDc, 0, 0, w, h, hdc, 0, 0, (s32)g_CapX_1671FB938, (s32)g_CapY_1671FB93C, 0xcc0020u);
 
     BitMapInfoHeader bih = {};
     bih.biSize = 0x28;
-    g_GetDIBits_141295728(memDc, bmp, 0, 0, nullptr, &bih, 0);
+    g_GetDIBits_1412961F8(memDc, bmp, 0, 0, nullptr, &bih, 0);
     if (bih.biBitCount != 0x18 || bih.biSizeImage <= 0)
     {
         bih.biSizeImage = (u32)(w * h * 3);
         bih.biBitCount = 0x18;
     }
     bih.biCompression = 0;
-    g_GetDIBits_141295728(memDc, bmp, 0, (u32)bih.biHeight, g_CapDstBuf_1671FB870, &bih, 0);
+    g_GetDIBits_1412961F8(memDc, bmp, 0, (u32)bih.biHeight, g_CapDstBuf_1671FB940, &bih, 0);
     if (hdc)
-        g_ReleaseDC_141296C88(nullptr, hdc);
-    g_DeleteDC_141295778(memDc);
-    g_DeleteObject_141295790(bmp);
+        g_ReleaseDC_141296AB8(nullptr, hdc);
+    g_DeleteDC_141296248(memDc);
+    g_DeleteObject_141296260(bmp);
 }
 } // namespace detail_fresh_p
 
@@ -1449,13 +1450,13 @@ extern "C" void VecEnsure_140226BF0(UtlVec* vec, s32 delta);
 extern "C" void* MemCpy_14119E100(void* dst, const void* src, size_t n);
 
 // 0x140405070 globals
-extern "C" FmtEntry g_FmtTable_141316890[];
+extern "C" FmtEntry g_FmtTable_141716900[];
 extern "C" void ReadbackCap_140404640(s32 x, s32 y, s32 w, s32 h, void* dst, s32 fmt, u32 pitch, u8 flag);
 static FORCEINLINE ResObj* CaptureRT_140404470(s32 x, s32 y, s32 w, s32 h, u8 flag)
 {
     return reinterpret_cast<ResObj*>(::CaptureRT_140404470(static_cast<u32>(x), static_cast<u32>(y), static_cast<u32>(w), static_cast<u32>(h), flag));
 }
-extern "C" CtxObj* g_Ctx_14D3F7EA0;
+extern "C" CtxObj* g_DeviceContext_14D3F7F10;
 extern "C" void BlitConvert_140404780(void* src, u32 srcPitchDwords, s32 sw, s32 sh, void* dst, s32 dw, s32 dh);
 extern "C" void ConvertPix_1401B7510(void* src, s32 srcFmt, void* dst, s32 dstFmt, s32 w, s32 h, u32 srcPitch, u32 dstPitch);
 
@@ -1464,16 +1465,16 @@ extern "C" u8 g_SyncState_1635A7300[];
 extern "C" void FlushRing_1403DEB90(void* state);
 extern "C" void PostFlushA_1403DEE10();
 extern "C" void PostFlushB_1403E6860();
-extern "C" u32 g_FrameGen_1635A73F8;
-extern "C" CmdBuf* (__fastcall* g_CmdAlloc_1411DF288)(void* fn, u32 sz, u32 align);
-extern "C" void (__fastcall* g_CmdSubmit_1411DF290)(u32 sz);
-extern "C" void CmdTarget_14026AA30();
+extern "C" u32 g_FrameGen_1635A7288;
+extern "C" CmdBuf* (__fastcall* g_CmdAlloc_14C1DF318)(void* fn, u32 sz, u32 align);
+extern "C" void (__fastcall* g_CmdSubmit_14C1DF328)(u32 sz);
+extern "C" void CmdTarget_14026AA50();
 extern "C" void CmdCb0_1403DE970();
-extern "C" void CmdCb1_1403DE8D0();
-extern "C" void CmdCb2_1403DE8A0();
-extern "C" void CmdCb3_1403DE8B0();
-extern "C" ModeHolder* g_SyncMode_141985BC0;
-extern "C" u32 g_PendingJob_14171A9C0;
+extern "C" void CmdCb1_1403DE960();
+extern "C" void CmdCb2_1403DE900();
+extern "C" void CmdCb3_1403DE930();
+extern "C" ModeHolder* g_SyncMode_141985BE8;
+extern "C" u32 g_PendingJob_14171A9D8;
 extern "C" void JT_Wait_14045BF20(u32 job, u32 a, s64 b);
 extern "C" u32 AllocJob_14045CDF0();
 extern "C" JobEntry g_Jobs_167EE3E00[];
@@ -1527,7 +1528,7 @@ extern "C" DECOMP_NOINLINE void CopyConvertRT_140405070(const RectBox* src, cons
 {
     if (src->w == dst->w && src->h == dst->h)
     {
-        const u8* fe = (const u8*)&g_FmtTable_141316890[fmt];
+        const u8* fe = (const u8*)&g_FmtTable_141716900[fmt];
         u32 bpp = (fe[0x1f] & 1) ? 0 : fe[0x18];
         u32 pitch = dstPitch;
         if (!pitch)
@@ -1542,17 +1543,17 @@ extern "C" DECOMP_NOINLINE void CopyConvertRT_140405070(const RectBox* src, cons
     if (fmt == 0)
     {
         MappedSubres mapped;
-        g_Ctx_14D3F7EA0->vtbl->Map(g_Ctx_14D3F7EA0, tex, 0, 1, 0, &mapped);
+        g_DeviceContext_14D3F7F10->vtbl->Map(g_DeviceContext_14D3F7F10, tex, 0, 1, 0, &mapped);
         BlitConvert_140404780(mapped.pData, mapped.rowPitch >> 2, src->w, src->h, outBuf, dst->w, dst->h);
-        g_Ctx_14D3F7EA0->vtbl->Unmap(g_Ctx_14D3F7EA0, tex, 0);
+        g_DeviceContext_14D3F7F10->vtbl->Unmap(g_DeviceContext_14D3F7F10, tex, 0);
     }
     else
     {
         u8* tmp = (u8*)MAlloc((size_t)(dst->w * dst->h * 4));
         MappedSubres mapped;
-        g_Ctx_14D3F7EA0->vtbl->Map(g_Ctx_14D3F7EA0, tex, 0, 1, 0, &mapped);
+        g_DeviceContext_14D3F7F10->vtbl->Map(g_DeviceContext_14D3F7F10, tex, 0, 1, 0, &mapped);
         BlitConvert_140404780(mapped.pData, mapped.rowPitch >> 2, src->w, src->h, tmp, dst->w, dst->h);
-        g_Ctx_14D3F7EA0->vtbl->Unmap(g_Ctx_14D3F7EA0, tex, 0);
+        g_DeviceContext_14D3F7F10->vtbl->Unmap(g_DeviceContext_14D3F7F10, tex, 0);
         ConvertPix_1401B7510(tmp, 0, outBuf, fmt, dst->w, dst->h, (u32)(dst->w * 4), dstPitch);
         MFree(tmp);
     }
@@ -1566,31 +1567,31 @@ extern "C" DECOMP_NOINLINE void SyncFrame_1403DEE90()
     FlushRing_1403DEB90(g_SyncState_1635A7300);
     PostFlushA_1403DEE10();
     PostFlushB_1403E6860();
-    ++g_FrameGen_1635A73F8;
-    CmdBuf* c = g_CmdAlloc_1411DF288((void*)CmdTarget_14026AA30, 8, 7);
+    ++g_FrameGen_1635A7288;
+    CmdBuf* c = g_CmdAlloc_14C1DF318((void*)CmdTarget_14026AA50, 8, 7);
     *(void**)(c->base + c->offset) = (void*)CmdCb0_1403DE970;
-    g_CmdSubmit_1411DF290(8);
+    g_CmdSubmit_14C1DF328(8);
 
-    switch (g_SyncMode_141985BC0->mode)
+    switch (g_SyncMode_141985BE8->mode)
     {
     case 0:
     {
-        JT_Wait_14045BF20(g_PendingJob_14171A9C0, 0, -1);
-        g_PendingJob_14171A9C0 = 0x3000;
-        CmdBuf* c2 = g_CmdAlloc_1411DF288((void*)CmdTarget_14026AA30, 8, 7);
-        *(void**)(c2->base + c2->offset) = (void*)CmdCb1_1403DE8D0;
-        g_CmdSubmit_1411DF290(8);
+        JT_Wait_14045BF20(g_PendingJob_14171A9D8, 0, -1);
+        g_PendingJob_14171A9D8 = 0x3000;
+        CmdBuf* c2 = g_CmdAlloc_14C1DF318((void*)CmdTarget_14026AA50, 8, 7);
+        *(void**)(c2->base + c2->offset) = (void*)CmdCb1_1403DE960;
+        g_CmdSubmit_14C1DF328(8);
         break;
     }
     case 1:
     {
-        JT_Wait_14045BF20(g_PendingJob_14171A9C0, 0, -1);
-        g_PendingJob_14171A9C0 = 0x3000;
+        JT_Wait_14045BF20(g_PendingJob_14171A9D8, 0, -1);
+        g_PendingJob_14171A9D8 = 0x3000;
         break;
     }
     case 2:
     {
-        JT_Wait_14045BF20(g_PendingJob_14171A9C0, 0, -1);
+        JT_Wait_14045BF20(g_PendingJob_14171A9D8, 0, -1);
         u32 idx = AllocJob_14045CDF0();
         JobEntry* j = &g_Jobs_167EE3E00[idx];
         j->arg0 = 0;
@@ -1602,19 +1603,19 @@ extern "C" DECOMP_NOINLINE void SyncFrame_1403DEE90()
         j->n18 = 0;
         j->n1c = 0;
         j->n28 = 0;
-        g_PendingJob_14171A9C0 = (((u32)(j->gen >> 32)) & 0xfffff000u) | idx | 0x3000u;
-        CmdBuf* c2 = g_CmdAlloc_1411DF288((void*)CmdTarget_14026AA30, 8, 7);
-        *(void**)(c2->base + c2->offset) = (void*)CmdCb2_1403DE8A0;
-        g_CmdSubmit_1411DF290(8);
+        g_PendingJob_14171A9D8 = (((u32)(j->gen >> 32)) & 0xfffff000u) | idx | 0x3000u;
+        CmdBuf* c2 = g_CmdAlloc_14C1DF318((void*)CmdTarget_14026AA50, 8, 7);
+        *(void**)(c2->base + c2->offset) = (void*)CmdCb2_1403DE900;
+        g_CmdSubmit_14C1DF328(8);
         break;
     }
     case 3:
     {
-        JT_Wait_14045BF20(g_PendingJob_14171A9C0, 0, -1);
-        g_PendingJob_14171A9C0 = 0x3000;
-        CmdBuf* c2 = g_CmdAlloc_1411DF288((void*)CmdTarget_14026AA30, 8, 7);
-        *(void**)(c2->base + c2->offset) = (void*)CmdCb3_1403DE8B0;
-        g_CmdSubmit_1411DF290(8);
+        JT_Wait_14045BF20(g_PendingJob_14171A9D8, 0, -1);
+        g_PendingJob_14171A9D8 = 0x3000;
+        CmdBuf* c2 = g_CmdAlloc_14C1DF318((void*)CmdTarget_14026AA50, 8, 7);
+        *(void**)(c2->base + c2->offset) = (void*)CmdCb3_1403DE930;
+        g_CmdSubmit_14C1DF328(8);
         break;
     }
     }

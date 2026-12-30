@@ -371,14 +371,14 @@ static FORCEINLINE u16 LinkedListAllocImpl(LinkedList10* __restrict self, int& o
     return elem;
 }
 
-extern "C" int g_ll_ovf_1406B3510, g_ll_inv_1406B3510;
-extern "C" int g_ll_ovf_1406BB000, g_ll_inv_1406BB000;
-extern "C" int g_ll_ovf_1406BB220, g_ll_inv_1406BB220;
-extern "C" int g_tn_gf_1406B61B0, g_tn_if_1406B61B0;
-extern "C" int g_tn_gf_1406B63C0, g_tn_if_1406B63C0;
-extern "C" int g_tn_gf_14070E6D0, g_tn_if_14070E6D0;
-extern "C" TailVector<8> g_ptrvec_140698AE0;
-extern "C" ScriptBinding::SQTypeTag g_entClass_1406AEE40;
+extern "C" int g_ll_ovf_1696DCE38, g_ll_inv_1696CDE2C;
+extern "C" int g_ll_ovf_1696CDE1C, g_ll_inv_1696CDA80;
+extern "C" int g_ll_ovf_1696D3AD0, g_ll_inv_1696CFB34;
+extern "C" int g_tn_gf_1696D2118, g_tn_if_1696D2114;
+extern "C" int g_tn_gf_1696D32B0, g_tn_if_1696CEAA8;
+extern "C" int g_tn_gf_1696DDC78, g_tn_if_1696DE494;
+extern "C" TailVector<8> g_ptrvec_16434DBD8;
+extern "C" ScriptBinding::SQTypeTag g_entClass_141F30CF0;
 extern "C" void SyncPropAnimCycle_1407CDFA0(void*, void*, float, float, const char*);
 
 } // namespace ClientContainerClones
@@ -388,37 +388,37 @@ namespace ClientContainerClones
 // @decomp va=0x1406b3510 symbol=LinkedList10_AllocNode_1406B3510 status=cleaned name=CUtlLinkedList<Elem10>::AllocNode_A subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 LinkedList10_AllocNode_1406B3510(LinkedList10* __restrict self)
 {
-    return LinkedListAllocImpl(self, g_ll_ovf_1406B3510, g_ll_inv_1406B3510);
+    return LinkedListAllocImpl(self, g_ll_ovf_1696DCE38, g_ll_inv_1696CDE2C);
 }
 
 // @decomp va=0x1406bb000 symbol=LinkedList10_AllocNode_1406BB000 status=cleaned name=CUtlLinkedList<Elem10>::AllocNode_B subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 LinkedList10_AllocNode_1406BB000(LinkedList10* __restrict self)
 {
-    return LinkedListAllocImpl(self, g_ll_ovf_1406BB000, g_ll_inv_1406BB000);
+    return LinkedListAllocImpl(self, g_ll_ovf_1696CDE1C, g_ll_inv_1696CDA80);
 }
 
 // @decomp va=0x1406bb220 symbol=LinkedList10_AllocNode_1406BB220 status=cleaned name=CUtlLinkedList<Elem10>::AllocNode_C subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 LinkedList10_AllocNode_1406BB220(LinkedList10* __restrict self)
 {
-    return LinkedListAllocImpl(self, g_ll_ovf_1406BB220, g_ll_inv_1406BB220);
+    return LinkedListAllocImpl(self, g_ll_ovf_1696D3AD0, g_ll_inv_1696CFB34);
 }
 
 // @decomp va=0x1406b61b0 symbol=TreeNewNode_1406B61B0 status=cleaned name=CUtlRBTree<Node16>::NewNode_A subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_1406B61B0(Tree<Node16>* __restrict tree)
 {
-    return TreeNewNodeImpl(tree, g_tn_gf_1406B61B0, g_tn_if_1406B61B0);
+    return TreeNewNodeImpl(tree, g_tn_gf_1696D2118, g_tn_if_1696D2114);
 }
 
 // @decomp va=0x1406b63c0 symbol=TreeNewNode_1406B63C0 status=cleaned name=CUtlRBTree<Node16>::NewNode_B subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_1406B63C0(Tree<Node16>* __restrict tree)
 {
-    return TreeNewNodeImpl(tree, g_tn_gf_1406B63C0, g_tn_if_1406B63C0);
+    return TreeNewNodeImpl(tree, g_tn_gf_1696D32B0, g_tn_if_1696CEAA8);
 }
 
 // @decomp va=0x14070e6d0 symbol=TreeNewNode_14070E6D0 status=cleaned name=CUtlRBTree<Node16>::NewNode_C subsys=client_entities
 extern "C" DECOMP_NOINLINE u16 TreeNewNode_14070E6D0(Tree<Node16>* __restrict tree)
 {
-    return TreeNewNodeImpl(tree, g_tn_gf_14070E6D0, g_tn_if_14070E6D0);
+    return TreeNewNodeImpl(tree, g_tn_gf_1696DDC78, g_tn_if_1696DE494);
 }
 
 // @decomp va=0x14070e260 symbol=GrowExternalStorage_14070E260 status=cleaned name=CUtlMemory<Elem48>::GrowExternalStorage subsys=client_entities
@@ -430,7 +430,7 @@ extern "C" DECOMP_NOINLINE void GrowExternalStorage_14070E260(UtlMemExt<48>* __r
 // @decomp va=0x140698ae0 symbol=AppendPointer_140698AE0 status=cleaned name=CUtlVector<void*>::AppendPointer subsys=client_entities
 extern "C" DECOMP_NOINLINE int AppendPointer_140698AE0(void*, void* const* __restrict value)
 {
-    auto& list = g_ptrvec_140698AE0;
+    auto& list = g_ptrvec_16434DBD8;
     int index = list.m_Size;
     list.AddMultipleToTail(1);
     reinterpret_cast<void**>(list.m_Memory.m_pMemory)[index] = *value;
@@ -448,7 +448,7 @@ extern "C" DECOMP_NOINLINE int SQ_ApplyNamed_1406AEE40(ScriptBinding::VM* vm)
     float second = args[3].type == 0x05000004 ? args[3].number : float(args[3].integer);
     float first = args[2].type == 0x05000004 ? args[2].number : float(args[2].integer);
     ScriptBinding::Value arg = args[1];
-    void* entity = ScriptBinding::CastType(arg.tagLane, &arg, &g_entClass_1406AEE40);
+    void* entity = ScriptBinding::CastType(arg.tagLane, &arg, &g_entClass_141F30CF0);
     SyncPropAnimCycle_1407CDFA0(receiver, entity, first, second, name);
     return ScriptBinding::Finish(vm, 0);
 }
@@ -1030,7 +1030,7 @@ struct UtlVec64Global
     s32          m_Size;
 };
 
-extern "C" UtlVec64Global g_Vec64_164323510;
+extern "C" UtlVec64Global g_Vec64_1643234F8;
 
 struct Vec3 { f32 x, y, z; };
 struct EntityWithPos
@@ -1058,12 +1058,12 @@ extern "C" {
 // @decomp va=0x14069aee0 symbol=UtlVec64_AddToTail status=cleaned name=CUtlVector<Elem64>::AddToTail subsys=client_entities
 DECOMP_NOINLINE s32 UtlVec64_AddToTail(void*, const Elem64* pSrc)
 {
-    s32 elem = g_Vec64_164323510.m_Size;
+    s32 elem = g_Vec64_1643234F8.m_Size;
     s64 nNewSize = static_cast<s64>(elem + 1);
-    if (nNewSize - g_Vec64_164323510.m_Memory.m_nAllocationCount > 0)
-        g_Vec64_164323510.m_Memory.EnsureCapacity(nNewSize);
-    g_Vec64_164323510.m_Size++;
-    *reinterpret_cast<Elem64*>(g_Vec64_164323510.m_Memory.m_pMemory + static_cast<s64>(elem) * 64) = *pSrc;
+    if (nNewSize - g_Vec64_1643234F8.m_Memory.m_nAllocationCount > 0)
+        g_Vec64_1643234F8.m_Memory.EnsureCapacity(nNewSize);
+    g_Vec64_1643234F8.m_Size++;
+    *reinterpret_cast<Elem64*>(g_Vec64_1643234F8.m_Memory.m_pMemory + static_cast<s64>(elem) * 64) = *pSrc;
     return elem;
 }
 

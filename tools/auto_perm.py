@@ -119,8 +119,8 @@ def _materialize_code(src: str) -> str:
     return "".join(lines)
 
 
-def materialize_locals(src: str, max_variants: int = 32) -> list[tuple[str, str]]:
-    """Try one scalar or pointer temporary at a time using MSVC's carry intrinsics.
+def materialize_locals(src: str, max_variants: int = 32, *, simd: bool = False) -> list[tuple[str, str]]:
+    """Try one scalar or pointer temporary at a time using MSVC intrinsics.
 
     Copy-initialize the declared type before passing its bits to the intrinsic.
     Review the winning source and run the data reference checks before promotion.
@@ -167,17 +167,22 @@ def materialize_locals(src: str, max_variants: int = 32) -> list[tuple[str, str]
             continue
         narrow = kind in ("unsigned", "int", "u32", "s32")
         storage = "unsigned" if narrow else "unsigned __int64"
-        intrinsic = "_addcarry_u32" if narrow else "_addcarry_u64"
         declared = (qualifier or "") + kind
         cast = "reinterpret_cast" if pointer else "static_cast"
+        input_bits = f"{cast}<{storage}>({name}Input)"
+        width = 32 if narrow else 64
+        if simd:
+            simd_bits = f"_mm_cvtsi128_si{width}(_mm_cvtsi{width}_si128({input_bits}))"
+            bit_lines = [f"{storage} {name}Bits = {simd_bits};"]
+        else:
+            bit_lines = [f"{storage} {name}Bits;", f"_addcarry_u{width}(0, {input_bits}, 0, &{name}Bits);"]
         lines = [
             f"{declared} {name}Input = {expr};",
-            f"{storage} {name}Bits;",
-            f"{intrinsic}(0, {cast}<{storage}>({name}Input), 0, &{name}Bits);",
+            *bit_lines,
             f"{declared} {name} = {cast}<{declared if pointer else kind}>({name}Bits);",
         ]
         line_number = src.count("\n", 0, match.start()) + 1
-        tag = f"materialize_{line_number}"
+        tag = f"{'materialize_simd' if simd else 'materialize'}_{line_number}"
         replacement = "\n".join(indent + line for line in lines)
         results.append((tag, include + src[:match.start()] + replacement + src[match.end():]))
     return results
@@ -297,19 +302,22 @@ def main() -> None:
     mode.add_argument("--flags-only", action="store_true", help="Only test compiler flag presets")
     mode.add_argument("--materialize", action="store_true",
                       help="Test separate integer and pointer results for register allocation differences")
+    mode.add_argument("--materialize-simd", action="store_true",
+                      help="Test separate integer and pointer results via SIMD intrinsics")
     mode.add_argument("--order-lines", metavar="FIRST-LAST",
                       help="Only reorder 2-6 adjacent stores you have checked for independence")
     ap.add_argument("--jobs", "-j", type=int, default=8, help="Parallel compile workers (default 8)")
     ap.add_argument("--out", help="Optional path to write best winning variant")
     args = ap.parse_args()
+    materializing = args.materialize or args.materialize_simd
 
     src_path = Path(args.file).resolve()
     src = src_path.read_text(encoding="utf-8", errors="ignore")
 
     variants: list[tuple[str, str]] = []
-    if args.materialize:
+    if materializing:
         variants.append(("baseline", src))
-        variants.extend(materialize_locals(src))
+        variants.extend(materialize_locals(src, simd=args.materialize_simd))
     elif args.order_lines:
         variants.append(("baseline", src))
         try:
@@ -339,10 +347,10 @@ def main() -> None:
         # Keep the baseline first. A target-only hit in a mixed unit cannot end the search.
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as ex:
             starts = range(0, len(tasks), args.jobs)
-            if args.materialize:
+            if materializing:
                 starts = itertools.chain((0,), range(1, len(tasks), args.jobs))
             for start in starts:
-                stop = 1 if args.materialize and start == 0 else start + args.jobs
+                stop = 1 if materializing and start == 0 else start + args.jobs
                 results = list(ex.map(search.evaluate, tasks[start:stop]))
                 tested += len(results)
                 if start == 0:
@@ -363,7 +371,7 @@ def main() -> None:
                         break
                 if valid and valid[-1]["exact"]:
                     break
-                if args.materialize and base is None:
+                if materializing and base is None:
                     break
     valid.sort(key=lambda r: (not r["exact"], -r["pct"], r["size_delta"]))
     dt = time.time() - t0

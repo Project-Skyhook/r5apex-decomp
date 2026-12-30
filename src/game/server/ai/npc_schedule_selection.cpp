@@ -1,3 +1,4 @@
+#include <intrin.h>
 #include "tier0/platform.h"
 
 namespace NPCSchedule
@@ -35,6 +36,19 @@ extern "C" DECOMP_NOINLINE int SelectSchedule_ReactJumpedOver_140EDC380(NPC* sel
     {
         self->eventTime = gpGlobals_14D4EC368->curtime;
         return 91;
+    }
+    return 0;
+}
+
+// @decomp va=0x140edc420 symbol=SelectSchedule_ReactSurprised_140EDC420 status=cleaned name=SelectSchedule_ReactSurprised subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE int SelectSchedule_ReactSurprised_140EDC420(NPC* self)
+{
+    self = reinterpret_cast<NPC*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(self))));
+
+    if (!(static_cast<byte>(self->conditions >> 16) & 1) && (static_cast<byte>(self->pendingEvents >> 4) & 1))
+    {
+        self->eventTime = gpGlobals_14D4EC368->curtime;
+        return 94;
     }
     return 0;
 }

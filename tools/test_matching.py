@@ -774,6 +774,33 @@ class MatchingTools(unittest.TestCase):
             self.assertEqual(option.count("_addcarry_"), 1)
         self.assertEqual(len(materialize_locals(src, 1)), 1)
 
+    def test_materialize_simd_locals(self):
+        src = """void Run() {
+    int narrow = Narrow();
+    s64 wide = Wide();
+    const char* pointer = Lookup();
+    const int extent = 4;
+}
+"""
+        options = dict(materialize_locals(src, simd=True))
+        self.assertEqual(list(options), ["materialize_simd_2", "materialize_simd_3", "materialize_simd_4"])
+        expected = (
+            ("int narrowInput = Narrow();", "unsigned narrowBits = "
+             "_mm_cvtsi128_si32(_mm_cvtsi32_si128(static_cast<unsigned>(narrowInput)));"),
+            ("s64 wideInput = Wide();", "unsigned __int64 wideBits = "
+             "_mm_cvtsi128_si64(_mm_cvtsi64_si128(static_cast<unsigned __int64>(wideInput)));"),
+            ("const char* pointerInput = Lookup();", "unsigned __int64 pointerBits = "
+             "_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<unsigned __int64>(pointerInput)));"),
+        )
+        for option, (initializer, transfer) in zip(options.values(), expected):
+            self.assertTrue(option.startswith("#include <intrin.h>\n"))
+            self.assertIn(initializer, option)
+            self.assertIn(transfer, option)
+            self.assertNotIn("_addcarry_", option)
+        self.assertIn("const char* pointer = reinterpret_cast<const char*>(pointerBits);",
+                      options["materialize_simd_4"])
+        self.assertEqual(len(materialize_locals(src, 1, simd=True)), 1)
+
     def test_materialize_locals_ignores_non_block_statements(self):
         src = """namespace Example {
     int shared = Read();
@@ -810,13 +837,17 @@ class MatchingTools(unittest.TestCase):
     def test_materialize_checks_baseline_before_variants(self):
         import auto_perm
 
-        cases = ((None, False, ["baseline"]), (True, True, ["baseline"]),
-                 (True, False, ["baseline", "materialize_2"]))
+        cases = [(option, baseline, gates_pass, expected)
+                 for option, variant in (("--materialize", "materialize_2"),
+                                         ("--materialize-simd", "materialize_simd_2"))
+                 for baseline, gates_pass, expected in ((None, False, ["baseline"]),
+                                                        (True, True, ["baseline"]),
+                                                        (True, False, ["baseline", variant]))]
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder) / "example.cpp"
             source.write_text("void Run() {\n    int n = Read();\n}\n")
-            for baseline, gates_pass, expected in cases:
-                with self.subTest(baseline=baseline, gates_pass=gates_pass):
+            for option, baseline, gates_pass, expected in cases:
+                with self.subTest(option=option, baseline=baseline, gates_pass=gates_pass):
                     row = dict(errors={1: 0}, exact=True, path=source, pct=100.0,
                                size_delta=0, compiled=1, target=1, name="baseline")
                     search = SimpleNamespace(focus=None)
@@ -830,7 +861,7 @@ class MatchingTools(unittest.TestCase):
                         return dict(row, exact=False, name=name)
 
                     search.evaluate = evaluate
-                    argv = ["auto_perm", str(source), "--materialize", "--jobs", "8"]
+                    argv = ["auto_perm", str(source), option, "--jobs", "8"]
                     with (patch.object(sys, "argv", argv), patch.object(auto_perm, "ROOT", Path(folder)),
                           patch.object(auto_perm, "Search", return_value=search),
                           patch.object(auto_perm, "passes_gates", return_value=gates_pass),
@@ -941,6 +972,29 @@ class MatchingTools(unittest.TestCase):
         self.assertEqual(matches(), [])
         body["bytes"] = b"\xe9" + body["bytes"][1:-1]
         self.assertEqual(matches(), [])
+
+    def test_job_tls_requires_template_slot_stride_and_cache_base(self):
+        base = 0x140000000
+        tls = SimpleNamespace(StartAddressOfRawData=base + 0x1000, EndAddressOfRawData=base + 0x1100)
+        data = {
+            0x1008: bytes.fromhex("1c000000"),
+            0x45B0D6: bytes.fromhex(
+                "65488b042558000000 448bc1 b908000000 488b10 488d054f19af27 "
+                "448b0c11 baff070000 49c1e106 4c03c8 450fb7511e"),
+            0x45CF74: bytes.fromhex(
+                "65488b042558000000 ba08000000 488b08 488d05b4faae27 "
+                "8b140a 48c1e206 4803d0 0fb74a1c 0fb7421e"),
+        }
+        image = SimpleNamespace(DIRECTORY_ENTRY_TLS=SimpleNamespace(struct=tls),
+                                get_data=lambda rva, size: data[rva][:size])
+        self.assertEqual(check_data_refs.job_thread_index_offset(image, base), 8)
+        for rva, off in ((0x1008, 0), (0x45B0D6, 13), (0x45CF74, 10),
+                         (0x45B0D6, 23), (0x45CF74, 20), (0x45CF74, 30)):
+            saved = data[rva]
+            data[rva] = saved[:off] + bytes([saved[off] ^ 1]) + saved[off + 1:]
+            with self.assertRaises(ValueError):
+                check_data_refs.job_thread_index_offset(image, base)
+            data[rva] = saved
 
     def test_material_mode_requires_template_and_both_readers(self):
         tls = SimpleNamespace(StartAddressOfRawData=0x1000, EndAddressOfRawData=0x1100)

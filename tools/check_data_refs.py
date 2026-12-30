@@ -101,6 +101,32 @@ def material_mode_offset(pe, base):
     return offset
 
 
+def job_thread_index_offset(pe, base):
+    """Cross-check the TLS slot against two other users of the per-thread job cache."""
+    offset = 8
+    tls = pe.DIRECTORY_ENTRY_TLS.struct
+    start = tls.StartAddressOfRawData
+    if (tls.EndAddressOfRawData - start < offset + 4 or
+            pe.get_data(start - base + offset, 4) != struct.pack("<I", 28)):
+        raise ValueError("Unexpected job thread index in the TLS template")
+
+    # Each reader loads the TLS index, scales it by the 64-byte cache stride,
+    # adds the same cache base and reads a 16-bit queue cursor.
+    for va, index, slot, access in (
+        (0x14045B0D6, "44 8b c1 b9", "48 8b 10",
+         "44 8b 0c 11 ba ff 07 00 00 49 c1 e1 06 4c 03 c8 45 0f b7 51 1e"),
+        (0x14045CF74, "ba", "48 8b 08",
+         "8b 14 0a 48 c1 e2 06 48 03 d0 0f b7 4a 1c 0f b7 42 1e"),
+    ):
+        prefix = (bytes.fromhex("65 48 8b 04 25 58 00 00 00 " + index) +
+                  struct.pack("<I", offset) + bytes.fromhex(slot + " 48 8d 05"))
+        displacement = 0x167F4CA40 - (va + len(prefix) + 4)
+        expected = prefix + struct.pack("<i", displacement) + bytes.fromhex(access)
+        if pe.get_data(va - base, len(expected)) != expected:
+            raise ValueError(f"Unexpected job thread cache access at {va:#x}")
+    return offset
+
+
 def reference_address(target, base, va, off, kind):
     """Decode an image-relative jump table entry or a PC-relative displacement."""
     if kind == 3:  # IMAGE_REL_AMD64_ADDR32NB
@@ -212,6 +238,7 @@ def main():
         pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_TLS"],
     ])
     tls_symbols = {"_Init_thread_epoch": thread_epoch_offset,
+                   "g_JobThreadIndex": job_thread_index_offset,
                    "g_MaterialMode": material_mode_offset}
     tls_offsets = {}
     imports = {}

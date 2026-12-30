@@ -103,23 +103,9 @@ FORCEINLINE Texture* GetFullFrameTexture()
     }
     return *slot;
 }
-}
 
-// @decomp va=0x14075b550 symbol=CaptureFullFrameForViewLayers_14075B550 status=cleaned name=CaptureFullFrameForViewLayers subsys=client_entities
-extern "C" DECOMP_NOINLINE bool CaptureFullFrameForViewLayers_14075B550(ViewLayers* view)
+FORCEINLINE void CaptureFullFrameIfNeeded(unsigned flags)
 {
-    const int count = view->count;
-    int index = 0;
-    unsigned flags;
-    for (; index < count; ++index)
-    {
-        auto* layer = view->layers[index].layer;
-        flags = layer->methods->GetFlags(layer);
-        if (flags & 1)
-            goto found;
-    }
-    return false;
-found:
     RenderContextRef active(g_Materials_14D40B378);
     int x, y, width, height;
     auto* context = active.context;
@@ -141,5 +127,30 @@ found:
         g_LastFullFrameCopyGeneration_14D433B3C = g_FullFrameCopyGeneration_14D41529C;
         g_LastFullFrameCopyFrame_14D4752B0 = g_Globals_14171F448->frame;
     }
+}
+}
+
+// @decomp va=0x14075b550 symbol=CaptureFullFrameForViewLayers_14075B550 status=cleaned name=CaptureFullFrameForViewLayers subsys=client_entities
+extern "C" DECOMP_NOINLINE bool CaptureFullFrameForViewLayers_14075B550(ViewLayers* view)
+{
+    const int count = view->count;
+    int index = 0;
+    unsigned flags;
+    for (; index < count; ++index)
+    {
+        auto* layer = view->layers[index].layer;
+        flags = layer->methods->GetFlags(layer);
+        if (flags & 1)
+            goto found;
+    }
+    return false;
+found:
+    CaptureFullFrameIfNeeded(flags);
     return true;
+}
+
+// @decomp va=0x14072c440 symbol=CaptureFullFrame_14072C440 status=cleaned name=CaptureFullFrame subsys=client_entities
+extern "C" DECOMP_NOINLINE void CaptureFullFrame_14072C440(bool force)
+{
+    CaptureFullFrameIfNeeded(static_cast<unsigned>(force) << 3);
 }

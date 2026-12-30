@@ -6,6 +6,7 @@
 namespace MathLib
 {
 // Returns cosine and sine in the first two lanes.
+template<bool ReduceAfterMasks = false>
 static FORCEINLINE __m128 FastSinCos(float x)
 {
     const float kHalfPi = 1.5707963705062866f;
@@ -14,12 +15,17 @@ static FORCEINLINE __m128 FastSinCos(float x)
 
     __m128 v2oPi = _mm_set1_ps(0.6366197466850281f);
     __m128i j = _mm_cvtps_epi32(_mm_mul_ps(v2oPi, vx));
-    __m128 fj = _mm_cvtepi32_ps(j);
+    __m128 fj;
+    if (!ReduceAfterMasks)
+        fj = _mm_cvtepi32_ps(j);
 
     __m128i one = _mm_set1_epi32(1);
     __m128i two = _mm_set1_epi32(2);
     __m128i odd = _mm_cmpeq_epi32(_mm_and_si128(j, one), _mm_setzero_si128());
     __m128i sign = _mm_slli_epi32(_mm_and_si128(j, two), 30);
+
+    if (ReduceAfterMasks)
+        fj = _mm_cvtepi32_ps(j);
 
     vx = _mm_sub_ps(vx, _mm_mul_ps(_mm_set1_ps(1.57080078125f), fj));
     vx = _mm_sub_ps(vx, _mm_mul_ps(_mm_set1_ps(-4.453584551811218e-06f), fj));

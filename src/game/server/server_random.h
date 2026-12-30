@@ -8,7 +8,7 @@ struct RandomStream
     {
         void (*Seed)(RandomStream*, int);
         int (*GetSeed)(RandomStream*);
-        void* reserved;
+        float (*RandomFloat)(RandomStream*, float, float);
         int (*RandomInt)(RandomStream*, int, int);
     }* methods;
 };

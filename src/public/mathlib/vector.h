@@ -13,6 +13,11 @@ struct Vector
     vec_t x;
     vec_t y;
     vec_t z;
+
+    Vector Add(const Vector& v) const { return { x + v.x, y + v.y, z + v.z }; }
+    Vector Sub(const Vector& v) const { return { x - v.x, y - v.y, z - v.z }; }
+    Vector Scale(vec_t s) const { return { x * s, y * s, z * s }; }
+    vec_t Dot(const Vector& v) const { return x * v.x + y * v.y + z * v.z; }
 };
 
 struct Vector4D

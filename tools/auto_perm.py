@@ -337,6 +337,117 @@ def materialize_pairs(src: str, target_va: str | None = None, max_variants: int 
     return results
 
 
+def _late_arg_sites(src, body_start):
+    """Find statement starts in ordinary blocks and braced branches and loops."""
+    code = _materialize_code(src)[body_start:]
+    depth = 1
+    for brace in re.finditer(r"[{}]", code):
+        depth += 1 if brace[0] == "{" else -1
+        if depth == 0:
+            break
+    if depth:
+        return []
+    body = code[:brace.start()]
+    if re.search(r"\b(?:goto|switch|case|try|catch|do|_?setjmp|_?longjmp|"
+                 r"asm|__asm|__try|__except|__finally|"
+                 r"co_await|co_return|co_yield)\b|(?m:^[ \t]*\w+\s*:(?!:))"
+                 r"|\\\r?\n|<%|%>|%:", body):
+        return []
+    macros = re.findall(r"(?m)^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)", src)
+    if (any(re.search(rf"\b{name}\b", body) for name in macros) or
+            re.search(r"\b[A-Z_][A-Z0-9_]*\s*\(", body)):
+        return []
+    # Keep offsets intact when skipping single-line aggregate initializers.
+    body = re.sub(r"(?<=\w)\{[ \t+\-.\w,]*\}(?=[ \t]*;)",
+                  lambda m: " " * len(m[0]), body)
+    # A for header contains its own semicolons. Mask those before splitting
+    # statements, and reject loops without an explicit block on separate lines.
+    loop_headers = list(re.finditer(r"(?m)^[ \t]*(?:for|while)[ \t]*\([^\n{}]*\)"
+                                     r"[ \t\r\n]*(?=\{[ \t]*\r?$)", body))
+    if len(loop_headers) != len(re.findall(r"\b(?:for|while)\b", body)):
+        return []
+    for header in loop_headers:
+        body = body[:header.start()] + header[0].replace(";", " ") + body[header.end():]
+    previous = 0
+    for brace in re.finditer(r"[{}]", body):
+        header = re.split(r";", body[previous:brace.start()])[-1].strip()
+        if brace[0] == "{" and header and not re.fullmatch(
+                r"(?:(?:else\s+)?if|for|while)\s*\(.*\)|else", header, re.DOTALL):
+            return []
+        previous = brace.end()
+
+    sites = []
+    delimiters = 0
+    previous = 0
+    last_token = ""
+    for line in re.finditer(r"(?m)^([ \t]+)((?:[A-Za-z_*]|\+\+|--)[^\n]*)", body):
+        preceding = body[previous:line.start()].rstrip()
+        previous = line.start()
+        delimiters += sum(1 if char in "([" else -1 for char in re.findall(r"[()\[\]]", preceding))
+        if preceding:
+            last_token = preceding[-1]
+        if delimiters or last_token not in (";", "{", "}"):
+            continue
+        indent, statement = line.groups()
+        offset = body_start + line.start()
+        if not src.startswith(indent + statement[0], offset):
+            continue
+        if re.match(r"else\b", statement):
+            continue
+        sites.append((offset, indent, statement))
+    return sites
+
+
+def materialize_late_args(src: str, target_va: str | None = None,
+                          max_variants: int = 24) -> list[tuple[str, str]]:
+    """Try one carry or SIMD transfer immediately before a later argument use."""
+    body_start, include, candidates = _materialize_arg_candidates(src, target_va, "--materialize-late-args")
+    if not candidates or max_variants <= 0:
+        return []
+    sites = _late_arg_sites(src, body_start)
+    if not sites:
+        return []
+    prefix = _materialize_code(src)[body_start:sites[-1][0]]
+    results = []
+    newline = "\r\n" if src[body_start:].startswith("\r\n") else "\n"
+    for arg in candidates:
+        alias, bits = arg.name, f"{arg.name}LateBits"
+        if bits in src:
+            continue
+        use = re.compile(rf"(?<![.>:])\b{re.escape(arg.name)}\b")
+        # Taking a reference can affect register allocation. Only bind the original
+        # argument when a declaration in a nested scope could hide its name.
+        declaration = ""
+        if re.search(rf"(?:\b(?!return\b)\w+[\s*&]+|[>,][\s*&]*){arg.name}\b"
+                     rf"\s*(?:[=;{{\[(,]|:\s*[^:])", prefix):
+            alias = f"{arg.name}LateRef"
+            if alias in src:
+                continue
+            declaration = f"{newline}    auto& {alias} = {arg.name};"
+        storage = "unsigned" if arg.narrow else "unsigned __int64"
+        cast = "reinterpret_cast" if arg.pointer else "static_cast"
+        width = 32 if arg.narrow else 64
+        value = f"{cast}<{storage}>({alias})"
+        restore = f"{alias} = {cast}<{arg.declared}>"
+        for offset, indent, statement in sites:
+            if not use.search(statement):
+                continue
+            transfers = (
+                ("carry", (f"{storage} {bits};", f"_addcarry_u{width}(0, {value}, 0, &{bits});",
+                           f"{restore}({bits});")),
+                ("simd", (f"{restore}(_mm_cvtsi128_si{width}(_mm_cvtsi{width}_si128({value})));",)),
+            )
+            for mode, lines in transfers:
+                if len(results) >= min(max_variants, 24):
+                    return results
+                line_number = src.count("\n", 0, offset) + 1
+                tag = f"materialize_late_args_{mode}_{arg.name}_{line_number}"
+                transfer = "".join(indent + line + newline for line in lines)
+                output = include + src[:body_start] + declaration + src[body_start:offset] + transfer + src[offset:]
+                results.append((tag, output))
+    return results
+
+
 def store_orders(src: str, span: str) -> list[tuple[str, str]]:
     """Try orders of 2-6 adjacent stores the caller has checked for independence."""
     lines = src.splitlines(keepends=True)
@@ -482,12 +593,21 @@ def main() -> None:
                       help="Test carry and SIMD transfers for annotated function arguments")
     mode.add_argument("--materialize-pairs", action="store_true",
                       help="Test up to 24 carry and SIMD combinations for pairs of annotated function arguments")
+    mode.add_argument("--materialize-late-args", action="store_true",
+                      help="Test carry and SIMD transfers near later uses of annotated function arguments")
     mode.add_argument("--order-lines", metavar="FIRST-LAST",
                       help="Only reorder 2-6 adjacent stores you have checked for independence")
     ap.add_argument("--jobs", "-j", type=int, default=8, help="Parallel compile workers (default 8)")
     ap.add_argument("--out", help="Optional path to write best winning variant")
     args = ap.parse_args()
-    materializing = args.materialize or args.materialize_simd or args.materialize_args or args.materialize_pairs
+    generator = None
+    if args.materialize_args:
+        generator = materialize_args
+    elif args.materialize_pairs:
+        generator = materialize_pairs
+    elif args.materialize_late_args:
+        generator = materialize_late_args
+    materializing = args.materialize or args.materialize_simd or generator is not None
 
     src_path = Path(args.file).resolve()
     src = src_path.read_text(encoding="utf-8", errors="ignore")
@@ -495,8 +615,7 @@ def main() -> None:
     variants: list[tuple[str, str]] = []
     if materializing:
         variants.append(("baseline", src))
-        if args.materialize_args or args.materialize_pairs:
-            generator = materialize_pairs if args.materialize_pairs else materialize_args
+        if generator is not None:
             try:
                 variants.extend(generator(src, args.va))
             except ValueError as error:

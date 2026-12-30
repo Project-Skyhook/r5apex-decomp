@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 import verify_match as vm
+from auto_perm import store_orders
 from audit_relocs import _literal_bytes
 from find_easy_unmatched import repeated_windows
 from find_src_clones import instruction_bag
@@ -32,6 +33,20 @@ class MatchingTools(unittest.TestCase):
             bag = instruction_bag(left, bits) & instruction_bag(right, bits)
             expected = difflib.SequenceMatcher(None, left, right, autojunk=False).quick_ratio()
             self.assertEqual(2 * bag.bit_count() / (len(left) + len(right)), expected)
+
+    def test_store_orders(self):
+        block = ["    p->a = x;\n", "    p->b = 0;\n", "    *reinterpret_cast<int*>(data + 8) = y;\n"]
+        source = "{\n" + "".join(block) + "}\n"
+        outputs = dict(store_orders(source, "2-4"))
+        self.assertEqual(len(outputs), 5)
+        self.assertEqual(outputs["order_210"], "{\n" + "".join(reversed(block)) + "}\n")
+        self.assertNotIn(source, outputs.values())
+        for bounds in ("0-3", "2-8", "3-3", "2:4", "1-3"):
+            with self.assertRaises(ValueError):
+                store_orders(source, bounds)
+        for edit in ("p->a = y;", "p->b = Pop();", "_ReadWriteBarrier();", "if (x) p->b = 0;"):
+            with self.assertRaises(ValueError):
+                store_orders(source.replace("p->b = 0;", edit), "2-4")
 
     def test_repeated_windows(self):
         self.assertEqual(repeated_windows([]), 0)

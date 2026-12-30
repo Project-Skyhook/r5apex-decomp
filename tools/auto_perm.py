@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import itertools
 import json
 import re
 import subprocess
@@ -89,6 +90,34 @@ def generate_local_decl_swaps(src: str, max_variants: int = 24) -> list[tuple[st
             swapped = lines[:i] + [lines[i + 1], lines[i]] + lines[i + 2 :]
             variants.append((f"swap_decl_L{i+1}_{i+2}", "".join(swapped)))
     return variants
+
+
+def store_orders(src: str, span: str) -> list[tuple[str, str]]:
+    """Try orders of 2-6 adjacent stores the caller has checked for independence."""
+    lines = src.splitlines(keepends=True)
+    bounds = re.fullmatch(r"(\d+)-(\d+)", span)
+    if not bounds:
+        raise ValueError("Use --order-lines FIRST-LAST with one-based line numbers")
+    first, last = map(int, bounds.groups())
+    if not (1 <= first < last <= len(lines) and last - first < 6):
+        raise ValueError("Select two to six adjacent stores in the file")
+    block = lines[first - 1:last]
+    member = r"\w+(?:(?:->|\.)\w+)+"
+    indirect = r"\*reinterpret_cast<[\w :*&]+>\(\w+\s*\+\s*(?:0x[\da-fA-F]+|\d+)\)"
+    store = re.compile(rf"(\s*)({member}|{indirect})\s*=\s*(\w+|[\d.]+f?|-?\d+);\s*")
+    matches = [store.fullmatch(line) for line in block]
+    if not all(matches) or len({m[1] for m in matches}) != 1:
+        raise ValueError("Expected adjacent simple stores at the same indentation")
+    if len({re.sub(r"\s+", "", m[2]) for m in matches}) != len(block):
+        raise ValueError("Repeated store destination")
+    prefix = "".join(lines[:first - 1])
+    suffix = "".join(lines[last:])
+    indices = tuple(range(len(block)))
+    return [
+        ("order_" + "".join(str(i) for i in order),
+         prefix + "".join(block[i] for i in order) + suffix)
+        for order in itertools.permutations(indices) if order != indices
+    ]
 
 
 class Search:
@@ -173,7 +202,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Parallel MSVC 14.13 mini-permuter for WIP drafts.")
     ap.add_argument("file", help="Path to WIP .cpp file")
     ap.add_argument("--va", help="Optional specific target VA hex to score")
-    ap.add_argument("--flags-only", action="store_true", help="Only test compiler flag presets")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--flags-only", action="store_true", help="Only test compiler flag presets")
+    mode.add_argument("--order-lines", metavar="FIRST-LAST",
+                      help="Only reorder 2-6 adjacent stores you have checked for independence")
     ap.add_argument("--jobs", "-j", type=int, default=8, help="Parallel compile workers (default 8)")
     ap.add_argument("--out", help="Optional path to write best winning variant")
     args = ap.parse_args()
@@ -182,10 +214,17 @@ def main() -> None:
     src = src_path.read_text(encoding="utf-8", errors="ignore")
 
     variants: list[tuple[str, str]] = []
-    for name, hdr, mode in FLAG_PRESETS:
-        variants.append((name, apply_directive(src, hdr, mode)))
-    if not args.flags_only:
-        variants.extend(generate_local_decl_swaps(src))
+    if args.order_lines:
+        variants.append(("baseline", src))
+        try:
+            variants.extend(store_orders(src, args.order_lines))
+        except ValueError as error:
+            ap.error(str(error))
+    else:
+        for name, hdr, action in FLAG_PRESETS:
+            variants.append((name, apply_directive(src, hdr, action)))
+        if not args.flags_only:
+            variants.extend(generate_local_decl_swaps(src))
 
     t0 = time.time()
     search = Search(src_path, args.va)

@@ -448,4 +448,59 @@ extern "C" void SendOffer_1402A7C70(int id, byte option, byte quantity, u64 coun
         ReleaseSRWLockExclusive(&channel->lock);
     }
 }
+
+extern "C" u8 g_PlaylistOverrides_14B380100[];
+extern "C" u64 g_PlaylistOverrideCount_14B383398;
+
+static FORCEINLINE void WriteString_Playlist(Writer* buf, const char* s)
+{
+    size_t len = strlen(s);
+    WriteCheckedBits_1401F9620(buf, static_cast<u32>(len), 8);
+    if (static_cast<int>(len))
+        WriteBits_14046D130(buf, s, 8LL * static_cast<int>(len));
+}
+
+// @decomp va=0x1402767f0 symbol=Playlist_WriteOverridesToBuffer status=cleaned name=Playlist_WriteOverridesToBuffer subsys=engine_core
+extern "C" DECOMP_NOINLINE void Playlist_WriteOverridesToBuffer(u8* playlist)
+{
+    u64 count = g_PlaylistOverrideCount_14B383398;
+    Writer* buf = reinterpret_cast<Writer*>(playlist + 104);
+    WriteCheckedBits_1401F9620(buf, static_cast<u32>(count), 8);
+
+    if (count)
+    {
+        char* entry = reinterpret_cast<char*>(g_PlaylistOverrides_14B380100);
+        do
+        {
+            WriteString_Playlist(buf, entry);
+            WriteString_Playlist(buf, entry + 128);
+            entry += 192;
+            --count;
+        } while (count);
+    }
+
+    if (playlist[124])
+        Error_140464C60("Playlist_WriteOverridesToBuffer() overflowed on buffer of size %d.", *reinterpret_cast<int*>(playlist + 112));
+}
+
+struct U64Entry { u64 value; u64 state; };
+struct U64Table { byte reserved[0x28]; int count; U64Entry* entries; };
+static DECOMP_FORCEINLINE void WriteTableValue(Writer* w, const u64& v)
+{
+    const unsigned* words = reinterpret_cast<const unsigned*>(&v);
+    WriteCheckedBits_1401F9620(w, words[0], 32);
+    WriteCheckedBits_1401F9620(w, words[1], 32);
+}
+
+// @decomp va=0x14025b9b0 symbol=WriteU64Table_14025B9B0 status=cleaned name=CNetworkU64Table::vfunc_16 subsys=engine_core
+extern "C" DECOMP_NOINLINE void WriteU64Table_14025B9B0(const U64Table* table, Writer* writer)
+{
+    int count = table->count;
+    WriteCheckedBits_1401F9620(writer, count, 16);
+    for (int i = 0; i < count; ++i)
+    {
+        u64 v = table->entries[i].value;
+        WriteTableValue(writer, v);
+    }
+}
 } // namespace src_m3

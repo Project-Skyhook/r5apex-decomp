@@ -170,3 +170,32 @@ extern "C" void Proxy_14064A6B0(const ProxyData& data, void*, byte* out)
     ++g_ChangeCounter_14D4DCFC8;
     *out = value;
 }
+
+namespace
+{
+struct WorldState
+{
+    byte pad[0xa78];
+    bool firstDirty;
+    byte padA79[0x17];
+    bool secondDirty;
+};
+
+extern "C" WorldState* g_WorldState_168160A78;
+}
+
+// @decomp va=0x1406e5850 symbol=Proxy_1406E5850 status=cleaned name=RecvProxy_MarkWorldTableA subsys=client_entities
+extern "C" DECOMP_NOINLINE void Proxy_1406E5850(const void*, void** out, void* data)
+{
+    WorldState* world = g_WorldState_168160A78;
+    *out = data;
+    world->firstDirty = true;
+}
+
+// @decomp va=0x1406e5870 symbol=Proxy_1406E5870 status=cleaned name=RecvProxy_MarkWorldTableB subsys=client_entities
+extern "C" DECOMP_NOINLINE void Proxy_1406E5870(const void*, void** out, void* data)
+{
+    WorldState* world = g_WorldState_168160A78;
+    *out = data;
+    world->secondDirty = true;
+}

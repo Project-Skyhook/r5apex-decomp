@@ -76,6 +76,116 @@ extern "C" DECOMP_NOINLINE void ScriptDoFSetDilateInfocus(bool enabled)
     g_DoFDilateInfocus_14D46CBDB = enabled;
 }
 
+namespace
+{
+struct MapSettings
+{
+    byte pad[0xa19];
+    bool fogEnabled;
+    byte padA1A[2];
+    float csmTexelScaleX;
+    float csmTexelScaleY;
+    float csmStartDistance;
+    float bloomScale;
+};
+
+struct FlashState
+{
+    float red, green, blue;
+    float holdTime, fadeTime;
+    float startTime;
+};
+
+struct Globals
+{
+    byte pad[0x10];
+    float curtime;
+};
+
+struct ClientEntity
+{
+    void** methods;
+    byte pad08[0x38c];
+    u32 flags;
+    byte pad398[0x188];
+    bool clientOnly;
+};
+
+extern "C" MapSettings* g_MapSettings_168160A78;
+extern "C" FlashState g_ScreenFlash_168590DD0;
+extern "C" Globals* g_Globals_14171F448;
+extern "C" bool g_SonyMultiplayer_14D413E14;
+extern "C" void DevWarning_8ddb70(const char*, ...);
+}
+
+// @decomp va=0x1407726b0 symbol=Script_SetMapSetting_BloomScale status=cleaned name=Script_SetMapSetting_BloomScale subsys=client_entities
+extern "C" DECOMP_NOINLINE void Script_SetMapSetting_BloomScale(float scale)
+{
+    g_MapSettings_168160A78->bloomScale = scale;
+}
+
+// @decomp va=0x1407726c0 symbol=Script_SetMapSetting_FogEnabled status=cleaned name=Script_SetMapSetting_FogEnabled subsys=client_entities
+extern "C" DECOMP_NOINLINE void Script_SetMapSetting_FogEnabled(bool enabled)
+{
+    g_MapSettings_168160A78->fogEnabled = enabled;
+}
+
+// @decomp va=0x1407726d0 symbol=Script_SetMapSetting_CsmTexelScale status=cleaned name=Script_SetMapSetting_CsmTexelScale subsys=client_entities
+extern "C" DECOMP_NOINLINE void Script_SetMapSetting_CsmTexelScale(float x, float y)
+{
+    MapSettings* settings = g_MapSettings_168160A78;
+    settings->csmTexelScaleX = x;
+    settings->csmTexelScaleY = y;
+}
+
+// @decomp va=0x1407726f0 symbol=Script_SetMapSetting_CsmStartDistance status=cleaned name=Script_SetMapSetting_CsmStartDistance subsys=client_entities
+extern "C" DECOMP_NOINLINE void Script_SetMapSetting_CsmStartDistance(float distance)
+{
+    g_MapSettings_168160A78->csmStartDistance = distance;
+}
+
+// @decomp va=0x140774930 symbol=Script_ScreenFlash status=cleaned name=Script_ScreenFlash subsys=client_entities
+extern "C" DECOMP_NOINLINE void Script_ScreenFlash(float red, float green, float blue, float holdTime, float fadeTime)
+{
+    g_ScreenFlash_168590DD0.red = red;
+    g_ScreenFlash_168590DD0.green = green;
+    g_ScreenFlash_168590DD0.blue = blue;
+    g_ScreenFlash_168590DD0.holdTime = holdTime;
+    g_ScreenFlash_168590DD0.fadeTime = fadeTime;
+    g_ScreenFlash_168590DD0.startTime = g_Globals_14171F448->curtime;
+}
+
+// @decomp va=0x140774980 symbol=Script_SetIsConsideredSonyMultiplayer status=cleaned name=Script_SetIsConsideredSonyMultiplayer subsys=client_entities
+extern "C" DECOMP_NOINLINE void Script_SetIsConsideredSonyMultiplayer(bool enabled)
+{
+    g_SonyMultiplayer_14D413E14 = enabled;
+}
+
+// @decomp va=0x140774990 symbol=Script_SetAnimateInStaticShadow status=cleaned name=Script_SetAnimateInStaticShadow subsys=client_entities
+extern "C" DECOMP_NOINLINE void Script_SetAnimateInStaticShadow(ClientEntity* entity, bool enabled)
+{
+    if (!entity)
+        DevWarning_8ddb70("Is not an entity.\n");
+    else
+    {
+        using Setter = void (*)(ClientEntity*, bool);
+        reinterpret_cast<Setter>(entity->methods[0x610 / sizeof(void*)])(entity, enabled);
+    }
+}
+
+// @decomp va=0x1407749b0 symbol=ScriptForceDrawWhileParented status=cleaned name=ScriptForceDrawWhileParented subsys=client_entities
+extern "C" DECOMP_NOINLINE void ScriptForceDrawWhileParented(ClientEntity* entity, bool enabled)
+{
+    if (!entity)
+        DevWarning_8ddb70("Bad entity parameter");
+    else if (!entity->clientOnly)
+        DevWarning_8ddb70("Client may only call this function on client-only entities");
+    else if (enabled)
+        entity->flags |= 8;
+    else
+        entity->flags &= ~8u;
+}
+
 namespace SharedClientUIScriptRegistration
 {
 
@@ -190,10 +300,6 @@ extern "C"
     void SharedClientUI_fn_1407724f0();
     void SharedClientUI_fn_140772580();
     void SharedClientUI_fn_140772610();
-    void SharedClientUI_fn_1407726b0();
-    void SharedClientUI_fn_1407726c0();
-    void SharedClientUI_fn_1407726d0();
-    void SharedClientUI_fn_1407726f0();
     void SharedClientUI_fn_140772770();
     void SharedClientUI_fn_1407727c0();
     void SharedClientUI_fn_140772840();
@@ -211,10 +317,6 @@ extern "C"
     void SharedClientUI_fn_140773700();
     void SharedClientUI_fn_140774720();
     void SharedClientUI_fn_140774880();
-    void SharedClientUI_fn_140774930();
-    void SharedClientUI_fn_140774980();
-    void SharedClientUI_fn_140774990();
-    void SharedClientUI_fn_1407749b0();
     void SharedClientUI_fn_140791780();
     void SharedClientUI_fn_140870810();
     void SharedClientUI_fn_1408708d0();
@@ -598,7 +700,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_12.m_pszReturnType = nullptr;
         s_sh_12.m_pszArgTypes = nullptr;
         s_sh_12.m_nFlags = 0;
-        SharedClientUI_deduce_1407a2c40(&s_sh_12, (void*)&SharedClientUI_fn_1407749b0);
+        SharedClientUI_deduce_1407a2c40(&s_sh_12, (void*)&ScriptForceDrawWhileParented);
         s_sh_12.m_pAdapter = (void*)&ScriptAdapter_1407b1c90;
         ScriptVM_RegisterBinding(vm, &s_sh_12, 0, false, false);
     }
@@ -614,7 +716,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_13.m_pszReturnType = nullptr;
         s_sh_13.m_pszArgTypes = nullptr;
         s_sh_13.m_nFlags = 0;
-        SharedClientUI_deduce_1407a2c40(&s_sh_13, (void*)&SharedClientUI_fn_140774990);
+        SharedClientUI_deduce_1407a2c40(&s_sh_13, (void*)&Script_SetAnimateInStaticShadow);
         s_sh_13.m_pAdapter = (void*)&ScriptAdapter_1407b1c10;
         ScriptVM_RegisterBinding(vm, &s_sh_13, 0, false, false);
     }
@@ -678,7 +780,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_17.m_bIsStatic = 0;
         s_sh_17.m_pszReturnType = "void";
         s_sh_17.m_nFlags = 0;
-        SharedClientUI_deduce_1407a2ce0(&s_sh_17, (void*)&SharedClientUI_fn_140774930);
+        SharedClientUI_deduce_1407a2ce0(&s_sh_17, (void*)&Script_ScreenFlash);
         s_sh_17.m_pAdapter = (void*)&ScriptAdapter_1407b1a40;
         ScriptVM_RegisterFunction(vm, &s_sh_17, false);
     }
@@ -1054,7 +1156,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_41.m_pszReturnType = nullptr;
         s_sh_41.m_pszArgTypes = nullptr;
         s_sh_41.m_nFlags = 0;
-        SharedClientUI_deduce_1406993d0(&s_sh_41, (void*)&SharedClientUI_fn_1407726b0);
+        SharedClientUI_deduce_1406993d0(&s_sh_41, (void*)&Script_SetMapSetting_BloomScale);
         s_sh_41.m_pAdapter = (void*)&ScriptAdapter_1407b0d40;
         ScriptVM_RegisterFunction(vm, &s_sh_41, false);
     }
@@ -1070,7 +1172,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_42.m_pszReturnType = nullptr;
         s_sh_42.m_pszArgTypes = nullptr;
         s_sh_42.m_nFlags = 0;
-        SharedClientUI_deduce_140698ea0(&s_sh_42, (void*)&SharedClientUI_fn_1407726c0);
+        SharedClientUI_deduce_140698ea0(&s_sh_42, (void*)&Script_SetMapSetting_FogEnabled);
         s_sh_42.m_pAdapter = (void*)&ScriptAdapter_1407b0cf0;
         ScriptVM_RegisterFunction(vm, &s_sh_42, false);
     }
@@ -1086,7 +1188,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_43.m_pszReturnType = nullptr;
         s_sh_43.m_pszArgTypes = nullptr;
         s_sh_43.m_nFlags = 0;
-        SharedClientUI_deduce_1406995a0(&s_sh_43, (void*)&SharedClientUI_fn_1407726d0);
+        SharedClientUI_deduce_1406995a0(&s_sh_43, (void*)&Script_SetMapSetting_CsmTexelScale);
         s_sh_43.m_pAdapter = (void*)&ScriptAdapter_1407b0c70;
         ScriptVM_RegisterFunction(vm, &s_sh_43, false);
     }
@@ -1102,7 +1204,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_44.m_pszReturnType = nullptr;
         s_sh_44.m_pszArgTypes = nullptr;
         s_sh_44.m_nFlags = 0;
-        SharedClientUI_deduce_1406993d0(&s_sh_44, (void*)&SharedClientUI_fn_1407726f0);
+        SharedClientUI_deduce_1406993d0(&s_sh_44, (void*)&Script_SetMapSetting_CsmStartDistance);
         s_sh_44.m_pAdapter = (void*)&ScriptAdapter_1407b0c10;
         ScriptVM_RegisterFunction(vm, &s_sh_44, false);
     }
@@ -2847,7 +2949,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         s_sh_167.m_pszReturnType = nullptr;
         s_sh_167.m_pszArgTypes = nullptr;
         s_sh_167.m_nFlags = 0;
-        SharedClientUI_deduce_140698ea0(&s_sh_167, (void*)&SharedClientUI_fn_140774980);
+        SharedClientUI_deduce_140698ea0(&s_sh_167, (void*)&Script_SetIsConsideredSonyMultiplayer);
         s_sh_167.m_pAdapter = (void*)&ScriptAdapter_1407aedf0;
         ScriptVM_RegisterFunction(vm, &s_sh_167, false);
     }

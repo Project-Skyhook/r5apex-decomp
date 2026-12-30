@@ -13,6 +13,10 @@ struct Command
 struct Input
 {
     void** methods;
+    byte pad08[0x84];
+    byte cameraCommand;
+    byte pad8d[0x183];
+    float anchorX, anchorY;
 };
 
 struct ShadowRotation
@@ -261,4 +265,41 @@ extern "C" DECOMP_NOINLINE void IN_AttackUp(const Command* args)
 extern "C" void IN_Impulse(const Command& args)
 {
     g_Impulse_14D415074 = args.source;
+}
+
+namespace
+{
+struct MapAnchor
+{
+    float x, y;
+};
+extern "C" void*** g_ClientMode_14D415040;
+}
+
+// @decomp va=0x1406fcec0 symbol=CInput_CAM_Command status=cleaned name=CInput::CAM_Command subsys=client_entities
+extern "C" DECOMP_NOINLINE byte CInput_CAM_Command(Input* input)
+{
+    return input->cameraCommand;
+}
+
+// @decomp va=0x1406fced0 symbol=InitializeJoystick_1406FCED0 status=cleaned name=InitializeJoystick subsys=client_entities
+extern "C" DECOMP_NOINLINE void InitializeJoystick_1406FCED0()
+{
+    using CommandFn = void (*)(void*, const char*);
+    reinterpret_cast<CommandFn>((*g_ClientMode_14D415040)[0xb8 / sizeof(void*)])(g_ClientMode_14D415040, "joystick_initialize\n");
+}
+
+// @decomp va=0x140701920 symbol=CInput_GetBigMapZoomAnchor status=cleaned name=CInput::GetBigMapZoomAnchor subsys=client_entities
+extern "C" DECOMP_NOINLINE MapAnchor* CInput_GetBigMapZoomAnchor(Input* input, MapAnchor* out)
+{
+    out->x = input->anchorX;
+    out->y = input->anchorY;
+    return out;
+}
+
+// @decomp va=0x140701940 symbol=IssueInputCommand_140701940 status=cleaned name=IssueInputCommand subsys=client_entities
+extern "C" DECOMP_NOINLINE void IssueInputCommand_140701940()
+{
+    using Handler = void (*)(Input*, int);
+    reinterpret_cast<Handler>(g_Input_1422D0710.methods[0x230 / sizeof(void*)])(&g_Input_1422D0710, 0x22d);
 }

@@ -1,14 +1,13 @@
 #pragma once
 
 #include "tier0/memalloc.h"
+#include "tier1/utl_int_memory.h"
 #include <intrin.h>
 #include <new>
 
 namespace ServerScriptBinding
 {
 extern "C" IMemAlloc* CreateGlobalMemAlloc();
-extern "C" void EnsureCapacity_140317430(void* vec, s64 cap);
-extern "C" void UtlMem4_Grow(void* vec, s64 num);
 
 static FORCEINLINE IMemAlloc* GetMemAlloc()
 {

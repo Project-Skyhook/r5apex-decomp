@@ -291,9 +291,24 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-struct NetTable {
-    u8 pad00[0x08];
-    u8* m_slots; // 0x08 (stride 0xa0)
+struct Container
+{
+    byte data[0x48];
+};
+struct Slot
+{
+    u16 left, right, parent, color;
+    byte data[0x94 - 8];
+    int references;
+    Container* container;
+};
+static_assert(sizeof(Slot) == 0xa0, "Network slot layout");
+struct NetTable
+{
+    void* less;
+    Slot* slots;
+    byte reserved[16];
+    u16 root, count, freeHead;
 };
 
 extern "C" {
@@ -302,16 +317,14 @@ extern "C" {
     extern NetTable g_tblB_1418744e0;                             // 0x1418744e0
     extern u8 g_csA_1634f42d8[];                                  // 0x1634f42d8
     extern u8 g_csB_1634f4300[];                                  // 0x1634f4300
-    extern void (__fastcall* EnterCriticalSection_imp)(void* cs); // 0x1412969c0
-    extern void (__fastcall* LeaveCriticalSection_imp)(void* cs); // 0x1412969b0
 
     u16 __fastcall sub_14033f5e0(NetTable* tbl, void* key);       // 0x14033f5e0
 }
 
 struct CAutoLock {
-    void* m_cs;
-    __forceinline CAutoLock(void* cs) : m_cs(cs) { EnterCriticalSection_imp(m_cs); }
-    __forceinline ~CAutoLock() { LeaveCriticalSection_imp(m_cs); }
+    CRITICAL_SECTION* m_cs;
+    __forceinline CAutoLock(void* cs) : m_cs(static_cast<CRITICAL_SECTION*>(cs)) { EnterCriticalSection(m_cs); }
+    __forceinline ~CAutoLock() { LeaveCriticalSection(m_cs); }
 };
 
 extern "C" {
@@ -324,10 +337,70 @@ void __fastcall sub_14033f180(s32 kind, u8* item) {
     void* cs = (kind == 1) ? g_csA_1634f42d8 : g_csB_1634f4300;
     CAutoLock lock(cs);
     u16 idx = sub_14033f5e0(tbl, item + 0x38);
-    --*reinterpret_cast<s32*>(tbl->m_slots + static_cast<unsigned long long>(idx) * 0xa0 + 0x94);
+    --tbl->slots[idx].references;
 }
 
 } // extern "C"
+
+extern "C" Slot* RBTree16_Links160_Net(NetTable*, u16);
+extern "C" void NetTableContainer_Destroy(Container*);
+extern "C" void Delete_14117FCF0(void*, size_t);
+extern "C" void UnlinkModelTreeNode_14033F820(NetTable*, u16);
+
+FORCEINLINE u16 First(NetTable* tree, u16 index)
+{
+    while (RBTree16_Links160_Net(tree, index)->left != 0xffff)
+        index = RBTree16_Links160_Net(tree, index)->left;
+    return index;
+}
+
+FORCEINLINE u16 Next(NetTable* tree, u16 index)
+{
+    if (RBTree16_Links160_Net(tree, index)->right != 0xffff)
+        return First(tree, RBTree16_Links160_Net(tree, index)->right);
+
+    u16 parent = RBTree16_Links160_Net(tree, index)->parent;
+    while (RBTree16_Links160_Net(tree, RBTree16_Links160_Net(tree, index)->parent)->right == index)
+    {
+        index = parent;
+        if (parent == 0xffff)
+            break;
+        parent = RBTree16_Links160_Net(tree, parent)->parent;
+    }
+    return parent;
+}
+
+// @decomp va=0x14033f220 symbol=PurgeUnusedNetSlots_14033F220 status=cleaned name=PurgeUnusedNetSlots subsys=network
+extern "C" DECOMP_NOINLINE void PurgeUnusedNetSlots_14033F220(int kind)
+{
+    NetTable* tree = kind == 1 ? &g_tblA_1418744b0 : &g_tblB_1418744e0;
+    void* lock = kind == 1 ? g_csA_1634f42d8 : g_csB_1634f4300;
+    CAutoLock guard(lock);
+    int next = First(tree, tree->root);
+    while (next != 0xffff)
+    {
+        u16 index = static_cast<u16>(next);
+        next = Next(tree, index);
+        Slot& slot = tree->slots[index];
+        if (!slot.references)
+        {
+            Container* container = slot.container;
+            if (container)
+            {
+                NetTableContainer_Destroy(container);
+                Delete_14117FCF0(container, sizeof(Container));
+            }
+            if (index != 0xffff)
+            {
+                UnlinkModelTreeNode_14033F820(tree, index);
+                tree->slots[index].left = index;
+                tree->slots[index].right = tree->freeHead;
+                --tree->count;
+                tree->freeHead = index;
+            }
+        }
+    }
+}
 } // namespace ag_u2
 
 // --- Merged from net_ops_12.cpp ---

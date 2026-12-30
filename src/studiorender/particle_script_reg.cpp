@@ -1,5 +1,6 @@
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
+#include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
 
 namespace W10ParticleReg
@@ -92,8 +93,6 @@ using namespace W10ParticleReg;
 
 extern "C"
 {
-    void w10pr_vec_ensure(void* v, s32 count);
-    void w10pr_vec_grow(void* v, s64 delta);
     void w10pr_reg_guts(CSquirrelVM* vm, void* b, s32 a3, bool a4, bool a5);
     void w10pr_reg_fx_enums(void* hvm);
     void w10pr_special_init_140842d50(void* b);
@@ -140,7 +139,7 @@ static __forceinline void w10pr_add_param(Vec& v, u32 val)
     int current = index;
     if (required > 0)
     {
-        w10pr_vec_grow(&v, required);
+        UtlMem4_Grow(&v, required);
         current = v.m_nSize;
     }
     v.m_nSize = current + 1;
@@ -166,7 +165,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_0.m_pszArgTypes = "asset";
         s_pr_0.m_nFlags = 0;
         s_pr_0.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_0.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_0.m_ParamVec, 1);
         w10pr_add_param(s_pr_0.m_ParamVec, 34);
         s_pr_0.m_pAdapter = (void*)&w10pr_ad_140849be0;
         w10pr_reg_guts(vm, &s_pr_0, 0, false, false);
@@ -185,7 +184,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_1.m_nFlags = 0;
         s_pr_1.m_nReturnType = 5;
         s_pr_1.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_1.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_1.m_ParamVec, 1);
         w10pr_add_param(s_pr_1.m_ParamVec, 34);
         s_pr_1.m_pAdapter = (void*)&w10pr_ad_140849b00;
         w10pr_reg_guts(vm, &s_pr_1, 0, false, false);
@@ -204,7 +203,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_2.m_nFlags = 0;
         s_pr_2.m_nReturnType = 34;
         s_pr_2.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_2.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_2.m_ParamVec, 1);
         w10pr_add_param(s_pr_2.m_ParamVec, 5);
         s_pr_2.m_pAdapter = (void*)&w10pr_ad_140849a60;
         w10pr_reg_guts(vm, &s_pr_2, 0, false, false);
@@ -224,7 +223,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_3.m_nFlags = 0;
         s_pr_3.m_nReturnType = 5;
         s_pr_3.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_3.m_ParamVec, 3);
+        EnsureCapacity_140317430(&s_pr_3.m_ParamVec, 3);
         w10pr_add_param(s_pr_3.m_ParamVec, 5);
         w10pr_add_param(s_pr_3.m_ParamVec, 3);
         w10pr_add_param(s_pr_3.m_ParamVec, 3);
@@ -245,7 +244,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_4.m_pszArgTypes = nullptr;
         s_pr_4.m_nFlags = 0;
         s_pr_4.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_4.m_ParamVec, 3);
+        EnsureCapacity_140317430(&s_pr_4.m_ParamVec, 3);
         w10pr_add_param(s_pr_4.m_ParamVec, 5);
         w10pr_add_param(s_pr_4.m_ParamVec, 3);
         w10pr_add_param(s_pr_4.m_ParamVec, 3);
@@ -266,7 +265,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_5.m_nFlags = 0;
         s_pr_5.m_nReturnType = 5;
         s_pr_5.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_5.m_ParamVec, 4);
+        EnsureCapacity_140317430(&s_pr_5.m_ParamVec, 4);
         w10pr_add_param(s_pr_5.m_ParamVec, 13);
         w10pr_add_param(s_pr_5.m_ParamVec, 5);
         w10pr_add_param(s_pr_5.m_ParamVec, 5);
@@ -288,7 +287,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_6.m_nFlags = 0;
         s_pr_6.m_nReturnType = 5;
         s_pr_6.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_6.m_ParamVec, 6);
+        EnsureCapacity_140317430(&s_pr_6.m_ParamVec, 6);
         w10pr_add_param(s_pr_6.m_ParamVec, 13);
         w10pr_add_param(s_pr_6.m_ParamVec, 5);
         w10pr_add_param(s_pr_6.m_ParamVec, 5);
@@ -312,7 +311,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_7.m_pszArgTypes = nullptr;
         s_pr_7.m_nFlags = 0;
         s_pr_7.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_7.m_ParamVec, 2);
+        EnsureCapacity_140317430(&s_pr_7.m_ParamVec, 2);
         w10pr_add_param(s_pr_7.m_ParamVec, 5);
         w10pr_add_param(s_pr_7.m_ParamVec, 6);
         s_pr_7.m_pAdapter = (void*)&w10pr_ad_140849680;
@@ -332,7 +331,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_8.m_nFlags = 0;
         s_pr_8.m_nReturnType = 6;
         s_pr_8.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_8.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_8.m_ParamVec, 1);
         w10pr_add_param(s_pr_8.m_ParamVec, 5);
         s_pr_8.m_pAdapter = (void*)&w10pr_ad_140849610;
         w10pr_reg_guts(vm, &s_pr_8, 0, false, false);
@@ -351,7 +350,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_9.m_pszArgTypes = nullptr;
         s_pr_9.m_nFlags = 0;
         s_pr_9.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_9.m_ParamVec, 3);
+        EnsureCapacity_140317430(&s_pr_9.m_ParamVec, 3);
         w10pr_add_param(s_pr_9.m_ParamVec, 5);
         w10pr_add_param(s_pr_9.m_ParamVec, 6);
         w10pr_add_param(s_pr_9.m_ParamVec, 6);
@@ -372,7 +371,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_10.m_pszArgTypes = nullptr;
         s_pr_10.m_nFlags = 0;
         s_pr_10.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_10.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_10.m_ParamVec, 1);
         w10pr_add_param(s_pr_10.m_ParamVec, 5);
         s_pr_10.m_pAdapter = (void*)&w10pr_ad_140849540;
         w10pr_reg_guts(vm, &s_pr_10, 0, false, false);
@@ -391,7 +390,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_11.m_pszArgTypes = nullptr;
         s_pr_11.m_nFlags = 0;
         s_pr_11.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_11.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_11.m_ParamVec, 1);
         w10pr_add_param(s_pr_11.m_ParamVec, 5);
         s_pr_11.m_pAdapter = (void*)&w10pr_ad_1408494e0;
         w10pr_reg_guts(vm, &s_pr_11, 0, false, false);
@@ -410,7 +409,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_12.m_pszArgTypes = nullptr;
         s_pr_12.m_nFlags = 0;
         s_pr_12.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_12.m_ParamVec, 2);
+        EnsureCapacity_140317430(&s_pr_12.m_ParamVec, 2);
         w10pr_add_param(s_pr_12.m_ParamVec, 5);
         w10pr_add_param(s_pr_12.m_ParamVec, 1);
         s_pr_12.m_pAdapter = (void*)&w10pr_ad_140849470;
@@ -430,7 +429,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_13.m_pszArgTypes = nullptr;
         s_pr_13.m_nFlags = 0;
         s_pr_13.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_13.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_13.m_ParamVec, 1);
         w10pr_add_param(s_pr_13.m_ParamVec, 5);
         s_pr_13.m_pAdapter = (void*)&w10pr_ad_140849410;
         w10pr_reg_guts(vm, &s_pr_13, 0, false, false);
@@ -449,7 +448,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_14.m_pszArgTypes = nullptr;
         s_pr_14.m_nFlags = 0;
         s_pr_14.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_14.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_14.m_ParamVec, 1);
         w10pr_add_param(s_pr_14.m_ParamVec, 5);
         s_pr_14.m_pAdapter = (void*)&w10pr_ad_1408493b0;
         w10pr_reg_guts(vm, &s_pr_14, 0, false, false);
@@ -468,7 +467,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_15.m_pszArgTypes = nullptr;
         s_pr_15.m_nFlags = 0;
         s_pr_15.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_15.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_15.m_ParamVec, 1);
         w10pr_add_param(s_pr_15.m_ParamVec, 5);
         s_pr_15.m_pAdapter = (void*)&w10pr_ad_140849350;
         w10pr_reg_guts(vm, &s_pr_15, 0, false, false);
@@ -487,7 +486,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_16.m_pszArgTypes = nullptr;
         s_pr_16.m_nFlags = 0;
         s_pr_16.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_16.m_ParamVec, 3);
+        EnsureCapacity_140317430(&s_pr_16.m_ParamVec, 3);
         w10pr_add_param(s_pr_16.m_ParamVec, 5);
         w10pr_add_param(s_pr_16.m_ParamVec, 1);
         w10pr_add_param(s_pr_16.m_ParamVec, 6);
@@ -508,7 +507,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_17.m_pszArgTypes = nullptr;
         s_pr_17.m_nFlags = 0;
         s_pr_17.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_17.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_17.m_ParamVec, 1);
         w10pr_add_param(s_pr_17.m_ParamVec, 5);
         s_pr_17.m_pAdapter = (void*)&w10pr_ad_140849270;
         w10pr_reg_guts(vm, &s_pr_17, 0, false, false);
@@ -527,7 +526,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_18.m_pszArgTypes = nullptr;
         s_pr_18.m_nFlags = 0;
         s_pr_18.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_18.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_18.m_ParamVec, 1);
         w10pr_add_param(s_pr_18.m_ParamVec, 13);
         s_pr_18.m_pAdapter = (void*)&w10pr_ad_1408491d0;
         w10pr_reg_guts(vm, &s_pr_18, 0, false, false);
@@ -546,7 +545,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_19.m_nFlags = 0;
         s_pr_19.m_nReturnType = 34;
         s_pr_19.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_19.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_19.m_ParamVec, 1);
         w10pr_add_param(s_pr_19.m_ParamVec, 13);
         s_pr_19.m_pAdapter = (void*)&w10pr_ad_140849150;
         w10pr_reg_guts(vm, &s_pr_19, 0, false, false);
@@ -581,7 +580,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_21.m_pszArgTypes = nullptr;
         s_pr_21.m_nFlags = 0;
         s_pr_21.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_21.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_21.m_ParamVec, 1);
         w10pr_add_param(s_pr_21.m_ParamVec, 13);
         s_pr_21.m_pAdapter = (void*)&w10pr_ad_140849090;
         w10pr_reg_guts(vm, &s_pr_21, 0, false, false);
@@ -600,7 +599,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_22.m_pszArgTypes = nullptr;
         s_pr_22.m_nFlags = 0;
         s_pr_22.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_22.m_ParamVec, 2);
+        EnsureCapacity_140317430(&s_pr_22.m_ParamVec, 2);
         w10pr_add_param(s_pr_22.m_ParamVec, 34);
         w10pr_add_param(s_pr_22.m_ParamVec, 1);
         s_pr_22.m_pAdapter = (void*)&w10pr_ad_140849020;
@@ -620,7 +619,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_23.m_pszArgTypes = nullptr;
         s_pr_23.m_nFlags = 0;
         s_pr_23.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_23.m_ParamVec, 2);
+        EnsureCapacity_140317430(&s_pr_23.m_ParamVec, 2);
         w10pr_add_param(s_pr_23.m_ParamVec, 1);
         w10pr_add_param(s_pr_23.m_ParamVec, 1);
         s_pr_23.m_pAdapter = (void*)&w10pr_ad_140848f80;
@@ -640,7 +639,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_24.m_pszArgTypes = nullptr;
         s_pr_24.m_nFlags = 0;
         s_pr_24.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_24.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_24.m_ParamVec, 1);
         w10pr_add_param(s_pr_24.m_ParamVec, 34);
         s_pr_24.m_pAdapter = (void*)&w10pr_ad_140848f30;
         w10pr_reg_guts(vm, &s_pr_24, 0, false, false);
@@ -659,7 +658,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_25.m_pszArgTypes = nullptr;
         s_pr_25.m_nFlags = 0;
         s_pr_25.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_25.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_25.m_ParamVec, 1);
         w10pr_add_param(s_pr_25.m_ParamVec, 34);
         s_pr_25.m_pAdapter = (void*)&w10pr_ad_140848ee0;
         w10pr_reg_guts(vm, &s_pr_25, 0, false, false);
@@ -678,7 +677,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_26.m_pszArgTypes = nullptr;
         s_pr_26.m_nFlags = 0;
         s_pr_26.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_26.m_ParamVec, 3);
+        EnsureCapacity_140317430(&s_pr_26.m_ParamVec, 3);
         w10pr_add_param(s_pr_26.m_ParamVec, 5);
         w10pr_add_param(s_pr_26.m_ParamVec, 5);
         w10pr_add_param(s_pr_26.m_ParamVec, 3);
@@ -699,7 +698,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_27.m_pszArgTypes = nullptr;
         s_pr_27.m_nFlags = 0;
         s_pr_27.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_27.m_ParamVec, 3);
+        EnsureCapacity_140317430(&s_pr_27.m_ParamVec, 3);
         w10pr_add_param(s_pr_27.m_ParamVec, 5);
         w10pr_add_param(s_pr_27.m_ParamVec, 5);
         w10pr_add_param(s_pr_27.m_ParamVec, 3);
@@ -720,7 +719,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_28.m_pszArgTypes = nullptr;
         s_pr_28.m_nFlags = 0;
         s_pr_28.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_28.m_ParamVec, 3);
+        EnsureCapacity_140317430(&s_pr_28.m_ParamVec, 3);
         w10pr_add_param(s_pr_28.m_ParamVec, 5);
         w10pr_add_param(s_pr_28.m_ParamVec, 5);
         w10pr_add_param(s_pr_28.m_ParamVec, 13);
@@ -741,7 +740,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_29.m_pszArgTypes = nullptr;
         s_pr_29.m_nFlags = 0;
         s_pr_29.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_29.m_ParamVec, 3);
+        EnsureCapacity_140317430(&s_pr_29.m_ParamVec, 3);
         w10pr_add_param(s_pr_29.m_ParamVec, 5);
         w10pr_add_param(s_pr_29.m_ParamVec, 5);
         w10pr_add_param(s_pr_29.m_ParamVec, 5);
@@ -778,7 +777,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_31.m_pszArgTypes = nullptr;
         s_pr_31.m_nFlags = 0;
         s_pr_31.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_31.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_pr_31.m_ParamVec, 1);
         w10pr_add_param(s_pr_31.m_ParamVec, 6);
         s_pr_31.m_pAdapter = (void*)&w10pr_ad_140848b60;
         w10pr_reg_guts(vm, &s_pr_31, 0, false, false);
@@ -797,7 +796,7 @@ extern "C" void RegisterParticleScriptFunctions(CSquirrelVM* vm)
         s_pr_32.m_pszArgTypes = nullptr;
         s_pr_32.m_nFlags = 0;
         s_pr_32.m_ParamVec.m_nCountAndGrow = 1;
-        w10pr_vec_ensure(&s_pr_32.m_ParamVec, 3);
+        EnsureCapacity_140317430(&s_pr_32.m_ParamVec, 3);
         w10pr_add_param(s_pr_32.m_ParamVec, 5);
         w10pr_add_param(s_pr_32.m_ParamVec, 5);
         w10pr_add_param(s_pr_32.m_ParamVec, 6);

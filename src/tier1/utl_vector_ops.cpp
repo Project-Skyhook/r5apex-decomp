@@ -1,5 +1,6 @@
 // Source Tier1: CUtlMemory / CUtlVector growth, append, and typed insertion template instantiations.
 
+#include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -136,7 +137,10 @@ void UtlMem1_Grow(CUtlMemorySized<1, 32>* self, s64 num) { self->Grow(num); }
 void UtlMem2_Grow(CUtlMemorySized<2, 16>* self, s64 num) { self->Grow(num); }
 
 // @decomp va=0x1401e9c50 symbol=UtlMem4_Grow status=cleaned name=CUtlMemory<u32>::Grow subsys=engine_core
-void UtlMem4_Grow(CUtlMemorySized<4, 8>* self, s64 num) { self->Grow(num); }
+void UtlMem4_Grow(void* storage, s64 num)
+{
+    static_cast<CUtlMemorySized<4, 8>*>(storage)->Grow(num);
+}
 
 // @decomp va=0x1401e1080 symbol=UtlVec1_AddMultipleToTail status=cleaned name=CUtlVector<u8>::AddMultipleToTail subsys=engine_core
 void UtlVec1_AddMultipleToTail(CUtlVectorSized<1, 32>* self, s32 num) { self->AddMultipleToTail(num); }

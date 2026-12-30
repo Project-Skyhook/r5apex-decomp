@@ -1,6 +1,7 @@
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
 // Static client Squirrel script function registration tables.
+#include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
@@ -73,8 +74,6 @@ extern "C"
     extern void* g_W11RegStatus_VM_14D4151F0;
     extern void* g_W11RegStatus_VM_14D4D9700;
     void UtlMem_Init(ParamVec* v, int nGrow, s64 nInit);
-    void ScriptVec_Reserve(ParamVec* v, int n);
-    void ScriptVec_Grow(ParamVec* v, s64 num);
     void Script_RegisterFunc(void* vm, void* b, u32 r8, bool r9, bool bFlag);
     void Adapter_ClientIsPreCaching();
     void Adapter_SetLevelNameForLoading();
@@ -138,8 +137,8 @@ extern "C"
     void Adapter_Skydive_CalculatePitch();
 }
 
-void ParamVec::Reserve(int n) { ScriptVec_Reserve(this, n); }
-void ParamVec::Grow(s64 num) { ScriptVec_Grow(this, num); }
+void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
+void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
 
 ScriptFuncBindingDyn::ScriptFuncBindingDyn()
 {
@@ -1376,8 +1375,6 @@ extern "C"
 {
     extern void* g_W11RegClient_VM_14D4D9700;
     void UtlMem_Init(ParamVec* v, int nGrow, s64 nInit);
-    void ScriptVec_Reserve(ParamVec* v, int n);
-    void ScriptVec_Grow(ParamVec* v, s64 num);
     void ScriptVec_AddRef(ParamVec* v, const int& val);
     void Script_RegisterFunc(void* vm, void* b, u32 r8, bool r9, bool bFlag);
     void ClientRegSub_82DA70(void* vm);
@@ -1495,8 +1492,8 @@ extern "C"
     void Adapter_AABBIntersectsAABB();
 }
 
-void ParamVec::Reserve(int n) { ScriptVec_Reserve(this, n); }
-void ParamVec::Grow(s64 num) { ScriptVec_Grow(this, num); }
+void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
+void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
 void ParamVec::_AddToTailRef(const int* v) { ScriptVec_AddRef(this, *v); }
 
 ScriptFuncBindingDyn::ScriptFuncBindingDyn()
@@ -2553,16 +2550,14 @@ extern "C"
 {
     extern void* g_W11RegStaticC_VM_14D4D9700;
     void UtlMem_Init(ParamVec* v, int nGrow, s64 nInit);
-    void ScriptVec_Reserve(ParamVec* v, int n);
-    void ScriptVec_Grow(ParamVec* v, s64 num);
     void Script_RegisterFunc(void* vm, void* b, u32 r8, bool r9, bool bFlag);
     void Adapter_ScriptMover_UseNewTrain();
     void Adapter_CreateClientsideScriptMover();
     void ClientAdapter_Unused_1408FE670();
 }
 
-void ParamVec::Reserve(int n) { ScriptVec_Reserve(this, n); }
-void ParamVec::Grow(s64 num) { ScriptVec_Grow(this, num); }
+void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
+void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
 
 ScriptFuncBindingDyn::ScriptFuncBindingDyn()
 {

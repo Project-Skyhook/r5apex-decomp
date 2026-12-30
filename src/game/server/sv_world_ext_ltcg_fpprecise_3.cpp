@@ -445,6 +445,15 @@ extern "C" DECOMP_NOINLINE void Sprite_StartFade_140C30640(Sprite* sprite)
     sprite->fadeTime = g_globals_14D4EC368->curtime + 0.25f;
     SetThinkTime_140B5CEC0(sprite, g_globals_14D4EC368->curtime, nullptr);
 }
+
+// @decomp va=0x140c305f0 size=71 symbol=Sprite_FadeOverTime_140C305F0 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void Sprite_FadeOverTime_140C305F0(Sprite* sprite, float duration)
+{
+    SetBrightness_140C324A0(sprite, 0, duration);
+    sprite->think = Sprite_AnimateUntilDead_140C322E0;
+    sprite->fadeTime = duration + g_globals_14D4EC368->curtime;
+    SetThinkTime_140B5CEC0(sprite, g_globals_14D4EC368->curtime, nullptr);
+}
 } // namespace src_u2
 
 // --- Merged from sw1_status_clear_large.cpp ---

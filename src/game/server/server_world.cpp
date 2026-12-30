@@ -1,5 +1,6 @@
 // Server-side world script binding registrations, dispatch stubs, and native entity wrappers.
 
+#include "tier1/utl_int_memory.h"
 #include "vscript/script_receiver.h"
 
 struct CUtlVectorInt_SW
@@ -20,8 +21,6 @@ struct ScriptFunctionBinding_SW
 extern "C" u8 g_WorldBinding_165C562B0[];
 extern "C" u8 g_WorldBinding_165DAD688[];
 extern "C" u8 g_WorldBinding_165D2D0A0[];
-extern "C" void CUtlVectorInt_EnsureCapacity_SW(CUtlVectorInt_SW* vec, s32 capacity);
-extern "C" void CUtlVectorInt_Grow_SW(CUtlVectorInt_SW* vec, s64 delta);
 extern "C" s32 SQScript_DispatchWorldCall_SW(ScriptBinding::VM* vm, void* desc);
 extern "C" void Entity_ClampAndUpdateVecs_140D0A0D0(void* ent);
 extern "C" void EnableHighlighting(void* ent);
@@ -57,7 +56,7 @@ static FORCEINLINE void ScriptBinding_AddParam_SW(CUtlVectorInt_SW* vec, s32 par
     s32 sz = idx;
     if (needed > 0)
     {
-        CUtlVectorInt_Grow_SW(vec, needed);
+        UtlMem4_Grow(vec, needed);
         sz = vec->m_Size;
     }
     vec->m_Size = ++sz;
@@ -68,7 +67,7 @@ static FORCEINLINE void ScriptBinding_Init_SW(ScriptFunctionBinding_SW* self, s3
 {
     self->m_nReturnType = retType;
     *(s64*)((u8*)self + 0x50) = 1;
-    CUtlVectorInt_EnsureCapacity_SW(&self->m_Params, paramCount);
+    EnsureCapacity_140317430(&self->m_Params, paramCount);
 }
 
 // @decomp va=0x140c7ca30 symbol=ScriptBind_World_Init_0x140c7ca30 status=cleaned name=ScriptBind_World_Init_0x140c7ca30 subsys=server_and_world

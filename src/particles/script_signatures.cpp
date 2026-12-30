@@ -1,4 +1,5 @@
 // @decomp-flags /d2SSAOptimizer-
+#include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
 
 struct UtlVecIntSh4 {
@@ -10,8 +11,6 @@ struct UtlVecIntSh4 {
 };
 
 extern "C" {
-void UtlVec_EnsureCapSh4(UtlVecIntSh4* v, s32 nCap);
-void UtlVec_GrowSh4(UtlVecIntSh4* v, s64 nDelta);
 }
 
 static __forceinline void UtlVecInt_PushBackSh4(UtlVecIntSh4* v, s32 val) {
@@ -19,7 +18,7 @@ static __forceinline void UtlVecInt_PushBackSh4(UtlVecIntSh4* v, s32 val) {
     s64 delta = (s64)(s32)((s64)idx + 1) - v->nAlloc;
     s32 cur = (s32)idx;
     if (delta > 0) {
-        UtlVec_GrowSh4(v, delta);
+        UtlMem4_Grow(v, delta);
         cur = v->nCount;
     }
     v->nCount = cur + 1;
@@ -31,7 +30,7 @@ extern "C" void ScriptSig_Init1_23(u8* self) {
     UtlVecIntSh4* v = (UtlVecIntSh4*)(self + 0x40);
     *(s32*)(self + 0x3c) = 0xd;
     *(s64*)(self + 0x50) = 1;
-    UtlVec_EnsureCapSh4(v, 1);
+    EnsureCapacity_140317430(v, 1);
     UtlVecInt_PushBackSh4(v, 0x23);
 }
 
@@ -40,7 +39,7 @@ extern "C" void ScriptSig_Init2_5_5(u8* self) {
     UtlVecIntSh4* v = (UtlVecIntSh4*)(self + 0x40);
     *(s32*)(self + 0x3c) = 5;
     *(s64*)(self + 0x50) = 1;
-    UtlVec_EnsureCapSh4(v, 2);
+    EnsureCapacity_140317430(v, 2);
     UtlVecInt_PushBackSh4(v, 5);
     UtlVecInt_PushBackSh4(v, 5);
 }
@@ -50,7 +49,7 @@ extern "C" void ScriptSig_Init2_22_D(u8* self) {
     UtlVecIntSh4* v = (UtlVecIntSh4*)(self + 0x40);
     *(s32*)(self + 0x3c) = 0;
     *(s64*)(self + 0x50) = 1;
-    UtlVec_EnsureCapSh4(v, 2);
+    EnsureCapacity_140317430(v, 2);
     UtlVecInt_PushBackSh4(v, 0x22);
     UtlVecInt_PushBackSh4(v, 0xd);
 }
@@ -60,7 +59,7 @@ extern "C" void ScriptSig_Init2_D_D(u8* self) {
     UtlVecIntSh4* v = (UtlVecIntSh4*)(self + 0x40);
     *(s32*)(self + 0x3c) = 0;
     *(s64*)(self + 0x50) = 1;
-    UtlVec_EnsureCapSh4(v, 2);
+    EnsureCapacity_140317430(v, 2);
     UtlVecInt_PushBackSh4(v, 0xd);
     UtlVecInt_PushBackSh4(v, 0xd);
 }
@@ -70,7 +69,7 @@ extern "C" void ScriptSig_Init3_23_1_3(u8* self) {
     UtlVecIntSh4* v = (UtlVecIntSh4*)(self + 0x40);
     *(s32*)(self + 0x3c) = 0;
     *(s64*)(self + 0x50) = 1;
-    UtlVec_EnsureCapSh4(v, 3);
+    EnsureCapacity_140317430(v, 3);
     UtlVecInt_PushBackSh4(v, 0x23);
     UtlVecInt_PushBackSh4(v, 1);
     UtlVecInt_PushBackSh4(v, 3);

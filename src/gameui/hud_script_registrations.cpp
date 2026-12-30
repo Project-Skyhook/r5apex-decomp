@@ -2,6 +2,7 @@
 // @decomp-remove-flag /GT
 // Client sound, UI sound, rumble, damage indicator, and cockpit proxy script registrations.
 
+#include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
 
 // ---------------------------------------------------------------------------
@@ -47,8 +48,6 @@ namespace DamageIndicatorScriptReg {
 extern "C"
 {
     extern void* g_pClientScriptVM;
-    void ScriptParamVec_EnsureCapacity(ParamVec* v, s32 count);
-    void ScriptParamVec_Grow(ParamVec* v, s64 delta);
     void ScriptVM_RegisterBinding(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void ScriptAdapter_1409c3e40();
     void ScriptAdapter_1409c3d90();
@@ -62,7 +61,7 @@ static __forceinline void ScriptParamVec_AddParam(ParamVec& v, u32 val)
     int current = index;
     if (required > 0)
     {
-        ScriptParamVec_Grow(&v, required);
+        UtlMem4_Grow(&v, required);
         current = v.m_nSize;
     }
     v.m_nSize = current + 1;
@@ -87,7 +86,7 @@ extern "C" void RegisterDamageIndicatorScriptFunctions()
         s_dmg_0.m_pszReturnType = nullptr;
         s_dmg_0.m_pszArgTypes = nullptr;
         s_dmg_0.m_nFlags = 0;
-        ScriptParamVec_EnsureCapacity(&s_dmg_0.m_ParamVec, 2);
+        EnsureCapacity_140317430(&s_dmg_0.m_ParamVec, 2);
         ScriptParamVec_AddParam(s_dmg_0.m_ParamVec, 3);
         ScriptParamVec_AddParam(s_dmg_0.m_ParamVec, 1);
         s_dmg_0.m_pAdapter = (void*)&ScriptAdapter_1409c3e40;
@@ -107,7 +106,7 @@ extern "C" void RegisterDamageIndicatorScriptFunctions()
         s_dmg_1.m_pszArgTypes = nullptr;
         s_dmg_1.m_nFlags = 0;
         s_dmg_1.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptParamVec_EnsureCapacity(&s_dmg_1.m_ParamVec, 4);
+        EnsureCapacity_140317430(&s_dmg_1.m_ParamVec, 4);
         ScriptParamVec_AddParam(s_dmg_1.m_ParamVec, 0xd);
         ScriptParamVec_AddParam(s_dmg_1.m_ParamVec, 1);
         ScriptParamVec_AddParam(s_dmg_1.m_ParamVec, 1);
@@ -129,7 +128,7 @@ extern "C" void RegisterDamageIndicatorScriptFunctions()
         s_dmg_2.m_pszArgTypes = nullptr;
         s_dmg_2.m_nFlags = 0;
         s_dmg_2.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptParamVec_EnsureCapacity(&s_dmg_2.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_dmg_2.m_ParamVec, 1);
         ScriptParamVec_AddParam(s_dmg_2.m_ParamVec, 0xd);
         s_dmg_2.m_pAdapter = (void*)&ScriptAdapter_1409c3c70;
         ScriptVM_RegisterBinding(vm, &s_dmg_2, 0, false, false);
@@ -212,8 +211,6 @@ extern "C"
 {
     extern IMemAlloc* g_pMemAlloc_cl;
     IMemAlloc* CreateGlobalMemAlloc_cl(void);
-    void UtlVectorInt_EnsureCapacity_cl(UtlVectorInt* vec, s64 num);
-    void UtlVectorInt_Grow_cl(UtlVectorInt* vec, s64 delta);
     void Adapter_SetScreenLightColor(void);
     void Adapter_SetScreenLightPosition(void);
     void Adapter_SetCockpitSelfIllumScale(void);
@@ -303,7 +300,7 @@ static FORCEINLINE void AddParam(UtlVectorInt* vec, int paramType)
     int idx = vec->m_Size;
     s64 diff = (s64)(idx + 1) - vec->m_nAllocationCount;
     if (diff > 0)
-        UtlVectorInt_Grow_cl(vec, diff);
+        UtlMem4_Grow(vec, diff);
     vec->m_Size = vec->m_Size + 1;
     vec->m_pMemory[idx] = paramType;
 }
@@ -336,7 +333,7 @@ extern "C" void GetScriptDesc_CockpitLightsMaterialProxy()
             b->m_pszArgTypes = 0;
             b->m_nFlags = 0;
             b->m_Params.m_nGrowSize = 1;
-            UtlVectorInt_EnsureCapacity_cl(&b->m_Params, 4);
+            EnsureCapacity_140317430(&b->m_Params, 4);
             AddParam(&b->m_Params, 5);
             AddParam(&b->m_Params, 1);
             AddParam(&b->m_Params, 1);
@@ -357,7 +354,7 @@ extern "C" void GetScriptDesc_CockpitLightsMaterialProxy()
             b->m_pszArgTypes = 0;
             b->m_nFlags = 0;
             b->m_Params.m_nGrowSize = 1;
-            UtlVectorInt_EnsureCapacity_cl(&b->m_Params, 3);
+            EnsureCapacity_140317430(&b->m_Params, 3);
             AddParam(&b->m_Params, 5);
             AddParam(&b->m_Params, 1);
             AddParam(&b->m_Params, 1);
@@ -377,7 +374,7 @@ extern "C" void GetScriptDesc_CockpitLightsMaterialProxy()
             b->m_pszArgTypes = 0;
             b->m_nFlags = 0;
             b->m_Params.m_nGrowSize = 1;
-            UtlVectorInt_EnsureCapacity_cl(&b->m_Params, 1);
+            EnsureCapacity_140317430(&b->m_Params, 1);
             AddParam(&b->m_Params, 1);
             b->m_pAdapter = (void*)&Adapter_SetCockpitSelfIllumScale;
         }
@@ -430,8 +427,6 @@ namespace ClientSoundScriptReg {
 extern "C"
 {
     extern void* g_pClientScriptVM;
-    void ScriptParamVec_EnsureCapacity(ParamVec* v, s32 count);
-    void ScriptParamVec_Grow(ParamVec* v, s64 delta);
     void ScriptVM_RegisterBinding(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void ScriptAdapter_1409b5120();
     void ScriptAdapter_1409b54d0();
@@ -459,7 +454,7 @@ static __forceinline void ScriptParamVec_AddParam(ParamVec& v, u32 val)
     int current = index;
     if (required > 0)
     {
-        ScriptParamVec_Grow(&v, required);
+        UtlMem4_Grow(&v, required);
         current = v.m_nSize;
     }
     v.m_nSize = current + 1;
@@ -484,7 +479,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_0.m_pszArgTypes = nullptr;
         s_snd_0.m_nFlags = 0;
         s_snd_0.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptParamVec_EnsureCapacity(&s_snd_0.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_snd_0.m_ParamVec, 1);
         ScriptParamVec_AddParam(s_snd_0.m_ParamVec, 0x22);
         s_snd_0.m_pAdapter = (void*)&ScriptAdapter_1409b6d60;
         ScriptVM_RegisterBinding(vm, &s_snd_0, 0, false, false);
@@ -503,7 +498,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_1.m_nFlags = 0;
         s_snd_1.m_nReturnType = 1;
         s_snd_1.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptParamVec_EnsureCapacity(&s_snd_1.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_snd_1.m_ParamVec, 1);
         ScriptParamVec_AddParam(s_snd_1.m_ParamVec, 0x22);
         s_snd_1.m_pAdapter = (void*)&ScriptAdapter_1409b6c10;
         ScriptVM_RegisterBinding(vm, &s_snd_1, 0, false, false);
@@ -522,7 +517,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_2.m_nFlags = 0;
         s_snd_2.m_nReturnType = 1;
         s_snd_2.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptParamVec_EnsureCapacity(&s_snd_2.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_snd_2.m_ParamVec, 1);
         ScriptParamVec_AddParam(s_snd_2.m_ParamVec, 0x5);
         s_snd_2.m_pAdapter = (void*)&ScriptAdapter_1409b6b60;
         ScriptVM_RegisterBinding(vm, &s_snd_2, 0, false, false);
@@ -967,8 +962,6 @@ namespace UISoundScriptReg {
 extern "C"
 {
     extern void* g_pUIScriptVM;
-    void ScriptParamVec_EnsureCapacity(ParamVec* v, s32 count);
-    void ScriptParamVec_Grow(ParamVec* v, s64 delta);
     void ScriptVM_RegisterBinding(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void ScriptAdapter_1409b61e0();
     void ScriptAdapter_1409b6530();
@@ -987,7 +980,7 @@ static __forceinline void ScriptParamVec_AddParam(ParamVec& v, u32 val)
     int current = index;
     if (required > 0)
     {
-        ScriptParamVec_Grow(&v, required);
+        UtlMem4_Grow(&v, required);
         current = v.m_nSize;
     }
     v.m_nSize = current + 1;
@@ -1012,7 +1005,7 @@ extern "C" void RegisterUISoundFunctions()
         s_b_0.m_pszArgTypes = nullptr;
         s_b_0.m_nFlags = 0;
         s_b_0.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptParamVec_EnsureCapacity(&s_b_0.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_b_0.m_ParamVec, 1);
         ScriptParamVec_AddParam(s_b_0.m_ParamVec, 0x22);
         s_b_0.m_pAdapter = (void*)&ScriptAdapter_1409b6c10;
         ScriptVM_RegisterBinding(vm, &s_b_0, 0, false, false);

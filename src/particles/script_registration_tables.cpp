@@ -2,6 +2,7 @@
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
 
+#include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
 #include "vscript/script_registration.h"
 #include <emmintrin.h>
@@ -444,8 +445,6 @@ using namespace W10RegDyn;
 extern "C"
 {
     extern CSquirrelVM* g_pScriptVM_14D4EA680;
-    void w10a_vec_reserve(ParamVec* v, int n);
-    void w10a_vec_grow(ParamVec* v, s64 num);
     void w10a_reg_func(CSquirrelVM* vm, ScriptFuncBinding* b, u32 r8, bool bServerOnly, bool bFlag);
     void w10a_reg_const(CSquirrelVM* vm, const char* name, int val);
     void w10a_call_140bb6af0(CSquirrelVM* vm);
@@ -457,8 +456,8 @@ extern "C"
     void w10a_ad_6_140bc7560();
 }
 
-void ParamVec::Reserve(int n) { w10a_vec_reserve(this, n); }
-void ParamVec::Grow(s64 num) { w10a_vec_grow(this, num); }
+void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
+void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
 
 ScriptFuncBinding::ScriptFuncBinding()
 {
@@ -636,8 +635,6 @@ using namespace W10RegFx;
 extern "C"
 {
     void w10m_utlmem_init(ParamVec* v, int nGrow, s64 nInit);
-    void w10m_vec_reserve(ParamVec* v, int n);
-    void w10m_vec_grow(ParamVec* v, s64 num);
     void w10m_reg_func(CSquirrelVM* vm, void* b, u32 r8, bool bServerOnly, bool bFlag);
     void w10m_call_1407fbdf0(void* sqvm);
     void w10m_ad_10_140bc90a0();
@@ -662,8 +659,8 @@ extern "C"
     void w10m_ad_9_140bc91c0();
 }
 
-void ParamVec::Reserve(int n) { w10m_vec_reserve(this, n); }
-void ParamVec::Grow(s64 num) { w10m_vec_grow(this, num); }
+void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
+void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
 
 ScriptFuncBindingDyn::ScriptFuncBindingDyn()
 {
@@ -1164,8 +1161,6 @@ using namespace W10RegPlaylist;
 extern "C"
 {
     void w10m_utlmem_init(ParamVec* v, int nGrow, s64 nInit);
-    void w10m_vec_reserve(ParamVec* v, int n);
-    void w10m_vec_grow(ParamVec* v, s64 num);
     void w10m_reg_func(CSquirrelVM* vm, void* b, u32 r8, bool bServerOnly, bool bFlag);
     void w10m_ad_10_140bc8370();
     void w10m_ad_11_140bc82d0();
@@ -1201,8 +1196,8 @@ extern "C"
     void w10m_ad_9_140bc8400();
 }
 
-void ParamVec::Reserve(int n) { w10m_vec_reserve(this, n); }
-void ParamVec::Grow(s64 num) { w10m_vec_grow(this, num); }
+void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
+void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
 
 ScriptFuncBindingDyn::ScriptFuncBindingDyn()
 {
@@ -3331,16 +3326,14 @@ using namespace W10RegStatic;
 extern "C"
 {
     extern CSquirrelVM* g_pScriptVM_14D4EA680;
-    void w10a_vec_reserve(ParamVec* v, int n);
-    void w10a_vec_grow(ParamVec* v, s64 num);
     void w10a_reg_func(CSquirrelVM* vm, ScriptFuncBinding* b, u32 r8, bool bServerOnly, bool bFlag);
     void w10a_reg_const(CSquirrelVM* vm, const char* name, int val);
     void w10a_ad_2_140bc9b20();
     void w10a_ad_3_140bc9a10();
 }
 
-void ParamVec::Reserve(int n) { w10a_vec_reserve(this, n); }
-void ParamVec::Grow(s64 num) { w10a_vec_grow(this, num); }
+void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
+void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
 
 // @decomp va=0x140b71370 symbol=RegisterMatchScriptFunctions status=cleaned name=RegisterMatchScriptFunctions subsys=particles
 extern "C" DECOMP_NOINLINE void RegisterMatchScriptFunctions()

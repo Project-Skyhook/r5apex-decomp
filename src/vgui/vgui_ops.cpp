@@ -1,4 +1,5 @@
 // Consolidated Source Engine decompilation unit.
+#include "tier1/utl_int_memory.h"
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -2555,8 +2556,6 @@ struct IKVSys_vc {
 
 extern "C" {
     __declspec(dllimport) unsigned long SetBkColor(void*, unsigned long);
-    void UtlVecInt_Ensure_317430_vc(UtlVecInt_vc* vec, s64 count);
-    void UtlVecInt_Grow_1e9c50_vc(UtlVecInt_vc* vec, s64 count);
     bool Check_4c5740_vc(void* vp);
     extern IPanel_vc* g_PanelViewMessages_14D40B3C0;
     extern IPanel_vc* g_PanelViewPanel_14D40B358;
@@ -2583,7 +2582,7 @@ inline void UtlVecInt_vc::AddToTail(const s32& val) {
     s32 idx = m_nSize;
     s64 need = static_cast<s64>(idx + 1) - m_nAlloc;
     if (need > 0) {
-        UtlVecInt_Grow_1e9c50_vc(this, need);
+        UtlMem4_Grow(this, need);
     }
     ++m_nSize;
     m_pMemory[idx] = val;
@@ -2621,7 +2620,7 @@ extern "C" DECOMP_NOINLINE unsigned long CWin32Surface__vfunc_14_vc(Win32Surface
 extern "C" DECOMP_NOINLINE void CVGuiTree__vfunc_261_vc(TreeSel_vc* self, UtlVecInt_vc* out) {
     out->m_nSize = 0;
     s64 count = self->count;
-    UtlVecInt_Ensure_317430_vc(out, count);
+    EnsureCapacity_140317430(out, count);
     for (s64 i = 0; i < count; ++i) {
         out->AddToTail(self->kids[i]->id);
     }

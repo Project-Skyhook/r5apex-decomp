@@ -1,6 +1,7 @@
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
 // Media, video, DOF, gamepad, button-pair, pakfile, and class script bindings.
+#include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
 #include <emmintrin.h>
 
@@ -40,8 +41,6 @@ namespace BinkScriptReg
 
 extern "C"
 {
-    void ScriptVec_EnsureCapacity(ParamVec* v, s32 count);
-    void ScriptVec_Grow(ParamVec* v, s64 delta);
     void Script_RegisterFunc(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void Adapter_LinkVideoChannelToMaterial();
     void Adapter_VideoChannelIsFinished();
@@ -63,7 +62,7 @@ static __forceinline void Script_AddParam(ParamVec& v, u32 val)
     int current = index;
     if (required > 0)
     {
-        ScriptVec_Grow(&v, required);
+        UtlMem4_Grow(&v, required);
         current = v.m_nSize;
     }
     v.m_nSize = current + 1;
@@ -87,7 +86,7 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_0.m_pszFunction = "Script_StartVideoOnChannel";
         s_binding_0.m_pszReturnType = "void";
         s_binding_0.m_nFlags = 0;
-        ScriptVec_EnsureCapacity(&s_binding_0.m_ParamVec, 4);
+        EnsureCapacity_140317430(&s_binding_0.m_ParamVec, 4);
         Script_AddParam(s_binding_0.m_ParamVec, 0x5);
         Script_AddParam(s_binding_0.m_ParamVec, 0x22);
         Script_AddParam(s_binding_0.m_ParamVec, 0x6);
@@ -109,7 +108,7 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_1.m_pszArgTypes = nullptr;
         s_binding_1.m_nFlags = 0;
         s_binding_1.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_1.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_1.m_ParamVec, 1);
         Script_AddParam(s_binding_1.m_ParamVec, 0x5);
         s_binding_1.m_pAdapter = (void*)&Adapter_StopVideoOnChannel;
         Script_RegisterFunc(vm, &s_binding_1, 0, false, false);
@@ -144,7 +143,7 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_3.m_pszArgTypes = nullptr;
         s_binding_3.m_nFlags = 0;
         s_binding_3.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_3.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_3.m_ParamVec, 1);
         Script_AddParam(s_binding_3.m_ParamVec, 0x5);
         s_binding_3.m_pAdapter = (void*)&Adapter_PauseVideoOnChannel;
         Script_RegisterFunc(vm, &s_binding_3, 0, false, false);
@@ -163,7 +162,7 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_4.m_pszArgTypes = nullptr;
         s_binding_4.m_nFlags = 0;
         s_binding_4.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_4.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_4.m_ParamVec, 1);
         Script_AddParam(s_binding_4.m_ParamVec, 0x5);
         s_binding_4.m_pAdapter = (void*)&Adapter_ResumeVideoOnChannel;
         Script_RegisterFunc(vm, &s_binding_4, 0, false, false);
@@ -182,7 +181,7 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_5.m_nFlags = 0;
         s_binding_5.m_nReturnType = 6;
         s_binding_5.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_5.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_5.m_ParamVec, 1);
         Script_AddParam(s_binding_5.m_ParamVec, 0x5);
         s_binding_5.m_pAdapter = (void*)&Adapter_VideoChannelHasVideoAssigned;
         Script_RegisterFunc(vm, &s_binding_5, 0, false, false);
@@ -201,7 +200,7 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_6.m_nFlags = 0;
         s_binding_6.m_nReturnType = 6;
         s_binding_6.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_6.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_6.m_ParamVec, 1);
         Script_AddParam(s_binding_6.m_ParamVec, 0x5);
         s_binding_6.m_pAdapter = (void*)&Adapter_VideoChannelIsPlaying;
         Script_RegisterFunc(vm, &s_binding_6, 0, false, false);
@@ -220,7 +219,7 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_7.m_nFlags = 0;
         s_binding_7.m_nReturnType = 6;
         s_binding_7.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_7.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_7.m_ParamVec, 1);
         Script_AddParam(s_binding_7.m_ParamVec, 0x5);
         s_binding_7.m_pAdapter = (void*)&Adapter_VideoChannelIsLooping;
         Script_RegisterFunc(vm, &s_binding_7, 0, false, false);
@@ -239,7 +238,7 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_8.m_nFlags = 0;
         s_binding_8.m_nReturnType = 6;
         s_binding_8.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_8.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_8.m_ParamVec, 1);
         Script_AddParam(s_binding_8.m_ParamVec, 0x5);
         s_binding_8.m_pAdapter = (void*)&Adapter_VideoChannelIsPaused;
         Script_RegisterFunc(vm, &s_binding_8, 0, false, false);
@@ -258,7 +257,7 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_9.m_nFlags = 0;
         s_binding_9.m_nReturnType = 6;
         s_binding_9.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_9.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_9.m_ParamVec, 1);
         Script_AddParam(s_binding_9.m_ParamVec, 0x5);
         s_binding_9.m_pAdapter = (void*)&Adapter_VideoChannelIsFinished;
         Script_RegisterFunc(vm, &s_binding_9, 0, false, false);
@@ -277,7 +276,7 @@ extern "C" void RegisterBinkScriptFunctions(void* vm)
         s_binding_10.m_pszReturnType = "void";
         s_binding_10.m_nFlags = 0;
         s_binding_10.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_10.m_ParamVec, 2);
+        EnsureCapacity_140317430(&s_binding_10.m_ParamVec, 2);
         Script_AddParam(s_binding_10.m_ParamVec, 0x5);
         Script_AddParam(s_binding_10.m_ParamVec, 0x22);
         s_binding_10.m_pAdapter = (void*)&Adapter_LinkVideoChannelToMaterial;
@@ -322,8 +321,6 @@ namespace VideoScriptReg
 
 extern "C"
 {
-    void ScriptVec_EnsureCapacity(ParamVec* v, s32 count);
-    void ScriptVec_Grow(ParamVec* v, s64 delta);
     void Script_RegisterFunc(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void ScriptBinding_Deduce_1407a20b0(ScriptFuncBinding* b);
     void ScriptBinding_Deduce_1407a22c0(ScriptFuncBinding* b);
@@ -345,7 +342,7 @@ static __forceinline void Script_AddParam(ParamVec& v, u32 val)
     int current = index;
     if (required > 0)
     {
-        ScriptVec_Grow(&v, required);
+        UtlMem4_Grow(&v, required);
         current = v.m_nSize;
     }
     v.m_nSize = current + 1;
@@ -401,7 +398,7 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
         s_binding_2.m_pszArgTypes = nullptr;
         s_binding_2.m_nFlags = 0;
         s_binding_2.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_2.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_2.m_ParamVec, 1);
         Script_AddParam(s_binding_2.m_ParamVec, 0x5);
         s_binding_2.m_pAdapter = (void*)&Adapter_PauseVideos;
         Script_RegisterFunc(vm, &s_binding_2, 0, false, false);
@@ -420,7 +417,7 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
         s_binding_3.m_pszArgTypes = nullptr;
         s_binding_3.m_nFlags = 0;
         s_binding_3.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_3.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_3.m_ParamVec, 1);
         Script_AddParam(s_binding_3.m_ParamVec, 0x5);
         s_binding_3.m_pAdapter = (void*)&Adapter_UnpauseVideos;
         Script_RegisterFunc(vm, &s_binding_3, 0, false, false);
@@ -439,7 +436,7 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
         s_binding_4.m_pszArgTypes = nullptr;
         s_binding_4.m_nFlags = 0;
         s_binding_4.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_4.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_4.m_ParamVec, 1);
         Script_AddParam(s_binding_4.m_ParamVec, 0x5);
         s_binding_4.m_pAdapter = (void*)&Adapter_HideVideos;
         Script_RegisterFunc(vm, &s_binding_4, 0, false, false);
@@ -458,7 +455,7 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
         s_binding_5.m_pszArgTypes = nullptr;
         s_binding_5.m_nFlags = 0;
         s_binding_5.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_5.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_5.m_ParamVec, 1);
         Script_AddParam(s_binding_5.m_ParamVec, 0x5);
         s_binding_5.m_pAdapter = (void*)&Adapter_ShowVideos;
         Script_RegisterFunc(vm, &s_binding_5, 0, false, false);
@@ -477,7 +474,7 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
         s_binding_6.m_pszArgTypes = nullptr;
         s_binding_6.m_nFlags = 0;
         s_binding_6.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_6.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_6.m_ParamVec, 1);
         Script_AddParam(s_binding_6.m_ParamVec, 0x5);
         s_binding_6.m_pAdapter = (void*)&Adapter_StopVideos;
         Script_RegisterFunc(vm, &s_binding_6, 0, false, false);
@@ -512,7 +509,7 @@ extern "C" void RegisterVideoScriptFunctions(void* vm)
         s_binding_8.m_nFlags = 0;
         s_binding_8.m_nReturnType = 6;
         s_binding_8.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_8.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_8.m_ParamVec, 1);
         Script_AddParam(s_binding_8.m_ParamVec, 0x22);
         s_binding_8.m_pAdapter = (void*)&Adapter_IsPlayingVideo;
         Script_RegisterFunc(vm, &s_binding_8, 0, false, false);
@@ -557,8 +554,6 @@ namespace DoFScriptReg
 extern "C"
 {
     extern void* g_pScriptVM;
-    void ScriptVec_EnsureCapacity(ParamVec* v, s32 count);
-    void ScriptVec_Grow(ParamVec* v, s64 delta);
     void Script_RegisterFunc(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void Adapter_DoF_LerpFarDepthToDefault();
     void Adapter_DoF_SetFarDepthToDefault();
@@ -577,7 +572,7 @@ static __forceinline void Script_AddParam(ParamVec& v, u32 val)
     int current = index;
     if (required > 0)
     {
-        ScriptVec_Grow(&v, required);
+        UtlMem4_Grow(&v, required);
         current = v.m_nSize;
     }
     v.m_nSize = current + 1;
@@ -602,7 +597,7 @@ extern "C" void RegisterDoFScriptFunctions()
         s_binding_0.m_pszReturnType = nullptr;
         s_binding_0.m_pszArgTypes = nullptr;
         s_binding_0.m_nFlags = 0;
-        ScriptVec_EnsureCapacity(&s_binding_0.m_ParamVec, 2);
+        EnsureCapacity_140317430(&s_binding_0.m_ParamVec, 2);
         Script_AddParam(s_binding_0.m_ParamVec, 0x1);
         Script_AddParam(s_binding_0.m_ParamVec, 0x1);
         s_binding_0.m_pAdapter = (void*)&Adapter_DoF_SetNearDepth;
@@ -622,7 +617,7 @@ extern "C" void RegisterDoFScriptFunctions()
         s_binding_1.m_pszArgTypes = nullptr;
         s_binding_1.m_nFlags = 0;
         s_binding_1.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_1.m_ParamVec, 3);
+        EnsureCapacity_140317430(&s_binding_1.m_ParamVec, 3);
         Script_AddParam(s_binding_1.m_ParamVec, 0x1);
         Script_AddParam(s_binding_1.m_ParamVec, 0x1);
         Script_AddParam(s_binding_1.m_ParamVec, 0x1);
@@ -643,7 +638,7 @@ extern "C" void RegisterDoFScriptFunctions()
         s_binding_2.m_pszArgTypes = nullptr;
         s_binding_2.m_nFlags = 0;
         s_binding_2.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_2.m_ParamVec, 2);
+        EnsureCapacity_140317430(&s_binding_2.m_ParamVec, 2);
         Script_AddParam(s_binding_2.m_ParamVec, 0x1);
         Script_AddParam(s_binding_2.m_ParamVec, 0x1);
         s_binding_2.m_pAdapter = (void*)&Adapter_DoF_SetFarDepth;
@@ -663,7 +658,7 @@ extern "C" void RegisterDoFScriptFunctions()
         s_binding_3.m_pszArgTypes = nullptr;
         s_binding_3.m_nFlags = 0;
         s_binding_3.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_3.m_ParamVec, 3);
+        EnsureCapacity_140317430(&s_binding_3.m_ParamVec, 3);
         Script_AddParam(s_binding_3.m_ParamVec, 0x1);
         Script_AddParam(s_binding_3.m_ParamVec, 0x1);
         Script_AddParam(s_binding_3.m_ParamVec, 0x1);
@@ -700,7 +695,7 @@ extern "C" void RegisterDoFScriptFunctions()
         s_binding_5.m_pszArgTypes = nullptr;
         s_binding_5.m_nFlags = 0;
         s_binding_5.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_5.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_5.m_ParamVec, 1);
         Script_AddParam(s_binding_5.m_ParamVec, 0x1);
         s_binding_5.m_pAdapter = (void*)&Adapter_DoF_LerpNearDepthToDefault;
         Script_RegisterFunc(vm, &s_binding_5, 0, false, false);
@@ -735,7 +730,7 @@ extern "C" void RegisterDoFScriptFunctions()
         s_binding_7.m_pszArgTypes = nullptr;
         s_binding_7.m_nFlags = 0;
         s_binding_7.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_7.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_7.m_ParamVec, 1);
         Script_AddParam(s_binding_7.m_ParamVec, 0x1);
         s_binding_7.m_pAdapter = (void*)&Adapter_DoF_LerpFarDepthToDefault;
         Script_RegisterFunc(vm, &s_binding_7, 0, false, false);
@@ -779,8 +774,6 @@ namespace ButtonPairScriptReg
 
 extern "C"
 {
-    void ScriptVec_EnsureCapacity(ParamVec* v, s32 count);
-    void ScriptVec_Grow(ParamVec* v, s64 delta);
     void Script_RegisterFunc(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void Adapter_ActivateOffhandWeaponByIndex();
     void Adapter_WeaponModCommand_Toggle();
@@ -800,7 +793,7 @@ static __forceinline void Script_AddParam(ParamVec& v, u32 val)
     int current = index;
     if (required > 0)
     {
-        ScriptVec_Grow(&v, required);
+        UtlMem4_Grow(&v, required);
         current = v.m_nSize;
     }
     v.m_nSize = current + 1;
@@ -824,7 +817,7 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_0.m_pszReturnType = nullptr;
         s_binding_0.m_pszArgTypes = nullptr;
         s_binding_0.m_nFlags = 0;
-        ScriptVec_EnsureCapacity(&s_binding_0.m_ParamVec, 3);
+        EnsureCapacity_140317430(&s_binding_0.m_ParamVec, 3);
         Script_AddParam(s_binding_0.m_ParamVec, 0x5);
         Script_AddParam(s_binding_0.m_ParamVec, 0x5);
         Script_AddParam(s_binding_0.m_ParamVec, 0x5);
@@ -861,7 +854,7 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_2.m_pszReturnType = "void";
         s_binding_2.m_nFlags = 0;
         s_binding_2.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_2.m_ParamVec, 2);
+        EnsureCapacity_140317430(&s_binding_2.m_ParamVec, 2);
         Script_AddParam(s_binding_2.m_ParamVec, 0x5);
         Script_AddParam(s_binding_2.m_ParamVec, 0x5);
         s_binding_2.m_pAdapter = (void*)&Adapter_PingCommandExecuteQueued;
@@ -881,7 +874,7 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_3.m_pszReturnType = "void";
         s_binding_3.m_nFlags = 0;
         s_binding_3.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_3.m_ParamVec, 4);
+        EnsureCapacity_140317430(&s_binding_3.m_ParamVec, 4);
         Script_AddParam(s_binding_3.m_ParamVec, 0x5);
         Script_AddParam(s_binding_3.m_ParamVec, 0x3);
         Script_AddParam(s_binding_3.m_ParamVec, 0xd);
@@ -903,7 +896,7 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_4.m_pszReturnType = "void";
         s_binding_4.m_nFlags = 0;
         s_binding_4.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_4.m_ParamVec, 2);
+        EnsureCapacity_140317430(&s_binding_4.m_ParamVec, 2);
         Script_AddParam(s_binding_4.m_ParamVec, 0xd);
         Script_AddParam(s_binding_4.m_ParamVec, 0x5);
         s_binding_4.m_pAdapter = (void*)&Adapter_PingCommandExecuteEnemySpotted;
@@ -923,7 +916,7 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_5.m_pszArgTypes = "entity weapon, string modName";
         s_binding_5.m_nFlags = 0;
         s_binding_5.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_5.m_ParamVec, 2);
+        EnsureCapacity_140317430(&s_binding_5.m_ParamVec, 2);
         Script_AddParam(s_binding_5.m_ParamVec, 0xd);
         Script_AddParam(s_binding_5.m_ParamVec, 0x22);
         s_binding_5.m_pAdapter = (void*)&Adapter_WeaponModCommand_Add;
@@ -943,7 +936,7 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_6.m_pszArgTypes = "entity weapon, string modName";
         s_binding_6.m_nFlags = 0;
         s_binding_6.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_6.m_ParamVec, 2);
+        EnsureCapacity_140317430(&s_binding_6.m_ParamVec, 2);
         Script_AddParam(s_binding_6.m_ParamVec, 0xd);
         Script_AddParam(s_binding_6.m_ParamVec, 0x22);
         s_binding_6.m_pAdapter = (void*)&Adapter_WeaponModCommand_Remove;
@@ -963,7 +956,7 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_7.m_pszReturnType = "void";
         s_binding_7.m_nFlags = 0;
         s_binding_7.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_7.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_7.m_ParamVec, 1);
         Script_AddParam(s_binding_7.m_ParamVec, 0x22);
         s_binding_7.m_pAdapter = (void*)&Adapter_WeaponModCommand_Toggle;
         Script_RegisterFunc(vm, &s_binding_7, 0, false, false);
@@ -982,7 +975,7 @@ extern "C" void RegisterButtonPairScriptFunctions(void* vm)
         s_binding_8.m_pszReturnType = "void";
         s_binding_8.m_nFlags = 0;
         s_binding_8.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_8.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_8.m_ParamVec, 1);
         Script_AddParam(s_binding_8.m_ParamVec, 0x5);
         s_binding_8.m_pAdapter = (void*)&Adapter_ActivateOffhandWeaponByIndex;
         Script_RegisterFunc(vm, &s_binding_8, 0, false, false);
@@ -1027,8 +1020,6 @@ namespace GamepadScriptReg
 extern "C"
 {
     void ScriptReg_Begin_1409908b0(void* vm);
-    void ScriptVec_EnsureCapacity(ParamVec* v, s32 count);
-    void ScriptVec_Grow(ParamVec* v, s64 delta);
     void Script_RegisterFunc(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void ScriptReg_End_1402b75d0(void* vm);
     void Adapter_ShortenNumber();
@@ -1044,7 +1035,7 @@ static __forceinline void Script_AddParam(ParamVec& v, u32 val)
     int current = index;
     if (required > 0)
     {
-        ScriptVec_Grow(&v, required);
+        UtlMem4_Grow(&v, required);
         current = v.m_nSize;
     }
     v.m_nSize = current + 1;
@@ -1117,7 +1108,7 @@ extern "C" void RegisterGamepadScriptFunctions(void* vm)
         s_binding_3.m_nFlags = 0;
         s_binding_3.m_nReturnType = 34;
         s_binding_3.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_3.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_3.m_ParamVec, 1);
         Script_AddParam(s_binding_3.m_ParamVec, 0x22);
         s_binding_3.m_pAdapter = (void*)&Adapter_ShortenNumber;
         Script_RegisterFunc(vm, &s_binding_3, 0, false, false);
@@ -1163,8 +1154,6 @@ namespace PakFileScriptReg
 extern "C"
 {
     extern void* g_pScriptVM;
-    void ScriptVec_EnsureCapacity(ParamVec* v, s32 count);
-    void ScriptVec_Grow(ParamVec* v, s64 delta);
     void Script_RegisterConst(void* vm, const char* name, s32 val);
     void Script_RegisterFunc(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void Adapter_ClientPakFile_Unload();
@@ -1178,7 +1167,7 @@ static __forceinline void Script_AddParam(ParamVec& v, u32 val)
     int current = index;
     if (required > 0)
     {
-        ScriptVec_Grow(&v, required);
+        UtlMem4_Grow(&v, required);
         current = v.m_nSize;
     }
     v.m_nSize = current + 1;
@@ -1203,7 +1192,7 @@ extern "C" void RegisterPakFileScriptFunctions()
         s_binding_0.m_pszReturnType = "int";
         s_binding_0.m_nFlags = 0;
         s_binding_0.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_0.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_0.m_ParamVec, 1);
         Script_AddParam(s_binding_0.m_ParamVec, 0x22);
         s_binding_0.m_pAdapter = (void*)&Adapter_ClientPakFile_RequestAsyncLoad;
         Script_RegisterFunc(vm, &s_binding_0, 0, false, false);
@@ -1222,7 +1211,7 @@ extern "C" void RegisterPakFileScriptFunctions()
         s_binding_1.m_nFlags = 0;
         s_binding_1.m_nReturnType = 5;
         s_binding_1.m_ParamVec.m_nCountAndGrow = 1;
-        ScriptVec_EnsureCapacity(&s_binding_1.m_ParamVec, 1);
+        EnsureCapacity_140317430(&s_binding_1.m_ParamVec, 1);
         Script_AddParam(s_binding_1.m_ParamVec, 0x5);
         s_binding_1.m_pAdapter = (void*)&Adapter_ClientPakFile_Unload;
         Script_RegisterFunc(vm, &s_binding_1, 0, false, false);
@@ -1609,8 +1598,6 @@ extern "C"
     SQString* SQ_CreateString(void* pTable, const char* s, s32 len);
     void SQ_NewSlot(SQVM* v, s32 idx);
     void UtlMem_Init(ParamVec* v, int nGrow, s64 nInit);
-    void ScriptVec_Reserve(ParamVec* v, int n);
-    void ScriptVec_Grow(ParamVec* v, s64 num);
     void Script_RegisterFunc(CSquirrelVM* vm, void* b, u32 r8, bool r9, bool bFlag);
     extern CSquirrelVM* g_W12M_VM_14D4D9700;
     void RegisterInputScriptSubFuncs(CSquirrelVM* vm);
@@ -1646,8 +1633,8 @@ extern "C"
     void Adapter_GetGlobalNetBool();
 }
 
-void ParamVec::Reserve(int n) { ScriptVec_Reserve(this, n); }
-void ParamVec::Grow(s64 num) { ScriptVec_Grow(this, num); }
+void ParamVec::Reserve(int n) { EnsureCapacity_140317430(this, n); }
+void ParamVec::Grow(s64 num) { UtlMem4_Grow(this, num); }
 FORCEINLINE ScriptFuncBindingDyn::ScriptFuncBindingDyn()
 {
     UtlMem_Init(&m_ParamVec, 0, 0);

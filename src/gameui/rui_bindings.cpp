@@ -1,3 +1,4 @@
+#include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
 
 // ---------------------------------------------------------------------------
@@ -28,8 +29,6 @@ struct ScriptFuncDesc_t
     };
 };
 
-extern void ScriptArgVec_EnsureCapacity(CUtlVectorScriptArg* pVec, int nCapacity);
-extern void ScriptArgVec_Grow(CUtlVectorScriptArg* pVec, s64 nDelta);
 
 static __forceinline void ScriptArgVec_AddToTail(CUtlVectorScriptArg* pVec, int nType)
 {
@@ -38,7 +37,7 @@ static __forceinline void ScriptArgVec_AddToTail(CUtlVectorScriptArg* pVec, int 
     int nCur = nElem;
     if (nGrow > 0)
     {
-        ScriptArgVec_Grow(pVec, nGrow);
+        UtlMem4_Grow(pVec, nGrow);
         nCur = pVec->m_Size;
     }
     ++nCur;
@@ -50,7 +49,7 @@ static __forceinline void InitScriptFuncSig1(ScriptFuncDesc_t* pDesc, int nRet, 
 {
     pDesc->m_nReturnType = nRet;
     pDesc->m_nArgGrowSize = 1;
-    ScriptArgVec_EnsureCapacity(&pDesc->m_vecArgTypes, 1);
+    EnsureCapacity_140317430(&pDesc->m_vecArgTypes, 1);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg0);
 }
 
@@ -58,7 +57,7 @@ static __forceinline void InitScriptFuncSig2(ScriptFuncDesc_t* pDesc, int nRet, 
 {
     pDesc->m_nReturnType = nRet;
     pDesc->m_nArgGrowSize = 1;
-    ScriptArgVec_EnsureCapacity(&pDesc->m_vecArgTypes, 2);
+    EnsureCapacity_140317430(&pDesc->m_vecArgTypes, 2);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg0);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg1);
 }
@@ -67,7 +66,7 @@ static __forceinline void InitScriptFuncSig3(ScriptFuncDesc_t* pDesc, int nRet, 
 {
     pDesc->m_nReturnType = nRet;
     pDesc->m_nArgGrowSize = 1;
-    ScriptArgVec_EnsureCapacity(&pDesc->m_vecArgTypes, 3);
+    EnsureCapacity_140317430(&pDesc->m_vecArgTypes, 3);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg0);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg1);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg2);
@@ -77,7 +76,7 @@ static __forceinline void InitScriptFuncSig4(ScriptFuncDesc_t* pDesc, int nRet, 
 {
     pDesc->m_nReturnType = nRet;
     pDesc->m_nArgGrowSize = 1;
-    ScriptArgVec_EnsureCapacity(&pDesc->m_vecArgTypes, 4);
+    EnsureCapacity_140317430(&pDesc->m_vecArgTypes, 4);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg0);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg1);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg2);
@@ -88,7 +87,7 @@ static __forceinline void InitScriptFuncSig5(ScriptFuncDesc_t* pDesc, int nRet, 
 {
     pDesc->m_nReturnType = nRet;
     pDesc->m_nArgGrowSize = 1;
-    ScriptArgVec_EnsureCapacity(&pDesc->m_vecArgTypes, 5);
+    EnsureCapacity_140317430(&pDesc->m_vecArgTypes, 5);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg0);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg1);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg2);
@@ -100,7 +99,7 @@ static __forceinline void InitScriptFuncSig6(ScriptFuncDesc_t* pDesc, int nRet, 
 {
     pDesc->m_nReturnType = nRet;
     pDesc->m_nArgGrowSize = 1;
-    ScriptArgVec_EnsureCapacity(&pDesc->m_vecArgTypes, 6);
+    EnsureCapacity_140317430(&pDesc->m_vecArgTypes, 6);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg0);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg1);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg2);
@@ -113,7 +112,7 @@ static __forceinline void InitScriptFuncSig7(ScriptFuncDesc_t* pDesc, int nRet, 
 {
     pDesc->m_nReturnType = nRet;
     pDesc->m_nArgGrowSize = 1;
-    ScriptArgVec_EnsureCapacity(&pDesc->m_vecArgTypes, 7);
+    EnsureCapacity_140317430(&pDesc->m_vecArgTypes, 7);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg0);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg1);
     ScriptArgVec_AddToTail(&pDesc->m_vecArgTypes, nArg2);

@@ -170,6 +170,15 @@ FORCEINLINE const char* TextureName(Texture* texture)
 }
 }
 
+static FORCEINLINE Texture* AllocateTarget()
+{
+    auto* allocator = g_pMemAlloc_14D40B538;
+    if (!allocator)
+        g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc();
+    void* memory = reinterpret_cast<void* (*)(Allocator*, size_t)>(allocator->methods[1])(allocator, 0x90);
+    return memory ? ConstructTexture_1403D5890(memory) : nullptr;
+}
+
 // @decomp va=0x1403e6240 symbol=CreateRT_1403E6240 status=cleaned name=CreateRT subsys=rendering
 extern "C" DECOMP_NOINLINE Texture* CreateRT_1403E6240(
     const char* name, int width, int height, int sizeMode, u32 format, u32 depth, u32 flags, u32 mip)
@@ -187,11 +196,7 @@ extern "C" DECOMP_NOINLINE Texture* CreateRT_1403E6240(
             return existing;
         }
     }
-    auto* allocator = g_pMemAlloc_14D40B538;
-    if (!allocator)
-        g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc();
-    void* memory = reinterpret_cast<void* (*)(Allocator*, size_t)>(allocator->methods[1])(allocator, 0x90);
-    Texture* created = memory ? ConstructTexture_1403D5890(memory) : nullptr;
+    Texture* created = AllocateTarget();
     InitRenderTarget_1403D6180(created, name, width, height, sizeMode, format, depth, flags, mip);
     Texture* registered = created;
     if (!registered)
@@ -201,5 +206,57 @@ extern "C" DECOMP_NOINLINE Texture* CreateRT_1403E6240(
     Texture* result = registered;
     ActivateTexture(result);
     return result;
+}
+
+extern "C" void InitTargetMips_1403D64A0(Texture*, const char*, int, int, int, int, int, int, int, int);
+
+static FORCEINLINE Texture* FinishTarget(Texture* texture)
+{
+    reinterpret_cast<void (*)(Texture*, int)>(texture->methods[0x70 / 8])(texture, -1);
+    return texture;
+}
+
+static FORCEINLINE Texture* AcquireTarget(const char* name, int width, int height, int mips, int sizeMode, int format, int depth, int flags, int options)
+{
+    if (name)
+    {
+        Texture* existing = FindTex_1403E5990(name);
+        if (existing)
+        {
+            reinterpret_cast<void (*)(Texture*)>(existing->methods[0x128 / 8])(existing);
+            const char* existingName = TextureName(existing);
+            InitTargetMips_1403D64A0(DynamicCast_14119FA5C(existing, 0, g_ITextureInternalType_142885868,
+                g_CTextureType_142885890, 0), existingName, width, height, mips, sizeMode, format, depth, flags, options);
+            ActivateTexture(existing);
+            return existing;
+        }
+    }
+    Texture* created = AllocateTarget();
+    InitTargetMips_1403D64A0(created, name, width, height, mips, sizeMode, format, depth, flags, options);
+    Texture* registered = created;
+    if (!registered)
+        return nullptr;
+    const char* actualName = TextureName(registered);
+    InsertTex_1403E6A30(&g_MaterialTree_141986B60, actualName, &registered);
+    Texture* result = registered;
+    ActivateTexture(result);
+    return result;
+}
+
+// @decomp va=0x1403c9ed0 symbol=CreateRTMips_1403C9ED0 status=cleaned name=CreateRTMips subsys=rendering
+extern "C" DECOMP_NOINLINE Texture* CreateRTMips_1403C9ED0(
+    void*, const char* name, int width, int height, int mips, int sizeMode,
+    int format, int depthMode, int flags, int options)
+{
+    int depth;
+    switch (depthMode)
+    {
+    case 1: depth = 3; break;
+    case 2: depth = 2; break;
+    case 3: depth = 5; break;
+    case 4: depth = 4; break;
+    default: depth = 1; break;
+    }
+    return FinishTarget(AcquireTarget(name, width, height, mips, sizeMode, format, depth, flags, options));
 }
 } // namespace src_u1

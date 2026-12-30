@@ -49,6 +49,30 @@ static FORCEINLINE void* FindObjectHash(ObjectHashTable* table, void* object)
     return nullptr;
 }
 
+struct CollisionSet { byte data[0x88]; };
+struct PhysicsInterface
+{
+    void** methods;
+    CollisionSet* sets;
+    byte pad10[0x10];
+    int count;
+    ObjectHashTable* table;
+};
+
+// @decomp va=0x14058f4b0 symbol=CPhysicsInterface_FindCollisionSet status=cleaned name=CPhysicsInterface::FindCollisionSet subsys=physics
+extern "C" DECOMP_NOINLINE CollisionSet* CPhysicsInterface_FindCollisionSet(PhysicsInterface* self, u32 id)
+{
+    if (self->table)
+    {
+        void* key = reinterpret_cast<void*>(static_cast<size_t>(id));
+        void* value = FindObjectHash(self->table, key);
+        const int index = static_cast<int>(reinterpret_cast<ptrdiff_t>(value));
+        if (index > 0 && index <= self->count)
+            return &self->sets[index - 1];
+    }
+    return nullptr;
+}
+
 struct PairHashNode { void* object; u16 pad0; u16 next; u32 pad1; };
 struct PairHashBucket { u16 head; u16 pad0; u16 pad1; u16 a; u16 b; };
 struct ObjectPairHashVtbl { void* fn[3]; bool (*HasPair)(void*, void*, void*); };

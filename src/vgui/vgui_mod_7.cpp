@@ -1,4 +1,5 @@
 // Consolidated Source Engine decompilation unit.
+#include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
 #include <emmintrin.h>
 #include <intrin.h>
@@ -687,7 +688,6 @@ struct Vector
     s64 capacity, grow;
     int size;
 };
-extern "C" void UtlMem4_Grow(Vector*, s64);
 }
 
 // @decomp va=0x140496e30 symbol=Panel_UpdatePair_140496E30 status=cleaned name=Panel_UpdatePair subsys=vgui_and_input

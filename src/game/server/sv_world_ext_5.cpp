@@ -1253,6 +1253,13 @@ using namespace TemplateSignals;
 
 struct TemplateSignals::Entity { char pad[0xbd0]; Output onSpawned; };
 
+// @decomp va=0x140d0d600 symbol=TriggerOutputZero_140D0D600 status=cleaned name=TriggerOutputZero subsys=server_and_world
+extern "C" DECOMP_NOINLINE void TriggerOutputZero_140D0D600(Output* output, Entity* activator, Entity* caller, float delay)
+{
+    Variant value;
+    Fire_140D0D140(output, value, activator, caller, delay);
+}
+
 // @decomp va=0x140dee5a0 symbol=FireOnEntitySpawned status=cleaned name=FireOnEntitySpawned subsys=server_and_world
 extern "C" void FireOnEntitySpawned(Entity* self)
 {

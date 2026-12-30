@@ -58,13 +58,13 @@ struct SweepSpace
 };
 extern "C" void* g_VtblA_1414BDEB8;
 extern "C" void* g_VtblB_1414BE238;
+extern "C" void* g_VtblA_14159C2D0;
+extern "C" void* g_VtblB_14159C5D0;
 extern "C" void MemFree_14117FCF0(void*, size_t);
-}
 
-// @decomp va=0x140a817a0 size=232 symbol=Client_SweepSpaceDtor_140A817A0 status=cleaned name=sub_140a817a0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void Client_SweepSpaceDtor_140A817A0(SweepSpace* self)
+static FORCEINLINE void DestroySweepSpace(SweepSpace* self, void** spaceTable, void** baseTable)
 {
-    self->vtbl = &g_VtblA_1414BDEB8;
+    self->vtbl = spaceTable;
     SpaceElement* cur = self->m_head;
     if (self->m_bDelete)
     {
@@ -92,9 +92,22 @@ extern "C" DECOMP_NOINLINE void Client_SweepSpaceDtor_140A817A0(SweepSpace* self
             cur = next;
         }
     }
-    self->vtbl = &g_VtblB_1414BE238;
+    self->vtbl = baseTable;
     if (self->m_pMgr)
         reinterpret_cast<void (*)(void*, void*)>((*reinterpret_cast<void***>(self->m_pMgr))[0x28 / 8])(self->m_pMgr, self);
     if (self->m_pBuf)
         MemFree_14117FCF0(self->m_pBuf, 0xa0);
+}
+}
+
+// @decomp va=0x140a817a0 size=232 symbol=Client_SweepSpaceDtor_140A817A0 status=cleaned name=sub_140a817a0 subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void Client_SweepSpaceDtor_140A817A0(SweepSpace* self)
+{
+    DestroySweepSpace(self, &g_VtblA_1414BDEB8, &g_VtblB_1414BE238);
+}
+
+// @decomp va=0x140f5c120 size=232 symbol=Server_SweepSpaceDtor_140F5C120 status=cleaned name=Server_SweepSpaceDtor subsys=particles
+extern "C" DECOMP_NOINLINE void Server_SweepSpaceDtor_140F5C120(SweepSpace* self)
+{
+    DestroySweepSpace(self, &g_VtblA_14159C2D0, &g_VtblB_14159C5D0);
 }

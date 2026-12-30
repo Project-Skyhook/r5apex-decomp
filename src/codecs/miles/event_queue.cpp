@@ -170,3 +170,28 @@ extern "C" DECOMP_NOINLINE int Script_StopUIMusic_1409B6800(ScriptNumeric::VM* v
     }
     return FinishSoundCall(vm, result);
 }
+
+// @decomp va=0x1406cad00 symbol=StopClientSound_1406CAD00 status=cleaned name=StopClientSound subsys=client_entities
+extern "C" DECOMP_NOINLINE void StopClientSound_1406CAD00(u8* self)
+{
+    constexpr u64 invalid = 0x11cb22cb33cb4402ULL;
+    u64& id = *reinterpret_cast<u64*>(self + 0xa18);
+    if (id != invalid)
+    {
+        StopEvent(id, "STOP");
+        id = invalid;
+        self[0xa11] = 0;
+    }
+}
+
+// @decomp va=0x1409e6b50 symbol=StopWeaponEvent_1409E6B50 status=cleaned name=StopWeaponEvent subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void StopWeaponEvent_1409E6B50(byte* weapon)
+{
+    constexpr u64 invalid = 0x11cb22cb33cb4402ull;
+    u64& event = *reinterpret_cast<u64*>(weapon + 0x2598);
+    if (event != invalid)
+    {
+        StopEvent(event, "STOP");
+        event = invalid;
+    }
+}

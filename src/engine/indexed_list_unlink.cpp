@@ -68,3 +68,9 @@ extern "C" DECOMP_NOINLINE void UnlinkIndexedNode168(engine::IndexedList<168>* l
 {
     list->Unlink(elem);
 }
+
+// @decomp va=0x14038d830 symbol=UnlinkIndexedNode536 status=cleaned name=engine::IndexedList536::Unlink subsys=files_and_rpak
+extern "C" DECOMP_NOINLINE void UnlinkIndexedNode536(engine::IndexedList<536>* list, u16 elem)
+{
+    list->Unlink(elem);
+}

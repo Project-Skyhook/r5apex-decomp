@@ -1,6 +1,5 @@
 // @decomp-flags /fp:precise
-#include "mathlib/vector.h"
-#include <intrin.h>
+#include "game/shared/entity_cone_collector.h"
 
 namespace
 {
@@ -23,19 +22,7 @@ struct Entity
     int team;
 };
 
-struct ConeCollector
-{
-    u8     pad_00[0x08];
-    void** ents;       // +0x08
-    float* dists;      // +0x10
-    s32    count;      // +0x18
-    float  minDot;     // +0x1c
-    float  maxDist;    // +0x20
-    u32    pad_24;
-    Entity* owner;      // +0x28
-    Vector forward;
-    Vector origin;
-};
+using ConeCollector = EntitySearch::ConeCollector<Entity>;
 
 static FORCEINLINE void* GetTeamPtr(s32 id)
 {
@@ -56,18 +43,5 @@ extern "C" DECOMP_NOINLINE bool ConeCollector_Visit_140BF9560(ConeCollector* sel
         return true;
     if (static_cast<u8>(ent->flags >> 11) & 1)
         UpdateAbsPosition_140D00790(ent);
-    float dx = ent->origin.x - self->origin.x;
-    float dy = ent->origin.y - self->origin.y;
-    float dz = ent->origin.z - self->origin.z;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));
-    if (self->maxDist != 0.0f && dist > self->maxDist)
-        return true;
-    float dot = (dy * self->forward.y + dx * self->forward.x + dz * self->forward.z) / dist;
-    if (!(self->minDot > dot))
-    {
-        self->ents[self->count] = ent;
-        self->dists[self->count] = dist;
-        self->count++;
-    }
-    return true;
+    return EntitySearch::Collect(self, ent, ent->origin);
 }

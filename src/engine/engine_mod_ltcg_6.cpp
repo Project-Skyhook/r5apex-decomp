@@ -259,6 +259,22 @@ static FORCEINLINE Heap* Validate(Heap* heap)
     return heap;
 }
 
+// @decomp va=0x1404623f0 symbol=GetFreePoolBytes status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE u64 GetFreePoolBytes(char* self)
+{
+    s64 used, unused;
+    CountSmall_14045F9C0(self + 16, &used, &unused);
+    size_t bytes = used;
+    size_t free = unused;
+    CountPagedBytes_14045F3C0(reinterpret_cast<PagePools*>(self + 0x10e0), &used, &unused);
+    bytes += used;
+    if (bytes > 0xf000000)
+        return 0;
+    u64 result = 0xf000000 - unused;
+    _ReadBarrier();
+    return result - free;
+}
+
 // @decomp va=0x1404624d0 symbol=GetStats_1404624D0 status=cleaned name=GetStats_1404624D0 subsys=engine_core
 extern "C" DECOMP_NOINLINE int GetStats_1404624D0(char* self, Stat** out)
 {

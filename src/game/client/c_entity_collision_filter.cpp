@@ -121,3 +121,40 @@ extern "C" DECOMP_NOINLINE bool MatchCollisionRule_1407BE7A0(CollideEnt* a, Coll
 allow:
     return true;
 }
+
+extern "C" u32 g_ModeOffset_142386418;
+
+// @decomp va=0x1408564f0 symbol=CheckClientCollision_1408564F0 status=cleaned name=CheckClientCollision subsys=client_entities
+extern "C" DECOMP_NOINLINE bool CheckClientCollision_1408564F0(CollideEnt* a, CollideEnt* b, CollisionRule* rule, s32 mode)
+{
+    auto* data = reinterpret_cast<u8*>(a);
+    s32 team = *reinterpret_cast<s32*>(data + 0x3f0);
+    s32 otherTeam = b->vtbl->GetTeam(b);
+    if (!(static_cast<volatile CollideEnt*>(b)->m_nCollideMask & a->m_nCollideMask))
+        return false;
+    if (static_cast<u32>(team) <= 1u)
+    {
+        if (!rule->neutral)
+            return false;
+    }
+    else if (otherTeam == team)
+    {
+        if (!rule->sameTeam)
+            return false;
+    }
+    else if (!rule->enemyTeam)
+        return false;
+    if (!a->inactive)
+    {
+        float time = g_pNetGlobals_14171F448->time;
+        if (time >= a->start && time <= a->end && !rule->allowTimed)
+            return false;
+    }
+    u8* fields = *reinterpret_cast<u8**>(data + 0x2240);
+    s32 teamMode = *reinterpret_cast<s32*>(fields + g_ModeOffset_142386418);
+    if (teamMode == 3 && mode != 3)
+        return false;
+    if (teamMode != 4 && mode != 4 && teamMode != mode)
+        return false;
+    return true;
+}

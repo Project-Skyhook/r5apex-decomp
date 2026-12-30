@@ -1,6 +1,7 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include <intrin.h>
+#include "tier1/utl_key_hash.h"
 #include <xmmintrin.h>
 #include <cstring>
 #include <emmintrin.h>
@@ -409,7 +410,7 @@ extern "C" SRWLock g_AsyncLock_16721D280;
 extern "C" SRWLock g_FreeRequestsLock_16721D260;
 extern "C" FixedArray g_FreeRequests_16721D240;
 extern "C" void Mat_WaitSlotReady(u32);
-extern "C" void FS_CloseAsyncFile(u32);
+extern "C" void ReleaseFile_140439400(int);
 extern "C" void RFixedArray_FreeSlot(FixedArray*, u32);
 }
 
@@ -425,7 +426,7 @@ extern "C" DECOMP_NOINLINE void CloseAsyncRequest_1404398B0(u32 handle)
     Mat_WaitSlotReady(handle);
     if (request.closeFile)
     {
-        FS_CloseAsyncFile(request.file);
+        ReleaseFile_140439400(request.file);
         AcquireSRWLockExclusive(&g_FreeRequestsLock_16721D260);
         RFixedArray_FreeSlot(&g_FreeRequests_16721D240, static_cast<u32>(offset >> 6));
         ReleaseSRWLockExclusive(&g_FreeRequestsLock_16721D260);
@@ -786,21 +787,6 @@ struct CacheKey
 
 extern "C" CacheKey g_CacheKeys_167240B40[];
 
-static FORCEINLINE u32 MixWord(u32 word)
-{
-    return _rotl(word * 0xcc9e2d51u, 15) * 0x1b873593u;
-}
-
-static FORCEINLINE u32 HashKey(u64 key)
-{
-    u32 hash = (_rotl(MixWord(static_cast<u32>(key)), 13) + 0xfaddaf14u) * 5;
-    hash ^= MixWord(static_cast<u32>(key >> 32));
-    hash = (_rotl(hash, 13) + 0xfaddaf14u) * 5;
-    hash ^= 8;
-    hash = (hash ^ (hash >> 16)) * 0x85ebca6bu;
-    hash = (hash ^ (hash >> 13)) * 0xc2b2ae35u;
-    return hash ^ (hash >> 16);
-}
 }
 
 // @decomp va=0x14043cf10 symbol=FindCacheEntry_14043CF10 status=cleaned name=FindCacheEntry subsys=rendering
@@ -808,7 +794,7 @@ extern "C" DECOMP_NOINLINE CacheEntry* FindCacheEntry_14043CF10(u64 key)
 {
     const u32* indices = g_CacheIndices_167D57B78;
     const u32* entryIndex;
-    u32 slot = HashKey(key);
+    u32 slot = UtlKeyHash::HashKey(key);
     for (;;)
     {
         slot &= g_CacheMask_167D57B98;

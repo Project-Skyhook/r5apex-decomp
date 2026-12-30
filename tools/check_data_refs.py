@@ -7,6 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import pefile
+import registration_arrays
 import script_cleanup
 import verify_match as vm
 from audit_relocs import RUNTIME_TARGETS
@@ -170,6 +171,10 @@ def main():
     conflicts = []
     checked = 0
     cleanup = script_cleanup.BindingAudit(pe) if args.require_script_cleanup else None
+    arrays = {}
+    if not (args.imports_only or args.local_labels_only):
+        arrays = registration_arrays.load_arrays(vm.ROOT / "config/registration_arrays.tsv", pe)
+    validated_arrays = set()
     failures = []
     units = 0
     for path in sorted(src.rglob("*.cpp")) if scan else args.files:
@@ -203,6 +208,9 @@ def main():
             local_targets = {}
             if cleanup and va in script_cleanup.REGISTRATIONS:
                 local_targets = cleanup.check(va, body, target, data)
+            if va in arrays:
+                local_targets.update(arrays[va].validate(va, target, directive["symbol"], body))
+                validated_arrays.add(va)
             unresolved_bases = {}
             for reloc in body["relocs"]:
                 name = reloc["target"]
@@ -272,6 +280,10 @@ def main():
             conflicts.extend(unit_conflicts(path.relative_to(src).as_posix(), uses))
     if cleanup:
         cleanup.finish()
+    if args.all_coff and arrays.keys() - validated_arrays:
+        raise ValueError(f"Missing registration initializers: {sorted(arrays.keys() - validated_arrays)}")
+    if validated_arrays:
+        print(f"Validated storage for {len(validated_arrays)} registration arrays")
     if args.conflict_report:
         conflicts.sort(key=lambda row: -sum(map(len, row["bases"].values())))
         args.conflict_report.write_text(json.dumps(conflicts, indent=2) + "\n", encoding="utf-8")

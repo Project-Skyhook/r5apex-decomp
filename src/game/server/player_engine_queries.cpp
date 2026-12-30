@@ -1,3 +1,4 @@
+#include <intrin.h>
 // @decomp-remove-flags /fp:fast
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -9,9 +10,13 @@ struct ServerMethods
 {
     void* pad00[3];
     int (*Query)(ServerEngine*);
-    void* pad20[(0x1b0 - 0x20) / 8];
+    void* pad20[(0x80 - 0x20) / 8];
+    u32 (*EntitlementCount)(ServerEngine*, int);
+    bool (*HasEntitlement)(ServerEngine*, int, int);
+    void* pad90[(0x1b0 - 0x90) / 8];
     float (*GetPlayerValue)(ServerEngine*, int);
     bool (*GetPlayerFlag)(ServerEngine*, int);
+    void (*SetPlayerFlag)(ServerEngine*, int, bool);
 };
 struct ServerEngine { ServerMethods* methods; };
 extern "C" ServerEngine* g_Engine_14D4EC388;
@@ -52,4 +57,28 @@ extern "C" DECOMP_NOINLINE bool Player_HasFlaggedValue_140DD7640(const Player* p
 extern "C" DECOMP_NOINLINE int QueryServerEngine_140E0A1E0()
 {
     return g_Engine_14D4EC388->methods->Query(g_Engine_14D4EC388);
+}
+
+extern "C" void DevWarning_8ddb70(const char*, ...);
+
+// @decomp va=0x140dbead0 size=145 symbol=Player_HasEntitlement_140DBEAD0 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE bool Player_HasEntitlement_140DBEAD0(const Player* player, int id)
+{
+    s64 count = g_Engine_14D4EC388->methods->EntitlementCount(g_Engine_14D4EC388, player->Index());
+
+    const s64 limit = _mm_cvtsi128_si64(_mm_cvtsi64_si128(count));
+    if (id < 0 || s64(id) >= limit)
+    {
+        DevWarning_8ddb70("Only 0-%d entitlements currently supported by code.", int(count));
+        return false;
+    }
+    return g_Engine_14D4EC388->methods->HasEntitlement(g_Engine_14D4EC388, player->Index(), id);
+}
+
+// @decomp va=0x140dd7860 size=124 symbol=Player_SetReplayFlag_140DD7860 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void Player_SetReplayFlag_140DD7860(const Player* player, bool flag)
+{
+    if (g_Engine_14D4EC388->methods->GetPlayerValue(g_Engine_14D4EC388, player->Index()) == 0.0f)
+        DevWarning_8ddb70("Not valid when not in a replay.");
+    g_Engine_14D4EC388->methods->SetPlayerFlag(g_Engine_14D4EC388, player->Index(), flag);
 }

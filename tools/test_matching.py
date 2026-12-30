@@ -2,6 +2,7 @@
 
 import difflib
 import io
+import struct
 import subprocess
 import sys
 import tempfile
@@ -23,12 +24,65 @@ from find_src_clones import instruction_bag
 from find_shared_blocks import coverage, shape
 from phase2_checkpoint import check_new_references
 from phase2_metrics import hint_usage
+from registration_arrays import RegistrationArray, load_arrays
 from script_cleanup import BindingAudit, REGISTRATIONS, relocate_cleanup
 from ida_hint import validate_target
 from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_registration_storage_layout(self):
+        section = SimpleNamespace(Name=b".data\0\0\0", VirtualAddress=0x2000,
+                                  SizeOfRawData=0x100, Misc_VirtualSize=0x800,
+                                  Characteristics=0x80000000)
+        pe = SimpleNamespace(sections=[section], OPTIONAL_HEADER=SimpleNamespace(ImageBase=0x1000))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "tables.tsv"
+            valid = "0x1200 0x3100 128 3\n"
+            path.write_text(valid, encoding="ascii")
+            self.assertEqual(load_arrays(path, pe)[0x1200].end, 0x3280)
+            for row in ("0x1300 0x3100 104 2", "0x1200 0x3300 104 2", "0x1300 0x3000 128 3",
+                        "0x1300 0x3700 136 3", "0x1300 0x3300 120 2", "0x1300 0x3301 128 2"):
+                path.write_text(valid + row, encoding="ascii")
+                with self.subTest(row=row), self.assertRaises(ValueError):
+                    load_arrays(path, pe)
+
+    def test_registration_operands(self):
+        # The pointer skips a sentinel. The count excludes that first record.
+        start, array = 0x1000, 0x5000
+
+        def lea(offset, dest):
+            return bytes.fromhex("48 8d 05") + struct.pack("<i", dest - start - offset - 7)
+
+        def table(stride):
+            local = "fields" if stride == 128 else "props"
+            name = f"?{local}@?1??Init@@9@4PAURecord@@A"
+            body = dict(bytes=struct.pack("<ii", 0, stride), relocs=[
+                dict(target=name, type=4, offset=i, const_bytes=None) for i in (0, 4)])
+            return RegistrationArray(array, stride, 2), name, body
+
+        fields, name, body = table(128)
+        code = lea(0, array + 128)
+        code += bytes.fromhex("c7 05") + struct.pack("<iI", 0x7008 - start - 17, 1)
+        code += bytes.fromhex("48 89 05") + struct.pack("<i", 0x7000 - start - 24)
+        self.assertEqual(fields.validate(start, code, "Init", body), {name: array})
+        for index in (3, 9, 13, 20):
+            bad = bytearray(code)
+            bad[index] ^= 1
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                fields.validate(start, bad, "Init", body)
+        for stride in (104, 136):
+            props, name, body = table(stride)
+            code = lea(0, array + stride) + lea(7, array)
+            self.assertEqual(props.validate(start, code, "Init", body), {name: array})
+            with self.assertRaises(ValueError):
+                props.validate(start, code[:7], "Init", body)
+            with self.assertRaises(ValueError):
+                props.validate(start, code, "WrongOwner", body)
+            for addend in (-1, 0, 2 * stride):
+                with self.subTest(addend=addend), self.assertRaises(ValueError):
+                    props.validate(start, code, "Init", dict(body, bytes=struct.pack("<ii", 0, addend)))
+
     def test_operand_inside_loop(self):
         # A MOV immediate resembles a call to the second arm of a loop.
         raw = bytearray.fromhex("b8 e8 0e 00 00 00") + bytearray(10)
@@ -334,13 +388,15 @@ class MatchingTools(unittest.TestCase):
 
     def test_unit_conflict_stops_checkpoint_without_json_report(self):
         root = self.path.parent
+        (root / "config").mkdir()
+        (root / "config/registration_arrays.tsv").touch()
         source = root / "src" / "sample.cpp"
         source.parent.mkdir()
         source.touch()
         obj = root / "obj" / "sample.obj"
         obj.parent.mkdir()
         obj.touch()
-        image = SimpleNamespace(OPTIONAL_HEADER=SimpleNamespace(ImageBase=0x140000000),
+        image = SimpleNamespace(OPTIONAL_HEADER=SimpleNamespace(ImageBase=0x140000000), sections=[],
                                 parse_data_directories=lambda **kw: None,
                                 get_data=lambda offset, size: bytes(size))
         config = dict(binary_path="sample.exe", paths=dict(src_dir="src", build_dir="."))

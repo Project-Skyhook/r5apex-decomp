@@ -954,9 +954,10 @@ struct QueryHead
     u16 prev, next;
 };
 
-struct QueryList
+template<class Node>
+struct CompactList
 {
-    QueryHead* data;
+    Node* data;
     int capacity;
     byte pad[12];
     u16 first, last, free, count;
@@ -1010,7 +1011,27 @@ struct QueryList
         ++count;
     }
 };
+using QueryList = CompactList<QueryHead>;
+struct Record { byte data[96]; };
+struct RecordNode
+{
+    Record record;
+    u16 prev, next;
+};
+using RecordList = CompactList<RecordNode>;
+extern "C" u16 Allocate_140910150(RecordList*);
 extern "C" u16 Allocate_1406B3510(QueryList*);
+}
+
+// @decomp va=0x14090ffb0 symbol=RecordList_InsertAfter_14090FFB0 status=cleaned name=RecordList_InsertAfter subsys=client_entities
+extern "C" DECOMP_NOINLINE u16 RecordList_InsertAfter_14090FFB0(RecordList* list, u16 previous, const Record& value)
+{
+    u16 index = Allocate_140910150(list);
+    if (index == Invalid)
+        return Invalid;
+    list->LinkAfter(previous, index);
+    list->data[index].record = value;
+    return index;
 }
 
 // @decomp va=0x14069ad70 symbol=QueryList_InsertAfter status=cleaned name=QueryList_InsertAfter subsys=client_entities

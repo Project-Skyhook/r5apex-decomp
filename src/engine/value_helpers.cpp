@@ -32,3 +32,10 @@ extern "C" DECOMP_NOINLINE void ResetTextProperty(TextProperty* self)
     using Reset = void (*)(TextProperty*, void*, void*);
     reinterpret_cast<Reset>(self->methods[9])(self, self->first, self->second);
 }
+
+// @decomp va=0x1402b4380 size=31 symbol=SampleNormalizedBase status=cleaned
+extern "C" DECOMP_NOINLINE float SampleNormalizedBase(const float* sample)
+{
+    float value = sample[0] / 26.0f;
+    return _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(value), _mm_setzero_ps()), _mm_set_ss(1.f)));
+}

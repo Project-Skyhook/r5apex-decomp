@@ -2477,82 +2477,110 @@ public:
 
 extern "C" {
 extern f32 g_flVal_CSB4;
-extern bool g_bFlag_CSB4;
-extern void* g_pEnt_CSB4;
+extern bool g_bFlag_1423312E8;
+extern bool g_bFlag_14D4D975F;
+extern bool g_bFlag_160692738;
+extern void* g_pEnt_14D413E28;
 extern CHandleBits_CSB4 g_hEnt_CSB4;
 extern CEntInfoSlot_CSB4 g_EntInfoList_CSB4[];
-extern IClientIf4_0* g_pIClientIf4_0;
-extern IClientIf4_1* g_pIClientIf4_1;
-extern IClientIf4_2* g_pIClientIf4_2;
-extern IClientIf4_3* g_pIClientIf4_3;
-extern IClientIf4_4* g_pIClientIf4_4;
-extern IClientIf4_5* g_pIClientIf4_5;
-extern IClientIf4_6* g_pIClientIf4_6;
-extern IClientIf4_7* g_pIClientIf4_7;
-extern IClientIf4_8* g_pIClientIf4_8;
-extern IClientIf4_9* g_pIClientIf4_9;
+extern IClientIf4_0* g_pIClientIf4_0_14D415040;
+extern IClientIf4_1* g_pIClientIf4_1_14D415040;
+extern IClientIf4_2* g_pIClientIf4_2_14D415040;
+extern IClientIf4_3* g_pIClientIf4_3_14D415040;
+extern IClientIf4_4* g_pIClientIf4_4_14D40B320;
+extern IClientIf4_5* g_pIClientIf4_5_14D415040;
+extern IClientIf4_6* g_pIClientIf4_6_14D415040;
+extern IClientIf4_7* g_pIClientIf4_7_14D415040;
+extern IClientIf4_8* g_pIClientIf4_8_14D415040;
+extern IClientIf4_9* g_pIClientIf4_9_14D40B2F0;
 
-u8 sq_getentity_CSB4(SQVM_CSB4* vm, void** outEnt);
-void SQ_ReportError_CSB4(void* pHandler, SQVM_CSB4* vm);
-void SQ_ScriptError_CSB4(const char* fmt, ...);
-void sq_pushbool_CSB4(SQVM_CSB4* vm, bool val);
-void sq_pushstring_CSB4(SQVM_CSB4* vm, const char* str, s32 len);
-void sq_pushentity_CSB4(SQVM_CSB4* vm, void* ent);
-s32 Global_VMCall0_Int_CSB4(SQVM_CSB4* vm, s32 zero);
+u8 sq_getentity_1410586E0(SQVM_CSB4* vm, void** outEnt);
+void SQ_ReportError_141055B50(void* pHandler, SQVM_CSB4* vm);
+void SQ_ScriptError_1408DDB70(const char* fmt, ...);
+void sq_pushbool_141061CD0(SQVM_CSB4* vm, bool val);
+void sq_pushstring_141061A50(SQVM_CSB4* vm, const char* str, s32 len);
+void sq_pushentity_1405A8FB0(SQVM_CSB4* vm, void* ent);
+void sq_pushentity_1405A90B0(SQVM_CSB4* vm, void* ent);
+s32 Global_VMCall0_Int_140721EB0(SQVM_CSB4* vm, s32 zero);
+s32 Global_VMCall0_Int_140789720(SQVM_CSB4* vm, s32 zero);
 s32 Global_VMCall0_U8_CSB4(SQVM_CSB4* vm, u8 zero);
-s32 Global_VMCallPlain_CSB4(SQVM_CSB4* vm);
-void* Global_OptObjEnt_CSB4(SQObject_CSB4* pOpt);
+s32 Global_VMCallPlain_1406F03D0(SQVM_CSB4* vm);
+s32 Global_VMCallPlain_140721340(SQVM_CSB4* vm);
+s32 Global_VMCallPlain_1407744A0(SQVM_CSB4* vm);
+void* Global_OptObjEnt_14082AFF0(SQObject_CSB4* pOpt);
+void* Global_OptObjEnt_14082B050(SQObject_CSB4* pOpt);
+void* Global_OptObjEnt_14082B0B0(SQObject_CSB4* pOpt);
 u64 Global_ParseU64_CSB4(const char* str);
-void Client_Call_0(void* a0, const char* a1);
-void Client_Call_1(void* a0, const Vector* a1, bool a2, s32 a3, f32 a4);
-void Client_Call_10(void* a0, const char* a1, f32 a2);
-void Client_Call_11(s32 a0, s32 a1, s32 a2);
-void Client_Call_12(const char* a0, const char* a1);
-const char* Client_Call_13(s32 a0);
-void Client_Call_14(f32 a0);
-bool Client_Call_15(const char* a0);
-void* Client_Call_16();
-void* Client_Call_17(const char* a0, const char* a1);
-bool Client_Call_18(s32 a0);
-void Client_Call_19(s32 a0, const char* a1);
-void Client_Call_2(void* a0, s32 a1, const Vector* a2);
-const char* Client_Call_20(const char* a0);
-void Client_Call_21(bool a0);
-void Client_Call_22(s32 a0, f32 a1, const char* a2, const char* a3);
-void Client_Call_23(s32 a0, const char* a1, const char* a2, const char* a3);
-void Client_Call_24(f32 a0, const char* a1, const char* a2, bool a3);
-void Client_Call_25(const char* a0, const char* a1, const char* a2, bool a3);
-void* Client_Call_26(const char* a0);
-void Client_Call_27(f32 a0, f32 a1, s32 a2);
-void* Client_Call_28(const Vector* a0, const char* a1, f32 a2);
-void* Client_Call_29(const Vector* a0, const Vector* a1, const Vector* a2, f32 a3);
-void Client_Call_3(void* a0, const char* a1, const char* a2);
-void* Client_Call_30(const Vector* a0, const Vector* a1, const char* a2);
-void* Client_Call_31(const Vector* a0, const Vector* a1, f32 a2);
-void Client_Call_32(f32 a0, f32 a1, f32 a2, const Vector* a3);
-void Client_Call_33(const char* a0, const Vector* a1, const Vector* a2, const Vector* a3, const Vector* a4, f32 a5, f32 a6, f32 a7);
-bool Client_Call_34(s32 a0, s32 a1);
-const char* Client_Call_35(const char* a0, const char* a1);
-const char* Client_Call_36(const char* a0, const char* a1, const char* a2);
-const char* Client_Call_37(const char* a0, s32 a1, s32 a2);
-const char* Client_Call_38(s32 a0, s32 a1);
-const char* Client_Call_39(const char* a0, s32 a1);
-void Client_Call_4(void* a0, s32 a1, s32 a2, s32 a3);
-void Client_Call_40(s32 a0, s32 a1, const Vector* a2);
-void Client_Call_41(const char* a0);
-void Client_Call_42(const char* a0, f32 a1);
-void Client_Call_43(s32 a0, f32 a1);
-void Client_Call_44(s32 a0, const char* a1, const char* a2);
-void Client_Call_45(void* a0, f32 a1, const char* a2);
-void* Client_Call_46(s32 a0);
-void Client_Call_47(const Vector* a0, const char* a1, bool a2, f32 a3);
-void Client_Call_48(const Vector* a0, const Vector* a1, const Vector* a2, const char* a3, s32 a4, s32 a5, s32 a6, s32 a7, f32 a8);
-bool Client_Call_49(const Vector* a0, const Vector* a1, const Vector* a2, const Vector* a3, const Vector* a4, const Vector* a5, f32 a6);
-void Client_Call_5(void* a0, s32 a1, s32 a2, const Vector* a3);
-void Client_Call_6(void* a0, const Vector* a1);
-void Client_Call_7(void* a0, const char* a1, const Vector* a2, const Vector* a3, f32 a4);
-void Client_Call_8(void* a0, s32 a1, const char* a2);
-void Client_Call_9(void* a0, s32 a1, s32 a2);
+void Client_Call_0_140883A40(void* a0, const char* a1);
+void Client_Call_1_1406900F0(void* a0, const Vector* a1, bool a2, s32 a3, f32 a4);
+void Client_Call_1_140690150(void* a0, const Vector* a1, bool a2, s32 a3, f32 a4);
+void Client_Call_10_1405ECCB0(void* a0, const char* a1, f32 a2);
+void Client_Call_11_140702B90(s32 a0, s32 a1, s32 a2);
+void Client_Call_11_1407FB050(s32 a0, s32 a1, s32 a2);
+void Client_Call_12_1406EB470(const char* a0, const char* a1);
+void Client_Call_12_14078D260(const char* a0, const char* a1);
+const char* Client_Call_13_140789EB0(s32 a0);
+const char* Client_Call_13_14082B5E0(s32 a0);
+const char* Client_Call_13_14082C7F0(s32 a0);
+void Client_Call_14_140789090(f32 a0);
+bool Client_Call_15_140752B20(const char* a0);
+bool Client_Call_15_140787310(const char* a0);
+bool Client_Call_15_14088AF40(const char* a0);
+void* Client_Call_16_140786F10();
+void* Client_Call_16_140786F80();
+void* Client_Call_16_1408B2940();
+void* Client_Call_17_140773700(const char* a0, const char* a1);
+void* Client_Call_17_140786230(const char* a0, const char* a1);
+void* Client_Call_17_1408B2E10(const char* a0, const char* a1);
+bool Client_Call_18_1407832D0(s32 a0);
+bool Client_Call_18_1407FA1E0(s32 a0);
+void Client_Call_19_14077FE30(s32 a0, const char* a1);
+void Client_Call_2_140683CF0(void* a0, s32 a1, const Vector* a2);
+const char* Client_Call_20_14077F870(const char* a0);
+void Client_Call_21_140772D20(bool a0);
+void Client_Call_22_1406EC590(s32 a0, f32 a1, const char* a2, const char* a3);
+void Client_Call_23_1406EBA80(s32 a0, const char* a1, const char* a2, const char* a3);
+void Client_Call_24_1406EB5E0(f32 a0, const char* a1, const char* a2, bool a3);
+void Client_Call_25_1406EAE10(const char* a0, const char* a1, const char* a2, bool a3);
+void* Client_Call_26_1407733C0(const char* a0);
+void* Client_Call_26_14088B040(const char* a0);
+void Client_Call_27_140771C60(f32 a0, f32 a1, s32 a2);
+void* Client_Call_28_140771AA0(const Vector* a0, const char* a1, f32 a2);
+void* Client_Call_29_140630A20(const Vector* a0, const Vector* a1, const Vector* a2, f32 a3);
+void Client_Call_3_140683AB0(void* a0, const char* a1, const char* a2);
+void* Client_Call_30_140771930(const Vector* a0, const Vector* a1, const char* a2);
+void* Client_Call_31_14068FA70(const Vector* a0, const Vector* a1, f32 a2);
+void Client_Call_32_140771820(f32 a0, f32 a1, f32 a2, const Vector* a3);
+void Client_Call_33_1407711B0(const char* a0, const Vector* a1, const Vector* a2, const Vector* a3, const Vector* a4, f32 a5, f32 a6, f32 a7);
+void Client_Call_33_140771290(const char* a0, const Vector* a1, const Vector* a2, const Vector* a3, const Vector* a4, f32 a5, f32 a6, f32 a7);
+bool Client_Call_34_14082D8A0(s32 a0, s32 a1);
+bool Client_Call_34_14082D9C0(s32 a0, s32 a1);
+const char* Client_Call_35_14082BC10(const char* a0, const char* a1);
+const char* Client_Call_35_14082C180(const char* a0, const char* a1);
+const char* Client_Call_36_14082B8E0(const char* a0, const char* a1, const char* a2);
+const char* Client_Call_36_14082BB30(const char* a0, const char* a1, const char* a2);
+const char* Client_Call_36_14082BCE0(const char* a0, const char* a1, const char* a2);
+const char* Client_Call_37_14082CDA0(const char* a0, s32 a1, s32 a2);
+const char* Client_Call_38_14082CCB0(s32 a0, s32 a1);
+const char* Client_Call_39_14082C8C0(const char* a0, s32 a1);
+void Client_Call_4_1408693D0(void* a0, s32 a1, s32 a2, s32 a3);
+void Client_Call_40_1407FAF20(s32 a0, s32 a1, const Vector* a2);
+void Client_Call_40_1407FB310(s32 a0, s32 a1, const Vector* a2);
+void Client_Call_41_140645470(const char* a0);
+void Client_Call_42_140646170(const char* a0, f32 a1);
+void Client_Call_43_1407FABD0(s32 a0, f32 a1);
+void Client_Call_44_1407ECB90(s32 a0, const char* a1, const char* a2);
+void Client_Call_45_1407DF490(void* a0, f32 a1, const char* a2);
+void* Client_Call_46_1408B19F0(s32 a0);
+void* Client_Call_46_1408B2890(s32 a0);
+void Client_Call_47_140B769C0(const Vector* a0, const char* a1, bool a2, f32 a3);
+void Client_Call_48_140B768A0(const Vector* a0, const Vector* a1, const Vector* a2, const char* a3, s32 a4, s32 a5, s32 a6, s32 a7, f32 a8);
+bool Client_Call_49_1408B6DC0(const Vector* a0, const Vector* a1, const Vector* a2, const Vector* a3, const Vector* a4, const Vector* a5, f32 a6);
+void Client_Call_5_1407D52D0(void* a0, s32 a1, s32 a2, const Vector* a3);
+void Client_Call_6_1407D9B20(void* a0, const Vector* a1);
+void Client_Call_7_1407C22E0(void* a0, const char* a1, const Vector* a2, const Vector* a3, f32 a4);
+void Client_Call_8_1407CADF0(void* a0, s32 a1, const char* a2);
+void Client_Call_9_1407CAD00(void* a0, s32 a1, s32 a2);
 }
 
 static FORCEINLINE s32 SQ_CheckErr_CSB4(SQVM_CSB4* vm, s32 retCount)
@@ -2560,7 +2588,7 @@ static FORCEINLINE s32 SQ_CheckErr_CSB4(SQVM_CSB4* vm, s32 retCount)
     SQSharedState_CSB4* shared = vm->m_pShared;
     if (shared->m_bHasError == 0)
         return retCount;
-    SQ_ReportError_CSB4(shared->m_pErrorHandler, vm);
+    SQ_ReportError_141055B50(shared->m_pErrorHandler, vm);
     return -1;
 }
 
@@ -2569,7 +2597,7 @@ static FORCEINLINE s32 SQ_CheckErrDyn_CSB4(SQVM_CSB4* vm, s32 retCount)
     SQSharedState_CSB4* shared = vm->m_pShared;
     if (shared->m_bHasError != 0)
     {
-        SQ_ReportError_CSB4(shared->m_pErrorHandler, vm);
+        SQ_ReportError_141055B50(shared->m_pErrorHandler, vm);
         return -1;
     }
     return retCount;
@@ -2591,10 +2619,10 @@ extern "C" {
 DECOMP_NOINLINE s32 SQ_Client4_gen_ent_69c970(SQVM_CSB4* vm)
 {
     void* ent;
-    if (!sq_getentity_CSB4(vm, &ent))
+    if (!sq_getentity_1410586E0(vm, &ent))
         return -1;
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_0(ent, stack[1].m_pString->m_szText);
+    Client_Call_0_140883A40(ent, stack[1].m_pString->m_szText);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2602,10 +2630,10 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_ent_69c970(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_ent_69cdd0(SQVM_CSB4* vm)
 {
     void* ent;
-    if (!sq_getentity_CSB4(vm, &ent))
+    if (!sq_getentity_1410586E0(vm, &ent))
         return -1;
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_1(ent, (const Vector*)&stack[1].m_flVecX, (stack[2].m_nInt != 0), SQ_ArgToInt_CSB4(&stack[3]), SQ_ArgToFloat_CSB4(&stack[4]));
+    Client_Call_1_140690150(ent, (const Vector*)&stack[1].m_flVecX, (stack[2].m_nInt != 0), SQ_ArgToInt_CSB4(&stack[3]), SQ_ArgToFloat_CSB4(&stack[4]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2613,10 +2641,10 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_ent_69cdd0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_ent_69cf20(SQVM_CSB4* vm)
 {
     void* ent;
-    if (!sq_getentity_CSB4(vm, &ent))
+    if (!sq_getentity_1410586E0(vm, &ent))
         return -1;
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_1(ent, (const Vector*)&stack[1].m_flVecX, (stack[2].m_nInt != 0), SQ_ArgToInt_CSB4(&stack[3]), SQ_ArgToFloat_CSB4(&stack[4]));
+    Client_Call_1_1406900F0(ent, (const Vector*)&stack[1].m_flVecX, (stack[2].m_nInt != 0), SQ_ArgToInt_CSB4(&stack[3]), SQ_ArgToFloat_CSB4(&stack[4]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2624,10 +2652,10 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_ent_69cf20(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_ent_69dd10(SQVM_CSB4* vm)
 {
     void* ent;
-    if (!sq_getentity_CSB4(vm, &ent))
+    if (!sq_getentity_1410586E0(vm, &ent))
         return -1;
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_2(ent, SQ_ArgToInt_CSB4(&stack[1]), (const Vector*)&stack[2].m_flVecX);
+    Client_Call_2_140683CF0(ent, SQ_ArgToInt_CSB4(&stack[1]), (const Vector*)&stack[2].m_flVecX);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2635,10 +2663,10 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_ent_69dd10(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_ent_69ddd0(SQVM_CSB4* vm)
 {
     void* ent;
-    if (!sq_getentity_CSB4(vm, &ent))
+    if (!sq_getentity_1410586E0(vm, &ent))
         return -1;
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_3(ent, stack[1].m_pString->m_szText, stack[2].m_pString->m_szText);
+    Client_Call_3_140683AB0(ent, stack[1].m_pString->m_szText, stack[2].m_pString->m_szText);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2646,17 +2674,17 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_ent_69ddd0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_ent_6a0670(SQVM_CSB4* vm)
 {
     void* ent;
-    if (!sq_getentity_CSB4(vm, &ent))
+    if (!sq_getentity_1410586E0(vm, &ent))
         return -1;
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_4(ent, SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]), SQ_ArgToInt_CSB4(&stack[3]));
+    Client_Call_4_1408693D0(ent, SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]), SQ_ArgToInt_CSB4(&stack[3]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
 // @decomp va=0x1406a6170 symbol=SQ_Client4_get_ent_global_6a6170 status=cleaned name=sub_1406a6170 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_get_ent_global_6a6170(SQVM_CSB4* vm)
 {
-    sq_pushentity_CSB4(vm, g_pEnt_CSB4);
+    sq_pushentity_1405A90B0(vm, g_pEnt_14D413E28);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -2664,14 +2692,14 @@ DECOMP_NOINLINE s32 SQ_Client4_get_ent_global_6a6170(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_6a64d0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    g_pIClientIf4_4->Vf_500(-1.0f, -1.0f, SQ_ArgToFloat_CSB4(&stack[1]));
+    g_pIClientIf4_4_14D40B320->Vf_500(-1.0f, -1.0f, SQ_ArgToFloat_CSB4(&stack[1]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
 // @decomp va=0x1406a6540 symbol=SQ_Client4_gen_vcall_6a6540 status=cleaned name=sub_1406a6540 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_6a6540(SQVM_CSB4* vm)
 {
-    g_pIClientIf4_4->Vf_500(-1.0f, -1.0f, 0.0010000000474974513f);
+    g_pIClientIf4_4_14D40B320->Vf_500(-1.0f, -1.0f, 0.0010000000474974513f);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2679,14 +2707,14 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_6a6540(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_6a65a0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    g_pIClientIf4_4->Vf_4f8(-1.0f, -1.0f, SQ_ArgToFloat_CSB4(&stack[1]));
+    g_pIClientIf4_4_14D40B320->Vf_4f8(-1.0f, -1.0f, SQ_ArgToFloat_CSB4(&stack[1]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
 // @decomp va=0x1406a6610 symbol=SQ_Client4_gen_vcall_6a6610 status=cleaned name=sub_1406a6610 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_6a6610(SQVM_CSB4* vm)
 {
-    g_pIClientIf4_4->Vf_4f8(-1.0f, -1.0f, 0.0010000000474974513f);
+    g_pIClientIf4_4_14D40B320->Vf_4f8(-1.0f, -1.0f, 0.0010000000474974513f);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2694,7 +2722,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_6a6610(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_6a6670(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    g_pIClientIf4_4->Vf_500(SQ_ArgToFloat_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]), SQ_ArgToFloat_CSB4(&stack[3]));
+    g_pIClientIf4_4_14D40B320->Vf_500(SQ_ArgToFloat_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]), SQ_ArgToFloat_CSB4(&stack[3]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2702,7 +2730,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_6a6670(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_6a6710(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    g_pIClientIf4_4->Vf_500(SQ_ArgToFloat_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]), 9.999999747378752e-06f);
+    g_pIClientIf4_4_14D40B320->Vf_500(SQ_ArgToFloat_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]), 9.999999747378752e-06f);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2710,7 +2738,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_6a6710(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_6a67a0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    g_pIClientIf4_4->Vf_4f8(SQ_ArgToFloat_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]), SQ_ArgToFloat_CSB4(&stack[3]));
+    g_pIClientIf4_4_14D40B320->Vf_4f8(SQ_ArgToFloat_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]), SQ_ArgToFloat_CSB4(&stack[3]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2718,7 +2746,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_6a67a0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_6a6840(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    g_pIClientIf4_4->Vf_4f8(SQ_ArgToFloat_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]), 9.999999747378752e-06f);
+    g_pIClientIf4_4_14D40B320->Vf_4f8(SQ_ArgToFloat_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]), 9.999999747378752e-06f);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2726,10 +2754,10 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_6a6840(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_ent_6a89d0(SQVM_CSB4* vm)
 {
     void* ent;
-    if (!sq_getentity_CSB4(vm, &ent))
+    if (!sq_getentity_1410586E0(vm, &ent))
         return -1;
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_5(ent, SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]), (const Vector*)&stack[3].m_flVecX);
+    Client_Call_5_1407D52D0(ent, SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]), (const Vector*)&stack[3].m_flVecX);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2737,10 +2765,10 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_ent_6a89d0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_ent_6abfa0(SQVM_CSB4* vm)
 {
     void* ent;
-    if (!sq_getentity_CSB4(vm, &ent))
+    if (!sq_getentity_1410586E0(vm, &ent))
         return -1;
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_6(ent, (const Vector*)&stack[1].m_flVecX);
+    Client_Call_6_1407D9B20(ent, (const Vector*)&stack[1].m_flVecX);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2748,10 +2776,10 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_ent_6abfa0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_ent_6afca0(SQVM_CSB4* vm)
 {
     void* ent;
-    if (!sq_getentity_CSB4(vm, &ent))
+    if (!sq_getentity_1410586E0(vm, &ent))
         return -1;
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_7(ent, stack[1].m_pString->m_szText, (const Vector*)&stack[2].m_flVecX, (const Vector*)&stack[3].m_flVecX, SQ_ArgToFloat_CSB4(&stack[4]));
+    Client_Call_7_1407C22E0(ent, stack[1].m_pString->m_szText, (const Vector*)&stack[2].m_flVecX, (const Vector*)&stack[3].m_flVecX, SQ_ArgToFloat_CSB4(&stack[4]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2759,10 +2787,10 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_ent_6afca0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_ent_6b0510(SQVM_CSB4* vm)
 {
     void* ent;
-    if (!sq_getentity_CSB4(vm, &ent))
+    if (!sq_getentity_1410586E0(vm, &ent))
         return -1;
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_8(ent, SQ_ArgToInt_CSB4(&stack[1]), stack[2].m_pString->m_szText);
+    Client_Call_8_1407CADF0(ent, SQ_ArgToInt_CSB4(&stack[1]), stack[2].m_pString->m_szText);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2770,10 +2798,10 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_ent_6b0510(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_ent_6b0590(SQVM_CSB4* vm)
 {
     void* ent;
-    if (!sq_getentity_CSB4(vm, &ent))
+    if (!sq_getentity_1410586E0(vm, &ent))
         return -1;
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_9(ent, SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]));
+    Client_Call_9_1407CAD00(ent, SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2781,10 +2809,10 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_ent_6b0590(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_ent_6b1130(SQVM_CSB4* vm)
 {
     void* ent;
-    if (!sq_getentity_CSB4(vm, &ent))
+    if (!sq_getentity_1410586E0(vm, &ent))
         return -1;
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_10(ent, stack[1].m_pString->m_szText, SQ_ArgToFloat_CSB4(&stack[2]));
+    Client_Call_10_1405ECCB0(ent, stack[1].m_pString->m_szText, SQ_ArgToFloat_CSB4(&stack[2]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2792,42 +2820,42 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_ent_6b1130(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_70b9a0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_11(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]), SQ_ArgToInt_CSB4(&stack[3]));
+    Client_Call_11_140702B90(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]), SQ_ArgToInt_CSB4(&stack[3]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
 // @decomp va=0x1407a3030 symbol=SQ_Client4_vm_call_plain_7a3030 status=cleaned name=sub_1407a3030 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_vm_call_plain_7a3030(SQVM_CSB4* vm)
 {
-    s32 ret = Global_VMCallPlain_CSB4(vm);
+    s32 ret = Global_VMCallPlain_1407744A0(vm);
     return SQ_CheckErrDyn_CSB4(vm, ret);
 }
 
 // @decomp va=0x1407a43f0 symbol=SQ_Client4_vm_call_plain_7a43f0 status=cleaned name=sub_1407a43f0 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_vm_call_plain_7a43f0(SQVM_CSB4* vm)
 {
-    s32 ret = Global_VMCallPlain_CSB4(vm);
+    s32 ret = Global_VMCallPlain_140721340(vm);
     return SQ_CheckErrDyn_CSB4(vm, ret);
 }
 
 // @decomp va=0x1407a4670 symbol=SQ_Client4_vm_call_0_7a4670 status=cleaned name=sub_1407a4670 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_vm_call_0_7a4670(SQVM_CSB4* vm)
 {
-    s32 ret = Global_VMCall0_Int_CSB4(vm, 0);
+    s32 ret = Global_VMCall0_Int_140721EB0(vm, 0);
     return SQ_CheckErrDyn_CSB4(vm, ret);
 }
 
 // @decomp va=0x1407a5ea0 symbol=SQ_Client4_vm_call_plain_7a5ea0 status=cleaned name=sub_1407a5ea0 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_vm_call_plain_7a5ea0(SQVM_CSB4* vm)
 {
-    s32 ret = Global_VMCallPlain_CSB4(vm);
+    s32 ret = Global_VMCallPlain_1406F03D0(vm);
     return SQ_CheckErrDyn_CSB4(vm, ret);
 }
 
 // @decomp va=0x1407a7230 symbol=SQ_Client4_vm_call_0_7a7230 status=cleaned name=sub_1407a7230 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_vm_call_0_7a7230(SQVM_CSB4* vm)
 {
-    s32 ret = Global_VMCall0_Int_CSB4(vm, 0);
+    s32 ret = Global_VMCall0_Int_140789720(vm, 0);
     return SQ_CheckErrDyn_CSB4(vm, ret);
 }
 
@@ -2835,7 +2863,7 @@ DECOMP_NOINLINE s32 SQ_Client4_vm_call_0_7a7230(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7a8550(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_12(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText);
+    Client_Call_12_14078D260(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2843,7 +2871,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7a8550(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7a8610(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    g_pIClientIf4_6->Vf_e50(SQ_ArgToInt_CSB4(&stack[1]), stack[2].m_pString->m_szText);
+    g_pIClientIf4_6_14D415040->Vf_e50(SQ_ArgToInt_CSB4(&stack[1]), stack[2].m_pString->m_szText);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2851,7 +2879,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7a8610(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7a9980(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    g_pIClientIf4_7->Vf_d48(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]));
+    g_pIClientIf4_7_14D415040->Vf_d48(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2859,7 +2887,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7a9980(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7a9a00(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    g_pIClientIf4_7->Vf_d40(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]));
+    g_pIClientIf4_7_14D415040->Vf_d40(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2867,7 +2895,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7a9a00(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7a9a80(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushbool_CSB4(vm, g_pIClientIf4_0->Vf_d30(SQ_ArgToInt_CSB4(&stack[1])));
+    sq_pushbool_141061CD0(vm, g_pIClientIf4_0_14D415040->Vf_d30(SQ_ArgToInt_CSB4(&stack[1])));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -2875,7 +2903,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7a9a80(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7a9af0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushbool_CSB4(vm, g_pIClientIf4_0->Vf_d28(SQ_ArgToInt_CSB4(&stack[1])));
+    sq_pushbool_141061CD0(vm, g_pIClientIf4_0_14D415040->Vf_d28(SQ_ArgToInt_CSB4(&stack[1])));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -2883,22 +2911,22 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7a9af0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7aa3e0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    const char* s = Client_Call_13(SQ_ArgToInt_CSB4(&stack[1]));
-    sq_pushstring_CSB4(vm, s, -1);
+    const char* s = Client_Call_13_140789EB0(SQ_ArgToInt_CSB4(&stack[1]));
+    sq_pushstring_141061A50(vm, s, -1);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
 // @decomp va=0x1407ab2f0 symbol=SQ_Client4_get_bool_global_7ab2f0 status=cleaned name=sub_1407ab2f0 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_get_bool_global_7ab2f0(SQVM_CSB4* vm)
 {
-    sq_pushbool_CSB4(vm, g_bFlag_CSB4);
+    sq_pushbool_141061CD0(vm, g_bFlag_160692738);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
 // @decomp va=0x1407ab710 symbol=SQ_Client4_gen_vcall_7ab710 status=cleaned name=sub_1407ab710 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7ab710(SQVM_CSB4* vm)
 {
-    g_pIClientIf4_3->Vf_b8("savePlayerConfig");
+    g_pIClientIf4_3_14D415040->Vf_b8("savePlayerConfig");
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2906,7 +2934,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7ab710(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7abf30(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_14(SQ_ArgToFloat_CSB4(&stack[1]));
+    Client_Call_14_140789090(SQ_ArgToFloat_CSB4(&stack[1]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2914,22 +2942,22 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7abf30(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7acaf0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    const char* s = g_pIClientIf4_1->Vf_398(SQ_ArgToInt_CSB4(&stack[1]));
-    sq_pushstring_CSB4(vm, s, -1);
+    const char* s = g_pIClientIf4_1_14D415040->Vf_398(SQ_ArgToInt_CSB4(&stack[1]));
+    sq_pushstring_141061A50(vm, s, -1);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
 // @decomp va=0x1407acc30 symbol=SQ_Client4_gen_vcall_7acc30 status=cleaned name=sub_1407acc30 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7acc30(SQVM_CSB4* vm)
 {
-    g_pIClientIf4_3->Vf_b8("matchmake_cancel");
+    g_pIClientIf4_3_14D415040->Vf_b8("matchmake_cancel");
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
 // @decomp va=0x1407acc80 symbol=SQ_Client4_gen_vcall_7acc80 status=cleaned name=sub_1407acc80 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7acc80(SQVM_CSB4* vm)
 {
-    g_pIClientIf4_3->Vf_b8("matchmake");
+    g_pIClientIf4_3_14D415040->Vf_b8("matchmake");
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2937,28 +2965,28 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7acc80(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7acfb0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushbool_CSB4(vm, Client_Call_15(stack[1].m_pString->m_szText));
+    sq_pushbool_141061CD0(vm, Client_Call_15_140787310(stack[1].m_pString->m_szText));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
 // @decomp va=0x1407ad270 symbol=SQ_Client4_gen_vcall_7ad270 status=cleaned name=sub_1407ad270 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7ad270(SQVM_CSB4* vm)
 {
-    sq_pushbool_CSB4(vm, g_pIClientIf4_0->Vf_ac8(0));
+    sq_pushbool_141061CD0(vm, g_pIClientIf4_0_14D415040->Vf_ac8(0));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
 // @decomp va=0x1407adb60 symbol=SQ_Client4_gen_call_7adb60 status=cleaned name=sub_1407adb60 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7adb60(SQVM_CSB4* vm)
 {
-    sq_pushentity_CSB4(vm, Client_Call_16());
+    sq_pushentity_1405A8FB0(vm, Client_Call_16_140786F80());
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
 // @decomp va=0x1407adbb0 symbol=SQ_Client4_gen_call_7adbb0 status=cleaned name=sub_1407adbb0 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7adbb0(SQVM_CSB4* vm)
 {
-    sq_pushentity_CSB4(vm, Client_Call_16());
+    sq_pushentity_1405A8FB0(vm, Client_Call_16_140786F10());
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -2966,7 +2994,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7adbb0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7adf40(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushentity_CSB4(vm, Client_Call_17(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText));
+    sq_pushentity_1405A8FB0(vm, Client_Call_17_140786230(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -2974,7 +3002,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7adf40(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7ae130(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    g_pIClientIf4_2->Vf_b80(stack[1].m_pString->m_szText, SQ_ArgToInt_CSB4(&stack[2]));
+    g_pIClientIf4_2_14D415040->Vf_b80(stack[1].m_pString->m_szText, SQ_ArgToInt_CSB4(&stack[2]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2982,7 +3010,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7ae130(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7ae640(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushbool_CSB4(vm, Client_Call_18(SQ_ArgToInt_CSB4(&stack[1])));
+    sq_pushbool_141061CD0(vm, Client_Call_18_1407832D0(SQ_ArgToInt_CSB4(&stack[1])));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -2990,7 +3018,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7ae640(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7ae6b0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_19(SQ_ArgToInt_CSB4(&stack[1]), stack[2].m_pString->m_szText);
+    Client_Call_19_14077FE30(SQ_ArgToInt_CSB4(&stack[1]), stack[2].m_pString->m_szText);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -2999,9 +3027,9 @@ DECOMP_NOINLINE s32 SQ_Client4_idx_check_ifvoid_7ae9e0(SQVM_CSB4* vm)
 {
     u32 idx = (u32)SQ_ArgToInt_CSB4(&vm->m_pStackBase[1]);
     if (idx > 9u)
-        SQ_ScriptError_CSB4("Bink channel %i invalid. ID must be in the range 0 - %u\n", (s32)idx, 9);
+        SQ_ScriptError_1408DDB70("Bink channel %i invalid. ID must be in the range 0 - %u\n", (s32)idx, 9);
     else
-        g_pIClientIf4_9->Vf_a0((s32)idx);
+        g_pIClientIf4_9_14D40B2F0->Vf_a0((s32)idx);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3010,9 +3038,9 @@ DECOMP_NOINLINE s32 SQ_Client4_idx_check_ifvoid_7aea60(SQVM_CSB4* vm)
 {
     u32 idx = (u32)SQ_ArgToInt_CSB4(&vm->m_pStackBase[1]);
     if (idx > 9u)
-        SQ_ScriptError_CSB4("Bink channel %i invalid. ID must be in the range 0 - %u\n", (s32)idx, 9);
+        SQ_ScriptError_1408DDB70("Bink channel %i invalid. ID must be in the range 0 - %u\n", (s32)idx, 9);
     else
-        g_pIClientIf4_9->Vf_98((s32)idx);
+        g_pIClientIf4_9_14D40B2F0->Vf_98((s32)idx);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3021,9 +3049,9 @@ DECOMP_NOINLINE s32 SQ_Client4_idx_check_ifvoid_7aeb30(SQVM_CSB4* vm)
 {
     u32 idx = (u32)SQ_ArgToInt_CSB4(&vm->m_pStackBase[1]);
     if (idx > 9u)
-        SQ_ScriptError_CSB4("Bink channel %i invalid. ID must be in the range 0 - %u\n", (s32)idx, 9);
+        SQ_ScriptError_1408DDB70("Bink channel %i invalid. ID must be in the range 0 - %u\n", (s32)idx, 9);
     else
-        g_pIClientIf4_9->Vf_90((s32)idx);
+        g_pIClientIf4_9_14D40B2F0->Vf_90((s32)idx);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3031,8 +3059,8 @@ DECOMP_NOINLINE s32 SQ_Client4_idx_check_ifvoid_7aeb30(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7aeca0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    const char* s = Client_Call_20(stack[1].m_pString->m_szText);
-    sq_pushstring_CSB4(vm, s, -1);
+    const char* s = Client_Call_20_14077F870(stack[1].m_pString->m_szText);
+    sq_pushstring_141061A50(vm, s, -1);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3040,7 +3068,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7aeca0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7afa80(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    g_pIClientIf4_5->Vf_6d8(SQ_ArgToFloat_CSB4(&stack[1]));
+    g_pIClientIf4_5_14D415040->Vf_6d8(SQ_ArgToFloat_CSB4(&stack[1]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3048,7 +3076,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7afa80(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7afaf0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    g_pIClientIf4_5->Vf_6d0(SQ_ArgToFloat_CSB4(&stack[1]));
+    g_pIClientIf4_5_14D415040->Vf_6d0(SQ_ArgToFloat_CSB4(&stack[1]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3056,7 +3084,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_7afaf0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7afc20(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_21((stack[1].m_nInt != 0));
+    Client_Call_21_140772D20((stack[1].m_nInt != 0));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3064,7 +3092,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7afc20(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b00e0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_22(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]), stack[3].m_pString->m_szText, stack[4].m_pString->m_szText);
+    Client_Call_22_1406EC590(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]), stack[3].m_pString->m_szText, stack[4].m_pString->m_szText);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3072,7 +3100,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b00e0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b03b0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_23(SQ_ArgToInt_CSB4(&stack[1]), stack[2].m_pString->m_szText, stack[3].m_pString->m_szText, stack[4].m_pString->m_szText);
+    Client_Call_23_1406EBA80(SQ_ArgToInt_CSB4(&stack[1]), stack[2].m_pString->m_szText, stack[3].m_pString->m_szText, stack[4].m_pString->m_szText);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3080,7 +3108,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b03b0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b04b0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_24(SQ_ArgToFloat_CSB4(&stack[1]), stack[2].m_pString->m_szText, stack[3].m_pString->m_szText, (stack[4].m_nInt != 0));
+    Client_Call_24_1406EB5E0(SQ_ArgToFloat_CSB4(&stack[1]), stack[2].m_pString->m_szText, stack[3].m_pString->m_szText, (stack[4].m_nInt != 0));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3088,7 +3116,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b04b0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b0530(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_12(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText);
+    Client_Call_12_1406EB470(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3096,7 +3124,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b0530(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b0630(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_25(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText, stack[3].m_pString->m_szText, (stack[4].m_nInt != 0));
+    Client_Call_25_1406EAE10(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText, stack[3].m_pString->m_szText, (stack[4].m_nInt != 0));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3104,7 +3132,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b0630(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b06a0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushentity_CSB4(vm, Client_Call_17(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText));
+    sq_pushentity_1405A90B0(vm, Client_Call_17_140773700(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3112,7 +3140,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b06a0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b0700(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushentity_CSB4(vm, Client_Call_26(stack[1].m_pString->m_szText));
+    sq_pushentity_1405A90B0(vm, Client_Call_26_1407733C0(stack[1].m_pString->m_szText));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3120,7 +3148,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b0700(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b1960(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_27(SQ_ArgToFloat_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]), SQ_ArgToInt_CSB4(&stack[3]));
+    Client_Call_27_140771C60(SQ_ArgToFloat_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]), SQ_ArgToInt_CSB4(&stack[3]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3128,7 +3156,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b1960(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b1d40(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushentity_CSB4(vm, Client_Call_28((const Vector*)&stack[1].m_flVecX, stack[2].m_pString->m_szText, SQ_ArgToFloat_CSB4(&stack[3])));
+    sq_pushentity_1405A90B0(vm, Client_Call_28_140771AA0((const Vector*)&stack[1].m_flVecX, stack[2].m_pString->m_szText, SQ_ArgToFloat_CSB4(&stack[3])));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3136,7 +3164,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b1d40(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b1dc0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushentity_CSB4(vm, Client_Call_29((const Vector*)&stack[1].m_flVecX, (const Vector*)&stack[2].m_flVecX, (const Vector*)&stack[3].m_flVecX, SQ_ArgToFloat_CSB4(&stack[4])));
+    sq_pushentity_1405A90B0(vm, Client_Call_29_140630A20((const Vector*)&stack[1].m_flVecX, (const Vector*)&stack[2].m_flVecX, (const Vector*)&stack[3].m_flVecX, SQ_ArgToFloat_CSB4(&stack[4])));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3144,7 +3172,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b1dc0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b1ec0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushentity_CSB4(vm, Client_Call_30((const Vector*)&stack[1].m_flVecX, (const Vector*)&stack[2].m_flVecX, stack[3].m_pString->m_szText));
+    sq_pushentity_1405A90B0(vm, Client_Call_30_140771930((const Vector*)&stack[1].m_flVecX, (const Vector*)&stack[2].m_flVecX, stack[3].m_pString->m_szText));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3152,7 +3180,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b1ec0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b1f20(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushentity_CSB4(vm, Client_Call_31((const Vector*)&stack[1].m_flVecX, (const Vector*)&stack[2].m_flVecX, SQ_ArgToFloat_CSB4(&stack[3])));
+    sq_pushentity_1405A90B0(vm, Client_Call_31_14068FA70((const Vector*)&stack[1].m_flVecX, (const Vector*)&stack[2].m_flVecX, SQ_ArgToFloat_CSB4(&stack[3])));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3160,7 +3188,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b1f20(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b2070(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_32(SQ_ArgToFloat_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]), SQ_ArgToFloat_CSB4(&stack[3]), (const Vector*)&stack[4].m_flVecX);
+    Client_Call_32_140771820(SQ_ArgToFloat_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]), SQ_ArgToFloat_CSB4(&stack[3]), (const Vector*)&stack[4].m_flVecX);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3168,7 +3196,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b2070(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b21f0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_33(stack[1].m_pString->m_szText, (const Vector*)&stack[2].m_flVecX, (const Vector*)&stack[3].m_flVecX, (const Vector*)&stack[4].m_flVecX, (const Vector*)&stack[5].m_flVecX, SQ_ArgToFloat_CSB4(&stack[6]), SQ_ArgToFloat_CSB4(&stack[7]), SQ_ArgToFloat_CSB4(&stack[8]));
+    Client_Call_33_140771290(stack[1].m_pString->m_szText, (const Vector*)&stack[2].m_flVecX, (const Vector*)&stack[3].m_flVecX, (const Vector*)&stack[4].m_flVecX, (const Vector*)&stack[5].m_flVecX, SQ_ArgToFloat_CSB4(&stack[6]), SQ_ArgToFloat_CSB4(&stack[7]), SQ_ArgToFloat_CSB4(&stack[8]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3176,7 +3204,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b21f0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b22c0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_33(stack[1].m_pString->m_szText, (const Vector*)&stack[2].m_flVecX, (const Vector*)&stack[3].m_flVecX, (const Vector*)&stack[4].m_flVecX, (const Vector*)&stack[5].m_flVecX, SQ_ArgToFloat_CSB4(&stack[6]), SQ_ArgToFloat_CSB4(&stack[7]), SQ_ArgToFloat_CSB4(&stack[8]));
+    Client_Call_33_1407711B0(stack[1].m_pString->m_szText, (const Vector*)&stack[2].m_flVecX, (const Vector*)&stack[3].m_flVecX, (const Vector*)&stack[4].m_flVecX, (const Vector*)&stack[5].m_flVecX, SQ_ArgToFloat_CSB4(&stack[6]), SQ_ArgToFloat_CSB4(&stack[7]), SQ_ArgToFloat_CSB4(&stack[8]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3184,7 +3212,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b22c0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b2490(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushbool_CSB4(vm, Client_Call_15(stack[1].m_pString->m_szText));
+    sq_pushbool_141061CD0(vm, Client_Call_15_140752B20(stack[1].m_pString->m_szText));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3192,8 +3220,8 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_7b2490(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_opt_obj_ent_8448f0(SQVM_CSB4* vm)
 {
     SQObject_CSB4 arg = vm->m_pStackBase[1];
-    void* ent = Global_OptObjEnt_CSB4(arg.m_nType == 0x1000001u ? 0 : &arg);
-    sq_pushentity_CSB4(vm, ent);
+    void* ent = Global_OptObjEnt_14082B0B0(arg.m_nType == 0x1000001u ? 0 : &arg);
+    sq_pushentity_1405A90B0(vm, ent);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3201,8 +3229,8 @@ DECOMP_NOINLINE s32 SQ_Client4_opt_obj_ent_8448f0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_opt_obj_ent_844960(SQVM_CSB4* vm)
 {
     SQObject_CSB4 arg = vm->m_pStackBase[1];
-    void* ent = Global_OptObjEnt_CSB4(arg.m_nType == 0x1000001u ? 0 : &arg);
-    sq_pushentity_CSB4(vm, ent);
+    void* ent = Global_OptObjEnt_14082B050(arg.m_nType == 0x1000001u ? 0 : &arg);
+    sq_pushentity_1405A90B0(vm, ent);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3210,8 +3238,8 @@ DECOMP_NOINLINE s32 SQ_Client4_opt_obj_ent_844960(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_opt_obj_ent_8449d0(SQVM_CSB4* vm)
 {
     SQObject_CSB4 arg = vm->m_pStackBase[1];
-    void* ent = Global_OptObjEnt_CSB4(arg.m_nType == 0x1000001u ? 0 : &arg);
-    sq_pushentity_CSB4(vm, ent);
+    void* ent = Global_OptObjEnt_14082AFF0(arg.m_nType == 0x1000001u ? 0 : &arg);
+    sq_pushentity_1405A90B0(vm, ent);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3219,8 +3247,8 @@ DECOMP_NOINLINE s32 SQ_Client4_opt_obj_ent_8449d0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_844ae0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    const char* s = Client_Call_13(SQ_ArgToInt_CSB4(&stack[1]));
-    sq_pushstring_CSB4(vm, s, -1);
+    const char* s = Client_Call_13_14082B5E0(SQ_ArgToInt_CSB4(&stack[1]));
+    sq_pushstring_141061A50(vm, s, -1);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3228,7 +3256,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_844ae0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_845030(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushbool_CSB4(vm, Client_Call_34(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2])));
+    sq_pushbool_141061CD0(vm, Client_Call_34_14082D9C0(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2])));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3236,7 +3264,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_845030(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_8450b0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushbool_CSB4(vm, Client_Call_34(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2])));
+    sq_pushbool_141061CD0(vm, Client_Call_34_14082D8A0(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2])));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3244,7 +3272,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_8450b0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_846540(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    g_pIClientIf4_8->Vf_4b0(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]), SQ_ArgToInt_CSB4(&stack[3]), SQ_ArgToInt_CSB4(&stack[4]), SQ_ArgToInt_CSB4(&stack[5]));
+    g_pIClientIf4_8_14D415040->Vf_4b0(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]), SQ_ArgToInt_CSB4(&stack[3]), SQ_ArgToInt_CSB4(&stack[4]), SQ_ArgToInt_CSB4(&stack[5]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3252,7 +3280,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_846540(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_846600(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    g_pIClientIf4_7->Vf_4a0(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]));
+    g_pIClientIf4_7_14D415040->Vf_4a0(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3260,8 +3288,8 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_vcall_846600(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_847da0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    const char* s = Client_Call_35(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText);
-    sq_pushstring_CSB4(vm, s, -1);
+    const char* s = Client_Call_35_14082C180(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText);
+    sq_pushstring_141061A50(vm, s, -1);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3269,8 +3297,8 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_847da0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_848000(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    const char* s = Client_Call_36(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText, stack[3].m_pString->m_szText);
-    sq_pushstring_CSB4(vm, s, -1);
+    const char* s = Client_Call_36_14082BCE0(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText, stack[3].m_pString->m_szText);
+    sq_pushstring_141061A50(vm, s, -1);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3278,8 +3306,8 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_848000(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_848070(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    const char* s = Client_Call_35(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText);
-    sq_pushstring_CSB4(vm, s, -1);
+    const char* s = Client_Call_35_14082BC10(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText);
+    sq_pushstring_141061A50(vm, s, -1);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3287,8 +3315,8 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_848070(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_848140(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    const char* s = Client_Call_36(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText, stack[3].m_pString->m_szText);
-    sq_pushstring_CSB4(vm, s, -1);
+    const char* s = Client_Call_36_14082BB30(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText, stack[3].m_pString->m_szText);
+    sq_pushstring_141061A50(vm, s, -1);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3296,8 +3324,8 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_848140(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_8482b0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    const char* s = Client_Call_36(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText, stack[3].m_pString->m_szText);
-    sq_pushstring_CSB4(vm, s, -1);
+    const char* s = Client_Call_36_14082B8E0(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText, stack[3].m_pString->m_szText);
+    sq_pushstring_141061A50(vm, s, -1);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3305,8 +3333,8 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_8482b0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_848560(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    const char* s = Client_Call_37(stack[1].m_pString->m_szText, SQ_ArgToInt_CSB4(&stack[2]), SQ_ArgToInt_CSB4(&stack[3]));
-    sq_pushstring_CSB4(vm, s, -1);
+    const char* s = Client_Call_37_14082CDA0(stack[1].m_pString->m_szText, SQ_ArgToInt_CSB4(&stack[2]), SQ_ArgToInt_CSB4(&stack[3]));
+    sq_pushstring_141061A50(vm, s, -1);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3314,8 +3342,8 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_848560(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_8485f0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    const char* s = Client_Call_38(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]));
-    sq_pushstring_CSB4(vm, s, -1);
+    const char* s = Client_Call_38_14082CCB0(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]));
+    sq_pushstring_141061A50(vm, s, -1);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3323,8 +3351,8 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_8485f0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_8488d0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    const char* s = Client_Call_39(stack[1].m_pString->m_szText, SQ_ArgToInt_CSB4(&stack[2]));
-    sq_pushstring_CSB4(vm, s, -1);
+    const char* s = Client_Call_39_14082C8C0(stack[1].m_pString->m_szText, SQ_ArgToInt_CSB4(&stack[2]));
+    sq_pushstring_141061A50(vm, s, -1);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3332,8 +3360,8 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_8488d0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_848940(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    const char* s = Client_Call_13(SQ_ArgToInt_CSB4(&stack[1]));
-    sq_pushstring_CSB4(vm, s, -1);
+    const char* s = Client_Call_13_14082C7F0(SQ_ArgToInt_CSB4(&stack[1]));
+    sq_pushstring_141061A50(vm, s, -1);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3341,7 +3369,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_848940(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_848cd0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_11(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]), SQ_ArgToInt_CSB4(&stack[3]));
+    Client_Call_11_1407FB050(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]), SQ_ArgToInt_CSB4(&stack[3]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3349,7 +3377,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_848cd0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_848de0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_40(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]), (const Vector*)&stack[3].m_flVecX);
+    Client_Call_40_1407FB310(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]), (const Vector*)&stack[3].m_flVecX);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3357,7 +3385,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_848de0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_848e60(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_40(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]), (const Vector*)&stack[3].m_flVecX);
+    Client_Call_40_1407FAF20(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToInt_CSB4(&stack[2]), (const Vector*)&stack[3].m_flVecX);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3365,7 +3393,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_848e60(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_848f30(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_41(stack[1].m_pString->m_szText);
+    Client_Call_41_140645470(stack[1].m_pString->m_szText);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3373,7 +3401,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_848f30(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_849020(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_42(stack[1].m_pString->m_szText, SQ_ArgToFloat_CSB4(&stack[2]));
+    Client_Call_42_140646170(stack[1].m_pString->m_szText, SQ_ArgToFloat_CSB4(&stack[2]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3381,7 +3409,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_849020(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_849470(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_43(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]));
+    Client_Call_43_1407FABD0(SQ_ArgToInt_CSB4(&stack[1]), SQ_ArgToFloat_CSB4(&stack[2]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3389,7 +3417,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_849470(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_849610(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushbool_CSB4(vm, Client_Call_18(SQ_ArgToInt_CSB4(&stack[1])));
+    sq_pushbool_141061CD0(vm, Client_Call_18_1407FA1E0(SQ_ArgToInt_CSB4(&stack[1])));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3397,7 +3425,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_849610(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_849db0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_44(SQ_ArgToInt_CSB4(&stack[1]), stack[2].m_pString->m_szText, stack[3].m_pString->m_szText);
+    Client_Call_44_1407ECB90(SQ_ArgToInt_CSB4(&stack[1]), stack[2].m_pString->m_szText, stack[3].m_pString->m_szText);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3405,10 +3433,10 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_849db0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_ent_849e20(SQVM_CSB4* vm)
 {
     void* ent;
-    if (!sq_getentity_CSB4(vm, &ent))
+    if (!sq_getentity_1410586E0(vm, &ent))
         return -1;
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_45(ent, SQ_ArgToFloat_CSB4(&stack[1]), stack[2].m_pString->m_szText);
+    Client_Call_45_1407DF490(ent, SQ_ArgToFloat_CSB4(&stack[1]), stack[2].m_pString->m_szText);
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3416,7 +3444,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_ent_849e20(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_8f8180(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushentity_CSB4(vm, Client_Call_46(SQ_ArgToInt_CSB4(&stack[1])));
+    sq_pushentity_1405A90B0(vm, Client_Call_46_1408B19F0(SQ_ArgToInt_CSB4(&stack[1])));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3424,21 +3452,21 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_8f8180(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_8f8720(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushentity_CSB4(vm, Client_Call_17(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText));
+    sq_pushentity_1405A90B0(vm, Client_Call_17_1408B2E10(stack[1].m_pString->m_szText, stack[2].m_pString->m_szText));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
 // @decomp va=0x1408f8a20 symbol=SQ_Client4_gen_call_8f8a20 status=cleaned name=sub_1408f8a20 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_8f8a20(SQVM_CSB4* vm)
 {
-    sq_pushentity_CSB4(vm, Client_Call_16());
+    sq_pushentity_1405A90B0(vm, Client_Call_16_1408B2940());
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
 // @decomp va=0x1408f8a70 symbol=SQ_Client4_get_bool_global_8f8a70 status=cleaned name=sub_1408f8a70 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_get_bool_global_8f8a70(SQVM_CSB4* vm)
 {
-    sq_pushbool_CSB4(vm, g_bFlag_CSB4);
+    sq_pushbool_141061CD0(vm, g_bFlag_14D4D975F);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3446,7 +3474,7 @@ DECOMP_NOINLINE s32 SQ_Client4_get_bool_global_8f8a70(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_8f8e90(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushentity_CSB4(vm, Client_Call_46(SQ_ArgToInt_CSB4(&stack[1])));
+    sq_pushentity_1405A90B0(vm, Client_Call_46_1408B2890(SQ_ArgToInt_CSB4(&stack[1])));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3454,7 +3482,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_8f8e90(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_8f94a0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_47((const Vector*)&stack[1].m_flVecX, stack[2].m_pString->m_szText, (stack[3].m_nInt != 0), SQ_ArgToFloat_CSB4(&stack[4]));
+    Client_Call_47_140B769C0((const Vector*)&stack[1].m_flVecX, stack[2].m_pString->m_szText, (stack[3].m_nInt != 0), SQ_ArgToFloat_CSB4(&stack[4]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
@@ -3462,14 +3490,14 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_8f94a0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_8f96e0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    Client_Call_48((const Vector*)&stack[1].m_flVecX, (const Vector*)&stack[2].m_flVecX, (const Vector*)&stack[3].m_flVecX, "cmd", SQ_ArgToInt_CSB4(&stack[4]), SQ_ArgToInt_CSB4(&stack[5]), SQ_ArgToInt_CSB4(&stack[6]), SQ_ArgToInt_CSB4(&stack[7]), SQ_ArgToFloat_CSB4(&stack[8]));
+    Client_Call_48_140B768A0((const Vector*)&stack[1].m_flVecX, (const Vector*)&stack[2].m_flVecX, (const Vector*)&stack[3].m_flVecX, "cmd", SQ_ArgToInt_CSB4(&stack[4]), SQ_ArgToInt_CSB4(&stack[5]), SQ_ArgToInt_CSB4(&stack[6]), SQ_ArgToInt_CSB4(&stack[7]), SQ_ArgToFloat_CSB4(&stack[8]));
     return SQ_CheckErr_CSB4(vm, 0);
 }
 
 // @decomp va=0x1408fa120 symbol=SQ_Client4_get_bool_global_8fa120 status=cleaned name=sub_1408fa120 subsys=client_entities
 DECOMP_NOINLINE s32 SQ_Client4_get_bool_global_8fa120(SQVM_CSB4* vm)
 {
-    sq_pushbool_CSB4(vm, g_bFlag_CSB4);
+    sq_pushbool_141061CD0(vm, g_bFlag_1423312E8);
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3477,7 +3505,7 @@ DECOMP_NOINLINE s32 SQ_Client4_get_bool_global_8fa120(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_8fa340(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushbool_CSB4(vm, Client_Call_49((const Vector*)&stack[1].m_flVecX, (const Vector*)&stack[2].m_flVecX, (const Vector*)&stack[3].m_flVecX, (const Vector*)&stack[4].m_flVecX, (const Vector*)&stack[5].m_flVecX, (const Vector*)&stack[6].m_flVecX, SQ_ArgToFloat_CSB4(&stack[7])));
+    sq_pushbool_141061CD0(vm, Client_Call_49_1408B6DC0((const Vector*)&stack[1].m_flVecX, (const Vector*)&stack[2].m_flVecX, (const Vector*)&stack[3].m_flVecX, (const Vector*)&stack[4].m_flVecX, (const Vector*)&stack[5].m_flVecX, (const Vector*)&stack[6].m_flVecX, SQ_ArgToFloat_CSB4(&stack[7])));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3485,7 +3513,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_8fa340(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_8fc0d0(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushentity_CSB4(vm, Client_Call_26(stack[1].m_pString->m_szText));
+    sq_pushentity_1405A90B0(vm, Client_Call_26_14088B040(stack[1].m_pString->m_szText));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 
@@ -3493,7 +3521,7 @@ DECOMP_NOINLINE s32 SQ_Client4_gen_call_8fc0d0(SQVM_CSB4* vm)
 DECOMP_NOINLINE s32 SQ_Client4_gen_call_8fc390(SQVM_CSB4* vm)
 {
     SQObject_CSB4* stack = vm->m_pStackBase;
-    sq_pushbool_CSB4(vm, Client_Call_15(stack[1].m_pString->m_szText));
+    sq_pushbool_141061CD0(vm, Client_Call_15_14088AF40(stack[1].m_pString->m_szText));
     return SQ_CheckErr_CSB4(vm, 1);
 }
 

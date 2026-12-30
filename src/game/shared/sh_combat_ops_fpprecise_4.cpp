@@ -143,6 +143,16 @@ extern "C" bool EqWrappedVal_1409EEC50(Outer_9EEC50* a, Outer_9EEC50* b)
     return a->m_p0->m_val20 == b->m_p0->m_val20;
 }
 
+// @decomp va=0x140a6be20 symbol=ShowViewportPanel_140A6BE20 status=cleaned name=ShowViewportPanel subsys=weapons_and_combat
+extern "C" void ShowViewportPanel_140A6BE20(NodeWithOwner_A6BE50* self)
+{
+    if (g_EventSink_1693EF480 && self->m_type4 == 2)
+    {
+        reinterpret_cast<void (*)(void*, void*, bool)>(g_EventSink_1693EF480->vtbl[2])(
+            g_EventSink_1693EF480, self->m_pData418, true);
+    }
+}
+
 // @decomp va=0x140a6be50 symbol=NotifySinkFalse_140A6BE50 status=cleaned name=sub_140a6be50 subsys=weapons_and_combat
 extern "C" void NotifySinkFalse_140A6BE50(NodeWithOwner_A6BE50* self)
 {

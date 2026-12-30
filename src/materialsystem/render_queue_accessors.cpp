@@ -152,3 +152,62 @@ extern "C" DECOMP_NOINLINE bool CompareRenderAxis1(const float* a, const float* 
 {
     return b[1] > a[1];
 }
+
+extern "C" void SetRenderOption_1403C2950(void*, const char*, bool);
+
+// @decomp va=0x1403ca430 size=50 symbol=SetRenderOption_3ca430 status=cleaned
+extern "C" DECOMP_NOINLINE void SetRenderOption_3ca430(void* context, RenderCommand* command)
+{
+    int count = command->count;
+    SetRenderOption_1403C2950(context, count == 1 ? nullptr : count <= 1 ? "" : command->argument, false);
+}
+
+// @decomp va=0x1403ca470 size=51 symbol=SetRenderOption_3ca470 status=cleaned
+extern "C" DECOMP_NOINLINE void SetRenderOption_3ca470(void* context, RenderCommand* command)
+{
+    int count = command->count;
+    SetRenderOption_1403C2950(context, count == 1 ? nullptr : count <= 1 ? "" : command->argument, true);
+}
+
+namespace
+{
+struct RenderTransform { float data[12]; };
+struct RenderBuffer
+{
+    byte pad[0x10];
+    byte* data;
+    unsigned used;
+    unsigned capacity;
+};
+}
+extern "C" byte g_RenderTransformValid_14D403A29;
+extern "C" RenderTransform g_RenderTransform_167208B18;
+
+// @decomp va=0x14041fa40 size=52 symbol=SetRenderTransform status=cleaned
+extern "C" DECOMP_NOINLINE void SetRenderTransform(const RenderTransform* transform)
+{
+    g_RenderTransformValid_14D403A29 = 0;
+    if (transform)
+    {
+        __m128 a = _mm_loadu_ps(transform->data);
+        g_RenderTransformValid_14D403A29 = 1;
+        __m128 b = _mm_loadu_ps(transform->data + 4);
+        _mm_storeu_ps(g_RenderTransform_167208B18.data, a);
+        __m128 c = _mm_loadu_ps(transform->data + 8);
+        _mm_storeu_ps(g_RenderTransform_167208B18.data + 4, b);
+        _mm_storeu_ps(g_RenderTransform_167208B18.data + 8, c);
+    }
+}
+
+// @decomp va=0x14043c810 size=50 symbol=ReserveRenderSpace status=cleaned
+extern "C" DECOMP_NOINLINE void* ReserveRenderSpace(RenderBuffer* buffer, size_t size, size_t alignment)
+{
+    unsigned used = buffer->used;
+    byte* cursor = buffer->data + used;
+    size_t padding = -reinterpret_cast<size_t>(cursor) & (alignment - 1);
+    size_t end = used + padding + size;
+    if (end > buffer->capacity)
+        return nullptr;
+    buffer->used = unsigned(end);
+    return cursor + padding;
+}

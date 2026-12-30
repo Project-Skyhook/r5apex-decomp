@@ -1,6 +1,48 @@
-// @decomp-flags /GA
+// @decomp-flags /GA /fp:precise
 // @decomp-remove-flag /GT
 #include "tier0/platform.h"
+
+namespace
+{
+extern "C" void*** g_PlatformService_14D415040;
+extern "C" void DevWarning_8ddb70(const char*, ...);
+
+template<int Offset>
+static FORCEINLINE void SetProgress(float progress)
+{
+    if (progress < 0.0f || progress > 1.0f)
+        DevWarning_8ddb70("Progress must be in interval [0, 1] (%f)", progress);
+    else
+    {
+        using Setter = void (*)(void*, float);
+        reinterpret_cast<Setter>((*g_PlatformService_14D415040)[Offset / sizeof(void*)])(g_PlatformService_14D415040, progress);
+    }
+}
+}
+
+// @decomp va=0x14082d7f0 symbol=Script_Durango_SetGameProgress status=cleaned name=Script_Durango_SetGameProgress subsys=client_entities
+extern "C" DECOMP_NOINLINE void Script_Durango_SetGameProgress(float progress)
+{
+    SetProgress<0x4b8>(progress);
+}
+
+// @decomp va=0x14082d830 symbol=Script_Durango_SetSpProgress status=cleaned name=Script_Durango_SetSpProgress subsys=client_entities
+extern "C" DECOMP_NOINLINE void Script_Durango_SetSpProgress(float progress)
+{
+    SetProgress<0x4c0>(progress);
+}
+
+// @decomp va=0x14082d870 symbol=Script_Durango_SetCollectiblesFound status=cleaned name=Script_Durango_SetCollectiblesFound subsys=client_entities
+extern "C" DECOMP_NOINLINE void Script_Durango_SetCollectiblesFound(int count)
+{
+    if (count < 0)
+        DevWarning_8ddb70("Count must be >= 0 (%d)", count);
+    else
+    {
+        using Setter = void (*)(void*, int);
+        reinterpret_cast<Setter>((*g_PlatformService_14D415040)[0x4c8 / sizeof(void*)])(g_PlatformService_14D415040, count);
+    }
+}
 
 namespace PlatformScriptRegistration
 {
@@ -54,9 +96,6 @@ extern "C"
     void PlatformScript_fn_14082D590();
     void PlatformScript_fn_14082D790();
     void PlatformScript_fn_14082D7B0();
-    void PlatformScript_fn_14082D7F0();
-    void PlatformScript_fn_14082D830();
-    void PlatformScript_fn_14082D870();
     void ScriptAdapter_0();
     void ScriptAdapter_1();
     void ScriptAdapter_2();
@@ -889,7 +928,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        PlatformScript_bind_1406993D0(&b, (void*)&PlatformScript_fn_14082D7F0);
+        PlatformScript_bind_1406993D0(&b, (void*)&Script_Durango_SetGameProgress);
         b.m_pAdapter = (void*)&ScriptAdapter_52;
         ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
@@ -905,7 +944,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        PlatformScript_bind_1406993D0(&b, (void*)&PlatformScript_fn_14082D830);
+        PlatformScript_bind_1406993D0(&b, (void*)&Script_Durango_SetSpProgress);
         b.m_pAdapter = (void*)&ScriptAdapter_53;
         ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }
@@ -921,7 +960,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        PlatformScript_bind_140698290(&b, (void*)&PlatformScript_fn_14082D870);
+        PlatformScript_bind_140698290(&b, (void*)&Script_Durango_SetCollectiblesFound);
         b.m_pAdapter = (void*)&ScriptAdapter_54;
         ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
     }

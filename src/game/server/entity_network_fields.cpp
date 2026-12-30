@@ -529,3 +529,101 @@ extern "C" DECOMP_NOINLINE bool IsHandleNull_140F85490(void*, const u32** handle
         return false;
     return true;
 }
+
+namespace
+{
+struct UsableEntity : Entity
+{
+    byte gapPrompt[0x634 - sizeof(Entity)];
+    float m_usePromptSize;
+};
+}
+
+// @decomp va=0x140d087b0 size=66 symbol=SetUsePromptSize_140D087B0 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetUsePromptSize_140D087B0(UsableEntity* self, float size)
+{
+    if (self->m_usePromptSize != size)
+    {
+        self->MarkChanged();
+        self->m_usePromptSize = size;
+    }
+}
+
+// @decomp va=0x140ce0690 size=21 symbol=SendProxy_NetworkFlag15_140CE0690 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void* SendProxy_NetworkFlag15_140CE0690(void*, const Entity* self, void* data)
+{
+    return byte(self->m_networkedFlags >> 15) & 1 ? data : nullptr;
+}
+
+extern "C" void AddCollisionBits_140D07730(Entity*, int);
+extern "C" void ClearCollisionBits_140D07950(Entity*, unsigned);
+
+// @decomp va=0x140d07d80 size=24 symbol=AddUsableValue_140D07D80 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void AddUsableValue_140D07D80(Entity* self, unsigned bits)
+{
+    if (bits <= 0x200000)
+        AddCollisionBits_140D07730(self, bits);
+    else
+        DevWarning_8ddb70("SetUsableValue argument %d invalid\n", bits);
+}
+
+// @decomp va=0x140d07da0 size=24 symbol=ClearUsableValue_140D07DA0 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void ClearUsableValue_140D07DA0(Entity* self, unsigned bits)
+{
+    if (bits <= 0x200000)
+        ClearCollisionBits_140D07950(self, bits);
+    else
+        DevWarning_8ddb70("SetUsableValue argument %d invalid\n", bits);
+}
+
+// @decomp va=0x140e460d0 size=144 symbol=SetEntityNetworkFlag_140E460D0 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetEntityNetworkFlag_140E460D0(Entity* self, bool enable, u32 mask)
+{
+    if (!self)
+    {
+        DevWarning_8ddb70("Bad entity parameter");
+        return;
+    }
+    if (enable)
+    {
+        u32 flags = self->m_networkedFlags | mask;
+        if (self->m_networkedFlags != flags)
+        {
+            self->MarkChanged();
+            self->m_networkedFlags = flags;
+        }
+    }
+    else
+    {
+        u32 flags = self->m_networkedFlags & ~mask;
+        if (self->m_networkedFlags != flags)
+        {
+            self->MarkChanged();
+            self->m_networkedFlags = flags;
+        }
+    }
+}
+
+// @decomp va=0x140e46160 size=11 symbol=SetEntityNetworkFlag1_140E46160 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetEntityNetworkFlag1_140E46160(Entity* self, bool enable)
+{
+    SetEntityNetworkFlag_140E460D0(self, enable, 1);
+}
+
+// @decomp va=0x140e46170 size=11 symbol=SetEntityNetworkFlag2_140E46170 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetEntityNetworkFlag2_140E46170(Entity* self, bool enable)
+{
+    SetEntityNetworkFlag_140E460D0(self, enable, 2);
+}
+
+// @decomp va=0x140e46180 size=11 symbol=SetEntityNetworkFlag8_140E46180 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetEntityNetworkFlag8_140E46180(Entity* self, bool enable)
+{
+    SetEntityNetworkFlag_140E460D0(self, enable, 8);
+}
+
+// @decomp va=0x140e46190 size=11 symbol=SetEntityNetworkFlag32_140E46190 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetEntityNetworkFlag32_140E46190(Entity* self, bool enable)
+{
+    SetEntityNetworkFlag_140E460D0(self, enable, 32);
+}

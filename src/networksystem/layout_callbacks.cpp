@@ -129,3 +129,37 @@ extern "C" DECOMP_NOINLINE void LayoutCallback_2e92a0(LayoutContext* self, const
 {
     RunLayout_1402E9B30(self, code);
 }
+
+namespace
+{
+struct LayoutTransform
+{
+    float basis[4];
+    float translation[4];
+};
+
+struct LayoutState
+{
+    const byte* pc;
+    u32 index;
+    byte pad0c[0x3e90 - 12];
+    float source[203][4];
+    LayoutTransform transforms[203];
+};
+struct LayoutOwner
+{
+    byte pad[0x18];
+    LayoutState* state;
+};
+}
+extern "C" __m128 g_LayoutMask_163FEA5E0;
+
+// @decomp va=0x1402f1d90 size=60 symbol=PushLayoutBasis status=cleaned
+extern "C" DECOMP_NOINLINE void PushLayoutBasis(LayoutOwner* owner)
+{
+    auto state = owner->state;
+    size_t index = state->index++;
+    auto& target = state->transforms[index];
+    _mm_storeu_ps(target.basis, _mm_and_ps(_mm_loadu_ps(state->source[index]), g_LayoutMask_163FEA5E0));
+    _mm_storeu_ps(target.translation, _mm_setzero_ps());
+}

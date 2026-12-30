@@ -343,3 +343,35 @@ extern "C" DECOMP_NOINLINE void StartMediaCapture_1402C0180(const char* file, un
     }
 }
 } // namespace src_u6
+
+extern "C" void EncodeSnapshotFloat_140338D70(const void*, float, void*);
+
+struct NetField;
+struct NetWriter
+{
+    u32* words;
+    int capacity;
+    u32 position;
+};
+struct EncodeStats
+{
+    int isZero;
+    int bits;
+};
+
+// @decomp va=0x140338e10 symbol=Encode_140338E10 status=cleaned name=EncodeFloat subsys=network
+extern "C" DECOMP_NOINLINE void Encode_140338E10(void*, const void* data, NetField* field, NetWriter* writer, int, EncodeStats* stats)
+{
+    const float* value = static_cast<const float*>(data);
+    stats->isZero = *value == 0.0f;
+    EncodeSnapshotFloat_140338D70(field, *value, writer);
+}
+
+// @decomp va=0x140338e40 symbol=Encode_140338E40 status=cleaned name=EncodeRawFloat subsys=network
+extern "C" DECOMP_NOINLINE void Encode_140338E40(void*, const void* data, NetField*, NetWriter* writer, int, EncodeStats* stats)
+{
+    const float* value = static_cast<const float*>(data);
+    writer->words[writer->position] = *static_cast<const u32*>(data);
+    ++writer->position;
+    stats->isZero = *value == 0.0f;
+}

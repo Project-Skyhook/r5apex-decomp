@@ -159,3 +159,14 @@ extern "C" DECOMP_NOINLINE void SetMatchDamage_140DDDCA0(Player* player, int dam
     player->m_matchMetrics.damage = damage;
     player->m_matchMetrics.damageTaken = damageTaken;
 }
+
+// @decomp va=0x140dddc30 size=41 symbol=SetMatchHistory_140DDDC30 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetMatchHistory_140DDDC30(Player* player, int matches, int wins, int friends, int jumpmaster, int jumpmasterWins)
+{
+    MatchMetrics& stats = player->m_matchMetrics;
+    stats.matches = matches;
+    stats.wins = wins;
+    stats.winsWithFriends = friends;
+    stats.timesJumpmaster = jumpmaster;
+    stats.winsAsJumpmaster = jumpmasterWins;
+}

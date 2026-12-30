@@ -1629,3 +1629,29 @@ extern "C" DECOMP_NOINLINE void UpdateActiveWeaponShortName_1409710D0(Text* self
     UpdateName<1>(self);
 }
 } // namespace src_m11
+
+
+namespace
+{
+struct ViewEffectsState
+{
+    byte pad[0x3f0];
+    u64 shakeState;
+};
+
+extern "C" void PurgeEntityVector_140770BC0(ViewEffectsState*);
+extern "C" u64 g_ShakeState_1422E3670;
+}
+
+// @decomp va=0x14076f9d0 symbol=ViewEffects_Clear_14076F9D0 status=cleaned name=CViewEffects::Clear subsys=client_entities
+extern "C" DECOMP_NOINLINE void ViewEffects_Clear_14076F9D0(ViewEffectsState* effects)
+{
+    effects->shakeState = 0;
+    PurgeEntityVector_140770BC0(effects);
+}
+
+// @decomp va=0x14076f9e0 symbol=ViewEffects_ClearShake_14076F9E0 status=cleaned name=CViewEffects::ClearShake subsys=client_entities
+extern "C" DECOMP_NOINLINE void ViewEffects_ClearShake_14076F9E0()
+{
+    g_ShakeState_1422E3670 = 0;
+}

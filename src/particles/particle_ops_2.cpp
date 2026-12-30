@@ -1594,6 +1594,7 @@ extern "C"
     extern EntInfo_48 g_EntList_14241F1A8[];
     s32 sub_140b62790(u8* self, const char* name);
     void sub_140c18ea0(void* ent, const char* name, s32 idx, u32* out);
+    bool GetGlobalNetInt_140C19070(const char* name, int id, int* out);
     void sub_140c19110(const char* name, s32 idx, f32* out);
     void sub_140c18f50(void* ent, const char* name, s32 idx, f32* out);
 }
@@ -1633,7 +1634,7 @@ extern "C" DECOMP_NOINLINE u32 AnimParam_GetInt_140B62A40(u8* self, const char* 
     if (ResolveHandleCheck(h))
         sub_140c18ea0(ResolveHandleCheck(h), name, idx, &val);
     else
-        sub_140c19110(name, idx, reinterpret_cast<f32*>(&val));
+        GetGlobalNetInt_140C19070(name, idx, reinterpret_cast<int*>(&val));
     return val;
 }
 

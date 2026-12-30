@@ -1257,7 +1257,7 @@ extern "C" void*             sq_getinstance_141056980(void* vm, SQObject* obj, v
 extern "C" u16               DamageSource_InvalidId_140c73030();
 extern "C" void              Warning_1408ddb70(const char* fmt, ...);
 extern "C" float             Atan2Vec_1402fe780(const __m128* v);
-extern "C" void              Coll_GetMatrix_140b72d70(void* coll, const Vec3* local, Vec3* out);
+extern "C" void              Coll_GetMatrix_140B37FC0(void* coll, const Vec3* local, Vec3* out);
 extern "C" bool              SQDbgServer_BlockingSend_140b25200(void* self, const char* buf, s32 len);
 extern "C" void*             CopyMem_14119e100(void* dst, const void* src, size_t n);
 extern "C" void              CBaseAnimating__LockStudioHdr(void* self);
@@ -1355,7 +1355,7 @@ extern "C" DECOMP_NOINLINE void Coll_RandomPointInBox_140B73890(u8* coll, const 
     local.x = mins->x + (maxs->x - mins->x) * rx;
     local.y = mins->y + (maxs->y - mins->y) * ry;
     local.z = mins->z + (maxs->z - mins->z) * rz;
-    reinterpret_cast<void (*)(void*, const Vec3*, Vec3*)>(Coll_GetMatrix_140b72d70)(coll, &local, out);
+    reinterpret_cast<void (*)(void*, const Vec3*, Vec3*)>(Coll_GetMatrix_140B37FC0)(coll, &local, out);
 }
 
 // @decomp va=0x140b25130 symbol=SQDbgServer_SendString_140B25130 status=cleaned name=sub_140b25130 subsys=particles

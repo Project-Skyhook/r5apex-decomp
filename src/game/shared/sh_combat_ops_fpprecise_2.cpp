@@ -444,7 +444,7 @@ extern "C"
     void* ClientOwnerGetSub_140678300(void*, void*);
     void Sub_1407E2F10(void*, int32_t, int32_t);
     void Sub_1407E3280(void*);
-    void Sub_14061A4D0(void*);
+    void TeamCheck_Update_140629B70(void*);
     int32_t Sub_140A57DC0(void*, int32_t);
     int32_t Sub_140A582A0(void*, int32_t);
     bool Sub_140A35C70(void*, int32_t);
@@ -661,7 +661,7 @@ extern "C" DECOMP_NOINLINE void ClientWeapon_ResetOwnerSub_140A39620(ClientWeapo
         return;
     Sub_1407E2F10(sub, 0, 0);
     Sub_1407E3280(sub);
-    Sub_14061A4D0(sub);
+    TeamCheck_Update_140629B70(sub);
 }
 
 // @decomp va=0x140a13f70 symbol=Client_GetActiveHandleEnt_140A13F70 status=cleaned name=sub_140a13f70 subsys=weapons_and_combat

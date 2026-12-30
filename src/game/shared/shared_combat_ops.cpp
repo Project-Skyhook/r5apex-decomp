@@ -1486,35 +1486,35 @@ extern "C" void SetCPPos_aaee10(void* pSys, s32 cp, void* pVec);
 extern "C" void SubCall_5eecd0(u8* sub);
 extern "C" void SubCall_5eed60(void* sub);
 extern "C" void SubCall_5eede0(void* sub);
-extern "C" void Tail00_140a447b0(void* a1, s32 a2, s32 a3);
-extern "C" void Tail01_140a50490(void* a1, void* a2, bool a3, bool a4);
-extern "C" void Tail10_140a504a0(void* a1, void* a2, bool a3, bool a4);
-extern "C" void Tail11_140a50480(void* a1, void* a2, bool a3, bool a4);
-extern "C" void TailArg2B_140a43e30(void* a1, bool a2);
-extern "C" void TailArg2_140a04f50(void* a1, s32 a2);
-extern "C" void TailArg2_140a43e20(void* a1, s32 a2);
-extern "C" void TailArg2_140faef60(void* a1, s32 a2);
-extern "C" void TailArg2_140fc8db0(void* a1, s32 a2);
-extern "C" void TailArg2_14103c900(void* a1, s32 a2);
-extern "C" void TailArg3B_140a52c70(void* a1, void* a2, bool a3);
-extern "C" void TailArg3B_140a52c80(void* a1, void* a2, bool a3);
-extern "C" void TailDeref_140a87020(void* a1, void* a2);
-extern "C" void TailF2_141020640(void* a1, f32 a2, f32 a3);
-extern "C" void TailOr_1409cbd80(u8* self);
-extern "C" void TailOr_1409cea90(u8* self);
-extern "C" void TailTarget_140a00400(void* a1, void* a2, void* a3, void* a4);
-extern "C" void TailTarget_140a04b00(void* a1, void* a2, void* a3, void* a4);
-extern "C" void TailTarget_140a393c0(void* a1, void* a2, void* a3, void* a4);
-extern "C" void TailTarget_140a4d740(void* a1, void* a2, void* a3, void* a4);
-extern "C" void TailTarget_140a5a9e0(void* a1, void* a2, void* a3, void* a4);
-extern "C" void TailTarget_140a872a0(void* a1, void* a2, void* a3, void* a4);
-extern "C" void TailTarget_140ffbd70(void* a1, void* a2, void* a3, void* a4);
-extern "C" void TailTarget_141017c70(void* a1, void* a2, void* a3, void* a4);
-extern "C" void TailTarget_1410204a0(void* a1, void* a2, void* a3, void* a4);
-extern "C" void ThunkTarget_1409e7180(u8* self, void* a2, void* a3, void* a4);
-extern "C" void ThunkTarget_1409ee1f0(u8* self, void* a2, void* a3, void* a4);
-extern "C" void ThunkTarget_140fb1a80(u8* self, void* a2, void* a3, void* a4);
-extern "C" void ThunkTarget_140feb430(u8* self, void* a2, void* a3, void* a4);
+extern "C" void Tail00_140A44520(void* a1, s32 a2, s32 a3);
+extern "C" void Tail01_140A502B0(void* a1, void* a2, bool a3, bool a4);
+extern "C" void Tail10_140A502B0(void* a1, void* a2, bool a3, bool a4);
+extern "C" void Tail11_140A502B0(void* a1, void* a2, bool a3, bool a4);
+extern "C" void TailArg2B_140A43B60(void* a1, bool a2);
+extern "C" void TailArg2_140A04D40(void* a1, s32 a2);
+extern "C" void TailArg2_140A43B60(void* a1, s32 a2);
+extern "C" void TailArg2_140BCF0E0(void* a1, s32 a2);
+extern "C" void TailArg2_140FC8890(void* a1, s32 a2);
+extern "C" void TailArg2_14103CE20(void* a1, s32 a2);
+extern "C" void TailArg3B_140A52720(void* a1, void* a2, bool a3);
+extern "C" void TailArg3B_140A52720(void* a1, void* a2, bool a3);
+extern "C" void TailDeref_140A81410(void* a1, void* a2);
+extern "C" void TailF2_141019540(void* a1, f32 a2, f32 a3);
+extern "C" void TailOr_1409CBDA0(u8* self);
+extern "C" void TailOr_1409CEAB0(u8* self);
+extern "C" void TailTarget_140A00110(void* a1, void* a2, void* a3, void* a4);
+extern "C" void TailTarget_1405F8AC0(void* a1, void* a2, void* a3, void* a4);
+extern "C" void TailTarget_140A39320(void* a1, void* a2, void* a3, void* a4);
+extern "C" void TailTarget_140A4D620(void* a1, void* a2, void* a3, void* a4);
+extern "C" void TailTarget_140A5A6A0(void* a1, void* a2, void* a3, void* a4);
+extern "C" void TailTarget_140A85290(void* a1, void* a2, void* a3, void* a4);
+extern "C" void TailTarget_140FFBD80(void* a1, void* a2, void* a3, void* a4);
+extern "C" void TailTarget_140B4D550(void* a1, void* a2, void* a3, void* a4);
+extern "C" void TailTarget_140CD82E0(void* a1, void* a2, void* a3, void* a4);
+extern "C" void ThunkTarget_1406207F0(u8* self, void* a2, void* a3, void* a4);
+extern "C" void ThunkTarget_1407EFF80(u8* self, void* a2, void* a3, void* a4);
+extern "C" void ThunkTarget_140B73520(u8* self, void* a2, void* a3, void* a4);
+extern "C" void ThunkTarget_141020D30(u8* self, void* a2, void* a3, void* a4);
 extern "C" void* g_pViewport_a6cdb0;
 extern "C" void*** g_pMdlInfo_a3d4e0;
 struct GlobalObj_a242f0 { void** vtbl; };
@@ -1524,7 +1524,7 @@ extern "C" DECOMP_NOINLINE void CombatSmall_1409cbd80(u8* self)
 {
     *(u32*)(self + 0x98) |= 0x20000u;
     *(u32*)(self + 0x58) |= 0x40000u;
-    TailOr_1409cbd80(self);
+    TailOr_1409CBDA0(self);
 }
 
 // @decomp va=0x1409cea90 symbol=CombatSmall_1409cea90 status=cleaned name=C_WallrunCurve::vfunc_24 subsys=weapons_and_combat
@@ -1532,7 +1532,7 @@ extern "C" DECOMP_NOINLINE void CombatSmall_1409cea90(u8* self)
 {
     *(u32*)(self + 0x98) |= 0x20000u;
     *(u32*)(self + 0x58) |= 0x40000u;
-    TailOr_1409cea90(self);
+    TailOr_1409CEAB0(self);
 }
 
 // @decomp va=0x1409cfa10 symbol=CombatSmall_1409cfa10 status=cleaned name=sub_1409cfa10 subsys=weapons_and_combat
@@ -1550,13 +1550,13 @@ extern "C" DECOMP_NOINLINE s32 CombatSmall_1409e5660(u8* self) { if (!self[0x249
 // @decomp va=0x1409e7180 symbol=CombatSmall_1409e7180 status=cleaned name=C_FakeProjectileTrail::vfunc_2 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_1409e7180(u8* self, void* a2, void* a3, void* a4)
 {
-    ThunkTarget_1409e7180(self - 0x20, a2, a3, a4);
+    ThunkTarget_1406207F0(self - 0x20, a2, a3, a4);
 }
 
 // @decomp va=0x1409ee1f0 symbol=CombatSmall_1409ee1f0 status=cleaned name=C_ScriptTraceVolume::vfunc_80 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_1409ee1f0(u8* self, void* a2, void* a3, void* a4)
 {
-    ThunkTarget_1409ee1f0(self + 0x458, a2, a3, a4);
+    ThunkTarget_1407EFF80(self + 0x458, a2, a3, a4);
 }
 
 // @decomp va=0x1409f9ca0 symbol=CombatSmall_1409f9ca0 status=cleaned name=C_Turret::vfunc_4 subsys=weapons_and_combat
@@ -1565,19 +1565,19 @@ extern "C" DECOMP_NOINLINE bool CombatSmall_1409f9ca0(void* self) { return BaseC
 // @decomp va=0x140a00400 symbol=CombatSmall_140a00400 status=cleaned name=sub_140a00400 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a00400(void* a1, void* a2, void* a3, void* a4)
 {
-    TailTarget_140a00400(a1, a2, a3, a4);
+    TailTarget_140A00110(a1, a2, a3, a4);
 }
 
 // @decomp va=0x140a04b00 symbol=CombatSmall_140a04b00 status=cleaned name=C_Missile::vfunc_94 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a04b00(void* a1, void* a2, void* a3, void* a4)
 {
-    TailTarget_140a04b00(a1, a2, a3, a4);
+    TailTarget_1405F8AC0(a1, a2, a3, a4);
 }
 
 // @decomp va=0x140a04f50 symbol=CombatSmall_140a04f50 status=cleaned name=sub_140a04f50 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a04f50(void* a1)
 {
-    TailArg2_140a04f50(a1, 0);
+    TailArg2_140A04D40(a1, 0);
 }
 
 // @decomp va=0x140a0eb40 symbol=CombatSmall_140a0eb40 status=cleaned name=sub_140a0eb40 subsys=weapons_and_combat
@@ -1589,19 +1589,19 @@ extern "C" DECOMP_NOINLINE void CombatSmall_140a24600(void* self, s32 key) { if 
 // @decomp va=0x140a393c0 symbol=CombatSmall_140a393c0 status=cleaned name=sub_140a393c0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a393c0(void* a1, void* a2, void* a3, void* a4)
 {
-    TailTarget_140a393c0(a1, a2, a3, a4);
+    TailTarget_140A39320(a1, a2, a3, a4);
 }
 
 // @decomp va=0x140a43e20 symbol=CombatSmall_140a43e20 status=cleaned name=sub_140a43e20 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a43e20(void* a1)
 {
-    TailArg2_140a43e20(a1, 0);
+    TailArg2_140A43B60(a1, 0);
 }
 
 // @decomp va=0x140a43e30 symbol=CombatSmall_140a43e30 status=cleaned name=sub_140a43e30 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a43e30(void* a1)
 {
-    TailArg2B_140a43e30(a1, true);
+    TailArg2B_140A43B60(a1, true);
 }
 
 // @decomp va=0x140a43e40 symbol=CombatSmall_140a43e40 status=cleaned name=sub_140a43e40 subsys=weapons_and_combat
@@ -1610,13 +1610,13 @@ extern "C" DECOMP_NOINLINE bool CombatSmall_140a43e40(u8* self) { if (*(s32*)(se
 // @decomp va=0x140a447b0 symbol=CombatSmall_140a447b0 status=cleaned name=sub_140a447b0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a447b0(void* a1)
 {
-    Tail00_140a447b0(a1, 0, 0);
+    Tail00_140A44520(a1, 0, 0);
 }
 
 // @decomp va=0x140a4d740 symbol=CombatSmall_140a4d740 status=cleaned name=sub_140a4d740 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a4d740(void* a1, void* a2, void* a3, void* a4)
 {
-    TailTarget_140a4d740(a1, a2, a3, a4);
+    TailTarget_140A4D620(a1, a2, a3, a4);
 }
 
 // @decomp va=0x140a501c0 symbol=CombatSmall_140a501c0 status=cleaned name=sub_140a501c0 subsys=weapons_and_combat
@@ -1625,19 +1625,19 @@ extern "C" DECOMP_NOINLINE s32 CombatSmall_140a501c0(u8* self) { s32 v = *(s32*)
 // @decomp va=0x140a50480 symbol=CombatSmall_140a50480 status=cleaned name=sub_140a50480 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a50480(void* a1, void* a2)
 {
-    Tail11_140a50480(a1, a2, true, true);
+    Tail11_140A502B0(a1, a2, true, true);
 }
 
 // @decomp va=0x140a50490 symbol=CombatSmall_140a50490 status=cleaned name=sub_140a50490 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a50490(void* a1, void* a2)
 {
-    Tail01_140a50490(a1, a2, false, true);
+    Tail01_140A502B0(a1, a2, false, true);
 }
 
 // @decomp va=0x140a504a0 symbol=CombatSmall_140a504a0 status=cleaned name=sub_140a504a0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a504a0(void* a1, void* a2)
 {
-    Tail10_140a504a0(a1, a2, true, false);
+    Tail10_140A502B0(a1, a2, true, false);
 }
 
 // @decomp va=0x140a504f0 symbol=CombatSmall_140a504f0 status=cleaned name=sub_140a504f0 subsys=weapons_and_combat
@@ -1652,13 +1652,13 @@ extern "C" DECOMP_NOINLINE u8* CombatSmall_140a50e30(u8* self) { u8* p = *(u8**)
 // @decomp va=0x140a52c70 symbol=CombatSmall_140a52c70 status=cleaned name=sub_140a52c70 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a52c70(void* a1, void* a2)
 {
-    TailArg3B_140a52c70(a1, a2, true);
+    TailArg3B_140A52720(a1, a2, true);
 }
 
 // @decomp va=0x140a52c80 symbol=CombatSmall_140a52c80 status=cleaned name=sub_140a52c80 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a52c80(void* a1, void* a2)
 {
-    TailArg3B_140a52c80(a1, a2, false);
+    TailArg3B_140A52720(a1, a2, false);
 }
 
 // @decomp va=0x140a5a680 symbol=CombatSmall_140a5a680 status=cleaned name=sub_140a5a680 subsys=weapons_and_combat
@@ -1667,7 +1667,7 @@ extern "C" DECOMP_NOINLINE void CombatSmall_140a5a680(u8* self) { if (*(f32*)(se
 // @decomp va=0x140a5a9e0 symbol=CombatSmall_140a5a9e0 status=cleaned name=sub_140a5a9e0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a5a9e0(void* a1, void* a2, void* a3, void* a4)
 {
-    TailTarget_140a5a9e0(a1, a2, a3, a4);
+    TailTarget_140A5A6A0(a1, a2, a3, a4);
 }
 
 // @decomp va=0x140a5ae40 symbol=CombatSmall_140a5ae40 status=cleaned name=sub_140a5ae40 subsys=weapons_and_combat
@@ -1691,13 +1691,13 @@ extern "C" DECOMP_NOINLINE void CombatSmall_140a85220(u8* self) { PhysCall_a9ed2
 // @decomp va=0x140a87020 symbol=CombatSmall_140a87020 status=cleaned name=sub_140a87020 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a87020(void** self, void* a2)
 {
-    TailDeref_140a87020(*self, a2);
+    TailDeref_140A81410(*self, a2);
 }
 
 // @decomp va=0x140a872a0 symbol=CombatSmall_140a872a0 status=cleaned name=sub_140a872a0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a872a0(void* a1, void* a2, void* a3, void* a4)
 {
-    TailTarget_140a872a0(a1, a2, a3, a4);
+    TailTarget_140A85290(a1, a2, a3, a4);
 }
 
 // @decomp va=0x140aa8ad0 symbol=CombatSmall_140aa8ad0 status=cleaned name=shared_vfunc_aa8ad0 subsys=weapons_and_combat
@@ -1784,13 +1784,13 @@ extern "C" DECOMP_NOINLINE void* CombatSmall_140fab670(void* self, void* out) { 
 // @decomp va=0x140faef60 symbol=CombatSmall_140faef60 status=cleaned name=sub_140faef60 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140faef60(void* a1)
 {
-    TailArg2_140faef60(a1, 0);
+    TailArg2_140BCF0E0(a1, 0);
 }
 
 // @decomp va=0x140fb1a80 symbol=CombatSmall_140fb1a80 status=cleaned name=CScriptTraceVolume::vfunc_15 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140fb1a80(u8* self, void* a2, void* a3, void* a4)
 {
-    ThunkTarget_140fb1a80(self + 0x328, a2, a3, a4);
+    ThunkTarget_140B73520(self + 0x328, a2, a3, a4);
 }
 
 // @decomp va=0x140fb3580 symbol=CombatSmall_140fb3580 status=cleaned name=sub_140fb3580 subsys=weapons_and_combat
@@ -1799,7 +1799,7 @@ extern "C" DECOMP_NOINLINE u8** CombatSmall_140fb3580(u8** self, u8** out, u8* e
 // @decomp va=0x140fc8db0 symbol=CombatSmall_140fc8db0 status=cleaned name=sub_140fc8db0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140fc8db0(void* a1)
 {
-    TailArg2_140fc8db0(a1, 0);
+    TailArg2_140FC8890(a1, 0);
 }
 
 // @decomp va=0x140fe01d0 symbol=CombatSmall_140fe01d0 status=cleaned name=CUtlVectorDataOps::vfunc_2 subsys=weapons_and_combat
@@ -1811,31 +1811,31 @@ extern "C" DECOMP_NOINLINE void CombatSmall_140fe01e0(void* self, u8** pp) { *(u
 // @decomp va=0x140feb430 symbol=CombatSmall_140feb430 status=cleaned name=CWeaponXList::vfunc_7 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140feb430(u8* self, void* a2, void* a3, void* a4)
 {
-    ThunkTarget_140feb430(self + 0x18, a2, a3, a4);
+    ThunkTarget_141020D30(self + 0x18, a2, a3, a4);
 }
 
 // @decomp va=0x140ffbd70 symbol=CombatSmall_140ffbd70 status=cleaned name=CWeaponX::vfunc_23 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140ffbd70(void* a1, void* a2, void* a3, void* a4)
 {
-    TailTarget_140ffbd70(a1, a2, a3, a4);
+    TailTarget_140FFBD80(a1, a2, a3, a4);
 }
 
 // @decomp va=0x141017c70 symbol=CombatSmall_141017c70 status=cleaned name=CWeaponX::vfunc_300 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_141017c70(void* a1, void* a2, void* a3, void* a4)
 {
-    TailTarget_141017c70(a1, a2, a3, a4);
+    TailTarget_140B4D550(a1, a2, a3, a4);
 }
 
 // @decomp va=0x1410204a0 symbol=CombatSmall_1410204a0 status=cleaned name=sub_1410204a0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_1410204a0(void* a1, void* a2, void* a3, void* a4)
 {
-    TailTarget_1410204a0(a1, a2, a3, a4);
+    TailTarget_140CD82E0(a1, a2, a3, a4);
 }
 
 // @decomp va=0x141020640 symbol=CombatSmall_141020640 status=cleaned name=sub_141020640 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_141020640(void* a1, f32 a2)
 {
-    TailF2_141020640(a1, a2, a2);
+    TailF2_141019540(a1, a2, a2);
 }
 
 // @decomp va=0x14102e060 symbol=CombatSmall_14102e060 status=cleaned name=sub_14102e060 subsys=weapons_and_combat
@@ -1847,7 +1847,7 @@ extern "C" DECOMP_NOINLINE void* CombatSmall_141032090(void* self, u8* a2, void*
 // @decomp va=0x14103c900 symbol=CombatSmall_14103c900 status=cleaned name=sub_14103c900 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_14103c900(void* a1)
 {
-    TailArg2_14103c900(a1, 3);
+    TailArg2_14103CE20(a1, 3);
 }
 
 // ============================================================================

@@ -3,7 +3,7 @@
 Read-only relocation audit for masked direct calls (E8), tail jumps (E9),
 and full NUL-terminated .rdata string literals.
 
-Resolves unambiguous C symbols against live @decomp definitions in src/,
+Resolves unambiguous C symbols against live definitions or catalogued address suffixes,
 compares against the original PE destination in r5apex.exe, and compares
 full NUL-terminated string literals against r5apex.exe .rdata — reporting
 discrepancies completely separately from exact-byte verification so
@@ -24,6 +24,7 @@ import concurrent.futures
 import hashlib
 import json
 import os
+import re
 import struct
 import sys
 import time
@@ -387,12 +388,16 @@ def main() -> None:
                         if op_byte in (0xE8, 0xE9) or conditional:
                             # Strip exact +0x0 if present; skip non-zero addends
                             clean_sym = tname[:-4] if tname.endswith("+0x0") else tname
-                            if "+" not in clean_sym and clean_sym in unambiguous_sym_to_va:
+                            defined_va = unambiguous_sym_to_va.get(clean_sym)
+                            if clean_sym not in all_sym_to_vas and "_" in clean_sym:
+                                suffix = re.search(r"_(?:0x)?(1[0-9a-fA-F]{8})$", clean_sym)
+                                if suffix and int(suffix[1], 16) in func_by_va:
+                                    defined_va = int(suffix[1], 16)
+                            if "+" not in clean_sym and defined_va is not None:
                                 checked_calls_jmps += 1
                                 checked_conditional += int(conditional)
                                 disp = struct.unpack_from("<i", target_bytes, ro)[0]
                                 pe_dst_va = (va + ro + 4 + disp) & 0xFFFFFFFFFFFFFFFF
-                                defined_va = unambiguous_sym_to_va[clean_sym]
                                 if defined_va != pe_dst_va:
                                     pe_dst_meta = func_by_va.get(pe_dst_va)
                                     pe_dst_live = va_to_syms.get(pe_dst_va, [])

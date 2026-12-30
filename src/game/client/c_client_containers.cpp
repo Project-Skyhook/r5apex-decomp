@@ -379,7 +379,7 @@ extern "C" int g_tn_gf_1406B63C0, g_tn_if_1406B63C0;
 extern "C" int g_tn_gf_14070E6D0, g_tn_if_14070E6D0;
 extern "C" TailVector<8> g_ptrvec_140698AE0;
 extern "C" ScriptBinding::SQTypeTag g_entClass_1406AEE40;
-extern "C" void ApplyNamed_1406AEE40(void*, void*, float, float, const char*);
+extern "C" void SyncPropAnimCycle_1407CDFA0(void*, void*, float, float, const char*);
 
 } // namespace ClientContainerClones
 namespace ClientContainerClones
@@ -449,7 +449,7 @@ extern "C" DECOMP_NOINLINE int SQ_ApplyNamed_1406AEE40(ScriptBinding::VM* vm)
     float first = args[2].type == 0x05000004 ? args[2].number : float(args[2].integer);
     ScriptBinding::Value arg = args[1];
     void* entity = ScriptBinding::CastType(arg.tagLane, &arg, &g_entClass_1406AEE40);
-    ApplyNamed_1406AEE40(receiver, entity, first, second, name);
+    SyncPropAnimCycle_1407CDFA0(receiver, entity, first, second, name);
     return ScriptBinding::Finish(vm, 0);
 }
 } // namespace ClientContainerClones

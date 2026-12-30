@@ -353,24 +353,24 @@ extern "C" uint8 g_ptr_1403454e0[16];
 extern "C" uint8 g_val_140313db0;
 extern "C" uint8 g_val_140315260;
 extern "C" uint8 g_val_1403159b0;
-extern "C" void fn_tgt_1402c6cf0();
-extern "C" void fn_tgt_1402c8f20();
-extern "C" void fn_tgt_1402c91a0();
+extern "C" void fn_tgt_1404A4F10();
+extern "C" void fn_tgt_1402C91B0();
+extern "C" void fn_tgt_1402C39B0();
 extern "C" void fn_tgt_1402da09c(uint8*);
 extern "C" void fn_tgt_1402da0a8(uint8*);
 extern "C" void fn_tgt_1402da0b4(uint8*);
-extern "C" void fn_tgt_1402fe300();
-extern "C" void fn_tgt_14030c190();
-extern "C" void fn_tgt_140314310();
-extern "C" void fn_tgt_140314cd0();
-extern "C" void fn_tgt_140315030();
+extern "C" void fn_tgt_1402FDA10();
+extern "C" void fn_tgt_140312A90();
+extern "C" void fn_tgt_14020D5C0();
+extern "C" void fn_tgt_14025E1E0();
+extern "C" void fn_tgt_140466C70();
 extern "C" void fn_tgt_140316a98(uint8*);
-extern "C" void fn_tgt_14031dbe0();
-extern "C" void fn_tgt_140326600();
-extern "C" void fn_tgt_140331560();
-extern "C" void fn_tgt_140353800();
-extern "C" void fn_tgt_140353810();
-extern "C" void fn_tgt_140353820();
+extern "C" void fn_tgt_14031D8E0();
+extern "C" void fn_tgt_140326300();
+extern "C" void fn_tgt_1403311E0();
+extern "C" void fn_tgt_140353320();
+extern "C" void fn_tgt_140353430();
+extern "C" void fn_tgt_140353700();
 
 // @decomp va=0x1402bab30 symbol=CLC_AntiCheat__vfunc_8_1402bab30 status=cleaned name=CLC_AntiCheat::GetType subsys=network
 extern "C" DECOMP_NOINLINE uint32 CLC_AntiCheat__vfunc_8_1402bab30() { return 0x3Fu; }
@@ -399,11 +399,11 @@ extern "C" DECOMP_NOINLINE uint32 vgui__TileViewPanelEx__vfunc_240_1402c3810(con
 // @decomp va=0x1402c58d0 symbol=CRenderTextureEditor__vfunc_308_1402c58d0 status=cleaned name=CRenderTextureEditor::vfunc_308 subsys=network
 extern "C" DECOMP_NOINLINE uint32 CRenderTextureEditor__vfunc_308_1402c58d0(const uint8* self) { return *reinterpret_cast<const uint32*>(self + 0x3B4); }
 // @decomp va=0x1402c6cf0 symbol=CRenderTextureEditor__vfunc_266_1402c6cf0 status=cleaned name=CRenderTextureEditor::vfunc_266 subsys=network
-extern "C" DECOMP_NOINLINE void CRenderTextureEditor__vfunc_266_1402c6cf0() { fn_tgt_1402c6cf0(); }
+extern "C" DECOMP_NOINLINE void CRenderTextureEditor__vfunc_266_1402c6cf0() { fn_tgt_1404A4F10(); }
 // @decomp va=0x1402c8f20 symbol=CRenderTexturesListViewPanel__vfunc_111_1402c8f20 status=cleaned name=CRenderTexturesListViewPanel::vfunc_111 subsys=network
-extern "C" DECOMP_NOINLINE void CRenderTexturesListViewPanel__vfunc_111_1402c8f20() { fn_tgt_1402c8f20(); }
+extern "C" DECOMP_NOINLINE void CRenderTexturesListViewPanel__vfunc_111_1402c8f20() { fn_tgt_1402C91B0(); }
 // @decomp va=0x1402c91a0 symbol=CRenderTexturesListViewPanel__vfunc_139_1402c91a0 status=cleaned name=CRenderTexturesListViewPanel::vfunc_139 subsys=network
-extern "C" DECOMP_NOINLINE void CRenderTexturesListViewPanel__vfunc_139_1402c91a0() { fn_tgt_1402c91a0(); }
+extern "C" DECOMP_NOINLINE void CRenderTexturesListViewPanel__vfunc_139_1402c91a0() { fn_tgt_1402C39B0(); }
 // @decomp va=0x1402d0610 symbol=shared_vfunc_2d0610_1402d0610 status=cleaned name=shared_vfunc_2d0610 subsys=network
 extern "C" DECOMP_NOINLINE uint32 shared_vfunc_2d0610_1402d0610() { return 0x3u; }
 // @decomp va=0x1402d0640 symbol=NET_StringCmd__vfunc_12_1402d0640 status=cleaned name=NET_StringCmd::GetSize subsys=network
@@ -495,7 +495,7 @@ extern "C" DECOMP_NOINLINE uint32 Concurrency__details__VirtualProcessorRoot__vf
 // @decomp va=0x1402d65d0 symbol=CClientState__vfunc_4_1402d65d0 status=cleaned name=CClientState::vfunc_4 subsys=network
 extern "C" DECOMP_NOINLINE void CClientState__vfunc_4_1402d65d0(uint8* self, uint32 v) { *reinterpret_cast<uint32*>(self + 0xAC) = v; }
 // @decomp va=0x1402fe300 symbol=sub_1402fe300_1402fe300 status=cleaned name=sub_1402fe300 subsys=network
-extern "C" DECOMP_NOINLINE void sub_1402fe300_1402fe300() { fn_tgt_1402fe300(); }
+extern "C" DECOMP_NOINLINE void sub_1402fe300_1402fe300() { fn_tgt_1402FDA10(); }
 // @decomp va=0x1403025f0 symbol=CLC_DurangoVoiceData__vfunc_12_1403025f0 status=cleaned name=CLC_DurangoVoiceData::GetSize subsys=network
 extern "C" DECOMP_NOINLINE uint32 CLC_DurangoVoiceData__vfunc_12_1403025f0() { return 0x98u; }
 // @decomp va=0x140302660 symbol=CLC_FileCRCCheck__vfunc_8_140302660 status=cleaned name=CLC_FileCRCCheck::GetType subsys=network
@@ -513,7 +513,7 @@ extern "C" DECOMP_NOINLINE uint32 CLC_GamepadMsg__vfunc_8_140302850() { return 0
 // @decomp va=0x1403087f0 symbol=CClient__vfunc_7_1403087f0 status=cleaned name=CClient::vfunc_7 subsys=network
 extern "C" DECOMP_NOINLINE void CClient__vfunc_7_1403087f0(uint8* self) { *reinterpret_cast<uint8*>(self + 0x5A6) = (uint8)0x1ULL; }
 // @decomp va=0x14030c190 symbol=sub_14030c190_14030c190 status=cleaned name=sub_14030c190 subsys=network
-extern "C" DECOMP_NOINLINE void sub_14030c190_14030c190() { fn_tgt_14030c190(); }
+extern "C" DECOMP_NOINLINE void sub_14030c190_14030c190() { fn_tgt_140312A90(); }
 // @decomp va=0x140313d30 symbol=CVEngineServer__vfunc_0_140313d30 status=cleaned name=CVEngineServer::vfunc_0 subsys=network
 extern "C" DECOMP_NOINLINE uint32 CVEngineServer__vfunc_0_140313d30() { return g_val_140313d30; }
 // @decomp va=0x140313db0 symbol=CVEngineServer__vfunc_3_140313db0 status=cleaned name=CVEngineServer::vfunc_3 subsys=network
@@ -523,13 +523,13 @@ extern "C" DECOMP_NOINLINE uint64 CVEngineServer__vfunc_6_140313dc0() { return g
 // @decomp va=0x140313e60 symbol=CVEngineServer__vfunc_9_140313e60 status=cleaned name=CVEngineServer::vfunc_9 subsys=network
 extern "C" DECOMP_NOINLINE uint32 CVEngineServer__vfunc_9_140313e60() { return g_val_140313e60; }
 // @decomp va=0x140314310 symbol=CVEngineServer__vfunc_25_140314310 status=cleaned name=CVEngineServer::vfunc_25 subsys=network
-extern "C" DECOMP_NOINLINE void CVEngineServer__vfunc_25_140314310() { fn_tgt_140314310(); }
+extern "C" DECOMP_NOINLINE void CVEngineServer__vfunc_25_140314310() { fn_tgt_14020D5C0(); }
 // @decomp va=0x140314cd0 symbol=CVEngineServer__vfunc_42_140314cd0 status=cleaned name=CVEngineServer::vfunc_42 subsys=network
-extern "C" DECOMP_NOINLINE void CVEngineServer__vfunc_42_140314cd0() { fn_tgt_140314cd0(); }
+extern "C" DECOMP_NOINLINE void CVEngineServer__vfunc_42_140314cd0() { fn_tgt_14025E1E0(); }
 // @decomp va=0x140314d20 symbol=CVEngineServer__vfunc_44_140314d20 status=cleaned name=CVEngineServer::vfunc_44 subsys=network
 extern "C" DECOMP_NOINLINE uint32 CVEngineServer__vfunc_44_140314d20() { return g_val_140314d20; }
 // @decomp va=0x140315030 symbol=CVEngineServer__vfunc_64_140315030 status=cleaned name=CVEngineServer::vfunc_64 subsys=network
-extern "C" DECOMP_NOINLINE void CVEngineServer__vfunc_64_140315030() { fn_tgt_140315030(); }
+extern "C" DECOMP_NOINLINE void CVEngineServer__vfunc_64_140315030() { fn_tgt_140466C70(); }
 // @decomp va=0x140315250 symbol=CVEngineServer__vfunc_120_140315250 status=cleaned name=CVEngineServer::vfunc_120 subsys=network
 extern "C" DECOMP_NOINLINE void* CVEngineServer__vfunc_120_140315250() { return g_ptr_140315250; }
 // @decomp va=0x140315260 symbol=CVEngineServer__vfunc_121_140315260 status=cleaned name=CVEngineServer::vfunc_121 subsys=network
@@ -547,11 +547,11 @@ extern "C" DECOMP_NOINLINE void* CVEngineServer__vfunc_172_1403159c0() { return 
 // @decomp va=0x140316310 symbol=CVEngineServer__vfunc_203_140316310 status=cleaned name=CVEngineServer::vfunc_203 subsys=network
 extern "C" DECOMP_NOINLINE void CVEngineServer__vfunc_203_140316310(void* self, uint32 v) { g_set_140316310 = v; }
 // @decomp va=0x14031dbe0 symbol=sub_14031dbe0_14031dbe0 status=cleaned name=sub_14031dbe0 subsys=network
-extern "C" DECOMP_NOINLINE void sub_14031dbe0_14031dbe0() { fn_tgt_14031dbe0(); }
+extern "C" DECOMP_NOINLINE void sub_14031dbe0_14031dbe0() { fn_tgt_14031D8E0(); }
 // @decomp va=0x140326600 symbol=sub_140326600_140326600 status=cleaned name=sub_140326600 subsys=network
-extern "C" DECOMP_NOINLINE void sub_140326600_140326600() { fn_tgt_140326600(); }
+extern "C" DECOMP_NOINLINE void sub_140326600_140326600() { fn_tgt_140326300(); }
 // @decomp va=0x140331560 symbol=sub_140331560_140331560 status=cleaned name=sub_140331560 subsys=network
-extern "C" DECOMP_NOINLINE void sub_140331560_140331560() { fn_tgt_140331560(); }
+extern "C" DECOMP_NOINLINE void sub_140331560_140331560() { fn_tgt_1403311E0(); }
 // @decomp va=0x140342b90 symbol=sub_140342b90_140342b90 status=cleaned name=sub_140342b90 subsys=network
 extern "C" DECOMP_NOINLINE void* sub_140342b90_140342b90() { return g_ptr_140342b90; }
 // @decomp va=0x1403454e0 symbol=sub_1403454e0_1403454e0 status=cleaned name=sub_1403454e0 subsys=network
@@ -569,11 +569,11 @@ extern "C" DECOMP_NOINLINE uint32 shared_vfunc_350ed0_140350ed0() { return 0xCu;
 // @decomp va=0x140350ef0 symbol=SVC_CreateStringTable__vfunc_12_140350ef0 status=cleaned name=SVC_CreateStringTable::GetSize subsys=network
 extern "C" DECOMP_NOINLINE uint32 SVC_CreateStringTable__vfunc_12_140350ef0() { return 0x1B0u; }
 // @decomp va=0x140353800 symbol=CLC_CmdKeyValues__vfunc_5_140353800 status=cleaned name=CLC_CmdKeyValues::WriteToBuffer subsys=network
-extern "C" DECOMP_NOINLINE void CLC_CmdKeyValues__vfunc_5_140353800() { fn_tgt_140353800(); }
+extern "C" DECOMP_NOINLINE void CLC_CmdKeyValues__vfunc_5_140353800() { fn_tgt_140353320(); }
 // @decomp va=0x140353810 symbol=CLC_CmdKeyValues__vfunc_4_140353810 status=cleaned name=CLC_CmdKeyValues::ReadFromBuffer subsys=network
-extern "C" DECOMP_NOINLINE void CLC_CmdKeyValues__vfunc_4_140353810() { fn_tgt_140353810(); }
+extern "C" DECOMP_NOINLINE void CLC_CmdKeyValues__vfunc_4_140353810() { fn_tgt_140353430(); }
 // @decomp va=0x140353820 symbol=CLC_CmdKeyValues__vfunc_11_140353820 status=cleaned name=CLC_CmdKeyValues::ToString subsys=network
-extern "C" DECOMP_NOINLINE void CLC_CmdKeyValues__vfunc_11_140353820() { fn_tgt_140353820(); }
+extern "C" DECOMP_NOINLINE void CLC_CmdKeyValues__vfunc_11_140353820() { fn_tgt_140353700(); }
 
 // ============================================================================
 // Additional Verified Leaf Helpers, Bitfield Accessors & VCall Thunks

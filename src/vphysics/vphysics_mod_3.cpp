@@ -2068,6 +2068,88 @@ extern "C" DECOMP_NOINLINE void ParseConstraint_140593D30(Parser* parser, Constr
             handler->methods->ReadKey(handler, constraint, key, value);
     }
 }
+
+namespace
+{
+struct Friction
+{
+    float minimum, maximum;
+    float timeIn, timeOut, hold;
+};
+}
+
+// @decomp va=0x140595590 symbol=ParseAnimatedFriction_140595590 status=cleaned name=CVPhysicsParse::vfunc_11 subsys=physics
+extern "C" DECOMP_NOINLINE void ParseAnimatedFriction_140595590(Parser* parser, Friction* data, Handler* handler)
+{
+    if (handler)
+        handler->methods->Defaults(handler, data);
+    else
+        memset(data, 0, sizeof(*data));
+    struct TokenBuffer { byte reserved[16]; char key[1024]; } buffer;
+    char value[1024];
+    char (&key)[1024] = buffer.key;
+    *key = 0;
+    while (parser->current)
+    {
+        parser->Read(key, value);
+        if (*key == '}')
+        {
+            NextBlock_140593410(parser);
+            return;
+        }
+        if (!CompareKey((const byte*)"animfrictionmin", (const byte*)key))
+            data->minimum = float(atof(value));
+        else if (!CompareKey((const byte*)"animfrictionmax", (const byte*)key))
+            data->maximum = float(atof(value));
+        else if (!CompareKey((const byte*)"animfrictiontimein", (const byte*)key))
+            data->timeIn = float(atof(value));
+        else if (!CompareKey((const byte*)"animfrictiontimeout", (const byte*)key))
+            data->timeOut = float(atof(value));
+        else if (!CompareKey((const byte*)"animfrictiontimehold", (const byte*)key))
+            data->hold = float(atof(value));
+        else if (handler)
+            handler->methods->ReadKey(handler, data, key, value);
+    }
+}
+
+namespace
+{
+struct Contents
+{
+    int index, contents;
+};
+}
+
+// @decomp va=0x140595250 symbol=ParseContents_140595250 status=cleaned name=CVPhysicsParse::vfunc_10 subsys=physics
+extern "C" DECOMP_NOINLINE void ParseContents_140595250(Parser* parser, Contents* data, Handler* handler)
+{
+    if (handler)
+        handler->methods->Defaults(handler, data);
+    else
+    {
+        data->index = -1;
+        data->contents = 0;
+    }
+    struct TokenBuffer { byte reserved[16]; char key[1024]; } buffer;
+    char value[1024];
+    char (&key)[1024] = buffer.key;
+    *key = 0;
+    while (parser->current)
+    {
+        parser->Read(key, value);
+        if (*key == '}')
+        {
+            NextBlock_140593410(parser);
+            return;
+        }
+        if (!CompareKey((const byte*)"index", (const byte*)key))
+            data->index = atoi(value);
+        else if (!CompareKey((const byte*)"contents", (const byte*)key))
+            data->contents = atoi(value);
+        else if (handler)
+            handler->methods->ReadKey(handler, data, key, value);
+    }
+}
 } // namespace src_m15
 
 // --- Merged from zqsl_expression.cpp ---

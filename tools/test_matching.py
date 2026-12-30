@@ -1,5 +1,6 @@
 """Integration checks for the matching and promotion tools. Run with Python from the repository root."""
 
+import difflib
 import subprocess
 import sys
 import tempfile
@@ -7,6 +8,8 @@ import unittest
 from pathlib import Path
 
 import verify_match as vm
+from find_src_clones import instruction_bag
+from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
@@ -20,6 +23,38 @@ class MatchingTools(unittest.TestCase):
     def tool(self, script, *args):
         cmd = [sys.executable, str(vm.ROOT / "tools" / script), *args, str(self.path)]
         return subprocess.run(cmd, cwd=vm.ROOT, capture_output=True, text=True)
+
+    def test_clone_bound_counts_repeated_instructions(self):
+        bits = {}
+        for left, right in [("aaab", "abbb"), ("abb", "bba"), ("a", "bbb"), ("", "abc")]:
+            bag = instruction_bag(left, bits) & instruction_bag(right, bits)
+            expected = difflib.SequenceMatcher(None, left, right, autojunk=False).quick_ratio()
+            self.assertEqual(2 * bag.bit_count() / (len(left) + len(right)), expected)
+
+    def test_draft_cache_inputs(self):
+        root = self.path.parent
+        self.path.write_text('#include "outer.h"\n')
+        (root / "outer.h").write_text('#include "inner.h"\n')
+        inner = root / "inner.h"
+        inner.write_text("#define VALUE 1\n")
+        compiler = root / "cl.exe"
+        compiler.write_bytes(b"first")
+
+        def key(flags=(), ltcg=False):
+            return cache_keys(compiler, {}, [root])(self.path, flags, ltcg)
+
+        original = key()
+        self.assertIsNotNone(original)
+        self.assertEqual(original, key())
+        self.assertNotEqual(original, key(("/Os",)))
+        self.assertNotEqual(original, key(ltcg=True))
+        inner.write_text("#define VALUE 2\n")
+        self.assertNotEqual(original, key())
+        inner.write_text("#define VALUE 1\n")
+        compiler.write_bytes(b"second")
+        self.assertNotEqual(original, key())
+        self.path.write_text("#include UNKNOWN_HEADER\n")
+        self.assertIsNone(key())
 
     def test_annotation_order_and_duplicates(self):
         self.path.write_text("// @decomp symbol=One status=cleaned va=0x1402702D0\n")

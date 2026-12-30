@@ -2420,3 +2420,44 @@ void MatProxy_SetVecComp_6E7A50(VecProxy6E7VB1* pThis, float flVal)
 }
 
 } // extern "C"
+
+// Keep the running phase across groups to preserve the accumulated rounding.
+extern "C" float Sin_141203360(float);
+
+namespace
+{
+template<int Base>
+static FORCEINLINE void EmitBeamSamples(float* samples, int index, float& phase, float step)
+{
+    samples[index + Base] = Sin_141203360(phase);
+    phase += step;
+    samples[index + Base + 1] = Sin_141203360(phase);
+    phase += step;
+    samples[index + Base + 2] = Sin_141203360(phase);
+    phase += step;
+    samples[index + Base + 3] = Sin_141203360(phase);
+    phase += step;
+    samples[index + Base + 4] = Sin_141203360(phase);
+    phase += step;
+    samples[index + Base + 5] = Sin_141203360(phase);
+    phase += step;
+    samples[index + Base + 6] = Sin_141203360(phase);
+    phase += step;
+    samples[index + Base + 7] = Sin_141203360(phase);
+    phase += step;
+}
+}
+
+// @decomp va=0x140769240 symbol=BuildBeamSineTable_140769240 status=cleaned name=BuildBeamSineTable subsys=client_entities
+extern "C" DECOMP_NOINLINE void BuildBeamSineTable_140769240(float* samples)
+{
+    const float step = 3.14159265358979323846f / 128;
+    float phase = 0.0f;
+    for (int i = 0; i < 128; i += 32)
+    {
+        EmitBeamSamples<0>(samples, i, phase, step);
+        EmitBeamSamples<8>(samples, i, phase, step);
+        EmitBeamSamples<16>(samples, i, phase, step);
+        EmitBeamSamples<24>(samples, i, phase, step);
+    }
+}

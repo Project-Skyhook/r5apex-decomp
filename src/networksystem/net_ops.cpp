@@ -769,10 +769,9 @@ extern "C" u8 g_slotCounts_14C03F100[13];
 extern "C" u8 g_slotPrev_14C03F11A[13];
 extern "C" u8 g_slotCurr_14C03F127[13];
 
-// @decomp va=0x1402fe5f0 size=397 status=cleaned symbol=Net_RollSlotHistogram_1402FE5F0 subsys=network
-extern "C" DECOMP_NOINLINE void Net_RollSlotHistogram_1402FE5F0()
+static FORCEINLINE void RollSlotHistogram()
 {
-    for (s32 i = 0; i < 13; ++i)
+    for (u32 i = 0; i < 13; ++i)
     {
         g_slotPrev_14C03F11A[i] = g_slotCurr_14C03F127[i];
         if (g_slotState_14C01BB80.typeMask & (1u << i))
@@ -784,6 +783,31 @@ extern "C" DECOMP_NOINLINE void Net_RollSlotHistogram_1402FE5F0()
     g_slotState_14C01BB80.typeMask = 0;
     g_slotState_14C01BB80.cursor = 0;
     g_slotState_14C01BB80.avail = 0x22ef;
+}
+
+extern "C" byte g_StageMask_14C03F147;
+extern "C" byte g_StageCount_14C03F146;
+extern "C" void (*g_StageCallbacks_14C03F148[])(byte);
+
+// @decomp va=0x1402fe3f0 symbol=Net_AdvanceSlots_1402FE3F0 status=cleaned name=sub_1402fe3f0 subsys=network
+extern "C" DECOMP_NOINLINE void Net_AdvanceSlots_1402FE3F0()
+{
+    if (!g_StageMask_14C03F147)
+        return;
+
+    const volatile byte& active = g_StageMask_14C03F147;
+    for (byte i = 0; i < g_StageCount_14C03F146; ++i)
+    {
+        if (active & (1u << i))
+            g_StageCallbacks_14C03F148[i](i);
+    }
+    RollSlotHistogram();
+}
+
+// @decomp va=0x1402fe5f0 size=397 status=cleaned symbol=Net_RollSlotHistogram_1402FE5F0 subsys=network
+extern "C" DECOMP_NOINLINE void Net_RollSlotHistogram_1402FE5F0()
+{
+    RollSlotHistogram();
 }
 } // namespace AgW2LNetStats
 } // namespace ag_u10

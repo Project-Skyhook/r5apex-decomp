@@ -36,6 +36,16 @@ from top_unmatched import (
 from verify_match import collect_live_src_symbols
 
 
+def instruction_bag(seq, bits):
+    """Use one bit per occurrence of each instruction shape, including repeats."""
+    bag = 0
+    for token, count in collections.Counter(seq).items():
+        for occurrence in range(count):
+            bit = bits.setdefault((token, occurrence), len(bits))
+            bag |= 1 << bit
+    return bag
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(
         description="Find unclaimed functions that closely match already-matched src/ functions."
@@ -82,6 +92,8 @@ def main() -> None:
     md = _make_disassembler()
 
     seq_cache: dict[int, list[str]] = {}
+    bits = {}
+    bags = {}
 
     def get_seq(f: dict) -> list[str]:
         va = int(f["va"], 16)
@@ -94,6 +106,7 @@ def main() -> None:
             else:
                 s = []
             seq_cache[va] = s
+            bags[f["va"]] = instruction_bag(s, bits)
         return s
 
     hits = []
@@ -112,15 +125,17 @@ def main() -> None:
 
         best_sim = 0.0
         best_mf = None
+        ubag = bags[uf["va"]]
         for mf in cands:
             mseq = get_seq(mf)
             if not mseq:
                 continue
+            # Equivalent to SequenceMatcher.quick_ratio, before building its index.
+            common = (ubag & bags[mf["va"]]).bit_count()
+            upper = 2.0 * common / (len(useq) + len(mseq))
+            if upper < args.min_sim or upper <= best_sim:
+                continue
             sm = difflib.SequenceMatcher(None, useq, mseq, autojunk=False)
-            if sm.real_quick_ratio() < args.min_sim:
-                continue
-            if sm.quick_ratio() < args.min_sim:
-                continue
             sim = sm.ratio()
             if sim > best_sim:
                 best_sim = sim

@@ -24,6 +24,7 @@ import os
 import re
 import sys
 import time
+from functools import lru_cache
 from pathlib import Path
 
 import pefile
@@ -36,6 +37,65 @@ import verify_match as vm  # noqa: E402
 
 ROOT = vm.ROOT
 VA_RE = re.compile(r"@decomp\b[^\n]*?\bva=(0x[0-9a-fA-F]{9,16})\b")
+
+
+def fingerprint(paths):
+    h = hashlib.sha256()
+    for path in paths:
+        h.update(os.fsencode(path) + b"\0")
+        h.update(hashlib.sha256(path.read_bytes()).digest())
+    return h.hexdigest()
+
+
+def cache_keys(cl, env, includes):
+    """Cache only draft build products. Always compare with the live executable."""
+    search = vm.portable_include(cl) or env.get("INCLUDE", "")
+    system = [Path(d) for d in search.split(os.pathsep) if d]
+    binaries = [p for p in cl.parent.iterdir() if p.suffix.lower() in (".exe", ".dll")]
+    sdk = [p for d in system for p in d.rglob("*") if p.is_file()]
+    compiler = fingerprint([Path(__file__), Path(vm.__file__), *sorted(binaries), *sorted(sdk)])
+    options = [env.get(k) for k in ("CL", "_CL_", "LINK", "_LINK_")]
+    roots = tuple(includes + system)
+
+    @lru_cache(None)
+    def header(path):
+        return source(path, path.read_bytes())
+
+    def source(path, data):
+        if re.search(rb"__(?:DATE|TIME|TIMESTAMP)__|#\s*import\b|\\\r?\n\s*#\s*include", data):
+            return None
+        h = hashlib.sha256(data)
+        for line in re.findall(rb"(?m)^\s*#\s*include\b([^\n]*)", data):
+            m = re.match(rb'\s*([<"])([^>"]+)[>"]', line)
+            if not m:
+                return None
+            name = os.fsdecode(m[2])
+            dirs = (path.parent, *roots) if m[1] == b'"' else roots
+            dep = next((d / name for d in dirs if (d / name).is_file()), None)
+            if not dep:
+                return None
+            dep = dep.resolve()
+            h.update(os.fsencode(dep) + b"\0")
+            if not any(root in dep.parents for root in system):
+                digest = header(dep)
+                if digest is None:
+                    return None
+                h.update(digest)
+        return h.digest()
+
+    def key(cpp, flags, ltcg):
+        if any(options) or any(f.lower().startswith(("/fi", "/i", "/yu")) for f in flags):
+            return None
+        try:
+            value = source(cpp, cpp.read_bytes())
+        except (OSError, RecursionError):
+            return None
+        if value is None:
+            return None
+        inputs = [compiler, str(cpp), search, flags, ltcg, value.hex()]
+        return hashlib.sha256(json.dumps(inputs).encode()).hexdigest()
+
+    return key
 
 
 def collect_src_vas(src_dir: Path) -> set[int]:
@@ -73,6 +133,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=40, help="Max rows to print per table (default: 40)")
     parser.add_argument("--jobs", "-j", type=int, default=max(2, (os.cpu_count() or 4)), help="Parallel compile jobs")
     parser.add_argument("--cl", default=None, help="Explicit path to MSVC x64 cl.exe")
+    parser.add_argument("--incremental", action="store_true", help="Reuse unchanged draft objects only")
     parser.add_argument("--json", dest="json_out", default=None, help="Optional path to write full JSON report")
     args = parser.parse_args()
 
@@ -114,6 +175,8 @@ def main() -> None:
     default_flags = list(cfg["expected_compiler"]["default_flags"])
     include_dirs = [src_dir, src_dir / "common", src_dir / "public"]
     dash_obj_root = build_dir / "obj" / "_wip_dash"
+    cache_key = cache_keys(cl_path, msvc_env, include_dirs) if args.incremental else None
+    reused = set()
 
     cpp_files = sorted(wip_dir.rglob("*.cpp"))
     flt = args.filter.lower() if args.filter else None
@@ -136,19 +199,36 @@ def main() -> None:
             continue
         remove_set = set(remove_flags)
         unit_flags = [f for f in default_flags if f not in remove_set] + extra_flags
-        h = hashlib.md5(rel_wip.encode("utf-8")).hexdigest()[:8]
+        h = (hashlib.sha256(os.fsencode(cpp)).hexdigest()[:16] if cache_key
+             else hashlib.md5(rel_wip.encode("utf-8")).hexdigest()[:8])
         obj_path = dash_obj_root / f"{h}_{cpp.stem}.obj"
         work_items.append((cpp, rel_wip, obj_path, unit_flags, use_ltcg, directives))
 
     def _compile_task(item):
         cpp, rel_wip, obj_path, flags, use_ltcg, directives = item
+        key = cache_key(cpp, flags, use_ltcg) if cache_key else None
+        stamp = obj_path.with_suffix(".sha256")
+        dll_path = obj_path.with_suffix(".ltcg.dll") if use_ltcg else None
+        map_path = obj_path.with_suffix(".ltcg.map") if use_ltcg else None
+        products = [dll_path, map_path] if use_ltcg else [obj_path]
+        if key and stamp.exists():
+            try:
+                if stamp.read_text() == key + fingerprint(products):
+                    reused.add(cpp)
+                    return cpp, rel_wip, obj_path, directives, True, "", use_ltcg, dll_path, map_path
+            except OSError:
+                pass
+        if cache_key:
+            stamp.unlink(missing_ok=True)
         if use_ltcg:
             ok, out, dll_path, map_path = vm.compile_ltcg_unit(
                 cl_path, cpp, obj_path, flags, include_dirs, directives, env=msvc_env
             )
-            return cpp, rel_wip, obj_path, directives, ok, out, True, dll_path, map_path
-        ok, out = vm.compile_unit(cl_path, None, cpp, obj_path, flags, include_dirs, env=msvc_env)
-        return cpp, rel_wip, obj_path, directives, ok, out, False, None, None
+        else:
+            ok, out = vm.compile_unit(cl_path, None, cpp, obj_path, flags, include_dirs, env=msvc_env)
+        if ok and key and key == cache_key(cpp, flags, use_ltcg):
+            stamp.write_text(key + fingerprint(products))
+        return cpp, rel_wip, obj_path, directives, ok, out, use_ltcg, dll_path, map_path
 
     best_by_va: dict[str, dict] = {}
     counts = {}
@@ -233,6 +313,8 @@ def main() -> None:
                 }
 
     deduped = list(best_by_va.values())
+    if cache_key:
+        print(f"[wip_dashboard] Reused {len(reused)} of {len(work_items)} draft units")
     for e in deduped:
         key = e["va"]
         e["variants"] = counts[key]

@@ -2079,7 +2079,6 @@ extern "C"
     extern s32       g_CCLayerSlots_A1[3];
     extern u8        g_Tag_69CFC0[];
 
-    bool  sq_a1_getent(SQVM_A1* vm, void** ppEnt);
     void  sq_a1_warn(const char* fmt, ...);
 
     void* CC_FindSlot_A1(CCMgr_A1* pMgr, const char* pszFmt, const char* pszName, s32 zero);
@@ -2137,7 +2136,7 @@ s32 CC_ScriptRegisterPhaseShift_W8(SQVM_A1* vm)
 s32 SqEnt_6A3B40(SQVM_A1* vm)
 {
     void* pEnt;
-    if (!sq_a1_getent(vm, &pEnt))
+    if (!ScriptNative::GetReceiver(vm, &pEnt))
         return -1;
     SQObj_A1* sb = vm->_stackbase;
     const char* s2 = static_cast<SQStr_A1*>(sb[2]._pPtr)->m_szValue;
@@ -2227,7 +2226,6 @@ extern "C"
     extern u8       g_CCRaw_A2[];
     extern u8       g_Tag_A2[];
 
-    bool  sq_a2_getent(SQVM_A2* vm, void** ppEnt);
     void  sq_a2_warn(const char* fmt, ...);
     void* sq_a2_cast(SQVM_A2* vm, const SQObj_A2* pObj, void* pTag);
     void  sq_a2_pushret(SQVM_A2* vm, const void* pVal);
@@ -2301,7 +2299,7 @@ extern "C" {
 s32 SqEnt_6B1DB0(SQVM_A2* vm)
 {
     void* pEnt;
-    if (!sq_a2_getent(vm, &pEnt))
+    if (!ScriptNative::GetReceiver(vm, &pEnt))
         return -1;
     const char* pszName = static_cast<SQStr_A2*>(vm->_stackbase[1]._pPtr)->m_szValue;
     SQReturnVal_A2 tmp;
@@ -2313,7 +2311,7 @@ s32 SqEnt_6B1DB0(SQVM_A2* vm)
 s32 SqEnt_6B0380(SQVM_A2* vm)
 {
     void* pEnt;
-    if (!sq_a2_getent(vm, &pEnt))
+    if (!ScriptNative::GetReceiver(vm, &pEnt))
         return -1;
     SQObj_A2* sb = vm->_stackbase;
     const char* pszName = static_cast<SQStr_A2*>(sb[2]._pPtr)->m_szValue;
@@ -2331,7 +2329,7 @@ s32 SqEnt_6B0380(SQVM_A2* vm)
 s32 SqEnt_6AF5F0(SQVM_A2* vm)
 {
     void* pEnt;
-    if (!sq_a2_getent(vm, &pEnt))
+    if (!ScriptNative::GetReceiver(vm, &pEnt))
         return -1;
     SQObj_A2* sb = vm->_stackbase;
     const char* s2 = static_cast<SQStr_A2*>(sb[2]._pPtr)->m_szValue;
@@ -2349,7 +2347,7 @@ s32 SqEnt_6AF5F0(SQVM_A2* vm)
 s32 SqEnt_6AF530(SQVM_A2* vm)
 {
     void* pEnt;
-    if (!sq_a2_getent(vm, &pEnt))
+    if (!ScriptNative::GetReceiver(vm, &pEnt))
         return -1;
     SQObj_A2* sb = vm->_stackbase;
     const char* s2 = static_cast<SQStr_A2*>(sb[2]._pPtr)->m_szValue;
@@ -2367,7 +2365,7 @@ s32 SqEnt_6AF530(SQVM_A2* vm)
 s32 SqEnt_69CE70(SQVM_A2* vm)
 {
     void* pEnt;
-    if (!sq_a2_getent(vm, &pEnt))
+    if (!ScriptNative::GetReceiver(vm, &pEnt))
         return -1;
     SQObj_A2* sb = vm->_stackbase;
     float f4 = sq_getfloat_a2(sb[4]);

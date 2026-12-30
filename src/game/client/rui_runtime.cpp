@@ -132,7 +132,6 @@ extern u8 g_HudElementTypeTag[];
 void FreeSizedRui(void* pMem, size_t nSize);
 void* Script_CastHudElement(void* pObj, void* pObjDup, void* pTypeTag);
 void Panel_SetFlagsHud(CScriptVGuiPanel* pPanel, int nArg, u8 bFlag119, u8 bFlag118);
-bool sq_getentity_rui(SQVMHandleRui_t* sqvm, void** ppOutEnt);
 void sq_pushhudobj_rui(SQVMHandleRui_t* sqvm, void* pObj);
 
 // Hud element trampoline targets
@@ -448,7 +447,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986c00(void* pObj)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1590(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }
@@ -465,7 +464,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1590(SQVMHandleRui_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b15e0(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }
@@ -482,7 +481,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b15e0(SQVMHandleRui_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b17a0(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }
@@ -499,7 +498,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b17a0(SQVMHandleRui_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b17f0(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }
@@ -516,7 +515,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b17f0(SQVMHandleRui_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1840(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }
@@ -533,7 +532,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1840(SQVMHandleRui_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1890(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }
@@ -550,7 +549,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1890(SQVMHandleRui_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b18e0(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }
@@ -567,7 +566,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b18e0(SQVMHandleRui_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b19d0(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }
@@ -584,7 +583,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b19d0(SQVMHandleRui_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1a20(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }
@@ -601,7 +600,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1a20(SQVMHandleRui_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1a70(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }
@@ -618,7 +617,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1a70(SQVMHandleRui_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1ac0(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }
@@ -635,7 +634,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1ac0(SQVMHandleRui_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1b10(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }
@@ -652,7 +651,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1b10(SQVMHandleRui_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1b60(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }
@@ -669,7 +668,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1b60(SQVMHandleRui_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1bb0(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }
@@ -686,7 +685,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1bb0(SQVMHandleRui_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1c00(SQVMHandleRui_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_rui(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
     {
         return -1;
     }

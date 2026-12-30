@@ -1,3 +1,4 @@
+#include "vscript/script_diagnostics.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include <string.h>
@@ -300,6 +301,45 @@ extern "C" DECOMP_NOINLINE void* CreateVideoOptionsPanel_1407864A0(void* value, 
         g_Allocator_14D40B538 = allocator = InitAllocator_140462930();
     void* memory = allocator->methods->Alloc(allocator, 0x7b0);
     Panel* options = memory ? ConstructVideoOptions_1409A9D30(memory, panel, name) : nullptr;
+    if (!options)
+        return nullptr;
+
+    Input* input = g_Input_14D40B3C0;
+    input->methods->SetContext(input, menu->methods->GetHandle(menu));
+    options->methods->LoadControlSettings(options, resource, nullptr, nullptr, nullptr);
+    options->methods->SetVisible(options, true);
+    MakePopup_1404C3700(options);
+    input = g_Input_14D40B3C0;
+    input->methods->SetContext(input, nullptr);
+
+    PanelReference* reference = FindPanelReference_14098E380(g_Panels_14D423B18, options);
+    return reference ? reference->scriptValue : nullptr;
+}
+
+extern "C" Panel* ConstructKeyBinding_14099F3A0(void*, Panel*, const char*);
+
+// @decomp va=0x140786340 symbol=CreateKeyBindingPanel_140786340 status=cleaned name=CreateKeyBindingPanel subsys=client_entities
+extern "C" DECOMP_NOINLINE void* CreateKeyBindingPanel_140786340(void* value, const char* name, const char* resource)
+{
+    Panel* panel = GetPanel_1407861B0(value);
+    if (!panel)
+    {
+        DevWarning_8ddb70("Argument is not a panel");
+        return nullptr;
+    }
+
+    Panel* menu = panel->methods->GetParent(panel);
+    if (!menu)
+    {
+        DevWarning_8ddb70("Owner menu for KeyBindingPanel is NULL");
+        return nullptr;
+    }
+
+    Allocator* allocator = g_Allocator_14D40B538;
+    if (!allocator)
+        g_Allocator_14D40B538 = allocator = InitAllocator_140462930();
+    void* memory = allocator->methods->Alloc(allocator, 0xc08);
+    Panel* options = memory ? ConstructKeyBinding_14099F3A0(memory, panel, name) : nullptr;
     if (!options)
         return nullptr;
 

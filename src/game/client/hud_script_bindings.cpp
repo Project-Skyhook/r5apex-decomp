@@ -154,7 +154,6 @@ extern bool g_bHudVisGroupVisible[];
 CHudElemBind* SQBind_CastHudElem(void* pCtx, void* pObj, void* pTypeTag);
 void sq_pushstring_bind(SQVMBind_t* sqvm, const char* pszStr, int nLen);
 void sq_pushhudobj_bind(SQVMBind_t* sqvm, void* pObj);
-bool sq_getentity_bind(SQVMBind_t* sqvm, void** ppOutEnt);
 
 // Hud element impl targets
 void Bind_PanelClearRui(IVGuiBindPanel* pPanel);
@@ -775,7 +774,7 @@ extern "C" DECOMP_NOINLINE int SQ_Remote_BeginRegisteringFunctions(SQVMBind_t* s
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bea10(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     SQObjBind_t* base = sqvm->m_pStackBase;
     int nArg = (base[1].m_nType == 0x5000002u) ? base[1].m_nInt : (int)base[1].m_flFloat;
@@ -787,7 +786,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bea10(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bea80(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     Bind_Impl_987980(pEnt);
     return SQ_ReturnVoidOrErr(sqvm);
@@ -797,7 +796,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bea80(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bead0(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     Bind_Impl_987790(pEnt, sqvm->m_pStackBase[1].m_pStr->m_szText);
     return SQ_ReturnVoidOrErr(sqvm);
@@ -807,7 +806,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bead0(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bebc0(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     Bind_Impl_987280(pEnt);
     return SQ_ReturnVoidOrErr(sqvm);
@@ -817,7 +816,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bebc0(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bec10(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     Bind_Impl_987230(pEnt);
     return SQ_ReturnVoidOrErr(sqvm);
@@ -827,7 +826,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bec10(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bec60(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     bool bRes = Bind_Impl_9871b0(pEnt);
     ScriptNative::PushBool(sqvm, bRes);
@@ -838,7 +837,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bec60(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9becc0(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     bool bRes = Bind_Impl_987140(pEnt);
     ScriptNative::PushBool(sqvm, bRes);
@@ -849,7 +848,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9becc0(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bed20(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     Bind_Impl_9870e0(pEnt, sqvm->m_pStackBase[1].m_nInt != 0);
     return SQ_ReturnVoidOrErr(sqvm);
@@ -859,7 +858,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bed20(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bed80(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     bool bRes = Bind_Impl_987080(pEnt);
     ScriptNative::PushBool(sqvm, bRes);
@@ -870,7 +869,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bed80(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bee60(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     Bind_Impl_986c40(pEnt);
     return SQ_ReturnVoidOrErr(sqvm);
@@ -880,7 +879,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bee60(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf070(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     void* pRes = Bind_Impl_98e0f0(pEnt);
     sq_pushhudobj_bind(sqvm, pRes);
@@ -891,7 +890,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf070(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf0d0(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     bool bRes = Bind_Impl_98dfb0(pEnt, sqvm->m_pStackBase[1].m_pStr->m_szText);
     ScriptNative::PushBool(sqvm, bRes);
@@ -902,7 +901,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf0d0(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf140(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     void* pRes = Bind_Impl_98de40(pEnt, sqvm->m_pStackBase[1].m_pStr->m_szText);
     sq_pushhudobj_bind(sqvm, pRes);
@@ -913,7 +912,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf140(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf1b0(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     SQObjBind_t* base = sqvm->m_pStackBase;
     float flVal = (base[1].m_nType == 0x5000004u) ? base[1].m_flFloat : (float)base[1].m_nInt;
@@ -925,7 +924,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf1b0(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf2d0(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     SQObjBind_t* base = sqvm->m_pStackBase;
     int nArg = (base[1].m_nType == 0x5000002u) ? base[1].m_nInt : (int)base[1].m_flFloat;
@@ -937,7 +936,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf2d0(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf340(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     SQObjBind_t* base = sqvm->m_pStackBase;
     int nArg = (base[1].m_nType == 0x5000002u) ? base[1].m_nInt : (int)base[1].m_flFloat;
@@ -949,7 +948,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf340(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf3b0(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     SQObjBind_t* base = sqvm->m_pStackBase;
     int nB = (base[2].m_nType == 0x5000002u) ? base[2].m_nInt : (int)base[2].m_flFloat;
@@ -962,7 +961,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf3b0(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf500(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     SQObjBind_t* base = sqvm->m_pStackBase;
     int nArg = (base[1].m_nType == 0x5000002u) ? base[1].m_nInt : (int)base[1].m_flFloat;
@@ -974,7 +973,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf500(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf570(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     SQObjBind_t* base = sqvm->m_pStackBase;
     int nY = (base[2].m_nType == 0x5000002u) ? base[2].m_nInt : (int)base[2].m_flFloat;
@@ -987,7 +986,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf570(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf880(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     SQObjBind_t* base = sqvm->m_pStackBase;
     Bind_Impl_986990(pEnt, base[1].m_pStr->m_szText, base[2].m_nInt != 0);
@@ -998,7 +997,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf880(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf8f0(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     Bind_Impl_981270(pEnt, sqvm->m_pStackBase[1].m_pStr->m_szText);
     return SQ_ReturnVoidOrErr(sqvm);
@@ -1008,7 +1007,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf8f0(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf950(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     Bind_Impl_9868f0(pEnt, sqvm->m_pStackBase[1].m_pStr->m_szText);
     return SQ_ReturnVoidOrErr(sqvm);
@@ -1018,7 +1017,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf950(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf9b0(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     SQObjBind_t* base = sqvm->m_pStackBase;
     int nInterp = (base[2].m_nType == 0x5000002u) ? base[2].m_nInt : (int)base[2].m_flFloat;
@@ -1031,7 +1030,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf9b0(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfa40(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     SQObjBind_t* base = sqvm->m_pStackBase;
     int nInterp = (base[2].m_nType == 0x5000002u) ? base[2].m_nInt : (int)base[2].m_flFloat;
@@ -1044,7 +1043,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfa40(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfad0(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     Bind_Impl_984d00(pEnt, sqvm->m_pStackBase[1].m_pStr->m_szText);
     return SQ_ReturnVoidOrErr(sqvm);
@@ -1054,7 +1053,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfad0(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfbc0(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     void* pRes = Bind_Impl_984a20(pEnt);
     sq_pushhudobj_bind(sqvm, pRes);
@@ -1065,7 +1064,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfbc0(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfc20(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     SQObjBind_t* base = sqvm->m_pStackBase;
     int nIndex = (base[1].m_nType == 0x5000002u) ? base[1].m_nInt : (int)base[1].m_flFloat;
@@ -1078,7 +1077,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfc20(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfd50(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     Bind_Impl_9846d0(pEnt, sqvm->m_pStackBase[1].m_nInt != 0);
     return SQ_ReturnVoidOrErr(sqvm);
@@ -1088,7 +1087,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfd50(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfdb0(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     Bind_Impl_984790(pEnt, sqvm->m_pStackBase[1].m_nInt != 0);
     return SQ_ReturnVoidOrErr(sqvm);
@@ -1098,7 +1097,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfdb0(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfe10(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     Bind_Impl_984620(pEnt, sqvm->m_pStackBase[1].m_nInt != 0);
     return SQ_ReturnVoidOrErr(sqvm);
@@ -1108,7 +1107,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfe10(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfe70(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     bool bRes = Bind_Impl_9844f0(pEnt);
     ScriptNative::PushBool(sqvm, bRes);
@@ -1119,7 +1118,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfe70(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfed0(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     bool bRes = Bind_Impl_984580(pEnt);
     ScriptNative::PushBool(sqvm, bRes);
@@ -1130,7 +1129,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfed0(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bff30(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     bool bRes = Bind_Impl_984460(pEnt);
     ScriptNative::PushBool(sqvm, bRes);
@@ -1141,7 +1140,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bff30(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bff90(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     Bind_Impl_981760(pEnt);
     return SQ_ReturnVoidOrErr(sqvm);
@@ -1151,7 +1150,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bff90(SQVMBind_t* sqvm)
 extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bffe0(SQVMBind_t* sqvm)
 {
     void* pEnt;
-    if (!sq_getentity_bind(sqvm, &pEnt))
+    if (!ScriptNative::GetReceiver(sqvm, &pEnt))
         return -1;
     Bind_Impl_9816a0(pEnt);
     return SQ_ReturnVoidOrErr(sqvm);

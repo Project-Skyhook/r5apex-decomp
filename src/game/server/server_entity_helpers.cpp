@@ -86,7 +86,6 @@ extern "C" void* g_FunctorVTable_141548E90[];
 extern "C" void* g_FunctorVTable_141329A98[];
 extern "C" CGlobalVars_SEH* g_pGlobals_SEH;
 extern "C" u32 g_nMaxTeams_SEH;
-extern "C" u8 sq_getentity_SEH(SQVM_SEH* vm, void** outEnt);
 extern "C" void sq_pushstring_SEH(SQVM_SEH* vm, const char* s, s32 len);
 extern "C" void sq_pushentity_SEH(SQVM_SEH* vm, void* ent);
 extern "C" void ServerObj_DeleteSized_SEH(void* p, u64 sz);
@@ -337,7 +336,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c20010(u8* self)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetFloatField_0x140c8d070(SQVM_SEH* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEH(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(f32*)(ent + 0x1258) = SQGetFloat_SEH(&vm->m_pStackBase[1]);
     return SQCheckError_SEH(vm, 0);
@@ -347,7 +346,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetFloatField_0x140c8d070(SQVM_SEH* 
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetFloatField_0x140d1f6d0(SQVM_SEH* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEH(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(f32*)(ent + 0x171c) = SQGetFloat_SEH(&vm->m_pStackBase[1]);
     return SQCheckError_SEH(vm, 0);
@@ -357,7 +356,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetFloatField_0x140d1f6d0(SQVM_SEH* 
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetFloatField_0x140d21bb0(SQVM_SEH* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEH(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(f32*)(ent + 0xde0) = SQGetFloat_SEH(&vm->m_pStackBase[1]);
     return SQCheckError_SEH(vm, 0);
@@ -367,7 +366,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetFloatField_0x140d21bb0(SQVM_SEH* 
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetInt2Fields_0x140e75bd0(SQVM_SEH* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEH(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     SQObject_SEH* base = vm->m_pStackBase;
     s32 b = SQGetInt_SEH(&base[2]);
@@ -382,7 +381,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetInt2Fields_0x140e75bd0(SQVM_SEH* 
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetInt2Fields_0x140e75c60(SQVM_SEH* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEH(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     SQObject_SEH* base = vm->m_pStackBase;
     s32 b = SQGetInt_SEH(&base[2]);
@@ -397,7 +396,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetInt2Fields_0x140e75c60(SQVM_SEH* 
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetInt2Fields_0x140e75e40(SQVM_SEH* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEH(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     SQObject_SEH* base = vm->m_pStackBase;
     s32 b = SQGetInt_SEH(&base[2]);
@@ -412,7 +411,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetInt2Fields_0x140e75e40(SQVM_SEH* 
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetStrPtr_0x140d19910(SQVM_SEH* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEH(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     const char* s = *(const char**)(ent + 0x618);
     sq_pushstring_SEH(vm, s ? s : "", -1);
@@ -423,7 +422,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetStrPtr_0x140d19910(SQVM_SEH* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetStrPtr_0x140d1c970(SQVM_SEH* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEH(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     const char* s = *(const char**)(ent + 0x238);
     sq_pushstring_SEH(vm, s ? s : "", -1);
@@ -434,7 +433,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetStrPtr_0x140d1c970(SQVM_SEH* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetStrPtr_0x140d1ca00(SQVM_SEH* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEH(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     const char* s = *(const char**)(ent + 0x5c8);
     sq_pushstring_SEH(vm, s ? s : "", -1);
@@ -445,7 +444,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetStrPtr_0x140d1ca00(SQVM_SEH* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetStrPtr_0x140d1ca90(SQVM_SEH* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEH(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     const char* s = *(const char**)(ent + 0x78);
     sq_pushstring_SEH(vm, s ? s : "", -1);
@@ -456,7 +455,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetStrPtr_0x140d1ca90(SQVM_SEH* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_TestFlagMask_0x140e6cb90(SQVM_SEH* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEH(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 mask = (u32)SQGetInt_SEH(&vm->m_pStackBase[1]);
     ScriptNative::PushBool(vm, (*(u32*)(ent + 0x60e4) & mask) != 0);
@@ -467,7 +466,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_TestFlagMask_0x140e6cb90(SQVM_SEH* v
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_TestFlagMask_0x140e6cc10(SQVM_SEH* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEH(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 mask = (u32)SQGetInt_SEH(&vm->m_pStackBase[1]);
     ScriptNative::PushBool(vm, (*(u32*)(ent + 0x60e0) & mask) != 0);
@@ -478,7 +477,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_TestFlagMask_0x140e6cc10(SQVM_SEH* v
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_TestFlagMask_0x140e6cc90(SQVM_SEH* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEH(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 mask = (u32)SQGetInt_SEH(&vm->m_pStackBase[1]);
     ScriptNative::PushBool(vm, (*(u32*)(ent + 0x60dc) & mask) != 0);
@@ -489,7 +488,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_TestFlagMask_0x140e6cc90(SQVM_SEH* v
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetIntChecked_0x140d17d50(SQVM_SEH* vm)
 {
     void* ent;
-    if (!sq_getentity_SEH(vm, &ent))
+    if (!ScriptNative::GetReceiver(vm, &ent))
         return -1;
     u32 val = (u32)SQGetInt_SEH(&vm->m_pStackBase[1]);
     if (val <= 0x200000u)
@@ -503,7 +502,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetIntChecked_0x140d17d50(SQVM_SEH* 
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetIntChecked_0x140d17dd0(SQVM_SEH* vm)
 {
     void* ent;
-    if (!sq_getentity_SEH(vm, &ent))
+    if (!ScriptNative::GetReceiver(vm, &ent))
         return -1;
     u32 val = (u32)SQGetInt_SEH(&vm->m_pStackBase[1]);
     if (val <= 0x200000u)
@@ -517,7 +516,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetIntChecked_0x140d17dd0(SQVM_SEH* 
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetSlotEnt_0x140d20dd0(SQVM_SEH* vm)
 {
     void* ent;
-    if (!sq_getentity_SEH(vm, &ent))
+    if (!ScriptNative::GetReceiver(vm, &ent))
         return -1;
     u32 slot = (u32)SQGetInt_SEH(&vm->m_pStackBase[1]);
     void* res;
@@ -538,7 +537,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetSlotEnt_0x140d20dd0(SQVM_SEH* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetSlotEnt_0x140d20ee0(SQVM_SEH* vm)
 {
     void* ent;
-    if (!sq_getentity_SEH(vm, &ent))
+    if (!ScriptNative::GetReceiver(vm, &ent))
         return -1;
     u32 slot = (u32)SQGetInt_SEH(&vm->m_pStackBase[1]);
     void* res;

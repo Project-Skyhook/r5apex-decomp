@@ -329,7 +329,6 @@ extern void RuiSubObj_Destroy(void* pSub);
 extern void RuiUtlMem_Purge(void* pMem);
 extern void RuiOperatorDelete(void* pMem, u64 nSize);
 
-extern bool sq_getentity_ui(HSQUIRRELVM_State* vm, void** ppEnt);
 extern void sq_pushstring_ui(HSQUIRRELVM_State* vm, const char* psz, int nLen);
 extern void Script_PushVariant(HSQUIRRELVM_State* vm, ScriptVariantRui* pVar);
 extern void Script_ReleaseRefTableEntry(void* pRefTable, void* pObj);
@@ -372,7 +371,7 @@ static __forceinline int HudVM_VoidObjThunk(HSQUIRRELVM_State* vm, void (*pfn)(S
 static __forceinline int HudVM_VoidEntObjThunk(HSQUIRRELVM_State* vm, void (*pfn)(void*, SQObject*))
 {
     void* pEnt;
-    if (!sq_getentity_ui(vm, &pEnt))
+    if (!ScriptNative::GetReceiver(vm, &pEnt))
         return -1;
     SQObject obj = vm->m_pStackBase[1];
     pfn(pEnt, obj.m_nType == 0x01000001u ? nullptr : &obj);
@@ -389,7 +388,7 @@ static __forceinline int HudVM_VoidEntObjThunk(HSQUIRRELVM_State* vm, void (*pfn
 static __forceinline int HudVM_VoidEntIntObjThunk(HSQUIRRELVM_State* vm, void (*pfn)(void*, int, SQObject*))
 {
     void* pEnt;
-    if (!sq_getentity_ui(vm, &pEnt))
+    if (!ScriptNative::GetReceiver(vm, &pEnt))
         return -1;
     SQObject* pBase = vm->m_pStackBase;
     SQObject obj = pBase[2];
@@ -409,7 +408,7 @@ static __forceinline int HudVM_VoidEntIntObjThunk(HSQUIRRELVM_State* vm, void (*
 static __forceinline int HudVM_StrEntThunk(HSQUIRRELVM_State* vm, const char* (*pfn)(void*))
 {
     void* pEnt;
-    if (!sq_getentity_ui(vm, &pEnt))
+    if (!ScriptNative::GetReceiver(vm, &pEnt))
         return -1;
     const char* psz = pfn(pEnt);
     int nRet = -1;
@@ -424,7 +423,7 @@ static __forceinline int HudVM_StrEntThunk(HSQUIRRELVM_State* vm, const char* (*
 static __forceinline int HudVM_VariantEntThunk(HSQUIRRELVM_State* vm, ScriptVariantRui* (*pfn)(void*, ScriptVariantRui*))
 {
     void* pEnt;
-    if (!sq_getentity_ui(vm, &pEnt))
+    if (!ScriptNative::GetReceiver(vm, &pEnt))
         return -1;
     ScriptVariantRui tmp;
     ScriptVariantRui var = *pfn(pEnt, &tmp);
@@ -475,7 +474,7 @@ int HudScriptThunk_0x1409be3b0(HSQUIRRELVM_State* vm) { return HudVM_VoidObjThun
 int HudScriptThunk_InitGridButtonsDetailed(HSQUIRRELVM_State* vm)
 {
     void* pEnt;
-    if (!sq_getentity_ui(vm, &pEnt))
+    if (!ScriptNative::GetReceiver(vm, &pEnt))
         return -1;
     SQObject* pBase = vm->m_pStackBase;
     int c = SQObj_ToInt(&pBase[3]);

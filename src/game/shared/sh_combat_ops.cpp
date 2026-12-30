@@ -579,7 +579,6 @@ extern "C" {
     void* FindEntityA_w3e_sq(const void*, const void*, void*, void*);
     void* FindEntityB_w3e_sq(const void*, const void*, void*, void*, void*);
 
-    bool sq_getent_w3e_sq(SQVM_w3e_sq* vm, void** outEnt);
 }
 
 static __forceinline void SqPushInt_w3e_sq(SQVM_w3e_sq* vm, s32 val) {
@@ -635,7 +634,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_FindByClass2_fe1be0_w3e(VM* vm) {
 // @decomp va=0x141027e40 size=179 status=cleaned symbol=SQ_Weapon_GetInt1224_w3e
 extern "C" DECOMP_NOINLINE s32 SQ_Weapon_GetInt1224_w3e(SQVM_w3e_sq* vm) {
     void* self;
-    if (!sq_getent_w3e_sq(vm, &self)) {
+    if (!ScriptNative::GetReceiver(vm, &self)) {
         return -1;
     }
     s32 val = *reinterpret_cast<s32*>(static_cast<u8*>(self) + 0x1ac8) <= 0

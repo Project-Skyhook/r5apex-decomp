@@ -81,7 +81,8 @@ extern "C" KeySystem g_KeySystem_141F105C0;
 
 struct KeyValues
 {
-    u32 keyName;
+    u32 keyName : 24;
+    u32 nameLow : 8;
     u32 reserved;
     const char* narrowValue;
     const wchar_t* wideValue;
@@ -111,8 +112,8 @@ struct KeyValues
 
     FORCEINLINE KeyValues(const char* name)
     {
-        keyName &= 0xff000000u;
-        reinterpret_cast<byte*>(&keyName)[3] = 0;
+        keyName = 0;
+        nameLow = 0;
         type = 0;
         child = nullptr;
         peer = nullptr;
@@ -122,8 +123,8 @@ struct KeyValues
         data = nullptr;
         int foldedSymbol = -1;
         int symbol = g_KeySystem_141F105C0.methods->InternName(&g_KeySystem_141F105C0, &foldedSymbol, name, true);
-        keyName = (keyName & 0xff000000u) | (foldedSymbol & 0xffffff);
-        reinterpret_cast<byte*>(&keyName)[3] = static_cast<byte>(symbol);
+        keyName = foldedSymbol;
+        nameLow = static_cast<byte>(symbol);
         reinterpret_cast<u16*>(&type)[1] = static_cast<u16>(symbol >> 8);
     }
 
@@ -245,4 +246,178 @@ extern "C" DECOMP_NOINLINE KeyValues* ReadKeyValuesFile_140448830(FileSystem* fs
         return nullptr;
     }
     return root;
+}
+
+namespace
+{
+struct DataCenterResponse
+{
+    byte reserved[8];
+    int status;
+    byte pad[20];
+    const char* text;
+};
+struct DataCenterRequest { void* context; DataCenterResponse* response; };
+extern "C" int g_DataCenterStatus_1666ED244;
+extern "C" bool ParseDataCenters_1402470E0(KeyValues* root);
+}
+
+// @decomp va=0x1402473c0 symbol=DataCenters_OnResponse status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE bool DataCenters_OnResponse(DataCenterRequest* request)
+{
+    int status = request->response->status;
+    g_DataCenterStatus_1666ED244 = status;
+    if (status != 200)
+        return false;
+    const char* name = "datacenter list results";
+    auto* root = new KeyValues(name);
+    if (Load_1404763C0(root, name, request->response->text, nullptr, nullptr, nullptr, 3))
+    {
+        bool result = ParseDataCenters_1402470E0(root);
+        if (root)
+        {
+            Release_140473210(root);
+            KeyValues::operator delete(root);
+        }
+        return result;
+    }
+    if (root)
+    {
+        Release_140473210(root);
+        KeyValues::operator delete(root);
+    }
+    g_DataCenterStatus_1666ED244 = -1;
+    return false;
+}
+
+namespace
+{
+struct SearchSlot
+{
+    byte active, closing;
+    byte reserved[0xecb4 - 2];
+    int state;
+    byte reserved2[0xed10 - 0xecb8];
+    u32 handle;
+    byte padding[0xf840 - 0xed14];
+};
+struct RequestSerial { u32 value; byte reserved[0x574]; };
+extern "C" SearchSlot g_SearchSlots_162C612E8[];
+extern "C" RequestSerial g_RequestSerials_14C064494[];
+extern "C" DataCenterRequest g_Requests_14C113490[];
+extern "C" void FinishSearch_1402476A0(SearchSlot*);
+extern "C" void ParseSearch_140247EC0(SearchSlot*, KeyValues*);
+extern "C" void DeleteKeys_140475A30(KeyValues*);
+
+static FORCEINLINE DataCenterRequest* ResolveRequest(u32 handle)
+{
+    u32 index = handle & 0xffff;
+    if (index > 512)
+        return nullptr;
+    if (g_RequestSerials_14C064494[index].value != handle)
+        return nullptr;
+    return &g_Requests_14C113490[index];
+}
+}
+
+// @decomp va=0x140248170 symbol=ServerSearch_OnResponse status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE bool ServerSearch_OnResponse(DataCenterRequest* request, u32 index)
+{
+    auto* slot = &g_SearchSlots_162C612E8[index];
+    auto* resolved = ResolveRequest(slot->handle);
+    if (resolved != request || !slot->active || slot->closing)
+        return true;
+    if (request->response->status != 200)
+    {
+        slot->state = 2;
+        FinishSearch_1402476A0(slot);
+        return true;
+    }
+    const char* name = "empty server search results";
+    auto* root = new KeyValues(name);
+    if (Load_1404763C0(root, name, request->response->text, nullptr, nullptr, nullptr, 3))
+    {
+        ParseSearch_140247EC0(slot, root);
+        DeleteKeys_140475A30(root);
+    }
+    else
+    {
+        DeleteKeys_140475A30(root);
+        slot->state = 3;
+        FinishSearch_1402476A0(slot);
+    }
+    return true;
+}
+
+namespace
+{
+struct Model
+{
+    byte pad[0x110];
+    int type;
+    byte reserved[0x24];
+    KeyValues* keys;
+    u16 handle;
+};
+struct StudioHeader
+{
+    byte reserved[0x140];
+    int offset, length;
+};
+struct ModelCache
+{
+    struct Methods
+    {
+        void* slots[13];
+        StudioHeader* (*Get)(ModelCache*, u16, bool);
+    }* methods;
+};
+struct ModelInfo
+{
+    struct Methods
+    {
+        void* slots[4];
+        const char* (*GetName)(ModelInfo*, Model*);
+    }* methods;
+};
+struct CriticalSection;
+extern "C" CriticalSection g_ModelLock_160695928;
+extern "C" __declspec(dllimport) void EnterCriticalSection(CriticalSection*);
+extern "C" __declspec(dllimport) void LeaveCriticalSection(CriticalSection*);
+extern "C" ModelCache* g_ModelCache_14D40B328;
+extern "C" ModelInfo g_ModelInfo_14173B210;
+}
+
+// @decomp va=0x1402588d0 symbol=Model_GetKeyValues status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE KeyValues* Model_GetKeyValues(void*, Model* model)
+{
+    EnterCriticalSection(&g_ModelLock_160695928);
+    if (!model->keys)
+    {
+        const char* text;
+        if (model->type == 3)
+        {
+            auto* cache = g_ModelCache_14D40B328;
+            auto* header = cache->methods->Get(cache, model->handle, false);
+            if (header)
+                text = header->length ? reinterpret_cast<const char*>(header) + header->offset : nullptr;
+            else
+                text = nullptr;
+        }
+        else
+            text = nullptr;
+        auto* root = new KeyValues("");
+        auto* info = &g_ModelInfo_14173B210;
+        const char* name = info->methods->GetName(info, model);
+        if (Load_1404763C0(root, name, text, nullptr, nullptr, nullptr, 3))
+            model->keys = root;
+        else if (root)
+        {
+            Release_140473210(root);
+            KeyValues::operator delete(root);
+        }
+    }
+    auto* keys = model->keys;
+    LeaveCriticalSection(&g_ModelLock_160695928);
+    return keys;
 }

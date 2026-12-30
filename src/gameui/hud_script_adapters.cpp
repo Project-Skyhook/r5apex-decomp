@@ -40,7 +40,6 @@ namespace HudElemHandleAdapters {
 
 extern "C"
 {
-    bool  SQ_GetEntity_hea(SQVM* vm, void** outEnt);
     void  SQ_PushHandle_hea(SQVM* vm, SQTempHandle* h);
     void  SQ_ReleaseRef_hea(void* pool, void* obj);
     void  SQ_Free_hea(void* p, u64 size);
@@ -70,7 +69,7 @@ template <SQTempHandle* (*Fn)(void*, SQTempHandle*)>
 static __forceinline s32 HudElemHandleAdapter(SQVM* vm)
 {
     void* ent;
-    if (!SQ_GetEntity_hea(vm, &ent))
+    if (!ScriptNative::GetReceiver(vm, &ent))
         return -1;
     SQTempHandle buf;
     PushHandleAndRelease(vm, *Fn(ent, &buf));

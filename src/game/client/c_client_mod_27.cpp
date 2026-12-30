@@ -698,6 +698,22 @@ extern "C" int Hud_ApplyVector_140985B60(void* self, VM* vm)
 
 extern "C" void ApplyPair_140986540(void*, int, float, float, int);
 
+// @decomp va=0x140986070 symbol=HudEntNative_Impl_140986070 status=cleaned name=HudWidget::Script_HideOverTime subsys=hud_and_rui
+extern "C" int HudEntNative_Impl_140986070(void* self, VM* vm)
+{
+    // HideOverTime requires a numeric duration and accepts an optional interpolator.
+    float duration;
+    int interpolator = 0;
+    Read(vm->args[1], duration);
+    if (int(vm->top) - *reinterpret_cast<int*>(vm->pad + 0x54) >= 3)
+    {
+        Read(vm->args[2], interpolator);
+        Pop(vm);
+    }
+    ApplyPair_140986540(self, 0, duration, 0.0f, interpolator);
+    return 0;
+}
+
 // @decomp va=0x140986400 symbol=Hud_ApplyPair_140986400 status=cleaned name=HudWidget::ScriptApplyPair subsys=hud_and_rui
 extern "C" int Hud_ApplyPair_140986400(void* self, VM* vm)
 {

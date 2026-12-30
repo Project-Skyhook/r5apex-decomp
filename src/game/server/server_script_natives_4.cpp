@@ -194,7 +194,6 @@ extern const char g_szErrStr_SSN4[];
 extern const char g_szErrMode_SSN4[];
 extern const char g_szErrIdx_SSN4[];
 
-u8 sq_getentity_SSN4(SQVM_SSN4* vm, void** outEnt);
 void sq_pushentity_SSN4(SQVM_SSN4* vm, void* ent);
 void sq_pushstring_SSN4(SQVM_SSN4* vm, const char* s, s32 len);
 void sq_pushasset_SSN4(SQVM_SSN4* vm, const char* s, s32 len);
@@ -267,7 +266,7 @@ static FORCEINLINE f32 SQGetFloat_SSN4(SQObject_SSN4* arg)
 extern "C" DECOMP_NOINLINE s32 SQEnt_ClearHandle6D7C_SSN4(SQVM_SSN4* vm)
 {
     u8* ent;
-    if (!sq_getentity_SSN4(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(u32*)(ent + 0x6d7c) = 0xffffffffu;
     return SQCheckError_SSN4(vm, 0);
@@ -277,7 +276,7 @@ extern "C" DECOMP_NOINLINE s32 SQEnt_ClearHandle6D7C_SSN4(SQVM_SSN4* vm)
 extern "C" DECOMP_NOINLINE s32 SQEnt_QueryFlag6E8_SSN4(SQVM_SSN4* vm)
 {
     IServerEntVT_SSN4* ent;
-    if (!sq_getentity_SSN4(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     ScriptNative::PushBool(vm, ent->QueryFlag6E8());
     return SQCheckError_SSN4(vm, 1);
@@ -287,7 +286,7 @@ extern "C" DECOMP_NOINLINE s32 SQEnt_QueryFlag6E8_SSN4(SQVM_SSN4* vm)
 extern "C" DECOMP_NOINLINE s32 SQEnt_SetModel_SSN4(SQVM_SSN4* vm)
 {
     u8* ent;
-    if (!sq_getentity_SSN4(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     SQObject_SSN4* arg = &vm->m_pStackBase[1];
     u8* p = ent;
@@ -301,7 +300,7 @@ extern "C" DECOMP_NOINLINE s32 SQEnt_SetModel_SSN4(SQVM_SSN4* vm)
 extern "C" DECOMP_NOINLINE s32 SQEnt_ClearAllFlagBits_SSN4(SQVM_SSN4* vm)
 {
     void* ent;
-    if (!sq_getentity_SSN4(vm, &ent))
+    if (!ScriptNative::GetReceiver(vm, &ent))
         return -1;
     EntVoidInt64_SSN4(ent, -1);
     return SQCheckError_SSN4(vm, 0);
@@ -311,7 +310,7 @@ extern "C" DECOMP_NOINLINE s32 SQEnt_ClearAllFlagBits_SSN4(SQVM_SSN4* vm)
 extern "C" DECOMP_NOINLINE s32 SQEnt_CheckMode3D8_SSN4(SQVM_SSN4* vm)
 {
     IServerEntVT_SSN4* ent;
-    if (!sq_getentity_SSN4(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     s32 mode = SQGetInt_SSN4(&vm->m_pStackBase[1]);
     u8 res;
@@ -332,7 +331,7 @@ extern "C" DECOMP_NOINLINE s32 SQEnt_CheckMode3D8_SSN4(SQVM_SSN4* vm)
 extern "C" DECOMP_NOINLINE s32 sym(SQVM_SSN4* vm) \
 { \
     u8* ent; \
-    if (!sq_getentity_SSN4(vm, (void**)&ent)) \
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent)) \
         return -1; \
     u8 val = (vm->m_pStackBase[1].m_nInt != 0); \
     u8* p = ent; \
@@ -348,7 +347,7 @@ extern "C" DECOMP_NOINLINE s32 sym(SQVM_SSN4* vm) \
 extern "C" DECOMP_NOINLINE s32 SQEnt_HasKeyValue_SSN4(SQVM_SSN4* vm)
 {
     IServerEntVT_SSN4* ent;
-    if (!sq_getentity_SSN4(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     SQObject_SSN4* arg = &vm->m_pStackBase[1];
     const char* name = arg->m_pStr->m_szVal;
@@ -362,7 +361,7 @@ extern "C" DECOMP_NOINLINE s32 SQEnt_HasKeyValue_SSN4(SQVM_SSN4* vm)
 extern "C" DECOMP_NOINLINE s32 SQEnt_HasNonZeroFloat1218_SSN4(SQVM_SSN4* vm)
 {
     u8* ent;
-    if (!sq_getentity_SSN4(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     ScriptNative::PushBool(vm, *(f32*)(ent + 0x1218) != 0.0f);
     return SQCheckError_SSN4(vm, 1);

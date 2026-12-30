@@ -150,7 +150,6 @@ extern "C" u64 g_nActiveHandle_SSN3;
 extern "C" u8 g_bTimerStarted_SSN3;
 extern "C" u64 g_nTimerStartTsc_SSN3;
 
-extern "C" u8 sq_getentity_SSN3(SQVM_SSN3* vm, void** outEnt);
 extern "C" void sq_newarray_SSN3(SQVM_SSN3* vm, s32 size);
 extern "C" void sq_pushobject_SSN3(SQVM_SSN3* vm, SQObject_SSN3 obj);
 extern "C" void sq_arrayappend_SSN3(SQVM_SSN3* vm, s32 idx);
@@ -555,7 +554,7 @@ extern "C" s32 SQ_GetItemDefName_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_GetKeyValueStr_SSN3(SQVM_SSN3* vm)
 {
     void* ent;
-    if (!sq_getentity_SSN3(vm, &ent))
+    if (!ScriptNative::GetReceiver(vm, &ent))
         return -1;
     const char* s = EntGetKeyValStr_SSN3(ent, vm->m_pStackBase[1].m_pStr->m_szVal);
     return SQPushStringAndCheck_SSN3(vm, s);
@@ -565,7 +564,7 @@ extern "C" s32 SQEnt_GetKeyValueStr_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_GetIndexedStr_SSN3(SQVM_SSN3* vm)
 {
     void* ent;
-    if (!sq_getentity_SSN3(vm, &ent))
+    if (!ScriptNative::GetReceiver(vm, &ent))
         return -1;
     s32 idx = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     const char* outStr;
@@ -577,7 +576,7 @@ extern "C" s32 SQEnt_GetIndexedStr_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_GetTwoIntStr_SSN3(SQVM_SSN3* vm)
 {
     void* ent;
-    if (!sq_getentity_SSN3(vm, &ent))
+    if (!ScriptNative::GetReceiver(vm, &ent))
         return -1;
     SQObject_SSN3* base = vm->m_pStackBase;
     s32 b = SQGetIntArg_SSN3(&base[2]);
@@ -590,7 +589,7 @@ extern "C" s32 SQEnt_GetTwoIntStr_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_GetCustomName_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     const char* s = "";
@@ -603,7 +602,7 @@ extern "C" s32 SQEnt_GetCustomName_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQPlayer_GetStateName_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     return SQPushStringAndCheck_SSN3(vm, g_pszStateNames_SSN3[*(u8*)(ent + 0x5ef0)]);
@@ -613,7 +612,7 @@ extern "C" s32 SQPlayer_GetStateName_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQPlayer_GetSettingsStr_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     const char* s = *(const char**)(*(u8**)(ent + 0x5f08) + g_nPlayerStrOff_SSN3);
@@ -624,7 +623,7 @@ extern "C" s32 SQPlayer_GetSettingsStr_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQPlayer_GetFlag65a6Str_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     const char* s = (*(u8*)(ent + 0x65a6) != 0) ? "freelook" : "orbit";
@@ -635,7 +634,7 @@ extern "C" s32 SQPlayer_GetFlag65a6Str_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQPlayer_GetFlag65a5Str_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     const char* s = (*(u8*)(ent + 0x65a5) != 0) ? "freelook" : "orbit";
@@ -666,7 +665,7 @@ extern "C" s32 SQ_LookupAssetStr1_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQPlayer_GetCurrentSettingsAsset_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ptr = *(u8**)((u8*)rawEnt + 0x5f10);
     return SQPushAssetAndCheck_SSN3(vm, *(const char**)(ptr + 0x10));
@@ -712,7 +711,7 @@ extern "C" s32 SQ_GameRulesBoolFlag_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_HasTeamBit_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     s32 bit = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     u32 mask = *(u32*)((u8*)rawEnt + 0x21c);
@@ -725,7 +724,7 @@ extern "C" s32 SQEnt_HasTeamBit_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_IsSolid_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     bool b = (*(u8*)(ent + 0x354) != 0) && ((*(u8*)(ent + 0x350) & 0x44) == 0);
@@ -737,7 +736,7 @@ extern "C" s32 SQEnt_IsSolid_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_IsState4Or7_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     s32 st = *(s32*)((u8*)rawEnt + 0x17fc);
     bool b = (st == 4) || (st == 7);
@@ -749,7 +748,7 @@ extern "C" s32 SQEnt_IsState4Or7_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_IsAliveAndActive_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     u32 b = 0;
@@ -812,7 +811,7 @@ extern "C" s32 SQ_IsNamedItemEnabled_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQPlayer_HasDualFlag6781_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     bool b = (*(u8*)(ent + 0x67b8) != 0) && (*(u8*)(ent + 0x6781) != 0);
@@ -824,7 +823,7 @@ extern "C" s32 SQPlayer_HasDualFlag6781_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQPlayer_HasDualFlag6780_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     bool b = (*(u8*)(ent + 0x67b8) != 0) && (*(u8*)(ent + 0x6780) != 0);
@@ -836,7 +835,7 @@ extern "C" s32 SQPlayer_HasDualFlag6780_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQPlayer_HasNamedFlag_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u64 bit = LookupBitFlag_SSN3(vm->m_pStackBase[1].m_pStr->m_szVal);
     u32 b;
@@ -852,7 +851,7 @@ extern "C" s32 SQPlayer_HasNamedFlag_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQPlayer_HasFlag6efc_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     u8 b = EntCheckFlag_SSN3(ent);
@@ -866,7 +865,7 @@ extern "C" s32 SQPlayer_HasFlag6efc_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQPlayer_NotFlag6efc_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     bool ok = EntCheckFlag_SSN3(ent);
@@ -878,7 +877,7 @@ extern "C" s32 SQPlayer_NotFlag6efc_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQPlayer_IsInMoveStateRange_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     bool b = (*(u8*)(ent + 0x308) == 0xc) && ((u32)(*(s32*)(ent + 0x66a8) - 3) <= 9u);
@@ -944,7 +943,7 @@ extern "C" s32 SQ_RegisterPhaseName_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQPlayer_GetBitFlag128_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     s32 bit = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     if ((u32)bit > 0x7fu)
@@ -986,7 +985,7 @@ extern "C" s32 SQ_SetSlotVecA_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_GetBitMask64_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     s32 bit = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     if ((u32)bit > 0x3fu)
@@ -1000,7 +999,7 @@ extern "C" s32 SQEnt_GetBitMask64_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQPlayer_StartVecAction_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     SQObject_SSN3* base = vm->m_pStackBase;
     u8* ent = (u8*)rawEnt;
@@ -1022,7 +1021,7 @@ extern "C" s32 SQPlayer_StartVecAction_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_SetClampedInt167c_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     s32 val = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     if (val <= 0)
@@ -1056,7 +1055,7 @@ extern "C" s32 SQ_GetItemDefSubName_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_ClearBitMask64_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     s32 bit = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     if ((u32)bit > 0x40u)
@@ -1070,7 +1069,7 @@ extern "C" s32 SQEnt_ClearBitMask64_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_SetBitMask64_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     s32 bit = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     if ((u32)bit > 0x40u)
@@ -1084,7 +1083,7 @@ extern "C" s32 SQEnt_SetBitMask64_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_RestoreSolid_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     if (*(u8*)(ent + 0x354) == 0 && *(u32*)(ent + 0x3b0) != 0)
@@ -1131,7 +1130,7 @@ extern "C" s32 SQ_SetThreeFloatParams_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_GetAttachmentVec_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     s32 idx = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     const Vector* v = EntGetAttachmentVec_SSN3(rawEnt, idx, 1);
@@ -1143,7 +1142,7 @@ extern "C" s32 SQEnt_GetAttachmentVec_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQPlayer_GetMoveStateVec_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     const Vector* v;
@@ -1220,7 +1219,7 @@ extern "C" s32 SQ_GetTrackDuration_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_SetOptionalObj_SSN3(SQVM_SSN3* vm)
 {
     void* ent;
-    if (!sq_getentity_SSN3(vm, &ent))
+    if (!ScriptNative::GetReceiver(vm, &ent))
         return -1;
     SQObject_SSN3 obj = vm->m_pStackBase[1];
     EntSetOptObj_SSN3(ent, (obj.m_nType == 0x1000001u) ? nullptr : &obj);
@@ -1231,7 +1230,7 @@ extern "C" s32 SQEnt_SetOptionalObj_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_ApplyToHierarchy_SSN3(SQVM_SSN3* vm)
 {
     void* ent;
-    if (!sq_getentity_SSN3(vm, &ent))
+    if (!ScriptNative::GetReceiver(vm, &ent))
         return -1;
     EntApplyOp_SSN3(ent);
     void* a = EntGetChildA_SSN3(ent);
@@ -1247,7 +1246,7 @@ extern "C" s32 SQEnt_ApplyToHierarchy_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_SetMode0To2_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     s32 mode = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     if ((u32)mode <= 2u)
@@ -1261,7 +1260,7 @@ extern "C" s32 SQEnt_SetMode0To2_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_GetScriptId64_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     EntRefreshScript_SSN3(ent);
@@ -1274,7 +1273,7 @@ extern "C" s32 SQEnt_GetScriptId64_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_CallNonNegIndex_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     s32 idx = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     if (idx < 0)
@@ -1288,7 +1287,7 @@ extern "C" s32 SQEnt_CallNonNegIndex_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_SetSubFlag99_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* sub = *(u8**)((u8*)rawEnt + 0x3b8);
     if (sub)
@@ -1313,7 +1312,7 @@ extern "C" s32 SQ_SetTwoFloatsDirect_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_ClearInt167c_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     s32 ret = -1;
     *(s32*)((u8*)rawEnt + 0x167c) = ret;
@@ -1329,7 +1328,7 @@ extern "C" s32 SQEnt_ClearInt167c_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_ClearStateEC_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     if (*(s32*)(ent + 0xec) != 0)
@@ -1414,7 +1413,7 @@ extern "C" s32 SQ_BeginPhase0To1_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_ZeroThreeDwords1638_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     u8* ent = (u8*)rawEnt;
     *(u64*)(ent + 0x163c) = 0;
@@ -1426,7 +1425,7 @@ extern "C" s32 SQEnt_ZeroThreeDwords1638_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQEnt_ZeroInt167c_SSN3(SQVM_SSN3* vm)
 {
     void* rawEnt;
-    if (!sq_getentity_SSN3(vm, &rawEnt))
+    if (!ScriptNative::GetReceiver(vm, &rawEnt))
         return -1;
     *(u32*)((u8*)rawEnt + 0x167c) = 0;
     return SQCheckErrorVoid_SSN3(vm);

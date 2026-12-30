@@ -871,6 +871,8 @@ struct Label
         void* slots4[15];
         u16 (*SetWideText)(Label*, const wchar_t*);
         u16 (*SetNarrowText)(Label*, const char*);
+        void* slotsAfterText[41];
+        void (*SetAction)(Label*, void*);
     }* methods;
     byte reserved[0x280];
     void* image;
@@ -918,14 +920,28 @@ struct Input
 extern "C" Input* g_Input_14D40B3B8;
 extern "C" int Compare_140466D30(const char*, const char*);
 extern "C" void* CopyAction_140475760(void*);
+struct Item
+{
+    Label* label;
+    int prev, next;
+};
+struct Menu
+{
+    byte reserved[0x298];
+    Item* items;
+    u32 capacity;
+    byte pad[0x20];
+    int last;
+    byte padding[0x350 - 0x2c8];
+    byte flags;
+};
+extern "C" void SetCommand_1404BD910(Label*, void*);
 extern "C" Localize* g_Localize_14D40B388;
 extern "C" void SetTextImage_1404FEE10(void*, const char*, const char**, int);
 }
 
-// @decomp va=0x1404bec80 symbol=MessageBox_SetText_1404BEC80 status=cleaned name=vgui::GuiMessageBox::MessageBox_SetText subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void MessageBox_SetText_1404BEC80(MessageBox* element, const char* text)
+static FORCEINLINE void ApplyLabelText(Label* label, const char* text)
 {
-    auto label = element->label;
     SetTextImage_1404FEE10(label->image, text, nullptr, 0);
     auto methods = label->methods;
     u16 index;
@@ -941,6 +957,34 @@ extern "C" DECOMP_NOINLINE void MessageBox_SetText_1404BEC80(MessageBox* element
     label->currentY = label->initialY;
     label->methods->InvalidateLayout(label, false, false);
     label->methods->OnTextChanged(label);
+}
+
+// @decomp va=0x14050d940 symbol=Menu_UpdateItem status=cleaned subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void Menu_UpdateItem(Menu* menu, int id, const char* text, void* action, void* command)
+{
+    if (unsigned(id) < menu->capacity && id <= menu->last)
+    {
+        Item* items = menu->items;
+        if (items[ptrdiff_t(id)].prev != id || items[ptrdiff_t(id)].next == id)
+        {
+            Label* label = menu->items[id].label;
+            if (label)
+            {
+                ApplyLabelText(label, text);
+                label->methods->SetAction(label, action);
+                if (command)
+                    SetCommand_1404BD910(label, command);
+            }
+        }
+    }
+    menu->flags |= 4;
+}
+
+// @decomp va=0x1404bec80 symbol=MessageBox_SetText_1404BEC80 status=cleaned name=vgui::GuiMessageBox::MessageBox_SetText subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void MessageBox_SetText_1404BEC80(MessageBox* element, const char* text)
+{
+    auto label = element->label;
+    ApplyLabelText(label, text);
     element->methods->InvalidateLayout(element, false, false);
 }
 

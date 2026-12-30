@@ -12,6 +12,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import check_data_refs
+import pefile
 import verify_match as vm
 from auto_perm import store_orders
 from audit_relocs import _literal_bytes, audit_object_path, named_function_address
@@ -32,6 +33,36 @@ from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_vector_fmod_runtime(self):
+        # The compiler lowers four independent fmodf calls to this library helper.
+        cl, _, _ = vm.find_msvc_cl(None)
+        library = cl.parents[3] / "lib/x64/libcmt.lib" if cl else None
+        binary = vm.ROOT / vm.load_config()["binary_path"]
+        if not library or not library.is_file() or not binary.is_file():
+            self.skipTest("Requires the matching x64 runtime library and executable")
+        archive = library.read_bytes()
+        self.assertEqual(archive[:8], b"!<arch>\n")
+        # The first linker member maps symbol names to big-endian member offsets.
+        count, = struct.unpack_from(">I", archive, 68)
+        symbol = "__vdecl_fmodf4"
+        names = archive[72 + 4 * count:].split(b"\0", count)
+        member, = struct.unpack_from(">I", archive, 72 + 4 * names.index(symbol.encode()))
+        length = int(archive[member + 48:member + 58])
+        with tempfile.TemporaryDirectory() as folder:
+            obj = Path(folder) / "vector.obj"
+            obj.write_bytes(archive[member + 60:member + 60 + length])
+            body = vm.parse_coff_obj(obj)[symbol]
+        data = bytearray(body["bytes"])
+        start = RUNTIME_TARGETS[symbol]
+        self.assertEqual(len(body["relocs"]), 4)
+        for reloc in body["relocs"]:
+            off = reloc["offset"]
+            self.assertEqual((reloc["target"], reloc["type"]), ("fmodf", 4))
+            self.assertEqual(data[off - 1:off + 4], b"\xe8\0\0\0\0")
+            struct.pack_into("<i", data, off, RUNTIME_TARGETS["fmodf"] - (start + off + 4))
+        with pefile.PE(str(binary), fast_load=True) as pe:
+            self.assertEqual(pe.get_data(start - pe.OPTIONAL_HEADER.ImageBase, len(data)), data)
+
     def test_guard_calls(self):
         va = 0x140001000
         guard = 0x169000000

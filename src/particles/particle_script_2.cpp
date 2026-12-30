@@ -850,7 +850,6 @@ extern const char g_szBadTargetIdxWarn2[];
 extern const char g_szBadTargetEntWarn2[];
 
 void* SQ_GetUserData2(void* v, SQObject2* pObj, void* pTag);
-u8 SQ_GetThisPtr2(HSQUIRRELVM2* v, void** ppOut);
 void Ent_AttachByIdx2(void* pEntA, s32 nIdx, void* pEntB);
 void Ent_SetVecByIdx2A(void* pEnt, s32 nIdx, const Vector* pVec);
 void Ent_SetVecByIdx2B(void* pEnt, s32 nIdx, const Vector* pVec);
@@ -885,7 +884,7 @@ static __forceinline f32 SQ_ArgToFloat2(const SQObject2& obj)
 extern "C" DECOMP_NOINLINE s32 SQ_This_SetFloat24AC(HSQUIRRELVM2* v)
 {
     u8* pThis;
-    if (!SQ_GetThisPtr2(v, (void**)&pThis))
+    if (!ScriptNative::GetReceiver(v, (void**)&pThis))
         return -1;
     f32 flVal = SQ_ArgToFloat2(v->m_pStackBase[1]);
     *(f32*)(pThis + 0x24ac) = flVal;

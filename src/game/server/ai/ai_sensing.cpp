@@ -721,7 +721,6 @@ extern "C"
     extern AIScriptEnvHolder* g_pAIScriptEnv;
     extern u8 g_AISymbolTable[8];
 
-    extern bool sq_getentity_ai_s(SQVMAI_Sensing* v, void** ppOut);
     extern void sq_pushstring_ai_s(SQVMAI_Sensing* v, const char* pszStr, s32 nLen);
     extern const char* AI_RetStrHelper(void* pEnt);
     extern void AI_SetVecBool(void* pEnt, const f32* pVec, bool bFlag);
@@ -962,7 +961,7 @@ extern "C" DECOMP_NOINLINE void CAI_SetMoveTolerance(AI_ActorCommon* pActor, voi
 extern "C" DECOMP_NOINLINE s32 SQBind_AI_SetFlagB8C(SQVMAI_Sensing* v)
 {
     u8* pEnt;
-    if (!sq_getentity_ai_s(v, (void**)&pEnt))
+    if (!ScriptNative::GetReceiver(v, (void**)&pEnt))
         return -1;
     pEnt[0xB8C] = (v->m_pStackBase[1].m_Val.nInt != 0);
     if (!v->m_pShared->m_bHasError)
@@ -975,7 +974,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_AI_SetFlagB8C(SQVMAI_Sensing* v)
 extern "C" DECOMP_NOINLINE s32 SQBind_AI_SetVecBool(SQVMAI_Sensing* v)
 {
     void* pEnt;
-    if (!sq_getentity_ai_s(v, &pEnt))
+    if (!ScriptNative::GetReceiver(v, &pEnt))
         return -1;
     AI_SetVecBool(pEnt, &v->m_pStackBase[1].m_flVecX, v->m_pStackBase[2].m_Val.nInt != 0);
     if (!v->m_pShared->m_bHasError)

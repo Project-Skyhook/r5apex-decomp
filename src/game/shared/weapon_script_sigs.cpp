@@ -92,7 +92,6 @@ extern "C" void* g_pHudMgr_WSS;
 extern "C" void* g_pAssetsKV_WSS;
 extern "C" CGlobalVars_WSS* g_pGlobals_WSS;
 
-extern "C" u8 SQ_GetEntity_WSS(HSquirrelVM_WSS* v, void** ppEnt);
 extern "C" void* SQ_GetTypedEntity_WSS(HSquirrelVM_WSS* v, SQObject_WSS* pObj, void* pDesc);
 extern "C" void SQVM_PushEntObjNull_5a90b0(HSquirrelVM_WSS* v, void* pEnt);
 extern "C" void SQVM_PushEntObjNullGS(HSquirrelVM_WSS* v, void* pEnt);
@@ -383,7 +382,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_get_asset_kv_140a6ecc0(HSquirrelV
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_is_active_140fe0720(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     u32 bVal;
     if (*((u8*)ent + 0xe6c) != 0)
@@ -398,7 +397,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_is_active_140fe0720(HSquirrelVM_WSS*
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_get_settings_str_141024270(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     u8* pSettings = *(u8**)((u8*)ent + 0x15a8);
     const char* psz = (const char*)(pSettings + 0x6f8 + *(u16*)(pSettings + 0x25a));
@@ -410,7 +409,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_get_settings_str_141024270(HSquirrel
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_get_inline_str_1410252f0(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     SQ_PushString_WSS(v, (const char*)((u8*)ent + 0x15b0), -1);
     return SQ_Finish_WSS(v, 1);
@@ -420,7 +419,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_get_inline_str_1410252f0(HSquirrelVM
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_has_burst_141022690(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     u8* p = (u8*)ent;
     u32 bVal = (*(f32*)(p + 0x1d58) > 0.0f && p[0x1d67] != 0) ? 1u : 0u;
@@ -432,7 +431,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_has_burst_141022690(HSquirrelVM_WSS*
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_is_reloading_141022a80(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     u8* p = (u8*)ent;
     u32 bVal = (*(s32*)(p + 0x1234) == 7 && *(f32*)(p + 0x1568) > g_pGlobals_WSS->m_flCurTime) ? 1u : 0u;
@@ -444,7 +443,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_is_reloading_141022a80(HSquirrelVM_W
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_is_cooling_141024160(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     f32 flEnd = *(f32*)((u8*)ent + 0x154c);
     u32 bVal = (flEnd == -1.0f || flEnd > g_pGlobals_WSS->m_flCurTime) ? 1u : 0u;
@@ -456,7 +455,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_is_cooling_141024160(HSquirrelVM_WSS
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_can_zoom_141024ff0(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     u8* p = (u8*)ent;
     u32 bVal = (p[0x1240] >= 1u && p[0x29e4] != 0) ? 1u : 0u;
@@ -468,7 +467,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_can_zoom_141024ff0(HSquirrelVM_WSS* 
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_is_full_zoom_1410269e0(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     u8* p = (u8*)ent;
     u32 bVal = (p[0x1cce] != 0 && *(f32*)(p + 0x1544) == 1.0f) ? 1u : 0u;
@@ -480,7 +479,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_is_full_zoom_1410269e0(HSquirrelVM_W
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_has_charge_mode_1410270a0(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     u32 bVal = (*(f32*)((u8*)ent + 0x1ca4) != 0.0f) ? 1u : 0u;
     ScriptNative::PushBool(v, bVal);
@@ -491,7 +490,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_has_charge_mode_1410270a0(HSquirrelV
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_is_sustained_discharge_141027f00(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     u8* p = (u8*)ent;
     u32 bVal;
@@ -634,7 +633,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_TypedEnt_void_140fe36f0(HSquirrelVM_WSS* v)
 extern "C" DECOMP_NOINLINE s32 SQ_Ent_ResetTimer_140fe0480(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     u8* p = (u8*)ent;
     *(f32*)(p + 0x1140) = -1.0f;
@@ -646,7 +645,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Ent_ResetTimer_140fe0480(HSquirrelVM_WSS* v)
 extern "C" DECOMP_NOINLINE s32 SQ_Ent_SetFloatPair_140fe1250(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     u8* base = v->m_pStackBase;
     f32 f2 = SQ_ReadFloat_WSS(base, 0x20);
@@ -661,7 +660,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Ent_SetFloatPair_140fe1250(HSquirrelVM_WSS* v)
 extern "C" DECOMP_NOINLINE s32 SQ_Ent_SetLightParams_141037840(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     u8* base = v->m_pStackBase;
     s32 bRaw = *(s32*)(base + 0x48);
@@ -688,7 +687,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Ent_SetLightParams_141037840(HSquirrelVM_WSS* 
 extern "C" DECOMP_NOINLINE s32 SQ_Ent_SetLightDefault_141037710(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     u8* base = v->m_pStackBase;
     s32 bRaw = *(s32*)(base + 0x48);
@@ -714,7 +713,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Ent_SetLightDefault_141037710(HSquirrelVM_WSS*
 extern "C" DECOMP_NOINLINE s32 SQ_Missile_SetParams_140fe0ba0(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     u8* base = v->m_pStackBase;
     f32 f7 = SQ_ReadFloat_WSS(base, 0x90);
@@ -744,7 +743,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Missile_SetParams_140fe0ba0(HSquirrelVM_WSS* v
 extern "C" DECOMP_NOINLINE s32 SQ_Ent_GetAssetName_141037d90(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     u64 key = *(u64*)((u8*)ent + 0xb48);
     u32 idx = (u32)key & 0x3ffffu;
@@ -772,7 +771,7 @@ template <u32 VarOff>
 static __forceinline s32 SQ_WeaponEnt_SetNetInt_Impl_WSS(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     s32 val = SQ_ReadInt_WSS(v->m_pStackBase, 0x10);
     u8* p = (u8*)ent;
@@ -788,7 +787,7 @@ template <u32 HandleOff>
 static __forceinline s32 SQ_Ent_GetSvHandle_Impl_WSS(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     void* target = ResolveSvEHandle_WSS(*(u32*)((u8*)ent + HandleOff));
     SQVM_PushEntObjNullGS(v, target);
@@ -1155,7 +1154,7 @@ extern "C" void Weapon_DispatchEffect_Cl_B7(void* wpn, const Vector* v1, const V
 extern "C" DECOMP_NOINLINE s32 SQ_Proj_SetLifetime_140fe2860(HSquirrelVM_WSS* v)
 {
     void* ent;
-    if (!SQ_GetEntity_WSS(v, &ent))
+    if (!ScriptNative::GetReceiver(v, &ent))
         return -1;
     f32 dur = SQ_ReadFloat_WSS(v->m_pStackBase, 0x10);
     u8* p = (u8*)ent;

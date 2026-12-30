@@ -3,6 +3,7 @@
 
 #include "tier0/platform.h"
 #include <cstdarg>
+#include "studio_draw_queue.h"
 
 // ============================================================================
 // Data Structures
@@ -107,20 +108,6 @@ struct StudioViewState_t
     float     m_flB;      // +0x3C
     u8        m_pad40[0x114];
     s32       m_nFlag154; // +0x154
-};
-
-struct StudioMidBlock_t
-{
-    u8 data[0x50]; // 5 * 16 bytes -> 3 blocks = 0xF0 (matches 5+5+5 movups pattern!)
-};
-
-struct StudioConfigBlock_t
-{
-    u32 h00, h04, h08, h0C, h10, h14, h18, h1C, h20, h24, h28, h2C, h30, h34, h38, h3C, h40, h44;
-    StudioMidBlock_t m_mid0; // +0x48..+0x97
-    StudioMidBlock_t m_mid1; // +0x98..+0xE7
-    StudioMidBlock_t m_mid2; // +0xE8..+0x137
-    u32 t0, t1, t2, t3, t4, t5; // +0x138..+0x14F
 };
 
 struct StudioTexMipObj_t
@@ -418,25 +405,6 @@ struct StudioDebugPos_t
     float x, y, z;
 };
 
-struct StudioQueueBuf_t
-{
-    u64 m_pad00;
-    u8* m_pData;   // +0x08
-    u32 m_nOffset; // +0x10
-};
-
-struct StudioQueueDrawCmd_t
-{
-    void*               m_pFunc;  // +0x00
-    void*               m_pCtx;   // +0x08
-    StudioConfigBlock_t m_Config; // +0x10..+0x15F
-    u32                 m_nArg9;  // +0x160
-    u32                 m_pad164; // +0x164
-    u64                 m_nArg5;  // +0x168
-    u32                 m_nArg6;  // +0x170
-    u32                 m_nArg7;  // +0x174
-};
-
 // ============================================================================
 // External APIs & globals
 // ============================================================================
@@ -446,10 +414,6 @@ extern void*            g_CRefCountBaseVtable;
 extern void*            g_IDataCacheSectionVtable;
 extern void*            g_SharedVfunc1F9940Vtable;
 extern void*            g_ResListObjVtable;
-extern u8               g_StudioQueueDrawId[1];
-extern u8               g_StudioRenderObj[1];
-extern StudioQueueBuf_t* (*g_pfnStudioQueueAlloc)(void* pId, u32 nSize, u32 nAlign);
-extern void             (*g_pfnStudioQueueSubmit)(u32 nSize);
 extern u8               g_MDLCacheLock[0x28];
 extern MDLCacheSlot_t*  g_pMDLCacheSlots;
 extern char             g_szButtonCategoryNames[8][64];
@@ -492,7 +456,6 @@ extern void             ResListObj_AddPair(void* pList, ResListPair_t* pPair);
 extern float            SendTable_DecodeFloat(void* a, void* b, void* c);
 extern u32              StudioTex_ComputeMip(StudioTexMipObj_t* self, s32 nAxis, u32 nDim, u32 nMip);
 extern void             MDLCacheEntry_Lock(void* pLock);
-extern void*            CRT_memset_sm(void* dst, s32 val, size_t n);
 extern void             MDLCacheEntry_Unlock(void* pLock);
 extern StudioAssetRec_t* StudioAsset_Lookup(void* pTable, u64 nKey);
 extern void             StudioSlot_Update(s32 nIdx, void* a, void* b);
@@ -858,18 +821,7 @@ extern "C" DECOMP_NOINLINE void CStudioRenderContext_QueueDrawCall(
     u32 nArg6,
     u32 nArg7)
 {
-    StudioQueueBuf_t* pBuf = g_pfnStudioQueueAlloc(g_StudioQueueDrawId, sizeof(StudioQueueDrawCmd_t), 7);
-    StudioQueueDrawCmd_t* pCmd = (StudioQueueDrawCmd_t*)(pBuf->m_pData + pBuf->m_nOffset);
-    CRT_memset_sm(pCmd, 0, sizeof(StudioQueueDrawCmd_t));
-    pCmd->m_pFunc = pFunc;
-    pCmd->m_pCtx = g_StudioRenderObj;
-    StudioConfigBlock_t tmp = *pConfig;
-    StudioConfigBlock_CopyAssign(&pCmd->m_Config, &tmp);
-    pCmd->m_nArg5 = nArg5;
-    pCmd->m_nArg6 = nArg6;
-    pCmd->m_nArg7 = nArg7;
-    pCmd->m_nArg9 = nArg9;
-    g_pfnStudioQueueSubmit(sizeof(StudioQueueDrawCmd_t));
+    Studio_EnqueueDraw(pFunc, nullptr, pConfig, nArg9, nArg5, nArg6, nArg7);
 }
 
 // @decomp va=0x1402176c0 symbol=SendTable_DecodeVec4Proxy status=cleaned name=SendTable_DecodeVec4Proxy subsys=engine_core

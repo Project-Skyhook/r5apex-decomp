@@ -3361,3 +3361,31 @@ extern "C" DECOMP_NOINLINE void C_GameMovement_LevelInit(u8* self)
     F_e6<u32>(self, 0x46C) = 0;
 }
 } // namespace ag_u19
+
+namespace ag_u3
+{
+struct CWrapProxy : CMatProxyBase
+{
+    ProxyInputParam minimum, maximum;
+};
+
+// @decomp va=0x140709160 symbol=CWrapProxy_OnBind_140709160 status=cleaned name=CWrapProxy_OnBind subsys=client_entities
+extern "C" DECOMP_NOINLINE void CWrapProxy_OnBind_140709160(CWrapProxy* self)
+{
+    float low = Proxy_GetFloatParam_1406e76a0(&self->minimum);
+    float high = Proxy_GetFloatParam_1406e76a0(&self->maximum);
+    if (low >= high)
+    {
+        Proxy_SetFloat_1406e7a50(self, Proxy_GetFloatParam_1406e76a0(&self->minimum));
+        return;
+    }
+    float v[4];
+    ReadMatVarVec4(self->m_pResult, self->m_nSrc1Idx, self->m_nSrc1Type, v);
+    for (int i = 0; i < 4; ++i)
+        v[i] = fmodf(v[i] - low, high - low) + low;
+    if (self->m_nComponent >= 0)
+        Proxy_SetFloat_1406e7a50(self, v[0]);
+    else
+        Proxy_SetVec4_1406e7c30(self, v[0], v[1], v[2], v[3]);
+}
+}

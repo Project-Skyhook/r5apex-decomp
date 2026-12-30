@@ -861,8 +861,7 @@ extern "C" DECOMP_NOINLINE CBaseEntity* FindEntityByNameWithin_140D375E0(void*, 
     return nullptr;
 }
 
-// @decomp va=0x140d374d0 symbol=FindEntityByNameNearest_140D374D0 status=cleaned name=sub_140d374d0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE CBaseEntity* FindEntityByNameNearest_140D374D0(void*, const char* name, const Vector* origin, float maxDist)
+static FORCEINLINE CBaseEntity* FindByNameNearest(const char* name, const Vector* origin, float maxDist)
 {
     float bestDistSq = maxDist * maxDist;
     CBaseEntity* best = nullptr;
@@ -889,6 +888,36 @@ extern "C" DECOMP_NOINLINE CBaseEntity* FindEntityByNameNearest_140D374D0(void*,
         ent = FindEntityByName_140D37240(nullptr, reinterpret_cast<u8*>(ent), name, nullptr, nullptr, nullptr, 0);
     }
     return best;
+}
+
+// @decomp va=0x140d374d0 symbol=FindEntityByNameNearest_140D374D0 status=cleaned name=sub_140d374d0 subsys=server_and_world
+extern "C" DECOMP_NOINLINE CBaseEntity* FindEntityByNameNearest_140D374D0(void*, const char* name, const Vector* origin, float maxDist)
+{
+    return FindByNameNearest(name, origin, maxDist);
+}
+
+static DECOMP_NOINLINE CBaseEntity* ScriptFindByNameNearest_140D374D0(void*, const char* name, const Vector* origin, float maxDist,
+    CBaseEntity* = nullptr, CBaseEntity* = nullptr, CBaseEntity* = nullptr)
+{
+    return FindByNameNearest(name, origin, maxDist);
+}
+
+// @decomp va=0x140e64860 size=118 symbol=SQ_FindEntityByNameNearest status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 SQ_FindEntityByNameNearest(SQVM* v)
+{
+    u8* args = v->m_pArgs;
+    float radius = (*reinterpret_cast<u32*>(args + 0x30) == 0x5000004u)
+        ? *reinterpret_cast<float*>(args + 0x38)
+        : static_cast<float>(*reinterpret_cast<s32*>(args + 0x38));
+    const char* name = *reinterpret_cast<const char**>(args + 0x18);
+    const Vector* origin = reinterpret_cast<const Vector*>(args + 0x24);
+    CBaseEntity* entity = ScriptFindByNameNearest_140D374D0(nullptr, name + 0x40, origin, radius);
+    PushEnt_140B38440(v, entity);
+    SQVM_Shared* shared = v->m_pShared;
+    if (shared->m_nError == 0)
+        return 1;
+    ThrowError_141055B50(shared->m_pStack, v);
+    return -1;
 }
 
 extern "C"

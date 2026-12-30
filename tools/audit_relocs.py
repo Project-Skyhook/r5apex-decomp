@@ -53,6 +53,8 @@ RUNTIME_TARGETS = {
     "memmove": 0x14119E100,
     "memset": 0x14119FFD0,
     "memcmp": 0x14119FEF0,
+    "fmodf": 0x141201D94,
+    "__vdecl_fmodf4": 0x1411FE460,
     "strncpy": 0x1411BD6D0,
     "strcmp": 0x1411C3A50,
     "strncmp": 0x1411BC620,

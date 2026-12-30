@@ -42,7 +42,6 @@ struct SQVM_SEP
 };
 
 extern "C" CEntInfo_SEP g_EntInfoArray_SEP[];
-extern "C" u8 sq_getentity_SEP(SQVM_SEP* vm, void** outEnt);
 extern "C" void sq_pushentity_SEP(SQVM_SEP* vm, void* ent);
 extern "C" void sq_pushstring_SEP(SQVM_SEP* vm, const char* s, s32 len);
 extern "C" void sq_pushvector_141061D30(SQVM_SEP* vm, const Vector* v);
@@ -86,7 +85,7 @@ static FORCEINLINE void* ResolveEntityHandle_SEP(const u32* pHandle)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140d177d0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0xfc);
     ScriptNative::PushBool(vm, b);
@@ -97,7 +96,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140d177d0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140d1d060(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x4ac);
     ScriptNative::PushBool(vm, b);
@@ -108,7 +107,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140d1d060(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140d22a40(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0xdc0);
     ScriptNative::PushBool(vm, b);
@@ -119,7 +118,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140d22a40(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140d240f0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0xcf4);
     ScriptNative::PushBool(vm, b);
@@ -130,7 +129,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140d240f0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140d26110(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0xb14);
     ScriptNative::PushBool(vm, b);
@@ -141,7 +140,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140d26110(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6cd70(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x78f5);
     ScriptNative::PushBool(vm, b);
@@ -152,7 +151,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6cd70(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6ce30(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x78f4);
     ScriptNative::PushBool(vm, b);
@@ -163,7 +162,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6ce30(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6d010(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x6968);
     ScriptNative::PushBool(vm, b);
@@ -174,7 +173,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6d010(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6d120(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x695f);
     ScriptNative::PushBool(vm, b);
@@ -185,7 +184,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6d120(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6d180(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x695c);
     ScriptNative::PushBool(vm, b);
@@ -196,7 +195,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6d180(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6d1e0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x6955);
     ScriptNative::PushBool(vm, b);
@@ -207,7 +206,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6d1e0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6e440(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x5e74);
     ScriptNative::PushBool(vm, b);
@@ -218,7 +217,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6e440(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6e770(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x635c);
     ScriptNative::PushBool(vm, b);
@@ -229,7 +228,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6e770(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6f210(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x5cc5);
     ScriptNative::PushBool(vm, b);
@@ -240,7 +239,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6f210(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6f300(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x5cc4);
     ScriptNative::PushBool(vm, b);
@@ -251,7 +250,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6f300(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6f480(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x5cb8);
     ScriptNative::PushBool(vm, b);
@@ -262,7 +261,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e6f480(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e72990(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x6ecc);
     ScriptNative::PushBool(vm, b);
@@ -273,7 +272,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e72990(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e73860(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x5e3c);
     ScriptNative::PushBool(vm, b);
@@ -284,7 +283,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e73860(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e74b80(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x6588);
     ScriptNative::PushBool(vm, b);
@@ -295,7 +294,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e74b80(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e76a40(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x7b88);
     ScriptNative::PushBool(vm, b);
@@ -306,7 +305,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e76a40(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e77150(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x67c5);
     ScriptNative::PushBool(vm, b);
@@ -317,7 +316,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e77150(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e77270(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x6106);
     ScriptNative::PushBool(vm, b);
@@ -328,7 +327,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e77270(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e77460(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x6945);
     ScriptNative::PushBool(vm, b);
@@ -339,7 +338,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e77460(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e77530(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x6d24);
     ScriptNative::PushBool(vm, b);
@@ -350,7 +349,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e77530(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e77590(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x6699);
     ScriptNative::PushBool(vm, b);
@@ -361,7 +360,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e77590(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e7a840(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x6910);
     ScriptNative::PushBool(vm, b);
@@ -372,7 +371,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e7a840(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e7c020(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     u32 b = *(u8*)(ent + 0x65a4);
     ScriptNative::PushBool(vm, b);
@@ -383,7 +382,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_get_0x140e7c020(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d13de0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(bool*)(ent + 0xc1) = (vm->m_pStackBase[1].m_nInt != 0);
     return SQCheckError_SEP(vm, 0);
@@ -393,7 +392,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d13de0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d13e40(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(bool*)(ent + 0xc0) = (vm->m_pStackBase[1].m_nInt != 0);
     return SQCheckError_SEP(vm, 0);
@@ -403,7 +402,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d13e40(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d13f00(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(bool*)(ent + 0x63a) = (vm->m_pStackBase[1].m_nInt != 0);
     return SQCheckError_SEP(vm, 0);
@@ -413,7 +412,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d13f00(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d17680(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(bool*)(ent + 0x639) = (vm->m_pStackBase[1].m_nInt != 0);
     return SQCheckError_SEP(vm, 0);
@@ -423,7 +422,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d17680(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d20090(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(bool*)(ent + 0x1719) = (vm->m_pStackBase[1].m_nInt != 0);
     return SQCheckError_SEP(vm, 0);
@@ -433,7 +432,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d20090(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d22080(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(bool*)(ent + 0xcf7) = (vm->m_pStackBase[1].m_nInt != 0);
     return SQCheckError_SEP(vm, 0);
@@ -443,7 +442,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d22080(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d22aa0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(bool*)(ent + 0xeb8) = (vm->m_pStackBase[1].m_nInt != 0);
     return SQCheckError_SEP(vm, 0);
@@ -453,7 +452,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d22aa0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d26170(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(bool*)(ent + 0xb14) = (vm->m_pStackBase[1].m_nInt != 0);
     return SQCheckError_SEP(vm, 0);
@@ -463,7 +462,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140d26170(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140e6cd10(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(bool*)(ent + 0x78f5) = (vm->m_pStackBase[1].m_nInt != 0);
     return SQCheckError_SEP(vm, 0);
@@ -473,7 +472,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140e6cd10(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140e6cdd0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(bool*)(ent + 0x78f4) = (vm->m_pStackBase[1].m_nInt != 0);
     return SQCheckError_SEP(vm, 0);
@@ -483,7 +482,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140e6cdd0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140e73320(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(bool*)(ent + 0x62a9) = (vm->m_pStackBase[1].m_nInt != 0);
     return SQCheckError_SEP(vm, 0);
@@ -493,7 +492,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140e73320(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140e73380(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     *(bool*)(ent + 0x62a8) = (vm->m_pStackBase[1].m_nInt != 0);
     return SQCheckError_SEP(vm, 0);
@@ -503,7 +502,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bool_set_0x140e73380(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140c8a780(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushstring_SEP(vm, (const char*)(ent + 0xbfc), -1);
     return SQCheckError_SEP(vm, 1);
@@ -513,7 +512,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140c8a780(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140c8af00(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushstring_SEP(vm, (const char*)(ent + 0xc20), -1);
     return SQCheckError_SEP(vm, 1);
@@ -523,7 +522,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140c8af00(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140d1c630(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushstring_SEP(vm, (const char*)(ent + 0x288), -1);
     return SQCheckError_SEP(vm, 1);
@@ -533,7 +532,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140d1c630(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140d1c8e0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushstring_SEP(vm, (const char*)(ent + 0x248), -1);
     return SQCheckError_SEP(vm, 1);
@@ -543,7 +542,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140d1c8e0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140e6e510(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushstring_SEP(vm, (const char*)(ent + 0x5ec5), -1);
     return SQCheckError_SEP(vm, 1);
@@ -553,7 +552,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140e6e510(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140e6e650(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushstring_SEP(vm, (const char*)(ent + 0x5eb5), -1);
     return SQCheckError_SEP(vm, 1);
@@ -563,7 +562,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140e6e650(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140e6e6e0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushstring_SEP(vm, (const char*)(ent + 0x5e75), -1);
     return SQCheckError_SEP(vm, 1);
@@ -573,7 +572,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140e6e6e0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140e72c90(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushstring_SEP(vm, (const char*)(ent + 0x5960), -1);
     return SQCheckError_SEP(vm, 1);
@@ -583,7 +582,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_str_get_0x140e72c90(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140d1bc50(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x3cc));
     return SQCheckError_SEP(vm, 1);
@@ -593,7 +592,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140d1bc50(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140d1bd10(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x468));
     return SQCheckError_SEP(vm, 1);
@@ -603,7 +602,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140d1bd10(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140d1c4c0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x554));
     return SQCheckError_SEP(vm, 1);
@@ -613,7 +612,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140d1c4c0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e5c7d0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushvector_140C47320(vm, (const Vector*)(ent + 0x5f08));
     return SQCheckError_SEP(vm, 1);
@@ -623,7 +622,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e5c7d0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e6de80(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x6620));
     return SQCheckError_SEP(vm, 1);
@@ -633,7 +632,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e6de80(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e6dee0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x6614));
     return SQCheckError_SEP(vm, 1);
@@ -643,7 +642,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e6dee0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e6df40(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x6608));
     return SQCheckError_SEP(vm, 1);
@@ -653,7 +652,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e6df40(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e6dfa0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x65fc));
     return SQCheckError_SEP(vm, 1);
@@ -663,7 +662,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e6dfa0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e7a570(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x6548));
     return SQCheckError_SEP(vm, 1);
@@ -673,7 +672,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e7a570(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flagbit_get_0x140d138a0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     ScriptNative::PushBool(vm, (*(u32*)(ent + 0xd8) >> 11) & 1u);
     return SQCheckError_SEP(vm, 1);
@@ -683,7 +682,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flagbit_get_0x140d138a0(SQVM_SEP* v
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flagbit_get_0x140d1aef0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     ScriptNative::PushBool(vm, (*(u32*)(ent + 0x230) >> 21) & 1u);
     return SQCheckError_SEP(vm, 1);
@@ -693,7 +692,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flagbit_get_0x140d1aef0(SQVM_SEP* v
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flagbit_get_0x140d1cf10(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     ScriptNative::PushBool(vm, (*(u32*)(ent + 0x234) >> 15) & 1u);
     return SQCheckError_SEP(vm, 1);
@@ -703,7 +702,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flagbit_get_0x140d1cf10(SQVM_SEP* v
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flagbit_get_0x140e74120(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     ScriptNative::PushBool(vm, (*(u32*)(ent + 0x6128) >> 15) & 1u);
     return SQCheckError_SEP(vm, 1);
@@ -713,7 +712,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flagbit_get_0x140e74120(SQVM_SEP* v
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flagbit_get_0x140e74290(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     ScriptNative::PushBool(vm, (*(u32*)(ent + 0x6128) >> 14) & 1u);
     return SQCheckError_SEP(vm, 1);
@@ -723,7 +722,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flagbit_get_0x140e74290(SQVM_SEP* v
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flagbit_get_0x140e78ec0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     ScriptNative::PushBool(vm, (*(u32*)(ent + 0x5e0) >> 25) & 1u);
     return SQCheckError_SEP(vm, 1);
@@ -733,7 +732,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flagbit_get_0x140e78ec0(SQVM_SEP* v
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flagbit_get_0x140e78f30(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     ScriptNative::PushBool(vm, (*(u32*)(ent + 0x234) >> 14) & 1u);
     return SQCheckError_SEP(vm, 1);
@@ -743,7 +742,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flagbit_get_0x140e78f30(SQVM_SEP* v
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e6bd00(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     f32 val = SQGetFloat_SEP(&vm->m_pStackBase[1]);
     u8* p = ent;
@@ -756,7 +755,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e6bd00(SQVM_SEP
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e78430(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     f32 val = SQGetFloat_SEP(&vm->m_pStackBase[1]);
     u8* p = ent;
@@ -769,7 +768,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e78430(SQVM_SEP
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e784b0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     f32 val = SQGetFloat_SEP(&vm->m_pStackBase[1]);
     u8* p = ent;
@@ -782,7 +781,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e784b0(SQVM_SEP
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e78530(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     f32 val = SQGetFloat_SEP(&vm->m_pStackBase[1]);
     u8* p = ent;
@@ -795,7 +794,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e78530(SQVM_SEP
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e785b0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     f32 val = SQGetFloat_SEP(&vm->m_pStackBase[1]);
     u8* p = ent;
@@ -808,7 +807,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e785b0(SQVM_SEP
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_int_set_0x140c8b840(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     s32 val = SQGetInt_SEP(&vm->m_pStackBase[1]);
     *(s32*)(ent + 0xdc8) = val;
@@ -819,7 +818,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_int_set_0x140c8b840(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_int_set_0x140c8c7c0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     s32 val = SQGetInt_SEP(&vm->m_pStackBase[1]);
     *(s32*)(ent + 0x102c) = val;
@@ -830,7 +829,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_int_set_0x140c8c7c0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_int_set_0x140d1fa40(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     s32 val = SQGetInt_SEP(&vm->m_pStackBase[1]);
     *(s32*)(ent + 0x1680) = val;
@@ -841,7 +840,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_int_set_0x140d1fa40(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_int_set_0x140e75b60(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     s32 val = SQGetInt_SEP(&vm->m_pStackBase[1]);
     *(s32*)(ent + 0x6dc4) = val;
@@ -852,7 +851,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_int_set_0x140e75b60(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_int_set_0x140e75dd0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     s32 val = SQGetInt_SEP(&vm->m_pStackBase[1]);
     *(s32*)(ent + 0x6d9c) = val;
@@ -863,7 +862,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_int_set_0x140e75dd0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bit0_get_0x140c8d480(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     ScriptNative::PushBool(vm, (*(u8*)(ent + 0x11f4)) & 1u);
     return SQCheckError_SEP(vm, 1);
@@ -873,7 +872,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bit0_get_0x140c8d480(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bit0_get_0x140d128c0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     ScriptNative::PushBool(vm, (*(u8*)(ent + 0xdb)) & 1u);
     return SQCheckError_SEP(vm, 1);
@@ -883,7 +882,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bit0_get_0x140d128c0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bit0_get_0x140d21e30(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     ScriptNative::PushBool(vm, (*(u8*)(ent + 0x237)) & 1u);
     return SQCheckError_SEP(vm, 1);
@@ -893,7 +892,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bit0_get_0x140d21e30(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bit0_get_0x140e658d0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     ScriptNative::PushBool(vm, (*(u8*)(ent + 0x1210)) & 1u);
     return SQCheckError_SEP(vm, 1);
@@ -903,7 +902,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bit0_get_0x140e658d0(SQVM_SEP* vm)
 extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_bit0_get_0x140e789a0(SQVM_SEP* vm)
 {
     u8* ent;
-    if (!sq_getentity_SEP(vm, (void**)&ent))
+    if (!ScriptNative::GetReceiver(vm, (void**)&ent))
         return -1;
     ScriptNative::PushBool(vm, (*(u8*)(ent + 0xda)) & 1u);
     return SQCheckError_SEP(vm, 1);

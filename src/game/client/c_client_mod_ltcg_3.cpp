@@ -1080,3 +1080,68 @@ extern "C" void Hud_Init_14099B780()
     frame_14D4DCFF8 = 0;
 }
 } // namespace src_m7
+
+namespace src_m0
+{
+// @decomp va=0x1408b2110 symbol=RelativePosition_1408B2110 status=cleaned name=RelativePosition subsys=client_entities
+extern "C" DECOMP_NOINLINE Vector* RelativePosition_1408B2110(Vector* result, Vector* origin, Vector* parent, Vector* point)
+{
+    Matrix local, inverse;
+    {
+        Vector parentAngles = {parent->x, parent->y, parent->z};
+        AngleMatrix_14042CFC0(&parentAngles, &local);
+    }
+    local.rows[0][3] = origin->x;
+    local.rows[1][3] = origin->y;
+    local.rows[2][3] = origin->z;
+    Invert_14042B580(&local, &inverse);
+    result->x = inverse.rows[0][0] * point->x + inverse.rows[0][1] * point->y + inverse.rows[0][2] * point->z + inverse.rows[0][3];
+    result->y = inverse.rows[1][0] * point->x + inverse.rows[1][1] * point->y + inverse.rows[1][2] * point->z + inverse.rows[1][3];
+    result->z = inverse.rows[2][0] * point->x + inverse.rows[2][1] * point->y + inverse.rows[2][2] * point->z + inverse.rows[2][3];
+    return result;
+}
+
+extern "C" bool Intersect_14031B270(const Matrix*, const Vector*, const Vector*, const Matrix*, const Vector*, const Vector*, float);
+
+// @decomp va=0x1408b6f00 symbol=IntersectOrientedBoxes_1408B6F00 status=cleaned name=IntersectOrientedBoxes subsys=client_entities
+extern "C" DECOMP_NOINLINE bool IntersectOrientedBoxes_1408B6F00(const Vector* origin, const Vector* angles, const Vector* mins, const Vector* maxs,
+    const Vector* otherOrigin, const Vector* otherAngles, const Vector* otherMins, const Vector* otherMaxs, float tolerance)
+{
+    Matrix first, second;
+    Vector a = {angles->x, angles->y, angles->z};
+    Vector b = {otherAngles->x, otherAngles->y, otherAngles->z};
+    AngleMatrix_14042CFC0(&a, &first);
+    first.rows[0][3] = origin->x;
+    first.rows[1][3] = origin->y;
+    first.rows[2][3] = origin->z;
+    AngleMatrix_14042CFC0(&b, &second);
+    second.rows[0][3] = otherOrigin->x;
+    second.rows[1][3] = otherOrigin->y;
+    second.rows[2][3] = otherOrigin->z;
+    return Intersect_14031B270(&first, mins, maxs, &second, otherMins, otherMaxs, tolerance);
+}
+}
+
+namespace src_m0
+{
+extern "C" void Warning_1408DDB70(const char*, ...);
+extern "C" void Update_14061F810(u8*);
+
+// @decomp va=0x1408b1e20 symbol=WorldToLocalPosition_1408B1E20 status=cleaned name=WorldToLocalPosition subsys=client_entities
+extern "C" DECOMP_NOINLINE Vector WorldToLocalPosition_1408B1E20(u8* entity, const Vector* point)
+{
+    if (!entity)
+    {
+        Warning_1408DDB70("No entity given\n");
+        return *point;
+    }
+    Update_14061F810(entity);
+    Matrix inverse;
+    Invert_14042B580(reinterpret_cast<const Matrix*>(entity + 0x870), &inverse);
+    Vector result;
+    result.x = inverse.rows[0][0] * point->x + inverse.rows[0][1] * point->y + inverse.rows[0][2] * point->z + inverse.rows[0][3];
+    result.y = inverse.rows[1][0] * point->x + inverse.rows[1][1] * point->y + inverse.rows[1][2] * point->z + inverse.rows[1][3];
+    result.z = inverse.rows[2][0] * point->x + inverse.rows[2][1] * point->y + inverse.rows[2][2] * point->z + inverse.rows[2][3];
+    return result;
+}
+}

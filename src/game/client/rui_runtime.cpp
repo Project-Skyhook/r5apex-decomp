@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 
 // ---------------------------------------------------------------------------
@@ -130,7 +131,6 @@ extern u8 g_HudElementTypeTag[];
 
 void FreeSizedRui(void* pMem, size_t nSize);
 void* Script_CastHudElement(void* pObj, void* pObjDup, void* pTypeTag);
-void Script_RaiseError(const char* pszFmt, ...);
 void Panel_SetFlagsHud(CScriptVGuiPanel* pPanel, int nArg, u8 bFlag119, u8 bFlag118);
 bool sq_getentity_rui(SQVMHandleRui_t* sqvm, void** ppOutEnt);
 void sq_pushhudobj_rui(SQVMHandleRui_t* sqvm, void* pObj);
@@ -247,7 +247,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97dd80(void* pObj)
             return;
         }
     }
-    Script_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x14097ecb0 symbol=HudElement_IsAutoTextEnabled status=cleaned name=sub_14097ecb0 subsys=hud_and_rui
@@ -269,7 +269,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97f970(void* pObj)
             return;
         }
     }
-    Script_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x14097fa20 symbol=HudElem_Trampoline_97fa20 status=cleaned name=sub_14097fa20 subsys=hud_and_rui
@@ -284,7 +284,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97fa20(void* pObj)
             return;
         }
     }
-    Script_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x14097fb30 symbol=HudElem_Trampoline_97fb30 status=cleaned name=sub_14097fb30 subsys=hud_and_rui
@@ -299,7 +299,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97fb30(void* pObj)
             return;
         }
     }
-    Script_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140980460 symbol=HudElem_Trampoline_980460 status=cleaned name=sub_140980460 subsys=hud_and_rui
@@ -314,7 +314,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980460(void* pObj)
             return;
         }
     }
-    Script_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140980990 symbol=HudElem_Trampoline_980990 status=cleaned name=sub_140980990 subsys=hud_and_rui
@@ -329,7 +329,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980990(void* pObj)
             return;
         }
     }
-    Script_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140981660 symbol=HudElem_Trampoline_981660 status=cleaned name=sub_140981660 subsys=hud_and_rui
@@ -344,7 +344,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981660(void* pObj)
             return;
         }
     }
-    Script_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140981720 symbol=HudElem_Trampoline_981720 status=cleaned name=sub_140981720 subsys=hud_and_rui
@@ -359,7 +359,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981720(void* pObj)
             return;
         }
     }
-    Script_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140982fb0 symbol=HudElem_Trampoline_982fb0 status=cleaned name=sub_140982fb0 subsys=hud_and_rui
@@ -374,7 +374,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_982fb0(void* pObj)
             return;
         }
     }
-    Script_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140984d00 symbol=HudElement_ForwardPanelFlags status=cleaned name=sub_140984d00 subsys=hud_and_rui
@@ -396,7 +396,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_984d20(void* pObj)
             return;
         }
     }
-    Script_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140984ea0 symbol=HudElem_Trampoline_984ea0 status=cleaned name=sub_140984ea0 subsys=hud_and_rui
@@ -411,7 +411,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_984ea0(void* pObj)
             return;
         }
     }
-    Script_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140984ff0 symbol=HudElem_Trampoline_984ff0 status=cleaned name=sub_140984ff0 subsys=hud_and_rui
@@ -426,7 +426,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_984ff0(void* pObj)
             return;
         }
     }
-    Script_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140986c00 symbol=HudElem_Trampoline_986c00 status=cleaned name=sub_140986c00 subsys=hud_and_rui
@@ -441,7 +441,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986c00(void* pObj)
             return;
         }
     }
-    Script_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x1409b1590 symbol=SQ_HudEntNative_9b1590 status=cleaned name=sub_1409b1590 subsys=hud_and_rui

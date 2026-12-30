@@ -2,6 +2,7 @@
 // boolean state queries, entity property mutators, and world script bindings.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
@@ -150,7 +151,6 @@ extern "C" u8 g_bTimerStarted_SSN3;
 extern "C" u64 g_nTimerStartTsc_SSN3;
 
 extern "C" u8 sq_getentity_SSN3(SQVM_SSN3* vm, void** outEnt);
-extern "C" void SQScript_RaiseError_SSN3(const char* fmt, ...);
 extern "C" void sq_newarray_SSN3(SQVM_SSN3* vm, s32 size);
 extern "C" void sq_pushobject_SSN3(SQVM_SSN3* vm, SQObject_SSN3 obj);
 extern "C" void sq_arrayappend_SSN3(SQVM_SSN3* vm, s32 idx);
@@ -919,21 +919,21 @@ extern "C" s32 SQ_RegisterPhaseName_SSN3(SQVM_SSN3* vm)
     s32 phase = g_nScriptPhase_SSN3;
     if (phase < 1)
     {
-        SQScript_RaiseError_SSN3("Can't register '%s' - Haven't called BeginRegisteringFunctions().", name);
+        DevWarning_8ddb70("Can't register '%s' - Haven't called BeginRegisteringFunctions().", name);
     }
     else if (phase > 2)
     {
-        SQScript_RaiseError_SSN3("Can't register '%s' - Already called BeginRegisteringFunctions(). Untyped functions are not supported for level scripts.", name);
+        DevWarning_8ddb70("Can't register '%s' - Already called BeginRegisteringFunctions(). Untyped functions are not supported for level scripts.", name);
     }
     else
     {
         s32 rc = RegisterPhaseEntry_SSN3(vm, name, 0, 0xff, 0);
         if (rc == 2)
-            SQScript_RaiseError_SSN3("Couldn't register '%s' - not enough room left in buffer", name);
+            DevWarning_8ddb70("Couldn't register '%s' - not enough room left in buffer", name);
         else if (rc == 3)
-            SQScript_RaiseError_SSN3("Client function '%s' already registered.", name);
+            DevWarning_8ddb70("Client function '%s' already registered.", name);
         else if (rc == 1)
-            SQScript_RaiseError_SSN3("Client function '%s' name is too long.", name);
+            DevWarning_8ddb70("Client function '%s' name is too long.", name);
         else
             ++g_nPhaseCount_SSN3;
     }
@@ -948,7 +948,7 @@ extern "C" s32 SQPlayer_GetBitFlag128_SSN3(SQVM_SSN3* vm)
         return -1;
     s32 bit = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     if ((u32)bit > 0x7fu)
-        SQScript_RaiseError_SSN3("Passive %d out of max range [0-%d)\n", bit, 0x80);
+        DevWarning_8ddb70("Passive %d out of max range [0-%d)\n", bit, 0x80);
     u64 word = *(u64*)((u8*)rawEnt + 0x5ff0 + ((u64)(u32)bit >> 6) * 8);
     ScriptNative::PushBool(vm, (word & (1ull << (bit & 0x3f))) != 0);
     return SQCheckError_SSN3(vm);
@@ -990,7 +990,7 @@ extern "C" s32 SQEnt_GetBitMask64_SSN3(SQVM_SSN3* vm)
         return -1;
     s32 bit = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     if ((u32)bit > 0x3fu)
-        SQScript_RaiseError_SSN3("Invalid realm index %i for realm check. Should be from 0 to %d.", bit, 0x3f);
+        DevWarning_8ddb70("Invalid realm index %i for realm check. Should be from 0 to %d.", bit, 0x3f);
     u64 mask = *(u64*)((u8*)rawEnt + 0xae8);
     ScriptNative::PushBool(vm, (mask & (1ull << (u32)bit)) != 0);
     return SQCheckError_SSN3(vm);
@@ -1006,14 +1006,14 @@ extern "C" s32 SQPlayer_StartVecAction_SSN3(SQVM_SSN3* vm)
     u8* ent = (u8*)rawEnt;
     if (*(void**)(ent + 0x78d8) != nullptr)
     {
-        SQScript_RaiseError_SSN3("Player is already recording animation");
+        DevWarning_8ddb70("Player is already recording animation");
     }
     else
     {
         *(u64*)(ent + 0x78e0) = 0;
         EntStartAction_SSN3(ent, &base[1].m_vecVal, &base[2].m_vecVal);
         if (*(void**)(ent + 0x78d8) == nullptr)
-            SQScript_RaiseError_SSN3("Can't record player animations: too many animation recordings loaded\n");
+            DevWarning_8ddb70("Can't record player animations: too many animation recordings loaded\n");
     }
     return SQCheckErrorVoid_SSN3(vm);
 }
@@ -1026,9 +1026,9 @@ extern "C" s32 SQEnt_SetClampedInt167c_SSN3(SQVM_SSN3* vm)
         return -1;
     s32 val = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     if (val <= 0)
-        SQScript_RaiseError_SSN3("Priority(%d) must be greater than %d. Use ClearNPCPriorityOverride() to stop overriding AI priority", val, 0);
+        DevWarning_8ddb70("Priority(%d) must be greater than %d. Use ClearNPCPriorityOverride() to stop overriding AI priority", val, 0);
     else if (val >= 1000)
-        SQScript_RaiseError_SSN3("Priority(%d) must be less than %d", val, 1000);
+        DevWarning_8ddb70("Priority(%d) must be less than %d", val, 1000);
     else
         *(s32*)((u8*)rawEnt + 0x167c) = val;
     return SQCheckErrorVoid_SSN3(vm);
@@ -1041,7 +1041,7 @@ extern "C" s32 SQ_GetItemDefSubName_SSN3(SQVM_SSN3* vm)
     CItemDef_SSN3* item;
     if (idx < 1 || idx >= g_nItemDefCount_SSN3)
     {
-        SQScript_RaiseError_SSN3("Invalid damage def id %d", idx);
+        DevWarning_8ddb70("Invalid damage def id %d", idx);
         item = &g_pItemDefs_SSN3[0];
     }
     else
@@ -1060,7 +1060,7 @@ extern "C" s32 SQEnt_ClearBitMask64_SSN3(SQVM_SSN3* vm)
         return -1;
     s32 bit = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     if ((u32)bit > 0x40u)
-        SQScript_RaiseError_SSN3("Attempted to remove entity from realm %i with index less than 0 or greater than %d.", bit, 0x3f);
+        DevWarning_8ddb70("Attempted to remove entity from realm %i with index less than 0 or greater than %d.", bit, 0x3f);
     u8* ent = (u8*)rawEnt;
     EntSetBitMask_SSN3(ent, *(u64*)(ent + 0xae8) & ~(1ull << (u32)bit));
     return SQCheckErrorVoid_SSN3(vm);
@@ -1074,7 +1074,7 @@ extern "C" s32 SQEnt_SetBitMask64_SSN3(SQVM_SSN3* vm)
         return -1;
     s32 bit = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     if ((u32)bit > 0x40u)
-        SQScript_RaiseError_SSN3("Attempted to add entity to realm %i with index less than 0 or greater than %d.", bit, 0x3f);
+        DevWarning_8ddb70("Attempted to add entity to realm %i with index less than 0 or greater than %d.", bit, 0x3f);
     u8* ent = (u8*)rawEnt;
     EntSetBitMask_SSN3(ent, *(u64*)(ent + 0xae8) | (1ull << (u32)bit));
     return SQCheckErrorVoid_SSN3(vm);
@@ -1103,7 +1103,7 @@ extern "C" s32 SQ_GetItemDefFlag_SSN3(SQVM_SSN3* vm)
     CItemDef_SSN3* item;
     if (idx < 1 || idx >= g_nItemDefCount_SSN3)
     {
-        SQScript_RaiseError_SSN3("Invalid damage def id %d", idx);
+        DevWarning_8ddb70("Invalid damage def id %d", idx);
         item = &g_pItemDefs_SSN3[0];
     }
     else
@@ -1153,7 +1153,7 @@ extern "C" s32 SQPlayer_GetMoveStateVec_SSN3(SQVM_SSN3* vm)
     }
     else
     {
-        SQScript_RaiseError_SSN3("GetMantlingEndPosition() called when the player is not even mantling\n");
+        DevWarning_8ddb70("GetMantlingEndPosition() called when the player is not even mantling\n");
         v = &g_vecZero_SSN3;
     }
     sq_pushvector_SSN3(vm, v);
@@ -1166,11 +1166,11 @@ extern "C" s32 SQ_PrecacheResInt_SSN3(SQVM_SSN3* vm)
     const char* name = vm->m_pStackBase[1].m_pStr->m_szVal;
     if (!name || name[0] == '\0')
     {
-        SQScript_RaiseError_SSN3("Empty model name.\n");
+        DevWarning_8ddb70("Empty model name.\n");
     }
     else if (PrecacheResourceInt_SSN3(name) == 0)
     {
-        SQScript_RaiseError_SSN3("Couldn't precache '%s'.\n", name);
+        DevWarning_8ddb70("Couldn't precache '%s'.\n", name);
     }
     return SQCheckErrorVoid_SSN3(vm);
 }
@@ -1181,11 +1181,11 @@ extern "C" s32 SQ_PrecacheResBool_SSN3(SQVM_SSN3* vm)
     const char* name = vm->m_pStackBase[1].m_pStr->m_szVal;
     if (!name || name[0] == '\0')
     {
-        SQScript_RaiseError_SSN3("Null weapon name\n");
+        DevWarning_8ddb70("Null weapon name\n");
     }
     else if (!PrecacheResourceBool_SSN3(name))
     {
-        SQScript_RaiseError_SSN3("Couldn't precache '%s'.\n", name);
+        DevWarning_8ddb70("Couldn't precache '%s'.\n", name);
     }
     return SQCheckErrorVoid_SSN3(vm);
 }
@@ -1197,7 +1197,7 @@ extern "C" s32 SQ_GetTrackDuration_SSN3(SQVM_SSN3* vm)
     s32 ret;
     if (!track)
     {
-        SQScript_RaiseError_SSN3("Parameter must be a recorded animation");
+        DevWarning_8ddb70("Parameter must be a recorded animation");
         ret = -1;
     }
     else
@@ -1253,7 +1253,7 @@ extern "C" s32 SQEnt_SetMode0To2_SSN3(SQVM_SSN3* vm)
     if ((u32)mode <= 2u)
         EntSetModeInt_SSN3_140B60A40(rawEnt, mode);
     else
-        SQScript_RaiseError_SSN3("SetTakeDamageType(): Invalid take damage type '%d'");
+        DevWarning_8ddb70("SetTakeDamageType(): Invalid take damage type '%d'");
     return SQCheckErrorVoid_SSN3(vm);
 }
 
@@ -1278,7 +1278,7 @@ extern "C" s32 SQEnt_CallNonNegIndex_SSN3(SQVM_SSN3* vm)
         return -1;
     s32 idx = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     if (idx < 0)
-        SQScript_RaiseError_SSN3("Energy must be positive to take energy. Tried to take %i energy\n");
+        DevWarning_8ddb70("Energy must be positive to take energy. Tried to take %i energy\n");
     else
         EntDB3_SubAmmoAndStamp(rawEnt, idx);
     return SQCheckErrorVoid_SSN3(vm);
@@ -1294,7 +1294,7 @@ extern "C" s32 SQEnt_SetSubFlag99_SSN3(SQVM_SSN3* vm)
     if (sub)
         *(u8*)(sub + 0x99) = (vm->m_pStackBase[1].m_nInt != 0);
     else
-        SQScript_RaiseError_SSN3("Entity has no physics object.");
+        DevWarning_8ddb70("Entity has no physics object.");
     return SQCheckErrorVoid_SSN3(vm);
 }
 
@@ -1345,7 +1345,7 @@ extern "C" s32 SQ_EndActiveSession_SSN3(SQVM_SSN3* vm)
 {
     if (!g_bActiveFlag_SSN3)
     {
-        SQScript_RaiseError_SSN3("Sorting spawn points without SpawnPoints_InitRatings");
+        DevWarning_8ddb70("Sorting spawn points without SpawnPoints_InitRatings");
     }
     else
     {
@@ -1363,7 +1363,7 @@ extern "C" s32 SQ_LookupNamedObj_SSN3(SQVM_SSN3* vm)
     s32 ret;
     if (!LookupNamedObject_SSN3(vm, s->m_szVal))
     {
-        SQScript_RaiseError_SSN3("Couldn't create template with name '%s'.", s->m_szVal);
+        DevWarning_8ddb70("Couldn't create template with name '%s'.", s->m_szVal);
         ret = 0;
     }
     else
@@ -1384,7 +1384,7 @@ extern "C" s32 SQ_StartPerfTimer_SSN3(SQVM_SSN3* vm)
 {
     if (g_bTimerStarted_SSN3)
     {
-        SQScript_RaiseError_SSN3("Timer already started.");
+        DevWarning_8ddb70("Timer already started.");
     }
     else
     {
@@ -1400,7 +1400,7 @@ extern "C" s32 SQ_BeginPhase0To1_SSN3(SQVM_SSN3* vm)
 {
     if (g_nScriptPhase_SSN3 != 0)
     {
-        SQScript_RaiseError_SSN3("Already called this function.");
+        DevWarning_8ddb70("Already called this function.");
     }
     else
     {
@@ -1438,7 +1438,7 @@ extern "C" s32 SQ_DispatchVarArgs7_SSN3(SQVM_SSN3* vm)
     s32 ret;
     if (vm->m_nTopIdx - vm->m_nStackBaseIdx != 7)
     {
-        SQScript_RaiseError_SSN3("Invalid number or parameters for AI_CreateDangerousArea");
+        DevWarning_8ddb70("Invalid number or parameters for AI_CreateDangerousArea");
         ret = -1;
     }
     else
@@ -1460,7 +1460,7 @@ extern "C" s32 SQ_DispatchVarArgs8_SSN3(SQVM_SSN3* vm)
     s32 ret;
     if (vm->m_nTopIdx - vm->m_nStackBaseIdx != 8)
     {
-        SQScript_RaiseError_SSN3("Invalid number or parameters for AI_CreateDangerousArea_Static");
+        DevWarning_8ddb70("Invalid number or parameters for AI_CreateDangerousArea_Static");
         ret = -1;
     }
     else

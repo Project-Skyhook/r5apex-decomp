@@ -1,6 +1,7 @@
 // Server-side entity destructors, copy operators, trace helpers, and initialization routines.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 #include <string.h>
 
@@ -190,7 +191,6 @@ extern "C" void* g_vtable_E38FF0_SEIO[];
 extern "C" void* g_vtable_D2A360_SEIO[];
 
 extern "C" void* FindNamedResource_SEIO(void* self, const char* name);
-extern "C" void LogError_SEIO(const char* fmt, ...);
 extern "C" void LogWarn_SEIO(const char* fmt, ...);
 extern "C" void NPC_InitSub_SEIO(void* self, void* target);
 extern "C" void NPC_PostSub_SEIO(void* self, void* target);
@@ -697,7 +697,7 @@ extern "C" DECOMP_NOINLINE void CAI_AttachTarget_0x140cb1f30(u8* self, void* tar
     void* cast = __RTDynamicCast_SEIO(target, 0, g_RTTI_Base_SEIO, g_RTTI_DerivedA_SEIO, 0);
     if (cast == NULL)
     {
-        LogError_SEIO("Argument is not a valid path node.");
+        DevWarning_8ddb70("Argument is not a valid path node.");
         return;
     }
     *(s32*)(self + 0x666c) = -1;
@@ -713,7 +713,7 @@ extern "C" DECOMP_NOINLINE void CAI_DetachTarget_0x140cb1fd0(u8* self, void* tar
     void* cast = __RTDynamicCast_SEIO(target, 0, g_RTTI_Base_SEIO, g_RTTI_DerivedA_SEIO, 0);
     if (cast == NULL)
     {
-        LogError_SEIO("Argument is not a valid path node.");
+        DevWarning_8ddb70("Argument is not a valid path node.");
         return;
     }
     NPC_PostSub_SEIO(self, cast);
@@ -854,13 +854,13 @@ extern "C" DECOMP_NOINLINE void CPlayer_EnsureSession_0x140dd9980(u8* self)
 {
     if (*(void**)(self + 0x78d8) != NULL)
     {
-        LogError_SEIO("Player is already recording animation");
+        DevWarning_8ddb70("Player is already recording animation");
         return;
     }
     *(u64*)(self + 0x78e0) = 0;
     PlayerInitSession_SEIO(self);
     if (*(void**)(self + 0x78d8) == NULL)
-        LogError_SEIO("Can't record player animations: too many animation recordings loaded\n");
+        DevWarning_8ddb70("Can't record player animations: too many animation recordings loaded\n");
 }
 
 // @decomp va=0x140df2a80 symbol=CPlayer_ApplySelfDamage_0x140df2a80 status=cleaned name=sub_140df2a80 subsys=server_and_world
@@ -899,7 +899,7 @@ extern "C" DECOMP_NOINLINE s32 CAssetTable_GetValA00_0x140e48ff0(const char* nam
     s32 idx = LookupAssetIndex_SEIO(name);
     if (idx < 0)
     {
-        LogError_SEIO("Invalid setting '%s'", name);
+        DevWarning_8ddb70("Invalid setting '%s'", name);
         return 0;
     }
     return g_pAssetTable_SEIO[idx].nValA00;
@@ -923,13 +923,13 @@ extern "C" DECOMP_NOINLINE u8* CAssetTable_LookupKeyValues_0x140c47b00(u8* outVa
     s32 idx = LookupAssetIndex_SEIO(assetName);
     if (idx < 0)
     {
-        LogError_SEIO("Invalid setting '%s'", assetName);
+        DevWarning_8ddb70("Invalid setting '%s'", assetName);
         return outVal;
     }
     void* kv = g_pAssetTable_SEIO[idx].pKeyValues;
     if (kv == NULL)
     {
-        LogError_SEIO("AI setting not loaded for '%s'", assetName);
+        DevWarning_8ddb70("AI setting not loaded for '%s'", assetName);
         return outVal;
     }
     void* sub = KeyValues_FindKey_SEIO(kv, keyName, false);

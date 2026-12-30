@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "game/shared/dx_geom_move.h"
 #include <stddef.h>
@@ -213,7 +214,6 @@ extern "C" {
     bool Wep_CheckOwnerSub_w3e_ws(void* sub, NotifyWep_w3e_ws* self);
     void Wep_OnOwnerValid_w3e_ws(NotifyWep_w3e_ws* self, s32 zero);
 
-    void Warning_w3e_ws(const char* fmt, ...);
     s32 LookupSeq_7c4cb0_w3e_ws(void* proxy, const char* name);
     const char* GetModelName_7dbd40_w3e_ws(void* proxy);
     void PlayGrappleSeq_9d5290_w3e_ws(GrapplePlayer_w3e_ws* player, s32 seq, s32 negOne);
@@ -450,27 +450,27 @@ extern "C" DECOMP_NOINLINE void ServerWep_NotifyOwner_fffcb0_w3e(NotifyWep_w3e_w
 extern "C" DECOMP_NOINLINE void PlayGrappleAttachedAnim_Cli_w3e(GrapplePlayer_w3e_ws* ent, const char* name) {
     GrapplePlayer_w3e_ws* player = ent ? ent->vtbl->GetPlayer(ent) : nullptr;
     if (!player) {
-        return Warning_w3e_ws("PlayGrappleAttachedAnimation(): Given entity is not a player\n");
+        return DevWarning_8ddb70("PlayGrappleAttachedAnimation(): Given entity is not a player\n");
     }
     if (!name || !*name) {
-        return Warning_w3e_ws("PlayGrappleAttachedAnimation(): No animation given\n");
+        return DevWarning_8ddb70("PlayGrappleAttachedAnimation(): No animation given\n");
     }
     void* proxy = LookupClient_w3e_ws(player->hProxy);
     if (!proxy) {
-        return Warning_w3e_ws("PlayGrappleAttachedAnimation(): No predicted first person proxy on player\n");
+        return DevWarning_8ddb70("PlayGrappleAttachedAnimation(): No predicted first person proxy on player\n");
     }
     s32 seq = LookupSeq_7c4cb0_w3e_ws(proxy, name);
     if (seq <= -1) {
-        return Warning_w3e_ws("PlayGrappleAttachedAnimation(): Animation sequence '%s' not found on model '%s'\n", name, GetModelName_7dbd40_w3e_ws(proxy));
+        return DevWarning_8ddb70("PlayGrappleAttachedAnimation(): Animation sequence '%s' not found on model '%s'\n", name, GetModelName_7dbd40_w3e_ws(proxy));
     }
     if (player->currentAnim && player->currentAnim != 5) {
-        return Warning_w3e_ws("PlayGrappleAttachedAnimation(): Player is already playing an animation\n");
+        return DevWarning_8ddb70("PlayGrappleAttachedAnimation(): Player is already playing an animation\n");
     }
     if (!player->grappleActive) {
-        return Warning_w3e_ws("PlayGrappleAttachedAnimation(): Player's grapple is not active\n");
+        return DevWarning_8ddb70("PlayGrappleAttachedAnimation(): Player's grapple is not active\n");
     }
     if (!player->grappleAttached) {
-        return Warning_w3e_ws("PlayGrappleAttachedAnimation(): Player's grapple is not attached\n");
+        return DevWarning_8ddb70("PlayGrappleAttachedAnimation(): Player's grapple is not attached\n");
     }
     PlayGrappleSeq_9d5290_w3e_ws(player, seq, -1);
     player->animPlaying = true;

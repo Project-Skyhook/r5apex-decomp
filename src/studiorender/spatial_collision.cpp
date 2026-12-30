@@ -1,6 +1,7 @@
 #include <intrin.h>
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
 // ============================================================================
@@ -220,7 +221,6 @@ extern "C"
     extern IUniformRandomStream* g_pUniformRandomStream;
 
     extern void Spatial_MemFreeSized(void* pPtr, u64 nSize);
-    extern void Spatial_RaiseError(const char* pFmt, ...);
     extern void C_CollisionProperty_CollisionToWorldSpace(C_CollisionPropFull* pThis, const Vector* pLocalPt, Vector* pOutWorld);
     extern void SpatialPartition_DestroyHandle(void* pMgr, u16 hPart);
     extern const char* C_BaseEntity_GetDebugName(C_EntityWithKeyValue* pThis);
@@ -300,7 +300,7 @@ extern "C" DECOMP_NOINLINE const char* BaseEntity_GetTargetNameScript(C_EntityWi
         return g_szEntityTargetBuf;
     }
     const char* pszName = C_BaseEntity_GetDebugName(pThis);
-    Spatial_RaiseError("Entity %s has no target", pszName);
+    DevWarning_8ddb70("Entity %s has no target", pszName);
     return "";
 }
 
@@ -309,13 +309,13 @@ extern "C" DECOMP_NOINLINE void BaseEntity_ClearClientOverride(C_EntityClientSid
 {
     if (!pThis)
     {
-        Spatial_RaiseError("IsClientOnly called on a null entity.\n");
-        Spatial_RaiseError(g_szClearOverrideErrA);
+        DevWarning_8ddb70("IsClientOnly called on a null entity.\n");
+        DevWarning_8ddb70(g_szClearOverrideErrA);
         return;
     }
     if (!pThis->m_bClientSide)
     {
-        Spatial_RaiseError(g_szClearOverrideErrB);
+        DevWarning_8ddb70(g_szClearOverrideErrB);
         return;
     }
     pThis->m_bOverrideFlag = 0;
@@ -479,7 +479,7 @@ extern "C" DECOMP_NOINLINE void CombatChar_HolsterWeapon_Script(C_EntityClientSi
 {
     if (pThis->m_bPredicted && !g_bSpatialInPrediction)
     {
-        Spatial_RaiseError("%s cannot be called from non-predicted client script.", "\"HolsterWeapon\"");
+        DevWarning_8ddb70("%s cannot be called from non-predicted client script.", "\"HolsterWeapon\"");
         return;
     }
     pThis->m_bSlowHolster = 1;
@@ -496,7 +496,7 @@ extern "C" DECOMP_NOINLINE void CombatChar_DeployWeapon_Script(C_EntityClientSid
 {
     if (pThis->m_bPredicted && !g_bSpatialInPrediction)
     {
-        Spatial_RaiseError("%s cannot be called from non-predicted client script.", "\"DeployWeapon\"");
+        DevWarning_8ddb70("%s cannot be called from non-predicted client script.", "\"DeployWeapon\"");
         return;
     }
     pThis->m_bSlowHolster = 0;
@@ -522,7 +522,7 @@ extern "C" DECOMP_NOINLINE s32 BaseAnimating_LookupActivityByName(C_BaseAnimatin
     C_StudioHdrHolder* pHdr = pThis->m_pStudioHdr;
     if (!pHdr)
     {
-        Spatial_RaiseError("LookupSequence on an entity with no model.\n");
+        DevWarning_8ddb70("LookupSequence on an entity with no model.\n");
     }
     return Studio_LookupActivity(pHdr, pszName);
 }
@@ -540,7 +540,7 @@ extern "C" DECOMP_NOINLINE const char* BaseAnimating_GetSequenceName(C_BaseAnima
     }
     if (!pThis->m_pStudioHdr)
     {
-        Spatial_RaiseError("No Model for given entity\n");
+        DevWarning_8ddb70("No Model for given entity\n");
         return "No model!";
     }
     return BaseAnimating_GetSeqNameByIndex(pThis, pThis->m_nSequence);

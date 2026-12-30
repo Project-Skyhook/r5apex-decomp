@@ -1,6 +1,7 @@
 // Squirrel HUD element method, handle, and native commit adapters.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 
 // ---------------------------------------------------------------------------
@@ -199,7 +200,6 @@ extern "C"
 {
     extern u8 g_HudElemTypeTag_hma[];
     void* SQ_GetInstanceUp_hma(SQVM* vm, SQObject* obj, void* typeTag);
-    void  SQ_LogError_hma(const char* msg);
 
     s32 HudElemMethod_0(void* elem, SQVM* vm);
     s32 HudElemMethod_1(void* elem, SQVM* vm);
@@ -226,7 +226,7 @@ static __forceinline s32 HudElemFlagAdapter(SQVM* vm)
     s32 ret;
     if (!elem)
     {
-        SQ_LogError_hma("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         ret = -1;
     }
     else
@@ -251,7 +251,7 @@ static __forceinline s32 HudElemAdapter(SQVM* vm)
     s32 ret;
     if (!elem)
     {
-        SQ_LogError_hma("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         ret = -1;
     }
     else
@@ -522,7 +522,6 @@ extern "C"
     void* h2_cast(SQVMH2* vm, SQObjectH2* pObj, void* pTag);
     void* h2_cast_raw(void* unused, SQObjectH2* pObj, void* pTag);
     void h2_throw(void* pErr, SQVMH2* vm);
-    void h2_warn(const char* fmt, ...);
     void h2_pushbool(SQVMH2* vm, bool bVal);
     void* h2_gettarget();
     void h2_dispatch(void* pTarget, void* pPanel, const char* msg);
@@ -556,7 +555,7 @@ void Hud_SetMinValW2(SQObjectH2* pObj, float val)
             {
                 vtbl = *reinterpret_cast<void***>(p->m_pPanel);
                 const char* name = reinterpret_cast<const char* (*)(void*)>(vtbl[0xc0 / 8])(p->m_pPanel);
-                h2_warn("Element %s is not a SliderControl.", name);
+                DevWarning_8ddb70("Element %s is not a SliderControl.", name);
             }
             float cur = *reinterpret_cast<float*>(p->m_pPanel + 0x320);
             *reinterpret_cast<float*>(p->m_pPanel + 0x318) = val;
@@ -564,7 +563,7 @@ void Hud_SetMinValW2(SQObjectH2* pObj, float val)
             return;
         }
     }
-    h2_warn(g_szHudErrH2);
+    DevWarning_8ddb70(g_szHudErrH2);
 }
 
 // @decomp va=0x1409837a0 symbol=Hud_SetMaxValW2 status=cleaned name=Hud_SetMaxValW2 subsys=hud_and_rui
@@ -580,7 +579,7 @@ void Hud_SetMaxValW2(SQObjectH2* pObj, float val)
             {
                 vtbl = *reinterpret_cast<void***>(p->m_pPanel);
                 const char* name = reinterpret_cast<const char* (*)(void*)>(vtbl[0xc0 / 8])(p->m_pPanel);
-                h2_warn("Element %s is not a SliderControl.", name);
+                DevWarning_8ddb70("Element %s is not a SliderControl.", name);
             }
             float cur = *reinterpret_cast<float*>(p->m_pPanel + 0x320);
             *reinterpret_cast<float*>(p->m_pPanel + 0x31c) = val;
@@ -588,7 +587,7 @@ void Hud_SetMaxValW2(SQObjectH2* pObj, float val)
             return;
         }
     }
-    h2_warn(g_szHudErrH2);
+    DevWarning_8ddb70(g_szHudErrH2);
 }
 
 // @decomp va=0x140983950 symbol=Hud_SetPanelTextW2 status=cleaned name=Hud_SetPanelTextW2 subsys=hud_and_rui
@@ -613,11 +612,11 @@ void Hud_SetPanelTextW2(SQObjectH2* pObj, const char* s)
             }
             vtbl = *reinterpret_cast<void***>(p->m_pPanel);
             const char* name = reinterpret_cast<const char* (*)(void*)>(vtbl[0xc0 / 8])(p->m_pPanel);
-            h2_warn("Element %s is not a SliderControl or DialogListButton.", name);
+            DevWarning_8ddb70("Element %s is not a SliderControl or DialogListButton.", name);
             return;
         }
     }
-    h2_warn(g_szHudErrH2);
+    DevWarning_8ddb70(g_szHudErrH2);
 }
 
 } // extern "C"

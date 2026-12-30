@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <intrin.h>
 #include <windows.h>
 
@@ -562,7 +563,6 @@ extern EffectConVar* g_EffectConVar;      // 0x1422e44c8
 
 extern "C" {
     void Effect_FlushCmdQueue();                                                    // 0x1407fb960
-    void Effect_Warn(const char* fmt, ...);                                         // 0x1408ddb70
     void Effect_ApplyCmd2(s32 handle, u8 a, u8 b);                                  // 0x1407fa2b0
     void Effect_ApplyCmd6_Immediate(s32 handle);                                    // 0x1407fadd0
     void Effect_SetFloatParam(EffectInstance* inst, f32 val);                       // 0x140b158f0
@@ -597,7 +597,7 @@ extern "C" DECOMP_NOINLINE void Effect_QueueStop(s32 handle)
         }
         else
         {
-            Effect_Warn("No existing effect for handle 0x%x.\n", handle);
+            DevWarning_8ddb70("No existing effect for handle 0x%x.\n", handle);
         }
     }
     LeaveCriticalSection(&g_EffectLock);
@@ -630,7 +630,7 @@ extern "C" DECOMP_NOINLINE void Effect_QueueSetFloat5(s32 handle, f32 val)
         }
         else
         {
-            Effect_Warn("No existing effect for handle 0x%x.\n", handle);
+            DevWarning_8ddb70("No existing effect for handle 0x%x.\n", handle);
         }
     }
     LeaveCriticalSection(&g_EffectLock);
@@ -702,7 +702,7 @@ extern "C" DECOMP_NOINLINE void Effect_QueueSetFade6(s32 handle, f32 val, u8 fla
         }
         else
         {
-            Effect_Warn("No existing effect for handle 0x%x.\n", handle);
+            DevWarning_8ddb70("No existing effect for handle 0x%x.\n", handle);
         }
     }
     LeaveCriticalSection(&g_EffectLock);
@@ -740,12 +740,12 @@ extern "C" DECOMP_NOINLINE void Effect_QueueSetCP7(s32 handle, s32 cpIdx, const 
             }
             else
             {
-                Effect_Warn("Invalid control point index '%d'.", cpIdx);
+                DevWarning_8ddb70("Invalid control point index '%d'.", cpIdx);
             }
         }
         else
         {
-            Effect_Warn("No existing effect for handle 0x%x.\n", handle);
+            DevWarning_8ddb70("No existing effect for handle 0x%x.\n", handle);
         }
     }
     LeaveCriticalSection(&g_EffectLock);
@@ -781,12 +781,12 @@ extern "C" DECOMP_NOINLINE void Effect_QueueSetCP8(s32 handle, s32 cpIdx, const 
             }
             else
             {
-                Effect_Warn("Invalid control point index '%d'.", cpIdx);
+                DevWarning_8ddb70("Invalid control point index '%d'.", cpIdx);
             }
         }
         else
         {
-            Effect_Warn("No existing effect for handle 0x%x.\n", handle);
+            DevWarning_8ddb70("No existing effect for handle 0x%x.\n", handle);
         }
     }
     LeaveCriticalSection(&g_EffectLock);
@@ -820,12 +820,12 @@ extern "C" DECOMP_NOINLINE void Effect_QueueSetCPEnt9(s32 handle, s32 cpIdx, con
             }
             else
             {
-                Effect_Warn("Invalid control point index '%d'.", cpIdx);
+                DevWarning_8ddb70("Invalid control point index '%d'.", cpIdx);
             }
         }
         else
         {
-            Effect_Warn("No existing effect for handle 0x%x.\n", handle);
+            DevWarning_8ddb70("No existing effect for handle 0x%x.\n", handle);
         }
     }
     LeaveCriticalSection(&g_EffectLock);
@@ -868,7 +868,6 @@ extern EffectConVar_W3A* g_EffectConVar;      // 0x1422e44c8
 
 extern "C" {
     void Effect_FlushCmdQueue();              // 0x1407fb960
-    void Effect_Warn(const char* fmt, ...);   // 0x1408ddb70
     void Effect_ApplyCmd3(s32 handle, u8 flag); // 0x1407fa4b0
 }
 
@@ -898,7 +897,7 @@ extern "C" DECOMP_NOINLINE void Effect_QueueSetFlag3(s32 handle, u8 flag)
         }
         else
         {
-            Effect_Warn("No existing effect for handle 0x%x.\n", handle);
+            DevWarning_8ddb70("No existing effect for handle 0x%x.\n", handle);
         }
     }
     LeaveCriticalSection(&g_EffectLock);

@@ -1,6 +1,7 @@
 // Shared weapon, grenade, turret, prediction map, and combat utility methods.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
 struct datamap_t;
@@ -212,7 +213,6 @@ extern "C" CServerEntInfoSlot g_ServerEntInfo[];
 extern "C" u8 g_bServerShuttingDown;
 
 extern "C" const char* Entity_GetDebugName(void* ent);
-extern "C" void Script_RaiseError(const char* fmt, ...);
 extern "C" void WeaponX_FireWeaponBulletInternal(
     void* weapon,
     void* a2,
@@ -289,7 +289,7 @@ extern "C" DECOMP_NOINLINE void C_WeaponX_Script_SetScriptFlags0(C_WeaponX* self
     if (!self->m_bIsPredicted)
     {
         const char* name = Entity_GetDebugName(self);
-        Script_RaiseError("May not set ScriptFlags0 on nonpredicted entity \"%s\" on the client", name);
+        DevWarning_8ddb70("May not set ScriptFlags0 on nonpredicted entity \"%s\" on the client", name);
         return;
     }
     self->m_scriptFlags0 = flags;
@@ -301,7 +301,7 @@ extern "C" DECOMP_NOINLINE void C_WeaponX_Script_SetScriptTime0(C_WeaponX* self,
     if (!self->m_bIsPredicted)
     {
         const char* name = Entity_GetDebugName(self);
-        Script_RaiseError("May not set ScriptTime0 on nonpredicted entity \"%s\" on the client", name);
+        DevWarning_8ddb70("May not set ScriptTime0 on nonpredicted entity \"%s\" on the client", name);
         return;
     }
     self->m_scriptTime0 = timeVal;
@@ -335,7 +335,7 @@ extern "C" DECOMP_NOINLINE void StopSoundAtPositionForLocalPlayer(SoundStopEffec
     {
         if (self->m_szSoundName[0] == '\0')
         {
-            Script_RaiseError("%s: Sound name was empty string!\n", "StopSoundAtPositionForLocalPlayer");
+            DevWarning_8ddb70("%s: Sound name was empty string!\n", "StopSoundAtPositionForLocalPlayer");
         }
         else
         {
@@ -367,11 +367,11 @@ extern "C" DECOMP_NOINLINE const char** C_WeaponX_GetWeaponInfoFileKeyFieldAsset
             return pOutAsset;
         case 2:
             KeyValues_GetInt(kv, NULL, 0);
-            Script_RaiseError("%s called with \"%s\" which is not a string.\n", "C_WeaponX::GetWeaponInfoFileKeyFieldAsset", pszKeyName);
+            DevWarning_8ddb70("%s called with \"%s\" which is not a string.\n", "C_WeaponX::GetWeaponInfoFileKeyFieldAsset", pszKeyName);
             break;
         case 3:
             KeyValues_GetFloat(kv, NULL, 0.0f);
-            Script_RaiseError("%s called with \"%s\" which is not a string.\n", "C_WeaponX::GetWeaponInfoFileKeyFieldAsset", pszKeyName);
+            DevWarning_8ddb70("%s called with \"%s\" which is not a string.\n", "C_WeaponX::GetWeaponInfoFileKeyFieldAsset", pszKeyName);
             break;
         default:
             break;
@@ -447,7 +447,7 @@ extern "C" DECOMP_NOINLINE void SoundEffect_SetTableSlot(SoundStopEffect* self, 
         self->m_nTableSlot = (s32)idx;
         return;
     }
-    Script_RaiseError("Index must be in the range of [0,%d]", 4);
+    DevWarning_8ddb70("Index must be in the range of [0,%d]", 4);
 }
 
 // @decomp va=0x1409e5ac0 symbol=SoundEffect_SetTableIndex status=cleaned name=SoundEffect::SetTableIndex subsys=weapons_and_combat
@@ -458,7 +458,7 @@ extern "C" DECOMP_NOINLINE void SoundEffect_SetTableIndex(SoundStopEffect* self,
         self->m_nSoundIndex = (s32)idx;
         return;
     }
-    Script_RaiseError("Invalid table index: %d", idx);
+    DevWarning_8ddb70("Invalid table index: %d", idx);
 }
 
 // @decomp va=0x1409e50d0 symbol=SoundEffect_ResetSoundIndex status=cleaned name=SoundEffect::ResetSoundIndex subsys=weapons_and_combat
@@ -489,7 +489,7 @@ extern "C" DECOMP_NOINLINE void C_WeaponX_ClearCustomActivity(C_WeaponX* self)
 {
     if (self->m_nCustomActivity == -1)
     {
-        Script_RaiseError("Weapon is not in a custom activity");
+        DevWarning_8ddb70("Weapon is not in a custom activity");
         return;
     }
     self->m_nCustomActA = -1;
@@ -525,7 +525,7 @@ extern "C" DECOMP_NOINLINE void CWeaponX_EmitSoundChecked(void* self, const char
 {
     if (!soundName || soundName[0] == '\0')
     {
-        Script_RaiseError("Null string for sound");
+        DevWarning_8ddb70("Null string for sound");
         return;
     }
     WeaponX_EmitSoundInternal(self, soundName, true);

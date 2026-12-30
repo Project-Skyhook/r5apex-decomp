@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "weapon_recoil_decay.h"
 #include "mathlib/vector.h"
 #include <string.h>
@@ -357,7 +358,6 @@ extern "C" void ProjTouch_Slow_Sv_WEP(void* self, const TouchVelData_WEP* data);
 // =========================================================================
 
 extern "C" f64 strtod_atof_WEP(const char* s);
-extern "C" void ScriptWarn_WEP(const char* fmt, ...);
 extern "C" bool BaseEnt_KeyValue_Cl_WEP(void* self, const char* key, const char* val);
 extern "C" bool BaseEnt_KeyValue_Sv_WEP(void* self, const char* key, const char* val);
 
@@ -444,7 +444,7 @@ extern "C" DECOMP_NOINLINE Vector* SmartAmmo_GetFirePosition_Cl_140a55790(void* 
 {
     if (!target)
     {
-        ScriptWarn_WEP("SmartAmmo_GetFirePosition: No target given");
+        DevWarning_8ddb70("SmartAmmo_GetFirePosition: No target given");
         *out = g_VecOriginZero_WEP;
         return out;
     }
@@ -459,7 +459,7 @@ extern "C" DECOMP_NOINLINE Vector* SmartAmmo_GetFirePosition_Sv_1410186e0(void* 
 {
     if (!target)
     {
-        ScriptWarn_WEP("SmartAmmo_GetFirePosition: No target given");
+        DevWarning_8ddb70("SmartAmmo_GetFirePosition: No target given");
         *out = g_VecOriginZero_WEP;
         return out;
     }
@@ -2158,7 +2158,6 @@ struct GlobalMoveState_B7P
 extern "C" GlobalVars_B7P* g_pClientGlobals_B7P_14171F448;
 extern "C" GlobalVars_B7P* g_pServerGlobals_B7P_14D4EC368;
 extern "C" GlobalVars_B7P* g_pConVar_B7P;
-extern "C" void ScriptWarn_B7P(const char* fmt, ...);
 extern "C" void Titan_BaseNotify_B7P(void* self, void* a2, void* a3);
 extern "C" f32 g_flMinNormEps_B7P;
 extern "C" bool IntersectRayCapsule_B7P(const Vector* start, const Vector* end, f32 radius, f32 height, CapsuleHit_B7P* outHit, f32* outExtra);
@@ -2703,17 +2702,17 @@ extern "C" DECOMP_NOINLINE void Weapon_ForceCooldownMilestone_Cl_140a50600(u8* s
 {
     if (self[0x1d5e] == 0)
     {
-        ScriptWarn_B7P("ForceCooldownMilestone: Cannot force a cooldown on weapon '%s' that does not overheat.", Weapon_GetName_Cl_B9P(self));
+        DevWarning_8ddb70("ForceCooldownMilestone: Cannot force a cooldown on weapon '%s' that does not overheat.", Weapon_GetName_Cl_B9P(self));
         return;
     }
     if (0.0f >= *(f32*)(self + 0x1d38))
     {
-        ScriptWarn_B7P("ForceCooldownMilestone: Cannot force a cooldown on weapon '%s' that does not have cooldown time set.", Weapon_GetName_Cl_B9P(self));
+        DevWarning_8ddb70("ForceCooldownMilestone: Cannot force a cooldown on weapon '%s' that does not have cooldown time set.", Weapon_GetName_Cl_B9P(self));
         return;
     }
     if (milestone >= 4u)
     {
-        ScriptWarn_B7P("ForceCooldownMilestone: Cooldown milestone %i out of range ( 0 to %i ) on weapon '%s'.", milestone, 4, Weapon_GetName_Cl_B9P(self));
+        DevWarning_8ddb70("ForceCooldownMilestone: Cooldown milestone %i out of range ( 0 to %i ) on weapon '%s'.", milestone, 4, Weapon_GetName_Cl_B9P(self));
         return;
     }
     *(f32*)(self + 0x1654) = 1.0f;
@@ -2726,17 +2725,17 @@ extern "C" DECOMP_NOINLINE void Weapon_ForceRechamberMilestone_Cl_140a50540(u8* 
 {
     if (self[0x19f1] == 0)
     {
-        ScriptWarn_B7P("ForceRechamberMilestone: Cannot force a rechamber on weapon '%s' that is not semi-auto.", Weapon_GetName_Cl_B9P(self));
+        DevWarning_8ddb70("ForceRechamberMilestone: Cannot force a rechamber on weapon '%s' that is not semi-auto.", Weapon_GetName_Cl_B9P(self));
         return;
     }
     if (0.0f >= *(f32*)(self + 0x1d20))
     {
-        ScriptWarn_B7P("ForceRechamberMilestone: Cannot force a rechamber on weapon '%s' that does not have rechamber time.", Weapon_GetName_Cl_B9P(self));
+        DevWarning_8ddb70("ForceRechamberMilestone: Cannot force a rechamber on weapon '%s' that does not have rechamber time.", Weapon_GetName_Cl_B9P(self));
         return;
     }
     if (milestone >= 4u)
     {
-        ScriptWarn_B7P("ForceRechamberMilestone: Rechamber milestone %i out of range ( 0 to %i ) on weapon '%s'.", milestone, 4, Weapon_GetName_Cl_B9P(self));
+        DevWarning_8ddb70("ForceRechamberMilestone: Rechamber milestone %i out of range ( 0 to %i ) on weapon '%s'.", milestone, 4, Weapon_GetName_Cl_B9P(self));
         return;
     }
     self[0x13a6] = 1;

@@ -1,6 +1,7 @@
 // Server AI sensing, behavior initialization, motor, navigator, and memory routines.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
@@ -680,7 +681,6 @@ extern "C"
     extern void AI_StartAnimInternal(void* pActor, s32 nSeq, Vector* pPos, Vector* pAng, f32 flTime);
     extern void AI_OnAnimStarted(void* pActor);
     extern const char* AI_GetDebugEntityName(void* pActor);
-    extern void AI_ScriptErrorFmt(const char* pszFmt, ...);
     extern void AI_FormatBuf(char* pDst, s32 nSize, const char* pszFmt, ...);
     extern void AI_EntityDebugText(void* pOuter, s32 nLine, const char* pszText, f32 flDuration, s32 r, s32 g, s32 b, s32 a);
     extern void AI_OnDamageTakenPost(void* pActor);
@@ -887,7 +887,7 @@ extern "C" DECOMP_NOINLINE void CAI_StartScriptedSequence(AI_ActorCommon* pActor
     if (!AI_IsInterruptable(pActor))
     {
         const char* pszSeq = AI_GetSequenceName(pActor, pActor->m_nSequenceFE0);
-        AI_ScriptErrorFmt("AI %s - %s not interruptable, check IsInterruptable before playing scripted animation", AI_GetDebugEntityName(pActor), pszSeq);
+        DevWarning_8ddb70("AI %s - %s not interruptable, check IsInterruptable before playing scripted animation", AI_GetDebugEntityName(pActor), pszSeq);
         return;
     }
     AI_SetScheduleState(pActor, 0x1BA, -1, 0x1BA, 0x1BA);
@@ -994,7 +994,7 @@ extern "C" DECOMP_NOINLINE f32 CAI_GetAssaultGoalRadius(void* pActor)
     AI_AssaultFloatBlock* pBehav;
     if (!AI_GetAssaultBehavior(pActor, &pBehav))
     {
-        AI_ScriptErrorFmt("AI %s does not support assault behavior\n", AI_GetDebugEntityName(pActor));
+        DevWarning_8ddb70("AI %s does not support assault behavior\n", AI_GetDebugEntityName(pActor));
         return 0.0f;
     }
     return pBehav->m_flValA4;
@@ -1006,7 +1006,7 @@ extern "C" DECOMP_NOINLINE f32 CAI_GetAssaultMoveTolerance(void* pActor)
     AI_AssaultFloatBlock* pBehav;
     if (!AI_GetAssaultBehavior(pActor, &pBehav))
     {
-        AI_ScriptErrorFmt("AI %s does not support assault behavior\n", AI_GetDebugEntityName(pActor));
+        DevWarning_8ddb70("AI %s does not support assault behavior\n", AI_GetDebugEntityName(pActor));
         return 0.0f;
     }
     return pBehav->m_flValA8;
@@ -1018,7 +1018,7 @@ extern "C" DECOMP_NOINLINE f32 CAI_GetAssaultTimeout(void* pActor)
     AI_AssaultFloatBlock* pBehav;
     if (!AI_GetAssaultBehavior(pActor, &pBehav))
     {
-        AI_ScriptErrorFmt("AI %s does not support assault behavior\n", AI_GetDebugEntityName(pActor));
+        DevWarning_8ddb70("AI %s does not support assault behavior\n", AI_GetDebugEntityName(pActor));
         return 0.0f;
     }
     return pBehav->m_flValAC;
@@ -1030,7 +1030,7 @@ extern "C" DECOMP_NOINLINE f32 CAI_GetAssaultMinDist(void* pActor)
     AI_AssaultFloatBlock* pBehav;
     if (!AI_GetAssaultBehavior(pActor, &pBehav))
     {
-        AI_ScriptErrorFmt("AI %s does not support assault behavior\n", AI_GetDebugEntityName(pActor));
+        DevWarning_8ddb70("AI %s does not support assault behavior\n", AI_GetDebugEntityName(pActor));
         return 0.0f;
     }
     return pBehav->m_flValA0;
@@ -1726,19 +1726,19 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_GiveExistingWeapon(AI_ActorCommon* p
 {
     if (!pEnt)
     {
-        AI_ScriptErrorFmt("GiveExistingWeapon: invalid ent");
+        DevWarning_8ddb70("GiveExistingWeapon: invalid ent");
         return;
     }
     u8* pWeapon = pEnt->AsWeapon250();
     if (!pWeapon)
     {
-        AI_ScriptErrorFmt("GiveExistingWeapon: invalid weapon ent");
+        DevWarning_8ddb70("GiveExistingWeapon: invalid weapon ent");
         return;
     }
     s32 nSlot = AI_GetWeaponSlot(pActor, *(void**)(pWeapon + 0x15A8));
     if ((u8)nSlot == 0xFFu)
     {
-        AI_ScriptErrorFmt("GiveExistingWeapon: npc does not have room in inventory for weapon '%s'", (const char*)(pWeapon + 0x15B0));
+        DevWarning_8ddb70("GiveExistingWeapon: npc does not have room in inventory for weapon '%s'", (const char*)(pWeapon + 0x15B0));
         return;
     }
     AI_AttachWeaponSlot(pActor, pActor->m_ActivityHint1688, (u8)nSlot, pWeapon, 0);
@@ -4379,7 +4379,6 @@ extern "C"
     extern void* AI_SquadAddMember_B15(u8* pActor, u8* pActor2, const char* pszName);
     extern void AI_SquadBaseDestroy_B15(u8* pActor);
     extern const char* AI_GetEntityDebugName_B15(u8* pActor);
-    extern void AI_WarnPrint_B15(const char* pszFmt, ...);
     extern bool AI_CheckCanAttackEnemy_B15(u8* pActor);
     extern bool AI_CheckPosReachable_B15(u8* pActor, void* pPos);
     extern void AI_ClearPhysicsState_B15(u8* pActor, s32 nZero);
@@ -4422,7 +4421,7 @@ extern "C" DECOMP_NOINLINE bool CAI_BaseNPC_TryAddSquadTarget_B15(u8* pActor, AI
     void* pSquad = *(void**)(pActor + 0x5B48);
     if (!pTarget)
     {
-        AI_WarnPrint_B15("ScriptCanSee: argument is not a valid entity");
+        DevWarning_8ddb70("ScriptCanSee: argument is not a valid entity");
         return false;
     }
     if (!AI_SquadHasCapacity_B15(pSquad))
@@ -4437,13 +4436,13 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_SetEyeAttachment_B15(u8* pActor, con
 {
     if (!pszAttach)
     {
-        AI_WarnPrint_B15("Bad sequence name");
+        DevWarning_8ddb70("Bad sequence name");
         return;
     }
     s32 nIdx = AI_LookupAttachmentIdx_B15(pActor, pszAttach);
     if (nIdx == -1)
     {
-        AI_WarnPrint_B15("invalid sequence %s", pszAttach);
+        DevWarning_8ddb70("invalid sequence %s", pszAttach);
         return;
     }
     *(s32*)(pActor + 0x5B20) = nIdx;
@@ -4471,7 +4470,7 @@ extern "C" DECOMP_NOINLINE void CAI_BaseNPC_PlayNamedSeq_B15(u8* pActor, const c
         nSeq = AI_LookupSeqByName_B15(pHdr, pszSeq);
         if (nSeq == -1)
         {
-            AI_WarnPrint_B15("Invalid activity: %s", pszSeq);
+            DevWarning_8ddb70("Invalid activity: %s", pszSeq);
             return;
         }
     }

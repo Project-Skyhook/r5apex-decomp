@@ -1,6 +1,7 @@
 // Game system, entity, and handle-list deleting destructors and script damage helpers.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "decomp_types.h"
 #include <intrin.h>
 #include <stdlib.h>
@@ -728,7 +729,6 @@ extern "C" {
     extern u8 g_bNetInitGN4;
     extern const char* g_pszNetErrArgGN4;
     extern const char g_szNetErrFmtGN4[];
-    extern void WarningGN4(const char* pszFmt, ...);
     extern void CNetName_InitGN4(void* pOut, const char* pszName, void* pOut2);
     extern const char g_szLookupKeyGN4[];
     extern u16 CNetTable_FindGN4(void* pCtx, CStringPoolEntryGN4* pKey);
@@ -813,12 +813,12 @@ extern "C" void* SubEnt_GetTargetGN4(CSubEntGN4* pEnt)
 {
     if (!SubEnt_CheckAGN4(pEnt) && !SubEnt_CheckBGN4(pEnt))
     {
-        WarningGN4(g_szSubErrAGN4);
+        DevWarning_8ddb70(g_szSubErrAGN4);
         return nullptr;
     }
     if (pEnt->m_bFlag)
     {
-        WarningGN4(g_szSubErrBGN4);
+        DevWarning_8ddb70(g_szSubErrBGN4);
         return nullptr;
     }
     return pEnt->m_hTarget.Get();

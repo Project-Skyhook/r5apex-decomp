@@ -1,8 +1,8 @@
 // Server player networked state setters and CFunctor3 release helper.
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <intrin.h>
 
-extern "C" void ScriptError(const char*, ...);
 extern "C" void*** g_pEngineServer;
 
 namespace
@@ -13,7 +13,7 @@ FORCEINLINE void NotifyPlayer(void*** entity)
     using IsPlayer = bool (*)(void*);
     if (!entity || !reinterpret_cast<IsPlayer>((*entity)[0x2e8 / 8])(entity))
     {
-        ScriptError("Given ent isn't a player.");
+        DevWarning_8ddb70("Given ent isn't a player.");
         return;
     }
 

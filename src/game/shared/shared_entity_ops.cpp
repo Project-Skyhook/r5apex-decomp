@@ -1,6 +1,7 @@
 // Shared viewport panels, point push, weapon trace, and combat state query helpers.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 
 struct CGlobalVars_SEO
 {
@@ -101,7 +102,6 @@ extern "C" void VguiBase_SetParent_SEO(CFullscreenViewport_SEO* self, void* pare
 extern "C" void VguiBase_SetVisible_SEO(CFullscreenViewport_SEO* self, u8 bVisible);
 extern "C" void CPortal_PointPush_PushThink_SEO();
 extern "C" void CBaseEntity_SetNextThink_SEO(void* self, f32 flTime, const char* pszContext);
-extern "C" void Script_RaiseError_SEO(const char* fmt, ...);
 extern "C" f32 Weapon_ComputeClipCount_Client_1409F5F60(void* state, void* target);
 extern "C" f32 TargetingTime_1409F60A0(void* state, void* target);
 extern "C" f32 Weapon_ComputeClipCount_Server_140FB88E0(void* state, void* target);
@@ -185,18 +185,18 @@ static __forceinline f32 ClientCombatState_Eval_SEO(IClientStateOwner_SEO* ent, 
 {
     if (!ent)
     {
-        Script_RaiseError_SEO(msgNoEnt);
+        DevWarning_8ddb70(msgNoEnt);
         return 1.0f;
     }
     void* state = ent->GetCombatState();
     if (!state)
     {
-        Script_RaiseError_SEO(msgNotWeapon);
+        DevWarning_8ddb70(msgNotWeapon);
         return 1.0f;
     }
     if (!target)
     {
-        Script_RaiseError_SEO(msgNoTarget);
+        DevWarning_8ddb70(msgNoTarget);
         return 1.0f;
     }
     return Evaluate(state, target);
@@ -207,18 +207,18 @@ static __forceinline f32 ServerCombatState_Eval_SEO(IServerStateOwner_SEO* ent, 
 {
     if (!ent)
     {
-        Script_RaiseError_SEO(msgNoEnt);
+        DevWarning_8ddb70(msgNoEnt);
         return 1.0f;
     }
     void* state = ent->GetCombatState();
     if (!state)
     {
-        Script_RaiseError_SEO(msgNotWeapon);
+        DevWarning_8ddb70(msgNotWeapon);
         return 1.0f;
     }
     if (!target)
     {
-        Script_RaiseError_SEO(msgNoTarget);
+        DevWarning_8ddb70(msgNoTarget);
         return 1.0f;
     }
     return Evaluate(state, target);

@@ -1,6 +1,7 @@
 // Server-side entity property helpers, functor destructors, player queries, and spawn zone ratings.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 
 struct SQObject_SEH
@@ -89,7 +90,6 @@ extern "C" u8 sq_getentity_SEH(SQVM_SEH* vm, void** outEnt);
 extern "C" void sq_pushstring_SEH(SQVM_SEH* vm, const char* s, s32 len);
 extern "C" void sq_pushentity_SEH(SQVM_SEH* vm, void* ent);
 extern "C" void ServerObj_DeleteSized_SEH(void* p, u64 sz);
-extern "C" void ServerEnt_ScriptError_SEH(const char* fmt, ...);
 extern "C" void ClearCollisionBits_140D07950(void* ent, s32 val);
 extern "C" void AddCollisionBits_140D07730(void* ent, s32 val);
 extern "C" void* GetWeaponBySlot_140B53310(void* ent, s32 slot);
@@ -265,7 +265,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e216a0(void** self, u3
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1f9a0(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x13d4);
 }
 
@@ -273,7 +273,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1f9a0(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fad0(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x13d0);
 }
 
@@ -281,7 +281,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fad0(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fc10(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x13f0);
 }
 
@@ -289,7 +289,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fc10(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fc70(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x13f4);
 }
 
@@ -297,7 +297,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fc70(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fdb0(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x13e4);
 }
 
@@ -305,7 +305,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fdb0(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fdf0(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x13e8);
 }
 
@@ -313,7 +313,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fdf0(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fe50(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x13ec);
 }
 
@@ -321,7 +321,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1fe50(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1ffb0(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x1408);
 }
 
@@ -329,7 +329,7 @@ extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c1ffb0(u8* self)
 extern "C" DECOMP_NOINLINE f32 CServerEnt_GetGuardedFloat_0x140c20010(u8* self)
 {
     if (!*(u8*)(self + 0x15cc))
-        ServerEnt_ScriptError_SEH("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
     return *(f32*)(self + 0x140c);
 }
 
@@ -495,7 +495,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetIntChecked_0x140d17d50(SQVM_SEH* 
     if (val <= 0x200000u)
         ClearCollisionBits_140D07950(ent, (s32)val);
     else
-        ServerEnt_ScriptError_SEH("SetUsableValue argument %d invalid\n");
+        DevWarning_8ddb70("SetUsableValue argument %d invalid\n");
     return SQCheckError_SEH(vm, 0);
 }
 
@@ -509,7 +509,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetIntChecked_0x140d17dd0(SQVM_SEH* 
     if (val <= 0x200000u)
         AddCollisionBits_140D07730(ent, (s32)val);
     else
-        ServerEnt_ScriptError_SEH("SetUsableValue argument %d invalid\n");
+        DevWarning_8ddb70("SetUsableValue argument %d invalid\n");
     return SQCheckError_SEH(vm, 0);
 }
 
@@ -523,7 +523,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetSlotEnt_0x140d20dd0(SQVM_SEH* vm)
     void* res;
     if (slot >= 3u)
     {
-        ServerEnt_ScriptError_SEH("GetSelectedWeapon: invalid active slot specified %d.", slot);
+        DevWarning_8ddb70("GetSelectedWeapon: invalid active slot specified %d.", slot);
         res = NULL;
     }
     else
@@ -544,7 +544,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetSlotEnt_0x140d20ee0(SQVM_SEH* vm)
     void* res;
     if (slot >= 3u)
     {
-        ServerEnt_ScriptError_SEH("Invalid active slot specified %d", slot);
+        DevWarning_8ddb70("Invalid active slot specified %d", slot);
         res = NULL;
     }
     else

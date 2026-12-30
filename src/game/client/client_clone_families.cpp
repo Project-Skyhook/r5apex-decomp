@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 
 struct SQSharedState_CF
@@ -84,7 +85,6 @@ struct IAnimEnt_CF
     virtual void* ToPlayer() = 0; // +0x550
 };
 
-extern "C" void SQ_ReportError_CF(const char* msg);
 
 extern "C" u64 g_Bitset_142302FF0[2];
 extern "C" u64 g_Bitset_142302FE0[2];
@@ -134,13 +134,13 @@ static FORCEINLINE bool IsPlayingAnimCheckImpl(IAnimEnt_CF* ent, const char* msg
 {
     if (!ent)
     {
-        SQ_ReportError_CF(msgNull);
+        DevWarning_8ddb70(msgNull);
         return false;
     }
     void* player = ent->ToPlayer();
     if (!player)
     {
-        SQ_ReportError_CF(msgNotPlayer);
+        DevWarning_8ddb70(msgNotPlayer);
         return false;
     }
     return pfn(player);

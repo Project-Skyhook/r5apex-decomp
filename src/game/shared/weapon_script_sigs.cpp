@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
@@ -97,7 +98,6 @@ extern "C" void SQVM_PushEntObjNull_5a90b0(HSquirrelVM_WSS* v, void* pEnt);
 extern "C" void SQVM_PushEntObjNullGS(HSquirrelVM_WSS* v, void* pEnt);
 extern "C" void SQ_PushString_WSS(HSquirrelVM_WSS* v, const char* psz, s32 len);
 extern "C" void SQ_PushAsset_WSS(HSquirrelVM_WSS* v, const char* psz, s32 len);
-extern "C" void Script_RaiseError_WSS(const char* fmt, ...);
 
 extern "C" s32 FindMeleeTargets_1408BA1E0(HSquirrelVM_WSS* v);
 extern "C" s32 Global_VMCall_WSS_1409DBD20(HSquirrelVM_WSS* v);
@@ -227,7 +227,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_is_leeched_cl_140a1d460(HSquirrel
     u32 bRes;
     if (!ent->IsNPC())
     {
-        Script_RaiseError_WSS("Only npc's can be leeched");
+        DevWarning_8ddb70("Only npc's can be leeched");
         bRes = 0;
     }
     else
@@ -246,7 +246,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_is_leeched_sv_140fe34b0(HSquirrel
     u32 bRes;
     if (!ent->IsNPC())
     {
-        Script_RaiseError_WSS("Only npc's can be leeched");
+        DevWarning_8ddb70("Only npc's can be leeched");
         bRes = 0;
     }
     else
@@ -272,7 +272,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_get_target_cl_140a1d500(HSquirrel
             goto push_ent;
         }
     }
-    Script_RaiseError_WSS("GrappleAutoAim_FindTarget(): Given entity is not a player.\n");
+    DevWarning_8ddb70("GrappleAutoAim_FindTarget(): Given entity is not a player.\n");
     pRes = nullptr;
 push_ent:
     SQVM_PushEntObjNull_5a90b0(v, pRes);
@@ -291,7 +291,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_get_target_sv_140fe3550(HSquirrel
     }
     else
     {
-        Script_RaiseError_WSS("GrappleAutoAim_FindTarget(): Given entity is not a player.\n");
+        DevWarning_8ddb70("GrappleAutoAim_FindTarget(): Given entity is not a player.\n");
         pRes = nullptr;
     }
     SQVM_PushEntObjNullGS(v, pRes);
@@ -306,7 +306,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_flag11_cl_140a1d5a0(HSquirrel
     u32 bRes;
     if (!ent)
     {
-        Script_RaiseError_WSS("No entity given\n");
+        DevWarning_8ddb70("No entity given\n");
         bRes = 0;
     }
     else
@@ -325,7 +325,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_flag11_sv_140fe3600(HSquirrel
     u32 bRes;
     if (!ent)
     {
-        Script_RaiseError_WSS("No entity given\n");
+        DevWarning_8ddb70("No entity given\n");
         bRes = 0;
     }
     else
@@ -343,11 +343,11 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_valid_action_140fe3170(HSquir
     IServerValidCheck_WSS* ent = (IServerValidCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
     if (!ent)
     {
-        Script_RaiseError_WSS("Passed in player is null\n");
+        DevWarning_8ddb70("Passed in player is null\n");
     }
     else if (!ent->IsValidEnt())
     {
-        Script_RaiseError_WSS("Passed in player is not actually a player\n");
+        DevWarning_8ddb70("Passed in player is not actually a player\n");
     }
     else
     {
@@ -368,7 +368,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_get_asset_kv_140a6ecc0(HSquirrelV
     }
     else
     {
-        Script_RaiseError_WSS("Invalid keyName param");
+        DevWarning_8ddb70("Invalid keyName param");
         pszVal = "";
     }
     SQ_PushAsset_WSS(v, pszVal, -1);

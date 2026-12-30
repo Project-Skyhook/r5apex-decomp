@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
 // ---------------------------------------------------------------------------
@@ -198,7 +199,6 @@ extern const char g_szEmitSoundEmptyFmt[];
 extern const char g_szFlaggedEnumOverflowFmt[];
 
 void KeyBindingVec_EnsureCapacity(void* pVec, int num);
-void ScriptErrorAnim(const char* pszFmt, ...);
 void CSOM_AddEventToQueue(const char* pszSound);
 void CSOM_DispatchQueuedEvents(int nCount);
 void FreeSizedAnim(void* pMem, size_t nSize);
@@ -238,7 +238,7 @@ extern "C" DECOMP_NOINLINE void EmitSoundForLocalPlayerWithoutFalloff(void* pUnu
     (void)pUnused;
     if (!pszSound[0])
     {
-        ScriptErrorAnim(g_szEmitSoundEmptyFmt, "EmitSoundForLocalPlayerWithoutFalloff");
+        DevWarning_8ddb70(g_szEmitSoundEmptyFmt, "EmitSoundForLocalPlayerWithoutFalloff");
         return;
     }
     g_nSomEventType = 2;
@@ -275,14 +275,14 @@ extern "C" DECOMP_NOINLINE Vector* C_BaseAnimating_ScriptGetAttachmentOrigin_Vie
     if (!self->IsViewModel())
     {
         int nIdx = self->m_nEntIndex;
-        ScriptErrorAnim("Entity %s(%d) is not a viewmodel entity", C_BaseEntity_GetClassName(self), nIdx);
+        DevWarning_8ddb70("Entity %s(%d) is not a viewmodel entity", C_BaseEntity_GetClassName(self), nIdx);
         return pOut;
     }
     bool bOldAdjust = self->m_bAdjustViewModelFOV;
     self->m_bAdjustViewModelFOV = false;
     if (!self->GetAttachment(nAttachment, pOut))
     {
-        ScriptErrorAnim("Invalid attachment index %d", nAttachment);
+        DevWarning_8ddb70("Invalid attachment index %d", nAttachment);
     }
     self->m_bAdjustViewModelFOV = bOldAdjust;
     return pOut;
@@ -323,7 +323,7 @@ extern "C" DECOMP_NOINLINE bool C_TriggerMultipleClientSide_Script_IsTouching(C_
 {
     if (!pOther)
     {
-        ScriptErrorAnim("C_TriggerMultipleClientSide::Script_IsTouching: invalid entity");
+        DevWarning_8ddb70("C_TriggerMultipleClientSide::Script_IsTouching: invalid entity");
         return false;
     }
     u32 hOther = pOther->m_RefEHandle;
@@ -445,12 +445,12 @@ extern "C" DECOMP_NOINLINE void C_PlayerWaypoint_WaypointFocusTracking_TrackPos(
 {
     if (!pEnt)
     {
-        ScriptErrorAnim("Null entity.");
+        DevWarning_8ddb70("Null entity.");
         return;
     }
     if (static_cast<u32>(nTrackType - 1) >= 6u)
     {
-        ScriptErrorAnim("Invalid track type (needs to be vector type).");
+        DevWarning_8ddb70("Invalid track type (needs to be vector type).");
         return;
     }
     self->m_hWaypointTrackEnt = pEnt->m_RefEHandle;
@@ -517,7 +517,7 @@ extern "C" DECOMP_NOINLINE int C_FlaggedEntitiesEnum_EnumEntity(C_FlaggedEntitie
                 return 0;
             if (self->m_nCount >= self->m_nListMax)
             {
-                ScriptErrorAnim(g_szFlaggedEnumOverflowFmt, self->m_pszDebugName, self->m_nListMax);
+                DevWarning_8ddb70(g_szFlaggedEnumOverflowFmt, self->m_pszDebugName, self->m_nListMax);
                 return 1;
             }
             self->m_pList[self->m_nCount] = pEnt;

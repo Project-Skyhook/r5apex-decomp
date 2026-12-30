@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 // Server player context action state setters and clearers (vehicle, revive, battery, fastball).
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <intrin.h>
 
 namespace NetworkScript
@@ -22,7 +23,6 @@ static FORCEINLINE void NetworkStateChanged(const u8* entity)
 }
 
 extern "C" const char* g_ContextActionNames_14131AF90[];
-extern "C" void SQ_FieldError_8DDB70(const char*, ...);
 
 // @decomp va=0x140b56140 symbol=ContextAction_ClearBusy_B56140 status=cleaned name=ContextAction_ClearBusy subsys=particles
 extern "C" DECOMP_NOINLINE void ContextAction_ClearBusy_B56140(u8* entity)
@@ -30,7 +30,7 @@ extern "C" DECOMP_NOINLINE void ContextAction_ClearBusy_B56140(u8* entity)
     int& action = *reinterpret_cast<int*>(entity + 0x17fc);
     int previous = action;
     if (previous != 1)
-        return SQ_FieldError_8DDB70("ContextAction_ClearBusy: Not currently in a busy context action: %s\n", g_ContextActionNames_14131AF90[previous]);
+        return DevWarning_8ddb70("ContextAction_ClearBusy: Not currently in a busy context action: %s\n", g_ContextActionNames_14131AF90[previous]);
     NetworkStateChanged(entity);
     action = 0;
 }
@@ -41,7 +41,7 @@ extern "C" DECOMP_NOINLINE void ContextAction_ClearInVehicle_B56200(u8* entity)
     int& action = *reinterpret_cast<int*>(entity + 0x17fc);
     int previous = action;
     if (previous != 8)
-        return SQ_FieldError_8DDB70("ContextAction_ClearInVehicle: Not currently in a vehicle context action: %s\n", g_ContextActionNames_14131AF90[previous]);
+        return DevWarning_8ddb70("ContextAction_ClearInVehicle: Not currently in a vehicle context action: %s\n", g_ContextActionNames_14131AF90[previous]);
     NetworkStateChanged(entity);
     action = 0;
 }
@@ -52,7 +52,7 @@ extern "C" DECOMP_NOINLINE void ContextAction_ClearReviving_B56380(u8* entity)
     int& action = *reinterpret_cast<int*>(entity + 0x17fc);
     int previous = action;
     if (previous != 11)
-        return SQ_FieldError_8DDB70("ContextAction_ClearReviving: Not currently in a reviving context action: %s\n", g_ContextActionNames_14131AF90[previous]);
+        return DevWarning_8ddb70("ContextAction_ClearReviving: Not currently in a reviving context action: %s\n", g_ContextActionNames_14131AF90[previous]);
     NetworkStateChanged(entity);
     action = 0;
 }
@@ -63,7 +63,7 @@ extern "C" DECOMP_NOINLINE void ContextAction_ClearBeingRevived_B56440(u8* entit
     int& action = *reinterpret_cast<int*>(entity + 0x17fc);
     int previous = action;
     if (previous != 12)
-        return SQ_FieldError_8DDB70("ContextAction_ClearBeingRevived: Not currently in a being-reviving context action: %s\n", g_ContextActionNames_14131AF90[previous]);
+        return DevWarning_8ddb70("ContextAction_ClearBeingRevived: Not currently in a being-reviving context action: %s\n", g_ContextActionNames_14131AF90[previous]);
     NetworkStateChanged(entity);
     action = 0;
 }
@@ -74,7 +74,7 @@ extern "C" DECOMP_NOINLINE void ContextAction_ClearBatteryRequest_CD8010(u8* ent
     int& action = *reinterpret_cast<int*>(entity + 0x17fc);
     int previous = action;
     if (previous != 5)
-        return SQ_FieldError_8DDB70("Not currently requisitioning battery: %s", g_ContextActionNames_14131AF90[previous]);
+        return DevWarning_8ddb70("Not currently requisitioning battery: %s", g_ContextActionNames_14131AF90[previous]);
     NetworkStateChanged(entity);
     action = 0;
 }
@@ -85,7 +85,7 @@ extern "C" DECOMP_NOINLINE void ContextAction_SetInVehicle_B561A0(u8* entity)
     int& action = *reinterpret_cast<int*>(entity + 0x17fc);
     int previous = action;
     if (previous != 0)
-        return SQ_FieldError_8DDB70("ContextAction_SetInVehicle: Already in the middle of a context action: %s\n", g_ContextActionNames_14131AF90[previous]);
+        return DevWarning_8ddb70("ContextAction_SetInVehicle: Already in the middle of a context action: %s\n", g_ContextActionNames_14131AF90[previous]);
     NetworkStateChanged(entity);
     action = 8;
 }
@@ -96,7 +96,7 @@ extern "C" DECOMP_NOINLINE void ContextAction_SetFastball_B56260(u8* entity)
     int& action = *reinterpret_cast<int*>(entity + 0x17fc);
     int previous = action;
     if (previous != 0)
-        return SQ_FieldError_8DDB70("ContextAction_SetFastball: Already in the middle of a context action: %s\n", g_ContextActionNames_14131AF90[previous]);
+        return DevWarning_8ddb70("ContextAction_SetFastball: Already in the middle of a context action: %s\n", g_ContextActionNames_14131AF90[previous]);
     NetworkStateChanged(entity);
     action = 10;
 }
@@ -107,7 +107,7 @@ extern "C" DECOMP_NOINLINE void ContextAction_SetReviving_B56320(u8* entity)
     int& action = *reinterpret_cast<int*>(entity + 0x17fc);
     int previous = action;
     if (previous != 0)
-        return SQ_FieldError_8DDB70("ContextAction_SetReviving: Already in the middle of a context action: %s\n", g_ContextActionNames_14131AF90[previous]);
+        return DevWarning_8ddb70("ContextAction_SetReviving: Already in the middle of a context action: %s\n", g_ContextActionNames_14131AF90[previous]);
     NetworkStateChanged(entity);
     action = 11;
 }
@@ -118,7 +118,7 @@ extern "C" DECOMP_NOINLINE void ContextAction_SetBeingRevived_B563E0(u8* entity)
     int& action = *reinterpret_cast<int*>(entity + 0x17fc);
     int previous = action;
     if (previous != 0)
-        return SQ_FieldError_8DDB70("ContextAction_SetBeingRevived: Already in the middle of a context action: %s\n", g_ContextActionNames_14131AF90[previous]);
+        return DevWarning_8ddb70("ContextAction_SetBeingRevived: Already in the middle of a context action: %s\n", g_ContextActionNames_14131AF90[previous]);
     NetworkStateChanged(entity);
     action = 12;
 }
@@ -129,7 +129,7 @@ extern "C" DECOMP_NOINLINE void ContextAction_RequestBattery_CD7FB0(u8* entity)
     int& action = *reinterpret_cast<int*>(entity + 0x17fc);
     int previous = action;
     if (previous != 0)
-        return SQ_FieldError_8DDB70("Already performing a context action: %s", g_ContextActionNames_14131AF90[previous]);
+        return DevWarning_8ddb70("Already performing a context action: %s", g_ContextActionNames_14131AF90[previous]);
     NetworkStateChanged(entity);
     action = 5;
 }

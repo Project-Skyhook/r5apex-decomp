@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
@@ -258,7 +259,6 @@ extern const char g_szDefaultEmptyStr[];
 
 CScriptDamageInfoHolder2* SQ_GetScriptDamageInfo2(void* pVM, const void* pObj, void* pClass);
 CPlayerScriptEnt* SQ_GetScriptEntity2(void* pVM, const void* pObj, void* pClass);
-void ScriptError2(const char* pszFmt, ...);
 u8 DamageInfo_IsHeadshotHelper(const SQObject2* pObj);
 void* DamageInfo_GetWeaponEnt(const SQObject2* pObj);
 void* DamageInfo_GetInflictorEnt(const SQObject2* pObj);
@@ -346,7 +346,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_DamageInfo_IsField4CBit21Clear(HSQUIRRELVM2* v
             goto push_bool;
         }
     }
-    ScriptError2("first parameter is not a ScriptDamageInfo object");
+    DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     bVal = 0;
 push_bool:
     ScriptNative::PushBool(v, bVal);
@@ -400,7 +400,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_ValidatePlayer(HSQUIRRELVM2* v)
     CPlayerScriptEnt* pEnt = SQ_GetScriptEntity2(v, &arg0, g_ScriptEntityClass2);
     if (!pEnt || !pEnt->IsPlayer())
     {
-        ScriptError2("First argument is not a player");
+        DevWarning_8ddb70("First argument is not a player");
     }
     return SQ_FinishReturn(v, 0);
 }
@@ -422,7 +422,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetHistoryNameB(HSQUIRRELVM2* v)
     s32 nAgo = SQ_ArgToInt(v->m_pStackBase[1]);
     if (nAgo < 0)
     {
-        ScriptError2("Invalid howManyAgo: %i\n", nAgo);
+        DevWarning_8ddb70("Invalid howManyAgo: %i\n", nAgo);
     }
     u32 nIdx = (u32)(g_nHistoryHeadIdx - nAgo + 100) % 100u;
     sq_pushstring2(v, g_HistoryEntries[nIdx].m_szNameB, -1);
@@ -435,7 +435,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetHistoryNameA(HSQUIRRELVM2* v)
     s32 nAgo = SQ_ArgToInt(v->m_pStackBase[1]);
     if (nAgo < 0)
     {
-        ScriptError2("Invalid howManyAgo: %i\n", nAgo);
+        DevWarning_8ddb70("Invalid howManyAgo: %i\n", nAgo);
     }
     u32 nIdx = (u32)(g_nHistoryHeadIdx - nAgo + 100) % 100u;
     sq_pushstring2(v, g_HistoryEntries[nIdx].m_szNameA, -1);
@@ -495,7 +495,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetTeamName(HSQUIRRELVM2* v)
     const char* pszName;
     if (nTeamIdx < 0 || nTeamIdx >= g_nTeamCount2)
     {
-        ScriptError2("Invalid team index: %d", nTeamIdx);
+        DevWarning_8ddb70("Invalid team index: %d", nTeamIdx);
         pszName = nullptr;
     }
     else
@@ -684,7 +684,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetPlaylistGamemode(HSQUIRRELVM2* v)
     const char* pszMode = g_pEnginePlaylist->GetPlaylistGamemode((const char*)(pNameObj + 0x40), (u8)nIdx);
     if (!pszMode)
     {
-        ScriptError2("Can't find playlist '%s' gamemodes[%d]", (const char*)(pNameObj + 0x40), nIdx);
+        DevWarning_8ddb70("Can't find playlist '%s' gamemodes[%d]", (const char*)(pNameObj + 0x40), nIdx);
         pszMode = g_szDefaultEmptyStr;
     }
     sq_pushstring2(v, pszMode, -1);
@@ -699,7 +699,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetCurrentPlaylistGamemode(HSQUIRRELVM2
     if (!pszMode)
     {
         const char* pszCur = g_pEnginePlaylist->GetCurrentPlaylistName();
-        ScriptError2("Can't find playlist '%s' gamemodes[%d]", pszCur, nIdx);
+        DevWarning_8ddb70("Can't find playlist '%s' gamemodes[%d]", pszCur, nIdx);
         pszMode = g_szDefaultEmptyStr;
     }
     sq_pushstring2(v, pszMode, -1);

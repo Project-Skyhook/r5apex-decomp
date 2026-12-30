@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
 struct CBaseEntityMiles
@@ -259,7 +260,6 @@ SQRefEntry* SQRefTable_AddRef(void* pRefTable, SQObjectEx* pObj, void* pOutA, vo
 void Mem_FreeSized(void* pPtr, size_t nSize);
 SQObjectEx* CSquirrelVM_FindFunction(CSquirrelVMEx* pVM, const char* pszName, const char* pszSig, s32 nFlags);
 void CSquirrelVM_CallFunc(CSquirrelVMEx* pVM, SQObjectEx* pFunc, void* a3, void* a4, void* a5, void* a6);
-void Script_RaiseError(const char* pszMsg);
 f32 Miles_EmitSoundExceptPlayer(CBaseEntityMiles* pEnt, CBaseEntityMiles* pPlayer, const char* pszSound);
 f32 Miles_EmitSoundExceptPlayerUnpred(CBaseEntityMiles* pEnt, CBaseEntityMiles* pPlayer, f32 flZero, const char* pszSound);
 s32 C_isdigit(s32 ch);
@@ -420,12 +420,12 @@ extern "C" DECOMP_NOINLINE f32 Miles_ScriptEmitSoundExceptPlayer(
         pPlayer = nullptr;
     if (!pEnt)
     {
-        Script_RaiseError("EmitSoundOnEntityExceptToPlayer - null entity");
+        DevWarning_8ddb70("EmitSoundOnEntityExceptToPlayer - null entity");
         return 0.0f;
     }
     if (!pPlayer)
     {
-        Script_RaiseError("EmitSoundOnEntityExceptToPlayer - null player");
+        DevWarning_8ddb70("EmitSoundOnEntityExceptToPlayer - null player");
         return 0.0f;
     }
     return Miles_EmitSoundExceptPlayer(pEnt, pPlayer, pszSound);
@@ -439,12 +439,12 @@ extern "C" DECOMP_NOINLINE f32 Miles_ScriptEmitSoundExceptPlayerUnpred(
         pPlayer = nullptr;
     if (!pEnt)
     {
-        Script_RaiseError("EmitSoundOnEntityExceptToPlayerNotPredicted - null entity");
+        DevWarning_8ddb70("EmitSoundOnEntityExceptToPlayerNotPredicted - null entity");
         return 0.0f;
     }
     if (!pPlayer)
     {
-        Script_RaiseError("EmitSoundOnEntityExceptToPlayerNotPredicted - null player");
+        DevWarning_8ddb70("EmitSoundOnEntityExceptToPlayerNotPredicted - null player");
         return 0.0f;
     }
     return Miles_EmitSoundExceptPlayerUnpred(pEnt, pPlayer, 0.0f, pszSound);
@@ -533,23 +533,23 @@ extern "C" DECOMP_NOINLINE void SmartAmmo_SetCustomFractionSource(
 {
     if (!pWeaponEnt)
     {
-        Script_RaiseError(g_szSmartAmmoNullWeapon);
+        DevWarning_8ddb70(g_szSmartAmmoNullWeapon);
         return;
     }
     void* pWeapon = pWeaponEnt->GetWeaponPtr();
     if (!pWeapon)
     {
-        Script_RaiseError(g_szSmartAmmoNotWeapon);
+        DevWarning_8ddb70(g_szSmartAmmoNotWeapon);
         return;
     }
     if (!pTarget)
     {
-        Script_RaiseError(g_szSmartAmmoNullTarget);
+        DevWarning_8ddb70(g_szSmartAmmoNullTarget);
         return;
     }
     if (flLockTime < 0.0f)
     {
-        Script_RaiseError("SmartAMmo_SetCustomFractionSource: Lock time was negative");
+        DevWarning_8ddb70("SmartAMmo_SetCustomFractionSource: Lock time was negative");
         return;
     }
     SmartAmmo_SetFractionEntry(pWeapon, pTarget, flLockTime);
@@ -561,19 +561,19 @@ extern "C" DECOMP_NOINLINE f32 SmartAmmo_GetCustomFraction(
 {
     if (!pWeaponEnt)
     {
-        Script_RaiseError(g_szSmartAmmoGetNullWeapon);
+        DevWarning_8ddb70(g_szSmartAmmoGetNullWeapon);
         return 0.0f;
     }
     void* pWeapon = pWeaponEnt->GetWeaponPtr();
     if (!pWeapon)
     {
-        Script_RaiseError(g_szSmartAmmoGetNotWeapon);
+        DevWarning_8ddb70(g_szSmartAmmoGetNotWeapon);
         return 0.0f;
     }
     s32 nIdx = SmartAmmo_FindFractionEntry(pWeapon, pTarget);
     if (nIdx < 0)
     {
-        Script_RaiseError(g_szSmartAmmoGetNotFound);
+        DevWarning_8ddb70(g_szSmartAmmoGetNotFound);
         return 0.0f;
     }
     return Math_RemapValClamped(

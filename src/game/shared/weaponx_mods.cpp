@@ -1,6 +1,7 @@
 // Shared weapon modifiers, predicted first-person proxies, turrets, missiles, and combat helpers.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
 struct CDebugToggle_WM
@@ -146,7 +147,6 @@ extern "C" void C_CombatWeaponClone_V101_WM(void* clone);
 extern "C" void CBaseEntity_ServerBase_WM(void* self);
 extern "C" void CPredictedProxy_ServerUpdate_WM(void* self);
 extern "C" const char* C_BaseEntity_GetDebugName_WM(void* self);
-extern "C" void Script_RaiseError_WM(const char* fmt, ...);
 extern "C" void C_WeaponX_PreUpdate_WM(void* self);
 extern "C" void C_WeaponX_PostUpdate_WM(void* self);
 extern "C" s32 C_BaseEntity_BaseV108_WM(void* self);
@@ -195,7 +195,7 @@ extern "C" DECOMP_NOINLINE void C_WeaponX_SetScriptInt0(C_WeaponX_WM* self, s32 
     if (!self->m_bPredicted)
     {
         const char* name = C_BaseEntity_GetDebugName_WM(self);
-        Script_RaiseError_WM("May not set ScriptInt0 on nonpredicted entity \"%s\" on the client", name);
+        DevWarning_8ddb70("May not set ScriptInt0 on nonpredicted entity \"%s\" on the client", name);
         return;
     }
     self->m_nScriptInt0 = val;
@@ -216,7 +216,7 @@ extern "C" DECOMP_NOINLINE void C_WeaponX_UpdatePredictedScript(C_WeaponX_WM* se
 {
     if (self->m_bPredicted && !g_bIsPredictedClientScript_WM)
     {
-        Script_RaiseError_WM("Cannot be called from non-predicted client script");
+        DevWarning_8ddb70("Cannot be called from non-predicted client script");
         return;
     }
     C_WeaponX_PreUpdate_WM(self);
@@ -260,7 +260,7 @@ extern "C" DECOMP_NOINLINE s32 C_WeaponX_GetChargeValue(C_WeaponX_WM* self)
 {
     if (self->m_flChargeTime != 0.0f || (self->m_flChargeAltTime > 0.0f && self->m_bHasChargeAlt))
         return C_WeaponX_GetChargeInternal_WM(self);
-    Script_RaiseError_WM("Weapon does not have a charge fire mode");
+    DevWarning_8ddb70("Weapon does not have a charge fire mode");
     return 0;
 }
 #pragma float_control(precise, off)
@@ -315,7 +315,7 @@ extern "C" DECOMP_NOINLINE CWeaponMuzzlePose_WM* C_WeaponX_GetMuzzlePose(C_Weapo
 {
     if (!self->m_bHasMuzzleData)
     {
-        Script_RaiseError_WM("Can only get smart ammo targets while the smart ammo system is enabled\n");
+        DevWarning_8ddb70("Can only get smart ammo targets while the smart ammo system is enabled\n");
         outPose->m_nFlags = 0;
         outPose->m_qFirst = 0;
         return outPose;

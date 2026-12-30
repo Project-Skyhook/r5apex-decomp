@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 
 // ---------------------------------------------------------------------------
 // Source Engine scripted HUD elements and HudAutoText (hud_and_rui)
@@ -239,7 +240,6 @@ void CClientScriptHudElement_SetSizeImpl(CClientScriptHudElement* self, int w, i
 void HudAutoText_SetAutoText(CClientScriptHudElement* self, int nType, const char* pszArg1, const char* pszArg2, int nArg3, float flArg4);
 int V_snprintf(char* pDest, int maxLen, const char* pFormat, ...);
 const char* Ent_GetScriptDebugName(CSoundEntity* pEnt);
-void HudScriptError(const char* pszFmt, ...);
 void CSOM_AddEventToQueue(const char* pszSoundName);
 void CSOM_DispatchEvent(int nEvent);
 void CSOM_Initialize();
@@ -378,7 +378,7 @@ extern "C" DECOMP_NOINLINE void CClientScriptHudElement_SetScreenClampType(CClie
         self->m_nScreenClampType = nClampType;
         return;
     }
-    HudScriptError("Invalid screen clamp type (%d).", nClampType);
+    DevWarning_8ddb70("Invalid screen clamp type (%d).", nClampType);
 }
 
 // @decomp va=0x14096b730 symbol=CHudCrosshair_SetSpread status=cleaned name=CHudCrosshair::SetSpread subsys=hud_and_rui
@@ -443,7 +443,7 @@ extern "C" DECOMP_NOINLINE void CHudCrosshair_ClearSlotActiveA(CHudCrosshairData
         self->m_bSlotActiveA[nSlot] = false;
         return;
     }
-    HudScriptError(g_szInvalidSlotErr);
+    DevWarning_8ddb70(g_szInvalidSlotErr);
 }
 
 // @decomp va=0x14096c0e0 symbol=CHudCrosshair_ClearSlotActiveB status=cleaned name=CHudCrosshair::ClearSlotActiveB subsys=hud_and_rui
@@ -454,7 +454,7 @@ extern "C" DECOMP_NOINLINE void CHudCrosshair_ClearSlotActiveB(CHudCrosshairData
         self->m_bSlotActiveB[nSlot] = false;
         return;
     }
-    HudScriptError(g_szInvalidSlotErr);
+    DevWarning_8ddb70(g_szInvalidSlotErr);
 }
 
 // @decomp va=0x14097ebc0 symbol=CClientScriptHudElement_EnableAutoText status=cleaned name=CClientScriptHudElement::EnableAutoText subsys=hud_and_rui
@@ -463,7 +463,7 @@ extern "C" DECOMP_NOINLINE void CClientScriptHudElement_EnableAutoText(CClientSc
     HudAutoTextState_t* pAuto = self->m_pAutoText;
     if (!pAuto)
     {
-        HudScriptError(g_szAutoTextEnableErr);
+        DevWarning_8ddb70(g_szAutoTextEnableErr);
         return;
     }
     pAuto->m_bEnabled = true;
@@ -475,7 +475,7 @@ extern "C" DECOMP_NOINLINE void CClientScriptHudElement_DisableAutoText(CClientS
     HudAutoTextState_t* pAuto = self->m_pAutoText;
     if (!pAuto)
     {
-        HudScriptError(g_szAutoTextDisableErr);
+        DevWarning_8ddb70(g_szAutoTextDisableErr);
         return;
     }
     pAuto->m_bEnabled = false;
@@ -516,7 +516,7 @@ extern "C" DECOMP_NOINLINE void CHudCrosshair_AddSlotOffset(CHudCrosshairData* s
         self->m_flSlotOffsets[nSlot] += flDelta;
         return;
     }
-    HudScriptError(g_szInvalidSlotErr);
+    DevWarning_8ddb70(g_szInvalidSlotErr);
 }
 
 // @decomp va=0x14097e170 symbol=CClientScriptHudElement_Script_SetAutoText status=cleaned name=CClientScriptHudElement::Script_SetAutoText subsys=hud_and_rui
@@ -549,7 +549,7 @@ extern "C" DECOMP_NOINLINE void HudVisGroup_SetVisible(int nVisGroupID, bool bVi
 {
     if (nVisGroupID < 0 || nVisGroupID >= g_nVisGroupCount)
     {
-        HudScriptError("Invalid visGroupID %d", nVisGroupID);
+        DevWarning_8ddb70("Invalid visGroupID %d", nVisGroupID);
         return;
     }
     g_bVisGroupVisible[nVisGroupID] = bVisible;
@@ -632,7 +632,7 @@ extern "C" DECOMP_NOINLINE void CHudCrosshair_SetSlotBounds(CHudCrosshairData* s
         self->m_SlotBounds[nSlot].m_flMax = flMax * 0.5f;
         return;
     }
-    HudScriptError(g_szInvalidSlotErr);
+    DevWarning_8ddb70(g_szInvalidSlotErr);
 }
 
 // @decomp va=0x14097a370 symbol=CHudScriptElements_ForwardA status=cleaned name=CHudScriptElements_ForwardA subsys=hud_and_rui
@@ -670,7 +670,7 @@ extern "C" DECOMP_NOINLINE bool HudVisGroup_GetVisible(int nVisGroupID)
 {
     if (nVisGroupID < 0 || nVisGroupID >= g_nVisGroupCount)
     {
-        HudScriptError("Invalid visGroupID %d", nVisGroupID);
+        DevWarning_8ddb70("Invalid visGroupID %d", nVisGroupID);
         return false;
     }
     return g_bVisGroupVisible[nVisGroupID];
@@ -702,10 +702,10 @@ extern "C" DECOMP_NOINLINE void FadeOutSoundOnEntityForLocalPlayer(CSoundEntity*
         if (pEnt)
         {
             const char* pszDebugName = Ent_GetScriptDebugName(pEnt);
-            HudScriptError(g_szSoundEntEmptyFmt, "FadeOutSoundOnEntityForLocalPlayer", pszDebugName);
+            DevWarning_8ddb70(g_szSoundEntEmptyFmt, "FadeOutSoundOnEntityForLocalPlayer", pszDebugName);
             return;
         }
-        HudScriptError(g_szSoundNullEmptyFmt, "FadeOutSoundOnEntityForLocalPlayer");
+        DevWarning_8ddb70(g_szSoundNullEmptyFmt, "FadeOutSoundOnEntityForLocalPlayer");
         return;
     }
     g_nSoundQueueType = 3;
@@ -719,12 +719,12 @@ extern "C" DECOMP_NOINLINE void CClientScriptHudElement_InitGridButtonsDetailed(
 {
     if (!self->m_pPanel->IsGridButtonListPanel())
     {
-        HudScriptError("No GridButtonListPanel element with name '%s'.", self->m_pPanel->GetName());
+        DevWarning_8ddb70("No GridButtonListPanel element with name '%s'.", self->m_pPanel->GetName());
         return;
     }
     if (nRows == 0 || nCols == 0)
     {
-        HudScriptError("GridButtonListPanel '%s' can't have rows or columns set to 0.", self->m_pPanel->GetName());
+        DevWarning_8ddb70("GridButtonListPanel '%s' can't have rows or columns set to 0.", self->m_pPanel->GetName());
         return;
     }
     GridButtonListPanel_Init(self->m_pPanel, nCount, nRows, nCols);

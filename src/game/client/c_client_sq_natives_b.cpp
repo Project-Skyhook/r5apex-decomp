@@ -1,5 +1,6 @@
 // Client Squirrel native bindings and script entity helpers (part B).
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include <xmmintrin.h>
 #include <string.h>
@@ -886,7 +887,6 @@ extern "C"
     void* sq9_cast(SQVMW9* vm, SQObjectW9* pObj, void* pTag);
     void* sq9_cast_raw(void* unused, SQObjectW9* pObj, void* pTag);
     void sq9_throw(void* pErr, SQVMW9* vm);
-    void sq9_warn(const char* fmt, ...);
     void sq9_pushbool(SQVMW9* vm, bool bVal);
     void sq9_pushstr(SQVMW9* vm, const char* s, s32 len);
     bool sq9_getctx(SQVMW9* vm, void** ppOut);
@@ -932,7 +932,7 @@ float Client_GetDefFloatW9(SQObjectW9* pObj)
             return 1.0f;
         }
     }
-    sq9_warn("first parameter is not a ScriptDamageInfo object");
+    DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     return 0.0f;
 }
 
@@ -966,7 +966,7 @@ s32 SqClient_8FC470(SQVMW9* vm)
     if (pEnt && reinterpret_cast<bool (*)(void*)>(pEnt->vftable[0x518 / 8])(pEnt))
         g_nSavedIdW9 = pEnt->m_nId;
     else
-        sq9_warn("Given ent is not a player_waypoint.");
+        DevWarning_8ddb70("Given ent is not a player_waypoint.");
     return sq_ret9(vm, 0);
 }
 
@@ -987,7 +987,7 @@ s32 SqClient_843C30(SQVMW9* vm)
             goto push;
         }
     }
-    sq9_warn("first parameter is not a ScriptDamageInfo object");
+    DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     v = g_vDefaultW9;
 push:
     SQVecObjW9* pRet = reinterpret_cast<SQVecObjW9*>(&obj);
@@ -1469,7 +1469,6 @@ extern "C"
 
     void sq11_throw(void* pErr, SQVMW11* vm);
     void sq11_pushbool(SQVMW11* vm, bool bVal);
-    void sq11_warn(const char* fmt, ...);
     u32 sq11_getid();
     float fn_8cc1a0(float a, float b, float c);
     void fn_7841d0(SQVMW11* vm, s32 idx, SQObjectW11* pObj, s32 a, bool b);
@@ -1530,7 +1529,7 @@ s32 SqClient_7A62A0(SQVMW11* vm)
     }
     else
     {
-        sq11_warn(g_szErrW11);
+        DevWarning_8ddb70(g_szErrW11);
         res = -1;
     }
     return sq_ret11(vm, res);
@@ -1549,7 +1548,7 @@ s32 SqClient_7A6460(SQVMW11* vm)
     }
     else
     {
-        sq11_warn(g_szErrW11);
+        DevWarning_8ddb70(g_szErrW11);
         res = -1;
     }
     return sq_ret11(vm, res);
@@ -1568,7 +1567,7 @@ s32 SqClient_7A6180(SQVMW11* vm)
     }
     else
     {
-        sq11_warn(g_szErrW11);
+        DevWarning_8ddb70(g_szErrW11);
         res = -1;
     }
     return sq_ret11(vm, res);
@@ -1587,7 +1586,7 @@ s32 SqClient_7A63D0(SQVMW11* vm)
     }
     else
     {
-        sq11_warn(g_szErrW11);
+        DevWarning_8ddb70(g_szErrW11);
         res = -1;
     }
     return sq_ret11(vm, res);

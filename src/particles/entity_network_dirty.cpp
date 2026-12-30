@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
@@ -80,7 +81,6 @@ extern "C" {
     extern void ApplyVecXDB1(void* pObj, void* p0, void* p1, void* p2, f32 val);
     extern void ApplyVecYDB1(void* pObj, void* p0, void* p1, void* p2, f32 val);
     extern bool CheckStateDB1(void* pObj);
-    extern void WarnDB1(const char* fmt, ...);
     extern void PreUpdateDB1(void* pObj);
     extern void PostUpdateDB1(void* pObj);
     extern void AfterFlagDB1(void* pObj);
@@ -130,7 +130,7 @@ static __forceinline void MarkDirtyUncheckedDB1(void* pObj, s16 bit) {
 // @decomp va=0x140bf4450 symbol=EntDB1_SetFloat6F40 status=cleaned name=EntDB1_SetFloat6F40 subsys=particles
 extern "C" void EntDB1_SetFloat6F40(u8* pObj, f32 val) {
     if (!CheckStateDB1(pObj)) {
-        WarnDB1(g_pszWarnA1);
+        DevWarning_8ddb70(g_pszWarnA1);
         return;
     }
     f32* pField = reinterpret_cast<f32*>(pObj + 0x6F40);
@@ -143,7 +143,7 @@ extern "C" void EntDB1_SetFloat6F40(u8* pObj, f32 val) {
 // @decomp va=0x140bf44d0 symbol=EntDB1_SetFloat6F44 status=cleaned name=EntDB1_SetFloat6F44 subsys=particles
 extern "C" void EntDB1_SetFloat6F44(u8* pObj, f32 val) {
     if (!CheckStateDB1(pObj)) {
-        WarnDB1(g_pszWarnA2);
+        DevWarning_8ddb70(g_pszWarnA2);
         return;
     }
     f32* pField = reinterpret_cast<f32*>(pObj + 0x6F44);
@@ -156,7 +156,7 @@ extern "C" void EntDB1_SetFloat6F44(u8* pObj, f32 val) {
 // @decomp va=0x140bf4550 symbol=EntDB1_SetFloat6F48 status=cleaned name=EntDB1_SetFloat6F48 subsys=particles
 extern "C" void EntDB1_SetFloat6F48(u8* pObj, f32 val) {
     if (!CheckStateDB1(pObj)) {
-        WarnDB1(g_pszWarnA3);
+        DevWarning_8ddb70(g_pszWarnA3);
         return;
     }
     f32* pField = reinterpret_cast<f32*>(pObj + 0x6F48);
@@ -248,7 +248,7 @@ extern "C" void EntDB1_ResetSubAndSync(u8* pObj) {
 // @decomp va=0x140b59180 symbol=EntDB1_SetFloat15EC status=cleaned name=EntDB1_SetFloat15EC subsys=particles
 extern "C" void EntDB1_SetFloat15EC(u8* pObj, f32 val) {
     if (val < 0.0f) {
-        WarnDB1(g_pszWarnC1, static_cast<double>(val));
+        DevWarning_8ddb70(g_pszWarnC1, static_cast<double>(val));
         return;
     }
     f32* pField = reinterpret_cast<f32*>(pObj + 0x15EC);
@@ -261,7 +261,7 @@ extern "C" void EntDB1_SetFloat15EC(u8* pObj, f32 val) {
 // @decomp va=0x140bf4380 symbol=EntDB1_SetByte6F38 status=cleaned name=EntDB1_SetByte6F38 subsys=particles
 extern "C" void EntDB1_SetByte6F38(u8* pObj) {
     if (!CheckStateDB1(pObj)) {
-        WarnDB1(g_pszWarnB1);
+        DevWarning_8ddb70(g_pszWarnB1);
         return;
     }
     if (pObj[0x6F38] != 1) {
@@ -275,7 +275,7 @@ extern "C" void EntDB1_SetByte6F38(u8* pObj) {
 // @decomp va=0x140bb5200 symbol=TableDB1_SetC64 status=cleaned name=TableDB1_SetC64 subsys=particles
 extern "C" void TableDB1_SetC64(s32 nIdx, s32 val) {
     if (nIdx < 0 || nIdx >= g_nTableCountDB1) {
-        WarnDB1(g_pszWarnIdxDB1, nIdx);
+        DevWarning_8ddb70(g_pszWarnIdxDB1, nIdx);
         return;
     }
     u8* pEnt = g_ppTableEntriesDB1[nIdx];
@@ -289,7 +289,7 @@ extern "C" void TableDB1_SetC64(s32 nIdx, s32 val) {
 // @decomp va=0x140bb5270 symbol=TableDB1_SetC68 status=cleaned name=TableDB1_SetC68 subsys=particles
 extern "C" void TableDB1_SetC68(s32 nIdx, s32 val) {
     if (nIdx < 0 || nIdx >= g_nTableCountDB1) {
-        WarnDB1(g_pszWarnIdxDB1, nIdx);
+        DevWarning_8ddb70(g_pszWarnIdxDB1, nIdx);
         return;
     }
     u8* pEnt = g_ppTableEntriesDB1[nIdx];
@@ -315,7 +315,7 @@ extern "C" bool EntDB1_State0To2(u8* pObj) {
     s32* pState = reinterpret_cast<s32*>(pObj + 0x17FC);
     s32 nState = *pState;
     if (nState != 0) {
-        WarnDB1(g_pszStateErr0, g_pszStateNamesDB1[nState]);
+        DevWarning_8ddb70(g_pszStateErr0, g_pszStateNamesDB1[nState]);
         return false;
     }
     MarkDirtyDB1(pObj);
@@ -328,7 +328,7 @@ extern "C" bool EntDB1_State0To3(u8* pObj) {
     s32* pState = reinterpret_cast<s32*>(pObj + 0x17FC);
     s32 nState = *pState;
     if (nState != 0) {
-        WarnDB1(g_pszStateErr1, g_pszStateNamesDB1[nState]);
+        DevWarning_8ddb70(g_pszStateErr1, g_pszStateNamesDB1[nState]);
         return false;
     }
     MarkDirtyDB1(pObj);
@@ -341,7 +341,7 @@ extern "C" bool EntDB1_State2To0(u8* pObj) {
     s32* pState = reinterpret_cast<s32*>(pObj + 0x17FC);
     s32 nState = *pState;
     if (nState != 2) {
-        WarnDB1(g_pszStateErr2, g_pszStateNamesDB1[nState]);
+        DevWarning_8ddb70(g_pszStateErr2, g_pszStateNamesDB1[nState]);
         return false;
     }
     MarkDirtyDB1(pObj);
@@ -354,7 +354,7 @@ extern "C" bool EntDB1_State3To0(u8* pObj) {
     s32* pState = reinterpret_cast<s32*>(pObj + 0x17FC);
     s32 nState = *pState;
     if (nState != 3) {
-        WarnDB1(g_pszStateErr3, g_pszStateNamesDB1[nState]);
+        DevWarning_8ddb70(g_pszStateErr3, g_pszStateNamesDB1[nState]);
         return false;
     }
     MarkDirtyDB1(pObj);
@@ -405,7 +405,7 @@ extern "C" void EntDB1_ForwardFloat1528(u8* pObj, s32 nIdx, f32 val) {
 // @decomp va=0x140bf43e0 symbol=EntDB1_SetByte6F39 status=cleaned name=EntDB1_SetByte6F39 subsys=particles
 extern "C" void EntDB1_SetByte6F39(u8* pObj, u8 val) {
     if (!CheckStateDB1(pObj)) {
-        WarnDB1(g_pszWarnB2);
+        DevWarning_8ddb70(g_pszWarnB2);
         return;
     }
     if (pObj[0x6F39] != val) {

@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
@@ -211,7 +212,6 @@ extern s32 g_nTeamCount;
 extern IEnginePlaylistCheck* g_pEnginePlaylistCheck;
 
 CScriptDamageInfoHolder* SQ_GetScriptDamageInfo(void* pVM, const void* pObj, void* pClass);
-void ScriptError(const char* pszFmt, ...);
 void sq_pushinteger(HSQUIRRELVM_Dmg* v, s32 nVal);
 void sq_pushstring(HSQUIRRELVM_Dmg* v, const char* pszStr, s32 nLen);
 s32* SQ_GetEntityPropPtr(HSQUIRRELVM_Dmg* v);
@@ -267,7 +267,7 @@ extern "C" u8 ScriptDamageInfo_GetFlag36(void* pObj)
         if (pHolder)
             return pHolder->m_pReadOnly->m_bFlag36;
     }
-    ScriptError("first parameter is not a ScriptDamageInfo object");
+    DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     return 0;
 }
 
@@ -280,7 +280,7 @@ extern "C" f32 ScriptDamageInfo_GetField38(void* pObj)
         if (pHolder)
             return pHolder->m_pReadOnly->m_flField38;
     }
-    ScriptError("first parameter is not a ScriptDamageInfo object");
+    DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     return 0.0f;
 }
 
@@ -293,7 +293,7 @@ extern "C" f32 ScriptDamageInfo_GetField3C(void* pObj)
         if (pHolder)
             return pHolder->m_pReadOnly->m_flField3C;
     }
-    ScriptError("first parameter is not a ScriptDamageInfo object");
+    DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     return 0.0f;
 }
 
@@ -306,7 +306,7 @@ extern "C" f32 ScriptDamageInfo_GetField40(void* pObj)
         if (pHolder)
             return pHolder->m_pReadOnly->m_flField40;
     }
-    ScriptError("first parameter is not a ScriptDamageInfo object");
+    DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     return 0.0f;
 }
 
@@ -319,7 +319,7 @@ extern "C" f32 ScriptDamageInfo_GetField68(void* pObj)
         if (pHolder)
             return pHolder->m_pReadOnly->m_flField68;
     }
-    ScriptError("first parameter is not a ScriptDamageInfo object");
+    DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     return 0.0f;
 }
 
@@ -332,7 +332,7 @@ extern "C" f32 ScriptDamageInfo_GetField6C(void* pObj)
         if (pHolder)
             return pHolder->m_pReadOnly->m_flField6C;
     }
-    ScriptError("first parameter is not a ScriptDamageInfo object");
+    DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     return 0.0f;
 }
 
@@ -345,7 +345,7 @@ extern "C" u32 ScriptDamageInfo_GetDamageFlags(void* pObj)
         if (pHolder)
             return pHolder->m_pReadOnly->m_nDamageFlags;
     }
-    ScriptError("first parameter is not a ScriptDamageInfo object");
+    DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     return 0;
 }
 
@@ -354,7 +354,7 @@ extern "C" s32 Script_GetTeamScoreByIndex(s32 nTeamIdx)
 {
     if (nTeamIdx < 0 || nTeamIdx >= g_nTeamCount)
     {
-        ScriptError("Invalid team index: %d", nTeamIdx);
+        DevWarning_8ddb70("Invalid team index: %d", nTeamIdx);
         return 0;
     }
     return g_ppTeams[nTeamIdx]->GetTeamScore();
@@ -383,7 +383,7 @@ extern "C" s32 SQ_ScriptDamageInfo_Validate(HSQUIRRELVM_Dmg* v)
     SQObjectSmall arg0 = v->m_pStackBase[1];
     if (arg0.m_nType == 0x1000001u || !SQ_GetScriptDamageInfo(v, &arg0, g_ScriptDamageInfoClass))
     {
-        ScriptError("first parameter is not a ScriptDamageInfo object");
+        DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     }
     return SQ_FinishDamageReturn(v, 0);
 }
@@ -402,7 +402,7 @@ extern "C" s32 SQ_ScriptDamageInfo_GetDamageSourceName(HSQUIRRELVM_Dmg* v)
             goto push_str;
         }
     }
-    ScriptError("first parameter is not a ScriptDamageInfo object");
+    DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     pszName = g_szEmptyDmgStr;
 push_str:
     sq_pushstring(v, pszName, -1);
@@ -423,7 +423,7 @@ extern "C" s32 SQ_ScriptDamageInfo_GetFlag36(HSQUIRRELVM_Dmg* v)
             goto push_val;
         }
     }
-    ScriptError("first parameter is not a ScriptDamageInfo object");
+    DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     bVal = 0;
 push_val:
     ScriptNative::PushBool(v, bVal);

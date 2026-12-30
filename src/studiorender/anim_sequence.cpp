@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
 
@@ -483,7 +484,6 @@ extern "C"
     extern void* g_pSeqVTableDoor3;
     extern void* g_pSeqVTableDoor4;
 
-    extern void Seq_RaiseError(const char* pFmt, ...);
     extern void Seq_SetAnimLayerWeight(CSeqLayerSlotEntry* pSlot, f32 flWeight);
     extern void Seq_OnDataChanged(CSeqEntity* pEnt, u32 nFlags);
     extern void Seq_CreateScriptInstance(CSeqEntity* pEnt);
@@ -556,7 +556,7 @@ extern "C" DECOMP_NOINLINE bool BaseEnt_IsInRealm(CSeqEntity* pThis, u32 nRealmI
 {
     if (nRealmIdx > 0x3Fu)
     {
-        Seq_RaiseError("Invalid realm index %i for realm check. Should be from 0 to %d.", nRealmIdx, 0x3F);
+        DevWarning_8ddb70("Invalid realm index %i for realm check. Should be from 0 to %d.", nRealmIdx, 0x3F);
     }
     return (pThis->m_nRealmMask & (1ull << nRealmIdx)) != 0;
 }
@@ -614,14 +614,14 @@ extern "C" DECOMP_NOINLINE void Anim_ValidateColorID(s32 nColorID)
 {
     if (nColorID < 0 || static_cast<u32>(nColorID) > 0xFFu)
     {
-        Seq_RaiseError("The specified colorID %i is too large ( 0 to %d ). If you would like to use more than %d colors, please increase COLORPALETTE_COLORID_BITS.", nColorID, 0xFF, 0xFF);
+        DevWarning_8ddb70("The specified colorID %i is too large ( 0 to %d ). If you would like to use more than %d colors, please increase COLORPALETTE_COLORID_BITS.", nColorID, 0xFF, 0xFF);
     }
     u32 nMax = 0xFFFFFFFFu;
     if (g_pSeqColorTable)
         nMax = g_pSeqColorTable->m_nCount;
     if (static_cast<u32>(nColorID) >= nMax)
     {
-        Seq_RaiseError("The specified colorID %i is out of range ( 0 to %d ).", nColorID, nMax);
+        DevWarning_8ddb70("The specified colorID %i is out of range ( 0 to %d ).", nColorID, nMax);
     }
 }
 
@@ -667,7 +667,7 @@ extern "C" DECOMP_NOINLINE void CombatChar_DisableWeaponScript(CSeqEntity* pThis
 {
     if (pThis->m_bClientPredicted && !g_bSeqInPrediction)
     {
-        Seq_RaiseError("%s cannot be called from non-predicted client script.", "\"DisableWeapon\"");
+        DevWarning_8ddb70("%s cannot be called from non-predicted client script.", "\"DisableWeapon\"");
         return;
     }
     f32 flEnd = pThis->m_flWeaponDisableEndTime;
@@ -685,7 +685,7 @@ extern "C" DECOMP_NOINLINE void C_BaseCombatCharacter_Weapon_DisableWithSlowHols
 {
     if (pThis->m_bClientPredicted && !g_bSeqInPrediction)
     {
-        Seq_RaiseError("%s cannot be called from non-predicted client script.", "\"DisableWeaponWithSlowHolster\"");
+        DevWarning_8ddb70("%s cannot be called from non-predicted client script.", "\"DisableWeaponWithSlowHolster\"");
         return;
     }
     f32 flEnd = pThis->m_flWeaponDisableEndTime;
@@ -703,7 +703,7 @@ extern "C" DECOMP_NOINLINE void CombatChar_EnableWeaponScript(CSeqEntity* pThis)
 {
     if (pThis->m_bClientPredicted && !g_bSeqInPrediction)
     {
-        Seq_RaiseError("%s cannot be called from non-predicted client script.", "\"EnableWeapon\"");
+        DevWarning_8ddb70("%s cannot be called from non-predicted client script.", "\"EnableWeapon\"");
         return;
     }
     f32 flEnd = pThis->m_flWeaponDisableEndTime;
@@ -721,7 +721,7 @@ extern "C" DECOMP_NOINLINE void C_BaseCombatCharacter_Weapon_EnableWithSlowDeplo
 {
     if (pThis->m_bClientPredicted && !g_bSeqInPrediction)
     {
-        Seq_RaiseError("%s cannot be called from non-predicted client script.", "\"EnableWeaponWithSlowDeploy\"");
+        DevWarning_8ddb70("%s cannot be called from non-predicted client script.", "\"EnableWeaponWithSlowDeploy\"");
         return;
     }
     f32 flEnd = pThis->m_flWeaponDisableEndTime;
@@ -739,12 +739,12 @@ extern "C" DECOMP_NOINLINE void C_BaseCombatCharacter_Weapon_DelayEnableWithSlow
 {
     if (flDelay < 0.0f)
     {
-        Seq_RaiseError("DelayEnableWithSlowDeploy: Delay needs to be >= 0.0");
+        DevWarning_8ddb70("DelayEnableWithSlowDeploy: Delay needs to be >= 0.0");
         return;
     }
     if (pThis->m_bClientPredicted && !g_bSeqInPrediction)
     {
-        Seq_RaiseError("%s cannot be called from non-predicted client script.", "\"DelayEnableWeaponWithSlowDeploy\"");
+        DevWarning_8ddb70("%s cannot be called from non-predicted client script.", "\"DelayEnableWeaponWithSlowDeploy\"");
         return;
     }
     f32 flEnd = pThis->m_flWeaponDisableEndTime;
@@ -765,7 +765,7 @@ extern "C" DECOMP_NOINLINE s32 BaseEnt_GetModelKeyValuesTable(CSeqEntity* pThis,
     void* pModel = reinterpret_cast<ISeqRenderable*>(&pThis->m_pRenderableVTable)->GetModel();
     if (!pModel)
     {
-        Seq_RaiseError("Entity #%d has no model.", pThis->m_nEntityIndex);
+        DevWarning_8ddb70("Entity #%d has no model.", pThis->m_nEntityIndex);
         return 0;
     }
     Seq_SquirrelNewTable(pVM);
@@ -786,7 +786,7 @@ extern "C" DECOMP_NOINLINE Vector* BaseAnimating_GetAttachmentAngles(CSeqEntity*
     }
     else
     {
-        Seq_RaiseError("Invalid attachment index %d", nAttachIdx);
+        DevWarning_8ddb70("Invalid attachment index %d", nAttachIdx);
     }
     Seq_MatrixToAngles(&g_SeqAttachMatrixTmp, &g_vecSeqAttachAnglesTmp);
     return &g_vecSeqAttachAnglesTmp;
@@ -801,7 +801,7 @@ extern "C" DECOMP_NOINLINE Vector* BaseAnimating_GetAttachmentOrigin(CSeqEntity*
     }
     else
     {
-        Seq_RaiseError("Invalid attachment index %d", nAttachIdx);
+        DevWarning_8ddb70("Invalid attachment index %d", nAttachIdx);
     }
     g_vecSeqAttachOriginTmp.x = g_SeqAttachMatrixOriginTmp.m[0][3];
     g_vecSeqAttachOriginTmp.y = g_SeqAttachMatrixOriginTmp.m[1][3];
@@ -818,7 +818,7 @@ extern "C" DECOMP_NOINLINE Vector* BaseAnimating_GetAttachmentAxis(CSeqEntity* p
     }
     else
     {
-        Seq_RaiseError("Invalid attachment index %d", nAttachIdx);
+        DevWarning_8ddb70("Invalid attachment index %d", nAttachIdx);
     }
     g_vecSeqAttachAxisTmp.x = g_SeqAttachMatrixAxisTmp.m[0][nAxis];
     g_vecSeqAttachAxisTmp.y = g_SeqAttachMatrixAxisTmp.m[1][nAxis];
@@ -831,7 +831,7 @@ extern "C" DECOMP_NOINLINE void BaseEnt_SetEffectFlagBit1(CSeqEntity* pThis, boo
 {
     if (!pThis->IsMode3C8() && pThis->m_bFadeAllowed == 0 && !pThis->IsMode140() && !pThis->IsMode138())
     {
-        Seq_RaiseError("Server entity should be managed from server script.\n");
+        DevWarning_8ddb70("Server entity should be managed from server script.\n");
         return;
     }
     u32 nFlags = pThis->m_nEffectFlags;
@@ -914,7 +914,7 @@ extern "C" DECOMP_NOINLINE s32 BaseAnimating_FindBodygroupByName(CSeqEntity* pTh
     CSeqStudioHdrWrap* pHdr = pThis->m_pStudioHdr;
     if (!pHdr)
     {
-        Seq_RaiseError("FindBodygroupByName %s on entity with no model\n", pName);
+        DevWarning_8ddb70("FindBodygroupByName %s on entity with no model\n", pName);
         return -1;
     }
     return Seq_FindBodygroupByNameCore(pHdr, pName);

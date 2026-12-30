@@ -1,6 +1,7 @@
 // HUD element positioning, dimensions, colors, slider controls, and parent handles.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 
 // ---------------------------------------------------------------------------
 // Source Engine HUD element script accessors, layout helpers, and proxies
@@ -198,7 +199,6 @@ extern IVGuiHE* g_pVGuiHE;
 extern IMatSystemSurfaceHE* g_pMatSystemSurfaceHE;
 extern SQTypeTagHE g_HudElementTagHE;
 extern s32 g_nNullUserDataWarnCountHE;
-extern void DevWarning_HE(const char* fmt, ...);
 extern void Hud_SetPosTimed(CHudScriptElemHE* pElem, int x, int y, float duration, int interp);
 extern void Hud_SetFieldTimed(CHudScriptElemHE* pElem, void* a, void* b, float duration, int mode);
 extern void Panel_SetProp2EC(IVGuiPanelHE* pPanel, int val);
@@ -250,7 +250,7 @@ extern "C" DECOMP_NOINLINE void HudElement_SetPosTimed(const SQObjectHE* pObj, f
             return;
         }
     }
-    DevWarning_HE("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140982e50 symbol=HudElement_SetProp2EC status=cleaned name=HudElement_SetProp2EC subsys=hud_and_rui
@@ -268,7 +268,7 @@ extern "C" DECOMP_NOINLINE void HudElement_SetProp2EC(const SQObjectHE* pObj, in
             return;
         }
     }
-    DevWarning_HE("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140982f00 symbol=HudElement_SetProp2EE status=cleaned name=HudElement_SetProp2EE subsys=hud_and_rui
@@ -286,7 +286,7 @@ extern "C" DECOMP_NOINLINE void HudElement_SetProp2EE(const SQObjectHE* pObj, in
             return;
         }
     }
-    DevWarning_HE("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140981b30 symbol=HudElement_SetZPos status=cleaned name=HudElement_SetZPos subsys=hud_and_rui
@@ -302,7 +302,7 @@ extern "C" DECOMP_NOINLINE void HudElement_SetZPos(const SQObjectHE* pObj, int z
             return;
         }
     }
-    DevWarning_HE("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x14098e080 symbol=HudElement_GetParentScriptHandle status=cleaned name=HudElement_GetParentScriptHandle subsys=hud_and_rui
@@ -323,7 +323,7 @@ extern "C" DECOMP_NOINLINE void* HudElement_GetParentScriptHandle(const SQObject
             return pParentElem->m_pScriptHandle;
         }
     }
-    DevWarning_HE("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return nullptr;
 }
 
@@ -535,7 +535,6 @@ extern "C" {
 extern IVGuiHE2* g_pVGuiHE2;
 extern SQTypeTagHE2 g_HudElementTagHE2;
 extern s32 g_nNullUserDataWarnCountHE2;
-extern void DevWarning_HE2(const char* fmt, ...);
 extern void DialogListButton_SetText(IVGuiPanelHE2* pPanel, const char* pText);
 extern void UtlString_Grow_HE2(CUtlStringHE2* pStr, s64 delta);
 extern void* SQ_CreateBindingHandler(void* pScriptCtx, void* pArg);
@@ -587,7 +586,7 @@ extern "C" DECOMP_NOINLINE int HudElement_GetAbsX(const SQObjectHE2* pObj)
             return x;
         }
     }
-    DevWarning_HE2("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -605,7 +604,7 @@ extern "C" DECOMP_NOINLINE int HudElement_GetAbsY(const SQObjectHE2* pObj)
             return y;
         }
     }
-    DevWarning_HE2("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -619,12 +618,12 @@ extern "C" DECOMP_NOINLINE float HudSlider_GetValue(const SQObjectHE2* pObj)
         {
             if (!pElem->m_pPanel->IsSliderControl())
             {
-                DevWarning_HE2("Element %s is not a SliderControl.", pElem->m_pPanel->GetName());
+                DevWarning_8ddb70("Element %s is not a SliderControl.", pElem->m_pPanel->GetName());
             }
             return pElem->m_pPanel->m_flSliderVal;
         }
     }
-    DevWarning_HE2("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0.0f;
 }
 
@@ -638,13 +637,13 @@ extern "C" DECOMP_NOINLINE void HudSlider_SetMaxValue(const SQObjectHE2* pObj, f
         {
             if (!pElem->m_pPanel->IsSliderControl())
             {
-                DevWarning_HE2("Element %s is not a SliderControl.", pElem->m_pPanel->GetName());
+                DevWarning_8ddb70("Element %s is not a SliderControl.", pElem->m_pPanel->GetName());
             }
             pElem->m_pPanel->m_flSliderMax = val;
             return;
         }
     }
-    DevWarning_HE2("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140981420 symbol=HudElement_SetScaleAlpha status=cleaned name=HudElement_SetScaleAlpha subsys=hud_and_rui
@@ -660,7 +659,7 @@ extern "C" DECOMP_NOINLINE void HudElement_SetScaleAlpha(const SQObjectHE2* pObj
             return;
         }
     }
-    DevWarning_HE2("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140986b30 symbol=HudElement_SetBindingHandler status=cleaned name=HudElement_SetBindingHandler subsys=hud_and_rui
@@ -673,13 +672,13 @@ extern "C" DECOMP_NOINLINE void HudElement_SetBindingHandler(const SQObjectHE2* 
         {
             if (pElem->m_pBindingHandler)
             {
-                DevWarning_HE2("Tried to set binding handler on hud element that already has a binding handler");
+                DevWarning_8ddb70("Tried to set binding handler on hud element that already has a binding handler");
             }
             pElem->m_pBindingHandler = SQ_CreateBindingHandler(*reinterpret_cast<void**>(pElem->m_pOwnerCtx + 0xfa20), pHandler);
             return;
         }
     }
-    DevWarning_HE2("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x14097dc90 symbol=HudElement_SetScriptVisible status=cleaned name=HudElement_SetScriptVisible subsys=hud_and_rui
@@ -699,7 +698,7 @@ extern "C" DECOMP_NOINLINE void HudElement_SetScriptVisible(const SQObjectHE2* p
             return;
         }
     }
-    DevWarning_HE2("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x1409835f0 symbol=HudDialogListButton_SetText status=cleaned name=HudDialogListButton_SetText subsys=hud_and_rui
@@ -712,14 +711,14 @@ extern "C" DECOMP_NOINLINE void HudDialogListButton_SetText(const SQObjectHE2* p
         {
             if (!pElem->m_pPanel->IsDialogListButton())
             {
-                DevWarning_HE2("No DialogListButton element with name '%s'.", pElem->m_pPanel->GetName());
+                DevWarning_8ddb70("No DialogListButton element with name '%s'.", pElem->m_pPanel->GetName());
                 return;
             }
             DialogListButton_SetText(pElem->m_pPanel, pText);
             return;
         }
     }
-    DevWarning_HE2("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140981ee0 symbol=HudElement_GetColorTable status=cleaned name=HudElement_GetColorTable subsys=hud_and_rui
@@ -737,7 +736,7 @@ extern "C" DECOMP_NOINLINE void* HudElement_GetColorTable(void* pOut, const SQOb
             return pOut;
         }
     }
-    DevWarning_HE2("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     *reinterpret_cast<u32*>(reinterpret_cast<u8*>(pOut) + 0xc) = 0;
     *reinterpret_cast<u64*>(pOut) = 0;
     return pOut;
@@ -1019,7 +1018,6 @@ extern s32 g_nNullUserDataWarnCountHud;
 extern int g_nSomEventType;
 extern int g_nSomEventEntIdx;
 
-void DevWarning_Hud(const char* fmt, ...);
 void HudAutoText_BaseDtor(void* self);
 void operator_delete_Sized_Hud(void* pMem, u64 size);
 void SQVM_PrintObjVal_Hud(SQVMHud* vm, const SQObjectHud* pSrc, SQObjectHud* pDst);
@@ -1119,7 +1117,7 @@ extern "C" DECOMP_NOINLINE int HudElement_GetPosX(const SQObjectHud* pObj)
             return x;
         }
     }
-    DevWarning_Hud("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -1137,7 +1135,7 @@ extern "C" DECOMP_NOINLINE int HudElement_GetPosY(const SQObjectHud* pObj)
             return y;
         }
     }
-    DevWarning_Hud("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -1155,7 +1153,7 @@ extern "C" DECOMP_NOINLINE int HudElement_GetWidth(const SQObjectHud* pObj)
             return w;
         }
     }
-    DevWarning_Hud("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -1173,7 +1171,7 @@ extern "C" DECOMP_NOINLINE int HudElement_GetHeight(const SQObjectHud* pObj)
             return h;
         }
     }
-    DevWarning_Hud("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 

@@ -154,3 +154,26 @@ extern "C" DECOMP_NOINLINE s32 SQ_CollectLinkedEntities_1408CBE90(VM* vm, int fi
     }
     return 1;
 }
+
+// @decomp va=0x1408cbfe0 symbol=CountLinkedEntities_1408CBFE0 status=cleaned name=CountLinkedEntities subsys=client_entities
+extern "C" DECOMP_NOINLINE int CountLinkedEntities_1408CBFE0(int team)
+{
+    int total = 0;
+    int count = g_entities_1647d8ba8.count;
+    for (int i = 0; i < count; ++i)
+    {
+        u8* owner = g_entities_1647d8ba8.items[i];
+        if (owner[0x731] || !IsEnabled(owner[0x58]))
+            continue;
+        u8* entity = Resolve(*reinterpret_cast<u32*>(owner + 0xa00));
+        if (!entity || entity[0x731] || !IsEnabled(entity[0x58]))
+            continue;
+        using GetTeam = int (*)(u8*);
+        int number = (*reinterpret_cast<GetTeam**>(entity))[0x2c0 / 8](entity);
+        if (team != -1 && !(team == -2 ? u8(number != 1) : u8(team == number)))
+            continue;
+        if (!entity[0x730])
+            ++total;
+    }
+    return total;
+}

@@ -1,6 +1,7 @@
 // Server-side player, scriptmover, NPC, and save/restore utility functions.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
 struct ISaveRestoreScript
@@ -126,7 +127,6 @@ extern "C" HullBoundsEntry g_HullBoundsTable[];
 
 extern "C" QAngle* CPlayer_EyeAngles(void* player, QAngle* outAngles);
 extern "C" void AngleVectors_Forward(const QAngle* angles, Vector* outForward);
-extern "C" void Script_RaiseError(const char* fmt, ...);
 extern "C" void CPlayer_TakeWeaponByIndexInternal(void* player, s32 slotType, s32 index, bool bNow);
 extern "C" s32 CAI_Actor_BaseMethod5(CAI_ActorWithBehavior* self);
 extern "C" s32 CAI_Actor_BaseMethod21(CAI_ActorWithBehavior* self);
@@ -148,7 +148,7 @@ extern "C" DECOMP_NOINLINE void CPlayer_TakeNormalWeaponByIndex(void* self, u32 
         CPlayer_TakeWeaponByIndexInternal(self, 0, (s32)index, false);
         return;
     }
-    Script_RaiseError("TakeNormalWeaponByIndexNow: Invalid normal weapon index [%d].  Range is [0, %d]", index, 8);
+    DevWarning_8ddb70("TakeNormalWeaponByIndexNow: Invalid normal weapon index [%d].  Range is [0, %d]", index, 8);
 }
 
 // @decomp va=0x140dc5fc0 symbol=CPlayer_TakeNormalWeaponByIndexNow status=cleaned name=CPlayer::vfunc_338 subsys=server_and_world
@@ -159,7 +159,7 @@ extern "C" DECOMP_NOINLINE void CPlayer_TakeNormalWeaponByIndexNow(void* self, u
         CPlayer_TakeWeaponByIndexInternal(self, 0, (s32)index, true);
         return;
     }
-    Script_RaiseError("TakeNormalWeaponByIndexNow: Invalid normal weapon index [%d].  Range is [0, %d]", index, 8);
+    DevWarning_8ddb70("TakeNormalWeaponByIndexNow: Invalid normal weapon index [%d].  Range is [0, %d]", index, 8);
 }
 
 // @decomp va=0x140d0ca00 symbol=HSCRIPTSaveRestoreOps_Save status=cleaned name=HSCRIPTSaveRestoreOps::vfunc_0 subsys=server_and_world
@@ -181,7 +181,7 @@ extern "C" DECOMP_NOINLINE void CScriptMover_SetPhysParamD4(CScriptMover* self, 
 {
     if (!self->m_bPhysicsMovement)
     {
-        Script_RaiseError("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
         return;
     }
     self->m_flParamD4 = val;
@@ -192,7 +192,7 @@ extern "C" DECOMP_NOINLINE void CScriptMover_SetPhysParamF4(CScriptMover* self, 
 {
     if (!self->m_bPhysicsMovement)
     {
-        Script_RaiseError("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
         return;
     }
     self->m_flParamF4 = val;
@@ -203,7 +203,7 @@ extern "C" DECOMP_NOINLINE void CScriptMover_SetPhysParamE4(CScriptMover* self, 
 {
     if (!self->m_bPhysicsMovement)
     {
-        Script_RaiseError("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
         return;
     }
     self->m_flParamE4 = val;
@@ -214,7 +214,7 @@ extern "C" DECOMP_NOINLINE void CScriptMover_SetPhysParamEC(CScriptMover* self, 
 {
     if (!self->m_bPhysicsMovement)
     {
-        Script_RaiseError("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
         return;
     }
     self->m_flParamEC = val;
@@ -225,7 +225,7 @@ extern "C" DECOMP_NOINLINE void CScriptMover_SetPhysParam1408(CScriptMover* self
 {
     if (!self->m_bPhysicsMovement)
     {
-        Script_RaiseError("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
         return;
     }
     self->m_flParam1408 = val;
@@ -236,7 +236,7 @@ extern "C" DECOMP_NOINLINE void CScriptMover_SetPhysParam140C(CScriptMover* self
 {
     if (!self->m_bPhysicsMovement)
     {
-        Script_RaiseError("This function is only valid with physics-movement scriptmovers.\n");
+        DevWarning_8ddb70("This function is only valid with physics-movement scriptmovers.\n");
         return;
     }
     self->m_flParam140C = val;

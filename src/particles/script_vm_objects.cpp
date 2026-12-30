@@ -3,6 +3,7 @@
 
 #include "vscript/script_numeric.h"
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <stdint.h>
 #include <stddef.h>
 
@@ -527,7 +528,6 @@ extern "C" {
     extern bool IsBoxRotatedCV2(u8* pCol);
     extern void TransformAABBCV2(const u8* pMat, const Vec3CV2* pMins, const Vec3CV2* pMaxs, Vec3CV2* pOutMins, Vec3CV2* pOutMaxs);
     extern void CopyStrBufCV2(u8* pDst, const char* pszSrc, size_t nLen);
-    extern void WarnCV2(const char* fmt, ...);
     extern s32  CheckSlotCV2(s32 nSlot);
     extern s32  ReleaseSlotCV2(s32 nSlot);
     extern void* GetObjCheckedCV2(void* pVM, void* pArg, void* pType);
@@ -621,7 +621,7 @@ static __forceinline size_t StrLenPlusOneCV2(const char* s) {
 // @decomp va=0x140b61590 symbol=EntCV2_ReleaseSlotAC0 status=cleaned name=EntCV2_ReleaseSlotAC0 subsys=particles
 extern "C" s32 EntCV2_ReleaseSlotAC0(u8* pSelf) {
     if (g_bFlagCV2) {
-        WarnCV2(g_szWarnFlagCV2);
+        DevWarning_8ddb70(g_szWarnFlagCV2);
         return 0;
     }
     s32 nSlot = *reinterpret_cast<s32*>(pSelf + 0xAC0);
@@ -629,7 +629,7 @@ extern "C" s32 EntCV2_ReleaseSlotAC0(u8* pSelf) {
         return 0;
     }
     if (CheckSlotCV2(nSlot) != 0x3FFF) {
-        WarnCV2(g_szWarnA_CV2);
+        DevWarning_8ddb70(g_szWarnA_CV2);
     }
     return ReleaseSlotCV2(nSlot);
 }
@@ -637,7 +637,7 @@ extern "C" s32 EntCV2_ReleaseSlotAC0(u8* pSelf) {
 // @decomp va=0x140b61600 symbol=EntCV2_ReleaseSlotAC4 status=cleaned name=EntCV2_ReleaseSlotAC4 subsys=particles
 extern "C" s32 EntCV2_ReleaseSlotAC4(u8* pSelf) {
     if (g_bFlagCV2) {
-        WarnCV2(g_szWarnFlagCV2);
+        DevWarning_8ddb70(g_szWarnFlagCV2);
         return 0;
     }
     s32 nSlot = *reinterpret_cast<s32*>(pSelf + 0xAC4);
@@ -645,7 +645,7 @@ extern "C" s32 EntCV2_ReleaseSlotAC4(u8* pSelf) {
         return 0;
     }
     if (CheckSlotCV2(nSlot) != 0x3FFF) {
-        WarnCV2(g_szWarnB_CV2);
+        DevWarning_8ddb70(g_szWarnB_CV2);
     }
     return ReleaseSlotCV2(nSlot);
 }

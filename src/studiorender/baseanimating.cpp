@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
 // ============================================================================
@@ -332,7 +333,6 @@ extern "C"
     extern const char g_szBoneMergeLockError0[];
     extern const char g_szBoneMergeLockError1[];
 
-    extern void Script_RaiseError(const char* pFmt, ...);
     extern bool C_BaseCombatCharacter_CanUseSharedEnergy(C_BaseEntityAnim* pThis, s32 nAmount);
     extern void* C_BaseCombatCharacter_GetActiveWeaponInSlot(C_BaseEntityAnim* pThis, s32 nSlot);
     extern bool C_BaseCombatCharacter_Weapon_IsUsingOffhand(C_BaseEntityAnim* pThis, s32 nSlot);
@@ -371,7 +371,7 @@ extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_CanUseSharedEnergy(
 {
     if (nAmount < 0)
     {
-        Script_RaiseError("Energy must be positive to use energy. Tried to use %i energy\n");
+        DevWarning_8ddb70("Energy must be positive to use energy. Tried to use %i energy\n");
         return false;
     }
     return C_BaseCombatCharacter_CanUseSharedEnergy(pThis, nAmount);
@@ -382,7 +382,7 @@ extern "C" DECOMP_NOINLINE void* C_BaseCombatCharacter_Script_GetActiveWeaponInS
 {
     if (static_cast<u32>(nSlot) >= 3u)
     {
-        Script_RaiseError("Invalid active slot specified %d", nSlot);
+        DevWarning_8ddb70("Invalid active slot specified %d", nSlot);
         return NULL;
     }
     return C_BaseCombatCharacter_GetActiveWeaponInSlot(pThis, nSlot);
@@ -393,7 +393,7 @@ extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_Weapon_IsUsingOffha
 {
     if (static_cast<u32>(nSlot) >= 3u)
     {
-        Script_RaiseError("IsUsingOffhandWeapon: Invalid weapon slot specified: %d", nSlot);
+        DevWarning_8ddb70("IsUsingOffhandWeapon: Invalid weapon slot specified: %d", nSlot);
         return false;
     }
     return C_BaseCombatCharacter_Weapon_IsUsingOffhand(pThis, nSlot);
@@ -404,7 +404,7 @@ extern "C" DECOMP_NOINLINE void* C_BaseCombatCharacter_Script_GetSelectedWeapon(
 {
     if (static_cast<u32>(nSlot) >= 3u)
     {
-        Script_RaiseError("GetSelectedWeapon: invalid active slot specified %d.", nSlot);
+        DevWarning_8ddb70("GetSelectedWeapon: invalid active slot specified %d.", nSlot);
         return NULL;
     }
     return C_BaseCombatCharacter_GetSelectedWeaponInSlot(pThis, nSlot);
@@ -415,7 +415,7 @@ extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_IsWeaponSlotDisable
 {
     if (static_cast<u32>(nSlot) >= 3u)
     {
-        Script_RaiseError("IsWeaponSlotDisabled: invalid active slot specified: %d", nSlot);
+        DevWarning_8ddb70("IsWeaponSlotDisabled: invalid active slot specified: %d", nSlot);
         return false;
     }
     return C_BaseCombatCharacter_IsWeaponSlotDisabled(pThis, nSlot);
@@ -426,7 +426,7 @@ extern "C" DECOMP_NOINLINE void C_BaseCombatCharacter_Script_ClearOffhand(C_Base
 {
     if (static_cast<u32>(nSlot) >= 3u)
     {
-        Script_RaiseError("ClearOffhand(): Invalid weapon slot specified: %d", nSlot);
+        DevWarning_8ddb70("ClearOffhand(): Invalid weapon slot specified: %d", nSlot);
         return;
     }
     C_BaseCombatCharacter_ClearOffhand(pThis, nSlot);
@@ -437,7 +437,7 @@ extern "C" DECOMP_NOINLINE s32 C_BaseAnimating_ScriptFindBodygroup(C_BaseEntityA
 {
     if (!pName || !pName[0])
     {
-        Script_RaiseError("Null string for body group name");
+        DevWarning_8ddb70("Null string for body group name");
         return -1;
     }
     return C_BaseAnimating_FindBodygroupByName(pThis, pName);
@@ -448,7 +448,7 @@ extern "C" DECOMP_NOINLINE void C_BaseAnimating_ScriptSetDoFaceAnimations(C_Base
 {
     if (!pThis->m_bClientSide)
     {
-        Script_RaiseError("SetDoFaceAnimations: called on non client side entity %s", C_BaseEntity_GetDebugName(pThis));
+        DevWarning_8ddb70("SetDoFaceAnimations: called on non client side entity %s", C_BaseEntity_GetDebugName(pThis));
         return;
     }
     if (bEnable)
@@ -466,7 +466,7 @@ extern "C" DECOMP_NOINLINE void C_BaseEntity_ScriptSetAbsVelocity(C_BaseEntityAn
 {
     if (!pThis)
     {
-        Script_RaiseError(g_szNullEntityVelocityError);
+        DevWarning_8ddb70(g_szNullEntityVelocityError);
     }
     else if (pThis->m_bClientSide)
     {
@@ -475,14 +475,14 @@ extern "C" DECOMP_NOINLINE void C_BaseEntity_ScriptSetAbsVelocity(C_BaseEntityAn
 
     if (!pThis->AllowClientVelocity())
     {
-        Script_RaiseError("Client-script cannot call SetVelocity() on a server-created entity");
+        DevWarning_8ddb70("Client-script cannot call SetVelocity() on a server-created entity");
         return;
     }
 
 check_velocity:
     if (!Vector_IsValid(pVelocity))
     {
-        Script_RaiseError(g_szInvalidVelocityVectorError);
+        DevWarning_8ddb70(g_szInvalidVelocityVectorError);
         return;
     }
 
@@ -681,7 +681,7 @@ extern "C" DECOMP_NOINLINE void C_BaseCombatCharacter_AddSharedEnergy(C_BaseEnti
 {
     if (nDelta < 0)
     {
-        Script_RaiseError(g_szSharedEnergyAddError);
+        DevWarning_8ddb70(g_szSharedEnergyAddError);
         return;
     }
     s32 nNext = pThis->m_nSharedEnergy + nDelta;
@@ -695,7 +695,7 @@ extern "C" DECOMP_NOINLINE void C_BaseCombatCharacter_SetSharedEnergyRate(C_Base
 {
     if (flRate < 0.0f)
     {
-        Script_RaiseError(g_szSharedEnergyRateError, static_cast<f64>(flRate));
+        DevWarning_8ddb70(g_szSharedEnergyRateError, static_cast<f64>(flRate));
         return;
     }
     pThis->m_flSharedEnergyRate = flRate;
@@ -779,7 +779,7 @@ extern "C" DECOMP_NOINLINE void C_BaseCombatCharacter_SetSharedEnergyMax(C_BaseE
 {
     if (nMax < 0)
     {
-        Script_RaiseError("Total Energy must be positive. Gave %i energy\n");
+        DevWarning_8ddb70("Total Energy must be positive. Gave %i energy\n");
         return;
     }
     pThis->m_nSharedEnergyMax = nMax;
@@ -988,12 +988,12 @@ extern "C" DECOMP_NOINLINE void C_BaseEntity_ValidateAndRebuildBoneMerge(C_BaseE
 {
     if (pThis->m_bBoneMergeLock1)
     {
-        Script_RaiseError(g_szBoneMergeLockError1);
+        DevWarning_8ddb70(g_szBoneMergeLockError1);
         return;
     }
     if (pThis->m_bBoneMergeLock0)
     {
-        Script_RaiseError(g_szBoneMergeLockError0);
+        DevWarning_8ddb70(g_szBoneMergeLockError0);
         return;
     }
     C_BaseEntity_RebuildBoneMerge(pThis);
@@ -1006,6 +1006,6 @@ extern "C" DECOMP_NOINLINE bool C_BaseEntity_GetSlotFlagSignBit(const C_BaseEnti
     {
         return (pThis->m_nSlotFlags[nSlot] >> 31) != 0;
     }
-    Script_RaiseError(g_szInvalidFlagSlotError, 8, nSlot);
+    DevWarning_8ddb70(g_szInvalidFlagSlotError, 8, nSlot);
     return false;
 }

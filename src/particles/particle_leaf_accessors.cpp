@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <math.h>
@@ -49,7 +50,6 @@ extern "C" {
     extern const char g_pszErrNullES[];
     extern u8 g_FieldDictES[];
 
-    extern void WarnES(const char* fmt, ...);
     extern CFieldWrapES* LookupFieldES(void* pDict, const char* pszKey, void* pDict2);
     extern void UpdateBoundsES(u8* pObj);
     extern void UpdateAltES(u8* pObj);
@@ -103,7 +103,7 @@ extern "C" s32 TableES_GetC64(s32 nIdx) {
     if (nIdx >= 0 && nIdx < g_nArrCountES) {
         return *reinterpret_cast<s32*>(g_ppArrES[nIdx] + 0xC64);
     }
-    WarnES(g_pszErrArrES, nIdx);
+    DevWarning_8ddb70(g_pszErrArrES, nIdx);
     return 0;
 }
 
@@ -112,7 +112,7 @@ extern "C" s32 TableES_GetC68(s32 nIdx) {
     if (nIdx >= 0 && nIdx < g_nArrCountES) {
         return *reinterpret_cast<s32*>(g_ppArrES[nIdx] + 0xC68);
     }
-    WarnES(g_pszErrArrES, nIdx);
+    DevWarning_8ddb70(g_pszErrArrES, nIdx);
     return 0;
 }
 
@@ -121,7 +121,7 @@ extern "C" s32 TableES_GetC6C(s32 nIdx) {
     if (nIdx >= 0 && nIdx < g_nArrCountES) {
         return *reinterpret_cast<s32*>(g_ppArrES[nIdx] + 0xC6C);
     }
-    WarnES(g_pszErrArrES, nIdx);
+    DevWarning_8ddb70(g_pszErrArrES, nIdx);
     return 0;
 }
 
@@ -130,7 +130,7 @@ extern "C" s32 TableES_GetC70(s32 nIdx) {
     if (nIdx >= 0 && nIdx < g_nArrCountES) {
         return *reinterpret_cast<s32*>(g_ppArrES[nIdx] + 0xC70);
     }
-    WarnES(g_pszErrArrES, nIdx);
+    DevWarning_8ddb70(g_pszErrArrES, nIdx);
     return 0;
 }
 } // namespace detail_particles_exact_small

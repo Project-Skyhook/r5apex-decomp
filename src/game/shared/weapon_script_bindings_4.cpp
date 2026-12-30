@@ -1,6 +1,7 @@
 // Additional Squirrel entity script bindings for weapon, projectile, NPC, and combat state queries and mutators.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
@@ -37,7 +38,6 @@ extern "C" void* g_pGlobalState_WSB4;
 
 extern "C" u8 SQ_GetEntity_WSB4(HSquirrelVM_WSB4* v, void** ppEnt);
 extern "C" void SQ_PushVector_WSB4(HSquirrelVM_WSB4* v, const Vector* pVec);
-extern "C" void Script_RaiseError_WSB4(const char* fmt, ...);
 
 extern "C" void Ent_Call_i4_WSB4(void* ent, s32 a1, s32 a2, s32 a3, s32 a4);
 extern "C" void Ent_Call_s1_f3_WSB4(void* ent, const char* s1, f32 f2, f32 f3, f32 f4);
@@ -699,7 +699,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_check_valid_void_141024700(HSquirrel
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
     if (*(s32*)((u8*)ent + 0x1244) == -1)
-        Script_RaiseError_WSB4("Weapon is not in a custom activity");
+        DevWarning_8ddb70("Weapon is not in a custom activity");
     else
         Weapon_ClearNetHandles12B0_w3l(ent);
     return SQ_Finish_WSB4(v, 0);
@@ -820,7 +820,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_str_nonempty_b1_141028a20(HSquirrelV
     if (s && *s)
         Ent_Call_s1_b1_WSB4_141010BA0(ent, s, true);
     else
-        Script_RaiseError_WSB4("Null string for sound");
+        DevWarning_8ddb70("Null string for sound");
     return SQ_Finish_WSB4(v, 0);
 }
 
@@ -834,7 +834,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_str_nonempty_141028aa0(HSquirrelVM_W
     if (s && *s)
         Ent_Call_s1_WSB4(ent, s);
     else
-        Script_RaiseError_WSB4("Null string for sound");
+        DevWarning_8ddb70("Null string for sound");
     return SQ_Finish_WSB4(v, 0);
 }
 

@@ -1,6 +1,7 @@
 // Server game DLL, game rules, save/restore handlers, soundscape, player move, and Squirrel bindings.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
@@ -194,7 +195,6 @@ extern "C" void* g_vtable_BaseTempEntity[];
 extern "C" void* g_vtable_FunctorBase[];
 extern "C" void* g_vtable_FunctorSub[];
 
-extern "C" void Script_RaiseError(const char* fmt, ...);
 extern "C" void V_strncpy_Raw(char* dst, const char* src, size_t n);
 extern "C" void Crt_Strlwr(char* s);
 extern "C" void sq_pushstring(HSQUIRRELVM_GR* vm, const char* str, s32 len);
@@ -220,7 +220,7 @@ extern "C" DECOMP_NOINLINE f32 CServerRandomStream_RandomFloatExp(
 {
     if (g_bRandomStreamWarnGR)
     {
-        Script_RaiseError("blah");
+        DevWarning_8ddb70("blah");
     }
     return ((IUniformRandomStream_GR*)self->m_Inner)->RandomFloatExp(minVal, maxVal, exponent);
 }
@@ -233,7 +233,7 @@ extern "C" DECOMP_NOINLINE f32 CServerRandomStream_RandomFloat(
 {
     if (g_bRandomStreamWarnGR)
     {
-        Script_RaiseError("blah");
+        DevWarning_8ddb70("blah");
     }
     return ((IUniformRandomStream_GR*)self->m_Inner)->RandomFloat(minVal, maxVal);
 }
@@ -246,7 +246,7 @@ extern "C" DECOMP_NOINLINE s32 CServerRandomStream_RandomInt(
 {
     if (g_bRandomStreamWarnGR)
     {
-        Script_RaiseError("blah");
+        DevWarning_8ddb70("blah");
     }
     return ((IUniformRandomStream_GR*)self->m_Inner)->RandomInt(minVal, maxVal);
 }

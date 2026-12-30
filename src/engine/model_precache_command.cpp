@@ -1,3 +1,4 @@
+#include <intrin.h>
 #include "tier0/platform.h"
 
 namespace
@@ -51,6 +52,32 @@ extern "C" DECOMP_NOINLINE void ModelPrecacheCommand_1402C2300(const Command* co
         const char* name = "modelprecache";
         const void* config = CompareString_1411C3A50(name, name) ? nullptr : g_ModelPrecacheConfig_14182EAA8;
         auto* tables = g_ClientStringTables_14180A3D0;
+        Table* table;
+        if (!tables)
+            table = nullptr;
+        else
+            table = tables->methods->FindTable(tables, name);
+        if (config && table)
+        {
+            int count = table->methods->Count(table);
+            for (int i = 0; i < count; ++i)
+                table->methods->GetString(table, i);
+        }
+    }
+}
+
+// @decomp va=0x1402d9cf0 symbol=FindPrecachedModel_1402D9CF0 status=cleaned subsys=network
+extern "C" DECOMP_NOINLINE void FindPrecachedModel_1402D9CF0(void* context, const char* name)
+{
+    if (*name)
+    {
+        auto* data = static_cast<byte*>(context);
+        int result = CompareString_1411C3A50("modelprecache", name);
+        _ReadWriteBarrier();
+        const void* config = data + 0x24A18;
+        if (result)
+            config = nullptr;
+        auto* tables = *reinterpret_cast<Container**>(data + 0x340);
         Table* table;
         if (!tables)
             table = nullptr;

@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
 struct C_Player;
@@ -164,7 +165,6 @@ extern "C" IMemAlloc* CreateGlobalMemAlloc();
 
 extern "C" void C_Player_EyePositionInternal(C_Player* self, Vector* pOut, bool bUseViewOffset);
 extern "C" s32 V_snprintf(char* pDest, s64 nDestLen, const char* pszFmt, ...);
-extern "C" void Script_Error(const char* pszFmt, ...);
 extern "C" bool C_BaseCombatCharacter_CanUseSharedEnergy(C_BaseCombatCharacter* self, s32 nAmount);
 extern "C" bool C_BaseCombatCharacter_Weapon_IsUsingOffhand(C_BaseCombatCharacter* self, s32 nSlot);
 extern "C" bool C_BaseCombatCharacter_Weapon_IsSlotDisabled(C_BaseCombatCharacter* self, s32 nSlot);
@@ -198,7 +198,7 @@ extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_CanUseSharedEnergy_
 {
     if (nEnergy < 0)
     {
-        Script_Error("Energy must be positive to use energy. Tried to use %i energy\n", nEnergy);
+        DevWarning_8ddb70("Energy must be positive to use energy. Tried to use %i energy\n", nEnergy);
         return false;
     }
     return C_BaseCombatCharacter_CanUseSharedEnergy(self, nEnergy);
@@ -210,7 +210,7 @@ extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_Weapon_IsUsingOffha
 {
     if (nSlot >= 3U)
     {
-        Script_Error("IsUsingOffhandWeapon: Invalid weapon slot specified: %d", nSlot);
+        DevWarning_8ddb70("IsUsingOffhandWeapon: Invalid weapon slot specified: %d", nSlot);
         return false;
     }
     return C_BaseCombatCharacter_Weapon_IsUsingOffhand(self, (s32)nSlot);
@@ -222,7 +222,7 @@ extern "C" DECOMP_NOINLINE bool C_BaseCombatCharacter_Script_Weapon_IsSlotDisabl
 {
     if (nSlot >= 3U)
     {
-        Script_Error("IsWeaponSlotDisabled: invalid active slot specified: %d", nSlot);
+        DevWarning_8ddb70("IsWeaponSlotDisabled: invalid active slot specified: %d", nSlot);
         return false;
     }
     return C_BaseCombatCharacter_Weapon_IsSlotDisabled(self, (s32)nSlot);
@@ -236,7 +236,7 @@ extern "C" DECOMP_NOINLINE s32 C_BaseAnimating_ScriptFindBodygroup_140B4F4F0(
     {
         return C_BaseAnimating_FindBodygroupByName(self, pszName);
     }
-    Script_Error("Null string for body group name");
+    DevWarning_8ddb70("Null string for body group name");
     return -1;
 }
 

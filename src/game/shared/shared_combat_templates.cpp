@@ -1,6 +1,7 @@
 // Shared combat templates, container cleanup, and paired client/server helpers.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <intrin.h>
 
 #define VTABLE_PAD_16_SCT(p) \
@@ -470,7 +471,6 @@ struct IEntAsWeapon_Sv_SCT
     virtual CWeaponX_Burst_Sv_SCT* AsWeapon() = 0; // +0x250 (slot 74)
 };
 
-extern "C" void ScriptWarn_SCT(const char* msg);
 extern "C" bool SmartAmmo_IsTrackingEntity_Inner_Cl_SCT(CWeaponX_Burst_Cl_SCT* w, void* target);
 extern "C" bool SmartAmmo_IsTrackingEntity_Inner_Sv_SCT(CWeaponX_Burst_Sv_SCT* w, void* target);
 extern "C" s32 SmartAmmo_GetNumTrackers_Inner_Cl_SCT(void* a, void* ent);
@@ -481,18 +481,18 @@ extern "C" DECOMP_NOINLINE bool SmartAmmo_IsTrackingEntity_Cl_1409f2f10(IEntAsWe
 {
     if (!ent)
     {
-        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): No weapon entity given.\n");
+        DevWarning_8ddb70("SmartAmmo_IsTrackingEntity(): No weapon entity given.\n");
         return false;
     }
     CWeaponX_Burst_Cl_SCT* w = ent->AsWeapon();
     if (!w)
     {
-        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): Weapon entity given is not a WeaponX.\n");
+        DevWarning_8ddb70("SmartAmmo_IsTrackingEntity(): Weapon entity given is not a WeaponX.\n");
         return false;
     }
     if (!target)
     {
-        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): No entity given.\n");
+        DevWarning_8ddb70("SmartAmmo_IsTrackingEntity(): No entity given.\n");
         return false;
     }
     return SmartAmmo_IsTrackingEntity_Inner_Cl_SCT(w, target);
@@ -503,18 +503,18 @@ extern "C" DECOMP_NOINLINE bool SmartAmmo_IsTrackingEntity_Sv_140fb58f0(IEntAsWe
 {
     if (!ent)
     {
-        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): No weapon entity given.\n");
+        DevWarning_8ddb70("SmartAmmo_IsTrackingEntity(): No weapon entity given.\n");
         return false;
     }
     CWeaponX_Burst_Sv_SCT* w = ent->AsWeapon();
     if (!w)
     {
-        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): Weapon entity given is not a WeaponX.\n");
+        DevWarning_8ddb70("SmartAmmo_IsTrackingEntity(): Weapon entity given is not a WeaponX.\n");
         return false;
     }
     if (!target)
     {
-        ScriptWarn_SCT("SmartAmmo_IsTrackingEntity(): No entity given.\n");
+        DevWarning_8ddb70("SmartAmmo_IsTrackingEntity(): No entity given.\n");
         return false;
     }
     return SmartAmmo_IsTrackingEntity_Inner_Sv_SCT(w, target);
@@ -525,13 +525,13 @@ extern "C" DECOMP_NOINLINE s32 SmartAmmo_GetMaxTargetedBurst_Cl_1409f3030(IEntAs
 {
     if (!ent)
     {
-        ScriptWarn_SCT("SmartAmmo_GetMaxTargetedBurst: Weapon given is not an entity\n");
+        DevWarning_8ddb70("SmartAmmo_GetMaxTargetedBurst: Weapon given is not an entity\n");
         return 1;
     }
     CWeaponX_Burst_Cl_SCT* w = ent->AsWeapon();
     if (!w)
     {
-        ScriptWarn_SCT("SmartAmmo_GetMaxTargetedBurst: Weapon given is not a WeaponX\n");
+        DevWarning_8ddb70("SmartAmmo_GetMaxTargetedBurst: Weapon given is not a WeaponX\n");
         return 1;
     }
     s32 burst = w->m_nMaxBurst;
@@ -545,13 +545,13 @@ extern "C" DECOMP_NOINLINE s32 SmartAmmo_GetMaxTargetedBurst_Sv_140fb5a20(IEntAs
 {
     if (!ent)
     {
-        ScriptWarn_SCT("SmartAmmo_GetMaxTargetedBurst: Weapon given is not an entity\n");
+        DevWarning_8ddb70("SmartAmmo_GetMaxTargetedBurst: Weapon given is not an entity\n");
         return 1;
     }
     CWeaponX_Burst_Sv_SCT* w = ent->AsWeapon();
     if (!w)
     {
-        ScriptWarn_SCT("SmartAmmo_GetMaxTargetedBurst: Weapon given is not a WeaponX\n");
+        DevWarning_8ddb70("SmartAmmo_GetMaxTargetedBurst: Weapon given is not a WeaponX\n");
         return 1;
     }
     s32 burst = w->m_nMaxBurst;
@@ -565,7 +565,7 @@ extern "C" DECOMP_NOINLINE s32 SmartAmmo_GetNumTrackersOnEntity_Cl_140a55950(voi
 {
     if (!ent)
     {
-        ScriptWarn_SCT("SmartAmmo_GetNumTrackersOnEntity(): no entity given.\n");
+        DevWarning_8ddb70("SmartAmmo_GetNumTrackersOnEntity(): no entity given.\n");
         return 0;
     }
     return SmartAmmo_GetNumTrackers_Inner_Cl_SCT(a, ent);
@@ -576,7 +576,7 @@ extern "C" DECOMP_NOINLINE s32 SmartAmmo_GetNumTrackersOnEntity_Sv_141018790(voi
 {
     if (!ent)
     {
-        ScriptWarn_SCT("SmartAmmo_GetNumTrackersOnEntity(): no entity given.\n");
+        DevWarning_8ddb70("SmartAmmo_GetNumTrackersOnEntity(): no entity given.\n");
         return 0;
     }
     return SmartAmmo_GetNumTrackers_Inner_Sv_SCT(a, ent);
@@ -691,7 +691,7 @@ extern "C" DECOMP_NOINLINE bool Weapon_HasMod_Cl_140a587f0(WeaponMods_Cl_SCT* se
 {
     if (!modName || !*modName)
     {
-        ScriptWarn_SCT("Null string for modname");
+        DevWarning_8ddb70("Null string for modname");
         return false;
     }
     u32 idx;
@@ -705,7 +705,7 @@ extern "C" DECOMP_NOINLINE bool Weapon_HasMod_Sv_14101b720(WeaponMods_Sv_SCT* se
 {
     if (!modName || !*modName)
     {
-        ScriptWarn_SCT("Null string for modname");
+        DevWarning_8ddb70("Null string for modname");
         return false;
     }
     u32 idx;
@@ -914,7 +914,7 @@ extern "C" DECOMP_NOINLINE s32 Weapon_GetArmorDamage_Cl_140a5b020(WeaponArmor_Cl
             return self->m_nAltArmor;
         return self->m_nBaseArmor;
     }
-    ScriptWarn_SCT("Invalid armortype value.");
+    DevWarning_8ddb70("Invalid armortype value.");
     return 0;
 }
 
@@ -927,7 +927,7 @@ extern "C" DECOMP_NOINLINE s32 Weapon_GetArmorDamage_Sv_14101e8e0(WeaponArmor_Sv
             return self->m_nAltArmor;
         return self->m_nBaseArmor;
     }
-    ScriptWarn_SCT("Invalid armortype value.");
+    DevWarning_8ddb70("Invalid armortype value.");
     return 0;
 }
 
@@ -992,7 +992,7 @@ extern "C" DECOMP_NOINLINE void Weapon_PlaySoundA_Cl_140a4d750(void* self, const
 {
     if (!name || !*name)
     {
-        ScriptWarn_SCT("Null string for sound");
+        DevWarning_8ddb70("Null string for sound");
         return;
     }
     PlaySoundA_Cl_SCT(self, name);
@@ -1003,7 +1003,7 @@ extern "C" DECOMP_NOINLINE void Weapon_PlaySoundB_Cl_140a4de90(void* self, const
 {
     if (!name || !*name)
     {
-        ScriptWarn_SCT("Null string for sound");
+        DevWarning_8ddb70("Null string for sound");
         return;
     }
     PlaySoundB_Cl_SCT(self, name);
@@ -1892,7 +1892,7 @@ static DECOMP_FORCEINLINE AssetOut_H2* Projectile_GetWeaponKeyAsset_H2(u8* self,
         case 2:
             KeyValues_GetInt_4748f0_H2(kv, nullptr, 0);
         non_string:
-            ScriptWarn_SCT("ProjectileGetWeaponInfoFileKeyFieldAsset called with \"%s\" which is not a string.\n");
+            DevWarning_8ddb70("ProjectileGetWeaponInfoFileKeyFieldAsset called with \"%s\" which is not a string.\n");
             break;
         default:
             break;
@@ -2951,7 +2951,6 @@ struct IHideTargetCl_B5
 // --- 0x140a4eb30 (97B): Weapon_SetPredictedIntField_Cl ---
 extern "C" u8* g_pPredGlobals_B5;
 extern "C" u8 g_bInPrediction_B5;
-extern "C" void ScriptWarn_8ddb70_B5(const char* msg);
 extern "C" void NetFieldChanged_61a4d0_B5(u8* self, s32 val);
 
 // @decomp va=0x140a4eb30 symbol=Weapon_SetPredictedIntField_Cl_140a4eb30 status=cleaned name=sub_140a4eb30 subsys=weapons_and_combat
@@ -2966,13 +2965,13 @@ extern "C" DECOMP_NOINLINE void Weapon_SetPredictedIntField_Cl_140a4eb30(u8* sel
         {
             if (g_bInPrediction_B5 == 0)
             {
-                ScriptWarn_8ddb70_B5("This field may be set on the client only in prediction.");
+                DevWarning_8ddb70("This field may be set on the client only in prediction.");
                 return;
             }
         }
         else if (*(u8*)(self + 0x520) == 0)
         {
-            ScriptWarn_8ddb70_B5("This is a non-predicted server entity. This field may be set on the client only on predicted entities, in prediction.");
+            DevWarning_8ddb70("This is a non-predicted server entity. This field may be set on the client only on predicted entities, in prediction.");
             return;
         }
     }
@@ -3063,7 +3062,7 @@ extern "C" DECOMP_NOINLINE void SmartAmmo_CheckTargetCl_140a55800(u8* self, u8* 
 {
     if (!target)
     {
-        ScriptWarn_8ddb70_B5("SmartAmmo_TrackEntity(): no entity given.\n");
+        DevWarning_8ddb70("SmartAmmo_TrackEntity(): no entity given.\n");
         return;
     }
     SmartAmmo_SetTargetInnerCl_9f87e0_B5(self, target);
@@ -3074,7 +3073,7 @@ extern "C" DECOMP_NOINLINE void SmartAmmo_CheckTargetSv_141018190(u8* self, u8* 
 {
     if (!target)
     {
-        ScriptWarn_8ddb70_B5("SmartAmmo_Script_SetTarget: invalid target");
+        DevWarning_8ddb70("SmartAmmo_Script_SetTarget: invalid target");
         return;
     }
     SmartAmmo_SetTargetInnerSv_fb9370_B5(self, target);
@@ -3511,7 +3510,6 @@ extern "C" u32 Weapon_GetModBitmask_B7T(void* wpn);
 extern "C" void SettingsEntry_Dtor_B7T(void* p);
 extern "C" IAllocFree10_B7T g_AllocObj_B7T;
 extern "C" double Atof_B7T(const char* s);
-extern "C" void ScriptWarn_B7T(const char* fmt, ...);
 extern "C" bool BaseEnt_KeyValue_B7T(void* ent, const char* k, const char* v);
 extern "C" bool Owner_CheckSlot_B7T(void* owner, s32 slot);
 extern "C" bool Weapon_CanCancel_B7T(void* wpn);
@@ -3746,7 +3744,7 @@ static __forceinline bool Vortex_KeyValue_Impl_B7T(void* self, const char* key, 
     f32 r = (f32)Atof_B7T(val);
     if (r < 0.0f)
     {
-        ScriptWarn_B7T("Negative radius %f", (double)r);
+        DevWarning_8ddb70("Negative radius %f", (double)r);
         return false;
     }
     return BaseEnt_KeyValue_B7T(self, key, val);
@@ -4068,19 +4066,19 @@ extern "C" DECOMP_NOINLINE void Ent_RegisterGlow_1409d9060(u8* ent)
 {
     if (!ent)
     {
-        ScriptWarn_B7T(g_szErrNull_B8T);
+        DevWarning_8ddb70(g_szErrNull_B8T);
         return;
     }
     u8* st = g_pScriptState_B8T;
     if (st && *(s32*)(st + 0x34) > 0 && ent[0x520] == 0)
     {
-        ScriptWarn_B7T(g_szErrPred_B8T);
+        DevWarning_8ddb70(g_szErrPred_B8T);
         return;
     }
     u32 flags = *(u32*)(ent + 0x58);
     if (flags & 0x20000u)
     {
-        ScriptWarn_B7T(g_szErrAlreadyReg_B8T, Ent_GetDebugName_B8T(ent));
+        DevWarning_8ddb70(g_szErrAlreadyReg_B8T, Ent_GetDebugName_B8T(ent));
         return;
     }
     *(u32*)(ent + 0x58) = flags | 0x20000u;
@@ -4447,7 +4445,7 @@ extern "C" DECOMP_NOINLINE void Weapon_SetPrimaryAmmoCount_Cl_140a5ab20(u8* self
         return;
     }
     if (!g_pEngineClient_B9T->IsPlayingDemo())
-        ScriptWarn_B7T("Cannot be called from non-predicted client script");
+        DevWarning_8ddb70("Cannot be called from non-predicted client script");
 }
 
 // @decomp va=0x140a57ce0 symbol=Weapon_ForceRelease_Cl_140a57ce0 status=cleaned name=sub_140a57ce0 subsys=weapons_and_combat
@@ -4456,13 +4454,13 @@ extern "C" DECOMP_NOINLINE void Weapon_ForceRelease_Cl_140a57ce0(u8* self)
     if (Weapon_IsPredicted_Cl_B9T(self) && g_pPredSystem_Cl_B9T)
     {
         if ((u32)(*(s32*)(self + 0x27e0) - 1) > 4u)
-            ScriptWarn_B7T("Calling ForceRelease() only makes sense for offhand weapons right now.");
+            DevWarning_8ddb70("Calling ForceRelease() only makes sense for offhand weapons right now.");
         else
             self[0x1350] = 1;
         return;
     }
     if (!g_pEngineClient_B9T->IsPlayingDemo())
-        ScriptWarn_B7T("Cannot be called from non-predicted client script");
+        DevWarning_8ddb70("Cannot be called from non-predicted client script");
 }
 
 // @decomp va=0x140a4eab0 symbol=Weapon_SetBurstCount_Cl_140a4eab0 status=cleaned name=sub_140a4eab0 subsys=weapons_and_combat
@@ -4470,13 +4468,13 @@ extern "C" DECOMP_NOINLINE void Weapon_SetBurstCount_Cl_140a4eab0(u8* self, s32 
 {
     if (cnt < 0)
     {
-        ScriptWarn_B7T("Burst count must be >= 0");
+        DevWarning_8ddb70("Burst count must be >= 0");
         return;
     }
     if (self[0x7fc] == 0)
     {
         if (!g_pEngineClient_B9T->IsPlayingDemo())
-            ScriptWarn_B7T("Can't set burst fire count on nonpredicted weapon (%s)\n", Weapon_GetClassName_Cl_B9T(self));
+            DevWarning_8ddb70("Can't set burst fire count on nonpredicted weapon (%s)\n", Weapon_GetClassName_Cl_B9T(self));
         return;
     }
     if (*(s32*)(self + 0x1670) == 0)
@@ -4496,13 +4494,13 @@ extern "C" DECOMP_NOINLINE bool Weapon_StartCustomActivity_Cl_140a3c220(u8* self
         {
             if ((flags & 0x3fu) != flags)
             {
-                ScriptWarn_B7T("Invalid weapon custom activity flags %d. Only accepts WCAF_% values.", flags);
+                DevWarning_8ddb70("Invalid weapon custom activity flags %d. Only accepts WCAF_% values.", flags);
                 return false;
             }
             return Weapon_StartCustomActInner_Cl_B9T(self, *entry, (u8)flags);
         }
     }
-    ScriptWarn_B7T("Invalid activity: %s\n", actName);
+    DevWarning_8ddb70("Invalid activity: %s\n", actName);
     return false;
 }
 
@@ -4529,12 +4527,12 @@ extern "C" DECOMP_NOINLINE f32 ScriptEmitSoundOnEntityOnlyToPlayer_14103fd20(u8*
     u8* p = (plr && ((IEntOwnerSv_B9T*)plr)->IsPlayer()) ? plr : nullptr;
     if (!ent)
     {
-        ScriptWarn_B7T("ScriptEmitSoundOnEntityOnlyToPlayer - null entity");
+        DevWarning_8ddb70("ScriptEmitSoundOnEntityOnlyToPlayer - null entity");
         return 0.0f;
     }
     if (!p)
     {
-        ScriptWarn_B7T("ScriptEmitSoundOnEntityOnlyToPlayer - null player");
+        DevWarning_8ddb70("ScriptEmitSoundOnEntityOnlyToPlayer - null player");
         return 0.0f;
     }
     return Sound_EmitOnlyToPlayer_Sv_B9T(ent, p, snd);

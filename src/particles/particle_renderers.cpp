@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
 #define VSLOT1(n) virtual void _v##n() = 0;
@@ -377,7 +378,6 @@ extern const char g_szEntNullErr[];
 extern const char g_szEntNotPlayerErr[];
 
 void OperatorDeleteSized(void* pMem, size_t nSize);
-void ScriptError(const char* fmt, ...);
 bool CPlayer_BaseCheck378(CPlayerEnt* pPlayer);
 bool CPlayer_BaseCheck379(CPlayerEnt* pPlayer);
 bool CPlayer_BaseCheck380(CPlayerEnt* pPlayer);
@@ -583,7 +583,7 @@ extern "C" DECOMP_NOINLINE void CPhysSaveRestoreBlockHandler_Save(CPhysSaveResto
 extern "C" DECOMP_NOINLINE void CPlayer_ValidateArgIsPlayer(CPlayerEnt* pEnt)
 {
     if (!pEnt || !pEnt->IsPlayer())
-        ScriptError("First argument is not a player");
+        DevWarning_8ddb70("First argument is not a player");
 }
 
 // @decomp va=0x140bb65b0 symbol=CPlayer_NotifyPlayerEvent status=cleaned name=CPlayer::NotifyPlayerEvent subsys=particles
@@ -591,7 +591,7 @@ extern "C" DECOMP_NOINLINE void CPlayer_NotifyPlayerEvent(CPlayerEnt* pEnt)
 {
     if (!pEnt || !pEnt->IsPlayer())
     {
-        ScriptError("First argument is not a player");
+        DevWarning_8ddb70("First argument is not a player");
         return;
     }
     g_pEngineServer->NotifyPlayerEvent(pEnt->m_nEdictIdx);
@@ -602,7 +602,7 @@ extern "C" DECOMP_NOINLINE void CPlayer_NotifyPlayerEventPtr(void* pArg, CPlayer
 {
     if (!pEnt || !pEnt->IsPlayer())
     {
-        ScriptError("First argument is not a player");
+        DevWarning_8ddb70("First argument is not a player");
         return;
     }
     g_pEngineServer->NotifyPlayerEventPtr(pArg, pEnt->m_nEdictIdx);
@@ -613,7 +613,7 @@ extern "C" DECOMP_NOINLINE s32 CPlayer_AmmoPoolGetCount(const CPlayerEnt* self, 
 {
     if ((u32)nPoolType >= 8u)
     {
-        ScriptError("AmmoPool_GetCount: Invalid ammo pool type %d", nPoolType);
+        DevWarning_8ddb70("AmmoPool_GetCount: Invalid ammo pool type %d", nPoolType);
         return 0;
     }
     return self->m_nAmmoPool[nPoolType];
@@ -769,12 +769,12 @@ extern "C" DECOMP_NOINLINE bool CPlayer_CheckState2AndDC0(CPlayerEnt* pEnt)
 {
     if (!pEnt)
     {
-        ScriptError(g_szEntNullErr);
+        DevWarning_8ddb70(g_szEntNullErr);
         return false;
     }
     if (!pEnt->IsPlayer())
     {
-        ScriptError(g_szEntNotPlayerErr);
+        DevWarning_8ddb70(g_szEntNotPlayerErr);
         return false;
     }
     if (pEnt->m_nState6914 != 2)
@@ -787,7 +787,7 @@ extern "C" DECOMP_NOINLINE void CPlayer_ScriptWeaponClearOffhand(CEntityFieldNot
 {
     if (nSlot >= 3u)
     {
-        ScriptError("%s: Invalid weapon slot specified: %d", "CPlayer::Script_Weapon_ClearOffhand", nSlot);
+        DevWarning_8ddb70("%s: Invalid weapon slot specified: %d", "CPlayer::Script_Weapon_ClearOffhand", nSlot);
         return;
     }
     CPlayer_ClearOffhandSlotInternal(self, nSlot);
@@ -801,7 +801,7 @@ extern "C" DECOMP_NOINLINE const char* CBaseEntity_GetTargetName(CPlayerEnt* sel
     if (self->GetKeyValue("target", g_szTargetBuf, 0x100))
         return g_szTargetBuf;
     const char* pszName = CBaseEntity_GetDebugName(self);
-    ScriptError("Entity %s has no target", pszName);
+    DevWarning_8ddb70("Entity %s has no target", pszName);
     return g_szEmptyStr;
 }
 
@@ -818,5 +818,5 @@ extern "C" DECOMP_NOINLINE void CPlayer_SetState6EE0(CEntityFieldNotify6EE0* sel
         }
         return;
     }
-    ScriptError(g_szPlayerStateErr, nState, 9);
+    DevWarning_8ddb70(g_szPlayerStateErr, nState, 9);
 }

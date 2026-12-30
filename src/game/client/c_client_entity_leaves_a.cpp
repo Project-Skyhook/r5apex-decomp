@@ -1,5 +1,6 @@
 // Client entity leaf accessors, flag mutators, and slot helpers (part A).
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <intrin.h>
 #include <string.h>
 #include <emmintrin.h>
@@ -1259,7 +1260,6 @@ extern "C"
     extern u8                 g_LeafFlags_622[];
     extern u8                 g_TeamHas_6CE[];
     extern TeamStat_LZ5       g_TeamStats_6CE[];
-    void ErrorMsg_8DDB70(const char* psz, ...);
     extern const char         g_szErr_624[];
     extern u8                 g_EntFlag_624[];
     s32 GetSubVal_67B870(void* pSub);
@@ -1344,7 +1344,7 @@ void MarkEntDirty_624CE0(Ent624_LZ5* pThis)
 {
     if (!pThis->m_b741)
     {
-        ErrorMsg_8DDB70(g_szErr_624);
+        DevWarning_8ddb70(g_szErr_624);
         return;
     }
     reinterpret_cast<u32*>(g_EntFlag_624)[static_cast<u64>(pThis->m_w742) * 4] |= 0x8000000u;
@@ -1421,12 +1421,12 @@ void CheckAndHandle_6EE520(Obj6EE_LZ5* pObj)
 {
     if (!pObj)
     {
-        ErrorMsg_8DDB70(g_szErr6EE_A);
+        DevWarning_8ddb70(g_szErr6EE_A);
         return;
     }
     if (!pObj->m_p448)
     {
-        ErrorMsg_8DDB70(g_szErr6EE_B);
+        DevWarning_8ddb70(g_szErr6EE_B);
         return;
     }
     Handle6EE_6EE190(pObj);
@@ -1467,7 +1467,7 @@ void CallEngA_6825C0(void* unused, const Obj682_LZ5* pObj)
 {
     if (!pObj)
     {
-        ErrorMsg_8DDB70(g_szErr682_A);
+        DevWarning_8ddb70(g_szErr682_A);
         return;
     }
     g_pEng_682->vtbl->Fn138(g_pEng_682, 0, pObj->m_n38);
@@ -1478,7 +1478,7 @@ void CallEngB_682600(void* unused, const Obj682_LZ5* pObj)
 {
     if (!pObj)
     {
-        ErrorMsg_8DDB70(g_szErr682_B);
+        DevWarning_8ddb70(g_szErr682_B);
         return;
     }
     g_pEng_682->vtbl->Fn140(g_pEng_682, 0, pObj->m_n38);
@@ -1862,7 +1862,6 @@ extern "C"
     extern IStr77F_LZ6*       g_pStr_77F;
     extern const char         g_szErr77F_A[];
     extern const char         g_szErr77F_B[];
-    void ErrorMsg_8DDB70(const char* psz, ...);
 }
 
 extern "C" {
@@ -1938,12 +1937,12 @@ void SetIndexedStr_77FE30(u32 idx, const char* psz)
 {
     if (idx > 9u)
     {
-        ErrorMsg_8DDB70(g_szErr77F_A, idx, 9);
+        DevWarning_8ddb70(g_szErr77F_A, idx, 9);
         return;
     }
     if (g_pStr_77F->vtbl->FindIdx(g_pStr_77F) == 0xffff)
     {
-        ErrorMsg_8DDB70(g_szErr77F_B, psz);
+        DevWarning_8ddb70(g_szErr77F_B, psz);
         return;
     }
     g_pStr_77F->vtbl->SetStr(g_pStr_77F, static_cast<s32>(idx), psz);
@@ -2238,7 +2237,6 @@ extern "C"
     extern volatile s32     g_nIdx_5DD;
     extern void*            g_Pool_5DD[];
 
-    void ErrorMsg_8DDB70(const char* psz, ...);
     extern const char       g_szErr624_A[];
     extern const char       g_szErr624_B[];
     void LeafNotify_5C8440(void* pThis, u16 h, bool b);
@@ -2383,7 +2381,7 @@ void MarkLeaf2000000_624C50(Ent624_LZ7* pThis)
 {
     if (!pThis->m_b741)
     {
-        ErrorMsg_8DDB70(g_szErr624_A);
+        DevWarning_8ddb70(g_szErr624_A);
         return;
     }
     pThis->m_b440 = 1;
@@ -2396,7 +2394,7 @@ void MarkLeaf10000000_624D40(Ent624_LZ7* pThis)
 {
     if (!pThis->m_b741)
     {
-        ErrorMsg_8DDB70(g_szErr624_B);
+        DevWarning_8ddb70(g_szErr624_B);
         return;
     }
     pThis->m_b440 = 1;
@@ -3132,7 +3130,6 @@ extern "C"
     extern GlobalVars_LZ11* g_pGlobals_68D;
 
     extern const char g_szAssert_66F[];
-    void AssertMsg_8DDB70(const char* pFmt, ...);
 
     extern void* g_pHost_5C2;
     extern u8 g_bFlag_5C2;
@@ -3345,7 +3342,7 @@ bool Call772B_772990(const char* pStr)
 {
     if (!*pStr)
     {
-        AssertMsg_8DDB70(g_szErr_772B);
+        DevWarning_8ddb70(g_szErr_772B);
         return false;
     }
     s64 v = ToInt_47C4B0(pStr);
@@ -3359,7 +3356,7 @@ bool Call772A_772880(const char* pStr)
 {
     if (!*pStr)
     {
-        AssertMsg_8DDB70(g_szErr_772A);
+        DevWarning_8ddb70(g_szErr_772A);
         return false;
     }
     s64 v = ToInt_47C4B0(pStr);
@@ -3462,7 +3459,7 @@ u8 CheckFlag624_624430(const u8* pThis)
 {
     if (!pThis)
     {
-        AssertMsg_8DDB70(g_szAssert_624);
+        DevWarning_8ddb70(g_szAssert_624);
         return 0;
     }
     return pThis[0x520];
@@ -3643,7 +3640,6 @@ extern "C"
     extern Sys771_LZ12* g_pSys_771F;
     extern const char g_szAssert_771F[];
     extern Vec3_LZ12 g_vecDef_771F;
-    void AssertMsg_8DDB70(const char* pFmt, ...);
 
     extern u64 g_Bits_616[128];
     extern const char g_szWarn_616[];
@@ -3744,7 +3740,7 @@ static __forceinline u8 CheckEnt_LZ12(const Ent616_LZ12* pThis)
 {
     if (!pThis)
     {
-        AssertMsg_8DDB70(g_szNullEnt_616);
+        DevWarning_8ddb70(g_szNullEnt_616);
         return 0;
     }
     return pThis->m_b520;
@@ -3755,7 +3751,7 @@ void SetBit190_616720(Ent616_LZ12* pThis, u32 bit)
 {
     if (!CheckEnt_LZ12(pThis))
     {
-        AssertMsg_8DDB70(g_szBadStateA_616);
+        DevWarning_8ddb70(g_szBadStateA_616);
         return;
     }
     pThis->m_n190 |= (1u << bit);
@@ -3768,7 +3764,7 @@ void SetBit18C_6166B0(Ent616_LZ12* pThis, u32 bit)
 {
     if (!CheckEnt_LZ12(pThis))
     {
-        AssertMsg_8DDB70(g_szBadStateB_616);
+        DevWarning_8ddb70(g_szBadStateB_616);
         return;
     }
     pThis->m_n18C |= (1u << bit);
@@ -3781,7 +3777,7 @@ void ClearFlag3EC_617D60(Ent616_LZ12* pThis)
 {
     if (!CheckEnt_LZ12(pThis))
     {
-        AssertMsg_8DDB70(g_szBadStateC_617);
+        DevWarning_8ddb70(g_szBadStateC_617);
         return;
     }
     pThis->m_n3EC &= ~0x20u;
@@ -3793,7 +3789,7 @@ void SetFloatA04_630910(Ent616_LZ12* pThis, float flVal)
 {
     if (!CheckEnt_LZ12(pThis))
     {
-        AssertMsg_8DDB70(g_szBadStateD_630);
+        DevWarning_8ddb70(g_szBadStateD_630);
         return;
     }
     pThis->m_flA04 = flVal;

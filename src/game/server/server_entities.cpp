@@ -1,6 +1,7 @@
 // Server-side entity, player, NPC, prop, trigger, helicopter, soundscape, and spawn point methods.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
 struct CGlobalVarsServer_SE
@@ -313,7 +314,6 @@ extern "C" INetworkStringTable_SE* g_pStringTableVGuiScreen;
 extern "C" u8* g_pSoundEnt;
 extern "C" u8 g_SoundscapeSystemSE[];
 
-extern "C" void Script_RaiseError(const char* fmt, ...);
 extern "C" void CBaseEntity_QueryModFactor(void* self, s32 key, f32* outVal, f32* outExtra, u8 flag);
 extern "C" void CBaseEntity_BaseCtorZero(void* self, s32 arg);
 extern "C" void CCollisionProperty_SetSolid(void* pColl, s32 solidType);
@@ -422,7 +422,7 @@ static FORCEINLINE void* Script_CreateWeaponCommon(
     void* weap = CreateWeaponInternal(name, NULL, pos, &localAng, NULL, bFlagA, bFlagB);
     if (!weap)
     {
-        Script_RaiseError("Unable to create weapon %s", name);
+        DevWarning_8ddb70("Unable to create weapon %s", name);
     }
     return weap;
 }
@@ -490,7 +490,7 @@ extern "C" DECOMP_NOINLINE void CBaseEntity_AddToRealm(CRealmEntity_SE* self, u3
 {
     if (realmIdx > 64u)
     {
-        Script_RaiseError("Attempted to add entity to realm %i with index less than 0 or greater than %d.", realmIdx, 63);
+        DevWarning_8ddb70("Attempted to add entity to realm %i with index less than 0 or greater than %d.", realmIdx, 63);
     }
     CBaseEntity_SetRealmMask(self, self->m_uRealmMask | (1ull << realmIdx));
 }
@@ -500,7 +500,7 @@ extern "C" DECOMP_NOINLINE void CBaseEntity_RemoveFromRealm(CRealmEntity_SE* sel
 {
     if (realmIdx > 64u)
     {
-        Script_RaiseError("Attempted to remove entity from realm %i with index less than 0 or greater than %d.", realmIdx, 63);
+        DevWarning_8ddb70("Attempted to remove entity from realm %i with index less than 0 or greater than %d.", realmIdx, 63);
     }
     CBaseEntity_SetRealmMask(self, self->m_uRealmMask & ~(1ull << realmIdx));
 }

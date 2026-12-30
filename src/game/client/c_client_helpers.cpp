@@ -1,5 +1,6 @@
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 
 // ---------------------------------------------------------------------------
 // Source Engine client subsystem helpers: TSAA_ApplyJitter,
@@ -179,7 +180,6 @@ extern const char g_szErrNonClientEntB_CH[];
 void TSAA_ComputeJitter_CH(s64 width, s64 height, void* outX, void* outY);
 void MatrixMultiply_CH(const void* a, const void* b, void* out);
 void CascadeLight_ReleaseCallback_CH();
-void Script_Error_CH(const char* fmt, ...);
 void BaseEntity_SetParent_CH(CBaseEntity_CH* ent, void* pParent, s32 attach, s32 flags);
 void BaseDialog_OnActivated_CH(void* pDlg);
 void StringPool_FreeAll_CH(void* pPool);
@@ -224,13 +224,13 @@ DECOMP_NOINLINE void CBaseEntity_ScriptClearParent_624910(CBaseEntity_CH* self)
 {
     if (!self)
     {
-        Script_Error_CH(g_szErrNullEnt_CH);
-        Script_Error_CH(g_szErrNonClientEntA_CH);
+        DevWarning_8ddb70(g_szErrNullEnt_CH);
+        DevWarning_8ddb70(g_szErrNonClientEntA_CH);
         return;
     }
     if (!self->m_bClientSide)
     {
-        Script_Error_CH(g_szErrNonClientEntB_CH);
+        DevWarning_8ddb70(g_szErrNonClientEntB_CH);
         return;
     }
     BaseEntity_SetParent_CH(self, nullptr, 0, 0);

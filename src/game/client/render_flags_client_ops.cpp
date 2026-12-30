@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <intrin.h>
 
 namespace {
@@ -8,13 +9,12 @@ struct RenderCell { u32 flags; u8 reserved[4]; };
 }
 
 extern "C" RenderCell g_RenderRecords_164352B64[];
-extern "C" void SQ_FieldError_8DDB70(const char*, ...);
 
 // @decomp va=0x140624cb0 symbol=DisableRenderWithCockpit_624CB0 status=cleaned name=DisableRenderWithCockpit subsys=client_entities
 extern "C" DECOMP_NOINLINE void DisableRenderWithCockpit_624CB0(RenderEntity* entity)
 {
     if (!entity->renderable)
-        return SQ_FieldError_8DDB70("DisableRenderWithCockpit called on an entity that isn't renderable.\n");
+        return DevWarning_8ddb70("DisableRenderWithCockpit called on an entity that isn't renderable.\n");
     u64 index = entity->index;
     u64 cell;
     _addcarry_u64(0, index, index, &cell);
@@ -25,7 +25,7 @@ extern "C" DECOMP_NOINLINE void DisableRenderWithCockpit_624CB0(RenderEntity* en
 extern "C" DECOMP_NOINLINE void DisableRenderWithHud_624D10(RenderEntity* entity)
 {
     if (!entity->renderable)
-        return SQ_FieldError_8DDB70("DisableRenderWithHud called on an entity that isn't renderable.\n");
+        return DevWarning_8ddb70("DisableRenderWithHud called on an entity that isn't renderable.\n");
     u64 index = entity->index;
     u64 cell;
     _addcarry_u64(0, index, index, &cell);
@@ -36,7 +36,7 @@ extern "C" DECOMP_NOINLINE void DisableRenderWithHud_624D10(RenderEntity* entity
 extern "C" DECOMP_NOINLINE void DisableRenderWithViewModelsNoZoom_624DA0(RenderEntity* entity)
 {
     if (!entity->renderable)
-        return SQ_FieldError_8DDB70("DisableRenderWithViewModelsNoZoom called on an entity that isn't renderable.\n");
+        return DevWarning_8ddb70("DisableRenderWithViewModelsNoZoom called on an entity that isn't renderable.\n");
     u64 index = entity->index;
     u64 cell;
     _addcarry_u64(0, index, index, &cell);

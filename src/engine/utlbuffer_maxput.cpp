@@ -70,3 +70,60 @@ extern "C" DECOMP_NOINLINE void Buffer_EatWhiteSpace(Buffer* b)
         ++b->get;
     }
 }
+
+namespace
+{
+extern "C" bool CheckGet_14047E850(Buffer*, ptrdiff_t);
+extern "C" long StrToLong_1411ADE6C(const char*, char**, int);
+
+static FORCEINLINE int ParseByte(Buffer* buffer)
+{
+    ptrdiff_t count = 128;
+    ptrdiff_t get = buffer->get;
+    ptrdiff_t maxPut = buffer->maxPut;
+    if (get < maxPut)
+    {
+        if (get + count > maxPut)
+            count = maxPut - get;
+        if (!(buffer->error & 2))
+        {
+            CheckGet_14047E850(buffer, count);
+            buffer->error &= ~2;
+            maxPut = buffer->maxPut;
+            get = buffer->get;
+        }
+        ptrdiff_t available = maxPut - get;
+        if (available < count)
+            count = available;
+        if (count)
+        {
+            u64 index;
+            _subborrow_u64(0, get, buffer->offset, &index);
+            u64 address;
+            _addcarry_u64(0, index, uintptr_t(buffer->data), &address);
+            char* begin = reinterpret_cast<char*>(address);
+            char* end = begin;
+            const long value = StrToLong_1411ADE6C(begin, &end, 10);
+            const ptrdiff_t consumed = end - begin;
+            if (consumed)
+                buffer->get += consumed;
+            return value;
+        }
+    }
+    return 0;
+}
+}
+
+// @decomp va=0x1401c1df0 symbol=UtlBuffer_ReadByte status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE byte UtlBuffer_ReadByte(Buffer* buffer)
+{
+    if (!(buffer->flags & 1))
+    {
+        if (!CheckGet(buffer, 1))
+            return 0;
+        byte value = buffer->data[buffer->get - buffer->offset];
+        ++buffer->get;
+        return value;
+    }
+    return byte(ParseByte(buffer));
+}

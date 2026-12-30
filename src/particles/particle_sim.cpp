@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
 struct INetNotifySim
@@ -106,7 +107,6 @@ extern CPhysAsyncQueueState* g_pPhysAsyncState;
 extern u8 g_bPhysAsyncEnabled;
 extern u8 g_PhysAsyncQueueObj[64];
 
-void ScriptErrorSim(const char* pszMsg);
 u8 CPlayer_EvalStateBF6880(CPlayerStateSim* pPlayer);
 bool CBaseCombatCharacter_CheckSpawn381(CPlayerStateSim* pPlayer);
 void CPlayer_InitSpawnStateDDCF50(CPlayerStateSim* pPlayer);
@@ -196,12 +196,12 @@ extern "C" bool Script_CheckPlayer_BFD220(CBaseEntCheckSim* pEnt)
 {
     if (!pEnt)
     {
-        ScriptErrorSim("IsPlayingFirstPersonAnimation(): No entity given\n");
+        DevWarning_8ddb70("IsPlayingFirstPersonAnimation(): No entity given\n");
         return false;
     }
     if (!pEnt->IsPlayer())
     {
-        ScriptErrorSim("IsPlayingFirstPersonAnimation(): Given entity is not a player\n");
+        DevWarning_8ddb70("IsPlayingFirstPersonAnimation(): Given entity is not a player\n");
         return false;
     }
     return PlayerHelper_BFD270(pEnt);
@@ -212,12 +212,12 @@ extern "C" bool Script_CheckPlayer_BFD340(CBaseEntCheckSim* pEnt)
 {
     if (!pEnt)
     {
-        ScriptErrorSim("IsPlayingFirstAndThirdPersonAnimation(): No entity given\n");
+        DevWarning_8ddb70("IsPlayingFirstAndThirdPersonAnimation(): No entity given\n");
         return false;
     }
     if (!pEnt->IsPlayer())
     {
-        ScriptErrorSim("IsPlayingFirstAndThirdPersonAnimation(): Given entity is not a player\n");
+        DevWarning_8ddb70("IsPlayingFirstAndThirdPersonAnimation(): Given entity is not a player\n");
         return false;
     }
     return PlayerHelper_BFD390(pEnt);
@@ -228,12 +228,12 @@ extern "C" bool Script_CheckPlayer_BFD400(CBaseEntCheckSim* pEnt)
 {
     if (!pEnt)
     {
-        ScriptErrorSim("IsPlayingParentedFirstAndThirdPersonAnimation(): No entity given\n");
+        DevWarning_8ddb70("IsPlayingParentedFirstAndThirdPersonAnimation(): No entity given\n");
         return false;
     }
     if (!pEnt->IsPlayer())
     {
-        ScriptErrorSim("IsPlayingParentedFirstAndThirdPersonAnimation(): Given entity is not a player\n");
+        DevWarning_8ddb70("IsPlayingParentedFirstAndThirdPersonAnimation(): Given entity is not a player\n");
         return false;
     }
     return PlayerHelper_BFD450(pEnt);

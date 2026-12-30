@@ -2,6 +2,7 @@
 // entity factory wrappers, trigger helpers, and scalar deleting destructors.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
 #include <string.h>
@@ -365,7 +366,6 @@ void SetNextThink_SEO2(void* ent, f32 time, const char* ctx);
 void SetSolidFlags_SEO2(void* col, u32 flags);
 void SetSolidType_SEO2(void* col, s32 type);
 void AddEffects_SEO2(void* ent, u32 eff);
-void WarnMsg_SEO2(const char* fmt, ...);
 void SinCos_SEO2(f32 rad, f32* outSin, f32* outCos);
 void EventDispatch_SEO2(void* ent, f32 curtime, s32 a3, void* a4, s32 a5, bool a6);
 void EmitAnimEvent_SEO2(void* ent, bool a2, s32 a3);
@@ -971,7 +971,7 @@ extern "C" DECOMP_NOINLINE bool CTriggerWind_Activate_SEO2(u8* self)
 extern "C" DECOMP_NOINLINE void Ent_WarnUnknownEvent_SEO2(u8* self)
 {
     const char* name = *(const char**)(self + 0x78);
-    WarnMsg_SEO2("This entity class (%s) (entity name:'%s') has not yet been set up to work with scripted anims.  Ask a coder to add it.", name ? name : g_szEmpty_SEO2, *(void**)(self + 0x238));
+    DevWarning_8ddb70("This entity class (%s) (entity name:'%s') has not yet been set up to work with scripted anims.  Ask a coder to add it.", name ? name : g_szEmpty_SEO2, *(void**)(self + 0x238));
 }
 
 // @decomp va=0x140cfaab0 symbol=Ent_CopyEngineVec16_SEO2 status=cleaned name=shared_vfunc_cfaab0 subsys=server_and_world
@@ -1098,7 +1098,7 @@ extern "C" DECOMP_NOINLINE bool Ent_CheckNotNullAndCall_SEO2(void* self, void* a
 {
     if (!arg)
     {
-        WarnMsg_SEO2("IsLinkedToEnt: Argument given is not an entity\n");
+        DevWarning_8ddb70("IsLinkedToEnt: Argument given is not an entity\n");
         return false;
     }
     return HelperBool2_SEO2(self, arg) != 0;
@@ -1109,7 +1109,7 @@ extern "C" DECOMP_NOINLINE s32 Player_GetStatInt_SEO2(u8* self, u32 idx)
 {
     if (idx <= 0xd)
         return *(s32*)(self + (s64)(s32)idx * 4 + 0x6308);
-    WarnMsg_SEO2("Stat index %i is invalid; see console for list of valid values");
+    DevWarning_8ddb70("Stat index %i is invalid; see console for list of valid values");
     return 0;
 }
 
@@ -1165,7 +1165,7 @@ extern "C" DECOMP_NOINLINE u8 Ent_ValidateAndCall3D8_SEO2(IEntBigVT_SEO2* self, 
 {
     if ((u32)(mode + 2) > 1u)
         return self->CheckMode3D8(mode);
-    WarnMsg_SEO2("Cannot set team to TEAM_ANY or TEAM_ANY_BUT_SPECTATOR! These defines should only be passed to functions, not set on an entity.");
+    DevWarning_8ddb70("Cannot set team to TEAM_ANY or TEAM_ANY_BUT_SPECTATOR! These defines should only be passed to functions, not set on an entity.");
     return 0;
 }
 
@@ -1210,7 +1210,7 @@ extern "C" DECOMP_NOINLINE void Ent_EmitAnimAndStepB_SEO2(void* self)
 extern "C" DECOMP_NOINLINE void* CServerRandomStream_vfunc_5_SEO2(u8* self)
 {
     if (g_bRandWarn_SEO2)
-        WarnMsg_SEO2("blah");
+        DevWarning_8ddb70("blah");
     return ((IStreamVT_SEO2*)(self + 8))->v5();
 }
 
@@ -1235,7 +1235,7 @@ extern "C" DECOMP_NOINLINE void ScriptMover_StopMode4_SEO2(u8* self)
     if (*(s32*)(self + 0x14dc) != 4)
     {
         const char* name = HelperStr1_140B61E30(self);
-        WarnMsg_SEO2("Mover %s is not moving to a train node\n", name);
+        DevWarning_8ddb70("Mover %s is not moving to a train node\n", name);
         return;
     }
     HelperVoid2Int_SEO2(self, 0);

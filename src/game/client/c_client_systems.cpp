@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 
 // ---------------------------------------------------------------------------
 // Source Engine client systems: ClientModeShared, C_BaseAnimating,
@@ -63,7 +64,6 @@ extern ConVarParent_CCS* g_pCvarParent_CCS_141840458;
 void Anim_Shutdown1_CCS(u8* pEnt, bool bFlag);
 void Anim_Shutdown2_CCS(u8* pEnt);
 void Anim_BaseRelease_CCS(u8* pNet);
-void Script_Error_CCS(const char* msg, ...);
 void Camera_MonitorOp1_CCS(C_PointCamera_CCS* pThis, void* a2, void* a3, s32 idx);
 void Camera_MonitorOp2_CCS(C_PointCamera_CCS* pThis, void* a2, void* a3, s32 idx);
 void Camera_MonitorOp3_CCS(C_PointCamera_CCS* pThis, void* a2, void* a3, s32 idx);
@@ -98,7 +98,7 @@ DECOMP_NOINLINE void C_BaseEntity_ChangeTeam_Script(IBaseEntScript_CCS* pThis, s
 {
     if (!pThis)
     {
-        Script_Error_CCS("IsClientOnly called on a null entity.\n");
+        DevWarning_8ddb70("IsClientOnly called on a null entity.\n");
     }
     else if (pThis->m_bClientCreated)
     {
@@ -106,7 +106,7 @@ DECOMP_NOINLINE void C_BaseEntity_ChangeTeam_Script(IBaseEntScript_CCS* pThis, s
     }
     if (!pThis->IsClientOnly())
     {
-        Script_Error_CCS("May not SetTeam() on a server-created entity on the client");
+        DevWarning_8ddb70("May not SetTeam() on a server-created entity on the client");
         return;
     }
 do_change:
@@ -149,7 +149,7 @@ DECOMP_NOINLINE void C_PointCamera_MonitorOp1_6900f0(C_PointCamera_CCS* pThis, v
         Camera_MonitorOp1_CCS(pThis, a2, a3, idx);
         return;
     }
-    Script_Error_CCS("Invalid easing type selected. Expects values between 0 and %i\n", 12);
+    DevWarning_8ddb70("Invalid easing type selected. Expects values between 0 and %i\n", 12);
 }
 
 // @decomp va=0x140690120 symbol=C_PointCamera_MonitorOp2_690120 status=cleaned name=sub_140690120 subsys=client_entities
@@ -161,7 +161,7 @@ DECOMP_NOINLINE void C_PointCamera_MonitorOp2_690120(C_PointCamera_CCS* pThis, v
         Camera_MonitorOp2_CCS(pThis, a2, a3, idx);
         return;
     }
-    Script_Error_CCS("Invalid easing type selected. Expects values between 0 and %i\n", 12);
+    DevWarning_8ddb70("Invalid easing type selected. Expects values between 0 and %i\n", 12);
 }
 
 // @decomp va=0x140690150 symbol=C_PointCamera_MonitorOp3_690150 status=cleaned name=sub_140690150 subsys=client_entities
@@ -173,7 +173,7 @@ DECOMP_NOINLINE void C_PointCamera_MonitorOp3_690150(C_PointCamera_CCS* pThis, v
         Camera_MonitorOp3_CCS(pThis, a2, a3, idx);
         return;
     }
-    Script_Error_CCS("Invalid easing type selected. Expects values between 0 and %i\n", 12);
+    DevWarning_8ddb70("Invalid easing type selected. Expects values between 0 and %i\n", 12);
 }
 
 // @decomp va=0x1406cfc20 symbol=Team_GetCount_6cfc20 status=cleaned name=sub_1406cfc20 subsys=client_entities
@@ -183,7 +183,7 @@ DECOMP_NOINLINE s32 Team_GetCount_6cfc20(u8* pThis, s32 nTeam)
         return *(s32*)(pThis + 0xa14);
     if (nTeam == 3)
         return *(s32*)(pThis + 0xa10);
-    Script_Error_CCS("Cannot get count for team %d.", nTeam);
+    DevWarning_8ddb70("Cannot get count for team %d.", nTeam);
     return 0;
 }
 
@@ -194,7 +194,7 @@ DECOMP_NOINLINE s32 Team_GetCount_6cfc60(u8* pThis, s32 nTeam)
         return *(s32*)(pThis + 0xa1c);
     if (nTeam == 3)
         return *(s32*)(pThis + 0xa18);
-    Script_Error_CCS("Cannot get count for team %d.", nTeam);
+    DevWarning_8ddb70("Cannot get count for team %d.", nTeam);
     return 0;
 }
 
@@ -205,7 +205,7 @@ DECOMP_NOINLINE s32 Team_GetCount_6cfca0(u8* pThis, s32 nTeam)
         return *(s32*)(pThis + 0xa24);
     if (nTeam == 3)
         return *(s32*)(pThis + 0xa20);
-    Script_Error_CCS("Cannot get count for team %d.", nTeam);
+    DevWarning_8ddb70("Cannot get count for team %d.", nTeam);
     return 0;
 }
 

@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 
 // ---------------------------------------------------------------------------
@@ -461,7 +462,6 @@ void Player_EyePositionImpl(C_BaseEntity* self, Vector* pOutPos, bool bUseCamera
 bool Player_IsInThirdPersonOverride(C_BaseEntity* pPlayer);
 void Player_ClearOffhandImpl(C_BaseEntity* self, int nSlot);
 void AnimController_StartAnimationSequence(IVGuiPanel* pController, void* pTarget, const char* pszSeqName);
-void ScriptError(const char* pszFmt, ...);
 void CViewEffects_FadeImpl(CViewEffects* self, float flDuration, float flHoldTime, u8 r, u8 g, u8 b, u8 a, int flags);
 IMemAlloc* CreateGlobalMemAlloc();
 bool TraceFilter_StandardShouldHitEntity(void* pHandleEntity, void* pPassEnt, void* pExtraFunc, int nContentsMask, int nCollisionGroup);
@@ -587,7 +587,7 @@ extern "C" DECOMP_NOINLINE bool C_BaseEntity_GetAttachment_IndexOriginAngles(u8*
 extern "C" DECOMP_NOINLINE SniperCamParams_t* C_Player_SniperCam_GetParams(C_BaseEntity* self, SniperCamParams_t* pOutParams)
 {
     (void)self;
-    ScriptError("No snipercam exists for this player.");
+    DevWarning_8ddb70("No snipercam exists for this player.");
     pOutParams->m_nData2 = 0;
     pOutParams->m_nData0 = 0;
     return pOutParams;
@@ -605,7 +605,7 @@ extern "C" DECOMP_NOINLINE void C_Player_Script_Weapon_ClearOffhand(C_BaseEntity
 {
     if ((u32)nSlot >= 3)
     {
-        ScriptError("%s: Invalid weapon slot specified: %d", "C_Player::Script_Weapon_ClearOffhand", nSlot);
+        DevWarning_8ddb70("%s: Invalid weapon slot specified: %d", "C_Player::Script_Weapon_ClearOffhand", nSlot);
         return;
     }
     Player_ClearOffhandImpl(self, nSlot);
@@ -617,14 +617,14 @@ extern "C" DECOMP_NOINLINE void C_PointCamera_ScriptSetActive(C_BaseEntity* self
 {
     if (!self)
     {
-        ScriptError(g_szNullEntityError);
+        DevWarning_8ddb70(g_szNullEntityError);
     }
     else if (self->m_bIsClientOnly)
     {
         self->m_bActive = bActive;
         return;
     }
-    ScriptError("You cannot call SetActive() on a server entity");
+    DevWarning_8ddb70("You cannot call SetActive() on a server entity");
 }
 
 // @decomp va=0x14068f790 symbol=C_PointCamera_ScriptSetFogEnable status=cleaned name=C_PointCamera::ScriptSetFogEnable subsys=client_entities
@@ -632,14 +632,14 @@ extern "C" DECOMP_NOINLINE void C_PointCamera_ScriptSetFogEnable(C_BaseEntity* s
 {
     if (!self)
     {
-        ScriptError(g_szNullEntityError);
+        DevWarning_8ddb70(g_szNullEntityError);
     }
     else if (self->m_bIsClientOnly)
     {
         self->m_bFogEnable = bEnable;
         return;
     }
-    ScriptError("You cannot call SetFogEnable() on a server entity");
+    DevWarning_8ddb70("You cannot call SetFogEnable() on a server entity");
 }
 
 // @decomp va=0x14068f750 symbol=C_PointCamera_ScriptSetFOV status=cleaned name=C_PointCamera::ScriptSetFOV subsys=client_entities
@@ -647,14 +647,14 @@ extern "C" DECOMP_NOINLINE void C_PointCamera_ScriptSetFOV(C_BaseEntity* self, f
 {
     if (!self)
     {
-        ScriptError(g_szNullEntityError);
+        DevWarning_8ddb70(g_szNullEntityError);
     }
     else if (self->m_bIsClientOnly)
     {
         self->m_flFOV = flFOV;
         return;
     }
-    ScriptError("You cannot call SetFOV() on a server entity");
+    DevWarning_8ddb70("You cannot call SetFOV() on a server entity");
 }
 
 // @decomp va=0x1406bdcc0 symbol=C_RecipientFilter_GetRecipientIndex status=cleaned name=C_RecipientFilter::GetRecipientIndex subsys=client_entities

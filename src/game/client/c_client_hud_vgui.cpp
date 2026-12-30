@@ -1,5 +1,6 @@
 // Client HUD, VGUI panel, chat scheme, menu, and UI helper methods.
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include <stdint.h>
 #include <string.h>
@@ -1652,7 +1653,6 @@ extern const char s_b1BtnErr[];
 extern const char s_b1NotBool[];
 
 B1_BaseObj* B1_ResolveNetVarEnt(u8* ent, B1_NetVarDesc* desc);
-void B1_Warning(const char* fmt, ...);
 const char* B1_GetMenuName();
 void B1_SetFrameTitle(void* frame, const char* title);
 void B1_FrameBase_v106(void* frame);
@@ -1689,12 +1689,12 @@ extern "C" s32 B1_SQ_TableGetString_8EE670(B1_SQVM* vm)
     u32 idx2 = (u32)(vm->m_nTop - 2);
     if (vm->m_pStack[idx2].m_type != 0xa000020u)
     {
-        B1_Warning(s_b1TableErr);
+        DevWarning_8ddb70(s_b1TableErr);
         ret = 0;
     }
     else if (B1_SQ_RawGet(vm, -2) < 0)
     {
-        B1_Warning(s_b1LookupFail);
+        DevWarning_8ddb70(s_b1LookupFail);
         ret = 0;
     }
     else
@@ -1702,7 +1702,7 @@ extern "C" s32 B1_SQ_TableGetString_8EE670(B1_SQVM* vm)
         u32 idx1 = (u32)(vm->m_nTop - 1);
         if (vm->m_pStack[idx1].m_type != 0x8000010u)
         {
-            B1_Warning(s_b1ExpectedStr);
+            DevWarning_8ddb70(s_b1ExpectedStr);
             ret = 0;
         }
         else

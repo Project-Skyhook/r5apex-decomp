@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
 
@@ -171,7 +172,6 @@ extern "C"
     extern CBoneGlobals* g_pBoneGlobals;
     extern char g_chBoneKVScratch;
 
-    extern void Bone_RaiseError(const char* pFmt, ...);
     extern void Bone_LockStudioHdr(CBoneEntity* pEnt);
     extern u8 Bone_IsSequenceLooping(CBoneStudioHdrWrap* pHdr, s32 nSeq);
     extern f32 Bone_GetSequenceCycleRate(CBoneEntity* pEnt, s32 nSeq);
@@ -254,14 +254,14 @@ extern "C" DECOMP_NOINLINE f32 BaseAnimating_GetSequenceDurationByName(CBoneEnti
     if (!pHdr)
     {
         const char* pszEnt = Bone_GetEntityDebugName(pThis);
-        Bone_RaiseError("Entity %s has no model.\n", pszEnt);
+        DevWarning_8ddb70("Entity %s has no model.\n", pszEnt);
         return 0.0f;
     }
     s32 nSeq = Bone_LookupSequence(pThis, pSeqName);
     if (nSeq <= 0)
     {
         const char* pszModel = Bone_GetScriptOrStudioName(pThis);
-        Bone_RaiseError("GetSequenceDuration: %s not valid for %s (model: %s)\n", pSeqName, Bone_GetEntityDebugName(pThis), pszModel);
+        DevWarning_8ddb70("GetSequenceDuration: %s not valid for %s (model: %s)\n", pSeqName, Bone_GetEntityDebugName(pThis), pszModel);
         return 0.0f;
     }
     return Bone_GetSequenceDurationCore(pThis, pHdr, nSeq);
@@ -405,7 +405,7 @@ extern "C" DECOMP_NOINLINE const char** BaseEnt_GetKeyValueModel(CBoneEntity* pT
         *pOut = g_szBoneModelKVBuf;
         return pOut;
     }
-    Bone_RaiseError("Entity %s does not contain kv.%s\n", Bone_GetEntityDebugName(pThis), "model");
+    DevWarning_8ddb70("Entity %s does not contain kv.%s\n", Bone_GetEntityDebugName(pThis), "model");
     *pOut = g_szBoneEmptyStr;
     return pOut;
 }
@@ -418,7 +418,7 @@ extern "C" DECOMP_NOINLINE const char** BaseEnt_GetKeyValueTexture(CBoneEntity* 
         *pOut = g_szBoneTextureKVBuf;
         return pOut;
     }
-    Bone_RaiseError("Entity %s does not contain kv.%s\n", Bone_GetEntityDebugName(pThis), "texture");
+    DevWarning_8ddb70("Entity %s does not contain kv.%s\n", Bone_GetEntityDebugName(pThis), "texture");
     *pOut = g_szBoneEmptyStr;
     return pOut;
 }
@@ -431,7 +431,7 @@ extern "C" DECOMP_NOINLINE const char** BaseEnt_GetKeyValueEffectName(CBoneEntit
         *pOut = g_szBoneEffectKVBuf;
         return pOut;
     }
-    Bone_RaiseError("Entity %s does not contain kv.%s\n", Bone_GetEntityDebugName(pThis), "effect_name");
+    DevWarning_8ddb70("Entity %s does not contain kv.%s\n", Bone_GetEntityDebugName(pThis), "effect_name");
     *pOut = g_szBoneEmptyStr;
     return pOut;
 }

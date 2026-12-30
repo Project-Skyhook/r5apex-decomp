@@ -1,5 +1,6 @@
 // Client player, sprite, trace filter, particle query, and kinematics helpers (float_control precise).
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #pragma float_control(precise, on)
 #include <math.h>
@@ -736,7 +737,6 @@ extern int        g_nCL4Off_866;
 extern CL4_VObj   g_CL4MsgPool;
 extern const char g_szCL4MsgName[];
 
-extern "C" void CL4_Warning(const char* fmt, ...);
 extern "C" void CL4_Call_84C570(void* p);
 extern "C" void CL4_Call_93BD40(u8* pFlyout, void* ctx);
 extern "C" void __declspec(dllimport) InitializeSRWLock(void* lpCS);
@@ -785,12 +785,12 @@ extern "C" DECOMP_NOINLINE void CL4_8B26F0(const char* name)
 {
     if (!name || !name[0])
     {
-        CL4_Warning(g_szCL4WarnEmpty);
+        DevWarning_8ddb70(g_szCL4WarnEmpty);
         return;
     }
     typedef int (__fastcall* PrecacheFn)(CL4_VObj*, const char*);
     if (!(*(PrecacheFn*)((u8*)g_pCL4Sound->vtbl + 0x10))(g_pCL4Sound, name))
-        CL4_Warning(g_szCL4WarnMissing, name);
+        DevWarning_8ddb70(g_szCL4WarnMissing, name);
 }
 
 // @decomp va=0x140930490 symbol=GridButtonListPanel_vfunc113 status=cleaned name=GridButtonListPanel::vfunc_113 subsys=client_entities
@@ -2087,7 +2087,6 @@ extern "C" int  OC1_Call_229970(int key, int slot);
 extern "C" void OC1_Call_4A7CF0(u8* self, int key);
 extern "C" void OC1_Call_45BF20(int a, int b, int c);
 extern "C" void OC1_Error(const char* fmt, ...);
-extern "C" void OC1_Warning(const char* fmt, ...);
 extern "C" void OC1_Call_46D090(OC1_BitBuf* buf, int val, int bits);
 extern "C" void OC1_Call_46D130(OC1_BitBuf* buf, const float* pVal, int bits);
 extern "C" int  OC1_Vsnprintf(char* dst, size_t n, const char* fmt, u64 arg);
@@ -2192,11 +2191,11 @@ extern "C" DECOMP_NOINLINE void OC1_8B26A0(const char* name)
 {
     if (!name || !name[0])
     {
-        OC1_Warning(g_szOC1Warn3);
+        DevWarning_8ddb70(g_szOC1Warn3);
         return;
     }
     if (!OC1_Call_5C37E0(name))
-        OC1_Warning(g_szOC1Warn4, name);
+        DevWarning_8ddb70(g_szOC1Warn4, name);
 }
 
 // ===========================================================================
@@ -2266,7 +2265,6 @@ extern "C" void  OC3_Call_621D70(u8* self);
 extern "C" void  OC3_Call_61E720(u8* self);
 extern "C" void  OC3_Call_8A6910(u8* self);
 extern "C" void  OC3_Call_8ACD80(void);
-extern "C" void  OC3_Warning(const char* fmt, ...);
 extern "C" int   OC3_Call_8EB4D0(void* tbl, const void* key);
 extern "C" int*  OC3_Call_901340(void* unused, int idx);
 extern "C" u16*  OC3_Call_9015C0(void* unused, u16 idx);
@@ -2293,12 +2291,12 @@ extern "C" DECOMP_NOINLINE void OC3_88FEC0(u8* self)
 {
     if (self[0x1534])
     {
-        OC3_Warning(g_szOC3Warn_88F_A);
+        DevWarning_8ddb70(g_szOC3Warn_88F_A);
         return;
     }
     if (!self[0x1440])
     {
-        OC3_Warning(g_szOC3Warn_88F_B);
+        DevWarning_8ddb70(g_szOC3Warn_88F_B);
         return;
     }
     OC3_Call_88FC70(self);
@@ -2375,7 +2373,7 @@ extern "C" DECOMP_NOINLINE const char* OC3_8839F0(u8* self)
     u16 idx = *(u16*)(self + 0x1310);
     if (idx == 0xff)
     {
-        OC3_Warning(g_szOC3Warn_883, 0xff);
+        DevWarning_8ddb70(g_szOC3Warn_883, 0xff);
         return g_szOC3Empty;
     }
     int id = (int)idx;
@@ -2435,7 +2433,6 @@ extern u8         g_bTC2Flag_782;
 extern u32        g_nTC2Cnt_782;
 extern u8         g_TC2Arr_782[];
 
-extern "C" void  TC2_Warning(const char* fmt, ...);
 extern "C" void  TC2_Error(const char* fmt, ...);
 extern "C" int   TC2_StrCmp_466D30(const char* a, const char* b);
 extern "C" int   TC2_StrICmp_11C3A50(const char* a, const char* b);
@@ -2530,12 +2527,12 @@ DECOMP_NOINLINE TC2_Vec3 TC2_Ent868::GetV1()
 {
     if (!TC2_Call_869210((u8*)this))
     {
-        TC2_Warning(g_szTC2Warn_868A);
+        DevWarning_8ddb70(g_szTC2Warn_868A);
         return g_TC2DefVec;
     }
     if (!m_flag)
     {
-        TC2_Warning(g_szTC2Warn_868B);
+        DevWarning_8ddb70(g_szTC2Warn_868B);
         return g_TC2DefVec;
     }
     return m_v1;
@@ -2546,12 +2543,12 @@ DECOMP_NOINLINE TC2_Vec3 TC2_Ent868::GetV2()
 {
     if (!TC2_Call_869210((u8*)this))
     {
-        TC2_Warning(g_szTC2Warn_868C);
+        DevWarning_8ddb70(g_szTC2Warn_868C);
         return g_TC2DefVec;
     }
     if (m_flag)
     {
-        TC2_Warning(g_szTC2Warn_868D);
+        DevWarning_8ddb70(g_szTC2Warn_868D);
         return g_TC2DefVec;
     }
     return m_v2;
@@ -2569,7 +2566,7 @@ extern "C" DECOMP_NOINLINE u8* TC2_890B80(u8* self)
         h = *(u32*)(self + 0x1498);
     else if (mode != 0)
     {
-        TC2_Warning(g_szTC2Warn_890, TC2_Call_7DC230(self));
+        DevWarning_8ddb70(g_szTC2Warn_890, TC2_Call_7DC230(self));
         return nullptr;
     }
     else

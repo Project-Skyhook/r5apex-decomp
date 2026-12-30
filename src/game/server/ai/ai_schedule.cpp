@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"
 #include <cfloat>
 
@@ -332,7 +333,6 @@ extern const char g_szAIProfileNegErr[];
 
 void CAI_FinishReset5C68(CAI_ActorSched* self);
 void CAI_HandleModifier(void* self, s32 nIdx);
-void Script_RaiseErrorAI(const char* pszFmt, ...);
 void* CAI_DefaultBehavior100(CAI_ActorSched* self);
 void CAI_DefaultBehaviorE0(CAI_ActorSched* self);
 bool CAI_CheckPreCondition(void* self);
@@ -378,7 +378,7 @@ extern "C" DECOMP_NOINLINE void CAI_ValidateModifierIndex(void* self, s32 nIdx)
         CAI_HandleModifier(self, nIdx);
         return;
     }
-    Script_RaiseErrorAI("modifier with value %d does not index %d", nIdx, 0x23);
+    DevWarning_8ddb70("modifier with value %d does not index %d", nIdx, 0x23);
 }
 
 // @decomp va=0x140ebfe20 symbol=CAI_ForwardAndReturnArg status=cleaned name=sub_140ebfe20 subsys=ai_and_nav
@@ -431,7 +431,7 @@ extern "C" DECOMP_NOINLINE void CAI_SetEnemyDistMin(CAI_ActorSched* self, f32 fl
 {
     if (flDist < 0.0f)
     {
-        Script_RaiseErrorAI("enemyDist(%f) must be greater than or equal to 0", (f64)flDist);
+        DevWarning_8ddb70("enemyDist(%f) must be greater than or equal to 0", (f64)flDist);
         return;
     }
     self->m_flEnemyDistMin = flDist;
@@ -442,7 +442,7 @@ extern "C" DECOMP_NOINLINE void CAI_SetEnemyDistMax(CAI_ActorSched* self, f32 fl
 {
     if (flDist < 0.0f)
     {
-        Script_RaiseErrorAI("enemyDist(%f) must be greater than or equal to 0", (f64)flDist);
+        DevWarning_8ddb70("enemyDist(%f) must be greater than or equal to 0", (f64)flDist);
         return;
     }
     self->m_flEnemyDistMax = flDist;
@@ -493,7 +493,7 @@ extern "C" DECOMP_NOINLINE void CAI_SetProfileFloat1C(CAI_ActorSched* self, f32 
     CAI_ProfileData* pProfile = self->m_pProfile;
     if (flVal < 0.0f)
     {
-        Script_RaiseErrorAI(g_szAIProfileNegErr, (f64)flVal);
+        DevWarning_8ddb70(g_szAIProfileNegErr, (f64)flVal);
         return;
     }
     pProfile->m_flField1C = flVal;
@@ -583,7 +583,7 @@ extern "C" DECOMP_NOINLINE void CAI_SquadSetFlag2(CAI_ActorSched* self)
     CAI_SquadEx* pSquad = self->m_pSquad;
     if (!pSquad)
     {
-        Script_RaiseErrorAI(g_szAISquadErrA, self->m_pszName ? self->m_pszName : g_szAIEmpty);
+        DevWarning_8ddb70(g_szAISquadErrA, self->m_pszName ? self->m_pszName : g_szAIEmpty);
         return;
     }
     pSquad->m_nSquadFlags |= 2U;
@@ -595,7 +595,7 @@ extern "C" DECOMP_NOINLINE void CAI_SquadClearFlag2(CAI_ActorSched* self)
     CAI_SquadEx* pSquad = self->m_pSquad;
     if (!pSquad)
     {
-        Script_RaiseErrorAI(g_szAISquadErrB, self->m_pszName ? self->m_pszName : g_szAIEmpty);
+        DevWarning_8ddb70(g_szAISquadErrB, self->m_pszName ? self->m_pszName : g_szAIEmpty);
         return;
     }
     pSquad->m_nSquadFlags &= ~2U;
@@ -607,7 +607,7 @@ extern "C" DECOMP_NOINLINE void CAI_SetEnemyLKP(
 {
     if (!pEnt)
     {
-        Script_RaiseErrorAI("SetEnemyLKP: argument is not a valid entity");
+        DevWarning_8ddb70("SetEnemyLKP: argument is not a valid entity");
         return;
     }
     CAI_SetEnemyLKPInternal(self, pEnt, pPos, 7, nullptr);
@@ -667,7 +667,7 @@ extern "C" DECOMP_NOINLINE void CAI_SquadEnableAndSetTime(CAI_ActorSched* self)
     CAI_SquadEx* pSquad = self->m_pSquad;
     if (!pSquad)
     {
-        Script_RaiseErrorAI(g_szAISquadErrC, self->m_pszName ? self->m_pszName : g_szAIEmpty);
+        DevWarning_8ddb70(g_szAISquadErrC, self->m_pszName ? self->m_pszName : g_szAIEmpty);
         return;
     }
     pSquad->m_nSquadFlags |= 2U;

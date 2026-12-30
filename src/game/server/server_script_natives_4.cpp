@@ -2,6 +2,7 @@
 // network variable setters, player queries, random number generators, and script registration.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
@@ -201,7 +202,6 @@ void sq_pushvector_SSN4(SQVM_SSN4* vm, const Vector* v);
 void sq_pushinteger_SSN4(SQVM_SSN4* vm, s32 val);
 void sq_pushvariant_SSN4(SQVM_SSN4* vm, const CScriptVariant_SSN4* v);
 void sq_throwerror_SSN4(SQVM_SSN4* vm, const char* msg);
-void WarnMsg_SSN4(const char* fmt, ...);
 void UTIL_Remove_SSN4(void* pEnt);
 void SetSolidFlags_SSN4(void* col, u32 flags);
 void SetSolidType_SSN4(void* col, s32 type);
@@ -321,7 +321,7 @@ extern "C" DECOMP_NOINLINE s32 SQEnt_CheckMode3D8_SSN4(SQVM_SSN4* vm)
     }
     else
     {
-        WarnMsg_SSN4(g_szErrMode_SSN4);
+        DevWarning_8ddb70(g_szErrMode_SSN4);
         res = 0;
     }
     ScriptNative::PushBool(vm, res);
@@ -401,7 +401,7 @@ extern "C" DECOMP_NOINLINE s32 SQWorld_EngineCheckStr40_SSN4(SQVM_SSN4* vm)
 extern "C" DECOMP_NOINLINE s32 SQWorld_PrivateMatchOp_SSN4(SQVM_SSN4* vm)
 {
     if (!g_pEngineServer_SSN4->IsPrivateMatch378())
-        WarnMsg_SSN4("Should only be called in private matches.");
+        DevWarning_8ddb70("Should only be called in private matches.");
     else
         g_pEngineServer_SSN4->PrivateMatchAction640();
     return SQCheckError_SSN4(vm, 0);
@@ -412,7 +412,7 @@ extern "C" DECOMP_NOINLINE s32 SQWorld_ServerCommand_SSN4(SQVM_SSN4* vm)
 {
     SQString_SSN4* str = vm->m_pStackBase[1].m_pStr;
     if (!g_pEngineServer_SSN4->ServerCmdC0(str->m_szVal))
-        WarnMsg_SSN4("Unable to execute server command '%s'. See console for more info.", str->m_szVal);
+        DevWarning_8ddb70("Unable to execute server command '%s'. See console for more info.", str->m_szVal);
     return SQCheckError_SSN4(vm, 0);
 }
 
@@ -423,7 +423,7 @@ extern "C" DECOMP_NOINLINE s32 SQWorld_PrecacheString_SSN4(SQVM_SSN4* vm)
     if (s && s[0] != '\0')
         g_pStringTable_SSN4->AddString(true, s, -1, NULL);
     else
-        WarnMsg_SSN4(g_szErrStr_SSN4);
+        DevWarning_8ddb70(g_szErrStr_SSN4);
     return SQCheckError_SSN4(vm, 0);
 }
 

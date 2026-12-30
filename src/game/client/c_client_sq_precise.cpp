@@ -1,5 +1,6 @@
 // Client Squirrel natives, netvar reads, and persistent state helpers (float_control precise).
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #pragma float_control(precise, on)
 #include <math.h>
@@ -1050,7 +1051,6 @@ extern DDB_VObj* g_pDDBUI;
 extern DDB_ConVar* g_pDDBConVar1;
 extern DDB_ConVar* g_pDDBConVar2;
 
-extern "C" void DDB_Warning(const char* fmt, ...);
 extern "C" void DDB_Strncpy(char* dst, const char* src, int maxLen);
 extern "C" __declspec(dllimport) int DDB_GetCurThreadSlot(void);
 
@@ -1161,7 +1161,7 @@ extern "C" DECOMP_NOINLINE bool NetVar_GetInt_889920(DDB_VObj* obj, const char* 
         return true;
     }
     default:
-        DDB_Warning("Network var \"%s\" is not an int", name);
+        DevWarning_8ddb70("Network var \"%s\" is not an int", name);
         return false;
     }
 }
@@ -1188,7 +1188,7 @@ extern "C" DECOMP_NOINLINE bool NetVar_GetLocalInt_889AF0(const char* name, int 
         *pOut = pData->m_ints[g_DDBNetVarDescs[idx].m_nOffset];
         return true;
     default:
-        DDB_Warning("Network var \"%s\" is not an int", name);
+        DevWarning_8ddb70("Network var \"%s\" is not an int", name);
         return false;
     }
 }
@@ -1224,7 +1224,6 @@ extern u32 g_POffset_PlayerFloat;
 extern u8* g_pPEntityTable;
 
 extern "C" P_ServerInfo* P_GetServerInfo(void);
-extern "C" void P_Warning(const char* fmt, ...);
 extern "C" void P_Error(const char* fmt, ...);
 
 static __forceinline bool P_IsDisallowedOnSP()
@@ -1243,19 +1242,19 @@ extern "C" DECOMP_NOINLINE int Persist_GetEnumSize(const char* pEnumName)
 {
     if (P_IsDisallowedOnSP())
     {
-        P_Warning("ScriptDisallowedToUsePersistenceOnSP is set ( call not allowed ).\n");
+        DevWarning_8ddb70("ScriptDisallowedToUsePersistenceOnSP is set ( call not allowed ).\n");
         return 0;
     }
     if (!P_IsPersistenceLoaded())
     {
-        P_Warning("Persistence datadef is not loaded.\n");
+        DevWarning_8ddb70("Persistence datadef is not loaded.\n");
         return -1;
     }
     int outVal;
     typedef bool (__fastcall* FnA90)(void*, const char*, int*);
     if (!(*(FnA90*)(*(u8**)g_pPEngineClient + 0xa90))(g_pPEngineClient, pEnumName, &outVal))
     {
-        P_Warning("Unknown persistent enum \"%s\".\n", pEnumName);
+        DevWarning_8ddb70("Unknown persistent enum \"%s\".\n", pEnumName);
         return -1;
     }
     return outVal;
@@ -1266,19 +1265,19 @@ extern "C" DECOMP_NOINLINE int Persist_GetEnumIndex(const char* pEnumName, const
 {
     if (P_IsDisallowedOnSP())
     {
-        P_Warning("ScriptDisallowedToUsePersistenceOnSP is set ( call not allowed ).\n");
+        DevWarning_8ddb70("ScriptDisallowedToUsePersistenceOnSP is set ( call not allowed ).\n");
         return 0;
     }
     if (!P_IsPersistenceLoaded())
     {
-        P_Warning("Persistence datadef is not loaded.\n");
+        DevWarning_8ddb70("Persistence datadef is not loaded.\n");
         return -1;
     }
     int outVal;
     typedef bool (__fastcall* FnA98)(void*, const char*, const char*, int*);
     if (!(*(FnA98*)(*(u8**)g_pPEngineClient + 0xa98))(g_pPEngineClient, pEnumName, pItemName, &outVal))
     {
-        P_Warning("Invalid enum or item name.\n");
+        DevWarning_8ddb70("Invalid enum or item name.\n");
         return -1;
     }
     return outVal;
@@ -1289,19 +1288,19 @@ extern "C" DECOMP_NOINLINE const char* Persist_GetEnumName(const char* pEnumName
 {
     if (P_IsDisallowedOnSP())
     {
-        P_Warning("ScriptDisallowedToUsePersistenceOnSP is set ( call not allowed ).\n");
+        DevWarning_8ddb70("ScriptDisallowedToUsePersistenceOnSP is set ( call not allowed ).\n");
         return nullptr;
     }
     if (!P_IsPersistenceLoaded())
     {
-        P_Warning("Persistence datadef is not loaded.\n");
+        DevWarning_8ddb70("Persistence datadef is not loaded.\n");
         return "";
     }
     const char* outStr;
     typedef bool (__fastcall* FnAA0)(void*, const char*, int, const char**);
     if (!(*(FnAA0*)(*(u8**)g_pPEngineClient + 0xaa0))(g_pPEngineClient, pEnumName, index, &outStr))
     {
-        P_Warning("Invalid enum or item index.\n");
+        DevWarning_8ddb70("Invalid enum or item index.\n");
         return "";
     }
     return outStr;
@@ -1312,19 +1311,19 @@ extern "C" DECOMP_NOINLINE bool Persist_IsValidEnumName(const char* pEnumName, c
 {
     if (P_IsDisallowedOnSP())
     {
-        P_Warning("ScriptDisallowedToUsePersistenceOnSP is set ( call not allowed ).\n");
+        DevWarning_8ddb70("ScriptDisallowedToUsePersistenceOnSP is set ( call not allowed ).\n");
         return false;
     }
     if (!P_IsPersistenceLoaded())
     {
-        P_Warning("Persistence datadef is not loaded.\n");
+        DevWarning_8ddb70("Persistence datadef is not loaded.\n");
         return true;
     }
     bool outVal;
     typedef bool (__fastcall* FnAB0)(void*, const char*, const char*, bool*);
     if (!(*(FnAB0*)(*(u8**)g_pPEngineClient + 0xab0))(g_pPEngineClient, pEnumName, pItemName, &outVal))
     {
-        P_Warning("Unknown persistent enum \"%s\".\n", pEnumName);
+        DevWarning_8ddb70("Unknown persistent enum \"%s\".\n", pEnumName);
         return true;
     }
     return outVal;
@@ -1335,19 +1334,19 @@ extern "C" DECOMP_NOINLINE int Persist_GetItemPathCount(const char* pPath)
 {
     if (P_IsDisallowedOnSP())
     {
-        P_Warning("ScriptDisallowedToUsePersistenceOnSP is set ( call not allowed ).\n");
+        DevWarning_8ddb70("ScriptDisallowedToUsePersistenceOnSP is set ( call not allowed ).\n");
         return 0;
     }
     if (!P_IsPersistenceLoaded())
     {
-        P_Warning("Persistence datadef is not loaded.\n");
+        DevWarning_8ddb70("Persistence datadef is not loaded.\n");
         return -1;
     }
     int outVal;
     typedef bool (__fastcall* FnAA8)(void*, const char*, int*);
     if (!(*(FnAA8*)(*(u8**)g_pPEngineClient + 0xaa8))(g_pPEngineClient, pPath, &outVal))
     {
-        P_Warning("Invalid item path: \"%s\".\n", pPath);
+        DevWarning_8ddb70("Invalid item path: \"%s\".\n", pPath);
         return -1;
     }
     return outVal;

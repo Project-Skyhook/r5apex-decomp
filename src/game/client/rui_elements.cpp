@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 
 // ---------------------------------------------------------------------------
 // Source Engine scripted HUD element accessors, panel controls,
@@ -186,7 +187,6 @@ extern const char g_szEnableAutoTextErr[];
 extern const char g_szDisableAutoTextErr[];
 
 CHudScriptElem* HudElem_CastFromScript(void* pCtx, void* pObj, void* pTypeTag);
-void HudElem_RaiseError(const char* pszFmt, ...);
 void CScriptHudHost_DestroyElem(CScriptHudHost* pHud, CHudScriptElem* pElem);
 void HudLabel_OnTextUpdate(IVGuiScriptPanel* pPanel, void* pArg, CHudScriptElem* pElem);
 float ProgressBar_GetProgress(IVGuiScriptPanel* pPanel);
@@ -230,7 +230,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Destroy_Script(void* pObj)
         CScriptHudHost_DestroyElem(pElem->m_pHud, pElem);
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x14097da90 symbol=CClientScriptHudElement_SetPanel status=cleaned name=sub_14097da90 subsys=hud_and_rui
@@ -266,7 +266,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Show_Script(void* pObj)
         }
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x14097db90 symbol=CClientScriptHudElement_Show status=cleaned name=sub_14097db90 subsys=hud_and_rui
@@ -293,7 +293,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Hide_Script(void* pObj)
         }
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x14097dc50 symbol=CClientScriptHudElement_Hide status=cleaned name=sub_14097dc50 subsys=hud_and_rui
@@ -335,7 +335,7 @@ extern "C" DECOMP_NOINLINE int HudElem_GetZPos_Script(void* pObj)
     {
         return pElem->m_nZPos;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -347,7 +347,7 @@ extern "C" DECOMP_NOINLINE bool HudElem_IsVisible_Script(void* pObj)
     {
         return pElem->m_pPanel->IsVisible();
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return false;
 }
 
@@ -359,7 +359,7 @@ extern "C" DECOMP_NOINLINE bool HudElem_IsMouseInputEnabled_Script(void* pObj)
     {
         return pElem->m_pPanel->IsMouseInputEnabled();
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return false;
 }
 
@@ -371,7 +371,7 @@ extern "C" DECOMP_NOINLINE const char* HudElem_GetName_Script(void* pObj)
     {
         return pElem->m_pPanel->GetName();
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return "";
 }
 
@@ -383,13 +383,13 @@ extern "C" DECOMP_NOINLINE void HudElem_EnableAutoText_Script(void* pObj)
     {
         if (!pElem->m_pAutoText)
         {
-            HudElem_RaiseError(g_szEnableAutoTextErr);
+            DevWarning_8ddb70(g_szEnableAutoTextErr);
             return;
         }
         pElem->m_pAutoText->m_bEnabled = true;
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x14097ebe0 symbol=HudElem_DisableAutoText_Script status=cleaned name=sub_14097ebe0 subsys=hud_and_rui
@@ -400,13 +400,13 @@ extern "C" DECOMP_NOINLINE void HudElem_DisableAutoText_Script(void* pObj)
     {
         if (!pElem->m_pAutoText)
         {
-            HudElem_RaiseError(g_szDisableAutoTextErr);
+            DevWarning_8ddb70(g_szDisableAutoTextErr);
             return;
         }
         pElem->m_pAutoText->m_bEnabled = false;
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x14097ec60 symbol=HudElem_IsAutoTextEnabled_Script status=cleaned name=sub_14097ec60 subsys=hud_and_rui
@@ -417,7 +417,7 @@ extern "C" DECOMP_NOINLINE bool HudElem_IsAutoTextEnabled_Script(void* pObj)
     {
         return pElem->m_pAutoText && pElem->m_pAutoText->m_bEnabled;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return false;
 }
 
@@ -436,7 +436,7 @@ extern "C" DECOMP_NOINLINE void HudElem_EnableLabelCallback_Script(void* pObj)
         }
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x14097ed50 symbol=CClientScriptHudElement_EnableLabelCallback status=cleaned name=sub_14097ed50 subsys=hud_and_rui
@@ -465,7 +465,7 @@ extern "C" DECOMP_NOINLINE void HudElem_DisableLabelCallback_Script(void* pObj)
         }
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x14097ee10 symbol=CClientScriptHudElement_DisableLabelCallback status=cleaned name=sub_14097ee10 subsys=hud_and_rui
@@ -487,7 +487,7 @@ extern "C" DECOMP_NOINLINE bool HudElem_IsLabel_Script(void* pObj)
     {
         return pElem->m_pPanel->IsLabel();
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return false;
 }
 
@@ -499,7 +499,7 @@ extern "C" DECOMP_NOINLINE bool HudElem_IsImagePanel_Script(void* pObj)
     {
         return pElem->m_pPanel->IsImagePanel();
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return false;
 }
 
@@ -515,7 +515,7 @@ extern "C" DECOMP_NOINLINE ScriptPairResult_t* HudElem_GetSize_Script(ScriptPair
             return pOut;
         }
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     pOut->m_uFlags = 0;
     pOut->m_uHandle = 0;
     return pOut;
@@ -533,7 +533,7 @@ extern "C" DECOMP_NOINLINE ScriptPairResult_t* HudElem_GetPos_Script(ScriptPairR
             return pOut;
         }
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     pOut->m_uFlags = 0;
     pOut->m_uHandle = 0;
     return pOut;
@@ -551,7 +551,7 @@ extern "C" DECOMP_NOINLINE ScriptPairResult_t* HudElem_GetAbsPos_Script(ScriptPa
             return pOut;
         }
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     pOut->m_uFlags = 0;
     pOut->m_uHandle = 0;
     return pOut;
@@ -569,7 +569,7 @@ extern "C" DECOMP_NOINLINE ScriptPairResult_t* HudElem_GetScreenSize_Script(Scri
             return pOut;
         }
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     pOut->m_uFlags = 0;
     pOut->m_uHandle = 0;
     return pOut;
@@ -583,7 +583,7 @@ extern "C" DECOMP_NOINLINE int HudElem_GetBaseWidth_Script(void* pObj)
     {
         return pElem->m_pPanel->m_nBaseWide;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -595,7 +595,7 @@ extern "C" DECOMP_NOINLINE int HudElem_GetBaseHeight_Script(void* pObj)
     {
         return pElem->m_pPanel->m_nBaseTall;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -611,7 +611,7 @@ extern "C" DECOMP_NOINLINE ScriptPairResult_t* HudElem_GetBasePos_Script(ScriptP
             return pOut;
         }
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     pOut->m_uFlags = 0;
     pOut->m_uHandle = 0;
     return pOut;
@@ -629,7 +629,7 @@ extern "C" DECOMP_NOINLINE ScriptPairResult_t* HudElem_GetBaseSize_Script(Script
             return pOut;
         }
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     pOut->m_uFlags = 0;
     pOut->m_uHandle = 0;
     return pOut;
@@ -643,12 +643,12 @@ extern "C" DECOMP_NOINLINE float HudElem_GetBarProgress_Script(void* pObj)
     {
         if (!pElem->m_pPanel->IsProgressBar())
         {
-            HudElem_RaiseError("Hud element is not a progress bar. (%s)", pElem->m_pPanel->GetName());
+            DevWarning_8ddb70("Hud element is not a progress bar. (%s)", pElem->m_pPanel->GetName());
             return 0.0f;
         }
         return ProgressBar_GetProgress(pElem->m_pPanel);
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0.0f;
 }
 
@@ -657,7 +657,7 @@ extern "C" DECOMP_NOINLINE float CClientScriptHudElement_GetBarProgress(CHudScri
 {
     if (!self->m_pPanel->IsProgressBar())
     {
-        HudElem_RaiseError("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
         return 0.0f;
     }
     return ProgressBar_GetProgress(self->m_pPanel);
@@ -668,7 +668,7 @@ extern "C" DECOMP_NOINLINE void CClientScriptHudElement_SetBarFillDirection(CHud
 {
     if (!self->m_pPanel->IsProgressBar())
     {
-        HudElem_RaiseError("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
         return;
     }
     self->m_pPanel->m_nBarFillDirection = (nDir < 4u) ? (int)nDir : 0;
@@ -679,7 +679,7 @@ extern "C" DECOMP_NOINLINE void CClientScriptHudElement_SetBarOrientation(CHudSc
 {
     if (!self->m_pPanel->IsProgressBar())
     {
-        HudElem_RaiseError("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
+        DevWarning_8ddb70("Hud element is not a progress bar. (%s)", self->m_pPanel->GetName());
         return;
     }
     self->m_pPanel->m_nBarOrientation = (nDir < 4u) ? (int)nDir : 0;
@@ -693,7 +693,7 @@ extern "C" DECOMP_NOINLINE int HudElem_GetBaseX_Script(void* pObj)
     {
         return pElem->m_pPanel->m_nBaseX;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -705,7 +705,7 @@ extern "C" DECOMP_NOINLINE int HudElem_GetBaseY_Script(void* pObj)
     {
         return pElem->m_pPanel->m_nBaseY;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -719,7 +719,7 @@ extern "C" DECOMP_NOINLINE void HudElem_ResetAlpha_Script(void* pObj)
         pElem->m_nElementFlags &= ~0x10u;
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x1409812d0 symbol=HudElem_GetFlagBD_Script status=cleaned name=sub_1409812d0 subsys=hud_and_rui
@@ -730,7 +730,7 @@ extern "C" DECOMP_NOINLINE bool HudElem_GetFlagBD_Script(void* pObj)
     {
         return pElem->m_bFlagBD;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return false;
 }
 
@@ -746,7 +746,7 @@ extern "C" DECOMP_NOINLINE void HudElem_ResetColor_Script(void* pObj)
         HudAnimCtrl_CancelAnim(pCtrl, pPanel, pCtrl->m_nColorSym, 0xFFFF);
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140982080 symbol=HudElem_GetColorAlpha_Script status=cleaned name=sub_140982080 subsys=hud_and_rui
@@ -757,7 +757,7 @@ extern "C" DECOMP_NOINLINE int HudElem_GetColorAlpha_Script(void* pObj)
     {
         return (int)(u8)(pElem->m_uColorRGBA >> 24);
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -773,7 +773,7 @@ extern "C" DECOMP_NOINLINE ScriptPairResult_t* HudElem_GetColor_Script(ScriptPai
             return pOut;
         }
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     pOut->m_uFlags = 0;
     pOut->m_uHandle = 0;
     return pOut;
@@ -787,7 +787,7 @@ extern "C" DECOMP_NOINLINE int HudElem_GetAlpha_Script(void* pObj)
     {
         return (int)pElem->m_pPanel->m_flAlpha;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -799,12 +799,12 @@ extern "C" DECOMP_NOINLINE int HudElem_GetTextWidth_Script(void* pObj)
     {
         if (!pElem->m_pPanel->IsLabel())
         {
-            HudElem_RaiseError("GetTextWidth() - Not valid on non-label element '%s'.", pElem->m_pPanel->GetName());
+            DevWarning_8ddb70("GetTextWidth() - Not valid on non-label element '%s'.", pElem->m_pPanel->GetName());
             return 0;
         }
         return pElem->m_pPanel->m_pLabelTextData->m_nTextWidth;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -816,7 +816,7 @@ extern "C" DECOMP_NOINLINE float HudElem_GetFloat_9830a0(void* pObj)
     {
         return HudElem_GetFloat_9830e0(pElem);
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0.0f;
 }
 
@@ -828,12 +828,12 @@ extern "C" DECOMP_NOINLINE int HudElem_GetDialogListCount_Script(void* pObj)
     {
         if (!pElem->m_pPanel->IsDialogListButton())
         {
-            HudElem_RaiseError("No DialogListButton element with name '%s'.", pElem->m_pPanel->GetName());
+            DevWarning_8ddb70("No DialogListButton element with name '%s'.", pElem->m_pPanel->GetName());
             return 0;
         }
         return pElem->m_pPanel->m_nDialogListCount;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -845,12 +845,12 @@ extern "C" DECOMP_NOINLINE int HudElem_GetDialogListIndex_Script(void* pObj)
     {
         if (!pElem->m_pPanel->IsDialogListButton())
         {
-            HudElem_RaiseError("No DialogListButton element with name '%s'.", pElem->m_pPanel->GetName());
+            DevWarning_8ddb70("No DialogListButton element with name '%s'.", pElem->m_pPanel->GetName());
             return 0;
         }
         return pElem->m_pPanel->m_nDialogListIndex;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return -1;
 }
 
@@ -862,12 +862,12 @@ extern "C" DECOMP_NOINLINE bool HudElem_IsDialogListActive_Script(void* pObj)
     {
         if (!pElem->m_pPanel->IsDialogListButton())
         {
-            HudElem_RaiseError("No DialogListButton element with name '%s'.", pElem->m_pPanel->GetName());
+            DevWarning_8ddb70("No DialogListButton element with name '%s'.", pElem->m_pPanel->GetName());
             return false;
         }
         return DialogListButton_IsActive(pElem->m_pPanel);
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return false;
 }
 
@@ -879,7 +879,7 @@ extern "C" DECOMP_NOINLINE bool HudElem_GetBool_9844b0(void* pObj)
     {
         return HudElem_GetBool_9844f0(pElem);
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return false;
 }
 
@@ -891,7 +891,7 @@ extern "C" DECOMP_NOINLINE bool HudElem_GetBool_984540(void* pObj)
     {
         return HudElem_GetBool_984580(pElem);
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return false;
 }
 
@@ -903,12 +903,12 @@ extern "C" DECOMP_NOINLINE int HudElem_GetListCount_Script(void* pObj)
     {
         if (!pElem->m_pPanel->IsList())
         {
-            HudElem_RaiseError("Hud element is not a list. (%s)", pElem->m_pPanel->GetName());
+            DevWarning_8ddb70("Hud element is not a list. (%s)", pElem->m_pPanel->GetName());
             return 0;
         }
         return pElem->m_pPanel->m_nListCount;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0;
 }
 
@@ -920,7 +920,7 @@ extern "C" DECOMP_NOINLINE const char* HudElem_GetStr_9849e0(void* pObj)
     {
         return HudElem_GetStr_984a20(pElem);
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return nullptr;
 }
 
@@ -932,7 +932,7 @@ extern "C" DECOMP_NOINLINE const char* HudElem_GetStr_984a90(void* pObj)
     {
         return HudElem_GetStr_984ad0(pElem);
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return nullptr;
 }
 
@@ -944,7 +944,7 @@ extern "C" DECOMP_NOINLINE float HudElem_GetScaleX_Script(void* pObj)
     {
         return HudElem_GetScaleXImpl(pElem);
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0.0f;
 }
 
@@ -956,7 +956,7 @@ extern "C" DECOMP_NOINLINE float HudElem_GetScaleY_Script(void* pObj)
     {
         return HudElem_GetScaleYImpl(pElem);
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return 0.0f;
 }
 
@@ -968,7 +968,7 @@ extern "C" DECOMP_NOINLINE bool HudElem_IsEnabled_Script(void* pObj)
     {
         return pElem->m_pPanel->IsEnabled();
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return false;
 }
 
@@ -980,7 +980,7 @@ extern "C" DECOMP_NOINLINE bool HudElem_HasFocus_Script(void* pObj)
     {
         return pElem->m_pPanel->HasFocus();
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return false;
 }
 
@@ -997,7 +997,7 @@ extern "C" DECOMP_NOINLINE bool HudElem_RequestFocus_Script(void* pObj)
         }
         return false;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return false;
 }
 
@@ -1010,7 +1010,7 @@ extern "C" DECOMP_NOINLINE void HudElem_SetPanelFlag10_Script(void* pObj)
         pElem->m_pPanel->m_nPanelFlags |= 0x10;
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140987240 symbol=HudElem_ClearPanelFlag10_Script status=cleaned name=sub_140987240 subsys=hud_and_rui
@@ -1022,7 +1022,7 @@ extern "C" DECOMP_NOINLINE void HudElem_ClearPanelFlag10_Script(void* pObj)
         pElem->m_pPanel->m_nPanelFlags &= 0xEF;
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140987620 symbol=HudElem_GetTextEntryStr_Script status=cleaned name=sub_140987620 subsys=hud_and_rui
@@ -1033,7 +1033,7 @@ extern "C" DECOMP_NOINLINE const char* HudElem_GetTextEntryStr_Script(void* pObj
     {
         return HudElem_GetTextEntryStrImpl(pElem);
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return "";
 }
 
@@ -1045,13 +1045,13 @@ extern "C" DECOMP_NOINLINE void HudElem_FocusTextEntry_Script(void* pObj)
     {
         if (!pElem->m_pPanel->IsTextEntry())
         {
-            HudElem_RaiseError("No text entry element with name '%s'.", pElem->m_pPanel->GetName());
+            DevWarning_8ddb70("No text entry element with name '%s'.", pElem->m_pPanel->GetName());
             return;
         }
         TextEntry_SetFocus(pElem->m_pPanel, true);
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x1409879d0 symbol=HudElem_RichTextScrollToEnd_Script status=cleaned name=sub_1409879d0 subsys=hud_and_rui
@@ -1066,7 +1066,7 @@ extern "C" DECOMP_NOINLINE void HudElem_RichTextScrollToEnd_Script(void* pObj)
         }
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140987f70 symbol=HudElem_SetRuiStateA_Script status=cleaned name=sub_140987f70 subsys=hud_and_rui
@@ -1078,7 +1078,7 @@ extern "C" DECOMP_NOINLINE void HudElem_SetRuiStateA_Script(void* pObj)
         Panel_SetRuiStateA(pElem->m_pPanel, 1, true);
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }
 
 // @decomp va=0x140987fc0 symbol=HudElem_ClearRuiState_Script status=cleaned name=sub_140987fc0 subsys=hud_and_rui
@@ -1090,5 +1090,5 @@ extern "C" DECOMP_NOINLINE void HudElem_ClearRuiState_Script(void* pObj)
         Panel_ClearRuiState(pElem->m_pPanel);
         return;
     }
-    HudElem_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
 }

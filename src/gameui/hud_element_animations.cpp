@@ -2,6 +2,7 @@
 // HUD element visibility, sizing, and property animation API.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 
 // ---------------------------------------------------------------------------
 // Script HUD element panel accessors and control helpers
@@ -207,7 +208,6 @@ extern "C"
     extern const char g_szEmpty_he[];
 
     HudElement* CastHudElement_he(void* pUnused, void* pObj, void* pTag);
-    void ScriptWarn_he(const char* fmt, ...);
     AnimSystem* GetHudAnimSystem_he();
     void CancelHudAnim_he(AnimSystem* pSys, HudPanelBase* pPanel, u16 sym, u16 flags);
     void DialogListOp_he(HudPanelBase* pPanel, void* a, void* b);
@@ -219,7 +219,7 @@ extern "C" DECOMP_NOINLINE void HudElement_SetVisible(void* pObj, int bVisible)
     HudElement* pElem = pObj ? CastHudElement_he(pObj, pObj, g_HudElemTypeTag_he) : nullptr;
     if (!pElem)
     {
-        ScriptWarn_he("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return;
     }
     VPanelInterface* pVGui = g_pVGuiPanel_he;
@@ -232,7 +232,7 @@ extern "C" DECOMP_NOINLINE int HudElement_IsVisible(void* pObj)
     HudElement* pElem = pObj ? CastHudElement_he(pObj, pObj, g_HudElemTypeTag_he) : nullptr;
     if (!pElem)
     {
-        ScriptWarn_he("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return 0;
     }
     VPanelInterface* pVGui = g_pVGuiPanel_he;
@@ -258,12 +258,12 @@ extern "C" DECOMP_NOINLINE void HudElement_DialogListOp(void* pObj, void* a, voi
     HudElement* pElem = pObj ? CastHudElement_he(pObj, pObj, g_HudElemTypeTag_he) : nullptr;
     if (!pElem)
     {
-        ScriptWarn_he("First parameter is not a hud element");
+        DevWarning_8ddb70("First parameter is not a hud element");
         return;
     }
     if (!pElem->m_pPanel->IsDialogListButton())
     {
-        ScriptWarn_he("No DialogListButton element with name '%s'.", pElem->m_pPanel->GetName());
+        DevWarning_8ddb70("No DialogListButton element with name '%s'.", pElem->m_pPanel->GetName());
         return;
     }
     DialogListOp_he(pElem->m_pPanel, a, b);
@@ -421,7 +421,6 @@ extern "C"
     AnimSystem* GetHudAnimSystem_ha();
     void CancelHudAnim_ha(AnimSystem* sys, PanelBase* panel, u16 sym, u16 flags);
     void StartHudAnimFloat_ha(AnimSystem* sys, PanelBase* panel, const char* prop, float target, float delay, float duration, u32 interp, float accel);
-    void ScriptWarn_ha(const char* fmt, ...);
 }
 
 inline void PanelBase::GetPosV(int& x, int& y)
@@ -485,7 +484,7 @@ extern "C" DECOMP_NOINLINE void HudElement_AnimProperty(HudElement* self, const 
     }
     else
     {
-        ScriptWarn_ha("Invalid animation interpolator (%d).", interp);
+        DevWarning_8ddb70("Invalid animation interpolator (%d).", interp);
     }
 }
 
@@ -509,7 +508,7 @@ extern "C" DECOMP_NOINLINE void HudElement_AnimScaleXY(HudElement* self, float s
     }
     else
     {
-        ScriptWarn_ha("Invalid animation interpolator (%d).", interp);
+        DevWarning_8ddb70("Invalid animation interpolator (%d).", interp);
     }
 }
 } // namespace HudAnimApi

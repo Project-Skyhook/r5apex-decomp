@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <intrin.h>
 
 // --- particles_mdl1 ---
@@ -10,7 +11,6 @@ namespace detail_particles_mdl1
 // Studio-model / CBaseAnimating helper functions.
 
 
-extern "C" void ErrorM1(const char* fmt, ...);
 extern "C" void LockStudioM1(void* pEnt);
 extern "C" u8 IsValidBodygroupM1(void* pStudio, s32 nGroup, s32 nVal);
 extern "C" void SetBodygroupM1(void* pEnt, s32 nGroup, s32 nVal);
@@ -190,7 +190,7 @@ void AnimEnt_SetBodygroupCheckedM1(AnimEntM1* pEnt, s32 nGroup, s32 nVal)
     StudioPtrM1* pStudio = GetModelPtrM1(pEnt);
     if (nGroup < 0 || nGroup >= pStudio->m_pHdr->m_nGroupCount)
     {
-        ErrorM1("Body group index must be in [0, %i)", pStudio->m_pHdr->m_nGroupCount);
+        DevWarning_8ddb70("Body group index must be in [0, %i)", pStudio->m_pHdr->m_nGroupCount);
         return;
     }
     if (IsValidBodygroupM1(pStudio, nGroup, nVal))
@@ -261,7 +261,7 @@ void AnimEnt_SetBodygroupByNameM1(AnimEntM1* pEnt, s32 nGroup, const char* pszNa
     StudioPtrM1* pStudio = GetModelPtrM1(pEnt);
     if (nGroup < 0 || nGroup >= pStudio->m_pHdr->m_nGroupCount)
     {
-        ErrorM1("Body group index must be in [0, %i)", pStudio->m_pHdr->m_nGroupCount);
+        DevWarning_8ddb70("Body group index must be in [0, %i)", pStudio->m_pHdr->m_nGroupCount);
         return;
     }
     StudioHdrM1* pHdr = pStudio->m_pHdr;
@@ -270,7 +270,7 @@ void AnimEnt_SetBodygroupByNameM1(AnimEntM1* pEnt, s32 nGroup, const char* pszNa
     {
         GroupDescM1* pGrp = (GroupDescM1*)((u8*)pHdr + pHdr->m_nGroupOfs) + nGroup;
         const char* pGrpName = (const char*)pGrp + pGrp->m_nNameOfs;
-        ErrorM1("Body part \"%s\" does not exist in bodygroup %i (\"%s\")", pszName, nGroup, pGrpName);
+        DevWarning_8ddb70("Body part \"%s\" does not exist in bodygroup %i (\"%s\")", pszName, nGroup, pGrpName);
         return;
     }
     SetBodygroupM1(pEnt, nGroup, nVal);
@@ -293,7 +293,7 @@ void AnimEnt_ResetSeqByNameM1(AnimEntM1* pEnt, const char* pszSeq)
     StudioPtrM1* pStudio = GetModelPtrM1(pEnt);
     if (g_pServerM1->maxClients > 0 && !pStudio)
     {
-        ErrorM1("Tried to play an animation '%s' on an entity with no model(%s)\n", pszSeq, pEnt->m_pszName);
+        DevWarning_8ddb70("Tried to play an animation '%s' on an entity with no model(%s)\n", pszSeq, pEnt->m_pszName);
         return;
     }
     s32 nSeq = LookupSeqByNameM1(pEnt, pszSeq);
@@ -301,7 +301,7 @@ void AnimEnt_ResetSeqByNameM1(AnimEntM1* pEnt, const char* pszSeq)
     {
         StudioHdrM1* pHdr = pStudio->m_pHdr;
         const char* pName = pHdr->m_nNameOfs ? ((const char*)pHdr + pHdr->m_nNameOfs) : nullptr;
-        ErrorM1("Anim Sequence '%s' not found for model '%s'", pszSeq, pName);
+        DevWarning_8ddb70("Anim Sequence '%s' not found for model '%s'", pszSeq, pName);
         return;
     }
     SetSeqM1(pEnt, nSeq, 0.0f, true);
@@ -329,7 +329,7 @@ void AnimEnt_ResetSeqByName2M1(AnimEntM1* pEnt, const char* pszSeq)
     StudioPtrM1* pStudio = GetModelPtrM1(pEnt);
     if (g_pServerM1->maxClients > 0 && !pStudio)
     {
-        ErrorM1("Tried to play an animation '%s' on an entity with no model(%s)\n", pszSeq, pEnt->m_pszName);
+        DevWarning_8ddb70("Tried to play an animation '%s' on an entity with no model(%s)\n", pszSeq, pEnt->m_pszName);
         return;
     }
     s32 nSeq = LookupSeqByNameM1(pEnt, pszSeq);
@@ -337,7 +337,7 @@ void AnimEnt_ResetSeqByName2M1(AnimEntM1* pEnt, const char* pszSeq)
     {
         StudioHdrM1* pHdr = pStudio->m_pHdr;
         const char* pName = pHdr->m_nNameOfs ? ((const char*)pHdr + pHdr->m_nNameOfs) : nullptr;
-        ErrorM1("Anim Sequence '%s' not found for model '%s'", pszSeq, pName);
+        DevWarning_8ddb70("Anim Sequence '%s' not found for model '%s'", pszSeq, pName);
         return;
     }
     ResetOverlayM1(pEnt);
@@ -412,7 +412,6 @@ namespace detail_particles_noxmm2
 // Clean pure-integer functions: studio model, sparse graph, quadtree, scripted vars.
 
 
-extern "C" void ErrorNX2(const char* fmt, ...);
 extern "C" void LockStudioNX2(void* pEnt);
 extern "C" s32 FindSeqNX2(void* pHdr, s32 nAct, void* pArg);
 extern "C" s32 FindByName1NX2(void* pEnt, const char* pszName);
@@ -521,7 +520,7 @@ s32 AnimEnt_GetSubModelIdxNX2(AnimEntNX2* pEnt, s32 nGroup)
     StudioPtrNX2* pStudio = GetModelPtrNX2(pEnt);
     if (nGroup < 0 || nGroup >= pStudio->m_pHdr->m_nGroupCount)
     {
-        ErrorNX2("Body group index must be in [0, %i)", pStudio->m_pHdr->m_nGroupCount);
+        DevWarning_8ddb70("Body group index must be in [0, %i)", pStudio->m_pHdr->m_nGroupCount);
         return -1;
     }
     GroupDescNX2* pGroup = (GroupDescNX2*)((u8*)pStudio->m_pHdr + pStudio->m_pHdr->m_nGroupOfs) + nGroup;
@@ -540,7 +539,7 @@ s32 AnimEnt_FindSeqInGroupNX2(AnimEntNX2* pEnt, s32 nGroup, void* pArg)
     StudioPtrNX2* pStudio = GetModelPtrNX2(pEnt);
     if (nGroup < 0 || nGroup >= pStudio->m_pHdr->m_nGroupCount)
     {
-        ErrorNX2("Body group index must be in [0, %i)", pStudio->m_pHdr->m_nGroupCount);
+        DevWarning_8ddb70("Body group index must be in [0, %i)", pStudio->m_pHdr->m_nGroupCount);
         return -1;
     }
     return FindSeqNX2(pStudio, nGroup, pArg);

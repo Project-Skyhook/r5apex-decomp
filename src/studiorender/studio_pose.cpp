@@ -2,6 +2,7 @@
 // Source Engine studiorender & client animating entity layer
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include <intrin.h>
 
 struct AnimVec3
@@ -402,7 +403,6 @@ extern "C"
     extern void Anim_ParseColor(s32* pOut4, const char* pszVal);
     extern bool Anim_BaseKeyValue(AnimBaseEntity* pThis, const char* pszKey, const char* pszVal);
     extern void Anim_ClearHighlightList(void* pList);
-    extern void Anim_ScriptError(const char* pszFmt, ...);
     extern void Anim_UpdateAbsOrigin(AnimBaseEntity* pThis);
     extern bool Anim_PropDoor_IsOpen(AnimBaseEntity* pThis);
     extern void* Anim_InternString(void* pPool, const char* pszStr);
@@ -460,7 +460,7 @@ extern "C" DECOMP_NOINLINE AnimBaseEntity* CBaseEntity_GetNormalWeapon(AnimBaseE
 {
     if ((u32)nSlot >= 9u)
     {
-        Anim_ScriptError("GetNormalWeapon: invalid inventory slot %d", nSlot);
+        DevWarning_8ddb70("GetNormalWeapon: invalid inventory slot %d", nSlot);
         return 0;
     }
     AnimWeaponInv* pInv = ((IAnimEntityVTable*)pThis)->GetWeaponInventoryA();
@@ -472,7 +472,7 @@ extern "C" DECOMP_NOINLINE AnimBaseEntity* CBaseEntity_GetActiveWeapon(AnimBaseE
 {
     if (nSlot >= 3u)
     {
-        Anim_ScriptError("GetActiveWeapon: invalid active slot specified %d", nSlot);
+        DevWarning_8ddb70("GetActiveWeapon: invalid active slot specified %d", nSlot);
         return 0;
     }
     AnimWeaponInv* pInv = ((IAnimEntityVTable*)pThis)->GetWeaponInventoryA();
@@ -484,7 +484,7 @@ extern "C" DECOMP_NOINLINE bool CBaseEntity_IsSwitchingWeapon(AnimBaseEntity* pT
 {
     if (nSlot >= 3u)
     {
-        Anim_ScriptError("IsSwitching: Invalid weapon slot specified: %d", nSlot);
+        DevWarning_8ddb70("IsSwitching: Invalid weapon slot specified: %d", nSlot);
         return false;
     }
     return nSlot < 2u && pThis->m_nSwitchSlot1700[nSlot] != 0xFFu;

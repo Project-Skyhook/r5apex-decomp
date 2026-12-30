@@ -1,5 +1,6 @@
 // Client entity ConVar, team, prediction copy, KeyValues, and utility operations.
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include <stdint.h>
 #include <immintrin.h>
@@ -253,7 +254,6 @@ extern const char s_b4cLunge2[];    // 0x14145a770
 void B4C_RemoveAt(B4C_Vec* vec, s32 idx);                                   // 0x14090d200
 void B4C_Detach(void* ent, s32 a, bool b, s32 c, bool d);                   // 0x140b18df0
 void B4C_SQNewTable(B4C_SQVM* v, s32 sz);                                   // 0x141062040
-void B4C_Warning(const char* fmt, ...);                                     // 0x1408ddb70
 void B4C_SQPushString(B4C_SQVM* v, const char* s, s32 len);                 // 0x141061a50
 void B4C_SQPushStringB(B4C_SQVM* v, const char* s, s32 len);                // 0x141061b50
 void B4C_SQArrayAppend(B4C_SQVM* v, s32 idx);                               // 0x1410621f0
@@ -282,9 +282,9 @@ s32 B4C_8F9C20(B4C_SQVM* v) {
     const char* name = (const char*)v->m_pArgs->m_p18 + 0x40;
     if (name && *name) {
         if (!B4C_Precache(v, name))
-            B4C_Warning(s_b4cPrecache, name);
+            DevWarning_8ddb70(s_b4cPrecache, name);
     } else {
-        B4C_Warning(s_b4cEmptyImg);
+        DevWarning_8ddb70(s_b4cEmptyImg);
     }
     if (!v->m_pShared->m_nError)
         return 0;
@@ -356,7 +356,6 @@ extern ICVarClient* g_pCVarClient;
 extern IEngineClientCVar* g_pEngineClientCVar;
 extern ConVarObj g_NullConVarClient;
 extern bool g_bCVarClientWarned;
-extern "C" void Client_Warning(const char* fmt, ...);
 
 static __forceinline ConVarData* LookupConVarData(const char* pName)
 {
@@ -368,7 +367,7 @@ static __forceinline void WarnInvalidConVar(const char* pName)
 {
     if (g_pCVarClient || g_bCVarClientWarned)
         *(volatile bool*)&g_bCVarClientWarned = false;
-    Client_Warning("ConVar %s is not valid", pName);
+    DevWarning_8ddb70("ConVar %s is not valid", pName);
 }
 
 static inline void MaybeSavePlayerConfig(ConVarData* pData)
@@ -753,7 +752,6 @@ extern void* g_h1SQVM;                  // 0x14d4151f0
 extern u8 g_h1Callbacks[];              // 0x14171ff48
 
 H1_SettingDesc* H1_FindSetting(void* tbl, const char* name);    // 0x140fb3e00
-void  H1_Warning(const char* fmt, ...);                         // 0x1408ddb70
 void  H1_GetPair(void* ctx, u8** a, u8** b);                    // 0x140a61020
 float H1_905449(u8* a);                                         // 0x140a50aa0
 float H1_905849(u8* a);                                         // 0x140a59fd0
@@ -933,7 +931,7 @@ bool H1_8681D0(u8* self) {
 // @decomp va=0x140869090 symbol=H1_869090 status=cleaned name=sub_140869090 subsys=client_entities
 void H1_869090(u8* self, bool lock) {
     if (!H1_IsLunging(self)) {
-        H1_Warning(s_h1LungePitch);
+        DevWarning_8ddb70(s_h1LungePitch);
         return;
     }
     self[0x3b11] = lock;
@@ -942,7 +940,7 @@ void H1_869090(u8* self, bool lock) {
 // @decomp va=0x140869060 symbol=H1_869060 status=cleaned name=sub_140869060 subsys=client_entities
 void H1_869060(u8* self) {
     if (!H1_IsLunging(self)) {
-        H1_Warning(s_h1LungeFly);
+        DevWarning_8ddb70(s_h1LungeFly);
         return;
     }
     self[0x3b10] = 1;
@@ -1003,7 +1001,7 @@ void H1_7886F0(void* p) {
 s32 H1_8B27D0(const char* name) {
     if (name && *name)
         return H1_5B9410(name);
-    H1_Warning(s_h1EmptyTbl);
+    DevWarning_8ddb70(s_h1EmptyTbl);
     return -1;
 }
 
@@ -2285,7 +2283,6 @@ extern T5_Globals* g_pT5Globals;
 extern u32 g_nT5_Off_868;
 
 extern "C" s32 T5_720A20(T5_VM* v, s32 idx);
-extern "C" void T5_Warning(const char* fmt, ...);
 extern "C" u16* T5_9015C0(T5_TreeNode* nodes, u16 idx);
 extern "C" __declspec(dllimport) s32 T5_CoCreate(void* clsid, void* unk, u32 ctx, void* iid, void** out);
 extern "C" void T5_91D210(const char* s);
@@ -2338,7 +2335,7 @@ extern "C" DECOMP_NOINLINE s32 T5_7AE4E0(T5_VM* v)
     }
     else
     {
-        T5_Warning("Invalid button ID: %d", btn);
+        DevWarning_8ddb70("Invalid button ID: %d", btn);
         s = g_szT5_Empty;
     }
     T5_1061A50(v, s, -1);
@@ -2415,7 +2412,7 @@ extern "C" DECOMP_NOINLINE float T5_8690E0(u8* self)
 {
     if (!T5_869210(self))
     {
-        T5_Warning("Lunge_GetSmoothTime: Should only be called while lunging.\n");
+        DevWarning_8ddb70("Lunge_GetSmoothTime: Should only be called while lunging.\n");
         return 0.0f;
     }
     return *(float*)(self + 0x3b18);
@@ -2569,7 +2566,6 @@ extern "C" bool T10_8CACE0(T10_VM* v, s32 idx, u16* out);
 extern "C" void T10_1061CD0(T10_VM* v, s32 b);
 extern "C" u64 T10_FB3590(const char* s);
 extern "C" bool T10_FB35F0(u64 h, const char* mod, void* out);
-extern "C" void T10_Warning(const char* fmt, ...);
 extern "C" const char* T10_465100(void);
 extern "C" void T10_1061A50(T10_VM* v, const char* s, s32 len);
 extern "C" void T10_91D210(const char* s);
@@ -2604,18 +2600,18 @@ extern "C" DECOMP_NOINLINE bool T10_8590B0(void* unused, const char* cls, const 
     (void)unused;
     if (!cls || !cls[0])
     {
-        T10_Warning("Null string for className");
+        DevWarning_8ddb70("Null string for className");
         return false;
     }
     if (!mod || !mod[0])
     {
-        T10_Warning("Null string for modName");
+        DevWarning_8ddb70("Null string for modName");
         return false;
     }
     u64 h = T10_FB3590(cls);
     if (!h)
     {
-        T10_Warning("Given classname '%s' is invalid", cls);
+        DevWarning_8ddb70("Given classname '%s' is invalid", cls);
         return false;
     }
     u32 dummy;
@@ -2760,7 +2756,6 @@ public:
 };
 
 extern IEngineClientPlaylist* g_pEngineClientPlaylist;
-extern "C" void Client_Warning(const char* fmt, ...);
 extern "C" __declspec(dllimport) u32 __stdcall GetCurrentThreadId(void);
 extern u32 g_dwServerThreadId;
 extern int g_nVMContextIdx[2];
@@ -2797,7 +2792,7 @@ extern "C" DECOMP_NOINLINE const char* Client_GetTeamName(int teamNum)
 {
     if (teamNum < 0 || teamNum >= g_nTeamCount)
     {
-        Client_Warning("Invalid team index: %d", teamNum);
+        DevWarning_8ddb70("Invalid team index: %d", teamNum);
         return nullptr;
     }
     return GetTeamByIndex(teamNum)->m_szTeamName;
@@ -2808,7 +2803,7 @@ extern "C" DECOMP_NOINLINE int Client_GetTeamStat0(int teamNum)
 {
     if (teamNum < 0 || teamNum >= g_nTeamCount)
     {
-        Client_Warning("Invalid team index: %d", teamNum);
+        DevWarning_8ddb70("Invalid team index: %d", teamNum);
         return 0;
     }
     C_TeamStub* pTeam = GetTeamByIndex(teamNum);
@@ -2823,7 +2818,7 @@ extern "C" DECOMP_NOINLINE int Client_GetTeamStat1(int teamNum)
 {
     if (teamNum < 0 || teamNum >= g_nTeamCount)
     {
-        Client_Warning("Invalid team index: %d", teamNum);
+        DevWarning_8ddb70("Invalid team index: %d", teamNum);
         return 0;
     }
     C_TeamStub* pTeam = GetTeamByIndex(teamNum);
@@ -2838,7 +2833,7 @@ extern "C" DECOMP_NOINLINE int Client_GetTeamStat2(int teamNum)
 {
     if (teamNum < 0 || teamNum >= g_nTeamCount)
     {
-        Client_Warning("Invalid team index: %d", teamNum);
+        DevWarning_8ddb70("Invalid team index: %d", teamNum);
         return 0;
     }
     C_TeamStub* pTeam = GetTeamByIndex(teamNum);
@@ -2853,7 +2848,7 @@ extern "C" DECOMP_NOINLINE int Client_GetTeamStat3(int teamNum)
 {
     if (teamNum < 0 || teamNum >= g_nTeamCount)
     {
-        Client_Warning("Invalid team index: %d", teamNum);
+        DevWarning_8ddb70("Invalid team index: %d", teamNum);
         return 0;
     }
     C_TeamStub* pTeam = GetTeamByIndex(teamNum);

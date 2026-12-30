@@ -1,6 +1,7 @@
 // Server-side entity, precaching, scripting, and world utility functions.
 
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
@@ -295,7 +296,6 @@ extern "C" IStringPoolServer* g_pServerStringPool;
 extern "C" bool StandardFilterRules(void* pHandleEntity, void* pPassEnt, void* pExtra, s32 contentsMask, s32 collisionGroup);
 extern "C" void MilesRegisterChunkA(void* ctx, Vector* v);
 extern "C" void MilesRegisterChunkB(void* ctx, Vector* v);
-extern "C" void Script_RaiseError(const char* fmt, ...);
 extern "C" void DebugOverlay_ScreenTextWithColor(f32 x, f32 y, const char* text, void* pColor);
 extern "C" void DebugOverlay_ScreenText(f32 x, f32 y, const char* text, s32 r, s32 g, s32 b);
 extern "C" void SQVM_PrintObjVal(HSQUIRRELVM* v, SQObject* obj, SQObject* outStr);
@@ -465,7 +465,7 @@ extern "C" DECOMP_NOINLINE void Script_SetXPForLevel(s32 level, s32 xp)
     {
         if (xp != 0)
         {
-            Script_RaiseError("XP required for level 1 must be 0", level);
+            DevWarning_8ddb70("XP required for level 1 must be 0", level);
             return;
         }
         g_nMaxDefinedXPLevel = 1;
@@ -475,17 +475,17 @@ extern "C" DECOMP_NOINLINE void Script_SetXPForLevel(s32 level, s32 xp)
         s32 expected = g_nMaxDefinedXPLevel + 1;
         if (level < expected)
         {
-            Script_RaiseError("Cannot set XP required for level %d more than once", level);
+            DevWarning_8ddb70("Cannot set XP required for level %d more than once", level);
             return;
         }
         if (level > expected)
         {
-            Script_RaiseError("Cannot set XP required for level %d until XP has been set for all levels below it", level);
+            DevWarning_8ddb70("Cannot set XP required for level %d until XP has been set for all levels below it", level);
             return;
         }
         if (level > 1001)
         {
-            Script_RaiseError("Too many levels, max %d", 1001);
+            DevWarning_8ddb70("Too many levels, max %d", 1001);
             return;
         }
     }
@@ -493,7 +493,7 @@ extern "C" DECOMP_NOINLINE void Script_SetXPForLevel(s32 level, s32 xp)
     s32 prevXP = g_LevelXPTable[level - 1];
     if (xp <= prevXP && level > 1)
     {
-        Script_RaiseError(
+        DevWarning_8ddb70(
             "Cannot set %d XP required for level %d because is is not greater than the %d XP required for level %d",
             xp,
             level,

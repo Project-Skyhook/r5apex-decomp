@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 
 // ---------------------------------------------------------------------------
@@ -151,7 +152,6 @@ extern int g_nHudVisGroupCount;
 extern bool g_bHudVisGroupVisible[];
 
 CHudElemBind* SQBind_CastHudElem(void* pCtx, void* pObj, void* pTypeTag);
-void SQBind_RaiseError(const char* pszFmt, ...);
 void sq_pushstring_bind(SQVMBind_t* sqvm, const char* pszStr, int nLen);
 void sq_pushhudobj_bind(SQVMBind_t* sqvm, void* pObj);
 bool sq_getentity_bind(SQVMBind_t* sqvm, void** ppOutEnt);
@@ -247,7 +247,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b6e70(SQVMBind_t* sqvm)
             return SQ_ReturnVoidOrErr(sqvm);
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return SQ_ReturnVoidOrErr(sqvm);
 }
 
@@ -264,7 +264,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b6ef0(SQVMBind_t* sqvm)
             return SQ_ReturnVoidOrErr(sqvm);
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return SQ_ReturnVoidOrErr(sqvm);
 }
 
@@ -282,7 +282,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b7380(SQVMBind_t* sqvm)
             goto push_res;
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     pszRes = "";
 push_res:
     sq_pushstring_bind(sqvm, pszRes, -1);
@@ -302,7 +302,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b7420(SQVMBind_t* sqvm)
             return SQ_ReturnVoidOrErr(sqvm);
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return SQ_ReturnVoidOrErr(sqvm);
 }
 
@@ -319,7 +319,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b74a0(SQVMBind_t* sqvm)
             return SQ_ReturnVoidOrErr(sqvm);
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return SQ_ReturnVoidOrErr(sqvm);
 }
 
@@ -337,7 +337,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b7590(SQVMBind_t* sqvm)
             goto push_res;
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     bRes = false;
 push_res:
     ScriptNative::PushBool(sqvm, bRes);
@@ -358,7 +358,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b76c0(SQVMBind_t* sqvm)
             goto push_res;
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     bRes = false;
 push_res:
     ScriptNative::PushBool(sqvm, bRes);
@@ -378,7 +378,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b7890(SQVMBind_t* sqvm)
             return SQ_ReturnVoidOrErr(sqvm);
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return SQ_ReturnVoidOrErr(sqvm);
 }
 
@@ -406,7 +406,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b94f0(SQVMBind_t* sqvm)
             goto push_res;
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     pszRes = nullptr;
 push_res:
     sq_pushstring_bind(sqvm, pszRes, -1);
@@ -427,7 +427,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b9590(SQVMBind_t* sqvm)
             goto push_res;
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     pRes = nullptr;
 push_res:
     sq_pushhudobj_bind(sqvm, pRes);
@@ -448,7 +448,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b9930(SQVMBind_t* sqvm)
             goto push_res;
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     bRes = false;
 push_res:
     ScriptNative::PushBool(sqvm, bRes);
@@ -469,7 +469,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b99c0(SQVMBind_t* sqvm)
             goto push_res;
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     bRes = false;
 push_res:
     ScriptNative::PushBool(sqvm, bRes);
@@ -499,7 +499,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b9ac0(SQVMBind_t* sqvm)
             return SQ_ReturnVoidOrErr(sqvm);
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return SQ_ReturnVoidOrErr(sqvm);
 }
 
@@ -516,7 +516,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b9b40(SQVMBind_t* sqvm)
             return SQ_ReturnVoidOrErr(sqvm);
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return SQ_ReturnVoidOrErr(sqvm);
 }
 
@@ -534,7 +534,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9ba030(SQVMBind_t* sqvm)
             return SQ_ReturnVoidOrErr(sqvm);
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return SQ_ReturnVoidOrErr(sqvm);
 }
 
@@ -552,7 +552,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bbf80(SQVMBind_t* sqvm)
             goto push_res;
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     bRes = false;
 push_res:
     ScriptNative::PushBool(sqvm, bRes);
@@ -573,7 +573,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bc020(SQVMBind_t* sqvm)
             goto push_res;
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     bRes = false;
 push_res:
     ScriptNative::PushBool(sqvm, bRes);
@@ -594,7 +594,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bc1e0(SQVMBind_t* sqvm)
             return SQ_ReturnVoidOrErr(sqvm);
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return SQ_ReturnVoidOrErr(sqvm);
 }
 
@@ -609,7 +609,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bd900(SQVMBind_t* sqvm)
         {
             if (!pElem->m_pAutoText)
             {
-                SQBind_RaiseError(g_szBindDisableAutoTextErr);
+                DevWarning_8ddb70(g_szBindDisableAutoTextErr);
             }
             else
             {
@@ -618,7 +618,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bd900(SQVMBind_t* sqvm)
             return SQ_ReturnVoidOrErr(sqvm);
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return SQ_ReturnVoidOrErr(sqvm);
 }
 
@@ -633,7 +633,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bd990(SQVMBind_t* sqvm)
         {
             if (!pElem->m_pAutoText)
             {
-                SQBind_RaiseError(g_szBindEnableAutoTextErr);
+                DevWarning_8ddb70(g_szBindEnableAutoTextErr);
             }
             else
             {
@@ -642,7 +642,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bd990(SQVMBind_t* sqvm)
             return SQ_ReturnVoidOrErr(sqvm);
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return SQ_ReturnVoidOrErr(sqvm);
 }
 
@@ -670,7 +670,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bde70(SQVMBind_t* sqvm)
             goto push_res;
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     pszRes = "";
 push_res:
     sq_pushstring_bind(sqvm, pszRes, -1);
@@ -691,7 +691,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9be100(SQVMBind_t* sqvm)
             goto push_res;
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     bRes = false;
 push_res:
     ScriptNative::PushBool(sqvm, bRes);
@@ -712,7 +712,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9be1a0(SQVMBind_t* sqvm)
             goto push_res;
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     bRes = false;
 push_res:
     ScriptNative::PushBool(sqvm, bRes);
@@ -732,7 +732,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9be240(SQVMBind_t* sqvm)
             return SQ_ReturnVoidOrErr(sqvm);
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return SQ_ReturnVoidOrErr(sqvm);
 }
 
@@ -749,7 +749,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9be420(SQVMBind_t* sqvm)
             return SQ_ReturnVoidOrErr(sqvm);
         }
     }
-    SQBind_RaiseError("First parameter is not a hud element");
+    DevWarning_8ddb70("First parameter is not a hud element");
     return SQ_ReturnVoidOrErr(sqvm);
 }
 

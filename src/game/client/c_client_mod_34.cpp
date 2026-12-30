@@ -38,6 +38,7 @@ struct Message
     size_t argumentSymbol2;
     int type2;
 };
+struct CBaseModFrame;
 struct AnimatedProperty
 {
     const char* key;
@@ -45,15 +46,12 @@ struct AnimatedProperty
     const char* type;
     const char* initial;
     bool proportional;
-    void (*accessor)();
+    int* (*accessor)(CBaseModFrame*);
 };
 struct Animations;
 extern "C" void RegisterMessage_1402227B0(Messages*, const Message&);
 extern "C" void AddProperty_1404A8040(Animations*, AnimatedProperty*);
 extern "C" void Navigate_1403CC3D8();
-extern "C" void HeaderY_140926BB0();
-extern "C" void HeaderTall_140926BC0();
-extern "C" void TitleXOffset_140926BD0();
 static bool NavigateRegistered_1696E9BC1;
 static bool HeaderYRegistered_1696E9888;
 static bool HeaderTallRegistered_1696E9B7A;
@@ -90,7 +88,12 @@ struct CBaseModFrame
     bool visible;
     int size;
     bool active;
-    byte pad[0x6e8 - 0x6d1];
+    byte pad6d1[3];
+    int headerY;
+    byte pad6d8[4];
+    int headerTall;
+    byte pad6e0[4];
+    int titleXOffset;
     void* controls[4];
     u16 counts[2];
 };
@@ -151,6 +154,30 @@ extern "C" const char* FrameName_140926B90();
 static bool g_MessagesRegistered_1696E9B00;
 static bool g_AnimationsRegistered_1696E9BA0;
 static bool g_VariablesRegistered_1696E97E8;
+}
+
+// @decomp va=0x140926ba0 symbol=Owner_140926BA0 status=cleaned name=CBaseModFrame::GetOwner subsys=client_entities
+extern "C" DECOMP_NOINLINE void* Owner_140926BA0(CBaseModFrame* self)
+{
+    return self->owner;
+}
+
+// @decomp va=0x140926bb0 symbol=HeaderY_140926BB0 status=cleaned name=CBaseModFrame::GetHeaderY subsys=client_entities
+extern "C" DECOMP_NOINLINE int* HeaderY_140926BB0(CBaseModFrame* self)
+{
+    return &self->headerY;
+}
+
+// @decomp va=0x140926bc0 symbol=HeaderTall_140926BC0 status=cleaned name=CBaseModFrame::GetHeaderTall subsys=client_entities
+extern "C" DECOMP_NOINLINE int* HeaderTall_140926BC0(CBaseModFrame* self)
+{
+    return &self->headerTall;
+}
+
+// @decomp va=0x140926bd0 symbol=TitleXOffset_140926BD0 status=cleaned name=CBaseModFrame::GetTitleXOffset subsys=client_entities
+extern "C" DECOMP_NOINLINE int* TitleXOffset_140926BD0(CBaseModFrame* self)
+{
+    return &self->titleXOffset;
 }
 
 // Only the first five arguments carry data. The two unused trailing slots are

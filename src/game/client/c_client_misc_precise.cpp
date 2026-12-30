@@ -3911,3 +3911,50 @@ extern "C" void T16_PanelRefresh_92B7D0(T16_Panel* self)
     T16_PanelRefresh(self);
     T16_PanelRefresh(self);
 }
+
+extern "C" float g_SortWeights_14D46CDF0[];
+
+// @decomp va=0x140730700 symbol=CompareIndicesByWeight status=cleaned name=CompareIndicesByWeight subsys=client_entities
+extern "C" DECOMP_NOINLINE int CompareIndicesByWeight(const u16* a, const u16* b)
+{
+    float x = g_SortWeights_14D46CDF0[*a];
+    float y = g_SortWeights_14D46CDF0[*b];
+    if (x == y)
+        return a < b ? -1 : 1;
+    return x > y ? -1 : 1;
+}
+
+namespace
+{
+struct AudioMeter
+{
+    byte pad[4];
+    float value;
+    float scale;
+    char name[64];
+};
+struct AudioState
+{
+    byte pad[0xc4];
+    int frame;
+    byte padC8[0x42eec - 0xc8];
+    unsigned count;
+    int lastFrame;
+    AudioMeter entries[4];
+};
+
+extern "C" AudioState g_AudioState_1655B9600;
+}
+
+// @decomp va=0x140905a70 symbol=Hud_ReadAudioMeter_140905A70 status=cleaned name=Hud_ReadAudioMeter subsys=client_entities
+extern "C" DECOMP_NOINLINE float Hud_ReadAudioMeter_140905A70(void*, unsigned index)
+{
+    if (index >= g_AudioState_1655B9600.count)
+        return 0.0f;
+    g_AudioState_1655B9600.lastFrame = g_AudioState_1655B9600.frame;
+    AudioMeter& entry = g_AudioState_1655B9600.entries[index];
+    float value = entry.value * entry.scale;
+    if (value < 0.0f)
+        return 0.0f;
+    return value > 1.0f ? 1.0f : value;
+}

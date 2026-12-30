@@ -187,3 +187,44 @@ extern "C" DECOMP_NOINLINE void Weapon_ClearModelFlag_A5C350(u8* self)
     if (model)
         SetModelFlag_140628EB0(model, false);
 }
+
+namespace
+{
+extern "C" void*** g_ClientMode_14D415040;
+extern "C" void** g_Input_1422D0710;
+}
+
+// @decomp va=0x140905ac0 symbol=Hud_QueryClientMode_140905AC0 status=cleaned name=Hud_QueryClientMode subsys=client_entities
+extern "C" DECOMP_NOINLINE bool Hud_QueryClientMode_140905AC0()
+{
+    using Query = bool (*)(void*);
+    return reinterpret_cast<Query>((*g_ClientMode_14D415040)[0x20 / sizeof(void*)])(g_ClientMode_14D415040);
+}
+
+// @decomp va=0x140905f10 symbol=Hud_QueryInput_140905F10 status=cleaned name=Hud_QueryInput subsys=client_entities
+extern "C" DECOMP_NOINLINE bool Hud_QueryInput_140905F10()
+{
+    using Query = bool (*)(void*);
+    return reinterpret_cast<Query>(g_Input_1422D0710[0x250 / sizeof(void*)])(&g_Input_1422D0710);
+}
+
+// @decomp va=0x140905f30 symbol=Hud_EntityValue_140905F30 status=cleaned name=Hud_EntityValue subsys=client_entities
+extern "C" DECOMP_NOINLINE float Hud_EntityValue_140905F30(void* entity)
+{
+    return Field<float>(entity, 0x954);
+}
+
+// @decomp va=0x140905f40 symbol=Hud_PlayerScale_140905F40 status=cleaned name=Hud_PlayerScale subsys=client_entities
+extern "C" DECOMP_NOINLINE float Hud_PlayerScale_140905F40()
+{
+    const volatile Handle& handle = g_handle_14172E9CC;
+    u32 raw = handle.raw;
+    Entity* player = nullptr;
+    if (raw != 0xffffffff)
+    {
+        Entry& slot = g_entries_141F33F58[u16(raw)];
+        if (slot.serial == handle.serial)
+            player = slot.entity;
+    }
+    return player ? Field<float>(player, 0x4030) : 1.0f;
+}

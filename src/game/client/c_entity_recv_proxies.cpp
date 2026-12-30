@@ -199,3 +199,38 @@ extern "C" DECOMP_NOINLINE void Proxy_1406E5870(const void*, void** out, void* d
     *out = data;
     world->secondDirty = true;
 }
+
+namespace
+{
+struct MovieDisplay
+{
+    byte pad[0xa02];
+    bool changed;
+    char filename[128];
+};
+struct MovieProxyData
+{
+    byte pad[0x20];
+    const char* text;
+};
+struct MovieDescriptor;
+extern "C" MovieDescriptor g_MovieDisplayClass_141742058;
+}
+
+// @decomp va=0x14063d4a0 symbol=Proxy_14063D4A0 status=cleaned name=RecvProxy_MovieFilename subsys=client_entities
+extern "C" DECOMP_NOINLINE void Proxy_14063D4A0(const MovieProxyData& data, MovieDisplay* display, void*)
+{
+    const char* source = data.text;
+    // The receive table limits m_szMovieFilename to the size of the destination.
+    if (strcmp(display->filename, source))
+    {
+        strcpy(display->filename, source);
+        display->changed = true;
+    }
+}
+
+// @decomp va=0x14063d490 symbol=MovieDisplay_GetDescriptor status=cleaned name=MovieDisplay_GetDescriptor subsys=client_entities
+extern "C" DECOMP_NOINLINE MovieDescriptor* MovieDisplay_GetDescriptor()
+{
+    return &g_MovieDisplayClass_141742058;
+}

@@ -2,6 +2,69 @@
 // @decomp-remove-flag /GT
 #include "tier0/platform.h"
 
+
+namespace
+{
+struct CommandLine
+{
+    void** methods;
+};
+extern "C" CommandLine g_CommandLine_141F07600;
+extern "C" bool g_Ready_167208B0D;
+extern "C" bool NativeQuery_1408ECD80(const char*, const char*);
+extern "C" int NativeQuery_1408ECF40(const char*, const char*);
+extern "C" float NativeQuery_1408ED100(const char*, const char*, float);
+extern "C" float Graph_RemapVal_140C5BD80(float, float, float, float, float);
+}
+
+// @decomp va=0x1408b3380 symbol=Client_Script_GetGlobalSettingsBool status=cleaned name=Client_Script_GetGlobalSettingsBool subsys=client_entities
+extern "C" DECOMP_NOINLINE bool Client_Script_GetGlobalSettingsBool(const char* settings, const char* field)
+{
+    return NativeQuery_1408ECD80(settings, field);
+}
+
+// @decomp va=0x1408b3390 symbol=Client_Script_GetGlobalSettingsInt status=cleaned name=Client_Script_GetGlobalSettingsInt subsys=client_entities
+extern "C" DECOMP_NOINLINE int Client_Script_GetGlobalSettingsInt(const char* settings, const char* field)
+{
+    return NativeQuery_1408ECF40(settings, field);
+}
+
+// @decomp va=0x1408b33a0 symbol=Client_Script_GetGlobalSettingsFloat status=cleaned name=Client_Script_GetGlobalSettingsFloat subsys=client_entities
+extern "C" DECOMP_NOINLINE float Client_Script_GetGlobalSettingsFloat(const char* settings, const char* field)
+{
+    return NativeQuery_1408ED100(settings, field, 0.0f);
+}
+
+// @decomp va=0x1408cc580 symbol=Client_Script_Graph status=cleaned name=Client_Script_Graph subsys=client_entities
+extern "C" DECOMP_NOINLINE float Client_Script_Graph(float value, float a, float b, float c, float d)
+{
+    return Graph_RemapVal_140C5BD80(value, a, b, c, d);
+}
+
+// @decomp va=0x1408d4ff0 symbol=Client_Dev_CommandLineParmValue status=cleaned name=Client_Dev_CommandLineParmValue subsys=client_entities
+extern "C" DECOMP_NOINLINE const char* Client_Dev_CommandLineParmValue(const char* param)
+{
+    CommandLine* commandLine = g_Ready_167208B0D == 0 ? nullptr : &g_CommandLine_141F07600;
+    using Fn = const char* (*)(CommandLine*, const char*, const char*);
+    return reinterpret_cast<Fn>(commandLine->methods[0x48 / sizeof(void*)])(commandLine, param, "");
+}
+
+// @decomp va=0x1408d5020 symbol=Client_Dev_CommandLineRemoveParm status=cleaned name=Client_Dev_CommandLineRemoveParm subsys=client_entities
+extern "C" DECOMP_NOINLINE void Client_Dev_CommandLineRemoveParm(const char* param)
+{
+    CommandLine* commandLine = g_Ready_167208B0D == 0 ? nullptr : &g_CommandLine_141F07600;
+    using Fn = void (*)(CommandLine*, const char*);
+    return reinterpret_cast<Fn>(commandLine->methods[0x28 / sizeof(void*)])(commandLine, param);
+}
+
+// @decomp va=0x1408d5040 symbol=Client_Dev_CommandLineAddParm status=cleaned name=Client_Dev_CommandLineAddParm subsys=client_entities
+extern "C" DECOMP_NOINLINE void Client_Dev_CommandLineAddParm(const char* param, const char* value)
+{
+    CommandLine* commandLine = g_Ready_167208B0D == 0 ? nullptr : &g_CommandLine_141F07600;
+    using Fn = void (*)(CommandLine*, const char*, const char*);
+    return reinterpret_cast<Fn>(commandLine->methods[0x30 / sizeof(void*)])(commandLine, param, value);
+}
+
 namespace SharedScriptRegistration
 {
 struct ParamVec
@@ -94,6 +157,7 @@ extern "C"
     void SharedScript_bind_1408F3D10(ScriptFuncBinding* b, void* fn);
     void SharedScript_bind_1408F3DB0(ScriptFuncBinding* b, void* fn);
     void SharedScript_bind_1408F4120(ScriptFuncBinding* b, void* fn);
+    void SharedScript_fn_1408CC590();
     void SharedScript_fn_1401B3280();
     void SharedScript_fn_1401F9930();
     void SharedScript_fn_14021DED0();
@@ -107,9 +171,6 @@ extern "C"
     void SharedScript_fn_1408B23E0();
     void SharedScript_fn_1408B25E0();
     void SharedScript_fn_1408B2800();
-    void SharedScript_fn_1408B3380();
-    void SharedScript_fn_1408B3390();
-    void SharedScript_fn_1408B33A0();
     void SharedScript_fn_1408B33B0();
     void SharedScript_fn_1408B3500();
     void SharedScript_fn_1408B3530();
@@ -126,8 +187,6 @@ extern "C"
     void SharedScript_fn_1408B41C0();
     void SharedScript_fn_1408B42D0();
     void SharedScript_fn_1408CC1A0();
-    void SharedScript_fn_1408CC580();
-    void SharedScript_fn_1408CC590();
     void SharedScript_fn_1408CC5F0();
     void SharedScript_fn_1408CC620();
     void SharedScript_fn_1408CC720();
@@ -153,9 +212,6 @@ extern "C"
     void SharedScript_fn_1408D4CF0();
     void SharedScript_fn_1408D4D90();
     void SharedScript_fn_1408D4FC0();
-    void SharedScript_fn_1408D4FF0();
-    void SharedScript_fn_1408D5020();
-    void SharedScript_fn_1408D5040();
     void SharedScript_fn_1408D53C0();
     void SharedScript_fn_1408D5A40();
     void SharedScript_fn_140C617D0();
@@ -514,7 +570,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 1;
-        SharedScript_bind_140699E40(&b, (void*)&SharedScript_fn_1408D4FF0);
+        SharedScript_bind_140699E40(&b, (void*)&Client_Dev_CommandLineParmValue);
         b.m_pAdapter = (void*)&ScriptAdapter_12;
         ScriptVM_RegisterFunction(vm, &b, false);
     }
@@ -530,7 +586,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 1;
-        SharedScript_bind_140698E30(&b, (void*)&SharedScript_fn_1408D5020);
+        SharedScript_bind_140698E30(&b, (void*)&Client_Dev_CommandLineRemoveParm);
         b.m_pAdapter = (void*)&ScriptAdapter_13;
         ScriptVM_RegisterFunction(vm, &b, false);
     }
@@ -546,7 +602,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 1;
-        SharedScript_bind_14069C2C0(&b, (void*)&SharedScript_fn_1408D5040);
+        SharedScript_bind_14069C2C0(&b, (void*)&Client_Dev_CommandLineAddParm);
         b.m_pAdapter = (void*)&ScriptAdapter_14;
         ScriptVM_RegisterFunction(vm, &b, false);
     }
@@ -1058,7 +1114,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        SharedScript_bind_1408F2260(&b, (void*)&SharedScript_fn_1408CC580);
+        SharedScript_bind_1408F2260(&b, (void*)&Client_Script_Graph);
         b.m_pAdapter = (void*)&ScriptAdapter_46;
         ScriptVM_RegisterFunction(vm, &b, false);
     }
@@ -1382,7 +1438,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        SharedScript_bind_1408F3490(&b, (void*)&SharedScript_fn_1408B3380);
+        SharedScript_bind_1408F3490(&b, (void*)&Client_Script_GetGlobalSettingsBool);
         b.m_pAdapter = (void*)&ScriptAdapter_69;
         ScriptVM_RegisterFunction(vm, &b, false);
     }
@@ -1398,7 +1454,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        SharedScript_bind_1408F3530(&b, (void*)&SharedScript_fn_1408B3390);
+        SharedScript_bind_1408F3530(&b, (void*)&Client_Script_GetGlobalSettingsInt);
         b.m_pAdapter = (void*)&ScriptAdapter_70;
         ScriptVM_RegisterFunction(vm, &b, false);
     }
@@ -1414,7 +1470,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        SharedScript_bind_1408F35D0(&b, (void*)&SharedScript_fn_1408B33A0);
+        SharedScript_bind_1408F35D0(&b, (void*)&Client_Script_GetGlobalSettingsFloat);
         b.m_pAdapter = (void*)&ScriptAdapter_71;
         ScriptVM_RegisterFunction(vm, &b, false);
     }

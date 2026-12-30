@@ -307,7 +307,7 @@ def is_empty_or_trivial_stub(code: bytes) -> bool:
 
 
 def confirmed_operand_sites(pe, image_base, path):
-    """Exclude E8 bytes proven to lie inside instructions at both ends of a false edge."""
+    """Exclude embedded E8 bytes whose apparent targets lie inside a known leaf."""
     import capstone
 
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
@@ -315,13 +315,22 @@ def confirmed_operand_sites(pe, image_base, path):
     for line in path.read_text(encoding="ascii").splitlines():
         if not line or line.startswith("#"):
             continue
-        source, site, start, interior, end = (int(v, 16) for v in line.split())
+        fields = line.split()
+        source, site, start, interior, end = (int(v, 16) for v in fields[:5])
+        if fields[5:] not in ([], ["fallthrough"]):
+            raise ValueError(f"Invalid operand evidence {line}")
         raw = pe.get_data(site - image_base, 5)
         if raw != b"\xe8" + struct.pack("<i", interior - site - 5):
             raise ValueError(f"Stale operand evidence at {site:#x}")
         for first, pos, stop in ((source, site, site + 15), (start, interior, end)):
             data = pe.get_data(first - image_base, stop - first)
             ins = list(decoder.disasm_lite(data, first))
+            if pos == interior and fields[5:]:
+                # A conditional branch skips the apparent entry and lands on the return.
+                if any(ip + size == pos and mnemonic in ("je", "jne") and operand == hex(end - 1)
+                       for ip, size, mnemonic, operand in ins) and ins[-1][2] == "ret":
+                    continue
+                raise ValueError(f"Expected conditional fallthrough at {pos:#x}")
             if not any(ip < pos < ip + size for ip, size, _, _ in ins):
                 raise ValueError(f"Expected instruction interior at {pos:#x}")
         if ins[-1][0] + ins[-1][1] != end or ins[-1][2] not in ("ret", "jmp"):
@@ -351,13 +360,21 @@ def confirmed_leaf_entries(pe, image_base, path):
                          and code[2] & 0xc7 == 5 and site + 7 + struct.unpack_from("<i", code, 3)[0] == target)
             else:
                 raise ValueError(f"Unknown leaf reference kind {kind}")
-            if boundary == "jmp":
+            if boundary == "vcall":
+                code = pe.get_data(target - image_base - 7, 7)
+                preceded = len(code) == 7 and code[:3] == b"\x48\xff\xa0"
+            elif boundary == "jmp":
                 code = pe.get_data(target - image_base - 5, 5)
                 preceded = len(code) == 5 and code[0] == 0xe9
+            elif boundary == "thunk":
+                code = pe.get_data(target - image_base, 9)
+                preceded = (pe.get_data(target - image_base - 3, 3) == b"\xcc" * 3
+                            and code[:5] == b"\x48\x8b\x01\xff\xa0")
             else:
                 previous = {"ret": b"\xc3", "": b"\xcc"}[boundary]
                 preceded = pe.get_data(target - image_base - 1, 1) == previous
-            if not valid or target & 15 or not preceded:
+            alignment = 4 if boundary == "thunk" else 16
+            if not valid or target % alignment or not preceded:
                 raise ValueError(f"Invalid leaf evidence {line.strip()}")
             starts.add(target - image_base)
     return starts

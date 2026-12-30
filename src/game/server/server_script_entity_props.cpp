@@ -46,8 +46,10 @@ extern "C" void SQScript_ReportError_SEP(void* handler, SQVM_SEP* vm);
 extern "C" void sq_pushbool_SEP(SQVM_SEP* vm, u32 val);
 extern "C" void sq_pushentity_SEP(SQVM_SEP* vm, void* ent);
 extern "C" void sq_pushstring_SEP(SQVM_SEP* vm, const char* s, s32 len);
-extern "C" void sq_pushvector_SEP(SQVM_SEP* vm, const Vector* v);
-extern "C" void SQEnt_OnFloatPropChanged_SEP(void* ent);
+extern "C" void sq_pushvector_141061D30(SQVM_SEP* vm, const Vector* v);
+extern "C" void sq_pushvector_140C47320(SQVM_SEP* vm, const Vector* v);
+extern "C" void SQEnt_OnFloatPropChanged_140DDA000(void* ent);
+extern "C" void AdvanceViewConeParity_140DD4B30(void* ent);
 
 static FORCEINLINE s32 SQCheckError_SEP(SQVM_SEP* vm, s32 retCount)
 {
@@ -584,7 +586,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140d1bc50(SQVM_SEP* vm)
     u8* ent;
     if (!sq_getentity_SEP(vm, (void**)&ent))
         return -1;
-    sq_pushvector_SEP(vm, (const Vector*)(ent + 0x3cc));
+    sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x3cc));
     return SQCheckError_SEP(vm, 1);
 }
 
@@ -594,7 +596,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140d1bd10(SQVM_SEP* vm)
     u8* ent;
     if (!sq_getentity_SEP(vm, (void**)&ent))
         return -1;
-    sq_pushvector_SEP(vm, (const Vector*)(ent + 0x468));
+    sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x468));
     return SQCheckError_SEP(vm, 1);
 }
 
@@ -604,7 +606,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140d1c4c0(SQVM_SEP* vm)
     u8* ent;
     if (!sq_getentity_SEP(vm, (void**)&ent))
         return -1;
-    sq_pushvector_SEP(vm, (const Vector*)(ent + 0x554));
+    sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x554));
     return SQCheckError_SEP(vm, 1);
 }
 
@@ -614,7 +616,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e5c7d0(SQVM_SEP* vm)
     u8* ent;
     if (!sq_getentity_SEP(vm, (void**)&ent))
         return -1;
-    sq_pushvector_SEP(vm, (const Vector*)(ent + 0x5f08));
+    sq_pushvector_140C47320(vm, (const Vector*)(ent + 0x5f08));
     return SQCheckError_SEP(vm, 1);
 }
 
@@ -624,7 +626,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e6de80(SQVM_SEP* vm)
     u8* ent;
     if (!sq_getentity_SEP(vm, (void**)&ent))
         return -1;
-    sq_pushvector_SEP(vm, (const Vector*)(ent + 0x6620));
+    sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x6620));
     return SQCheckError_SEP(vm, 1);
 }
 
@@ -634,7 +636,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e6dee0(SQVM_SEP* vm)
     u8* ent;
     if (!sq_getentity_SEP(vm, (void**)&ent))
         return -1;
-    sq_pushvector_SEP(vm, (const Vector*)(ent + 0x6614));
+    sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x6614));
     return SQCheckError_SEP(vm, 1);
 }
 
@@ -644,7 +646,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e6df40(SQVM_SEP* vm)
     u8* ent;
     if (!sq_getentity_SEP(vm, (void**)&ent))
         return -1;
-    sq_pushvector_SEP(vm, (const Vector*)(ent + 0x6608));
+    sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x6608));
     return SQCheckError_SEP(vm, 1);
 }
 
@@ -654,7 +656,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e6dfa0(SQVM_SEP* vm)
     u8* ent;
     if (!sq_getentity_SEP(vm, (void**)&ent))
         return -1;
-    sq_pushvector_SEP(vm, (const Vector*)(ent + 0x65fc));
+    sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x65fc));
     return SQCheckError_SEP(vm, 1);
 }
 
@@ -664,7 +666,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_vec_get_0x140e7a570(SQVM_SEP* vm)
     u8* ent;
     if (!sq_getentity_SEP(vm, (void**)&ent))
         return -1;
-    sq_pushvector_SEP(vm, (const Vector*)(ent + 0x6548));
+    sq_pushvector_141061D30(vm, (const Vector*)(ent + 0x6548));
     return SQCheckError_SEP(vm, 1);
 }
 
@@ -747,7 +749,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e6bd00(SQVM_SEP
     f32 val = SQGetFloat_SEP(&vm->m_pStackBase[1]);
     u8* p = ent;
     *(f32*)(p + 0x7228) = val;
-    SQEnt_OnFloatPropChanged_SEP(p);
+    SQEnt_OnFloatPropChanged_140DDA000(p);
     return SQCheckError_SEP(vm, 0);
 }
 
@@ -760,7 +762,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e78430(SQVM_SEP
     f32 val = SQGetFloat_SEP(&vm->m_pStackBase[1]);
     u8* p = ent;
     *(f32*)(p + 0x6d70) = val;
-    SQEnt_OnFloatPropChanged_SEP(p);
+    AdvanceViewConeParity_140DD4B30(p);
     return SQCheckError_SEP(vm, 0);
 }
 
@@ -773,7 +775,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e784b0(SQVM_SEP
     f32 val = SQGetFloat_SEP(&vm->m_pStackBase[1]);
     u8* p = ent;
     *(f32*)(p + 0x6d64) = val;
-    SQEnt_OnFloatPropChanged_SEP(p);
+    AdvanceViewConeParity_140DD4B30(p);
     return SQCheckError_SEP(vm, 0);
 }
 
@@ -786,7 +788,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e78530(SQVM_SEP
     f32 val = SQGetFloat_SEP(&vm->m_pStackBase[1]);
     u8* p = ent;
     *(f32*)(p + 0x6d74) = val;
-    SQEnt_OnFloatPropChanged_SEP(p);
+    AdvanceViewConeParity_140DD4B30(p);
     return SQCheckError_SEP(vm, 0);
 }
 
@@ -799,7 +801,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerProp_flt_set_notify_0x140e785b0(SQVM_SEP
     f32 val = SQGetFloat_SEP(&vm->m_pStackBase[1]);
     u8* p = ent;
     *(f32*)(p + 0x6d68) = val;
-    SQEnt_OnFloatPropChanged_SEP(p);
+    AdvanceViewConeParity_140DD4B30(p);
     return SQCheckError_SEP(vm, 0);
 }
 

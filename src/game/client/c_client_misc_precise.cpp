@@ -3017,7 +3017,8 @@ extern "C" u8 T13_3684F0(s32 a, s32 b);
 extern "C" void T13_948BB0(void* ctrl, const char* s);
 extern "C" void T13_9AD2F0(void* obj);
 extern "C" const char* T13_7DC230(void* self);
-extern "C" void T13_Warning(const char* fmt, ...);
+extern "C" void DevWarning_8ddb70(const char* fmt, ...);
+extern "C" void DevMsg_8ddc70(const char* fmt, ...);
 extern "C" void T13_7D91B0(void* self);
 extern "C" __declspec(dllimport) u32 T13_GetCurrentThreadId();
 extern "C" bool T13_7832D0(s32 id);
@@ -3078,12 +3079,6 @@ static inline void* T13_GetCtx()
     return ctx;
 }
 
-static inline void T13_WarnMaybe(T13_VM* v, const char* msg)
-{
-    (void)v;
-    T13_Warning(msg);
-}
-
 static inline s32 T13_SQRet(T13_VM* v, s32 ok)
 {
     T13_Shared* sh = v->m_pShared;
@@ -3105,7 +3100,7 @@ extern "C" DECOMP_NOINLINE void* T13_7D9330(u8* self)
     {
         s32 idx = *(s32*)(self + 0x38);
         const char* name = (*(NameFn*)(*(u8**)self + 0x450))(self);
-        T13_Warning("Ent %i (%s - %s) on the client has no script handle (projectile entity), but something is trying to find it!", idx, T13_7DC230(self), name);
+        DevMsg_8ddc70("Ent %i (%s - %s) on the client has no script handle (projectile entity), but something is trying to find it!", idx, T13_7DC230(self), name);
         return nullptr;
     }
     void* inst = *(void**)(self + 0x80);
@@ -3116,7 +3111,7 @@ extern "C" DECOMP_NOINLINE void* T13_7D9330(u8* self)
         if (!inst)
         {
             const char* name = (*(NameFn*)(*(u8**)self + 0x450))(self);
-            T13_Warning("Failed to CreateScriptInstance for %s:%s.  Check log for script errors in the class's constructor.\n", T13_7DC230(self), name);
+            DevMsg_8ddc70("Failed to CreateScriptInstance for %s:%s.  Check log for script errors in the class's constructor.\n", T13_7DC230(self), name);
             return *(void**)(self + 0x80);
         }
     }
@@ -3130,14 +3125,14 @@ extern "C" DECOMP_NOINLINE const char** T13_8B3A50(const char** out, const char*
     s32 idx = T13_9C6CE0(setting);
     if (idx < 0)
     {
-        T13_Warning("Invalid setting '%s'", setting);
+        DevWarning_8ddb70("Invalid setting '%s'", setting);
         *out = g_szT13_Empty;
         return out;
     }
     void* kv = *(void**)(g_pT13_AiSettings + (s64)idx * 0x1ac8 + 0x1ac0);
     if (!kv)
     {
-        T13_Warning("AI setting not loaded for '%s'", setting);
+        DevWarning_8ddb70("AI setting not loaded for '%s'", setting);
         *out = g_szT13_Empty;
         return out;
     }
@@ -3149,7 +3144,7 @@ extern "C" DECOMP_NOINLINE const char** T13_8B3A50(const char** out, const char*
     }
     if (entry->dataType != 1)
     {
-        T13_Warning("AI settings value not valid asset for key %s for '%s'", key, setting);
+        DevWarning_8ddb70("AI settings value not valid asset for key %s for '%s'", key, setting);
         *out = g_szT13_Empty;
         return out;
     }
@@ -3170,7 +3165,7 @@ extern "C" DECOMP_NOINLINE const char** T13_7BEA50(u8* self, const char** out, c
     if (!kv)
     {
         s32 idx = *(s32*)(self + 0x38);
-        T13_Warning("AI setting not set for '%s' %d", T13_7DC230(self), idx);
+        DevWarning_8ddb70("AI setting not set for '%s' %d", T13_7DC230(self), idx);
         *out = g_szT13_Empty;
         return out;
     }
@@ -3183,7 +3178,7 @@ extern "C" DECOMP_NOINLINE const char** T13_7BEA50(u8* self, const char** out, c
     if (entry->dataType != 1)
     {
         s32 idx = *(s32*)(self + 0x38);
-        T13_Warning("AI settings value not valid asset for key %s for '%s' %d", key, T13_7DC230(self), idx);
+        DevWarning_8ddb70("AI settings value not valid asset for key %s for '%s' %d", key, T13_7DC230(self), idx);
         *out = g_szT13_Empty;
         return out;
     }
@@ -3200,17 +3195,17 @@ extern "C" DECOMP_NOINLINE void T13_8710D0(u8* self, u8* target)
     typedef bool (__fastcall* Fn)(void*);
     if (!*(s32*)(self + 0x4098))
     {
-        T13_Warning("Player (%s) not currently skydiving", T13_7DC230(self));
+        DevWarning_8ddb70("Player (%s) not currently skydiving", T13_7DC230(self));
         return;
     }
     if (!target)
     {
-        T13_Warning("No entity given to follow");
+        DevWarning_8ddb70("No entity given to follow");
         return;
     }
     if (!(*(Fn*)(*(u8**)target + 0x4b8))(target))
     {
-        T13_Warning("Given entity to follow is not a player (%s)", T13_7DC230(target));
+        DevWarning_8ddb70("Given entity to follow is not a player (%s)", T13_7DC230(target));
         return;
     }
     T13_61AE90(self, target, 0, 0);

@@ -215,8 +215,12 @@ extern "C" void SQNetData_SetFloat1_SSC2(void* obj, const char* key, s32 idx, f3
 extern "C" void SQNetData_SetInt1_SSC2(void* obj, const char* key, s32 idx, s32 a);
 
 extern "C" void SQEnt_IntVec_SSC2(void* ent, s32 a, const Vector* v);
-extern "C" void SQEnt_BoolMask_SSC2(void* ent, bool b, u32 mask);
-extern "C" void SQEnt_Int1_SSC2(void* ent, s32 a);
+extern "C" void SetEntityNetworkFlag_140E460D0(void* ent, bool b, u32 mask);
+extern "C" void NetVar_SetFlagBit48_140D12080(void* ent, bool b, u32 mask);
+extern "C" void SQEnt_Int1_140B62290(void* ent, s32 a);
+extern "C" void SQEnt_Int1_140B59DB0(void* ent, s32 a);
+extern "C" void SetCollisionFlags_140B72A90(void* ent, s32 a);
+extern "C" void SetCollisionType_140B72690(void* ent, s32 a);
 extern "C" void SQEnt_Int1B_SSC2(void* ent, s32 a);
 extern "C" void SQEnt_Int2_SSC2(void* ent, s32 a, s32 b);
 extern "C" void SQEnt_Void_SSC2(void* ent);
@@ -224,7 +228,8 @@ extern "C" void SQEnt_Int2Vec_SSC2(void* ent, s32 a, s32 b, const Vector* v);
 extern "C" void SQEnt_Call7_SSC2(void* ent, s32 a, s32 b, bool c, s32 d, f32 e, s32 f, bool g);
 extern "C" void SQEnt_SetNextThink_SSC2(void* ent, f32 t, void* ctx);
 extern "C" void SQEnt_Vec2_SSC2(void* ent, const Vector* a, const Vector* b);
-extern "C" void SQEnt_VecPtr_SSC2(void* ent, const Vector* v);
+extern "C" void SQEnt_VecPtr_140D026B0(void* ent, const Vector* v);
+extern "C" void SQEnt_VecPtr_140D018F0(void* ent, const Vector* v);
 extern "C" void SQEnt_TimeIntVecIntBool_SSC2(void* ent, f32 t, s32 a, const Vector* v, s32 b, bool c);
 extern "C" void SQEnt_StrVec2Float_SSC2(void* ent, const char* s, const Vector* v1, const Vector* v2, f32 f);
 extern "C" void SQEnt_IntFloat2_SSC2(void* ent, s32 a, f32 b, f32 c);
@@ -520,7 +525,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntBoolMask_0x140d12920(SQVM_SSC2* vm)
     void* ent;
     if (!sq_getentity_SSC2(vm, &ent))
         return -1;
-    SQEnt_BoolMask_SSC2(ent, vm->m_pStackBase[1].m_nInt != 0, 0x1000000u);
+    SetEntityNetworkFlag_140E460D0(ent, vm->m_pStackBase[1].m_nInt != 0, 0x1000000u);
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -530,7 +535,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntIntZero_0x140d13030(SQVM_SSC2* vm)
     void* ent;
     if (!sq_getentity_SSC2(vm, &ent))
         return -1;
-    SQEnt_Int1_SSC2(ent, 0);
+    SQEnt_Int1_140B62290(ent, 0);
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -557,7 +562,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntIntConst_0x140d13600(SQVM_SSC2* vm)
     void* ent;
     if (!sq_getentity_SSC2(vm, &ent))
         return -1;
-    SQEnt_Int1_SSC2(ent, 0x4000);
+    SQEnt_Int1_140B59DB0(ent, 0x4000);
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -567,7 +572,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntIntConst_0x140d194a0(SQVM_SSC2* vm)
     void* ent;
     if (!sq_getentity_SSC2(vm, &ent))
         return -1;
-    SQEnt_Int1_SSC2(ent, 0x2000);
+    SQEnt_Int1_140B59DB0(ent, 0x2000);
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -577,7 +582,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntIntConst_0x140d19500(SQVM_SSC2* vm)
     void* ent;
     if (!sq_getentity_SSC2(vm, &ent))
         return -1;
-    SQEnt_Int1_SSC2(ent, 0x1000);
+    SQEnt_Int1_140B59DB0(ent, 0x1000);
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -618,7 +623,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntCollBitOr_0x140d13ea0(SQVM_SSC2* vm)
     if (!sq_getentity_SSC2(vm, (void**)&ent))
         return -1;
     u8* coll = ent + 0x328;
-    SQEnt_Int1_SSC2(coll, *(u32*)(coll + 0x28) | (1u << 0x11));
+    SetCollisionFlags_140B72A90(coll, *(u32*)(coll + 0x28) | (1u << 0x11));
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -629,7 +634,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntCollBitClear_0x140d1f500(SQVM_SSC2* vm)
     if (!sq_getentity_SSC2(vm, (void**)&ent))
         return -1;
     u8* coll = ent + 0x328;
-    SQEnt_Int1_SSC2(coll, *(u32*)(coll + 0x28) & ~(1u << 0x12));
+    SetCollisionFlags_140B72A90(coll, *(u32*)(coll + 0x28) & ~(1u << 0x12));
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -640,7 +645,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntCollBitOr_0x140d1f560(SQVM_SSC2* vm)
     if (!sq_getentity_SSC2(vm, (void**)&ent))
         return -1;
     u8* coll = ent + 0x328;
-    SQEnt_Int1_SSC2(coll, *(u32*)(coll + 0x28) | (1u << 0x12));
+    SetCollisionFlags_140B72A90(coll, *(u32*)(coll + 0x28) | (1u << 0x12));
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -651,7 +656,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntCollBitOr_0x140e65e80(SQVM_SSC2* vm)
     if (!sq_getentity_SSC2(vm, (void**)&ent))
         return -1;
     u8* coll = ent + 0x328;
-    SQEnt_Int1_SSC2(coll, *(u32*)(coll + 0x28) | (1u << 0x14));
+    SetCollisionFlags_140B72A90(coll, *(u32*)(coll + 0x28) | (1u << 0x14));
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -692,7 +697,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntSubBoolConst_0x140d16d50(SQVM_SSC2* vm)
     u8* ent;
     if (!sq_getentity_SSC2(vm, (void**)&ent))
         return -1;
-    SQEnt_BoolMask_SSC2(ent + 0xaa8, vm->m_pStackBase[1].m_nInt != 0, 2);
+    NetVar_SetFlagBit48_140D12080(ent + 0xaa8, vm->m_pStackBase[1].m_nInt != 0, 2);
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -702,7 +707,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntSubBoolConst_0x140d16dc0(SQVM_SSC2* vm)
     u8* ent;
     if (!sq_getentity_SSC2(vm, (void**)&ent))
         return -1;
-    SQEnt_BoolMask_SSC2(ent + 0xaa8, vm->m_pStackBase[1].m_nInt != 0, 1);
+    NetVar_SetFlagBit48_140D12080(ent + 0xaa8, vm->m_pStackBase[1].m_nInt != 0, 1);
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -712,7 +717,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntSubBoolConst_0x140d16e30(SQVM_SSC2* vm)
     u8* ent;
     if (!sq_getentity_SSC2(vm, (void**)&ent))
         return -1;
-    SQEnt_BoolMask_SSC2(ent + 0xaa8, vm->m_pStackBase[1].m_nInt != 0, 0);
+    NetVar_SetFlagBit48_140D12080(ent + 0xaa8, vm->m_pStackBase[1].m_nInt != 0, 0);
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -736,7 +741,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntSetSolidBounds_0x140d18a30(SQVM_SSC2* vm)
         return -1;
     u8* ent = (u8*)rawEnt;
     SQObject_SSC2* base = vm->m_pStackBase;
-    SQEnt_Int1_SSC2(ent + 0x328, 2);
+    SetCollisionType_140B72690(ent + 0x328, 2);
     SQEnt_Vec2_SSC2(ent + 0x328, &base[1].m_vecVal, &base[2].m_vecVal);
     return SQCheckError_SSC2(vm, 0);
 }
@@ -767,7 +772,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntCollSet8000_0x140d19440(SQVM_SSC2* vm)
     u8* ent;
     if (!sq_getentity_SSC2(vm, (void**)&ent))
         return -1;
-    SQEnt_Int1_SSC2(ent + 0x328, 0x8000);
+    SetCollisionFlags_140B72A90(ent + 0x328, 0x8000);
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -796,7 +801,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntFloat3Vec_0x140d1bad0(SQVM_SSC2* vm)
     v.x = x;
     v.y = y;
     v.z = z;
-    SQEnt_VecPtr_SSC2(ent, &v);
+    SQEnt_VecPtr_140D026B0(ent, &v);
     return SQCheckError_SSC2(vm, 0);
 }
 
@@ -1067,6 +1072,6 @@ extern "C" DECOMP_NOINLINE s32 SQ_EntSnapYawOnly_0x140e7a460(SQVM_SSC2* vm)
     SQEnt_GetVecPair_SSC2(ent, &ang, ent + 0x5e60);
     ang.x = 0.0f;
     ang.z = 0.0f;
-    SQEnt_VecPtr_SSC2(ent, &ang);
+    SQEnt_VecPtr_140D018F0(ent, &ang);
     return SQCheckError_SSC2(vm, 0);
 }

@@ -2,42 +2,10 @@
 // Server AI task selection, schedule queries, condition checks, and script bindings
 #include "tier0/platform.h"
 #include "mathlib/vector.h"
+#include "vscript/script_instance.h"
 #include <intrin.h>
 
-struct SQString_AT
-{
-    u8 m_Pad00[0x40];
-    char m_szText[1];            // +0x40
-};
-
-struct SQObject_AT
-{
-    u32 m_nType;                 // +0x00
-    f32 m_flVecX;                // +0x04
-    union
-    {
-        s32 m_nInt;
-        f32 m_flFloat;
-        SQString_AT* m_pString;
-        void* m_pPtr;
-    };                           // +0x08
-};
-static_assert(sizeof(SQObject_AT) == 0x10, "SQObject_AT size");
-
-struct SQSharedState_AT
-{
-    u8 m_Pad00[0x4428];
-    void* m_pErrHandler;         // +0x4428
-    u8 m_Pad4430[8];
-    s32 m_bHasError;             // +0x4438
-};
-
-struct SQVM_AT
-{
-    u8 m_Pad00[0x58];
-    SQObject_AT* m_pStackBase;   // +0x58
-    SQSharedState_AT* m_pShared; // +0x60
-};
+using namespace ScriptBinding;
 
 struct CAI_BehaviorItemVTable_AT
 {
@@ -94,39 +62,42 @@ extern "C"
     extern void AI_OperatorDelete_AT(void* pMem, u64 nSize);
     extern void AI_BaseThink_AT(void* pThis);
 
-    extern u8 sq_getentity_AT(SQVM_AT* vm, void** ppEnt);
-    extern void SQ_ReportError_AT(void* pHandler, SQVM_AT* vm);
-    extern void sq_pushstring_AT(SQVM_AT* vm, const char* pszStr, s32 nLen);
-    extern void sq_pushasset_AT(SQVM_AT* vm, const char* pszStr, s32 nLen);
-    extern void sq_pushbool_AT(SQVM_AT* vm, bool bVal);
+    extern void SQ_PushString(VM* vm, const char* pszStr, s32 nLen);
+    extern void SQ_PushAsset_141061B50(VM* vm, const char* pszStr, s32 nLen);
 
-    extern const char* AI_QueryStr_AT(void* pEnt);
+    extern const char* CAI_GetSettingsBlock17CC(void* entity);
+    extern const char* CAI_GetSettingsBlock177C(void* entity);
+    extern const char* CAI_GetSettingsBlock172C(void* entity);
+    extern const char* CAI_GetSettingsBlock16DC(void* entity);
+    extern const char* CAI_GetSettingsBlock168C(void* entity);
+    extern const char* CAI_GetSettingsBlock760(void* entity);
+    extern const char* CAI_GetSettingsBlock710(void* entity);
+    extern const char* GetCurrentScheduleName(void* entity);
+    extern const char* GetIdealScheduleName(void* entity);
+    extern const char* CAI_GetIdealNPCStateName(void* entity);
+    extern const char* CAI_GetNPCStateName(void* entity);
+    extern const char* GetDangerWeapon_140EBCE00(void* entity);
+    extern const char* AI_GetTeamString_EB65F0(void* entity);
+    extern const char* CAI_GetSettingsString10E0(void* entity);
+    extern const char* CAI_GetSettingsString10DC(void* entity);
+    extern const char* CWeapon_GetInfoEntry(void* entity);
     extern const char* AI_LookupByWord_AT(s32 nId);
     extern const char** AI_QueryAssetByStr_AT(void* pEnt, const char** ppOut, const char* pszKey);
     extern const char** AI_QueryAsset0_AT(void* pEnt, const char** ppOut);
     extern void AI_MethodStrBoolFloat_AT(void* pEnt, const char* pszStr, bool bVal, f32 flVal);
-    extern void AI_MethodOptObj_AT(void* pEnt, const SQObject_AT* pObj);
+    extern void AI_MethodOptObj_AT(void* pEnt, const Value* pObj);
     extern bool AI_MethodVecFltIntFltFltBool_AT(void* pEnt, const f32* pVec, f32 a, s32 b, f32 c, f32 d, bool e);
     extern bool AI_MethodIntFltFltBool_AT(void* pEnt, s32 a, f32 b, f32 c, bool d);
 }
 
-static FORCEINLINE s32 SQ_CheckErr_AT(SQVM_AT* vm, s32 nRet)
+static FORCEINLINE f32 SQ_ArgToFloat_AT(const Value* pArg)
 {
-    SQSharedState_AT* pShared = vm->m_pShared;
-    if (pShared->m_bHasError == 0)
-        return nRet;
-    SQ_ReportError_AT(pShared->m_pErrHandler, vm);
-    return -1;
+    return (pArg->type == 0x5000004u) ? pArg->number : (f32)pArg->integer;
 }
 
-static FORCEINLINE f32 SQ_ArgToFloat_AT(const SQObject_AT* pArg)
+static FORCEINLINE s32 SQ_ArgToInt_AT(const Value* pArg)
 {
-    return (pArg->m_nType == 0x5000004u) ? pArg->m_flFloat : (f32)pArg->m_nInt;
-}
-
-static FORCEINLINE s32 SQ_ArgToInt_AT(const SQObject_AT* pArg)
-{
-    return (pArg->m_nType == 0x5000002u) ? pArg->m_nInt : (s32)pArg->m_flFloat;
+    return (pArg->type == 0x5000002u) ? pArg->integer : (s32)pArg->number;
 }
 
 // ============================================================================
@@ -215,154 +186,204 @@ extern "C" DECOMP_NOINLINE void CAI_ThinkAllBehaviors_AT(u8* pThis)
 // AI Squirrel script getter & command bindings
 // ============================================================================
 
-#define DEFINE_SQBIND_AI_STR0(sym) \
-extern "C" DECOMP_NOINLINE s32 sym(SQVM_AT* vm) \
-{ \
-    void* pEnt; \
-    if (!sq_getentity_AT(vm, &pEnt)) \
-        return -1; \
-    sq_pushstring_AT(vm, AI_QueryStr_AT(pEnt), -1); \
-    return SQ_CheckErr_AT(vm, 1); \
+template<class Getter>
+static FORCEINLINE int PushSetting(VM* vm, Getter get)
+{
+    void* entity;
+    if (!SQ_GetReceiver_1410586E0(vm, &entity))
+        return -1;
+    SQ_PushString(vm, get(entity), -1);
+    return Finish(vm, 1);
 }
 
 // @decomp va=0x140f39460 symbol=SQBind_AI_Str0_f39460 status=cleaned name=SQBind_AI_Str0_f39460 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f39460)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f39460(VM* vm)
+{
+    return PushSetting(vm, CAI_GetSettingsBlock17CC);
+}
 
 // @decomp va=0x140f394f0 symbol=SQBind_AI_Str0_f394f0 status=cleaned name=SQBind_AI_Str0_f394f0 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f394f0)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f394f0(VM* vm)
+{
+    return PushSetting(vm, CAI_GetSettingsBlock177C);
+}
 
 // @decomp va=0x140f39580 symbol=SQBind_AI_Str0_f39580 status=cleaned name=SQBind_AI_Str0_f39580 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f39580)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f39580(VM* vm)
+{
+    return PushSetting(vm, CAI_GetSettingsBlock172C);
+}
 
 // @decomp va=0x140f39610 symbol=SQBind_AI_Str0_f39610 status=cleaned name=SQBind_AI_Str0_f39610 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f39610)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f39610(VM* vm)
+{
+    return PushSetting(vm, CAI_GetSettingsBlock16DC);
+}
 
 // @decomp va=0x140f396a0 symbol=SQBind_AI_Str0_f396a0 status=cleaned name=SQBind_AI_Str0_f396a0 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f396a0)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f396a0(VM* vm)
+{
+    return PushSetting(vm, CAI_GetSettingsBlock168C);
+}
 
 // @decomp va=0x140f39730 symbol=SQBind_AI_Str0_f39730 status=cleaned name=SQBind_AI_Str0_f39730 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f39730)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f39730(VM* vm)
+{
+    return PushSetting(vm, CAI_GetSettingsBlock760);
+}
 
 // @decomp va=0x140f397c0 symbol=SQBind_AI_Str0_f397c0 status=cleaned name=SQBind_AI_Str0_f397c0 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f397c0)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f397c0(VM* vm)
+{
+    return PushSetting(vm, CAI_GetSettingsBlock710);
+}
 
 // @decomp va=0x140f3a860 symbol=SQBind_AI_Str0_f3a860 status=cleaned name=SQBind_AI_Str0_f3a860 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3a860)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f3a860(VM* vm)
+{
+    return PushSetting(vm, GetCurrentScheduleName);
+}
 
 // @decomp va=0x140f3a8f0 symbol=SQBind_AI_Str0_f3a8f0 status=cleaned name=SQBind_AI_Str0_f3a8f0 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3a8f0)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f3a8f0(VM* vm)
+{
+    return PushSetting(vm, GetIdealScheduleName);
+}
 
 // @decomp va=0x140f3b370 symbol=SQBind_AI_Str0_f3b370 status=cleaned name=SQBind_AI_Str0_f3b370 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3b370)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f3b370(VM* vm)
+{
+    return PushSetting(vm, CAI_GetIdealNPCStateName);
+}
 
 // @decomp va=0x140f3b400 symbol=SQBind_AI_Str0_f3b400 status=cleaned name=SQBind_AI_Str0_f3b400 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3b400)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f3b400(VM* vm)
+{
+    return PushSetting(vm, CAI_GetNPCStateName);
+}
 
 // @decomp va=0x140f3c830 symbol=SQBind_AI_Str0_f3c830 status=cleaned name=SQBind_AI_Str0_f3c830 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3c830)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f3c830(VM* vm)
+{
+    return PushSetting(vm, GetDangerWeapon_140EBCE00);
+}
 
 // @decomp va=0x140f3d620 symbol=SQBind_AI_Str0_f3d620 status=cleaned name=SQBind_AI_Str0_f3d620 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3d620)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f3d620(VM* vm)
+{
+    return PushSetting(vm, AI_GetTeamString_EB65F0);
+}
 
 // @decomp va=0x140f3d800 symbol=SQBind_AI_Str0_f3d800 status=cleaned name=SQBind_AI_Str0_f3d800 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3d800)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f3d800(VM* vm)
+{
+    return PushSetting(vm, CAI_GetSettingsString10E0);
+}
 
 // @decomp va=0x140f3d890 symbol=SQBind_AI_Str0_f3d890 status=cleaned name=SQBind_AI_Str0_f3d890 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3d890)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f3d890(VM* vm)
+{
+    return PushSetting(vm, CAI_GetSettingsString10DC);
+}
 
 // @decomp va=0x140f3db50 symbol=SQBind_AI_Str0_f3db50 status=cleaned name=SQBind_AI_Str0_f3db50 subsys=ai_and_nav
-DEFINE_SQBIND_AI_STR0(SQBind_AI_Str0_f3db50)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_Str0_f3db50(VM* vm)
+{
+    return PushSetting(vm, CWeapon_GetInfoEntry);
+}
 
 // @decomp va=0x140f383e0 symbol=SQBind_AI_GetWordStrB24_AT status=cleaned name=SQBind_AI_GetWordStrB24_AT subsys=ai_and_nav
-extern "C" DECOMP_NOINLINE s32 SQBind_AI_GetWordStrB24_AT(SQVM_AT* vm)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_GetWordStrB24_AT(VM* vm)
 {
     void* pEnt;
-    if (!sq_getentity_AT(vm, &pEnt))
+    if (!SQ_GetReceiver_1410586E0(vm, &pEnt))
         return -1;
-    sq_pushstring_AT(vm, AI_LookupByWord_AT(*(s16*)((u8*)pEnt + 0xB24)), -1);
-    return SQ_CheckErr_AT(vm, 1);
+    SQ_PushString(vm, AI_LookupByWord_AT(*(s16*)((u8*)pEnt + 0xB24)), -1);
+    return Finish(vm, 1);
 }
 
 // @decomp va=0x140f386b0 symbol=SQBind_AI_QueryAssetByStr_AT status=cleaned name=SQBind_AI_QueryAssetByStr_AT subsys=ai_and_nav
-extern "C" DECOMP_NOINLINE s32 SQBind_AI_QueryAssetByStr_AT(SQVM_AT* vm)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_QueryAssetByStr_AT(VM* vm)
 {
     void* pEnt;
-    if (!sq_getentity_AT(vm, &pEnt))
+    if (!SQ_GetReceiver_1410586E0(vm, &pEnt))
         return -1;
     const char* pszOut;
-    const char** ppRes = AI_QueryAssetByStr_AT(pEnt, &pszOut, vm->m_pStackBase[1].m_pString->m_szText);
-    sq_pushasset_AT(vm, *ppRes, -1);
-    return SQ_CheckErr_AT(vm, 1);
+    const char** ppRes = AI_QueryAssetByStr_AT(pEnt, &pszOut, vm->args[1].stringObject + 0x40);
+    SQ_PushAsset_141061B50(vm, *ppRes, -1);
+    return Finish(vm, 1);
 }
 
 // @decomp va=0x140f3d6b0 symbol=SQBind_AI_QueryAsset0_AT status=cleaned name=SQBind_AI_QueryAsset0_AT subsys=ai_and_nav
-extern "C" DECOMP_NOINLINE s32 SQBind_AI_QueryAsset0_AT(SQVM_AT* vm)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_QueryAsset0_AT(VM* vm)
 {
     void* pEnt;
-    if (!sq_getentity_AT(vm, &pEnt))
+    if (!SQ_GetReceiver_1410586E0(vm, &pEnt))
         return -1;
     const char* pszOut;
     const char** ppRes = AI_QueryAsset0_AT(pEnt, &pszOut);
-    sq_pushasset_AT(vm, *ppRes, -1);
-    return SQ_CheckErr_AT(vm, 1);
+    SQ_PushAsset_141061B50(vm, *ppRes, -1);
+    return Finish(vm, 1);
 }
 
 // @decomp va=0x140f39160 symbol=SQBind_AI_MethodStrBoolFloat_AT status=cleaned name=SQBind_AI_MethodStrBoolFloat_AT subsys=ai_and_nav
-extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodStrBoolFloat_AT(SQVM_AT* vm)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodStrBoolFloat_AT(VM* vm)
 {
     void* pEnt;
-    if (!sq_getentity_AT(vm, &pEnt))
+    if (!SQ_GetReceiver_1410586E0(vm, &pEnt))
         return -1;
-    SQObject_AT* pBase = vm->m_pStackBase;
+    Value* pBase = vm->args;
     f32 flArg3 = SQ_ArgToFloat_AT(&pBase[3]);
-    bool bArg2 = pBase[2].m_nInt != 0;
-    const char* pszArg1 = pBase[1].m_pString->m_szText;
+    bool bArg2 = pBase[2].integer != 0;
+    const char* pszArg1 = pBase[1].stringObject + 0x40;
     AI_MethodStrBoolFloat_AT(pEnt, pszArg1, bArg2, flArg3);
-    return SQ_CheckErr_AT(vm, 0);
+    return Finish(vm, 0);
 }
 
 // @decomp va=0x140f3a980 symbol=SQBind_AI_MethodOptObj_AT status=cleaned name=SQBind_AI_MethodOptObj_AT subsys=ai_and_nav
-extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodOptObj_AT(SQVM_AT* vm)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodOptObj_AT(VM* vm)
 {
     void* pEnt;
-    if (!sq_getentity_AT(vm, &pEnt))
+    if (!SQ_GetReceiver_1410586E0(vm, &pEnt))
         return -1;
-    SQObject_AT obj = vm->m_pStackBase[1];
-    AI_MethodOptObj_AT(pEnt, (obj.m_nType == 0x1000001u) ? 0 : &obj);
-    return SQ_CheckErr_AT(vm, 0);
+    Value obj = vm->args[1];
+    AI_MethodOptObj_AT(pEnt, (obj.type == 0x1000001u) ? 0 : &obj);
+    return Finish(vm, 0);
 }
 
 // @decomp va=0x140f3c570 symbol=SQBind_AI_MethodVecFltIntFltFltBool_AT status=cleaned name=SQBind_AI_MethodVecFltIntFltFltBool_AT subsys=ai_and_nav
-extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodVecFltIntFltFltBool_AT(SQVM_AT* vm)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodVecFltIntFltFltBool_AT(VM* vm)
 {
     void* pEnt;
-    if (!sq_getentity_AT(vm, &pEnt))
+    if (!SQ_GetReceiver_1410586E0(vm, &pEnt))
         return -1;
-    SQObject_AT* pBase = vm->m_pStackBase;
+    Value* pBase = vm->args;
     f32 flArg5 = SQ_ArgToFloat_AT(&pBase[5]);
     f32 flArg4 = SQ_ArgToFloat_AT(&pBase[4]);
     s32 nArg3 = SQ_ArgToInt_AT(&pBase[3]);
     f32 flArg2 = SQ_ArgToFloat_AT(&pBase[2]);
-    bool bArg6 = pBase[6].m_nInt != 0;
-    bool bRes = AI_MethodVecFltIntFltFltBool_AT(pEnt, &pBase[1].m_flVecX, flArg2, nArg3, flArg4, flArg5, bArg6);
-    sq_pushbool_AT(vm, bRes);
-    return SQ_CheckErr_AT(vm, 1);
+    bool bArg6 = pBase[6].integer != 0;
+    const u8* slot = reinterpret_cast<const u8*>(&pBase[1]);
+    const float* position = reinterpret_cast<const float*>(slot + sizeof(u32));
+    bool bRes = AI_MethodVecFltIntFltFltBool_AT(pEnt, position, flArg2, nArg3, flArg4, flArg5, bArg6);
+    SQ_PushBool_141061CD0(vm, bRes);
+    return Finish(vm, 1);
 }
 
 // @decomp va=0x140f3c650 symbol=SQBind_AI_MethodIntFltFltBool_AT status=cleaned name=SQBind_AI_MethodIntFltFltBool_AT subsys=ai_and_nav
-extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodIntFltFltBool_AT(SQVM_AT* vm)
+extern "C" DECOMP_NOINLINE s32 SQBind_AI_MethodIntFltFltBool_AT(VM* vm)
 {
     void* pEnt;
-    if (!sq_getentity_AT(vm, &pEnt))
+    if (!SQ_GetReceiver_1410586E0(vm, &pEnt))
         return -1;
-    SQObject_AT* pBase = vm->m_pStackBase;
-    s32 nArg4 = pBase[4].m_nInt;
+    Value* pBase = vm->args;
+    s32 nArg4 = pBase[4].integer;
     f32 flArg3 = SQ_ArgToFloat_AT(&pBase[3]);
     f32 flArg2 = SQ_ArgToFloat_AT(&pBase[2]);
     s32 nArg1 = SQ_ArgToInt_AT(&pBase[1]);
     bool bRes = AI_MethodIntFltFltBool_AT(pEnt, nArg1, flArg2, flArg3, nArg4 != 0);
-    sq_pushbool_AT(vm, bRes);
-    return SQ_CheckErr_AT(vm, 1);
+    SQ_PushBool_141061CD0(vm, bRes);
+    return Finish(vm, 1);
 }
 
 // ============================================================================
@@ -846,7 +867,7 @@ extern "C"
     extern void AI_ProbeVecReserve_AT(AI_MoveProbeVec_AT* pVec, s32 nCap);
     extern void AI_ProbeVecGrow_AT(AI_MoveProbeVec_AT* pVec, s64 nDelta);
     extern AI_SQPushStruct_AT* AI_QueryObjByStr_AT(void* pEnt, AI_SQPushStruct_AT* pOut, const char* pszKey);
-    extern void sq_pushobj_AT(SQVM_AT* vm, AI_SQPushStruct_AT* pObj);
+    extern void sq_pushobj_AT(VM* vm, AI_SQPushStruct_AT* pObj);
     extern void AI_UnrefSQObj_AT(u8* pTable, void* pObj);
     extern bool AI_CheckEnemyTarget_AT(void* pThis, void* pPos);
     extern s32 AI_GetEnemyWeaponType_AT(void* pEnemy);

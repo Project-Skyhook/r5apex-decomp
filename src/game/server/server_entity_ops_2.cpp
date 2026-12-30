@@ -278,7 +278,9 @@ extern IStringTable_SEO2* g_pStringTable_SEO2;
 extern CGlobalVars_SEO2* g_pGlobals_SEO2;
 extern CEntInfo_SEO2 g_EntInfoArray_SEO2[];
 extern u8 g_PrecacheEntry_SEO2[];
-extern u8 g_SaveBlockDesc_SEO2[];
+extern u8 g_SaveBlockDesc_141725418[];
+extern u8 g_SaveBlockDesc_14172AA60[];
+extern u8 g_SaveBlockDesc_14172A650[];
 extern u8 g_EngineConCmd_SEO2[];
 extern u8 g_bGlobalFlag_SEO2;
 extern u8 g_bGlobalInit_SEO2;
@@ -289,7 +291,12 @@ extern s32 g_nTeamCount_SEO2;
 extern u8** g_pTeamList_SEO2;
 extern CAssetRec1E10_SEO2* g_pAssetTable_SEO2;
 extern char g_szIndentBuf_SEO2[128];
-extern void* g_vtable_A_SEO2[];
+extern void* g_vtable_A_1414EFA10[];
+extern void* g_vtable_A_141545750[];
+extern void* g_vtable_A_141543AC8[];
+extern void* g_vtable_A_1414EC0A0[];
+extern void* g_vtable_A_141522678[];
+extern void* g_vtable_A_141564958[];
 extern void* g_vtable_B_SEO2[];
 extern u8 g_ResetTarget_SEO2[];
 extern u64 g_ResetQ0_SEO2;
@@ -297,12 +304,29 @@ extern u16 g_ResetW8_SEO2;
 extern u32 g_ResetD48_SEO2;
 extern u64 g_ResetQ50_SEO2;
 extern const char g_szEmpty_SEO2[];
-extern const char g_szFmtWarn_SEO2[];
 extern const char g_szErrMover_SEO2[];
-extern const char g_szErrArg_SEO2[];
 
-void HelperVoid1_SEO2(void* a1);
-void HelperVoid1B_SEO2(void* a1);
+void CreateEntityPhysics(void* a1);
+void DisableLinkedFlag_140D6E150(void* a1);
+void HelperVoid1_140D00790(void* a1);
+void HelperVoid1_140E04E70(void* a1);
+void CAI_AttachTarget_0x140cb1f30(void* a1);
+void HelperVoid1_140BCE560(void* a1);
+void HelperVoid1_140E97BD0(void* a1);
+void RefreshEntityCollision_140CFA810(void* a1);
+void HelperVoid1_140E3D370(void* a1);
+void InitTrigger_140E271F0(void* a1);
+void HelperVoid1_140D7AD70(void* a1);
+void HelperVoid1_140E27610(void* a1);
+void HelperVoid1_140E157F0(void* a1);
+void HelperVoid1_140E2C0B0(void* a1);
+void Particle_RemoveAndDelete_140F63C90(void* a1);
+void PurgeBuffers_140E5DCE0(void* a1);
+void EnableLinkedFlag_140D6E210(void* a1);
+void HelperVoid1B_140CDC390(void* a1);
+void HelperVoid1B_140D00F10(void* a1);
+void CAI_ThinkAllBehaviors_AT(void* a1);
+void HelperVoid1B_140CF7B80(void* a1);
 void HelperVoid2_SEO2(void* a1, void* a2);
 void HelperVoid2Int_SEO2(void* a1, s32 a2);
 void HelperVoid3_SEO2(void* a1, void* a2, void* a3);
@@ -317,7 +341,8 @@ s32 HelperInt2Str_SEO2(const char* a, const char* b);
 u16 HelperU16_1_SEO2(void* a1);
 void* HelperPtr0_SEO2();
 void* HelperPtr1_SEO2(void* a1);
-const char* HelperStr1_SEO2(void* a1);
+const char* HelperStr1_140C947A0(void* a1);
+const char* HelperStr1_140B61E30(void* a1);
 void UTIL_Remove_SEO2(void* pEnt);
 void SetNextThink_SEO2(void* ent, f32 time, const char* ctx);
 void SetSolidFlags_SEO2(void* col, u32 flags);
@@ -360,7 +385,7 @@ extern "C" DECOMP_NOINLINE void Ent_SetFlagBitF0_SEO2(u8* self, u32 bit)
 // @decomp va=0x140d6aac0 symbol=CFuncBrush_vfunc_173_SEO2 status=cleaned name=CFuncBrush::vfunc_173 subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool CFuncBrush_vfunc_173_SEO2(void* self)
 {
-    HelperVoid1_SEO2(self);
+    CreateEntityPhysics(self);
     return true;
 }
 
@@ -422,9 +447,9 @@ extern "C" DECOMP_NOINLINE void* CServerGameDLL_vfunc_63_SEO2(void* self)
 extern "C" DECOMP_NOINLINE void Ent_BranchCallB10_SEO2(u8* self)
 {
     if (*(u8*)(self + 0xb10))
-        HelperVoid1_SEO2(self);
+        DisableLinkedFlag_140D6E150(self);
     else
-        HelperVoid1B_SEO2(self);
+        EnableLinkedFlag_140D6E210(self);
 }
 
 // @decomp va=0x140d485e0 symbol=Ent_RemoveIfNotFlag80_SEO2 status=cleaned name=sub_140d485e0 subsys=server_and_world
@@ -452,7 +477,7 @@ extern "C" DECOMP_NOINLINE void Ent_DispatchIfStateNot7_SEO2(void* self, u8* oth
 // @decomp va=0x140d5bdb0 symbol=Ent_InvokeArg2ReturnTrue_SEO2 status=cleaned name=sub_140d5bdb0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE bool Ent_InvokeArg2ReturnTrue_SEO2(void* self, void* other)
 {
-    HelperVoid1_SEO2(other);
+    HelperVoid1_140D00790(other);
     return true;
 }
 
@@ -560,7 +585,7 @@ extern "C" DECOMP_NOINLINE void CServerNetworkProperty_Release_SEO2(u8* self)
 // @decomp va=0x140c81f50 symbol=EntHelperObj_Ctor23_SEO2 status=cleaned name=sub_140c81f50 subsys=server_and_world
 extern "C" DECOMP_NOINLINE u8* EntHelperObj_Ctor23_SEO2(u8* self)
 {
-    *(void**)self = g_vtable_A_SEO2;
+    *(void**)self = g_vtable_A_1414EFA10;
     *(u64*)(self + 0x0c) = 0;
     *(u32*)(self + 0x14) = 0;
     return self;
@@ -569,19 +594,19 @@ extern "C" DECOMP_NOINLINE u8* EntHelperObj_Ctor23_SEO2(u8* self)
 // @decomp va=0x140c97d40 symbol=CAI_SaveRestoreBlockHandler_Write_SEO2 status=cleaned name=CAI_SaveRestoreBlockHandler::vfunc_3 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CAI_SaveRestoreBlockHandler_Write_SEO2(void* self, IVTable20_SEO2* pSave)
 {
-    return pSave->v0a(g_SaveBlockDesc_SEO2, 1);
+    return pSave->v0a(g_SaveBlockDesc_141725418, 1);
 }
 
 // @decomp va=0x140e1b590 symbol=CTemplate_SaveRestoreBlockHandler_Write_SEO2 status=cleaned name=CTemplate_SaveRestoreBlockHandler::vfunc_3 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CTemplate_SaveRestoreBlockHandler_Write_SEO2(void* self, IVTable20_SEO2* pSave)
 {
-    return pSave->v0a(g_SaveBlockDesc_SEO2, 1);
+    return pSave->v0a(g_SaveBlockDesc_14172AA60, 1);
 }
 
 // @decomp va=0x140e52240 symbol=CVScriptPostEntitySaveRestoreBlockHandler_Write_SEO2 status=cleaned name=CVScriptPostEntitySaveRestoreBlockHandler::vfunc_3 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CVScriptPostEntitySaveRestoreBlockHandler_Write_SEO2(void* self, IVTable20_SEO2* pSave)
 {
-    return pSave->v0a(g_SaveBlockDesc_SEO2, 1);
+    return pSave->v0a(g_SaveBlockDesc_14172A650, 1);
 }
 
 // @decomp va=0x140d2a880 symbol=Ent_FillOutVecA_SEO2 status=cleaned name=shared_vfunc_d2a880 subsys=server_and_world
@@ -655,7 +680,7 @@ extern "C" DECOMP_NOINLINE bool Ent_HasPhysicsType3_SEO2(u8* self)
 extern "C" DECOMP_NOINLINE s32 CRopeKeyframe_vfunc_63_SEO2(u8* self)
 {
     if (*(u8*)(self + 0xb10) & 0x10)
-        HelperVoid1_SEO2(self);
+        HelperVoid1_140E04E70(self);
     return 0;
 }
 
@@ -730,43 +755,43 @@ extern "C" DECOMP_NOINLINE void* Ent_VCallOutVec9E0_SEO2(EntBigObj_SEO2* self, v
 // @decomp va=0x140cb1fb0 symbol=Ent_ResetAndClearFlag66D0_SEO2 status=cleaned name=sub_140cb1fb0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Ent_ResetAndClearFlag66D0_SEO2(u8* self)
 {
-    HelperVoid1_SEO2(self);
+    CAI_AttachTarget_0x140cb1f30(self);
     *(u8*)(self + 0x66d0) = 0;
 }
 
 // @decomp va=0x140cdc370 symbol=Ent_ChainCallA_SEO2 status=cleaned name=shared_vfunc_cdc370 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Ent_ChainCallA_SEO2(void* self)
 {
-    HelperVoid1_SEO2(self);
-    HelperVoid1B_SEO2(self);
+    HelperVoid1_140BCE560(self);
+    HelperVoid1B_140CDC390(self);
 }
 
 // @decomp va=0x140cf9fb0 symbol=Ent_ChainCallB_SEO2 status=cleaned name=shared_vfunc_cf9fb0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Ent_ChainCallB_SEO2(void* self)
 {
-    HelperVoid1_SEO2(self);
-    HelperVoid1B_SEO2(self);
+    HelperVoid1_140D00790(self);
+    HelperVoid1B_140D00F10(self);
 }
 
 // @decomp va=0x140d70910 symbol=Ent_ChainCallC_SEO2 status=cleaned name=shared_vfunc_d70910 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Ent_ChainCallC_SEO2(void* self)
 {
-    HelperVoid1_SEO2(self);
-    HelperVoid1B_SEO2(self);
+    HelperVoid1_140E97BD0(self);
+    CAI_ThinkAllBehaviors_AT(self);
 }
 
 // @decomp va=0x140e28330 symbol=CTriggerNoGrapple_Spawn_SEO2 status=cleaned name=CTriggerNoGrapple::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CTriggerNoGrapple_Spawn_SEO2(void* self)
 {
-    HelperVoid1_SEO2(self);
-    HelperVoid1B_SEO2(self);
+    RefreshEntityCollision_140CFA810(self);
+    InitTrigger_140E271F0(self);
 }
 
 // @decomp va=0x140e3ead0 symbol=CPlayerVehicle_UpdateOnRemove_SEO2 status=cleaned name=CPlayerVehicle::vfunc_134 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CPlayerVehicle_UpdateOnRemove_SEO2(void* self)
 {
-    HelperVoid1_SEO2(self);
-    HelperVoid1B_SEO2(self);
+    HelperVoid1_140E3D370(self);
+    HelperVoid1B_140CF7B80(self);
 }
 
 // @decomp va=0x140d340d0 symbol=Ent_CopyVec3ToB30_SEO2 status=cleaned name=shared_vfunc_d340d0 subsys=server_and_world
@@ -788,7 +813,7 @@ extern "C" DECOMP_NOINLINE void Ent_CopyVec3From468_SEO2(const u8* self, u32* ds
 // @decomp va=0x140db7da0 symbol=EntHelperObj_Ctor27_SEO2 status=cleaned name=sub_140db7da0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE u8* EntHelperObj_Ctor27_SEO2(u8* self)
 {
-    *(void**)self = g_vtable_A_SEO2;
+    *(void**)self = g_vtable_A_141545750;
     *(u64*)(self + 0x0c) = 0;
     *(u32*)(self + 0x08) = 0;
     *(u64*)(self + 0x14) = 0;
@@ -798,7 +823,7 @@ extern "C" DECOMP_NOINLINE u8* EntHelperObj_Ctor27_SEO2(u8* self)
 // @decomp va=0x140db7cb0 symbol=EntHelperObj_Ctor28_SEO2 status=cleaned name=sub_140db7cb0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE u8* EntHelperObj_Ctor28_SEO2(u8* self)
 {
-    *(void**)self = g_vtable_A_SEO2;
+    *(void**)self = g_vtable_A_141543AC8;
     *(u64*)(self + 0x08) = 0;
     *(u64*)(self + 0x10) = 0;
     *(u64*)(self + 0x18) = 0;
@@ -827,7 +852,7 @@ extern "C" DECOMP_NOINLINE s32 Ent_GetPhysicsList_SEO2(u8* self, void** outList,
 // @decomp va=0x140c8e480 symbol=FuncImplNoAlloc_Copy_SEO2 status=cleaned name=_Func_impl_no_alloc::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE u64* FuncImplNoAlloc_Copy_SEO2(const u64* self, u64* dst)
 {
-    dst[0] = (u64)g_vtable_A_SEO2;
+    dst[0] = (u64)g_vtable_A_1414EC0A0;
     dst[1] = self[1];
     dst[2] = self[2];
     return dst;
@@ -876,7 +901,7 @@ extern "C" DECOMP_NOINLINE void Ent_ClearOrSetBit25_SEO2(u8* self, bool clear)
 // @decomp va=0x140e0d970 symbol=Ent_SpawnSetSolidNone_SEO2 status=cleaned name=shared_vfunc_e0d970 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Ent_SpawnSetSolidNone_SEO2(u8* self)
 {
-    HelperVoid1_SEO2(self);
+    RefreshEntityCollision_140CFA810(self);
     SetSolidType_SEO2(self + 0x328, 0);
 }
 
@@ -886,22 +911,22 @@ extern "C" DECOMP_NOINLINE void CTriggerProximity_Spawn_SEO2(u8* self)
 {
     if (*(f32*)(self + 0xcf0) == 0.0f)
         *(f32*)(self + 0xcf0) = 32.0f;
-    HelperVoid1_SEO2(self);
+    InitTrigger_140E271F0(self);
 }
 #pragma float_control(precise, off)
 
 // @decomp va=0x140d65b10 symbol=Ent_InputForwardStr_SEO2 status=cleaned name=sub_140d65b10 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Ent_InputForwardStr_SEO2(void* self, u8* inputData)
 {
-    const char* s = HelperStr1_SEO2(inputData + 0x10);
+    const char* s = HelperStr1_140C947A0(inputData + 0x10);
     HelperVoid2_SEO2(self, (void*)s);
 }
 
 // @decomp va=0x140df9770 symbol=Ent_CleanSub12F8AndBase_SEO2 status=cleaned name=shared_vfunc_df9770 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Ent_CleanSub12F8AndBase_SEO2(u8* self)
 {
-    HelperVoid1_SEO2(self + 0x12f8);
-    HelperVoid1B_SEO2(self);
+    HelperVoid1_140D7AD70(self + 0x12f8);
+    HelperVoid1B_140CF7B80(self);
 }
 
 // @decomp va=0x140d045e0 symbol=Ent_ToggleSolidBit12_SEO2 status=cleaned name=sub_140d045e0 subsys=server_and_world
@@ -929,7 +954,7 @@ extern "C" DECOMP_NOINLINE bool CTriggerWind_Activate_SEO2(u8* self)
 extern "C" DECOMP_NOINLINE void Ent_WarnUnknownEvent_SEO2(u8* self)
 {
     const char* name = *(const char**)(self + 0x78);
-    WarnMsg_SEO2(g_szFmtWarn_SEO2, name ? name : g_szEmpty_SEO2, *(void**)(self + 0x238));
+    WarnMsg_SEO2("This entity class (%s) (entity name:'%s') has not yet been set up to work with scripted anims.  Ask a coder to add it.", name ? name : g_szEmpty_SEO2, *(void**)(self + 0x238));
 }
 
 // @decomp va=0x140cfaab0 symbol=Ent_CopyEngineVec16_SEO2 status=cleaned name=shared_vfunc_cfaab0 subsys=server_and_world
@@ -951,7 +976,7 @@ extern "C" DECOMP_NOINLINE void Ent_PassVec3Args_SEO2(void* self, f32 x, f32 y, 
 // @decomp va=0x140de98c0 symbol=CPointCamera_Spawn_SEO2 status=cleaned name=CPointCamera::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CPointCamera_Spawn_SEO2(u8* self)
 {
-    HelperVoid1_SEO2(self);
+    RefreshEntityCollision_140CFA810(self);
     *(u8*)(self + 0xb1e) = (~*(u8*)(self + 0x5b4)) & 1u;
 }
 
@@ -1032,15 +1057,15 @@ extern "C" DECOMP_NOINLINE void Ent_DispatchEventNowFalse_SEO2(void* self, s32 a
 // @decomp va=0x140e2b280 symbol=CTriggerGravity_Spawn_SEO2 status=cleaned name=CTriggerGravity::vfunc_23 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CTriggerGravity_Spawn_SEO2(u8* self)
 {
-    HelperVoid1_SEO2(self);
-    HelperVoid1B_SEO2(self);
+    RefreshEntityCollision_140CFA810(self);
+    InitTrigger_140E271F0(self);
     *(void**)(self + 0x490) = (void*)&ThinkTarget_SEO2;
 }
 
 // @decomp va=0x140e36150 symbol=CTriggerPointGravity_StartTouch_SEO2 status=cleaned name=CTriggerPointGravity::vfunc_129 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CTriggerPointGravity_StartTouch_SEO2(void* self)
 {
-    HelperVoid1_SEO2(self);
+    HelperVoid1_140E27610(self);
     SetNextThink_SEO2(self, g_pGlobals_SEO2->curtime, NULL);
 }
 
@@ -1056,7 +1081,7 @@ extern "C" DECOMP_NOINLINE bool Ent_CheckNotNullAndCall_SEO2(void* self, void* a
 {
     if (!arg)
     {
-        WarnMsg_SEO2(g_szErrArg_SEO2);
+        WarnMsg_SEO2("IsLinkedToEnt: Argument given is not an entity\n");
         return false;
     }
     return HelperBool2_SEO2(self, arg) != 0;
@@ -1123,7 +1148,7 @@ extern "C" DECOMP_NOINLINE u8 Ent_ValidateAndCall3D8_SEO2(IEntBigVT_SEO2* self, 
 {
     if ((u32)(mode + 2) > 1u)
         return self->CheckMode3D8(mode);
-    WarnMsg_SEO2(g_szErrArg_SEO2);
+    WarnMsg_SEO2("Cannot set team to TEAM_ANY or TEAM_ANY_BUT_SPECTATOR! These defines should only be passed to functions, not set on an entity.");
     return 0;
 }
 
@@ -1175,7 +1200,7 @@ extern "C" DECOMP_NOINLINE void* CServerRandomStream_vfunc_5_SEO2(u8* self)
 // @decomp va=0x140e19010 symbol=CTeamVehicleSpawnPoint_Activate_SEO2 status=cleaned name=CTeamVehicleSpawnPoint::vfunc_29 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void CTeamVehicleSpawnPoint_Activate_SEO2(u8* self)
 {
-    HelperVoid1_SEO2(self);
+    HelperVoid1_140E157F0(self);
     if ((u32)(*(s32*)(self + 0x594) - 1) > 0x7fu)
         UTIL_Remove_SEO2(self + 0x40);
 }
@@ -1192,8 +1217,8 @@ extern "C" DECOMP_NOINLINE void ScriptMover_StopMode4_SEO2(u8* self)
 {
     if (*(s32*)(self + 0x14dc) != 4)
     {
-        const char* name = HelperStr1_SEO2(self);
-        WarnMsg_SEO2(g_szFmtWarn_SEO2, name);
+        const char* name = HelperStr1_140B61E30(self);
+        WarnMsg_SEO2("Mover %s is not moving to a train node\n", name);
         return;
     }
     HelperVoid2Int_SEO2(self, 0);
@@ -1237,11 +1262,11 @@ extern "C" DECOMP_NOINLINE bool Ent_NameMatchesD0_SEO2(u8* self, const char* nam
 // @decomp va=0x140e2bf40 symbol=Trigger_SetFilterName_SEO2 status=cleaned name=sub_140e2bf40 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Trigger_SetFilterName_SEO2(u8* self, u8* inputData)
 {
-    const char* s = HelperStr1_SEO2(inputData + 0x10);
+    const char* s = HelperStr1_140C947A0(inputData + 0x10);
     if (!s || s[0] == '\0')
         s = NULL;
     *(const char**)(self + 0xb68) = s;
-    HelperVoid1_SEO2(self);
+    HelperVoid1_140E2C0B0(self);
 }
 
 // @decomp va=0x140e306e0 symbol=CTriggerWind_UpdateOnRemove_SEO2 status=cleaned name=CTriggerWind::vfunc_134 subsys=server_and_world
@@ -1250,16 +1275,16 @@ extern "C" DECOMP_NOINLINE void CTriggerWind_UpdateOnRemove_SEO2(u8* self)
     void* ctrl = *(void**)(self + 0xb50);
     if (ctrl)
     {
-        HelperVoid1_SEO2(ctrl);
+        Particle_RemoveAndDelete_140F63C90(ctrl);
         *(void**)(self + 0xb50) = NULL;
     }
-    HelperVoid1B_SEO2(self);
+    HelperVoid1B_140CF7B80(self);
 }
 
 // @decomp va=0x140e42300 symbol=Server_ResetGlobalState_SEO2 status=cleaned name=sub_140e42300 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void Server_ResetGlobalState_SEO2()
 {
-    HelperVoid1_SEO2(g_ResetTarget_SEO2);
+    PurgeBuffers_140E5DCE0(g_ResetTarget_SEO2);
     g_ResetQ0_SEO2 = 0;
     g_ResetW8_SEO2 = 0;
     g_ResetD48_SEO2 = 0;
@@ -1273,7 +1298,7 @@ extern "C" DECOMP_NOINLINE void Server_ResetGlobalState_SEO2()
 // @decomp va=0x140d2a300 symbol=CServerGameEnts_ScalarDtor_SEO2 status=cleaned name=CServerGameEnts::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CServerGameEnts_ScalarDtor_SEO2(void* self, u32 flags)
 {
-    *(void**)self = g_vtable_A_SEO2;
+    *(void**)self = g_vtable_A_141522678;
     if (flags & 1)
         OperatorDelete_SEO2(self, 8);
     return self;
@@ -1282,18 +1307,9 @@ extern "C" DECOMP_NOINLINE void* CServerGameEnts_ScalarDtor_SEO2(void* self, u32
 // @decomp va=0x140d8f0f0 symbol=CPlayerMove_ScalarDtor_SEO2 status=cleaned name=CPlayerMove::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CPlayerMove_ScalarDtor_SEO2(void* self, u32 flags)
 {
-    *(void**)self = g_vtable_A_SEO2;
+    *(void**)self = g_vtable_A_141564958;
     if (flags & 1)
         OperatorDelete_SEO2(self, 8);
     return self;
-}
-
-#define DEFINE_STD_SCALAR_DTOR_SEO2(va_hex, sym, cname, sz) \
-extern "C" DECOMP_NOINLINE void* sym(void* self, u32 flags) \
-{ \
-    HelperVoid1_SEO2(self); \
-    if (flags & 1) \
-        OperatorDelete_SEO2(self, sz); \
-    return self; \
 }
 

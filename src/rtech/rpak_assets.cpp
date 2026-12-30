@@ -811,48 +811,50 @@ public:
     virtual void v4() = 0; virtual void v5() = 0; virtual void v6() = 0; virtual void v7() = 0;
     virtual void* vi8(int32) = 0;
 };
-extern "C" void g_Auto2_Fn0();
-extern "C" void* g_Auto2_Fn1(void*);
-extern "C" void g_Auto2_Fn1V(void*);
-extern "C" void* g_Auto2_Fn1U(uint32);
-extern "C" void* g_Auto2_Fn2(void*, void*);
-extern "C" void* g_Auto2_Fn2U(void*, uint32);
-extern "C" void* g_Auto2_Fn3(void*, void*, void*);
-extern "C" void* g_Auto2_Fn3U(uint32, void*, void*);
-extern "C" __declspec(dllimport) void __stdcall g_Auto2_ImpFn1(uint32);
-extern "C" char g_Auto2_Str[16];
-extern "C" int32 g_Auto2_Int;
-extern "C" uint8 g_Auto2_Byte;
-extern "C" int32 g_Auto2_IntArr[256];
+extern "C" {
+    void* FileSystem_Query_140458F60(void*);
+    void Precache_140399F80(void*);
+    void CInputSystem_SetCaptureWindow(void*, void*);
+    void CMaterial_vfunc_135(void*);
+    bool Material_QueryFlag_1403AE6E0(void*, const char*);
+    void RefreshMaterials_1403B3720();
+    void ShaderDevice_SetWindowMode(bool);
+    extern int32 g_FileCounter_14171A578;
+    extern uint8 g_FileSystemFlag_1671061C6;
+    extern int32 g_FileIndices_167171340[256];
+    extern uint8 g_MaterialFlag_167171C49;
+    extern int32 g_MaterialMode_14171A9B4;
+    extern int32 g_MaterialState_1635A72B8;
+}
 
 // @decomp va=0x140364680 symbol=Auto2_fil_140364680 status=cleaned name=RTech::IncrementCounter subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Auto2_fil_140364680()
 {
-    ++g_Auto2_Int;
+    ++g_FileCounter_14171A578;
 }
 
 // @decomp va=0x14037f2a0 symbol=Auto2_fil_14037f2a0 status=cleaned name=CBaseFileSystem::vfunc_10 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void* Auto2_fil_14037f2a0()
 {
-    return g_Auto2_Fn1U(0);
+    return FileSystem_Query_140458F60(nullptr);
 }
 
 // @decomp va=0x14037f2b0 symbol=Auto2_fil_14037f2b0 status=cleaned name=CBaseFileSystem::vfunc_11 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void* Auto2_fil_14037f2b0(void* self, void* a)
 {
-    return g_Auto2_Fn1(a);
+    return FileSystem_Query_140458F60(a);
 }
 
 // @decomp va=0x14037ff70 symbol=Auto2_fil_14037ff70 status=cleaned name=CBaseFileSystem::vfunc_80 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Auto2_fil_14037ff70()
 {
-    return g_Auto2_Byte != 0;
+    return g_FileSystemFlag_1671061C6 != 0;
 }
 
 // @decomp va=0x140380090 symbol=Auto2_fil_140380090 status=cleaned name=CBaseFileSystem::vfunc_81 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_140380090(void* self, void* a)
+extern "C" DECOMP_NOINLINE void Auto2_fil_140380090(void* self, void* a)
 {
-    return g_Auto2_Fn1(a);
+    return Precache_140399F80(a);
 }
 
 // @decomp va=0x14038c830 symbol=Auto2_fil_14038c830 status=cleaned name=CBaseFileSystem::vfunc_102 subsys=files_and_rpak
@@ -971,7 +973,7 @@ extern "C" DECOMP_NOINLINE void Auto2_fil_14039ef80(uint8* self)
 // @decomp va=0x14039f460 symbol=Auto2_fil_14039f460 status=cleaned name=CInputSystem::vfunc_29 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int32 Auto2_fil_14039f460(void* self, int32 idx)
 {
-    return g_Auto2_IntArr[idx];
+    return g_FileIndices_167171340[idx];
 }
 
 // @decomp va=0x1403a0160 symbol=Auto2_fil_1403a0160 status=cleaned name=CInputSystem::vfunc_14 subsys=files_and_rpak
@@ -987,9 +989,9 @@ extern "C" DECOMP_NOINLINE uint64 Auto2_fil_1403a11d0(const uint8* self, int32 i
 }
 
 // @decomp va=0x1403a15d0 symbol=Auto2_fil_1403a15d0 status=cleaned name=CInputSystem::vfunc_37 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403a15d0(uint8* self)
+extern "C" DECOMP_NOINLINE void Auto2_fil_1403a15d0(uint8* self)
 {
-    return g_Auto2_Fn2(self, *reinterpret_cast<void**>(self + 0x10));
+    return CInputSystem_SetCaptureWindow(self, *reinterpret_cast<void**>(self + 0x10));
 }
 
 // @decomp va=0x1403a6ae0 symbol=Auto2_fil_1403a6ae0 status=cleaned name=RTech::IndexU16Ptr subsys=files_and_rpak
@@ -1026,7 +1028,7 @@ extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ad7d0(const uint8* self)
 extern "C" DECOMP_NOINLINE void Auto2_fil_1403addf0(uint8* self)
 {
     if ((self[0x26] & 0x41) == 0)
-        g_Auto2_Fn1V(self);
+        CMaterial_vfunc_135(self);
 }
 
 // @decomp va=0x1403adf00 symbol=Auto2_fil_1403adf00 status=cleaned name=CMaterial::vfunc_85 subsys=files_and_rpak
@@ -1062,154 +1064,154 @@ extern "C" DECOMP_NOINLINE void Auto2_fil_1403ae020(uint8* self)
 }
 
 // @decomp va=0x1403ae790 symbol=Auto2_fil_1403ae790 status=cleaned name=CMaterial::vfunc_52 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae790(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae790(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%compileBlockLOS");
 }
 
 // @decomp va=0x1403ae7a0 symbol=Auto2_fil_1403ae7a0 status=cleaned name=CMaterial::vfunc_55 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae7a0(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae7a0(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%compileClip");
 }
 
 // @decomp va=0x1403ae7b0 symbol=Auto2_fil_1403ae7b0 status=cleaned name=CMaterial::vfunc_56 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae7b0(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae7b0(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%compileDetail");
 }
 
 // @decomp va=0x1403ae7c0 symbol=Auto2_fil_1403ae7c0 status=cleaned name=CMaterial::vfunc_57 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae7c0(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae7c0(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%compileNoDraw");
 }
 
 // @decomp va=0x1403ae7d0 symbol=Auto2_fil_1403ae7d0 status=cleaned name=CMaterial::vfunc_58 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae7d0(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae7d0(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%compileNoLight");
 }
 
 // @decomp va=0x1403ae7e0 symbol=Auto2_fil_1403ae7e0 status=cleaned name=CMaterial::vfunc_59 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae7e0(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae7e0(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%compileNonSolid");
 }
 
 // @decomp va=0x1403ae7f0 symbol=Auto2_fil_1403ae7f0 status=cleaned name=CMaterial::vfunc_60 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae7f0(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae7f0(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%compileNoShadows");
 }
 
 // @decomp va=0x1403ae800 symbol=Auto2_fil_1403ae800 status=cleaned name=CMaterial::vfunc_62 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae800(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae800(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%compilePassBullets");
 }
 
 // @decomp va=0x1403ae810 symbol=Auto2_fil_1403ae810 status=cleaned name=CMaterial::vfunc_64 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae810(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae810(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%compileSkip");
 }
 
 // @decomp va=0x1403ae820 symbol=Auto2_fil_1403ae820 status=cleaned name=CMaterial::vfunc_65 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae820(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae820(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%compileSky");
 }
 
 // @decomp va=0x1403ae830 symbol=Auto2_fil_1403ae830 status=cleaned name=CMaterial::vfunc_66 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae830(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae830(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%compileTrigger");
 }
 
 // @decomp va=0x1403ae840 symbol=Auto2_fil_1403ae840 status=cleaned name=CMaterial::vfunc_67 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae840(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae840(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%compileWater");
 }
 
 // @decomp va=0x1403ae850 symbol=Auto2_fil_1403ae850 status=cleaned name=CMaterial::vfunc_68 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae850(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae850(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%noClimb");
 }
 
 // @decomp va=0x1403ae860 symbol=Auto2_fil_1403ae860 status=cleaned name=CMaterial::vfunc_69 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae860(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae860(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%noGrapple");
 }
 
 // @decomp va=0x1403ae870 symbol=Auto2_fil_1403ae870 status=cleaned name=CMaterial::vfunc_70 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae870(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae870(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%noAirdrop");
 }
 
 // @decomp va=0x1403ae880 symbol=Auto2_fil_1403ae880 status=cleaned name=CMaterial::vfunc_71 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae880(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae880(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%noToolTexture");
 }
 
 // @decomp va=0x1403ae890 symbol=Auto2_fil_1403ae890 status=cleaned name=CMaterial::vfunc_72 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae890(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae890(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%operatorfloor");
 }
 
 // @decomp va=0x1403ae8a0 symbol=Auto2_fil_1403ae8a0 status=cleaned name=CMaterial::vfunc_73 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae8a0(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae8a0(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%PlayerClip");
 }
 
 // @decomp va=0x1403ae8b0 symbol=Auto2_fil_1403ae8b0 status=cleaned name=CMaterial::vfunc_74 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae8b0(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae8b0(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%PlayerClip_Human");
 }
 
 // @decomp va=0x1403ae8c0 symbol=Auto2_fil_1403ae8c0 status=cleaned name=CMaterial::vfunc_75 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae8c0(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae8c0(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%PlayerClip_Titan");
 }
 
 // @decomp va=0x1403ae8d0 symbol=Auto2_fil_1403ae8d0 status=cleaned name=CMaterial::vfunc_76 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae8d0(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae8d0(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%PlayerClip_Operator");
 }
 
 // @decomp va=0x1403ae8e0 symbol=Auto2_fil_1403ae8e0 status=cleaned name=CMaterial::vfunc_77 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae8e0(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae8e0(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%OccludeSound");
 }
 
 // @decomp va=0x1403ae8f0 symbol=Auto2_fil_1403ae8f0 status=cleaned name=CMaterial::vfunc_78 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae8f0(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae8f0(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%SoundTrigger");
 }
 
 // @decomp va=0x1403ae900 symbol=Auto2_fil_1403ae900 status=cleaned name=CMaterial::vfunc_61 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ae900(void* self)
+extern "C" DECOMP_NOINLINE bool Auto2_fil_1403ae900(void* self)
 {
-    return g_Auto2_Fn2(self, g_Auto2_Str);
+    return Material_QueryFlag_1403AE6E0(self, "%CompileNpcClip");
 }
 
 // @decomp va=0x1403b3a40 symbol=Auto2_fil_1403b3a40 status=cleaned name=RTech::SetByteAndNotify subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void Auto2_fil_1403b3a40(uint8 v)
 {
-    g_Auto2_Byte = v;
-    g_Auto2_Fn0();
+    g_MaterialFlag_167171C49 = v;
+    RefreshMaterials_1403B3720();
 }
 
 // @decomp va=0x1403b42b0 symbol=Auto2_fil_1403b42b0 status=cleaned name=CMaterialGlue::vfunc_19 subsys=files_and_rpak
@@ -1545,27 +1547,27 @@ extern "C" DECOMP_NOINLINE void* Auto2_fil_1403b6f10(IAuto2VCall* self)
 }
 
 // @decomp va=0x1403ba080 symbol=Auto2_fil_1403ba080 status=cleaned name=CMaterialSystem::vfunc_53 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void* Auto2_fil_1403ba080(void* self, uint8 v)
+extern "C" DECOMP_NOINLINE void Auto2_fil_1403ba080(void* self, bool v)
 {
-    return g_Auto2_Fn1U((uint32)v);
+    return ShaderDevice_SetWindowMode(v);
 }
 
 // @decomp va=0x1403bd100 symbol=Auto2_fil_1403bd100 status=cleaned name=CMaterialSystem::vfunc_19 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Auto2_fil_1403bd100()
 {
-    return g_Auto2_Int == 1;
+    return g_MaterialMode_14171A9B4 == 1;
 }
 
 // @decomp va=0x1403bd110 symbol=Auto2_fil_1403bd110 status=cleaned name=CMaterialSystem::vfunc_20 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Auto2_fil_1403bd110()
 {
-    return g_Auto2_Int >= 2;
+    return g_MaterialMode_14171A9B4 >= 2;
 }
 
 // @decomp va=0x1403bd280 symbol=Auto2_fil_1403bd280 status=cleaned name=CMaterialSystem::vfunc_22 subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool Auto2_fil_1403bd280()
 {
-    return g_Auto2_Int != 0;
+    return g_MaterialState_1635A72B8 != 0;
 }
 
 // @decomp va=0x1403bd3b0 symbol=Auto2_fil_1403bd3b0 status=cleaned name=CMaterialSystem::vfunc_63 subsys=files_and_rpak

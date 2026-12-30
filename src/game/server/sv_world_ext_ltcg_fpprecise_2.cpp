@@ -520,4 +520,42 @@ extern "C" DECOMP_NOINLINE int GetEntArrayByNameWildCard_140E46D50(VM* vm)
     }
     return 1;
 }
+
+namespace
+{
+struct PathTrack
+{
+    u8 pad[0xb10];
+    int target;
+    int limit;
+    int count;
+};
+struct PathCorner
+{
+    byte pad[0xb18];
+    const char* nextName;
+    int reserved;
+    int track;
+};
+extern "C" PathTrack** g_PathTracks_165C561A8;
+extern "C" u8 g_BaseEntityType_142895798[];
+extern "C" u8 g_PathCornerType_142899510[];
+extern "C" PathCorner* CastPathCorner_14119FA5C(u8*, int, void*, void*, int);
+}
+
+// @decomp va=0x140d74dc0 size=145 symbol=PathCorner_FindNext_140D74DC0 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE PathCorner* PathCorner_FindNext_140D74DC0(PathCorner* self)
+{
+    const char* name = self->nextName;
+    if (!name)
+        return nullptr;
+    u8* entity = FindByName_140D37240(g_entities_14241F1A8, nullptr, name, nullptr, nullptr, nullptr, nullptr);
+    PathCorner* next = CastPathCorner_14119FA5C(entity, 0, g_BaseEntityType_142895798, g_PathCornerType_142899510, 0);
+    if (!next || next->track == -1)
+        return nullptr;
+    PathTrack* track = g_PathTracks_165C561A8[next->track];
+    if (!track || track->count >= track->limit || track->target == -1)
+        return nullptr;
+    return next;
+}
 } // namespace src_u2

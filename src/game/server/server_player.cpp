@@ -1,6 +1,6 @@
 // Server-side player network variables, trace filters, combat character, and entity methods.
 
-#include "tier0/platform.h"
+#include "vscript/script_receiver.h"
 
 struct INetVarProxy_SP
 {
@@ -287,543 +287,313 @@ extern "C" DECOMP_NOINLINE void CBaseEntity_SetOwnerLink(CScriptEntState_SP* sel
         self->m_pChildLink->m_pBackLink = self;
 }
 
-
-struct SQObject_SP
-{
-    u32 m_nType;                // +0x00
-    u32 pad_04;
-    union
-    {
-        s32 m_nInt;
-        f32 m_flFloat;
-        void* m_pPtr;
-    };                          // +0x08
-};
-
-struct SQSharedState_SP
-{
-    u8 pad_00[0x4428];
-    void* m_pErrorHandler;      // +0x4428
-    u8 pad_4430[0x08];
-    s32 m_bHasError;            // +0x4438
-};
-
-struct SQVM_SP
-{
-    u8 pad_00[0x58];
-    SQObject_SP* m_pStackBase;  // +0x58
-    SQSharedState_SP* m_pShared; // +0x60
-};
-
-extern "C" u8 sq_getentity_SP(SQVM_SP* vm, void** outEnt);
-extern "C" void SQScript_ReportError_SP(void* handler, SQVM_SP* vm);
-extern "C" void sq_pushbool_SP(SQVM_SP* vm, bool val);
-extern "C" void sq_pushentity_SP(SQVM_SP* vm, void* ent);
-extern "C" void SQServer_VoidCall_SP(void* ent);
-extern "C" void SQServer_IntCall_SP(void* ent, s32 val);
-extern "C" void SQServer_FloatCall_SP(void* ent, f32 val);
-extern "C" bool SQServer_BoolQuery_SP(void* ent);
-extern "C" void* SQServer_PtrQuery_SP(void* ent);
-
-static FORCEINLINE s32 SQCheckError_SP(SQVM_SP* vm, s32 retCount)
-{
-    SQSharedState_SP* shared = vm->m_pShared;
-    if (shared->m_bHasError == 0)
-        return retCount;
-    SQScript_ReportError_SP(shared->m_pErrorHandler, vm);
-    return -1;
-}
+extern "C" void Net_Set_140c2d3a0(void* ent);
+extern "C" void ScriptMover_ValidateAndRun_140C22D10(void* ent);
+extern "C" void ClearNetworkPair_140C24BD0(void* ent);
+extern "C" void ScriptMover_StopMode4_SEO2(void* ent);
+extern "C" void VoidCall_140C248C0(void* ent);
+extern "C" void ScriptMover_ClearMode_140C1FF50(void* ent);
+extern "C" void CScriptMover_ClearYawLock_140C1FB40(void* ent);
+extern "C" void VoidCall_140C03250(void* ent);
+extern "C" void DissolveDecoy_140BD9F10(void* ent);
+extern "C" void KillDecoy_140BDA150(void* ent);
+extern "C" void Net_Set_140c2d350(void* ent, s32 val);
+extern "C" void Net_Set_140c2d300(void* ent, s32 val);
+extern "C" void Net_Set_140c2d2c0(void* ent, s32 val);
+extern "C" void EntB61_SetVal(void* ent, s32 val);
+extern "C" void BaseEntity_SetShieldHealth_140D0C0C0(void* ent, s32 val);
+extern "C" void IntCall_140B5AD00(void* ent, s32 val);
+extern "C" void IntCall_140B5AC90(void* ent, s32 val);
+extern "C" void Highlight_SetActiveCtx_140B5A5D0(void* ent, s32 val);
+extern "C" void Entity_SetCustomState_140D09340(void* ent, s32 val);
+extern "C" void Entity_SetZOrder_140D092A0(void* ent, s32 val);
+extern "C" void CScriptMover_SetPhysParam140C(void* ent, f32 val);
+extern "C" void CScriptMover_SetPhysParam1408(void* ent, f32 val);
+extern "C" void CScriptMover_SetPhysParamEC(void* ent, f32 val);
+extern "C" void Shake_SetMagnitude_140C1FCD0(void* ent, f32 val);
+extern "C" void CScriptMover_SetPhysParamE4(void* ent, f32 val);
+extern "C" void CScriptMover_SetPhysParamF4(void* ent, f32 val);
+extern "C" void Method_SetMoverPhysics_140C1FB10(void* ent, f32 val);
+extern "C" void ScriptMover_SetMode3Z_140C1FAA0(void* ent, f32 val);
+extern "C" void CScriptMover_SetPhysParamD4(void* ent, f32 val);
+extern "C" void FloatCall_140D091F0(void* ent, f32 val);
+extern "C" bool ServerEnt_CmpEq_0x140c24d80(void* ent);
+extern "C" bool BoolQuery_1404D61C4(void* ent);
+extern "C" bool BoolQuery_1404D6260(void* ent);
+extern "C" bool BoolQuery_1404D6248(void* ent);
+extern "C" bool BoolQuery_140D2A240(void* ent);
+extern "C" bool BoolQuery_140D2A180(void* ent);
+extern "C" bool BoolQuery_140D2A1F8(void* ent);
+extern "C" bool BoolQuery_140D2A234(void* ent);
+extern "C" void* Zipline_WalkChainB_Sv_140fea100(void* ent);
+extern "C" void SQVM_PushEntObjNullGS(ScriptBinding::VM* vm, void* value);
+extern "C" void* Zipline_WalkChainA_Sv_140fea010(void* ent);
+extern "C" void* ServerEnt_TailThunk_0x140c24f70(void* ent);
+extern "C" void* Server_ResolveHandle_140c24d50(void* ent);
+extern "C" void* ScriptMover_GetDataPtr_140C1FA20(void* ent);
+extern "C" void sq_pushvector_141061D30(ScriptBinding::VM* vm, void* value);
+extern "C" void* EntCV2_ReleaseSlotAC4(void* ent);
 
 // @decomp va=0x140c87c80 symbol=SQ_ServerPlayer_void0_0x140c87c80 status=cleaned name=SQ_ServerPlayer_void0_0x140c87c80 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c87c80(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c87c80(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQServer_VoidCall_SP(ent);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiver(vm, Net_Set_140c2d3a0);
 }
 
 // @decomp va=0x140c886a0 symbol=SQ_ServerPlayer_void0_0x140c886a0 status=cleaned name=SQ_ServerPlayer_void0_0x140c886a0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c886a0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c886a0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQServer_VoidCall_SP(ent);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiver(vm, ScriptMover_ValidateAndRun_140C22D10);
 }
 
 // @decomp va=0x140c88850 symbol=SQ_ServerPlayer_void0_0x140c88850 status=cleaned name=SQ_ServerPlayer_void0_0x140c88850 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c88850(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c88850(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQServer_VoidCall_SP(ent);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiver(vm, ClearNetworkPair_140C24BD0);
 }
 
 // @decomp va=0x140c889b0 symbol=SQ_ServerPlayer_void0_0x140c889b0 status=cleaned name=SQ_ServerPlayer_void0_0x140c889b0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c889b0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c889b0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQServer_VoidCall_SP(ent);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiver(vm, ScriptMover_StopMode4_SEO2);
 }
 
 // @decomp va=0x140c88a00 symbol=SQ_ServerPlayer_void0_0x140c88a00 status=cleaned name=SQ_ServerPlayer_void0_0x140c88a00 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c88a00(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c88a00(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQServer_VoidCall_SP(ent);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiver(vm, VoidCall_140C248C0);
 }
 
 // @decomp va=0x140c88ef0 symbol=SQ_ServerPlayer_void0_0x140c88ef0 status=cleaned name=SQ_ServerPlayer_void0_0x140c88ef0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c88ef0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c88ef0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQServer_VoidCall_SP(ent);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiver(vm, ScriptMover_ClearMode_140C1FF50);
 }
 
 // @decomp va=0x140c89590 symbol=SQ_ServerPlayer_void0_0x140c89590 status=cleaned name=SQ_ServerPlayer_void0_0x140c89590 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c89590(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c89590(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQServer_VoidCall_SP(ent);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiver(vm, CScriptMover_ClearYawLock_140C1FB40);
 }
 
 // @decomp va=0x140c8c770 symbol=SQ_ServerPlayer_void0_0x140c8c770 status=cleaned name=SQ_ServerPlayer_void0_0x140c8c770 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c8c770(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c8c770(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQServer_VoidCall_SP(ent);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiver(vm, VoidCall_140C03250);
 }
 
 // @decomp va=0x140c8d690 symbol=SQ_ServerPlayer_void0_0x140c8d690 status=cleaned name=SQ_ServerPlayer_void0_0x140c8d690 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c8d690(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c8d690(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQServer_VoidCall_SP(ent);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiver(vm, DissolveDecoy_140BD9F10);
 }
 
 // @decomp va=0x140c8d6e0 symbol=SQ_ServerPlayer_void0_0x140c8d6e0 status=cleaned name=SQ_ServerPlayer_void0_0x140c8d6e0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c8d6e0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_void0_0x140c8d6e0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQServer_VoidCall_SP(ent);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiver(vm, KillDecoy_140BDA150);
 }
 
 // @decomp va=0x140c87cd0 symbol=SQ_ServerPlayer_int1_0x140c87cd0 status=cleaned name=SQ_ServerPlayer_int1_0x140c87cd0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140c87cd0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140c87cd0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQServer_IntCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, Net_Set_140c2d350);
 }
 
 // @decomp va=0x140c87d40 symbol=SQ_ServerPlayer_int1_0x140c87d40 status=cleaned name=SQ_ServerPlayer_int1_0x140c87d40 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140c87d40(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140c87d40(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQServer_IntCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, Net_Set_140c2d300);
 }
 
 // @decomp va=0x140c87db0 symbol=SQ_ServerPlayer_int1_0x140c87db0 status=cleaned name=SQ_ServerPlayer_int1_0x140c87db0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140c87db0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140c87db0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQServer_IntCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, Net_Set_140c2d2c0);
 }
 
 // @decomp va=0x140d13cc0 symbol=SQ_ServerPlayer_int1_0x140d13cc0 status=cleaned name=SQ_ServerPlayer_int1_0x140d13cc0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140d13cc0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140d13cc0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQServer_IntCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, EntB61_SetVal);
 }
 
 // @decomp va=0x140d149c0 symbol=SQ_ServerPlayer_int1_0x140d149c0 status=cleaned name=SQ_ServerPlayer_int1_0x140d149c0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140d149c0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140d149c0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQServer_IntCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, BaseEntity_SetShieldHealth_140D0C0C0);
 }
 
 // @decomp va=0x140d15560 symbol=SQ_ServerPlayer_int1_0x140d15560 status=cleaned name=SQ_ServerPlayer_int1_0x140d15560 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140d15560(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140d15560(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQServer_IntCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, IntCall_140B5AD00);
 }
 
 // @decomp va=0x140d155d0 symbol=SQ_ServerPlayer_int1_0x140d155d0 status=cleaned name=SQ_ServerPlayer_int1_0x140d155d0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140d155d0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140d155d0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQServer_IntCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, IntCall_140B5AC90);
 }
 
 // @decomp va=0x140d15cc0 symbol=SQ_ServerPlayer_int1_0x140d15cc0 status=cleaned name=SQ_ServerPlayer_int1_0x140d15cc0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140d15cc0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140d15cc0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQServer_IntCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, Highlight_SetActiveCtx_140B5A5D0);
 }
 
 // @decomp va=0x140d16a50 symbol=SQ_ServerPlayer_int1_0x140d16a50 status=cleaned name=SQ_ServerPlayer_int1_0x140d16a50 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140d16a50(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140d16a50(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQServer_IntCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, Entity_SetCustomState_140D09340);
 }
 
 // @decomp va=0x140d16ac0 symbol=SQ_ServerPlayer_int1_0x140d16ac0 status=cleaned name=SQ_ServerPlayer_int1_0x140d16ac0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140d16ac0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_int1_0x140d16ac0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQServer_IntCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, Entity_SetZOrder_140D092A0);
 }
 
 // @decomp va=0x140c88d60 symbol=SQ_ServerPlayer_flt1_0x140c88d60 status=cleaned name=SQ_ServerPlayer_flt1_0x140c88d60 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c88d60(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c88d60(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQServer_FloatCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, CScriptMover_SetPhysParam140C);
 }
 
 // @decomp va=0x140c88e80 symbol=SQ_ServerPlayer_flt1_0x140c88e80 status=cleaned name=SQ_ServerPlayer_flt1_0x140c88e80 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c88e80(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c88e80(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQServer_FloatCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, CScriptMover_SetPhysParam1408);
 }
 
 // @decomp va=0x140c89110 symbol=SQ_ServerPlayer_flt1_0x140c89110 status=cleaned name=SQ_ServerPlayer_flt1_0x140c89110 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c89110(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c89110(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQServer_FloatCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, CScriptMover_SetPhysParamEC);
 }
 
 // @decomp va=0x140c892e0 symbol=SQ_ServerPlayer_flt1_0x140c892e0 status=cleaned name=SQ_ServerPlayer_flt1_0x140c892e0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c892e0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c892e0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQServer_FloatCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, Shake_SetMagnitude_140C1FCD0);
 }
 
 // @decomp va=0x140c89350 symbol=SQ_ServerPlayer_flt1_0x140c89350 status=cleaned name=SQ_ServerPlayer_flt1_0x140c89350 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c89350(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c89350(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQServer_FloatCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, CScriptMover_SetPhysParamE4);
 }
 
 // @decomp va=0x140c89470 symbol=SQ_ServerPlayer_flt1_0x140c89470 status=cleaned name=SQ_ServerPlayer_flt1_0x140c89470 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c89470(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c89470(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQServer_FloatCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, CScriptMover_SetPhysParamF4);
 }
 
 // @decomp va=0x140c895e0 symbol=SQ_ServerPlayer_flt1_0x140c895e0 status=cleaned name=SQ_ServerPlayer_flt1_0x140c895e0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c895e0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c895e0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQServer_FloatCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, Method_SetMoverPhysics_140C1FB10);
 }
 
 // @decomp va=0x140c89700 symbol=SQ_ServerPlayer_flt1_0x140c89700 status=cleaned name=SQ_ServerPlayer_flt1_0x140c89700 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c89700(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c89700(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQServer_FloatCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, ScriptMover_SetMode3Z_140C1FAA0);
 }
 
 // @decomp va=0x140c89940 symbol=SQ_ServerPlayer_flt1_0x140c89940 status=cleaned name=SQ_ServerPlayer_flt1_0x140c89940 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c89940(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140c89940(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQServer_FloatCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, CScriptMover_SetPhysParamD4);
 }
 
 // @decomp va=0x140d16ce0 symbol=SQ_ServerPlayer_flt1_0x140d16ce0 status=cleaned name=SQ_ServerPlayer_flt1_0x140d16ce0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140d16ce0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_flt1_0x140d16ce0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    SQObject_SP* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQServer_FloatCall_SP(ent, val);
-    return SQCheckError_SP(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, FloatCall_140D091F0);
 }
 
 // @decomp va=0x140c886f0 symbol=SQ_ServerPlayer_boolr_0x140c886f0 status=cleaned name=SQ_ServerPlayer_boolr_0x140c886f0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140c886f0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140c886f0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    bool res = SQServer_BoolQuery_SP(ent);
-    sq_pushbool_SP(vm, res);
-    return SQCheckError_SP(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, ServerEnt_CmpEq_0x140c24d80);
 }
 
 // @decomp va=0x140d16ea0 symbol=SQ_ServerPlayer_boolr_0x140d16ea0 status=cleaned name=SQ_ServerPlayer_boolr_0x140d16ea0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140d16ea0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140d16ea0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    bool res = SQServer_BoolQuery_SP(ent);
-    sq_pushbool_SP(vm, res);
-    return SQCheckError_SP(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, BoolQuery_1404D61C4);
 }
 
 // @decomp va=0x140d16f00 symbol=SQ_ServerPlayer_boolr_0x140d16f00 status=cleaned name=SQ_ServerPlayer_boolr_0x140d16f00 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140d16f00(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140d16f00(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    bool res = SQServer_BoolQuery_SP(ent);
-    sq_pushbool_SP(vm, res);
-    return SQCheckError_SP(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, BoolQuery_1404D6260);
 }
 
 // @decomp va=0x140d16f60 symbol=SQ_ServerPlayer_boolr_0x140d16f60 status=cleaned name=SQ_ServerPlayer_boolr_0x140d16f60 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140d16f60(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140d16f60(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    bool res = SQServer_BoolQuery_SP(ent);
-    sq_pushbool_SP(vm, res);
-    return SQCheckError_SP(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, BoolQuery_1404D6248);
 }
 
 // @decomp va=0x140d16fc0 symbol=SQ_ServerPlayer_boolr_0x140d16fc0 status=cleaned name=SQ_ServerPlayer_boolr_0x140d16fc0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140d16fc0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140d16fc0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    bool res = SQServer_BoolQuery_SP(ent);
-    sq_pushbool_SP(vm, res);
-    return SQCheckError_SP(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, BoolQuery_140D2A240);
 }
 
 // @decomp va=0x140d17020 symbol=SQ_ServerPlayer_boolr_0x140d17020 status=cleaned name=SQ_ServerPlayer_boolr_0x140d17020 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140d17020(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140d17020(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    bool res = SQServer_BoolQuery_SP(ent);
-    sq_pushbool_SP(vm, res);
-    return SQCheckError_SP(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, BoolQuery_140D2A180);
 }
 
 // @decomp va=0x140d17080 symbol=SQ_ServerPlayer_boolr_0x140d17080 status=cleaned name=SQ_ServerPlayer_boolr_0x140d17080 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140d17080(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140d17080(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    bool res = SQServer_BoolQuery_SP(ent);
-    sq_pushbool_SP(vm, res);
-    return SQCheckError_SP(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, BoolQuery_140D2A1F8);
 }
 
 // @decomp va=0x140d170e0 symbol=SQ_ServerPlayer_boolr_0x140d170e0 status=cleaned name=SQ_ServerPlayer_boolr_0x140d170e0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140d170e0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_boolr_0x140d170e0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    bool res = SQServer_BoolQuery_SP(ent);
-    sq_pushbool_SP(vm, res);
-    return SQCheckError_SP(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, BoolQuery_140D2A234);
 }
 
 // @decomp va=0x140c879a0 symbol=SQ_ServerPlayer_ptrr_0x140c879a0 status=cleaned name=SQ_ServerPlayer_ptrr_0x140c879a0 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_ptrr_0x140c879a0(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_ptrr_0x140c879a0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    void* res = SQServer_PtrQuery_SP(ent);
-    sq_pushentity_SP(vm, res);
-    return SQCheckError_SP(vm, 1);
+    return ScriptBinding::PushReceiverResult(vm, Zipline_WalkChainB_Sv_140fea100, SQVM_PushEntObjNullGS);
 }
 
 // @decomp va=0x140c87a00 symbol=SQ_ServerPlayer_ptrr_0x140c87a00 status=cleaned name=SQ_ServerPlayer_ptrr_0x140c87a00 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_ptrr_0x140c87a00(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_ptrr_0x140c87a00(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    void* res = SQServer_PtrQuery_SP(ent);
-    sq_pushentity_SP(vm, res);
-    return SQCheckError_SP(vm, 1);
+    return ScriptBinding::PushReceiverResult(vm, Zipline_WalkChainA_Sv_140fea010, SQVM_PushEntObjNullGS);
 }
 
 // @decomp va=0x140c88090 symbol=SQ_ServerPlayer_ptrr_0x140c88090 status=cleaned name=SQ_ServerPlayer_ptrr_0x140c88090 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_ptrr_0x140c88090(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_ptrr_0x140c88090(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    void* res = SQServer_PtrQuery_SP(ent);
-    sq_pushentity_SP(vm, res);
-    return SQCheckError_SP(vm, 1);
+    return ScriptBinding::PushReceiverResult(vm, ServerEnt_TailThunk_0x140c24f70, SQVM_PushEntObjNullGS);
 }
 
 // @decomp va=0x140c88750 symbol=SQ_ServerPlayer_ptrr_0x140c88750 status=cleaned name=SQ_ServerPlayer_ptrr_0x140c88750 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_ptrr_0x140c88750(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_ptrr_0x140c88750(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    void* res = SQServer_PtrQuery_SP(ent);
-    sq_pushentity_SP(vm, res);
-    return SQCheckError_SP(vm, 1);
+    return ScriptBinding::PushReceiverResult(vm, Server_ResolveHandle_140c24d50, SQVM_PushEntObjNullGS);
 }
 
 // @decomp va=0x140c89770 symbol=SQ_ServerPlayer_ptrr_0x140c89770 status=cleaned name=SQ_ServerPlayer_ptrr_0x140c89770 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_ptrr_0x140c89770(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_ptrr_0x140c89770(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    void* res = SQServer_PtrQuery_SP(ent);
-    sq_pushentity_SP(vm, res);
-    return SQCheckError_SP(vm, 1);
+    return ScriptBinding::PushReceiverResult(vm, ScriptMover_GetDataPtr_140C1FA20, sq_pushvector_141061D30);
 }
 
 // @decomp va=0x140d14310 symbol=SQ_ServerPlayer_ptrr_0x140d14310 status=cleaned name=SQ_ServerPlayer_ptrr_0x140d14310 subsys=server_and_world
-extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_ptrr_0x140d14310(SQVM_SP* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_ServerPlayer_ptrr_0x140d14310(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_SP(vm, &ent))
-        return -1;
-    void* res = SQServer_PtrQuery_SP(ent);
-    sq_pushentity_SP(vm, res);
-    return SQCheckError_SP(vm, 1);
+    return ScriptBinding::PushReceiverResult(vm, EntCV2_ReleaseSlotAC4, SQVM_PushEntObjNullGS);
 }

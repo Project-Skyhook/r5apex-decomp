@@ -75,7 +75,13 @@ struct CTeamRatingBucket_SEH
     f32 m_Values[12];           // 0x30 bytes
 };
 
-extern "C" void* g_FunctorVTable_SEH[];
+extern "C" void* g_FunctorVTable_14151D620[];
+extern "C" void* g_FunctorVTable_14151AA28[];
+extern "C" void* g_FunctorVTable_141510598[];
+extern "C" void* g_FunctorVTable_14155AB00[];
+extern "C" void* g_FunctorVTable_141541490[];
+extern "C" void* g_FunctorVTable_141548E90[];
+extern "C" void* g_FunctorVTable_141329A98[];
 extern "C" CGlobalVars_SEH* g_pGlobals_SEH;
 extern "C" u32 g_nMaxTeams_SEH;
 extern "C" u8 sq_getentity_SEH(SQVM_SEH* vm, void** outEnt);
@@ -85,8 +91,10 @@ extern "C" void sq_pushstring_SEH(SQVM_SEH* vm, const char* s, s32 len);
 extern "C" void sq_pushentity_SEH(SQVM_SEH* vm, void* ent);
 extern "C" void ServerObj_DeleteSized_SEH(void* p, u64 sz);
 extern "C" void ServerEnt_ScriptError_SEH(const char* fmt, ...);
-extern "C" void SQEnt_SetIntCheckedCall_SEH(void* ent, s32 val);
-extern "C" void* SQEnt_GetSlotEntityCall_SEH(void* ent, s32 slot);
+extern "C" void ClearCollisionBits_140D07950(void* ent, s32 val);
+extern "C" void AddCollisionBits_140D07730(void* ent, s32 val);
+extern "C" void* GetWeaponBySlot_140B53310(void* ent, s32 slot);
+extern "C" void* EntInv_FindBestWeapon_140B536C0(void* ent, s32 slot);
 extern "C" s32 SpawnZone_LookupBucket_SEH(const char* name);
 extern "C" void SpawnZone_UpdateRatings_SEH(void* self);
 
@@ -113,7 +121,7 @@ static FORCEINLINE f32 SQGetFloat_SEH(SQObject_SEH* arg)
 // @decomp va=0x140d2a330 symbol=CFunctor_ScalarDtor_0x140d2a330 status=cleaned name=CFunctor::vfunc_2 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d2a330(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_14151D620;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0x10);
     return self;
@@ -122,7 +130,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d2a330(void** self, u3
 // @decomp va=0x140d36c80 symbol=CFunctor_ScalarDtor_0x140d36c80 status=cleaned name=shared_vfunc_d36c80 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d36c80(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_14151AA28;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0x10);
     return self;
@@ -131,7 +139,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d36c80(void** self, u3
 // @decomp va=0x140d637e0 symbol=CFunctor_ScalarDtor_0x140d637e0 status=cleaned name=CTEGibEvent::vfunc_2 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d637e0(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_141510598;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0x28);
     return self;
@@ -140,7 +148,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d637e0(void** self, u3
 // @decomp va=0x140d88b70 symbol=CFunctor_ScalarDtor_0x140d88b70 status=cleaned name=IServerNetworkable::vfunc_2 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d88b70(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_14155AB00;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0x20);
     return self;
@@ -149,7 +157,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d88b70(void** self, u3
 // @decomp va=0x140d88d80 symbol=CFunctor_ScalarDtor_0x140d88d80 status=cleaned name=CPlayerState::vfunc_2 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d88d80(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_141541490;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0x90);
     return self;
@@ -158,7 +166,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d88d80(void** self, u3
 // @decomp va=0x140d89570 symbol=CFunctor_ScalarDtor_0x140d89570 status=cleaned name=IPredictionSystem::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d89570(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_141548E90;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0x28);
     return self;
@@ -167,7 +175,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d89570(void** self, u3
 // @decomp va=0x140d8f4c0 symbol=CFunctor_ScalarDtor_0x140d8f4c0 status=cleaned name=PushPhysicsEntityEnumerator::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d8f4c0(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_141329A98;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0x20);
     return self;
@@ -176,7 +184,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140d8f4c0(void** self, u3
 // @decomp va=0x140dd9090 symbol=CFunctor_ScalarDtor_0x140dd9090 status=cleaned name=CPusherFinderEnum::vfunc_0 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140dd9090(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_141329A98;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0x10);
     return self;
@@ -185,7 +193,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140dd9090(void** self, u3
 // @decomp va=0x140e1c000 symbol=CFunctor_ScalarDtor_0x140e1c000 status=cleaned name=CTEBaseBeam::vfunc_2 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1c000(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_141510598;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0x58);
     return self;
@@ -194,7 +202,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1c000(void** self, u3
 // @decomp va=0x140e1c9c0 symbol=CFunctor_ScalarDtor_0x140e1c9c0 status=cleaned name=CTEBeamEntPoint::vfunc_2 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1c9c0(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_141510598;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0x78);
     return self;
@@ -203,7 +211,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1c9c0(void** self, u3
 // @decomp va=0x140e1d180 symbol=CFunctor_ScalarDtor_0x140e1d180 status=cleaned name=shared_vfunc_e1d180 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1d180(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_141510598;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0x60);
     return self;
@@ -212,7 +220,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1d180(void** self, u3
 // @decomp va=0x140e1d4b0 symbol=CFunctor_ScalarDtor_0x140e1d4b0 status=cleaned name=CTEBeamRingPoint::vfunc_2 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1d4b0(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_141510598;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0x70);
     return self;
@@ -221,7 +229,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1d4b0(void** self, u3
 // @decomp va=0x140e1e2c0 symbol=CFunctor_ScalarDtor_0x140e1e2c0 status=cleaned name=CTEBeamSpline::vfunc_2 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1e2c0(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_141510598;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0xe0);
     return self;
@@ -230,7 +238,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1e2c0(void** self, u3
 // @decomp va=0x140e1ee70 symbol=CFunctor_ScalarDtor_0x140e1ee70 status=cleaned name=CTEEffectDispatch::vfunc_2 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1ee70(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_141510598;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0xa0);
     return self;
@@ -239,7 +247,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e1ee70(void** self, u3
 // @decomp va=0x140e21130 symbol=CFunctor_ScalarDtor_0x140e21130 status=cleaned name=CTEPhysicsProp::vfunc_2 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e21130(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_141510598;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0x50);
     return self;
@@ -248,7 +256,7 @@ extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e21130(void** self, u3
 // @decomp va=0x140e216a0 symbol=CFunctor_ScalarDtor_0x140e216a0 status=cleaned name=CTESoundDispatch::vfunc_2 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void* CFunctor_ScalarDtor_0x140e216a0(void** self, u32 flags)
 {
-    *self = g_FunctorVTable_SEH;
+    *self = g_FunctorVTable_141510598;
     if (flags & 1)
         ServerObj_DeleteSized_SEH(self, 0x38);
     return self;
@@ -486,7 +494,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetIntChecked_0x140d17d50(SQVM_SEH* 
         return -1;
     u32 val = (u32)SQGetInt_SEH(&vm->m_pStackBase[1]);
     if (val <= 0x200000u)
-        SQEnt_SetIntCheckedCall_SEH(ent, (s32)val);
+        ClearCollisionBits_140D07950(ent, (s32)val);
     else
         ServerEnt_ScriptError_SEH("SetUsableValue argument %d invalid\n");
     return SQCheckError_SEH(vm, 0);
@@ -500,7 +508,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_SetIntChecked_0x140d17dd0(SQVM_SEH* 
         return -1;
     u32 val = (u32)SQGetInt_SEH(&vm->m_pStackBase[1]);
     if (val <= 0x200000u)
-        SQEnt_SetIntCheckedCall_SEH(ent, (s32)val);
+        AddCollisionBits_140D07730(ent, (s32)val);
     else
         ServerEnt_ScriptError_SEH("SetUsableValue argument %d invalid\n");
     return SQCheckError_SEH(vm, 0);
@@ -521,7 +529,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetSlotEnt_0x140d20dd0(SQVM_SEH* vm)
     }
     else
     {
-        res = SQEnt_GetSlotEntityCall_SEH(ent, (s32)slot);
+        res = GetWeaponBySlot_140B53310(ent, (s32)slot);
     }
     sq_pushentity_SEH(vm, res);
     return SQCheckError_SEH(vm, 1);
@@ -542,7 +550,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_GetSlotEnt_0x140d20ee0(SQVM_SEH* vm)
     }
     else
     {
-        res = SQEnt_GetSlotEntityCall_SEH(ent, (s32)slot);
+        res = EntInv_FindBestWeapon_140B536C0(ent, (s32)slot);
     }
     sq_pushentity_SEH(vm, res);
     return SQCheckError_SEH(vm, 1);

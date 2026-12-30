@@ -1,6 +1,6 @@
 // Shared projectile, ODE physics geometry, particle operator, and weapon script helpers.
 
-#include "tier0/platform.h"
+#include "vscript/script_receiver.h"
 #include "mathlib/vector.h"
 
 struct CPhysicsWorld_PS
@@ -181,428 +181,243 @@ extern "C" DECOMP_NOINLINE u64 C_INIT_InitialRepulsionVelocity_GetControlPointMa
     return mask;
 }
 
-struct SQObject_PS
-{
-    u32 m_nType;                // +0x00
-    u32 pad_04;
-    union
-    {
-        s32 m_nInt;
-        f32 m_flFloat;
-        void* m_pPtr;
-    };                          // +0x08
-};
-
-struct SQSharedState_PS
-{
-    u8 pad_00[0x4428];
-    void* m_pErrorHandler;      // +0x4428
-    u8 pad_4430[0x08];
-    s32 m_bHasError;            // +0x4438
-};
-
-struct SQVM_PS
-{
-    u8 pad_00[0x58];
-    SQObject_PS* m_pStackBase;  // +0x58
-    SQSharedState_PS* m_pShared; // +0x60
-};
-
-extern "C" u8 sq_getentity_PS(SQVM_PS* vm, void** outEnt);
-extern "C" void SQScript_ReportError_PS(void* handler, SQVM_PS* vm);
-extern "C" void sq_pushbool_PS(SQVM_PS* vm, bool val);
-extern "C" void sq_pushentity_PS(SQVM_PS* vm, void* ent);
-extern "C" void SQProj_VoidCall_PS(void* ent);
-extern "C" void SQProj_IntCall_PS(void* ent, s32 val);
-extern "C" void SQProj_FloatCall_PS(void* ent, f32 val);
-extern "C" bool SQProj_BoolQuery_PS(void* ent);
-extern "C" void* SQProj_PtrQuery_PS(void* ent);
-
-static FORCEINLINE s32 SQCheckError_PS(SQVM_PS* vm, s32 retCount)
-{
-    SQSharedState_PS* shared = vm->m_pShared;
-    if (shared->m_bHasError == 0)
-        return retCount;
-    SQScript_ReportError_PS(shared->m_pErrorHandler, vm);
-    return -1;
-}
+extern "C" void VoidCall_1403CC3D0(void* ent);
+extern "C" void Hud_ClearFlag10(void* ent);
+extern "C" void Hud_SetFlag10(void* ent);
+extern "C" void CombatSmall_1409cfa10(void* ent);
+extern "C" void CombatSmall_140a04f50(void* ent);
+extern "C" void CombatLeaf_1409dfc30(void* ent);
+extern "C" void SoundEffect_ResetSoundIndex(void* ent);
+extern "C" void Proxy_CopyAppearance_1409CAA00(void* ent);
+extern "C" void HudElement_OffsetX(void* ent, s32 val);
+extern "C" void HudElement_SetY(void* ent, s32 val);
+extern "C" void HudElement_SetX(void* ent, s32 val);
+extern "C" void CClientScriptHudElement_SetScreenClampType(void* ent, s32 val);
+extern "C" void Hud_Set_14097de60(void* ent, s32 val);
+extern "C" void CHudCrosshair_ClearSlotActiveB(void* ent, s32 val);
+extern "C" void CHudCrosshair_ClearSlotActiveA(void* ent, s32 val);
+extern "C" void CombatLeaf_1409ff430(void* ent, s32 val);
+extern "C" void Weapon_StartSustainedDischarge_140a436c0(void* ent, f32 val);
+extern "C" void C_WeaponX_SetPairTime(void* ent, f32 val);
+extern "C" void CliCharge_SetFrac_140a50bb0(void* ent, f32 val);
+extern "C" void FloatCall_140A50B00(void* ent, f32 val);
+extern "C" void FloatCall_1406BD758(void* ent, f32 val);
+extern "C" void SetTraceVolumeRadius_140FB2060(void* ent, f32 val);
+extern "C" bool Weapon_HasSustainedAlt_140a43710(void* ent);
+extern "C" bool C_WeaponX_IsReloadingClient(void* ent);
+extern "C" bool Weapon_HasSustainedFire_140a43510(void* ent);
+extern "C" bool CombatLeaf_140a5b280(void* ent);
+extern "C" bool BoolQuery_140A4FDF0(void* ent);
+extern "C" bool CombatLeaf_140a5b0a0(void* ent);
+extern "C" bool CombatLeaf_140a5b090(void* ent);
+extern "C" bool CombatLeaf_140a5b170(void* ent);
+extern "C" void* ClEHandle_Get_140a506a0(void* ent);
+extern "C" void SQVM_PushEntObjNull_5a90b0(ScriptBinding::VM* vm, void* value);
+extern "C" void* ClEHandle_Get_140a4d3c0(void* ent);
+extern "C" void* PtrQuery_140FFC8E0(void* ent);
+extern "C" void SQVM_PushEntObjNullGS(ScriptBinding::VM* vm, void* value);
+extern "C" void* SvEHandle_Get_141038280(void* ent);
 
 // @decomp va=0x1409c32a0 symbol=SQ_Projectile_void0_0x1409c32a0 status=cleaned name=SQ_Projectile_void0_0x1409c32a0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x1409c32a0(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x1409c32a0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQProj_VoidCall_PS(ent);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiver(vm, VoidCall_1403CC3D0);
 }
 
 // @decomp va=0x1409c32f0 symbol=SQ_Projectile_void0_0x1409c32f0 status=cleaned name=SQ_Projectile_void0_0x1409c32f0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x1409c32f0(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x1409c32f0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQProj_VoidCall_PS(ent);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiver(vm, Hud_ClearFlag10);
 }
 
 // @decomp va=0x1409c3420 symbol=SQ_Projectile_void0_0x1409c3420 status=cleaned name=SQ_Projectile_void0_0x1409c3420 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x1409c3420(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x1409c3420(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQProj_VoidCall_PS(ent);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiver(vm, Hud_SetFlag10);
 }
 
 // @decomp va=0x140a1ba70 symbol=SQ_Projectile_void0_0x140a1ba70 status=cleaned name=SQ_Projectile_void0_0x140a1ba70 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x140a1ba70(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x140a1ba70(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQProj_VoidCall_PS(ent);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiver(vm, CombatSmall_1409cfa10);
 }
 
 // @decomp va=0x140a1bef0 symbol=SQ_Projectile_void0_0x140a1bef0 status=cleaned name=SQ_Projectile_void0_0x140a1bef0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x140a1bef0(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x140a1bef0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQProj_VoidCall_PS(ent);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiver(vm, CombatSmall_140a04f50);
 }
 
 // @decomp va=0x140a1bf40 symbol=SQ_Projectile_void0_0x140a1bf40 status=cleaned name=SQ_Projectile_void0_0x140a1bf40 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x140a1bf40(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x140a1bf40(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQProj_VoidCall_PS(ent);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiver(vm, CombatLeaf_1409dfc30);
 }
 
 // @decomp va=0x140a1ca70 symbol=SQ_Projectile_void0_0x140a1ca70 status=cleaned name=SQ_Projectile_void0_0x140a1ca70 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x140a1ca70(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x140a1ca70(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQProj_VoidCall_PS(ent);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiver(vm, SoundEffect_ResetSoundIndex);
 }
 
 // @decomp va=0x140a1d920 symbol=SQ_Projectile_void0_0x140a1d920 status=cleaned name=SQ_Projectile_void0_0x140a1d920 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x140a1d920(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_void0_0x140a1d920(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQProj_VoidCall_PS(ent);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiver(vm, Proxy_CopyAppearance_1409CAA00);
 }
 
 // @decomp va=0x1409c1330 symbol=SQ_Projectile_int1_0x1409c1330 status=cleaned name=SQ_Projectile_int1_0x1409c1330 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x1409c1330(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x1409c1330(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQObject_PS* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQProj_IntCall_PS(ent, val);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, HudElement_OffsetX);
 }
 
 // @decomp va=0x1409c13a0 symbol=SQ_Projectile_int1_0x1409c13a0 status=cleaned name=SQ_Projectile_int1_0x1409c13a0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x1409c13a0(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x1409c13a0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQObject_PS* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQProj_IntCall_PS(ent, val);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, HudElement_SetY);
 }
 
 // @decomp va=0x1409c1410 symbol=SQ_Projectile_int1_0x1409c1410 status=cleaned name=SQ_Projectile_int1_0x1409c1410 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x1409c1410(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x1409c1410(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQObject_PS* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQProj_IntCall_PS(ent, val);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, HudElement_SetX);
 }
 
 // @decomp va=0x1409c1e50 symbol=SQ_Projectile_int1_0x1409c1e50 status=cleaned name=SQ_Projectile_int1_0x1409c1e50 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x1409c1e50(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x1409c1e50(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQObject_PS* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQProj_IntCall_PS(ent, val);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, CClientScriptHudElement_SetScreenClampType);
 }
 
 // @decomp va=0x1409c3080 symbol=SQ_Projectile_int1_0x1409c3080 status=cleaned name=SQ_Projectile_int1_0x1409c3080 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x1409c3080(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x1409c3080(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQObject_PS* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQProj_IntCall_PS(ent, val);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, Hud_Set_14097de60);
 }
 
 // @decomp va=0x1409c4160 symbol=SQ_Projectile_int1_0x1409c4160 status=cleaned name=SQ_Projectile_int1_0x1409c4160 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x1409c4160(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x1409c4160(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQObject_PS* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQProj_IntCall_PS(ent, val);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, CHudCrosshair_ClearSlotActiveB);
 }
 
 // @decomp va=0x1409c4250 symbol=SQ_Projectile_int1_0x1409c4250 status=cleaned name=SQ_Projectile_int1_0x1409c4250 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x1409c4250(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x1409c4250(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQObject_PS* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQProj_IntCall_PS(ent, val);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, CHudCrosshair_ClearSlotActiveA);
 }
 
 // @decomp va=0x140a1c320 symbol=SQ_Projectile_int1_0x140a1c320 status=cleaned name=SQ_Projectile_int1_0x140a1c320 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x140a1c320(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_int1_0x140a1c320(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQObject_PS* arg = &vm->m_pStackBase[1];
-    s32 val = (arg->m_nType == 0x5000002u) ? arg->m_nInt : (s32)arg->m_flFloat;
-    SQProj_IntCall_PS(ent, val);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiverInt(vm, CombatLeaf_1409ff430);
 }
 
 // @decomp va=0x140a62f00 symbol=SQ_Projectile_flt1_0x140a62f00 status=cleaned name=SQ_Projectile_flt1_0x140a62f00 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_flt1_0x140a62f00(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_flt1_0x140a62f00(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQObject_PS* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQProj_FloatCall_PS(ent, val);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, Weapon_StartSustainedDischarge_140a436c0);
 }
 
 // @decomp va=0x140a64730 symbol=SQ_Projectile_flt1_0x140a64730 status=cleaned name=SQ_Projectile_flt1_0x140a64730 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_flt1_0x140a64730(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_flt1_0x140a64730(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQObject_PS* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQProj_FloatCall_PS(ent, val);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, C_WeaponX_SetPairTime);
 }
 
 // @decomp va=0x140a668a0 symbol=SQ_Projectile_flt1_0x140a668a0 status=cleaned name=SQ_Projectile_flt1_0x140a668a0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_flt1_0x140a668a0(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_flt1_0x140a668a0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQObject_PS* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQProj_FloatCall_PS(ent, val);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, CliCharge_SetFrac_140a50bb0);
 }
 
 // @decomp va=0x140a66910 symbol=SQ_Projectile_flt1_0x140a66910 status=cleaned name=SQ_Projectile_flt1_0x140a66910 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_flt1_0x140a66910(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_flt1_0x140a66910(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQObject_PS* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQProj_FloatCall_PS(ent, val);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, FloatCall_140A50B00);
 }
 
 // @decomp va=0x140fe1370 symbol=SQ_Projectile_flt1_0x140fe1370 status=cleaned name=SQ_Projectile_flt1_0x140fe1370 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_flt1_0x140fe1370(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_flt1_0x140fe1370(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQObject_PS* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQProj_FloatCall_PS(ent, val);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, FloatCall_1406BD758);
 }
 
 // @decomp va=0x140fe20f0 symbol=SQ_Projectile_flt1_0x140fe20f0 status=cleaned name=SQ_Projectile_flt1_0x140fe20f0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_flt1_0x140fe20f0(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_flt1_0x140fe20f0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    SQObject_PS* arg = &vm->m_pStackBase[1];
-    f32 val = (arg->m_nType == 0x5000004u) ? arg->m_flFloat : (f32)arg->m_nInt;
-    SQProj_FloatCall_PS(ent, val);
-    return SQCheckError_PS(vm, 0);
+    return ScriptBinding::CallReceiverFloat(vm, SetTraceVolumeRadius_140FB2060);
 }
 
 // @decomp va=0x140a62ea0 symbol=SQ_Projectile_boolr_0x140a62ea0 status=cleaned name=SQ_Projectile_boolr_0x140a62ea0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a62ea0(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a62ea0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    bool res = SQProj_BoolQuery_PS(ent);
-    sq_pushbool_PS(vm, res);
-    return SQCheckError_PS(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, Weapon_HasSustainedAlt_140a43710);
 }
 
 // @decomp va=0x140a63230 symbol=SQ_Projectile_boolr_0x140a63230 status=cleaned name=SQ_Projectile_boolr_0x140a63230 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a63230(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a63230(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    bool res = SQProj_BoolQuery_PS(ent);
-    sq_pushbool_PS(vm, res);
-    return SQCheckError_PS(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, C_WeaponX_IsReloadingClient);
 }
 
 // @decomp va=0x140a63290 symbol=SQ_Projectile_boolr_0x140a63290 status=cleaned name=SQ_Projectile_boolr_0x140a63290 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a63290(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a63290(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    bool res = SQProj_BoolQuery_PS(ent);
-    sq_pushbool_PS(vm, res);
-    return SQCheckError_PS(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, Weapon_HasSustainedFire_140a43510);
 }
 
 // @decomp va=0x140a63980 symbol=SQ_Projectile_boolr_0x140a63980 status=cleaned name=SQ_Projectile_boolr_0x140a63980 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a63980(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a63980(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    bool res = SQProj_BoolQuery_PS(ent);
-    sq_pushbool_PS(vm, res);
-    return SQCheckError_PS(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, CombatLeaf_140a5b280);
 }
 
 // @decomp va=0x140a63bc0 symbol=SQ_Projectile_boolr_0x140a63bc0 status=cleaned name=SQ_Projectile_boolr_0x140a63bc0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a63bc0(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a63bc0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    bool res = SQProj_BoolQuery_PS(ent);
-    sq_pushbool_PS(vm, res);
-    return SQCheckError_PS(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, BoolQuery_140A4FDF0);
 }
 
 // @decomp va=0x140a64150 symbol=SQ_Projectile_boolr_0x140a64150 status=cleaned name=SQ_Projectile_boolr_0x140a64150 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a64150(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a64150(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    bool res = SQProj_BoolQuery_PS(ent);
-    sq_pushbool_PS(vm, res);
-    return SQCheckError_PS(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, CombatLeaf_140a5b0a0);
 }
 
 // @decomp va=0x140a641b0 symbol=SQ_Projectile_boolr_0x140a641b0 status=cleaned name=SQ_Projectile_boolr_0x140a641b0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a641b0(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a641b0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    bool res = SQProj_BoolQuery_PS(ent);
-    sq_pushbool_PS(vm, res);
-    return SQCheckError_PS(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, CombatLeaf_140a5b090);
 }
 
 // @decomp va=0x140a64370 symbol=SQ_Projectile_boolr_0x140a64370 status=cleaned name=SQ_Projectile_boolr_0x140a64370 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a64370(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_boolr_0x140a64370(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    bool res = SQProj_BoolQuery_PS(ent);
-    sq_pushbool_PS(vm, res);
-    return SQCheckError_PS(vm, 1);
+    return ScriptBinding::QueryReceiverBool(vm, CombatLeaf_140a5b170);
 }
 
 // @decomp va=0x140a66e20 symbol=SQ_Projectile_ptrr_0x140a66e20 status=cleaned name=SQ_Projectile_ptrr_0x140a66e20 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_ptrr_0x140a66e20(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_ptrr_0x140a66e20(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    void* res = SQProj_PtrQuery_PS(ent);
-    sq_pushentity_PS(vm, res);
-    return SQCheckError_PS(vm, 1);
+    return ScriptBinding::PushReceiverResult(vm, ClEHandle_Get_140a506a0, SQVM_PushEntObjNull_5a90b0);
 }
 
 // @decomp va=0x140a683a0 symbol=SQ_Projectile_ptrr_0x140a683a0 status=cleaned name=SQ_Projectile_ptrr_0x140a683a0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_ptrr_0x140a683a0(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_ptrr_0x140a683a0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    void* res = SQProj_PtrQuery_PS(ent);
-    sq_pushentity_PS(vm, res);
-    return SQCheckError_PS(vm, 1);
+    return ScriptBinding::PushReceiverResult(vm, ClEHandle_Get_140a4d3c0, SQVM_PushEntObjNull_5a90b0);
 }
 
 // @decomp va=0x141024bf0 symbol=SQ_Projectile_ptrr_0x141024bf0 status=cleaned name=SQ_Projectile_ptrr_0x141024bf0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_ptrr_0x141024bf0(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_ptrr_0x141024bf0(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    void* res = SQProj_PtrQuery_PS(ent);
-    sq_pushentity_PS(vm, res);
-    return SQCheckError_PS(vm, 1);
+    return ScriptBinding::PushReceiverResult(vm, PtrQuery_140FFC8E0, SQVM_PushEntObjNullGS);
 }
 
 // @decomp va=0x14103d220 symbol=SQ_Projectile_ptrr_0x14103d220 status=cleaned name=SQ_Projectile_ptrr_0x14103d220 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_Projectile_ptrr_0x14103d220(SQVM_PS* vm)
+extern "C" DECOMP_NOINLINE s32 SQ_Projectile_ptrr_0x14103d220(ScriptBinding::VM* vm)
 {
-    void* ent;
-    if (!sq_getentity_PS(vm, &ent))
-        return -1;
-    void* res = SQProj_PtrQuery_PS(ent);
-    sq_pushentity_PS(vm, res);
-    return SQCheckError_PS(vm, 1);
+    return ScriptBinding::PushReceiverResult(vm, SvEHandle_Get_141038280, SQVM_PushEntObjNullGS);
 }

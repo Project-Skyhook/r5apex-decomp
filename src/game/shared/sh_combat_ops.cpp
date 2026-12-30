@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "game/shared/dx_geom_move.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
@@ -824,40 +825,12 @@ static __forceinline void* LookupServer_w3g_wh(u32 h) {
     return nullptr;
 }
 
-struct DxGeom_w3g_wh {
-    u8 pad00[0x20];
-    DxGeom_w3g_wh* next;
-    DxGeom_w3g_wh** pprev;
-    DxGeom_w3g_wh* parent;
-    u32 flags;
-    u8 pad3c[0x34];
-    u8* body;
-};
+using PhysicsSpace::Geometry;
 
 // @decomp va=0x140a816d0 size=134 status=cleaned symbol=dxGeom_MarkMoved_w3g
-extern "C" DECOMP_NOINLINE void dxGeom_MarkMoved_w3g(DxGeom_w3g_wh* g) {
-    if (g->body) {
-        *reinterpret_cast<u64*>(g->body + 0x38) = 0;
-    }
-    for (DxGeom_w3g_wh* parent = g->parent; parent != nullptr; parent = g->parent) {
-        if ((g->flags & 0x41u) == 0x41u) {
-            break;
-        }
-        g->flags |= 0x43u;
-        if (g->next) {
-            g->next->pprev = g->pprev;
-        }
-        *g->pprev = g->next;
-        DxGeom_w3g_wh** head = reinterpret_cast<DxGeom_w3g_wh**>(reinterpret_cast<u8*>(parent) + 0x2e98);
-        g->next = *head;
-        g->pprev = head;
-        if (*head) {
-            (*head)->pprev = &g->next;
-        }
-        *head = g;
-        g = parent;
-    }
-    g->flags |= 0x43u;
+extern "C" DECOMP_NOINLINE void dxGeom_MarkMoved_w3g(Geometry* g)
+{
+    PhysicsSpace::MarkMoved(g);
 }
 
 // @decomp va=0x1409d55c0 size=129 status=cleaned symbol=Client_CanSpecialMove_w3g

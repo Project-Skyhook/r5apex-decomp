@@ -521,7 +521,8 @@ extern IWindowMgrHost*      g_pWindowMgrHost;
 extern IInputSystemHost*    g_pInputSystemHost;
 extern IVGuiSurfaceHost*    g_pVGuiSurfaceHost;
 extern IClientDLLHost*      g_pClientDLLHost;
-extern IMaterialSystemHost* g_pMaterialSystemHost;
+extern IMaterialSystemHost* g_HostMaterialSystem_14D40B320;
+extern IMaterialSystemHost* g_HostRenderDevice_14D40B378;
 extern IRenderDeviceSub*    g_pRenderDeviceSub;
 extern IStudioRenderHost*   g_pStudioRenderHost;
 extern ICvarHost*           g_pCvarHost;
@@ -544,7 +545,8 @@ extern ConVarHost*          g_pHostShowProgress;
 extern int                  g_nProgressDepth;
 extern float                g_flProgressFrameTime;
 extern float                g_flLastProgressTime;
-extern u8                   g_bHostClientActive;
+extern u8                   g_bHostClientActive_14B37D968;
+extern u8                   g_bHostWindowActive_14B37D969;
 extern u8                   g_bDemoPlayingHost;
 extern u8                   g_bDemoPausedHost;
 extern u8                   g_bDemoSkipFlag;
@@ -693,7 +695,7 @@ extern "C" void CGame_ShutdownWindow()
     if (g_GameWindowFlags.m_bActive)
     {
         g_GameWindowFlags.m_bFocusFlag = 0;
-        if (g_bHostClientActive && g_pClientDLLHost)
+        if (g_bHostWindowActive_14B37D969 && g_pClientDLLHost)
         {
             g_pClientDLLHost->OnWindowDeactivate();
             if (g_pClientDLLHost)
@@ -710,14 +712,14 @@ extern "C" void CGame_ShutdownWindow()
 // @decomp va=0x14024b430 symbol=Engine_FlushMaterialDevice status=cleaned name=sub_14024b430 subsys=engine_core
 extern "C" u8 Engine_FlushMaterialDevice()
 {
-    u8 prev = g_pMaterialSystemHost->SetRenderFlag(0, g_nMatRenderFlagParam);
+    u8 prev = g_HostMaterialSystem_14D40B320->SetRenderFlag(0, g_nMatRenderFlagParam);
     g_bMaterialDirtyFlag = 0;
     g_pRenderDeviceSub->FlushDevice();
     if (g_WorldPairHost.m_pWorld && g_pLevelClient_14b37da68)
     {
         MaterialSystem_NotifyLevelChange(true);
     }
-    return g_pMaterialSystemHost->SetRenderFlag(prev, g_nMatRenderFlagParam);
+    return g_HostMaterialSystem_14D40B320->SetRenderFlag(prev, g_nMatRenderFlagParam);
 }
 
 // @decomp va=0x14023ce90 symbol=Host_BroadcastServerStop status=cleaned name=sub_14023ce90 subsys=engine_core
@@ -889,12 +891,12 @@ extern "C" DECOMP_NOINLINE void EngineVGui_UpdateProgress()
         return;
 
     g_nProgressDepth++;
-    g_pMaterialSystemHost->BeginFrame(g_flProgressFrameTime);
+    g_HostRenderDevice_14D40B378->BeginFrame(g_flProgressFrameTime);
     g_EngineVGuiHost.AsIface()->Simulate();
     if (g_WorldPairHost.m_pWorld)
     {
         g_nHostLoopCount++;
-        if (g_bHostClientActive)
+        if (g_bHostClientActive_14B37D968)
         {
             EngineVGui_PreRenderWorld();
         }
@@ -902,10 +904,10 @@ extern "C" DECOMP_NOINLINE void EngineVGui_UpdateProgress()
     g_pStudioRenderHost->BeginFrame();
     EngineVGui_PaintProgress();
     EngineVGui_RenderOverlay();
-    g_pMaterialSystemHost->SwapBuffers();
+    g_HostRenderDevice_14D40B378->SwapBuffers();
     EngineVGui_FinishFrame();
     EngineVGui_UpdateNetGraph();
-    g_pMaterialSystemHost->EndFrame();
+    g_HostRenderDevice_14D40B378->EndFrame();
     g_nProgressDepth--;
 }
 
@@ -949,8 +951,8 @@ extern "C" void Party_CheckTargetMap()
 // @decomp va=0x14024af00 symbol=Video_SyncAndGetConfig status=cleaned name=Video_SyncAndGetConfig subsys=engine_core
 extern "C" VideoConfigBlock* Video_SyncAndGetConfig()
 {
-    g_pMaterialSystemHost->ReloadMaterials();
-    return g_pMaterialSystemHost->GetCurrentConfig();
+    g_HostRenderDevice_14D40B378->ReloadMaterials();
+    return g_HostRenderDevice_14D40B378->GetCurrentConfig();
 }
 
 // @decomp va=0x14024b080 symbol=Video_ResetSafeModeConfig status=cleaned name=Video_ResetSafeModeConfig subsys=engine_core
@@ -959,7 +961,7 @@ extern "C" void Video_ResetSafeModeConfig()
     ICommandLineHost* pCmd = g_bCmdLineInitHost ? g_CommandLineHost.AsIface() : nullptr;
     pCmd->RemoveParm("-safe");
     UpdateMaterialSystemConfig();
-    VideoConfigBlock* pCfg = g_pMaterialSystemHost->GetCurrentConfig();
+    VideoConfigBlock* pCfg = g_HostRenderDevice_14D40B378->GetCurrentConfig();
     UpdateCurrentVideoConfig(pCfg, 0);
 }
 
@@ -999,7 +1001,7 @@ extern "C" void Host_KickRenderJob()
 {
     if (g_nRenderFrameTarget != g_nRenderFrameCur)
     {
-        g_pMaterialSystemHost->FlushQueuedRender();
+        g_HostRenderDevice_14D40B378->FlushQueuedRender();
         g_nRenderFrameCur++;
         u32 jobId = g_nRenderFrameJobId;
         JT_FinishRenderJob(jobId, &g_JTJobSlotsHost[jobId & 0xFFF]);

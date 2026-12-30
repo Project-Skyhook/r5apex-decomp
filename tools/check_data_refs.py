@@ -24,6 +24,36 @@ ALLOCATOR_TARGETS = {
 }
 
 
+def thread_epoch_offset(pe, base):
+    """Validate the static initializer epoch against the TLS template and both CRT writers."""
+    tls = pe.DIRECTORY_ENTRY_TLS.struct
+    offset = 0x40
+    start = tls.StartAddressOfRawData
+    if (tls.EndAddressOfRawData - start < offset + 4 or
+            pe.get_data(start - base + offset, 4) != struct.pack("<i", -0x80000000)):
+        raise ValueError("Unexpected initial thread epoch in the TLS template")
+
+    # Both routines load the TLS block and store the process epoch through
+    # the same offset. Check their immediate operands independently of users.
+    sources = set()
+    for symbol, prefix, suffix, store in (
+        ("_Init_thread_header", "41 b8", "48 8b 14 c8 8b 05", "41 89 04 10"),
+        ("_Init_thread_footer", "41 b9", "4c 8b 04 d0 8b 05", "43 89 04 01"),
+    ):
+        va = RUNTIME_TARGETS[symbol]
+        code = pe.get_data(va - base, 84)
+        sequence = bytes.fromhex(prefix) + struct.pack("<I", offset) + bytes.fromhex(suffix)
+        if code.count(sequence) != 1:
+            raise ValueError(f"Unexpected TLS epoch access in {symbol}")
+        end = code.index(sequence) + len(sequence) + 4
+        if code[end:end + 4] != bytes.fromhex(store):
+            raise ValueError(f"Missing TLS epoch store in {symbol}")
+        sources.add(va + end + struct.unpack_from("<i", code, end - 4)[0])
+    if len(sources) != 1:
+        raise ValueError("Thread initializers read different process epochs")
+    return offset
+
+
 def reference_address(target, base, va, off, kind):
     """Decode an image-relative jump table entry or a PC-relative displacement."""
     if kind == 3:  # IMAGE_REL_AMD64_ADDR32NB
@@ -102,7 +132,11 @@ def main():
         symbols[name].add(va)
     for name, va in ALLOCATOR_TARGETS.items():
         symbols[name].add(va)
-    pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
+    pe.parse_data_directories(directories=[
+        pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"],
+        pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_TLS"],
+    ])
+    epoch = None
     imports = {}
     for library in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []):
         for item in library.imports:
@@ -152,6 +186,16 @@ def main():
                     continue
                 off = reloc["offset"]
                 kind = reloc["type"]
+                if kind == 11 and name == "_Init_thread_epoch" and not ltcg:
+                    # IMAGE_REL_AMD64_SECREL stores an offset, not an image address.
+                    if epoch is None:
+                        epoch = thread_epoch_offset(pe, base)
+                    expected = expected_address(epoch, body["bytes"], off, False)
+                    actual = struct.unpack_from("<I", target, off)[0]
+                    if actual != expected:
+                        failures.append(f"{va:#x}+{off:#x} {name} {expected:#x} != {actual:#x}")
+                    checked += 1
+                    continue
                 detail = ""
                 if args.imports_only and 3 <= kind <= 9:
                     address = reference_address(target, base, va, off, kind)

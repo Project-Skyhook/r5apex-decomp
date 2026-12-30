@@ -1049,25 +1049,48 @@ extern "C"
     extern void* g_pKVKeyA;
     extern void* g_pKVKeyB;
     extern void* g_pKVKeyC;
-    extern const char g_szStr1J2[];
-    extern const char g_szStr2J2[];
     extern const char g_szReg1J2[];
     extern const char g_szReg2J2[];
 
-    extern void* g_Vtbl0_A[];
-    extern void* g_Vtbl10_A[];
-    extern void* g_Vtbl18_A[];
-    extern void* g_Vtbl20_A[];
-    extern void* g_Vtbl28_A[];
-    extern void* g_VtblA00_A[];
+    extern void* g_Vtbl0_1414560A0[];
+    extern void* g_Vtbl0_1413CCC40[];
+    extern void* g_Vtbl0_1413EAFC0[];
+    extern void* g_Vtbl0_141454C10[];
+    extern void* g_Vtbl0_141479A30[];
+    extern void* g_Vtbl10_14144D328[];
+    extern void* g_Vtbl10_1413CAAF8[];
+    extern void* g_Vtbl10_1413FD318[];
+    extern void* g_Vtbl10_141451B98[];
+    extern void* g_Vtbl10_14147A290[];
+    extern void* g_Vtbl18_14144FE50[];
+    extern void* g_Vtbl18_1413E49A0[];
+    extern void* g_Vtbl18_1413FB2B0[];
+    extern void* g_Vtbl18_14144E9E0[];
+    extern void* g_Vtbl18_14147A1C8[];
+    extern void* g_Vtbl20_141453680[];
+    extern void* g_Vtbl20_1413E5058[];
+    extern void* g_Vtbl20_1413F4C98[];
+    extern void* g_Vtbl20_14144FE18[];
+    extern void* g_Vtbl20_14147A408[];
+    extern void* g_Vtbl28_1414573B8[];
+    extern void* g_Vtbl28_1413EA088[];
+    extern void* g_Vtbl28_1413EB750[];
+    extern void* g_Vtbl28_14144FF18[];
+    extern void* g_Vtbl28_14147A150[];
+    extern void* g_VtblA00_141451468[];
+    extern void* g_VtblA00_14147A168[];
     extern void* g_VtblSub_A[];
 
-    void C2_BaseInit(void* pThis);
+    void C2_BaseInit_1405EB5A0(void* pThis);
+    unsigned char* C_PhysEntity_Ctor_P8(unsigned char* pThis);
+    void C2_BaseInit_14089ACE0(void* pThis);
+    void C2_BaseInit_1406161B0(void* pThis);
     void C2_BaseInitInt(void* pThis, int a);
     void C2_BaseDtor(void* pThis);
     void C2_PanelBase(void* pThis, void* pKV);
     void C2_PanelPost(void* pThis);
-    void C2_SubCall(void* pThis);
+    void C2_SubCall_14061AAE0(void* pThis);
+    void C2_SubCall_1405F65F0(void* pThis);
     void C2_ComputeScale(void* pThis, float a, float b, float c, Vec3J2* pMin, Vec3J2* pMax);
     void C2_EmitReg(void* pReg, const char* name, int size);
     void C2_InitFinalize();
@@ -1165,11 +1188,11 @@ struct ClientObj886A
 ClientObj886A* ClientObj886A_Ctor(ClientObj886A* pThis)
 {
     C2_BaseInitInt(pThis, 0);
-    pThis->vtbl0 = g_Vtbl0_A;
-    pThis->vtbl10 = g_Vtbl10_A;
-    pThis->vtbl18 = g_Vtbl18_A;
-    pThis->vtbl20 = g_Vtbl20_A;
-    pThis->vtbl28 = g_Vtbl28_A;
+    pThis->vtbl0 = g_Vtbl0_1414560A0;
+    pThis->vtbl10 = g_Vtbl10_14144D328;
+    pThis->vtbl18 = g_Vtbl18_14144FE50;
+    pThis->vtbl20 = g_Vtbl20_141453680;
+    pThis->vtbl28 = g_Vtbl28_1414573B8;
     for (int i = 0; i < 8; ++i)
         pThis->m_h[i] = 0xffffffffffffffffull;
     return pThis;
@@ -1220,13 +1243,13 @@ struct ClientObj62B7
 // @decomp va=0x14062b7e0 symbol=ClientObj62B7_Ctor status=cleaned name=ClientObj62B7_Ctor subsys=client_entities
 ClientObj62B7* ClientObj62B7_Ctor(ClientObj62B7* pThis)
 {
-    C2_BaseInit(pThis);
+    C2_BaseInit_1405EB5A0(pThis);
     pThis->m_fFlags |= 0x800;
-    pThis->vtbl0 = g_Vtbl0_A;
-    pThis->vtbl10 = g_Vtbl10_A;
-    pThis->vtbl18 = g_Vtbl18_A;
-    pThis->vtbl20 = g_Vtbl20_A;
-    pThis->vtbl28 = g_Vtbl28_A;
+    pThis->vtbl0 = g_Vtbl0_1413CCC40;
+    pThis->vtbl10 = g_Vtbl10_1413CAAF8;
+    pThis->vtbl18 = g_Vtbl18_1413E49A0;
+    pThis->vtbl20 = g_Vtbl20_1413E5058;
+    pThis->vtbl28 = g_Vtbl28_1413EA088;
     pThis->m_nMode = 2;
     return pThis;
 }
@@ -1247,13 +1270,13 @@ struct ClientObj6D90
 // @decomp va=0x1406d9020 symbol=ClientObj6D90_Ctor status=cleaned name=ClientObj6D90_Ctor subsys=client_entities
 ClientObj6D90* ClientObj6D90_Ctor(ClientObj6D90* pThis)
 {
-    C2_BaseInit(pThis);
+    C_PhysEntity_Ctor_P8(reinterpret_cast<unsigned char*>(pThis));
     pThis->m_uA = 0;
-    pThis->vtbl0 = g_Vtbl0_A;
-    pThis->vtbl10 = g_Vtbl10_A;
-    pThis->vtbl18 = g_Vtbl18_A;
-    pThis->vtbl20 = g_Vtbl20_A;
-    pThis->vtbl28 = g_Vtbl28_A;
+    pThis->vtbl0 = g_Vtbl0_1413EAFC0;
+    pThis->vtbl10 = g_Vtbl10_1413FD318;
+    pThis->vtbl18 = g_Vtbl18_1413FB2B0;
+    pThis->vtbl20 = g_Vtbl20_1413F4C98;
+    pThis->vtbl28 = g_Vtbl28_1413EB750;
     pThis->m_nB = 0xffffffffu;
     return pThis;
 }
@@ -1275,26 +1298,26 @@ struct ClientObj89BB
 // @decomp va=0x14089bb90 symbol=ClientObj89BB_Ctor status=cleaned name=ClientObj89BB_Ctor subsys=client_entities
 ClientObj89BB* ClientObj89BB_Ctor(ClientObj89BB* pThis)
 {
-    C2_BaseInit(pThis);
-    pThis->vtbl0 = g_Vtbl0_A;
-    pThis->vtbl10 = g_Vtbl10_A;
-    pThis->vtbl18 = g_Vtbl18_A;
-    pThis->vtbl20 = g_Vtbl20_A;
-    pThis->vtbl28 = g_Vtbl28_A;
-    pThis->vtblA00 = g_VtblA00_A;
+    C2_BaseInit_14089ACE0(pThis);
+    pThis->vtbl0 = g_Vtbl0_141454C10;
+    pThis->vtbl10 = g_Vtbl10_141451B98;
+    pThis->vtbl18 = g_Vtbl18_14144E9E0;
+    pThis->vtbl20 = g_Vtbl20_14144FE18;
+    pThis->vtbl28 = g_Vtbl28_14144FF18;
+    pThis->vtblA00 = g_VtblA00_141451468;
     return pThis;
 }
 
 // @decomp va=0x14090cb20 symbol=ClientObj90CB_Ctor status=cleaned name=ClientObj90CB_Ctor subsys=client_entities
 ClientObj89BB* ClientObj90CB_Ctor(ClientObj89BB* pThis)
 {
-    C2_BaseInit(pThis);
-    pThis->vtbl0 = g_Vtbl0_A;
-    pThis->vtbl10 = g_Vtbl10_A;
-    pThis->vtbl18 = g_Vtbl18_A;
-    pThis->vtbl20 = g_Vtbl20_A;
-    pThis->vtbl28 = g_Vtbl28_A;
-    pThis->vtblA00 = g_VtblA00_A;
+    C2_BaseInit_1406161B0(pThis);
+    pThis->vtbl0 = g_Vtbl0_141479A30;
+    pThis->vtbl10 = g_Vtbl10_14147A290;
+    pThis->vtbl18 = g_Vtbl18_14147A1C8;
+    pThis->vtbl20 = g_Vtbl20_14147A408;
+    pThis->vtbl28 = g_Vtbl28_14147A150;
+    pThis->vtblA00 = g_VtblA00_14147A168;
     C2_SubCtor(reinterpret_cast<u8*>(pThis) + 0xa08);
     return pThis;
 }
@@ -1372,7 +1395,7 @@ void ClientEnt_SyncFields(u8* pThis)
     *reinterpret_cast<u32*>(pThis + 0x103c) = *reinterpret_cast<u32*>(pThis + 0xef4);
     pThis[0x1028] = pThis[0xa16];
     pThis[0xa15] = pThis[0xa14];
-    C2_SubCall(pThis);
+    C2_SubCall_14061AAE0(pThis);
     C2_PostBase(pThis - 0x18);
 }
 
@@ -1381,16 +1404,16 @@ void ClientPanel_ApplyTwoInts(u8* pThis, void* pKV)
 {
     C2_PanelBase(pThis, pKV);
     void** kvVtbl = *reinterpret_cast<void***>(pKV);
-    *reinterpret_cast<int*>(pThis + 0x27c) = reinterpret_cast<int (*)(void*, const char*, bool)>(kvVtbl[0x18 / 8])(pKV, g_szStr1J2, false);
+    *reinterpret_cast<int*>(pThis + 0x27c) = reinterpret_cast<int (*)(void*, const char*, bool)>(kvVtbl[0x18 / 8])(pKV, "DefaultFixedOutline", false);
     kvVtbl = *reinterpret_cast<void***>(pKV);
-    *reinterpret_cast<int*>(pThis + 0x280) = reinterpret_cast<int (*)(void*, const char*, bool)>(kvVtbl[0x18 / 8])(pKV, g_szStr2J2, false);
+    *reinterpret_cast<int*>(pThis + 0x280) = reinterpret_cast<int (*)(void*, const char*, bool)>(kvVtbl[0x18 / 8])(pKV, "MenuLarge", false);
     C2_PostReset(pThis);
 }
 
 // @decomp va=0x1406e0ed0 symbol=ClientEnt_UpdateAngleDelta status=cleaned name=ClientEnt_UpdateAngleDelta subsys=client_entities
 void ClientEnt_UpdateAngleDelta(u8* pThis)
 {
-    C2_SubCall(pThis);
+    C2_SubCall_1405F65F0(pThis);
     const float scale = 1.0f / 64.0f;
     for (int i = 0; i < 3; ++i)
     {
@@ -1404,7 +1427,7 @@ void ClientEnt_UpdateAngleDelta(u8* pThis)
 void ClientPanel_SetMode(u8* pThis, int mode)
 {
     *reinterpret_cast<int*>(pThis + 0x2f4) = mode;
-    const char* s = (mode != 1) ? g_szStr2J2 : g_szStr1J2;
+    const char* s = (mode != 1) ? "#CHAT_SAY" : "#CHAT_SAY_TEAM";
     void** vtbl = *reinterpret_cast<void***>(g_pSysAJ2);
     const char* localized = reinterpret_cast<const char* (*)(void*, const char*)>(vtbl[0x60 / 8])(g_pSysAJ2, s);
     u8* sub = *reinterpret_cast<u8**>(pThis + 0x320);

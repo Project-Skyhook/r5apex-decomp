@@ -101,6 +101,30 @@ struct IMemAllocOp
     virtual void Free(void* pMem) = 0;     // +0x28
 };
 
+namespace ParticleParams
+{
+struct Params_140AC7250;
+extern "C" Params_140AC7250* CopyParticleParams_140AC7250(Params_140AC7250* dst, const Params_140AC7250* src);
+
+struct Params_140AC7700;
+extern "C" Params_140AC7700* CopyParticleParams_140AC7700(Params_140AC7700* dst, const Params_140AC7700* src);
+
+struct Params_140AC7BE0;
+extern "C" Params_140AC7BE0* CopyParticleParams_140AC7BE0(Params_140AC7BE0* dst, const Params_140AC7BE0* src);
+
+struct Params_140AC8050;
+extern "C" Params_140AC8050* CopyParticleParams_140AC8050(Params_140AC8050* dst, const Params_140AC8050* src);
+
+struct Params_140AEA670;
+extern "C" Params_140AEA670* CopyParticleParams_140AEA670(Params_140AEA670* dst, const Params_140AEA670* src);
+
+struct Params_140AEAAF0;
+extern "C" Params_140AEAAF0* CopyParticleParams_140AEAAF0(Params_140AEAAF0* dst, const Params_140AEAAF0* src);
+
+struct Params_140AEAC20;
+extern "C" Params_140AEAC20* CopyParticleParams_140AEAC20(Params_140AEAC20* dst, const Params_140AEAC20* src);
+}
+
 extern "C" {
 extern void* g_vtable_TraceFilter[];
 extern void* g_vtable_DxGeom[];
@@ -111,7 +135,6 @@ extern IMemAllocOp* g_pMemAllocOp;
 IMemAllocOp* GetMemAllocOp();
 void OperatorDeleteSized(void* pMem, size_t nSize);
 void VectorDeleteOp(void* pMem, u32 nSize);
-void ParticleOp_CopyParamsHelper(void* pDst, const void* pSrc);
 void ParticleStr_Assign(void* pDst, const char* pSrc, size_t nLen);
 void ParticleObj_Destroy(void* pObj);
 void DxConvex_Destroy(void* pObj);
@@ -152,45 +175,45 @@ extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyF1_78(void* pSelf, SOpTarget7
 }
 
 // @decomp va=0x140ac3630 symbol=CParticleOpDef_CopyThunk78_140ac3630 status=cleaned name=CParticleOperatorDefinition::vfunc_2 subsys=particles
-extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyThunk78_140ac3630(void* pSelf, u8* pDst, const void* pSrc)
+extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyThunk78_140ac3630(void* pSelf, u8* pDst, const ParticleParams::Params_140AC7250* pSrc)
 {
-    ParticleOp_CopyParamsHelper(pDst + 0x78, pSrc);
+    ParticleParams::CopyParticleParams_140AC7250(reinterpret_cast<ParticleParams::Params_140AC7250*>(pDst + 0x78), pSrc);
 }
 
 // @decomp va=0x140ac40a0 symbol=CParticleOpDef_CopyThunk78_140ac40a0 status=cleaned name=CParticleOperatorDefinition::vfunc_2 subsys=particles
-extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyThunk78_140ac40a0(void* pSelf, u8* pDst, const void* pSrc)
+extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyThunk78_140ac40a0(void* pSelf, u8* pDst, const ParticleParams::Params_140AC7700* pSrc)
 {
-    ParticleOp_CopyParamsHelper(pDst + 0x78, pSrc);
+    ParticleParams::CopyParticleParams_140AC7700(reinterpret_cast<ParticleParams::Params_140AC7700*>(pDst + 0x78), pSrc);
 }
 
 // @decomp va=0x140ac6d00 symbol=CParticleOpDef_CopyThunk78_140ac6d00 status=cleaned name=CParticleOperatorDefinition::vfunc_2 subsys=particles
-extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyThunk78_140ac6d00(void* pSelf, u8* pDst, const void* pSrc)
+extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyThunk78_140ac6d00(void* pSelf, u8* pDst, const ParticleParams::Params_140AC7BE0* pSrc)
 {
-    ParticleOp_CopyParamsHelper(pDst + 0x78, pSrc);
+    ParticleParams::CopyParticleParams_140AC7BE0(reinterpret_cast<ParticleParams::Params_140AC7BE0*>(pDst + 0x78), pSrc);
 }
 
 // @decomp va=0x140ac6f50 symbol=CParticleOpDef_CopyThunk78_140ac6f50 status=cleaned name=CParticleOperatorDefinition::vfunc_2 subsys=particles
-extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyThunk78_140ac6f50(void* pSelf, u8* pDst, const void* pSrc)
+extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyThunk78_140ac6f50(void* pSelf, u8* pDst, const ParticleParams::Params_140AC8050* pSrc)
 {
-    ParticleOp_CopyParamsHelper(pDst + 0x78, pSrc);
+    ParticleParams::CopyParticleParams_140AC8050(reinterpret_cast<ParticleParams::Params_140AC8050*>(pDst + 0x78), pSrc);
 }
 
 // @decomp va=0x140ae60f0 symbol=CParticleOpDef_CopyThunk70_140ae60f0 status=cleaned name=CParticleOperatorDefinition::vfunc_2 subsys=particles
-extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyThunk70_140ae60f0(void* pSelf, u8* pDst, const void* pSrc)
+extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyThunk70_140ae60f0(void* pSelf, u8* pDst, const ParticleParams::Params_140AEA670* pSrc)
 {
-    ParticleOp_CopyParamsHelper(pDst + 0x70, pSrc);
+    ParticleParams::CopyParticleParams_140AEA670(reinterpret_cast<ParticleParams::Params_140AEA670*>(pDst + 0x70), pSrc);
 }
 
 // @decomp va=0x140ae9dd0 symbol=CParticleOpDef_CopyThunk70_140ae9dd0 status=cleaned name=CParticleOperatorDefinition::vfunc_2 subsys=particles
-extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyThunk70_140ae9dd0(void* pSelf, u8* pDst, const void* pSrc)
+extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyThunk70_140ae9dd0(void* pSelf, u8* pDst, const ParticleParams::Params_140AEAAF0* pSrc)
 {
-    ParticleOp_CopyParamsHelper(pDst + 0x70, pSrc);
+    ParticleParams::CopyParticleParams_140AEAAF0(reinterpret_cast<ParticleParams::Params_140AEAAF0*>(pDst + 0x70), pSrc);
 }
 
 // @decomp va=0x140ae9e50 symbol=CParticleOpDef_CopyThunk70_140ae9e50 status=cleaned name=CParticleOperatorDefinition::vfunc_2 subsys=particles
-extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyThunk70_140ae9e50(void* pSelf, u8* pDst, const void* pSrc)
+extern "C" DECOMP_NOINLINE void CParticleOpDef_CopyThunk70_140ae9e50(void* pSelf, u8* pDst, const ParticleParams::Params_140AEAC20* pSrc)
 {
-    ParticleOp_CopyParamsHelper(pDst + 0x70, pSrc);
+    ParticleParams::CopyParticleParams_140AEAC20(reinterpret_cast<ParticleParams::Params_140AEAC20*>(pDst + 0x70), pSrc);
 }
 
 // @decomp va=0x140afc440 symbol=CParticleOpDef_CopyD1_B0 status=cleaned name=CParticleOperatorDefinition::vfunc_2 subsys=particles

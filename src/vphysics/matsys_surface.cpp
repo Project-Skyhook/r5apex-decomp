@@ -318,10 +318,12 @@ struct CMemoryBitmap
 extern "C" {
     IMatsysSurfaceVTable* g_pMaterialSystem;
     IInputSystem* g_pInputSystem;
-    IVGuiInput* g_pVGuiInput;
+    extern IVGuiInput* g_FocusInputSystem_14D40B380;
+    extern IVGuiInput* g_FocusPanel_14D40B358;
     IEngineVGui* g_pEngineVGui;
     IFontManagerVTable* g_pFontManager;
-    extern u8 g_TextureDictBuf[];
+    extern u8 g_FontStorage_1641E62C0[];
+    extern u8 g_TextureDictionary_141F0B080[];
 
     void Surface_Error(const char* msg);
     void CMatSystemSurface_SetRenderTarget(CMatSystemSurface* self, const char* rtName);
@@ -391,7 +393,7 @@ extern "C" DECOMP_NOINLINE void CMatSystemSurface_Shutdown(CMatSystemSurface* se
 {
     CMatSystemSurface_FreeFonts(self);
     self->m_nCurrentFont = -1;
-    TextureDict_Shutdown(g_TextureDictBuf);
+    TextureDict_Shutdown(g_FontStorage_1641E62C0);
     g_pFontManager->ClearFontState(-1);
 }
 
@@ -407,8 +409,8 @@ extern "C" DECOMP_NOINLINE void CMatSystemSurface_SetClipRect(CMatSystemSurface*
 // @decomp va=0x140545cc0 symbol=CMatSystemSurface_UpdatePanelFocus status=cleaned name=CMatSystemSurface::vfunc_55 subsys=physics
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_UpdatePanelFocus(CMatSystemSurface* self, void* panel)
 {
-    g_pVGuiInput->UpdateFocus();
-    if (g_pVGuiInput->IsPanelActive(panel))
+    g_FocusPanel_14D40B358->UpdateFocus();
+    if (g_FocusPanel_14D40B358->IsPanelActive(panel))
     {
         CMatSystemSurface_ApplyPanelFocus(self, panel);
     }
@@ -420,12 +422,12 @@ extern "C" DECOMP_NOINLINE void CMatSystemSurface_SetPanelTopMost(CMatSystemSurf
     (void)self;
     if (bState)
     {
-        g_pVGuiInput->SetPanelTopMost(panel, 1);
-        g_pVGuiInput->SetModalPanel(panel, false);
+        g_FocusPanel_14D40B358->SetPanelTopMost(panel, 1);
+        g_FocusPanel_14D40B358->SetModalPanel(panel, false);
     }
     else
     {
-        g_pVGuiInput->SetPanelTopMost(panel, 0);
+        g_FocusPanel_14D40B358->SetPanelTopMost(panel, 0);
     }
 }
 
@@ -433,7 +435,7 @@ extern "C" DECOMP_NOINLINE void CMatSystemSurface_SetPanelTopMost(CMatSystemSurf
 extern "C" DECOMP_NOINLINE bool CMatSystemSurface_IsWithin(CMatSystemSurface* self)
 {
     (void)self;
-    return g_pVGuiInput->GetAppModalSurface() == 1;
+    return g_FocusPanel_14D40B358->GetAppModalSurface() == 1;
 }
 
 // @decomp va=0x1405460a0 symbol=CMatSystemSurface_PlaySound status=cleaned name=CMatSystemSurface::vfunc_103 subsys=physics
@@ -479,11 +481,11 @@ extern "C" DECOMP_NOINLINE void CMatSystemSurface_SetFocusEnabled(CMatSystemSurf
     {
         if (bEnable)
         {
-            g_pVGuiInput->OnFocusEnable();
+            g_FocusInputSystem_14D40B380->OnFocusEnable();
         }
         else
         {
-            g_pVGuiInput->OnFocusDisable();
+            g_FocusInputSystem_14D40B380->OnFocusDisable();
         }
         self->m_bFocusEnabled = bEnable ? 1 : 0;
     }
@@ -493,7 +495,7 @@ extern "C" DECOMP_NOINLINE void CMatSystemSurface_SetFocusEnabled(CMatSystemSurf
 extern "C" DECOMP_NOINLINE void CMatSystemSurface_ResetTextureDict(CMatSystemSurface* self)
 {
     (void)self;
-    reinterpret_cast<ITextureDictVTable*>(g_TextureDictBuf)->Reset();
+    reinterpret_cast<ITextureDictVTable*>(g_TextureDictionary_141F0B080)->Reset();
 }
 
 // @decomp va=0x140548e80 symbol=CMatSystemSurface_GetModalSubTree status=cleaned name=CMatSystemSurface::vfunc_122 subsys=physics
@@ -523,6 +525,6 @@ extern "C" DECOMP_NOINLINE void MemoryBitmap_GetSize(CMemoryBitmap* self, s32* w
     *tall = 0;
     if (self->m_bValid)
     {
-        reinterpret_cast<ITextureDictVTable*>(g_TextureDictBuf)->GetTextureSize(self->m_nTextureId, wide, tall);
+        reinterpret_cast<ITextureDictVTable*>(g_TextureDictionary_141F0B080)->GetTextureSize(self->m_nTextureId, wide, tall);
     }
 }

@@ -1919,8 +1919,10 @@ extern "C" {
     GlobalNode_vc* FindNodeB_vc(GlobalList_vc* list, s32 idx);
     GlobalNode_vc* FindNodeC_vc(s32 unused_maxAlloc, s32 idx);
 
-    void* g_pPanelMgr_vc;
-    void* g_pInput_vc;
+    extern void* g_PanelAccessPanel_14D40B358;
+    extern void* g_PanelAccessSurface_14D40B3B0;
+    extern void* g_PanelInput_14D40B3B8;
+    extern void* g_PanelSurface_14D40B3B0;
     void* g_pScheme_vc;
     void* g_pSurface_vc;
     void* g_KVSystem_vc;
@@ -1935,7 +1937,7 @@ extern "C" {
     void* (__fastcall* g_pWindowFromPoint_vc)(WinPt_vc pt);
     u8 g_bCmdLineReady_vc;
     u8 g_CmdLine_vc;
-    MatEntry_vc* g_pFonts_vc;
+    extern MatEntry_vc* g_FontEntries_1641E62C0;
     s32 g_nFontCount_vc;
     FontMode_vc* g_pFontMode_vc;
 }
@@ -2034,7 +2036,7 @@ extern "C" DECOMP_NOINLINE void GlobalListC_RemoveAll_vc() {
 extern "C" DECOMP_NOINLINE void TreeNode__SetVisible_vc(TreeNode_vc* self, bool vis) {
     using GetVpFn = void* (__fastcall*)(TreeNode_vc*);
     using SetVisFn = void (__fastcall*)(void*, void*, bool);
-    void* mgr = g_pPanelMgr_vc;
+    void* mgr = g_PanelAccessPanel_14D40B358;
     void** mvtbl = *reinterpret_cast<void***>(mgr);
     void* vp = reinterpret_cast<GetVpFn>(self->vtbl[0])(self);
     reinterpret_cast<SetVisFn>(mvtbl[0xF0 / 8])(mgr, vp, vis);
@@ -2050,11 +2052,11 @@ extern "C" DECOMP_NOINLINE void Menu__vfunc_142_vc(Menu_vc* self, bool state) {
     using SetTopFn = void (__fastcall*)(void*, void*, bool);
     using ClearFn = void (__fastcall*)(void*);
     using SetItemFn = void (__fastcall*)(void*, bool);
-    void* mgr = g_pPanelMgr_vc;
+    void* mgr = g_PanelAccessPanel_14D40B358;
     void** mvtbl = *reinterpret_cast<void***>(mgr);
     void* vp = reinterpret_cast<GetVpFn>(self->vtbl[0])(self);
     reinterpret_cast<SetTopFn>(mvtbl[0x1A8 / 8])(mgr, vp, state);
-    reinterpret_cast<ClearFn>((*reinterpret_cast<void***>(g_pInput_vc))[0x3B8 / 8])(g_pInput_vc);
+    reinterpret_cast<ClearFn>((*reinterpret_cast<void***>(g_PanelSurface_14D40B3B0))[0x3B8 / 8])(g_PanelSurface_14D40B3B0);
     for (s32 i = self->m_nHead2B0; i != -1; i = self->m_pNodes[i].m_nNext) {
         void*** item = self->m_pNodes[i].m_pItem;
         reinterpret_cast<SetItemFn>(item[0][0x470 / 8])(item, state);
@@ -2092,7 +2094,7 @@ extern "C" DECOMP_NOINLINE void Panel_4a4f10_vc(Panel39c_vc* self) {
     if (static_cast<int8_t>(self->m_flags39C) < 0) {
         self->m_flags39C &= 0x3F;
     }
-    void* mgr = g_pPanelMgr_vc;
+    void* mgr = g_PanelAccessSurface_14D40B3B0;
     void** mvtbl = *reinterpret_cast<void***>(mgr);
     void* vp = reinterpret_cast<GetVpFn>(self->vtbl[0])(self);
     reinterpret_cast<RelFn>(mvtbl[0x1D8 / 8])(mgr, vp, 0);
@@ -2129,7 +2131,7 @@ extern "C" DECOMP_NOINLINE void TreeNodeText__vfunc_134_vc(TreeNodeText_vc* self
     using GetSizeFn = void (__fastcall*)(void*, void*, s32*, s32*);
     using SetColFn = void (__fastcall*)(void*, u32);
     using DrawRectFn = void (__fastcall*)(void*, s32, s32, s32, s32);
-    void* mgr = g_pPanelMgr_vc;
+    void* mgr = g_PanelAccessPanel_14D40B358;
     void** mvtbl = *reinterpret_cast<void***>(mgr);
     void* vp = reinterpret_cast<GetVpFn>(self->vtbl[0])(self);
     s32 w, h;
@@ -2144,11 +2146,11 @@ extern "C" DECOMP_NOINLINE void TreeNode__vfunc_111_vc(TreeNode_vc* self, s32 co
     using GetVpFn = void* (__fastcall*)(TreeNode_vc*);
     using AbsToLocFn = void (__fastcall*)(void*, void*, s32*, s32*);
     s32 cx, cy;
-    reinterpret_cast<GetCurFn>((*reinterpret_cast<void***>(g_pInput_vc))[0x40 / 8])(g_pInput_vc, &cx, &cy);
+    reinterpret_cast<GetCurFn>((*reinterpret_cast<void***>(g_PanelInput_14D40B3B8))[0x40 / 8])(g_PanelInput_14D40B3B8, &cx, &cy);
     if (code != 0x6C) {
         return;
     }
-    void* mgr = g_pPanelMgr_vc;
+    void* mgr = g_PanelAccessPanel_14D40B358;
     void** mvtbl = *reinterpret_cast<void***>(mgr);
     void* vp = reinterpret_cast<GetVpFn>(self->vtbl[0])(self);
     s32 lx, ly;
@@ -2181,8 +2183,8 @@ extern "C" DECOMP_NOINLINE bool ScrollBarSlider__vfunc_251_vc(ScrollSlider_vc* s
     using GetVpFn = void* (__fastcall*)(ScrollSlider_vc*);
     using AbsToLocFn = void (__fastcall*)(void*, void*, s32*, s32*);
     s32 cx, cy;
-    reinterpret_cast<GetCurFn>((*reinterpret_cast<void***>(g_pInput_vc))[0x40 / 8])(g_pInput_vc, &cx, &cy);
-    void* mgr = g_pPanelMgr_vc;
+    reinterpret_cast<GetCurFn>((*reinterpret_cast<void***>(g_PanelInput_14D40B3B8))[0x40 / 8])(g_PanelInput_14D40B3B8, &cx, &cy);
+    void* mgr = g_PanelAccessPanel_14D40B358;
     void** mvtbl = *reinterpret_cast<void***>(mgr);
     void* vp = reinterpret_cast<GetVpFn>(self->vtbl[0])(self);
     s32 lx, ly;
@@ -2217,14 +2219,14 @@ extern "C" DECOMP_NOINLINE s32 CMatSystemSurface__vfunc_89_vc(void* self, s32 fo
     using GetFn = s32 (__fastcall*)(void*);
     void* cl = CommandLine_vc();
     if (reinterpret_cast<CheckFn>((*reinterpret_cast<void***>(cl))[0x58 / 8])(cl, "-tools")) {
-        MatEntry_vc* e = &g_pFonts_vc[font];
+        MatEntry_vc* e = &g_FontEntries_1641E62C0[font];
         if (e->m_nFlag18 == 0) {
             return e->m_nFallback24;
         }
         void* obj = e->m_pObj00[1];
         return reinterpret_cast<GetFn>((*reinterpret_cast<void***>(obj))[0x40 / 8])(obj);
     }
-    return (font < g_nFontCount_vc) ? g_pFonts_vc[font].m_nHeight28 : 0;
+    return (font < g_nFontCount_vc) ? g_FontEntries_1641E62C0[font].m_nHeight28 : 0;
 }
 
 // @decomp va=0x140543280 size=140 status=cleaned symbol=CMatSystemSurface__vfunc_88_vc
@@ -2234,7 +2236,7 @@ extern "C" DECOMP_NOINLINE s32 CMatSystemSurface__vfunc_88_vc(void* self, s32 fo
     using GetFn = s32 (__fastcall*)(void*);
     void* cl = CommandLine_vc();
     if (reinterpret_cast<CheckFn>((*reinterpret_cast<void***>(cl))[0x58 / 8])(cl, "-tools")) {
-        MatEntry_vc* e = &g_pFonts_vc[font];
+        MatEntry_vc* e = &g_FontEntries_1641E62C0[font];
         if (e->m_nFlag18 == 0) {
             return e->m_nFallback24;
         }
@@ -2242,7 +2244,7 @@ extern "C" DECOMP_NOINLINE s32 CMatSystemSurface__vfunc_88_vc(void* self, s32 fo
         return reinterpret_cast<GetFn>((*reinterpret_cast<void***>(obj))[0x38 / 8])(obj);
     }
     if (font < g_nFontCount_vc) {
-        s32 h = g_pFonts_vc[font].m_nHeight28;
+        s32 h = g_FontEntries_1641E62C0[font].m_nHeight28;
         if (h != 0) {
             return h;
         }
@@ -2554,8 +2556,10 @@ extern "C" {
     void UtlVecInt_Ensure_317430_vc(UtlVecInt_vc* vec, s64 count);
     void UtlVecInt_Grow_1e9c50_vc(UtlVecInt_vc* vec, s64 count);
     bool Check_4c5740_vc(void* vp);
-    IPanel_vc* g_pPanel_vc;
-    IInput_vc* g_pInput_vc;
+    extern IPanel_vc* g_PanelViewMessages_14D40B3C0;
+    extern IPanel_vc* g_PanelViewPanel_14D40B358;
+    extern IInput_vc* g_WidgetInput_14D40B3B8;
+    extern IInput_vc* g_WidgetSurface_14D40B3B0;
     void* g_kvSys_vc;
     void* KV_InitInt_472fb0_vc(void* mem, const char* name, const char* key, s32 val);
     void PushVecPtr_1e97e0_vc(void* vec, void** elem);
@@ -2567,7 +2571,7 @@ extern "C" {
     void KV_Free_473210_vc(void* kv);
     IKVSysFree_vc g_kvSysFree_vc;
     s32 KV_GetInt_4748f0_vc(void* kv, const char* key, s32 def);
-    FontData_vc* g_pFonts_vc;
+    extern FontData_vc* g_BitmapFonts_141F0AF88;
     IPanel139_vc* g_pPanel139_vc;
     void shared_vfunc_4981a0_vc(FrameSysBtn139_vc* self);
     void shared_vfunc_4c3f70_btn62_vc(FrameSysBtn62_vc* self, bool enabled);
@@ -2669,10 +2673,10 @@ extern "C" DECOMP_NOINLINE void shared_vfunc_4c3f70_vc(void*** self, bool enable
     using GetVP = void* (__fastcall*)(void*);
     using InvFn = void (__fastcall*)(void*, bool, bool);
     using RepFn = void (__fastcall*)(void*);
-    IPanel_vc* p1 = g_pPanel_vc;
+    IPanel_vc* p1 = g_PanelViewPanel_14D40B358;
     IPanel_vc::Vtbl* v1 = p1->vtbl;
     if (enabled != v1->IsMouseInputEnabled(p1, reinterpret_cast<GetVP>(self[0][0])(self))) {
-        IPanel_vc* p2 = g_pPanel_vc;
+        IPanel_vc* p2 = g_PanelViewPanel_14D40B358;
         IPanel_vc::Vtbl* v2 = p2->vtbl;
         v2->SetMouseInputEnabled(p2, reinterpret_cast<GetVP>(self[0][0])(self), enabled);
         reinterpret_cast<InvFn>(self[0][0x240 / 8])(self, false, false);
@@ -2696,9 +2700,9 @@ extern "C" DECOMP_NOINLINE void Dragger__vfunc_111_vc(Dragger_vc* self) {
 // @decomp va=0x140506e50 size=124 status=cleaned symbol=TreeNode__vfunc_152_vc
 extern "C" DECOMP_NOINLINE bool TreeNode__vfunc_152_vc(TreeNode_152_vc* self) {
     s32 cx, cy;
-    g_pInput_vc->vtbl->GetCursorPos(g_pInput_vc, &cx, &cy);
+    g_WidgetInput_14D40B3B8->vtbl->GetCursorPos(g_WidgetInput_14D40B3B8, &cx, &cy);
     s32 px, py;
-    IPanel_vc* p = g_pPanel_vc;
+    IPanel_vc* p = g_PanelViewPanel_14D40B358;
     IPanel_vc::Vtbl* pv = p->vtbl;
     using GetVP = void* (__fastcall*)(void*);
     pv->GetPos(p, reinterpret_cast<GetVP>(self->vtbl[0])(self), &px, &py);
@@ -2713,7 +2717,7 @@ extern "C" DECOMP_NOINLINE bool TreeNode__vfunc_152_vc(TreeNode_152_vc* self) {
 // @decomp va=0x14049e9e0 size=127 status=cleaned symbol=shared_vfunc_49e9e0_vc
 extern "C" DECOMP_NOINLINE void shared_vfunc_49e9e0_vc(Panel280_vc* self, const char* name) {
     using StrFn = const char* (__fastcall*)(void*);
-    IPanel_vc* p = g_pPanel_vc;
+    IPanel_vc* p = g_PanelViewPanel_14D40B358;
     IPanel_vc::Vtbl* pv = p->vtbl;
     void*** child = static_cast<void***>(pv->FindChild(p, name, reinterpret_cast<StrFn>(self->vtbl[0x100 / 8])(self)));
     if (child) {
@@ -2731,9 +2735,9 @@ extern "C" DECOMP_NOINLINE void shared_vfunc_4a7610_vc(void*** self) {
     if (reinterpret_cast<BoolFn>(self[0][0x298 / 8])(self)) {
         return;
     }
-    void* focus = g_pInput_vc->vtbl->GetFocus(g_pInput_vc);
+    void* focus = g_WidgetInput_14D40B3B8->vtbl->GetFocus(g_WidgetInput_14D40B3B8);
     if (focus) {
-        IPanel_vc* p = g_pPanel_vc;
+        IPanel_vc* p = g_PanelViewPanel_14D40B358;
         IPanel_vc::Vtbl* pv = p->vtbl;
         if (pv->HasParent(p, focus, reinterpret_cast<GetVP>(self[0][0])(self))) {
             return;
@@ -2749,7 +2753,7 @@ extern "C" DECOMP_NOINLINE void shared_vfunc_499a10_vc(PanelVec464_vc* self, con
         return;
     }
     using StrFn = const char* (__fastcall*)(void*);
-    IPanel_vc* p = g_pPanel_vc;
+    IPanel_vc* p = g_PanelViewPanel_14D40B358;
     IPanel_vc::Vtbl* pv = p->vtbl;
     void* child = pv->FindChild(p, name, reinterpret_cast<StrFn>(self->vtbl[0x100 / 8])(self));
     PushVecPtr_1e97e0_vc(reinterpret_cast<u8*>(self) + (static_cast<s64>(self->m_nIdx464) + 0x1C) * 0x20, &child);
@@ -2760,11 +2764,11 @@ extern "C" DECOMP_NOINLINE void shared_vfunc_4c4c50_vc(void*** self) {
     using BoolFn = bool (__fastcall*)(void*);
     using GetVP = void* (__fastcall*)(void*);
     if (reinterpret_cast<BoolFn>(self[0][0x200 / 8])(self)) {
-        IInput_vc* inp = g_pInput_vc;
+        IInput_vc* inp = g_WidgetSurface_14D40B3B0;
         IInput_vc::Vtbl* iv = inp->vtbl;
         iv->SetModalSubTree(inp, reinterpret_cast<GetVP>(self[0][0])(self));
     } else {
-        IPanel_vc* p = g_pPanel_vc;
+        IPanel_vc* p = g_PanelViewPanel_14D40B358;
         IPanel_vc::Vtbl* pv = p->vtbl;
         pv->RequestFocus(p, reinterpret_cast<GetVP>(self[0][0])(self));
     }
@@ -2773,7 +2777,7 @@ extern "C" DECOMP_NOINLINE void shared_vfunc_4c4c50_vc(void*** self) {
 // @decomp va=0x1404cda70 size=123 status=cleaned symbol=shared_vfunc_4cda70_vc
 extern "C" DECOMP_NOINLINE void shared_vfunc_4cda70_vc(void*** self, void*** target, void* msg, float delay) {
     using GetVP = void* (__fastcall*)(void*);
-    IPanel_vc* p = g_pPanel_vc;
+    IPanel_vc* p = g_PanelViewMessages_14D40B3C0;
     IPanel_vc::Vtbl* pv = p->vtbl;
     void* srcVP = reinterpret_cast<GetVP>(self[0][0])(self);
     void* dstVP = reinterpret_cast<GetVP>(target[0][0])(target);
@@ -2876,7 +2880,7 @@ extern "C" DECOMP_NOINLINE void CBoolProperty__SetData_vc(
 extern "C" DECOMP_NOINLINE void CBitmapFont__vfunc_5_vc(
     BitmapFont_vc* self, s32 ch, s32* outA, s32* outB, s32* outC
 ) {
-    FontData_vc* fd = g_pFonts_vc + self->m_nFontIdxC50;
+    FontData_vc* fd = g_BitmapFonts_141F0AF88 + self->m_nFontIdxC50;
     s32 idx = fd->m_pPages->m_idx[ch];
     *outA = static_cast<s32>(static_cast<float>(fd->m_pGlyphs[idx].a) * self->m_flScaleC54);
     *outB = static_cast<s32>(static_cast<float>(fd->m_pGlyphs[idx].b) * self->m_flScaleC54);

@@ -226,7 +226,7 @@ extern "C"
 {
     extern ISurfaceDraw* g_pSurfaceDraw;
     extern ISurfaceDraw2* g_pSurfaceDraw2;
-    extern IPanelVGui* g_pVGuiPanel;
+    extern IPanelVGui* g_LayoutPanel_14D40B358;
     void ps_panel_base_on_popup(PanelBase* self);
     void ps_textentry_apply_scheme(PanelBase* self, IScheme* pScheme);
     void ps_panel_apply_scheme(PanelBase* self, IScheme* pScheme);
@@ -264,7 +264,7 @@ extern "C" DECOMP_NOINLINE void VGuiImage_DrawSetColor(ImageBase* self, Color32 
 extern "C" DECOMP_NOINLINE int VGuiPanel_GetWide(PanelBase* self)
 {
     int w, h;
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutPanel_14D40B358;
     p->GetSize(self->GetVPanel(), w, h);
     return w;
 }
@@ -273,7 +273,7 @@ extern "C" DECOMP_NOINLINE int VGuiPanel_GetWide(PanelBase* self)
 extern "C" DECOMP_NOINLINE int VGuiPanel_GetTall(PanelBase* self)
 {
     int h, w;
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutPanel_14D40B358;
     p->GetSize(self->GetVPanel(), w, h);
     return h;
 }
@@ -282,7 +282,7 @@ extern "C" DECOMP_NOINLINE int VGuiPanel_GetTall(PanelBase* self)
 extern "C" DECOMP_NOINLINE void VGuiPanel_LocalToScreen(PanelBase* self, int& x, int& y)
 {
     int ax, ay;
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutPanel_14D40B358;
     p->GetAbsPos(self->GetVPanel(), ax, ay);
     x += ax;
     y += ay;
@@ -292,7 +292,7 @@ extern "C" DECOMP_NOINLINE void VGuiPanel_LocalToScreen(PanelBase* self, int& x,
 extern "C" DECOMP_NOINLINE void VGuiPanel_ScreenToLocal(PanelBase* self, int& x, int& y)
 {
     int ax, ay;
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutPanel_14D40B358;
     p->GetAbsPos(self->GetVPanel(), ax, ay);
     x -= ax;
     y -= ay;
@@ -301,21 +301,21 @@ extern "C" DECOMP_NOINLINE void VGuiPanel_ScreenToLocal(PanelBase* self, int& x,
 // @decomp va=0x1404c3830 symbol=VGuiPanel_GetAbsPos status=cleaned name=vgui::Panel::GetAbsPos subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiPanel_GetAbsPos(PanelBase* self, int& x, int& y)
 {
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutPanel_14D40B358;
     p->GetAbsPos(self->GetVPanel(), x, y);
 }
 
 // @decomp va=0x1404c38e0 symbol=VGuiPanel_GetSize status=cleaned name=vgui::Panel::GetSize subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiPanel_GetSize(PanelBase* self, int& w, int& h)
 {
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutPanel_14D40B358;
     p->GetSize(self->GetVPanel(), w, h);
 }
 
 // @decomp va=0x1404c3890 symbol=VGuiPanel_SetSize status=cleaned name=vgui::Panel::SetSize subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiPanel_SetSize(PanelBase* self, int w, int h)
 {
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutPanel_14D40B358;
     p->SetSize(self->GetVPanel(), w, h);
 }
 
@@ -330,14 +330,14 @@ extern "C" DECOMP_NOINLINE void VGuiPanel_MakePopup(PanelBase* self)
 // @decomp va=0x1404c3e10 symbol=VGuiPanel_SetVisible status=cleaned name=vgui::Panel::SetVisible subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiPanel_SetVisible(PanelBase* self, bool state)
 {
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutPanel_14D40B358;
     p->SetVisible(self->GetVPanel(), state);
 }
 
 // @decomp va=0x1404c3f20 symbol=VGuiPanel_SetEnabled status=cleaned name=vgui::Panel::SetEnabled subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiPanel_SetEnabled(PanelBase* self, bool state)
 {
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutPanel_14D40B358;
     p->SetEnabled(self->GetVPanel(), state);
 }
 
@@ -372,7 +372,7 @@ extern "C" DECOMP_NOINLINE void VGuiDivider_ApplySchemeSettings(PanelBase* self,
 // @decomp va=0x1404ce1e0 symbol=VGuiPanel_SetMouseInputAndBringToFront status=cleaned name=vgui::Panel::SetMouseInputAndBringToFront subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiPanel_SetMouseInputAndBringToFront(PanelBase* self, bool state)
 {
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutPanel_14D40B358;
     p->SetMouseInputEnabled(self->GetVPanel(), state);
     g_pSurfaceDraw2->BringToFront();
 }
@@ -490,7 +490,7 @@ namespace PanelSurfaceExtImpl {
 
 extern "C"
 {
-    extern IPanelVGui* g_pVGuiPanel;
+    extern IPanelVGui* g_LayoutPanel_14D40B358;
     extern ISurfaceMisc* g_pVGuiSurf;
     void pse_combo_base_call(NavComboObj* self, bool b, int v);
 }
@@ -498,7 +498,7 @@ extern "C"
 // @decomp va=0x14049f030 symbol=VGuiPanel_BindChildByName status=cleaned name=vgui::Panel::BindChildByName subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiPanel_BindChildByName(NamedPanelObj* self, const char* name)
 {
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutPanel_14D40B358;
     void* target = p->FindChildByName(name, self->GetParentPanel());
     reinterpret_cast<INameConsumer*>(&self->m_consumer)->SetTarget(target);
 }
@@ -788,7 +788,8 @@ namespace VguiZeroBranchImpl {
 
 extern "C"
 {
-    extern IPanelVGui* g_pVGuiPanel;
+    extern IPanelVGui* g_LayoutPanel_14D40B358;
+    extern IPanelVGui* g_LayoutSurface_14D40B3B0;
     extern ISurfaceDraw* g_pVGuiSurface;
     extern char g_szSharedTextBuf[512];
 
@@ -802,21 +803,21 @@ extern "C"
 // @decomp va=0x1404c82d0 symbol=VGuiPanel_MakePopupEx status=cleaned name=vgui::Panel::MakePopupEx subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiPanel_MakePopupEx(PanelBase* self, bool showInTaskbar, bool disabled)
 {
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutSurface_14D40B3B0;
     p->MakePopup(self->GetVPanel(), false, showInTaskbar, disabled, true, true);
 }
 
 // @decomp va=0x1404c37e0 symbol=VGuiPanel_SetPos status=cleaned name=vgui::Panel::SetPos subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiPanel_SetPos(PanelBase* self, int x, int y)
 {
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutPanel_14D40B358;
     p->SetPos(self->GetVPanel(), x, y);
 }
 
 // @decomp va=0x1404a7870 symbol=VGuiFrame_Hide status=cleaned name=vgui::Frame::Hide subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void VGuiFrame_Hide(PanelWithChild* self)
 {
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutSurface_14D40B3B0;
     p->SetVisible(self->GetVPanel(), false);
     self->m_flags39c &= 0xf7;
 }
@@ -1104,7 +1105,7 @@ namespace VguiPanelFwdImpl {
 
 extern "C"
 {
-    extern IPanelVGui* g_pVGuiPanel;
+    extern IPanelVGui* g_LayoutPanel_14D40B358;
     extern IInput* g_pVGuiInput;
     extern ISurface* g_pVGuiSurface;
     extern ISchemeManager* g_pSchemeManager;
@@ -1144,7 +1145,7 @@ extern "C" DECOMP_NOINLINE void CBuildModeNavCombo_SetSize(NavComboObj* self, in
     vpf_Combo_Vf11Base(self, w);
     self->Vf458();
     int cw, ch;
-    IPanelVGui* p = g_pVGuiPanel;
+    IPanelVGui* p = g_LayoutPanel_14D40B358;
     p->GetSize(self->m_pChild778->GetVPanel(), cw, ch);
     vpf_Combo_SetWidth(self, w - cw);
 }

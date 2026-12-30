@@ -364,7 +364,8 @@ extern "C" {
     extern qh_facetT* qh_facet_tail;
     extern qh_facetT* qh_facet_next;
     extern qh_facetT* qh_newfacet_list;
-    extern qh_vertexT* qh_newvertex_list;
+    extern qh_vertexT* qh_current_vertex_14D411508;
+    extern qh_vertexT* qh_newvertex_list_14D411520;
     extern qh_vertexT* qh_vertex_list;
     extern qh_vertexT* qh_vertex_tail;
     extern qh_facetT* qh_visible_list;
@@ -500,7 +501,7 @@ static FORCEINLINE CSurfacePropsEntry* GetSurfaceDataInline(CPhysicsSurfaceProps
 // @decomp va=0x140580490 symbol=qh_delvertex status=cleaned name=qh_delvertex subsys=physics
 extern "C" DECOMP_NOINLINE void qh_delvertex(qh_vertexT* vertex)
 {
-    qh_newvertex_list = (vertex == qh_newvertex_list) ? nullptr : qh_newvertex_list;
+    qh_current_vertex_14D411508 = (vertex == qh_current_vertex_14D411508) ? nullptr : qh_current_vertex_14D411508;
     qh_removevertex(vertex);
     qh_setfree(&vertex->neighbors);
     qh_memfree(vertex, 0x28);
@@ -581,7 +582,7 @@ extern "C" DECOMP_NOINLINE void qh_removevertex_impl(qh_vertexT* vertex)
 {
     qh_vertexT* next = vertex->next;
     qh_vertexT* prev = vertex->previous;
-    qh_newvertex_list = (vertex == qh_newvertex_list) ? next : qh_newvertex_list;
+    qh_newvertex_list_14D411520 = (vertex == qh_newvertex_list_14D411520) ? next : qh_newvertex_list_14D411520;
     if (prev)
     {
         prev->next = next;
@@ -603,7 +604,7 @@ extern "C" DECOMP_NOINLINE void qh_removevertex_impl(qh_vertexT* vertex)
 extern "C" DECOMP_NOINLINE void qh_appendvertex_impl(qh_vertexT* vertex)
 {
     qh_vertexT* tail = qh_vertex_tail;
-    qh_newvertex_list = (tail == qh_newvertex_list) ? vertex : qh_newvertex_list;
+    qh_newvertex_list_14D411520 = (tail == qh_newvertex_list_14D411520) ? vertex : qh_newvertex_list_14D411520;
     vertex->id_flags |= 0x10000000u;
     vertex->previous = tail->previous;
     vertex->next = tail;

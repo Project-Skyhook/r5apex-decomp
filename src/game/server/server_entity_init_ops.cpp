@@ -165,14 +165,18 @@ extern "C" u8* g_pScriptMgr_SEIO;
 extern "C" u8* g_pGameRules_SEIO;
 extern "C" u8* g_pConVarA_SEIO;
 extern "C" u8* g_pConVarB_SEIO;
-extern "C" u32 g_nGlobalModeFlags_SEIO;
-extern "C" u8* g_pModeConfig_SEIO;
+extern "C" u32 g_nGlobalModeFlags_SEIO_1427AA3C8;
+extern "C" u32 g_nGlobalModeFlags_SEIO_1427BA9E8;
+extern "C" u8* g_pModeConfig_SEIO_1427AA3D8;
+extern "C" u8* g_pModeConfig_SEIO_1427BA9F8;
 extern "C" void* g_pDefaultSpawnObj_SEIO;
 extern "C" s32 g_nEntryCount_SEIO;
 extern "C" CSpawnEntry1B0_SEIO* g_pEntries_SEIO;
 extern "C" CFreeNode_SEIO* g_pActiveListHead_SEIO;
-extern "C" CFreeNode_SEIO* g_pFreeListHead_SEIO;
-extern "C" s32 g_nFreeListAllocCount_SEIO;
+extern "C" CFreeNode_SEIO* g_pFreeListHead_SEIO_1423A3310;
+extern "C" CFreeNode_SEIO* g_pFreeListHead_SEIO_1423A4410;
+extern "C" s32 g_nFreeListAllocCount_SEIO_1423A32FC;
+extern "C" s32 g_nFreeListAllocCount_SEIO_1423A43FC;
 extern "C" s32 g_nIntVecSize_SEIO;
 extern "C" s32* g_pIntVecData_SEIO;
 extern "C" CAssetTableEntry_SEIO* g_pAssetTable_SEIO;
@@ -763,10 +767,10 @@ extern "C" DECOMP_NOINLINE void CNodePool_ClearAll_0x140d0dac0()
     {
         CFreeNode_SEIO* next = cur->nextLink;
         FreeNode_Release_SEIO(cur);
-        CFreeNode_SEIO* oldFree = g_pFreeListHead_SEIO;
-        --g_nFreeListAllocCount_SEIO;
+        CFreeNode_SEIO* oldFree = g_pFreeListHead_SEIO_1423A3310;
+        --g_nFreeListAllocCount_SEIO_1423A32FC;
         cur->nextFree = oldFree;
-        g_pFreeListHead_SEIO = cur;
+        g_pFreeListHead_SEIO_1423A3310 = cur;
         cur = next;
     }
     g_pActiveListHead_SEIO = NULL;
@@ -788,13 +792,13 @@ extern "C" DECOMP_NOINLINE void CBaseEntity_DispatchScriptEvent_0x140d02be0(u8* 
 extern "C" DECOMP_NOINLINE void* CSpawnConfig_GetAssetA_0x140e19890()
 {
     const char* name;
-    if ((g_nGlobalModeFlags_SEIO & 0x1000) != 0)
+    if ((g_nGlobalModeFlags_SEIO_1427AA3C8 & 0x1000) != 0)
     {
         name = "FCVAR_NEVER_AS_STRING";
     }
     else
     {
-        const char* cfg = *(const char**)(g_pModeConfig_SEIO + 0x58);
+        const char* cfg = *(const char**)(g_pModeConfig_SEIO_1427AA3D8 + 0x58);
         name = cfg ? cfg : "";
     }
     void* res = FindSpawnAsset_SEIO(name);
@@ -810,13 +814,13 @@ extern "C" DECOMP_NOINLINE void* CSpawnConfig_GetAssetA_0x140e19890()
 extern "C" DECOMP_NOINLINE void* CSpawnConfig_GetAssetB_0x140e19b40()
 {
     const char* name;
-    if ((g_nGlobalModeFlags_SEIO & 0x1000) != 0)
+    if ((g_nGlobalModeFlags_SEIO_1427BA9E8 & 0x1000) != 0)
     {
         name = "FCVAR_NEVER_AS_STRING";
     }
     else
     {
-        const char* cfg = *(const char**)(g_pModeConfig_SEIO + 0x58);
+        const char* cfg = *(const char**)(g_pModeConfig_SEIO_1427BA9F8 + 0x58);
         name = cfg ? cfg : "";
     }
     void* res = FindSpawnAsset_SEIO(name);
@@ -838,10 +842,10 @@ extern "C" DECOMP_NOINLINE CFreeNode_SEIO* CScriptHandleNode_Recycle_0x140d033d0
         SQObject_Release_SEIO(shared + 0x4050, self + 0x28);
     }
     CFreeNode_SEIO* node = (CFreeNode_SEIO*)self;
-    CFreeNode_SEIO* oldFree = g_pFreeListHead_SEIO;
-    --g_nFreeListAllocCount_SEIO;
+    CFreeNode_SEIO* oldFree = g_pFreeListHead_SEIO_1423A4410;
+    --g_nFreeListAllocCount_SEIO_1423A43FC;
     node->nextFree = oldFree;
-    g_pFreeListHead_SEIO = node;
+    g_pFreeListHead_SEIO_1423A4410 = node;
     return node;
 }
 

@@ -94,6 +94,10 @@ extern "C" {
 void* Origin_AllocMem_H(u64 size);
 void Origin_FreeMem_H(void* p);
 void Origin_DestroyElem_H(void* p);
+void Origin_DestroyElem_1410D1DE0(void* p);
+void Origin_DestroyElem_1410D21A0(void* p);
+void Origin_DestroyElem_1410D2140(void* p);
+void Origin_DestroyElem_1410D1FD0(void* p);
 void Origin_DestroyDeque_H(void* p);
 void Origin_DestroyMutex_H(void* p);
 void Origin_MtxInit_H(void* mtx, s32 flags);
@@ -420,28 +424,28 @@ extern "C" DECOMP_NOINLINE OriginUninitElemH<STRIDE>* SYM( \
 // ---------------------------------------------------------------------------
 
 // @decomp va=0x1410bbe10 symbol=Origin_FH3Dtor_bbe10 status=cleaned name=Origin::DtorGuard_bbe10 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void Origin_FH3Dtor_bbe10(void* p) { OriginCallGuardH g{ Origin_DestroyElem_H, p }; }
+extern "C" DECOMP_NOINLINE void Origin_FH3Dtor_bbe10(void* p) { OriginCallGuardH g{ Origin_DestroyElem_1410D1DE0, p }; }
 
 // @decomp va=0x1410bbea0 symbol=Origin_FH3Dtor_bbea0 status=cleaned name=Origin::DtorGuard_bbea0 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void Origin_FH3Dtor_bbea0(void* p) { OriginCallGuardH g{ Origin_DestroyElem_H, p }; }
+extern "C" DECOMP_NOINLINE void Origin_FH3Dtor_bbea0(void* p) { OriginCallGuardH g{ Origin_DestroyElem_1410D21A0, p }; }
 
 // @decomp va=0x1410bc200 symbol=Origin_FH3Dtor_bc200 status=cleaned name=Origin::DtorGuard_bc200 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void Origin_FH3Dtor_bc200(void* p) { OriginCallGuardH g{ Origin_DestroyElem_H, p }; }
+extern "C" DECOMP_NOINLINE void Origin_FH3Dtor_bc200(void* p) { OriginCallGuardH g{ Origin_DestroyElem_1410D2140, p }; }
 
 // @decomp va=0x1410bc310 symbol=Origin_FH3Dtor_bc310 status=cleaned name=Origin::DtorGuard_bc310 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void Origin_FH3Dtor_bc310(void* p) { OriginCallGuardH g{ Origin_DestroyElem_H, p }; }
+extern "C" DECOMP_NOINLINE void Origin_FH3Dtor_bc310(void* p) { OriginCallGuardH g{ Origin_DestroyElem_1410D1FD0, p }; }
 
 // @decomp va=0x1410b1200 symbol=Origin_FH3Free2_b1200 status=cleaned name=Origin::AllocDestroy_b1200 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void Origin_FH3Free2_b1200(void* unused, void* p) { (void)unused; OriginCallGuardH g{ Origin_FreeMem_H, p }; }
 
 // @decomp va=0x1410b4bc0 symbol=Origin_FH3Dtor2_b4bc0 status=cleaned name=Origin::AllocDestroy_b4bc0 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void Origin_FH3Dtor2_b4bc0(void* unused, void* p) { (void)unused; OriginCallGuardH g{ Origin_DestroyElem_H, p }; }
+extern "C" DECOMP_NOINLINE void Origin_FH3Dtor2_b4bc0(void* unused, void* p) { (void)unused; OriginCallGuardH g{ Origin_DestroyElem_1410D1DE0, p }; }
 
 // @decomp va=0x1410b4c00 symbol=Origin_FH3Dtor2_b4c00 status=cleaned name=Origin::AllocDestroy_b4c00 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void Origin_FH3Dtor2_b4c00(void* unused, void* p) { (void)unused; OriginCallGuardH g{ Origin_DestroyElem_H, p }; }
+extern "C" DECOMP_NOINLINE void Origin_FH3Dtor2_b4c00(void* unused, void* p) { (void)unused; OriginCallGuardH g{ Origin_DestroyElem_1410D21A0, p }; }
 
 // @decomp va=0x1410b4c40 symbol=Origin_FH3Dtor2_b4c40 status=cleaned name=Origin::AllocDestroy_b4c40 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void Origin_FH3Dtor2_b4c40(void* unused, void* p) { (void)unused; OriginCallGuardH g{ Origin_DestroyElem_H, p }; }
+extern "C" DECOMP_NOINLINE void Origin_FH3Dtor2_b4c40(void* unused, void* p) { (void)unused; OriginCallGuardH g{ Origin_DestroyElem_1410D2140, p }; }
 
 // @decomp va=0x1410b4c80 symbol=Origin_FH3Dtor2_b4c80 status=cleaned name=Origin::AllocDestroy_b4c80 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void Origin_FH3Dtor2_b4c80(void* unused, void* p) { (void)unused; OriginCallGuardH g{ Origin_DestroyElem_H, p }; }
+extern "C" DECOMP_NOINLINE void Origin_FH3Dtor2_b4c80(void* unused, void* p) { (void)unused; OriginCallGuardH g{ Origin_DestroyElem_1410D1FD0, p }; }

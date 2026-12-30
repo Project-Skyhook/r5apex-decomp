@@ -5,13 +5,15 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from pathlib import Path
 from unittest.mock import patch
 
 import verify_match as vm
 from auto_perm import store_orders
 from audit_relocs import _literal_bytes
-from check_data_refs import conflicting_base, expected_address, local_label_target, reference_address
+from check_data_refs import (conflicting_base, expected_address, local_label_target,
+                             reference_address, thread_epoch_offset)
 from extract_functions import confirmed_import_jumps
 from find_easy_unmatched import repeated_windows
 from find_emitted_matches import candidates
@@ -220,6 +222,25 @@ class MatchingTools(unittest.TestCase):
         self.assertEqual(matches(), [])
         body["bytes"] = b"\xe9" + body["bytes"][1:-1]
         self.assertEqual(matches(), [])
+
+    def test_thread_epoch_requires_both_runtime_writers(self):
+        tls = SimpleNamespace(StartAddressOfRawData=0x1000, EndAddressOfRawData=0x1100)
+        block = bytes.fromhex("00 00 00 80")
+        header = bytes.fromhex("41 b8 40 00 00 00 48 8b 14 c8 8b 05 00 01 00 00 41 89 04 10")
+        footer = bytes.fromhex("41 b9 40 00 00 00 4c 8b 04 d0 8b 05 60 01 00 00 43 89 04 01")
+
+        def read(*records):
+            data = iter(records)
+            image = SimpleNamespace(DIRECTORY_ENTRY_TLS=SimpleNamespace(struct=tls),
+                                    get_data=lambda rva, size: next(data))
+            return thread_epoch_offset(image, 0)
+
+        self.assertEqual(read(block, header, footer), 0x40)
+        for bad in [(bytes(4), header, footer), (block, b"", footer), (block, header, b""),
+                    (block, header[:-4], footer), (block, header, footer[:-4]),
+                    (block, header, footer[:12] + bytes(4) + footer[16:])]:
+            with self.assertRaises(ValueError):
+                read(*bad)
 
     def test_inconsistent_unresolved_offsets(self):
         bases = {}

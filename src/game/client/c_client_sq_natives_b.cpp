@@ -873,14 +873,14 @@ static inline s32 sq_ret9(SQVMW9* vm, s32 n)
 
 extern "C"
 {
-    extern u8 g_TagEntW9[];
+    extern u8 g_ScriptDamageInfoTag_142317F20[];
+    extern u8 g_ClientEntityTag_141F30CF0[];
     extern u8 g_TagObjW9[];
     extern u16 g_InvalidDefIdxW9;
     extern CDefSlotW9* g_pDefTableW9;
     extern CStateEntryW9* g_pStateTableW9;
     extern u32 g_nSavedIdW9;
     extern Vec3W9 g_vDefaultW9;
-    extern const char g_szErrW9[];
 
     void* sq9_cast(SQVMW9* vm, SQObjectW9* pObj, void* pTag);
     void* sq9_cast_raw(void* unused, SQObjectW9* pObj, void* pTag);
@@ -918,7 +918,7 @@ float Client_GetDefFloatW9(SQObjectW9* pObj)
 {
     if (pObj)
     {
-        CEntWrapW9* pEnt = static_cast<CEntWrapW9*>(sq9_cast_raw(pObj, pObj, g_TagEntW9));
+        CEntWrapW9* pEnt = static_cast<CEntWrapW9*>(sq9_cast_raw(pObj, pObj, g_ScriptDamageInfoTag_142317F20));
         if (pEnt)
         {
             CEntSubW9* pSub = static_cast<CEntSubW9*>(pEnt->m_pSub);
@@ -931,7 +931,7 @@ float Client_GetDefFloatW9(SQObjectW9* pObj)
             return 1.0f;
         }
     }
-    sq9_warn(g_szErrW9);
+    sq9_warn("first parameter is not a ScriptDamageInfo object");
     return 0.0f;
 }
 
@@ -940,7 +940,7 @@ s32 SqClient_848D50(SQVMW9* vm)
 {
     SQObjectW9* sb = vm->_stackbase;
     SQObjectW9 obj = sb[3];
-    void* pEnt = sq9_cast(vm, &obj, g_TagEntW9);
+    void* pEnt = sq9_cast(vm, &obj, g_ClientEntityTag_141F30CF0);
     sb = vm->_stackbase;
     s32 a2 = sq_getint9(sb[2]);
     s32 a1 = sq_getint9(sb[1]);
@@ -952,7 +952,7 @@ s32 SqClient_848D50(SQVMW9* vm)
 s32 SqClient_849150(SQVMW9* vm)
 {
     SQObjectW9 obj = vm->_stackbase[1];
-    const char* s = fn_7fa250(sq9_cast(vm, &obj, g_TagEntW9));
+    const char* s = fn_7fa250(sq9_cast(vm, &obj, g_ClientEntityTag_141F30CF0));
     sq9_pushstr(vm, s, -1);
     return sq_ret9(vm, 1);
 }
@@ -961,11 +961,11 @@ s32 SqClient_849150(SQVMW9* vm)
 s32 SqClient_8FC470(SQVMW9* vm)
 {
     SQObjectW9 obj = vm->_stackbase[1];
-    CEntIdW9* pEnt = static_cast<CEntIdW9*>(sq9_cast(vm, &obj, g_TagEntW9));
+    CEntIdW9* pEnt = static_cast<CEntIdW9*>(sq9_cast(vm, &obj, g_ClientEntityTag_141F30CF0));
     if (pEnt && reinterpret_cast<bool (*)(void*)>(pEnt->vftable[0x518 / 8])(pEnt))
         g_nSavedIdW9 = pEnt->m_nId;
     else
-        sq9_warn(g_szErrW9);
+        sq9_warn("Given ent is not a player_waypoint.");
     return sq_ret9(vm, 0);
 }
 
@@ -976,7 +976,7 @@ s32 SqClient_843C30(SQVMW9* vm)
     Vec3W9 v;
     if (obj._type != 0x1000001u)
     {
-        CEntWrapW9* pEnt = static_cast<CEntWrapW9*>(sq9_cast(vm, &obj, g_TagEntW9));
+        CEntWrapW9* pEnt = static_cast<CEntWrapW9*>(sq9_cast(vm, &obj, g_ScriptDamageInfoTag_142317F20));
         if (pEnt)
         {
             CEntSubVecW9* pSub = static_cast<CEntSubVecW9*>(pEnt->m_pSub);
@@ -986,7 +986,7 @@ s32 SqClient_843C30(SQVMW9* vm)
             goto push;
         }
     }
-    sq9_warn(g_szErrW9);
+    sq9_warn("first parameter is not a ScriptDamageInfo object");
     v = g_vDefaultW9;
 push:
     SQVecObjW9* pRet = reinterpret_cast<SQVecObjW9*>(&obj);

@@ -558,4 +558,48 @@ extern "C" DECOMP_NOINLINE PathCorner* PathCorner_FindNext_140D74DC0(PathCorner*
         return nullptr;
     return next;
 }
+
+extern "C" const char* GetKeyStr_140C947A0(u8*);
+extern "C" void TriggerThink_140E2D520(u8*);
+extern "C" void EntSetNextThink_140B5CEC0(u8*, float, const char*);
+
+// @decomp va=0x140e2be70 size=203 symbol=CTriggerTarget_InputSetTarget_140E2BE70 status=cleaned name=sub_140e2be70 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void CTriggerTarget_InputSetTarget_140E2BE70(u8* self, u8* input)
+{
+    const char* s = GetKeyStr_140C947A0(input + 0x10);
+    if (!s || s[0] == '\0')
+        s = nullptr;
+    *reinterpret_cast<const char**>(self + 0xd0) = s;
+    const char* name = GetKeyStr_140C947A0(input + 0x10);
+
+    const char* lookupName = reinterpret_cast<const char*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<s64>(name))));
+    u8* target = FindByName_140D37240(g_entities_14241F1A8, nullptr, lookupName, nullptr, nullptr, nullptr, nullptr);
+    u32& handle = *reinterpret_cast<u32*>(self + 0xb14);
+    handle = target ? *reinterpret_cast<u32*>(target + 8) : ~0u;
+    *reinterpret_cast<u32*>(self + 0xb70) = 0;
+    u32 value = handle;
+    if (value == ~0u)
+        return;
+    Entry& slot = g_entities_14241F1A8[u32(u16(value))];
+    if (slot.serial == value >> 16 && slot.entity)
+    {
+        *reinterpret_cast<void (**)(u8*)>(self + 0x38) = TriggerThink_140E2D520;
+        EntSetNextThink_140B5CEC0(self, *reinterpret_cast<float*>(globals_14D4EC368->pad + 0x10), nullptr);
+    }
+}
+
+// @decomp va=0x140d69590 size=128 symbol=Entity_FindAndCheckTarget_140D69590 status=cleaned name=sub_140d69590 subsys=server_and_world
+extern "C" DECOMP_NOINLINE bool Entity_FindAndCheckTarget_140D69590(u8* self, u8* arg)
+{
+    const char* name = *reinterpret_cast<const char**>(self + 0xb10);
+    if (name)
+    {
+        u8* ent = FindByName_140D37240(g_entities_14241F1A8, nullptr, name, nullptr, arg, nullptr, nullptr);
+        using Flags = u32 (*)(u8*);
+        using Allows = bool (*)(u8*, u8*);
+        return !ent || !(reinterpret_cast<Flags>((*reinterpret_cast<void***>(ent))[32])(ent) & (1u << 28)) ||
+            reinterpret_cast<Allows>((*reinterpret_cast<void***>(ent))[69])(ent, arg);
+    }
+    return true;
+}
 } // namespace src_u2

@@ -105,6 +105,14 @@ def local_label_target(va, relocation):
     return set() if offset is None else {va + offset}
 
 
+def binding_targets(va, bindings, guards):
+    """Cross-check the initializer addresses against independently recorded guards."""
+    observed = {name: address for name, address in bindings.items() if name.startswith("?$TSS")}
+    if not observed or observed != guards:
+        raise ValueError(f"Script guard inventory mismatch at {va:#x}")
+    return {name: address for name, address in bindings.items() if name not in observed}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("files", nargs="*", type=Path)
@@ -171,7 +179,9 @@ def main():
                 imports[item.address] = item.name.decode("ascii")
     conflicts = []
     checked = 0
-    cleanup = script_cleanup.BindingAudit(pe) if args.require_script_cleanup else None
+    check_bindings = args.require_script_cleanup or (
+        not scan and not args.imports_only and not args.local_labels_only)
+    cleanup = script_cleanup.BindingAudit(pe) if check_bindings else None
     arrays = {}
     guards = {}
     if not (args.imports_only or args.local_labels_only):
@@ -214,16 +224,20 @@ def main():
             body = data[directive["symbol"]]
             target = pe.get_data(va - base, len(body["bytes"]))
             local_targets = {}
+            guard_symbols = None
+            if va in guards:
+                guard_symbols = static_guards.guard_targets(va, body, target, guards[va])
             if cleanup and va in script_cleanup.REGISTRATIONS:
                 local_targets = cleanup.check(va, body, target, data)
+                if guard_symbols is not None:
+                    local_targets = binding_targets(va, local_targets, guard_symbols)
             if va in arrays:
                 local_targets.update(arrays[va].validate(va, target, directive["symbol"], body))
                 validated_arrays.add(va)
-            if va in guards:
-                targets = static_guards.guard_targets(va, body, target, guards[va])
-                if targets.keys() & local_targets.keys():
+            if guard_symbols is not None:
+                if guard_symbols.keys() & local_targets.keys():
                     raise ValueError(f"Duplicate guard ownership at {va:#x}")
-                local_targets.update(targets)
+                local_targets.update(guard_symbols)
                 validated_guards.add(va)
             unresolved_bases = {}
             for reloc in body["relocs"]:
@@ -292,8 +306,10 @@ def main():
                 checked += 1
         if args.resolved_only:
             conflicts.extend(unit_conflicts(path.relative_to(src).as_posix(), uses))
-    if cleanup:
+    if args.require_script_cleanup:
         cleanup.finish()
+    elif cleanup and cleanup.owners:
+        cleanup.check_storage()
     if args.all_coff and arrays.keys() - validated_arrays:
         raise ValueError(f"Missing registration initializers: {sorted(arrays.keys() - validated_arrays)}")
     if validated_arrays:

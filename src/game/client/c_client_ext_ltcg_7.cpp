@@ -127,3 +127,35 @@ found:
         ActivateCommandTarget_14092A1A0(panel, target);
     }
 }
+
+extern "C" byte* g_Input_14D4DCFE8;
+extern "C" void* g_Panels_14D40B3C0;
+extern "C" const char* GetFooterText_140929BF0();
+extern "C" void BaseUpdate_1404A5470(Panel*);
+
+static FORCEINLINE Panel* GetInputPanel()
+{
+    s64 handle = *reinterpret_cast<s64*>(g_Input_14D4DCFE8 + 0x310);
+    if (handle == -1)
+        return nullptr;
+    using Get = void* (*)(void*, s64);
+    void* item = (*reinterpret_cast<Get**>(g_Panels_14D40B3C0))[19](g_Panels_14D40B3C0, handle);
+    if (!item)
+        return nullptr;
+    auto* surface = g_PanelSurface_14D40B358;
+    return surface->methods->ResolvePanel(surface, item, g_ClientModule_167F4FAF0);
+}
+
+// @decomp va=0x1409280a0 symbol=UpdatePanelCommandTarget_1409280A0 status=cleaned name=UpdatePanelCommandTarget subsys=client_entities
+extern "C" DECOMP_NOINLINE void UpdatePanelCommandTarget_1409280A0(Panel* panel)
+{
+    if (*reinterpret_cast<void**>(reinterpret_cast<byte*>(panel) + 0x6e8))
+    {
+        using Query = bool (*)(Panel*);
+        const char* target = "";
+        if ((*reinterpret_cast<Query**>(panel))[0x138 / 8](panel) && !GetInputPanel())
+            target = GetFooterText_140929BF0();
+        ActivateCommandTarget_14092A1A0(panel, target);
+    }
+    BaseUpdate_1404A5470(panel);
+}

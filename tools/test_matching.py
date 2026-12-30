@@ -148,6 +148,16 @@ class MatchingTools(unittest.TestCase):
                      "?GetTransform_140A88CF0@@YAXPEAX@Z+0x4", "Update"):
             self.assertIsNone(named_function_address(name))
 
+    def test_binding_guard_inventory(self):
+        guards = {"?$TSS0": 0x3100, "?$TSS1": 0x3200}
+        entries = {"?entry": 0x2000, "??__Fentry": 0x1700}
+        bindings = {**guards, **entries}
+        self.assertEqual(check_data_refs.binding_targets(0x1000, bindings, guards), entries)
+        for recorded in ({}, {"?$TSS0": 0x3100}, {**guards, "?$TSS2": 0x3300},
+                         {"?$TSS0": 0x3200, "?$TSS1": 0x3100}):
+            with self.subTest(recorded=recorded), self.assertRaises(ValueError):
+                check_data_refs.binding_targets(0x1000, bindings, recorded)
+
     def test_cleanup_linkage(self):
         rel = dict(target="binding", offset=1, type=4, size=4)
         targets = {"binding": 0x2000}

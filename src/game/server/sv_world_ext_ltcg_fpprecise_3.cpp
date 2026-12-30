@@ -319,7 +319,9 @@ struct InfoMethods
 struct Info { InfoMethods* methods; };
 struct Globals
 {
-    u8 pad[0x78];
+    u8 pad[0x10];
+    float curtime;
+    u8 clockGap[0x64];
     struct Flags { u8 pad[0x40]; short bits[1]; }* flags;
 };
 extern "C" Info* g_models_14D4EC360;
@@ -336,7 +338,9 @@ extern "C" void SetScale_140C32520(Sprite*, float);
 struct Sprite
 {
     Methods* methods;
-    u8 pad[0x50];
+    u8 pad[0x30];
+    void (*think)(Sprite*);
+    u8 thinkGap[0x18];
     short index;
     u8 gap[14];
     const char* modelName;
@@ -353,7 +357,8 @@ struct Sprite
     int spawnFlags;
     u8 pad5[0x564];
     float frame;
-    u8 gap3[8];
+    float fadeTime;
+    u8 gap3[4];
     int brightness;
     float brightnessTime;
     float scale;
@@ -426,6 +431,19 @@ extern "C" DECOMP_NOINLINE void SpriteSpawn_140C31A90(Sprite* sprite)
     SetBrightness_140C324A0(sprite, sprite->alpha, 0.0f);
     sprite->Set(sprite->scaleTime, 0.0f);
     SetScale_140C32520(sprite, scale);
+}
+
+static_assert(offsetof(Sprite, think) == 0x38, "Sprite think callback");
+static_assert(offsetof(Sprite, fadeTime) == 0xb20, "Sprite fade time");
+extern "C" void Sprite_AnimateUntilDead_140C322E0(Sprite*);
+
+// @decomp va=0x140c30640 size=80 symbol=Sprite_StartFade_140C30640 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void Sprite_StartFade_140C30640(Sprite* sprite)
+{
+    SetBrightness_140C324A0(sprite, 0, 0.25f);
+    sprite->think = Sprite_AnimateUntilDead_140C322E0;
+    sprite->fadeTime = g_globals_14D4EC368->curtime + 0.25f;
+    SetThinkTime_140B5CEC0(sprite, g_globals_14D4EC368->curtime, nullptr);
 }
 } // namespace src_u2
 

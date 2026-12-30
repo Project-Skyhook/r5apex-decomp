@@ -2,7 +2,7 @@
 import struct
 
 
-# The six registration routines construct distinct local statics. Their exit
+# The registration routines construct distinct local statics. Their exit
 # callbacks are emitted separately and are outside the game function totals.
 REGISTRATIONS = {
     0x1408CEF60: 94,
@@ -11,6 +11,10 @@ REGISTRATIONS = {
     0x140774A00: 168,
     0x140791B80: 274,
     0x1409908B0: 204,
+    0x140BBA540: 78,
+    0x140C61E50: 101,
+    0x140C693F0: 119,
+    0x140E496C0: 143,
 }
 CONSTRUCTOR = "??0ScriptFuncBinding@ScriptRegistration@@QEAA@XZ"
 
@@ -109,10 +113,13 @@ class BindingAudit:
     def finish(self):
         if self.owners != REGISTRATIONS.keys():
             raise ValueError("Missing script registration units")
+        self.check_storage()
+        print(f"Script binding cleanup: {len(self.callbacks)} exact exit callbacks, "
+              f"{self.byte_count:,} fully relocated bytes")
+
+    def check_storage(self):
         end = self.lo
         for address, size in sorted(self.storage):
             if address < end or address + size > self.hi or address % min(size, 8):
                 raise ValueError(f"Overlapping or invalid binding storage at {address:#x}")
             end = address + size
-        print(f"Script binding cleanup: {len(self.callbacks)} exact exit callbacks, "
-              f"{self.byte_count:,} fully relocated bytes")

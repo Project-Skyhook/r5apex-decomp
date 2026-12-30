@@ -19,7 +19,11 @@ struct Ray
     u32 axisY;
     volatile u64 axisZAndPadding;
     void* transform;
-    u32 flags;
+    union
+    {
+        u32 flags;
+        float extentScale;
+    };
     volatile bool isRay;
     bool isSwept;
     u16 reserved;

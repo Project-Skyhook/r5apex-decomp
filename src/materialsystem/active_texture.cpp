@@ -92,3 +92,16 @@ extern "C" DECOMP_NOINLINE Texture* SetActiveTexture_1403C95D0(void*, const char
     }
     return texture;
 }
+
+// @decomp va=0x1403bffe0 symbol=AcquireRenderTexture_1403BFFE0 status=cleaned name=AcquireRenderTexture subsys=files_and_rpak
+extern "C" DECOMP_NOINLINE Texture* AcquireRenderTexture_1403BFFE0(
+    void*, const char* name, void*, int, int, int flags)
+{
+    Texture* texture = name ? FindTexture_1403E5990(name) : nullptr;
+    if (!texture)
+        texture = LoadRegisteredRenderTexture_1403E58C0(name, 0, 0, flags, nullptr);
+    const auto address = _mm_cvtsi64_si128(reinterpret_cast<s64>(texture));
+    auto* methods = reinterpret_cast<Texture*>(_mm_cvtsi128_si64(address))->vtbl;
+    methods->Precache(texture);
+    return texture;
+}

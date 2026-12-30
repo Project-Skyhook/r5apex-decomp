@@ -25,7 +25,16 @@ struct ParticleCollection
     byte pad70[0x14c - 0x70];
     int count;
     ControlPoint* points;
-    byte pad158[0xd0];
+    byte pad158[0x10];
+    ParticleCollection* nextSibling;
+    byte pad170[0x30];
+    ParticleCollection* firstChild;
+    byte pad1a8[8];
+    u16 handle;
+    u64 changedPoints;
+    byte pad1c0[0x28];
+    int highestControlPoint;
+    byte pad1ec[0x228 - 0x1ec];
     byte* attributes[25];
     size_t strides[25];
 
@@ -278,4 +287,23 @@ extern "C" DECOMP_NOINLINE Vector* TransformControlPointVector_140AA8BC0(
     out->y = x.y + y.y + z.y;
     out->z = x.z + y.z + z.z;
     return out;
+}
+
+// @decomp va=0x140acdca0 symbol=SetControlPointForward_140ACDCA0 status=cleaned subsys=particles
+extern "C" DECOMP_NOINLINE void SetControlPointForward_140ACDCA0(ParticleCollection* self, int index, const Vector* forward)
+{
+    if (index < self->count)
+    {
+        Vector& dst = self->points[self->ClampPoint(index)].forward;
+        dst.x = forward->x;
+        dst.y = forward->y;
+        dst.z = forward->z;
+        self->highestControlPoint = self->highestControlPoint > index ? self->highestControlPoint : index;
+    }
+    for (auto* child = self->firstChild; child; child = child->nextSibling)
+        SetControlPointForward_140ACDCA0(child, index, forward);
+
+    // The x64 shift wraps the control point index modulo 64.
+    if (self->handle != 0xffff)
+        self->changedPoints |= __ll_lshift(1, index);
 }

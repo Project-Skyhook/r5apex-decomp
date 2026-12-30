@@ -256,7 +256,8 @@ struct Processor
 {
     virtual void Process(int) = 0;
     virtual bool Next(int*) = 0;
-    virtual void Begin() = 0;
+    virtual bool Begin() = 0;
+    virtual void Finish() = 0;
 };
 extern "C"
 {
@@ -276,7 +277,6 @@ extern "C"
     void Worker_1404672C0();
     void* Launch_140462E00(void(*)(), int, int);
     void Prepare_140467380();
-    void Finish_140467410();
     void Wait_140462F70(void*);
 }
 
@@ -296,6 +296,29 @@ FORCEINLINE void ResetCounters()
     Reset(g_Cursor_1641E4890, Reset(g_Pending_1641E4934));
     memset(g_Status_14D40BAF0, 0, g_Count_14171C178 * sizeof(int));
 }
+}
+
+// @decomp va=0x140467410 symbol=Finish_140467410 status=cleaned name=Finish subsys=engine_core
+extern "C" DECOMP_NOINLINE void Finish_140467410()
+{
+    const int count = g_Count_14171C178;
+    int index = 0;
+    if (count > 0)
+    {
+        const int* status = g_Status_14D40BAF0;
+        do
+        {
+            if (*status)
+                break;
+            ++index;
+            ++status;
+        } while (index < count);
+    }
+
+    const long pending = g_Pending_1641E4934;
+    const long cursor = g_Cursor_1641E4890;
+    if (cursor == pending && g_Processor_14D40BB00->Begin())
+        g_Processor_14D40BB00->Finish();
 }
 
 // @decomp va=0x140467c50 symbol=DrainItems_140467C50 status=cleaned name=DrainItems subsys=engine_core

@@ -18,6 +18,7 @@ import find_src_clones
 import audit_linked_refs
 import export_dashboard_data
 import pefile
+import phase2_worker_metrics as workers
 import verify_match as vm
 from auto_perm import store_orders
 from audit_relocs import _literal_bytes, audit_object_path, named_function_address
@@ -922,6 +923,25 @@ class MatchingTools(unittest.TestCase):
         result = vm.compare_bytes(body, body[:-1] + b"X", body)
         self.assertFalse(result["exact"])
         self.assertEqual(result["match_pct"], 99.99)
+
+    def test_worker_batch_aggregation(self):
+        totals = workers.batch_totals([
+            ({1}, (5, 7)), ({2}, (5, 7)), ({1, 2}, (5, 7)), ({3}, (None, 4))
+        ])
+        self.assertEqual(totals, dict(reported_batches=2, reported_attempts=5,
+                                      reported_elapsed_seconds=11, incomplete_batches=1))
+
+    def test_worker_ambiguous_and_missing_claims(self):
+        claims = [("a", 11, 1, 2, 1), ("b", 11, 2, 3, 4), ("b", 12, 3, 5, 6)]
+        with patch.object(workers, "snapshot", side_effect=[{10: 4}, {10: 4, 11: 7, 12: 2, 13: 1}]), \
+                patch.object(workers, "win_batches", return_value=claims), \
+                patch.object(workers, "checkpoint_metadata", return_value={}):
+            report = workers.compare("base", "head")
+        self.assertEqual(report["totals"]["verified_bytes"], 10)
+        self.assertIsNone(report["totals"]["verified_bytes_per_hour"])
+        self.assertEqual([x["workers"] for x in report["unassigned"]], [["a", "b"], []])
+        self.assertEqual(report["workers"]["b"]["verified_bytes"], 2)
+        self.assertNotIn("a", report["workers"])
 
     def test_rank_only_current_boundaries(self):
         functions = [dict(va="0x10A", size=125)]

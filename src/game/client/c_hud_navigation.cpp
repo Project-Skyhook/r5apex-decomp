@@ -1,5 +1,5 @@
 #include "tier0/platform.h"
-#include <intrin.h>
+#include "vgui/panel_dispatch.h"
 
 namespace
 {
@@ -36,8 +36,7 @@ extern "C" void* DynamicCast_14119FA5C(void*, int, void*, void*, int);
 // Keep the second virtual lookup independent of the first parent cast.
 static FORCEINLINE Panel* GetListParent(Panel* panel)
 {
-    const auto address = _mm_cvtsi64_si128(reinterpret_cast<s64>(panel));
-    Panel* source = reinterpret_cast<Panel*>(_mm_cvtsi128_si64(address));
+    Panel* source = PanelDispatch::Receiver(panel);
     return source->methods->GetParent(panel);
 }
 

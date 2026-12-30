@@ -176,3 +176,25 @@ extern "C" DECOMP_NOINLINE int SQStack_ArrayTop(VM* vm)
     }
     return SQ_Throw_1410651E0(vm, "top() on an empty array");
 }
+
+// @decomp va=0x140b20010 symbol=SQ_ArrayFastRemove_140B20010 status=cleaned name=SQ_ArrayFastRemove subsys=vscript
+extern "C" DECOMP_NOINLINE int SQ_ArrayFastRemove_140B20010(VM* vm)
+{
+    const int index = vm->args[1].integer;
+    auto* array = reinterpret_cast<ArrayStorage*>(vm->args[0].object);
+    int& count = array->count;
+    if (index < 0 || index >= count)
+        return SQ_Throw_1410651E0(vm, "index out of range");
+
+    const u32 last = --count;
+    Value& dst = array->data[static_cast<u32>(index)];
+    const Value& src = array->data[last];
+    if (src.type & 0x08000000)
+        ++src.object->refs;
+    ReplaceSlot(dst, src);
+
+    Value& tail = array->data[static_cast<u32>(array->count)];
+    if ((tail.type & 0x08000000) && --tail.object->refs == 0)
+        tail.object->Release();
+    return 0;
+}

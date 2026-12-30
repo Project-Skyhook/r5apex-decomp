@@ -1,5 +1,6 @@
 #pragma once
 #include "vscript/script_variant.h"
+#include "game/server/server_random.h"
 #include <intrin.h>
 
 namespace WeaponCallback
@@ -16,18 +17,8 @@ struct Globals
     short* flags;
 };
 
-struct RandomStream
-{
-    struct Methods
-    {
-        void (*Seed)(RandomStream*, int);
-        int (*GetSeed)(RandomStream*);
-        void* reserved;
-        int (*RandomInt)(RandomStream*, int, int);
-    }* methods;
-};
-
-extern "C" RandomStream g_Random_14241D000;
+using ServerRandom::RandomStream;
+using ServerRandom::g_Random_14241D000;
 
 extern "C" Globals* g_Globals_14D4EC368;
 extern "C" int g_Seed_141725118;

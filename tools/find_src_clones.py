@@ -18,7 +18,9 @@ from __future__ import annotations
 import argparse
 import collections
 import difflib
+import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -46,6 +48,30 @@ def instruction_bag(seq, bits):
     return bag
 
 
+def scan_key(text, image_base, text_rva, args):
+    import capstone
+    digest = hashlib.sha256(text)
+    for path in (Path(__file__), ROOT / "tools/top_unmatched.py", ROOT / "config/functions.json"):
+        digest.update(path.read_bytes())
+    digest.update(repr((image_base, text_rva, args.min_sim, args.size_tol, sys.version,
+                        capstone.__version__, capstone.cs_version())).encode())
+    return digest.hexdigest()
+
+
+def prior_winners(path, key, current):
+    """A previous maximum is sufficient only while all its competitors still exist."""
+    try:
+        cache = json.loads(path.read_text(encoding="utf-8"))
+        previous = set(cache["matched"])
+        winners = cache["winners"]
+        if (cache["key"] == key and previous <= current and isinstance(winners, dict)
+                and all(v is None or v in previous for v in winners.values())):
+            return previous, winners
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return set(), {}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(
         description="Find unclaimed functions that closely match already-matched src/ functions."
@@ -58,6 +84,8 @@ def main() -> None:
     ap.add_argument("--include-wip", action="store_true", help="Include functions currently in build/wip/")
     ap.add_argument("--limit", type=int, default=50, help="Max matches to display (default 50)")
     ap.add_argument("--json", dest="json_out", help="Optional path to write full JSON output")
+    ap.add_argument("--incremental", action="store_true",
+                    help="Compare previous winners with new matches when the catalog and binary are unchanged")
     args = ap.parse_args()
 
     t0 = time.time()
@@ -90,6 +118,18 @@ def main() -> None:
 
     img_base, text_rva, text_bytes = _load_text_section()
     md = _make_disassembler()
+    previous, winners = set(), {}
+    fresh = collections.defaultdict(list)
+    if args.incremental:
+        cache_path = ROOT / "build/clone_index.json"
+        key = scan_key(text_bytes, img_base, text_rva, args)
+        candidates = {f["va"]: f for size in sorted(matched_by_size) for f in matched_by_size[size]}
+        rank = {va: i for i, va in enumerate(candidates)}
+        previous, winners = prior_winners(cache_path, key, candidates.keys())
+        for va, f in candidates.items():
+            if va not in previous:
+                fresh[int(f["size"])].append(f)
+        print(f"[find_src_clones] Previous sources: {len(previous)}, new: {len(candidates) - len(previous)}")
 
     seq_cache: dict[int, list[str]] = {}
     bits = {}
@@ -110,12 +150,20 @@ def main() -> None:
         return s
 
     hits = []
+    updated = {}
     for uf in unmatched:
         usz = int(uf["size"])
+        address = uf["va"]
+        updated[address] = None
+        pool = fresh if address in winners else matched_by_size
         cands = []
         for s in range(usz - args.size_tol, usz + args.size_tol + 1):
-            if s in matched_by_size:
-                cands.extend(matched_by_size[s])
+            if s in pool:
+                cands.extend(pool[s])
+        if winners.get(address):
+            # Keep the original size and catalog order for ties and early exits.
+            cands.append(candidates[winners[address]])
+            cands.sort(key=lambda f: rank[f["va"]])
         if not cands:
             continue
 
@@ -144,6 +192,7 @@ def main() -> None:
                     break
 
         if best_mf is not None and best_sim >= args.min_sim:
+            updated[address] = best_mf["va"]
             mva = int(best_mf["va"], 16)
             msym, mrel = src_info[mva]
             hits.append(
@@ -160,6 +209,11 @@ def main() -> None:
                 }
             )
 
+    if args.incremental:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        temp = cache_path.with_suffix(f".{os.getpid()}.tmp")
+        temp.write_text(json.dumps(dict(key=key, matched=list(candidates), winners=updated)), encoding="utf-8")
+        temp.replace(cache_path)
     hits.sort(key=lambda h: (-h["sim"], -h["unmatched_size"]))
     dt = time.time() - t0
     total_bytes = sum(h["unmatched_size"] for h in hits)

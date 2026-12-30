@@ -14,6 +14,7 @@ from unittest.mock import patch
 
 import check_data_refs
 import datamap_cleanup
+import find_src_clones
 import audit_linked_refs
 import export_dashboard_data
 import pefile
@@ -664,6 +665,35 @@ class MatchingTools(unittest.TestCase):
             bag = instruction_bag(left, bits) & instruction_bag(right, bits)
             expected = difflib.SequenceMatcher(None, left, right, autojunk=False).quick_ratio()
             self.assertEqual(2 * bag.bit_count() / (len(left) + len(right)), expected)
+
+    def test_incremental_clone_search(self):
+        root = self.path.parent
+        (root / "config").mkdir()
+        (root / "tools").mkdir()
+        (root / "tools/top_unmatched.py").touch()
+        catalog = root / "config/functions.json"
+        catalog.write_text(json.dumps([dict(va=hex(i), size=4) for i in range(0, 20, 4)]))
+        result = root / "hits.json"
+        argv = ["find_src_clones.py", "--include-wip", "--min-size", "4", "--size-tol", "0",
+                "--min-sim", "0.7", "--json", str(result)]
+
+        def scan(known, incremental, image=b"aaaabbbaaabaaaaaaaba"):
+            sources = {v: (f"function{v}", "unit.cpp") for v in known}
+            with patch.object(find_src_clones, "ROOT", root), patch.object(
+                    find_src_clones, "collect_live_src_symbols", return_value=sources), patch.object(
+                    find_src_clones, "_load_text_section", return_value=(0, 0, image)), patch.object(
+                    find_src_clones, "normalize_function_insns", side_effect=lambda _, b, va: list(b)), patch.object(
+                    sys, "argv", argv + (["--incremental"] if incremental else [])), patch("builtins.print"):
+                find_src_clones.main()
+            return json.loads(result.read_text())
+
+        for known in ([4], [4, 12], [4, 8, 12], [0, 4, 8, 12], [4, 12]):
+            with self.subTest(known=known):
+                self.assertEqual(scan(known, True), scan(known, False))
+        changed = b"aaaabbbaaababbbaaaba"
+        self.assertEqual(scan([4, 12], True, changed), scan([4, 12], False, changed))
+        (root / "build/clone_index.json").write_text("{")
+        self.assertEqual(scan([4], True), scan([4], False))
 
     def test_store_orders(self):
         block = ["    p->a = x;\n", "    p->b = 0;\n", "    *reinterpret_cast<int*>(data + 8) = y;\n"]

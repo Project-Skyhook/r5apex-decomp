@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
 struct CParticleSystemDef
@@ -298,10 +299,8 @@ void CBaseEntity_CalcAbsolutePosition(CBaseEntityEx* self);
 void CBaseEntity_CalcAbsoluteVelocity(CBaseEntityEx* self);
 void CPhysObj_Destroy(void* pObj);
 void Mem_FreeSized(void* pPtr, size_t nSize);
-void SQScript_ReportError(void* pHandler, SQVMEx* pVM);
 void SQScript_RunHook(SQVMEx* pVM);
 bool SQScript_CheckFlag(SQVMEx* pVM);
-void sq_pushbool(SQVMEx* pVM, bool bVal);
 u8* CBaseEntity_GetMoveParent(void* pOuter);
 void* CCollisionProp_ComputeBounds(u8* pColProp, void* pArg);
 u16 StringPool_Head(void* pPool);
@@ -686,7 +685,7 @@ extern "C" DECOMP_NOINLINE s32 SQScript_SetFlagAndCheckError(SQVMEx* pVM)
     SQSharedStateEx* pShared = pVM->m_pShared;
     if (pShared->m_bHasError == 0)
         return 0;
-    SQScript_ReportError(pShared->m_pErrorHandler, pVM);
+    ScriptNative::PopPendingError(pShared->m_pErrorHandler, pVM);
     return -1;
 }
 
@@ -694,11 +693,11 @@ extern "C" DECOMP_NOINLINE s32 SQScript_SetFlagAndCheckError(SQVMEx* pVM)
 extern "C" DECOMP_NOINLINE s32 SQScript_PushFlagAndCheckError(SQVMEx* pVM)
 {
     bool bRes = SQScript_CheckFlag(pVM);
-    sq_pushbool(pVM, bRes);
+    ScriptNative::PushBool(pVM, bRes);
     SQSharedStateEx* pShared = pVM->m_pShared;
     if (pShared->m_bHasError == 0)
         return 1;
-    SQScript_ReportError(pShared->m_pErrorHandler, pVM);
+    ScriptNative::PopPendingError(pShared->m_pErrorHandler, pVM);
     return -1;
 }
 

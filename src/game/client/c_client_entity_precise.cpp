@@ -1,5 +1,6 @@
 // Client player, sprite, trace filter, particle query, and kinematics helpers (float_control precise).
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #pragma float_control(precise, on)
 #include <math.h>
 #include <intrin.h>
@@ -1473,8 +1474,6 @@ struct ES1_HashSlot
     u64 m_pad18;
 };
 
-extern "C" void ES1_RaiseError(void* errObj, ES1_VM* v);
-extern "C" void ES1_PushBool(ES1_VM* v, u32 val);
 extern "C" void ES1_PushInt(ES1_VM* v, s32 val);
 extern "C" void ES1_PushString(ES1_VM* v, const char* s, s32 len);
 extern "C" void ES1_NewTable(ES1_VM* v, s32 initialCapacity);
@@ -1525,7 +1524,7 @@ static __forceinline int ES1_Finish(ES1_VM* v, int nRet)
     ES1_SharedState* ss = v->_sharedstate;
     if (ss->_errorFlag == 0)
         return nRet;
-    ES1_RaiseError(ss->_errObj, v);
+    ScriptNative::PopPendingError(ss->_errObj, v);
     return -1;
 }
 
@@ -1557,14 +1556,14 @@ extern "C" DECOMP_NOINLINE int ES1_7ACDE0(ES1_VM* v)
 // @decomp va=0x140847750 symbol=ES1_847750 status=cleaned name=sub_140847750 subsys=client_entities
 extern "C" DECOMP_NOINLINE int ES1_847750(ES1_VM* v)
 {
-    ES1_PushBool(v, g_pES1Ptr_456 != nullptr);
+    ScriptNative::PushBool(v, g_pES1Ptr_456 != nullptr);
     return ES1_Finish(v, 1);
 }
 
 // @decomp va=0x1407ad660 symbol=ES1_7AD660 status=cleaned name=sub_1407ad660 subsys=client_entities
 extern "C" DECOMP_NOINLINE int ES1_7AD660(ES1_VM* v)
 {
-    ES1_PushBool(v, 0);
+    ScriptNative::PushBool(v, 0);
     return ES1_Finish(v, 1);
 }
 
@@ -1583,7 +1582,7 @@ extern "C" DECOMP_NOINLINE int ES1_7AC840(ES1_VM* v)
     void* arr[2];
     ES1_Call_925080(arr, g_szES1CvarName);
     u8* pCvar = (u8*)arr[1 + (s64)g_nES1ThreadIdx * 2];
-    ES1_PushBool(v, *(int*)(pCvar + 0x6c) == 0);
+    ScriptNative::PushBool(v, *(int*)(pCvar + 0x6c) == 0);
     return ES1_Finish(v, 1);
 }
 
@@ -1599,7 +1598,7 @@ extern "C" DECOMP_NOINLINE int ES1_842130(ES1_VM* v)
     ES1_SharedState* ss = v->_sharedstate;
     if (ss->_errorFlag != 0)
     {
-        ES1_RaiseError(ss->_errObj, v);
+        ScriptNative::PopPendingError(ss->_errObj, v);
         return -1;
     }
     return ret;
@@ -1619,7 +1618,7 @@ extern "C" DECOMP_NOINLINE int ES1_8FA0B0(ES1_VM* v)
     {
         b = g_bES1Flag21f;
     }
-    ES1_PushBool(v, b);
+    ScriptNative::PushBool(v, b);
     return ES1_Finish(v, 1);
 }
 
@@ -1629,7 +1628,7 @@ extern "C" DECOMP_NOINLINE int ES1_7AA860(ES1_VM* v)
 {
     if (!g_pES1PtrE92)
         ES1_Error(g_szES1Err1);
-    ES1_PushBool(v, g_bES1FlagE17);
+    ScriptNative::PushBool(v, g_bES1FlagE17);
     return ES1_Finish(v, 1);
 }
 
@@ -1640,7 +1639,7 @@ extern "C" DECOMP_NOINLINE int ES1_847D40(ES1_VM* v)
     ES1_Object* sb = v->_stackbase;
     const char* s = (const char*)(sb[1]._u64 + 0x40);
     bool b = ES1_Call_82C240(s, sb[2]._nInteger != 0);
-    ES1_PushBool(v, b);
+    ScriptNative::PushBool(v, b);
     return ES1_Finish(v, 1);
 }
 

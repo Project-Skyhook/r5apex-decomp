@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 #include <cstdarg>
 
@@ -81,7 +82,6 @@ extern "C" void sq_pushstring(SQVM* pVM, const char* pszStr, s32 nLen);
 extern "C" s32 sqstd_format(SQVM* pVM, s32 nFmtIdx, s32 nOffset, s32* pOutLen, char** ppOutStr);
 extern "C" s32 SQScript_ExecStep(SQVM* pVM);
 extern "C" void SQScript_ExecBound(void* pArg1, const char* pszArg2);
-extern "C" void SQScript_ReportError(void* pHandler, SQVM* pVM);
 
 // @decomp va=0x141060f70 symbol=SQUserData_Describe status=cleaned name=SQUserData::vfunc_4 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE s32 SQUserData_Describe(
@@ -127,7 +127,7 @@ extern "C" DECOMP_NOINLINE s32 SQScript_ExecAndCheckError(SQVM* pVM)
     SQSharedState* pSS = pVM->m_pSharedState;
     if (pSS->m_bHasError != 0)
     {
-        SQScript_ReportError(pSS->m_pErrorHandler, pVM);
+        ScriptNative::PopPendingError(pSS->m_pErrorHandler, pVM);
         return -1;
     }
     return nRet;
@@ -158,7 +158,7 @@ extern "C" DECOMP_NOINLINE s32 SQScript_ExecBoundAndCheckError(SQVM* pVM)
     {
         return 0;
     }
-    SQScript_ReportError(pSS->m_pErrorHandler, pVM);
+    ScriptNative::PopPendingError(pSS->m_pErrorHandler, pVM);
     return -1;
 }
 
@@ -186,7 +186,7 @@ extern "C" DECOMP_NOINLINE s32 SQScript_SetAudioListenerPos(SQVM* pVM)
     {
         return 0;
     }
-    SQScript_ReportError(pSS->m_pErrorHandler, pVM);
+    ScriptNative::PopPendingError(pSS->m_pErrorHandler, pVM);
     return -1;
 }
 

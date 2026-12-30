@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
 struct CScriptDamageInfo
@@ -211,9 +212,7 @@ extern IEnginePlaylistCheck* g_pEnginePlaylistCheck;
 
 CScriptDamageInfoHolder* SQ_GetScriptDamageInfo(void* pVM, const void* pObj, void* pClass);
 void ScriptError(const char* pszFmt, ...);
-void SQ_ThrowVMError(void* pErrCtx, HSQUIRRELVM_Dmg* v);
 void sq_pushinteger(HSQUIRRELVM_Dmg* v, s32 nVal);
-void sq_pushbool(HSQUIRRELVM_Dmg* v, u32 bVal);
 void sq_pushstring(HSQUIRRELVM_Dmg* v, const char* pszStr, s32 nLen);
 s32* SQ_GetEntityPropPtr(HSQUIRRELVM_Dmg* v);
 void CRBTreeScript_EraseSubtree(CRBTreeScript* pTree, CRBTreeNodeScript* pRoot);
@@ -228,7 +227,7 @@ static __forceinline s32 SQ_FinishDamageReturn(HSQUIRRELVM_Dmg* v, s32 nRet)
     SQSharedStateDmg* pSS = v->m_pSharedState;
     if (pSS->m_nErrorFlag == 0)
         return nRet;
-    SQ_ThrowVMError(pSS->m_pErrorContext, v);
+    ScriptNative::PopPendingError(pSS->m_pErrorContext, v);
     return -1;
 }
 
@@ -427,6 +426,6 @@ extern "C" s32 SQ_ScriptDamageInfo_GetFlag36(HSQUIRRELVM_Dmg* v)
     ScriptError("first parameter is not a ScriptDamageInfo object");
     bVal = 0;
 push_val:
-    sq_pushbool(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_FinishDamageReturn(v, 1);
 }

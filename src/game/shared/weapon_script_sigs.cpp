@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
 struct SQObject_WSS
@@ -92,8 +93,6 @@ extern "C" CGlobalVars_WSS* g_pGlobals_WSS;
 
 extern "C" u8 SQ_GetEntity_WSS(HSquirrelVM_WSS* v, void** ppEnt);
 extern "C" void* SQ_GetTypedEntity_WSS(HSquirrelVM_WSS* v, SQObject_WSS* pObj, void* pDesc);
-extern "C" void SQ_ReportError_WSS(void* pErrCtx, HSquirrelVM_WSS* v);
-extern "C" void SQ_PushBool_WSS(HSquirrelVM_WSS* v, u32 bVal);
 extern "C" void SQVM_PushEntObjNull_5a90b0(HSquirrelVM_WSS* v, void* pEnt);
 extern "C" void SQVM_PushEntObjNullGS(HSquirrelVM_WSS* v, void* pEnt);
 extern "C" void SQ_PushString_WSS(HSquirrelVM_WSS* v, const char* psz, s32 len);
@@ -132,7 +131,7 @@ static __forceinline s32 SQ_Finish_WSS(HSquirrelVM_WSS* v, s32 retVal)
     SQSharedState_WSS* ss = v->m_pSharedState;
     if (ss->m_nErrorFlag == 0)
         return retVal;
-    SQ_ReportError_WSS(ss->m_pErrorContext, v);
+    ScriptNative::PopPendingError(ss->m_pErrorContext, v);
     return -1;
 }
 
@@ -147,7 +146,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_vmcall_140a1ad60(HSquirrelVM_WSS*
     SQSharedState_WSS* ss = v->m_pSharedState;
     if (ss->m_nErrorFlag != 0)
     {
-        SQ_ReportError_WSS(ss->m_pErrorContext, v);
+        ScriptNative::PopPendingError(ss->m_pErrorContext, v);
         return -1;
     }
     return ret;
@@ -160,7 +159,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_vmcall_140a1ada0(HSquirrelVM_WSS*
     SQSharedState_WSS* ss = v->m_pSharedState;
     if (ss->m_nErrorFlag != 0)
     {
-        SQ_ReportError_WSS(ss->m_pErrorContext, v);
+        ScriptNative::PopPendingError(ss->m_pErrorContext, v);
         return -1;
     }
     return ret;
@@ -173,7 +172,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_vmcall_140fdfbc0(HSquirrelVM_WSS*
     SQSharedState_WSS* ss = v->m_pSharedState;
     if (ss->m_nErrorFlag != 0)
     {
-        SQ_ReportError_WSS(ss->m_pErrorContext, v);
+        ScriptNative::PopPendingError(ss->m_pErrorContext, v);
         return -1;
     }
     return ret;
@@ -186,7 +185,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_vmcall_140fdfc00(HSquirrelVM_WSS*
     SQSharedState_WSS* ss = v->m_pSharedState;
     if (ss->m_nErrorFlag != 0)
     {
-        SQ_ReportError_WSS(ss->m_pErrorContext, v);
+        ScriptNative::PopPendingError(ss->m_pErrorContext, v);
         return -1;
     }
     return ret;
@@ -235,7 +234,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_is_leeched_cl_140a1d460(HSquirrel
     {
         bRes = (*(u32*)((u8*)ent + 0x1a0c) >> 2) & 1u;
     }
-    SQ_PushBool_WSS(v, bRes);
+    ScriptNative::PushBool(v, bRes);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -254,7 +253,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_is_leeched_sv_140fe34b0(HSquirrel
     {
         bRes = (*(u32*)((u8*)ent + 0x64a8) >> 2) & 1u;
     }
-    SQ_PushBool_WSS(v, bRes);
+    ScriptNative::PushBool(v, bRes);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -314,7 +313,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_flag11_cl_140a1d5a0(HSquirrel
     {
         bRes = (*(u32*)(ent + 0x58) >> 17) & 1u;
     }
-    SQ_PushBool_WSS(v, bRes);
+    ScriptNative::PushBool(v, bRes);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -333,7 +332,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_flag11_sv_140fe3600(HSquirrel
     {
         bRes = (*(u32*)(ent + 0x230) >> 17) & 1u;
     }
-    SQ_PushBool_WSS(v, bRes);
+    ScriptNative::PushBool(v, bRes);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -391,7 +390,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_is_active_140fe0720(HSquirrelVM_WSS*
         bVal = 1;
     else
         bVal = (*(s32*)((u8*)ent + 0xb1c) == 1);
-    SQ_PushBool_WSS(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -425,7 +424,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_has_burst_141022690(HSquirrelVM_WSS*
         return -1;
     u8* p = (u8*)ent;
     u32 bVal = (*(f32*)(p + 0x1d58) > 0.0f && p[0x1d67] != 0) ? 1u : 0u;
-    SQ_PushBool_WSS(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -437,7 +436,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_is_reloading_141022a80(HSquirrelVM_W
         return -1;
     u8* p = (u8*)ent;
     u32 bVal = (*(s32*)(p + 0x1234) == 7 && *(f32*)(p + 0x1568) > g_pGlobals_WSS->m_flCurTime) ? 1u : 0u;
-    SQ_PushBool_WSS(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -449,7 +448,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_is_cooling_141024160(HSquirrelVM_WSS
         return -1;
     f32 flEnd = *(f32*)((u8*)ent + 0x154c);
     u32 bVal = (flEnd == -1.0f || flEnd > g_pGlobals_WSS->m_flCurTime) ? 1u : 0u;
-    SQ_PushBool_WSS(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -461,7 +460,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_can_zoom_141024ff0(HSquirrelVM_WSS* 
         return -1;
     u8* p = (u8*)ent;
     u32 bVal = (p[0x1240] >= 1u && p[0x29e4] != 0) ? 1u : 0u;
-    SQ_PushBool_WSS(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -473,7 +472,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_is_full_zoom_1410269e0(HSquirrelVM_W
         return -1;
     u8* p = (u8*)ent;
     u32 bVal = (p[0x1cce] != 0 && *(f32*)(p + 0x1544) == 1.0f) ? 1u : 0u;
-    SQ_PushBool_WSS(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -484,7 +483,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_has_charge_mode_1410270a0(HSquirrelV
     if (!SQ_GetEntity_WSS(v, &ent))
         return -1;
     u32 bVal = (*(f32*)((u8*)ent + 0x1ca4) != 0.0f) ? 1u : 0u;
-    SQ_PushBool_WSS(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -508,7 +507,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_is_sustained_discharge_141027f00(HSq
     {
         bVal = 0;
     }
-    SQ_PushBool_WSS(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_Finish_WSS(v, 1);
 }
 
@@ -851,7 +850,6 @@ struct Vec3_S3
 };
 
 extern "C" bool sq_getentity_S3(SQVM_S3* vm, u8** outEnt);
-extern "C" void SQ_ReportError_S3(void* errObj, SQVM_S3* vm);
 extern "C" void sq_pushstring_S3(SQVM_S3* vm, const char* str, s32 len);
 extern "C" void sq_pushbool_S3(SQVM_S3* vm, u32 val);
 extern "C" void sq_pushentity_Sv_S3(SQVM_S3* vm, void* ent);
@@ -878,7 +876,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetGlobalFloat_Sv_1410291b0(SQVM_S3* vm)
     g_flScriptGlobalVal_S3 = val;
     if (*(s32*)(shared + 0x4438) == 0)
         return 0;
-    SQ_ReportError_S3(*(void**)(shared + 0x4428), vm);
+    ScriptNative::PopPendingError(*(void**)(shared + 0x4428), vm);
     return -1;
 }
 
@@ -1190,7 +1188,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Proj_SetLifetime_140fe2860(HSquirrelVM_WSS* v)
     SQSharedState_WSS* ss = v->m_pSharedState;
     if (ss->m_nErrorFlag != 0)
     {
-        SQ_ReportError_WSS(ss->m_pErrorContext, v);
+        ScriptNative::PopPendingError(ss->m_pErrorContext, v);
         ret = -1;
     }
     return ret;

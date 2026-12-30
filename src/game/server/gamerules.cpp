@@ -1,6 +1,7 @@
 // Server game DLL, game rules, save/restore handlers, soundscape, player move, and Squirrel bindings.
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
 struct ServerEdictBlock_GR
@@ -197,8 +198,6 @@ extern "C" void Script_RaiseError(const char* fmt, ...);
 extern "C" void V_strncpy_Raw(char* dst, const char* src, size_t n);
 extern "C" void Crt_Strlwr(char* s);
 extern "C" void sq_pushstring(HSQUIRRELVM_GR* vm, const char* str, s32 len);
-extern "C" void sq_pushbool(HSQUIRRELVM_GR* vm, u32 bVal);
-extern "C" void SQ_ReportScriptError(void* pHandler, HSQUIRRELVM_GR* vm);
 extern "C" void ServerScript_ActionStrA(const char* str);
 extern "C" void ServerScript_ActionPoolStr(void* pool, const char* str);
 extern "C" s32 ServerScript_DispatchMode(HSQUIRRELVM_GR* vm, HSQUIRRELVM_GR* vm2, u8 bFlagA, u8 bFlagB);
@@ -267,7 +266,7 @@ static FORCEINLINE s32 SQ_FinishBinding(HSQUIRRELVM_GR* vm, s32 retVal)
     SQSharedState_GR* shared = vm->m_pShared;
     if (shared->m_nErrorFlag == 0)
         return retVal;
-    SQ_ReportScriptError(shared->m_pErrorHandler, vm);
+    ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
     return -1;
 }
 
@@ -288,35 +287,35 @@ extern "C" DECOMP_NOINLINE s32 Script_GetPlaylistNameB(HSQUIRRELVM_GR* vm)
 // @decomp va=0x140c82330 symbol=Script_GetConVarBoolA status=cleaned name=Script_GetConVarBoolA subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 Script_GetConVarBoolA(HSQUIRRELVM_GR* vm)
 {
-    sq_pushbool(vm, g_pConVarBoolA->m_nValue != 0);
+    ScriptNative::PushBool(vm, g_pConVarBoolA->m_nValue != 0);
     return SQ_FinishBinding(vm, 1);
 }
 
 // @decomp va=0x140c84d00 symbol=Script_GetConVarBoolB status=cleaned name=Script_GetConVarBoolB subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 Script_GetConVarBoolB(HSQUIRRELVM_GR* vm)
 {
-    sq_pushbool(vm, g_pConVarBoolB->m_nValue != 0);
+    ScriptNative::PushBool(vm, g_pConVarBoolB->m_nValue != 0);
     return SQ_FinishBinding(vm, 1);
 }
 
 // @decomp va=0x140e62df0 symbol=Script_GetConVarBoolC status=cleaned name=Script_GetConVarBoolC subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 Script_GetConVarBoolC(HSQUIRRELVM_GR* vm)
 {
-    sq_pushbool(vm, g_pConVarBoolC->m_nValue != 0);
+    ScriptNative::PushBool(vm, g_pConVarBoolC->m_nValue != 0);
     return SQ_FinishBinding(vm, 1);
 }
 
 // @decomp va=0x140d26020 symbol=Script_GetServerFlagA status=cleaned name=Script_GetServerFlagA subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 Script_GetServerFlagA(HSQUIRRELVM_GR* vm)
 {
-    sq_pushbool(vm, g_bServerFlagA);
+    ScriptNative::PushBool(vm, g_bServerFlagA);
     return SQ_FinishBinding(vm, 1);
 }
 
 // @decomp va=0x140d26070 symbol=Script_GetServerFlagB status=cleaned name=Script_GetServerFlagB subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 Script_GetServerFlagB(HSQUIRRELVM_GR* vm)
 {
-    sq_pushbool(vm, g_bServerFlagB);
+    ScriptNative::PushBool(vm, g_bServerFlagB);
     return SQ_FinishBinding(vm, 1);
 }
 
@@ -341,7 +340,7 @@ extern "C" DECOMP_NOINLINE s32 Script_DispatchMode10(HSQUIRRELVM_GR* vm)
     SQSharedState_GR* shared = vm->m_pShared;
     if (shared->m_nErrorFlag != 0)
     {
-        SQ_ReportScriptError(shared->m_pErrorHandler, vm);
+        ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
         return -1;
     }
     return ret;
@@ -354,7 +353,7 @@ extern "C" DECOMP_NOINLINE s32 Script_DispatchMode00(HSQUIRRELVM_GR* vm)
     SQSharedState_GR* shared = vm->m_pShared;
     if (shared->m_nErrorFlag != 0)
     {
-        SQ_ReportScriptError(shared->m_pErrorHandler, vm);
+        ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
         return -1;
     }
     return ret;
@@ -367,7 +366,7 @@ extern "C" DECOMP_NOINLINE s32 Script_DispatchMode01(HSQUIRRELVM_GR* vm)
     SQSharedState_GR* shared = vm->m_pShared;
     if (shared->m_nErrorFlag != 0)
     {
-        SQ_ReportScriptError(shared->m_pErrorHandler, vm);
+        ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
         return -1;
     }
     return ret;

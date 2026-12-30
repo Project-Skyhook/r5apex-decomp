@@ -1,5 +1,6 @@
 // Client Squirrel native bindings and team statistic queries (part A).
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 
 // ===========================================================================
 // ---------------------------------------------------------------------------
@@ -215,13 +216,11 @@ extern bool g_bSomeFlag;
 extern int g_nSomeInt;
 extern int g_nConVarSlot;
 extern bool (*g_pfnCheckStr)(const char* s);
-extern void sq_pushbool_W7(SQVMClient* vm, u32 b);
 extern void sq_pushinteger_W7(SQVMClient* vm, int v);
 extern void sq_pushfloat_W7(SQVMClient* vm, float v);
 extern void sq_pushstring_W7(SQVMClient* vm, const char* s, int len);
 extern void sq_pushstring_w_W7(SQVMClient* vm, const void* s, int len);
 extern void sq_pushvec_W7(SQVMClient* vm, const void* v);
-extern void sq_throwerror_W7(void* pErr, SQVMClient* vm);
 extern void* GetScriptSetting_W7(SQVMClient* vm, int type, int extra);
 extern void CallSlotAction_W7(int slot, int val, SQVMClient* vm);
 extern bool QueryStrFlag_W7(const char* s, bool bFlag);
@@ -238,7 +237,7 @@ static inline int FinishSqVoid(SQVMClient* vm)
     {
         return 0;
     }
-    sq_throwerror_W7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -249,7 +248,7 @@ static inline int FinishSqOne(SQVMClient* vm)
     {
         return 1;
     }
-    sq_throwerror_W7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -294,7 +293,7 @@ extern "C" DECOMP_NOINLINE int SqPushSlotName(SQVMClient* vm)
 // @decomp va=0x1407ae220 symbol=SqIsModeThree status=cleaned name=SqIsModeThree subsys=client_entities
 extern "C" DECOMP_NOINLINE int SqIsModeThree(SQVMClient* vm)
 {
-    sq_pushbool_W7(vm, g_pClientEngineB->GetMode78() == 3);
+    ScriptNative::PushBool(vm, g_pClientEngineB->GetMode78() == 3);
     return FinishSqOne(vm);
 }
 
@@ -303,7 +302,7 @@ extern "C" DECOMP_NOINLINE int SqIsLevelFlagClear(SQVMClient* vm)
 {
     CLevelInfoClient* pInfo = g_pClientEngineA->GetLevelInfo();
     bool bRes = (!pInfo || pInfo->m_bFlag1FE);
-    sq_pushbool_W7(vm, bRes);
+    ScriptNative::PushBool(vm, bRes);
     return FinishSqOne(vm);
 }
 
@@ -312,7 +311,7 @@ extern "C" DECOMP_NOINLINE int SqIsLevelActiveAndValid(SQVMClient* vm)
 {
     CLevelInfoClient* pInfo = g_pClientEngineA->GetLevelInfo();
     bool bRes = (pInfo && pInfo->m_bFlag1FF && pInfo->m_bFlag1FE && pInfo->m_nState >= 1);
-    sq_pushbool_W7(vm, bRes);
+    ScriptNative::PushBool(vm, bRes);
     return FinishSqOne(vm);
 }
 
@@ -320,7 +319,7 @@ extern "C" DECOMP_NOINLINE int SqIsLevelActiveAndValid(SQVMClient* vm)
 extern "C" DECOMP_NOINLINE int SqQueryFlags7E8And7F8(SQVMClient* vm)
 {
     bool bRes = (g_pClientEngineA->QueryFlag7E8() && g_pClientEngineA->QueryFlag7F8() == true);
-    sq_pushbool_W7(vm, bRes);
+    ScriptNative::PushBool(vm, bRes);
     return FinishSqOne(vm);
 }
 
@@ -328,7 +327,7 @@ extern "C" DECOMP_NOINLINE int SqQueryFlags7E8And7F8(SQVMClient* vm)
 extern "C" DECOMP_NOINLINE int SqQueryFlags7E8AndNot7F8(SQVMClient* vm)
 {
     bool bRes = (g_pClientEngineA->QueryFlag7E8() && !g_pClientEngineA->QueryFlag7F8());
-    sq_pushbool_W7(vm, bRes);
+    ScriptNative::PushBool(vm, bRes);
     return FinishSqOne(vm);
 }
 
@@ -343,7 +342,7 @@ extern "C" DECOMP_NOINLINE int SqGetSettingBool(SQVMClient* vm)
     }
     else
     {
-        sq_pushbool_W7(vm, *pVal);
+        ScriptNative::PushBool(vm, *pVal);
         ret = 1;
     }
     SQSharedStateClient* ss = vm->_shared;
@@ -351,7 +350,7 @@ extern "C" DECOMP_NOINLINE int SqGetSettingBool(SQVMClient* vm)
     {
         return ret;
     }
-    sq_throwerror_W7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -374,7 +373,7 @@ extern "C" DECOMP_NOINLINE int SqGetSettingFloat(SQVMClient* vm)
     {
         return ret;
     }
-    sq_throwerror_W7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -397,7 +396,7 @@ extern "C" DECOMP_NOINLINE int SqGetSettingVec(SQVMClient* vm)
     {
         return ret;
     }
-    sq_throwerror_W7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -420,7 +419,7 @@ extern "C" DECOMP_NOINLINE int SqGetSettingString(SQVMClient* vm)
     {
         return ret;
     }
-    sq_throwerror_W7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -443,7 +442,7 @@ extern "C" DECOMP_NOINLINE int SqGetSettingWideString(SQVMClient* vm)
     {
         return ret;
     }
-    sq_throwerror_W7(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 

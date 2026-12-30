@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "game/shared/dx_geom_move.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -579,7 +580,6 @@ extern "C" {
     void* FindEntityB_w3e_sq(const void*, const void*, void*, void*, void*);
 
     bool sq_getent_w3e_sq(SQVM_w3e_sq* vm, void** outEnt);
-    void sq_handleerr_w3e_sq(void* err, SQVM_w3e_sq* vm);
 }
 
 static __forceinline void SqPushInt_w3e_sq(SQVM_w3e_sq* vm, s32 val) {
@@ -607,7 +607,7 @@ static __forceinline s32 SqFinish_w3e_sq(SQVM_w3e_sq* vm, s32 ret) {
     if (!s->hasErr) {
         return ret;
     }
-    sq_handleerr_w3e_sq(s->err, vm);
+    ScriptNative::PopPendingError(s->err, vm);
     return -1;
 }
 

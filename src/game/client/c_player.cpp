@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 #include <string.h>
 
@@ -245,7 +246,6 @@ void GameMovement_RunTrace(void* pParams, const Vector* pStart, const Vector* pE
 bool TraceEntity_TryFastPath(C_PlayerEntity* pEnt, const Vector* pStart, const Vector* pEnd, u32 nMask, void* pFilter, void* pTrace);
 void TraceEntity_SlowPath(C_PlayerEntity* pEnt, const Vector* pStart, const Vector* pEnd, u32 nMask, void* pFilter, void* pTrace);
 void DebugScreenText_WithColorImpl(float x, float y, const char* pszText, const Vector* pColor);
-void SQ_ReportError(void* pErrorCtx, SQVM_t* sqvm);
 }
 
 // @decomp va=0x1405c06c0 symbol=CHLClient_ShutdownParticles status=cleaned name=CHLClient::vfunc_57 subsys=client_entities
@@ -610,6 +610,6 @@ extern "C" DECOMP_NOINLINE int ClientScript_DebugScreenTextWithColor(SQVM_t* sqv
     {
         return 0;
     }
-    SQ_ReportError(sqvm->m_pShared->m_pErrorCtx, sqvm);
+    ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
     return -1;
 }

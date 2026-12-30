@@ -124,6 +124,32 @@ class MatchingTools(unittest.TestCase):
                 with self.subTest(addend=addend), self.assertRaises(ValueError):
                     props.validate(start, code, "Init", dict(body, bytes=struct.pack("<ii", 0, addend)))
 
+    def test_paired_field_tests(self):
+        raw = bytearray.fromhex("83 b9 e8020000 00 750c 83 b9 08030000 00 7503 32c0 c3 b001 c3")
+        pe = SimpleNamespace(get_data=lambda off, size: raw[off:off + size])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "sites.tsv"
+            path.write_text("1000 1002 1000 1009 1018 either\n", encoding="ascii")
+            self.assertEqual(confirmed_operand_sites(pe, 0x1000, path), {2})
+            for offset in (2, 8, 11, 17, 18, 22):
+                raw[offset] ^= 1
+                with self.subTest(offset=offset), self.assertRaises(ValueError):
+                    confirmed_operand_sites(pe, 0x1000, path)
+                raw[offset] ^= 1
+
+    def test_slot_scan_operand(self):
+        raw = bytearray.fromhex("49 83 b8 e8 00 00 00 00 8d 48 1f 0f 45 ca 7c f0 c3")
+        pe = SimpleNamespace(get_data=lambda off, size: raw[off:off + size])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "sites.tsv"
+            path.write_text("1000 1003 1000 1008 1011 slot_scan\n", encoding="ascii")
+            self.assertEqual(confirmed_operand_sites(pe, 0x1000, path), {3})
+            for offset in (2, 3, 7, 10, 12, 13, 14, 15, 16):
+                raw[offset] ^= 1
+                with self.subTest(offset=offset), self.assertRaises(ValueError):
+                    confirmed_operand_sites(pe, 0x1000, path)
+                raw[offset] ^= 1
+
     def test_dependent_leaf_operands(self):
         examples = [
             ("command", 20, "83790400 488d1501000000 7e07 488b9110040000 8b01 83f8ff c3",

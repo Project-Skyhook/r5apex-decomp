@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 
 // ---------------------------------------------------------------------------
 // Source Engine Squirrel HUD element native bindings, entity-bound HUD
@@ -151,9 +152,7 @@ extern bool g_bHudVisGroupVisible[];
 
 CHudElemBind* SQBind_CastHudElem(void* pCtx, void* pObj, void* pTypeTag);
 void SQBind_RaiseError(const char* pszFmt, ...);
-void SQBind_ReportError(void* pErrorCtx, SQVMBind_t* sqvm);
 void sq_pushstring_bind(SQVMBind_t* sqvm, const char* pszStr, int nLen);
-void sq_pushbool_bind(SQVMBind_t* sqvm, bool bVal);
 void sq_pushhudobj_bind(SQVMBind_t* sqvm, void* pObj);
 bool sq_getentity_bind(SQVMBind_t* sqvm, void** ppOutEnt);
 
@@ -221,7 +220,7 @@ static DECOMP_FORCEINLINE int SQ_ReturnVoidOrErr(SQVMBind_t* sqvm)
     {
         return 0;
     }
-    SQBind_ReportError(sqvm->m_pShared->m_pErrorCtx, sqvm);
+    ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
     return -1;
 }
 
@@ -231,7 +230,7 @@ static DECOMP_FORCEINLINE int SQ_ReturnOneOrErr(SQVMBind_t* sqvm)
     {
         return 1;
     }
-    SQBind_ReportError(sqvm->m_pShared->m_pErrorCtx, sqvm);
+    ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
     return -1;
 }
 
@@ -341,7 +340,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b7590(SQVMBind_t* sqvm)
     SQBind_RaiseError("First parameter is not a hud element");
     bRes = false;
 push_res:
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -362,7 +361,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b76c0(SQVMBind_t* sqvm)
     SQBind_RaiseError("First parameter is not a hud element");
     bRes = false;
 push_res:
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -452,7 +451,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b9930(SQVMBind_t* sqvm)
     SQBind_RaiseError("First parameter is not a hud element");
     bRes = false;
 push_res:
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -473,7 +472,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b99c0(SQVMBind_t* sqvm)
     SQBind_RaiseError("First parameter is not a hud element");
     bRes = false;
 push_res:
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -483,7 +482,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b9a50(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     SQObjBind_t* pObj = (obj.m_nType == 0x1000001u) ? nullptr : &obj;
     bool bRes = Bind_Impl_9843e0(pObj);
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -556,7 +555,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bbf80(SQVMBind_t* sqvm)
     SQBind_RaiseError("First parameter is not a hud element");
     bRes = false;
 push_res:
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -577,7 +576,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bc020(SQVMBind_t* sqvm)
     SQBind_RaiseError("First parameter is not a hud element");
     bRes = false;
 push_res:
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -695,7 +694,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9be100(SQVMBind_t* sqvm)
     SQBind_RaiseError("First parameter is not a hud element");
     bRes = false;
 push_res:
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -716,7 +715,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9be1a0(SQVMBind_t* sqvm)
     SQBind_RaiseError("First parameter is not a hud element");
     bRes = false;
 push_res:
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -831,7 +830,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bec60(SQVMBind_t* sqvm)
     if (!sq_getentity_bind(sqvm, &pEnt))
         return -1;
     bool bRes = Bind_Impl_9871b0(pEnt);
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -842,7 +841,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9becc0(SQVMBind_t* sqvm)
     if (!sq_getentity_bind(sqvm, &pEnt))
         return -1;
     bool bRes = Bind_Impl_987140(pEnt);
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -863,7 +862,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bed80(SQVMBind_t* sqvm)
     if (!sq_getentity_bind(sqvm, &pEnt))
         return -1;
     bool bRes = Bind_Impl_987080(pEnt);
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -895,7 +894,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bf0d0(SQVMBind_t* sqvm)
     if (!sq_getentity_bind(sqvm, &pEnt))
         return -1;
     bool bRes = Bind_Impl_98dfb0(pEnt, sqvm->m_pStackBase[1].m_pStr->m_szText);
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -1112,7 +1111,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfe70(SQVMBind_t* sqvm)
     if (!sq_getentity_bind(sqvm, &pEnt))
         return -1;
     bool bRes = Bind_Impl_9844f0(pEnt);
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -1123,7 +1122,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bfed0(SQVMBind_t* sqvm)
     if (!sq_getentity_bind(sqvm, &pEnt))
         return -1;
     bool bRes = Bind_Impl_984580(pEnt);
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 
@@ -1134,7 +1133,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEnt_9bff30(SQVMBind_t* sqvm)
     if (!sq_getentity_bind(sqvm, &pEnt))
         return -1;
     bool bRes = Bind_Impl_984460(pEnt);
-    sq_pushbool_bind(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     return SQ_ReturnOneOrErr(sqvm);
 }
 

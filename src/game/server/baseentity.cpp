@@ -1,6 +1,7 @@
 // Server-side entity, precaching, scripting, and world utility functions.
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
 struct IP4
@@ -297,7 +298,6 @@ extern "C" void MilesRegisterChunkB(void* ctx, Vector* v);
 extern "C" void Script_RaiseError(const char* fmt, ...);
 extern "C" void DebugOverlay_ScreenTextWithColor(f32 x, f32 y, const char* text, void* pColor);
 extern "C" void DebugOverlay_ScreenText(f32 x, f32 y, const char* text, s32 r, s32 g, s32 b);
-extern "C" void SQ_ReportScriptError(void* pHandler, HSQUIRRELVM* v);
 extern "C" void SQVM_PrintObjVal(HSQUIRRELVM* v, SQObject* obj, SQObject* outStr);
 extern "C" void SQVM_RaiseError(HSQUIRRELVM* v, const char* fmt, const char* expected, const char* got);
 extern "C" void CTriggerHurt_RadiationThink();
@@ -440,7 +440,7 @@ extern "C" DECOMP_NOINLINE s32 ServerScript_DebugScreenTextWithColor(HSQUIRRELVM
     DebugOverlay_ScreenTextWithColor(x, y, text, (u8*)&stack[4] + 4);
     if (v->m_pShared->m_nErrorFlag == 0)
         return 0;
-    SQ_ReportScriptError(v->m_pShared->m_pErrorHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrorHandler, v);
     return -1;
 }
 
@@ -454,7 +454,7 @@ extern "C" DECOMP_NOINLINE s32 ServerScript_DebugScreenText(HSQUIRRELVM* v)
     DebugOverlay_ScreenText(x, y, text, 255, 255, 255);
     if (v->m_pShared->m_nErrorFlag == 0)
         return 0;
-    SQ_ReportScriptError(v->m_pShared->m_pErrorHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrorHandler, v);
     return -1;
 }
 

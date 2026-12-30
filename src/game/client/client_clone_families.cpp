@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 
 struct SQSharedState_CF
 {
@@ -83,8 +84,6 @@ struct IAnimEnt_CF
     virtual void* ToPlayer() = 0; // +0x550
 };
 
-extern "C" void SQ_PushBool_CF(SQVM_CF* vm, int val);
-extern "C" void SQ_ThrowVMError_CF(void* pErrCtx, SQVM_CF* vm);
 extern "C" void SQ_ReportError_CF(const char* msg);
 
 extern "C" u64 g_Bitset_142302FF0[2];
@@ -103,7 +102,7 @@ static FORCEINLINE int SQ_CheckErrRet1(SQVM_CF* vm)
     SQSharedState_CF* pShared = vm->m_pShared;
     if (pShared->m_nErrorFlag == 0)
         return 1;
-    SQ_ThrowVMError_CF(pShared->m_pErrorCtx, vm);
+    ScriptNative::PopPendingError(pShared->m_pErrorCtx, vm);
     return -1;
 }
 
@@ -117,7 +116,7 @@ static FORCEINLINE int SQ_Bitset128TestImpl(SQVM_CF* vm, const u64* bits)
         bSet = 0;
     else
         bSet = static_cast<int>((bits[static_cast<u32>(idx) >> 6] >> (idx & 63)) & 1);
-    SQ_PushBool_CF(vm, bSet);
+    ScriptNative::PushBool(vm, bSet);
     return SQ_CheckErrRet1(vm);
 }
 
@@ -127,7 +126,7 @@ static FORCEINLINE int SQ_Vec2BoolImpl(SQVM_CF* vm, bool (*pfn)(const float*, co
     const float* v2 = reinterpret_cast<const float*>(pBase[2].m_nInteger + 0x40);
     const float* v1 = reinterpret_cast<const float*>(pBase[1].m_nInteger + 0x40);
     bool b = (pBase[3].m_nInt != 0);
-    SQ_PushBool_CF(vm, pfn(v1, v2, b));
+    ScriptNative::PushBool(vm, pfn(v1, v2, b));
     return SQ_CheckErrRet1(vm);
 }
 

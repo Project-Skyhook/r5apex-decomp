@@ -1,4 +1,4 @@
-#include "tier0/platform.h"
+#include "game/shared/weapon_ammo_source.h"
 
 namespace
 {
@@ -9,7 +9,6 @@ struct ClientSlot
     u8 reserved[20];
 };
 extern "C" ClientSlot g_ClientEntList_141F33F58[];
-extern "C" void DevWarning_8ddb70(const char*, ...);
 
 static FORCEINLINE bool ClientHasPlayerOwner(u8* weapon)
 {
@@ -27,15 +26,5 @@ static FORCEINLINE bool ClientHasPlayerOwner(u8* weapon)
 // @decomp va=0x140a5a950 size=130 symbol=ClientWeapon_ValidateAmmoSource_140A5A950 status=cleaned subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ClientWeapon_ValidateAmmoSource_140A5A950(u8* weapon, u32 source, const char* name)
 {
-    if (source <= 1)
-    {
-        if (source == 1 && !ClientHasPlayerOwner(weapon))
-        {
-            DevWarning_8ddb70("%s: Cannot use ammo pool with no player owner.", name);
-            return false;
-        }
-        return true;
-    }
-    DevWarning_8ddb70("%s: Invalid ammo source input - %d", name, source);
-    return false;
+    return WeaponAmmo::ValidateAmmoSource<ClientHasPlayerOwner>(weapon, source, name);
 }

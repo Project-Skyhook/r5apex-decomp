@@ -1,5 +1,6 @@
 #include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 
 // ---------------------------------------------------------------------------
 // Script & RUI function registration descriptor builders and VM thunks
@@ -328,7 +329,6 @@ extern void RuiSubObj_Destroy(void* pSub);
 extern void RuiUtlMem_Purge(void* pMem);
 extern void RuiOperatorDelete(void* pMem, u64 nSize);
 
-extern void Script_ThrowVMError(void* pCtx, HSQUIRRELVM_State* vm);
 extern bool sq_getentity_ui(HSQUIRRELVM_State* vm, void** ppEnt);
 extern void sq_pushstring_ui(HSQUIRRELVM_State* vm, const char* psz, int nLen);
 extern void Script_PushVariant(HSQUIRRELVM_State* vm, ScriptVariantRui* pVar);
@@ -365,7 +365,7 @@ static __forceinline int HudVM_VoidObjThunk(HSQUIRRELVM_State* vm, void (*pfn)(S
     SQSharedState* pShared = vm->m_pShared;
     if (pShared->m_nErrorFlag == 0)
         return 0;
-    Script_ThrowVMError(pShared->m_pErrorCtx, vm);
+    ScriptNative::PopPendingError(pShared->m_pErrorCtx, vm);
     return -1;
 }
 
@@ -380,7 +380,7 @@ static __forceinline int HudVM_VoidEntObjThunk(HSQUIRRELVM_State* vm, void (*pfn
     int nRet = 0;
     if (pShared->m_nErrorFlag != 0)
     {
-        Script_ThrowVMError(pShared->m_pErrorCtx, vm);
+        ScriptNative::PopPendingError(pShared->m_pErrorCtx, vm);
         nRet = -1;
     }
     return nRet;
@@ -400,7 +400,7 @@ static __forceinline int HudVM_VoidEntIntObjThunk(HSQUIRRELVM_State* vm, void (*
     int nRet = 0;
     if (pShared->m_nErrorFlag != 0)
     {
-        Script_ThrowVMError(pShared->m_pErrorCtx, vm);
+        ScriptNative::PopPendingError(pShared->m_pErrorCtx, vm);
         nRet = -1;
     }
     return nRet;
@@ -417,7 +417,7 @@ static __forceinline int HudVM_StrEntThunk(HSQUIRRELVM_State* vm, const char* (*
     SQSharedState* pShared = vm->m_pShared;
     if (pShared->m_nErrorFlag == 0)
         return 1;
-    Script_ThrowVMError(pShared->m_pErrorCtx, vm);
+    ScriptNative::PopPendingError(pShared->m_pErrorCtx, vm);
     return nRet;
 }
 
@@ -443,7 +443,7 @@ static __forceinline int HudVM_VariantEntThunk(HSQUIRRELVM_State* vm, ScriptVari
     SQSharedState* pShared = vm->m_pShared;
     if (pShared->m_nErrorFlag == 0)
         return 1;
-    Script_ThrowVMError(pShared->m_pErrorCtx, vm);
+    ScriptNative::PopPendingError(pShared->m_pErrorCtx, vm);
     return -1;
 }
 
@@ -485,7 +485,7 @@ int HudScriptThunk_InitGridButtonsDetailed(HSQUIRRELVM_State* vm)
     SQSharedState* pShared = vm->m_pShared;
     if (pShared->m_nErrorFlag == 0)
         return 0;
-    Script_ThrowVMError(pShared->m_pErrorCtx, vm);
+    ScriptNative::PopPendingError(pShared->m_pErrorCtx, vm);
     return -1;
 }
 

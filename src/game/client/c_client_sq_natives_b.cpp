@@ -1,5 +1,6 @@
 // Client Squirrel native bindings and script entity helpers (part B).
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include <xmmintrin.h>
 #include <string.h>
 #include "vscript/script_instance.h"
@@ -1969,7 +1970,6 @@ extern "C"
     extern const char     g_szErrMsgL2[];
 
     void l2_sq_call(void* a0, void* a1, SQValL2* pArgs, s32 nArgs, void* a4, void* a5);
-    void l2_sq_throw(void* pErr, SQVML2* vm);
     void l2_lookup_handle(SQHandleResL2* pOut, const char* s1, s32 flags, const char* s2);
     void l2_sq_report(const char* fmt, const char* msg, const char* s1, const char* s2);
     void l2_sq_push_str(SQVML2* vm, const char* s, s32 len);
@@ -1981,7 +1981,7 @@ static inline s32 sq_retL2(SQVML2* vm, s32 n)
 {
     if (vm->_sharedstate->_hasError == 0)
         return n;
-    l2_sq_throw(vm->_sharedstate->_lasterror, vm);
+    ScriptNative::PopPendingError(vm->_sharedstate->_lasterror, vm);
     return -1;
 }
 
@@ -2080,8 +2080,6 @@ extern "C"
     extern s32       g_CCLayerSlots_A1[3];
     extern u8        g_Tag_69CFC0[];
 
-    void  sq_a1_throw(void* pErr, SQVM_A1* vm);
-    void  sq_a1_pushbool(SQVM_A1* vm, s32 bVal);
     bool  sq_a1_getent(SQVM_A1* vm, void** ppEnt);
     void  sq_a1_warn(const char* fmt, ...);
 
@@ -2107,7 +2105,7 @@ static __forceinline s32 sq_ret_a1(SQVM_A1* vm, s32 n)
     SQShared_A1* ss = vm->_sharedstate;
     if (ss->_hasError == 0)
         return n;
-    sq_a1_throw(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -2120,7 +2118,7 @@ s32 CC_ScriptRegisterPhaseShift_W8(SQVM_A1* vm)
     if (g_pPhaseShift_A1)
     {
         sq_a1_warn("PhaseShift colorcorrection has already been registered.\n");
-        sq_a1_pushbool(vm, 0);
+        ScriptNative::PushBool(vm, 0);
     }
     else
     {
@@ -2131,7 +2129,7 @@ s32 CC_ScriptRegisterPhaseShift_W8(SQVM_A1* vm)
         g_pPhaseShift_A1 = pRes;
         if (pRes)
             bOk = 1;
-        sq_a1_pushbool(vm, bOk);
+        ScriptNative::PushBool(vm, bOk);
     }
     return sq_ret_a1(vm, 1);
 }
@@ -2146,7 +2144,7 @@ s32 SqEnt_6A3B40(SQVM_A1* vm)
     const char* s2 = static_cast<SQStr_A1*>(sb[2]._pPtr)->m_szValue;
     const char* s1 = static_cast<SQStr_A1*>(sb[1]._pPtr)->m_szValue;
     bool bRes = Ent_6A3B40(pEnt, s1, s2);
-    sq_a1_pushbool(vm, bRes);
+    ScriptNative::PushBool(vm, bRes);
     return sq_ret_a1(vm, 1);
 }
 
@@ -2230,7 +2228,6 @@ extern "C"
     extern u8       g_CCRaw_A2[];
     extern u8       g_Tag_A2[];
 
-    void  sq_a2_throw(void* pErr, SQVM_A2* vm);
     bool  sq_a2_getent(SQVM_A2* vm, void** ppEnt);
     void  sq_a2_warn(const char* fmt, ...);
     void* sq_a2_cast(SQVM_A2* vm, const SQObj_A2* pObj, void* pTag);
@@ -2295,7 +2292,7 @@ static __forceinline s32 sq_ret_a2(SQVM_A2* vm, s32 n)
     SQShared_A2* ss = vm->_sharedstate;
     if (ss->_hasError == 0)
         return n;
-    sq_a2_throw(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 
@@ -2511,7 +2508,6 @@ extern "C"
     void sqcf_pushval(SQVMCFW8* vm, SQVal16W8* pVal);
     void sqcf_release_obj(void* pList, void* pObj);
     void sqcf_free_mem(void* pObj, s32 sz);
-    void sqcf_throw(void* pErr, SQVMCFW8* vm);
 }
 
 static __forceinline void* FactoryCreateEntW8(
@@ -2616,7 +2612,7 @@ static __forceinline s32 SqRefEvalW8(
         PushReturnValCF(vm, *evalFn(pObj, &tmp));
         if (vm->_sharedstate->_hasError == 0)
             return 1;
-        sqcf_throw(vm->_sharedstate->_lasterror, vm);
+        ScriptNative::PopPendingError(vm->_sharedstate->_lasterror, vm);
     }
     return -1;
 }

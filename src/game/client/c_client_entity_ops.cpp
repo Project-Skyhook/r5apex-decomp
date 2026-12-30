@@ -1,5 +1,6 @@
 // Client entity ConVar, team, prediction copy, KeyValues, and utility operations.
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include <stdint.h>
 #include <immintrin.h>
 #include <intrin.h>
@@ -261,7 +262,6 @@ void B4C_Notify1(void* sub);                                                // 0
 void B4C_Notify2(void* sub, s32 a);                                         // 0x1407f15d0
 void B4C_FreeStr(void* pool, u16 idx);                                      // 0x1402ee9d0
 void B4C_LookupKeyField(B4C_KeyOut* out, const char* w, const char* k, B4C_KeyOut* mods); // 0x1408b3d10
-void B4C_SQThrow(void* err, B4C_SQVM* v);                                   // 0x141055b50
 const char* B4C_GetClassName(void* self);                                   // 0x1407dc230
 void* B4C_FindKey(void* tbl, void* key, s32 a);                             // 0x1404744e0
 void B4C_CopyVal(void* src, void* dst);                                     // 0x140c47290
@@ -288,7 +288,7 @@ s32 B4C_8F9C20(B4C_SQVM* v) {
     }
     if (!v->m_pShared->m_nError)
         return 0;
-    B4C_SQThrow(v->m_pShared->m_pErr, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErr, v);
     return -1;
 }
 
@@ -754,7 +754,6 @@ extern u8 g_h1Callbacks[];              // 0x14171ff48
 
 H1_SettingDesc* H1_FindSetting(void* tbl, const char* name);    // 0x140fb3e00
 void  H1_Warning(const char* fmt, ...);                         // 0x1408ddb70
-void  H1_Throw(void* err, H1_VM* v);                            // 0x141055b50
 void  H1_GetPair(void* ctx, u8** a, u8** b);                    // 0x140a61020
 float H1_905449(u8* a);                                         // 0x140a50aa0
 float H1_905849(u8* a);                                         // 0x140a59fd0
@@ -786,7 +785,7 @@ void  H1_4A6640(u8* self);                                      // 0x1404a6640
 static __forceinline s32 H1_FinishVoid(H1_VM* v) {
     if (!v->m_pShared->m_nError)
         return 0;
-    H1_Throw(v->m_pShared->m_pErr, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErr, v);
     return -1;
 }
 
@@ -1454,14 +1453,13 @@ extern "C" s64  MED1_CountUtf16(void* pStr, s16* pTerm);
 extern "C" void MED1_SQ_788D60(MED1_SQObj* opt, const char* a, const char* b);
 extern "C" void MED1_SQ_786B70(MED1_SQObj* opt, const char* a);
 extern "C" void MED1_SQ_7FACC0(s32 a, float b, u8 c);
-extern "C" void MED1_SQThrow(void* err, MED1_SQVM* v);
 
 static __forceinline s32 MED1_FinishVoid(MED1_SQVM* v)
 {
     MED1_Shared* sh = v->m_pShared;
     if (!sh->m_nError)
         return 0;
-    MED1_SQThrow(sh->m_pErr, v);
+    ScriptNative::PopPendingError(sh->m_pErr, v);
     return -1;
 }
 
@@ -2288,7 +2286,6 @@ extern u32 g_nT5_Off_868;
 
 extern "C" s32 T5_720A20(T5_VM* v, s32 idx);
 extern "C" void T5_Warning(const char* fmt, ...);
-extern "C" void T5_SQThrow(void* err, T5_VM* v);
 extern "C" u16* T5_9015C0(T5_TreeNode* nodes, u16 idx);
 extern "C" __declspec(dllimport) s32 T5_CoCreate(void* clsid, void* unk, u32 ctx, void* iid, void** out);
 extern "C" void T5_91D210(const char* s);
@@ -2348,7 +2345,7 @@ extern "C" DECOMP_NOINLINE s32 T5_7AE4E0(T5_VM* v)
     T5_Shared* sh = v->m_pShared;
     if (!sh->m_nError)
         return 1;
-    T5_SQThrow(sh->m_pErr, v);
+    ScriptNative::PopPendingError(sh->m_pErr, v);
     return -1;
 }
 
@@ -2570,7 +2567,6 @@ extern "C" __declspec(dllimport) s32 T10_CoCreate(void* c, void* u, u32 ctx, voi
 extern "C" __declspec(dllimport) u32 T10_GetCurrentThreadId(void);
 extern "C" bool T10_8CACE0(T10_VM* v, s32 idx, u16* out);
 extern "C" void T10_1061CD0(T10_VM* v, s32 b);
-extern "C" void T10_SQThrow(void* err, T10_VM* v);
 extern "C" u64 T10_FB3590(const char* s);
 extern "C" bool T10_FB35F0(u64 h, const char* mod, void* out);
 extern "C" void T10_Warning(const char* fmt, ...);
@@ -2636,7 +2632,7 @@ extern "C" DECOMP_NOINLINE s32 T10_7AB0B0(T10_VM* v)
     T10_Shared* sh = v->m_pShared;
     if (!sh->m_nError)
         return 1;
-    T10_SQThrow(sh->m_pErr, v);
+    ScriptNative::PopPendingError(sh->m_pErr, v);
     return -1;
 }
 
@@ -3155,7 +3151,6 @@ extern "C" void  VC1B_RayInit(void* ray, const void* a, const void* b);
 extern "C" void  VC1B_PostTrace(void* tr, const void* end);
 extern "C" u16   VC1B_Call_8E3230(void* a, const char* b);
 extern "C" void  VC1B_Call_8AEEC0(void* self, void* a, void* b, s32 c, void* d, s32 e, void* f);
-extern "C" void  VC1B_SQThrow(void* err, VC1B_VM* v);
 
 // @decomp va=0x140789010 symbol=VC1B_789010 status=cleaned name=sub_140789010 subsys=client_entities
 extern "C" DECOMP_NOINLINE void VC1B_789010(void* obj)
@@ -3187,7 +3182,7 @@ extern "C" DECOMP_NOINLINE s32 VC1B_7AC6E0(VC1B_VM* v)
     VC1B_Shared* sh = v->m_pShared;
     if (!sh->m_nError)
         return 0;
-    VC1B_SQThrow(sh->m_pErr, v);
+    ScriptNative::PopPendingError(sh->m_pErr, v);
     return -1;
 }
 
@@ -3416,7 +3411,6 @@ u16* VCB2_LookupWep(const char* name);                          // 0x1408e3b70
 void VCB2_Unlink(u8* ent);                                      // 0x14084c690
 void VCB2_ClearList(u8* ent, s32 flag);                         // 0x14084c500
 void VCB2_PushStr(VCB2_VM* v, const char* s, s32 len);          // 0x141061a50
-void VCB2_Throw(void* err, VCB2_VM* v);                         // 0x141055b50
 void VCB2_FreeBuf(void* p, s64 cap);                            // 0x1401c8320
 void VCB2_GrowVec(VCB2_FilterVec* v, s64 add);                  // 0x1406b65d0
 s32  VCB2_GetRuiHandle(VCB2_VM* v, s32 idx);                    // 0x140720a20
@@ -3447,7 +3441,7 @@ s32 VCB2_7AE430(VCB2_VM* v) {
     VCB2_PushStr(v, name, -1);
     if (!v->m_pShared->m_nError)
         return 1;
-    VCB2_Throw(v->m_pShared->m_pErr, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErr, v);
     return -1;
 }
 

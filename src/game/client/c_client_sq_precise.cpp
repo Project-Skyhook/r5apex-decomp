@@ -1,5 +1,6 @@
 // Client Squirrel natives, netvar reads, and persistent state helpers (float_control precise).
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #pragma float_control(precise, on)
 #include <math.h>
 
@@ -630,8 +631,6 @@ struct SQC_VM
     SQC_Object*      _stack;        // +0x88
 };
 
-extern "C" void SQC_RaiseError(void* errObj, SQC_VM* v);
-extern "C" void SQC_PushBool(SQC_VM* v, u32 val);
 extern "C" void SQC_Call1055BF0(void* a1, void* a2, SQC_Object* args, int nArgs);
 extern "C" SQC_VObj* SQC_GetEntity(SQC_VM* v, SQC_Object* slot, void* pTypeInfo);
 extern "C" __declspec(dllimport) int SQC_GetCurThreadSlot(void);
@@ -688,7 +687,7 @@ static __forceinline int SQC_Finish(SQC_VM* v, int nRet)
     SQC_SharedState* ss = v->_sharedstate;
     if (ss->_errorFlag == 0)
         return nRet;
-    SQC_RaiseError(ss->_errObj, v);
+    ScriptNative::PopPendingError(ss->_errObj, v);
     return -1;
 }
 
@@ -728,7 +727,7 @@ extern "C" DECOMP_NOINLINE int SQN_7A81B0(SQC_VM* v)
     SQC_VObj* pCmd = !g_bSQCCmdLineReady ? nullptr : &g_SQCCmdLine;
     typedef int (__fastcall* CheckParmFn)(SQC_VObj*, const char*);
     bool bHas = (*(CheckParmFn*)((u8*)pCmd->vtbl + 0x58))(pCmd, "-force_pve") != 0;
-    SQC_PushBool(v, bHas);
+    ScriptNative::PushBool(v, bHas);
     return SQC_Finish(v, 1);
 }
 
@@ -741,9 +740,9 @@ extern "C" DECOMP_NOINLINE int SQN_7A9C80(SQC_VM* v)
     typedef bool (__fastcall* BoolFn)(SQC_VObj*);
     if ((*(IntFn*)((u8*)g_pSQCEngine->vtbl + 0xc58))(g_pSQCEngine) > 0 &&
         (*(BoolFn*)((u8*)g_pSQCEngine->vtbl + 0xcc0))(g_pSQCEngine))
-        SQC_PushBool(v, 1);
+        ScriptNative::PushBool(v, 1);
     else
-        SQC_PushBool(v, 0);
+        ScriptNative::PushBool(v, 0);
     return SQC_Finish(v, 1);
 }
 
@@ -751,7 +750,7 @@ extern "C" DECOMP_NOINLINE int SQN_7A9C80(SQC_VM* v)
 extern "C" DECOMP_NOINLINE int SQN_7AF8D0(SQC_VM* v)
 {
     bool bVal = g_CheckEntityFlag_14D410A80((u8*)v->_stackbase[1]._u64 + 0x40);
-    SQC_PushBool(v, bVal ? 1 : 0);
+    ScriptNative::PushBool(v, bVal ? 1 : 0);
     return SQC_Finish(v, 1);
 }
 
@@ -761,7 +760,7 @@ extern "C" DECOMP_NOINLINE int SQN_7B0B40(SQC_VM* v)
 {
     float dt = g_pSQCGlobals[4] - g_flSQCLastTime;
     bool bVal = (float)fabs((double)dt) < 0.1f;
-    SQC_PushBool(v, bVal ? 1 : 0);
+    ScriptNative::PushBool(v, bVal ? 1 : 0);
     return SQC_Finish(v, 1);
 }
 
@@ -883,8 +882,6 @@ struct SQD_VM
     SQD_SharedState* _sharedstate;
 };
 
-extern "C" void SQD_RaiseError(void* errObj, SQD_VM* v);
-extern "C" void SQD_PushBool(SQD_VM* v, u32 val);
 extern "C" void SQD_PushString(SQD_VM* v, const char* s, s32 len);
 extern "C" void SQD_Call1055BF0(void* a1, void* a2, void* a3, u32 nArgs, u64 z1, u64 z2);
 extern "C" __declspec(dllimport) int SQD_GetCurThreadSlot(void);
@@ -906,7 +903,7 @@ static __forceinline int SQD_Finish(SQD_VM* v, int nRet)
     SQD_SharedState* ss = v->_sharedstate;
     if (ss->_errorFlag == 0)
         return nRet;
-    SQD_RaiseError(ss->_errObj, v);
+    ScriptNative::PopPendingError(ss->_errObj, v);
     return -1;
 }
 
@@ -941,7 +938,7 @@ extern "C" DECOMP_NOINLINE int SQN_8F7AF0(SQD_VM* v)
     SQD_VObj* pCmd = !g_bSQDCmdLineReady ? nullptr : &g_SQDCmdLine;
     typedef const char* (__fastcall* FindParmFn)(SQD_VObj*, const char*, u64);
     const char* res = (*(FindParmFn*)((u8*)pCmd->vtbl + 0x20))(pCmd, name, 0);
-    SQD_PushBool(v, res != nullptr);
+    ScriptNative::PushBool(v, res != nullptr);
     return SQD_Finish(v, 1);
 }
 
@@ -954,7 +951,7 @@ extern "C" DECOMP_NOINLINE int SQN_8F7FF0(SQD_VM* v)
     SQD_VObj* pCmd = !g_bSQDCmdLineReady ? nullptr : &g_SQDCmdLine;
     typedef int (__fastcall* CheckParmFn)(SQD_VObj*, const char*);
     bool bHas = (*(CheckParmFn*)((u8*)pCmd->vtbl + 0x58))(pCmd, "-buildcubemaps") != 0;
-    SQD_PushBool(v, bHas);
+    ScriptNative::PushBool(v, bHas);
     return SQD_Finish(v, 1);
 }
 
@@ -966,7 +963,7 @@ extern "C" DECOMP_NOINLINE int SQN_8FA170(SQD_VM* v)
     float dy = sb[1]._vec[1] - sb[2]._vec[1];
     float dz = sb[1]._vec[2] - sb[2]._vec[2];
     float dot = dx * sb[3]._vec[0] + dy * sb[3]._vec[1] + dz * sb[3]._vec[2];
-    SQD_PushBool(v, dot > 0.0f);
+    ScriptNative::PushBool(v, dot > 0.0f);
     return SQD_Finish(v, 1);
 }
 

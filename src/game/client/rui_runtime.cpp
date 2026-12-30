@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 
 // ---------------------------------------------------------------------------
 // Source Engine client scripted HUD elements, RUI runtime bindings,
@@ -132,9 +133,7 @@ void* Script_CastHudElement(void* pObj, void* pObjDup, void* pTypeTag);
 void Script_RaiseError(const char* pszFmt, ...);
 void Panel_SetFlagsHud(CScriptVGuiPanel* pPanel, int nArg, u8 bFlag119, u8 bFlag118);
 bool sq_getentity_rui(SQVMHandleRui_t* sqvm, void** ppOutEnt);
-void sq_pushbool_rui(SQVMHandleRui_t* sqvm, bool bVal);
 void sq_pushhudobj_rui(SQVMHandleRui_t* sqvm, void* pObj);
-void SQ_ReportErrorRui(void* pErrorCtx, SQVMHandleRui_t* sqvm);
 
 // Hud element trampoline targets
 void HudElem_Impl_14097ddc0(void* pElem);
@@ -456,7 +455,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1590(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_140982410(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -473,7 +472,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b15e0(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_140982830(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -490,7 +489,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b17a0(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_140985250(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -507,7 +506,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b17f0(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_140985e20(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -524,7 +523,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1840(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_140985b60(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -541,7 +540,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1890(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_140985500(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -558,7 +557,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b18e0(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_140985fc0(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -575,7 +574,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b19d0(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_140985660(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -592,7 +591,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1a20(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_140985780(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -609,7 +608,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1a70(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_1409858a0(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -626,7 +625,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1ac0(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_1409859c0(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -643,7 +642,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1b10(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_140986070(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -660,7 +659,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1b60(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_140986150(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -677,7 +676,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1bb0(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_140986400(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -694,7 +693,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudEntNative_9b1c00(SQVMHandleRui_t* sqvm)
     int nRet = HudEntNative_Impl_140980ea0(pEnt, sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -706,7 +705,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudCreateNative_9b1eb0(SQVMHandleRui_t* sqvm)
     int nRet = HudCreateNative_Impl_140990120(sqvm, sqvm, true, false);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -718,7 +717,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudCreateNative_9b1ef0(SQVMHandleRui_t* sqvm)
     int nRet = HudCreateNative_Impl_140990120(sqvm, sqvm, true, true);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -730,7 +729,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudCreateNative_9b1f30(SQVMHandleRui_t* sqvm)
     int nRet = HudCreateNative_Impl_140990120(sqvm, sqvm, false, false);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -742,7 +741,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudCreateNative_9b1f70(SQVMHandleRui_t* sqvm)
     int nRet = HudCreateNative_Impl_140990120(sqvm, sqvm, false, true);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -754,7 +753,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b3160(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_14099db00(sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -766,7 +765,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b47b0(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_140987a30(sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -778,7 +777,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b4e60(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409a43a0(sqvm, 0);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -790,7 +789,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b4ea0(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409a4e60(sqvm, 0);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -802,7 +801,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b4ee0(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409a43a0(sqvm, 1);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -814,7 +813,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b4f20(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409a4e60(sqvm, 1);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -826,7 +825,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b4f60(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409a43a0(sqvm, 2);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -838,7 +837,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b4fa0(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409a4e60(sqvm, 2);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -850,7 +849,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b4fe0(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409a43a0(sqvm, 3);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -862,7 +861,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b5020(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409a4e60(sqvm, 3);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -874,7 +873,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b5060(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409a55d0(sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -886,7 +885,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b54d0(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409b52e0(sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -898,7 +897,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b5700(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409b5510(sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -910,7 +909,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b5c20(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409a7c60(sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -922,7 +921,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b5c60(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409a7a40(sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -934,7 +933,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b5f00(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409b5ca0(sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -946,7 +945,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b61a0(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409b5f40(sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -958,7 +957,7 @@ extern "C" DECOMP_NOINLINE int SQ_RuiNative_9b67c0(SQVMHandleRui_t* sqvm)
     int nRet = RuiNative_Impl_1409a7e40(sqvm);
     if (sqvm->m_pShared->m_nErrorFlag)
     {
-        SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+        ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
         return -1;
     }
     return nRet;
@@ -970,12 +969,12 @@ extern "C" DECOMP_NOINLINE int SQ_HudObjNative_9b7520(SQVMHandleRui_t* sqvm)
     SQObjectRui_t obj = sqvm->m_pStackBase[1];
     SQObjectRui_t* pObj = (obj.m_nType == 0x1000001u) ? nullptr : &obj;
     bool bRes = HudObjNative_Impl_140987150(pObj);
-    sq_pushbool_rui(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     if (!sqvm->m_pShared->m_nErrorFlag)
     {
         return 1;
     }
-    SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+    ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
     return -1;
 }
 
@@ -990,7 +989,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudObjNative_9b7b20(SQVMHandleRui_t* sqvm)
     {
         return 1;
     }
-    SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+    ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
     return -1;
 }
 
@@ -1000,12 +999,12 @@ extern "C" DECOMP_NOINLINE int SQ_HudObjNative_9b7ff0(SQVMHandleRui_t* sqvm)
     SQObjectRui_t obj = sqvm->m_pStackBase[1];
     SQObjectRui_t* pObj = (obj.m_nType == 0x1000001u) ? nullptr : &obj;
     bool bRes = HudObjNative_Impl_140983680(pObj);
-    sq_pushbool_rui(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     if (!sqvm->m_pShared->m_nErrorFlag)
     {
         return 1;
     }
-    SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+    ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
     return -1;
 }
 
@@ -1015,12 +1014,12 @@ extern "C" DECOMP_NOINLINE int SQ_HudObjNative_9b83c0(SQVMHandleRui_t* sqvm)
     SQObjectRui_t obj = sqvm->m_pStackBase[1];
     SQObjectRui_t* pObj = (obj.m_nType == 0x1000001u) ? nullptr : &obj;
     bool bRes = HudObjNative_Impl_140983150(pObj);
-    sq_pushbool_rui(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     if (!sqvm->m_pShared->m_nErrorFlag)
     {
         return 1;
     }
-    SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+    ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
     return -1;
 }
 
@@ -1030,12 +1029,12 @@ extern "C" DECOMP_NOINLINE int SQ_HudObjNative_9b8430(SQVMHandleRui_t* sqvm)
     SQObjectRui_t obj = sqvm->m_pStackBase[1];
     SQObjectRui_t* pObj = (obj.m_nType == 0x1000001u) ? nullptr : &obj;
     bool bRes = HudObjNative_Impl_140983250(pObj);
-    sq_pushbool_rui(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     if (!sqvm->m_pShared->m_nErrorFlag)
     {
         return 1;
     }
-    SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+    ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
     return -1;
 }
 
@@ -1045,11 +1044,11 @@ extern "C" DECOMP_NOINLINE int SQ_HudObjNative_9b84a0(SQVMHandleRui_t* sqvm)
     SQObjectRui_t obj = sqvm->m_pStackBase[1];
     SQObjectRui_t* pObj = (obj.m_nType == 0x1000001u) ? nullptr : &obj;
     bool bRes = HudObjNative_Impl_1409831d0(pObj);
-    sq_pushbool_rui(sqvm, bRes);
+    ScriptNative::PushBool(sqvm, bRes);
     if (!sqvm->m_pShared->m_nErrorFlag)
     {
         return 1;
     }
-    SQ_ReportErrorRui(sqvm->m_pShared->m_pErrorCtx, sqvm);
+    ScriptNative::PopPendingError(sqvm->m_pShared->m_pErrorCtx, sqvm);
     return -1;
 }

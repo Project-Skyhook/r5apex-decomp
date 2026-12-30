@@ -1,6 +1,7 @@
 // Server AI sensing, behavior initialization, motor, navigator, and memory routines.
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
 #include <string.h>
@@ -722,7 +723,6 @@ extern "C"
 
     extern bool sq_getentity_ai_s(SQVMAI_Sensing* v, void** ppOut);
     extern void sq_pushstring_ai_s(SQVMAI_Sensing* v, const char* pszStr, s32 nLen);
-    extern void SQ_ReportErrorAI_s(void* pErrHandler, SQVMAI_Sensing* v);
     extern const char* AI_RetStrHelper(void* pEnt);
     extern void AI_SetVecBool(void* pEnt, const f32* pVec, bool bFlag);
     extern IMemAllocAI* AI_GetMemAlloc();
@@ -967,7 +967,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_AI_SetFlagB8C(SQVMAI_Sensing* v)
     pEnt[0xB8C] = (v->m_pStackBase[1].m_Val.nInt != 0);
     if (!v->m_pShared->m_bHasError)
         return 0;
-    SQ_ReportErrorAI_s(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }
 
@@ -980,7 +980,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_AI_SetVecBool(SQVMAI_Sensing* v)
     AI_SetVecBool(pEnt, &v->m_pStackBase[1].m_flVecX, v->m_pStackBase[2].m_Val.nInt != 0);
     if (!v->m_pShared->m_bHasError)
         return 0;
-    SQ_ReportErrorAI_s(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }
 

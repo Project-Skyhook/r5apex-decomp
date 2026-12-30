@@ -1,5 +1,6 @@
 // Client HUD, VGUI panel, chat scheme, menu, and UI helper methods.
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include <stdint.h>
 #include <string.h>
 
@@ -1662,7 +1663,6 @@ s32 B1_DataTable_FindStr(B1_DataTable* dt, s32 col, const char* str);
 void B1_SQ_PushInt(B1_SQVM* vm, s32 val);
 void B1_SQ_PushString(B1_SQVM* vm, const char* s, s32 len);
 void B1_SQ_PushBool(B1_SQVM* vm, bool val);
-void B1_SQ_RaiseError(void* ctx, B1_SQVM* vm);
 s32 B1_SQ_RawGet(B1_SQVM* vm, s32 idx);
 void B1_SQ_PushObject(B1_SQVM* vm, const B1_SQObj* obj);
 void B1_SQ_ArrayAppend(B1_SQVM* vm, s32 idx);
@@ -1714,7 +1714,7 @@ extern "C" s32 B1_SQ_TableGetString_8EE670(B1_SQVM* vm)
     }
     if (vm->m_pShared->m_nErrFlag)
     {
-        B1_SQ_RaiseError(vm->m_pShared->m_pErrCtx, vm);
+        ScriptNative::PopPendingError(vm->m_pShared->m_pErrCtx, vm);
         return -1;
     }
     return ret;

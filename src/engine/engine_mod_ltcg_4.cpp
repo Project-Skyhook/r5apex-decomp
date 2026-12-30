@@ -352,6 +352,14 @@ destroy:
     Delete_14117FCF0(self, 0x1ac8);
     return false;
 }
+
+// @decomp va=0x1405b9540 symbol=SkipByteAndReadString_1405B9540 status=cleaned name=SkipByteAndReadString subsys=physics
+extern "C" DECOMP_NOINLINE void SkipByteAndReadString_1405B9540(BitReaderEC3* reader)
+{
+    char text[256];
+    reader->Read(8);
+    BitRead_ReadString(reader, text, sizeof(text), false, nullptr);
+}
 } // namespace src_m1
 
 // --- Merged from zqec_profile55.cpp ---

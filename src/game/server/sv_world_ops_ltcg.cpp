@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "game/server/render_link_list.h"
 
 // --- Merged from sv_world_ops_ltcg.cpp ---
 namespace ag_u0 {
@@ -81,41 +82,7 @@ namespace ag_u1 {
 namespace AgW2iSrvTwinsLtcg
 {
 
-struct RendRec64
-{
-    u8 data[64];
-};
-
-struct RendBlk64
-{
-    RendBlk64* next;
-    ptrdiff_t count;
-    RendRec64 recs[1];
-};
-
-struct RendIter64
-{
-    RendBlk64* block;
-    ptrdiff_t index;
-};
-
-struct RendNode
-{
-    u8 pad00[0x08];
-    RendNode* next; // +0x08
-    RendNode* prev; // +0x10
-};
-
-struct RendList
-{
-    u8 pad00[0x18];
-    RendNode* head; // +0x18
-    RendNode* tail; // +0x20
-    u8 pad28[0x08];
-    s64 count;      // +0x30
-    u8 pad38[0x08];
-    RendIter64 it;  // +0x40
-};
+using ServerRenderLinks::RendNode;
 
 struct CSQObject
 {
@@ -149,28 +116,11 @@ struct CSQVM
 static volatile u64 g_ltcgSink;
 
 extern "C" {
-    extern RendList g_RendList_165c559c0; // head at +0x18 (0x165c559d8), it at +0x40 (0x165c55a00)
     extern u8 g_SQType_1423a29d0;         // 0x1423a29d0
     void __fastcall sub_140d0b950(void* obj, s32 idx);
     void __fastcall sq_error_cb_141055b50(void* handler, CSQVM* vm);
 }
 
-static DECOMP_NOINLINE bool IsAfter64_1402a0980(void*, const RendRec64* r, const RendIter64& it)
-{
-    RendBlk64* b = it.block;
-    if (!b || it.index < 0 || it.index >= b->count)
-        return false;
-    const RendRec64* first = b->recs;
-    if (r >= first && r < first + b->count)
-        return reinterpret_cast<intptr_t>(r) > reinterpret_cast<intptr_t>(b->recs + it.index);
-    for (b = b->next; b; b = b->next)
-    {
-        const RendRec64* bf = b->recs;
-        if (r >= bf && r < bf + b->count)
-            return true;
-    }
-    return false;
-}
 
 static DECOMP_NOINLINE void* sub_141056980(CSQVM* /*vm*/, CSQObject* val, void* typeDesc)
 {
@@ -230,21 +180,7 @@ extern "C" {
 // @decomp va=0x140d87d00 size=123 status=cleaned symbol=RendList_Unlink_140D87D00
 DECOMP_NOINLINE void RendList_Unlink_140D87D00(void*, RendNode* node)
 {
-    if (!node || IsAfter64_1402a0980(&g_RendList_165c559c0, reinterpret_cast<RendRec64*>(node), g_RendList_165c559c0.it))
-        return;
-    if (node->next == node)
-        return;
-    if (node->next)
-        node->next->prev = node->prev;
-    else
-        g_RendList_165c559c0.head = node->prev;
-    if (node->prev)
-        node->prev->next = node->next;
-    else
-        g_RendList_165c559c0.tail = node->next;
-    node->prev = node;
-    node->next = node;
-    --g_RendList_165c559c0.count;
+    ServerRenderLinks::Unlink(node);
 }
 
 // @decomp va=0x140d125f0 size=118 status=cleaned symbol=SQ_CallObjInt_140D125F0

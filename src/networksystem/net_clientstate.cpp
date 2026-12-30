@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* lock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* lock);
@@ -23,7 +24,6 @@ extern "C" int32 Net_FlushBuffer2BA(void* self);
 extern "C" int32 Net_FlushBuffer2BB(void* self);
 extern "C" int32 Net_FlushBuffer2BC(void* self);
 extern "C" int32 Net_FlushBuffer2BD(void* self);
-extern "C" void Net_FinishStream(void* owner, void* self);
 extern "C" void Net_UpdateEntitySlot(void* state, int32 idx, void* data);
 extern "C" void Net_ResizeRingBuf(void* ring, int32 size, bool flag);
 extern "C" void bf_write_WriteLong(void* buf, int32 val, int32 bits);
@@ -486,7 +486,7 @@ extern "C" DECOMP_NOINLINE int32 Net_StreamFinishA(NetStreamJob* self)
     int32 ret = Net_FlushBuffer2BA(self);
     if (self->m_pOwner->m_nActive)
     {
-        Net_FinishStream(self->m_pOwner->m_pTarget, self);
+        ScriptNative::PopPendingError(self->m_pOwner->m_pTarget, self);
         return -1;
     }
     return ret;
@@ -498,7 +498,7 @@ extern "C" DECOMP_NOINLINE int32 Net_StreamFinishB(NetStreamJob* self)
     int32 ret = Net_FlushBuffer2BB(self);
     if (self->m_pOwner->m_nActive)
     {
-        Net_FinishStream(self->m_pOwner->m_pTarget, self);
+        ScriptNative::PopPendingError(self->m_pOwner->m_pTarget, self);
         return -1;
     }
     return ret;
@@ -510,7 +510,7 @@ extern "C" DECOMP_NOINLINE int32 Net_StreamFinishC(NetStreamJob* self)
     int32 ret = Net_FlushBuffer2BC(self);
     if (self->m_pOwner->m_nActive)
     {
-        Net_FinishStream(self->m_pOwner->m_pTarget, self);
+        ScriptNative::PopPendingError(self->m_pOwner->m_pTarget, self);
         return -1;
     }
     return ret;
@@ -522,7 +522,7 @@ extern "C" DECOMP_NOINLINE int32 Net_StreamFinishD(NetStreamJob* self)
     int32 ret = Net_FlushBuffer2BD(self);
     if (self->m_pOwner->m_nActive)
     {
-        Net_FinishStream(self->m_pOwner->m_pTarget, self);
+        ScriptNative::PopPendingError(self->m_pOwner->m_pTarget, self);
         return -1;
     }
     return ret;

@@ -1,6 +1,7 @@
 // Server-side Squirrel multi-argument entity and world native call wrappers.
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 #include <string.h>
 
@@ -188,7 +189,6 @@ extern "C" void* g_pScriptNetDataGlobal_SSC2;
 extern "C" void EntThinkTarget_SSC2(void* ent);
 
 extern "C" u8 sq_getentity_SSC2(SQVM_SSC2* vm, void** outEnt);
-extern "C" void SQScript_ReportError_SSC2(void* handler, SQVM_SSC2* vm);
 
 extern "C" s32 SQWorld_VMInt_SSC2(SQVM_SSC2* vm, s32 a);
 extern "C" s32 SQWorld_VMInt2_SSC2(SQVM_SSC2* vm, s32 a, s32 b);
@@ -254,7 +254,7 @@ static FORCEINLINE s32 SQCheckError_SSC2(SQVM_SSC2* vm, s32 retCount)
     SQSharedState_SSC2* shared = vm->m_pShared;
     if (shared->m_bHasError == 0)
         return retCount;
-    SQScript_ReportError_SSC2(shared->m_pErrorHandler, vm);
+    ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
     return -1;
 }
 
@@ -263,7 +263,7 @@ static FORCEINLINE s32 SQCheckErrorRet_SSC2(SQVM_SSC2* vm, s32 ret)
     SQSharedState_SSC2* shared = vm->m_pShared;
     if (shared->m_bHasError != 0)
     {
-        SQScript_ReportError_SSC2(shared->m_pErrorHandler, vm);
+        ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
         return -1;
     }
     return ret;

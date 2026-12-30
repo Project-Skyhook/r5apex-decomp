@@ -2,6 +2,7 @@
 // network variable setters, player queries, random number generators, and script registration.
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
 
@@ -193,8 +194,6 @@ extern const char g_szErrMode_SSN4[];
 extern const char g_szErrIdx_SSN4[];
 
 u8 sq_getentity_SSN4(SQVM_SSN4* vm, void** outEnt);
-void SQScript_ReportError_SSN4(void* handler, SQVM_SSN4* vm);
-void sq_pushbool_SSN4(SQVM_SSN4* vm, u32 val);
 void sq_pushentity_SSN4(SQVM_SSN4* vm, void* ent);
 void sq_pushstring_SSN4(SQVM_SSN4* vm, const char* s, s32 len);
 void sq_pushasset_SSN4(SQVM_SSN4* vm, const char* s, s32 len);
@@ -246,7 +245,7 @@ static FORCEINLINE s32 SQCheckError_SSN4(SQVM_SSN4* vm, s32 retCount)
     SQSharedState_SSN4* shared = vm->m_pShared;
     if (shared->m_bHasError == 0)
         return retCount;
-    SQScript_ReportError_SSN4(shared->m_pErrorHandler, vm);
+    ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
     return -1;
 }
 
@@ -280,7 +279,7 @@ extern "C" DECOMP_NOINLINE s32 SQEnt_QueryFlag6E8_SSN4(SQVM_SSN4* vm)
     IServerEntVT_SSN4* ent;
     if (!sq_getentity_SSN4(vm, (void**)&ent))
         return -1;
-    sq_pushbool_SSN4(vm, ent->QueryFlag6E8());
+    ScriptNative::PushBool(vm, ent->QueryFlag6E8());
     return SQCheckError_SSN4(vm, 1);
 }
 
@@ -325,7 +324,7 @@ extern "C" DECOMP_NOINLINE s32 SQEnt_CheckMode3D8_SSN4(SQVM_SSN4* vm)
         WarnMsg_SSN4(g_szErrMode_SSN4);
         res = 0;
     }
-    sq_pushbool_SSN4(vm, res);
+    ScriptNative::PushBool(vm, res);
     return SQCheckError_SSN4(vm, 1);
 }
 
@@ -354,7 +353,7 @@ extern "C" DECOMP_NOINLINE s32 SQEnt_HasKeyValue_SSN4(SQVM_SSN4* vm)
     SQObject_SSN4* arg = &vm->m_pStackBase[1];
     const char* name = arg->m_pStr->m_szVal;
     u8 res = ent->v0e0(name, g_EventCtx_SSN4, 1);
-    sq_pushbool_SSN4(vm, res);
+    ScriptNative::PushBool(vm, res);
     return SQCheckError_SSN4(vm, 1);
 }
 
@@ -365,7 +364,7 @@ extern "C" DECOMP_NOINLINE s32 SQEnt_HasNonZeroFloat1218_SSN4(SQVM_SSN4* vm)
     u8* ent;
     if (!sq_getentity_SSN4(vm, (void**)&ent))
         return -1;
-    sq_pushbool_SSN4(vm, *(f32*)(ent + 0x1218) != 0.0f);
+    ScriptNative::PushBool(vm, *(f32*)(ent + 0x1218) != 0.0f);
     return SQCheckError_SSN4(vm, 1);
 }
 #pragma float_control(precise, off)
@@ -377,7 +376,7 @@ extern "C" DECOMP_NOINLINE s32 SQEnt_HasNonZeroFloat1218_SSN4(SQVM_SSN4* vm)
 // @decomp va=0x140c84670 symbol=SQWorld_EngineQuery1A0_SSN4 status=cleaned name=sub_140c84670 subsys=server_and_world
 extern "C" DECOMP_NOINLINE s32 SQWorld_EngineQuery1A0_SSN4(SQVM_SSN4* vm)
 {
-    sq_pushbool_SSN4(vm, g_pEngineServer_SSN4->BoolQuery1A0());
+    ScriptNative::PushBool(vm, g_pEngineServer_SSN4->BoolQuery1A0());
     return SQCheckError_SSN4(vm, 1);
 }
 
@@ -394,7 +393,7 @@ extern "C" DECOMP_NOINLINE s32 SQWorld_EngineCheckStr40_SSN4(SQVM_SSN4* vm)
     SQObject_SSN4* arg = &vm->m_pStackBase[1];
     const char* name = arg->m_pStr->m_szVal;
     u8 res = g_pEngineServer_SSN4->CheckStr40(name);
-    sq_pushbool_SSN4(vm, res);
+    ScriptNative::PushBool(vm, res);
     return SQCheckError_SSN4(vm, 1);
 }
 

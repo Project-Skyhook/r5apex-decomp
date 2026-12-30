@@ -1,6 +1,7 @@
 // Squirrel HUD element method, handle, and native commit adapters.
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 
 // ---------------------------------------------------------------------------
 // HUD element Squirrel native adapters (return array handle of ints/pairs)
@@ -38,7 +39,6 @@ namespace HudElemHandleAdapters {
 
 extern "C"
 {
-    void  SQ_OnError_hea(void* handler, SQVM* vm);
     bool  SQ_GetEntity_hea(SQVM* vm, void** outEnt);
     void  SQ_PushHandle_hea(SQVM* vm, SQTempHandle* h);
     void  SQ_ReleaseRef_hea(void* pool, void* obj);
@@ -76,7 +76,7 @@ static __forceinline s32 HudElemHandleAdapter(SQVM* vm)
     SQSharedState* ss = vm->m_pSharedState;
     if (!ss->m_nErrorFlag)
         return 1;
-    SQ_OnError_hea(ss->m_pErrorHandler, vm);
+    ScriptNative::PopPendingError(ss->m_pErrorHandler, vm);
     return -1;
 }
 
@@ -200,7 +200,6 @@ extern "C"
     extern u8 g_HudElemTypeTag_hma[];
     void* SQ_GetInstanceUp_hma(SQVM* vm, SQObject* obj, void* typeTag);
     void  SQ_LogError_hma(const char* msg);
-    void  SQ_OnError_hma(void* handler, SQVM* vm);
 
     s32 HudElemMethod_0(void* elem, SQVM* vm);
     s32 HudElemMethod_1(void* elem, SQVM* vm);
@@ -238,7 +237,7 @@ static __forceinline s32 HudElemFlagAdapter(SQVM* vm)
     SQSharedState* ss = vm->m_pSharedState;
     if (ss->m_nErrorFlag)
     {
-        SQ_OnError_hma(ss->m_pErrorHandler, vm);
+        ScriptNative::PopPendingError(ss->m_pErrorHandler, vm);
         return -1;
     }
     return ret;
@@ -263,7 +262,7 @@ static __forceinline s32 HudElemAdapter(SQVM* vm)
     SQSharedState* ss = vm->m_pSharedState;
     if (ss->m_nErrorFlag)
     {
-        SQ_OnError_hma(ss->m_pErrorHandler, vm);
+        ScriptNative::PopPendingError(ss->m_pErrorHandler, vm);
         return -1;
     }
     return ret;

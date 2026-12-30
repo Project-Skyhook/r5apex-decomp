@@ -2,6 +2,7 @@
 // Source Engine codecs/miles & script dispatch layer
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include <stdarg.h>
 #include <string.h>
 #include <xmmintrin.h>
@@ -370,7 +371,6 @@ extern "C"
     extern const char* SQ_TypeToString_M(s32 nType);
     extern void SQ_Sprintf_M(char* pDst, const char* pszFmt, ...);
     extern s32 SQ_ThrowError_M(SQVM_M* v, const char* pszMsg);
-    extern void sq_pushbool_m(SQVM_M* v, u32 bVal);
     extern void sq_pushinteger_m(SQVM_M* v, s32 nVal);
     extern void sq_pushstring_m(SQVM_M* v, const char* pszStr, s32 nLen);
     extern s32 SQ_ToStringInternal_M(SQVM_M* v, s32 nIdx, s32 nZero, s32* pOutLen, const char** ppOutStr);
@@ -464,7 +464,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_HasValidInstanceUserData_M(SQVM_M* v)
         nErr = 0;
     }
     void* pPtr = (nErr >= 0) ? pUserData : 0;
-    sq_pushbool_m(v, pPtr != 0);
+    ScriptNative::PushBool(v, pPtr != 0);
     return 1;
 }
 

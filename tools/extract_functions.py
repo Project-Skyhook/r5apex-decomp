@@ -341,7 +341,8 @@ def confirmed_operand_sites(pe, image_base, path):
             continue
         fields = line.split()
         source, site, start, interior, end = (int(v, 16) for v in fields[:5])
-        if fields[5:] not in ([], ["fallthrough"], ["condition"], ["loop"], ["float_update"], ["command"]):
+        if fields[5:] not in ([], ["fallthrough"], ["condition"], ["loop"], ["float_update"],
+                              ["command"], ["slot_scan"], ["either"]):
             raise ValueError(f"Invalid operand evidence {line}")
         raw = pe.get_data(site - image_base, 5)
         if raw != b"\xe8" + struct.pack("<i", interior - site - 5):
@@ -349,6 +350,28 @@ def confirmed_operand_sites(pe, image_base, path):
         for first, pos, stop in ((source, site, site + 15), (start, interior, end)):
             data = pe.get_data(first - image_base, stop - first)
             ins = list(decoder.disasm_lite(data, first))
+            if pos == interior and fields[5:] == ["either"]:
+                # Two adjacent field tests share the same true return.
+                if (source == start and site == start + 2 and pos == start + 9
+                        and [i[2:] for i in ins] == [
+                            ("cmp", "dword ptr [rcx + 0x2e8], 0"), ("jne", hex(end - 3)),
+                            ("cmp", "dword ptr [rcx + 0x308], 0"), ("jne", hex(end - 3)),
+                            ("xor", "al, al"), ("ret", ""), ("mov", "al, 1"), ("ret", "")]):
+                    continue
+                raise ValueError(f"Expected paired field tests at {pos:#x}")
+            if pos == interior and fields[5:] == ["slot_scan"]:
+                # The displacement in CMP looks like a call to the next instruction.
+                # LEA preserves the flags consumed by CMOVNE in the unrolled scan.
+                offsets = {ip for ip, _, _, _ in ins if ip < site}
+                if (source == start and site + 5 == pos
+                        and (site - 3, 8, "cmp", "qword ptr [r8 + 0xe8], 0") in ins
+                        and (pos, 3, "lea", "ecx, [rax + 0x1f]") in ins
+                        and (pos + 3, 3, "cmovne", "ecx, edx") in ins
+                        and any(ip > pos + 3 and op == "jl" and int(dest, 16) in offsets
+                                for ip, _, op, dest in ins)
+                        and ins[-1][2] == "ret"):
+                    continue
+                raise ValueError(f"Expected slot comparison and selection at {pos:#x}")
             if pos == interior and fields[5:] == ["command"]:
                 # The key-up handler selects a command name in RDX before
                 # reading the key code. Both paths join at the same load.

@@ -1,5 +1,6 @@
 // Client UI panels, heap/sort helpers, status effects, and misc operations (float_control precise).
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #pragma float_control(precise, on)
 #include <string.h>
 #include <xmmintrin.h>
@@ -159,7 +160,6 @@ extern u8         g_G2EntArr_7A4[];
 extern u8         g_G2Ctx_8B3[];
 extern const char g_szG2Warn_8B3[];
 
-extern "C" void  G2_ThrowError(void* pErr, G2_VM* v);
 extern "C" void  G2_Warning(const char* fmt, ...);
 extern "C" void  G2_Vsnprintf(char* dst, int n, const char* fmt, ...);
 extern "C" void  G2_Call_1055BF0(void* vm, void* fn, G2_SQArg* args, int nargs, void* ret, void* unk);
@@ -190,7 +190,7 @@ static __forceinline int G2_Finish(G2_VM* v, int ok)
     G2_Shared* sh = v->m_pShared;
     if (!sh->m_nError)
         return ok;
-    G2_ThrowError(sh->m_pErrState, v);
+    ScriptNative::PopPendingError(sh->m_pErrState, v);
     return -1;
 }
 
@@ -411,7 +411,6 @@ struct GF_Shared { u8 pad[0x4428]; void* m_pErrState; u8 pad2[0x08]; int m_nErro
 struct GF_Str { u8 pad[0x40]; char m_sz[1]; };
 
 extern "C" void GF_Warning(const char* fmt, ...);
-extern "C" void GF_ThrowError(void* pErr, GF_VM* v);
 extern "C" void* GF_SQGetEntity(GF_VM* v, GF_SQObj* o, void* pType);
 extern "C" float GF_Call_8743C0(void* pEnt, float a, float b, float c, float d);
 extern "C" float GF_Call_8D4770(const char* s);
@@ -494,7 +493,7 @@ static __forceinline int GF_Finish(GF_VM* v, int ok)
     GF_Shared* sh = (GF_Shared*)v->m_pShared;
     if (!sh->m_nError)
         return ok;
-    GF_ThrowError(sh->m_pErrState, v);
+    ScriptNative::PopPendingError(sh->m_pErrState, v);
     return -1;
 }
 
@@ -630,7 +629,6 @@ struct GF2_Shared { u8 pad[0x4428]; void* m_pErrState; u8 pad2[0x08]; int m_nErr
 struct GF2_Str { u8 pad[0x40]; char m_sz[1]; };
 struct GF2_VObj { void** vtbl; };
 
-extern "C" void  GF2_ThrowError(void* pErr, GF2_VM* v);
 extern "C" void  GF2_Warning(const char* fmt, ...);
 extern "C" void  GF2_Call_869210_check(void);
 extern "C" bool  GF2_Call_869210(u8* self);
@@ -671,7 +669,7 @@ static __forceinline int GF2_Finish(GF2_VM* v, int ok)
     GF2_Shared* sh = (GF2_Shared*)v->m_pShared;
     if (!sh->m_nError)
         return ok;
-    GF2_ThrowError(sh->m_pErrState, v);
+    ScriptNative::PopPendingError(sh->m_pErrState, v);
     return -1;
 }
 
@@ -1317,7 +1315,6 @@ extern "C" s32  T2_466D30(const void* a, const void* b);
 extern "C" void* T2_4847A0(void);
 extern "C" void T2_487680(void* a, void* b, const char* c);
 extern "C" void T2_SQPushStr(T2_VM* v, const char* s, s32 len);
-extern "C" void T2_SQThrow(void* err, T2_VM* v);
 extern "C" void* T2_98E380(void* mgr, void* key);
 extern "C" void* T2_72C760(void);
 extern "C" void T2_72F880(void* p);
@@ -1378,7 +1375,7 @@ extern "C" DECOMP_NOINLINE s32 T2_849100(T2_VM* v)
     T2_Shared* sh = v->m_pShared;
     if (!sh->m_nError)
         return 0;
-    T2_SQThrow(sh->m_pErr, v);
+    ScriptNative::PopPendingError(sh->m_pErr, v);
     return -1;
 }
 

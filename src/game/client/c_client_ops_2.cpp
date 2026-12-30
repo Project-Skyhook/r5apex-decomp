@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include <stdarg.h>
 #include <intrin.h>
 #include "vscript/script_numeric.h"
@@ -11536,7 +11537,6 @@ extern "C" Sys_1408F51D0 g_Sys8F5_1422D0710;
 extern "C" void Script_CallEvent_141055BF0(void* vm, void* cb, ScriptArg* args, s32 argc, void* ctx, void* out);
 extern "C" void* C_BaseEntity__GetScriptInstance_1407D9330(void* ent);
 extern "C" void V_snprintf_14047CBE0(char* dst, s32 maxLen, const char* fmt, ...);
-extern "C" void sq_pushbool(ScriptContext* ctx, s32 val);
 extern "C" void Script_SetError_141055B50(void* errCtx, ScriptContext* ctx);
 
 } // namespace AgW1aScriptDispatch
@@ -11653,7 +11653,7 @@ extern "C" DECOMP_NOINLINE void Script_Dispatch3d_1407A6000(void* vm, void* cb, 
 extern "C" DECOMP_NOINLINE s32 Script_PushSysCheck_1408F51D0(ScriptContext* ctx)
 {
     bool val = g_Sys8F5_1422D0710.vtbl->Check(&g_Sys8F5_1422D0710);
-    sq_pushbool(ctx, val);
+    ScriptNative::PushBool(ctx, val);
     ScriptState* state = ctx->m_pState;
     if (!state->m_nErrorFlag)
         return 1;

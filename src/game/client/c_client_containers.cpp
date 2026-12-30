@@ -1,5 +1,6 @@
 // Client container, linked-list, CUtlMemory, CUtlVector, and destructor templates.
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "vscript/script_instance.h"
 #include <string.h>
 #include <intrin.h>
@@ -1191,8 +1192,6 @@ extern int g_nTeamOverrideValues[4][6]; // stride 0x18 (24 bytes)
 extern IClientFeatureFlags* g_pClientFeatureFlags;
 extern void DevWarning_Client(const char* fmt, int arg1, int arg2);
 extern void DevWarning_Client1(const char* fmt, int arg1);
-extern void sq_pushbool_Client(SQVMStub* vm, u32 b);
-extern void sq_throwerror_Client(void* pErr, SQVMStub* vm);
 }
 
 static inline void* GameSys_DeletingDtorImpl(CGameSystemPerFrameStub* self, int flags, u64 size)
@@ -1351,13 +1350,13 @@ static inline int SqQueryFlagByIdx(SQVMStub* vm)
         default: bVal = g_pClientFeatureFlags->QueryFlagB0(idx); break;
         }
     }
-    sq_pushbool_Client(vm, bVal);
+    ScriptNative::PushBool(vm, bVal);
     SQSharedStateStub* ss = reinterpret_cast<SQSharedStateStub*>(vm->_sharedstate);
     if (ss->_hasError == 0)
     {
         return 1;
     }
-    sq_throwerror_Client(ss->_lasterror, vm);
+    ScriptNative::PopPendingError(ss->_lasterror, vm);
     return -1;
 }
 

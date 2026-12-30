@@ -2,6 +2,7 @@
 // boolean state queries, entity property mutators, and world script bindings.
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
 
@@ -149,14 +150,12 @@ extern "C" u8 g_bTimerStarted_SSN3;
 extern "C" u64 g_nTimerStartTsc_SSN3;
 
 extern "C" u8 sq_getentity_SSN3(SQVM_SSN3* vm, void** outEnt);
-extern "C" void SQScript_ReportError_SSN3(void* handler, SQVM_SSN3* vm);
 extern "C" void SQScript_RaiseError_SSN3(const char* fmt, ...);
 extern "C" void sq_newarray_SSN3(SQVM_SSN3* vm, s32 size);
 extern "C" void sq_pushobject_SSN3(SQVM_SSN3* vm, SQObject_SSN3 obj);
 extern "C" void sq_arrayappend_SSN3(SQVM_SSN3* vm, s32 idx);
 extern "C" void sq_pushstring_SSN3(SQVM_SSN3* vm, const char* s, s32 len);
 extern "C" void sq_pushasset_SSN3(SQVM_SSN3* vm, const char* s, s32 len);
-extern "C" void sq_pushbool_SSN3(SQVM_SSN3* vm, u32 b);
 extern "C" void sq_pushfloat_SSN3(SQVM_SSN3* vm, f32 val);
 extern "C" void sq_pushvector_SSN3(SQVM_SSN3* vm, const Vector* v);
 extern "C" void sq_pushentity_SSN3(SQVM_SSN3* vm, void* ent);
@@ -214,7 +213,7 @@ static __forceinline s32 SQCheckError_SSN3(SQVM_SSN3* vm)
     SQSharedState_SSN3* shared = vm->m_pShared;
     if (shared->m_bHasError == 0)
         return 1;
-    SQScript_ReportError_SSN3(shared->m_pErrorHandler, vm);
+    ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
     return -1;
 }
 
@@ -223,7 +222,7 @@ static __forceinline s32 SQCheckErrorVoid_SSN3(SQVM_SSN3* vm)
     SQSharedState_SSN3* shared = vm->m_pShared;
     if (shared->m_bHasError == 0)
         return 0;
-    SQScript_ReportError_SSN3(shared->m_pErrorHandler, vm);
+    ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
     return -1;
 }
 
@@ -235,7 +234,7 @@ static __forceinline s32 SQPushStringAndCheck_SSN3(SQVM_SSN3* vm, const char* s)
     if (shared->m_bHasError == 0)
         ret = 1;
     else
-        SQScript_ReportError_SSN3(shared->m_pErrorHandler, vm);
+        ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
     return ret;
 }
 
@@ -247,7 +246,7 @@ static __forceinline s32 SQPushAssetAndCheck_SSN3(SQVM_SSN3* vm, const char* s)
     if (shared->m_bHasError == 0)
         ret = 1;
     else
-        SQScript_ReportError_SSN3(shared->m_pErrorHandler, vm);
+        ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
     return ret;
 }
 
@@ -682,14 +681,14 @@ extern "C" s32 SQ_CheckTwoStringsA_SSN3(SQVM_SSN3* vm)
 {
     SQObject_SSN3* base = vm->m_pStackBase;
     bool b = CheckTwoStrings_SSN3(base[1].m_pStr->m_szVal, base[2].m_pStr->m_szVal);
-    sq_pushbool_SSN3(vm, b);
+    ScriptNative::PushBool(vm, b);
     return SQCheckError_SSN3(vm);
 }
 
 // @decomp va=0x140c83db0 symbol=SQ_PushTrue_SSN3 status=cleaned name=Script_IsServer subsys=server_and_world
 extern "C" s32 SQ_PushTrue_SSN3(SQVM_SSN3* vm)
 {
-    sq_pushbool_SSN3(vm, 1);
+    ScriptNative::PushBool(vm, 1);
     return SQCheckError_SSN3(vm);
 }
 
@@ -698,14 +697,14 @@ extern "C" s32 SQ_GameRulesBitFlag_SSN3(SQVM_SSN3* vm)
 {
     s32 bit = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     u32 b = (g_pGameRules_SSN3->m_nFlags & (1u << bit)) != 0;
-    sq_pushbool_SSN3(vm, b);
+    ScriptNative::PushBool(vm, b);
     return SQCheckError_SSN3(vm);
 }
 
 // @decomp va=0x140c85d40 symbol=SQ_GameRulesBoolFlag_SSN3 status=cleaned name=Script_GameRulesGetBoolFlag subsys=server_and_world
 extern "C" s32 SQ_GameRulesBoolFlag_SSN3(SQVM_SSN3* vm)
 {
-    sq_pushbool_SSN3(vm, g_pGameRules_SSN3->m_bFlag != 0);
+    ScriptNative::PushBool(vm, g_pGameRules_SSN3->m_bFlag != 0);
     return SQCheckError_SSN3(vm);
 }
 
@@ -718,7 +717,7 @@ extern "C" s32 SQEnt_HasTeamBit_SSN3(SQVM_SSN3* vm)
     s32 bit = SQGetIntArg_SSN3(&vm->m_pStackBase[1]);
     u32 mask = *(u32*)((u8*)rawEnt + 0x21c);
     bool ok = (mask == 0) || ((mask & (1u << bit)) != 0);
-    sq_pushbool_SSN3(vm, ok);
+    ScriptNative::PushBool(vm, ok);
     return SQCheckError_SSN3(vm);
 }
 
@@ -730,7 +729,7 @@ extern "C" s32 SQEnt_IsSolid_SSN3(SQVM_SSN3* vm)
         return -1;
     u8* ent = (u8*)rawEnt;
     bool b = (*(u8*)(ent + 0x354) != 0) && ((*(u8*)(ent + 0x350) & 0x44) == 0);
-    sq_pushbool_SSN3(vm, b);
+    ScriptNative::PushBool(vm, b);
     return SQCheckError_SSN3(vm);
 }
 
@@ -742,7 +741,7 @@ extern "C" s32 SQEnt_IsState4Or7_SSN3(SQVM_SSN3* vm)
         return -1;
     s32 st = *(s32*)((u8*)rawEnt + 0x17fc);
     bool b = (st == 4) || (st == 7);
-    sq_pushbool_SSN3(vm, b);
+    ScriptNative::PushBool(vm, b);
     return SQCheckError_SSN3(vm);
 }
 
@@ -759,7 +758,7 @@ extern "C" s32 SQEnt_IsAliveAndActive_SSN3(SQVM_SSN3* vm)
         f32 t = *(f32*)(ent + 0x15b8);
         b = !(t < g_pGlobals_SSN3->m_flTime28);
     }
-    sq_pushbool_SSN3(vm, b);
+    ScriptNative::PushBool(vm, b);
     return SQCheckError_SSN3(vm);
 }
 
@@ -775,7 +774,7 @@ extern "C" s32 SQ_AllFlagsCleared_SSN3(SQVM_SSN3* vm)
             break;
         }
     }
-    sq_pushbool_SSN3(vm, ok);
+    ScriptNative::PushBool(vm, ok);
     return SQCheckError_SSN3(vm);
 }
 
@@ -786,7 +785,7 @@ extern "C" s32 SQ_CheckTwoInts_SSN3(SQVM_SSN3* vm)
     s32 b = SQGetIntArg_SSN3(&base[2]);
     s32 a = SQGetIntArg_SSN3(&base[1]);
     bool r = CheckTwoInts_SSN3(a, b);
-    sq_pushbool_SSN3(vm, r);
+    ScriptNative::PushBool(vm, r);
     return SQCheckError_SSN3(vm);
 }
 
@@ -794,7 +793,7 @@ extern "C" s32 SQ_CheckTwoInts_SSN3(SQVM_SSN3* vm)
 extern "C" s32 SQ_CheckVecPos_SSN3(SQVM_SSN3* vm)
 {
     bool r = CheckVecPos_SSN3(&vm->m_pStackBase[1].m_vecVal);
-    sq_pushbool_SSN3(vm, r);
+    ScriptNative::PushBool(vm, r);
     return SQCheckError_SSN3(vm);
 }
 
@@ -805,7 +804,7 @@ extern "C" s32 SQ_IsNamedItemEnabled_SSN3(SQVM_SSN3* vm)
     u32 b = 0;
     if (item)
         b = (*(u8*)(item + 4) != 0);
-    sq_pushbool_SSN3(vm, b);
+    ScriptNative::PushBool(vm, b);
     return SQCheckError_SSN3(vm);
 }
 
@@ -817,7 +816,7 @@ extern "C" s32 SQPlayer_HasDualFlag6781_SSN3(SQVM_SSN3* vm)
         return -1;
     u8* ent = (u8*)rawEnt;
     bool b = (*(u8*)(ent + 0x67b8) != 0) && (*(u8*)(ent + 0x6781) != 0);
-    sq_pushbool_SSN3(vm, b);
+    ScriptNative::PushBool(vm, b);
     return SQCheckError_SSN3(vm);
 }
 
@@ -829,7 +828,7 @@ extern "C" s32 SQPlayer_HasDualFlag6780_SSN3(SQVM_SSN3* vm)
         return -1;
     u8* ent = (u8*)rawEnt;
     bool b = (*(u8*)(ent + 0x67b8) != 0) && (*(u8*)(ent + 0x6780) != 0);
-    sq_pushbool_SSN3(vm, b);
+    ScriptNative::PushBool(vm, b);
     return SQCheckError_SSN3(vm);
 }
 
@@ -845,7 +844,7 @@ extern "C" s32 SQPlayer_HasNamedFlag_SSN3(SQVM_SSN3* vm)
         b = 0;
     else
         b = ((*(u64*)((u8*)rawEnt + 0x6c20) & bit) != 0);
-    sq_pushbool_SSN3(vm, b);
+    ScriptNative::PushBool(vm, b);
     return SQCheckError_SSN3(vm);
 }
 
@@ -859,7 +858,7 @@ extern "C" s32 SQPlayer_HasFlag6efc_SSN3(SQVM_SSN3* vm)
     u8 b = EntCheckFlag_SSN3(ent);
     if (b)
         b = *(u8*)(ent + 0x6efc);
-    sq_pushbool_SSN3(vm, b);
+    ScriptNative::PushBool(vm, b);
     return SQCheckError_SSN3(vm);
 }
 
@@ -871,7 +870,7 @@ extern "C" s32 SQPlayer_NotFlag6efc_SSN3(SQVM_SSN3* vm)
         return -1;
     u8* ent = (u8*)rawEnt;
     bool ok = EntCheckFlag_SSN3(ent);
-    sq_pushbool_SSN3(vm, ok ? (*(u8*)(ent + 0x6efc) == 0) : 0);
+    ScriptNative::PushBool(vm, ok ? (*(u8*)(ent + 0x6efc) == 0) : 0);
     return SQCheckError_SSN3(vm);
 }
 
@@ -883,7 +882,7 @@ extern "C" s32 SQPlayer_IsInMoveStateRange_SSN3(SQVM_SSN3* vm)
         return -1;
     u8* ent = (u8*)rawEnt;
     bool b = (*(u8*)(ent + 0x308) == 0xc) && ((u32)(*(s32*)(ent + 0x66a8) - 3) <= 9u);
-    sq_pushbool_SSN3(vm, b);
+    ScriptNative::PushBool(vm, b);
     return SQCheckError_SSN3(vm);
 }
 
@@ -951,7 +950,7 @@ extern "C" s32 SQPlayer_GetBitFlag128_SSN3(SQVM_SSN3* vm)
     if ((u32)bit > 0x7fu)
         SQScript_RaiseError_SSN3("Passive %d out of max range [0-%d)\n", bit, 0x80);
     u64 word = *(u64*)((u8*)rawEnt + 0x5ff0 + ((u64)(u32)bit >> 6) * 8);
-    sq_pushbool_SSN3(vm, (word & (1ull << (bit & 0x3f))) != 0);
+    ScriptNative::PushBool(vm, (word & (1ull << (bit & 0x3f))) != 0);
     return SQCheckError_SSN3(vm);
 }
 
@@ -993,7 +992,7 @@ extern "C" s32 SQEnt_GetBitMask64_SSN3(SQVM_SSN3* vm)
     if ((u32)bit > 0x3fu)
         SQScript_RaiseError_SSN3("Invalid realm index %i for realm check. Should be from 0 to %d.", bit, 0x3f);
     u64 mask = *(u64*)((u8*)rawEnt + 0xae8);
-    sq_pushbool_SSN3(vm, (mask & (1ull << (u32)bit)) != 0);
+    ScriptNative::PushBool(vm, (mask & (1ull << (u32)bit)) != 0);
     return SQCheckError_SSN3(vm);
 }
 
@@ -1111,7 +1110,7 @@ extern "C" s32 SQ_GetItemDefFlag_SSN3(SQVM_SSN3* vm)
     {
         item = &g_pItemDefs_SSN3[idx];
     }
-    sq_pushbool_SSN3(vm, item->m_bFlag114);
+    ScriptNative::PushBool(vm, item->m_bFlag114);
     return SQCheckError_SSN3(vm);
 }
 
@@ -1211,7 +1210,7 @@ extern "C" s32 SQ_GetTrackDuration_SSN3(SQVM_SSN3* vm)
     SQSharedState_SSN3* shared = vm->m_pShared;
     if (shared->m_bHasError != 0)
     {
-        SQScript_ReportError_SSN3(shared->m_pErrorHandler, vm);
+        ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
         return -1;
     }
     return ret;
@@ -1322,7 +1321,7 @@ extern "C" s32 SQEnt_ClearInt167c_SSN3(SQVM_SSN3* vm)
     if (shared->m_bHasError == 0)
         ret = 0;
     else
-        SQScript_ReportError_SSN3(shared->m_pErrorHandler, vm);
+        ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
     return ret;
 }
 
@@ -1374,7 +1373,7 @@ extern "C" s32 SQ_LookupNamedObj_SSN3(SQVM_SSN3* vm)
     SQSharedState_SSN3* shared = vm->m_pShared;
     if (shared->m_bHasError != 0)
     {
-        SQScript_ReportError_SSN3(shared->m_pErrorHandler, vm);
+        ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
         return -1;
     }
     return ret;
@@ -1449,7 +1448,7 @@ extern "C" s32 SQ_DispatchVarArgs7_SSN3(SQVM_SSN3* vm)
     SQSharedState_SSN3* shared = vm->m_pShared;
     if (shared->m_bHasError != 0)
     {
-        SQScript_ReportError_SSN3(shared->m_pErrorHandler, vm);
+        ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
         return -1;
     }
     return ret;
@@ -1471,7 +1470,7 @@ extern "C" s32 SQ_DispatchVarArgs8_SSN3(SQVM_SSN3* vm)
     SQSharedState_SSN3* shared = vm->m_pShared;
     if (shared->m_bHasError != 0)
     {
-        SQScript_ReportError_SSN3(shared->m_pErrorHandler, vm);
+        ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
         return -1;
     }
     return ret;
@@ -1503,7 +1502,7 @@ extern "C" s32 SQ_SetGlobalFloatB_SSN3(SQVM_SSN3* vm)
     g_flParam1_SSN3_14D4ECEF4 = v;
     if (shared->m_bHasError == 0)
         return 0;
-    SQScript_ReportError_SSN3(shared->m_pErrorHandler, vm);
+    ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
     return -1;
 }
 

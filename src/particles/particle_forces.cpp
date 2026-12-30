@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
 #define VSLOT1(n) virtual void _v##n() = 0;
@@ -224,8 +225,6 @@ extern CEntityListNodePart* g_pEntityNodeFreeList;
 extern s32 g_nEntityNodeAllocCount;
 
 void CParticleStr_Assign(void* pDst, const char* pszSrc, u64 nLen);
-void SQ_ReportError(void* pErrHandler, SQVMPart* v);
-void sq_pushbool(SQVMPart* v, u8 bVal);
 void sq_pushstring(SQVMPart* v, const char* pszStr, s32 nLen);
 bool sq_getentity(SQVMPart* v, CScriptEntityPart** ppEnt);
 void sq_pushentity(SQVMPart* v, void* pEnt);
@@ -528,7 +527,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EngineNotify6A8(SQVMPart* v)
     g_pEngineServerSQ->Notify6A8();
     if (!v->m_pShared->m_bHasError)
         return 0;
-    SQ_ReportError(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }
 
@@ -538,7 +537,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EngineGetString560(SQVMPart* v)
     sq_pushstring(v, g_pEngineServerSQ->GetString560(), -1);
     if (!v->m_pShared->m_bHasError)
         return 1;
-    SQ_ReportError(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }
 
@@ -548,7 +547,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EngineGetString2C0(SQVMPart* v)
     sq_pushstring(v, g_pEngineServerSQ->GetString2C0(), -1);
     if (!v->m_pShared->m_bHasError)
         return 1;
-    SQ_ReportError(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }
 
@@ -558,7 +557,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EngineGetString2D8(SQVMPart* v)
     sq_pushstring(v, g_pEngineServerSQ->GetString2D8(), -1);
     if (!v->m_pShared->m_bHasError)
         return 1;
-    SQ_ReportError(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }
 
@@ -570,7 +569,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_CallB80E30(SQVMPart* v)
     Script_FuncB80E30(nVal, reinterpret_cast<u8*>(pBase) + 0x24, reinterpret_cast<u8*>(pBase) + 0x34);
     if (!v->m_pShared->m_bHasError)
         return 0;
-    SQ_ReportError(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }
 
@@ -582,7 +581,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_CallB81190(SQVMPart* v)
     Script_FuncB81190(nVal, reinterpret_cast<u8*>(pBase) + 0x24, reinterpret_cast<u8*>(pBase) + 0x34, reinterpret_cast<u8*>(pBase) + 0x44);
     if (!v->m_pShared->m_bHasError)
         return 0;
-    SQ_ReportError(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }
 
@@ -595,7 +594,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EntityCallB7E6A0(SQVMPart* v)
     Script_FuncB7E6A0(pEnt, v->m_pStackBase[1].m_Val.nInt != 0);
     if (!v->m_pShared->m_bHasError)
         return 0;
-    SQ_ReportError(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }
 
@@ -608,7 +607,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EntityCallB67480(SQVMPart* v)
     Script_FuncB67480(pEnt, reinterpret_cast<u8*>(v->m_pStackBase) + 0x14, nullptr);
     if (!v->m_pShared->m_bHasError)
         return 0;
-    SQ_ReportError(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }
 
@@ -621,7 +620,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EntityCallB67480WithData(SQVMPart* v)
     Script_FuncB67480(pEnt, reinterpret_cast<u8*>(v->m_pStackBase) + 0x14, pEnt->m_pData2540);
     if (!v->m_pShared->m_bHasError)
         return 0;
-    SQ_ReportError(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }
 
@@ -634,7 +633,7 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EntityGetOwnerB7E380(SQVMPart* v)
     sq_pushentity(v, Script_FuncB7E380(pEnt));
     if (!v->m_pShared->m_bHasError)
         return 1;
-    SQ_ReportError(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }
 
@@ -644,10 +643,10 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EntityCheckB7E360(SQVMPart* v)
     CScriptEntityPart* pEnt;
     if (!sq_getentity(v, &pEnt))
         return -1;
-    sq_pushbool(v, Script_FuncB7E360(pEnt));
+    ScriptNative::PushBool(v, Script_FuncB7E360(pEnt));
     if (!v->m_pShared->m_bHasError)
         return 1;
-    SQ_ReportError(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }
 
@@ -657,10 +656,10 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EntityCheckB7E870(SQVMPart* v)
     CScriptEntityPart* pEnt;
     if (!sq_getentity(v, &pEnt))
         return -1;
-    sq_pushbool(v, Script_FuncB7E870(pEnt));
+    ScriptNative::PushBool(v, Script_FuncB7E870(pEnt));
     if (!v->m_pShared->m_bHasError)
         return 1;
-    SQ_ReportError(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }
 
@@ -673,6 +672,6 @@ extern "C" DECOMP_NOINLINE s32 SQBind_EntityGetB68350(SQVMPart* v)
     sq_pushentity(v, Script_FuncB68350(pEnt));
     if (!v->m_pShared->m_bHasError)
         return 1;
-    SQ_ReportError(v->m_pShared->m_pErrHandler, v);
+    ScriptNative::PopPendingError(v->m_pShared->m_pErrHandler, v);
     return -1;
 }

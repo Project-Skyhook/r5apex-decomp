@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include <string.h>
 #include <intrin.h>
 #include <emmintrin.h>
@@ -1151,7 +1152,6 @@ struct CGlobalVars_SSN3
 };
 
 extern "C" CGlobalVars_SSN3* g_pGlobals_SSN3;
-extern "C" void SQScript_ReportError_SSN3(void* handler, SQVM_SSN3* vm);
 extern "C" void sq_newarray_SSN3(SQVM_SSN3* vm, s32 size);
 extern "C" void sq_pushobject_SSN3(SQVM_SSN3* vm, SQObject_SSN3 obj);
 extern "C" void sq_arrayappend_SSN3(SQVM_SSN3* vm, s32 idx);
@@ -1162,7 +1162,7 @@ static __forceinline s32 SQCheckError_SSN3(SQVM_SSN3* vm)
     SQSharedState_SSN3* shared = vm->m_pShared;
     if (shared->m_bHasError == 0)
         return 1;
-    SQScript_ReportError_SSN3(shared->m_pErrorHandler, vm);
+    ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
     return -1;
 }
 

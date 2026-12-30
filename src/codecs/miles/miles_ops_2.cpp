@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include <emmintrin.h>
 
 // ---------------------------------------------------------------------------
@@ -157,8 +158,6 @@ extern "C"
     s32 sq_findclass_2(SQVM_2* vm, const char* pszName);
     s32 sq_hasclass_2(SQVM_2* vm, const char* pszName);
     void CSquirrelVM_RegisterFunctionGuts_2(CSquirrelVM_2* self, ScriptMethodDesc_2* pMethod, ScriptClassDesc_2* pDesc, u8 bStatic, u8 bFlag);
-    void sq_pushbool_2(SQVM_2* vm, u32 bVal);
-    void CSquirrelVM_PopPendingError_2(void* pErrHandler, SQVM_2* vm);
 
     void SQRefTable_Release_2(void* pRefTable, SQObject_2* pObj);
     void OperatorDeleteSized_2(void* pPtr, u64 nSize);
@@ -238,13 +237,13 @@ extern "C" DECOMP_NOINLINE s32 SQ_Native_HasAudioEvent_2(SQVM_2* vm)
         }
         pFound = &g_MilesEventTable_2.m_Nodes[nNext];
     }
-    sq_pushbool_2(vm, pFound != nullptr);
+    ScriptNative::PushBool(vm, pFound != nullptr);
     SQSharedState_2* ss = vm->m_pShared;
     if (ss->m_bHasError == 0)
     {
         return 1;
     }
-    CSquirrelVM_PopPendingError_2(ss->m_pErrHandler, vm);
+    ScriptNative::PopPendingError(ss->m_pErrHandler, vm);
     return -1;
 }
 

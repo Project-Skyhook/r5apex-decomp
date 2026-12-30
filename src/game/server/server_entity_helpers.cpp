@@ -1,6 +1,7 @@
 // Server-side entity property helpers, functor destructors, player queries, and spawn zone ratings.
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 
 struct SQObject_SEH
 {
@@ -85,8 +86,6 @@ extern "C" void* g_FunctorVTable_141329A98[];
 extern "C" CGlobalVars_SEH* g_pGlobals_SEH;
 extern "C" u32 g_nMaxTeams_SEH;
 extern "C" u8 sq_getentity_SEH(SQVM_SEH* vm, void** outEnt);
-extern "C" void SQScript_ReportError_SEH(void* handler, SQVM_SEH* vm);
-extern "C" void sq_pushbool_SEH(SQVM_SEH* vm, u32 val);
 extern "C" void sq_pushstring_SEH(SQVM_SEH* vm, const char* s, s32 len);
 extern "C" void sq_pushentity_SEH(SQVM_SEH* vm, void* ent);
 extern "C" void ServerObj_DeleteSized_SEH(void* p, u64 sz);
@@ -103,7 +102,7 @@ static FORCEINLINE s32 SQCheckError_SEH(SQVM_SEH* vm, s32 retCount)
     SQSharedState_SEH* shared = vm->m_pShared;
     if (shared->m_bHasError == 0)
         return retCount;
-    SQScript_ReportError_SEH(shared->m_pErrorHandler, vm);
+    ScriptNative::PopPendingError(shared->m_pErrorHandler, vm);
     return -1;
 }
 
@@ -460,7 +459,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_TestFlagMask_0x140e6cb90(SQVM_SEH* v
     if (!sq_getentity_SEH(vm, (void**)&ent))
         return -1;
     u32 mask = (u32)SQGetInt_SEH(&vm->m_pStackBase[1]);
-    sq_pushbool_SEH(vm, (*(u32*)(ent + 0x60e4) & mask) != 0);
+    ScriptNative::PushBool(vm, (*(u32*)(ent + 0x60e4) & mask) != 0);
     return SQCheckError_SEH(vm, 1);
 }
 
@@ -471,7 +470,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_TestFlagMask_0x140e6cc10(SQVM_SEH* v
     if (!sq_getentity_SEH(vm, (void**)&ent))
         return -1;
     u32 mask = (u32)SQGetInt_SEH(&vm->m_pStackBase[1]);
-    sq_pushbool_SEH(vm, (*(u32*)(ent + 0x60e0) & mask) != 0);
+    ScriptNative::PushBool(vm, (*(u32*)(ent + 0x60e0) & mask) != 0);
     return SQCheckError_SEH(vm, 1);
 }
 
@@ -482,7 +481,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ServerEnt_TestFlagMask_0x140e6cc90(SQVM_SEH* v
     if (!sq_getentity_SEH(vm, (void**)&ent))
         return -1;
     u32 mask = (u32)SQGetInt_SEH(&vm->m_pStackBase[1]);
-    sq_pushbool_SEH(vm, (*(u32*)(ent + 0x60dc) & mask) != 0);
+    ScriptNative::PushBool(vm, (*(u32*)(ent + 0x60dc) & mask) != 0);
     return SQCheckError_SEH(vm, 1);
 }
 

@@ -1,6 +1,7 @@
 // Additional Squirrel entity script bindings for weapon, projectile, NPC, and combat state queries and mutators.
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
 struct SQSharedState_WSB4
@@ -35,8 +36,6 @@ extern "C" ConVar_WSB4* g_pConVar_WSB4;
 extern "C" void* g_pGlobalState_WSB4;
 
 extern "C" u8 SQ_GetEntity_WSB4(HSquirrelVM_WSB4* v, void** ppEnt);
-extern "C" void SQ_ReportError_WSB4(void* pErrCtx, HSquirrelVM_WSB4* v);
-extern "C" void SQ_PushBool_WSB4(HSquirrelVM_WSB4* v, u32 bVal);
 extern "C" void SQ_PushVector_WSB4(HSquirrelVM_WSB4* v, const Vector* pVec);
 extern "C" void Script_RaiseError_WSB4(const char* fmt, ...);
 
@@ -97,7 +96,7 @@ static __forceinline s32 SQ_Finish_WSB4(HSquirrelVM_WSB4* v, s32 retVal)
     SQSharedState_WSB4* ss = v->m_pSharedState;
     if (ss->m_nErrorFlag == 0)
         return retVal;
-    SQ_ReportError_WSB4(ss->m_pErrorContext, v);
+    ScriptNative::PopPendingError(ss->m_pErrorContext, v);
     return -1;
 }
 
@@ -107,7 +106,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_field_boolr_140fe07b0(HSquirrelVM_WS
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *((u8*)ent + 0xe7c));
+    ScriptNative::PushBool(v, *((u8*)ent + 0xe7c));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -117,7 +116,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_field_boolr_140fe2690(HSquirrelVM_WS
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *((u8*)ent + 0x13d6));
+    ScriptNative::PushBool(v, *((u8*)ent + 0x13d6));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -127,7 +126,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_field_boolr_141021b50(HSquirrelVM_WS
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *((u8*)ent + 0x1586));
+    ScriptNative::PushBool(v, *((u8*)ent + 0x1586));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -137,7 +136,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_field_boolr_1410233d0(HSquirrelVM_WS
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *((u8*)ent + 0x197e));
+    ScriptNative::PushBool(v, *((u8*)ent + 0x197e));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -147,7 +146,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_field_boolr_141023c20(HSquirrelVM_WS
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *((u8*)ent + 0x1a15));
+    ScriptNative::PushBool(v, *((u8*)ent + 0x1a15));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -157,7 +156,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_field_boolr_141023c80(HSquirrelVM_WS
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *((u8*)ent + 0x1a14));
+    ScriptNative::PushBool(v, *((u8*)ent + 0x1a14));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -167,7 +166,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_field_boolr_141023e40(HSquirrelVM_WS
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *((u8*)ent + 0x2214));
+    ScriptNative::PushBool(v, *((u8*)ent + 0x2214));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -177,7 +176,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_field_boolr_141025f70(HSquirrelVM_WS
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *((u8*)ent + 0x1338));
+    ScriptNative::PushBool(v, *((u8*)ent + 0x1338));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -187,7 +186,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_field_boolr_141027320(HSquirrelVM_WS
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *((u8*)ent + 0x123a));
+    ScriptNative::PushBool(v, *((u8*)ent + 0x123a));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -197,7 +196,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_field_boolr_141028b90(HSquirrelVM_WS
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *((u8*)ent + 0x1960));
+    ScriptNative::PushBool(v, *((u8*)ent + 0x1960));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -207,7 +206,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_field_boolr_141037a60(HSquirrelVM_WS
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *((u8*)ent + 0xb52));
+    ScriptNative::PushBool(v, *((u8*)ent + 0xb52));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -217,7 +216,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_field_boolr_141037ac0(HSquirrelVM_WS
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *((u8*)ent + 0xb51));
+    ScriptNative::PushBool(v, *((u8*)ent + 0xb51));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -227,7 +226,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_field_boolr_141037bb0(HSquirrelVM_WS
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *((u8*)ent + 0xb50));
+    ScriptNative::PushBool(v, *((u8*)ent + 0xb50));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -297,7 +296,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_cmp_eq_i32_140fe06b0(HSquirrelVM_WSB
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *(s32*)((u8*)ent + 0xb1c) == 2);
+    ScriptNative::PushBool(v, *(s32*)((u8*)ent + 0xb1c) == 2);
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -307,7 +306,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_cmp_ne_i32_141024aa0(HSquirrelVM_WSB
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *(s32*)((u8*)ent + 0x1244) != -1);
+    ScriptNative::PushBool(v, *(s32*)((u8*)ent + 0x1244) != -1);
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -317,7 +316,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_cmp_ge_u8_1410250d0(HSquirrelVM_WSB4
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *((u8*)ent + 0x1240) >= 1);
+    ScriptNative::PushBool(v, *((u8*)ent + 0x1240) >= 1);
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -327,7 +326,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_cmp_eq_i32_141026040(HSquirrelVM_WSB
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *(s32*)((u8*)ent + 0x1234) == 0xb);
+    ScriptNative::PushBool(v, *(s32*)((u8*)ent + 0x1234) == 0xb);
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -337,7 +336,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_cmp_gt_i32_141027dd0(HSquirrelVM_WSB
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *(s32*)((u8*)ent + 0x1ac8) > 0);
+    ScriptNative::PushBool(v, *(s32*)((u8*)ent + 0x1ac8) > 0);
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -347,7 +346,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_cmp_range_i32_141024200(HSquirrelVM_
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, (u32)(*(s32*)((u8*)ent + 0x1234) - 0x13) <= 1u);
+    ScriptNative::PushBool(v, (u32)(*(s32*)((u8*)ent + 0x1234) - 0x13) <= 1u);
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -357,7 +356,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_cmp_range_i32_141024cc0(HSquirrelVM_
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, (u32)(*(s32*)((u8*)ent + 0x2750) - 4) <= 1u);
+    ScriptNative::PushBool(v, (u32)(*(s32*)((u8*)ent + 0x2750) - 4) <= 1u);
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -367,7 +366,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_cmp_range_i32_141024d30(HSquirrelVM_
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, (u32)(*(s32*)((u8*)ent + 0x2750) - 1) <= 4u);
+    ScriptNative::PushBool(v, (u32)(*(s32*)((u8*)ent + 0x2750) - 1) <= 4u);
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -378,7 +377,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_ptr_field_boolr_141024c50(HSquirrelV
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
     u8* sub = *(u8**)((u8*)ent + 0x15a8);
-    SQ_PushBool_WSB4(v, *(sub + 0x277));
+    ScriptNative::PushBool(v, *(sub + 0x277));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -389,7 +388,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_cmp_gt_f32_141022b10(HSquirrelVM_WSB
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, *(f32*)((u8*)ent + 0x1d58) > 0.0f);
+    ScriptNative::PushBool(v, *(f32*)((u8*)ent + 0x1d58) > 0.0f);
     return SQ_Finish_WSB4(v, 1);
 }
 #pragma float_control(precise, off)
@@ -403,7 +402,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_cmp_and_i32_1410254e0(HSquirrelVM_WS
     u32 res = 0;
     if (*(s32*)((u8*)ent + 0x155c) > 0)
         res = (*(s32*)((u8*)ent + 0x1560) >= 1);
-    SQ_PushBool_WSB4(v, res);
+    ScriptNative::PushBool(v, res);
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -416,7 +415,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_cmp_cvar_ptr_141025fd0(HSquirrelVM_W
     u32 res = 0;
     if (g_pConVar_WSB4->m_nValue != 0)
         res = (g_pGlobalState_WSB4 != NULL);
-    SQ_PushBool_WSB4(v, res);
+    ScriptNative::PushBool(v, res);
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -650,7 +649,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_vm_b0_141020fa0(HSquirrelVM_WSB4* v)
     SQSharedState_WSB4* ss = v->m_pSharedState;
     if (ss->m_nErrorFlag == 0)
         return r;
-    SQ_ReportError_WSB4(ss->m_pErrorContext, v);
+    ScriptNative::PopPendingError(ss->m_pErrorContext, v);
     return -1;
 }
 
@@ -664,7 +663,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_vm_b1_141020ff0(HSquirrelVM_WSB4* v)
     SQSharedState_WSB4* ss = v->m_pSharedState;
     if (ss->m_nErrorFlag == 0)
         return r;
-    SQ_ReportError_WSB4(ss->m_pErrorContext, v);
+    ScriptNative::PopPendingError(ss->m_pErrorContext, v);
     return -1;
 }
 
@@ -712,7 +711,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_i2_0_0_boolr_1410260b0(HSquirrelVM_W
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, Ent_Call_i2_boolr_WSB4(ent, 0, 0));
+    ScriptNative::PushBool(v, Ent_Call_i2_boolr_WSB4(ent, 0, 0));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -722,7 +721,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_b1_1_boolr_141026120(HSquirrelVM_WSB
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, Ent_Call_b1_boolr_WSB4(ent, true));
+    ScriptNative::PushBool(v, Ent_Call_b1_boolr_WSB4(ent, true));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -732,7 +731,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_b1_0_boolr_141026180(HSquirrelVM_WSB
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, Ent_Call_b1_boolr_WSB4(ent, false));
+    ScriptNative::PushBool(v, Ent_Call_b1_boolr_WSB4(ent, false));
     return SQ_Finish_WSB4(v, 1);
 }
 
@@ -880,6 +879,6 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_v1_boolr_141038070(HSquirrelVM_WSB4*
     void* ent;
     if (!SQ_GetEntity_WSB4(v, &ent))
         return -1;
-    SQ_PushBool_WSB4(v, Ent_Call_v1_boolr_WSB4(ent, (const Vector*)(v->m_pStackBase + 0x14)));
+    ScriptNative::PushBool(v, Ent_Call_v1_boolr_WSB4(ent, (const Vector*)(v->m_pStackBase + 0x14)));
     return SQ_Finish_WSB4(v, 1);
 }

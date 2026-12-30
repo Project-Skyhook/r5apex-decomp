@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
 struct CScriptDamageInfo2
@@ -258,13 +259,11 @@ extern const char g_szDefaultEmptyStr[];
 CScriptDamageInfoHolder2* SQ_GetScriptDamageInfo2(void* pVM, const void* pObj, void* pClass);
 CPlayerScriptEnt* SQ_GetScriptEntity2(void* pVM, const void* pObj, void* pClass);
 void ScriptError2(const char* pszFmt, ...);
-void SQ_ThrowVMError2(void* pErrCtx, HSQUIRRELVM2* v);
 u8 DamageInfo_IsHeadshotHelper(const SQObject2* pObj);
 void* DamageInfo_GetWeaponEnt(const SQObject2* pObj);
 void* DamageInfo_GetInflictorEnt(const SQObject2* pObj);
 void* DamageInfo_GetAttackerEnt(const SQObject2* pObj);
 void SQ_PushEntity(HSQUIRRELVM2* v, void* pEnt);
-void sq_pushbool2(HSQUIRRELVM2* v, u32 bVal);
 void sq_pushstring2(HSQUIRRELVM2* v, const char* pszStr, s32 nLen);
 void Script_OnStringAndEntity(const char* pszStr, void* pEnt);
 
@@ -297,7 +296,7 @@ static __forceinline s32 SQ_FinishReturn(HSQUIRRELVM2* v, s32 nRet)
     SQSharedState2* pSS = v->m_pSS;
     if (pSS->m_nErrorFlag == 0)
         return nRet;
-    SQ_ThrowVMError2(pSS->m_pErrorContext, v);
+    ScriptNative::PopPendingError(pSS->m_pErrorContext, v);
     return -1;
 }
 
@@ -306,7 +305,7 @@ static __forceinline s32 SQ_FinishReturnVar(HSQUIRRELVM2* v, s32 nRet)
     SQSharedState2* pSS = v->m_pSS;
     if (pSS->m_nErrorFlag != 0)
     {
-        SQ_ThrowVMError2(pSS->m_pErrorContext, v);
+        ScriptNative::PopPendingError(pSS->m_pErrorContext, v);
         return -1;
     }
     return nRet;
@@ -329,7 +328,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_DamageInfo_GetWeaponFlag26D(HSQUIRRELVM2* v)
     SQObject2 arg0 = v->m_pStackBase[1];
     const SQObject2* pArg0 = (arg0.m_nType == 0x1000001u) ? nullptr : &arg0;
     u8 bVal = DamageInfo_IsHeadshotHelper(pArg0);
-    sq_pushbool2(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -350,7 +349,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_DamageInfo_IsField4CBit21Clear(HSQUIRRELVM2* v
     ScriptError2("first parameter is not a ScriptDamageInfo object");
     bVal = 0;
 push_bool:
-    sq_pushbool2(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -534,7 +533,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_CheckTwoIntsA40(HSQUIRRELVM2* v)
     s32 b = SQ_ArgToInt(pBase[2]);
     s32 a = SQ_ArgToInt(pBase[1]);
     u8 bRes = Script_CheckTwoIntsA40(a, b);
-    sq_pushbool2(v, bRes);
+    ScriptNative::PushBool(v, bRes);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -545,14 +544,14 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_CheckTwoInts920(HSQUIRRELVM2* v)
     s32 b = SQ_ArgToInt(pBase[2]);
     s32 a = SQ_ArgToInt(pBase[1]);
     u8 bRes = Script_CheckTwoInts920(a, b);
-    sq_pushbool2(v, bRes);
+    ScriptNative::PushBool(v, bRes);
     return SQ_FinishReturn(v, 1);
 }
 
 // @decomp va=0x140bc72b0 symbol=SQ_Script_GetGlobalFlag8021 status=cleaned name=SQ_Script_GetGlobalFlag8021 subsys=particles
 extern "C" DECOMP_NOINLINE s32 SQ_Script_GetGlobalFlag8021(HSQUIRRELVM2* v)
 {
-    sq_pushbool2(v, g_pGlobalState8021->m_bFlag8021);
+    ScriptNative::PushBool(v, g_pGlobalState8021->m_bFlag8021);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -568,7 +567,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetString660(HSQUIRRELVM2* v)
 extern "C" DECOMP_NOINLINE s32 SQ_Script_QueryEngineFlag4D0(HSQUIRRELVM2* v)
 {
     u8 bVal = g_pEnginePlaylist->QueryFlag4D0();
-    sq_pushbool2(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -576,7 +575,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_QueryEngineFlag4D0(HSQUIRRELVM2* v)
 extern "C" DECOMP_NOINLINE s32 SQ_Script_QueryEngineFlag4C8(HSQUIRRELVM2* v)
 {
     u8 bVal = g_pEnginePlaylist->QueryFlag4C8();
-    sq_pushbool2(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -584,7 +583,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_QueryEngineFlag4C8(HSQUIRRELVM2* v)
 extern "C" DECOMP_NOINLINE s32 SQ_Script_QueryEngineFlag358(HSQUIRRELVM2* v)
 {
     u8 bVal = g_pEnginePlaylist->QueryFlag358();
-    sq_pushbool2(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -631,7 +630,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_GetPlaylistVarC(HSQUIRRELVM2* v)
 extern "C" DECOMP_NOINLINE s32 SQ_Script_QueryEngineFlag380(HSQUIRRELVM2* v)
 {
     u8 bVal = g_pEnginePlaylist->QueryFlag380();
-    sq_pushbool2(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_FinishReturn(v, 1);
 }
 
@@ -639,7 +638,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_QueryEngineFlag380(HSQUIRRELVM2* v)
 extern "C" DECOMP_NOINLINE s32 SQ_Script_QueryEngineFlag378(HSQUIRRELVM2* v)
 {
     u8 bVal = g_pEnginePlaylist->QueryFlag378();
-    sq_pushbool2(v, bVal);
+    ScriptNative::PushBool(v, bVal);
     return SQ_FinishReturn(v, 1);
 }
 

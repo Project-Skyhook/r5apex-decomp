@@ -1,5 +1,6 @@
 // Source Engine networksystem: CVEngineServer, CClient, CNetChan, Origin, persistence, and VGUI panel operations.
 #include "tier0/platform.h"
+#include "vscript/native_calls.h"
 
 #include <cstring>
 #include <intrin.h>
@@ -384,8 +385,6 @@ extern "C" void Net_CmdActionA(int32 a, int32 b);
 extern "C" void Net_CmdActionB(int32 a, int32 b);
 extern "C" void* ModelMesh_BindCache(ModelMeshHolder* self, void* data);
 extern "C" bool Net_CheckSquirrelFlag(void* obj);
-extern "C" void sq_pushbool(SquirrelVmNet* vm, bool val);
-extern "C" void sq_throw_err(void* errObj, SquirrelVmNet* vm);
 extern "C" void KeyValues_Destroy(void* kv);
 extern "C" void Frame_ApplySchemeSettings(void* self, void* scheme);
 extern "C" void JT_WaitForJobAndOnlyHelpWithJobTypes(uint64 job, int32 a, int64 mask);
@@ -550,11 +549,11 @@ extern "C" DECOMP_NOINLINE int32 SQ_NetCheckFlag(SquirrelVmNet* vm)
 {
     void* inner = *reinterpret_cast<void**>(vm->m_pUser58 + 0x18);
     bool res = Net_CheckSquirrelFlag(reinterpret_cast<uint8*>(inner) + 0x40);
-    sq_pushbool(vm, res);
+    ScriptNative::PushBool(vm, res);
     uint8* shared = vm->m_pShared60;
     if (*reinterpret_cast<int32*>(shared + 0x4438) == 0)
         return 1;
-    sq_throw_err(*reinterpret_cast<void**>(shared + 0x4428), vm);
+    ScriptNative::PopPendingError(*reinterpret_cast<void**>(shared + 0x4428), vm);
     return -1;
 }
 

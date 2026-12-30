@@ -35,3 +35,22 @@ extern "C" DECOMP_NOINLINE void WeaponModCommand_Apply_1407015F0(void* weapon, i
     else
         Warning_1408DDB70("WeaponModCommand: invalid weapon entity.");
 }
+
+// @decomp va=0x140701580 symbol=WeaponModCommand_Remove_140701580 status=cleaned name=WeaponModCommand_Remove subsys=client_entities
+extern "C" DECOMP_NOINLINE void WeaponModCommand_Remove_140701580(void* weapon, int modIdx)
+{
+    if (weapon)
+    {
+        int index;
+        {
+            int bit;
+            if (!GetModBit_140701430(weapon, modIdx, &bit))
+                return;
+            index = bit;
+        }
+        if (!(GetWeaponMask_140A3D840(weapon) & (1u << index)))
+            g_ModSys_1422D0710.methods->Apply(&g_ModSys_1422D0710, weapon, index, 0);
+    }
+    else
+        Warning_1408DDB70("WeaponModCommand: invalid weapon entity.");
+}

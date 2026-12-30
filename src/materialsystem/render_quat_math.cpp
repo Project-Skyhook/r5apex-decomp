@@ -4,6 +4,7 @@
 
 #include "tier0/platform.h"
 #include "mathlib/rotate_z.h"
+#include "mathlib/quaternion_align.h"
 #include <emmintrin.h>
 #include <pmmintrin.h>
 #include <math.h>
@@ -121,24 +122,7 @@ extern "C" void QuaternionVectors_14042E560(const Quaternion& q, Vector* pForwar
 // @decomp va=0x14042d7f0 symbol=QuaternionAlign_14042D7F0 status=cleaned name=QuaternionAlign subsys=rendering
 extern "C" void QuaternionAlign_14042D7F0(const float* p, const float* q, float* qt)
 {
-    float a = 0.0f;
-    float b = 0.0f;
-    for (int i = 0; i < 4; ++i)
-    {
-        a += (p[i] - q[i]) * (p[i] - q[i]);
-        b += (p[i] + q[i]) * (p[i] + q[i]);
-    }
-
-    if (a > b)
-    {
-        for (int i = 0; i < 4; ++i)
-            qt[i] = -q[i];
-    }
-    else if (qt != q)
-    {
-        for (int i = 0; i < 4; ++i)
-            qt[i] = q[i];
-    }
+    QuaternionMath::Align(p, q, qt);
 }
 
 } // namespace QuaternionMath

@@ -7,6 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import pefile
+import script_cleanup
 import verify_match as vm
 from audit_relocs import RUNTIME_TARGETS
 
@@ -108,6 +109,8 @@ def main():
     ap.add_argument("--report", type=Path, help="Save every unresolved or mismatched reference")
     ap.add_argument("--conflict-report", type=Path,
                     help="List unresolved names with conflicting bases across functions in a unit")
+    ap.add_argument("--require-script-cleanup", action="store_true",
+                    help="Require all script binding registrations and their generated exit callbacks")
     ap.add_argument("--va", action="append", type=lambda s: int(s, 0),
                     help="Audit a specific function in the supplied files, repeatable")
     scope = ap.add_mutually_exclusive_group()
@@ -138,6 +141,8 @@ def main():
         ap.error("--conflict-report requires --resolved-only")
     if args.resolved_only and not (args.all_coff and args.report):
         ap.error("--resolved-only requires --all-coff and --report")
+    if args.require_script_cleanup and not args.resolved_only:
+        ap.error("--require-script-cleanup requires --resolved-only")
     config = vm.load_config()
     src = vm.ROOT / config["paths"]["src_dir"]
     objects = vm.ROOT / config["paths"]["build_dir"] / "obj"
@@ -164,6 +169,7 @@ def main():
                 imports[item.address] = item.name.decode("ascii")
     conflicts = []
     checked = 0
+    cleanup = script_cleanup.BindingAudit(pe) if args.require_script_cleanup else None
     failures = []
     units = 0
     for path in sorted(src.rglob("*.cpp")) if scan else args.files:
@@ -194,6 +200,9 @@ def main():
             seen.add(va)
             body = data[directive["symbol"]]
             target = pe.get_data(va - base, len(body["bytes"]))
+            local_targets = {}
+            if cleanup and va in script_cleanup.REGISTRATIONS:
+                local_targets = cleanup.check(va, body, target, data)
             unresolved_bases = {}
             for reloc in body["relocs"]:
                 name = reloc["target"]
@@ -220,6 +229,8 @@ def main():
                     address = reference_address(target, base, va, off, kind)
                     detail = f" in {path.name}, target {imports.get(address, hex(address))}"
                 dest = symbols.get(name, set())
+                if name in local_targets:
+                    dest = {local_targets[name]}
                 if name.startswith("$LN"):
                     dest = local_label_target(va, reloc)
                 # Specializations of the local script binding helper share one entry point.
@@ -259,6 +270,8 @@ def main():
                 checked += 1
         if args.resolved_only:
             conflicts.extend(unit_conflicts(path.relative_to(src).as_posix(), uses))
+    if cleanup:
+        cleanup.finish()
     if args.conflict_report:
         conflicts.sort(key=lambda row: -sum(map(len, row["bases"].values())))
         args.conflict_report.write_text(json.dumps(conflicts, indent=2) + "\n", encoding="utf-8")

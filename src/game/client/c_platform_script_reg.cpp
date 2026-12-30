@@ -124,7 +124,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     {
         static ScriptFuncBinding b;
         b.m_nReturnType = 6;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns true if we are running on a PS4.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Ps4_IsPs4";
@@ -139,7 +139,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Starts a validation of PS plus membership.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Ps4_CheckPlus_Schedule";
@@ -155,7 +155,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Checks the status of the last Ps4_CheckPlus_Schedule.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Ps4_CheckPlus_Running";
@@ -171,7 +171,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Checks the outcome of the last Ps4_CheckPlus_Schedule.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Ps4_CheckPlus_Allowed";
@@ -187,7 +187,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Checks the results of the last Ps4_CheckPlus_Schedule.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Ps4_CheckPlus_GetLastRequestResults";
@@ -203,7 +203,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "if the user has a chat restriction and the platform requires us to tell them, do it";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Plat_ShowChatRestrictionNotice";
@@ -219,7 +219,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "if the user has a ugc restriction and the platform requires us to tell them, do it";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Plat_ShowUGCRestrictionNotice";
@@ -235,7 +235,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns true if the common system dialog is currently being drawn";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Plat_IsSystemMessageDialogOpen";
@@ -251,7 +251,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Unlocks an achievement by ID on the respective platform";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Plat_UnlockAchievementByID";
@@ -267,7 +267,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Starts a join dialog of PS plus membership.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Ps4_ScreenPlusDialog_Schedule";
@@ -283,7 +283,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Checks the status of the last Ps4_ScreenPlusDialog_Schedule.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Ps4_ScreenPlusDialog_Running";
@@ -299,7 +299,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Checks the outcome of the last Ps4_ScreenPlusDialog_Schedule.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Ps4_ScreenPlusDialog_Allowed";
@@ -315,7 +315,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Schedule the running of the PSN login dialog.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Ps4_LoginDialog_Schedule";
@@ -331,7 +331,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Is the PSN login dialog still running.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Ps4_LoginDialog_Running";
@@ -347,7 +347,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Are we logged into the PS Network.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Ps4_PSN_Is_Loggedin";
@@ -363,7 +363,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Asks if the PS4 networking has been resolved.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "PS4_isUserNetworkingResolved";
@@ -379,7 +379,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Asks if the PS4 networking is enabled.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "PS4_isUserNetworkingEnabled";
@@ -395,7 +395,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Ask what the last resolution state was!";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "PS4_getUserNetworkingResolution";
@@ -411,7 +411,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Removed the delay on any retest of UserNetworkingEnabled!";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "PS4_ScheduleUserNetworkingEnabledTest";
@@ -427,7 +427,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Get the Return code from last run!";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "PS4_getUserNetworkingErrorStatus";
@@ -443,7 +443,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Get state of network for device.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "PS4_isNetworkingDown";
@@ -459,7 +459,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszScriptName = "PS4_canInviteFriends";
         b.m_pszFunction = "PS4_canInviteFriends";
         b.m_pszDescription = "Returns true if you are in a state where you can invite friends.";
@@ -475,7 +475,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns true if the currently signed in user has age restriction to play multiplayer.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "PS4_is_NetworkStatusAgeRestriction";
@@ -491,7 +491,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns true if a different signed in user has age restriction to play multiplayer.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "PS4_is_NetworkStatusAgeRestrictionOther";
@@ -512,7 +512,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     CSquirrelVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_AGE_RESTRICTION", 4);
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns true if we are running on a Durango.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_IsDurango";
@@ -528,7 +528,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns true if we are in the error screen. eg. \"User signed out!\"";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_InErrorScreen";
@@ -544,7 +544,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "The error string that should be displayed while in the error screen.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_GetErrorString";
@@ -560,7 +560,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Show the account picker UI. This should only be called when Durango_IsSignedIn is true.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_ShowAccountPicker";
@@ -576,7 +576,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Discard the current user/controller pair and go to the splash screen.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_GoToSplashScreen";
@@ -592,7 +592,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns true if we are in the splash screen.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_InSplashScreen";
@@ -608,7 +608,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns true if we are in the middle of async signing in (eg. loading profile, checking if we have permission to play multiplayer).";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_IsSigningIn";
@@ -624,7 +624,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns true if we have a signed-in user on Durango.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Console_IsSignedIn";
@@ -640,7 +640,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns the current game display name as a string. Valid only if Console_IsSignedIn is true.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_GetGameDisplayName";
@@ -656,7 +656,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns true if the user has skipped sign in. Always false in retail build.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Console_SkippedSignIn";
@@ -672,7 +672,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Gets the number of members in the X1 party. This may be different to the number of party members in your game with you.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_GetNumPartyMembers";
@@ -688,7 +688,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Creates a party of one if required. Call this when you press 'PLAY' in the main menu.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_CreatePartyOfOneIfRequired";
@@ -706,7 +706,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         static ScriptFuncBinding b;
         b.m_pszDescription = "Returns true if you are in a state where you can invite friends.";
         b.m_pszScriptName = "Durango_CanInviteFriends";
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszFunction = "Script_Durango_CanInviteFriends";
         b.m_pParamTypes = nullptr;
         b.m_pAdapter = (void*)&ScriptAdapter_41;
@@ -720,7 +720,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Invite your friends to join your party.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_InviteFriends";
@@ -736,7 +736,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Leave the X1 party.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_LeaveParty";
@@ -752,7 +752,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns true if controller is disconnected post-main menu.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_IsControllerDisconnected";
@@ -768,7 +768,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns true if we are currently in a suspended state";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_IsSuspended";
@@ -784,7 +784,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns true if we are currently online. eg: connected to the internet";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Console_IsOnline";
@@ -800,7 +800,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Triggers an async check for user permissions. If user does not have permission they are sent back to splash with error. Call when user presses 'PLAY'.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_VerifyMultiplayerPermissions";
@@ -816,7 +816,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns true if the currently signed in user has permission to play multiplayer.";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Console_HasPermissionToPlayMultiplayer";
@@ -832,7 +832,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Returns whether the signed in Durango player is a guest";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_IsGuest";
@@ -848,7 +848,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Call when entering the lobby ( int gamemodeId, int difficultyLevelId )";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_OnLobbySessionStart";
@@ -864,7 +864,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Call when starting a multiplayer round ( int gamemodeId, int mapId, int difficultyLevelId, int roundId, int matchTypeId )";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_OnMultiplayerRoundStart";
@@ -880,7 +880,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Update the currently signed in Durango player's game progress [0, 1]";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_SetGameProgress";
@@ -896,7 +896,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Update the currently signed in Durango player's SP progress [0, 1]";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_SetSpProgress";
@@ -912,7 +912,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Update the currently signed in Durango player's number of collectibles found";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_SetCollectiblesFound";
@@ -928,7 +928,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Gets the current player's XUID";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_GetXUID";
@@ -944,7 +944,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
     }
     {
         static ScriptFuncBinding b;
-        b.m_ParamVec.m_nSize = 0;
+        b.m_ParamVec.m_Size = 0;
         b.m_pszDescription = "Show the Durango help window (probably snapped) that has a game manual. Returns true if the window will be shown";
         b.m_pParamTypes = nullptr;
         b.m_pszScriptName = "Durango_ShowHelpWindow";

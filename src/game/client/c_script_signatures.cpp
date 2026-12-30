@@ -11,22 +11,22 @@ void UtlMem4_Grow(CSQArgTypeVecSig* pVec, s64 nDelta);
 static FORCEINLINE void SQ_SigVec_Init(CSQFuncSignature* pSig, s32 nRetType, s32 nParamCount)
 {
     pSig->m_nReturnType = nRetType;
-    pSig->m_ParamVec.m_nCountAndGrow = 1;
+    pSig->m_ParamVec.m_Memory.m_nGrowSize = 1;
     EnsureCapacity_140317430(&pSig->m_ParamVec, nParamCount);
 }
 
 static FORCEINLINE void SQ_SigVec_PushArg(CSQArgTypeVecSig* pVec, s32 nArgType)
 {
-    s32 nIdx = pVec->m_nSize;
-    s64 nDelta = (s64)(nIdx + 1) - pVec->m_nCapacity;
+    s32 nIdx = pVec->m_Size;
+    s64 nDelta = (s64)(nIdx + 1) - pVec->m_Memory.m_nAllocationCount;
     s32 nSz = nIdx;
     if (nDelta > 0)
     {
         UtlMem4_Grow(pVec, nDelta);
-        nSz = pVec->m_nSize;
+        nSz = pVec->m_Size;
     }
-    pVec->m_nSize = ++nSz;
-    pVec->m_pMemory[nIdx] = nArgType;
+    pVec->m_Size = ++nSz;
+    pVec->m_Memory.m_pMemory[nIdx] = nArgType;
 }
 
 extern "C" {

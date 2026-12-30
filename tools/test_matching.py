@@ -23,11 +23,39 @@ from find_src_clones import instruction_bag
 from find_shared_blocks import coverage, shape
 from phase2_checkpoint import check_new_references
 from phase2_metrics import hint_usage
+from script_cleanup import BindingAudit, REGISTRATIONS, relocate_cleanup
 from ida_hint import validate_target
 from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_cleanup_linkage(self):
+        rel = dict(target="binding", offset=1, type=4, size=4)
+        targets = {"binding": 0x2000}
+        body = dict(bytes=b"\xe8\x08\0\0\0", relocs=[rel])
+        self.assertEqual(relocate_cleanup(body, 0x1000, targets), b"\xe8\x03\x10\0\0")
+        for relocs in ([], [rel, rel], [dict(rel, offset=2)], [dict(rel, type=5)],
+                       [dict(rel, target="other")], [dict(rel, size=2)]):
+            with self.subTest(relocs=relocs), self.assertRaises(ValueError):
+                relocate_cleanup(dict(body, relocs=relocs), 0x1000, targets)
+
+    def test_script_storage(self):
+        audit = BindingAudit.__new__(BindingAudit)
+        audit.lo, audit.hi = 0x1000, 0x1200
+        audit.owners = set(REGISTRATIONS)
+        audit.callbacks, audit.byte_count = set(), 0
+        audit.storage = [(0x1068, 4), (0x1000, 0x68)]
+        with patch("builtins.print"):
+            audit.finish()
+        for guard in (0xffc, 0x1064, 0x1069, 0x1200):
+            audit.storage = [(0x1000, 0x68), (guard, 4)]
+            with self.subTest(guard=guard), self.assertRaises(ValueError):
+                audit.finish()
+        audit.owners.clear()
+        audit.storage = []
+        with self.assertRaises(ValueError):
+            audit.finish()
+
     def test_advisory_database_target(self):
         source = self.path.with_name("input.bin")
         self.path.write_bytes(b"sample")

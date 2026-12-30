@@ -1,19 +1,19 @@
 #pragma once
 
-#include "tier0/platform.h"
+#include "tier1/utlvector.h"
 #include <stddef.h>
 
 extern "C" void Obj1E9_ClearField18(void* vector);
 
 namespace ScriptRegistration
 {
-struct ParamVec
+struct ParamVec : CUtlVector<u32>
 {
-    u32* m_pMemory;
-    s64 m_nCapacity;
-    s64 m_nCountAndGrow;
-    s32 m_nSize;
-    s32 m_nPad1c;
+    // The allocator releases its storage when the vector goes out of scope.
+    FORCEINLINE ~ParamVec()
+    {
+        m_Memory.Purge();
+    }
 
     FORCEINLINE void Clear()
     {
@@ -37,15 +37,17 @@ struct ScriptFuncBinding
     s32         m_nReturnType;     // +0x3c
     ParamVec    m_ParamVec;        // +0x40
     void*       m_pAdapter;        // +0x60
-    u8          m_pad68[0x08];     // +0x68
     ScriptFuncBinding();
-    ~ScriptFuncBinding();
+    FORCEINLINE ~ScriptFuncBinding()
+    {
+        m_ParamVec.Purge();
+    }
 };
 
 static_assert(sizeof(ParamVec) == 0x20, "Script parameter vector layout");
 static_assert(offsetof(ScriptFuncBinding, m_ParamVec) == 0x40, "Script parameters");
 static_assert(offsetof(ScriptFuncBinding, m_pAdapter) == 0x60, "Script adapter");
-static_assert(sizeof(ScriptFuncBinding) == 0x70, "Script binding layout");
+static_assert(sizeof(ScriptFuncBinding) == 0x68, "Script binding layout");
 }
 
 extern "C" s64 CSquirrelVM_RegisterFunction(void* vm, void* binding, bool isStatic);

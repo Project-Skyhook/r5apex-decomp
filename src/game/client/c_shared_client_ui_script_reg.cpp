@@ -469,7 +469,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     {
         static ScriptFuncBinding s_sh_0;
         s_sh_0.m_pszDescription = "Asks specified model to stream in (pretends it is visible for about two seconds.)";
-        s_sh_0.m_ParamVec.m_nSize = 0;
+        s_sh_0.m_ParamVec.m_Size = 0;
         s_sh_0.m_pszScriptName = "StreamModelHint";
         s_sh_0.m_pParamTypes = nullptr;
         s_sh_0.m_pszFunction = "ScriptStreamModelHint";
@@ -484,7 +484,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     }
     {
         static ScriptFuncBinding s_sh_1;
-        s_sh_1.m_ParamVec.m_nSize = 0;
+        s_sh_1.m_ParamVec.m_Size = 0;
         s_sh_1.m_pszDescription = "Returns true if specified model is streamed in.";
         s_sh_1.m_pParamTypes = nullptr;
         s_sh_1.m_pszScriptName = "StreamModelIsResident";
@@ -500,7 +500,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     }
     {
         static ScriptFuncBinding s_sh_2;
-        s_sh_2.m_ParamVec.m_nSize = 0;
+        s_sh_2.m_ParamVec.m_Size = 0;
         s_sh_2.m_pszDescription = "Spawns a client only gib. Parameters are: string modelName, Vector origin, Vector angles, Vector forceDir, Vector angularImpulse, float duration, float cullFarDist, float cullRadius";
         s_sh_2.m_pParamTypes = nullptr;
         s_sh_2.m_pszScriptName = "CreateClientsideGib";
@@ -516,7 +516,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     }
     {
         static ScriptFuncBinding s_sh_3;
-        s_sh_3.m_ParamVec.m_nSize = 0;
+        s_sh_3.m_ParamVec.m_Size = 0;
         s_sh_3.m_pszDescription = "Spawns a client only gib and corresponding body group model gibs. Parameters are: string modelName, Vector origin, Vector angles, Vector forceDir, Vector angularImpulse, float duration, float cullFarDist, float cullRadius";
         s_sh_3.m_pParamTypes = nullptr;
         s_sh_3.m_pszScriptName = "CreateClientsideGibWithBodyGroupGibs";
@@ -532,7 +532,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     }
     {
         static ScriptFuncBinding s_sh_4;
-        s_sh_4.m_ParamVec.m_nSize = 0;
+        s_sh_4.m_ParamVec.m_Size = 0;
         s_sh_4.m_pszDescription = "Spawns a client only VGui Screen.";
         s_sh_4.m_pParamTypes = nullptr;
         s_sh_4.m_pszScriptName = "CreateClientsideVGuiScreen";
@@ -548,7 +548,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     }
     {
         static ScriptFuncBinding s_sh_5;
-        s_sh_5.m_ParamVec.m_nSize = 0;
+        s_sh_5.m_ParamVec.m_Size = 0;
         s_sh_5.m_pszDescription = "Shakes the screen on the local, active client. Takes four parameters: amplitude (strength of the shake), frequency (how many oscillations over the given duration), duration (how long to shake for), and direction (the direction to shake along, pass in a zero vector to do a 'direction-less' shake instead, which uses a different (older) shaking algorithm. WARNING: Shaking with too much amplitude might push the camera out of the world!";
         s_sh_5.m_pParamTypes = nullptr;
         s_sh_5.m_pszScriptName = "ClientScreenShake";
@@ -564,7 +564,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     }
     {
         static ScriptFuncBinding s_sh_6;
-        s_sh_6.m_ParamVec.m_nSize = 0;
+        s_sh_6.m_ParamVec.m_Size = 0;
         s_sh_6.m_pszDescription = "Shakes the screen on the local, active client.";
         s_sh_6.m_pParamTypes = nullptr;
         s_sh_6.m_pszScriptName = "ClientCockpitShake";
@@ -580,7 +580,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     }
     {
         static ScriptFuncBinding s_sh_7;
-        s_sh_7.m_ParamVec.m_nSize = 0;
+        s_sh_7.m_ParamVec.m_Size = 0;
         s_sh_7.m_pszDescription = "Spawns a client-only point camera.";
         s_sh_7.m_pParamTypes = nullptr;
         s_sh_7.m_pszScriptName = "CreateClientSidePointCamera";
@@ -596,7 +596,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     }
     {
         static ScriptFuncBinding s_sh_8;
-        s_sh_8.m_ParamVec.m_nSize = 0;
+        s_sh_8.m_ParamVec.m_Size = 0;
         s_sh_8.m_pszArgTypes = "vector vecOrigin, vector vecAngles, asset model";
         s_sh_8.m_pszDescription = "Spawns a client-only prop_dynamic.";
         s_sh_8.m_pszScriptName = "CreateClientSidePropDynamic";
@@ -614,7 +614,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         static ScriptFuncBinding s_sh_9;
         s_sh_9.m_pszDescription = "Spawns a client-only prop_dynamic.";
         s_sh_9.m_pszArgTypes = "entity, asset modelName";
-        s_sh_9.m_ParamVec.m_nSize = 0;
+        s_sh_9.m_ParamVec.m_Size = 0;
         s_sh_9.m_pszScriptName = "CreateClientSidePropDynamicClone";
         s_sh_9.m_pParamTypes = nullptr;
         s_sh_9.m_pszFunction = "ScriptCreateClientSidePropDynamicClone";
@@ -628,7 +628,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     }
     {
         static ScriptFuncBinding s_sh_10;
-        s_sh_10.m_ParamVec.m_nSize = 0;
+        s_sh_10.m_ParamVec.m_Size = 0;
         s_sh_10.m_pszDescription = "Spawns a client-only light_dynamic.";
         s_sh_10.m_pParamTypes = nullptr;
         s_sh_10.m_pszScriptName = "CreateClientSideDynamicLight";
@@ -644,7 +644,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     }
     {
         static ScriptFuncBinding s_sh_11;
-        s_sh_11.m_ParamVec.m_nSize = 0;
+        s_sh_11.m_ParamVec.m_Size = 0;
         s_sh_11.m_pszDescription = "Spawns a client-only ambient_generic.";
         s_sh_11.m_pParamTypes = nullptr;
         s_sh_11.m_pszArgTypes = "vector vecOrigin, string soundName, float radius";
@@ -660,7 +660,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     }
     {
         static ScriptFuncBinding s_sh_12;
-        s_sh_12.m_ParamVec.m_nSize = 0;
+        s_sh_12.m_ParamVec.m_Size = 0;
         s_sh_12.m_pszDescription = "Force entity to be drawn even while parented to an invisible entity (such as the first person player)";
         s_sh_12.m_pParamTypes = nullptr;
         s_sh_12.m_pszScriptName = "SetForceDrawWhileParented";
@@ -676,7 +676,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     }
     {
         static ScriptFuncBinding s_sh_13;
-        s_sh_13.m_ParamVec.m_nSize = 0;
+        s_sh_13.m_ParamVec.m_Size = 0;
         s_sh_13.m_pszDescription = "entity baseEnt, bool val";
         s_sh_13.m_pParamTypes = nullptr;
         s_sh_13.m_pszScriptName = "SetAnimateInStaticShadow";
@@ -692,7 +692,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     }
     {
         static ScriptFuncBinding s_sh_14;
-        s_sh_14.m_ParamVec.m_nSize = 0;
+        s_sh_14.m_ParamVec.m_Size = 0;
         s_sh_14.m_pszScriptName = "SetAnnouncementIsActive";
         s_sh_14.m_pszDescription = "Updates RUI sys.game.announcement* vars.";
         s_sh_14.m_pszFunction = "Script_SetAnnouncementIsActive";
@@ -710,7 +710,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         static ScriptFuncBinding s_sh_15;
         s_sh_15.m_pszDescription = "Updates RUI sys.game.announcement* vars.";
         s_sh_15.m_pszScriptName = "ClearAnnouncementIsActive";
-        s_sh_15.m_ParamVec.m_nSize = 0;
+        s_sh_15.m_ParamVec.m_Size = 0;
         s_sh_15.m_pszFunction = "Script_ClearAnnouncementIsActive";
         s_sh_15.m_pParamTypes = nullptr;
         s_sh_15.m_pAdapter = (void*)&ScriptAdapter_1407b1b30;
@@ -724,7 +724,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
     }
     {
         static ScriptFuncBinding s_sh_16;
-        s_sh_16.m_ParamVec.m_nSize = 0;
+        s_sh_16.m_ParamVec.m_Size = 0;
         s_sh_16.m_pszDescription = "Flashes the game window on the taskbar if it isn't focused.";
         s_sh_16.m_pParamTypes = nullptr;
         s_sh_16.m_pszScriptName = "FlashGameWindow";
@@ -742,7 +742,7 @@ extern "C" void Client_RegisterSharedClientAndUIScriptFunctions()
         static ScriptFuncBinding s_sh_17;
         s_sh_17.m_pszDescription = "";
         s_sh_17.m_pszArgTypes = "float colorR, float colorG, float colorB, float holdTime, float fadeTime";
-        s_sh_17.m_ParamVec.m_nSize = 0;
+        s_sh_17.m_ParamVec.m_Size = 0;
         s_sh_17.m_pszScriptName = "ScreenFlash";
         s_sh_17.m_pParamTypes = nullptr;
         s_sh_17.m_pszFunction = "Script_ScreenFlash";

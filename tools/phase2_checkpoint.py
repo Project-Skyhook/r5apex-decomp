@@ -42,6 +42,22 @@ def check_new_references(added, owners):
     print(f"New functions with COFF reference checks: {len(addresses)} of {len(added)}")
 
 
+def sdk_delta(before, after, owners):
+    previous = before.get("verified_sdk", {})
+    current = after.get("verified_sdk", {})
+    if not previous.items() <= current.items():
+        raise ValueError("Previously verified SDK functions changed size or disappeared")
+    base = int(after["meta"]["image_base"], 16)
+    rows = {hex(base + r[0]): r for r in after["functions"]}
+    if any(va not in rows or rows[va][3] != 4 or rows[va][1] != size
+           for va, size in current.items()):
+        raise ValueError("SDK matches disagree with the function catalog")
+    game = {int(va, 16) for va, row in rows.items() if row[3] in (1, 2)}
+    if game | {int(va, 16) for va in current} != set(owners):
+        raise ValueError("Dashboard and verified source coverage differ")
+    return current.keys() - previous.keys()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--export-drafts", action="store_true",
@@ -86,7 +102,10 @@ def main():
         raise ValueError("Coverage of the full verification and relocation audit differs")
     after = json.loads(Path(PROGRESS).read_text())
     added, size, recovered, expanded = source_delta(head, before, after)
-    check_new_references(added | expanded, owners)
+    sdk = sdk_delta(before, after, owners)
+    check_new_references(added | expanded | sdk, owners)
+    if sdk:
+        print(f"Verified {len(sdk)} new SDK functions outside game coverage")
     if expanded:
         print(f"Reverified extended functions: {sorted(expanded)}")
     count = len(added)

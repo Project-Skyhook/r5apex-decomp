@@ -1,6 +1,7 @@
 // VPhysics, IVP, QHull set/poly/mem, CPhysicsSurfaceProps, and CVPhysicsPackedParser operations
 
 #include "tier0/platform.h"
+#include "tier0/print_stream.h"
 #include <float.h>
 
 // ---------------------------------------------------------------------------
@@ -404,7 +405,6 @@ extern "C" {
     void QHull_PrintFunc(const char* fmt, ...);
     void __declspec(noreturn) qh_errexit_nr(s32 exitcode, void* facet, void* ridge);
     void qh_errexit(s32 exitcode, void* facet, void* ridge);
-    void qh_fprintf(void* fp, const char* fmt, ...);
     void qh_setprint(void* fp, const char* string, qh_setT* set);
     void qh_setlarger(qh_setT** setp);
     qh_setT* qh_setnew(s32 size);
@@ -596,7 +596,7 @@ extern "C" DECOMP_NOINLINE void qh_removevertex_impl(qh_vertexT* vertex)
     qh_num_vertices--;
     if (qh_IStracing >= 4)
     {
-        qh_fprintf(qh_fout, "qh_removevertex: remove v%d from vertex_list\n", vertex->id_flags & 0xFFFFFFu);
+        PrintStream_1401DBCB0(qh_fout, "qh_removevertex: remove v%d from vertex_list\n", vertex->id_flags & 0xFFFFFFu);
     }
 }
 
@@ -616,7 +616,7 @@ extern "C" DECOMP_NOINLINE void qh_appendvertex_impl(qh_vertexT* vertex)
     qh_num_vertices++;
     if (qh_IStracing >= 4)
     {
-        qh_fprintf(qh_fout, "qh_appendvertex: append v%d to vertex_list\n", vertex->id_flags & 0xFFFFFFu);
+        PrintStream_1401DBCB0(qh_fout, "qh_appendvertex: append v%d to vertex_list\n", vertex->id_flags & 0xFFFFFFu);
     }
 }
 
@@ -636,7 +636,7 @@ extern "C" DECOMP_NOINLINE void qh_appendfacet(qh_facetT* facet)
     qh_num_facets++;
     if (qh_IStracing >= 4)
     {
-        qh_fprintf(qh_fout, "qh_appendfacet: append f%d to facet_list\n", facet->id);
+        PrintStream_1401DBCB0(qh_fout, "qh_appendfacet: append f%d to facet_list\n", facet->id);
     }
 }
 
@@ -661,7 +661,7 @@ extern "C" DECOMP_NOINLINE void qh_removefacet_impl(qh_facetT* facet)
     qh_num_facets--;
     if (qh_IStracing >= 4)
     {
-        qh_fprintf(qh_fout, "qh_removefacet: remove f%d from facet_list\n", facet->id);
+        PrintStream_1401DBCB0(qh_fout, "qh_removefacet: remove f%d from facet_list\n", facet->id);
     }
 }
 
@@ -688,7 +688,7 @@ extern "C" DECOMP_NOINLINE void qh_prependfacet_impl(qh_facetT* facet, qh_facetT
     qh_facetT* list = *facetlist;
     if (qh_IStracing >= 4)
     {
-        qh_fprintf(qh_fout, "qh_prependfacet: prepend f%d before f%d\n", facet->id, list->id);
+        PrintStream_1401DBCB0(qh_fout, "qh_prependfacet: prepend f%d before f%d\n", facet->id, list->id);
     }
     qh_facetT* prev = list->previous;
     facet->previous = prev;
@@ -727,7 +727,7 @@ extern "C" DECOMP_NOINLINE void qh_clearcenters(s32 type)
     }
     if (qh_IStracing >= 2)
     {
-        qh_fprintf(qh_fout, "qh_clearcenters: switched to center type %d\n", type);
+        PrintStream_1401DBCB0(qh_fout, "qh_clearcenters: switched to center type %d\n", type);
     }
 }
 
@@ -738,17 +738,17 @@ extern "C" DECOMP_NOINLINE void qh_printpoint_facets(void* fp, qh_vertexT* v1, q
         return;
     s32 id2 = qh_pointid(v2->point);
     s32 id1 = qh_pointid(v1->point);
-    qh_fprintf(fp, "%d %d %d", qh_setsize(facets) + 2, id1, id2);
+    PrintStream_1401DBCB0(fp, "%d %d %d", qh_setsize(facets) + 2, id1, id2);
     if (facets)
     {
         void** fp_iter = facets->e;
         qh_facetT* f;
         while ((f = static_cast<qh_facetT*>(*fp_iter++)) != nullptr)
         {
-            qh_fprintf(fp, " %d", f->visitid);
+            PrintStream_1401DBCB0(fp, " %d", f->visitid);
         }
     }
-    qh_fprintf(fp, "\n");
+    PrintStream_1401DBCB0(fp, "\n");
 }
 
 // @decomp va=0x1405841b0 symbol=qh_setnew_impl status=cleaned name=qh_setnew subsys=physics
@@ -797,17 +797,17 @@ extern "C" DECOMP_NOINLINE void qh_printpointvect(void* fp, const char* string, 
         qh_fputs(string, fp);
         if (id != -1)
         {
-            qh_fprintf(fp, " p%d: ", id);
+            PrintStream_1401DBCB0(fp, " p%d: ", id);
         }
     }
     for (s32 k = dim; k--; )
     {
         f64 val = *point++;
         if (string)
-            qh_fprintf(fp, " %8.4g", val);
+            PrintStream_1401DBCB0(fp, " %8.4g", val);
         else
-            qh_fprintf(fp, "%6.16g ", val);
+            PrintStream_1401DBCB0(fp, "%6.16g ", val);
     }
-    qh_fprintf(fp, "\n");
+    PrintStream_1401DBCB0(fp, "\n");
 }
 

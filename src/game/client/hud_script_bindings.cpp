@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/script_cast.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 
@@ -151,7 +152,6 @@ extern u64 g_uRemoteRegLevelSlot;
 extern int g_nHudVisGroupCount;
 extern bool g_bHudVisGroupVisible[];
 
-CHudElemBind* SQBind_CastHudElem(void* pCtx, void* pObj, void* pTypeTag);
 void sq_pushstring_bind(SQVMBind_t* sqvm, const char* pszStr, int nLen);
 void sq_pushhudobj_bind(SQVMBind_t* sqvm, void* pObj);
 
@@ -239,7 +239,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b6e70(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             Bind_PanelClearRui(pElem->m_pPanel);
@@ -256,7 +256,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b6ef0(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             Bind_PanelSetRuiA(pElem->m_pPanel, 1, true);
@@ -274,7 +274,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b7380(SQVMBind_t* sqvm)
     const char* pszRes;
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             pszRes = Bind_GetTextEntryStr(pElem);
@@ -294,7 +294,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b7420(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             pElem->m_pPanel->m_nPanelFlags &= 0xEF;
@@ -311,7 +311,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b74a0(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             pElem->m_pPanel->m_nPanelFlags |= 0x10;
@@ -329,7 +329,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b7590(SQVMBind_t* sqvm)
     bool bRes;
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             bRes = pElem->m_pPanel->HasFocus();
@@ -350,7 +350,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b76c0(SQVMBind_t* sqvm)
     bool bRes;
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             bRes = pElem->m_pPanel->IsEnabled();
@@ -370,7 +370,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b7890(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             Bind_Impl_986c40(pElem);
@@ -398,7 +398,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b94f0(SQVMBind_t* sqvm)
     const char* pszRes;
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             pszRes = Bind_Impl_984ad0(pElem);
@@ -419,7 +419,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b9590(SQVMBind_t* sqvm)
     void* pRes;
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             pRes = Bind_Impl_984a20(pElem);
@@ -440,7 +440,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b9930(SQVMBind_t* sqvm)
     bool bRes;
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             bRes = Bind_Impl_9844f0(pElem);
@@ -461,7 +461,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b99c0(SQVMBind_t* sqvm)
     bool bRes;
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             bRes = Bind_Impl_984580(pElem);
@@ -491,7 +491,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b9ac0(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             Bind_Impl_981760(pElem);
@@ -508,7 +508,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9b9b40(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             Bind_Impl_9816a0(pElem);
@@ -525,7 +525,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9ba030(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             pElem->m_nElementFlags &= ~1u;
@@ -544,7 +544,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bbf80(SQVMBind_t* sqvm)
     bool bRes;
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             bRes = pElem->m_pPanel->IsImagePanel();
@@ -565,7 +565,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bc020(SQVMBind_t* sqvm)
     bool bRes;
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             bRes = pElem->m_pPanel->IsLabel();
@@ -585,7 +585,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bc1e0(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             pElem->m_pPanel->m_flAlpha = 255.0f;
@@ -603,7 +603,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bd900(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             if (!pElem->m_pAutoText)
@@ -627,7 +627,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bd990(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             if (!pElem->m_pAutoText)
@@ -662,7 +662,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9bde70(SQVMBind_t* sqvm)
     const char* pszRes;
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             pszRes = pElem->m_pPanel->GetName();
@@ -683,7 +683,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9be100(SQVMBind_t* sqvm)
     bool bRes;
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             bRes = pElem->m_pPanel->IsMouseInputEnabled();
@@ -704,7 +704,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9be1a0(SQVMBind_t* sqvm)
     bool bRes;
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             bRes = pElem->m_pPanel->IsVisible();
@@ -724,7 +724,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9be240(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             Bind_Impl_97ddc0(pElem);
@@ -741,7 +741,7 @@ extern "C" DECOMP_NOINLINE int SQ_HudNative_9be420(SQVMBind_t* sqvm)
     SQObjBind_t obj = sqvm->m_pStackBase[1];
     if (obj.m_nType != 0x1000001u)
     {
-        CHudElemBind* pElem = SQBind_CastHudElem(sqvm, &obj, g_HudBindTypeTag);
+        CHudElemBind* pElem = ScriptNative::Cast<CHudElemBind>(sqvm, &obj, g_HudBindTypeTag);
         if (pElem)
         {
             Bind_DestroyHudElem(pElem->m_pHud, pElem);

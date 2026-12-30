@@ -2878,6 +2878,17 @@ extern "C" void Update_140505C90(Node*);
 extern "C" void Reveal_140506180(Node*, Node*);
 }
 
+// @decomp va=0x1405067d0 symbol=TreeNode_RevealParent status=cleaned subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void TreeNode_RevealParent(Node* node, bool navigate)
+{
+    auto parent = node->tree->Lookup(node->parent);
+    if (!parent)
+        return;
+    Reveal_140506180(node->Parent(), node);
+    if (navigate)
+        node->methods->Navigate(node, parent);
+}
+
 // @decomp va=0x140506610 symbol=Tree_Parent_140506610 status=cleaned name=vgui::TreeNode::SelectParent subsys=vgui_and_input
 extern "C" void Tree_Parent_140506610(Node* node, bool navigate)
 {

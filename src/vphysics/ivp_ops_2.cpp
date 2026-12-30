@@ -1,6 +1,7 @@
 // Physics, collision, qhull, VTF, cvar, and surface operations.
 
 #include "tier0/platform.h"
+#include "tier0/print_stream.h"
 #include <string.h>
 #include <stdarg.h>
 #include <intrin.h>
@@ -3005,7 +3006,6 @@ u16 B7_MapFind549e60(void* pMap, void* pKey);
 bool B7_UtlBufCheckGet(void* pBuf, s64 nBytes);
 void B7_UtlBufClear(void* pBuf);
 extern bool (*g_pfnB7ReadFile)(void*, void*, u32, u32*, void*);
-s32 B7_QhullFprintf(void* pFile, const char* pFmt, ...);
 void B7_IVPRehash58a470(B7_IVPVHash* pThis, s32 nNewSize);
 extern s32 g_nB7QhullStat1;
 extern s32 g_nB7QhullStat2;
@@ -3089,19 +3089,19 @@ extern "C" DECOMP_NOINLINE void QHull_SetPrint(void* pFile, const char* pszMsg, 
         return;
     if (!pSet)
     {
-        B7_QhullFprintf(pFile, "%s set is null\n", pszMsg);
+        PrintStream_1401DBCB0(pFile, "%s set is null\n", pszMsg);
         return;
     }
     s32 nMax = pSet->m_nMaxSize;
     s32 nLast = *(s32*)&pSet->m_pElems[nMax];
     s32 nSize = nLast ? (nLast - 1) : nMax;
-    B7_QhullFprintf(pFile, "%s set=%p maxsize=%d size=%d elems=", pszMsg, pSet, nMax, nSize);
+    PrintStream_1401DBCB0(pFile, "%s set=%p maxsize=%d size=%d elems=", pszMsg, pSet, nMax, nSize);
     s32 nLim = pSet->m_nMaxSize;
     if (nSize > nLim)
         nSize = nLim + 1;
     for (s32 i = 0; i < nSize; ++i)
-        B7_QhullFprintf(pFile, " %p", pSet->m_pElems[i]);
-    B7_QhullFprintf(pFile, "\n");
+        PrintStream_1401DBCB0(pFile, " %p", pSet->m_pElems[i]);
+    PrintStream_1401DBCB0(pFile, "\n");
 }
 
 
@@ -3267,7 +3267,7 @@ extern "C" DECOMP_NOINLINE void* Phys2_QhullFacetCenter(B7_QhullFacet* pFacet)
     if (g_nB7QhullTrace >= 4)
     {
         s32 nVerts = B7_QhullSetSize(pFacet->m_pVerts40);
-        B7_QhullFprintf(g_pB7QhullLog, "qh_getcentrum: for f%d, %d vertices dist= %2.2g\n", pFacet->m_nId6C, nVerts, flD);
+        PrintStream_1401DBCB0(g_pB7QhullLog, "qh_getcentrum: for f%d, %d vertices dist= %2.2g\n", pFacet->m_nId6C, nVerts, flD);
     }
     return pRes;
 }

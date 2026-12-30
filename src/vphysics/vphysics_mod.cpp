@@ -2,6 +2,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "tier0/platform.h"
+#include "tier0/print_stream.h"
 #include <emmintrin.h>
 #include <algorithm>
 
@@ -333,7 +334,6 @@ struct Merge
     Facet* second;
     int type;
 };
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void* qh_ferr;
 extern "C" int qh_IStracing, qh_hull_dim, qh_num_facets;
 extern "C" int qh_vertexneighbors_14D411164, qh_exact_14D410B78, qh_independent_14D410B7C;
@@ -360,7 +360,7 @@ extern "C" DECOMP_NOINLINE void qh_all_merges(int reduce, int test)
 {
     int coplanar = 0, concave = 0, degenerate = 0, recent = 0;
     if (qh_IStracing >= 2)
-        qh_fprintf(qh_ferr, "qh_all_merges: starting to merge facets beginning from f%d\n",
+        PrintStream_1401DBCB0(qh_ferr, "qh_all_merges: starting to merge facets beginning from f%d\n",
                    qh_newfacet_14D4114E0 ? qh_newfacet_14D4114E0->id : -1);
 restart:
     int merged = 0;
@@ -427,7 +427,7 @@ restart:
         qh_pause_14D410C80 = qh_saved_14D411658;
     }
     if (qh_IStracing >= 1)
-        qh_fprintf(qh_ferr, "qh_all_merges: merged %d coplanar facets %d concave facets and %d degen or redundant facets.\n",
+        PrintStream_1401DBCB0(qh_ferr, "qh_all_merges: merged %d coplanar facets %d concave facets and %d degen or redundant facets.\n",
                    coplanar, concave, degenerate);
     if (qh_IStracing >= 4 && qh_num_facets < 50)
         PrintHull_140583670();
@@ -685,7 +685,6 @@ struct Ridge
     Facet* bottom;
     unsigned flags;
 };
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" int qh_IStracing;
 extern "C" void* qh_ferr;
 extern "C" unsigned qh_visit_id;
@@ -739,7 +738,7 @@ extern "C" DECOMP_NOINLINE void qh_attachnewfacets()
 {
     qh_post_14D411588 = 1;
     if (qh_IStracing >= 3)
-        qh_fprintf(qh_ferr, "qh_attachnewfacets: delete interior ridges\n");
+        PrintStream_1401DBCB0(qh_ferr, "qh_attachnewfacets: delete interior ridges\n");
     ++qh_visit_id;
     for (Facet* f = qh_visible_14D4114E8; f && (f->flags & 0x400); f = f->next)
     {
@@ -764,7 +763,7 @@ extern "C" DECOMP_NOINLINE void qh_attachnewfacets()
         f->neighbors->entries[0] = nullptr;
     }
     if (qh_IStracing >= 1)
-        qh_fprintf(qh_ferr, "qh_attachnewfacets: attach horizon facets to new facets\n");
+        PrintStream_1401DBCB0(qh_ferr, "qh_attachnewfacets: attach horizon facets to new facets\n");
     for (Facet* f = qh_newfacet_14D4114E0; f && f->next; f = f->next)
     {
         Facet* h = static_cast<Facet*>(f->neighbors->entries[0]);
@@ -857,7 +856,6 @@ struct Vertex
     unsigned flags;
 };
 
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" void QHullError_140588280(int, void*, void*);
 extern "C" Set* FacetVertices_140568ED0(Facet*, Set*, int);
@@ -929,7 +927,7 @@ extern "C" DECOMP_NOINLINE void PrintBoundaryVertices_14056CA00(void* fp, Facet*
                 v->flags &= ~0x1000000;
         }
     }
-    qh_fprintf(fp, "%d\n", count);
+    PrintStream_1401DBCB0(fp, "%d\n", count);
     if (vertices)
     {
         void** it = vertices->entries;
@@ -937,7 +935,7 @@ extern "C" DECOMP_NOINLINE void PrintBoundaryVertices_14056CA00(void* fp, Facet*
         {
             ++it;
             if (v->flags & 0x1000000)
-                qh_fprintf(fp, "%d\n", PointId_14057D980(v->point));
+                PrintStream_1401DBCB0(fp, "%d\n", PointId_14057D980(v->point));
         }
         FreeTemp(vertices);
     }
@@ -1076,7 +1074,6 @@ struct Facet
     unsigned flags;
 };
 
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" int qh_center_type, qh_hull_dim, qh_ATinfinity, qh_DELAUNAY;
 extern "C" double* FacetCenter_14055ED80(void*);
 extern "C" double* Centrum_14055CA80(Facet*);
@@ -1088,7 +1085,7 @@ extern "C" DECOMP_NOINLINE void PrintCenter_14056BA40(void* fp, int format, cons
     if (!fp || (qh_center_type != 1 && qh_center_type != 2))
         return;
     if (prefix)
-        qh_fprintf(fp, prefix, facet->id);
+        PrintStream_1401DBCB0(fp, prefix, facet->id);
     int dim;
     if (qh_center_type == 1)
     {
@@ -1096,14 +1093,14 @@ extern "C" DECOMP_NOINLINE void PrintCenter_14056BA40(void* fp, int format, cons
         if (facet->normal && (facet->flags & 0x10000) && qh_ATinfinity)
         {
             for (int i = 0; i < dim; ++i)
-                qh_fprintf(fp, "%6.16g ", -10.101);
+                PrintStream_1401DBCB0(fp, "%6.16g ", -10.101);
         }
         else
         {
             if (!facet->center)
                 facet->center = FacetCenter_14055ED80(facet->vertices);
             for (int i = 0; i < dim; ++i)
-                qh_fprintf(fp, "%6.16g ", facet->center[i]);
+                PrintStream_1401DBCB0(fp, "%6.16g ", facet->center[i]);
         }
     }
     else
@@ -1114,12 +1111,12 @@ extern "C" DECOMP_NOINLINE void PrintCenter_14056BA40(void* fp, int format, cons
         if (!facet->center)
             facet->center = Centrum_14055CA80(facet);
         for (int i = 0; i < dim; ++i)
-            qh_fprintf(fp, "%6.16g ", facet->center[i]);
+            PrintStream_1401DBCB0(fp, "%6.16g ", facet->center[i]);
     }
     if (format == 7 && dim == 2)
-        qh_fprintf(fp, " 0\n");
+        PrintStream_1401DBCB0(fp, " 0\n");
     else
-        qh_fprintf(fp, "\n");
+        PrintStream_1401DBCB0(fp, "\n");
 }
 } // namespace src_m8
 
@@ -1234,7 +1231,6 @@ struct Vertex
     unsigned visit;
     unsigned flags;
 };
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" void QHullError_140588280(int, void*, void*);
 extern "C" int PointId_14057D980(void*);
@@ -1336,7 +1332,7 @@ __forceinline Set* BaseVertices(Facet* cycle)
             break;
     }
     if (qh_IStracing >= 4)
-        qh_fprintf(qh_ferr, "qh_basevertices: found %d vertices\n", SetSize_1405845C0(vertices));
+        PrintStream_1401DBCB0(qh_ferr, "qh_basevertices: found %d vertices\n", SetSize_1405845C0(vertices));
     return vertices;
 }
 }
@@ -1345,7 +1341,7 @@ __forceinline Set* BaseVertices(Facet* cycle)
 extern "C" DECOMP_NOINLINE void qh_mergecycle_vneighbors(Facet* cycle, Facet* merged)
 {
     if (qh_IStracing >= 4)
-        qh_fprintf(qh_ferr, "qh_mergecycle_vneighbors: update vertex neighbors for newfacet\n");
+        PrintStream_1401DBCB0(qh_ferr, "qh_mergecycle_vneighbors: update vertex neighbors for newfacet\n");
     unsigned visit = qh_visit_id - 1;
     merged->visit = visit;
     Set* vertices = BaseVertices(cycle);
@@ -1373,7 +1369,7 @@ extern "C" DECOMP_NOINLINE void qh_mergecycle_vneighbors(Facet* cycle, Facet* me
             {
                 ++qh_deleted_14D411840;
                 if (qh_IStracing >= 2)
-                    qh_fprintf(qh_ferr, "qh_mergecycle_vneighbors: deleted v%d when merging cycle f%d into f%d\n",
+                    PrintStream_1401DBCB0(qh_ferr, "qh_mergecycle_vneighbors: deleted v%d when merging cycle f%d into f%d\n",
                                v->flags & 0xffffff, cycle->id, merged->id);
                 RemoveSorted(merged->vertices, v);
                 v->flags |= 0x8000000;
@@ -1383,7 +1379,7 @@ extern "C" DECOMP_NOINLINE void qh_mergecycle_vneighbors(Facet* cycle, Facet* me
         FreeTemp(vertices);
     }
     if (qh_IStracing >= 3)
-        qh_fprintf(qh_ferr, "qh_mergecycle_vneighbors: merged vertices from cycle f%d into f%d\n", cycle->id, merged->id);
+        PrintStream_1401DBCB0(qh_ferr, "qh_mergecycle_vneighbors: merged vertices from cycle f%d into f%d\n", cycle->id, merged->id);
 }
 } // namespace src_m10
 
@@ -1438,7 +1434,6 @@ struct Ridge
     Facet* bottom;
     unsigned flags;
 };
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" int qh_IStracing;
 extern "C" void* qh_ferr;
 extern "C" unsigned qh_visit_id;
@@ -1498,7 +1493,7 @@ extern "C" DECOMP_NOINLINE void CycleNeighbors_140576E10(Facet* cycle, Facet* ho
     }
     horizon->visit = ++qh_visit_id;
     if (qh_IStracing >= 4)
-        qh_fprintf(qh_ferr, "qh_mergecycle_neighbors: delete shared neighbors from newfacet\n");
+        PrintStream_1401DBCB0(qh_ferr, "qh_mergecycle_neighbors: delete shared neighbors from newfacet\n");
     if (horizon->neighbors)
     {
         void** it = horizon->neighbors->entries;
@@ -1516,7 +1511,7 @@ extern "C" DECOMP_NOINLINE void CycleNeighbors_140576E10(Facet* cycle, Facet* ho
     }
     Compact_140583D10(horizon->neighbors);
     if (qh_IStracing >= 4)
-        qh_fprintf(qh_ferr, "qh_mergecycle_neighbors: update neighbors\n");
+        PrintStream_1401DBCB0(qh_ferr, "qh_mergecycle_neighbors: update neighbors\n");
     for (Facet* f = cycle->cycle; f; f = f->cycle)
     {
         if (f->neighbors)
@@ -1577,7 +1572,7 @@ extern "C" DECOMP_NOINLINE void CycleNeighbors_140576E10(Facet* cycle, Facet* ho
             break;
     }
     if (qh_IStracing >= 2)
-        qh_fprintf(qh_ferr, "qh_mergecycle_neighbors: deleted %d neighbors and added %d\n", deleted, added);
+        PrintStream_1401DBCB0(qh_ferr, "qh_mergecycle_neighbors: deleted %d neighbors and added %d\n", deleted, added);
 }
 } // namespace src_m11
 
@@ -1640,7 +1635,6 @@ struct Ridge
     Facet* bottom;
     unsigned flags;
 };
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" int qh_IStracing;
 extern "C" void* qh_ferr;
 extern "C" unsigned qh_vertex_visit_14D4115CC;
@@ -1719,7 +1713,7 @@ __forceinline bool Contains(Facet* outer, Facet* inner)
 extern "C" DECOMP_NOINLINE void qh_degen_redundant_facet(Facet* f)
 {
     if (qh_IStracing >= 4)
-        qh_fprintf(qh_ferr, "qh_degen_redundant_facet: test facet f%d for degen/redundant\n", f->id);
+        PrintStream_1401DBCB0(qh_ferr, "qh_degen_redundant_facet: test facet f%d for degen/redundant\n", f->id);
     if (f->neighbors)
     {
         void** it = f->neighbors->entries;
@@ -1735,7 +1729,7 @@ extern "C" DECOMP_NOINLINE void qh_degen_redundant_facet(Facet* f)
                     Append(qh_degen_14D4115E0, m);
                 }
                 if (qh_IStracing >= 2)
-                    qh_fprintf(qh_ferr, "qh_degen_redundant_facet: f%d is contained in f%d.  merge\n", f->id, reinterpret_cast<Facet*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<__int64>(n))))->id);
+                    PrintStream_1401DBCB0(qh_ferr, "qh_degen_redundant_facet: f%d is contained in f%d.  merge\n", f->id, reinterpret_cast<Facet*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<__int64>(n))))->id);
                 return;
             }
         }
@@ -1753,7 +1747,7 @@ extern "C" DECOMP_NOINLINE void qh_degen_redundant_facet(Facet* f)
                 Append_140583BA0(&qh_degen_14D4115E0, m);
         }
         if (qh_IStracing >= 2)
-            qh_fprintf(qh_ferr, "qh_degen_redundant_neighbors: f%d is degenerate.\n", f->id);
+            PrintStream_1401DBCB0(qh_ferr, "qh_degen_redundant_neighbors: f%d is degenerate.\n", f->id);
     }
 }
 } // namespace src_m12
@@ -1786,7 +1780,6 @@ struct Vertex
     unsigned flags;
 };
 
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" __declspec(noreturn) void QHullError_140588280(int, void*, void*);
 extern "C" int SetSize_1405845C0(Set*);
@@ -1814,7 +1807,7 @@ extern "C" DECOMP_NOINLINE void qh_deletevisible()
     int count = 0;
     int vertices = SetSize_1405845C0(qh_del_vertices);
     if (qh_IStracing >= 1)
-        qh_fprintf(qh_ferr, "qh_deletevisible: delete %d visible facets and %d vertices\n", qh_num_visible, vertices);
+        PrintStream_1401DBCB0(qh_ferr, "qh_deletevisible: delete %d visible facets and %d vertices\n", qh_num_visible, vertices);
     Facet* facet = qh_visible_list;
     while (facet && (facet->flags & 0x400))
     {
@@ -1859,7 +1852,7 @@ extern "C" DECOMP_NOINLINE void qh_deletevisible()
             }
             --qh_num_vertices;
             if (qh_IStracing >= 4)
-                qh_fprintf(qh_ferr, "qh_removevertex: remove v%d from vertex_list\n", v->flags & 0xffffff);
+                PrintStream_1401DBCB0(qh_ferr, "qh_removevertex: remove v%d from vertex_list\n", v->flags & 0xffffff);
             if (v->neighbors)
             {
                 int bytes = v->neighbors->capacity * 8 + 16;
@@ -2024,7 +2017,6 @@ struct Ridge
     Facet* bottom;
     unsigned flags;
 };
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" int qh_IStracing;
 extern "C" void* qh_ferr;
 extern "C" unsigned qh_visit_id;
@@ -2114,7 +2106,7 @@ __forceinline void TestFacet(Facet* f)
                 Append_140583BA0(&qh_degen_14D4115E0, m);
         }
         if (qh_IStracing >= 2)
-            qh_fprintf(qh_ferr, "qh_maydropneighbors: f%d is degenerate.\n", f->id);
+            PrintStream_1401DBCB0(qh_ferr, "qh_maydropneighbors: f%d is degenerate.\n", f->id);
     }
 }
 }
@@ -2124,7 +2116,7 @@ extern "C" DECOMP_NOINLINE void qh_maydropneighbor(Facet* f)
 {
     ++qh_visit_id;
     if (qh_IStracing >= 4)
-        qh_fprintf(qh_ferr, "qh_maydropneighbor: test f%d for no ridges to a neighbor\n", f->id);
+        PrintStream_1401DBCB0(qh_ferr, "qh_maydropneighbor: test f%d for no ridges to a neighbor\n", f->id);
     if (f->ridges)
     {
         void** it = f->ridges->entries;
@@ -2144,7 +2136,7 @@ extern "C" DECOMP_NOINLINE void qh_maydropneighbor(Facet* f)
             if (n->visit != qh_visit_id)
             {
                 if (qh_IStracing)
-                    qh_fprintf(qh_ferr, "qh_maydropneighbor: facets f%d and f%d are no longer neighbors during p%d\n",
+                    PrintStream_1401DBCB0(qh_ferr, "qh_maydropneighbor: facets f%d and f%d are no longer neighbors during p%d\n",
                                f->id, n->id, qh_furthest_14D411554);
                 ++qh_removed_14D411930;
                 Remove(f->neighbors, n);
@@ -2201,7 +2193,6 @@ __forceinline void Append(Set*& result, void* vertex)
 }
 
 
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" int qh_IStracing;
 extern "C" void* qh_ferr;
 extern "C" int qhmem_cntquick;
@@ -2257,7 +2248,7 @@ extern "C" DECOMP_NOINLINE void qh_mark_dupridges(Facet* list)
 {
     int count = 0;
     if (qh_IStracing >= 4)
-        qh_fprintf(qh_ferr, "qh_mark_dupridges: identify duplicate ridges\n");
+        PrintStream_1401DBCB0(qh_ferr, "qh_mark_dupridges: identify duplicate ridges\n");
     if (!list)
         return;
     for (Facet* f = list; f && f->next; f = f->next)
@@ -2299,7 +2290,7 @@ extern "C" DECOMP_NOINLINE void qh_mark_dupridges(Facet* list)
         }
     }
     if (qh_IStracing >= 1)
-        qh_fprintf(qh_ferr, "qh_mark_dupridges: found %d duplicated ridges\n", count);
+        PrintStream_1401DBCB0(qh_ferr, "qh_mark_dupridges: found %d duplicated ridges\n", count);
 }
 } // namespace src_m16
 
@@ -2336,7 +2327,6 @@ struct Vertex
     unsigned visit;
     unsigned flags;
 };
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" void QHullError_140588280(int, void*, void*);
 extern "C" int PointId_14057D980(void*);
@@ -2491,7 +2481,7 @@ extern "C" DECOMP_NOINLINE int qh_eachvoronoi(void* fp, Callback output, Vertex*
                 }
                 ++count;
                 if (qh_IStracing >= 4)
-                    qh_fprintf(qh_ferr, "qh_eachvoronoi: Voronoi ridge of %d vertices between sites %d and %d\n",
+                    PrintStream_1401DBCB0(qh_ferr, "qh_eachvoronoi: Voronoi ridge of %d vertices between sites %d and %d\n",
                                total, PointId_14057D980(site->point), PointId_14057D980(v->point));
                 if (output)
                 {
@@ -2529,7 +2519,6 @@ extern "C" int qh_visit_id, qh_numridges, qh_printed_ridges, qh_CDDoutput;
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" void PrintRidges_14056C250(void*, Facet*, int*, int, int);
 extern "C" void QHullError_140588280(int, Facet*, Facet*);
-extern "C" int qh_fprintf(void*, const char*, ...);
 
 static FORCEINLINE int PrintRidgeList(void* fp, Facet* first, FacetSet* set, int all)
 {
@@ -2569,14 +2558,14 @@ extern "C" DECOMP_NOINLINE void qh_printend(void* fp, int format, Facet* first, 
             break;
         }
     case 14:
-        qh_fprintf(fp, "}\n");
+        PrintStream_1401DBCB0(fp, "}\n");
         break;
     case 9:
     case 11:
     case 12:
     case 20:
         if (qh_CDDoutput)
-            qh_fprintf(fp, "end\n");
+            PrintStream_1401DBCB0(fp, "end\n");
         break;
     }
 }
@@ -2641,7 +2630,6 @@ struct Ridge
     Facet* bottom;
     unsigned flags;
 };
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" int qh_IStracing;
 extern "C" void* qh_ferr;
 __forceinline void Remove(Set* set, Facet* facet)
@@ -2689,7 +2677,7 @@ extern "C" DECOMP_NOINLINE int qh_remove_extravertices(Facet* f)
 {
     int changed = 0;
     if (qh_IStracing >= 4)
-        qh_fprintf(qh_ferr, "qh_remove_extravertices: test f%d for extra vertices\n", f->id);
+        PrintStream_1401DBCB0(qh_ferr, "qh_remove_extravertices: test f%d for extra vertices\n", f->id);
     if (f->vertices)
     {
         void** it = f->vertices->entries;
@@ -2734,10 +2722,10 @@ extern "C" DECOMP_NOINLINE int qh_remove_extravertices(Facet* f)
                 Append(qh_del_vertices, v);
                 ++qh_deleted_14D411BD8;
                 if (qh_IStracing >= 2)
-                    qh_fprintf(qh_ferr, "qh_remove_extravertices: v%d deleted because it's lost all ridges\n", v->flags & 0xffffff);
+                    PrintStream_1401DBCB0(qh_ferr, "qh_remove_extravertices: v%d deleted because it's lost all ridges\n", v->flags & 0xffffff);
             }
             else if (qh_IStracing >= 3)
-                qh_fprintf(qh_ferr, "qh_remove_extravertices: v%d removed from f%d because it's lost all ridges\n", v->flags & 0xffffff, f->id);
+                PrintStream_1401DBCB0(qh_ferr, "qh_remove_extravertices: v%d removed from f%d because it's lost all ridges\n", v->flags & 0xffffff, f->id);
             --it;
         }
     }
@@ -2804,7 +2792,6 @@ struct Vertex
 extern "C" unsigned qh_vertex_visit_14D4115CC;
 extern "C" Set* FacetVertices_140568ED0(Facet*, Set*, int);
 extern "C" void FreeSet_1405846E0(Set**);
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" int PointId_14057D980(double*);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" void PrintError_140588570(const char*, void*, void*, void*, void*);
@@ -2815,7 +2802,7 @@ __forceinline void PrintExtreme(void* fp, Vertex* v)
     if (v->visit != qh_vertex_visit_14D4115CC)
     {
         v->visit = qh_vertex_visit_14D4115CC;
-        qh_fprintf(fp, "%d\n", PointId_14057D980(v->point));
+        PrintStream_1401DBCB0(fp, "%d\n", PointId_14057D980(v->point));
     }
 }
 }
@@ -2840,7 +2827,7 @@ extern "C" DECOMP_NOINLINE void qh_printextremes_2d(void* fp, Facet* list, Set* 
     }
     qh_visit_id += count + 1;
     Set* vertices = FacetVertices_140568ED0(list, facets, all);
-    qh_fprintf(fp, "%d\n", SetSize_1405845C0(vertices));
+    PrintStream_1401DBCB0(fp, "%d\n", SetSize_1405845C0(vertices));
     FreeSet_1405846E0(&vertices);
     if (!count)
         return;
@@ -3105,7 +3092,6 @@ extern "C"
 {
     extern int qh_IStracing, qh_hull_dim, qh_input_dim;
     extern void* qh_ferr;
-    int qh_fprintf(void*, const char*, ...);
     void qh_memfree(void*, int);
     extern int qhmem_LASTsize, qhmem_cntquickfree;
     extern int* qhmem_indextable;
@@ -3160,7 +3146,7 @@ static FORCEINLINE void FreeBuffer(void*& buffer)
 extern "C" DECOMP_NOINLINE void qh_freebuffers()
 {
     if (qh_IStracing >= 5)
-        qh_fprintf(qh_ferr, "qh_freebuffers: freeing up global memory buffers\n");
+        PrintStream_1401DBCB0(qh_ferr, "qh_freebuffers: freeing up global memory buffers\n");
     qh_memfree(qh_buffer_14D411200, qh_hull_dim * 8);
     qh_memfree(qh_buffers_14D411170[1], (qh_input_dim + 1) * 8);
     qh_memfree(qh_buffers_14D411170[0], (qh_input_dim + 1) * 8);
@@ -3202,6 +3188,6 @@ extern "C" DECOMP_NOINLINE void qh_freebuffers()
         qh_input_points = nullptr;
     }
     if (qh_IStracing >= 5)
-        qh_fprintf(qh_ferr, "qh_freebuffers: finished\n");
+        PrintStream_1401DBCB0(qh_ferr, "qh_freebuffers: finished\n");
 }
 } // namespace src_m23

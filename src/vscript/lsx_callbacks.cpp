@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "common/origin_errors.h"
 
 namespace OriginCallbacks
 {
@@ -30,7 +31,6 @@ struct LSXRequest : Request
     u8 result[8];
 };
 
-extern "C" const char* Origin_GetErrorString(u32);
 extern "C" s32 Origin_ReportError(u32, const char*, const char*, s32, const char*);
 extern "C" const char RequestHeader_1412A7B30[];
 

@@ -1,6 +1,7 @@
 // QHull convex hull polyhedron geometry and IVP compact ledge helpers
 
 #include "tier0/platform.h"
+#include "tier0/print_stream.h"
 
 // ---------------------------------------------------------------------------
 // QHull & IVP structures
@@ -251,7 +252,6 @@ extern "C" {
     void Util_qsort(void* base, size_t num, size_t size, s32 (__cdecl* cmp)(const void*, const void*));
     s32 qh_compare_facetmerge(const void* a, const void* b);
     s32 qh_compare_facetmerge2(const void* a, const void* b);
-    s32 qh_fprintf(void* fp, const char* fmt, ...);
     void QHull_PrintFunc(const char* fmt, ...);
     void* qh_memalloc(s32 size);
     void qh_memfree(void* p, s32 size);
@@ -436,7 +436,7 @@ extern "C" DECOMP_NOINLINE void qh_getmergeset_initial(qh_facetT* facetlist)
     }
     if (qh_IStracing >= 2)
     {
-        qh_fprintf(qh_ferr, "qh_getmergeset_initial: %d merges found\n", num);
+        PrintStream_1401DBCB0(qh_ferr, "qh_getmergeset_initial: %d merges found\n", num);
     }
 }
 
@@ -620,7 +620,7 @@ extern "C" DECOMP_NOINLINE void qh_settemppush(qh_setT* set)
 // @decomp va=0x140560170 symbol=qh_printmatrix status=cleaned name=qh_printmatrix subsys=physics
 extern "C" DECOMP_NOINLINE void qh_printmatrix(void* fp, const char* string, f64** rows, s32 numrow, s32 numcol)
 {
-    qh_fprintf(fp, "%s\n", string);
+    PrintStream_1401DBCB0(fp, "%s\n", string);
     for (s32 i = 0; i < numrow; ++i)
     {
         f64* row = rows[i];
@@ -628,9 +628,9 @@ extern "C" DECOMP_NOINLINE void qh_printmatrix(void* fp, const char* string, f64
         {
             f64 val = *row;
             row++;
-            qh_fprintf(fp, "%6.3g ", val);
+            PrintStream_1401DBCB0(fp, "%6.3g ", val);
         }
-        qh_fprintf(fp, "\n");
+        PrintStream_1401DBCB0(fp, "\n");
     }
 }
 

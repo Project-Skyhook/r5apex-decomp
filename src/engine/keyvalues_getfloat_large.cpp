@@ -1,4 +1,4 @@
-// Source Engine: Reads a float field from a KeyValues node with fallback default.
+// Read numeric KeyValues fields.
 #include "tier0/platform.h"
 
 namespace KeyValueRead
@@ -40,4 +40,36 @@ extern "C" DECOMP_NOINLINE float KeyValues_GetFloat_140474A20(Key* key, const ch
         }
     }
     return fallback;
+}
+
+extern "C" int* ErrorNumber_1411BF6AC();
+extern "C" u64 ParseWide_1411ADE0C(const wchar_t*, wchar_t**, int);
+extern "C" u64 Parse_1411ADDDC(const char*, char**, int);
+
+// @decomp va=0x140474960 symbol=KeyValues_GetUint64_140474960 status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE u64 KeyValues_GetUint64_140474960(Key* key, const char* name)
+{
+    Key* field = FindKey_1404744E0(key, name, false);
+    if (field)
+    {
+        u64 result;
+        switch (field->type)
+        {
+        case 1:
+            *ErrorNumber_1411BF6AC() = 0;
+            result = Parse_1411ADDDC(field->string, nullptr, 0);
+            return *ErrorNumber_1411BF6AC() ? 0 : result;
+        case 3:
+            return int(field->number);
+        case 5:
+            *ErrorNumber_1411BF6AC() = 0;
+            result = ParseWide_1411ADE0C(field->wideString, nullptr, 0);
+            return *ErrorNumber_1411BF6AC() ? 0 : result;
+        case 7:
+            return *reinterpret_cast<const u64*>(field->string);
+        default:
+            return field->integer;
+        }
+    }
+    return 0;
 }

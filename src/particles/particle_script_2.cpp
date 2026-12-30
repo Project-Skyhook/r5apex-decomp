@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_cast.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
@@ -257,8 +258,6 @@ extern IEnginePlaylistScript* g_pEnginePlaylist;
 extern SGlobalState8021* g_pGlobalState8021;
 extern const char g_szDefaultEmptyStr[];
 
-CScriptDamageInfoHolder2* SQ_GetScriptDamageInfo2(void* pVM, const void* pObj, void* pClass);
-CPlayerScriptEnt* SQ_GetScriptEntity2(void* pVM, const void* pObj, void* pClass);
 u8 DamageInfo_IsHeadshotHelper(const SQObject2* pObj);
 void* DamageInfo_GetWeaponEnt(const SQObject2* pObj);
 void* DamageInfo_GetInflictorEnt(const SQObject2* pObj);
@@ -339,7 +338,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_DamageInfo_IsField4CBit21Clear(HSQUIRRELVM2* v
     u32 bVal;
     if (arg0.m_nType != 0x1000001u)
     {
-        CScriptDamageInfoHolder2* pHolder = SQ_GetScriptDamageInfo2(v, &arg0, g_ScriptDamageInfoClass2);
+        CScriptDamageInfoHolder2* pHolder = ScriptNative::Cast<CScriptDamageInfoHolder2>(v, &arg0, g_ScriptDamageInfoClass2);
         if (pHolder)
         {
             bVal = (~(pHolder->m_pReadOnly->m_nField4C >> 21)) & 1u;
@@ -387,7 +386,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_DamageInfo_GetAttacker(HSQUIRRELVM2* v)
 extern "C" DECOMP_NOINLINE s32 SQ_Script_StringAndEntity(HSQUIRRELVM2* v)
 {
     SQObject2 arg1 = v->m_pStackBase[2];
-    void* pEnt = SQ_GetScriptEntity2(v, &arg1, g_ScriptEntityClass2);
+    void* pEnt = ScriptNative::Cast<CPlayerScriptEnt>(v, &arg1, g_ScriptEntityClass2);
     const char* pszStr = (const char*)(v->m_pStackBase[1].ptr + 0x40);
     Script_OnStringAndEntity(pszStr, pEnt);
     return SQ_FinishReturn(v, 0);
@@ -397,7 +396,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Script_StringAndEntity(HSQUIRRELVM2* v)
 extern "C" DECOMP_NOINLINE s32 SQ_Script_ValidatePlayer(HSQUIRRELVM2* v)
 {
     SQObject2 arg0 = v->m_pStackBase[1];
-    CPlayerScriptEnt* pEnt = SQ_GetScriptEntity2(v, &arg0, g_ScriptEntityClass2);
+    CPlayerScriptEnt* pEnt = ScriptNative::Cast<CPlayerScriptEnt>(v, &arg0, g_ScriptEntityClass2);
     if (!pEnt || !pEnt->IsPlayer())
     {
         DevWarning_8ddb70("First argument is not a player");

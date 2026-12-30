@@ -8,7 +8,7 @@ Status codes (compact integer encoding for fast browser loading):
   1 = matched    (Still to clean up - matched byte-for-byte, raw code)
   2 = cleaned    (Cleaned up - readable matching code)
   3 = library    (Library and filler - nothing to clean up, excluded from game %)
-  4 = sdk        (SDK or linker - no C++ to write, excluded from game %)
+  4 = sdk        (SDK or linker, excluded from game % even when verified)
 """
 
 from __future__ import annotations
@@ -72,6 +72,7 @@ def main():
     # Compact function rows: [rva, size, subsys_idx, status_code, name_or_empty, source_file_or_empty]
     # (Empty name means auto-named sub_<va>, reconstructed client-side to cut JSON size by ~40%)
     compact_rows = []
+    verified_sdk = {}
     for fn in funcs_db["functions"]:
         rva = fn["rva"]
         va_hex = fn["va"]
@@ -92,7 +93,10 @@ def main():
         # Apply verified match results (takes precedence for matched/cleaned)
         mr = match_funcs.get(va_hex)
         if mr:
-            if mr.get("exact"):
+            if mr.get("exact") and status == "sdk":
+                # SDK support code can satisfy game references without enlarging the game.
+                verified_sdk[va_hex] = size
+            elif mr.get("exact"):
                 status = mr.get("verified_status", "matched")
             if mr.get("name"):
                 name = mr["name"]
@@ -167,6 +171,8 @@ def main():
             "game_funcs": game_funcs,
             "matched_bytes": matched_bytes,
             "matched_funcs": matched_funcs,
+            "verified_sdk_bytes": sum(verified_sdk.values()),
+            "verified_sdk_funcs": len(verified_sdk),
             "matched_code_pct": pct(matched_bytes, game_bytes),
             "matched_code_all_pct": pct(matched_bytes, all_bytes),
             "matched_funcs_pct": pct(matched_funcs, game_funcs),
@@ -189,6 +195,7 @@ def main():
             ],
         },
         "subsystems": sub_stats,
+        "verified_sdk": verified_sdk,
         "functions": compact_rows,
     }
 

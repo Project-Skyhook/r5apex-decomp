@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/print_stream.h"
 #include <float.h>
 #include <math.h>
 #include <intrin.h>
@@ -52,7 +53,6 @@ extern "C" int qh_upper_14D410CF4, qh_stats_14D410C68;
 extern "C" double qh_sum_14D411750, qh_max_14D411758, qh_min_14D411760;
 extern "C" double* qh_interior_14D4114B0;
 extern "C" void* qh_ferr;
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" double* Centrum_14055CA80(Facet*);
 extern "C" void qh_memfree(void*, int);
@@ -85,7 +85,7 @@ __forceinline double FacetArea(Facet* f)
     if ((f->flags & 0x10000) && qh_delaunay_14D410B20)
         area = -area;
     if (qh_IStracing >= 4)
-        qh_fprintf(qh_ferr, "qh_facetarea: f%d area %2.2g\n", f->id, area);
+        PrintStream_1401DBCB0(qh_ferr, "qh_facetarea: f%d area %2.2g\n", f->id, area);
     return area;
 }
 }
@@ -96,7 +96,7 @@ extern "C" DECOMP_NOINLINE void qh_getarea(Facet* list)
     if (qh_print_14D410CA4)
         QHullPrint_14058a1c0("computing area of each facet and volume of the convex hull\n");
     else if (qh_IStracing >= 1)
-        qh_fprintf(qh_ferr, "qh_getarea: computing volume and area for each facet\n");
+        PrintStream_1401DBCB0(qh_ferr, "qh_getarea: computing volume and area for each facet\n");
     qh_totals_14D4115B8.area = qh_totals_14D4115B8.volume = 0;
     for (Facet* f = list; f && f->next; f = f->next)
     {
@@ -161,7 +161,6 @@ extern "C" void* qh_ferr;
 extern "C" double qh_outside_14D410AF0, qh_max_14D411570;
 extern "C" Facet* qh_newfacet_14D4114E0;
 extern "C" int PointId_14057D980(double*);
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" __declspec(noreturn) void QHullError_140588280(int, void*, void*);
 }
 
@@ -174,9 +173,9 @@ extern "C" DECOMP_NOINLINE Facet* qh_findbestnew(double* point, Facet* start, do
     if (!start)
     {
         if (qh_merge_14D410B80)
-            qh_fprintf(qh_ferr, "qhull precision error (qh_findbestnew): merging has formed and deleted an independent cycle of facets.  Can not continue.\n");
+            PrintStream_1401DBCB0(qh_ferr, "qhull precision error (qh_findbestnew): merging has formed and deleted an independent cycle of facets.  Can not continue.\n");
         else
-            qh_fprintf(qh_ferr, "qhull internal error (qh_findbestnew): no new facets for point p%d\n", qh_last_14D411554);
+            PrintStream_1401DBCB0(qh_ferr, "qhull internal error (qh_findbestnew): no new facets for point p%d\n", qh_last_14D411554);
         QHullError_140588280(5, nullptr, nullptr);
     }
     double stop;
@@ -191,9 +190,9 @@ extern "C" DECOMP_NOINLINE Facet* qh_findbestnew(double* point, Facet* start, do
     if (level && (pt = qh_tracept_14D410CE0) >= 0 && pt == PointId_14057D980(point))
     {
         qh_IStracing = level;
-        qh_fprintf(qh_ferr, "qh_findbestnew: point p%d facet f%d. Stop if dist > %2.2g\n", pt, start->id, stop);
-        qh_fprintf(qh_ferr, "  Last point added to hull was p%d.", qh_last_14D411554);
-        qh_fprintf(qh_ferr, "  Last merge was #%d.\n", qh_merges_14D411C90);
+        PrintStream_1401DBCB0(qh_ferr, "qh_findbestnew: point p%d facet f%d. Stop if dist > %2.2g\n", pt, start->id, stop);
+        PrintStream_1401DBCB0(qh_ferr, "  Last point added to hull was p%d.", qh_last_14D411554);
+        PrintStream_1401DBCB0(qh_ferr, "  Last merge was #%d.\n", qh_merges_14D411C90);
     }
     if (outside)
         *outside = 1;
@@ -311,7 +310,6 @@ extern "C" Facet* qh_list_14D4114C8;
 extern "C" Facet* qh_newfacet_14D4114E0;
 extern "C" double qh_round_14D4111A8;
 extern "C" void* qh_ferr;
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void DistPlane_14055B4F0(double*, Facet*, double*);
 }
 
@@ -331,14 +329,14 @@ extern "C" DECOMP_NOINLINE int qh_checkzero(int all)
             {
                 qh_zero_14D4115D0 = 0;
                 if (qh_IStracing >= 2)
-                    qh_fprintf(qh_ferr, "qh_checkzero: facet f%d needs pre-merging\n", f->id);
+                    PrintStream_1401DBCB0(qh_ferr, "qh_checkzero: facet f%d needs pre-merging\n", f->id);
                 return 0;
             }
         }
         if (qh_exact_14D410B78 && qh_zero_14D4115D0)
         {
             if (qh_IStracing >= 2)
-                qh_fprintf(qh_ferr, "qh_checkzero: skip convexity check until first pre-merge\n");
+                PrintStream_1401DBCB0(qh_ferr, "qh_checkzero: skip convexity check until first pre-merge\n");
             return 1;
         }
     }
@@ -398,12 +396,12 @@ extern "C" DECOMP_NOINLINE int qh_checkzero(int all)
         }
     }
     if (qh_IStracing >= 2)
-        qh_fprintf(qh_ferr, "qh_checkzero: testall %d, facets are %s\n", all,
+        PrintStream_1401DBCB0(qh_ferr, "qh_checkzero: testall %d, facets are %s\n", all,
                    qh_exact_14D410B78 && !all ? "not concave, flipped, or duplicate ridged" : "clearly convex");
     return 1;
 fail:
     if (qh_IStracing >= 2)
-        qh_fprintf(qh_ferr, "qh_checkzero: facet f%d and f%d are not clearly convex.  v%d dist %.2g\n",
+        PrintStream_1401DBCB0(qh_ferr, "qh_checkzero: facet f%d and f%d are not clearly convex.  v%d dist %.2g\n",
                    f->id, n->id, v->flags & 0xffffff, distance);
     return 0;
 }
@@ -413,7 +411,6 @@ fail:
 namespace src_m3 {
 // Physics (QHull): qh_setdelaunay — projects input points onto a paraboloid for Delaunay triangulation.
 
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" __declspec(noreturn) void QHullError_140588280(int, void*, void*);
 extern "C" int qh_IStracing;
@@ -423,7 +420,7 @@ extern "C" double qh_last_low, qh_last_high, qh_last_newhigh, qh_min_14D4111D0;
 static FORCEINLINE void ScaleLast(int dim, int count, double* points, double low, double high, double newHigh)
 {
     if (qh_IStracing >= 4)
-        qh_fprintf(qh_ferr, "qh_scalelast: scale last coordinate from [%2.2g, %2.2g] to [0,%2.2g]\n", low, high, newHigh);
+        PrintStream_1401DBCB0(qh_ferr, "qh_scalelast: scale last coordinate from [%2.2g, %2.2g] to [0,%2.2g]\n", low, high, newHigh);
     qh_last_low = low;
     qh_last_high = high;
     qh_last_newhigh = newHigh;
@@ -464,7 +461,7 @@ invalid:
 extern "C" DECOMP_NOINLINE void qh_setdelaunay(int dim, int count, double* points)
 {
     if (qh_IStracing)
-        qh_fprintf(qh_ferr, "qh_setdelaunay: project %d points to paraboloid for Delaunay triangulation\n", count);
+        PrintStream_1401DBCB0(qh_ferr, "qh_setdelaunay: project %d points to paraboloid for Delaunay triangulation\n", count);
     double* p = points;
     for (int i = 0; i < count; ++i)
     {
@@ -551,7 +548,6 @@ struct Vertex
     Set* neighbors;
     unsigned visit, flags;
 };
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void* qh_ferr;
 extern "C" int qh_IStracing, qh_vertexneighbors_14D411164;
 extern "C" Vertex* qh_newvertex_14D411520;
@@ -639,7 +635,7 @@ extern "C" DECOMP_NOINLINE int MergeDegenerate_140576190()
                 continue;
             }
             if (qh_IStracing >= 2)
-                qh_fprintf(qh_ferr, "qh_merge_degenredundant: facet f%d is contained in f%d, will merge\n", f->id, other->id);
+                PrintStream_1401DBCB0(qh_ferr, "qh_merge_degenredundant: facet f%d is contained in f%d, will merge\n", f->id, other->id);
             MergeFacet_140577B50(f, other, nullptr, nullptr, 0);
             ++count;
             continue;
@@ -649,7 +645,7 @@ extern "C" DECOMP_NOINLINE int MergeDegenerate_140576190()
         {
             ++qh_isolated_14D411868;
             if (qh_IStracing >= 2)
-                qh_fprintf(qh_ferr, "qh_merge_degenredundant: facet f%d has no neighbors.  Deleted\n", f->id);
+                PrintStream_1401DBCB0(qh_ferr, "qh_merge_degenredundant: facet f%d has no neighbors.  Deleted\n", f->id);
             RemoveFacet_14057DA10(f);
             Prepend_1405833F0(f, &qh_visible_14D4114E8);
             ++qh_numvisible_14D4114F0;
@@ -666,7 +662,7 @@ extern "C" DECOMP_NOINLINE int MergeDegenerate_140576190()
                     {
                         ++qh_removed_14D411860;
                         if (qh_IStracing >= 2)
-                            qh_fprintf(qh_ferr, "qh_merge_degenredundant: deleted v%d because f%d has no neighbors\n", v->flags & 0xffffff, f->id);
+                            PrintStream_1401DBCB0(qh_ferr, "qh_merge_degenredundant: deleted v%d because f%d has no neighbors\n", v->flags & 0xffffff, f->id);
                         v->flags |= 0x8000000;
                         Append(qh_deleted_14D4115F8, v);
                     }
@@ -680,7 +676,7 @@ extern "C" DECOMP_NOINLINE int MergeDegenerate_140576190()
             other = BestNeighbor_140574760(f, &out, &low, &high);
             double dist = out;
             if (qh_IStracing >= 2)
-                qh_fprintf(qh_ferr, "qh_merge_degenredundant: facet f%d has %d neighbors, merge into f%d dist %2.2g\n",
+                PrintStream_1401DBCB0(qh_ferr, "qh_merge_degenredundant: facet f%d has %d neighbors, merge into f%d dist %2.2g\n",
                            f->id, n, other->id, dist);
             MergeFacet_140577B50(f, other, &low, &high, 0);
             ++count;
@@ -712,7 +708,6 @@ extern "C"
     extern double qh_bound_14D411560, qh_MAXabs_coord, qh_DISTround;
     extern char qh_input_14D410E5C[], qh_command_14D410D5C[], qh_version_14171F240[], qh_options_14D410F5C[];
     extern byte qh_jmpbuf_14D411240[];
-    int qh_fprintf(void*, const char*, ...);
     void QHullPrint_14058a1c0(const char*, ...);
     void PrintError_140588570(const char*, void*, void*, void*, void*);
     void qh_produce_output();
@@ -779,17 +774,17 @@ extern "C" DECOMP_NOINLINE __declspec(noreturn) void QHullError_140588280(int co
         {
             void* fp = qh_ferr;
             if (qh_MERGEexact_14D410B78 || qh_bound_14D411560 < DBL_MAX / 2)
-                qh_fprintf(fp, "\nA Qhull error has occurred.  Qhull should have corrected the above\nprecision error.  Please send the input and all of the output to\nqhull_bug@geom.umn.edu\n");
+                PrintStream_1401DBCB0(fp, "\nA Qhull error has occurred.  Qhull should have corrected the above\nprecision error.  Please send the input and all of the output to\nqhull_bug@geom.umn.edu\n");
             else
             {
-                qh_fprintf(fp, "\nPrecision problems were detected during construction of the convex hull.\nThis occurs because convex hull algorithms assume that calculations are\nexact, but floating-point arithmetic has roundoff errors.\n\nTo correct for precision problems, do not use 'Q0'.  By default, Qhull\nselects 'C-0' or 'Qx' and merges non-convex facets.  With option 'QJ',\nQhull joggles the input to prevent precision problems.  See \"Imprecision\nin Qhull\" (qh-impre.htm).\n\nIf you use 'Q0', the output may include\ncoplanar ridges, concave ridges, and flipped facets.  In 4-d and higher,\nQhull may produce a ridge with four neighbors or two facets with the same \nvertices.  Qhull reports these events when they occur.  It stops when a\nconcave ridge, flipped facet, or duplicate facet occurs.\n");
+                PrintStream_1401DBCB0(fp, "\nPrecision problems were detected during construction of the convex hull.\nThis occurs because convex hull algorithms assume that calculations are\nexact, but floating-point arithmetic has roundoff errors.\n\nTo correct for precision problems, do not use 'Q0'.  By default, Qhull\nselects 'C-0' or 'Qx' and merges non-convex facets.  With option 'QJ',\nQhull joggles the input to prevent precision problems.  See \"Imprecision\nin Qhull\" (qh-impre.htm).\n\nIf you use 'Q0', the output may include\ncoplanar ridges, concave ridges, and flipped facets.  In 4-d and higher,\nQhull may produce a ridge with four neighbors or two facets with the same \nvertices.  Qhull reports these events when they occur.  It stops when a\nconcave ridge, flipped facet, or duplicate facet occurs.\n");
                 if (qh_DELAUNAY && !qh_scale_14D410CB8 && qh_MAXabs_coord > 10000.0)
-                    qh_fprintf(fp, "\nWhen computing the Delaunay triangulation of coordinates > 1.0,\n"
+                    PrintStream_1401DBCB0(fp, "\nWhen computing the Delaunay triangulation of coordinates > 1.0,\n"
                            "  - use 'Qbb' to scale the last coordinate to [0,m] (max previous coordinate)\n");
                 if (qh_DELAUNAY && !qh_ATinfinity)
-                    qh_fprintf(fp, "When computing the Delaunay triangulation:\n"
+                    PrintStream_1401DBCB0(fp, "When computing the Delaunay triangulation:\n"
                            "  - use 'Qz' to add a point at-infinity.  This reduces precision problems.\n");
-                qh_fprintf(fp, "\nIf you need triangular output:\n"
+                PrintStream_1401DBCB0(fp, "\nIf you need triangular output:\n"
                            "  - use option 'QJ' to joggle the input points and remove precision errors\n"
                            "  - or use option 'Ft' instead of 'Q0'.  It triangulates non-simplicial\n"
                            "    facets with added points.\n\nIf you must use 'Q0',\ntry one or more of the following options.  They can not guarantee an output.\n"
@@ -798,7 +793,7 @@ extern "C" DECOMP_NOINLINE __declspec(noreturn) void QHullError_140588280(int co
                            "  - use 'V0' to set min. distance to visible facet as 0 instead of roundoff\n"
                            "  - use 'En' to specify a maximum roundoff error less than %2.2g.\n"
                            "  - options 'Qf', 'Qbb', and 'QR0' may also help\n", qh_DISTround);
-                qh_fprintf(fp, "\nTo guarantee simplicial output:\n"
+                PrintStream_1401DBCB0(fp, "\nTo guarantee simplicial output:\n"
                            "  - use option 'QJ' to joggle the input points and remove precision errors\n"
                            "  - use option 'Ft' to triangulate the output by adding points\n"
                            "  - use exact arithmetic (see \"Imprecision in Qhull\", qh-impre.htm)\n");
@@ -853,7 +848,6 @@ struct Ridge
     unsigned flags;
 };
 extern "C" void* qh_ferr;
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" double* Centrum_14055CA80(Facet*);
 extern "C" int qh_IStracing, qh_hull_dim, qh_large_14D411788, qh_checked_14D411790;
@@ -943,7 +937,7 @@ extern "C" DECOMP_NOINLINE Facet* BestNeighbor_140574760(Facet* f, double* __res
     if (test)
         VertexDistances_14055CB40(f, best, low, high);
     if (qh_IStracing >= 3)
-        qh_fprintf(qh_ferr, "qh_findbestneighbor: f%d is best neighbor for f%d testcentrum? %d nonconvex? %d dist %2.2g min %2.2g max %2.2g\n",
+        PrintStream_1401DBCB0(qh_ferr, "qh_findbestneighbor: f%d is best neighbor for f%d testcentrum? %d nonconvex? %d dist %2.2g min %2.2g max %2.2g\n",
                    best->id, f->id, test, nonconvex, *distance, *low, *high);
     return best;
 }
@@ -997,7 +991,6 @@ __forceinline void Append(Set*& result, void* vertex)
 }
 
 
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" int qh_IStracing;
 extern "C" void* qh_ferr;
 extern "C" unsigned qh_visit_id;
@@ -1078,7 +1071,7 @@ extern "C" DECOMP_NOINLINE void qh_flippedmerges(Facet* list, int* merged)
 {
     int count = 0;
     if (qh_IStracing >= 4)
-        qh_fprintf(qh_ferr, "qh_flippedmerges: begin\n");
+        PrintStream_1401DBCB0(qh_ferr, "qh_flippedmerges: begin\n");
     for (Facet* f = list; f && f->next; f = f->next)
     {
         if (f->flipped && !f->visible && !f->redundant)
@@ -1102,7 +1095,7 @@ extern "C" DECOMP_NOINLINE void qh_flippedmerges(Facet* list, int* merged)
             Facet* other = BestNeighbor_140574760(f, &out, &low, &high);
             double dist = out;
             if (qh_IStracing)
-                qh_fprintf(qh_ferr, "qh_flippedmerges: merge flipped f%d into f%d dist %2.2g during p%d\n",
+                PrintStream_1401DBCB0(qh_ferr, "qh_flippedmerges: merge flipped f%d into f%d dist %2.2g during p%d\n",
                            f->id, other->id, dist, qh_furthest_14D411554);
             MergeFacet_140577B50(f, other, &low, &high, 0);
             ++count;
@@ -1129,7 +1122,7 @@ extern "C" DECOMP_NOINLINE void qh_flippedmerges(Facet* list, int* merged)
     if (count)
         *merged = 1;
     if (qh_IStracing >= 1)
-        qh_fprintf(qh_ferr, "qh_flippedmerges: merged %d flipped facets into a good neighbor\n", count);
+        PrintStream_1401DBCB0(qh_ferr, "qh_flippedmerges: merged %d flipped facets into a good neighbor\n", count);
 }
 } // namespace src_m7
 
@@ -1154,7 +1147,6 @@ struct Facet
     unsigned unused:10, visible:1, unused2:7, good:1, hasArea:1;
 };
 
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" void QHullError_140588280(int, void*, void*);
 extern "C" int SetSize_1405845C0(Set*);
@@ -1233,7 +1225,7 @@ extern "C" DECOMP_NOINLINE void qh_markkeep(Facet* list)
 {
     Set* set = SetTemp_140584640(qh_num_facets);
     if (qh_IStracing >= 2)
-        qh_fprintf(qh_ferr, "qh_markkeep: only keep %d largest and/or %d most merged facets and/or min area %.2g\n", qh_KEEParea, qh_KEEPmerge, qh_KEEPminArea);
+        PrintStream_1401DBCB0(qh_ferr, "qh_markkeep: only keep %d largest and/or %d most merged facets and/or min area %.2g\n", qh_KEEParea, qh_KEEPmerge, qh_KEEPminArea);
     if (list)
         for (Facet* f = list; f && f->next; f = reinterpret_cast<Facet*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<__int64>(f))))->next)
             if (!f->visible && f->good)
@@ -1406,7 +1398,6 @@ struct Vertex
     Set* neighbors;
     unsigned visit, flags;
 };
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void* qh_ferr;
 extern "C" int qh_IStracing, qh_vertexneighbors_14D411164;
 extern "C" Vertex* qh_newvertex_14D411520;
@@ -1441,7 +1432,7 @@ __forceinline void Prepend(Facet* f)
 {
     Facet* before = qh_visible_14D4114E8;
     if (qh_IStracing >= 4)
-        qh_fprintf(qh_ferr, "qh_prependfacet: prepend f%d before f%d\n", f->id, before->id);
+        PrintStream_1401DBCB0(qh_ferr, "qh_prependfacet: prepend f%d before f%d\n", f->id, before->id);
     f->previous = before->previous;
     if (f->previous)
         f->previous->next = f;
@@ -1471,7 +1462,7 @@ extern "C" DECOMP_NOINLINE void qh_mergecycle(Facet* cycle, Facet* horizon)
     int merges = qh_merges_14D411C90;
     if (current >= 2)
     {
-        qh_fprintf(qh_ferr, "qh_mergecycle: merge #%d for facets from cycle f%d into coplanar horizon f%d\n",
+        PrintStream_1401DBCB0(qh_ferr, "qh_mergecycle: merge #%d for facets from cycle f%d into coplanar horizon f%d\n",
                    qh_merges_14D411C90, cycle->id, horizon->id);
         current = qh_IStracing;
         merges = qh_merges_14D411C90;
@@ -1519,7 +1510,7 @@ extern "C" DECOMP_NOINLINE void qh_mergecycle(Facet* cycle, Facet* horizon)
         }
     }
     if (qh_IStracing >= 4)
-        qh_fprintf(qh_ferr, "qh_mergecycle_facets: make newfacet new and samecycle deleted\n");
+        PrintStream_1401DBCB0(qh_ferr, "qh_mergecycle_facets: make newfacet new and samecycle deleted\n");
     RemoveFacet_14057DA10(horizon);
     AppendFacet_14057B770(horizon);
     horizon->flags &= ~0x1000;
@@ -1540,7 +1531,7 @@ extern "C" DECOMP_NOINLINE void qh_mergecycle(Facet* cycle, Facet* horizon)
         horizon->center = nullptr;
     }
     if (qh_IStracing >= 3)
-        qh_fprintf(qh_ferr, "qh_mergecycle_facets: merged facets from cycle f%d into f%d\n", cycle->id, horizon->id);
+        PrintStream_1401DBCB0(qh_ferr, "qh_mergecycle_facets: merged facets from cycle f%d into f%d\n", cycle->id, horizon->id);
     Update_14057B170(cycle, horizon);
     if (trace)
     {
@@ -1574,7 +1565,6 @@ struct Facet
     unsigned flags;
 };
 
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" void QHullError_140588280(int, void*, void*);
 extern "C" int PointId_14057D980(void*);
@@ -1637,7 +1627,7 @@ extern "C" DECOMP_NOINLINE void PrintOffFacet_14056D1D0(void* fp, Set* points, F
     int count = SetSize_1405845C0(points);
     if (!fp)
         return;
-    qh_fprintf(fp, "{ OFF %d 1 1 # f%d\n", count, f->id);
+    PrintStream_1401DBCB0(fp, "{ OFF %d 1 1 # f%d\n", count, f->id);
     Set* projected;
     if (!offset)
         projected = points;
@@ -1663,21 +1653,21 @@ extern "C" DECOMP_NOINLINE void PrintOffFacet_14056D1D0(void* fp, Set* points, F
             for (int i = 0; i < qh_hull_dim; ++i)
             {
                 if (i == qh_DROPdim)
-                    qh_fprintf(fp, "0 ");
+                    PrintStream_1401DBCB0(fp, "0 ");
                 else
-                    qh_fprintf(fp, "%8.4g ", point[i]);
+                    PrintStream_1401DBCB0(fp, "%8.4g ", point[i]);
             }
             if (projected != points)
                 qh_memfree(point, qh_normal_size);
-            qh_fprintf(fp, "\n");
+            PrintStream_1401DBCB0(fp, "\n");
         }
     }
     if (projected != points && projected)
         FreeTemp(projected);
-    qh_fprintf(fp, "%d ", count);
+    PrintStream_1401DBCB0(fp, "%d ", count);
     for (int i = 0; i < count; ++i)
-        qh_fprintf(fp, "%d ", i);
-    qh_fprintf(fp, "%8.4g %8.4g %8.4g 1.0 }\n", color[0], color[1], color[2]);
+        PrintStream_1401DBCB0(fp, "%d ", i);
+    PrintStream_1401DBCB0(fp, "%8.4g %8.4g %8.4g 1.0 }\n", color[0], color[1], color[2]);
 }
 } // namespace src_m11
 
@@ -1780,7 +1770,6 @@ struct Vertex
     unsigned flags;
 };
 
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" int qh_IStracing, qh_flag_14D410CA4, qh_flag_14D410C68;
 extern "C" void* qh_ferr;
@@ -1828,7 +1817,7 @@ extern "C" DECOMP_NOINLINE void qh_postmerge(const char* reason, double centrum,
         QHullPrint_14058a1c0("\n%s with 'C%.2g' and 'A%.2g'\n", reason, centrum, cosine);
     }
     if (qh_IStracing >= 2)
-        qh_fprintf(qh_ferr, "qh_postmerge: postmerge.  test vneighbors? %d\n", test);
+        PrintStream_1401DBCB0(qh_ferr, "qh_postmerge: postmerge.  test vneighbors? %d\n", test);
     qh_centrum_14D411198 = centrum;
     qh_cos_14D4111A0 = cosine;
     qh_postmerging = 1;
@@ -1893,7 +1882,6 @@ struct Facet
     unsigned flags;
 };
 
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" void QHullError_140588280(int, void*, void*);
 extern "C" int PointId_14057D980(void*);
@@ -2038,7 +2026,6 @@ namespace src_m15 {
 
 extern "C"
 {
-    int qh_fprintf(void*, const char*, ...);
     double Sqrt_1411CE2F8(double);
     void PrintStat_140587C80(void*, int, int*);
     extern int qh_num_points, qh_num_vertices, qh_hull_dim;
@@ -2068,23 +2055,23 @@ extern "C" DECOMP_NOINLINE void PrintStats_140587980(void* fp, const char* messa
     else
         FinishDeviation(qh_moments_14D411BA8, qh_samples_14D411BA0);
     FinishDeviation(qh_moments_14D411AD8, qh_samples_14D411BC8);
-    qh_fprintf(fp, "\n%s\n qhull invoked by: %s | %s\n%s with options:\n%s\n", message, qh_input_14D410E5C, qh_command_14D410D5C, qh_version_14171F240, qh_options_14D410F5C);
-    qh_fprintf(fp, "\nprecision constants:\n %6.2g max. abs. coordinate in the (transformed) input ('Qbd:n')\n %6.2g max. roundoff error for distance computation ('En')\n %6.2g max. roundoff error for angle computations\n %6.2g min. distance for outside points ('Wn')\n %6.2g min. distance for visible facets ('Vn')\n %6.2g max. distance for coplanar facets ('Un')\n %6.2g max. facet width for recomputing centrum and area\n",
+    PrintStream_1401DBCB0(fp, "\n%s\n qhull invoked by: %s | %s\n%s with options:\n%s\n", message, qh_input_14D410E5C, qh_command_14D410D5C, qh_version_14171F240, qh_options_14D410F5C);
+    PrintStream_1401DBCB0(fp, "\nprecision constants:\n %6.2g max. abs. coordinate in the (transformed) input ('Qbd:n')\n %6.2g max. roundoff error for distance computation ('En')\n %6.2g max. roundoff error for angle computations\n %6.2g min. distance for outside points ('Wn')\n %6.2g min. distance for visible facets ('Vn')\n %6.2g max. distance for coplanar facets ('Un')\n %6.2g max. facet width for recomputing centrum and area\n",
                qh_MAXabs_coord, qh_DISTround, qh_ANGLEround, qh_MINoutside, qh_MINvisible, qh_MAXcoplanar, qh_width_14D411220);
     if (qh_keep_14D410D2C)
-        qh_fprintf(fp, " %6.2g max. distance for near-inside points\n", qh_NEARinside);
+        PrintStream_1401DBCB0(fp, " %6.2g max. distance for near-inside points\n", qh_NEARinside);
     if (qh_premerge_cos < DBL_MAX / 2)
-        qh_fprintf(fp, " %6.2g max. cosine for pre-merge angle\n", qh_premerge_cos);
+        PrintStream_1401DBCB0(fp, " %6.2g max. cosine for pre-merge angle\n", qh_premerge_cos);
     if (qh_PREmerge_14D410BC0)
-        qh_fprintf(fp, " %6.2g radius of pre-merge centrum\n", qh_premerge_centrum);
+        PrintStream_1401DBCB0(fp, " %6.2g radius of pre-merge centrum\n", qh_premerge_centrum);
     if (qh_postmerge_cos < DBL_MAX / 2)
-        qh_fprintf(fp, " %6.2g max. cosine for post-merge angle\n", qh_postmerge_cos);
+        PrintStream_1401DBCB0(fp, " %6.2g max. cosine for post-merge angle\n", qh_postmerge_cos);
     if (qh_POSTmerge_14D410BBC)
-        qh_fprintf(fp, " %6.2g radius of post-merge centrum\n", qh_postmerge_centrum);
-    qh_fprintf(fp, " %6.2g max. distance for merging two simplicial facets\n %6.2g max. roundoff error for arithmetic operations\n %6.2g min. denominator for divisions\n  zero diagonal for Gauss: ", qh_merge_14D411210, DBL_EPSILON, qh_min_14D4111D8);
+        PrintStream_1401DBCB0(fp, " %6.2g radius of post-merge centrum\n", qh_postmerge_centrum);
+    PrintStream_1401DBCB0(fp, " %6.2g max. distance for merging two simplicial facets\n %6.2g max. roundoff error for arithmetic operations\n %6.2g min. denominator for divisions\n  zero diagonal for Gauss: ", qh_merge_14D411210, DBL_EPSILON, qh_min_14D4111D8);
     for (int i = 0; i < qh_hull_dim; ++i)
-        qh_fprintf(fp, "%6.2e ", qh_buffer_14D411200[i]);
-    qh_fprintf(fp, "\n\n");
+        PrintStream_1401DBCB0(fp, "%6.2e ", qh_buffer_14D411200[i]);
+    PrintStream_1401DBCB0(fp, "\n\n");
     int next = 0;
     while (next < qh_numstats_14D412750)
         PrintStat_140587C80(fp, next, &next);
@@ -2115,7 +2102,6 @@ struct Facet
     unsigned flags;
 };
 
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" void QHullError_140588280(int, void*, void*);
 extern "C" int PointId_14057D980(void*);
@@ -2288,7 +2274,6 @@ static FORCEINLINE void* Allocate(unsigned size)
 extern "C" __declspec(noreturn) void QHullError_140588280(int, void*, void*);
 extern "C" void* qh_memalloc(int);
 extern "C" void qh_memfree(void*, int);
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void* qh_ferr;
 extern "C" int qh_input_14D410D34, qh_count_14D410D38, qh_DELAUNAY, qh_inf_14D410AF8, qh_free_14D410D48;
 extern "C" double *qh_lower_14D411188, *qh_upper_14D411180, *qh_points_14D410D40;
@@ -2320,18 +2305,18 @@ extern "C" DECOMP_NOINLINE void qh_projectinput()
     }
     if (dim != qh_hull_dim)
     {
-        qh_fprintf(qh_ferr, "qhull internal error (qh_projectinput): dimension after projection %d != hull_dim %d\n", dim, qh_hull_dim);
+        PrintStream_1401DBCB0(qh_ferr, "qhull internal error (qh_projectinput): dimension after projection %d != hull_dim %d\n", dim, qh_hull_dim);
         QHullError_140588280(5, nullptr, nullptr);
     }
     double* p = static_cast<double*>(Allocate(count*dim*8));
     if (!p)
     {
-        qh_fprintf(qh_ferr, "qhull error: insufficient memory to project %d points\n", qh_count_14D410D38);
+        PrintStream_1401DBCB0(qh_ferr, "qhull error: insufficient memory to project %d points\n", qh_count_14D410D38);
         QHullError_140588280(4, nullptr, nullptr);
     }
     qh_projectpoints(project, qh_input_14D410D34+1, qh_points_14D410D40, qh_count_14D410D38, qh_input_14D410D34, p, dim);
     if (qh_IStracing >= 1)
-        qh_fprintf(qh_ferr, "qh_projectinput: updating lower and upper_bound\n");
+        PrintStream_1401DBCB0(qh_ferr, "qh_projectinput: updating lower and upper_bound\n");
     qh_projectpoints(project, qh_input_14D410D34+1, qh_lower_14D411188, 1, qh_input_14D410D34+1, qh_lower_14D411188, dim+1);
     qh_projectpoints(project, qh_input_14D410D34+1, qh_upper_14D411180, 1, qh_input_14D410D34+1, qh_upper_14D411180, dim+1);
     qh_memfree(project, qh_input_14D410D34+1);
@@ -2370,7 +2355,7 @@ extern "C" DECOMP_NOINLINE void qh_projectinput()
             *p = maxheight * 1.1;
             ++qh_count_14D410D38;
             if (qh_IStracing)
-                qh_fprintf(qh_ferr, "qh_projectinput: projected points to paraboloid for Delaunay\n");
+                PrintStream_1401DBCB0(qh_ferr, "qh_projectinput: projected points to paraboloid for Delaunay\n");
         }
         else
             qh_setdelaunay(qh_hull_dim, qh_count_14D410D38, p);
@@ -2382,7 +2367,6 @@ extern "C" DECOMP_NOINLINE void qh_projectinput()
 namespace src_m18 {
 // Physics (QHull): qh_projectpoints — projects input points onto a lower-dimensional coordinate subspace.
 
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" __declspec(noreturn) void QHullError_140588280(int, void*, void*);
 extern "C" int qh_IStracing;
@@ -2433,7 +2417,7 @@ done:
             break;
     }
     if (qh_IStracing >= 1)
-        qh_fprintf(qh_ferr, "qh_projectpoints: projected %d points from dim %d to dim %d\n", count, dim, newDim);
+        PrintStream_1401DBCB0(qh_ferr, "qh_projectpoints: projected %d points from dim %d to dim %d\n", count, dim, newDim);
 }
 } // namespace src_m18
 
@@ -2454,7 +2438,6 @@ extern "C"
     void InitBuild_140581460();
     void qh_buildhull();
     void Check_14057E7D0(void*, int);
-    int qh_fprintf(void*, const char*, ...);
     int Format_1401DBD00(char*, const char*, ...);
     __declspec(noreturn) void QHullError_140588280(int, void*, void*);
 }
@@ -2502,7 +2485,7 @@ extern "C" DECOMP_NOINLINE void qh_build_withrestart()
         {
             if (qh_run_14D41154C > 100)
             {
-                qh_fprintf(qh_ferr, "\nqhull precision error: %d attempts to construct a convex hull\n        with joggled input.  Increase joggle above 'QJ%2.2g'\n\tor modify qh_JOGGLE... parameters in user.h\n", qh_run_14D41154C, qh_joggle_14D411560);
+                PrintStream_1401DBCB0(qh_ferr, "\nqhull precision error: %d attempts to construct a convex hull\n        with joggled input.  Increase joggle above 'QJ%2.2g'\n\tor modify qh_JOGGLE... parameters in user.h\n", qh_run_14D41154C, qh_joggle_14D411560);
                 QHullError_140588280(5, nullptr, nullptr);
             }
             if (qh_run_14D41154C && !restart)
@@ -2568,7 +2551,6 @@ struct Facet
     unsigned flags;
 };
 
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" unsigned qh_visit_id;
 extern "C" int qh_visible_14D411588;
 extern "C" int qh_skip_14D410BE0;
@@ -2612,7 +2594,7 @@ extern "C" DECOMP_NOINLINE void PrintRidges_14056C250(void* fp, Facet* f, int* o
                 ++it;
                 if (other->visit == qh_visit_id)
                     continue;
-                qh_fprintf(fp, "3 %d %d %d %8.4g %8.4g %8.4g 1 # f%d f%d\n",
+                PrintStream_1401DBCB0(fp, "3 %d %d %d %8.4g %8.4g %8.4g 1 # f%d f%d\n",
                            3 * count, 3 * count + 1, 3 * count + 2, color[0], color[1], color[2], f->id, other->id);
                 ++count;
             }
@@ -2627,7 +2609,7 @@ extern "C" DECOMP_NOINLINE void PrintRidges_14056C250(void* fp, Facet* f, int* o
             Facet* other = ridge->top == f ? ridge->bottom : ridge->top;
             if (other->visit == qh_visit_id)
                 continue;
-            qh_fprintf(fp, "3 %d %d %d %8.4g %8.4g %8.4g 1 #r%d f%d f%d\n",
+            PrintStream_1401DBCB0(fp, "3 %d %d %d %8.4g %8.4g %8.4g 1 #r%d f%d f%d\n",
                        3 * count, 3 * count + 1, 3 * count + 2, color[0], color[1], color[2], ridge->flags & 0xffffff, f->id, other->id);
             ++count;
         }
@@ -2833,7 +2815,6 @@ struct Vertex
     Set* neighbors;
     unsigned visit, flags;
 };
-extern "C" int qh_fprintf(void*, const char*, ...);
 extern "C" void* qh_ferr;
 extern "C" int qh_IStracing, qh_furthest_14D411554;
 extern "C" Facet* qh_tracefacet_14D4114F8;

@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/print_stream.h"
 
 // --- Merged from vphysics_ops_5.cpp ---
 namespace ag_u0 {
@@ -306,7 +307,6 @@ extern s32 g_QhullTrace;             // 0x14d410b54
 extern void* g_QhullErrFile;         // 0x14d4114a8
 extern "C" void __fastcall qh_removefacet(QhullFacet* f); // 0x14057da10
 extern "C" void __fastcall qh_prependfacet(QhullFacet* f, QhullFacet** list); // 0x1405833f0
-extern "C" void __cdecl qh_log(void* fp, const char* fmt, ...); // 0x1401dbcb0
 extern "C" void __fastcall qh_printvertexlist(void* fp, const char* msg, void* verts); // 0x1405713a0
 
 // @decomp va=0x140570cb0 symbol=qh_printridge status=cleaned name=qh_printridge subsys=physics
@@ -315,15 +315,15 @@ extern "C" DECOMP_NOINLINE void qh_printridge(void* fp, const QhullRidge* ridge)
     if (!fp)
         return;
 
-    qh_log(fp, "     - r%d", ridge->flags & 0xffffff);
+    PrintStream_1401DBCB0(fp, "     - r%d", ridge->flags & 0xffffff);
     if (ridge->flags & 0x2000000)
-        qh_log(fp, " tested");
+        PrintStream_1401DBCB0(fp, " tested");
     if (ridge->flags & 0x4000000)
-        qh_log(fp, " nonconvex");
-    qh_log(fp, "\n");
+        PrintStream_1401DBCB0(fp, " nonconvex");
+    PrintStream_1401DBCB0(fp, "\n");
     qh_printvertexlist(fp, "           vertices:", ridge->vertices);
     if (ridge->top && ridge->bottom)
-        qh_log(fp, "           between f%d and f%d\n", ridge->top->id, ridge->bottom->id);
+        PrintStream_1401DBCB0(fp, "           between f%d and f%d\n", ridge->top->id, ridge->bottom->id);
 }
 
 // @decomp va=0x140581390 symbol=qh_furthestnext status=cleaned name=qh_furthestnext subsys=physics
@@ -344,7 +344,7 @@ extern "C" DECOMP_NOINLINE void qh_furthestnext(void)
         qh_removefacet(maxfacet);
         qh_prependfacet(maxfacet, &g_QhullFacetTail);
         if (g_QhullTrace >= 1)
-            qh_log(g_QhullErrFile, "qh_furthestnext: made f%d next facet (dist %.2g)\n", maxfacet->id, maxdist);
+            PrintStream_1401DBCB0(g_QhullErrFile, "qh_furthestnext: made f%d next facet (dist %.2g)\n", maxfacet->id, maxdist);
     }
 }
 

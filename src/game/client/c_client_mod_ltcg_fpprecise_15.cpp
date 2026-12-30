@@ -621,3 +621,39 @@ extern "C" DECOMP_NOINLINE void UpdateListener_140956720(const Vector* position,
         listener.forward.z, listener.up.x, listener.up.y, listener.up.z);
 }
 } // namespace src_m4
+
+namespace src_m0
+{
+extern "C" bool HasAction_1405F5580(u8*);
+extern "C" void UpdateBase_1407D73F0(u8*, void*);
+extern "C" void UpdateAction_140743C10(void*, void*);
+extern "C" void FinishAction_1405F5D00(u8*);
+extern "C" bool CheckState_14084CE00(u8*);
+
+// @decomp va=0x1407edac0 symbol=UpdateEntityAction_1407EDAC0 status=cleaned name=UpdateEntityAction subsys=animation
+extern "C" DECOMP_NOINLINE void UpdateEntityAction_1407EDAC0(u8* self, void* data)
+{
+    using GetOrigin = const Vec* (*)(u8*);
+    const Vec* pos = (*reinterpret_cast<GetOrigin**>(self))[0x40 / 8](self);
+    if (IsFinite_1401F9060(pos) &&
+        pos->x >= -65536.0f && pos->x <= 65536.0f &&
+        pos->y >= -65536.0f && pos->y <= 65536.0f &&
+        pos->z >= -65536.0f && pos->z <= 65536.0f)
+    {
+        if (HasAction_1405F5580(self))
+        {
+            UpdateAction_140743C10(*reinterpret_cast<void**>(self + 0xb88), data);
+            FinishAction_1405F5D00(self);
+            if (CheckState_14084CE00(self) && !self[0x1041])
+                self[0x1041] = 1;
+        }
+        else
+            UpdateBase_1407D73F0(self, data);
+    }
+    else
+    {
+        using Release = void (*)(u8*);
+        (*reinterpret_cast<Release**>(self + 0x18))[2](self + 0x18);
+    }
+}
+}

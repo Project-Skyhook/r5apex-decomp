@@ -2,6 +2,7 @@
 // Origin event enumerator DataConvert specializations.
 
 #include "tier0/platform.h"
+#include "common/origin_errors.h"
 
 // Origin SDK EventEnumerator<EventT, ItemT, HandlerT>::ConvertData instantiations
 
@@ -46,7 +47,6 @@ struct OriginPresenceT { u8 _pad[0x48]; };
 
 namespace Origin
 {
-    const char* GetErrorDescription(s32 err);
     s32 LogError(s32 err, const char* msg, const char* file, s32 line, const char* func);
 
     template<typename EventT, typename ItemT>
@@ -87,12 +87,12 @@ namespace Origin
             const char* kFile = "c:\\depot\\r5dev\\thirdparty\\origin-10.6.2.7\\src\\impl\\origineventclasses.h";
             if (nCount * sizeof(ItemT) > nBufferSize)
             {
-                return LogError(0xA2000006, GetErrorDescription(0xA2000006), kFile, 0x43, __FUNCTION__);
+                return LogError(0xA2000006, Origin_GetErrorString(0xA2000006), kFile, 0x43, __FUNCTION__);
             }
             if (nStartIndex > m_nTotalCount)
             {
                 *pOutCount = 0;
-                return LogError(0, GetErrorDescription(0), kFile, 0x48, __FUNCTION__);
+                return LogError(0, Origin_GetErrorString(0), kFile, 0x48, __FUNCTION__);
             }
 
             if (nCount > m_nTotalCount - nStartIndex)
@@ -120,7 +120,7 @@ namespace Origin
             }
 
             *pOutCount = nWritten;
-            return LogError(0, GetErrorDescription(0), kFile, 0x64, __FUNCTION__);
+            return LogError(0, Origin_GetErrorString(0), kFile, 0x64, __FUNCTION__);
         }
     };
 }

@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/print_stream.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
@@ -780,7 +781,6 @@ struct vertexT {
 
 extern "C" {
 void __cdecl QHull_PrintFunc_14058A1C0_w3kqh(const char* fmt, ...);
-void __cdecl qh_fprintf_1401DBCB0_w3kqh(void* fp, const char* fmt, ...);
 void __fastcall qh_errexit_140588280_w3kqh(s32 exitcode, void* facet, void* ridge);
 __declspec(noreturn) void __fastcall qh_errexit_nr_140588280_w3kqh(s32 exitcode, void* facet, void* ridge);
 void __fastcall qh_setprint_140584480_w3kqh(void* fp, const char* string, setT* set);
@@ -867,7 +867,7 @@ extern "C" DECOMP_NOINLINE vertexT* qh_newvertex_w3k(double* point) {
     vertex->id = g_qh_num_vertices_14d411540_w3kqh++;
     vertex->point = point;
     if (g_qh_IStracing_14d410b54_w3kqh >= 4) {
-        qh_fprintf_1401DBCB0_w3kqh(
+        PrintStream_1401DBCB0(
             g_qh_fout_14d4114a8_w3kqh,
             "qh_newvertex: vertex p%d (v%d) created\n",
             qh_pointid_14057D980_w3kqh(point),
@@ -962,7 +962,6 @@ struct IMemAlloc {
 };
 
 extern "C" {
-void __cdecl qh_fprintf_1401DBCB0_w3kqh2(void* fp, const char* fmt, ...);
 void __fastcall qh_memfree_140572B40_w3kqh2(void* object, s32 insize);
 s32 __fastcall qh_setindex_140584080_w3kqh2(setT* set, void* elem);
 void* __fastcall qh_setdel_140583F90_w3kqh2(setT* set, void* elem);
@@ -1030,7 +1029,7 @@ extern "C" DECOMP_NOINLINE s32 qh_pointid_w3k(double* point) {
 extern "C" DECOMP_NOINLINE void qh_mergevertex_del_w3k(vertexT* vertex, facetT* facet1, facetT* facet2) {
     g_qh_num_mergevertex_14d411aa0_w3kqh2++;
     if (g_qh_IStracing_14d410b54_w3kqh2 >= 2) {
-        qh_fprintf_1401DBCB0_w3kqh2(
+        PrintStream_1401DBCB0(
             g_qh_fout_14d4114a8_w3kqh2,
             "qh_mergevertex_del: deleted v%d when merging f%d into f%d\n",
             vertex->flags & 0xFFFFFF, facet1->id, facet2->id);
@@ -1120,7 +1119,6 @@ struct facetT {
 };
 
 extern "C" {
-void __cdecl qh_fprintf_1401DBCB0_w3kqh3(void* fp, const char* fmt, ...);
 s32 __fastcall qh_pointid_14057D980_w3kqh3(double* point);
 void __fastcall qh_qsort_1411AC6DC_w3kqh3(void* cmp, void* fp);
 
@@ -1171,10 +1169,10 @@ extern "C" DECOMP_NOINLINE void qh_printvertices_w3k(void* fp, void* cmp, setT* 
                 }
                 id = (idx != -1) ? (idx + g_qh_num_points_14d410d38_w3kqh3) : -1;
             }
-            qh_fprintf_1401DBCB0_w3kqh3(fp, " p%d (v%d)", id, v->id);
+            PrintStream_1401DBCB0(fp, " p%d (v%d)", id, v->id);
         }
     }
-    qh_fprintf_1401DBCB0_w3kqh3(fp, "\n");
+    PrintStream_1401DBCB0(fp, "\n");
 }
 
 // @decomp va=0x140571120 size=336 status=cleaned symbol=qh_printvertex_w3k
@@ -1183,35 +1181,35 @@ extern "C" DECOMP_NOINLINE void qh_printvertex_w3k(void* fp, vertexT* vertex) {
         return;
     }
     if (!vertex) {
-        qh_fprintf_1401DBCB0_w3kqh3(fp, "  NULLvertex\n");
+        PrintStream_1401DBCB0(fp, "  NULLvertex\n");
         return;
     }
-    qh_fprintf_1401DBCB0_w3kqh3(fp, "- p%d (v%d):", qh_pointid_14057D980_w3kqh3(vertex->point), vertex->id);
+    PrintStream_1401DBCB0(fp, "- p%d (v%d):", qh_pointid_14057D980_w3kqh3(vertex->point), vertex->id);
     if (vertex->point) {
         double* p = vertex->point;
         s32 k = g_qh_hull_dim_14d410d30_w3kqh3;
         while (k--) {
             double val = *p++;
-            qh_fprintf_1401DBCB0_w3kqh3(fp, " %5.2g", val);
+            PrintStream_1401DBCB0(fp, " %5.2g", val);
         }
     }
     if (vertex->flags & 0x08) {
-        qh_fprintf_1401DBCB0_w3kqh3(fp, " deleted");
+        PrintStream_1401DBCB0(fp, " deleted");
     }
     if (vertex->flags & 0x04) {
-        qh_fprintf_1401DBCB0_w3kqh3(fp, " ridgedeleted");
+        PrintStream_1401DBCB0(fp, " ridgedeleted");
     }
-    qh_fprintf_1401DBCB0_w3kqh3(fp, "\n");
+    PrintStream_1401DBCB0(fp, "\n");
     if (vertex->neighbors) {
-        qh_fprintf_1401DBCB0_w3kqh3(fp, "  neighbors:");
+        PrintStream_1401DBCB0(fp, "  neighbors:");
         if (vertex->neighbors) {
             setelem_t* fpElem = &vertex->neighbors->e[0];
             facetT* f;
             while ((f = static_cast<facetT*>((fpElem++)->p)) != nullptr) {
-                qh_fprintf_1401DBCB0_w3kqh3(fp, " f%d", f->id);
+                PrintStream_1401DBCB0(fp, " f%d", f->id);
             }
         }
-        qh_fprintf_1401DBCB0_w3kqh3(fp, "\n");
+        PrintStream_1401DBCB0(fp, "\n");
     }
 }
 } // namespace ag_u10
@@ -1348,7 +1346,6 @@ struct facetT {
 };
 
 extern "C" {
-void __cdecl qh_fprintf_1401DBCB0_w3kvn(void* fp, const char* fmt, ...);
 setT* __fastcall qh_setnew_1405841B0_w3kvn(s32 size);
 void __fastcall qh_setlarger_1405840D0_w3kvn(setT** setp);
 
@@ -1370,7 +1367,7 @@ extern "C" DECOMP_NOINLINE void qh_vertexneighbors_w3k() {
         return;
     }
     if (g_qh_IStracing_14d410b54_w3kvn >= 1) {
-        qh_fprintf_1401DBCB0_w3kvn(
+        PrintStream_1401DBCB0(
             g_qh_fout_14d4114a8_w3kvn,
             "qh_vertexneighbors: determining neighboring facets for each vertex\n");
     }

@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_cast.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
@@ -211,7 +212,6 @@ extern ITeamScriptObj** g_ppTeams;
 extern s32 g_nTeamCount;
 extern IEnginePlaylistCheck* g_pEnginePlaylistCheck;
 
-CScriptDamageInfoHolder* SQ_GetScriptDamageInfo(void* pVM, const void* pObj, void* pClass);
 void sq_pushinteger(HSQUIRRELVM_Dmg* v, s32 nVal);
 void sq_pushstring(HSQUIRRELVM_Dmg* v, const char* pszStr, s32 nLen);
 s32* SQ_GetEntityPropPtr(HSQUIRRELVM_Dmg* v);
@@ -263,7 +263,7 @@ extern "C" u8 ScriptDamageInfo_GetFlag36(void* pObj)
 {
     if (pObj)
     {
-        CScriptDamageInfoHolder* pHolder = SQ_GetScriptDamageInfo(pObj, pObj, g_ScriptDamageInfoClass);
+        CScriptDamageInfoHolder* pHolder = ScriptNative::Cast<CScriptDamageInfoHolder>(pObj, pObj, g_ScriptDamageInfoClass);
         if (pHolder)
             return pHolder->m_pReadOnly->m_bFlag36;
     }
@@ -276,7 +276,7 @@ extern "C" f32 ScriptDamageInfo_GetField38(void* pObj)
 {
     if (pObj)
     {
-        CScriptDamageInfoHolder* pHolder = SQ_GetScriptDamageInfo(pObj, pObj, g_ScriptDamageInfoClass);
+        CScriptDamageInfoHolder* pHolder = ScriptNative::Cast<CScriptDamageInfoHolder>(pObj, pObj, g_ScriptDamageInfoClass);
         if (pHolder)
             return pHolder->m_pReadOnly->m_flField38;
     }
@@ -289,7 +289,7 @@ extern "C" f32 ScriptDamageInfo_GetField3C(void* pObj)
 {
     if (pObj)
     {
-        CScriptDamageInfoHolder* pHolder = SQ_GetScriptDamageInfo(pObj, pObj, g_ScriptDamageInfoClass);
+        CScriptDamageInfoHolder* pHolder = ScriptNative::Cast<CScriptDamageInfoHolder>(pObj, pObj, g_ScriptDamageInfoClass);
         if (pHolder)
             return pHolder->m_pReadOnly->m_flField3C;
     }
@@ -302,7 +302,7 @@ extern "C" f32 ScriptDamageInfo_GetField40(void* pObj)
 {
     if (pObj)
     {
-        CScriptDamageInfoHolder* pHolder = SQ_GetScriptDamageInfo(pObj, pObj, g_ScriptDamageInfoClass);
+        CScriptDamageInfoHolder* pHolder = ScriptNative::Cast<CScriptDamageInfoHolder>(pObj, pObj, g_ScriptDamageInfoClass);
         if (pHolder)
             return pHolder->m_pReadOnly->m_flField40;
     }
@@ -315,7 +315,7 @@ extern "C" f32 ScriptDamageInfo_GetField68(void* pObj)
 {
     if (pObj)
     {
-        CScriptDamageInfoHolder* pHolder = SQ_GetScriptDamageInfo(pObj, pObj, g_ScriptDamageInfoClass);
+        CScriptDamageInfoHolder* pHolder = ScriptNative::Cast<CScriptDamageInfoHolder>(pObj, pObj, g_ScriptDamageInfoClass);
         if (pHolder)
             return pHolder->m_pReadOnly->m_flField68;
     }
@@ -328,7 +328,7 @@ extern "C" f32 ScriptDamageInfo_GetField6C(void* pObj)
 {
     if (pObj)
     {
-        CScriptDamageInfoHolder* pHolder = SQ_GetScriptDamageInfo(pObj, pObj, g_ScriptDamageInfoClass);
+        CScriptDamageInfoHolder* pHolder = ScriptNative::Cast<CScriptDamageInfoHolder>(pObj, pObj, g_ScriptDamageInfoClass);
         if (pHolder)
             return pHolder->m_pReadOnly->m_flField6C;
     }
@@ -341,7 +341,7 @@ extern "C" u32 ScriptDamageInfo_GetDamageFlags(void* pObj)
 {
     if (pObj)
     {
-        CScriptDamageInfoHolder* pHolder = SQ_GetScriptDamageInfo(pObj, pObj, g_ScriptDamageInfoClass);
+        CScriptDamageInfoHolder* pHolder = ScriptNative::Cast<CScriptDamageInfoHolder>(pObj, pObj, g_ScriptDamageInfoClass);
         if (pHolder)
             return pHolder->m_pReadOnly->m_nDamageFlags;
     }
@@ -381,7 +381,7 @@ extern "C" s32 SQ_GetEntityPropertyInt(HSQUIRRELVM_Dmg* v)
 extern "C" s32 SQ_ScriptDamageInfo_Validate(HSQUIRRELVM_Dmg* v)
 {
     SQObjectSmall arg0 = v->m_pStackBase[1];
-    if (arg0.m_nType == 0x1000001u || !SQ_GetScriptDamageInfo(v, &arg0, g_ScriptDamageInfoClass))
+    if (arg0.m_nType == 0x1000001u || !ScriptNative::Cast<CScriptDamageInfoHolder>(v, &arg0, g_ScriptDamageInfoClass))
     {
         DevWarning_8ddb70("first parameter is not a ScriptDamageInfo object");
     }
@@ -395,7 +395,7 @@ extern "C" s32 SQ_ScriptDamageInfo_GetDamageSourceName(HSQUIRRELVM_Dmg* v)
     const char* pszName;
     if (arg0.m_nType != 0x1000001u)
     {
-        CScriptDamageInfoHolder* pHolder = SQ_GetScriptDamageInfo(v, &arg0, g_ScriptDamageInfoClass);
+        CScriptDamageInfoHolder* pHolder = ScriptNative::Cast<CScriptDamageInfoHolder>(v, &arg0, g_ScriptDamageInfoClass);
         if (pHolder)
         {
             pszName = g_pszDamageSourceNames[pHolder->m_pReadOnly->m_nSourceNameIdx];
@@ -416,7 +416,7 @@ extern "C" s32 SQ_ScriptDamageInfo_GetFlag36(HSQUIRRELVM_Dmg* v)
     u8 bVal;
     if (arg0.m_nType != 0x1000001u)
     {
-        CScriptDamageInfoHolder* pHolder = SQ_GetScriptDamageInfo(v, &arg0, g_ScriptDamageInfoClass);
+        CScriptDamageInfoHolder* pHolder = ScriptNative::Cast<CScriptDamageInfoHolder>(v, &arg0, g_ScriptDamageInfoClass);
         if (pHolder)
         {
             bVal = pHolder->m_pReadOnly->m_bFlag36;

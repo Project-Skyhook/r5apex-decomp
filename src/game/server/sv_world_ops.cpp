@@ -8023,17 +8023,6 @@ void __fastcall sub_140cd9bd0(CBaseEntity* self, void* a, void* b, CBaseEntity* 
     }
 }
 
-// @decomp va=0x140e04dc0 size=122 status=cleaned symbol=sub_140e04dc0
-void __fastcall sub_140e04dc0(CBaseEntity* self, void* a, void* b, CBaseEntity* stopAt) {
-    CBaseEntity* cur = self;
-    for (;;) {
-        CBaseEntity* next = cur->m_hC94.Get();
-        cur = DynamicCast_Ent(next, 0, &g_clsBase_142895798, &g_clsTarget_14289aa08, 0);
-        if (!cur || cur == stopAt)
-            break;
-    }
-}
-
 } // extern "C"
 } // namespace ag_u18
 

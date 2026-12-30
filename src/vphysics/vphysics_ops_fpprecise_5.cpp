@@ -2,6 +2,7 @@
 // @decomp-remove-flags /fp:fast
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/print_stream.h"
 #include <math.h>
 
 // --- Merged from vphysics_ops_fpprecise_6.cpp ---
@@ -12,7 +13,6 @@ namespace QHullW3KFP {
 
 extern "C" {
 void __cdecl QHull_PrintFunc_14058A1C0_w3kqh(const char* fmt, ...);
-void __cdecl qh_fprintf_1401DBCB0_w3kqh(void* fp, const char* fmt, ...);
 __declspec(noreturn) void __fastcall qh_errexit_nr_140588280_w3kqh(s32 exitcode, void* facet, void* ridge);
 
 extern void* g_qh_fout_14d4114a8_w3kqh;
@@ -30,7 +30,7 @@ using namespace QHullW3KFP;
 // @decomp va=0x140560a30 size=387 status=cleaned symbol=qh_scalelast_w3k
 extern "C" DECOMP_NOINLINE void qh_scalelast_w3k(double* points, s32 numpoints, s32 dim, double low, double high, double newhigh) {
     if (g_qh_IStracing_14d410b54_w3kqh >= 4) {
-        qh_fprintf_1401DBCB0_w3kqh(
+        PrintStream_1401DBCB0(
             g_qh_fout_14d4114a8_w3kqh,
             "qh_scalelast: scale last coordinate from [%2.2g, %2.2g] to [0,%2.2g]\n",
             low, high, newhigh);
@@ -76,7 +76,6 @@ namespace ag_u1 {
 namespace QHullFP2W3K {
 
 extern "C" {
-void __cdecl qh_fprintf_1401DBCB0_w3kqf(void* fp, const char* fmt, ...);
 extern s32 g_qh_IStracing_14d410b54_w3kqf;
 extern void* g_qh_fout_14d4114a8_w3kqf;
 }
@@ -93,7 +92,7 @@ extern "C" DECOMP_NOINLINE double qh_distround_w3k(s32 dimension, double maxabs,
     }
     double distround = (static_cast<double>(dimension) * maxdistsum * 1.01 + maxabs) * 2.220446049250313e-16;
     if (g_qh_IStracing_14d410b54_w3kqf >= 4) {
-        qh_fprintf_1401DBCB0_w3kqf(
+        PrintStream_1401DBCB0(
             g_qh_fout_14d4114a8_w3kqf,
             "qh_distround: %2.2g maxabs %2.2g maxsumabs %2.2g maxdistsum %2.2g\n",
             distround, maxabs, maxsumabs, maxdistsum);
@@ -134,7 +133,6 @@ struct facetT {
 };
 
 extern "C" {
-void __cdecl qh_fprintf_1401DBCB0_w3koi(void* fp, const char* fmt, ...);
 void __fastcall qh_distplane_14055B4F0_w3koi(double* point, facetT* facet, double* dist);
 
 extern s32 g_qh_IStracing_14d410b54_w3koi;
@@ -165,7 +163,7 @@ extern "C" DECOMP_NOINLINE void qh_outerinner_w3k(facetT* facet, double* outerpl
                        : g_qh_max_outside_14d411570_w3koi;
             dist += g_qh_DISTround_14d4111a8_w3koi;
             if (g_qh_IStracing_14d410b54_w3koi >= 4) {
-                qh_fprintf_1401DBCB0_w3koi(
+                PrintStream_1401DBCB0(
                     g_qh_fout_14d4114a8_w3koi,
                     "qh_maxouter: max distance from facet to outer plane is %2.2g max_outside is %2.2g\n",
                     dist, g_qh_max_outside_14d411570_w3koi);

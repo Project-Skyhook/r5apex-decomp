@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/script_cast.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 
@@ -130,7 +131,6 @@ extern void* g_CockpitScreenRegeneratorVftable;
 extern u8 g_HudElementTypeTag[];
 
 void FreeSizedRui(void* pMem, size_t nSize);
-void* Script_CastHudElement(void* pObj, void* pObjDup, void* pTypeTag);
 void Panel_SetFlagsHud(CScriptVGuiPanel* pPanel, int nArg, u8 bFlag119, u8 bFlag118);
 void sq_pushhudobj_rui(SQVMHandleRui_t* sqvm, void* pObj);
 
@@ -239,7 +239,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97dd80(void* pObj)
 {
     if (pObj)
     {
-        void* pElem = Script_CastHudElement(pObj, pObj, g_HudElementTypeTag);
+        void* pElem = ScriptNative::Cast<void>(pObj, pObj, g_HudElementTypeTag);
         if (pElem)
         {
             HudElem_Impl_14097ddc0(pElem);
@@ -261,7 +261,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97f970(void* pObj)
 {
     if (pObj)
     {
-        void* pElem = Script_CastHudElement(pObj, pObj, g_HudElementTypeTag);
+        void* pElem = ScriptNative::Cast<void>(pObj, pObj, g_HudElementTypeTag);
         if (pElem)
         {
             HudElem_Impl_14097f9b0(pElem);
@@ -276,7 +276,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97fa20(void* pObj)
 {
     if (pObj)
     {
-        void* pElem = Script_CastHudElement(pObj, pObj, g_HudElementTypeTag);
+        void* pElem = ScriptNative::Cast<void>(pObj, pObj, g_HudElementTypeTag);
         if (pElem)
         {
             HudElem_Impl_14097fa60(pElem);
@@ -291,7 +291,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_97fb30(void* pObj)
 {
     if (pObj)
     {
-        void* pElem = Script_CastHudElement(pObj, pObj, g_HudElementTypeTag);
+        void* pElem = ScriptNative::Cast<void>(pObj, pObj, g_HudElementTypeTag);
         if (pElem)
         {
             HudElem_Impl_14097fb70(pElem);
@@ -306,7 +306,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980460(void* pObj)
 {
     if (pObj)
     {
-        void* pElem = Script_CastHudElement(pObj, pObj, g_HudElementTypeTag);
+        void* pElem = ScriptNative::Cast<void>(pObj, pObj, g_HudElementTypeTag);
         if (pElem)
         {
             HudElem_Impl_1409804a0(pElem);
@@ -321,7 +321,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_980990(void* pObj)
 {
     if (pObj)
     {
-        void* pElem = Script_CastHudElement(pObj, pObj, g_HudElementTypeTag);
+        void* pElem = ScriptNative::Cast<void>(pObj, pObj, g_HudElementTypeTag);
         if (pElem)
         {
             HudElem_Impl_1409809d0(pElem);
@@ -336,7 +336,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981660(void* pObj)
 {
     if (pObj)
     {
-        void* pElem = Script_CastHudElement(pObj, pObj, g_HudElementTypeTag);
+        void* pElem = ScriptNative::Cast<void>(pObj, pObj, g_HudElementTypeTag);
         if (pElem)
         {
             HudElem_Impl_1409816a0(pElem);
@@ -351,7 +351,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_981720(void* pObj)
 {
     if (pObj)
     {
-        void* pElem = Script_CastHudElement(pObj, pObj, g_HudElementTypeTag);
+        void* pElem = ScriptNative::Cast<void>(pObj, pObj, g_HudElementTypeTag);
         if (pElem)
         {
             HudElem_Impl_140981760(pElem);
@@ -366,7 +366,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_982fb0(void* pObj)
 {
     if (pObj)
     {
-        void* pElem = Script_CastHudElement(pObj, pObj, g_HudElementTypeTag);
+        void* pElem = ScriptNative::Cast<void>(pObj, pObj, g_HudElementTypeTag);
         if (pElem)
         {
             HudElem_Impl_140982ff0(pElem);
@@ -388,7 +388,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_984d20(void* pObj)
 {
     if (pObj)
     {
-        void* pElem = Script_CastHudElement(pObj, pObj, g_HudElementTypeTag);
+        void* pElem = ScriptNative::Cast<void>(pObj, pObj, g_HudElementTypeTag);
         if (pElem)
         {
             HudElem_Impl_140984d60(pElem);
@@ -403,7 +403,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_984ea0(void* pObj)
 {
     if (pObj)
     {
-        void* pElem = Script_CastHudElement(pObj, pObj, g_HudElementTypeTag);
+        void* pElem = ScriptNative::Cast<void>(pObj, pObj, g_HudElementTypeTag);
         if (pElem)
         {
             HudElem_Impl_140984ee0(pElem);
@@ -418,7 +418,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_984ff0(void* pObj)
 {
     if (pObj)
     {
-        void* pElem = Script_CastHudElement(pObj, pObj, g_HudElementTypeTag);
+        void* pElem = ScriptNative::Cast<void>(pObj, pObj, g_HudElementTypeTag);
         if (pElem)
         {
             HudElem_Impl_140985030(pElem);
@@ -433,7 +433,7 @@ extern "C" DECOMP_NOINLINE void HudElem_Trampoline_986c00(void* pObj)
 {
     if (pObj)
     {
-        void* pElem = Script_CastHudElement(pObj, pObj, g_HudElementTypeTag);
+        void* pElem = ScriptNative::Cast<void>(pObj, pObj, g_HudElementTypeTag);
         if (pElem)
         {
             HudElem_Impl_140986c40(pElem);

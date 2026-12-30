@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_cast.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
@@ -92,7 +93,6 @@ extern "C" void* g_pHudMgr_WSS;
 extern "C" void* g_pAssetsKV_WSS;
 extern "C" CGlobalVars_WSS* g_pGlobals_WSS;
 
-extern "C" void* SQ_GetTypedEntity_WSS(HSquirrelVM_WSS* v, SQObject_WSS* pObj, void* pDesc);
 extern "C" void SQVM_PushEntObjNull_5a90b0(HSquirrelVM_WSS* v, void* pEnt);
 extern "C" void SQVM_PushEntObjNullGS(HSquirrelVM_WSS* v, void* pEnt);
 extern "C" void SQ_PushString_WSS(HSquirrelVM_WSS* v, const char* psz, s32 len);
@@ -194,7 +194,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_vmcall_140fdfc00(HSquirrelVM_WSS*
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_tent0_140fe33f0(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    void* ent = SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
+    void* ent = ScriptNative::Cast<void>(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
     Entity_DisableLeech_140FA1550(ent);
     return SQ_Finish_WSS(v, 0);
 }
@@ -203,7 +203,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_tent0_140fe33f0(HSquirrelVM_WSS* 
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_tent0_140fe3450(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    void* ent = SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
+    void* ent = ScriptNative::Cast<void>(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
     Entity_EnableLeech_140FA14E0(ent);
     return SQ_Finish_WSS(v, 0);
 }
@@ -222,7 +222,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_hud_vec_f1_1409c3e40(HSquirrelVM_
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_is_leeched_cl_140a1d460(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    IClientNpcCheck_WSS* ent = (IClientNpcCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_141F30CF0);
+    IClientNpcCheck_WSS* ent = (IClientNpcCheck_WSS*)ScriptNative::Cast<void>(v, &obj, &g_EntityClassDesc_WSS_141F30CF0);
     u32 bRes;
     if (!ent->IsNPC())
     {
@@ -241,7 +241,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_is_leeched_cl_140a1d460(HSquirrel
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_is_leeched_sv_140fe34b0(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    IServerNpcCheck_WSS* ent = (IServerNpcCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
+    IServerNpcCheck_WSS* ent = (IServerNpcCheck_WSS*)ScriptNative::Cast<void>(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
     u32 bRes;
     if (!ent->IsNPC())
     {
@@ -260,7 +260,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_is_leeched_sv_140fe34b0(HSquirrel
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_get_target_cl_140a1d500(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    IClientParentCheck_WSS* ent = (IClientParentCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_141F30CF0);
+    IClientParentCheck_WSS* ent = (IClientParentCheck_WSS*)ScriptNative::Cast<void>(v, &obj, &g_EntityClassDesc_WSS_141F30CF0);
     void* pRes;
     if (ent)
     {
@@ -282,7 +282,7 @@ push_ent:
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_get_target_sv_140fe3550(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    IServerValidCheck_WSS* ent = (IServerValidCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
+    IServerValidCheck_WSS* ent = (IServerValidCheck_WSS*)ScriptNative::Cast<void>(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
     void* pRes;
     if (ent && ent->IsValidEnt())
     {
@@ -301,7 +301,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_get_target_sv_140fe3550(HSquirrel
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_flag11_cl_140a1d5a0(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    u8* ent = (u8*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_141F30CF0);
+    u8* ent = (u8*)ScriptNative::Cast<void>(v, &obj, &g_EntityClassDesc_WSS_141F30CF0);
     u32 bRes;
     if (!ent)
     {
@@ -320,7 +320,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_flag11_cl_140a1d5a0(HSquirrel
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_flag11_sv_140fe3600(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    u8* ent = (u8*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
+    u8* ent = (u8*)ScriptNative::Cast<void>(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
     u32 bRes;
     if (!ent)
     {
@@ -339,7 +339,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_flag11_sv_140fe3600(HSquirrel
 extern "C" DECOMP_NOINLINE s32 SQ_WeaponGlobal_ent_valid_action_140fe3170(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    IServerValidCheck_WSS* ent = (IServerValidCheck_WSS*)SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
+    IServerValidCheck_WSS* ent = (IServerValidCheck_WSS*)ScriptNative::Cast<void>(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
     if (!ent)
     {
         DevWarning_8ddb70("Passed in player is null\n");
@@ -615,7 +615,7 @@ static __forceinline s32 SQ_ReadInt_WSS(u8* base, s32 offset)
 extern "C" DECOMP_NOINLINE s32 SQ_TypedEnt_void_140fe3690(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    void* ent = SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
+    void* ent = ScriptNative::Cast<void>(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
     RemoveGrappleTarget_140FA0B80(ent);
     return SQ_Finish_WSS(v, 0);
 }
@@ -624,7 +624,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_TypedEnt_void_140fe3690(HSquirrelVM_WSS* v)
 extern "C" DECOMP_NOINLINE s32 SQ_TypedEnt_void_140fe36f0(HSquirrelVM_WSS* v)
 {
     SQObject_WSS obj = *(SQObject_WSS*)(v->m_pStackBase + 0x10);
-    void* ent = SQ_GetTypedEntity_WSS(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
+    void* ent = ScriptNative::Cast<void>(v, &obj, &g_EntityClassDesc_WSS_1423A29D0);
     AddGrappleTarget_140FA0AD0(ent);
     return SQ_Finish_WSS(v, 0);
 }

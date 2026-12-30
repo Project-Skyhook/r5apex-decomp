@@ -1,6 +1,7 @@
 // Origin SDK public C API entry points (squirrel_vm subsystem range)
 
 #include "tier0/platform.h"
+#include "common/origin_errors.h"
 
 // ---------------------------------------------------------------------------
 // External runtime / Origin SDK symbols
@@ -12,7 +13,6 @@ extern "C" {
     void Origin_Log(u32 level, const char* msg);
     bool Origin_IsInitialized();
     OriginSDK* Origin_GetInstance();
-    const char* Origin_GetErrorString(u32 err);
     s32 Origin_ReportError(u32 err, const char* desc, const char* file, s32 line, const char* func);
 
     s32 OriginSDK_AcceptInviteSync(OriginSDK* sdk, u64 user, const char* other, u32 timeout);

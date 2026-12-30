@@ -3,6 +3,7 @@
 // Media, video, DOF, gamepad, button-pair, pakfile, and class script bindings.
 #include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
+#include "vscript/script_constant.h"
 #include <emmintrin.h>
 
 // ===========================================================================
@@ -1154,7 +1155,6 @@ namespace PakFileScriptReg
 extern "C"
 {
     extern void* g_pScriptVM;
-    void Script_RegisterConst(void* vm, const char* name, s32 val);
     void Script_RegisterFunc(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void Adapter_ClientPakFile_Unload();
     void Adapter_ClientPakFile_RequestAsyncLoad();
@@ -1215,22 +1215,22 @@ extern "C" void RegisterPakFileScriptFunctions()
         Script_AddParam(s_binding_1.m_ParamVec, 0x5);
         s_binding_1.m_pAdapter = (void*)&Adapter_ClientPakFile_Unload;
         Script_RegisterFunc(vm, &s_binding_1, 0, false, false);
-        Script_RegisterConst(vm, "PAK_STATUS_FREED", 0);
-        Script_RegisterConst(vm, "PAK_STATUS_LOAD_PENDING", 1);
-        Script_RegisterConst(vm, "PAK_STATUS_LOAD_REPAK_RUNNING", 2);
-        Script_RegisterConst(vm, "PAK_STATUS_LOAD_REPAK_DONE", 3);
-        Script_RegisterConst(vm, "PAK_STATUS_LOAD_STARTING", 4);
-        Script_RegisterConst(vm, "PAK_STATUS_LOAD_PAKHDR", 5);
-        Script_RegisterConst(vm, "PAK_STATUS_LOAD_PATCH_INIT", 6);
-        Script_RegisterConst(vm, "PAK_STATUS_LOAD_PATCH_EDIT_STREAM", 7);
-        Script_RegisterConst(vm, "PAK_STATUS_LOAD_ASSETS", 8);
-        Script_RegisterConst(vm, "PAK_STATUS_LOADED", 9);
-        Script_RegisterConst(vm, "PAK_STATUS_UNLOAD_PENDING", 10);
-        Script_RegisterConst(vm, "PAK_STATUS_FREE_PENDING", 11);
-        Script_RegisterConst(vm, "PAK_STATUS_CANCELING", 12);
-        Script_RegisterConst(vm, "PAK_STATUS_ERROR", 13);
-        Script_RegisterConst(vm, "PAK_STATUS_INVALID_PAKHANDLE", 14);
-        Script_RegisterConst(vm, "PAK_STATUS_BUSY", 15);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_FREED", 0);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_LOAD_PENDING", 1);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_LOAD_REPAK_RUNNING", 2);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_LOAD_REPAK_DONE", 3);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_LOAD_STARTING", 4);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_LOAD_PAKHDR", 5);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_LOAD_PATCH_INIT", 6);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_LOAD_PATCH_EDIT_STREAM", 7);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_LOAD_ASSETS", 8);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_LOADED", 9);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_UNLOAD_PENDING", 10);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_FREE_PENDING", 11);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_CANCELING", 12);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_ERROR", 13);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_INVALID_PAKHANDLE", 14);
+        ScriptNative::RegisterConstant(vm, "PAK_STATUS_BUSY", 15);
     }
 }
 } // namespace PakFileScriptReg

@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "vscript/script_cast.h"
 #include "mathlib/vector.h"
 #include <intrin.h>
 
@@ -183,7 +184,6 @@ extern void sq_pushinteger(CSQVMCli* sqvm, int val);
 extern void sq_pushbool(CSQVMCli* sqvm, int val);
 extern void sq_pushstring(CSQVMCli* sqvm, const char* str, int len);
 extern void sq_pushasset(CSQVMCli* sqvm, const char* str, int len);
-extern void* sq_getentity(CSQVMCli* sqvm, CSQStackSlotCli* pSlot, void* pTypeDesc);
 
 extern int SQ_Helper_8b5d00(CSQVMCli* sqvm, int mode);
 extern int SQ_Helper_8b7b30(CSQVMCli* sqvm, int a, int b);
@@ -354,7 +354,7 @@ int SQ_Client_8f4b10(CSQVMCli* sqvm)
 int SQ_Client_8f4c20(CSQVMCli* sqvm)
 {
     CSQStackSlotCli slot = sqvm->m_pStack[1];
-    void* pEnt = sq_getentity(sqvm, &slot, g_EntityTypeDescCli);
+    void* pEnt = ScriptNative::Cast<void>(sqvm, &slot, g_EntityTypeDescCli);
     sq_pushbool(sqvm, SQ_Helper_8d4cf0(pEnt));
     return SQ_CheckErrCli(sqvm, 1);
 }

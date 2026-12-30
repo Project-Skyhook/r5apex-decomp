@@ -2,6 +2,7 @@
 
 import difflib
 import io
+import json
 import struct
 import subprocess
 import sys
@@ -12,6 +13,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import check_data_refs
+import export_dashboard_data
 import pefile
 import verify_match as vm
 from auto_perm import store_orders
@@ -23,7 +25,7 @@ from find_easy_unmatched import repeated_windows
 from find_emitted_matches import candidates
 from find_src_clones import instruction_bag
 from find_shared_blocks import coverage, shape
-from phase2_checkpoint import check_new_references
+from phase2_checkpoint import check_new_references, sdk_delta
 from phase2_metrics import hint_usage, source_delta
 from registration_arrays import RegistrationArray, load_arrays
 from static_guards import RUNTIME_TARGETS, guard_targets, load_guards
@@ -33,6 +35,39 @@ from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_sdk_matches_keep_game_denominator(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(
+                export_dashboard_data, "ROOT", Path(folder)):
+            root = Path(folder)
+            cfg = json.loads((vm.ROOT / "decomp.json").read_text())
+            cfg["paths"].update(functions_db="functions.json", overrides_db="overrides.json",
+                                subsystems_config="systems.json", build_dir=".",
+                                dashboard_data="progress.json")
+            base = int(cfg["image_base"], 16)
+            rows = [dict(rva=i, va=hex(base + i), size=8, name="test", subsystem="sample", status=s)
+                    for i, s in [(0, "unmatched"), (8, "sdk"), (16, "sdk")]]
+            (root / "decomp.json").write_text(json.dumps(cfg))
+            (root / "systems.json").write_text(json.dumps({"subsystems": [
+                dict(id="sample", name="Sample", description="Test functions")]}))
+            (root / "functions.json").write_text(json.dumps({"functions": rows}))
+            matches = {r["va"]: {"exact": r["rva"] != 16} for r in rows}
+            (root / "match_results.json").write_text(json.dumps({"functions": matches}))
+            with patch("sys.stdout", io.StringIO()):
+                export_dashboard_data.main()
+            after = json.loads((root / "progress.json").read_text())
+        summary = after["summary"]
+        self.assertEqual((summary["game_bytes"], summary["matched_bytes"]), (8, 8))
+        self.assertEqual((summary["verified_sdk_funcs"], summary["verified_sdk_bytes"]), (1, 8))
+        owners = {base, base + 8}
+        self.assertEqual(sdk_delta({}, after, owners), {hex(base + 8)})
+        self.assertFalse(sdk_delta(after, after, owners))
+        with self.assertRaises(ValueError):
+            sdk_delta({}, after, {base})
+        with self.assertRaises(ValueError):
+            sdk_delta(after, dict(after, verified_sdk={}), {base})
+        with self.assertRaises(ValueError):
+            sdk_delta({}, dict(after, verified_sdk={hex(base): 8}), owners)
+
     def test_vector_fmod_runtime(self):
         # The compiler lowers four independent fmodf calls to this library helper.
         cl, _, _ = vm.find_msvc_cl(None)

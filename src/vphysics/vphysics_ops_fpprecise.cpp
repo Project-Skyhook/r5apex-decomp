@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/print_stream.h"
 #include <math.h>
 #include <stdarg.h>
 #include <stddef.h>
@@ -104,7 +105,6 @@ extern s32 g_qhullStatNewFacet;     // 0x14d411ae8
 extern s32 g_qhullStatMaxFacet;     // 0x14d411af0
 
 extern "C" {
-    void speex_warning_int(void* fp, const char* fmt, ...);                                             // 0x1401dbcb0
     void* qh_memalloc(s32 size);                                                                        // 0x140572950
     void qh_memfree(void* p, s32 size);                                                                 // 0x140572b40
     void* QHull_Memset(void* dst, s32 val, size_t len);                                                 // 0x14119ffd0
@@ -141,7 +141,7 @@ extern "C" DECOMP_NOINLINE double QHull_GetAngle(double* v1, double* v2)
         sum += r * g_qhullRandomFactor;
     }
     if (g_qhullTraceLevel >= 4)
-        speex_warning_int(g_qhullTraceFile, "qh_getangle: %2.2g\n", sum);
+        PrintStream_1401DBCB0(g_qhullTraceFile, "qh_getangle: %2.2g\n", sum);
     return sum;
 }
 
@@ -171,7 +171,7 @@ extern "C" DECOMP_NOINLINE QhFacet* QHull_NewFacet()
         f->offset = g_qhullDistRound;
     f->bits |= 0x41200u;
     if (g_qhullTraceLevel >= 4)
-        speex_warning_int(g_qhullTraceFile, "qh_newfacet: created facet f%d\n", f->id);
+        PrintStream_1401DBCB0(g_qhullTraceFile, "qh_newfacet: created facet f%d\n", f->id);
     return f;
 }
 
@@ -206,11 +206,11 @@ extern "C" DECOMP_NOINLINE void QHull_PrintRidge(void* fp, QhVertex* v1, QhVerte
         return;
     double dist;
     double* center = qh_voronoi_center(v1, v2, ctx, &dist);
-    speex_warning_int(fp, "%d %d %d ", g_qhullDim + 2, qh_pointid(v1->point), qh_pointid(v2->point));
+    PrintStream_1401DBCB0(fp, "%d %d %d ", g_qhullDim + 2, qh_pointid(v1->point), qh_pointid(v2->point));
     for (s32 i = 0; i < g_qhullDim - 1; ++i)
-        speex_warning_int(fp, "%6.16g ", center[i]);
-    speex_warning_int(fp, "%6.16g ", dist);
-    speex_warning_int(fp, "\n");
+        PrintStream_1401DBCB0(fp, "%6.16g ", center[i]);
+    PrintStream_1401DBCB0(fp, "%6.16g ", dist);
+    PrintStream_1401DBCB0(fp, "\n");
 }
 
 // @decomp va=0x14057d8b0 symbol=QHull_NewRidge status=cleaned name=sub_14057d8b0 subsys=physics
@@ -238,7 +238,7 @@ extern "C" DECOMP_NOINLINE QhRidge* QHull_NewRidge()
     r->id = (r->id & ~0xffffffu) | (g_qhullRidgeId & 0xffffffu);
     g_qhullRidgeId++;
     if (g_qhullTraceLevel >= 4)
-        speex_warning_int(g_qhullTraceFile, "qh_newridge: created ridge r%d\n", r->id & 0xffffffu);
+        PrintStream_1401DBCB0(g_qhullTraceFile, "qh_newridge: created ridge r%d\n", r->id & 0xffffffu);
     return r;
 }
 
@@ -259,7 +259,7 @@ extern "C" DECOMP_NOINLINE void QHull_PrintFunc(const char* fmt, ...)
 extern "C" DECOMP_NOINLINE void QHull_DelFacet(QhFacet* facet)
 {
     if (g_qhullTraceLevel >= 5)
-        speex_warning_int(g_qhullTraceFile, "qh_delfacet: delete f%d\n", facet->id);
+        PrintStream_1401DBCB0(g_qhullTraceFile, "qh_delfacet: delete f%d\n", facet->id);
 
     if (facet == g_qhullFacetTail)
         g_qhullFacetTail = nullptr;
@@ -321,7 +321,7 @@ extern "C" DECOMP_NOINLINE void QHull_PrintLine3Geom(void* fp, double* p1, doubl
 {
     if (!fp)
         return;
-    speex_warning_int(fp, "VECT 1 2 1 2 1 # f%d\n", facet->id);
+    PrintStream_1401DBCB0(fp, "VECT 1 2 1 2 1 # f%d\n", facet->id);
     double* a = p1;
     double* b = p2;
     if (dist != 0.0)
@@ -329,13 +329,13 @@ extern "C" DECOMP_NOINLINE void QHull_PrintLine3Geom(void* fp, double* p1, doubl
         a = qh_projectpoint(p1, facet, -dist);
         b = qh_projectpoint(p2, facet, -dist);
     }
-    speex_warning_int(fp, "%8.4g %8.4g %8.4g\n%8.4g %8.4g %8.4g\n", a[0], a[1], 0.0, b[0], b[1], 0.0);
+    PrintStream_1401DBCB0(fp, "%8.4g %8.4g %8.4g\n%8.4g %8.4g %8.4g\n", a[0], a[1], 0.0, b[0], b[1], 0.0);
     if (dist != 0.0)
     {
         qh_memfree(a, g_qhullNormalSize);
         qh_memfree(b, g_qhullNormalSize);
     }
-    speex_warning_int(fp, "%8.4g %8.4g %8.4g 1.0\n", color[0], color[1], color[2]);
+    PrintStream_1401DBCB0(fp, "%8.4g %8.4g %8.4g 1.0\n", color[0], color[1], color[2]);
 }
 
 // @decomp va=0x140583030 symbol=QHull_FilterCoplanarSets status=cleaned name=sub_140583030 subsys=physics
@@ -456,7 +456,6 @@ namespace ag_u1 {
 // Source Engine: QHull precision restart helper compiled with /fp:precise.
 
 extern "C" {
-    void speex_warning_int(void* fp, const char* fmt, const char* msg); // 0x1401dbcb0
     __declspec(noreturn) void QHull_LongJmp(void* env, s32 val);        // 0x14119e7d0
 }
 
@@ -474,7 +473,7 @@ extern "C" DECOMP_NOINLINE void QHull_PrecisionRestart(const char* reason)
     if (g_QHullFlagA && !g_QHullFlagB && !g_QHullFlagC && g_QHullDist < 8.988465674311579e+307)
     {
         if (g_QHullPrintFlag)
-            speex_warning_int(g_QHullStream, "qh_precision: qhull restart because of %s\n", reason);
+            PrintStream_1401DBCB0(g_QHullStream, "qh_precision: qhull restart because of %s\n", reason);
         QHull_LongJmp(g_QHullJmpBuf, 3);
     }
 }

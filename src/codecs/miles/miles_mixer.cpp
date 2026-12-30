@@ -2,6 +2,7 @@
 // Source Engine codecs/miles module (r5apex.exe)
 // @decomp-flags /fp:precise
 
+#include "vscript/script_cast.h"
 #include "tier0/platform.h"
 #include "vscript/script_diagnostics.h"
 #include "mathlib/vector.h"

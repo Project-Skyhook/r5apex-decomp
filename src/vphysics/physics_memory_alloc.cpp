@@ -1,6 +1,7 @@
 // Physics memory allocators, linked lists, freelists, and container growth helpers.
 
 #include "tier0/platform.h"
+#include "tier0/print_stream.h"
 #include <string.h>
 
 // Side A vphysics: linked-list node allocation and cvar pointer list append helpers
@@ -366,7 +367,6 @@ namespace PhysAllocContainerImpl
 
     extern "C" void* g_pWarningCtx_55e0a0;
     extern "C" const char g_szFmt_55e0a0[];
-    extern "C" void SpeexWarningInt(void* ctx, const char* fmt, s32 val);
     extern "C" __declspec(noreturn) void QHullExit(s32 code, s32 a, s32 b);
 }
 
@@ -412,7 +412,7 @@ extern "C" DECOMP_NOINLINE void* QHull_DupPairs(const void* src, s32 count, s32 
     void* dst = MemAlloc()->Alloc(bytes);
     if (!dst)
     {
-        SpeexWarningInt(g_pWarningCtx_55e0a0, g_szFmt_55e0a0, count);
+        PrintStream_1401DBCB0(g_pWarningCtx_55e0a0, g_szFmt_55e0a0, count);
         QHullExit(4, 0, 0);
     }
     memcpy(dst, src, bytes);

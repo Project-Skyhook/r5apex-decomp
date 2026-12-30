@@ -4,6 +4,7 @@
 
 #include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
+#include "vscript/script_constant.h"
 #include "vscript/script_registration.h"
 #include <emmintrin.h>
 
@@ -446,7 +447,6 @@ extern "C"
 {
     extern CSquirrelVM* g_pScriptVM_14D4EA680;
     void w10a_reg_func(CSquirrelVM* vm, ScriptFuncBinding* b, u32 r8, bool bServerOnly, bool bFlag);
-    void w10a_reg_const(CSquirrelVM* vm, const char* name, int val);
     void w10a_call_140bb6af0(CSquirrelVM* vm);
     void w10a_ad_1_140bc76f0();
     void w10a_ad_2_140bc7670();
@@ -514,9 +514,9 @@ extern "C" DECOMP_NOINLINE void RegisterPlaylistOverrideScriptFunctions()
         s_bind_1.m_nFlags = 0;
         w10a_reg_func(pVM, &s_bind_1, 0, false, false);
     }
-    w10a_reg_const(pVM, "MATCHVISIBILITY_PRIVATE", 2);
-    w10a_reg_const(pVM, "MATCHVISIBILITY_LOCKED", 1);
-    w10a_reg_const(pVM, "MATCHVISIBILITY_COUNT", 3);
+    ScriptNative::RegisterConstant(pVM, "MATCHVISIBILITY_PRIVATE", 2);
+    ScriptNative::RegisterConstant(pVM, "MATCHVISIBILITY_LOCKED", 1);
+    ScriptNative::RegisterConstant(pVM, "MATCHVISIBILITY_COUNT", 3);
 }
 
 // @decomp va=0x140bba250 symbol=RegisterPlayerLookupScriptFunctions status=cleaned name=RegisterPlayerLookupScriptFunctions subsys=particles
@@ -3327,7 +3327,6 @@ extern "C"
 {
     extern CSquirrelVM* g_pScriptVM_14D4EA680;
     void w10a_reg_func(CSquirrelVM* vm, ScriptFuncBinding* b, u32 r8, bool bServerOnly, bool bFlag);
-    void w10a_reg_const(CSquirrelVM* vm, const char* name, int val);
     void w10a_ad_2_140bc9b20();
     void w10a_ad_3_140bc9a10();
 }
@@ -3383,11 +3382,11 @@ extern "C" DECOMP_NOINLINE void RegisterMatchScriptFunctions()
         s_bind_2.m_pAdapter = (void*)&w10a_ad_3_140bc9a10;
         w10a_reg_func(pVM, &s_bind_2, 0, false, false);
     }
-    w10a_reg_const(pVM, "CSPUFLAG_SPAWN_POPUP", 1);
-    w10a_reg_const(pVM, "CSPUFLAG_SPAWN_POPUPEXTRA", 2);
-    w10a_reg_const(pVM, "CSPUFLAG_SPAWN_CANDYBOX", 4);
-    w10a_reg_const(pVM, "CSPUFLAG_SPAWN_FOR_PLAYER_DEATH", 8);
-    w10a_reg_const(pVM, "CSPUFLAG_SPAWN_LONG_TIMEOUT", 16);
+    ScriptNative::RegisterConstant(pVM, "CSPUFLAG_SPAWN_POPUP", 1);
+    ScriptNative::RegisterConstant(pVM, "CSPUFLAG_SPAWN_POPUPEXTRA", 2);
+    ScriptNative::RegisterConstant(pVM, "CSPUFLAG_SPAWN_CANDYBOX", 4);
+    ScriptNative::RegisterConstant(pVM, "CSPUFLAG_SPAWN_FOR_PLAYER_DEATH", 8);
+    ScriptNative::RegisterConstant(pVM, "CSPUFLAG_SPAWN_LONG_TIMEOUT", 16);
 }
 } // namespace detail_reg_static
 

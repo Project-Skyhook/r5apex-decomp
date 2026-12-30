@@ -2,6 +2,7 @@
 // HUD element visibility, sizing, and property animation API.
 
 #include "tier0/platform.h"
+#include "vscript/script_cast.h"
 #include "vscript/script_diagnostics.h"
 
 // ---------------------------------------------------------------------------
@@ -207,7 +208,6 @@ extern "C"
     extern u8 g_HudElemTypeTag_he[];
     extern const char g_szEmpty_he[];
 
-    HudElement* CastHudElement_he(void* pUnused, void* pObj, void* pTag);
     AnimSystem* GetHudAnimSystem_he();
     void CancelHudAnim_he(AnimSystem* pSys, HudPanelBase* pPanel, u16 sym, u16 flags);
     void DialogListOp_he(HudPanelBase* pPanel, void* a, void* b);
@@ -216,7 +216,7 @@ extern "C"
 // @decomp va=0x140981ce0 symbol=HudElement_SetVisible status=cleaned name=HudElement_SetVisible subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElement_SetVisible(void* pObj, int bVisible)
 {
-    HudElement* pElem = pObj ? CastHudElement_he(pObj, pObj, g_HudElemTypeTag_he) : nullptr;
+    HudElement* pElem = pObj ? ScriptNative::Cast<HudElement>(pObj, pObj, g_HudElemTypeTag_he) : nullptr;
     if (!pElem)
     {
         DevWarning_8ddb70("First parameter is not a hud element");
@@ -229,7 +229,7 @@ extern "C" DECOMP_NOINLINE void HudElement_SetVisible(void* pObj, int bVisible)
 // @decomp va=0x140981db0 symbol=HudElement_IsVisible status=cleaned name=HudElement_IsVisible subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE int HudElement_IsVisible(void* pObj)
 {
-    HudElement* pElem = pObj ? CastHudElement_he(pObj, pObj, g_HudElemTypeTag_he) : nullptr;
+    HudElement* pElem = pObj ? ScriptNative::Cast<HudElement>(pObj, pObj, g_HudElemTypeTag_he) : nullptr;
     if (!pElem)
     {
         DevWarning_8ddb70("First parameter is not a hud element");
@@ -255,7 +255,7 @@ extern "C" DECOMP_NOINLINE void HudElement_SetSize(HudElement* self, int w, int 
 // @decomp va=0x1409832d0 symbol=HudElement_DialogListOp status=cleaned name=HudElement_DialogListOp subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElement_DialogListOp(void* pObj, void* a, void* b)
 {
-    HudElement* pElem = pObj ? CastHudElement_he(pObj, pObj, g_HudElemTypeTag_he) : nullptr;
+    HudElement* pElem = pObj ? ScriptNative::Cast<HudElement>(pObj, pObj, g_HudElemTypeTag_he) : nullptr;
     if (!pElem)
     {
         DevWarning_8ddb70("First parameter is not a hud element");

@@ -28,3 +28,29 @@ extern "C" DECOMP_NOINLINE void SortClientNames_1409037F0(const char** a, const 
         }
     }
 }
+
+// @decomp va=0x1408e4940 symbol=ParseClientBoolean_1408E4940 status=cleaned name=ParseClientBoolean subsys=client_entities
+extern "C" DECOMP_NOINLINE bool ParseClientBoolean_1408E4940(const char* text, bool* out)
+{
+    if (*text == '1' && !text[1])
+    {
+        *out = true;
+        return true;
+    }
+    if (*text == '0' && !text[1])
+    {
+        *out = false;
+        return true;
+    }
+    if (!Compare_140466D30(text, "true"))
+    {
+        *out = true;
+        return true;
+    }
+    if (!Compare_140466D30(text, "false"))
+    {
+        *out = false;
+        return true;
+    }
+    return false;
+}

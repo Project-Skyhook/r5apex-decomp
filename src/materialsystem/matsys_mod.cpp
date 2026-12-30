@@ -1019,6 +1019,85 @@ extern "C" DECOMP_NOINLINE u16 AllocListNode_140410990(RenderLinkedList::LinkedL
 {
     return list->AllocInternal(g_ListGrowFailures_1696CC564, g_ListIndexFailures_1696CC568);
 }
+
+using RenderCache = RenderLinkedList::LinkedList16<24, 0x10, 0x12>;
+extern "C" RenderCache g_RenderCache_141CFACA0;
+
+struct RenderCacheKey
+{
+    u64 first, second;
+};
+
+static FORCEINLINE void UnlinkCacheNode(RenderCache& list, u16 index)
+{
+    const bool linked = index < u16(list.m_nAllocationCount) && index <= list.m_LastAlloc
+        ? list.m_pMemory[index].Prev() != index : false;
+    if (linked)
+    {
+        auto& node = list.m_pMemory[index];
+        if (node.Prev() != 0xffff)
+            list.m_pMemory[node.Prev()].Next() = node.Next();
+        else
+            list.m_Head = node.Next();
+        if (node.Next() != 0xffff)
+            list.m_pMemory[node.Next()].Prev() = node.Prev();
+        else
+            list.m_Tail = node.Prev();
+
+        node.Next() = index;
+        node.Prev() = index;
+        --list.m_ElementCount;
+    }
+}
+
+// @decomp va=0x1403d1250 symbol=RenderCache_Append status=cleaned name=RenderCache_Append subsys=rendering
+extern "C" void RenderCache_Append(void*, u64 first, u64 second)
+{
+    RenderCacheKey key = { first, second };
+    RenderCache& list = g_RenderCache_141CFACA0;
+    const u16 index = AllocListNode_140410990(&list);
+    if (index == 0xffff)
+        return;
+
+    UnlinkCacheNode(list, index);
+
+    auto& inserted = list.m_pMemory[index];
+    inserted.Next() = 0xffff;
+    const u16 previous = list.m_Tail;
+    inserted.Prev() = previous;
+    list.m_Tail = index;
+    if (previous == 0xffff)
+        list.m_Head = index;
+    else
+        list.m_pMemory[previous].Next() = index;
+
+    ++list.m_ElementCount;
+    std::memcpy(list.m_pMemory[index].pad, &key, sizeof(key));
+}
+
+static FORCEINLINE u16 FindCacheNode(RenderCache& list, u64 first, u64 second)
+{
+    u16 index = list.m_Head;
+    while (index != 0xffff)
+    {
+        const auto& key = *reinterpret_cast<const RenderCacheKey*>(list.m_pMemory[index].pad);
+        if (key.second == second && key.first == first)
+            return index;
+        index = list.m_pMemory[index].Next();
+    }
+    return 0xffff;
+}
+
+// @decomp va=0x1403d1390 symbol=RenderCache_Remove status=cleaned name=RenderCache_Remove subsys=rendering
+extern "C" void RenderCache_Remove(void*, u64 first, u64 second)
+{
+    RenderCache& list = g_RenderCache_141CFACA0;
+    // The caller owns a live entry for this key.
+    const u16 index = FindCacheNode(list, first, second);
+    UnlinkCacheNode(list, index);
+    list.m_pMemory[index].Next() = list.m_FirstFree;
+    list.m_FirstFree = index;
+}
 } // namespace src_m10
 
 // --- Merged from zqrd_alloc64.cpp ---

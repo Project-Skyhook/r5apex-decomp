@@ -2,6 +2,7 @@
 // Origin LSX XML serialization, request transmission, and response parsing.
 
 #include "tier0/platform.h"
+#include "common/origin_errors.h"
 #include <string.h>
 #include <intrin.h>
 
@@ -39,7 +40,6 @@ namespace OriginReq811
     s32 CndBroadcast(void* cnd);
     void ThrowCErr(s32 err);
     s32 ParseInt(const char* s);
-    const char* GetErrStr(s32 err);
     s32 LogErr(s32 err, const char* msg, const char* file, s32 line, const char* func);
 
     struct String
@@ -230,7 +230,7 @@ namespace OriginReq811
             AtomicBool* done = reinterpret_cast<AtomicBool*>(self + ErrOff + 0xA0);
             if (!mtx->TryLock() || done->Load())
             {
-                return LogErr(static_cast<s32>(0xA1080001u), GetErrStr(static_cast<s32>(0xA1080001u)), kFile, 0x78, FuncFn());
+                return LogErr(static_cast<s32>(0xA1080001u), Origin_GetErrorString(static_cast<s32>(0xA1080001u)), kFile, 0x78, FuncFn());
             }
             s32* pErr = reinterpret_cast<s32*>(self + ErrOff);
             *pErr = 0;
@@ -245,7 +245,7 @@ namespace OriginReq811
             reinterpret_cast<Cnd*>(self + ErrOff + 0x08)->NotifyAll();
             done->Store(true);
             mtx->Unlock();
-            return LogErr(*pErr, GetErrStr(*pErr), kFile, 0x74, FuncFn());
+            return LogErr(*pErr, Origin_GetErrorString(*pErr), kFile, 0x74, FuncFn());
         }
     };
 }
@@ -274,7 +274,6 @@ namespace OriginReq
     s32 MtxUnlock(void* mtx);
     s32 CndBroadcast(void* cnd);
     void ThrowCErr(s32 err);
-    const char* GetErrStr(s32 err);
     s32 LogErr(s32 err, const char* msg, const char* file, s32 line, const char* func);
 
     struct String
@@ -435,7 +434,7 @@ namespace OriginReq
             AtomicBool* done = reinterpret_cast<AtomicBool*>(self + ErrOff + 0xA0);
             if (!mtx->TryLock() || done->Load())
             {
-                return LogErr(static_cast<s32>(0xA1080001u), GetErrStr(static_cast<s32>(0xA1080001u)), kFile, 0x78, FuncFn());
+                return LogErr(static_cast<s32>(0xA1080001u), Origin_GetErrorString(static_cast<s32>(0xA1080001u)), kFile, 0x78, FuncFn());
             }
             s32* pErr = reinterpret_cast<s32*>(self + ErrOff);
             *pErr = 0;
@@ -448,7 +447,7 @@ namespace OriginReq
             reinterpret_cast<Cnd*>(self + ErrOff + 0x08)->NotifyAll();
             done->Store(true);
             mtx->Unlock();
-            return LogErr(*pErr, GetErrStr(*pErr), kFile, 0x74, FuncFn());
+            return LogErr(*pErr, Origin_GetErrorString(*pErr), kFile, 0x74, FuncFn());
         }
     };
 }
@@ -485,7 +484,6 @@ namespace OriginSend
     s32 CndTimedWait(void* cnd, void* mtx, const void* xtime);
     void ThrowCErr(s32 err);
     void ThrowCppErr(s32 err);
-    const char* GetErrStr(s32 err);
     s32 LogErr(s32 err, const char* msg, const char* file, s32 line, const char* func);
     extern s32 g_nLogBase;
 
@@ -589,7 +587,7 @@ namespace OriginSend
                 *reinterpret_cast<u64*>(self + ErrOff - 8) = reqId;
                 ((*reinterpret_cast<OriginSDK**>(self + SdkOff))->SendRawXml(
                     reinterpret_cast<typename Payload<ErrOff, Tag>::Type*>(self + 0x10)->Serialize(seq).c_str()),
-                 *reinterpret_cast<s32*>(self + ErrOff) = LogErr(0, GetErrStr(0),
+                 *reinterpret_cast<s32*>(self + ErrOff) = LogErr(0, Origin_GetErrorString(0),
                     "c:\\depot\\r5dev\\thirdparty\\origin-10.6.2.7\\src\\impl\\originsdkimpl.cpp",
                     g_nLogBase + 2, "Origin::OriginSDK::SendXml"));
 

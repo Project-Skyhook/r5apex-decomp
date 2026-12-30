@@ -3,6 +3,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_cast.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
 
@@ -293,7 +294,6 @@ void CPhysBlock_ClearD0(void* pField);
 void SQObject_Assign(SQObjVal* pDst, const SQObjVal* pSrc);
 s32 sq_throwerror(SQVMEx* pVM, const char* pszMsg);
 s32 LookupTable_Find(void* pTable, void* pKey);
-CScriptDamageInfo* Script_CheckUserData(void* pVM, void* pObj, void* pType);
 void* Script_RaiseError(const char* pszMsg, ...);
 void CBaseEntity_CalcAbsolutePosition(CBaseEntityEx* self);
 void CBaseEntity_CalcAbsoluteVelocity(CBaseEntityEx* self);
@@ -572,7 +572,7 @@ extern "C" DECOMP_NOINLINE s32 ScriptDamageInfo_GetField54(void* pObj)
 {
     if (pObj)
     {
-        CScriptDamageInfo* pInfo = Script_CheckUserData(pObj, pObj, &g_ScriptDamageInfoType);
+        CScriptDamageInfo* pInfo = ScriptNative::Cast<CScriptDamageInfo>(pObj, pObj, &g_ScriptDamageInfoType);
         if (pInfo)
             return pInfo->m_pConst->m_nField54;
     }
@@ -585,7 +585,7 @@ extern "C" DECOMP_NOINLINE s32 ScriptDamageInfo_GetField58(void* pObj)
 {
     if (pObj)
     {
-        CScriptDamageInfo* pInfo = Script_CheckUserData(pObj, pObj, &g_ScriptDamageInfoType);
+        CScriptDamageInfo* pInfo = ScriptNative::Cast<CScriptDamageInfo>(pObj, pObj, &g_ScriptDamageInfoType);
         if (pInfo)
             return pInfo->m_pConst->m_nField58;
     }
@@ -598,7 +598,7 @@ extern "C" DECOMP_NOINLINE u32 ScriptDamageInfo_GetField4C(void* pObj)
 {
     if (pObj)
     {
-        CScriptDamageInfo* pInfo = Script_CheckUserData(pObj, pObj, &g_ScriptDamageInfoType);
+        CScriptDamageInfo* pInfo = ScriptNative::Cast<CScriptDamageInfo>(pObj, pObj, &g_ScriptDamageInfoType);
         if (pInfo)
             return pInfo->m_pConst->m_nField4C;
     }
@@ -611,7 +611,7 @@ extern "C" DECOMP_NOINLINE u32 ScriptDamageInfo_GetDamageType(void* pObj)
 {
     if (pObj)
     {
-        CScriptDamageInfo* pInfo = Script_CheckUserData(pObj, pObj, &g_ScriptDamageInfoType);
+        CScriptDamageInfo* pInfo = ScriptNative::Cast<CScriptDamageInfo>(pObj, pObj, &g_ScriptDamageInfoType);
         if (pInfo)
             return pInfo->m_pConst->m_nDamageType;
     }
@@ -624,7 +624,7 @@ extern "C" DECOMP_NOINLINE s32 ScriptDamageInfo_GetCustomDamage(void* pObj)
 {
     if (pObj)
     {
-        CScriptDamageInfo* pInfo = Script_CheckUserData(pObj, pObj, &g_ScriptDamageInfoType);
+        CScriptDamageInfo* pInfo = ScriptNative::Cast<CScriptDamageInfo>(pObj, pObj, &g_ScriptDamageInfoType);
         if (pInfo)
             return pInfo->m_pConst->m_nCustomDamage;
     }
@@ -637,7 +637,7 @@ extern "C" DECOMP_NOINLINE void* ScriptDamageInfo_Validate(void* pObj)
 {
     if (pObj)
     {
-        void* pRes = Script_CheckUserData(pObj, pObj, &g_ScriptDamageInfoType);
+        void* pRes = ScriptNative::Cast<CScriptDamageInfo>(pObj, pObj, &g_ScriptDamageInfoType);
         if (pRes)
             return pRes;
     }
@@ -649,7 +649,7 @@ extern "C" DECOMP_NOINLINE const char* ScriptDamageInfo_GetSourceName(void* pObj
 {
     if (pObj)
     {
-        CScriptDamageInfo* pInfo = Script_CheckUserData(pObj, pObj, &g_ScriptDamageInfoType);
+        CScriptDamageInfo* pInfo = ScriptNative::Cast<CScriptDamageInfo>(pObj, pObj, &g_ScriptDamageInfoType);
         if (pInfo)
             return g_pszDamageSourceNames[pInfo->m_pConst->m_nDamageSourceId];
     }
@@ -662,7 +662,7 @@ extern "C" DECOMP_NOINLINE bool ScriptDamageInfo_IsNotBit21(void* pObj)
 {
     if (pObj)
     {
-        CScriptDamageInfo* pInfo = Script_CheckUserData(pObj, pObj, &g_ScriptDamageInfoType);
+        CScriptDamageInfo* pInfo = ScriptNative::Cast<CScriptDamageInfo>(pObj, pObj, &g_ScriptDamageInfoType);
         if (pInfo)
             return ((pInfo->m_pConst->m_nField4C >> 21) & 1U) == 0;
     }

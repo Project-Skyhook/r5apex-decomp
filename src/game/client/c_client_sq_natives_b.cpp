@@ -1,5 +1,6 @@
 // Client Squirrel native bindings and script entity helpers (part B).
 #include "tier0/platform.h"
+#include "vscript/script_cast.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
 #include <xmmintrin.h>
@@ -884,8 +885,6 @@ extern "C"
     extern u32 g_nSavedIdW9;
     extern Vec3W9 g_vDefaultW9;
 
-    void* sq9_cast(SQVMW9* vm, SQObjectW9* pObj, void* pTag);
-    void* sq9_cast_raw(void* unused, SQObjectW9* pObj, void* pTag);
     void sq9_throw(void* pErr, SQVMW9* vm);
     void sq9_pushbool(SQVMW9* vm, bool bVal);
     void sq9_pushstr(SQVMW9* vm, const char* s, s32 len);
@@ -919,7 +918,7 @@ float Client_GetDefFloatW9(SQObjectW9* pObj)
 {
     if (pObj)
     {
-        CEntWrapW9* pEnt = static_cast<CEntWrapW9*>(sq9_cast_raw(pObj, pObj, g_ScriptDamageInfoTag_142317F20));
+        CEntWrapW9* pEnt = static_cast<CEntWrapW9*>(ScriptNative::Cast<void>(pObj, pObj, g_ScriptDamageInfoTag_142317F20));
         if (pEnt)
         {
             CEntSubW9* pSub = static_cast<CEntSubW9*>(pEnt->m_pSub);
@@ -941,7 +940,7 @@ s32 SqClient_848D50(SQVMW9* vm)
 {
     SQObjectW9* sb = vm->_stackbase;
     SQObjectW9 obj = sb[3];
-    void* pEnt = sq9_cast(vm, &obj, g_ClientEntityTag_141F30CF0);
+    void* pEnt = ScriptNative::Cast<void>(vm, &obj, g_ClientEntityTag_141F30CF0);
     sb = vm->_stackbase;
     s32 a2 = sq_getint9(sb[2]);
     s32 a1 = sq_getint9(sb[1]);
@@ -953,7 +952,7 @@ s32 SqClient_848D50(SQVMW9* vm)
 s32 SqClient_849150(SQVMW9* vm)
 {
     SQObjectW9 obj = vm->_stackbase[1];
-    const char* s = fn_7fa250(sq9_cast(vm, &obj, g_ClientEntityTag_141F30CF0));
+    const char* s = fn_7fa250(ScriptNative::Cast<void>(vm, &obj, g_ClientEntityTag_141F30CF0));
     sq9_pushstr(vm, s, -1);
     return sq_ret9(vm, 1);
 }
@@ -962,7 +961,7 @@ s32 SqClient_849150(SQVMW9* vm)
 s32 SqClient_8FC470(SQVMW9* vm)
 {
     SQObjectW9 obj = vm->_stackbase[1];
-    CEntIdW9* pEnt = static_cast<CEntIdW9*>(sq9_cast(vm, &obj, g_ClientEntityTag_141F30CF0));
+    CEntIdW9* pEnt = static_cast<CEntIdW9*>(ScriptNative::Cast<void>(vm, &obj, g_ClientEntityTag_141F30CF0));
     if (pEnt && reinterpret_cast<bool (*)(void*)>(pEnt->vftable[0x518 / 8])(pEnt))
         g_nSavedIdW9 = pEnt->m_nId;
     else
@@ -977,7 +976,7 @@ s32 SqClient_843C30(SQVMW9* vm)
     Vec3W9 v;
     if (obj._type != 0x1000001u)
     {
-        CEntWrapW9* pEnt = static_cast<CEntWrapW9*>(sq9_cast(vm, &obj, g_ScriptDamageInfoTag_142317F20));
+        CEntWrapW9* pEnt = static_cast<CEntWrapW9*>(ScriptNative::Cast<void>(vm, &obj, g_ScriptDamageInfoTag_142317F20));
         if (pEnt)
         {
             CEntSubVecW9* pSub = static_cast<CEntSubVecW9*>(pEnt->m_pSub);
@@ -1745,7 +1744,6 @@ extern "C"
     extern u8* g_pPlayers7A6W12[];
     extern const char g_szTag7A6W12[];
 
-    void* sq12_cast(SQVMW12* vm, SQObjectW12* pObj, void* pTag);
     void sq12_throw(void* pErr, SQVMW12* vm);
     void sq12_warn(const char* fmt, ...);
     void sq12_pushbool(SQVMW12* vm, bool bVal);
@@ -1769,7 +1767,7 @@ extern "C" {
 s32 SqClient_8F8070(SQVMW12* vm)
 {
     SQObjectW12 obj = vm->_stackbase[8];
-    void* pEnt = sq12_cast(vm, &obj, g_TagEntW12);
+    void* pEnt = ScriptNative::Cast<void>(vm, &obj, g_TagEntW12);
     SQObjectW12* sb = vm->_stackbase;
     float f7 = sq_getfloat12(sb[7]);
     float f6 = sq_getfloat12(sb[6]);

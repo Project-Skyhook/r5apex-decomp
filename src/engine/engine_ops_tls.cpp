@@ -1,3 +1,4 @@
+// @decomp-ltcg
 // @decomp-remove-flags /GT /fp:fast
 // @decomp-flags /GA /fp:precise
 // Engine core job-system TLS helper functions.
@@ -89,3 +90,67 @@ void __fastcall sub_14045b430(u8 newSlot) {
 }
 
 } // extern "C"
+
+struct ISourceVersion
+{
+    struct Vtbl
+    {
+        void* pad[52];
+        s32 (*GetChangeList)(ISourceVersion*); // +0x1a0
+        bool (*HasChangeList)(ISourceVersion*); // +0x1a8
+    }* vtbl;
+};
+
+extern "C" u8 g_bBuildTxtChecked_14C119B86; // 0x14c119b86
+extern "C" u8 g_bBuildTxtLoaded_14C119B85; // 0x14c119b85
+extern "C" u8 g_bChangeListLoaded_14C119B87; // 0x14c119b87
+extern "C" char g_buildTxtBuf_14C119B90[0x40]; // 0x14c119b90
+extern "C" char g_changeListBuf_14C119BD0[0x40]; // 0x14c119bd0
+extern "C" u32 g_mainThreadId_1641E443C; // 0x1641e443c
+extern "C" u32 g_altThreadId_14171BC84; // 0x14171bc84
+extern "C" u32 g_tlsThreadFlag_14D40B954; // 0x14d40b954
+extern "C" ISourceVersion* g_pSourceVersion_14D40B398; // 0x14d40b398
+
+extern "C" {
+    __declspec(dllimport) u32 __stdcall GetCurrentThreadId();
+    bool Engine_ReadVersionFile_140344830(const char* name, char* outBuf, s32 size); // 0x140344830
+    void Format_14047CBE0(char* dst, s32 size, const char* fmt, ...); // 0x14047cbe0
+}
+
+// @decomp va=0x1401ff370 symbol=Engine_GetBuildString status=cleaned name=CEngineClient::vfunc_328 subsys=engine_core
+extern "C" __declspec(noinline) const char* Engine_GetBuildString(void* self)
+{
+    const char* result = g_buildTxtBuf_14C119B90;
+    if (!g_bBuildTxtChecked_14C119B86)
+    {
+        if (GetCurrentThreadId() != g_mainThreadId_1641E443C)
+        {
+            if (GetCurrentThreadId() != g_altThreadId_14171BC84 || g_tlsThreadFlag_14D40B954 != g_tlsJobId_w2he2)
+                goto fallback;
+        }
+        g_bBuildTxtChecked_14C119B86 = 1;
+        g_bBuildTxtLoaded_14C119B85 = Engine_ReadVersionFile_140344830("build.txt", g_buildTxtBuf_14C119B90, 0x40);
+    }
+    if (!g_bBuildTxtLoaded_14C119B85)
+    {
+        result = g_changeListBuf_14C119BD0;
+        if (!g_bChangeListLoaded_14C119B87)
+        {
+            if (!g_pSourceVersion_14D40B398)
+                goto fallback;
+            if (g_pSourceVersion_14D40B398->vtbl->HasChangeList(g_pSourceVersion_14D40B398))
+            {
+                s32 cl = g_pSourceVersion_14D40B398->vtbl->GetChangeList(g_pSourceVersion_14D40B398);
+                Format_14047CBE0(g_changeListBuf_14C119BD0, 0x40, "Change #%d", cl);
+                g_bChangeListLoaded_14C119B87 = 1;
+            }
+            else if (!g_bChangeListLoaded_14C119B87)
+            {
+                goto fallback;
+            }
+        }
+    }
+    return result;
+fallback:
+    return "R5";
+}

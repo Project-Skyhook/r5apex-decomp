@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise
 // Squirrel VM core stack, compilation, constant registration, and error reporting API.
 
+#include "vscript/script_constant.h"
 #include "tier0/platform.h"
 #include <stdarg.h>
 

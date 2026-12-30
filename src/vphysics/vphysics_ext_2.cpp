@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <new>
+#include <intrin.h>
 
 // --- Merged from ps1_surface_copy_large.cpp ---
 namespace src_u0 {
@@ -65,6 +66,8 @@ extern "C" DECOMP_NOINLINE void CopySurface_14058AFE0(Shape* shape, const void* 
 
 // --- Merged from ps1_surface_table_large.cpp ---
 namespace src_u1 {
+extern "C" char* LowerCase_1411C1878(char*);
+extern "C" int ParseInt_1411ADD80(const char*);
 // Source Engine vphysics: CVPhysicsParse::vfunc_6 (ParseSurfaceTable) implementation.
 
 namespace
@@ -91,7 +94,7 @@ struct Parser
         {
             strncpy(key, token, 1024);
             key[1023] = 0;
-            _strlwr(key);
+            LowerCase_1411C1878(key);
         }
         if (strcmp(key, "}") == 0)
             *value = 0;
@@ -102,7 +105,7 @@ struct Parser
             {
                 strncpy(value, token, 1024);
                 value[1023] = 0;
-                _strlwr(value);
+                LowerCase_1411C1878(value);
             }
         }
         current = next;
@@ -137,9 +140,93 @@ extern "C" DECOMP_NOINLINE void ParseSurfaceTable_140594B30(Parser* parser, int*
             return;
         }
         int surface = g_SurfaceProps_14171F278->methods->Index(g_SurfaceProps_14171F278, key);
-        int index = atoi(value);
+        int index = ParseInt_1411ADD80(value);
         if (index < 128)
             table[index] = surface;
+    }
+}
+
+namespace
+{
+struct PackedToken
+{
+    u16 kind;
+    u16 typeIdx;
+    u16 dataIdx;
+    u16 nameIdx;
+};
+
+struct PackedHeader
+{
+    u32 pad00;
+    u16 count;
+};
+
+struct PackedParser
+{
+    void* vtbl;
+    PackedHeader* header;
+    PackedToken* tokens;
+    u16* strOffsets;
+    u8* strData;
+    s32 cur;
+    s32 saved;
+};
+
+struct TypeEntry
+{
+    const char* defaultName;
+    const char* const* names;
+    u64 pad10;
+};
+
+extern "C" TypeEntry g_PackedTypes_14171F280[];
+}
+
+// @decomp va=0x140595ff0 symbol=ReadSurfaceTable_140595FF0 status=cleaned name=ReadSurfaceTable subsys=physics
+extern "C" DECOMP_NOINLINE void ReadSurfaceTable_140595FF0(PackedParser* self, int* destination)
+{
+    u64 outBits = _mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(destination)));
+    int* out = reinterpret_cast<int*>(outBits);
+    self = reinterpret_cast<PackedParser*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(self))));
+
+    for (int i = self->cur; i < self->header->count; ++i)
+    {
+        PackedToken* tok = &self->tokens[i];
+        u16 kind = tok->kind;
+        if (kind == 0)
+        {
+            const char* key;
+            u16 type = tok->typeIdx;
+            if (type >= 7)
+                key = reinterpret_cast<const char*>(self->strData + self->strOffsets[tok->dataIdx]);
+            else if (tok->kind == 0)
+                key = g_PackedTypes_14171F280[tok->typeIdx].names[tok->dataIdx * 4];
+            else
+                key = g_PackedTypes_14171F280[tok->typeIdx].defaultName;
+
+            int value = g_SurfaceProps_14171F278->methods->Index(g_SurfaceProps_14171F278, key);
+            const char* text = reinterpret_cast<const char*>(self->strData + self->strOffsets[self->tokens[i].nameIdx]);
+            int index = ParseInt_1411ADD80(text);
+            if (index < 128)
+                out[index] = value;
+        }
+        else if (kind == 2)
+        {
+            self->cur = i + 1;
+            while (self->cur < self->header->count)
+            {
+                int next = self->cur;
+                u16 token = self->tokens[next].kind;
+                self->cur = next + 1;
+                if (token == 1)
+                {
+                    self->saved = next;
+                    return;
+                }
+            }
+            return;
+        }
     }
 }
 } // namespace src_u1

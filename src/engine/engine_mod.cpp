@@ -1253,6 +1253,27 @@ extern "C" DECOMP_NOINLINE void DecodeTick_140218680(DecodeContext* context, voi
         decoded = reader->Read(32);
     *value = decoded;
 }
+
+// @decomp va=0x14047ae60 symbol=BitRead_ReadIntegralCoord status=cleaned name=CBitRead__ReadBitCoordMPIntegral subsys=engine_core
+extern "C" DECOMP_NOINLINE float BitRead_ReadIntegralCoord(MessageReader* reader)
+{
+    u64 bits;
+    _addcarry_u64(0, reinterpret_cast<u64>(reader), 0, &bits);
+    reader = reinterpret_cast<MessageReader*>(bits);
+
+    float result = 0.f;
+    int negative = 0;
+    const bool inBounds = reader->ReadOne();
+    if (reader->ReadOne())
+    {
+        negative = reader->ReadOne();
+        if (inBounds)
+            result = float(reader->Read(11) + 1);
+        else
+            result = float(reader->Read(16) + 1);
+    }
+    return negative ? -result : result;
+}
 } // namespace src_m8
 
 // --- Merged from zq2e_game_directory.cpp ---

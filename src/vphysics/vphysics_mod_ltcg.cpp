@@ -1,6 +1,6 @@
 // @decomp-ltcg
 // Consolidated Source Engine decompilation unit.
-#include "qhull_state.h"
+#include "vphysics/qhull_state.h"
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -271,15 +271,24 @@ struct Iterator
 };
 }
 
-extern "C" DECOMP_NOINLINE bool IsRecordAfterIterator_14059AD20(void*, const Record* record, const Iterator& iterator)
+// @decomp va=0x14059ad20 symbol=IsRecordAfterIterator_14059AD20 status=cleaned name=IsRecordAfterIterator subsys=physics linkage=internal
+static DECOMP_NOINLINE bool IsRecordAfterIterator_14059AD20(void*, const Record* record, const Iterator& iterator)
 {
     Block* block = iterator.block;
-    if (!block || iterator.index < 0 || iterator.index >= block->count)
-        return false;
+    if (!block) return false;
+    s64 index = iterator.index;
+    if (index < 0) return false;
+    s64 count = static_cast<s64>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(static_cast<u64>(block->count))));
+    if (index >= count) return false;
 
     const Record* first = block->records;
-    if (record >= first && record < first + block->count)
-        return reinterpret_cast<intptr_t>(record) > reinterpret_cast<intptr_t>(block->records + iterator.index);
+    if (record >= first && record < first + count)
+    {
+        u64 step = index * sizeof(Record) + offsetof(Block, records);
+        u64 address;
+        _addcarry_u64(0, step, reinterpret_cast<u64>(block), &address);
+        return reinterpret_cast<s64>(record) > static_cast<s64>(address);
+    }
 
     for (block = block->next; block; block = block->next)
     {
@@ -481,13 +490,13 @@ struct Vertex
     unsigned flags;
 };
 
-extern "C" int qh_fprintf(void*, const char*, ...);
+extern "C" int PrintStream_1401DBCB0(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" void QHullError_140588280(int, void*, void*);
 extern "C" Set* FacetVertices_140568ED0(Facet*, Set*, int);
 extern "C" Set* SetTemp_140584640(int);
 extern "C" Set* qh_other_14D4115F0;
-extern "C" int qh_num_points;
+extern "C" int qh_num_points_14D410D38;
 
 static DECOMP_NOINLINE void SetZero_1405848F0(Set* set, int first, int total)
 {
@@ -500,7 +509,7 @@ extern "C" int PointId_14057D980(void*);
 extern "C" int SetSize_1405845C0(Set*);
 extern "C" Set* PopTemp_140584780();
 extern "C" void PushTemp_140584840(Set*);
-extern "C" Set* qhmem_tempstack;
+extern "C" Set* qhmem_tempstack_14D4116C8;
 extern "C" void qh_memfree(void*, int);
 
 static FORCEINLINE void FreeTemp(Set* set)
@@ -510,7 +519,7 @@ static FORCEINLINE void FreeTemp(Set* set)
     {
         PushTemp_140584840(last);
         QHullPrint_14058a1c0("qhull internal error (qh_settempfree): set %p (size %d) was not last temporary allocated (depth %d, set %p, size %d)\n",
-                             set, SetSize_1405845C0(set), SetSize_1405845C0(qhmem_tempstack) + 1, last, SetSize_1405845C0(last));
+                             set, SetSize_1405845C0(set), SetSize_1405845C0(qhmem_tempstack_14D4116C8) + 1, last, SetSize_1405845C0(last));
         QHullError_140588280(5, nullptr, nullptr);
     }
     int bytes = set->capacity * 8 + 16;
@@ -530,7 +539,7 @@ static FORCEINLINE void FreeTemp(Set* set)
 extern "C" DECOMP_NOINLINE void PrintExtremeIds_14056C4F0(void* fp, Facet* list, Set* facets, int all)
 {
     int count = 0;
-    int total = qh_num_points + SetSize_1405845C0(qh_other_14D4115F0);
+    int total = qh_num_points_14D410D38 + SetSize_1405845C0(qh_other_14D4115F0);
     Set* points = SetTemp_140584640(total);
     SetZero_1405848F0(points, 0, total);
     Set* vertices = FacetVertices_140568ED0(list, facets, all);
@@ -550,7 +559,7 @@ extern "C" DECOMP_NOINLINE void PrintExtremeIds_14056C4F0(void* fp, Facet* list,
         }
         FreeTemp(vertices);
     }
-    qh_fprintf(fp, "%d\n", count);
+    PrintStream_1401DBCB0(fp, "%d\n", count);
     if (points)
     {
         void** it = points->entries;
@@ -559,7 +568,7 @@ extern "C" DECOMP_NOINLINE void PrintExtremeIds_14056C4F0(void* fp, Facet* list,
         int n = SetSize_1405845C0(points);
         for (__int64 i = 0; i < n; ++i, point = *++it, ++index)
             if (point)
-                qh_fprintf(fp, "%d\n", index);
+                PrintStream_1401DBCB0(fp, "%d\n", index);
         FreeTemp(points);
     }
 }
@@ -570,7 +579,7 @@ extern "C" void qh_point_add(Set*, void*, void*);
 // @decomp va=0x140583380 symbol=qh_pointvertex status=cleaned name=qh_pointvertex subsys=physics
 extern "C" DECOMP_NOINLINE Set* qh_pointvertex()
 {
-    int total = SetSize_1405845C0(qh_other_14D4115F0) + qh_num_points;
+    int total = SetSize_1405845C0(qh_other_14D4115F0) + qh_num_points_14D410D38;
     Set* points = SetTemp_140584640(total);
     SetZero_1405848F0(points, 0, total);
     for (Vertex* vertex = g_VertexList_14D411510; vertex && vertex->next; vertex = vertex->next)
@@ -610,14 +619,14 @@ struct Vertex
     unsigned visit;
     unsigned flags;
 };
-extern "C" int qh_fprintf(void*, const char*, ...);
+extern "C" int PrintStream_1401DBCB0(void*, const char*, ...);
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" void QHullError_140588280(int, void*, void*);
 extern "C" int PointId_14057D980(void*);
 extern "C" int SetSize_1405845C0(Set*);
 extern "C" Set* PopTemp_140584780();
 extern "C" void PushTemp_140584840(Set*);
-extern "C" Set* qhmem_tempstack;
+extern "C" Set* qhmem_tempstack_14D4116C8;
 extern "C" void qh_memfree(void*, int);
 
 extern "C" void SetPrint_140584480(void*, const char*, Set*);
@@ -650,10 +659,10 @@ static FORCEINLINE void FreeTemp(Set* set)
         PushTemp_140584840(last);
         if (expand)
             QHullPrint_14058a1c0("qhull internal error (qh_settempfree): set %p (size %d) was not last temporary allocated (depth %d, set %p, size %d)\n",
-                             set, Size(set), Size(qhmem_tempstack) + 1, last, Size(last));
+                             set, Size(set), Size(qhmem_tempstack_14D4116C8) + 1, last, Size(last));
         else
             QHullPrint_14058a1c0("qhull internal error (qh_settempfree): set %p (size %d) was not last temporary allocated (depth %d, set %p, size %d)\n",
-                             set, SetSize_1405845C0(set), SetSize_1405845C0(qhmem_tempstack) + 1, last, SetSize_1405845C0(last));
+                             set, SetSize_1405845C0(set), SetSize_1405845C0(qhmem_tempstack_14D4116C8) + 1, last, SetSize_1405845C0(last));
         QHullError_140588280(5, nullptr, nullptr);
     }
     int bytes = set->capacity * 8 + 16;
@@ -677,7 +686,7 @@ static DECOMP_NOINLINE void SetZero_1405848F0(Set* set, int first, int total)
         *reinterpret_cast<int*>(&set->entries[set->capacity]) = total + 1;
 }
 
-extern "C" int qh_num_points, qh_cdd_14D410B08;
+extern "C" int qh_num_points_14D410D38, qh_cdd_14D410B08;
 extern "C" int qh_keep_14D410B60, qh_keep_14D410B5C, qh_keep_14D410D2C;
 extern "C" char qh_command_14D410D5C[], qh_input_14D410E5C[];
 extern "C" Set* qh_other_14D4115F0;
@@ -701,7 +710,7 @@ __forceinline void Collect(Set* result, Facet* f, int all)
 // @decomp va=0x140570550 symbol=PrintPoints_140570550 status=cleaned name=PrintPoints subsys=physics
 extern "C" DECOMP_NOINLINE void PrintPoints_140570550(void* fp, Facet* list, Set* facets, int all)
 {
-    int total = qh_num_points + SetSize_1405845C0(qh_other_14D4115F0);
+    int total = qh_num_points_14D410D38 + SetSize_1405845C0(qh_other_14D4115F0);
     int count = 0;
     Set* points = SetTemp_140584640(total);
     SetZero_1405848F0(points, 0, total);
@@ -744,9 +753,9 @@ extern "C" DECOMP_NOINLINE void PrintPoints_140570550(void* fp, Facet* list, Set
                 ++count;
     }
     if (qh_cdd_14D410B08)
-        qh_fprintf(fp, "%s | %s\nbegin\n%d %d real\n", qh_input_14D410E5C, qh_command_14D410D5C, count, qh_hull_dim_14D410D30 + 1);
+        PrintStream_1401DBCB0(fp, "%s | %s\nbegin\n%d %d real\n", qh_input_14D410E5C, qh_command_14D410D5C, count, qh_hull_dim_14D410D30 + 1);
     else
-        qh_fprintf(fp, "%d\n%d\n", qh_hull_dim_14D410D30, count);
+        PrintStream_1401DBCB0(fp, "%d\n%d\n", qh_hull_dim_14D410D30, count);
     if (points)
     {
         void** it = points->entries;
@@ -757,21 +766,21 @@ extern "C" DECOMP_NOINLINE void PrintPoints_140570550(void* fp, Facet* list, Set
             if (!point)
                 continue;
             if (qh_cdd_14D410B08)
-                qh_fprintf(fp, "1 ");
+                PrintStream_1401DBCB0(fp, "1 ");
             if (fp)
             {
                 int d = qh_hull_dim_14D410D30;
                 while (d--)
                 {
                     double value = *point++;
-                    qh_fprintf(fp, "%6.16g ", value);
+                    PrintStream_1401DBCB0(fp, "%6.16g ", value);
                 }
-                qh_fprintf(fp, "\n");
+                PrintStream_1401DBCB0(fp, "\n");
             }
         }
     }
     if (qh_cdd_14D410B08)
-        qh_fprintf(fp, "end\n");
+        PrintStream_1401DBCB0(fp, "end\n");
     if (points)
         FreeTemp<true>(points);
 }

@@ -84,6 +84,66 @@ class MatchingTools(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, r"client\.jsonl:2 unreadable draft"):
                 deferred_work.check_journals()
 
+    def test_retry_queue_indexes_wins_and_checks_each_current_header_once(self):
+        import sqlite3
+        from contextlib import closing
+
+        first, second = "0x140001000", "0x140002000"
+        fresh, old, unverified, unrelated = ("0x140003000", "0x140004000", "0x140005000", "0x140006000")
+        delayed = "0x140007000"
+        with tempfile.TemporaryDirectory() as folder, closing(sqlite3.connect(":memory:")) as db:
+            work = Path(folder)
+            header = work / "draft.h"
+            header.write_bytes(b"current")
+            current = deferred_work.digest(b"current")
+            previous = deferred_work.digest(b"previous")
+            catalog = work / "functions.json"
+            catalog.write_text(json.dumps({"functions": [
+                {"va": va, "size": 100, "status": "unmatched"} for va in (first, second)
+            ]}))
+
+            def resolve(path):
+                return catalog if path == "config/functions.json" else Path(path)
+
+            def attempt(va, at, pct, header_digest, snapshot):
+                payload = dict(file="draft.cpp", pct=pct, cause="register allocation",
+                               related=[], dependencies=[])
+                return (snapshot, "client", va, 0, pct, at, 3, json.dumps(payload), snapshot,
+                        json.dumps({str(header): header_digest}))
+
+            with patch.multiple(deferred_work, WORK=work, Path=resolve):
+                deferred_work.ingest(db, set())
+                db.executemany("INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?)", [
+                    attempt(first, 10, 99, current, "best"),
+                    attempt(first, 20, 85, previous, "latest"),
+                    attempt(second, 20, 96, current, "other"),
+                ])
+                for va, at, techniques in [
+                    (fresh, 21, ["REGISTER allocation", "register"]),
+                    (old, 5, ["register allocation"]),
+                    (unverified, 22, ["register allocation"]),
+                    (unrelated, 23, ["alignment"]),
+                    (delayed, 5, ["register allocation"]),
+                ]:
+                    payload = json.dumps(dict(va=va, techniques=techniques))
+                    db.execute("INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?)",
+                               (va, "client", va, 1, 100, at, 3, payload, None, "{}"))
+                db.executemany("INSERT INTO matched VALUES (?,?)",
+                               [(fresh, 1), (old, 20), (unverified, 22), (delayed, 22)])
+                verified = {fresh, old, unrelated, delayed}
+                with patch.object(Path, "read_bytes", autospec=True, side_effect=Path.read_bytes) as read:
+                    queue = deferred_work.retry_queue(db, verified)
+                    read.assert_called_once_with(header)
+                technique = f"technique from {fresh}"
+                delayed_technique = f"technique from {delayed}"
+                self.assertEqual([(row["va"], row["snapshot"], row["reasons"]) for row in queue], [
+                    (first, "best", [f"changed {header}", technique, delayed_technique]),
+                    (second, "other", [technique, delayed_technique]),
+                ])
+                header.write_bytes(b"previous")
+                queue = deferred_work.retry_queue(db, verified)
+                self.assertEqual([row["va"] for row in queue if row["dependency_changed"]], [second])
+
     def test_stack_cookie_targets(self):
         binary = vm.ROOT / vm.load_config()["binary_path"]
         if not binary.is_file():
@@ -834,18 +894,84 @@ class MatchingTools(unittest.TestCase):
         self.assertEqual(list(options), [f"materialize_{local_line}"])
         self.assertIn("int localInput = Read();", options[f"materialize_{local_line}"])
 
+    def test_materialize_args_selects_one_annotated_function(self):
+        from auto_perm import materialize_args
+
+        src = """#if DISABLED
+// @decomp va=0xa0 symbol=Inactive
+void Inactive(int thing) {}
+#endif
+// @decomp va=0x10 symbol=Other
+void Other(int other) {}
+// @decomp va=0x20 symbol=Example
+extern "C" void Example(
+    int value, u64 wide, const Widget*widget, Widget const* fallback,
+    const int fixed, int& alias, volatile int changing, Widget* const frozen,
+    volatile Widget* volatileWidget, unsigned int
+) noexcept {
+    // This comment and the two other functions must stay untouched.
+    Consume(value, wide, widget, fallback);
+}
+"""
+        with self.assertRaisesRegex(ValueError, "more than one function"):
+            materialize_args(src)
+        with self.assertRaisesRegex(ValueError, "hexadecimal"):
+            materialize_args(src, "bad-number")
+        with self.assertRaisesRegex(ValueError, "selected active annotation"):
+            materialize_args(src, "0xa0")
+        options = dict(materialize_args(src, "0x20"))
+        self.assertEqual(len(options), 8)
+        self.assertEqual(len(materialize_args(src, "0x20", 3)), 3)
+        self.assertIn("int valueInput, u64 wide", options["materialize_args_carry_value"])
+        self.assertIn("_addcarry_u32(0, static_cast<unsigned>(valueInput)", options["materialize_args_carry_value"])
+        self.assertIn("_mm_cvtsi128_si64(_mm_cvtsi64_si128(static_cast<unsigned __int64>(wideInput)))",
+                      options["materialize_args_simd_wide"])
+        self.assertIn("const Widget*widgetInput", options["materialize_args_simd_widget"])
+        self.assertIn("const Widget* widget = reinterpret_cast<const Widget*>(widgetBits);",
+                      options["materialize_args_simd_widget"])
+        self.assertIn("Widget const* fallback = reinterpret_cast<Widget const*>(fallbackBits);",
+                      options["materialize_args_carry_fallback"])
+        for variant in options.values():
+            self.assertEqual(variant.count("Input"), 2)
+            self.assertIn("void Other(int other) {}", variant)
+            self.assertIn("Consume(value, wide, widget, fallback);", variant)
+
+    def test_materialize_args_skips_ambiguous_signatures_and_bodies(self):
+        from auto_perm import materialize_args
+
+        annotated = "// @decomp va=0x10 symbol=Example\n"
+        definitions = (
+            "void Example(int value = 1) {}",
+            "void Example(int value, int defaulted = Other(1, 2)) {}",
+            "void Example(int value /* Units */) {}",
+            "void Example(int value, ...) {}",
+            "void Example(int value);\nvoid Unannotated(int other) {}",
+            "constexpr int Example(int value) { return value; }",
+            "void Example(int value) {\n#if ACTIVE\n    Consume(value);\n#endif\n}",
+            "void Example(int value) {",
+        )
+        for definition in definitions:
+            with self.subTest(definition=definition):
+                self.assertEqual(materialize_args(annotated + definition), [])
+        self.assertEqual(len(materialize_args(annotated + "void Example(int value) {}")), 2)
+        disguised = 'const char* text = R"foo(\n' + annotated + ')foo";\n'
+        with self.assertRaisesRegex(ValueError, "selected active annotation"):
+            materialize_args(disguised + "void Unannotated(int value) {}")
+
     def test_materialize_checks_baseline_before_variants(self):
         import auto_perm
 
         cases = [(option, baseline, gates_pass, expected)
-                 for option, variant in (("--materialize", "materialize_2"),
-                                         ("--materialize-simd", "materialize_simd_2"))
+                 for option, variants in (("--materialize", ["materialize_3"]),
+                                          ("--materialize-simd", ["materialize_simd_3"]),
+                                          ("--materialize-args", ["materialize_args_carry_n",
+                                                                  "materialize_args_simd_n"]))
                  for baseline, gates_pass, expected in ((None, False, ["baseline"]),
                                                         (True, True, ["baseline"]),
-                                                        (True, False, ["baseline", variant]))]
+                                                        (True, False, ["baseline", *variants]))]
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder) / "example.cpp"
-            source.write_text("void Run() {\n    int n = Read();\n}\n")
+            source.write_text("// @decomp va=0x1 symbol=Run\nvoid Run(int n) {\n    int x = Read();\n}\n")
             for option, baseline, gates_pass, expected in cases:
                 with self.subTest(option=option, baseline=baseline, gates_pass=gates_pass):
                     row = dict(errors={1: 0}, exact=True, path=source, pct=100.0,
@@ -871,7 +997,8 @@ class MatchingTools(unittest.TestCase):
                                 auto_perm.main()
                         else:
                             auto_perm.main()
-                    self.assertEqual(called, expected)
+                    self.assertEqual(called[:1], expected[:1])
+                    self.assertCountEqual(called[1:], expected[1:])
 
     def test_store_orders(self):
         block = ["    p->a = x;\n", "    p->b = 0;\n", "    *reinterpret_cast<int*>(data + 8) = y;\n"]

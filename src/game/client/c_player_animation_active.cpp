@@ -90,3 +90,28 @@ extern "C" DECOMP_NOINLINE bool IsAnimationActive_14086E8F0(PlayerAnimation* __r
     }
     return false;
 }
+
+// @decomp va=0x14086e850 symbol=IsAnimationGroupActive_14086E850 status=cleaned name=IsAnimationGroupActive subsys=client_entities
+extern "C" DECOMP_NOINLINE bool IsAnimationGroupActive_14086E850(PlayerAnimation* self, int index)
+{
+    self = reinterpret_cast<PlayerAnimation*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<unsigned __int64>(self))));
+
+    const int activity = Entity_GetSequenceActivity_1405FA690(self, self->sequence[index]);
+    switch (activity)
+    {
+    case 802:
+    case 803:
+    case 804:
+    case 806:
+    case 807:
+    case 809:
+    case 810:
+        if (!self->sequenceActive[index])
+            return false;
+        return self->cycle[index] < 1.0f;
+    case 805:
+    case 808:
+    default:
+        return false;
+    }
+}

@@ -10,6 +10,7 @@ import json
 import re
 import sqlite3
 import time
+from collections import defaultdict
 from contextlib import closing
 from pathlib import Path
 
@@ -123,8 +124,17 @@ def retry_queue(db, verified):
     catalog = json.loads(Path("config/functions.json").read_text())["functions"]
     sizes = {address(f["va"]): f["size"] for f in catalog if f["status"] == "unmatched"}
     matched = dict(db.execute("SELECT va,recorded FROM matched"))
-    wins = [(at, json.loads(payload)) for at, payload in db.execute(
-        "SELECT recorded,payload FROM events WHERE won=1") if address(json.loads(payload)["va"]) in verified]
+    keyword_pattern = re.compile(r"[a-z]{5,}")
+    wins_by_keyword = defaultdict(list)
+    for at, payload in db.execute("SELECT recorded,payload FROM events WHERE won=1"):
+        win = json.loads(payload)
+        va = address(win["va"])
+        if va in verified:
+            # A reported technique becomes eligible only once the win has been verified.
+            available = max(at, matched.get(va, at))
+            for keyword in set(keyword_pattern.findall(str(win["techniques"]).lower())):
+                wins_by_keyword[keyword].append((available, win["va"]))
+    header_digests = {}
     queue = []
     for va, last, total in db.execute("SELECT va,max(recorded),max(total) FROM events WHERE won=0 GROUP BY va"):
         if va in verified or va not in sizes:
@@ -143,15 +153,18 @@ def retry_queue(db, verified):
             if match and matched.get(address(match[1]), 0) > last:
                 reasons.append(f"matched {name}")
         for name, old in json.loads(headers).items():
-            if not Path(name).is_file() or digest(Path(name).read_bytes()) != old:
+            if name not in header_digests:
+                path = Path(name)
+                header_digests[name] = digest(path.read_bytes()) if path.is_file() else None
+            if header_digests[name] is None or header_digests[name] != old:
                 reasons.append(f"changed {name}")
         dependency_changed = bool(reasons)
         if len(verified) >= total + 250:
             reasons.append("250 more matches")
-        keywords = set(re.findall(r"[a-z]{5,}", str(row["cause"]).lower()))
-        for at, win in wins:
-            if at > last and keywords.intersection(re.findall(r"[a-z]{5,}", str(win["techniques"]).lower())):
-                reasons.append(f"technique from {win['va']}")
+        for keyword in set(keyword_pattern.findall(str(row["cause"]).lower())):
+            for at, win_va in wins_by_keyword.get(keyword, ()):
+                if at > last:
+                    reasons.append(f"technique from {win_va}")
         if reasons:
             queue.append(dict(va=va, pct=row["pct"], file=row["file"], snapshot=snapshot,
                               worker=worker, target_bytes=sizes[va], dependency_changed=dependency_changed,

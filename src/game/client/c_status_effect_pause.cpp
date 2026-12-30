@@ -133,4 +133,42 @@ extern "C" DECOMP_NOINLINE int StatusEffect_Pause_14089D3A0(Entity* __restrict e
     }
     return changed;
 }
+// @decomp va=0x14089d220 symbol=StatusEffect_Remove_14089D220 status=cleaned name=StatusEffect_Remove subsys=client_entities
+extern "C" DECOMP_NOINLINE bool StatusEffect_Remove_14089D220(Entity* entity, u32 id)
+{
+    Effects list;
+    if (!list.Get(entity))
+        return false;
+    if (id & 1)
+    {
+        for (size_t i = 0; i < list.endlessCount; ++i)
+        {
+            if (id == list.endless[i].id)
+            {
+                list.endless[static_cast<int>(i)].id = 0;
+                Notify(entity);
+                return true;
+            }
+        }
+    }
+    else
+    {
+        const float now = g_Globals_14171F448->current;
+        for (size_t i = 0; i < list.timedCount; ++i)
+        {
+            const Timed& effect = list.timed[i];
+            if (now > effect.end && !(effect.remaining > 0.f))
+                continue;
+            if (id == effect.id)
+            {
+                Timed& match = list.timed[static_cast<int>(i)];
+                match.end = 0.f;
+                match.remaining = 0.f;
+                Notify(entity);
+                return true;
+            }
+        }
+    }
+    return false;
+}
 }

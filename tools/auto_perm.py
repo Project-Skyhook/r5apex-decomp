@@ -99,12 +99,17 @@ _CPP_NONCODE = re.compile(
 )
 
 
-def _materialize_code(src: str) -> str:
+def _materialize_code(src: str, *, keep_annotations: bool = False) -> str:
     """Mask non-code and conditional preprocessor regions without moving offsets."""
     def blank(text):
         return re.sub(r"[^\n]", " ", text)
 
-    code = _CPP_NONCODE.sub(lambda match: blank(match[0]), src)
+    def mask(match):
+        if keep_annotations and re.fullmatch(r"// @decomp [^\n]*", match[0]):
+            return match[0]
+        return blank(match[0])
+
+    code = _CPP_NONCODE.sub(mask, src)
     depth = 0
     continued = False
     lines = []
@@ -117,6 +122,19 @@ def _materialize_code(src: str) -> str:
             depth = max(depth - 1, 0)
         continued = bool(continued or directive) and line.rstrip().endswith("\\")
     return "".join(lines)
+
+
+def _materialize_bits(declared, name, *, pointer, narrow, simd):
+    storage = "unsigned" if narrow else "unsigned __int64"
+    cast = "reinterpret_cast" if pointer else "static_cast"
+    input_bits = f"{cast}<{storage}>({name}Input)"
+    width = 32 if narrow else 64
+    if simd:
+        simd_bits = f"_mm_cvtsi128_si{width}(_mm_cvtsi{width}_si128({input_bits}))"
+        lines = [f"{storage} {name}Bits = {simd_bits};"]
+    else:
+        lines = [f"{storage} {name}Bits;", f"_addcarry_u{width}(0, {input_bits}, 0, &{name}Bits);"]
+    return [*lines, f"{declared} {name} = {cast}<{declared}>({name}Bits);"]
 
 
 def materialize_locals(src: str, max_variants: int = 32, *, simd: bool = False) -> list[tuple[str, str]]:
@@ -165,26 +183,104 @@ def materialize_locals(src: str, max_variants: int = 32, *, simd: bool = False) 
                 re.search(rf"\b{re.escape(name)}\b", expr) or "{" in expr or
                 kind.startswith("auto") or expr.strip() in ("nullptr", "NULL", "0")):
             continue
-        narrow = kind in ("unsigned", "int", "u32", "s32")
-        storage = "unsigned" if narrow else "unsigned __int64"
         declared = (qualifier or "") + kind
-        cast = "reinterpret_cast" if pointer else "static_cast"
-        input_bits = f"{cast}<{storage}>({name}Input)"
-        width = 32 if narrow else 64
-        if simd:
-            simd_bits = f"_mm_cvtsi128_si{width}(_mm_cvtsi{width}_si128({input_bits}))"
-            bit_lines = [f"{storage} {name}Bits = {simd_bits};"]
-        else:
-            bit_lines = [f"{storage} {name}Bits;", f"_addcarry_u{width}(0, {input_bits}, 0, &{name}Bits);"]
         lines = [
             f"{declared} {name}Input = {expr};",
-            *bit_lines,
-            f"{declared} {name} = {cast}<{declared if pointer else kind}>({name}Bits);",
+            *_materialize_bits(declared, name, pointer=pointer,
+                               narrow=kind in ("unsigned", "int", "u32", "s32"), simd=simd),
         ]
         line_number = src.count("\n", 0, match.start()) + 1
         tag = f"{'materialize_simd' if simd else 'materialize'}_{line_number}"
         replacement = "\n".join(indent + line for line in lines)
         results.append((tag, include + src[:match.start()] + replacement + src[match.end():]))
+    return results
+
+
+_ARG_INTEGER = re.compile(
+    r"(?P<type>(?:unsigned|signed)(?:[ \t]+int)?|int|u32|s32|u64|s64|size_t|ptrdiff_t|uintptr_t)"
+    r"[ \t]+(?P<name>[A-Za-z_]\w*)"
+)
+_ARG_POINTER = re.compile(
+    r"(?P<type>(?:const[ \t]+)?[A-Za-z_]\w*(?:::[A-Za-z_]\w*)*(?:[ \t]+const)?[ \t]*\*)"
+    r"[ \t]*(?P<name>[A-Za-z_]\w*)"
+)
+
+
+def materialize_args(src: str, target_va: str | None = None, max_variants: int = 32) -> list[tuple[str, str]]:
+    """Try carry and SIMD transfers for one typed parameter of a direct definition."""
+    code = _materialize_code(src, keep_annotations=True)
+    annotations = []
+    for line in re.finditer(r"(?m)^[ \t]*// @decomp [^\n]*", code):
+        entries = vm.parse_source_directives(line[0])[3]
+        if entries:
+            annotations.append((line.end(), int(entries[0]["va"], 16)))
+    if target_va is None and len(annotations) > 1:
+        raise ValueError("--materialize-args requires --va when more than one function is annotated")
+    if target_va is not None:
+        try:
+            address = int(target_va, 16)
+        except ValueError:
+            raise ValueError("--va must be a hexadecimal address") from None
+        annotations = [(end, va) for end, va in annotations if va == address]
+    if len(annotations) != 1:
+        raise ValueError("--materialize-args requires exactly one selected active annotation")
+    annotation_end = annotations[0][0]
+    signature = re.match(
+        r"\s*(?P<head>[A-Za-z_][A-Za-z_0-9:\s*&]+)\("
+        r"(?P<params>[A-Za-z_0-9,:\s*&]*)\)\s*(?:const\s*)?(?:noexcept\s*)?\{",
+        code[annotation_end:],
+    )
+    if not signature or len(signature["head"].split()) < 2:
+        return []
+    if re.search(r"\b(?:constexpr|consteval|volatile)\b", signature["head"]):
+        return []
+    body_start = annotation_end + signature.end()
+    signature_source = src[annotation_end:body_start]
+    if re.search(r"(?m)^[ \t]*#|/\*|//|\\\r?\n", signature_source):
+        return []
+
+    depth = 1
+    for brace in re.finditer(r"[{}]", code[body_start:]):
+        depth += 1 if brace[0] == "{" else -1
+        if depth == 0:
+            break
+    if depth:
+        return []
+    body_end = body_start + brace.start()
+    if re.search(r"(?m)^[ \t]*#", src[body_start:body_end]):
+        return []
+
+    params_start = annotation_end + signature.start("params")
+    results = []
+    for segment in re.finditer(r"[^,]+", signature["params"]):
+        text = segment[0]
+        start = params_start + segment.start() + len(text) - len(text.lstrip())
+        text = text.strip()
+        if re.search(r"\b(?:volatile|restrict|__restrict|__restrict__)\b", text):
+            continue
+        pointer = _ARG_POINTER.fullmatch(text)
+        param = pointer or _ARG_INTEGER.fullmatch(text)
+        if not param:
+            continue
+        declared, name = param["type"], param["name"]
+        if name in ("const", "int") or re.search(r"\bauto\b", declared):
+            continue
+        if name + "Input" in src or name + "Bits" in src:
+            continue
+        name_end = start + param.end("name")
+        narrow = not pointer and " ".join(declared.split()) in (
+            "unsigned", "unsigned int", "signed", "signed int", "int", "u32", "s32",
+        )
+        for simd in (False, True):
+            if len(results) >= max_variants:
+                return results
+            lines = _materialize_bits(declared, name, pointer=bool(pointer), narrow=narrow, simd=simd)
+            transfer = "\n" + "\n".join("    " + line for line in lines)
+            if not src[body_start:].startswith(("\n", "\r\n")):
+                transfer += "\n"
+            variant = "#include <intrin.h>\n" + src[:name_end] + "Input" + src[name_end:body_start]
+            tag = f"materialize_args_{'simd' if simd else 'carry'}_{name}"
+            results.append((tag, variant + transfer + src[body_start:]))
     return results
 
 
@@ -304,12 +400,14 @@ def main() -> None:
                       help="Test separate integer and pointer results for register allocation differences")
     mode.add_argument("--materialize-simd", action="store_true",
                       help="Test separate integer and pointer results via SIMD intrinsics")
+    mode.add_argument("--materialize-args", action="store_true",
+                      help="Test carry and SIMD transfers for annotated function arguments")
     mode.add_argument("--order-lines", metavar="FIRST-LAST",
                       help="Only reorder 2-6 adjacent stores you have checked for independence")
     ap.add_argument("--jobs", "-j", type=int, default=8, help="Parallel compile workers (default 8)")
     ap.add_argument("--out", help="Optional path to write best winning variant")
     args = ap.parse_args()
-    materializing = args.materialize or args.materialize_simd
+    materializing = args.materialize or args.materialize_simd or args.materialize_args
 
     src_path = Path(args.file).resolve()
     src = src_path.read_text(encoding="utf-8", errors="ignore")
@@ -317,7 +415,13 @@ def main() -> None:
     variants: list[tuple[str, str]] = []
     if materializing:
         variants.append(("baseline", src))
-        variants.extend(materialize_locals(src, simd=args.materialize_simd))
+        if args.materialize_args:
+            try:
+                variants.extend(materialize_args(src, args.va))
+            except ValueError as error:
+                ap.error(str(error))
+        else:
+            variants.extend(materialize_locals(src, simd=args.materialize_simd))
     elif args.order_lines:
         variants.append(("baseline", src))
         try:

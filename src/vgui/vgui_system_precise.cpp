@@ -2,6 +2,7 @@
 // VGUI system clipboard/config helpers and control stick/unlink operations.
 
 #include "tier0/platform.h"
+#include "vgui_context_list.h"
 #include <math.h>
 #include <string.h>
 #pragma intrinsic(strlen)
@@ -168,20 +169,7 @@ struct UtlLL16_40
     u16 maxElem;       // 0x22
 };
 
-struct Node16_8 { u32 data; u16 prev; u16 next; };
-struct UtlLL16_8
-{
-    Node16_8* memory;
-    u16 allocCount;
-    u16 growSize;
-    u8 pad0[0x0C];
-    u16 head;
-    u16 tail;
-    u16 firstFree;
-    u16 elemCount;
-    u16 numAlloc;
-    u16 maxElem;
-};
+using VGuiContextList::UtlLL16_8;
 
 struct Node32_24 { u8 data[0x10]; int prev; int next; };
 struct UtlLL32_24
@@ -212,26 +200,7 @@ namespace VguiHandlesUnlinkImpl {
 // @decomp va=0x14052ece0 symbol=UtlLL16_8_Unlink status=cleaned name=CUtlLinkedList::Unlink_8 subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void UtlLL16_8_Unlink(UtlLL16_8* self, u16 elem)
 {
-    if (elem < self->allocCount && elem <= self->maxElem)
-    {
-        Node16_8& node = self->memory[elem];
-        if (node.prev != elem)
-        {
-            if (node.prev != 0xFFFF)
-                self->memory[node.prev].next = node.next;
-            else
-                self->head = node.next;
-
-            if (node.next != 0xFFFF)
-                self->memory[node.next].prev = node.prev;
-            else
-                self->tail = node.prev;
-
-            node.next = elem;
-            node.prev = elem;
-            --self->elemCount;
-        }
-    }
+    VGuiContextList::Unlink(self, elem);
 }
 } // namespace VguiHandlesUnlinkImpl
 } // namespace VguiStickUnlinkImpl

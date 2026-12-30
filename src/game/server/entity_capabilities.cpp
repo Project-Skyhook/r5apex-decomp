@@ -187,3 +187,15 @@ extern "C" DECOMP_NOINLINE u32 ObjectCaps_140F803D0(Entity* self)
     u32 caps = ObjectCaps<true>(self);
     return (caps & ~0x80u) | extra;
 }
+
+// @decomp va=0x140b62db0 symbol=ObjectCaps_140B62DB0 status=cleaned subsys=particles
+extern "C" DECOMP_NOINLINE u32 ObjectCaps_140B62DB0(Entity* self)
+{
+    return ObjectCaps<true>(self) | 0x21u;
+}
+
+// @decomp va=0x140b59390 symbol=ObjectCaps_140B59390 status=cleaned subsys=particles
+extern "C" DECOMP_NOINLINE u32 ObjectCaps_140B59390(Entity* self)
+{
+    return ObjectCaps<true>(self) | 0x100u;
+}

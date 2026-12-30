@@ -31,7 +31,10 @@ struct Chat
     int channel;
     byte reserved4[0x328 - 0x320];
     History* history;
+    Chat* next;
 };
+
+extern "C" Chat* g_ChatList_14D415190;
 
 struct FadeSettings
 {
@@ -45,8 +48,7 @@ extern "C" FadeSettings* g_ChatFadeTime_1422C8718;
 extern "C" FadeSettings* g_ChatVisibleTime_1422D0088;
 }
 
-// @decomp va=0x1406f3f70 symbol=AppendHudChatMessage status=cleaned name=AppendHudChatMessage subsys=client_entities
-extern "C" DECOMP_NOINLINE bool AppendHudChatMessage(Chat* chat, const char* message, const char* author, int channel)
+static FORCEINLINE bool AppendMessage(Chat* chat, const char* message, const char* author, int channel)
 {
     if (!chat->enabled)
         return false;
@@ -54,7 +56,6 @@ extern "C" DECOMP_NOINLINE bool AppendHudChatMessage(Chat* chat, const char* mes
         return true;
 
     chat->history->methods->InsertChar(chat->history, L'\n');
-    float fade = 0.0f;
     wchar_t text[256];
 
     if (author)
@@ -91,9 +92,12 @@ extern "C" DECOMP_NOINLINE bool AppendHudChatMessage(Chat* chat, const char* mes
     }
     chat->history->methods->InsertText(chat->history, text);
 
-    float visible;
+    float visible, fade;
     if (g_ChatFadeEnabled_1422C7738->enabled == 0)
+    {
+        fade = 0.0f;
         visible = 0.0f;
+    }
     else
     {
         fade = g_ChatFadeTime_1422C8718->value;
@@ -101,4 +105,19 @@ extern "C" DECOMP_NOINLINE bool AppendHudChatMessage(Chat* chat, const char* mes
     }
     chat->history->methods->SetFade(chat->history, visible, fade);
     return true;
+}
+
+// @decomp va=0x1406f4aa0 symbol=BroadcastHudChatMessage_1406F4AA0 status=cleaned name=BroadcastHudChatMessage subsys=client_entities
+extern "C" DECOMP_NOINLINE bool BroadcastHudChatMessage_1406F4AA0(const char* message, const char* author, int channel)
+{
+    bool result = false;
+    for (Chat* chat = g_ChatList_14D415190; chat; chat = chat->next)
+        result |= AppendMessage(chat, message, author, channel);
+    return result;
+}
+
+// @decomp va=0x1406f3f70 symbol=AppendHudChatMessage status=cleaned name=AppendHudChatMessage subsys=client_entities
+extern "C" DECOMP_NOINLINE bool AppendHudChatMessage(Chat* chat, const char* message, const char* author, int channel)
+{
+    return AppendMessage(chat, message, author, channel);
 }

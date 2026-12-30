@@ -25,11 +25,10 @@ extern "C" int g_GameMode_142331238;
 extern "C" void EntCallback_140620530(u8*);
 extern "C" void UpdateMaxPair_71b5e0(s32*, int);
 
-// @decomp va=0x1409e7c30 size=103 symbol=ClientReportOwner_1409E7C30 status=cleaned subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void ClientReportOwner_1409E7C30(u8* self)
+static FORCEINLINE void ReportOwner(u8* self, size_t handleOffset)
 {
     EntCallback_140620530(self);
-    u32 handle = *reinterpret_cast<u32*>(self + 0x43c);
+    u32 handle = *reinterpret_cast<u32*>(self + handleOffset);
     if (handle == ~0u)
         return;
     u8* owner = ResolveHandle(handle);
@@ -38,4 +37,16 @@ extern "C" DECOMP_NOINLINE void ClientReportOwner_1409E7C30(u8* self)
     s32 key = static_cast<s32>(handle);
     if (g_GameMode_142331238 != 0x14)
         UpdateMaxPair_71b5e0(&key, 2);
+}
+
+// @decomp va=0x1409e7c30 symbol=ClientReportOwner_1409E7C30 status=cleaned subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void ClientReportOwner_1409E7C30(u8* self)
+{
+    ReportOwner(self, 0x43c);
+}
+
+// @decomp va=0x140609c70 symbol=ClientReportEntityOwner_140609C70 status=cleaned subsys=client_entities
+extern "C" DECOMP_NOINLINE void ClientReportEntityOwner_140609C70(u8* self)
+{
+    ReportOwner(self, 0x1788);
 }

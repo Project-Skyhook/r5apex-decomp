@@ -41,6 +41,9 @@ def expected_address(symbol, code, offset, linked):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("files", nargs="*", type=Path)
+    ap.add_argument("--report", type=Path, help="Save every unresolved or mismatched reference")
+    ap.add_argument("--va", action="append", type=lambda s: int(s, 0),
+                    help="Audit a specific function in the supplied files, repeatable")
     ap.add_argument("--imports-only", action="store_true",
                     help="Check only imported symbols, reporting every discrepancy")
     group = ap.add_mutually_exclusive_group()
@@ -50,6 +53,10 @@ def main():
                        help="Check named imports in all verified LTCG units")
     args = ap.parse_args()
     scan = args.all_coff or args.all_ltcg
+    requested = set(args.va or [])
+    if requested and scan:
+        ap.error("--va requires explicit files")
+    seen = set()
     if bool(args.files) == scan:
         ap.error("Supply files, --all-coff or --all-ltcg")
     if args.all_ltcg:
@@ -99,6 +106,9 @@ def main():
             data = vm.parse_coff_obj(obj)
         for directive in directives:
             va = int(directive["va"], 16)
+            if requested and va not in requested:
+                continue
+            seen.add(va)
             body = data[directive["symbol"]]
             target = pe.get_data(va - base, len(body["bytes"]))
             for reloc in body["relocs"]:
@@ -136,7 +146,14 @@ def main():
                 if actual != expected:
                     failures.append(f"{va:#x}+{off:#x} {name} {expected:#x} != {actual:#x}{detail}")
                 checked += 1
-    print(f"{checked} nonconstant references checked, {len(failures)} mismatched or unresolved across {units} units")
+    if requested - seen:
+        ap.error("Missing functions " + ", ".join(map(hex, sorted(requested - seen))))
+    unresolved = sum(" unresolved " in message for message in failures)
+    print(f"{checked} resolved nonconstant references checked, {len(failures) - unresolved} mismatched, "
+          f"{unresolved} unresolved across {units} units")
+    if args.report:
+        with args.report.open("w", encoding="utf-8") as report:
+            report.writelines(message + "\n" for message in failures)
     for msg in failures if args.imports_only else failures[:20]:
         print(msg)
     if failures:

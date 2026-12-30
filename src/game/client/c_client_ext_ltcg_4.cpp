@@ -157,6 +157,47 @@ extern "C" DECOMP_NOINLINE Ambient* CreateClientSideAmbientGeneric_140771AA0(con
         origin.x, origin.y, origin.z, soundName);
     return nullptr;
 }
+
+struct AmbientContext
+{
+    byte reserved[0x10];
+    void* result;
+};
+
+extern "C" void ConfigureAmbient_1407D57A0(Ambient*, AmbientContext*);
+
+// @decomp va=0x1405e2430 symbol=CreateAmbientEntity_1405E2430 status=cleaned name=CreateAmbientEntity subsys=client_entities
+extern "C" DECOMP_NOINLINE void* CreateAmbientEntity_1405E2430(AmbientContext* context)
+{
+    ++g_ClientCreateDepth_14D4138EC;
+    auto* allocator = g_Allocator_14D40B538;
+    if (!allocator)
+        g_Allocator_14D40B538 = allocator = CreateAllocator_140462930();
+    Ambient* entity = static_cast<Ambient*>(allocator->methods->Allocate(allocator, 0xa80));
+    ClearMemory_14119FFD0(entity, 0, 0xa80);
+    if (entity)
+        entity = ConstructAmbient_1405E17E0(entity);
+    --g_ClientCreateDepth_14D4138EC;
+    Ambient* result = entity;
+
+    if (entity)
+    {
+        ConfigureAmbient_1407D57A0(entity, context);
+        if (!entity->sound)
+        {
+            DestroyAmbient_1405E1720(&entity->network);
+            return context->result;
+        }
+        if (!entity->methods->Spawn(entity, nullptr, nullptr))
+        {
+            DestroyAmbient_1405E1720(&entity->network);
+            return context->result;
+        }
+        entity->methods->SetNextThink(entity, -1293.0f);
+        AppendAmbient_140698AE0(entity, &result);
+    }
+    return context->result;
+}
 } // namespace src_u0
 
 // --- Merged from ce5_decoy_init_large.cpp ---

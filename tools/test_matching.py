@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import verify_match as vm
 from auto_perm import store_orders
@@ -16,10 +17,22 @@ from find_easy_unmatched import repeated_windows
 from find_emitted_matches import candidates
 from find_src_clones import instruction_bag
 from find_shared_blocks import coverage, shape
+from phase2_checkpoint import check_new_references
 from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_checkpoint_reference_scope(self):
+        other = self.path.with_name("linked.cpp")
+        other.write_text("// @decomp-ltcg\n")
+        self.path.write_text("// Source unit\n")
+        owners = {1: self.path, 2: self.path, 3: other, 4: self.path}
+        with patch("phase2_checkpoint.run") as run:
+            check_new_references({"0x2", "0x3", "0x4"}, owners)
+            run.assert_called_once_with("check_data_refs", "--va", "0x2", "--va", "0x4", self.path)
+        with self.assertRaises(KeyError):
+            check_new_references({"0x5"}, owners)
+
     def test_linked_import_address(self):
         address = 0x141296848
         operand = bytes.fromhex("ff 15 fc ff ff ff")

@@ -31,6 +31,17 @@ def snapshot():
             if p not in (PROGRESS, "dashboard/data/drafts.json") and Path(p).is_file()}
 
 
+def check_new_references(added, owners):
+    """Unlinked objects retain symbol addends, including offsets into shared arrays."""
+    files = {owners[int(va, 16)] for va in added}
+    coff = {file for file in files if not vm.parse_directives(file)[2]}
+    addresses = sorted(va for va in added if owners[int(va, 16)] in coff)
+    if addresses:
+        options = [arg for va in addresses for arg in ("--va", va)]
+        run("check_data_refs", *options, *sorted(coff))
+    print(f"New functions with COFF reference checks: {len(addresses)} of {len(added)}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--export-drafts", action="store_true",
@@ -71,6 +82,7 @@ def main():
         raise ValueError("Coverage of the full verification and relocation audit differs")
     after = json.loads(Path(PROGRESS).read_text())
     added, size, recovered = source_delta(head, before, after)
+    check_new_references(added, owners)
     count = len(added)
     print(f"Already implemented functions newly catalogued: {recovered}")
     print(f"Added {count} game functions and {size:,} bytes, {len(owners):,} unique addresses")

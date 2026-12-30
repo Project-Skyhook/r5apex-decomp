@@ -166,7 +166,8 @@ struct Setting
 struct RandomStream;
 extern "C" Directory g_Directory_16068CCC0;
 extern "C" byte g_Lock_160692708[];
-extern "C" bool g_Ready_160692738;
+extern "C" bool g_PingPending_160692738;
+extern "C" bool g_Ready_160692744;
 extern "C" RandomStream g_Random_141731308;
 extern "C" Setting* g_Attempts_14173AE98;
 extern "C" Setting* g_Interval_141734298;
@@ -214,14 +215,14 @@ extern "C" void PingCenters_140246EB0()
     }
     if (!sent && now > latest + 0.5f)
     {
-        g_Ready_160692738 = false;
+        g_PingPending_160692738 = false;
         for (int i = 0; i < dir.count; ++i)
             UpdateSelection_1402464A0(i);
         for (int i = 0; i < dir.count; ++i)
         {
             if (dir.entries[i].samples >= 0)
             {
-                g_Ready_160692738 = true;
+                g_Ready_160692744 = true;
                 goto finish;
             }
         }

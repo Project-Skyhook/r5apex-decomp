@@ -167,14 +167,14 @@ extern "C"
 
     extern s32   (*__imp_DeleteObject)(void* obj);
     extern void* (*__imp_CreateDIBSection)(void* hDC, const void* pbmi, u32 usage, void** ppvBits, void* hSection, u32 offset);
-    extern s32   (*__imp_Polygon)(void* hDC, const Point2D* pts, s32 count);
+    __declspec(dllimport) s32 Polyline(void* hDC, const Point2D* pts, s32 count);
     extern void  (*__imp_SetTimer)(void* hWnd, u64 idEvent, u32 elapse, void* timerFunc);
     extern void  (*__imp_EnterCriticalSection)(void*);
     extern void  (*__imp_LeaveCriticalSection)(void*);
-    extern s32   (*__imp_BringWindowToTop)(void* hWnd);
+    __declspec(dllimport) void* SetFocus(void* hWnd);
     extern s32   (*__imp_SetWindowPos)(void* hWnd, s64 hWndInsertAfter, s32 X, s32 Y, s32 cx, s32 cy, u32 uFlags);
-    extern u16   (*__imp_LookupFontId)(const char* unused, const char* name);
-    extern void  (*__imp_MeasureText)(const char* text, u16 fontId, float scale, s32 flags, float* outW, float* outH);
+    extern u16   (*g_LookupFontId_14D410AB8)(const char* unused, const char* name);
+    extern void  (*g_MeasureText_14D410AA0)(const char* text, u16 fontId, float scale, s32 flags, float* outW, float* outH);
 
     void          Warning_Msg(const char* fmt, ...);
     Win32Texture* Win32Surface_FindTexture(CWin32Surface* self, s32 id);
@@ -307,15 +307,15 @@ extern "C" void MatSystemSurface_GetTextSize(void* self, s32 font, const u16* te
         langName = s ? s : "";
     }
 
-    u16 fontId = __imp_LookupFontId(langName, langName);
+    u16 fontId = g_LookupFontId_14D410AB8(langName, langName);
     float outW, outH;
-    __imp_MeasureText(buf, fontId, static_cast<float>(tall), 0, &outW, &outH);
+    g_MeasureText_14D410AA0(buf, fontId, static_cast<float>(tall), 0, &outW, &outH);
     wide = static_cast<s32>(CRT_ceilf(outW));
     tall = static_cast<s32>(CRT_ceilf(outH));
 }
 
-// @decomp va=0x140515830 symbol=Win32Surface_DrawPolygon status=cleaned name=CWin32Surface::vfunc_21 subsys=vgui_and_input
-extern "C" void Win32Surface_DrawPolygon(CWin32Surface* self, const s32* xs, const s32* ys, s32 count)
+// @decomp va=0x140515830 symbol=Win32Surface_DrawPolyline status=cleaned name=CWin32Surface::vfunc_21 subsys=vgui_and_input
+extern "C" void Win32Surface_DrawPolyline(CWin32Surface* self, const s32* xs, const s32* ys, s32 count)
 {
     Point2D* pts = reinterpret_cast<Point2D*>(MemAlloc()->Alloc(static_cast<size_t>(count) * sizeof(Point2D)));
     if (!pts)
@@ -327,7 +327,7 @@ extern "C" void Win32Surface_DrawPolygon(CWin32Surface* self, const s32* xs, con
         pts[i].y = ys[i];
     }
 
-    __imp_Polygon(self->m_pCtx->GetDC()->m_hDC, pts, count);
+    Polyline(self->m_pCtx->GetDC()->m_hDC, pts, count);
     MemAlloc()->Free(pts);
 }
 
@@ -364,7 +364,7 @@ extern "C" void Win32Surface_SetTopMost(void* self, VPanelPlat* vpanel, bool bTo
         uFlags = 0x13u;
     if (bTopMost)
     {
-        __imp_BringWindowToTop(vpanel->Plat()->m_hWnd);
+        SetFocus(vpanel->Plat()->m_hWnd);
         __imp_SetWindowPos(vpanel->Plat()->m_hWnd, -1, 0, 0, 0, 0, uFlags);
     }
     else

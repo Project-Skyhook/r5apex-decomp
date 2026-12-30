@@ -784,21 +784,8 @@ extern "C" DECOMP_NOINLINE bool CLC_PINTelemetryData_WriteToBuffer(CLC_PINTeleme
 }
 
 // @decomp va=0x14034f7f0 symbol=SendProxy_AdjustRange status=cleaned name=SendProxy_AdjustRange subsys=network
-#pragma float_control(precise, on)
-extern "C" DECOMP_NOINLINE void SendProxy_AdjustRange(float* pMin, float* pMax, int32 flags, int32 nBits)
-{
-    if (flags & 4)
-        return;
-    if (flags & 0x10)
-    {
-        *pMin = (*pMax - *pMin) / (float)(1 << nBits) + *pMin;
-    }
-    else if (flags & 8)
-    {
-        *pMax = *pMax - (*pMax - *pMin) / (float)(1 << nBits);
-    }
-}
-#pragma float_control(precise, off)
+extern "C" __declspec(dllexport) inline void SendProxy_AdjustRange(float*, float*, int32, int32);
+#include "sendprop_range.h"
 
 // @decomp va=0x1402bf870 symbol=Host_SetChangeLevel status=cleaned name=Host_SetChangeLevel subsys=network
 extern "C" DECOMP_NOINLINE void Host_SetChangeLevel(const char* mapName, int32 count)

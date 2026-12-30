@@ -84,8 +84,8 @@ void ClientWarning(const char* fmt, ...);
 void RemoteFunctionCall();
 void RemoteUntypedFunctionCall();
 void RemoteFunctionCallsChecksum();
-__declspec(dllimport) s32 __stdcall SoundQueueCheck(void* ctx, u32 id);
-__declspec(dllimport) u32 __stdcall SoundQueueAlloc(void* ctx);
+__declspec(dllimport) s32 __stdcall MilesQueueGetIsRetired(void* ctx, u32 id);
+__declspec(dllimport) u32 __stdcall MilesQueueSubmit(void* ctx);
 __declspec(dllimport) void __stdcall Sleep(u32 ms);
 }
 
@@ -146,10 +146,10 @@ extern "C" DECOMP_NOINLINE SimpleObj* Hud_AllocSimpleObj() {
 extern "C" DECOMP_NOINLINE void SoundQueue_Enqueue() {
     u32* slot = &g_SoundQueueIds[g_nSoundQueueIdx & 7];
     if (g_nSoundQueueIdx >= 8) {
-        while (!SoundQueueCheck(g_pSoundQueueCtx, *slot))
+        while (!MilesQueueGetIsRetired(g_pSoundQueueCtx, *slot))
             Sleep(10);
     }
-    u32 id = SoundQueueAlloc(g_pSoundQueueCtx);
+    u32 id = MilesQueueSubmit(g_pSoundQueueCtx);
     *slot = id;
     _ReadWriteBarrier();
     g_nSoundQueueIdx++;

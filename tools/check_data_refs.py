@@ -1,4 +1,4 @@
-"""Check data and function references in freshly verified COFF units."""
+"""Check COFF references and named imports in freshly verified units."""
 import argparse
 import re
 import struct
@@ -31,16 +31,29 @@ def reference_address(target, base, va, off, kind):
     raise ValueError(f"Unsupported COFF reference type {kind}")
 
 
+def expected_address(symbol, code, offset, linked):
+    """Only unlinked COFF operands contain an addend relative to the symbol."""
+    if linked:
+        return symbol
+    return symbol + struct.unpack_from("<i", code, offset)[0]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("files", nargs="*", type=Path)
     ap.add_argument("--imports-only", action="store_true",
                     help="Check only imported symbols, reporting every discrepancy")
-    ap.add_argument("--all-coff", action="store_true",
-                    help="Use all annotated non-LTCG units from a full verification")
+    group = ap.add_mutually_exclusive_group()
+    group.add_argument("--all-coff", action="store_true",
+                       help="Use all annotated non-LTCG units from a full verification")
+    group.add_argument("--all-ltcg", action="store_true",
+                       help="Check named imports in all verified LTCG units")
     args = ap.parse_args()
-    if bool(args.files) == args.all_coff:
-        ap.error("Supply files or --all-coff")
+    scan = args.all_coff or args.all_ltcg
+    if bool(args.files) == scan:
+        ap.error("Supply files, --all-coff or --all-ltcg")
+    if args.all_ltcg:
+        args.imports_only = True
     config = vm.load_config()
     src = vm.ROOT / config["paths"]["src_dir"]
     objects = vm.ROOT / config["paths"]["build_dir"] / "obj"
@@ -64,17 +77,26 @@ def main():
     checked = 0
     failures = []
     units = 0
-    for path in sorted(src.rglob("*.cpp")) if args.all_coff else args.files:
+    for path in sorted(src.rglob("*.cpp")) if scan else args.files:
         _, _, ltcg, directives = vm.parse_directives(path)
-        if ltcg or not directives:
-            if args.all_coff:
-                continue
-            ap.error(f"{path} needs a verified, non-LTCG unit")
+        if scan and (not directives or bool(ltcg) != args.all_ltcg):
+            continue
+        if not directives or (ltcg and not args.imports_only):
+            ap.error(f"{path} needs annotations and --imports-only for LTCG")
         units += 1
         obj = (objects / path.resolve().relative_to(src)).with_suffix(".obj")
         if obj.stat().st_mtime_ns < path.stat().st_mtime_ns:
             ap.error(f"Recompile {path} before auditing")
-        data = vm.parse_coff_obj(obj)
+        if ltcg:
+            dll = obj.with_suffix(".ltcg.dll")
+            link_map = obj.with_suffix(".ltcg.map")
+            if min(dll.stat().st_mtime_ns, link_map.stat().st_mtime_ns) < path.stat().st_mtime_ns:
+                ap.error(f"Relink {path} before auditing")
+            if b"__imp_" not in link_map.read_bytes():
+                continue
+            data = vm.parse_ltcg_dll(dll, link_map)
+        else:
+            data = vm.parse_coff_obj(obj)
         for directive in directives:
             va = int(directive["va"], 16)
             body = data[directive["symbol"]]
@@ -109,7 +131,7 @@ def main():
                 if len(dest) != 1 or not 3 <= kind <= 9:
                     failures.append(f"{va:#x}+{off:#x} unresolved {name}{detail}")
                     continue
-                expected = next(iter(dest)) + struct.unpack_from("<i", body["bytes"], off)[0]
+                expected = expected_address(next(iter(dest)), body["bytes"], off, ltcg)
                 actual = reference_address(target, base, va, off, kind)
                 if actual != expected:
                     failures.append(f"{va:#x}+{off:#x} {name} {expected:#x} != {actual:#x}{detail}")

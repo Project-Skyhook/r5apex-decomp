@@ -330,7 +330,7 @@ typedef int64_t s64;
 typedef uint64_t u64;
 
 extern "C" {
-    __declspec(dllimport) void* __stdcall GetActiveWindow();
+    __declspec(dllimport) void* __stdcall GetDesktopWindow();
     __declspec(dllimport) s32 __stdcall OpenClipboard(void*);
     __declspec(dllimport) s32 __stdcall CloseClipboard();
     __declspec(dllimport) void* __stdcall GetClipboardData(u32);
@@ -674,7 +674,7 @@ extern "C" DECOMP_NOINLINE bool shared_vfunc_4ac490_w5f(LabelHolder* self, KeyVa
 // @decomp va=0x140511ee0 size=184 status=cleaned symbol=CSystem__GetClipboardText_w5f
 extern "C" DECOMP_NOINLINE s64 CSystem__GetClipboardText_w5f(void*, s64 offset, char* out, s64 outLen) {
     s64 copied = 0;
-    if (out && outLen > 0 && OpenClipboard(GetActiveWindow())) {
+    if (out && outLen > 0 && OpenClipboard(GetDesktopWindow())) {
         void* hData = GetClipboardData(13);
         if (hData) {
             s64 avail = static_cast<s64>(GlobalSize(hData)) - offset;

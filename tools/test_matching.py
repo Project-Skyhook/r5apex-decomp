@@ -10,7 +10,7 @@ from pathlib import Path
 import verify_match as vm
 from auto_perm import store_orders
 from audit_relocs import _literal_bytes
-from check_data_refs import reference_address
+from check_data_refs import expected_address, reference_address
 from extract_functions import confirmed_import_jumps
 from find_easy_unmatched import repeated_windows
 from find_emitted_matches import candidates
@@ -20,6 +20,12 @@ from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_linked_import_address(self):
+        address = 0x141296848
+        operand = bytes.fromhex("ff 15 fc ff ff ff")
+        self.assertEqual(expected_address(address, operand, 2, True), address)
+        self.assertEqual(expected_address(address, operand, 2, False), address - 4)
+
     def test_import_jump_boundaries(self):
         class Image:
             def get_data(self, start, size):

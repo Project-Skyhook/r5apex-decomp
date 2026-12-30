@@ -251,7 +251,7 @@ extern "C" DECOMP_NOINLINE bool SplitColonKV_140B278F0(void*, const char* input,
     ptrdiff_t keyLen = colon - input;
     if (keyLen > 255)
         return false;
-    memcpy(g_KeyBuf_16A3038F0, input, keyLen);
+    strncpy(g_KeyBuf_16A3038F0, input, keyLen);
     g_KeyBuf_16A3038F0[keyLen] = '\0';
     SimpleStr_Assign_1401E1300(&outPair[0], g_KeyBuf_16A3038F0, strlen(g_KeyBuf_16A3038F0));
     const char* val = colon + 1;

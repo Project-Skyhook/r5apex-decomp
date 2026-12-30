@@ -33,6 +33,7 @@ extern "C" Models* g_models_14D4EC360;
 extern "C" Entry g_entries_14241F1A8[];
 extern "C" bool Check_140BEEF90(Entity*, float, float);
 extern "C" ConVarValue* g_Var_1427AA338;
+extern "C" ConVarValue* g_Var_142370FE8;
 
 static FORCEINLINE Entity* Resolve(u32 handle)
 {
@@ -117,6 +118,15 @@ extern "C" DECOMP_NOINLINE u32 Player_ObjectCaps_140DD90C0(Player* self)
 {
     u32 extra = self->flag_5e3c ? 0x80000000u : 0u;
     return (ObjectCaps<true>(self) & ~0x80u) | extra;
+}
+
+// @decomp va=0x140bbeff0 symbol=GlobalNonRewinding_ObjectCaps_140BBEFF0 status=cleaned name=CGlobalNonRewinding::vfunc_32 subsys=particles
+extern "C" DECOMP_NOINLINE u32 GlobalNonRewinding_ObjectCaps_140BBEFF0(Entity* self)
+{
+    s32 caps = ObjectCaps<true>(self);
+    if (g_Var_142370FE8->nValue)
+        caps |= 0x80000000u;
+    return caps;
 }
 
 // @decomp va=0x140e135c0 symbol=Team_ObjectCaps_140E135C0 status=cleaned name=CTeam::vfunc_32 subsys=server_and_world

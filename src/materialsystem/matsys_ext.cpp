@@ -46,6 +46,8 @@ extern "C" DECOMP_NOINLINE void SetStencilClearFlags_1403D0EB0(void*, bool enabl
 namespace src_u1 {
 // Source Engine materialsystem: std::codecvt_utf8_utf16::do_out and std::codecvt_utf8_utf16::do_in helpers.
 
+// @decomp va=0x140401a50 symbol=?do_out@?$codecvt@_WDU_Mbstatet@@@std@@MEBAHAEAU_Mbstatet@@PEB_W1AEAPEB_WPEAD3AEAPEAD@Z status=cleaned name=WideCharactersOut subsys=rendering
+// @decomp va=0x140401b50 symbol=?do_unshift@?$codecvt@_WDU_Mbstatet@@@std@@MEBAHAEAU_Mbstatet@@PEAD1AEAPEAD@Z status=cleaned name=UnshiftWideCharacters subsys=rendering
 // @decomp va=0x140402990 symbol=?do_out@?$codecvt_utf8_utf16@_W$0BAPPPP@$0A@@std@@MEBAHAEAU_Mbstatet@@PEB_W1AEAPEB_WPEAD3AEAPEAD@Z status=cleaned name=std::codecvt_utf8_utf16::do_out subsys=rendering
 // @decomp va=0x140402b60 symbol=?do_in@?$codecvt_utf8_utf16@_W$0BAPPPP@$0A@@std@@MEBAHAEAU_Mbstatet@@PEBD1AEAPEBDPEA_W3AEAPEA_W@Z status=cleaned name=std::codecvt_utf8_utf16::do_in subsys=rendering
 template class std::codecvt_utf8_utf16<wchar_t>;

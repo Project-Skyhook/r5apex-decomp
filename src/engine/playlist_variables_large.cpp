@@ -73,7 +73,7 @@ extern "C" DECOMP_NOINLINE const char* BaseMode_140278F60()
         return "";
     auto* mode = g_currentMode_1666EDE98;
     const char* inherit = GetString_140474AE0(mode, "inherit", "defaults");
-    while (_stricmp(inherit, "defaults"))
+    while (strcmp(inherit, "defaults"))
     {
         mode = FindKey_1404744E0(g_modes_16705B8A0, inherit, false);
         inherit = GetString_140474AE0(mode, "inherit", "defaults");

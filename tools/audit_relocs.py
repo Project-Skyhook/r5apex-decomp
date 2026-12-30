@@ -41,6 +41,25 @@ import verify_match as vm  # noqa: E402
 ROOT = vm.ROOT
 MAX_STR_BYTES = 4096
 
+# Runtime entry points without game source annotations. The linker shares
+# the overlapping and non-overlapping copies in this executable.
+RUNTIME_TARGETS = {
+    "memcpy": 0x14119E100,
+    "memmove": 0x14119E100,
+    "memset": 0x14119FFD0,
+    "memcmp": 0x14119FEF0,
+    "strncpy": 0x1411BD6D0,
+    "strcmp": 0x1411C3A50,
+    "strncmp": 0x1411BC620,
+    "strstr": 0x14119E548,
+    "_Wcrtomb": 0x14115F830,
+}
+
+
+def incompatible_comparison(symbol: str, destination: int) -> bool:
+    return symbol in {"_stricmp", "_strnicmp", "stricmp", "strnicmp"} and destination in (
+        RUNTIME_TARGETS["strcmp"], RUNTIME_TARGETS["strncmp"])
+
 
 def _extract_nul_ascii(buf: bytes, start: int = 0, limit: int = MAX_STR_BYTES) -> bytes | None:
     end = buf.find(b"\x00", start, min(len(buf), start + limit))
@@ -410,16 +429,19 @@ def main() -> None:
                             # Strip exact +0x0 if present; skip non-zero addends
                             clean_sym = tname[:-4] if tname.endswith("+0x0") else tname
                             defined_va = unambiguous_sym_to_va.get(clean_sym)
+                            if clean_sym not in all_sym_to_vas:
+                                defined_va = RUNTIME_TARGETS.get(clean_sym)
                             if clean_sym not in all_sym_to_vas and "_" in clean_sym:
                                 suffix = re.search(r"_(?:0x)?(1[0-9a-fA-F]{8})$", clean_sym)
                                 if suffix and int(suffix[1], 16) in func_by_va:
                                     defined_va = int(suffix[1], 16)
-                            if "+" not in clean_sym and defined_va is not None:
+                            disp = struct.unpack_from("<i", target_bytes, ro)[0]
+                            pe_dst_va = (va + ro + 4 + disp) & 0xFFFFFFFFFFFFFFFF
+                            wrong_case = incompatible_comparison(clean_sym, pe_dst_va)
+                            if "+" not in clean_sym and (defined_va is not None or wrong_case):
                                 checked_calls_jmps += 1
                                 checked_conditional += int(conditional)
-                                disp = struct.unpack_from("<i", target_bytes, ro)[0]
-                                pe_dst_va = (va + ro + 4 + disp) & 0xFFFFFFFFFFFFFFFF
-                                if defined_va != pe_dst_va:
+                                if defined_va != pe_dst_va or wrong_case:
                                     pe_dst_meta = func_by_va.get(pe_dst_va)
                                     pe_dst_live = va_to_syms.get(pe_dst_va, [])
                                     call_jmp_mismatches.append({
@@ -430,7 +452,7 @@ def main() -> None:
                                         "op": "jcc" if conditional else ("call" if op_byte == 0xE8 else "jmp"),
                                         "offset": f"+0x{ro - (2 if conditional else 1):x}",
                                         "reloc_symbol": clean_sym,
-                                        "defined_va": f"0x{defined_va:x}",
+                                        "defined_va": hex(defined_va) if defined_va is not None else "case-insensitive comparison",
                                         "pe_dst_va": f"0x{pe_dst_va:x}",
                                         "pe_dst_name": (
                                             pe_dst_live[0]

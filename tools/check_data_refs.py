@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pefile
 import verify_match as vm
+from audit_relocs import RUNTIME_TARGETS
 
 
 def main():
@@ -20,6 +21,8 @@ def main():
     base = pe.OPTIONAL_HEADER.ImageBase
     symbols = defaultdict(set)
     for va, (name, _) in vm.collect_live_src_symbols(src).items():
+        symbols[name].add(va)
+    for name, va in RUNTIME_TARGETS.items():
         symbols[name].add(va)
     checked = 0
     failures = []

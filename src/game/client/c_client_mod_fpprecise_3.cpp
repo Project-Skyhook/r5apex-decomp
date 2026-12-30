@@ -33,5 +33,6 @@ struct Compare
 auto g_KeepSort = &std::_Sort_unchecked<Item*, Compare>;
 }
 
+// @decomp va=0x140902cd0 symbol=??$_Med3_unchecked@PEAUItem@ClientDistances@@UCompare@2@@std@@YAXPEAUItem@ClientDistances@@00UCompare@2@@Z status=cleaned name=ClientDistances::MedianOfThree subsys=client_entities
 // @decomp va=0x1408fec20 symbol=??$_Sort_unchecked@PEAUItem@ClientDistances@@UCompare@2@@std@@YAXPEAUItem@ClientDistances@@0_JUCompare@2@@Z status=cleaned name=Sort_unchecked subsys=client_entities
 // @decomp va=0x140900780 symbol=??$_Make_heap_unchecked@PEAUItem@ClientDistances@@UCompare@2@@std@@YAXPEAUItem@ClientDistances@@0UCompare@2@@Z status=cleaned name=Make_heap_unchecked subsys=client_entities

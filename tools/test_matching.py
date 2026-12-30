@@ -11,6 +11,7 @@ import verify_match as vm
 from auto_perm import store_orders
 from audit_relocs import _literal_bytes
 from find_easy_unmatched import repeated_windows
+from find_emitted_matches import candidates
 from find_src_clones import instruction_bag
 from wip_dashboard import cache_keys
 
@@ -120,6 +121,37 @@ class MatchingTools(unittest.TestCase):
                 self.assertNotEqual(run.returncode, 0)
                 self.assertIn(reason, run.stdout)
                 self.assertNotEqual(self.tool("verify_match.py", "--check-only").returncode, 0)
+
+    def test_cached_emission_filter(self):
+        target = b"\xe8\x23\x00\x00\x00\xc3"
+        targets = {6: [(0x140001000, target, int.from_bytes(target, "little"))]}
+        body = dict(bytes=b"\xe8\x00\x00\x00\x00\xc3\xcc",
+                    reloc_mask=b"\x00\x01\x01\x01\x01\x00\x00", relocs=[])
+        def matches():
+            return list(candidates(body, targets, 0x140000000, b"", {}))
+        self.assertEqual(matches(), [(0x140001000, 6)])
+        body["bytes"] = body["bytes"][:-1] + b"\xc3"
+        self.assertEqual(matches(), [])
+        body["bytes"] = b"\xe9" + body["bytes"][1:-1]
+        self.assertEqual(matches(), [])
+
+    def test_runtime_call_identity(self):
+        cases = [
+            ("engine/playlist_variables_large.cpp", 'strcmp(inherit, "defaults")',
+             '_stricmp(inherit, "defaults")', "0x1411c3a50"),
+            ("particles/particle_ops.cpp", "strncpy(g_KeyBuf_16A3038F0, input, keyLen)",
+             "memcpy(g_KeyBuf_16A3038F0, input, keyLen)", "0x1411bd6d0"),
+        ]
+        for file, original, replacement, address in cases:
+            with self.subTest(file=file):
+                source = (vm.ROOT / "src" / file).read_text(encoding="utf-8")
+                self.assertIn(original, source)
+                self.path.write_text(source.replace(original, replacement), encoding="utf-8")
+                # The call displacement is relocated, so the independent audit must catch it.
+                self.assertEqual(self.tool("verify_match.py", "--check-only").returncode, 0)
+                run = self.tool("audit_relocs.py", "--compile", "--strict")
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn("PE dst " + address, run.stdout)
 
     def test_mixed_variant(self):
         self.path.write_text("""// @decomp va=0x1402702d0 symbol=Sum

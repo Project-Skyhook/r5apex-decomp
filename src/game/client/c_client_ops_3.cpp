@@ -3075,7 +3075,6 @@ struct CCreatedEnt
 };
 
 extern "C" const char* ParseToken_14083B530(const char* src, char* token);
-extern "C" s32 _stricmp(const char* a, const char* b);
 extern "C" char* strncpy(char* dst, const char* src, size_t n);
 extern "C" void Warning_140464C60(const char* fmt, ...);
 extern "C" CCreatedEnt* CreateMapEntity_1407388A0();
@@ -3100,7 +3099,7 @@ extern "C" DECOMP_NOINLINE void* ParseMapEntity_1407399F0(CMapEntityParser* pars
         if (key[0] == '}')
             break;
 
-        bool isClass = (_stricmp(key, "classname") == 0);
+        bool isClass = (strcmp(key, "classname") == 0);
         key[0] = '\0';
         if (isClass)
         {

@@ -684,18 +684,76 @@ struct CVCallThunkTable
 // @decomp va=0x1402cf9e8 symbol=??_9CVCallThunkTable@@$BKFA@AA status=cleaned name=CVCallThunkTable::Slot_330
 // @decomp va=0x14049ca1c symbol=??_9CVCallThunkTable@@$BKOI@AA status=cleaned name=CVCallThunkTable::Slot_349
 // @decomp va=0x14049ca28 symbol=??_9CVCallThunkTable@@$BLAI@AA status=cleaned name=CVCallThunkTable::Slot_353
+// @decomp va=0x1403cc3d0 symbol=??_9CVCallThunkTable@@$BCA@AA status=cleaned name=CVCallThunkTable::Slot_4
+// @decomp va=0x1403cc414 symbol=??_9CVCallThunkTable@@$BEA@AA status=cleaned name=CVCallThunkTable::Slot_8
+// @decomp va=0x1403b201c symbol=??_9CVCallThunkTable@@$BEI@AA status=cleaned name=CVCallThunkTable::Slot_9
+// @decomp va=0x1403b2048 symbol=??_9CVCallThunkTable@@$BFA@AA status=cleaned name=CVCallThunkTable::Slot_10
+// @decomp va=0x1403cc250 symbol=??_9CVCallThunkTable@@$BGI@AA status=cleaned name=CVCallThunkTable::Slot_13
+// @decomp va=0x1403cc270 symbol=??_9CVCallThunkTable@@$BHI@AA status=cleaned name=CVCallThunkTable::Slot_15
+// @decomp va=0x1403cc290 symbol=??_9CVCallThunkTable@@$BII@AA status=cleaned name=CVCallThunkTable::Slot_17
+// @decomp va=0x1403cc52c symbol=??_9CVCallThunkTable@@$BLA@AA status=cleaned name=CVCallThunkTable::Slot_22
+// @decomp va=0x1403cc2e4 symbol=??_9CVCallThunkTable@@$BLI@AA status=cleaned name=CVCallThunkTable::Slot_23
+// @decomp va=0x1403cc544 symbol=??_9CVCallThunkTable@@$BMA@AA status=cleaned name=CVCallThunkTable::Slot_24
+// @decomp va=0x1403cc314 symbol=??_9CVCallThunkTable@@$BMI@AA status=cleaned name=CVCallThunkTable::Slot_25
+// @decomp va=0x1403cc62c symbol=??_9CVCallThunkTable@@$BBDA@AA status=cleaned name=CVCallThunkTable::Slot_38
+// @decomp va=0x1403cc44c symbol=??_9CVCallThunkTable@@$BBEI@AA status=cleaned name=CVCallThunkTable::Slot_41
+// @decomp va=0x1403cc470 symbol=??_9CVCallThunkTable@@$BBFI@AA status=cleaned name=CVCallThunkTable::Slot_43
+// @decomp va=0x1403cc264 symbol=??_9CVCallThunkTable@@$BBHA@AA status=cleaned name=CVCallThunkTable::Slot_46
+// @decomp va=0x1403cc284 symbol=??_9CVCallThunkTable@@$BBIA@AA status=cleaned name=CVCallThunkTable::Slot_48
+// @decomp va=0x1403cc2b4 symbol=??_9CVCallThunkTable@@$BBJA@AA status=cleaned name=CVCallThunkTable::Slot_50
+// @decomp va=0x1403cc2c0 symbol=??_9CVCallThunkTable@@$BBKA@AA status=cleaned name=CVCallThunkTable::Slot_52
+// @decomp va=0x1403cc520 symbol=??_9CVCallThunkTable@@$BBKI@AA status=cleaned name=CVCallThunkTable::Slot_53
+// @decomp va=0x1403cc2d8 symbol=??_9CVCallThunkTable@@$BBLA@AA status=cleaned name=CVCallThunkTable::Slot_54
+// @decomp va=0x1403cc538 symbol=??_9CVCallThunkTable@@$BBLI@AA status=cleaned name=CVCallThunkTable::Slot_55
+// @decomp va=0x1403cc308 symbol=??_9CVCallThunkTable@@$BBMA@AA status=cleaned name=CVCallThunkTable::Slot_56
+// @decomp va=0x1403cc464 symbol=??_9CVCallThunkTable@@$BCFA@AA status=cleaned name=CVCallThunkTable::Slot_74
+// @decomp va=0x1403cc258 symbol=??_9CVCallThunkTable@@$BDGA@AA status=cleaned name=CVCallThunkTable::Slot_108
+// @decomp va=0x1403cc278 symbol=??_9CVCallThunkTable@@$BDHA@AA status=cleaned name=CVCallThunkTable::Slot_110
+// @decomp va=0x1403cc2a8 symbol=??_9CVCallThunkTable@@$BDIA@AA status=cleaned name=CVCallThunkTable::Slot_112
+// @decomp va=0x1403b2050 symbol=??_9CVCallThunkTable@@$BDJI@AA status=cleaned name=CVCallThunkTable::Slot_115
+// @decomp va=0x1403b2024 symbol=??_9CVCallThunkTable@@$BDKA@AA status=cleaned name=CVCallThunkTable::Slot_116
+// @decomp va=0x1403b205c symbol=??_9CVCallThunkTable@@$BDKI@AA status=cleaned name=CVCallThunkTable::Slot_117
+// @decomp va=0x1403b2030 symbol=??_9CVCallThunkTable@@$BDLA@AA status=cleaned name=CVCallThunkTable::Slot_118
+// @decomp va=0x1403b2068 symbol=??_9CVCallThunkTable@@$BDLI@AA status=cleaned name=CVCallThunkTable::Slot_119
+// @decomp va=0x1403b2074 symbol=??_9CVCallThunkTable@@$BDMI@AA status=cleaned name=CVCallThunkTable::Slot_121
+// @decomp va=0x1403b2080 symbol=??_9CVCallThunkTable@@$BDNI@AA status=cleaned name=CVCallThunkTable::Slot_123
+// @decomp va=0x1403b208c symbol=??_9CVCallThunkTable@@$BDOI@AA status=cleaned name=CVCallThunkTable::Slot_125
+// @decomp va=0x1403b203c symbol=??_9CVCallThunkTable@@$BDPA@AA status=cleaned name=CVCallThunkTable::Slot_126
+// @decomp va=0x1403cc29c symbol=??_9CVCallThunkTable@@$BEHI@AA status=cleaned name=CVCallThunkTable::Slot_143
+// @decomp va=0x1403cc2fc symbol=??_9CVCallThunkTable@@$BEKI@AA status=cleaned name=CVCallThunkTable::Slot_149
+// @decomp va=0x1403cc620 symbol=??_9CVCallThunkTable@@$BFBA@AA status=cleaned name=CVCallThunkTable::Slot_162
+// @decomp va=0x1403cc41c symbol=??_9CVCallThunkTable@@$BFBI@AA status=cleaned name=CVCallThunkTable::Slot_163
+// @decomp va=0x1403cc2cc symbol=??_9CVCallThunkTable@@$BFJA@AA status=cleaned name=CVCallThunkTable::Slot_178
+// @decomp va=0x1403cc550 symbol=??_9CVCallThunkTable@@$BFKI@AA status=cleaned name=CVCallThunkTable::Slot_181
+// @decomp va=0x1403cc320 symbol=??_9CVCallThunkTable@@$BFLA@AA status=cleaned name=CVCallThunkTable::Slot_182
+// @decomp va=0x1403cc3d8 symbol=??_9CVCallThunkTable@@$BFPA@AA status=cleaned name=CVCallThunkTable::Slot_190
+// @decomp va=0x1404e1c78 symbol=??_9CVCallThunkTable@@$BIAI@AA status=cleaned name=CVCallThunkTable::Slot_257
+// @decomp va=0x14022926c symbol=??_9CVCallThunkTable@@$BIEA@AA status=cleaned name=CVCallThunkTable::Slot_264
+// @decomp va=0x140229224 symbol=??_9CVCallThunkTable@@$BIEI@AA status=cleaned name=CVCallThunkTable::Slot_265
+// @decomp va=0x140229278 symbol=??_9CVCallThunkTable@@$BIFA@AA status=cleaned name=CVCallThunkTable::Slot_266
 
 using PMF = void (CVCallThunkTable::*)();
 static PMF s_CallThunks[] =
 {
     &CVCallThunkTable::Slot_3,
+    &CVCallThunkTable::Slot_4,
     &CVCallThunkTable::Slot_5,
     &CVCallThunkTable::Slot_6,
     &CVCallThunkTable::Slot_7,
+    &CVCallThunkTable::Slot_8,
+    &CVCallThunkTable::Slot_9,
+    &CVCallThunkTable::Slot_10,
+    &CVCallThunkTable::Slot_13,
     &CVCallThunkTable::Slot_14,
+    &CVCallThunkTable::Slot_15,
     &CVCallThunkTable::Slot_16,
+    &CVCallThunkTable::Slot_17,
     &CVCallThunkTable::Slot_19,
     &CVCallThunkTable::Slot_21,
+    &CVCallThunkTable::Slot_22,
+    &CVCallThunkTable::Slot_23,
+    &CVCallThunkTable::Slot_24,
+    &CVCallThunkTable::Slot_25,
     &CVCallThunkTable::Slot_26,
     &CVCallThunkTable::Slot_28,
     &CVCallThunkTable::Slot_29,
@@ -704,12 +762,23 @@ static PMF s_CallThunks[] =
     &CVCallThunkTable::Slot_32,
     &CVCallThunkTable::Slot_33,
     &CVCallThunkTable::Slot_37,
+    &CVCallThunkTable::Slot_38,
     &CVCallThunkTable::Slot_39,
     &CVCallThunkTable::Slot_40,
+    &CVCallThunkTable::Slot_41,
     &CVCallThunkTable::Slot_42,
+    &CVCallThunkTable::Slot_43,
     &CVCallThunkTable::Slot_45,
+    &CVCallThunkTable::Slot_46,
     &CVCallThunkTable::Slot_47,
+    &CVCallThunkTable::Slot_48,
     &CVCallThunkTable::Slot_49,
+    &CVCallThunkTable::Slot_50,
+    &CVCallThunkTable::Slot_52,
+    &CVCallThunkTable::Slot_53,
+    &CVCallThunkTable::Slot_54,
+    &CVCallThunkTable::Slot_55,
+    &CVCallThunkTable::Slot_56,
     &CVCallThunkTable::Slot_57,
     &CVCallThunkTable::Slot_58,
     &CVCallThunkTable::Slot_59,
@@ -726,6 +795,7 @@ static PMF s_CallThunks[] =
     &CVCallThunkTable::Slot_71,
     &CVCallThunkTable::Slot_72,
     &CVCallThunkTable::Slot_73,
+    &CVCallThunkTable::Slot_74,
     &CVCallThunkTable::Slot_75,
     &CVCallThunkTable::Slot_76,
     &CVCallThunkTable::Slot_77,
@@ -743,12 +813,24 @@ static PMF s_CallThunks[] =
     &CVCallThunkTable::Slot_105,
     &CVCallThunkTable::Slot_106,
     &CVCallThunkTable::Slot_107,
+    &CVCallThunkTable::Slot_108,
     &CVCallThunkTable::Slot_109,
+    &CVCallThunkTable::Slot_110,
     &CVCallThunkTable::Slot_111,
+    &CVCallThunkTable::Slot_112,
     &CVCallThunkTable::Slot_113,
+    &CVCallThunkTable::Slot_115,
+    &CVCallThunkTable::Slot_116,
+    &CVCallThunkTable::Slot_117,
+    &CVCallThunkTable::Slot_118,
+    &CVCallThunkTable::Slot_119,
     &CVCallThunkTable::Slot_120,
+    &CVCallThunkTable::Slot_121,
     &CVCallThunkTable::Slot_122,
+    &CVCallThunkTable::Slot_123,
     &CVCallThunkTable::Slot_124,
+    &CVCallThunkTable::Slot_125,
+    &CVCallThunkTable::Slot_126,
     &CVCallThunkTable::Slot_127,
     &CVCallThunkTable::Slot_128,
     &CVCallThunkTable::Slot_129,
@@ -759,9 +841,11 @@ static PMF s_CallThunks[] =
     &CVCallThunkTable::Slot_138,
     &CVCallThunkTable::Slot_140,
     &CVCallThunkTable::Slot_141,
+    &CVCallThunkTable::Slot_143,
     &CVCallThunkTable::Slot_144,
     &CVCallThunkTable::Slot_145,
     &CVCallThunkTable::Slot_146,
+    &CVCallThunkTable::Slot_149,
     &CVCallThunkTable::Slot_150,
     &CVCallThunkTable::Slot_152,
     &CVCallThunkTable::Slot_155,
@@ -771,12 +855,18 @@ static PMF s_CallThunks[] =
     &CVCallThunkTable::Slot_159,
     &CVCallThunkTable::Slot_160,
     &CVCallThunkTable::Slot_161,
+    &CVCallThunkTable::Slot_162,
+    &CVCallThunkTable::Slot_163,
     &CVCallThunkTable::Slot_167,
     &CVCallThunkTable::Slot_170,
+    &CVCallThunkTable::Slot_178,
     &CVCallThunkTable::Slot_179,
+    &CVCallThunkTable::Slot_181,
+    &CVCallThunkTable::Slot_182,
     &CVCallThunkTable::Slot_187,
     &CVCallThunkTable::Slot_188,
     &CVCallThunkTable::Slot_189,
+    &CVCallThunkTable::Slot_190,
     &CVCallThunkTable::Slot_191,
     &CVCallThunkTable::Slot_193,
     &CVCallThunkTable::Slot_194,
@@ -812,10 +902,14 @@ static PMF s_CallThunks[] =
     &CVCallThunkTable::Slot_252,
     &CVCallThunkTable::Slot_253,
     &CVCallThunkTable::Slot_256,
+    &CVCallThunkTable::Slot_257,
     &CVCallThunkTable::Slot_258,
     &CVCallThunkTable::Slot_260,
     &CVCallThunkTable::Slot_261,
     &CVCallThunkTable::Slot_262,
+    &CVCallThunkTable::Slot_264,
+    &CVCallThunkTable::Slot_265,
+    &CVCallThunkTable::Slot_266,
     &CVCallThunkTable::Slot_267,
     &CVCallThunkTable::Slot_268,
     &CVCallThunkTable::Slot_269,

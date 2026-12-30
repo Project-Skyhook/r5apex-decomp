@@ -370,10 +370,19 @@ def confirmed_leaf_entries(pe, image_base, path):
                 code = pe.get_data(target - image_base, 9)
                 preceded = (pe.get_data(target - image_base - 3, 3) == b"\xcc" * 3
                             and code[:5] == b"\x48\x8b\x01\xff\xa0")
+            elif boundary == "pmf":
+                # A short virtual dispatch ends with jmp [rax+disp8].
+                prefix = pe.get_data(target - image_base - 8, 8)
+                code = pe.get_data(target - image_base, 9)
+                short = (prefix[:5] == b"\x48\x8b\x01\xff\x60"
+                         and prefix[6:] == b"\xcc\xcc")
+                preceded = ((short or prefix[-3:] in (b"\xc3\xcc\xcc", b"\xcc" * 3))
+                            and len(code) == 9 and code[:4] == b"\x48\x8b\x01\xff"
+                            and code[4] in (0x60, 0xa0) and code[5] % 8 == 0)
             else:
                 previous = {"ret": b"\xc3", "": b"\xcc"}[boundary]
                 preceded = pe.get_data(target - image_base - 1, 1) == previous
-            alignment = 4 if boundary == "thunk" else 16
+            alignment = 4 if boundary in ("thunk", "pmf") else 16
             if not valid or target % alignment or not preceded:
                 raise ValueError(f"Invalid leaf evidence {line.strip()}")
             starts.add(target - image_base)

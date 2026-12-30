@@ -54,6 +54,8 @@ def ingest(db, verified):
     now = time.time_ns()
     db.executemany("INSERT OR IGNORE INTO matched VALUES(?,?)", ((va, now) for va in verified))
     for journal in sorted(WORK.glob("*.jsonl")):
+        if journal.stem == "metrics":
+            continue
         won = journal.stem.endswith("-wins")
         for n, line in enumerate(journal.read_text(encoding="utf-8-sig").splitlines(), 1):
             if not line.strip():

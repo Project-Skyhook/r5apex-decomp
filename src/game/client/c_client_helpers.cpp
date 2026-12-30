@@ -272,4 +272,77 @@ DECOMP_NOINLINE void CGameStringPool_LevelShutdownPostEntity_8392e0(CGameStringP
     self->m_pNone = StringPool_Alloc_CH(self->m_Pool, "none");
 }
 
+// Script class descriptors for rope and mover entities.
+extern u8 g_BaseEntityDesc_141F30CF0[];
+extern u8 g_ScriptMoverDesc_14231FF90[];
+
+extern bool g_bRopeKeyframeScriptRegistered;
+extern CScriptClassDesc_CH g_RopeKeyframeScriptDesc;
+
+// @decomp va=0x1406bde10 symbol=GetRopeKeyframeScriptDesc status=cleaned name=C_RopeKeyframe::GetScriptDesc subsys=client_entities
+DECOMP_NOINLINE CScriptClassDesc_CH* GetRopeKeyframeScriptDesc()
+{
+    return &g_RopeKeyframeScriptDesc;
+}
+
+// @decomp va=0x1406bde20 symbol=InitC_RopeKeyframeScriptDesc status=cleaned name=InitC_RopeKeyframeScriptDesc subsys=client_entities
+DECOMP_NOINLINE void InitC_RopeKeyframeScriptDesc()
+{
+    if (!g_bRopeKeyframeScriptRegistered)
+    {
+        g_bRopeKeyframeScriptRegistered = true;
+        g_RopeKeyframeScriptDesc.m_pszHelp = "Rope";
+        g_RopeKeyframeScriptDesc.m_pszScriptName = "C_RopeKeyframe";
+        g_RopeKeyframeScriptDesc.m_pszClassName = "C_RopeKeyframe";
+        g_RopeKeyframeScriptDesc.m_pBaseDesc = g_BaseEntityDesc_141F30CF0;
+        g_RopeKeyframeScriptDesc.m_pExtra = nullptr;
+    }
+}
+
+extern bool g_bScriptMoverLightweightScriptRegistered;
+extern CScriptClassDesc_CH g_ScriptMoverLightweightScriptDesc;
+
+// @decomp va=0x140895a70 symbol=GetScriptMoverLightweightScriptDesc status=cleaned name=ScriptMoverLightweight_Client::GetScriptDesc subsys=client_entities
+DECOMP_NOINLINE CScriptClassDesc_CH* GetScriptMoverLightweightScriptDesc()
+{
+    return &g_ScriptMoverLightweightScriptDesc;
+}
+
+// @decomp va=0x140895a80 symbol=InitScriptMoverLightweight_ClientScriptDesc status=cleaned name=InitScriptMoverLightweight_ClientScriptDesc subsys=client_entities
+DECOMP_NOINLINE void InitScriptMoverLightweight_ClientScriptDesc()
+{
+    if (!g_bScriptMoverLightweightScriptRegistered)
+    {
+        g_bScriptMoverLightweightScriptRegistered = true;
+        g_ScriptMoverLightweightScriptDesc.m_pszHelp = "Script Mover Lightweight";
+        g_ScriptMoverLightweightScriptDesc.m_pszScriptName = "ScriptMoverLightweight_Client";
+        g_ScriptMoverLightweightScriptDesc.m_pszClassName = "ScriptMoverLightweight_Client";
+        g_ScriptMoverLightweightScriptDesc.m_pBaseDesc = g_ScriptMoverDesc_14231FF90;
+        g_ScriptMoverLightweightScriptDesc.m_pExtra = nullptr;
+    }
+}
+
+extern bool g_bScriptMoverTrainNodeScriptRegistered;
+extern CScriptClassDesc_CH g_ScriptMoverTrainNodeScriptDesc;
+
+// @decomp va=0x140897870 symbol=GetScriptMoverTrainNodeScriptDesc status=cleaned name=C_ScriptMoverTrainNode::GetScriptDesc subsys=client_entities
+DECOMP_NOINLINE CScriptClassDesc_CH* GetScriptMoverTrainNodeScriptDesc()
+{
+    return &g_ScriptMoverTrainNodeScriptDesc;
+}
+
+// @decomp va=0x140897880 symbol=InitC_ScriptMoverTrainNodeScriptDesc status=cleaned name=InitC_ScriptMoverTrainNodeScriptDesc subsys=client_entities
+DECOMP_NOINLINE void InitC_ScriptMoverTrainNodeScriptDesc()
+{
+    if (!g_bScriptMoverTrainNodeScriptRegistered)
+    {
+        g_bScriptMoverTrainNodeScriptRegistered = true;
+        g_ScriptMoverTrainNodeScriptDesc.m_pszHelp = "Script Mover Train Node";
+        g_ScriptMoverTrainNodeScriptDesc.m_pszScriptName = "C_ScriptMoverTrainNode";
+        g_ScriptMoverTrainNodeScriptDesc.m_pszClassName = "C_ScriptMoverTrainNode";
+        g_ScriptMoverTrainNodeScriptDesc.m_pBaseDesc = g_BaseEntityDesc_141F30CF0;
+        g_ScriptMoverTrainNodeScriptDesc.m_pExtra = nullptr;
+    }
+}
+
 } // extern "C"

@@ -1,5 +1,5 @@
 // Consolidated Source Engine decompilation unit.
-#include "tier0/platform.h"
+#include "materialsystem/antialiasing_modes.h"
 #include <intrin.h>
 #include <cstring>
 #include <string.h>
@@ -507,17 +507,11 @@ static FORCEINLINE Ret Call(T* self, Args... args)
     return reinterpret_cast<Fn>(self->methods[Offset / 8])(self, args...);
 }
 struct Rect { int left, top, right, bottom; };
-struct Display
-{
-    byte pad[8];
-    int width, height;
-    byte tail[24];
-};
 struct Config
 {
     int width, height;
     byte gap[12];
-    byte flags, pad, buffers, reserved, display;
+    byte flags, pad, buffers, reserved, aaMode;
 };
 struct Mode
 {
@@ -537,8 +531,7 @@ struct Desc
 extern "C"
 {
 extern void* MainWindow_1671FC580;
-extern Display Displays_14171AC70[];
-extern int Width_1671FC5A8, Height_1671FC5AC, ScreenWidth_14D3F7F58;
+extern u32 SampleCount_1671FC5A8, SampleQuality_1671FC5AC, ScreenSamples_14D3F7F58;
 extern Object* Factory_14D3F7EF8;
 extern Object* Device_14D3F7F00;
 extern Object* SwapChain_1671FC598;
@@ -553,7 +546,6 @@ extern void* (*SetFocus_141296D88)(void*);
 extern void* (*SetActiveWindow_141296C88)(void*);
 extern void (*Sleep_1412968F8)(u32);
 int Monitor_140403C30(void*, void*, Rect*, s64);
-bool Valid_140405E40(u8);
 void Update_140405710();
 }
 static FORCEINLINE int SetFullscreen()
@@ -574,26 +566,26 @@ extern "C" DECOMP_NOINLINE void CreateSwapChain_140406400(void* hwnd, Config* __
     EnumMonitors_141296D90(dc, nullptr, Monitor_140403C30, 0);
     ReleaseDC_141296AB8(MainWindow_1671FC580, dc);
 
-    u8 monitor = config->display;
-    int width, height;
-    if (Valid_140405E40(monitor))
+    u8 aaMode = config->aaMode;
+    u32 sampleCount, sampleQuality;
+    if (SupportsAntiAliasingMode_140405E40(aaMode))
     {
-        width = Displays_14171AC70[monitor].width;
-        height = Displays_14171AC70[monitor].height;
+        sampleCount = g_AntiAliasingModes_14171AC70[aaMode].sampleCount;
+        sampleQuality = g_AntiAliasingModes_14171AC70[aaMode].requiredQuality;
     }
     else
     {
-        width = Displays_14171AC70[0].width;
-        height = Displays_14171AC70[0].height;
+        sampleCount = g_AntiAliasingModes_14171AC70[0].sampleCount;
+        sampleQuality = g_AntiAliasingModes_14171AC70[0].requiredQuality;
     }
-    Height_1671FC5AC = height;
+    SampleQuality_1671FC5AC = sampleQuality;
 
     Samples samples = {1, 0};
     Desc desc;
     desc.mode.width = config->width;
     desc.mode.height = config->height;
-    Width_1671FC5A8 = width;
-    ScreenWidth_14D3F7F58 = width;
+    SampleCount_1671FC5A8 = sampleCount;
+    ScreenSamples_14D3F7F58 = sampleCount;
     desc.mode.format = 29;
     desc.mode.scanline = 0;
     desc.mode.scaling = 0;

@@ -16,6 +16,8 @@ Data sources combined:
 
 from __future__ import annotations
 
+import argparse
+from bisect import bisect_left
 import json
 import os
 import re
@@ -305,6 +307,9 @@ def is_empty_or_trivial_stub(code: bytes) -> bool:
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Build the function catalog")
+    parser.add_argument("--output", type=Path, help="Write a separate catalog for comparison")
+    args = parser.parse_args()
     t0 = time.time()
     cfg = load_config()
     subsys_cfg = load_subsystems(cfg)
@@ -475,6 +480,22 @@ def main():
             call_targets.add(tgt)
         pos = idx + 1
 
+    # Some leaf routines are entered solely through a tail jump or a descriptor.
+    # Verify each independent reference against this image before seeding the gap scan.
+    leaf_refs = {
+        0x140AC3637: 0x140AC7250, 0x140AC40A7: 0x140AC7700,
+        0x140AC6D07: 0x140AC7BE0, 0x140AC6F57: 0x140AC8050,
+        0x140AE60F7: 0x140AEA670, 0x140AE9DD7: 0x140AEAAF0,
+        0x140AE9E57: 0x140AEAC20,
+    }
+    for site, target in leaf_refs.items():
+        if pe.get_data(site - img_base, 5) == b"\xe9" + struct.pack("<i", target - site - 5):
+            call_targets.add(target - img_base)
+    for site, target in ((0x1422CB0C8, 0x1406BDE20), (0x142320418, 0x140895A80),
+                         (0x14232AFF8, 0x140897880)):
+        if pe.get_data(site - img_base, 8) == struct.pack("<Q", target):
+            call_targets.add(target - img_base)
+
     known_starts = (
         set(exports.keys())
         | set(iat_thunks.keys())
@@ -485,6 +506,7 @@ def main():
         | call_targets
     )
 
+    starts = sorted(known_starts)
     leaf_funcs: dict[int, dict] = {}
     gap_ranges: list[tuple[int, int]] = []
     cur_pos = text_va
@@ -500,7 +522,7 @@ def main():
         off0 = g_start - text_va
         off1 = g_end - text_va
         # Find candidate starts inside [g_start, g_end)
-        cands = sorted(r for r in known_starts if g_start <= r < g_end)
+        cands = starts[bisect_left(starts, g_start):bisect_left(starts, g_end)]
         # Also include the first non-padding aligned address in the gap if not already covered
         p = off0
         while p < off1 and text_bytes[p] in (0xCC, 0x90, 0x00):
@@ -691,7 +713,7 @@ def main():
             rec["match_pct"] = match_pct
         records.append(rec)
 
-    out_path = ROOT / cfg["paths"]["functions_db"]
+    out_path = args.output or ROOT / cfg["paths"]["functions_db"]
     out_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "meta": {

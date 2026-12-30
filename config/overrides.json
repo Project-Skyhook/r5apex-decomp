@@ -4028,10 +4028,10 @@
   "0x14088b690": {
     "name": "Client_RegisterScriptNetDataFunctions"
   },
-  "0x140895a70": {
+  "0x140895a80": {
     "name": "InitScriptMoverLightweight_ClientScriptDesc"
   },
-  "0x140897870": {
+  "0x140897880": {
     "name": "InitC_ScriptMoverTrainNodeScriptDesc"
   },
   "0x1408985c0": {

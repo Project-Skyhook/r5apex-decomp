@@ -1,4 +1,4 @@
-#include "tier0/platform.h"
+#include "materialsystem/antialiasing_modes.h"
 
 struct DrawCallMeshInfo;
 
@@ -35,7 +35,6 @@ extern "C" void RenderImpl_1403E6090(void* data);
 extern "C" void RenderImpl_1403E68D0();
 extern "C" void RenderImpl_1403EA390(void* data, void* param);
 extern "C" void RenderImpl_140402DB0(void* self);
-extern "C" bool RenderImpl_140405E40(bool enabled);
 extern "C" void RenderImpl_1404081F0(void* data);
 extern "C" void RenderImpl_140408430(void* data);
 extern "C" void RenderImpl_140408E20(u32 index);
@@ -77,10 +76,10 @@ extern "C" DECOMP_NOINLINE void RenderDispatch_1403C66C0(void*, void* data)
     RenderImpl_140408430(data);
 }
 
-// @decomp va=0x1403c95c0 symbol=RenderDispatch_1403C95C0 status=cleaned name=CMaterialSystem::vfunc_55 subsys=rendering
-extern "C" DECOMP_NOINLINE bool RenderDispatch_1403C95C0(void*, bool enabled)
+// @decomp va=0x1403c95c0 symbol=RenderDispatch_1403C95C0 status=cleaned name=CMaterialSystem::SupportsAntiAliasingMode subsys=rendering
+extern "C" DECOMP_NOINLINE bool RenderDispatch_1403C95C0(void*, u8 mode)
 {
-    return RenderImpl_140405E40(enabled);
+    return SupportsAntiAliasingMode_140405E40(mode);
 }
 
 // @decomp va=0x1403cabb0 symbol=RenderDispatch_1403CABB0 status=cleaned name=CConCommandMemberAccessor::vfunc_0 subsys=rendering

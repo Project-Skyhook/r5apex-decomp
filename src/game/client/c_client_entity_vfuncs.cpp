@@ -984,3 +984,94 @@ extern "C" void PlayerListItem_UpdateAvatar(CPlayerListItemW7* pThis)
 }
 
 #undef RESOLVE_DOUBLE
+
+namespace ClientCommands
+{
+struct URLButton
+{
+    byte pad[0x31e];
+    u16 reserved : 7;
+    u16 flag : 1;
+};
+extern "C" void TextEntry_ConsoleKey(void*, int);
+extern "C" void HandlePlayerEvent_140602850(void*, void*, void*, int);
+extern "C" void UpdateMessageChars_14074E360(void*);
+
+// @decomp va=0x140925a30 symbol=URLButton_HasFlag_140925A30 status=cleaned name=vgui::URLButton::vfunc_287 subsys=client_entities
+extern "C" DECOMP_NOINLINE bool URLButton_HasFlag_140925A30(const URLButton* button)
+{
+    return button->flag;
+}
+
+// @decomp va=0x14067b670 symbol=FilterPlayerEvent_14067B670 status=cleaned name=C_Player::vfunc_232 subsys=client_entities
+extern "C" DECOMP_NOINLINE void FilterPlayerEvent_14067B670(void* player, void* entity, void* data, int event)
+{
+    if (unsigned(event) - 121u > 1)
+        HandlePlayerEvent_140602850(player, entity, data, event);
+}
+
+// @decomp va=0x1406f26c0 symbol=HudChatEntry_ConsoleKey_1406F26C0 status=cleaned name=CBaseHudChatEntry::vfunc_128 subsys=client_entities
+extern "C" DECOMP_NOINLINE void HudChatEntry_ConsoleKey_1406F26C0(void* entry, int key)
+{
+    if (key != 88 && key != 90)
+        TextEntry_ConsoleKey(entry, key);
+}
+
+// @decomp va=0x14074ecf0 symbol=MessageChars_Update_14074ECF0 status=cleaned name=CMessageChars::vfunc_8 subsys=client_entities
+extern "C" DECOMP_NOINLINE void MessageChars_Update_14074ECF0(void** self)
+{
+    if (self[1])
+        UpdateMessageChars_14074E360(self[1]);
+}
+}
+
+
+namespace ClientHudMetrics
+{
+struct CharMetrics
+{
+    int a, b, c, width;
+};
+struct Message
+{
+    byte pad[0x210];
+    int font;
+};
+struct Surface
+{
+    struct Methods
+    {
+        void* reserved[0x2c0 / 8];
+        int (*GetFontTall)(Surface*, int);
+        void* unused[2];
+        void (*GetCharABCwide)(Surface*, int, int, int&, int&, int&);
+    }* methods;
+};
+extern "C" Surface* g_Surface_14D40B3B0;
+
+// @decomp va=0x1407281e0 symbol=HudMessage_GetFontMetrics_1407281E0 status=cleaned name=CHudMessage::vfunc_3 subsys=client_entities
+extern "C" DECOMP_NOINLINE int HudMessage_GetFontMetrics_1407281E0(Message* message, CharMetrics* sizes, int font)
+{
+    if (!font)
+    {
+        font = message->font;
+        if (!font)
+            return 0;
+    }
+    int a, b, c;
+    if (sizes)
+    {
+        for (int index = 0; index < 256; ++index)
+        {
+            Surface* surface = g_Surface_14D40B3B0;
+            surface->methods->GetCharABCwide(surface, font, static_cast<signed char>(index), a, b, c);
+            sizes[index].a = a;
+            sizes[index].b = b;
+            sizes[index].c = c;
+            sizes[index].width = a + b + c;
+        }
+    }
+    Surface* surface = g_Surface_14D40B3B0;
+    return surface->methods->GetFontTall(surface, font);
+}
+}

@@ -346,6 +346,7 @@ def main() -> None:
     audited_funcs = 0
     skipped_units = 0
     checked_calls_jmps = 0
+    checked_conditional = 0
     checked_strings = 0
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(args.jobs, max(1, len(work_items)))) as ex:
@@ -379,14 +380,16 @@ def main() -> None:
                     rtype = rel["type"]
                     tname = rel["target"]
 
-                    # 1. Masked direct CALL (0xE8) or tail JMP (0xE9) destination audit
+                    # 1. Direct CALL, JMP and near conditional jumps with REL32 targets.
                     if rtype == 0x0004 and ro >= 1 and ro + 4 <= len(target_bytes):
                         op_byte = target_bytes[ro - 1]
-                        if op_byte in (0xE8, 0xE9):
+                        conditional = ro >= 2 and target_bytes[ro - 2] == 0x0F and 0x80 <= op_byte <= 0x8F
+                        if op_byte in (0xE8, 0xE9) or conditional:
                             # Strip exact +0x0 if present; skip non-zero addends
                             clean_sym = tname[:-4] if tname.endswith("+0x0") else tname
                             if "+" not in clean_sym and clean_sym in unambiguous_sym_to_va:
                                 checked_calls_jmps += 1
+                                checked_conditional += int(conditional)
                                 disp = struct.unpack_from("<i", target_bytes, ro)[0]
                                 pe_dst_va = (va + ro + 4 + disp) & 0xFFFFFFFFFFFFFFFF
                                 defined_va = unambiguous_sym_to_va[clean_sym]
@@ -398,8 +401,8 @@ def main() -> None:
                                         "fn_va": f"0x{va:x}",
                                         "fn_symbol": sym,
                                         "file": rel_cpp,
-                                        "op": "call" if op_byte == 0xE8 else "jmp",
-                                        "offset": f"+0x{ro - 1:x}",
+                                        "op": "jcc" if conditional else ("call" if op_byte == 0xE8 else "jmp"),
+                                        "offset": f"+0x{ro - (2 if conditional else 1):x}",
                                         "reloc_symbol": clean_sym,
                                         "defined_va": f"0x{defined_va:x}",
                                         "pe_dst_va": f"0x{pe_dst_va:x}",
@@ -451,7 +454,7 @@ def main() -> None:
         f"(skipped={skipped_units}, unambiguous_syms={len(unambiguous_sym_to_va)}, ambiguous_syms={ambiguous_syms})"
     )
     print(
-        f"[audit_relocs] Direct CALL/JMP check: {checked_calls_jmps} checked, "
+        f"[audit_relocs] Direct CALL/JMP check: {checked_calls_jmps} checked ({checked_conditional} conditional), "
         f"{len(call_jmp_mismatches)} discrepancies"
     )
     print(
@@ -497,6 +500,7 @@ def main() -> None:
             "unambiguous_symbols": len(unambiguous_sym_to_va),
             "ambiguous_symbols": ambiguous_syms,
             "checked_calls_jmps": checked_calls_jmps,
+            "checked_conditional": checked_conditional,
             "call_jmp_mismatches_count": len(call_jmp_mismatches),
             "checked_strings": checked_strings,
             "string_mismatches_count": len(string_mismatches),

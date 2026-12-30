@@ -135,6 +135,11 @@ def conflicting_base(bases, name, address, code, off):
     return (first, inferred) if first != inferred else None
 
 
+def is_local_label(name):
+    # Switch tables can contain several entries pointing to one default case.
+    return name.startswith(("$LN", "$base$"))
+
+
 def local_label_target(va, relocation):
     """A compiler label belongs to its enclosing COFF function, even when names repeat."""
     offset = relocation.get("local_offset")
@@ -315,7 +320,7 @@ def main():
                 name = reloc["target"]
                 if args.resolved_only:
                     record_external(externals, reloc, body["bytes"], target, base, va)
-                if args.local_labels_only and not name.startswith("$LN"):
+                if args.local_labels_only and not is_local_label(name):
                     continue
                 if args.imports_only and not name.startswith("__imp_"):
                     continue
@@ -340,7 +345,7 @@ def main():
                 dest = symbols.get(name, set())
                 if name in local_targets:
                     dest = {local_targets[name]}
-                if name.startswith("$LN"):
+                if is_local_label(name):
                     dest = local_label_target(va, reloc)
                 # Specializations of the local script binding helper share one entry point.
                 if not dest and name.startswith("??$CastType@") and "@ScriptBinding@@YA" in name:

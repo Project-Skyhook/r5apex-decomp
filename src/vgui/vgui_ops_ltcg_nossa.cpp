@@ -206,7 +206,7 @@ void* Scheme_CopyStr(const char* s);
 void SchemeOverrideVec_Grow(SchemeOverrideVec* vec, s64 delta);
 KeyValues* KeyValues__FindKey(KeyValues* kv, const char* key, bool create);
 const char* KeyValues_GetString(KeyValues* kv, const char* key, const char* def);
-s32 KeyValues_SortCompare(void* ctx, ListItemRef* a, ListItemRef* b);
+s32 FileList_SortFallback_1404A0900(void* ctx, ListItemRef* a, ListItemRef* b);
 }
 
 static DECOMP_NOINLINE s32 Stub_V_stricmp(const char* a, const char* b) {
@@ -353,6 +353,6 @@ extern "C" DECOMP_NOINLINE s32 FileList_SortByKey(void* self, ListItemRef* a, Li
     const char* sb = KeyValues_GetString(b->kv, key, "");
     s32 r = Stub_V_stricmp(sa, sb);
     if (r == 0)
-        return KeyValues_SortCompare(self, a, b);
+        return FileList_SortFallback_1404A0900(self, a, b);
     return r;
 }

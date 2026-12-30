@@ -13,6 +13,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import check_data_refs
+import deferred_work
 import datamap_cleanup
 import find_src_clones
 import audit_linked_refs
@@ -20,9 +21,9 @@ import export_dashboard_data
 import pefile
 import phase2_worker_metrics as workers
 import verify_match as vm
-from auto_perm import store_orders
+from auto_perm import materialize_locals, store_orders
 from audit_relocs import _literal_bytes, audit_object_path, named_function_address
-from check_data_refs import (conflicting_base, expected_address, local_label_target,
+from check_data_refs import (conflicting_base, expected_address, is_local_label, local_label_target,
                              reference_address, thread_epoch_offset)
 from extract_functions import confirmed_import_jumps, confirmed_operand_sites, join_epilogue_returns
 from find_easy_unmatched import repeated_windows
@@ -40,6 +41,49 @@ from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_preflight_reports_incomplete_journal_before_archiving(self):
+        import sqlite3
+
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch.multiple(deferred_work, WORK=(work := Path(folder)),
+                           INDEX=(index := work / "history.sqlite3")),
+        ):
+            journal = work / "client.jsonl"
+            draft = work / "draft.cpp"
+            entry = dict(va="0x140001000", file=str(draft), pct=97.5, attempts=2, seconds=3,
+                         cause="register allocation", diffs=["+0x14"], flags=[], techniques=[],
+                         dependencies=[], related=[])
+            draft.write_text("void draft() {}")
+            invalid_rows = ("{", json.dumps({"va": entry["va"]}),
+                            json.dumps(dict(entry, va="invalid")),
+                            json.dumps(dict(entry, file=None)),
+                            json.dumps(dict(entry, pct={})))
+            for invalid in invalid_rows:
+                journal.write_text(json.dumps(entry) + "\n" + invalid)
+                with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, r"client\.jsonl:2"):
+                    deferred_work.check_journals()
+            journal.write_text(json.dumps(entry))
+            wins = work / "client-wins.jsonl"
+            wins.write_text(json.dumps({"va": entry["va"]}))
+            with self.assertRaisesRegex(ValueError, r"client-wins\.jsonl:1 missing techniques"):
+                deferred_work.check_journals()
+            wins.write_text(json.dumps({"va": entry["va"], "techniques": ["test"]}))
+            deferred_work.check_journals()
+            self.assertFalse(index.exists())
+
+            db = sqlite3.connect(index)
+            try:
+                with db:
+                    deferred_work.ingest(db, set())
+            finally:
+                db.close()
+            draft.unlink()
+            deferred_work.check_journals()
+            journal.write_text(json.dumps(entry) + "\n" + json.dumps(dict(entry, attempts=3)))
+            with self.assertRaisesRegex(ValueError, r"client\.jsonl:2 unreadable draft"):
+                deferred_work.check_journals()
+
     def test_stack_cookie_targets(self):
         binary = vm.ROOT / vm.load_config()["binary_path"]
         if not binary.is_file():
@@ -499,6 +543,9 @@ class MatchingTools(unittest.TestCase):
         entry = (0x1238).to_bytes(4, "little")
         actual = reference_address(entry, base, va, 0, 3)
         label = {"target": "$LN5", "local_offset": 0x38}
+        self.assertTrue(is_local_label(label["target"]))
+        self.assertTrue(is_local_label("$base$67"))
+        self.assertFalse(is_local_label("base"))
         self.assertEqual(local_label_target(va, label), {actual})
         self.assertNotIn(actual, local_label_target(va + 16, label))
         self.assertNotIn(actual, local_label_target(va, dict(label, local_offset=0x40)))
@@ -695,6 +742,105 @@ class MatchingTools(unittest.TestCase):
         self.assertEqual(scan([4, 12], True, changed), scan([4, 12], False, changed))
         (root / "build/clone_index.json").write_text("{")
         self.assertEqual(scan([4], True), scan([4], False))
+
+    def test_materialize_locals(self):
+        src = """void Run() {
+    const char* text = Lookup();
+    unsigned mask = ReadMask();
+    s64 index = total / stride;
+    float amount = 1.0f;
+    unsigned heldBits = 0;
+    unsigned held = ReadMask();
+    int negative = -1.5;
+    int* pointer = proxy;
+    const unsigned extent = 5;
+    int array[extent];
+}
+"""
+        options = dict(materialize_locals(src))
+        self.assertEqual(list(options), ["materialize_2", "materialize_3", "materialize_4",
+                                         "materialize_8", "materialize_9"])
+        self.assertIn("reinterpret_cast<const char*>(textBits)", options["materialize_2"])
+        self.assertIn("unsigned maskInput = ReadMask();", options["materialize_3"])
+        self.assertIn("s64 indexInput = total / stride;", options["materialize_4"])
+        self.assertIn("int negativeInput = -1.5;", options["materialize_8"])
+        self.assertIn("_addcarry_u32(0, static_cast<unsigned>(negativeInput),",
+                      options["materialize_8"])
+        self.assertIn("int* pointerInput = proxy;", options["materialize_9"])
+        self.assertIn("reinterpret_cast<unsigned __int64>(pointerInput)", options["materialize_9"])
+        for option in options.values():
+            self.assertEqual(option.count("Lookup()"), 1)
+            self.assertEqual(option.count("ReadMask()"), 2)
+            self.assertEqual(option.count("_addcarry_"), 1)
+        self.assertEqual(len(materialize_locals(src, 1)), 1)
+
+    def test_materialize_locals_ignores_non_block_statements(self):
+        src = """namespace Example {
+    int shared = Read();
+    class Example {
+        int field = Read();
+    };
+    struct Derived : decltype(Base()) {
+        int inherited = Read();
+    };
+    void Run()
+    {
+        /* A declaration-shaped comment:
+        int commented = Read();
+        */
+        const char* raw = R"tag({
+        int quoted = Read();
+        })tag";
+#if ENABLED
+        int conditional = Read();
+#endif
+        if (Available())
+            int single = Read();
+        if (Available()) {
+            int local = Read();
+        }
+    }
+}
+"""
+        options = dict(materialize_locals(src))
+        local_line = src.splitlines().index("            int local = Read();") + 1
+        self.assertEqual(list(options), [f"materialize_{local_line}"])
+        self.assertIn("int localInput = Read();", options[f"materialize_{local_line}"])
+
+    def test_materialize_checks_baseline_before_variants(self):
+        import auto_perm
+
+        cases = ((None, False, ["baseline"]), (True, True, ["baseline"]),
+                 (True, False, ["baseline", "materialize_2"]))
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "example.cpp"
+            source.write_text("void Run() {\n    int n = Read();\n}\n")
+            for baseline, gates_pass, expected in cases:
+                with self.subTest(baseline=baseline, gates_pass=gates_pass):
+                    row = dict(errors={1: 0}, exact=True, path=source, pct=100.0,
+                               size_delta=0, compiled=1, target=1, name="baseline")
+                    search = SimpleNamespace(focus=None)
+                    called = []
+
+                    def evaluate(task):
+                        name = task[0]
+                        called.append(name)
+                        if name == "baseline":
+                            return row if baseline else None
+                        return dict(row, exact=False, name=name)
+
+                    search.evaluate = evaluate
+                    argv = ["auto_perm", str(source), "--materialize", "--jobs", "8"]
+                    with (patch.object(sys, "argv", argv), patch.object(auto_perm, "ROOT", Path(folder)),
+                          patch.object(auto_perm, "Search", return_value=search),
+                          patch.object(auto_perm, "passes_gates", return_value=gates_pass),
+                          patch("sys.stdout", new_callable=io.StringIO)):
+                        if baseline is None:
+                            with self.assertRaisesRegex(SystemExit, "No usable variants"):
+                                auto_perm.main()
+                        else:
+                            auto_perm.main()
+                    self.assertEqual(called, expected)
 
     def test_store_orders(self):
         block = ["    p->a = x;\n", "    p->b = 0;\n", "    *reinterpret_cast<int*>(data + 8) = y;\n"]

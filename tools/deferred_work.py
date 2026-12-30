@@ -10,6 +10,7 @@ import json
 import re
 import sqlite3
 import time
+from contextlib import closing
 from pathlib import Path
 
 WORK = Path("build/phase2")
@@ -42,6 +43,56 @@ def header_versions(row, data):
     return result
 
 
+def journal_entries():
+    for journal in sorted(WORK.glob("*.jsonl")):
+        if journal.stem == "metrics":
+            continue
+        won = journal.stem.endswith("-wins")
+        for n, line in enumerate(journal.read_text(encoding="utf-8-sig").splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+                address(row["va"])
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(f"{journal}:{n} invalid journal entry: {exc}") from exc
+            key = digest(f"{journal.name}:{n}:{line}".encode())
+            if won:
+                required = {"techniques"}
+            else:
+                required = {"file", "pct", "diffs", "cause", "flags", "techniques", "related",
+                            "dependencies", "seconds", "attempts"}
+            missing = required.difference(row)
+            if missing:
+                raise ValueError(f"{journal}:{n} missing {', '.join(sorted(missing))}")
+            if not won:
+                if not isinstance(row["file"], str) or not row["file"].strip():
+                    raise ValueError(f"{journal}:{n} invalid draft path")
+                pct = row["pct"]
+                if type(pct) not in (int, float) or not 0 <= pct <= 100:
+                    raise ValueError(f"{journal}:{n} invalid match percentage")
+            yield journal, n, line, row, key, won
+
+
+def check_journals():
+    """Validate worker records and check that new drafts can be archived."""
+    archived = set()
+    if INDEX.is_file():
+        with closing(sqlite3.connect(INDEX.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+            if db.execute("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='events'").fetchone():
+                archived = {key for key, in db.execute("SELECT id FROM events WHERE won=0")}
+    checked = set()
+    for journal, n, _, row, key, won in journal_entries():
+        if won or key in archived or row["file"] in checked:
+            continue
+        try:
+            with Path(row["file"]).open("rb") as draft:
+                draft.read(1)
+        except (OSError, ValueError) as exc:
+            raise ValueError(f"{journal}:{n} unreadable draft {row['file']!r}: {exc}") from exc
+        checked.add(row["file"])
+
+
 def ingest(db, verified):
     db.executescript("""
         CREATE TABLE IF NOT EXISTS events(
@@ -53,32 +104,19 @@ def ingest(db, verified):
     """)
     now = time.time_ns()
     db.executemany("INSERT OR IGNORE INTO matched VALUES(?,?)", ((va, now) for va in verified))
-    for journal in sorted(WORK.glob("*.jsonl")):
-        if journal.stem == "metrics":
+    for journal, _, line, row, key, won in journal_entries():
+        if db.execute("SELECT 1 FROM events WHERE id=?", (key,)).fetchone():
             continue
-        won = journal.stem.endswith("-wins")
-        for n, line in enumerate(journal.read_text(encoding="utf-8-sig").splitlines(), 1):
-            if not line.strip():
-                continue
-            row = json.loads(line)
-            key = digest(f"{journal.name}:{n}:{line}".encode())
-            if db.execute("SELECT 1 FROM events WHERE id=?", (key,)).fetchone():
-                continue
-            sha = None
-            headers = {}
-            if not won:
-                required = {"file", "pct", "diffs", "cause", "flags", "techniques", "related",
-                            "dependencies", "seconds", "attempts"}
-                missing = required.difference(row)
-                if missing:
-                    raise ValueError(f"{journal}:{n} missing {missing}")
-                data = Path(row["file"]).read_bytes()
-                sha = digest(data)
-                headers = header_versions(row, data)
-                db.execute("INSERT OR IGNORE INTO snapshots VALUES(?,?)", (sha, data))
-            db.execute("INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?)",
-                       (key, journal.stem.removesuffix("-wins"), address(row["va"]), won,
-                        100 if won else row["pct"], now, len(verified), line, sha, json.dumps(headers)))
+        sha = None
+        headers = {}
+        if not won:
+            data = Path(row["file"]).read_bytes()
+            sha = digest(data)
+            headers = header_versions(row, data)
+            db.execute("INSERT OR IGNORE INTO snapshots VALUES(?,?)", (sha, data))
+        db.execute("INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?)",
+                   (key, journal.stem.removesuffix("-wins"), address(row["va"]), won,
+                    100 if won else row["pct"], now, len(verified), line, sha, json.dumps(headers)))
 
 
 def retry_queue(db, verified):
@@ -128,8 +166,14 @@ def retry_queue(db, verified):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--check-only", action="store_true", help="Validate journal records without changing the archive")
     ap.add_argument("--restore", help="Write the best archived draft for a VA into build/phase2/restored")
     args = ap.parse_args()
+    if args.check_only:
+        if args.restore:
+            ap.error("--restore cannot be used with --check-only")
+        check_journals()
+        return
     WORK.mkdir(parents=True, exist_ok=True)
     report = json.loads(Path("build/match_results.json").read_text())
     verified = {address(k) for k, v in report["functions"].items() if v["exact"]}

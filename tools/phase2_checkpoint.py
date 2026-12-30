@@ -115,6 +115,7 @@ def main():
     removed = {f for f, digest in state.items() if digest is None}
     if other or removed != set(opts.merged):
         ap.error(f"Review unrelated changes {other} or deleted units {sorted(removed)}")
+    run("deferred_work", "--check-only")
     files = [f for f in state if f.endswith(".cpp") and f not in removed]
     if files:
         run("verify_match", "--check-only", *files)

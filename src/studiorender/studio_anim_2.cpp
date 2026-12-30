@@ -1770,6 +1770,55 @@ extern "C" DECOMP_NOINLINE void BaseAnimating_SetStartTime(AnimBaseEntity* pThis
     }
 }
 
+static FORCEINLINE AnimBaseEntity* ResolveWeaponHandle(u32 h)
+{
+    unsigned id;
+    _addcarry_u32(0, h, 0, &id);
+    if (id == ~0u)
+        return nullptr;
+    const auto& slot = g_ClientEntList_141F33F58[static_cast<u16>(h)];
+    return slot.m_nSerial == (h >> 16) ? reinterpret_cast<AnimBaseEntity*>(slot.m_pEntity) : nullptr;
+}
+
+// @decomp va=0x1407cfab0 symbol=CombatChar_GetActiveWeapon status=cleaned name=CombatChar_GetActiveWeapon subsys=animation
+extern "C" DECOMP_NOINLINE AnimBaseEntity* CombatChar_GetActiveWeapon(AnimBaseEntity* pThis, u32 nArg)
+{
+    bool isPlayer = ((IAnimEntityVTable*)pThis)->IsPlayer4B8();
+    _ReadWriteBarrier();
+    AnimBaseEntity* pBest = nullptr;
+    if (isPlayer)
+    {
+        u8* player = static_cast<u8*>(((IAnimEntityVTable*)pThis)->OnFlagsChanged550());
+        char slot = static_cast<s8>((player + 0x1714)[nArg]);
+        if (slot != -1 && u8(slot) < 9)
+        {
+            AnimBaseEntity* active = ResolveWeaponHandle(reinterpret_cast<u32*>(player)[0x16b8 / 4 + slot]);
+            _ReadBarrier();
+            if (active && reinterpret_cast<AnimWeaponView*>(active)->m_bCanSelect1348)
+                return active;
+        }
+    }
+    if (nArg == 1)
+        return nullptr;
+    AnimWeaponInv* pInv = ((IAnimEntityVTable*)pThis)->GetWeaponInventoryA();
+    for (s64 i = 0; i < 9; ++i)
+    {
+        if ((u32)i < 9u)
+        {
+            AnimBaseEntity* pWep = ResolveWeaponHandle(pInv->m_hNormalWeapons08[(s32)i]);
+            if (pWep
+                && (u32)(((AnimWeaponView*)pWep)->m_nMode27E0 - 1) > 4u
+                && ((AnimWeaponView*)pWep)->m_pWeaponInfo16B8->m_nCategory264 != 2
+                && ((AnimWeaponView*)pWep)->m_bCanSelect1348
+                && !Anim_IsWeaponBlocked_1407CF1D0(pInv, pWep))
+            {
+                pBest = pWep;
+            }
+        }
+    }
+    return pBest;
+}
+
 // @decomp va=0x1407cf4b0 symbol=CombatChar_FindSlotWeapon status=cleaned name=CombatChar_FindSlotWeapon subsys=animation
 extern "C" DECOMP_NOINLINE AnimBaseEntity* CombatChar_FindSlotWeapon(AnimBaseEntity* pThis, u32 nArg)
 {

@@ -92,6 +92,97 @@ def generate_local_decl_swaps(src: str, max_variants: int = 24) -> list[tuple[st
     return variants
 
 
+_CPP_NONCODE = re.compile(
+    r'R"(?P<delimiter>[^ ()\\\t\n]{0,16})\(.*?\)(?P=delimiter)"'
+    r'|//(?:\\\n|[^\n])*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'',
+    re.DOTALL,
+)
+
+
+def _materialize_code(src: str) -> str:
+    """Mask non-code and conditional preprocessor regions without moving offsets."""
+    def blank(text):
+        return re.sub(r"[^\n]", " ", text)
+
+    code = _CPP_NONCODE.sub(lambda match: blank(match[0]), src)
+    depth = 0
+    continued = False
+    lines = []
+    for line in code.splitlines(keepends=True):
+        directive = re.match(r"\s*#\s*(\w+)", line) if not continued else None
+        if directive and directive[1] in ("if", "ifdef", "ifndef"):
+            depth += 1
+        lines.append(blank(line) if continued or depth or directive else line)
+        if directive and directive[1] == "endif":
+            depth = max(depth - 1, 0)
+        continued = bool(continued or directive) and line.rstrip().endswith("\\")
+    return "".join(lines)
+
+
+def materialize_locals(src: str, max_variants: int = 32) -> list[tuple[str, str]]:
+    """Try one scalar or pointer temporary at a time using MSVC's carry intrinsics.
+
+    Copy-initialize the declared type before passing its bits to the intrinsic.
+    Review the winning source and run the data reference checks before promotion.
+    """
+    pattern = re.compile(
+        r"(?m)^([ \t]+)(const[ \t]+)?"
+        r"(unsigned|int|u32|s32|u64|s64|size_t|ptrdiff_t|uintptr_t|[A-Za-z_]\w*[ \t]*\*)"
+        r"[ \t]+([A-Za-z_]\w*)[ \t]*=[ \t]*([^;\n]+);[ \t]*$"
+    )
+    # Keep this include outside any conditional or nested scope in the input.
+    include = "#include <intrin.h>\n"
+    code = _materialize_code(src)
+    braces = iter(re.finditer(r"[{}]", code))
+    brace = next(braces, None)
+    scopes = []
+    results = []
+    for match in pattern.finditer(src):
+        if len(results) >= max_variants:
+            break
+        while brace and brace.start() < match.start():
+            if brace[0] == "{":
+                prefix = code[:brace.start()].rstrip()
+                header = re.split(r"[;{}]", prefix)[-1]
+                type_body = re.match(r"\s*(?:class|struct|union|enum)\b", header)
+                body = re.search(r"\)\s*(?:(?:const|noexcept|override|final|mutable)\s*)*$", header)
+                nested = scopes and scopes[-1] and (
+                    prefix.endswith((";", "{", "}", ":")) or re.search(r"\b(?:else|try|do)$", header)
+                )
+                scopes.append(not type_body and bool(body or nested))
+            elif scopes:
+                scopes.pop()
+            brace = next(braces, None)
+        if not scopes or not scopes[-1] or not code[match.start():match.end()].strip():
+            continue
+        if not code[:match.start()].rstrip().endswith((";", "{", "}")):
+            continue
+        indent, qualifier, kind, name, expr = match.groups()
+        pointer = kind.endswith("*")
+        if qualifier and not pointer:
+            continue  # A const integer can be used in a constant expression.
+        if (name + "Bits" in src or name + "Input" in src or
+                re.search(rf"\b{re.escape(name)}\b", expr) or "{" in expr or
+                kind.startswith("auto") or expr.strip() in ("nullptr", "NULL", "0")):
+            continue
+        narrow = kind in ("unsigned", "int", "u32", "s32")
+        storage = "unsigned" if narrow else "unsigned __int64"
+        intrinsic = "_addcarry_u32" if narrow else "_addcarry_u64"
+        declared = (qualifier or "") + kind
+        cast = "reinterpret_cast" if pointer else "static_cast"
+        lines = [
+            f"{declared} {name}Input = {expr};",
+            f"{storage} {name}Bits;",
+            f"{intrinsic}(0, {cast}<{storage}>({name}Input), 0, &{name}Bits);",
+            f"{declared} {name} = {cast}<{declared if pointer else kind}>({name}Bits);",
+        ]
+        line_number = src.count("\n", 0, match.start()) + 1
+        tag = f"materialize_{line_number}"
+        replacement = "\n".join(indent + line for line in lines)
+        results.append((tag, include + src[:match.start()] + replacement + src[match.end():]))
+    return results
+
+
 def store_orders(src: str, span: str) -> list[tuple[str, str]]:
     """Try orders of 2-6 adjacent stores the caller has checked for independence."""
     lines = src.splitlines(keepends=True)
@@ -204,6 +295,8 @@ def main() -> None:
     ap.add_argument("--va", help="Optional specific target VA hex to score")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--flags-only", action="store_true", help="Only test compiler flag presets")
+    mode.add_argument("--materialize", action="store_true",
+                      help="Test separate integer and pointer results for register allocation differences")
     mode.add_argument("--order-lines", metavar="FIRST-LAST",
                       help="Only reorder 2-6 adjacent stores you have checked for independence")
     ap.add_argument("--jobs", "-j", type=int, default=8, help="Parallel compile workers (default 8)")
@@ -214,7 +307,10 @@ def main() -> None:
     src = src_path.read_text(encoding="utf-8", errors="ignore")
 
     variants: list[tuple[str, str]] = []
-    if args.order_lines:
+    if args.materialize:
+        variants.append(("baseline", src))
+        variants.extend(materialize_locals(src))
+    elif args.order_lines:
         variants.append(("baseline", src))
         try:
             variants.extend(store_orders(src, args.order_lines))
@@ -242,8 +338,12 @@ def main() -> None:
         protected = {}
         # Keep the baseline first. A target-only hit in a mixed unit cannot end the search.
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as ex:
-            for start in range(0, len(tasks), args.jobs):
-                results = list(ex.map(search.evaluate, tasks[start:start + args.jobs]))
+            starts = range(0, len(tasks), args.jobs)
+            if args.materialize:
+                starts = itertools.chain((0,), range(1, len(tasks), args.jobs))
+            for start in starts:
+                stop = 1 if args.materialize and start == 0 else start + args.jobs
+                results = list(ex.map(search.evaluate, tasks[start:stop]))
                 tested += len(results)
                 if start == 0:
                     base = results[0]
@@ -262,6 +362,8 @@ def main() -> None:
                     if row["exact"]:
                         break
                 if valid and valid[-1]["exact"]:
+                    break
+                if args.materialize and base is None:
                     break
     valid.sort(key=lambda r: (not r["exact"], -r["pct"], r["size_delta"]))
     dt = time.time() - t0

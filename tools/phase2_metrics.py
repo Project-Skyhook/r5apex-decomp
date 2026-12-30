@@ -72,6 +72,21 @@ def measure_sources(ref, files, syms):
                 external_names_without_annotated_definition=dict(unresolved.most_common()))
 
 
+def hint_usage(path, baseline, added):
+    """Count queried addresses once. Overlap with this wave is not causal attribution."""
+    queries = []
+    if path.exists():
+        for line in path.read_text(encoding="utf8").splitlines():
+            item = json.loads(line)
+            if item["head"] == baseline:
+                queries.append(item)
+    addresses = {item["va"] for item in queries}
+    viewed = {item["va"] for item in queries if not item["summary"]}
+    return dict(queries=len(queries), unique=len(addresses), viewed=len(viewed),
+                newly_matched=len(added & addresses), viewed_and_matched=len(added & viewed),
+                seconds=round(sum(item["seconds"] for item in queries), 3))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--baseline", required=True)
@@ -106,6 +121,8 @@ def main():
                   solved_pct=round(100 * len(solved) / len(deferred), 2) if deferred else None,
                   reported_wins=len(wins),
                   reported_attempts_per_win=round(sum(reported[v] for v in wins) / len(wins), 1) if wins else None)
+    record["hints"] = {name: hint_usage(WORK / "hints" / f"{name}_queries.jsonl", baseline, added)
+                       for name in ("ida", "zword")}
     print(json.dumps(record))
     record.update(measure_sources(head, files, symbols))
     print(f"{len(files)} affected units, {len(record['shared_includes'])} reused headers, "

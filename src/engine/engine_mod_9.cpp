@@ -823,6 +823,21 @@ struct Property
     unsigned flags;
 };
 
+// @decomp va=0x140218a40 symbol=SkipDeltaInt_140218A40 status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE void SkipDeltaInt_140218A40(const Property* property, MessageReader* reader)
+{
+    if (reader->ReadBit())
+        Skip(reader, 3);
+    else
+        Skip(reader, property->bits);
+}
+
+// @decomp va=0x140216ca0 symbol=SkipFixedWidthProperty status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE void SkipFixedWidthProperty(const Property* property, MessageReader* reader)
+{
+    Skip(reader, property->bits);
+}
+
 // @decomp va=0x140216d80 symbol=SkipFloat_140216D80 status=cleaned name=SkipFloat subsys=engine_core
 extern "C" void SkipFloat_140216D80(Property* prop, MessageReader* reader)
 {

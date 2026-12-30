@@ -43,14 +43,20 @@ struct Vec3ProxySrv
 
 struct RecvProxyDataSrv
 {
-    u8           pad_00[0x20];
+    union {
+        u32 m_nPrevious32;
+        u64 m_nPrevious64;
+        u64 m_PreviousPair[2];
+        byte m_PreviousValue[0x20];
+    };
     union {
         u32          m_nInt32;
         u64          m_nInt64;
         Vec3ProxySrv m_Vec3Raw;
+        byte m_RawValue[0x18];
         struct { u64 m_lo; u64 m_hi; } m_QuatRaw;
     };                           // +0x20
-    u8           pad_30[0x08];
+
     RecvPropSrv* m_pProp;        // +0x38
     u32          pad_40;
     int          m_nElem;        // +0x44
@@ -935,4 +941,62 @@ extern "C" void CNetChan_SetTailFlag(NetChanChainSrv* pChan, u8 bFlag)
         pChan = pNext;
     }
     pChan->m_bFlags500 = (pChan->m_bFlags500 & 0xFDu) | static_cast<u8>(bFlag * 2);
+}
+
+template<typename T>
+static FORCEINLINE void ApplyValue(RecvProxyDataSrv* data, const T& value)
+{
+    RecvPropSrv* prop = data->m_pProp;
+    if (prop && prop->m_pProxyFn)
+    {
+        prop->m_pProxyFn(data, data->m_pStruct, data->m_pOut);
+        return;
+    }
+    *static_cast<T*>(data->m_pOut) = value;
+}
+
+// @decomp va=0x140216c70 symbol=RecvProxy_ResetInt32 status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE void RecvProxy_ResetInt32(RecvProxyDataSrv* data)
+{
+    data->m_nPrevious32 = 0;
+    data->m_nInt32 = 0;
+    ApplyValue(data, data->m_nInt32);
+}
+
+// @decomp va=0x140218650 symbol=RecvProxy_ResetInt64 status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE void RecvProxy_ResetInt64(RecvProxyDataSrv* data)
+{
+    data->m_nPrevious64 = 0;
+    data->m_nInt64 = 0;
+    ApplyValue(data, data->m_nInt64);
+}
+
+// @decomp va=0x1402175a0 symbol=RecvProxy_ResetVectorXY status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE void RecvProxy_ResetVectorXY(RecvProxyDataSrv* data)
+{
+    data->m_QuatRaw.m_lo = 0;
+    data->m_QuatRaw.m_hi = 0;
+    data->m_PreviousPair[0] = 0;
+    data->m_PreviousPair[1] = 0;
+    ApplyValue(data, data->m_QuatRaw.m_lo);
+}
+
+// @decomp va=0x140217780 symbol=RecvProxy_ResetQuaternion status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE void RecvProxy_ResetQuaternion(RecvProxyDataSrv* data)
+{
+    data->m_QuatRaw.m_lo = 0;
+    data->m_QuatRaw.m_hi = 0;
+    data->m_PreviousPair[0] = 0;
+    data->m_PreviousPair[1] = 0;
+    ApplyValue(data, data->m_QuatRaw);
+}
+
+// @decomp va=0x140217360 symbol=RecvProxy_ResetVector status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE void RecvProxy_ResetVector(RecvProxyDataSrv* data)
+{
+    data->m_Vec3Raw.x = 0;
+    data->m_Vec3Raw.y = 0;
+    data->m_Vec3Raw.z = 0;
+    memcpy(data->m_PreviousValue, data->m_RawValue, sizeof(data->m_RawValue));
+    ApplyValue(data, data->m_Vec3Raw);
 }

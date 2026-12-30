@@ -394,6 +394,10 @@ def confirmed_leaf_entries(pe, image_base, path):
             if boundary == "vcall":
                 code = pe.get_data(target - image_base - 7, 7)
                 preceded = len(code) == 7 and code[:3] == b"\x48\xff\xa0"
+            elif boundary == "vcall8":
+                code = pe.get_data(target - image_base - 7, 7)
+                preceded = (len(code) == 7 and code[:6] == b"\x48\x8b\x01\x48\xff\x60"
+                            and code[6] < 128 and code[6] % 8 == 0)
             elif boundary == "jmp":
                 code = pe.get_data(target - image_base - 5, 5)
                 preceded = len(code) == 5 and code[0] == 0xe9

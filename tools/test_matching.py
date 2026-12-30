@@ -18,10 +18,32 @@ from find_emitted_matches import candidates
 from find_src_clones import instruction_bag
 from find_shared_blocks import coverage, shape
 from phase2_checkpoint import check_new_references
+from phase2_metrics import hint_usage
+from ida_hint import validate_target
 from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_advisory_database_target(self):
+        source = self.path.with_name("input.bin")
+        self.path.write_bytes(b"sample")
+        source.write_bytes(b"sample")
+        health = dict(status="ok", auto_analysis_ready=True, input_path=str(source.resolve()))
+        self.assertEqual(len(validate_target(health, self.path)), 64)
+        source.write_bytes(b"other")
+        with self.assertRaises(ValueError):
+            validate_target(health, self.path)
+
+    def test_hint_usage(self):
+        self.path.write_text(
+            '{"head":"a","va":"0x1","summary":true,"seconds":1}\n'
+            '{"head":"a","va":"0x1","summary":false,"seconds":2}\n'
+            '{"head":"a","va":"0x2","summary":true,"seconds":3}\n'
+            '{"head":"b","va":"0x3","summary":false,"seconds":4}\n')
+        self.assertEqual(hint_usage(self.path, "a", {"0x1", "0x2", "0x3"}),
+                         dict(queries=3, unique=2, viewed=1, newly_matched=2,
+                              viewed_and_matched=1, seconds=6))
+
     def test_switch_table_uses_function_local_destinations(self):
         base = 0x140000000
         va = base + 0x1200

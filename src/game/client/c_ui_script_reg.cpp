@@ -2,6 +2,99 @@
 // @decomp-remove-flag /GT
 #include "tier0/platform.h"
 
+extern "C" void*** g_scriptService_14D415040;
+extern "C" int g_Slot_14D4DCF8C;
+extern "C" bool g_bMenuNavigationDisabled_14D4108BD;
+extern "C" void SetAbilityBinding_140774780(int player, int index, const char* binding, const char* alternate, int flags);
+
+namespace
+{
+template<size_t Offset, typename Result, typename... Args>
+FORCEINLINE Result ClientService(Args... args)
+{
+    using Query = Result (*)(void*, Args...);
+    return reinterpret_cast<Query>((*g_scriptService_14D415040)[Offset / sizeof(void*)])(g_scriptService_14D415040, args...);
+}
+}
+
+// @decomp va=0x140791600 symbol=UIScript_Inbox_MarkMessageRead status=cleaned name=UIScript_Inbox_MarkMessageRead subsys=client_entities
+extern "C" DECOMP_NOINLINE void UIScript_Inbox_MarkMessageRead(int id)
+{
+    return ClientService<0xdc8, void>(id);
+}
+
+// @decomp va=0x140791620 symbol=UIScript_Inbox_GetNoteIdByIndex status=cleaned name=UIScript_Inbox_GetNoteIdByIndex subsys=client_entities
+extern "C" DECOMP_NOINLINE int UIScript_Inbox_GetNoteIdByIndex(int index)
+{
+    return ClientService<0xdf8, int>(index);
+}
+
+// @decomp va=0x140791640 symbol=UIScript_Inbox_GetNextNoteId status=cleaned name=UIScript_Inbox_GetNextNoteId subsys=client_entities
+extern "C" DECOMP_NOINLINE int UIScript_Inbox_GetNextNoteId(int id)
+{
+    return ClientService<0xe00, int>(id);
+}
+
+// @decomp va=0x140791660 symbol=UIScript_Inbox_GetPrevNoteId status=cleaned name=UIScript_Inbox_GetPrevNoteId subsys=client_entities
+extern "C" DECOMP_NOINLINE int UIScript_Inbox_GetPrevNoteId(int id)
+{
+    return ClientService<0xe08, int>(id);
+}
+
+// @decomp va=0x140791680 symbol=UIScript_Inbox_MarkNoteRead status=cleaned name=UIScript_Inbox_MarkNoteRead subsys=client_entities
+extern "C" DECOMP_NOINLINE void UIScript_Inbox_MarkNoteRead(int id)
+{
+    return ClientService<0xe10, void>(id);
+}
+
+// @decomp va=0x1407916a0 symbol=UIScript_Inbox_GetEventIdByIndex status=cleaned name=UIScript_Inbox_GetEventIdByIndex subsys=client_entities
+extern "C" DECOMP_NOINLINE int UIScript_Inbox_GetEventIdByIndex(int index)
+{
+    return ClientService<0xe30, int>(index);
+}
+
+// @decomp va=0x1407916c0 symbol=UIScript_Inbox_GetNextEventId status=cleaned name=UIScript_Inbox_GetNextEventId subsys=client_entities
+extern "C" DECOMP_NOINLINE int UIScript_Inbox_GetNextEventId(int id)
+{
+    return ClientService<0xe38, int>(id);
+}
+
+// @decomp va=0x1407916e0 symbol=UIScript_Inbox_GetPrevEventId status=cleaned name=UIScript_Inbox_GetPrevEventId subsys=client_entities
+extern "C" DECOMP_NOINLINE int UIScript_Inbox_GetPrevEventId(int id)
+{
+    return ClientService<0xe40, int>(id);
+}
+
+// @decomp va=0x140791700 symbol=UIScript_Inbox_MarkEventRead status=cleaned name=UIScript_Inbox_MarkEventRead subsys=client_entities
+extern "C" DECOMP_NOINLINE void UIScript_Inbox_MarkEventRead(int id)
+{
+    return ClientService<0xe48, void>(id);
+}
+
+// @decomp va=0x140791720 symbol=UIScript_BroadcastCommunityMessage status=cleaned name=UIScript_BroadcastCommunityMessage subsys=client_entities
+extern "C" DECOMP_NOINLINE void UIScript_BroadcastCommunityMessage(int community, const char* message)
+{
+    ClientService<0xe50, void>(community, message);
+}
+
+// @decomp va=0x140791740 symbol=ScriptUI_SetAbilityBinding status=cleaned name=ScriptUI_SetAbilityBinding subsys=client_entities
+extern "C" DECOMP_NOINLINE void ScriptUI_SetAbilityBinding(void*, int index, const char* binding, const char* alternate, int flags)
+{
+    SetAbilityBinding_140774780(g_Slot_14D4DCF8C, index, binding, alternate, flags);
+}
+
+// @decomp va=0x140791750 symbol=Script_LaunchExternalWebBrowser status=cleaned name=Script_LaunchExternalWebBrowser subsys=client_entities
+extern "C" DECOMP_NOINLINE void Script_LaunchExternalWebBrowser(const char* url, int flags)
+{
+    ClientService<0xb80, void>(url, flags);
+}
+
+// @decomp va=0x140791770 symbol=Script_SetMenuNavigationDisabled status=cleaned name=Script_SetMenuNavigationDisabled subsys=client_entities
+extern "C" DECOMP_NOINLINE void Script_SetMenuNavigationDisabled(bool disabled)
+{
+    g_bMenuNavigationDisabled_14D4108BD = disabled;
+}
+
 namespace UIScriptRegistration
 {
 struct ParamVec
@@ -146,19 +239,6 @@ extern "C"
     void ui_fn_140790940();
     void ui_fn_1407915B0();
     void ui_fn_1407915D0();
-    void ui_fn_140791600();
-    void ui_fn_140791620();
-    void ui_fn_140791640();
-    void ui_fn_140791660();
-    void ui_fn_140791680();
-    void ui_fn_1407916A0();
-    void ui_fn_1407916C0();
-    void ui_fn_1407916E0();
-    void ui_fn_140791700();
-    void ui_fn_140791720();
-    void ui_fn_140791740();
-    void ui_fn_140791750();
-    void ui_fn_140791770();
     void ui_fn_140791780();
     void ui_fn_1407918B0();
     void ui_fn_1408CECF0();
@@ -522,7 +602,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_1407A6840(&b, (void*)&ui_fn_140791740);
+        ui_bind_1407A6840(&b, (void*)&ScriptUI_SetAbilityBinding);
         b.m_pAdapter = (void*)&ui_ad_4;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -584,7 +664,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "LaunchExternalWebBrowser";
         b.m_pszFunction = "Script_LaunchExternalWebBrowser";
         b.m_nFlags = 0;
-        ui_bind_1407A6960(&b, (void*)&ui_fn_140791750);
+        ui_bind_1407A6960(&b, (void*)&Script_LaunchExternalWebBrowser);
         b.m_pAdapter = (void*)&ui_ad_10;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3593,7 +3673,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698290(&b, (void*)&ui_fn_140791600);
+        ui_bind_140698290(&b, (void*)&UIScript_Inbox_MarkMessageRead);
         b.m_pAdapter = (void*)&ui_ad_230;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3657,7 +3737,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698D50(&b, (void*)&ui_fn_140791640);
+        ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetNextNoteId);
         b.m_pAdapter = (void*)&ui_ad_234;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3673,7 +3753,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698D50(&b, (void*)&ui_fn_140791660);
+        ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetPrevNoteId);
         b.m_pAdapter = (void*)&ui_ad_235;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3689,7 +3769,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698D50(&b, (void*)&ui_fn_140791620);
+        ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetNoteIdByIndex);
         b.m_pAdapter = (void*)&ui_ad_236;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3717,7 +3797,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698290(&b, (void*)&ui_fn_140791680);
+        ui_bind_140698290(&b, (void*)&UIScript_Inbox_MarkNoteRead);
         b.m_pAdapter = (void*)&ui_ad_238;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3781,7 +3861,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698D50(&b, (void*)&ui_fn_1407916C0);
+        ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetNextEventId);
         b.m_pAdapter = (void*)&ui_ad_242;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3797,7 +3877,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698D50(&b, (void*)&ui_fn_1407916E0);
+        ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetPrevEventId);
         b.m_pAdapter = (void*)&ui_ad_243;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3813,7 +3893,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698D50(&b, (void*)&ui_fn_1407916A0);
+        ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetEventIdByIndex);
         b.m_pAdapter = (void*)&ui_ad_244;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3841,7 +3921,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698290(&b, (void*)&ui_fn_140791700);
+        ui_bind_140698290(&b, (void*)&UIScript_Inbox_MarkEventRead);
         b.m_pAdapter = (void*)&ui_ad_246;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -3941,7 +4021,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698FB0(&b, (void*)&ui_fn_140791720);
+        ui_bind_140698FB0(&b, (void*)&UIScript_BroadcastCommunityMessage);
         b.m_pAdapter = (void*)&ui_ad_253;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -4545,7 +4625,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698EA0(&b, (void*)&ui_fn_140791770);
+        ui_bind_140698EA0(&b, (void*)&Script_SetMenuNavigationDisabled);
         b.m_pAdapter = (void*)&ui_ad_303;
         ui_reg_func_141056040(vm, &b, false);
     }

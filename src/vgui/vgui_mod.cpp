@@ -622,6 +622,61 @@ extern "C" void Build_Load_14048E840(Group* self, const char* file, const char* 
         g_KeySystem_141F105C0.methods->Free(&g_KeySystem_141F105C0, settings);
     }
 }
+
+namespace {
+struct Scheme {
+    struct Methods {
+        void* slots[10];
+        void (*Reload)(Scheme*, int);
+    }* methods;
+    bool loaded;
+};
+struct Manager {
+    void* methods;
+    Scheme** schemes;
+};
+extern "C" int Find_140523100(Manager*, const char*);
+extern "C" Scheme* Init_140523FE0(void*);
+extern "C" int Add_1401B4AA0(Scheme***, Scheme**);
+extern "C" void Setup_140524510(Scheme*, void*, const char*, const char*, KeyValues*);
+}
+
+// @decomp va=0x140523250 symbol=Scheme_Load_140523250 status=cleaned name=vgui::SchemeManager::LoadSchemeFromFileEx subsys=vgui_and_input
+extern "C" int Scheme_Load_140523250(Manager* self, void* panel, const char* path, const char* tag)
+{
+    int id = Find_140523100(self, path);
+    Scheme* scheme = nullptr;
+    if (id)
+    {
+        scheme = self->schemes[id];
+        if (scheme->loaded)
+        {
+            scheme->methods->Reload(scheme, -1);
+            return id;
+        }
+    }
+    auto data = new KeyValues("Scheme");
+    reinterpret_cast<byte*>(&data->type)[1] = 1;
+    if (!Load_140473670(data, fs_14D40B390 ? fs_14D40B390 + 8 : nullptr, path, "GAME", nullptr)
+        && !Load_140473670(data, fs_14D40B390 ? fs_14D40B390 + 8 : nullptr, path, nullptr, nullptr))
+    {
+        Destroy_140473210(data);
+        g_KeySystem_141F105C0.methods->Free(&g_KeySystem_141F105C0, data);
+        return 0;
+    }
+    if (!id)
+    {
+        auto memory = Memory()->Allocate(0x120);
+        Scheme* entry = memory ? Init_140523FE0(memory) : nullptr;
+        id = Add_1401B4AA0(&self->schemes, &entry);
+        scheme = entry;
+    }
+    if (Minimal())
+        Merge_140477E90(data, "_minmode");
+    scheme->loaded = true;
+    Setup_140524510(scheme, panel, path, tag, data);
+    return id;
+}
 } // namespace src_m4
 
 // --- Merged from zq2e_button_activation.cpp ---

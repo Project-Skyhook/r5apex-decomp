@@ -191,6 +191,12 @@ extern "C" DECOMP_NOINLINE bool CTexture_Check_1403d7950(const void* self)
     return Field<u16>(self, 0x2c) > 1;
 }
 
+// @decomp va=0x1403dab10 symbol=CTexture_GetField_1403DAB10 status=cleaned name=CTexture::vfunc_6 subsys=rendering
+extern "C" DECOMP_NOINLINE u16 CTexture_GetField_1403DAB10(const void* self)
+{
+    return Field<u16>(self, 0x2e);
+}
+
 // @decomp va=0x1403dab00 symbol=CTexture_Check_1403dab00 status=cleaned name=CTexture::vfunc_29 subsys=rendering
 extern "C" DECOMP_NOINLINE bool CTexture_Check_1403dab00(const void* self)
 {

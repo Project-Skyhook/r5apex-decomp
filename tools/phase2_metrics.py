@@ -19,6 +19,23 @@ def progress(ref):
     return json.loads(subprocess.check_output(["git", "show", ref + ":dashboard/data/progress.json"]))
 
 
+def source_delta(baseline, old, new):
+    """Separate new implementations from old source newly covered by the catalog."""
+    base = int(new["meta"]["image_base"], 16)
+    previous = {r[0]: r[1] for r in old["functions"] if r[3] in (1, 2)}
+    current = {r[0]: r[1] for r in new["functions"] if r[3] in (1, 2)}
+    if not previous.items() <= current.items():
+        raise ValueError("Previously matched game functions changed size or disappeared")
+    annotations = subprocess.check_output(
+        ["git", "grep", "-h", "-E", r"^[[:space:]]*// @decomp ", baseline, "--", "src/*.cpp"])
+    known = {int(v, 16) - base for v in re.findall(rb"\bva=(0x[0-9a-fA-F]+)", annotations)}
+    if previous.keys() - known:
+        raise ValueError("Baseline dashboard and source annotations disagree")
+    added = current.keys() - known
+    recovered = (current.keys() - previous.keys()) & known
+    return {hex(base + x) for x in added}, sum(current[x] for x in added), len(recovered)
+
+
 def measure_sources(ref, files, syms):
     unresolved = collections.Counter()
     includes = collections.Counter()
@@ -66,18 +83,10 @@ def main():
     baseline, head = revision(args.baseline), revision("HEAD")
     old, new = progress(baseline), progress(head)
     catalog_delta = new["summary"]["game_bytes"] - old["summary"]["game_bytes"]
-    base = int(new["meta"]["image_base"], 16)
-    before = {r[0] for r in old["functions"] if r[3] in (1, 2)}
-    now = {r[0] for r in new["functions"] if r[3] in (1, 2)}
-    if before - now:
-        ap.error("Previously matched game functions are missing")
-    added = {hex(base + x) for x in now - before}
+    added, gain, recovered = source_delta(baseline, old, new)
     results = json.loads(Path("build/match_results.json").read_text())["functions"]
     files = {v["source_file"] for k, v in results.items() if k.lower() in added}
     symbols = {v["symbol"] for v in results.values()}
-    gain = sum(r[1] for r in new["functions"] if r[0] in now and r[0] not in before)
-    if gain != new["summary"]["matched_bytes"] - old["summary"]["matched_bytes"]:
-        ap.error("Check changes to previously matched function sizes")
     with sqlite3.connect(INDEX) as db:
         deferred = {v for v, in db.execute("SELECT DISTINCT va FROM events WHERE won=0")}
         reported = collections.Counter()
@@ -89,7 +98,7 @@ def main():
                     wins.add(va)
     solved = deferred & added
     record = dict(head=head, baseline=baseline, elapsed=args.elapsed, tokens=args.tokens,
-                  verified_bytes=gain, verified_functions=len(added), catalog_bytes_delta=catalog_delta,
+                  verified_bytes=gain, verified_functions=len(added), newly_catalogued_matches=recovered, catalog_bytes_delta=catalog_delta,
                   bytes_per_hour=round(gain * 3600 / args.elapsed, 1),
                   functions_per_hour=round(len(added) * 3600 / args.elapsed, 1),
                   bytes_per_million_tokens=round(gain * 1e6 / args.tokens, 1) if args.tokens else None,

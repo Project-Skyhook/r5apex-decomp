@@ -306,6 +306,32 @@ def is_empty_or_trivial_stub(code: bytes) -> bool:
     return False
 
 
+def confirmed_leaf_entries(pe, image_base, path):
+    """Validate observed references before using them to divide leaf ranges."""
+    starts = set()
+    with path.open(encoding="ascii") as stream:
+        for line in stream:
+            if line.startswith("#") or not line.strip():
+                continue
+            address, source, kind = line.split()
+            target, site = int(address, 16), int(source, 16)
+            rva = site - image_base
+            if kind == "pointer":
+                valid = pe.get_data(rva, 8) == struct.pack("<Q", target)
+            elif kind == "jump":
+                valid = pe.get_data(rva, 5) == b"\xe9" + struct.pack("<i", target - site - 5)
+            elif kind == "lea":
+                code = pe.get_data(rva, 7)
+                valid = (len(code) == 7 and 0x48 <= code[0] <= 0x4f and code[1] == 0x8d
+                         and code[2] & 0xc7 == 5 and site + 7 + struct.unpack_from("<i", code, 3)[0] == target)
+            else:
+                raise ValueError(f"Unknown leaf reference kind {kind}")
+            if not valid or target & 15 or pe.get_data(target - image_base - 1, 1) != b"\xcc":
+                raise ValueError(f"Invalid leaf evidence {line.strip()}")
+            starts.add(target - image_base)
+    return starts
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build the function catalog")
     parser.add_argument("--output", type=Path, help="Write a separate catalog for comparison")
@@ -480,21 +506,8 @@ def main():
             call_targets.add(tgt)
         pos = idx + 1
 
-    # Some leaf routines are entered solely through a tail jump or a descriptor.
-    # Verify each independent reference against this image before seeding the gap scan.
-    leaf_refs = {
-        0x140AC3637: 0x140AC7250, 0x140AC40A7: 0x140AC7700,
-        0x140AC6D07: 0x140AC7BE0, 0x140AC6F57: 0x140AC8050,
-        0x140AE60F7: 0x140AEA670, 0x140AE9DD7: 0x140AEAAF0,
-        0x140AE9E57: 0x140AEAC20,
-    }
-    for site, target in leaf_refs.items():
-        if pe.get_data(site - img_base, 5) == b"\xe9" + struct.pack("<i", target - site - 5):
-            call_targets.add(target - img_base)
-    for site, target in ((0x1422CB0C8, 0x1406BDE20), (0x142320418, 0x140895A80),
-                         (0x14232AFF8, 0x140897880)):
-        if pe.get_data(site - img_base, 8) == struct.pack("<Q", target):
-            call_targets.add(target - img_base)
+    # Confirmed leaf entries with no ordinary direct CALL or named vtable slot.
+    extra_entries = confirmed_leaf_entries(pe, img_base, ROOT / "config/leaf_entries.tsv")
 
     known_starts = (
         set(exports.keys())
@@ -504,6 +517,7 @@ def main():
         | atexit_dtors
         | set(sdk_names.keys())
         | call_targets
+        | extra_entries
     )
 
     starts = sorted(known_starts)

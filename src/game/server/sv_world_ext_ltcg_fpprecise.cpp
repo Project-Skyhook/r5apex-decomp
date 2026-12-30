@@ -1705,3 +1705,58 @@ extern "C" void SetupParentsForSpawnList(int count, Spawn* list)
     }
 }
 } // namespace src_u7
+
+struct CBaseEntity;
+
+struct CameraEntityHandle
+{
+    unsigned value;
+    CameraEntityHandle& operator=(CBaseEntity* entity);
+
+    FORCEINLINE CBaseEntity* Get() const
+    {
+        if (value == ~0u)
+            return nullptr;
+        int index = value == ~0u ? 65535 : int(value & 65535);
+        const auto& entry = src_u6::SearchPath::g_entities_14241F1A8[index];
+        return entry.serial == value >> 16 ? reinterpret_cast<CBaseEntity*>(entry.entity) : nullptr;
+    }
+};
+
+struct CBaseEntity
+{
+    virtual void Spawn();
+    CameraEntityHandle handle;
+    u8 pad[0xb10 - 12];
+};
+
+struct CPointCamera : CBaseEntity {};
+
+struct CInfoCameraLink : CBaseEntity
+{
+    CameraEntityHandle camera, target;
+    const char* name;
+};
+
+FORCEINLINE CameraEntityHandle& CameraEntityHandle::operator=(CBaseEntity* entity)
+{
+    if (entity)
+        *this = entity->handle;
+    else
+        value = ~0u;
+    return *this;
+}
+
+// @decomp va=0x140d65a50 size=181 symbol=LinkCamera status=cleaned name=CInfoCameraLink::LinkCamera subsys=server_and_world
+extern "C" void LinkCamera(CInfoCameraLink* self, const char* name)
+{
+    using namespace src_u6::SearchPath;
+    auto* entity = reinterpret_cast<CBaseEntity*>(
+        FindByName_140D37240(g_entities_14241F1A8, nullptr, name, nullptr, nullptr, nullptr, nullptr));
+    if (entity)
+    {
+        self->camera = dynamic_cast<CPointCamera*>(entity);
+        if (self->camera.Get())
+            self->name = name && *name ? name : nullptr;
+    }
+}

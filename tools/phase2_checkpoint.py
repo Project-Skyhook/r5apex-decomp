@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import verify_match as vm
+from phase2_metrics import source_delta
 
 OUT = Path("build/phase2")
 PROGRESS = "dashboard/data/progress.json"
@@ -39,7 +40,7 @@ def main():
         ap.error("Expected main")
     OUT.mkdir(exist_ok=True, parents=True)
     head = git("rev-parse", "HEAD")
-    before = json.loads(git("show", f"HEAD:{PROGRESS}"))["summary"]
+    before = json.loads(git("show", f"HEAD:{PROGRESS}"))
     state = snapshot()
     other = [f for f in state if not f.startswith("src/") and f not in opts.include]
     if other or git("diff", "--diff-filter=D", "--name-only", "HEAD"):
@@ -64,9 +65,10 @@ def main():
             checked["audited_funcs"] != len(owners) or results["total_exact"] != len(owners) or
             {int(k, 16) for k, v in results["functions"].items() if v["exact"]} != set(owners)):
         raise ValueError("Coverage of the full verification and relocation audit differs")
-    after = json.loads(Path(PROGRESS).read_text())["summary"]
-    count = after["matched_funcs"] - before["matched_funcs"]
-    size = after["matched_bytes"] - before["matched_bytes"]
+    after = json.loads(Path(PROGRESS).read_text())
+    added, size, recovered = source_delta(head, before, after)
+    count = len(added)
+    print(f"Already implemented functions newly catalogued: {recovered}")
     print(f"Added {count} game functions and {size:,} bytes, {len(owners):,} unique addresses")
     run("deferred_work")
     if not opts.publish:

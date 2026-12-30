@@ -1,6 +1,7 @@
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
 // Consolidated Source Engine decompilation unit.
+#include "game/shared/datamap_names.h"
 #include "tier0/platform.h"
 #include "vscript/script_registration.h"
 #include <intrin.h>
@@ -627,40 +628,7 @@ namespace src_u3 {
 
 namespace EntityFields_140C1C320
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -722,7 +690,7 @@ using namespace EntityFields_140C1C320;
 // @decomp va=0x140c1c320 symbol=GetScriptMoverDataMap status=cleaned name=GetScriptMoverDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetScriptMoverDataMap(char* storage)
 {
-    static Names names = { "CScriptMover", 12, nullptr, 0, 0, 0 };
+    static Names names = { "CScriptMover", 12, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_1417266D0.parent = &g_Map_14172AE40;
     static Field fields[] = {
         { 0, nullptr, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -815,40 +783,7 @@ namespace src_u4 {
 
 namespace EntityFields_140C306A0
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -905,7 +840,7 @@ using namespace EntityFields_140C306A0;
 // @decomp va=0x140c306a0 symbol=GetSpriteDataMap status=cleaned name=GetSpriteDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetSpriteDataMap(char* storage)
 {
-    static Names names = { "CSprite", 7, nullptr, 0, 0, 0 };
+    static Names names = { "CSprite", 7, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141726800.parent = &g_Map_141727070;
     static Field fields[] = {
         { 0, nullptr, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -1912,40 +1847,7 @@ namespace src_u10 {
 
 namespace EntityFields_140CBF820
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -1997,7 +1899,7 @@ using namespace EntityFields_140CBF820;
 // @decomp va=0x140cbf820 symbol=GetBaseAnimatingDataMap status=cleaned name=GetBaseAnimatingDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetBaseAnimatingDataMap(char* storage)
 {
-    static Names names = { "CBaseAnimating", 14, nullptr, 0, 0, 0 };
+    static Names names = { "CBaseAnimating", 14, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141727E50.parent = &g_Map_141727070;
     static Field fields[] = {
         { 0, nullptr, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -2105,40 +2007,7 @@ namespace src_u11 {
 
 namespace EntityFields_140D2ACF0
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -2194,7 +2063,7 @@ using namespace EntityFields_140D2ACF0;
 // @decomp va=0x140d2acf0 symbol=GetBaseHelicopterDataMap status=cleaned name=GetBaseHelicopterDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetBaseHelicopterDataMap(char* storage)
 {
-    static Names names = { "CBaseHelicopter", 15, nullptr, 0, 0, 0 };
+    static Names names = { "CBaseHelicopter", 15, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141728540.parent = &g_Map_1417270B0;
     static Field fields[] = {
         { 0, nullptr, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -2235,40 +2104,7 @@ namespace src_u12 {
 
 namespace EntityFields_140D4DE50
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -2318,7 +2154,7 @@ using namespace EntityFields_140D4DE50;
 // @decomp va=0x140d4de50 symbol=GetBreakableSurfaceDataMap status=cleaned name=GetBreakableSurfaceDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetBreakableSurfaceDataMap(char* storage)
 {
-    static Names names = { "CBreakableSurface", 17, nullptr, 0, 0, 0 };
+    static Names names = { "CBreakableSurface", 17, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141727FD0.parent = &g_Map_141728250;
     static Field fields[] = {
         { 0, nullptr, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -2360,40 +2196,7 @@ namespace src_u13 {
 
 namespace EntityFields_140D40380
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -2447,7 +2250,7 @@ using namespace EntityFields_140D40380;
 // @decomp va=0x140d40380 symbol=GetEnvBeamDataMap status=cleaned name=GetEnvBeamDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetEnvBeamDataMap(char* storage)
 {
-    static Names names = { "CEnvBeam", 8, nullptr, 0, 0, 0 };
+    static Names names = { "CEnvBeam", 8, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141728C10.parent = &g_Map_141725980;
     static Field fields[] = {
         { 0, nullptr, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -2487,40 +2290,7 @@ namespace src_u14 {
 
 namespace EntityFields_140D46BE0
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -2583,7 +2353,7 @@ using namespace EntityFields_140D46BE0;
 // @decomp va=0x140d46be0 symbol=GetEnvExplosionDataMap status=cleaned name=GetEnvExplosionDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetEnvExplosionDataMap(char* storage)
 {
-    static Names names = { "CEnvExplosion", 13, nullptr, 0, 0, 0 };
+    static Names names = { "CEnvExplosion", 13, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_1417288F0.parent = &g_Map_141727070;
     static Field fields[] = {
         { 0, nullptr, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -2623,40 +2393,7 @@ namespace src_u15 {
 
 namespace EntityFields_140D43080
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -2708,7 +2445,7 @@ using namespace EntityFields_140D43080;
 // @decomp va=0x140d43080 symbol=GetEnvLaserDataMap status=cleaned name=GetEnvLaserDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetEnvLaserDataMap(char* storage)
 {
-    static Names names = { "CEnvLaser", 9, nullptr, 0, 0, 0 };
+    static Names names = { "CEnvLaser", 9, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141728580.parent = &g_Map_141725980;
     static Field fields[] = {
         { 0, nullptr, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -2735,40 +2472,7 @@ namespace src_u16 {
 
 namespace EntityFields_140D34490
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -2818,7 +2522,7 @@ using namespace EntityFields_140D34490;
 // @decomp va=0x140d34490 symbol=GetEnvWindDataMap status=cleaned name=GetEnvWindDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetEnvWindDataMap(char* storage)
 {
-    static Names names = { "CEnvWind", 8, nullptr, 0, 0, 0 };
+    static Names names = { "CEnvWind", 8, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141728160.parent = &g_Map_141727070;
     static Field fields[] = {
         { 0, nullptr, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -3370,40 +3074,7 @@ namespace src_u21 {
 
 namespace EntityFields_140D4D6D0
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -3452,7 +3123,7 @@ using namespace EntityFields_140D4D6D0;
 // @decomp va=0x140d4d6d0 symbol=GetWindowPaneDataMap status=cleaned name=GetWindowPaneDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetWindowPaneDataMap(char* storage)
 {
-    static Names names = { "CWindowPane", 11, nullptr, 0, 0, 0 };
+    static Names names = { "CWindowPane", 11, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141728350.parent = &g_Map_141727E50;
     static Field fields[] = {
         { 0, nullptr, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },

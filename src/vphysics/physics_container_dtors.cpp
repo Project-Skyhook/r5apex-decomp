@@ -49,14 +49,6 @@ namespace PhysContainerTeardownImpl
         }
     };
 
-    extern "C" void FreeSized_14117fcf0(void* p, u64 sz);
-    struct Obj5a81d0
-    {
-        u8 pad00[0x10];
-        UtlMem<void*> m_mem; // +0x10
-        s32 m_size;          // +0x28
-    };
-
     extern "C" void Fn_14059a120(void* p, u8 flag);
     extern "C" void Fn_14059a460(void* p);
     extern "C" void Fn_1402da030(void* p);
@@ -70,16 +62,6 @@ namespace PhysContainerTeardownImpl
 }
 
 namespace PhysContainerTeardownImpl {
-
-// @decomp va=0x1405a81d0 symbol=PhysPtrVector_Dtor status=cleaned name=sub_1405a81d0 subsys=physics
-extern "C" DECOMP_NOINLINE void PhysPtrVector_Dtor(Obj5a81d0* __restrict self)
-{
-    for (s32 i = 0; i < self->m_size; ++i)
-        FreeSized_14117fcf0(self->m_mem.m_pMemory[i], 1);
-    self->m_size = 0;
-    self->m_mem.Purge();
-    self->m_mem.Purge();
-}
 
 // @decomp va=0x14059a070 symbol=PhysContainer_Dtor status=cleaned name=sub_14059a070 subsys=physics
 extern "C" DECOMP_NOINLINE void PhysContainer_Dtor(Obj59a070* __restrict self)

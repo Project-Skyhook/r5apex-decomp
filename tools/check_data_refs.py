@@ -7,6 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import pefile
+import datamap_cleanup
 import registration_arrays
 import script_cleanup
 import static_guards
@@ -222,9 +223,14 @@ def main():
     cleanup = script_cleanup.BindingAudit(pe) if check_bindings else None
     arrays = {}
     guards = {}
+    name_buffers = {}
     if not (args.imports_only or args.local_labels_only):
         arrays = registration_arrays.load_arrays(vm.ROOT / "config/registration_arrays.tsv", pe)
         guards = static_guards.load_guards(vm.ROOT / "config/static_guards.tsv", pe)
+        name_buffers = datamap_cleanup.load(vm.ROOT / "config/datamap_cleanup.tsv", pe)
+        if name_buffers and symbols.get("PhysPtrVector_Dtor") != {datamap_cleanup.DESTRUCTOR}:
+            raise ValueError("Missing or ambiguous data map name destructor")
+    validated_buffers = set()
     validated_arrays = set()
     validated_guards = set()
     failures = []
@@ -288,6 +294,12 @@ def main():
             if va in arrays:
                 local_targets.update(arrays[va].validate(va, target, directive["symbol"], body))
                 validated_arrays.add(va)
+            if va in name_buffers:
+                resolved = name_buffers[va].validate(va, body, target, data, pe)
+                if local_targets.keys() & resolved.keys() or va in validated_buffers:
+                    raise ValueError(f"Duplicate data map cleanup at {va:#x}")
+                local_targets.update(resolved)
+                validated_buffers.add(va)
             if guard_symbols is not None:
                 if guard_symbols.keys() & local_targets.keys():
                     raise ValueError(f"Duplicate guard ownership at {va:#x}")
@@ -370,6 +382,10 @@ def main():
         raise ValueError(f"Missing registration initializers: {sorted(arrays.keys() - validated_arrays)}")
     if validated_arrays:
         print(f"Validated storage for {len(validated_arrays)} registration arrays")
+    if args.all_coff and name_buffers.keys() - validated_buffers:
+        raise ValueError(f"Missing data map cleanups: {sorted(name_buffers.keys() - validated_buffers)}")
+    if validated_buffers:
+        print(f"Validated {len(validated_buffers)} data map name buffers and relocated exit callbacks")
     if args.all_coff and guards.keys() - validated_guards:
         raise ValueError(f"Missing guard owners: {sorted(guards.keys() - validated_guards)}")
     if validated_guards:

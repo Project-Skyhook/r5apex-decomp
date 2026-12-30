@@ -1,6 +1,7 @@
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
 // Consolidated Source Engine decompilation unit.
+#include "game/shared/datamap_names.h"
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -12,40 +13,7 @@ namespace src_u0 {
 
 namespace CPhysForceDataMap
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 struct alignas(16) Field
@@ -109,7 +77,7 @@ extern "C" void Input_140D8E5A0();
 // @decomp va=0x140d8dce0 symbol=GetPhysForceDataMap status=cleaned name=GetPhysForceDataMap subsys=server_and_world
 extern "C" Map* GetPhysForceDataMap(char* storage)
 {
-    static Names names = { "CPhysForce", 10, nullptr, 0, 0, 0 };
+    static Names names = { "CPhysForce", 10, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_14172A050.parent = &g_Map_141727070;
     static Field fields[] =
     {
@@ -146,40 +114,7 @@ namespace src_u1 {
 
 namespace CPointPlayerMoveConstraintDataMap
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 struct alignas(16) Field
@@ -223,7 +158,7 @@ extern "C" void* GetSaveOps_140D10520();
 // @decomp va=0x140dea4d0 symbol=GetPointPlayerMoveConstraintDataMap status=cleaned name=GetPointPlayerMoveConstraintDataMap subsys=server_and_world
 extern "C" Map* GetPointPlayerMoveConstraintDataMap(char* storage)
 {
-    static Names names = { "CPointPlayerMoveConstraint", 26, nullptr, 0, 0, 0 };
+    static Names names = { "CPointPlayerMoveConstraint", 26, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_14172A760.parent = &g_Map_141727070;
     static Field fields[] =
     {
@@ -258,40 +193,7 @@ namespace src_u2 {
 
 namespace CPointSpotlightDataMap
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 struct alignas(16) Field
@@ -341,7 +243,7 @@ extern "C" void Input_140DEDA10();
 // @decomp va=0x140deaf60 symbol=GetPointSpotlightDataMap status=cleaned name=GetPointSpotlightDataMap subsys=server_and_world
 extern "C" Map* GetPointSpotlightDataMap(char* storage)
 {
-    static Names names = { "CPointSpotlight", 15, nullptr, 0, 0, 0 };
+    static Names names = { "CPointSpotlight", 15, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_14172AC40.parent = &g_Map_141727070;
     static Field fields[] =
     {

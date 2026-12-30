@@ -1,6 +1,7 @@
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
 // Consolidated Source Engine decompilation unit.
+#include "game/shared/datamap_names.h"
 #include "tier0/platform.h"
 #include "vscript/script_registration.h"
 #include <string.h>
@@ -15,40 +16,7 @@ namespace src_m0 {
 
 namespace EntityFields_140B62F30
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -94,7 +62,7 @@ using namespace EntityFields_140B62F30;
 // @decomp va=0x140b62f30 symbol=GetBaseGrenadeDataMap_140B62F30 status=cleaned name=GetBaseGrenadeDataMap subsys=particles
 extern "C" DECOMP_NOINLINE Map* GetBaseGrenadeDataMap_140B62F30(char* storage)
 {
-    static Names names = { "CBaseGrenade", 12, nullptr, 0, 0, 0 };
+    static Names names = { "CBaseGrenade", 12, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141725940.parent = &g_Map_14172C330;
     static Field fields[] = {
         { 0, nullptr, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -143,40 +111,7 @@ namespace src_m1 {
 
 namespace CNPC_BullseyeDataMap
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 struct alignas(16) Field
@@ -226,7 +161,7 @@ static __forceinline void* SaveOps(void* ops)
 // @decomp va=0x140f4fe00 symbol=GetBullseyeDataMap_140F4FE00 status=cleaned name=GetBullseyeDataMap subsys=particles
 extern "C" Map* GetBullseyeDataMap_140F4FE00(char* storage)
 {
-    static Names names = { "CNPC_Bullseye", 13, nullptr, 0, 0, 0 };
+    static Names names = { "CNPC_Bullseye", 13, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_14172BF70.parent = &g_Map_14172AF80;
     static Field fields[] =
     {
@@ -689,40 +624,7 @@ namespace src_m6 {
 
 namespace EntityFields_140BD9360
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -766,7 +668,7 @@ using namespace EntityFields_140BD9360;
 // @decomp va=0x140bd9360 symbol=GetPlayerDecoyDataMap_140BD9360 status=cleaned name=GetPlayerDecoyDataMap subsys=particles
 extern "C" DECOMP_NOINLINE Map* GetPlayerDecoyDataMap_140BD9360(char* storage)
 {
-    static Names names = { "CPlayerDecoy", 12, nullptr, 0, 0, 0 };
+    static Names names = { "CPlayerDecoy", 12, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141726AE0.parent = &g_Map_141727E50;
     static Field fields[] = {
         { 0, nullptr, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },

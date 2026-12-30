@@ -1,3 +1,4 @@
+#include "networksystem/polygon_indices.h"
 #include "networksystem/client_state_copy.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
@@ -2477,12 +2478,7 @@ extern "C" DECOMP_NOINLINE void CopyState_1402D01D0(State* __restrict dst, const
 namespace src_m22 {
 namespace
 {
-struct Point { float x, y; };
-struct Polygon
-{
-    unsigned count, capacity;
-    Point vertices[16];
-};
+using PolygonDraw::Polygon;
 struct Quad { float x[4], y[4]; };
 struct Layout
 {
@@ -2500,9 +2496,9 @@ struct Group
     Layout* layout;
     Item* items;
 };
-using Project = void (*)();
-extern "C" void ProjectFirst_1402FE870();
-extern "C" void ProjectSecond_1402FEBE0();
+using PolygonDraw::Project;
+using PolygonDraw::ProjectFirst_1402FE870;
+using PolygonDraw::ProjectSecond_1402FEBE0;
 extern "C" __declspec(noalias) void PolygonCoverage_1402FF0B0(const Polygon*, u16*, u16*);
 extern "C" Polygon* ClipPolygon_1402FF270(const Polygon*, const Quad*, Polygon*);
 extern "C" int DrawPolygon_1402FEF50(Item*, void*, Polygon*, void*, Project);

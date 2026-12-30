@@ -1,6 +1,7 @@
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
 // Consolidated Source Engine decompilation unit.
+#include "game/shared/datamap_names.h"
 #include "tier0/platform.h"
 #include "vscript/script_binding_entry.h"
 #include "vscript/script_registration.h"
@@ -111,40 +112,7 @@ namespace src_u1 {
 
 namespace EntityFields_140DF07D0
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -200,7 +168,7 @@ using namespace EntityFields_140DF07D0;
 // @decomp va=0x140df07d0 symbol=GetCBreakablePropDataMap status=cleaned name=GetCBreakablePropDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCBreakablePropDataMap(char* storage)
 {
-    static Names names = { "CBreakableProp", 14, nullptr, 0, 0, 0 };
+    static Names names = { "CBreakableProp", 14, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141728E30.parent = &g_Map_141727E50;
     static Field fields[] = {
         { 0, nullptr, 0x0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -346,40 +314,7 @@ namespace src_u3 {
 
 namespace EntityFields_140DFC500
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -433,7 +368,7 @@ using namespace EntityFields_140DFC500;
 // @decomp va=0x140dfc500 symbol=GetCPhysicsPropDataMap status=cleaned name=GetCPhysicsPropDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCPhysicsPropDataMap(char* storage)
 {
-    static Names names = { "CPhysicsProp", 12, nullptr, 0, 0, 0 };
+    static Names names = { "CPhysicsProp", 12, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_14172ACC0.parent = &g_Map_141728E30;
     static Field fields[] = {
         { 0, nullptr, 0x0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -676,40 +611,7 @@ namespace src_u6 {
 
 namespace EntityFields_140E2B3E0
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -767,7 +669,7 @@ using namespace EntityFields_140E2B3E0;
 // @decomp va=0x140e2b3e0 symbol=GetCTriggerCameraDataMap status=cleaned name=GetCTriggerCameraDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCTriggerCameraDataMap(char* storage)
 {
-    static Names names = { "CTriggerCamera", 14, nullptr, 0, 0, 0 };
+    static Names names = { "CTriggerCamera", 14, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_14172A590.parent = &g_Map_141727070;
     static Field fields[] = {
         { 0, nullptr, 0x0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -820,40 +722,7 @@ namespace src_u7 {
 
 namespace EntityFields_140E34570
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -902,7 +771,7 @@ using namespace EntityFields_140E34570;
 // @decomp va=0x140e34570 symbol=GetCTriggerCylinderHeavyDataMap status=cleaned name=GetCTriggerCylinderHeavyDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCTriggerCylinderHeavyDataMap(char* storage)
 {
-    static Names names = { "CTriggerCylinderHeavy", 21, nullptr, 0, 0, 0 };
+    static Names names = { "CTriggerCylinderHeavy", 21, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_14172A7E0.parent = &g_Map_141728DB0;
     static Field fields[] = {
         { 0, nullptr, 0x0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -934,40 +803,7 @@ namespace src_u8 {
 
 namespace EntityFields_140E28390
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -1018,7 +854,7 @@ using namespace EntityFields_140E28390;
 // @decomp va=0x140e28390 symbol=GetCTriggerHurtDataMap status=cleaned name=GetCTriggerHurtDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCTriggerHurtDataMap(char* storage)
 {
-    static Names names = { "CTriggerHurt", 12, nullptr, 0, 0, 0 };
+    static Names names = { "CTriggerHurt", 12, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141729F30.parent = &g_Map_14172AE80;
     static Field fields[] = {
         { 0, nullptr, 0x0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -1050,40 +886,7 @@ namespace src_u9 {
 
 namespace EntityFields_140E293E0
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -1134,7 +937,7 @@ using namespace EntityFields_140E293E0;
 // @decomp va=0x140e293e0 symbol=GetCTriggerMultipleDataMap status=cleaned name=GetCTriggerMultipleDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCTriggerMultipleDataMap(char* storage)
 {
-    static Names names = { "CTriggerMultiple", 16, nullptr, 0, 0, 0 };
+    static Names names = { "CTriggerMultiple", 16, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141729BF0.parent = &g_Map_14172AE80;
     static Field fields[] = {
         { 0, nullptr, 0x0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -1155,40 +958,7 @@ namespace src_u10 {
 
 namespace EntityFields_140E2F610
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -1237,7 +1007,7 @@ using namespace EntityFields_140E2F610;
 // @decomp va=0x140e2f610 symbol=GetCTriggerProximityDataMap status=cleaned name=GetCTriggerProximityDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCTriggerProximityDataMap(char* storage)
 {
-    static Names names = { "CTriggerProximity", 17, nullptr, 0, 0, 0 };
+    static Names names = { "CTriggerProximity", 17, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_14172AA80.parent = &g_Map_14172AE80;
     static Field fields[] = {
         { 0, nullptr, 0x0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },
@@ -1260,40 +1030,7 @@ namespace src_u11 {
 
 namespace EntityFields_140E30100
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -1356,7 +1093,7 @@ using namespace EntityFields_140E30100;
 // @decomp va=0x140e30100 symbol=GetCTriggerWindDataMap status=cleaned name=GetCTriggerWindDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetCTriggerWindDataMap(char* storage)
 {
-    static Names names = { "CTriggerWind", 12, nullptr, 0, 0, 0 };
+    static Names names = { "CTriggerWind", 12, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141728EB0.parent = &g_Map_14172A210;
     static Field fields[] = {
         { 0, nullptr, 0x0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },

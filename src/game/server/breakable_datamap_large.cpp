@@ -1,46 +1,14 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 // CBreakable typedescription datamap registration for save/restore and entity I/O.
+#include "game/shared/datamap_names.h"
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
 
 namespace BreakableDataMap
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 struct alignas(16) Field
@@ -94,7 +62,7 @@ extern "C" void Input_140D88B64();
 // @decomp va=0x140d4a540 symbol=GetBreakableDataMap status=cleaned name=CBreakable::GetDataMap subsys=server_and_world
 extern "C" Map* GetBreakableDataMap(char* storage)
 {
-    static Names names = { "CBreakable", 10, nullptr, 0, 0, 0 };
+    static Names names = { "CBreakable", 10, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141728250.parent = &g_Map_141727070;
     static Field fields[] =
     {

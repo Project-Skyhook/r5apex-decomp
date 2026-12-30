@@ -1,6 +1,7 @@
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
 // Consolidated Source Engine decompilation unit.
+#include "game/shared/datamap_names.h"
 #include "tier0/platform.h"
 #include "vscript/script_binding_entry.h"
 #include <intrin.h>
@@ -1250,40 +1251,7 @@ namespace src_u8 {
 
 namespace CFuncMoveLinearDataMap
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 struct alignas(16) Field
@@ -1333,7 +1301,7 @@ extern "C" void Input_140D53930();
 // @decomp va=0x140d52ca0 symbol=GetFuncMoveLinearDataMap status=cleaned name=GetFuncMoveLinearDataMap subsys=server_and_world
 extern "C" Map* GetFuncMoveLinearDataMap(char* storage)
 {
-    static Names names = { "CFuncMoveLinear", 15, nullptr, 0, 0, 0 };
+    static Names names = { "CFuncMoveLinear", 15, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141728090.parent = &g_Map_14172AEC0;
     static Field fields[] =
     {
@@ -1374,40 +1342,7 @@ namespace src_u9 {
 
 namespace CGibDataMap
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 struct alignas(16) Field
@@ -1449,7 +1384,7 @@ extern "C" void Input_140D634C0();
 // @decomp va=0x140d62da0 symbol=GetGibDataMap status=cleaned name=GetGibDataMap subsys=server_and_world
 extern "C" Map* GetGibDataMap(char* storage)
 {
-    static Names names = { "CGib", 4, nullptr, 0, 0, 0 };
+    static Names names = { "CGib", 4, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141728800.parent = &g_Map_141727E50;
     static Field fields[] =
     {
@@ -1484,40 +1419,7 @@ namespace src_u10 {
 
 namespace CItemDataMap
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 struct alignas(16) Field
@@ -1565,7 +1467,7 @@ extern "C" void Input_140D66B00();
 // @decomp va=0x140d65d30 symbol=GetItemDataMap status=cleaned name=GetItemDataMap subsys=server_and_world
 extern "C" Map* GetItemDataMap(char* storage)
 {
-    static Names names = { "CItem", 5, nullptr, 0, 0, 0 };
+    static Names names = { "CItem", 5, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_141728CF0.parent = &g_Map_141727E50;
     static Field fields[] =
     {
@@ -1600,40 +1502,7 @@ namespace src_u11 {
 
 namespace CPhysBoxDataMap
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 struct alignas(16) Field
@@ -1687,7 +1556,7 @@ extern "C" void Input_140D8BBC0();
 // @decomp va=0x140d8a7e0 symbol=GetPhysBoxDataMap status=cleaned name=GetPhysBoxDataMap subsys=server_and_world
 extern "C" Map* GetPhysBoxDataMap(char* storage)
 {
-    static Names names = { "CPhysBox", 8, nullptr, 0, 0, 0 };
+    static Names names = { "CPhysBox", 8, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_14172A310.parent = &g_Map_141728250;
     static Field fields[] =
     {

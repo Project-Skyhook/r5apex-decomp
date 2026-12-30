@@ -13,6 +13,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import check_data_refs
+import datamap_cleanup
 import audit_linked_refs
 import export_dashboard_data
 import pefile
@@ -325,6 +326,50 @@ class MatchingTools(unittest.TestCase):
                        [dict(rel, target="other")], [dict(rel, size=2)]):
             with self.subTest(relocs=relocs), self.assertRaises(ValueError):
                 relocate_cleanup(dict(body, relocs=relocs), 0x1000, targets)
+
+    def test_datamap_storage(self):
+        sections = [SimpleNamespace(Name=name, VirtualAddress=start, Misc_VirtualSize=256)
+                    for start, name in [(0x100, b".text"), (0x200, b".data"), (0x300, b".rdata")]]
+        memory = {0x200: struct.pack("<QQ", 0x1300, 4) + bytes(32), 0x300: b"Test\0"}
+        pe = SimpleNamespace(OPTIONAL_HEADER=SimpleNamespace(ImageBase=0x1000), sections=sections,
+                             get_data=lambda rva, size: memory.get(rva, b"")[:size])
+        record = "1100 1200 1120 Test\n"
+        self.path.write_text(record)
+        self.assertEqual(datamap_cleanup.load(self.path, pe),
+                         {0x1100: datamap_cleanup.NameStorage(0x1200, 0x1120, b"Test")})
+        memory[0x208] = memory[0x200]
+        for bad in (record + record, record + "1110 1208 1130 Test", "1100 1200 1200 Test",
+                    "1100 1200 1120 Fail", "1100 1280 1120 Test"):
+            self.path.write_text(bad)
+            with self.subTest(record=bad), self.assertRaises(ValueError):
+                datamap_cleanup.load(self.path, pe)
+
+    def test_datamap_cleanup(self):
+        base = 0x140000000
+        symbol = "?names@?1??Init@@9@4UNames@DataMapStorage@@A"
+        name = "??__Fnames@?1??Init@@9@YAXXZ"
+        storage = datamap_cleanup.NameStorage(base + 0x200, base + 0x120, b"Test")
+        load = b"\x48\x8d\x0d" + bytes(4)
+        ref = dict(target=symbol, offset=3, type=4, size=4, const_bytes=struct.pack("<QQ", 0, 4))
+        body = dict(bytes=load + load + b"\xe8" + bytes(4),
+                    relocs=[ref, dict(ref, offset=10, target=name), dict(ref, offset=15, target="atexit")])
+        code = bytearray(body["bytes"])
+        struct.pack_into("<i", code, 3, 0x200 - 0x107)
+        struct.pack_into("<i", code, 10, 0x120 - 0x10e)
+        callback = dict(bytes=load + b"\xe9" + bytes(4),
+                        relocs=[ref, dict(ref, offset=8, target="PhysPtrVector_Dtor")])
+        expected = bytearray(callback["bytes"])
+        struct.pack_into("<i", expected, 3, 0x200 - 0x127)
+        struct.pack_into("<i", expected, 8, datamap_cleanup.DESTRUCTOR - base - 0x12c)
+        pe = SimpleNamespace(OPTIONAL_HEADER=SimpleNamespace(ImageBase=base),
+                             get_data=lambda rva, size: expected if (rva, size) == (0x120, 12) else None)
+        args = (base + 0x100, body, code, {name: callback}, pe)
+        self.assertEqual(storage.validate(*args), {name: storage.cleanup})
+        for buf, offset in [(expected, 3), (expected, 8), (code, 3), (code, 10)]:
+            buf[offset] ^= 1
+            with self.subTest(offset=offset), self.assertRaises(ValueError):
+                storage.validate(*args)
+            buf[offset] ^= 1
 
     def test_inline_registration(self):
         guard = "?$TSS0@?2??Register@@9@4HA"
@@ -724,6 +769,7 @@ class MatchingTools(unittest.TestCase):
         (root / "config").mkdir()
         (root / "config/registration_arrays.tsv").touch()
         (root / "config/static_guards.tsv").touch()
+        (root / "config/datamap_cleanup.tsv").touch()
         source = root / "src" / "sample.cpp"
         source.parent.mkdir()
         source.touch()

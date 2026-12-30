@@ -1,45 +1,13 @@
 // Server AI CAI_NetworkManager datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+#include "game/shared/datamap_names.h"
 #include "tier0/platform.h"
 #include <string.h>
 
 namespace EntityFields_140F1D5F0
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc;
-extern "C" Memory* CreateGlobalMemAlloc();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc)
-            g_pMemAlloc = CreateGlobalMemAlloc();
-        value = static_cast<char*>(g_pMemAlloc->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 using Input = void (*)();
@@ -83,7 +51,7 @@ using namespace EntityFields_140F1D5F0;
 // @decomp va=0x140f1d5f0 symbol=GetNetworkManagerDataMap_140F1D5F0 status=cleaned subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Map* GetNetworkManagerDataMap_140F1D5F0(char* storage)
 {
-    static Names names = { "CAI_NetworkManager", 18, nullptr, 0, 0, 0 };
+    static Names names = { "CAI_NetworkManager", 18, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_14172BC20.parent = &g_Map_141727070;
     static Field fields[] = {
         { 0, nullptr, 0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },

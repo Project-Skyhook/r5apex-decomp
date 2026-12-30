@@ -1,6 +1,6 @@
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
-#include "tier0/platform.h"
+#include "vscript/script_registration.h"
 
 
 namespace
@@ -67,43 +67,14 @@ extern "C" DECOMP_NOINLINE void Client_Dev_CommandLineAddParm(const char* param,
 
 namespace SharedScriptRegistration
 {
-struct ParamVec
-{
-    u8 data[0x20];
-    void Clear();
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-    u8          m_pad68[0x08];     // +0x68
-    ScriptFuncBinding();
-    ~ScriptFuncBinding();
-};
+using ScriptRegistration::ParamVec;
+using ScriptRegistration::ScriptFuncBinding;
 } // namespace
 
 using namespace SharedScriptRegistration;
 
 extern "C"
 {
-    void ScriptFuncBinding_Ctor(ScriptFuncBinding* b);
-    void ScriptFuncBinding_Dtor(void* p);
-    void ScriptParamVec_Clear(void* v);
-    void ScriptVM_RegisterFunction(void* vm, ScriptFuncBinding* b, bool bFlag);
-    void ScriptVM_RegisterConstant(void* vm, const char* name, int val);
     extern void* g_pUIScriptVM_14D4151F0;
     extern s32 g_bFlag_1685A0090;
     void SharedScript_init1_1408BD7C0(void* vm);
@@ -352,10 +323,6 @@ extern "C"
     void ScriptAdapter_179();
 }
 
-ScriptFuncBinding::ScriptFuncBinding() { ScriptFuncBinding_Ctor(this); }
-ScriptFuncBinding::~ScriptFuncBinding() { ScriptFuncBinding_Dtor(this); }
-void ParamVec::Clear() { ScriptParamVec_Clear(this); }
-
 // @decomp va=0x1408d6640 symbol=RegisterSharedScriptFuncs_1408D6640 status=cleaned name=Client_RegisterSharedScriptFunctions subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
 {
@@ -380,7 +347,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = "float";
         b.m_nReturnType = 1;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -396,7 +363,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pAdapter = (void*)&ScriptAdapter_1;
         b.m_nReturnType = 1;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -412,7 +379,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = "int";
         b.m_nReturnType = 5;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -428,7 +395,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = "int, int";
         b.m_nReturnType = 5;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -444,7 +411,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = "int, int";
         b.m_nReturnType = 5;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -460,7 +427,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -476,7 +443,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -492,7 +459,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -508,7 +475,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -524,7 +491,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -540,7 +507,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -556,7 +523,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 1;
         SharedScript_bind_140317360(&b, (void*)&SharedScript_fn_1408D4FC0);
         b.m_pAdapter = (void*)&ScriptAdapter_11;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -572,7 +539,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 1;
         SharedScript_bind_140699E40(&b, (void*)&Client_Dev_CommandLineParmValue);
         b.m_pAdapter = (void*)&ScriptAdapter_12;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -588,7 +555,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 1;
         SharedScript_bind_140698E30(&b, (void*)&Client_Dev_CommandLineRemoveParm);
         b.m_pAdapter = (void*)&ScriptAdapter_13;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -604,7 +571,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 1;
         SharedScript_bind_14069C2C0(&b, (void*)&Client_Dev_CommandLineAddParm);
         b.m_pAdapter = (void*)&ScriptAdapter_14;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -620,7 +587,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F19A0(&b, (void*)&SharedScript_fn_14021DED0);
         b.m_pAdapter = (void*)&ScriptAdapter_15;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -636,7 +603,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -652,7 +619,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -668,7 +635,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140317360(&b, (void*)&SharedScript_fn_1401F9930);
         b.m_pAdapter = (void*)&ScriptAdapter_18;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -684,7 +651,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_14069B800(&b, (void*)&SharedScript_fn_14042FFB0);
         b.m_pAdapter = (void*)&ScriptAdapter_19;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -700,7 +667,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140699A50(&b, (void*)&SharedScript_fn_1408B1C50);
         b.m_pAdapter = (void*)&ScriptAdapter_20;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -716,7 +683,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140699A50(&b, (void*)&SharedScript_fn_1408B1DD0);
         b.m_pAdapter = (void*)&ScriptAdapter_21;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -732,7 +699,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F1A70(&b, (void*)&SharedScript_fn_1408B1E20);
         b.m_pAdapter = (void*)&ScriptAdapter_22;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -748,7 +715,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F1A70(&b, (void*)&SharedScript_fn_1408B1F30);
         b.m_pAdapter = (void*)&ScriptAdapter_23;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -764,7 +731,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F1B10(&b, (void*)&SharedScript_fn_1408B2110);
         b.m_pAdapter = (void*)&ScriptAdapter_24;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -780,7 +747,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F1B10(&b, (void*)&SharedScript_fn_1408B2230);
         b.m_pAdapter = (void*)&ScriptAdapter_25;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -796,7 +763,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F1BE0(&b, (void*)&SharedScript_fn_1408B23E0);
         b.m_pAdapter = (void*)&ScriptAdapter_26;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -812,7 +779,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F1BE0(&b, (void*)&SharedScript_fn_1408B25E0);
         b.m_pAdapter = (void*)&ScriptAdapter_27;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -828,7 +795,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F1CB0(&b, (void*)&SharedScript_fn_1408D53C0);
         b.m_pAdapter = (void*)&ScriptAdapter_28;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -844,7 +811,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -860,7 +827,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszScriptName = "SpamLog";
         b.m_pszFunction = "SHARED_SCRIPT( ScriptPrintToSpamLog )";
         b.m_pAdapter = (void*)&ScriptAdapter_30;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -876,7 +843,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140698FB0(&b, (void*)&SharedScript_fn_1401B3280);
         b.m_pAdapter = (void*)&ScriptAdapter_31;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -892,7 +859,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140698290(&b, (void*)&SharedScript_fn_1401B3280);
         b.m_pAdapter = (void*)&ScriptAdapter_32;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -908,7 +875,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140698290(&b, (void*)&SharedScript_fn_1401B3280);
         b.m_pAdapter = (void*)&ScriptAdapter_33;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -924,7 +891,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -940,7 +907,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -956,7 +923,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -972,7 +939,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140698FB0(&b, (void*)&SharedScript_fn_1401B3280);
         b.m_pAdapter = (void*)&ScriptAdapter_37;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -988,7 +955,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140698290(&b, (void*)&SharedScript_fn_1401B3280);
         b.m_pAdapter = (void*)&ScriptAdapter_38;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1004,7 +971,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1020,7 +987,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 1;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1036,7 +1003,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F1DB0(&b, (void*)&SharedScript_fn_1408CC1A0);
         b.m_pAdapter = (void*)&ScriptAdapter_41;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1052,7 +1019,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszFunction = "SHARED_SCRIPT( Script_Interpolate )";
         b.m_pAdapter = (void*)&ScriptAdapter_42;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1068,7 +1035,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = "vecFrom, vecTo, percent";
         b.m_nReturnType = 3;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1084,7 +1051,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = "vecFrom, vecTo, percent";
         b.m_nReturnType = 3;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1100,7 +1067,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetRandom3DPointIn2DCircle )";
         b.m_pAdapter = (void*)&ScriptAdapter_45;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1116,7 +1083,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F2260(&b, (void*)&Client_Script_Graph);
         b.m_pAdapter = (void*)&ScriptAdapter_46;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1132,7 +1099,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F2260(&b, (void*)&SharedScript_fn_1408CC590);
         b.m_pAdapter = (void*)&ScriptAdapter_47;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1148,7 +1115,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F2380(&b, (void*)&SharedScript_fn_1408CC5F0);
         b.m_pAdapter = (void*)&ScriptAdapter_48;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1164,7 +1131,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_14069B800(&b, (void*)&SharedScript_fn_1408CC620);
         b.m_pAdapter = (void*)&ScriptAdapter_49;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1180,7 +1147,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F24A0(&b, (void*)&SharedScript_fn_1408CC720);
         b.m_pAdapter = (void*)&ScriptAdapter_50;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1196,7 +1163,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F25C0(&b, (void*)&SharedScript_fn_1408CCA90);
         b.m_pAdapter = (void*)&ScriptAdapter_51;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1212,7 +1179,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F1DB0(&b, (void*)&SharedScript_fn_1408CCEB0);
         b.m_pAdapter = (void*)&ScriptAdapter_52;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1228,7 +1195,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F26E0(&b, (void*)&SharedScript_fn_1408CCF00);
         b.m_pAdapter = (void*)&ScriptAdapter_53;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1244,7 +1211,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1260,7 +1227,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1272,7 +1239,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszScriptName = "GetSettingsBlockForAsset";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetSettingsBlockForAsset )";
         b.m_pAdapter = (void*)&ScriptAdapter_56;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1284,7 +1251,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetSettingsBlockBool )";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ScriptAdapter_57;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1296,7 +1263,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pAdapter = (void*)&ScriptAdapter_58;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1308,7 +1275,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetSettingsBlockFloat )";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ScriptAdapter_59;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1320,7 +1287,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pAdapter = (void*)&ScriptAdapter_60;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1332,7 +1299,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetSettingsBlockString )";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ScriptAdapter_61;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1344,7 +1311,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pAdapter = (void*)&ScriptAdapter_62;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1356,7 +1323,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pAdapter = (void*)&ScriptAdapter_63;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1368,7 +1335,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetSettingsBlockArray )";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ScriptAdapter_64;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1380,7 +1347,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszScriptName = "GetSettingsArraySize";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetSettingsArraySize )";
         b.m_pAdapter = (void*)&ScriptAdapter_65;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1392,7 +1359,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszScriptName = "GetSettingsArrayElem";
         b.m_pszFunction = "SHARED_SCRIPT( Script_GetSettingsArrayElem )";
         b.m_pAdapter = (void*)&ScriptAdapter_66;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1408,7 +1375,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1406981B0(&b, (void*)&SharedScript_fn_1408B37E0);
         b.m_pAdapter = (void*)&ScriptAdapter_67;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1424,7 +1391,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F3420(&b, (void*)&SharedScript_fn_1408B3880);
         b.m_pAdapter = (void*)&ScriptAdapter_68;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1440,7 +1407,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F3490(&b, (void*)&Client_Script_GetGlobalSettingsBool);
         b.m_pAdapter = (void*)&ScriptAdapter_69;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1456,7 +1423,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F3530(&b, (void*)&Client_Script_GetGlobalSettingsInt);
         b.m_pAdapter = (void*)&ScriptAdapter_70;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1472,7 +1439,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F35D0(&b, (void*)&Client_Script_GetGlobalSettingsFloat);
         b.m_pAdapter = (void*)&ScriptAdapter_71;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1488,7 +1455,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F3670(&b, (void*)&SharedScript_fn_1408B3500);
         b.m_pAdapter = (void*)&ScriptAdapter_72;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1504,7 +1471,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F3710(&b, (void*)&SharedScript_fn_1408B33B0);
         b.m_pAdapter = (void*)&ScriptAdapter_73;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1520,7 +1487,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F37B0(&b, (void*)&SharedScript_fn_1408B3530);
         b.m_pAdapter = (void*)&ScriptAdapter_74;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1536,7 +1503,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F37B0(&b, (void*)&SharedScript_fn_1408B3690);
         b.m_pAdapter = (void*)&ScriptAdapter_75;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1552,7 +1519,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 2;
         SharedScript_bind_1408F3850(&b, (void*)&SharedScript_fn_1408B3990);
         b.m_pAdapter = (void*)&ScriptAdapter_76;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1568,7 +1535,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 2;
         SharedScript_bind_1408F38F0(&b, (void*)&SharedScript_fn_1408B3A50);
         b.m_pAdapter = (void*)&ScriptAdapter_77;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1584,7 +1551,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F3850(&b, (void*)&SharedScript_fn_1408B40B0);
         b.m_pAdapter = (void*)&ScriptAdapter_78;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1600,7 +1567,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F3990(&b, (void*)&SharedScript_fn_1408B3D10);
         b.m_pAdapter = (void*)&ScriptAdapter_79;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1616,7 +1583,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F3A60(&b, (void*)&SharedScript_fn_1408B41C0);
         b.m_pAdapter = (void*)&ScriptAdapter_80;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1632,7 +1599,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F3AD0(&b, (void*)&SharedScript_fn_1408B3B60);
         b.m_pAdapter = (void*)&ScriptAdapter_81;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1648,7 +1615,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F38F0(&b, (void*)&SharedScript_fn_1408B40D0);
         b.m_pAdapter = (void*)&ScriptAdapter_82;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1664,7 +1631,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F3BA0(&b, (void*)&SharedScript_fn_1408B4150);
         b.m_pAdapter = (void*)&ScriptAdapter_83;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1680,7 +1647,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F3C70(&b, (void*)&SharedScript_fn_1408B42D0);
         b.m_pAdapter = (void*)&ScriptAdapter_84;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1696,7 +1663,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 1;
         SharedScript_bind_140698E30(&b, (void*)&SharedScript_fn_1401B3280);
         b.m_pAdapter = (void*)&ScriptAdapter_85;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1712,7 +1679,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 1;
         SharedScript_bind_140698E30(&b, (void*)&SharedScript_fn_1401B3280);
         b.m_pAdapter = (void*)&ScriptAdapter_86;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1728,7 +1695,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 1;
         SharedScript_bind_140698E30(&b, (void*)&SharedScript_fn_1408D4160);
         b.m_pAdapter = (void*)&ScriptAdapter_87;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1744,7 +1711,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 1;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1760,7 +1727,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 1;
         SharedScript_bind_140317360(&b, (void*)&SharedScript_fn_1408D4170);
         b.m_pAdapter = (void*)&ScriptAdapter_89;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1776,7 +1743,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 1;
         b.m_nReturnType = 5;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1792,7 +1759,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1406981B0(&b, (void*)&SharedScript_fn_1408D4260);
         b.m_pAdapter = (void*)&ScriptAdapter_91;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1808,7 +1775,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F3D10(&b, (void*)&SharedScript_fn_1408D4310);
         b.m_pAdapter = (void*)&ScriptAdapter_92;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1824,7 +1791,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140843220(&b, (void*)&SharedScript_fn_1408D43E0);
         b.m_pAdapter = (void*)&ScriptAdapter_93;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1840,7 +1807,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_14069BDA0(&b, (void*)&SharedScript_fn_1408D44B0);
         b.m_pAdapter = (void*)&ScriptAdapter_94;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1856,7 +1823,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1406981B0(&b, (void*)&SharedScript_fn_1408D4580);
         b.m_pAdapter = (void*)&ScriptAdapter_95;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1872,7 +1839,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1888,7 +1855,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1904,7 +1871,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140698F10(&b, (void*)&SharedScript_fn_140C617E0);
         b.m_pAdapter = (void*)&ScriptAdapter_98;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1920,7 +1887,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140698D50(&b, (void*)&SharedScript_fn_140C617D0);
         b.m_pAdapter = (void*)&ScriptAdapter_99;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1936,7 +1903,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140699E40(&b, (void*)&SharedScript_fn_1408D4630);
         b.m_pAdapter = (void*)&ScriptAdapter_100;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1952,7 +1919,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1406981B0(&b, (void*)&SharedScript_fn_1408D46D0);
         b.m_pAdapter = (void*)&ScriptAdapter_101;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1968,7 +1935,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140699440(&b, (void*)&SharedScript_fn_1408D4770);
         b.m_pAdapter = (void*)&ScriptAdapter_102;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1984,7 +1951,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140317360(&b, (void*)&SharedScript_fn_1408D4810);
         b.m_pAdapter = (void*)&ScriptAdapter_103;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2000,7 +1967,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_14069C2C0(&b, (void*)&SharedScript_fn_1408D48B0);
         b.m_pAdapter = (void*)&ScriptAdapter_104;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2016,7 +1983,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1407A6960(&b, (void*)&SharedScript_fn_1408D4990);
         b.m_pAdapter = (void*)&ScriptAdapter_105;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2032,7 +1999,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140698C40(&b, (void*)&SharedScript_fn_1408D4A60);
         b.m_pAdapter = (void*)&ScriptAdapter_106;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2048,7 +2015,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F3DB0(&b, (void*)&SharedScript_fn_1408D4B40);
         b.m_pAdapter = (void*)&ScriptAdapter_107;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2064,7 +2031,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140698E30(&b, (void*)&SharedScript_fn_1408D4C20);
         b.m_pAdapter = (void*)&ScriptAdapter_108;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2080,7 +2047,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140699C20(&b, (void*)&SharedScript_fn_1408D4CF0);
         b.m_pAdapter = (void*)&ScriptAdapter_109;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2096,7 +2063,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140699C20(&b, (void*)&SharedScript_fn_1408D4D90);
         b.m_pAdapter = (void*)&ScriptAdapter_110;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2112,7 +2079,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_140698E30(&b, (void*)&SharedScript_fn_1408B2800);
         b.m_pAdapter = (void*)&ScriptAdapter_111;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2128,7 +2095,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2144,7 +2111,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pAdapter = (void*)&ScriptAdapter_113;
         b.m_nFlags = 0;
         b.m_nReturnType = 1;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2160,7 +2127,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = "";
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2176,7 +2143,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = "";
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2192,7 +2159,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = "";
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2208,7 +2175,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = "";
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2224,7 +2191,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2240,7 +2207,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2256,7 +2223,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     SharedScript_extra_1407F1F80(vm);
     {
@@ -2269,7 +2236,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszScriptName = "ColorPalette_GetIDFromString";
         b.m_pszFunction = "SHARED_SCRIPT( Script_ColorPalette_GetIDFromString )";
         b.m_pAdapter = (void*)&ScriptAdapter_122;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -2281,7 +2248,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszScriptName = "ColorPalette_GetColorFromID";
         b.m_pszFunction = "Script_ColorPalette_GetColorFromID";
         b.m_pAdapter = (void*)&ScriptAdapter_123;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     SharedScript_extra_1408D5070(vm);
     {
@@ -2294,7 +2261,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszFunction = "SHARED_SCRIPT( Script_CreatePINTelemetryHeader )";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ScriptAdapter_125;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -2306,7 +2273,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszFunction = "SHARED_SCRIPT( Script_AddPINTelemetryEvent )";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ScriptAdapter_126;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -2322,7 +2289,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2338,7 +2305,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2354,7 +2321,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_nFlags = 0;
         SharedScript_bind_1408F4120(&b, (void*)&SharedScript_fn_1408D5A40);
         b.m_pAdapter = (void*)&ScriptAdapter_129;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2366,52 +2333,52 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszScriptName = "SetupOpticAppearanceOverride";
         b.m_pszFunction = "SHARED_SCRIPT( Script_SetupOpticAppearanceOverride )";
         b.m_pAdapter = (void*)&ScriptAdapter_130;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
-    ScriptVM_RegisterConstant(vm, "GRX_ITEMFLAVORMODE_NONE", 0);
-    ScriptVM_RegisterConstant(vm, "GRX_ITEMFLAVORMODE_REGULAR", 1);
-    ScriptVM_RegisterConstant(vm, "GRX_ITEMFLAVORMODE_PACK", 2);
-    ScriptVM_RegisterConstant(vm, "GRX_ITEMFLAVORMODE_CONSUMABLE", 3);
-    ScriptVM_RegisterConstant(vm, "GRX_ITEMFLAVORMODE_CURRENCY", 4);
-    ScriptVM_RegisterConstant(vm, "GRX_ITEMFLAVORMODE_COUNT", 5);
-    ScriptVM_RegisterConstant(vm, "GRX_CURRENCY_PREMIUM", 0);
-    ScriptVM_RegisterConstant(vm, "GRX_CURRENCY_CREDITS", 1);
-    ScriptVM_RegisterConstant(vm, "GRX_CURRENCY_CRAFTING", 2);
-    ScriptVM_RegisterConstant(vm, "GRX_CURRENCY_SEASON02_EVENT01", 3);
-    ScriptVM_RegisterConstant(vm, "GRX_CURRENCY_COUNT", 4);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_CRAFT_ITEM", 1);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_PURCHASE_CHARACTER", 2);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_PURCHASE_PACK", 3);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_PURCHASE_STORE_OFFER", 4);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_CURRENCY", 5);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_ITEM", 6);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_ACCOUNT_SEQUENCE_REWARD", 7);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BATTLEPASS_SEQUENCE_REWARD", 8);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BONUS_EA_ACCESS_SEQUENCE_REWARD", 9);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BONUS_EA_PREMIER", 10);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BONUS_PS_PLUS_SEQUENCE_REWARD", 11);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BONUS_TWITCH_SEQUENCE_REWARD", 12);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BONUS_UNKNOWN_SEQUENCE_REWARD", 13);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BUNDLE_FOUNDER_SEQUENCE_REWARD", 14);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BUNDLE_STARTER_SEQUENCE_REWARD", 15);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_AUTOOPEN_PACK", 16);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_OPEN_PACK", 17);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_REFRESH_USER_INFO", 18);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_TRANSFER_ENTITLEMENTS", 19);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYOWNER_CLIENT", 1);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYOWNER_SERVER", 2);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYSTATE_NONE", 0);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYSTATE_ACTIVE", 1);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYSTATE_NOERROR", 2);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYSTATE_ERROR", 3);
-    ScriptVM_RegisterConstant(vm, "GRX_HTTPQUERYSTATE_INTERRUPTED", 4);
-    ScriptVM_RegisterConstant(vm, "GRX_INVENTORYERROR_NONE", 0);
-    ScriptVM_RegisterConstant(vm, "GRX_INVENTORYERROR_UNKNOWNITEM", 1);
-    ScriptVM_RegisterConstant(vm, "GRX_INVENTORYERROR_BACKEND", 2);
-    ScriptVM_RegisterConstant(vm, "GRX_INVENTORYSTATE_UNINITIALIZED", 0);
-    ScriptVM_RegisterConstant(vm, "GRX_INVENTORYSTATE_INITIALIZING", 1);
-    ScriptVM_RegisterConstant(vm, "GRX_INVENTORYSTATE_DIRTY", 2);
-    ScriptVM_RegisterConstant(vm, "GRX_INVENTORYSTATE_CLEAN", 3);
+    CSquirrelVM_RegisterConstant(vm, "GRX_ITEMFLAVORMODE_NONE", 0);
+    CSquirrelVM_RegisterConstant(vm, "GRX_ITEMFLAVORMODE_REGULAR", 1);
+    CSquirrelVM_RegisterConstant(vm, "GRX_ITEMFLAVORMODE_PACK", 2);
+    CSquirrelVM_RegisterConstant(vm, "GRX_ITEMFLAVORMODE_CONSUMABLE", 3);
+    CSquirrelVM_RegisterConstant(vm, "GRX_ITEMFLAVORMODE_CURRENCY", 4);
+    CSquirrelVM_RegisterConstant(vm, "GRX_ITEMFLAVORMODE_COUNT", 5);
+    CSquirrelVM_RegisterConstant(vm, "GRX_CURRENCY_PREMIUM", 0);
+    CSquirrelVM_RegisterConstant(vm, "GRX_CURRENCY_CREDITS", 1);
+    CSquirrelVM_RegisterConstant(vm, "GRX_CURRENCY_CRAFTING", 2);
+    CSquirrelVM_RegisterConstant(vm, "GRX_CURRENCY_SEASON02_EVENT01", 3);
+    CSquirrelVM_RegisterConstant(vm, "GRX_CURRENCY_COUNT", 4);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_CRAFT_ITEM", 1);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_PURCHASE_CHARACTER", 2);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_PURCHASE_PACK", 3);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_PURCHASE_STORE_OFFER", 4);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_CURRENCY", 5);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_ITEM", 6);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_ACCOUNT_SEQUENCE_REWARD", 7);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BATTLEPASS_SEQUENCE_REWARD", 8);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BONUS_EA_ACCESS_SEQUENCE_REWARD", 9);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BONUS_EA_PREMIER", 10);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BONUS_PS_PLUS_SEQUENCE_REWARD", 11);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BONUS_TWITCH_SEQUENCE_REWARD", 12);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BONUS_UNKNOWN_SEQUENCE_REWARD", 13);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BUNDLE_FOUNDER_SEQUENCE_REWARD", 14);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_GIVE_BUNDLE_STARTER_SEQUENCE_REWARD", 15);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_AUTOOPEN_PACK", 16);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_OPEN_PACK", 17);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_REFRESH_USER_INFO", 18);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYGOAL_TRANSFER_ENTITLEMENTS", 19);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYOWNER_CLIENT", 1);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYOWNER_SERVER", 2);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYSTATE_NONE", 0);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYSTATE_ACTIVE", 1);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYSTATE_NOERROR", 2);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYSTATE_ERROR", 3);
+    CSquirrelVM_RegisterConstant(vm, "GRX_HTTPQUERYSTATE_INTERRUPTED", 4);
+    CSquirrelVM_RegisterConstant(vm, "GRX_INVENTORYERROR_NONE", 0);
+    CSquirrelVM_RegisterConstant(vm, "GRX_INVENTORYERROR_UNKNOWNITEM", 1);
+    CSquirrelVM_RegisterConstant(vm, "GRX_INVENTORYERROR_BACKEND", 2);
+    CSquirrelVM_RegisterConstant(vm, "GRX_INVENTORYSTATE_UNINITIALIZED", 0);
+    CSquirrelVM_RegisterConstant(vm, "GRX_INVENTORYSTATE_INITIALIZING", 1);
+    CSquirrelVM_RegisterConstant(vm, "GRX_INVENTORYSTATE_DIRTY", 2);
+    CSquirrelVM_RegisterConstant(vm, "GRX_INVENTORYSTATE_CLEAN", 3);
     {
         static ScriptFuncBinding b;
         b.m_pszDescription = "";
@@ -2422,7 +2389,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszFunction = "SHARED_SCRIPT( Script_MTX_RegisterItem )";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ScriptAdapter_175;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -2434,7 +2401,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pAdapter = (void*)&ScriptAdapter_176;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -2446,7 +2413,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pAdapter = (void*)&ScriptAdapter_177;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -2458,7 +2425,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pAdapter = (void*)&ScriptAdapter_178;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     if (vm == g_pUIScriptVM_14D4151F0)
     {
@@ -2471,7 +2438,7 @@ extern "C" DECOMP_NOINLINE void RegisterSharedScriptFuncs_1408D6640(void* vm)
         b.m_pszFunction = "SHARED_SCRIPT( Script_MTX_GetUserInfo )";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ScriptAdapter_179;
-        ScriptVM_RegisterFunction(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     SharedScript_tail_1408310C0(vm);
 }

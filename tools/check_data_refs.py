@@ -24,6 +24,25 @@ ALLOCATOR_TARGETS = {
 }
 
 
+def allocator_target(name):
+    """Recognize the global allocator in units with local interface declarations."""
+    if name == "?SizedDelete@@YAXPEAX_K@Z":
+        return RUNTIME_TARGETS["operator_delete_sized"]
+    match = re.fullmatch(
+        r"\?(g_pMemAlloc|CreateGlobalMemAlloc)@(?:(?:\w+|\?A0x[\da-fA-F]+)@)*@"
+        r"(3PEA[UV]\w+@.+EA|YAPEA[UV]\w+@.+XZ)", name)
+    if match and (match[1] == "g_pMemAlloc") == match[2].startswith("3"):
+        return ALLOCATOR_TARGETS[match[1]]
+    return None
+
+
+def unit_conflicts(file, uses):
+    """Unresolved references in one object must agree after removing addends."""
+    return [dict(file=file, symbol=name,
+                 bases={hex(address): locations for address, locations in entries.items()})
+            for name, entries in uses.items() if len(entries) > 1]
+
+
 def thread_epoch_offset(pe, base):
     """Validate the static initializer epoch against the TLS template and both CRT writers."""
     tls = pe.DIRECTORY_ENTRY_TLS.struct
@@ -207,6 +226,10 @@ def main():
                 if not dest and name.startswith("??$CastType@") and "@ScriptBinding@@YA" in name:
                     dest = symbols.get("SQUserData_CastType", set())
                 if not dest:
+                    allocator = allocator_target(name)
+                    if allocator is not None:
+                        dest = {allocator}
+                if not dest:
                     # Free functions and globals may be nested in anonymous namespaces.
                     decorated = re.fullmatch(r"\?(\w+)@(?:(?:\w+|\?A0x[0-9a-fA-F]+)@)*@[Y3].+", name)
                     identifier = decorated[1] if decorated else name
@@ -221,7 +244,7 @@ def main():
                     if not ltcg and 3 <= kind <= 9 and name and not dest:
                         address = reference_address(target, base, va, off, kind)
                         conflict = conflicting_base(unresolved_bases, name, address, body["bytes"], off)
-                        if args.conflict_report:
+                        if args.resolved_only:
                             uses[name][unresolved_bases[name]].append(f"{va:#x}+{off:#x}")
                         if conflict:
                             first, inferred = conflict
@@ -234,10 +257,8 @@ def main():
                 if actual != expected:
                     failures.append(f"{va:#x}+{off:#x} {name} {expected:#x} != {actual:#x}{detail}")
                 checked += 1
-        for name, entries in uses.items():
-            if len(entries) > 1:
-                conflicts.append(dict(file=path.relative_to(src).as_posix(), symbol=name,
-                                      bases={hex(a): locations for a, locations in entries.items()}))
+        if args.resolved_only:
+            conflicts.extend(unit_conflicts(path.relative_to(src).as_posix(), uses))
     if args.conflict_report:
         conflicts.sort(key=lambda row: -sum(map(len, row["bases"].values())))
         args.conflict_report.write_text(json.dumps(conflicts, indent=2) + "\n", encoding="utf-8")
@@ -254,7 +275,9 @@ def main():
     errors = mismatches if args.resolved_only else failures
     for msg in errors if args.imports_only else errors[:20]:
         print(msg)
-    if errors:
+    for row in conflicts[:20]:
+        print(f"{row['file']} conflicting bases for {row['symbol']}: {', '.join(row['bases'])}")
+    if errors or conflicts:
         raise SystemExit(1)
 
 

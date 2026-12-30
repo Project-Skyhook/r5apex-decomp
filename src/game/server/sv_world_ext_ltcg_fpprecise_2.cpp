@@ -737,4 +737,47 @@ extern "C" DECOMP_NOINLINE void CPathTrack_Activate_140D76470(u8* self)
         }
     }
 }
+
+struct SquadLink
+{
+    SquadLink* next;
+    const char* name;
+};
+
+struct SquadManager { void* reserved; SquadLink* first; };
+extern "C" SquadManager g_SquadManager_165C4EEF0;
+extern "C" void CreateSquad_140CA35C0(void*, const char*);
+
+static DECOMP_NOINLINE SquadLink* FindSquad_140CA3550(void*, const char* name)
+{
+    for (SquadLink* squad = g_SquadManager_165C4EEF0.first; squad; squad = squad->next)
+    {
+        if (!Compare_140466D30(name ? name : "", squad->name ? squad->name : ""))
+            return squad;
+    }
+    return nullptr;
+}
+
+// @decomp va=0x140d25c30 size=144 symbol=CreateNPCSquad_140D25C30 status=cleaned name=CreateNPCSquad subsys=server_and_world
+extern "C" DECOMP_NOINLINE s32 CreateNPCSquad_140D25C30(VM* vm)
+{
+    const char* raw = vm->args[1].stringObject + 0x40;
+    const char* name;
+    if (raw && raw[0] != '\0')
+    {
+        const char* pooled = LookupKey_14047BDA0(g_Dict1_1657893A8, raw);
+        name = (pooled && pooled[0] != '\0') ? pooled : nullptr;
+    }
+    else
+    {
+        name = nullptr;
+    }
+    if (!FindSquad_140CA3550(&g_SquadManager_165C4EEF0, name))
+        CreateSquad_140CA35C0(&g_SquadManager_165C4EEF0, name);
+
+    if (!vm->shared->hasError)
+        return 0;
+    SQ_HandleError_141055B50(vm->shared->errorHandler, vm);
+    return -1;
+}
 } // namespace src_u2

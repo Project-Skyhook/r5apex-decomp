@@ -1,6 +1,6 @@
 // @decomp-flags /GA /fp:precise
 // @decomp-remove-flag /GT
-#include "tier0/platform.h"
+#include "vscript/script_registration.h"
 
 namespace
 {
@@ -46,48 +46,14 @@ extern "C" DECOMP_NOINLINE void Script_Durango_SetCollectiblesFound(int count)
 
 namespace PlatformScriptRegistration
 {
-struct ParamVec
-{
-    u8 data[0x10];
-    s32 m_nAlloc;
-    s32 pad14;
-    s32 m_nSize;
-    s32 pad1c;
-    void Clear();
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-    u8          m_pad68[0x08];     // +0x68
-    ScriptFuncBinding();
-    ~ScriptFuncBinding();
-};
+using ScriptRegistration::ParamVec;
+using ScriptRegistration::ScriptFuncBinding;
 } // namespace PlatformScriptRegistration
 
 using namespace PlatformScriptRegistration;
 
 extern "C"
 {
-    void ScriptFuncBinding_Ctor(ScriptFuncBinding* b);
-    void ScriptFuncBinding_Dtor(void* p);
-    void ScriptParamVec_Clear(void* v);
-    void ScriptVM_RegisterFunction(void* vm, ScriptFuncBinding* b, bool bFlag);
-    void ScriptVM_RegisterFunctionEx(void* vm, ScriptFuncBinding* b, bool bFlag, s32 nFlag, bool bStack);
-    void ScriptVM_RegisterConstant(void* vm, const char* name, int val);
     void PlatformScript_tail_140830D20(void* vm);
     void PlatformScript_bind_140698290(ScriptFuncBinding* b, void* fn);
     void PlatformScript_bind_140698F10(ScriptFuncBinding* b, void* fn);
@@ -152,10 +118,6 @@ extern "C"
     void ScriptAdapter_58();
 }
 
-ScriptFuncBinding::ScriptFuncBinding() { ScriptFuncBinding_Ctor(this); }
-ScriptFuncBinding::~ScriptFuncBinding() { ScriptFuncBinding_Dtor(this); }
-void ParamVec::Clear() { ScriptParamVec_Clear(this); }
-
 // @decomp va=0x1408310c0 symbol=RegisterPlatformScriptFuncs_1408310C0 status=cleaned name=Client_RegisterPlatformScriptFunctions subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
 {
@@ -173,7 +135,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -189,7 +151,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -205,7 +167,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -221,7 +183,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -237,7 +199,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -253,7 +215,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -269,7 +231,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -285,7 +247,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -301,7 +263,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nFlags = 0;
         PlatformScript_bind_140698290(&b, (void*)&PlatformScript_fn_14082D590);
         b.m_pAdapter = (void*)&ScriptAdapter_8;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -317,7 +279,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -333,7 +295,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -349,7 +311,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -365,7 +327,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -381,7 +343,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -397,7 +359,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -413,7 +375,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -429,7 +391,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -445,7 +407,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -461,7 +423,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -477,7 +439,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -493,7 +455,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -509,7 +471,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -525,7 +487,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -541,13 +503,13 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
-    ScriptVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_UNKNOWN", 0);
-    ScriptVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_OK", 1);
-    ScriptVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_NOT_LOGGED_IN", 2);
-    ScriptVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_IN_ERROR", 3);
-    ScriptVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_AGE_RESTRICTION", 4);
+    CSquirrelVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_UNKNOWN", 0);
+    CSquirrelVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_OK", 1);
+    CSquirrelVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_NOT_LOGGED_IN", 2);
+    CSquirrelVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_IN_ERROR", 3);
+    CSquirrelVM_RegisterConstant(vm, "PS4_NETWORK_STATUS_AGE_RESTRICTION", 4);
     {
         static ScriptFuncBinding b;
         b.m_ParamVec.m_nSize = 0;
@@ -562,7 +524,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -578,7 +540,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -594,7 +556,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -610,7 +572,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -626,7 +588,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -642,7 +604,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -658,7 +620,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -674,7 +636,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -690,7 +652,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -706,7 +668,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -722,7 +684,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -738,7 +700,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -754,7 +716,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -770,7 +732,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -786,7 +748,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -802,7 +764,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -818,7 +780,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -834,7 +796,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -850,7 +812,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -866,7 +828,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -882,7 +844,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -898,7 +860,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nFlags = 0;
         PlatformScript_bind_140698F10(&b, (void*)&PlatformScript_fn_14082D790);
         b.m_pAdapter = (void*)&ScriptAdapter_50;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -914,7 +876,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nFlags = 0;
         PlatformScript_bind_1408432C0(&b, (void*)&PlatformScript_fn_14082D7B0);
         b.m_pAdapter = (void*)&ScriptAdapter_51;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -930,7 +892,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nFlags = 0;
         PlatformScript_bind_1406993D0(&b, (void*)&Script_Durango_SetGameProgress);
         b.m_pAdapter = (void*)&ScriptAdapter_52;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -946,7 +908,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nFlags = 0;
         PlatformScript_bind_1406993D0(&b, (void*)&Script_Durango_SetSpProgress);
         b.m_pAdapter = (void*)&ScriptAdapter_53;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -962,7 +924,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_nFlags = 0;
         PlatformScript_bind_140698290(&b, (void*)&Script_Durango_SetCollectiblesFound);
         b.m_pAdapter = (void*)&ScriptAdapter_54;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -978,7 +940,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -994,7 +956,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunctionEx(vm, &b, false, 0x0, false);
+        Register_141058EA0(vm, &b, nullptr, false, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1010,7 +972,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1026,7 +988,7 @@ extern "C" DECOMP_NOINLINE void RegisterPlatformScriptFuncs_1408310C0(void* vm)
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ScriptVM_RegisterFunction(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     PlatformScript_tail_140830D20(vm);
 }

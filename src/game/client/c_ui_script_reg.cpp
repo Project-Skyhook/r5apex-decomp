@@ -1,6 +1,6 @@
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
-#include "tier0/platform.h"
+#include "vscript/script_registration.h"
 
 extern "C" void*** g_scriptService_14D415040;
 extern "C" int g_Slot_14D4DCF8C;
@@ -194,32 +194,8 @@ extern "C" DECOMP_NOINLINE void Script_SetMenuNavigationDisabled(bool disabled)
 
 namespace UIScriptRegistration
 {
-struct ParamVec
-{
-    u8 data[0x20];
-    void Clear();
-};
-
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    ParamVec    m_ParamVec;        // +0x40
-    void*       m_pAdapter;        // +0x60
-    u8          m_pad68[0x08];     // +0x68
-    ScriptFuncBinding();
-    ~ScriptFuncBinding();
-};
+using ScriptRegistration::ParamVec;
+using ScriptRegistration::ScriptFuncBinding;
 } // namespace UIScriptRegistration
 
 using namespace UIScriptRegistration;
@@ -227,11 +203,6 @@ using namespace UIScriptRegistration;
 extern "C"
 {
     extern void* g_pUIScriptVM_14D4151F0;
-    void ui_binding_ctor_1402B34D0(ScriptFuncBinding* b);
-    void ui_binding_dtor_14123F0D0(void* p);
-    void ui_vec_clear_1401E9D60(void* v);
-    void ui_reg_func_141056040(void* vm, ScriptFuncBinding* b, bool bFlag);
-    void ui_reg_const_1410572A0(void* vm, const char* name, int val);
     void ui_helper_140791960(const char* name);
     void ui_reg_tail_14088B690(void* vm, bool bFlag);
     void ui_bind_140317360(ScriptFuncBinding* b, void* fn);
@@ -601,10 +572,6 @@ extern "C"
     void ui_ad_308();
 }
 
-ScriptFuncBinding::ScriptFuncBinding() { ui_binding_ctor_1402B34D0(this); }
-ScriptFuncBinding::~ScriptFuncBinding() { ui_binding_dtor_14123F0D0(this); }
-void ParamVec::Clear() { ui_vec_clear_1401E9D60(this); }
-
 // @decomp va=0x140791b80 symbol=RegisterUIScriptFuncs_140791B80 status=cleaned name=Client_RegisterUIScriptFunctions subsys=client_entities
 extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
 {
@@ -623,7 +590,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -639,7 +606,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1406993D0(&b, (void*)&ui_fn_1407724F0);
         b.m_pAdapter = (void*)&ui_ad_1;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -655,7 +622,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -671,7 +638,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698EA0(&b, (void*)&ui_fn_140772580);
         b.m_pAdapter = (void*)&ui_ad_3;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -687,7 +654,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6840(&b, (void*)&ScriptUI_SetAbilityBinding);
         b.m_pAdapter = (void*)&ui_ad_4;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -703,7 +670,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = "";
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -715,7 +682,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "Localize";
         b.m_pszFunction = "Script_Localize";
         b.m_pAdapter = (void*)&ui_ad_6;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -731,10 +698,10 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698220(&b, (void*)&ui_fn_1408CECF0);
         b.m_pAdapter = (void*)&ui_ad_7;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
-    ui_reg_const_1410572A0(vm, "WEBBROWSER_FLAG_NONE", 0);
-    ui_reg_const_1410572A0(vm, "WEBBROWSER_FLAG_MUTEGAME", 1);
+    CSquirrelVM_RegisterConstant(vm, "WEBBROWSER_FLAG_NONE", 0);
+    CSquirrelVM_RegisterConstant(vm, "WEBBROWSER_FLAG_MUTEGAME", 1);
     {
         static ScriptFuncBinding b;
         b.m_pszDescription = "";
@@ -749,7 +716,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6960(&b, (void*)&Script_LaunchExternalWebBrowser);
         b.m_pAdapter = (void*)&ui_ad_10;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -765,7 +732,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -781,7 +748,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -797,7 +764,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -813,7 +780,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -829,7 +796,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6A00(&b, (void*)&ui_fn_140786230);
         b.m_pAdapter = (void*)&ui_ad_15;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -845,7 +812,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6AA0(&b, (void*)&ui_fn_140786340);
         b.m_pAdapter = (void*)&ui_ad_16;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -861,7 +828,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6AA0(&b, (void*)&ui_fn_1407864A0);
         b.m_pAdapter = (void*)&ui_ad_17;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -877,7 +844,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140786CD0);
         b.m_pAdapter = (void*)&ui_ad_18;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -893,7 +860,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140786D80);
         b.m_pAdapter = (void*)&ui_ad_19;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -909,7 +876,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6BE0(&b, (void*)&ui_fn_140786A40);
         b.m_pAdapter = (void*)&ui_ad_20;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -925,7 +892,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6C80(&b, (void*)&ui_fn_140786B70);
         b.m_pAdapter = (void*)&ui_ad_21;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -941,7 +908,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 35;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -957,7 +924,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 35;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -973,7 +940,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140786FF0);
         b.m_pAdapter = (void*)&ui_ad_24;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -989,7 +956,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_1407870D0);
         b.m_pAdapter = (void*)&ui_ad_25;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1005,7 +972,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6D20(&b, (void*)&ui_fn_140787130);
         b.m_pAdapter = (void*)&ui_ad_26;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1021,7 +988,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698EA0(&b, (void*)&Script_SetBlurEnabled);
         b.m_pAdapter = (void*)&ui_ad_27;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1037,7 +1004,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1053,7 +1020,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698EA0(&b, (void*)&ui_fn_140786660);
         b.m_pAdapter = (void*)&ui_ad_29;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1069,7 +1036,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1085,7 +1052,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1101,7 +1068,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698E30(&b, (void*)&Script_ClientCommand);
         b.m_pAdapter = (void*)&ui_ad_32;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1117,7 +1084,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698E30(&b, (void*)&UIScript_SaveGame_Load);
         b.m_pAdapter = (void*)&ui_ad_33;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1133,7 +1100,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140317360(&b, (void*)&ui_fn_1401F9930);
         b.m_pAdapter = (void*)&ui_ad_34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1149,7 +1116,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140317360(&b, (void*)&ui_fn_1401F9930);
         b.m_pAdapter = (void*)&ui_ad_35;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1165,7 +1132,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1406981B0(&b, (void*)&ui_fn_1403B4850);
         b.m_pAdapter = (void*)&ui_ad_36;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1181,7 +1148,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1406981B0(&b, (void*)&ui_fn_1403B4850);
         b.m_pAdapter = (void*)&ui_ad_37;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1197,7 +1164,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140699E40(&b, (void*)&ui_fn_1401FF240);
         b.m_pAdapter = (void*)&ui_ad_38;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1213,7 +1180,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1229,7 +1196,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1245,7 +1212,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1261,7 +1228,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = "";
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1277,7 +1244,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pAdapter = (void*)&ui_ad_43;
         b.m_nReturnType = 33;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1293,7 +1260,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = "\"variableName\"";
         b.m_nReturnType = 5;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1309,7 +1276,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = "";
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1325,7 +1292,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetXP";
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1341,7 +1308,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetLevel";
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1357,7 +1324,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetGen";
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1373,7 +1340,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetRank";
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1389,7 +1356,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140317360(&b, (void*)&ui_fn_140787310);
         b.m_pAdapter = (void*)&ui_ad_50;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     ui_helper_140791960("GetPersistentVar");
     ui_helper_140791960("GetPersistentVarAsInt");
@@ -1411,7 +1378,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1427,7 +1394,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetPINNucleusPid";
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1443,7 +1410,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetPINPlatformId";
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1459,7 +1426,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetPlayerPINPlatformName";
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1475,7 +1442,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetPlayerPINTitleId";
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     ui_helper_140791960("GetPINNucleusId");
     ui_helper_140791960("GetPINNucleusPid");
@@ -1496,7 +1463,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1512,7 +1479,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1528,7 +1495,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1544,7 +1511,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1560,7 +1527,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1572,7 +1539,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pAdapter = (void*)&ui_ad_72;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1584,7 +1551,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pAdapter = (void*)&ui_ad_73;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1596,7 +1563,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "UIScript_GetMatchmakingDatacenterETAs";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_74;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1612,7 +1579,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1628,7 +1595,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698DC0(&b, (void*)&ui_fn_140787BD0);
         b.m_pAdapter = (void*)&ui_ad_76;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1644,11 +1611,11 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = "";
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
-    ui_reg_const_1410572A0(vm, "GRX_OFFERSSTATE_UNINITIALIZED", 0);
-    ui_reg_const_1410572A0(vm, "GRX_OFFERSSTATE_READY", 1);
-    ui_reg_const_1410572A0(vm, "GRX_OFFERSSTATE_ERROR", 2);
+    CSquirrelVM_RegisterConstant(vm, "GRX_OFFERSSTATE_UNINITIALIZED", 0);
+    CSquirrelVM_RegisterConstant(vm, "GRX_OFFERSSTATE_READY", 1);
+    CSquirrelVM_RegisterConstant(vm, "GRX_OFFERSSTATE_ERROR", 2);
     {
         static ScriptFuncBinding b;
         b.m_pszDescription = "";
@@ -1659,7 +1626,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pAdapter = (void*)&ui_ad_81;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1671,7 +1638,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "UIScript_MTX_PurchaseStoreOffer";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_82;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1683,7 +1650,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pAdapter = (void*)&ui_ad_83;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1699,7 +1666,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 1;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1715,7 +1682,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698D50(&b, (void*)&ui_fn_1407886A0);
         b.m_pAdapter = (void*)&ui_ad_85;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1731,7 +1698,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1747,7 +1714,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1763,7 +1730,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698E30(&b, (void*)&ui_fn_1407886F0);
         b.m_pAdapter = (void*)&ui_ad_88;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1779,7 +1746,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1795,7 +1762,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1807,7 +1774,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "RunClientScript";
         b.m_pszFunction = "Script_RunClientScript";
         b.m_pAdapter = (void*)&ui_ad_91;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -1823,7 +1790,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698E30(&b, (void*)&ui_fn_140788CD0);
         b.m_pAdapter = (void*)&ui_ad_92;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1839,7 +1806,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140788D20);
         b.m_pAdapter = (void*)&ui_ad_93;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1855,7 +1822,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140788D40);
         b.m_pAdapter = (void*)&ui_ad_94;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1871,7 +1838,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A7160(&b, (void*)&ui_fn_140788D60);
         b.m_pAdapter = (void*)&ui_ad_95;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1887,7 +1854,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140788E20);
         b.m_pAdapter = (void*)&ui_ad_96;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1903,7 +1870,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_14069B910(&b, (void*)&ui_fn_140788EE0);
         b.m_pAdapter = (void*)&ui_ad_97;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1919,7 +1886,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140788F10);
         b.m_pAdapter = (void*)&ui_ad_98;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1935,7 +1902,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140788F30);
         b.m_pAdapter = (void*)&ui_ad_99;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1951,7 +1918,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140788F50);
         b.m_pAdapter = (void*)&ui_ad_100;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1967,7 +1934,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140788F70);
         b.m_pAdapter = (void*)&ui_ad_101;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1983,7 +1950,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140788FF0);
         b.m_pAdapter = (void*)&ui_ad_102;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -1999,7 +1966,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140789010);
         b.m_pAdapter = (void*)&ui_ad_103;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2015,7 +1982,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 1;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2031,7 +1998,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1406993D0(&b, (void*)&ui_fn_140789090);
         b.m_pAdapter = (void*)&ui_ad_105;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2047,7 +2014,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140789110);
         b.m_pAdapter = (void*)&ui_ad_106;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2063,7 +2030,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140789190);
         b.m_pAdapter = (void*)&ui_ad_107;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2079,7 +2046,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_1407891B0);
         b.m_pAdapter = (void*)&ui_ad_108;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2095,7 +2062,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140789330);
         b.m_pAdapter = (void*)&ui_ad_109;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2111,7 +2078,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140789350);
         b.m_pAdapter = (void*)&ui_ad_110;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2127,7 +2094,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A6B70(&b, (void*)&ui_fn_140789430);
         b.m_pAdapter = (void*)&ui_ad_111;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2143,7 +2110,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2159,7 +2126,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2175,7 +2142,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = "";
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2191,7 +2158,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698290(&b, (void*)&ui_fn_1407894A0);
         b.m_pAdapter = (void*)&ui_ad_115;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2207,7 +2174,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2223,7 +2190,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2239,7 +2206,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698290(&b, (void*)&ui_fn_1407894E0);
         b.m_pAdapter = (void*)&ui_ad_118;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2255,7 +2222,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2271,7 +2238,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698EA0(&b, (void*)&ui_fn_140789520);
         b.m_pAdapter = (void*)&ui_ad_120;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2287,7 +2254,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2303,7 +2270,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2319,7 +2286,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2335,7 +2302,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698290(&b, (void*)&ui_fn_140789570);
         b.m_pAdapter = (void*)&ui_ad_124;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2351,7 +2318,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698290(&b, (void*)&ui_fn_140789580);
         b.m_pAdapter = (void*)&ui_ad_125;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2367,7 +2334,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2383,7 +2350,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2399,7 +2366,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2415,7 +2382,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2431,7 +2398,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2447,7 +2414,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2463,7 +2430,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2479,7 +2446,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2495,7 +2462,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2511,7 +2478,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2527,7 +2494,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2543,7 +2510,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2559,7 +2526,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2575,7 +2542,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698E30(&b, (void*)&ui_fn_140789620);
         b.m_pAdapter = (void*)&ui_ad_139;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2591,7 +2558,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698E30(&b, (void*)&ui_fn_140772840);
         b.m_pAdapter = (void*)&ui_ad_140;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2607,7 +2574,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140317360(&b, (void*)&ui_fn_140772880);
         b.m_pAdapter = (void*)&ui_ad_141;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2623,7 +2590,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698E30(&b, (void*)&ui_fn_140772950);
         b.m_pAdapter = (void*)&ui_ad_142;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2639,7 +2606,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140317360(&b, (void*)&ui_fn_140772990);
         b.m_pAdapter = (void*)&ui_ad_143;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2655,7 +2622,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2671,7 +2638,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698220(&b, (void*)&ui_fn_140772B00);
         b.m_pAdapter = (void*)&ui_ad_145;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2683,7 +2650,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_GetEntitlementPricesAsStr";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_146;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -2695,7 +2662,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_GetEntitlementPricesAsInt";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_147;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -2707,7 +2674,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_GetEntitlementOriginalPricesAsStr";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_148;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -2719,7 +2686,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pAdapter = (void*)&ui_ad_149;
         b.m_b28 = 0;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -2735,7 +2702,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698290(&b, (void*)&ui_fn_140789DE0);
         b.m_pAdapter = (void*)&ui_ad_150;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2751,7 +2718,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2767,7 +2734,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2783,7 +2750,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2799,7 +2766,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2815,7 +2782,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2831,7 +2798,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2847,11 +2814,11 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140699E40(&b, (void*)&ui_fn_1407896C0);
         b.m_pAdapter = (void*)&ui_ad_157;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
-    ui_reg_const_1410572A0(vm, "MATCHVISIBILITY_PRIVATE", 2);
-    ui_reg_const_1410572A0(vm, "MATCHVISIBILITY_LOCKED", 1);
-    ui_reg_const_1410572A0(vm, "MATCHVISIBILITY_COUNT", 3);
+    CSquirrelVM_RegisterConstant(vm, "MATCHVISIBILITY_PRIVATE", 2);
+    CSquirrelVM_RegisterConstant(vm, "MATCHVISIBILITY_LOCKED", 1);
+    CSquirrelVM_RegisterConstant(vm, "MATCHVISIBILITY_COUNT", 3);
     {
         static ScriptFuncBinding b;
         b.m_pszDescription = "";
@@ -2866,7 +2833,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2882,7 +2849,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698DC0(&b, (void*)&ui_fn_140789700);
         b.m_pAdapter = (void*)&ui_ad_162;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2898,7 +2865,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A7330(&b, (void*)&ui_fn_140787260);
         b.m_pAdapter = (void*)&ui_ad_163;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2914,7 +2881,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2930,7 +2897,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2946,7 +2913,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2962,7 +2929,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2978,7 +2945,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -2994,7 +2961,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3006,7 +2973,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetLocalClientPlayer";
         b.m_pszFunction = "UIScript_GetLocalClientPlayer";
         b.m_pAdapter = (void*)&ui_ad_170;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -3022,7 +2989,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3038,7 +3005,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3054,7 +3021,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3070,7 +3037,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698DC0(&b, (void*)&ui_fn_140789EB0);
         b.m_pAdapter = (void*)&ui_ad_174;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3086,7 +3053,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1406981B0(&b, (void*)&ui_fn_14078D040);
         b.m_pAdapter = (void*)&ui_ad_175;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3102,7 +3069,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1406981B0(&b, (void*)&ui_fn_14078D120);
         b.m_pAdapter = (void*)&ui_ad_176;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3118,7 +3085,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3134,7 +3101,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3150,7 +3117,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3166,7 +3133,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698E30(&b, (void*)&UIScript_RequestFaction);
         b.m_pAdapter = (void*)&ui_ad_180;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3178,7 +3145,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetFriendInfo";
         b.m_pszFunction = "UIScript_GetFriendInfo";
         b.m_pAdapter = (void*)&ui_ad_181;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -3190,7 +3157,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetFriendInfoAndPresence";
         b.m_pszFunction = "UIScript_GetFriendInfoAndPresence";
         b.m_pAdapter = (void*)&ui_ad_182;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -3202,7 +3169,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetRemoteMatchInfo";
         b.m_pszFunction = "UIScript_GetRemoteMatchInfo";
         b.m_pAdapter = (void*)&ui_ad_183;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -3218,7 +3185,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_14069C2C0(&b, (void*)&UIScript_Communities_SubscribeToChatroomPartyChannel);
         b.m_pAdapter = (void*)&ui_ad_184;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3234,7 +3201,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3250,7 +3217,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 42;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3266,7 +3233,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3282,7 +3249,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3298,7 +3265,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3314,7 +3281,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3330,7 +3297,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3346,7 +3313,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3362,7 +3329,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3378,7 +3345,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3394,7 +3361,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698220(&b, (void*)&UIScript_AreWeInCommunity);
         b.m_pAdapter = (void*)&ui_ad_195;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3410,7 +3377,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698220(&b, (void*)&UIScript_SetActiveCommunity);
         b.m_pAdapter = (void*)&ui_ad_196;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3426,7 +3393,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698F10(&b, (void*)&UIScript_ReportCommunity);
         b.m_pAdapter = (void*)&ui_ad_197;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3442,7 +3409,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698F10(&b, (void*)&UIScript_ReportInboxMessage);
         b.m_pAdapter = (void*)&ui_ad_198;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3458,7 +3425,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698290(&b, (void*)&UIScript_JoinCommunity);
         b.m_pAdapter = (void*)&ui_ad_199;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3474,7 +3441,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698290(&b, (void*)&UIScript_LeaveCommunity);
         b.m_pAdapter = (void*)&ui_ad_200;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3490,7 +3457,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3506,7 +3473,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 34;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3518,7 +3485,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetOpenInvite";
         b.m_pszFunction = "UIScript_GetOpenInvite";
         b.m_pAdapter = (void*)&ui_ad_203;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -3530,7 +3497,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetParty";
         b.m_pszFunction = "UIClientScript_GetParty";
         b.m_pAdapter = (void*)&ui_ad_204;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -3546,7 +3513,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A75C0(&b, (void*)&ui_fn_14078DEA0);
         b.m_pAdapter = (void*)&ui_ad_205;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3562,20 +3529,20 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
-    ui_reg_const_1410572A0(vm, "INVITE_OK", 0);
-    ui_reg_const_1410572A0(vm, "INVITE_ORIGIN_NOT_INITIALIZED", 1001);
-    ui_reg_const_1410572A0(vm, "INVITE_ORIGIN_IN_ERROR", 1002);
-    ui_reg_const_1410572A0(vm, "INVITE_ORIGIN_NOT_ENABLED", 1003);
-    ui_reg_const_1410572A0(vm, "INVITE_ORIGIN_NOT_READY", 1004);
-    ui_reg_const_1410572A0(vm, "INVITE_NOT_LOCAL_CLIENT_ACTIVE", 1005);
-    ui_reg_const_1410572A0(vm, "INVITE_NOT_MULTIPLAYER", 1006);
-    ui_reg_const_1410572A0(vm, "INVITE_NO_SESSION_ID", 1007);
-    ui_reg_const_1410572A0(vm, "INVITE_ORIGIN_FLAG_NOT_INVITABLE", 1008);
-    ui_reg_const_1410572A0(vm, "INVITE_CHAT_ROOM_NOT_MEMBER", 1009);
-    ui_reg_const_1410572A0(vm, "INVITE_CHAT_ROOM_FULL", 1010);
-    ui_reg_const_1410572A0(vm, "INVITE_PS4_NOT_LOGGED_IN", 1011);
+    CSquirrelVM_RegisterConstant(vm, "INVITE_OK", 0);
+    CSquirrelVM_RegisterConstant(vm, "INVITE_ORIGIN_NOT_INITIALIZED", 1001);
+    CSquirrelVM_RegisterConstant(vm, "INVITE_ORIGIN_IN_ERROR", 1002);
+    CSquirrelVM_RegisterConstant(vm, "INVITE_ORIGIN_NOT_ENABLED", 1003);
+    CSquirrelVM_RegisterConstant(vm, "INVITE_ORIGIN_NOT_READY", 1004);
+    CSquirrelVM_RegisterConstant(vm, "INVITE_NOT_LOCAL_CLIENT_ACTIVE", 1005);
+    CSquirrelVM_RegisterConstant(vm, "INVITE_NOT_MULTIPLAYER", 1006);
+    CSquirrelVM_RegisterConstant(vm, "INVITE_NO_SESSION_ID", 1007);
+    CSquirrelVM_RegisterConstant(vm, "INVITE_ORIGIN_FLAG_NOT_INVITABLE", 1008);
+    CSquirrelVM_RegisterConstant(vm, "INVITE_CHAT_ROOM_NOT_MEMBER", 1009);
+    CSquirrelVM_RegisterConstant(vm, "INVITE_CHAT_ROOM_FULL", 1010);
+    CSquirrelVM_RegisterConstant(vm, "INVITE_PS4_NOT_LOGGED_IN", 1011);
     {
         static ScriptFuncBinding b;
         b.m_pszDescription = "Performs HTTP request for main menu promos";
@@ -3590,7 +3557,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3602,7 +3569,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetMainMenuPromos";
         b.m_pszFunction = "UIScript_GetMainMenuPromos";
         b.m_pAdapter = (void*)&ui_ad_220;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -3618,7 +3585,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3634,7 +3601,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3650,7 +3617,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3666,7 +3633,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetMessageIdByIndex);
         b.m_pAdapter = (void*)&ui_ad_224;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3682,7 +3649,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetNextMessageId);
         b.m_pAdapter = (void*)&ui_ad_225;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3698,7 +3665,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetPrevMessageId);
         b.m_pAdapter = (void*)&ui_ad_226;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3710,7 +3677,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "UIScript_GetMessageById";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_227;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -3726,7 +3693,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698290(&b, (void*)&ui_fn_1407915B0);
         b.m_pAdapter = (void*)&ui_ad_228;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3742,7 +3709,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698290(&b, (void*)&ui_fn_1407915D0);
         b.m_pAdapter = (void*)&ui_ad_229;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3758,7 +3725,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698290(&b, (void*)&UIScript_Inbox_MarkMessageRead);
         b.m_pAdapter = (void*)&ui_ad_230;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3774,7 +3741,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3790,7 +3757,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3806,7 +3773,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3822,7 +3789,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetNextNoteId);
         b.m_pAdapter = (void*)&ui_ad_234;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3838,7 +3805,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetPrevNoteId);
         b.m_pAdapter = (void*)&ui_ad_235;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3854,7 +3821,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetNoteIdByIndex);
         b.m_pAdapter = (void*)&ui_ad_236;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3866,7 +3833,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "UIScript_GetNoteById";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_237;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -3882,7 +3849,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698290(&b, (void*)&UIScript_Inbox_MarkNoteRead);
         b.m_pAdapter = (void*)&ui_ad_238;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3898,7 +3865,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3914,7 +3881,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3930,7 +3897,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3946,7 +3913,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetNextEventId);
         b.m_pAdapter = (void*)&ui_ad_242;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3962,7 +3929,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetPrevEventId);
         b.m_pAdapter = (void*)&ui_ad_243;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3978,7 +3945,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698D50(&b, (void*)&UIScript_Inbox_GetEventIdByIndex);
         b.m_pAdapter = (void*)&ui_ad_244;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -3990,7 +3957,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "UIScript_GetEventById";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_245;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4006,7 +3973,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698290(&b, (void*)&UIScript_Inbox_MarkEventRead);
         b.m_pAdapter = (void*)&ui_ad_246;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4018,7 +3985,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetCommunitySettings";
         b.m_pszFunction = "UIScript_GetCommunitySettings";
         b.m_pAdapter = (void*)&ui_ad_247;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4030,7 +3997,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "SaveCommunitySettings";
         b.m_pszFunction = "UIScript_SaveCommunitySettings";
         b.m_pAdapter = (void*)&ui_ad_248;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4042,7 +4009,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "UpdateBrowseFilters";
         b.m_pszFunction = "UIScript_UpdateBrowseFilters";
         b.m_pAdapter = (void*)&ui_ad_249;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4058,7 +4025,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4074,7 +4041,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 5;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4090,7 +4057,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4106,7 +4073,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698FB0(&b, (void*)&UIScript_BroadcastCommunityMessage);
         b.m_pAdapter = (void*)&ui_ad_253;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4118,12 +4085,12 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetBackendError";
         b.m_pszFunction = "UIScript_GetBackendError";
         b.m_pAdapter = (void*)&ui_ad_254;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
-    ui_reg_const_1410572A0(vm, "MATCHBANREASON_NONE", 0);
-    ui_reg_const_1410572A0(vm, "MATCHBANREASON_AFK", 1);
-    ui_reg_const_1410572A0(vm, "MATCHBANREASON_ABANDONED", 2);
-    ui_reg_const_1410572A0(vm, "MATCHBANREASON_OTHER", 3);
+    CSquirrelVM_RegisterConstant(vm, "MATCHBANREASON_NONE", 0);
+    CSquirrelVM_RegisterConstant(vm, "MATCHBANREASON_AFK", 1);
+    CSquirrelVM_RegisterConstant(vm, "MATCHBANREASON_ABANDONED", 2);
+    CSquirrelVM_RegisterConstant(vm, "MATCHBANREASON_OTHER", 3);
     {
         static ScriptFuncBinding b;
         b.m_pszDescription = "returns true if the chatroom is currently muted";
@@ -4138,7 +4105,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4154,7 +4121,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_14069C2C0(&b, (void*)&ui_fn_14078D260);
         b.m_pAdapter = (void*)&ui_ad_260;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4166,7 +4133,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetUserInfo";
         b.m_pszFunction = "UIClientScript_GetCommunityUserInfo";
         b.m_pAdapter = (void*)&ui_ad_261;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4178,7 +4145,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "UIClientScript_GetCommunityUserInfoForRankedPeriod";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_262;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4190,7 +4157,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "UIClientScript_GetMyUserInfo";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_263;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4202,7 +4169,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "RuiCreateNested";
         b.m_pszFunction = "Script_Rui_CreateNested";
         b.m_pAdapter = (void*)&ui_ad_264;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4214,7 +4181,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_Rui_DestroyNested";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_265;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4226,7 +4193,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_Rui_DestroyNestedIfAlive";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_266;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4238,7 +4205,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "RuiSetString";
         b.m_pszFunction = "Script_Rui_SetString";
         b.m_pAdapter = (void*)&ui_ad_267;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4250,7 +4217,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_Rui_SetAsset";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_268;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4262,7 +4229,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_Rui_SetImage";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_269;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4274,7 +4241,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "RuiSetBool";
         b.m_pszFunction = "Script_Rui_SetBool";
         b.m_pAdapter = (void*)&ui_ad_270;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4286,7 +4253,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "RuiSetInt";
         b.m_pszFunction = "Script_Rui_SetInt";
         b.m_pAdapter = (void*)&ui_ad_271;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4298,7 +4265,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_Rui_SetFloat";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_272;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4310,7 +4277,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_Rui_SetFloat2";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_273;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4322,7 +4289,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_Rui_SetFloat3";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_274;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4334,7 +4301,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_Rui_SetGameTime";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_275;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4346,7 +4313,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "RuiSetColorAlpha";
         b.m_pszFunction = "Script_Rui_SetColorAlpha";
         b.m_pAdapter = (void*)&ui_ad_276;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4362,7 +4329,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140317360(&b, (void*)&ui_fn_140722950);
         b.m_pAdapter = (void*)&ui_ad_277;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4374,7 +4341,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "RuiCreateEmbedded";
         b.m_pszFunction = "Script_Rui_CreateEmbeddedRui";
         b.m_pAdapter = (void*)&ui_ad_278;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4386,7 +4353,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "RuiGetEmbeddedHandle";
         b.m_pszFunction = "Script_Rui_GetEmbeddedRuiHandle";
         b.m_pAdapter = (void*)&ui_ad_279;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4398,7 +4365,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "RuiSetEmbeddedRuiBool";
         b.m_pszFunction = "Script_Rui_SetEmbeddedRuiBool";
         b.m_pAdapter = (void*)&ui_ad_280;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4410,7 +4377,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "RuiSetEmbeddedRuiInt";
         b.m_pszFunction = "Script_Rui_SetEmbeddedRuiInt";
         b.m_pAdapter = (void*)&ui_ad_281;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4422,7 +4389,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "RuiSetEmbeddedRuiFloat";
         b.m_pszFunction = "Script_Rui_SetEmbeddedRuiFloat";
         b.m_pAdapter = (void*)&ui_ad_282;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4434,7 +4401,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_Rui_SetEmbeddedRuiFloat2";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_283;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4446,7 +4413,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_Rui_SetEmbeddedRuiFloat3";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_284;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4458,7 +4425,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "RuiSetEmbeddedRuiColorAlpha";
         b.m_pszFunction = "Script_Rui_SetEmbeddedRuiColorAlpha";
         b.m_pAdapter = (void*)&ui_ad_285;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4470,7 +4437,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "RuiSetEmbeddedRuiString";
         b.m_pszFunction = "Script_Rui_SetEmbeddedRuiString";
         b.m_pAdapter = (void*)&ui_ad_286;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4482,7 +4449,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "RuiSetEmbeddedRuiSize";
         b.m_pszFunction = "Script_Rui_SetEmbeddedRuiSize";
         b.m_pAdapter = (void*)&ui_ad_287;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4498,7 +4465,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4514,7 +4481,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4526,7 +4493,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_SrgbToLinear";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_290;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4538,7 +4505,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "GetAssetFromString";
         b.m_pszFunction = "Script_AssetDownloads_GetAssetFromString";
         b.m_pAdapter = (void*)&ui_ad_291;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4554,7 +4521,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4566,7 +4533,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_GetCursorPosition";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_293;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4578,7 +4545,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_SetGameCursorPosition";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_294;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4594,7 +4561,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4606,7 +4573,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszScriptName = "SetTooltipRui";
         b.m_pszFunction = "Script_GameCursor_SetTooltipRui";
         b.m_pAdapter = (void*)&ui_ad_296;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4622,7 +4589,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4638,7 +4605,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4650,7 +4617,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_GameCursor_GetTooltipRui";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_299;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4662,7 +4629,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszFunction = "Script_GameCursor_GetCursorRui";
         b.m_nFlags = 0;
         b.m_pAdapter = (void*)&ui_ad_300;
-        ui_reg_func_141056040(vm, &b, true);
+        CSquirrelVM_RegisterFunction(vm, &b, true);
     }
     {
         static ScriptFuncBinding b;
@@ -4678,7 +4645,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4694,7 +4661,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4710,7 +4677,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698EA0(&b, (void*)&Script_SetMenuNavigationDisabled);
         b.m_pAdapter = (void*)&ui_ad_303;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4726,7 +4693,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = "void";
         b.m_pszArgTypes = "";
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4742,7 +4709,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = "void";
         b.m_pszArgTypes = "";
         b.m_nFlags = 0;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4758,7 +4725,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pAdapter = (void*)&ui_ad_306;
         b.m_nFlags = 0;
         b.m_nReturnType = 6;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4774,7 +4741,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_140698E30(&b, (void*)&ui_fn_140791780);
         b.m_pAdapter = (void*)&ui_ad_307;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     {
         static ScriptFuncBinding b;
@@ -4790,7 +4757,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_nFlags = 0;
         ui_bind_1407A7E40(&b, (void*)&ui_fn_1407918B0);
         b.m_pAdapter = (void*)&ui_ad_308;
-        ui_reg_func_141056040(vm, &b, false);
+        CSquirrelVM_RegisterFunction(vm, &b, false);
     }
     ui_reg_tail_14088B690(vm, true);
 }

@@ -1,6 +1,7 @@
 """Integration checks for the matching and promotion tools. Run with Python from the repository root."""
 
 import difflib
+import io
 import subprocess
 import sys
 import tempfile
@@ -9,6 +10,7 @@ from types import SimpleNamespace
 from pathlib import Path
 from unittest.mock import patch
 
+import check_data_refs
 import verify_match as vm
 from auto_perm import store_orders
 from audit_relocs import _literal_bytes
@@ -241,6 +243,44 @@ class MatchingTools(unittest.TestCase):
                     (block, header, footer[:12] + bytes(4) + footer[16:])]:
             with self.assertRaises(ValueError):
                 read(*bad)
+
+    def test_allocator_signatures(self):
+        resolve = check_data_refs.allocator_target
+        for suffix in ("@@3PEAUIMemAlloc@@EA", "@ServerFactory@@3PEAUAllocator@1@EA"):
+            self.assertEqual(resolve("?g_pMemAlloc" + suffix), 0x14D40B538)
+        self.assertEqual(resolve("?CreateGlobalMemAlloc@@YAPEAUIMemAlloc@@XZ"), 0x140462930)
+        self.assertEqual(resolve("?SizedDelete@@YAXPEAX_K@Z"), 0x14117FCF0)
+        self.assertIsNone(resolve("?g_pMemAlloc@@YAPEAUIMemAlloc@@XZ"))
+        self.assertIsNone(resolve("?SizedDelete@@YAXPEAX@Z"))
+
+    def test_unit_conflict_stops_checkpoint_without_json_report(self):
+        root = self.path.parent
+        source = root / "src" / "sample.cpp"
+        source.parent.mkdir()
+        source.touch()
+        obj = root / "obj" / "sample.obj"
+        obj.parent.mkdir()
+        obj.touch()
+        image = SimpleNamespace(OPTIONAL_HEADER=SimpleNamespace(ImageBase=0x140000000),
+                                parse_data_directories=lambda **kw: None,
+                                get_data=lambda offset, size: bytes(size))
+        config = dict(binary_path="sample.exe", paths=dict(src_dir="src", build_dir="."))
+        directives = [dict(va="0x140001000", symbol="a"), dict(va="0x140001010", symbol="b")]
+        reloc = dict(target="state", const_bytes=None, offset=0, type=4)
+        bodies = {name: dict(bytes=bytes(4), relocs=[reloc]) for name in ("a", "b")}
+        args = ["check_data_refs", "--all-coff", "--resolved-only", "--report", str(root / "log")]
+        with (patch.object(vm, "ROOT", root), patch.object(vm, "load_config", return_value=config),
+              patch.object(vm, "collect_live_src_symbols", return_value={}),
+              patch.object(vm, "parse_directives", return_value=([], [], False, directives)),
+              patch.object(vm, "parse_coff_obj", return_value=bodies),
+              patch.object(check_data_refs.pefile, "PE", return_value=image),
+              patch.object(sys, "argv", args), patch.object(sys, "stdout", new_callable=io.StringIO) as out):
+            with self.assertRaises(SystemExit) as error:
+                check_data_refs.main()
+            self.assertEqual(error.exception.code, 1)
+            self.assertIn("conflicting bases for state", out.getvalue())
+            bodies["b"]["bytes"] = (16).to_bytes(4, "little")
+            check_data_refs.main()
 
     def test_inconsistent_unresolved_offsets(self):
         bases = {}

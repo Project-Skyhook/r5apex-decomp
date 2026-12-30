@@ -1184,8 +1184,7 @@ static FORCEINLINE int Encode(u32 c, char* text)
 }
 }
 
-// @decomp va=0x1405433b0 symbol=MeasureCharacter_1405433B0 status=cleaned name=CMatSystemSurface__GetCharABCwide subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void MeasureCharacter_1405433B0(void* self, int index, int c, int* a, int* b, int* right)
+static FORCEINLINE void MeasureCharacter(void* self, int index, int c, int* a, int* b, int* right)
 {
     void* command = g_CommandLine_141F07600;
     if (!g_Ready_167208B0D)
@@ -1217,6 +1216,39 @@ extern "C" DECOMP_NOINLINE void MeasureCharacter_1405433B0(void* self, int index
         *a = 0;
         *b = int(MathFunction_1412009E0(float(width)));
         *right = 0;
+    }
+}
+
+// @decomp va=0x1405433b0 symbol=MeasureCharacter_1405433B0 status=cleaned name=CMatSystemSurface__GetCharABCwide subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void MeasureCharacter_1405433B0(void* self, int index, int c, int* a, int* b, int* right)
+{
+    MeasureCharacter(self, index, c, a, b, right);
+}
+
+// @decomp va=0x140547be0 symbol=SearchForWordBreak_140547BE0 status=cleaned name=CMatSystemSurface::SearchForWordBreak subsys=physics
+extern "C" DECOMP_NOINLINE void SearchForWordBreak_140547BE0(void* surface, int font, const char* text,
+                                                             int& __restrict chars, int& __restrict pixels)
+{
+    chars = 0;
+    pixels = 0;
+    for (;;)
+    {
+        char ch = text[chars];
+        int a, b, c;
+        MeasureCharacter(surface, font, ch, &a, &b, &c);
+        if (ch < 33)
+        {
+            if (ch == 32 && chars == 0)
+            {
+                ++chars;
+                pixels += b + c;
+            }
+            break;
+        }
+        if (chars)
+            pixels += a;
+        pixels += b + c;
+        ++chars;
     }
 }
 } // namespace src_m9

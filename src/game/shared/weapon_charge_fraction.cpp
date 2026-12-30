@@ -45,14 +45,11 @@ static DECOMP_NOINLINE bool Weapon_IsInGraceWindow_Sv_140feab90(ServerWeapon* se
 {
     float start = self->startTime;
     bool active = (start > self->previousTime) && (start != 0.0f);
-    if (!self->grace)
+    if (self->grace)
     {
-        return false;
-    }
-    float win = self->window;
-    if (win > (globals_14D4EC368->curtime - start) || win <= 0.0f)
-    {
-        return active;
+        float win = self->window;
+        if ((globals_14D4EC368->curtime - start < win || !(win > 0.0f)) && active)
+            return true;
     }
     return false;
 }
@@ -71,14 +68,11 @@ static DECOMP_NOINLINE bool Weapon_IsInGraceWindow_Cl_140a25f50(ClientWeapon* se
 {
     float start = self->startTime;
     bool active = (start > self->previousTime) && (start != 0.0f);
-    if (!self->grace)
+    if (self->grace)
     {
-        return false;
-    }
-    float win = self->window;
-    if (win > (globals_14171F448->curtime - start) || win <= 0.0f)
-    {
-        return active;
+        float win = self->window;
+        if ((globals_14171F448->curtime - start < win || !(win > 0.0f)) && active)
+            return true;
     }
     return false;
 }
@@ -171,4 +165,24 @@ extern "C" DECOMP_NOINLINE void Weapon_SetChargeFraction_Client_140A50B00(Client
         self->startTime = globals_14171F448->curtime - win * fraction;
     else
         self->charge = fraction;
+}
+
+extern "C" bool EndAction_140A4C4F0(ClientWeapon*, bool, bool);
+
+// @decomp va=0x140a4c410 size=54 status=cleaned subsys=weapons_and_combat symbol=Weapon_ResetCharge_Client_140A4C410
+extern "C" DECOMP_NOINLINE bool Weapon_ResetCharge_Client_140A4C410(ClientWeapon* self)
+{
+    if (!IsCharging(self))
+        return false;
+    return EndAction_140A4C4F0(self, false, false);
+}
+
+extern "C" bool EndAction_14100F060(ServerWeapon*, bool, bool);
+
+// @decomp va=0x14100f020 size=54 status=cleaned subsys=weapons_and_combat symbol=Weapon_ResetCharge_Server_14100F020
+extern "C" DECOMP_NOINLINE bool Weapon_ResetCharge_Server_14100F020(ServerWeapon* self)
+{
+    if (!IsCharging(self))
+        return false;
+    return EndAction_14100F060(self, false, false);
 }

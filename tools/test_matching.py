@@ -23,7 +23,7 @@ from find_emitted_matches import candidates
 from find_src_clones import instruction_bag
 from find_shared_blocks import coverage, shape
 from phase2_checkpoint import check_new_references
-from phase2_metrics import hint_usage
+from phase2_metrics import hint_usage, source_delta
 from registration_arrays import RegistrationArray, load_arrays
 from static_guards import RUNTIME_TARGETS, guard_targets, load_guards
 from script_cleanup import BindingAudit, REGISTRATIONS, relocate_cleanup
@@ -123,6 +123,46 @@ class MatchingTools(unittest.TestCase):
             for addend in (-1, 0, 2 * stride):
                 with self.subTest(addend=addend), self.assertRaises(ValueError):
                     props.validate(start, code, "Init", dict(body, bytes=struct.pack("<ii", 0, addend)))
+
+    def test_dependent_leaf_operands(self):
+        examples = [
+            ("command", 20, "83790400 488d1501000000 7e07 488b9110040000 8b01 83f8ff c3",
+             (2, 12, 16, 21)),
+            ("float_update", 11, "f30f1081f40f0000 4c8bc1 0f2ec1 7a02 7409 f3410f1188f40f0000 498bc8 e900000000",
+             (4, 10, 13, 17, 23)),
+        ]
+        for kind, split, assembly, offsets in examples:
+            raw = bytearray.fromhex("b8 e8") + struct.pack("<i", 16 + split - 6) + bytearray(10)
+            raw.extend(bytes.fromhex(assembly))
+            pe = SimpleNamespace(get_data=lambda off, size: raw[off:off + size])
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "sites.tsv"
+                path.write_text(f"1000 1001 1010 {0x1010+split:x} {0x1000+len(raw):x} {kind}\n",
+                                encoding="ascii")
+                self.assertEqual(confirmed_operand_sites(pe, 0x1000, path), {1})
+                for off in offsets:
+                    raw[16 + off] ^= 1
+                    with self.subTest(kind=kind, off=off), self.assertRaises(ValueError):
+                        confirmed_operand_sites(pe, 0x1000, path)
+                    raw[16 + off] ^= 1
+
+    def test_source_delta_preserves_verified_suffix(self):
+        meta = {"image_base": "0x140000000"}
+        start = 0x7001d0
+        previous = [start + 20, 105, 6, 2, "", "src/key.cpp"]
+        old = dict(meta=meta, functions=[[start, 20, 6, 0], previous])
+        full = [start, 125, 6, 2, "", "src/key.cpp"]
+        with patch("subprocess.check_output", return_value=b"// @decomp va=0x1407001e4"):
+            new = dict(meta=meta, functions=[full, [0x740000, 31, 6, 2, "", "src/new.cpp"]])
+            self.assertEqual(source_delta("HEAD", old, new),
+                             ({"0x140740000"}, 51, 0, {"0x1407001d0"}))
+            for index, invalid in ((0, start + 1), (1, 124), (1, 126), (2, 1), (3, 0), (5, "src/new.cpp")):
+                changed = full.copy()
+                changed[index] = invalid
+                with self.subTest(index=index, invalid=invalid), self.assertRaises(ValueError):
+                    source_delta("HEAD", old, dict(meta=meta, functions=[changed]))
+            with self.assertRaises(ValueError):
+                source_delta("HEAD", old, dict(meta=meta, functions=[full, [start+20, 104, 6, 2]]))
 
     def test_operand_inside_loop(self):
         # A MOV immediate resembles a call to the second arm of a loop.

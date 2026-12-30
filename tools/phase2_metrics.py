@@ -19,21 +19,58 @@ def progress(ref):
     return json.loads(subprocess.check_output(["git", "show", ref + ":dashboard/data/progress.json"]))
 
 
+def matched_prefixes(old, new, evidence):
+    """Account only for new prefix bytes when a verified suffix moves to its true entry."""
+    before = {r[0]: r for r in old["functions"]}
+    after = {r[0]: r for r in new["functions"]}
+    base = int(new["meta"]["image_base"], 16)
+    if base != int(old["meta"]["image_base"], 16):
+        raise ValueError("Inconsistent image bases")
+    result = {}
+    for line in evidence:
+        fields = line.split()
+        if not fields or fields[0].startswith("#") or fields[5:] != ["command"]:
+            continue
+        start, mid, end = (int(value, 16) - base for value in fields[2:5])
+        if mid not in before or before[mid][3] not in (1, 2) or mid in after:
+            continue
+        prefix = before.get(start)
+        prior = before[mid]
+        whole = after.get(start)
+        if (not start < mid < end or not prefix or prefix[3] != 0 or not whole
+                or prefix[1] != mid - start or prior[1] != end - mid or whole[1] != end - start
+                or prefix[2] != prior[2] or whole[2:4] != prior[2:4]
+                or len(prior) < 6 or len(whole) < 6 or not prior[5] or whole[5] != prior[5]
+                or start in result):
+            raise ValueError(f"Invalid matched suffix at {base + mid:#x}")
+        result[start] = mid
+    return result
+
+
 def source_delta(baseline, old, new):
     """Separate new implementations from old source newly covered by the catalog."""
     base = int(new["meta"]["image_base"], 16)
     previous = {r[0]: r[1] for r in old["functions"] if r[3] in (1, 2)}
     current = {r[0]: r[1] for r in new["functions"] if r[3] in (1, 2)}
-    if not previous.items() <= current.items():
+    evidence = (vm.ROOT / "config/operand_sites.tsv").read_text(encoding="ascii").splitlines()
+    prefixes = matched_prefixes(old, new, evidence)
+    retained = current.copy()
+    for start, mid in prefixes.items():
+        retained[mid] = current[start] - (mid - start)
+    if not previous.items() <= retained.items():
         raise ValueError("Previously matched game functions changed size or disappeared")
     annotations = subprocess.check_output(
         ["git", "grep", "-h", "-E", r"^[[:space:]]*// @decomp ", baseline, "--", "src/*.cpp"])
     known = {int(v, 16) - base for v in re.findall(rb"\bva=(0x[0-9a-fA-F]+)", annotations)}
     if previous.keys() - known:
         raise ValueError("Baseline dashboard and source annotations disagree")
-    added = current.keys() - known
+    if prefixes.keys() & known:
+        raise ValueError("Previously annotated prefix cannot be credited twice")
+    added = current.keys() - known - prefixes.keys()
     recovered = (current.keys() - previous.keys()) & known
-    return {hex(base + x) for x in added}, sum(current[x] for x in added), len(recovered)
+    gain = sum(current[x] for x in added) + sum(mid - start for start, mid in prefixes.items())
+    return ({hex(base + x) for x in added}, gain, len(recovered),
+            {hex(base + start) for start in prefixes})
 
 
 def measure_sources(ref, files, syms):
@@ -98,21 +135,23 @@ def main():
     baseline, head = revision(args.baseline), revision("HEAD")
     old, new = progress(baseline), progress(head)
     catalog_delta = new["summary"]["game_bytes"] - old["summary"]["game_bytes"]
-    added, gain, recovered = source_delta(baseline, old, new)
+    added, gain, recovered, expanded = source_delta(baseline, old, new)
     results = json.loads(Path("build/match_results.json").read_text())["functions"]
-    files = {v["source_file"] for k, v in results.items() if k.lower() in added}
+    touched = added | expanded
+    files = {v["source_file"] for k, v in results.items() if k.lower() in touched}
     symbols = {v["symbol"] for v in results.values()}
     with sqlite3.connect(INDEX) as db:
         deferred = {v for v, in db.execute("SELECT DISTINCT va FROM events WHERE won=0")}
         reported = collections.Counter()
         wins = set()
         for va, won, payload in db.execute("SELECT va,won,payload FROM events"):
-            if va in added:
+            if va in touched:
                 reported[va] += json.loads(payload).get("attempts") or 0
                 if won:
                     wins.add(va)
     solved = deferred & added
     record = dict(head=head, baseline=baseline, elapsed=args.elapsed, tokens=args.tokens,
+                  expanded_functions=sorted(expanded),
                   verified_bytes=gain, verified_functions=len(added), newly_catalogued_matches=recovered, catalog_bytes_delta=catalog_delta,
                   bytes_per_hour=round(gain * 3600 / args.elapsed, 1),
                   functions_per_hour=round(len(added) * 3600 / args.elapsed, 1),

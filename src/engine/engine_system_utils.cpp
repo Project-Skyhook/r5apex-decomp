@@ -1,6 +1,7 @@
 // Source Engine: EngineVGui, MDLCache, ModelInfo, EngineClient, Avi/Bik, MemAlloc, and System Utilities
 
 #include "tier0/platform.h"
+#include "button_code_remap.h"
 #include <string.h>
 #include <math.h>
 #include <intrin.h>
@@ -1226,13 +1227,7 @@ extern "C" u64 Mem_NormalizeFlags(IFlagQuerySys* self)
 // @decomp va=0x1402298b0 symbol=ButtonCode_RemapJoystick status=cleaned name=ButtonCode_RemapJoystick subsys=engine_core
 extern "C" int ButtonCode_RemapJoystick(int code)
 {
-    if (code >= 0x73 && code <= 0xF2)
-        return ((code - 0x73) % 32) + 0x73;
-    if (code >= 0xF3 && code <= 0x102)
-        return ((code - 0xF3) % 4) + 0xF3;
-    if (code >= 0x103 && code <= 0x132)
-        return ((code - 0x103) % 12) + 0x103;
-    return code;
+    return ButtonCode::RemapJoystick(code);
 }
 
 // @decomp va=0x140299eb0 symbol=Watchdog_ThreadLoop status=cleaned name=Watchdog_ThreadLoop subsys=engine_core

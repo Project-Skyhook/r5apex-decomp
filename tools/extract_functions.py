@@ -341,7 +341,7 @@ def confirmed_operand_sites(pe, image_base, path):
             continue
         fields = line.split()
         source, site, start, interior, end = (int(v, 16) for v in fields[:5])
-        if fields[5:] not in ([], ["fallthrough"], ["condition"], ["loop"]):
+        if fields[5:] not in ([], ["fallthrough"], ["condition"], ["loop"], ["float_update"], ["command"]):
             raise ValueError(f"Invalid operand evidence {line}")
         raw = pe.get_data(site - image_base, 5)
         if raw != b"\xe8" + struct.pack("<i", interior - site - 5):
@@ -349,6 +349,29 @@ def confirmed_operand_sites(pe, image_base, path):
         for first, pos, stop in ((source, site, site + 15), (start, interior, end)):
             data = pe.get_data(first - image_base, stop - first)
             ins = list(decoder.disasm_lite(data, first))
+            if pos == interior and fields[5:] == ["command"]:
+                # The key-up handler selects a command name in RDX before
+                # reading the key code. Both paths join at the same load.
+                if (len(ins) > 5 and ins[0][2:] == ("cmp", "dword ptr [rcx + 4], 0")
+                        and ins[1][2] == "lea" and ins[1][3].startswith("rdx, [rip ")
+                        and ins[2][2:] == ("jle", hex(pos))
+                        and ins[3][2:] == ("mov", "rdx, qword ptr [rcx + 0x410]")
+                        and ins[4] == (pos, 2, "mov", "eax, dword ptr [rcx]")
+                        and ins[5][2:] == ("cmp", "eax, -1")):
+                    continue
+                raise ValueError(f"Expected command argument selection at {pos:#x}")
+            if pos == interior and fields[5:] == ["float_update"]:
+                # The comparison consumes the float loaded at entry. The update
+                # writes the same field through the saved object pointer.
+                if (len(ins) >= 8 and ins[2][:3] == (pos, 3, "ucomiss")
+                        and ins[2][3] == "xmm0, xmm1"
+                        and ins[0][2:] == ("movss", "xmm0, dword ptr [rcx + 0xff4]")
+                        and ins[1][2:] == ("mov", "r8, rcx")
+                        and ins[3][2] == "jp" and ins[4][2:] == ("je", hex(ins[-2][0]))
+                        and ins[-3][2:] == ("movss", "dword ptr [r8 + 0xff4], xmm1")
+                        and ins[-2][2:] == ("mov", "rcx, r8") and ins[-1][2] == "jmp"):
+                    continue
+                raise ValueError(f"Expected dependent float comparison at {pos:#x}")
             if pos == interior and fields[5:] == ["loop"]:
                 # The apparent entry is a branch destination within a single loop.
                 offsets = {ip for ip, _, _, _ in ins}

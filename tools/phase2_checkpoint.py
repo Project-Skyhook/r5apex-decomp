@@ -85,8 +85,10 @@ def main():
             {int(k, 16) for k, v in results["functions"].items() if v["exact"]} != set(owners)):
         raise ValueError("Coverage of the full verification and relocation audit differs")
     after = json.loads(Path(PROGRESS).read_text())
-    added, size, recovered = source_delta(head, before, after)
-    check_new_references(added, owners)
+    added, size, recovered, expanded = source_delta(head, before, after)
+    check_new_references(added | expanded, owners)
+    if expanded:
+        print(f"Reverified extended functions: {sorted(expanded)}")
     count = len(added)
     print(f"Already implemented functions newly catalogued: {recovered}")
     print(f"Added {count} game functions and {size:,} bytes, {len(owners):,} unique addresses")

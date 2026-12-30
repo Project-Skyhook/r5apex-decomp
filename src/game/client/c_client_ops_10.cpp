@@ -1507,9 +1507,12 @@ DECOMP_NOINLINE void ClientEnt_QueryLinkedBounds_140648C60(LinkedEnt* self, void
     }
 }
 
-// @decomp va=0x1407001e4 symbol=IN_KeyUp_1407001E4 status=cleaned name=sub_1407001e4 subsys=client_entities
-DECOMP_NOINLINE void IN_KeyUp_1407001E4(const CCommand* args, const char* cmd)
+// @decomp va=0x1407001d0 symbol=IN_KeyUp_1407001D0 status=cleaned name=sub_1407001d0 subsys=client_entities
+DECOMP_NOINLINE void IN_KeyUp_1407001D0(const CCommand* args)
 {
+    const char* cmd = "";
+    if (args->argc > 0)
+        cmd = args->argv0;
     s32 k = args->keyCode;
     if (k == -1)
     {

@@ -320,13 +320,14 @@ def confirmed_leaf_entries(pe, image_base, path):
                 valid = pe.get_data(rva, 8) == struct.pack("<Q", target)
             elif kind == "jump":
                 valid = pe.get_data(rva, 5) == b"\xe9" + struct.pack("<i", target - site - 5)
-            elif kind == "lea":
+            elif kind in ("lea", "lea_after_ret"):
                 code = pe.get_data(rva, 7)
                 valid = (len(code) == 7 and 0x48 <= code[0] <= 0x4f and code[1] == 0x8d
                          and code[2] & 0xc7 == 5 and site + 7 + struct.unpack_from("<i", code, 3)[0] == target)
             else:
                 raise ValueError(f"Unknown leaf reference kind {kind}")
-            if not valid or target & 15 or pe.get_data(target - image_base - 1, 1) != b"\xcc":
+            previous = b"\xc3" if kind == "lea_after_ret" else b"\xcc"
+            if not valid or target & 15 or pe.get_data(target - image_base - 1, 1) != previous:
                 raise ValueError(f"Invalid leaf evidence {line.strip()}")
             starts.add(target - image_base)
     return starts

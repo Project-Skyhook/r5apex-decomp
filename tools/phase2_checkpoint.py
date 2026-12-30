@@ -33,6 +33,8 @@ def snapshot():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--export-drafts", action="store_true",
+                    help="Refresh public draft metrics from the local scan after verification")
     ap.add_argument("--publish", action="store_true")
     ap.add_argument("--include", nargs="*", default=[], help="Additional reviewed files to include")
     opts = ap.parse_args()
@@ -71,13 +73,18 @@ def main():
     print(f"Already implemented functions newly catalogued: {recovered}")
     print(f"Added {count} game functions and {size:,} bytes, {len(owners):,} unique addresses")
     run("deferred_work")
+    exports = [PROGRESS]
+    if opts.export_drafts:
+        run("export_draft_data")
+        if "dashboard/data/drafts.json" in changes():
+            exports.append("dashboard/data/drafts.json")
     if not opts.publish:
         return
     if count <= 0 or size <= 0 or snapshot() != state or head != git("rev-parse", "HEAD"):
         raise ValueError("No gain or working tree changed during verification")
-    git("add", "--", *state, PROGRESS)
+    git("add", "--", *state, *exports)
     subprocess.run(["git", "diff", "--cached", "--check"], check=True)
-    if snapshot() != state or set(git("diff", "--cached", "--name-only").splitlines()) != set(state) | {PROGRESS}:
+    if snapshot() != state or set(git("diff", "--cached", "--name-only").splitlines()) != set(state) | set(exports):
         raise ValueError("Staged files changed during verification")
     print(git("commit", "-m", f"Match {count} more game functions covering {size:,} bytes"))
     subprocess.run(["git", "push", "origin", "main"], check=True)

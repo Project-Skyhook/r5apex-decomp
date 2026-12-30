@@ -27,6 +27,7 @@ def main():
             continue
         drafts[rva] = {
             "pct": entry["match_pct"] if entry["exact"] else min(99.99, entry["match_pct"]),
+            "target": entry["target_size"],
             "diff": entry["diff_bytes"],
             "compiled": entry["compiled_size"],
             "variants": entry["variants"],

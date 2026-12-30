@@ -14,7 +14,9 @@ struct Globals
 {
     byte header[0x10];
     float curtime;
-    byte state[0x78 - 0x14];
+    byte timing[0x28 - 0x14];
+    float gameTime;
+    byte state[0x78 - 0x2c];
     DirtyTable* dirty;
 };
 extern "C" Globals* gpGlobals_14D4EC368;
@@ -52,7 +54,11 @@ struct Entity
 
     byte state[0xe0 - 0x5a];
     u8 red, green, blue;
-    byte render[0x4c4 - 0xe3];
+    byte render[0x21c - 0xe3];
+    u32 highlightTeams;
+    byte highlight[0x4a0 - 0x220];
+    u32 phaseFlags;
+    byte visibility[0x4c4 - 0x4a4];
     int visibilityFlags;
     byte collision[0x5ac - 0x4c8];
     int passThroughThickness;
@@ -69,8 +75,19 @@ struct CombatCharacter : Entity
 {
     byte combat[0x15d8 - 0x5b4];
     int sharedEnergy, maxSharedEnergy;
-    byte regen[8];
+    int lockoutThreshold;
+    byte regen[4];
     float regenRate;
+    float nextRegen;
+    float penaltyEnd;
+};
+
+struct Player : CombatCharacter
+{
+    byte movement[0x695d - 0x15f4];
+    bool activateJetpack;
+    byte equipment[0x7a88 - 0x695e];
+    int survivalArmor, survivalHelmet;
 };
 
 extern "C" void DevWarning_8ddb70(const char*, ...);
@@ -158,5 +175,62 @@ extern "C" DECOMP_NOINLINE void InputColorBlue_140B6F930(Entity* self, const Inp
     const float value = input->Float();
     const float clamped = value < 0.0f ? 0.0f : (255.0f < value ? 255.0f : value);
     SetNetRGBNV(self, self->red, self->green, static_cast<int>(clamped));
+}
+
+// @decomp va=0x140b611e0 symbol=Method_140B611E0 status=cleaned name=SetForceVisibleInPhaseShift subsys=particles
+extern "C" DECOMP_NOINLINE void Method_140B611E0(Entity* self, bool enabled)
+{
+    if (enabled)
+        self->Set(self->phaseFlags, self->phaseFlags | 1u);
+    else
+        self->Set(self->phaseFlags, self->phaseFlags & ~1u);
+}
+
+// @decomp va=0x140b61230 symbol=Method_140B61230 status=cleaned name=SetSeeOtherNonShifters subsys=particles
+extern "C" DECOMP_NOINLINE void Method_140B61230(Entity* self, bool enabled)
+{
+    if (enabled)
+        self->Set(self->phaseFlags, self->phaseFlags | 2u);
+    else
+        self->Set(self->phaseFlags, self->phaseFlags & ~2u);
+}
+
+// @decomp va=0x140b61280 symbol=Method_140B61280 status=cleaned name=SetCanBeAimAssistTrackedWhilePhased subsys=particles
+extern "C" DECOMP_NOINLINE void Method_140B61280(Entity* self, bool enabled)
+{
+    if (enabled)
+        self->Set(self->phaseFlags, self->phaseFlags | 4u);
+    else
+        self->Set(self->phaseFlags, self->phaseFlags & ~4u);
+}
+
+// @decomp va=0x140b5ad70 symbol=Method_140B5AD70 status=cleaned name=HighlightSetTeamBitField subsys=particles
+extern "C" DECOMP_NOINLINE void Method_140B5AD70(Entity* self, u32 teams)
+{
+    self->Set(self->highlightTeams, teams);
+}
+
+// @decomp va=0x140b59240 symbol=Method_140B59240 status=cleaned name=SetSharedEnergyLockoutThreshold subsys=particles
+extern "C" DECOMP_NOINLINE void Method_140B59240(CombatCharacter* self, int value)
+{
+    self->Set(self->lockoutThreshold, value > -1 ? value : -1);
+}
+
+// @decomp va=0x140becfd0 symbol=Method_140BECFD0 status=cleaned name=SetActivateJetpack subsys=particles
+extern "C" DECOMP_NOINLINE void Method_140BECFD0(Player* self, bool value)
+{
+    self->Set(self->activateJetpack, value);
+}
+
+// @decomp va=0x140bfd820 symbol=Method_140BFD820 status=cleaned name=SetSurvivalArmorType subsys=particles
+extern "C" DECOMP_NOINLINE void Method_140BFD820(Player* self, int value)
+{
+    self->Set(self->survivalArmor, value);
+}
+
+// @decomp va=0x140bfd860 symbol=Method_140BFD860 status=cleaned name=SetSurvivalHelmetType subsys=particles
+extern "C" DECOMP_NOINLINE void Method_140BFD860(Player* self, int value)
+{
+    self->Set(self->survivalHelmet, value);
 }
 } // namespace EntityInputs

@@ -510,7 +510,10 @@
     ["No compiled draft", "#46556a"], ["Library / SDK", STATUS_COLOR[3]],
   ];
   const draftMode = () => ["coverage", "remaining", "activity"].includes(state.mode);
-  const draft = row => row[3] === 0 && state.report?.drafts[row[0]];
+  function draft(row) {
+    const entry = row[3] === 0 && state.report?.drafts[row[0]];
+    return entry && entry.target === row[1] ? entry : null;
+  }
   function band(row) {
     if (row[3]) return row[3] > 2 ? 7 : 2 - row[3];
     const d = draft(row);

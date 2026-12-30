@@ -97,3 +97,53 @@ extern "C" DECOMP_NOINLINE Pool* ClientPool_Init_140644470()
     head.enabledHeader = 0;
     return &g_clientPool_16432AAC0;
 }
+
+namespace
+{
+struct ClientRecord
+{
+    byte data[0x104];
+    int index;
+    bool active;
+    byte reserved[0x13];
+
+    FORCEINLINE void Reset()
+    {
+        index = -1;
+        active = false;
+    }
+};
+
+struct ClientRecordList
+{
+    int count;
+    ClientRecord records[64];
+};
+
+static_assert(sizeof(ClientRecord) == 0x11c, "Client record size");
+
+template<size_t... I>
+static FORCEINLINE void ResetRecords(ClientRecord* records, std::index_sequence<I...>*)
+{
+    int reset[] = { (records[I].Reset(), 0)... };
+    (void)reset;
+}
+
+extern "C" ClientRecordList g_ClientRecords_1643263B0;
+}
+
+// @decomp va=0x140696c20 symbol=InitClientRecordList status=cleaned name=InitClientRecordList subsys=client_entities
+extern "C" DECOMP_NOINLINE ClientRecordList* InitClientRecordList()
+{
+    ResetRecords(g_ClientRecords_1643263B0.records, static_cast<std::make_index_sequence<64>*>(nullptr));
+    g_ClientRecords_1643263B0.count = 0;
+    return &g_ClientRecords_1643263B0;
+}
+
+extern "C" void* g_EntityClassHead_1696CE888;
+
+// @decomp va=0x140696c10 symbol=EntityClassList_Clear status=cleaned name=C_EntityClassList::Clear subsys=client_entities
+extern "C" DECOMP_NOINLINE void EntityClassList_Clear()
+{
+    g_EntityClassHead_1696CE888 = nullptr;
+}

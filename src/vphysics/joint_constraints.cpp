@@ -1,5 +1,6 @@
 #include "tier0/platform.h"
 #include <string.h>
+#include <intrin.h>
 
 namespace JointConstraints
 {
@@ -35,7 +36,8 @@ struct Hinge : Joint
 struct Motor
 {
     byte base[0x98];
-    float linear[3], angular[3];
+    // The solver copies these components as raw words.
+    u32 linear[3], angular[3];
 };
 
 struct RowCount
@@ -46,9 +48,9 @@ struct RowCount
 struct Solver
 {
     float fps, erp;
-    float* linear;
+    u32* linear;
     void* reserved;
-    float* angular;
+    u32* angular;
     byte params[0x38 - 0x20];
     float* cfm;
 };
@@ -119,4 +121,18 @@ extern "C" DECOMP_NOINLINE void InitMotorJoint_140F779D0(Motor* self)
     memset(self->angular, 0, sizeof(self->angular));
 }
 
+// @decomp va=0x140f77a00 symbol=SetMotorRows_140F77A00 status=cleaned name=SetMotorRows subsys=particles
+extern "C" DECOMP_NOINLINE void SetMotorRows_140F77A00(Motor* self, Solver* solver)
+{
+    const u32 x = self->linear[0];
+    _ReadBarrier();
+    u32* linear = solver->linear;
+    u32* angular = reinterpret_cast<u32*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(solver->angular))));
+    linear[0] = x;
+    linear[1] = self->linear[1];
+    linear[2] = self->linear[2];
+    angular[0] = self->angular[0];
+    angular[1] = self->angular[1];
+    angular[2] = self->angular[2];
+}
 } // namespace JointConstraints

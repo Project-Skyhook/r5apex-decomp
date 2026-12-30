@@ -1154,3 +1154,20 @@ struct ConstraintStateXM1
 } // extern "C"
 } // namespace detail_particles_xmm1
 
+
+
+namespace ParticleState
+{
+struct Definition
+{
+    bool active;
+    byte data[0x28 - 1];
+    int index;
+};
+
+// @decomp va=0x140b107b0 symbol=IsActive_140B107B0 status=cleaned name=IsActive subsys=particles
+extern "C" DECOMP_NOINLINE bool IsActive_140B107B0(const Definition* def)
+{
+    return def->active;
+}
+} // namespace ParticleState

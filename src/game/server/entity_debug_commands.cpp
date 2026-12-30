@@ -121,3 +121,66 @@ extern "C" void SetEntityOverlay_140D003C0(const Command& args)
 {
     SetOverlay(args, 0x8u);
 }
+
+namespace
+{
+struct OverlayEntity
+{
+    void** methods;
+    u32 handle;
+    byte gap[0x350 - 12];
+    u32 solidFlags;
+    byte solidType;
+    byte gap2[0x5e0 - 0x355];
+    u32 overlays;
+};
+
+struct Entry
+{
+    OverlayEntity* entity;
+    byte gap[16];
+    Entry* next;
+    byte tail[16];
+};
+
+struct OverlayVar
+{
+    byte pad[0x6c];
+    int value;
+};
+
+extern "C" OverlayVar* g_showSolids_1423A4258;
+extern "C" Entry* g_first_14271F1A8;
+extern "C" Entry g_entries_14241F1A8[];
+
+static FORCEINLINE OverlayEntity* Next(OverlayEntity* previous)
+{
+    Entry* entry;
+    if (!previous)
+        entry = g_first_14271F1A8;
+    else
+    {
+        u32 index = previous->handle == ~0u ? 0xffffu : previous->handle & 0xffffu;
+        entry = &g_entries_14241F1A8[index];
+        if (!entry)
+            return nullptr;
+        entry = entry->next;
+    }
+    return entry ? entry->entity : nullptr;
+}
+}
+
+// @decomp va=0x140cf9500 size=150 symbol=UpdateSolidOverlays_140CF9500 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void UpdateSolidOverlays_140CF9500()
+{
+    int mode = g_showSolids_1423A4258->value;
+    for (OverlayEntity* entity = Next(nullptr); entity; entity = Next(entity))
+    {
+        if (mode == 1 && entity->solidType && !(entity->solidFlags & 0x44))
+            entity->overlays |= 0x80u;
+        else if (mode == 2)
+            entity->overlays |= 0x80u;
+        else
+            entity->overlays &= ~0x80u;
+    }
+}

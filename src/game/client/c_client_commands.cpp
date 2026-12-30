@@ -203,3 +203,62 @@ extern "C" DECOMP_NOINLINE void AbilityHeldUp(const Command& args)
 {
     HandleAbility_140701B60(args, 1, 1, args.source);
 }
+
+namespace
+{
+struct Button
+{
+    int down[2];
+    int state;
+};
+
+extern "C" Button g_Attack_14D4150A8;
+extern "C" int g_Impulse_14D415074;
+extern "C" void KeyUpCb_1407A1770(const char*);
+}
+
+// @decomp va=0x140700cf0 symbol=IN_AttackUp status=cleaned name=IN_AttackUp subsys=client_entities
+extern "C" DECOMP_NOINLINE void IN_AttackUp(const Command* args)
+{
+    const char* cmd = "";
+    if (args->argc > 0)
+        cmd = args->argv[0];
+    s32 k = args->source;
+    if (k == -1)
+    {
+        g_Attack_14D4150A8.state = 4;
+        g_Attack_14D4150A8.down[0] = 0;
+        g_Attack_14D4150A8.down[1] = 0;
+        return;
+    }
+
+    s32 d0 = g_Attack_14D4150A8.down[0];
+    if (d0 == k)
+    {
+        g_Attack_14D4150A8.down[0] = 0;
+        if (g_Attack_14D4150A8.down[1] != 0)
+            return;
+    }
+    else if (g_Attack_14D4150A8.down[1] == k)
+    {
+        g_Attack_14D4150A8.down[1] = 0;
+        if (d0 != 0)
+            return;
+    }
+    else
+    {
+        KeyUpCb_1407A1770(cmd);
+        return;
+    }
+
+    if (!(g_Attack_14D4150A8.state & 1))
+        return;
+    g_Attack_14D4150A8.state &= ~1;
+    g_Attack_14D4150A8.state |= 4;
+}
+
+// @decomp va=0x140700d70 symbol=IN_Impulse status=cleaned name=IN_Impulse subsys=client_entities
+extern "C" void IN_Impulse(const Command& args)
+{
+    g_Impulse_14D415074 = args.source;
+}

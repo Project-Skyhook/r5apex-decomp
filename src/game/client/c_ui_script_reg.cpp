@@ -17,6 +17,37 @@ FORCEINLINE Result ClientService(Args... args)
 }
 }
 
+namespace
+{
+struct GameUIBlur
+{
+    byte pad[0x3dc];
+    bool enabled;
+};
+extern "C" GameUIBlur* g_GameUI_14D4DCFE8;
+extern "C" float g_BlurAmount_14D4752AC;
+extern "C" bool ValidateCommandName_140C45B60(const char*);
+}
+
+// @decomp va=0x1407872b0 symbol=Script_SetBlurEnabled status=cleaned name=Script_SetBlurEnabled subsys=client_entities
+extern "C" void Script_SetBlurEnabled(bool enabled)
+{
+    g_GameUI_14D4DCFE8->enabled = enabled;
+    g_BlurAmount_14D4752AC = enabled ? 1.0f : 0.0f;
+}
+
+// @decomp va=0x1407872e0 symbol=UIScript_SaveGame_Load status=cleaned name=UIScript_SaveGame_Load subsys=client_entities
+extern "C" void UIScript_SaveGame_Load(const char* name)
+{
+    ValidateCommandName_140C45B60(name);
+}
+
+// @decomp va=0x1407872f0 symbol=Script_ClientCommand status=cleaned name=Script_ClientCommand subsys=client_entities
+extern "C" void Script_ClientCommand(const char* command)
+{
+    ClientService<0xb8, void>(command);
+}
+
 // @decomp va=0x14078c640 symbol=UIScript_AreWeInCommunity status=cleaned name=UIScript_AreWeInCommunity subsys=client_entities
 extern "C" DECOMP_NOINLINE bool UIScript_AreWeInCommunity(int community)
 {
@@ -252,9 +283,6 @@ extern "C"
     void ui_fn_1407870D0();
     void ui_fn_140787130();
     void ui_fn_140787260();
-    void ui_fn_1407872B0();
-    void ui_fn_1407872E0();
-    void ui_fn_1407872F0();
     void ui_fn_140787310();
     void ui_fn_140787BD0();
     void ui_fn_1407886A0();
@@ -991,7 +1019,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698EA0(&b, (void*)&ui_fn_1407872B0);
+        ui_bind_140698EA0(&b, (void*)&Script_SetBlurEnabled);
         b.m_pAdapter = (void*)&ui_ad_27;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -1071,7 +1099,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698E30(&b, (void*)&ui_fn_1407872F0);
+        ui_bind_140698E30(&b, (void*)&Script_ClientCommand);
         b.m_pAdapter = (void*)&ui_ad_32;
         ui_reg_func_141056040(vm, &b, false);
     }
@@ -1087,7 +1115,7 @@ extern "C" DECOMP_NOINLINE void RegisterUIScriptFuncs_140791B80()
         b.m_pszReturnType = nullptr;
         b.m_pszArgTypes = nullptr;
         b.m_nFlags = 0;
-        ui_bind_140698E30(&b, (void*)&ui_fn_1407872E0);
+        ui_bind_140698E30(&b, (void*)&UIScript_SaveGame_Load);
         b.m_pAdapter = (void*)&ui_ad_33;
         ui_reg_func_141056040(vm, &b, false);
     }

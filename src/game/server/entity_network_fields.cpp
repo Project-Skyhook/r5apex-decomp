@@ -6,7 +6,9 @@ namespace
 {
 struct ServerGlobals
 {
-    byte pad[0x78];
+    byte pad[0x10];
+    float curtime;
+    byte gap[0x78 - 0x14];
     short* flags;
 };
 
@@ -26,9 +28,15 @@ extern "C" void MarkDirty_140B75390(Collision*);
 
 struct Entity
 {
-    byte pad[0x58];
+    void** methods;
+    u32 handle;
+    byte pad[0x58 - 12];
     short edict;
-    byte gap[0x230 - 0x5a];
+    byte gap[0xc8 - 0x5a];
+    u32 m_fEffects;
+    byte gapEffects[0xd8 - 0xcc];
+    u32 m_networkedFlags;
+    byte gapFlags[0x230 - 0xdc];
     u32 flags;
     byte gap2[0x328 - 0x234];
     Collision collision;
@@ -330,4 +338,79 @@ extern "C" void SetEntitySize_140C32520(SizedEntity* entity, float size)
             MarkDirty_140B75390(col);
         }
     }
+}
+
+namespace
+{
+struct Animating : Entity
+{
+    byte pad[0xb48 - 0x5a8];
+    u32 m_nRagdollImpactFXTableId;
+    byte gap[0xdbc - 0xb4c];
+    u32 m_animNetworkFlags;
+};
+
+struct Player : Entity
+{
+    byte pad[0x6368 - 0x5a8];
+    float m_nextTitanRespawnAvailable;
+    byte gap[0x78ec - 0x636c];
+    float m_minimapTargetZoomScale;
+    float m_minimapTargetLerpTime;
+};
+
+extern "C" void DevWarning_8ddb70(const char*, ...);
+extern "C" void RefreshEntity_140D649B0(Entity*);
+
+template<class T>
+static FORCEINLINE void UpdateField(Entity* entity, T& field, T value)
+{
+    if (field != value)
+    {
+        entity->MarkChanged();
+        field = value;
+    }
+}
+}
+
+// @decomp va=0x140cc5890 size=148 symbol=SetRagdollImpactFXTable_140CC5890 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetRagdollImpactFXTable_140CC5890(Animating* entity, u32 tableIndex)
+{
+    if (tableIndex <= 255)
+    {
+        UpdateField(entity, entity->m_nRagdollImpactFXTableId, tableIndex);
+        UpdateField(entity, entity->m_animNetworkFlags, entity->m_animNetworkFlags | 0x40u);
+    }
+    else
+    {
+        DevWarning_8ddb70("tableIndex must be in the interval [%d, %d)", 0, 256);
+    }
+}
+
+// @decomp va=0x140d03440 size=107 symbol=ClearNoDraw_140D03440 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void ClearNoDraw_140D03440(Entity* entity)
+{
+    if (entity->m_fEffects & 0x20u)
+        UpdateField(entity, entity->m_fEffects, entity->m_fEffects & ~0x20u);
+    _InterlockedAnd16(g_server_14D4EC368->flags + entity->edict + 32, ~0x40);
+    RefreshEntity_140D649B0(entity);
+}
+
+// @decomp va=0x140dc5ad0 size=100 symbol=SetNextTitanRespawnAvailable_140DC5AD0 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetNextTitanRespawnAvailable_140DC5AD0(Player* player, float time)
+{
+    float value = time;
+    if ((*reinterpret_cast<u32*>(&value) & 0x7f800000) == 0x7f800000)
+    {
+        DevWarning_8ddb70("SetNextTitanRespawnAvailable called with an infinite value.\n");
+        return;
+    }
+    UpdateField(player, player->m_nextTitanRespawnAvailable, time);
+}
+
+// @decomp va=0x140ddd0f0 size=129 symbol=SetMinimapTargetZoom_140DDD0F0 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetMinimapTargetZoom_140DDD0F0(Player* player, float scale, float duration)
+{
+    UpdateField(player, player->m_minimapTargetZoomScale, scale);
+    UpdateField(player, player->m_minimapTargetLerpTime, duration + g_server_14D4EC368->curtime);
 }

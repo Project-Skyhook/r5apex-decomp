@@ -233,4 +233,12 @@ extern "C" DECOMP_NOINLINE void Method_140BFD860(Player* self, int value)
 {
     self->Set(self->survivalHelmet, value);
 }
+
+extern "C" bool CanUseJetpack_140BEC190(Player*);
+
+// @decomp va=0x140becfc0 symbol=Method_140BECFC0 status=cleaned name=CanUseJetpack subsys=particles
+extern "C" DECOMP_NOINLINE bool Method_140BECFC0(Player* self)
+{
+    return CanUseJetpack_140BEC190(self);
+}
 } // namespace EntityInputs

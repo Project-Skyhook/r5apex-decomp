@@ -47,9 +47,20 @@ python decomp/tools/serve_dashboard.py
 
 Then open **http://127.0.0.1:8765/** in your browser:
 - **Matched C++** mode shows byte-for-byte matching progress across all 19 subsystems (Green = Cleaned up, Blue = Matched / still to clean up, Purple = Library & filler, Orange = SDK or linker, Gray = Not matched yet).
+- **Reconstruction** counts game bytes and functions at inclusive similarity thresholds. A 95% draft counts its full target size toward ≥95% coverage. Weighted similarity instead multiplies each target size by its best score, with zero for missing drafts. Only verified source contributes to the exact total.
+- **Remaining work** lists the closest unpromoted drafts. Select a band and download its CSV for handoff. **Activity** orders best variants by file modification time.
 - **Symbols Map** mode highlights all 23,000+ pre-identified functions (PE exports, `skyhook-sdk` signatures, RTTI vtable methods, CRT startup/thunks).
 - Click any **subsystem header (`↗`)** to zoom into that subsystem; click **Take Me Back** (or press `Esc`) to return.
 - Click any **function rectangle** to open the live Capstone x86-64 disassembler, copy its `@decomp` stub, or save a rename/reclassification directly into `config/overrides.json`.
+
+To refresh the optional draft snapshot, run these commands at the repository root after full verification.
+
+```powershell
+python tools/wip_dashboard.py --include-exact --limit 0 --json build/wip_report.json
+if ($LASTEXITCODE -eq 0) { python tools/export_draft_data.py }
+```
+
+The scan considers compiled variants in `build/wip/`. It keeps one score per address. The public snapshot omits sources, filenames and assembly. With the matching private report and objects available, the local inspector shows a side-by-side instruction comparison. A 100% draft still needs both promotion checks.
 
 ### 2. Inspect a Function from the CLI
 

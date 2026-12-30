@@ -12,6 +12,9 @@
       <div class="mode-switch" role="tablist" aria-label="View mode">
         <button class="mode-btn" data-mode="symbols" role="tab" aria-selected="false">Symbols map</button>
         <button class="mode-btn active" data-mode="matched" role="tab" aria-selected="true">Matched C++</button>
+        <button class="mode-btn" data-mode="coverage" role="tab" aria-selected="false">Reconstruction</button>
+        <button class="mode-btn" data-mode="remaining" role="tab" aria-selected="false">Remaining work</button>
+        <button class="mode-btn" data-mode="activity" role="tab" aria-selected="false">Activity</button>
       </div>
 
       <div class="control-group">
@@ -85,6 +88,7 @@
           <span class="secondary-caption" id="headline-func-caption">of its functions · 0 of 0</span>
         </div>
 
+        <div id="coverage-panel" hidden></div>
         <div class="explainer" id="sidebar-explainer">
           <p>
             <strong>Matched</strong> = our C++ for that function builds to exactly
@@ -154,6 +158,7 @@
 
     <div class="inspector-body">
       <div class="insp-pills" id="insp-pills"></div>
+      <div id="draft-details" hidden></div>
 
       <div class="insp-section">
         <div class="insp-section-header">

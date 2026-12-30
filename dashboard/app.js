@@ -44,7 +44,7 @@
   const state = {
     data: null,
     imgBase: 0x140000000n,
-    mode: "matched",       // "matched" | "symbols"
+    mode: "matched",
     filter: "all",
     focusSubsys: null,     // null or subsystem index
     zoom: 1.0,
@@ -155,6 +155,7 @@
     if (state.mode === "symbols") {
       return SYM_COLOR[classifySymbolKind(row)];
     }
+    if (draftMode()) return bands[band(row)][1];
     const st = row[3];
     if (st === 0) {
       // Subtle shade variation for unmatched tiles so dense regions stay visually crisp
@@ -169,6 +170,9 @@
 
   function matchesFilter(row) {
     const f = state.filter;
+    if (state.mode === "remaining" && row[3] !== 0) return false;
+    if (state.mode === "activity" && !draft(row)) return false;
+    if (f.startsWith("band")) return band(row) === Number(f.slice(4));
     if (f === "all") return true;
     const st = row[3];
     if (f === "game") return st === 0 || st === 1 || st === 2;
@@ -415,7 +419,7 @@
           state.mode === "symbols"
             ? Math.round((countNamed(g.funcs) / Math.max(1, g.funcs.length)) * 100)
             : Math.round(g.sub.matched_code_pct);
-        const label = `${g.sub.name} ${pctVal}%`;
+        const label = draftMode() ? `${g.sub.name} · ${fmtInt(g.funcs.length)}` : `${g.sub.name} ${pctVal}%`;
 
         ctx.font = `600 ${Math.max(9.5, 11.5 * Math.min(1, 1 / Math.sqrt(state.zoom)))}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
         ctx.fillStyle = "#e6edf3";
@@ -499,6 +503,132 @@
     return null;
   }
 
+  const bands = [
+    ["Cleaned exact", STATUS_COLOR[2]], ["Other exact", STATUS_COLOR[1]],
+    ["Draft ≥99%", "#facc45"], ["Draft 95–<99%", "#fb923c"],
+    ["Draft 80–<95%", "#ab7046"], ["Draft <80%", "#e05c63"],
+    ["No compiled draft", "#46556a"], ["Library / SDK", STATUS_COLOR[3]],
+  ];
+  const draftMode = () => ["coverage", "remaining", "activity"].includes(state.mode);
+  const draft = row => row[3] === 0 && state.report?.drafts[row[0]];
+  function band(row) {
+    if (row[3]) return row[3] > 2 ? 7 : 2 - row[3];
+    const d = draft(row);
+    return !d ? 6 : d.pct >= 99 ? 2 : d.pct >= 95 ? 3 : d.pct >= 80 ? 4 : 5;
+  }
+
+  const originalOptions = el.filterSelect.innerHTML;
+  function updateFilters() {
+    state.filter = "all";
+    el.filterSelect.innerHTML = originalOptions;
+    if (!draftMode()) return;
+    el.filterSelect.innerHTML = '<option value="all">all in view</option>';
+    bands.forEach(([label], i) => {
+      if (state.mode === "remaining" && (i < 2 || i > 6)) return;
+      if (state.mode === "activity" && (i < 2 || i > 5)) return;
+      el.filterSelect.add(new Option(label, "band" + i));
+    });
+  }
+
+  function renderCoverage() {
+    const { functions, summary } = state.data;
+    const panel = document.getElementById("coverage-panel");
+    const activity = state.mode === "activity";
+    const remaining = state.mode === "remaining";
+    const groups = bands.map(() => ({bytes: 0, count: 0}));
+    let weighted = 0;
+    const drafts = [];
+    for (const row of functions) {
+      const i = band(row);
+      groups[i].bytes += row[1];
+      groups[i].count++;
+      if (i < 2) weighted += row[1];
+      if (draft(row)) {
+        weighted += row[1] * draft(row).pct / 100;
+        drafts.push(row);
+      }
+    }
+    function sum(start, end) {
+      return groups.slice(start, end).reduce((a, v) =>
+        ({bytes: a.bytes + v.bytes, count: a.count + v.count}), {bytes: 0, count: 0});
+    }
+    const pct = n => (100 * n / summary.game_bytes).toFixed(2) + "%";
+    const main = activity ? sum(2, 6) : remaining ? sum(2, 7) : sum(0, 4);
+    el.sidebarModeTitle.textContent = activity ? "Draft activity" : remaining ? "Remaining work" : "Reconstruction";
+    el.updatedLabel.textContent = "Scan " + new Date(state.report.generated_at).toLocaleDateString();
+    el.headlineCodePct.textContent = pct(main.bytes);
+    el.headlineCodeAllPct.textContent = fmtBytes(main.bytes);
+    el.headlineCodeCaption.textContent = activity ? "of game code has an unpromoted draft" :
+      remaining ? "of game code still needs an exact match" : "of game code is exact or has a ≥95% draft";
+    el.headlineFuncPct.textContent = (100 * main.count / summary.game_funcs).toFixed(2) + "%";
+    el.headlineFuncAllPct.textContent = "";
+    el.headlineFuncCaption.textContent = fmtInt(main.count) + " of " + fmtInt(summary.game_funcs) + " functions";
+    const line = (label, group, color) => `<div class="coverage-line">
+      <span><i style="background:${color}"></i>${label}</span>
+      <b>${fmtInt(group.count)}</b><b>${pct(group.bytes)}</b></div>`;
+    const header = '<div class="coverage-line"><span>Game code</span><span>Funcs</span><span>Bytes</span></div>';
+    panel.innerHTML = header + [["Exact", 2], ["≥99%", 3], ["≥95%", 4], ["Attempted", 6]]
+      .map(([name, end]) => line(name, sum(0, end), bands[end - 1][1])).join("") +
+      `<p>Weighted similarity <strong>${pct(weighted)}</strong></p>
+      <small>Each threshold includes exact matches. Similarity weights the best draft by target size and scores missing drafts zero. It estimates byte similarity only.</small>`;
+    if (activity || remaining) {
+      panel.innerHTML = activity
+        ? "<strong>Recently edited drafts</strong><p>Best variant per address, ordered by file modification time.</p>"
+        : "<strong>Closest drafts</strong><p>Ranked by similarity, then target size. All still need verification.</p>";
+      const ordered = drafts.filter(matchesFilter).sort((a, b) => activity
+        ? draft(b).updated - draft(a).updated
+        : draft(b).pct - draft(a).pct || b[1] - a[1]);
+      if (!ordered.length) panel.append("No compiled drafts in this filter.");
+      for (const row of ordered.slice(0, 8)) {
+        const btn = document.createElement("button");
+        btn.className = "draft-link";
+        btn.title = funcName(row) + " · " + new Date(draft(row).updated * 1000).toLocaleString();
+        const detail = activity ? new Date(draft(row).updated * 1000).toLocaleDateString() : fmtBytes(row[1]);
+        btn.textContent = vaHex(row[0]) + " · " + draft(row).pct.toFixed(2) + "% · " + detail;
+        btn.onclick = () => openInspector(row);
+        panel.appendChild(btn);
+      }
+      if (ordered.length) {
+        const download = document.createElement("button");
+        download.className = "text-btn";
+        download.textContent = "Download " + fmtInt(ordered.length) + " drafts as CSV";
+        download.onclick = () => {
+          const lines = ["va,similarity_pct,target_bytes,compiled_bytes,differences,variants,modified_utc"];
+          for (const row of ordered) {
+            const d = draft(row);
+            lines.push([vaHex(row[0]), d.pct, row[1], d.compiled, d.diff, d.variants,
+              new Date(d.updated * 1000).toISOString()].join(","));
+          }
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(new Blob([lines.join("\r\n")], {type: "text/csv"}));
+          link.download = "drafts-" + state.filter + ".csv";
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        };
+        panel.appendChild(download);
+      }
+    }
+    el.stackedBar.innerHTML = "";
+    el.legendList.innerHTML = header;
+    const barBytes = remaining || activity ? main.bytes : summary.game_bytes;
+    bands.forEach(([label, color], i) => {
+      if (i === 7 || (i < 2 && (remaining || activity)) || (i === 6 && activity)) return;
+      const width = 100 * groups[i].bytes / Math.max(1, barBytes);
+      el.stackedBar.insertAdjacentHTML("beforeend", `<div style="width:${width}%;background:${color}"></div>`);
+      const button = document.createElement("button");
+      button.className = "band-filter";
+      button.innerHTML = line(label, groups[i], color);
+      button.setAttribute("aria-pressed", String(state.filter === "band" + i));
+      button.onclick = () => {
+        el.filterSelect.value = state.filter === "band" + i ? "all" : "band" + i;
+        el.filterSelect.dispatchEvent(new Event("change"));
+      };
+      el.legendList.appendChild(button);
+    });
+    if (!activity && !remaining) el.legendList.insertAdjacentHTML("beforeend",
+      '<small style="color:#bf96f8">Purple library and SDK tiles are excluded.</small>');
+  }
+
   // ---- Sidebar Rendering ----
   function renderSidebar() {
     if (!state.data) return;
@@ -509,6 +639,9 @@
     el.metaExpectedCc.textContent = meta.expected_compiler;
     el.metaActiveCc.textContent = meta.active_compiler;
 
+    document.getElementById("sidebar-explainer").hidden = draftMode();
+    document.getElementById("coverage-panel").hidden = !draftMode();
+    if (draftMode()) return renderCoverage();
     if (state.mode === "matched") {
       el.sidebarModeTitle.textContent = "Matched C++";
       const mainPct = summary.matched_code_pct;
@@ -699,6 +832,18 @@
       }
     `;
 
+    const d = draft(row);
+    const details = document.getElementById("draft-details");
+    details.hidden = !d;
+    if (d) {
+      details.textContent = [
+        `Unpromoted draft · ${d.pct.toFixed(2)}% similarity · ${d.diff} differences`,
+        `Target ${sz} B · Compiled ${d.compiled} B · ${d.variants} compiled variant(s)`,
+        d.hints?.length ? "Possible causes · " + d.hints.join(", ") : "",
+        d.offsets.length ? "First differing offsets " + d.offsets.map(n => "+0x" + n.toString(16)).join(", ") : "",
+        "Best draft modified " + new Date(d.updated * 1000).toLocaleString(),
+      ].filter(Boolean).join("\n");
+    }
     const safeSym = name.replace(/[^A-Za-z0-9_]/g, "_");
     el.inspStub.textContent =
       `// @decomp va=${va} symbol=${safeSym} status=matched name=${name} subsys=${sub.id}\n` +
@@ -729,9 +874,11 @@
     }
 
     try {
-      const resp = await fetch(`/api/disasm?rva=0x${rva.toString(16)}&limit=400`);
+      const scan = draft(row) ? "&scan=" + encodeURIComponent(state.report.generated_at) : "";
+      const resp = await fetch(`/api/disasm?rva=0x${rva.toString(16)}&limit=400${scan}`);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const d = await resp.json();
+      if (state.selectedFunc !== row) return;
       if (d.strings && d.strings.length) {
         el.inspStringsWrap.classList.remove("hidden");
         el.inspStrings.innerHTML = d.strings
@@ -740,7 +887,7 @@
           .join("");
       }
       el.inspDisasmCount.textContent = `${d.instructions.length}${d.truncated_insns ? "+" : ""} insns`;
-      el.inspDisasm.textContent = d.instructions
+      el.inspDisasm.textContent = (d.draft_diff ? d.draft_diff + "\n\nTarget instructions\n" : "") + d.instructions
         .map((ins) => {
           const cmt = ins.comment ? `  ; ${ins.comment}` : "";
           return `${ins.off.padStart(6)}  ${ins.mnemonic.padEnd(8)} ${ins.op_str}${cmt}`;
@@ -772,6 +919,7 @@
 
     for (let i = 0; i < funcs.length; i++) {
       const row = funcs[i];
+      if (draftMode() && !matchesFilter(row)) continue;
       const name = funcName(row);
       const va = vaHex(row[0]);
       const rvaS = row[0].toString(16);
@@ -876,7 +1024,7 @@
         <div class="tt-row"><span>Address</span><span>${vaHex(row[0])}</span></div>
         <div class="tt-row"><span>Size</span><span>${fmtInt(row[1])} B</span></div>
         <div class="tt-row"><span>Subsystem</span><span>${escapeHtml(sub.name)}</span></div>
-        <div class="tt-row"><span>Status</span><span>${STATUS_NAME[row[3]]}</span></div>
+        <div class="tt-row"><span>Status</span><span>${draft(row) ? draft(row).pct.toFixed(2) + "% draft" : STATUS_NAME[row[3]]}</span></div>
         ${row[5] ? `<div class="tt-row"><span>Source</span><span>${escapeHtml(row[5])}</span></div>` : ""}
       `;
       positionTooltip(e.clientX, e.clientY);
@@ -960,13 +1108,15 @@
       btn.classList.add("active");
       btn.setAttribute("aria-selected", "true");
       state.mode = btn.dataset.mode;
+      updateFilters();
       renderSidebar();
-      render();
+      setFocusSubsys(null);
     });
   });
 
   el.filterSelect.addEventListener("change", () => {
     state.filter = el.filterSelect.value;
+    if (draftMode()) renderSidebar();
     computeLayout();
   });
 
@@ -1067,7 +1217,13 @@
       const resp = await fetch(`data/progress.json?t=${Date.now()}`);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const json = await resp.json();
+      state.report = await fetch(`data/drafts.json?t=${Date.now()}`)
+        .then(r => r.ok ? r.json() : null).catch(() => null);
       state.data = json;
+      for (const btn of document.querySelectorAll(".mode-btn")) {
+        btn.disabled = !state.report && !["matched", "symbols"].includes(btn.dataset.mode);
+      }
+      if (!state.report && draftMode()) document.querySelector('[data-mode="matched"]').click();
       state.imgBase = BigInt(json.meta.image_base);
       el.loading.classList.add("hidden");
       renderSidebar();

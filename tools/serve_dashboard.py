@@ -11,6 +11,7 @@ Serves static assets from decomp/dashboard/ and exposes live API endpoints:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -44,6 +45,30 @@ class BinaryCache:
 
 
 CACHE: BinaryCache | None = None
+
+
+def draft_diff(cache: BinaryCache, rva: int, size: int, scan: str):
+    """Read a local scan object without compiling or serving draft source."""
+    import verify_match as vm
+
+    build = ROOT / cache.cfg["paths"]["build_dir"]
+    report = json.loads((build / "wip_report.json").read_text(encoding="utf-8"))
+    if report["generated_at"] != scan:
+        return None
+    va = cache.img_base + rva
+    entry = next((e for e in report["candidates"] if int(e["va"], 16) == va), None)
+    if not entry or entry["target_size"] != size:
+        return None
+    rel = entry["file"]
+    key = hashlib.md5(rel.encode("utf-8")).hexdigest()[:8]
+    obj = build / "obj" / "_wip_dash" / f"{key}_{Path(rel).stem}.obj"
+    if entry["ltcg"]:
+        symbols = vm.parse_ltcg_dll(obj.with_suffix(".ltcg.dll"), obj.with_suffix(".ltcg.map"))
+    else:
+        symbols = vm.parse_coff_obj(obj)
+    compiled = symbols[entry["symbol"]]["bytes"]
+    offset = cache.pe.get_offset_from_rva(rva)
+    return vm.format_asm_diff(va, cache.raw[offset:offset + size], compiled)
 
 
 class DashboardHandler(SimpleHTTPRequestHandler):
@@ -83,6 +108,11 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             res["subsystem"] = fn["subsystem"]
             res["status"] = fn["status"]
             res["kind"] = fn.get("kind", "pdata")
+            if "scan" in qs:
+                try:
+                    res["draft_diff"] = draft_diff(CACHE, rva, fn["size"], qs["scan"][0])
+                except (OSError, KeyError, ValueError):
+                    res["draft_diff"] = None
             # If matched source exists, include snippet
             match_path = ROOT / CACHE.cfg["paths"]["build_dir"] / "match_results.json"
             if match_path.exists():

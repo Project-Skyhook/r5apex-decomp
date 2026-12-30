@@ -127,6 +127,11 @@ def main() -> None:
         extra_flags, remove_flags, use_ltcg, directives = vm.parse_directives(cpp)
         if not directives:
             continue
+        if not args.include_promoted and all(
+            re.fullmatch(r"0x[0-9a-fA-F]+", d["va"]) and int(d["va"], 16) in src_vas
+            for d in directives
+        ):
+            continue
         if flt and flt not in rel_wip.lower() and not any(flt in d["symbol"].lower() for d in directives):
             continue
         remove_set = set(remove_flags)
@@ -145,7 +150,9 @@ def main() -> None:
         ok, out = vm.compile_unit(cl_path, None, cpp, obj_path, flags, include_dirs, env=msvc_env)
         return cpp, rel_wip, obj_path, directives, ok, out, False, None, None
 
-    entries: list[dict] = []
+    best_by_va: dict[str, dict] = {}
+    counts = {}
+    diagnostic_inputs = {}
     compile_failed = 0
     missing_syms = 0
 
@@ -198,15 +205,15 @@ def main() -> None:
                 if not (args.min_pct <= pct <= args.max_pct):
                     continue
 
-                diag_summary = ""
-                if not cmp_res["exact"]:
-                    diag = vm.diagnose_mismatch(va, target_bytes, comp["bytes"], comp["reloc_mask"])
-                    diag_summary = diag["summary"]
-                    if cmp_res["const_mismatches"]:
-                        cm = f"const-diff({len(cmp_res['const_mismatches'])})"
-                        diag_summary = f"{cm}; {diag_summary}" if diag_summary else cm
-
-                entries.append({
+                key = f"0x{va:x}"
+                counts[key] = counts.get(key, 0) + 1
+                cur = best_by_va.get(key)
+                if cur and (pct, -cmp_res["mismatch_count"]) <= (cur["match_pct"], -cur["diff_bytes"]):
+                    continue
+                # Instruction alignment can be expensive. Diagnose only the winning variant.
+                diagnostic_inputs[key] = (target_bytes, comp["bytes"], comp["reloc_mask"])
+                const_count = len(cmp_res["const_mismatches"])
+                best_by_va[key] = {
                     "va": f"0x{va:x}",
                     "symbol": sym,
                     "file": rel_wip,
@@ -220,16 +227,18 @@ def main() -> None:
                     "size_delta": cmp_res["compiled_size"] - cmp_res["target_size"],
                     "diff_bytes": cmp_res["mismatch_count"],
                     "recoverable_bytes": 0 if in_src else cmp_res["target_size"],
-                    "diag": diag_summary,
-                })
+                    "diag": f"const-diff({const_count})" if const_count else "",
+                    "updated": int(cpp.stat().st_mtime),
+                    "offsets": [m[0] for m in cmp_res["first_mismatches"][:6]],
+                }
 
-    # Deduplicate by VA keeping the highest match_pct (then smallest diff_bytes) across multiple WIP variants
-    best_by_va: dict[str, dict] = {}
-    for e in entries:
-        cur = best_by_va.get(e["va"])
-        if cur is None or (e["match_pct"], -e["diff_bytes"]) > (cur["match_pct"], -cur["diff_bytes"]):
-            best_by_va[e["va"]] = e
     deduped = list(best_by_va.values())
+    for e in deduped:
+        key = e["va"]
+        e["variants"] = counts[key]
+        if not e["exact"]:
+            diag = vm.diagnose_mismatch(int(key, 16), *diagnostic_inputs[key])
+            e["diag"] = "; ".join(filter(None, (e["diag"], diag["summary"])))
 
     def _sort_key(e: dict):
         if args.sort == "pct":

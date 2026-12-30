@@ -1,5 +1,5 @@
 #include <intrin.h>
-#include "tier0/platform.h"
+#include "game/shared/entity_handle.h"
 
 namespace
 {
@@ -14,9 +14,7 @@ extern "C" EntSlot g_entList_141f33f58[];
 template<bool PreserveHandle = false>
 static FORCEINLINE u8* ResolveClientHandle(u32 h)
 {
-    // Keep the original handle available for the slot lookup during the sentinel test.
-    const u32 test = PreserveHandle ? u32(_mm_cvtsi128_si32(_mm_cvtsi32_si128(h))) : h;
-    if (test == 0xffffffffu)
+    if (PreserveHandle ? !EntityHandles::IsAssigned(h) : h == 0xffffffffu)
         return nullptr;
     EntSlot* e = &g_entList_141f33f58[static_cast<u16>(h)];
     return (e->serial == (h >> 16)) ? e->ent : nullptr;
@@ -78,4 +76,36 @@ extern "C" DECOMP_NOINLINE bool HasMarkedParent_1406C3800(u8* ent)
         _ReadBarrier();
     }
     return false;
+}
+
+// @decomp va=0x14087faf0 symbol=HasClientSlot_14087FAF0 status=cleaned name=HasClientSlot subsys=client_entities
+extern "C" DECOMP_NOINLINE bool HasClientSlot_14087FAF0(u8* self, int index)
+{
+    using SupportsSlots = bool (*)(u8*);
+    if (!(*reinterpret_cast<SupportsSlots**>(self))[0x518 / 8](self) || u32(index) > 7)
+        return false;
+    const u32 handle = reinterpret_cast<const u32*>(self + 0xa08)[index];
+    if (ResolveClientHandle<true>(handle))
+        return true;
+    return false;
+}
+
+// @decomp va=0x14089ba60 symbol=QueryAttachedTransform_14089BA60 status=cleaned name=QueryAttachedTransform subsys=client_entities
+extern "C" DECOMP_NOINLINE void QueryAttachedTransform_14089BA60(u8* self, void* out)
+{
+    const u32 handle = *reinterpret_cast<const u32*>(self + 0xa18);
+    if (!ResolveClientHandle(handle))
+        return;
+    const auto& slot = g_entList_141f33f58[static_cast<u16>(handle)];
+    u8* entity = slot.serial == (handle >> 16) ? slot.ent : nullptr;
+    using Query = u8* (*)(u8*);
+    u8* owner = (*reinterpret_cast<Query**>(entity))[6](entity);
+    if (owner)
+    {
+        using Transform = void (*)(u8*, int, void*, float*);
+        float angles[3];
+        u8* renderable = owner + 0x10;
+        (*reinterpret_cast<Transform**>(renderable))[0xd8 / 8](renderable,
+            *reinterpret_cast<int*>(self + 0xa1c), out, angles);
+    }
 }

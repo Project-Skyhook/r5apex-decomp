@@ -1,5 +1,5 @@
 #include <intrin.h>
-#include "tier0/platform.h"
+#include "game/shared/entity_handle.h"
 
 namespace WeaponActionChecks
 {
@@ -38,10 +38,7 @@ extern "C" void DevWarning_8ddb70(const char*, ...);
 }
 using namespace WeaponActionChecks;
 
-static FORCEINLINE bool IsAssigned(u32 handle)
-{
-    return u32(_mm_cvtsi128_si32(_mm_cvtsi32_si128(handle))) != ~0u;
-}
+using EntityHandles::IsAssigned;
 
 // @decomp va=0x140a51cd0 size=199 symbol=ProjectileScriptErrorChecks_140A51CD0 status=cleaned name=C_WeaponX::ProjectileScriptErrorChecks subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool ProjectileScriptErrorChecks_140A51CD0(Weapon* weapon, const char* method)

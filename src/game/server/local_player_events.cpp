@@ -1,6 +1,7 @@
 // @decomp-ltcg
 
 #include "game/server/event_queue.h"
+#include "mathlib/vector.h"
 
 using namespace ServerEventQueue;
 
@@ -26,7 +27,7 @@ struct GlobalVarsPlayer
 extern "C" GlobalVarsPlayer* g_pGlobals_14d4ec368;
 extern "C" s32 g_activeClientIdx_14d4ecbf4;
 
-template <typename Action>
+template <bool checkPlayer = true, typename Action>
 static FORCEINLINE void WithActivePlayer(Action action)
 {
     s32 idx = g_activeClientIdx_14d4ecbf4 + 1;
@@ -45,7 +46,7 @@ static FORCEINLINE void WithActivePlayer(Action action)
     _ReadWriteBarrier();
     if (!player)
         return;
-    if (reinterpret_cast<bool (*)(u8*)>((*reinterpret_cast<void***>(player))[0x2e8 / 8])(player))
+    if (!checkPlayer || reinterpret_cast<bool (*)(u8*)>((*reinterpret_cast<void***>(player))[0x2e8 / 8])(player))
         action(player);
 }
 
@@ -64,5 +65,18 @@ extern "C" DECOMP_NOINLINE void ClampLocalPlayerTime_140D31670()
         float& timer = *reinterpret_cast<float*>(player + 0x6c2c);
         float now = g_pGlobals_14d4ec368->curtime;
         timer = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(timer), _mm_set_ss(now)));
+    });
+}
+
+extern "C" void GetEyePos_140BF78F0(u8*, Vector*);
+extern "C" void ApplyViewEffect_140E03E70(const Vector*, float, float);
+
+// @decomp va=0x140e05e20 size=112 symbol=TriggerLocalPlayerViewEffect_140E05E20 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void TriggerLocalPlayerViewEffect_140E05E20()
+{
+    WithActivePlayer<false>([](u8* player) {
+        Vector pos;
+        GetEyePos_140BF78F0(player, &pos);
+        ApplyViewEffect_140E03E70(&pos, 750.0f, 100.0f);
     });
 }

@@ -67,3 +67,26 @@ extern "C" DECOMP_NOINLINE size_t FormatCount_512(char* buffer, const char* form
     }
     return count;
 }
+
+extern "C" size_t V_strnlen_140437F50(const char*, size_t);
+
+// @decomp va=0x1402f33e0 symbol=FormatCount_Trimmed status=cleaned name=FormatCount_Trimmed subsys=network
+extern "C" DECOMP_NOINLINE size_t FormatCount_Trimmed(char* buffer, size_t capacity, const char* format, ...)
+{
+    va_list args;
+    va_start(args, format);
+    if (!capacity)
+    {
+        va_end(args);
+        return 0;
+    }
+    int count = V_vsnprintf_CRT(buffer, capacity, format, args);
+    va_end(args);
+    if (count < 0 || static_cast<size_t>(count) >= capacity)
+    {
+        const size_t last = capacity - 1;
+        buffer[last] = 0;
+        return V_strnlen_140437F50(buffer, last);
+    }
+    return count;
+}

@@ -424,6 +424,35 @@ def confirmed_leaf_entries(pe, image_base, path):
     return starts
 
 
+def join_epilogue_returns(primary, leaves, known_starts, text, text_rva):
+    """Keep a fall-through RET after stack restoration in the comparison span."""
+    import capstone
+
+    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    joined = []
+    for start, record in primary.items():
+        end = record["end"]
+        if end in known_starts or record["chunks"] != [(start, end)]:
+            continue
+        leaf = leaves.get(end)
+        if not leaf or leaf["size"] != 1 or text[end - text_rva] != 0xC3:
+            continue
+        # An unwind range can end just before the final return. Require a
+        # contiguous decode ending in a stack adjustment, nonvolatile pop and RET.
+        code = text[start - text_rva:end - text_rva + 1]
+        ops = list(decoder.disasm_lite(code, start))
+        if len(ops) < 3 or ops[-1] != (end, 1, "ret", ""):
+            continue
+        if ops[-3][2] != "add" or not ops[-3][3].startswith("rsp, "):
+            continue
+        if ops[-2][2] != "pop" or ops[-2][3] not in {"rbx", "rbp", "rsi", "rdi", "r12", "r13", "r14", "r15"}:
+            continue
+        record.update(end=end + 1, size=end + 1 - start, chunks=[(start, end + 1)])
+        del leaves[end]
+        joined.append(start)
+    return joined
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build the function catalog")
     parser.add_argument("--output", type=Path, help="Write a separate catalog for comparison")
@@ -668,6 +697,8 @@ def main():
         if start not in leaf_funcs or leaf_funcs[start]["end"] < interior + 6:
             raise ValueError(f"Import jump outside expected leaf {img_base + start:#x}")
 
+    joined = join_epilogue_returns(primary_funcs, leaf_funcs, known_starts, text_bytes, text_va)
+    print(f"[extract] Included {len(joined)} trailing returns in their parent functions")
     print(f"[extract] Recovered {len(leaf_funcs)} leaf/thunk functions from .pdata gaps")
 
     # Combine primary + leaf functions

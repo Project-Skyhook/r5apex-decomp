@@ -16,7 +16,7 @@ from auto_perm import store_orders
 from audit_relocs import _literal_bytes, named_function_address
 from check_data_refs import (conflicting_base, expected_address, local_label_target,
                              reference_address, thread_epoch_offset)
-from extract_functions import confirmed_import_jumps
+from extract_functions import confirmed_import_jumps, join_epilogue_returns
 from find_easy_unmatched import repeated_windows
 from find_emitted_matches import candidates
 from find_src_clones import instruction_bag
@@ -111,6 +111,33 @@ class MatchingTools(unittest.TestCase):
         operand = bytes.fromhex("ff 15 fc ff ff ff")
         self.assertEqual(expected_address(address, operand, 2, True), address)
         self.assertEqual(expected_address(address, operand, 2, False), address - 4)
+
+    def test_fallthrough_return_boundaries(self):
+        def check(tail, known=False, chained=False):
+            code = bytes.fromhex(tail)
+            end = 0x1000 + len(code) - 1
+            chunks = [(0x1000, end)]
+            if chained:
+                chunks.append((0x1100, 0x1108))
+            parent = {0x1000: dict(size=len(code) - 1, end=end, chunks=chunks)}
+            leaves = {end: dict(size=1)}
+            result = join_epilogue_returns(parent, leaves, {end} if known else set(), code, 0x1000)
+            if result:
+                self.assertEqual(parent[0x1000]["chunks"], [(0x1000, end + 1)])
+                self.assertEqual(parent[0x1000]["size"], len(code))
+                self.assertFalse(leaves)
+            else:
+                self.assertIn(end, leaves)
+                self.assertEqual(parent[0x1000]["size"], len(code) - 1)
+            return result
+
+        epilogue = "48 83 c4 20 5b c3"
+        self.assertEqual(check(epilogue), [0x1000])
+        self.assertEqual(check(epilogue, known=True), [])
+        self.assertEqual(check(epilogue, chained=True), [])
+        self.assertEqual(check("48 83 c4 20 5b cc"), [])
+        self.assertEqual(check("48 83 c4 20 58 c3"), [])
+        self.assertEqual(check("48 83 c4 20 c3 c3"), [])
 
     def test_import_jump_boundaries(self):
         class Image:

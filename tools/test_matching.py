@@ -8,6 +8,8 @@ import unittest
 from pathlib import Path
 
 import verify_match as vm
+from audit_relocs import _literal_bytes
+from find_easy_unmatched import repeated_windows
 from find_src_clones import instruction_bag
 from wip_dashboard import cache_keys
 
@@ -30,6 +32,28 @@ class MatchingTools(unittest.TestCase):
             bag = instruction_bag(left, bits) & instruction_bag(right, bits)
             expected = difflib.SequenceMatcher(None, left, right, autojunk=False).quick_ratio()
             self.assertEqual(2 * bag.bit_count() / (len(left) + len(right)), expected)
+
+    def test_repeated_windows(self):
+        self.assertEqual(repeated_windows([]), 0)
+        self.assertEqual(repeated_windows("abcdef"), 0)
+        self.assertEqual(repeated_windows("abcda"), 0)
+        self.assertAlmostEqual(repeated_windows("abcdabcd"), 1 / 5)
+
+    def test_embedded_zeros(self):
+        key = b"\0\0KEY_F12\0"
+        self.assertEqual(_literal_bytes("??_C@_09ABC@", b"x" + key + b"next", 1), key)
+        wide = "a\0bcd\0".encode("utf-16-le")
+        self.assertEqual(_literal_bytes("??_C@_1M@ABC@", wide + b"next"), wide)
+        self.assertEqual(_literal_bytes("??_C@_03ABC@", b"abc\0next"), b"abc\0")
+
+    def test_key_name_after_zero_prefix(self):
+        source = (vm.ROOT / "src/inputsystem/input_events.cpp").read_text()
+        self.assertIn(r'"\0\0KEY_F12"', source)
+        self.path.write_text(source.replace(r'"\0\0KEY_F12"', r'"\0\0KEY_Z12"'))
+        run = self.tool("audit_relocs.py", "--compile", "--strict")
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn("KEY_Z12", run.stdout)
+        self.assertIn("KEY_F12", run.stdout)
 
     def test_draft_cache_inputs(self):
         root = self.path.parent

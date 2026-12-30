@@ -69,16 +69,17 @@ extern "C" volatile __int64 g_Workers_167EDD9C0[][2];
 extern "C" volatile __int64 g_Asleep_167F4B600;
 extern "C" void NotifyWorkers_14045A160(u64);
 
+template<bool StageFinished>
 static FORCEINLINE void Signal()
 {
     _mm_mfence();
     u64 pending = g_WorkerMask_167EDD9B8;
     if (!pending) return;
     pending &= ~(1ull << g_ThreadIndex_8);
-    if (!pending) return;
+    if (!StageFinished && !pending) return;
     u64 awake = 0;
     alignas(16) __int64 callback[2];
-    do
+    if (!StageFinished || pending) do
     {
         u64 bit = pending & -pending;
         pending -= bit;
@@ -91,7 +92,14 @@ static FORCEINLINE void Signal()
         if (test && test(reinterpret_cast<void*>(callback[1])))
             awake |= bit;
     } while (pending);
-    if (awake && (awake &= g_WorkerMask_167EDD9B8))
+    if (StageFinished)
+    {
+        if (!awake) return;
+        u64 notify = g_WorkerMask_167EDD9B8 & awake;
+        if (notify)
+            NotifyWorkers_14045A160(_InterlockedAnd64(&g_Asleep_167F4B600, ~notify) & notify);
+    }
+    else if (awake && (awake &= g_WorkerMask_167EDD9B8))
         NotifyWorkers_14045A160(_InterlockedAnd64(&g_Asleep_167F4B600, ~awake) & awake);
 }
 }
@@ -149,5 +157,14 @@ extern "C" DECOMP_NOINLINE void BuildDrawBatches_1402FD300(Context* ctx)
         ctx->written = u16(buffer->count);
     }
     ++g_DrawReady_14C03F10D[ctx->id];
-    Signal();
+    Signal<false>();
+}
+
+extern "C" byte g_StageFinished_14C03F134[13];
+
+// @decomp va=0x1402fda10 symbol=FinishUIStage_1402FDA10 status=cleaned name=sub_1402fda10 subsys=network
+extern "C" DECOMP_NOINLINE void FinishUIStage_1402FDA10(u16 stage)
+{
+    ++g_StageFinished_14C03F134[stage];
+    Signal<true>();
 }

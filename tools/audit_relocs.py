@@ -59,6 +59,31 @@ def _extract_nul_utf16(buf: bytes, start: int = 0, limit: int = MAX_STR_BYTES) -
     return None
 
 
+def _literal_bytes(name: str, data: bytes, start: int = 0) -> bytes | None:
+    """MSVC encodes the byte count including the terminator in ??_C@_0/1 symbols."""
+    wide = name.startswith("??_C@_1")
+    first = (_extract_nul_utf16 if wide else _extract_nul_ascii)(data, start)
+    encoded = name[7:]
+    if not encoded:
+        return first
+    if "0" <= encoded[0] <= "9":
+        length = int(encoded[0]) + 1
+    else:
+        digits, sep, _ = encoded.partition("@")
+        if not sep or not 1 <= len(digits) <= 8 or not all("A" <= d <= "P" for d in digits):
+            return first
+        length = 0
+        for d in digits:
+            length = length * 16 + ord(d) - ord("A")
+    if first is not None and length <= len(first):
+        return first
+    payload = data[start:start + length]
+    unit = 2 if wide else 1
+    if len(payload) == length and length % unit == 0 and payload.endswith(b"\0" * unit):
+        return payload
+    return first
+
+
 def _preview_str(raw: bytes, is_wide: bool) -> str:
     try:
         if is_wide:
@@ -67,7 +92,7 @@ def _preview_str(raw: bytes, is_wide: bool) -> str:
             txt = raw[:-1].decode("utf-8", errors="replace")
     except Exception:
         txt = repr(raw)
-    txt = txt.replace("\r", "\\r").replace("\n", "\\n").replace("\t", "\\t")
+    txt = txt.replace("\0", "\\0").replace("\r", "\\r").replace("\n", "\\n").replace("\t", "\\t")
     if len(txt) > 96:
         txt = txt[:93] + "..."
     return repr(txt)
@@ -145,11 +170,9 @@ def parse_coff_with_strings(obj_path: Path) -> dict[str, dict]:
                     str_wide = False
                     if tname.startswith("??_C@") and t_sec > 0:
                         sb = sections[t_sec - 1]["bytes"]
-                        if tname.startswith("??_C@_1"):
-                            str_wide = True
-                            str_bytes = _extract_nul_utf16(sb, t_val)
-                        elif tname.startswith("??_C@_0"):
-                            str_bytes = _extract_nul_ascii(sb, t_val)
+                        if tname.startswith(("??_C@_0", "??_C@_1")):
+                            str_wide = tname.startswith("??_C@_1")
+                            str_bytes = _literal_bytes(tname, sb, t_val)
                     fn_relocs.append({
                         "offset": rel_off,
                         "type": r_type,
@@ -194,11 +217,9 @@ def parse_ltcg_with_strings(dll_path: Path, map_path: Path) -> dict[str, dict]:
                         chunk = pe.get_data(rva, MAX_STR_BYTES)
                     except Exception:
                         chunk = b""
-                    if tname.startswith("??_C@_1"):
-                        rel["str_wide"] = True
-                        rel["str_bytes"] = _extract_nul_utf16(chunk, 0)
-                    elif tname.startswith("??_C@_0"):
-                        rel["str_bytes"] = _extract_nul_ascii(chunk, 0)
+                    if tname.startswith(("??_C@_0", "??_C@_1")):
+                        rel["str_wide"] = tname.startswith("??_C@_1")
+                        rel["str_bytes"] = _literal_bytes(tname, chunk)
     return syms
 
 
@@ -433,11 +454,9 @@ def main() -> None:
                         if rdata_va <= tgt_rva < rdata_end:
                             pe_off = rdata_raw + (tgt_rva - rdata_va)
                             is_wide = bool(rel.get("str_wide"))
-                            pe_str = (
-                                _extract_nul_utf16(raw, pe_off)
-                                if is_wide
-                                else _extract_nul_ascii(raw, pe_off)
-                            )
+                            # Include any characters after an embedded NUL. The final
+                            # terminator is part of str_bytes and must match too.
+                            pe_str = raw[pe_off:pe_off + len(str_bytes)]
                             checked_strings += 1
                             if pe_str != str_bytes:
                                 string_mismatches.append({

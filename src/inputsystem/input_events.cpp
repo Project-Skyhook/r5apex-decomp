@@ -1,3 +1,5 @@
+#include <cstring>
+#include <intrin.h>
 #include "tier0/platform.h"
 
 namespace vgui
@@ -11,12 +13,6 @@ enum
     MOUSE_FIRST = 108,
     MOUSE_COUNT = 7,
     KEY_COUNT = 310,
-};
-
-struct KeyCodeNameEntry
-{
-    u8 m_pad00[2];
-    char m_szName[1];
 };
 
 struct IMELanguageEntry
@@ -488,17 +484,20 @@ struct InputContextList
 
 struct CInputWin32Layout
 {
-    void* vftable;                     // 0x000
+    const void* vftable;                     // 0x000
     int m_nInputFlag08;                // 0x008
     u32 m_pad00C;                      // 0x00C
-    KeyCodeNameEntry* m_KeyNames[107]; // 0x010
+    const char* m_KeyNames[107]; // 0x010
     u8 m_DefaultContextBase[0x5D8];    // 0x368..0x940
     HInputContext m_hContext;          // 0x940
     u32 m_pad944;                      // 0x944
     InputContextList m_Contexts;       // 0x948
-    u8 m_pad970[0x10];                 // 0x970
+    int m_State970;
+    int m_Index974;
+    u64 m_State978;                 // 0x970
     void* m_hIMEWindow;                // 0x980
     void* m_pIMECandidateList;         // 0x988
+    int m_Index990;                    // 0x990
 };
 
 FORCEINLINE InputContext_t* GetDefaultInputContext(CInputWin32Layout* self)
@@ -649,4 +648,145 @@ extern "C" DECOMP_NOINLINE void CInputWin32_SetMouseCapture(vgui::CInputWin32Lay
     }
 
     pContext->m_pMouseCapture = panel;
+}
+
+extern "C" const byte InputVTable_1413994F0[];
+extern "C" __declspec(align(16)) vgui::CInputWin32Layout g_Input_1641E58D0;
+
+static_assert(offsetof(vgui::CInputWin32Layout, m_Contexts) == 0x948, "Input context list");
+static_assert(offsetof(vgui::CInputWin32Layout, m_Index990) == 0x990, "Input state");
+
+// @decomp va=0x14051b180 symbol=ConstructInputWin32 status=cleaned name=CInputWin32::CInputWin32 subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE vgui::CInputWin32Layout* ConstructInputWin32()
+{
+    auto* self = &g_Input_1641E58D0;
+    self->vftable = InputVTable_1413994F0;
+    auto* context = vgui::GetDefaultInputContext(self);
+    auto& listeners = context->m_UnhandledListeners;
+    listeners.m_pElements = nullptr;
+    _mm_store_si128(reinterpret_cast<__m128i*>(&listeners.m_nAllocationCount), _mm_setzero_si128());
+    listeners.m_Size = 0;
+    memset(context->m_KeyRepeater.m_bAliasDown, 0, sizeof(context->m_KeyRepeater.m_bAliasDown));
+    context->m_KeyRepeater.m_bHaveKeyDown = false;
+    self->m_Contexts.m_pMemory = nullptr;
+    _mm_store_si128(reinterpret_cast<__m128i*>(self->m_Contexts.m_pad08), _mm_setzero_si128());
+    self->m_Contexts.m_Head = -1;
+    self->m_Contexts.m_Tail = -1;
+    self->m_Contexts.m_FirstFree = -1;
+    self->m_Contexts.m_ElementCount = 0;
+    self->m_State970 = 0;
+    self->m_Index974 = -1;
+    self->m_State978 = 0;
+    self->m_hIMEWindow = nullptr;
+    self->m_pIMECandidateList = nullptr;
+    self->m_Index990 = -1;
+    CInputWin32_ResetInputContextInternal(nullptr, context);
+    self->m_hContext = -1;
+
+    // Each key record starts with the normal and shifted characters, then its name.
+    auto& keys = self->m_KeyNames;
+    keys[1] = "0)KEY_0";
+    keys[2] = "1!KEY_1";
+    keys[3] = "2@KEY_2";
+    keys[4] = "3#KEY_3";
+    keys[5] = "4$KEY_4";
+    keys[6] = "5%KEY_5";
+    keys[7] = "6^KEY_6";
+    keys[8] = "7&KEY_7";
+    keys[9] = "8*KEY_8";
+    keys[10] = "9(KEY_9";
+    keys[11] = "aAKEY_A";
+    keys[12] = "bBKEY_B";
+    keys[13] = "cCKEY_C";
+    keys[14] = "dDKEY_D";
+    keys[15] = "eEKEY_E";
+    keys[16] = "fFKEY_F";
+    keys[17] = "gGKEY_G";
+    keys[18] = "hHKEY_H";
+    keys[19] = "iIKEY_I";
+    keys[20] = "jJKEY_J";
+    keys[21] = "kKKEY_K";
+    keys[22] = "lLKEY_L, L";
+    keys[23] = "mMKEY_M";
+    keys[24] = "nNKEY_N";
+    keys[25] = "oOKEY_O";
+    keys[26] = "pPKEY_P";
+    keys[27] = "qQKEY_Q";
+    keys[28] = "rRKEY_R";
+    keys[29] = "sSKEY_S";
+    keys[30] = "tTKEY_T";
+    keys[31] = "uUKEY_U";
+    keys[32] = "vVKEY_V";
+    keys[33] = "wWKEY_W";
+    keys[34] = "xXKEY_X";
+    keys[35] = "yYKEY_Y";
+    keys[36] = "zZKEY_Z";
+    keys[37] = "0\0KEY_PAD_0";
+    keys[38] = "1\0KEY_PAD_1";
+    keys[39] = "2\0KEY_PAD_2";
+    keys[40] = "3\0KEY_PAD_3";
+    keys[41] = "4\0KEY_PAD_4";
+    keys[42] = "5\0KEY_PAD_5";
+    keys[43] = "6\0KEY_PAD_6";
+    keys[44] = "7\0KEY_PAD_7";
+    keys[45] = "8\0KEY_PAD_8";
+    keys[46] = "9\0KEY_PAD_9";
+    keys[47] = "//KEY_PAD_DIVIDE";
+    keys[48] = "**KEY_PAD_MULTIPLY";
+    keys[49] = "--KEY_PAD_MINUS";
+    keys[50] = "++KEY_PAD_PLUS";
+    keys[51] = "\0\0KEY_PAD_ENTER";
+    keys[52] = ".\0KEY_PAD_DECIMAL, L";
+    keys[53] = "[{KEY_LBRACKET";
+    keys[54] = "]}KEY_RBRACKET";
+    keys[55] = ";:KEY_SEMICOLON";
+    keys[56] = "'\"KEY_APOSTROPHE";
+    keys[57] = "`~KEY_BACKQUOTE";
+    keys[58] = ",<KEY_COMMA";
+    keys[59] = ".>KEY_PERIOD";
+    keys[60] = "/?KEY_SLASH";
+    keys[61] = "\\|KEY_BACKSLASH";
+    keys[62] = "-_KEY_MINUS";
+    keys[63] = "=+KEY_EQUAL, L";
+    keys[64] = "\0\0KEY_ENTER";
+    keys[65] = "  KEY_SPACE";
+    keys[66] = "\0\0KEY_BACKSPACE";
+    keys[67] = "\0\0KEY_TAB";
+    keys[68] = "\0\0KEY_CAPSLOCK";
+    keys[69] = "\0\0KEY_NUMLOCK";
+    keys[70] = "\0\0KEY_ESCAPE";
+    keys[71] = "\0\0KEY_SCROLLLOCK";
+    keys[72] = "\0\0KEY_INSERT";
+    keys[73] = "\0\0KEY_DELETE";
+    keys[74] = "\0\0KEY_HOME";
+    keys[75] = "\0\0KEY_END";
+    keys[76] = "\0\0KEY_PAGEUP";
+    keys[77] = "\0\0KEY_PAGEDOWN";
+    keys[78] = "\0\0KEY_BREAK";
+    keys[79] = "\0\0KEY_LSHIFT";
+    keys[80] = "\0\0KEY_RSHIFT";
+    keys[81] = "\0\0KEY_LALT";
+    keys[82] = "\0\0KEY_RALT";
+    keys[83] = "\0\0KEY_LCONTROL, L";
+    keys[84] = "\0\0KEY_RCONTROL, L";
+    keys[85] = "\0\0KEY_LWIN";
+    keys[86] = "\0\0KEY_RWIN";
+    keys[87] = "\0\0KEY_APP";
+    keys[88] = "\0\0KEY_UP";
+    keys[89] = "\0\0KEY_LEFT";
+    keys[90] = "\0\0KEY_DOWN";
+    keys[91] = "\0\0KEY_RIGHT";
+    keys[92] = "\0\0KEY_F1";
+    keys[93] = "\0\0KEY_F2";
+    keys[94] = "\0\0KEY_F3";
+    keys[95] = "\0\0KEY_F4";
+    keys[96] = "\0\0KEY_F5";
+    keys[97] = "\0\0KEY_F6";
+    keys[98] = "\0\0KEY_F7";
+    keys[99] = "\0\0KEY_F8";
+    keys[100] = "\0\0KEY_F9";
+    keys[101] = "\0\0KEY_F10";
+    keys[102] = "\0\0KEY_F11";
+    keys[103] = "\0\0KEY_F12";
+    return self;
 }

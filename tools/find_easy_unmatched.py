@@ -10,12 +10,14 @@ Usage:
     python tools/find_easy_unmatched.py --min-size 400 --max-size 2500 --limit 40
     python tools/find_easy_unmatched.py --subsys weapons_and_combat --min-size 400 --max-size 2000 --limit 30
     python tools/find_easy_unmatched.py --min-size 400 --max-size 2500 --json easy.json
+    python tools/find_easy_unmatched.py --repetition --skip-claimed --include-wip --max-size 12000
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -27,12 +29,22 @@ from top_unmatched import _load_text_section, _make_disassembler, collect_claime
 from scaffold_func import collect_live_src_symbols, try_read_cstring, va_to_raw
 
 
+def repeated_windows(tokens):
+    """Fraction of four-instruction windows seen earlier in the same function."""
+    if len(tokens) < 5:
+        return 0.0
+    windows = zip(tokens, tokens[1:], tokens[2:], tokens[3:])
+    return 1 - len(set(windows)) / (len(tokens) - 3)
+
+
 def main() -> None:
     import pefile
     from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_REG_RIP
 
     ap = argparse.ArgumentParser(description="Rank unclaimed game functions by matchability.")
     ap.add_argument("--subsys", help="Filter to a single subsystem")
+    ap.add_argument("--skip-claimed", action="store_true", help="Exclude active and deferred worker claims")
+    ap.add_argument("--repetition", action="store_true", help="Prioritize repeated instruction sequences")
     ap.add_argument("--min-size", type=int, default=400, help="Min size in bytes (default 400)")
     ap.add_argument("--max-size", type=int, default=2500, help="Max size in bytes (default 2500)")
     ap.add_argument("--include-wip", action="store_true", help="Include functions with existing build/wip/")
@@ -46,6 +58,10 @@ def main() -> None:
     claimed_src = collect_claimed_vas(ROOT / "src")
     claimed_wip = set() if args.include_wip else collect_claimed_vas(ROOT / "build" / "wip")
     claimed = claimed_src | claimed_wip
+    if args.skip_claimed:
+        for path in (ROOT / "build/phase2/claims").glob("*"):
+            if re.fullmatch(r"[0-9a-fA-F]+", path.name):
+                claimed.add(int(path.name, 16))
 
     cfg = json.loads((ROOT / "decomp.json").read_text(encoding="utf-8"))
     exe_path = (ROOT / cfg["binary_path"]).resolve()
@@ -80,10 +96,13 @@ def main() -> None:
         callees = set()
         matched_callees = set()
         n_strings = 0
+        tokens = []
 
         for ins in md.disasm(text_bytes[off : off + sz], va):
             n_insns += 1
             mn = ins.mnemonic
+            if args.repetition and mn not in ("nop", "int3"):
+                tokens.append((mn, re.sub(r"0x[0-9a-f]+", "#", ins.op_str)))
             if mn.startswith("j") and mn != "jmp":
                 n_branches += 1
             if mn.startswith("v"):
@@ -121,6 +140,12 @@ def main() -> None:
             - (1.5 if n_avx > 0 else 0.0)
         )
         score = sz * max(0.05, ease)
+        if args.repetition:
+            # Repeated field pushes and table entries often share one inline
+            # helper. Penalize branches and avoid rewarding alignment padding.
+            if len(tokens) < n_insns / 2:
+                continue
+            score = 100 * (repeated_windows(tokens) - 2 * n_branches / len(tokens))
         scored.append(
             {
                 "va": fn["va"],

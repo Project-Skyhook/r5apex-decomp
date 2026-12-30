@@ -144,12 +144,6 @@ struct SeedObj
     f32 time; // +0x98
 };
 
-struct SeedState
-{
-    u8 pad00[0x38];
-    u64 base; // +0x38
-};
-
 struct HashOut3
 {
     u32 a;
@@ -157,8 +151,41 @@ struct HashOut3
     u32 c;
 };
 
-// @decomp va=0x1402fc5b0 symbol=Net_PackTimeSeed status=cleaned name=Net_PackTimeSeed subsys=network
-extern "C" DECOMP_NOINLINE void Net_PackTimeSeed(const SeedObj* obj, const SeedState* state, HashOut3* out)
+
+struct StageFrame
+{
+    u32 start[3];
+    HashOut3 seed;
+    u64 cursor;
+    byte pad20[0x1598 - 0x20];
+    u32 count;
+    byte pad159c[0x38a4 - 0x159c];
+    u32 indices[2];
+    byte pad38ac[0x3dac - 0x38ac];
+    u32 limit;
+    byte pad3db0[0x64b0 - 0x3db0];
+};
+static_assert(sizeof(StageFrame) == 0x64b0, "Frame storage");
+
+struct SeedState
+{
+    struct Methods
+    {
+        void* slots[14];
+        void (*Update)(const void*, const SeedObj*, SeedState*, void*);
+    }* methods;
+    byte pad08[0x10];
+    StageFrame* frame;
+    byte pad20[0x18];
+    u64 base;
+    byte pad40[9];
+    bool dirty;
+    byte pad4a[0x16];
+    byte payload[1];
+};
+extern "C" const byte g_StageMethods_141300AD0[];
+
+static FORCEINLINE void PackTimeSeed(const SeedObj* obj, const SeedState* state, HashOut3* out)
 {
     u64 ticks = (u64)(obj->time * 1000.0f);
     u64 h = ticks * 0x7a13f07499d0a92dull + state->base;
@@ -167,13 +194,49 @@ extern "C" DECOMP_NOINLINE void Net_PackTimeSeed(const SeedObj* obj, const SeedS
     out->c = (u32)(((h >> 28) & 0x7fffu) | ((h << 11) & 0x78000u)) + 0x1cb794a6u;
 }
 
+// @decomp va=0x1402fd5d0 symbol=Net_UpdateStageFrame status=cleaned name=sub_1402fd5d0 subsys=network
+extern "C" DECOMP_NOINLINE void Net_UpdateStageFrame(const SeedObj* obj, SeedState* state)
+{
+    if (!state->methods->Update)
+        return;
+    StageFrame frame;
+    frame.indices[0] = frame.indices[1] = 0;
+    frame.limit = 0;
+    frame.start[0] = 0;
+    frame.start[1] = 0;
+    frame.start[2] = 0;
+    PackTimeSeed(obj, state, &frame.seed);
+    frame.cursor = 0;
+    frame.count = 0;
+    // The frame is valid only for this callback.
+    state->frame = &frame;
+    state->methods->Update(g_StageMethods_141300AD0, obj, state, state->payload);
+    state->dirty = false;
+}
+
+// @decomp va=0x1402fc5b0 symbol=Net_PackTimeSeed status=cleaned name=Net_PackTimeSeed subsys=network
+extern "C" DECOMP_NOINLINE void Net_PackTimeSeed(const SeedObj* obj, const SeedState* state, HashOut3* out)
+{
+    PackTimeSeed(obj, state, out);
+}
+
 // =============================================================================
 // 0x1402fe280 Net_SyncSlot
 // =============================================================================
+struct StageItem { u16 key; u8 pad02[0x1e]; };
 struct SyncSlotItem
 {
-    u8 pad00[0x14];
-    u16 count; // +0x14
+    u8  pad00[0x10];
+    u16 tag;    // +0x10
+    u16 pad12;
+    u16 count;  // +0x14
+    u16 offset; // +0x16
+
+    FORCEINLINE const StageItem* Items() const
+    {
+        const u64* base = reinterpret_cast<const u64*>(this) + (size_t(offset) + 3);
+        return reinterpret_cast<const StageItem*>(base);
+    }
 };
 
 struct SyncSlotTable
@@ -184,20 +247,65 @@ struct SyncSlotTable
 };
 
 extern SyncSlotTable g_SyncSlots; // 0x14c01bb80
-extern "C" void __fastcall SyncSlot_Prepare(u16 idx, u8 flag); // 0x1402fd9a0
+extern "C" void __fastcall SyncSlot_Prepare_1402FD9A0(u16 idx, u8 flag); // 0x1402fd9a0
 extern "C" __declspec(dllimport) u32 __stdcall SyncSlot_Query(u16 idx, u8 flag); // 0x14c119af8
 extern "C" __declspec(dllimport) void __stdcall SyncSlot_Apply(void* handle, u32 cmd, u32 val); // 0x14c119b00
+
+extern "C" void RefreshSurfaceSizes_1402FDF80();
+extern "C" void FinishUIStage_1402FDA10(u16);
+extern "C" void __fastcall ProcessStageRange_1402FDB60(u16 tag, const StageItem* items, u32 start, u32 end);
+
+// @decomp va=0x1402fe1c0 symbol=Net_SyncSlotFull status=cleaned name=Net_SyncSlotFull subsys=network
+extern "C" DECOMP_NOINLINE void Net_SyncSlotFull(u16 idx, u8 flag)
+{
+    SyncSlot_Prepare_1402FD9A0(idx, flag);
+    SyncSlotItem* item = g_SyncSlots.items[flag & 1][idx];
+    RefreshSurfaceSizes_1402FDF80();
+    if (item->count != 0)
+    {
+        u32 val = SyncSlot_Query(idx, flag);
+        SyncSlot_Apply(g_SyncSlots.handles[idx], 11, val);
+        const StageItem* data = item->Items();
+        ProcessStageRange_1402FDB60(idx, data, 0, item->count);
+    }
+    FinishUIStage_1402FDA10(idx);
+}
 
 // @decomp va=0x1402fe280 symbol=Net_SyncSlot status=cleaned name=Net_SyncSlot subsys=network
 extern "C" DECOMP_NOINLINE void Net_SyncSlot(u16 idx, u8 flag)
 {
-    SyncSlot_Prepare(idx, flag);
+    SyncSlot_Prepare_1402FD9A0(idx, flag);
     SyncSlotItem* item = g_SyncSlots.items[flag & 1][idx];
     if (item->count != 0)
     {
         u32 val = SyncSlot_Query(idx, flag);
         SyncSlot_Apply(g_SyncSlots.handles[idx], 11, val);
     }
+}
+
+// @decomp va=0x1402fe310 symbol=ProcessStageKey_1402FE310 status=cleaned name=sub_1402fe310 subsys=network
+extern "C" DECOMP_NOINLINE void __fastcall ProcessStageKey_1402FE310(const SyncSlotItem* self, u32 key)
+{
+    u16 count = self->count;
+    if (!count)
+        return;
+    const StageItem* items = self->Items();
+    u32 lo = 0;
+    while (items[lo].key < key)
+    {
+        ++lo;
+        if (lo == count)
+            return;
+    }
+    u32 hi = lo;
+    if (items[lo].key != key)
+        return;
+    do
+    {
+        ++hi;
+    } while (hi != count && items[hi].key == key);
+    if (lo != hi)
+        ProcessStageRange_1402FDB60(self->tag, items, lo, hi);
 }
 
 // =============================================================================

@@ -40,3 +40,20 @@ extern "C" DECOMP_NOINLINE u8 Draw_Submit_1402FD950(u16 index)
     ++g_DrawState_14C01BB80.submitted[index];
     return g_DrawState_14C01BB80.generation[index];
 }
+
+using StageReadyTest = bool (*)(u64);
+extern "C" bool Help_14045BAC0(StageReadyTest, u64, u64, u64);
+extern "C" void HelpOrSleep_14045A1D0(StageReadyTest, u64, u64, u64, void*, bool);
+
+// @decomp va=0x1402fd9a0 symbol=SyncSlot_Prepare_1402FD9A0 status=cleaned name=sub_1402fd9a0 subsys=network
+extern "C" DECOMP_NOINLINE void SyncSlot_Prepare_1402FD9A0(u16 index, u8 generation)
+{
+    const volatile byte& ready = g_DrawReady_14C03F10D[index];
+
+    if (s8(generation - ready) > 0)
+    {
+        u64 handle = (u64(index) << 8) | generation;
+        if (!Help_14045BAC0(Draw_IsReady_1402FD2E0, handle, ~0ull, 0))
+            HelpOrSleep_14045A1D0(Draw_IsReady_1402FD2E0, handle, ~0ull, 0, nullptr, true);
+    }
+}

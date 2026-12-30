@@ -53,10 +53,13 @@ struct ObjectPtr : Object
 struct Local
 {
     ObjectPtr name;
-    void* info;
+    // Only named locals use the source information and index.
+    union { void* info; };
     u32 start, end;
-    int index;
+    union { int index; };
     int slot;
+
+    FORCEINLINE Local() : start(0), end(0), slot(-1) {}
 };
 
 template<class T>
@@ -80,6 +83,8 @@ struct State
     u32 position;
 };
 extern "C" void* Resize_14108D990(void*, u32, u32, int);
+
+extern "C" void Error_141084F60(State*, const char*, ...);
 
 static FORCEINLINE void PopLocal(State* state)
 {
@@ -156,5 +161,42 @@ extern "C" DECOMP_NOINLINE int SQFuncState_PushLocalVariable(State* state, const
     new (&state->locals.data[state->locals.count++]) Local(local);
     if (state->locals.count > state->maxStack)
         state->maxStack = state->locals.count;
+    return index;
+}
+
+// @decomp va=0x141085410 symbol=AllocStack_141085410 status=cleaned name=SQFuncState::AllocStack subsys=squirrel_vm
+extern "C" DECOMP_NOINLINE int AllocStack_141085410(State* state, bool force)
+{
+    auto& free = state->free;
+    if (free.count && !force)
+    {
+        u32 index = free.data[free.count - 1];
+        state->locals.data[index].slot = -1;
+        --free.count;
+        return index;
+    }
+    u32 index = state->locals.count;
+    Local local;
+    if (state->locals.capacity <= state->locals.count)
+    {
+        u32 requested = state->locals.count * 2;
+        u32 capacity = requested ? requested : 4;
+        state->locals.data = static_cast<Local*>(Resize_14108D990(
+            state->locals.data, state->locals.capacity * sizeof(Local), capacity * sizeof(Local), state->locals.context));
+        state->locals.capacity = capacity;
+    }
+    new (&state->locals.data[state->locals.count++]) Local(local);
+    unsigned current = state->locals.count;
+
+    int limit = static_cast<volatile State*>(state)->maxStack;
+    if (current > _mm_cvtsi128_si32(_mm_cvtsi32_si128(limit)))
+    {
+        if (limit > 255)
+        {
+            Error_141084F60(state, "internal compiler error: too many locals");
+            current = state->locals.count;
+        }
+        state->maxStack = current;
+    }
     return index;
 }

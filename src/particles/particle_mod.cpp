@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/script_reference_flag.h"
 #include <intrin.h>
 #include <cstring>
 #include "vscript/script_numeric.h"
@@ -1368,7 +1369,23 @@ struct SQObjectPtr : SQObject
 extern "C" SQArray* NewArray_140B1D460(SQSharedState*, int);
 extern "C" SQString* InternScriptString_140B34C60(void*, const char*, int);
 extern "C" void SQObjectPtr_AssignInt_140b1d230(SQObjectPtr*, int);
-extern "C" void ClearValue_140B2B8A0(SQObjectPtr*);
+
+// @decomp va=0x140b2b8a0 symbol=ClearValue_140B2B8A0 status=cleaned name=ClearValue subsys=particles
+extern "C" DECOMP_NOINLINE void ClearValue_140B2B8A0(SQObjectPtr* slot)
+{
+    const ScriptNumeric::ReferenceFlag previous(slot->_type);
+    slot->_type = 0x1000001;
+    slot->_pad = 0;
+    if (previous)
+    {
+        RefCounted* ref = slot->_unVal;
+        slot->_unVal = nullptr;
+        if (--ref->m_uiRef == 0)
+            ref->Release();
+    }
+    else
+        slot->_unVal = nullptr;
+}
 
 static FORCEINLINE SQString* EmptyString(SQSharedState* state)
 {

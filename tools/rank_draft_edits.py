@@ -32,6 +32,12 @@ def edit_cost(target, code, reloc_mask):
     return len(target) + len(code) - 2 * row.bit_count()
 
 
+def current_drafts(candidates, functions):
+    """Skip obsolete entry points and sizes after function boundaries change."""
+    sizes = {int(f["va"], 16): f["size"] for f in functions}
+    return [d for d in candidates if sizes.get(int(d["va"], 16)) == d["target_size"]]
+
+
 def scan(build, report, image, claimed, args):
     work = build / "wip"
     rows = {int(d["va"], 16): d for d in report["candidates"]
@@ -113,6 +119,9 @@ def main():
     build = vm.ROOT / cfg["paths"]["build_dir"]
     src = vm.ROOT / cfg["paths"]["src_dir"]
     report = json.loads((build / "wip_report.json").read_text(encoding="utf-8"))
+    functions = vm.ROOT / cfg["paths"]["functions_db"]
+    report["candidates"] = current_drafts(
+        report["candidates"], json.loads(functions.read_text(encoding="utf-8"))["functions"])
     with pefile.PE(str(vm.ROOT / cfg["binary_path"]), fast_load=True) as image:
         ranked = scan(build, report, image, vm.collect_live_src_symbols(src), args)
     for d in ranked[:20]:

@@ -263,3 +263,19 @@ extern "C" DECOMP_NOINLINE void RemapControlPointDirection_140AE1E80(RemapDirect
         dst += stride;
     } while (--blocks);
 }
+
+// @decomp va=0x140aa8bc0 symbol=TransformControlPointVector_140AA8BC0 status=cleaned subsys=particles
+extern "C" DECOMP_NOINLINE Vector* TransformControlPointVector_140AA8BC0(
+    const ParticleCollection* self, Vector* __restrict out, const Vector* input, int index)
+{
+    const Vector& up = self->points[self->ClampPoint(index)].up;
+    const Vector z = { input->z * up.x, input->z * up.y, input->z * up.z };
+    const Vector& forward = self->points[self->ClampPoint(index)].forward;
+    const Vector y = { input->y * forward.x, input->y * forward.y, input->y * forward.z };
+    const Vector& right = self->points[self->ClampPoint(index)].right;
+    const Vector x = { input->x * right.x, input->x * right.y, input->x * right.z };
+    out->x = x.x + y.x + z.x;
+    out->y = x.y + y.y + z.y;
+    out->z = x.z + y.z + z.z;
+    return out;
+}

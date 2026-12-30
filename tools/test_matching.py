@@ -30,7 +30,7 @@ from find_src_clones import instruction_bag
 from find_shared_blocks import choose_sources, coverage, shape
 from phase2_checkpoint import check_all_references, check_merges, check_new_references, sdk_delta
 from phase2_metrics import hint_usage, source_delta
-from rank_draft_edits import edit_cost
+from rank_draft_edits import current_drafts, edit_cost
 from registration_arrays import RegistrationArray, load_arrays
 from static_guards import RUNTIME_TARGETS, guard_targets, linked_guard_targets, load_guards
 from script_cleanup import BindingAudit, REGISTRATIONS, relocate_cleanup, static_bindings
@@ -922,6 +922,13 @@ class MatchingTools(unittest.TestCase):
         result = vm.compare_bytes(body, body[:-1] + b"X", body)
         self.assertFalse(result["exact"])
         self.assertEqual(result["match_pct"], 99.99)
+
+    def test_rank_only_current_boundaries(self):
+        functions = [dict(va="0x10A", size=125)]
+        live = dict(va="0x10a", target_size=125)
+        interior = dict(va="0x11e", target_size=110)
+        stale = dict(va="0x10a", target_size=130)
+        self.assertEqual(current_drafts([interior, live, stale], functions), [live])
 
     def test_rank_shifted_drafts(self):
         code = bytes(range(100))

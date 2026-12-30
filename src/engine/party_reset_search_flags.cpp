@@ -106,3 +106,9 @@ extern "C" DECOMP_NOINLINE void Party_ResetSearchFlags()
     flags[0] = flags[1] = 0;
     ResetSearches();
 }
+
+// @decomp va=0x140249790 symbol=Party_AbortAllSearches status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE void Party_AbortAllSearches()
+{
+    ResetSearches();
+}

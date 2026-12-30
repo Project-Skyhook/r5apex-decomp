@@ -96,3 +96,33 @@ extern "C" DECOMP_NOINLINE void VGuiScreen_SetActualSize_140E3FF50(u8* entity, f
         mins.y = height;
     SetBounds_140B73330(entity + 0x328, &mins, &maxs);
 }
+
+// @decomp va=0x140e3fe40 size=76 symbol=VGuiScreen_Enable_140E3FE40 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void VGuiScreen_Enable_140E3FE40(u8* entity)
+{
+    if (!(*reinterpret_cast<byte*>(entity + 0xb30) & 1))
+    {
+        u32 flags = *reinterpret_cast<u32*>(entity + 0xb30);
+        u32 next = flags | 1u;
+        if (flags != next)
+        {
+            NetworkStateChanged(entity);
+            *reinterpret_cast<u32*>(entity + 0xb30) = next;
+        }
+    }
+}
+
+// @decomp va=0x140e3fe90 size=76 symbol=VGuiScreen_Disable_140E3FE90 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void VGuiScreen_Disable_140E3FE90(u8* entity)
+{
+    if (*reinterpret_cast<byte*>(entity + 0xb30) & 1)
+    {
+        u32 flags = *reinterpret_cast<u32*>(entity + 0xb30);
+        u32 next = flags & ~1u;
+        if (flags != next)
+        {
+            NetworkStateChanged(entity);
+            *reinterpret_cast<u32*>(entity + 0xb30) = next;
+        }
+    }
+}

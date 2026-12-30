@@ -1,4 +1,4 @@
-// Server CMemberFunctor3 destructor adjustor thunk.
+// Server functor destructor adjustor thunks.
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -18,4 +18,12 @@ extern "C" CDualVTableObj_GR* CMemberFunctor3_ScalarDeletingDtor(CDualVTableObj_
 extern "C" DECOMP_NOINLINE CDualVTableObj_GR* CMemberFunctor3_AdjustDtor_140e80e34(void* self, u32 flags)
 {
     return CMemberFunctor3_ScalarDeletingDtor(AdjustThis<CDualVTableObj_GR>(self, 0x10), flags);
+}
+
+extern "C" CDualVTableObj_GR* CFunctor3_ScalarDeletingDtor(CDualVTableObj_GR* self, u32 flags);
+
+// @decomp va=0x140d88b34 size=9 symbol=CFunctor3_AdjustDtor_140D88B34 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE CDualVTableObj_GR* CFunctor3_AdjustDtor_140D88B34(void* self, u32 flags)
+{
+    return CFunctor3_ScalarDeletingDtor(AdjustThis<CDualVTableObj_GR>(self, 0x10), flags);
 }

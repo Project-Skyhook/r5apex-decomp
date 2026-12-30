@@ -2552,6 +2552,24 @@ extern "C" DECOMP_NOINLINE s32 sub_140b6ccd0(BaseEnt* self)
     return ent ? (ent->edictIdx58 != -1 ? static_cast<s32>(ent->edictIdx58) : 0) : 0;
 }
 
+struct Hitbox
+{
+    int bone;
+    int group;
+};
+
+// @decomp va=0x140b4d210 symbol=Filter_140B4D210 status=cleaned name=FilterHitboxGroup subsys=particles
+extern "C" DECOMP_NOINLINE bool Filter_140B4D210(const Hitbox* hitbox)
+{
+    switch (hitbox->group)
+    {
+    case 4: case 5: case 6: case 7: case 8:
+        return false;
+    default:
+        return true;
+    }
+}
+
 // @decomp va=0x140b4d220 symbol=sub_140b4d220 status=cleaned name=sub_140b4d220 subsys=particles
 extern "C" DECOMP_NOINLINE float sub_140b4d220(u8* self)
 {

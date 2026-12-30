@@ -445,7 +445,7 @@ extern "C" __declspec(noinline) unsigned CClientRagdoll_ObjectCaps_1405A9B70(Ent
 
 // --- Merged from sc6_viewmodel_objectcaps.cpp ---
 namespace src_m5 {
-// C_BaseViewModel object capabilities query.
+// Shared client object capabilities.
 namespace
 {
 struct Entity
@@ -508,5 +508,13 @@ static __forceinline unsigned ObjectCaps(Entity* self)
 extern "C" __declspec(noinline) unsigned CBaseViewModel_ObjectCaps_1407BFD70(Entity* self)
 {
     return ObjectCaps(self) | 0x100u;
+}
+
+// @decomp va=0x1407be4d0 symbol=CGameRulesProxy_ObjectCaps_1407BE4D0 status=cleaned name=C_GameRulesProxy::vfunc_62 subsys=client_entities
+extern "C" __declspec(noinline) unsigned CGameRulesProxy_ObjectCaps_1407BE4D0(Entity* self)
+{
+    unsigned caps;
+    _addcarry_u32(0, ObjectCaps(self), 0, &caps);
+    return caps & ~0x80u;
 }
 } // namespace src_m5

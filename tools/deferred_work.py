@@ -1,0 +1,142 @@
+"""Archive worker journals and rank deferred targets against the last full verification.
+
+Run from the repository root. Each worker appends one JSON object per attempt batch to
+build/phase2/WORKER.jsonl, or WORKER-wins.jsonl for successful batches. The database,
+draft snapshots, retry queue and performance records stay in the ignored build directory.
+"""
+import argparse
+import hashlib
+import json
+import re
+import sqlite3
+import time
+from pathlib import Path
+
+WORK = Path("build/phase2")
+INDEX = WORK / "history.sqlite3"
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def address(value):
+    return hex(int(str(value), 16))
+
+
+def values(value):
+    return value if isinstance(value, list) else [value]
+
+
+def header_versions(row, data):
+    names = values(row.get("dependencies", [])) + re.findall(r'#include\s+"([^"]+)"', data.decode("utf8", "ignore"))
+    result = {}
+    for name in names:
+        if not str(name).endswith((".h", ".hpp")):
+            continue
+        for root in (Path("."), Path("src"), Path("src/public"), Path(row["file"]).parent):
+            path = root / name
+            if path.is_file():
+                result[path.as_posix()] = digest(path.read_bytes())
+                break
+    return result
+
+
+def ingest(db, verified):
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS events(
+            id TEXT PRIMARY KEY, worker TEXT, va TEXT, won INTEGER, pct REAL,
+            recorded INTEGER, total INTEGER, payload TEXT, snapshot TEXT, headers TEXT);
+        CREATE TABLE IF NOT EXISTS matched(va TEXT PRIMARY KEY, recorded INTEGER);
+        CREATE TABLE IF NOT EXISTS snapshots(hash TEXT PRIMARY KEY, data BLOB);
+        CREATE INDEX IF NOT EXISTS by_va ON events(va, pct);
+    """)
+    now = time.time_ns()
+    db.executemany("INSERT OR IGNORE INTO matched VALUES(?,?)", ((va, now) for va in verified))
+    for journal in sorted(WORK.glob("*.jsonl")):
+        won = journal.stem.endswith("-wins")
+        for n, line in enumerate(journal.read_text(encoding="utf-8-sig").splitlines(), 1):
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            key = digest(f"{journal.name}:{n}:{line}".encode())
+            if db.execute("SELECT 1 FROM events WHERE id=?", (key,)).fetchone():
+                continue
+            sha = None
+            headers = {}
+            if not won:
+                required = {"file", "pct", "diffs", "cause", "flags", "techniques", "related",
+                            "dependencies", "seconds", "attempts"}
+                missing = required.difference(row)
+                if missing:
+                    raise ValueError(f"{journal}:{n} missing {missing}")
+                data = Path(row["file"]).read_bytes()
+                sha = digest(data)
+                headers = header_versions(row, data)
+                db.execute("INSERT OR IGNORE INTO snapshots VALUES(?,?)", (sha, data))
+            db.execute("INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?)",
+                       (key, journal.stem.removesuffix("-wins"), address(row["va"]), won,
+                        100 if won else row["pct"], now, len(verified), line, sha, json.dumps(headers)))
+
+
+def retry_queue(db, verified):
+    matched = dict(db.execute("SELECT va,recorded FROM matched"))
+    wins = [(at, json.loads(payload)) for at, payload in db.execute(
+        "SELECT recorded,payload FROM events WHERE won=1") if address(json.loads(payload)["va"]) in verified]
+    queue = []
+    for va, last, total in db.execute("SELECT va,max(recorded),max(total) FROM events WHERE won=0 GROUP BY va"):
+        if va in verified:
+            continue
+        payload, snapshot, headers = db.execute(
+            "SELECT payload,snapshot,headers FROM events WHERE va=? AND won=0 ORDER BY pct DESC,recorded DESC LIMIT 1",
+            (va,)).fetchone()
+        row = json.loads(payload)
+        reasons = []
+        for name in values(row["related"]) + values(row["dependencies"]):
+            match = re.search(r"(1[0-9a-f]{8})$", str(name), re.I)
+            if match and matched.get(address(match[1]), 0) > last:
+                reasons.append(f"matched {name}")
+        for name, old in json.loads(headers).items():
+            if Path(name).exists() and digest(Path(name).read_bytes()) != old:
+                reasons.append(f"changed {name}")
+        if len(verified) >= total + 250:
+            reasons.append("250 more matches")
+        keywords = set(re.findall(r"[a-z]{5,}", str(row["cause"]).lower()))
+        for at, win in wins:
+            if at > last and keywords.intersection(re.findall(r"[a-z]{5,}", str(win["techniques"]).lower())):
+                reasons.append(f"technique from {win['va']}")
+        if reasons:
+            queue.append(dict(va=va, pct=row["pct"], file=row["file"], snapshot=snapshot,
+                              reasons=sorted(set(reasons))))
+    queue.sort(key=lambda r: -r["pct"])
+    (WORK / "retries.json").write_text(json.dumps(queue, indent=2))
+    return queue
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--restore", help="Write the best archived draft for a VA into build/phase2/restored")
+    args = ap.parse_args()
+    WORK.mkdir(parents=True, exist_ok=True)
+    report = json.loads(Path("build/match_results.json").read_text())
+    verified = {address(k) for k, v in report["functions"].items() if v["exact"]}
+    with sqlite3.connect(INDEX) as db:
+        ingest(db, verified)
+        queue = retry_queue(db, verified)
+        pending = {v for v, in db.execute("SELECT DISTINCT va FROM events WHERE won=0")}
+        print(f"Deferred {len(pending)}, subsequently verified {len(pending & verified)}, ready to revisit {len(queue)}")
+        if args.restore:
+            va = address(args.restore)
+            record = db.execute("""SELECT data,hash FROM events JOIN snapshots ON hash=snapshot
+                                   WHERE va=? ORDER BY pct DESC,recorded DESC LIMIT 1""", (va,)).fetchone()
+            if not record:
+                ap.error(f"No archived draft for {va}")
+            target = WORK / "restored" / f"{va}_{record[1][:12]}.cpp"
+            target.parent.mkdir(exist_ok=True)
+            with target.open("xb") as f:
+                f.write(record[0])
+            print(target)
+
+
+if __name__ == "__main__":
+    main()

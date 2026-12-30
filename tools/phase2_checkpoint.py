@@ -1,0 +1,85 @@
+"""Verify a stable batch and optionally commit and push a Phase 2 checkpoint."""
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import verify_match as vm
+
+OUT = Path("build/phase2")
+PROGRESS = "dashboard/data/progress.json"
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args]).decode().strip()
+
+
+def run(*args):
+    subprocess.run([sys.executable, "tools/" + args[0] + ".py", *args[1:]], check=True)
+
+
+def changes():
+    return sorted(set(git("diff", "--name-only", "HEAD").splitlines()
+                      + git("ls-files", "--others", "--exclude-standard").splitlines()))
+
+
+def snapshot():
+    return {p: hashlib.sha256(Path(p).read_bytes()).digest() for p in changes()
+            if p not in (PROGRESS, "dashboard/data/drafts.json") and Path(p).is_file()}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--publish", action="store_true")
+    ap.add_argument("--include", nargs="*", default=[], help="Additional reviewed files to include")
+    opts = ap.parse_args()
+    if git("branch", "--show-current") != "main":
+        ap.error("Expected main")
+    OUT.mkdir(exist_ok=True, parents=True)
+    head = git("rev-parse", "HEAD")
+    before = json.loads(git("show", f"HEAD:{PROGRESS}"))["summary"]
+    state = snapshot()
+    other = [f for f in state if not f.startswith("src/") and f not in opts.include]
+    if other or git("diff", "--diff-filter=D", "--name-only", "HEAD"):
+        ap.error(f"Review unrelated changes or deletions before checkpointing {other}")
+    files = [f for f in state if f.endswith(".cpp")]
+    if files:
+        run("verify_match", "--check-only", *files)
+        run("audit_relocs", "--compile", "--strict", *files)
+    owners = {}
+    for file in Path("src").rglob("*.cpp"):
+        for directive in vm.parse_directives(file)[3]:
+            va = int(directive["va"], 16)
+            if va in owners:
+                raise ValueError(f"Duplicate {va:#x} in {file} and {owners[va]}")
+            owners[va] = file
+    audit = OUT / "audit.json"
+    run("audit_relocs", "--compile", "--strict", "--json", str(audit))
+    run("verify_match", "--quiet")
+    results = json.loads(Path("build/match_results.json").read_text())
+    checked = json.loads(audit.read_text())
+    if (results["compile_errors"] or checked["incomplete"] or
+            checked["audited_funcs"] != len(owners) or results["total_exact"] != len(owners) or
+            {int(k, 16) for k, v in results["functions"].items() if v["exact"]} != set(owners)):
+        raise ValueError("Coverage of the full verification and relocation audit differs")
+    after = json.loads(Path(PROGRESS).read_text())["summary"]
+    count = after["matched_funcs"] - before["matched_funcs"]
+    size = after["matched_bytes"] - before["matched_bytes"]
+    print(f"Added {count} game functions and {size:,} bytes, {len(owners):,} unique addresses")
+    run("deferred_work")
+    if not opts.publish:
+        return
+    if count <= 0 or size <= 0 or snapshot() != state or head != git("rev-parse", "HEAD"):
+        raise ValueError("No gain or working tree changed during verification")
+    git("add", "--", *state, PROGRESS)
+    subprocess.run(["git", "diff", "--cached", "--check"], check=True)
+    if snapshot() != state or set(git("diff", "--cached", "--name-only").splitlines()) != set(state) | {PROGRESS}:
+        raise ValueError("Staged files changed during verification")
+    print(git("commit", "-m", f"Match {count} more game functions covering {size:,} bytes"))
+    subprocess.run(["git", "push", "origin", "main"], check=True)
+
+
+if __name__ == "__main__":
+    main()

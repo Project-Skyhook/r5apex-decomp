@@ -106,3 +106,7 @@ public:
         }
     }
 };
+
+static_assert(sizeof(CUtlMemory<int>) == 0x18, "Unexpected sizeof(CUtlMemory<int>)");
+static_assert(offsetof(CUtlMemory<int>, m_nAllocationCount) == 0x08, "Unexpected offsetof(CUtlMemory<int>, m_nAllocationCount)");
+static_assert(offsetof(CUtlMemory<int>, m_nGrowSize) == 0x10, "Unexpected offsetof(CUtlMemory<int>, m_nGrowSize)");

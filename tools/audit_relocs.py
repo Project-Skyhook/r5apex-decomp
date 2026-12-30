@@ -237,7 +237,7 @@ def main() -> None:
     parser.add_argument("--all", action="store_true", help="Display all findings without truncation")
     parser.add_argument("--json", dest="json_out", default=None, help="Optional path to write full JSON audit report")
     parser.add_argument("--jobs", "-j", type=int, default=max(2, (os.cpu_count() or 4)), help="Parallel jobs")
-    parser.add_argument("--strict", action="store_true", help="Exit 1 if any call/jmp or string mismatch is found")
+    parser.add_argument("--strict", action="store_true", help="Require complete unit and symbol coverage and zero discrepancies")
     args = parser.parse_args()
 
     cfg = vm.load_config()
@@ -283,9 +283,12 @@ def main() -> None:
             msvc_env = vm.capture_vcvars_env(vcvars_path)
 
     work_items = []
+    incomplete = []
     for cpp in cpp_files:
         extra_flags, remove_flags, use_ltcg, directives = vm.parse_directives(cpp)
         if not directives:
+            if args.units:
+                incomplete.append(f"{cpp}: no function annotations")
             continue
         try:
             rel_obj = cpp.relative_to(src_dir).with_suffix(".obj")
@@ -349,16 +352,19 @@ def main() -> None:
         for rel_cpp, directives, use_ltcg, obj_syms, err in ex.map(_process_unit, work_items):
             if err or obj_syms is None:
                 skipped_units += 1
+                incomplete.append(f"{rel_cpp}: {err or 'missing compiled symbols'}")
                 continue
             audited_units += 1
 
             for d in directives:
                 sym = d["symbol"]
                 if sym not in obj_syms:
+                    incomplete.append(f"{rel_cpp}: missing symbol {sym}")
                     continue
                 try:
                     va = int(d["va"], 16)
                 except ValueError:
+                    incomplete.append(f"{rel_cpp}: invalid VA for {sym}")
                     continue
                 audited_funcs += 1
                 fn_meta = func_by_va.get(va)
@@ -474,6 +480,11 @@ def main() -> None:
                 f"compiled={m['compiled_preview']} != PE@{m['pe_va']}={m['pe_preview']}"
             )
 
+    if not work_items:
+        incomplete.append("No annotated units selected")
+    for reason in incomplete:
+        print(f"[audit_relocs] Incomplete: {reason}")
+
     if args.json_out:
         out_p = Path(args.json_out)
         out_p.parent.mkdir(parents=True, exist_ok=True)
@@ -482,6 +493,7 @@ def main() -> None:
             "audited_units": audited_units,
             "audited_funcs": audited_funcs,
             "skipped_units": skipped_units,
+            "incomplete": incomplete,
             "unambiguous_symbols": len(unambiguous_sym_to_va),
             "ambiguous_symbols": ambiguous_syms,
             "checked_calls_jmps": checked_calls_jmps,
@@ -494,7 +506,7 @@ def main() -> None:
         out_p.write_text(json.dumps(payload, indent=2), encoding="utf-8")
         print(f"\n[audit_relocs] Wrote JSON report to {out_p}")
 
-    if args.strict and (call_jmp_mismatches or string_mismatches):
+    if args.strict and (incomplete or call_jmp_mismatches or string_mismatches):
         sys.exit(1)
 
 

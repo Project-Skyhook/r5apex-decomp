@@ -1620,9 +1620,6 @@ struct B1_UTLStr
 
 extern "C" {
 extern B1_NetVarDesc g_b1NetVars[];
-extern B1_BaseObj* g_b1GuiSys;
-extern u8 g_b1FlagE8;
-extern u8 g_b1FlagF8;
 extern B1_BaseObj* g_b1EngineClient;
 extern B1_PanelMgr* g_b1PanelMgr;
 extern B1_BaseObj* g_b1PanelList;
@@ -1654,7 +1651,6 @@ extern const char s_b1BtnErr[];
 extern const char s_b1NotBool[];
 
 B1_BaseObj* B1_ResolveNetVarEnt(u8* ent, B1_NetVarDesc* desc);
-void B1_EmitCmd(void* dst, const char* cmd);
 void B1_Warning(const char* fmt, ...);
 const char* B1_GetMenuName();
 void B1_SetFrameTitle(void* frame, const char* title);
@@ -1684,21 +1680,6 @@ const char* B1_KV_GetString(B1_KV* kv, const char* key, const char* def);
 const char* B1_Stristr(const char* haystack, const char* needle);
 s32 B1_Stricmp(const char* a, const char* b);
 B1_SQObj* B1_GetEntScriptObj(u8* ent);
-}
-
-// @decomp symbol=B1_EmitGuiCommand_804C10 status=cleaned va=0x140804c10
-extern "C" void B1_EmitGuiCommand_804C10(void* dst, const char* cmd, const char* alt)
-{
-    if (!cmd[0] && !alt[0])
-        return;
-    typedef s32 (__fastcall *FnBegin)(B1_BaseObj*);
-    typedef void (__fastcall *FnEnd)(B1_BaseObj*, s32);
-    typedef void (__fastcall *FnFlush)(B1_BaseObj*, s32, s32);
-    s32 tok = ((FnBegin)g_b1GuiSys->vtbl[1])(g_b1GuiSys);
-    if (cmd[0] && (!g_b1FlagE8 || g_b1FlagF8))
-        B1_EmitCmd(dst, cmd);
-    ((FnEnd)g_b1GuiSys->vtbl[0])(g_b1GuiSys, tok);
-    ((FnFlush)g_b1GuiSys->vtbl[3])(g_b1GuiSys, 0, 1);
 }
 
 // @decomp symbol=B1_SQ_TableGetString_8EE670 status=cleaned va=0x1408ee670

@@ -60,25 +60,27 @@ python decomp/tools/diff_func.py Host_Init
 
 ### 3. Add a Matching C++ Unit and Verify Byte-for-Byte
 
-Create a file under `decomp/src/<subsystem>/<unit>.cpp`:
-
-```cpp
-#include "decomp_types.h"
-
-// @decomp va=0x140462930 symbol=CreateGlobalMemAlloc status=cleaned name=CreateGlobalMemAlloc subsys=engine_core
-extern "C" DECOMP_NOINLINE void* CreateGlobalMemAlloc()
-{
-    ...
-}
-```
-
-Then run:
+Run these commands from the repository root. Start with a draft in `build/wip/` and select an unclaimed address in the function catalog.
 
 ```powershell
-python decomp/tools/verify_match.py --verbose
+python tools/verify_match.py --check-only build/wip/example.cpp
+python tools/audit_relocs.py --compile --strict build/wip/example.cpp
 ```
 
-This compiles every unit with MSVC x64 (`/Gy`), extracts the exact function bytes and COFF relocations from the `.obj`, compares byte-for-byte against `game/r5apex.exe`, prints side-by-side ASM diffs for any mismatches, and updates `dashboard/data/progress.json`.
+For a near match, try `python tools/auto_perm.py build/wip/example.cpp --out build/wip/candidate.cpp`. The search shares compiler setup across trials. Use `--va` to focus on one function in a multi-function file. **Target only** means other functions still differ. Only **EXACT!** means the entire candidate passed verification and the strict audit. Review any saved draft for correct semantics and run both commands on its final contents.
+
+Keep one implementation per address. Check existing claims with `verify_match.parse_directives`, which accepts annotation fields in any order. After both checks pass, place the code in the appropriate module under `src/` and repeat both checks on that file. Use `--verbose` on the verifier for assembly differences.
+
+Before publishing, run the full checks and confirm the totals agree.
+
+```powershell
+python tools/audit_relocs.py --compile --strict
+if ($LASTEXITCODE -ne 0) { throw "Relocation audit failed" }
+python tools/verify_match.py --quiet
+if ($LASTEXITCODE -ne 0) { throw "Verification failed" }
+```
+
+The audit checks resolvable direct calls and jumps and full string literals. Review unresolved targets and data offsets separately. Full verification rejects duplicate addresses, requires all annotated functions to match and refreshes the dashboard on success. Use `--check-only` for a dry run.
 
 ## Exact Compiler Note (MSVC 14.13)
 

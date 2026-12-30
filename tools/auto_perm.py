@@ -2,9 +2,9 @@
 """
 MSVC 14.13 local mini-permuter for 95-99.99% near-match WIP drafts.
 
-Tests compiler flag matrices, /LTCG toggles, local variable declaration swaps,
-and memory barrier insertions in parallel using verify_match.py --check-only.
-Automatically saves any 100.00% [EXACT MATCH] or strictly improved variant.
+Tests compiler flag matrices, /LTCG toggles,
+and declaration order in parallel with the shared verifier.
+Use --out to save an improved draft. Exact winners must also pass the strict audit.
 
 Usage:
     python tools/auto_perm.py build/wip/foo.cpp
@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import json
 import re
 import subprocess
 import sys
@@ -23,11 +24,10 @@ import tempfile
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+import pefile
+import verify_match as vm
 
-RESULT_RE = re.compile(
-    r"^\s*\[(EXACT MATCH|DIFF \(([\d.]+)%\))\s*\]\s+(0x[0-9a-fA-F]+)\s+(\S+)\s+\(target=(\d+)B,\s+compiled=(\d+)B"
-)
+ROOT = Path(__file__).resolve().parent.parent
 
 FLAG_PRESETS = [
     ("baseline", "", ""),
@@ -91,39 +91,82 @@ def generate_local_decl_swaps(src: str, max_variants: int = 24) -> list[tuple[st
     return variants
 
 
-def eval_variant(args_tuple: tuple[str, str, Path, str | None]) -> dict:
-    name, code, tmp_dir, target_va = args_tuple
-    p = tmp_dir / f"perm_{name}.cpp"
-    p.write_text(code, encoding="utf-8")
-    cmd = [sys.executable, str(ROOT / "tools" / "verify_match.py"), "--check-only", str(p)]
-    res = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, errors="ignore")
-    best = None
-    for line in res.stdout.splitlines():
-        m = RESULT_RE.match(line)
-        if not m:
-            continue
-        is_exact = m.group(1) == "EXACT MATCH"
-        pct = 100.0 if is_exact else float(m.group(2))
-        va = m.group(3).lower()
-        if target_va and va != target_va.lower():
-            continue
-        tbytes = int(m.group(5))
-        cbytes = int(m.group(6))
-        row = {
-            "name": name,
-            "exact": is_exact,
-            "pct": pct,
-            "va": va,
-            "target": tbytes,
-            "compiled": cbytes,
-            "size_delta": abs(tbytes - cbytes),
-            "code": code,
-        }
-        if best is None or (row["exact"] and not best["exact"]) or (row["pct"] > best["pct"]):
-            best = row
-    if best is None:
-        return {"name": name, "exact": False, "pct": -1.0, "va": "", "target": 0, "compiled": 0, "size_delta": 999999, "code": code}
-    return best
+class Search:
+    """Share immutable target bytes and compiler setup across independent builds."""
+
+    def __init__(self, path: Path, target_va: str | None):
+        cfg = vm.load_config()
+        self.flags = cfg["expected_compiler"]["default_flags"]
+        src = ROOT / cfg["paths"]["src_dir"]
+        self.includes = [src, src / "common", src / "public"]
+        self.cl, vc, _ = vm.find_msvc_cl(None)
+        if not self.cl:
+            raise SystemExit("MSVC compiler unavailable")
+        self.env = vm.capture_vcvars_env(vc)
+        self.directives = vm.parse_directives(path)[3]
+        vas = [int(d["va"], 16) for d in self.directives]
+        if not vas or len(vas) != len(set(vas)):
+            raise SystemExit("Expected unique annotated functions")
+        self.focus = int(target_va, 16) if target_va else None
+        if self.focus is not None and self.focus not in vas:
+            raise SystemExit("--va is absent from this unit")
+        catalog = ROOT / cfg["paths"]["functions_db"]
+        sizes = {int(f["va"], 16): f["size"] for f in json.loads(catalog.read_bytes())["functions"]}
+        self.raw = (ROOT / cfg["binary_path"]).read_bytes()
+        pe = pefile.PE(data=self.raw, fast_load=True)
+        self.base = pe.OPTIONAL_HEADER.ImageBase
+        self.sections = {s.Name.rstrip(b"\0").decode("latin1"): s for s in pe.sections}
+        self.targets = {v: pe.get_data(v - self.base, sizes[v]) for v in vas}
+
+    def evaluate(self, task):
+        name, code, folder = task
+        path = folder / f"{folder.name}_{name}.cpp"
+        path.write_text(code, encoding="utf-8")
+        extra, remove, ltcg, directives = vm.parse_directives(path)
+        if directives != self.directives:
+            return None
+        flags = [f for f in self.flags if f not in remove] + extra
+        obj = path.with_suffix(".obj")
+        if ltcg:
+            ok, _, dll, link_map = vm.compile_ltcg_unit(
+                self.cl, path, obj, flags, self.includes, directives, env=self.env)
+            if not ok:
+                return None
+            syms = vm.parse_ltcg_dll(dll, link_map)
+        else:
+            ok, _ = vm.compile_unit(self.cl, None, path, obj, flags, self.includes, env=self.env)
+            if not ok:
+                return None
+            syms = vm.parse_coff_obj(obj)
+        rows = {}
+        for d in directives:
+            va = int(d["va"], 16)
+            c = syms.get(d["symbol"])
+            if c is None:
+                return None
+            rows[va] = vm.compare_bytes(self.targets[va], c["bytes"], c["reloc_mask"],
+                                        c["relocs"], va - self.base, self.raw, self.sections)
+        selected = [rows[self.focus]] if self.focus is not None else list(rows.values())
+        target = sum(r["target_size"] for r in selected)
+        compiled = sum(r["compiled_size"] for r in selected)
+        delta = sum(abs(r["target_size"] - r["compiled_size"]) for r in selected)
+        span = sum(max(r["target_size"], r["compiled_size"]) for r in selected)
+        diff = sum(r["mismatch_count"] for r in selected)
+        return dict(name=name, code=code, path=path, target=target, compiled=compiled,
+                    size_delta=delta, pct=100 * (1 - diff / max(1, span)),
+                    errors={v: r["mismatch_count"] for v, r in rows.items()},
+                    exact=all(r["exact"] for r in rows.values()))
+
+
+def passes_gates(path):
+    for script, flags in [("verify_match.py", ["--check-only"]),
+                          ("audit_relocs.py", ["--compile", "--strict"])]:
+        cmd = [sys.executable, str(ROOT / "tools" / script), *flags, str(path)]
+        run = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        if run.returncode:
+            print(run.stdout, run.stderr, file=sys.stderr)
+            return False
+    return True
 
 
 def main() -> None:
@@ -145,25 +188,48 @@ def main() -> None:
         variants.extend(generate_local_decl_swaps(src))
 
     t0 = time.time()
-    results = []
+    search = Search(src_path, args.va)
     perm_root = ROOT / "build" / "wip" / "_perm_tmp"
     perm_root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="p_", dir=str(perm_root)) as td:
         tmp_dir = Path(td)
-        tasks = [(n, c, tmp_dir, args.va) for n, c in variants]
+        unique = {}
+        for name, code in variants:
+            unique.setdefault(code, name)
+        tasks = [(name, code, tmp_dir) for code, name in unique.items()]
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as ex:
-            for r in ex.map(eval_variant, tasks):
-                results.append(r)
-
-    valid = [r for r in results if r["pct"] >= 0]
+            results = list(ex.map(search.evaluate, tasks))
+        base = results[0]
+        valid = []
+        protected = {}
+        if base:
+            for va, errors in base["errors"].items():
+                if search.focus is None and errors == 0:
+                    protected[va] = 0
+                elif search.focus is not None and va != search.focus:
+                    protected[va] = errors
+        winner = False
+        for row in results:
+            if row is None:
+                continue
+            if any(row["errors"][va] > n for va, n in protected.items()):
+                continue
+            if row["exact"]:
+                if winner or not passes_gates(row["path"]):
+                    continue
+                winner = True
+            valid.append(row)
     valid.sort(key=lambda r: (not r["exact"], -r["pct"], r["size_delta"]))
     dt = time.time() - t0
 
-    base = next((r for r in results if r["name"] == "baseline"), None)
     base_pct = base["pct"] if base else -1.0
-    print(f"[auto_perm] Tested {len(variants)} variants in {dt:.2f}s | Baseline: {base_pct:.2f}%")
+    print(f"[auto_perm] Tested {len(tasks)} unique variants in {dt:.2f}s | Baseline: {base_pct:.2f}%")
+    if not valid:
+        raise SystemExit("No usable variants")
     for r in valid[:12]:
-        tag = "EXACT!" if r["exact"] else f"{r['pct']:6.2f}%"
+        tag = "EXACT!" if r["exact"] else f"DIFF {r['pct']:6.2f}%"
+        if search.focus is not None and not r["exact"] and not r["errors"][search.focus]:
+            tag = "Target only"
         delta = r["pct"] - base_pct if base_pct >= 0 else 0.0
         print(f"  {tag:8s} ({delta:+6.2f}%)  {r['compiled']:5d}/{r['target']:5d}B  {r['name']}")
 

@@ -3593,22 +3593,6 @@ void T15_FnA();
 void T15_FnB();
 }
 
-// @decomp symbol=T15_FindOrCreateFont_92C820 status=cleaned va=0x14092c820
-extern "C" s32 T15_FindOrCreateFont_92C820(void* unused, const char* name)
-{
-    (void)unused;
-    typedef s32 (__fastcall *FnFind)(T15_BaseObj*, const char*);
-    s32 font = ((FnFind)g_t15VguiSystem->vtbl[0x130 / 8])(g_t15VguiSystem, name);
-    if (font == -1)
-    {
-        typedef s32 (__fastcall *FnCreate)(T15_BaseObj*, s32);
-        font = ((FnCreate)g_t15VguiSystem->vtbl[0x1a0 / 8])(g_t15VguiSystem, 0);
-        typedef void (__fastcall *FnSet)(T15_BaseObj*, s32, const char*, s32, bool);
-        ((FnSet)g_t15VguiSystem->vtbl[0x140 / 8])(g_t15VguiSystem, font, name, 1, false);
-    }
-    return font;
-}
-
 // @decomp symbol=T15_TraceBox_8AEEC0 status=cleaned va=0x1408aeec0
 extern "C" void T15_TraceBox_8AEEC0(T15_BaseObj* self, void* a, void* b, s32 mask, void* extra, s32 group, void* outTrace)
 {
@@ -3646,28 +3630,6 @@ extern "C" void T15_ScrollBar_Layout_9396E0(T15_ScrollBar* self)
         ((FnInv)self->m_pTarget->vtbl[0x240 / 8])(self->m_pTarget, 0, 0);
     }
     T15_InvalidateLayout(self);
-}
-
-// @decomp symbol=T15_SlotPanel_TickA_937B30 status=cleaned va=0x140937b30
-extern "C" void T15_SlotPanel_TickA_937B30(T15_SlotPanel* self)
-{
-    typedef s32 (__fastcall *FnCheck)(T15_BaseObj*);
-    if (!((FnCheck)self->vtbl[0x8e0 / 8])(self))
-        return;
-    typedef bool (__fastcall *FnIsVis)(T15_BaseObj*);
-    if (((FnIsVis)self->vtbl[0x140 / 8])(self))
-    {
-        typedef void (__fastcall *FnOn)(T15_BaseObj*);
-        ((FnOn)self->vtbl[0x230 / 8])(self);
-    }
-    for (int i = 0; i < 2; ++i)
-    {
-        if (self->m_pKids[i])
-        {
-            typedef void (__fastcall *FnAct)(T15_BaseObj*, s32);
-            ((FnAct)self->m_pKids[i]->vtbl[8 / 8])(self->m_pKids[i], 2);
-        }
-    }
 }
 
 // @decomp symbol=T15_SlotPanel_TickB_92DEF0 status=cleaned va=0x14092def0

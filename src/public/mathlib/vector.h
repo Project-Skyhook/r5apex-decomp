@@ -45,3 +45,10 @@ struct Color32
     u8 b;
     u8 a;
 };
+
+static_assert(sizeof(Vector2D) == 8, "Unexpected sizeof(Vector2D)");
+static_assert(sizeof(Vector) == 12, "Unexpected sizeof(Vector)");
+static_assert(sizeof(Vector4D) == 16, "Unexpected sizeof(Vector4D)");
+static_assert(sizeof(QAngle) == 12, "Unexpected sizeof(QAngle)");
+static_assert(sizeof(Quaternion) == 16, "Unexpected sizeof(Quaternion)");
+static_assert(sizeof(Color32) == 4, "Unexpected sizeof(Color32)");

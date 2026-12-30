@@ -46,3 +46,6 @@ public:
         m_Memory.Purge();
     }
 };
+
+static_assert(sizeof(CUtlVector<int>) == 0x20, "Unexpected sizeof(CUtlVector<int>)");
+static_assert(offsetof(CUtlVector<int>, m_Size) == 0x18, "Unexpected offsetof(CUtlVector<int>, m_Size)");

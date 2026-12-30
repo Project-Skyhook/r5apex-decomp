@@ -3591,7 +3591,6 @@ struct NM_EntHandleInfo
 extern "C" {
 extern NM_EntEntry g_nmEntList[];      // 0x141f33f58
 extern NM_IMemAlloc* g_pMemAlloc;      // 0x14d40b528
-extern u8* g_nmAiSettings;             // 0x16570c5c0
 extern u8* g_nmWepInfoArr;             // 0x142327de8
 extern u16 g_nmInvalidWepIdx;          // 0x14286b498
 extern void* g_nmWepLookup;            // 0x14d415020
@@ -3681,37 +3680,6 @@ extern "C" void NM_KvLookup927(u8* self, const char* key, u8* outFlag)
     (*(Fn*)(*(u8**)self + 0x9f8))(self, val, outFlag);
 }
 
-// ---------------------------------------------------------------------------
-// @decomp symbol=NM_CheckAiState8CE status=cleaned va=0x1408cee50
-extern "C" bool NM_CheckAiState8CE(u8* self)
-{
-    typedef bool (__fastcall *FnBool)(u8*);
-    u8** vtbl = *(u8***)self;
-    if (((FnBool)vtbl[0x4d8 / 8])(self))
-        return true;
-    vtbl = *(u8***)self;
-    if (!((FnBool)vtbl[0x598 / 8])(self))
-        return false;
-    s32 idx = *(s32*)(self + 0x1a34);
-    s32 state = *(s32*)(g_nmAiSettings + (s64)idx * 0x1ac8 + 0xf90);
-    switch (state)
-    {
-    case 0:
-    case 1:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 10:
-    case 15:
-    case 16:
-        return true;
-    default:
-        return false;
-    }
-}
-
 // ===========================================================================
 // Client entity single-call helpers (Wave 9 batch 1)
 
@@ -3752,13 +3720,6 @@ struct OC_HashEntry
     u64 m_nPad2;
 };
 
-struct OC_ScriptNetCat
-{
-    s32 m_nMax[5];
-    s32 m_nCur[5];
-    u8 _pad[0x1e4]; // sizeof = 0x20c (524)
-};
-
 struct OC_EntLink
 {
     u8 _pad[0x18];
@@ -3781,9 +3742,6 @@ extern u8* g_ocGlobals;
 extern u8* g_ocStateFlags;
 extern void* g_ocVtblEntList;
 extern void (*g_ocTailDtor)(void*);
-extern OC_ScriptNetCat g_ocNetCats[];
-extern const char* g_ocCatNames[];
-extern const char s_ocTooMany[];
 extern OC_HashEntry g_ocHash[];
 extern void* g_ocVtblDoor0;
 extern void* g_ocVtblDoor10;
@@ -3801,7 +3759,6 @@ u8* OC_GetViewEnt();
 void OC_UpdateView(u8* ent);
 u8* OC_StepNodeA(u8* node, s32 mode);
 u8* OC_StepNodeB(u8* node, s32 mode);
-void OC_Warning(const char* fmt, ...);
 void OC_BaseCtor696(u8* self);
 u8 OC_GetGameMode();
 void OC_HashRead8(u8* table, s32 key, s32 size, u64* outVal);
@@ -3815,19 +3772,4 @@ static __forceinline void* OC_GetEntity(u32 h)
     if (e->m_nSerial != (s32)(h >> 16))
         return nullptr;
     return e->m_pEnt;
-}
-
-// @decomp symbol=OC_AllocScriptNetVar_888DD0 status=cleaned va=0x140888dd0
-extern "C" s32 OC_AllocScriptNetVar_888DD0(OC_ScriptNetCat* cat, s32 slot, const char* name)
-{
-    s32 cur = cat->m_nCur[slot];
-    s32 max = cat->m_nMax[slot];
-    if (cur >= max)
-    {
-        s64 idx = cat - g_ocNetCats;
-        OC_Warning(s_ocTooMany, name, g_ocCatNames[idx], max);
-        return -1;
-    }
-    cat->m_nCur[slot] = cur + 1;
-    return cur;
 }

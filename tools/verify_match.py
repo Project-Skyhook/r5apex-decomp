@@ -269,7 +269,8 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path) -> dict[str, dict]:
     import capstone
     from capstone.x86 import X86_OP_MEM, X86_REG_RIP
 
-    pe = pefile.PE(str(dll_path), fast_load=False)
+    # Keep the temporary DLL removable while parsed sections are still referenced.
+    pe = pefile.PE(data=dll_path.read_bytes(), fast_load=False)
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     md.detail = True
 
@@ -1036,10 +1037,19 @@ def main():
     include_dirs = [src_dir, src_dir / "common", src_dir / "public"]
 
     work_items = []
+    owners = {}
+    output_paths = set()
     for cpp in cpp_files:
         extra_flags, remove_flags, use_ltcg, directives = parse_directives(cpp)
         if not directives:
+            if args.units:
+                parser.error(f"No function annotations in {cpp}")
             continue
+        for directive in directives:
+            va = int(directive["va"], 16)
+            if va in owners:
+                parser.error(f"Duplicate VA {va:#x} in {owners[va]} and {cpp}")
+            owners[va] = cpp
         remove_set = set(remove_flags)
         unit_flags = [f for f in default_flags if f not in remove_set] + extra_flags
         try:
@@ -1047,7 +1057,13 @@ def main():
         except ValueError:
             rel_obj = Path("_wip") / cpp.with_suffix(".obj").name
         obj_path = build_dir / "obj" / rel_obj
+        if obj_path in output_paths:
+            parser.error(f"Multiple units would overwrite {obj_path}")
+        output_paths.add(obj_path)
         work_items.append((cpp, obj_path, unit_flags, use_ltcg, directives))
+
+    if not work_items:
+        parser.error("No annotated units selected")
 
     def _compile_task(item):
         cpp, obj_path, flags, use_ltcg, directives = item
@@ -1067,7 +1083,7 @@ def main():
     # Preserve previously verified results when running on a subset of units
     res_path = build_dir / "match_results.json"
     results_map: dict[str, dict] = {}
-    if args.units and res_path.exists():
+    if args.units and not args.check_only and res_path.exists():
         results_map = json.loads(res_path.read_text(encoding="utf-8")).get("functions", {})
 
     total_checked = 0
@@ -1169,6 +1185,10 @@ def main():
                 "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             }
 
+    if not args.check_only and (compile_errors or total_exact != len(owners)):
+        sys.exit(f"[verify] Failed: {total_exact}/{len(owners)} exact, "
+                 f"{compile_errors} compile errors. Results and dashboard unchanged.")
+
     if not args.check_only:
         build_dir.mkdir(parents=True, exist_ok=True)
         exact_all = sum(1 for v in results_map.values() if v.get("exact"))
@@ -1189,7 +1209,7 @@ def main():
         if not args.no_export:
             export_script = ROOT / "tools" / "export_dashboard_data.py"
             if export_script.exists():
-                subprocess.run([sys.executable, str(export_script)], check=False)
+                subprocess.run([sys.executable, str(export_script)], check=True)
     else:
         print(
             f"[verify] Check-only: {total_exact}/{total_checked} exact byte matches "

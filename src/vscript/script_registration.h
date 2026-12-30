@@ -1,6 +1,7 @@
 #pragma once
 
 #include "tier1/utlvector.h"
+#include "native_registration.h"
 #include <stddef.h>
 
 extern "C" void Obj1E9_ClearField18(void* vector);
@@ -52,5 +53,3 @@ static_assert(sizeof(ScriptFuncBinding) == 0x68, "Script binding layout");
 
 extern "C" s64 CSquirrelVM_RegisterFunction(void* vm, void* binding, bool isStatic);
 extern "C" void CSquirrelVM_RegisterConstant(void* vm, const char* name, s32 value);
-extern "C" s64 Register_141058EA0(void* vm, ScriptRegistration::ScriptFuncBinding* binding,
-                                    void* classDesc, bool isStatic, bool flag);

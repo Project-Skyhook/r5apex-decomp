@@ -58,7 +58,11 @@ struct ScriptFuncBinding
     u8           m_bIsStatic;
     u8           pad_2a[2];
     s32          m_nFlags;
-    u64          m_nParamTypesAddress;
+    union
+    {
+        u64 m_nParamTypesAddress;
+        const char* m_pParamTypes;
+    };
     s32          m_nParamCount;
     s32          m_nReturnType;
     ParamTypeVec m_ParamVec;

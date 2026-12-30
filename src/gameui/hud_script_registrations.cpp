@@ -4,6 +4,7 @@
 
 #include "tier1/utl_int_memory.h"
 #include "tier0/platform.h"
+#include "vscript/native_registration.h"
 #include "tier0/memalloc_init.h"
 
 // ---------------------------------------------------------------------------
@@ -49,7 +50,6 @@ namespace DamageIndicatorScriptReg {
 extern "C"
 {
     extern void* g_pClientScriptVM;
-    void ScriptVM_RegisterBinding(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void ScriptAdapter_1409c3e40();
     void ScriptAdapter_1409c3d90();
     void ScriptAdapter_1409c3c70();
@@ -91,7 +91,7 @@ extern "C" void RegisterDamageIndicatorScriptFunctions()
         ScriptParamVec_AddParam(s_dmg_0.m_ParamVec, 3);
         ScriptParamVec_AddParam(s_dmg_0.m_ParamVec, 1);
         s_dmg_0.m_pAdapter = (void*)&ScriptAdapter_1409c3e40;
-        ScriptVM_RegisterBinding(vm, &s_dmg_0, 0, false, false);
+        Register_141058EA0(vm, &s_dmg_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_dmg_1;
@@ -113,7 +113,7 @@ extern "C" void RegisterDamageIndicatorScriptFunctions()
         ScriptParamVec_AddParam(s_dmg_1.m_ParamVec, 1);
         ScriptParamVec_AddParam(s_dmg_1.m_ParamVec, 6);
         s_dmg_1.m_pAdapter = (void*)&ScriptAdapter_1409c3d90;
-        ScriptVM_RegisterBinding(vm, &s_dmg_1, 0, false, false);
+        Register_141058EA0(vm, &s_dmg_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_dmg_2;
@@ -132,7 +132,7 @@ extern "C" void RegisterDamageIndicatorScriptFunctions()
         EnsureCapacity_140317430(&s_dmg_2.m_ParamVec, 1);
         ScriptParamVec_AddParam(s_dmg_2.m_ParamVec, 0xd);
         s_dmg_2.m_pAdapter = (void*)&ScriptAdapter_1409c3c70;
-        ScriptVM_RegisterBinding(vm, &s_dmg_2, 0, false, false);
+        Register_141058EA0(vm, &s_dmg_2, 0, false, false);
     }
 }
 } // namespace DamageIndicatorScriptReg
@@ -427,7 +427,6 @@ namespace ClientSoundScriptReg {
 extern "C"
 {
     extern void* g_pClientScriptVM;
-    void ScriptVM_RegisterBinding(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void ScriptAdapter_1409b5120();
     void ScriptAdapter_1409b54d0();
     void ScriptAdapter_1409b5700();
@@ -482,7 +481,7 @@ extern "C" void RegisterClientSoundFunctions()
         EnsureCapacity_140317430(&s_snd_0.m_ParamVec, 1);
         ScriptParamVec_AddParam(s_snd_0.m_ParamVec, 0x22);
         s_snd_0.m_pAdapter = (void*)&ScriptAdapter_1409b6d60;
-        ScriptVM_RegisterBinding(vm, &s_snd_0, 0, false, false);
+        Register_141058EA0(vm, &s_snd_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_snd_1;
@@ -501,7 +500,7 @@ extern "C" void RegisterClientSoundFunctions()
         EnsureCapacity_140317430(&s_snd_1.m_ParamVec, 1);
         ScriptParamVec_AddParam(s_snd_1.m_ParamVec, 0x22);
         s_snd_1.m_pAdapter = (void*)&ScriptAdapter_1409b6c10;
-        ScriptVM_RegisterBinding(vm, &s_snd_1, 0, false, false);
+        Register_141058EA0(vm, &s_snd_1, 0, false, false);
     }
     {
         static ScriptFuncBinding s_snd_2;
@@ -520,7 +519,7 @@ extern "C" void RegisterClientSoundFunctions()
         EnsureCapacity_140317430(&s_snd_2.m_ParamVec, 1);
         ScriptParamVec_AddParam(s_snd_2.m_ParamVec, 0x5);
         s_snd_2.m_pAdapter = (void*)&ScriptAdapter_1409b6b60;
-        ScriptVM_RegisterBinding(vm, &s_snd_2, 0, false, false);
+        Register_141058EA0(vm, &s_snd_2, 0, false, false);
     }
     {
         static ScriptFuncBinding s_snd_3;
@@ -532,7 +531,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_3.m_pszFunction = "ScriptSound_EmitSoundOnEntity";
         s_snd_3.m_nFlags = 0;
         s_snd_3.m_pAdapter = (void*)&ScriptAdapter_1409b5120;
-        ScriptVM_RegisterBinding(vm, &s_snd_3, 0, true, false);
+        Register_141058EA0(vm, &s_snd_3, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_4;
@@ -544,7 +543,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_4.m_pszScriptName = "EmitSoundOnEntityWithTimeOffset";
         s_snd_4.m_pAdapter = (void*)&ScriptAdapter_1409b54d0;
         s_snd_4.m_nFlags = 0;
-        ScriptVM_RegisterBinding(vm, &s_snd_4, 0, true, false);
+        Register_141058EA0(vm, &s_snd_4, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_5;
@@ -556,7 +555,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_5.m_pszScriptName = "EmitSoundOnEntityWithSeek";
         s_snd_5.m_pAdapter = (void*)&ScriptAdapter_1409b54d0;
         s_snd_5.m_nFlags = 0;
-        ScriptVM_RegisterBinding(vm, &s_snd_5, 0, true, false);
+        Register_141058EA0(vm, &s_snd_5, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_6;
@@ -568,7 +567,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_6.m_pszScriptName = "EmitSoundOnEntityAfterDelay";
         s_snd_6.m_pszFunction = "ScriptSound_EmitSoundOnEntityWithTimeOffset<true>";
         s_snd_6.m_pAdapter = (void*)&ScriptAdapter_1409b5700;
-        ScriptVM_RegisterBinding(vm, &s_snd_6, 0, true, false);
+        Register_141058EA0(vm, &s_snd_6, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_7;
@@ -580,7 +579,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_7.m_b28 = 0;
         s_snd_7.m_pAdapter = (void*)&ScriptAdapter_1409b5740;
         s_snd_7.m_nFlags = 0;
-        ScriptVM_RegisterBinding(vm, &s_snd_7, 0, true, false);
+        Register_141058EA0(vm, &s_snd_7, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_8;
@@ -592,7 +591,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_8.m_b28 = 0;
         s_snd_8.m_pAdapter = (void*)&ScriptAdapter_1409b5740;
         s_snd_8.m_nFlags = 0;
-        ScriptVM_RegisterBinding(vm, &s_snd_8, 0, true, false);
+        Register_141058EA0(vm, &s_snd_8, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_9;
@@ -604,7 +603,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_9.m_pszFunction = "ScriptSound_PauseSoundOnEntityByName";
         s_snd_9.m_nFlags = 0;
         s_snd_9.m_pAdapter = (void*)&ScriptAdapter_1409b58e0;
-        ScriptVM_RegisterBinding(vm, &s_snd_9, 0, true, false);
+        Register_141058EA0(vm, &s_snd_9, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_10;
@@ -616,7 +615,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_10.m_pszFunction = "ScriptSound_ResumeSoundOnEntityByName";
         s_snd_10.m_nFlags = 0;
         s_snd_10.m_pAdapter = (void*)&ScriptAdapter_1409b5a80;
-        ScriptVM_RegisterBinding(vm, &s_snd_10, 0, true, false);
+        Register_141058EA0(vm, &s_snd_10, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_11;
@@ -628,7 +627,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_11.m_b28 = 0;
         s_snd_11.m_pAdapter = (void*)&ScriptAdapter_1409b5c20;
         s_snd_11.m_nFlags = 0;
-        ScriptVM_RegisterBinding(vm, &s_snd_11, 0, true, false);
+        Register_141058EA0(vm, &s_snd_11, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_12;
@@ -640,7 +639,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_12.m_b28 = 0;
         s_snd_12.m_pAdapter = (void*)&ScriptAdapter_1409b5c20;
         s_snd_12.m_nFlags = 0;
-        ScriptVM_RegisterBinding(vm, &s_snd_12, 0, true, false);
+        Register_141058EA0(vm, &s_snd_12, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_13;
@@ -652,7 +651,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_13.m_pszScriptName = "EmitSoundAtPosition";
         s_snd_13.m_pszFunction = "ScriptSound_EmitSoundAtPosition";
         s_snd_13.m_pAdapter = (void*)&ScriptAdapter_1409b5c60;
-        ScriptVM_RegisterBinding(vm, &s_snd_13, 0, true, false);
+        Register_141058EA0(vm, &s_snd_13, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_14;
@@ -664,7 +663,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_14.m_pszScriptName = "EmitSoundAtPositionWithTimeOffset";
         s_snd_14.m_pAdapter = (void*)&ScriptAdapter_1409b5f00;
         s_snd_14.m_nFlags = 0;
-        ScriptVM_RegisterBinding(vm, &s_snd_14, 0, true, false);
+        Register_141058EA0(vm, &s_snd_14, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_15;
@@ -676,7 +675,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_15.m_pszScriptName = "EmitSoundAtPositionWithSeek";
         s_snd_15.m_pAdapter = (void*)&ScriptAdapter_1409b5f00;
         s_snd_15.m_nFlags = 0;
-        ScriptVM_RegisterBinding(vm, &s_snd_15, 0, true, false);
+        Register_141058EA0(vm, &s_snd_15, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_16;
@@ -688,7 +687,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_16.m_pszScriptName = "EmitSoundAtPositionAfterDelay";
         s_snd_16.m_pszFunction = "ScriptSound_EmitSoundAtPositionWithTimeOffset<true>";
         s_snd_16.m_pAdapter = (void*)&ScriptAdapter_1409b61a0;
-        ScriptVM_RegisterBinding(vm, &s_snd_16, 0, true, false);
+        Register_141058EA0(vm, &s_snd_16, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_17;
@@ -700,7 +699,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_17.m_pszScriptName = "IsSoundStillPlaying";
         s_snd_17.m_pszFunction = "ScriptSound_IsSoundStillPlaying";
         s_snd_17.m_pAdapter = (void*)&ScriptAdapter_1409b61e0;
-        ScriptVM_RegisterBinding(vm, &s_snd_17, 0, true, false);
+        Register_141058EA0(vm, &s_snd_17, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_18;
@@ -712,7 +711,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_18.m_pszFunction = "ScriptSound_StopSound";
         s_snd_18.m_nFlags = 0;
         s_snd_18.m_pAdapter = (void*)&ScriptAdapter_1409b6290;
-        ScriptVM_RegisterBinding(vm, &s_snd_18, 0, true, false);
+        Register_141058EA0(vm, &s_snd_18, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_19;
@@ -724,7 +723,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_19.m_pszFunction = "ScriptSound_StopSoundImmediately";
         s_snd_19.m_nFlags = 0;
         s_snd_19.m_pAdapter = (void*)&ScriptAdapter_1409b6380;
-        ScriptVM_RegisterBinding(vm, &s_snd_19, 0, true, false);
+        Register_141058EA0(vm, &s_snd_19, 0, true, false);
     }
     {
         static ScriptFuncBinding s_snd_20;
@@ -736,7 +735,7 @@ extern "C" void RegisterClientSoundFunctions()
         s_snd_20.m_pszFunction = "ScriptSound_SetPlayThroughKillReplay";
         s_snd_20.m_nFlags = 0;
         s_snd_20.m_pAdapter = (void*)&ScriptAdapter_1409b6470;
-        ScriptVM_RegisterBinding(vm, &s_snd_20, 0, true, false);
+        Register_141058EA0(vm, &s_snd_20, 0, true, false);
     }
 }
 } // namespace ClientSoundScriptReg
@@ -786,7 +785,6 @@ namespace RumbleScriptReg {
 extern "C"
 {
     extern void* g_pClientScriptVM;
-    void ScriptVM_RegisterBinding(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void ScriptAdapter_1409b4e60();
     void ScriptAdapter_1409b4ea0();
     void ScriptAdapter_1409b4ee0();
@@ -812,7 +810,7 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_0.m_nFlags = 0;
         s_b_0.m_pszArgTypes = "string graphName, array<vector> leftMotor, array<vector> rightMotor";
         s_b_0.m_pAdapter = (void*)&ScriptAdapter_1409b4e60;
-        ScriptVM_RegisterBinding(vm, &s_b_0, 0, true, false);
+        Register_141058EA0(vm, &s_b_0, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_1;
@@ -824,7 +822,7 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_1.m_b28 = 0;
         s_b_1.m_nFlags = 0;
         s_b_1.m_pAdapter = (void*)&ScriptAdapter_1409b4ea0;
-        ScriptVM_RegisterBinding(vm, &s_b_1, 0, true, false);
+        Register_141058EA0(vm, &s_b_1, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_2;
@@ -836,7 +834,7 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_2.m_b28 = 0;
         s_b_2.m_nFlags = 0;
         s_b_2.m_pAdapter = (void*)&ScriptAdapter_1409b4ee0;
-        ScriptVM_RegisterBinding(vm, &s_b_2, 0, true, false);
+        Register_141058EA0(vm, &s_b_2, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_3;
@@ -848,7 +846,7 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_3.m_b28 = 0;
         s_b_3.m_nFlags = 0;
         s_b_3.m_pAdapter = (void*)&ScriptAdapter_1409b4f20;
-        ScriptVM_RegisterBinding(vm, &s_b_3, 0, true, false);
+        Register_141058EA0(vm, &s_b_3, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_4;
@@ -860,7 +858,7 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_4.m_b28 = 0;
         s_b_4.m_nFlags = 0;
         s_b_4.m_pAdapter = (void*)&ScriptAdapter_1409b4f60;
-        ScriptVM_RegisterBinding(vm, &s_b_4, 0, true, false);
+        Register_141058EA0(vm, &s_b_4, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_5;
@@ -872,7 +870,7 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_5.m_b28 = 0;
         s_b_5.m_nFlags = 0;
         s_b_5.m_pAdapter = (void*)&ScriptAdapter_1409b4fa0;
-        ScriptVM_RegisterBinding(vm, &s_b_5, 0, true, false);
+        Register_141058EA0(vm, &s_b_5, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_6;
@@ -884,7 +882,7 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_6.m_pszFunction = "Rumble_Script_CreateGraphXB1";
         s_b_6.m_nFlags = 0;
         s_b_6.m_pAdapter = (void*)&ScriptAdapter_1409b4fe0;
-        ScriptVM_RegisterBinding(vm, &s_b_6, 0, true, false);
+        Register_141058EA0(vm, &s_b_6, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_7;
@@ -896,7 +894,7 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_7.m_b28 = 0;
         s_b_7.m_nFlags = 0;
         s_b_7.m_pAdapter = (void*)&ScriptAdapter_1409b5020;
-        ScriptVM_RegisterBinding(vm, &s_b_7, 0, true, false);
+        Register_141058EA0(vm, &s_b_7, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_8;
@@ -912,7 +910,7 @@ extern "C" void Rumble_RegisterScriptFunctions()
         s_b_8.m_pszFunction = "Rumble_Script_Play";
         s_b_8.m_nFlags = 0;
         s_b_8.m_pAdapter = (void*)&ScriptAdapter_1409b5060;
-        ScriptVM_RegisterBinding(vm, &s_b_8, 0, true, false);
+        Register_141058EA0(vm, &s_b_8, 0, true, false);
     }
 }
 } // namespace RumbleScriptReg
@@ -962,7 +960,6 @@ namespace UISoundScriptReg {
 extern "C"
 {
     extern void* g_pUIScriptVM;
-    void ScriptVM_RegisterBinding(void* vm, ScriptFuncBinding* b, s32 a3, bool a4, bool a5);
     void ScriptAdapter_1409b61e0();
     void ScriptAdapter_1409b6530();
     void ScriptAdapter_1409b6690();
@@ -1008,7 +1005,7 @@ extern "C" void RegisterUISoundFunctions()
         EnsureCapacity_140317430(&s_b_0.m_ParamVec, 1);
         ScriptParamVec_AddParam(s_b_0.m_ParamVec, 0x22);
         s_b_0.m_pAdapter = (void*)&ScriptAdapter_1409b6c10;
-        ScriptVM_RegisterBinding(vm, &s_b_0, 0, false, false);
+        Register_141058EA0(vm, &s_b_0, 0, false, false);
     }
     {
         static ScriptFuncBinding s_b_1;
@@ -1020,7 +1017,7 @@ extern "C" void RegisterUISoundFunctions()
         s_b_1.m_pszFunction = "ScriptSound_EmitUISound";
         s_b_1.m_nFlags = 0;
         s_b_1.m_pAdapter = (void*)&ScriptAdapter_1409b6530;
-        ScriptVM_RegisterBinding(vm, &s_b_1, 0, true, false);
+        Register_141058EA0(vm, &s_b_1, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_2;
@@ -1032,7 +1029,7 @@ extern "C" void RegisterUISoundFunctions()
         s_b_2.m_b28 = 0;
         s_b_2.m_pAdapter = (void*)&ScriptAdapter_1409b6690;
         s_b_2.m_nFlags = 0;
-        ScriptVM_RegisterBinding(vm, &s_b_2, 0, true, false);
+        Register_141058EA0(vm, &s_b_2, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_3;
@@ -1044,7 +1041,7 @@ extern "C" void RegisterUISoundFunctions()
         s_b_3.m_b28 = 0;
         s_b_3.m_pAdapter = (void*)&ScriptAdapter_1409b6690;
         s_b_3.m_nFlags = 0;
-        ScriptVM_RegisterBinding(vm, &s_b_3, 0, true, false);
+        Register_141058EA0(vm, &s_b_3, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_4;
@@ -1056,7 +1053,7 @@ extern "C" void RegisterUISoundFunctions()
         s_b_4.m_pszFunction = "ScriptSound_PlayUIMusic";
         s_b_4.m_nFlags = 0;
         s_b_4.m_pAdapter = (void*)&ScriptAdapter_1409b67c0;
-        ScriptVM_RegisterBinding(vm, &s_b_4, 0, true, false);
+        Register_141058EA0(vm, &s_b_4, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_5;
@@ -1068,7 +1065,7 @@ extern "C" void RegisterUISoundFunctions()
         s_b_5.m_pszScriptName = "StopUIMusic";
         s_b_5.m_pszFunction = "ScriptSound_StopUIMusic";
         s_b_5.m_pAdapter = (void*)&ScriptAdapter_1409b6800;
-        ScriptVM_RegisterBinding(vm, &s_b_5, 0, true, false);
+        Register_141058EA0(vm, &s_b_5, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_6;
@@ -1080,7 +1077,7 @@ extern "C" void RegisterUISoundFunctions()
         s_b_6.m_pszFunction = "ScriptSound_PauseUISoundByName";
         s_b_6.m_nFlags = 0;
         s_b_6.m_pAdapter = (void*)&ScriptAdapter_1409b68f0;
-        ScriptVM_RegisterBinding(vm, &s_b_6, 0, true, false);
+        Register_141058EA0(vm, &s_b_6, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_7;
@@ -1092,7 +1089,7 @@ extern "C" void RegisterUISoundFunctions()
         s_b_7.m_pszFunction = "ScriptSound_ResumeUISoundByName";
         s_b_7.m_nFlags = 0;
         s_b_7.m_pAdapter = (void*)&ScriptAdapter_1409b6a20;
-        ScriptVM_RegisterBinding(vm, &s_b_7, 0, true, false);
+        Register_141058EA0(vm, &s_b_7, 0, true, false);
     }
     {
         static ScriptFuncBinding s_b_8;
@@ -1104,7 +1101,7 @@ extern "C" void RegisterUISoundFunctions()
         s_b_8.m_pszScriptName = "IsUISoundStillPlaying";
         s_b_8.m_pszFunction = "ScriptSound_IsSoundStillPlaying";
         s_b_8.m_pAdapter = (void*)&ScriptAdapter_1409b61e0;
-        ScriptVM_RegisterBinding(vm, &s_b_8, 0, true, false);
+        Register_141058EA0(vm, &s_b_8, 0, true, false);
     }
 }
 } // namespace UISoundScriptReg

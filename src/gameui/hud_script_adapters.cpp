@@ -1,10 +1,12 @@
 // Squirrel HUD element method, handle, and native commit adapters.
 
-#include "tier0/platform.h"
+#include "vscript/client_script_class.h"
 #include "tier0/sized_delete.h"
 #include "vscript/script_cast.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
+
+using ClientScript::g_HudElemScriptClassDesc_142337A70;
 
 // ---------------------------------------------------------------------------
 // HUD element Squirrel native adapters (return array handle of ints/pairs)
@@ -198,7 +200,6 @@ namespace HudElemMethodAdapters {
 
 extern "C"
 {
-    extern u8 g_HudElemTypeTag_hma[];
 
     s32 HudElemMethod_0(void* elem, SQVM* vm);
     s32 HudElemMethod_1(void* elem, SQVM* vm);
@@ -221,7 +222,7 @@ template <s32 (*Fn)(void*, SQVM*, bool), bool Flag>
 static __forceinline s32 HudElemFlagAdapter(SQVM* vm)
 {
     SQObject obj = vm->m_pStackBase[1];
-    void* elem = ScriptNative::Cast<void>(vm, &obj, g_HudElemTypeTag_hma);
+    void* elem = ScriptNative::Cast<void>(vm, &obj, &g_HudElemScriptClassDesc_142337A70);
     s32 ret;
     if (!elem)
     {
@@ -246,7 +247,7 @@ template <s32 (*Fn)(void*, SQVM*)>
 static __forceinline s32 HudElemAdapter(SQVM* vm)
 {
     SQObject obj = vm->m_pStackBase[1];
-    void* elem = ScriptNative::Cast<void>(vm, &obj, g_HudElemTypeTag_hma);
+    void* elem = ScriptNative::Cast<void>(vm, &obj, &g_HudElemScriptClassDesc_142337A70);
     s32 ret;
     if (!elem)
     {
@@ -510,7 +511,6 @@ static inline s32 sq_retH2(SQVMH2* vm, s32 n)
 
 extern "C"
 {
-    extern u8 g_TagHudH2[];
     extern void* g_pHudVGuiH2;
     extern void* g_pHudFallbackH2;
     extern const char g_szHudErrH2[];
@@ -543,7 +543,7 @@ void Hud_SetMinValW2(SQObjectH2* pObj, float val)
 {
     if (pObj)
     {
-        HudWrapH2* p = static_cast<HudWrapH2*>(ScriptNative::Cast<void>(pObj, pObj, g_TagHudH2));
+        HudWrapH2* p = static_cast<HudWrapH2*>(ScriptNative::Cast<void>(pObj, pObj, &g_HudElemScriptClassDesc_142337A70));
         if (p)
         {
             void** vtbl = *reinterpret_cast<void***>(p->m_pPanel);
@@ -567,7 +567,7 @@ void Hud_SetMaxValW2(SQObjectH2* pObj, float val)
 {
     if (pObj)
     {
-        HudWrapH2* p = static_cast<HudWrapH2*>(ScriptNative::Cast<void>(pObj, pObj, g_TagHudH2));
+        HudWrapH2* p = static_cast<HudWrapH2*>(ScriptNative::Cast<void>(pObj, pObj, &g_HudElemScriptClassDesc_142337A70));
         if (p)
         {
             void** vtbl = *reinterpret_cast<void***>(p->m_pPanel);
@@ -591,7 +591,7 @@ void Hud_SetPanelTextW2(SQObjectH2* pObj, const char* s)
 {
     if (pObj)
     {
-        HudWrapH2* p = static_cast<HudWrapH2*>(ScriptNative::Cast<void>(pObj, pObj, g_TagHudH2));
+        HudWrapH2* p = static_cast<HudWrapH2*>(ScriptNative::Cast<void>(pObj, pObj, &g_HudElemScriptClassDesc_142337A70));
         if (p)
         {
             void** vtbl = *reinterpret_cast<void***>(p->m_pPanel);

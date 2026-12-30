@@ -54,6 +54,8 @@ extern "C" CUtlVector<ClientUpdate> g_Updates_1647B57B8;
 extern "C" int g_LastUpdateTick_1647B57D8;
 }
 
+extern "C" DECOMP_NOINLINE void RemoveStaleClientUpdates();
+
 // @decomp va=0x1407447f0 symbol=RemoveStaleClientUpdates status=cleaned name=RemoveStaleClientUpdates subsys=client_entities
 extern "C" void RemoveStaleClientUpdates()
 {
@@ -233,4 +235,53 @@ extern "C" DECOMP_NOINLINE void Proxy_14063D4A0(const MovieProxyData& data, Movi
 extern "C" DECOMP_NOINLINE MovieDescriptor* MovieDisplay_GetDescriptor()
 {
     return &g_MovieDisplayClass_141742058;
+}
+
+namespace
+{
+struct Entity
+{
+    struct Methods { void* pad[2]; void* (*Collision)(Entity*); }* methods;
+    int handle;
+    byte pad[0x778 - 12];
+    void* model;
+};
+struct Handle
+{
+    struct Table { void* slots[6]; Entity* (*GetEntity)(Handle*); }* methods;
+};
+struct List
+{
+    struct Table { void* slots[3]; Handle* (*Find)(List*, int*); }* methods;
+};
+struct Filter
+{
+    void* methods;
+    Entity* hit;
+    byte trace[0x1af1 - 0x10];
+    bool accepted;
+};
+extern "C" List g_List_1421B3FA8;
+extern "C" void Trace_140220070(void*, void*);
+}
+
+// @decomp va=0x1406e7f80 symbol=TraceEntityHandle_1406E7F80 status=cleaned name=TraceEntityHandle subsys=client_entities
+extern "C" DECOMP_NOINLINE int TraceEntityHandle_1406E7F80(Filter* filter, Entity* source)
+{
+    int id = source->handle;
+    Handle* handle = g_List_1421B3FA8.methods->Find(&g_List_1421B3FA8, &id);
+    Entity* entity = handle ? handle->methods->GetEntity(handle) : nullptr;
+    if (!entity)
+        return 0;
+    RemoveStaleClientUpdates();
+    for (int i = g_Updates_1647B57B8.Count() - 1; i >= 0; --i)
+        if (g_Updates_1647B57B8[i].owner == entity)
+            return 0;
+    if (!entity->model)
+        return 0;
+    Trace_140220070(filter->trace, entity->methods->Collision(entity));
+    if (!filter->accepted)
+        return 0;
+    filter->hit = entity;
+    return 1;
 }

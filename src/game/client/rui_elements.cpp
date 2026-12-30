@@ -1,6 +1,8 @@
-#include "tier0/platform.h"
+#include "vscript/client_script_class.h"
 #include "vscript/script_cast.h"
 #include "vscript/script_diagnostics.h"
+
+using ClientScript::g_HudElemScriptClassDesc_142337A70;
 
 // ---------------------------------------------------------------------------
 // Source Engine scripted HUD element accessors, panel controls,
@@ -183,7 +185,6 @@ struct ScriptPairResult_t
 };
 
 extern "C" {
-extern u8 g_HudElemTypeTag[];
 extern const char g_szEnableAutoTextErr[];
 extern const char g_szDisableAutoTextErr[];
 
@@ -218,7 +219,7 @@ static DECOMP_FORCEINLINE CHudScriptElem* CastHudElem(void* pObj)
 {
     if (!pObj)
         return nullptr;
-    return ScriptNative::Cast<CHudScriptElem>(pObj, pObj, g_HudElemTypeTag);
+    return ScriptNative::Cast<CHudScriptElem>(pObj, pObj, &g_HudElemScriptClassDesc_142337A70);
 }
 
 // @decomp va=0x14097da40 symbol=HudElem_Destroy_Script status=cleaned name=sub_14097da40 subsys=hud_and_rui
@@ -508,7 +509,7 @@ extern "C" DECOMP_NOINLINE ScriptPairResult_t* HudElem_GetSize_Script(ScriptPair
 {
     if (pObj)
     {
-        CHudScriptElem* pElem = ScriptNative::Cast<CHudScriptElem>(pOut, pObj, g_HudElemTypeTag);
+        CHudScriptElem* pElem = ScriptNative::Cast<CHudScriptElem>(pOut, pObj, &g_HudElemScriptClassDesc_142337A70);
         if (pElem)
         {
             HudElem_GetSizeImpl(pElem, pOut);
@@ -526,7 +527,7 @@ extern "C" DECOMP_NOINLINE ScriptPairResult_t* HudElem_GetPos_Script(ScriptPairR
 {
     if (pObj)
     {
-        CHudScriptElem* pElem = ScriptNative::Cast<CHudScriptElem>(pOut, pObj, g_HudElemTypeTag);
+        CHudScriptElem* pElem = ScriptNative::Cast<CHudScriptElem>(pOut, pObj, &g_HudElemScriptClassDesc_142337A70);
         if (pElem)
         {
             HudElem_GetPosImpl(pElem, pOut);
@@ -544,7 +545,7 @@ extern "C" DECOMP_NOINLINE ScriptPairResult_t* HudElem_GetAbsPos_Script(ScriptPa
 {
     if (pObj)
     {
-        CHudScriptElem* pElem = ScriptNative::Cast<CHudScriptElem>(pOut, pObj, g_HudElemTypeTag);
+        CHudScriptElem* pElem = ScriptNative::Cast<CHudScriptElem>(pOut, pObj, &g_HudElemScriptClassDesc_142337A70);
         if (pElem)
         {
             HudElem_GetAbsPosImpl(pElem, pOut);
@@ -562,7 +563,7 @@ extern "C" DECOMP_NOINLINE ScriptPairResult_t* HudElem_GetScreenSize_Script(Scri
 {
     if (pObj)
     {
-        CHudScriptElem* pElem = ScriptNative::Cast<CHudScriptElem>(pOut, pObj, g_HudElemTypeTag);
+        CHudScriptElem* pElem = ScriptNative::Cast<CHudScriptElem>(pOut, pObj, &g_HudElemScriptClassDesc_142337A70);
         if (pElem)
         {
             HudElem_GetScreenSizeImpl(pElem, pOut);
@@ -604,7 +605,7 @@ extern "C" DECOMP_NOINLINE ScriptPairResult_t* HudElem_GetBasePos_Script(ScriptP
 {
     if (pObj)
     {
-        CHudScriptElem* pElem = ScriptNative::Cast<CHudScriptElem>(pOut, pObj, g_HudElemTypeTag);
+        CHudScriptElem* pElem = ScriptNative::Cast<CHudScriptElem>(pOut, pObj, &g_HudElemScriptClassDesc_142337A70);
         if (pElem)
         {
             HudElem_GetBasePosImpl(pElem, pOut);
@@ -622,7 +623,7 @@ extern "C" DECOMP_NOINLINE ScriptPairResult_t* HudElem_GetBaseSize_Script(Script
 {
     if (pObj)
     {
-        CHudScriptElem* pElem = ScriptNative::Cast<CHudScriptElem>(pOut, pObj, g_HudElemTypeTag);
+        CHudScriptElem* pElem = ScriptNative::Cast<CHudScriptElem>(pOut, pObj, &g_HudElemScriptClassDesc_142337A70);
         if (pElem)
         {
             HudElem_GetBaseSizeImpl(pElem, pOut);
@@ -766,7 +767,7 @@ extern "C" DECOMP_NOINLINE ScriptPairResult_t* HudElem_GetColor_Script(ScriptPai
 {
     if (pObj)
     {
-        CHudScriptElem* pElem = ScriptNative::Cast<CHudScriptElem>(pOut, pObj, g_HudElemTypeTag);
+        CHudScriptElem* pElem = ScriptNative::Cast<CHudScriptElem>(pOut, pObj, &g_HudElemScriptClassDesc_142337A70);
         if (pElem)
         {
             HudElem_GetColorImpl(pElem, pOut);

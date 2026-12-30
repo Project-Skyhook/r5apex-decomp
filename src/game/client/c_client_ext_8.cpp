@@ -1842,6 +1842,49 @@ static FORCEINLINE void Submit(const char* text)
     g_Write_1693B4C88 = next;
 }
 
+struct Player
+{
+    byte pad[0x38];
+    unsigned index;
+    byte reserved[0x2cb0 - 0x3c];
+    bool enabled, muted;
+};
+struct Engine
+{
+    struct Methods { void* slots[25]; bool (*Speaking)(Engine*, unsigned, int); }* methods;
+};
+extern "C" Engine* g_Engine_14D415040;
+extern "C" bool IsBlocked_1409A8320(unsigned);
+
+static FORCEINLINE unsigned CurrentSpeaker()
+{
+    if (g_Voice_14D4DCF90)
+    {
+        VoiceStatus status;
+        g_Voice_14D4DCF90->methods->GetStatus(g_Voice_14D4DCF90, &status, nullptr);
+        bool active = status.state != 1;
+        _ReadWriteBarrier();
+        if (active)
+            return g_Flags_1685B4A64;
+    }
+    return 0;
+}
+
+// @decomp va=0x14067b870 symbol=PlayerVoiceState_14067B870 status=cleaned name=PlayerVoiceState subsys=client_entities
+extern "C" DECOMP_NOINLINE int PlayerVoiceState_14067B870(Player* player)
+{
+    unsigned speaker = CurrentSpeaker();
+    if (speaker == player->index)
+        return 2;
+    if (!player->enabled)
+        return -1;
+    if (IsBlocked_1409A8320(player->index - 1))
+        return 0;
+    if (player->muted)
+        return 1;
+    return g_Engine_14D415040->methods->Speaking(g_Engine_14D415040, player->index, 0) ? 2 : 3;
+}
+
 // @decomp va=0x140791780 symbol=SubmitSpeech_140791780 status=cleaned name=SubmitSpeech subsys=client_entities
 extern "C" DECOMP_NOINLINE void SubmitSpeech_140791780(const char* text)
 {

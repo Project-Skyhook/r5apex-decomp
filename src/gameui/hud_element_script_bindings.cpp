@@ -1,6 +1,8 @@
 // HUD element Squirrel script binding initialization.
 
-#include "tier0/platform.h"
+#include "vscript/client_script_class.h"
+
+using ClientScript::g_HudElemScriptClassDesc_142337A70;
 
 // ---------------------------------------------------------------------------
 // Script class function bindings for CClientScriptHudElement
@@ -18,42 +20,8 @@ struct MemberFuncPtr
     __forceinline MemberFuncPtr(void* p) : pFn(p), adj(0), vbo(0), vbi(0) {}
 };
 
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    int         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    int         m_nParamCount;     // +0x38
-    int         m_nReturnType;     // +0x3c
-    u8          pad_40[0x20];
-    void*       m_pAdapter;        // +0x60
-};
-
-struct FuncVec
-{
-    ScriptFuncBinding* m_pMemory;
-    u8 m_Storage[0x18];
-    int AddToTail();
-};
-
-struct ScriptClassDesc
-{
-    const char* m_pszClassName;     // +0x00
-    const char* m_pszScriptName;    // +0x08
-    const char* m_pszDescription;   // +0x10
-    void*       m_pBaseDesc;        // +0x18
-    FuncVec     m_FuncBindings;     // +0x20
-    FuncVec     m_StaticBindings;   // +0x40
-    u8          pad_60[0x10];
-    void*       m_pExtra;           // +0x70
-};
+using ClientScript::ScriptFuncBinding;
+using FuncVec = ClientScript::ScriptFuncVec;
 
 struct ICommandLine
 {
@@ -70,12 +38,9 @@ using namespace HudElemScriptBindings;
 
 extern "C"
 {
-    extern u8 g_bHudElemBindingsInitialized;
-    extern ScriptClassDesc g_HudElemScriptClassDesc;
+    extern u8 g_bHudElemBindingsInitialized_16A2EAB90;
     extern ICommandLine g_pCommandLineInstance;
     extern u8 g_bCommandLineInitialized;
-    extern FuncVec g_HudElemStaticScriptFuncs;
-    int ScriptFuncVec_AddToTail(FuncVec* v);
     void Script_DeduceMemberFunc_140317360(ScriptFuncBinding* b, bool isStatic, MemberFuncPtr fn);
     void Script_DeduceMemberFunc_140698290(ScriptFuncBinding* b, bool isStatic, MemberFuncPtr fn);
     void Script_DeduceMemberFunc_140698c40(ScriptFuncBinding* b, bool isStatic, MemberFuncPtr fn);
@@ -348,7 +313,7 @@ static __forceinline void BindHudElemMemberFunc(
     void (*helper)(ScriptFuncBinding*, bool, MemberFuncPtr),
     void (*memfn)(), void (*adapter)())
 {
-    ScriptFuncBinding* b = &vec->m_pMemory[ScriptFuncVec_AddToTail(vec)];
+    ScriptFuncBinding* b = &vec->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(vec)];
     b->m_pszDescription = desc;
     b->m_pParamTypes = nullptr;
     b->m_nParamCount = 0;
@@ -365,17 +330,17 @@ static __forceinline void BindHudElemMemberFunc(
 // @decomp va=0x140988000 symbol=HudElem_InitScriptBindings status=cleaned name=CClientScriptHudElement_InitScriptBindings subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
 {
-    if (g_bHudElemBindingsInitialized)
+    if (g_bHudElemBindingsInitialized_16A2EAB90)
         return;
-    g_HudElemScriptClassDesc.m_pszDescription = "Hud Element Control";
-    g_HudElemScriptClassDesc.m_pszClassName = "CClientHudElement";
-    g_HudElemScriptClassDesc.m_pszScriptName = "CClientScriptHudElement";
-    g_bHudElemBindingsInitialized = 1;
-    g_HudElemScriptClassDesc.m_pBaseDesc = nullptr;
-    g_HudElemScriptClassDesc.m_pExtra = nullptr;
+    g_HudElemScriptClassDesc_142337A70.m_pszDescription = "Hud Element Control";
+    g_HudElemScriptClassDesc_142337A70.m_pszScriptName = "CClientHudElement";
+    g_HudElemScriptClassDesc_142337A70.m_pszClassName = "CClientScriptHudElement";
+    g_bHudElemBindingsInitialized_16A2EAB90 = 1;
+    g_HudElemScriptClassDesc_142337A70.m_pBaseClass = nullptr;
+    g_HudElemScriptClassDesc_142337A70.m_pNext = nullptr;
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Destroy a hud element.";
         b->m_pszScriptName = "Destroy";
         b->m_pszFunction = "Destroy";
@@ -389,8 +354,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Reveal a hud element.";
         b->m_pszScriptName = "Show";
         b->m_pszFunction = "Show";
@@ -404,8 +369,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Hide a hud element.";
         b->m_pszScriptName = "Hide";
         b->m_pszFunction = "Hide";
@@ -418,10 +383,10 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_pszArgTypes = nullptr;
         b->m_nFlags = 0;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetVisible", "SetVisible", "Set visibility of a hud element.", nullptr, nullptr, Script_DeduceMemberFunc_140698ea0, HudElem_14097dd20, ScriptAdapter_1409c31a0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetVisible", "SetVisible", "Set visibility of a hud element.", nullptr, nullptr, Script_DeduceMemberFunc_140698ea0, HudElem_14097dd20, ScriptAdapter_1409c31a0);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Refresh the visibility a hud element.";
         b->m_pszScriptName = "UpdateVisibility";
         b->m_pszFunction = "UpdateVisibility";
@@ -435,8 +400,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Returns whether the given hud element is currently visible.";
         b->m_pszScriptName = "IsVisible";
         b->m_pszFunction = "IsVisible";
@@ -449,10 +414,10 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
         b->m_nReturnType = 6;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetVisGroupID", "SetVisGroupID", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_14097de60, ScriptAdapter_1409c3080);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetVisGroupID", "SetVisGroupID", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_14097de60, ScriptAdapter_1409c3080);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetVisGroupID";
         b->m_pszFunction = "GetVisGroupID";
@@ -466,8 +431,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 5;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetHudName";
         b->m_pszFunction = "Script_GetHudName";
@@ -481,8 +446,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 34;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetScriptID";
         b->m_pszFunction = "Script_GetScriptID";
@@ -496,8 +461,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 34;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Set the auto text settings for this HUD element";
         b->m_pParamTypes = nullptr;
         b->m_nParamCount = 0;
@@ -510,13 +475,13 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         Script_DeduceMemberFunc_1409b0e30(b, false, MemberFuncPtr(reinterpret_cast<void*>(HudElem_14097e170)));
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409c2e20);
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetAutoTextWithAlternates", "Script_SetAutoTextWithAlternates", "Set the auto text settings for this HUD element", nullptr, nullptr, Script_DeduceMemberFunc_1409b0f00, HudElem_14097e1f0, ScriptAdapter_1409c2d70);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetAutoTextVector", "Script_SetAutoTextVector", "Set the auto text settings for this HUD element", nullptr, nullptr, Script_DeduceMemberFunc_1409b1020, HudElem_14097e390, ScriptAdapter_1409c2cf0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetAutoTextEntity", "Script_SetAutoTextEntity", "Set the auto text settings for this HUD element", nullptr, nullptr, Script_DeduceMemberFunc_1409b10f0, HudElem_14097e680, ScriptAdapter_1409c2c50);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetAutoTextCountTo", "Script_SetAutoTextCountTo", "Set the auto text settings for this HUD element. ( localization token, HATT type, start value, end value, transition time )", nullptr, nullptr, Script_DeduceMemberFunc_1409b11c0, HudElem_14097e9b0, ScriptAdapter_1409c2ba0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetAutoTextWithAlternates", "Script_SetAutoTextWithAlternates", "Set the auto text settings for this HUD element", nullptr, nullptr, Script_DeduceMemberFunc_1409b0f00, HudElem_14097e1f0, ScriptAdapter_1409c2d70);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetAutoTextVector", "Script_SetAutoTextVector", "Set the auto text settings for this HUD element", nullptr, nullptr, Script_DeduceMemberFunc_1409b1020, HudElem_14097e390, ScriptAdapter_1409c2cf0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetAutoTextEntity", "Script_SetAutoTextEntity", "Set the auto text settings for this HUD element", nullptr, nullptr, Script_DeduceMemberFunc_1409b10f0, HudElem_14097e680, ScriptAdapter_1409c2c50);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetAutoTextCountTo", "Script_SetAutoTextCountTo", "Set the auto text settings for this HUD element. ( localization token, HATT type, start value, end value, transition time )", nullptr, nullptr, Script_DeduceMemberFunc_1409b11c0, HudElem_14097e9b0, ScriptAdapter_1409c2ba0);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Enable the auto text updating";
         b->m_pszScriptName = "EnableAutoText";
         b->m_pszFunction = "Script_EnableAutoText";
@@ -530,8 +495,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Disable the auto text updating";
         b->m_pszScriptName = "DisableAutoText";
         b->m_pszFunction = "Script_DisableAutoText";
@@ -545,8 +510,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Returns true if an auto text has been set for it and it is enabled";
         b->m_pszScriptName = "IsAutoText";
         b->m_pszFunction = "Script_IsAutoText";
@@ -560,8 +525,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 6;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Enable replacing key bindings with the actual key";
         b->m_pszScriptName = "EnableKeyBindingIcons";
         b->m_pszFunction = "Script_EnableKeyBindingIcons";
@@ -575,8 +540,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Disable replacing key bindings with the actual key";
         b->m_pszScriptName = "DisableKeyBindingIcons";
         b->m_pszFunction = "Script_DisableKeyBindingIcons";
@@ -589,10 +554,10 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_pszArgTypes = nullptr;
         b->m_nFlags = 0;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetKeyBindingIconScale", "Script_SetKeyBindingIconScale", "Scale key binding icon sizes by this amount", nullptr, nullptr, Script_DeduceMemberFunc_1406993d0, HudElem_14097ee90, ScriptAdapter_1409c2990);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetKeyBindingIconScale", "Script_SetKeyBindingIconScale", "Scale key binding icon sizes by this amount", nullptr, nullptr, Script_DeduceMemberFunc_1406993d0, HudElem_14097ee90, ScriptAdapter_1409c2990);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetWidth";
         b->m_pszFunction = "GetWidth";
@@ -606,8 +571,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 5;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetHeight";
         b->m_pszFunction = "GetHeight";
@@ -621,8 +586,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 5;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetX";
         b->m_pParamTypes = nullptr;
@@ -636,8 +601,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 5;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetY";
         b->m_pszFunction = "GetY";
@@ -651,8 +616,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 5;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetAbsX";
         b->m_pszFunction = "GetAbsX";
@@ -666,8 +631,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 5;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetAbsY";
         b->m_pszFunction = "GetAbsY";
@@ -681,8 +646,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 5;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetAbsPos";
         b->m_pParamTypes = nullptr;
@@ -696,8 +661,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 36;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetParentRelativePos";
         b->m_pszFunction = "GetParentRelativePos";
@@ -711,8 +676,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 36;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetBaseWidth";
         b->m_pszFunction = "GetBaseWidth";
@@ -726,8 +691,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 5;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetBaseHeight";
         b->m_pszFunction = "GetBaseHeight";
@@ -741,8 +706,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 5;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetBasePos";
         b->m_pszFunction = "GetBasePos";
@@ -756,8 +721,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 36;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetBaseSize";
         b->m_pszFunction = "GetBaseSize";
@@ -771,8 +736,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 36;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetBaseX";
         b->m_pszFunction = "GetBaseX";
@@ -786,8 +751,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 5;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetBaseY";
         b->m_pszFunction = "GetBaseY";
@@ -801,8 +766,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 5;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetCursorPriority";
         b->m_pszFunction = "GetCursorPriority";
@@ -815,16 +780,16 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 5;
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409c1ec0);
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetClampToScreen", "SetClampToScreen", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_1409806a0, ScriptAdapter_1409c1e50);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetClampBounds", "SetClampBounds", "", nullptr, nullptr, Script_DeduceMemberFunc_1406995a0, HudElem_140980ba0, ScriptAdapter_1409c1dc0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetWorldSpaceScale", "SetWorldSpaceScale", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b12c0, HudElem_140980720, ScriptAdapter_1409c1d00);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetADSFade", "SetADSFade", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b12c0, HudElem_140980790, ScriptAdapter_1409c1c40);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetDistanceFade", "SetDistanceFade", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b12c0, HudElem_140980910, ScriptAdapter_1409c1b80);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetFOVFade", "SetFOVFade", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b12c0, HudElem_140980850, ScriptAdapter_1409c1ac0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetPulsate", "SetPulsate", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b13c0, HudElem_1409809d0, ScriptAdapter_1409c1a20);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetClampToScreen", "SetClampToScreen", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_1409806a0, ScriptAdapter_1409c1e50);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetClampBounds", "SetClampBounds", "", nullptr, nullptr, Script_DeduceMemberFunc_1406995a0, HudElem_140980ba0, ScriptAdapter_1409c1dc0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetWorldSpaceScale", "SetWorldSpaceScale", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b12c0, HudElem_140980720, ScriptAdapter_1409c1d00);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetADSFade", "SetADSFade", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b12c0, HudElem_140980790, ScriptAdapter_1409c1c40);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetDistanceFade", "SetDistanceFade", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b12c0, HudElem_140980910, ScriptAdapter_1409c1b80);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetFOVFade", "SetFOVFade", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b12c0, HudElem_140980850, ScriptAdapter_1409c1ac0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetPulsate", "SetPulsate", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b13c0, HudElem_1409809d0, ScriptAdapter_1409c1a20);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "ClearPulsate";
         b->m_pszFunction = "ClearPulsate";
@@ -837,10 +802,10 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_pszArgTypes = nullptr;
         b->m_nFlags = 0;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetOffscreenArrow", "SetOffscreenArrow", "", nullptr, nullptr, Script_DeduceMemberFunc_140698ea0, HudElem_140980c00, ScriptAdapter_1409c1970);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetOffscreenArrow", "SetOffscreenArrow", "", nullptr, nullptr, Script_DeduceMemberFunc_140698ea0, HudElem_140980c00, ScriptAdapter_1409c1970);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "IsOnScreen";
         b->m_pszFunction = "IsOnScreen";
@@ -854,8 +819,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 6;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "IsLabel";
         b->m_pszFunction = "IsLabel";
@@ -869,8 +834,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 6;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "SetNavUp";
         b->m_pParamTypes = nullptr;
@@ -883,20 +848,20 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         Script_DeduceMemberFunc_1407a6b70(b, false, MemberFuncPtr(reinterpret_cast<void*>(HudElem_140982140)));
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409c1830);
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetNavDown", "SetNavDown", "", nullptr, nullptr, Script_DeduceMemberFunc_1407a6b70, HudElem_1409821f0, ScriptAdapter_1409c17b0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetNavLeft", "SetNavLeft", "", nullptr, nullptr, Script_DeduceMemberFunc_1407a6b70, HudElem_1409822a0, ScriptAdapter_1409c1730);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetNavRight", "SetNavRight", "", nullptr, nullptr, Script_DeduceMemberFunc_1407a6b70, HudElem_140982350, ScriptAdapter_1409c16b0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBaseSize", "SetBaseSize", "", nullptr, nullptr, Script_DeduceMemberFunc_140698f10, HudElem_140981400, ScriptAdapter_1409c1630);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetTextTypeWriter", "SetTextTypeWriter", "", nullptr, nullptr, Script_DeduceMemberFunc_140698c40, HudElem_1409866b0, ScriptAdapter_1409c15b0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBasePos", "SetBasePos", "", nullptr, nullptr, Script_DeduceMemberFunc_140698f10, HudElem_140981380, ScriptAdapter_1409c1530);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBaseColor", "SetBaseColor", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b1490, HudElem_140981ec0, ScriptAdapter_1409c1480);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetX", "SetX", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_1409818d0, ScriptAdapter_1409c1410);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetY", "SetY", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_1409819b0, ScriptAdapter_1409c13a0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "OffsetX", "OffsetX", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140981a90, ScriptAdapter_1409c1330);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "OffsetY", "OffsetY", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140981c40, ScriptAdapter_1409c12c0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetNavDown", "SetNavDown", "", nullptr, nullptr, Script_DeduceMemberFunc_1407a6b70, HudElem_1409821f0, ScriptAdapter_1409c17b0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetNavLeft", "SetNavLeft", "", nullptr, nullptr, Script_DeduceMemberFunc_1407a6b70, HudElem_1409822a0, ScriptAdapter_1409c1730);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetNavRight", "SetNavRight", "", nullptr, nullptr, Script_DeduceMemberFunc_1407a6b70, HudElem_140982350, ScriptAdapter_1409c16b0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBaseSize", "SetBaseSize", "", nullptr, nullptr, Script_DeduceMemberFunc_140698f10, HudElem_140981400, ScriptAdapter_1409c1630);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetTextTypeWriter", "SetTextTypeWriter", "", nullptr, nullptr, Script_DeduceMemberFunc_140698c40, HudElem_1409866b0, ScriptAdapter_1409c15b0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBasePos", "SetBasePos", "", nullptr, nullptr, Script_DeduceMemberFunc_140698f10, HudElem_140981380, ScriptAdapter_1409c1530);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBaseColor", "SetBaseColor", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b1490, HudElem_140981ec0, ScriptAdapter_1409c1480);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetX", "SetX", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_1409818d0, ScriptAdapter_1409c1410);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetY", "SetY", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_1409819b0, ScriptAdapter_1409c13a0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "OffsetX", "OffsetX", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140981a90, ScriptAdapter_1409c1330);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "OffsetY", "OffsetY", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140981c40, ScriptAdapter_1409c12c0);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetBaseColor";
         b->m_pszFunction = "GetBaseColor";
@@ -910,8 +875,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 36;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetBaseAlpha";
         b->m_pszFunction = "GetBaseAlpha";
@@ -924,13 +889,13 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
         b->m_nReturnType = 5;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetCursorPriority", "SetCursorPriority", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140981d60, ScriptAdapter_1409c10d0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBarProgress", "SetBarProgress", "", nullptr, nullptr, Script_DeduceMemberFunc_1406993d0, HudElem_14097f9b0, ScriptAdapter_1409c1060);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBarProgressAndRate", "SetBarProgressAndRate", "", nullptr, nullptr, Script_DeduceMemberFunc_1406995a0, HudElem_14097fa60, ScriptAdapter_1409c0fd0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBarProgressOverTime", "SetBarProgressOverTime", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b13c0, HudElem_14097fb70, ScriptAdapter_1409c0f30);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetCursorPriority", "SetCursorPriority", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140981d60, ScriptAdapter_1409c10d0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBarProgress", "SetBarProgress", "", nullptr, nullptr, Script_DeduceMemberFunc_1406993d0, HudElem_14097f9b0, ScriptAdapter_1409c1060);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBarProgressAndRate", "SetBarProgressAndRate", "", nullptr, nullptr, Script_DeduceMemberFunc_1406995a0, HudElem_14097fa60, ScriptAdapter_1409c0fd0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBarProgressOverTime", "SetBarProgressOverTime", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b13c0, HudElem_14097fb70, ScriptAdapter_1409c0f30);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetBarProgress";
         b->m_pszFunction = "GetBarProgress";
@@ -943,12 +908,12 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
         b->m_nReturnType = 1;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBarSegmentInfo", "SetBarSegmentInfo", "", nullptr, nullptr, Script_DeduceMemberFunc_140698f10, HudElem_14097fd60, ScriptAdapter_1409c0e00);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBarInset", "SetBarInset", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_14097fe10, ScriptAdapter_1409c0d90);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBarMargin", "SetBarMargin", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_14097fef0, ScriptAdapter_1409c0d20);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBarSegmentInfo", "SetBarSegmentInfo", "", nullptr, nullptr, Script_DeduceMemberFunc_140698f10, HudElem_14097fd60, ScriptAdapter_1409c0e00);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBarInset", "SetBarInset", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_14097fe10, ScriptAdapter_1409c0d90);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBarMargin", "SetBarMargin", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_14097fef0, ScriptAdapter_1409c0d20);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pParamTypes = nullptr;
         b->m_nParamCount = 0;
@@ -961,16 +926,16 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         Script_DeduceMemberFunc_140698290(b, false, MemberFuncPtr(reinterpret_cast<void*>(HudElem_14097ffd0)));
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409c0cb0);
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBarSegmentFill", "SetBarSegmentFill", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140980070, ScriptAdapter_1409c0c40);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBarProgressSource", "SetBarProgressSource", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140980110, ScriptAdapter_1409c0bd0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBarProgressSourceEntity", "SetBarProgressSourceEntity", "", nullptr, nullptr, Script_DeduceMemberFunc_1406997e0, HudElem_140980230, ScriptAdapter_1409c0b50);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBarProgressRemap", "SetBarProgressRemap", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b12c0, HudElem_1409802f0, ScriptAdapter_1409c0a90);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBarChangeStyle", "SetBarChangeStyle", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140980400, ScriptAdapter_1409c0a20);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBarChangeDir", "SetBarChangeDir", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140980540, ScriptAdapter_1409c09b0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBarChangeDuration", "SetBarChangeDuration", "", nullptr, nullptr, Script_DeduceMemberFunc_1406993d0, HudElem_1409804a0, ScriptAdapter_1409c0940);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBarSegmentFill", "SetBarSegmentFill", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140980070, ScriptAdapter_1409c0c40);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBarProgressSource", "SetBarProgressSource", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140980110, ScriptAdapter_1409c0bd0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBarProgressSourceEntity", "SetBarProgressSourceEntity", "", nullptr, nullptr, Script_DeduceMemberFunc_1406997e0, HudElem_140980230, ScriptAdapter_1409c0b50);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBarProgressRemap", "SetBarProgressRemap", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b12c0, HudElem_1409802f0, ScriptAdapter_1409c0a90);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBarChangeStyle", "SetBarChangeStyle", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140980400, ScriptAdapter_1409c0a20);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBarChangeDir", "SetBarChangeDir", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140980540, ScriptAdapter_1409c09b0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBarChangeDuration", "SetBarChangeDuration", "", nullptr, nullptr, Script_DeduceMemberFunc_1406993d0, HudElem_1409804a0, ScriptAdapter_1409c0940);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pParamTypes = nullptr;
         b->m_nParamCount = 0;
@@ -984,8 +949,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Sets the color of an element with components (red, green, blue, alpha) given as 0-255 values.";
         b->m_pParamTypes = ".....";
         b->m_pszReturnType = "";
@@ -999,8 +964,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Sets the background color of an element with components (red, green, blue, alpha) given as 0-255 values.";
         b->m_pParamTypes = ".....";
         b->m_pszReturnType = "";
@@ -1013,11 +978,11 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_bIsStatic = 0;
         b->m_nFlags = 0;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetAlpha", "Script_SetAlpha", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140982a60, ScriptAdapter_1409c0880);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetPanelAlpha", "Script_SetPanelAlpha", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140982b30, ScriptAdapter_1409c0810);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetAlpha", "Script_SetAlpha", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140982a60, ScriptAdapter_1409c0880);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetPanelAlpha", "Script_SetPanelAlpha", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140982b30, ScriptAdapter_1409c0810);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetPanelAlpha";
         b->m_pszFunction = "Script_GetPanelAlpha";
@@ -1031,8 +996,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 5;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetAlpha";
         b->m_pszFunction = "GetAlpha";
@@ -1045,10 +1010,10 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
         b->m_nReturnType = 5;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetBaseAlpha", "SetBaseAlpha", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140982040, ScriptAdapter_1409c0640);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetBaseAlpha", "SetBaseAlpha", "", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140982040, ScriptAdapter_1409c0640);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Get the estimated drawn width of this label.";
         b->m_pszScriptName = "GetTextWidth";
         b->m_pszFunction = "GetTextWidth";
@@ -1061,13 +1026,13 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
         b->m_nReturnType = 5;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetEntity", "Script_SetEntity", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b1630, HudElem_140983cb0, ScriptAdapter_1409c04d0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetEntityOverhead", "Script_SetEntityOverhead", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b1630, HudElem_140983d40, ScriptAdapter_1409c0410);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetHideOnEntityOverheadCloak", "SetHideOnEntityOverheadCloak", "", nullptr, nullptr, Script_DeduceMemberFunc_140698ea0, HudElem_14095bf30, ScriptAdapter_1409c03b0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetOrigin", "SetOrigin", "", nullptr, nullptr, Script_DeduceMemberFunc_140699c90, HudElem_140983fd0, ScriptAdapter_1409c0350);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetEntity", "Script_SetEntity", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b1630, HudElem_140983cb0, ScriptAdapter_1409c04d0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetEntityOverhead", "Script_SetEntityOverhead", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b1630, HudElem_140983d40, ScriptAdapter_1409c0410);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetHideOnEntityOverheadCloak", "SetHideOnEntityOverheadCloak", "", nullptr, nullptr, Script_DeduceMemberFunc_140698ea0, HudElem_14095bf30, ScriptAdapter_1409c03b0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetOrigin", "SetOrigin", "", nullptr, nullptr, Script_DeduceMemberFunc_140699c90, HudElem_140983fd0, ScriptAdapter_1409c0350);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "ClearWorldOrigin";
         b->m_pszFunction = "ClearWorldOrigin";
@@ -1080,12 +1045,12 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_pszArgTypes = nullptr;
         b->m_nFlags = 0;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetScale", "SetScale", "", nullptr, nullptr, Script_DeduceMemberFunc_1406995a0, HudElem_140984d60, ScriptAdapter_1409c0270);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetScaleX", "SetScaleX", "", nullptr, nullptr, Script_DeduceMemberFunc_1406993d0, HudElem_140984ee0, ScriptAdapter_1409c0200);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetScaleY", "SetScaleY", "", nullptr, nullptr, Script_DeduceMemberFunc_1406993d0, HudElem_140985030, ScriptAdapter_1409c0190);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetScale", "SetScale", "", nullptr, nullptr, Script_DeduceMemberFunc_1406995a0, HudElem_140984d60, ScriptAdapter_1409c0270);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetScaleX", "SetScaleX", "", nullptr, nullptr, Script_DeduceMemberFunc_1406993d0, HudElem_140984ee0, ScriptAdapter_1409c0200);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetScaleY", "SetScaleY", "", nullptr, nullptr, Script_DeduceMemberFunc_1406993d0, HudElem_140985030, ScriptAdapter_1409c0190);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetScaleX";
         b->m_pszFunction = "GetScaleX";
@@ -1099,8 +1064,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 1;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetScaleY";
         b->m_pszFunction = "GetScaleY";
@@ -1114,8 +1079,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 1;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "ReturnToBasePos";
         b->m_pszFunction = "ReturnToBasePos";
@@ -1129,8 +1094,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "ReturnToBaseSize";
         b->m_pszFunction = "ReturnToBaseSize";
@@ -1144,8 +1109,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "IsSelected";
         b->m_pszFunction = "IsSelected";
@@ -1159,8 +1124,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 6;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "IsLocked";
         b->m_pszFunction = "IsLocked";
@@ -1174,8 +1139,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 6;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pParamTypes = nullptr;
         b->m_pszDescription = "";
         b->m_pszScriptName = "IsNew";
@@ -1188,12 +1153,12 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
         b->m_nReturnType = 6;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetSelected", "SetSelected", "", nullptr, nullptr, Script_DeduceMemberFunc_140698ea0, HudElem_140984620, ScriptAdapter_1409bfe10);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetLocked", "SetLocked", "", nullptr, nullptr, Script_DeduceMemberFunc_140698ea0, HudElem_140984790, ScriptAdapter_1409bfdb0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetNew", "SetNew", "", nullptr, nullptr, Script_DeduceMemberFunc_140698ea0, HudElem_1409846d0, ScriptAdapter_1409bfd50);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetSelected", "SetSelected", "", nullptr, nullptr, Script_DeduceMemberFunc_140698ea0, HudElem_140984620, ScriptAdapter_1409bfe10);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetLocked", "SetLocked", "", nullptr, nullptr, Script_DeduceMemberFunc_140698ea0, HudElem_140984790, ScriptAdapter_1409bfdb0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetNew", "SetNew", "", nullptr, nullptr, Script_DeduceMemberFunc_140698ea0, HudElem_1409846d0, ScriptAdapter_1409bfd50);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetListSize";
         b->m_pszFunction = "GetListSize";
@@ -1206,10 +1171,10 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
         b->m_nReturnType = 5;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "GetListItem", "GetListItem", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b1730, HudElem_140984920, ScriptAdapter_1409bfc20);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "GetListItem", "GetListItem", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b1730, HudElem_140984920, ScriptAdapter_1409bfc20);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetListSelectedItem";
         b->m_pszFunction = "GetListSelectedItem";
@@ -1223,8 +1188,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 35;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pszScriptName = "GetListPanelSelectedItem";
         b->m_pszFunction = "GetListPanelSelectedItem";
@@ -1237,10 +1202,10 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
         b->m_nReturnType = 34;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetPinSibling", "SetPinSibling", "Sets the pin sibling by name", nullptr, nullptr, Script_DeduceMemberFunc_140698e30, HudElem_140984d00, ScriptAdapter_1409bfad0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetPinSibling", "SetPinSibling", "Sets the pin sibling by name", nullptr, nullptr, Script_DeduceMemberFunc_140698e30, HudElem_140984d00, ScriptAdapter_1409bfad0);
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pParamTypes = ".nnni";
         b->m_pszReturnType = "";
@@ -1254,8 +1219,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409b17a0);
     }
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pParamTypes = ".iiiini";
         b->m_pszReturnType = "";
@@ -1269,8 +1234,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pParamTypes = ".nnni";
         b->m_pszReturnType = "";
@@ -1284,8 +1249,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pParamTypes = ".nnni";
         b->m_pszReturnType = "";
@@ -1299,8 +1264,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pParamTypes = ".ini";
         b->m_pszReturnType = "";
@@ -1313,11 +1278,11 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_bIsStatic = 0;
         b->m_nFlags = 0;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "ReturnToBasePosOverTime", "ReturnToBasePosOverTime", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b1930, HudElem_1409854d0, ScriptAdapter_1409bfa40);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "ReturnToBaseScaleOverTime", "ReturnToBaseScaleOverTime", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b1930, HudElem_140985b30, ScriptAdapter_1409bf9b0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "ReturnToBasePosOverTime", "ReturnToBasePosOverTime", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b1930, HudElem_1409854d0, ScriptAdapter_1409bfa40);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "ReturnToBaseScaleOverTime", "ReturnToBaseScaleOverTime", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b1930, HudElem_140985b30, ScriptAdapter_1409bf9b0);
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pParamTypes = ".nni";
         b->m_pszReturnType = "";
@@ -1331,8 +1296,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pParamTypes = ".nni";
         b->m_pszReturnType = "";
@@ -1346,8 +1311,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pParamTypes = ".nni";
         b->m_pszReturnType = "";
@@ -1361,8 +1326,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pParamTypes = ".nni";
         b->m_pszReturnType = "";
@@ -1376,8 +1341,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pParamTypes = ".ni";
         b->m_pszReturnType = "";
@@ -1391,8 +1356,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pParamTypes = ".iiiinni";
         b->m_pszReturnType = "";
@@ -1406,8 +1371,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "";
         b->m_pParamTypes = ".inni";
         b->m_pszReturnType = "";
@@ -1420,10 +1385,10 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_bIsStatic = 0;
         b->m_nFlags = 0;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "RunAnimationScript", "Script_RunAnimationScript", "", nullptr, nullptr, Script_DeduceMemberFunc_140698e30, HudElem_1409868f0, ScriptAdapter_1409bf950);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "RunAnimationScript", "Script_RunAnimationScript", "", nullptr, nullptr, Script_DeduceMemberFunc_140698e30, HudElem_1409868f0, ScriptAdapter_1409bf950);
     {
-        FuncVec* v = &g_HudElemStaticScriptFuncs;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_ManualFunctions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Set the text of a label element. Optional parameters for localized-string '%s1'-type format vars.";
         b->m_pParamTypes = ".s";
         b->m_pszReturnType = "";
@@ -1437,8 +1402,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Set the image of an imagePanel element.";
         b->m_pszReturnType = "void";
         b->m_pszArgTypes = "asset imageName";
@@ -1452,8 +1417,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409bf8f0);
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Sets an image in the label on the left side, or right side if the second parameter is true.";
         b->m_pszReturnType = "void";
         b->m_pszArgTypes = "asset imageName, bool rightSide";
@@ -1466,10 +1431,10 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         Script_DeduceMemberFunc_1408f3db0(b, false, MemberFuncPtr(reinterpret_cast<void*>(HudElem_140986990)));
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409bf880);
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "RunAnimationCommand", "RunAnimationCommand", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b1c50, HudElem_1409867d0, ScriptAdapter_1409bf790);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "RunAnimationCommand", "RunAnimationCommand", "", nullptr, nullptr, Script_DeduceMemberFunc_1409b1c50, HudElem_1409867d0, ScriptAdapter_1409bf790);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Gets the color of an element as an array with four elements (red, green, blue, alpha).";
         b->m_pszScriptName = "GetColor";
         b->m_pszFunction = "GetColor";
@@ -1483,8 +1448,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 36;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Get the position of the given hud element, as an array with two elements.";
         b->m_pszScriptName = "GetPos";
         b->m_pszFunction = "GetPos";
@@ -1497,11 +1462,11 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
         b->m_nReturnType = 36;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetPos", "SetPos", "Set the position of the given hud element.", nullptr, nullptr, Script_DeduceMemberFunc_140698f10, HudElem_140981580, ScriptAdapter_1409bf570);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetZ", "SetZ", "Set the Z position of the given hud element.", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140981bb0, ScriptAdapter_1409bf500);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetPos", "SetPos", "Set the position of the given hud element.", nullptr, nullptr, Script_DeduceMemberFunc_140698f10, HudElem_140981580, ScriptAdapter_1409bf570);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetZ", "SetZ", "Set the Z position of the given hud element.", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140981bb0, ScriptAdapter_1409bf500);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Get the size of the given hud element, as an array with two elements.";
         b->m_pszScriptName = "GetSize";
         b->m_pszFunction = "GetSize";
@@ -1514,12 +1479,12 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
         b->m_nReturnType = 36;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetSize", "SetSize", "Set the size of the given hud element.", nullptr, nullptr, Script_DeduceMemberFunc_140698f10, HudElem_140982da0, ScriptAdapter_1409bf3b0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetWidth", "SetWidth", "Set the width of the given hud element.", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140982ec0, ScriptAdapter_1409bf340);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetHeight", "SetHeight", "Set the height of the given hud element.", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140982f70, ScriptAdapter_1409bf2d0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetSize", "SetSize", "Set the size of the given hud element.", nullptr, nullptr, Script_DeduceMemberFunc_140698f10, HudElem_140982da0, ScriptAdapter_1409bf3b0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetWidth", "SetWidth", "Set the width of the given hud element.", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140982ec0, ScriptAdapter_1409bf340);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetHeight", "SetHeight", "Set the height of the given hud element.", nullptr, nullptr, Script_DeduceMemberFunc_140698290, HudElem_140982f70, ScriptAdapter_1409bf2d0);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Get the rotation of the given hud element.";
         b->m_pszScriptName = "GetRotation";
         b->m_pszFunction = "GetRotation";
@@ -1532,13 +1497,13 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
         b->m_nReturnType = 1;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetRotation", "SetRotation", "Set the rotation of the given hud element.", nullptr, nullptr, Script_DeduceMemberFunc_1406993d0, HudElem_140982ff0, ScriptAdapter_1409bf1b0);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "HudElement", "HudElement", "Gets a child HUD element (for use with CNestedPanel)", nullptr, nullptr, Script_DeduceMemberFunc_1409b1da0, HudElem_14098de40, ScriptAdapter_1409bf140);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "GetChild", "HudElement", "Gets a child HUD element (for use with CNestedPanel)", nullptr, nullptr, Script_DeduceMemberFunc_1409b1da0, HudElem_14098de40, ScriptAdapter_1409bf140);
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "HasChild", "HasChild", "Checks if a child HUD element for a given name exists", nullptr, nullptr, Script_DeduceMemberFunc_140317360, HudElem_14098dfb0, ScriptAdapter_1409bf0d0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetRotation", "SetRotation", "Set the rotation of the given hud element.", nullptr, nullptr, Script_DeduceMemberFunc_1406993d0, HudElem_140982ff0, ScriptAdapter_1409bf1b0);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "HudElement", "HudElement", "Gets a child HUD element (for use with CNestedPanel)", nullptr, nullptr, Script_DeduceMemberFunc_1409b1da0, HudElem_14098de40, ScriptAdapter_1409bf140);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "GetChild", "HudElement", "Gets a child HUD element (for use with CNestedPanel)", nullptr, nullptr, Script_DeduceMemberFunc_1409b1da0, HudElem_14098de40, ScriptAdapter_1409bf140);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "HasChild", "HasChild", "Checks if a child HUD element for a given name exists", nullptr, nullptr, Script_DeduceMemberFunc_140317360, HudElem_14098dfb0, ScriptAdapter_1409bf0d0);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Gets the parent HUD element";
         b->m_pszScriptName = "GetParent";
         b->m_pszFunction = "Script_GetParent";
@@ -1556,7 +1521,7 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         cl = nullptr;
     if (cl->FindParm("-hud_event_handler_typed"))
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
         int idx = ScriptFuncVec_AddToTail(v);
         ScriptFuncBinding* b = &v->m_pMemory[idx];
         b->m_pszDescription = "Adds a closure to handle an event such as UIE_CLICK";
@@ -1572,7 +1537,7 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409befd0);
         BindHudElemMemberFunc(v, "RemoveEventHandler", "RemoveEventHandler", "Removes a closure that was set to handle an event", "void", "int eventType, void functionref( var hudelem ) handler", Script_DeduceMemberFunc_1409b1e10, HudElem_140986e20, ScriptAdapter_1409bef30);
         {
-            ScriptFuncBinding* bs = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+            ScriptFuncBinding* bs = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
             bs->m_pszDescription = "Sets the callback for commands this element receives";
             bs->m_pszArgTypes = "void functionref( var hudelem, const char* binding ) handler";
             bs->m_pszScriptName = "SetCommandHandler";
@@ -1585,7 +1550,7 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
             Script_DeduceMemberFunc_1407a6b70(bs, false, MemberFuncPtr(reinterpret_cast<void*>(HudElem_140986bb0)));
             bs->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409beeb0);
         }
-        ScriptFuncBinding* b2 = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        ScriptFuncBinding* b2 = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b2->m_pszReturnType = "void";
         b2->m_pszArgTypes = "void";
         b2->m_pszDescription = "Clears the callback for commands this element receives";
@@ -1599,7 +1564,7 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
     }
     else
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
         int idx = ScriptFuncVec_AddToTail(v);
         ScriptFuncBinding* b = &v->m_pMemory[idx];
         b->m_pszDescription = "Adds a closure to handle an event such as UIE_CLICK";
@@ -1615,7 +1580,7 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409befd0);
         BindHudElemMemberFunc(v, "RemoveEventHandler", "RemoveEventHandler", "Removes a closure that was set to handle an event", nullptr, nullptr, Script_DeduceMemberFunc_1409b1e10, HudElem_140986e20, ScriptAdapter_1409bef30);
         BindHudElemMemberFunc(v, "SetCommandHandler", "SetCommandHandler", "Sets the callback for commands this element receives", nullptr, nullptr, Script_DeduceMemberFunc_1407a6b70, HudElem_140986bb0, ScriptAdapter_1409beeb0);
-        ScriptFuncBinding* b2 = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        ScriptFuncBinding* b2 = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b2->m_pszReturnType = nullptr;
         b2->m_pszArgTypes = nullptr;
         b2->m_pszDescription = "Clears the callback for commands this element receives";
@@ -1628,8 +1593,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b2->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409bee60);
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Adds a closure to handle keypress events.";
         b->m_pszArgTypes = "bool functionref( var hudelem, int keyId, bool isDown ) handlerFunc";
         b->m_pszScriptName = "AddKeyPressHandler";
@@ -1643,8 +1608,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409bede0);
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Returns whether the element is enabled (can be interacted with)";
         b->m_pszScriptName = "IsEnabled";
         b->m_pszFunction = "IsEnabled";
@@ -1657,10 +1622,10 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
         b->m_nReturnType = 6;
     }
-    BindHudElemMemberFunc(&g_HudElemScriptClassDesc.m_FuncBindings, "SetEnabled", "SetEnabled", "Sets whether the element is enabled (can be interacted with)", nullptr, nullptr, Script_DeduceMemberFunc_140698ea0, HudElem_1409870e0, ScriptAdapter_1409bed20);
+    BindHudElemMemberFunc(&g_HudElemScriptClassDesc_142337A70.m_Functions, "SetEnabled", "SetEnabled", "Sets whether the element is enabled (can be interacted with)", nullptr, nullptr, Script_DeduceMemberFunc_140698ea0, HudElem_1409870e0, ScriptAdapter_1409bed20);
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Returns whether the element has focus";
         b->m_pszScriptName = "IsFocused";
         b->m_pszFunction = "IsFocused";
@@ -1674,8 +1639,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 6;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Gives the element focus";
         b->m_pszScriptName = "SetFocused";
         b->m_pszFunction = "SetFocused";
@@ -1689,8 +1654,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 6;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Enable spherical warp distortion.";
         b->m_pszScriptName = "WarpEnable";
         b->m_pszFunction = "WarpEnable";
@@ -1704,8 +1669,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Disable spherical warp distortion.";
         b->m_pszScriptName = "WarpDisable";
         b->m_pszFunction = "WarpDisable";
@@ -1719,8 +1684,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409bebc0);
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszScriptName = "GetUTF8Text";
         b->m_pszFunction = "Script_GetUTF8Text";
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409beb30);
@@ -1734,8 +1699,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nReturnType = 34;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszScriptName = "SetUTF8Text";
         b->m_pszFunction = "Script_SetUTF8Text";
         b->m_pszDescription = "";
@@ -1749,8 +1714,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409bead0);
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszScriptName = "SelectAll";
         b->m_pszFunction = "Script_SelectAll";
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409bea80);
@@ -1764,8 +1729,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_nFlags = 0;
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Populates a GridButtonListPanel with a given number of RuiButtons.";
         b->m_pParamTypes = nullptr;
         b->m_nParamCount = 0;
@@ -1779,8 +1744,8 @@ extern "C" DECOMP_NOINLINE void HudElem_InitScriptBindings()
         b->m_pAdapter = reinterpret_cast<void*>(ScriptAdapter_1409bea10);
     }
     {
-        FuncVec* v = &g_HudElemScriptClassDesc.m_FuncBindings;
-        ScriptFuncBinding* b = &v->m_pMemory[ScriptFuncVec_AddToTail(v)];
+        FuncVec* v = &g_HudElemScriptClassDesc_142337A70.m_Functions;
+        ScriptFuncBinding* b = &v->m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(v)];
         b->m_pszDescription = "Populates a GridButtonListPanel with a specified number of RuiButtons, rows, and columns.";
         b->m_pszArgTypes = "int numButtons, int rows, int cols";
         b->m_pszScriptName = "InitGridButtonsDetailed";

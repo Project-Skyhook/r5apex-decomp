@@ -1,4 +1,7 @@
-#include "vscript/server_script_binding.h"
+#include "vscript/client_script_class.h"
+
+using ClientScript::g_ClientCombatCharacterClassDesc_1422B4510;
+using ClientScript::g_ClientAnimatingClassDesc_141F2E810;
 
 // ---------------------------------------------------------------------------
 // Script_RegisterClientCombatCharacterClassFuncs
@@ -25,9 +28,7 @@ using namespace CombatCharScriptReg;
 
 extern "C"
 {
-    extern bool g_w10cc_registered;
-    extern ScriptClassDesc g_w10cc_class;
-    extern ScriptClassDesc g_w10cc_base_class;
+    extern bool g_ClientCombatCharacterRegistered_16A292838;
     void ScriptBinding_Deduce_140698220(ScriptFuncBinding* b, s32 flags, MemFnPtr fn);
     void ScriptBinding_Deduce_140698290(ScriptFuncBinding* b, s32 flags, MemFnPtr fn);
     void ScriptBinding_Deduce_140698d50(ScriptFuncBinding* b, s32 flags, MemFnPtr fn);
@@ -146,18 +147,18 @@ static __forceinline ScriptFuncBinding& ScriptMem_Alloc(ScriptFuncVec& vec)
 // @decomp va=0x140605de0 symbol=Script_RegisterClientCombatCharacterClassFuncs status=cleaned name=Script_RegisterClientCombatCharacterClassFuncs subsys=client_entities
 extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
 {
-    if (g_w10cc_registered)
+    if (g_ClientCombatCharacterRegistered_16A292838)
         return;
 
-    g_w10cc_registered = true;
-    g_w10cc_class.m_pszDescription = "Base Combat Characters (client-side)";
-    g_w10cc_class.m_pszScriptName = "C_BaseCombatCharacter";
-    g_w10cc_class.m_pszClassName = "C_BaseCombatCharacter";
-    g_w10cc_class.m_pBaseClass = &g_w10cc_base_class;
-    g_w10cc_class.m_pNext = nullptr;
+    g_ClientCombatCharacterRegistered_16A292838 = true;
+    g_ClientCombatCharacterClassDesc_1422B4510.m_pszDescription = "Base Combat Characters (client-side)";
+    g_ClientCombatCharacterClassDesc_1422B4510.m_pszScriptName = "C_BaseCombatCharacter";
+    g_ClientCombatCharacterClassDesc_1422B4510.m_pszClassName = "C_BaseCombatCharacter";
+    g_ClientCombatCharacterClassDesc_1422B4510.m_pBaseClass = &g_ClientAnimatingClassDesc_141F2E810;
+    g_ClientCombatCharacterClassDesc_1422B4510.m_pNext = nullptr;
 
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "GetActiveWeapon";
         b.m_pszFunction = "Script_GetActiveWeapon";
         b.m_pszDescription = "Returns the active weapon.";
@@ -175,7 +176,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_GetActiveWeapon;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_ManualFunctions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_ManualFunctions);
         b.m_pszDescription = "Returns all active weapons. Array indices will not match active weapon slot values and the array will have no null elements.";
         b.m_pszScriptName = "GetAllActiveWeapons";
         b.m_pszFunction = "Script_GetAllActiveWeapons";
@@ -186,7 +187,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns the anti titan weapon.";
         b.m_pszScriptName = "GetAntiTitanWeapon";
         b.m_pszFunction = "Script_GetAntiTitanWeapon";
@@ -200,7 +201,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 13;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "GetSidearmWeapon";
         b.m_pszFunction = "Script_GetSidearmWeapon";
         b.m_pAdapter = (void*)&Adapter_GetSidearmWeapon;
@@ -214,7 +215,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 13;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns the last primary weapon used";
         b.m_pszScriptName = "GetLatestPrimaryWeapon";
         b.m_pszFunction = "Script_GetLatestPrimaryWeapon";
@@ -232,7 +233,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_GetLatestPrimaryWeapon;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "GetLatestPrimaryWeaponForIndexZeroOrOne";
         b.m_pszFunction = "Script_GetLatestPrimaryWeaponForIndexZeroOrOne";
         b.m_pszDescription = "";
@@ -250,7 +251,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_GetLatestPrimaryWeaponForIndexZeroOrOne;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_ManualFunctions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_ManualFunctions);
         b.m_pszDescription = "Get array of the main weapons.";
         b.m_pszScriptName = "GetMainWeapons";
         b.m_pszFunction = "Script_Weapon_GetMainArray";
@@ -261,7 +262,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Get the offhand weapon in the specified slot.";
         b.m_pszScriptName = "GetOffhandWeapon";
         b.m_pszFunction = "Script_Weapon_GetOffhand";
@@ -279,7 +280,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_GetOffhandWeapon;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Get the normal weapon in the specified slot.";
         b.m_pszScriptName = "GetNormalWeapon";
         b.m_pszFunction = "Script_Weapon_GetNormal";
@@ -297,7 +298,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_GetNormalWeapon;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Set the selected offhand weapon.";
         b.m_pszScriptName = "SetSelectedOffhand";
         b.m_pszFunction = "Script_Weapon_SetSelectedOffhand";
@@ -315,7 +316,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_SetSelectedOffhand;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_ManualFunctions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_ManualFunctions);
         b.m_pszDescription = "Get array of the offhand weapons.";
         b.m_pszScriptName = "GetOffhandWeapons";
         b.m_pszFunction = "Script_Weapon_GetOffhandArray";
@@ -326,7 +327,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns the selected weapon.";
         b.m_pszScriptName = "GetSelectedWeapon";
         b.m_pszFunction = "Script_GetSelectedWeapon";
@@ -344,7 +345,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_GetSelectedWeapon;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns true if the weapon slot is disabled";
         b.m_pszScriptName = "IsWeaponSlotDisabled";
         b.m_pszFunction = "Script_Weapon_IsSlotDisabled";
@@ -362,7 +363,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_IsWeaponSlotDisabled;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns the weapon disable flags that are active";
         b.m_pszScriptName = "GetWeaponDisableFlags";
         b.m_pszFunction = "Script_Weapon_GetDisableFlags";
@@ -376,7 +377,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 5;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns true if player is using an offhand weapon in the active slot.";
         b.m_pszScriptName = "IsUsingOffhandWeapon";
         b.m_pszFunction = "Script_Weapon_IsUsingOffhand";
@@ -394,7 +395,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_IsUsingOffhandWeapon;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Clear the player's offhand ability";
         b.m_pszScriptName = "ClearOffhand";
         b.m_pszFunction = "Script_Weapon_ClearOffhand";
@@ -412,7 +413,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_ClearOffhand;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns true if the player is switching weapons in the specified slot.";
         b.m_pszScriptName = "IsSwitching";
         b.m_pszFunction = "Script_Weapon_IsSwitching";
@@ -430,7 +431,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_IsSwitching;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns whether in the middle of any context action (like melee or leeching)";
         b.m_pszScriptName = "ContextAction_IsActive";
         b.m_pszFunction = "ContextAction_IsActive";
@@ -444,7 +445,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns whether in the middle of a busy context action";
         b.m_pszScriptName = "ContextAction_IsBusy";
         b.m_pszFunction = "ContextAction_IsBusy";
@@ -458,7 +459,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns whether in the middle of a leeching context action";
         b.m_pszScriptName = "ContextAction_IsLeeching";
         b.m_pszFunction = "ContextAction_IsLeeching";
@@ -472,7 +473,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns true if the entity is in the middle of a melee execution context action";
         b.m_pszScriptName = "ContextAction_IsMeleeExecution";
         b.m_pszFunction = "ContextAction_IsMeleeExecution";
@@ -486,7 +487,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns true if the entity is an attacker in the middle of a melee execution context action";
         b.m_pszScriptName = "ContextAction_IsMeleeExecutionAttacker";
         b.m_pszFunction = "ContextAction_IsMeleeExecutionAttacker";
@@ -500,7 +501,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_nParamTypesAddress = 0;
         b.m_pszDescription = "Returns true if the entity is a target in the middle of a melee execution context action";
         b.m_pszScriptName = "ContextAction_IsMeleeExecutionTarget";
@@ -514,7 +515,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns whether entity is in the middle of a battery requisition context action";
         b.m_pszScriptName = "ContextAction_IsRequisitionBattery";
         b.m_pszFunction = "ContextAction_IsRequisitionBattery";
@@ -528,7 +529,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns whether the player is in a rodeo context action";
         b.m_pszScriptName = "ContextAction_IsRodeo";
         b.m_pszFunction = "ContextAction_IsRodeo";
@@ -542,7 +543,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns whether the player is in a vehicle context action";
         b.m_pszScriptName = "ContextAction_IsInVehicle";
         b.m_pszFunction = "ContextAction_IsInVehicle";
@@ -556,7 +557,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns whether the player is in a zipline context action";
         b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
@@ -570,7 +571,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns whether the player is in a fastball context action";
         b.m_pszScriptName = "ContextAction_IsFastball";
         b.m_pszFunction = "ContextAction_IsFastball";
@@ -584,7 +585,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns whether the player is in a revive context action";
         b.m_pszScriptName = "ContextAction_IsReviving";
         b.m_pszFunction = "ContextAction_IsReviving";
@@ -598,7 +599,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns whether the player is in a being-revived context action";
         b.m_pszScriptName = "ContextAction_IsBeingRevived";
         b.m_pszFunction = "ContextAction_IsBeingRevived";
@@ -612,7 +613,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Marks the entity as in the middle of a busy context action (so other things don't interrupt them)";
         b.m_pszScriptName = "ContextAction_SetBusy";
         b.m_pszFunction = "ContextAction_SetBusy";
@@ -626,7 +627,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_ContextAction_SetBusy;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Marks the entity as no longer doing some kind of context action";
         b.m_pszScriptName = "ContextAction_ClearBusy";
         b.m_pszFunction = "ContextAction_ClearBusy";
@@ -640,7 +641,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Marks the entity as inside a vehicle";
         b.m_pszScriptName = "ContextAction_SetInVehicle";
         b.m_pszFunction = "ContextAction_SetInVehicle";
@@ -654,7 +655,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Marks the entity as no longer inside a vehicle";
         b.m_pszScriptName = "ContextAction_ClearInVehicle";
         b.m_pszFunction = "ContextAction_ClearInVehicle";
@@ -668,7 +669,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Marks the entity is executing a fastball";
         b.m_pszScriptName = "ContextAction_SetFastball";
         b.m_pszFunction = "ContextAction_SetFastball";
@@ -682,7 +683,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Marks the entity as no longer executing a fastball";
         b.m_pszScriptName = "ContextAction_ClearFastball";
         b.m_pszFunction = "ContextAction_ClearFastball";
@@ -696,7 +697,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Marks the entity as executing a revive";
         b.m_pszScriptName = "ContextAction_SetReviving";
         b.m_pszFunction = "ContextAction_SetReviving";
@@ -710,7 +711,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Marks the entity as no longer executing a revive";
         b.m_pszScriptName = "ContextAction_ClearReviving";
         b.m_pszFunction = "ContextAction_ClearReviving";
@@ -724,7 +725,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Marks the entity as being revived";
         b.m_pszScriptName = "ContextAction_SetBeingRevived";
         b.m_pszFunction = "ContextAction_SetBeingRevived";
@@ -738,7 +739,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Marks the entity as no longer being revived";
         b.m_pszScriptName = "ContextAction_ClearBeingRevived";
         b.m_pszFunction = "ContextAction_ClearBeingRevived";
@@ -752,7 +753,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_ContextAction_ClearBeingRevived;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns position that has been offset relative to the view";
         b.m_pszScriptName = "OffsetPositionFromView";
         b.m_pszFunction = "OffsetPositionFromView_Script";
@@ -770,7 +771,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_OffsetPositionFromView;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns angles that has been offset relative to the view";
         b.m_pszScriptName = "OffsetFromViewAngles";
         b.m_pszFunction = "OffsetFromViewAngles_Script";
@@ -788,7 +789,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_OffsetFromViewAngles;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Get the amount of currently loaded ammo in the active weapon.";
         b.m_pszScriptName = "GetActiveWeaponPrimaryAmmoLoaded";
         b.m_pszFunction = "Script_GetActiveWeaponPrimaryAmmoLoaded";
@@ -806,7 +807,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_GetActiveWeaponPrimaryAmmoLoaded;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Get deferred trace fraction from eye to local player eye";
         b.m_pszScriptName = "TraceToLocalPlayerSimple";
         b.m_pszFunction = "Script_TraceToLocalPlayerSimple";
@@ -820,7 +821,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 1;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_ManualFunctions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_ManualFunctions);
         b.m_pszDescription = "Get deferred trace result from eye to local player eye, return NULL if deferred trace is not available";
         b.m_pszReturnType = "TraceResults ornull";
         b.m_pszScriptName = "TraceToLocalPlayer";
@@ -831,7 +832,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Let script tell code a melee attack has started (for the attacker)";
         b.m_pszScriptName = "PlayerMelee_ExecutionStartAttacker";
         b.m_pszFunction = "PlayerMelee_ExecutionStartAttacker";
@@ -849,7 +850,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_PlayerMelee_ExecutionStartAttacker;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Let script tell code a melee attack has started (for the target/victim)";
         b.m_pszScriptName = "PlayerMelee_ExecutionStartTarget";
         b.m_pszFunction = "PlayerMelee_ExecutionStartTarget";
@@ -867,7 +868,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_PlayerMelee_ExecutionStartTarget;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Let script tell code a melee attack has ended (for the attacker)";
         b.m_pszScriptName = "PlayerMelee_ExecutionEndAttacker";
         b.m_pszFunction = "PlayerMelee_ExecutionEndAttacker";
@@ -881,7 +882,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Let script tell code a melee attack has ended (for the target/victim)";
         b.m_pszScriptName = "PlayerMelee_ExecutionEndTarget";
         b.m_pszFunction = "PlayerMelee_ExecutionEndTarget";
@@ -895,7 +896,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Gets the titanSoul for this entity";
         b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
@@ -909,7 +910,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 13;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "IsPhaseShiftedOrPending";
         b.m_pszFunction = "Script_IsPhaseShiftedOrPending";
         b.m_pAdapter = (void*)&Adapter_IsPhaseShiftedOrPending;
@@ -923,7 +924,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "PhaseShiftBegin";
         b.m_pszFunction = "Script_PhaseShiftBegin";
         b.m_pszDescription = "";
@@ -941,7 +942,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_PhaseShiftBegin;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "EnablePhaseShiftFlags";
         b.m_pszFunction = "Script_EnablePhaseShiftFlags";
         b.m_pAdapter = (void*)&Adapter_EnablePhaseShiftFlags;
@@ -955,7 +956,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "";
         b.m_pszScriptName = "DisablePhaseShiftFlags";
         b.m_pszFunction = "Script_DisablePhaseShiftFlags";
@@ -969,7 +970,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "PhaseShiftCancel";
         b.m_pszFunction = "Script_PhaseShiftCancel";
         b.m_pAdapter = (void*)&Adapter_PhaseShiftCancel;
@@ -983,7 +984,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Time left in phase shift.";
         b.m_pszScriptName = "PhaseShiftTimeRemaining";
         b.m_pszFunction = "Script_PhaseShiftTimeRemaining";
@@ -997,7 +998,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 1;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "PhaseShiftTimePassed";
         b.m_pszFunction = "PhaseShiftTimePassed";
         b.m_pAdapter = (void*)&Adapter_PhaseShiftTimePassed;
@@ -1011,7 +1012,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 1;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Gets the entity you are about to phase shift into";
         b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
@@ -1025,7 +1026,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 13;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Gets the view vector of a player or NPC. Prefer GetViewVector or GetNPCViewVector when you know whether you're working with a player or NPC.";
         b.m_pszScriptName = "GetPlayerOrNPCViewVector";
         b.m_pszFunction = "ScriptGetPlayerOrNPCViewVector";
@@ -1039,7 +1040,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 3;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "Returns the last time the entity fired a bullet weapon.";
         b.m_pszScriptName = "GetLastFiredTime";
         b.m_pszFunction = "GetLastFiredTime";
@@ -1053,7 +1054,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 1;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "AddSharedEnergy";
         b.m_pszFunction = "Script_AddSharedEnergy";
         b.m_pszDescription = "";
@@ -1071,7 +1072,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_AddSharedEnergy;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "TakeSharedEnergy";
         b.m_pszFunction = "Script_TakeSharedEnergy";
         b.m_pszDescription = "";
@@ -1089,7 +1090,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_TakeSharedEnergy;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "CanUseSharedEnergy";
         b.m_pszFunction = "Script_CanUseSharedEnergy";
         b.m_pszDescription = "";
@@ -1107,7 +1108,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_CanUseSharedEnergy;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "GetSharedEnergyCount";
         b.m_pszFunction = "Script_GetSharedEnergyCount";
         b.m_pAdapter = (void*)&Adapter_GetSharedEnergyCount;
@@ -1121,7 +1122,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 5;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "";
         b.m_pszScriptName = "SetSharedEnergyTotal";
         b.m_pszFunction = "Script_SetSharedEnergyTotal";
@@ -1139,7 +1140,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_SetSharedEnergyTotal;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "GetSharedEnergyTotal";
         b.m_pszFunction = "Script_GetSharedEnergyTotal";
         b.m_pAdapter = (void*)&Adapter_GetSharedEnergyTotal;
@@ -1153,7 +1154,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 5;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "SetSharedEnergyRegenRate";
         b.m_pszFunction = "Script_SetSharedEnergyRegenRate";
         b.m_pszDescription = "";
@@ -1171,7 +1172,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_SetSharedEnergyRegenRate;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszDescription = "";
         b.m_nParamTypesAddress = 0;
         b.m_nParamCount = 0;
@@ -1185,7 +1186,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 1;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "SetSharedEnergyRegenDelay";
         b.m_pszFunction = "Script_SetSharedEnergyRegenDelay";
         b.m_pszDescription = "";
@@ -1203,7 +1204,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_SetSharedEnergyRegenDelay;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszScriptName = "GetSharedEnergyRegenDelay";
         b.m_pszFunction = "Script_GetSharedEnergyRegenDelay";
         b.m_pAdapter = (void*)&Adapter_GetSharedEnergyRegenDelay;
@@ -1217,7 +1218,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_nReturnType = 1;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszArgTypes = "float duration";
         b.m_pszScriptName = "SetSharedEnergyPenaltyDuration";
         b.m_pszFunction = "Script_SetSharedEnergyPenaltyDuration";
@@ -1235,7 +1236,7 @@ extern "C" void Script_RegisterClientCombatCharacterClassFuncs()
         b.m_pAdapter = (void*)&Adapter_SetSharedEnergyPenaltyDuration;
     }
     {
-        ScriptFuncBinding& b = ScriptMem_Alloc(g_w10cc_class.m_Functions);
+        ScriptFuncBinding& b = ScriptMem_Alloc(g_ClientCombatCharacterClassDesc_1422B4510.m_Functions);
         b.m_pszArgTypes = "int threshold";
         b.m_pszScriptName = "SetSharedEnergyLockoutThreshold";
         b.m_pszFunction = "Script_SetSharedEnergyLockoutThreshold";

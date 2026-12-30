@@ -1,4 +1,7 @@
-#include "tier0/platform.h"
+#include "vscript/client_script_class.h"
+
+using ClientScript::g_ClientAnimatingClassDesc_141F2E810;
+using ClientScript::g_BaseEntityClassDesc_141F30CF0;
 
 // ---------------------------------------------------------------------------
 // Script_RegisterClientAnimatingClassFuncs
@@ -7,42 +10,8 @@
 namespace ClientAnimatingScriptBindings
 {
 
-struct ScriptFuncBinding
-{
-    const char* m_pszScriptName;   // +0x00
-    const char* m_pszFunction;     // +0x08
-    const char* m_pszDescription;  // +0x10
-    const char* m_pszReturnType;   // +0x18
-    const char* m_pszArgTypes;     // +0x20
-    u8          m_b28;             // +0x28
-    u8          m_bIsStatic;       // +0x29
-    u8          pad_2a[2];
-    s32         m_nFlags;          // +0x2c
-    const char* m_pParamTypes;     // +0x30
-    s32         m_nParamCount;     // +0x38
-    s32         m_nReturnType;     // +0x3c
-    u8          m_ParamVec[0x20];  // +0x40
-    void*       m_pAdapter;        // +0x60
-};
-
-struct ScriptFuncVec
-{
-    ScriptFuncBinding* m_pMemory;  // +0x00
-    u8                 m_pad[0x18];
-    s32 AddToTail();
-};
-
-struct ScriptClassDesc
-{
-    const char*      m_pszScriptName;   // +0x00
-    const char*      m_pszClassName;    // +0x08
-    const char*      m_pszDescription;  // +0x10
-    ScriptClassDesc* m_pBaseClass;      // +0x18
-    ScriptFuncVec    m_Functions;       // +0x20
-    ScriptFuncVec    m_ManualFunctions; // +0x40
-    u8               m_pad60[0x10];     // +0x60
-    void*            m_pNext;           // +0x70
-};
+using ClientScript::ScriptFuncBinding;
+using ClientScript::ScriptFuncVec;
 
 struct MemFnPtr
 {
@@ -58,10 +27,7 @@ using namespace ClientAnimatingScriptBindings;
 
 extern "C"
 {
-    extern bool g_bClientAnimatingBindingsInit;
-    extern ScriptClassDesc g_ClientAnimatingClassDesc;
-    extern ScriptClassDesc g_BaseEntityClassDesc;
-    s32 ScriptFuncVec_AddToTail(ScriptFuncVec* vec);
+    extern bool g_bClientAnimatingBindingsInit_16A298F90;
     void ClientAnim_deduce_140317360(ScriptFuncBinding* b, s32 flags, MemFnPtr fn);
     void ClientAnim_deduce_1406981b0(ScriptFuncBinding* b, s32 flags, MemFnPtr fn);
     void ClientAnim_deduce_140698290(ScriptFuncBinding* b, s32 flags, MemFnPtr fn);
@@ -209,24 +175,24 @@ extern "C"
 
 static __forceinline ScriptFuncBinding& ClientAnim_alloc(ScriptFuncVec& vec)
 {
-    return vec.m_pMemory[ScriptFuncVec_AddToTail(&vec)];
+    return vec.m_pMemory[ServerScriptBinding::ScriptFuncVec_AddToTail(&vec)];
 }
 
 // @decomp va=0x1405e8490 symbol=Script_RegisterClientAnimatingClassFuncs status=cleaned name=Script_RegisterClientAnimatingClassFuncs subsys=client_entities
 extern "C" void Script_RegisterClientAnimatingClassFuncs()
 {
-    if (g_bClientAnimatingBindingsInit)
+    if (g_bClientAnimatingBindingsInit_16A298F90)
         return;
 
-    g_bClientAnimatingBindingsInit = true;
-    g_ClientAnimatingClassDesc.m_pszDescription = "Animating models client-side";
-    g_ClientAnimatingClassDesc.m_pszScriptName = "C_BaseAnimating";
-    g_ClientAnimatingClassDesc.m_pszClassName = "C_BaseAnimating";
-    g_ClientAnimatingClassDesc.m_pBaseClass = &g_BaseEntityClassDesc;
-    g_ClientAnimatingClassDesc.m_pNext = nullptr;
+    g_bClientAnimatingBindingsInit_16A298F90 = true;
+    g_ClientAnimatingClassDesc_141F2E810.m_pszDescription = "Animating models client-side";
+    g_ClientAnimatingClassDesc_141F2E810.m_pszScriptName = "C_BaseAnimating";
+    g_ClientAnimatingClassDesc_141F2E810.m_pszClassName = "C_BaseAnimating";
+    g_ClientAnimatingClassDesc_141F2E810.m_pBaseClass = &g_BaseEntityClassDesc_141F30CF0;
+    g_ClientAnimatingClassDesc_141F2E810.m_pNext = nullptr;
 
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Set the specified pose parameter to the specified value";
         b.m_pszScriptName = "SetPoseParameter";
         b.m_pszFunction = "ScriptSetPoseParameter";
@@ -244,7 +210,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b1130;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Ask whether the main sequence is done playing";
         b.m_pszScriptName = "IsSequenceFinished";
         b.m_pszFunction = "IsSequenceFinished";
@@ -258,7 +224,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Get the attachment id's origin vector";
         b.m_pszScriptName = "GetAttachmentOrigin";
         b.m_pParamTypes = nullptr;
@@ -276,7 +242,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b1050;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Get the attachment id's angles as a p,y,r vector";
         b.m_pszScriptName = "GetAttachmentAngles";
         b.m_pszFunction = "ScriptGetAttachmentAngles";
@@ -294,7 +260,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0fd0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Get the attachment id's forward vector";
         b.m_pszScriptName = "GetAttachmentForward";
         b.m_pszFunction = "ScriptGetAttachmentForward";
@@ -312,7 +278,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0f50;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Get the attachment id's right vector";
         b.m_pszScriptName = "GetAttachmentRight";
         b.m_pszFunction = "ScriptGetAttachmentRight";
@@ -330,7 +296,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0ed0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Get the attachment id's up vector";
         b.m_pszScriptName = "GetAttachmentUp";
         b.m_pszFunction = "ScriptGetAttachmentUp";
@@ -348,7 +314,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0e50;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Get the attachment id's origin vector on a viewmodel entity without the FOV adjustment";
         b.m_pszScriptName = "GetAttachmentOrigin_ViewModelNoFOVAdjust";
         b.m_pszFunction = "ScriptGetAttachmentOrigin_ViewModelNoFOVAdjust";
@@ -366,7 +332,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0d60;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Returns whether this entity is a viewmodel";
         b.m_pszScriptName = "IsViewModel";
         b.m_pszFunction = "IsViewModel";
@@ -380,7 +346,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Returns the hit group of the given hitbox with the current model";
         b.m_pszScriptName = "GetHitGroupOfHitBox";
         b.m_pszFunction = "GetHitGroupOfHitBox";
@@ -398,7 +364,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0c40;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Sets the skin";
         b.m_pszScriptName = "SetSkin";
         b.m_pszFunction = "SetSkin";
@@ -416,7 +382,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0bd0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Get skin";
         b.m_pszScriptName = "GetSkin";
         b.m_pszFunction = "GetSkin";
@@ -430,7 +396,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 5;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Gets the number of skins this model has (including the default skin at index 0).";
         b.m_pszScriptName = "GetSkinCount";
         b.m_pszFunction = "GetSkinCount";
@@ -444,7 +410,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 5;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Gets the name associated with the given skin index for this model.";
         b.m_pszScriptName = "GetSkinNameByIndex";
         b.m_pszFunction = "GetSkinNameByIndex";
@@ -462,7 +428,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b09d0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Gets the model skin index associated with the given name; returns -1 if none.";
         b.m_pszScriptName = "GetSkinIndexByName";
         b.m_pszFunction = "GetSkinIndexByName";
@@ -480,7 +446,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0910;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Sets the model skin mod by name";
         b.m_pszScriptName = "SetSkinModByName";
         b.m_pszFunction = "SetSkinModByName";
@@ -498,7 +464,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b08b0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Sets the camoIndex. -1 is the default skin.";
         b.m_pszArgTypes = "int camoIndex";
         b.m_pszScriptName = "SetCamo";
@@ -516,7 +482,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0840;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Gets the camoIndex.";
         b.m_pszScriptName = "GetCamo";
         b.m_pszFunction = "GetCamo";
@@ -530,7 +496,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 5;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Sets the decalIndex.";
         b.m_pszArgTypes = "int decalIndex";
         b.m_pszScriptName = "SetDecal";
@@ -548,7 +514,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0720;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Gets the decalIndex.";
         b.m_pszScriptName = "GetDecal";
         b.m_pszFunction = "GetDecal";
@@ -562,7 +528,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 5;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Set whether this model should do face animations or not";
         b.m_pszScriptName = "SetDoFaceAnimations";
         b.m_pszFunction = "ScriptSetDoFaceAnimations";
@@ -580,7 +546,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0610;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Given ( groupIndex, modelIndex ), Sets a bodygroup's model by index";
         b.m_pszScriptName = "SetBodygroupModelByIndex";
         b.m_pszFunction = "ScriptSetBodygroupModelByIndex";
@@ -598,7 +564,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0590;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Given ( groupIndex, modelName ), Sets a bodygroup's model by name";
         b.m_pszScriptName = "SetBodygroupModel";
         b.m_pszFunction = "ScriptSetBodygroupModelByName";
@@ -616,7 +582,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0510;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Given ( groupName ), finds the index of the bodygroup with the given name. Returns -1 if it doesn't exist";
         b.m_pszScriptName = "FindBodygroup";
         b.m_pszFunction = "ScriptFindBodygroup";
@@ -634,7 +600,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0450;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Given ( groupIndex, modelName ), finds the bodygroup's model index with the given name. Returns -1 if it doesn't exist";
         b.m_pszScriptName = "FindBodygroupModelIndex";
         b.m_pszFunction = "ScriptFindBodygroupModelIndex";
@@ -652,7 +618,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0380;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Given ( groupIndex ), gets the currently active model index of a bodygroup.";
         b.m_pParamTypes = nullptr;
         b.m_nParamCount = 0;
@@ -670,7 +636,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b02c0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Given ( groupIndex ), gets the currently active model name of a bodygroup.";
         b.m_pszScriptName = "GetBodygroupModel";
         b.m_pszFunction = "ScriptGetBodygroupModel";
@@ -688,7 +654,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0220;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Given ( groupIndex, modelIndex ), gets the name of the bodygroup's model at the given index.";
         b.m_pszScriptName = "GetBodygroupModelNameForIndex";
         b.m_pszFunction = "ScriptGetBodygroupModelNameForIndex";
@@ -706,7 +672,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b0170;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Given ( groupIndex ), gets the number of models in a bodygroup.";
         b.m_pszScriptName = "GetBodygroupModelCount";
         b.m_pszFunction = "ScriptGetBodygroupModelCount";
@@ -724,7 +690,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406b00b0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Given ( groupIndex ), gets the index of the \"blank\" model, or -1 if none.";
         b.m_pszScriptName = "GetBodygroupBlankModelIndex";
         b.m_pszFunction = "ScriptGetBodygroupBlankModelIndex";
@@ -742,7 +708,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406afff0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Set the ground FX table by name";
         b.m_pszScriptName = "SetGroundEffectTable";
         b.m_pszFunction = "SetGroundEffectTable";
@@ -760,7 +726,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406aff90;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Play an anim without trying to set origin/angles (unless parented)";
         b.m_pszScriptName = "Anim_Play";
         b.m_pszFunction = "Anim_Play";
@@ -778,7 +744,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406aff30;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Play an anim without trying to set origin/angles (even if parented";
         b.m_pszScriptName = "Anim_PlayOnly";
         b.m_pszFunction = "Anim_PlayOnly";
@@ -796,7 +762,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406afed0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Gets the name of the current sequence";
         b.m_pParamTypes = nullptr;
         b.m_nParamCount = 0;
@@ -810,7 +776,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 34;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Stops the current animation started by Anim_Play*()";
         b.m_pszScriptName = "Anim_Stop";
         b.m_pszFunction = "Anim_Stop";
@@ -824,7 +790,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Pause the current animation started by Anim_Play*(). Used by the animation previewer.";
         b.m_pszScriptName = "Anim_SetPaused";
         b.m_pszFunction = "Anim_SetPaused";
@@ -842,7 +808,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406afd90;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Just sets the current sequence, without the entity entering a scripted anim mode.";
         b.m_pszScriptName = "Anim_NonScriptedPlay";
         b.m_pszFunction = "Anim_NonScriptedPlay";
@@ -860,7 +826,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406afd30;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Plays an animation with a specific ref point.";
         b.m_pszScriptName = "Anim_PlayWithRefPoint";
         b.m_pszFunction = "Anim_PlayWithRefPoint";
@@ -878,7 +844,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406afca0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_ManualFunctions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_ManualFunctions);
         b.m_pszArgTypes = "string animName, vector origin, vector angles";
         b.m_pszScriptName = "Anim_GetStartForRefPoint";
         b.m_pszFunction = "Anim_GetStartForRefPoint_Script";
@@ -889,7 +855,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_ManualFunctions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_ManualFunctions);
         b.m_pszArgTypes = "string animName, entity ent, string attachment";
         b.m_pszScriptName = "Anim_GetStartForRefEntity";
         b.m_pszFunction = "Anim_GetStartForRefEntity_Script";
@@ -900,7 +866,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_ManualFunctions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_ManualFunctions);
         b.m_pszDescription = "Gets the starting position for an animation played with a specific ref point.";
         b.m_nParamCount = 0;
         b.m_pParamTypes = ".svv";
@@ -914,7 +880,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 39;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_ManualFunctions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_ManualFunctions);
         b.m_pParamTypes = ".ses";
         b.m_pszArgTypes = "animName, referenceEntity, referenceAttachment";
         b.m_pszScriptName = "Anim_GetStartForRefEntity_Old";
@@ -928,7 +894,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 39;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Returns true if currently playing an animation from Anim_Play*()";
         b.m_pszScriptName = "Anim_IsActive";
         b.m_pszFunction = "Anim_IsActive";
@@ -942,7 +908,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 6;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Returns bool whether the entity's model has the specified sequence.";
         b.m_pszScriptName = "Anim_HasSequence";
         b.m_pszFunction = "Anim_HasSequence";
@@ -960,7 +926,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406afbd0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Returns bool whether the entity's model has the specified activity.";
         b.m_pszScriptName = "Anim_HasActivity";
         b.m_pszFunction = "Anim_HasActivity";
@@ -978,7 +944,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406afb60;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "By default the REF attachment is checked only the first frame to get the initial offset. Then root motion is added onto that offset. Call this function to position the entity using REF every frame instead of using root motion.";
         b.m_pszScriptName = "Anim_EnableUseAnimatedRefAttachmentInsteadOfRootMotion";
         b.m_pszFunction = "Anim_EnableUseAnimatedRefAttachmentInsteadOfRootMotion";
@@ -992,7 +958,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Sets the initial time (in seconds) that the given animation will begin playing at";
         b.m_pszScriptName = "Anim_SetInitialTime";
         b.m_pszFunction = "Anim_SetInitialTime";
@@ -1010,7 +976,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406afaa0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Immediately setup up the animation like as if it had actually already started at the given start time";
         b.m_pszScriptName = "Anim_SetStartTime";
         b.m_pszFunction = "Anim_SetStartTime";
@@ -1028,7 +994,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406afa30;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszScriptName = "Anim_GetStartTime";
         b.m_pszFunction = "Anim_GetStartTime";
         b.m_pAdapter = (void*)&ClientAnim_1406af980;
@@ -1042,7 +1008,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 1;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Ignore parent rotation when playing relative to a parent attachment. Turns off automatically on Anim_Stop";
         b.m_pszScriptName = "Anim_IgnoreParentRotation";
         b.m_pszFunction = "Anim_IgnoreParentRotation";
@@ -1060,7 +1026,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406af920;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Leave prediction on for the player while the animation is playing.";
         b.m_pszScriptName = "Anim_EnablePrediction";
         b.m_pszFunction = "Anim_EnablePrediction";
@@ -1074,7 +1040,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Enable sequence transitioner for this client-only entity";
         b.m_pszScriptName = "Anim_EnableSequenceTransitioner";
         b.m_pszFunction = "AddToClientSideSequenceTransitionerList";
@@ -1088,7 +1054,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Disable sequence transitioner for this client-only entity";
         b.m_pszScriptName = "Anim_DisableSequenceTransitioner";
         b.m_pszFunction = "RemoveFromClientSideSequenceTransitionerList";
@@ -1102,7 +1068,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Get animation sequence duration in seconds";
         b.m_pszScriptName = "GetSequenceDuration";
         b.m_pszFunction = "ScriptGetSequenceDuration";
@@ -1120,7 +1086,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406af770;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Get integer index for sequence string";
         b.m_pszScriptName = "LookupSequence";
         b.m_pszFunction = "ScriptLookupSequence";
@@ -1138,7 +1104,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406af6b0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_ManualFunctions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_ManualFunctions);
         b.m_pszDescription = "Returns the position and angle of an attachment at the given time in the given animation";
         b.m_pszReturnType = "Attachment";
         b.m_pszArgTypes = "string animName, string attachName, float time";
@@ -1149,7 +1115,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Returns the cycle for the given event in the given animation sequence. Returns -1 on any errors.";
         b.m_pszScriptName = "GetAnimEventCycleFrac";
         b.m_pszFunction = "ScriptGetAnimEventCycleFrac";
@@ -1167,7 +1133,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406af5f0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Returns the cycle for the given AE_SV/CL_VSCRIPT_CALLBACK event, with the given option name, in the given animation sequence. Returns -1 on any errors.";
         b.m_pszScriptName = "GetScriptedAnimEventCycleFrac";
         b.m_pszFunction = "ScriptGetScriptedAnimEventCycleFrac";
@@ -1185,7 +1151,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406af530;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Sets the sky scale for this entity.  Pass in target skyscale and time to lerp to that value.";
         b.m_pszScriptName = "LerpSkyScale";
         b.m_pszFunction = "LerpSkyScale";
@@ -1203,7 +1169,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406af4a0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Request this entity to do body group change callback for a specific body group, or -1 for any body group";
         b.m_pszScriptName = "DoBodyGroupChangeScriptCallback";
         b.m_pszFunction = "DoBodyGroupChangeScriptCallback";
@@ -1221,7 +1187,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406af430;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Request this entity to do model change callback";
         b.m_pszScriptName = "DoModelChangeScriptCallback";
         b.m_pszFunction = "DoModelChangeScriptCallback";
@@ -1239,7 +1205,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406af3d0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Get how far through the animation is.";
         b.m_pszScriptName = "GetCycle";
         b.m_pszFunction = "GetCycle";
@@ -1253,7 +1219,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 1;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Set how far through the animation is.";
         b.m_pszScriptName = "SetCycle";
         b.m_pszFunction = "ScriptSetCycle";
@@ -1271,7 +1237,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406af2b0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Set the playback rate";
         b.m_pszScriptName = "Anim_SetPlaybackRate";
         b.m_pszFunction = "Anim_SetPlaybackRate";
@@ -1289,7 +1255,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406af240;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Get the playback rate";
         b.m_pszScriptName = "Anim_GetPlaybackRate";
         b.m_pszFunction = "Anim_GetPlaybackRate";
@@ -1303,7 +1269,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 1;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Change the playback rate of an already-playing animation";
         b.m_pszScriptName = "Anim_ChangePlaybackRate";
         b.m_pszFunction = "Anim_ChangePlaybackRate";
@@ -1321,7 +1287,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406af120;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszScriptName = "GetSequence";
         b.m_pszFunction = "GetSequence";
         b.m_pAdapter = (void*)&ClientAnim_1406af070;
@@ -1335,7 +1301,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 5;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszScriptName = "MakeSafeForUIScriptHack";
         b.m_pszFunction = "MakeSafeForUIScriptHack";
         b.m_pAdapter = (void*)&ClientAnim_1406af020;
@@ -1349,7 +1315,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Gets the scale for the model for the animating entity.";
         b.m_pszScriptName = "GetModelScale";
         b.m_pszFunction = "GetModelScale";
@@ -1363,7 +1329,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nReturnType = 1;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Sets the scale for the model for the animating entity.";
         b.m_pszArgTypes = "float scale";
         b.m_pszScriptName = "SetModelScale";
@@ -1381,7 +1347,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406aef00;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszArgTypes = "entity parentEntity, float startCycle, float endCycle, string windowName";
         b.m_pszScriptName = "AnimSyncScriptProp_Begin";
         b.m_pszFunction = "Script_AnimSyncScriptProp_Begin";
@@ -1399,7 +1365,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406aee40;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszArgTypes = "entity parentEntity";
         b.m_pszScriptName = "AnimSyncScriptProp_End";
         b.m_pszFunction = "Script_AnimSyncScriptProp_End";
@@ -1417,7 +1383,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_pAdapter = (void*)&ClientAnim_1406aedc0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Print information about the existing windows on this animating entity.";
         b.m_pszScriptName = "AnimWindowDebugData";
         b.m_pszFunction = "AnimWindowDebugData";
@@ -1431,7 +1397,7 @@ extern "C" void Script_RegisterClientAnimatingClassFuncs()
         b.m_nFlags = 0;
     }
     {
-        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc.m_Functions);
+        ScriptFuncBinding& b = ClientAnim_alloc(g_ClientAnimatingClassDesc_141F2E810.m_Functions);
         b.m_pszDescription = "Print information about the existing anim props in this animating entity.";
         b.m_pszScriptName = "AnimPropDebugData";
         b.m_pszFunction = "AnimPropDebugData";

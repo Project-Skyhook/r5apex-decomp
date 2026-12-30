@@ -422,6 +422,14 @@ def main() -> None:
                 incomplete.append(f"{rel_cpp}: {err or 'missing compiled symbols'}")
                 continue
             audited_units += 1
+            # A candidate may call a second function in the same unit before
+            # either symbol exists in the live source index.
+            local_vas = collections.defaultdict(set)
+            for decl in directives:
+                try:
+                    local_vas[decl["symbol"]].add(int(decl["va"], 16))
+                except ValueError:
+                    continue
 
             for d in directives:
                 sym = d["symbol"]
@@ -460,9 +468,13 @@ def main() -> None:
                                 named_va = named_function_address(clean_sym)
                                 if named_va in func_by_va:
                                     defined_va = named_va
+                            if defined_va is None and len(local_vas.get(clean_sym, ())) == 1:
+                                defined_va = next(iter(local_vas[clean_sym]))
                             disp = struct.unpack_from("<i", target_bytes, ro)[0]
                             pe_dst_va = (va + ro + 4 + disp) & 0xFFFFFFFFFFFFFFFF
                             wrong_case = incompatible_comparison(clean_sym, pe_dst_va)
+                            if "expected_disp" in rel and disp != rel["expected_disp"]:
+                                defined_va = va + ro + 4 + rel["expected_disp"]
                             if "+" not in clean_sym and (defined_va is not None or wrong_case):
                                 checked_calls_jmps += 1
                                 checked_conditional += int(conditional)

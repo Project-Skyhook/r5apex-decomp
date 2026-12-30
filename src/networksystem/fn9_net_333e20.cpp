@@ -118,7 +118,7 @@ extern const char* g_Hardware_141302DD0;
 extern ConVarRef g_PidCvar_141742478;
 extern ConVarRef g_EnvCvar_1418710F8;
 extern ConVarRef g_SecTokenCvar_1418708D8;
-extern ConVarRef g_HostCvar_141736868;
+extern ConVarRef g_HostCvar_141870798;
 extern ConVarSetObj* g_ReadyCvar_141872B18;
 extern ConVarSetObj* g_PartyFlagCvar_14173E758;
 extern u32 g_PartyHandle_1418604B8;
@@ -219,7 +219,7 @@ extern "C" __declspec(dllexport) DECOMP_NOINLINE void Party_LeaveParty_140333E20
         "party.php?qt=party-leave&type=leaveParty&hardware=%s&uid=%s&pid=%s&joiningAnother=%i",
         hardware, g_Uid_16710A748, pid, static_cast<int>(joiningAnother));
 
-    const char* host = GetConVarString(g_HostCvar_141736868, "");
+    const char* host = GetConVarString(g_HostCvar_141870798, "");
 
     HttpSendRequest_14032A310(
         &g_PartyHandle_1418604B8, ResponseCallback_140329F50, host, 0,

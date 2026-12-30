@@ -2821,7 +2821,7 @@ struct Event487790 {
 
 extern "C" {
 
-    extern u8 g_SymTable_141f0a3e0;
+    extern u8 g_SymTable_141F0A400;
 
     SymOut487790* Sym_Lookup_140480280(void* tbl, u16* outSym);
     void Event_Clear_140487c80(void* self, void* target, u16 sym, u16 mask);
@@ -2835,7 +2835,7 @@ extern "C" {
 void sub_140487790(void* self, void* target, const char* name, float f04, float f1c, float f20, u32 d14, float f18) {
     (void)name;
     u16 tmp;
-    u16 sym = Sym_Lookup_140480280(&g_SymTable_141f0a3e0, &tmp)->sym;
+    u16 sym = Sym_Lookup_140480280(&g_SymTable_141F0A400, &tmp)->sym;
     Event_Clear_140487c80(self, target, sym, 0xFFFF);
 
     Event487790 ev;

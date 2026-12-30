@@ -127,7 +127,7 @@ extern "C"
 extern const char* g_Hardware_141302DD0;
 extern ConVarRef g_EnvCvar_1418710F8;
 extern ConVarRef g_SecTokenCvar_1418708D8;
-extern ConVarRef g_HostCvar_141736868;
+extern ConVarRef g_HostCvar_141870838;
 extern u32 g_MessagesReadHandle_1670FD9D0;
 extern HttpRequestSlot g_HttpSlots_14C064490[];
 extern HttpHandleTable g_HttpTable_14C113490[];
@@ -243,7 +243,7 @@ extern "C" __declspec(dllexport) DECOMP_NOINLINE void SendMessagesRead_14031D8E0
         "messages.php?qt=messages-read&start=%i&max=%i&hardware=%s&uid=%s&language=%s&timezoneOffset=%i",
         0, 10, hardware, g_Uid_16710A748, language, tz);
 
-    const char* host = GetConVarString(g_HostCvar_141736868, "");
+    const char* host = GetConVarString(g_HostCvar_141870838, "");
 
     HttpSendRequest_14032A310(
         &g_MessagesReadHandle_1670FD9D0, ResponseCallback_140329F50, host, 0,

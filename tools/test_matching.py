@@ -25,7 +25,7 @@ from find_easy_unmatched import repeated_windows
 from find_emitted_matches import candidates
 from find_src_clones import instruction_bag
 from find_shared_blocks import choose_sources, coverage, shape
-from phase2_checkpoint import check_all_references, check_new_references, sdk_delta
+from phase2_checkpoint import check_all_references, check_merges, check_new_references, sdk_delta
 from phase2_metrics import hint_usage, source_delta
 from registration_arrays import RegistrationArray, load_arrays
 from static_guards import RUNTIME_TARGETS, guard_targets, load_guards
@@ -404,6 +404,21 @@ class MatchingTools(unittest.TestCase):
         self.assertNotIn(actual, local_label_target(va, dict(label, local_offset=0x40)))
         self.assertFalse(local_label_target(va, dict(label, local_offset=None)))
 
+    def test_merged_units(self):
+        files = ["src/sort.cpp"]
+        owners = {1: Path(files[0]), 2: Path(files[0])}
+        old = ["src/partition.cpp"]
+        original = "// @decomp va=0x1 symbol=Sort\n// @decomp symbol=Median va=0x2"
+        with patch("phase2_checkpoint.git", return_value=original):
+            check_merges("HEAD", old, files, owners)
+            for paths, targets, moved in ((old, [], owners), (old, files, {1: owners[1]}),
+                                          (["tools/other.py"], files, owners)):
+                with self.assertRaises(ValueError):
+                    check_merges("HEAD", paths, targets, moved)
+        with patch("phase2_checkpoint.git", return_value=""):
+            with self.assertRaises(ValueError):
+                check_merges("HEAD", old, files, owners)
+
     def test_checkpoint_reference_failures(self):
         scans = [
             ["--all-coff", "--imports-only"],
@@ -764,12 +779,37 @@ class MatchingTools(unittest.TestCase):
         self.assertEqual(vm.linked_internal_entries([d], [entry], roots),
                          {d["symbol"]: (entry[0], decorated)})
         self.assertEqual(named_function_address(decorated), int(d["va"], 16))
-        for entries in ([], [entry, entry], [(0x1000, 1, decorated, False)],
+        for entries in ([], [entry, entry], [entry, (0x1020, 1, "Alias", False)],
+                        [(0x1000, 1, decorated, False)],
                         [(0x1020, 1, decorated, True)], [(0x1020, 2, decorated, False)]):
             with self.subTest(entries=entries), self.assertRaises(ValueError):
                 vm.linked_internal_entries([d], entries, roots)
         with self.assertRaises(ValueError):
             vm.linked_internal_entries([dict(d, va="0x1401f95e1")], [entry], roots)
+
+    def test_rounding_keeps_drafts_below_exact(self):
+        body = bytes(30000)
+        self.assertEqual(vm.compare_bytes(body, body, body)["match_pct"], 100.0)
+        result = vm.compare_bytes(body, body[:-1] + b"X", body)
+        self.assertFalse(result["exact"])
+        self.assertEqual(result["match_pct"], 99.99)
+
+    def test_private_cpp_calls(self):
+        source = (vm.ROOT / "src/game/client/client_record_sort.cpp").read_text()
+        self.path.write_text(source)
+        self.assertEqual(self.tool("verify_match.py", "--check-only").returncode, 0)
+        # Equal-sized constructor and assignment bodies use different
+        # addresses. Swapping both annotations must also fail the call audit.
+        swapped = source.replace("0x1407b6500", "TEMP").replace(
+            "0x1407b6610", "0x1407b6500").replace("TEMP", "0x1407b6610")
+        self.path.write_text(swapped)
+        self.assertNotEqual(self.tool("audit_relocs.py", "--compile", "--strict").returncode, 0)
+        code = b"\xe8\x00\x00\x00\x00"
+        mask = b"\x00\x01\x01\x01\x01"
+        branch = dict(offset=1, expected_disp=-32)
+        target = b"\xe8" + struct.pack("<i", -32)
+        self.assertTrue(vm.compare_bytes(target, code, mask, [branch])["exact"])
+        self.assertFalse(vm.compare_bytes(code, code, mask, [branch])["exact"])
 
     def test_private_activity_writer(self):
         source = (vm.ROOT / "src/engine/activity.cpp").read_text()

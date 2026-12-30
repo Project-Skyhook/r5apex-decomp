@@ -1,4 +1,5 @@
 // Consolidated Source Engine decompilation unit.
+#include "qhull_state.h"
 #include <emmintrin.h>
 #include "tier0/platform.h"
 #include "tier0/print_stream.h"
@@ -340,8 +341,6 @@ struct Ridge
     Facet* bottom;
     unsigned flags;
 };
-extern "C" int qh_IStracing;
-extern "C" void* qh_ferr;
 __forceinline bool Remove(Set* set, Facet* ridge)
 {
     if (!set)
@@ -360,7 +359,6 @@ __forceinline bool Remove(Set* set, Facet* ridge)
     return true;
 }
 
-extern "C" int qh_hull_dim;
 extern "C" int SetSize_1405845C0(Set*);
 extern "C" Ridge* NewRidge_14057D8B0();
 extern "C" Set* DeleteNth_140584280(Set*, int, int, int);
@@ -373,8 +371,8 @@ extern "C" DECOMP_NOINLINE void qh_makeridges(Facet* f)
     int hasDuplicate = 0;
     if (!(f->flags & 0x1000))
         return;
-    if (qh_IStracing >= 4)
-        PrintStream_1401DBCB0(qh_ferr, "qh_makeridges: make ridges for f%d\n", f->id);
+    if (qh_IStracing_14D410B54 >= 4)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_makeridges: make ridges for f%d\n", f->id);
     f->flags &= ~0x1000;
     if (f->neighbors)
     {
@@ -407,7 +405,7 @@ extern "C" DECOMP_NOINLINE void qh_makeridges(Facet* f)
             if (n == duplicate || (n->flags & 0x2000))
                 continue;
             Ridge* r = NewRidge_14057D8B0();
-            r->vertices = DeleteNth_140584280(f->vertices, qh_hull_dim, i, 0);
+            r->vertices = DeleteNth_140584280(f->vertices, qh_hull_dim_14D410D30, i, 0);
             int top = ((f->flags >> 11) ^ i) & 1;
             if (top)
             {
@@ -456,9 +454,8 @@ struct Facet
     unsigned flags;
 };
 
-extern "C" int qh_IStracing, qh_ATinfinity, qh_num_points, qh_mark_14D4115B0;
-extern "C" unsigned qh_visit_id, qh_vertex_id;
-extern "C" void* qh_ferr;
+extern "C" int qh_ATinfinity, qh_num_points, qh_mark_14D4115B0;
+extern "C" unsigned qh_vertex_id;
 extern "C" Facet* qh_facet_list;
 extern "C" void ClearCenters_1405800A0(int);
 extern "C" void VertexNeighbors_140583970();
@@ -476,9 +473,9 @@ extern "C" DECOMP_NOINLINE Set* qh_markvoronoi(Facet* list, Set* facets, int all
     Set* vertices = PointVertices_140583380();
     if (qh_ATinfinity)
         vertices->entries[qh_num_points - 1] = nullptr;
-    ++qh_visit_id;
-    if (qh_visit_id < qh_vertex_id)
-        qh_visit_id = qh_vertex_id;
+    ++qh_visit_id_14D4115C8;
+    if (qh_visit_id_14D4115C8 < qh_vertex_id)
+        qh_visit_id_14D4115C8 = qh_vertex_id;
     if (list)
     {
         for (Facet* f = list; f && f->next; f = f->next)
@@ -508,7 +505,7 @@ extern "C" DECOMP_NOINLINE Set* qh_markvoronoi(Facet* list, Set* facets, int all
         if (f->normal && int((f->flags >> 16) & 1) == lower)
             f->visit = 0;
         else
-            f->visit = qh_visit_id;
+            f->visit = qh_visit_id_14D4115C8;
         f->flags &= ~0x2000;
         f->flags |= 0x4000;
     }
@@ -528,8 +525,8 @@ extern "C" DECOMP_NOINLINE Set* qh_markvoronoi(Facet* list, Set* facets, int all
     }
     *isLower = lower;
     *centers = count;
-    if (qh_IStracing >= 2)
-        PrintStream_1401DBCB0(qh_ferr, "qh_markvoronoi: islower %d numcenters %d\n", lower, count);
+    if (qh_IStracing_14D410B54 >= 2)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_markvoronoi: islower %d numcenters %d\n", lower, count);
     return vertices;
 }
 } // namespace src_m5
@@ -551,12 +548,9 @@ struct Allocator
 
 extern "C" Allocator* g_Allocator_14D40B538;
 extern "C" Allocator* CreateAllocator_140462930();
-extern "C" int qh_IStracing, qh_hull_dim, qh_normal_size, qh_flag_14D410B80;
+extern "C" int qh_flag_14D410B80;
 extern "C" int qhmem_trace, qhmem_MAXsizes, qhmem_BUFsize, qhmem_BUFinit, qhmem_ALIGNmask;
-extern "C" int qhmem_numsizes, qhmem_LASTsize;
-extern "C" int* qhmem_sizetable;
-extern "C" int* qhmem_indextable;
-extern "C" void** qhmem_freelists;
+extern "C" int qhmem_numsizes;
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" __declspec(noreturn) void QHullError_140588280(int, void*, void*);
 extern "C" void MemSize_140572BF0(int);
@@ -574,18 +568,18 @@ static FORCEINLINE void* Allocate(unsigned size)
 // @decomp va=0x140566770 symbol=InitQHullMemory_140566770 status=cleaned name=InitQHullMemory subsys=physics
 extern "C" DECOMP_NOINLINE void InitQHullMemory_140566770()
 {
-    qhmem_trace = qh_IStracing;
+    qhmem_trace = qh_IStracing_14D410B54;
     qhmem_MAXsizes = 18;
     qhmem_BUFsize = 65536;
     qhmem_BUFinit = 131072;
     qhmem_ALIGNmask = 7;
     int* sizes = static_cast<int*>(Allocate(18 * sizeof(int)));
     memset(sizes, 0, 18 * sizeof(int));
-    qhmem_sizetable = sizes;
+    qhmem_sizetable_14D4116A0 = sizes;
     void** lists = static_cast<void**>(Allocate(18 * sizeof(void*)));
     memset(lists, 0, 18 * sizeof(void*));
-    qhmem_freelists = lists;
-    if (!qhmem_sizetable || !qhmem_freelists)
+    qhmem_freelists_14D411698 = lists;
+    if (!qhmem_sizetable_14D4116A0 || !qhmem_freelists_14D411698)
     {
         QHullPrint_14058a1c0("qhull error (qh_meminit): insufficient memory\n");
         QHullError_140588280(4, nullptr, nullptr);
@@ -600,36 +594,36 @@ extern "C" DECOMP_NOINLINE void InitQHullMemory_140566770()
     }
     MemSize_140572BF0(120);
     MemSize_140572BF0(24);
-    int bytes = qh_hull_dim * 8 + 8;
+    int bytes = qh_hull_dim_14D410D30 * 8 + 8;
     MemSize_140572BF0(bytes);
-    MemSize_140572BF0(qh_normal_size);
+    MemSize_140572BF0(qh_normal_size_14D4114B8);
     MemSize_140572BF0(bytes + 8);
-    SortSizes_1411BBEE0(qhmem_sizetable, qhmem_numsizes, sizeof(int), CompareSizes_140572940);
-    qhmem_LASTsize = qhmem_sizetable[qhmem_numsizes - 1];
-    if (qhmem_LASTsize >= qhmem_BUFsize || qhmem_LASTsize >= qhmem_BUFinit)
+    SortSizes_1411BBEE0(qhmem_sizetable_14D4116A0, qhmem_numsizes, sizeof(int), CompareSizes_140572940);
+    qhmem_LASTsize_14D411690 = qhmem_sizetable_14D4116A0[qhmem_numsizes - 1];
+    if (qhmem_LASTsize_14D411690 >= qhmem_BUFsize || qhmem_LASTsize_14D411690 >= qhmem_BUFinit)
     {
         QHullPrint_14058a1c0("qhull error (qh_memsetup): largest mem size %d is >= buffer size %d or initial buffer size %d\n",
-                             qhmem_LASTsize, qhmem_BUFsize, qhmem_BUFinit);
+                             qhmem_LASTsize_14D411690, qhmem_BUFsize, qhmem_BUFinit);
         QHullError_140588280(4, nullptr, nullptr);
     }
-    qhmem_indextable = static_cast<int*>(Allocate((qhmem_LASTsize + 1) * sizeof(int)));
-    if (!qhmem_indextable)
+    qhmem_indextable_14D4116A8 = static_cast<int*>(Allocate((qhmem_LASTsize_14D411690 + 1) * sizeof(int)));
+    if (!qhmem_indextable_14D4116A8)
     {
         QHullPrint_14058a1c0("qhull error (qh_memsetup): insufficient memory\n");
         QHullError_140588280(4, nullptr, nullptr);
     }
-    for (int i = qhmem_LASTsize + 1; i; )
+    for (int i = qhmem_LASTsize_14D411690 + 1; i; )
     {
         --i;
-        qhmem_indextable[i] = i;
+        qhmem_indextable_14D4116A8[i] = i;
     }
     int index = 0;
-    for (int i = 0; i <= qhmem_LASTsize; ++i)
+    for (int i = 0; i <= qhmem_LASTsize_14D411690; ++i)
     {
-        if (qhmem_indextable[i] <= qhmem_sizetable[index])
-            qhmem_indextable[i] = index;
+        if (qhmem_indextable_14D4116A8[i] <= qhmem_sizetable_14D4116A0[index])
+            qhmem_indextable_14D4116A8[i] = index;
         else
-            qhmem_indextable[i] = ++index;
+            qhmem_indextable_14D4116A8[i] = ++index;
     }
 }
 } // namespace src_m6
@@ -641,10 +635,8 @@ namespace src_m7 {
 namespace
 {
 extern "C" int qhmem_BUFsize, qhmem_BUFinit, qhmem_TABLEsize;
-extern "C" void** qhmem_freelists;
-extern "C" int* qhmem_sizetable;
-extern "C" int qhmem_freesize_14D4116C0, qhmem_cntquick, qhmem_cntshort, qhmem_cntlong;
-extern "C" int qhmem_cntquickfree, qhmem_cntlongfree, qhmem_totshort_14D4116F4;
+extern "C" int qhmem_freesize_14D4116C0, qhmem_cntshort, qhmem_cntlong;
+extern "C" int qhmem_cntlongfree, qhmem_totshort_14D4116F4;
 extern "C" int qhmem_totlong, qhmem_maxlong, qhmem_cntlarger, qhmem_totlarger;
 
 static FORCEINLINE int ListLength(void* node)
@@ -666,7 +658,7 @@ extern "C" DECOMP_NOINLINE void qh_memstatistics(void* fp)
         return;
     int available = 0;
     for (int i = 0; i < qhmem_TABLEsize; ++i)
-        available += ListLength(qhmem_freelists[i]) * qhmem_sizetable[i];
+        available += ListLength(qhmem_freelists_14D411698[i]) * qhmem_sizetable_14D4116A0[i];
 
     PrintStream_1401DBCB0(fp, "\nmemory statistics:\n"
         "%7d quick allocations\n"
@@ -679,7 +671,7 @@ extern "C" DECOMP_NOINLINE void qh_memstatistics(void* fp)
         "%7d bytes of long memory allocated (except for input)\n"
         "%7d bytes of long memory in use (in %d pieces)\n"
         "%7d bytes per memory buffer (initially %d bytes)\n",
-        qhmem_cntquick, qhmem_cntshort, qhmem_cntlong, qhmem_cntquickfree, qhmem_cntlongfree,
+        qhmem_cntquick_14D4116DC, qhmem_cntshort, qhmem_cntlong, qhmem_cntquickfree_14D4116EC, qhmem_cntlongfree,
         qhmem_totshort_14D4116F4 - qhmem_freesize_14D4116C0 - available, available, qhmem_maxlong, qhmem_totlong,
         qhmem_cntlong - qhmem_cntlongfree, qhmem_BUFsize, qhmem_BUFinit);
     if (qhmem_cntlarger)
@@ -689,7 +681,7 @@ extern "C" DECOMP_NOINLINE void qh_memstatistics(void* fp)
         PrintStream_1401DBCB0(fp, "  freelists (bytes->count):");
     }
     for (int i = 0; i < qhmem_TABLEsize; ++i)
-        PrintStream_1401DBCB0(fp, " %d->%d", qhmem_sizetable[i], ListLength(qhmem_freelists[i]));
+        PrintStream_1401DBCB0(fp, " %d->%d", qhmem_sizetable_14D4116A0[i], ListLength(qhmem_freelists_14D411698[i]));
     PrintStream_1401DBCB0(fp, "\n\n");
 }
 } // namespace src_m7
@@ -728,8 +720,6 @@ struct Facet
         unsigned merges : 9;
     };
 };
-extern "C" int qh_IStracing;
-extern "C" void* qh_ferr;
 extern "C" int qh_single_14D411B70, qh_max_14D411828, qh_total_14D411830, qh_cycles_14D411838;
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
 extern "C" __declspec(noreturn) void QHullError_140588280(int, void*, void*);
@@ -742,8 +732,8 @@ extern "C" void MergeCycle_140576830(Facet*, Facet*);
 extern "C" DECOMP_NOINLINE void qh_mergecycle_all(Facet* list, int* merged)
 {
     int cycles = 0, total = 0;
-    if (qh_IStracing >= 2)
-        PrintStream_1401DBCB0(qh_ferr, "qh_mergecycle_all: begin\n");
+    if (qh_IStracing_14D410B54 >= 2)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_mergecycle_all: begin\n");
     Facet* next;
     for (Facet* f = list; f && f->next; f = next)
     {
@@ -818,8 +808,8 @@ extern "C" DECOMP_NOINLINE void qh_mergecycle_all(Facet* list, int* merged)
     }
     if (cycles)
         *merged = 1;
-    if (qh_IStracing >= 1)
-        PrintStream_1401DBCB0(qh_ferr, "qh_mergecycle_all: merged %d same cycles or facets into coplanar horizons\n", cycles);
+    if (qh_IStracing_14D410B54 >= 1)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_mergecycle_all: merged %d same cycles or facets into coplanar horizons\n", cycles);
 }
 } // namespace src_m8
 
@@ -876,9 +866,6 @@ struct Ridge
     Facet* bottom;
     unsigned flags;
 };
-extern "C" int qh_IStracing;
-extern "C" void* qh_ferr;
-extern "C" unsigned qh_visit_id;
 __forceinline void Remove(Set* set, Facet* facet)
 {
     if (!set)
@@ -923,16 +910,16 @@ __forceinline void Replace(Set* set, Facet* old, Facet* replacement)
 // @decomp va=0x140578410 symbol=qh_mergeneighbors status=cleaned name=qh_mergeneighbors subsys=physics
 extern "C" DECOMP_NOINLINE void qh_mergeneighbors(Facet* a, Facet* b)
 {
-    if (qh_IStracing >= 4)
-        PrintStream_1401DBCB0(qh_ferr, "qh_mergeneighbors: merge neighbors of f%d and f%d\n", a->id, b->id);
-    ++qh_visit_id;
+    if (qh_IStracing_14D410B54 >= 4)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_mergeneighbors: merge neighbors of f%d and f%d\n", a->id, b->id);
+    ++qh_visit_id_14D4115C8;
     if (b->neighbors)
     {
         void** it = b->neighbors->entries;
         while (Facet* n = static_cast<Facet*>(*it))
         {
             ++it;
-            n->visit = qh_visit_id;
+            n->visit = qh_visit_id_14D4115C8;
         }
     }
     if (a->neighbors)
@@ -941,7 +928,7 @@ extern "C" DECOMP_NOINLINE void qh_mergeneighbors(Facet* a, Facet* b)
         while (Facet* n = static_cast<Facet*>(*it))
         {
             ++it;
-            if (n->visit == qh_visit_id)
+            if (n->visit == qh_visit_id_14D4115C8)
             {
                 if (n->flags & 0x1000)
                     qh_makeridges(n);
@@ -1023,11 +1010,6 @@ struct Ridge
     Facet* bottom;
     unsigned flags;
 };
-extern "C" int qh_IStracing;
-extern "C" void* qh_ferr;
-extern "C" int qhmem_LASTsize, qhmem_cntquickfree;
-extern "C" int* qhmem_indextable;
-extern "C" void** qhmem_freelists;
 extern "C" void qh_memfree(void*, int);
 
 __forceinline void Remove(Set* set, Ridge* ridge)
@@ -1063,10 +1045,10 @@ __forceinline void DeleteRidge(Ridge* ridge)
     if (ridge->vertices)
     {
         int bytes = ridge->vertices->capacity * 8 + 16;
-        if (bytes <= qhmem_LASTsize)
+        if (bytes <= qhmem_LASTsize_14D411690)
         {
-            ++qhmem_cntquickfree;
-            void** slot = &qhmem_freelists[qhmem_indextable[bytes]];
+            ++qhmem_cntquickfree_14D4116EC;
+            void** slot = &qhmem_freelists_14D411698[qhmem_indextable_14D4116A8[bytes]];
             *reinterpret_cast<void**>(ridge->vertices) = *slot;
             *slot = ridge->vertices;
         }
@@ -1074,8 +1056,8 @@ __forceinline void DeleteRidge(Ridge* ridge)
             qh_memfree(ridge->vertices, bytes);
         ridge->vertices = nullptr;
     }
-    ++qhmem_cntquickfree;
-    void** slot = &qhmem_freelists[qhmem_indextable[sizeof(Ridge)]];
+    ++qhmem_cntquickfree_14D4116EC;
+    void** slot = &qhmem_freelists_14D411698[qhmem_indextable_14D4116A8[sizeof(Ridge)]];
     *reinterpret_cast<void**>(ridge) = *slot;
     *slot = ridge;
 }
@@ -1084,8 +1066,8 @@ __forceinline void DeleteRidge(Ridge* ridge)
 // @decomp va=0x140578790 symbol=qh_mergeridges status=cleaned name=qh_mergeridges subsys=physics
 extern "C" DECOMP_NOINLINE void qh_mergeridges(Facet* src, Facet* dest)
 {
-    if (qh_IStracing >= 4)
-        PrintStream_1401DBCB0(qh_ferr, "qh_mergeridges: merge ridges of f%d and f%d\n", src->id, dest->id);
+    if (qh_IStracing_14D410B54 >= 4)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_mergeridges: merge ridges of f%d and f%d\n", src->id, dest->id);
     if (dest->ridges)
     {
         void** it = dest->ridges->entries;
@@ -1216,9 +1198,6 @@ struct qh_facetT
 
 extern "C"
 {
-    extern s32 qh_IStracing;
-    extern void* qh_ferr;
-    extern u32 qh_visit_id;
     extern qh_setT* qh_facet_mergeset;
     extern s32 qh_MERGEexact;
     extern s32 qh_POSTmerging;
@@ -1236,14 +1215,14 @@ extern "C"
 extern "C" DECOMP_NOINLINE void qh_getmergeset(qh_facetT* facetlist)
 {
     qh_setsize(qh_facet_mergeset);
-    if (qh_IStracing >= 4)
-        PrintStream_1401DBCB0(qh_ferr, "qh_getmergeset: started.\n");
-    ++qh_visit_id;
+    if (qh_IStracing_14D410B54 >= 4)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_getmergeset: started.\n");
+    ++qh_visit_id_14D4115C8;
     for (qh_facetT* facet = facetlist; facet && facet->next; facet = facet->next)
     {
         if (facet->newmerge)
             continue;
-        facet->visitid = qh_visit_id;
+        facet->visitid = qh_visit_id_14D4115C8;
         facet->newmerge = 1;
         if (facet->neighbors)
         {
@@ -1266,7 +1245,7 @@ extern "C" DECOMP_NOINLINE void qh_getmergeset(qh_facetT* facetlist)
                     ridge->nonconvex = 0;
                     ridge->tested = 1;
                 }
-                else if (neighbor->visitid != qh_visit_id)
+                else if (neighbor->visitid != qh_visit_id_14D4115C8)
                 {
                     ridge->nonconvex = 0;
                     ridge->tested = 1;
@@ -1295,9 +1274,9 @@ extern "C" DECOMP_NOINLINE void qh_getmergeset(qh_facetT* facetlist)
         qhstat_totmerge += num;
         qhstat_maxmerge = (qhstat_maxmerge < num) ? num : qhstat_maxmerge;
     }
-    if (qh_IStracing >= 2)
+    if (qh_IStracing_14D410B54 >= 2)
     {
-        PrintStream_1401DBCB0(qh_ferr, "qh_getmergeset: %d merges found\n", num);
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_getmergeset: %d merges found\n", num);
     }
 }
 } // namespace src_m11
@@ -1715,7 +1694,6 @@ extern "C" DECOMP_NOINLINE void* LaunchWithPipes_14059F630(void* self, const cha
 namespace src_m17 {
 // Physics (QHull): prints 3D coordinates of a hull point.
 
-extern "C" int qh_hull_dim, qh_DROPdim;
 extern "C" int PointId_14057D980(double*);
 
 // @decomp va=0x140570350 symbol=PrintPoint3D_140570350 status=cleaned name=PrintPoint3D subsys=physics
@@ -1723,14 +1701,14 @@ extern "C" DECOMP_NOINLINE void PrintPoint3D_140570350(void* fp, double* point)
 {
     double coords[4];
     int count = 0;
-    for (int i = 0; i < qh_hull_dim; ++i)
+    for (int i = 0; i < qh_hull_dim_14D410D30; ++i)
     {
-        if (qh_hull_dim == 4)
+        if (qh_hull_dim_14D410D30 == 4)
         {
-            if (i != qh_DROPdim)
+            if (i != qh_DROPdim_14D410B28)
                 coords[count++] = point[i];
         }
-        else if (i == qh_DROPdim)
+        else if (i == qh_DROPdim_14D410B28)
             coords[count++] = 0.0;
         else
             coords[count++] = point[i];
@@ -1852,7 +1830,7 @@ struct Ridge
     Facet* bottom;
     unsigned flags;
 };
-extern "C" int qh_hull_dim, qh_deleted_14D411588;
+extern "C" int qh_deleted_14D411588;
 extern "C" int SetSize_1405845C0(Set*);
 extern "C" void PrintRidge_140570CB0(void*, Ridge*);
 
@@ -1909,7 +1887,7 @@ extern "C" DECOMP_NOINLINE void PrintRidges_14056E9B0(void* fp, Facet* f)
             r->flags &= ~0x1000000;
         }
     }
-    if (qh_hull_dim == 3)
+    if (qh_hull_dim_14D410D30 == 3)
     {
         Ridge* r = static_cast<Ridge*>(f->ridges->entries[0]);
         while (r && !(r->flags & 0x1000000))
@@ -1976,7 +1954,6 @@ extern "C"
     extern double* qh_interior_point;
     extern double* qh_first_point;
     extern int qh_num_points;
-    extern int qh_hull_dim;
     extern PointSet* qh_other_points;
 }
 
@@ -1999,8 +1976,8 @@ static FORCEINLINE int PointId(double* point)
         return -3;
     if (point == qh_interior_point)
         return -2;
-    if (point >= qh_first_point && point < qh_first_point + qh_num_points * qh_hull_dim)
-        return static_cast<int>(point - qh_first_point) / qh_hull_dim;
+    if (point >= qh_first_point && point < qh_first_point + qh_num_points * qh_hull_dim_14D410D30)
+        return static_cast<int>(point - qh_first_point) / qh_hull_dim_14D410D30;
     int i = FindPoint(qh_other_points, point);
     return i == -1 ? -1 : qh_num_points + i;
 }
@@ -2061,8 +2038,7 @@ struct Vertex
     double* point;
 };
 
-extern "C" unsigned qh_visit_id;
-extern "C" int qh_hull_dim, qh_DROPdim, qh_printed_ridges, qh_visible_14D411588;
+extern "C" int qh_printed_ridges, qh_visible_14D411588;
 extern "C" int qh_skip_14D410BE0, qh_good_14D410C70, qh_dots_14D410B24;
 struct Ridge
 {
@@ -2072,7 +2048,7 @@ struct Ridge
     unsigned flags;
 };
 
-extern "C" int qh_normal_size, qh_projected_14D4118A8;
+extern "C" int qh_projected_14D4118A8;
 extern "C" void DistPlane_14055B4F0(double*, Facet*, double*);
 extern "C" double* ProjectPoint_14055CFE0(double*, Facet*, double);
 extern "C" void PrintRidge_14056F600(void*, Facet*, Facet*, Set*, double*);
@@ -2082,7 +2058,7 @@ extern "C" void qh_memfree(void*, int);
 // @decomp va=0x14056dc90 symbol=PrintFacetRidges_14056DC90 status=cleaned name=PrintFacetRidges subsys=physics
 extern "C" DECOMP_NOINLINE void PrintFacetRidges_14056DC90(void* fp, Facet* f, double* color)
 {
-    f->visit = qh_visit_id;
+    f->visit = qh_visit_id_14D4115C8;
     if (qh_skip_14D410BE0 || ((f->flags & 0x400) && qh_visible_14D411588) || !f->ridges)
         return;
     void** itRidge = f->ridges->entries;
@@ -2090,13 +2066,13 @@ extern "C" DECOMP_NOINLINE void PrintFacetRidges_14056DC90(void* fp, Facet* f, d
     {
         ++itRidge;
         Facet* other = ridge->top == f ? ridge->bottom : ridge->top;
-        if (other->visit == qh_visit_id || (qh_good_14D410C70 && !(other->flags & 0x40000)))
+        if (other->visit == qh_visit_id_14D4115C8 || (qh_good_14D410C70 && !(other->flags & 0x40000)))
             continue;
         if (qh_dots_14D410B24)
             PrintRidge_14056F600(fp, f, other, ridge->vertices, color);
         else
         {
-            if (qh_DROPdim >= 0)
+            if (qh_DROPdim_14D410B28 >= 0)
                 PrintStream_1401DBCB0(fp, "OFF 3 1 1 # f%d\n", f->id);
             else
             {
@@ -2113,14 +2089,14 @@ extern "C" DECOMP_NOINLINE void PrintFacetRidges_14056DC90(void* fp, Facet* f, d
                     double distance;
                     DistPlane_14055B4F0(v->point, f, &distance);
                     double* point = ProjectPoint_14055CFE0(v->point, f, distance);
-                    for (int i = 0; i < qh_hull_dim; ++i)
-                        if (i != qh_DROPdim)
+                    for (int i = 0; i < qh_hull_dim_14D410D30; ++i)
+                        if (i != qh_DROPdim_14D410B28)
                             PrintStream_1401DBCB0(fp, "%8.4g ", point[i]);
                     PrintStream_1401DBCB0(fp, "\n");
-                    qh_memfree(point, qh_normal_size);
+                    qh_memfree(point, qh_normal_size_14D4114B8);
                 }
             }
-            if (qh_DROPdim >= 0)
+            if (qh_DROPdim_14D410B28 >= 0)
                 PrintStream_1401DBCB0(fp, "3 0 1 2 %8.4g %8.4g %8.4g\n", color[0], color[1], color[2]);
         }
     }
@@ -2157,7 +2133,7 @@ struct Vertex
     byte pad[0x10];
     double* point;
 };
-extern "C" int qh_IStracing, qh_onlymax_14D410BB4, qh_numoutside_14D411530;
+extern "C" int qh_onlymax_14D410BB4, qh_numoutside_14D411530;
 extern "C" unsigned qh_facets_14D411538;
 extern "C" double qh_maxplane_14D411578, qh_outside_14D410AF0;
 extern "C" int qh_interior_14D410B60, qh_keep_14D410D2C, qh_coplanar_14D410B5C;
@@ -2168,7 +2144,6 @@ extern "C" int SetSize_1405845C0(Set*);
 extern "C" void PartitionPoint_14055A440(double*, Facet*);
 extern "C" void PartitionCoplanar_14055A190(double*, Facet*, double*);
 extern "C" __declspec(noreturn) void CycleError_140581430(Facet*);
-extern "C" void* qh_ferr;
 }
 
 // @decomp va=0x14055a6c0 symbol=qh_partitionvisible status=cleaned name=qh_partitionvisible subsys=physics
@@ -2231,8 +2206,8 @@ extern "C" DECOMP_NOINLINE void qh_partitionvisible(int, int* __restrict outside
                 PartitionCoplanar_14055A190(v->point, qh_newfacet_14D4114E0, nullptr);
         }
     }
-    if (qh_IStracing >= 1)
-        PrintStream_1401DBCB0(qh_ferr, "qh_partitionvisible: partitioned %d points from outsidesets and %d points from coplanarsets\n", *outside, coplanar);
+    if (qh_IStracing_14D410B54 >= 1)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_partitionvisible: partitioned %d points from outsidesets and %d points from coplanarsets\n", *outside, coplanar);
 }
 } // namespace src_m22
 
@@ -2265,15 +2240,12 @@ static FORCEINLINE VectorAllocator* VectorAllocatorInstance()
 extern "C"
 {
     extern int qhmem_BUFsize, qhmem_BUFinit;
-    extern int qhmem_LASTsize, qhmem_ALIGNmask;
-    extern void* * qhmem_freelists;
-    extern int* qhmem_indextable;
-    extern int* qhmem_sizetable;
+    extern int qhmem_ALIGNmask;
     extern byte* qhmem_curbuffer;
     extern byte* qhmem_freemem;
     extern int qhmem_freesize_14D4116C0;
     extern int qhmem_IStracing;
-    extern int qhmem_cntquick, qhmem_cntshort, qhmem_cntlong, qhmem_curlong;
+    extern int qhmem_cntshort, qhmem_cntlong, qhmem_curlong;
     extern int qhmem_totshort_14D4116F4, qhmem_totlong, qhmem_maxlong;
     void QHull_PrintFunc(const char*, ...);
     void qh_errexit(int, void*, void*);
@@ -2294,18 +2266,18 @@ static FORCEINLINE byte* Allocate(size_t size)
 // @decomp va=0x140572950 symbol=qh_memalloc status=cleaned name=qh_memalloc subsys=physics
 extern "C" DECOMP_NOINLINE void* qh_memalloc(int size)
 {
-    if (static_cast<unsigned>(size) <= static_cast<unsigned>(qhmem_LASTsize))
+    if (static_cast<unsigned>(size) <= static_cast<unsigned>(qhmem_LASTsize_14D411690))
     {
-        int index = qhmem_indextable[size];
-        auto* head = &qhmem_freelists[index];
+        int index = qhmem_indextable_14D4116A8[size];
+        auto* head = &qhmem_freelists_14D411698[index];
         void* item = *head;
         if (item)
         {
-            ++qhmem_cntquick;
+            ++qhmem_cntquick_14D4116DC;
             *head = *static_cast<void**>(*head);
             return item;
         }
-        int bytes = qhmem_sizetable[index];
+        int bytes = qhmem_sizetable_14D4116A0[index];
         ++qhmem_cntshort;
         if (bytes > qhmem_freesize_14D4116C0)
         {
@@ -2324,7 +2296,7 @@ extern "C" DECOMP_NOINLINE void* qh_memalloc(int size)
         return result;
     }
 
-    if (!qhmem_indextable)
+    if (!qhmem_indextable_14D4116A8)
     {
         QHull_PrintFunc("qhull internal error (qh_memalloc): qhmem has not been initialized.\n");
         qh_errexit(5, nullptr, nullptr);

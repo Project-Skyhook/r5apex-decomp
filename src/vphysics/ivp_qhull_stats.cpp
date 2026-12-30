@@ -1,5 +1,6 @@
 // Qhull statistics initialization and point-list helpers.
 
+#include "qhull_state.h"
 #include "tier0/platform.h"
 
 struct QhStat {
@@ -293,7 +294,6 @@ namespace QHullPointImpl
     };
 
     extern "C" s32 g_qhNumPoints_14D410D38;
-    extern "C" s32 g_qhHullDim_14D410D30;
     extern "C" double* g_qhFirstPoint_14D410D40;
     extern "C" setT* g_qhOtherPoints_14D4115F0;
 
@@ -308,7 +308,7 @@ namespace QHullPointImpl
         if (id < 0)
             return nullptr;
         if (id < g_qhNumPoints_14D410D38)
-            return reinterpret_cast<void*>(reinterpret_cast<u8*>(g_qhFirstPoint_14D410D40) + static_cast<s64>(id * g_qhHullDim_14D410D30) * 8);
+            return reinterpret_cast<void*>(reinterpret_cast<u8*>(g_qhFirstPoint_14D410D40) + static_cast<s64>(id * qh_hull_dim_14D410D30) * 8);
         id -= g_qhNumPoints_14D410D38;
         if (id < qh_setsize(g_qhOtherPoints_14D4115F0))
             return g_qhOtherPoints_14D4115F0->e[id].p;

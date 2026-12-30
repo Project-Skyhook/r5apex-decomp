@@ -1,5 +1,6 @@
 // @decomp-remove-flag /fp:fast
 // @decomp-flags /fp:precise /Qvec-
+#include "qhull_state.h"
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -21,8 +22,6 @@ extern "C" int qh_setsize(VertexSet*);
 extern "C" void QHull_PrintFunc(const char*, ...);
 extern "C" void QHullError_140588280(int, void*, void*);
 extern "C" void* qh_memalloc(int);
-extern "C" int g_NormalSize_14D4114B8;
-extern "C" int g_HullDimension_14D410D30;
 }
 
 // @decomp va=0x14055c9b0 symbol=qh_getcenter status=cleaned name=qh_getcenter subsys=physics
@@ -35,8 +34,8 @@ extern "C" DECOMP_NOINLINE double* qh_getcenter(VertexSet* vertices)
         QHullError_140588280(5, nullptr, nullptr);
     }
 
-    double* center = static_cast<double*>(qh_memalloc(g_NormalSize_14D4114B8));
-    for (int k = 0; k < g_HullDimension_14D410D30; ++k)
+    double* center = static_cast<double*>(qh_memalloc(qh_normal_size_14D4114B8));
+    for (int k = 0; k < qh_hull_dim_14D410D30; ++k)
     {
         center[k] = 0.0;
         if (vertices)

@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // Consolidated Source Engine decompilation unit.
+#include "qhull_state.h"
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <string.h>
@@ -148,12 +149,10 @@ struct Ridge
     Facet* bottom;
 };
 struct Vertex;
-struct File;
-extern "C" File* g_Error_14D4114A8;
+using File = QHullFile;
 extern "C" File* g_Output_14D4114A0;
 extern "C" int g_ForceOutput_14D410B2C;
 extern "C" int g_Finished_14D4115B4;
-extern "C" int g_NoOutput_14D410B54;
 extern "C" int g_Formats_14D410BF0[28];
 
 extern "C" void Print_14058A1C0(const char*, ...);
@@ -185,26 +184,26 @@ static FORCEINLINE void PrintFacet(File* file, Facet* facet)
 // @decomp va=0x140588570 symbol=PrintError_140588570 status=cleaned name=PrintError subsys=physics
 extern "C" DECOMP_NOINLINE void PrintError_140588570(const char* message, Facet* facet, Facet* other, Ridge* ridge, Vertex* vertex)
 {
-    if (!g_Error_14D4114A8)
+    if (!qh_ferr_14D4114A8)
         return;
     if (facet)
     {
         Print_14058A1C0("%s FACET:\n", message);
-        PrintFacet(g_Error_14D4114A8, facet);
+        PrintFacet(qh_ferr_14D4114A8, facet);
     }
-    if (other && g_Error_14D4114A8)
+    if (other && qh_ferr_14D4114A8)
     {
         Print_14058A1C0("%s OTHER FACET:\n", message);
-        PrintFacet(g_Error_14D4114A8, other);
+        PrintFacet(qh_ferr_14D4114A8, other);
     }
     if (ridge)
     {
         Print_14058A1C0("%s RIDGE:\n", message);
-        PrintRidge_140570CB0(g_Error_14D4114A8, ridge);
+        PrintRidge_140570CB0(qh_ferr_14D4114A8, ridge);
         if (ridge->top && ridge->top != facet && ridge->top != other)
-            PrintFacet(g_Error_14D4114A8, ridge->top);
+            PrintFacet(qh_ferr_14D4114A8, ridge->top);
         if (ridge->bottom && ridge->bottom != facet && ridge->bottom != other)
-            PrintFacet(g_Error_14D4114A8, ridge->bottom);
+            PrintFacet(qh_ferr_14D4114A8, ridge->bottom);
         if (!facet)
             facet = ridge->top;
         if (!other)
@@ -217,9 +216,9 @@ extern "C" DECOMP_NOINLINE void PrintError_140588570(const char* message, Facet*
     if (vertex)
     {
         Print_14058A1C0("%s VERTEX:\n", message);
-        PrintVertex_140571120(g_Error_14D4114A8, vertex);
+        PrintVertex_140571120(qh_ferr_14D4114A8, vertex);
     }
-    if (g_Output_14D4114A0 && g_ForceOutput_14D410B2C && facet && !g_Finished_14D4115B4 && !g_NoOutput_14D410B54)
+    if (g_Output_14D4114A0 && g_ForceOutput_14D410B2C && facet && !g_Finished_14D4115B4 && !qh_IStracing_14D410B54)
     {
         Print_14058A1C0("ERRONEOUS and NEIGHBORING FACETS to output\n");
         for (int i = 0; i < 28; ++i)
@@ -502,9 +501,6 @@ extern "C" int SetSize_1405845C0(Set*);
 extern "C" Set* PopTemp_140584780();
 extern "C" void PushTemp_140584840(Set*);
 extern "C" Set* qhmem_tempstack;
-extern "C" int qhmem_LASTsize, qhmem_cntquickfree;
-extern "C" int* qhmem_indextable;
-extern "C" void** qhmem_freelists;
 extern "C" void qh_memfree(void*, int);
 
 static FORCEINLINE void FreeTemp(Set* set)
@@ -518,10 +514,10 @@ static FORCEINLINE void FreeTemp(Set* set)
         QHullError_140588280(5, nullptr, nullptr);
     }
     int bytes = set->capacity * 8 + 16;
-    if (bytes <= qhmem_LASTsize)
+    if (bytes <= qhmem_LASTsize_14D411690)
     {
-        ++qhmem_cntquickfree;
-        void** slot = &qhmem_freelists[qhmem_indextable[bytes]];
+        ++qhmem_cntquickfree_14D4116EC;
+        void** slot = &qhmem_freelists_14D411698[qhmem_indextable_14D4116A8[bytes]];
         *reinterpret_cast<void**>(set) = *slot;
         *slot = set;
     }
@@ -622,9 +618,6 @@ extern "C" int SetSize_1405845C0(Set*);
 extern "C" Set* PopTemp_140584780();
 extern "C" void PushTemp_140584840(Set*);
 extern "C" Set* qhmem_tempstack;
-extern "C" int qhmem_LASTsize, qhmem_cntquickfree;
-extern "C" int* qhmem_indextable;
-extern "C" void** qhmem_freelists;
 extern "C" void qh_memfree(void*, int);
 
 extern "C" void SetPrint_140584480(void*, const char*, Set*);
@@ -664,10 +657,10 @@ static FORCEINLINE void FreeTemp(Set* set)
         QHullError_140588280(5, nullptr, nullptr);
     }
     int bytes = set->capacity * 8 + 16;
-    if (bytes <= qhmem_LASTsize)
+    if (bytes <= qhmem_LASTsize_14D411690)
     {
-        ++qhmem_cntquickfree;
-        void** slot = &qhmem_freelists[qhmem_indextable[bytes]];
+        ++qhmem_cntquickfree_14D4116EC;
+        void** slot = &qhmem_freelists_14D411698[qhmem_indextable_14D4116A8[bytes]];
         *reinterpret_cast<void**>(set) = *slot;
         *slot = set;
     }
@@ -684,7 +677,7 @@ static DECOMP_NOINLINE void SetZero_1405848F0(Set* set, int first, int total)
         *reinterpret_cast<int*>(&set->entries[set->capacity]) = total + 1;
 }
 
-extern "C" int qh_num_points, qh_hull_dim, qh_cdd_14D410B08;
+extern "C" int qh_num_points, qh_cdd_14D410B08;
 extern "C" int qh_keep_14D410B60, qh_keep_14D410B5C, qh_keep_14D410D2C;
 extern "C" char qh_command_14D410D5C[], qh_input_14D410E5C[];
 extern "C" Set* qh_other_14D4115F0;
@@ -751,9 +744,9 @@ extern "C" DECOMP_NOINLINE void PrintPoints_140570550(void* fp, Facet* list, Set
                 ++count;
     }
     if (qh_cdd_14D410B08)
-        qh_fprintf(fp, "%s | %s\nbegin\n%d %d real\n", qh_input_14D410E5C, qh_command_14D410D5C, count, qh_hull_dim + 1);
+        qh_fprintf(fp, "%s | %s\nbegin\n%d %d real\n", qh_input_14D410E5C, qh_command_14D410D5C, count, qh_hull_dim_14D410D30 + 1);
     else
-        qh_fprintf(fp, "%d\n%d\n", qh_hull_dim, count);
+        qh_fprintf(fp, "%d\n%d\n", qh_hull_dim_14D410D30, count);
     if (points)
     {
         void** it = points->entries;
@@ -767,7 +760,7 @@ extern "C" DECOMP_NOINLINE void PrintPoints_140570550(void* fp, Facet* list, Set
                 qh_fprintf(fp, "1 ");
             if (fp)
             {
-                int d = qh_hull_dim;
+                int d = qh_hull_dim_14D410D30;
                 while (d--)
                 {
                     double value = *point++;
@@ -841,7 +834,7 @@ struct Vertex
     unsigned visit, flags;
 };
 
-extern "C" int qh_IStracing, qh_trace_vertex_14D411500;
+extern "C" int qh_trace_vertex_14D411500;
 extern "C" int qh_multiple_14D411BE0, qh_pinched_14D411BE8, qh_pair_14D411BF0;
 extern "C" Set* qh_deleted_14D4115F8;
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
@@ -879,7 +872,7 @@ static DECOMP_NOINLINE void DeleteSorted_140583F90(Set* set, Vertex* v)
 extern "C" DECOMP_NOINLINE void qh_renamevertex(Vertex* from, Vertex* to, Set* ridges, Facet* oldfacet, Facet* neighbor)
 {
     int trace = 0;
-    if (qh_IStracing >= 2 || (from->flags & 0xffffff) == qh_trace_vertex_14D411500 ||
+    if (qh_IStracing_14D410B54 >= 2 || (from->flags & 0xffffff) == qh_trace_vertex_14D411500 ||
         (to->flags & 0xffffff) == qh_trace_vertex_14D411500)
         trace = 1;
     if (ridges)
@@ -935,7 +928,7 @@ extern "C" DECOMP_NOINLINE void qh_renamevertex(Vertex* from, Vertex* to, Set* r
     else
     {
         ++qh_pinched_14D411BE8;
-        if (trace || qh_IStracing)
+        if (trace || qh_IStracing_14D410B54)
             QHullPrint_14058a1c0("qh_renamevertex: renamed pinched v%d to v%d between f%d and f%d\n",
                                  from->flags & 0xffffff, to->flags & 0xffffff, oldfacet->id, neighbor->id);
         DeleteSorted_140583F90(oldfacet->vertices, from);

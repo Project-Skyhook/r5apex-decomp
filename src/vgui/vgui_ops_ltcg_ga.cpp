@@ -22,20 +22,20 @@ struct InvalidLinks32
 
 extern "C"
 {
-    extern TreeType g_Tree_141F0B0D8;
+    extern TreeType g_Tree_141F0B0D0;
     void GlobalListC_RemoveAll_vc();
 }
 
 static DECOMP_NOINLINE Node* Tree32_Links_53C220(TreeType*, s32 index)
 {
     static InvalidLinks32 nil;
-    return (index == -1) ? reinterpret_cast<Node*>(&nil) : &g_Tree_141F0B0D8.m_pElements[index];
+    return (index == -1) ? reinterpret_cast<Node*>(&nil) : &g_Tree_141F0B0D0.m_pElements[index];
 }
 
 static FORCEINLINE void FreeTree_141F0B0D8()
 {
     constexpr s32 invalid = -1;
-    u64 rootAndCount = *reinterpret_cast<volatile u64*>(&g_Tree_141F0B0D8.m_Root);
+    u64 rootAndCount = *reinterpret_cast<volatile u64*>(&g_Tree_141F0B0D0.m_Root);
     s32 i = static_cast<s32>(rootAndCount);
     while (Tree32_Links_53C220(nullptr, i)->m_Left != invalid)
         i = Tree32_Links_53C220(nullptr, i)->m_Left;
@@ -49,7 +49,7 @@ static FORCEINLINE void FreeTree_141F0B0D8()
             alloc = Bootstrap();
             g_pMemAlloc = alloc;
         }
-        alloc->Free(*reinterpret_cast<void**>(g_Tree_141F0B0D8.m_pElements[i].m_pad));
+        alloc->Free(*reinterpret_cast<void**>(g_Tree_141F0B0D0.m_pElements[i].m_pad));
         if (Tree32_Links_53C220(nullptr, i)->m_Right != invalid)
         {
             next.index = Tree32_Links_53C220(nullptr, i)->m_Right;
@@ -76,12 +76,12 @@ static FORCEINLINE void FreeTree_141F0B0D8()
 static FORCEINLINE void RotateLeft_Tree(s32 elem)
 {
     s32 right = Tree32_Links_53C220(nullptr, elem)->m_Right;
-    g_Tree_141F0B0D8.m_pElements[elem].m_Right = Tree32_Links_53C220(nullptr, right)->m_Left;
+    g_Tree_141F0B0D0.m_pElements[elem].m_Right = Tree32_Links_53C220(nullptr, right)->m_Left;
     if (Tree32_Links_53C220(nullptr, right)->m_Left != -1)
     {
         s32 child = Tree32_Links_53C220(nullptr, right)->m_Left;
         reinterpret_cast<Node*>(child * sizeof(Node) +
-            reinterpret_cast<u64>(static_cast<volatile TreeType&>(g_Tree_141F0B0D8).m_pElements))->m_Parent = elem;
+            reinterpret_cast<u64>(static_cast<volatile TreeType&>(g_Tree_141F0B0D0).m_pElements))->m_Parent = elem;
     }
 
     s64 promoted;
@@ -89,26 +89,26 @@ static FORCEINLINE void RotateLeft_Tree(s32 elem)
     {
         s32 oldParent = Tree32_Links_53C220(nullptr, elem)->m_Parent;
         reinterpret_cast<Node*>(right * sizeof(Node) +
-            reinterpret_cast<u64>(static_cast<volatile TreeType&>(g_Tree_141F0B0D8).m_pElements))->m_Parent = oldParent;
+            reinterpret_cast<u64>(static_cast<volatile TreeType&>(g_Tree_141F0B0D0).m_pElements))->m_Parent = oldParent;
         promoted = right;
     }
     else
         promoted = -1;
 
-    if (elem != g_Tree_141F0B0D8.m_Root)
+    if (elem != g_Tree_141F0B0D0.m_Root)
     {
         if (Tree32_Links_53C220(nullptr, Tree32_Links_53C220(nullptr, elem)->m_Parent)->m_Left == elem)
-            g_Tree_141F0B0D8.m_pElements[Tree32_Links_53C220(nullptr, elem)->m_Parent].m_Left = right;
+            g_Tree_141F0B0D0.m_pElements[Tree32_Links_53C220(nullptr, elem)->m_Parent].m_Left = right;
         else
-            g_Tree_141F0B0D8.m_pElements[Tree32_Links_53C220(nullptr, elem)->m_Parent].m_Right = right;
+            g_Tree_141F0B0D0.m_pElements[Tree32_Links_53C220(nullptr, elem)->m_Parent].m_Right = right;
     }
     else
-        g_Tree_141F0B0D8.m_Root = right;
+        g_Tree_141F0B0D0.m_Root = right;
 
-    static_cast<volatile TreeType&>(g_Tree_141F0B0D8).m_pElements[promoted].m_Left = elem;
+    static_cast<volatile TreeType&>(g_Tree_141F0B0D0).m_pElements[promoted].m_Left = elem;
     if (elem != -1)
     {
-        Node* base = static_cast<volatile TreeType&>(g_Tree_141F0B0D8).m_pElements;
+        Node* base = static_cast<volatile TreeType&>(g_Tree_141F0B0D0).m_pElements;
         *reinterpret_cast<s32*>(elem * sizeof(Node) + reinterpret_cast<u64>(base) + 8) = right;
     }
 }
@@ -116,12 +116,12 @@ static FORCEINLINE void RotateLeft_Tree(s32 elem)
 static FORCEINLINE void RotateRight_Tree(s32 elem)
 {
     s32 left = Tree32_Links_53C220(nullptr, elem)->m_Left;
-    g_Tree_141F0B0D8.m_pElements[elem].m_Left = Tree32_Links_53C220(nullptr, left)->m_Right;
+    g_Tree_141F0B0D0.m_pElements[elem].m_Left = Tree32_Links_53C220(nullptr, left)->m_Right;
     if (Tree32_Links_53C220(nullptr, left)->m_Right != -1)
     {
         s32 child = Tree32_Links_53C220(nullptr, left)->m_Right;
         reinterpret_cast<Node*>(child * sizeof(Node) +
-            reinterpret_cast<u64>(static_cast<volatile TreeType&>(g_Tree_141F0B0D8).m_pElements))->m_Parent = elem;
+            reinterpret_cast<u64>(static_cast<volatile TreeType&>(g_Tree_141F0B0D0).m_pElements))->m_Parent = elem;
     }
 
     s64 promoted;
@@ -129,26 +129,26 @@ static FORCEINLINE void RotateRight_Tree(s32 elem)
     {
         s32 oldParent = Tree32_Links_53C220(nullptr, elem)->m_Parent;
         reinterpret_cast<Node*>(left * sizeof(Node) +
-            reinterpret_cast<u64>(static_cast<volatile TreeType&>(g_Tree_141F0B0D8).m_pElements))->m_Parent = oldParent;
+            reinterpret_cast<u64>(static_cast<volatile TreeType&>(g_Tree_141F0B0D0).m_pElements))->m_Parent = oldParent;
         promoted = left;
     }
     else
         promoted = -1;
 
-    if (elem != g_Tree_141F0B0D8.m_Root)
+    if (elem != g_Tree_141F0B0D0.m_Root)
     {
         if (Tree32_Links_53C220(nullptr, Tree32_Links_53C220(nullptr, elem)->m_Parent)->m_Right == elem)
-            g_Tree_141F0B0D8.m_pElements[Tree32_Links_53C220(nullptr, elem)->m_Parent].m_Right = left;
+            g_Tree_141F0B0D0.m_pElements[Tree32_Links_53C220(nullptr, elem)->m_Parent].m_Right = left;
         else
-            g_Tree_141F0B0D8.m_pElements[Tree32_Links_53C220(nullptr, elem)->m_Parent].m_Left = left;
+            g_Tree_141F0B0D0.m_pElements[Tree32_Links_53C220(nullptr, elem)->m_Parent].m_Left = left;
     }
     else
-        g_Tree_141F0B0D8.m_Root = left;
+        g_Tree_141F0B0D0.m_Root = left;
 
-    static_cast<volatile TreeType&>(g_Tree_141F0B0D8).m_pElements[promoted].m_Right = elem;
+    static_cast<volatile TreeType&>(g_Tree_141F0B0D0).m_pElements[promoted].m_Right = elem;
     if (elem != -1)
     {
-        Node* base = static_cast<volatile TreeType&>(g_Tree_141F0B0D8).m_pElements;
+        Node* base = static_cast<volatile TreeType&>(g_Tree_141F0B0D0).m_pElements;
         *reinterpret_cast<s32*>(elem * sizeof(Node) + reinterpret_cast<u64>(base) + 8) = left;
     }
 }

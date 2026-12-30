@@ -1,4 +1,5 @@
 // Consolidated Source Engine decompilation unit.
+#include "qhull_state.h"
 #include <intrin.h>
 #include "tier0/platform.h"
 #include "tier0/print_stream.h"
@@ -47,9 +48,6 @@ extern "C" int SetSize_1405845C0(Set*);
 extern "C" Set* PopTemp_140584780();
 extern "C" void PushTemp_140584840(Set*);
 extern "C" Set* qhmem_tempstack;
-extern "C" int qhmem_LASTsize, qhmem_cntquickfree;
-extern "C" int* qhmem_indextable;
-extern "C" void** qhmem_freelists;
 extern "C" void qh_memfree(void*, int);
 
 static FORCEINLINE void FreeTemp(Set* set)
@@ -63,18 +61,17 @@ static FORCEINLINE void FreeTemp(Set* set)
         QHullError_140588280(5, nullptr, nullptr);
     }
     int bytes = set->capacity * 8 + 16;
-    if (bytes <= qhmem_LASTsize)
+    if (bytes <= qhmem_LASTsize_14D411690)
     {
-        ++qhmem_cntquickfree;
-        void** slot = &qhmem_freelists[qhmem_indextable[bytes]];
+        ++qhmem_cntquickfree_14D4116EC;
+        void** slot = &qhmem_freelists_14D411698[qhmem_indextable_14D4116A8[bytes]];
         *reinterpret_cast<void**>(set) = *slot;
         *slot = set;
     }
     else
         qh_memfree(set, bytes);
 }
-extern "C" int qh_IStracing, qh_hull_dim, qh_merge_14D410B98;
-extern "C" void* qh_ferr;
+extern "C" int qh_merge_14D410B98;
 extern "C" Facet* qh_newfacet_14D4114E0;
 extern "C" Vertex* qh_newvertex_14D411520;
 extern "C" int MergeDegenerate_140576190();
@@ -87,10 +84,10 @@ extern "C" void qh_renamevertex(Vertex*, Vertex*, Set*, Facet*, Facet*);
 
 __forceinline Vertex* Redundant(Vertex* v)
 {
-    if (qh_hull_dim < 4)
+    if (qh_hull_dim_14D410D30 < 4)
         return nullptr;
-    if (qh_IStracing >= 3)
-        PrintStream_1401DBCB0(qh_ferr, "qh_redundant_vertex: check if v%d can be renamed\n", v->flags & 0xffffff);
+    if (qh_IStracing_14D410B54 >= 3)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_redundant_vertex: check if v%d can be renamed\n", v->flags & 0xffffff);
     Set* vertices = Intersections_1405797F0(v);
     if (!vertices)
         return nullptr;
@@ -109,7 +106,7 @@ __forceinline Vertex* Redundant(Vertex* v)
 extern "C" DECOMP_NOINLINE int qh_reducevertices()
 {
     int shared = 0, redundant = 0;
-    if (qh_hull_dim == 2)
+    if (qh_hull_dim_14D410D30 == 2)
         return 0;
     int degenerate = 0;
     if (MergeDegenerate_140576190())
@@ -162,8 +159,8 @@ restart:
             }
         }
     }
-    if (qh_IStracing >= 1)
-        PrintStream_1401DBCB0(qh_ferr, "qh_reducevertices: renamed %d shared vertices and %d redundant vertices. Degen? %d\n",
+    if (qh_IStracing_14D410B54 >= 1)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_reducevertices: renamed %d shared vertices and %d redundant vertices. Degen? %d\n",
                    shared, redundant, degenerate);
     return degenerate;
 }
@@ -217,12 +214,7 @@ struct Vertex
     byte pad[0x20];
     unsigned visit;
 };
-extern "C" int qh_IStracing;
-extern "C" void* qh_ferr;
 extern "C" unsigned qh_vertex_visit_14D4115CC;
-extern "C" int qh_hull_dim, qhmem_cntquick;
-extern "C" int* qhmem_indextable;
-extern "C" void** qhmem_freelists;
 extern "C" void* qh_memalloc(int);
 extern "C" int SetSize_1405845C0(Set*);
 extern "C" Set* qh_degen_14D4115E0;
@@ -237,12 +229,12 @@ struct Merge
 };
 __forceinline Merge* MakeMerge(Facet* a, Facet* b, int type)
 {
-    __int64 index = qhmem_indextable[sizeof(Merge)];
-    void** table = qhmem_freelists;
+    __int64 index = qhmem_indextable_14D4116A8[sizeof(Merge)];
+    void** table = qhmem_freelists_14D411698;
     Merge* m = static_cast<Merge*>(table[_mm_cvtsi128_si64(_mm_cvtsi64_si128(index))]);
     if (m)
     {
-        ++qhmem_cntquick;
+        ++qhmem_cntquick_14D4116DC;
         table[index] = *static_cast<void**>(table[index]);
     }
     else
@@ -269,7 +261,7 @@ template<bool direct>
 __forceinline void TestFacet(Facet* f, Facet* parent)
 {
     int count = SetSize_1405845C0(f->neighbors);
-    if (count < qh_hull_dim)
+    if (count < qh_hull_dim_14D410D30)
     {
         if (!(f->flags & 0x60000000))
         {
@@ -283,13 +275,13 @@ __forceinline void TestFacet(Facet* f, Facet* parent)
             else
                 Append_140583BA0(&qh_degen_14D4115E0, m);
         }
-        if (qh_IStracing >= 2)
+        if (qh_IStracing_14D410B54 >= 2)
         {
             if (direct)
-                PrintStream_1401DBCB0(qh_ferr, "qh_degen_redundant_neighbors: f%d is degenerate with %d neighbors.  Neighbor of f%d.\n",
+                PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_degen_redundant_neighbors: f%d is degenerate with %d neighbors.  Neighbor of f%d.\n",
                            f->id, count, parent->id);
             else
-                PrintStream_1401DBCB0(qh_ferr, "qh_degen_redundant_neighbors: f%d is degenerate with %d neighbors.\n", f->id, count);
+                PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_degen_redundant_neighbors: f%d is degenerate with %d neighbors.\n", f->id, count);
         }
     }
 }
@@ -298,8 +290,8 @@ __forceinline void TestFacet(Facet* f, Facet* parent)
 // @decomp va=0x1405739f0 symbol=qh_degen_redundant_neighbors status=cleaned name=qh_degen_redundant_neighbors subsys=physics
 extern "C" DECOMP_NOINLINE void qh_degen_redundant_neighbors(Facet* f, Facet* deleted)
 {
-    if (qh_IStracing >= 4)
-        PrintStream_1401DBCB0(qh_ferr, "qh_degen_redundant_neighbors: test neighbors of f%d with delfacet f%d\n",
+    if (qh_IStracing_14D410B54 >= 4)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_degen_redundant_neighbors: test neighbors of f%d with delfacet f%d\n",
                    f->id, deleted ? deleted->id : -1);
     TestFacet<false>(f, nullptr);
     Facet* source = deleted ? deleted : f;
@@ -337,8 +329,8 @@ extern "C" DECOMP_NOINLINE void qh_degen_redundant_neighbors(Facet* f, Facet* de
                 n->flags |= 0x40000000;
                 Append(qh_degen_14D4115E0, m);
             }
-            if (qh_IStracing >= 2)
-                PrintStream_1401DBCB0(qh_ferr, "qh_degen_redundant_neighbors: f%d is contained in f%d.  merge\n", n->id, f->id);
+            if (qh_IStracing_14D410B54 >= 2)
+                PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_degen_redundant_neighbors: f%d is contained in f%d.  merge\n", n->id, f->id);
         next_neighbor:;
         }
     }
@@ -394,8 +386,6 @@ struct Ridge
     Facet* bottom;
     unsigned flags;
 };
-extern "C" int qh_IStracing;
-extern "C" void* qh_ferr;
 extern "C" int qh_deleted_14D411870;
 extern "C" void* qhmem_ferr;
 extern "C" void QHullPrint_14058a1c0(const char*, ...);
@@ -450,8 +440,8 @@ __forceinline void CopyNonConvex(Ridge* r)
             if (bottom == n && other != r)
             {
                 other->flags |= 0x4000000;
-                if (qh_IStracing >= 4)
-                    PrintStream_1401DBCB0(qh_ferr, "qh_copynonconvex: moved nonconvex flag from r%d to r%d\n", r->flags & 0xffffff, other->flags & 0xffffff);
+                if (qh_IStracing_14D410B54 >= 4)
+                    PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_copynonconvex: moved nonconvex flag from r%d to r%d\n", r->flags & 0xffffff, other->flags & 0xffffff);
                 break;
             }
         }
@@ -477,8 +467,8 @@ extern "C" DECOMP_NOINLINE void qh_renameridgevertex(Ridge* r, Vertex* oldVertex
                 if (r->flags & 0x4000000)
                     CopyNonConvex(r);
                 DeleteRidge_140580430(r);
-                if (qh_IStracing >= 2)
-                    PrintStream_1401DBCB0(qh_ferr, "qh_renameridgevertex: ridge r%d deleted.  It contained both v%d and v%d\n",
+                if (qh_IStracing_14D410B54 >= 2)
+                    PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_renameridgevertex: ridge r%d deleted.  It contained both v%d and v%d\n",
                                r->flags & 0xffffff, oldVertex->flags & 0xffffff, newVertex->flags & 0xffffff);
                 return;
             }
@@ -490,8 +480,8 @@ extern "C" DECOMP_NOINLINE void qh_renameridgevertex(Ridge* r, Vertex* oldVertex
     Insert_140583AB0(&r->vertices, index, newVertex);
     if (abs(oldIndex - index) & 1)
     {
-        if (qh_IStracing >= 3)
-            PrintStream_1401DBCB0(qh_ferr, "qh_renameridgevertex: swapped the top and bottom of ridge r%d\n", r->flags & 0xffffff);
+        if (qh_IStracing_14D410B54 >= 3)
+            PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_renameridgevertex: swapped the top and bottom of ridge r%d\n", r->flags & 0xffffff);
         Facet* top = r->top;
         r->top = r->bottom;
         r->bottom = top;
@@ -515,7 +505,7 @@ struct Ridge
     Set* vertices;
 };
 
-extern "C" int qh_hull_dim, qh_lookup_14D4119A8, qh_compare_14D4119B0;
+extern "C" int qh_lookup_14D4119A8, qh_compare_14D4119B0;
 extern "C" __declspec(noalias) int HashVertices_14057C1D0(int, Set*, int, int, void*);
 
 static FORCEINLINE bool MatchVertices(Set* first, Set* second, void* skip, void* other)
@@ -558,7 +548,7 @@ extern "C" DECOMP_NOINLINE Ridge* FindMatchingRidge_1405756A0(Set* table, int si
 {
     ++qh_lookup_14D4119A8;
     *slot = 0;
-    int i = HashVertices_14057C1D0(size, ridge->vertices, qh_hull_dim - 1, 0, skip);
+    int i = HashVertices_14057C1D0(size, ridge->vertices, qh_hull_dim_14D410D30 - 1, 0, skip);
     while (Ridge* entry = static_cast<Ridge*>(table->entries[i]))
     {
         if (entry == ridge)
@@ -619,9 +609,6 @@ extern "C" int SetSize_1405845C0(Set*);
 extern "C" Set* PopTemp_140584780();
 extern "C" void PushTemp_140584840(Set*);
 extern "C" Set* qhmem_tempstack;
-extern "C" int qhmem_LASTsize, qhmem_cntquickfree;
-extern "C" int* qhmem_indextable;
-extern "C" void** qhmem_freelists;
 extern "C" void qh_memfree(void*, int);
 
 static FORCEINLINE void FreeTemp(Set* set)
@@ -635,10 +622,10 @@ static FORCEINLINE void FreeTemp(Set* set)
         QHullError_140588280(5, nullptr, nullptr);
     }
     int bytes = set->capacity * 8 + 16;
-    if (bytes <= qhmem_LASTsize)
+    if (bytes <= qhmem_LASTsize_14D411690)
     {
-        ++qhmem_cntquickfree;
-        void** slot = &qhmem_freelists[qhmem_indextable[bytes]];
+        ++qhmem_cntquickfree_14D4116EC;
+        void** slot = &qhmem_freelists_14D411698[qhmem_indextable_14D4116A8[bytes]];
         *reinterpret_cast<void**>(set) = *slot;
         *slot = set;
     }
@@ -662,9 +649,7 @@ __forceinline void Remove(Set* set, Vertex* vertex)
     *last = nullptr;
 }
 
-extern "C" int qh_hull_dim, qh_setsize_14D4114C0, qh_IStracing, qh_shared_14D4119E0;
-extern "C" unsigned qh_visit_id;
-extern "C" void* qh_ferr;
+extern "C" int qh_setsize_14D4114C0, qh_shared_14D4119E0;
 extern "C" Set* SetTemp_140584640(int);
 extern "C" void PrintError_140588570(const char*, void*, void*, void*, void*);
 extern "C" __declspec(noalias) void VertexRidges_14057B670(Vertex*, Facet*, Set**);
@@ -685,16 +670,16 @@ extern "C" DECOMP_NOINLINE Vertex* qh_rename_sharedvertex(Vertex* v, Facet* f)
     }
     else
     {
-        if (qh_hull_dim == 3)
+        if (qh_hull_dim_14D410D30 == 3)
             return nullptr;
-        ++qh_visit_id;
+        ++qh_visit_id_14D4115C8;
         if (f->neighbors)
         {
             void** it = f->neighbors->entries;
             while (Facet* n = static_cast<Facet*>(*it))
             {
                 ++it;
-                n->visit = qh_visit_id;
+                n->visit = qh_visit_id_14D4115C8;
             }
         }
         if (v->neighbors)
@@ -703,7 +688,7 @@ extern "C" DECOMP_NOINLINE Vertex* qh_rename_sharedvertex(Vertex* v, Facet* f)
             while (Facet* n = static_cast<Facet*>(*it))
             {
                 ++it;
-                if (n->visit == qh_visit_id)
+                if (n->visit == qh_visit_id_14D4115C8)
                 {
                     if (other)
                         return nullptr;
@@ -719,13 +704,13 @@ extern "C" DECOMP_NOINLINE Vertex* qh_rename_sharedvertex(Vertex* v, Facet* f)
         }
     }
     Set* ridges = SetTemp_140584640(qh_setsize_14D4114C0);
-    other->visit = ++qh_visit_id;
+    other->visit = ++qh_visit_id_14D4115C8;
     if (f->ridges)
         VertexRidges_14057B670(v, f, &ridges);
     else
-        f->visit = qh_visit_id - 1;
-    if (qh_IStracing >= 2)
-        PrintStream_1401DBCB0(qh_ferr, "qh_rename_sharedvertex: p%d (v%d) is shared by f%d (%d ridges) and f%d\n",
+        f->visit = qh_visit_id_14D4115C8 - 1;
+    if (qh_IStracing_14D410B54 >= 2)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_rename_sharedvertex: p%d (v%d) is shared by f%d (%d ridges) and f%d\n",
                    PointId_14057D980(v->point), v->flags & 0xffffff, f->id, SetSize_1405845C0(ridges), other->id);
     ++qh_shared_14D4119E0;
     Set* vertices = Intersect_140583890(f->vertices, other->vertices);
@@ -768,8 +753,7 @@ struct Facet
 };
 extern "C" __declspec(noalias) VertexSet* MatchVertices_14057C040(Facet*, Facet*, int*, int*);
 extern "C" Facet* MakeFacet_14057C300(VertexSet*, int, Facet*);
-extern "C" int qh_PREmerge_14D410BC0, qh_MERGEexact_14D410B78, qh_ONLYgood_14D410BB0, qh_IStracing;
-extern "C" void* qh_ferr;
+extern "C" int qh_PREmerge_14D410BC0, qh_MERGEexact_14D410B78, qh_ONLYgood_14D410BB0;
 }
 
 // @decomp va=0x14057c820 symbol=qh_makenew_simplicial status=cleaned name=qh_makenew_simplicial subsys=physics
@@ -796,8 +780,8 @@ extern "C" DECOMP_NOINLINE Facet* qh_makenew_simplicial(Facet* visible, Vertex* 
         }
         if (!qh_ONLYgood_14D410BB0)
             horizon->neighbors->entries[skipHorizon] = result;
-        if (qh_IStracing >= 4)
-            PrintStream_1401DBCB0(qh_ferr, "qh_makenew_simplicial: create facet f%d top %d from v%d and horizon f%d skip %d top %d and visible f%d skip %d, flip? %d\n",
+        if (qh_IStracing_14D410B54 >= 4)
+            PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_makenew_simplicial: create facet f%d top %d from v%d and horizon f%d skip %d top %d and visible f%d skip %d, flip? %d\n",
                        result->id, top, apex->id, horizon->id, skipHorizon,
                        (horizon->flags >> 11) & 1, visible->id, skipVisible, flip);
     }
@@ -841,9 +825,6 @@ extern "C" int SetSize_1405845C0(Set*);
 extern "C" Set* PopTemp_140584780();
 extern "C" void PushTemp_140584840(Set*);
 extern "C" Set* qhmem_tempstack;
-extern "C" int qhmem_LASTsize, qhmem_cntquickfree;
-extern "C" int* qhmem_indextable;
-extern "C" void** qhmem_freelists;
 extern "C" void qh_memfree(void*, int);
 
 static FORCEINLINE void FreeTemp(Set* set)
@@ -857,10 +838,10 @@ static FORCEINLINE void FreeTemp(Set* set)
         QHullError_140588280(5, nullptr, nullptr);
     }
     int bytes = set->capacity * 8 + 16;
-    if (bytes <= qhmem_LASTsize)
+    if (bytes <= qhmem_LASTsize_14D411690)
     {
-        ++qhmem_cntquickfree;
-        void** slot = &qhmem_freelists[qhmem_indextable[bytes]];
+        ++qhmem_cntquickfree_14D4116EC;
+        void** slot = &qhmem_freelists_14D411698[qhmem_indextable_14D4116A8[bytes]];
         *reinterpret_cast<void**>(set) = *slot;
         *slot = set;
     }
@@ -885,10 +866,8 @@ __forceinline void Append(Set*& result, Facet* facet)
 }
 
 
-extern "C" int qh_hull_dim, qh_IStracing;
 struct Counts { int facets, vertices; };
 extern "C" Counts qh_counts_14D411528;
-extern "C" void* qh_ferr;
 extern "C" void* qhmem_ferr;
 extern "C" Facet *qh_facet_list, *qh_facet_tail, *qh_newfacet_list;
 extern "C" Vertex *qh_vertex_list, *qh_vertex_tail, *qh_newvertex_list;
@@ -916,7 +895,7 @@ __forceinline void Truncate(Set* set, int size)
 extern "C" DECOMP_NOINLINE void qh_createsimplex(Set* vertices)
 {
     int top = 1;
-    Set* facets = SetTemp_140584640(qh_hull_dim + 1);
+    Set* facets = SetTemp_140584640(qh_hull_dim_14D410D30 + 1);
     qh_facet_list = qh_newfacet_list = qh_facet_tail = NewFacet_14057D7C0();
     qh_counts_14D411528.facets = qh_counts_14D411528.vertices = 0;
     qh_vertex_list = qh_newvertex_list = qh_vertex_tail = NewVertex_1405831A0(nullptr);
@@ -945,12 +924,12 @@ extern "C" DECOMP_NOINLINE void qh_createsimplex(Set* vertices)
         for (Facet* other = qh_newfacet_list; other && other->next; other = other->next)
             if (other != f)
                 f->neighbors->entries[count++] = other;
-        Truncate(f->neighbors, qh_hull_dim);
+        Truncate(f->neighbors, qh_hull_dim_14D410D30);
     }
     if (facets)
         FreeTemp(facets);
-    if (qh_IStracing >= 1)
-        PrintStream_1401DBCB0(qh_ferr, "qh_createsimplex: created simplex\n");
+    if (qh_IStracing_14D410B54 >= 1)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_createsimplex: created simplex\n");
 }
 } // namespace src_m6
 
@@ -958,7 +937,6 @@ extern "C" DECOMP_NOINLINE void qh_createsimplex(Set* vertices)
 namespace src_m7 {
 // Qhull: writes Geomview sphere instances centered at each vertex in the given set.
 
-extern "C" int qh_hull_dim, qh_DROPdim;
 extern "C" int PointId_14057D980(double*);
 
 namespace
@@ -967,14 +945,14 @@ static FORCEINLINE void PrintPoint3D(void* fp, double* point)
 {
     double coords[4];
     int count = 0;
-    for (int i = 0; i < qh_hull_dim; ++i)
+    for (int i = 0; i < qh_hull_dim_14D410D30; ++i)
     {
-        if (qh_hull_dim == 4)
+        if (qh_hull_dim_14D410D30 == 4)
         {
-            if (i != qh_DROPdim)
+            if (i != qh_DROPdim_14D410B28)
                 coords[count++] = point[i];
         }
-        else if (i == qh_DROPdim)
+        else if (i == qh_DROPdim_14D410B28)
             coords[count++] = 0.0;
         else
             coords[count++] = point[i];
@@ -1109,36 +1087,32 @@ struct Vertex
     double* point;
 };
 
-extern "C" unsigned qh_visit_id;
-extern "C" int qh_hull_dim, qh_DROPdim, qh_printed_ridges, qh_visible_14D411588;
+extern "C" int qh_printed_ridges, qh_visible_14D411588;
 extern "C" int qh_skip_14D410BE0, qh_good_14D410C70, qh_dots_14D410B24;
 extern "C" Set* qh_setnew_delnthsorted(Set*, int, int, int);
 extern "C" void PrintRidge_14056F600(void*, Facet*, Facet*, Set*, double*);
-extern "C" int qhmem_LASTsize, qhmem_cntquickfree;
-extern "C" int* qhmem_indextable;
-extern "C" void** qhmem_freelists;
 extern "C" void qh_memfree(void*, int);
 }
 
 // @decomp va=0x14056dee0 symbol=PrintSimplicialRidges_14056DEE0 status=cleaned name=PrintSimplicialRidges subsys=physics
 extern "C" DECOMP_NOINLINE void PrintSimplicialRidges_14056DEE0(void* fp, Facet* f, double* color)
 {
-    f->visit = qh_visit_id;
+    f->visit = qh_visit_id_14D4115C8;
     if (qh_skip_14D410BE0 || ((f->flags & 0x400) && qh_visible_14D411588) || !f->neighbors)
         return;
     void** neighbor = f->neighbors->entries;
     while (Facet* other = static_cast<Facet*>(*neighbor))
     {
         ++neighbor;
-        if (other->visit == qh_visit_id || (qh_good_14D410C70 && !(other->flags & 0x40000)))
+        if (other->visit == qh_visit_id_14D4115C8 || (qh_good_14D410C70 && !(other->flags & 0x40000)))
             continue;
         int index = int(neighbor - 1 - f->neighbors->entries);
-        Set* vertices = qh_setnew_delnthsorted(f->vertices, qh_hull_dim, index, 0);
+        Set* vertices = qh_setnew_delnthsorted(f->vertices, qh_hull_dim_14D410D30, index, 0);
         if (qh_dots_14D410B24)
             PrintRidge_14056F600(fp, f, other, vertices, color);
         else
         {
-            if (qh_DROPdim >= 0)
+            if (qh_DROPdim_14D410B28 >= 0)
                 PrintStream_1401DBCB0(fp, "OFF 3 1 1 # ridge between f%d f%d\n", f->id, other->id);
             else
             {
@@ -1151,22 +1125,22 @@ extern "C" DECOMP_NOINLINE void PrintSimplicialRidges_14056DEE0(void* fp, Facet*
                 while (Vertex* v = static_cast<Vertex*>(*it))
                 {
                     ++it;
-                    for (int i = 0; i < qh_hull_dim; ++i)
-                        if (i != qh_DROPdim)
+                    for (int i = 0; i < qh_hull_dim_14D410D30; ++i)
+                        if (i != qh_DROPdim_14D410B28)
                             PrintStream_1401DBCB0(fp, "%8.4g ", v->point[i]);
                     PrintStream_1401DBCB0(fp, "\n");
                 }
             }
-            if (qh_DROPdim >= 0)
+            if (qh_DROPdim_14D410B28 >= 0)
                 PrintStream_1401DBCB0(fp, "3 0 1 2 %8.4g %8.4g %8.4g\n", color[0], color[1], color[2]);
         }
         if (vertices)
         {
             int bytes = vertices->capacity * 8 + 16;
-            if (bytes <= qhmem_LASTsize)
+            if (bytes <= qhmem_LASTsize_14D411690)
             {
-                ++qhmem_cntquickfree;
-                void** slot = &qhmem_freelists[qhmem_indextable[bytes]];
+                ++qhmem_cntquickfree_14D4116EC;
+                void** slot = &qhmem_freelists_14D411698[qhmem_indextable_14D4116A8[bytes]];
                 *reinterpret_cast<void**>(vertices) = *slot;
                 *slot = vertices;
             }
@@ -1306,8 +1280,7 @@ struct Vertex
     Set* neighbors;
     unsigned visit, flags;
 };
-extern "C" void* qh_ferr;
-extern "C" int qh_IStracing, qh_vertexneighbors_14D411164;
+extern "C" int qh_vertexneighbors_14D411164;
 extern "C" Vertex* qh_newvertex_14D411520;
 extern "C" Facet* qh_newfacet_14D4114E0;
 extern "C" Facet* qh_visible_14D4114E8;
@@ -1319,8 +1292,8 @@ __forceinline void Delete(Vertex* v, Facet* f)
 {
     v->flags |= 0x8000000;
     Append(qh_deleted_14D4115F8, v);
-    if (qh_IStracing >= 2)
-        PrintStream_1401DBCB0(qh_ferr, "qh_updatevertices: delete vertex p%d (v%d) in f%d\n",
+    if (qh_IStracing_14D410B54 >= 2)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_updatevertices: delete vertex p%d (v%d) in f%d\n",
                    PointId_14057D980(v->point), v->flags & 0xffffff, f->id);
 }
 
@@ -1361,8 +1334,8 @@ __forceinline void Update()
 // @decomp va=0x14057db10 symbol=qh_updatevertices status=cleaned name=qh_updatevertices subsys=physics
 extern "C" DECOMP_NOINLINE void qh_updatevertices()
 {
-    if (qh_IStracing >= 3)
-        PrintStream_1401DBCB0(qh_ferr, "qh_updatevertices: delete interior vertices and update vertex->neighbors\n");
+    if (qh_IStracing_14D410B54 >= 3)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_updatevertices: delete interior vertices and update vertex->neighbors\n");
     if (qh_vertexneighbors_14D411164)
     {
         for (Vertex* v = qh_newvertex_14D411520; v && v->next; v = v->next)
@@ -1559,9 +1532,7 @@ struct Vertex
     Set* neighbors;
 };
 
-extern "C" void* qh_ferr;
-extern "C" int qh_IStracing, qh_VERTEXneighbors, qh_nonconvex_14D411C78;
-extern "C" unsigned qh_visit_id;
+extern "C" int qh_VERTEXneighbors, qh_nonconvex_14D411C78;
 extern "C" Facet* qh_facets_14D4114E0;
 extern "C" void VertexNeighbors_140583970();
 extern "C" int TestMerge_14057AAF0(Facet*, Facet*);
@@ -1571,8 +1542,8 @@ extern "C" int TestMerge_14057AAF0(Facet*, Facet*);
 extern "C" DECOMP_NOINLINE int qh_test_vneighbors()
 {
     int count = 0;
-    if (qh_IStracing >= 1)
-        PrintStream_1401DBCB0(qh_ferr, "qh_test_vneighbors: testing vertex neighbors for convexity\n");
+    if (qh_IStracing_14D410B54 >= 1)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_test_vneighbors: testing vertex neighbors for convexity\n");
     if (!qh_VERTEXneighbors)
         VertexNeighbors_140583970();
 
@@ -1581,14 +1552,14 @@ extern "C" DECOMP_NOINLINE int qh_test_vneighbors()
     for (Facet* f = qh_facets_14D4114E0; f && f->next; f = f->next)
     {
         f->flags |= 0x2000;
-        f->visit = qh_visit_id++;
+        f->visit = qh_visit_id_14D4115C8++;
         if (f->neighbors)
         {
             void** it = f->neighbors->entries;
             while (*it)
             {
                 ++it;
-                f->visit = qh_visit_id;
+                f->visit = qh_visit_id_14D4115C8;
             }
         }
         if (f->vertices)
@@ -1603,7 +1574,7 @@ extern "C" DECOMP_NOINLINE int qh_test_vneighbors()
                     while (Facet* other = static_cast<Facet*>(*neighbor))
                     {
                         ++neighbor;
-                        if (!(other->flags & 0x2000) && other->visit != qh_visit_id && TestMerge_14057AAF0(f, other))
+                        if (!(other->flags & 0x2000) && other->visit != qh_visit_id_14D4115C8 && TestMerge_14057AAF0(f, other))
                             ++count;
                     }
                 }
@@ -1611,8 +1582,8 @@ extern "C" DECOMP_NOINLINE int qh_test_vneighbors()
         }
     }
     qh_nonconvex_14D411C78 += count;
-    if (qh_IStracing >= 1)
-        PrintStream_1401DBCB0(qh_ferr, "qh_test_vneighbors: found %d non-convex, vertex neighbors\n", count);
+    if (qh_IStracing_14D410B54 >= 1)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_test_vneighbors: found %d non-convex, vertex neighbors\n", count);
     return count > 0;
 }
 } // namespace src_m12

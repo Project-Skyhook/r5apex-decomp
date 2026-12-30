@@ -87,3 +87,22 @@ extern "C" DECOMP_NOINLINE bool CVGuiScreen_KeyValue(void* self, const char* key
 }
 
 } // namespace ScreenKeyValues
+
+namespace SoundscapeKeyValues
+{
+extern "C" char* CopyString_1411BD6D0(char*, const char*, size_t);
+extern "C" bool BaseKeyValue_140E27040(u8*, const char*, const char*);
+
+// @decomp va=0x140e09740 size=103 symbol=SoundscapeKeyValue_140E09740 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE bool SoundscapeKeyValue_140E09740(u8* self, const char* key, const char* value)
+{
+    if (ScreenKeyValues::Compare_140466D30(key, "soundscape_name") == 0)
+    {
+        char* name = reinterpret_cast<char*>(self + 0xcf0);
+        CopyString_1411BD6D0(name, value, 128);
+        name[127] = 0;
+        return true;
+    }
+    return BaseKeyValue_140E27040(self, key, value);
+}
+}

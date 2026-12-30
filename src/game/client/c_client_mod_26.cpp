@@ -3078,3 +3078,37 @@ extern "C" DECOMP_NOINLINE Visibility* AllocLeafVisibility_140914B70(const View*
     return v;
 }
 } // namespace src_m23
+
+namespace src_m23
+{
+struct Frame
+{
+    byte pad[0x1b0];
+    View view;
+    byte gap[0x1d4 - 0x1b0 - sizeof(View)];
+    u32 flags;
+    byte reserved[0x38];
+    Visibility* visibility;
+};
+extern "C" void Complete_140914AB0(Visibility*);
+extern "C" void FinishFrame_1405CC1E0(Frame*, int);
+extern "C" void* Copy_14119E100(void*, const void*, size_t);
+
+// @decomp va=0x14075d0c0 symbol=CopyFrameVisibility_14075D0C0 status=cleaned name=CopyFrameVisibility subsys=client_copyLeaves
+extern "C" DECOMP_NOINLINE void CopyFrameVisibility_14075D0C0(void*, Frame* frame, const u64* input)
+{
+    bool copyLeaves = (frame->flags & 64) == 0;
+    bool extra = (frame->flags & 128) == 0;
+    Visibility* vis = AllocLeafVisibility_140914B70(&frame->view, copyLeaves || extra);
+    if (copyLeaves)
+        Copy_14119E100(vis->bits, input, vis->leaves * sizeof(u64));
+    else
+        Clear_14119FFD0(vis->bits, 0, vis->leaves * sizeof(u64));
+    Clear_14119FFD0(vis->bits + vis->leaves, 0, (vis->first - vis->leaves) * sizeof(u64));
+    Copy_14119E100(vis->bits + vis->first, input + vis->leaves, ((Size_1693B4C4C + 63) >> 6) * sizeof(u64));
+    if (copyLeaves || extra)
+        Complete_140914AB0(vis);
+    frame->visibility = vis;
+    FinishFrame_1405CC1E0(frame, 0);
+}
+}

@@ -264,7 +264,7 @@ struct PanelManager
 };
 extern "C" Viewport* g_Viewport_14D4DCFE8;
 extern "C" Panel* g_ActivePanel_14D4DCFD8;
-extern "C" Panel* g_RootPanel_14D4DCFE0;
+extern "C" Panel* g_RootPanel_14D4DCFE8;
 extern "C" VGui* g_VGui_14D40B3C0;
 extern "C" PanelManager* g_PanelManager_14D40B358;
 extern "C" char g_Module_167F4FAF0[];
@@ -322,7 +322,7 @@ extern "C" DECOMP_NOINLINE void ShutdownClientPanels_1405C2890(void*)
         }
     }
 
-    Panel* root = g_RootPanel_14D4DCFE0;
+    Panel* root = g_RootPanel_14D4DCFE8;
     viewport->active = 0;
     viewport->updating = wasUpdating;
     if (!g_SuppressShutdownCallbacks_14D46CBD9)

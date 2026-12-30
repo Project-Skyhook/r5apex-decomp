@@ -1,5 +1,6 @@
 // QHull convex hull polyhedron geometry and IVP compact ledge helpers
 
+#include "qhull_state.h"
 #include "tier0/platform.h"
 #include "tier0/print_stream.h"
 
@@ -165,8 +166,6 @@ struct MemoryBitmapObj
 // ---------------------------------------------------------------------------
 
 extern "C" {
-    extern s32 qh_hull_dim;
-    extern s32 qh_IStracing;
     extern s32 qh_MERGING;
     extern s32 qh_PREmerge;
     extern s32 qh_VERIFYdirect;
@@ -179,8 +178,6 @@ extern "C" {
     extern f64 qh_MAXabs_coord;
     extern f64 qh_JOGGLEmax;
     extern f64 qh_MINdenom_1;
-    extern void* qh_ferr;
-    extern s32 qh_normal_size;
     extern s32 qh_set_temp_size;
     extern qh_facetT* qh_facet_list;
     extern qh_facetT* qh_newfacet_list;
@@ -193,7 +190,6 @@ extern "C" {
     extern qh_vertexT* qh_vertex_list;
     extern qh_vertexT* qh_newvertex_list;
     extern u32 qh_facet_id;
-    extern u32 qh_visit_id;
     extern u32 qh_vertex_visit;
     extern s32 qh_VERTEXneighbors;
     extern s32 qh_CENTERtype;
@@ -211,17 +207,12 @@ extern "C" {
     extern u32 qh_num_facets;
     extern s32 qh_voronoi_center_flag;
 
-    extern s32* qhmem_indextable;
-    extern void** qhmem_freelists;
-    extern s32* qhmem_sizetable;
     extern s32 qhmem_tablelen;
     extern s32 qhmem_BUFsize;
     extern s32 qhmem_BUFinit;
     extern s32 qhmem_freesize;
-    extern s32 qhmem_cntquick;
     extern s32 qhmem_cntshort;
     extern s32 qhmem_cntlong;
-    extern s32 qhmem_cntquickfree;
     extern s32 qhmem_freelong;
     extern s32 qhmem_totshort;
     extern s32 qhmem_totbuffer;
@@ -340,7 +331,7 @@ extern "C" DECOMP_NOINLINE void qh_vertexridges_facet_Impl(qh_vertexT* vertex, q
     while ((ridge = *ridgep++) != nullptr)
     {
         qh_facetT* neighbor = (ridge->top == facet) ? ridge->bottom : ridge->top;
-        if (neighbor->visitid == qh_visit_id)
+        if (neighbor->visitid == qh_visit_id_14D4115C8)
         {
             qh_setT* verts = ridge->vertices;
             if (verts)
@@ -370,16 +361,16 @@ extern "C" DECOMP_NOINLINE void qh_vertexridges_facet_Impl(qh_vertexT* vertex, q
             }
         }
     }
-    facet->visitid = qh_visit_id - 1;
+    facet->visitid = qh_visit_id_14D4115C8 - 1;
 }
 
 // @decomp va=0x1405754f0 symbol=qh_getmergeset_initial status=cleaned name=qh_getmergeset_initial subsys=physics
 extern "C" DECOMP_NOINLINE void qh_getmergeset_initial(qh_facetT* facetlist)
 {
-    qh_visit_id++;
+    qh_visit_id_14D4115C8++;
     for (qh_facetT* facet = facetlist; facet && facet->next; facet = facet->next)
     {
-        facet->visitid = qh_visit_id;
+        facet->visitid = qh_visit_id_14D4115C8;
         facet->newmerge = 1;
         if (facet->neighbors)
         {
@@ -387,7 +378,7 @@ extern "C" DECOMP_NOINLINE void qh_getmergeset_initial(qh_facetT* facetlist)
             qh_facetT* neighbor;
             while ((neighbor = *np++) != nullptr)
             {
-                if (neighbor->visitid != qh_visit_id && qh_test_appendmerge(facet, neighbor))
+                if (neighbor->visitid != qh_visit_id_14D4115C8 && qh_test_appendmerge(facet, neighbor))
                 {
                     if (neighbor->ridges)
                     {
@@ -434,9 +425,9 @@ extern "C" DECOMP_NOINLINE void qh_getmergeset_initial(qh_facetT* facetlist)
         qhstat_totmergeinit += num;
         qhstat_maxmergeinit = (qhstat_maxmergeinit < num) ? num : qhstat_maxmergeinit;
     }
-    if (qh_IStracing >= 2)
+    if (qh_IStracing_14D410B54 >= 2)
     {
-        PrintStream_1401DBCB0(qh_ferr, "qh_getmergeset_initial: %d merges found\n", num);
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_getmergeset_initial: %d merges found\n", num);
     }
 }
 
@@ -508,7 +499,6 @@ extern "C" {
     extern f64* qh_first_point;
     extern qh_setT* qh_other_points;
     extern qh_setT* qhmem_tempstack;
-    extern s32 qhmem_LASTsize;
     extern s32 qhmem_IStracing;
     extern qh_facetT* qh_facet_tail;
 
@@ -775,4 +765,3 @@ extern "C" {
     void Util_operator_delete(void* p, size_t size);
     void CTraceIVP_SetLedge(ITraceIVPQuery* query, void* ledge, u8 flags);
 }
-

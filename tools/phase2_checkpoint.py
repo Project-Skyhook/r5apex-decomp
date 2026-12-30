@@ -23,13 +23,27 @@ def run(*args):
 
 
 def changes():
-    return sorted(set(git("diff", "--name-only", "HEAD").splitlines()
+    return sorted(set(git("diff", "--no-renames", "--name-only", "HEAD").splitlines()
                       + git("ls-files", "--others", "--exclude-standard").splitlines()))
 
 
 def snapshot():
-    return {p: hashlib.sha256(Path(p).read_bytes()).digest() for p in changes()
-            if p not in (PROGRESS, "dashboard/data/drafts.json") and Path(p).is_file()}
+    return {p: hashlib.sha256(Path(p).read_bytes()).digest() if Path(p).is_file() else None
+            for p in changes() if p not in (PROGRESS, "dashboard/data/drafts.json")}
+
+
+def check_merges(head, merged, files, owners):
+    """Every annotation in a retired source file must move to a verified unit."""
+    for path in merged:
+        if not path.startswith("src/") or not path.endswith(".cpp"):
+            raise ValueError(f"Expected a merged source unit: {path}")
+        original = vm.parse_source_directives(git("show", f"{head}:{path}"))[3]
+        if not original:
+            raise ValueError(f"No functions to merge in {path}")
+        for d in original:
+            owner = owners.get(int(d["va"], 16))
+            if not owner or owner.as_posix() not in files:
+                raise ValueError(f"Missing merge destination for {d['va']} from {path}")
 
 
 def check_all_references():
@@ -88,6 +102,7 @@ def main():
     ap.add_argument("--export-drafts", action="store_true",
                     help="Refresh public draft metrics from the local scan after verification")
     ap.add_argument("--publish", action="store_true")
+    ap.add_argument("--merged", nargs="+", default=[], help="Retired source units merged into this batch")
     ap.add_argument("--include", nargs="*", default=[], help="Additional reviewed files to include")
     opts = ap.parse_args()
     if git("branch", "--show-current") != "main":
@@ -97,9 +112,10 @@ def main():
     before = json.loads(git("show", f"HEAD:{PROGRESS}"))
     state = snapshot()
     other = [f for f in state if not f.startswith("src/") and f not in opts.include]
-    if other or git("diff", "--diff-filter=D", "--name-only", "HEAD"):
-        ap.error(f"Review unrelated changes or deletions before checkpointing {other}")
-    files = [f for f in state if f.endswith(".cpp")]
+    removed = {f for f, digest in state.items() if digest is None}
+    if other or removed != set(opts.merged):
+        ap.error(f"Review unrelated changes {other} or deleted units {sorted(removed)}")
+    files = [f for f in state if f.endswith(".cpp") and f not in removed]
     if files:
         run("verify_match", "--check-only", *files)
         run("audit_relocs", "--compile", "--strict", *files)
@@ -110,6 +126,7 @@ def main():
             if va in owners:
                 raise ValueError(f"Duplicate {va:#x} in {file} and {owners[va]}")
             owners[va] = file
+    check_merges(head, removed, files, owners)
     audit = OUT / "audit.json"
     run("audit_relocs", "--compile", "--strict", "--json", str(audit))
     run("verify_match", "--quiet")
@@ -143,7 +160,7 @@ def main():
         raise ValueError("No gain or working tree changed during verification")
     git("add", "--", *state, *exports)
     subprocess.run(["git", "diff", "--cached", "--check"], check=True)
-    if snapshot() != state or set(git("diff", "--cached", "--name-only").splitlines()) != set(state) | set(exports):
+    if snapshot() != state or set(git("diff", "--cached", "--no-renames", "--name-only").splitlines()) != set(state) | set(exports):
         raise ValueError("Staged files changed during verification")
     print(git("commit", "-m", f"Match {count} more game functions covering {size:,} bytes"))
     subprocess.run(["git", "push", "origin", "main"], check=True)

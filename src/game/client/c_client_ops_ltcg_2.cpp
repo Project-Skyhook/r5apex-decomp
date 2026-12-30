@@ -843,10 +843,10 @@ struct BitWriter
 struct VecPtr
 {
     void** m_pMemory;
-    s32 m_nAllocCount;
-    s32 m_nGrowSize;
+    u8 m_pad08[0x10];
     s32 m_Size;
 };
+static_assert(offsetof(VecPtr, m_Size) == 0x18, "Vector count offset");
 
 struct Node24
 {
@@ -934,8 +934,8 @@ extern "C"
     extern s32 g_ListCount_16447CB30;
     extern u8** g_pListItems_16447CB18;
     extern u8 g_ScriptFlagA_14D4108BD;
-    extern u8 g_ScriptFlagB_14D4108BC;
-    extern u8 g_ScriptFlagC_14D4108BE;
+    extern u8 g_ScriptFlagB_14D413E14;
+    extern u8 g_ScriptFlagC_14D46CBDB;
 
     extern volatile EntityHandle g_GlobalHandleA_14172E9CC;
     extern volatile EntityHandle g_GlobalHandleB_141732B04;
@@ -1340,14 +1340,14 @@ extern "C" DECOMP_NOINLINE s32 SQ_SetFlagA_1407A8280(SQVM* v)
 // @decomp va=0x1407aedf0 symbol=SQ_SetFlagB_1407AEDF0 status=cleaned name=sub_1407aedf0 subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_SetFlagB_1407AEDF0(SQVM* v)
 {
-    g_ScriptFlagB_14D4108BC = (*reinterpret_cast<s32*>(v->m_pArgs + 0x18) != 0);
+    g_ScriptFlagB_14D413E14 = (*reinterpret_cast<s32*>(v->m_pArgs + 0x18) != 0);
     return CheckVMReturn(v, 0);
 }
 
 // @decomp va=0x1407b1390 symbol=SQ_SetFlagC_1407B1390 status=cleaned name=sub_1407b1390 subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SQ_SetFlagC_1407B1390(SQVM* v)
 {
-    g_ScriptFlagC_14D4108BE = (*reinterpret_cast<s32*>(v->m_pArgs + 0x18) != 0);
+    g_ScriptFlagC_14D46CBDB = (*reinterpret_cast<s32*>(v->m_pArgs + 0x18) != 0);
     return CheckVMReturn(v, 0);
 }
 

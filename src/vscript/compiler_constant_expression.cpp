@@ -19,7 +19,7 @@ struct Node
 extern "C" Node* ParseExpression_141070DE0(Compiler*);
 extern "C" Node* SQ_FoldAstRecursive_M(Compiler*, Node*, Node*);
 extern "C" __declspec(noreturn) void SQCompiler_ErrorAtNode(Compiler*, const Node*, const char*, ...);
-extern "C" Node g_ConstContext_1423CB088;
+extern "C" Node EmptyNode_1423CAF48;
 
 extern "C"
 {
@@ -44,7 +44,7 @@ extern "C" DECOMP_NOINLINE Node* SQCompiler_ParseConstExpr_1410767C0(Compiler* c
 {
     compiler->mode = mode;
     Node* expr = ParseExpression_141070DE0(compiler);
-    Node* result = SQ_FoldAstRecursive_M(compiler, expr, &g_ConstContext_1423CB088);
+    Node* result = SQ_FoldAstRecursive_M(compiler, expr, &EmptyNode_1423CAF48);
     if (result->kind != 5)
     {
         Node* bad = FindError_141076760(compiler, result);

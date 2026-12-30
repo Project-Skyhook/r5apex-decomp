@@ -125,7 +125,7 @@ extern "C"
 extern const char* g_Hardware_141302DD0;
 extern ConVarRef g_EnvCvar_1418710F8;
 extern ConVarRef g_SecTokenCvar_1418708D8;
-extern ConVarRef g_HostCvar_141736868;
+extern ConVarRef g_HostCvar_141870838;
 extern u8 g_CommunityBase_141845E60[];
 extern char g_NucleusToken_1634F31D8[];
 extern char g_Uid_16710A748[];
@@ -231,7 +231,7 @@ extern "C" __declspec(dllexport) DECOMP_NOINLINE void SendCommunitiesGetSettings
         "communities.php?qt=communities-getsettings&hardware=%s&uid=%s&language=%s&getsettings=1&id=%i&cprot=%i&timezoneOffset=%i",
         hardware, g_Uid_16710A748, language, communityId, 7, tz);
 
-    const char* host = GetConVarString(g_HostCvar_141736868, "");
+    const char* host = GetConVarString(g_HostCvar_141870838, "");
 
     HttpSendRequest_14032A310(
         reinterpret_cast<u32*>(g_CommunityBase_141845E60 + slotIdx * 0x4C8 + 0x11EC), ResponseCallback_140329F50, host, 0,

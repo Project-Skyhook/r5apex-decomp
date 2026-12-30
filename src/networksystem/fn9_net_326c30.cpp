@@ -109,7 +109,7 @@ extern "C"
 extern const char* g_Hardware_141302DD0;
 extern ConVarRef g_EnvCvar_1418710F8;
 extern ConVarRef g_SecTokenCvar_1418708D8;
-extern ConVarRef g_HostCvar_141736868;
+extern ConVarRef g_HostCvar_141870838;
 extern char g_NucleusToken_1634F31D8[];
 extern char g_Uid_16710A748[];
 extern u8 g_LangLock_1641E4900[];
@@ -211,7 +211,7 @@ extern "C" __declspec(dllexport) DECOMP_NOINLINE void SendUserInvite_140326C30(u
         "user.php?qt=user-invite&invite=1&hardware=%s&uid=%s&communityId=%i&language=%s&ver=%i&timezoneOffset=%i",
         hardware, g_Uid_16710A748, communityId, language, 57, tz);
 
-    const char* host = GetConVarString(g_HostCvar_141736868, "");
+    const char* host = GetConVarString(g_HostCvar_141870838, "");
 
     u32 handle;
     HttpSendRequest_14032A310(

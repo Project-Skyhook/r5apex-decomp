@@ -125,7 +125,10 @@ def capture_vcvars_env(vcvars_path: Path | None) -> dict[str, str]:
 
 def parse_directives(cpp_path: Path) -> tuple[list[str], list[str], bool, list[dict]]:
     """Parse // @decomp-flags, // @decomp-remove-flag(s), // @decomp-ltcg, and // @decomp directives."""
-    txt = cpp_path.read_text(encoding="utf-8", errors="ignore")
+    return parse_source_directives(cpp_path.read_text(encoding="utf-8", errors="ignore"))
+
+
+def parse_source_directives(txt: str) -> tuple[list[str], list[str], bool, list[dict]]:
     extra_flags: list[str] = []
     remove_flags: list[str] = []
     use_ltcg = False
@@ -287,12 +290,18 @@ def linked_internal_entries(directives, entries, roots):
         if d.get("linkage") != "internal":
             continue
         name = d["symbol"]
-        suffix = re.fullmatch(r"\w+_(1[0-9A-Fa-f]{8})", name)
-        if not suffix or int(suffix[1], 16) != int(d["va"], 16):
-            raise ValueError(f"Private symbol needs a matching address suffix: {name}")
+        # Constructors and assignment operators have fixed C++ names. Match
+        # their entire decorated signature and verify each incoming branch.
+        special = name.startswith(("??0", "??4"))
+        if not special:
+            suffix = re.fullmatch(r"\w+_(1[0-9A-Fa-f]{8})", name)
+            if not suffix or int(suffix[1], 16) != int(d["va"], 16):
+                raise ValueError(f"Private symbol needs a matching address suffix: {name}")
         matches = [(rva, symbol) for rva, section, symbol, stub in entries
-                   if section == 1 and not stub and symbol.startswith("?" + name + "@")]
-        if len(matches) != 1 or name in roots or matches[0][0] in occupied:
+                   if section == 1 and not stub and
+                   (symbol == name if special else symbol.startswith("?" + name + "@"))]
+        if (len(matches) != 1 or name in roots or matches[0][0] in occupied or
+                sum(rva == matches[0][0] for rva, _, _, _ in entries) != 1):
             raise ValueError(f"Missing, folded or ambiguous private function: {name}")
         result[name] = matches[0]
         occupied.add(matches[0][0])
@@ -456,6 +465,8 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path, directives=()) -> dict[str, d
     internal = linked_internal_entries(directives, map_sorted_entries, roots)
     functions = dict(roots)
     functions.update({name: rva for name, (rva, _) in internal.items()})
+    declared = {d["symbol"]: int(d["va"], 16) for d in directives} if internal else {}
+    private_vas = {rva: declared[key] for key, (rva, _) in internal.items()}
     for name, b in functions.items():
         frag_count = 1
 
@@ -624,6 +635,8 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path, directives=()) -> dict[str, d
                         "is_stub": call_is_stub,
                         "stub_overlap": call_overlap,
                     })
+                    if target_rva in private_vas and name in declared:
+                        fn_relocs[-1]["expected_disp"] = private_vas[target_rva] - (declared[name] + rel_off + 4)
 
         result[name] = {
             "bytes": fn_bytes,
@@ -634,14 +647,14 @@ def parse_ltcg_dll(dll_path: Path, map_path: Path, directives=()) -> dict[str, d
         }
     if internal:
         # Require a real, direct call or jump from an annotated exported function.
-        # The ordinary relocation audit checks the destination against the image.
+        # compare_bytes also checks the displacement in the original image.
         owners = {d["symbol"] for d in directives if d["symbol"] in roots}
         references = set()
         for owner in owners:
             body = result[owner]
             for rel in body["relocs"]:
                 pos = rel["offset"]
-                if (not rel["is_stub"] and rel["type"] == 4 and pos > 0 and
+                if ("expected_disp" in rel and not rel["is_stub"] and rel["type"] == 4 and pos > 0 and
                         body["bytes"][pos - 1] in (0xe8, 0xe9)):
                     disp, = struct.unpack_from("<i", body["bytes"], pos)
                     references.add((roots[owner] + pos + 4 + disp, rel["target"]))
@@ -824,6 +837,17 @@ def compare_bytes(
         else:
             mismatches.append((i, target[i], c_bytes[i]))
 
+    # Check private calls even when the symbol has not yet been added to src.
+    for rel in relocs or ():
+        if "expected_disp" in rel:
+            pos = rel["offset"]
+            if pos + 4 <= n:
+                expected = struct.pack("<i", rel["expected_disp"])
+                for j, value in enumerate(expected, pos):
+                    if value != target[j]:
+                        mismatches.append((j, target[j], value))
+                        matched_bytes -= 1
+
     # Verify float/xmm .rdata constants referenced via REL32 relocations match target binary's constant values
     const_mismatches = []
     verified_consts = 0
@@ -853,7 +877,7 @@ def compare_bytes(
     pct = round((matched_bytes / max_n) * 100.0, 2)
     return {
         "exact": exact,
-        "match_pct": 100.0 if exact else (min(pct, 99.9) if const_mismatches else pct),
+        "match_pct": 100.0 if exact else min(pct, 99.9 if const_mismatches else 99.99),
         "target_size": len(target),
         "compiled_size": len(c_bytes),
         "mismatch_count": len(mismatches) + abs(len(target) - len(c_bytes)) + len(const_mismatches),
@@ -1191,7 +1215,7 @@ def main():
                 total_exact += 1
                 tag = "EXACT MATCH"
             else:
-                tag = f"DIFF ({cmp_res['match_pct']:.1f}%)"
+                tag = f"DIFF ({cmp_res['match_pct']:.2f}%)"
 
             if not args.quiet or not cmp_res["exact"]:
                 extra_diag = ""

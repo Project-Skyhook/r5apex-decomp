@@ -1,4 +1,5 @@
 // Consolidated Source Engine decompilation unit.
+#include "qhull_state.h"
 #include "tier0/platform.h"
 #include "tier0/memalloc_init.h"
 #include "vscript/script_diagnostics.h"
@@ -794,17 +795,11 @@ void __fastcall qh_qsort_1411AC6DC_w3kqh(void* base, void* cmp);
 void __fastcall qh_process_vertex_140571120_w3kqh(void* ctx, vertexT* vertex);
 
 extern void* g_qh_ferr_14d4116d0_w3kqh;
-extern void* g_qh_fout_14d4114a8_w3kqh;
-extern s32 g_qh_IStracing_14d410b54_w3kqh;
 extern s32 g_qh_num_vertices_14d411540_w3kqh;
 extern s32 g_qh_vertex_id_14d411500_w3kqh;
 extern vertexT* g_qh_newvertex_list_14d411508_w3kqh;
 extern s32 g_qh_num_mem_14d411cb0_w3kqh;
 extern setT* g_qh_TEMPset_14d4116c8_w3kqh;
-extern s32 g_qh_mem_SHORTsize_14d411690_w3kqh;
-extern s32* g_qh_mem_indextable_14d4116a8_w3kqh;
-extern void** g_qh_mem_freelists_14d411698_w3kqh;
-extern s32 g_qh_mem_freeshort_14d4116ec_w3kqh;
 }
 
 } // namespace QHullW3K
@@ -865,9 +860,9 @@ extern "C" DECOMP_NOINLINE vertexT* qh_newvertex_w3k(double* point) {
     }
     vertex->id = g_qh_num_vertices_14d411540_w3kqh++;
     vertex->point = point;
-    if (g_qh_IStracing_14d410b54_w3kqh >= 4) {
+    if (qh_IStracing_14D410B54 >= 4) {
         PrintStream_1401DBCB0(
-            g_qh_fout_14d4114a8_w3kqh,
+            qh_ferr_14D4114A8,
             "qh_newvertex: vertex p%d (v%d) created\n",
             qh_pointid_14057D980_w3kqh(point),
             vertex->id);
@@ -899,9 +894,9 @@ extern "C" DECOMP_NOINLINE void qh_collectzero_or_print_w3k(void* ctx, void* cmp
         qh_errexit_140588280_w3kqh(5, nullptr, nullptr);
     }
     s32 insize = tmp->maxsize * 8 + 0x10;
-    if (insize <= g_qh_mem_SHORTsize_14d411690_w3kqh) {
-        g_qh_mem_freeshort_14d4116ec_w3kqh++;
-        void** freelistp = &g_qh_mem_freelists_14d411698_w3kqh[g_qh_mem_indextable_14d4116a8_w3kqh[insize]];
+    if (insize <= qhmem_LASTsize_14D411690) {
+        qhmem_cntquickfree_14D4116EC++;
+        void** freelistp = &qhmem_freelists_14D411698[qhmem_indextable_14D4116A8[insize]];
         *reinterpret_cast<void**>(tmp) = *freelistp;
         *freelistp = tmp;
     } else {
@@ -967,19 +962,12 @@ void* __fastcall qh_setdel_140583F90_w3kqh2(setT* set, void* elem);
 void __fastcall qh_setlarger_1405840D0_w3kqh2(setT** setp);
 void __fastcall IVP_VHash_add_elem_14058A570_w3kqh2(IVP_VHash* self, void* elem, u32 hash);
 
-extern void* g_qh_fout_14d4114a8_w3kqh2;
-extern s32 g_qh_IStracing_14d410b54_w3kqh2;
 extern s32 g_qh_num_mergevertex_14d411aa0_w3kqh2;
 extern setT* g_qh_del_vertices_14d4115f8_w3kqh2;
 extern setT* g_qh_other_points_14d4115f0_w3kqh2;
 extern s32 g_qh_num_points_14d410d38_w3kqh2;
-extern s32 g_qh_hull_dim_14d410d30_w3kqh2;
 extern double* g_qh_first_point_14d410d40_w3kqh2;
 extern double* g_qh_interior_point_14d4114b0_w3kqh2;
-extern s32 g_qh_mem_SHORTsize_14d411690_w3kqh2;
-extern s32* g_qh_mem_indextable_14d4116a8_w3kqh2;
-extern void** g_qh_mem_freelists_14d411698_w3kqh2;
-extern s32 g_qh_mem_freeshort_14d4116ec_w3kqh2;
 extern IMemAlloc* g_pMemAlloc_14d40b538_w3kqh2;
 }
 
@@ -992,9 +980,9 @@ extern "C" DECOMP_NOINLINE void qh_setfree_w3k(setT** setp) {
     setT* set = *setp;
     if (set) {
         s32 size = set->maxsize * static_cast<s32>(sizeof(setelem_t)) + 0x10;
-        if (size <= g_qh_mem_SHORTsize_14d411690_w3kqh2) {
-            g_qh_mem_freeshort_14d4116ec_w3kqh2++;
-            void** freelistp = &g_qh_mem_freelists_14d411698_w3kqh2[g_qh_mem_indextable_14d4116a8_w3kqh2[size]];
+        if (size <= qhmem_LASTsize_14D411690) {
+            qhmem_cntquickfree_14D4116EC++;
+            void** freelistp = &qhmem_freelists_14D411698[qhmem_indextable_14D4116A8[size]];
             *reinterpret_cast<void**>(*setp) = *freelistp;
             *freelistp = *setp;
         } else {
@@ -1013,8 +1001,8 @@ extern "C" DECOMP_NOINLINE s32 qh_pointid_w3k(double* point) {
         return -2;
     }
     if (point >= g_qh_first_point_14d410d40_w3kqh2 &&
-        point < g_qh_first_point_14d410d40_w3kqh2 + g_qh_num_points_14d410d38_w3kqh2 * g_qh_hull_dim_14d410d30_w3kqh2) {
-        return static_cast<s32>(point - g_qh_first_point_14d410d40_w3kqh2) / g_qh_hull_dim_14d410d30_w3kqh2;
+        point < g_qh_first_point_14d410d40_w3kqh2 + g_qh_num_points_14d410d38_w3kqh2 * qh_hull_dim_14D410D30) {
+        return static_cast<s32>(point - g_qh_first_point_14d410d40_w3kqh2) / qh_hull_dim_14D410D30;
     }
     s32 id = qh_setindex_140584080_w3kqh2(g_qh_other_points_14d4115f0_w3kqh2, point);
     if (id != -1) {
@@ -1026,9 +1014,9 @@ extern "C" DECOMP_NOINLINE s32 qh_pointid_w3k(double* point) {
 // @decomp va=0x140579460 size=180 status=cleaned symbol=qh_mergevertex_del_w3k
 extern "C" DECOMP_NOINLINE void qh_mergevertex_del_w3k(vertexT* vertex, facetT* facet1, facetT* facet2) {
     g_qh_num_mergevertex_14d411aa0_w3kqh2++;
-    if (g_qh_IStracing_14d410b54_w3kqh2 >= 2) {
+    if (qh_IStracing_14D410B54 >= 2) {
         PrintStream_1401DBCB0(
-            g_qh_fout_14d4114a8_w3kqh2,
+            qh_ferr_14D4114A8,
             "qh_mergevertex_del: deleted v%d when merging f%d into f%d\n",
             vertex->flags & 0xFFFFFF, facet1->id, facet2->id);
     }
@@ -1120,7 +1108,6 @@ extern "C" {
 s32 __fastcall qh_pointid_14057D980_w3kqh3(double* point);
 void __fastcall qh_qsort_1411AC6DC_w3kqh3(void* cmp, void* fp);
 
-extern s32 g_qh_hull_dim_14d410d30_w3kqh3;
 extern s32 g_qh_num_points_14d410d38_w3kqh3;
 extern double* g_qh_first_point_14d410d40_w3kqh3;
 extern double* g_qh_interior_point_14d4114b0_w3kqh3;
@@ -1149,8 +1136,8 @@ extern "C" DECOMP_NOINLINE void qh_printvertices_w3k(void* fp, void* cmp, setT* 
                 id = -2;
             } else if (point >= g_qh_first_point_14d410d40_w3kqh3 &&
                        point < g_qh_first_point_14d410d40_w3kqh3 +
-                               g_qh_num_points_14d410d38_w3kqh3 * g_qh_hull_dim_14d410d30_w3kqh3) {
-                id = static_cast<s32>(point - g_qh_first_point_14d410d40_w3kqh3) / g_qh_hull_dim_14d410d30_w3kqh3;
+                               g_qh_num_points_14d410d38_w3kqh3 * qh_hull_dim_14D410D30) {
+                id = static_cast<s32>(point - g_qh_first_point_14d410d40_w3kqh3) / qh_hull_dim_14D410D30;
             } else {
                 setT* other = g_qh_other_points_14d4115f0_w3kqh3;
                 s32 rawSize = other->e[other->maxsize].i;
@@ -1185,7 +1172,7 @@ extern "C" DECOMP_NOINLINE void qh_printvertex_w3k(void* fp, vertexT* vertex) {
     PrintStream_1401DBCB0(fp, "- p%d (v%d):", qh_pointid_14057D980_w3kqh3(vertex->point), vertex->id);
     if (vertex->point) {
         double* p = vertex->point;
-        s32 k = g_qh_hull_dim_14d410d30_w3kqh3;
+        s32 k = qh_hull_dim_14D410D30;
         while (k--) {
             double val = *p++;
             PrintStream_1401DBCB0(fp, " %5.2g", val);
@@ -1347,11 +1334,8 @@ setT* __fastcall qh_setnew_1405841B0_w3kvn(s32 size);
 void __fastcall qh_setlarger_1405840D0_w3kvn(setT** setp);
 
 extern s32 g_qh_VERTEXneighbors_14d411164_w3kvn;
-extern s32 g_qh_IStracing_14d410b54_w3kvn;
-extern void* g_qh_fout_14d4114a8_w3kvn;
 extern s32 g_qh_visit_id_14d4115cc_w3kvn;
 extern facetT* g_qh_facet_list_14d4114c8_w3kvn;
-extern s32 g_qh_hull_dim_14d410d30_w3kvn;
 }
 
 } // namespace QHullVNW3K
@@ -1363,9 +1347,9 @@ extern "C" DECOMP_NOINLINE void qh_vertexneighbors_w3k() {
     if (g_qh_VERTEXneighbors_14d411164_w3kvn) {
         return;
     }
-    if (g_qh_IStracing_14d410b54_w3kvn >= 1) {
+    if (qh_IStracing_14D410B54 >= 1) {
         PrintStream_1401DBCB0(
-            g_qh_fout_14d4114a8_w3kvn,
+            qh_ferr_14D4114A8,
             "qh_vertexneighbors: determining neighboring facets for each vertex\n");
     }
     g_qh_visit_id_14d4115cc_w3kvn++;
@@ -1377,7 +1361,7 @@ extern "C" DECOMP_NOINLINE void qh_vertexneighbors_w3k() {
                 while ((v = static_cast<vertexT*>((vp++)->p)) != nullptr) {
                     if (v->visitid != g_qh_visit_id_14d4115cc_w3kvn) {
                         v->visitid = g_qh_visit_id_14d4115cc_w3kvn;
-                        v->neighbors = qh_setnew_1405841B0_w3kvn(g_qh_hull_dim_14d410d30_w3kvn);
+                        v->neighbors = qh_setnew_1405841B0_w3kvn(qh_hull_dim_14D410D30);
                     }
                     s32* sizep;
                     if (!v->neighbors ||

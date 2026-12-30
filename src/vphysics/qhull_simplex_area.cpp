@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+#include "qhull_state.h"
 #include "tier0/platform.h"
 
 namespace
@@ -13,10 +14,9 @@ struct Vertex
     byte pad[0x10];
     double* point;
 };
-extern "C" void* g_QHullTraceFile_14D4114A8;
 extern "C" int PrintStream_1401DBCB0(void*, const char*, ...);
 extern "C" void QHull_PrintFunc(const char*, ...);
-extern "C" int qh_delaunay_14D410B20, g_QHullTraceLevel_14D410B54, qh_skipped_14D411B10, qh_dets_14D411888;
+extern "C" int qh_delaunay_14D410B20, qh_skipped_14D411B10, qh_dets_14D411888;
 extern "C" double qh_tolerance_14D411220, qh_factor_14D410D08;
 extern "C" double* qh_data_14D411600;
 extern "C" double** qh_rows_14D411608;
@@ -93,8 +93,8 @@ extern "C" DECOMP_NOINLINE double SimplexArea_14055EA90(int dim, double* origin,
     if (top)
         area = -area;
     area *= qh_factor_14D410D08;
-    if (g_QHullTraceLevel_14D410B54 >= 4)
-        PrintStream_1401DBCB0(g_QHullTraceFile_14D4114A8, "qh_facetarea_simplex: area=%2.2g for point p%d, toporient %d, nearzero? %d\n",
+    if (qh_IStracing_14D410B54 >= 4)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_facetarea_simplex: area=%2.2g for point p%d, toporient %d, nearzero? %d\n",
                    area, qh_pointid_w3k(origin), top, nearzero);
     return area;
 }

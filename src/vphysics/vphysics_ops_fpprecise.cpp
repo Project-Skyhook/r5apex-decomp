@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // Consolidated Source Engine decompilation unit.
+#include "qhull_state.h"
 #include "tier0/platform.h"
 #include "tier0/print_stream.h"
 #include <math.h>
@@ -51,25 +52,10 @@ struct QhRidge
     u32 pad1c;
 }; // size 0x20
 
-struct QhMem
-{
-    u8 pad00[0x80];
-    s32 ridgeIndex; // +0x80
-    u8 pad84[0x15c];
-    s32 facetIndex; // +0x1e0
-};
-
 // QHull global state
-extern s32 g_qhullDim;              // 0x14d410d30
 extern s32 g_qhullRandomDist;       // 0x14d410c80
 extern s32 g_qhullSeed;             // 0x14171d11c
 extern double g_qhullRandomFactor;  // 0x14d410c88
-extern s32 g_qhullTraceLevel;       // 0x14d410b54
-extern void* g_qhullTraceFile;      // 0x14d4114a8
-extern QhMem* g_qhullMem;           // 0x14d4116a8
-extern void** g_qhullFreeList;      // 0x14d411698
-extern s32 g_qhullNumFreeShort;     // 0x14d4116dc
-extern s32 g_qhullNumFreeLong;      // 0x14d4116ec
 extern s32 g_qhullFacetId;          // 0x14d411538
 extern s32 g_qhullFacetTailId;      // 0x14d4114f4
 extern QhFacet* g_qhullFacetTail;   // 0x14d4114f8
@@ -86,7 +72,6 @@ extern s32 g_qhullMergeExact;       // 0x14d410c64
 extern double g_qhullOneMerge;      // 0x14d4111b0
 extern s32 g_qhullRidgeCount;       // 0x14d411ca8
 extern s32 g_qhullRidgeId;          // 0x14d41153c
-extern s32 g_qhullNormalSize;       // 0x14d4114b8
 extern s32 g_qhullCenterSize;       // 0x14d4114bc
 extern s32 g_qhullIsHullDimOne;     // 0x14d411550
 extern s32 g_qhullKeepCoplanar;     // 0x14d410b5c
@@ -129,7 +114,7 @@ extern "C" {
 extern "C" DECOMP_NOINLINE double QHull_GetAngle(double* v1, double* v2)
 {
     double sum = 0.0;
-    s32 k = g_qhullDim;
+    s32 k = qh_hull_dim_14D410D30;
     while (k--)
         sum += *v1++ * *v2++;
     if (g_qhullRandomDist)
@@ -140,20 +125,20 @@ extern "C" DECOMP_NOINLINE double QHull_GetAngle(double* v1, double* v2)
         double r = (double)g_qhullSeed * 2.0 / 2147483646.0 - 1.0;
         sum += r * g_qhullRandomFactor;
     }
-    if (g_qhullTraceLevel >= 4)
-        PrintStream_1401DBCB0(g_qhullTraceFile, "qh_getangle: %2.2g\n", sum);
+    if (qh_IStracing_14D410B54 >= 4)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_getangle: %2.2g\n", sum);
     return sum;
 }
 
 // @decomp va=0x14057d7c0 symbol=QHull_NewFacet status=cleaned name=sub_14057d7c0 subsys=physics
 extern "C" DECOMP_NOINLINE QhFacet* QHull_NewFacet()
 {
-    s32 idx = g_qhullMem->facetIndex;
-    QhFacet* f = (QhFacet*)g_qhullFreeList[idx];
+    s32 idx = qhmem_indextable_14D4116A8[sizeof(QhFacet)];
+    QhFacet* f = (QhFacet*)qhmem_freelists_14D411698[idx];
     if (f)
     {
-        g_qhullNumFreeShort++;
-        g_qhullFreeList[idx] = *(void**)g_qhullFreeList[idx];
+        qhmem_cntquick_14D4116DC++;
+        qhmem_freelists_14D411698[idx] = *(void**)qhmem_freelists_14D411698[idx];
     }
     else
     {
@@ -163,15 +148,15 @@ extern "C" DECOMP_NOINLINE QhFacet* QHull_NewFacet()
     if (g_qhullFacetId == g_qhullFacetTailId)
         g_qhullFacetTail = f;
     f->id = g_qhullFacetId++;
-    f->neighbors = qh_setnew(g_qhullDim);
+    f->neighbors = qh_setnew(qh_hull_dim_14D410D30);
     f->next = nullptr;
     if (g_qhullPreMerge && g_qhullAngleDist)
         f->offset = g_qhullMaxOutside;
     else
         f->offset = g_qhullDistRound;
     f->bits |= 0x41200u;
-    if (g_qhullTraceLevel >= 4)
-        PrintStream_1401DBCB0(g_qhullTraceFile, "qh_newfacet: created facet f%d\n", f->id);
+    if (qh_IStracing_14D410B54 >= 4)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_newfacet: created facet f%d\n", f->id);
     return f;
 }
 
@@ -189,7 +174,7 @@ extern "C" DECOMP_NOINLINE void QHull_GetDistanceBounds(void* unused, double* ou
     qh_detroundoff();
     double d = g_qhullMaxOutside2;
     if (g_qhullDistMax < BIG)
-        d -= QHull_Sqrt((double)g_qhullDim) * g_qhullDistMax;
+        d -= QHull_Sqrt((double)qh_hull_dim_14D410D30) * g_qhullDistMax;
     *outMin += d;
     *outMax -= d;
     if (g_qhullPreMerge2 || g_qhullMergeExact)
@@ -206,8 +191,8 @@ extern "C" DECOMP_NOINLINE void QHull_PrintRidge(void* fp, QhVertex* v1, QhVerte
         return;
     double dist;
     double* center = qh_voronoi_center(v1, v2, ctx, &dist);
-    PrintStream_1401DBCB0(fp, "%d %d %d ", g_qhullDim + 2, qh_pointid(v1->point), qh_pointid(v2->point));
-    for (s32 i = 0; i < g_qhullDim - 1; ++i)
+    PrintStream_1401DBCB0(fp, "%d %d %d ", qh_hull_dim_14D410D30 + 2, qh_pointid(v1->point), qh_pointid(v2->point));
+    for (s32 i = 0; i < qh_hull_dim_14D410D30 - 1; ++i)
         PrintStream_1401DBCB0(fp, "%6.16g ", center[i]);
     PrintStream_1401DBCB0(fp, "%6.16g ", dist);
     PrintStream_1401DBCB0(fp, "\n");
@@ -216,12 +201,12 @@ extern "C" DECOMP_NOINLINE void QHull_PrintRidge(void* fp, QhVertex* v1, QhVerte
 // @decomp va=0x14057d8b0 symbol=QHull_NewRidge status=cleaned name=sub_14057d8b0 subsys=physics
 extern "C" DECOMP_NOINLINE QhRidge* QHull_NewRidge()
 {
-    s32 idx = g_qhullMem->ridgeIndex;
-    void** slot = &g_qhullFreeList[idx];
+    s32 idx = qhmem_indextable_14D4116A8[sizeof(QhRidge)];
+    void** slot = &qhmem_freelists_14D411698[idx];
     QhRidge* r = (QhRidge*)*slot;
     if (r)
     {
-        g_qhullNumFreeShort++;
+        qhmem_cntquick_14D4116DC++;
         *slot = *(void**)*slot;
     }
     else
@@ -237,8 +222,8 @@ extern "C" DECOMP_NOINLINE QhRidge* QHull_NewRidge()
         QHull_PrintFunc("qhull warning: more than %d ridges.  Id field overflows and two ridges\nmay have the same identifier.  Otherwise output ok.\n", g_qhullRidgeId);
     r->id = (r->id & ~0xffffffu) | (g_qhullRidgeId & 0xffffffu);
     g_qhullRidgeId++;
-    if (g_qhullTraceLevel >= 4)
-        PrintStream_1401DBCB0(g_qhullTraceFile, "qh_newridge: created ridge r%d\n", r->id & 0xffffffu);
+    if (qh_IStracing_14D410B54 >= 4)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_newridge: created ridge r%d\n", r->id & 0xffffffu);
     return r;
 }
 
@@ -258,8 +243,8 @@ extern "C" DECOMP_NOINLINE void QHull_PrintFunc(const char* fmt, ...)
 // @decomp va=0x14057bc90 symbol=QHull_DelFacet status=cleaned name=sub_14057bc90 subsys=physics
 extern "C" DECOMP_NOINLINE void QHull_DelFacet(QhFacet* facet)
 {
-    if (g_qhullTraceLevel >= 5)
-        PrintStream_1401DBCB0(g_qhullTraceFile, "qh_delfacet: delete f%d\n", facet->id);
+    if (qh_IStracing_14D410B54 >= 5)
+        PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_delfacet: delete f%d\n", facet->id);
 
     if (facet == g_qhullFacetTail)
         g_qhullFacetTail = nullptr;
@@ -270,9 +255,9 @@ extern "C" DECOMP_NOINLINE void QHull_DelFacet(QhFacet* facet)
 
     if (facet->center)
     {
-        g_qhullNumFreeLong++;
-        s32 idx = ((s32*)g_qhullMem)[g_qhullNormalSize];
-        void** slot = &g_qhullFreeList[idx];
+        qhmem_cntquickfree_14D4116EC++;
+        s32 idx = qhmem_indextable_14D4116A8[qh_normal_size_14D4114B8];
+        void** slot = &qhmem_freelists_14D411698[idx];
         *(void**)facet->center = *slot;
         *slot = facet->center;
     }
@@ -281,9 +266,9 @@ extern "C" DECOMP_NOINLINE void QHull_DelFacet(QhFacet* facet)
     {
         if (facet->normal)
         {
-            g_qhullNumFreeLong++;
-            s32 idx = ((s32*)g_qhullMem)[g_qhullCenterSize];
-            void** slot = &g_qhullFreeList[idx];
+            qhmem_cntquickfree_14D4116EC++;
+            s32 idx = qhmem_indextable_14D4116A8[g_qhullCenterSize];
+            void** slot = &qhmem_freelists_14D411698[idx];
             *(void**)facet->normal = *slot;
             *slot = facet->normal;
         }
@@ -292,9 +277,9 @@ extern "C" DECOMP_NOINLINE void QHull_DelFacet(QhFacet* facet)
     {
         if (facet->normal)
         {
-            g_qhullNumFreeLong++;
-            s32 idx = ((s32*)g_qhullMem)[g_qhullNormalSize];
-            void** slot = &g_qhullFreeList[idx];
+            qhmem_cntquickfree_14D4116EC++;
+            s32 idx = qhmem_indextable_14D4116A8[qh_normal_size_14D4114B8];
+            void** slot = &qhmem_freelists_14D411698[idx];
             *(void**)facet->normal = *slot;
             *slot = facet->normal;
         }
@@ -309,9 +294,9 @@ extern "C" DECOMP_NOINLINE void QHull_DelFacet(QhFacet* facet)
     if (facet->coplanarset)
         qh_setfree(&facet->coplanarset);
 
-    g_qhullNumFreeLong++;
-    s32 fidx = g_qhullMem->facetIndex;
-    void** slot = &g_qhullFreeList[fidx];
+    qhmem_cntquickfree_14D4116EC++;
+    s32 fidx = qhmem_indextable_14D4116A8[sizeof(QhFacet)];
+    void** slot = &qhmem_freelists_14D411698[fidx];
     *(void**)facet = *slot;
     *slot = facet;
 }
@@ -332,8 +317,8 @@ extern "C" DECOMP_NOINLINE void QHull_PrintLine3Geom(void* fp, double* p1, doubl
     PrintStream_1401DBCB0(fp, "%8.4g %8.4g %8.4g\n%8.4g %8.4g %8.4g\n", a[0], a[1], 0.0, b[0], b[1], 0.0);
     if (dist != 0.0)
     {
-        qh_memfree(a, g_qhullNormalSize);
-        qh_memfree(b, g_qhullNormalSize);
+        qh_memfree(a, qh_normal_size_14D4114B8);
+        qh_memfree(b, qh_normal_size_14D4114B8);
     }
     PrintStream_1401DBCB0(fp, "%8.4g %8.4g %8.4g 1.0\n", color[0], color[1], color[2]);
 }
@@ -356,7 +341,7 @@ extern "C" DECOMP_NOINLINE void QHull_FilterCoplanarSets()
     double thresh = g_qhullMaxVertex - g_qhullDistRound;
     if (8.988465674311579e+307 > g_qhullDistMax)
     {
-        double e = QHull_Sqrt((double)g_qhullDim) * g_qhullDistMax;
+        double e = QHull_Sqrt((double)qh_hull_dim_14D410D30) * g_qhullDistMax;
         thresh = thresh - e - e;
     }
 
@@ -463,8 +448,6 @@ extern s32 g_QHullFlagA;     // 0x14d411548
 extern s32 g_QHullFlagB;     // 0x14d410bc0
 extern s32 g_QHullFlagC;     // 0x14d410b78
 extern double g_QHullDist;   // 0x14d411560
-extern s32 g_QHullPrintFlag; // 0x14d410b54
-extern void* g_QHullStream;  // 0x14d4114a8
 extern u8 g_QHullJmpBuf[];   // 0x14d411370
 
 // @decomp va=0x14055a8b0 symbol=QHull_PrecisionRestart status=cleaned name=sub_14055a8b0 subsys=physics
@@ -472,8 +455,8 @@ extern "C" DECOMP_NOINLINE void QHull_PrecisionRestart(const char* reason)
 {
     if (g_QHullFlagA && !g_QHullFlagB && !g_QHullFlagC && g_QHullDist < 8.988465674311579e+307)
     {
-        if (g_QHullPrintFlag)
-            PrintStream_1401DBCB0(g_QHullStream, "qh_precision: qhull restart because of %s\n", reason);
+        if (qh_IStracing_14D410B54)
+            PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_precision: qhull restart because of %s\n", reason);
         QHull_LongJmp(g_QHullJmpBuf, 3);
     }
 }

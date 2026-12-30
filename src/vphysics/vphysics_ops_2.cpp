@@ -1,4 +1,5 @@
 // Consolidated Source Engine decompilation unit.
+#include "qhull_state.h"
 #include "tier0/platform.h"
 #include "vscript/script_diagnostics.h"
 #include "tier0/print_stream.h"
@@ -303,8 +304,6 @@ struct QhullRidge
 
 extern QhullFacet* g_QhullFacetList; // 0x14d4114c8
 extern QhullFacet* g_QhullFacetTail; // 0x14d4114d8
-extern s32 g_QhullTrace;             // 0x14d410b54
-extern void* g_QhullErrFile;         // 0x14d4114a8
 extern "C" void __fastcall qh_removefacet(QhullFacet* f); // 0x14057da10
 extern "C" void __fastcall qh_prependfacet(QhullFacet* f, QhullFacet** list); // 0x1405833f0
 extern "C" void __fastcall qh_printvertexlist(void* fp, const char* msg, void* verts); // 0x1405713a0
@@ -343,26 +342,24 @@ extern "C" DECOMP_NOINLINE void qh_furthestnext(void)
     {
         qh_removefacet(maxfacet);
         qh_prependfacet(maxfacet, &g_QhullFacetTail);
-        if (g_QhullTrace >= 1)
-            PrintStream_1401DBCB0(g_QhullErrFile, "qh_furthestnext: made f%d next facet (dist %.2g)\n", maxfacet->id, maxdist);
+        if (qh_IStracing_14D410B54 >= 1)
+            PrintStream_1401DBCB0(qh_ferr_14D4114A8, "qh_furthestnext: made f%d next facet (dist %.2g)\n", maxfacet->id, maxdist);
     }
 }
 
 // =============================================================================
 // 0x140572bf0 QHull_MemSize
 // =============================================================================
-extern s32 g_qh_mem_setup;       // 0x14d411690
 extern s32 g_qh_mem_align;       // 0x14d411694
 extern s32 g_qh_mem_num_sizes;   // 0x14d411688
 extern s32 g_qh_mem_max_sizes;   // 0x14d41168c
-extern s32* g_qh_mem_size_table; // 0x14d4116a0
 extern "C" void __cdecl QHull_PrintError(const char* fmt, ...); // 0x14058a1c0
 extern "C" __declspec(noreturn) void __cdecl QHull_ErrExit(s32 code, void* a, void* b); // 0x140588280
 
 // @decomp va=0x140572bf0 symbol=QHull_MemSize status=cleaned name=QHull_MemSize subsys=physics
 extern "C" DECOMP_NOINLINE void QHull_MemSize(s32 size)
 {
-    if (g_qh_mem_setup)
+    if (qhmem_LASTsize_14D411690)
     {
         QHull_PrintError("qhull error (qh_memsize): called after qhmem_setup\n");
         QHull_ErrExit(5, nullptr, nullptr);
@@ -372,12 +369,12 @@ extern "C" DECOMP_NOINLINE void QHull_MemSize(s32 size)
     while (i)
     {
         --i;
-        if (g_qh_mem_size_table[i] == size)
+        if (qhmem_sizetable_14D4116A0[i] == size)
             return;
     }
     if (g_qh_mem_num_sizes < g_qh_mem_max_sizes)
     {
-        g_qh_mem_size_table[g_qh_mem_num_sizes++] = size;
+        qhmem_sizetable_14D4116A0[g_qh_mem_num_sizes++] = size;
         return;
     }
     QHull_PrintError("qhull warning (memsize): free list table has room for only %d sizes\n", g_qh_mem_max_sizes);

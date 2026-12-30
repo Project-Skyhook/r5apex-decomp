@@ -252,8 +252,8 @@ using namespace AgW5aLtcg;
 
 extern "C"
 {
-    extern TreeType32    g_TreeA_1422d3b38;
-    extern TreeType32    g_TreeB_1422c8cf8;
+    extern TreeType32    g_TreeA_1422D3B30;
+    extern TreeType32    g_TreeB_1422C8CF0;
     extern SizeTableMgr* g_SizeTableMgr_14d4e6d50;
 }
 
@@ -263,12 +263,12 @@ static DECOMP_NOINLINE Node32* TreeBLinks_1407121A0(TreeType32*, s32 index);
 static FORCEINLINE void RotateLeft_TreeA(s32 elem)
 {
     s32 right = TreeALinks_140711E40(nullptr, elem)->m_Right;
-    g_TreeA_1422d3b38.m_pElements[elem].m_Right = TreeALinks_140711E40(nullptr, right)->m_Left;
+    g_TreeA_1422D3B30.m_pElements[elem].m_Right = TreeALinks_140711E40(nullptr, right)->m_Left;
     if (TreeALinks_140711E40(nullptr, right)->m_Left != -1)
     {
         s32 child = TreeALinks_140711E40(nullptr, right)->m_Left;
         reinterpret_cast<Node32*>(child * sizeof(Node32) +
-            reinterpret_cast<u64>(static_cast<volatile TreeType32&>(g_TreeA_1422d3b38).m_pElements))->m_Parent = elem;
+            reinterpret_cast<u64>(static_cast<volatile TreeType32&>(g_TreeA_1422D3B30).m_pElements))->m_Parent = elem;
     }
 
     s64 promoted;
@@ -276,26 +276,26 @@ static FORCEINLINE void RotateLeft_TreeA(s32 elem)
     {
         s32 oldParent = TreeALinks_140711E40(nullptr, elem)->m_Parent;
         reinterpret_cast<Node32*>(right * sizeof(Node32) +
-            reinterpret_cast<u64>(static_cast<volatile TreeType32&>(g_TreeA_1422d3b38).m_pElements))->m_Parent = oldParent;
+            reinterpret_cast<u64>(static_cast<volatile TreeType32&>(g_TreeA_1422D3B30).m_pElements))->m_Parent = oldParent;
         promoted = right;
     }
     else
         promoted = -1;
 
-    if (elem != g_TreeA_1422d3b38.m_Root)
+    if (elem != g_TreeA_1422D3B30.m_Root)
     {
         if (TreeALinks_140711E40(nullptr, TreeALinks_140711E40(nullptr, elem)->m_Parent)->m_Left == elem)
-            g_TreeA_1422d3b38.m_pElements[TreeALinks_140711E40(nullptr, elem)->m_Parent].m_Left = right;
+            g_TreeA_1422D3B30.m_pElements[TreeALinks_140711E40(nullptr, elem)->m_Parent].m_Left = right;
         else
-            g_TreeA_1422d3b38.m_pElements[TreeALinks_140711E40(nullptr, elem)->m_Parent].m_Right = right;
+            g_TreeA_1422D3B30.m_pElements[TreeALinks_140711E40(nullptr, elem)->m_Parent].m_Right = right;
     }
     else
-        g_TreeA_1422d3b38.m_Root = right;
+        g_TreeA_1422D3B30.m_Root = right;
 
-    static_cast<volatile TreeType32&>(g_TreeA_1422d3b38).m_pElements[promoted].m_Left = elem;
+    static_cast<volatile TreeType32&>(g_TreeA_1422D3B30).m_pElements[promoted].m_Left = elem;
     if (elem != -1)
     {
-        Node32* base = static_cast<volatile TreeType32&>(g_TreeA_1422d3b38).m_pElements;
+        Node32* base = static_cast<volatile TreeType32&>(g_TreeA_1422D3B30).m_pElements;
         *reinterpret_cast<s32*>(elem * sizeof(Node32) + reinterpret_cast<u64>(base) + 8) = right;
     }
 }
@@ -303,18 +303,18 @@ static FORCEINLINE void RotateLeft_TreeA(s32 elem)
 static DECOMP_NOINLINE Node32* TreeALinks_140711E40(TreeType32*, s32 index)
 {
     static InvalidLinks32 nil;
-    return (index == -1) ? reinterpret_cast<Node32*>(&nil) : &g_TreeA_1422d3b38.m_pElements[index];
+    return (index == -1) ? reinterpret_cast<Node32*>(&nil) : &g_TreeA_1422D3B30.m_pElements[index];
 }
 
 static FORCEINLINE void RotateLeft_TreeB(s32 elem)
 {
     s32 right = TreeBLinks_1407121A0(nullptr, elem)->m_Right;
-    g_TreeB_1422c8cf8.m_pElements[elem].m_Right = TreeBLinks_1407121A0(nullptr, right)->m_Left;
+    g_TreeB_1422C8CF0.m_pElements[elem].m_Right = TreeBLinks_1407121A0(nullptr, right)->m_Left;
     if (TreeBLinks_1407121A0(nullptr, right)->m_Left != -1)
     {
         s32 child = TreeBLinks_1407121A0(nullptr, right)->m_Left;
         reinterpret_cast<Node32*>(child * sizeof(Node32) +
-            reinterpret_cast<u64>(static_cast<volatile TreeType32&>(g_TreeB_1422c8cf8).m_pElements))->m_Parent = elem;
+            reinterpret_cast<u64>(static_cast<volatile TreeType32&>(g_TreeB_1422C8CF0).m_pElements))->m_Parent = elem;
     }
 
     s64 promoted;
@@ -322,26 +322,26 @@ static FORCEINLINE void RotateLeft_TreeB(s32 elem)
     {
         s32 oldParent = TreeBLinks_1407121A0(nullptr, elem)->m_Parent;
         reinterpret_cast<Node32*>(right * sizeof(Node32) +
-            reinterpret_cast<u64>(static_cast<volatile TreeType32&>(g_TreeB_1422c8cf8).m_pElements))->m_Parent = oldParent;
+            reinterpret_cast<u64>(static_cast<volatile TreeType32&>(g_TreeB_1422C8CF0).m_pElements))->m_Parent = oldParent;
         promoted = right;
     }
     else
         promoted = -1;
 
-    if (elem != g_TreeB_1422c8cf8.m_Root)
+    if (elem != g_TreeB_1422C8CF0.m_Root)
     {
         if (TreeBLinks_1407121A0(nullptr, TreeBLinks_1407121A0(nullptr, elem)->m_Parent)->m_Left == elem)
-            g_TreeB_1422c8cf8.m_pElements[TreeBLinks_1407121A0(nullptr, elem)->m_Parent].m_Left = right;
+            g_TreeB_1422C8CF0.m_pElements[TreeBLinks_1407121A0(nullptr, elem)->m_Parent].m_Left = right;
         else
-            g_TreeB_1422c8cf8.m_pElements[TreeBLinks_1407121A0(nullptr, elem)->m_Parent].m_Right = right;
+            g_TreeB_1422C8CF0.m_pElements[TreeBLinks_1407121A0(nullptr, elem)->m_Parent].m_Right = right;
     }
     else
-        g_TreeB_1422c8cf8.m_Root = right;
+        g_TreeB_1422C8CF0.m_Root = right;
 
-    static_cast<volatile TreeType32&>(g_TreeB_1422c8cf8).m_pElements[promoted].m_Left = elem;
+    static_cast<volatile TreeType32&>(g_TreeB_1422C8CF0).m_pElements[promoted].m_Left = elem;
     if (elem != -1)
     {
-        Node32* base = static_cast<volatile TreeType32&>(g_TreeB_1422c8cf8).m_pElements;
+        Node32* base = static_cast<volatile TreeType32&>(g_TreeB_1422C8CF0).m_pElements;
         *reinterpret_cast<s32*>(elem * sizeof(Node32) + reinterpret_cast<u64>(base) + 8) = right;
     }
 }
@@ -349,7 +349,7 @@ static FORCEINLINE void RotateLeft_TreeB(s32 elem)
 static DECOMP_NOINLINE Node32* TreeBLinks_1407121A0(TreeType32*, s32 index)
 {
     static InvalidLinks32 nil;
-    return (index == -1) ? reinterpret_cast<Node32*>(&nil) : &g_TreeB_1422c8cf8.m_pElements[index];
+    return (index == -1) ? reinterpret_cast<Node32*>(&nil) : &g_TreeB_1422C8CF0.m_pElements[index];
 }
 
 // @decomp va=0x140714780 symbol=RotateLeft_140714780 status=cleaned name=sub_140714780 subsys=client_entities

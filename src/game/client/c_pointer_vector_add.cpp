@@ -1,5 +1,6 @@
 #include "tier1/utlmemory.h"
-#include <intrin.h>
+#include "tier0/pointer_bits.h"
+#include "game/client/entity_root_parent.h"
 #include <cstring>
 
 namespace
@@ -46,4 +47,53 @@ extern "C" DECOMP_NOINLINE void AddPointerSlot_1408FE730(PointerVector* self)
     {
         ++self->m_Size;
     }
+}
+
+namespace
+{
+struct GroupSource
+{
+    byte base[0x130c];
+    s32 type;
+    byte pad1310[0x2508 - 0x1310];
+    u32* handles;
+    byte pad2510[0x58];
+    s64 count;
+};
+struct EntityGroup
+{
+    void* methods;
+    byte pad08[0x20];
+    PointerVector members;
+    byte padD0[0x18];
+    s32 type;
+    s32 state;
+    void* context;
+};
+extern "C" void InitGroup_1408AE380(EntityGroup*, GroupSource*);
+extern "C" void* g_GroupMethods_141457378[];
+extern "C" byte g_GroupContext_1647B5080[];
+}
+
+// @decomp va=0x1408ae590 symbol=BuildEntityGroup_1408AE590 status=cleaned name=BuildEntityGroup subsys=client_entities
+extern "C" DECOMP_NOINLINE EntityGroup* BuildEntityGroup_1408AE590(EntityGroup* self, GroupSource* src)
+{
+    InitGroup_1408AE380(self, src);
+    self->methods = g_GroupMethods_141457378;
+    self->type = PointerOps::ThroughCarry(src)->type;
+    for (s32 i = 0; s64(i) < src->count; ++i)
+    {
+        void* ent = ResolveClientHandle<false>(src->handles[i]);
+        if (ent)
+        {
+            s64 size = self->members.m_Size;
+            u64 bits = _mm_cvtsi128_si64(_mm_cvtsi64_si128(static_cast<u64>(size)));
+            s64 index = static_cast<s64>(bits);
+            AddPointerSlot_1408FE730(&self->members);
+            self->members.m_pMemory[index] = ent;
+        }
+    }
+    self->state = 0;
+    self->context = g_GroupContext_1647B5080;
+    return self;
 }

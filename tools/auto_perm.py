@@ -99,9 +99,12 @@ _CPP_NONCODE = re.compile(
     re.DOTALL,
 )
 _INTRIN_INCLUDE = re.compile(r'(?m)^[ \t]*#[ \t]*include[ \t]*(?:<intrin\.h>|"intrin\.h")[ \t\r]*$')
+_POINTER_BITS_INCLUDE = re.compile(
+    r'(?m)^[ \t]*#[ \t]*include[ \t]*(?:<tier0/pointer_bits\.h>|"tier0/pointer_bits\.h")[ \t\r]*$')
 
 
-def _materialize_code(src: str, *, keep_annotations: bool = False, keep_intrin: bool = False) -> str:
+def _materialize_code(src: str, *, keep_annotations: bool = False, keep_intrin: bool = False,
+                      keep_pointer_bits: bool = False) -> str:
     """Mask non-code and conditional preprocessor regions without moving offsets."""
     def blank(text):
         return re.sub(r"[^\n]", " ", text)
@@ -110,6 +113,8 @@ def _materialize_code(src: str, *, keep_annotations: bool = False, keep_intrin: 
         if keep_annotations and re.fullmatch(r"// @decomp [^\n]*", match[0]):
             return match[0]
         if keep_intrin and match[0] == '"intrin.h"':
+            return match[0]
+        if keep_pointer_bits and match[0] == '"tier0/pointer_bits.h"':
             return match[0]
         return blank(match[0])
 
@@ -121,8 +126,10 @@ def _materialize_code(src: str, *, keep_annotations: bool = False, keep_intrin: 
         directive = re.match(r"\s*#\s*(\w+)", line) if not continued else None
         if directive and directive[1] in ("if", "ifdef", "ifndef"):
             depth += 1
-        intrin = keep_intrin and directive and _INTRIN_INCLUDE.fullmatch(line.rstrip("\n"))
-        preserve = not (continued or depth) and (not directive or intrin)
+        keep_include = directive and (
+            (keep_intrin and _INTRIN_INCLUDE.fullmatch(line.rstrip("\n"))) or
+            (keep_pointer_bits and _POINTER_BITS_INCLUDE.fullmatch(line.rstrip("\n"))))
+        preserve = not (continued or depth) and (not directive or keep_include)
         lines.append(line if preserve else blank(line))
         if directive and directive[1] == "endif":
             depth = max(depth - 1, 0)
@@ -220,8 +227,9 @@ class _MaterializeArg(NamedTuple):
     narrow: bool
 
 
-def _materialize_arg_candidates(src, target_va, option) -> tuple[int, str, list[_MaterializeArg]]:
-    code = _materialize_code(src, keep_annotations=True, keep_intrin=True)
+def _select_argument_definition(src, target_va, option, *, keep_pointer_bits=False):
+    code = _materialize_code(src, keep_annotations=True, keep_intrin=True,
+                             keep_pointer_bits=keep_pointer_bits)
     annotations = []
     for line in re.finditer(r"(?m)^[ \t]*// @decomp [^\n]*", code):
         entries = vm.parse_source_directives(line[0])[3]
@@ -244,13 +252,13 @@ def _materialize_arg_candidates(src, target_va, option) -> tuple[int, str, list[
         code[annotation_end:],
     )
     if not signature or len(signature["head"].split()) < 2:
-        return 0, "", []
+        return None
     if re.search(r"\b(?:constexpr|consteval|volatile)\b", signature["head"]):
-        return 0, "", []
+        return None
     body_start = annotation_end + signature.end()
     signature_source = src[annotation_end:body_start]
     if re.search(r"(?m)^[ \t]*#|/\*|//|\\\r?\n", signature_source):
-        return 0, "", []
+        return None
 
     depth = 1
     for brace in re.finditer(r"[{}]", code[body_start:]):
@@ -258,10 +266,18 @@ def _materialize_arg_candidates(src, target_va, option) -> tuple[int, str, list[
         if depth == 0:
             break
     if depth:
-        return 0, "", []
+        return None
     body_end = body_start + brace.start()
     if re.search(r"(?m)^[ \t]*#", src[body_start:body_end]):
+        return None
+    return code, annotation_end, signature, body_start, body_end
+
+
+def _materialize_arg_candidates(src, target_va, option) -> tuple[int, str, list[_MaterializeArg]]:
+    selected = _select_argument_definition(src, target_va, option)
+    if selected is None:
         return 0, "", []
+    code, annotation_end, signature, body_start, _ = selected
 
     params_start = annotation_end + signature.start("params")
     candidates = []
@@ -448,6 +464,165 @@ def materialize_late_args(src: str, target_va: str | None = None,
     return results
 
 
+_LOCAL_POINTER = re.compile(
+    r"(?m)^[ \t]*(?P<declared>(?:const[ \t]+)?[A-Za-z_]\w*(?:::[A-Za-z_]\w*)*"
+    r"(?:[ \t]+const)?[ \t]*\*(?:[ \t]*(?:const|volatile)\b)?)"
+    r"[ \t]*(?P<name>[A-Za-z_]\w*)[ \t]*(?==(?!=)|;)"
+)
+_RECEIVER_TOKEN = re.compile(r"[A-Za-z_]\w*|->|::|&&|>>|==|!=|<=|>=|\S")
+_NON_CALL_PAREN = {"if", "for", "while", "switch", "return", "throw", "case"}
+_EXPRESSION_PREFIX = _NON_CALL_PAREN | {"delete", "co_return", "co_yield"}
+_SUBSCRIPT_PREFIX = _EXPRESSION_PREFIX | {"(", "=", ";", "{"}
+_RESTRICTED_POINTER = re.compile(r"\b(?:volatile|restrict|__restrict|__restrict__)\b")
+_BUILTIN_CAST = re.compile(r"\b(?:reinterpret_cast|static_cast|const_cast|dynamic_cast)"
+                           r"\s*<[^;(){}<>]+>\s*$")
+
+
+def _mask_receiver_types(body):
+    """Skip plain local type definitions while retaining all source offsets."""
+    chunks = []
+    names = set()
+    cursor = 0
+    for start in re.finditer(r"\b(?:class|struct|union|enum)\b[^;{}]*\{", body):
+        if start.start() < cursor:
+            continue
+        tail = re.match(r"[^{}]*\}[ \t]*(?:(\w+)[ \t]*)?;", body[start.end():])
+        if tail is None:
+            return None
+        end = start.end() + tail.end() - 1
+        chunks.extend((body[cursor:start.start()], re.sub(r"[^\n]", " ", body[start.start():end])))
+        names.update(re.findall(r"[A-Za-z_]\w*", start[0]))
+        if tail[1]:
+            names.add(tail[1])
+        cursor = end
+    chunks.append(body[cursor:])
+    return "".join(chunks), names
+
+
+def _pointer_receiver_sites(body, params, macros):
+    """Recognize plain pointer bindings and unambiguous uses in a C++ subset."""
+    declarations = {match.start("name"): match for match in _LOCAL_POINTER.finditer(body)}
+    names = set(params) | {match["name"] for match in declarations.values()}
+    bindings = dict.fromkeys(params)
+    ambiguous = set(macros)
+    hits = {}
+    tokens = list(_RECEIVER_TOKEN.finditer(body))
+    delimiters = []
+    closed_parentheses = {}
+    scopes = []
+    blocked = 0
+    assignment = False
+    for i, token in enumerate(tokens):
+        word = token[0]
+        prev = tokens[i-1][0] if i else ""
+        prev2 = tokens[i-2][0] if i >= 2 else ""
+        nxt = tokens[i+1][0] if i+1 < len(tokens) else ""
+        nxt2 = tokens[i+2][0] if i+2 < len(tokens) else ""
+        if word in names:
+            offset = token.start()
+            declaration = declarations.get(offset)
+            before = body[:declaration.start()].rstrip() if declaration else ""
+            if (declaration and not delimiters and (not before or before.endswith((";", "{", "}"))) and
+                    not _RESTRICTED_POINTER.search(declaration["declared"])):
+                if word in bindings:
+                    ambiguous.add(word)
+                else:
+                    bindings[word] = scopes[-1] if scopes else None
+            elif prev not in (".", "->", "::"):
+                # A shadowing or unsupported declarator can invalidate any use of this name.
+                pointer_declarator = prev in ("*", "&", "&&", ">", ">>") and (
+                    nxt != "->" and not (nxt == "[" and (assignment or prev2 in _SUBSCRIPT_PREFIX)))
+                type_expression = closed_parentheses.get(i-1) in ("decltype", "typeof", "__typeof__")
+                typed_name = re.fullmatch(r"[A-Za-z_]\w*", prev) and prev not in _EXPRESSION_PREFIX
+                unbraced_control = (closed_parentheses.get(i-3) in _NON_CALL_PAREN or
+                                    (i >= 3 and tokens[i-3][0] == "else"))
+                parenthesized_name = (prev == "(" and re.fullmatch(r"[A-Za-z_]\w*", prev2)
+                                      and prev2 not in _NON_CALL_PAREN and not unbraced_control
+                                      and nxt == ")" and nxt2 in ("=", "[", ";"))
+                if (declaration or pointer_declarator or type_expression or typed_name or parenthesized_name or
+                        prev == "]" or (prev == "," and not delimiters)):
+                    ambiguous.add(word)
+                elif (word in bindings and (bindings[word] is None or bindings[word] in scopes)
+                      and not blocked and nxt in ("->", "[")):
+                    hits.setdefault(word, []).append((offset, token.end()))
+        if word in ("(", "["):
+            # An arbitrary invocation can be a macro that stringifies or pastes its arguments.
+            builtin_cast = prev == ">" and _BUILTIN_CAST.search(body[:token.start()]) is not None
+            cast_receiver = prev == ")" and closed_parentheses.get(i-1) == "cast"
+            is_blocked = word == "[" or (
+                prev not in _NON_CALL_PAREN and not (builtin_cast or cast_receiver) and
+                (re.fullmatch(r"[A-Za-z_]\w*", prev) is not None or prev in (")", "]", ">", ">>")))
+            introducer = "cast" if builtin_cast else prev if word == "(" else ""
+            delimiters.append((is_blocked, introducer))
+            blocked += is_blocked
+        elif word in (")", "]"):
+            if not delimiters:
+                return []
+            was_blocked, introducer = delimiters.pop()
+            blocked -= was_blocked
+            if word == ")" and introducer:
+                closed_parentheses[i] = introducer
+        elif word == "{":
+            scopes.append(i)
+            assignment = False
+        elif word == "}":
+            if not scopes:
+                return []
+            scopes.pop()
+            assignment = False
+        elif word in ("=", ";"):
+            assignment = word == "="
+    if delimiters or scopes:
+        return []
+    return [(name, offsets) for name, offsets in hits.items()
+            if name not in ambiguous and not name.isupper()]
+
+
+def pointer_receivers(src: str, target_va: str | None = None,
+                      max_variants: int = 24) -> list[tuple[str, str]]:
+    """Try one carry or SIMD transfer at a plain pointer receiver use."""
+    selected = _select_argument_definition(src, target_va, "--pointer-receivers", keep_pointer_bits=True)
+    if selected is None or max_variants <= 0:
+        return []
+    code, annotation_end, signature, body_start, body_end = selected
+    params = set()
+    for part in signature["params"].split(","):
+        pointer = _ARG_POINTER.fullmatch(part.strip())
+        if pointer and not _RESTRICTED_POINTER.search(pointer["type"]):
+            params.add(pointer["name"])
+    body = code[body_start:body_end]
+    if re.search(r"\]\s*(?:<[^;{}]+>)?\s*(?:\([^;{}]*\))?\s*(?:mutable\s*)?(?:noexcept\s*)?(?:->[^;{}]+)?\{|"
+                 r"\bauto\s*(?:(?:&&|&)\s*)?\[|\\\r?\n|<%|%>|%:", body):
+        return []
+    masked = _mask_receiver_types(body)
+    if masked is None:
+        return []
+    body, local_types = masked
+    macros = set(re.findall(r"(?m)^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)", src))
+    if {"PointerOps", "ThroughCarry", "ThroughSimd"}.intersection(macros):
+        return []
+    hits = _pointer_receiver_sites(body, params, macros | local_types)
+    include = '#include "tier0/pointer_bits.h"\n'
+    for match in _POINTER_BITS_INCLUDE.finditer(code, 0, annotation_end):
+        prefix = code[:match.start()]
+        if prefix.count("{") == prefix.count("}"):
+            include = ""
+            break
+    results = []
+    for name, offsets in sorted(hits, key=lambda item: -len(item[1])):
+        for start, end in offsets:
+            start += body_start
+            end += body_start
+            line = src.count("\n", 0, start) + 1
+            column = start - src.rfind("\n", 0, start)
+            for mode, method in (("carry", "ThroughCarry"), ("simd", "ThroughSimd")):
+                if len(results) >= min(max_variants, 24):
+                    return results
+                tag = f"pointer_receivers_{mode}_{name}_{line}_{column}"
+                results.append((tag, include + src[:start] + f"PointerOps::{method}({name})" + src[end:]))
+    return results
+
+
 def store_orders(src: str, span: str) -> list[tuple[str, str]]:
     """Try orders of 2-6 adjacent stores the caller has checked for independence."""
     lines = src.splitlines(keepends=True)
@@ -595,6 +770,8 @@ def main() -> None:
                       help="Test up to 24 carry and SIMD combinations for pairs of annotated function arguments")
     mode.add_argument("--materialize-late-args", action="store_true",
                       help="Test carry and SIMD transfers near later uses of annotated function arguments")
+    mode.add_argument("--pointer-receivers", action="store_true",
+                      help="Test carry and SIMD transfers at annotated pointer receiver uses")
     mode.add_argument("--order-lines", metavar="FIRST-LAST",
                       help="Only reorder 2-6 adjacent stores you have checked for independence")
     ap.add_argument("--jobs", "-j", type=int, default=8, help="Parallel compile workers (default 8)")
@@ -607,6 +784,8 @@ def main() -> None:
         generator = materialize_pairs
     elif args.materialize_late_args:
         generator = materialize_late_args
+    elif args.pointer_receivers:
+        generator = pointer_receivers
     materializing = args.materialize or args.materialize_simd or generator is not None
 
     src_path = Path(args.file).resolve()

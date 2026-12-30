@@ -3,6 +3,7 @@
 // @decomp-remove-flags /GT
 #include "tier1/utl_tree_storage.h"
 #include <intrin.h>
+#include <cstring>
 
 namespace EngineTree
 {
@@ -343,3 +344,57 @@ extern "C" DECOMP_NOINLINE s32 RBTree20_Insert(void* unused, const void* keySrc,
     return idx;
 }
 } // namespace EngineTree
+
+namespace MapMatching
+{
+namespace
+{
+using EngineTree::g_Tree_14173CB90;
+extern "C" const char* Search_14047C870(const char*, const char*);
+
+static FORCEINLINE const EngineTree::Item& MapEntry(int i)
+{
+    const auto& node = g_Tree_14173CB90.m_pElements[i];
+    return *reinterpret_cast<const EngineTree::Item*>(node.m_pad);
+}
+
+static FORCEINLINE bool Valid(int i)
+{
+    return unsigned(i) < unsigned(g_Tree_14173CB90.m_nAllocationCount) &&
+           i <= g_Tree_14173CB90.m_LastAlloc.index &&
+           EngineTree::Detail::TreeLinks_14026E7C0(nullptr, i)->m_Left != i;
+}
+}
+
+extern "C" void RefreshMaps_14023DA90();
+
+// @decomp va=0x14023dea0 symbol=CountMatchingMaps status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE int CountMatchingMaps(const char* filter, bool twice, volatile int* maxLength)
+{
+    RefreshMaps_14023DA90();
+    *maxLength = 0;
+    size_t len = 0;
+    if (filter && *filter)
+        len = strlen(filter);
+    int found = 0;
+    for (int pass = twice; pass >= 0; --pass)
+    {
+        for (int i = 0; i < g_Tree_14173CB90.m_NumElements; ++i)
+        {
+            const char* path = Valid(i) ? MapEntry(i).key : "Invalid!!!";
+            int state = Valid(i) ? int(MapEntry(i).value) : 0;
+            if (len && !Search_14047C870(path + 5, filter))
+                continue;
+            if (!state)
+                continue;
+            int current = _mm_cvtsi128_si32(_mm_cvtsi32_si128(*maxLength));
+            const int next = static_cast<int>(strlen(path + 5)) + 1;
+            if (current <= next)
+                current = int(strlen(path + 5)) + 1;
+            *maxLength = current;
+            ++found;
+        }
+    }
+    return found;
+}
+}

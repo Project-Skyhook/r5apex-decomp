@@ -1,5 +1,6 @@
 // Material system and render context field accessors and constant shader stubs
 #include "tier0/platform.h"
+#include <intrin.h>
 
 namespace
 {
@@ -519,4 +520,37 @@ extern "C" DECOMP_NOINLINE u32 Water_Read_140425ea0(void*)
 extern "C" DECOMP_NOINLINE const char* WriteZ_GetName_140426fc0(void*)
 {
     return "WriteZ";
+}
+
+namespace
+{
+struct RenderReference
+{
+    void* methods;
+    long references;
+};
+
+struct RenderSetting
+{
+    byte pad00[0x68];
+    float value;
+};
+
+extern "C" RenderSetting* g_RenderSetting_141F034F8;
+extern "C" u32 g_Dirty_141989D64;
+extern "C" float g_RenderValue_141989EAC;
+}
+
+// @decomp va=0x140401910 symbol=ReleaseRenderReference_140401910 status=cleaned name=ReleaseRenderReference subsys=rendering
+extern "C" DECOMP_NOINLINE RenderReference* ReleaseRenderReference_140401910(RenderReference* self)
+{
+    return _InterlockedDecrement(&self->references) == 0 ? self : nullptr;
+}
+
+// @decomp va=0x140410950 symbol=UpdateRenderValue_140410950 status=cleaned name=UpdateRenderValue subsys=rendering
+extern "C" DECOMP_NOINLINE void UpdateRenderValue_140410950()
+{
+    float value = g_RenderSetting_141F034F8->value;
+    g_Dirty_141989D64 |= 4;
+    g_RenderValue_141989EAC = value;
 }

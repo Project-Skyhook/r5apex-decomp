@@ -69,3 +69,22 @@ extern "C" DECOMP_NOINLINE bool Panel_HasHighBit(const PanelFlags* self)
 {
     return self->highBit;
 }
+
+namespace
+{
+struct SchemeGroups
+{
+    byte pad00[0x68];
+    void* groups;
+    void* children;
+};
+extern "C" void* FindKey_1404744E0(void*, const char*, bool);
+}
+
+// @decomp va=0x140527810 symbol=CScheme_GetButtonChildGroup status=cleaned name=CScheme::GetButtonChildGroup subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void* CScheme_GetButtonChildGroup(SchemeGroups* self, const char* name)
+{
+    if (!self->groups)
+        return nullptr;
+    return FindKey_1404744E0(self->children, name, false);
+}

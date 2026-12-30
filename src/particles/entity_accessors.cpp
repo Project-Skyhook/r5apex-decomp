@@ -125,4 +125,27 @@ extern "C" DECOMP_NOINLINE float GetEntityValueB18_140BCBB20(const Entity* self)
 {
     return self->valueB18;
 }
+
+extern "C" u64 g_CivilTeams_14236CEC8[2];
+extern "C" u64 g_RabidTeams_14236CED8[2];
+
+// @decomp va=0x140bb68c0 symbol=IsTeamCivil_140BB68C0 status=cleaned name=IsTeamCivil subsys=particles
+extern "C" DECOMP_NOINLINE bool IsTeamCivil_140BB68C0(int team)
+{
+    if (team < 0)
+        return false;
+    if (team >= 128)
+        return false;
+    return (g_CivilTeams_14236CEC8[static_cast<u64>(static_cast<u32>(team)) >> 6] >> (team & 63)) & 1;
+}
+
+// @decomp va=0x140bb68f0 symbol=IsTeamRabid_140BB68F0 status=cleaned name=IsTeamRabid subsys=particles
+extern "C" DECOMP_NOINLINE bool IsTeamRabid_140BB68F0(int team)
+{
+    if (team < 0)
+        return false;
+    if (team >= 128)
+        return false;
+    return (g_RabidTeams_14236CED8[static_cast<u64>(static_cast<u32>(team)) >> 6] >> (team & 63)) & 1;
+}
 } // namespace EntityAccessors

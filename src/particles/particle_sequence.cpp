@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 #include <intrin.h>
-namespace ServerParticleActivity
+namespace ParticleActivity
 {
 struct Allocator;
 struct Methods
@@ -72,6 +72,7 @@ struct StudioHdr
 static_assert(sizeof(StudioHdr) == 0x890, "StudioHdr size");
 
 extern "C" ModelInfo* g_ModelInfo_14D4EC360;
+extern "C" ModelInfo* g_ModelInfo_14D413E20;
 extern "C" Cache* g_Cache_14D40B328;
 extern "C" void InitStudioHdr_14033D8B0(StudioHdr*, int, void*, Cache*);
 extern "C" int LookupSequence_14033DBC0(StudioHdr*, const char*);
@@ -95,6 +96,35 @@ extern "C" DECOMP_NOINLINE int ParticleSequenceNumber_140BC0FF0(void*, void* mod
     studio.index = 0xffff;
     studio.mapping = nullptr;
     InitStudioHdr_14033D8B0(&studio, 1, header, g_Cache_14D40B328);
+    int result = LookupSequence_14033DBC0(&studio, name);
+    ReleaseMapping_14033F180(studio.id, studio.key);
+    studio.key = 0;
+    if (studio.cache)
+        studio.cache->methods->release(studio.cache, &studio);
+    studio.count = 0;
+    studio.storage.Purge();
+    studio.storage.Purge();
+    return result;
+}
+
+// @decomp va=0x140841670 symbol=ParticleSequenceNumber_140841670 status=cleaned name=C_ParticleSystemQuery::LookupSequence subsys=client_entities
+extern "C" DECOMP_NOINLINE int ParticleSequenceNumber_140841670(void*, void* model, const char* name)
+{
+    void* header = g_ModelInfo_14D413E20->methods->getStudioModel(g_ModelInfo_14D413E20, model);
+    if (!header)
+        return -1;
+    alignas(16) StudioHdr studio;
+    studio.storage.memory = nullptr;
+    _mm_store_si128(reinterpret_cast<__m128i*>(&studio.storage.capacity), _mm_setzero_si128());
+    studio.count = 0;
+    studio.initial = 0;
+    studio.data = &studio.initial;
+    studio.cache = nullptr;
+    studio.model = nullptr;
+    studio.info = 0;
+    studio.index = 0xffff;
+    studio.mapping = nullptr;
+    InitStudioHdr_14033D8B0(&studio, 0, header, g_Cache_14D40B328);
     int result = LookupSequence_14033DBC0(&studio, name);
     ReleaseMapping_14033F180(studio.id, studio.key);
     studio.key = 0;

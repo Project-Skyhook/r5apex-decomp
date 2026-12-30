@@ -63,3 +63,25 @@ extern "C" DECOMP_NOINLINE ClientEntity* FindAndDisableChildCollision_1407719C0(
     }
     return child;
 }
+
+extern "C" ClientEntity* GetClientEntity_140693900();
+
+// @decomp va=0x140771930 symbol=DisableClientCollision_140771930 status=cleaned name=DisableClientCollision subsys=client_entities
+extern "C" DECOMP_NOINLINE ClientEntity* DisableClientCollision_140771930()
+{
+    ClientEntity* child = GetClientEntity_140693900();
+    if (!child)
+        return nullptr;
+    Collision* net = &child->collision;
+    SetCollisionFlags(net, net->flags | 0x4000);
+    u8 oldCnt = net->disableCount;
+    net->disableCount = oldCnt + 1;
+    if (!oldCnt && net->spatialNode)
+        DisableCollision_1407F15D0(net, 0);
+    if (net->spatialNode)
+    {
+        RemoveSpatialNode_1402EE9D0(g_CollisionList_14C01BAA0, net->spatialNode);
+        net->spatialNode = 0;
+    }
+    return child;
+}

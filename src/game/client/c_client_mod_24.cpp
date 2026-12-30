@@ -273,9 +273,10 @@ extern "C" void PushObject_141059A60(VM*, Variant*);
 extern "C" void ReleaseObject_140B34440(void*, Value*);
 extern "C" void FreeValue_14117FCF0(Value*, u64);
 
-static FORCEINLINE int PushResult(VM* vm, const Variant* result)
+static FORCEINLINE int PushResult(VM* vm, __m128 value)
 {
-    alignas(16) Variant arg = *result;
+    alignas(16) Variant arg;
+    _mm_store_ps(reinterpret_cast<float*>(&arg), value);
     PushObject_141059A60(vm, &arg);
     if (arg.type == 0x23)
     {
@@ -294,6 +295,11 @@ static FORCEINLINE int PushResult(VM* vm, const Variant* result)
         return 1;
     HandleError_141055B50(shared->errorHandler, vm);
     return -1;
+}
+
+static FORCEINLINE int PushResult(VM* vm, const Variant* result)
+{
+    return PushResult(vm, _mm_loadu_ps(reinterpret_cast<const float*>(result)));
 }
 }
 
@@ -314,6 +320,21 @@ extern "C" DECOMP_NOINLINE int ScriptReadSetting_1408F5D20(VM* vm)
 {
     Variant result;
     return PushResult(vm, ReadSetting_1408B3990(&result, vm->args[1].Text(), vm->args[2].Text()));
+}
+
+extern "C" void Weapon_GetKeyField_1408B3D10(Variant*, const char*, const char*, const char*);
+
+static FORCEINLINE __m128 ReadField(VM* vm)
+{
+    Variant result;
+    Weapon_GetKeyField_1408B3D10(&result, vm->args[1].Text(), nullptr, vm->args[2].Text());
+    return _mm_loadu_ps(reinterpret_cast<const float*>(&result));
+}
+
+// @decomp va=0x1408f5be0 symbol=ScriptReadWeaponField_1408F5BE0 status=cleaned subsys=client_entities
+extern "C" DECOMP_NOINLINE int ScriptReadWeaponField_1408F5BE0(VM* vm)
+{
+    return PushResult(vm, ReadField(vm));
 }
 } // namespace src_m4
 

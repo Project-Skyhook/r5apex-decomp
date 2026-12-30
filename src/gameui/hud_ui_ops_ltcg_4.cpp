@@ -536,6 +536,27 @@ extern "C" s32 SQ_HudElement_140987790(SQVM* vm) { return SQ_HudStringAdapter<Hu
 // @decomp va=0x1409b8fc0 symbol=SQ_HudElement_140981270 status=cleaned name=SQ_HudElement_140981270 subsys=hud_and_rui
 extern "C" s32 SQ_HudElement_140981270(SQVM* vm) { return SQ_HudStringAdapter<HudElement_140981270>(vm); }
 
+struct HudImagePanel
+{
+    byte reserved[0x118];
+    byte first;
+    byte second;
+};
+
+extern "C" void SetPanelImage_1404C95F0(HudImagePanel*, const char*, byte, byte);
+
+static __forceinline void SetHudImage(HudScriptElem* elem, const char* image)
+{
+    auto* panel = static_cast<HudImagePanel*>(elem->m_pPanel);
+    SetPanelImage_1404C95F0(panel, image, panel->second, panel->first);
+}
+
+// @decomp va=0x1409b92e0 symbol=SQ_SetPanelImage_1409B92E0 status=cleaned subsys=hud_and_rui
+extern "C" s32 SQ_SetPanelImage_1409B92E0(SQVM* vm)
+{
+    return SQ_HudStringAdapter<SetHudImage>(vm);
+}
+
 template <s32 Mode>
 static __forceinline s32 SQ_HudTargetAnimAdapter(SQVM* vm)
 {

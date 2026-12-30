@@ -182,12 +182,17 @@ def main() -> None:
     flt = args.filter.lower() if args.filter else None
 
     work_items = []
+    draft_versions = {}
     for cpp in cpp_files:
         try:
             rel_wip = str(cpp.relative_to(wip_dir)).replace("\\", "/")
         except ValueError:
             rel_wip = cpp.name
-        extra_flags, remove_flags, use_ltcg, directives = vm.parse_directives(cpp)
+        try:
+            before = cpp.stat()
+            extra_flags, remove_flags, use_ltcg, directives = vm.parse_directives(cpp)
+        except FileNotFoundError:
+            continue
         if not directives:
             continue
         if not args.include_promoted and all(
@@ -202,6 +207,7 @@ def main() -> None:
         h = (hashlib.sha256(os.fsencode(cpp)).hexdigest()[:16] if cache_key
              else hashlib.md5(rel_wip.encode("utf-8")).hexdigest()[:8])
         obj_path = dash_obj_root / f"{h}_{cpp.stem}.obj"
+        draft_versions[cpp] = before
         work_items.append((cpp, rel_wip, obj_path, unit_flags, use_ltcg, directives))
 
     def _compile_task(item):
@@ -240,6 +246,15 @@ def main() -> None:
         for cpp, rel_wip, obj_path, directives, ok, out, use_ltcg, dll_path, map_path in ex.map(
             _compile_task, work_items
         ):
+            # Concurrent searches replace or remove temporary drafts during a scan.
+            # Only report results for the version whose directives we parsed.
+            try:
+                current = cpp.stat()
+            except FileNotFoundError:
+                continue
+            before = draft_versions[cpp]
+            if (current.st_mtime_ns, current.st_size) != (before.st_mtime_ns, before.st_size):
+                continue
             if not ok:
                 compile_failed += 1
                 continue
@@ -308,7 +323,7 @@ def main() -> None:
                     "diff_bytes": cmp_res["mismatch_count"],
                     "recoverable_bytes": 0 if in_src else cmp_res["target_size"],
                     "diag": f"const-diff({const_count})" if const_count else "",
-                    "updated": int(cpp.stat().st_mtime),
+                    "updated": int(current.st_mtime),
                     "offsets": [m[0] for m in cmp_res["first_mismatches"][:6]],
                 }
 

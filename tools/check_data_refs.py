@@ -24,6 +24,11 @@ def main():
         symbols[name].add(va)
     for name, va in RUNTIME_TARGETS.items():
         symbols[name].add(va)
+    pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
+    for library in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []):
+        for item in library.imports:
+            if item.name:
+                symbols["__imp_" + item.name.decode("ascii")].add(item.address)
     checked = 0
     failures = []
     for path in args.files:
@@ -45,9 +50,12 @@ def main():
                 off = reloc["offset"]
                 kind = reloc["type"]
                 dest = symbols.get(name, set())
+                # Specializations of the local script binding helper share one entry point.
+                if not dest and name.startswith("??$CastType@") and "@ScriptBinding@@YA" in name:
+                    dest = symbols.get("SQUserData_CastType", set())
                 if not dest:
-                    # MSVC decorates a global C++ function as ?name@@Y<signature>.
-                    function = re.fullmatch(r"\?(\w+)@@Y.+", name)
+                    # Include namespace scopes on free functions with an address suffix.
+                    function = re.fullmatch(r"\?(\w+)@(?:\w+@)*@Y.+", name)
                     identifier = function[1] if function else name
                     suffix = re.search(r"_(?:0x)?(1[0-9a-fA-F]{8})$", identifier)
                     if suffix:

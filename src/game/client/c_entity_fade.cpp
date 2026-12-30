@@ -88,3 +88,33 @@ extern "C" DECOMP_NOINLINE void UpdateFadingEntity_1407ED980(FadeState* self)
     byte* owner = reinterpret_cast<byte*>(self) - 0x20;
     (*reinterpret_cast<Think**>(owner))[0x3a0 / 8](owner, now + 1.0f);
 }
+
+// @decomp va=0x14063c8a0 symbol=UpdateClientFadeTime_14063C8A0 status=cleaned name=UpdateClientFadeTime subsys=client_entities
+extern "C" DECOMP_NOINLINE void UpdateClientFadeTime_14063C8A0(FadeState* self)
+{
+    if (self->mode != 4)
+    {
+        const u16 slotIndex = self->index;
+        self->mode = 4;
+        g_RenderList_16434FF20.slots[slotIndex].flags = 4;
+    }
+
+    Globals* globals = g_Globals_14171F448;
+    if (self->transition != 6)
+    {
+        float time = globals->time;
+        self->transition = 6;
+        UpdateRenderSlot_1405C5430(&g_RenderList_16434FF20.slots[self->index], 6, time, 0.0f);
+    }
+
+    const RenderSlot& slot = g_RenderList_16434FF20.slots[self->index];
+    float now = globals->time;
+    if (now > slot.start + slot.duration)
+    {
+        Release(reinterpret_cast<byte*>(self));
+        return;
+    }
+    using Think = void (*)(void*, float);
+    byte* owner = reinterpret_cast<byte*>(self) - 0x20;
+    (*reinterpret_cast<Think**>(owner))[0x3a0 / 8](owner, now + 1.0f);
+}

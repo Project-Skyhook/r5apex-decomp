@@ -199,3 +199,15 @@ extern "C" DECOMP_NOINLINE u32 ObjectCaps_140B59390(Entity* self)
 {
     return ObjectCaps<true>(self) | 0x100u;
 }
+
+// @decomp va=0x140e81800 symbol=AI_TestHull_ObjectCaps_140E81800 status=cleaned name=CAI_TestHull::vfunc_32 subsys=server_and_world
+extern "C" DECOMP_NOINLINE u32 AI_TestHull_ObjectCaps_140E81800(Entity* self)
+{
+    return (ObjectCaps<true>(self) & ~0x80000280u) | 0x200u;
+}
+
+// @decomp va=0x140b38c20 symbol=ObjectCaps_140B38C20 status=cleaned name=ObjectCaps_B38C20 subsys=server_and_world
+extern "C" DECOMP_NOINLINE u32 ObjectCaps_140B38C20(Entity* self)
+{
+    return ObjectCaps<true>(self) & ~0x80u;
+}

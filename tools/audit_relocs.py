@@ -281,6 +281,15 @@ def build_live_symbol_table(src_dir: Path) -> tuple[dict[str, int], dict[int, li
     return unambiguous, va_to_syms, sym_to_vas
 
 
+def audit_object_path(cpp: Path, src_dir: Path, objects: Path) -> Path:
+    """Return the object compiled by the strict audit for this source path."""
+    cpp = cpp.resolve()
+    if cpp.is_relative_to(src_dir):
+        return (objects / cpp.relative_to(src_dir)).with_suffix(".obj")
+    key = hashlib.md5(str(cpp).encode("utf-8")).hexdigest()[:8]
+    return objects / "_audit" / f"{key}_{cpp.stem}.obj"
+
+
 def main() -> None:
     t0 = time.time()
     parser = argparse.ArgumentParser(
@@ -346,14 +355,8 @@ def main() -> None:
             if args.units:
                 incomplete.append(f"{cpp}: no function annotations")
             continue
-        try:
-            rel_obj = cpp.relative_to(src_dir).with_suffix(".obj")
-            in_src = True
-        except ValueError:
-            h = hashlib.md5(str(cpp).encode("utf-8")).hexdigest()[:8]
-            rel_obj = Path("_audit") / f"{h}_{cpp.stem}.obj"
-            in_src = False
-        obj_path = build_dir / "obj" / rel_obj
+        in_src = cpp.is_relative_to(src_dir)
+        obj_path = audit_object_path(cpp, src_dir, build_dir / "obj")
         dll_path = obj_path.with_suffix(".ltcg.dll")
         map_path = obj_path.with_suffix(".ltcg.map")
         artifact = dll_path if use_ltcg else obj_path

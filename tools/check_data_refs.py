@@ -9,8 +9,9 @@ from pathlib import Path
 import pefile
 import registration_arrays
 import script_cleanup
+import static_guards
 import verify_match as vm
-from audit_relocs import RUNTIME_TARGETS
+from audit_relocs import RUNTIME_TARGETS, audit_object_path
 
 
 # Global allocator references used by the platform and inlined container cleanup.
@@ -172,9 +173,12 @@ def main():
     checked = 0
     cleanup = script_cleanup.BindingAudit(pe) if args.require_script_cleanup else None
     arrays = {}
+    guards = {}
     if not (args.imports_only or args.local_labels_only):
         arrays = registration_arrays.load_arrays(vm.ROOT / "config/registration_arrays.tsv", pe)
+        guards = static_guards.load_guards(vm.ROOT / "config/static_guards.tsv", pe)
     validated_arrays = set()
+    validated_guards = set()
     failures = []
     units = 0
     for path in sorted(src.rglob("*.cpp")) if scan else args.files:
@@ -184,7 +188,9 @@ def main():
         if not directives or (ltcg and not args.imports_only):
             ap.error(f"{path} needs annotations and --imports-only for LTCG")
         units += 1
-        obj = (objects / path.resolve().relative_to(src)).with_suffix(".obj")
+        obj = audit_object_path(path, src, objects)
+        if not obj.is_file():
+            ap.error(f"Missing object for {path}. Run audit_relocs.py --compile --strict first")
         if obj.stat().st_mtime_ns < path.stat().st_mtime_ns:
             ap.error(f"Recompile {path} before auditing")
         if ltcg:
@@ -203,6 +209,8 @@ def main():
             if requested and va not in requested:
                 continue
             seen.add(va)
+            if directive["symbol"] not in data:
+                ap.error(f"Missing {directive['symbol']} in {obj}. Recompile {path} before auditing")
             body = data[directive["symbol"]]
             target = pe.get_data(va - base, len(body["bytes"]))
             local_targets = {}
@@ -211,6 +219,12 @@ def main():
             if va in arrays:
                 local_targets.update(arrays[va].validate(va, target, directive["symbol"], body))
                 validated_arrays.add(va)
+            if va in guards:
+                targets = static_guards.guard_targets(va, body, target, guards[va])
+                if targets.keys() & local_targets.keys():
+                    raise ValueError(f"Duplicate guard ownership at {va:#x}")
+                local_targets.update(targets)
+                validated_guards.add(va)
             unresolved_bases = {}
             for reloc in body["relocs"]:
                 name = reloc["target"]
@@ -284,6 +298,11 @@ def main():
         raise ValueError(f"Missing registration initializers: {sorted(arrays.keys() - validated_arrays)}")
     if validated_arrays:
         print(f"Validated storage for {len(validated_arrays)} registration arrays")
+    if args.all_coff and guards.keys() - validated_guards:
+        raise ValueError(f"Missing guard owners: {sorted(guards.keys() - validated_guards)}")
+    if validated_guards:
+        count = len({addr for owner in validated_guards for addr in guards[owner]})
+        print(f"Validated {count} distinct initialization guards in {len(validated_guards)} functions")
     if args.conflict_report:
         conflicts.sort(key=lambda row: -sum(map(len, row["bases"].values())))
         args.conflict_report.write_text(json.dumps(conflicts, indent=2) + "\n", encoding="utf-8")

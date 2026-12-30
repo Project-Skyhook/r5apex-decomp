@@ -13,7 +13,9 @@ struct Globals
 template<int State, int Window>
 struct ChargeWeapon
 {
-    byte pad0[State];
+    byte pad0[0x7fc];
+    bool predicted;
+    byte padPredicted[State - 0x7fd];
     int state;
     byte pad1[0x304];
     float startTime, previousTime, charge;
@@ -147,4 +149,26 @@ extern "C" DECOMP_NOINLINE float Weapon_GetChargeFraction_Client_140A50850(Clien
     if (frac <= 0.f)
         return 0.f;
     return frac;
+}
+
+extern "C" void DevWarning_8ddb70(const char*, ...);
+
+// @decomp va=0x140a50b00 size=173 status=cleaned subsys=weapons_and_combat symbol=Weapon_SetChargeFraction_Client_140A50B00
+extern "C" DECOMP_NOINLINE void Weapon_SetChargeFraction_Client_140A50B00(ClientWeapon* self, float fraction)
+{
+    float win = self->window;
+    if (win == 0.0f)
+    {
+        DevWarning_8ddb70("Weapon does not have a charge fire mode");
+        return;
+    }
+    if (!self->predicted)
+    {
+        DevWarning_8ddb70("Cannot be called on nonpredicted weapons from client script");
+        return;
+    }
+    if (IsCharging(self) && win > 0.0f)
+        self->startTime = globals_14171F448->curtime - win * fraction;
+    else
+        self->charge = fraction;
 }

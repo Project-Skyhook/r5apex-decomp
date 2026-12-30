@@ -267,6 +267,16 @@ extern "C" DECOMP_NOINLINE void DrawTransformedBrush_14022EDC0(
     if (context)
         context->methods->Release(context);
 }
+// @decomp va=0x14096bfc0 symbol=SetHudCameraTransform_14096BFC0 status=cleaned name=SetHudCameraTransform subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void SetHudCameraTransform_14096BFC0(u8* self, float x, float y, float z, float pitch, float yaw, float roll)
+{
+    Vector angles{pitch, yaw, roll};
+    auto* matrix = reinterpret_cast<Matrix*>(self + 0x1388);
+    AngleMatrix_14042CFC0(&angles, matrix);
+    matrix->rows[0][3] = x;
+    matrix->rows[1][3] = y;
+    matrix->rows[2][3] = z;
+}
 } // namespace src_u0
 
 // --- Merged from ec2_draw_sky.cpp ---

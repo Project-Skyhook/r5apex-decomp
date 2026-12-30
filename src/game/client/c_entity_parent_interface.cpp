@@ -109,3 +109,31 @@ extern "C" DECOMP_NOINLINE void QueryAttachedTransform_14089BA60(u8* self, void*
             *reinterpret_cast<int*>(self + 0xa1c), out, angles);
     }
 }
+
+// @decomp va=0x1407d18f0 symbol=CheckSecondSlot_1407D18F0 status=cleaned name=CheckSecondSlot subsys=animation
+extern "C" DECOMP_NOINLINE bool CheckSecondSlot_1407D18F0(void* self)
+{
+    using GetSlots = u32* (*)(void*);
+    u32* slots = (*reinterpret_cast<GetSlots**>(self))[0x850 / 8](self);
+    if (!ResolveClientHandle(slots[0x44 / 4]))
+        return false;
+    u8* entity = ResolveClientHandle<true>(slots[0x48 / 4]);
+    if (!entity)
+        return false;
+    u32 value = *reinterpret_cast<const u32*>(entity + 0x27e0);
+    return value - 1 > 4;
+}
+
+// @decomp va=0x1407bedf0 symbol=IsClientLinkedOwner_1407BEDF0 status=cleaned name=IsClientLinkedOwner subsys=client_entities
+extern "C" DECOMP_NOINLINE bool IsClientLinkedOwner_1407BEDF0(u8* self)
+{
+    u32 handle = *reinterpret_cast<u32*>(self + 0xa00);
+    if (!ResolveClientHandle(handle))
+        return false;
+    const auto& slot = g_entList_141f33f58[static_cast<u16>(handle)];
+    u8* link = slot.serial == (handle >> 16) ? slot.ent : nullptr;
+    u8* entity = ResolveClientHandle<true>(*reinterpret_cast<u32*>(link + 0x1788));
+    if (entity && entity == self)
+        return true;
+    return false;
+}

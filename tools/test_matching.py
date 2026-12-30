@@ -14,7 +14,7 @@ from unittest.mock import patch
 import check_data_refs
 import verify_match as vm
 from auto_perm import store_orders
-from audit_relocs import _literal_bytes, named_function_address
+from audit_relocs import _literal_bytes, audit_object_path, named_function_address
 from check_data_refs import (conflicting_base, expected_address, local_label_target,
                              reference_address, thread_epoch_offset)
 from extract_functions import confirmed_import_jumps, confirmed_operand_sites, join_epilogue_returns
@@ -25,12 +25,47 @@ from find_shared_blocks import coverage, shape
 from phase2_checkpoint import check_new_references
 from phase2_metrics import hint_usage
 from registration_arrays import RegistrationArray, load_arrays
+from static_guards import RUNTIME_TARGETS, guard_targets, load_guards
 from script_cleanup import BindingAudit, REGISTRATIONS, relocate_cleanup
 from ida_hint import validate_target
 from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_guard_calls(self):
+        va = 0x140001000
+        guard = 0x169000000
+        name = "?$TSS0@?1??Example@@9@4HA"
+        code = bytearray()
+        obj = bytearray()
+        relocs = []
+
+        def emit(prefix, symbol=name, suffix=b""):
+            target = guard if symbol == name else RUNTIME_TARGETS[symbol]
+            off = len(code) + len(prefix)
+            relocs.append(dict(offset=off, target=symbol, size=4, type=4 + len(suffix), const_bytes=None))
+            obj.extend(prefix + bytes(4) + suffix)
+            code.extend(prefix + struct.pack("<i", target - va - off - 4 - len(suffix)) + suffix)
+
+        emit(b"\x39\x05")
+        emit(b"\x48\x8d\x0d")
+        emit(b"\xe8", "_Init_thread_header")
+        emit(b"\x83\x3d", suffix=b"\xff")
+        emit(b"\x48\x8d\x0d")
+        emit(b"\x89\x10\xe8", "_Init_thread_footer")
+        body = dict(bytes=obj, relocs=relocs)
+        self.assertEqual(guard_targets(va, body, code, [guard]), {name: guard})
+        for index, change in [(14, 1), (24, 1), (33, 0xc1), (35, 1)]:
+            damaged = bytearray(code)
+            damaged[index] ^= change
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                guard_targets(va, body, damaged, [guard])
+        with self.assertRaises(ValueError):
+            guard_targets(va, body, code, [guard, guard + 4])
+        obj[2] = 4
+        with self.assertRaises(ValueError):
+            guard_targets(va, body, code, [guard])
+
     def test_registration_storage_layout(self):
         section = SimpleNamespace(Name=b".data\0\0\0", VirtualAddress=0x2000,
                                   SizeOfRawData=0x100, Misc_VirtualSize=0x800,
@@ -38,6 +73,12 @@ class MatchingTools(unittest.TestCase):
         pe = SimpleNamespace(sections=[section], OPTIONAL_HEADER=SimpleNamespace(ImageBase=0x1000))
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "tables.tsv"
+            path.write_text("0x1200 0x3100 0x3104\n", encoding="ascii")
+            self.assertEqual(load_guards(path, pe)[0x1200], [0x3100, 0x3104])
+            for bad in ("0x3100 0x3100", "0x3101", "0x3000", "0x3800"):
+                path.write_text("0x1200 " + bad, encoding="ascii")
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    load_guards(path, pe)
             valid = "0x1200 0x3100 128 3\n"
             path.write_text(valid, encoding="ascii")
             self.assertEqual(load_arrays(path, pe)[0x1200].end, 0x3280)
@@ -251,6 +292,25 @@ class MatchingTools(unittest.TestCase):
         cmd = [sys.executable, str(vm.ROOT / "tools" / script), *args, str(self.path)]
         return subprocess.run(cmd, cwd=vm.ROOT, capture_output=True, text=True)
 
+    def test_private_reference_check(self):
+        src = vm.ROOT / "src"
+        objects = vm.ROOT / "build" / "obj"
+        source = src / "networksystem/pending_job.cpp"
+        self.assertEqual(audit_object_path(source, src, objects), objects / "networksystem/pending_job.obj")
+        obj = audit_object_path(self.path, src, objects)
+        other = self.path.parent / "second" / self.path.name
+        self.assertNotEqual(obj, audit_object_path(other, src, objects))
+        self.addCleanup(obj.unlink, missing_ok=True)
+        self.path.write_bytes(source.read_bytes())
+        missing = self.tool("check_data_refs.py")
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertIn("Missing object", missing.stderr)
+        audit = self.tool("audit_relocs.py", "--compile", "--strict")
+        self.assertEqual(audit.returncode, 0, audit.stderr + audit.stdout)
+        checked = self.tool("check_data_refs.py")
+        self.assertEqual(checked.returncode, 0, checked.stderr + checked.stdout)
+        self.assertIn("0 mismatched, 0 unresolved", checked.stdout)
+
     def test_clone_bound_counts_repeated_instructions(self):
         bits = {}
         for left, right in [("aaab", "abbb"), ("abb", "bba"), ("a", "bbb"), ("", "abc")]:
@@ -390,6 +450,7 @@ class MatchingTools(unittest.TestCase):
         root = self.path.parent
         (root / "config").mkdir()
         (root / "config/registration_arrays.tsv").touch()
+        (root / "config/static_guards.tsv").touch()
         source = root / "src" / "sample.cpp"
         source.parent.mkdir()
         source.touch()

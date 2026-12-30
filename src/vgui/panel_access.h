@@ -41,7 +41,8 @@ struct Panel
         void* pad490[41];
         void (*Notify)(Panel*);
         void (*OnChild)(Panel*);
-        void* pad5E8[52];
+        void (*NotifyFocus)(Panel*, Panel*);
+        void* pad5F0[51];
         bool (*IsHorizontal)(Panel*);
         void* pad790[7];
         void (*SetButtonOffset)(Panel*, int);

@@ -962,14 +962,77 @@ extern u8 g_LogRing2[];                       // 0x15fa87840
 extern u8 g_LogRing3[];                       // 0x15fa89ed8
 
 extern "C" {
-    void* EngineString_Alloc(size_t bytes);                                  // 0x1401e1650
-    void  EngineString_Free(void* ptr, size_t bytes);                        // 0x14117fcf0
-    __declspec(noreturn) void EngineString_ThrowLengthError();               // 0x1401e1700
-    __declspec(noreturn) void EngineString_InvalidParameter();               // 0x1411babf4
+    void* AllocateAlignedBytes_1401E1650(size_t bytes);                                  // 0x1401e1650
+    void  operator_delete_sized(void* ptr, size_t bytes);                        // 0x14117fcf0
+    __declspec(noreturn) void ThrowStringTooLong();               // 0x1401e1700
+    __declspec(noreturn) void EngineString_InvalidParameter_1411BABF4();               // 0x1411babf4
 
     void CM_ClearCollision();                                                // 0x140270210
     void EngineBuf_Grow(EngineBufSub* sub);                                  // 0x1401f33a0
     void Engine_LogAppend(void* ring, const char* msg, s32 zero, s32 neg1);  // 0x14046edf0
+}
+
+// @decomp va=0x1401e1300 symbol=EngineString_Assign status=cleaned name=sub_1401e1300 subsys=engine_core
+extern "C" DECOMP_NOINLINE EngineString* EngineString_Assign(EngineString* self, const char* ptr, size_t count)
+{
+    size_t oldRes = self->res;
+    if (count <= oldRes)
+    {
+        char* dst = self->buf;
+        if (oldRes >= 16)
+            dst = self->ptr;
+        self->size = count;
+        memmove(dst, ptr, count);
+        dst[count] = 0;
+        return self;
+    }
+
+    static const size_t maxSize = 0x7fffffffffffffffULL;
+    if (count > maxSize)
+        ThrowStringTooLong();
+
+    size_t newSize = count;
+    size_t masked = newSize | 15;
+    size_t newCap;
+    if (masked > maxSize)
+    {
+        newCap = maxSize;
+    }
+    else
+    {
+        size_t half = oldRes >> 1;
+        if (oldRes > maxSize - half)
+            newCap = maxSize;
+        else
+        {
+            size_t grown = oldRes + half;
+            newCap = (masked < grown) ? grown : masked;
+        }
+    }
+
+    char* newPtr = (char*)AllocateAlignedBytes_1401E1650(newCap + 1);
+    self->size = newSize;
+    self->res = newCap;
+    memmove(newPtr, ptr, count);
+    newPtr[count] = 0;
+    if (oldRes >= 16)
+    {
+        char* oldPtr = self->ptr;
+        size_t bytes = oldRes + 1;
+        if (bytes >= 0x1000)
+        {
+            const uintptr_t userPtr = (uintptr_t)oldPtr;
+            const uintptr_t containerPtr = ((uintptr_t*)userPtr)[-1];
+            bytes += 0x27;
+            const uintptr_t backShift = userPtr - containerPtr;
+            if (backShift < sizeof(void*) || backShift > 0x27)
+                EngineString_InvalidParameter_1411BABF4();
+            oldPtr = (char*)containerPtr;
+        }
+        operator_delete_sized(oldPtr, bytes);
+    }
+    self->ptr = newPtr;
+    return self;
 }
 
 // @decomp va=0x1401e1410 symbol=EngineString_Append status=cleaned name=sub_1401e1410 subsys=engine_core
@@ -990,7 +1053,7 @@ extern "C" DECOMP_NOINLINE EngineString* EngineString_Append(EngineString* self,
 
     static const size_t maxSize = 0x7fffffffffffffffULL;
     if (maxSize - oldSize < count)
-        EngineString_ThrowLengthError();
+        ThrowStringTooLong();
 
     size_t newSize = oldSize + count;
     size_t masked = newSize | 15;
@@ -1011,7 +1074,7 @@ extern "C" DECOMP_NOINLINE EngineString* EngineString_Append(EngineString* self,
         }
     }
 
-    char* newPtr = (char*)EngineString_Alloc(newCap + 1);
+    char* newPtr = (char*)AllocateAlignedBytes_1401E1650(newCap + 1);
     self->size = newSize;
     self->res = newCap;
     if (oldRes >= 16)
@@ -1028,10 +1091,10 @@ extern "C" DECOMP_NOINLINE EngineString* EngineString_Append(EngineString* self,
             bytes += 0x27;
             const uintptr_t backShift = userPtr - containerPtr;
             if (backShift < sizeof(void*) || backShift > 0x27)
-                EngineString_InvalidParameter();
+                EngineString_InvalidParameter_1411BABF4();
             oldPtr = (char*)containerPtr;
         }
-        EngineString_Free(oldPtr, bytes);
+        operator_delete_sized(oldPtr, bytes);
         self->ptr = newPtr;
     }
     else

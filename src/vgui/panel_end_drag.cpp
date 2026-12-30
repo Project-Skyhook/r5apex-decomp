@@ -1,5 +1,5 @@
 // @decomp-ltcg
-#include "panel_access.h"
+#include "vgui/panel_access.h"
 
 using namespace PanelAccess;
 
@@ -11,7 +11,13 @@ struct CursorManager
 };
 struct Surface
 {
-    struct Methods { void* pad[69]; void (*SetCursor)(Surface*, void*); }* methods;
+    struct Methods
+    {
+        void* pad[69];
+        void (*SetCursor)(Surface*, void*);
+        void* pad230[33];
+        void (*PlaySound)(Surface*, const char*);
+    }* methods;
 };
 struct Input
 {
@@ -35,8 +41,7 @@ extern "C" bool g_Notify_14D4108BC;
 extern "C" void* g_Cursor_14D4108C0;
 }
 
-// @decomp va=0x1404c7150 symbol=Panel_EndDrag status=cleaned subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void Panel_EndDrag(Panel* self)
+static FORCEINLINE void EndDrag(Panel* self)
 {
     if (g_Dragging_14D410873)
     {
@@ -59,5 +64,25 @@ extern "C" DECOMP_NOINLINE void Panel_EndDrag(Panel* self)
     auto methods = manager->methods;
     auto focus = methods->Resolve(manager, input->methods->Focus(input), "ClientDLL");
     if (!focus || focus->methods->AcceptDrop(focus, self))
+        self->methods->Notify(self);
+}
+
+// @decomp va=0x1404c7150 symbol=Panel_EndDrag status=cleaned subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void Panel_EndDrag(Panel* self)
+{
+    EndDrag(self);
+}
+
+// @decomp va=0x14094f870 symbol=Hud_EndDrag_14094F870 status=cleaned name=Hud_EndDrag subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void Hud_EndDrag_14094F870(Panel* self)
+{
+    EndDrag(self);
+    g_Surface_14D40B3B0->methods->PlaySound(g_Surface_14D40B3B0, "UI_Menu_Focus");
+    if (self->methods->Parent(self))
+    {
+        Panel* parent = self->methods->Parent(self);
+        parent->methods->NotifyFocus(parent, self);
+    }
+    else
         self->methods->Notify(self);
 }

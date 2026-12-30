@@ -8,20 +8,16 @@ struct SoundEvent
     u32 next;
     u32 reserved;
     u64 hash;
-    u8 data[32];
+    u8 data[24];
+    float duration;
+    u8 tail[4];
 };
 extern "C" SoundEvent* Events_14D4E4AE8;
 extern "C" u32 Heads_14D4E0AE8[4096];
 extern "C" u64* g_SelectedEvent_1655B9658;
 
-static FORCEINLINE void SetName(const char* name)
+static FORCEINLINE SoundEvent* Find(const char* name)
 {
-    if (!*name)
-    {
-        g_SelectedEvent_1655B9658 = reinterpret_cast<u64*>(1);
-        return;
-    }
-
     u64 hash = 0xcbf29ce484222325ULL;
     for (u8 c = u8(*name); c; c = u8(*++name))
     {
@@ -36,12 +32,21 @@ static FORCEINLINE void SetName(const char* name)
     while (event->hash != hash)
     {
         if (!event->next)
-        {
-            g_SelectedEvent_1655B9658 = reinterpret_cast<u64*>(2);
-            return;
-        }
+            return nullptr;
         event = &Events_14D4E4AE8[event->next];
     }
-    g_SelectedEvent_1655B9658 = &event->hash;
+    return event;
+}
+
+static FORCEINLINE void SetName(const char* name)
+{
+    if (!*name)
+    {
+        g_SelectedEvent_1655B9658 = reinterpret_cast<u64*>(1);
+        return;
+    }
+
+    SoundEvent* event = Find(name);
+    g_SelectedEvent_1655B9658 = event ? &event->hash : reinterpret_cast<u64*>(2);
 }
 }

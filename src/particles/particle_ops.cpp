@@ -2441,13 +2441,34 @@ extern "C" DECOMP_NOINLINE void Ent_NotifyOwnerIfValid_140B447C0(EntBase* self)
     Ent_OnOwnerValid_140bf49e0(owner);
 }
 
-// @decomp va=0x140b562e9 symbol=Entity_ResetContextIndex status=cleaned name=sub_140b562e9 subsys=particles
-extern "C" DECOMP_NOINLINE void Entity_ResetContextIndex(u8* self, void* unused, u8* owner)
+namespace
 {
-    s16 idx = *reinterpret_cast<s16*>(self + 0x58);
-    if (idx != -1)
-        _InterlockedOr16(&g_pGlobals_14d4ec368->dirty->flags[idx], 0x200);
-    *reinterpret_cast<s32*>(owner + 0x17fc) = 0;
+struct ContextEntity
+{
+    byte pad[0x58];
+    s16 index;
+    byte gap[0x17fc - 0x5a];
+    s32 action;
+};
+
+extern "C" const char* g_ContextActions_14131AF90[];
+extern "C" void Warning_1408DDB70(const char*, ...);
+}
+
+// @decomp va=0x140b562c0 symbol=ClearFastball_140B562C0 status=cleaned name=ContextAction_ClearFastball subsys=particles
+extern "C" DECOMP_NOINLINE void ClearFastball_140B562C0(ContextEntity* self)
+{
+    int type = self->action;
+    if (type != 10)
+    {
+        Warning_1408DDB70("ContextAction_ClearFastball: Not currently in a fastball context action: %s\n",
+                             g_ContextActions_14131AF90[type], self);
+        return;
+    }
+    s16 index = self->index;
+    if (index != -1)
+        _InterlockedOr16(&g_pGlobals_14d4ec368->dirty->flags[index], 0x200);
+    self->action = 0;
 }
 } // namespace ag_u15
 

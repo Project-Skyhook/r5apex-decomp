@@ -29,7 +29,7 @@ def matched_prefixes(old, new, evidence):
     result = {}
     for line in evidence:
         fields = line.split()
-        if not fields or fields[0].startswith("#") or fields[5:] != ["command"]:
+        if not fields or fields[0].startswith("#") or fields[5:] not in (["command"], ["context_action"]):
             continue
         start, mid, end = (int(value, 16) - base for value in fields[2:5])
         if mid not in before or before[mid][3] not in (1, 2) or mid in after:
@@ -47,13 +47,19 @@ def matched_prefixes(old, new, evidence):
     return result
 
 
+def verified_extensions(old, new):
+    """Map full entry VAs to the previously verified suffixes in the same files."""
+    evidence = (vm.ROOT / "config/operand_sites.tsv").read_text(encoding="ascii").splitlines()
+    base = int(new["meta"]["image_base"], 16)
+    return {base + start: base + mid for start, mid in matched_prefixes(old, new, evidence).items()}
+
+
 def source_delta(baseline, old, new):
     """Separate new implementations from old source newly covered by the catalog."""
     base = int(new["meta"]["image_base"], 16)
     previous = {r[0]: r[1] for r in old["functions"] if r[3] in (1, 2)}
     current = {r[0]: r[1] for r in new["functions"] if r[3] in (1, 2)}
-    evidence = (vm.ROOT / "config/operand_sites.tsv").read_text(encoding="ascii").splitlines()
-    prefixes = matched_prefixes(old, new, evidence)
+    prefixes = {a - base: b - base for a, b in verified_extensions(old, new).items()}
     retained = current.copy()
     for start, mid in prefixes.items():
         retained[mid] = current[start] - (mid - start)

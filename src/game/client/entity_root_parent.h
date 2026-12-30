@@ -12,13 +12,15 @@ struct EntSlot
 };
 extern "C" EntSlot g_entList_141f33f58[];
 
+template<bool Barrier = true>
 static FORCEINLINE u8* ResolveClientHandle(u32 h)
 {
     if (h == 0xffffffffu)
         return nullptr;
     EntSlot* e = &g_entList_141f33f58[static_cast<u16>(h)];
     u8* parent = (e->serial == (h >> 16)) ? e->ent : nullptr;
-    _ReadWriteBarrier();
+    if (Barrier)
+        _ReadWriteBarrier();
     return parent;
 }
 

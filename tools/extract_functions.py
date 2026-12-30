@@ -342,7 +342,7 @@ def confirmed_operand_sites(pe, image_base, path):
         fields = line.split()
         source, site, start, interior, end = (int(v, 16) for v in fields[:5])
         if fields[5:] not in ([], ["fallthrough"], ["condition"], ["loop"], ["float_update"],
-                              ["command"], ["slot_scan"], ["either"]):
+                              ["command"], ["slot_scan"], ["either"], ["context_action"]):
             raise ValueError(f"Invalid operand evidence {line}")
         raw = pe.get_data(site - image_base, 5)
         if raw != b"\xe8" + struct.pack("<i", interior - site - 5):
@@ -350,6 +350,23 @@ def confirmed_operand_sites(pe, image_base, path):
         for first, pos, stop in ((source, site, site + 15), (start, interior, end)):
             data = pe.get_data(first - image_base, stop - first)
             ins = list(decoder.disasm_lite(data, first))
+            if pos == interior and fields[5:] == ["context_action"]:
+                # The success path uses the receiver saved in R8 before the
+                # conditional branch. The warning path ends in a tail call.
+                if (len(ins) == 19 and ins[0][2:] == ("movsxd", "rax, dword ptr [rcx + 0x17fc]")
+                        and ins[1][2:] == ("mov", "r8, rcx")
+                        and ins[2][2:] == ("cmp", "eax, 0xa")
+                        and ins[3][2:] == ("je", hex(pos))
+                        and ins[8][2] == "jmp" and ins[8][3].startswith("0x")
+                        and ins[8][0] + ins[8][1] == pos
+                        and ins[9] == (pos, 4, "movzx", "eax, word ptr [rcx + 0x58]")
+                        and ins[10][2:] == ("cmp", "ax, -1")
+                        and ins[11][2:] == ("je", hex(ins[17][0]))
+                        and ins[16][2:] == ("lock or", "word ptr [rcx + rdx*2 + 0x40], r9w")
+                        and ins[17][2:] == ("mov", "dword ptr [r8 + 0x17fc], 0")
+                        and ins[18][2] == "ret"):
+                    continue
+                raise ValueError(f"Expected context action branch at {pos:#x}")
             if pos == interior and fields[5:] == ["either"]:
                 # Two adjacent field tests share the same true return.
                 if (source == start and site == start + 2 and pos == start + 9

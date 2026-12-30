@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import verify_match as vm
-from phase2_metrics import source_delta
+from phase2_metrics import source_delta, verified_extensions
 
 OUT = Path("build/phase2")
 PROGRESS = "dashboard/data/progress.json"
@@ -46,14 +46,27 @@ def check_merges(head, merged, files, owners):
                 raise ValueError(f"Missing merge destination for {d['va']} from {path}")
 
 
-def check_modified_units(head, files, owners):
-    """Catch an overwritten unit before compiling the entire project."""
+def check_modified_units(head, files, owners, *, extensions=None):
+    """Require each old entry or its fully verified extension in the same unit."""
+    retained = {}
+    if extensions:
+        import pefile
+        from extract_functions import confirmed_operand_sites
+
+        image = pefile.PE(vm.load_config()["binary_path"], fast_load=True)
+        try:
+            confirmed_operand_sites(image, image.OPTIONAL_HEADER.ImageBase,
+                                    vm.ROOT / "config/operand_sites.tsv")
+        finally:
+            image.close()
+        retained = {mid: owners[start].as_posix() for start, mid in extensions.items()}
     modified = git("diff", "--name-only", "--no-renames", "--diff-filter=M",
                    head, "--", "src").splitlines()
     for path in sorted(set(modified).intersection(files)):
         previous = vm.parse_source_directives(git("show", f"{head}:{path}"))[3]
         for item in previous:
-            if int(item["va"], 16) not in owners:
+            va = int(item["va"], 16)
+            if va not in owners and retained.get(va) != path:
                 raise ValueError(f"Missing previous function {item['va']} from modified file {path}")
 
 
@@ -139,7 +152,6 @@ def main():
                 raise ValueError(f"Duplicate {va:#x} in {file} and {owners[va]}")
             owners[va] = file
     check_merges(head, removed, files, owners)
-    check_modified_units(head, files, owners)
     audit = OUT / "audit.json"
     run("audit_relocs", "--compile", "--strict", "--json", str(audit))
     run("verify_match", "--quiet")
@@ -153,6 +165,7 @@ def main():
         raise ValueError("Coverage of the full verification and relocation audit differs")
     after = json.loads(Path(PROGRESS).read_text())
     added, size, recovered, expanded = source_delta(head, before, after)
+    check_modified_units(head, files, owners, extensions=verified_extensions(before, after))
     sdk = sdk_delta(before, after, owners)
     check_new_references(added | expanded | sdk, owners)
     if sdk:

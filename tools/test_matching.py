@@ -351,6 +351,11 @@ class MatchingTools(unittest.TestCase):
 
     def test_dependent_leaf_operands(self):
         examples = [
+            ("context_action", 41,
+             "486381fc170000 4c8bc1 83f80a 741a 488bd0 488d0d10000000 488d0520000000 "
+             "488b14d0 e910000000 0fb74158 6683f8ff 741c 480fbfd0 41b900020000 "
+             "488b0530000000 488b4878 66f044094c5140 41c780fc17000000000000 c3",
+             (3, 9, 12, 14, 36, 44, 47, 50, 78, 82, 90)),
             ("command", 20, "83790400 488d1501000000 7e07 488b9110040000 8b01 83f8ff c3",
              (2, 12, 16, 21)),
             ("float_update", 11, "f30f1081f40f0000 4c8bc1 0f2ec1 7a02 7409 f3410f1188f40f0000 498bc8 e900000000",
@@ -1289,6 +1294,24 @@ extern "C" void Example(
         self.assertEqual([x["workers"] for x in report["unassigned"]], [["a", "b"], []])
         self.assertEqual(report["workers"]["b"]["verified_bytes"], 2)
         self.assertNotIn("a", report["workers"])
+
+    def test_context_action_credit(self):
+        meta = {"image_base": "0x140000000"}
+        src = "src/particles/particle_ops.cpp"
+        before = dict(meta=meta, functions=[[0xb562c0, 41, 10, 0],
+                                             [0xb562e9, 50, 10, 2, "", src]])
+        after = dict(meta=meta, functions=[[0xb562c0, 91, 10, 2, "", src]])
+        with patch("subprocess.check_output", return_value=b"// @decomp va=0x140b562e9"):
+            self.assertEqual(source_delta("HEAD", before, after),
+                             (set(), 41, 0, {"0x140b562c0"}))
+        with patch.object(workers, "git", side_effect=[json.dumps(d) for d in
+                                                      (before, after, before, after)]), \
+                patch.object(workers, "win_batches", return_value=[("main", 0x140b562c0, 1, 2, 3)]), \
+                patch.object(workers, "checkpoint_metadata", return_value={}):
+            report = workers.compare("base", "head")
+        self.assertEqual(report["totals"]["verified_functions"], 0)
+        self.assertEqual(report["totals"]["verified_bytes"], 41)
+        self.assertEqual(report["workers"]["main"]["verified_bytes"], 41)
 
     def test_rank_only_current_boundaries(self):
         functions = [dict(va="0x10A", size=125)]

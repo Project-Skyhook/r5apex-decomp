@@ -116,10 +116,17 @@ def batch_totals(reports):
 def compare(base, head):
     before, after = snapshot(base), snapshot(head)
     added = {address: after[address] for address in after.keys() - before.keys()}
+    extensions = {}
+    if before.keys() - after.keys():
+        from phase2_metrics import verified_extensions
+        extensions = verified_extensions(json.loads(git("show", f"{base}:{DASHBOARD}")),
+                                         json.loads(git("show", f"{head}:{DASHBOARD}")))
+        for start, mid in extensions.items():
+            added[start] = mid - start
     changed = [
         {"address": hex(address), "before": size, "after": after.get(address)}
         for address, size in sorted(before.items())
-        if after.get(address) != size
+        if after.get(address) != size and address not in extensions.values()
     ]
     claims = defaultdict(lambda: defaultdict(set))
     for worker, address, batch, attempts, seconds in win_batches(WORK.glob("*-wins.jsonl")):
@@ -138,7 +145,7 @@ def compare(base, head):
         stats = workers.setdefault(worker, {
             "verified_functions": 0, "verified_bytes": 0, "ambiguous_reports": [],
         })
-        stats["verified_functions"] += 1
+        stats["verified_functions"] += int(address not in extensions)
         stats["verified_bytes"] += size
         measurements = {(attempts, seconds) for _, attempts, seconds in batches}
         if len(measurements) != 1:
@@ -149,7 +156,7 @@ def compare(base, head):
 
     metrics = checkpoint_metadata(base, head)
     totals = {
-        "verified_functions": len(added),
+        "verified_functions": len(added) - len(extensions),
         "verified_bytes": sum(added.values()),
         "net_verified_bytes": sum(after.values()) - sum(before.values()),
         "checkpoint_elapsed_seconds": metrics.get("elapsed"),

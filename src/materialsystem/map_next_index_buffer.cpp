@@ -73,3 +73,32 @@ extern "C" DECOMP_NOINLINE void CMaterialSystem_MapNextIndexBuffer()
         g_MatCurView_1671FC8B8 = nullptr;
     }
 }
+
+namespace
+{
+struct DynamicBufferSlot
+{
+    void* buffer;
+    byte privateData[0x18];
+};
+extern "C" DynamicBufferSlot g_DynBufTable_167198980[];
+extern "C" void* CopyBytes_14119E100(void*, const void*, size_t);
+}
+
+// @decomp va=0x1403d35c0 symbol=RenderContext_UploadDynamicBuffer_1403D35C0 status=cleaned name=CMatRenderContext::vfunc_106 subsys=rendering
+extern "C" DECOMP_NOINLINE void RenderContext_UploadDynamicBuffer_1403D35C0(void*, u32 handle, const void* source, u32 size)
+{
+    auto* context = g_pD3D11Ctx_14d3f7f10;
+    const auto slotAddress = _mm_cvtsi64_si128(reinterpret_cast<s64>(&g_DynBufTable_167198980[handle & 0x7ffu]));
+    auto* entry = reinterpret_cast<DynamicBufferSlot*>(_mm_cvtsi128_si64(slotAddress));
+    auto* methods = *reinterpret_cast<DeviceContextMethods**>(context);
+    {
+        MappedResource mapped;
+        methods->Map(context, entry->buffer, 0, 4, 0, &mapped);
+        CopyBytes_14119E100(mapped.data, source, size);
+    }
+
+    context = g_pD3D11Ctx_14d3f7f10;
+    methods = *reinterpret_cast<DeviceContextMethods**>(context);
+    methods->Unmap(context, entry->buffer, 0);
+}

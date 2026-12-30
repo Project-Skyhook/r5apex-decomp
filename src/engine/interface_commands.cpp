@@ -1,5 +1,7 @@
 // @decomp-flags /d2SSAOptimizer-
 #include "tier0/platform.h"
+#include <intrin.h>
+#include <string.h>
 
 namespace
 {
@@ -12,6 +14,13 @@ struct CommandArgs
     const char* second;
     const char* third;
 };
+
+static FORCEINLINE const char* CommandArgument(const char* text)
+{
+    u64 address;
+    _addcarry_u64(0, reinterpret_cast<u64>(text), 0, &address);
+    return reinterpret_cast<const char*>(address);
+}
 
 struct Interface
 {
@@ -80,6 +89,19 @@ extern "C" DECOMP_NOINLINE void EngineVGui_Command43(const CommandArgs* args)
 extern "C" DECOMP_NOINLINE void EngineVGui_Command44()
 {
     g_EngineVGui_141741310.Invoke(44);
+}
+
+// @decomp va=0x14023ca50 size=100 symbol=EngineVGui_Command45 status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE void EngineVGui_Command45(const CommandArgs* args)
+{
+    if (args->count == 4)
+    {
+        const char* value = CommandArgument(args->third);
+        const char* match = "true";
+        const char* second = CommandArgument(args->second);
+        const char* first = CommandArgument(args->first);
+        g_EngineVGui_141741310.Invoke(45, first, second, strcmp(value, match) == 0);
+    }
 }
 
 // @decomp va=0x14023cac0 size=21 symbol=EngineVGui_Command46 status=cleaned

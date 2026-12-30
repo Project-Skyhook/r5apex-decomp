@@ -52,3 +52,22 @@ extern "C" DECOMP_NOINLINE int CompareRenderKeys_1403F7E90(const u16* a, const u
 {
     return g_pPerfBlock_14d3f7d30->entries[*b].key - g_pPerfBlock_14d3f7d30->entries[*a].key;
 }
+
+// @decomp va=0x1403f4310 symbol=EnableResources_1403F4310 status=cleaned name=EnableResources subsys=rendering
+extern "C" DECOMP_NOINLINE void EnableResources_1403F4310(const u16* ids, u32 count, bool reset)
+{
+    if (!count)
+        return;
+
+    auto* manager = g_ResourceManager_14C1DF458;
+    size_t remaining = count;
+    do
+    {
+        const u16 id = *ids;
+        auto& entry = manager->entries[id];
+        if (reset)
+            entry.counter = 0;
+        entry.resource->active = true;
+        ++ids;
+    } while (--remaining);
+}

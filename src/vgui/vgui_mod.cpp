@@ -695,7 +695,9 @@ struct Button
     void** methods;
     byte reserved[0x148];
     void* images[2];
-    byte reserved2[0x1d0];
+    byte reserved2[0x1c0];
+    u16 flags;
+    byte pad322[0x0e];
     int activationType;
     byte reserved3[0x3e];
     u16 sound;
@@ -703,6 +705,8 @@ struct Button
     bool activateOnPrimary;
     bool activateOnSecondary;
 };
+static_assert(offsetof(Button, flags) == 0x320, "button flags offset");
+static_assert(offsetof(Button, activateOnPrimary) == 0x378, "primary activation offset");
 static_assert(offsetof(Button, activationType) == 0x330, "activation type offset");
 static_assert(offsetof(Button, sound) == 0x372, "sound offset");
 
@@ -712,6 +716,8 @@ struct Input
     {
         void* slots[2];
         void (*Focus)(Input*, void*);
+        void* pad18[15];
+        bool (*IsMouseDown)(Input*, int);
     }* methods;
 };
 
@@ -740,6 +746,8 @@ extern "C" Input* g_Input_14D40B3B8;
 extern "C" SymbolRecord* g_ButtonSounds_1641E4FB8;
 extern "C" SymbolChunk** g_ButtonSoundChunks_1641E4FF0;
 extern "C" void ActivateButton_140497F40(Button*);
+extern "C" int ButtonCode_RemapJoystick(int);
+extern "C" void PanelKey_1404C72B0(Button*, int);
 extern "C" void ActivateSecondary_140497E40(Button*);
 }
 
@@ -794,6 +802,50 @@ extern "C" DECOMP_NOINLINE void Button_HandleActivation_140499B10(Button* button
     auto input = g_Input_14D40B3B8;
     const auto methods = input->methods;
     methods->Focus(input, Invoke<0, void*>(button));
+}
+
+// @decomp va=0x140499e40 symbol=Button_OnKeyCodePressed_140499E40 status=cleaned name=Button::OnKeyCodePressed subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void Button_OnKeyCodePressed_140499E40(Button* button, int code)
+{
+    const int mapped = ButtonCode_RemapJoystick(code);
+    if (button->activateOnPrimary && mapped == 0x75)
+    {
+        if (Invoke<63, bool>(button))
+        {
+            if (button->activationType != 2)
+                ActivateButton_140497F40(button);
+            return;
+        }
+    }
+    else if (mapped == 0x73)
+    {
+        if (Invoke<63, bool>(button))
+        {
+            Invoke<281, void>(button, true);
+            button->flags |= 0x20;
+            if (button->activationType != 2)
+                Invoke<295, void>(button);
+            return;
+        }
+    }
+
+    if (unsigned(code) - 0x40 <= 1 &&
+        !g_Input_14D40B3B8->methods->IsMouseDown(g_Input_14D40B3B8, 0x51) &&
+        !g_Input_14D40B3B8->methods->IsMouseDown(g_Input_14D40B3B8, 0x52))
+    {
+        Invoke<281, void>(button, true);
+        unsigned mouseCode;
+        _addcarry_u32(0, 0x6c, 0, &mouseCode);
+        button->flags |= 0x20;
+        _ReadBarrier();
+        Invoke<110, void>(button, int(mouseCode));
+        if (Invoke<294, bool>(button))
+            g_Input_14D40B3B8->methods->Focus(g_Input_14D40B3B8, nullptr);
+        return;
+    }
+
+    button->flags &= ~0x20;
+    PanelKey_1404C72B0(button, code);
 }
 } // namespace src_m5
 

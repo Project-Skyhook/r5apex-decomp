@@ -61,6 +61,16 @@ RUNTIME_TARGETS = {
 }
 
 
+def named_function_address(symbol: str) -> int | None:
+    """Read the address suffix on a C identifier or MSVC free function."""
+    suffix = re.search(r"_(?:0x)?(1[0-9a-fA-F]{8})$", symbol)
+    if not suffix and symbol.startswith("?"):
+        match = re.fullmatch(r"\?(\w+)@(?:(?:\w+|\?A0x[\da-fA-F]+)@)*@Y[^+]+", symbol)
+        if match:
+            suffix = re.search(r"_(?:0x)?(1[0-9a-fA-F]{8})$", match[1])
+    return int(suffix[1], 16) if suffix else None
+
+
 def incompatible_comparison(symbol: str, destination: int) -> bool:
     return symbol in {"_stricmp", "_strnicmp", "stricmp", "strnicmp"} and destination in (
         RUNTIME_TARGETS["strcmp"], RUNTIME_TARGETS["strncmp"])
@@ -437,9 +447,9 @@ def main() -> None:
                             if clean_sym not in all_sym_to_vas:
                                 defined_va = RUNTIME_TARGETS.get(clean_sym)
                             if clean_sym not in all_sym_to_vas and "_" in clean_sym:
-                                suffix = re.search(r"_(?:0x)?(1[0-9a-fA-F]{8})$", clean_sym)
-                                if suffix and int(suffix[1], 16) in func_by_va:
-                                    defined_va = int(suffix[1], 16)
+                                named_va = named_function_address(clean_sym)
+                                if named_va in func_by_va:
+                                    defined_va = named_va
                             disp = struct.unpack_from("<i", target_bytes, ro)[0]
                             pe_dst_va = (va + ro + 4 + disp) & 0xFFFFFFFFFFFFFFFF
                             wrong_case = incompatible_comparison(clean_sym, pe_dst_va)

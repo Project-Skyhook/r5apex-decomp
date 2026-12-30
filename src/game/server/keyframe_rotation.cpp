@@ -1,48 +1,24 @@
-#include <emmintrin.h>
 // @decomp-ltcg
 // @decomp-flags /fp:precise
-#include "mathlib/vector.h"
-#include "mathlib/quaternion_align.h"
+#include "game/shared/keyframe_rotation.h"
 
-static DECOMP_NOINLINE void Align_14042D7F0(const Quaternion* p, const Quaternion* q, Quaternion* result)
-{
-    QuaternionMath::Align(&p->x, &q->x, &result->x);
-}
-
-static DECOMP_NOINLINE void MultiplyDistinct_14042E2F0(const Quaternion& p, const Quaternion& q, Quaternion& qt)
-{
-    Quaternion qc;
-    Align_14042D7F0(&p, &q, &qc);
-    QuaternionMath::MultiplyAligned(p, qc, qt);
-}
-
-namespace
-{
-struct KeyframeEntity
-{
-    u8 pad[0xb20];
-    u32 count;
-    u8 gap[0x30c];
-    Quaternion rotations[32];
-};
-}
+using Entity = KeyframeEntity<0xB20>;
+extern "C" Entity* Zipline_WalkChainB_Sv_140fea100(Entity*);
 
 // @decomp va=0x140c2e6f0 size=162 symbol=GetRelativeQuat_140C2E6F0 status=cleaned name=GetRelativeQuat subsys=server_and_world
-extern "C" DECOMP_NOINLINE Quaternion* GetRelativeQuat_140C2E6F0(KeyframeEntity* self, Quaternion* out)
+extern "C" DECOMP_NOINLINE Quaternion* GetRelativeQuat_140C2E6F0(Entity* self, Quaternion* out)
 {
-    u32 idx = self->count;
-    if (idx == 0)
-    {
-        *out = Quaternion{ 0.0f, 0.0f, 0.0f, 1.0f };
-        return out;
-    }
-    Quaternion conj;
-    conj.x = -self->rotations[0].x;
-    conj.y = -self->rotations[0].y;
-    conj.z = -self->rotations[0].z;
-    conj.w = self->rotations[0].w;
-    alignas(16) Quaternion res;
-    MultiplyDistinct_14042E2F0(self->rotations[idx - 1], conj, res);
-    _mm_storeu_si128(reinterpret_cast<__m128i*>(out), _mm_castps_si128(_mm_load_ps(&res.x)));
-    return out;
+    return RelativeQuat(self, out);
+}
+
+// @decomp va=0x140c2e9c0 size=357 symbol=Keyframe_EvalQuat_140C2E9C0 status=cleaned name=Keyframe_EvalQuat subsys=server_and_world
+extern "C" DECOMP_NOINLINE Quaternion* Keyframe_EvalQuat_140C2E9C0(Entity* self, Quaternion* out, float time)
+{
+    return EvalQuat(self, out, time, Zipline_WalkChainB_Sv_140fea100, Keyframe_EvalQuat_140C2E9C0);
+}
+
+// @decomp va=0x140c2e920 size=157 symbol=Keyframe_EvalVector_140C2E920 status=cleaned name=Keyframe_EvalVector subsys=server_and_world
+extern "C" DECOMP_NOINLINE Vector* Keyframe_EvalVector_140C2E920(Entity* self, Vector* out, float time)
+{
+    return EvalVector(self, out, time, Zipline_WalkChainB_Sv_140fea100, Keyframe_EvalVector_140C2E920);
 }

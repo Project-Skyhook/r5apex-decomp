@@ -13,7 +13,7 @@ from unittest.mock import patch
 import check_data_refs
 import verify_match as vm
 from auto_perm import store_orders
-from audit_relocs import _literal_bytes
+from audit_relocs import _literal_bytes, named_function_address
 from check_data_refs import (conflicting_base, expected_address, local_label_target,
                              reference_address, thread_epoch_offset)
 from extract_functions import confirmed_import_jumps
@@ -29,6 +29,14 @@ from wip_dashboard import cache_keys
 
 
 class MatchingTools(unittest.TestCase):
+    def test_cpp_call_targets(self):
+        for name in ("GetTransform_140A88CF0", "?GetTransform_140A88CF0@@YAXPEAX@Z",
+                     "?GetTransform_0x140a88cf0@Physics@?A0xabcdef12@@YAXPEAX@Z"):
+            self.assertEqual(named_function_address(name), 0x140a88cf0)
+        for name in ("?Other@@YAXPEAUType_140A88CF0@@@Z", "?value_140A88CF0@@3HA",
+                     "?GetTransform_140A88CF0@@YAXPEAX@Z+0x4", "Update"):
+            self.assertIsNone(named_function_address(name))
+
     def test_cleanup_linkage(self):
         rel = dict(target="binding", offset=1, type=4, size=4)
         targets = {"binding": 0x2000}

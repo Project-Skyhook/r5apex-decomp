@@ -1,46 +1,14 @@
 // Server CProjectile datamap field registration.
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
+#include "game/shared/datamap_names.h"
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
 
 namespace CProjectileDataMap
 {
-struct Memory
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t size) = 0;
-};
-extern "C" Memory* g_pMemAlloc_14D40B538;
-extern "C" Memory* CreateGlobalMemAlloc_140462930();
-extern "C" void AppendName_1401B4AA0(char*** list, char** name);
-
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    ~Names();
-
-    template<size_t N>
-    __forceinline const char* Get(char*& value, const char (&name)[N])
-    {
-        u64 size = length + N;
-        if (!g_pMemAlloc_14D40B538)
-            g_pMemAlloc_14D40B538 = CreateGlobalMemAlloc_140462930();
-        value = static_cast<char*>(g_pMemAlloc_14D40B538->Alloc(size));
-        char* out = value;
-        strcpy(out, className);
-        strcat(out, name);
-        AppendName_1401B4AA0(&entries, &value);
-        return value;
-    }
-};
+using DataMapStorage::Names;
 
 struct Map;
 struct alignas(16) Field
@@ -85,7 +53,7 @@ extern "C" void Input_140FAD340();
 // @decomp va=0x140fa8980 symbol=GetProjectileDataMap status=cleaned name=GetProjectileDataMap subsys=weapons_and_combat
 extern "C" Map* GetProjectileDataMap(char* storage)
 {
-    static Names names = { "CProjectile", 11, nullptr, 0, 0, 0 };
+    static Names names = { "CProjectile", 11, { { nullptr, 0, 0 }, 0, 0 } };
     g_Map_14172C330.parent = &g_Map_141727E50;
     static Field fields[] =
     {

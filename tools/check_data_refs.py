@@ -230,6 +230,8 @@ def main():
         name_buffers = datamap_cleanup.load(vm.ROOT / "config/datamap_cleanup.tsv", pe)
         if name_buffers and symbols.get("PhysPtrVector_Dtor") != {datamap_cleanup.DESTRUCTOR}:
             raise ValueError("Missing or ambiguous data map name destructor")
+        if any(x.dynamic for x in name_buffers.values()) and symbols.get("InitTextSource") != {datamap_cleanup.CONSTRUCTOR}:
+            raise ValueError("Missing or ambiguous data map name constructor")
     validated_buffers = set()
     validated_arrays = set()
     validated_guards = set()
@@ -263,6 +265,7 @@ def main():
             ap.error(f"Missing object for {path}. Run audit_relocs.py --compile --strict first")
         if obj.stat().st_mtime_ns < path.stat().st_mtime_ns:
             ap.error(f"Recompile {path} before auditing")
+        initializers = {}
         if ltcg:
             dll = obj.with_suffix(".ltcg.dll")
             link_map = obj.with_suffix(".ltcg.map")
@@ -271,6 +274,8 @@ def main():
             if not requested and b"__imp_" not in link_map.read_bytes():
                 continue
             data = vm.parse_ltcg_dll(dll, link_map, directives)
+        elif any(int(d["va"], 16) in name_buffers for d in directives):
+            data = vm.parse_coff_obj(obj, data_symbols=initializers)
         else:
             data = vm.parse_coff_obj(obj)
         uses = defaultdict(lambda: defaultdict(list))
@@ -295,7 +300,7 @@ def main():
                 local_targets.update(arrays[va].validate(va, target, directive["symbol"], body))
                 validated_arrays.add(va)
             if va in name_buffers:
-                resolved = name_buffers[va].validate(va, body, target, data, pe)
+                resolved = name_buffers[va].validate(va, body, target, data, pe, initializers)
                 if local_targets.keys() & resolved.keys() or va in validated_buffers:
                     raise ValueError(f"Duplicate data map cleanup at {va:#x}")
                 local_targets.update(resolved)

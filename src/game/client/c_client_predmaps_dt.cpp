@@ -1,6 +1,7 @@
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
 // Client entity prediction datamaps and ragdoll prediction tables.
+#include "game/shared/datamap_names.h"
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -38,17 +39,6 @@ struct __declspec(align(16)) TypeDesc
           tolerance(error), reserved2(0), reserved3(0), tag(0) {}
 };
 struct DataMap { TypeDesc* dataDesc; s32 dataNumFields; u8 pad[0x1c]; DataMap* baseMap; };
-template <void (*Dtor)()>
-struct StaticDtor { DataMap* p; StaticDtor() : p(nullptr) {} ~StaticDtor() { Dtor(); } };
-extern "C" void Dtor_14121DF90();
-extern "C" void Dtor_14121EA20();
-extern "C" void Dtor_14121F820();
-extern "C" void Dtor_14121F830();
-extern "C" void Dtor_14121F840();
-extern "C" void Dtor_14121F850();
-extern "C" void Dtor_14121FAC0();
-extern "C" void Dtor_141227D40();
-extern "C" void Dtor_141227D50();
 extern "C" DataMap g_DataMap_14171F450;
 extern "C" DataMap g_DataMap_14171F7C0;
 extern "C" DataMap g_DataMap_14171F8E0;
@@ -63,11 +53,10 @@ extern "C" DataMap g_DataMap_141721BB0;
 namespace ClientEnvPredMaps
 {
 
-// @decomp va=0x1406347b0 symbol=PredMapInit_1406347B0 status=cleaned name=PredMapInit<fogparams_t> subsys=client_entities
+// @decomp va=0x1406347b0 symbol=PredMapInit_1406347B0 status=cleaned name=PredMapInit<fogplayerparamsstate_t> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1406347B0()
 {
-    static StaticDtor<Dtor_14121F820> s_guard;
-    (void)&s_guard;
+    static DataMapStorage::Names names = { "fogplayerparamsstate_t", 22, { { nullptr, 0, 0 }, 0, 0 } };
     g_DataMap_14171FA20.baseMap = nullptr;
     static TypeDesc fields[] = {
         {},
@@ -102,8 +91,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1406347B0()
 // @decomp va=0x1405e7610 symbol=PredMapInit_1405E7610 status=cleaned name=PredMapInit<C_ClientRagdoll> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1405E7610()
 {
-    static StaticDtor<Dtor_14121DF90> s_guard;
-    (void)&s_guard;
+    static DataMapStorage::Names names = { "C_ClientRagdoll", 15, { { nullptr, 0, 0 }, 0, 0 } };
     g_DataMap_14171FBB0.baseMap = &g_DataMap_14171FAE0;
     static TypeDesc fields[] = {
         {},
@@ -137,8 +125,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1405E7610()
 // @decomp va=0x14076e5a0 symbol=PredMapInit_14076E5A0 status=cleaned name=PredMapInit<ScreenShake_t> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_14076E5A0()
 {
-    static StaticDtor<Dtor_141227D50> s_guard;
-    (void)&s_guard;
+    static DataMapStorage::Names names = { "ScreenShake_Internal", 20, { { nullptr, 0, 0 }, 0, 0 } };
     g_DataMap_141721B50.baseMap = nullptr;
     static TypeDesc fields[] = {
         {},
@@ -161,8 +148,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_14076E5A0()
 // @decomp va=0x14076ded0 symbol=PredMapInit_14076DED0 status=cleaned name=PredMapInit<ScreenFade_t> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_14076DED0()
 {
-    static StaticDtor<Dtor_141227D40> s_guard;
-    (void)&s_guard;
+    static DataMapStorage::Names names = { "ScreenFade_s", 12, { { nullptr, 0, 0 }, 0, 0 } };
     g_DataMap_141721B10.baseMap = nullptr;
     static TypeDesc fields[] = {
         {},
@@ -184,8 +170,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_14076DED0()
 // @decomp va=0x140642290 symbol=PredMapInit_140642290 status=cleaned name=PredMapInit<C_InfoParticleSystem> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140642290()
 {
-    static StaticDtor<Dtor_14121FAC0> s_guard;
-    (void)&s_guard;
+    static DataMapStorage::Names names = { "C_ParticleSystem", 16, { { nullptr, 0, 0 }, 0, 0 } };
     g_DataMap_14171F8E0.baseMap = &g_DataMap_14171FAE0;
     static TypeDesc fields[] = {
         {},
@@ -205,8 +190,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140642290()
 // @decomp va=0x1406231b0 symbol=PredMapInit_1406231B0 status=cleaned name=PredMapInit_1406231B0 subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1406231B0()
 {
-    static StaticDtor<Dtor_14121EA20> s_guard;
-    (void)&s_guard;
+    static DataMapStorage::Names names = { "C_BaseEntity", 12, { { nullptr, 0, 0 }, 0, 0 } };
     g_DataMap_14171FAE0.baseMap = nullptr;
     static TypeDesc fields[] = {
         {},
@@ -226,8 +210,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1406231B0()
 // @decomp va=0x140635750 symbol=PredMapInit_140635750 status=cleaned name=PredMapInit<fogplayerparams_t> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140635750()
 {
-    static StaticDtor<Dtor_14121F830> s_guard;
-    (void)&s_guard;
+    static DataMapStorage::Names names = { "FogTransition_s", 15, { { nullptr, 0, 0 }, 0, 0 } };
     g_DataMap_14171F450.baseMap = nullptr;
     static TypeDesc fields[] = {
         {},
@@ -246,8 +229,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140635750()
 // @decomp va=0x140635fc0 symbol=PredMapInit_140635FC0 status=cleaned name=PredMapInit<C_FogVolume> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140635FC0()
 {
-    static StaticDtor<Dtor_14121F850> s_guard;
-    (void)&s_guard;
+    static DataMapStorage::Names names = { "C_FogVolume", 11, { { nullptr, 0, 0 }, 0, 0 } };
     g_DataMap_14171F9E0.baseMap = &g_DataMap_14171FAE0;
     static TypeDesc fields[] = {
         {},
@@ -264,8 +246,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140635FC0()
 // @decomp va=0x140635c70 symbol=PredMapInit_140635C70 status=cleaned name=PredMapInit<C_FogController> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_140635C70()
 {
-    static StaticDtor<Dtor_14121F840> s_guard;
-    (void)&s_guard;
+    static DataMapStorage::Names names = { "C_FogController", 15, { { nullptr, 0, 0 }, 0, 0 } };
     g_DataMap_14171F7C0.baseMap = &g_DataMap_14171FAE0;
     static TypeDesc fields[] = {
         {},
@@ -350,9 +331,6 @@ struct DataMap
     void* pExtra28;
 };
 
-struct InitGuard { ~InitGuard(); };
-extern "C" void InitGuard_Dtor_14124DDD0(void*);
-InitGuard::~InitGuard() { InitGuard_Dtor_14124DDD0(this); }
 
 extern "C" DataMap g_DataMap_1417227B0;
 extern "C" DataMap g_DataMap_141722A00;
@@ -366,7 +344,7 @@ namespace ClientSharedPredMaps
 // @decomp va=0x1408026e0 symbol=PredMapInit_1408026E0 status=cleaned name=PredMapInit<CEnvWindShared> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1408026E0()
 {
-    static InitGuard guard;
+    static DataMapStorage::Names names = { "C_EnvWindShared", 15, { { nullptr, 0, 0 }, 0, 0 } };
     g_DataMap_1417227B0.pExtra28 = nullptr;
     static TypeDesc fields[] = {
         {},
@@ -411,7 +389,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1408026E0()
 // @decomp va=0x1408a1030 symbol=PredMapInit_1408A1030 status=cleaned name=PredMapInit<CTakeDamageInfo> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_1408A1030()
 {
-    static InitGuard guard;
+    static DataMapStorage::Names names = { "C_TakeDamageInfo", 16, { { nullptr, 0, 0 }, 0, 0 } };
     g_DataMap_141722B60.pExtra28 = nullptr;
     static TypeDesc fields[] = {
         {},
@@ -520,8 +498,6 @@ struct __declspec(align(16)) TypeDesc
           tolerance(error), reserved2(0), reserved3(0), tag(0) {}
 };
 struct DataMap { TypeDesc* dataDesc; s32 dataNumFields; u8 pad[0x1c]; DataMap* baseMap; };
-extern "C" void* InitRagdollDesc_1405A8190(void* dst, const char* name);
-struct RagdollDesc { u8 data[0x30]; RagdollDesc(const char* name) { InitRagdollDesc_1405A8190(this, name); } ~RagdollDesc(); };
 extern "C" DataMap g_DataMap_141721BB0;
 } 
 namespace CRagdollPredMap
@@ -530,8 +506,7 @@ namespace CRagdollPredMap
 // @decomp va=0x14073de30 symbol=PredMapInit_14073DE30 status=cleaned name=PredMapInit<CRagdoll> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_14073DE30()
 {
-    static RagdollDesc s_desc("CRagdoll");
-    (void)&s_desc;
+    static DataMapStorage::DynamicNames names("CRagdoll");
     g_DataMap_141721BB0.baseMap = nullptr;
     static TypeDesc fields[] = {
         {},
@@ -731,16 +706,7 @@ struct DataMap
     void* pBaseMap;
 };
 
-template <void (*Dtor)()>
-struct StaticDtor
-{
-    DataMap* p;
-    StaticDtor() : p(nullptr) {}
-    ~StaticDtor() { Dtor(); }
-};
 
-extern "C" void Dtor_14124B610();
-extern "C" void Dtor_14124DDE0();
 extern "C" DataMap g_DataMap_141722A40;
 extern "C" DataMap g_DataMap_141722AC0;
 extern "C" DataMap g_DataMap_141722B60;
@@ -753,8 +719,7 @@ namespace ClientPredMaps
 // @decomp va=0x1408525d0 symbol=PredMapInit_PropSpawnData status=cleaned name=PredMapInit<PropSpawnData> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_PropSpawnData()
 {
-    static StaticDtor<Dtor_14124B610> s_guard;
-    (void)&s_guard;
+    static DataMapStorage::Names names = { "PhysObjectHeader_Client_t", 25, { { nullptr, 0, 0 }, 0, 0 } };
     g_DataMap_141722AC0.pBaseMap = nullptr;
     static TypeDesc fields[] = {
         {},
@@ -774,8 +739,7 @@ extern "C" DECOMP_NOINLINE DataMap* PredMapInit_PropSpawnData()
 // @decomp va=0x1408a2230 symbol=PredMapInit_ReflectDamage status=cleaned name=PredMapInit<ReflectDamage> subsys=client_entities
 extern "C" DECOMP_NOINLINE DataMap* PredMapInit_ReflectDamage()
 {
-    static StaticDtor<Dtor_14124DDE0> s_guard;
-    (void)&s_guard;
+    static DataMapStorage::Names names = { "C_MultiDamage", 13, { { nullptr, 0, 0 }, 0, 0 } };
     g_DataMap_141722A40.pBaseMap = &g_DataMap_141722B60;
     static TypeDesc fields[] = {
         {},

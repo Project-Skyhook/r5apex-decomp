@@ -328,7 +328,7 @@ class MatchingTools(unittest.TestCase):
                 relocate_cleanup(dict(body, relocs=relocs), 0x1000, targets)
 
     def test_datamap_storage(self):
-        sections = [SimpleNamespace(Name=name, VirtualAddress=start, Misc_VirtualSize=256)
+        sections = [SimpleNamespace(Name=name, VirtualAddress=start, Misc_VirtualSize=256, SizeOfRawData=256)
                     for start, name in [(0x100, b".text"), (0x200, b".data"), (0x300, b".rdata")]]
         memory = {0x200: struct.pack("<QQ", 0x1300, 4) + bytes(32), 0x300: b"Test\0"}
         pe = SimpleNamespace(OPTIONAL_HEADER=SimpleNamespace(ImageBase=0x1000), sections=sections,
@@ -363,13 +363,64 @@ class MatchingTools(unittest.TestCase):
         struct.pack_into("<i", expected, 8, datamap_cleanup.DESTRUCTOR - base - 0x12c)
         pe = SimpleNamespace(OPTIONAL_HEADER=SimpleNamespace(ImageBase=base),
                              get_data=lambda rva, size: expected if (rva, size) == (0x120, 12) else None)
-        args = (base + 0x100, body, code, {name: callback}, pe)
-        self.assertEqual(storage.validate(*args), {name: storage.cleanup})
+        data = dict(name=".data", size=48, bytes=ref["const_bytes"] + bytes(32),
+                    named_relocs=[(0, "literal", 1)])
+        literal = dict(name=".rdata", bytes=b"Test\0")
+        objects = {symbol: (data, 0), "literal": (literal, 0)}
+        args = (base + 0x100, body, code, {name: callback}, pe, objects)
+        self.assertEqual(storage.validate(*args), {name: storage.cleanup, symbol: storage.storage})
+        for bad in (dict(data, size=47), dict(data, named_relocs=[]),
+                    dict(data, named_relocs=[(0, "literal", 4)]),
+                    dict(data, bytes=data["bytes"][:-1] + b"x")):
+            with self.assertRaises(ValueError):
+                storage.validate_storage(symbol, dict(objects, **{symbol: (bad, 0)}))
+        with self.assertRaises(ValueError):
+            storage.validate_storage(symbol, dict(objects, literal=(dict(literal, bytes=b"Tent\0"), 0)))
         for buf, offset in [(expected, 3), (expected, 8), (code, 3), (code, 10)]:
             buf[offset] ^= 1
             with self.subTest(offset=offset), self.assertRaises(ValueError):
                 storage.validate(*args)
             buf[offset] ^= 1
+
+    def test_datamap_runtime_initialization(self):
+        base = 0x140000000
+        va = base + 0x1000
+        label = b"CEntity"
+        name = "??__Fnames@?1??Init@@9@YAXXZ"
+        storage = datamap_cleanup.NameStorage(base + 0x2000, base + 0x3000, label, dynamic=True)
+        buffer = "?names@?1??Init@@9@4UDynamicNames@DataMapStorage@@A"
+        objects = {
+            buffer: (dict(name=".bss", bytes=b"", size=48, named_relocs=[]), 0),
+            "text": (dict(name=".rdata", bytes=label + b"\0"), 0),
+        }
+        targets = {"text": va + 0x400, buffer: storage.storage, name: storage.cleanup,
+                   "InitTextSource": datamap_cleanup.CONSTRUCTOR, "atexit": va + 0x100}
+
+        def emit(*instructions):
+            code, relocs = bytearray(), []
+            for opcode, symbol in instructions:
+                code.extend(bytes.fromhex(opcode))
+                relocs.append(dict(offset=len(code), type=4, size=4, target=symbol, const_bytes=None))
+                code.extend(bytes(4))
+            return dict(bytes=code, relocs=relocs)
+
+        body = emit(("48 8d 15", "text"), ("48 8d 0d", buffer), ("e8", "InitTextSource"),
+                    ("48 8d 0d", name), ("e8", "atexit"))
+        callback = emit(("48 8d 0d", buffer), ("e9", "PhysPtrVector_Dtor"))
+        linked = relocate_cleanup(callback, storage.cleanup,
+                                  {buffer: storage.storage, "PhysPtrVector_Dtor": datamap_cleanup.DESTRUCTOR})
+        memory = {0x3000: linked, 0x1400: label + b"\0"}
+        pe = SimpleNamespace(OPTIONAL_HEADER=SimpleNamespace(ImageBase=base),
+                             get_data=lambda rva, size: memory.get(rva, b"")[:size])
+        code = relocate_cleanup(body, va, targets)
+        args = (va, body, code, {name: callback}, pe, objects)
+        self.assertEqual(storage.validate(*args), {name: storage.cleanup, buffer: storage.storage})
+        with self.assertRaises(ValueError):
+            wrong = relocate_cleanup(body, va, dict(targets, InitTextSource=datamap_cleanup.CONSTRUCTOR + 1))
+            storage.validate(va, body, wrong, *args[3:])
+        objects["text"][0]["bytes"] = b"CPlayer\0"
+        with self.assertRaises(ValueError):
+            storage.validate(*args)
 
     def test_inline_registration(self):
         guard = "?$TSS0@?2??Register@@9@4HA"

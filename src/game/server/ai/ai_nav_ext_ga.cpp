@@ -1,6 +1,7 @@
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
 // Consolidated Source Engine decompilation unit.
+#include "game/shared/datamap_names.h"
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <stdlib.h>
@@ -154,19 +155,6 @@ static FORCEINLINE void* SaveOps(void* ops)
     __readeflags();
     return ops;
 }
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    Names(const char*); // 0x1405A8190
-    ~Names();
-    const char* Get(const char*); // 0x140B37C60
-};
 
 
 struct UnreachableOps
@@ -222,7 +210,7 @@ using namespace BaseNPCData;
 // @decomp va=0x140ea5940 symbol=GetBaseNPCDataMap status=cleaned name=GetBaseNPCDataMap subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE Map* GetBaseNPCDataMap(void* entity)
 {
-    static Names names("CAI_BaseNPC");
+    static DataMapStorage::DynamicNames names("CAI_BaseNPC");
     g_Map_14172AF80.parent = &g_Map_141727920;
     static Field fields[] = {
         { 0, nullptr, 0x0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },

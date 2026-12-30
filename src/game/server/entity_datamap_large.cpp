@@ -1,24 +1,12 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
 // CBaseEntity typedescription datamap registration for save/restore and entity I/O.
+#include "game/shared/datamap_names.h"
 #include "tier0/platform.h"
 #include <intrin.h>
 
 namespace EntityDataMap
 {
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    Names(const char*); // 0x1405A8190
-    ~Names();
-    const char* Get(const char*); // 0x140B37C60
-};
 
 struct Map;
 struct alignas(16) Field
@@ -85,7 +73,7 @@ extern "C" Map g_Map_14172AE00;
 // @decomp va=0x140ce87e0 symbol=GetEntityDataMap status=cleaned name=CBaseEntity::GetDataMap subsys=server_and_world
 extern "C" Map* GetEntityDataMap(void* entity)
 {
-    static Names names("CBaseEntity");
+    static DataMapStorage::DynamicNames names("CBaseEntity");
     g_Map_141727070.parent = nullptr;
     static Field fields[] =
     {

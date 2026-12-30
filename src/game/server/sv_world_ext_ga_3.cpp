@@ -147,25 +147,13 @@ static FORCEINLINE void* SaveOps(void* ops)
 extern "C" Map g_Map_1417279D0;
 extern "C" byte g_SaveOps_14238EA68[];
 
-struct Names
-{
-    const char* className;
-    u64 length;
-    char** entries;
-    s64 capacity;
-    s64 growSize;
-    int count;
-
-    Names(const char*);
-    ~Names();
-};
 }
 using namespace AISettingsFields;
 
 // @decomp va=0x140c98580 symbol=GetAISettingsDataMap status=cleaned name=GetAISettingsDataMap subsys=server_and_world
 extern "C" DECOMP_NOINLINE Map* GetAISettingsDataMap(void* entity)
 {
-    static Names names("AISettings");
+    static DataMapStorage::DynamicNames names("AISettings");
     g_Map_1417279D0.parent = nullptr;
     static Field fields[] = {
         { 0, nullptr, 0x0, 0, 0, nullptr, nullptr, nullptr, nullptr, 0, 0, -1, nullptr, 0, 0.0f, { 0, 0 }, 0 },

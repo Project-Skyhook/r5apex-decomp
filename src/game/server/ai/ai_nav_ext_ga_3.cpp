@@ -71,4 +71,3 @@ extern "C" DECOMP_NOINLINE Map* GetNetworkManagerDataMap_140F1D5F0(char* storage
     g_Map_14172BC20.fields = fields + 1;
     return &g_Map_14172BC20;
 }
-

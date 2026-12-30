@@ -2,6 +2,7 @@
 // @decomp-flags /GA
 // @decomp-remove-flag /GT
 
+#include "game/shared/datamap_names.h"
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -60,15 +61,7 @@ struct DataMap
     DataMap* baseMap;
 };
 
-template <void (*Dtor)()>
-struct StaticDtor
-{
-    DataMap* p;
-    StaticDtor() : p(nullptr) {}
-    ~StaticDtor() { Dtor(); }
-};
 
-extern "C" void Dtor_14126BAD0();
 extern "C" u8 g_SaveOps_14238CE08[];
 extern "C" DataMap g_DataMap_141725A00;
 
@@ -79,8 +72,7 @@ using namespace ParticlesDatamaps_W12;
 // @decomp va=0x140b87970 symbol=DataMapInit_140B87970 status=cleaned name=sub_140b87970 subsys=particles
 extern "C" DECOMP_NOINLINE DataMap* DataMapInit_140B87970()
 {
-    static StaticDtor<Dtor_14126BAD0> s_guard;
-    (void)&s_guard;
+    static DataMapStorage::Names names = { "CEnvWindShared", 14, { { nullptr, 0, 0 }, 0, 0 } };
     g_DataMap_141725A00.baseMap = nullptr;
     static TypeDesc fields[34] = {
         { 1, "m_flStartTime", 0x008, 1, 0x02, nullptr, nullptr, 0, 0, 4, 0, 4, 0, 0, 0, 0 },

@@ -700,7 +700,7 @@ def check_private_callers(directives, internal, owners, references):
         remaining.difference_update(ready)
 
 
-def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
+def parse_coff_obj(obj_path: Path, *, data_symbols: dict | None = None) -> dict[str, dict]:
     """Parse an x64 COFF .obj file and return {symbol_name: {bytes, reloc_mask, relocs, section}}."""
     data = obj_path.read_bytes()
     machine, num_sections, _ts, symtab_off, num_syms, opt_sz, _chars = struct.unpack_from("<HHIIIHH", data, 0)
@@ -737,6 +737,7 @@ def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
         sections.append({
             "name": sname,
             "bytes": sec_bytes,
+            "size": raw_sz,
             "relocs": relocs,
             "chars": s_chars,
         })
@@ -761,6 +762,19 @@ def parse_coff_obj(obj_path: Path) -> dict[str, dict]:
             if is_code and not name.startswith((".", "$")):
                 symbols_by_sec.setdefault(sec_num, []).append((val, name, sym_type))
         i += 1 + num_aux
+
+    if data_symbols is not None:
+        # Expose section-relative offsets and named data relocations to the initializer audit.
+        for index, (sec_num, value) in sym_data.items():
+            name = sym_names[index]
+            if sec_num <= 0 or not name.startswith("?"):
+                continue
+            sec = sections[sec_num - 1]
+            if sec["chars"] & 0xc0:
+                if "named_relocs" not in sec:
+                    sec["named_relocs"] = [(pos, sym_names[sym], kind)
+                                           for pos, sym, kind in sec["relocs"]]
+                data_symbols[name] = (sec, value)
 
     result: dict[str, dict] = {}
     for sec_num, syms in symbols_by_sec.items():

@@ -759,3 +759,78 @@ extern "C" DECOMP_NOINLINE void* ScriptCreateClientSideVGuiScreen(const char* pN
 {
     return CreateClientSideVGuiScreenImpl(pName, pEnt, *pOrigin, *pAngles, flWidth, flHeight);
 }
+
+namespace ClientEntityState
+{
+struct Position
+{
+    u32 x, y, z;
+};
+
+struct Rotation
+{
+    u32 pitch, yaw;
+    float roll;
+};
+
+struct Pose
+{
+    Position position;
+    Rotation angles;
+};
+
+struct Entity
+{
+    byte pad[0x98];
+    u32 flags;
+    byte reserved[0x2638 - 0x9c];
+    Pose primary, alternate;
+};
+
+// @decomp va=0x140826f30 symbol=GetEntityPose_140826F30 status=cleaned name=GetEntityPose subsys=client_entities
+extern "C" DECOMP_NOINLINE u32 GetEntityPose_140826F30(const Entity* state, Position* position, Rotation* angles)
+{
+    u32 yaw;
+    float roll;
+    if (static_cast<bool>((state->flags >> 1) & 1))
+    {
+        position->x = state->alternate.position.x;
+        position->y = state->alternate.position.y;
+        position->z = state->alternate.position.z;
+        angles->pitch = state->alternate.angles.pitch;
+        yaw = state->alternate.angles.yaw;
+        angles->yaw = yaw;
+        roll = state->alternate.angles.roll;
+    }
+    else
+    {
+        position->x = state->primary.position.x;
+        position->y = state->primary.position.y;
+        position->z = state->primary.position.z;
+        angles->pitch = state->primary.angles.pitch;
+        yaw = state->primary.angles.yaw;
+        angles->yaw = yaw;
+        roll = state->primary.angles.roll;
+    }
+    angles->roll = roll;
+    return yaw;
+}
+
+extern "C" u8* GetMoveParent_1407D8850(void*);
+
+// @decomp va=0x1408ceef0 symbol=IsAllowedToAttachZiplines_Impl_1408CEEF0 status=cleaned name=IsAllowedToAttachZiplines_Impl subsys=client_entities
+extern "C" DECOMP_NOINLINE bool IsAllowedToAttachZiplines_Impl_1408CEEF0(u8* entity)
+{
+    using PtrFn = void* (*)(u8*);
+    if (!entity)
+        return false;
+    if ((*reinterpret_cast<PtrFn**>(entity))[0x590 / 8](entity))
+        return false;
+    if (!static_cast<bool>((*reinterpret_cast<u32*>(entity + 0x394) >> 20) & 1))
+        return false;
+    u8* root = GetMoveParent_1407D8850(entity);
+    if (!(*reinterpret_cast<PtrFn**>(root))[0x558 / 8](root))
+        return true;
+    return static_cast<bool>((*reinterpret_cast<u32*>(root + 0x394) >> 20) & 1);
+}
+}

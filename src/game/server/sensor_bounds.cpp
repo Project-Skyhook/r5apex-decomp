@@ -1,3 +1,4 @@
+// @decomp-ltcg
 #include <intrin.h>
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
@@ -48,12 +49,15 @@ struct Sensor
     float radius;
     float height;
     float angle;
+    byte gap[0xb5c - 0xb20];
+    float previousRadius;
+    float previousHeight;
 };
 
 }
 
-// @decomp va=0x140fbf950 symbol=GetSensorBounds_140FBF950 status=cleaned name=GetSensorBounds subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void GetSensorBounds_140FBF950(Sensor* self, Vector* mins, Vector* maxs)
+// @decomp va=0x140fbf950 linkage=internal symbol=GetSensorBounds_140FBF950 status=cleaned name=GetSensorBounds subsys=weapons_and_combat
+static DECOMP_NOINLINE void GetSensorBounds_140FBF950(Sensor* self, Vector* mins, Vector* maxs)
 {
     if (byte(self->flags >> 3) & 1)
     {
@@ -75,4 +79,33 @@ extern "C" DECOMP_NOINLINE void GetSensorBounds_140FBF950(Sensor* self, Vector* 
         Init(mins, r * 0.4f, -r, -r);
         Init(maxs, r, r, r);
     }
+}
+
+namespace
+{
+struct ServerGlobals
+{
+    byte pad[0x10];
+    float curtime;
+};
+}
+
+extern "C" ServerGlobals* gpGlobals_Server_14D4EC368;
+extern "C" void SetCollisionBounds_140B73330(void*, Vector*, Vector*);
+extern "C" void SetNextThink_140B5CEC0(Sensor*, float, int);
+
+// @decomp va=0x140fbfb40 name=VortexThink symbol=UpdateSensorBounds_140FBFB40 status=cleaned subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void UpdateSensorBounds_140FBFB40(Sensor* self)
+{
+    if (self->previousRadius != self->radius || self->previousHeight != self->height)
+    {
+        self->previousRadius = self->radius;
+        self->previousHeight = self->height;
+
+        Vector maxs;
+        Vector mins;
+        GetSensorBounds_140FBF950(self, &mins, &maxs);
+        SetCollisionBounds_140B73330(reinterpret_cast<byte*>(self) + 0x328, &mins, &maxs);
+    }
+    SetNextThink_140B5CEC0(self, gpGlobals_Server_14D4EC368->curtime, 0);
 }

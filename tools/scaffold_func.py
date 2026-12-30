@@ -19,37 +19,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import re
 import struct
 import sys
 from pathlib import Path
 
+from verify_match import collect_live_src_symbols
+
 ROOT = Path(__file__).resolve().parent.parent
-DECOMP_LINE_RE = re.compile(
-    r"@decomp\b[^\n]*?\bva=(0x[0-9a-fA-F]{9,16})\b[^\n]*?(?:\bsymbol=([^\s]+))?"
-)
-
-
-def collect_live_src_symbols(src_dir: Path) -> dict[int, tuple[str, str]]:
-    """Map VA -> (symbol, rel_path) for all @decomp functions currently in src/."""
-    out: dict[int, tuple[str, str]] = {}
-    for dp, _dirs, fns in os.walk(src_dir):
-        for fn in fns:
-            if not fn.endswith(".cpp"):
-                continue
-            p = Path(dp, fn)
-            try:
-                txt = p.read_text(encoding="utf-8", errors="ignore")
-            except OSError:
-                continue
-            rel = str(p.relative_to(ROOT)).replace("\\", "/")
-            for m in DECOMP_LINE_RE.finditer(txt):
-                va = int(m.group(1), 16)
-                sym = m.group(2) or ""
-                if va not in out and sym:
-                    out[va] = (sym, rel)
-    return out
 
 
 def va_to_raw(pe, img_base: int, va: int) -> tuple[int | None, str]:

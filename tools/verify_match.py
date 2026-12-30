@@ -153,6 +153,19 @@ def parse_directives(cpp_path: Path) -> tuple[list[str], list[str], bool, list[d
     return extra_flags, remove_flags, use_ltcg, funcs
 
 
+def collect_live_src_symbols(src_dir: Path) -> dict[int, tuple[str, str]]:
+    """Read every annotation using the same field rules as the verifier."""
+    result = {}
+    for path in sorted(src_dir.rglob("*.cpp")):
+        rel = path.relative_to(ROOT).as_posix()
+        for entry in parse_directives(path)[3]:
+            va = int(entry["va"], 16)
+            if va in result:
+                raise ValueError(f"Duplicate VA {va:#x} in {result[va][1]} and {rel}")
+            result[va] = (entry["symbol"], rel)
+    return result
+
+
 _LTCG_DATA_STUB_STRIDE = 0x10000  # 64 KB per synthetic data stub to avoid addend overlap
 
 

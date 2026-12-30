@@ -19,8 +19,6 @@ import argparse
 import collections
 import difflib
 import json
-import os
-import re
 import sys
 import time
 from pathlib import Path
@@ -29,38 +27,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 from top_unmatched import (
-    VA_RE,
     _load_text_section,
     _make_disassembler,
     collect_claimed_vas,
-    instruction_similarity,
     normalize_function_insns,
 )
 
-DECOMP_LINE_RE = re.compile(
-    r"@decomp\b[^\n]*?\bva=(0x[0-9a-fA-F]{9,16})\b[^\n]*?(?:\bsymbol=([^\s]+))?"
-)
-
-
-def collect_src_va_info(src_dir: Path) -> dict[int, tuple[str, str]]:
-    """Map matched VA -> (rel_path, symbol)."""
-    info: dict[int, tuple[str, str]] = {}
-    for dp, _dirs, fns in os.walk(src_dir):
-        for fn in fns:
-            if not fn.endswith(".cpp"):
-                continue
-            p = Path(dp, fn)
-            try:
-                txt = p.read_text(encoding="utf-8", errors="ignore")
-            except OSError:
-                continue
-            rel = str(p.relative_to(ROOT)).replace("\\", "/")
-            for m in DECOMP_LINE_RE.finditer(txt):
-                va = int(m.group(1), 16)
-                sym = m.group(2) or ""
-                if va not in info:
-                    info[va] = (rel, sym)
-    return info
+from verify_match import collect_live_src_symbols
 
 
 def main() -> None:
@@ -81,7 +54,7 @@ def main() -> None:
     funcs_data = json.loads((ROOT / "config" / "functions.json").read_text(encoding="utf-8"))
     funcs = funcs_data["functions"] if isinstance(funcs_data, dict) else funcs_data
 
-    src_info = collect_src_va_info(ROOT / "src")
+    src_info = collect_live_src_symbols(ROOT / "src")
     wip_vas = set() if args.include_wip else collect_claimed_vas(ROOT / "build" / "wip")
 
     # Index matched src functions by size
@@ -157,7 +130,7 @@ def main() -> None:
 
         if best_mf is not None and best_sim >= args.min_sim:
             mva = int(best_mf["va"], 16)
-            mrel, msym = src_info[mva]
+            msym, mrel = src_info[mva]
             hits.append(
                 {
                     "unmatched_va": uf["va"],

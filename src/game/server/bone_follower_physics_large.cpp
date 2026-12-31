@@ -1,5 +1,5 @@
 // Server CBoneFollower physics processing callbacks.
-#include "tier0/platform.h"
+#include "game/server/entity_handle_lookup.h"
 
 namespace
 {
@@ -13,6 +13,7 @@ struct Owner
         void (*Process178)(Owner*, int, void**);
         void* unused;
         void (*Process180)(Owner*, int, void**);
+        void (*Process181)(Owner*, void*, float, s32, s32);
     }* methods;
     u8 pad[0x3b0];
     void* physicsObject;
@@ -24,40 +25,35 @@ struct BoneFollower
     u32 owner;
 };
 
-struct Entry
-{
-    Owner* entity;
-    u32 serial;
-    u8 pad[0x24];
-};
-
-extern "C" Entry g_Entities_14241F1A8[];
 extern "C" void InitPhysicsObject_140B5D5E0(Owner*, void*);
+
+static FORCEINLINE Owner* ResolveOwner(u32 handle)
+{
+    if (!ServerHandles::IsAssigned(handle))
+        return nullptr;
+    const auto& entry = ServerHandles::g_EntInfoList_14241F1A8[u16(handle)];
+    return entry.serial == (handle >> 16) ? reinterpret_cast<Owner*>(entry.entity) : nullptr;
 }
 
-// @decomp va=0x140d7bd20 symbol=BoneFollower_Process180_140D7BD20 status=cleaned name=CBoneFollower::Process180 subsys=server_and_world
-extern "C" DECOMP_NOINLINE void BoneFollower_Process180_140D7BD20(BoneFollower* self, int index, void** objects)
+static FORCEINLINE void* BeginProcessing(Owner* owner, void* object)
 {
-    u32 handle = self->owner;
-    if (handle == ~0u)
-        return;
-    u64 slot = u16(handle) * (sizeof(Entry) / sizeof(u64));
-    Entry* base = g_Entities_14241F1A8;
-    u32 serial = handle >> 16;
-    Entry& entry = *reinterpret_cast<Entry*>(reinterpret_cast<u64*>(base) + slot);
-    if (entry.serial != serial)
-        return;
-    Owner* owner = entry.entity;
-    if (!owner)
-        return;
-
-    void* object = objects[index];
     void* saved = owner->physicsObject;
     if (saved)
         owner->methods->SetPhysicsObject(owner, object);
     else
         InitPhysicsObject_140B5D5E0(owner, object);
+    return saved;
+}
+}
 
+// @decomp va=0x140d7bd20 symbol=BoneFollower_Process180_140D7BD20 status=cleaned name=CBoneFollower::Process180 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void BoneFollower_Process180_140D7BD20(BoneFollower* self, int index, void** objects)
+{
+    Owner* owner = ResolveOwner(self->owner);
+    if (!owner)
+        return;
+
+    void* saved = BeginProcessing(owner, objects[index]);
     owner->methods->Process180(owner, index, objects);
     owner->methods->SetPhysicsObject(owner, saved);
 }
@@ -65,26 +61,24 @@ extern "C" DECOMP_NOINLINE void BoneFollower_Process180_140D7BD20(BoneFollower* 
 // @decomp va=0x140d7bdd0 symbol=BoneFollower_Process178_140D7BDD0 status=cleaned name=CBoneFollower::Process178 subsys=server_and_world
 extern "C" DECOMP_NOINLINE void BoneFollower_Process178_140D7BDD0(BoneFollower* self, int index, void** objects)
 {
-    u32 handle = self->owner;
-    if (handle == ~0u)
-        return;
-    u64 slot = u16(handle) * (sizeof(Entry) / sizeof(u64));
-    Entry* base = g_Entities_14241F1A8;
-    u32 serial = handle >> 16;
-    Entry& entry = *reinterpret_cast<Entry*>(reinterpret_cast<u64*>(base) + slot);
-    if (entry.serial != serial)
-        return;
-    Owner* owner = entry.entity;
+    Owner* owner = ResolveOwner(self->owner);
     if (!owner)
         return;
 
-    void* object = objects[index];
-    void* saved = owner->physicsObject;
-    if (saved)
-        owner->methods->SetPhysicsObject(owner, object);
-    else
-        InitPhysicsObject_140B5D5E0(owner, object);
-
+    void* saved = BeginProcessing(owner, objects[index]);
     owner->methods->Process178(owner, index, objects);
+    owner->methods->SetPhysicsObject(owner, saved);
+}
+
+// @decomp va=0x140d7be80 size=191 status=cleaned symbol=BoneFollower_Process181_140D7BE80 name=CBoneFollower::Process181 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void BoneFollower_Process181_140D7BE80(
+    BoneFollower* self, void* object, float time, s32 flags, s32 mask)
+{
+    Owner* owner = ResolveOwner(self->owner);
+    if (!owner)
+        return;
+
+    void* saved = BeginProcessing(owner, object);
+    owner->methods->Process181(owner, object, time, flags, mask);
     owner->methods->SetPhysicsObject(owner, saved);
 }

@@ -1,17 +1,20 @@
-// Source Engine: Advances a message bitstream past a networked array property payload.
-
 #include "tier0/platform.h"
+
+#include <intrin.h>
 
 namespace
 {
-
-
 static const u32 g_BitMasks_141314490[] = {
     0x0, 0x1, 0x3, 0x7, 0xf, 0x1f, 0x3f, 0x7f, 0xff,
     0x1ff, 0x3ff, 0x7ff, 0xfff, 0x1fff, 0x3fff, 0x7fff, 0xffff,
     0x1ffff, 0x3ffff, 0x7ffff, 0xfffff, 0x1fffff, 0x3fffff, 0x7fffff, 0xffffff,
     0x1ffffff, 0x3ffffff, 0x7ffffff, 0xfffffff, 0x1fffffff, 0x3fffffff, 0x7fffffff, 0xffffffff
 };
+
+FORCEINLINE u32 ThroughBitWord(u32 word)
+{
+    return static_cast<u32>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(static_cast<s64>(word))));
+}
 
 struct MessageReader
 {
@@ -26,20 +29,13 @@ struct MessageReader
     const u32* end;
     const u32* start;
 
-    FORCEINLINE s64 Position() const
-    {
-        if (!start) return 0;
-        s64 bits = 8 * ((byteCount & 3) + (next - start) * 4 - 4) + (32 - available);
-        return bits < bitCount ? bits : bitCount;
-    }
-
     FORCEINLINE void Grab(bool immediate)
     {
         if (next == end)
         {
             available = 1;
             word = 0;
-            ++next;
+            next = reinterpret_cast<const u32*>(reinterpret_cast<u64>(next) + sizeof(u32));
             if (immediate) overflow = true;
         }
         else if (next > end)
@@ -51,14 +47,15 @@ struct MessageReader
             word = *next++;
     }
 
+    template<bool StageWord>
     FORCEINLINE u32 Read(int bits)
     {
         if (available >= bits)
         {
-            u32 result = word & g_BitMasks_141314490[bits];
+            u32 result = (StageWord ? ThroughBitWord(word) : word) & g_BitMasks_141314490[bits];
             available -= bits;
             if (available)
-                word >>= bits;
+                word = (StageWord ? ThroughBitWord(word) : word) >> bits;
             else
             {
                 available = 32;
@@ -80,7 +77,6 @@ struct MessageReader
         }
     }
 };
-
 
 struct ArrayProperty
 {
@@ -121,14 +117,57 @@ struct PropertyType
 };
 extern "C" PropertyType g_Types_141716FF0[];
 
+static_assert(offsetof(ArrayProperty, elements) == 0x28, "Element count offset");
+static_assert(sizeof(PropertyType) == 0x30, "Decoder stride");
+
+template<bool StageWord>
 FORCEINLINE int ReadCount(ArrayProperty* property, MessageReader* reader)
 {
     unsigned count = property->elements;
     int bits = 0;
     while (count >>= 1)
         ++bits;
-    return reader->Read(bits + 1);
+    return reader->Read<StageWord>(bits + 1);
 }
+}
+
+// @decomp va=0x140217b70 symbol=DecodeArrayCount_140217B70 status=cleaned name=DecodeArrayCount_140217B70 subsys=engine_core
+extern "C" DECOMP_NOINLINE void DecodeArrayCount_140217B70(void*, ArrayProperty* property, MessageReader* reader, unsigned* output)
+{
+    *output = ReadCount<false>(property, reader);
+}
+
+// @decomp va=0x140217d00 symbol=DecodeArrayProxy_140217D00 status=cleaned name=DecodeArrayProxy subsys=engine_core
+extern "C" DECOMP_NOINLINE void DecodeArrayProxy_140217D00(DecodeContext* context)
+{
+    DecodeContext child;
+    auto* element = context->property->element;
+    child.object = context->object;
+    child.objectId = context->objectId;
+    child.index = context->index;
+    child.flags = context->flags;
+    child.destination = context->destination;
+    child.receive = context->receive;
+    child.reader = context->reader;
+    child.property = element;
+
+    int stride = 0;
+    void (*proxy)(void*, int, int) = nullptr;
+    if (context->receive)
+    {
+        child.receive = context->receive->element;
+        child.destination += child.receive->offset;
+        stride = context->receive->stride;
+        proxy = context->receive->lengthProxy;
+    }
+    int count = ReadCount<true>(context->property, context->reader);
+    if (proxy)
+        proxy(context->object, context->objectId, count);
+    for (child.index = 0; child.index < count; ++child.index)
+    {
+        g_Types_141716FF0[element->type].decode(&child);
+        child.destination += stride;
+    }
 }
 
 // @decomp va=0x140217f60 symbol=SkipArrayProperty_140217F60 status=cleaned name=SkipArrayProperty_140217F60 subsys=engine_core
@@ -136,7 +175,7 @@ FORCEINLINE int ReadCount(ArrayProperty* property, MessageReader* reader)
 extern "C" DECOMP_NOINLINE void SkipArrayProperty_140217F60(ArrayProperty* property, MessageReader* reader)
 {
     ArrayProperty* element = property->element;
-    int count = ReadCount(property, reader);
+    int count = ReadCount<false>(property, reader);
     for (int i = 0; i < count; ++i)
         g_Types_141716FF0[element->type].skip(element, reader);
 }

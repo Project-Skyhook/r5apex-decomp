@@ -53,18 +53,18 @@ extern "C" DECOMP_NOINLINE void SetControlPointPosition_1405A8B20(
 
 // @decomp va=0x1405a8bf0 symbol=SetControlPointOrientation_1405A8BF0 status=cleaned name=SetControlPointOrientation subsys=particles
 extern "C" DECOMP_NOINLINE void SetControlPointOrientation_1405A8BF0(
-    ParticleCollection* self, s32 idx, const Vector* forward, const Vector* up, const Vector* right)
+    ParticleCollection* self, s32 idx, const Vector* forward, const Vector* right, const Vector* up)
 {
     if (idx < self->count)
     {
         CopyVec3(self->points[ClampIndex(idx, self->count)].forward, *forward);
-        CopyVec3(self->points[ClampIndex(idx, self->count)].axis24, *right);
-        CopyVec3(self->points[ClampIndex(idx, self->count)].axis30, *up);
+        CopyVec3(self->points[ClampIndex(idx, self->count)].axis24, *up);
+        CopyVec3(self->points[ClampIndex(idx, self->count)].axis30, *right);
         self->highestControlPoint = self->highestControlPoint > idx ? self->highestControlPoint : idx;
     }
     for (ParticleCollection* child = self->firstChild; child; child = child->nextSibling)
     {
-        SetControlPointOrientation_1405A8BF0(child, idx, forward, up, right);
+        SetControlPointOrientation_1405A8BF0(child, idx, forward, right, up);
     }
     MarkDirty(self, idx);
 }

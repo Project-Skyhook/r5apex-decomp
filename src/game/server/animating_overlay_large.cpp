@@ -1,46 +1,9 @@
 // Server CBaseAnimatingOverlay constructor and animation layer setup.
-#include "tier0/platform.h"
-#include <intrin.h>
+#include "game/server/animation_layer.h"
 
 namespace ServerOverlay
 {
-struct EntityList
-{
-    u8 reserved[0x10];
-    float time;
-    u8 reserved2[0x2c];
-    int tick;
-    u8 reserved3[0x34];
-    short* flags;
-};
-
-extern EntityList* g_entityList; // 0x14d4ec368
-
-
-static FORCEINLINE void NetworkStateChanged(u8* entity)
-{
-    int index = *reinterpret_cast<u16*>(entity + 0x58);
-    if ((short)index != -1)
-        _InterlockedOr16(g_entityList->flags + (short)index + 32, 0x200);
-}
-
-
-
-struct Layer
-{
-    u8 active;
-    int state;
-    int layerIndex, sequence;
-    float value;
-    int flags;
-    int index;
-    int low, high;
-    int reserved;
-    u8* owner;
-};
-static_assert(sizeof(Layer) == 0x30, "Layer layout");
 extern "C" u8* BaseInit_140CC4A10(u8*);
-extern "C" void InitLayer_140B424B0(Layer*, int, u8*);
 extern "C" const u8 g_vtable_14150BEC8[];
 
 static FORCEINLINE void Reset(Layer& slot)

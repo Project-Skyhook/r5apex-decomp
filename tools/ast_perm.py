@@ -378,8 +378,91 @@ def _stage_handles(function, data):
                     yield f"handle_{offsets}_{method}", (include + variant).decode()
 
 
+def float_edits(source, *, parse=None):
+    """Try explicit grouping and scalar SSE for a single float operation."""
+    directives = vm.parse_source_directives(source)[3]
+    if len(directives) != 1 or not directives[0].get("symbol"):
+        return
+    data = source.encode()
+    if re.search(rb"(?m)^\s*#\s*define\s+_mm_", data):
+        return
+    include = b"#include <xmmintrin.h>\n"
+    if re.search(rb"(?m)^#include <(?:intrin|[ex]mmintrin)\.h>", data):
+        include = b""
+    operators = {b"*": b"mul", b"/": b"div", b"+": b"add", b"-": b"sub"}
+    count = 0
+    for fn in (parse or parse_functions)(data):
+        if fn.spelling != directives[0]["symbol"] and fn.linkage.name != "INTERNAL":
+            continue
+        for node in fn.walk_preorder():
+            if node.kind.name != "BINARY_OPERATOR" or node.type.get_canonical().kind.name != "FLOAT":
+                continue
+            operands = list(node.get_children())
+            if len(operands) != 2:
+                continue
+            left, right = operands
+            a, b = left.extent.start.offset, left.extent.end.offset
+            c, d = right.extent.start.offset, right.extent.end.offset
+            if not a < b < c < d or a != node.extent.start.offset or d != node.extent.end.offset:
+                continue
+            op = operators.get(data[b:c].strip())
+            if not op or re.search(rb"\+\+|--|(?<![=<>!])=(?!=)|#|//|/\*", data[a:d]):
+                continue
+            if any(x.kind.name in ("CALL_EXPR", "COMPOUND_ASSIGNMENT_OPERATOR") or
+                   x.type.is_volatile_qualified() for x in node.walk_preorder()):
+                continue
+            # An extra pair of parentheses can affect MSVC even for x * x.
+            # Preserve operand order, including the order of NaN propagation.
+            yield f"fp_group_{a}_{d}", (data[:a] + b"(" + data[a:d] + b")" + data[d:]).decode()
+            expr = b"_mm_cvtss_f32(_mm_%s_ss(_mm_set_ss(%s), _mm_set_ss(%s)))" % (
+                op, data[a:b], data[c:d])
+            yield f"fp_ss_{a}_{d}", (include + data[:a] + expr + data[d:]).decode()
+            count += 1
+            if count >= 24:
+                return
+
+
 def guard_edits(source, *, parse=None):
     """Stage one pointer or 32-bit integer at a truth test or comparison with zero."""
+    yield from _value_edits(source, parse, arithmetic=False)
+
+
+def arithmetic_edits(source, *, parse=None):
+    """Stage a single pointer or integer operand of a built-in operation."""
+    yield from _value_edits(source, parse, arithmetic=True)
+
+
+def _arithmetic_inputs(fn, data):
+    for node in fn.walk_preorder():
+        if node.kind.name != "BINARY_OPERATOR":
+            continue
+        operands = list(node.get_children())
+        if len(operands) != 2:
+            continue
+        left, right = operands
+        op = data[left.extent.end.offset:right.extent.start.offset].strip()
+        if op in (b"+", b"-", b"*", b"/", b"%", b"&", b"|", b"^", b"<<", b">>"):
+            yield unwrap(left)
+            yield unwrap(right)
+
+
+def _guard_inputs(fn, data):
+    for node in fn.walk_preorder():
+        if node.kind.name == "UNEXPOSED_EXPR" and node.type.kind.name == "BOOL":
+            yield unwrap(node)
+        elif node.kind.name == "BINARY_OPERATOR" and node.type.kind.name == "BOOL":
+            operands = list(node.get_children())
+            if len(operands) != 2:
+                continue
+            left, right = operands
+            operator = data[left.extent.end.offset:right.extent.start.offset].strip()
+            if operator not in (b"==", b"!=", b"<", b">", b"<=", b">="):
+                continue
+            if re.fullmatch(rb"0[uU]?|nullptr", data[right.extent.start.offset:right.extent.end.offset]):
+                yield unwrap(left)
+
+
+def _value_edits(source, parse, *, arithmetic):
     data = source.encode("utf-8")
     directives = vm.parse_source_directives(source)[3]
     if len(directives) != 1 or not directives[0].get("symbol"):
@@ -390,22 +473,8 @@ def guard_edits(source, *, parse=None):
     for fn in (parse or parse_functions)(data):
         if fn.spelling != directives[0]["symbol"] and fn.linkage.name != "INTERNAL":
             continue
-        for node in fn.walk_preorder():
-            if node.kind.name == "UNEXPOSED_EXPR" and node.type.kind.name == "BOOL":
-                value = unwrap(node)
-            elif node.kind.name == "BINARY_OPERATOR" and node.type.kind.name == "BOOL":
-                operands = list(node.get_children())
-                if len(operands) != 2:
-                    continue
-                left, right = operands
-                operator = data[left.extent.end.offset:right.extent.start.offset].strip()
-                if operator not in (b"==", b"!=", b"<", b">", b"<=", b">="):
-                    continue
-                if not re.fullmatch(rb"0[uU]?|nullptr", data[right.extent.start.offset:right.extent.end.offset]):
-                    continue
-                value = unwrap(left)
-            else:
-                continue
+        inputs = _arithmetic_inputs if arithmetic else _guard_inputs
+        for value in inputs(fn, data):
             if value.kind.name not in ("DECL_REF_EXPR", "MEMBER_REF_EXPR") or not value.referenced:
                 continue
             if value.referenced.kind.name not in ("VAR_DECL", "PARM_DECL", "FIELD_DECL"):
@@ -430,7 +499,10 @@ def guard_edits(source, *, parse=None):
             for method in ("ThroughSimd", "ThroughCarry"):
                 expr = f"{ns}Ops::{method}(".encode() + text + b")"
                 variant = (b"" if include in data else include) + data[:a] + expr + data[b:]
-                yield f"guard_{a}_{method}", variant.decode()
+                kind = "arithmetic" if arithmetic else "guard"
+                yield f"{kind}_{a}_{method}", variant.decode()
+            if arithmetic and len(seen) >= 20:
+                return
 
 
 def parse_functions(data):

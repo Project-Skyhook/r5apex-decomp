@@ -20,9 +20,11 @@ import verify_match as vm
 
 
 TYPED_MODES = {
+    "arithmetic": ast_perm.arithmetic_edits,
     "ast": ast_perm.edits,
     "calls": ast_perm.call_edits,
     "fields": ast_perm.field_edits,
+    "floats": ast_perm.float_edits,
     "guards": ast_perm.guard_edits,
     "handles": ast_perm.handle_edits,
     "tables": ast_perm.table_edits,

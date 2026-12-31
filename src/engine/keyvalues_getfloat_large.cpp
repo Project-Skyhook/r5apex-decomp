@@ -1,24 +1,9 @@
 // Read numeric KeyValues fields.
-#include "tier0/platform.h"
+#include "tier1/keyvalues_node.h"
+#include "tier1/keyvalues_read.h"
 
-namespace KeyValueRead
-{
-struct Color
-{
-    byte r, g, b, a;
-};
-struct Key
-{
-    u64 symbol;
-    const char* string;
-    const wchar_t* wideString;
-    union { int integer; float number; Color color; };
-    byte reserved[12];
-    signed char type;
-};
-extern "C" Key* FindKey_1404744E0(Key*, const char*, bool);
-}
-using namespace KeyValueRead;
+using KeyValueTree::Key;
+
 
 extern "C" double WideToDouble_1411B2F04(const wchar_t*);
 extern "C" double StringToDouble_1411B2F0C(const char*);

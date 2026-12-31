@@ -1,3 +1,5 @@
+#include "networksystem/datacenter_directory.h"
+
 #include "network_value.h"
 #include "mathlib/atan2_turns.h"
 extern "C" int ParseWideInt_1411ADD54(const wchar_t*);
@@ -434,29 +436,8 @@ namespace src_u7 {
 
 namespace
 {
-struct Center
-{
-    byte reserved[0x40];
-    char name[64];
-    int region;
-    byte pad[36];
-    int sent;
-    int received;
-    float last;
-};
-
-static_assert(sizeof(Center) == 0xb4, "Datacenter stride");
-
-struct Directory
-{
-    int header;
-    Center centers[128];
-    byte reserved[4];
-    int best[29];
-    int selected;
-    int preferred;
-    bool ready;
-};
+using Datacenters::Directory;
+using Datacenters::Entry;
 
 struct Timeout
 {
@@ -477,7 +458,6 @@ struct ConVar
     int value;
 };
 
-extern "C" Directory g_Centers_16068CCC0;
 extern "C" ConVar* g_Requested_14173D548;
 extern "C" ConVar* g_Current_14173D198;
 extern "C" ConVar* g_Preferred_14173D238;
@@ -488,8 +468,8 @@ extern "C" int ChooseCenter_140246260(int, int);
 // @decomp va=0x1402464a0 symbol=UpdateSelection_1402464A0 status=cleaned name=Datacenters_UpdateSelection subsys=network
 extern "C" DECOMP_NOINLINE void UpdateSelection_1402464A0(int index)
 {
-    Directory& dir = g_Centers_16068CCC0;
-    Center& center = dir.centers[index];
+    Directory& dir = Datacenters::g_Centers_16068CCC0;
+    Entry& center = dir.entries[index];
     if (ChooseCenter_140246260(index, dir.best[center.region]) == index)
         dir.best[center.region] = index;
     if (ChooseCenter_140246260(index, dir.selected) != index)
@@ -509,7 +489,7 @@ extern "C" DECOMP_NOINLINE void UpdateSelection_1402464A0(int index)
 // @decomp va=0x1402461e0 symbol=Datacenter_GetLoss status=cleaned subsys=network
 extern "C" DECOMP_NOINLINE float Datacenter_GetLoss(int index)
 {
-    Center& dc = g_Centers_16068CCC0.centers[index];
+    Entry& dc = Datacenters::g_Centers_16068CCC0.entries[index];
     float now = float(FloatTime_140466C00());
     auto* timeoutConfig = g_PingTimeout_141734298;
     int sent = dc.sent;

@@ -1,3 +1,4 @@
+#include "game/server/animation_layer.h"
 // @decomp-flags /fp:precise
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
@@ -1457,7 +1458,7 @@ struct Collision
     byte pad[0x28];
     unsigned flags;
 };
-struct Layer { byte data[0x30]; };
+using ServerOverlay::Layer;
 struct Entity
 {
     void* methods;
@@ -1479,7 +1480,6 @@ struct Entity
 extern "C" Globals* g_Globals_14D4EC368;
 extern "C" void* g_Methods_1414DB6E8[];
 extern "C" Entity* BaseAnimatingOverlay_Constructor_140CCDB60(Entity*);
-extern "C" void InitLayer_140B424B0(Layer*, int, Entity*);
 extern "C" void SetCollisionFlags_140B72A90(Collision*, unsigned);
 extern "C" void Flush_140B75090(Collision*);
 extern "C" void Release_140B74D70(Collision*);
@@ -1515,7 +1515,7 @@ extern "C" DECOMP_NOINLINE Entity* InitOverlay_140B69700(Entity* self)
         Layer* layers = self->layers;
         int slot = i != -1 ? i : 0;
         MarkChanged(reinterpret_cast<Entity*>(reinterpret_cast<byte*>(layers) - 0x11f8));
-        InitLayer_140B424B0(&layers[slot], i, self);
+        ServerOverlay::InitLayer_140B424B0(&layers[slot], i, reinterpret_cast<u8*>(self));
     }
     self->count = 2;
     Set(self, self->color[0], 255);

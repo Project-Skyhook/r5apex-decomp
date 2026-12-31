@@ -1,3 +1,5 @@
+#include "networksystem/datacenter_directory.h"
+
 // @decomp-flags /fp:precise
 // Consolidated Source Engine decompilation unit.
 #include <intrin.h>
@@ -140,18 +142,9 @@ namespace src_m1 {
 
 namespace
 {
-struct Center
-{
-    byte reserved[168];
-    int attempts;
-    int samples;
-    float last;
-};
-struct Directory
-{
-    int count;
-    Center entries[128];
-};
+using Datacenters::Directory;
+using Datacenters::Entry;
+
 struct Setting
 {
     struct Methods
@@ -164,7 +157,6 @@ struct Setting
     int value;
 };
 struct RandomStream;
-extern "C" Directory g_Directory_16068CCC0;
 extern "C" byte g_Lock_160692708[];
 extern "C" bool g_PingPending_160692738;
 extern "C" bool g_Ready_160692744;
@@ -176,7 +168,6 @@ extern "C" double Plat_FloatTime();
 extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 extern "C" int RandomInt_1405A0140(RandomStream*, int, int);
-extern "C" float PacketLoss_1402461E0(int);
 extern "C" void SendPing_140246590(int);
 extern "C" void UpdateSelection_1402464A0(int);
 extern "C" void Report_140234980(const char*);
@@ -186,7 +177,7 @@ extern "C" void Finish_140247520();
 // @decomp va=0x140246eb0 symbol=PingCenters_140246EB0 status=cleaned name=Datacenter_PingCenters subsys=engine_core
 extern "C" void PingCenters_140246EB0()
 {
-    Directory& dir = g_Directory_16068CCC0;
+    Directory& dir = Datacenters::g_Centers_16068CCC0;
     if (!dir.count)
         return;
     float now = float(Plat_FloatTime());
@@ -198,8 +189,8 @@ extern "C" void PingCenters_140246EB0()
     for (int i = 0; i < dir.count; ++i)
     {
         int index = (i + start) % dir.count;
-        Center& entry = dir.entries[index];
-        if (entry.attempts >= g_Attempts_14173AE98->value)
+        Entry& entry = dir.entries[index];
+        if (entry.sent >= g_Attempts_14173AE98->value)
             continue;
         float last = _mm_cvtss_f32(_mm_load_ss(&entry.last));
         if (!(latest > last))
@@ -207,7 +198,7 @@ extern "C" void PingCenters_140246EB0()
         float elapsed = now - last;
         if (g_Interval_141734298->number > elapsed)
             continue;
-        ++entry.attempts;
+        ++entry.sent;
         entry.last = now;
         latest = now;
         SendPing_140246590(index);
@@ -220,7 +211,7 @@ extern "C" void PingCenters_140246EB0()
             UpdateSelection_1402464A0(i);
         for (int i = 0; i < dir.count; ++i)
         {
-            if (dir.entries[i].samples >= 0)
+            if (dir.entries[i].received >= 0)
             {
                 g_Ready_160692744 = true;
                 goto finish;
@@ -232,9 +223,9 @@ extern "C" void PingCenters_140246EB0()
         float best = 100;
         for (int i = 0; i < dir.count; ++i)
         {
-            if (dir.entries[i].samples)
+            if (dir.entries[i].received)
             {
-                float loss = float(_mm_cvtss_si32(_mm_set_ss(PacketLoss_1402461E0(i) * 100.0f)));
+                float loss = float(_mm_cvtss_si32(_mm_set_ss(Datacenters::Datacenter_GetLoss(i) * 100.0f)));
                 best = loss < best ? loss : best;
             }
         }

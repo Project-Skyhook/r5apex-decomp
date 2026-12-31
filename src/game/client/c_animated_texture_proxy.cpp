@@ -1,4 +1,5 @@
 #include "tier0/platform.h"
+#include "tier1/keyvalues_read.h"
 #include <cstring>
 
 namespace ClientAnimatedTexture
@@ -32,9 +33,6 @@ struct CAnimatedTextureProxy {
 
 extern "C" {
 void AssignTextureName_14047FA30(TextureName*, const char*, u64);
-const char* __fastcall KV_GetString_140474AE0(void* kv, const char* key, const char* def);
-float __fastcall KV_GetFloat_140474A20(void* kv, const char* key, float def);
-s32 __fastcall KV_GetInt_1404748F0(void* kv, const char* key, s32 def);
 }
 }
 
@@ -42,7 +40,7 @@ using namespace ClientAnimatedTexture;
 
 static FORCEINLINE bool LoadAnimation(CAnimatedTextureProxy* self, IMaterial* pMaterial, void* pKeyValues)
 {
-    const char* texVarName = KV_GetString_140474AE0(pKeyValues, "animatedTextureVar", "");
+    const char* texVarName = KeyValueRead::GetString(pKeyValues, "animatedTextureVar", "");
     if (!texVarName) {
         return false;
     }
@@ -50,7 +48,7 @@ static FORCEINLINE bool LoadAnimation(CAnimatedTextureProxy* self, IMaterial* pM
     if (self->m_nVar == -1) {
         return false;
     }
-    const char* frameVarName = KV_GetString_140474AE0(pKeyValues, "animatedTextureFrameNumVar", "");
+    const char* frameVarName = KeyValueRead::GetString(pKeyValues, "animatedTextureFrameNumVar", "");
     if (!frameVarName) {
         return false;
     }
@@ -59,14 +57,14 @@ static FORCEINLINE bool LoadAnimation(CAnimatedTextureProxy* self, IMaterial* pM
         return false;
     }
     self->m_pMat = pMaterial;
-    self->m_flRate = KV_GetFloat_140474A20(pKeyValues, "animatedTextureFrameRate", 15.0f);
-    self->m_bWrap = KV_GetInt_1404748F0(pKeyValues, "animationNoWrap", 0) == 0;
+    self->m_flRate = KeyValueRead::GetFloat(pKeyValues, "animatedTextureFrameRate", 15.0f);
+    self->m_bWrap = KeyValueRead::GetInt(pKeyValues, "animationNoWrap", 0) == 0;
     return true;
 }
 
 // @decomp va=0x1405b4540 symbol=ConditionalTexture_Init_1405B4540 status=cleaned name=CConditionalTextureProxy::Init subsys=client_entities
 extern "C" DECOMP_NOINLINE bool ConditionalTexture_Init_1405B4540(CAnimatedTextureProxy* self, IMaterial* pMaterial, void* pKeyValues) {
-    const char* texture = KV_GetString_140474AE0(pKeyValues, "onlyAnimateOnTexture", "");
+    const char* texture = KeyValueRead::GetString(pKeyValues, "onlyAnimateOnTexture", "");
     if (!texture)
         return false;
     AssignTextureName_14047FA30(&self->m_OnlyAnimateOnTexture, texture, strlen(texture) + 1);

@@ -26,6 +26,49 @@ class TypedEdits(unittest.TestCase):
                 raise
             raise unittest.SkipTest(str(error))
 
+    def test_scalar_float_sites(self):
+        src = """// UTF-8 α
+static float square(float x) { return x * x; }
+// @decomp va=0x140001000 symbol=Test
+float Test(float x, float y) { return (x - y) + square(x); }
+"""
+        rows = list(ast_perm.float_edits(src))
+        self.assertEqual(len(rows), 4)
+        self.assertTrue(all("α" in text for _, text in rows))
+        self.assertTrue(any("return ((x - y))" in text for _, text in rows))
+        self.assertTrue(any("return (x * x)" in text for _, text in rows))
+        self.assertTrue(any("_mm_sub_ss(_mm_set_ss(x), _mm_set_ss(y))" in text for _, text in rows))
+        self.assertTrue(any("_mm_mul_ss(_mm_set_ss(x), _mm_set_ss(x))" in text for _, text in rows))
+
+    def test_restricted_float_sites(self):
+        src = """float get();
+// @decomp va=0x140001000 symbol=Test
+float Test(float x, float y, volatile float z) { return EXPR; }
+"""
+        for expr in ("x++ + y", "x + get()", "z + x", "x * 2.0", "x += y", "x / missing"):
+            with self.subTest(expr):
+                self.assertFalse(list(ast_perm.float_edits(src.replace("EXPR", expr))))
+
+    def test_arithmetic_inputs(self):
+        src = """struct E { int* data; int count; };
+// @decomp va=0x140001000 symbol=Test
+int* Test(E* p, int slot) { return p->data + slot * p->count; }
+"""
+        rows = list(ast_perm.arithmetic_edits(src))
+        self.assertEqual(len(rows), 6)
+        for site in ("PointerOps::ThroughCarry(p->data)", "IndexOps::ThroughSimd(slot)",
+                     "IndexOps::ThroughCarry(p->count)"):
+            self.assertEqual(sum(site in text for _, text in rows), 1, site)
+        self.assertFalse(list(ast_perm.guard_edits(src)))
+
+    def test_restricted_arithmetic(self):
+        src = """struct E { volatile int count; };
+E* get();
+// @decomp va=0x140001000 symbol=Test
+int Test(int i) { i += 1; return get()->count + i++; }
+"""
+        self.assertFalse(list(ast_perm.arithmetic_edits(src)))
+
     def test_guard_reads(self):
         src = """// UTF-8 α
 struct S { int* data; unsigned count; };

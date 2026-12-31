@@ -122,6 +122,27 @@ With MSVC 19.13.26132.1 and the default flags, `python tools/search_drafts.py --
 
 The list refresh and the ping comparator share the integer lookup. In the comparator, enabling the same carry operation preserved the 334-byte length but changed the first instructions at +0x32. Keep the direct pointer check for that caller. Compare both functions with `python tools/verify_match.py --check-only src/game/client/c_datacenter_list_panel.cpp`.
 
+### Grouping scalar float operations
+
+With MSVC 19.13.26132.1, `python tools/search_drafts.py --list build/shorts.txt --mode floats` adds one pair of parentheses or tries one scalar SSE operation. The search keeps operand order and skips calls, volatile reads and assignments. Review the exact expression and its evaluation order before reusing a result.
+
+| Source | Flag changes | Isolated change | Before | After |
+| --- | --- | --- | ---: | ---: |
+| `game/server/projectile_safety.cpp` | Replace `/fp:fast` with `/fp:precise` | Use `_mm_sub_ss` for the X displacement only | 98.67% | 827 B exact |
+| `game/server/script_validated_extents.cpp` | Add `/fp:precise /d2SSAOptimizer-` | Replace `(x * x)` with `((x * x))` inside the sum of squares | 98.22% | 225 B exact |
+
+Revert just the listed change in a scratch copy, then run `python tools/verify_match.py --check-only` on both versions. The sizes stay fixed. In the projectile query, the first register change appears at +0x242. In the extents check, XMM4 and XMM2 trade places at +0x47. These effects depend on the surrounding expression and compiler flags.
+
+### Animation layer addressing
+
+With MSVC 19.13.26132.1 at the default flags, `game/server/reset_animation_layer.cpp` uses a conditional assignment for a slot of -1. Replacing it with a ternary expression moved the first difference to +0x04 and changed the length from 97 to 99 bytes. Keep the original index as the second argument of `InitLayer_140B424B0`. The offset alone uses the corrected slot. The `arithmetic` search mode tests transfers on pointer and integer operands such as the layer base.
+
+### Separate catch handlers
+
+MSVC can emit a catch handler separately from the main function. A matching main function does not establish that its handler matches. After compiling with `python tools/audit_relocs.py --compile --strict`, run `python tools/audit_catch_layouts.py --json build/catch_layouts.json`. Pass the same source paths to both commands when checking individual files.
+
+This diagnostic checks the lengths of recognized split COFF catch blocks against single-try, single-catch FH3 records. It returns a failure for a different length or an unsupported pair. Equal lengths still require instruction, relocation and unwind checks. Linked units are outside this diagnostic.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

@@ -61,3 +61,7 @@ static_assert(offsetof(ParticleCollection, attributes) == 0x228, "Particle attri
 }
 
 extern "C" void SetControlPointPosition_1405A8B20(ParticleStorage::ParticleCollection* self, s32 index, const Vector* value);
+
+// Basis arguments are forward, right, up. Storage keeps up at +0x24 and right at +0x30.
+extern "C" void SetControlPointOrientation_1405A8BF0(
+    ParticleStorage::ParticleCollection* self, s32 index, const Vector* forward, const Vector* right, const Vector* up);

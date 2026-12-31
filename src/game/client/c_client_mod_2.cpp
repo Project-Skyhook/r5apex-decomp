@@ -1,28 +1,12 @@
 // Parses UiData%u subkeys for a weapon or model descriptor and loads referenced UI assets.
 #include "tier0/platform.h"
+#include "tier1/keyvalues_node.h"
+#include "tier1/keyvalues_read.h"
 #include "tier0/pointer_bits.h"
 
 namespace
 {
-struct KeyValues
-{
-    byte pad_00[0x03];
-    byte m_bKeyNameLo;   // +0x03
-    byte pad_04[0x24];
-    byte type, reserved;
-    u16 m_nKeyNameHi;    // +0x2a
-    KeyValues* next;
-    KeyValues* child;
-};
-
-struct SymbolTable
-{
-    struct VTable
-    {
-        void* pad_00[0x20 / 8];
-        const char* (*String)(SymbolTable*, u32 sym);
-    }* vtable;
-};
+using KeyValues = KeyValueTree::Key;
 
 struct UiDataEntry
 {
@@ -51,13 +35,8 @@ struct UiAssetOwner
     float spread[4];
 };
 
-extern "C" SymbolTable g_KeyValuesSym_141F105C0;
-
-extern "C" float KV_GetFloat_140474A20(KeyValues*, const char*, float);
 extern "C" const char* TempFmt_140437B60(const char* fmt, ...);
 extern "C" void TempAppend_140437D00(const char* str);
-extern "C" KeyValues* KV_FindKey_1404744E0(KeyValues* kv, const char* name, bool create);
-extern "C" const char* KV_GetString_140474AE0(KeyValues* kv, const char* name, const char* defVal);
 extern "C" void Log_Warn_140464C60(const char* fmt, ...);
 extern "C" void* Asset_FindAligned_14046CD60(const char* path);
 extern "C" void* Asset_FindUnaligned_14046CD70(const char* path);
@@ -69,8 +48,9 @@ extern "C" int UiData_ParseArgs_1408E7670(UiAssetOwner* self, KeyValues* argsKv)
 
 static FORCEINLINE const char* KV_GetName(KeyValues* kv)
 {
-    u32 sym = (static_cast<u32>(kv->m_nKeyNameHi) << 8) | kv->m_bKeyNameLo;
-    return g_KeyValuesSym_141F105C0.vtable->String(&g_KeyValuesSym_141F105C0, sym);
+    u32 sym = (static_cast<u32>(kv->nameHigh) << 8) | kv->nameLow;
+    auto* system = KeyValueTree::GetSystem();
+    return system->GetStringForSymbol(static_cast<int>(sym));
 }
 
 static FORCEINLINE void* FindAsset(const char* path)
@@ -110,26 +90,26 @@ static FORCEINLINE void ParseRange(UiAssetOwner* const& self, ArgRange& range, K
 static FORCEINLINE KeyValues* FirstSection(KeyValues* child)
 {
     while (child && child->type)
-        child = child->next;
+        child = child->peer;
     return child;
 }
 
 // @decomp va=0x1408e7930 symbol=ParseCrosshairData_1408E7930 status=cleaned name=ParseCrosshairData subsys=client_entities
 extern "C" DECOMP_NOINLINE void ParseCrosshairData_1408E7930(UiAssetOwner* self, KeyValues* kv)
 {
-    KeyValues* root = KV_FindKey_1404744E0(kv, "RUI_CrosshairData", false);
+    KeyValues* root = FindKey_1404744E0(kv, "RUI_CrosshairData", false);
     if (!root)
         return;
-    KeyValues* defaults = KV_FindKey_1404744E0(root, "DefaultArgs", false);
+    KeyValues* defaults = FindKey_1404744E0(root, "DefaultArgs", false);
     ParseRange(self, self->defaults, defaults);
     int i = 0;
     for (auto* section = FirstSection(root->child); PointerOps::ThroughSimd(section);
-         section = section ? FirstSection(section->next) : nullptr)
+         section = section ? FirstSection(section->peer) : nullptr)
     {
         if (section == defaults || !section)
             continue;
 
-        char* uiPath = const_cast<char*>(TempFmt_140437B60("%s", KV_GetString_140474AE0(section, "ui", "")));
+        char* uiPath = const_cast<char*>(TempFmt_140437B60("%s", GetString_140474AE0(section, "ui", "")));
         if (!*uiPath)
         {
             Log_Warn_140464C60(
@@ -153,8 +133,8 @@ extern "C" DECOMP_NOINLINE void ParseCrosshairData_1408E7930(UiAssetOwner* self,
         }
 
         ArgRange& range = self->ranges[i];
-        self->spread[i] = KV_GetFloat_140474A20(section, "base_spread", 0.0f);
-        ParseRange(self, range, KV_FindKey_1404744E0(section, "Args", false));
+        self->spread[i] = KeyValues_GetFloat_140474A20(section, "base_spread", 0.0f);
+        ParseRange(self, range, FindKey_1404744E0(section, "Args", false));
         ++i;
     }
 }
@@ -167,11 +147,11 @@ extern "C" DECOMP_NOINLINE void UiData_Parse_1408E7F20(UiAssetOwner* self, KeyVa
     for (u32 i = 0; i < 32; ++i)
     {
         UiDataEntry* entry = &self->m_UiData[i];
-        KeyValues* section = KV_FindKey_1404744E0(kv, TempFmt_140437B60("UiData%u", i + 1), false);
+        KeyValues* section = FindKey_1404744E0(kv, TempFmt_140437B60("UiData%u", i + 1), false);
         if (!section)
             continue;
 
-        char* uiPath = const_cast<char*>(TempFmt_140437B60("%s", KV_GetString_140474AE0(section, "ui", "")));
+        char* uiPath = const_cast<char*>(TempFmt_140437B60("%s", GetString_140474AE0(section, "ui", "")));
         if (!*uiPath)
         {
             Log_Warn_140464C60(
@@ -194,8 +174,8 @@ extern "C" DECOMP_NOINLINE void UiData_Parse_1408E7F20(UiAssetOwner* self, KeyVa
             continue;
         }
 
-        entry->m_nMeshOff = UiData_AddString_1408E3230(self, KV_GetString_140474AE0(section, "mesh", ""));
-        entry->m_nAttachOff = UiData_AddString_1408E3230(self, KV_GetString_140474AE0(section, "attach", ""));
+        entry->m_nMeshOff = UiData_AddString_1408E3230(self, GetString_140474AE0(section, "mesh", ""));
+        entry->m_nAttachOff = UiData_AddString_1408E3230(self, GetString_140474AE0(section, "attach", ""));
 
         if (!entry->m_nMeshOff && !entry->m_nAttachOff)
         {
@@ -219,7 +199,7 @@ extern "C" DECOMP_NOINLINE void UiData_Parse_1408E7F20(UiAssetOwner* self, KeyVa
         if (entry->m_nMeshOff)
             entry->m_nMeshHash = HashString(self->m_szStrings + entry->m_nMeshOff);
 
-        int argCount = UiData_ParseArgs_1408E7670(self, KV_FindKey_1404744E0(section, "Args", false));
+        int argCount = UiData_ParseArgs_1408E7670(self, FindKey_1404744E0(section, "Args", false));
         entry->m_nArgStart = static_cast<u16>(self->m_nArgCount);
         entry->m_nArgCount = static_cast<u16>(argCount);
         self->m_nArgCount += argCount;

@@ -1,51 +1,14 @@
+// Refresh datacenter ping and packet loss rows.
+#include "networksystem/datacenter_directory.h"
 #include "tier0/pointer_bits.h"
-// Datacenter list panel: populates and refreshes datacenter ping and packet loss rows.
-#include "tier0/platform.h"
+#include "tier1/keyvalues_node.h"
+#include "tier1/keyvalues_read.h"
 #include <intrin.h>
 #include <cstring>
 
 namespace
 {
-struct KeyValuesAlloc
-{
-    struct VTable
-    {
-        void* pad0;
-        void* (*Alloc)(KeyValuesAlloc*, size_t sz);
-        void (*Free)(KeyValuesAlloc*, void* mem);
-    }* vtable;
-};
-
-struct KeyValues
-{
-    byte pad_00[8];
-    const char* m_sValue;   // +0x08
-    const wchar_t* m_wsValue; // +0x10
-    union
-    {
-        int m_iValue;
-        float m_flValue;
-    };                      // +0x18
-    byte pad_1c[0xc];
-    char m_iDataType;       // +0x28
-};
-
-struct DatacenterEntry
-{
-    char m_szDisplayName[64];
-    char name[64];
-    byte reserved80[0x24];
-    int m_nPing;                // +0xa4
-    byte pad_a8[0xc];
-};
-
-static_assert(sizeof(DatacenterEntry) == 0xb4, "Datacenter stride");
-
-struct DatacenterPool
-{
-    int m_nCount;
-    DatacenterEntry m_Entries[128]; // +0x04
-};
+using KeyValues = KeyValueTree::Key;
 
 struct ClientMode
 {
@@ -83,19 +46,14 @@ struct CDatacenterListPanel
 };
 
 extern "C" ClientMode* g_pClientMode_14D415040;
-extern "C" KeyValuesAlloc g_KeyValuesAlloc_141F105C0;
 extern "C" int g_DatacenterGen_160692748;
 extern "C" int g_SelectedDatacenter_16069273C;
-extern "C" DatacenterPool g_DatacenterPool_16068CCC0;
 
-extern "C" float Datacenter_GetLoss(int idx);
 extern "C" KeyValues* InitKeyValueString_140472DC0(KeyValues* mem, const char* name, const char* key, const char* val);
-extern "C" KeyValues* FindKey_1404744E0(KeyValues* kv, const char* name, bool create);
 extern "C" void SetString_140474FD0(KeyValues* kv, const char* val);
 extern "C" void DestroyKeyValues_140473210(KeyValues* kv);
 extern "C" int ParseInt_1411ADD80(const char* str);
 extern "C" int ParseWideInt_1411ADD54(const wchar_t* str);
-extern "C" const char* GetString_140474AE0(KeyValues*, const char*, const char*);
 
 template<bool Stage = true>
 static FORCEINLINE int KV_GetInt(KeyValues* kv, const char* key, int defaultVal)
@@ -103,18 +61,18 @@ static FORCEINLINE int KV_GetInt(KeyValues* kv, const char* key, int defaultVal)
     KeyValues* dat = FindKey_1404744E0(kv, key, false);
     if (Stage ? PointerOps::ThroughCarry(dat) : dat)
     {
-        switch (dat->m_iDataType)
+        switch (dat->type)
         {
         case 1:
-            return ParseInt_1411ADD80(dat->m_sValue);
+            return ParseInt_1411ADD80(dat->string);
         case 3:
-            return static_cast<int>(dat->m_flValue);
+            return static_cast<int>(dat->number);
         case 5:
-            return ParseWideInt_1411ADD54(dat->m_wsValue);
+            return ParseWideInt_1411ADD54(dat->wideString);
         case 7:
             return 0;
         default:
-            return dat->m_iValue;
+            return dat->integer;
         }
     }
     return defaultVal;
@@ -125,8 +83,8 @@ static FORCEINLINE void KV_SetInt(KeyValues* kv, const char* key, int val)
     KeyValues* dat = FindKey_1404744E0(kv, key, true);
     if (dat)
     {
-        dat->m_iValue = val;
-        dat->m_iDataType = 2;
+        dat->integer = val;
+        dat->type = 2;
     }
 }
 }
@@ -182,7 +140,7 @@ extern "C" DECOMP_NOINLINE void CDatacenterListPanel_UpdateList_14092E070(CDatac
         return;
 
     s64 gen = g_DatacenterGen_160692748;
-    int count = g_DatacenterPool_16068CCC0.m_nCount;
+    int count = Datacenters::g_Centers_16068CCC0.count;
     bool changed = false;
 
     if (gen != self->m_nLastGeneration)
@@ -196,12 +154,13 @@ extern "C" DECOMP_NOINLINE void CDatacenterListPanel_UpdateList_14092E070(CDatac
         for (int i = 0; i < count; ++i)
         {
             changed = true;
-            const char* displayName = PointerOps::ThroughCarry(g_DatacenterPool_16068CCC0.m_Entries[i].m_szDisplayName);
+            const char* displayName = PointerOps::ThroughCarry(Datacenters::g_Centers_16068CCC0.entries[i].displayName);
             const char* name = g_pClientMode_14D415040->vtable->GetDatacenterName(g_pClientMode_14D415040, i);
-            int ping = g_DatacenterPool_16068CCC0.m_Entries[i].m_nPing;
-            int loss = _mm_cvtss_si32(_mm_set_ss(Datacenter_GetLoss(i) * 100.0f));
+            int ping = Datacenters::g_Centers_16068CCC0.entries[i].averagePing;
+            int loss = _mm_cvtss_si32(_mm_set_ss(Datacenters::Datacenter_GetLoss(i) * 100.0f));
 
-            void* mem = g_KeyValuesAlloc_141F105C0.vtable->Alloc(&g_KeyValuesAlloc_141F105C0, 0x50);
+            auto* system = KeyValueTree::GetSystem();
+            void* mem = system->Alloc(sizeof(KeyValues));
             KeyValues* kv = mem ? InitKeyValueString_140472DC0(static_cast<KeyValues*>(mem), "datacenter", "displayName", displayName) : nullptr;
             KeyValues* nameKey = FindKey_1404744E0(kv, "name", true);
             if (nameKey)
@@ -213,7 +172,7 @@ extern "C" DECOMP_NOINLINE void CDatacenterListPanel_UpdateList_14092E070(CDatac
             if (kv)
             {
                 DestroyKeyValues_140473210(kv);
-                g_KeyValuesAlloc_141F105C0.vtable->Free(&g_KeyValuesAlloc_141F105C0, kv);
+                system->Free(kv);
             }
         }
     }
@@ -221,13 +180,13 @@ extern "C" DECOMP_NOINLINE void CDatacenterListPanel_UpdateList_14092E070(CDatac
     for (int i = 0; i < count; ++i)
     {
         KeyValues* kv = self->vtable->GetItemData(self, i);
-        int ping = g_DatacenterPool_16068CCC0.m_Entries[i].m_nPing;
+        int ping = Datacenters::g_Centers_16068CCC0.entries[i].averagePing;
         if (KV_GetInt(kv, "ping", -1) != ping)
         {
             KV_SetInt(kv, "ping", ping);
             changed = true;
         }
-        int loss = _mm_cvtss_si32(_mm_set_ss(Datacenter_GetLoss(i) * 100.0f));
+        int loss = _mm_cvtss_si32(_mm_set_ss(Datacenters::Datacenter_GetLoss(i) * 100.0f));
         if (KV_GetInt(kv, "loss", -1) != loss)
         {
             KV_SetInt(kv, "loss", loss);

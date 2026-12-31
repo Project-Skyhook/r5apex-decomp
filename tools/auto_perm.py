@@ -814,6 +814,56 @@ def pointer_receivers(src: str, target_va: str | None = None,
     return results
 
 
+_INDEX_DECL = re.compile(
+    r"\b(?:const\s+)?(?:[su](?:8|16|32)|byte|(?:unsigned|signed)(?:\s+(?:int|short|char))?|int|short|char)"
+    r"\s+([A-Za-z_]\w*)\s*(?=[=;,)]|$)"
+)
+
+
+def index_uses(src: str, target_va: str | None = None, max_variants: int = 24) -> list[tuple[str, str]]:
+    """Try SIMD and carry transfers on integer subscripts in one function."""
+    selected = _select_argument_definition(src, target_va, "--index-uses")
+    if selected is None or max_variants <= 0:
+        return []
+    code, _, signature, begin, end = selected
+    body = code[begin:end]
+    names = {m[1] for arg in signature["params"].split(",") if (m := _INDEX_DECL.fullmatch(arg.strip()))}
+    macros = set(re.findall(r"(?m)^[ \t]*#\s*define\s+(\w+)", src))
+    if macros.intersection({"ThroughSimd", "ThroughCarry", "IndexOps"}) or re.search(r"\\\r?\n|<%|%>|%:", body):
+        return []
+    sites = []
+    # Require an expression before the subscripted operand to avoid array declarations.
+    pattern = re.compile(
+        r"(?:\breturn\s+|[=(&,+*/!?|:]\s*|\)\s*(?=\[))"
+        r"(?:[A-Za-z_]\w*(?:(?:->|\.)\w+)*\s*)?\[\s*([A-Za-z_]\w*)\s*\]"
+    )
+    for match in pattern.finditer(body):
+        name = match[1]
+        if name in macros:
+            continue
+        if name not in names and not any(decl[1] == name for decl in _INDEX_DECL.finditer(body, 0, match.start())):
+            continue
+        sites.append((begin + match.start(1), begin + match.end(1)))
+        if len(sites) >= max_variants:
+            break
+    include = '#include "tier0/index_bits.h"\n'
+    if include.rstrip() in src[:begin].splitlines():
+        include = ""
+    groups = [(i,) for i in range(len(sites))]
+    if len(sites) > 1:
+        groups.insert(0, tuple(range(len(sites))))
+    if len(sites) > 2:
+        groups.extend(itertools.islice(itertools.combinations(range(len(sites)), 2), max_variants))
+    variants = []
+    for group, method in itertools.islice(itertools.product(groups, ("ThroughSimd", "ThroughCarry")), max_variants):
+        candidate = src
+        for i in reversed(group):
+            a, b = sites[i]
+            candidate = candidate[:a] + f"IndexOps::{method}(" + src[a:b] + ")" + candidate[b:]
+        variants.append((f"index_{method}_" + "_".join(map(str, group)), include + candidate))
+    return variants
+
+
 _SCALAR_TYPE = r"(?:int|(?:unsigned|signed)(?:[ \t]+int)?)"
 _SCALAR_NAME = r"[A-Za-z_]\w*"
 _SCALAR_DECL = rf"(?:(?P<const>const)[ \t]+)?(?P<type>{_SCALAR_TYPE})[ \t]+(?P<name>{_SCALAR_NAME})"
@@ -1097,6 +1147,8 @@ def main() -> None:
                       help="Test carry and SIMD transfers at annotated pointer receiver uses")
     mode.add_argument("--scalar-uses", action="store_true",
                       help="Test carry and SIMD transfers at simple by-value integer reads")
+    mode.add_argument("--index-uses", action="store_true",
+                      help="Test SIMD and carry transfers at individual and paired integer array indices")
     mode.add_argument("--order-lines", metavar="FIRST-LAST",
                       help="Only reorder 2-6 adjacent stores you have checked for independence")
     ap.add_argument("--jobs", "-j", type=int, default=8, help="Parallel compile workers (default 8)")
@@ -1121,6 +1173,8 @@ def main() -> None:
         generator = pointer_receivers
     elif args.scalar_uses:
         generator = scalar_uses
+    elif args.index_uses:
+        generator = index_uses
     materializing = args.materialize or args.materialize_simd or generator is not None
 
     src_path = Path(args.file).resolve()

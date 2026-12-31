@@ -1,5 +1,5 @@
 #include "tier0/platform.h"
-#include <emmintrin.h>
+#include "tier0/index_bits.h"
 
 namespace
 {
@@ -28,6 +28,8 @@ struct MaterialMethods { void* pad[126]; Context* (*GetContext)(MaterialSystem*)
 struct MaterialSystem { MaterialMethods* methods; };
 struct Job { u64 state; byte pad[56]; };
 extern "C" Job g_Jobs_167EE3E20[];
+extern "C" u32 g_Handles_1655B4774[16];
+extern "C" u32 g_HandleCount_1655B47B4;
 extern "C" u32 g_FrameJobs_14D414738[2];
 extern "C" MaterialSystem* g_Materials_14D40B378;
 extern "C" u8 g_Thread_14B383390;
@@ -56,4 +58,23 @@ extern "C" DECOMP_NOINLINE void WaitAndDrawFrame_14075CFA0(void* view, Frame* fr
         WaitForJob_14045BF20(frame->secondary, 1ull << g_Thread_14B383390, ~0ull);
     ScopedContext guard = { g_Materials_14D40B378->methods->GetContext(g_Materials_14D40B378) };
     DrawFrame_14075EBE0(guard.context, view, frame, mode);
+}
+
+// @decomp va=0x140917640 symbol=HasStaleHandle_140917640 status=cleaned name=HasStaleHandle subsys=client_entities
+extern "C" DECOMP_NOINLINE bool HasStaleHandle_140917640()
+{
+    const u32 count = g_HandleCount_1655B47B4;
+    for (u32 i = 0; i < count; ++i)
+    {
+        const u32 index = IndexOps::ThroughSimd(i);
+        const u32 handle = g_Handles_1655B4774[index];
+        const u64 state = static_cast<volatile Job&>(g_Jobs_167EE3E20[handle & 0xfff]).state;
+        const u32 serial = static_cast<u32>(state >> 32);
+        unsigned serialBits, handleBits;
+        _addcarry_u32(0, serial & 0xffffc000, 0, &serialBits);
+        _addcarry_u32(0, handle & 0xffffc000, 0, &handleBits);
+        if (serialBits != handleBits)
+            return true;
+    }
+    return false;
 }

@@ -1,4 +1,5 @@
-#include "tier0/platform.h"
+#include "tier0/pointer_bits.h"
+#include "tier0/index_bits.h"
 
 namespace
 {
@@ -44,9 +45,22 @@ struct Resources
     byte pad2C[12];
     u32 flags;
     Owner* owner;
-    byte pad48[8];
+    u16 prev, next;
+    byte pad4C[4];
 };
 static_assert(sizeof(Resources) == 80, "Texture entry size");
+
+struct TexturePool
+{
+    Resources* m_pElems;     // +0x00
+    u8          pad_08[0x10];
+    u16         m_nHead;      // +0x18
+    u16         m_nTail;      // +0x1A
+    u16         m_nFirstFree; // +0x1C
+    u16         m_nCount;     // +0x1E
+    u8          pad_20[0x02];
+    u16         m_nUsed;      // +0x22
+};
 
 struct TextureDictionary
 {
@@ -118,4 +132,26 @@ extern "C" DECOMP_NOINLINE void TextureDictionary_SetMaterialReference(TextureDi
             dst->owner = src->owner;
         }
     }
+}
+
+// @decomp va=0x14053a500 symbol=TexturePool_RemoveAll status=cleaned name=TexturePool_RemoveAll subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void TexturePool_RemoveAll(TexturePool* self)
+{
+    if (self->m_nUsed == 0xFFFF)
+        return;
+    u16 cur = self->m_nHead;
+    while (cur != 0xFFFF)
+    {
+        Resources* e = &PointerOps::ThroughSimd(self->m_pElems)[IndexOps::ThroughSimd(cur)];
+        u16 next = e->next;
+        PanelResources_Shutdown(e);
+        e->prev = cur;
+        e->next = (next == 0xFFFF) ? self->m_nFirstFree : next;
+        cur = next;
+    }
+    if (self->m_nHead != 0xFFFF)
+        self->m_nFirstFree = self->m_nHead;
+    self->m_nCount = 0;
+    self->m_nHead = 0xFFFF;
+    self->m_nTail = 0xFFFF;
 }

@@ -436,23 +436,35 @@ namespace
 {
 struct Center
 {
-    byte reserved[0x44];
+    byte reserved[0x40];
     char name[64];
     int region;
     byte pad[36];
-    int samples;
-    int flags;
+    int sent;
+    int received;
+    float last;
 };
+
+static_assert(sizeof(Center) == 0xb4, "Datacenter stride");
 
 struct Directory
 {
+    int header;
     Center centers[128];
-    byte reserved[8];
+    byte reserved[4];
     int best[29];
     int selected;
     int preferred;
     bool ready;
 };
+
+struct Timeout
+{
+    byte reserved[0x68];
+    float value;
+};
+extern "C" Timeout* volatile g_PingTimeout_141734298;
+extern "C" double FloatTime_140466C00();
 
 struct ConVar
 {
@@ -490,8 +502,27 @@ extern "C" DECOMP_NOINLINE void UpdateSelection_1402464A0(int index)
         g_Current_14173D198->methods->SetValue(g_Current_14173D198, center.name);
         g_Preferred_14173D238->methods->SetValue(g_Preferred_14173D238, center.name);
     }
-    if (!dir.ready && center.samples >= g_MinSamples_141738D28->value)
+    if (!dir.ready && center.sent >= g_MinSamples_141738D28->value)
         dir.ready = true;
+}
+
+// @decomp va=0x1402461e0 symbol=Datacenter_GetLoss status=cleaned subsys=network
+extern "C" DECOMP_NOINLINE float Datacenter_GetLoss(int index)
+{
+    Center& dc = g_Centers_16068CCC0.centers[index];
+    float now = float(FloatTime_140466C00());
+    auto* timeoutConfig = g_PingTimeout_141734298;
+    int sent = dc.sent;
+    const float last = *static_cast<const volatile float*>(&dc.last);
+    const float threshold = last + timeoutConfig->value;
+    int received = *static_cast<volatile int*>(&dc.received);
+    if (threshold >= now)
+    {
+        --sent;
+        if (sent <= received)
+            sent = received;
+    }
+    return 1.0f - float(received) / float(sent);
 }
 } // namespace src_u7
 

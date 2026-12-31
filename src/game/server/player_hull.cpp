@@ -1,5 +1,5 @@
 // @decomp-flags /fp:precise
-#include "mathlib/vector.h"
+#include "mathlib/trace_ray.h"
 
 namespace PlayerHull
 {
@@ -19,15 +19,7 @@ struct Player
     Vector mins, maxs;
 };
 
-struct alignas(16) Ray
-{
-    byte pad[0x50];
-    void* transform;
-    byte pad1[8];
-    int group;
-    int flags;
-    byte tail[8];
-};
+using Collision::Ray;
 
 struct Filter
 {
@@ -69,7 +61,6 @@ extern "C" Engine* trace_14D4EC380;
 extern "C" ConVar* debug_142394A18;
 extern "C" byte filterTable_1414F5BE0[];
 extern "C" void UpdateOrigin_140D00790(Player*);
-extern "C" void InitRay_140229510(Ray*, const Vector*, const Vector*, const Vector*, const Vector*, const Vector*);
 extern "C" void Particles_ApplyFade_140B37D60(Trace*, const Vector*);
 extern "C" void InvalidatePhysics_140B5DFD0(Player*, int);
 extern "C" void SetLocalOrigin_140D02180(Player*, const Vector*);

@@ -259,60 +259,14 @@ extern "C" void SpatialPart_EnumBox_WEP(void* part, s32 mask, const RayBox4_WEP*
 // FP_FAM 09: Piecewise linear tick-based gravity ramp (2x 165B)
 // =========================================================================
 
-struct GlobalVars_WEP
-{
-    u8 pad_00[0x28];
-    f32 m_flCurTime; // +0x28
-    u8 pad_2c[0x14];
-    s32 m_nTickCount; // +0x40
-};
+#include "game/shared/projectile_tick_ramp.h"
 
 extern "C" GlobalVars_WEP* g_pGlobals_Cl_WEP;
-extern "C" GlobalVars_WEP* g_pGlobals_Sv_WEP;
-
-template <u32 OutOff, u32 BaseOff>
-static __forceinline void UpdateTickRamp_Impl_WEP(u8* self, GlobalVars_WEP* gp)
-{
-    if (!*(u8*)(self + BaseOff))
-        return;
-    s32 tick = gp->m_nTickCount;
-    s32 endTick = *(s32*)(self + BaseOff + 0x18);
-    f32 val;
-    if (tick >= endTick)
-    {
-        val = *(f32*)(self + BaseOff + 0x1c);
-    }
-    else
-    {
-        s32 midTick = *(s32*)(self + BaseOff + 0x10);
-        if (tick >= midTick)
-        {
-            f32 midVal = *(f32*)(self + BaseOff + 0x14);
-            f32 endVal = *(f32*)(self + BaseOff + 0x1c);
-            val = ((f32)(tick - midTick) / (f32)(endTick - midTick)) * (endVal - midVal) + midVal;
-        }
-        else if (tick >= *(s32*)(self + BaseOff + 0x08))
-        {
-            val = *(f32*)(self + BaseOff + 0x0c);
-        }
-        else
-        {
-            val = *(f32*)(self + BaseOff + 0x04);
-        }
-    }
-    *(f32*)(self + OutOff) = val;
-}
 
 // @decomp va=0x1409ff2b0 symbol=Projectile_UpdateTickRamp_Cl_1409ff2b0 status=cleaned name=sub_1409ff2b0 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void Projectile_UpdateTickRamp_Cl_1409ff2b0(u8* self)
 {
     UpdateTickRamp_Impl_WEP<0x4d0, 0x2808>(self, g_pGlobals_Cl_WEP);
-}
-
-// @decomp va=0x140fc3f40 symbol=Projectile_UpdateTickRamp_Sv_140fc3f40 status=cleaned name=sub_140fc3f40 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void Projectile_UpdateTickRamp_Sv_140fc3f40(u8* self)
-{
-    UpdateTickRamp_Impl_WEP<0x398, 0x24a8>(self, g_pGlobals_Sv_WEP);
 }
 
 // =========================================================================

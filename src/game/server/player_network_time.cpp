@@ -40,23 +40,45 @@ static FORCEINLINE Entity* Resolve(u32 h)
     const auto& slot = ServerHandles::g_EntInfoList_14241F1A8[index];
     return slot.serial == serial ? reinterpret_cast<Entity*>(slot.entity) : nullptr;
 }
-}
 
-// @decomp va=0x140dd9d00 size=198 symbol=SetPlayerTime_140DD9D00 status=cleaned subsys=server_and_world
-extern "C" DECOMP_NOINLINE void SetPlayerTime_140DD9D00(u8* self, const char* name, float value)
+static FORCEINLINE Entity* ResolvePlayerVariable(u8* self, const char* name, int& index)
 {
     bool alternate;
-    int index;
     {
         bool useAlt;
         index = FindSlot_140BFA410(name, &useAlt);
         if (index < 0)
-            return;
+            return nullptr;
         alternate = useAlt;
     }
     u32 handle = alternate ? *reinterpret_cast<u32*>(self + 0x7a84) : *reinterpret_cast<u32*>(self + 0x7a80);
     Entity* entity = Resolve<false>(handle);
     _ReadWriteBarrier();
+    return entity;
+}
+}
+
+// @decomp va=0x140dd9a70 size=200 symbol=CPlayer_SetPlayerNetBool status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void CPlayer_SetPlayerNetBool(u8* self, const char* name, bool value)
+{
+    int index;
+    Entity* entity = ResolvePlayerVariable(self, name, index);
+    if (!entity)
+        return;
+    if (g_NetVars_169509820[index].type != 0)
+    {
+        DevWarning_8ddb70("Network var \"%s\" is not a bool", name);
+        return;
+    }
+    using Set = void (*)(Entity*, int, bool);
+    reinterpret_cast<Set>(entity->methods[0x8f0 / 8])(entity, g_NetVars_169509820[index].offset, value);
+}
+
+// @decomp va=0x140dd9d00 size=198 symbol=SetPlayerTime_140DD9D00 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetPlayerTime_140DD9D00(u8* self, const char* name, float value)
+{
+    int index;
+    Entity* entity = ResolvePlayerVariable(self, name, index);
     if (!entity)
         return;
     if (g_NetVars_169509820[index].type != 6)

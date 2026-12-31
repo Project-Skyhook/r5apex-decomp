@@ -50,3 +50,22 @@ extern "C" DECOMP_NOINLINE void* Render_AllocScratch(s32 count, ScratchDesc* __r
     }
     return ptr;
 }
+
+// @decomp va=0x140408dd0 symbol=Render_AllocRemainingScratch status=cleaned subsys=rendering
+extern "C" DECOMP_NOINLINE void* Render_AllocRemainingScratch(ScratchDesc* desc, s32 tag)
+{
+    auto* banks = reinterpret_cast<const s32*>(__ImageBase + 0x271fcfb8);
+    auto* remaining = reinterpret_cast<const u32*>(__ImageBase + 0xd3fc4d0);
+    auto* overflow = __ImageBase + 0xd3fc4e0;
+    auto* tagOverflow = __ImageBase + 0xd3fc4e4;
+    const s64 index = tag;
+    const s64 bank = banks[g_ActiveScratchIdx_1671FCFF8];
+    const u32 count = remaining[bank] / desc->stride;
+    if (count == 0)
+    {
+        overflow[bank] = 1;
+        tagOverflow[index] = 1;
+        return nullptr;
+    }
+    return Render_AllocScratch(static_cast<s32>(count), desc, tag);
+}

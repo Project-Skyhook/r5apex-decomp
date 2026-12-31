@@ -469,29 +469,6 @@ extern "C" DECOMP_NOINLINE s32 SQ_HasValidInstanceUserData_M(SQVM_M* v)
     return 1;
 }
 
-// @decomp va=0x1410576d0 symbol=SQ_PushActiveContext_M status=cleaned name=SQ_PushActiveContext_M subsys=audio_and_miles
-extern "C" DECOMP_NOINLINE void SQ_PushActiveContext_M(SQScriptContext_M* pCtx)
-{
-    s32 nSlot;
-    s64 nBase;
-    s32* pCounter;
-    if (pCtx->m_nContextMode38 == 0 && g_nSQMainThreadId != -1 && g_nSQMainThreadId != g_nSQCurrentThreadId)
-    {
-        nBase = 0x200;
-        nSlot = g_nSQDeferredCtxCount;
-        pCounter = &g_nSQDeferredCtxCount;
-    }
-    else
-    {
-        nBase = 0;
-        nSlot = g_nSQActiveCtxCount;
-        pCounter = &g_nSQActiveCtxCount;
-    }
-    ++pCtx->m_nActiveCount34;
-    g_pSQCtxStacks[nSlot + nBase] = pCtx;
-    *pCounter = nSlot + 1;
-}
-
 // @decomp va=0x1410799d0 symbol=SQ_FoldAstRecursive_M status=cleaned name=SQ_FoldAstRecursive_M subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE SQAstNode_M* SQ_FoldAstRecursive_M(void* pCtx, SQAstNode_M* pNode, SQAstNode_M* pParent)
 {
@@ -1062,4 +1039,3 @@ extern "C"
     extern u8 g_aSQAstKindFlags_M11[256][2];
     extern void SQ_EmitPopResult_M11(SQEmitState_M11* pState);
 }
-

@@ -1,21 +1,12 @@
-// Server AI sorted record insertion helper.
-#include "tier0/platform.h"
+// @decomp-ltcg
+// @decomp-flags /fp:precise
+#include "tier0/memalloc.h"
+#include <intrin.h>
 
 namespace AISortedRecords
 {
-struct Allocator
-{
-    virtual void Unknown0();
-    virtual void* Alloc(size_t);
-    virtual void Unknown2();
-    virtual void* Realloc(void*, size_t);
-    virtual void Unknown4();
-    virtual void Free(void*);
-};
-extern Allocator* allocator_14D40B538;
-extern Allocator* Create_140462930();
-
-struct Record { u64 payload; unsigned key, index; };
+struct Hint;
+struct Record { Hint* payload; unsigned key; };
 struct Records
 {
     Record* data;
@@ -51,26 +42,26 @@ static FORCEINLINE void Grow(Records& records, s64 requested)
             while (size < requested)
                 size = (size + requested) / 2;
     }
-    auto allocator = allocator_14D40B538;
+    auto allocator = g_pMemAlloc_14D40B538;
     records.capacity = size;
     if (records.data)
     {
         auto old = records.data;
         if (!allocator)
         {
-            allocator = Create_140462930();
+            allocator = CreateGlobalMemAlloc_140462930();
             old = records.data;
             size = records.capacity;
-            allocator_14D40B538 = allocator;
+            g_pMemAlloc_14D40B538 = allocator;
         }
-        records.data = static_cast<Record*>(allocator->Realloc(old, size * sizeof(Record)));
+        records.data = static_cast<Record*>(allocator->ReallocImpl(old, size * sizeof(Record)));
     }
     else
     {
         auto bytes = size * sizeof(Record);
         if (!allocator)
-            allocator_14D40B538 = allocator = Create_140462930();
-        records.data = static_cast<Record*>(allocator->Alloc(bytes));
+            g_pMemAlloc_14D40B538 = allocator = CreateGlobalMemAlloc_140462930();
+        records.data = static_cast<Record*>(allocator->AllocImpl(bytes));
     }
 }
 
@@ -95,8 +86,8 @@ static FORCEINLINE int Find(const Records& records, const Record& value)
 }
 using namespace AISortedRecords;
 
-// @decomp va=0x140f36430 symbol=AI_InsertSortedRecord_140F36430 status=cleaned name=AI_InsertSortedRecord subsys=ai_and_nav
-extern "C" DECOMP_NOINLINE int AI_InsertSortedRecord_140F36430(void*, const Record& value)
+// @decomp va=0x140f36430 symbol=AI_InsertSortedRecord_140F36430 linkage=internal caller=AI_InsertLinkedHint_140EFC7D0 status=cleaned name=AI_InsertSortedRecord subsys=ai_and_nav
+DECOMP_NOINLINE int AI_InsertSortedRecord_140F36430(void*, const Record& value)
 {
     auto& records = records_165DB1580;
     int index = Find(records, value) + 1;
@@ -107,4 +98,60 @@ extern "C" DECOMP_NOINLINE int AI_InsertSortedRecord_140F36430(void*, const Reco
         Move_14119E100(&records.data[index + 1], &records.data[index], remaining * sizeof(Record));
     records.data[index] = value;
     return index;
+}
+
+namespace AISortedRecords
+{
+struct Hint
+{
+    byte reserved[0xb94];
+    u32 key;
+    Hint* previous;
+    Hint* next;
+};
+}
+extern "C" void UpdateHintKeys_140F44EC0(void*, unsigned, int);
+
+// @decomp va=0x140efc7d0 symbol=AI_InsertLinkedHint_140EFC7D0 status=cleaned subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE void AI_InsertLinkedHint_140EFC7D0(Hint* hint, void* keys)
+{
+    const Record value{hint, hint->key};
+    int low = 0;
+    int high = records_165DB1580.count - 1;
+    int found = -1;
+    Record* data = nullptr;
+    if (low <= high)
+    {
+        data = records_165DB1580.data;
+        do
+        {
+            const int middle = (low + high) >> 1;
+            const auto key = data[middle].key;
+            if (value.key > key)
+                low = middle + 1;
+            else if (value.key < key)
+                high = middle - 1;
+            else
+            {
+                found = middle;
+                break;
+            }
+        }
+        while (low <= high);
+    }
+    if (found == -1)
+    {
+        AI_InsertSortedRecord_140F36430(nullptr, value);
+        UpdateHintKeys_140F44EC0(keys, hint->key, 1024);
+        return;
+    }
+    auto& record = data[found];
+    if (hint->previous || hint->next)
+        return;
+    if (record.payload == hint)
+        return;
+    if (record.payload)
+        record.payload->next = hint;
+    hint->previous = record.payload;
+    record.payload = hint;
 }

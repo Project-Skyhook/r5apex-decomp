@@ -2169,7 +2169,9 @@ struct EngineVtbl
 {
     u8 m_pad00[0x80];
     bool (*IsModelResident)(void* self, u16 handle);
-    u8 m_pad88[0xCD0];
+    u8 m_pad88[0x40];
+    void (*RemoveEntry)(void*, s32 index, s32 flags);
+    u8 m_padD0[0xC88];
     SpecInfo* (*GetSpecInfo)(void* self);
 };
 
@@ -2279,6 +2281,15 @@ extern "C" DECOMP_NOINLINE const char* EntryIndex_GetName_14066D600(EntryIndexHo
     if (g_pEntryTable_14D414740)
         return EntryTable_GetName_14068DB80(self, self->m_nIndex);
     return "";
+}
+
+struct EntryIndexRef { EntryIndexHolder* value; };
+
+// @decomp va=0x14067b820 symbol=EntryIndex_Remove_14067B820 status=cleaned subsys=client_entities
+extern "C" DECOMP_NOINLINE void EntryIndex_Remove_14067B820(EntryIndexRef entry)
+{
+    EntryIndexHolder* self = entry.value;
+    g_pEngineClient_14D415040->vtbl->RemoveEntry(g_pEngineClient_14D415040, self->m_nIndex, 0);
 }
 
 // @decomp va=0x140739290 symbol=C_PhysPropClientside_vfunc1_140739290 status=cleaned name=C_PhysPropClientside::vfunc_1 subsys=client_entities

@@ -1,5 +1,6 @@
 // Parses UiData%u subkeys for a weapon or model descriptor and loads referenced UI assets.
 #include "tier0/platform.h"
+#include "tier0/pointer_bits.h"
 
 namespace
 {
@@ -7,8 +8,11 @@ struct KeyValues
 {
     byte pad_00[0x03];
     byte m_bKeyNameLo;   // +0x03
-    byte pad_04[0x26];
+    byte pad_04[0x24];
+    byte type, reserved;
     u16 m_nKeyNameHi;    // +0x2a
+    KeyValues* next;
+    KeyValues* child;
 };
 
 struct SymbolTable
@@ -32,6 +36,7 @@ struct UiDataEntry
     void* m_pAsset;      // +0x10
 };
 
+struct ArgRange { u16 start, count; };
 struct UiAssetOwner
 {
     byte pad_00[0x06];
@@ -39,11 +44,16 @@ struct UiAssetOwner
     char m_szStrings[0x569a8]; // +0x6e4
     int m_nArgCount;      // +0x5708c
     UiDataEntry m_UiData[32]; // +0x57090
+    byte reserved[0x57994 - 0x57390];
+    // Crosshair definitions have room for four asset sections in addition to defaults.
+    ArgRange defaults, ranges[4];
+    void* assets[4];
+    float spread[4];
 };
 
 extern "C" SymbolTable g_KeyValuesSym_141F105C0;
 
-extern "C" void UiData_Clear_1408E7930(UiAssetOwner* self);
+extern "C" float KV_GetFloat_140474A20(KeyValues*, const char*, float);
 extern "C" const char* TempFmt_140437B60(const char* fmt, ...);
 extern "C" void TempAppend_140437D00(const char* str);
 extern "C" KeyValues* KV_FindKey_1404744E0(KeyValues* kv, const char* name, bool create);
@@ -76,10 +86,83 @@ static FORCEINLINE u32 HashString(const char* str)
 }
 }
 
-// @decomp va=0x1408e7f20 symbol=UiData_Parse_1408E7F20 status=cleaned name=sub_1408e7f20 subsys=client_entities
+static FORCEINLINE void* LoadUiAsset(char* uiPath)
+{
+    TempAppend_140437D00(".rpak");
+    for (char* p = uiPath; *p; ++p)
+    {
+        if (*p == '/' || *p == '\\')
+            *p = '\\';
+    }
+
+    void* assetHandle = FindAsset(uiPath);
+    return !assetHandle ? nullptr : Asset_GetData_140442170(assetHandle);
+}
+
+static FORCEINLINE void ParseRange(UiAssetOwner* const& self, ArgRange& range, KeyValues* args)
+{
+    int count = UiData_ParseArgs_1408E7670(self, args);
+    range.start = static_cast<u16>(self->m_nArgCount);
+    range.count = static_cast<u16>(count);
+    self->m_nArgCount += count;
+}
+
+static FORCEINLINE KeyValues* FirstSection(KeyValues* child)
+{
+    while (child && child->type)
+        child = child->next;
+    return child;
+}
+
+// @decomp va=0x1408e7930 symbol=ParseCrosshairData_1408E7930 status=cleaned name=ParseCrosshairData subsys=client_entities
+extern "C" DECOMP_NOINLINE void ParseCrosshairData_1408E7930(UiAssetOwner* self, KeyValues* kv)
+{
+    KeyValues* root = KV_FindKey_1404744E0(kv, "RUI_CrosshairData", false);
+    if (!root)
+        return;
+    KeyValues* defaults = KV_FindKey_1404744E0(root, "DefaultArgs", false);
+    ParseRange(self, self->defaults, defaults);
+    int i = 0;
+    for (auto* section = FirstSection(root->child); PointerOps::ThroughSimd(section);
+         section = section ? FirstSection(section->next) : nullptr)
+    {
+        if (section == defaults || !section)
+            continue;
+
+        char* uiPath = const_cast<char*>(TempFmt_140437B60("%s", KV_GetString_140474AE0(section, "ui", "")));
+        if (!*uiPath)
+        {
+            Log_Warn_140464C60(
+                "Can't parse ui data '%s' for '%s', because it is missing \"ui\" to tell it what ui to use.\n",
+                KV_GetName(section),
+                self->m_szName);
+            continue;
+        }
+
+        void* asset = LoadUiAsset(uiPath);
+        self->assets[i] = asset;
+        if (!asset)
+        {
+            const char* keyName = KV_GetName(section);
+            Log_Warn_140464C60(
+                "Can't parse ui data '%s' for '%s', because it couldn't load ui asset \"%s\".\n",
+                keyName,
+                self->m_szName,
+                uiPath);
+            continue;
+        }
+
+        ArgRange& range = self->ranges[i];
+        self->spread[i] = KV_GetFloat_140474A20(section, "base_spread", 0.0f);
+        ParseRange(self, range, KV_FindKey_1404744E0(section, "Args", false));
+        ++i;
+    }
+}
+
+// @decomp va=0x1408e7f20 symbol=UiData_Parse_1408E7F20 status=cleaned name=UiData_Parse subsys=client_entities
 extern "C" DECOMP_NOINLINE void UiData_Parse_1408E7F20(UiAssetOwner* self, KeyValues* kv)
 {
-    UiData_Clear_1408E7930(self);
+    ParseCrosshairData_1408E7930(self, kv);
 
     for (u32 i = 0; i < 32; ++i)
     {
@@ -98,15 +181,7 @@ extern "C" DECOMP_NOINLINE void UiData_Parse_1408E7F20(UiAssetOwner* self, KeyVa
             continue;
         }
 
-        TempAppend_140437D00(".rpak");
-        for (char* p = uiPath; *p; ++p)
-        {
-            if (*p == '/' || *p == '\\')
-                *p = '\\';
-        }
-
-        void* assetHandle = FindAsset(uiPath);
-        void* asset = !assetHandle ? nullptr : Asset_GetData_140442170(assetHandle);
+        void* asset = LoadUiAsset(uiPath);
         entry->m_pAsset = asset;
         if (!asset)
         {

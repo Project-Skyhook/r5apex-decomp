@@ -378,6 +378,61 @@ def _stage_handles(function, data):
                     yield f"handle_{offsets}_{method}", (include + variant).decode()
 
 
+def guard_edits(source, *, parse=None):
+    """Stage one pointer or 32-bit integer at a truth test or comparison with zero."""
+    data = source.encode("utf-8")
+    directives = vm.parse_source_directives(source)[3]
+    if len(directives) != 1 or not directives[0].get("symbol"):
+        return
+    if re.search(rb"(?m)^\s*#\s*define\s+(?:PointerOps|IndexOps|ThroughCarry|ThroughSimd)\b", data):
+        return
+    seen = set()
+    for fn in (parse or parse_functions)(data):
+        if fn.spelling != directives[0]["symbol"] and fn.linkage.name != "INTERNAL":
+            continue
+        for node in fn.walk_preorder():
+            if node.kind.name == "UNEXPOSED_EXPR" and node.type.kind.name == "BOOL":
+                value = unwrap(node)
+            elif node.kind.name == "BINARY_OPERATOR" and node.type.kind.name == "BOOL":
+                operands = list(node.get_children())
+                if len(operands) != 2:
+                    continue
+                left, right = operands
+                operator = data[left.extent.end.offset:right.extent.start.offset].strip()
+                if operator not in (b"==", b"!=", b"<", b">", b"<=", b">="):
+                    continue
+                if not re.fullmatch(rb"0[uU]?|nullptr", data[right.extent.start.offset:right.extent.end.offset]):
+                    continue
+                value = unwrap(left)
+            else:
+                continue
+            if value.kind.name not in ("DECL_REF_EXPR", "MEMBER_REF_EXPR") or not value.referenced:
+                continue
+            if value.referenced.kind.name not in ("VAR_DECL", "PARM_DECL", "FIELD_DECL"):
+                continue
+            t = value.type.get_canonical()
+            if t.is_volatile_qualified() or t.kind.name not in ("POINTER", "INT", "UINT"):
+                continue
+            a, b = value.extent.start.offset, value.extent.end.offset
+            text = data[a:b]
+            path = re.fullmatch(rb"(?:\w+(?:->|\.))*(\w+)", text)
+            if not path or path[1] != value.spelling.encode() or (a, b) in seen:
+                continue
+            if any(c.kind.name == "DECL_REF_EXPR" and
+                   data[c.extent.start.offset:c.extent.end.offset] != c.spelling.encode()
+                   for c in value.walk_preorder()):
+                continue
+            if any(c.kind.name == "CALL_EXPR" for c in value.walk_preorder()):
+                continue
+            seen.add((a, b))
+            ns = "Pointer" if t.kind.name == "POINTER" else "Index"
+            include = f'#include "tier0/{ns.lower()}_bits.h"\n'.encode()
+            for method in ("ThroughSimd", "ThroughCarry"):
+                expr = f"{ns}Ops::{method}(".encode() + text + b")"
+                variant = (b"" if include in data else include) + data[:a] + expr + data[b:]
+                yield f"guard_{a}_{method}", variant.decode()
+
+
 def parse_functions(data):
     """Keep only definitions in the draft. Each cursor owns its translation unit."""
     ci, index, args = parser()

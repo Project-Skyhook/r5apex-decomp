@@ -26,6 +26,35 @@ class TypedEdits(unittest.TestCase):
                 raise
             raise unittest.SkipTest(str(error))
 
+    def test_guard_reads(self):
+        src = """// UTF-8 α
+struct S { int* data; unsigned count; };
+static bool ok(int* p) { return p != nullptr; }
+// @decomp va=0x140001000 symbol=Test
+void Test(S* s, int n) {
+    if (!s || !s->data) return;
+    if (s->count > 0u && n <= 0) ok(s->data);
+}
+"""
+        result = [text for _, text in ast_perm.guard_edits(src)]
+        self.assertEqual(len(result), 10)
+        for site in ("PointerOps::ThroughCarry(s)", "PointerOps::ThroughSimd(s->data)",
+                     "IndexOps::ThroughSimd(s->count)", "IndexOps::ThroughCarry(n)",
+                     "PointerOps::ThroughSimd(p)"):
+            self.assertEqual(sum(site in text for text in result), 1, site)
+        self.assertTrue(all("α" in text for text in result))
+
+    def test_restricted_guards(self):
+        src = """// @decomp va=0x140001000 symbol=Test
+struct S { int* p; };
+S* get();
+void Test(volatile unsigned n, long long wide, int* volatile ptr, int count) {
+    if (n || wide < 0 || ptr || get()->p || count == 4) return;
+}
+"""
+        self.assertFalse(list(ast_perm.guard_edits(src)))
+        self.assertFalse(list(ast_perm.guard_edits("#define ThroughCarry(x) x\n" + src.replace("== 4", "== 0"))))
+
     def test_independent_stores(self):
         result, = variants("p->x = a;\n    p->y = b;")
         self.assertIn("p->y = b;\n    p->x = a;", result)

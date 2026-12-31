@@ -110,6 +110,18 @@ With MSVC 19.13.26132.1 and the default flags, the spelling of the aggregate ini
 
 To reproduce this comparison, change only the initializer in a scratch copy and run `python tools/verify_match.py --check-only` on each version. Keep the early exit for empty lists and the final pointer check inside `Purge` unchanged. The first differences in the shorter variants occur in the prologue.
 
+### Boolean conversions and zero comparisons
+
+With MSVC 19.13.26132.1 and the default flags, `python tools/search_drafts.py --list build/shorts.txt --mode guards` tries moving a pointer or 32-bit integer through a carry or SIMD operation at one test. The search also considers internal helper functions. Inspect the call sites before sharing an edit between callers.
+
+| Source | Site | Draft before search | Verified size |
+| --- | --- | ---: | ---: |
+| `game/server/weapon_ammo_transfer.cpp` | Second operand of the final logical OR, `IndexOps::ThroughCarry(clipUsed)` | 96.94% | 425 B |
+| `game/client/c_client_mod_2.cpp` | Section loop condition, `PointerOps::ThroughSimd(section)` | 93.29% | 626 B |
+| `game/client/c_datacenter_list_panel.cpp` | Key lookup in `KV_GetInt`, `PointerOps::ThroughCarry(dat)` | 98.20% | 1,000 B |
+
+The list refresh and the ping comparator share the integer lookup. In the comparator, enabling the same carry operation preserved the 334-byte length but changed the first instructions at +0x32. Keep the direct pointer check for that caller. Compare both functions with `python tools/verify_match.py --check-only src/game/client/c_datacenter_list_panel.cpp`.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

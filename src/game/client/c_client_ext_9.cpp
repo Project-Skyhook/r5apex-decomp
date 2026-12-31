@@ -1228,73 +1228,6 @@ extern "C" void CloseFlyout_14093BD40(Menu* menu, ParentPanel* parent) {
 }
 } // namespace src_u13
 
-// --- Merged from ce6_compare_datacenters.cpp ---
-namespace src_u14 {
-// ---------------------------------------------------------------------------
-// Source Engine client entities: ComparePing.
-// ---------------------------------------------------------------------------
-
-namespace
-{
-struct Key
-{
-    byte pad[8];
-    const char* text;
-    const wchar_t* wideText;
-    union
-    {
-        int integer;
-        float number;
-    };
-    byte reserved[0xc];
-    signed char type;
-};
-
-extern "C" Key* FindKey_1404744E0(Key*, const char*, bool);
-extern "C" int ParseInt_1411ADD80(const char*);
-extern "C" int ParseWideInt_1411ADD54(const wchar_t*);
-extern "C" const char* GetString_140474AE0(Key*, const char*, const char*);
-
-static FORCEINLINE int GetInt(Key* settings, const char* name)
-{
-    const Key* key = FindKey_1404744E0(settings, name, false);
-    if (key)
-    {
-        switch (key->type)
-        {
-        case 1:
-            return ParseInt_1411ADD80(key->text);
-        case 3:
-            return static_cast<int>(key->number);
-        case 5:
-            return ParseWideInt_1411ADD54(key->wideText);
-        case 7:
-            break;
-        default:
-            return key->integer;
-        }
-    }
-    return 0;
-}
-}
-
-// @decomp va=0x14092dc70 symbol=ComparePing_14092DC70 status=cleaned name=ComparePing subsys=client_entities
-extern "C" DECOMP_NOINLINE int ComparePing_14092DC70(void*, Key* const* left, Key* const* right)
-{
-    const int firstPing = GetInt(*left, "ping");
-    const int secondPing = GetInt(*right, "ping");
-    if (firstPing < 0)
-        return 1;
-    if (secondPing < 0)
-        return -1;
-    if (firstPing != secondPing)
-        return firstPing - secondPing;
-    const char* firstName = GetString_140474AE0(*left, "displayName", "");
-    const char* secondName = GetString_140474AE0(*right, "displayName", "");
-    return strcmp(firstName, secondName);
-}
-} // namespace src_u14
-
 // --- Merged from ce6_confirmation_key.cpp ---
 namespace src_u15 {
 // ---------------------------------------------------------------------------
@@ -1986,56 +1919,6 @@ extern "C" DECOMP_NOINLINE Panel* DatacenterListPanel_Create_14092DAE0()
     return nullptr;
 }
 } // namespace src_u20
-
-// --- Merged from ce6_datacenter_settings_large.cpp ---
-namespace src_u21 {
-// ---------------------------------------------------------------------------
-// Source Engine client entities: CDatacenterListPanel::ApplySettings.
-// ---------------------------------------------------------------------------
-
-namespace
-{
-struct Panel;
-struct PanelMethods
-{
-    void* (*GetVPanel)(Panel*);
-    void* reserved[238];
-    void (*AddColumn)(Panel*, int, const char*, const char*, int, int);
-    void* unused[11];
-    void (*SetSortFunc)(Panel*, int, int (*)(void*, void*, void*));
-    void (*SetSortColumn)(Panel*, int);
-};
-struct Panel
-{
-    PanelMethods* methods;
-};
-struct VGui
-{
-    struct Methods
-    {
-        void* reserved[21];
-        void (*AddTickSignal)(VGui*, void*, int);
-    }* methods;
-};
-extern "C" VGui* g_VGui_14D40B3C0;
-extern "C" void BaseApplySettings_1404B5A50(Panel*, void*);
-extern "C" int ComparePing_14092DC70(void*, void*, void*);
-}
-
-// @decomp va=0x14092de00 symbol=DatacenterApplySettings_14092DE00 status=cleaned name=CDatacenterListPanel::ApplySettings subsys=client_entities
-extern "C" DECOMP_NOINLINE void DatacenterApplySettings_14092DE00(Panel* panel, void* settings)
-{
-    BaseApplySettings_1404B5A50(panel, settings);
-    panel->methods->AddColumn(panel, 0, "displayName", "#GAMEUI_DATACENTERNAME", 220, 0);
-    panel->methods->AddColumn(panel, 1, "ping", "#GAMEUI_DATACENTERPING", 80, 0);
-    panel->methods->AddColumn(panel, 2, "loss", "#GAMEUI_DATACENTERLOSS", 180, 0);
-    VGui* gui = g_VGui_14D40B3C0;
-    VGui::Methods* methods = gui->methods;
-    methods->AddTickSignal(gui, panel->methods->GetVPanel(panel), 100);
-    panel->methods->SetSortFunc(panel, 1, ComparePing_14092DC70);
-    panel->methods->SetSortColumn(panel, 1);
-}
-} // namespace src_u21
 
 // --- Merged from ce6_dialog_initialize.cpp ---
 namespace src_u22 {

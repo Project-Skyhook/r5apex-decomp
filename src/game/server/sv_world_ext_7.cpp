@@ -647,7 +647,15 @@ struct Entity
     unsigned flags;
     const char* className;
 };
-struct Player;
+struct Player { byte pad[0x6300]; s32 state; };
+struct Globals
+{
+    byte pad[0x34];
+    s32 maxClients;
+    byte gap[0x40];
+    byte* edicts;
+};
+extern Globals* gpGlobals_14D4EC368;
 struct Color { byte r, g, b, a; };
 struct Fade { u16 duration, hold, flags; Color color; };
 extern void SendFade_140E37D50(Fade*, Player*);
@@ -687,6 +695,33 @@ extern ModelInfo* modelInfo_14D4EC360;
 extern void SetModelIndex_140B61940(Entity*, int);
 }
 using namespace ServerUtilities;
+
+// @decomp va=0x140e38170 size=221 symbol=BroadcastScreenFade_140E38170 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void BroadcastScreenFade_140E38170(const Color& color, float duration, float hold)
+{
+    Fade fade;
+    fade.duration = FadeTime(duration);
+    const u16 holdTime = FadeTime(hold);
+    fade.color.r = color.r;
+    fade.color.g = color.g;
+    fade.color.b = color.b;
+    static_cast<volatile Fade&>(fade).color.a = color.a;
+    fade.hold = holdTime;
+    Globals* globals = static_cast<Globals* volatile&>(gpGlobals_14D4EC368);
+    fade.flags = 2;
+    for (s32 i = 1; i <= globals->maxClients; ++i)
+    {
+        if (i > 0 && i <= globals->maxClients && static_cast<s16>(i) != -1)
+        {
+            Player* player = *reinterpret_cast<Player**>(globals->edicts + static_cast<s64>(static_cast<s16>(i)) * 8 + 0x3c040);
+            if (player && player->state != 2)
+            {
+                SendFade_140E37D50(&fade, player);
+                globals = gpGlobals_14D4EC368;
+            }
+        }
+    }
+}
 
 // @decomp va=0x140e38250 symbol=UTIL_ScreenFade_140E38250 status=cleaned name=UTIL_ScreenFade subsys=server_and_world
 extern "C" DECOMP_NOINLINE void UTIL_ScreenFade_140E38250(Player* player, const Color& color, float duration, float hold, int flags)

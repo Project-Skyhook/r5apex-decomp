@@ -1,3 +1,4 @@
+#include <intrin.h>
 // ============================================================================
 // VGUI Menu, MenuItem, and MenuBar controls
 // ============================================================================
@@ -670,6 +671,29 @@ void Menu_OnSliderMoved(MenuV2* self) {
 // @decomp va=0x14050eea0 symbol=Menu_IsValidMenuID status=cleaned name=vgui::Menu::vfunc_267 subsys=vgui_and_input
 bool Menu_IsValidMenuID(MenuV2* self, int itemID) {
     return Menu_IsValidItemID(self, itemID);
+}
+
+void Menu_CalculateWidth(MenuV2* menu);
+
+// @decomp va=0x1404bd280 size=115 status=cleaned symbol=MenuItem_RefreshParent name=vgui::MenuItem::RefreshParent subsys=vgui_and_input
+void MenuItem_RefreshParent(MenuItem* self)
+{
+    if (!self->m_pCascadeMenu)
+    {
+        unsigned char flags;
+        _addcarry_u8(0, static_cast<unsigned char>(self->m_ButtonFlags >> 5), 0, &flags);
+        if (!(flags & 1))
+            self->SetArmed(false);
+    }
+
+    auto* parent = static_cast<MenuV2*>(self->GetParent());
+    if (parent)
+    {
+        parent->m_Flags |= 4;
+        Menu_CalculateWidth(parent);
+        parent->PerformLayout();
+    }
+    self->Repaint();
 }
 
 // @decomp va=0x1404bd1c0 symbol=MenuItem_OnKeyCodeTyped status=cleaned name=vgui::MenuItem::vfunc_131 subsys=vgui_and_input

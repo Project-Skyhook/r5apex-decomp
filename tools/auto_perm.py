@@ -10,6 +10,7 @@ Usage:
     python tools/auto_perm.py build/wip/foo.cpp
     python tools/auto_perm.py build/wip/foo.cpp --flags-only
     python tools/auto_perm.py build/wip/foo.cpp --out build/wip/foo_best.cpp --jobs 8
+    python tools/auto_perm.py build/wip/foo.cpp --order-lines 24-29 --batch-bodies 32 --jobs 16
 """
 
 from __future__ import annotations
@@ -1066,6 +1067,13 @@ class Search:
         self.base = context.base
         self.sections = context.sections.copy()
 
+    def shortlist(self, tasks, *, jobs=8, batch_size=32, keep=6):
+        """Screen similar COFF bodies. Call evaluate separately on every returned task."""
+        from body_batch import shortlist
+        indices = shortlist(self, tasks, _select_argument_definition,
+                            jobs=jobs, batch_size=batch_size, keep=keep)
+        return [tasks[i] for i in indices]
+
     def evaluate(self, task):
         name, code, folder = task
         path = folder / f"{folder.name}_{name}.cpp"
@@ -1152,8 +1160,13 @@ def main() -> None:
     mode.add_argument("--order-lines", metavar="FIRST-LAST",
                       help="Only reorder 2-6 adjacent stores you have checked for independence")
     ap.add_argument("--jobs", "-j", type=int, default=8, help="Parallel compile workers (default 8)")
+    ap.add_argument("--batch-bodies", type=int, metavar="N",
+                    help="Screen similar single-function COFF drafts together (try 32). "
+                         "Only the shortlist is recompiled individually. May miss isolated improvements.")
     ap.add_argument("--out", help="Optional path to write best winning variant")
     args = ap.parse_args()
+    if args.jobs < 1 or (args.batch_bodies is not None and args.batch_bodies < 3):
+        ap.error("--jobs must be positive and --batch-bodies must be at least 3")
     generator = None
     if args.inline_body:
         generator = inline_body
@@ -1215,6 +1228,9 @@ def main() -> None:
         for name, code in variants:
             unique.setdefault(code, name)
         tasks = [(name, code, tmp_dir) for code, name in unique.items()]
+        if args.batch_bodies:
+            tasks = search.shortlist(tasks, jobs=args.jobs, batch_size=args.batch_bodies)
+            print(f"[auto_perm] Retained {len(tasks)} of {len(unique)} candidates for isolated compilation")
         tested = 0
         base = None
         valid = []

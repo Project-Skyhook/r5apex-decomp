@@ -388,7 +388,7 @@ struct KeyValues
 extern "C"
 {
     extern SQTypeTag        g_TargetTypeTag;
-    extern s32              g_nNullUserDataWarnCount;
+    extern s32              g_NullUserDataWarnCount_169924FF8;
     extern IKeyValuesSystem g_KeyValuesSystem;
 
     bool CSquirrelVM_PopPendingError(void* handler, SQVM* vm);
@@ -410,40 +410,43 @@ extern "C"
     void BaseModPanel_PostActionDelayed(void* self, KeyValues* msg, float delay);
 }
 
-static DECOMP_NOINLINE void* SQ_CastObject(const void* unused, const SQObject* obj, const SQTypeTag* targetType)
+static DECOMP_NOINLINE void* SQ_CastObject_141056980(const void* unused, const SQObject* obj, const SQTypeTag* targetType)
 {
     if (!obj)
     {
-        if (g_nNullUserDataWarnCount < 1)
-            g_nNullUserDataWarnCount++;
+        if (g_NullUserDataWarnCount_169924FF8 < 1)
+            g_NullUserDataWarnCount_169924FF8++;
         return nullptr;
     }
-    if ((obj->_type & 0x00408000u) == 0)
+    if ((obj->_type & 0x00408000U) == 0)
         return nullptr;
-    SQInstance* inst = obj->_unVal._instance;
-    void* userPtr = inst->m_pUserPointer;
-    if (!userPtr)
+    SQInstance* pInst = obj->_unVal._instance;
+    void* pUserPtr = pInst->m_pUserPointer;
+    if (!pUserPtr)
         return nullptr;
-    if (!targetType)
-        return userPtr;
-    SQTypeTag* tag = inst->m_pClass->m_pTypeTag;
-    if (tag == targetType)
-        return userPtr;
-    if ((reinterpret_cast<u64>(tag) & 0xFFFFFFFF00000000ULL) == 0xFFF7FFF700000000ULL)
-        return nullptr;
-    for (SQTypeTag* base = tag->m_pBase; base; base = base->m_pBase)
+    if (targetType)
     {
-        if (base == targetType)
-            return userPtr;
+        SQTypeTag* pTag = pInst->m_pClass->m_pTypeTag;
+        if (pTag == targetType)
+            goto success;
+        if (((u64)pTag & 0xFFFFFFFF00000000ULL) == 0xFFF7FFF700000000ULL)
+            return nullptr;
+        for (SQTypeTag* pBase = pTag->m_pBase; pBase; pBase = pBase->m_pBase)
+        {
+            if (pBase == targetType)
+                goto success;
+        }
+        return nullptr;
     }
-    return nullptr;
+success:
+    return pUserPtr;
 }
 
 static __forceinline HudScriptElem* ResolveHudElem(const void* unused, const SQObject* obj)
 {
     if (!obj)
         return nullptr;
-    return reinterpret_cast<HudScriptElem*>(SQ_CastObject(unused, obj, &g_HudElementType_142337A70));
+    return reinterpret_cast<HudScriptElem*>(SQ_CastObject_141056980(unused, obj, &g_HudElementType_142337A70));
 }
 
 template <void (*SetFn)(void*, void*)>
@@ -582,7 +585,7 @@ static __forceinline s32 SQ_HudStringAdapter(SQVM* vm)
 
     if (pElem)
     {
-        HudScriptElem* elem = reinterpret_cast<HudScriptElem*>(SQ_CastObject(vm, pElem, &g_HudElementType_142337A70));
+        HudScriptElem* elem = reinterpret_cast<HudScriptElem*>(SQ_CastObject_141056980(vm, pElem, &g_HudElementType_142337A70));
         if (elem)
         {
             StrFn(elem, str + 0x40);
@@ -625,6 +628,40 @@ extern "C" s32 SQ_SetPanelImage_1409B92E0(SQVM* vm)
     return SQ_HudStringAdapter<SetHudImage>(vm);
 }
 
+extern "C" void HudSetLabelImage_140986990(HudScriptElem*, const char*, bool);
+static __forceinline s32 SQ_HudImageAdapter(SQVM* vm)
+{
+    SQObject* base = vm->_stackbasePtr;
+    SQObject elemObj = base[1];
+    const SQObject* pElem = (elemObj._type == OT_NULL) ? nullptr : &elemObj;
+    s32 raw = base[3]._unVal._int;
+    const char* str = PointerOps::ThroughCarry(reinterpret_cast<const char*>(base[2]._unVal._ptr));
+
+    if (pElem)
+    {
+        HudScriptElem* elem = reinterpret_cast<HudScriptElem*>(SQ_CastObject_141056980(vm, pElem, &g_HudElementType_142337A70));
+        if (elem)
+        {
+            HudSetLabelImage_140986990(elem, str + 0x40, raw != 0);
+            goto done;
+        }
+    }
+    DevWarning_8ddb70("First parameter is not a hud element");
+
+done:
+    SQSharedState* ss = vm->_sharedstate;
+    if (!ss->m_nErrorFlag)
+        return 0;
+    CSquirrelVM_PopPendingError(ss->m_pErrorHandler, vm);
+    return -1;
+}
+
+// @decomp va=0x1409b8f10 symbol=SQ_SetLabelImage_1409B8F10 status=cleaned subsys=hud_and_rui
+extern "C" s32 SQ_SetLabelImage_1409B8F10(SQVM* vm)
+{
+    return SQ_HudImageAdapter(vm);
+}
+
 template <s32 Mode>
 static __forceinline s32 SQ_HudTargetAnimAdapter(SQVM* vm)
 {
@@ -633,11 +670,11 @@ static __forceinline s32 SQ_HudTargetAnimAdapter(SQVM* vm)
     float f5 = (base[5]._type == OT_FLOAT) ? base[5]._unVal._float : static_cast<float>(base[5]._unVal._int);
     float f4 = (base[4]._type == OT_FLOAT) ? base[4]._unVal._float : static_cast<float>(base[4]._unVal._int);
     SQObject targetObj = base[2];
-    void* target = SQ_CastObject(vm, &targetObj, &g_TargetTypeTag);
+    void* target = SQ_CastObject_141056980(vm, &targetObj, &g_TargetTypeTag);
 
     if (elemObj._type != OT_NULL)
     {
-        HudScriptElem* elem = reinterpret_cast<HudScriptElem*>(SQ_CastObject(vm, &elemObj, &g_HudElementType_142337A70));
+        HudScriptElem* elem = reinterpret_cast<HudScriptElem*>(SQ_CastObject_141056980(vm, &elemObj, &g_HudElementType_142337A70));
         if (elem)
         {
             HudElement_140983ab0(elem, target, reinterpret_cast<const float*>(&base[3]._pad), f4, f5, Mode);

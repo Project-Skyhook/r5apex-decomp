@@ -12,6 +12,28 @@ from unittest.mock import patch
 import rank_draft_edits as rank
 
 
+class DraftDifferenceTests(unittest.TestCase):
+    def classify(self, target, code, mask=None):
+        a, b = bytes.fromhex(target), bytes.fromhex(code)
+        return rank.classify_difference(0x140001000, a, b, mask if mask is not None else bytes(len(b)))
+
+    def test_short_body_and_relocation_are_not_matches(self):
+        self.assertEqual(self.classify("90 c3", "c3"), {"group": "length", "delta": -1})
+        masked = self.classify("e8 78 56 34 12 c3", "e8 00 00 00 00 c3", bytes([0, 1, 1, 1, 1, 0]))
+        self.assertEqual(masked, {"group": "audit", "differences": 0})
+        with self.assertRaises(ValueError):
+            self.classify("90", "90", b"")
+
+    def test_saved_register_home(self):
+        result = self.classify("48 89 5c 24 38 c3", "48 89 5c 24 30 c3")
+        self.assertEqual(result["group"], "stack")
+        self.assertEqual((result["first"], result["last"], result["differences"]), (4, 4, 1))
+
+    def test_register_only_and_swapped_address(self):
+        self.assertEqual(self.classify("48 8b f1 48 8b c6 c3", "48 8b e9 48 8b c5 c3")["group"], "registers")
+        self.assertEqual(self.classify("8b 04 11 c3", "8b 04 0a c3")["group"], "addressing")
+
+
 class RankDraftCacheTests(unittest.TestCase):
     def setUp(self):
         folder = self.enterContext(tempfile.TemporaryDirectory())

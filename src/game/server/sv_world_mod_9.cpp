@@ -1,3 +1,4 @@
+#include "script_reference_slots.h"
 // Consolidated Source Engine decompilation unit.
 #include "vscript/script_instance.h"
 #include "tier0/platform.h"
@@ -204,40 +205,12 @@ extern "C" DECOMP_NOINLINE int PlayersEx_140C5B430(VM* vm)
 namespace src_m2 {
 // Server world: clears and releases all stored script references in a slot array.
 
-namespace ScriptRefs
-{
-struct Entry { int type; int padding; void* payload; };
-struct VM { byte pad[8]; byte* impl; };
-extern "C" VM* vm_14D4EA680;
-extern "C" void Release_140B34440(byte*, Entry*);
-extern "C" byte* Lookup_140B34650(byte*, Entry*, void**, void**, bool);
-extern "C" void Free_14117FCF0(void*, size_t);
-struct Slot { byte pad[0x18]; Entry* ref; };
-
-static FORCEINLINE byte* RefTable(VM* vm)
-{
-    return *reinterpret_cast<byte**>(vm->impl + 0x60) + 0x4050;
-}
-}
 using namespace ScriptRefs;
 
 // @decomp va=0x140c6fe00 symbol=ClearScriptRefs_140C6FE00 status=cleaned name=ClearScriptRefs subsys=server_and_world
 extern "C" void ClearScriptRefs_140C6FE00(void*, Slot* slots, int count)
 {
-    VM* vm = vm_14D4EA680;
-    if (!vm)
-        return;
-    for (int i = 0; i < count; ++i)
-    {
-        Entry* ref = slots[i].ref;
-        if (ref)
-        {
-            if (ref->type & 0x8000000)
-                Release_140B34440(RefTable(vm), ref);
-            Free_14117FCF0(ref, sizeof(Entry));
-        }
-        slots[i].ref = nullptr;
-    }
+    ClearSlots(slots, count);
 }
 } // namespace src_m2
 
@@ -245,21 +218,6 @@ extern "C" void ClearScriptRefs_140C6FE00(void*, Slot* slots, int count)
 namespace src_m3 {
 // Server world: releases a single script reference entry in the VM.
 
-namespace ScriptRefs
-{
-struct Entry { int type; int padding; void* payload; };
-struct VM { byte pad[8]; byte* impl; };
-extern "C" VM* vm_14D4EA680;
-extern "C" void Release_140B34440(byte*, Entry*);
-extern "C" byte* Lookup_140B34650(byte*, Entry*, void**, void**, bool);
-extern "C" void Free_14117FCF0(void*, size_t);
-struct Slot { byte pad[0x18]; Entry* ref; };
-
-static FORCEINLINE byte* RefTable(VM* vm)
-{
-    return *reinterpret_cast<byte**>(vm->impl + 0x60) + 0x4050;
-}
-}
 using namespace ScriptRefs;
 
 // @decomp va=0x140ccf4c0 symbol=ReleaseScriptRef_140CCF4C0 status=cleaned name=ReleaseScriptRef subsys=server_and_world
@@ -1408,7 +1366,7 @@ struct Buffer
     s64 growth;
     s64 size;
     Buffer() = default;
-    explicit Buffer(bool) 
+    explicit Buffer(bool)
     {
         memory = nullptr;
         capacity = 0;

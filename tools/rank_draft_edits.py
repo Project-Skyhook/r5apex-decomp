@@ -20,6 +20,23 @@ import verify_match as vm
 from wip_dashboard import draft_object
 
 
+def classify_difference(va, target, code, mask):
+    """Return search hints for a retained candidate, never a verification result."""
+    if len(code) != len(mask):
+        raise ValueError("Wrong relocation mask length")
+    if len(target) != len(code):
+        return {"group": "length", "delta": len(code) - len(target)}
+    offsets = [i for i, (t, c) in enumerate(zip(target, code)) if t != c and not mask[i]]
+    if not offsets:
+        return {"group": "audit", "differences": 0}
+    diag = vm.diagnose_mismatch(va, target, code, mask)
+    hints = [label for key, label in (("swapped_sib", "addressing"), ("stack_shifts", "stack"),
+                                      ("sched_windows", "schedule"), ("reg_perms", "registers"))
+             if diag[key]]
+    return {"group": "+".join(hints) or "other", "differences": len(offsets),
+            "first": offsets[0], "last": offsets[-1], "detail": diag["summary"]}
+
+
 def edit_cost(target, code, reloc_mask):
     """Byte insertions plus deletions from a bit-parallel longest common subsequence."""
     if len(code) != len(reloc_mask):
@@ -168,15 +185,22 @@ def scan(build, report, image, claimed, args, *, cache_dir=None):
                        subsystem=d["subsystem"], symbol=sym, file=rel,
                        best_report_pct=d["match_pct"])
             # Keep the worst candidate at the root, preferring earlier sources on ties.
-            entry = (-cost, -scanned, row)
+            # Defer disassembly until the per-address shortlist is final.
+            inputs = (va, target, code, mask) if getattr(args, "classify", False) else None
+            entry = (-cost, -scanned, row, inputs)
             if len(variants) == per_address:
                 heapq.heapreplace(variants, entry)
             else:
                 heapq.heappush(variants, entry)
     print(f"Compared {scanned} distinct bodies, skipped {skipped} unavailable units")
     ranked = (entry for variants in best.values() for entry in variants)
-    return [row for _, _, row in sorted(
-        ranked, key=lambda entry: ((1 - entry[0]) / entry[2]["size"], entry[2]["va"], -entry[1]))]
+    result = []
+    for _, _, row, inputs in sorted(
+            ranked, key=lambda entry: ((1 - entry[0]) / entry[2]["size"], entry[2]["va"], -entry[1])):
+        if inputs is not None:
+            row["diagnostic"] = classify_difference(*inputs)
+        result.append(row)
+    return result
 
 
 def main():
@@ -191,6 +215,8 @@ def main():
     ap.add_argument("--per-address", type=int, default=1, metavar="K",
                     help="Keep up to K distinct variants per address (default 1; K > 1 requires --all-variants)")
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--classify", action="store_true",
+                    help="Add instruction difference hints to shortlisted variants without recompiling")
     args = ap.parse_args()
     if args.per_address < 1:
         ap.error("--per-address must be positive")
@@ -207,9 +233,18 @@ def main():
         cache_dir = build / "rank_draft_ltcg" if report.get("incremental") else None
         ranked = scan(build, report, image, vm.collect_live_src_symbols(src), args,
                       cache_dir=cache_dir)
+    if args.classify:
+        groups = collections.Counter()
+        counted = set()
+        for d in ranked:
+            if d["va"] not in counted:
+                groups[d["diagnostic"]["group"]] += 1
+                counted.add(d["va"])
+        print("Best draft per address:", dict(groups.most_common()))
     for d in ranked[:20]:
+        hint = " " + d["diagnostic"]["group"] if args.classify else ""
         print(f"{d['va']} {d['size']:5} B {d['edits']:3} edits {d['delta']:+4} B "
-              f"{d['subsystem']:<20} {d['file']}")
+              f"{d['subsystem']:<20} {d['file']}{hint}")
     if args.json:
         args.json.write_text(json.dumps(ranked, indent=2) + "\n", encoding="utf-8")
 
